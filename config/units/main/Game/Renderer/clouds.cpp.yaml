@@ -8,6 +8,7 @@ matched:
 - SetUpOneSkyPoly__7CCloudsF7CVector7CVector7CVector7CVectorUcUcUcUcUcUc
 - Update__7CCloudsFv
 - VolumetricCloudsInit__7CCloudsFv
+- VolumetricCloudsRender__7CCloudsFv
 - VolumetricClouds_Create__7CCloudsFP7CVector
 constants:
   Init__7CCloudsFv+0x10: 0x005FFCC8
@@ -17,4 +18,9 @@ constants:
   Init__7CCloudsFv+0x50: 0x00667528
   Init__7CCloudsFv+0x54: 0x005FFCE8
   Init__7CCloudsFv+0x58: 0x005FFCF8
+  VolumetricCloudsRender__7CCloudsFv+0xfc: 0x0066C0E4
+  VolumetricCloudsRender__7CCloudsFv+0x144: 0x0066C0E8
+  VolumetricCloudsRender__7CCloudsFv+0x228: 0x0066C0EC
+  VolumetricCloudsRender__7CCloudsFv+0x238: 0x008172D0
+  VolumetricCloudsRender__7CCloudsFv+0x2b0: 0x008172E0
   fgMovingFogAlphaFader: 0x00667534

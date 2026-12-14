@@ -848,7 +848,7 @@ inline Int32 CClouds::VolumetricClouds_GetFirstFreeSlot()
     return -1;
 }
 
-void CClouds::VolumetricClouds_Delete(Int32 id)
+inline void CClouds::VolumetricClouds_Delete(Int32 id)
 {
     if (id < 0)
         id = 0;
@@ -936,7 +936,7 @@ Int32 CClouds::VolumetricClouds_Create(CVector *pPos)
     return -1;
 }
 
-float CClouds::VolumetricCloudsGetMaxDistance()
+inline float CClouds::VolumetricCloudsGetMaxDistance()
 {
     // not Android's CMaths::Min(farPlane, 600.0f): the asm loads 600 first and keeps a copy of farPlane
     float maxDistance = VOLUMETRIC_CLOUD_MAX_DIST;
@@ -948,23 +948,17 @@ float CClouds::VolumetricCloudsGetMaxDistance()
     return maxDistance;
 }
 
-// Android's, but for this build's fade: fDist is worked out ahead of the test that uses it, the fade's own test is the
-// other way round (no alpha left or past the far distance first, and the sum in the else), and a full buffer is only
-// n == maxImmediateModeVerticesAvailable, as in MovingFogRender. With those the loop's registers are the original's,
-// and so is Android's posCreate += pVehicle->GetPosition(): the address goes in esi in each arm of GetPosition, which
-// keeps cl from folding the two arms into lea / jne / lea, and the call is laid out once in each.
+void InitPS2SpriteBuffer();
+void FlushPS2SpriteBuffer();
+void AddPS2SpriteTriangleWithVertexColors(const RwV3d *, const RwTexCoords *, const RwRGBA *, bool);
+
+// The PS2 submits the cloud model as textured triangles (0x002F170C).
+#pragma push
+#pragma inline_depth(4)
 void CClouds::VolumetricCloudsRender()
 {
     if (CGame::currArea != AREA_MAIN_MAP || FindPlayerPed()->GetAreaCode() != AREA_MAIN_MAP)
         return;
-
-    FxQuality_e fxq = g_fx.GetFxQuality();
-
-    m_fVolumetricCloudDensity = 1.0f;
-    if (fxq == FX_QUALITY_MEDIUM)
-        m_fVolumetricCloudDensity = 0.66f;
-    if (fxq == FX_QUALITY_LOW)
-        m_fVolumetricCloudDensity = 0.5f;
 
     m_VolumetricCloudsUsedNum = m_fVolumetricCloudDensity * NUM_VOLUMETRIC_CLOUDS;
     if (m_VolumetricCloudsUsedNum <= 0)
@@ -1013,7 +1007,7 @@ void CClouds::VolumetricCloudsRender()
     RwRenderStateSet(rwRENDERSTATETEXTURERASTER, pRaster);
     RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERLINEAR);
 
-    RwUInt32 transformFlags = rwIM3D_VERTEXUV | rwIM3D_VERTEXXYZ;
+    InitPS2SpriteBuffer();
 
     RwReal x, y, z;
     RwReal sx, sy, sz;
@@ -1070,15 +1064,14 @@ void CClouds::VolumetricCloudsRender()
     if (rgb > 255)
         rgb = 255;
 
-    const int32 r = rgb;
-    const int32 g = rgb;
-    const int32 b = rgb;
+    RwRGBA colors[3];
+    colors[0].red = colors[1].red = colors[2].red = rgb;
+    colors[0].green = colors[1].green = colors[2].green = rgb;
+    colors[0].blue = colors[1].blue = colors[2].blue = rgb;
+    RwV3d positions[3];
+    RwTexCoords texCoords[3];
 
     Int32 n = 0;
-
-    // as many whole clouds as the temp vertex buffer holds (2034 vertices), drawn each time it's full
-    Int32 maxImmediateModeVerticesAvailable =
-        TEMPBUFFERVERTSIZE / NUM_VOLUMETRIC_CLOUD_VERTICES * NUM_VOLUMETRIC_CLOUD_VERTICES;
 
     for (Int32 c = 0; c < m_VolumetricCloudsUsedNum; c++)
     {
@@ -1104,12 +1097,12 @@ void CClouds::VolumetricCloudsRender()
             if (alphaCloud < 0)
                 alphaCloud = 0;
 
-            float fDist = m_fVolumetricCloudMaxDistance - VOLUMETRIC_CLOUD_FADE_DIST;
-            if (fCloudDistance > fDist)
+            if (fCloudDistance > m_fVolumetricCloudMaxDistance - VOLUMETRIC_CLOUD_FADE_DIST)
             {
                 Int32 iAlphaOriginal = alphaCloud;
                 float fAlpha = alphaCloud;
 
+                float fDist = m_fVolumetricCloudMaxDistance - VOLUMETRIC_CLOUD_FADE_DIST;
                 if (alphaCloud == 0 || fCloudDistance > m_fVolumetricCloudMaxDistance)
                 {
                     alphaCloud = 0;
@@ -1118,7 +1111,7 @@ void CClouds::VolumetricCloudsRender()
                 {
                     float fTemp = fCloudDistance - fDist;
                     fTemp = (m_fVolumetricCloudMaxDistance - fDist) - fTemp;
-                    fAlpha = (Int32)(fTemp * fAlpha / (m_fVolumetricCloudMaxDistance - fDist));
+                    fAlpha = (Int32)(fAlpha * fTemp / (m_fVolumetricCloudMaxDistance - fDist));
 
                     alphaCloud = fAlpha;
                     if (alphaCloud < 0)
@@ -1156,56 +1149,36 @@ void CClouds::VolumetricCloudsRender()
                 alpha[a] = CMaths::Abs(dot) * alphaCloud;
             }
 
-            // Accepted as the original's: RV, PC's own code excludes mobile's form
-            // (maintainer, 2026-11-20, #3296; was FAKEMATCH #3489).
-            // libGTASA's DWARF declares color as a CRGBA[3] (2096, as Android's
-            // CRGBA color[3] = {CRGBA(r, g, b, alpha[0]), ...}); with that form cl calls PC's out-of-line CRGBA::CRGBA and
-            // differs (1013 bytes, and MovingFogRender with it), where the asm stores the bytes
-            RwRGBA color[NUM_VOLUMETRIC_CLOUD_QUADS] = {{r, g, b, alpha[0]}, {r, g, b, alpha[1]}, {r, g, b, alpha[2]}};
-
             for (Int32 i = 0; i < NUM_VOLUMETRIC_CLOUD_VERTICES; i++)
             {
-                RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[n], x + sx * ms_vc.modelX[i], y + sy * ms_vc.modelY[i],
-                                   z + sz * ms_vc.modelZ[i]);
-                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[n], color[colorIndex].red, color[colorIndex].green,
-                                    color[colorIndex].blue, color[colorIndex].alpha);
+                positions[n].x = x + ms_vc.modelX[i] * sx;
+                positions[n].y = y + ms_vc.modelY[i] * sy;
+                positions[n].z = z + ms_vc.modelZ[i] * sz;
+                texCoords[n].u = ms_vc.modelU[i];
+                texCoords[n].v = ms_vc.modelV[i];
+                colors[n].alpha = alpha[colorIndex];
+
+                n++;
+                if (n == 3)
+                {
+                    n = 0;
+                    AddPS2SpriteTriangleWithVertexColors(positions, texCoords, colors, true);
+                }
 
                 colorIndexCount++;
                 if (colorIndexCount == NUM_VOLUMETRIC_CLOUD_VERTICES / NUM_VOLUMETRIC_CLOUD_QUADS)
                 {
-                    colorIndex++;
                     colorIndexCount = 0;
-                }
-
-                RwIm3DVertexSetU(&TempVertexBuffer->m_3d[n], ms_vc.modelU[i]);
-                RwIm3DVertexSetV(&TempVertexBuffer->m_3d[n], ms_vc.modelV[i]);
-
-                n++;
-
-                if (n == maxImmediateModeVerticesAvailable)
-                {
-                    if (RwIm3DTransform(TempVertexBuffer->m_3d, n, NULL, transformFlags))
-                    {
-                        RwIm3DRenderPrimitive(rwPRIMTYPETRILIST);
-                        RwIm3DEnd();
-                    }
-                    n = 0;
+                    colorIndex++;
                 }
             }
         }
     }
 
-    if (n <= 0)
-    {
-    }
-    else if (RwIm3DTransform(TempVertexBuffer->m_3d, n, NULL, transformFlags))
-    {
-        RwIm3DRenderPrimitive(rwPRIMTYPETRILIST);
-        RwIm3DEnd();
-    }
-
+    FlushPS2SpriteBuffer();
     CPostEffects::ImmediateModeRenderStatesReStore();
 }
+#pragma pop
 
 void CClouds::MovingFogInit()
 {
