@@ -222,6 +222,11 @@ void CGangWars::StartDefensiveGangWar()
     }
 }
 
+// The PS2 inlines it into each of Update's three wins, each with its own copies of the strings (0x0051E6C0,
+// 0x0051E898, 0x0051EA50), which only an inline the compiler chose itself gives: an `inline` function's strings are
+// shared. The game has no out-of-line copy of it
+#pragma push
+#pragma auto_inline on
 void CGangWars::DoStuffWhenPlayerVictorious()
 {
     ReleasePedsInAttackWave(true, false);
@@ -237,6 +242,7 @@ void CGangWars::DoStuffWhenPlayerVictorious()
 
     TimeTillNextAttack = CMaths::Max(TimeTillNextAttack - GANGWAR_WIN_ATTACK_DELAY_CUT, GANGWAR_MIN_TIME_TILL_ATTACK);
 }
+#pragma pop
 
 void CGangWars::Update()
 {
@@ -478,7 +484,9 @@ void CGangWars::Update()
         }
         else
         {
-            Int32 TimeShift = GANGWAR_BLIP_FLASH_SHIFT_URGENT;
+            // no GANGWAR_BLIP_FLASH_SHIFT_URGENT on the PS2: under the short time the shift is left unset, whatever
+            // $s3 held since the function started (0x0051F42C)
+            Int32 TimeShift;
 
             if (FightTimer > GANGWAR_BLIP_FLASH_TIME_LONG)
                 TimeShift = GANGWAR_BLIP_FLASH_SHIFT_LONG;
@@ -673,6 +681,9 @@ inline bool CGangWars::PickStreamedInPedForThisGang(Int32 Gang, Int32 *pMI)
 // only as a one-column macro (was UNK_MACRO_444810)
 #define GANG_FOR_GROUP(group) ((group) == 0 ? Gang1 : Gang2)
 
+// The PS2 inlines TheCamera.IsSphereVisible here (after 0x00520140)
+#pragma push
+#pragma inline_depth(6)
 bool CGangWars::CreateAttackWave(Int32 Ferocity, Int32 Number)
 {
     Int32 Gang, GuysInGroup;
@@ -680,15 +691,7 @@ bool CGangWars::CreateAttackWave(Int32 Ferocity, Int32 Number)
     CPed *pPlayerPed = FindPlayerPed();
     Int32 WaveWeaponMI, WaveWeaponType, WaveWeaponMI2, WaveWeaponType2;
 
-    if (CGame::currArea != AREA_MAIN_MAP || PlayerCoors.z > WORLD_INTERIOR_MIN_Z)
-        return false;
-
-    if (!ThePaths.AreNodesLoadedForArea(PlayerCoors.x - GANGWAR_NODES_LOADED_RANGE,
-                                        PlayerCoors.x + GANGWAR_NODES_LOADED_RANGE,
-                                        PlayerCoors.y - GANGWAR_NODES_LOADED_RANGE,
-                                        PlayerCoors.y + GANGWAR_NODES_LOADED_RANGE))
-        return false;
-
+    // the PS2 checks neither the area nor that the path nodes are loaded (0x0051FB40)
     if (!PedStreamedInForThisGang(Gang1))
         CStreaming::RequestModel(CPopulation::GetPedGroupPed(Gang1 + POPCYCLE_TYPEGROUPS, 0, 0), STRFLAG_FORCE_LOAD);
 
@@ -796,7 +799,7 @@ bool CGangWars::CreateAttackWave(Int32 Ferocity, Int32 Number)
                 {
                     bFoundPoint = true;
                     BestSoFar = Result;
-                    if ((OtherGroup - BestSoFar).Magnitude() > GANGWAR_GROUP_SEPARATION)
+                    if ((OtherGroup - Result).Magnitude() > GANGWAR_GROUP_SEPARATION)
                         Try = GANGWAR_GROUP_COORS_TRIES;
                 }
                 else if (!bFoundPoint)
@@ -816,8 +819,8 @@ bool CGangWars::CreateAttackWave(Int32 Ferocity, Int32 Number)
             Side.Normalise();
             Side *= GANGWAR_GROUP_SPACING;
 
-            GuysInGroup = (Difficulty * GANGWAR_GROUP_DIFFICULTY_SCALE + GANGWAR_GROUP_BASE_SCALE) *
-                          (Ferocity + GANGWAR_GROUP_BASE_SIZE);
+            GuysInGroup = (Ferocity + GANGWAR_GROUP_BASE_SIZE) *
+                          (GANGWAR_GROUP_BASE_SCALE + GANGWAR_GROUP_DIFFICULTY_SCALE * Difficulty);
             if (bTrainingMission)
                 GuysInGroup = GANGWAR_TRAINING_GROUP_SIZE;
             if (Ferocity == GANGWAR_MAX_FEROCITY)
@@ -902,12 +905,8 @@ bool CGangWars::CreateAttackWave(Int32 Ferocity, Int32 Number)
     if (!bCreatedSome)
         return false;
 
-    if (bTrainingMission)
-        return true;
-
-    if (pDriveByCar)
-        return true;
-
+    // one return for both tests, where Android returns from each (0x00520CAC)
+    if (!bTrainingMission && !pDriveByCar)
     {
         Int32 MI = CPopulation::PickGangCar(Gang1);
 
@@ -944,7 +943,7 @@ bool CGangWars::CreateAttackWave(Int32 Ferocity, Int32 Number)
 
                         CTask *pTask = new CTaskSimpleGangDriveBy(FindPlayerPed(), NULL, GANGWAR_DRIVEBY_ABORT_RANGE,
                                                                   GANGWAR_DRIVEBY_FREQUENCY, DRIVEBY_AI_ALL_DIRN,
-                                                                  (Passenger & 1) == 0);
+                                                                  !(Passenger & 1));
                         CEventScriptCommand event(TASK_PRIORITY_PRIMARY, pTask, false);
                         CEvent *pEvent = &event;
                         pDriveByCar->pPassengers[Passenger]->GetPedIntelligence()->AddEvent(*pEvent, false);
@@ -1103,6 +1102,8 @@ bool CGangWars::CreateDefendingGroup(Int32 Ferocity)
 
     return true;
 }
+
+#pragma pop
 
 bool CGangWars::AttackWaveOvercome()
 {

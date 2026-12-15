@@ -3,6 +3,7 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - AddEntry__17CPlantColEntEntryFP7CEntity
 - Add__12CPlantLocTriFRC5RwV3dRC5RwV3dRC5RwV3dUcUcUcUc
+- CalculateWindBending__9CPlantMgrFv
 - MoveColEntToList__9CPlantMgrFPP17CPlantColEntEntryPP17CPlantColEntEntryP17CPlantColEntEntry
 - MoveLocTriToList__9CPlantMgrFPP12CPlantLocTriPP12CPlantLocTriP12CPlantLocTri
 - PreUpdateOnceForNewCameraPos__9CPlantMgrFRC7CVector

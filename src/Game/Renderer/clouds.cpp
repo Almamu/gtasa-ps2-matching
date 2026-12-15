@@ -80,8 +80,8 @@ static float StarCoorsX[NUM_STAR_POSITIONS] = {0.0f, 0.05f, 0.13f, 0.4f, 0.7f, 0
 static float StarCoorsY[NUM_STAR_POSITIONS] = {0.0f, 0.45f, 0.9f, 1.0f, 0.85f, 0.52f, 0.48f, 0.35f, 0.2f};
 static float StarSizes[NUM_STAR_POSITIONS] = {1.0f, 1.4f, 0.9f, 1.0f, 0.6f, 1.5f, 1.3f, 1.0f, 0.8f};
 
-// only RenderBottomFromHeight's draft uses it so far. 8d5658, in .data here
-static float RandomArray[NUM_CLOUD_RANDOM_VALUES] = {
+// only RenderBottomFromHeight uses it. 8d5658 in PC's .data; the PS2's is read-only (0x005FFD10)
+static const float RandomArray[NUM_CLOUD_RANDOM_VALUES] = {
     0.36f, 0.12f, 0.94f, 0.34f, 0.83f, 0.75f, 0.28f, 0.1f,  0.03f, 0.85f, 0.52f, 0.92f, 0.36f, 0.83f, 0.09f, 0.26f,
     0.43f, 0.27f, 0.95f, 0.02f, 0.64f, 0.23f, 0.49f, 0.55f, 0.3f,  0.88f, 0.37f, 0.94f, 0.58f, 0.67f, 0.21f, 0.47f,
     0.38f, 0.03f, 0.26f, 0.96f, 0.74f, 0.66f, 0.99f, 0.11f, 0.85f, 0.29f, 0.58f, 0.3f,  0.3f,  0.36f, 0.39f, 0.08f,
@@ -480,7 +480,7 @@ void CClouds::RenderSkyPolys()
 void CClouds::RenderBottomFromHeight()
 {
     Int32 i, Alpha2;
-    float OurWindShift, HeightDiff, Distance, VecToY, VecToX, CloudSize;
+    float VecToX, VecToY, OurWindShift, HeightDiff, Distance, CloudSize;
     CVector Offset1, Offset2, Coors;
 
     Int32 CloudsR = CTimeCycle::GetFluffyCloudsBottomRed();
@@ -537,11 +537,11 @@ void CClouds::RenderBottomFromHeight()
 
             Coors = CVector(TheCamera.GetPosition().x + VecToX, TheCamera.GetPosition().y + VecToY,
                             LayerLowerHeight +
-                                (LayerTopHeight - LayerLowerHeight) * RandomArray[(i + 2) % NUM_CLOUD_RANDOM_VALUES]);
+                                RandomArray[(i + 2) % NUM_CLOUD_RANDOM_VALUES] * (LayerTopHeight - LayerLowerHeight));
 
             HeightDiff = Coors.z - TheCamera.GetPosition().z;
             if (HeightDiff > 0.0f)
-                Alpha = (1.0f - HeightDiff / 250.0f) * Alpha2;
+                Alpha = Alpha2 * (1.0f - HeightDiff / 250.0f);
             else
                 Alpha = Alpha2;
 
@@ -552,7 +552,7 @@ void CClouds::RenderBottomFromHeight()
 
                 if (Distance > 0.75f)
                 {
-                    Alpha = (1.0f - (Distance - 0.75f) * 4.0f) * Alpha;
+                    Alpha *= 1.0f - (Distance - 0.75f) * 4.0f;
                 }
                 if (Alpha > 0)
                 {
@@ -639,7 +639,7 @@ void CClouds::RenderBottomFromHeight()
 
             Coors.x = TheCamera.GetPosition().x + VecToX;
             Coors.y = TheCamera.GetPosition().y + VecToY;
-            Coors.z = LayerLowerHeight + (LayerTopHeight - LayerLowerHeight) * RandomArray[C % NUM_CLOUD_RANDOM_VALUES];
+            Coors.z = LayerLowerHeight + RandomArray[C % NUM_CLOUD_RANDOM_VALUES] * (LayerTopHeight - LayerLowerHeight);
 
             Alpha = (1.0f - ABS(TheCamera.GetPosition().z - Coors.z) / 250.0f) * Alpha2;
             if (Alpha > 0)
@@ -650,12 +650,12 @@ void CClouds::RenderBottomFromHeight()
                 Distance = Distance / 128.0f;
                 Distance = MIN(Distance, 1.0f);
                 if (Distance > 0.75f)
-                    Alpha = (1.0f - (Distance - 0.75f) * 4.0f) * Alpha;
+                    Alpha *= 1.0f - (Distance - 0.75f) * 4.0f;
 
                 if (Distance > 0.05f)
                 {
                     if (Distance < 0.1f)
-                        Alpha = (Distance - 0.05f) * 20.0f * Alpha;
+                        Alpha *= (Distance - 0.05f) * 20.0f;
 
                     CVector ScreenCoors;
                     float ScaleX, ScaleY;
@@ -663,7 +663,7 @@ void CClouds::RenderBottomFromHeight()
                     {
                         const float RecipZ = 1.0f / ScreenCoors.z;
                         CSprite::RenderBufferedOneXLUSprite(ScreenCoors.x, ScreenCoors.y, ScreenCoors.z,
-                                                            ScaleX * CloudSize, ScaleY * CloudSize, CloudsR, CloudsG,
+                                                            CloudSize * ScaleX, CloudSize * ScaleY, CloudsR, CloudsG,
                                                             CloudsB, 256, RecipZ, Alpha);
                     }
                 }

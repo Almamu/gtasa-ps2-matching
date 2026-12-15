@@ -35,8 +35,8 @@
 #include "../VU/CustomGrassPipe/PlantSurfPropMgr.h"
 #include <stdio.h>
 
-// The numbers left bare in this file (#4452) are Android's literals too: the wind's bending (its amounts, the 4096 ms
-// sine period and WindTabel's 16 steps through a 65536 cycle), the ambient colour's scale and floor (2.5f, + 64,
+// The numbers left bare in this file (#4452) are Android's literals too: the wind's bending (its 0.005f amount and the
+// 4096 ms sine period), the ambient colour's scale and floor (2.5f, + 64,
 // clamped to 255), the lighting's 4-bit day and night halves over 30.0f, a triangle's 3 corners and its sphere's
 // 1.75f, the entity cache's update every 32 frames, the four model sets' cases and a plant count rounded up to 8
 
@@ -195,28 +195,15 @@ void CPlantMgr::UpdateAmbientColor()
     m_AmbientColor.blue = ambientColorBlue;
 }
 
+// Name invented. A named constant, not a literal: the PS2 builds it in a register of its own before the literal
+// 0.005f (lui $v0, ori $v1 at 0x00489434)
+static const float PLANT_WIND_BENDING_SCALE = 0.01f;
+
+// The PS2 drops PC's gusts: the plants sway by a sine wave whose amplitude grows with the wind (0x004893E0).
 float CPlantMgr::CalculateWindBending()
 {
-    static uint32 RandomSeed = CGeneral::GetRandomNumber();
-    float bending = 0.0f;
-
-    if (CWeather::Wind < 0.5f)
-    {
-        if (CWeather::Wind < 0.2f)
-            bending = 0.005f * CMaths::Sin((CTimer::GetTimeInMilliseconds() & 4095) * (6.28f / 4096.0f));
-        else
-            bending = 0.008f * CMaths::Sin((CTimer::GetTimeInMilliseconds() & 4095) * (6.28f / 4096.0f));
-    }
-    else
-    {
-        uint32 TabelEntry65536 = ((CTimer::GetTimeInMilliseconds() * 8 + RandomSeed) & 0xFFFF);
-        uint32 TabelEntry16 = (TabelEntry65536 >> 12) & 15;
-        float Inter = (TabelEntry65536 & 4095) / 4096.0f;
-        float WindValue = 1.0f + (1.0f - Inter) * WindTabel[TabelEntry16] + Inter * WindTabel[(TabelEntry16 + 1) & 15];
-        bending = WindValue * 0.015f * CWeather::Wind;
-    }
-
-    return bending;
+    return (0.005f + PLANT_WIND_BENDING_SCALE * CWeather::Wind) *
+           CMaths::Sin((CTimer::GetTimeInMilliseconds() & 4095) * (6.28f / 4096.0f));
 }
 
 extern "C" RwBool GetSkyRenderState(int32 state, void *value);
@@ -569,6 +556,9 @@ bool8 CPlantMgr::_ProcessEntryCollisionDataSections(CPlantColEntEntry *pEntry, c
     return true;
 }
 
+// Not matched (129 of 140 instructions): the PS2 keeps the first triangle pointer in $s0 and the index's offset in $s1
+// (0x0048A6D8), this gives them the other way round; tried so far: one pointer variable for both reads, the pointer
+// or the index declared first, no inner block, no pEntity, the skip test wrapping the rest
 void CPlantMgr::_ProcessEntryCollisionDataSections_RemoveLocTris(CPlantColEntEntry *pEntry, const CVector &camPos,
                                                                  int32 iTriProcessSkipMask, int32 colStartIndex,
                                                                  int32 colEndIndex)
@@ -587,37 +577,36 @@ void CPlantMgr::_ProcessEntryCollisionDataSections_RemoveLocTris(CPlantColEntEnt
             }
         }
 
-        if (iTriProcessSkipMask != PLANTMGR_PROCESS_ALL_TRIS)
-        {
-            if (iTriProcessSkipMask != (i & PLANTMGR_TRI_SKIP_MASK))
-                continue;
-        }
+        // The PS2 has no PLANTMGR_PROCESS_ALL_TRIS pass here (0x0048A740)
+        if (iTriProcessSkipMask != (i & PLANTMGR_TRI_SKIP_MASK))
+            continue;
 
         CPlantLocTri *pLocTri = pEntry->m_LocTriArray[i];
         if (pLocTri)
         {
-            const CVector colDistV1 = camPos - pLocTri->m_V1;
-            const CVector colDistV2 = camPos - pLocTri->m_V2;
-            const CVector colDistV3 = camPos - pLocTri->m_V3;
-            const CVector colDistV4 = camPos - pLocTri->m_Center;
+            // The PS2 measures the ranges in 2D, within 80 units (0x0048A760)
+            const CVector2D colDistV1 = camPos - pLocTri->m_V1;
+            const CVector2D colDistV2 = camPos - pLocTri->m_V2;
+            const CVector2D colDistV3 = camPos - pLocTri->m_V3;
+            const CVector2D colDistV4 = camPos - pLocTri->m_Center;
 
             const float colDistSqr1 = colDistV1.MagnitudeSqr();
             const float colDistSqr2 = colDistV2.MagnitudeSqr();
             const float colDistSqr3 = colDistV3.MagnitudeSqr();
             const float colDistSqr4 = colDistV4.MagnitudeSqr();
 
-            const CVector colDistMV12 = (colDistV1 + colDistV2) * 0.5f;
-            const CVector colDistMV23 = (colDistV2 + colDistV3) * 0.5f;
-            const CVector colDistMV31 = (colDistV3 + colDistV1) * 0.5f;
+            const CVector2D colDistMV12 = (colDistV1 + colDistV2) * 0.5f;
+            const CVector2D colDistMV23 = (colDistV2 + colDistV3) * 0.5f;
+            const CVector2D colDistMV31 = (colDistV3 + colDistV1) * 0.5f;
 
             const float colDistSqr5 = colDistMV12.MagnitudeSqr();
             const float colDistSqr6 = colDistMV23.MagnitudeSqr();
             const float colDistSqr7 = colDistMV31.MagnitudeSqr();
 
-            if (colDistSqr1 >= PLANTMGR_LOCTRI_RANGE_SQR && colDistSqr2 >= PLANTMGR_LOCTRI_RANGE_SQR &&
-                colDistSqr3 >= PLANTMGR_LOCTRI_RANGE_SQR && colDistSqr4 >= PLANTMGR_LOCTRI_RANGE_SQR &&
-                colDistSqr5 >= PLANTMGR_LOCTRI_RANGE_SQR && colDistSqr6 >= PLANTMGR_LOCTRI_RANGE_SQR &&
-                colDistSqr7 >= PLANTMGR_LOCTRI_RANGE_SQR)
+            const float rangeSqr = 80.0f * 80.0f;
+            if (colDistSqr1 >= rangeSqr && colDistSqr2 >= rangeSqr && colDistSqr3 >= rangeSqr &&
+                colDistSqr4 >= rangeSqr && colDistSqr5 >= rangeSqr && colDistSqr6 >= rangeSqr &&
+                colDistSqr7 >= rangeSqr)
             {
                 pLocTri->Release();
                 pEntry->m_LocTriArray[i] = NULL;
