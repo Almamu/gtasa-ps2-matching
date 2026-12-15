@@ -8,5 +8,10 @@ nonmatching D_006276EC
 
 dlabel D_006276EC
     /* 52786C 006276EC 0000803F */ .float 1
-    /* 527870 006276F0 9A99193F */ .float 0.6000000238
 enddlabel D_006276EC
+
+nonmatching FX_SPEED_VARS
+
+dlabel FX_SPEED_VARS
+    /* 527870 006276F0 9A99193F */ .word 0x3F19999A
+enddlabel FX_SPEED_VARS

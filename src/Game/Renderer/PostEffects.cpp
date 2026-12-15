@@ -1206,40 +1206,29 @@ void CPostEffects::HeatHazeFXInit()
     }
 }
 
-// each haze particle is one quad in the temp buffers, 4 vertices and 6 indices, its corners the subscripts
+// The PS2's heat haze (0x00516E70): the gallery raster copied into the depth buffer as one sprite, then each haze
+// particle drawn back from the copy as a sprite, blended in by the intensity. In the alpha mask mode the effects are
+// drawn first over a black quad, and the GS's destination alpha test limits the copy to the mask they leave. The PS2 has
+// no stencil, and its screen is the fixed 640x448 (PC reads the front buffer's size)
 void CPostEffects::HeatHazeFX(float fIntensity, bool bAlphaMaskMode)
 {
-    bool bStencil = true;
-
-    if (RwRasterGetDepth(RwCameraGetRaster(Scene.camera)) == 16)
-        bStencil = false;
-
     if (bAlphaMaskMode)
     {
-        // Accepted as the original's: RV, PC's own code excludes mobile's form
-        // (maintainer, 2026-11-20, #3296; was FAKEMATCH #3489).
-        // libGTASA's DWARF declares colDummy as a CRGBA (4252); an RwRGBA: its bytes are set in
-        // place, where CRGBA's constructor is a call on PC (with `CRGBA colDummy(...)` cl differs, 460 bytes)
         RwRGBA colDummy = {0, 0, 0, 0};
         RwCameraClear(Scene.camera, &colDummy, rwCAMERACLEARZ);
-        ImmediateModeRenderStatesStore();
-        ImmediateModeRenderStatesSet();
-        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
-        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
-        if (bStencil)
+        if ((RwCameraBeginUpdate)(Scene.camera))
         {
-            RwRenderStateSet(rwRENDERSTATESTENCILENABLE, (void *)TRUE);
-            RwRenderStateSet(rwRENDERSTATESTENCILFAIL, (void *)rwSTENCILOPERATIONKEEP);
-            RwRenderStateSet(rwRENDERSTATESTENCILZFAIL, (void *)rwSTENCILOPERATIONKEEP);
-            RwRenderStateSet(rwRENDERSTATESTENCILPASS, (void *)rwSTENCILOPERATIONREPLACE);
-            RwRenderStateSet(rwRENDERSTATESTENCILFUNCTIONREF, (void *)0);
-            RwRenderStateSet(rwRENDERSTATESTENCILFUNCTION, (void *)rwSTENCILFUNCTIONALWAYS);
+            ImmediateModeRenderStatesStore();
+            ImmediateModeRenderStatesSet();
+            RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
+            RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
+            DrawQuad(0.0f, 0.0f, SCREEN_WIDTH, SCREEN_HEIGHT, 0, 0, 0, 255, NULL);
+            g_fx.Render(TheCamera.m_pRwCamera, true);
+            ImmediateModeRenderStatesReStore();
+            (RwCameraEndUpdate)(Scene.camera);
         }
-        DrawQuad(0.0f, 0.0f, RsGlobal.screenWidth, RsGlobal.screenHeight, 0, 0, 0, 255, NULL);
-        if (bStencil)
-            RwRenderStateSet(rwRENDERSTATESTENCILFUNCTIONREF, (void *)1);
-        g_fx.Render(TheCamera.m_pRwCamera, true);
-        ImmediateModeRenderStatesReStore();
+        else
+            return;
     }
     else
         m_bHeatHazeMaskModeTest = false;
@@ -1251,38 +1240,74 @@ void CPostEffects::HeatHazeFX(float fIntensity, bool bAlphaMaskMode)
 
     HeatHazeFXInit();
 
-    RwRenderStateSet(rwRENDERSTATETEXTUREADDRESS, (void *)rwTEXTUREADDRESSCLAMP);
-    RwCameraEndUpdate(Scene.camera);
-    RwRasterPushContext(pRasterFrontBuffer);
-    RwRasterRenderFast(RwCameraGetRaster(Scene.camera), 0, 0);
-    RwRasterPopContext();
-    RsCameraBeginUpdate(Scene.camera);
+    RwRaster *raster = GetGalleryRaster();
+    RwInt32 width, format, depthFormat;
+    const RwInt32 basePointer = func_0051C3C0(raster, &width, &format);
+    const RwInt32 depthBasePointer = func_0051C420(&depthFormat);
+    const RwInt32 galleryBasePointer = func_0051C3C0(raster, &width, &format);
+    RwUInt32 numSpriteRegisters = 1 + NUM_HEAT_HAZE_PARTICLES * 4;
+    if (m_bHeatHazeMaskModeTest)
+        numSpriteRegisters = 3;
+    const RwUInt32 registerCount = numSpriteRegisters + 19;
+    if (!func_0034E968(0x80000000u, registerCount + 1))
+        return;
 
-    TempBufferVerticesStored = 0;
-    TempBufferIndicesStored = 0;
-    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
+    RwUInt128 *packet = D_0066C270;
+    RwUInt128 word;
+    MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
+    *packet++ = word;
+    D_0066C8A0 = 0;
 
-    float u, v;
-    Int32 intensity = m_HeatHazeFXIntensity * fIntensity;
-    TempBufferVerticesStored = 0;
+    if (!bAlphaMaskMode)
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
+    else
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 4, 0, 0, 1, 0, 1, 1));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, D_00667A20 | (RwUInt64(1) << 32));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYOFFSET_1, SCE_GS_SET_XYOFFSET(0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PABE, 0);
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_COLCLAMP, 1);
 
-    if (bStencil)
+    // the gallery into the depth buffer, in the gallery's format (depthFormat is asked for but not used)
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_FRAME_1,
+                                SCE_GS_SET_FRAME(depthBasePointer >> 5, width >> 6, format, 0xFF000000));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEXFLUSH, 0);
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX0_1,
+                                SCE_GS_SET_TEX0(galleryBasePointer, width >> 6, format, 10, 10, 0, 1, 0, 0, 0, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX1_1, SCE_GS_SET_TEX1(0, 0, 0, 0, 0, 0, 0));
+    if (!m_bHeatHazeMaskModeTest)
     {
-        RwRenderStateSet(rwRENDERSTATESTENCILPASS, (void *)rwSTENCILOPERATIONKEEP);
-        RwRenderStateSet(rwRENDERSTATESTENCILFUNCTIONREF, (void *)1);
-        RwRenderStateSet(rwRENDERSTATESTENCILFUNCTION, (void *)rwSTENCILFUNCTIONEQUAL);
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 1, 0, 0, 0, 1, 0, 0));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(8, 8));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, 0, 0));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(width * 16 + 8, DEFAULT_SCREEN_HEIGHT * 16 + 8));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2,
+                                    SCE_GS_SET_XYZ(DEFAULT_SCREEN_WIDTH * 16, DEFAULT_SCREEN_HEIGHT * 16, 0));
+    }
+    else
+    {
+        // the mask test mode: a red sprite instead of the copy
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 0, 0, 0, 0, 1, 0, 0));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(255, 0, 0, 255, 0));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, 0, 0));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(255, 0, 0, 255, 0));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2,
+                                    SCE_GS_SET_XYZ(DEFAULT_SCREEN_WIDTH * 16, DEFAULT_SCREEN_HEIGHT * 16, 0));
     }
 
-    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, pRasterFrontBuffer);
-    RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERLINEAR);
-    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
+    // and the particles back into the gallery, blended in by the intensity
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_FRAME_1,
+                                SCE_GS_SET_FRAME(basePointer >> 5, width >> 6, format, 0xFF000000));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEXFLUSH, 0);
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX0_1,
+                                SCE_GS_SET_TEX0(depthBasePointer, width >> 6, format, 10, 10, 0, 1, 0, 0, 0, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX1_1, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
+    Int32 intensity = m_HeatHazeFXIntensity * fIntensity;
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(0, 1, 2, 1, intensity >> 1));
 
     if (!m_bHeatHazeMaskModeTest)
     {
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 1, 0, 1, 0, 1, 0, 0));
+
         Int32 numHeatParticles = NUM_HEAT_HAZE_PARTICLES;
         Int32 scanSizeX = m_HeatHazeFXScanSizeX;
         Int32 scanSizeY = m_HeatHazeFXScanSizeY;
@@ -1309,9 +1334,9 @@ void CPostEffects::HeatHazeFX(float fIntensity, bool bAlphaMaskMode)
                 renderX = 0;
                 scanX += renderCenterShiftX;
             }
-            if (renderX > RwRasterGetWidth(pRasterFrontBuffer) - renderSizeX)
+            if (renderX > DEFAULT_SCREEN_WIDTH - renderSizeX)
             {
-                renderX = RwRasterGetWidth(pRasterFrontBuffer) - renderSizeX;
+                renderX = DEFAULT_SCREEN_WIDTH - renderSizeX;
                 scanX -= renderCenterShiftX;
             }
             if (renderY < 0)
@@ -1319,345 +1344,223 @@ void CPostEffects::HeatHazeFX(float fIntensity, bool bAlphaMaskMode)
                 renderY = 0;
                 scanY += renderCenterShiftY;
             }
-            if (renderY > RwRasterGetHeight(pRasterFrontBuffer) - renderSizeY)
+            if (renderY > DEFAULT_SCREEN_HEIGHT - renderSizeY)
             {
-                renderY = RwRasterGetHeight(pRasterFrontBuffer) - renderSizeY;
+                renderY = DEFAULT_SCREEN_HEIGHT - renderSizeY;
                 scanY -= renderCenterShiftY;
             }
 
-            u = (float)scanX / RwRasterGetWidth(pRasterFrontBuffer);
-            v = (float)scanY / RwRasterGetHeight(pRasterFrontBuffer);
-            RwIm2DVertexSetU(&TempVertexBuffer->m_2d[TempBufferVerticesStored], u, 1.0f);
-            RwIm2DVertexSetV(&TempVertexBuffer->m_2d[TempBufferVerticesStored], v, 1.0f);
-            RwIm2DVertexSetScreenX(&TempVertexBuffer->m_2d[TempBufferVerticesStored], renderX);
-            RwIm2DVertexSetScreenY(&TempVertexBuffer->m_2d[TempBufferVerticesStored], renderY);
-            RwIm2DVertexSetScreenZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored], RwIm2DGetNearScreenZ());
-            RwIm2DVertexSetRecipCameraZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored],
-                                        1.0f / RwCameraGetNearClipPlane(Scene.camera));
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(scanX * 16 + 8, scanY * 16 + 8));
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(renderX * 16, renderY * 16, 0));
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV,
+                                        SCE_GS_SET_UV((scanX + scanSizeX) * 16 + 8, (scanY + scanSizeY) * 16 + 8));
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2,
+                                        SCE_GS_SET_XYZ((renderX + renderSizeX) * 16, (renderY + renderSizeY) * 16, 0));
 
-            u = (float)(scanX + scanSizeX) / RwRasterGetWidth(pRasterFrontBuffer);
-            v = (float)scanY / RwRasterGetHeight(pRasterFrontBuffer);
-            RwIm2DVertexSetU(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], u, 1.0f);
-            RwIm2DVertexSetV(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], v, 1.0f);
-            RwIm2DVertexSetScreenX(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], renderX + renderSizeX);
-            RwIm2DVertexSetScreenY(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], renderY);
-            RwIm2DVertexSetScreenZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], RwIm2DGetNearScreenZ());
-            RwIm2DVertexSetRecipCameraZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1],
-                                        1.0f / RwCameraGetNearClipPlane(Scene.camera));
-
-            u = (float)scanX / RwRasterGetWidth(pRasterFrontBuffer);
-            v = (float)(scanY + scanSizeY) / RwRasterGetHeight(pRasterFrontBuffer);
-            RwIm2DVertexSetU(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 2], u, 1.0f);
-            RwIm2DVertexSetV(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 2], v, 1.0f);
-            RwIm2DVertexSetScreenX(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 2], renderX);
-            RwIm2DVertexSetScreenY(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 2], renderY + renderSizeY);
-            RwIm2DVertexSetScreenZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 2], RwIm2DGetNearScreenZ());
-            RwIm2DVertexSetRecipCameraZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 2],
-                                        1.0f / RwCameraGetNearClipPlane(Scene.camera));
-
-            u = (float)(scanX + scanSizeX) / RwRasterGetWidth(pRasterFrontBuffer);
-            v = (float)(scanY + scanSizeY) / RwRasterGetHeight(pRasterFrontBuffer);
-            RwIm2DVertexSetU(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 3], u, 1.0f);
-            RwIm2DVertexSetV(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 3], v, 1.0f);
-            RwIm2DVertexSetScreenX(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 3], renderX + renderSizeX);
-            RwIm2DVertexSetScreenY(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 3], renderY + renderSizeY);
-            RwIm2DVertexSetScreenZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 3], RwIm2DGetNearScreenZ());
-            RwIm2DVertexSetRecipCameraZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 3],
-                                        1.0f / RwCameraGetNearClipPlane(Scene.camera));
-
-            RwIm2DVertexSetIntRGBA(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 255, 255, 255, intensity);
-            RwIm2DVertexSetIntRGBA(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], 255, 255, 255, intensity);
-            RwIm2DVertexSetIntRGBA(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 2], 255, 255, 255, intensity);
-            RwIm2DVertexSetIntRGBA(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 3], 255, 255, 255, intensity);
-            TempBufferRenderIndexList[TempBufferIndicesStored + 0] = TempBufferVerticesStored + 0;
-            TempBufferRenderIndexList[TempBufferIndicesStored + 1] = TempBufferVerticesStored + 2;
-            TempBufferRenderIndexList[TempBufferIndicesStored + 2] = TempBufferVerticesStored + 1;
-            TempBufferRenderIndexList[TempBufferIndicesStored + 3] = TempBufferVerticesStored + 1;
-            TempBufferRenderIndexList[TempBufferIndicesStored + 4] = TempBufferVerticesStored + 2;
-            TempBufferRenderIndexList[TempBufferIndicesStored + 5] = TempBufferVerticesStored + 3;
-            TempBufferVerticesStored += 4;
-            TempBufferIndicesStored += 6;
-
-            hpY[i] -= (Int32)(hpS[i] * (CTimer::GetTimeStep() * 0.5f));
+            hpY[i] -= (Int32)(hpS[i] * (CTimer::GetTimeStep() / 2.0f));
             if (hpY[i] < 0)
             {
-                hpX[i] = CGeneral::GetRandomNumberInRange(0, RwRasterGetWidth(pRasterFrontBuffer) - scanSizeX);
-                hpY[i] = RwRasterGetHeight(pRasterFrontBuffer) - scanSizeY;
+                hpX[i] = CGeneral::GetRandomNumberInRange(0, DEFAULT_SCREEN_WIDTH - scanSizeX);
+                hpY[i] = DEFAULT_SCREEN_HEIGHT - scanSizeY;
                 hpS[i] = CGeneral::GetRandomNumberInRange(m_HeatHazeFXSpeedMin, m_HeatHazeFXSpeedMax);
             }
         }
     }
     else
     {
-        Int32 debugR = 255;
-        Int32 debugG = 0;
-        Int32 debugB = 0;
-
-        RwIm2DVertexSetScreenX(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f);
-        RwIm2DVertexSetScreenY(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f);
-        RwIm2DVertexSetScreenZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored], RwIm2DGetNearScreenZ());
-        RwIm2DVertexSetRecipCameraZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored],
-                                    1.0f / RwCameraGetNearClipPlane(Scene.camera));
-        RwIm2DVertexSetScreenX(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1],
-                               RwRasterGetWidth(pRasterFrontBuffer));
-        RwIm2DVertexSetScreenY(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], 0.0f);
-        RwIm2DVertexSetScreenZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], RwIm2DGetNearScreenZ());
-        RwIm2DVertexSetRecipCameraZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1],
-                                    1.0f / RwCameraGetNearClipPlane(Scene.camera));
-        RwIm2DVertexSetScreenX(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 2], 0.0f);
-        RwIm2DVertexSetScreenY(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 2],
-                               RwRasterGetHeight(pRasterFrontBuffer));
-        RwIm2DVertexSetScreenZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 2], RwIm2DGetNearScreenZ());
-        // the original sets the first two vertices' rhw again instead of the last two's
-        RwIm2DVertexSetRecipCameraZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored],
-                                    1.0f / RwCameraGetNearClipPlane(Scene.camera));
-        RwIm2DVertexSetScreenX(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 3],
-                               RwRasterGetWidth(pRasterFrontBuffer));
-        RwIm2DVertexSetScreenY(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 3],
-                               RwRasterGetHeight(pRasterFrontBuffer));
-        RwIm2DVertexSetScreenZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 3], RwIm2DGetNearScreenZ());
-        RwIm2DVertexSetRecipCameraZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1],
-                                    1.0f / RwCameraGetNearClipPlane(Scene.camera));
-        RwIm2DVertexSetIntRGBA(&TempVertexBuffer->m_2d[TempBufferVerticesStored], debugR, debugG, debugB, intensity);
-        RwIm2DVertexSetIntRGBA(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], debugR, debugG, debugB, intensity);
-        RwIm2DVertexSetIntRGBA(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 2], debugR, debugG, debugB, intensity);
-        RwIm2DVertexSetIntRGBA(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 3], debugR, debugG, debugB, intensity);
-        TempBufferRenderIndexList[TempBufferIndicesStored + 0] = TempBufferVerticesStored + 0;
-        TempBufferRenderIndexList[TempBufferIndicesStored + 1] = TempBufferVerticesStored + 2;
-        TempBufferRenderIndexList[TempBufferIndicesStored + 2] = TempBufferVerticesStored + 1;
-        TempBufferRenderIndexList[TempBufferIndicesStored + 3] = TempBufferVerticesStored + 1;
-        TempBufferRenderIndexList[TempBufferIndicesStored + 4] = TempBufferVerticesStored + 2;
-        TempBufferRenderIndexList[TempBufferIndicesStored + 5] = TempBufferVerticesStored + 3;
-        TempBufferVerticesStored += 4;
-        TempBufferIndicesStored += 6;
+        // and the mask test mode's whole-screen sprite. Its corner is an int, not SCE_GS_SET_XYZ's u_long: the game
+        // builds it again here (0x00517AA0) where the u_long the two sprites above leave in a register would be reused
+        // TODO(#1460): the int corner stops Metrowerks reusing the earlier sprites' u_long constant
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 0, 0, 0, 0, 1, 0, 0));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, 0, 0));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2,
+                                    DEFAULT_SCREEN_WIDTH * 16 | DEFAULT_SCREEN_HEIGHT * 16 << 16);
     }
-
-    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, pRasterFrontBuffer);
-    if (TempBufferVerticesStored)
-        RwIm2DRenderIndexedPrimitive_BUGFIX(rwPRIMTYPETRILIST, TempVertexBuffer->m_2d, TempBufferVerticesStored,
-                                            TempBufferRenderIndexList, TempBufferIndicesStored);
-    TempBufferVerticesStored = 0;
-
-    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
-    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
-    if (bStencil)
-        RwRenderStateSet(rwRENDERSTATESTENCILENABLE, (void *)FALSE);
+    D_0066C270 = packet;
 }
 
-// the passes' quads are written out vertex by vertex, white and opaque
+// The PS2's radiosity, drawn as GS sprites: the gallery copied into the depth buffer (scaled down to the radiosity
+// size, or 1:1 in 32-pixel-wide strips), halved filterPasses times there with bilinear filtering, darkened by
+// intensityLimit, then laid back over the gallery renderPasses times, blended in by intensity. Not matched yet
+// (0x00517B80): the original keeps the packet pointer in s5, and the scheduling around it differs
 void CPostEffects::Radiosity(Int32 intensityLimit, Int32 filterPasses, Int32 renderPasses, Int32 intensity)
 {
-    Int32 i = 0;
-    float u, v;
+    RwUInt128 *packet;
+    Int32 i;
     Int32 downsampleSizeX = m_RadiosityPixelsX;
     Int32 downsampleSizeY = m_RadiosityPixelsY;
     Int32 downsampleSizeLastX;
     Int32 downsampleSizeLastY;
-    Int32 finalSizeX;
-    Int32 finalSizeY;
-    Int32 quadSizeX;
-    Int32 quadSizeY;
-    Int32 quadPosX = 0;
-    Int32 quadPosY = 0;
+    Int32 finalSizeX = downsampleSizeX;
+    Int32 finalSizeY = downsampleSizeY;
+    RwRaster *pRaster = GetGalleryRaster();
+    RwInt32 width, format, depthFormat;
+    const RwInt32 frameBasePointer = func_0051C3C0(pRaster, &width, &format);
+    const RwInt32 depthBasePointer = func_0051C420(&depthFormat);
+    const RwInt32 basePointer = func_0051C3C0(pRaster, &width, &format);
+    const RwInt32 numStrips = DEFAULT_SCREEN_WIDTH / 32;
 
-    RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERNEAREST);
-    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, pRasterFrontBuffer);
-    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
-
-    TempBufferVerticesStored = 0;
+    RwInt32 setupRegisters, filterRegisters, renderRegisters;
+    RwUInt32 stripRegisters = 0;
     if (!m_bRadiosityStripCopyMode)
     {
-        RwIm2DVertexSetU(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f, 1.0f);
-        RwIm2DVertexSetV(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f, 1.0f);
-        RwIm2DVertexSetScreenX(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f);
-        RwIm2DVertexSetScreenY(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f);
-        RwIm2DVertexSetScreenZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f);
-        RwIm2DVertexSetRecipCameraZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored],
-                                    1.0f / RwCameraGetNearClipPlane(Scene.camera));
-        RwIm2DVertexSetU(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], 1.0f, 1.0f);
-        RwIm2DVertexSetV(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], 1.0f, 1.0f);
-        RwIm2DVertexSetScreenX(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], downsampleSizeX);
-        RwIm2DVertexSetScreenY(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], downsampleSizeY);
-        RwIm2DVertexSetScreenZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], 0.0f);
-        RwIm2DVertexSetRecipCameraZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1],
-                                    1.0f / RwCameraGetNearClipPlane(Scene.camera));
+        filterRegisters = filterPasses * 4 + 4;
+        setupRegisters = 19;
+        renderRegisters = renderPasses * 4 + 6;
     }
     else
     {
-        RwIm2DVertexSetU(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f, 1.0f);
-        RwIm2DVertexSetV(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f, 1.0f);
-        RwIm2DVertexSetScreenX(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f);
-        RwIm2DVertexSetScreenY(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f);
-        RwIm2DVertexSetScreenZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f);
-        RwIm2DVertexSetRecipCameraZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored],
-                                    1.0f / RwCameraGetNearClipPlane(Scene.camera));
-        RwIm2DVertexSetU(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], 1.0f, 1.0f);
-        RwIm2DVertexSetV(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], 1.0f, 1.0f);
-        RwIm2DVertexSetScreenX(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], RsGlobal.screenWidth);
-        RwIm2DVertexSetScreenY(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], RsGlobal.screenHeight);
-        RwIm2DVertexSetScreenZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], 0.0f);
-        RwIm2DVertexSetRecipCameraZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1],
-                                    1.0f / RwCameraGetNearClipPlane(Scene.camera));
+        filterRegisters = filterPasses * 4 + 4;
+        setupRegisters = 15 + numStrips * 4;
+        renderRegisters = 6;
+        // TODO(#1460): the unsigned strip count keeps the game's (renderPasses * 4) * 20, which Metrowerks would fold
+        // into renderPasses * 80
+        stripRegisters = renderPasses * 4 * (RwUInt32)numStrips;
+
+    }
+    if (filterPasses == 0)
+        filterRegisters = 0;
+    if (renderPasses == 0)
+        renderRegisters = 0;
+    const RwUInt32 registerCount = setupRegisters + filterRegisters + renderRegisters;
+    if (!func_0034E968(0x80000000u, registerCount + 1))
+        return;
+
+    packet = D_0066C270;
+    RwUInt128 word;
+    MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
+    *packet++ = word;
+    D_0066C8A0 = 0;
+
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, D_00667A20 | (RwUInt64(1) << 32));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYOFFSET_1, SCE_GS_SET_XYOFFSET(0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PABE, 0);
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_COLCLAMP, 1);
+
+    // the gallery into the depth buffer
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_FRAME_1,
+                                SCE_GS_SET_FRAME(depthBasePointer >> 5, width >> 6, format, 0xFF000000));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEXFLUSH, 0);
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX0_1,
+                                SCE_GS_SET_TEX0(basePointer, width >> 6, format, 10, 10, 0, 1, 0, 0, 0, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX1_1, SCE_GS_SET_TEX1(0, 0, 0, 0, 0, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 1, 0, 0, 0, 1, 0, 0));
+    if (!m_bRadiosityStripCopyMode)
+    {
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(8, 8));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, 0, 0));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(width * 16 + 8, DEFAULT_SCREEN_HEIGHT * 16 + 8));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(downsampleSizeX * 16, downsampleSizeY * 16, 0));
+    }
+    else
+    {
+        for (i = 0; i < numStrips; i++)
+        {
+            RwInt32 x = i * 32;
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(x * 16 + 8, 8));
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(x * 16, 0, 0));
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV((i + 1) * 32 * 16 + 8, DEFAULT_SCREEN_HEIGHT * 16 + 8));
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ((i + 1) * 32 * 16, DEFAULT_SCREEN_HEIGHT * 16, 0));
+        }
     }
 
-    TempBufferVerticesStored = 0;
-    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
-
+    // halved in place, filtered
     if (filterPasses > 0)
     {
-        RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERLINEAR);
-
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEXFLUSH, 0);
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX0_1,
+                                    SCE_GS_SET_TEX0(depthBasePointer, width >> 6, format, 10, 10, 0, 1, 0, 0, 0, 0, 0));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX1_1, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 1, 0, 0, 0, 1, 0, 0));
         for (i = 0; i < filterPasses; i++)
         {
             downsampleSizeLastX = downsampleSizeX;
             downsampleSizeLastY = downsampleSizeY;
             downsampleSizeX /= 2;
             downsampleSizeY /= 2;
-
-            u = m_RadiosityFilterUCorrection / (float)RwRasterGetWidth(pRasterFrontBuffer);
-            v = m_RadiosityFilterVCorrection / (float)RwRasterGetHeight(pRasterFrontBuffer);
-            RwIm2DVertexSetU(&TempVertexBuffer->m_2d[TempBufferVerticesStored], u, 1.0f);
-            RwIm2DVertexSetV(&TempVertexBuffer->m_2d[TempBufferVerticesStored], v, 1.0f);
-            RwIm2DVertexSetScreenX(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f);
-            RwIm2DVertexSetScreenY(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f);
-            RwIm2DVertexSetScreenZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f);
-            RwIm2DVertexSetRecipCameraZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored],
-                                        1.0f / RwCameraGetNearClipPlane(Scene.camera));
-
-            u = downsampleSizeLastX / (float)RwRasterGetWidth(pRasterFrontBuffer);
-            v = downsampleSizeLastY / (float)RwRasterGetHeight(pRasterFrontBuffer);
-            RwIm2DVertexSetU(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], u, 1.0f);
-            RwIm2DVertexSetV(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], v, 1.0f);
-            RwIm2DVertexSetScreenX(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], 1 + downsampleSizeX);
-            RwIm2DVertexSetScreenY(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], 1 + downsampleSizeY);
-            RwIm2DVertexSetScreenZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], 0.0f);
-            RwIm2DVertexSetRecipCameraZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1],
-                                        1.0f / RwCameraGetNearClipPlane(Scene.camera));
-            RwIm2DVertexSetIntRGBA(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 255, 255, 255, 255);
-            RwIm2DVertexSetIntRGBA(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], 255, 255, 255, 255);
-            TempBufferVerticesStored += 2;
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV,
+                                        SCE_GS_SET_UV(m_RadiosityFilterUCorrection * 16 + 8, m_RadiosityFilterVCorrection * 16 + 8));
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, 0, 0));
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV,
+                                        SCE_GS_SET_UV(downsampleSizeLastX * 16 + 8, downsampleSizeLastY * 16 + 8));
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2,
+                                        SCE_GS_SET_XYZ((downsampleSizeX + 1) * 16, (downsampleSizeY + 1) * 16, 0));
         }
     }
 
-    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
+    // cut down by intensityLimit
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(1, 0, 2, 1, 0x80));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 0, 0, 1, 0, 0, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(intensityLimit, intensityLimit, intensityLimit, 0x80, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2,
+                                SCE_GS_SET_XYZ((downsampleSizeX + 1) * 16, (downsampleSizeY + 1) * 16, 0));
 
-    finalSizeX = downsampleSizeX;
-    finalSizeY = downsampleSizeY;
-
-    RwIm2DVertexSetScreenX(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f);
-    RwIm2DVertexSetScreenY(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f);
-    RwIm2DVertexSetScreenZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f);
-    RwIm2DVertexSetRecipCameraZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored],
-                                1.0f / RwCameraGetNearClipPlane(Scene.camera));
-    RwIm2DVertexSetScreenX(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], finalSizeX + 1);
-    RwIm2DVertexSetScreenY(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], finalSizeY + 1);
-    RwIm2DVertexSetScreenZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], 0.0f);
-    RwIm2DVertexSetRecipCameraZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1],
-                                1.0f / RwCameraGetNearClipPlane(Scene.camera));
-    RwIm2DVertexSetIntRGBA(&TempVertexBuffer->m_2d[TempBufferVerticesStored], intensityLimit, intensityLimit,
-                           intensityLimit, 128);
-    RwIm2DVertexSetIntRGBA(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], intensityLimit, intensityLimit,
-                           intensityLimit, 128);
-    TempBufferVerticesStored += 2;
-
-    // PC tests renderPasses once, and the strip-mode loop is the non-strip loop's else, where Android tests it twice
+    // and back over the gallery
     if (renderPasses > 0)
     {
-        if (TempBufferVerticesStored > 2)
-            RwIm2DRenderPrimitive_BUGFIX(rwPRIMTYPETRISTRIP, TempVertexBuffer->m_2d, TempBufferVerticesStored);
-        TempBufferVerticesStored = 0;
-
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_FRAME_1,
+                                    SCE_GS_SET_FRAME(frameBasePointer >> 5, width >> 6, format, 0xFF000000));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEXFLUSH, 0);
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX0_1,
+                                    SCE_GS_SET_TEX0(depthBasePointer, width >> 6, format, 10, 10, 0, 1, 0, 0, 0, 0, 0));
         if (m_bRadiosityLinearFilter)
-            RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERLINEAR);
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX1_1, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
         else
-            RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERMIPNEAREST);
-
-        quadSizeX = RsGlobal.screenWidth;
-        quadSizeY = RsGlobal.screenHeight;
-
-        if (!m_bRadiosityStripCopyMode)
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX1_1, SCE_GS_SET_TEX1(0, 0, 0, 0, 0, 0, 0));
+        if (m_bRadiosityDebug)
         {
-            for (i = 0; i < renderPasses; i++, TempBufferVerticesStored += 2)
-            {
-                RwIm2DVertexSetU(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f, 1.0f);
-                RwIm2DVertexSetV(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f, 1.0f);
-                RwIm2DVertexSetScreenX(&TempVertexBuffer->m_2d[TempBufferVerticesStored], quadPosX);
-                RwIm2DVertexSetScreenY(&TempVertexBuffer->m_2d[TempBufferVerticesStored], quadPosY);
-                RwIm2DVertexSetScreenZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f);
-                RwIm2DVertexSetRecipCameraZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored],
-                                            1.0f / RwCameraGetNearClipPlane(Scene.camera));
-
-                u = finalSizeX / (float)RwRasterGetWidth(pRasterFrontBuffer);
-                v = finalSizeY / (float)RwRasterGetHeight(pRasterFrontBuffer);
-                RwIm2DVertexSetU(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], u, 1.0f);
-                RwIm2DVertexSetV(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], v, 1.0f);
-                RwIm2DVertexSetScreenX(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], quadSizeX);
-                RwIm2DVertexSetScreenY(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], quadSizeY);
-                RwIm2DVertexSetScreenZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], 0.0f);
-                RwIm2DVertexSetRecipCameraZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1],
-                                            1.0f / RwCameraGetNearClipPlane(Scene.camera));
-                if (m_bRadiosityDebug)
-                {
-                    RwIm2DVertexSetIntRGBA(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 255, 255, 255, 255);
-                    RwIm2DVertexSetIntRGBA(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], 255, 255, 255, 255);
-                }
-                else
-                {
-                    RwIm2DVertexSetIntRGBA(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0, 0, 0, intensity);
-                    RwIm2DVertexSetIntRGBA(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], 0, 0, 0, intensity);
-                }
-            }
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 1, 0, 0, 0, 1, 0, 0));
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(255, 255, 255, 255, 0));
         }
         else
+        {
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(0, 2, 2, 1, intensity >> 1));
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 1, 0, 1, 0, 1, 0, 0));
+        }
+
+        finalSizeX = downsampleSizeX;
+        finalSizeY = downsampleSizeY;
+        if (!m_bRadiosityStripCopyMode)
         {
             for (i = 0; i < renderPasses; i++)
             {
-                RwIm2DVertexSetU(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f, 1.0f);
-                RwIm2DVertexSetV(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f, 1.0f);
-                RwIm2DVertexSetScreenX(&TempVertexBuffer->m_2d[TempBufferVerticesStored], quadPosX);
-                RwIm2DVertexSetScreenY(&TempVertexBuffer->m_2d[TempBufferVerticesStored], quadPosY);
-                RwIm2DVertexSetScreenZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0.0f);
-                RwIm2DVertexSetRecipCameraZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored],
-                                            1.0f / RwCameraGetNearClipPlane(Scene.camera));
-
-                u = finalSizeX / (float)RwRasterGetWidth(pRasterFrontBuffer);
-                v = finalSizeY / (float)RwRasterGetHeight(pRasterFrontBuffer);
-                RwIm2DVertexSetU(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], u, 1.0f);
-                RwIm2DVertexSetV(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], v, 1.0f);
-                RwIm2DVertexSetScreenX(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], RsGlobal.screenWidth);
-                RwIm2DVertexSetScreenY(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], RsGlobal.screenHeight);
-                RwIm2DVertexSetScreenZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], 0.0f);
-                RwIm2DVertexSetRecipCameraZ(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1],
-                                            1.0f / RwCameraGetNearClipPlane(Scene.camera));
-                RwIm2DVertexSetIntRGBA(&TempVertexBuffer->m_2d[TempBufferVerticesStored], 0, 0, 0, intensity);
-                RwIm2DVertexSetIntRGBA(&TempVertexBuffer->m_2d[TempBufferVerticesStored + 1], 0, 0, 0, intensity);
-                TempBufferVerticesStored += 2;
+                APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(8, 8));
+                APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, 0, 0));
+                APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(finalSizeX * 16 + 8, finalSizeY * 16 + 8));
+                APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(width * 16, DEFAULT_SCREEN_HEIGHT * 16, 0));
             }
         }
     }
+    D_0066C270 = packet;
 
-    if (TempBufferVerticesStored > 2)
-        RwIm2DRenderPrimitive_BUGFIX(rwPRIMTYPETRISTRIP, TempVertexBuffer->m_2d, TempBufferVerticesStored);
-    TempBufferVerticesStored = 0;
+    // in strips, in a packet of its own
+    if (renderPasses > 0 && m_bRadiosityStripCopyMode)
+    {
+        if (!func_0034E968(0x80000000u, stripRegisters + 1))
+            return;
 
-    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
-    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
+        RwUInt128 *stripPacket = D_0066C270;
+        MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(stripRegisters, 1, 0, 0, SCE_GIF_PACKED, 1));
+        *stripPacket++ = word;
+        D_0066C8A0 = 0;
+
+        for (Int32 pass = 0; pass < renderPasses; pass++)
+        {
+            for (i = 0; i < numStrips; i++)
+            {
+                RwInt32 x = i * 32;
+                APPEND_POST_EFFECT_REGISTER(stripPacket, SCE_GS_UV, SCE_GS_SET_UV(i * (finalSizeX / numStrips) * 16 + 8, 8));
+                APPEND_POST_EFFECT_REGISTER(stripPacket, SCE_GS_XYZ2, SCE_GS_SET_XYZ(x * 16, 0, 0));
+                APPEND_POST_EFFECT_REGISTER(stripPacket, SCE_GS_UV,
+                                            SCE_GS_SET_UV((i + 1) * (finalSizeX / numStrips) * 16 + 8, finalSizeY * 16 + 8));
+                APPEND_POST_EFFECT_REGISTER(stripPacket, SCE_GS_XYZ2,
+                                            SCE_GS_SET_XYZ((i + 1) * 32 * 16, DEFAULT_SCREEN_HEIGHT * 16, 0));
+            }
+        }
+        D_0066C270 = stripPacket;
+    }
 }
 
 void CPostEffects::DarknessFilter(Int32 alpha)
@@ -1776,18 +1679,34 @@ void CPostEffects::Fog()
     ImmediateModeRenderStatesReStore();
 }
 
+// The PS2's speed blur: the gallery copied into the depth buffer, then drawn back over itself fxLoop times at
+// m_SpeedFXAlpha, its UVs pushed out by shift a pass and shaken by speedFXShake, as 20 32-pixel-wide sprites (one
+// screen-wide sprite when looking left or right)
 void CPostEffects::SpeedFX(float speed)
 {
-    bool bDrawFXAsStrips = true;  // unused: libGTASA's DWARF (5923, const 1)
+    bool bDrawFXAsStrips = true;
     bool bLeftView = false;
     bool bRightView = false;
     if (TheCamera.Cams[TheCamera.ActiveCam].DirectionWasLooking == LOOKING_LEFT)
+    {
         bLeftView = true;
+        bDrawFXAsStrips = false;
+    }
     if (TheCamera.Cams[TheCamera.ActiveCam].DirectionWasLooking == LOOKING_RIGHT)
+    {
+        bDrawFXAsStrips = false;
         bRightView = true;
-    // PC has no early return when no threshold is reached: the counts stay 0, which returns below
-    Int32 fxLoop = 0, shift = 0, speedFXShake = 0;
+    }
 
+    RwUInt32 stripWidth = DEFAULT_SCREEN_WIDTH;
+    Int32 numStrips = 1;
+    if (bDrawFXAsStrips)
+    {
+        stripWidth = 32;
+        numStrips = DEFAULT_SCREEN_WIDTH / 32;
+    }
+
+    Int32 fxLoop = 0, shift = 0, speedFXShake = 0;
     for (int i = NUM_FX_SPEED_VARS - 1; i >= 0; i--)
     {
         if (speed >= FX_SPEED_VARS[i].fSpeedThreshHold)
@@ -1808,85 +1727,156 @@ void CPostEffects::SpeedFX(float speed)
     if (fxLoop <= 0)
         return;
 
-    ImmediateModeRenderStatesStore();
-    ImmediateModeRenderStatesSet();
+    RwInt32 width, format, depthFormat;
+    RwRaster *pRaster = GetGalleryRaster();
+    const RwInt32 basePointer = func_0051C3C0(pRaster, &width, &format);
+    const RwInt32 depthBasePointer = func_0051C420(&depthFormat);
+    const RwInt32 basePointer2 = func_0051C3C0(pRaster, &width, &format);
+    const RwUInt32 registerCount = numStrips * (fxLoop * 4) + 20;
+    if (!func_0034E968(0x80000000u, registerCount + 1))
+        return;
 
-    float fU1Rand = 0.0f;
-    float fV1Rand = 0.0f;
-    float fU2Rand = 0.0f;
-    float fV2Rand = 0.0f;
-    if (speedFXShake > 0)
-    {
-        float fShakeTweak = 250.0f;
-        float fShakeRange = speedFXShake / fShakeTweak;
-        float fShakeRangeU = fShakeRange * ms_imf.fFrontBufferU2;
-        float fShakeRangeV = fShakeRange * ms_imf.fFrontBufferV2;
-        fU1Rand = CGeneral::GetRandomNumberInRange(0.0f, fShakeRangeU);
-        fV1Rand = CGeneral::GetRandomNumberInRange(0.0f, fShakeRangeV);
-        fU2Rand = fU1Rand;
-        fV2Rand = fV1Rand;
-    }
+    RwUInt128 *packet = D_0066C270;
+    RwUInt128 word;
+    MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
+    *packet++ = word;
+    D_0066C8A0 = 0;
 
-    float fShiftTweak = 400.0f;
-    float fShiftU = shift * ms_imf.fFrontBufferU2 / fShiftTweak;
-    float fShiftV = shift * ms_imf.fFrontBufferV2 / fShiftTweak;
-    float fv1uShift = fShiftU;
-    float fv1vShift = fShiftV;
-    float fv2uShift = -fShiftU;
-    float fv2vShift = fShiftV;
-    float fv3uShift = -fShiftU;
-    float fv3vShift = -fShiftV;
-    float fv4uShift = fShiftU;
-    float fv4vShift = -fShiftV;
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, D_00667A20 | (RwUInt64(1) << 32));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYOFFSET_1, SCE_GS_SET_XYOFFSET(0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PABE, 0);
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_COLCLAMP, 1);
 
+    // the gallery into the depth buffer
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_FRAME_1,
+                                SCE_GS_SET_FRAME(depthBasePointer >> 5, width >> 6, format, 0xFF000000));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEXFLUSH, 0);
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX0_1,
+                                SCE_GS_SET_TEX0(basePointer2, width >> 6, format, 10, 10, 0, 1, 0, 0, 0, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX1_1, SCE_GS_SET_TEX1(0, 0, 0, 0, 0, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 1, 0, 0, 0, 1, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(8, 8));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(width * 16 + 8, DEFAULT_SCREEN_HEIGHT * 16 + 8));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2,
+                                SCE_GS_SET_XYZ((DEFAULT_SCREEN_WIDTH + 1) * 16, (DEFAULT_SCREEN_HEIGHT + 1) * 16, 0));
+
+    // and back over the gallery, blurred
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(basePointer >> 5, width >> 6, format, 0xFF000000));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEXFLUSH, 0);
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX0_1,
+                                SCE_GS_SET_TEX0(depthBasePointer, width >> 6, format, 10, 10, 0, 1, 0, 0, 0, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX1_1, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(0, 1, 2, 1, m_SpeedFXAlpha >> 1));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 1, 0, 1, 0, 1, 0, 0));
+
+    Int32 sizeU = DEFAULT_SCREEN_WIDTH;
+    Int32 sizeX = DEFAULT_SCREEN_WIDTH;
+    Int32 fv1uShift = shift;
+    Int32 fv2uShift = shift;
+    Int32 fv1vShift = shift;
+    Int32 fv2vShift = shift;
     for (Int32 i = 0; i < fxLoop; i++)
     {
+        Int32 fU1Rand = 0;
+        Int32 fV1Rand = 0;
+        Int32 fU2Rand = 0;
+        Int32 fV2Rand = 0;
+        if (speedFXShake > 0)
+        {
+            fU1Rand = CGeneral::GetRandomNumberInRange(-speedFXShake, speedFXShake);
+            fV1Rand = CGeneral::GetRandomNumberInRange(-speedFXShake, speedFXShake);
+            fU2Rand = CGeneral::GetRandomNumberInRange(-speedFXShake, speedFXShake);
+            fV2Rand = CGeneral::GetRandomNumberInRange(-speedFXShake, speedFXShake);
+        }
         if (bLeftView)
         {
-            fU1Rand = 0.0f;
-            fU2Rand = 0.0f;
-            fV1Rand = 0.0f;
-            fV2Rand = 0.0f;
-            fv1vShift = 0.0f;
-            fv2uShift = 0.0f;
-            fv2vShift = 0.0f;
-            fv3uShift = 0.0f;
-            fv3vShift = 0.0f;
-            fv4vShift = 0.0f;
+            fv1uShift = 0;
+            fU1Rand = 0;
+            fU2Rand = 0;
+            fv1vShift = 0;
+            fV1Rand = 0;
+            fv2vShift = 0;
+            fV2Rand = 0;
         }
         if (bRightView)
         {
-            fU1Rand = 0.0f;
-            fU2Rand = 0.0f;
-            fV1Rand = 0.0f;
-            fV2Rand = 0.0f;
-            fv1uShift = 0.0f;
-            fv1vShift = 0.0f;
-            fv2vShift = 0.0f;
-            fv3vShift = 0.0f;
-            fv4uShift = 0.0f;
-            fv4vShift = 0.0f;
+            fU1Rand = 0;
+            fv2uShift = 0;
+            fU2Rand = 0;
+            fv1vShift = 0;
+            fV1Rand = 0;
+            fv2vShift = 0;
+            fV2Rand = 0;
         }
 
-        // the last v takes the u shake, as in the original
-        DrawQuadSetUVs(ms_imf.fFrontBufferU1 + fv1uShift + fU1Rand, ms_imf.fFrontBufferV1 + fv1vShift + fV1Rand,
-                       ms_imf.fFrontBufferU2 + fv2uShift - fU2Rand, ms_imf.fFrontBufferV1 + fv2vShift + fV1Rand,
-                       ms_imf.fFrontBufferU2 + fv3uShift - fU2Rand, ms_imf.fFrontBufferV2 + fv3vShift - fV2Rand,
-                       ms_imf.fFrontBufferU1 + fv4uShift + fU1Rand, ms_imf.fFrontBufferV2 + fv4vShift - fU2Rand);
-        DrawQuad(0.0f, 0.0f, RsGlobal.screenWidth, RsGlobal.screenHeight, 255, 255, 255, m_SpeedFXAlpha,
-                 pRasterFrontBuffer);
-        fv1uShift += fShiftU;
-        fv1vShift += fShiftV;
-        fv2uShift -= fShiftU;
-        fv2vShift += fShiftV;
-        fv3uShift -= fShiftU;
-        fv3vShift -= fShiftV;
-        fv4uShift += fShiftU;
-        fv4vShift -= fShiftV;
+        if (!bDrawFXAsStrips)
+        {
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV,
+                                        SCE_GS_SET_UV((fU1Rand + fv1uShift) * 16 + 8, (fV1Rand + fv1vShift) * 16 + 8));
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, 0, 0));
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV,
+                                        SCE_GS_SET_UV((fU2Rand + (sizeU - fv2uShift)) * 16 + 8,
+                                                      (fV2Rand + (DEFAULT_SCREEN_HEIGHT - fv2vShift)) * 16 + 8));
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2,
+                                        SCE_GS_SET_XYZ(sizeX * 16, DEFAULT_SCREEN_HEIGHT * 16, 0));
+        }
+        else
+        {
+            Int32 x = 0;
+            sizeU = stripWidth;
+            sizeX = stripWidth;
+            for (Int32 j = 0; j < numStrips; j++)
+            {
+                if (j == 0)
+                {
+                    Int32 u1 = fU1Rand;
+                    if (u1 < 0)
+                        u1 = 0;
+                    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV,
+                                                SCE_GS_SET_UV((x + u1) * 16 + 8, (fV1Rand + fv1vShift) * 16 + 8));
+                    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(x * 16, 0, 0));
+                    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV,
+                                                SCE_GS_SET_UV((fU2Rand + (x + sizeU)) * 16 + 8,
+                                                              (fV2Rand + (DEFAULT_SCREEN_HEIGHT - fv2vShift)) * 16 + 8));
+                    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2,
+                                                SCE_GS_SET_XYZ((x + sizeX) * 16, DEFAULT_SCREEN_HEIGHT * 16, 0));
+                }
+                else if (j == numStrips - 1)
+                {
+                    Int32 u2 = fU2Rand;
+                    if (u2 > 0)
+                        u2 = 0;
+                    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV,
+                                                SCE_GS_SET_UV((x + fU1Rand) * 16 + 8, (fV1Rand + fv1vShift) * 16 + 8));
+                    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(x * 16, 0, 0));
+                    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV,
+                                                SCE_GS_SET_UV((u2 + (x + sizeU)) * 16 + 8,
+                                                              (fV2Rand + (DEFAULT_SCREEN_HEIGHT - fv2vShift)) * 16 + 8));
+                    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2,
+                                                SCE_GS_SET_XYZ((x + sizeX) * 16, DEFAULT_SCREEN_HEIGHT * 16, 0));
+                }
+                else
+                {
+                    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV,
+                                                SCE_GS_SET_UV((fU1Rand + x) * 16 + 8, (fV1Rand + fv1vShift) * 16 + 8));
+                    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(x * 16, 0, 0));
+                    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV,
+                                                SCE_GS_SET_UV((fU2Rand + (x + sizeU)) * 16 + 8,
+                                                              (fV2Rand + (DEFAULT_SCREEN_HEIGHT - fv2vShift)) * 16 + 8));
+                    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2,
+                                                SCE_GS_SET_XYZ((x + sizeX) * 16, DEFAULT_SCREEN_HEIGHT * 16, 0));
+                }
+                x += stripWidth;
+            }
+        }
+        fv1uShift += shift;
+        fv1vShift += shift;
+        fv2uShift += shift;
+        fv2vShift += shift;
     }
-
-    DrawQuadSetDefaultUVs();
-    ImmediateModeRenderStatesReStore();
+    D_0066C270 = packet;
 }
 
 void CPostEffects::FilterFX_StoreAndSetDayNightBalance()
@@ -2135,13 +2125,17 @@ void CPostEffects::Grain(int32 strengthMask, bool update)
 
 
 // The PS2's ripple: the gallery copied into the depth buffer at half brightness in 32-pixel-wide sprites, then drawn
-// back as a triangle strip of rows yoffset apart, each row's U shifted by a sine wave, blended in by strength
+// back as a triangle strip of rows yoffset apart, each row's U shifted by a sine wave, blended in by strength. Not
+// matched yet (0x0051AC90): the original keeps two induction variables for the rows' V and Y, and schedules the
+// setup registers differently
 void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, int32 strength, float speed, float freq)
 {
     RwInt32 width, format, depthFormat;
     const RwInt32 basePointer = func_0051C3C0(GetGalleryRaster(), &width, &format);
     const RwUInt32 depthBasePointer = func_0051C420(&depthFormat);
-    const RwUInt32 registerCount = (width >> 5) * 4 + 20 + (DEFAULT_SCREEN_HEIGHT / (RwInt32)yoffset + 1) * 4;
+    const RwInt32 rowHeight = yoffset;
+    const RwUInt32 registerCount = (width >> 5) * 4 + 20 + (DEFAULT_SCREEN_HEIGHT / rowHeight + 1) * 4;
+
     if (!func_0034E968(0x80000000u, registerCount + 1))
         return;
 
@@ -2184,16 +2178,16 @@ void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, in
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(col.red, col.green, col.blue, strength, 0));
 
     RwInt32 y;
-    RwInt32 screenY = 0;
+    RwInt32 row = 0;
     float xofs;
-    for (y = 0; y < DEFAULT_SCREEN_HEIGHT; y += yoffset)
+    for (y = 0; y < DEFAULT_SCREEN_HEIGHT; y += yoffset, row++)
     {
+        RwInt32 screenY = row * (RwInt32)yoffset * 16;
         xofs = xoffset * CMaths::Sin(y * freq + speed * CTimer::GetTimeInMilliseconds());
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV((RwInt32)(xoffset + xofs) * 16 + 8, screenY + 8));
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, screenY, 0));
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV((RwInt32)(width + xofs - xoffset) * 16 + 8, screenY + 8));
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(width * 16, screenY, 0));
-        screenY += (RwInt32)yoffset * 16;
     }
 
     // the last row's offset isn't scaled by xoffset, as on the PC
@@ -2202,6 +2196,183 @@ void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, in
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, y * 16, 0));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV((RwInt32)(width + xofs - xoffset) * 16 + 8, y * 16 + 8));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(width * 16, y * 16, 0));
+    D_0066C270 = packet;
+}
+
+
+// The PS2's fog override (0x0051B400, name invented): Render calls it with gPostEffectFogShade while
+// gUsePostEffectFogOverride is set. The gallery is redrawn over itself through 16-bit views, copied into the depth
+// buffer at half size and scaled back over itself, then strips of it, dropping at random speeds and swaying sideways,
+// are blended in from the sides inwards, each fainter than the last, and the screen is faded by shade. Not matched yet:
+// the scheduling of the constant register writes after the first loop differs, and the original keeps a copy of shade
+static RwInt32 *gpFogOverrideStripY;  // real name unknown: each strip's drop, counting down from 72
+static RwInt32 *gpFogOverrideStripX;  // real name unknown: each strip's random narrowing
+static RwInt32 gFogOverrideFlicker;  // real name unknown: set here, read nowhere
+static float gfFogOverrideShift = 3.0f;  // real name unknown: the strips' sideways sway, between -3 and 4
+static float gfFogOverrideShiftSpeed = 0.1f;  // real name unknown
+
+void RenderFogOverride(RwInt32 shade)
+{
+    RwInt32 width, format, depthFormat;
+    const RwInt32 basePointer = func_0051C3C0(GetGalleryRaster(), &width, &format);
+    const RwUInt32 depthBasePointer = func_0051C420(&depthFormat);
+    const RwInt32 fade = shade - 1;
+    const RwInt32 numStrips = (width / 2 - 32) / 128 + 1;
+    const RwUInt32 registerCount = (width >> 4) * 4 + 62 + numStrips * 37;
+    if (!func_0034E968(0x80000000u, registerCount + 1))
+        return;
+
+    RwUInt128 *packet = D_0066C270;
+    RwUInt128 word;
+    MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
+    *packet++ = word;
+    D_0066C8A0 = 0;
+
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, D_00667A20 | (RwUInt64(1) << 32));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYOFFSET_1, SCE_GS_SET_XYOFFSET(0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PABE, 0);
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_SCISSOR_1, SCE_GS_SET_SCISSOR(0, width - 1, 0, DEFAULT_SCREEN_HEIGHT - 1));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_COLCLAMP, 1);
+
+    // the gallery over itself in 16-pixel columns, read as PSMZ16S and written as PSMCT16S (FBMSK 0x3FFF)
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(basePointer >> 5, width >> 6, 10 /* PSMCT16S */, 0x3FFF));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEXFLUSH, 0);
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_SCISSOR_1, SCE_GS_SET_SCISSOR(0, width - 1, 0, DEFAULT_SCREEN_HEIGHT * 2 - 1));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEXA, SCE_GS_SET_TEXA(0, 0, 0x80));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX1_1, SCE_GS_SET_TEX1(0, 0, 0, 0, 0, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX0_1,
+                                SCE_GS_SET_TEX0(basePointer, width >> 6, 58 /* PSMZ16S */, 10, 10, 1, 1, 0, 0, 0, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(0, 2, 2, 2, 0x40));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 1, 0, 1, 0, 1, 0, 0));
+    for (RwInt32 i = 0; i < width >> 4; i++)
+    {
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(i * 16 * 16 + 8, 8));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(i * 16 * 16 + 8 * 16, 0, 0));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(i * 16 * 16 + 8 * 16 + 8, DEFAULT_SCREEN_HEIGHT * 2 * 16 + 8));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(i * 16 * 16 + 16 * 16, DEFAULT_SCREEN_HEIGHT * 2 * 16, 0));
+    }
+
+    // the gallery into the depth buffer, at half size
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_SCISSOR_1, SCE_GS_SET_SCISSOR(0, width - 1, 0, DEFAULT_SCREEN_HEIGHT - 1));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_FRAME_1,
+                                SCE_GS_SET_FRAME(depthBasePointer >> 5, width >> 6, format, 0xFF000000));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEXFLUSH, 0);
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX0_1,
+                                SCE_GS_SET_TEX0(basePointer, width >> 6, format, 10, 10, 0, 1, 0, 0, 0, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX1_1, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 1, 0, 0, 0, 1, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(8, 8));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(width * 16 + 8, DEFAULT_SCREEN_HEIGHT * 16 + 8));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(width / 2 * 16, DEFAULT_SCREEN_HEIGHT / 2 * 16, 0));
+
+    // back into the gallery, scaled up again over it: shifted a pixel down and right, then a pixel up and left
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(basePointer >> 5, width >> 6, format, 0xFF000000));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEXFLUSH, 0);
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX0_1,
+                                SCE_GS_SET_TEX0(depthBasePointer, width >> 6, format, 10, 10, 1, 1, 0, 0, 0, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(1, 0, 1, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 1, 0, 1, 0, 1, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(1 * 16 + 8, 1 * 16 + 8));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(2 * 16, 2 * 16, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(width / 2 * 16 + 8, DEFAULT_SCREEN_HEIGHT / 2 * 16 + 8));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ((width + 1) * 16 + 16, (DEFAULT_SCREEN_HEIGHT + 2) * 16, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(1 * 16 + 8, 1 * 16 + 8));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(width / 2 * 16 + 8, DEFAULT_SCREEN_HEIGHT / 2 * 16 + 8));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(width * 16 - 16, (DEFAULT_SCREEN_HEIGHT - 1) * 16, 0));
+
+    // a dim grey blended over the gallery, then the gallery modulated by itself
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(basePointer >> 5, width >> 6, format, 0xFF000000));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 0, 0, 1, 0, 1, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(1, 0, 2, 2, 0x20));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(16, 16, 16, 32, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(8, 8));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(width * 16 + 8, DEFAULT_SCREEN_HEIGHT * 16 + 8));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(width * 16, DEFAULT_SCREEN_HEIGHT * 16, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(0, 1, 0, 1, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX0_1,
+                                SCE_GS_SET_TEX0(basePointer, width >> 6, format, 10, 10, 1, 0, 0, 0, 0, 0, 1));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 1, 0, 0, 0, 1, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(255, 255, 255, 128, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(8, 8));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(width * 16 + 8, DEFAULT_SCREEN_HEIGHT * 16 + 8));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(width * 16, DEFAULT_SCREEN_HEIGHT * 16, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX0_1,
+                                SCE_GS_SET_TEX0(basePointer, width >> 6, format, 10, 10, 1, 0, 0, 0, 0, 0, 1));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX1_1, SCE_GS_SET_TEX1(0, 0, 0, 0, 0, 0, 0));
+
+    const RwInt32 numDrops = width / 32 / 2 + 1;
+    gfFogOverrideShift += gfFogOverrideShiftSpeed;
+    if (gfFogOverrideShift > 4.0f || gfFogOverrideShift < -3.0f)
+        gfFogOverrideShiftSpeed = -gfFogOverrideShiftSpeed;
+
+    if (gpFogOverrideStripY == NULL)
+    {
+        gpFogOverrideStripY = new RwInt32[numDrops];
+        gpFogOverrideStripX = new RwInt32[numDrops];
+        for (RwInt32 i = 0; i < numDrops; i++)
+        {
+            gpFogOverrideStripY[i] = 0;
+            gpFogOverrideStripX[i] = 0;
+        }
+    }
+
+    for (RwInt32 i = 0; i < numDrops; i++)
+    {
+        gpFogOverrideStripY[i] -= rand() & 11;
+        if (gpFogOverrideStripY[i] < 0)
+        {
+            gpFogOverrideStripY[i] = 72;
+            gpFogOverrideStripX[i] = rand() & 10;
+            if (i == 0)
+                gFogOverrideFlicker = (gFogOverrideFlicker & 1) + (rand() & 1);
+        }
+    }
+
+    // the strips, from the sides in, each darker than the last
+    RwInt32 strip = 0;
+    RwInt32 halfWidth = width / 2;
+    for (RwInt32 x = 32; x < halfWidth; x += 128)
+    {
+        shade = MIN(MAX(64, shade - 48), 255);
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(4, 0, 1, 0, 1, 0, 1, 0, 0));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(0, 2, 2, 0, shade >> 1));
+        RwInt32 row = 0;
+        for (RwInt32 y = 0; y < DEFAULT_SCREEN_HEIGHT; y += 72)
+        {
+            RwInt32 shift;
+            if ((row & 1) == 0)
+                shift = -gfFogOverrideShift;
+            else
+                shift = (row & 1) * gfFogOverrideShift;
+            row++;
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(100, 100, 100, shade, 0));
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(x * 16 + 8, (y + gpFogOverrideStripY[strip]) * 16 + 8));
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2,
+                                        SCE_GS_SET_XYZ((x - shift + 1) * 16, (y + gpFogOverrideStripY[strip]) * 16, 0x1000));
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV,
+                                        SCE_GS_SET_UV((width - x - gpFogOverrideStripX[strip]) * 16 + 8,
+                                                      (y + gpFogOverrideStripY[strip]) * 16 + 8));
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2,
+                                        SCE_GS_SET_XYZ((width - x - shift + 1 - gpFogOverrideStripX[strip]) * 16,
+                                                       (y + gpFogOverrideStripY[strip]) * 16, 0x1000));
+        }
+        strip++;
+    }
+
+    // and the screen faded by shade
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 0, 0, 1, 0, 0, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(0, 2, 2, 1, fade));
+    RwInt32 grey = fade * 0.1f;
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(grey, grey, grey, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(8, 8));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, 0, 0));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(width * 16 + 8, DEFAULT_SCREEN_HEIGHT * 16 + 8));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(width * 16, DEFAULT_SCREEN_HEIGHT * 16, 0));
     D_0066C270 = packet;
 }
 

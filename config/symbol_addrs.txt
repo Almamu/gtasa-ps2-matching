@@ -439,6 +439,9 @@ RenderPostWorldFilter__Fv = 0x005138A0; // type:func (invented name)
 RestorePostEffectRenderState__Fv = 0x00515F40; // type:func (invented name)
 CCTV__12CPostEffectsFv = 0x00518950; // type:func
 Fog__12CPostEffectsFv = 0x00518BC0; // type:func
+Radiosity__12CPostEffectsFiiii = 0x00517B80; // type:func
+UnderWaterRipple__12CPostEffectsF6RwRGBAffiff = 0x0051AC90; // type:func
+RenderFogOverride__Fi = 0x0051B400; // type:func (invented name)
 
 // The main constructor-table entry at 0x0065B69C copies the two PostEffects defaults.
 __sinit_PostEffects.cpp = 0x0065ACA0; // type:func

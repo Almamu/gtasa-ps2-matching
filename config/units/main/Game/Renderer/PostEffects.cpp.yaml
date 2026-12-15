@@ -11,6 +11,7 @@ matched:
 - Fog__12CPostEffectsFv
 - Grain__12CPostEffectsFib
 - HeatHazeFXInit__12CPostEffectsFv
+- HeatHazeFX__12CPostEffectsFfb
 - ImmediateModeFilterStuffInitialize__12CPostEffectsFv
 - ImmediateModeRenderStatesReStore__12CPostEffectsFv
 - ImmediateModeRenderStatesSet__12CPostEffectsFv
@@ -32,6 +33,7 @@ matched:
 - ScriptNightVisionSwitch__12CPostEffectsFb
 - ScriptResetForEffects__12CPostEffectsFv
 - SetFilterMainColour__12CPostEffectsFP8RwRaster6RwRGBA
+- SpeedFX__12CPostEffectsFf
 - Update__12CPostEffectsFv
 - __sinit_PostEffects.cpp
 - m_DarknessFilterAlpha__12CPostEffects
