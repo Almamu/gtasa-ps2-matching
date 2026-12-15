@@ -412,7 +412,21 @@ def prepare_gcc_object(path: Path) -> None:
         and obj.sections[section][2] & SHF_ALLOC
         and obj.sections[section][5] == 4
     ]
-    named_sections = jump_tables + small_data_words + sorted({section for section, _ in literal_loads.values()})
+    # EE GCC puts a file's string literals together in its plain .rodata, which only its section symbol names
+    # (Metrowerks gives each one a @N of its own). The game's link keeps that section as it is, so an object over
+    # all of it lets the unit place the strings at their address like any constant: code refers to it by the
+    # string's offset, the addend. (Not one with relocations of its own, a jump table's: those are above.)
+    relocated = {rel[7] for rel in obj.sections if rel[1] == SHT_REL and rel[5]}
+    string_pools = [
+        section for section in section_symbols
+        if section not in owners and section not in relocated
+        and obj.section_name(section) == ".rodata"
+        and obj.sections[section][1] == SHT_PROGBITS
+        and obj.sections[section][2] == SHF_ALLOC
+        and obj.sections[section][5]
+    ]
+    named_sections = jump_tables + small_data_words + sorted({section for section, _ in literal_loads.values()}) + \
+        string_pools
     named_indices = {}
     if named_sections:
         strtab = obj.sections[symtab[6]]
