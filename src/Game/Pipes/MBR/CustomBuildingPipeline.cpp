@@ -237,7 +237,10 @@ RwBool BuildingBridgeCallBack(RxPS2AllPipeData *pData)
 
     BuildingBridgeMaterial(pData);
     BuildingBridgeCameraSwitch();
-    return BuildingBridgeFinish(pData);
+    BuildingBridgeClipping(pData);
+    pData->vu1CodeIndex = 0;
+    BuildingBridgeCode(pData);
+    return BuildingBridgeEnd(pData);
 }
 
 // The building material pipeline's instance callback (the third callback of the template at 0x008A2F70): the mesh's

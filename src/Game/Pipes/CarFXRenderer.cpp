@@ -241,7 +241,10 @@ RwBool CarFxBridgeCallBack(RxPS2AllPipeData *pData)
     }
 
     BuildingBridgeMaterial(pData);
-    return BuildingBridgeFinish(pData);
+    BuildingBridgeClipping(pData);
+    pData->vu1CodeIndex = 0;
+    BuildingBridgeCode(pData);
+    return BuildingBridgeEnd(pData);
 }
 
 // the materials' PDS pipeline (0x66C7F4), which CreatePipe builds ahead of ObjPipeline. Name invented

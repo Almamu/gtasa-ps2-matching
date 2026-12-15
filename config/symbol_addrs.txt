@@ -558,6 +558,15 @@ PS2SpriteQuadsAlternateInstance__FP17PS2SpriteMeshDataPPv = 0x004AC0B0; // type:
 PS2SpriteQuadsAlternateWritePacket__Fv = 0x004AC210; // type:func (invented name)
 PS2SpriteQuadsInstance__FP17PS2SpriteMeshDataPPv = 0x004ACCC0; // type:func (invented name)
 PS2SpriteQuadsWritePacket__Fv = 0x004ACDC0; // type:func (invented name)
+
+// The sprite pipelines' bridge callbacks.
+PS2Sprite2dBridgeCallBack__FP16RxPS2AllPipeData = 0x003C3930; // type:func (invented name)
+PS2SpriteQuadsAlternateBridgeCallBack__FP16RxPS2AllPipeData = 0x004AC2C0; // type:func (invented name)
+PS2SpriteQuadsBridgeCallBack__FP16RxPS2AllPipeData = 0x004ACEA0; // type:func (invented name)
+PS2TexturedTrianglesBridgeCallBack__FP16RxPS2AllPipeData = 0x004B0CA0; // type:func (invented name)
+PS2SpriteCornersBridgeCallBack__FP16RxPS2AllPipeData = 0x0058CD40; // type:func (invented name)
+PS2SpriteBridgeCallBack__FP16RxPS2AllPipeData = 0x0058D930; // type:func (invented name)
+PS2TexturedTrianglesAlternateBridgeCallBack__FP16RxPS2AllPipeData = 0x005A17F0; // type:func (invented name)
 PS2TexturedTrianglesInstance__FP17PS2SpriteMeshDataPPv = 0x004B0A60; // type:func (invented name)
 PS2TexturedTrianglesWritePacket__Fv = 0x004B0BA0; // type:func (invented name)
 

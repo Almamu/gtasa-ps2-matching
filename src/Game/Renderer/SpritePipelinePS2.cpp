@@ -1,5 +1,8 @@
 #include "PS2Im3D.h"
 #include "../RwStuff/PS2GSState.h"
+#include "../Pipes/MBR/PS2BuildingBridge.h"
+#include <eestruct.h>
+#include <libgraph.h>
 
 // The PS2All instancing callbacks read the mesh pointer at offset 0x2C.
 struct PS2SpriteMeshData
@@ -303,7 +306,32 @@ static inline RwUInt64 GifPackedTag(RwUInt64 primitive, RwUInt32 registerCount)
 }
 #pragma pop
 
-// The sprite-corners bridge at 0x0058CD40 uses a triangle GIF tag with optional fog. The name is inferred.
+// The sprite pipelines' bridge callbacks (the fourth callback of the templates in AtomicMaterialPipelines_overlay.cpp)
+// write the pipeline's packet header, then RenderWare's default bridge (PS2BuildingBridge.h) for a plain grey
+// material. Each one sets its resource entry's clear count to 1 first, so the end of the uploads never hands the
+// entry to func_0034FA68 (the immediate-mode instance data is presumably made again for every batch)
+static inline void SpriteBridgeMaterialColour(RxPS2AllPipeData *pData)
+{
+    pData->matCol.red = pData->matCol.green = pData->matCol.blue = 128;
+    pData->matCol.alpha = 254;
+}
+
+// start the VIF uploads
+static inline void SpriteBridgeStartUploads()
+{
+    RwUInt32 numInitialQW = 15;
+    RwUInt32 numExtraQW = 1;
+    func_0034E968(0, numInitialQW + 2 + numExtraQW);
+    if (numInitialQW)
+    {
+        RwUInt128 ltmp;
+        RwUInt64 tmp = (1 << 28) | (RwUInt64)numInitialQW;
+        MAKE128(ltmp, 0L, tmp);
+        ADD_TO_PKT(ltmp);
+    }
+}
+
+// The sprite-corners bridge (0x0058CD40) starts with this triangle GIF tag with optional fog. The name is inferred.
 RwBool8 PS2SpriteCornersWritePacket()
 {
     const RwBool8 available = func_0034E968(0, 3);
@@ -329,6 +357,26 @@ RwBool8 PS2SpriteCornersWritePacket()
         D_0066C270++;
     }
     return available;
+}
+
+// Registered by the sprite-corners material pipeline (0x008975C0). Name invented
+RwBool PS2SpriteCornersBridgeCallBack(RxPS2AllPipeData *pData)
+{
+    PS2SpriteCornersWritePacket();
+    SpriteBridgeMaterialColour(pData);
+    BuildingBridgeTexture(pData);
+    // alpha test: pass from 0x40 up, the rest only writes the frame buffer
+    RwUInt32 alphaTest = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GEQUAL, 0x40, SCE_GS_AFAIL_FB_ONLY, 0, 0, 0, 0);
+    skyTest_1 = (skyTest_1 & ~0xFFFF) | alphaTest;
+    SpriteBridgeStartUploads();
+    BuildingBridgeMaterial(pData);
+    BuildingBridgeClipping(pData);
+    // the second VU1 code for the render function's alternate state
+    pData->vu1CodeIndex = D_0066CB8C;
+    BuildingBridgeCode(pData);
+    RwResEntry *pEntry = *pData->cacheEntryRef;
+    ((PS2AllResEntryHeader *)(pEntry + 1))->clrCnt = 1;
+    return BuildingBridgeEnd(pData);
 }
 
 RwBool8 PS2TexturedTrianglesAlternateWritePacket()
@@ -358,7 +406,31 @@ RwBool8 PS2TexturedTrianglesAlternateWritePacket()
     return available;
 }
 
-// The bridge at 0x58D930 submits a seven-register GIF tag for sprite quads.
+// Registered by the alternate textured triangle material pipeline (0x00898700). Name invented
+RwBool PS2TexturedTrianglesAlternateBridgeCallBack(RxPS2AllPipeData *pData)
+{
+    PS2TexturedTrianglesAlternateWritePacket();
+    SpriteBridgeMaterialColour(pData);
+    BuildingBridgeTexture(pData);
+    // RenderWare's GIF tag and colour scale without the texture: the packet header gives the triangles' primitive
+    skyPrim_State &= ~0x10;
+    SpriteBridgeStartUploads();
+    BuildingBridgeMaterial(pData);
+    BuildingBridgeClipping(pData);
+    pData->vu1CodeIndex = 0;
+    BuildingBridgeCode(pData);
+    RwResEntry *pEntry = *pData->cacheEntryRef;
+    ((PS2AllResEntryHeader *)(pEntry + 1))->clrCnt = 1;
+    BuildingBridgeEnd(pData);
+    // the texture bit back as the render function found it
+    if (D_00668E88)
+        skyPrim_State |= 0x10;
+    else
+        skyPrim_State &= ~0x10;
+    return TRUE;
+}
+
+// The sprite bridge (0x58D930) starts with this seven-register GIF tag for sprite quads.
 RwBool8 PS2SpriteWritePacket()
 {
     const RwBool8 available = func_0034E968(0, 3);
@@ -378,6 +450,25 @@ RwBool8 PS2SpriteWritePacket()
         D_0066C270++;
     }
     return available;
+}
+
+// Registered by the sprite material pipeline (0x00896CB0). Name invented
+RwBool PS2SpriteBridgeCallBack(RxPS2AllPipeData *pData)
+{
+    PS2SpriteWritePacket();
+    SpriteBridgeMaterialColour(pData);
+    BuildingBridgeTexture(pData);
+    // alpha test: pass from 0x40 up, the rest only writes the frame buffer
+    RwUInt32 alphaTest = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GEQUAL, 0x40, SCE_GS_AFAIL_FB_ONLY, 0, 0, 0, 0);
+    skyTest_1 = (skyTest_1 & ~0xFFFF) | alphaTest;
+    SpriteBridgeStartUploads();
+    BuildingBridgeMaterial(pData);
+    BuildingBridgeClipping(pData);
+    pData->vu1CodeIndex = 0;
+    BuildingBridgeCode(pData);
+    RwResEntry *pEntry = *pData->cacheEntryRef;
+    ((PS2AllResEntryHeader *)(pEntry + 1))->clrCnt = 1;
+    return BuildingBridgeEnd(pData);
 }
 
 extern const PS2TexturedTriangle *D_0066C5E4;
@@ -693,6 +784,34 @@ RwBool8 PS2TexturedTrianglesWritePacket()
     return available;
 }
 
+// Registered by the textured triangle material pipeline (0x00898130). Name invented
+RwBool PS2TexturedTrianglesBridgeCallBack(RxPS2AllPipeData *pData)
+{
+    PS2TexturedTrianglesWritePacket();
+    SpriteBridgeMaterialColour(pData);
+    BuildingBridgeTexture(pData);
+    // RenderWare's GIF tag and colour scale without the texture: the packet header gives the triangles' primitive
+    skyPrim_State &= ~0x10;
+    SpriteBridgeStartUploads();
+    BuildingBridgeMaterial(pData);
+    BuildingBridgeClipping(pData);
+    // the second VU1 code: the fogging one
+    if (D_0066C5E8)
+        pData->vu1CodeIndex = 1;
+    else
+        pData->vu1CodeIndex = 0;
+    BuildingBridgeCode(pData);
+    RwResEntry *pEntry = *pData->cacheEntryRef;
+    ((PS2AllResEntryHeader *)(pEntry + 1))->clrCnt = 1;
+    BuildingBridgeEnd(pData);
+    // the texture bit back as the render function found it
+    if (D_006680BC)
+        skyPrim_State |= 0x10;
+    else
+        skyPrim_State &= ~0x10;
+    return TRUE;
+}
+
 RwBool8 PS2Sprite2dWritePacket()
 {
     const RwBool8 available = func_0034E968(0, 3);
@@ -716,6 +835,23 @@ RwBool8 PS2Sprite2dWritePacket()
     return available;
 }
 
+// Registered by the screen-sprite material pipeline (0x00896860). Name invented
+RwBool PS2Sprite2dBridgeCallBack(RxPS2AllPipeData *pData)
+{
+    PS2Sprite2dWritePacket();
+    SpriteBridgeMaterialColour(pData);
+    BuildingBridgeTexture(pData);
+    SpriteBridgeStartUploads();
+    BuildingBridgeMaterial(pData);
+    BuildingBridgeClipping(pData);
+    // the second VU1 code for the render function's alternate state
+    pData->vu1CodeIndex = D_0066C478;
+    BuildingBridgeCode(pData);
+    RwResEntry *pEntry = *pData->cacheEntryRef;
+    ((PS2AllResEntryHeader *)(pEntry + 1))->clrCnt = 1;
+    return BuildingBridgeEnd(pData);
+}
+
 RwBool8 PS2SpriteQuadsAlternateWritePacket()
 {
     const RwBool available = func_0034E968(0, 3);
@@ -737,6 +873,22 @@ RwBool8 PS2SpriteQuadsAlternateWritePacket()
         D_0066C270++;
     }
     return available;
+}
+
+// Registered by the alternate sprite-quad material pipeline (0x00897B80). Name invented
+RwBool PS2SpriteQuadsAlternateBridgeCallBack(RxPS2AllPipeData *pData)
+{
+    PS2SpriteQuadsAlternateWritePacket();
+    SpriteBridgeMaterialColour(pData);
+    BuildingBridgeTexture(pData);
+    SpriteBridgeStartUploads();
+    BuildingBridgeMaterial(pData);
+    BuildingBridgeClipping(pData);
+    pData->vu1CodeIndex = 0;
+    BuildingBridgeCode(pData);
+    RwResEntry *pEntry = *pData->cacheEntryRef;
+    ((PS2AllResEntryHeader *)(pEntry + 1))->clrCnt = 1;
+    return BuildingBridgeEnd(pData);
 }
 
 RwBool8 PS2SpriteQuadsWritePacket()
@@ -764,6 +916,26 @@ RwBool8 PS2SpriteQuadsWritePacket()
         D_0066C270++;
     }
     return available;
+}
+
+// Registered by the sprite-quad material pipeline (0x008970F0). Name invented
+RwBool PS2SpriteQuadsBridgeCallBack(RxPS2AllPipeData *pData)
+{
+    PS2SpriteQuadsWritePacket();
+    SpriteBridgeMaterialColour(pData);
+    BuildingBridgeTexture(pData);
+    SpriteBridgeStartUploads();
+    BuildingBridgeMaterial(pData);
+    BuildingBridgeClipping(pData);
+    // the second VU1 code: the fogging one
+    if (D_0066C5D4)
+        pData->vu1CodeIndex = 1;
+    else
+        pData->vu1CodeIndex = 0;
+    BuildingBridgeCode(pData);
+    RwResEntry *pEntry = *pData->cacheEntryRef;
+    ((PS2AllResEntryHeader *)(pEntry + 1))->clrCnt = 1;
+    return BuildingBridgeEnd(pData);
 }
 
 // The immediate-mode setup initializes a one-mesh cache (0x394EE0).

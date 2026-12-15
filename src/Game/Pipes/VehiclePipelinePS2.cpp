@@ -495,7 +495,10 @@ colourDone:
     }
 
     BuildingBridgeMaterial(pData);
-    return BuildingBridgeFinish(pData);
+    BuildingBridgeClipping(pData);
+    pData->vu1CodeIndex = 0;
+    BuildingBridgeCode(pData);
+    return BuildingBridgeEnd(pData);
 }
 
 // The vehicle environment-map material pipelines' bridge callback (CVCarEnvMapPipe and CVCarEnvMapUV2Pipe, the

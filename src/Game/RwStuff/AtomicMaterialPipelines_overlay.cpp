@@ -111,6 +111,7 @@ bool InitialiseAtomicMaterialPipelines()
 }
 
 struct PS2SpriteMeshData;
+struct RxPS2AllPipeData;
 
 RwBool PS2Sprite2dInstance(PS2SpriteMeshData *pData, void **pClusters);
 extern "C" RxNodeDefinition *func_00395758();
@@ -120,15 +121,15 @@ extern "C" void func_00395AE0(RxPipelineNode *, RwUInt32);
 extern "C" void func_00395B10(RxPipelineNode *, const RwUInt32 **, RwUInt32);
 extern "C" void func_00395B90(RxPipelineNode *, RwUInt32, void *);
 extern "C" RwBool func_00394E38(void *);
-extern "C" RwBool func_003C3930(void *);
+RwBool PS2Sprite2dBridgeCallBack(RxPS2AllPipeData *pData);
 RwBool PS2SpriteInstance(PS2SpriteMeshData *pData, void **pClusters);
-extern "C" RwBool func_0058D930(void *);
+RwBool PS2SpriteBridgeCallBack(RxPS2AllPipeData *pData);
 RwBool PS2SpriteQuadsInstance(PS2SpriteMeshData *pData, void **pClusters);
-extern "C" RwBool func_004ACEA0(void *);
+RwBool PS2SpriteQuadsBridgeCallBack(RxPS2AllPipeData *pData);
 RwBool PS2SpriteCornersInstance(PS2SpriteMeshData *, void **);
-extern "C" RwBool func_0058CD40(void *);
+RwBool PS2SpriteCornersBridgeCallBack(RxPS2AllPipeData *pData);
 RwBool PS2SpriteQuadsAlternateInstance(PS2SpriteMeshData *pData, void **pClusters);
-extern "C" RwBool func_004AC2C0(void *);
+RwBool PS2SpriteQuadsAlternateBridgeCallBack(RxPS2AllPipeData *pData);
 
 extern const PS2MaterialCluster D_00601530;
 extern const PS2MaterialCluster D_00601570;
@@ -227,7 +228,7 @@ extern "C" RxPipeline *func_00896860()
         func_00395B90(pNode, 1, NULL);
         func_00395B90(pNode, 2, reinterpret_cast<void *>(func_00394E38));
         func_00395B90(pNode, 3, reinterpret_cast<void *>(PS2Sprite2dInstance));
-        func_00395B90(pNode, 4, reinterpret_cast<void *>(func_003C3930));
+        func_00395B90(pNode, 4, reinterpret_cast<void *>(PS2Sprite2dBridgeCallBack));
     }
     return pPipeline;
 }
@@ -271,7 +272,7 @@ extern "C" RxPipeline *func_00896CB0()
         func_00395B90(pNode, 1, NULL);
         func_00395B90(pNode, 2, reinterpret_cast<void *>(func_00394E38));
         func_00395B90(pNode, 3, reinterpret_cast<void *>(PS2SpriteInstance));
-        func_00395B90(pNode, 4, reinterpret_cast<void *>(func_0058D930));
+        func_00395B90(pNode, 4, reinterpret_cast<void *>(PS2SpriteBridgeCallBack));
     }
     return pPipeline;
 }
@@ -318,7 +319,7 @@ extern "C" RxPipeline *func_008970F0()
         func_00395B90(pNode, 1, NULL);
         func_00395B90(pNode, 2, reinterpret_cast<void *>(func_00394E38));
         func_00395B90(pNode, 3, reinterpret_cast<void *>(PS2SpriteQuadsInstance));
-        func_00395B90(pNode, 4, reinterpret_cast<void *>(func_004ACEA0));
+        func_00395B90(pNode, 4, reinterpret_cast<void *>(PS2SpriteQuadsBridgeCallBack));
     }
     return pPipeline;
 }
@@ -372,7 +373,7 @@ extern "C" RxPipeline *func_008975C0()
         func_00395B90(pNode, 1, NULL);
         func_00395B90(pNode, 2, reinterpret_cast<void *>(func_00394E38));
         func_00395B90(pNode, 3, reinterpret_cast<void *>(PS2SpriteCornersInstance));
-        func_00395B90(pNode, 4, reinterpret_cast<void *>(func_0058CD40));
+        func_00395B90(pNode, 4, reinterpret_cast<void *>(PS2SpriteCornersBridgeCallBack));
     }
     return pPipeline;
 }
@@ -424,7 +425,7 @@ extern "C" RxPipeline *func_00897B80()
         func_00395B90(pNode, 1, NULL);
         func_00395B90(pNode, 2, reinterpret_cast<void *>(func_00394E38));
         func_00395B90(pNode, 3, reinterpret_cast<void *>(PS2SpriteQuadsAlternateInstance));
-        func_00395B90(pNode, 4, reinterpret_cast<void *>(func_004AC2C0));
+        func_00395B90(pNode, 4, reinterpret_cast<void *>(PS2SpriteQuadsAlternateBridgeCallBack));
     }
     return pPipeline;
 }
@@ -441,8 +442,8 @@ extern const RwUInt32 *D_0064B520[];
 
 RwBool PS2TexturedTrianglesInstance(PS2SpriteMeshData *, void **);
 RwBool PS2TexturedTrianglesAlternateInstance(PS2SpriteMeshData *, void **);
-extern "C" RwBool func_004B0CA0(void *);
-extern "C" RwBool func_005A17F0(void *);
+RwBool PS2TexturedTrianglesBridgeCallBack(RxPS2AllPipeData *pData);
+RwBool PS2TexturedTrianglesAlternateBridgeCallBack(RxPS2AllPipeData *pData);
 
 static inline void SetMaterialAuxiliaryClusterFlags(PS2MaterialCluster &cluster)
 {
@@ -510,7 +511,7 @@ extern "C" RxPipeline *func_00898130()
         func_00395B90(pNode, 1, NULL);
         func_00395B90(pNode, 2, reinterpret_cast<void *>(func_00394E38));
         func_00395B90(pNode, 3, reinterpret_cast<void *>(PS2TexturedTrianglesInstance));
-        func_00395B90(pNode, 4, reinterpret_cast<void *>(func_004B0CA0));
+        func_00395B90(pNode, 4, reinterpret_cast<void *>(PS2TexturedTrianglesBridgeCallBack));
     }
     return pPipeline;
 }
@@ -579,7 +580,7 @@ extern "C" RxPipeline *func_00898700()
         func_00395B90(pNode, 1, NULL);
         func_00395B90(pNode, 2, reinterpret_cast<void *>(func_00394E38));
         func_00395B90(pNode, 3, reinterpret_cast<void *>(PS2TexturedTrianglesAlternateInstance));
-        func_00395B90(pNode, 4, reinterpret_cast<void *>(func_005A17F0));
+        func_00395B90(pNode, 4, reinterpret_cast<void *>(PS2TexturedTrianglesAlternateBridgeCallBack));
     }
     return pPipeline;
 }

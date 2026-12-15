@@ -596,5 +596,8 @@ RwBool BuildingDayNightBridgeCallBack(RxPS2AllPipeData *pData)
 
     BuildingBridgeMaterial(pData);
     BuildingBridgeCameraSwitch();
-    return BuildingBridgeFinish(pData);
+    BuildingBridgeClipping(pData);
+    pData->vu1CodeIndex = 0;
+    BuildingBridgeCode(pData);
+    return BuildingBridgeEnd(pData);
 }
