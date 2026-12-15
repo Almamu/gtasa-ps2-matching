@@ -84,7 +84,9 @@ private:
     tIOPAudioRPCData *m_pStatus;  // 0x9738: name invented
 
 public:
-    CAEAudioHardware();
+    // empty on the PS2, where Initialise sets everything up: AEAudioHardwarePS2.cpp's static initialiser (0x65AD30)
+    // is empty
+    CAEAudioHardware() {}
     ~CAEAudioHardware() {}
     Bool8 Initialise();
     void Service();
