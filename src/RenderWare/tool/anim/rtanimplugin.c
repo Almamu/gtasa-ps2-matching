@@ -9,7 +9,7 @@ extern RwInt32 RtAnimInterpolatorInfoBlockNumEntries;
 extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
     RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 
-enum { rwMEMHINTDUR_GLOBAL = 0x40000, rwID_ANIMTOOLKIT = 0x1B7 };
+enum { rwMEMHINTDUR_GLOBAL = 0x40000, rwMEMHINTDUR_EVENT = 0x30000, rwID_ANIMTOOLKIT = 0x1B7 };
 
 void RtAnimAnimationFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
 {
@@ -52,13 +52,6 @@ RwBool RtAnimInitialize(void)
     return result;
 }
 
-RwBool RtAnimAnimationDestroy(RtAnimAnimation *animation)
-{
-    RwFree(animation);
-
-    return TRUE;
-}
-
 /* The interpolation schemes live in the toolkit's static table at 0x00835F28. */
 extern RtAnimInterpolatorInfo D_00835F28[];
 extern RwInt32 func_003331D8(RwInt32 code, ...);
@@ -68,7 +61,8 @@ enum
 {
     rtANIMMAXINTERPOLATORS = 16,
     E_RT_ANIM_INTERP_IDINUSE = 0,
-    E_RT_ANIM_INTERP_BLOCKFULL = 1
+    E_RT_ANIM_INTERP_BLOCKFULL = 1,
+    E_RT_ANIM_INTERP_IDUNKNOWN = 2
 };
 
 #define SetAnimError(code) \
@@ -104,3 +98,60 @@ RwBool RtAnimRegisterInterpolationScheme(RtAnimInterpolatorInfo *interpInfo)
     SetAnimError(E_RT_ANIM_INTERP_BLOCKFULL);
     return FALSE;
 }
+
+RtAnimInterpolatorInfo *RtAnimGetInterpolatorInfo(RwInt32 typeID)
+{
+    RwInt32 i;
+
+    for (i = 0; i < RtAnimInterpolatorInfoBlockNumEntries; i++)
+    {
+        if (D_00835F28[i].typeID == typeID)
+        {
+            return &D_00835F28[i];
+        }
+    }
+
+    SetAnimError(E_RT_ANIM_INTERP_IDUNKNOWN);
+    return NULL;
+}
+
+RtAnimAnimation *RtAnimAnimationCreate(RwInt32 typeID, RwInt32 numFrames, RwInt32 flags, RwReal duration)
+{
+    RtAnimAnimation *pAnimation;
+    RtAnimInterpolatorInfo *interpInfo;
+
+    interpInfo = RtAnimGetInterpolatorInfo(typeID);
+    if (!interpInfo)
+    {
+        return NULL;
+    }
+
+    pAnimation = (RtAnimAnimation *)RwMalloc(sizeof(RtAnimAnimation) + numFrames * interpInfo->animKeyFrameSize +
+                                                 interpInfo->customDataSize,
+                                             rwMEMHINTDUR_EVENT | rwID_ANIMANIMATION);
+
+    pAnimation->numFrames = numFrames;
+    pAnimation->duration = duration;
+    pAnimation->flags = flags;
+    pAnimation->interpInfo = interpInfo;
+    pAnimation->pFrames = pAnimation + 1;
+
+    if (interpInfo->customDataSize > 0)
+    {
+        pAnimation->customData = (RwUInt8 *)pAnimation->pFrames + numFrames * interpInfo->animKeyFrameSize;
+    }
+    else
+    {
+        pAnimation->customData = NULL;
+    }
+
+    return pAnimation;
+}
+
+RwBool RtAnimAnimationDestroy(RtAnimAnimation *animation)
+{
+    RwFree(animation);
+
+    return TRUE;
+}
+

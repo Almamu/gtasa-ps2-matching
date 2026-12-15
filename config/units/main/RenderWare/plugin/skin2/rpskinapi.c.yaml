@@ -5,6 +5,7 @@ matched:
 - RpSkinAtomicGetHAnimHierarchy
 - RpSkinAtomicGetType
 - RpSkinAtomicSetHAnimHierarchy
+- RpSkinAtomicSetType
 - RpSkinCreate
 - RpSkinDestroy
 - RpSkinGeometryGetSkin
@@ -39,5 +40,8 @@ matched:
 - _rpSkinSplitDataStreamGetSize
 - _rpSkinSplitDataStreamRead
 - _rpSkinSplitDataStreamWrite
+- func_00373D00
 - func_00374AC8
+- func_00374C20
+- func_00374CF0
 - func_003753F8

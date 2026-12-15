@@ -7,6 +7,40 @@ enum { rwMEMHINTDUR_EVENT = 0x30000 };
 extern RwBool RtAnimInterpolatorSubAnimTime(RtAnimInterpolator *interp, RwReal time);
 extern RwBool RtAnimInterpolatorAddAnimTime(RtAnimInterpolator *interp, RwReal time);
 
+/* The interpolation schemes live in the toolkit's static table at 0x00835F28. */
+extern RtAnimInterpolatorInfo D_00835F28[];
+extern RwInt32 RtAnimInterpolatorInfoBlockNumEntries;
+extern RwInt32 func_003331D8(RwInt32 code, ...);
+extern RwError *func_003332A0(RwError *error);
+
+enum { rwID_ANIMTOOLKIT = 0x1B7, E_RT_ANIM_INTERP_IDUNKNOWN = 2 };
+
+/* RtAnimGetInterpolatorInfo (rtanimplugin.c, 0x003C0BE8) is inlined into RtAnimInterpolatorSetKeyFrameCallBacks
+ * here, so this file has its own copy (name invented). */
+static RtAnimInterpolatorInfo *GetInterpolatorInfo(RwInt32 typeID)
+{
+    RwInt32 i;
+
+    for (i = 0; i < RtAnimInterpolatorInfoBlockNumEntries; i++)
+    {
+        if (D_00835F28[i].typeID == typeID)
+        {
+            return &D_00835F28[i];
+        }
+    }
+
+    do
+    {
+        RwError error;
+
+        error.pluginID = rwID_ANIMTOOLKIT;
+        error.errorCode = func_003331D8(E_RT_ANIM_INTERP_IDUNKNOWN);
+        func_003332A0(&error);
+    } while (0);
+
+    return NULL;
+}
+
 RtAnimInterpolator *RtAnimInterpolatorCreate(RwInt32 numNodes, RwInt32 maxInterpKeyFrameSize)
 {
     void *ptr;
@@ -60,6 +94,24 @@ void RtAnimInterpolatorSetAnimCallBack(RtAnimInterpolator *anim, RtAnimCallBack 
     anim->pAnimCallBackData = data;
 }
 
+RwBool RtAnimInterpolatorSetKeyFrameCallBacks(RtAnimInterpolator *anim, RwInt32 keyFrameTypeID)
+{
+    RtAnimInterpolatorInfo *interpInfo;
+
+    interpInfo = GetInterpolatorInfo(keyFrameTypeID);
+    if (!interpInfo)
+    {
+        return FALSE;
+    }
+
+    anim->keyFrameApplyCB = interpInfo->keyFrameApplyCB;
+    anim->keyFrameBlendCB = interpInfo->keyFrameBlendCB;
+    anim->keyFrameInterpolateCB = interpInfo->keyFrameInterpolateCB;
+    anim->keyFrameAddCB = interpInfo->keyFrameAddCB;
+
+    return TRUE;
+}
+
 RwBool RtAnimInterpolatorCopy(RtAnimInterpolator *outAnim, RtAnimInterpolator *inAnim)
 {
     memcpy(outAnim + 1, inAnim + 1, outAnim->currentInterpKeyFrameSize * outAnim->numNodes);
@@ -80,6 +132,34 @@ RwBool RtAnimInterpolatorSetCurrentTime(RtAnimInterpolator *anim, RwReal time)
     else
     {
         RtAnimInterpolatorAddAnimTime(anim, offset);
+    }
+
+    return TRUE;
+}
+
+RwBool RtAnimInterpolatorBlend(RtAnimInterpolator *outAnim, RtAnimInterpolator *inAnim1, RtAnimInterpolator *inAnim2,
+                               RwReal alpha)
+{
+    RwInt32 i;
+
+    for (i = 0; i < outAnim->numNodes; i++)
+    {
+        RtAnimKeyFrameBlend(outAnim, rtANIMGETINTERPFRAME(outAnim, i), rtANIMGETINTERPFRAME(inAnim1, i),
+                            rtANIMGETINTERPFRAME(inAnim2, i), alpha);
+    }
+
+    return TRUE;
+}
+
+RwBool RtAnimInterpolatorAddTogether(RtAnimInterpolator *outAnim, RtAnimInterpolator *inAnim1,
+                                     RtAnimInterpolator *inAnim2)
+{
+    RwInt32 i;
+
+    for (i = 0; i < outAnim->numNodes; i++)
+    {
+        RtAnimKeyFrameAddTogether(outAnim, rtANIMGETINTERPFRAME(outAnim, i), rtANIMGETINTERPFRAME(inAnim1, i),
+                                  rtANIMGETINTERPFRAME(inAnim2, i));
     }
 
     return TRUE;

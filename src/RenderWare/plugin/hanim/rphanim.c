@@ -55,8 +55,6 @@ extern RtAnimInterpolator *RtAnimInterpolatorCreateSubInterpolator(RtAnimInterpo
     RwInt32 startNode, RwInt32 numNodes, RwInt32 maxInterpKeyFrameSize);
 extern void RtAnimInterpolatorDestroy(RtAnimInterpolator *anim);
 
-#define rtANIMGETINTERPFRAME(anim, index) ((void *)((RwUInt8 *)((anim) + 1) + (index) * (anim)->currentInterpKeyFrameSize))
-
 #define rpHANIMMAXSTACKDEPTH 32
 
 RpHAnimAtomicGlobalVars RpHAnimAtomicGlobals;
@@ -383,8 +381,8 @@ RpHAnimHierarchy *RpHAnimHierarchyCreate(RwInt32 numNodes, RwUInt32 *nodeFlags, 
     void *ptr;
     RwInt32 node;
 
-    pHierarchy = (RpHAnimHierarchy *)RwFreeListAlloc(RpHAnimAtomicGlobals.HAnimFreeList,
-                                                     rwMEMHINTDUR_EVENT | rwID_HANIMPLUGIN);
+    pHierarchy = (RpHAnimHierarchy *)RWSRCGLOBAL(memoryAlloc)(RpHAnimAtomicGlobals.HAnimFreeList,
+                                                              rwMEMHINTDUR_EVENT | rwID_HANIMPLUGIN);
 
     pHierarchy->currentAnim = RtAnimInterpolatorCreate(numNodes, maxInterpKeyFrameSize);
     pHierarchy->flags = flags;
@@ -673,7 +671,6 @@ RwInt32 RpHAnimIDGetIndex(RpHAnimHierarchy *hierarchy, RwInt32 ID)
     return result;
 }
 
-/* inlined into RpHAnimHierarchyUpdateMatrices, its only caller */
 static RwBool HAnimHierarchyUpdateFramesOnly(RpHAnimHierarchy *hierarchy)
 {
     RwMatrix parentStack[rpHANIMMAXSTACKDEPTH];
@@ -764,8 +761,7 @@ static RwBool HAnimHierarchyUpdateFramesOnly(RpHAnimHierarchy *hierarchy)
             {
                 nodeFrame->ltm = nodeModelMatrix;
 
-                rwObjectSetPrivateFlags(nodeFrame, (rwObjectGetPrivateFlags(nodeFrame) &
-                                                    ~(rwFRAMEPRIVATESUBTREESYNCLTM | rwFRAMEPRIVATESUBTREESYNCOBJ)) |
+                rwObjectSetPrivateFlags(nodeFrame, (rwObjectGetPrivateFlags(nodeFrame) & ~rwFRAMEPRIVATESUBTREESYNCLTM) |
                                                        rwFRAMEPRIVATESUBTREESYNCOBJ);
             }
         }
@@ -796,16 +792,14 @@ static RwBool HAnimHierarchyUpdateFramesOnly(RpHAnimHierarchy *hierarchy)
     return TRUE;
 }
 
-/* The PC SDK's version doesn't reset the node matrices to the identity in the loops, as Android's does. The SDK's
- * rphanim.obj (48 build 9044) has the game's bytes. The hierarchy's root frame is only read where the LTM is needed,
- * in each branch that sets needHierarchyLTM (ahead of the parent matrix in the last), so VC6 threads the flag away and
- * each branch jumps into the one copy of the LTM code, as in the original; the loop steps its frame, matrix and node
- * info in that order at the end of the body */
+/* The PS2 build: the root frame and the flag start NULL and FALSE, and each branch sets the flag where its
+ * statements leave it (the sub-hierarchy's and the local-space one's after or before the root frame, the world
+ * one's ahead of the parent matrix), so no two branches end alike and gcc keeps a copy in each (0x0039DA18). */
 RwBool RpHAnimHierarchyUpdateMatrices(RpHAnimHierarchy *hierarchy)
 {
     RwUInt32 flags;
-    RwBool needHierarchyLTM;
-    RwFrame *hierarchyRootFrame;
+    RwBool needHierarchyLTM = FALSE;
+    RwFrame *hierarchyRootFrame = NULL;
     RwMatrix hierarchyLTM;
     RwMatrix identity;
     RwInt32 keyFrameSize;
@@ -822,8 +816,6 @@ RwBool RpHAnimHierarchyUpdateMatrices(RpHAnimHierarchy *hierarchy)
 
     if (flags & rpHANIMHIERARCHYNOMATRICES)
         return HAnimHierarchyUpdateFramesOnly(hierarchy);
-
-    needHierarchyLTM = FALSE;
 
     if ((flags & rpHANIMHIERARCHYSUBHIERARCHY) && (hierarchy->rootParentOffset != -1))
     {
@@ -844,15 +836,15 @@ RwBool RpHAnimHierarchyUpdateMatrices(RpHAnimHierarchy *hierarchy)
 
             if (flags & rpHANIMHIERARCHYUPDATELTMS)
             {
-                hierarchyRootFrame = hierarchy->parentFrame;
                 needHierarchyLTM = TRUE;
+                hierarchyRootFrame = hierarchy->parentFrame;
             }
         }
         else
         {
             hierarchyRootFrame = hierarchy->parentFrame;
-            parentMatrix = &hierarchyLTM;
             needHierarchyLTM = TRUE;
+            parentMatrix = &hierarchyLTM;
         }
     }
 
@@ -937,8 +929,7 @@ RwBool RpHAnimHierarchyUpdateMatrices(RpHAnimHierarchy *hierarchy)
                 else
                     nodeFrame->ltm = *nodeMatrix;
 
-                rwObjectSetPrivateFlags(nodeFrame, (rwObjectGetPrivateFlags(nodeFrame) &
-                                                    ~(rwFRAMEPRIVATESUBTREESYNCLTM | rwFRAMEPRIVATESUBTREESYNCOBJ)) |
+                rwObjectSetPrivateFlags(nodeFrame, (rwObjectGetPrivateFlags(nodeFrame) & ~rwFRAMEPRIVATESUBTREESYNCLTM) |
                                                        rwFRAMEPRIVATESUBTREESYNCOBJ);
             }
         }

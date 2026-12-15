@@ -75,6 +75,14 @@ enum
     rpSKINMAXBONES = 256
 };
 
+enum
+{
+    rwLIBRARYBASEVERSION = 0x34000,
+    rwLIBRARYCURRENTVERSION = 0x36003,
+    rwPLATFORM_PS2 = 4,
+    E_RW_BADVERSION = 0x80000004u
+};
+
 extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 blockSize, RwInt32 alignment,
                                RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 
@@ -287,6 +295,35 @@ RpGeometry *RpSkinGeometrySetSkin(RpGeometry *geometry, RpSkin *skin)
     return geometry;
 }
 
+/* _rpSkinPipelinesAttach, in the PS2 pipeline file */
+extern RpAtomic *func_00375458(RpAtomic *atomic, RpSkinType type);
+extern RwInt32 RpAtomicGetPluginOffset(RwUInt32 pluginID);
+
+static inline RwBool MatfxPluginIsAttached(void)
+{
+    return RwEngineGetPluginOffset(rwID_MATERIALEFFECTSPLUGIN) != -1;
+}
+
+static inline RwBool ToonPluginIsAttached(void)
+{
+    return RwEngineGetPluginOffset(rwID_TOONPLUGIN) != -1;
+}
+
+static inline RpAtomic *SkinAtomicAttachBestPipeForAttachedPlugins(RpAtomic *atomic, RpSkinType type)
+{
+    if (!MatfxPluginIsAttached() && type == rpSKINTYPEMATFX)
+        type = rpSKINTYPEGENERIC;
+    else if (!ToonPluginIsAttached() && type == rpSKINTYPETOON)
+        type = rpSKINTYPEGENERIC;
+
+    return func_00375458(atomic, type);
+}
+
+RpAtomic *RpSkinAtomicSetType(RpAtomic *atomic, RpSkinType type)
+{
+    return SkinAtomicAttachBestPipeForAttachedPlugins(atomic, type);
+}
+
 RpSkinType RpSkinAtomicGetType(RpAtomic *atomic)
 {
     RxPipeline *pipeline = atomic->pipeline;
@@ -395,10 +432,7 @@ void *func_00374AC8(void *instance, RwInt32 offset, RwInt32 size)
     return instance;
 }
 extern RwStream *func_003742A0(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offset, RwInt32 size);
-extern RwBool func_00374C20(void *object, RwInt32 offset, RwInt32 size);
-extern RwBool func_00374CF0(void *object, RwInt32 offset, RwInt32 size, RwUInt32 extraData);
 extern RwStream *func_00373E30(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offset, RwInt32 size);
-extern RwStream *func_00373D00(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offset, RwInt32 size);
 /* _rpSkinGeometryNativeSize retains its address-based linker name. */
 RwInt32 func_003753F8(const RpGeometry *geometry)
 {
@@ -414,6 +448,293 @@ RwInt32 func_003753F8(const RpGeometry *geometry)
     size += sizeof(skin->platformData);
 
     return size + splitSize;
+}
+
+static inline RpAtomic *SkinAtomicSetup(RpAtomic *atomic, RpSkinType type)
+{
+    RpGeometry *geometry;
+
+    geometry = RpAtomicGetGeometry(atomic);
+
+    if (geometry)
+    {
+        RpSkin *skin;
+
+        skin = RpSkinGeometryGetSkin(geometry);
+
+        if (skin)
+        {
+            SkinAtomicAttachBestPipeForAttachedPlugins(atomic, type);
+        }
+    }
+
+    return atomic;
+}
+
+/* SkinAtomicAlways (name invented, from the PC build's rpskin.c) */
+RwBool func_00374C20(void *object, RwInt32 offset, RwInt32 size)
+{
+    RpSkinType type;
+    RpAtomic *atomic;
+
+    atomic = (RpAtomic *)object;
+    type = rpSKINTYPEGENERIC;
+
+    /* matfx's atomic data starts with its enabled flag (RpMatFXAtomicQueryEffects, read through the plugin offset) */
+    if (MatfxPluginIsAttached())
+    {
+        if (*RWPLUGINOFFSET(RwUInt8, atomic, RpAtomicGetPluginOffset(rwID_MATERIALEFFECTSPLUGIN)))
+            type = rpSKINTYPEMATFX;
+    }
+
+    SkinAtomicSetup(atomic, type);
+
+    return TRUE;
+}
+
+/* SkinAtomicRights (name invented, from the PC build's rpskin.c) */
+RwBool func_00374CF0(void *object, RwInt32 offset, RwInt32 size, RwUInt32 extraData)
+{
+    RpAtomic *atomic;
+    RpSkinType type;
+
+    atomic = (RpAtomic *)object;
+    type = (RpSkinType)extraData;
+
+    SkinAtomicSetup(atomic, type);
+
+    return TRUE;
+}
+
+/* The PS2 skinning code reads a vertex's bone index from the low bits of its weights: each used weight's low 10 bits
+   are replaced with (bone index + 1) * 4 (the bone remapped through the split data's matrix remap indices when the
+   skin is split) and an unused weight is cleared. The platform data counts the vertices by their number of weights. */
+#define SKINWEIGHTCOUNTS(skin) ((RwUInt32 *)(skin)->platformData)
+#define SKINWEIGHTINDEXMASK 0x3FF
+#define SKINWEIGHTSETINDEX(bits, index) (((bits) & ~SKINWEIGHTINDEXMASK) | (((index) + 1) << 2))
+
+/* _rpSkinInitialize. Not matched yet: the same code as the original but for the register allocation of the loops
+   (the original keeps each weight's bits and bone index in v1 and v0); like func_003750C0 it looks to belong to the
+   PS2 file, whose build options may differ. */
+RpGeometry *func_00374E30(RpGeometry *geometry)
+{
+    if (!(RpGeometryGetFlags(geometry) & rpGEOMETRYNATIVE))
+    {
+        RpSkin *skin;
+        RwUInt32 numVertices;
+        RwUInt32 *weights;
+        RwUInt8 *indices;
+        RwUInt32 bits;
+        RwUInt32 index;
+        RwUInt32 i;
+
+        skin = RpSkinGeometryGetSkin(geometry);
+
+        numVertices = RpGeometryGetNumVertices(geometry);
+        weights = (RwUInt32 *)skin->vertexMaps.matrixWeights;
+        indices = (RwUInt8 *)skin->vertexMaps.matrixIndices;
+
+        SKINWEIGHTCOUNTS(skin)[0] = 0;
+        SKINWEIGHTCOUNTS(skin)[1] = 0;
+        SKINWEIGHTCOUNTS(skin)[2] = 0;
+        SKINWEIGHTCOUNTS(skin)[3] = 0;
+
+        if (skin->skinSplitData.numMeshes == 0)
+        {
+            for (i = 0; i < numVertices; i++)
+            {
+                RwUInt32 *count = &SKINWEIGHTCOUNTS(skin)[0];
+
+                weights[0] = SKINWEIGHTSETINDEX(weights[0], indices[0]);
+
+                bits = weights[1] & ~SKINWEIGHTINDEXMASK;
+                index = indices[1];
+                if (((RwMatrixWeights *)weights)->w1 == 0.0f)
+                    bits = 0;
+                else
+                {
+                    bits |= (index + 1) << 2;
+                    count++;
+                }
+                weights[1] = bits;
+
+                bits = weights[2] & ~SKINWEIGHTINDEXMASK;
+                index = indices[2];
+                if (((RwMatrixWeights *)weights)->w2 == 0.0f)
+                    bits = 0;
+                else
+                {
+                    bits |= (index + 1) << 2;
+                    count++;
+                }
+                weights[2] = bits;
+
+                bits = weights[3] & ~SKINWEIGHTINDEXMASK;
+                index = indices[3];
+                if (((RwMatrixWeights *)weights)->w3 == 0.0f)
+                    bits = 0;
+                else
+                {
+                    bits |= (index + 1) << 2;
+                    count++;
+                }
+                weights[3] = bits;
+
+                (*count)++;
+
+                weights += 4;
+                indices += 4;
+            }
+        }
+        else
+        {
+            for (i = 0; i < numVertices; i++)
+            {
+                RwUInt32 *count = &SKINWEIGHTCOUNTS(skin)[0];
+
+                weights[0] = SKINWEIGHTSETINDEX(weights[0], skin->skinSplitData.matrixRemapIndices[indices[0]]);
+
+                bits = weights[1] & ~SKINWEIGHTINDEXMASK;
+                index = indices[1];
+                if (((RwMatrixWeights *)weights)->w1 == 0.0f)
+                    bits = 0;
+                else
+                {
+                    bits |= (skin->skinSplitData.matrixRemapIndices[index] + 1) << 2;
+                    count++;
+                }
+                weights[1] = bits;
+
+                bits = weights[2] & ~SKINWEIGHTINDEXMASK;
+                index = indices[2];
+                if (((RwMatrixWeights *)weights)->w2 == 0.0f)
+                    bits = 0;
+                else
+                {
+                    bits |= (skin->skinSplitData.matrixRemapIndices[index] + 1) << 2;
+                    count++;
+                }
+                weights[2] = bits;
+
+                bits = weights[3] & ~SKINWEIGHTINDEXMASK;
+                index = indices[3];
+                if (((RwMatrixWeights *)weights)->w3 == 0.0f)
+                    bits = 0;
+                else
+                {
+                    bits |= (skin->skinSplitData.matrixRemapIndices[index] + 1) << 2;
+                    count++;
+                }
+                weights[3] = bits;
+
+                (*count)++;
+
+                weights += 4;
+                indices += 4;
+            }
+        }
+    }
+
+    return geometry;
+}
+
+/* _rwStreamWriteVersionedChunkHeader */
+extern RwStream *func_00332E50(RwStream *stream, RwInt32 type, RwInt32 size, RwUInt32 version, RwUInt32 buildNum);
+
+/* _rpSkinGeometryNativeWrite (named after _rpSkinGeometryNativeRead). Not matched yet: the original has
+   func_003753F8 inlined here (and keeps its size + 16 apart from the - 12 of the chunk header), while
+   SkinGeometrySize calls it, so the two look to come from different files (the PS2 code, 0x00374E30-0x00375458,
+   built with inlining), not this one unit. */
+RwStream *func_003750C0(RwStream *stream, const RpGeometry *geometry)
+{
+    RwUInt32 platformID;
+    RwUInt32 skinInfo;
+    const RpSkin *skin;
+    RwInt32 size;
+
+    platformID = rwPLATFORM_PS2;
+
+    size = func_003753F8(geometry);
+
+    if (!func_00332E50(stream, rwID_STRUCT, size - rwCHUNKHEADERSIZE, rwLIBRARYCURRENTVERSION, 0xFFFF))
+        return NULL;
+
+    if (!func_00332F40(stream, (const RwInt32 *)&platformID, sizeof(platformID)))
+        return NULL;
+
+    skin = *RWPLUGINOFFSETCONST(RpSkin *, geometry, D_006011C0.geometryOffset);
+
+    skinInfo = ((skin->vertexMaps.maxWeights << 16) & 0xFF0000) | ((skin->boneData.numUsedBones << 8) & 0xFF00) |
+               (RwUInt8)skin->boneData.numBones;
+
+    if (!func_00332F40(stream, (const RwInt32 *)&skinInfo, sizeof(skinInfo)))
+        return NULL;
+
+    if (!RwStreamWrite(stream, skin->boneData.usedBoneList, skin->boneData.numUsedBones))
+        return NULL;
+
+    if (!RwStreamWrite(stream, skin->boneData.invBoneToSkinMat, sizeof(RwMatrix) * skin->boneData.numBones))
+        return NULL;
+
+    if (!func_00332F40(stream, (const RwInt32 *)skin->platformData, sizeof(skin->platformData)))
+        return NULL;
+
+    if (!_rpSkinSplitDataStreamWrite(stream, skin))
+        return NULL;
+
+    return stream;
+}
+
+/* SkinGeometryWrite (name invented, from the PC build's rpskin.c) */
+RwStream *func_00373D00(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offsetInObject,
+                        RwInt32 sizeInObject)
+{
+    const RpGeometry *geometry;
+    const RpSkin *skin;
+
+    geometry = (const RpGeometry *)object;
+    skin = *RWPLUGINOFFSETCONST(RpSkin *, geometry, D_006011C0.geometryOffset);
+
+    if (skin != NULL)
+    {
+        RwUInt32 skinInfo;
+        RwUInt32 numVertices;
+
+        if (!(RpGeometryGetFlags(geometry) & rpGEOMETRYNATIVE))
+        {
+            numVertices = RpGeometryGetNumVertices(geometry);
+
+            skinInfo = ((skin->vertexMaps.maxWeights << 16) & 0xFF0000) | ((skin->boneData.numUsedBones << 8) & 0xFF00) |
+                       (RwUInt8)skin->boneData.numBones;
+
+            if (!func_00332F40(stream, (RwInt32 *)&skinInfo, sizeof(RwUInt32)))
+                return NULL;
+
+            if (!RwStreamWrite(stream, skin->boneData.usedBoneList, skin->boneData.numUsedBones))
+                return NULL;
+
+            if (!func_00332F40(stream, (const RwInt32 *)skin->vertexMaps.matrixIndices, sizeof(RwUInt32) * numVertices))
+                return NULL;
+
+            if (!RwStreamWriteReal(stream, (const RwReal *)skin->vertexMaps.matrixWeights,
+                                   sizeof(RwMatrixWeights) * numVertices))
+                return NULL;
+
+            if (!RwStreamWriteReal(stream, (const RwReal *)skin->boneData.invBoneToSkinMat,
+                                   sizeof(RwMatrix) * skin->boneData.numBones))
+                return NULL;
+
+            if (!_rpSkinSplitDataStreamWrite(stream, skin))
+                return NULL;
+        }
+        else
+        {
+            if (!func_003750C0(stream, geometry))
+                return NULL;
+        }
+    }
+
+    return stream;
 }
 
 RwInt32 SkinGeometrySize(const void *object, RwInt32 offset, RwInt32 bytes)
@@ -541,14 +862,6 @@ RwStream *_rpSkinSplitDataStreamRead(RwStream *stream, RpSkin *skin)
 
 extern RwInt32 func_003331D8(RwInt32 code, ...);
 extern RwError *func_003332A0(RwError *error);
-
-enum
-{
-    rwLIBRARYBASEVERSION = 0x34000,
-    rwLIBRARYCURRENTVERSION = 0x36003,
-    rwPLATFORM_PS2 = 4,
-    E_RW_BADVERSION = 0x80000004u
-};
 
 #define SetSkinError(code) \
     do \

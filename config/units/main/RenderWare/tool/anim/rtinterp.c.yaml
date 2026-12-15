@@ -1,7 +1,9 @@
 src: src/RenderWare/tool/anim/rtinterp.c
 compiler: ee-gcc2.95.3-136
-flags: -O2 -finline-functions
+flags: -O2 -fstrict-aliasing -finline-functions -funroll-loops -freduce-all-givs
 matched:
+- RtAnimInterpolatorAddTogether
+- RtAnimInterpolatorBlend
 - RtAnimInterpolatorCopy
 - RtAnimInterpolatorCreate
 - RtAnimInterpolatorCreateSubInterpolator
@@ -9,3 +11,4 @@ matched:
 - RtAnimInterpolatorSetAnimCallBack
 - RtAnimInterpolatorSetAnimLoopCallBack
 - RtAnimInterpolatorSetCurrentTime
+- RtAnimInterpolatorSetKeyFrameCallBacks
