@@ -477,6 +477,9 @@ D_00668568 = 0x00668568;
 // two zero words after TxdLoad.cpp's numberTextures (0x667C80, -1), which then fills its asm file
 D_00667C84 = 0x00667C84;
 
+// a zero word after ps2allmaterial.c's "PS2" (0x667C50, the last of its .sdata strings), which then fills its asm file
+D_00667C58 = 0x00667C58;
+
 // Two zero words after the occluder list heads and before RenderWare's animation settings.
 D_00667D00 = 0x00667D00;
 

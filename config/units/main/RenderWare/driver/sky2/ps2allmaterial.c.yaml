@@ -3,6 +3,7 @@ compiler: ee-gcc2.95.3-136
 flags: -O2 -fstrict-aliasing -finline-functions -funroll-loops -freduce-all-givs
 matched:
 - GetSkyMaterialVifPrograms
+- PS2AllMatProcessInitData
 - RpAtomicPS2AllClear
 - RpAtomicPS2AllFrustumTest
 - RpAtomicPS2AllGatherMeshMetrics
@@ -47,5 +48,23 @@ matched:
 - func_00395B10
 - func_00395B90
 constants:
+  PS2AllMatProcessInitData+0x1a0: 0x0064FC00
+  PS2AllMatProcessInitData+0x27c: 0x0064FCC8
+  PS2AllMatProcessInitData+0x280: 0x0064FD20
+  PS2AllMatProcessInitData+0x298: 0x00667BF8
+  PS2AllMatProcessInitData+0x2a8: 0x00667C00
+  PS2AllMatProcessInitData+0x2b8: 0x00667C08
+  PS2AllMatProcessInitData+0x2d4: 0x00667C10
+  PS2AllMatProcessInitData+0x2e4: 0x00667C18
+  PS2AllMatProcessInitData+0x300: 0x00667C20
+  PS2AllMatProcessInitData+0x324: 0x00667C28
+  PS2AllMatProcessInitData+0x334: 0x00667C30
+  PS2AllMatProcessInitData+0x344: 0x00667C38
+  PS2AllMatProcessInitData+0x354: 0x00667C40
+  PS2AllMatProcessInitData+0x388: 0x0064FCD8
+  PS2AllMatProcessInitData+0x400: 0x0064FA60
+  PS2AllMatProcessInitData+0x418: 0x0064FAE0
+  PS2AllMatProcessInitData+0x430: 0x0064FB70
   func_003954D8+0x44: 0x0064FD50
+  func_003954D8+0x74: 0x00667C50
   func_00395B90+0x24: 0x0064FD70

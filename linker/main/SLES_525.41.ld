@@ -55580,6 +55580,7 @@ SECTIONS
         build/asm/main/data/sdata/D_00667C38.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667C40.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667C50.sdata.s.o(.sdata);
+        build/asm/main/data/sdata/D_00667C58.sdata.s.o(.sdata);
         build/asm/main/data/sdata/MatFXMaterialDataOffset.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667C60.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667C64.sdata.s.o(.sdata);

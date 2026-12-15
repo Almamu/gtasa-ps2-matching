@@ -1,4 +1,6 @@
 #include <rpworld.h>
+#include <eetypes.h>
+#include <eekernel.h>
 
 #include "../../src/pipe/p2/p2nodetypes.h"
 #include "../../src/pipe/p2/baim3d.h"
@@ -44,6 +46,29 @@ RwBool SkyMaterialInstance(SkyMaterialPipeData *data)
 
 typedef const RwUInt32 *SkyVifProgram;
 
+/* RenderWare's RpMeshHeaderFlags (rpworld.h). The node's primitive types are of this enum type, not an integer:
+ * PS2AllMatProcessInitData loads the init data's (0x003950B0) before storing the batch size it loaded first. */
+typedef enum RpMeshHeaderFlags
+{
+    rpMESHHEADERTRISTRIP = 0x0001,
+    rpMESHHEADERTRIFAN = 0x0002,
+    rpMESHHEADERLINELIST = 0x0004,
+    rpMESHHEADERPOLYLINE = 0x0008,
+    rpMESHHEADERPOINTLIST = 0x0010,
+    rpMESHHEADERPRIMMASK = 0x00FF,
+    rpMESHHEADERUNINDEXED = 0x0100
+} RpMeshHeaderFlags;
+
+/* How the node uploads each cluster: its attributes and its stride in quadwords. The node keeps two more than
+ * the ten cluster types (RenderWare's CL_MAXCL plus fast morphing's FMADD). */
+typedef struct SkyClusterInstanceInfo
+{
+    RwUInt32 attrib;
+    RwUInt32 stride;
+} SkyClusterInstanceInfo;
+
+#define SKY_MATERIAL_MAX_CLUSTERS 12
+
 /* Private data for the PS2AllMat.csl node at 0x006013C0. */
 typedef struct SkyMaterialNodeData
 {
@@ -55,9 +80,18 @@ typedef struct SkyMaterialNodeData
     RwUInt32 vuDataSize;
     const SkyVifProgram *vifPrograms;
     RwUInt32 numVifPrograms;
-    RwUInt32 reserved20[(0xC0 - 0x20) / sizeof(RwUInt32)];
+    SkyClusterInstanceInfo clinfo[SKY_MATERIAL_MAX_CLUSTERS]; /* PS2AllMatProcessInitData's (0x00395070) */
+    RwUInt32 breakOuts[SKY_MATERIAL_MAX_CLUSTERS];
+    RpMeshHeaderFlags primTypes;
+    RwUInt8 reservedB4;
+    RwUInt8 numBreakOuts;
+    RwUInt8 numBatches;
+    RwUInt8 reservedB7;
+    RwUInt32 reservedB8;
+    RwInt32 stripVertexCount;
     RwInt32 stripVerticesPerBatch;
-    RwUInt32 reservedC4[(0x1F8 - 0xC4) / sizeof(RwUInt32)];
+    RwUInt32 reservedC4[(0x1F4 - 0xC4) / sizeof(RwUInt32)];
+    RwInt32 listVertexCount;
     RwInt32 listVerticesPerBatch;
     RwUInt32 reserved1FC[(0x328 - 0x1FC) / sizeof(RwUInt32)];
     RwUInt32 unknown328; /* set to 0x34F9 by the node's pipelineNodeInit (0x00395C54) */
@@ -293,7 +327,7 @@ typedef struct SkyMaterialInitData
     RwInt32 stripVertexCount;
     RwInt32 listVertexCount;
     RwInt32 batchCount;
-    RwUInt32 flags;
+    RpMeshHeaderFlags flags;
 } SkyMaterialInitData;
 
 extern void *RxPipelineNodeGetInitData(RxPipelineNode *node);
@@ -443,11 +477,212 @@ enum RxPS2ClusterType
 #define CL_V4_8 0x6E000000
 #define CL_USN 0x00004000
 
-/* The "PS2" attribute set the PS2 cluster definitions name (0x00601550 and on all point at this one copy).
- * TODO(#1461): most likely this file's own "PS2" literal: ee-gcc puts small literals in .sdata, and this one follows
- * PS2AllMatProcessInitData's cluster names there (0x00667BF8 on). auto-match places plain .rodata string pools but not
- * .sdata ones, so the code names the string instead. */
-extern RwChar D_00667C50[];
+/* RenderWare's PS2 cluster attributes (stddef PS2 / nodePS2All.h). */
+#define CL_ATTRIB_REQUIRED 0x00000001
+#define CL_ATTRIB_READ 0x00000002
+#define CL_ATTRIB_WRITE 0x00000004
+#define CL_ATTRIB_DONT_FILL 0x00000008
+#define CL_ATTRIB_PLACEHOLDER 0x00000010
+#define CL_ATTRIB_OPAQUE 0x00002000
+#define CL_TYPE_MASK 0xFF000000
+#define CL_S32 0x60000000
+#define CL_V2_16 0x65000000
+#define CL_V4_16 0x6D000000
+
+extern RwBool func_0038E710(SkyMaterialNodeData *data);
+
+/* PS2AllMatProcessInitData (its error messages name it): takes the clusters, batch sizes and primitive types the
+ * node's init data (RxPipelineNodePS2AllMatGenerateCluster and the batch size setters) asked for. The errors are
+ * formatted for RWERROR, which release builds leave out. */
+RwBool PS2AllMatProcessInitData(RxPipelineNode *self)
+{
+    SkyMaterialNodeData *data = (SkyMaterialNodeData *)self->privateData;
+    SkyMaterialInitData *initData;
+    RwUInt32 numClusters = 0;
+    RwUInt32 i;
+
+    initData = RxPipelineNodeGetInitData(self);
+    if (initData)
+    {
+        data->numBatches = (RwUInt8)initData->batchCount;
+        if (!data->numBatches)
+            return FALSE;
+
+        data->stripVertexCount = initData->stripVertexCount;
+        data->primTypes = initData->flags;
+        data->listVertexCount = initData->listVertexCount;
+        if (!data->primTypes)
+            data->primTypes = SKY_MATERIAL_TRIANGLE_BATCHES;
+        data->numBreakOuts = 0;
+
+        for (i = 0; i < CL_MAXCL; i++)
+        {
+            const RxClusterDefinition *cluster = (const RxClusterDefinition *)initData->clusters[i];
+
+            if (cluster)
+            {
+                RwUInt32 attrib = cluster->defaultAttributes;
+
+                numClusters++;
+                if (attrib & CL_ATTRIB_REQUIRED)
+                {
+                    data->clinfo[i].attrib = attrib;
+                    if (cluster->defaultAttributes & CL_ATTRIB_PLACEHOLDER)
+                    {
+                        RwChar errorString[256];
+
+                        rwsprintf(errorString,
+                                  RWSTRING("PS2AllMatProcessInitData; cluster %s has both CL_ATTRIB_REQUIRED and "
+                                           "CL_ATTRIB_PLACEHOLDER set in its attributes - illegal!"),
+                                  cluster->name);
+                        return FALSE;
+                    }
+                    switch (attrib & CL_TYPE_MASK)
+                    {
+                    case CL_S32:
+                    case CL_V2_16:
+                    case CL_V4_8:
+                        data->clinfo[i].stride = 1;
+                        break;
+                    case CL_V2_32:
+                    case CL_V4_16:
+                        data->clinfo[i].stride = 2;
+                        break;
+                    case CL_V3_32:
+                        data->clinfo[i].stride = 3;
+                        break;
+                    case CL_V4_32: /* a case of its own: the compare tree splits at CL_V3_32 (0x00395128) */
+                    default:
+                        data->clinfo[i].stride = 4;
+                        break;
+                    }
+
+                    if (cluster->defaultAttributes & (CL_ATTRIB_READ | CL_ATTRIB_WRITE))
+                    {
+                        if (cluster->defaultAttributes & CL_ATTRIB_OPAQUE)
+                        {
+                            RwChar errorString[256];
+
+                            rwsprintf(errorString,
+                                      RWSTRING("PS2AllMatProcessInitData; cluster %s has both (CL_ATTRIB_READ or "
+                                               "CL_ATTRIB_WRITE) and CL_ATTRIB_OPAQUE set, these are mutually "
+                                               "incompatible"),
+                                      cluster->name);
+                            return FALSE;
+                        }
+                        data->breakOuts[data->numBreakOuts] = 0;
+                        data->numBreakOuts++;
+                    }
+                    else if (i >= CL_USER1)
+                    {
+                        RwChar errorString[256];
+
+                        rwsprintf(errorString,
+                                  RWSTRING("PS2AllMatProcessInitData; user clusters must have attributes set to "
+                                           "CL_ATTRIB_PLACEHOLDER or CL_ATTRIB_WRITE or they will have no effect!"),
+                                  cluster->name);
+                        return FALSE;
+                    }
+                    else if (cluster->defaultAttributes & CL_ATTRIB_DONT_FILL)
+                    {
+                        RwChar errorString[256];
+
+                        rwsprintf(errorString,
+                                  RWSTRING("PS2AllMatProcessInitData; non-user clusters with CL_ATTRIB_DONTFILL "
+                                           "attributes must also have either CL_ATTRIB_PLACEHOLDER or CL_ATTRIB_WRITE "
+                                           "attributes, or uninitialised junk will be uploaded to VU1"),
+                                  cluster->name);
+                        return FALSE;
+                    }
+                }
+                else if (attrib & CL_ATTRIB_PLACEHOLDER)
+                {
+                    data->clinfo[i].attrib = attrib;
+                    switch (attrib & CL_TYPE_MASK)
+                    {
+                    case CL_S32:
+                    case CL_V2_16:
+                    case CL_V4_8:
+                        data->clinfo[i].stride = 1;
+                        break;
+                    case CL_V2_32:
+                    case CL_V4_16:
+                        data->clinfo[i].stride = 2;
+                        break;
+                    case CL_V3_32:
+                        data->clinfo[i].stride = 3;
+                        break;
+                    case CL_V4_32:
+                    default:
+                        data->clinfo[i].stride = 4;
+                        break;
+                    }
+                }
+                else
+                {
+                    RwChar errorString[256];
+                    RwChar clusterName[32]; /* the frame is 0x550 bytes (0x00395070) */
+
+                    switch (i)
+                    {
+                    case CL_XYZ:
+                        strcpy(clusterName, "XYZ");
+                        break;
+                    case CL_XYZUV:
+                        strcpy(clusterName, "XYZW");
+                        break;
+                    case CL_UV:
+                        strcpy(clusterName, "UV");
+                        break;
+                    case CL_UV2:
+                        strcpy(clusterName, "UV2");
+                        break;
+                    case CL_RGBA:
+                        strcpy(clusterName, "RGBA");
+                        break;
+                    case CL_NORMAL:
+                        strcpy(clusterName, "Normal");
+                        break;
+                    case CL_USER1:
+                        strcpy(clusterName, "User1");
+                        break;
+                    case CL_USER2:
+                        strcpy(clusterName, "User2");
+                        break;
+                    case CL_USER3:
+                        strcpy(clusterName, "User3");
+                        break;
+                    case CL_USER4:
+                        strcpy(clusterName, "User4");
+                        break;
+                    default:
+                        strcpy(clusterName, "!UNKNOWN!");
+                        break;
+                    }
+                    rwsprintf(errorString, RWSTRING("PS2AllMatProcessInitData; %s cluster has unrecognised attributes"),
+                              clusterName);
+                    return FALSE;
+                }
+            }
+            else
+            {
+                data->clinfo[i].attrib = 0;
+            }
+        }
+    }
+    else
+    {
+        data->numBatches = 4;
+        data->stripVertexCount = 0x100;
+        data->listVertexCount = 0x40;
+        data->primTypes = SKY_MATERIAL_TRIANGLE_BATCHES;
+    }
+
+    if (!initData || !numClusters)
+        return FALSE;
+
+    return func_0038E710(data);
+}
 
 /* RxPipelineNodePS2AllMatGenerateCluster: has the node instance a cluster of the given type. */
 RxPipelineNode *func_003954D8(RxPipelineNode *node, RxClusterDefinition *clusterDef, RwUInt32 type)
@@ -464,33 +699,33 @@ RxPipelineNode *func_003954D8(RxPipelineNode *node, RxClusterDefinition *cluster
     switch (type)
     {
     case CL_XYZ:
-        if (!(clusterDef->defaultAttributes & CL_V3_32) || rwstrcmp(clusterDef->attributeSet, D_00667C50))
+        if (!(clusterDef->defaultAttributes & CL_V3_32) || rwstrcmp(clusterDef->attributeSet, "PS2"))
             return NULL;
         break;
     case CL_XYZUV:
-        if (!(clusterDef->defaultAttributes & CL_V4_32) || rwstrcmp(clusterDef->attributeSet, D_00667C50))
+        if (!(clusterDef->defaultAttributes & CL_V4_32) || rwstrcmp(clusterDef->attributeSet, "PS2"))
             return NULL;
         break;
     case CL_UV:
-        if (!(clusterDef->defaultAttributes & CL_V2_32) || rwstrcmp(clusterDef->attributeSet, D_00667C50))
+        if (!(clusterDef->defaultAttributes & CL_V2_32) || rwstrcmp(clusterDef->attributeSet, "PS2"))
             return NULL;
         break;
     case CL_UV2:
-        if (!(clusterDef->defaultAttributes & CL_V4_32) || rwstrcmp(clusterDef->attributeSet, D_00667C50))
+        if (!(clusterDef->defaultAttributes & CL_V4_32) || rwstrcmp(clusterDef->attributeSet, "PS2"))
             return NULL;
         break;
     case CL_RGBA:
         if (!(clusterDef->defaultAttributes & CL_V4_8) || !(clusterDef->defaultAttributes & CL_USN) ||
-            rwstrcmp(clusterDef->attributeSet, D_00667C50))
+            rwstrcmp(clusterDef->attributeSet, "PS2"))
             return NULL;
         break;
     case CL_NORMAL:
-        if (!(clusterDef->defaultAttributes & CL_V4_8) || rwstrcmp(clusterDef->attributeSet, D_00667C50))
+        if (!(clusterDef->defaultAttributes & CL_V4_8) || rwstrcmp(clusterDef->attributeSet, "PS2"))
             return NULL;
         break;
     }
 
-    if (!rwstrcmp(clusterDef->attributeSet, D_00667C50))
+    if (!rwstrcmp(clusterDef->attributeSet, "PS2"))
     {
         data = RxPipelineNodeGetInitData(node);
         if (!data)
@@ -533,18 +768,6 @@ typedef enum SkyFrustumTestResult
     SKYFRUSTUMCLIP = 1,
     SKYFRUSTUMINSIDE = 2
 } SkyFrustumTestResult;
-
-/* RenderWare's RpMeshHeaderFlags (rpworld.h). */
-enum
-{
-    rpMESHHEADERTRISTRIP = 0x0001,
-    rpMESHHEADERTRIFAN = 0x0002,
-    rpMESHHEADERLINELIST = 0x0004,
-    rpMESHHEADERPOLYLINE = 0x0008,
-    rpMESHHEADERPOINTLIST = 0x0010,
-    rpMESHHEADERPRIMMASK = 0x00FF,
-    rpMESHHEADERUNINDEXED = 0x0100
-};
 
 /* rpworld.h, next to rpINTERPOLATORDIRTYSPHERE */
 #define rpINTERPOLATORDIRTYINSTANCE 0x01
@@ -758,7 +981,28 @@ extern RwInt32 D_0066C3F0;
 #define rpWORLDNATIVE 0x01000000
 #define rpWORLDINSTANCEFLAGSMASK 0x9D
 
-/* What follows each mesh's RwResEntry (rwPS2AllResEntryHeader), up to the key of what it was instanced from. */
+/* RenderWare's rwPS2AllClusterQuickInfo and rwPS2AllFieldRec: a cluster's instanced data, and where its batches lie in
+ * the DMA chain (offsets and strides in quadwords). */
+typedef struct SkyClusterQuickInfo
+{
+    RwUInt128 *data;
+    RwUInt32 stride;
+} SkyClusterQuickInfo;
+
+typedef struct SkyFieldRec
+{
+    RwInt32 numVerts;
+    RwInt32 morphNumVerts;
+    RwInt32 dataoffset;
+    RwInt32 morphDataoffset;
+    RwInt16 skip;
+    RwInt16 morphSkip;
+    RwInt16 reverse;
+    RwUInt8 vuoffset;
+    RwUInt8 pad;
+} SkyFieldRec;
+
+/* What follows each mesh's RwResEntry (rwPS2AllResEntryHeader). */
 typedef struct SkyPS2AllResEntryHeader
 {
     RwInt32 refCnt;
@@ -767,6 +1011,14 @@ typedef struct SkyPS2AllResEntryHeader
     RwUInt32 numVerts;
     RwUInt32 objIdentifier;
     RwUInt32 meshIdentifier;
+    RwInt32 batchSize;
+    RwInt32 numBatches;
+    RwInt32 batchesPerTag;
+    RwInt32 morphStart;
+    RwInt32 morphFinish;
+    RwInt32 morphNum;
+    SkyClusterQuickInfo clquickinfo[SKY_MATERIAL_MAX_CLUSTERS];
+    SkyFieldRec fieldRec[SKY_MATERIAL_MAX_CLUSTERS]; /* where each cluster's data goes in the DMA chain (0x00394A6C) */
 } SkyPS2AllResEntryHeader;
 
 #define RpWorldSectorPS2AllGetMeshHeaderMeshCacheMacro(_sector, _p2apd)                            \
@@ -1016,10 +1268,6 @@ void SkyIm3DPS2AllGatherMeshMetrics(RxPS2AllPipeData *ps2AllPipeData)
 {
 }
 
-/* 0x00395070, named by its own error messages: takes the clusters, batch sizes and primitive types the node's init
- * data asked for. */
-extern RwBool PS2AllMatProcessInitData(RxPipelineNode *self);
-
 /* PS2AllMat.csl's pipelineNodeInit (0x006013D0). Name invented. */
 RwBool SkyMaterialPipelineNodeInit(RxPipelineNode *self)
 {
@@ -1072,3 +1320,385 @@ RwBool SkyIm3DObjectSetupCallBack(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **t
     return TRUE;
 }
 
+
+/* eekernel.h maps DI and EI onto the kernel's DIntr and EIntr calls; the bridge disables interrupts inline, with
+ * badma.c's loop (0x00394910-0x00394928: the nop between the and and the bnez, and the explicit delay slot nop). */
+#undef DI
+#undef EI
+#define EI()                                                                                                           \
+    do                                                                                                                 \
+    {                                                                                                                  \
+        __asm__ volatile("ei");                                                                                        \
+    } while (0)
+#define DI()                                                                                                           \
+    do                                                                                                                 \
+    {                                                                                                                  \
+        u_int stat;                                                                                                    \
+        __asm__ volatile(".set push\n\t.set noreorder\n"                                                               \
+                         "1:\n\tdi\n\tsync.p\n\tmfc0 %0, $12\n\tand %0, %0, %1\n\tnop\n\tbnez %0, 1b\n\tnop\n"          \
+                         ".set pop"                                                                                    \
+                         : "=&r"(stat)                                                                                 \
+                         : "r"(0x00010000));                                                                           \
+    } while (0)
+
+/* The bridge's DMA packet: RenderWare's MAKE128 and ADD_TO_PKT (the write position at 0x0066C270). */
+#define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
+#define ADD_TO_PKT(_q) MACRO_START { *D_0066C270++ = (_q); } MACRO_STOP
+
+/* The material colour and surface properties uploads (the bridges' own functions at 0x0038E648 and 0x0038E6C0): each
+ * scales four floats and packs them into a quadword, red or ambient in its lowest word, through the EE's mfc1, pexew
+ * and ppacw. Those are MMI instructions ee-gcc never emits from C, so RenderWare wrote the uploads in asm, the scaling
+ * with them: the products go to registers of their own, never an input's (0x003946A0-0x003946C8 and
+ * 0x00394718-0x0039473C here, 0x0038E67C-0x0038E6A4 and 0x0038E6D0-0x0038E6F4 there). */
+#define SkyUploadMatColour(_col, _scale)                                                                               \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        RwReal _red = (RwReal)(_col)->red;                                                                             \
+        RwReal _green = (RwReal)(_col)->green;                                                                         \
+        RwReal _blue = (RwReal)(_col)->blue;                                                                           \
+        RwReal _alpha = (RwReal)(_col)->alpha;                                                                         \
+        RwUInt128 _colour, _rg;                                                                                        \
+        RwReal _t0, _t1;                                                                                               \
+                                                                                                                       \
+        __asm__ volatile("mul.s %2, %4, %5\n\tmul.s %3, %6, %7\n\tmfc1 %0, %2\n\tmfc1 %1, %3\n\t"                     \
+                         "pexew %0, %0\n\tpexew %1, %1\n\t"                                                            \
+                         "mul.s %2, %8, %7\n\tmul.s %3, %9, %7\n\tmfc1 %0, %2\n\tmfc1 %1, %3\n\tppacw %0, %0, %1"       \
+                         : "=&r"(_colour), "=&r"(_rg), "=&f"(_t0), "=&f"(_t1)                                          \
+                         : "f"(_alpha), "f"(128.1f / (255.0f * 255.0f)), "f"(_green), "f"(_scale), "f"(_blue),        \
+                           "f"(_red));                                                                                 \
+        ADD_TO_PKT(_colour);                                                                                           \
+    }                                                                                                                  \
+    MACRO_STOP
+
+#define SkyUploadSurfaceProperties(_surfProps, _extra)                                                                 \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        RwReal _ambient = (_surfProps)->ambient;                                                                       \
+        RwReal _specular = (_surfProps)->specular;                                                                     \
+        RwReal _diffuse = (_surfProps)->diffuse;                                                                       \
+        RwReal _spExtra = (_extra);                                                                                     \
+        RwUInt128 _props, _as;                                                                                         \
+        RwReal _t0, _t1;                                                                                               \
+                                                                                                                       \
+        __asm__ volatile("mul.s %3, %4, %5\n\tmfc1 %0, %6\n\tmfc1 %1, %3\n\tpexew %0, %0\n\tpexew %1, %1\n\t"        \
+                         "mul.s %2, %7, %5\n\tmul.s %3, %8, %5\n\tmfc1 %0, %2\n\tmfc1 %1, %3\n\tppacw %0, %0, %1"       \
+                         : "=&r"(_props), "=&r"(_as), "=&f"(_t0), "=&f"(_t1)                                           \
+                         : "f"(_specular), "f"(255.00001f), "f"(_spExtra), "f"(_diffuse), "f"(_ambient));              \
+        ADD_TO_PKT(_props);                                                                                            \
+    }                                                                                                                  \
+    MACRO_STOP
+
+extern RwUInt128 *D_0066C270;
+extern RwBool skyAlphaTex;
+extern RwBool D_0066C318;
+extern u_long skyPrim_State;
+extern RwUInt128 D_00600F90; /* the GIF tag's shadow, PRIM in bits 47-57 */
+extern RwBool D_00667AD0;
+extern RwBool D_00667AD4;
+extern RwUInt128 D_00601010;
+extern RwUInt128 D_00601020;
+extern RwUInt128 D_00601030;
+extern RwUInt128 D_00601040;
+extern RwInt32 D_0066C31C;
+extern RwUInt32 D_00667AC8;
+extern RwUInt32 D_00667ACC;
+extern void *D_00667AC4;
+extern void func_0034FA68(void *ref);
+
+/* The Im3D material pipelines' bridge callback: uploads the material and its state, then the instance data. Name
+ * invented. Each block is one of RenderWare's bridge statement macros (RpMeshPS2AllStartVIFUploadMacro and on, as
+ * DefaultPipelinePS2.cpp's bridge has them), whose MACRO_START/MACRO_STOP keep the scheduler within each.
+ * Near-miss: the end of the uploads only: the game reads the instance data's header before the node's VIF offset
+ * (0x003948C0-0x003948D8, here the scheduler hoists the offset's loads), and its interrupt-disable loop's register is
+ * $v1 (0x00394918), $a0 here as in badma.c's func_0034F9F0. */
+RwBool func_00394530(RxPS2AllPipeData *ps2AllPipeData)
+{
+    /* start the VIF uploads */
+    MACRO_START
+    {
+        RwUInt32 numInitialQW = 10;
+        RwUInt32 numExtraQW = 1;
+
+        func_0034E968(0, numInitialQW + 2 + numExtraQW);
+        {
+            RwUInt128 ltmp;
+            u_long tmp = (1 << 28) | (u_long)numInitialQW;
+
+            MAKE128(ltmp, 0L, tmp);
+            ADD_TO_PKT(ltmp);
+        }
+    }
+    MACRO_STOP;
+
+    /* the GIF tag */
+    MACRO_START
+    {
+        u_long tmp;
+        RwUInt128 ltmp;
+        RwUInt32 prim;
+
+        tmp = ((u_long)0x6C0103FA << 32) | 0x01000404;
+        MAKE128(ltmp, tmp, 0L);
+        ADD_TO_PKT(ltmp);
+
+        D_0066C318 = ps2AllPipeData->matCol.alpha != 255;
+        if (D_0066C318 | skyAlphaTex)
+            skyPrim_State |= 0x40;
+        else
+            skyPrim_State &= ~0x40;
+
+        prim = (RwUInt32)skyPrim_State | ps2AllPipeData->primType;
+        tmp = ((u_long *)&D_00600F90)[0] & ~((u_long)0x7FF << 47);
+        tmp |= (u_long)(prim & 0x7FF) << 47;
+        MAKE128(ltmp, ((u_long *)&D_00600F90)[1], tmp);
+        D_00600F90 = ltmp;
+        ADD_TO_PKT(ltmp);
+    }
+    MACRO_STOP;
+
+    /* the material colour */
+    MACRO_START
+    {
+        RwUInt128 ltmp;
+        u_long tmp = ((u_long)0x6C0103FB << 32) | 0x01000404;
+        RwReal colScale;
+
+        MAKE128(ltmp, tmp, 0L);
+        ADD_TO_PKT(ltmp);
+
+        if (skyPrim_State & 0x10)
+            colScale = 128.1f / (255.0f * 255.0f);
+        else
+            colScale = 1.0f / 255.0f;
+        SkyUploadMatColour(&ps2AllPipeData->matCol, colScale);
+    }
+    MACRO_STOP;
+
+    /* the surface properties */
+    MACRO_START
+    {
+        RwUInt128 ltmp;
+        u_long tmp = ((u_long)0x6C0103FC << 32) | 0x01000404;
+        MAKE128(ltmp, tmp, 0L);
+        ADD_TO_PKT(ltmp);
+
+        SkyUploadSurfaceProperties(ps2AllPipeData->surfProps, ps2AllPipeData->spExtra);
+    }
+    MACRO_STOP;
+
+    /* the clipping information */
+    MACRO_START
+    {
+        u_long tmp, tmp1;
+        RwUInt128 ltmp;
+        RwUInt32 transType = ps2AllPipeData->transType & 7;
+
+        tmp = ((u_long)0x6C0303FD << 32) | 0x01000404;
+        MAKE128(ltmp, tmp, 0L);
+        ADD_TO_PKT(ltmp);
+        if ((D_00667AD0 && !(transType & 4)) || (D_00667AD4 && (transType & 4)))
+        {
+            transType |= 8;
+            ADD_TO_PKT(D_00601030);
+            ADD_TO_PKT(D_00601040);
+        }
+        else
+        {
+            ADD_TO_PKT(D_00601010);
+            ADD_TO_PKT(D_00601020);
+        }
+        D_00667AC8 = 0;
+        if (D_0066C31C == 3)
+            D_00667AC8 = 0x20;
+        tmp = ((u_long)D_00667ACC << 32) | D_00667AC8;
+        tmp1 = transType;
+        MAKE128(ltmp, tmp, tmp1);
+        ADD_TO_PKT(ltmp);
+    }
+    MACRO_STOP;
+
+    /* the VU1 code: fogging, and the culling or clipping of the transform type */
+    MACRO_START
+    {
+        ps2AllPipeData->vu1CodeIndex = ((ps2AllPipeData->transType & 0x10) >> 2) |
+                                       ((ps2AllPipeData->transType & 0x08) >> 2) |
+                                       ((ps2AllPipeData->transType & 0x20) >> 5);
+    }
+    MACRO_STOP;
+    MACRO_START
+    {
+        const void *code =
+            ((SkyMaterialNodeData *)ps2AllPipeData->matPvtData)->vifPrograms[ps2AllPipeData->vu1CodeIndex];
+
+        if (D_00667AC4 != code)
+        {
+            RwUInt128 ltmp;
+            u_long tmp = ((u_long)(RwUInt32)code << 32) | 0x50000000;
+
+            MAKE128(ltmp, 0L, tmp);
+            ADD_TO_PKT(ltmp);
+            D_00667AC4 = (void *)code;
+        }
+    }
+    MACRO_STOP;
+
+    /* end the VIF uploads */
+    MACRO_START
+    {
+        rwPS2AllResEntryHeader *header = (rwPS2AllResEntryHeader *)(*ps2AllPipeData->cacheEntryRef + 1);
+        RwUInt128 ltmp;
+        u_long tmp, tmp1;
+
+        header->clrCnt = 1; /* Im3D's instance data is new each time (0x003948C8) */
+        tmp = ((u_long)(RwUInt32)header->data << 32) | 0x50000000;
+        tmp1 = (((u_long)((SkyMaterialNodeData *)ps2AllPipeData->matPvtData)->vuDataSize | 0x02000000) << 32) |
+               0x03000000;
+        MAKE128(ltmp, tmp1, tmp);
+        ADD_TO_PKT(ltmp);
+
+        DI();
+        header->refCnt++;
+        EI();
+
+        header->clrCnt++;
+        if (header->clrCnt == 1)
+            func_0034FA68(header);
+    }
+    MACRO_STOP;
+
+    return TRUE;
+}
+
+/* How the Im3D instance callback walks a primitive's vertices (name invented): vertex k of the expanded list is
+ * indices[v << a[state]] + (v << b[state]), v then steps on and the state moves to the next one in `next` (two bits a
+ * state). A shift of 0xFF drops the term (the index is 16 bits), and the unindexed primitives read the zero at the
+ * table's start: a list is the vertices in turn, a fan is the first vertex before each pair. */
+static const struct
+{
+    RwImVertexIndex zero;
+    RwUInt8 listNext, listFirst, listA[1], listB[1], listStep[1];
+    RwUInt8 fanNext, fanFirst, fanA[3], fanB[3], fanStep[3];
+} SkyIm3DIndexTable = {0, 0x00, 0, {0xFF}, {0x00}, {1}, 0x09, 1, {0xFF, 0xFF, 0xFF}, {0xFF, 0x00, 0x00}, {0, 1, 0}};
+
+#define SkyIm3DInstanceCluster(_cluster, _dst, _type, _copy)                                                           \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        RwUInt32 state = 0;                                                                                            \
+        RwInt32 vertex = first;                                                                                        \
+        RwUInt128 *batch = header->data + header->fieldRec[_cluster].dataoffset;                                       \
+        const RxObjSpace3DVertex *verts = stash->objVerts;                                                             \
+        RwInt32 left = numVerts;                                                                                       \
+        _type *_dst = (_type *)batch;                                                                                  \
+                                                                                                                       \
+        while (left > 0)                                                                                               \
+        {                                                                                                              \
+            RwInt32 count;                                                                                             \
+                                                                                                                       \
+            if (left <= header->batchSize)                                                                             \
+            {                                                                                                          \
+                count = left;                                                                                          \
+                left = 0;                                                                                              \
+                batch -= header->fieldRec[_cluster].reverse;                                                           \
+                _dst = (_type *)batch;                                                                                 \
+            }                                                                                                          \
+            else                                                                                                       \
+            {                                                                                                          \
+                count = header->fieldRec[_cluster].numVerts;                                                           \
+                left -= count - overlap;                                                                               \
+            }                                                                                                          \
+            while (count--)                                                                                            \
+            {                                                                                                          \
+                const RxObjSpace3DVertex *vert =                                                                       \
+                    &verts[(RwImVertexIndex)(indices[vertex << a[state]] + (vertex << b[state]))];                    \
+                                                                                                                       \
+                _copy;                                                                                                 \
+                vertex += step[state];                                                                                 \
+                state = (next >> (state * 2)) & 3;                                                                     \
+            }                                                                                                          \
+            vertex -= overlap;                                                                                         \
+            batch += header->fieldRec[_cluster].skip;                                                                  \
+            _dst = (_type *)batch;                                                                                     \
+        }                                                                                                              \
+    }                                                                                                                  \
+    MACRO_STOP
+
+/* The Im3D material pipelines' instance callback: expands the primitive's vertices into the batches of each cluster
+ * the stash has. Name invented.
+ * Near-miss: the code is the game's but for register allocation (the pipe data in $t6 and the header in $t7 in the
+ * game, 0x00394974), and with it the UV loop keeping the vertices in a register where the game spills them
+ * (0x00394BD8). */
+RwBool func_00394970(RxPS2AllPipeData *ps2AllPipeData)
+{
+    PS2Im3DStash *stash = ps2AllPipeData->sourceObject;
+    SkyPS2AllResEntryHeader *header = (SkyPS2AllResEntryHeader *)(*ps2AllPipeData->cacheEntryRef + 1);
+    RwInt32 numVerts = header->numVerts;
+    const RwUInt8 *a, *b, *step;
+    RwUInt32 next;
+    RwInt32 first;
+    RwInt32 overlap;
+    const RwImVertexIndex *indices;
+
+    if (ps2AllPipeData->meshHeader->flags & rpMESHHEADERTRIFAN)
+    {
+        next = SkyIm3DIndexTable.fanNext;
+        first = SkyIm3DIndexTable.fanFirst;
+        a = SkyIm3DIndexTable.fanA;
+        b = SkyIm3DIndexTable.fanB;
+        step = SkyIm3DIndexTable.fanStep;
+    }
+    else
+    {
+        next = SkyIm3DIndexTable.listNext;
+        first = SkyIm3DIndexTable.listFirst;
+        a = SkyIm3DIndexTable.listA;
+        b = SkyIm3DIndexTable.listB;
+        step = SkyIm3DIndexTable.listStep;
+    }
+
+    if (ps2AllPipeData->meshHeader->flags & rpMESHHEADERTRISTRIP)
+        overlap = 2;
+    else if (ps2AllPipeData->meshHeader->flags & rpMESHHEADERPOLYLINE)
+        overlap = 1;
+    else
+        overlap = 0;
+
+    indices = &SkyIm3DIndexTable.zero;
+    if (!(ps2AllPipeData->meshHeader->flags & rpMESHHEADERUNINDEXED))
+    {
+        const RwUInt8 *swap = a;
+
+        a = b;
+        b = swap;
+        indices = ps2AllPipeData->mesh->indices;
+    }
+
+    if ((ps2AllPipeData->meshInstance & 0x10) && (stash->flags & 0x08))
+    {
+        SkyIm3DInstanceCluster(CL_XYZ, dst, RwReal, {
+            RwV3d pos = vert->objVertex;
+
+            *dst++ = pos.x;
+            *dst++ = pos.y;
+            *dst++ = pos.z;
+        });
+    }
+
+    if ((ps2AllPipeData->meshInstance & 0x80) && (stash->flags & 0x01))
+    {
+        SkyIm3DInstanceCluster(CL_UV, dst, RwReal, {
+            *dst++ = vert->u;
+            *dst++ = vert->v;
+        });
+    }
+
+    if ((ps2AllPipeData->meshInstance & 0x40) && (stash->flags & 0x10))
+    {
+        SkyIm3DInstanceCluster(CL_RGBA, dst, RwUInt32, {
+            RwRGBA colour = vert->color;
+
+            *dst++ = colour.red | (colour.green << 8) | (colour.blue << 16) | (colour.alpha << 24);
+        });
+    }
+
+    return TRUE;
+}

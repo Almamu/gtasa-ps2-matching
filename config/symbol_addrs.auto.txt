@@ -4173,6 +4173,7 @@ func_0038DE60 = 0x0038DE60; // type:func
 func_0038E5F0 = 0x0038E5F0; // type:func
 func_0038E648 = 0x0038E648; // type:func
 func_0038E6C0 = 0x0038E6C0; // type:func
+func_0038E710 = 0x0038E710; // type:func
 SkyMeshEntryDestroyNotify = 0x0038FD68; // type:func
 func_0038FD98 = 0x0038FD98; // type:func
 func_0038FEB8 = 0x0038FEB8; // type:func

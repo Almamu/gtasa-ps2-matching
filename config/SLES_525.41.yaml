@@ -19993,6 +19993,7 @@ segments:
       - [0x567DB8, sdata, sdata/D_00667C38]
       - [0x567DC0, sdata, sdata/D_00667C40]
       - [0x567DD0, sdata, sdata/D_00667C50]
+      - [0x567DD8, sdata, sdata/D_00667C58]
       - [0x567DDC, sdata, sdata/MatFXMaterialDataOffset]
       - [0x567DE0, sdata, sdata/D_00667C60]
       - [0x567DE4, sdata, sdata/D_00667C64]
