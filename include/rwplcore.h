@@ -169,6 +169,9 @@ extern "C" {
 #endif
 extern RwMemoryFunctions *RwOsGetMemoryInterface(void);
 extern RwFreeList *RwFreeListCreate(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment, RwUInt32 hint);
+extern RwFreeList *RwFreeListCreateAndPreallocateSpace(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
+                                                       RwInt32 numBlocksToPreallocate,
+                                                       RwFreeList *inPlaceSpaceForFreeListStruct, RwUInt32 hint);
 extern RwBool RwFreeListDestroy(RwFreeList *freelist);
 extern void *RwFreeListAlloc(RwFreeList *freelist, RwUInt32 hint);
 extern RwFreeList *RwFreeListFree(RwFreeList *freelist, void *pMem);
