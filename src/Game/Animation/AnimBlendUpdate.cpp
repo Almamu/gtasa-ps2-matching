@@ -174,13 +174,13 @@ static sceDmaTag aAnimDmaChain[16];
 
 // The PS2's own: the frame data and the blended nodes are worked on in the scratchpad, brought there by DMA (toSPR) and
 // the nodes taken back (fromSPR), each transfer waited for with the inline assembly above.
-// NONMATCHING: 401 of the game's 417 instructions; the code is the same, but the game keeps the dead first
-// instructions of the blocks whose copies fill branch delay slots (each frame loop's `sll`, 0x102cdc; the else's
-// includePartial = TRUE, 0x102ae8), leaves the UpdateTimeStep and UpdateTime loops' delay slots empty (0x102b80,
-// 0x102ee4, with two nops before the div.s at 0x102f04), schedules the toSPR registers' stores differently
-// (0x102b14-0x102b6c) and moves the nodes' first address into $s2 with an addu (0x1029e0). Written with Metrowerks'
-// own asm block syntax instead, the waits give that register sequence but let the optimiser drop totalBlend, which the
-// game keeps
+// The sync before toSPR is a gcc-style `asm volatile`: Metrowerks' own `asm("sync")` gives the same instruction but
+// lets the delay-slot filler move the first instructions of the blocks it copies into branch delay slots, where the
+// game keeps the dead originals (each frame loop's `sll`, 0x102cdc; the else's includePartial = TRUE, 0x102ae8) and
+// leaves the UpdateTimeStep and UpdateTime loops' delay slots empty (0x102b80, 0x102ee4); it also orders the toSPR
+// registers' stores (0x102b14-0x102b6c).
+// NONMATCHING: 416 of the game's 417 instructions: the game moves the nodes' first address into $s2 with an
+// `addu $s2, $zero, $v1` (0x1029e0, the only one in the executable), where this computes it into $s2 directly
 void RpAnimBlendClumpUpdateAnimations(RpClump *pClump, float fTimeStep, bool bOnScreen)
 {
     AnimBlendUpdateData animBlendUpdateData;
@@ -244,7 +244,7 @@ void RpAnimBlendClumpUpdateAnimations(RpClump *pClump, float fTimeStep, bool bOn
 
     // into the scratchpad (toSPR, source chain with the tags transferred)
     sceDmaAddEnd(&pTag, 0, NULL);
-    asm("sync");
+    asm volatile("sync");
     *D9_QWC = 0;
     *D9_SADR = 0;
     *D9_TADR = (uint32)aAnimDmaChain & 0x0FFFFFFF;

@@ -609,8 +609,9 @@ void CCarCtrl::GenerateRandomCars()
 // move speed is copied through it (sp+0x1a8 to sp+0x488 to the vehicle, 1c3bdc). The CVector line's order gives the
 // PS2's stack places (ResultSpeed at sp+0x4b8, SetCoors at sp+0x4d8), Speed declared first its float registers
 // (Speed $f3, SpeedX $f2, 1c0984) and the zone switch's case order its compares (18, 19, 17 at 1c1198). Still to
-// find: the `bRequiredInside = true` arms (the PS2 copies a 1 from a0), the bools' registers ($s5/$s6, prologue),
-// the nops the PS2 puts around the speed's div.s (1c09b4, 1c09d0), and scheduling around the link offsets.
+// find: the `bRequiredInside = true` arms (the PS2 copies a 1 from a0), the bools' registers ($s5/$s6, prologue) and
+// scheduling around the link offsets. (The nops around the speed's div.s, 1c09b4 and 1c09d0, are this code's too:
+// objdump -d prints runs of zero words as `...`; -z shows them.)
 #pragma push
 #pragma inline_depth(8)
 void CCarCtrl::GenerateOneRandomCar()
