@@ -18,6 +18,7 @@ matched:
 - DrawCoordBlip__6CRadarFiUc
 - DrawLegend__6CRadarFiii
 - DrawMap__6CRadarFv
+- DrawRadarGangOverlay__6CRadarFb
 - DrawRadarMap__6CRadarFv
 - DrawRadarMask__6CRadarFv
 - DrawRadarSectionMap__6CRadarFii5CRect
@@ -131,6 +132,9 @@ constants:
   DrawLegend__6CRadarFiii+0x720: 0x0066BA88
   DrawLegend__6CRadarFiii+0x73c: 0x0066BA8C
   DrawMap__6CRadarFv+0x110: 0x00663D30
+  DrawRadarGangOverlay__6CRadarFb+0x1c: 0x0066BA94
+  DrawRadarGangOverlay__6CRadarFb+0x34: 0x00703C70
+  DrawRadarGangOverlay__6CRadarFb+0x200: 0x00663D34
   DrawYouAreHereSprite__6CRadarFff+0x1c: 0x00666698
   DrawYouAreHereSprite__6CRadarFff+0x30: 0x0066BA90
   GetRadarTraceColour__6CRadarFUiUcUc+0x10: 0x0064D3A0

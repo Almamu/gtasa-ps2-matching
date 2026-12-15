@@ -1,11 +1,13 @@
 src: src/Game/Core/Init_overlay.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- AddDiscDirectoryToFileTable__FPCciii
 - CameraCreate__Fiii
 - FindWeaponFireType__11CWeaponInfoFPCc
 - GameInit__Fv
 - GetHitLevel__16CTaskSimpleFightFPCc
 - GetHitSound__16CTaskSimpleFightFi
+- Init1__5CGameFPCc
 - Init2__5CGameFPCc
 - Init3__5CGameFPCc
 - InitModelIndices__Fv
@@ -41,6 +43,14 @@ constants:
   FindWeaponFireType__11CWeaponInfoFPCc+0x48: 0x008A25F0
   FindWeaponFireType__11CWeaponInfoFPCc+0x68: 0x008A2600
   GetHitSound__16CTaskSimpleFightFi+0x8: 0x008A48C0
+  Init1__5CGameFPCc+0x88: 0x008A1BF0
+  Init1__5CGameFPCc+0x8c: 0x008A1C10
+  Init1__5CGameFPCc+0xbc: 0x008A1C30
+  Init1__5CGameFPCc+0xc0: 0x008A1C50
+  Init1__5CGameFPCc+0xd4: 0x008A1C68
+  Init1__5CGameFPCc+0xe4: 0x008A1C80
+  Init1__5CGameFPCc+0x104: 0x008A1CA0
+  Init1__5CGameFPCc+0x108: 0x008A1CC0
   Init2__5CGameFPCc+0x4: 0x008A1CE0
   Init2__5CGameFPCc+0xc: 0x008A1CF8
   Init2__5CGameFPCc+0x40: 0x008A1D10
@@ -150,11 +160,16 @@ constants:
   WeaponFilenames+0x34: 0x008A2120
   discDirectorySector: 0x008A4980
 shared:
+  AddDiscDirectoryToFileTable__FPCciii+0x2b8: 0x0066A118
+  AddDiscDirectoryToFileTable__FPCciii+0x2c8: 0x0066A120
+  AddDiscDirectoryToFileTable__FPCciii+0x2e0: 0x0066A128
+  AddDiscDirectoryToFileTable__FPCciii+0x2f4: 0x0066A130
   FindWeaponFireType__11CWeaponInfoFPCc+0x4: 0x0066A2F0
   FindWeaponFireType__11CWeaponInfoFPCc+0x90: 0x0066A2F8
   FindWeaponFireType__11CWeaponInfoFPCc+0xb0: 0x0066A300
   GameInit__Fv+0x108: 0x0066A138
   GameInit__Fv+0x228: 0x0066A13C
+  Init1__5CGameFPCc+0xa4: 0x0066A148
   Initialise__10CTimeCycleFb+0x4: 0x0066A280
   Initialise__10CTimeCycleFb+0x3c: 0x0066A288
   Initialise__10CTimeCycleFb+0x50: 0x0066A28C

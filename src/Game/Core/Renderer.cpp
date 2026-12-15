@@ -181,11 +181,13 @@ void CRenderer::ConstructRenderList()
     CStreaming::StartRenderEntities();
 }
 
-// Near-miss, blocked by #1410: the game issues a `sync` before the first list (0x0026F87C), which nothing here can
-// emit without inline assembly. With that barrier the rest matches; without it Metrowerks rotates the loops and keeps a
-// pointer per list. The PS2 pre-renders no LODs here.
+// The PS2 pre-renders no LODs here.
 void CRenderer::PreRender()
 {
+    // The game issues the R5900 `sync` here (0x0026F87C): Metrowerks never emits it on its own and has no intrinsic
+    // for it (#1410 lists what was tried), so the original source had it as inline asm.
+    asm volatile ("sync");
+
     for (int32 i = 0; i < ms_nNoOfVisibleEntities; i++)
         ms_aVisibleEntityPtrs[i]->PreRender();
 
@@ -261,13 +263,16 @@ void CRenderer::RenderFadingInUnderwaterEntities()
     CVisibilityPlugins::RenderFadingUnderwaterEntities();
 }
 
-// Near-miss, blocked by #1410: the game issues a `sync` before the visible-entity pass (0x0026FC44), which nothing here
-// can emit without inline assembly. Otherwise the code matches; the PS2 sets no outdoor alpha-test reference.
+// The PS2 sets no outdoor alpha-test reference.
 void CRenderer::RenderEverythingBarRoads()
 {
     RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLBACK);
+
+    // The game issues the R5900 `sync` here (0x0026FC44): Metrowerks never emits it on its own and has no intrinsic
+    // for it (#1410 lists what was tried), so the original source had it as inline asm.
+    asm volatile ("sync");
 
     for (int32 i = 0; i < ms_nNoOfVisibleEntities; i++)
     {

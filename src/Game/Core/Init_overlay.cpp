@@ -192,10 +192,91 @@ RwBool Initialise3D(void *param)
 
 extern "C" int DelayThread(int usec);
 extern "C" void SyncDCache(void *start, void *end);
-void AddDiscDirectoryToFileTable(const char *pDirectory, int32 sector, int32 numSectors, int32 layerStart);
+void CdAddFileToTable(const char *pFilename, uint32 sector, uint32 size);
 
 static const int DISC_DIRECTORY_CHANNEL = 4;
 static uint8 discDirectorySector[CDSTREAM_SECTOR_SIZE] __attribute__((aligned(64)));
+
+// Walks an ISO 9660 directory's records (length at 0, extent at 2, size at 10, flags at 25, name length at 32, name at
+// 33), adding its files to the CD file table and then recursing into its subdirectories ("." and ".." skipped)
+void AddDiscDirectoryToFileTable(const char *pDirectory, int32 sector, int32 numSectors, int32 layerStart)
+{
+    struct Subdirectory
+    {
+        char name[12];
+        int32 sector;
+        int32 size;
+    };
+
+    Subdirectory subdirectories[64];
+    int32 i;
+    char filename[256];
+    strcpy(filename, pDirectory);
+    int32 directoryLength = strlen(filename);
+    filename[directoryLength] = '\\';
+    int32 numSubdirectories = 0;
+    for (i = 0; i < numSectors; ++i)
+    {
+        int32 offset = 0;
+        SyncDCache(discDirectorySector, discDirectorySector + sizeof(discDirectorySector));
+        int32 readSector = layerStart + (sector + i);
+        int status = CdStreamRead(DISC_DIRECTORY_CHANNEL, discDirectorySector, readSector, 1);
+        while (CdStreamSync(DISC_DIRECTORY_CHANNEL) || !status)
+        {
+            DelayThread(1000);
+            status = CdStreamRead(DISC_DIRECTORY_CHANNEL, discDirectorySector, readSector, 1);
+        }
+
+        while (discDirectorySector[offset])
+        {
+            if (discDirectorySector[offset + 32] == 1 && discDirectorySector[offset + 33] == 0)
+            {
+                offset += discDirectorySector[offset];
+                continue;
+            }
+            if (discDirectorySector[offset + 32] == 1 && discDirectorySector[offset + 33] == 1)
+            {
+                offset += discDirectorySector[offset];
+                continue;
+            }
+
+            int32 fileSector = discDirectorySector[offset + 2] + (discDirectorySector[offset + 3] << 8)
+                + (discDirectorySector[offset + 4] << 16) + (discDirectorySector[offset + 5] << 24);
+            int32 fileSize = discDirectorySector[offset + 10] + (discDirectorySector[offset + 11] << 8)
+                + (discDirectorySector[offset + 12] << 16) + (discDirectorySector[offset + 13] << 24);
+            if (discDirectorySector[offset + 25] & 2)
+            {
+                subdirectories[numSubdirectories].sector = fileSector;
+                subdirectories[numSubdirectories].size = fileSize;
+                strncpy(subdirectories[numSubdirectories].name,
+                    reinterpret_cast<const char *>(discDirectorySector + (offset + 33)),
+                    discDirectorySector[offset + 32]);
+                subdirectories[numSubdirectories].name[discDirectorySector[offset + 32]] = '\0';
+                ++numSubdirectories;
+            }
+            else
+            {
+                strncpy(&filename[directoryLength + 1],
+                    reinterpret_cast<const char *>(discDirectorySector + (offset + 33)), discDirectorySector[offset + 32]);
+                filename[(directoryLength + discDirectorySector[offset + 32]) + 1] = '\0';
+                CdAddFileToTable(filename, fileSector + layerStart, fileSize);
+            }
+            offset += discDirectorySector[offset];
+        }
+    }
+
+    for (i = 0; i < numSubdirectories; ++i)
+    {
+        if (strcasecmp(pDirectory, "\\AUDIO") == 0 && strcasecmp(subdirectories[i].name, "config") != 0)
+            continue;
+        if (strcasecmp(subdirectories[i].name, "system") == 0)
+            continue;
+
+        sprintf(filename, "%s\\%s", pDirectory, subdirectories[i].name);
+        AddDiscDirectoryToFileTable(filename, subdirectories[i].sector,
+            (subdirectories[i].size + CDSTREAM_SECTOR_SIZE - 1) / CDSTREAM_SECTOR_SIZE, layerStart);
+    }
+}
 
 struct sceCdCLOCK
 {
@@ -403,33 +484,75 @@ bool CGame::InitialiseEssentialsAfterRW()
     return true;
 }
 
-// TODO(#461): Recover the PS2 DMA wait at 0x0088E660–0x0088E694 before matching Init1.
+// A DMA channel's registers (the SDK's sceDmaChan): control, then the transfer's address, size and tag address
+struct DmaChannelRegisters
+{
+    volatile uint32 chcr;
+    uint32 pad04[3];
+    volatile uint32 madr;
+    uint32 pad14[3];
+    volatile uint32 qwc;
+    uint32 pad24[3];
+    volatile uint32 tadr;
+};
+
+// The DMA channels' register blocks, VIF0's first (main's rodata at 0x005F7790)
+extern DmaChannelRegisters *const D_005F7790[];
+// VU0's microcode, as a DMA chain
+extern const RwUInt32 vu_005A2280[];
+
+#define DMA_STAT ((volatile uint32 *)0x1000E010)
+#define DMA_PCR ((volatile uint32 *)0x1000E020)
+
 bool CGame::Init1(const char *pDatFile)
 {
     CMaths::InitMathsTables();
 
     strcpy(aDatFile, pDatFile);
 
+    // Sends VU0 its microcode over VIF0 (source chain, tag transfer, started), with VIF0's completion as CPCOND0 for
+    // the wait below
+    DmaChannelRegisters *pVif0 = D_005F7790[0];
+    pVif0->qwc = 0;
+    pVif0->tadr = (uint32)vu_005A2280 & 0x0FFFFFFF;
+    *DMA_STAT = 1;
+    *DMA_PCR |= 1;
+    pVif0->chcr = 0x144;
+
     CPools::Initialise();
 
     CPlaceable::InitMatrixArray();
 
-    CIniFile::LoadIniFile();
-    D3DPoolsSetEnabled(0);
-
     currLevel = LEVEL_GENERIC;
     currArea = AREA_MAIN_MAP;
 
+    CMemoryMgr::PushMemId(15);
+    LoadingScreen("Loading the Game", "Loading generic textures", NULL);
     gameTxdSlot = CTxdStore::AddTxdSlot("generic");
     CTxdStore::Create(gameTxdSlot);
     CTxdStore::AddRef(gameTxdSlot);
 
+    LoadingScreen("Loading the Game", "Loading particles", NULL);
     int32 txdSlot;
     txdSlot = CTxdStore::AddTxdSlot("particle");
     CTxdStore::LoadTxd(txdSlot, "MODELS/PARTICLE.TXD");
     CTxdStore::AddRef(txdSlot);
 
     CTxdStore::SetCurrentTxd(gameTxdSlot);
+    LoadingScreen("Loading the Game", "Setup game variables", NULL);
+    CMemoryMgr::PopMemId();
+
+    // Waits for the microcode's transfer: CPCOND0 polled with bc0t/bc0f, then the channel's start bit. Metrowerks has
+    // no way to emit the COP0 condition branches (spimdisasm flags them as handwritten), so this is the original's
+    // inline assembly; it hardcodes $t1, which the compiler wouldn't pick
+    DmaChannelRegisters *pChannel = D_005F7790[0];
+    asm volatile(".set noreorder\n"
+                 "1:\n\tbc0t 2f\n\tnop\n\tbc0t 2f\n\tnop\n\tbc0t 2f\n\tnop\n\tbc0f 1b\n\tnop\n\tnop\n\tnop\n"
+                 "2:\n\tlw $t1, 0(%0)\n\tandi $t1, $t1, 0x100\n\tbnez $t1, 1b\n\tnop\n"
+                 ".set reorder"
+                 :
+                 : "r"(pChannel)
+                 : "t1");
 
     CGameLogic::InitAtStartOfGame();
     CGangWars::InitAtStartOfGame();
@@ -447,6 +570,7 @@ bool CGame::Init1(const char *pDatFile)
     CReferences::Init();
 
     CDebug::DebugInitTextBuffer();
+    LoadingScreen(NULL, NULL, NULL);
 
     CTagManager::Init();
     CWeather::Init();
@@ -467,13 +591,21 @@ bool CGame::Init1(const char *pDatFile)
 
     CRestart::Initialise();
 
+    CMemoryMgr::PushMemId(2);
     CWorld::Initialise();
+    CMemoryMgr::PopMemId();
 
+    CMemoryMgr::PushMemId(3);
     CAnimManager::Initialise();
     CCutsceneMgr::Initialise();
+    CMemoryMgr::PopMemId();
 
+    CMemoryMgr::PushMemId(20);
     CCarCtrl::Init();
+    CMemoryMgr::PopMemId();
 
+    // no pop for this one (0x0088E7E4)
+    CMemoryMgr::PushMemId(6);
     InitModelIndices();
     CModelInfo::Initialise();
 
@@ -486,13 +618,13 @@ bool CGame::Init1(const char *pDatFile)
     CStreaming::InitImageList();
     CStreaming::ReadIniFile();
 
+    CMemoryMgr::PushMemId(29);
     ThePaths.Init();
     ThePaths.AllocatePathFindInfoMem();
+    CMemoryMgr::PopMemId();
 
     CTaskSimpleFight::LoadMeleeData();
     CCheat::ResetCheats();
-
-    g_fx.Init();
 
     return true;
 }

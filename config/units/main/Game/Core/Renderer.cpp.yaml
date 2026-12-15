@@ -8,6 +8,7 @@ matched:
 - GetObjectsInFrustum__9CRendererFPP7CEntityfP11RwMatrixTag
 - GetTimeInfo__14CBaseModelInfoFv
 - Init__9CRendererFv
+- PreRender__9CRendererFv
 - ProcessLodRenderLists__9CRendererFv
 - RemoveLighting__15CCutsceneObjectFb
 - RemoveLighting__4CPedFb
@@ -15,6 +16,7 @@ matched:
 - RemoveLighting__7CObjectFb
 - RemoveLighting__8CVehicleFb
 - RemoveVehiclePedLights__9CRendererFP9CPhysicalb
+- RenderEverythingBarRoads__9CRendererFv
 - RenderFadingInEntities__9CRendererFv
 - RenderFadingInUnderwaterEntities__9CRendererFv
 - RenderFirstPersonVehicle__9CRendererFv
@@ -50,6 +52,7 @@ constants:
   ScanWorld__9CRendererFv+0x1d0: 0x00705FA8
   gStreamingFlags: 0x0066BAC8
   gbCameraStill: 0x0066BAC4
+  gfLodZShift: 0x006666B0
   gfLowLodScaleMax: 0x006666AC
   gfLowLodScaleMaxHeight: 0x006666A8
   gfLowLodScaleMinHeight: 0x006666A4

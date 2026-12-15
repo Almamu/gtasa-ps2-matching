@@ -484,8 +484,10 @@ void CRadar::DrawCoordBlip(int32 BlipIndex, bool8 bDrawSpriteBlip)
 // files define.
 // PC's: the legend's group m_field45[2] hides the arrows on the map, the sprites' sizes are HUD-scaled where Android's
 // come from the radar widget, and the airstrip transforms its point once more before moving it along the runway.
-// The PS2's (0x268AB0, not matched yet): CalculateBlipAlpha after each LimitRadarPoint, its result unused, and a ped
-// blip's entity cleared again when the pool has no ped; its registers and scheduling still differ
+// The PS2's (0x268AB0): CalculateBlipAlpha after each LimitRadarPoint, its result unused, and a ped blip's entity
+// cleared again when the pool has no ped. Near-miss (1011 of 1022 instructions): the game keeps bAirStrip in $s1 and
+// pPickup in $s0 (swapped here, which no declaration order fixes), tests a ped's entry-exit twice (0x268D84) and two
+// of its returns branch to the epilogue differently
 void CRadar::DrawEntityBlip(int32 BlipIndex, bool8 bDrawSpriteBlip)
 {
     CPed *pPed;
@@ -572,13 +574,13 @@ void CRadar::DrawEntityBlip(int32 BlipIndex, bool8 bDrawSpriteBlip)
                 static int16 offset_pos = -airstrip_table[airstrip_location].length;
                 static int16 old_offset_pos = -airstrip_table[airstrip_location].length;
                 WorldPosition = ms_RadarTrace[BlipIndex].position;
-                TransformRealWorldPointToRadarSpace(radarPt, CVector2D(WorldPosition));
+                TransformRealWorldPointToRadarSpace(radarPt, CVector2D(WorldPosition.x, WorldPosition.y));
 
                 static uint32 RunwayLightCounter = 0;
 
                 WorldPosition.x += CMaths::Cos(DEGTORAD(airstrip_table[airstrip_location].direction)) * offset_pos;
                 WorldPosition.y -= CMaths::Sin(DEGTORAD(airstrip_table[airstrip_location].direction)) * offset_pos;
-                TransformRealWorldPointToRadarSpace(radarPt, CVector2D(WorldPosition));
+                TransformRealWorldPointToRadarSpace(radarPt, CVector2D(WorldPosition.x, WorldPosition.y));
 
                 if (radarPt.Magnitude() >= RADAR_BLIP_EDGE ||
                     GETTIMEINMILLISECONDS() - RunwayLightCounter > RUNWAY_LIGHT_TIME)
@@ -613,7 +615,13 @@ void CRadar::DrawEntityBlip(int32 BlipIndex, bool8 bDrawSpriteBlip)
         UInt32 nEntColour = GetRadarTraceColour(ms_RadarTrace[BlipIndex].nColour, ms_RadarTrace[BlipIndex].bBright,
                                                 ms_RadarTrace[BlipIndex].bFriendly);
 
-        // no debug marker on the PS2: it reads the display flag here and drops the test (0x269180)
+        // the debug marker folds away with DbgFlag, but the PS2 still reads the display flag for it (0x269180)
+        if (ms_RadarTrace[BlipIndex].nBlipDisplayFlag == BLIPDISPLAY_BOTH ||
+            ms_RadarTrace[BlipIndex].nBlipDisplayFlag == BLIPDISPLAY_MARKERONLY)
+        {
+            if (CTheScripts::DbgFlag)
+                ShowRadarMarker(WorldPosition, nEntColour, ms_RadarTrace[BlipIndex].fBlipMarkerScale);
+        }
         if (ms_RadarTrace[BlipIndex].pEntryExit)
             ms_RadarTrace[BlipIndex].pEntryExit->GetPositionRelativeToOutsideWorld(WorldPosition);
 
@@ -621,7 +629,7 @@ void CRadar::DrawEntityBlip(int32 BlipIndex, bool8 bDrawSpriteBlip)
             ms_RadarTrace[BlipIndex].nBlipDisplayFlag != BLIPDISPLAY_BLIPONLY)
             return;
 
-        TransformRealWorldPointToRadarSpace(radarPt, CVector2D(WorldPosition));
+        TransformRealWorldPointToRadarSpace(radarPt, CVector2D(WorldPosition.x, WorldPosition.y));
         AlphaMult = LimitRadarPoint(radarPt);
         CalculateBlipAlpha(AlphaMult);
         TransformRadarPointToScreenSpace(screenPt, radarPt);
@@ -709,7 +717,7 @@ void CRadar::DrawEntityBlip(int32 BlipIndex, bool8 bDrawSpriteBlip)
                                                     SCALE_HUD_Y(RADAR_BLIP_HALF_SIZE), CRGBA(255, 255, 255, 255));
 
                         WorldPosition = ms_RadarTrace[BlipIndex].position;
-                        TransformRealWorldPointToRadarSpace(radarPt, CVector2D(WorldPosition));
+                        TransformRealWorldPointToRadarSpace(radarPt, CVector2D(WorldPosition.x, WorldPosition.y));
                         AlphaMult = LimitRadarPoint(radarPt);
                         CalculateBlipAlpha(AlphaMult);
                         TransformRadarPointToScreenSpace(screenPt, radarPt);
@@ -2431,10 +2439,7 @@ void CRadar::DrawRadarGangOverlay(bool bFullMap)
 {
     static CRect rect;
 
-    if (!CGangWars::bGangWarsActive)
-        return;
-
-    if (!FrontEndMenuManager.m_field45[MAP_LEGEND_GROUP_GANG_AREAS])
+    if (!CGangWars::bGangWarsActive || !FrontEndMenuManager.m_field45[MAP_LEGEND_GROUP_GANG_AREAS])
         return;
 
     for (Int32 C = 0; C < CTheZones::TotalNumberOfNavigationZones; C++)
@@ -2463,8 +2468,7 @@ void CRadar::DrawRadarGangOverlay(bool bFullMap)
                 case RADARMODE_FLASHING:
                 {
                     UInt8 FlashingAlpha;
-                    // the PS2's half plus half the sine (0x26EC4C); the function still differs: the PS2 keeps dead
-                    // copies of the instructions it moves into delay slots (0x26E9B4, 0x26EB04)
+                    // the PS2's half plus half the sine (0x26EC4C)
                     if (!FrontEndMenuManager.DisplayingMap)
                     {
                         FlashingAlpha =

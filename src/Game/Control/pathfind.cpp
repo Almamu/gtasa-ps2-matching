@@ -14,6 +14,7 @@
 #include "../Maths/Vector2D.h"
 #include "../Renderer/Streaming.h"
 #include "../Renderer/Sprite.h"
+#include "../Renderer/PS2SpriteBuffer.h"
 #include "../RwStuff/MemoryMgr.h"
 #include "../Vehicles/Automobile.h"
 #include "../ModelInfo/VehicleModelInfo.h"
@@ -257,9 +258,6 @@ void CPathFind::DoPathSearch(UInt8 GraphType, CVector StartCoors, CNodeAddress S
                              float CutoffDistForNodeSearch, CNodeAddress *pGivenTargetNode, float MaxSearchDistance,
                              bool bDontGoAgainstTraffic, CNodeAddress NodeToAvoid, bool bAmphibiousVehicle, bool bBoat)
 {
-    // The PS2 path search uses the shared vertex storage as its node scratch buffer.
-    CNodeAddress *aNodesToBeCleared = reinterpret_cast<CNodeAddress *>(TempVertexBuffer);
-
     Int32 NumNodesToBeCleared;
     Int32 CandidateDist, Node;
     // CurrentRoughDist first (the DWARF lists it first): the loop's phis, and arm64's zeroing order, follow
@@ -271,6 +269,9 @@ void CPathFind::DoPathSearch(UInt8 GraphType, CVector StartCoors, CNodeAddress S
     CNodeAddress TargetNode, CandidateNode, NeighbourNode;
     CLinkAddress CandidateLink;
     CCarPathLink *pCandidateLink;
+    // The PS2 path search uses the sprite buffer's immediate-mode vertex storage (0x00836A80) as its node scratch
+    // buffer, by its address rather than through TempVertexBuffer
+    CNodeAddress *aNodesToBeCleared = reinterpret_cast<CNodeAddress *>(gPS2SpriteBuffer.immediateMode.vertexStorage);
 
     NodesOnListDuringPathfinding = 0;
     dbgNodesProcessed = 0;
@@ -333,8 +334,7 @@ void CPathFind::DoPathSearch(UInt8 GraphType, CVector StartCoors, CNodeAddress S
         apHashTable[C] = NULL;
 
     AddNodeToList(pTargetNode, 0);
-    aNodesToBeCleared[0] = pTargetNode->Address;
-    NumNodesToBeCleared = 1;
+    aNodesToBeCleared[NumNodesToBeCleared++] = pTargetNode->Address;
 
     CurrentHashValue = 0;
     CurrentRoughDist = 0;
@@ -455,12 +455,12 @@ void CPathFind::DoPathSearch(UInt8 GraphType, CVector StartCoors, CNodeAddress S
     if (pDistance)
         *pDistance = pStartNode->DistanceToTarget;
 
+    pBacktrackNode = pStartNode;
     if (pNodeList)
     {
         pNodeList[(pNumNodesGiven[0])++] = pStartNode->Address;
     }
 
-    pBacktrackNode = pStartNode;
     while ((pNumNodesGiven[0] < NumNodesRequested) && (pBacktrackNode != pTargetNode))
     {
         for (Neighbours = 0; Neighbours < pBacktrackNode->NumberAdjNodes; Neighbours++)
