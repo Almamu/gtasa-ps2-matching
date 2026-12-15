@@ -102,11 +102,11 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
 - Read disassembly with `objdump -dz`: without `-z`, runs of zero words (the nops Metrowerks pads after
   `div.s`/`sqrt.s`, which it schedules across blocks) print as `...` and look missing.
 - A gcc-style `asm volatile(...)` and Metrowerks' own `asm(...)`/`asm {}` emit the same instruction but don't
-  compile the same: `asm volatile` changes delay-slot filling and CSE across the whole function. A branch
-  target's first instruction copied into the delay slot with the original left behind (the branch goes to
-  target+4), and loop delay slots left empty, are the sign of a gcc-style `asm volatile` in the original.
-  Whether it shows depends on where the statement sits, so try both forms for each allowed asm statement
-  (RpAnimBlendClumpUpdateAnimations' `sync`). `CMaths::Sqrt`/`RecipSqrt` are `asm volatile` too.
+  compile the same: `asm volatile` changes delay-slot filling and CSE across the whole function, depending on
+  where the statement sits. A branch target's first instruction copied into the delay slot with the original
+  left behind (the branch goes to target+4) is common Metrowerks output, but when it differs from ours near an
+  asm statement, try both forms of that statement (RpAnimBlendClumpUpdateAnimations' `sync`).
+  `CMaths::Sqrt`/`RecipSqrt` are `asm volatile`, and need to be.
 
 ## Hand-written config
 
