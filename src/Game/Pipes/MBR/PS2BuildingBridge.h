@@ -42,6 +42,26 @@ union BuildingDmaPacket
     RwReal real[4];
 };
 
+// the morph targets the instance data was made from, after the signature (BuildingMeshInstance in
+// PS2BuildingAtomicSetup.h), which the instance callbacks record (the building ones and CarFXRenderer.cpp's). Name
+// invented
+struct BuildingInstanceMorphTargets
+{
+    RwUInt32 reserved0[9];
+    RwInt32 startMorphTarget;
+    RwInt32 endMorphTarget;
+    RwInt32 numMorphTargets;
+};
+
+// a position in the building pipeline's fixed point (1/128), rounded to the nearest. Name invented
+static inline RwInt16 BuildingFixedPosition(RwReal value)
+{
+    RwInt16 fixed = (RwInt16)(128.0f * value + 0.5f);
+    if (fixed < 0)
+        fixed--;
+    return fixed;
+}
+
 extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
 extern "C" void func_0034FA68(PS2AllResEntryHeader *header);
 extern "C" void func_003695B0(RwRaster *raster);
@@ -111,8 +131,8 @@ static inline void BuildingBridgeTexture(RxPS2AllPipeData *pData)
         skyTest_1 &= ~1;
 }
 
-// RenderWare's default bridge from the GIF tag on
-static inline RwBool BuildingBridgeEnd(RxPS2AllPipeData *pData)
+// RenderWare's default bridge from the GIF tag to the surface properties
+static inline void BuildingBridgeMaterial(RxPS2AllPipeData *pData)
 {
     // the GIF tag
     {
@@ -157,12 +177,21 @@ static inline RwBool BuildingBridgeEnd(RxPS2AllPipeData *pData)
         ADD_TO_PKT(ltmp);
     }
     func_0038E6C0(pData->surfProps, pData->spExtra);
+}
 
+// the camera's switch for VU1, which the building bridges set ahead of the clipping information (the car pipelines'
+// bridges, CarFXRenderer.cpp's and VehiclePipelinePS2.cpp's, leave it as it is)
+static inline void BuildingBridgeCameraSwitch()
+{
     if (D_0066C31C == 1)
         D_00667ACC = 0;
     else
         D_00667ACC = 1;
+}
 
+// RenderWare's default bridge from the clipping information on
+static inline RwBool BuildingBridgeFinish(RxPS2AllPipeData *pData)
+{
     // the clipping information
     {
         RwUInt64 tmp, tmp1;

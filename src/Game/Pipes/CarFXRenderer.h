@@ -59,6 +59,7 @@ public:
     static RxPipeline *MatPipeline;  // 0x66C738
     static RpAtomic *CustomPipeAtomicSetup(RpAtomic *pAtomic);  // 500620
     static RpMaterial *CustomPipeMaterialSetup(RpMaterial *pMaterial);  // 5006d0
+    static RwBool BridgeCallBack(RxPS2AllPipeData *pData);  // 4ffd30: name invented
     static RwBool EnvMapBridgeCallBack(RxPS2AllPipeData *pData);  // 506de0: name invented
 };
 
