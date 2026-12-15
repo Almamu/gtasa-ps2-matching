@@ -300,6 +300,7 @@ public:
     // (+1 on Stats.cpp's keys, which have no room)
     friend class CVehicle;
     friend class CVehiclePipelinePS2;  // the PS2's vehicle environment-map bridge (506de0) reads the colours and lights
+    friend RwBool DefaultMaterialBridgeCallBack(struct RxPS2AllPipeData *pData);  // and the default bridge (3aa620)
     static CLinkedUpgradeList ms_linkedUpgrades;
 
     CVehicleModelInfo();

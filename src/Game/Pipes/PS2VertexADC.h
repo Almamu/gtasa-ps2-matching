@@ -2,13 +2,37 @@
 
 #include <rpworld.h>
 
-// Partial layout of the PS2 material pipeline callback data.
+// RenderWare's PS2 all-in-one material pipeline data (RxPS2AllPipeData), as the material callbacks read it
+struct RxPS2AllMatPvtData
+{
+    void *callbacks[5];
+    RwInt32 vifOffset;
+    void **vu1CodeArray;
+};
+
 struct RxPS2AllPipeData
 {
-    RwUInt8 pad0[8];
+    void *objPvtData;
+    RxPS2AllMatPvtData *matPvtData;
     void *sourceObject;  // 0x08, the RpAtomic in the environment-map callback (0x00506580)
-    RwUInt8 pad1[0x20];
+    const RpMeshHeader *meshHeader;
+    void *meshCache;
+    RwUInt32 objInstance;
+    RwUInt32 objIdentifier;
+    RwReal spExtra;
+    RwInt32 numMorphTargets;
+    RwUInt32 fastMorphing;
+    RwUInt8 transType;
+    RwUInt8 primType;
+    RwUInt8 matModulate;
+    RwUInt8 vu1CodeIndex;
     RpMesh *mesh;
+    RwResEntry **cacheEntryRef;
+    RwUInt32 meshInstance;
+    RwUInt32 meshIdentifier;
+    const RwSurfaceProperties *surfProps;
+    RwTexture *texture;
+    RwRGBA matCol;
 };
 
 struct BuildingVertex
