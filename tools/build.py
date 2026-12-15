@@ -36,6 +36,7 @@ EE_GCC = "ee-gcc2.95.3-136"
 EE_GCC_COMPILERS = {
     EE_GCC: "2.95.3",
     "ee-gcc2.9-991111": "2.9-ee-991111",
+    "ee-gcc2.9-991111-01-dtls13010": "2.9-ee-991111-01",
 }
 EE_GCC_DEFAULT_FLAGS = "-O2"
 EE_GCC_FLAGS = ["-ffunction-sections", "-fdata-sections", "-Iinclude", "-Isrc",
