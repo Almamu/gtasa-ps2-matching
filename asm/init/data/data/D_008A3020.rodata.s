@@ -38,7 +38,7 @@ dlabel D_008A3020
     /* 15710 008A3090 10F34C00 */ .word BuildingDayNightMeshInstanceTest__FP16RxPS2AllPipeData
     /* 15714 008A3094 58263900 */ .word func_00392658
     /* 15718 008A3098 F0E34C00 */ .word func_004CE3F0
-    /* 1571C 008A309C C0EA4C00 */ .word func_004CEAC0
+    /* 1571C 008A309C C0EA4C00 */ .word BuildingDayNightBridgeCallBack__FP16RxPS2AllPipeData
     /* 15720 008A30A0 20F34C00 */ .word BuildingDayNightPostMesh__FP16RxPS2AllPipeData
     /* 15724 008A30A4 00000000 */ .word 0x00000000
     /* 15728 008A30A8 00000000 */ .word 0x00000000

@@ -4,6 +4,8 @@
 #include "../../../Game/Task/TaskAnims.h"
 #include "CustomBuildingDNPipeline.h"
 #include "../PS2VertexADC.h"
+#include "PS2BuildingBridge.h"
+#include "../../Renderer/weather.h"
 #include "CustomCarEnvMapPipeline.h"
 #include "CustomPipelinesCommon.h"
 #include "../../RwStuff/PipelinePlugin.h"
@@ -457,3 +459,53 @@ RwBool BuildingDayNightAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **m
     return SetupBuildingAtomic(pData, matrix);
 }
 #pragma pop
+
+
+extern "C" RwRGBA gBuildingDNAmbientColour;
+
+// The day/night building material pipeline's bridge callback (the fourth callback of the template at 0x008A3020):
+// VU1 gets the day/night balance, how dry the roads are and the ambient colour. Name invented
+RwBool BuildingDayNightBridgeCallBack(RxPS2AllPipeData *pData)
+{
+    BuildingBridgeTexture(pData);
+
+    // start the VIF uploads
+    {
+        RwUInt32 numInitialQW = 18;
+        RwUInt32 numExtraQW = 1;
+        func_0034E968(0, numInitialQW + 2 + numExtraQW);
+        if (numInitialQW)
+        {
+            RwUInt128 ltmp;
+            RwUInt64 tmp = (1 << 28) | (RwUInt64)numInitialQW;
+            MAKE128(ltmp, 0L, tmp);
+            ADD_TO_PKT(ltmp);
+        }
+    }
+
+    // the day/night balance, how dry the roads are and the ambient colour
+    {
+        RwUInt128 *pDma;
+        BuildingDmaPacket packet;
+
+        pDma = D_0066C270;
+        // STCYCL 4/4 and an UNPACK V4-32 of the constants to VU1 memory
+        packet.word[0] = 0;
+        packet.word[1] = 0;
+        packet.word[2] = 0x01000404;
+        packet.word[3] = 0x6C0203CE;
+        *pDma++ = packet.qword;
+
+        packet.real[0] = CCustomBuildingDNPipeline::GetDNBalanceParam();
+        packet.real[1] = 1.0f - CWeather::WetRoads;
+        *pDma++ = packet.qword;
+
+        packet.real[0] = gBuildingDNAmbientColour.red / 255.1f;
+        packet.real[1] = gBuildingDNAmbientColour.green / 255.1f;
+        packet.real[2] = gBuildingDNAmbientColour.blue / 255.1f;
+        *pDma++ = packet.qword;
+        D_0066C270 = pDma;
+    }
+
+    return BuildingBridgeEnd(pData);
+}

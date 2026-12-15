@@ -37,8 +37,8 @@ dlabel D_008A2F70
     /* 1565C 008A2FDC F8A56600 */ .word D_0066A5F8
     /* 15660 008A2FE0 A0F74B00 */ .word BuildingMeshInstanceTest__FP16RxPS2AllPipeData
     /* 15664 008A2FE4 58263900 */ .word func_00392658
-    /* 15668 008A2FE8 D0E94B00 */ .word func_004BE9D0
-    /* 1566C 008A2FEC 80EF4B00 */ .word func_004BEF80
+    /* 15668 008A2FE8 D0E94B00 */ .word BuildingInstanceCallBack__FP16RxPS2AllPipeDataPPvUi
+    /* 1566C 008A2FEC 80EF4B00 */ .word BuildingBridgeCallBack__FP16RxPS2AllPipeData
     /* 15670 008A2FF0 B0F74B00 */ .word BuildingPostMesh__FP16RxPS2AllPipeData
     /* 15674 008A2FF4 00000000 */ .word 0x00000000
     /* 15678 008A2FF8 00000000 */ .word 0x00000000

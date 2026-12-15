@@ -1,9 +1,13 @@
 src: src/Game/Pipes/DefaultPipelinePS2.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- DefaultAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag
+- DefaultMaterialBridgeCallBack__FP16RxPS2AllPipeData
 - FlagPipelineLightsChanged__Fv
 - SetDefaultAtomicPipeline__FP8RpAtomic
 - SetDefaultMaterialPipeline__FP10RpMaterial
 - SetupDefaultAtomicLighting__FP16rwPS2AllPipeData
+- SetupSkinnedAtomicLighting__FP16rwPS2AllPipeData
 - WriteDefaultAtomicLightData__FP8RpAtomici
 - WriteDefaultLightingMatrix__FRC7CMatrix
 constants:

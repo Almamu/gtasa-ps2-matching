@@ -277,7 +277,7 @@ glabel func_0050FE30
     /* 410370 005101F0 0800428C */  lw         $v0, 0x8($v0)
     /* 410374 005101F4 40004230 */  andi       $v0, $v0, 0x40
     /* 410378 005101F8 2B100200 */  sltu       $v0, $zero, $v0
-    /* 41037C 005101FC B4A60E0C */  jal        func_003A9AD0
+    /* 41037C 005101FC B4A60E0C */  jal        SetupSkinnedAtomicLighting__FP16rwPS2AllPipeData
     /* 410380 00510200 2A0082A2 */   sb        $v0, 0x2A($s4)
     /* 410384 00510204 2D204002 */  daddu      $a0, $s2, $zero
     /* 410388 00510208 8A080F0C */  jal        func_003C2228

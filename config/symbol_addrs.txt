@@ -817,16 +817,25 @@ SetBuildingVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP14BuildingVertex
 BuildingMeshInstanceTest__FP16RxPS2AllPipeData = 0x004BF7A0; // type:func
 TagBridgeCallBack__FP16RxPS2AllPipeData = 0x004C1DE0; // type:func (invented name)
 BuildingPostMesh__FP16RxPS2AllPipeData = 0x004BF7B0; // type:func
+BuildingBridgeCallBack__FP16RxPS2AllPipeData = 0x004BEF80; // type:func (invented name)
+BuildingInstanceCallBack__FP16RxPS2AllPipeDataPPvUi = 0x004BE9D0; // type:func (invented name)
 BuildingAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x004BF7C0; // type:func (invented name)
 SetBuildingDayNightVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP14BuildingVertex = 0x004CE360; // type:func
 BuildingDayNightMeshInstanceTest__FP16RxPS2AllPipeData = 0x004CF310; // type:func
 BuildingDayNightPostMesh__FP16RxPS2AllPipeData = 0x004CF320; // type:func
+BuildingDayNightBridgeCallBack__FP16RxPS2AllPipeData = 0x004CEAC0; // type:func (invented name)
 
 BuildingDayNightAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x004CF330; // type:func (invented name)
 BuildingDayNightEnvMapAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x0052A830; // type:func (invented name)
 BuildingEnvMapAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x0052BAA0; // type:func (invented name)
 BuildingDayNightUVAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x0058AA30; // type:func (invented name)
 BuildingUVAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x0058B820; // type:func (invented name)
+
+// Default pipeline callbacks (DefaultPipelinePS2.cpp). Names invented.
+SetupSkinnedAtomicLighting__FP16rwPS2AllPipeData = 0x003A9AD0; // type:func (invented name)
+DefaultAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x003A9CD0; // type:func (invented name)
+DefaultSkinAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x003AA0A0; // type:func (invented name)
+DefaultMaterialBridgeCallBack__FP16RxPS2AllPipeData = 0x003AA620; // type:func (invented name)
 
 // Vehicle material pipeline callbacks. Names invented.
 VehicleMeshInstanceTest__FP16rwPS2AllPipeData = 0x004FFCE0; // type:func

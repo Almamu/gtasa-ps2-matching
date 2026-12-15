@@ -4418,6 +4418,7 @@ clear__Q23std54__vector_deleter_LT_7CVector_CM_Q23std19allocator_LT_7CVector_GT_
 WriteDefaultLightingMatrix__FRC7CMatrix = 0x003A9660; // type:func
 WriteDefaultAtomicLightData__FP8RpAtomici = 0x003A97F0; // type:func
 SetupDefaultAtomicLighting__FP16rwPS2AllPipeData = 0x003A9A90; // type:func
+DefaultAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x003A9CD0; // type:func
 FlagPipelineLightsChanged__Fv = 0x003AAE90; // type:func
 SetDefaultAtomicPipeline__FP8RpAtomic = 0x003AAEA0; // type:func
 SetDefaultMaterialPipeline__FP10RpMaterial = 0x003AAEE0; // type:func
@@ -9799,6 +9800,7 @@ airstrip_table = 0x005FA6B0;
 RadarBlipSpriteFilenames = 0x005FAB50;
 m_pPedIds__13CPedModelInfo = 0x005FBB00;
 m_pColNodeInfos__13CPedModelInfo = 0x005FBBA0;
+D_005FBCF0 = 0x005FBCF0;
 ms_vehicleDescs__17CVehicleModelInfo = 0x005FE190;
 SunFlareDef = 0x005FE480;
 HeadLightsFlareDef = 0x005FE6A0;
