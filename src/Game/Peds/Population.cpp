@@ -1170,11 +1170,14 @@ Finished:
     return bMorePedsNeeded;
 }
 
+// Near-miss: the code is the game's but for the saved registers. The game keeps PedType in $s0, PedOcc (and the gang
+// weapon) in $s1, RandomInt and the civilian weapon in $s2, pPed in $s3 and vecPosition in $s4; this gives the
+// parameters $s4-$s2 whatever order the locals are declared in
 CPed *CPopulation::AddPed(ePedType PedType, UInt32 PedOcc, const CVector &vecPosition, bool bGiveDefaultTask)
 {
-    CPed *pPed;
-    Int32 RandomInt;
     eWeaponType weaponType;
+    Int32 RandomInt;
+    CPed *pPed;
 
     switch (PedType)
     {
@@ -1231,15 +1234,13 @@ CPed *CPopulation::AddPed(ePedType PedType, UInt32 PedOcc, const CVector &vecPos
     case PEDTYPE_GANG10:
     {
         pPed = new CCivilianPed(PedType, PedOcc);
+        weaponType = WEAPONTYPE_UNARMED;
         if (CCheat::IsCheatActive(CCheat::NINJA_CHEAT) && PedType == PEDTYPE_GANG7)
         {
             weaponType = WEAPONTYPE_KATANA;
         }
-        else
+        else if (CGeneral::GetRandomNumberInRange(0, 100) < 33)
         {
-            if (CGeneral::GetRandomNumberInRange(0, 100) >= 33)
-                break;
-
             RandomInt = CGeneral::GetRandomNumberInRange(0, 100);
             if (CGangs::Gang[PedType - PEDTYPE_GANG1].ThirdWeapon)
             {

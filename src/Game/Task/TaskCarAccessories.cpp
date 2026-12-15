@@ -496,6 +496,9 @@ bool CTaskSimpleCarAlign::SetPedPosition(CPed *pPed)
     return true;
 }
 
+// Near-miss (98.7%): the game multiplies the right vector's components by alpha (vCar.x * alpha, as if
+// operator*(const CVector &, float) were v.x * f) and does x before y; Vector.h's f * v gives alpha * vCar.y first.
+// Changing that operator gives the operand order but still schedules y first
 void CTaskSimpleCarAlign::FixHeading(CPed *pPed)
 {
     if (m_pTargetVehicle && m_pTargetVehicle->GetBaseVehicleType() == VEHICLE_TYPE_CAR)

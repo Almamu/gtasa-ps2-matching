@@ -677,6 +677,9 @@ void __stdcall EmptyPlayerPedFunction(int unused) // real name unknown: an empty
 {
 }
 
+// Near-miss: the game's branch layout differs in places: some delay slots stay empty (the RunStop1 SetFlag after the
+// time test), and each inlined GetPadFromPlayer keeps the `1` it copies into the bnez's delay slot ahead of the bne
+// (1a2464), as -O4,p's 8-byte branch target alignment does, though the rest of the function isn't padded
 void CPlayerPed::SetRealMoveAnim()
 {
     CAnimBlendAssociation *pWalk = RpAnimBlendClumpGetAssociation((RpClump *)m_pRwObject, ANIM_STD_WALK);
@@ -738,7 +741,7 @@ void CPlayerPed::SetRealMoveAnim()
             TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_FOLLOWPED)
         {
             static float PLAYER_TURN_ON_SPOT_ANIM_SPEED_MULT = 1.0f;
-            if (GetPadFromPlayer()->AimWeaponLeftRight(NULL) < 0.0)
+            if (GetPadFromPlayer()->AimWeaponLeftRight(NULL) < 0.0f)
             {
                 if (pLeft == NULL || pLeft->GetBlendDelta() < 0.0f ||
                     (pLeft->GetBlendAmount() < 1.0f && pLeft->GetBlendDelta() <= 0.0f))
@@ -868,7 +871,7 @@ void CPlayerPed::SetRealMoveAnim()
             }
             else if (GetPlayerData()->m_moveBlendRatio < 0.4f)
             {
-                if (pSprint->GetCurrentTime() / pSprint->GetTotalTime() < 0.5)
+                if (pSprint->GetCurrentTime() / pSprint->GetTotalTime() < 0.5f)
                 {
                     pRunStop1 = CAnimManager::AddAnimation((RpClump *)m_pRwObject, ANIM_STD_PED, ANIM_STD_RUNSTOP1);
                     pRunStop1->SetBlendAmount(1.0f);

@@ -2312,12 +2312,18 @@ void CMentalState::Process(const CPed &ped)
 
 
 // Android's, with what the compact exe shows: PC tests m_pTowingVehicle where Android tests for a trailer, fMinVel is an
-// if/else (each value stored in its own arm), the standing impulse's MAX compares 0 first, the object case divides
-// before it multiplies, m_bAlreadyHitByCar is cleared at the end, and the events take ped.m_fDamageImpulseMagnitude and
-// ped.m_pDamageEntity (libGTASA's DWARF has no getter inlined in any event block, and the getter's float leaves a $T).
+// if/else (each value stored in its own arm), the standing impulse's MAX compares 0 first, m_bAlreadyHitByCar is cleared
+// at the end, and the events take ped.m_fDamageImpulseMagnitude and ped.m_pDamageEntity (libGTASA's DWARF has no getter
+// inlined in any event block, and the getter's float leaves a $T).
+// The PS2's (47efc0): both thresholds are defined ahead of it (their 0.0025f is built with lui/ori in each arm, not
+// loaded), the ped and object cases reload ped.m_pDamageEntity rather than reuse the switch's value, the object case
+// scales by MULTIPLIER / threshold, and the door test reads the turn speed through GetTurnSpeed()
+const float CCollisionEventScanner::ms_fMinVelToDamagePedSqr = 0.05f * 0.05f;
+const float CCollisionEventScanner::ms_fTrailerMinVelToDamagePedSqr = 0.05f * 0.05f;
+
 void CCollisionEventScanner::ScanForCollisionEvents(CPed &ped, CEventGroup *pEventGroup)
 {
-    if (ped.GetDamageEntity() && ped.GetDamageImpulseMagnitude() != 0.0f)
+    if (ped.GetDamageEntity() && ped.GetDamageImpulseMagnitude())
     {
         const int iMoveState = ped.GetPedIntelligence()->GetMoveStateFromGoToTask();
         switch (ped.GetDamageEntity()->GetType())
@@ -2353,6 +2359,17 @@ void CCollisionEventScanner::ScanForCollisionEvents(CPed &ped, CEventGroup *pEve
                     {
                         if (fImpMag > 20.0f)
                             fImpMag = 20.0f;
+                        // TODO(#1431): the PS2 tests fImpMag against 5 and 13 here, and in both side arms below tests the
+                        // speeds and then the hit direction, with nothing left after the last test (47f1f8, 47f4a0,
+                        // 47f5a0): what the original did there is lost. nShake (name invented) and nForceStep stand
+                        // in as dead stores that leave those tests and no other code; Android has nForceStep const 0
+                        int32 nShake = 0;
+                        if (fImpMag > 5.0f)
+                        {
+                            nShake = 1;
+                            if (fImpMag > 13.0f)
+                                nShake = 2;
+                        }
 
                         float fVehicleHeading = pVehicle->GetHeading();
                         CVector bBoxVMin = pVehicle->GetColModel().GetBoundBoxMin();
@@ -2368,37 +2385,30 @@ void CCollisionEventScanner::ScanForCollisionEvents(CPed &ped, CEventGroup *pEve
                         CVector vecHitOffset = ped.GetPosition() - pVehicle->GetPosition();
                         vecHitOffset.Normalise();
                         float fHitSpeed;
-                        // Android's and the DWARF's (3338, uint16, const 0 for the whole function); the arm below tests it
                         uint16 nForceStep = 0;
                         if (CMaths::Abs(theta2) < cornerAngle || CMaths::Abs(theta2) > PI - cornerAngle)
                             fHitSpeed = DotProduct(vecHitOffset, pVehicle->m_vecMoveSpeed);
                         else if (theta2 > 0.0f)
+                        {
                             fHitSpeed = DotProduct(-1.0f * pVehicle->GetMatrix().GetRight(), pVehicle->m_vecMoveSpeed);
+                            if (fVehicleSpeedSqr > 0.1f * 0.1f && fHitSpeed < 0.1f)
+                            {
+                                if (DotProduct(pVehicle->GetMatrix().GetRight(), ped.GetMatrix().GetForward()) > 0.0f)
+                                {
+                                    if (DotProduct(vecHitOffset, pVehicle->m_vecMoveSpeed) > 0.0f)
+                                        nForceStep = 1;
+                                }
+                            }
+                        }
                         else
                         {
-                            fHitSpeed = DotProduct(pVehicle->GetMatrix().GetRight(), pVehicle->m_vecMoveSpeed);
-                            // Both exes test these three; what the body did is unknown: Steam keeps the tests with
-                            // nothing after them, 1.0 stores &pVehicle->m_vecMoveSpeed to a dead slot
+                            fHitSpeed = DotProduct(pVehicle->GetMatrix().GetRight(), pVehicle->GetMoveSpeed());
                             if (fVehicleSpeedSqr > 0.1f * 0.1f && fHitSpeed < 0.1f)
                             {
                                 if (DotProduct(pVehicle->GetMatrix().GetRight(), ped.GetMatrix().GetForward()) < 0.0f)
                                 {
-                                    // A stand-in for code the PC binary proves was there and neither binary's text
-                                    // recovers (was FAKEMATCH #2755), accepted on class K's footing (#3296,
-                                    // 2026-11-20); pDbgVec and s are guesses: live code using the pointer twice for a
-                                    // block under the always-zero nForceStep (so cl folds it late) leaves its
-                                    // definition as the original's store, and keeps the tests ahead of it. libGTASA has
-                                    // no rows for 3354-3358, so mobile compiled the arm's code out; a block it removed
-                                    // takes its assignments' locations with it, so nForceStep's const 0 doesn't rule
-                                    // out one
-                                    const CVector *pDbgVec = &pVehicle->m_vecMoveSpeed;
-                                    float s;
-                                    if (pDbgVec->x > 0.0f)
-                                        s = pDbgVec->y;
-                                    else
-                                        s = pDbgVec->z;
-                                    if (nForceStep)
-                                        fHitSpeed = s;
+                                    if (DotProduct(vecHitOffset, pVehicle->m_vecMoveSpeed) > 0.0f)
+                                        nForceStep = 1;
                                 }
                             }
                         }
@@ -2446,7 +2456,7 @@ void CCollisionEventScanner::ScanForCollisionEvents(CPed &ped, CEventGroup *pEve
             break;
         case ENTITY_TYPE_PED:
         {
-            CPed *pOtherPed = (CPed *)ped.GetDamageEntity();
+            CPed *pOtherPed = (CPed *)ped.m_pDamageEntity;
             const int iOtherPedMoveState = pOtherPed->GetPedIntelligence()->GetMoveStateFromGoToTask();
             if (ped.IsPlayer())
             {
@@ -2514,7 +2524,7 @@ void CCollisionEventScanner::ScanForCollisionEvents(CPed &ped, CEventGroup *pEve
         }
         case ENTITY_TYPE_OBJECT:
         {
-            CObject *pDamageObj = (CObject *)ped.GetDamageEntity();
+            CObject *pDamageObj = (CObject *)ped.m_pDamageEntity;
             float fTempDamageImpuse = ped.m_fDamageImpulseMagnitude;
             if (ped.GetIsStanding() && !pDamageObj->GetIsStatic())
             {
@@ -2534,7 +2544,7 @@ void CCollisionEventScanner::ScanForCollisionEvents(CPed &ped, CEventGroup *pEve
                 !(pDamageObj->m_pAttachToEntity && pDamageObj == pDamageObj->m_pAttachToEntity))
             {
                 static float OBJECT_COLLISION_DAMAGE_MULTIPLIER = 10.0f;
-                fTempDamageImpuse = fTempDamageImpuse / fCollisionDamageThreshold * OBJECT_COLLISION_DAMAGE_MULTIPLIER;
+                fTempDamageImpuse *= OBJECT_COLLISION_DAMAGE_MULTIPLIER / fCollisionDamageThreshold;
 
                 int32 dir = ped.GetLocalDirection(-CVector2D::ConvertTo2D(ped.m_vecDamageNormal));
                 CWeapon::GenerateDamageEvent(&ped, ped.m_pDamageEntity, WEAPONTYPE_FALL, (int32)fTempDamageImpuse,
@@ -2543,7 +2553,8 @@ void CCollisionEventScanner::ScanForCollisionEvents(CPed &ped, CEventGroup *pEve
             }
             else
             {
-                CEventObjectCollision event(ped.m_nDamagedPieceType, ped.m_fDamageImpulseMagnitude, pDamageObj,
+                CEventObjectCollision event(ped.m_nDamagedPieceType, ped.m_fDamageImpulseMagnitude,
+                                            (CObject *)ped.m_pDamageEntity,
                                             ped.m_vecDamageNormal, ped.m_vecDamagePos, iMoveState);
                 pEventGroup->Add(event, false);
             }
@@ -2573,7 +2584,7 @@ void CCollisionEventScanner::ScanForCollisionEvents(CPed &ped, CEventGroup *pEve
             if (ped.GetDamageEntity()->GetIsPhysical() &&
                 ((CPhysical *)ped.GetDamageEntity())->m_nPhysicalFlags.bDoorPhysics)
             {
-                if (CMaths::Abs(((CPhysical *)ped.GetDamageEntity())->m_vecTurnSpeed.z) > PLAYER_DOOR_SOUND_THRESHOLD &&
+                if (CMaths::Abs(((CPhysical *)ped.GetDamageEntity())->GetTurnSpeed().z) > PLAYER_DOOR_SOUND_THRESHOLD &&
                     CTimer::GetTimeInMilliseconds() > nLastDoorSoundEvent + 2000)
                 {
                     // vol first, where Android has it second: libGTASA's only row in this block is the time's store at
@@ -3249,9 +3260,6 @@ void CPedIntelligence::Process()
 
     g_LoadMonitor.EndTimer(ePedAI);
 }
-
-const float CCollisionEventScanner::ms_fMinVelToDamagePedSqr = 0.05f * 0.05f;
-const float CCollisionEventScanner::ms_fTrailerMinVelToDamagePedSqr = 0.05f * 0.05f;
 
 void CPedIntelligence::ProcessAfterProcCol()
 {

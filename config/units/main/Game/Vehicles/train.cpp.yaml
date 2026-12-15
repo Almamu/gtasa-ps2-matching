@@ -4,6 +4,7 @@ matched:
 - AddNearbyPedAsRandomPassenger__6CTrainFv
 - CreateMissionTrain__6CTrainF7CVectorbUiPP6CTrainPP6CTrainiib
 - DisableRandomTrains__6CTrainFb
+- DoTrainGenerationAndRemoval__6CTrainFv
 - FindCaboose__6CTrainFP6CTrain
 - FindCarriage__6CTrainFP6CTrainUc
 - FindClosestTrackNode__6CTrainF7CVectorPi
@@ -44,6 +45,8 @@ matched:
 - __dt__6CTrainFv
 - __sinit_train.cpp
 constants:
+  DoTrainGenerationAndRemoval__6CTrainFv+0x60: 0x0066BE18
+  DoTrainGenerationAndRemoval__6CTrainFv+0x68c: 0x0066BE1C
   FindPositionOnTrackFromCoors__6CTrainFv+0x248: 0x00663A54
   InitTrains__6CTrainFv+0x20: 0x005FEAF0
   InitTrains__6CTrainFv+0x58: 0x005FEB10
