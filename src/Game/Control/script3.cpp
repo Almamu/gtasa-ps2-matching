@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlined deeper than the default (IsSphereVisible in IS_CAR_ON_SCREEN, 0x30E6A4)
 // ColPoint.h first: the original's layout places it there, as its script3.obj has CColPoint::GetSurfaceTypeB's copy
 // (47e050) first, ahead of CAnimManager's and CCutsceneMgr's (47e060, 47e070). The headers below bring it in later
 #include "../Collision/ColPoint.h"
@@ -102,7 +103,8 @@ Int8 CRunningScript::ProcessCommands500To599(Int32 CurrCommand)
         return 0;
     case COMMAND_GET_PLAYER_CHAR:
         CollectParameters(1);
-        ScriptParams[0] = CPools::GetPedPool().GetIndex(CWorld::Players[ScriptParams[0]].pPed);
+        pPlayer = &CWorld::Players[ScriptParams[0]];
+        ScriptParams[0] = CPools::GetPedPool().GetIndex(pPlayer->pPed);
         StoreParameters(1);
         return 0;
     case COMMAND_CANCEL_OVERRIDE_RESTART:
@@ -139,7 +141,7 @@ Int8 CRunningScript::ProcessCommands500To599(Int32 CurrCommand)
         CollectParameters(1);
         NumberToSquareRoot = *(float *)&ScriptParams[0];
         FloatResult = CMaths::Sqrt(NumberToSquareRoot);
-        *(float *)&ScriptParams[0] = FloatResult;
+        ScriptParams[0] = *(Int32 *)&FloatResult;
         StoreParameters(1);
         return 0;
     case COMMAND_LOCATE_CHAR_ANY_MEANS_CAR_2D:
@@ -153,7 +155,7 @@ Int8 CRunningScript::ProcessCommands500To599(Int32 CurrCommand)
     case COMMAND_GENERATE_RANDOM_FLOAT_IN_RANGE:
         CollectParameters(2);
         RandomFloat = CGeneral::GetRandomNumberInRange(*(float *)&ScriptParams[0], *(float *)&ScriptParams[1]);
-        *(float *)&ScriptParams[0] = RandomFloat;
+        ScriptParams[0] = *(Int32 *)&RandomFloat;
         StoreParameters(1);
         return 0;
     case COMMAND_GENERATE_RANDOM_INT_IN_RANGE:
@@ -203,7 +205,10 @@ Int8 CRunningScript::ProcessCommands500To599(Int32 CurrCommand)
         NewY = *(float *)&ScriptParams[3];
         NewZ = *(float *)&ScriptParams[4];
         if (NewZ <= SCRIPT_FIND_GROUND_Z)
-            NewZ = CWorld::FindGroundZForCoord(NewX, NewY) + 0.5f;
+        {
+            NewZ = CWorld::FindGroundZForCoord(NewX, NewY);
+            NewZ += 0.5f;
+        }
         PickupIndex = CollectNextParameterWithoutIncreasingPC();
         ActualIndex = CPickups::GetActualPickupIndex(PickupIndex);
         ScriptParams[0] =
@@ -380,7 +385,11 @@ Int8 CRunningScript::ProcessCommands500To599(Int32 CurrCommand)
         pPed = CPools::GetPedPool().GetAt(ScriptParams[0]);
         pObj = CPools::GetObjectPool().GetAt(ScriptParams[1]);
         LatestCmpFlagResult = FALSE;
-        if (pPed->m_nPedFlags.bInVehicle && pPed->m_pMyVehicle)
+        if (pPed->m_nPedFlags.bInVehicle)
+            pVehicle = pPed->m_pMyVehicle;
+        else
+            pVehicle = NULL;
+        if (pVehicle)
             LatestCmpFlagResult = FALSE;
         else if (pPed->GetHasCollidedWith(pObj))
             LatestCmpFlagResult = TRUE;
@@ -408,15 +417,18 @@ Int8 CRunningScript::ProcessCommands500To599(Int32 CurrCommand)
         return 0;
     case COMMAND_IS_PLAYER_IN_REMOTE_MODE:
         CollectParameters(1);
+        pPlayer = &CWorld::Players[ScriptParams[0]];
         LatestCmpFlagResult = FALSE;
-        if (CWorld::Players[ScriptParams[0]].IsPlayerInRemoteMode())
+        if (pPlayer->IsPlayerInRemoteMode())
             LatestCmpFlagResult = TRUE;
         UpdateCompareFlag(LatestCmpFlagResult);
         return 0;
     case COMMAND_SET_CUTSCENE_OFFSET:
         CollectParameters(3);
-        CCutsceneMgr::SetCutsceneOffset(
-            CVector(*(float *)&ScriptParams[0], *(float *)&ScriptParams[1], *(float *)&ScriptParams[2]));
+        NewX = *(float *)&ScriptParams[0];
+        NewY = *(float *)&ScriptParams[1];
+        NewZ = *(float *)&ScriptParams[2];
+        CCutsceneMgr::SetCutsceneOffset(CVector(NewX, NewY, NewZ));
         return 0;
     case COMMAND_SET_ANIM_GROUP_FOR_CHAR:
     {
@@ -499,8 +511,9 @@ Int8 CRunningScript::ProcessCommands500To599(Int32 CurrCommand)
         return 0;
     case COMMAND_IS_PLAYER_PLAYING:
         CollectParameters(1);
+        pPlayer = &CWorld::Players[ScriptParams[0]];
         LatestCmpFlagResult = FALSE;
-        if (CWorld::Players[ScriptParams[0]].PlayerState == CPlayerInfo::PLAYERSTATE_PLAYING)
+        if (pPlayer->PlayerState == CPlayerInfo::PLAYERSTATE_PLAYING)
             LatestCmpFlagResult = TRUE;
         UpdateCompareFlag(LatestCmpFlagResult);
         return 0;
@@ -523,7 +536,7 @@ Int8 CRunningScript::ProcessCommands600To699(Int32 CurrCommand)
     switch (CurrCommand)
     {
     case COMMAND_GET_CONTROLLER_MODE:
-        ScriptParams[0] = 0;
+        ScriptParams[0] = CPad::GetPad(0)->Mode;
         StoreParameters(1);
         return 0;
     case COMMAND_SET_CAN_RESPRAY_CAR:
@@ -612,6 +625,7 @@ Int8 CRunningScript::ProcessCommands600To699(Int32 CurrCommand)
             TheCamera.SetWideScreenOff();
         return 0;
     case COMMAND_ADD_SPRITE_BLIP_FOR_CAR:
+        return 0;
     case COMMAND_ADD_SPRITE_BLIP_FOR_CHAR:
         return 0;
     case COMMAND_ADD_SPRITE_BLIP_FOR_CONTACT_POINT:
@@ -739,7 +753,7 @@ Int8 CRunningScript::ProcessCommands700To799(Int32 CurrCommand)
     CNodeAddress ResultNode;
     float GroundZ;
     bool FoundGround;
-    float WaterHeight = 0.0f;
+    float WaterHeight;  // not initialised: BOAT_GOTO_COORDS reads it uninitialised above the ground-Z marker (0x30F234)
     Int32 PedPoolIndex, RandomPedIndex;
     float CarSpeed;
     Char FileName[15];
@@ -795,9 +809,9 @@ Int8 CRunningScript::ProcessCommands700To799(Int32 CurrCommand)
         else
         {
             CVector Te = ThePaths.FindNodePointer(ResultNode)->GetCoors();
-            *(float *)&ScriptParams[0] = Te.x;
-            *(float *)&ScriptParams[1] = Te.y;
-            *(float *)&ScriptParams[2] = Te.z;
+            ScriptParams[0] = *(Int32 *)&Te.x;
+            ScriptParams[1] = *(Int32 *)&Te.y;
+            ScriptParams[2] = *(Int32 *)&Te.z;
             LatestCmpFlagResult = true;
         }
         StoreParameters(3);
@@ -883,7 +897,7 @@ Int8 CRunningScript::ProcessCommands700To799(Int32 CurrCommand)
         NewY = *(float *)&ScriptParams[1];
         NewZ = *(float *)&ScriptParams[2];
         GroundZ = CWorld::FindGroundZFor3DCoord(NewX, NewY, NewZ, &FoundGround, NULL);
-        *(float *)&ScriptParams[0] = GroundZ;
+        ScriptParams[0] = *(Int32 *)&GroundZ;
         StoreParameters(1);
         return 0;
     case COMMAND_START_SCRIPT_FIRE:
@@ -970,8 +984,7 @@ Int8 CRunningScript::ProcessCommands700To799(Int32 CurrCommand)
     case COMMAND_SET_BOAT_CRUISE_SPEED:
         CollectParameters(2);
         pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[0]);
-        CarSpeed = *(float *)&ScriptParams[1];
-        pVehicle->AutoPilot.CruiseSpeed = CarSpeed;
+        pVehicle->AutoPilot.CruiseSpeed = *(float *)&ScriptParams[1];
         return 0;
     case COMMAND_GET_RANDOM_CHAR_IN_ZONE:
         ReadTextLabelFromScript(ZoneLabel, SCRIPT_TEXT_LABEL_LENGTH);
@@ -989,7 +1002,7 @@ Int8 CRunningScript::ProcessCommands700To799(Int32 CurrCommand)
                 if (CPools::GetPedPool().GetIndex(pPed) != CTheScripts::LastRandomPedId)
                 {
                     if (pPed->GetCharCreatedBy() == RANDOM_CHAR && !pPed->m_nFlags.bRemoveFromWorld &&
-                        !pPed->m_nPedFlags.bFadeOut && !IsPedDead(pPed) && pPed->m_pMyVehicle == NULL &&
+                        !pPed->m_nPedFlags.bFadeOut && IsPedDead(pPed) == FALSE && pPed->m_pMyVehicle == NULL &&
                         !pPed->m_nPedFlags.bInVehicle)
                     {
                         if (ThisIsAValidRandomPed(pPed->GetPedType(), ScriptParams[0], ScriptParams[1],
@@ -1039,15 +1052,19 @@ Int8 CRunningScript::ProcessCommands700To799(Int32 CurrCommand)
         NewY = *(float *)&ScriptParams[1];
         NewZ = *(float *)&ScriptParams[2];
         if (NewZ <= SCRIPT_FIND_GROUND_Z)
-            NewZ = CWorld::FindGroundZForCoord(NewX, NewY) + 0.5f;
+        {
+            NewZ = CWorld::FindGroundZForCoord(NewX, NewY);
+            NewZ += 0.5f;
+        }
         PickupIndex = CollectNextParameterWithoutIncreasingPC();
         ActualIndex = CPickups::GetActualPickupIndex(PickupIndex);
         if (ScriptParams[4])
-            ScriptParams[0] = CPickups::GenerateNewOne(CVector(NewX, NewY, NewZ), MI_MONEY,
-                                                       PICKUP_MONEY_DOESNTDISAPPEAR, ScriptParams[3], 0, false, NULL);
+            PickupIndex = CPickups::GenerateNewOne(CVector(NewX, NewY, NewZ), MI_MONEY, PICKUP_MONEY_DOESNTDISAPPEAR,
+                                                   ScriptParams[3], 0, false, NULL);
         else
-            ScriptParams[0] = CPickups::GenerateNewOne(CVector(NewX, NewY, NewZ), MI_MONEY, PICKUP_MONEY,
-                                                       ScriptParams[3], 0, false, NULL);
+            PickupIndex = CPickups::GenerateNewOne(CVector(NewX, NewY, NewZ), MI_MONEY, PICKUP_MONEY, ScriptParams[3],
+                                                   0, false, NULL);
+        ScriptParams[0] = PickupIndex;
         StoreParameters(1);
         return 0;
     case COMMAND_SET_CHAR_ACCURACY:
@@ -1058,7 +1075,9 @@ Int8 CRunningScript::ProcessCommands700To799(Int32 CurrCommand)
     case COMMAND_GET_CAR_SPEED:
         CollectParameters(1);
         pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[0]);
-        *(float *)&ScriptParams[0] = pVehicle->GetMoveSpeed().Magnitude() * TIMER_STEPS_PER_SECOND;
+        CarSpeed = pVehicle->GetMoveSpeed().Magnitude();
+        CarSpeed *= TIMER_STEPS_PER_SECOND;
+        ScriptParams[0] = *(Int32 *)&CarSpeed;
         StoreParameters(1);
         return 0;
     case COMMAND_LOAD_CUTSCENE:
@@ -1066,6 +1085,7 @@ Int8 CRunningScript::ProcessCommands700To799(Int32 CurrCommand)
         CCutsceneMgr::LoadCutsceneData(FileName);
         return 0;
     case COMMAND_CREATE_CUTSCENE_OBJECT:
+        return 0;
     case COMMAND_SET_CUTSCENE_ANIM:
         return 0;
     case COMMAND_START_CUTSCENE:
@@ -1140,12 +1160,14 @@ Int8 CRunningScript::ProcessCommands700To799(Int32 CurrCommand)
         return 0;
     case COMMAND_SIN:
         CollectParameters(1);
-        *(float *)&ScriptParams[0] = CMaths::Sin(DEGTORAD(*(float *)&ScriptParams[0]));
+        fResult = CMaths::Sin(DEGTORAD(*(float *)&ScriptParams[0]));
+        ScriptParams[0] = *(Int32 *)&fResult;
         StoreParameters(1);
         return 0;
     case COMMAND_COS:
         CollectParameters(1);
-        *(float *)&ScriptParams[0] = CMaths::Cos(DEGTORAD(*(float *)&ScriptParams[0]));
+        fResult = CMaths::Cos(DEGTORAD(*(float *)&ScriptParams[0]));
+        ScriptParams[0] = *(Int32 *)&fResult;
         StoreParameters(1);
         return 0;
     case COMMAND_GET_CAR_FORWARD_X:
@@ -1155,7 +1177,7 @@ Int8 CRunningScript::ProcessCommands700To799(Int32 CurrCommand)
         YComp = pVehicle->GetMatrix().GetForward().y;
         Length = CMaths::Sqrt(XComp * XComp + YComp * YComp);
         fResult = XComp / Length;
-        *(float *)&ScriptParams[0] = fResult;
+        ScriptParams[0] = *(Int32 *)&fResult;
         StoreParameters(1);
         return 0;
     case COMMAND_GET_CAR_FORWARD_Y:
@@ -1165,7 +1187,7 @@ Int8 CRunningScript::ProcessCommands700To799(Int32 CurrCommand)
         YComp = pVehicle->GetMatrix().GetForward().y;
         Length = CMaths::Sqrt(XComp * XComp + YComp * YComp);
         fResult = YComp / Length;
-        *(float *)&ScriptParams[0] = fResult;
+        ScriptParams[0] = *(Int32 *)&fResult;
         StoreParameters(1);
         return 0;
     case COMMAND_CHANGE_GARAGE_TYPE:

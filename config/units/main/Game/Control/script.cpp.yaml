@@ -34,6 +34,8 @@ matched:
 - IsPlayerOnAMission__11CTheScriptsFv
 - MakeAbortable__15CTaskSimpleNoneFP4CPediPC6CEvent
 - ProcessCommands0To99__14CRunningScriptFi
+- ProcessCommands100To199__14CRunningScriptFi
+- ProcessCommands200To299__14CRunningScriptFi
 - ProcessPed__15CTaskSimpleNoneFP4CPed
 - Process__11CTheScriptsFv
 - Process__14CRunningScriptFv
@@ -78,6 +80,7 @@ constants:
   Init__14CRunningScriptFv+0x4: 0x00665260
   ProcessCommands0To99__14CRunningScriptFi+0x2c: 0x0064C7F0
   ProcessCommands0To99__14CRunningScriptFi+0x11b8: 0x00665298
+  ProcessCommands100To199__14CRunningScriptFi+0x30: 0x0064C980
   Process__15CMissionCleanupFv+0x5d0: 0x0064C680
   RemoveEntityFromList__15CMissionCleanupFiUc+0x54: 0x0064C640
   RemoveScriptTextureDictionary__11CTheScriptsFv+0x40: 0x00665268

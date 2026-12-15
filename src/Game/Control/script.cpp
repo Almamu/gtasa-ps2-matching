@@ -3291,8 +3291,12 @@ Int8 CRunningScript::ProcessCommands100To199(Int32 CurrCommand)
     case COMMAND_GET_CHAR_COORDINATES:
         CollectParameters(1);
         pPed = CPools::GetPedPool().GetAt(ScriptParams[0]);
-        if (pPed->m_nPedFlags.bInVehicle && pPed->m_pMyVehicle)
-            TempCoors = pPed->m_pMyVehicle->GetPosition();
+        if (pPed->m_nPedFlags.bInVehicle)
+            pVehicle = pPed->m_pMyVehicle;
+        else
+            pVehicle = NULL;
+        if (pVehicle)
+            TempCoors = pVehicle->GetPosition();
         else
             TempCoors = pPed->GetPosition();
         ScriptParams[0] = *(Int32 *)&TempCoors.x;
@@ -3316,12 +3320,21 @@ Int8 CRunningScript::ProcessCommands100To199(Int32 CurrCommand)
         else
             pVehicle = NULL;
         if (pVehicle)
-            LatestCmpFlagResult =
-                pVehicle->IsWithinArea(*(float *)&ScriptParams[1], *(float *)&ScriptParams[2],
-                                       *(float *)&ScriptParams[3], *(float *)&ScriptParams[4]) != FALSE;
+        {
+            if (pVehicle->IsWithinArea(*(float *)&ScriptParams[1], *(float *)&ScriptParams[2],
+                                       *(float *)&ScriptParams[3], *(float *)&ScriptParams[4]))
+                LatestCmpFlagResult = TRUE;
+            else
+                LatestCmpFlagResult = FALSE;
+        }
         else
-            LatestCmpFlagResult = pPed->IsWithinArea(*(float *)&ScriptParams[1], *(float *)&ScriptParams[2],
-                                                     *(float *)&ScriptParams[3], *(float *)&ScriptParams[4]) != FALSE;
+        {
+            if (pPed->IsWithinArea(*(float *)&ScriptParams[1], *(float *)&ScriptParams[2], *(float *)&ScriptParams[3],
+                                   *(float *)&ScriptParams[4]))
+                LatestCmpFlagResult = TRUE;
+            else
+                LatestCmpFlagResult = FALSE;
+        }
         UpdateCompareFlag(LatestCmpFlagResult);
         // the last parameter highlights the area; this script's address plus the command's identifies it
         if (ScriptParams[5])
@@ -3337,18 +3350,26 @@ Int8 CRunningScript::ProcessCommands100To199(Int32 CurrCommand)
         else
             pVehicle = NULL;
         if (pVehicle)
-            LatestCmpFlagResult =
-                pVehicle->IsWithinArea(*(float *)&ScriptParams[1], *(float *)&ScriptParams[2],
-                                                 *(float *)&ScriptParams[3], *(float *)&ScriptParams[4],
-                                                 *(float *)&ScriptParams[5], *(float *)&ScriptParams[6]) != FALSE;
+        {
+            if (pVehicle->IsWithinArea(*(float *)&ScriptParams[1], *(float *)&ScriptParams[2],
+                                       *(float *)&ScriptParams[3], *(float *)&ScriptParams[4],
+                                       *(float *)&ScriptParams[5], *(float *)&ScriptParams[6]))
+                LatestCmpFlagResult = TRUE;
+            else
+                LatestCmpFlagResult = FALSE;
+        }
         else
-            LatestCmpFlagResult = pPed->IsWithinArea(*(float *)&ScriptParams[1], *(float *)&ScriptParams[2],
-                                                     *(float *)&ScriptParams[3], *(float *)&ScriptParams[4],
-                                                     *(float *)&ScriptParams[5], *(float *)&ScriptParams[6]) != FALSE;
+        {
+            if (pPed->IsWithinArea(*(float *)&ScriptParams[1], *(float *)&ScriptParams[2], *(float *)&ScriptParams[3],
+                                   *(float *)&ScriptParams[4], *(float *)&ScriptParams[5], *(float *)&ScriptParams[6]))
+                LatestCmpFlagResult = TRUE;
+            else
+                LatestCmpFlagResult = FALSE;
+        }
         UpdateCompareFlag(LatestCmpFlagResult);
         if (ScriptParams[7])
         {
-            CentreZ = (*(float *)&ScriptParams[3] + *(float *)&ScriptParams[6]) * 0.5f;
+            CentreZ = (*(float *)&ScriptParams[3] + *(float *)&ScriptParams[6]) / 2.0f;
             CTheScripts::HighlightImportantArea((u_native)this + (u_native)PCPointer, *(float *)&ScriptParams[1],
                                                 *(float *)&ScriptParams[2], *(float *)&ScriptParams[4],
                                                 *(float *)&ScriptParams[5], CentreZ);
@@ -3468,7 +3489,7 @@ Int8 CRunningScript::ProcessCommands100To199(Int32 CurrCommand)
         UpdateCompareFlag(LatestCmpFlagResult);
         if (ScriptParams[7])
         {
-            CentreZ = (*(float *)&ScriptParams[3] + *(float *)&ScriptParams[6]) * 0.5f;
+            CentreZ = (*(float *)&ScriptParams[3] + *(float *)&ScriptParams[6]) / 2.0f;
             CTheScripts::HighlightImportantArea((u_native)this + (u_native)PCPointer, *(float *)&ScriptParams[1],
                                                 *(float *)&ScriptParams[2], *(float *)&ScriptParams[4],
                                                 *(float *)&ScriptParams[5], CentreZ);
@@ -3539,8 +3560,8 @@ Int8 CRunningScript::ProcessCommands100To199(Int32 CurrCommand)
     return -1;
 }
 
-// IS_CAR_DEAD sets its flag in each arm (`else LatestCmpFlagResult = TRUE;` twice), as the original stores the TRUE
-// after both tests: with Android's `LatestCmpFlagResult = TRUE;` ahead of the vehicle test, cross-jumping kept
+// IS_CAR_DEAD sets its flag in each arm, the wreck and the drowning flag tested in turn (each sets TRUE on its own
+// branch, 0x1FF330 and 0x1FF34C), and the null vehicle's TRUE after both tests: with Android's `LatestCmpFlagResult = TRUE;` ahead of the vehicle test, cross-jumping kept
 // IS_CAR_DEAD's UpdateCompareFlag tail and merged the other cases' flag tails into it (21 of 22 instructions); with a
 // store per arm it keeps IS_PLAYER_DEAD's, as the original does (blocks log `merge tail ... kept jmp@`, scr2). PC's
 // LAUNCH_MISSION keeps no pointer to the script, SetVehicleCreatedBy takes one argument, and ADD_SCORE goes through
@@ -3782,7 +3803,8 @@ Int8 CRunningScript::ProcessCommands200To299(Int32 CurrCommand)
         Int32 PlayerScore;
 
         CollectParameters(2);
-        PlayerScore = CWorld::Players[ScriptParams[0]].Score;
+        pPlayer = &CWorld::Players[ScriptParams[0]];
+        PlayerScore = pPlayer->Score;
         if (PlayerScore > ScriptParams[1])
             LatestCmpFlagResult = TRUE;
         else
@@ -3792,7 +3814,8 @@ Int8 CRunningScript::ProcessCommands200To299(Int32 CurrCommand)
     }
     case COMMAND_STORE_SCORE:
         CollectParameters(1);
-        ScriptParams[0] = CWorld::Players[ScriptParams[0]].Score;
+        pPlayer = &CWorld::Players[ScriptParams[0]];
+        ScriptParams[0] = pPlayer->Score;
         StoreParameters(1);
         return 0;
     case COMMAND_GIVE_REMOTE_CONTROLLED_CAR_TO_PLAYER:
@@ -3819,7 +3842,10 @@ Int8 CRunningScript::ProcessCommands200To299(Int32 CurrCommand)
         return 0;
     case COMMAND_SET_DEATHARREST_STATE:
         CollectParameters(1);
-        DeatharrestCheckEnabled = (ScriptParams[0] == 1);
+        if (ScriptParams[0] == 1)
+            DeatharrestCheckEnabled = TRUE;
+        else
+            DeatharrestCheckEnabled = FALSE;
         return 0;
     case COMMAND_HAS_DEATHARREST_BEEN_EXECUTED:
         if (DoneDeatharrest)
@@ -3860,10 +3886,12 @@ Int8 CRunningScript::ProcessCommands200To299(Int32 CurrCommand)
         pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[0]);
         if (pVehicle)
         {
-            if (pVehicle->GetStatus() != STATUS_WRECKED)
-                LatestCmpFlagResult = pVehicle->m_nVehicleFlags.bIsDrowning;
-            else
+            if (pVehicle->GetStatus() == STATUS_WRECKED)
                 LatestCmpFlagResult = TRUE;
+            else if (pVehicle->m_nVehicleFlags.bIsDrowning)
+                LatestCmpFlagResult = TRUE;
+            else
+                LatestCmpFlagResult = FALSE;
         }
         else
             LatestCmpFlagResult = TRUE;
