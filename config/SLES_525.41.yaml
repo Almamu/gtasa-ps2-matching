@@ -14403,6 +14403,7 @@ segments:
       - [0x527520, rodata, data/D_006273A0]
       - [0x527530, rodata, data/D_006273B0]
       - [0x527550, rodata, data/D_006273D0]
+      - [0x527570, rodata, data/D_006273F0]
       - [0x5275F0, rodata, data/D_00627470]
       - [0x527600, rodata, data/D_00627480]
       - [0x527618, rodata, data/D_00627498]

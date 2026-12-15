@@ -26,6 +26,7 @@ matched:
 - IsInterruptable__22CTaskSimpleScratchHeadCFPC4CPed
 - MakeAbortable__14CTaskSimpleSayFP4CPediPC6CEvent
 - MakeAbortable__16CTaskSimplePauseFP4CPediPC6CEvent
+- ProcessCommands1500To1599__14CRunningScriptFi
 - ProcessPed__14CTaskSimpleSayFP4CPed
 - ProcessPed__16CTaskSimplePauseFP4CPed
 - __dt__14CTaskSimpleSayFv
@@ -44,3 +45,4 @@ constants:
   '@STRING@__ct__18CTaskSimpleHandsUpFi': 0x00650A88
   '@STRING@__ct__20CTaskSimpleLookAboutFi': 0x00650A78
   '@STRING@__ct__22CTaskSimpleScratchHeadFv': 0x00650A98
+  ProcessCommands1500To1599__14CRunningScriptFi+0x44: 0x006508E0

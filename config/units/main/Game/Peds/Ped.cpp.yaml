@@ -34,6 +34,7 @@ matched:
 - GetEntityThatThisPedIsHolding__4CPedFv
 - GetEventPriority__16CEventSoundQuietCFv
 - GetEventType__16CEventSoundQuietCFv
+- GetIndex__21CPool_LT_4CPed_CM_7CCopPed_GT_FP4CPed
 - GetLifeTime__16CEventSoundQuietCFv
 - GetLocalDirection__4CPedFRC9CVector2D
 - GetLocalSoundLevel__16CEventSoundQuietCFv
