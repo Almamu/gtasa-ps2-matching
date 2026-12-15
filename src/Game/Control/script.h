@@ -876,15 +876,23 @@ public:
 };
 
 // #4452: the copies' and ReadInt32FromScript's 4 and 2 are the values' sizes in bytes
-inline void CopyUnalignedInt32(void *pDest, void *pSrc)
-{
-    memcpy(pDest, pSrc, 4);
-}
+// The PS2's copies are inline asm (#1068): every one alternates signed byte loads through the same two fixed registers,
+// t0 and t1, whatever the code around them holds (CollectParameters at 0x1F7838, ReadArrayInformation at 0x1F711C),
+// which Metrowerks' register allocator never does for a struct copy, memcpy or __memcpy (those give lbu into allocated
+// registers, a call, or an aligned lh); and the code after each shows what Metrowerks gives up after an `asm volatile`
+// in its block (Collision.cpp's LOAD_COL_TRIANGLE_QUADS): the program counter is read again from `this` rather than
+// reused, and the value read back is zero- or sign-extended again and again (lhu then andi 0xffff three times at
+// 0x1F7174, lh then two dsll32/dsra32 pairs at 0x1F796C), and ProcessCommands300To399 shows the whole-function effects
+// of one (script2.cpp). They're macros: as inline functions they take the inliner one level deeper, and script5.cpp's
+// mission-header readers (0x30B980, 0x30BC70) then call the word copy out of line
+#define CopyUnalignedInt32(pDest, pSrc)                                                                                \
+    asm volatile("lb $8, 0(%0)\n\tsb $8, 0(%1)\n\tlb $9, 1(%0)\n\tsb $9, 1(%1)\n\t"                                 \
+                 "lb $8, 2(%0)\n\tsb $8, 2(%1)\n\tlb $9, 3(%0)\n\tsb $9, 3(%1)"                                     \
+                 : : "r"(pSrc), "r"(pDest) : "$8", "$9", "memory")
 
-inline void CopyUnalignedInt16(void *pDest, void *pSrc)
-{
-    memcpy(pDest, pSrc, 2);
-}
+#define CopyUnalignedInt16(pDest, pSrc)                                                                                \
+    asm volatile("lb $8, 0(%0)\n\tsb $8, 0(%1)\n\tlb $9, 1(%0)\n\tsb $9, 1(%1)"                                     \
+                 : : "r"(pSrc), "r"(pDest) : "$8", "$9", "memory")
 
 inline Int32 CTheScripts::ReadInt32FromScript(UInt8 *&PC)
 {
@@ -896,7 +904,8 @@ inline Int32 CTheScripts::ReadInt32FromScript(UInt8 *&PC)
 
 inline UInt16 CTheScripts::ReadUInt16FromScript(UInt8 *&PC)
 {
-    UInt16 NewVar = *(UInt16 *)PC;
+    UInt16 NewVar;
+    CopyUnalignedInt16(&NewVar, PC);
     PC += 2;
     return NewVar;
 }
