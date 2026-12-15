@@ -197,7 +197,8 @@ extern "C" int readBufEndPut(MovieReadRing *, int);
 extern "C" int readBufBeginGet(MovieReadRing *, unsigned char **);
 extern "C" int readBufEndGet(MovieReadRing *, int);
 extern "C" int strFileRead(MovieStreamFile *, void *, int);
-extern "C" int func_00898550(VideoDecoder *, unsigned char *, int, MovieReadRing *, int);
+/* sceMpegDemuxPssRing (demux_controls.c), declared with the player's own types */
+extern "C" int sceMpegDemuxPssRing(VideoDecoder *, unsigned char *, int, MovieReadRing *, int);
 extern "C" void switchThread();
 extern "C" void proceedAudio();
 extern "C" unsigned int videoDecGetState(VideoDecoder *);
@@ -252,7 +253,7 @@ extern "C" int readMpeg(VideoDecoder *video, MovieReadRing *ring, MovieStreamFil
         available = readBufBeginGet(ring, &get);
         if (available > 0)
         {
-            int consumed = func_00898550(video, get, available, ring, ring->size);
+            int consumed = sceMpegDemuxPssRing(video, get, available, ring, ring->size);
             readBufEndGet(ring, consumed);
             streamRemaining -= consumed;
         }
