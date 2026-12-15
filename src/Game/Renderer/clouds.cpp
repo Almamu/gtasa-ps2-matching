@@ -132,17 +132,37 @@ void CClouds::Update()
 }
 
 
+void AddPS2Sprite(const RwV3d &, RwReal, RwReal, RwUInt8, RwUInt8, RwUInt8, RwUInt16, RwUInt8, RwBool);
+void AddPS2SpriteRotated(const RwV3d &, RwReal, RwReal, RwReal, RwUInt32, RwUInt32, RwUInt32, RwUInt16, RwUInt8,
+                         RwBool);
+
+// The PS2 puts the stars, the low clouds and the rainbow into its own sprite buffer at their world positions, sized
+// from the field of view (0x002EC36C), where PC projects each one with CSprite::CalcScreenCoors; the moon is still
+// drawn through CSprite. The stars' brightness is worked out before its hour tests, its big star reuses
+// StarsBrightNess, and the low clouds turn the other way (-ms_cameraRoll).
+// Near miss (2026-12-15): 1404 of the original's 1428 instructions line up. Left: the four dead loads after the render
+// states (0x002EC404: Scene.camera's raster, its width and height), the registers of GetMinutesSinceMidnight's three
+// copies (the hours in a1 there, a0 here) and of the rainbow test (0x002ED334).
+// The PS2 inlines the shooting star's CoorsOffset * 1000.0f (0x002ED77C), deeper than Metrowerks' default
+#pragma push
+#pragma inline_depth(8)
 void CClouds::Render()
 {
     static RwImVertexIndex LTrailIndices[2] = {0, 1};
 
     RwV3d ScreenCoors;
     float ScaleX, ScaleY;
+    const float SpriteScaleX = 640.0f * (DEFAULT_FOV / CDraw::GetFOV());
+    const float SpriteScaleY = 448.0f * (DEFAULT_FOV / CDraw::GetFOV());
 
     if (!CGame::CanSeeOutSideFromCurrArea())
         return;
 
     CCoronas::SunBlockedByClouds = false;
+
+    // the PS2 works both out and uses neither (0x002EC390)
+    float SinRotation = CMaths::Sin(CloudRotation);
+    float CosRotation = CMaths::Cos(CloudRotation);
 
     RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
     RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)FALSE);
@@ -151,7 +171,11 @@ void CClouds::Render()
     RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDONE);
     RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
 
+    // here the PS2 loads the camera raster's width and height and drops them (0x002EC404): unused locals leave no
+    // loads here
+
     CSprite::InitSpriteBuffer();
+    InitPS2SpriteBuffer();
 
     int32 MoonBrightNess = ABS(CClock::GetMinutesSinceMidnight() - 220.0f);
     if (MoonBrightNess < 220)
@@ -183,12 +207,12 @@ void CClouds::Render()
                 RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
 
                 float ShadowTravelX = ScaleX * (4.0f + CCoronas::MoonSize * 2.0f) * 2.7f * 2.0f;
-                LunarCycle = (LunarCycle - 0.5f) * ShadowTravelX;
+                ShadowTravelX = (LunarCycle - 0.5f) * ShadowTravelX;
                 float ShadowTravelY = ScaleY * (4.0f + CCoronas::MoonSize * 2.0f) * 0.70000005f;
 
-                CSprite::RenderOneXLUSprite(ScreenCoors.x + LunarCycle, ScreenCoors.y + ShadowTravelY,
-                                            CDraw::GetFarClipZ(), ScaleX * (4.0f + CCoronas::MoonSize * 2.0f) * 1.7f,
-                                            ScaleY * (4.0f + CCoronas::MoonSize * 2.0f) * 1.7f, 0, 0, 0, 0,
+                CSprite::RenderOneXLUSprite(ScreenCoors.x + ShadowTravelX, ScreenCoors.y + ShadowTravelY,
+                                            CDraw::GetFarClipZ(), (4.0f + CCoronas::MoonSize * 2.0f) * 1.7f * ScaleX,
+                                            (4.0f + CCoronas::MoonSize * 2.0f) * 1.7f * ScaleY, 0, 0, 0, 0,
                                             1.0f / CDraw::GetFarClipZ(), 255, 0, 0);
 
                 RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDDESTALPHA);
@@ -210,71 +234,60 @@ void CClouds::Render()
     }
 
     int32 StarsBrightNess, ThisStarsBrightNess;
-    if (CClock::ms_nGameClockHours >= STARS_RISE_HOUR || CClock::ms_nGameClockHours <= STARS_SET_HOUR)
+    if (CClock::ms_nGameClockHours < STARS_RISE_HOUR && CClock::ms_nGameClockHours > STARS_SET_HOUR)
+        StarsBrightNess = 0;
+    else if (CClock::ms_nGameClockHours > STARS_RISE_HOUR || CClock::ms_nGameClockHours < STARS_SET_HOUR)
+        StarsBrightNess = 255;
+    else if (CClock::ms_nGameClockHours == STARS_RISE_HOUR)
+        StarsBrightNess = 255 * CClock::ms_nGameClockMinutes / 60;
+    else
+        StarsBrightNess = 255 * (60 - CClock::ms_nGameClockMinutes) / 60;
+
+    if (StarsBrightNess)
     {
-        if (CClock::ms_nGameClockHours > STARS_RISE_HOUR || CClock::ms_nGameClockHours < STARS_SET_HOUR)
-            StarsBrightNess = 255;
-        else if (CClock::ms_nGameClockHours == STARS_RISE_HOUR)
-            StarsBrightNess = 255 * CClock::ms_nGameClockMinutes / 60;
-        else
-            StarsBrightNess = 255 * (60 - CClock::ms_nGameClockMinutes) / 60;
+        StarsBrightNess *= (1.0f - MAX(CWeather::CloudCoverage, CWeather::Foggyness));
 
-        if (StarsBrightNess)
+        RwRenderStateSet(rwRENDERSTATETEXTURERASTER,
+                         RwTextureGetRaster(gpCoronaTexture[CCoronas::CORONATYPE_SHINYSTAR]));
+
+        // eleven stars from nine positions: the last two mirror the first two to the other side
+        for (int32 Stars = 0; Stars < NUM_STARS; Stars++)
         {
-            StarsBrightNess *= (1.0f - MAX(CWeather::CloudCoverage, CWeather::Foggyness));
-
-            RwRenderStateSet(rwRENDERSTATETEXTURERASTER,
-                             RwTextureGetRaster(gpCoronaTexture[CCoronas::CORONATYPE_SHINYSTAR]));
-
-            // eleven stars from nine positions: the last two mirror the first two to the other side
-            for (int32 Stars = 0; Stars < NUM_STARS; Stars++)
-            {
-                CVector Coors(100.0f, 0.0f, 10.0f);
-                if (Stars >= NUM_STAR_POSITIONS)
-                    Coors.x = -100.0f;
-                Coors += TheCamera.GetPosition();
-
-                Coors.y += StarCoorsX[Stars % NUM_STAR_POSITIONS] * -90.0f;
-                Coors.z += StarCoorsY[Stars % NUM_STAR_POSITIONS] * 80.0f;
-
-                if (CSprite::CalcScreenCoors(Coors, &ScreenCoors, &ScaleX, &ScaleY, false, true))
-                {
-                    const float RecipZ = 1.0f / ScreenCoors.z;
-                    ThisStarsBrightNess = StarsBrightNess * (1.0f - (CGeneral::GetRandomNumber() & 31) * 0.015f);
-                    CSprite::RenderBufferedOneXLUSprite(ScreenCoors.x, ScreenCoors.y, ScreenCoors.z,
-                                                        StarSizes[Stars % NUM_STAR_POSITIONS] * 0.8f * ScaleX,
-                                                        StarSizes[Stars % NUM_STAR_POSITIONS] * 0.8f * ScaleY,
-                                                        ThisStarsBrightNess, ThisStarsBrightNess, ThisStarsBrightNess,
-                                                        255, RecipZ, 255);
-                }
-            }
-
-            // y is -0.0f in the original: the DWARF gives the inlined constructor's y (line 517) the constant 0x80000000,
-            // where the loop's (line 485) has 0x0, so -0.0f + the camera's y folds away (#454). Whether it was written
-            // -0.0f or as an expression that folds to it can't be told from the binary
-            CVector Coors(100.0f, -0.0f, 10.0f);
+            CVector Coors(100.0f, 0.0f, 10.0f);
+            if (Stars >= NUM_STAR_POSITIONS)
+                Coors.x = -Coors.x;
             Coors += TheCamera.GetPosition();
-            Coors.y += -90.0f;
-            Coors.z += 0.0f;
 
-            ThisStarsBrightNess = StarsBrightNess * ((CGeneral::GetRandomNumber() & 127) * 0.0015625f + 0.5f);
+            Coors.y -= 90.0f * StarCoorsX[Stars % NUM_STAR_POSITIONS];
+            Coors.z += 80.0f * StarCoorsY[Stars % NUM_STAR_POSITIONS];
 
-            if (CSprite::CalcScreenCoors(Coors, &ScreenCoors, &ScaleX, &ScaleY, false, true))
-            {
-                const float RecipZ = 1.0f / ScreenCoors.z;
-                CSprite::RenderOneXLUSprite(ScreenCoors.x, ScreenCoors.y, ScreenCoors.z, ScaleX * 5.0f, ScaleY * 5.0f,
-                                            ThisStarsBrightNess, ThisStarsBrightNess, ThisStarsBrightNess, 255, RecipZ,
-                                            255, 0, 0);
-            }
-
-            CSprite::FlushSpriteBuffer();
+            // TODO(#1438): invented. The PS2 takes the star's address before the random number's call and keeps it in
+            // s0 across it (0x002ECD68); a reference bound here does that, passing Coors itself takes it after
+            const RwV3d &StarCoors = Coors;
+            ThisStarsBrightNess = StarsBrightNess * (1.0f - (CGeneral::GetRandomNumber() & 31) * 0.015f);
+            AddPS2Sprite(StarCoors, SpriteScaleX * (0.8f * StarSizes[Stars % NUM_STAR_POSITIONS]),
+                         SpriteScaleY * (0.8f * StarSizes[Stars % NUM_STAR_POSITIONS]), ThisStarsBrightNess,
+                         ThisStarsBrightNess, ThisStarsBrightNess, 127, 255, FALSE);
         }
+
+        // y is -0.0f in the original: the DWARF gives the inlined constructor's y (line 517) the constant 0x80000000,
+        // where the loop's (line 485) has 0x0, so -0.0f + the camera's y folds away (#454). Whether it was written
+        // -0.0f or as an expression that folds to it can't be told from the binary
+        CVector Coors(100.0f, -0.0f, 10.0f);
+        Coors += TheCamera.GetPosition();
+        Coors.y -= 90.0f;
+
+        StarsBrightNess *= (CGeneral::GetRandomNumber() & 127) * 0.0015625f + 0.5f;
+        AddPS2Sprite(Coors, 5.0f * SpriteScaleX, 5.0f * SpriteScaleY, StarsBrightNess, StarsBrightNess,
+                     StarsBrightNess, 127, 255, FALSE);
+
+        FlushPS2SpriteBuffer();
     }
 
     const float Cloudness = 1.0f - MAX(CWeather::ExtraSunnyness, MAX(CWeather::Foggyness, CWeather::CloudCoverage));
-    const uint8 CloudRed = CTimeCycle::GetLowCloudsRed() * Cloudness;
-    const uint8 CloudGreen = CTimeCycle::GetLowCloudsGreen() * Cloudness;
-    const uint8 CloudBlue = CTimeCycle::GetLowCloudsBlue() * Cloudness;
+    const UInt32 CloudRed = (uint8)(CTimeCycle::GetLowCloudsRed() * Cloudness);
+    const UInt32 CloudGreen = (uint8)(CTimeCycle::GetLowCloudsGreen() * Cloudness);
+    const UInt32 CloudBlue = (uint8)(CTimeCycle::GetLowCloudsBlue() * Cloudness);
 
     RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(gpCloudTex[0]));
 
@@ -287,15 +300,10 @@ void CClouds::Render()
         Coors.y += 800.0f * LowCloudsY[C];
         Coors.z = LowCloudsZ[C] * 60.0f + 40.0f;
 
-        if (CSprite::CalcScreenCoors(Coors, &ScreenCoors, &ScaleX, &ScaleY, false, true))
-        {
-            const float RecipZ = 1.0f / ScreenCoors.z;
-            CSprite::RenderBufferedOneXLUSprite_Rotate_Dimension(ScreenCoors.x, ScreenCoors.y, ScreenCoors.z,
-                                                                 ScaleX * 320.0f, ScaleY * 40.0f, CloudRed, CloudGreen,
-                                                                 CloudBlue, 255, RecipZ, ms_cameraRoll, 255);
-        }
+        AddPS2SpriteRotated(Coors, 320.0f * SpriteScaleX, 40.0f * SpriteScaleY, -ms_cameraRoll, CloudRed, CloudGreen,
+                            CloudBlue, 127, 255, FALSE);
     }
-    CSprite::FlushSpriteBuffer();
+    FlushPS2SpriteBuffer();
 
     if (CWeather::Rainbow != 0.0f)
     {
@@ -306,17 +314,14 @@ void CClouds::Render()
         {
             CVector Coors(Bit * 1.5f, 100.0f, 5.0f);
             Coors += TheCamera.GetPosition();
+            // TODO(#1438): invented, as StarCoors above: the address is taken before the colours' conversions
+            // (0x002ED3F8)
+            const RwV3d &BowCoors = Coors;
 
-            if (CSprite::CalcScreenCoors(Coors, &ScreenCoors, &ScaleX, &ScaleY, false, true))
-            {
-                const float RecipZ = 1.0f / ScreenCoors.z;
-                CSprite::RenderBufferedOneXLUSprite(ScreenCoors.x, ScreenCoors.y, ScreenCoors.z, ScaleX * 2.0f,
-                                                    ScaleY * 50.0f, BowRed[Bit] * CWeather::Rainbow,
-                                                    BowGreen[Bit] * CWeather::Rainbow, BowBlue[Bit] * CWeather::Rainbow,
-                                                    255, RecipZ, 255);
-            }
+            AddPS2Sprite(BowCoors, 2.0f * SpriteScaleX, 50.0f * SpriteScaleY, CWeather::Rainbow * BowRed[Bit],
+                         CWeather::Rainbow * BowGreen[Bit], CWeather::Rainbow * BowBlue[Bit], 127, 255, FALSE);
         }
-        CSprite::FlushSpriteBuffer();
+        FlushPS2SpriteBuffer();
     }
 
     RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
@@ -357,6 +362,7 @@ void CClouds::Render()
     }
 }
 
+#pragma pop
 void CClouds::SetUpOneSkyPoly(CVector Coors1, CVector Coors2, CVector Coors3, CVector Coors4, UInt8 R_1and2,
                               UInt8 G_1and2, UInt8 B_1and2, UInt8 R_3and4, UInt8 G_3and4, UInt8 B_3and4)
 {

@@ -9,6 +9,7 @@
 #include "../RwStuff/setup.h"
 #include "../Animation/CutsceneMgr.h"
 #include "../Core/Timer.h"
+#include "Draw.h"
 #include "Sprite.h"
 #include "clouds.h"
 #include "weather.h"
@@ -243,19 +244,20 @@ void CPointLights::RemoveLightsAffectingObject()
     RemoveExtraDirectionalLights(Scene.world);
 }
 
+void RenderPS2BufferedRotatedSprite(const RwV3d &, RwReal, RwReal, RwReal, RwUInt32, RwUInt32, RwUInt32, RwUInt16,
+                                   RwUInt8, RwBool);
+
 // PC's is older than Android's: the coordinates are cut to 16 bits and rounded down with a %, the sprite's index comes
-// from the shifted coordinates with its low bit as the test, and the light type is tested with ifs. X, Y and Index
-// are each loop nest's own (the original has them in other slots in the two), and the directional light's second
-// differences are stored in DiffX and DiffY again, where Android has DiffX2 and DiffY2: the original has one slot
-// for both
-// The directional light's ground height reads TestColPoint's m_vecPosition directly: libGTASA's DWARF lists no CColPoint
-// accessor among the function's inlined calls (a reference getter can leave none, so it doesn't prove it). Through
-// GetPosition() the point light's squared camera distance loads its x term's factors the other way round, as one
-// local-class symbol more (the getter's `this`) moves its C2 numbers (getpos3, 2026-11-14)
-// The locals are libGTASA's DWARF's, at its scopes: EndPoint and ScreenCoors (line 367) and decreaseFogTexBanding (377,
-// const 0 throughout, so any use it had folded away; declared and never read here). EndPoint assigned rather than built
-// in its block costs cl one front-end temporary, which the unused local and the DWARF's lack of a float copy of
-// LoopX/LoopY balance (crG, docs/symptoms/2026-11-20-0248-address-taken-*)
+// from the shifted coordinates with its low bit as the test, and the light type is tested with ifs.
+// The PS2 draws through its own sprite buffer: no screen projection, each sprite goes in at its world position, sized
+// from the field of view (448 * 70 / ms_fFOV, 0x2A44A4), with no fog render state, and the directional fog's strength
+// is worked out as 50 * foggyness * Dot / LengthRel. A FOGEFF_ALWAYS light's point fog gets 16 added to its colour
+// (0x2A4550); libGTASA's DWARF has a uint32 decreaseFogTexBanding among the locals, which this is taken to be.
+// Near miss (2026-12-15): 956 of 957 instructions; the point fog's angle adds RandomKey * 2300 and the time the other
+// way round (addu v0,a0,v0 at 0x2A51B8), which neither operand order nor casts change.
+// The PS2 inlines Coors + Dir * 12's CVector constructor (0x2A45D0), three levels down: deeper than Metrowerks' default
+#pragma push
+#pragma inline_depth(8)
 void CPointLights::RenderFogEffect()
 {
     CVector EndPoint, ScreenCoors;
@@ -272,7 +274,6 @@ void CPointLights::RenderFogEffect()
     if (CCutsceneMgr::IsCutsceneRunning())
         return;
 
-    // no fog state on the PS2 (2a4428)
     RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
     RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
@@ -280,7 +281,9 @@ void CPointLights::RenderFogEffect()
     RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
     RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(gpCloudTex[0]));
 
-    CSprite::InitSpriteBuffer();
+    const float spriteScale = 448.0f * (DEFAULT_FOV / CDraw::GetFOV());
+
+    InitPS2SpriteBuffer();
 
     for (int32 Light = 0; Light < NumLights; Light++)
     {
@@ -290,10 +293,12 @@ void CPointLights::RenderFogEffect()
             {
                 OurFoggyness = CWeather::Foggyness;
                 EFFECTSIZERADIUS = POINTLIGHT_FOG_RADIUS;
+                decreaseFogTexBanding = 0;
             }
             else
             {
                 OurFoggyness = POINTLIGHT_FOG_ALWAYS_FOGGYNESS;
+                decreaseFogTexBanding = 16;
                 EFFECTSIZERADIUS = POINTLIGHT_FOG_ALWAYS_RADIUS;
             }
 
@@ -345,49 +350,56 @@ void CPointLights::RenderFogEffect()
                                 RelX = LoopX - aLights[Light].Coors.x;
                                 RelY = LoopY - aLights[Light].Coors.y;
                                 Dot = RelX * aLights[Light].Dir.x + RelY * aLights[Light].Dir.y;
-                                if (Dot > 0.0f && Dot < POINTLIGHT_DIRECTIONAL_FOG_LENGTH &&
-                                    RelX * RelX + RelY * RelY - Dot * Dot < 25.0f)
+                                if (Dot > 0.0f && Dot < POINTLIGHT_DIRECTIONAL_FOG_LENGTH)
                                 {
-                                    CVector WorldCoors(LoopX, LoopY, aLights[Light].Coors.z + 10.0f);
-                                    if (CWorld::ProcessVerticalLine(WorldCoors,
-                                                                    WorldCoors.z - POINTLIGHT_GROUND_TEST_DEPTH,
-                                                                    TestColPoint, TestEntity, true, false, false, false,
-                                                                    true, false, NULL))
+                                    LengthSideSqr = RelX * RelX + RelY * RelY - Dot * Dot;
+                                    if (LengthSideSqr < 25.0f)
                                     {
-                                        WorldCoors.z = TestColPoint.GetPosition().z + 1.3f;
-
-                                        RelX = LoopX - aLights[Light].Coors.x;
-                                        RelY = LoopY - aLights[Light].Coors.y;
-                                        RelZ = WorldCoors.z - aLights[Light].Coors.z;
-                                        Dot = RelX * aLights[Light].Dir.x + RelY * aLights[Light].Dir.y +
-                                               RelZ * aLights[Light].Dir.z;
-                                        if (Dot > 0.0f && Dot < POINTLIGHT_DIRECTIONAL_FOG_LENGTH)
+                                        CVector WorldCoors(LoopX, LoopY, aLights[Light].Coors.z + 10.0f);
+                                        if (CWorld::ProcessVerticalLine(WorldCoors,
+                                                                        WorldCoors.z - POINTLIGHT_GROUND_TEST_DEPTH,
+                                                                        TestColPoint, TestEntity, true, false, false, false,
+                                                                        true, false, NULL))
                                         {
-                                            LengthRelSqr = RelX * RelX + RelY * RelY + RelZ * RelZ;
-                                            LengthSideSqr = LengthRelSqr - Dot * Dot;
+                                            WorldCoors.z = TestColPoint.GetPosition().z + 1.3f;
 
-                                            if (LengthSideSqr < 25.0f)
+                                            RelX = LoopX - aLights[Light].Coors.x;
+                                            RelY = LoopY - aLights[Light].Coors.y;
+                                            RelZ = WorldCoors.z - aLights[Light].Coors.z;
+                                            Dot = RelX * aLights[Light].Dir.x + RelY * aLights[Light].Dir.y +
+                                                   RelZ * aLights[Light].Dir.z;
+                                            if (Dot > 0.0f && Dot < POINTLIGHT_DIRECTIONAL_FOG_LENGTH)
                                             {
-                                                LengthRel = CMaths::Sqrt(LengthRelSqr);
-                                                I = Dot / LengthRel * OurFoggyness * 50.0f;
-                                                I *= 1.0f - (Dot / POINTLIGHT_DIRECTIONAL_FOG_LENGTH) *
-                                                                (Dot / POINTLIGHT_DIRECTIONAL_FOG_LENGTH);
-                                                I *= 1.0f - (CMaths::Sqrt(LengthSideSqr) / 5.0f) *
-                                                                        (CMaths::Sqrt(LengthSideSqr) / 5.0f);
+                                                LengthRelSqr = RelX * RelX + RelY * RelY + RelZ * RelZ;
+                                                LengthSideSqr = LengthRelSqr - Dot * Dot;
 
-                                                float ScaleX, ScaleY;
-                                                if (CSprite::CalcScreenCoors(CVector(LoopX, LoopY, WorldCoors.z),
-                                                                             &ScreenCoors, &ScaleX, &ScaleY, true,
-                                                                             true))
+                                                if (LengthSideSqr < 25.0f)
                                                 {
-                                                    const float RecipZ = 1.0f / ScreenCoors.z;
-                                                    CSprite::RenderBufferedOneXLUSprite_Rotate_Aspect(
-                                                        ScreenCoors.x, ScreenCoors.y, ScreenCoors.z,
-                                                        FogSizes[RandomKey] * ScaleX, FogSizes[RandomKey] * ScaleY,
-                                                        I * aLights[Light].Red, I * aLights[Light].Green,
-                                                        I * aLights[Light].Blue, I, RecipZ,
-                                                        (CTimer::GetTimeInMilliseconds() & 8191) * (6.28 / 8192.0),
-                                                        255);
+                                                    LengthRel = CMaths::Sqrt(LengthRelSqr);
+                                                    I = 50.0f * OurFoggyness * Dot / LengthRel;
+                                                    I *= 1.0f - (Dot / POINTLIGHT_DIRECTIONAL_FOG_LENGTH) *
+                                                                    (Dot / POINTLIGHT_DIRECTIONAL_FOG_LENGTH);
+                                                    I *= 1.0f - (CMaths::Sqrt(LengthSideSqr) / 5.0f) *
+                                                                            (CMaths::Sqrt(LengthSideSqr) / 5.0f);
+
+                                                    // The original never sets the sprite's z: it copies the slot onto
+                                                    // itself (0x2A49F0, 0x2A4A00) and only x and y are written.
+                                                    // TODO(#1437): the source form of that self-copy is unknown.
+                                                    CVector SpritePos(LoopX, LoopY, SpritePos.z);
+                                                    // TODO(#1437): Time and the colour locals are invented. The original
+                                                    // reads the time before the colours' conversions and converts
+                                                    // the angle after them (0x2A4A7C, 0x2A4B6C); as arguments
+                                                    // Metrowerks converts the angle first.
+                                                    UInt32 Time = CTimer::GetTimeInMilliseconds();
+                                                    UInt32 Red = I * aLights[Light].Red;
+                                                    UInt32 Green = I * aLights[Light].Green;
+                                                    UInt32 Blue = I * aLights[Light].Blue;
+                                                    UInt16 Intensity = (Int32)I;
+                                                    RenderPS2BufferedRotatedSprite(
+                                                        SpritePos, spriteScale * FogSizes[RandomKey],
+                                                        spriteScale * FogSizes[RandomKey],
+                                                        (Time & 8191) * (6.28f / 8192.0f),
+                                                        Red, Green, Blue, Intensity, 255, FALSE);
                                                 }
                                             }
                                         }
@@ -417,7 +429,7 @@ void CPointLights::RenderFogEffect()
                                 Int16 RandomKey = ((LoopX / POINTLIGHT_FOG_GRID) ^ (LoopY / POINTLIGHT_FOG_GRID)) & 15;
                                 if (RandomKey & 1)
                                 {
-                                    RandomKey >>= 1;
+                                    RandomKey = RandomKey >> 1;
 
                                     Dist = CMaths::Sqrt(
                                         (LoopX - aLights[Light].Coors.x) * (LoopX - aLights[Light].Coors.x) +
@@ -435,24 +447,20 @@ void CPointLights::RenderFogEffect()
                                                 I = 1.0f - (CamDist - POINTLIGHT_FOG_FULL_CAMERA_DIST) /
                                                                POINTLIGHT_FOG_FULL_CAMERA_DIST;
 
-                                            I *= OurFoggyness * 37.0f *
+                                            I *= 37.0f * OurFoggyness *
                                                  (1.0f - (Dist / EFFECTSIZERADIUS) * (Dist / EFFECTSIZERADIUS));
 
-                                            float ScaleX, ScaleY;
-                                            if (CSprite::CalcScreenCoors(CVector(LoopX, LoopY, ZVal + 1.6f),
-                                                                         &ScreenCoors, &ScaleX, &ScaleY, true, true))
-                                            {
-                                                const float RecipZ = 1.0f / ScreenCoors.z;
-                                                CSprite::RenderBufferedOneXLUSprite_Rotate_Aspect(
-                                                    ScreenCoors.x, ScreenCoors.y, ScreenCoors.z,
-                                                    FogSizes[RandomKey] * ScaleX,
-                                                    FogSizes[RandomKey] * ScaleY * 0.7f, I * aLights[Light].Red,
-                                                    I * aLights[Light].Green, I * aLights[Light].Blue,
-                                                    I, RecipZ,
-                                                    ((CTimer::GetTimeInMilliseconds() + RandomKey * 2300) & 32767) *
-                                                        (6.28 / 32768.0),
-                                                    255);
-                                            }
+                                            CVector SpritePos(LoopX, LoopY, ZVal + 1.6f);
+                                            // TODO(#1437): invented locals, as in the directional fog above
+                                            UInt32 Time = CTimer::GetTimeInMilliseconds();
+                                            UInt32 Red = decreaseFogTexBanding + I * aLights[Light].Red;
+                                            UInt32 Green = decreaseFogTexBanding + I * aLights[Light].Green;
+                                            UInt32 Blue = decreaseFogTexBanding + I * aLights[Light].Blue;
+                                            RenderPS2BufferedRotatedSprite(
+                                                SpritePos, spriteScale * FogSizes[RandomKey],
+                                                spriteScale * FogSizes[RandomKey],
+                                                ((Time + RandomKey * 2300) & 32767) * (6.28f / 32768.0f), Red,
+                                                Green, Blue, 255, 255, FALSE);
                                         }
                                     }
                                 }
@@ -464,7 +472,7 @@ void CPointLights::RenderFogEffect()
         }
     }
 
-    CSprite::FlushSpriteBuffer();
+    FlushPS2SpriteBuffer();
 }
 
 bool CPointLights::ProcessVerticalLineUsingCache(CVector Coors, float *pResult)
@@ -493,3 +501,5 @@ bool CPointLights::ProcessVerticalLineUsingCache(CVector Coors, float *pResult)
 
     return false;
 }
+
+#pragma pop

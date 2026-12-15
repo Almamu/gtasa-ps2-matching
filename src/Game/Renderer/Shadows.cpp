@@ -837,9 +837,10 @@ extern void AddPS2SpriteTriangleWithVertexColors(const RwV3d *positions, const R
 // every shadow is drawn and the list is always emptied.
 // It adds a pass that draws each shadow stored OnWater onto the water's waves, in 2 by 2 quads; the PS2 sends both
 // passes to its sprite buffer.
-// Near miss (2026-12-15): 1254 of 1375 instructions. The main pass and the first water corner match; from the second
-// corner on, the shadow's member addresses are worked out in another order (SideX before SideY), which shifts the
-// registers of corners 1 to 3 and the triangle copies after them.
+// Near miss (2026-12-15): 1277 of 1375 instructions in place. The main pass and water corners 0 and 3 match, and so do
+// the triangle copies (each position copied next to its uv, as in CCoronas::RenderSunReflection). In corners 1 and 2
+// the shadow's member addresses are worked out in another order (SideX before SideY), which reorders those two
+// corners' loads; where nextX/nextY are declared, the locals' scope and the dot products' term order don't change it.
 void CShadows::RenderStoredShadows()
 {
     CVector ShadowPos;
@@ -984,18 +985,18 @@ void CShadows::RenderStoredShadows()
                         WATER_SHADOW_VERTEX(3, nextX, nextY);
 
                         triangle[0] = positions[0];
-                        triangle[1] = positions[1];
-                        triangle[2] = positions[2];
                         uv[0] = texCoords[0];
+                        triangle[1] = positions[1];
                         uv[1] = texCoords[1];
+                        triangle[2] = positions[2];
                         uv[2] = texCoords[2];
                         AddPS2SpriteTriangleWithVertexColors(triangle, uv, colors, true);
 
                         triangle[0] = positions[1];
-                        triangle[1] = positions[3];
-                        triangle[2] = positions[2];
                         uv[0] = texCoords[1];
+                        triangle[1] = positions[3];
                         uv[1] = texCoords[3];
+                        triangle[2] = positions[2];
                         uv[2] = texCoords[2];
                         AddPS2SpriteTriangleWithVertexColors(triangle, uv, colors, true);
                     }
