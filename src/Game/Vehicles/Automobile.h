@@ -167,7 +167,7 @@ public:
     UInt8 m_nDriveWheelsOnGround;  // 0x961
     UInt8 m_nDriveWheelsOnGroundLastFrame;  // 0x962
     float m_fGasPedalAudioRevs;  // 0x964
-    uint32 m_aWheelState[MAX_WHEELS];  // 0x968: tWheelState, not declared yet
+    tWheelState m_aWheelState[MAX_WHEELS];  // 0x968: typed on the PS2 (no cast at PreRender's AddSingleWheelParticles calls)
     FxSystem_c *m_pFxSysNitro1;  // 0x978
     FxSystem_c *m_pFxSysNitro2;  // 0x97c
     UInt8 m_HarvesterTimer;  // 0x980
