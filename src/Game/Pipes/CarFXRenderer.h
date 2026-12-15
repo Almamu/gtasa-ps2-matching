@@ -8,6 +8,7 @@
 #include "MBR/CustomCarEnvMapPipeline.h"
 
 class CVehicleModelInfo;
+struct RxPS2AllPipeData;
 
 // the dirt levels, from clean to the full grunge texture (name ours, not the original's (unconfirmed))
 #define NUM_DIRT_TEXTURES 16
@@ -58,6 +59,7 @@ public:
     static RxPipeline *MatPipeline;  // 0x66C738
     static RpAtomic *CustomPipeAtomicSetup(RpAtomic *pAtomic);  // 500620
     static RpMaterial *CustomPipeMaterialSetup(RpMaterial *pMaterial);  // 5006d0
+    static RwBool EnvMapBridgeCallBack(RxPS2AllPipeData *pData);  // 506de0: name invented
 };
 
 // Real name unknown (invented): the PS2's fallback for the model infos' atomics none of the renderers above claims: an

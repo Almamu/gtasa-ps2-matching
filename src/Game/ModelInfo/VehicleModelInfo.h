@@ -299,6 +299,7 @@ public:
     // Android's other friend here, `friend class CRunningScript;`, is a name more in every unit reading this header
     // (+1 on Stats.cpp's keys, which have no room)
     friend class CVehicle;
+    friend class CVehiclePipelinePS2;  // the PS2's vehicle environment-map bridge (506de0) reads the colours and lights
     static CLinkedUpgradeList ms_linkedUpgrades;
 
     CVehicleModelInfo();
