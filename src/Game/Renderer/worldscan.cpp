@@ -190,26 +190,27 @@ void CWorldScan::ScanWorld(RwV2d *Points, Int32 NumPoints, void (*HitFunc)(Int32
     int32 left, right, nextLeft, nextRight;
     float lowestY = HullPoints[0].y;
     float highestY = HullPoints[0].y;
-    int32 iHighestY;
-    int32 tempRightValue = -WORLDSCAN_EXTENT_INIT;
-    int32 tempLeftValue = WORLDSCAN_EXTENT_INIT;
     int32 i;
+    int32 iHighestY;
+    int32 tempLeftValue = WORLDSCAN_EXTENT_INIT;
+    int32 tempRightValue = -WORLDSCAN_EXTENT_INIT;
     int32 count;
     float difference;
     float leftDelta, rightDelta;
     float leftValue, rightValue;
 
-    for (i = 1; i < NumHullPoints; i++)
+    // the PS2's search counts with C, i starting at the Floor below: as one variable, i takes another register (0x593510)
+    for (C = 1; C < NumHullPoints; C++)
     {
-        if (HullPoints[i].y < lowestY)
+        if (HullPoints[C].y < lowestY)
         {
-            lowest = i;
-            lowestY = HullPoints[i].y;
+            lowest = C;
+            lowestY = HullPoints[C].y;
         }
-        else if (HullPoints[i].y > highestY)
+        else if (HullPoints[C].y > highestY)
         {
-            highest = i;
-            highestY = HullPoints[i].y;
+            highest = C;
+            highestY = HullPoints[C].y;
         }
     }
 

@@ -1,0 +1,3 @@
+src: src/Game/Renderer/worldscan.cpp
+matched:
+- ScanWorld__10CWorldScanFP5RwV2diPFii_v

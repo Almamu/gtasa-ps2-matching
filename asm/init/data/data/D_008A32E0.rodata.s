@@ -38,7 +38,7 @@ dlabel D_008A32E0
     /* 159D0 008A3350 10AA5800 */ .word BuildingDNUVAInstanceTest__FP16RxPS2AllPipeData
     /* 159D4 008A3354 58263900 */ .word func_00392658
     /* 159D8 008A3358 B0A05800 */ .word BuildingDNUVAInstance__FP16RxPS2AllPipeData
-    /* 159DC 008A335C E0A05800 */ .word func_0058A0E0
+    /* 159DC 008A335C E0A05800 */ .word BuildingDNUVABridgeCallBack__FP16RxPS2AllPipeData
     /* 159E0 008A3360 20AA5800 */ .word BuildingDNUVAPostMesh__FP16RxPS2AllPipeData
     /* 159E4 008A3364 00000000 */ .word 0x00000000
     /* 159E8 008A3368 00000000 */ .word 0x00000000

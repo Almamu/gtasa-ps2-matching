@@ -38,7 +38,7 @@ dlabel D_008A3230
     /* 15920 008A32A0 00B85800 */ .word BuildingUVAInstanceTest__FP16RxPS2AllPipeData
     /* 15924 008A32A4 58263900 */ .word func_00392658
     /* 15928 008A32A8 C0AE5800 */ .word BuildingUVAInstance__FP16RxPS2AllPipeData
-    /* 1592C 008A32AC F0AE5800 */ .word func_0058AEF0
+    /* 1592C 008A32AC F0AE5800 */ .word BuildingUVABridgeCallBack__FP16RxPS2AllPipeData
     /* 15930 008A32B0 10B85800 */ .word BuildingUVAPostMesh__FP16RxPS2AllPipeData
     /* 15934 008A32B4 00000000 */ .word 0x00000000
     /* 15938 008A32B8 00000000 */ .word 0x00000000

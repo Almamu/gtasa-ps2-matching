@@ -1894,7 +1894,7 @@ glabel Render__12CPostEffectsFv
     /* 4157D0 00515650 3A00A3A3 */  sb         $v1, 0x3A($sp)
   .L00515654:
     /* 4157D4 00515654 3800A58F */  lw         $a1, 0x38($sp)
-    /* 4157D8 00515658 1868140C */  jal        func_0051A060
+    /* 4157D8 00515658 1868140C */  jal        ColourFilter__12CPostEffectsF6RwRGBA6RwRGBA
     /* 4157DC 0051565C 3C00A48F */   lw        $a0, 0x3C($sp)
     /* 4157E0 00515660 40168293 */  lbu        $v0, %gp_rel(m_bDarknessFilter__12CPostEffects)($gp)
     /* 4157E4 00515664 0E004010 */  beqz       $v0, .L005156A0
@@ -2084,7 +2084,7 @@ glabel Render__12CPostEffectsFv
     /* 415A84 00515904 0458140C */  jal        NightVision__12CPostEffectsF6RwRGBA
     /* 415A88 00515908 03D4848B */   lwl       $a0, %gp_rel(D_006685F0 + 0x3)($gp)
     /* 415A8C 0051590C FCD3848F */  lw         $a0, %gp_rel(D_006685EC)($gp)
-    /* 415A90 00515910 346A140C */  jal        func_0051A8D0
+    /* 415A90 00515910 346A140C */  jal        Grain__12CPostEffectsFib
     /* 415A94 00515914 01000524 */   addiu     $a1, $zero, 0x1
     /* 415A98 00515918 03000010 */  b          .L00515928
     /* 415A9C 0051591C 00000000 */   nop
@@ -2104,7 +2104,7 @@ glabel Render__12CPostEffectsFv
     /* 415ACC 0051594C E858140C */  jal        InfraredVision__12CPostEffectsF6RwRGBA6RwRGBA
     /* 415AD0 00515950 13D4848B */   lwl       $a0, %gp_rel(D_00668600 + 0x3)($gp)
     /* 415AD4 00515954 08D4848F */  lw         $a0, %gp_rel(D_006685F8)($gp)
-    /* 415AD8 00515958 346A140C */  jal        func_0051A8D0
+    /* 415AD8 00515958 346A140C */  jal        Grain__12CPostEffectsFib
     /* 415ADC 0051595C 01000524 */   addiu     $a1, $zero, 0x1
   .L00515960:
     /* 415AE0 00515960 58168293 */  lbu        $v0, %gp_rel(m_bRadiosity__12CPostEffects)($gp)
@@ -2210,14 +2210,14 @@ glabel Render__12CPostEffectsFv
     /* 415C50 00515AD0 03004224 */  addiu      $v0, $v0, 0x3
     /* 415C54 00515AD4 83200200 */  sra        $a0, $v0, 2
   .L00515AD8:
-    /* 415C58 00515AD8 346A140C */  jal        func_0051A8D0
+    /* 415C58 00515AD8 346A140C */  jal        Grain__12CPostEffectsFib
     /* 415C5C 00515ADC 01000524 */   addiu     $a1, $zero, 0x1
   .L00515AE0:
     /* 415C60 00515AE0 1C168293 */  lbu        $v0, %gp_rel(D_0066C80C)($gp)
     /* 415C64 00515AE4 04004010 */  beqz       $v0, .L00515AF8
     /* 415C68 00515AE8 00000000 */   nop
     /* 415C6C 00515AEC F4D3848F */  lw         $a0, %gp_rel(D_006685E4)($gp)
-    /* 415C70 00515AF0 346A140C */  jal        func_0051A8D0
+    /* 415C70 00515AF0 346A140C */  jal        Grain__12CPostEffectsFib
     /* 415C74 00515AF4 01000524 */   addiu     $a1, $zero, 0x1
   .L00515AF8:
     /* 415C78 00515AF8 30168293 */  lbu        $v0, %gp_rel(m_bHeatHazeFX__12CPostEffects)($gp)

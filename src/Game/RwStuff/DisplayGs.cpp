@@ -3,41 +3,115 @@
 #include <sys/types.h>
 #include <eestruct.h>
 
-// GS DISPLAY register and the adjacent scanout registers.
-struct GsDisplayRegister
-{
-    RwUInt32 horizontalOffset : 12;
-    RwUInt32 verticalOffset : 11;
-    RwUInt32 horizontalMagnification : 4;
-    RwUInt32 verticalMagnification : 2;
-    RwUInt32 : 3;
-    RwUInt32 width : 12;
-    RwUInt32 height : 11;
-    RwUInt32 : 9;
-};
+#include <libgraph.h>
 
+// RenderWare's PS2 driver keeps its double buffer (an sceGsDBuffDc, 0x008299A0) and, after it, the display registers it
+// puts to the GS on each flip; the game reaches into both. Type and member names invented.
 struct GsDisplayBuffer
 {
-    RwUInt64 frameBuffer;
-    GsDisplayRegister display;
+    tGS_DISPFB2 dispfb;
+    tGS_DISPLAY2 display;
 };
 
-struct GsDisplayEnvironment
+struct GsDisplayState
 {
-    RwUInt64 mergeMode;
-    RwUInt64 scanMode;
-    GsDisplayBuffer buffer;
-    RwUInt64 backgroundColor;
+    GsDisplayBuffer field[2];      // each field's DISPFB and DISPLAY
+    sceGsDispEnv savedDisp[2];     // copies of the double buffer's display environments
+    GsDisplayBuffer savedField[2]; // and of field
+    void *chain[4];                // the DMA chains each flip sends
 };
 
-extern "C" GsDisplayEnvironment D_008299A0;
-extern "C" GsDisplayEnvironment D_008299C8;
-extern "C" GsDisplayEnvironment D_00829CF0;
-extern "C" GsDisplayEnvironment D_00829D18;
-extern "C" GsDisplayBuffer D_00829CD0[2];
-extern "C" GsDisplayBuffer D_00829D40[2];
+extern "C" sceGsDBuffDc D_008299A0;
+extern "C" GsDisplayState D_00829CD0;
 extern "C" RwInt32 D_0066C86C;
 extern "C" RwInt32 D_0066C870;
+
+struct GallerySpritePacket;
+void BuildGalleryDisplayPacket(GallerySpritePacket *packet, RwInt32);
+extern "C" GallerySpritePacket D_0086A240;
+extern "C" GallerySpritePacket *D_0066C868;
+extern "C" void SyncDCache(void *start, void *end);
+
+struct Ps2VideoMode
+{
+    RwVideoMode raster;
+    RwInt32 displayWidth;
+};
+extern "C" Ps2VideoMode *func_0035AB98();
+
+// Called by RsRwInitialize once the engine has started (0x0039B770): turns both read circuits on with half alpha,
+// offsets the second field's buffer by a line, widens the display for the 640 and 832 wide modes and keeps copies of
+// it all. Not matched yet: the code is the original's but the first block's scheduling differs (374 of 446
+// instructions). Name unknown
+extern "C" void func_00511C40()
+{
+    BuildGalleryDisplayPacket(&D_0086A240, 21);
+
+    D_0066C868 = &D_0086A240;
+    D_008299A0.disp[0].pmode.ALP = 0x80;
+    D_008299A0.disp[1].pmode.ALP = 0x80;
+    D_00829CD0.field[0].display = D_008299A0.disp[0].display;
+    D_00829CD0.field[0].dispfb = D_008299A0.disp[0].dispfb;
+    D_00829CD0.chain[0] = D_00829CD0.chain[1] = D_00829CD0.chain[2] = D_00829CD0.chain[3] = D_0066C868;
+    D_00829CD0.field[1].display = D_008299A0.disp[1].display;
+    D_00829CD0.field[1].dispfb = D_008299A0.disp[1].dispfb;
+
+    D_008299A0.disp[0].dispfb.DBY = 1;
+    D_008299A0.disp[0].display.DH = D_008299A0.disp[0].display.DH - 1;
+    D_008299A0.disp[0].pmode.EN1 = 1;
+    D_008299A0.disp[0].pmode.EN2 = 1;
+    D_008299A0.disp[1].dispfb.DBY = 1;
+    D_008299A0.disp[1].display.DH = D_008299A0.disp[1].display.DH - 1;
+    D_008299A0.disp[1].pmode.EN1 = 1;
+    D_008299A0.disp[1].pmode.EN2 = 1;
+
+    Ps2VideoMode *mode = func_0035AB98();
+    if (mode->displayWidth == 832)
+    {
+        RwInt32 width = mode->displayWidth * 3 - 1;
+        RwInt32 x = 3196 - (width + 1);
+        D_008299A0.disp[0].display.MAGH = 2;
+        D_008299A0.disp[0].display.DW = width;
+        D_008299A0.disp[0].display.DX = x;
+        D_008299A0.disp[1].display.MAGH = 2;
+        D_008299A0.disp[1].display.DW = width;
+        D_008299A0.disp[1].display.DX = x;
+        D_00829CD0.field[0].display.MAGH = 2;
+        D_00829CD0.field[0].display.DW = width;
+        D_00829CD0.field[0].display.DX = x;
+        D_00829CD0.field[1].display.MAGH = 2;
+        D_00829CD0.field[1].display.DW = width;
+        D_00829CD0.field[1].display.DX = x;
+    }
+    if (mode->displayWidth == 640)
+    {
+        RwInt32 width = mode->displayWidth * 4 - 1;
+        RwInt32 x = 3196 - (width + 1);
+        D_008299A0.disp[0].display.MAGH = 3;
+        D_008299A0.disp[0].display.DW = width;
+        D_008299A0.disp[0].display.DX = x;
+        D_008299A0.disp[1].display.MAGH = 3;
+        D_008299A0.disp[1].display.DW = width;
+        D_008299A0.disp[1].display.DX = x;
+        D_00829CD0.field[0].display.MAGH = 3;
+        D_00829CD0.field[0].display.DW = width;
+        D_00829CD0.field[0].display.DX = x;
+        D_00829CD0.field[1].display.MAGH = 3;
+        D_00829CD0.field[1].display.DW = width;
+        D_00829CD0.field[1].display.DX = x;
+    }
+
+    D_00829CD0.savedDisp[0] = D_008299A0.disp[0];
+    D_00829CD0.savedDisp[1] = D_008299A0.disp[1];
+    D_00829CD0.savedField[0] = D_00829CD0.field[0];
+    D_00829CD0.savedField[1] = D_00829CD0.field[1];
+    // flushed through the next 128-byte cache line, as BuildGalleryDisplayPacket does
+    const RwUInt32 endAddress = reinterpret_cast<RwUInt32>(&D_00829CD0 + 1);
+    SyncDCache(&D_008299A0, reinterpret_cast<void *>(endAddress + 127));
+
+    D_0066C86C = D_008299A0.disp[0].display.DX;
+    D_0066C870 = D_008299A0.disp[0].display.DY;
+}
 
 void SetDisplayOffset(RwInt32 x, RwInt32 y)
 {
@@ -46,23 +120,23 @@ void SetDisplayOffset(RwInt32 x, RwInt32 y)
     if (adjustedX < 0 || (adjustedY = y + D_0066C870) < 0)
         return;
 
-    D_008299C8.buffer.display.horizontalOffset = adjustedX;
-    D_008299A0.buffer.display.horizontalOffset = adjustedX;
-    D_00829D18.buffer.display.horizontalOffset = adjustedX;
-    D_00829CF0.buffer.display.horizontalOffset = adjustedX;
-    D_00829CD0[0].display.horizontalOffset = adjustedX;
-    D_00829CD0[1].display.horizontalOffset = adjustedX;
-    D_00829D40[0].display.horizontalOffset = adjustedX;
-    D_00829D40[1].display.horizontalOffset = adjustedX;
+    D_008299A0.disp[1].display.DX = adjustedX;
+    D_008299A0.disp[0].display.DX = adjustedX;
+    D_00829CD0.savedDisp[1].display.DX = adjustedX;
+    D_00829CD0.savedDisp[0].display.DX = adjustedX;
+    D_00829CD0.field[0].display.DX = adjustedX;
+    D_00829CD0.field[1].display.DX = adjustedX;
+    D_00829CD0.savedField[0].display.DX = adjustedX;
+    D_00829CD0.savedField[1].display.DX = adjustedX;
 
-    D_008299C8.buffer.display.verticalOffset = adjustedY;
-    D_008299A0.buffer.display.verticalOffset = adjustedY;
-    D_00829D18.buffer.display.verticalOffset = adjustedY;
-    D_00829CF0.buffer.display.verticalOffset = adjustedY;
-    D_00829CD0[0].display.verticalOffset = adjustedY;
-    D_00829CD0[1].display.verticalOffset = adjustedY;
-    D_00829D40[0].display.verticalOffset = adjustedY;
-    D_00829D40[1].display.verticalOffset = adjustedY;
+    D_008299A0.disp[1].display.DY = adjustedY;
+    D_008299A0.disp[0].display.DY = adjustedY;
+    D_00829CD0.savedDisp[1].display.DY = adjustedY;
+    D_00829CD0.savedDisp[0].display.DY = adjustedY;
+    D_00829CD0.field[0].display.DY = adjustedY;
+    D_00829CD0.field[1].display.DY = adjustedY;
+    D_00829CD0.savedField[0].display.DY = adjustedY;
+    D_00829CD0.savedField[1].display.DY = adjustedY;
 }
 
 extern "C" RwRaster *RpSkyGetDisplayBufferRaster();
