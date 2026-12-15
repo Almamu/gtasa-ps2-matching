@@ -1,8 +1,6 @@
 #include "uvanimkey.h"
 #include "uvanimprivate.h"
 
-extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 numBytes);
-extern RwStream *RwStreamReadInt16(RwStream *stream, RwInt16 *data, RwUInt32 numBytes);
 extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *values, RwUInt32 numBytes);
 
 /* The file's RCS id, which the exe holds with these bytes: hanim's stdkey.c's, which the uvanim files were made from */
@@ -34,7 +32,7 @@ RtAnimAnimation *RpUVAnimKeyFrameStreamRead(RwStream *stream, RtAnimAnimation *p
     RpUVAnimKeyFrame *pFrames;
     _rpUVAnimCustomData *customData;
 
-    if (!func_00332FE0(stream, &version, sizeof(RwInt32)))
+    if (!RwStreamReadInt32(stream, &version, sizeof(RwInt32)))
         return NULL;
 
     customData = _rpUVAnimCustomDataStreamRead(stream);
@@ -47,10 +45,10 @@ RtAnimAnimation *RpUVAnimKeyFrameStreamRead(RwStream *stream, RtAnimAnimation *p
     for (i = 0; i < pAnimation->numFrames; i++)
     {
         /* The PS2 reads the time and six values through the 16-bit stream helper. */
-        if (!RwStreamReadInt16(stream, (RwInt16 *)&pFrames[i].time, sizeof(RwReal) + sizeof(RpUVAnimKeyFrameData)))
+        if (!RwStreamReadReal(stream, &pFrames[i].time, sizeof(RwReal) + sizeof(RpUVAnimKeyFrameData)))
             return NULL;
 
-        if (!func_00332FE0(stream, &temp, sizeof(RwInt32)))
+        if (!RwStreamReadInt32(stream, &temp, sizeof(RwInt32)))
             return NULL;
 
         /* the stream holds each frame's previous frame as an index */

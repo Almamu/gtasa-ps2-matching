@@ -26,7 +26,6 @@ extern RpGeometry *RpGeometryCreateSpace(RwReal radius);
 extern const RpLight *RpLightStreamWrite(const RpLight *light, RwStream *stream);
 extern const RwCamera *RwCameraStreamWrite(const RwCamera *camera, RwStream *stream);
 extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
-extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 bytes);
 extern RwStream *func_00332F40(RwStream *stream, const void *data, RwUInt32 bytes);
 extern RwUInt32 lastSeenRightsPluginId;
 extern RwUInt32 lastSeenExtraData;
@@ -916,14 +915,14 @@ void *_rpClumpOpen(void *instance, RwInt32 offset, RwInt32 size)
 
 RwStream *_rpReadAtomicRights(RwStream *s, RwInt32 len, void *obj, RwInt32 off, RwInt32 size)
 {
-    if (!func_00332FE0(s, &lastSeenRightsPluginId, sizeof(RwInt32)))
+    if (!RwStreamReadInt32(s, &lastSeenRightsPluginId, sizeof(RwInt32)))
     {
         return NULL;
     }
 
     if (len == sizeof(RwInt32) * 2)
     {
-        if (!func_00332FE0(s, &lastSeenExtraData, sizeof(RwInt32)))
+        if (!RwStreamReadInt32(s, &lastSeenExtraData, sizeof(RwInt32)))
         {
             return NULL;
         }
@@ -1487,7 +1486,7 @@ RpClump *RpClumpStreamRead(RwStream *stream)
             RwInt32 frameIndex;
 
             status = (RwStreamFindChunk(stream, rwID_STRUCT, NULL, NULL) &&
-                      func_00332FE0(stream, &frameIndex, sizeof(RwInt32)));
+                      RwStreamReadInt32(stream, &frameIndex, sizeof(RwInt32)));
 
             if (status)
             {
@@ -1519,7 +1518,7 @@ RpClump *RpClumpStreamRead(RwStream *stream)
             RwInt32 frameIndex;
 
             status = (RwStreamFindChunk(stream, rwID_STRUCT, NULL, NULL) &&
-                      func_00332FE0(stream, &frameIndex, sizeof(RwInt32)));
+                      RwStreamReadInt32(stream, &frameIndex, sizeof(RwInt32)));
 
             if (status)
             {

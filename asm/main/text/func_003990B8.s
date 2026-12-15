@@ -51,7 +51,7 @@ glabel func_003990B8
     /* 2992C4 00399144 7000C012 */  beqz       $s6, .L00399308
     /* 2992C8 00399148 2D202002 */   daddu     $a0, $s1, $zero
     /* 2992CC 0039914C 5000A527 */  addiu      $a1, $sp, 0x50
-    /* 2992D0 00399150 F8CB0C0C */  jal        func_00332FE0
+    /* 2992D0 00399150 F8CB0C0C */  jal        RwStreamReadInt32
     /* 2992D4 00399154 04000624 */   addiu     $a2, $zero, 0x4
     /* 2992D8 00399158 6B004010 */  beqz       $v0, .L00399308
     /* 2992DC 0039915C 5000A58F */   lw        $a1, 0x50($sp)
@@ -63,7 +63,7 @@ glabel func_003990B8
     /* 2992F4 00399174 00000000 */  nop
   .L00399178:
     /* 2992F8 00399178 2D28E002 */  daddu      $a1, $s7, $zero
-    /* 2992FC 0039917C F8CB0C0C */  jal        func_00332FE0
+    /* 2992FC 0039917C F8CB0C0C */  jal        RwStreamReadInt32
     /* 299300 00399180 04000624 */   addiu     $a2, $zero, 0x4
     /* 299304 00399184 60004010 */  beqz       $v0, .L00399308
     /* 299308 00399188 5400A38F */   lw        $v1, 0x54($sp)
@@ -83,12 +83,12 @@ glabel func_003990B8
     /* 29933C 003991BC 2D980000 */  daddu      $s3, $zero, $zero
     /* 299340 003991C0 2D202002 */  daddu      $a0, $s1, $zero
     /* 299344 003991C4 5800A527 */  addiu      $a1, $sp, 0x58
-    /* 299348 003991C8 E4CB0C0C */  jal        RwStreamReadInt16
+    /* 299348 003991C8 E4CB0C0C */  jal        RwStreamReadReal
     /* 29934C 003991CC 04000624 */   addiu     $a2, $zero, 0x4
     /* 299350 003991D0 4D004010 */  beqz       $v0, .L00399308
     /* 299354 003991D4 2D202002 */   daddu     $a0, $s1, $zero
     /* 299358 003991D8 5C00A527 */  addiu      $a1, $sp, 0x5C
-    /* 29935C 003991DC F8CB0C0C */  jal        func_00332FE0
+    /* 29935C 003991DC F8CB0C0C */  jal        RwStreamReadInt32
     /* 299360 003991E0 04000624 */   addiu     $a2, $zero, 0x4
     /* 299364 003991E4 1A004010 */  beqz       $v0, .L00399250
     /* 299368 003991E8 5C00A28F */   lw        $v0, 0x5C($sp)
@@ -128,7 +128,7 @@ glabel func_003990B8
     /* 2993E0 00399260 29004010 */  beqz       $v0, .L00399308
     /* 2993E4 00399264 2D202002 */   daddu     $a0, $s1, $zero
     /* 2993E8 00399268 6000A527 */  addiu      $a1, $sp, 0x60
-    /* 2993EC 0039926C F8CB0C0C */  jal        func_00332FE0
+    /* 2993EC 0039926C F8CB0C0C */  jal        RwStreamReadInt32
     /* 2993F0 00399270 04000624 */   addiu     $a2, $zero, 0x4
     /* 2993F4 00399274 1A004010 */  beqz       $v0, .L003992E0
     /* 2993F8 00399278 6000A28F */   lw        $v0, 0x60($sp)
@@ -210,17 +210,17 @@ glabel func_003990B8
     /* 2994FC 0039937C 2D800000 */  daddu      $s0, $zero, $zero
     /* 299500 00399380 2D202002 */  daddu      $a0, $s1, $zero
     /* 299504 00399384 6400A527 */  addiu      $a1, $sp, 0x64
-    /* 299508 00399388 E4CB0C0C */  jal        RwStreamReadInt16
+    /* 299508 00399388 E4CB0C0C */  jal        RwStreamReadReal
     /* 29950C 0039938C 04000624 */   addiu     $a2, $zero, 0x4
     /* 299510 00399390 DDFF4010 */  beqz       $v0, .L00399308
     /* 299514 00399394 2D202002 */   daddu     $a0, $s1, $zero
     /* 299518 00399398 6800A527 */  addiu      $a1, $sp, 0x68
-    /* 29951C 0039939C F8CB0C0C */  jal        func_00332FE0
+    /* 29951C 0039939C F8CB0C0C */  jal        RwStreamReadInt32
     /* 299520 003993A0 04000624 */   addiu     $a2, $zero, 0x4
     /* 299524 003993A4 D8FF4010 */  beqz       $v0, .L00399308
     /* 299528 003993A8 2D202002 */   daddu     $a0, $s1, $zero
     /* 29952C 003993AC 6C00A527 */  addiu      $a1, $sp, 0x6C
-    /* 299530 003993B0 F8CB0C0C */  jal        func_00332FE0
+    /* 299530 003993B0 F8CB0C0C */  jal        RwStreamReadInt32
     /* 299534 003993B4 04000624 */   addiu     $a2, $zero, 0x4
     /* 299538 003993B8 1A004010 */  beqz       $v0, .L00399424
     /* 29953C 003993BC 6C00A28F */   lw        $v0, 0x6C($sp)
@@ -276,12 +276,12 @@ glabel func_003990B8
     /* 2995F0 00399470 2D800000 */  daddu      $s0, $zero, $zero
     /* 2995F4 00399474 2D202002 */  daddu      $a0, $s1, $zero
     /* 2995F8 00399478 3000A527 */  addiu      $a1, $sp, 0x30
-    /* 2995FC 0039947C F8CB0C0C */  jal        func_00332FE0
+    /* 2995FC 0039947C F8CB0C0C */  jal        RwStreamReadInt32
     /* 299600 00399480 08000624 */   addiu     $a2, $zero, 0x8
     /* 299604 00399484 A0FF4010 */  beqz       $v0, .L00399308
     /* 299608 00399488 2D202002 */   daddu     $a0, $s1, $zero
     /* 29960C 0039948C 7000A527 */  addiu      $a1, $sp, 0x70
-    /* 299610 00399490 F8CB0C0C */  jal        func_00332FE0
+    /* 299610 00399490 F8CB0C0C */  jal        RwStreamReadInt32
     /* 299614 00399494 04000624 */   addiu     $a2, $zero, 0x4
     /* 299618 00399498 1A004010 */  beqz       $v0, .L00399504
     /* 29961C 0039949C 7000A28F */   lw        $v0, 0x70($sp)

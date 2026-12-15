@@ -1,7 +1,6 @@
 #include "matfxdata.h"
 
 extern "C" RwStream *func_00332F40(RwStream *stream, const RwInt32 *data, RwUInt32 numBytes);
-extern "C" RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 numBytes);
 extern "C" const RwTexture *RwTextureStreamWrite(const RwTexture *texture, RwStream *stream);
 extern "C" RwUInt32 RwTextureStreamGetSize(const RwTexture *texture);
 extern "C" RwTexture *RwTextureStreamRead(RwStream *stream);
@@ -33,7 +32,7 @@ RwStream *_rpMatFXStreamReadTexture(RwStream *stream, RwTexture **texture)
 {
     RwBool present;
 
-    if (!func_00332FE0(stream, &present, sizeof(RwBool)))
+    if (!RwStreamReadInt32(stream, &present, sizeof(RwBool)))
         return NULL;
 
     if (present)

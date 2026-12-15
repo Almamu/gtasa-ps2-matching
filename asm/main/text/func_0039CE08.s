@@ -25,7 +25,7 @@ glabel func_0039CE08
     /* 29CFB8 0039CE38 5000B47F */  sq         $s4, 0x50($sp)
     /* 29CFBC 0039CE3C 4000B57F */  sq         $s5, 0x40($sp)
     /* 29CFC0 0039CE40 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 29CFC4 0039CE44 F8CB0C0C */  jal        func_00332FE0
+    /* 29CFC4 0039CE44 F8CB0C0C */  jal        RwStreamReadInt32
     /* 29CFC8 0039CE48 04000624 */   addiu     $a2, $zero, 0x4
     /* 29CFCC 0039CE4C 0F004010 */  beqz       $v0, .L0039CE8C
     /* 29CFD0 0039CE50 0000A38F */   lw        $v1, 0x0($sp)
@@ -34,12 +34,12 @@ glabel func_0039CE08
     /* 29CFDC 0039CE5C 2D100000 */   daddu     $v0, $zero, $zero
     /* 29CFE0 0039CE60 2D20C002 */  daddu      $a0, $s6, $zero
     /* 29CFE4 0039CE64 2D28E002 */  daddu      $a1, $s7, $zero
-    /* 29CFE8 0039CE68 F8CB0C0C */  jal        func_00332FE0
+    /* 29CFE8 0039CE68 F8CB0C0C */  jal        RwStreamReadInt32
     /* 29CFEC 0039CE6C 04000624 */   addiu     $a2, $zero, 0x4
     /* 29CFF0 0039CE70 06004010 */  beqz       $v0, .L0039CE8C
     /* 29CFF4 0039CE74 2D20C002 */   daddu     $a0, $s6, $zero
     /* 29CFF8 0039CE78 0400A537 */  ori        $a1, $sp, 0x4
-    /* 29CFFC 0039CE7C F8CB0C0C */  jal        func_00332FE0
+    /* 29CFFC 0039CE7C F8CB0C0C */  jal        RwStreamReadInt32
     /* 29D000 0039CE80 04000624 */   addiu     $a2, $zero, 0x4
     /* 29D004 0039CE84 03004014 */  bnez       $v0, .L0039CE94
     /* 29D008 0039CE88 0400A28F */   lw        $v0, 0x4($sp)
@@ -50,12 +50,12 @@ glabel func_0039CE08
     /* 29D014 0039CE94 5D004018 */  blez       $v0, .L0039D00C
     /* 29D018 0039CE98 2D20C002 */   daddu     $a0, $s6, $zero
     /* 29D01C 0039CE9C 0800A537 */  ori        $a1, $sp, 0x8
-    /* 29D020 0039CEA0 F8CB0C0C */  jal        func_00332FE0
+    /* 29D020 0039CEA0 F8CB0C0C */  jal        RwStreamReadInt32
     /* 29D024 0039CEA4 04000624 */   addiu     $a2, $zero, 0x4
     /* 29D028 0039CEA8 F8FF4010 */  beqz       $v0, .L0039CE8C
     /* 29D02C 0039CEAC 2D20C002 */   daddu     $a0, $s6, $zero
     /* 29D030 0039CEB0 0C00A537 */  ori        $a1, $sp, 0xC
-    /* 29D034 0039CEB4 F8CB0C0C */  jal        func_00332FE0
+    /* 29D034 0039CEB4 F8CB0C0C */  jal        RwStreamReadInt32
     /* 29D038 0039CEB8 04000624 */   addiu     $a2, $zero, 0x4
     /* 29D03C 0039CEBC F3FF4010 */  beqz       $v0, .L0039CE8C
     /* 29D040 0039CEC0 8200023C */   lui       $v0, %hi(ourGlobals)
@@ -121,17 +121,17 @@ glabel func_0039CE08
   .L0039CFA8:
     /* 29D128 0039CFA8 2D20C002 */  daddu      $a0, $s6, $zero
     /* 29D12C 0039CFAC 2D280002 */  daddu      $a1, $s0, $zero
-    /* 29D130 0039CFB0 F8CB0C0C */  jal        func_00332FE0
+    /* 29D130 0039CFB0 F8CB0C0C */  jal        RwStreamReadInt32
     /* 29D134 0039CFB4 04000624 */   addiu     $a2, $zero, 0x4
     /* 29D138 0039CFB8 B4FF4010 */  beqz       $v0, .L0039CE8C
     /* 29D13C 0039CFBC 2D20C002 */   daddu     $a0, $s6, $zero
     /* 29D140 0039CFC0 2D286002 */  daddu      $a1, $s3, $zero
-    /* 29D144 0039CFC4 F8CB0C0C */  jal        func_00332FE0
+    /* 29D144 0039CFC4 F8CB0C0C */  jal        RwStreamReadInt32
     /* 29D148 0039CFC8 04000624 */   addiu     $a2, $zero, 0x4
     /* 29D14C 0039CFCC AFFF4010 */  beqz       $v0, .L0039CE8C
     /* 29D150 0039CFD0 2D20C002 */   daddu     $a0, $s6, $zero
     /* 29D154 0039CFD4 2D288002 */  daddu      $a1, $s4, $zero
-    /* 29D158 0039CFD8 F8CB0C0C */  jal        func_00332FE0
+    /* 29D158 0039CFD8 F8CB0C0C */  jal        RwStreamReadInt32
     /* 29D15C 0039CFDC 04000624 */   addiu     $a2, $zero, 0x4
     /* 29D160 0039CFE0 AAFF4010 */  beqz       $v0, .L0039CE8C
     /* 29D164 0039CFE4 0100B526 */   addiu     $s5, $s5, 0x1

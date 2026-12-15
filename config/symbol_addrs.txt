@@ -1195,8 +1195,9 @@ engineInstancesOpened = 0x00667968; // type:u32
 // RenderWare binary stream readers and writers.
 RwStreamWriteReal = 0x00332EA8; // type:func
 RwStreamWriteInt16 = 0x00332F68; // type:func
-RwStreamReadInt16 = 0x00332F90; // type:func
-RwStreamReadInt32 = 0x00333030; // type:func
+RwStreamReadReal = 0x00332F90; // type:func
+RwStreamReadInt32 = 0x00332FE0; // type:func
+RwStreamReadInt16 = 0x00333030; // type:func
 
 // RenderWare animation toolkit freelist settings.
 RtAnimAnimationFreeListCreateParams = 0x003C0968; // type:func
@@ -1516,6 +1517,9 @@ SkyIm3DPS2AllResEntryAlloc = 0x00394FE8; // type:func (invented name)
 SkyIm3DObjectSetupCallBack = 0x00394398; // type:func (invented name)
 SkyIm3DPS2AllGatherMeshMetrics = 0x00395068; // type:func (invented name)
 SkyMaterialPipelineNodeInit = 0x00395C20; // type:func (invented name)
+// PS2AllMat.csl's init data processing, named by its own error messages (0x0064FA60)
+PS2AllMatProcessInitData = 0x00395070; // type:func
+RpWorldSectorPS2AllObjectSetupCallBack = 0x00395C98; // type:func (invented name)
 
 // RenderWare camera streaming.
 RwCameraStreamRead = 0x0033ACC8; // type:func

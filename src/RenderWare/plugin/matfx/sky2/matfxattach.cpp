@@ -7,7 +7,6 @@ extern RwInt32 MatFXAtomicDataOffset;
 extern RwInt32 MatFXWorldSectorDataOffset;
 extern RpWorldSector *RpMatFXWorldSectorEnableEffects(RpWorldSector *);
 extern "C" RwStream *func_00332F40(RwStream *stream,const RwInt32 *data,RwUInt32 numBytes);
-extern "C" RwStream *func_00332FE0(RwStream *stream,void *data,RwUInt32 numBytes);
 extern "C" RwInt32 RpWorldSectorRegisterPlugin(RwInt32 size,RwUInt32 pluginID,RwPluginObjectConstructor ctor,
     RwPluginObjectDestructor dtor,RwPluginObjectCopy copy);
 extern "C" RwInt32 RpWorldSectorRegisterPluginStream(RwUInt32 pluginID,RwPluginDataChunkReadCallBack read,
@@ -136,7 +135,7 @@ static RwStream *MatFXAtomicStreamRead(RwStream *stream, RwInt32 binaryLength, v
     RpAtomic *atomic = (RpAtomic *)object;
     RwBool enabled;
 
-    if (!func_00332FE0(stream, &enabled, sizeof(RwBool)))
+    if (!RwStreamReadInt32(stream, &enabled, sizeof(RwBool)))
         return NULL;
 
     if (enabled)
@@ -206,7 +205,7 @@ static RwStream *MatFXWorldSectorStreamRead(RwStream *stream, RwInt32 binaryLeng
     RpWorldSector *worldSector = (RpWorldSector *)object;
     RwBool enabled;
 
-    if (!func_00332FE0(stream, &enabled, sizeof(RwBool)))
+    if (!RwStreamReadInt32(stream, &enabled, sizeof(RwBool)))
         return NULL;
 
     if (enabled)

@@ -37,7 +37,7 @@ glabel readTEXFromStream
     /* 257808 00357688 40000624 */   addiu     $a2, $zero, 0x40
     /* 25780C 0035768C 6000A68F */  lw         $a2, 0x60($sp)
     /* 257810 00357690 2D204002 */  daddu      $a0, $s2, $zero
-    /* 257814 00357694 F8CB0C0C */  jal        func_00332FE0
+    /* 257814 00357694 F8CB0C0C */  jal        RwStreamReadInt32
     /* 257818 00357698 2D28A003 */   daddu     $a1, $sp, $zero
     /* 25781C 0035769C AA004010 */  beqz       $v0, .L00357948
     /* 257820 003576A0 0E00A297 */   lhu       $v0, 0xE($sp)

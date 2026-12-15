@@ -242,19 +242,7 @@ RwStream *RwStreamWriteInt16(RwStream *stream, const RwInt16 *ints, RwUInt32 num
     return stream;
 }
 
-RwStream *RwStreamReadInt16(RwStream *stream, RwInt16 *ints, RwUInt32 numBytes)
-{
-    if (!RwStreamRead(stream, ints, numBytes))
-    {
-        SetStreamError(E_RW_READ);
-        return NULL;
-    }
-
-    return stream;
-}
-
-/* RwStreamReadReal is still referenced by its original address. */
-RwStream *func_00332FE0(RwStream *stream, void *reals, RwUInt32 numBytes)
+RwStream *RwStreamReadReal(RwStream *stream, RwReal *reals, RwUInt32 numBytes)
 {
     if (!RwStreamRead(stream, reals, numBytes))
     {
@@ -266,6 +254,17 @@ RwStream *func_00332FE0(RwStream *stream, void *reals, RwUInt32 numBytes)
 }
 
 RwStream *RwStreamReadInt32(RwStream *stream, RwInt32 *ints, RwUInt32 numBytes)
+{
+    if (!RwStreamRead(stream, ints, numBytes))
+    {
+        SetStreamError(E_RW_READ);
+        return NULL;
+    }
+
+    return stream;
+}
+
+RwStream *RwStreamReadInt16(RwStream *stream, RwInt16 *ints, RwUInt32 numBytes)
 {
     if (!RwStreamRead(stream, ints, numBytes))
     {

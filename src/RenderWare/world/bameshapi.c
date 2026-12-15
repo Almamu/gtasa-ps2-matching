@@ -156,10 +156,8 @@ void *_rpMeshOpen(void *instance, RwInt32 offset, RwInt32 size)
 
 typedef RwUInt32 RpIndexBuffer[rpINDEXBUFFERLENGTH];
 
-/* babinary.c's stream helpers, still referenced by their original addresses: RwStreamWriteInt32 (0x332F40) and the
- * reader babinary.c calls RwStreamReadReal (0x332FE0), which the mesh reads its 32-bit values through */
+/* babinary.c's RwStreamWriteInt32 (0x332F40), still referenced by its original address */
 extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *ints, RwUInt32 numBytes);
-extern RwStream *func_00332FE0(RwStream *stream, void *ints, RwUInt32 numBytes);
 
 RwStream *_rpMeshWrite(const RpMeshHeader *meshHeader, const void *object, RwStream *stream,
                        const RpMaterialList *matList)
@@ -222,7 +220,7 @@ RpMeshHeader *_rpMeshRead(RwStream *stream, const void *object, const RpMaterial
     RpMeshHeader *meshHeader;
     RwUInt32 size;
 
-    if (!func_00332FE0(stream, &bmh, sizeof(bmh)))
+    if (!RwStreamReadInt32(stream, (RwInt32 *)&bmh, sizeof(bmh)))
         return NULL;
 
     size = sizeof(RpMeshHeader) + (sizeof(RpMesh) + sizeof(RwUInt32)) * bmh.numMeshes;
@@ -253,7 +251,7 @@ RpMeshHeader *_rpMeshRead(RwStream *stream, const void *object, const RpMaterial
         {
             binMesh bm;
 
-            if (!func_00332FE0(stream, &bm, sizeof(bm)))
+            if (!RwStreamReadInt32(stream, (RwInt32 *)&bm, sizeof(bm)))
                 return NULL;
 
             mesh->numIndices = bm.numIndices;
@@ -273,7 +271,7 @@ RpMeshHeader *_rpMeshRead(RwStream *stream, const void *object, const RpMaterial
                     RwInt32 readIndices =
                         remainingIndices < rpINDEXBUFFERLENGTH ? remainingIndices : rpINDEXBUFFERLENGTH;
 
-                    if (!func_00332FE0(stream, IndexBuffer, readIndices * sizeof(RwInt32)))
+                    if (!RwStreamReadInt32(stream, IndexBuffer, readIndices * sizeof(RwInt32)))
                         return NULL;
 
                     remainingIndices -= readIndices;

@@ -47,7 +47,6 @@ extern "C" RwBool _rwDeviceRegisterPlugin()
     return success;
 }
 
-extern "C" RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 numBytes);
 extern "C" RwStream *func_00332F40(RwStream *stream, const RwInt32 *data, RwUInt32 numBytes);
 
 struct SkyTextureCacheEntry;
@@ -71,7 +70,7 @@ static RwStream *SkyMipmapStreamRead(RwStream *stream, RwInt32 binaryLength, voi
     RwTexture *texture = static_cast<RwTexture *>(object);
     RwInt32 mipmapParameters;
     if (binaryLength == sizeof(mipmapParameters) && texture && texture->raster &&
-        func_00332FE0(stream, &mipmapParameters, sizeof(mipmapParameters)))
+        RwStreamReadInt32(stream, &mipmapParameters, sizeof(mipmapParameters)))
     {
         SkyRasterStreamState *ext = RWPLUGINOFFSET(SkyRasterStreamState, texture->raster, skyRasterExt);
         ext->mipmapParameters = static_cast<RwUInt16>(mipmapParameters);

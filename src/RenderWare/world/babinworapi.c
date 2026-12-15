@@ -5,7 +5,6 @@
 
 #include "../src/plcore/batkreg.h"
 
-extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 bytes);
 extern RwStream *func_00332F40(RwStream *stream, const void *data, RwUInt32 bytes);
 
 extern RwUInt32 lastSeenSectExtraData;
@@ -31,14 +30,14 @@ void *_rpBinaryWorldOpen(void *instance, RwInt32 offset, RwInt32 size)
 
 RwStream *_rpReadWorldRights(RwStream *s, RwInt32 len, void *obj, RwInt32 off, RwInt32 size)
 {
-    if (!func_00332FE0(s, &lastSeenWorldRightsPluginId, sizeof(RwInt32)))
+    if (!RwStreamReadInt32(s, &lastSeenWorldRightsPluginId, sizeof(RwInt32)))
     {
         return NULL;
     }
 
     if (len == sizeof(RwInt32) * 2)
     {
-        if (!func_00332FE0(s, &lastSeenWorldExtraData, sizeof(RwInt32)))
+        if (!RwStreamReadInt32(s, &lastSeenWorldExtraData, sizeof(RwInt32)))
         {
             return NULL;
         }
@@ -78,14 +77,14 @@ RwInt32 _rpSizeWorldRights(const void *obj, RwInt32 off, RwInt32 size)
 
 RwStream *_rpReadSectRights(RwStream *s, RwInt32 len, void *obj, RwInt32 off, RwInt32 size)
 {
-    if (!func_00332FE0(s, &lastSeenSectRightsPluginId, sizeof(RwInt32)))
+    if (!RwStreamReadInt32(s, &lastSeenSectRightsPluginId, sizeof(RwInt32)))
     {
         return NULL;
     }
 
     if (len == sizeof(RwInt32) * 2)
     {
-        if (!func_00332FE0(s, &lastSeenSectExtraData, sizeof(RwInt32)))
+        if (!RwStreamReadInt32(s, &lastSeenSectExtraData, sizeof(RwInt32)))
         {
             return NULL;
         }

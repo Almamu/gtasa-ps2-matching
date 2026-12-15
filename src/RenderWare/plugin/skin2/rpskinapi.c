@@ -792,7 +792,6 @@ RwBool RpSkinPluginAttach(void)
     return TRUE;
 }
 
-extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 size);
 
 inline RpSkin *_rpSkinSplitDataCreate(RpSkin *skin, RwUInt32 boneLimit, RwUInt32 numMatrices, RwUInt32 numMeshes,
                                     RwUInt32 numRLE)
@@ -832,13 +831,13 @@ RwStream *_rpSkinSplitDataStreamRead(RwStream *stream, RpSkin *skin)
 
     skinSplitData = &skin->skinSplitData;
 
-    if (!func_00332FE0(stream, &boneLimit, sizeof(RwInt32)))
+    if (!RwStreamReadInt32(stream, &boneLimit, sizeof(RwInt32)))
         return NULL;
 
-    if (!func_00332FE0(stream, &numMeshes, sizeof(RwInt32)))
+    if (!RwStreamReadInt32(stream, &numMeshes, sizeof(RwInt32)))
         return NULL;
 
-    if (!func_00332FE0(stream, &numRLE, sizeof(RwInt32)))
+    if (!RwStreamReadInt32(stream, &numRLE, sizeof(RwInt32)))
         return NULL;
 
     if (numMeshes > 0)
@@ -890,7 +889,7 @@ RwStream *_rpSkinGeometryNativeRead(RwStream *stream, RpGeometry *geometry)
         return NULL;
     }
 
-    if (!func_00332FE0(stream, &platformID, sizeof(platformID)))
+    if (!RwStreamReadInt32(stream, &platformID, sizeof(platformID)))
     {
         return NULL;
     }
@@ -903,7 +902,7 @@ RwStream *_rpSkinGeometryNativeRead(RwStream *stream, RpGeometry *geometry)
     skin = (RpSkin *)RWSRCGLOBAL(memoryAlloc)(D_006011C0.freeList, rwMEMHINTDUR_EVENT | rwID_SKINPLUGIN);
     memset(skin, 0, sizeof(RpSkin));
 
-    if (!func_00332FE0(stream, &skinInfo, sizeof(skinInfo)))
+    if (!RwStreamReadInt32(stream, &skinInfo, sizeof(skinInfo)))
     {
         return NULL;
     }
@@ -931,7 +930,7 @@ RwStream *_rpSkinGeometryNativeRead(RwStream *stream, RpGeometry *geometry)
         return NULL;
     }
 
-    if (func_00332FE0(stream, skin->platformData, sizeof(skin->platformData)) != stream)
+    if (RwStreamReadInt32(stream, (RwInt32 *)skin->platformData, sizeof(skin->platformData)) != stream)
     {
         return NULL;
     }

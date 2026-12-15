@@ -28,7 +28,6 @@ extern RwBool RtAnimInterpolatorSubAnimTime(RtAnimInterpolator *animI, RwReal ti
 extern RwInt32 func_003C10C8(const RtAnimAnimation *animation);
 extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *values, RwUInt32 numBytes);
-extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 numBytes);
 extern RpUVAnimKeyFrame *RpUVAnimKeyFrameInit(const RtAnimAnimation *animation, RpUVAnimKeyFrame *keyFrame,
                                               RpUVAnimKeyFrame *prevFrame, RwReal time, const RwMatrix *matrix);
 extern void RpUVAnimLinearKeyFrameApply(void *pMatrix, void *pVoidIFrame);
@@ -45,7 +44,6 @@ extern "C" const RwV3d D_00652150; /* the z axis the rotation is about (name unk
 
 #define RtAnimAnimationGetNumNodes func_003C10C8
 #define RwStreamWriteInt32 func_00332F40
-#define RwStreamReadInt32 func_00332FE0
 #define RwStreamWriteChunkHeader(stream, type, size) func_00332E50(stream, type, size, 0x36003, 0xFFFF)
 
 enum

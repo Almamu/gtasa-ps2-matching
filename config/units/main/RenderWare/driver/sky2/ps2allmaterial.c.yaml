@@ -1,6 +1,6 @@
 src: src/RenderWare/driver/sky2/ps2allmaterial.c
 compiler: ee-gcc2.95.3-136
-flags: -O2 -fstrict-aliasing -funroll-loops -freduce-all-givs
+flags: -O2 -fstrict-aliasing -finline-functions -funroll-loops -freduce-all-givs
 matched:
 - GetSkyMaterialVifPrograms
 - RpAtomicPS2AllClear
@@ -21,6 +21,7 @@ matched:
 - SkyAddWorldLight
 - SkyIm3DMaterialInstance
 - SkyIm3DMaterialPostMesh
+- SkyIm3DObjectSetupCallBack
 - SkyIm3DPS2AllFrustumTest
 - SkyIm3DPS2AllGatherMeshMetrics
 - SkyIm3DPS2AllGatherObjMetrics
@@ -37,6 +38,7 @@ matched:
 - SkySetSectorViewMatrix
 - func_00393EF0
 - func_00394E38
+- func_003954D8
 - func_00395758
 - func_00395768
 - func_00395898
@@ -45,4 +47,5 @@ matched:
 - func_00395B10
 - func_00395B90
 constants:
+  func_003954D8+0x44: 0x0064FD50
   func_00395B90+0x24: 0x0064FD70

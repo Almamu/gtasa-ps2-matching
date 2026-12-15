@@ -121,7 +121,6 @@ static RwInt32 ADCGeometryStreamGetSize(const void *object, RwInt32 offset, RwIn
 
 extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 extern RwStream *func_00332F40(RwStream *stream, const RwUInt32 *words, RwUInt32 bytes);
-extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 bytes);
 extern RpWorld *RpWorldSectorGetWorld(const RpWorldSector *sector);
 
 static inline RwUInt32 ADCStreamAlignedSize(RwUInt32 count)
@@ -137,12 +136,12 @@ static inline RwStream *ADCStreamRead(RwStream *stream, ADCPluginData *data)
     if (!RwStreamFindChunk(stream, ADCPluginID, &length, &version))
         return NULL;
 
-    stream = func_00332FE0(stream, &count, sizeof(count));
+    stream = RwStreamReadInt32(stream, &count, sizeof(count));
     if (count)
     {
         RwUInt32 bytes = ADCStreamAlignedSize(count);
         flags = RwMalloc(bytes, ADCPluginID | 0x30000);
-        stream = func_00332FE0(stream, flags, bytes);
+        stream = RwStreamReadInt32(stream, (RwInt32 *)flags, bytes);
     }
     else
     {

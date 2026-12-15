@@ -51,7 +51,6 @@ extern RwUInt32 materialRightsPlugin;
 extern RwUInt32 materialRightsValue;
 extern RwModuleInfo materialModule;
 
-extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 size);
 extern RwStream *func_00332F40(RwStream *stream, const void *data, RwUInt32 size);
 extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 extern RwBool RwTextureDestroy(RwTexture *texture);
@@ -74,14 +73,14 @@ extern const RwTexture *RwTextureStreamWrite(const RwTexture *texture, RwStream 
 
 RwStream *_rpReadMaterialRights(RwStream *s, RwInt32 len, void *obj, RwInt32 off, RwInt32 size)
 {
-    if (!func_00332FE0(s, &materialRightsPlugin, sizeof(RwInt32)))
+    if (!RwStreamReadInt32(s, &materialRightsPlugin, sizeof(RwInt32)))
     {
         return NULL;
     }
 
     if (len == sizeof(RwInt32) * 2)
     {
-        if (!func_00332FE0(s, &materialRightsValue, sizeof(RwInt32)))
+        if (!RwStreamReadInt32(s, &materialRightsValue, sizeof(RwInt32)))
         {
             return NULL;
         }

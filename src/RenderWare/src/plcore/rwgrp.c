@@ -19,7 +19,6 @@ typedef struct RwChunkGroup
 } RwChunkGroup;
 
 extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
-extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 size);
 extern RwStream *func_00332F40(RwStream *stream, const void *data, RwUInt32 size);
 extern RwChar *_rwStringStreamFindAndRead(RwChar *string, RwStream *stream);
 extern RwUInt32 _rwStringStreamGetSize(const RwChar *string);
@@ -115,7 +114,7 @@ RwChunkGroup *RwChunkGroupBeginStreamRead(RwStream *stream)
     grp = ChunkGroupCreate();
     if (grp)
     {
-        if (func_00332FE0(stream, &version, sizeof(RwInt32)) != stream ||
+        if (RwStreamReadInt32(stream, &version, sizeof(RwInt32)) != stream ||
             _rwStringStreamFindAndRead(grp->name, stream) != grp->name)
         {
             ChunkGroupDestroy(grp);

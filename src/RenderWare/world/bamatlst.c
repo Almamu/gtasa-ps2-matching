@@ -19,7 +19,6 @@ extern RwInt32 func_003331D8(RwInt32 code, ...);
 extern RwError *func_003332A0(RwError *error);
 extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *data, RwUInt32 size);
-extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 size);
 extern RwUInt32 RpMaterialStreamGetSize(const RpMaterial *material);
 extern RpMaterial *RpMaterialStreamRead(RwStream *stream);
 extern const RpMaterial *RpMaterialStreamWrite(const RpMaterial *material, RwStream *stream);
@@ -284,7 +283,7 @@ RpMaterialList *_rpMaterialListStreamRead(RwStream *stream, RpMaterialList *matL
     {
         RwBool status;
 
-        status = func_00332FE0(stream, &len, sizeof(RwInt32)) != NULL;
+        status = RwStreamReadInt32(stream, &len, sizeof(RwInt32)) != NULL;
         if (!status)
             return NULL;
 
@@ -301,7 +300,7 @@ RpMaterialList *_rpMaterialListStreamRead(RwStream *stream, RpMaterialList *matL
 
         matindex = (RwInt32 *)RwMalloc(sizeof(RwInt32) * len, rwMEMHINTDUR_FUNCTION | rwID_MATERIALMODULE);
 
-        status = func_00332FE0(stream, matindex, sizeof(RwInt32) * len) != NULL;
+        status = RwStreamReadInt32(stream, matindex, sizeof(RwInt32) * len) != NULL;
         if (!status)
         {
             RwFree(matindex);

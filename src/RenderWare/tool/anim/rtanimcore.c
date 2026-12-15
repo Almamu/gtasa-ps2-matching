@@ -7,10 +7,6 @@ extern RtAnimInterpolatorInfo D_00835F28[];
 extern RwInt32 RtAnimInterpolatorInfoBlockNumEntries;
 extern RwInt32 func_003331D8(RwInt32 code, ...);
 extern RwError *func_003332A0(RwError *error);
-/* TODO(#1443): babinary.c's stream reader names are crossed. The SDK reads the ints here with RwStreamReadInt32 and the
- * duration with RwStreamReadReal, so 0x00332FE0 is RwStreamReadInt32 and the one named RwStreamReadInt16 (0x00332F90)
- * is RwStreamReadReal. */
-extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 numBytes);
 
 RwBool RtAnimInterpolatorSetCurrentAnim(RtAnimInterpolator *animI, RtAnimAnimation *anim);
 RwBool RtAnimInterpolatorAddAnimTime(RtAnimInterpolator *interp, RwReal time);
@@ -93,7 +89,7 @@ RtAnimAnimation *RtAnimAnimationStreamRead(RwStream *stream)
     RwInt32 flags;
     RwReal duration;
 
-    if (!func_00332FE0(stream, &streamVersion, sizeof(RwInt32)))
+    if (!RwStreamReadInt32(stream, &streamVersion, sizeof(RwInt32)))
     {
         return NULL;
     }
@@ -103,7 +99,7 @@ RtAnimAnimation *RtAnimAnimationStreamRead(RwStream *stream)
         return NULL;
     }
 
-    if (!func_00332FE0(stream, &typeID, sizeof(RwInt32)))
+    if (!RwStreamReadInt32(stream, &typeID, sizeof(RwInt32)))
     {
         return NULL;
     }
@@ -114,17 +110,17 @@ RtAnimAnimation *RtAnimAnimationStreamRead(RwStream *stream)
         return NULL;
     }
 
-    if (!func_00332FE0(stream, &numFrames, sizeof(RwInt32)))
+    if (!RwStreamReadInt32(stream, &numFrames, sizeof(RwInt32)))
     {
         return NULL;
     }
 
-    if (!func_00332FE0(stream, &flags, sizeof(RwInt32)))
+    if (!RwStreamReadInt32(stream, &flags, sizeof(RwInt32)))
     {
         return NULL;
     }
 
-    if (!RwStreamReadInt16(stream, (RwInt16 *)&duration, sizeof(RwReal)))
+    if (!RwStreamReadReal(stream, &duration, sizeof(RwReal)))
     {
         return NULL;
     }
