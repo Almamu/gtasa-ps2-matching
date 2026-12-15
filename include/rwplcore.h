@@ -572,6 +572,23 @@ extern RwV3d *RwV3dTransformVector(RwV3d *vectorOut, const RwV3d *vectorIn, cons
         (o)->z += (((a)->z) * ((s))); \
     } \
     MACRO_STOP
+/* RenderWare 3.6's sine for an angle in [-pi, pi]: a polynomial, its coefficients as the PS2's .sdata has them
+   (0x6633cc-0x6633e0, read by CTaskUtilityLineUpPedWithCar::ProcessPed's inlined slerps at 0x443c7c) */
+#define _RW_S1 ((RwReal)-0.16666667f)
+#define _RW_S2 ((RwReal)0.008333334f)
+#define _RW_S3 ((RwReal)-0.0001984127f)
+#define _RW_S4 ((RwReal)2.7557314e-06f)
+#define _RW_S5 ((RwReal)-2.505076e-08f)
+#define _RW_S6 ((RwReal)1.589691e-10f)
+#define RwSinMinusPiToPiMacro(result, x) \
+    MACRO_START \
+    { \
+        const RwReal z = (x) * (x); \
+        const RwReal v = z * (x); \
+        const RwReal r = (_RW_S2 + z * (_RW_S3 + z * (_RW_S4 + z * (_RW_S5 + z * _RW_S6)))); \
+        (result) = (x) + v * (_RW_S1 + z * r); \
+    } \
+    MACRO_STOP
 #define RwV3dNegate(o, a) \
     MACRO_START \
     { \

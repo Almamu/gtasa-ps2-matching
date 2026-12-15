@@ -21,4 +21,41 @@ extern void RtQuatSlerp(RtQuat *qpResult, RtQuat *qpFrom, RtQuat *qpTo, RwReal n
 }
 #endif
 
+/* RenderWare 3.6's macro form of RtQuatSlerp, which the release headers put in place of the call (ProcessPed inlines
+   it twice, 0x443bf8 and 0x443fb4) */
+#define RtQuatSlerpMacro(qpResult, qpFrom, qpTo, rT, sCache) \
+    MACRO_START \
+    { \
+        if ((rT) <= ((RwReal)0)) \
+        { \
+            /* t is before start */ \
+            *(qpResult) = *(qpFrom); \
+        } \
+        else if (((RwReal)1) <= (rT)) \
+        { \
+            /* t is after end */ \
+            *(qpResult) = *(qpTo); \
+        } \
+        else \
+        { \
+            RwReal rSclFrom = ((RwReal)1) - (rT); \
+            RwReal rSclTo = (rT); \
+            if (!((sCache)->nearlyZeroOm)) \
+            { \
+                rSclFrom *= (sCache)->omega; \
+                rSclTo *= (sCache)->omega; \
+                RwSinMinusPiToPiMacro(rSclFrom, rSclFrom); \
+                RwSinMinusPiToPiMacro(rSclTo, rSclTo); \
+            } \
+            RwV3dScale(&(qpResult)->imag, &(sCache)->raFrom.imag, rSclFrom); \
+            RwV3dIncrementScaled(&(qpResult)->imag, &(sCache)->raTo.imag, rSclTo); \
+            (qpResult)->real = (sCache)->raFrom.real * rSclFrom + (sCache)->raTo.real * rSclTo; \
+        } \
+    } \
+    MACRO_STOP
+
+#if !(defined(RWDEBUG) || defined(RWSUPPRESSINLINE))
+#define RtQuatSlerp(qpResult, qpFrom, qpTo, rT, sCache) RtQuatSlerpMacro(qpResult, qpFrom, qpTo, rT, sCache)
+#endif
+
 #endif
