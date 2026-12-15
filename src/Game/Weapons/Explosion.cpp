@@ -283,13 +283,13 @@ bool CExplosion::AddExplosion(CEntity *pExplodingEntity, CEntity *pEntExplosionO
                               CVector vecExplosionPosition, uint32 ActivationDelay, bool8 bMakeSound, float fCamShake,
                               bool8 noDamage)
 {
-    // RV: libGTASA declares CRGBA dummyColor and explosionColor (DWARF lines 241 and 242); declared, each calls PC's
-    // out-of-line CRGBA::CRGBA(r, g, b, a) (7170c0), and PC's function makes no such call, so PC's source didn't have
-    // them. The PS2's (12e1e0) clears an unused 4-byte aggregate, as Update does
-    RwRGBA dummyColor = {0, 0, 0, 0};
     bool bExplosionFumbled = false;
     bool bFoundGround;
     float WaterZ;
+    // RV: libGTASA declares CRGBA dummyColor and explosionColor (DWARF lines 241 and 242); PC's function has neither.
+    // The PS2's (12e1e0) sets both up and never reads them: the first cleared a byte at a time, as Update's is
+    RwRGBA dummyColor = {0, 0, 0, 0};
+    RwRGBA explosionColor = {160, 160, 160, 255};
 
     if (pEntExplosionOwner == FindPlayerPed())
     {
@@ -340,7 +340,7 @@ bool CExplosion::AddExplosion(CEntity *pExplodingEntity, CEntity *pEntExplosionO
             pExplosion->m_fuelDir[i].y = CGeneral::GetRandomNumberInRange(-1.0f, 1.0f);
             pExplosion->m_fuelDir[i].z = CGeneral::GetRandomNumberInRange(0.2f, 1.0f);
             pExplosion->m_fuelOffsetDist[i] = CGeneral::GetRandomNumberInRange(0.5f, 2.0f);
-            pExplosion->m_fuelSpeed[i] = CGeneral::GetRandomNumberInRange(20.0f, 30.0f);
+            pExplosion->m_fuelSpeed[i] = CGeneral::GetRandomNumberInRange(0.3f, 0.7f);
         }
         else
             pExplosion->m_fuelOffsetDist[i] = 0.0f;
@@ -365,18 +365,21 @@ bool CExplosion::AddExplosion(CEntity *pExplodingEntity, CEntity *pEntExplosionO
             pExplosion->m_fExplosionRadius = EXPLOSION_GRENADE_RADIUS;
             pExplosion->m_fExplosionForce = EXPLOSION_GRENADE_FORCE;
         }
-        pExplosion->m_TimeExpires = CTimer::GetTimeInMilliseconds() + ActivationDelay + EXPLOSION_TIME;
+        pExplosion->m_TimeExpires = CTimer::GetTimeInMilliseconds() + EXPLOSION_TIME + ActivationDelay;
         pExplosion->m_fExplosionPropagationRate = EXPLOSION_PROPAGATION_RATE;
+
+        // the PS2 works out the camera's distance here and never uses it (sqrt.s at 12e72c and 12eb0c)
+        CVector cameraOffset = TheCamera.GetPosition() - pExplosion->m_vecExplosionPosition;
+        float distance = cameraOffset.Magnitude();
 
         FxSystem_c *fxSysPtr = NULL;
         if (pExplodingEntity)
         {
-            RwMatrix *pParentMat = pExplodingEntity->GetRwMatrix();
-            if (pParentMat)
-            {
-                CVector fxOffset = vecExplosionPosition - pExplodingEntity->GetPosition();
-                fxSysPtr = g_fxMan.CreateFxSystem("explosion_small", &fxOffset, pParentMat, false);
-            }
+            // the PS2's parent is the entity's CMatrix, allocated if it has none (GetMatrix), where PC's is its
+            // RwFrame's matrix when it has one
+            CVector fxOffset = vecExplosionPosition - pExplodingEntity->GetPosition();
+            fxSysPtr = g_fxMan.CreateFxSystem("explosion_small", &fxOffset,
+                                              (RwMatrix *)&pExplodingEntity->GetMatrix(), false);
         }
         else
             fxSysPtr = g_fxMan.CreateFxSystem("explosion_small", &vecExplosionPosition, NULL, false);
@@ -401,7 +404,7 @@ bool CExplosion::AddExplosion(CEntity *pExplodingEntity, CEntity *pEntExplosionO
             pExplosion->m_fExplosionRadius = EXPLOSION_MOLOTOV_RADIUS;
             pExplosion->m_fExplosionForce = 0.0f;
         }
-        pExplosion->m_TimeExpires = CTimer::GetTimeInMilliseconds() + ActivationDelay + EXPLOSION_MOLOTOV_TIME;
+        pExplosion->m_TimeExpires = CTimer::GetTimeInMilliseconds() + EXPLOSION_MOLOTOV_TIME + ActivationDelay;
         pExplosion->m_fExplosionPropagationRate = EXPLOSION_PROPAGATION_RATE;
 
         float TempZ = CWorld::FindGroundZFor3DCoord(vecExplosionPosition.x, vecExplosionPosition.y,
@@ -418,12 +421,9 @@ bool CExplosion::AddExplosion(CEntity *pExplodingEntity, CEntity *pEntExplosionO
             FxSystem_c *fxSysPtr = NULL;
             if (pExplodingEntity)
             {
-                RwMatrix *pParentMat = pExplodingEntity->GetRwMatrix();
-                if (pParentMat)
-                {
-                    CVector fxOffset = vecExplosionPosition - pExplodingEntity->GetPosition();
-                    fxSysPtr = g_fxMan.CreateFxSystem("explosion_molotov", &fxOffset, pParentMat, false);
-                }
+                CVector fxOffset = vecExplosionPosition - pExplodingEntity->GetPosition();
+                fxSysPtr = g_fxMan.CreateFxSystem("explosion_molotov", &fxOffset,
+                                                  (RwMatrix *)&pExplodingEntity->GetMatrix(), false);
             }
             else
                 fxSysPtr = g_fxMan.CreateFxSystem("explosion_molotov", &vecExplosionPosition, NULL, false);
@@ -451,7 +451,7 @@ bool CExplosion::AddExplosion(CEntity *pExplodingEntity, CEntity *pEntExplosionO
             pExplosion->m_fExplosionRadius = EXPLOSION_ROCKET_RADIUS;
             pExplosion->m_fExplosionForce = EXPLOSION_ROCKET_FORCE;
         }
-        pExplosion->m_TimeExpires = CTimer::GetTimeInMilliseconds() + ActivationDelay + EXPLOSION_TIME;
+        pExplosion->m_TimeExpires = CTimer::GetTimeInMilliseconds() + EXPLOSION_TIME + ActivationDelay;
         pExplosion->m_fExplosionPropagationRate = EXPLOSION_PROPAGATION_RATE;
 
         if (ExplosionType == EXP_TYPE_ROCKET_WEAK)
@@ -460,15 +460,16 @@ bool CExplosion::AddExplosion(CEntity *pExplodingEntity, CEntity *pEntExplosionO
             pExplosion->m_DamagePercentage = EXPLOSION_ROCKET_WEAK_DAMAGE;
         }
 
+        // the PS2 works out the camera's distance here and never uses it (sqrt.s at 12e72c and 12eb0c)
+        CVector cameraOffset = TheCamera.GetPosition() - pExplosion->m_vecExplosionPosition;
+        float distance = cameraOffset.Magnitude();
+
         FxSystem_c *fxSysPtr = NULL;
         if (pExplodingEntity)
         {
-            RwMatrix *pParentMat = pExplodingEntity->GetRwMatrix();
-            if (pParentMat)
-            {
-                CVector fxOffset = vecExplosionPosition - pExplodingEntity->GetPosition();
-                fxSysPtr = g_fxMan.CreateFxSystem("explosion_small", &fxOffset, pParentMat, false);
-            }
+            CVector fxOffset = vecExplosionPosition - pExplodingEntity->GetPosition();
+            fxSysPtr = g_fxMan.CreateFxSystem("explosion_small", &fxOffset,
+                                              (RwMatrix *)&pExplodingEntity->GetMatrix(), false);
         }
         else
             fxSysPtr = g_fxMan.CreateFxSystem("explosion_small", &vecExplosionPosition, NULL, false);
@@ -494,12 +495,19 @@ bool CExplosion::AddExplosion(CEntity *pExplodingEntity, CEntity *pEntExplosionO
             pExplosion->m_fExplosionRadius = EXPLOSION_CAR_RADIUS;
             pExplosion->m_fExplosionForce = EXPLOSION_CAR_FORCE;
         }
-        pExplosion->m_TimeExpires = CTimer::GetTimeInMilliseconds() + ActivationDelay + EXPLOSION_CAR_TIME;
+        pExplosion->m_TimeExpires = CTimer::GetTimeInMilliseconds() + EXPLOSION_CAR_TIME + ActivationDelay;
         pExplosion->m_fExplosionPropagationRate = EXPLOSION_PROPAGATION_RATE;
         pExplosion->m_ParticleTimer = (int32)CTimer::GetTimeInMilliseconds();
 
         if (pExplosion->m_pExplodingEntity)
+        {
+            // TODO(#1433): a dead store standing in for the PS2's bodiless vehicle test here (12ec94): only the type's
+            // load and mask and the 2 it's compared with are left
+            bool bVehicle = false;
+            if (pExplosion->m_pExplodingEntity->GetIsTypeVehicle())
+                bVehicle = true;
             CCrime::ReportCrime(CRIME_CAUSE_EXPLOSION, pExplosion->m_pExplodingEntity, NULL);
+        }
 
         if (pExplosion->m_pExplodingEntity)
         {
@@ -508,17 +516,14 @@ bool CExplosion::AddExplosion(CEntity *pExplodingEntity, CEntity *pEntExplosionO
             CVector engineOffset = pModelInfo->GetPosnOnVehicle(VEHICLE_ENGINE_POSN);
 
             FxSystem_c *fxSysPtr;
-            RwMatrix *pParentMat = pExplodingEntity->GetRwMatrix();
-            if (pParentMat)
+            fxSysPtr = g_fxMan.CreateFxSystem("explosion_medium", &engineOffset,
+                                              (RwMatrix *)&pExplodingEntity->GetMatrix(), false);
+            if (fxSysPtr)
             {
-                fxSysPtr = g_fxMan.CreateFxSystem("explosion_medium", &engineOffset, pParentMat, false);
-                if (fxSysPtr)
-                {
-                    if (pExplosion->m_bMakeSound)
-                        m_ExplosionAudioEntity.AddAudioEvent(AUDIO_EVENT_EXPLOSION, pExplosion->m_vecExplosionPosition,
-                                                             0.0f);
-                    fxSysPtr->PlayAndKill();
-                }
+                if (pExplosion->m_bMakeSound)
+                    m_ExplosionAudioEntity.AddAudioEvent(AUDIO_EVENT_EXPLOSION, pExplosion->m_vecExplosionPosition,
+                                                         0.0f);
+                fxSysPtr->PlayAndKill();
             }
         }
         break;
@@ -536,19 +541,16 @@ bool CExplosion::AddExplosion(CEntity *pExplodingEntity, CEntity *pEntExplosionO
             pExplosion->m_fExplosionRadius = EXPLOSION_HELI_RADIUS;
             pExplosion->m_fExplosionForce = EXPLOSION_HELI_FORCE;
         }
-        pExplosion->m_TimeExpires = CTimer::GetTimeInMilliseconds() + ActivationDelay + EXPLOSION_HELI_TIME;
+        pExplosion->m_TimeExpires = CTimer::GetTimeInMilliseconds() + EXPLOSION_HELI_TIME + ActivationDelay;
         pExplosion->m_fExplosionPropagationRate = EXPLOSION_PROPAGATION_RATE;
         pExplosion->m_ParticleTimer = (int32)CTimer::GetTimeInMilliseconds();
 
         FxSystem_c *fxSysPtr = NULL;
         if (pExplodingEntity)
         {
-            RwMatrix *pParentMat = pExplodingEntity->GetRwMatrix();
-            if (pParentMat)
-            {
-                CVector fxOffset = vecExplosionPosition - pExplodingEntity->GetPosition();
-                fxSysPtr = g_fxMan.CreateFxSystem("explosion_large", &fxOffset, pParentMat, false);
-            }
+            CVector fxOffset = vecExplosionPosition - pExplodingEntity->GetPosition();
+            fxSysPtr = g_fxMan.CreateFxSystem("explosion_large", &fxOffset,
+                                              (RwMatrix *)&pExplodingEntity->GetMatrix(), false);
         }
         else
             fxSysPtr = g_fxMan.CreateFxSystem("explosion_large", &vecExplosionPosition, NULL, false);
@@ -573,11 +575,11 @@ bool CExplosion::AddExplosion(CEntity *pExplodingEntity, CEntity *pEntExplosionO
             pExplosion->m_fExplosionRadius = EXPLOSION_MINE_RADIUS;
             pExplosion->m_fExplosionForce = EXPLOSION_MINE_FORCE;
         }
-        pExplosion->m_TimeExpires = CTimer::GetTimeInMilliseconds() + ActivationDelay + EXPLOSION_TIME;
+        pExplosion->m_TimeExpires = CTimer::GetTimeInMilliseconds() + EXPLOSION_TIME + ActivationDelay;
         pExplosion->m_fExplosionPropagationRate = EXPLOSION_PROPAGATION_RATE;
 
         CVector Temp = vecExplosionPosition;
-        CWorld::FindGroundZFor3DCoord(Temp.x, Temp.y, Temp.z + 4.0f, NULL, NULL);
+        Temp.z = CWorld::FindGroundZFor3DCoord(Temp.x, Temp.y, Temp.z + 4.0f, NULL, NULL);
 
         if (pExplosion->m_bMakeSound)
             m_ExplosionAudioEntity.AddAudioEvent(AUDIO_EVENT_EXPLOSION, pExplosion->m_vecExplosionPosition, 0.0f);
@@ -595,7 +597,7 @@ bool CExplosion::AddExplosion(CEntity *pExplodingEntity, CEntity *pEntExplosionO
             pExplosion->m_fExplosionRadius = EXPLOSION_MINE_RADIUS;
             pExplosion->m_fExplosionForce = EXPLOSION_MINE_FORCE;
         }
-        pExplosion->m_TimeExpires = CTimer::GetTimeInMilliseconds() + ActivationDelay + EXPLOSION_TIME;
+        pExplosion->m_TimeExpires = CTimer::GetTimeInMilliseconds() + EXPLOSION_TIME + ActivationDelay;
         pExplosion->m_fExplosionPropagationRate = EXPLOSION_PROPAGATION_RATE;
 
         if (pExplosion->m_bMakeSound)
@@ -614,18 +616,15 @@ bool CExplosion::AddExplosion(CEntity *pExplodingEntity, CEntity *pEntExplosionO
             pExplosion->m_fExplosionRadius = EXPLOSION_MINE_RADIUS;
             pExplosion->m_fExplosionForce = EXPLOSION_MINE_FORCE;
         }
-        pExplosion->m_TimeExpires = CTimer::GetTimeInMilliseconds() + ActivationDelay + EXPLOSION_TIME;
+        pExplosion->m_TimeExpires = CTimer::GetTimeInMilliseconds() + EXPLOSION_TIME + ActivationDelay;
         pExplosion->m_fExplosionPropagationRate = EXPLOSION_PROPAGATION_RATE;
 
         FxSystem_c *fxSysPtr = NULL;
         if (pExplodingEntity)
         {
-            RwMatrix *pParentMat = pExplodingEntity->GetRwMatrix();
-            if (pParentMat)
-            {
-                CVector fxOffset = vecExplosionPosition - pExplodingEntity->GetPosition();
-                fxSysPtr = g_fxMan.CreateFxSystem("explosion_large", &fxOffset, pParentMat, false);
-            }
+            CVector fxOffset = vecExplosionPosition - pExplodingEntity->GetPosition();
+            fxSysPtr = g_fxMan.CreateFxSystem("explosion_large", &fxOffset,
+                                              (RwMatrix *)&pExplodingEntity->GetMatrix(), false);
         }
         else
             fxSysPtr = g_fxMan.CreateFxSystem("explosion_large", &vecExplosionPosition, NULL, false);
@@ -650,18 +649,15 @@ bool CExplosion::AddExplosion(CEntity *pExplodingEntity, CEntity *pEntExplosionO
             pExplosion->m_fExplosionRadius = EXPLOSION_SMALL_RADIUS;
             pExplosion->m_fExplosionForce = EXPLOSION_SMALL_FORCE;
         }
-        pExplosion->m_TimeExpires = CTimer::GetTimeInMilliseconds() + ActivationDelay + EXPLOSION_TIME;
+        pExplosion->m_TimeExpires = CTimer::GetTimeInMilliseconds() + EXPLOSION_TIME + ActivationDelay;
         pExplosion->m_fExplosionPropagationRate = EXPLOSION_PROPAGATION_RATE;
 
         FxSystem_c *fxSysPtr = NULL;
         if (pExplodingEntity)
         {
-            RwMatrix *pParentMat = pExplodingEntity->GetRwMatrix();
-            if (pParentMat)
-            {
-                CVector fxOffset = vecExplosionPosition - pExplodingEntity->GetPosition();
-                fxSysPtr = g_fxMan.CreateFxSystem("explosion_small", &fxOffset, pParentMat, false);
-            }
+            CVector fxOffset = vecExplosionPosition - pExplodingEntity->GetPosition();
+            fxSysPtr = g_fxMan.CreateFxSystem("explosion_small", &fxOffset,
+                                              (RwMatrix *)&pExplodingEntity->GetMatrix(), false);
         }
         else
             fxSysPtr = g_fxMan.CreateFxSystem("explosion_small", &vecExplosionPosition, NULL, false);
@@ -686,18 +682,15 @@ bool CExplosion::AddExplosion(CEntity *pExplodingEntity, CEntity *pEntExplosionO
             pExplosion->m_fExplosionRadius = EXPLOSION_SMALL_RADIUS;
             pExplosion->m_fExplosionForce = EXPLOSION_SMALL_FORCE;
         }
-        pExplosion->m_TimeExpires = CTimer::GetTimeInMilliseconds() + ActivationDelay + EXPLOSION_TIME;
+        pExplosion->m_TimeExpires = CTimer::GetTimeInMilliseconds() + EXPLOSION_TIME + ActivationDelay;
         pExplosion->m_fExplosionPropagationRate = EXPLOSION_PROPAGATION_RATE;
 
         FxSystem_c *fxSysPtr = NULL;
         if (pExplodingEntity)
         {
-            RwMatrix *pParentMat = pExplodingEntity->GetRwMatrix();
-            if (pParentMat)
-            {
-                CVector fxOffset = vecExplosionPosition - pExplodingEntity->GetPosition();
-                fxSysPtr = g_fxMan.CreateFxSystem("explosion_tiny", &fxOffset, pParentMat, false);
-            }
+            CVector fxOffset = vecExplosionPosition - pExplodingEntity->GetPosition();
+            fxSysPtr = g_fxMan.CreateFxSystem("explosion_tiny", &fxOffset,
+                                              (RwMatrix *)&pExplodingEntity->GetMatrix(), false);
         }
         else
             fxSysPtr = g_fxMan.CreateFxSystem("explosion_tiny", &vecExplosionPosition, NULL, false);
@@ -725,9 +718,9 @@ bool CExplosion::AddExplosion(CEntity *pExplodingEntity, CEntity *pEntExplosionO
         case EXP_TYPE_MOLOTOV:
             NumFiresToBeCreated = (CGeneral::GetRandomNumber() + 2) & 3;
             break;
+        case EXP_TYPE_OBJECT:
         case EXP_TYPE_ROCKET:
         case EXP_TYPE_ROCKET_WEAK:
-        case EXP_TYPE_OBJECT:
             NumFiresToBeCreated = (CGeneral::GetRandomNumber() + 1) & 3;
             break;
         default:
@@ -752,8 +745,16 @@ bool CExplosion::AddExplosion(CEntity *pExplodingEntity, CEntity *pEntExplosionO
                 float dist = CMaths::Abs(pos.z - pExplosion->m_vecExplosionPosition.z);
 
                 if (bFoundGround && dist < 10.0f)
-                    gFireManager.StartFire(pos, FIRE_DEFAULT_SIZE, i != 0, pExplosion->m_pEntExplosionOwner,
-                                           CGeneral::GetRandomNumberInRange(0.8f, 1.2f) * 7000.0f, 3, true);
+                {
+                    float lifetimeScale = CGeneral::GetRandomNumberInRange(0.8f, 1.2f);
+                    int32 bSpread;
+                    if (i == 0)
+                        bSpread = false;
+                    else
+                        bSpread = true;
+                    gFireManager.StartFire(pos, FIRE_DEFAULT_SIZE, bSpread, pExplosion->m_pEntExplosionOwner,
+                                           7000.0f * lifetimeScale, 3, true);
+                }
             }
 
             if (pEntExplosionOwner && pEntExplosionOwner->GetIsTypePed() &&
@@ -761,37 +762,39 @@ bool CExplosion::AddExplosion(CEntity *pExplodingEntity, CEntity *pEntExplosionO
                 CStats::IncrementStat(FIRES_STARTED, 1.0f);
         }
 
+    }
+
+    if (!bExplosionFumbled)
+    {
+        CVector TempCoors = vecExplosionPosition;
+        TempCoors.z += 5.0f;
+        CShadows::AddPermanentShadow(SHAD_TYPE_DARK, gpShadowHeliTex, &TempCoors, 8.0f, 0.0f, 0.0f, -8.0f, 200, 0,
+                                     0, 0, 10.0f, 30000, 1.0f);
+
+        if (pExplosion->m_fExplosionForce && !pExplosion->m_ActivationTime)
+            CWorld::TriggerExplosion(vecExplosionPosition, pExplosion->m_fExplosionRadius,
+                                     pExplosion->m_fExplosionForce, pExplodingEntity, pEntExplosionOwner,
+                                     ExplosionType == EXP_TYPE_ROCKET || ExplosionType == EXP_TYPE_CAR_QUICK ||
+                                         ExplosionType == EXP_TYPE_MINE || ExplosionType == EXP_TYPE_OBJECT ||
+                                         ExplosionType == EXP_TYPE_TANK_GRENADE,
+                                     pExplosion->m_DamagePercentage);
+
+        if (ExplosionType == EXP_TYPE_MOLOTOV)
         {
-            CVector TempCoors = vecExplosionPosition;
-            TempCoors.z += 5.0f;
-            CShadows::AddPermanentShadow(SHAD_TYPE_DARK, gpShadowHeliTex, &TempCoors, 8.0f, 0.0f, 0.0f, -8.0f, 200, 0,
-                                         0, 0, 10.0f, 30000, 1.0f);
-
-            if (pExplosion->m_fExplosionForce != 0.0f && !pExplosion->m_ActivationTime)
-                CWorld::TriggerExplosion(vecExplosionPosition, pExplosion->m_fExplosionRadius,
-                                         pExplosion->m_fExplosionForce, pExplodingEntity, pEntExplosionOwner,
-                                         ExplosionType == EXP_TYPE_ROCKET || ExplosionType == EXP_TYPE_CAR_QUICK ||
-                                             ExplosionType == EXP_TYPE_MINE || ExplosionType == EXP_TYPE_OBJECT ||
-                                             ExplosionType == EXP_TYPE_TANK_GRENADE,
-                                         pExplosion->m_DamagePercentage);
-
-            if (ExplosionType == EXP_TYPE_MOLOTOV)
-            {
-                if (-1.0f == fCamShake)
-                    fCamShake = 0.2f;
-                TheCamera.CamShake(fCamShake, vecExplosionPosition.x, vecExplosionPosition.y, vecExplosionPosition.z);
-            }
-            else
-            {
-                if (-1.0f == fCamShake)
-                    fCamShake = 0.6f;
-                TheCamera.CamShake(fCamShake, vecExplosionPosition.x, vecExplosionPosition.y, vecExplosionPosition.z);
-                CPad::GetPad(0)->StartShake_Distance(300, 128, vecExplosionPosition.x, vecExplosionPosition.y,
+            if (-1.0f == fCamShake)
+                fCamShake = 0.2f;
+            TheCamera.CamShake(fCamShake, vecExplosionPosition.x, vecExplosionPosition.y, vecExplosionPosition.z);
+        }
+        else
+        {
+            if (-1.0f == fCamShake)
+                fCamShake = 0.6f;
+            TheCamera.CamShake(fCamShake, vecExplosionPosition.x, vecExplosionPosition.y, vecExplosionPosition.z);
+            CPad::GetPad(0)->StartShake_Distance(300, 128, vecExplosionPosition.x, vecExplosionPosition.y,
+                                                 vecExplosionPosition.z);
+            if (CGameLogic::IsCoopGameGoingOn())
+                CPad::GetPad(1)->StartShake_Distance(300, 128, vecExplosionPosition.x, vecExplosionPosition.y,
                                                      vecExplosionPosition.z);
-                if (CGameLogic::IsCoopGameGoingOn())
-                    CPad::GetPad(1)->StartShake_Distance(300, 128, vecExplosionPosition.x, vecExplosionPosition.y,
-                                                         vecExplosionPosition.z);
-            }
         }
 
         return true;

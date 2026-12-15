@@ -10,6 +10,7 @@ matched:
 - GetAmbientRed_Obj__10CTimeCycleFv
 - GetAmbientRed__10CTimeCycleFv
 - InitForRestart__10CTimeCycleFv
+- Interpolate__10CColourSetFP10CColourSetP10CColourSetffb
 - SetConstantParametersForPostFX__10CTimeCycleFv
 - StartExtraColour__10CTimeCycleFib
 - StopExtraColour__10CTimeCycleFb

@@ -591,6 +591,8 @@ __ct__15CActiveOccluderFv = 0x003B6920; // type:func
 
 // Occlusion.cpp's outline containment test.
 OccluderHidesBehind__10COcclusionFP15CActiveOccluderP15CActiveOccluder = 0x003B1B90; // type:func
+// ProcessOneOccluder's edge helper: its callers pass (this, Pnt1, Pnt2, pActive) and it reads gOccluderCoorsValid
+ProcessLineSegment__9COccluderFiiP15CActiveOccluder = 0x003B3B00; // type:func
 
 // event vtables placed by their slots (every slot whose function's address is known holds it; the getters return
 // the event's type), one place each

@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlines CVector's constructor inside CalcScreenCoors
 #include "occlusion.h"
 
 #include "Draw.h"
@@ -44,18 +45,21 @@ float gMaxXInOccluder;
 float gMinYInOccluder;
 float gMaxYInOccluder;
 
-bool CalcScreenCoors(const CVector &In, COccVector *pResult, float *pScaleX, float *pScaleY)
+// The PS2's helpers here are inline (the original has no copy of any of them), CalcScreenCoors's point is a COccVector
+// (copied into a CVector for the product, IsPositionOccluded 3b6524) and the screen is the PS2's fixed 640x448
+// (3b65a0). ProcessLineSegment and ProcessOneOccluder use the one without the scales
+inline bool CalcScreenCoors(const COccVector &In, COccVector *pResult, float *pScaleX, float *pScaleY)
 {
     *pResult = TheCamera.GetViewMatrix() * In;
 
     if (pResult->z > 1.0f)
     {
         float recipZ = 1.0f / pResult->z;
-        pResult->x = pResult->x * (recipZ * RsGlobal.screenWidth);
-        pResult->y = pResult->y * (recipZ * RsGlobal.screenHeight);
+        pResult->x = pResult->x * (recipZ * SCREEN_WIDTH);
+        pResult->y = pResult->y * (recipZ * SCREEN_HEIGHT);
 
-        *pScaleX = recipZ * RsGlobal.screenWidth;
-        *pScaleY = recipZ * RsGlobal.screenHeight;
+        *pScaleX = recipZ * SCREEN_WIDTH;
+        *pScaleY = recipZ * SCREEN_HEIGHT;
 
         *pScaleX *= DEFAULT_FOV / CDraw::GetFOV();
         *pScaleY *= DEFAULT_FOV / CDraw::GetFOV();
@@ -66,15 +70,15 @@ bool CalcScreenCoors(const CVector &In, COccVector *pResult, float *pScaleX, flo
     return false;
 }
 
-bool CalcScreenCoors(const CVector &In, COccVector *pResult)
+inline bool CalcScreenCoors(const COccVector &In, COccVector *pResult)
 {
     *pResult = TheCamera.GetViewMatrix() * In;
 
     if (pResult->z > 1.0f)
     {
         float recipZ = 1.0f / pResult->z;
-        pResult->x = pResult->x * (recipZ * RsGlobal.screenWidth);
-        pResult->y = pResult->y * (recipZ * RsGlobal.screenHeight);
+        pResult->x = pResult->x * (recipZ * SCREEN_WIDTH);
+        pResult->y = pResult->y * (recipZ * SCREEN_HEIGHT);
 
         return true;
     }
@@ -82,28 +86,26 @@ bool CalcScreenCoors(const CVector &In, COccVector *pResult)
     return false;
 }
 
-bool DoesInfiniteLineCrossFiniteLine(float Finite1X, float Finite1Y, float Finite2X, float Finite2Y, float BaseX,
-                                     float BaseY, float DeltaX, float DeltaY)
+inline bool DoesInfiniteLineCrossFiniteLine(float Finite1X, float Finite1Y, float Finite2X, float Finite2Y,
+                                            float BaseX, float BaseY, float DeltaX, float DeltaY)
 {
     return ((Finite1X - BaseX) * DeltaY - (Finite1Y - BaseY) * DeltaX) *
                ((Finite2X - BaseX) * DeltaY - (Finite2Y - BaseY) * DeltaX) <
            0.0f;
 }
 
-bool DoesInfiniteLineTouchScreen(float BaseX, float BaseY, float DeltaX, float DeltaY)
+inline bool DoesInfiniteLineTouchScreen(float BaseX, float BaseY, float DeltaX, float DeltaY)
 {
-    if (BaseX > 0.0f && BaseY > 0.0f && BaseX < RsGlobal.screenWidth && BaseY < RsGlobal.screenHeight)
+    if (BaseX > 0.0f && BaseY > 0.0f && BaseX < SCREEN_WIDTH && BaseY < SCREEN_HEIGHT)
         return true;
 
-    if (DoesInfiniteLineCrossFiniteLine(0.0f, 0.0f, RsGlobal.screenWidth, 0.0f, BaseX, BaseY, DeltaX, DeltaY))
+    if (DoesInfiniteLineCrossFiniteLine(0.0f, 0.0f, SCREEN_WIDTH, 0.0f, BaseX, BaseY, DeltaX, DeltaY))
         return true;
-    if (DoesInfiniteLineCrossFiniteLine(0.0f, 0.0f, 0.0f, RsGlobal.screenHeight, BaseX, BaseY, DeltaX, DeltaY))
+    if (DoesInfiniteLineCrossFiniteLine(0.0f, 0.0f, 0.0f, SCREEN_HEIGHT, BaseX, BaseY, DeltaX, DeltaY))
         return true;
-    if (DoesInfiniteLineCrossFiniteLine(RsGlobal.screenWidth, 0.0f, RsGlobal.screenWidth, RsGlobal.screenHeight, BaseX,
-                                        BaseY, DeltaX, DeltaY))
+    if (DoesInfiniteLineCrossFiniteLine(SCREEN_WIDTH, 0.0f, SCREEN_WIDTH, SCREEN_HEIGHT, BaseX, BaseY, DeltaX, DeltaY))
         return true;
-    if (DoesInfiniteLineCrossFiniteLine(0.0f, RsGlobal.screenHeight, RsGlobal.screenWidth, RsGlobal.screenHeight, BaseX,
-                                        BaseY, DeltaX, DeltaY))
+    if (DoesInfiniteLineCrossFiniteLine(0.0f, SCREEN_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT, BaseX, BaseY, DeltaX, DeltaY))
         return true;
 
     return false;
@@ -247,7 +249,6 @@ bool COccluder::ProcessLineSegment(Int32 Pnt1, Int32 Pnt2, CActiveOccluder *pAct
     COccVector CoorsPoint1OnScreen, CoorsPoint2OnScreen;
     float Diff1, Diff2, Interp;
     float BaseX, BaseY, DeltaX, DeltaY;
-    float ScaleX, ScaleY;
 
     if (!gOccluderCoorsValid[Pnt1] && !gOccluderCoorsValid[Pnt2])
         return true;
@@ -262,7 +263,7 @@ bool COccluder::ProcessLineSegment(Int32 Pnt1, Int32 Pnt2, CActiveOccluder *pAct
         Diff2 = CMaths::Abs((TheCamera.GetViewMatrix() * gOccluderCoors[Pnt2]).z - OCCLUSION_NEAR_CLIP_Z);
         Interp = Diff2 / (Diff1 + Diff2);
         CoorsPoint1 = gOccluderCoors[Pnt1] * Interp + gOccluderCoors[Pnt2] * (1.0f - Interp);
-        if (!CalcScreenCoors(CoorsPoint1, &CoorsPoint1OnScreen, &ScaleX, &ScaleY))
+        if (!CalcScreenCoors(CoorsPoint1, &CoorsPoint1OnScreen))
             return true;
     }
 
@@ -276,7 +277,7 @@ bool COccluder::ProcessLineSegment(Int32 Pnt1, Int32 Pnt2, CActiveOccluder *pAct
         Diff2 = CMaths::Abs((TheCamera.GetViewMatrix() * gOccluderCoors[Pnt2]).z - OCCLUSION_NEAR_CLIP_Z);
         Interp = Diff2 / (Diff1 + Diff2);
         CoorsPoint2 = gOccluderCoors[Pnt1] * Interp + gOccluderCoors[Pnt2] * (1.0f - Interp);
-        if (!CalcScreenCoors(CoorsPoint2, &CoorsPoint2OnScreen, &ScaleX, &ScaleY))
+        if (!CalcScreenCoors(CoorsPoint2, &CoorsPoint2OnScreen))
             return true;
     }
 
@@ -314,8 +315,7 @@ bool COccluder::ProcessLineSegment(Int32 Pnt1, Int32 Pnt2, CActiveOccluder *pAct
 
     if (!DoesInfiniteLineTouchScreen(BaseX, BaseY, DeltaX, DeltaY))
     {
-        if (IsPointInsideLine(BaseX, BaseY, DeltaX, DeltaY, RsGlobal.screenWidth * 0.5f, RsGlobal.screenHeight * 0.5f,
-                              0.0f))
+        if (IsPointInsideLine(BaseX, BaseY, DeltaX, DeltaY, SCREEN_WIDTH * 0.5f, SCREEN_HEIGHT * 0.5f, 0.0f))
             return false;
         return true;
     }
@@ -324,7 +324,7 @@ bool COccluder::ProcessLineSegment(Int32 Pnt1, Int32 Pnt2, CActiveOccluder *pAct
     return false;
 }
 
-bool CActiveOccluder::IsPointWithinOcclusionArea(float PointX, float PointY, float Radius)
+inline bool CActiveOccluder::IsPointWithinOcclusionArea(float PointX, float PointY, float Radius)
 {
     Int32 Line;
 
@@ -346,7 +346,6 @@ bool CActiveOccluder::IsPointWithinOcclusionArea(float PointX, float PointY, flo
 bool COccluder::ProcessOneOccluder(CActiveOccluder *pActive)
 {
     CVector VecX, VecY, VecZ, Pos;
-    float ScaleX, ScaleY;
     bool bFaceFacingCamera[6];
     CVector FaceNormal[6];
     Int32 C, Face;
@@ -355,7 +354,7 @@ bool COccluder::ProcessOneOccluder(CActiveOccluder *pActive)
 
     Pos = CVector(GetCenterX(), GetCenterY(), GetCenterZ());
 
-    if (!CalcScreenCoors(Pos, &gCenterOnScreen, &ScaleX, &ScaleY))
+    if (!CalcScreenCoors(Pos, &gCenterOnScreen))
         return false;
     if (gCenterOnScreen.z < OCCLUSION_MIN_CENTRE_Z)
         return false;
@@ -398,7 +397,7 @@ bool COccluder::ProcessOneOccluder(CActiveOccluder *pActive)
 
         for (C = 0; C < 4; C++)
             gOccluderCoorsValid[C] =
-                CalcScreenCoors(CVector(gOccluderCoors[C]), &gOccluderCoorsOnScreen[C], &ScaleX, &ScaleY);
+                CalcScreenCoors(CVector(gOccluderCoors[C]), &gOccluderCoorsOnScreen[C]);
 
         if (ProcessLineSegment(0, 1, pActive))
             return false;
@@ -409,8 +408,8 @@ bool COccluder::ProcessOneOccluder(CActiveOccluder *pActive)
         if (ProcessLineSegment(3, 0, pActive))
             return false;
 
-        if (gMaxXInOccluder - gMinXInOccluder < RsGlobal.screenWidth * OCCLUDER_FLAT_MIN_SCREEN_WIDTH ||
-            gMaxYInOccluder - gMinYInOccluder < RsGlobal.screenHeight * OCCLUDER_FLAT_MIN_SCREEN_HEIGHT)
+        if (gMaxXInOccluder - gMinXInOccluder < SCREEN_WIDTH * OCCLUDER_FLAT_MIN_SCREEN_WIDTH ||
+            gMaxYInOccluder - gMinYInOccluder < SCREEN_HEIGHT * OCCLUDER_FLAT_MIN_SCREEN_HEIGHT)
             return false;
 
         CVector Normal = CrossProduct(VecX, VecY);
@@ -450,7 +449,7 @@ bool COccluder::ProcessOneOccluder(CActiveOccluder *pActive)
 
         for (C = 0; C < 8; C++)
             gOccluderCoorsValid[C] =
-                CalcScreenCoors(CVector(gOccluderCoors[C]), &gOccluderCoorsOnScreen[C], &ScaleX, &ScaleY);
+                CalcScreenCoors(CVector(gOccluderCoors[C]), &gOccluderCoorsOnScreen[C]);
 
         if (bFaceFacingCamera[0] ^ bFaceFacingCamera[2])
             if (ProcessLineSegment(0, 4, pActive))
@@ -491,8 +490,8 @@ bool COccluder::ProcessOneOccluder(CActiveOccluder *pActive)
             if (ProcessLineSegment(4, 5, pActive))
                 return false;
 
-        if (gMaxXInOccluder - gMinXInOccluder < RsGlobal.screenWidth * OCCLUDER_BOX_MIN_SCREEN_WIDTH ||
-            gMaxYInOccluder - gMinYInOccluder < RsGlobal.screenHeight * OCCLUDER_BOX_MIN_SCREEN_HEIGHT)
+        if (gMaxXInOccluder - gMinXInOccluder < SCREEN_WIDTH * OCCLUDER_BOX_MIN_SCREEN_WIDTH ||
+            gMaxYInOccluder - gMinYInOccluder < SCREEN_HEIGHT * OCCLUDER_BOX_MIN_SCREEN_HEIGHT)
             return false;
 
         pActive->FacesUsed = 0;
@@ -524,14 +523,16 @@ bool COccluder::NearCamera()
     return delta.Magnitude() - 0.5f * MAX(GetLength(), GetWidth()) < OCCLUDER_NEAR_CAMERA_DIST;
 }
 
-bool CActiveOccluder::IsPointBehindOccluder(CVector Pos, float Radius)
+inline bool CActiveOccluder::IsPointBehindOccluder(CVector Pos, float Radius)
 {
     for (Int32 Face = 0; Face < FacesUsed; Face++)
     {
         float DotPr = DotProduct(FaceNormals[Face], Pos) - FaceOffset[Face];
         float DotPrCam = DotProduct(FaceNormals[Face], TheCamera.GetPosition()) - FaceOffset[Face];
 
-        if (DotPr * DotPrCam >= 0.0f || CMaths::Abs(DotPr) < Radius)
+        if (DotPr * DotPrCam >= 0.0f)
+            return false;
+        if (CMaths::Abs(DotPr) < Radius)
             return false;
     }
     return true;
@@ -553,13 +554,15 @@ bool CActiveOccluder::IsPointBehindOccluder(CVector Pos, float Radius)
 //   the `*`), not one deeper inside an `if (!bVisible) {`, and the next line's row is CalcScreenCoors at 23 (1057) and
 //   25 (1087), which is `if (bVisible || !CalcScreenCoors(` at that depth, as the second and third corners' 1034:23
 //   and 1046:23 are.
+// The PS2's centre is a quadword and its occlusion area and behind tests are inline (3b4798 on); its first corner's
+// test differs from PC's (below).
 bool CEntity::IsEntityOccluded()
 {
     COccVector OnScreenCoors;
     float ScaleX, ScaleY, Size;
     Int32 ActiveOcc;
 
-    CVector Coors;
+    COccVector Coors;  // a quadword (3b4798), which GetBoundCentre's RwV3d takes as it is
     GetBoundCentre(Coors);
 
     if (!COcclusion::NumActiveOccluders)
@@ -582,13 +585,12 @@ bool CEntity::IsEntityOccluded()
                                                                                        0.0f))
                 {
                     bool bVisible = false;
-                    COccVector OnScreenCoors;
 
                     CVector vTest = GetMatrix() * CModelInfo::GetColModel(GetModelIndex()).GetBoundBoxMin();
-                    if (!CalcScreenCoors(vTest, &OnScreenCoors))
-                        bVisible = true;
-                    else if (!COcclusion::aActiveOccluders[ActiveOcc].IsPointWithinOcclusionArea(OnScreenCoors.x,
-                                                                                                 OnScreenCoors.y, 0.0f))
+                    // two arms on the PS2: the second's store is in a jump's delay slot after the first's (3b50a0)
+                    if (!CalcScreenCoors(vTest, &OnScreenCoors) ||
+                        !COcclusion::aActiveOccluders[ActiveOcc].IsPointWithinOcclusionArea(OnScreenCoors.x,
+                                                                                            OnScreenCoors.y, 0.0f))
                         bVisible = true;
                     else if (!COcclusion::aActiveOccluders[ActiveOcc].IsPointBehindOccluder(vTest, 0.0f))
                         bVisible = true;
@@ -673,19 +675,17 @@ bool COcclusion::IsPositionOccluded(CVector Pos, float Radius)
     if (!NumActiveOccluders)
         return false;
 
-    // The original copies Pos to a temporary for the call, after the NumActiveOccluders test (it passes the
-    // locals of IsEntityOccluded and ProcessLineSegment directly).
-    if (!CalcScreenCoors(CVector(Pos), &OnScreenCoors, &ScaleX, &ScaleY))
-        return false;
-
-    Size = MAX(ScaleX, ScaleY) * Radius;
-
-    for (ActiveOcc = 0; ActiveOcc < NumActiveOccluders; ActiveOcc++)
+    if (CalcScreenCoors(Pos, &OnScreenCoors, &ScaleX, &ScaleY))
     {
-        if (OnScreenCoors.z - Radius > aActiveOccluders[ActiveOcc].DistToCam &&
-            aActiveOccluders[ActiveOcc].IsPointWithinOcclusionArea(OnScreenCoors.x, OnScreenCoors.y, Size) &&
-            aActiveOccluders[ActiveOcc].IsPointBehindOccluder(Pos, Radius))
-            return true;
+        Size = MAX(ScaleX, ScaleY) * Radius;
+
+        for (ActiveOcc = 0; ActiveOcc < NumActiveOccluders; ActiveOcc++)
+        {
+            if (OnScreenCoors.z - Radius > aActiveOccluders[ActiveOcc].DistToCam &&
+                aActiveOccluders[ActiveOcc].IsPointWithinOcclusionArea(OnScreenCoors.x, OnScreenCoors.y, Size) &&
+                aActiveOccluders[ActiveOcc].IsPointBehindOccluder(Pos, Radius))
+                return true;
+        }
     }
 
     return false;

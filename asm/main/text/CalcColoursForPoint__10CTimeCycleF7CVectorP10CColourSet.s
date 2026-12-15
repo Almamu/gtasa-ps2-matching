@@ -336,7 +336,7 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 178900 00278780 2D288000 */  daddu      $a1, $a0, $zero
     /* 178904 00278784 2D380000 */  daddu      $a3, $zero, $zero
     /* 178908 00278788 06C30046 */  mov.s      $f12, $f24
-    /* 17890C 0027878C A8DC090C */  jal        func_002772A0
+    /* 17890C 0027878C A8DC090C */  jal        Interpolate__10CColourSetFP10CColourSetP10CColourSetffb
     /* 178910 00278790 46CB0046 */   mov.s     $f13, $f25
     /* 178914 00278794 6007A427 */  addiu      $a0, $sp, 0x760
     /* 178918 00278798 2D284002 */  daddu      $a1, $s2, $zero
@@ -347,7 +347,7 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17892C 002787AC 2D288000 */  daddu      $a1, $a0, $zero
     /* 178930 002787B0 2D380000 */  daddu      $a3, $zero, $zero
     /* 178934 002787B4 06C30046 */  mov.s      $f12, $f24
-    /* 178938 002787B8 A8DC090C */  jal        func_002772A0
+    /* 178938 002787B8 A8DC090C */  jal        Interpolate__10CColourSetFP10CColourSetP10CColourSetffb
     /* 17893C 002787BC 46CB0046 */   mov.s     $f13, $f25
     /* 178940 002787C0 17000010 */  b          .L00278820
     /* 178944 002787C4 00000000 */   nop
@@ -361,7 +361,7 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 178960 002787E0 2D288000 */  daddu      $a1, $a0, $zero
     /* 178964 002787E4 2D380000 */  daddu      $a3, $zero, $zero
     /* 178968 002787E8 06C30046 */  mov.s      $f12, $f24
-    /* 17896C 002787EC A8DC090C */  jal        func_002772A0
+    /* 17896C 002787EC A8DC090C */  jal        Interpolate__10CColourSetFP10CColourSetP10CColourSetffb
     /* 178970 002787F0 46CB0046 */   mov.s     $f13, $f25
     /* 178974 002787F4 2006A427 */  addiu      $a0, $sp, 0x620
     /* 178978 002787F8 2D284002 */  daddu      $a1, $s2, $zero
@@ -372,7 +372,7 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17898C 0027880C 2D288000 */  daddu      $a1, $a0, $zero
     /* 178990 00278810 2D380000 */  daddu      $a3, $zero, $zero
     /* 178994 00278814 06C30046 */  mov.s      $f12, $f24
-    /* 178998 00278818 A8DC090C */  jal        func_002772A0
+    /* 178998 00278818 A8DC090C */  jal        Interpolate__10CColourSetFP10CColourSetP10CColourSetffb
     /* 17899C 0027881C 46CB0046 */   mov.s     $f13, $f25
   .L00278820:
     /* 1789A0 00278820 380C8387 */  lh         $v1, %gp_rel(NewWeatherType__8CWeather)($gp)
@@ -393,7 +393,7 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 1789D8 00278858 2D288000 */  daddu      $a1, $a0, $zero
     /* 1789DC 0027885C 2D380000 */  daddu      $a3, $zero, $zero
     /* 1789E0 00278860 06C30046 */  mov.s      $f12, $f24
-    /* 1789E4 00278864 A8DC090C */  jal        func_002772A0
+    /* 1789E4 00278864 A8DC090C */  jal        Interpolate__10CColourSetFP10CColourSetP10CColourSetffb
     /* 1789E8 00278868 46CB0046 */   mov.s     $f13, $f25
     /* 1789EC 0027886C E004A427 */  addiu      $a0, $sp, 0x4E0
     /* 1789F0 00278870 2D284002 */  daddu      $a1, $s2, $zero
@@ -404,7 +404,7 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 178A04 00278884 06C30046 */  mov.s      $f12, $f24
     /* 178A08 00278888 2D288000 */  daddu      $a1, $a0, $zero
     /* 178A0C 0027888C 46CB0046 */  mov.s      $f13, $f25
-    /* 178A10 00278890 A8DC090C */  jal        func_002772A0
+    /* 178A10 00278890 A8DC090C */  jal        Interpolate__10CColourSetFP10CColourSetP10CColourSetffb
     /* 178A14 00278894 2D380000 */   daddu     $a3, $zero, $zero
     /* 178A18 00278898 17000010 */  b          .L002788F8
     /* 178A1C 0027889C 00000000 */   nop
@@ -418,7 +418,7 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 178A38 002788B8 2D288000 */  daddu      $a1, $a0, $zero
     /* 178A3C 002788BC 2D380000 */  daddu      $a3, $zero, $zero
     /* 178A40 002788C0 06C30046 */  mov.s      $f12, $f24
-    /* 178A44 002788C4 A8DC090C */  jal        func_002772A0
+    /* 178A44 002788C4 A8DC090C */  jal        Interpolate__10CColourSetFP10CColourSetP10CColourSetffb
     /* 178A48 002788C8 46CB0046 */   mov.s     $f13, $f25
     /* 178A4C 002788CC A003A427 */  addiu      $a0, $sp, 0x3A0
     /* 178A50 002788D0 2D284002 */  daddu      $a1, $s2, $zero
@@ -429,7 +429,7 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 178A64 002788E4 06C30046 */  mov.s      $f12, $f24
     /* 178A68 002788E8 2D288000 */  daddu      $a1, $a0, $zero
     /* 178A6C 002788EC 46CB0046 */  mov.s      $f13, $f25
-    /* 178A70 002788F0 A8DC090C */  jal        func_002772A0
+    /* 178A70 002788F0 A8DC090C */  jal        Interpolate__10CColourSetFP10CColourSetP10CColourSetffb
     /* 178A74 002788F4 2D380000 */   daddu     $a3, $zero, $zero
   .L002788F8:
     /* 178A78 002788F8 C00BA427 */  addiu      $a0, $sp, 0xBC0
@@ -437,21 +437,21 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 178A80 00278900 E009A627 */  addiu      $a2, $sp, 0x9E0
     /* 178A84 00278904 06AB0046 */  mov.s      $f12, $f21
     /* 178A88 00278908 2D380000 */  daddu      $a3, $zero, $zero
-    /* 178A8C 0027890C A8DC090C */  jal        func_002772A0
+    /* 178A8C 0027890C A8DC090C */  jal        Interpolate__10CColourSetFP10CColourSetP10CColourSetffb
     /* 178A90 00278910 46A30046 */   mov.s     $f13, $f20
     /* 178A94 00278914 200BA427 */  addiu      $a0, $sp, 0xB20
     /* 178A98 00278918 4009A527 */  addiu      $a1, $sp, 0x940
     /* 178A9C 0027891C A008A627 */  addiu      $a2, $sp, 0x8A0
     /* 178AA0 00278920 2D380000 */  daddu      $a3, $zero, $zero
     /* 178AA4 00278924 06AB0046 */  mov.s      $f12, $f21
-    /* 178AA8 00278928 A8DC090C */  jal        func_002772A0
+    /* 178AA8 00278928 A8DC090C */  jal        Interpolate__10CColourSetFP10CColourSetP10CColourSetffb
     /* 178AAC 0027892C 46A30046 */   mov.s     $f13, $f20
     /* 178AB0 00278930 06BB0046 */  mov.s      $f12, $f23
     /* 178AB4 00278934 2D208002 */  daddu      $a0, $s4, $zero
     /* 178AB8 00278938 46B30046 */  mov.s      $f13, $f22
     /* 178ABC 0027893C C00BA527 */  addiu      $a1, $sp, 0xBC0
     /* 178AC0 00278940 200BA627 */  addiu      $a2, $sp, 0xB20
-    /* 178AC4 00278944 A8DC090C */  jal        func_002772A0
+    /* 178AC4 00278944 A8DC090C */  jal        Interpolate__10CColourSetFP10CColourSetP10CColourSetffb
     /* 178AC8 00278948 2D380000 */   daddu     $a3, $zero, $zero
     /* 178ACC 0027894C 58BB82C7 */  lwc1       $f2, %gp_rel(LightsMult__8CCoronas)($gp)
     /* 178AD0 00278950 803F023C */  lui        $v0, (0x3F800000 >> 16)
@@ -2112,7 +2112,7 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17A324 0027A1A4 06B30046 */  mov.s      $f12, $f22
     /* 17A328 0027A1A8 2D208002 */  daddu      $a0, $s4, $zero
     /* 17A32C 0027A1AC 2D288002 */  daddu      $a1, $s4, $zero
-    /* 17A330 0027A1B0 A8DC090C */  jal        func_002772A0
+    /* 17A330 0027A1B0 A8DC090C */  jal        Interpolate__10CColourSetFP10CColourSetP10CColourSetffb
     /* 17A334 0027A1B4 0003A627 */   addiu     $a2, $sp, 0x300
   .L0027A1B8:
     /* 17A338 0027A1B8 600C81C7 */  lwc1       $f1, %gp_rel(UnderWaterness__8CWeather)($gp)
@@ -2133,7 +2133,7 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17A374 0027A1F4 C001A627 */  addiu      $a2, $sp, 0x1C0
     /* 17A378 0027A1F8 2D380000 */  daddu      $a3, $zero, $zero
     /* 17A37C 0027A1FC 06AB0046 */  mov.s      $f12, $f21
-    /* 17A380 0027A200 A8DC090C */  jal        func_002772A0
+    /* 17A380 0027A200 A8DC090C */  jal        Interpolate__10CColourSetFP10CColourSetP10CColourSetffb
     /* 17A384 0027A204 46A30046 */   mov.s     $f13, $f20
     /* 17A388 0027A208 2001A0C7 */  lwc1       $f0, 0x120($sp)
     /* 17A38C 0027A20C 00000944 */  mfc1       $t1, $f0
@@ -2179,7 +2179,7 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17A42C 0027A2AC 2001A627 */  addiu      $a2, $sp, 0x120
     /* 17A430 0027A2B0 3401A2E7 */  swc1       $f2, 0x134($sp)
     /* 17A434 0027A2B4 2D380000 */  daddu      $a3, $zero, $zero
-    /* 17A438 0027A2B8 A8DC090C */  jal        func_002772A0
+    /* 17A438 0027A2B8 A8DC090C */  jal        Interpolate__10CColourSetFP10CColourSetP10CColourSetffb
     /* 17A43C 0027A2BC 010B0046 */   sub.s     $f12, $f1, $f0
   .L0027A2C0:
     /* 17A440 0027A2C0 680C81C7 */  lwc1       $f1, %gp_rel(InTunnelness__8CWeather)($gp)
@@ -2258,7 +2258,7 @@ glabel CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
     /* 17A554 0027A3D4 06B30046 */  mov.s      $f12, $f22
     /* 17A558 0027A3D8 2D208002 */  daddu      $a0, $s4, $zero
     /* 17A55C 0027A3DC 2D288002 */  daddu      $a1, $s4, $zero
-    /* 17A560 0027A3E0 A8DC090C */  jal        func_002772A0
+    /* 17A560 0027A3E0 A8DC090C */  jal        Interpolate__10CColourSetFP10CColourSetP10CColourSetffb
     /* 17A564 0027A3E4 8000A627 */   addiu     $a2, $sp, 0x80
   .L0027A3E8:
     /* 17A568 0027A3E8 803B023C */  lui        $v0, (0x3B808081 >> 16)
