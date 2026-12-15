@@ -160,7 +160,7 @@ public:
     static bool TestLineTriangles(const CColLine &line, CCollisionData *pColData, int32 start, int32 end,
                                   bool bSeeThroughStuff, bool bShootThroughStuff);  // real name unknown
     // the PS2's triangle loop of ProcessVerticalLine (1226f0), on VU0 like TestLineTriangles. Real name unknown
-    static bool ProcessVerticalLineTriangles(const CColLine &line, CCollisionData *pColData, int32 start, int32 end,
+    static void ProcessVerticalLineTriangles(const CColLine &line, CCollisionData *pColData, int32 start, int32 end,
                                              CColPoint &colPoint, float &fCollisionRatio, CStoredCollPoly *pStoredPoly);
     static bool TestLineOfSight(const CColLine &line, const CMatrix &mat, CColModel &colModel, bool bSeeThroughStuff,
                                 bool bShootThroughStuff);
