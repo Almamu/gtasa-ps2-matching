@@ -180,15 +180,15 @@ public:
     static bool m_bSpeedFXTestMode;
     static float m_fSpeedFXManualSpeedCurrentFrame;
     static void SpeedFXDisableForThisFrame() { m_bSpeedFXUserFlagCurrentFrame = false; }
-    // PC's clamps to 1 as well, where Android's only clamps below
+    // PC's clamps to 1 as well, where Android's only clamps below; the PS2's clamps the speed and stores it once
+    // (CPostEffects::Render, 0x5156AC)
     static void SpeedFXManualSpeedForThisFrame(float fSpeed)
     {
         if (fSpeed < 0.0f)
-            m_fSpeedFXManualSpeedCurrentFrame = 0.0f;
-        else if (fSpeed > 1.0f)
-            m_fSpeedFXManualSpeedCurrentFrame = 1.0f;
-        else
-            m_fSpeedFXManualSpeedCurrentFrame = fSpeed;
+            fSpeed = 0.0f;
+        if (fSpeed > 1.0f)
+            fSpeed = 1.0f;
+        m_fSpeedFXManualSpeedCurrentFrame = fSpeed;
     }
     static RwRGBA m_NightVisionMainCol;
     static int32 m_NightVisionGrainStrength;
