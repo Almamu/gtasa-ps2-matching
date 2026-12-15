@@ -42,6 +42,7 @@ matched:
 - TestSphereBox__10CCollisionFRC7CSphereRC4CBox
 - TestSphereTriangle__10CCollisionFRC10CColSpherePC16CompressedVectorRC12CColTriangleRC17CColTrianglePlane
 - Update__10CCollisionFv
+- __ct__7CVectorFfff
 - __sinit_Collision.cpp
 constants:
   CheckCameraCollisionVehicles__10CCollisionFiiP7CColBoxP10CColSphereP10CColSphereP10CColSphereP7CVector+0xa8: 0x0066B384

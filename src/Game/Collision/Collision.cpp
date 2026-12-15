@@ -1,7 +1,11 @@
 // the PS2's file was compiled with auto-inlining: CLink's Insert and Remove copies are its (CLinkList's Init inlines
 // Insert, though, which ours doesn't: its instance comes first)
 #pragma auto_inline on
-#pragma inline_depth(8)  // the PS2 inlines deeper than Metrowerks' default here (CVector's constructor in ProcessSphereSphere)
+// the PS2 inlines deeper than Metrowerks' default here (CVector's constructor in ProcessSphereSphere), but no deeper
+// than 6: SphereCastVersusVsPoly calls operator*(float, const CVector &) out of line (0x129240), and the dead-stripped
+// ClosestPointOnPoly calls CVector's constructor out of line, its copy left between PointInPoly and
+// SphereCastVersusVsPoly (0x128BD0)
+#pragma inline_depth(6)
 // ColLine.h after Camera.h and ahead of <new> and ColBox.h, and TaskCar.h ahead of ColModel.h: the original's run has
 // CColLine()'s copy (4119c0) between the precompiled CVector() and operator/(const CVector &, float), and ColModel.h's
 // (CCollisionData's accessors, 411af0 on) after the precompiled CVector and CMatrix ones (411a00-411a80), so its unit
@@ -3419,10 +3423,10 @@ inline bool MovePointOntoPlane(CVector &point, const CVector &onPlane, const CVe
 // back along the cast is tested against the start sphere. The camera's top cast also casts the start's bottom to the
 // end's top.
 // NONMATCHING (TODO(#169)): the game inlines TestSphereTriangle here (both vcallms 0x3a0) but calls PointInPoly
-// (12910c, 129b70) and, in the inlined ClosestPointOnLine, operator*(float, const CVector &) (129240) out of line.
-// Metrowerks' auto-inliner does the opposite with this file's settings: TestSphereTriangle's asm makes it too big
-// for the default inline_max_auto_size (it goes in from 50; ProcessColModels shows the same), PointInPoly is small
-// enough (up to 10 keeps it out) and inline_depth(8) reaches the CVector product (6 stops there). With all three
+// (12910c, 129b70) and, in the inlined ClosestPointOnLine, operator*(float, const CVector &) (129240) out of line
+// (as this file's inline_depth(6) gives). Metrowerks' auto-inliner does the opposite for the other two with this file's
+// settings: TestSphereTriangle's asm makes it too big for the default inline_max_auto_size (it goes in from 50;
+// ProcessColModels shows the same) and PointInPoly is small enough (up to 10 keeps it out). With all three
 // forced the frame and the code are 1037 words to the game's 1012 (88%): GetNormal's and GetNormalOffset's
 // decompression is still the header's (the game's has no sign extension of the shorts and multiplies the offset
 // by 1/128), and the edge tests' stack slots differ

@@ -14,6 +14,7 @@ matched:
 - ProcessCommands2000To2099__14CRunningScriptFi
 - ProcessCommands2100To2199__14CRunningScriptFi
 - ReInitialise__16CStreamedScriptsFv
+- ReadStreamedScriptData__16CStreamedScriptsFv
 - RegisterScript__16CStreamedScriptsFPCc
 - ReinitialiseSwitchStatementData__11CTheScriptsFv
 - RemoveFromResourceManager__22CScriptResourceManagerFiUiP14CRunningScript

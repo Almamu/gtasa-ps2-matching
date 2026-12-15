@@ -1313,8 +1313,9 @@ bool CGarages::Load()
 
 // unlike Android's, no data fences, no mission script or its area, no streamed scripts, no script resources and no odd
 // job state, and the global variables go in 51200-byte pieces
-// Not matched (#1068): the PS2 reads the opening jump's command, argument type and size through unaligned byte copies
-// (8961c0), which no source form found so far gives; its loops aren't strength-reduced either
+// The opening jump's command and argument type are read too, into unused locals (the two byte copies and lb at
+// 0x8961E0), and the scripts written are counted (andi 0xffff at 0x89670C); the pool indices' + 1 is a statement of its
+// own (each index is stored and read back, 0x89634C)
 void CTheScripts::Save()
 {
     Int32 NumberOfBytesForGlobalVariables, NumberOfActiveScripts;
@@ -1325,12 +1326,14 @@ void CTheScripts::Save()
     CRunningScript *pCurrActiveScript;
     UInt32 StackPointer;
     UInt16 ScriptIndex;
-    UInt16 number_of_scripts_written = 0;  // unused: libGTASA's DWARF (2510, const 0)
-    Int32 ScriptSpaceIndex, BytesToSave;
+    UInt16 number_of_scripts_written;  // counted but never read (libGTASA's DWARF: 2510)
+    Int32 BytesToSave, ScriptSpaceIndex;
 
     // main.scm opens with a jump over the global variables: its target, after the 2-byte command and the 1-byte
     // argument type, is their size
-    pTempProgramCounter = &ScriptSpace[3];
+    pTempProgramCounter = ScriptSpace;
+    TempInt16 = ReadInt16FromScript(pTempProgramCounter);
+    TempInt8 = ReadInt8FromScript(pTempProgramCounter);
     NumberOfBytesForGlobalVariables = ReadInt32FromScript(pTempProgramCounter);
     CGenericGameStorage::SaveDataToWorkBuffer(&NumberOfBytesForGlobalVariables,
                                               sizeof(NumberOfBytesForGlobalVariables));
@@ -1359,7 +1362,8 @@ void CTheScripts::Save()
         if (BuildingSwapArray[loop].pBuilding)
         {
             EntType = SAVED_ENTITY_BUILDING;
-            BuildingIndex = CPools::GetBuildingPool().GetJustIndex_NoFreeAssert(BuildingSwapArray[loop].pBuilding) + 1;
+            BuildingIndex = CPools::GetBuildingPool().GetJustIndex_NoFreeAssert(BuildingSwapArray[loop].pBuilding);
+            BuildingIndex++;
         }
         else
         {
@@ -1380,22 +1384,22 @@ void CTheScripts::Save()
             {
                 EntType = SAVED_ENTITY_BUILDING;
                 EntityIndex = CPools::GetBuildingPool().GetJustIndex_NoFreeAssert(
-                                  (CBuilding *)InvisibilitySettingArray[loop].pEntity) +
-                              1;
+                    (CBuilding *)InvisibilitySettingArray[loop].pEntity);
+                EntityIndex++;
             }
             else if (InvisibilitySettingArray[loop].pEntity->GetIsTypeObject())
             {
                 EntType = SAVED_ENTITY_OBJECT;
-                EntityIndex = CPools::GetObjectPool().GetJustIndex_NoFreeAssert(
-                                  (CObject *)InvisibilitySettingArray[loop].pEntity) +
-                              1;
+                EntityIndex =
+                    CPools::GetObjectPool().GetJustIndex_NoFreeAssert((CObject *)InvisibilitySettingArray[loop].pEntity);
+                EntityIndex++;
             }
             else if (InvisibilitySettingArray[loop].pEntity->GetIsTypeDummy())
             {
                 EntType = SAVED_ENTITY_DUMMY;
                 EntityIndex =
-                    CPools::GetDummyPool().GetJustIndex_NoFreeAssert((CDummy *)InvisibilitySettingArray[loop].pEntity) +
-                    1;
+                    CPools::GetDummyPool().GetJustIndex_NoFreeAssert((CDummy *)InvisibilitySettingArray[loop].pEntity);
+                EntityIndex++;
             }
         }
         else
@@ -1441,6 +1445,8 @@ void CTheScripts::Save()
     while (pCurrActiveScript->pNext)
         pCurrActiveScript = pCurrActiveScript->pNext;
 
+    number_of_scripts_written = 0;
+
     while (pCurrActiveScript)
     {
         if (!pCurrActiveScript->bIsThisAStreamedScript && pCurrActiveScript->ScriptBrainType == -1)
@@ -1461,6 +1467,7 @@ void CTheScripts::Save()
                     StackPointer = (Int32)(pCurrActiveScript->PCStack[loop] - ScriptSpace);
                 CGenericGameStorage::SaveDataToWorkBuffer(&StackPointer, sizeof(StackPointer));
             }
+            number_of_scripts_written++;
         }
         pCurrActiveScript = pCurrActiveScript->pPrevious;
     }
