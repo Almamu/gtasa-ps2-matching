@@ -3,7 +3,8 @@
 // The building material pipelines' bridge callbacks (CustomBuildingPipeline.cpp's and CustomBuildingDNPipeline.cpp's):
 // RenderWare's default bridge with VU1's constants (the ambient colour, and the day/night balance) after the VIF
 // uploads start. Each of RenderWare's upload macros is a block with its own tmp/tmp1/ltmp, as in
-// BuildingUVAPipelinePS2.cpp's bridges
+// BuildingUVAPipelinePS2.cpp's bridges. The car pipelines' bridges and the sprite pipelines' (SpritePipelinePS2.cpp)
+// use the same pieces
 #include "../PS2VertexADC.h"
 #include "../../RwStuff/PS2GSState.h"
 #include <eekernel.h>
@@ -189,8 +190,8 @@ static inline void BuildingBridgeCameraSwitch()
         D_00667ACC = 1;
 }
 
-// RenderWare's default bridge from the clipping information on
-static inline RwBool BuildingBridgeFinish(RxPS2AllPipeData *pData)
+// RenderWare's default bridge's clipping information and texture state
+static inline void BuildingBridgeClipping(RxPS2AllPipeData *pData)
 {
     // the clipping information
     {
@@ -263,37 +264,38 @@ static inline RwBool BuildingBridgeFinish(RxPS2AllPipeData *pData)
             ADD_TO_PKT(ltmp);
         }
     }
+}
 
-    // the VU1 code
-    pData->vu1CodeIndex = 0;
+// RenderWare's default bridge's VU1 code upload, for the code the caller chose in pData->vu1CodeIndex
+static inline void BuildingBridgeCode(RxPS2AllPipeData *pData)
+{
+    void *code = pData->matPvtData->vu1CodeArray[pData->vu1CodeIndex];
+    if (D_00667AC4 != code)
     {
-        void *code = pData->matPvtData->vu1CodeArray[pData->vu1CodeIndex];
-        if (D_00667AC4 != code)
-        {
-            RwUInt128 ltmp;
-            RwUInt64 tmp = ((RwUInt64)(RwUInt32)code << 32) | 0x50000000;
-            MAKE128(ltmp, 0L, tmp);
-            ADD_TO_PKT(ltmp);
-            D_00667AC4 = code;
-        }
-    }
-
-    // end the VIF uploads
-    {
-        PS2AllResEntryHeader *pHeader = (PS2AllResEntryHeader *)(*pData->cacheEntryRef + 1);
         RwUInt128 ltmp;
-        RwUInt64 tmp = ((RwUInt64)(RwUInt32)pHeader->data << 32) | 0x50000000;
-        RwUInt64 tmp1 = (((RwUInt64)pData->matPvtData->vifOffset | 0x02000000) << 32) | 0x03000000;
-        MAKE128(ltmp, tmp1, tmp);
+        RwUInt64 tmp = ((RwUInt64)(RwUInt32)code << 32) | 0x50000000;
+        MAKE128(ltmp, 0L, tmp);
         ADD_TO_PKT(ltmp);
-
-        // the instance data is referenced by one more DMA chain: counted with interrupts off
-        DI();
-        pHeader->refCnt++;
-        EI();
-        pHeader->clrCnt++;
-        if (pHeader->clrCnt == 1)
-            func_0034FA68(pHeader);
+        D_00667AC4 = code;
     }
+}
+
+// RenderWare's default bridge's end of the VIF uploads
+static inline RwBool BuildingBridgeEnd(RxPS2AllPipeData *pData)
+{
+    PS2AllResEntryHeader *pHeader = (PS2AllResEntryHeader *)(*pData->cacheEntryRef + 1);
+    RwUInt128 ltmp;
+    RwUInt64 tmp = ((RwUInt64)(RwUInt32)pHeader->data << 32) | 0x50000000;
+    RwUInt64 tmp1 = (((RwUInt64)pData->matPvtData->vifOffset | 0x02000000) << 32) | 0x03000000;
+    MAKE128(ltmp, tmp1, tmp);
+    ADD_TO_PKT(ltmp);
+
+    // the instance data is referenced by one more DMA chain: counted with interrupts off
+    DI();
+    pHeader->refCnt++;
+    EI();
+    pHeader->clrCnt++;
+    if (pHeader->clrCnt == 1)
+        func_0034FA68(pHeader);
     return TRUE;
 }
