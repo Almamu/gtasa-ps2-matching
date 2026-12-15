@@ -782,7 +782,7 @@ glabel func_0038CE08
     /* 28DA98 0038D918 09F86000 */  jalr       $v1
     /* 28DA9C 0038D91C 2000A48F */   lw        $a0, 0x20($sp)
     /* 28DAA0 0038D920 2C00A48F */  lw         $a0, 0x2C($sp)
-    /* 28DAA4 0038D924 E8F80D0C */  jal        func_0037E3A0
+    /* 28DAA4 0038D924 E8F80D0C */  jal        _rpMaterialListCopy
     /* 28DAA8 0038D928 2800A58F */   lw        $a1, 0x28($sp)
     /* 28DAAC 0038D92C 06004014 */  bnez       $v0, .L0038D948
     /* 28DAB0 0038D930 00000000 */   nop

@@ -1873,8 +1873,6 @@ static bool AreMaterialsEqual(RpMaterial *pMaterial1, RpMaterial *pMaterial2)
     return bEqual;
 }
 
-extern "C" RwInt32 func_0037E5E0(RpMaterialList *pMatList, RpMaterial *pMat);
-
 static inline RpMaterial *AddUniqueMaterialToList(RpMaterialList *pMatList, RpMaterial *pMat)
 {
     for (int32 i = 0; i < pMatList->numMaterials; ++i)
@@ -1882,7 +1880,7 @@ static inline RpMaterial *AddUniqueMaterialToList(RpMaterialList *pMatList, RpMa
         if (AreMaterialsEqual(pMatList->materials[i], pMat))
             return pMatList->materials[i];
     }
-    func_0037E5E0(pMatList, pMat);
+    _rpMaterialListAppendMaterial(pMatList, pMat);
     return NULL;
 }
 

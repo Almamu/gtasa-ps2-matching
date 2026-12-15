@@ -613,7 +613,7 @@ glabel RpGeometryStreamRead
     /* 27C430 0037C2B0 20003226 */  addiu      $s2, $s1, 0x20
   .L0037C2B4:
     /* 27C434 0037C2B4 2D206002 */  daddu      $a0, $s3, $zero
-    /* 27C438 0037C2B8 54FA0D0C */  jal        func_0037E950
+    /* 27C438 0037C2B8 54FA0D0C */  jal        _rpMaterialListStreamRead
     /* 27C43C 0037C2BC 2D284002 */   daddu     $a1, $s2, $zero
     /* 27C440 0037C2C0 27004014 */  bnez       $v0, .L0037C360
     /* 27C444 0037C2C4 6000A28F */   lw        $v0, 0x60($sp)

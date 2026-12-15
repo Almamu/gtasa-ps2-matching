@@ -1,12 +1,15 @@
 src: src/RenderWare/world/baworldapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O2 -fstrict-aliasing
+flags: -O2 -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
 - RpWorldForAllClumps
 - RpWorldForAllLights
+- RpWorldForAllMaterials
+- RpWorldForAllWorldSectors
 - RpWorldGetPluginOffset
 - RpWorldGetSectorRenderCallBack
 - RpWorldInstance
+- RpWorldLock
 - RpWorldPluginAttach
 - RpWorldRegisterPlugin
 - RpWorldRegisterPluginStream
@@ -17,9 +20,12 @@ matched:
 - RpWorldSetStreamRightsCallBack
 - RpWorldValidatePlugins
 - _rpSectorDefaultRenderCallBack
+- _rpWorldFindBBox
 - _rpWorldForAllGlobalLights
 - _rpWorldRegisterWorld
+- _rpWorldSectorDestroyRecurse
 - _rpWorldSectorForAllLocalLights
+- _rpWorldSetupSectorBoundingBoxes
 - _rpWorldUnregisterWorld
 constants:
   FindWorldSector: 0x0038A2F0

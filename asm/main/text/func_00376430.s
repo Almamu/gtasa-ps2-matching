@@ -124,7 +124,7 @@ glabel func_00376430
     /* 276760 003765E0 2D28A003 */   daddu     $a1, $sp, $zero
     /* 276764 003765E4 13004010 */  beqz       $v0, .L00376634
     /* 276768 003765E8 10000426 */   addiu     $a0, $s0, 0x10
-    /* 27676C 003765EC C2F90D0C */  jal        func_0037E708
+    /* 27676C 003765EC C2F90D0C */  jal        _rpMaterialListStreamWrite
     /* 276770 003765F0 2D282002 */   daddu     $a1, $s1, $zero
     /* 276774 003765F4 17004010 */  beqz       $v0, .L00376654
     /* 276778 003765F8 2D100000 */   daddu     $v0, $zero, $zero

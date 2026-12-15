@@ -329,7 +329,7 @@ glabel func_00375788
     /* 275DB0 00375C30 01004230 */  andi       $v0, $v0, 0x1
     /* 275DB4 00375C34 05004010 */  beqz       $v0, .L00375C4C
     /* 275DB8 00375C38 00000000 */   nop
-    /* 275DBC 00375C3C FA250E0C */  jal        func_003897E8
+    /* 275DBC 00375C3C FA250E0C */  jal        _rpWorldSectorDestroyRecurse
     /* 275DC0 00375C40 2D204002 */   daddu     $a0, $s2, $zero
     /* 275DC4 00375C44 06000010 */  b          .L00375C60
     /* 275DC8 00375C48 2D100000 */   daddu     $v0, $zero, $zero

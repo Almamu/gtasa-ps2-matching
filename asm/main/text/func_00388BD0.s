@@ -40,7 +40,7 @@ glabel func_00388BD0
     /* 288DB8 00388C38 2D200002 */  daddu      $a0, $s0, $zero
     /* 288DBC 00388C3C 00000000 */  nop
   .L00388C40:
-    /* 288DC0 00388C40 D62F0E0C */  jal        func_0038BF58
+    /* 288DC0 00388C40 D62F0E0C */  jal        _rpTieDestroy
     /* 288DC4 00388C44 0000108E */   lw        $s0, 0x0($s0)
     /* 288DC8 00388C48 FDFF1316 */  bne        $s0, $s3, .L00388C40
     /* 288DCC 00388C4C 2D200002 */   daddu     $a0, $s0, $zero
@@ -50,7 +50,7 @@ glabel func_00388BD0
     /* 288DD8 00388C58 6000043C */   lui       $a0, %hi(sectorTKList)
     /* 288DDC 00388C5C 2D200002 */  daddu      $a0, $s0, $zero
   .L00388C60:
-    /* 288DE0 00388C60 F62F0E0C */  jal        func_0038BFD8
+    /* 288DE0 00388C60 F62F0E0C */  jal        _rpLightTieDestroy
     /* 288DE4 00388C64 0000108E */   lw        $s0, 0x0($s0)
     /* 288DE8 00388C68 FDFF1456 */  bnel       $s0, $s4, .L00388C60
     /* 288DEC 00388C6C 2D200002 */   daddu     $a0, $s0, $zero

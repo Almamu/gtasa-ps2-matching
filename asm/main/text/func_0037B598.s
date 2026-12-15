@@ -299,7 +299,7 @@ glabel func_0037B598
     /* 27BB3C 0037B9BC 1C001026 */   addiu     $s0, $s0, 0x1C
   .L0037B9C0:
     /* 27BB40 0037B9C0 20002426 */  addiu      $a0, $s1, 0x20
-    /* 27BB44 0037B9C4 C2F90D0C */  jal        func_0037E708
+    /* 27BB44 0037B9C4 C2F90D0C */  jal        _rpMaterialListStreamWrite
     /* 27BB48 0037B9C8 2D286002 */   daddu     $a1, $s3, $zero
     /* 27BB4C 0037B9CC 08004010 */  beqz       $v0, .L0037B9F0
     /* 27BB50 0037B9D0 6000043C */   lui       $a0, %hi(geometryTKList)

@@ -6,12 +6,12 @@
 #include "../../../src/pipe/p2/pipelineglobals.h"
 
 extern RxPipeline *func_00369FA0(RxPipeline *pipeline, RwPrimitiveType primType);
-extern void func_00397160(void);
-extern void func_00397140(void);
-extern void func_00397120(void);
-extern RwBool func_00396FA0(void);
-extern RwBool func_003970A0(void);
-extern RwBool func_00397020(void);
+extern void _rpDestroyPlatformWorldSectorPipelines(void);
+extern void _rpDestroyPlatformAtomicPipelines(void);
+extern void _rpDestroyPlatformMaterialPipelines(void);
+extern RwBool _rpCreatePlatformMaterialPipelines(void);
+extern RwBool _rpCreatePlatformAtomicPipelines(void);
+extern RwBool _rpCreatePlatformWorldSectorPipelines(void);
 extern RwBool func_0038DBC8(void);
 void func_0038DD38(void);
 
@@ -48,9 +48,9 @@ RxPipeline *RpMaterialSetDefaultPipeline(RxPipeline *pipeline)
 inline void _rpWorldPipelineClose(void)
 {
     func_0038DD38();
-    func_00397160();
-    func_00397140();
-    func_00397120();
+    _rpDestroyPlatformWorldSectorPipelines();
+    _rpDestroyPlatformAtomicPipelines();
+    _rpDestroyPlatformMaterialPipelines();
 }
 
 
@@ -68,14 +68,14 @@ RwBool _rpWorldPipelineOpen(void)
     RXPIPELINEGLOBAL(platformWorldSectorPipeline) = NULL;
     RXPIPELINEGLOBAL(platformMaterialPipeline) = NULL;
 
-    success = func_00396FA0();
+    success = _rpCreatePlatformMaterialPipelines();
     if (success)
     {
-        success = func_003970A0();
+        success = _rpCreatePlatformAtomicPipelines();
     }
     if (success)
     {
-        success = func_00397020();
+        success = _rpCreatePlatformWorldSectorPipelines();
     }
     if (success)
     {

@@ -21,7 +21,7 @@ extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length,
 extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *data, RwUInt32 size);
 extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 size);
 extern RwUInt32 RpMaterialStreamGetSize(const RpMaterial *material);
-extern RpMaterial *func_0037D8E8(RwStream *stream);
+extern RpMaterial *RpMaterialStreamRead(RwStream *stream);
 extern const RpMaterial *RpMaterialStreamWrite(const RpMaterial *material, RwStream *stream);
 
 #define SetWorldError(args) \
@@ -145,28 +145,27 @@ RpMaterialList *_rpMaterialListSetSize(RpMaterialList *matList, RwInt32 size)
     return matList;
 }
 
-RwInt32 func_0037E5E0(RpMaterialList *matList, RpMaterial *material)
+/* Not matched yet: the grow branch matches, but in the branch with room the game keeps the slot's address in its own
+   register ($a3, the list's array in $a0 and the index in $a1), where this source reuses the index's. */
+RwInt32 _rpMaterialListAppendMaterial(RpMaterialList *matList, RpMaterial *material)
 {
-    RpMaterial **materials;
-    RwUInt32 count;
-    size_t memSize;
-
     if (matList->space > matList->numMaterials)
     {
         matList->materials[matList->numMaterials] = material;
-        material->refCount++;
+        RpMaterialAddRef(material);
         matList->numMaterials++;
+        return matList->numMaterials - 1;
     }
     else
     {
-        count = matList->space + rpMATERIALLISTGRANULARITY;
-        memSize = sizeof(RpMaterial *) * count;
+        RpMaterial **materials;
+        RwUInt32 memSize = sizeof(RpMaterial *) * (matList->space + rpMATERIALLISTGRANULARITY);
 
         if (matList->materials)
             materials = (RpMaterial **)RwRealloc(matList->materials, memSize,
                                                  rwMEMHINTFLAG_RESIZABLE | rwMEMHINTDUR_EVENT | rwID_MATLIST);
         else
-            materials = _rpMaterialListAlloc(count);
+            materials = (RpMaterial **)RwMalloc(memSize, rwMEMHINTFLAG_RESIZABLE | rwMEMHINTDUR_EVENT | rwID_MATLIST);
 
         if (!materials)
         {
@@ -177,11 +176,11 @@ RwInt32 func_0037E5E0(RpMaterialList *matList, RpMaterial *material)
         matList->materials = materials;
         matList->space += rpMATERIALLISTGRANULARITY;
 
-        materials[matList->numMaterials] = material;
-        material->refCount++;
+        matList->materials[matList->numMaterials] = material;
+        RpMaterialAddRef(material);
         matList->numMaterials++;
+        return matList->numMaterials - 1;
     }
-    return matList->numMaterials - 1;
 }
 
 RwInt32 _rpMaterialListFindMaterialIndex(const RpMaterialList *matList, const RpMaterial *material)
@@ -316,21 +315,18 @@ RpMaterialList *_rpMaterialListStreamRead(RwStream *stream, RpMaterialList *matL
 
             if (matindex[i] < 0)
             {
-                if (RwStreamFindChunk(stream, rwID_MATERIAL, NULL, &version))
+                if (!RwStreamFindChunk(stream, rwID_MATERIAL, NULL, &version))
                 {
-                    if (version >= rwLIBRARYBASEVERSION && version <= rwLIBRARYCURRENTVERSION)
+                    RwFree(matindex);
+                    _rpMaterialListDeinitialize(matList);
+                    return NULL;
+                }
+
+                if (version >= rwLIBRARYBASEVERSION && version <= rwLIBRARYCURRENTVERSION)
+                {
+                    material = RpMaterialStreamRead(stream);
+                    if (!material)
                     {
-                        material = func_0037D8E8(stream);
-                        if (!material)
-                        {
-                            RwFree(matindex);
-                            _rpMaterialListDeinitialize(matList);
-                            return NULL;
-                        }
-                    }
-                    else
-                    {
-                        SetWorldError((E_RW_BADVERSION));
                         RwFree(matindex);
                         _rpMaterialListDeinitialize(matList);
                         return NULL;
@@ -338,6 +334,7 @@ RpMaterialList *_rpMaterialListStreamRead(RwStream *stream, RpMaterialList *matL
                 }
                 else
                 {
+                    SetWorldError((E_RW_BADVERSION));
                     RwFree(matindex);
                     _rpMaterialListDeinitialize(matList);
                     return NULL;
@@ -349,7 +346,7 @@ RpMaterialList *_rpMaterialListStreamRead(RwStream *stream, RpMaterialList *matL
                 material->refCount++;
             }
 
-            func_0037E5E0(matList, material);
+            _rpMaterialListAppendMaterial(matList, material);
             RpMaterialDestroy(material);
         }
 

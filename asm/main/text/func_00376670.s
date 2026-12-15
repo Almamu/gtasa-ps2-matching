@@ -248,7 +248,7 @@ glabel func_00376670
     /* 276B70 003769F0 89000010 */  b          .L00376C18
     /* 276B74 003769F4 00000000 */   nop
   .L003769F8:
-    /* 276B78 003769F8 54FA0D0C */  jal        func_0037E950
+    /* 276B78 003769F8 54FA0D0C */  jal        _rpMaterialListStreamRead
     /* 276B7C 003769FC 10000526 */   addiu     $a1, $s0, 0x10
     /* 276B80 00376A00 85004010 */  beqz       $v0, .L00376C18
     /* 276B84 00376A04 0000A28F */   lw        $v0, 0x0($sp)
@@ -321,7 +321,7 @@ glabel func_00376670
     /* 276C7C 00376AFC 2B104300 */  sltu       $v0, $v0, $v1
     /* 276C80 00376B00 05004014 */  bnez       $v0, .L00376B18
     /* 276C84 00376B04 2D200002 */   daddu     $a0, $s0, $zero
-    /* 276C88 00376B08 78250E0C */  jal        func_003895E0
+    /* 276C88 00376B08 78250E0C */  jal        _rpWorldFindBBox
     /* 276C8C 00376B0C 50000526 */   addiu     $a1, $s0, 0x50
     /* 276C90 00376B10 0E000010 */  b          .L00376B4C
     /* 276C94 00376B14 2D200002 */   daddu     $a0, $s0, $zero
@@ -340,7 +340,7 @@ glabel func_00376670
     /* 276CC4 00376B44 600004B6 */  sdr        $a0, 0x60($s0)
     /* 276CC8 00376B48 2D200002 */  daddu      $a0, $s0, $zero
   .L00376B4C:
-    /* 276CCC 00376B4C A8250E0C */  jal        func_003896A0
+    /* 276CCC 00376B4C A8250E0C */  jal        _rpWorldSetupSectorBoundingBoxes
     /* 276CD0 00376B50 2D880000 */   daddu     $s1, $zero, $zero
     /* 276CD4 00376B54 2D200002 */  daddu      $a0, $s0, $zero
     /* 276CD8 00376B58 3E280E0C */  jal        RpWorldSetSectorRenderCallBack
@@ -392,7 +392,7 @@ glabel func_00376670
     /* 276D80 00376C00 DAE10C0C */  jal        _rwPluginRegistryInvokeRights
     /* 276D84 00376C04 2D300002 */   daddu     $a2, $s0, $zero
   .L00376C08:
-    /* 276D88 00376C08 C0260E0C */  jal        func_00389B00
+    /* 276D88 00376C08 C0260E0C */  jal        RpWorldUnlock
     /* 276D8C 00376C0C 2D200002 */   daddu     $a0, $s0, $zero
     /* 276D90 00376C10 04004014 */  bnez       $v0, .L00376C24
     /* 276D94 00376C14 2D100002 */   daddu     $v0, $s0, $zero

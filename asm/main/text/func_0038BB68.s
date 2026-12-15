@@ -28,7 +28,7 @@ glabel func_0038BB68
     /* 28BD24 0038BBA4 0000448C */  lw         $a0, 0x0($v0)
     /* 28BD28 0038BBA8 15008010 */  beqz       $a0, .L0038BC00
     /* 28BD2C 0038BBAC 2D104002 */   daddu     $v0, $s2, $zero
-    /* 28BD30 0038BBB0 E8270E0C */  jal        func_00389FA0
+    /* 28BD30 0038BBB0 E8270E0C */  jal        RpWorldForAllWorldSectors
     /* 28BD34 0038BBB4 00000000 */   nop
     /* 28BD38 0038BBB8 11004014 */  bnez       $v0, .L0038BC00
     /* 28BD3C 0038BBBC 2D104002 */   daddu     $v0, $s2, $zero

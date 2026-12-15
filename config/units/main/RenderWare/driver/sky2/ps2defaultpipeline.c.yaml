@@ -4,6 +4,6 @@ matched:
 - SkyGetPlatformAtomicPipeline
 - SkyGetPlatformMaterialPipeline
 - SkyGetPlatformSectorPipeline
-- func_00397120
-- func_00397140
-- func_00397160
+- _rpDestroyPlatformAtomicPipelines
+- _rpDestroyPlatformMaterialPipelines
+- _rpDestroyPlatformWorldSectorPipelines

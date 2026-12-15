@@ -27,7 +27,6 @@ typedef struct RpGeometryChunkInfo
     RwInt32 numMorphTargets;
 } RpGeometryChunkInfo;
 
-extern RwInt32 func_0037E5E0(RpMaterialList *list, RpMaterial *material);
 extern RwInt32 _rwPluginRegistryAddPlgnStrmlwysCB(RwPluginRegistry *registry, RwUInt32 id,
                                                  RwPluginDataChunkAlwaysCallBack callback);
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 id);
@@ -57,7 +56,7 @@ RpGeometry *RpGeometryTriangleSetMaterial(RpGeometry *geometry, RpTriangle *tria
         index = _rpMaterialListFindMaterialIndex(&geometry->matList, material);
         if (index < 0)
         {
-            index = func_0037E5E0(&geometry->matList, material);
+            index = _rpMaterialListAppendMaterial(&geometry->matList, material);
             if (index < 0)
             {
                 return NULL;

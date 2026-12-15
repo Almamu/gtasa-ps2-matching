@@ -96,7 +96,7 @@ glabel RpWorldDestroy
     /* 289128 00388FA8 2D200002 */  daddu      $a0, $s0, $zero
     /* 28912C 00388FAC 00000000 */  nop
   .L00388FB0:
-    /* 289130 00388FB0 D62F0E0C */  jal        func_0038BF58
+    /* 289130 00388FB0 D62F0E0C */  jal        _rpTieDestroy
     /* 289134 00388FB4 0000108E */   lw        $s0, 0x0($s0)
     /* 289138 00388FB8 FDFF1216 */  bne        $s0, $s2, .L00388FB0
     /* 28913C 00388FBC 2D200002 */   daddu     $a0, $s0, $zero
@@ -106,7 +106,7 @@ glabel RpWorldDestroy
     /* 289148 00388FC8 6000043C */   lui       $a0, %hi(sectorTKList)
     /* 28914C 00388FCC 2D200002 */  daddu      $a0, $s0, $zero
   .L00388FD0:
-    /* 289150 00388FD0 F62F0E0C */  jal        func_0038BFD8
+    /* 289150 00388FD0 F62F0E0C */  jal        _rpLightTieDestroy
     /* 289154 00388FD4 0000108E */   lw        $s0, 0x0($s0)
     /* 289158 00388FD8 FDFF1356 */  bnel       $s0, $s3, .L00388FD0
     /* 28915C 00388FDC 2D200002 */   daddu     $a0, $s0, $zero
@@ -141,13 +141,13 @@ glabel RpWorldDestroy
   .L00389048:
     /* 2891C8 00389048 04008050 */  beql       $a0, $zero, .L0038905C
     /* 2891CC 0038904C 0C00248E */   lw        $a0, 0xC($s1)
-    /* 2891D0 00389050 FA250E0C */  jal        func_003897E8
+    /* 2891D0 00389050 FA250E0C */  jal        _rpWorldSectorDestroyRecurse
     /* 2891D4 00389054 00000000 */   nop
     /* 2891D8 00389058 0C00248E */  lw         $a0, 0xC($s1)
   .L0038905C:
     /* 2891DC 0038905C 04008050 */  beql       $a0, $zero, .L00389070
     /* 2891E0 00389060 A812C426 */   addiu     $a0, $s6, %lo(worldTKList)
-    /* 2891E4 00389064 FA250E0C */  jal        func_003897E8
+    /* 2891E4 00389064 FA250E0C */  jal        _rpWorldSectorDestroyRecurse
     /* 2891E8 00389068 00000000 */   nop
   .L0038906C:
     /* 2891EC 0038906C A812C426 */  addiu      $a0, $s6, %lo(worldTKList)

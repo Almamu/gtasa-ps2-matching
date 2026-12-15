@@ -125,7 +125,7 @@ glabel func_0037B3B0
     /* 27B6D4 0037B554 20002426 */  addiu      $a0, $s1, 0x20
     /* 27B6D8 0037B558 6000123C */  lui        $s2, %hi(geometryTKList)
   .L0037B55C:
-    /* 27B6DC 0037B55C 9EFC0D0C */  jal        func_0037F278
+    /* 27B6DC 0037B55C 9EFC0D0C */  jal        _rpMaterialListStreamGetSize
     /* 27B6E0 0037B560 18001026 */   addiu     $s0, $s0, 0x18
     /* 27B6E4 0037B564 20124426 */  addiu      $a0, $s2, %lo(geometryTKList)
     /* 27B6E8 0037B568 2D282002 */  daddu      $a1, $s1, $zero

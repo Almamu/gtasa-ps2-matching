@@ -1288,12 +1288,18 @@ DestroyDebugFont__Fv = 0x00110490; // type:func
 RpTieSetFreeListCreateParams = 0x0038B248; // type:func
 RpLightTieSetFreeListCreateParams = 0x0038B258; // type:func
 RpWorldRemoveCamera = 0x0038B268; // type:func
+_rpTieDestroy = 0x0038BF58; // type:func
+_rpLightTieDestroy = 0x0038BFD8; // type:func
 RpWorldDestroy = 0x00388E80; // type:func
 worldTKList = 0x006012A8; // size:0x18
 RpWorldValidatePlugins = 0x0038A2E8; // type:func
 _rpWorldPipeAttach = 0x0038DAA8; // type:func
+_rpCreatePlatformMaterialPipelines = 0x00396FA0; // type:func
+_rpCreatePlatformWorldSectorPipelines = 0x00397020; // type:func
+_rpCreatePlatformAtomicPipelines = 0x003970A0; // type:func
 _rpWorldRegisterWorld = 0x00389BE0; // type:func
 _rpWorldUnregisterWorld = 0x00389C70; // type:func
+RpWorldUnlock = 0x00389B00; // type:func
 RpWorldGetSectorRenderCallBack = 0x0038A118; // type:func
 binWorldModule = 0x0066C378; // size:0x8
 
@@ -1490,6 +1496,7 @@ _rpMaterialListDeinitialize = 0x0037F010; // type:func
 _rpMaterialListAlloc = 0x0037F128; // type:func
 _rpMaterialListGetMaterial = 0x0037F158; // type:func
 _rpMaterialListSetSize = 0x0037F170; // type:func
+_rpMaterialListAppendMaterial = 0x0037E5E0; // type:func
 
 // RenderWare material module.
 _rpMaterialClose = 0x0037DDA8; // type:func
