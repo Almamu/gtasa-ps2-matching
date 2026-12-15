@@ -81,6 +81,11 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   in `config/symbol_addrs.txt`), so they can be replaced when the real one turns up.
 - Do not use inline assembly blocks in C or C++. Use C/C++ or compiler intrinsics. If an assembly block is required to
   reproduce the original output, open a GitHub issue to replace it and mark the block with `TODO(#<issue>)`.
+  Exceptions:
+  - The SDK's and RenderWare's own asm macros (`DI()`/`EI()` from `eekernel.h`, `MAKE128`) are used as they are.
+  - A function the original wrote in assembly may stay assembly, as inline asm or in a separate `.s` file, when
+    there's solid evidence for it: instructions gcc and Metrowerks never emit (`addi` on `$at`), or spimdisasm
+    flagging it as handwritten. A comment states the evidence; no issue is needed.
 - Write matching code in the style a developer of the original game would plausibly use. Avoid artificial code
   patterns that only steer the compiler. If a workaround is required to reproduce the original output, explain the
   compiler behavior it addresses, open a GitHub issue to replace it, and mark the workaround with `TODO(#<issue>)`.
