@@ -197,7 +197,7 @@ enum
 #define WATER_SUN_DIR 0.577f  // real name unknown
 // the sea bed's vertex grey and texture repeats per block. Real names unknown: Android has the literals
 #define WATER_SEABED_GREY 80  // real name unknown
-#define WATER_SEABED_TEXTURE_SCALE 8.0f  // real name unknown
+#define WATER_SEABED_TEXTURE_SCALE 6.0f  // real name unknown: PC and Android have 8.0f
 // ScanThroughBlocks' frustum: the far plane's four corners and the camera
 #define WATER_FRUSTUM_POINTS 5  // real name unknown
 // RenderBoatWakes: a wake fades out between these distances from the camera, and in over its first points; a segment's
