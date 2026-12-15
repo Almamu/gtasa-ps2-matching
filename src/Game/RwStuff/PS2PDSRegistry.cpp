@@ -140,6 +140,7 @@ extern "C" PS2PipelineRegistry *func_003C19E8(PS2PipelineRegistry *pRegistry, PS
 {
     PS2PipelineRegistration *pEntry;
     RwUInt32 i;
+    RwError error;
 
     for (i = 0; i < pRegistry->count; ++i)
     {
@@ -206,7 +207,8 @@ extern "C" PS2PipelineRegistry *func_003C19E8(PS2PipelineRegistry *pRegistry, PS
 }
 
 // Build every registered pipeline, the material ones first, as the first engine instance opens (0x003C1BF0).
-// Not matched yet: the PS2 adds each entry's offset to the entries (addu s0, s3, v0), this the other way round.
+// Each loop tests the entry in place before taking its address: indexed in a load, the entry's offset comes first in
+// the add (addu s0, s3, v0 at 0x003C1C2C), where an address taken up front adds it to the entries.
 extern "C" PS2PipelineRegistry *func_003C1BF0(PS2PipelineRegistry *pRegistry)
 {
     PS2PipelineRegistration *pEntry;
@@ -214,9 +216,9 @@ extern "C" PS2PipelineRegistry *func_003C1BF0(PS2PipelineRegistry *pRegistry)
 
     for (i = 0; i < pRegistry->count; ++i)
     {
-        pEntry = &pRegistry->entries[i];
-        if (pEntry->definitionType == 1)
+        if (pRegistry->entries[i].definitionType == 1)
         {
+            pEntry = &pRegistry->entries[i];
             pEntry->pPipeline = func_003C1F30((PS2DefaultMaterialPipelineDefinition *)pEntry->pDefinition);
             pEntry->pPipeline->pluginData = pEntry->pipelineId;
         }
@@ -224,15 +226,16 @@ extern "C" PS2PipelineRegistry *func_003C1BF0(PS2PipelineRegistry *pRegistry)
 
     for (i = 0; i < pRegistry->count; ++i)
     {
-        pEntry = &pRegistry->entries[i];
-        if (pEntry->definitionType == 2)
+        if (pRegistry->entries[i].definitionType == 2)
         {
+            pEntry = &pRegistry->entries[i];
             PS2AtomicPipelineDefinition *pDefinition = (PS2AtomicPipelineDefinition *)pEntry->pDefinition;
-            if (pEntry->materialPipelineId)
+            RwUInt32 materialPipelineId = pEntry->materialPipelineId;
+            if (materialPipelineId)
             {
                 for (j = 0; j < pRegistry->count; ++j)
                 {
-                    if (pEntry->materialPipelineId == pRegistry->entries[j].pipelineId)
+                    if (materialPipelineId == pRegistry->entries[j].pipelineId)
                     {
                         pDefinition->pMaterialPipeline = pRegistry->entries[j].pPipeline;
                         break;
