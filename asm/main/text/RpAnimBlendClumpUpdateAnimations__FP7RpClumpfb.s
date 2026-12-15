@@ -292,7 +292,7 @@ glabel RpAnimBlendClumpUpdateAnimations__FP7RpClumpfb
     /* 2EAC 00102D2C 10002134 */  ori        $at, $at, (0x70000010 & 0xFFFF)
     /* 2EB0 00102D30 C0100200 */  sll        $v0, $v0, 3
     /* 2EB4 00102D34 C000A527 */  addiu      $a1, $sp, 0xC0
-    /* 2EB8 00102D38 D014040C */  jal        func_00105340
+    /* 2EB8 00102D38 D014040C */  jal        FrameUpdateCallBackCompressedNonSkinned__FP18AnimBlendFrameDataPv
     /* 2EBC 00102D3C 21204100 */   addu      $a0, $v0, $at
     /* 2EC0 00102D40 01003126 */  addiu      $s1, $s1, 0x1
     /* 2EC4 00102D44 2A103202 */  slt        $v0, $s1, $s2
@@ -356,7 +356,7 @@ glabel RpAnimBlendClumpUpdateAnimations__FP7RpClumpfb
     /* 2F88 00102E08 10002134 */  ori        $at, $at, (0x70000010 & 0xFFFF)
     /* 2F8C 00102E0C C0100200 */  sll        $v0, $v0, 3
     /* 2F90 00102E10 C000A527 */  addiu      $a1, $sp, 0xC0
-    /* 2F94 00102E14 9C11040C */  jal        func_00104670
+    /* 2F94 00102E14 9C11040C */  jal        FrameUpdateCallBackNonSkinned__FP18AnimBlendFrameDataPv
     /* 2F98 00102E18 21204100 */   addu      $a0, $v0, $at
     /* 2F9C 00102E1C 01003126 */  addiu      $s1, $s1, 0x1
     /* 2FA0 00102E20 2A103202 */  slt        $v0, $s1, $s2

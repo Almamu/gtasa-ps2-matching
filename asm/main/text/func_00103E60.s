@@ -25,7 +25,7 @@ glabel func_00103E60
     /* 4010 00103E90 0C00638C */  lw         $v1, 0xC($v1)
     /* 4014 00103E94 05006010 */  beqz       $v1, .L00103EAC
     /* 4018 00103E98 00000000 */   nop
-    /* 401C 00103E9C 7410040C */  jal        func_001041D0
+    /* 401C 00103E9C 7410040C */  jal        FrameUpdateCallBackWithVelocityExtractionCompressedSkinned__FP18AnimBlendFrameDataPv
     /* 4020 00103EA0 00000000 */   nop
     /* 4024 00103EA4 C2000010 */  b          .L001041B0
     /* 4028 00103EA8 4000BFDF */   ld        $ra, 0x40($sp)

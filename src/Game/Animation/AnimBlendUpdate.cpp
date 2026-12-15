@@ -19,6 +19,13 @@
 // The numbers left bare in this file (#4452): the root keyframe's height adjustment between -0.8f and -0.4f (its
 // 2.5f and 2.0f), as Android has them
 
+// Every frame callback's inlined CQuaternion::Normalise sums its squares unfused (mul, mul, mul, add, mul, add, add,
+// up to 0x1048cc) where Metrowerks otherwise uses the float accumulator (mula/madd), hence the pragma. TODO(#1454): the
+// game fuses DotProduct's sum in the same functions (0x1031f8), so the setting can't be the original's; no source
+// shape of Normalise found keeps it unfused with the accumulator on (separate `+=` statements give the right
+// instructions in other registers)
+#pragma usefloatacc off
+
 void CAnimBlendAssociation::UpdateTimeStep(float fTimeStep, float oneOverTotalTime)
 {
     if (IsFlagSet(ABA_FLAG_ISPLAYING))
@@ -118,18 +125,21 @@ struct AnimBlendUpdateData
 
 static CAnimBlendClumpData *gpAnimBlendClump;
 
-static void FrameUpdateCallBackSkinned(AnimBlendFrameData *pFrameData, void *pData);
+// The frame callbacks are global (PC's are static) so that their code is placed by their own names: the game has no
+// matched caller of most of them yet (RpAnimBlendClumpUpdateAnimations isn't), which is how a static one is placed.
+// TODO(#1455): make them static again once tools/auto-match.py can place a static function with no matched caller
+void FrameUpdateCallBackSkinned(AnimBlendFrameData *pFrameData, void *pData);
 // The PS2 clump updater calls this callback directly (0x00102E68).
 void FrameUpdateCallBackOffscreen(AnimBlendFrameData *pFrameData, void *pData);
 void FrameUpdateCallBackWithVelocityExtractionSkinned(AnimBlendFrameData *pFrameData, void *pData);
-static void FrameUpdateCallBackWith3dVelocityExtractionSkinned(AnimBlendFrameData *pFrameData, void *pData);
-static void FrameUpdateCallBackCompressedSkinned(AnimBlendFrameData *pFrameData, void *pData);
-static void FrameUpdateCallBackWithVelocityExtractionCompressedSkinned(AnimBlendFrameData *pFrameData, void *pData);
-static void FrameUpdateCallBackNonSkinned(AnimBlendFrameData *pFrameData, void *pData);
-static void FrameUpdateCallBackWithVelocityExtractionNonSkinned(AnimBlendFrameData *pFrameData, void *pData);
-static void FrameUpdateCallBackWith3dVelocityExtractionNonSkinned(AnimBlendFrameData *pFrameData, void *pData);
-static void FrameUpdateCallBackCompressedNonSkinned(AnimBlendFrameData *pFrameData, void *pData);
-static void FrameUpdateCallBackWithVelocityExtractionCompressedNonSkinned(AnimBlendFrameData *pFrameData, void *pData);
+void FrameUpdateCallBackWith3dVelocityExtractionSkinned(AnimBlendFrameData *pFrameData, void *pData);
+void FrameUpdateCallBackCompressedSkinned(AnimBlendFrameData *pFrameData, void *pData);
+void FrameUpdateCallBackWithVelocityExtractionCompressedSkinned(AnimBlendFrameData *pFrameData, void *pData);
+void FrameUpdateCallBackNonSkinned(AnimBlendFrameData *pFrameData, void *pData);
+void FrameUpdateCallBackWithVelocityExtractionNonSkinned(AnimBlendFrameData *pFrameData, void *pData);
+void FrameUpdateCallBackWith3dVelocityExtractionNonSkinned(AnimBlendFrameData *pFrameData, void *pData);
+void FrameUpdateCallBackCompressedNonSkinned(AnimBlendFrameData *pFrameData, void *pData);
+void FrameUpdateCallBackWithVelocityExtractionCompressedNonSkinned(AnimBlendFrameData *pFrameData, void *pData);
 void RpAnimBlendNodeUpdateKeyframes(AnimBlendFrameData *pFrameData, AnimBlendUpdateData *pAnimBlendUpdateData,
                                            int32 numBones);
 
@@ -248,7 +258,7 @@ void RpAnimBlendNodeUpdateKeyframes(AnimBlendFrameData *pFrameData, AnimBlendUpd
     }
 }
 
-static void FrameUpdateCallBackSkinned(AnimBlendFrameData *pFrameData, void *pData)
+void FrameUpdateCallBackSkinned(AnimBlendFrameData *pFrameData, void *pData)
 {
     if ((pFrameData->Flags & ANIMFRAME_VELOCITY_EXTRACTION) && gpAnimBlendClump->GetVelocityPtr())
     {
@@ -261,9 +271,9 @@ static void FrameUpdateCallBackSkinned(AnimBlendFrameData *pFrameData, void *pDa
 
     AnimBlendUpdateData *pAnimBlendUpdateData = (AnimBlendUpdateData *)pData;
     RpHAnimBlendInterpFrame *pStdKeyFrame = pFrameData->pStdKeyFrame;
-    // the PS2 (0x103080) has tempTrans below vec and tempQuat below quat on the stack, and inlines the scaled
-    // translation's product (blend first) and the posn terms' (posn first). Still off there: Normalise's sum is
-    // unfused on the PS2 (mul, mul, mul, add, mul, add, add), where ours is mula/madd
+    // NONMATCHING (TODO(#1454)): with `usefloatacc off` (see the top of the file) DotProduct's sum is unfused here,
+    // where the game's (0x1031f8) is mula/madd/adda/madd; the same goes for the velocity extraction (0x1035f8) and
+    // compressed (0x103fbc) copies. Everything else matches
     CVector vec, tempTrans(0.0f, 0.0f, 0.0f);
     CQuaternion quat, tempQuat(0.0f, 0.0f, 0.0f, 0.0f);
     float blendWithTrans = 0.0f;
@@ -329,8 +339,8 @@ void FrameUpdateCallBackWithVelocityExtractionSkinned(AnimBlendFrameData *pFrame
     AnimBlendUpdateData *pAnimBlendUpdateData = (AnimBlendUpdateData *)pData;
     CVector translationBefore(0.0f, 0.0f, 0.0f), translationAfter(0.0f, 0.0f, 0.0f);
     CVector endTrans(0.0f, 0.0f, 0.0f);
-    CVector vec(0.0f, 0.0f, 0.0f), tempTrans;
-    CQuaternion quat(0.0f, 0.0f, 0.0f, 0.0f), tempQuat;
+    CVector tempTrans, vec(0.0f, 0.0f, 0.0f);
+    CQuaternion tempQuat, quat(0.0f, 0.0f, 0.0f, 0.0f);
     bool hasLooped = false;
     float partialBlend = 0.0f;
 
@@ -427,7 +437,7 @@ void FrameUpdateCallBackWithVelocityExtractionSkinned(AnimBlendFrameData *pFrame
         if (!(pStdKeyFrame->t.z < -0.8f))
         {
             if (pStdKeyFrame->t.z < -0.4f)
-                pStdKeyFrame->t.z += (pStdKeyFrame->t.z * 2.5f + 2.0f) * pFrameData->posn.z;
+                pStdKeyFrame->t.z += pFrameData->posn.z * (pStdKeyFrame->t.z * 2.5f + 2.0f);
             else
                 pStdKeyFrame->t.z += pFrameData->posn.z;
         }
@@ -436,7 +446,7 @@ void FrameUpdateCallBackWithVelocityExtractionSkinned(AnimBlendFrameData *pFrame
     }
 }
 
-static void FrameUpdateCallBackWith3dVelocityExtractionSkinned(AnimBlendFrameData *pFrameData, void *pData)
+void FrameUpdateCallBackWith3dVelocityExtractionSkinned(AnimBlendFrameData *pFrameData, void *pData)
 {
     AnimBlendUpdateData *pAnimBlendUpdateData = (AnimBlendUpdateData *)pData;
     RpHAnimBlendInterpFrame *pStdKeyFrame = pFrameData->pStdKeyFrame;
@@ -444,8 +454,8 @@ static void FrameUpdateCallBackWith3dVelocityExtractionSkinned(AnimBlendFrameDat
     float partialBlend = 0.0f;
     CVector translationBefore(0.0f, 0.0f, 0.0f), translationAfter(0.0f, 0.0f, 0.0f);
     CVector endTrans(0.0f, 0.0f, 0.0f);
-    CVector vec(0.0f, 0.0f, 0.0f), tempTrans;
-    CQuaternion quat(0.0f, 0.0f, 0.0f, 0.0f), tempQuat;
+    CVector tempTrans, vec(0.0f, 0.0f, 0.0f);
+    CQuaternion tempQuat, quat(0.0f, 0.0f, 0.0f, 0.0f);
     bool hasLooped = false;
 
     if (pAnimBlendUpdateData->includePartial)
@@ -525,7 +535,7 @@ static void FrameUpdateCallBackWith3dVelocityExtractionSkinned(AnimBlendFrameDat
     }
 }
 
-static void FrameUpdateCallBackCompressedSkinned(AnimBlendFrameData *pFrameData, void *pData)
+void FrameUpdateCallBackCompressedSkinned(AnimBlendFrameData *pFrameData, void *pData)
 {
     if ((pFrameData->Flags & ANIMFRAME_VELOCITY_EXTRACTION) && gpAnimBlendClump->GetVelocityPtr())
     {
@@ -535,8 +545,8 @@ static void FrameUpdateCallBackCompressedSkinned(AnimBlendFrameData *pFrameData,
 
     AnimBlendUpdateData *pAnimBlendUpdateData = (AnimBlendUpdateData *)pData;
     RpHAnimBlendInterpFrame *pStdKeyFrame = pFrameData->pStdKeyFrame;
-    CVector tempTrans(0.0f, 0.0f, 0.0f), vec;
-    CQuaternion tempQuat(0.0f, 0.0f, 0.0f, 0.0f), quat;
+    CVector vec, tempTrans(0.0f, 0.0f, 0.0f);
+    CQuaternion quat, tempQuat(0.0f, 0.0f, 0.0f, 0.0f);
     float blendWithTrans = 0.0f;
     float partialBlend = 0.0f;
 
@@ -581,14 +591,14 @@ static void FrameUpdateCallBackCompressedSkinned(AnimBlendFrameData *pFrameData,
 
     if (!(pFrameData->Flags & ANIMFRAME_IGNORE_TRANSLATION))
     {
-        pStdKeyFrame->t = tempTrans * blendWithTrans;
-        pStdKeyFrame->t.x += (1.0f - blendWithTrans) * pFrameData->posn.x;
-        pStdKeyFrame->t.y += (1.0f - blendWithTrans) * pFrameData->posn.y;
-        pStdKeyFrame->t.z += (1.0f - blendWithTrans) * pFrameData->posn.z;
+        pStdKeyFrame->t = blendWithTrans * tempTrans;
+        pStdKeyFrame->t.x += pFrameData->posn.x * (1.0f - blendWithTrans);
+        pStdKeyFrame->t.y += pFrameData->posn.y * (1.0f - blendWithTrans);
+        pStdKeyFrame->t.z += pFrameData->posn.z * (1.0f - blendWithTrans);
     }
 }
 
-static void FrameUpdateCallBackWithVelocityExtractionCompressedSkinned(AnimBlendFrameData *pFrameData, void *pData)
+void FrameUpdateCallBackWithVelocityExtractionCompressedSkinned(AnimBlendFrameData *pFrameData, void *pData)
 {
     AnimBlendUpdateData *pAnimBlendUpdateData = (AnimBlendUpdateData *)pData;
     RpHAnimBlendInterpFrame *pStdKeyFrame = pFrameData->pStdKeyFrame;
@@ -596,8 +606,8 @@ static void FrameUpdateCallBackWithVelocityExtractionCompressedSkinned(AnimBlend
     float partialBlend = 0.0f;
     CVector translationBefore(0.0f, 0.0f, 0.0f), translationAfter(0.0f, 0.0f, 0.0f);
     CVector endTrans(0.0f, 0.0f, 0.0f);
-    CVector vec(0.0f, 0.0f, 0.0f), tempTrans;
-    CQuaternion quat(0.0f, 0.0f, 0.0f, 0.0f), tempQuat;
+    CVector tempTrans, vec(0.0f, 0.0f, 0.0f);
+    CQuaternion tempQuat, quat(0.0f, 0.0f, 0.0f, 0.0f);
     bool hasLooped = false;
 
     if (pAnimBlendUpdateData->includePartial)
@@ -674,7 +684,7 @@ static void FrameUpdateCallBackWithVelocityExtractionCompressedSkinned(AnimBlend
     }
 }
 
-static void FrameUpdateCallBackNonSkinned(AnimBlendFrameData *pFrameData, void *pData)
+void FrameUpdateCallBackNonSkinned(AnimBlendFrameData *pFrameData, void *pData)
 {
     if ((pFrameData->Flags & ANIMFRAME_VELOCITY_EXTRACTION) && gpAnimBlendClump->GetVelocityPtr())
     {
@@ -699,6 +709,10 @@ static void FrameUpdateCallBackNonSkinned(AnimBlendFrameData *pFrameData, void *
     CVector tempTrans(0.0f, 0.0f, 0.0f);
     CQuaternion tempQuat(0.0f, 0.0f, 0.0f, 0.0f);
     float blendWithTrans = 0.0f;
+    // A prefetch of the matrix the callback writes: pref is in the game only here, in the compressed copy and in
+    // RpAnimBlendClumpUpdateAnimations (0x104708, 0x1053bc, 0x102a00), which Metrowerks never emits by itself
+    // (`#pragma prefetch on` adds none), so the source asked for it: MSL's own __PREFETCH (__config.h) is this asm
+    asm(pref 0, 0(pMatrix));
 
     if (((AnimBlendUpdateData *)pData)->includePartial)
     {
@@ -742,11 +756,9 @@ static void FrameUpdateCallBackNonSkinned(AnimBlendFrameData *pFrameData, void *
         pMatrix->pos.y += pFrameData->posn.y * (1.0f - blendWithTrans);
         pMatrix->pos.z += pFrameData->posn.z * (1.0f - blendWithTrans);
     }
-
-    RwMatrixUpdate(pMatrix);
 }
 
-static void FrameUpdateCallBackWithVelocityExtractionNonSkinned(AnimBlendFrameData *pFrameData, void *pData)
+void FrameUpdateCallBackWithVelocityExtractionNonSkinned(AnimBlendFrameData *pFrameData, void *pData)
 {
     RwFrame *pFrame = pFrameData->pFrame;
     RwMatrix *pMatrix = RwFrameGetMatrix(pFrame);
@@ -842,11 +854,9 @@ static void FrameUpdateCallBackWithVelocityExtractionNonSkinned(AnimBlendFrameDa
         tempTrans.y -= translationAfter.y;
         *RwMatrixGetPos(pMatrix) = tempTrans;
     }
-
-    RwMatrixUpdate(pMatrix);
 }
 
-static void FrameUpdateCallBackWith3dVelocityExtractionNonSkinned(AnimBlendFrameData *pFrameData, void *pData)
+void FrameUpdateCallBackWith3dVelocityExtractionNonSkinned(AnimBlendFrameData *pFrameData, void *pData)
 {
     RwFrame *pFrame = pFrameData->pFrame;
     RwMatrix *pMatrix = RwFrameGetMatrix(pFrame);
@@ -930,11 +940,9 @@ static void FrameUpdateCallBackWith3dVelocityExtractionNonSkinned(AnimBlendFrame
         pMatrix->pos.y += pFrameData->posn.y;
         pMatrix->pos.z += pFrameData->posn.z;
     }
-
-    RwMatrixUpdate(pMatrix);
 }
 
-static void FrameUpdateCallBackCompressedNonSkinned(AnimBlendFrameData *pFrameData, void *pData)
+void FrameUpdateCallBackCompressedNonSkinned(AnimBlendFrameData *pFrameData, void *pData)
 {
     if ((pFrameData->Flags & ANIMFRAME_VELOCITY_EXTRACTION) && gpAnimBlendClump->GetVelocityPtr())
     {
@@ -952,6 +960,10 @@ static void FrameUpdateCallBackCompressedNonSkinned(AnimBlendFrameData *pFrameDa
     CVector tempTrans(0.0f, 0.0f, 0.0f);
     CQuaternion tempQuat(0.0f, 0.0f, 0.0f, 0.0f);
     float blendWithTrans = 0.0f;
+    // A prefetch of the matrix the callback writes: pref is in the game only here, in the compressed copy and in
+    // RpAnimBlendClumpUpdateAnimations (0x104708, 0x1053bc, 0x102a00), which Metrowerks never emits by itself
+    // (`#pragma prefetch on` adds none), so the source asked for it: MSL's own __PREFETCH (__config.h) is this asm
+    asm(pref 0, 0(pMatrix));
 
     if (((AnimBlendUpdateData *)pData)->includePartial)
     {
@@ -995,11 +1007,9 @@ static void FrameUpdateCallBackCompressedNonSkinned(AnimBlendFrameData *pFrameDa
         pMatrix->pos.y += pFrameData->posn.y * (1.0f - blendWithTrans);
         pMatrix->pos.z += pFrameData->posn.z * (1.0f - blendWithTrans);
     }
-
-    RwMatrixUpdate(pMatrix);
 }
 
-static void FrameUpdateCallBackWithVelocityExtractionCompressedNonSkinned(AnimBlendFrameData *pFrameData, void *pData)
+void FrameUpdateCallBackWithVelocityExtractionCompressedNonSkinned(AnimBlendFrameData *pFrameData, void *pData)
 {
     RwFrame *pFrame = pFrameData->pFrame;
     RwMatrix *pMatrix = RwFrameGetMatrix(pFrame);
@@ -1083,8 +1093,6 @@ static void FrameUpdateCallBackWithVelocityExtractionCompressedNonSkinned(AnimBl
         pMatrix->pos.y += pFrameData->posn.y;
         pMatrix->pos.z += pFrameData->posn.z;
     }
-
-    RwMatrixUpdate(pMatrix);
 }
 
 CAnimBlendAssociation *RpAnimBlendClumpGetFirstAssociation(RpClump *pClump)
