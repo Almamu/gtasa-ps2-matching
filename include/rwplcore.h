@@ -33,6 +33,14 @@ typedef __int128 RwInt128;
 #ifndef FALSE
 #define FALSE 0
 #endif
+/* RenderWare's statement macros are MACRO_START { ... } MACRO_STOP: a do-while(0), which ee-gcc keeps a loop note
+   for (a scheduling barrier, and the aligned label after a block) */
+#ifndef MACRO_START
+#define MACRO_START do
+#endif
+#ifndef MACRO_STOP
+#define MACRO_STOP while (0)
+#endif
 #define RWFORCEENUMSIZEINT ((RwInt32)((~((RwUInt32)0)) >> 1))
 #define RWSTRING(s) (s)
 /* RenderWare's string functions go through its globals' vectors (RWSRCGLOBAL(stringFuncs.vecStrlen), as RenderWare
@@ -105,6 +113,8 @@ typedef struct RwLinkList { RwLLLink link; } RwLinkList;
 typedef struct RwSLLink { struct RwSLLink *next; } RwSLLink;
 typedef struct RwSingleList { RwSLLink link; } RwSingleList;
 
+/* RenderWare 3.6's list macros are comma expressions, not MACRO_START/MACRO_STOP statements: as statements,
+   RwFreeListCreate, RwFrameTranslate, RpClumpAddAtomic and the rest of their users stop matching */
 #define rwLinkListInitialize(list) ((list)->link.next = (RwLLLink *)(list), (list)->link.prev = (RwLLLink *)(list))
 #define rwLinkListEmpty(list) (((list)->link.next) == (&(list)->link))
 #define rwLinkListAddLLLink(list, linkvar) \
@@ -144,8 +154,15 @@ typedef RwObject *(*RwObjectCallBack)(RwObject *object, void *data);
 #define rwObjectGetParent(object) (((const RwObject *)(object))->parent)
 #define rwObjectSetParent(c, p) (((RwObject *)(c))->parent) = (void *)(p)
 #define rwObjectInitialize(o, t, s) \
-    { ((RwObject *)(o))->type = (RwUInt8)(t); ((RwObject *)(o))->subType = (RwUInt8)(s); \
-      ((RwObject *)(o))->flags = 0; ((RwObject *)(o))->privateFlags = 0; ((RwObject *)(o))->parent = NULL; }
+    MACRO_START \
+    { \
+        ((RwObject *)(o))->type = (RwUInt8)(t); \
+        ((RwObject *)(o))->subType = (RwUInt8)(s); \
+        ((RwObject *)(o))->flags = 0; \
+        ((RwObject *)(o))->privateFlags = 0; \
+        ((RwObject *)(o))->parent = NULL; \
+    } \
+    MACRO_STOP
 #define RwObjectGetType(o) rwObjectGetType(o)
 
 /* memory */
@@ -511,30 +528,90 @@ extern RwV3d *RwV3dTransformVector(RwV3d *vectorOut, const RwV3d *vectorIn, cons
 #define RWPLUGINOFFSETCONST(_type, _base, _offset) ((const _type *)((const RwUInt8 *)(_base) + (_offset)))
 // RenderWare's form (rwplcore.h): the diagonal, then the zeros, in this order
 #define RwMatrixSetIdentityMacro(m) \
-    do \
+    MACRO_START \
     { \
         (m)->right.x = (m)->up.y = (m)->at.z = (RwReal)((1.0)); \
         (m)->right.y = (m)->right.z = (m)->up.x = (RwReal)((0.0)); \
         (m)->up.z = (m)->at.x = (m)->at.y = (RwReal)((0.0)); \
         (m)->pos.x = (m)->pos.y = (m)->pos.z = (RwReal)((0.0)); \
         rwMatrixSetFlags((m), rwMatrixGetFlags(m) | (rwMATRIXINTERNALIDENTITY | rwMATRIXTYPEORTHONORMAL)); \
-    } while (0)
+    } \
+    MACRO_STOP
 #define RwMatrixSetIdentity(m) RwMatrixSetIdentityMacro(m)
 
-#define RwV3dAdd(o, a, b) ((o)->x = (a)->x + (b)->x, (o)->y = (a)->y + (b)->y, (o)->z = (a)->z + (b)->z)
-#define RwV3dSub(o, a, b) ((o)->x = (a)->x - (b)->x, (o)->y = (a)->y - (b)->y, (o)->z = (a)->z - (b)->z)
-#define RwV3dScale(o, a, s) ((o)->x = (a)->x * (s), (o)->y = (a)->y * (s), (o)->z = (a)->z * (s))
-#define RwV3dIncrementScaled(o, a, s) ((o)->x += (a)->x * (s), (o)->y += (a)->y * (s), (o)->z += (a)->z * (s))
-#define RwV3dNegate(o, a) ((o)->x = -(a)->x, (o)->y = -(a)->y, (o)->z = -(a)->z)
+/* RenderWare 3.6's vector macros: statements, but for the dot product and assignment */
+#define RwV3dAdd(o, a, b) \
+    MACRO_START \
+    { \
+        (o)->x = (((a)->x) + ((b)->x)); \
+        (o)->y = (((a)->y) + ((b)->y)); \
+        (o)->z = (((a)->z) + ((b)->z)); \
+    } \
+    MACRO_STOP
+#define RwV3dSub(o, a, b) \
+    MACRO_START \
+    { \
+        (o)->x = (((a)->x) - ((b)->x)); \
+        (o)->y = (((a)->y) - ((b)->y)); \
+        (o)->z = (((a)->z) - ((b)->z)); \
+    } \
+    MACRO_STOP
+#define RwV3dScale(o, a, s) \
+    MACRO_START \
+    { \
+        (o)->x = (((a)->x) * ((s))); \
+        (o)->y = (((a)->y) * ((s))); \
+        (o)->z = (((a)->z) * ((s))); \
+    } \
+    MACRO_STOP
+#define RwV3dIncrementScaled(o, a, s) \
+    MACRO_START \
+    { \
+        (o)->x += (((a)->x) * ((s))); \
+        (o)->y += (((a)->y) * ((s))); \
+        (o)->z += (((a)->z) * ((s))); \
+    } \
+    MACRO_STOP
+#define RwV3dNegate(o, a) \
+    MACRO_START \
+    { \
+        (o)->x = -(a)->x; \
+        (o)->y = -(a)->y; \
+        (o)->z = -(a)->z; \
+    } \
+    MACRO_STOP
 #define RwV3dDotProduct(a, b) ((a)->x * (b)->x + (a)->y * (b)->y + (a)->z * (b)->z)
 #define RwV3dCrossProduct(o, a, b) \
-    ((o)->x = (a)->y * (b)->z - (a)->z * (b)->y, (o)->y = (a)->z * (b)->x - (a)->x * (b)->z, \
-     (o)->z = (a)->x * (b)->y - (a)->y * (b)->x)
+    MACRO_START \
+    { \
+        (o)->x = (((a)->y) * ((b)->z)) - (((a)->z) * ((b)->y)); \
+        (o)->y = (((a)->z) * ((b)->x)) - (((a)->x) * ((b)->z)); \
+        (o)->z = (((a)->x) * ((b)->y)) - (((a)->y) * ((b)->x)); \
+    } \
+    MACRO_STOP
 #define RwV3dAssign(o, a) (*(o) = *(a))
 #define RwV2dAssign(o, a) (*(o) = *(a))
-#define RwV2dAdd(o, a, b) ((o)->x = (a)->x + (b)->x, (o)->y = (a)->y + (b)->y)
-#define RwV2dSub(o, a, b) ((o)->x = (a)->x - (b)->x, (o)->y = (a)->y - (b)->y)
-#define RwV2dScale(o, a, s) ((o)->x = (a)->x * (s), (o)->y = (a)->y * (s))
+#define RwV2dAdd(o, a, b) \
+    MACRO_START \
+    { \
+        (o)->x = (((a)->x) + ((b)->x)); \
+        (o)->y = (((a)->y) + ((b)->y)); \
+    } \
+    MACRO_STOP
+#define RwV2dSub(o, a, b) \
+    MACRO_START \
+    { \
+        (o)->x = (((a)->x) - ((b)->x)); \
+        (o)->y = (((a)->y) - ((b)->y)); \
+    } \
+    MACRO_STOP
+#define RwV2dScale(o, a, s) \
+    MACRO_START \
+    { \
+        (o)->x = (((a)->x) * ((s))); \
+        (o)->y = (((a)->y) * ((s))); \
+    } \
+    MACRO_STOP
 #define RwV2dDotProduct(a, b) ((a)->x * (b)->x + (a)->y * (b)->y)
 
 #endif

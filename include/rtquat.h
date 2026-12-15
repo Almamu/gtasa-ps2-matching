@@ -7,10 +7,30 @@
 typedef struct RtQuat { RwV3d imag; RwReal real; } RtQuat;
 
 /* real first, as RenderWare's RtQuatInitMacro (CPhysical::DettachAutoAttachedEntity, 25e2f0) */
-#define RtQuatInit(o, _x, _y, _z, _w) ((o)->real = (_w), (o)->imag.x = (_x), (o)->imag.y = (_y), (o)->imag.z = (_z))
+#define RtQuatInit(o, _x, _y, _z, _w) \
+    MACRO_START \
+    { \
+        (o)->real = ((RwReal)(_w)); \
+        (o)->imag.x = ((RwReal)(_x)); \
+        (o)->imag.y = ((RwReal)(_y)); \
+        (o)->imag.z = ((RwReal)(_z)); \
+    } \
+    MACRO_STOP
 #define RtQuatAssign(o, i) (*(o) = *(i))
-#define RtQuatAdd(o, a, b) (RwV3dAdd(&(o)->imag, &(a)->imag, &(b)->imag), (o)->real = (a)->real + (b)->real)
-#define RtQuatScale(o, i, s) (RwV3dScale(&(o)->imag, &(i)->imag, (s)), (o)->real = (i)->real * (s))
+#define RtQuatAdd(o, a, b) \
+    MACRO_START \
+    { \
+        (o)->real = (a)->real + (b)->real; \
+        RwV3dAdd(&(o)->imag, &(a)->imag, &(b)->imag); \
+    } \
+    MACRO_STOP
+#define RtQuatScale(o, i, s) \
+    MACRO_START \
+    { \
+        (o)->real = (i)->real * (s); \
+        RwV3dScale(&(o)->imag, &(i)->imag, (s)); \
+    } \
+    MACRO_STOP
 #define RtQuatDot(a, b) (RwV3dDotProduct(&(a)->imag, &(b)->imag) + (a)->real * (b)->real)
 #define RtQuatModulusSquared(q) RtQuatDot((q), (q))
 /* RenderWare's macro form of RtQuatReciprocal (IKChain_c::MoveBonesToTarget inlines it, 4f9ff8) */
