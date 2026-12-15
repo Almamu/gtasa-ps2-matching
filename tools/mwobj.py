@@ -264,7 +264,8 @@ def gcc_jump_table_sections(obj: Object, symtab_index: int, section_symbols: dic
 
 
 def gcc_jump_table_references(obj: Object, rel: list[int], symbol: int) -> dict[int, tuple[int, int]] | None:
-    """Map the addends in a code section's paired relocations to their file offsets."""
+    """Map the addends in a code section's paired relocations to their file offsets. One %hi can serve several %lo
+    of the same address (a string literal's `lui` shared by its `addiu` and a load)."""
     section = obj.sections[rel[7]]
     references = {}
     high = None
@@ -275,23 +276,61 @@ def gcc_jump_table_references(obj: Object, rel: list[int], symbol: int) -> dict[
         if not section[2] & SHF_EXECINSTR or place % 4 or place + 4 > section[5]:
             return None
         kind = info & 0xFF
-        if kind == R_MIPS_HI16 and high is None:
-            high = offset
+        if kind == R_MIPS_HI16 and (high is None or high[1]):
+            high = (offset, False)
         elif kind == R_MIPS_LO16 and high is not None:
-            high_place, = struct.unpack_from("<I", obj.data, high)
+            high_place, = struct.unpack_from("<I", obj.data, high[0])
             hi, = struct.unpack_from("<H", obj.data, section[4] + high_place)
             lo, = struct.unpack_from("<h", obj.data, section[4] + place)
-            references[high] = ((hi << 16) + lo, section[4] + high_place)
-            references[offset] = ((hi << 16) + lo, section[4] + place)
-            high = None
+            addend = (hi << 16) + lo
+            if references.setdefault(high[0], (addend, section[4] + high_place))[0] != addend:
+                return None
+            references[offset] = (addend, section[4] + place)
+            high = (high[0], True)
         else:
             return None
-    return references if high is None else None
+    return references if high is None or high[1] else None
+
+
+def gcc_data_end(obj: Object, pool: list[int], start: int, limit: int) -> int:
+    """Where the data a reference starts ends: its bytes up to the next reference, less the zeros after its
+    terminating one (the next literal's alignment, which the game's link may give something else)."""
+    data = obj.data[pool[4] + start:pool[4] + limit]
+    used = len(data.rstrip(b"\0"))
+    return start + min(len(data), used + 1)
+
+
+def gcc_split_pool(obj: Object, rel: list[int] | None, pool_index: int,
+                   groups: list[tuple[int, int, int | None]]) -> list[int]:
+    """Give each group of a pool (start, end, the relocation its words take, or None for plain data) a section of
+    its own over the same bytes; the pool itself is left empty."""
+    pool = obj.sections[pool_index]
+    obj.data += b"\0" * (-len(obj.data) % 4)
+    indices = []
+    for start, end, target in groups:
+        index = len(obj.sections)
+        data = pool.copy()
+        data[4], data[5] = pool[4] + start, end - start
+        data[8] = 4 if target is not None else min(max(pool[8], 1), start & -start or max(pool[8], 1))
+        obj.sections.append(data)
+        if target is not None:
+            records = b"".join(struct.pack("<II", offset, target) for offset in range(0, end - start, 4))
+            rel_section = rel.copy()
+            rel_section[4], rel_section[5], rel_section[7] = len(obj.data), len(records), index
+            obj.data += records
+            obj.sections.append(rel_section)
+        indices.append(index)
+    pool[2], pool[5] = 0, 0
+    if rel is not None:
+        rel[5] = 0
+    return indices
 
 
 def gcc_split_jump_tables(obj: Object, symtab_index: int, section_symbols: dict[int, int],
                           owners: dict[int, list[tuple[int, int]]]) -> tuple[list[int], dict[int, tuple[int, int]]]:
-    """Split a read-only pool of jump tables at the code references that name each table."""
+    """Split a read-only pool of jump tables at the code references that name each table. The pool can also hold
+    the string literals of the functions before each table (relocation-free data, which gets a section per
+    reference too, like Metrowerks' @N literals)."""
     named_data = {section for _, name, info, section, _ in obj.symbols()
                   if name and info & 0xF != STT_SECTION}
     reloc_sections = [rel for rel in obj.sections if rel[1] == SHT_REL and rel[6] == symtab_index
@@ -322,15 +361,20 @@ def gcc_split_jump_tables(obj: Object, symtab_index: int, section_symbols: dict[
             continue
         groups = []
         for start, limit in zip(starts, starts[1:] + [pool[5]]):
-            if start % 4 or not 0 <= start < limit <= pool[5]:
+            if not 0 <= start < limit <= pool[5]:
+                break
+            addresses = sorted(address for address in words if start <= address < limit)
+            if not addresses:
+                groups.append((start, gcc_data_end(obj, pool, start, limit), None))
+                continue
+            if start % 4:
                 break
             code, _, _ = refs_by_start[start][0]
             if (code not in section_symbols or len(owners.get(code, [])) != 1
                     or owners[code][0][1] != 0 or any(owner != code for owner, _, _ in refs_by_start[start])):
                 break
             target = section_symbols[code] << 8 | R_MIPS_32
-            addresses = sorted(address for address in words if start <= address < limit)
-            if not addresses or addresses != list(range(start, addresses[-1] + 4, 4)):
+            if addresses != list(range(start, addresses[-1] + 4, 4)):
                 break
             end = addresses[-1] + 4
             if any(obj.data[pool[4] + end:pool[4] + limit]):
@@ -343,22 +387,44 @@ def gcc_split_jump_tables(obj: Object, symtab_index: int, section_symbols: dict[
         if len(groups) != len(starts):
             continue
 
-        obj.data += b"\0" * (-len(obj.data) % 4)
-        for start, end, target in groups:
-            index = len(obj.sections)
-            data = pool.copy()
-            data[4], data[5], data[8] = pool[4] + start, end - start, 4
-            obj.sections.append(data)
-            records = b"".join(struct.pack("<II", offset, target) for offset in range(0, end - start, 4))
-            rel_section = rel.copy()
-            rel_section[4], rel_section[5], rel_section[7] = len(obj.data), len(records), index
-            obj.data += records
-            obj.sections.append(rel_section)
+        for (start, _, _), index in zip(groups, gcc_split_pool(obj, rel, section, groups)):
             tables.append(index)
             for _, offset, instruction in refs_by_start[start]:
                 loads[offset] = (index, instruction)
-        pool[2], pool[5], rel[5] = 0, 0, 0
     return tables, loads
+
+
+def gcc_split_small_data(obj: Object, symtab_index: int, section_symbols: dict[int, int],
+                         owners: dict[int, list[tuple[int, int]]]) -> tuple[list[int], dict[int, tuple[int, int]]]:
+    """Split EE GCC's plain .sdata (its literals of up to 8 bytes, short strings) at the code's references, a
+    section for each: unlike .rodata's string pool, the game's link can leave gaps between them."""
+    reloc_sections = [rel for rel in obj.sections if rel[1] == SHT_REL and rel[6] == symtab_index
+                      and 0 < rel[7] < obj.shnum]
+    relocated = {rel[7] for rel in reloc_sections if rel[5]}
+    pieces = []
+    loads = {}
+    for section, symbol in section_symbols.items():
+        pool = obj.sections[section]
+        if (section in owners or section in relocated or obj.section_name(section) != ".sdata"
+                or pool[1] != SHT_PROGBITS or not pool[2] & SHF_ALLOC or pool[5] in (0, 4)):
+            continue
+        refs_by_code = [gcc_jump_table_references(obj, code_rel, symbol) for code_rel in reloc_sections]
+        if any(refs is None for refs in refs_by_code):
+            continue
+        refs_by_start = {}
+        for refs in refs_by_code:
+            for offset, (start, instruction) in refs.items():
+                refs_by_start.setdefault(start, []).append((offset, instruction))
+        starts = sorted(refs_by_start)
+        if not starts or starts[0] != 0 or starts[-1] >= pool[5]:
+            continue
+        groups = [(start, gcc_data_end(obj, pool, start, limit), None)
+                  for start, limit in zip(starts, starts[1:] + [pool[5]])]
+        for (start, _, _), index in zip(groups, gcc_split_pool(obj, None, section, groups)):
+            pieces.append(index)
+            for offset, instruction in refs_by_start[start]:
+                loads[offset] = (index, instruction)
+    return pieces, loads
 
 
 def prepare_gcc_object(path: Path) -> None:
@@ -400,6 +466,9 @@ def prepare_gcc_object(path: Path) -> None:
     jump_tables = gcc_jump_table_sections(obj, symtab_index, section_symbols, owners)
     shared_tables, table_loads = gcc_split_jump_tables(obj, symtab_index, section_symbols, owners)
     jump_tables += shared_tables
+    small_pieces, small_loads = gcc_split_small_data(obj, symtab_index, section_symbols, owners)
+    jump_tables += small_pieces
+    table_loads.update(small_loads)
     gp = object_gp(obj)
     literal_loads = gcc_float_literals(obj, symtab_index, section_symbols, owners, gp)
     # Some EE GCC constants are a single word in .sdata with only a section symbol.
