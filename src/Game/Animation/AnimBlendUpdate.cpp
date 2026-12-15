@@ -15,6 +15,8 @@
 // the original's file works out Camera.h and handlingMgr.h's constants at startup (84bef0-84bf90, #383)
 #include "../Core/Camera.h"
 #include "../Vehicles/handlingMgr.h"
+#include <eeregs.h>
+#include <libdma.h>
 
 // The numbers left bare in this file (#4452): the root keyframe's height adjustment between -0.8f and -0.4f (its
 // 2.5f and 2.0f), as Android has them
@@ -26,7 +28,8 @@
 // instructions in other registers)
 #pragma usefloatacc off
 
-void CAnimBlendAssociation::UpdateTimeStep(float fTimeStep, float oneOverTotalTime)
+// inline: the game has no copy of its own, RpAnimBlendClumpUpdateAnimations has it twice (0x102b84, 0x102bc0)
+inline void CAnimBlendAssociation::UpdateTimeStep(float fTimeStep, float oneOverTotalTime)
 {
     if (IsFlagSet(ABA_FLAG_ISPLAYING))
     {
@@ -143,6 +146,41 @@ void FrameUpdateCallBackWithVelocityExtractionCompressedNonSkinned(AnimBlendFram
 void RpAnimBlendNodeUpdateKeyframes(AnimBlendFrameData *pFrameData, AnimBlendUpdateData *pAnimBlendUpdateData,
                                            int32 numBones);
 
+// The scratchpad (SPR) copy RpAnimBlendClumpUpdateAnimations works on: the clump's frame data from its second
+// quadword (the first is the DMA tag that brought it), then each blended association's nodes, each after its own tag
+#define SPR_ADDRESS 0x70000000
+#define SPR_FRAME_DATA ((AnimBlendFrameData *)(SPR_ADDRESS + sizeof(sceDmaTag)))
+
+// The DMA channels' register blocks, VIF0's first (main's rodata at 0x005F7790): toSPR's (9) and fromSPR's (8) for the
+// waits
+struct DmaChannelRegisters;
+extern DmaChannelRegisters *const D_005F7790[];
+
+// Waits for a DMA channel's transfer: CPCOND0 polled with bc0t/bc0f, then the channel's start bit, as CGame::Init1
+// (Init_overlay.cpp) does. Metrowerks has no way to emit the COP0 condition branches (spimdisasm flags them as
+// handwritten), so this is the original's inline assembly; it hardcodes $t1, which the compiler wouldn't pick
+#define WAIT_FOR_DMA(pChannel) \
+    asm volatile(".set noreorder\n" \
+                 "1:\n\tbc0t 2f\n\tnop\n\tbc0t 2f\n\tnop\n\tbc0t 2f\n\tnop\n\tbc0f 1b\n\tnop\n\tnop\n" \
+                 "2:\n\tlw $t1, 0(%0)\n\tandi $t1, $t1, 0x100\n\tbnez $t1, 1b\n\tnop\n\tnop\n" \
+                 ".set reorder" \
+                 : \
+                 : "r"(pChannel) \
+                 : "t1")
+
+// the DMA chain that loads the clump's frame data and nodes into the scratchpad (invented name): the most tags it
+// takes are the frame data's, MAX_BLENDED_ANIMATIONS - 1 node arrays' and the end tag, in 0x100 bytes (0x0066D040)
+static sceDmaTag aAnimDmaChain[16];
+
+// The PS2's own: the frame data and the blended nodes are worked on in the scratchpad, brought there by DMA (toSPR) and
+// the nodes taken back (fromSPR), each transfer waited for with the inline assembly above.
+// NONMATCHING: 401 of the game's 417 instructions; the code is the same, but the game keeps the dead first
+// instructions of the blocks whose copies fill branch delay slots (each frame loop's `sll`, 0x102cdc; the else's
+// includePartial = TRUE, 0x102ae8), leaves the UpdateTimeStep and UpdateTime loops' delay slots empty (0x102b80,
+// 0x102ee4, with two nops before the div.s at 0x102f04), schedules the toSPR registers' stores differently
+// (0x102b14-0x102b6c) and moves the nodes' first address into $s2 with an addu (0x1029e0). Written with Metrowerks'
+// own asm block syntax instead, the waits give that register sequence but let the optimiser drop totalBlend, which the
+// game keeps
 void RpAnimBlendClumpUpdateAnimations(RpClump *pClump, float fTimeStep, bool bOnScreen)
 {
     AnimBlendUpdateData animBlendUpdateData;
@@ -150,11 +188,19 @@ void RpAnimBlendClumpUpdateAnimations(RpClump *pClump, float fTimeStep, bool bOn
     CAnimBlendAssociation *pAssociation;
     int32 index;
     float averageTime = 0.0f;
+    float totalBlend = 0.0f;  // invented name: summed and never read
     float blendSum = 0.0f;
-    uint32 nodeAddr = 0;  // nodeAddr, addr unused: libGTASA's DWARF (270, 271, const 0)
-    uint32 addr = 0;
+    sceDmaTag *pTag = (sceDmaTag *)((uint32)aAnimDmaChain | 0x30000000);  // uncached accelerated
+    uint32 nodeAddr;  // nodeAddr, addr: libGTASA's DWARF has them (270, 271), unused
+    uint32 addr;
+    uint32 qwc;
 
     gpAnimBlendClump = pAnimBlendClump;
+
+    // the frame data first, then each association's nodes after it: addr is where the nodes start
+    qwc = (pAnimBlendClump->GetNumberOfBones() * sizeof(AnimBlendFrameData) - 1) / 16 + 1;
+    sceDmaAddRef(&pTag, qwc, pAnimBlendClump->GetFrameDataArray());
+    addr = nodeAddr = qwc * 16 + sizeof(sceDmaTag);
 
     ListLink *pList = pAnimBlendClump->GetList()->pNext;
     if (pList == NULL)
@@ -167,14 +213,23 @@ void RpAnimBlendClumpUpdateAnimations(RpClump *pClump, float fTimeStep, bool bOn
     {
         pAssociation = ANIMBLENDASSOC_FROM_LINK(pList);
         pList = pList->pNext;
+        asm(pref 0, 0(pList));
 
         if (pAssociation->UpdateBlend(fTimeStep))
         {
             if (pAssociation->GetAnimHierarchy()->GetAnimSequences())
             {
                 CAnimManager::UncompressAnimation(pAssociation->GetAnimHierarchy());
+                qwc = (pAnimBlendClump->GetNumberOfBones() * sizeof(CAnimBlendNode) - 1) / 16 + 1;
                 if (index < MAX_BLENDED_ANIMATIONS - 1)
-                    animBlendUpdateData.apAnimBlendNodeArrays[index++] = pAssociation->GetNode(0);
+                {
+                    sceDmaAddRef(&pTag, qwc, pAssociation->GetNode(0));
+                    nodeAddr += sizeof(sceDmaTag);
+                    animBlendUpdateData.apAnimBlendNodeArrays[index++] = (CAnimBlendNode *)(nodeAddr | SPR_ADDRESS);
+                    nodeAddr += qwc * 16;
+                }
+                if (!pAssociation->IsFlagSet(ABA_FLAG_ISPARTIAL))
+                    totalBlend += pAssociation->GetBlendAmount();
                 if (pAssociation->IsFlagSet(ABA_FLAG_ISSYNCRONISED))
                 {
                     averageTime +=
@@ -187,44 +242,72 @@ void RpAnimBlendClumpUpdateAnimations(RpClump *pClump, float fTimeStep, bool bOn
         }
     } while (pList);
 
+    // into the scratchpad (toSPR, source chain with the tags transferred)
+    sceDmaAddEnd(&pTag, 0, NULL);
+    asm("sync");
+    *D9_QWC = 0;
+    *D9_SADR = 0;
+    *D9_TADR = (uint32)aAnimDmaChain & 0x0FFFFFFF;
+    *D_STAT = 0x200;
+    *D_PCR |= 0x200;
+    *D9_CHCR = 0x144;
+
     for (pList = pAnimBlendClump->m_list.pNext; pList; pList = pList->pNext)
     {
-        pAssociation = ANIMBLENDASSOC_FROM_LINK(pList);
         if (averageTime == 0.0f)
-            pAssociation->UpdateTimeStep(fTimeStep, 1.0f);
+            ANIMBLENDASSOC_FROM_LINK(pList)->UpdateTimeStep(fTimeStep, 1.0f);
         else
-            pAssociation->UpdateTimeStep(fTimeStep, blendSum / averageTime);
+            ANIMBLENDASSOC_FROM_LINK(pList)->UpdateTimeStep(fTimeStep, blendSum / averageTime);
     }
 
     animBlendUpdateData.apAnimBlendNodeArrays[index] = NULL;
 
+    WAIT_FOR_DMA(D_005F7790[9]);
+
+    // the node arrays' tags become cnt tags, for fromSPR's destination chain to write them back
+    for (index = 0; (nodeAddr = (uint32)animBlendUpdateData.apAnimBlendNodeArrays[index]) != 0; index++)
+        ((sceDmaTag *)nodeAddr - 1)->id = 0x10;
+
     pAnimBlendClump->GetFrameDataArray()[0].Flags |= ANIMFRAME_UPDATED;
     bool bWasntOnScreen = (pAnimBlendClump->GetFrameDataArray()[0].Flags & ANIMFRAME_UPDATED_OFFSCREEN) != 0;
     const int32 count = pAnimBlendClump->GetNumberOfBones();
+    int32 i;
 
     if (pAnimBlendClump->GetFrameDataArray()[0].Flags & ANIMFRAME_COMPRESSED)
     {
         if (IsClumpSkinned(pClump))
-            pAnimBlendClump->ForAllFrames(FrameUpdateCallBackCompressedSkinned, &animBlendUpdateData);
+            for (i = 0; i < count; i++)
+                FrameUpdateCallBackCompressedSkinned(&SPR_FRAME_DATA[i], &animBlendUpdateData);
         else
-            pAnimBlendClump->ForAllFrames(FrameUpdateCallBackCompressedNonSkinned, &animBlendUpdateData);
+            for (i = 0; i < count; i++)
+                FrameUpdateCallBackCompressedNonSkinned(&SPR_FRAME_DATA[i], &animBlendUpdateData);
     }
     else if (bOnScreen)
     {
         if (bWasntOnScreen)
-            RpAnimBlendNodeUpdateKeyframes(pAnimBlendClump->GetFrameDataArray(), &animBlendUpdateData, count);
+            RpAnimBlendNodeUpdateKeyframes(SPR_FRAME_DATA, &animBlendUpdateData, count);
 
         if (IsClumpSkinned(pClump))
-            pAnimBlendClump->ForAllFrames(FrameUpdateCallBackSkinned, &animBlendUpdateData);
+            for (i = 0; i < count; i++)
+                FrameUpdateCallBackSkinned(&SPR_FRAME_DATA[i], &animBlendUpdateData);
         else
-            pAnimBlendClump->ForAllFrames(FrameUpdateCallBackNonSkinned, &animBlendUpdateData);
+            for (i = 0; i < count; i++)
+                FrameUpdateCallBackNonSkinned(&SPR_FRAME_DATA[i], &animBlendUpdateData);
         pAnimBlendClump->GetFrameDataArray()[0].Flags &= ~ANIMFRAME_UPDATED_OFFSCREEN;
     }
     else
     {
-        pAnimBlendClump->ForAllFrames(FrameUpdateCallBackOffscreen, &animBlendUpdateData);
+        for (i = 0; i < count; i++)
+            FrameUpdateCallBackOffscreen(&SPR_FRAME_DATA[i], &animBlendUpdateData);
         pAnimBlendClump->GetFrameDataArray()[0].Flags |= ANIMFRAME_UPDATED_OFFSCREEN;
     }
+
+    // the nodes back from the scratchpad (fromSPR, destination chain)
+    *D8_QWC = 0;
+    *D8_SADR = addr;
+    *D_STAT = 0x100;
+    *D_PCR |= 0x100;
+    *D8_CHCR = 0x104;
 
     for (pList = pAnimBlendClump->m_list.pNext; pList; pList = pList->pNext)
     {
@@ -235,6 +318,8 @@ void RpAnimBlendClumpUpdateAnimations(RpClump *pClump, float fTimeStep, bool bOn
     }
 
     RwFrameUpdateObjects(RpClumpGetFrame(pClump));
+
+    WAIT_FOR_DMA(D_005F7790[8]);
 }
 
 void RpAnimBlendNodeUpdateKeyframes(AnimBlendFrameData *pFrameData, AnimBlendUpdateData *pAnimBlendUpdateData,

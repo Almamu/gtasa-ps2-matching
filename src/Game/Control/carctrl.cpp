@@ -603,11 +603,14 @@ void CCarCtrl::GenerateRandomCars()
 //   and Dir none. This text with these names, spliced into Android's file, gives libGTASA's code under r15c and the
 //   location lists of Dir, DirF, NewDirX and NewDirY (Android's NewDirX/NewDirY form doesn't).
 // - pPlayer is the DWARF's unused local (749, no location, listed with FromNode/ToNode/Dir's no-location group, so a
-//   plain local, not a static) and Android's. Its TempVec (753, the same group) isn't declared: as a CVector it changes
-//   this function's code (1960 bytes from +68; rmt, 2026-11-21).
-// PS2 near miss (2026-12-15): 3801 of 4305 instructions (difflib, relocations and stack offsets masked). Still to
-// find: a 16-byte larger frame (s6..s8 shift by one), the speed's float registers, the `bRequiredInside = true` arms
-// (the PS2 copies a 1 from a0), a 17/18/19 type test order, and scheduling around the link offsets.
+//   plain local, not a static) and Android's. Its TempVec (753, the same group) is the PS2's (below).
+// PS2 near miss (2026-12-15): 3794 of 4305 instructions (difflib, relocations and stack offsets masked), 3373 with
+// the stack offsets compared too. The PS2's frame (0x620) has TempVec, the DWARF's (753, see pPlayer above): the zero
+// move speed is copied through it (sp+0x1a8 to sp+0x488 to the vehicle, 1c3bdc). The CVector line's order gives the
+// PS2's stack places (ResultSpeed at sp+0x4b8, SetCoors at sp+0x4d8), Speed declared first its float registers
+// (Speed $f3, SpeedX $f2, 1c0984) and the zone switch's case order its compares (18, 19, 17 at 1c1198). Still to
+// find: the `bRequiredInside = true` arms (the PS2 copies a 1 from a0), the bools' registers ($s5/$s6, prologue),
+// the nops the PS2 puts around the speed's div.s (1c09b4, 1c09d0), and scheduling around the link offsets.
 #pragma push
 #pragma inline_depth(8)
 void CCarCtrl::GenerateOneRandomCar()
@@ -618,13 +621,14 @@ void CCarCtrl::GenerateOneRandomCar()
     CPlayerInfo *pPlayer;
     int32 CarRating, CarModel;
     CVehicle *pNewVehicle;
-    CVector Result, DirF, SetCoors, ResultSpeed, Dir, Diff;
+    CVector Result, Dir, DirF, SetCoors, Diff, ResultSpeed;
     CVector RelSpeed, RelCoors;
     Int16 Link, RandomLinkIndex;
     Int16 TempLanesOurWay, TempLanesOtherWay;
     CLinkAddress RandomLink;
     CColPoint TestColPoint;
     CEntity *TestEntity;
+    CVector TempVec;
     CVector PlayerPos, PlayerSpeed;
     float OldLaneOffset, NewLaneOffset;
     float DirX;
@@ -704,7 +708,7 @@ void CCarCtrl::GenerateOneRandomCar()
         pPlayerVehicle = FindPlayerVehicle();
         if (pPlayerVehicle)
         {
-            float SpeedX, Speed, SpeedY;
+            float Speed, SpeedX, SpeedY;
             SpeedX = pPlayerVehicle->GetMoveSpeed().x;
             SpeedY = pPlayerVehicle->GetMoveSpeed().y;
             Speed = CMaths::Sqrt(SpeedX * SpeedX + SpeedY * SpeedY);
@@ -858,8 +862,8 @@ void CCarCtrl::GenerateOneRandomCar()
                         switch (ZoneType)
                         {
                         case POPCYCLE_ZONE_GOLF_CLUB:
-                        case POPCYCLE_ZONE_OUT_OF_TOWN_FACTORY:
                         case POPCYCLE_ZONE_AIRPORT_RUNWAY:
+                        case POPCYCLE_ZONE_OUT_OF_TOWN_FACTORY:
                             if (ZoneType != CPopCycle::m_nCurrentZoneType)
                                 return;
                             bNoPoliceChasing = true;
@@ -1238,7 +1242,8 @@ void CCarCtrl::GenerateOneRandomCar()
                         SetCoors.z = ClosestZ + pNewVehicle->GetHeightAboveRoad();
                     }
                     pNewVehicle->SetPosition(SetCoors);
-                    pNewVehicle->SetMoveSpeed(CVector(0.0f, 0.0f, 0.0f));
+                    TempVec = CVector(0.0f, 0.0f, 0.0f);
+                    pNewVehicle->SetMoveSpeed(TempVec);
 
                     RelSpeed = ResultSpeed / CARCTRL_SPEED_SCALE - PlayerSpeed;
                     RelCoors = Result - PlayerPos;
