@@ -11,8 +11,10 @@ matched:
 - FrameUpdateCallBackWithVelocityExtractionCompressedSkinned__FP18AnimBlendFrameDataPv
 - FrameUpdateCallBackWithVelocityExtractionNonSkinned__FP18AnimBlendFrameDataPv
 - RpAnimBlendClumpGetFirstAssociation__FP7RpClump
+- RpAnimBlendClumpUpdateAnimations__FP7RpClumpfb
 - RpAnimBlendNodeUpdateKeyframes__FP18AnimBlendFrameDataP19AnimBlendUpdateDatai
 - UpdateBlend__21CAnimBlendAssociationFf
 - UpdateTime__21CAnimBlendAssociationFff
 constants:
+  aAnimDmaChain: 0x0066D040
   gpAnimBlendClump: 0x0066B2A0

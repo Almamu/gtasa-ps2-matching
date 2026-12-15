@@ -179,8 +179,8 @@ static sceDmaTag aAnimDmaChain[16];
 // game keeps the dead originals (each frame loop's `sll`, 0x102cdc; the else's includePartial = TRUE, 0x102ae8) and
 // leaves the UpdateTimeStep and UpdateTime loops' delay slots empty (0x102b80, 0x102ee4); it also orders the toSPR
 // registers' stores (0x102b14-0x102b6c).
-// NONMATCHING: 416 of the game's 417 instructions: the game moves the nodes' first address into $s2 with an
-// `addu $s2, $zero, $v1` (0x1029e0, the only one in the executable), where this computes it into $s2 directly
+// nodeAddr starts at 0, the scratchpad offset the frame data's tag goes to: the game adds the frame data's size to
+// that 0 (`addu $s2, $zero, $v1`, 0x1029e0, the only one in the executable)
 void RpAnimBlendClumpUpdateAnimations(RpClump *pClump, float fTimeStep, bool bOnScreen)
 {
     AnimBlendUpdateData animBlendUpdateData;
@@ -191,7 +191,7 @@ void RpAnimBlendClumpUpdateAnimations(RpClump *pClump, float fTimeStep, bool bOn
     float totalBlend = 0.0f;  // invented name: summed and never read
     float blendSum = 0.0f;
     sceDmaTag *pTag = (sceDmaTag *)((uint32)aAnimDmaChain | 0x30000000);  // uncached accelerated
-    uint32 nodeAddr;  // nodeAddr, addr: libGTASA's DWARF has them (270, 271), unused
+    uint32 nodeAddr = 0;  // nodeAddr, addr: libGTASA's DWARF has them (270, 271), unused
     uint32 addr;
     uint32 qwc;
 
@@ -200,7 +200,7 @@ void RpAnimBlendClumpUpdateAnimations(RpClump *pClump, float fTimeStep, bool bOn
     // the frame data first, then each association's nodes after it: addr is where the nodes start
     qwc = (pAnimBlendClump->GetNumberOfBones() * sizeof(AnimBlendFrameData) - 1) / 16 + 1;
     sceDmaAddRef(&pTag, qwc, pAnimBlendClump->GetFrameDataArray());
-    addr = nodeAddr = qwc * 16 + sizeof(sceDmaTag);
+    addr = nodeAddr += qwc * 16 + sizeof(sceDmaTag);
 
     ListLink *pList = pAnimBlendClump->GetList()->pNext;
     if (pList == NULL)
