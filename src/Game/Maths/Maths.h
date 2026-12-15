@@ -66,8 +66,10 @@ public:
     // CClouds::RenderSkyPolys (714650) one more scheduler node per inlined call, which puts its 82-node region edges
     // where the original's are; its other users compile the same either way.
     static float MultNorm(float a, float b);
-    // Android's and libGTASA's NormalizeMultErr declaration is left out: no file defines it and PC has no copy
-    // (a count payment for LinkList.h, #3750)
+    // Android's and libGTASA's declaration (no file of theirs defines it, and PC has no copy); the PS2's clears the
+    // lowest bit of any float as MultNorm does its product (CTimeCycle::CalcColoursForPoint's interpolation values,
+    // 2785ac)
+    static float NormalizeMultErr(float f);
 
     // a table lookup, with the angle (radians) turned into 256ths of a turn; the cosine is the sine a quarter turn on,
     // its product bracketed as libGTASA's columns have it (Maths.h:93). The one body, Android's: the kept copies
@@ -107,6 +109,19 @@ inline float CMaths::MultNorm(float a, float b)
     asm volatile
     {
         mfc1 t1, m
+        addi t0, zero, -2
+        and t1, t1, t0
+        mtc1 t1, r
+    }
+    return r;
+}
+
+inline float CMaths::NormalizeMultErr(float f)
+{
+    float r;
+    asm volatile
+    {
+        mfc1 t1, f
         addi t0, zero, -2
         and t1, t1, t0
         mtc1 t1, r
