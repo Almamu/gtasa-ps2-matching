@@ -349,6 +349,11 @@ void CObject::Init()
 void CObject::CreateRwObject()
 {
     CEntity::CreateRwObject();
+    // the PS2 still loads m_pRwObject for this test, with nothing left after it (0x1b17c4)
+    if (m_pRwObject == NULL)
+    {
+        return;
+    }
 }
 
 Bool8 CObject::CanBeDeleted()

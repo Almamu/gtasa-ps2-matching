@@ -12,6 +12,7 @@ matched:
 - LoadCollisionModelVer2__11CFileLoaderFPUcUiR9CColModelPCc
 - LoadCollisionModel__11CFileLoaderFPUcR9CColModelPCc
 - LoadLine__11CFileLoaderFPPUcRi
+- LoadLine__11CFileLoaderFi
 - LoadObjectInstance__11CFileLoaderFP19CFileObjectInstancePCc
 - LoadObjectInstance__11CFileLoaderFPCc
 - SetRelatedModelInfoCB__11CFileLoaderFP8RpAtomicPv

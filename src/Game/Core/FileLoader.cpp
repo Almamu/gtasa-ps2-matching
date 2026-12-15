@@ -56,16 +56,19 @@ static int32 gpRelatedModelInfoIndex;
 
 char *CFileLoader::LoadLine(s_native fid)
 {
-    int32 linePosn;
+    // linePosn starts at 0 where it's declared, before the read: the PS2 then enters the loop at its test, with no
+    // copy of the test ahead of it (0x3c71b0)
+    int32 linePosn = 0;
     char *pLineStart = ms_line;
 
     if (!CFileMgr::ReadLine(fid, ms_line, FILELOADER_LINE_LEN))
         return NULL;
 
-    for (linePosn = 0; ms_line[linePosn] != '\0'; linePosn++)
+    while (ms_line[linePosn] != '\0')
     {
         if (ms_line[linePosn] < ' ' || ms_line[linePosn] == ',')
             ms_line[linePosn] = ' ';
+        linePosn++;
     }
 
     while (*pLineStart <= ' ' && *pLineStart != '\0')

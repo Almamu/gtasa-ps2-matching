@@ -1,4 +1,5 @@
 #include "PS2PDSPipeline.h"
+#include "PS2DefaultMaterialPipeline.h"
 #include <rpworld.h>
 #include "RenderWare/src/plcore/batkreg.h"
 
@@ -119,6 +120,134 @@ extern "C" RwBool func_003C19B8(void *object, RwInt32 offset, RwInt32 size, RwUI
     RpWorldSector *pSector = static_cast<RpWorldSector *>(object);
     pSector->pipeline = GetPS2Pipeline(pipelineId);
     return TRUE;
+}
+
+extern "C" RxPipeline *func_003C2160(PS2AtomicPipelineDefinition *pDefinition);
+
+#define PDSERROR(code) \
+    do \
+    { \
+        RwError error; \
+        error.pluginID = rwID_PDSPLUGIN; \
+        error.errorCode = func_003331D8(code); \
+        func_003332A0(&error); \
+    } while (0)
+
+// Add a registration, building its pipeline at once when the registry's are built already (0x003C19E8).
+// Not matched yet: the PS2 keeps the two errors' RwErrors in separate slots (sp+0x00 and sp+0x10, a 0x60 frame) where
+// this shares one, and stores the doubled capacity in the realloc's delay slot rather than before the hook's load.
+extern "C" PS2PipelineRegistry *func_003C19E8(PS2PipelineRegistry *pRegistry, PS2PipelineRegistration *pRegistration)
+{
+    PS2PipelineRegistration *pEntry;
+    RwUInt32 i;
+
+    for (i = 0; i < pRegistry->count; ++i)
+    {
+        if (pRegistry->entries[i].pipelineId == pRegistration->pipelineId)
+            break;
+    }
+    if (i < pRegistry->count)
+    {
+        PDSERROR(2);
+        pRegistry = NULL;
+    }
+    else
+    {
+        if (pRegistry->count == pRegistry->capacity)
+        {
+            pRegistry->capacity *= 2;
+            pRegistry->entries = static_cast<PS2PipelineRegistration *>(RwRealloc(pRegistry->entries,
+                pRegistry->capacity * sizeof(PS2PipelineRegistration),
+                rwMEMHINTFLAG_RESIZABLE | rwMEMHINTDUR_GLOBAL | rwID_PDSPLUGIN));
+        }
+
+        pEntry = &pRegistry->entries[pRegistry->count++];
+        pEntry->pipelineId = pRegistration->pipelineId;
+        pEntry->definitionType = pRegistration->definitionType;
+        pEntry->pPipeline = NULL;
+        pEntry->pDefinition = pRegistration->pDefinition;
+        pEntry->materialPipelineId = pRegistration->materialPipelineId;
+
+        if (pRegistry->pipelinesBuilt)
+        {
+            switch (pEntry->definitionType)
+            {
+            case 1:
+                pEntry->pPipeline = func_003C1F30((PS2DefaultMaterialPipelineDefinition *)pEntry->pDefinition);
+                pEntry->pPipeline->pluginData = pEntry->pipelineId;
+                break;
+            case 2:
+            {
+                PS2AtomicPipelineDefinition *pDefinition = (PS2AtomicPipelineDefinition *)pEntry->pDefinition;
+                if (pEntry->materialPipelineId)
+                {
+                    for (RwUInt32 j = 0; j < pRegistry->count; ++j)
+                    {
+                        if (pEntry->materialPipelineId == pRegistry->entries[j].pipelineId)
+                        {
+                            pDefinition->pMaterialPipeline = pRegistry->entries[j].pPipeline;
+                            break;
+                        }
+                    }
+                }
+                else
+                    pDefinition->pMaterialPipeline = NULL;
+                pEntry->pPipeline = func_003C2160(pDefinition);
+                pEntry->pPipeline->pluginData = pEntry->pipelineId;
+                break;
+            }
+            default:
+                PDSERROR(1);
+                break;
+            }
+        }
+    }
+    return pRegistry;
+}
+
+// Build every registered pipeline, the material ones first, as the first engine instance opens (0x003C1BF0).
+// Not matched yet: the PS2 adds each entry's offset to the entries (addu s0, s3, v0), this the other way round.
+extern "C" PS2PipelineRegistry *func_003C1BF0(PS2PipelineRegistry *pRegistry)
+{
+    PS2PipelineRegistration *pEntry;
+    RwUInt32 i, j;
+
+    for (i = 0; i < pRegistry->count; ++i)
+    {
+        pEntry = &pRegistry->entries[i];
+        if (pEntry->definitionType == 1)
+        {
+            pEntry->pPipeline = func_003C1F30((PS2DefaultMaterialPipelineDefinition *)pEntry->pDefinition);
+            pEntry->pPipeline->pluginData = pEntry->pipelineId;
+        }
+    }
+
+    for (i = 0; i < pRegistry->count; ++i)
+    {
+        pEntry = &pRegistry->entries[i];
+        if (pEntry->definitionType == 2)
+        {
+            PS2AtomicPipelineDefinition *pDefinition = (PS2AtomicPipelineDefinition *)pEntry->pDefinition;
+            if (pEntry->materialPipelineId)
+            {
+                for (j = 0; j < pRegistry->count; ++j)
+                {
+                    if (pEntry->materialPipelineId == pRegistry->entries[j].pipelineId)
+                    {
+                        pDefinition->pMaterialPipeline = pRegistry->entries[j].pPipeline;
+                        break;
+                    }
+                }
+            }
+            else
+                pDefinition->pMaterialPipeline = NULL;
+            pEntry->pPipeline = func_003C2160(pDefinition);
+            pEntry->pPipeline->pluginData = pEntry->pipelineId;
+        }
+    }
+
+    pRegistry->pipelinesBuilt = TRUE;
+    return pRegistry;
 }
 
 extern "C" RwBool RpPDSPluginAttach(RwInt32 initialCapacity)

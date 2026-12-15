@@ -5,6 +5,7 @@ matched:
 - CanBeDeleted__7CObjectFv
 - CanBeTargetted__7CObjectFv
 - CanBeUsedToTakeCoverBehind__7CObjectFv
+- CreateRwObject__7CObjectFv
 - Create__7CObjectFP12CDummyObject
 - Create__7CObjectFib
 - DeleteAllMissionObjects__7CObjectFv

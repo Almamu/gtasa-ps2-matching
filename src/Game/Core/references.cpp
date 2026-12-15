@@ -172,13 +172,15 @@ void CEntity::ResolveReferences()
     }
 }
 
+// PruneAllReferencesInWorld (2ebe70) has this inlined in each pool's loop; without Android's unused count of the pruned
+// references it's small enough for Metrowerks to inline
+#pragma auto_inline on
 void CEntity::PruneReferences()
 {
     CReference *pRef, **ppRef, *pNextRef;
 
     pRef = pReferences;
     ppRef = &pReferences;
-    int count = 0;
     while (pRef)
     {
         if (*pRef->ppReferenceAddress != this)
@@ -189,7 +191,6 @@ void CEntity::PruneReferences()
             CReferences::pEmptyList = pRef;
             pRef->ppReferenceAddress = NULL;
             pRef = pNextRef;
-            count++;
         }
         else
         {
@@ -198,6 +199,8 @@ void CEntity::PruneReferences()
         }
     }
 }
+
+#pragma auto_inline reset
 
 void CReferences::RemoveReferencesToPlayer()
 {
@@ -213,6 +216,8 @@ void CReferences::RemoveReferencesToPlayer()
     }
 }
 
+// Not matched yet: in each loop the PS2 gives the inlined PruneReferences' next reference the lower register and the
+// slot's offset the next one (a0/a1 for the peds), this the other way round
 void CReferences::PruneAllReferencesInWorld()
 {
     CPedPool &PedPool = CPools::GetPedPool();

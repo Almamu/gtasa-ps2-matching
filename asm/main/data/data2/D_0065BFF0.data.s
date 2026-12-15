@@ -16,7 +16,7 @@ dlabel __vt__11CProjectile
     /* 55C188 0065C008 803B1B00 */ .word SetIsStatic__7CObjectFb
     /* 55C18C 0065C00C 60DB2200 */ .word SetModelIndex__7CEntityFUi
     /* 55C190 0065C010 A0DB2200 */ .word SetModelIndexNoCreate__7CEntityFUi
-    /* 55C194 0065C014 B0171B00 */ .word func_001B17B0
+    /* 55C194 0065C014 B0171B00 */ .word CreateRwObject__7CObjectFv
     /* 55C198 0065C018 B0ED2200 */ .word DeleteRwObject__7CEntityFv
     /* 55C19C 0065C01C 70BB2400 */ .word GetBoundRect__9CPhysicalCFv
     /* 55C1A0 0065C020 70181B00 */ .word ProcessControl__7CObjectFv
