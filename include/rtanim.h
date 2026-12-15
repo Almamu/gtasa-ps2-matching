@@ -66,6 +66,41 @@ struct RtAnimInterpolator
     RtAnimKeyFrameAddCallBack *keyFrameAddCB;
 };
 
+/* Access to the interpolated frames that follow the RtAnimInterpolator in memory. */
+#define rtANIMGETINTERPFRAME(anim, nodeIndex) \
+    ((void *)((RwUInt8 *)&(anim[1]) + ((nodeIndex) * anim->currentInterpKeyFrameSize)))
+
+/* The key frame callback macros, in RenderWare 3.6's MACRO_START/MACRO_STOP (do { } while (0)) form. */
+#define RtAnimKeyFrameApplyMacro(anim, out, in) \
+    do \
+    { \
+        (anim)->keyFrameApplyCB((out), (in)); \
+    } while (0)
+
+#define RtAnimKeyFrameInterpolateMacro(anim, out, in1, in2, time) \
+    do \
+    { \
+        (anim)->keyFrameInterpolateCB((out), (in1), (in2), (time), (anim->pCurrentAnim->customData)); \
+    } while (0)
+
+#define RtAnimKeyFrameBlendMacro(anim, out, in1, in2, fAlpha) \
+    do \
+    { \
+        (anim)->keyFrameBlendCB((out), (in1), (in2), (fAlpha)); \
+    } while (0)
+
+#define RtAnimKeyFrameAddTogetherMacro(anim, out, in1, in2) \
+    do \
+    { \
+        (anim)->keyFrameAddCB((out), (in1), (in2)); \
+    } while (0)
+
+#define RtAnimKeyFrameApply(animation, out, in) RtAnimKeyFrameApplyMacro(animation, out, in)
+#define RtAnimKeyFrameInterpolate(animation, out, in1, in2, time) \
+    RtAnimKeyFrameInterpolateMacro(animation, out, in1, in2, time)
+#define RtAnimKeyFrameBlend(animation, out, in1, in2, alpha) RtAnimKeyFrameBlendMacro(animation, out, in1, in2, alpha)
+#define RtAnimKeyFrameAddTogether(animation, out, in1, in2) RtAnimKeyFrameAddTogetherMacro(animation, out, in1, in2)
+
 #ifdef __cplusplus
 extern "C" {
 #endif

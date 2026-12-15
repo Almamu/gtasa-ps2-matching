@@ -25,23 +25,36 @@ typedef struct RtQuat { RwV3d imag; RwReal real; } RtQuat;
         } \
     } while (0)
 
-/* the release build's quaternion to matrix conversion (UNVERIFIED: the expression order decides the code) */
+/* RenderWare 3.6's form: the squares, cross products and imaginary part times the real part kept in RwV3ds
+   (rphanim.c's RpHAnimKeyFrameToMatrixMacro uses, HAnimHierarchyUpdateFramesOnly at 0x0039D598) */
 #define RtQuatUnitConvertToMatrixMacro(qpQuat, mpMatrix) \
-    do { \
-        const RwReal rx = (qpQuat)->imag.x, ry = (qpQuat)->imag.y, rz = (qpQuat)->imag.z, rw = (qpQuat)->real; \
-        const RwReal x2 = rx * 2, y2 = ry * 2, z2 = rz * 2; \
-        const RwReal xx = rx * x2, xy = rx * y2, xz = rx * z2; \
-        const RwReal yy = ry * y2, yz = ry * z2, zz = rz * z2; \
-        const RwReal wx = rw * x2, wy = rw * y2, wz = rw * z2; \
-        (mpMatrix)->right.x = 1 - (yy + zz); \
-        (mpMatrix)->right.y = xy + wz; \
-        (mpMatrix)->right.z = xz - wy; \
-        (mpMatrix)->up.x = xy - wz; \
-        (mpMatrix)->up.y = 1 - (xx + zz); \
-        (mpMatrix)->up.z = yz + wx; \
-        (mpMatrix)->at.x = xz + wy; \
-        (mpMatrix)->at.y = yz - wx; \
-        (mpMatrix)->at.z = 1 - (xx + yy); \
+    do \
+    { \
+        const RwReal x = (qpQuat)->imag.x; \
+        const RwReal y = (qpQuat)->imag.y; \
+        const RwReal z = (qpQuat)->imag.z; \
+        const RwReal w = (qpQuat)->real; \
+        RwV3d square; \
+        RwV3d cross; \
+        RwV3d wimag; \
+        square.x = x * x; \
+        square.y = y * y; \
+        square.z = z * z; \
+        cross.x = y * z; \
+        cross.y = z * x; \
+        cross.z = x * y; \
+        wimag.x = w * x; \
+        wimag.y = w * y; \
+        wimag.z = w * z; \
+        (mpMatrix)->right.x = 1 - 2 * (square.y + square.z); \
+        (mpMatrix)->right.y = 2 * (cross.z + wimag.z); \
+        (mpMatrix)->right.z = 2 * (cross.y - wimag.y); \
+        (mpMatrix)->up.x = 2 * (cross.z - wimag.z); \
+        (mpMatrix)->up.y = 1 - 2 * (square.x + square.z); \
+        (mpMatrix)->up.z = 2 * (cross.x + wimag.x); \
+        (mpMatrix)->at.x = 2 * (cross.y + wimag.y); \
+        (mpMatrix)->at.y = 2 * (cross.x - wimag.x); \
+        (mpMatrix)->at.z = 1 - 2 * (square.x + square.y); \
         (mpMatrix)->pos.x = 0; \
         (mpMatrix)->pos.y = 0; \
         (mpMatrix)->pos.z = 0; \

@@ -60,6 +60,17 @@ struct RpHAnimHierarchy
 
 #define rpHANIMSTDKEYFRAMETYPEID 0x1
 
+/* RpHAnimKeyFrameApply's body, which RpHAnimHierarchyUpdateMatrices inlines for the standard key frames */
+#define RpHAnimKeyFrameToMatrixMacro(_matrix, _voidIFrame) \
+    do \
+    { \
+        RpHAnimInterpFrame *iFrame = (RpHAnimInterpFrame *)(_voidIFrame); \
+        RtQuatUnitConvertToMatrix(&iFrame->q, (_matrix)); \
+        (_matrix)->pos.x = iFrame->t.x; \
+        (_matrix)->pos.y = iFrame->t.y; \
+        (_matrix)->pos.z = iFrame->t.z; \
+    } while (0)
+
 #ifdef __cplusplus
 extern "C" {
 #endif
