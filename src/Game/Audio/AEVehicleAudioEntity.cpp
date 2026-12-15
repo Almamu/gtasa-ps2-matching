@@ -2327,8 +2327,7 @@ void CAEVehicleAudioEntity::ProcessPlayerVehicleEngine(cVehicleParams &vp)
         vp.NumDriveWheelsOnGround = ((CAutomobile *)vp.pVehicle)->m_nDriveWheelsOnGround;
         vp.NumDriveWheelsOnGroundLastFrame = ((CAutomobile *)vp.pVehicle)->m_nDriveWheelsOnGroundLastFrame;
         vp.p_fGasPedalAudioRevs = &((CAutomobile *)vp.pVehicle)->m_fGasPedalAudioRevs;
-        // the cast only because Automobile.h still declares m_aWheelState as uint32 (Planes.cpp stores 0 in it)
-        vp.pWheelState = (tWheelState *)((CAutomobile *)vp.pVehicle)->m_aWheelState;
+        vp.pWheelState = ((CAutomobile *)vp.pVehicle)->m_aWheelState;
         vp.fPrevSpeed = ((CAutomobile *)vp.pVehicle)->fPrevSpeed;
         break;
     case VEHICLE_TYPE_BIKE:
@@ -4500,8 +4499,7 @@ void CAEVehicleAudioEntity::ProcessVehicleSkidding(cVehicleParams &VehicleParams
     {
     case VEHICLE_TYPE_CAR:
         NumContactWheels = ((CAutomobile *)VehicleParams.pVehicle)->nNoOfContactWheels;
-        // CAutomobile's wheel states are still declared as plain numbers
-        pWheelState = (tWheelState *)((CAutomobile *)VehicleParams.pVehicle)->m_aWheelState;
+        pWheelState = ((CAutomobile *)VehicleParams.pVehicle)->m_aWheelState;
         fGasPedalAudioRevs = ((CAutomobile *)VehicleParams.pVehicle)->m_fGasPedalAudioRevs;
         TotalWheels = 4;
         pWheelCounts = ((CAutomobile *)VehicleParams.pVehicle)->m_aWheelCounts;

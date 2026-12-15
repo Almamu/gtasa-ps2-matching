@@ -97,12 +97,8 @@
 // constants (MAX_HORIZ_MOUSE_ACCEL, HEADER_CONST_3_6, HEADER_CONST_50). cl writes them in definition order; that
 // order is mostly Android's order of their functions (FlyingControl, BladeColSectorList, ProcessBoatControl,
 // ApplyBoatWaterResistance, DoBoatSplashes, UpdateTrailerLink, UpdateTractorLink, GetPlaneGunsAutoAimAngle,
-// DoVehicleLights) but for VEHICLE_BILLS_EXTENSION_LIMIT (871d94), and this file keeps the exe's function order, so
+// DoVehicleLights) but for a 1.0f only PC's AddSingleWheelParticles reads (871d94; the PS2 has the literal), and this file keeps the exe's function order, so
 // they're one block here. Each one's notes are at its function
-// PC only: AddSingleWheelParticles' suspension ratio of a wheel off the ground, read from this constant and not
-// from the literal the function's other 1.0f come from. No name known.
-// real name unknown: this file's own 1.0f, a suspension ratio as Automobile.h's BILLS_EXTENSION_LIMIT (was unk_871d94)
-static const float VEHICLE_BILLS_EXTENSION_LIMIT = 1.0f;
 static const float PLANE_STALL_ANGLE = 20.0f * PI / 180.0f;  // PC's (871d98): Android's is 42 degrees
 static const float ROTOR_TURN_SPEED = 0.2f;
 static const float ROTOR_DISGUARD_MULT = 0.3f;
@@ -2387,8 +2383,10 @@ bool8 CVehicle::CarHasRoof() const
     return true;
 }
 
-// inlined into FlyingControl on the PS2 (16c9f0)
+// inlined into FlyingControl on the PS2 (16c9f0), which takes a larger auto-inline size than Metrowerks' default
 #pragma auto_inline on
+#pragma push
+#pragma inline_max_auto_size(20)
 float CVehicle::HeightAboveCeiling(float Height, eFlightModel nType)
 {
     if (nType == FLIGHTMODEL_RCPLANE || nType == FLIGHTMODEL_RCHELI)
@@ -2409,25 +2407,23 @@ float CVehicle::HeightAboveCeiling(float Height, eFlightModel nType)
         return Height - 800.0f;
     }
 }
+#pragma pop
 #pragma auto_inline reset
 
-// PC's differs from Android's in many statements, read off the asm (ch11, free3, asm20, mA, f6d and earlier notes in
-// git history): the Dodo's fRudderForceMag is DotProduct(vecRudderArm, vecAirSpeed) on the copy just made, and its lift
-// is kept in fRudderForceMag; the plane tests the throttle once (`bInAir || fThrottleControl > 0.0f`), its reverse
-// thrust and fall-off are PC's, and the Harrier's thrust and lift read the matrix again through the float-first
-// operator* (40fe90); the side slip angles are `-1.0f * DotProduct(...)`; the autogyro's reverse thrust, rotor speed and
-// clamp, the helicopter's hover force (the vector first, 40fec0) and its yaw (GetCarGunLeftRight() twice) are PC's; the
-// wind tilt arms store `fForceOffset = -MIN(...)` (libGTASA's 4001/4002); the damping denominators are left-associated
-// (libGTASA's columns); and each turn force in the tail is `axis * -1.0f * damp * m_fTurnMass`. The three dot products'
-// x87 orders and the Dodo region's scheduling are matched with invented parts: a bracket (accepted as readable,
-// 2026-11-24) and a dead statement, FAKEMATCH (#2881) below (the stall section's `add esp, 4` comes with the dead
-// statement's fifth product, jnt 2026-11-19).
+// The PS2's (0x16c9f0): two early returns; HeightAboveCeiling inlined; no GetCarGunUpDown pitch override for the
+// planes; the RC plane's lift is CVector(0, 0, 1) * 0.5f * gravity; the roll and wing lift products take the
+// handling's multiplier first; the helicopter's minimum tilt divides by 0.25f; each damping term is worked out in three
+// statements.
+// Not matched yet: every instruction is in place but the float registers the four control parameters live in (the
+// game keeps yaw, pitch, roll and throttle in f21, f20, f25 and f24; this gives f22, f21, f20 and f25)
 void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitchControl, float fRollControl,
                              float fThrottleControl)
 {
     CVehicleModelInfo *pModelInfo;
 
-    if (pFlyingHandling == NULL || CTimer::GetTimeStep() <= 0.0f)
+    if (pFlyingHandling == NULL)
+        return;
+    if (CTimer::GetTimeStep() <= 0.0f)
         return;
 
     CPad *pPad = NULL;
@@ -2446,21 +2442,17 @@ void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitch
     {
     case FLIGHTMODEL_DODO:
     {
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2881).
-        // the bracket round `-1.0f * DotProduct(...)` is invented (libGTASA's 3617 has the '*' at 32
-        // and the '/' at 80, no room for one); its #615 node and two temporaries stand in for the ones the product
-        // below no longer has, keeping this scheduler region's 82-node cap and the later tv numbers where they were
-        float fAngleOfAttack = (-1.0f * DotProduct(vecAirSpeed, GetMatrix().GetRight())) / vecAirSpeed.Magnitude();
+        float fAngleOfAttack = -1.0f * DotProduct(vecAirSpeed, GetMatrix().GetRight()) / vecAirSpeed.Magnitude();
 
         CVector vecRudderArm = GetMatrix().GetForward();
-        float fRudderForceMag = DotProduct(vecRudderArm, vecAirSpeed);
+        float fRudderForceMag = DotProduct(vecAirSpeed, vecRudderArm);
         // libGTASA's 3622 has the inner '*' at 49 and the outer one at 66, i.e. MagnitudeSqr() * f first and the second
         // f after it, where Android brackets `f * (MagnitudeSqr() * f)`; with no bracket there's no #615 node between
         // the two fmuls, so the second one issues ahead of `mov eax, [edi+8]` as in the original
         fRudderForceMag = vecAirSpeed.MagnitudeSqr() * fRudderForceMag * fRudderForceMag;
         CVector vecRudderForce = GetMatrix().GetRight();
         vecRudderForce *=
-            (fAngleOfAttack * 0.003f + m_fSteerAngle * 0.001f) * fRudderForceMag * m_fTurnMass * CTimer::GetTimeStep();
+            (m_fSteerAngle * 0.001f + fAngleOfAttack * 0.003f) * fRudderForceMag * m_fTurnMass * CTimer::GetTimeStep();
         vecRudderArm *= -4.0f;
         ApplyTurnForce(vecRudderForce, vecRudderArm);
 
@@ -2473,10 +2465,10 @@ void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitch
 
         float fTailPlane = 0.0f;
         if (pPad)
-            fTailPlane = pPad->GetSteeringUpDown() * -(1.0f / PAD_STICK_RANGE);
+            fTailPlane = -1.0f * pPad->GetSteeringUpDown() / PAD_STICK_RANGE;
         vecRudderForce = GetMatrix().GetUp();
         vecRudderForce *=
-            (fAngleOfAttack * 0.002f + fTailPlane * 0.001f) * fRudderForceMag * m_fTurnMass * CTimer::GetTimeStep();
+            (fTailPlane * 0.001f + fAngleOfAttack * 0.002f) * fRudderForceMag * m_fTurnMass * CTimer::GetTimeStep();
         ApplyTurnForce(vecRudderForce, vecRudderArm);
 
         fRudderForceMag = (fAngleOfAttack * 3.5f + 0.5f) * 0.05f * fRudderForceMag * m_fMass * CTimer::GetTimeStep();
@@ -2510,11 +2502,7 @@ void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitch
         {
             fPitchControl = 0.0f;
             if (pPad)
-            {
                 fPitchControl = pPad->GetSteeringUpDown() / PAD_STICK_RANGE;
-                if (CMaths::Abs(pPad->GetCarGunUpDown()) > 1.0f)
-                    fPitchControl = -pPad->GetCarGunUpDown() / PAD_STICK_RANGE;
-            }
         }
 
         float fJoyTheta = CMaths::ATan2(fPitchControl, fYawControl);
@@ -2530,7 +2518,7 @@ void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitch
         else if (fJoyTheta > -(3.0f * PI / 4.0f) && fJoyTheta < -(PI / 4.0f))
             fMaxMag = 1.0f / CMaths::Cos(fJoyTheta + HALFPI);
         fYawControl = fYawControl * fMaxMag;
-        fPitchControl = -fPitchControl * fMaxMag;
+        fPitchControl = fPitchControl * -fMaxMag;
 
         CVector vecRudderArm = GetMatrix().GetForward();
         CVector vecTailOffset = vecRudderArm * GetColModel().GetBoundBoxMin().y;
@@ -2538,7 +2526,7 @@ void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitch
         float fForwardSpdSqr = fForwardSpd * fForwardSpd;
 
         if (nType == FLIGHTMODEL_RCPLANE)
-            ApplyMoveForce(CVector(0.0f, 0.0f, 0.004f) * m_fMass * CTimer::GetTimeStep());
+            ApplyMoveForce(CVector(0.0f, 0.0f, 1.0f) * 0.5f * PHYSICAL_GRAVITY * m_fMass * CTimer::GetTimeStep());
 
         if (fThrottleControl == FLYING_CONTROL_FROM_PAD)
         {
@@ -2565,11 +2553,15 @@ void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitch
             if (fForwardSpd > 0.0f && pFlyingHandling->fThrustFallOff < 1.0f)
             {
                 if (pFlyingHandling->fThrustFallOff >= 0.0f)
-                    fThrottleControl *= MAX(0.0f, 1.0f - (fForwardSpd - pFlyingHandling->fThrustFallOff) *
-                                                             (fForwardSpd - pFlyingHandling->fThrustFallOff) * 0.65f);
+                {
+                    float fForwardSpeedDelta = fForwardSpd - pFlyingHandling->fThrustFallOff;
+                    fThrottleControl *= MAX(0.0f, 1.0f - 0.65f * fForwardSpeedDelta * fForwardSpeedDelta);
+                }
                 else
-                    fThrottleControl *= MAX(0.0f, 1.0f - (fForwardSpd + pFlyingHandling->fThrustFallOff) *
-                                                             (fForwardSpd + pFlyingHandling->fThrustFallOff) * 3.0f);
+                {
+                    float fForwardSpeedDelta = fForwardSpd + pFlyingHandling->fThrustFallOff;
+                    fThrottleControl *= MAX(0.0f, 1.0f - 3.0f * fForwardSpeedDelta * fForwardSpeedDelta);
+                }
             }
         }
         else if (fThrottleControl < 0.0f && DotProduct(GetMatrix().GetForward(), m_vecMoveSpeed) < 0.02f)
@@ -2618,10 +2610,10 @@ void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitch
         // locations are empty) and the ApplyTurnForce call is five lines after the test
         if (fRollControl == FLYING_CONTROL_FROM_PAD)
             vecRudderForce *=
-                fYawControl * pFlyingHandling->fRollMult * fForwardSpd * m_fTurnMass * CTimer::GetTimeStep();
+                pFlyingHandling->fRollMult * fYawControl * fForwardSpd * m_fTurnMass * CTimer::GetTimeStep();
         else
             vecRudderForce *=
-                fRollControl * pFlyingHandling->fRollMult * fForwardSpd * m_fTurnMass * CTimer::GetTimeStep();
+                pFlyingHandling->fRollMult * fRollControl * fForwardSpd * m_fTurnMass * CTimer::GetTimeStep();
         ApplyTurnForce(vecRudderForce, GetMatrix().GetUp() + vecCOM);
 
         vecRudderForce = CrossProduct(GetMatrix().GetForward(), CVector(0.0f, 0.0f, 1.0f));
@@ -2667,19 +2659,18 @@ void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitch
         {
             // PC's static is 0.5 (8d3670), scaled by the 0.008 of gravity where Android's is 0.004
             static float LIMIT_RC_PLANE_FORM_LIFT = 0.5f;
-            // Android's text (no local: libGTASA's DWARF has only the static, at 3856), with PC's scaling at both uses;
-            // it matches with the dead statement at the end at nine products (pad4, 2026-11-19)
+            // Android's text (no local: libGTASA's DWARF has only the static, at 3856), with PC's scaling at both uses
             if (fFormLift * fForwardSpdSqr > LIMIT_RC_PLANE_FORM_LIFT * PHYSICAL_GRAVITY)
                 fFormLift = LIMIT_RC_PLANE_FORM_LIFT * PHYSICAL_GRAVITY / fForwardSpdSqr;
         }
         else if (GetVehicleType() == VEHICLE_TYPE_PLANE && ((CPlane *)this)->m_fLGearAngle < 1.0f)
             fFormLift *= pFlyingHandling->fGearDownLiftMult;
 
-        float fWingForce = (fFormLift + fAngleOfAttack * pFlyingHandling->fAttackLiftMult) * fForwardSpdSqr * m_fMass *
+        float fWingForce = (fFormLift + pFlyingHandling->fAttackLiftMult * fAngleOfAttack) * fForwardSpdSqr * m_fMass *
                            CTimer::GetTimeStep();
         if (fWingForce > CTimer::GetTimeStep() * PHYSICAL_GRAVITY * m_fMass &&
             HeightAboveCeiling(GetPosition().z, nType) > 0.0f)
-            fWingForce = MAX(0.0f, HeightAboveCeiling(GetPosition().z, nType) / -50.0f + 1.0f) * PHYSICAL_GRAVITY *
+            fWingForce = MAX(0.0f, 1.0f - HeightAboveCeiling(GetPosition().z, nType) / 50.0f) * PHYSICAL_GRAVITY *
                          CTimer::GetTimeStep() * m_fMass;
         vecRudderForce = fWingForce * GetMatrix().GetUp();
         ApplyMoveForce(vecRudderForce);
@@ -2741,10 +2732,9 @@ void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitch
             CVector vecLift = GetMatrix().GetUp();
             if (m_nVehicleFlags.bHeliMinimumTilt)
             {
-                float fTempModLift = 4.0f;
-                vecLift.x = CMaths::Sin(CMaths::ASin(vecLift.x) * fTempModLift);
-                vecLift.y = CMaths::Sin(CMaths::ASin(vecLift.y) * fTempModLift);
-                vecLift.z = CMaths::Cos(CMaths::ACos(vecLift.z) * fTempModLift);
+                vecLift.x = CMaths::Sin(CMaths::ASin(vecLift.x) / 0.25f);
+                vecLift.y = CMaths::Sin(CMaths::ASin(vecLift.y) / 0.25f);
+                vecLift.z = CMaths::Cos(CMaths::ACos(vecLift.z) / 0.25f);
             }
             else if (GetModelIndex() == MODEL_HYDRA)
             {
@@ -2918,34 +2908,31 @@ void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitch
     else if (nType == FLIGHTMODEL_HELI || nType == FLIGHTMODEL_AUTOGYRO)
         fSpeedDampingScale = m_vecMoveSpeed.Magnitude() + 1.0f;
 
-    // The denominators are left-associated, res times the speed times the speed, as libGTASA's columns order them
-    // (4135, 4143, 4151: the `+` at 45 ahead of the products, then res * x at 76 and the second * at 97), where
-    // Android brackets the second product
     if (pFlyingHandling->vecSpeedRes.x > 0.0f)
-        vecSpeedDampForce.x =
-            m_vecTurnSpeedTemp.x *
-                CMaths::Pow(vecResistance.x /
-                                (1.0f + pFlyingHandling->vecSpeedRes.x * m_vecTurnSpeedTemp.x * m_vecTurnSpeedTemp.x),
-                            CTimer::GetTimeStep()) -
-            m_vecTurnSpeedTemp.x;
+    {
+        vecSpeedDampForce.x = vecResistance.x /
+            (1.0f + m_vecTurnSpeedTemp.x * (pFlyingHandling->vecSpeedRes.x * m_vecTurnSpeedTemp.x));
+        vecSpeedDampForce.x = CMaths::Pow(vecSpeedDampForce.x, CTimer::GetTimeStep());
+        vecSpeedDampForce.x = m_vecTurnSpeedTemp.x * vecSpeedDampForce.x - m_vecTurnSpeedTemp.x;
+    }
     else
         m_vecTurnSpeedTemp.x *= CMaths::Pow(vecResistance.x, fSpeedDampingScale);
     if (pFlyingHandling->vecSpeedRes.y > 0.0f)
-        vecSpeedDampForce.y =
-            m_vecTurnSpeedTemp.y *
-                CMaths::Pow(vecResistance.y /
-                                (1.0f + pFlyingHandling->vecSpeedRes.y * m_vecTurnSpeedTemp.y * m_vecTurnSpeedTemp.y),
-                            CTimer::GetTimeStep()) -
-            m_vecTurnSpeedTemp.y;
+    {
+        vecSpeedDampForce.y = vecResistance.y /
+            (1.0f + m_vecTurnSpeedTemp.y * (pFlyingHandling->vecSpeedRes.y * m_vecTurnSpeedTemp.y));
+        vecSpeedDampForce.y = CMaths::Pow(vecSpeedDampForce.y, CTimer::GetTimeStep());
+        vecSpeedDampForce.y = m_vecTurnSpeedTemp.y * vecSpeedDampForce.y - m_vecTurnSpeedTemp.y;
+    }
     else
         m_vecTurnSpeedTemp.y *= CMaths::Pow(vecResistance.y, fSpeedDampingScale);
     if (pFlyingHandling->vecSpeedRes.z > 0.0f)
-        vecSpeedDampForce.z =
-            m_vecTurnSpeedTemp.z *
-                CMaths::Pow(vecResistance.z /
-                                (1.0f + pFlyingHandling->vecSpeedRes.z * m_vecTurnSpeedTemp.z * m_vecTurnSpeedTemp.z),
-                            CTimer::GetTimeStep()) -
-            m_vecTurnSpeedTemp.z;
+    {
+        vecSpeedDampForce.z = vecResistance.z /
+            (1.0f + m_vecTurnSpeedTemp.z * (pFlyingHandling->vecSpeedRes.z * m_vecTurnSpeedTemp.z));
+        vecSpeedDampForce.z = CMaths::Pow(vecSpeedDampForce.z, CTimer::GetTimeStep());
+        vecSpeedDampForce.z = m_vecTurnSpeedTemp.z * vecSpeedDampForce.z - m_vecTurnSpeedTemp.z;
+    }
     else
         m_vecTurnSpeedTemp.z *= CMaths::Pow(vecResistance.z, fSpeedDampingScale);
 
@@ -2979,26 +2966,6 @@ void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitch
         m_vecMoveSpeed = 1.5f * m_vecMoveSpeed / CMaths::Sqrt(fLimitSpeedVals);
     if ((fLimitSpeedVals = m_vecTurnSpeed.MagnitudeSqr()) > 0.04f)
         m_vecTurnSpeed = 0.2f * m_vecTurnSpeed / CMaths::Sqrt(fLimitSpeedVals);
-
-    // FAKEMATCH (#2881): an invented dead statement (bDebug and its m_vecMoveSpeed.x products), folded away
-    // with no code. It stands in for the early temporaries the original had and this text lacks (one more pool of 32
-    // ahead of the late split): with it vecAirSpeed's, both vecRudderArms' and vecRotorUp's y and z are numbered 33
-    // higher, which puts the Dodo's and the plane's dot products in the original's y, x, z order (and the Dodo copy's
-    // stores with them) and the autogyro's in x, z, y. (dead, 2026-11-18) Still needed: without it 24 bytes at
-    // +163, also with Android's column-backed forms above (thrust order, -1.0f * DotProduct, fCarGun) and with
-    // Android's else-arm zeroes (which change the code). (pads3, 2026-11-19) Four products were the fewest with the
-    // Min call's invented bracket (none and one to three differ). (jnt, 2026-11-19) With the Min call unbracketed, as
-    // libGTASA's 3847 has it, five are the fewest (5 to 8 match; none and one to four differ), and the bracket goes.
-    // (pad4, 2026-11-19) With the RC plane's fLimit local gone (Android's two-use form), nine are the fewest (9 to 16
-    // match; none and one to eight are 6 bytes at +1427 or 24 at +163). (mem, 2026-11-26) With the damping scale
-    // applied by operator*= as libGTASA's line 4162 has it, eight are the fewest (8 to 12 match; one is 24 bytes at +163,
-    // three to seven 6 bytes at +1427, the autogyro's DotProduct(vecAirSpeed, vecRotorUp) order; 16 and more 18
-    // at +163)
-    bool bDebug = false;
-    if (bDebug)
-        fLimitSpeedVals = m_vecMoveSpeed.x * 0.0f + m_vecMoveSpeed.x * 1.0f + m_vecMoveSpeed.x * 2.0f +
-                          m_vecMoveSpeed.x * 3.0f + m_vecMoveSpeed.x * 4.0f + m_vecMoveSpeed.x * 5.0f +
-                          m_vecMoveSpeed.x * 6.0f + m_vecMoveSpeed.x * 7.0f;
 }
 
 bool CVehicle::DoBladeCollision(CVector vecPos, CMatrix &mat, int16 nAxisDirn, float fRadius, float fImpactMult)
@@ -3362,14 +3329,16 @@ void CVehicle::SetTransmissionRotation(RwFrame *pFrame, float fHeightLeft, float
 }
 
 
-// PC differs from Android in: the cosine is of the negated angle; MIN(...) is an if; bDoRudderSteering starts false;
-// the rudder's sign is flipped with *= -1.0f; the wave's DotProduct takes the speed first, and the Skimmer's forward
-// speed the forward (the second argument's terms load first); m_nModelIndex is read directly. The handbrake drag's
-// factors are in the original's order (speed, limit, time step, volume, mass, -0.1).
-// One workaround, about counts and not changing what the code does: the turn resistance's brackets (the scheduler's
-// regions, #1766). C2's symbol count ahead of the Skimmer's forward speed (whose x term's order follows it mod 8) comes
-// from four unused locals the original's DWARF declares in the thrust block and Android's text dropped (dconst,
-// 2026-11-14; they used to be four `(float)fabs` for CMaths::Abs, #2189).
+// The PS2's (0x171840): PC's with Android's DotProduct order for the Skimmer's forward speed (the speed first), the
+// angle negated before the steer modifier's product, the rudder turn's 0.75f on -fSin and MAX(0.5f, time step), the
+// handbrake drag's factors in the order -limit, speed, 0.1, mass, volume, time step, and the turn resistance built by
+// the constructor (its Pow calls run z, y, x: Metrowerks evaluates arguments last to first). The thrust jet's wake (the
+// camera test, two positions and a speed) is worked out and never used, as below.
+// Metrowerks' inlining: the PS2 calls GetMatrix and CVector's constructor out of line in the thrust's product (0x172388,
+// four calls), which an inline depth of 6 gives and the file's 8 doesn't; the pop is after the following function, which
+// it doesn't change
+#pragma push
+#pragma inline_depth(6)
 void CVehicle::ProcessBoatControl(tBoatHandlingData *pBoatHandling, float &fPrevVolume, bool bBoatHasHitWall,
                                   bool bBoatGrounded)
 {
@@ -3436,7 +3405,7 @@ void CVehicle::ProcessBoatControl(tBoatHandlingData *pBoatHandling, float &fPrev
             ApplyTurnForce(BOAT_COLLISION_TURFORCEMULT * BuoyancyForce, vecCentreOfBuoyancy);
 
         if (GetModelIndex() == MODEL_SKIMMER &&
-            (m_f2ndSteerAngle != 0.0f ||
+            (m_f2ndSteerAngle ||
              (GetMatrix().GetForward().z < SEAPLANE_H_ANGLE_LIMIT && GetMatrix().GetUp().z > -0.5f &&
               m_vecMoveSpeed.z < SEAPLANE_H_SPEED_LIMIT &&
               BuoyancyForce.z > m_fMass * 0.01f * PHYSICAL_GRAVITY * CTimer::GetTimeStep() &&
@@ -3446,17 +3415,14 @@ void CVehicle::ProcessBoatControl(tBoatHandlingData *pBoatHandling, float &fPrev
                                                        BuoyancyForce.z * m_fTurnMass * CTimer::GetTimeStep()),
                            GetMatrix().GetUp());
             bBoatInWater = false;
-            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3487).
-            // libGTASA's DWARF has DotProduct's v1 = m_vecMoveSpeed (this + 0x48, inlined at 4732)
-            // and v2 the forward vector, as Android's text has it; that order puts the x term's loads the other way
-            // round under cl (25 bytes at +43e)
-            float fHitForwardSpeed = DotProduct(GetMatrix().GetForward(), m_vecMoveSpeed);
+            // libGTASA's DWARF has DotProduct's v1 = m_vecMoveSpeed (this + 0x48, inlined at 4732), as the PS2 has it
+            float fHitForwardSpeed = DotProduct(m_vecMoveSpeed, GetMatrix().GetForward());
             ApplyMoveForce(m_fMass * (fHitForwardSpeed * SEAPLANE_H_FWD_MULT) * GetMatrix().GetForward());
 
             // the Skimmer keeps the time its nose-over ends in m_f2ndSteerAngle
             if (m_f2ndSteerAngle == 0.0f)
                 m_f2ndSteerAngle = CTimer::GetTimeInMilliseconds() + SEAPLANE_ENDO_TIME;
-            else if (m_f2ndSteerAngle < CTimer::GetTimeInMilliseconds())
+            else if (CTimer::GetTimeInMilliseconds() > m_f2ndSteerAngle)
                 m_f2ndSteerAngle = 0.0f;
         }
 
@@ -3527,9 +3493,8 @@ void CVehicle::ProcessBoatControl(tBoatHandlingData *pBoatHandling, float &fPrev
 
             CVector globalThrustPos = GetPosition() + vecThrustPos;
 
-            // the original takes the cosine of the negated angle too
-            const float fSin = CMaths::Sin(-(m_fSteerAngle * fSpeedSteerMod));
-            const float fCos = CMaths::Cos(-(m_fSteerAngle * fSpeedSteerMod));
+            const float fSin = CMaths::Sin(-m_fSteerAngle * fSpeedSteerMod);
+            const float fCos = CMaths::Cos(-m_fSteerAngle * fSpeedSteerMod);
 
             float fTempHeight;
             CWaterLevel::GetWaterLevel(globalThrustPos.x, globalThrustPos.y, globalThrustPos.z, &fTempHeight, true,
@@ -3565,8 +3530,8 @@ void CVehicle::ProcessBoatControl(tBoatHandlingData *pBoatHandling, float &fPrev
                         ApplyMoveForce(vecForward * CTimer::GetTimeStep());
                         ApplyTurnForce(vecForward * CTimer::GetTimeStep(),
                                        vecThrustPos - pBoatHandling->fThrustAppOffsetZ * GetMatrix().GetUp());
-                        float fRollHeight =
-                            DotProduct(GetMatrix().GetRight(), vecForward) * pHandling->fTractionMultiplier;
+                        float fRollHeight = DotProduct(GetMatrix().GetRight(), vecForward);
+                        fRollHeight *= pHandling->fTractionMultiplier;
                         ApplyTurnForce(-fRollHeight * GetMatrix().GetRight() * CTimer::GetTimeStep(),
                                        GetMatrix().GetUp());
                     }
@@ -3581,23 +3546,31 @@ void CVehicle::ProcessBoatControl(tBoatHandlingData *pBoatHandling, float &fPrev
                             vecForward.z = 0.0f;
                         ApplyMoveForce(vecForward * CTimer::GetTimeStep());
                     }
-                    // The original's DWARF (Android's libGTASA.so) declares vecWaterJet here and bSpecialCameraMode
-                    // (const 1), posWake and speedWake around the thrust jet's wake below, none with a location: they
-                    // compile to nothing, but each one with a value counts in C2's symbol numbers (declared bare, or
-                    // without one of them, the Skimmer's forward speed is 4 bytes off). Their initialisers are a guess
-                    CVector vecWaterJet = vecForward;
+                    // the thrust jet's wake: worked out and not used (0x172688)
+                    CVector vecWaterJet = -0.04f * vecForward;
 
                     if (m_fGasPedal > 0.0f)
                     {
                         if (GetStatus() == STATUS_PLAYER)
                         {
-                            bool8 bSpecialCameraMode = true;
+                            bool32 bSpecialCameraMode = false;
+                            if (TheCamera.Cams[TheCamera.ActiveCam].Mode != CCam::MODE_TOPDOWN &&
+                                TheCamera.WhoIsInControlOfTheCamera == OBBE_CAM_CONTROL)
+                                bSpecialCameraMode = true;
                             CVector vecWakeOffset = GetColModel().GetBoundBoxMin();
                             vecWakeOffset.x = 0.0f;
                             vecWakeOffset.z = 0.0f;
-                            CVector posThrustJet = Multiply3x3(GetMatrix(), vecWakeOffset);
-                            CVector posWake = GetPosition() + posThrustJet;
-                            CVector speedWake = m_vecMoveSpeed;
+                            vecWakeOffset = Multiply3x3(GetMatrix(), vecWakeOffset);
+                            CVector posWake = GetPosition() + vecWakeOffset;
+                            if (bSpecialCameraMode)
+                                posWake.z = 1.0f;
+                            else
+                                posWake.z = 0.0f;
+                            CVector posJet = GetPosition();
+                            posJet += vecWakeOffset;
+                            posJet.z -= 0.65f;
+                            CVector speedJet = vecWaterJet;
+                            speedJet *= 0.75f;
                         }
                     }
                 }
@@ -3626,7 +3599,7 @@ void CVehicle::ProcessBoatControl(tBoatHandlingData *pBoatHandling, float &fPrev
                     ApplyMoveForce(vecForward * CTimer::GetTimeStep());
                     ApplyTurnForce(vecForward * CTimer::GetTimeStep(), vecThrustPos);
 
-                    fTempHeight = fSin * fRudderForce * -0.75f / fSpeedSteerMod * MAX(0.01f, CTimer::GetTimeStep());
+                    fTempHeight = -fSin * fRudderForce * 0.75f / fSpeedSteerMod * MAX(0.5f, CTimer::GetTimeStep());
                     ApplyTurnForce(fTempHeight * GetMatrix().GetRight(), GetMatrix().GetUp());
                 }
             }
@@ -3637,12 +3610,12 @@ void CVehicle::ProcessBoatControl(tBoatHandlingData *pBoatHandling, float &fPrev
             }
         }
 
-        if (pHandling->fSuspensionBias != 0.0f)
+        if (pHandling->fSuspensionBias)
         {
             CVector vecFlatSide = CrossProduct(GetMatrix().GetForward(), CVector(0.0f, 0.0f, 1.0f));
             float fSideSpeed = DotProduct(m_vecMoveSpeed, vecFlatSide);
             float fSideForce =
-                pHandling->fSuspensionBias * 0.1f * fVolumeUnderWater * m_fMass * fSideSpeed * CTimer::GetTimeStep();
+                pHandling->fSuspensionBias * 0.1f * m_fMass * fVolumeUnderWater * fSideSpeed * CTimer::GetTimeStep();
             vecFlatSide += 0.3f * CVector(-vecFlatSide.y, vecFlatSide.x, 0.0f);
             ApplyMoveForce(-fSideForce * vecFlatSide);
         }
@@ -3652,8 +3625,8 @@ void CVehicle::ProcessBoatControl(tBoatHandlingData *pBoatHandling, float &fPrev
             float fForwardSpeed = DotProduct(m_vecMoveSpeed, GetMatrix().GetForward());
             if (fForwardSpeed > 0.0f)
                 ApplyMoveForce(
-                    GetMatrix().GetForward() *
-                    (fForwardSpeed * pHandling->fSuspensionLowerLimit * CTimer::GetTimeStep() * fVolumeUnderWater * m_fMass * -0.1f));
+                    GetMatrix().GetForward() * (-pHandling->fSuspensionLowerLimit * fForwardSpeed * 0.1f * m_fMass *
+                                                fVolumeUnderWater * CTimer::GetTimeStep()));
         }
 
         if (bBoatInWater && !bBoatGrounded && !bBoatHasHitWall)
@@ -3661,10 +3634,9 @@ void CVehicle::ProcessBoatControl(tBoatHandlingData *pBoatHandling, float &fPrev
 
         if ((GetModelIndex() != MODEL_SKIMMER || m_f2ndSteerAngle == 0.0f) && !bBoatHasHitWall)
         {
-            CVector TurnResistance;
-            TurnResistance.x = CMaths::Pow(pBoatHandling->vecTurnResistance.x, CTimer::GetTimeStep());
-            TurnResistance.y = CMaths::Pow(pBoatHandling->vecTurnResistance.y, CTimer::GetTimeStep());
-            TurnResistance.z = CMaths::Pow(pBoatHandling->vecTurnResistance.z, CTimer::GetTimeStep());
+            CVector TurnResistance(CMaths::Pow(pBoatHandling->vecTurnResistance.x, CTimer::GetTimeStep()),
+                                   CMaths::Pow(pBoatHandling->vecTurnResistance.y, CTimer::GetTimeStep()),
+                                   CMaths::Pow(pBoatHandling->vecTurnResistance.z, CTimer::GetTimeStep()));
 
             m_vecTurnSpeed = Multiply3x3(m_vecTurnSpeed, GetMatrix());
 
@@ -3763,6 +3735,7 @@ void CVehicle::ApplyBoatWaterResistance(tBoatHandlingData *pBoatHandling, float 
 }
 
 
+#pragma pop
 // PC differs from Android in: no CTimer::m_FrameCounter % 3 test; alpha is mult * 128.0f; velL and velR are assigned
 // after their declarations.
 void CVehicle::DoBoatSplashes(float fForceMag)
@@ -4144,12 +4117,12 @@ void CVehicle::MakeDirty(CColPoint &WheelColPoint)
     }
     else if (g_surfaceInfos.MakesCarDirty(WheelColPoint.GetSurfaceTypeB()))
     {
-        if (m_vecMoveSpeed.Magnitude2D() > 0.06f)
+        if (GetMoveSpeed().Magnitude2D() > 0.06f)
             nBodyDirtLevel = MIN(15.0f, nBodyDirtLevel + CTimer::GetTimeStep() * 0.003f);
     }
     else if (g_surfaceInfos.MakesCarClean(WheelColPoint.GetSurfaceTypeB()))
     {
-        if (m_vecMoveSpeed.Magnitude2D() > 0.04f)
+        if (GetMoveSpeed().Magnitude2D() > 0.04f)
         {
             if (nBodyDirtLevel > 4.0f)
                 nBodyDirtLevel = MAX(4.0f, nBodyDirtLevel - CTimer::GetTimeStep() * 0.02f);
@@ -4423,24 +4396,11 @@ void CVehicle::AddExhaustParticles()
     }
 }
 
-
-// Matched (ch15, 2026-11-13) from the 24-byte draft. Two things:
-// - The three colour stores of the WS_SPINNING case were each one place late (ch13's and tri's notes). The scheduler
-//   issues two nodes a cycle at most, and here `fstp vel.z` shared its cycle with the GetRandomNumberInRange call, so
-//   `fst m_blue` came a cycle later, behind `mov edx, m_lightingFromCollision`. One more pseudo-instruction ahead of
-//   the fstp fills that cycle, the call moves to the next and takes the fst with it: brackets round vel.z's whole
-//   right-hand side leave it (docs/symptoms/2026-11-13-0932-stores-after-a-call-*). Android's `+ 0.0f` is back in, as it
-//   adds nothing either way.
-// - `fSusRatio >= 1.0f` reads its 1.0f from 871d94, a constant of this file between HEADER_CONST_50 and
-//   PLANE_STALL_ANGLE, where the function's other 1.0f come from the shared literal: VEHICLE_BILLS_EXTENSION_LIMIT above.
-// SecuROM patched its first six bytes (tools/securom/rewritten.csv), and cl's bytes are the compact exe's there too.
-// PC differs from Android in: the distance test is `distSqr > 64.0f || !pPlayerVehicle`; the spark test is
-// `fSpeed > 0.1f || nWheelState == WS_SPINNING`; 2.5f is added to the spark velocity's z in each arm and sparkDir is a
-// plain copy of it; the slow spark velocity is GetForward() * GetGasPedal() * -12.0f (the out-of-line vector-by-float
-// twice); the type tests take BIKE before QUADBIKE; the particle count is MAX(1, ...).
-// The type tests are an (RV) form: libGTASA's columns put QUADBIKE first, as Android's text has it, but cl 13 emits an
-// `||` of two tests in the order they're written, and PC's code compares BIKE first at all three (QUADBIKE first is 2
-// bytes off at each: +999, +704, +4ce), so PC's text had BIKE first (fmv, #3403)
+// The PS2's (0x1750f0), PC's in most statements. It differs in: the suspension ratio's 1.0f is the literal; the
+// wheel-drops flag is a bool built from TRUE/FALSE (`sltu` of the 0/1); the spark block works out a speed along the
+// ground and a spark position it never uses, sets the particle count after the velocity (its constants load in that
+// order), and has a zero move speed next to the call that is passed m_vecMoveSpeed; the skid particle count is speed
+// times particles per metre; MakeDirty (inlined) takes the speed's 2D magnitude through GetMoveSpeed()
 uint32 CVehicle::AddSingleWheelParticles(tWheelState nWheelState, uint32 nWheelStatus, float fSusRatio, float fSpeed,
                                          CColPoint *pColPoint, CVector *pVecPos, float fOutsideVec, int32 nWheelIndex,
                                          uint32 nSkidmarkType, bool *pBloody, uint32 nOptionFlags)
@@ -4467,7 +4427,7 @@ uint32 CVehicle::AddSingleWheelParticles(tWheelState nWheelState, uint32 nWheelS
             doRubberParticles = false;
     }
 
-    if (fSusRatio >= VEHICLE_BILLS_EXTENSION_LIMIT)
+    if (fSusRatio >= 1.0f)
         return 0;
 
     bool8 wheelInWater = false;
@@ -4483,14 +4443,19 @@ uint32 CVehicle::AddSingleWheelParticles(tWheelState nWheelState, uint32 nWheelS
         }
     }
 
-    bool bProduceWheelDrops = fSpeed < 1.0f;
+    bool bProduceWheelDrops = fSpeed < 1.0f ? TRUE : FALSE;
 
     if (nWheelStatus == DT_WHEEL_BURST && (fSpeed > 0.1f || nWheelState == WS_SPINNING) &&
         g_surfaceInfos.GetFrictionEffect(pColPoint->GetSurfaceTypeB()) == FRICTION_FX_SPARKS)
     {
-        CVector sparkVel = m_vecMoveSpeed * -50.0f;
+        // the speed along the ground and the spark position are worked out and then not used (0x175394)
+        CVector groundSpeed =
+            m_vecMoveSpeed - DotProduct(pColPoint->GetNormal(), m_vecMoveSpeed) * pColPoint->GetNormal();
+        CVector sparkPos = pColPoint->GetPosition();
+        sparkPos += 0.15f * fOutsideVec * GetMatrix().GetRight();
+        CVector sparkVel = -50.0f * m_vecMoveSpeed;
         sparkVel.z += 2.5f;
-        float numParticles = fSpeed * 32.0f;
+        float numParticles = 32.0f * fSpeed;
         if (nWheelState == WS_SPINNING && fSpeed < 0.2f)
         {
             sparkVel = GetMatrix().GetForward() * GetGasPedal() * -12.0f;
@@ -4499,6 +4464,7 @@ uint32 CVehicle::AddSingleWheelParticles(tWheelState nWheelState, uint32 nWheelS
         }
         CVector sparkDir = sparkVel;
         float sparkSpeed = sparkDir.NormaliseAndMag();
+        CVector vecMoveSpeed(0.0f, 0.0f, 0.0f);
         g_fx.AddSparks(*pVecPos, sparkDir, sparkSpeed, (int32)numParticles, m_vecMoveSpeed, true, 0.1f, 0.3f);
         AudioEngine.ReportCollision(this, FindPlayerPed(0), pColPoint->GetSurfaceTypeA(),
                                     pColPoint->GetSurfaceTypeB(), *pVecPos, NULL, 1.0f, 1.0f, false, true);
@@ -4529,9 +4495,6 @@ uint32 CVehicle::AddSingleWheelParticles(tWheelState nWheelState, uint32 nWheelS
             RwV3d vel;
             vel.x = CGeneral::GetRandomNumberInRange(0.0f, m_vecMoveSpeed.x * absGasPedal * -30.0f);
             vel.y = CGeneral::GetRandomNumberInRange(0.0f, m_vecMoveSpeed.y * absGasPedal * -30.0f);
-            // the macro's inner pair of brackets keeps the two factors apart, and its outer pair leaves the
-            // pseudo-instruction that puts the three colour stores below a cycle ahead of the integer instructions they
-            // share cycles with
             vel.z = UNK_MACRO_6DE880(0.0f, 0.8f);
             fxMults.m_blue = CGeneral::GetRandomNumberInRange(0.5f, 1.0f);
             fxMults.m_red = fxMults.m_green = fxMults.m_blue * 0.9f;
@@ -4577,7 +4540,7 @@ uint32 CVehicle::AddSingleWheelParticles(tWheelState nWheelState, uint32 nWheelS
             }
             CVector moveVec = m_vecMoveSpeed * CTimer::GetTimeStep();
             float vehSpeed = moveVec.Magnitude();
-            int32 numParticles = MAX(1, (int32)(particlesPerMeter * vehSpeed));
+            int32 numParticles = MAX(1, (int32)(vehSpeed * particlesPerMeter));
             for (int32 i = 0; i < numParticles; i++)
             {
                 fxMults.m_blue = CGeneral::GetRandomNumberInRange(0.5f, 1.0f);
@@ -4624,7 +4587,7 @@ uint32 CVehicle::AddSingleWheelParticles(tWheelState nWheelState, uint32 nWheelS
             }
             CVector moveVec = m_vecMoveSpeed * CTimer::GetTimeStep();
             float vehSpeed = moveVec.Magnitude();
-            int32 numParticles = MAX(1, (int32)(particlesPerMeter * vehSpeed));
+            int32 numParticles = MAX(1, (int32)(vehSpeed * particlesPerMeter));
             for (int32 i = 0; i < numParticles; i++)
             {
                 fxMults.m_blue = CGeneral::GetRandomNumberInRange(0.5f, 1.0f);
@@ -4653,7 +4616,7 @@ uint32 CVehicle::AddSingleWheelParticles(tWheelState nWheelState, uint32 nWheelS
     default:
         if (fSpeed > 0.03f)
             AddWheelDirtAndWater(*pColPoint, bProduceWheelDrops, false, wheelInWater);
-        if (((m_nVehicleFlags.bAlwaysSkidMarks && (nWheelIndex & 1) && m_vecMoveSpeed.Magnitude2D() > 0.04f) ||
+        if (((m_nVehicleFlags.bAlwaysSkidMarks && (nWheelIndex & 1) && GetMoveSpeed().Magnitude2D() > 0.04f) ||
              *pBloody || (nOptionFlags & WHEEL_PARTICLES_MORE_SKIDMARKS)) &&
             nWheelStatus != DT_WHEEL_BURST)
         {
