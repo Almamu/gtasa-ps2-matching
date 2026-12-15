@@ -83,8 +83,6 @@ enum
     E_RW_BADVERSION = 0x80000004u
 };
 
-extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 blockSize, RwInt32 alignment,
-                               RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 
 #define RPSKINATOMICGETDATA(atomic) RWPLUGINOFFSET(SkinAtomicData, (atomic), D_006011C0.atomicOffset)
 #define RPSKINATOMICGETCONSTDATA(atomic) RWPLUGINOFFSET(const SkinAtomicData, (atomic), D_006011C0.atomicOffset)
@@ -400,7 +398,7 @@ void *SkinOpen(void *instance, RwInt32 offset, RwInt32 pluginSize)
         _rpSkinPipelinesCreate(pipes);
 
         D_006011C0.freeList =
-            func_00335D38(sizeof(RpSkin), D_00667B34, sizeof(RwUInt32), D_00667B38, &D_0082A900,
+            RwFreeListCreateAndPreallocateSpace(sizeof(RpSkin), D_00667B34, sizeof(RwUInt32), D_00667B38, &D_0082A900,
                           rwID_SKINPLUGIN | rwMEMHINTDUR_GLOBAL);
 
         size = sizeof(RwMatrix) * rpSKINMAXBONES + 15;

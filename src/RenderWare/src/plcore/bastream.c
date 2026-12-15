@@ -27,8 +27,6 @@ extern RwInt32 _rwStreamFreeListBlockSize;
 extern RwInt32 _rwStreamFreeListPreallocBlocks;
 extern RwFreeList _rwStreamFreeList;
 
-extern RwFreeList *func_00335D38(RwInt32 size, RwInt32 entries, RwInt32 alignment, RwInt32 preallocate,
-                                 RwFreeList *storage, RwUInt32 hint);
 extern RwInt32 func_003331D8(RwInt32 code, ...);
 extern RwError *func_003332A0(RwError *error);
 
@@ -72,7 +70,7 @@ void *_rwStreamModuleOpen(void *instance, RwInt32 offset, RwInt32 size)
     streamModule.globalsOffset = offset;
 
     RWSTREAMGLOBAL(streamFreeList) =
-        func_00335D38(sizeof(RwStream), _rwStreamFreeListBlockSize, sizeof(RwUInt32),
+        RwFreeListCreateAndPreallocateSpace(sizeof(RwStream), _rwStreamFreeListBlockSize, sizeof(RwUInt32),
                                             _rwStreamFreeListPreallocBlocks, &_rwStreamFreeList,
                                             rwID_STREAMMODULE | rwMEMHINTDUR_GLOBAL);
     if (!RWSTREAMGLOBAL(streamFreeList))

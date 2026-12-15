@@ -25,8 +25,6 @@ extern RwFreeList _rxPipesFreeList;
 
 extern RxHeap *RxHeapCreate(RwUInt32 size);
 extern void RxHeapDestroy(RxHeap *heap);
-extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 blockSize, RwInt32 alignment,
-                               RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 extern RxRenderStateVector *RxRenderStateVectorSetDefaultRenderStateVector(RxRenderStateVector *state);
 
 RwBool _rxPipelineClose(void)
@@ -317,7 +315,7 @@ RwBool _rxPipelineOpen(void)
         if (_rxHeapGlobal != NULL)
         {
             RXPIPELINEGLOBAL(pipesFreeList) =
-                func_00335D38(sizeof(RxPipeline), _rxPipesFreeListBlockSize, sizeof(RwUInt32),
+                RwFreeListCreateAndPreallocateSpace(sizeof(RxPipeline), _rxPipesFreeListBlockSize, sizeof(RwUInt32),
                              _rxPipesFreeListPreallocBlocks, &_rxPipesFreeList,
                              rwMEMHINTDUR_GLOBAL | rwID_PIPEMODULE);
 

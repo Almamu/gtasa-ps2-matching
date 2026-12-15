@@ -16,8 +16,6 @@ enum
 extern RwPluginRegistry rasterTKList;
 extern RwModuleInfo rasterModule;
 extern RwFreeList _rwRasterFreeList;
-extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 blockSize, RwInt32 alignment, RwInt32 count,
-                                  RwFreeList *freeList, RwUInt32 hint);
 extern RwInt32 _rwRasterFreeListBlockSize;
 extern RwInt32 _rwRasterFreeListPreallocBlocks;
 extern void _rwResourcesPurge(void);
@@ -300,7 +298,7 @@ void *_rwRasterOpen(void *instance, RwInt32 offset, RwInt32 size)
     RWRASTERGLOBAL(rasterStack[0]) = &RWRASTERGLOBAL(dummyRaster);
 
     RWRASTERGLOBAL(rasterFreeList) =
-        func_00335D38(rasterTKList.sizeOfStruct, _rwRasterFreeListBlockSize, sizeof(RwUInt32),
+        RwFreeListCreateAndPreallocateSpace(rasterTKList.sizeOfStruct, _rwRasterFreeListBlockSize, sizeof(RwUInt32),
                                             _rwRasterFreeListPreallocBlocks, &_rwRasterFreeList,
                                             rwMEMHINTDUR_GLOBAL | rwID_RASTERMODULE);
     if (!RWRASTERGLOBAL(rasterFreeList))

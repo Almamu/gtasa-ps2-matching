@@ -396,7 +396,6 @@ RpWorld *RpLightGetWorld(const RpLight *light)
 
 extern RwFreeList D_0082A9F0, D_0082AA18;
 extern RwInt32 D_00667BB0, D_00667BB4, D_00667BB8, D_00667BBC;
-extern RwFreeList *func_00335D38(RwInt32 size, RwInt32 entries, RwInt32 alignment, RwInt32 blocks, RwFreeList *freelist, RwUInt32 hint);
 
 void RpTieSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
 {
@@ -423,7 +422,7 @@ static void *WorldObjectOpen(void *instance, RwInt32 offset, RwInt32 size)
     D_0066C3D8.globalsOffset = offset;
 
     RWWORLDOBJGLOBAL(tieFreeList) =
-        func_00335D38(rpTIEFREELISTENTRYSIZE, D_00667BB0, sizeof(RwUInt32),
+        RwFreeListCreateAndPreallocateSpace(rpTIEFREELISTENTRYSIZE, D_00667BB0, sizeof(RwUInt32),
                                             D_00667BB4, &D_0082A9F0,
                                             rwMEMHINTDUR_GLOBAL | rwID_WORLDMODULE);
     if (!RWWORLDOBJGLOBAL(tieFreeList))
@@ -432,7 +431,7 @@ static void *WorldObjectOpen(void *instance, RwInt32 offset, RwInt32 size)
     }
 
     RWWORLDOBJGLOBAL(lightTieFreeList) =
-        func_00335D38(rpLIGHTTIEFREELISTENTRYSIZE, D_00667BB8, sizeof(RwUInt32),
+        RwFreeListCreateAndPreallocateSpace(rpLIGHTTIEFREELISTENTRYSIZE, D_00667BB8, sizeof(RwUInt32),
                                             D_00667BBC, &D_0082AA18,
                                             rwMEMHINTDUR_GLOBAL | rwID_WORLDMODULE);
     if (!RWWORLDOBJGLOBAL(lightTieFreeList))

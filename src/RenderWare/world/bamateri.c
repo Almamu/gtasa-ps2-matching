@@ -54,8 +54,6 @@ extern RwModuleInfo materialModule;
 extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 size);
 extern RwStream *func_00332F40(RwStream *stream, const void *data, RwUInt32 size);
 extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
-extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
-                               RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 extern RwBool RwTextureDestroy(RwTexture *texture);
 extern RwTexture *RwTextureStreamRead(RwStream *stream);
 extern RwUInt32 RwTextureStreamGetSize(const RwTexture *texture);
@@ -146,7 +144,7 @@ void *_rpMaterialOpen(void *instance, RwInt32 offset, RwInt32 size)
     materialModule.globalsOffset = offset;
 
     RWMATERIALGLOBAL(matFreeList) =
-        func_00335D38(materialTKList.sizeOfStruct, _rpMaterialFreeListBlockSize, sizeof(RwUInt32),
+        RwFreeListCreateAndPreallocateSpace(materialTKList.sizeOfStruct, _rpMaterialFreeListBlockSize, sizeof(RwUInt32),
                                             _rpMaterialFreeListPreallocBlocks, &_rpMaterialFreeList,
                                             rwMEMHINTDUR_GLOBAL | rwID_MATERIAL);
     if (!RWMATERIALGLOBAL(matFreeList))
@@ -212,6 +210,78 @@ RwBool RpMaterialDestroy(RpMaterial *material)
         material->refCount--;
 
     return TRUE;
+}
+
+RpMaterial *RpMaterialStreamRead(RwStream *stream)
+{
+    RwUInt32 size, version;
+
+    if (!RwStreamFindChunk(stream, rwID_STRUCT, &size, &version))
+        return NULL;
+
+    if (version >= rwLIBRARYBASEVERSION && version <= rwLIBRARYCURRENTVERSION)
+    {
+        RpMaterial *material;
+        RpMaterialChunkInfo mat;
+
+        memset(&mat, 0, sizeof(mat));
+        if (RwStreamRead(stream, &mat, size) != size)
+            return NULL;
+
+        /* The original passes the chunk's colour through a temporary and back before creating the material
+           (0x37d970: lwl/lwr to sp+0x20 and back to sp+4), most likely a byte-order conversion that's the identity
+           on the PS2. TODO(#1430): find the conversion it came from. */
+        {
+            RwRGBA color = mat.color;
+
+            mat.color = color;
+        }
+
+        material = RpMaterialCreate();
+        if (!material)
+            return NULL;
+
+        material->color = mat.color;
+        material->surfaceProps = mat.surfaceProps;
+        material->texture = NULL;
+
+        if (mat.textured)
+        {
+            if (!RwStreamFindChunk(stream, rwID_TEXTURE, NULL, &version))
+            {
+                RpMaterialDestroy(material);
+                return NULL;
+            }
+
+            if (version >= rwLIBRARYBASEVERSION && version <= rwLIBRARYCURRENTVERSION)
+                material->texture = RwTextureStreamRead(stream);
+            else
+            {
+                RpMaterialDestroy(material);
+                SetWorldError(E_RW_BADVERSION);
+                return NULL;
+            }
+        }
+
+        materialRightsPlugin = 0;
+        materialRightsValue = 0;
+
+        if (!_rwPluginRegistryReadDataChunks(&materialTKList, stream, material))
+        {
+            RpMaterialDestroy(material);
+            return NULL;
+        }
+
+        if (materialRightsPlugin)
+            _rwPluginRegistryInvokeRights(&materialTKList, materialRightsPlugin, material, materialRightsValue);
+
+        return material;
+    }
+    else
+    {
+        SetWorldError(E_RW_BADVERSION);
+        return NULL;
+    }
 }
 
 RpMaterial *RpMaterialClone(RpMaterial *material)
@@ -318,69 +388,6 @@ RpMaterialChunkInfo *_rpMaterialChunkInfoRead(RwStream *stream, RpMaterialChunkI
     }
 
     return materialChunkInfo;
-}
-
-RpMaterial *RpMaterialStreamRead(RwStream *stream)
-{
-    RwUInt32 size, version;
-
-    if (!RwStreamFindChunk(stream, rwID_STRUCT, &size, &version))
-        return NULL;
-
-    if (version >= rwLIBRARYBASEVERSION && version <= rwLIBRARYCURRENTVERSION)
-    {
-        RpMaterial *material;
-        RpMaterialChunkInfo mat;
-
-        memset(&mat, 0, sizeof(mat));
-        if (RwStreamRead(stream, &mat, size) != size)
-            return NULL;
-
-        material = RpMaterialCreate();
-        if (!material)
-            return NULL;
-
-        material->color = mat.color;
-        material->surfaceProps = mat.surfaceProps;
-        material->texture = NULL;
-
-        if (mat.textured)
-        {
-            if (!RwStreamFindChunk(stream, rwID_TEXTURE, NULL, &version))
-            {
-                RpMaterialDestroy(material);
-                return NULL;
-            }
-
-            if (version >= rwLIBRARYBASEVERSION && version <= rwLIBRARYCURRENTVERSION)
-                material->texture = RwTextureStreamRead(stream);
-            else
-            {
-                RpMaterialDestroy(material);
-                SetWorldError(E_RW_BADVERSION);
-                return NULL;
-            }
-        }
-
-        materialRightsPlugin = 0;
-        materialRightsValue = 0;
-
-        if (!_rwPluginRegistryReadDataChunks(&materialTKList, stream, material))
-        {
-            RpMaterialDestroy(material);
-            return NULL;
-        }
-
-        if (materialRightsPlugin)
-            _rwPluginRegistryInvokeRights(&materialTKList, materialRightsPlugin, material, materialRightsValue);
-
-        return material;
-    }
-    else
-    {
-        SetWorldError(E_RW_BADVERSION);
-        return NULL;
-    }
 }
 
 inline RwUInt32 RpMaterialStreamGetSize(const RpMaterial *material)

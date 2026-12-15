@@ -60,8 +60,6 @@ extern RwInt32 _rwPluginRegListPreallocBlocks;
 extern RwUInt32 numRegToolkits;
 extern RwFreeList toolkitRegEntriesSpace;
 extern RwFreeList *toolkitRegEntries;
-extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment, RwInt32 preallocate,
-                                 RwFreeList *freeList, RwUInt32 hint);
 
 void RwPluginRegistrySetFreeListCreateParams(RwInt32 entriesPerBlock, RwInt32 numBlocks)
 {
@@ -72,7 +70,7 @@ void RwPluginRegistrySetFreeListCreateParams(RwInt32 entriesPerBlock, RwInt32 nu
 RwBool _rwPluginRegistryOpen(void)
 {
     const RwUInt32 globalMemoryHint = 0x40000;
-    toolkitRegEntries = func_00335D38(sizeof(RwPluginRegEntry), _rwPluginRegFreeListBlockSize, sizeof(RwUInt32), _rwPluginRegListPreallocBlocks,
+    toolkitRegEntries = RwFreeListCreateAndPreallocateSpace(sizeof(RwPluginRegEntry), _rwPluginRegFreeListBlockSize, sizeof(RwUInt32), _rwPluginRegListPreallocBlocks,
                               &toolkitRegEntriesSpace, globalMemoryHint);
     if (!toolkitRegEntries)
         return FALSE;
@@ -82,7 +80,7 @@ RwBool _rwPluginRegistryOpen(void)
 
 typedef void (*RegistryEntryCallBack)(void *entry, void *data);
 extern RwFreeList *RwFreeListForAllUsed(RwFreeList *freeList, RegistryEntryCallBack callback, void *data);
-extern void *func_003360A8(RwFreeList *freeList, RwUInt32 hint);
+extern void *_rwFreeListAllocReal(RwFreeList *freeList, RwUInt32 hint);
 extern RwPluginRegistry **toolkitNonFLRegList;
 
 static void rwDestroyEntry(void *object, void *freeList)
@@ -108,7 +106,7 @@ RwBool _rwPluginRegistryClose(void)
 
         RwFreeListForAllUsed(toolkitRegEntries, rwDestroyEntry, toolkitRegEntries);
 
-        if (RWSRCGLOBAL(memoryAlloc) != func_003360A8)
+        if (RWSRCGLOBAL(memoryAlloc) != _rwFreeListAllocReal)
         {
             for (i = 0; i < numRegToolkits; i++)
             {
@@ -171,7 +169,7 @@ RwInt32 _rwPluginRegistryAddPlugin(RwPluginRegistry *reg, RwInt32 size, RwUInt32
             return -1;
         }
 
-        if (RWSRCGLOBAL(memoryAlloc) != func_003360A8)
+        if (RWSRCGLOBAL(memoryAlloc) != _rwFreeListAllocReal)
         {
             RwUInt32 i;
 

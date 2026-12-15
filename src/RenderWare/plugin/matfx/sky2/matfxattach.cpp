@@ -23,8 +23,6 @@ extern RwMatFXInfo MatFXInfo;
 extern RwFreeList _rpMatFXMaterialDataFreeList;
 extern RwInt32 _rpMatFXMaterialDataFreeListBlockSize;
 extern RwInt32 _rpMatFXMaterialDataFreeListPreallocBlocks;
-extern "C" RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
-    RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 extern "C" RwBool _rpMatFXPipelinesCreate(void);
 extern "C" RwBool _rpMatFXPipelinesDestroy(void);
 
@@ -64,7 +62,7 @@ static void *MatFXOpen(void *instance, RwInt32 offset, RwInt32 size)
 {
     if (MatFXInfo.Module.numInstances == 0)
     {
-        MatFXInfo.MaterialData = func_00335D38(
+        MatFXInfo.MaterialData = RwFreeListCreateAndPreallocateSpace(
             sizeof(rpMatFXMaterialData), _rpMatFXMaterialDataFreeListBlockSize, __alignof__(rpMatFXMaterialData),
             _rpMatFXMaterialDataFreeListPreallocBlocks, &_rpMatFXMaterialDataFreeList,
             rwMEMHINTDUR_GLOBAL | rwID_MATERIALEFFECTSPLUGIN);

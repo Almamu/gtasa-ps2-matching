@@ -27,7 +27,7 @@ glabel _rwTextureOpen
     /* 246008 00345E88 5000B07F */  sq         $s0, 0x50($sp)
     /* 24600C 00345E8C 3000B27F */  sq         $s2, 0x30($sp)
     /* 246010 00345E90 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 246014 00345E94 4ED70C0C */  jal        func_00335D38
+    /* 246014 00345E94 4ED70C0C */  jal        RwFreeListCreateAndPreallocateSpace
     /* 246018 00345E98 06002935 */   ori       $t1, $t1, (0x40006 & 0xFFFF)
     /* 24601C 00345E9C 8200043C */  lui        $a0, %hi(ourGlobals)
     /* 246020 00345EA0 7810838F */  lw         $v1, %gp_rel(textureModule)($gp)
@@ -47,7 +47,7 @@ glabel _rwTextureOpen
     /* 246054 00345ED4 04000624 */  addiu      $a2, $zero, 0x4
     /* 246058 00345ED8 C4C7878F */  lw         $a3, %gp_rel(_rwTexDictionaryFreeListPreallocBlocks)($gp)
     /* 24605C 00345EDC 78910825 */  addiu      $t0, $t0, %lo(D_00829178)
-    /* 246060 00345EE0 4ED70C0C */  jal        func_00335D38
+    /* 246060 00345EE0 4ED70C0C */  jal        RwFreeListCreateAndPreallocateSpace
     /* 246064 00345EE4 08042935 */   ori       $t1, $t1, (0x40408 & 0xFFFF)
     /* 246068 00345EE8 2D204000 */  daddu      $a0, $v0, $zero
     /* 24606C 00345EEC 7810828F */  lw         $v0, %gp_rel(textureModule)($gp)

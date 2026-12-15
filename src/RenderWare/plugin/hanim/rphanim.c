@@ -47,8 +47,6 @@ enum
     rwFRAMEPRIVATESUBTREESYNCOBJ = 8
 };
 
-extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
-    RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 extern void RpHAnimKeyFrameApply(void *matrix, void *frame);
 extern RtAnimInterpolator *RtAnimInterpolatorCreate(RwInt32 numNodes, RwInt32 maxInterpKeyFrameSize);
 extern RtAnimInterpolator *RtAnimInterpolatorCreateSubInterpolator(RtAnimInterpolator *parentAnim,
@@ -100,7 +98,7 @@ static void *HAnimOpen(void *instance, RwInt32 offset, RwInt32 size)
 {
     RtAnimInterpolatorInfo interpInfo;
 
-    RpHAnimAtomicGlobals.HAnimFreeList = func_00335D38(
+    RpHAnimAtomicGlobals.HAnimFreeList = RwFreeListCreateAndPreallocateSpace(
         sizeof(RpHAnimHierarchy), _rpHAnimHierarchyFreeListBlockSize, sizeof(RwUInt32),
         _rpHAnimHierarchyFreeListPreallocBlocks, &_rpHAnimHierarchyFreeList, rwMEMHINTDUR_GLOBAL | rwID_HANIMPLUGIN);
     if (!RpHAnimAtomicGlobals.HAnimFreeList)

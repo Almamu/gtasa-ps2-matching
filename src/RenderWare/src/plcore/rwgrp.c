@@ -18,8 +18,6 @@ typedef struct RwChunkGroup
     RwChar name[rwCHUNKGROUPMAXNAME + 1];
 } RwChunkGroup;
 
-extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
-                               RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 extern RwStream *func_00332FE0(RwStream *stream, void *data, RwUInt32 size);
 extern RwStream *func_00332F40(RwStream *stream, const void *data, RwUInt32 size);
@@ -45,7 +43,7 @@ void *_rwChunkGroupOpen(void *instance, RwInt32 offset, RwInt32 size)
     chunkGroupModule.globalsOffset = offset;
 
     RWCHUNKGROUPFREELIST =
-        func_00335D38(sizeof(RwChunkGroup), _rwChunkGroupFListBlockSize, sizeof(RwInt32),
+        RwFreeListCreateAndPreallocateSpace(sizeof(RwChunkGroup), _rwChunkGroupFListBlockSize, sizeof(RwInt32),
                                             _rwChunkGroupFListPreallocBlocks, &_rwChunkGroupFList,
                                             rwMEMHINTDUR_GLOBAL | rwID_CHUNKGROUPMODULE);
     if (!RWCHUNKGROUPFREELIST)

@@ -36,8 +36,10 @@ extern RwTexture *TextureDefaultMipmapRead(const RwChar *name, const RwChar *mas
 
 #define rwstrncpy(_dst, _src, _count) RWSRCGLOBAL(stringFuncs).vecStrncpy(_dst, _src, _count)
 
-/* RenderWare's bounded string copy */
+/* RenderWare's bounded string copy, a MACRO_START/MACRO_STOP (do { } while (0)) statement macro as in RenderWare 3.6:
+   its loop notes put the vecStrncpy call's length in the call's delay slot (0x00346280) */
 #define rwstrncpyChecked(_dst, _src, _size)                                                                           \
+    do                                                                                                                 \
     {                                                                                                                  \
         rwstrncpy(_dst, _src, _size);                                                                                  \
         if (rwstrlen(_src) >= (_size))                                                                                 \
@@ -45,7 +47,7 @@ extern RwTexture *TextureDefaultMipmapRead(const RwChar *name, const RwChar *mas
             SetTextureError((E_RW_STRING_TRUNCATION, _src, _size, (_size) - 1, (_src)[(_size) - 1]));                  \
             (_dst)[(_size) - 1] = '\0';                                                                                \
         }                                                                                                              \
-    }
+    } while (0)
 
 #define RWTEXTUREGLOBAL(var) (RWPLUGINOFFSET(rwTextureGlobals, RwEngineInstance, textureModule.globalsOffset)->var)
 
@@ -420,8 +422,6 @@ RwTexture *RwTextureRead(const RwChar *name, const RwChar *maskName)
     return texture;
 }
 
-extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 blockSize, RwInt32 alignment, RwInt32 count,
-                                  RwFreeList *freeList, RwUInt32 hint);
 extern RwFreeList _rwTextureFreeList;
 extern RwFreeList _rwTexDictionaryFreeList;
 extern RwTexture *TextureDefaultRead(const RwChar *name, const RwChar *maskName);
@@ -437,7 +437,7 @@ void *_rwTextureOpen(void *instance, RwInt32 offset, RwInt32 size)
     textureModule.globalsOffset = offset;
 
     RWTEXTUREGLOBAL(textureFreeList) =
-        func_00335D38(textureTKList.sizeOfStruct, _rwTextureFreeListBlockSize, sizeof(void *),
+        RwFreeListCreateAndPreallocateSpace(textureTKList.sizeOfStruct, _rwTextureFreeListBlockSize, sizeof(void *),
                       _rwTextureFreeListPreallocBlocks, &_rwTextureFreeList, rwMEMHINTDUR_GLOBAL | rwID_TEXTURE);
     if (!RWTEXTUREGLOBAL(textureFreeList))
     {
@@ -445,7 +445,7 @@ void *_rwTextureOpen(void *instance, RwInt32 offset, RwInt32 size)
     }
 
     RWTEXTUREGLOBAL(texDictFreeList) =
-        func_00335D38(texDictTKList.sizeOfStruct, _rwTexDictionaryFreeListBlockSize, sizeof(void *),
+        RwFreeListCreateAndPreallocateSpace(texDictTKList.sizeOfStruct, _rwTexDictionaryFreeListBlockSize, sizeof(void *),
                       _rwTexDictionaryFreeListPreallocBlocks, &_rwTexDictionaryFreeList,
                       rwMEMHINTDUR_GLOBAL | rwID_TEXTUREMODULE);
     if (!RWTEXTUREGLOBAL(texDictFreeList))
@@ -483,9 +483,6 @@ void *_rwTextureOpen(void *instance, RwInt32 offset, RwInt32 size)
     return instance;
 }
 
-/* Near-misses, both: the game loads the copy's length (0x20) in the vecStrncpy call's delay slot (0x00346280) and
-   fills the truncation test's delay slot with the error's plugin ID; here the length is scheduled first and the
-   return value goes in the slot */
 RwTexture *RwTextureSetName(RwTexture *texture, const RwChar *name)
 {
     rwstrncpyChecked(texture->name, name, rwTEXTUREBASENAMELENGTH);

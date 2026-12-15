@@ -50,8 +50,6 @@ extern const RwPluginRegistry *_rwPluginRegistryWriteDataChunks(const RwPluginRe
                                                                const void *object);
 
 extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
-extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
-                               RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 extern RwFreeList *RwFreeListForAllUsed(RwFreeList *list, void (*callback)(void *, void *), void *data);
 extern void _rwObjectHasFrameReleaseFrame(void *object);
 
@@ -388,7 +386,7 @@ void *_rpLightOpen(void *instance, RwInt32 offset, RwInt32 size)
     lightModule.globalsOffset = offset;
 
     RWLIGHTGLOBAL(lightFreeList) =
-        func_00335D38(lightTKList.sizeOfStruct, _rpLightFreeListBlockSize, 16,
+        RwFreeListCreateAndPreallocateSpace(lightTKList.sizeOfStruct, _rpLightFreeListBlockSize, 16,
                       _rpLightFreeListPreallocBlocks, &_rpLightFreeList,
                       rwMEMHINTDUR_GLOBAL | rwID_LIGHT);
     if (RWLIGHTGLOBAL(lightFreeList))

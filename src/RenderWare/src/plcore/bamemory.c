@@ -33,12 +33,75 @@ void _rwFreeListEnable(RwBool enabled)
     FreeListsEnabled = enabled;
 }
 
-static RwFreeList *FreeListCreate(RwUInt32 entrySize, RwUInt32 entriesPerBlock, RwUInt32 alignment, RwUInt32 blocks,
-                                  RwFreeList *freeList, RwUInt32 hint);
+/* defined after FreeListCreate, which calls it rather than inlining it (0x335a64) */
+void _RwFreeListFree(RwFreeList *freeList);
 
-RwFreeList *RwFreeListCreate(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment, RwUInt32 hint)
+/* inlined into RwFreeListCreate and RwFreeListCreateAndPreallocateSpace; _rwMemoryOpen calls the out-of-line copy at
+   0x336d90 */
+static inline RwFreeList *FreeListCreate(RwUInt32 entrySize, RwUInt32 entriesPerBlock, RwUInt32 alignment,
+                                         RwUInt32 blocks, RwFreeList *freeList, RwUInt32 hint)
 {
-    return FreeListCreate(entrySize, entriesPerBlock, alignment, 1, NULL, hint);
+    RwUInt32 alignedBlockSize;
+    RwUInt32 heapSize;
+
+    if (!FreeListsEnabled)
+    {
+        blocks = 0;
+    }
+
+    if (!alignment)
+    {
+        alignment = sizeof(RwUInt128);
+    }
+
+    if (!freeList)
+    {
+        freeList = _masterFreeListPtr
+                       ? (RwFreeList *)RWSRCGLOBAL(memoryAlloc)(_masterFreeListPtr, RwMemoryHintGetDuration(hint))
+                       : (RwFreeList *)RwMalloc(sizeof(RwFreeList), RwMemoryHintGetDuration(hint));
+
+        if (!freeList)
+        {
+            return NULL;
+        }
+
+        freeList->flags = rwFREELISTFLAG_FREEBLOCKS;
+    }
+    else
+    {
+        freeList->flags = rwFREELISTFLAG_STATIC | rwFREELISTFLAG_FREEBLOCKS;
+    }
+
+    alignedBlockSize = (entrySize + (alignment - 1)) & ~(alignment - 1);
+    heapSize = (entriesPerBlock + 7) >> 3;
+
+    freeList->entrySize = alignedBlockSize;
+    freeList->entriesPerBlock = entriesPerBlock;
+    freeList->alignment = alignment;
+    freeList->heapSize = heapSize;
+    rwLinkListInitialize(&freeList->blockList);
+
+    while (blocks > 0)
+    {
+        RwLLLink *link =
+            (RwLLLink *)RwMalloc(sizeof(RwLLLink) + heapSize + (entriesPerBlock * alignedBlockSize) + alignment - 1, hint);
+
+        if (!link)
+        {
+            _RwFreeListFree(freeList);
+            return NULL;
+        }
+
+        rwLLLinkInitialize(link);
+        rwLinkListAddLLLink(&freeList->blockList, link);
+        memset(((RwUInt8 *)link) + sizeof(RwLLLink), 0, heapSize);
+
+        blocks--;
+    }
+
+    rwLinkListAddLLLink(&_freeListList, &freeList->link);
+
+    return freeList;
 }
 
 inline void _RwFreeListFree(RwFreeList *freeList)
@@ -70,69 +133,9 @@ inline void _RwFreeListFree(RwFreeList *freeList)
     }
 }
 
-static RwFreeList *FreeListCreate(RwUInt32 entrySize, RwUInt32 entriesPerBlock, RwUInt32 alignment, RwUInt32 blocks,
-                                  RwFreeList *freeList, RwUInt32 hint)
+RwFreeList *RwFreeListCreate(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment, RwUInt32 hint)
 {
-    RwUInt32 alignedBlockSize;
-    RwUInt32 heapSize;
-
-    if (!FreeListsEnabled)
-    {
-        blocks = 0;
-    }
-
-    if (!alignment)
-    {
-        alignment = sizeof(RwUInt128);
-    }
-
-    if (!freeList)
-    {
-        freeList = _masterFreeListPtr ? (RwFreeList *)RwFreeListAlloc(_masterFreeListPtr, RwMemoryHintGetDuration(hint))
-                                      : (RwFreeList *)RwMalloc(sizeof(RwFreeList), RwMemoryHintGetDuration(hint));
-
-        if (!freeList)
-        {
-            return NULL;
-        }
-
-        freeList->flags = rwFREELISTFLAG_FREEBLOCKS;
-    }
-    else
-    {
-        freeList->flags = rwFREELISTFLAG_STATIC | rwFREELISTFLAG_FREEBLOCKS;
-    }
-
-    alignedBlockSize = (entrySize + alignment - 1) & ~(alignment - 1);
-    heapSize = (entriesPerBlock + 7) >> 3;
-
-    freeList->entrySize = alignedBlockSize;
-    freeList->entriesPerBlock = entriesPerBlock;
-    freeList->alignment = alignment;
-    freeList->heapSize = heapSize;
-    rwLinkListInitialize(&freeList->blockList);
-
-    while (blocks > 0)
-    {
-        RwLLLink *link =
-            (RwLLLink *)RwMalloc(sizeof(RwLLLink) + heapSize + alignment + (alignedBlockSize * entriesPerBlock) - 1, hint);
-
-        if (!link)
-        {
-            _RwFreeListFree(freeList);
-            return NULL;
-        }
-
-        rwLLLinkInitialize(link);
-        rwLinkListAddLLLink(&freeList->blockList, link);
-        memset(((RwUInt8 *)link) + sizeof(RwLLLink), 0, heapSize);
-
-        blocks--;
-    }
-
-    rwLinkListAddLLLink(&_freeListList, &freeList->link);
-
-    return freeList;
+    return FreeListCreate(entrySize, entriesPerBlock, alignment, 1, NULL, hint);
 }
 
 RwFreeList *RwFreeListCreateAndPreallocateSpace(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
@@ -167,13 +170,14 @@ void *_rwFreeListAllocReal(RwFreeList *freeList, RwUInt32 hint)
     void *freeEntry = NULL;
     RwUInt32 i, j;
     RwUInt32 heapEntries;
-    RwLLLink *link;
+    RwLLLink *link, *lastLink;
     RwUInt32 checkEntries;
 
     heapEntries = freeList->heapSize;
     link = rwLinkListGetFirstLLLink(&freeList->blockList);
+    lastLink = rwLinkListGetTerminator(&freeList->blockList);
 
-    while (link != rwLinkListGetTerminator(&freeList->blockList) && !freeEntry)
+    while (link != lastLink && !freeEntry)
     {
         RwUInt8 *heap = ((RwUInt8 *)link) + sizeof(RwLLLink);
 
@@ -215,26 +219,28 @@ void *_rwFreeListAllocReal(RwFreeList *freeList, RwUInt32 hint)
 
     if (!freeEntry)
     {
-        link = (RwLLLink *)RwMalloc(sizeof(RwLLLink) + heapEntries + (freeList->entriesPerBlock * freeList->entrySize) +
-                                        freeList->alignment - 1,
-                                    hint);
-        if (!link)
+        RwLLLink *newBlock;
+
+        newBlock = (RwLLLink *)RwMalloc(sizeof(RwLLLink) + heapEntries +
+                                            (freeList->entriesPerBlock * freeList->entrySize) + freeList->alignment - 1,
+                                        hint);
+        if (!newBlock)
         {
             return NULL;
         }
 
-        memset(((RwUInt8 *)link) + sizeof(RwLLLink), 0, heapEntries);
-        rwLinkListAddLLLink(&freeList->blockList, link);
-        ((RwUInt8 *)link)[sizeof(RwLLLink)] = 0x80;
+        memset(((RwUInt8 *)newBlock) + sizeof(RwLLLink), 0, heapEntries);
+        rwLinkListAddLLLink(&freeList->blockList, newBlock);
+        ((RwUInt8 *)newBlock)[sizeof(RwLLLink)] = 0x80;
 
-        freeEntry = (void *)(((RwUInt32)link + sizeof(RwLLLink) + heapEntries + freeList->alignment - 1) &
+        freeEntry = (void *)(((RwUInt32)newBlock + sizeof(RwLLLink) + heapEntries + freeList->alignment - 1) &
                              ~(freeList->alignment - 1));
     }
 
     return freeEntry;
 }
 
-static RwBool FreeListBlockIsEmpty(RwUInt8 *heap, RwUInt32 heapEntries)
+static inline RwBool FreeListBlockIsEmpty(RwUInt8 *heap, RwUInt32 heapEntries)
 {
     RwUInt32 i;
     RwUInt32 sum;
@@ -291,7 +297,8 @@ RwFreeList *_rwFreeListFreeReal(RwFreeList *freeList, void *entry)
     return NULL;
 }
 
-RwInt32 RwFreeListPurge(RwFreeList *freeList)
+/* RwFreeListPurge's body, inlined into RwFreeListPurgeAllFreeLists too (0x336350) (invented name) */
+static inline RwInt32 FreeListPurge(RwFreeList *freeList)
 {
     RwUInt32 heapEntries;
     RwLLLink *link, *lastLink, *nextLink;
@@ -321,9 +328,13 @@ RwInt32 RwFreeListPurge(RwFreeList *freeList)
         link = nextLink;
     }
 
-    return freeList->entrySize * blocksFreed;
+    return blocksFreed * freeList->entrySize;
 }
 
+RwInt32 RwFreeListPurge(RwFreeList *freeList)
+{
+    return FreeListPurge(freeList);
+}
 
 RwFreeList *RwFreeListForAllUsed(RwFreeList *freeList, RwFreeListCallBack fpCallBack, void *pData)
 {
@@ -393,7 +404,7 @@ RwInt32 RwFreeListPurgeAllFreeLists(void)
     while (cur != rwLinkListGetTerminator(&_freeListList))
     {
         RwFreeList *freeList = rwLLLinkGetData(cur, RwFreeList, link);
-        RwInt32 thisMemoryFreed = RwFreeListPurge(freeList);
+        RwInt32 thisMemoryFreed = FreeListPurge(freeList);
 
         if (thisMemoryFreed > 0)
         {

@@ -26,8 +26,8 @@ extern RwBool _rwStringOpen(void);
 extern void _rwStringClose(void);
 extern RwBool _rwDeviceRegisterPlugin(void);
 extern RwBool RwImageSetGamma(RwReal gamma);
-extern void *func_003360A8(RwFreeList *freeList, RwUInt32 hint);
-extern RwFreeList *func_00336618(RwFreeList *freeList, void *entry);
+extern void *_rwFreeListAllocReal(RwFreeList *freeList, RwUInt32 hint);
+extern RwFreeList *_rwFreeListFreeReal(RwFreeList *freeList, void *entry);
 
 extern RwDevice *_rwDeviceGetHandle(void);
 
@@ -452,8 +452,8 @@ RwBool RwEngineInit(const RwMemoryFunctions *memFuncs, RwUInt32 initFlags, RwUIn
     }
     else
     {
-        RWSRCGLOBAL(memoryAlloc) = func_003360A8;
-        RWSRCGLOBAL(memoryFree) = func_00336618;
+        RWSRCGLOBAL(memoryAlloc) = _rwFreeListAllocReal;
+        RWSRCGLOBAL(memoryFree) = _rwFreeListFreeReal;
         _rwFreeListEnable(TRUE);
     }
 

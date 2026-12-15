@@ -6,8 +6,6 @@ extern RwFreeList *RtAnimAnimationFreeList;
 extern RwFreeList RtAnimAnimationFreeListSpace;
 extern RwInt32 RtAnimInterpolatorInfoBlockNumEntries;
 
-extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
-    RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 
 enum { rwMEMHINTDUR_GLOBAL = 0x40000, rwMEMHINTDUR_EVENT = 0x30000, rwID_ANIMTOOLKIT = 0x1B7 };
 
@@ -19,7 +17,7 @@ void RtAnimAnimationFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToP
 
 static void *AnimOpen(void *instance, RwInt32 offset, RwInt32 size)
 {
-    RtAnimAnimationFreeList = func_00335D38(sizeof(RtAnimAnimation),
+    RtAnimAnimationFreeList = RwFreeListCreateAndPreallocateSpace(sizeof(RtAnimAnimation),
                                                                   _rtAnimAnimationFreeListBlockSize, sizeof(RwInt32),
                                                                   _rtAnimAnimationFreeListPreallocBlocks,
                                                                   &RtAnimAnimationFreeListSpace,

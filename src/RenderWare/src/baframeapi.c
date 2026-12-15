@@ -13,8 +13,6 @@ extern RwModuleInfo frameModule;
 extern RwInt32 _rwFrameFreeListBlockSize;
 extern RwInt32 _rwFrameFreeListPreallocBlocks;
 extern RwFreeList frameFreeList;
-extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
-                               RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 extern void func_0033F030(RwFrame *frame);
 extern RwFrame *func_0033EEE0(RwFrame *frame, RwFrame *root);
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID);
@@ -28,7 +26,7 @@ void *_rwFrameOpen(void *instance, RwInt32 offset, RwInt32 size)
     frameModule.globalsOffset = offset;
 
     RWFRAMEFREELIST =
-        func_00335D38(frameTKList.sizeOfStruct, _rwFrameFreeListBlockSize, 16,
+        RwFreeListCreateAndPreallocateSpace(frameTKList.sizeOfStruct, _rwFrameFreeListBlockSize, 16,
                                             _rwFrameFreeListPreallocBlocks, &frameFreeList,
                                             rwMEMHINTDUR_GLOBAL | rwID_FRAMELIST);
     if (!RWFRAMEFREELIST)

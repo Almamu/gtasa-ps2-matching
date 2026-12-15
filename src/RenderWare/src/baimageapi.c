@@ -45,8 +45,6 @@ extern RwInt32 _rwImageFormatFreeListBlockSize;
 extern RwInt32 _rwImageFormatFreeListPreallocBlocks;
 extern RwFreeList _rwImageFreeList;
 extern RwFreeList _rwImageFormatFreeList;
-extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 blockSize, RwInt32 alignment,
-                               RwInt32 preallocatedBlocks, RwFreeList *freeList, RwUInt32 hint);
 extern RwImage *RwImageFreePixels(RwImage *image);
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID);
 extern const RwPluginRegistry *_rwPluginRegistryInitObject(const RwPluginRegistry *registry, void *object);
@@ -283,7 +281,7 @@ void *_rwImageOpen(void *instance, RwInt32 offset, RwInt32 size)
 {
     imageModule.globalsOffset = offset;
 
-    RWIMAGEGLOBAL(imageFreeList) = func_00335D38(
+    RWIMAGEGLOBAL(imageFreeList) = RwFreeListCreateAndPreallocateSpace(
         imageTKList.sizeOfStruct, _rwImageFreeListBlockSize, sizeof(RwUInt32), _rwImageFreeListPreallocBlocks,
         &_rwImageFreeList, rwID_IMAGE | rwMEMHINTDUR_GLOBAL);
     if (!RWIMAGEGLOBAL(imageFreeList))
@@ -291,7 +289,7 @@ void *_rwImageOpen(void *instance, RwInt32 offset, RwInt32 size)
         return NULL;
     }
 
-    RWIMAGEGLOBAL(imageFormatFreeList) = func_00335D38(
+    RWIMAGEGLOBAL(imageFormatFreeList) = RwFreeListCreateAndPreallocateSpace(
         sizeof(rwImageFormat), _rwImageFreeListBlockSize, sizeof(RwUInt32), _rwImageFormatFreeListPreallocBlocks,
         &_rwImageFormatFreeList, rwID_IMAGEMODULE | rwMEMHINTDUR_GLOBAL);
     if (!RWIMAGEGLOBAL(imageFormatFreeList))

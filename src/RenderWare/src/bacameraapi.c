@@ -25,8 +25,6 @@ extern RwModuleInfo cameraModule;
 extern RwInt32 _rwCameraFreeListBlockSize;
 extern RwInt32 _rwCameraFreeListPreallocBlocks;
 extern RwFreeList _rwCameraFreeList;
-extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
-                               RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 extern void _rwObjectHasFrameReleaseFrame(void *object);
 extern RwRaster *RwRasterShowRaster(RwRaster *raster, void *device, RwUInt32 flags);
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID);
@@ -60,7 +58,7 @@ void *_rwCameraOpen(void *instance, RwInt32 offset, RwInt32 size)
     cameraModule.globalsOffset = offset;
 
     RWCAMERAFREELIST =
-        func_00335D38(cameraTKList.sizeOfStruct, _rwCameraFreeListBlockSize, 16,
+        RwFreeListCreateAndPreallocateSpace(cameraTKList.sizeOfStruct, _rwCameraFreeListBlockSize, 16,
                                             _rwCameraFreeListPreallocBlocks, &_rwCameraFreeList,
                                             rwMEMHINTDUR_GLOBAL | rwID_CAMERA);
     if (!RWCAMERAFREELIST)

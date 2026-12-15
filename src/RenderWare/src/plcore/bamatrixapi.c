@@ -19,8 +19,6 @@ extern RwModuleInfo matrixModule;
 extern RwInt32 _rwMatrixFreeListBlockSize;
 extern RwInt32 _rwMatrixFreeListPreallocBlocks;
 extern RwFreeList matrixFreeList;
-extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
-                               RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 extern RwMatrix *func_00333BC0(RwMatrix *dst, const RwMatrix *src);
 extern const RwMatrix *func_00334428(const RwMatrix *matrix, RwV3d *axis, RwReal *angle, RwV3d *center);
 
@@ -204,7 +202,7 @@ void *_rwMatrixOpen(void *instance, RwInt32 offset, RwInt32 size)
     matrixModule.globalsOffset = offset;
 
     RWMATRIXGLOBAL(matrixFreeList) =
-        func_00335D38(sizeof(RwMatrix), _rwMatrixFreeListBlockSize, rwMATRIXALIGNMENT,
+        RwFreeListCreateAndPreallocateSpace(sizeof(RwMatrix), _rwMatrixFreeListBlockSize, rwMATRIXALIGNMENT,
                                             _rwMatrixFreeListPreallocBlocks, &matrixFreeList,
                                             rwMEMHINTDUR_GLOBAL | rwID_MATRIX);
     if (!RWMATRIXGLOBAL(matrixFreeList))

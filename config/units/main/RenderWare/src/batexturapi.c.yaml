@@ -31,9 +31,11 @@ matched:
 - RwTextureSetAutoMipmapping
 - RwTextureSetFindCallBack
 - RwTextureSetFreeListCreateParams
+- RwTextureSetMaskName
 - RwTextureSetMipmapGenerationCallBack
 - RwTextureSetMipmapNameCallBack
 - RwTextureSetMipmapping
+- RwTextureSetName
 - RwTextureSetRaster
 - RwTextureSetReadCallBack
 - RwTextureValidatePlugins

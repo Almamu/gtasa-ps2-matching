@@ -35,8 +35,6 @@ extern RxPipeline *RxPipelineExecute(RxPipeline *pipeline, void *data, RwBool he
 extern RwModuleInfo D_0066C390;
 extern RpWorld *RpAtomicGetWorld(const RpAtomic *atomic);
 extern const RwPluginRegistry *_rwPluginRegistryDeInitObject(const RwPluginRegistry *registry, void *object);
-extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
-                               RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 extern RwFreeList _rpAtomicFreeList, _rpClumpFreeList;
 extern RwFreeList *RwFreeListForAllUsed(RwFreeList *list, void (*callback)(void *, void *), void *data);
 extern void _rwObjectHasFrameReleaseFrame(void *object);
@@ -893,13 +891,13 @@ void *_rpClumpOpen(void *instance, RwInt32 offset, RwInt32 size)
     D_0066C390.globalsOffset = offset;
 
     RWCLUMPGLOBAL(atomicFreeList) =
-        func_00335D38(atomicTKList.sizeOfStruct, _rpAtomicFreeListBlockSize, 16,
+        RwFreeListCreateAndPreallocateSpace(atomicTKList.sizeOfStruct, _rpAtomicFreeListBlockSize, 16,
                       _rpAtomicFreeListPreallocBlocks, &_rpAtomicFreeList,
                       rwMEMHINTDUR_GLOBAL | rwID_CLUMP);
     if (RWCLUMPGLOBAL(atomicFreeList))
     {
         RWCLUMPGLOBAL(clumpFreeList) =
-            func_00335D38(clumpTKList.sizeOfStruct, _rpClumpFreeListBlockSize, 16,
+            RwFreeListCreateAndPreallocateSpace(clumpTKList.sizeOfStruct, _rpClumpFreeListBlockSize, 16,
                           _rpClumpFreeListPreallocBlocks, &_rpClumpFreeList,
                           rwMEMHINTDUR_GLOBAL | rwID_ATOMIC);
         if (RWCLUMPGLOBAL(clumpFreeList))

@@ -1,5 +1,6 @@
 src: src/RenderWare/world/bamateri.c
 compiler: ee-gcc2.95.3-136
+flags: -O2 -fstrict-aliasing -finline-functions
 matched:
 - RpMaterialCreate
 - RpMaterialDestroy
@@ -11,6 +12,7 @@ matched:
 - RpMaterialSetStreamRightsCallBack
 - RpMaterialSetTexture
 - RpMaterialStreamGetSize
+- RpMaterialStreamRead
 - RpMaterialStreamWrite
 - RpMaterialValidatePlugins
 - _rpMaterialClose

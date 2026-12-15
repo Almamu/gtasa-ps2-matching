@@ -115,8 +115,6 @@ extern RwModuleInfo D_0066C3D0;
 extern void _rpWorldPipelineClose(void);
 extern RwBool _rpWorldPipelineOpen(void);
 extern RwFreeList D_0082A9C8;
-extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
-                               RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 
 #define RWWORLDGLOBAL(var) (RWPLUGINOFFSET(rpWorldGlobals, RwEngineInstance, D_0066C3D0.globalsOffset)->var)
 
@@ -862,7 +860,7 @@ static void *WorldOpen(void *instance, RwInt32 offset, RwInt32 size)
         return NULL;
     }
 
-    RWWORLDGLOBAL(worldListFreeList) = func_00335D38(
+    RWWORLDGLOBAL(worldListFreeList) = RwFreeListCreateAndPreallocateSpace(
         sizeof(RpListedWorld), rpWORLDLISTFREELISTBLOCKSIZE, rpWORLDLISTFREELISTALIGNMENT,
         rpWORLDLISTFREELISTPREALLOCBLOCKS, &D_0082A9C8, rwMEMHINTDUR_GLOBAL | rwID_WORLD);
     if (!RWWORLDGLOBAL(worldListFreeList))
