@@ -1158,6 +1158,10 @@ void FxEmitter_c::CreateParticles(float currTime, float deltaTime)
 
 }
 
+// The PS2's radius test is a float abs.s and compare (0x3CE1E8), no double fabs; `1.0 / sqrt` is its rsqrt.s
+// (0x3CE2D4). Not matched yet: from m_currRot on (0x3CE17C) the game loads each random range's low end after the
+// rand() call, where Metrowerks loads it before the call and keeps it in a saved register, and the radius branch
+// multiplies by the radius in each arm (0x3CE2E4).
 FxEmitterPrt_c *FxEmitter_c::CreateParticle(EmissionInfo_t *emissionInfo, RwMatrix *wldMat, RwV3d *velOverride,
                                             float timeSince, FxPrtMult_c *fxMults, float brightness, bool8 createLocal)
 {
@@ -1197,7 +1201,7 @@ FxEmitterPrt_c *FxEmitter_c::CreateParticle(EmissionInfo_t *emissionInfo, RwMatr
 
         float randX, randY, randZ;
 
-        if (fabs(emissionInfo->radius) >= (double)0.001f)
+        if (fabsf(emissionInfo->radius) >= 0.001f)
         {
             float scale;
 

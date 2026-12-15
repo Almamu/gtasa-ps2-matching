@@ -997,6 +997,11 @@ void CPickup::Remove()
     State = PUSTATE_OFF;
 }
 
+// The PS2's (0x2DC1F0) plays no pickup sound here. Not matched yet: in the inlined WeaponForModel the game leaves each
+// model test's delay slot empty and puts the weapon type in the following branch's slot (0x2DC230), where Metrowerks
+// moves it up into the test's slot; PickUpShouldBeInvisible, DoPickUpEffects and CPickup::Update (all with that
+// inlined copy) show the same, while the out-of-line WeaponForModel fills them. No pragma or compiler version tried
+// changes it.
 void CPickup::ExtractAmmoFromPickup(CPlayerPed *pPlayerPed)
 {
     eWeaponType weaponType = CPickups::WeaponForModel(pObject->GetModelIndex());
@@ -1009,12 +1014,10 @@ void CPickup::ExtractAmmoFromPickup(CPlayerPed *pPlayerPed)
             if (MonetaryValue)
             {
                 pPlayerPed->GrantAmmo(weaponType, MonetaryValue);
-                AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_PICKUP_WEAPON, 0.0f, 1.0f);
             }
             else if (!bNoAmmo)
             {
                 pPlayerPed->GrantAmmo(weaponType, AmmoForWeapon_OnStreet[weaponType]);
-                AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_PICKUP_WEAPON, 0.0f, 1.0f);
             }
             MonetaryValue = 0;
             bNoAmmo = true;

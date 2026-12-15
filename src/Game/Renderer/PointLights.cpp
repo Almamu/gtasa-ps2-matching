@@ -33,12 +33,15 @@ void CPointLights::Init()
 {
     Int32 C;
 
-    NextCachedValue = 0;
-
+    // The PS2 sets NextCachedValue in the loop preheader and leaves an emptied block that only branches to the return
+    // (0x2A39F8): Metrowerks' invariant-store hoisting out of the loop does that, where a store before or after the
+    // loop is kept in place with no such block.
+    // TODO(#1435): the reset inside the loop is inferred from that leftover block, not known from a source.
     for (C = 0; C < NUM_CACHED_MAP_READS; C++)
     {
         aCachedMapReads[C] = CVector(0.0f, 0.0f, 0.0f);
         aCachedMapReadResults[C] = 0.0f;
+        NextCachedValue = 0;
     }
 }
 

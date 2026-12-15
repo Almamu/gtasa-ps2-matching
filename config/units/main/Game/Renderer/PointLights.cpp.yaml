@@ -3,6 +3,7 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - AddLight__12CPointLightsFUc7CVector7CVectorffffUcbP7CEntity
 - GenerateLightsAffectingObject__12CPointLightsFPC7CVectorPfP7CEntity
+- Init__12CPointLightsFv
 - ProcessVerticalLineUsingCache__12CPointLightsF7CVectorPf
 - RemoveLightsAffectingObject__12CPointLightsFv
 - __ct__21CRegisteredPointLightFv
