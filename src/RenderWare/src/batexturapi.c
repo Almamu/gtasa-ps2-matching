@@ -3,7 +3,8 @@
 #include "batextur.h"
 #include "plcore/batkreg.h"
 
-enum { rwID_COREPLUGIN = 1, E_RW_READTEXMASK = 0x16, rwMEMHINTDUR_EVENT = 0x30000, rwTEXTUREMAXMIPLEVELS = 16 };
+enum { rwID_COREPLUGIN = 1, E_RW_READTEXMASK = 0x16, rwMEMHINTDUR_EVENT = 0x30000, rwMEMHINTDUR_GLOBAL = 0x40000,
+       rwTEXTUREMAXMIPLEVELS = 16, rwID_TEXTUREMODULE = 0x408 };
 
 extern const RwChar nullTextureMaskName[];
 extern const RwChar textureMipmapSuffixDigits[];
@@ -29,6 +30,22 @@ extern RwTexture *TextureDefaultMipmapRead(const RwChar *name, const RwChar *mas
         error.errorCode = func_003331D8 args; \
         func_003332A0(&error); \
     } while (0)
+
+/* plcore's error codes carry the top bit (the code _rwerror is given at 0x003462A4) */
+#define E_RW_STRING_TRUNCATION 0x8000001E
+
+#define rwstrncpy(_dst, _src, _count) RWSRCGLOBAL(stringFuncs).vecStrncpy(_dst, _src, _count)
+
+/* RenderWare's bounded string copy */
+#define rwstrncpyChecked(_dst, _src, _size)                                                                           \
+    {                                                                                                                  \
+        rwstrncpy(_dst, _src, _size);                                                                                  \
+        if (rwstrlen(_src) >= (_size))                                                                                 \
+        {                                                                                                              \
+            SetTextureError((E_RW_STRING_TRUNCATION, _src, _size, (_size) - 1, (_src)[(_size) - 1]));                  \
+            (_dst)[(_size) - 1] = '\0';                                                                                \
+        }                                                                                                              \
+    }
 
 #define RWTEXTUREGLOBAL(var) (RWPLUGINOFFSET(rwTextureGlobals, RwEngineInstance, textureModule.globalsOffset)->var)
 
@@ -399,6 +416,86 @@ RwTexture *RwTextureRead(const RwChar *name, const RwChar *maskName)
     {
         TextureDictionaryAdd(RWTEXTUREGLOBAL(currentTexDict), texture);
     }
+
+    return texture;
+}
+
+extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 blockSize, RwInt32 alignment, RwInt32 count,
+                                  RwFreeList *freeList, RwUInt32 hint);
+extern RwFreeList _rwTextureFreeList;
+extern RwFreeList _rwTexDictionaryFreeList;
+extern RwTexture *TextureDefaultRead(const RwChar *name, const RwChar *maskName);
+RwTexture *TextureDefaultFind(const RwChar *name);
+RwBool TextureDefaultMipmapName(RwChar *name, RwChar *maskName, RwUInt8 mipLevel, RwInt32 format);
+extern RwRaster *TextureRasterDefaultBuildMipmaps(RwRaster *raster, RwImage *sourceImage);
+
+/* The callbacks are stored directly: the setters' code isn't called (0x00345FB8).
+   Near-miss: the game has RwTexDictionaryCreate inlined here (0x00345F2C), keeping texDictTKList's high half in $s2
+   for its two uses where this keeps the full address */
+void *_rwTextureOpen(void *instance, RwInt32 offset, RwInt32 size)
+{
+    textureModule.globalsOffset = offset;
+
+    RWTEXTUREGLOBAL(textureFreeList) =
+        func_00335D38(textureTKList.sizeOfStruct, _rwTextureFreeListBlockSize, sizeof(void *),
+                      _rwTextureFreeListPreallocBlocks, &_rwTextureFreeList, rwMEMHINTDUR_GLOBAL | rwID_TEXTURE);
+    if (!RWTEXTUREGLOBAL(textureFreeList))
+    {
+        return NULL;
+    }
+
+    RWTEXTUREGLOBAL(texDictFreeList) =
+        func_00335D38(texDictTKList.sizeOfStruct, _rwTexDictionaryFreeListBlockSize, sizeof(void *),
+                      _rwTexDictionaryFreeListPreallocBlocks, &_rwTexDictionaryFreeList,
+                      rwMEMHINTDUR_GLOBAL | rwID_TEXTUREMODULE);
+    if (!RWTEXTUREGLOBAL(texDictFreeList))
+    {
+        RwFreeListDestroy(RWTEXTUREGLOBAL(textureFreeList));
+        RWTEXTUREGLOBAL(textureFreeList) = NULL;
+        return NULL;
+    }
+
+    rwLinkListInitialize(&RWTEXTUREGLOBAL(texDictList));
+
+    textureModule.numInstances++;
+
+    dummyTexDict = RwTexDictionaryCreate();
+    RWTEXTUREGLOBAL(currentTexDict) = dummyTexDict;
+    if (!RWTEXTUREGLOBAL(currentTexDict))
+    {
+        RwFreeListDestroy(RWTEXTUREGLOBAL(texDictFreeList));
+        RWTEXTUREGLOBAL(texDictFreeList) = NULL;
+        RwFreeListDestroy(RWTEXTUREGLOBAL(textureFreeList));
+        RWTEXTUREGLOBAL(textureFreeList) = NULL;
+        return NULL;
+    }
+
+    RWTEXTUREGLOBAL(textureFindFunc) = TextureDefaultFind;
+    RWTEXTUREGLOBAL(textureReadFunc) = TextureDefaultRead;
+    RWTEXTUREGLOBAL(mipmapGenerationFunc) = TextureRasterDefaultBuildMipmaps;
+    RWTEXTUREGLOBAL(mipmapNameFunc) = TextureDefaultMipmapName;
+
+    RWTEXTUREGLOBAL(scratchMemSize) = 0;
+    RWTEXTUREGLOBAL(mipmapping) = FALSE;
+    RWTEXTUREGLOBAL(autoMipmapping) = FALSE;
+    RWTEXTUREGLOBAL(scratchMem) = NULL;
+
+    return instance;
+}
+
+/* Near-misses, both: the game loads the copy's length (0x20) in the vecStrncpy call's delay slot (0x00346280) and
+   fills the truncation test's delay slot with the error's plugin ID; here the length is scheduled first and the
+   return value goes in the slot */
+RwTexture *RwTextureSetName(RwTexture *texture, const RwChar *name)
+{
+    rwstrncpyChecked(texture->name, name, rwTEXTUREBASENAMELENGTH);
+
+    return texture;
+}
+
+RwTexture *RwTextureSetMaskName(RwTexture *texture, const RwChar *maskName)
+{
+    rwstrncpyChecked(texture->mask, maskName, rwTEXTUREBASENAMELENGTH);
 
     return texture;
 }

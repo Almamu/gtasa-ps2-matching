@@ -8,3 +8,4 @@ matched:
 - _rwDMAPreAlloc
 - _rwDMAWaitQueue
 - _rwDMAYieldCallbackSet
+- func_0034FBE8

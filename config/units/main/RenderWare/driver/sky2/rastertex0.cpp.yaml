@@ -5,6 +5,7 @@ matched:
 - GetRasterMipTbp__FP8RwRasterPUiN31
 - GetRasterTex0BasePointer__FP8RwRaster
 - GetRasterTex0__FP8RwRasterPUiT1
+- GetRasterTex1__FP8RwRasterPUx19RwTextureFilterMode
 - SetRasterMipTbp1__FP8RwRasterUiUi
 - SetRasterMipTbp__FP8RwRasterUiUiUiUi
 - SetRasterTex0BasePointer__FP8RwRasterUi

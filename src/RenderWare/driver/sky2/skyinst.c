@@ -9,7 +9,9 @@ enum { rxSKYTRANSTYPEFOG = 1 };
 extern RwUInt8 D_00667AC0;
 extern const SkyDispatchModel dispatchModel2DFog;
 extern const SkyDispatchModel dispatchModel2DNoFog;
-extern RwBool SkyIm2DRenderPrimitive(RwPrimitiveType, RwIm2DVertex *, RwInt32);
+typedef void (*SkyCopyPrimitive)(const SkyDispatchModel *, const void *, RwIm2DVertex *, RwInt32);
+// Invented name: the non-indexed counterpart of SkyAddCopyVU1IndPrimFuncArray, just before it
+extern SkyCopyPrimitive SkyAddCopyVU1PrimFuncArray[];
 extern SkyCopyIndexedPrimitive SkyAddCopyVU1IndPrimFuncArray[];
 extern void initVu1DispatchStuff(void);
 extern void addCopyVU1Line(const SkyDispatchModel *, const void *, RwIm2DVertex *, RwIm2DVertex *);
@@ -26,6 +28,21 @@ RwBool SkyIm2DRenderTriangle(RwIm2DVertex *verts, RwInt32 vertexCount, RwInt32 f
 {
     const SkyDispatchModel *model = D_00667AC0 & rxSKYTRANSTYPEFOG ? &dispatchModel2DFog : &dispatchModel2DNoFog;
     addCopyVU1Triangle(model, NULL, &verts[first], &verts[second], &verts[third]);
+    return TRUE;
+}
+
+RwBool SkyIm2DRenderPrimitive(RwPrimitiveType prim, RwIm2DVertex *verts, RwInt32 vertexCount)
+{
+    const SkyDispatchModel *model = D_00667AC0 & rxSKYTRANSTYPEFOG ? &dispatchModel2DFog : &dispatchModel2DNoFog;
+    if (prim >= rwPRIMTYPELINELIST && prim <= rwPRIMTYPETRIFAN)
+    {
+        // TODO(#1429) the call sits in a do-while(0): its loop note makes ee-gcc end the block with the nop after
+        // the jalr (0x00366B34) that the indexed version, written plainly, doesn't have
+        do
+        {
+            SkyAddCopyVU1PrimFuncArray[prim](model, NULL, verts, vertexCount);
+        } while (0);
+    }
     return TRUE;
 }
 

@@ -4,6 +4,7 @@ flags: -O2 -fstrict-aliasing
 matched:
 - SkyIm2DRenderIndexedPrimitive
 - SkyIm2DRenderLine
+- SkyIm2DRenderPrimitive
 - SkyIm2DRenderTriangle
 - _rwSkyOverloadPipelines
 - _rwSkyUnOverloadPipelines

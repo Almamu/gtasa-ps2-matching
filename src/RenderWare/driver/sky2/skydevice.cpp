@@ -56,7 +56,8 @@ struct SkyRasterStreamState
 {
     RwUInt8 rasterState[0x14];
     RwUInt16 mipmapParameters;
-    RwUInt8 rasterState16[0x28 - 0x16];
+    RwUInt8 maxMipLevel; // the low byte of TEX1: the MXL field is bits 2-4
+    RwUInt8 rasterState17[0x28 - 0x17];
     RwUInt32 pixelDataSize;
     RwUInt32 paletteDataSize;
     RwUInt8 rasterState30[0x36 - 0x30];
@@ -310,6 +311,35 @@ enum
     skyNATIVE_TEXTURE_HEADER_SIZE = 8,
     skyNATIVE_RASTER_HEADER_SIZE = 0x40
 };
+
+// Name inferred: the device's rwSTANDARDRASTERGETMIPLEVELS query.
+// Near-miss: the game places the missing-extension case last (0x0035B53C), storing the count of 1 it already has in
+// $v0 and returning; here it shares the other paths' store
+extern "C" RwBool SkyRasterGetMipLevels(void *out, void *rasterIn, RwInt32)
+{
+    RwInt32 *numMipLevels = static_cast<RwInt32 *>(out);
+    RwRaster *raster = static_cast<RwRaster *>(rasterIn);
+    const SkyRasterStreamState *ext = RWPLUGINOFFSETCONST(SkyRasterStreamState, raster, skyRasterExt);
+
+    if (raster->cpPixels)
+    {
+        RwInt32 levels;
+
+        if (raster->cFormat & (rwRASTERFORMATMIPMAP >> 8))
+        {
+            levels = 1;
+            if (ext)
+                levels = (ext->maxMipLevel >> 2) + 1;
+        }
+        else
+            levels = 1;
+
+        *numMipLevels = levels;
+        return TRUE;
+    }
+
+    return FALSE;
+}
 
 // The texture and raster chunks are written at 0x003579A0, 0x00357A20, 0x00357464 and 0x00357498.
 extern "C" RwBool SkyNativeTextureGetSize(void *sizeOut, void *textureIn, RwInt32)

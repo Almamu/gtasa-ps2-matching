@@ -90,6 +90,58 @@ RwRaster *GetRasterMipTbp(RwRaster *raster, RwUInt32 *high1, RwUInt32 *low1, RwU
     return raster;
 }
 
+// Name inferred. Builds the raster's GS TEX1 register: K (bits 32-43) and L (bits 19-20) from the mipmap parameters at
+// 0x14, LCM and MXL from the byte at 0x16, and MMAG/MMIN from the filter mode.
+void GetRasterTex1(RwRaster *raster, RwUInt64 *tex1, RwTextureFilterMode filtering);
+
+// Handwritten: the filter mode is decoded by repeated `addi $at, ..., -2` (0x00369830, 0x00369844, 0x00369858),
+// an instruction on $at that ee-gcc never emits (spimdisasm flags the function as handwritten), so it stays assembly
+__asm__(
+    ".section .text.GetRasterTex1__FP8RwRasterPUx19RwTextureFilterMode, \"ax\", @progbits\n"
+    ".align 3\n"
+    ".globl GetRasterTex1__FP8RwRasterPUx19RwTextureFilterMode\n"
+    ".type GetRasterTex1__FP8RwRasterPUx19RwTextureFilterMode, @function\n"
+    ".ent GetRasterTex1__FP8RwRasterPUx19RwTextureFilterMode\n"
+    "GetRasterTex1__FP8RwRasterPUx19RwTextureFilterMode:\n"
+    ".set push\n"
+    ".set noreorder\n"
+    ".set noat\n"
+    ".extern skyRasterExt, 4\n"
+    "    lw      $7, skyRasterExt\n"
+    "    daddu   $2, $4, $0\n"
+    "    addu    $7, $2, $7\n"
+    "    lhu     $4, 0x14($7)\n"           // K | L << 12
+    "    lbu     $3, 0x16($7)\n"           // LCM | MXL << 2
+    "    srl     $8, $4, 12\n"
+    "    andi    $4, $4, 0xFFF\n"
+    "    andi    $8, $8, 0x3\n"
+    "    dsll32  $4, $4, 0\n"
+    "    dsll    $8, $8, 19\n"
+    "    or      $3, $3, $4\n"
+    "    or      $3, $3, $8\n"
+    "    addi    $1, $6, -2\n"             // rwFILTERLINEAR: MMAG and MMIN linear
+    "    beql    $1, $0, 1f\n"
+    "     ori    $3, $3, 0x60\n"
+    "    bltzl   $1, 1f\n"                 // rwFILTERNEAREST
+    "     ori    $3, $3, 0x0\n"
+    "    addi    $1, $1, -2\n"             // rwFILTERMIPLINEAR
+    "    beql    $1, $0, 1f\n"
+    "     ori    $3, $3, 0x120\n"
+    "    bltzl   $1, 1f\n"                 // rwFILTERMIPNEAREST
+    "     ori    $3, $3, 0x80\n"
+    "    addi    $1, $1, -2\n"             // rwFILTERLINEARMIPLINEAR
+    "    beql    $1, $0, 1f\n"
+    "     ori    $3, $3, 0x160\n"
+    "    ori     $3, $3, 0xC0\n"           // rwFILTERLINEARMIPNEAREST
+    "1:\n"
+    "    nop\n"
+    "    jr      $31\n"
+    "     sd     $3, 0($5)\n"
+    ".set pop\n"
+    ".end GetRasterTex1__FP8RwRasterPUx19RwTextureFilterMode\n"
+    ".size GetRasterTex1__FP8RwRasterPUx19RwTextureFilterMode, . - GetRasterTex1__FP8RwRasterPUx19RwTextureFilterMode\n"
+    ".previous\n");
+
 extern "C" void func_00367258(RwInt32 width, RwInt32 height, const void *pixels, RwUInt32 basePointer,
                               RwUInt32 bufferWidth, RwUInt32 bitsPerPixel, RwUInt32 pixelStorageMode, RwInt32 stride);
 

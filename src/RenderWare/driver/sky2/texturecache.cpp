@@ -1,4 +1,5 @@
 #include <rwcore.h>
+#include <eetypes.h>
 
 typedef void (*SkyRasterCacheUploadCallBack)(RwRaster *raster, RwBool lock);
 typedef void (*SkyCacheReleaseCallBack)(RwRaster *raster);
@@ -70,7 +71,11 @@ static const RwUInt32 noCacheEntry = 0xFFFFFFFFu;
 
 struct SkyRasterCacheLink
 {
-    RwUInt8 rasterState[0x17];
+    RwUInt8 rasterState[8];
+    RwUInt32 tex0Low;
+    RwUInt32 tex0High;
+    RwUInt32 clutOffset;
+    RwUInt8 tex1State[3];
     RwUInt8 cacheLocked;
     RwUInt8 rasterRegistersAndState[0x40];
     SkyTextureCacheEntry *cacheEntry;
@@ -280,4 +285,78 @@ extern "C" void RpSkyTexCacheReleaseRaster(RwRaster *raster)
     ext->cacheEntry = NULL;
     if (raster == D_00601180.lastUploadedRaster)
         D_00601180.lastUploadedRaster = NULL;
+}
+
+// Uploads a raster that isn't in the cache yet and points its TEX0 base and CLUT pointers at its cache entry
+extern "C" void func_003695B0(RwRaster *raster)
+{
+    SkyRasterCacheLink *ext = RWPLUGINOFFSET(SkyRasterCacheLink, raster, skyRasterExt);
+
+    if (raster == D_00601180.lastUploadedRaster)
+        return;
+    if (raster->cType & rwRASTERDONTALLOCATE)
+        return;
+    if (!raster->cpPixels)
+        return;
+    if (ext->cacheEntry)
+        return;
+
+    D_00601180.uploadRaster(raster, TRUE);
+    if (ext->cacheEntry && D_00601180.enabled)
+    {
+        RwUInt32 basePointer = static_cast<RwUInt32>(ext->cacheEntry->base) >> 6;
+        ext->tex0Low = (ext->tex0Low & ~0x3FFFu) | (basePointer & 0x3FFF);
+        basePointer += ext->clutOffset;
+        ext->tex0High = (ext->tex0High & ~(0x3FFFu << 5)) | ((basePointer & 0x3FFF) << 5);
+    }
+}
+
+// RenderWare's MAKE128: a DMA quadword from its two 64-bit halves (pcpyld, the high half first)
+#define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
+
+extern "C" void SyncDCache(void *start, void *end);
+extern RwUInt128 D_0082A880;
+
+// Builds the DMA chain that uploads size bytes from address to the GS in IMAGE transfers of at most 0x7FEE quadwords,
+// in the 64-byte aligned buffer.
+// Not matching yet (the packet layout is the game's): it keeps the per-chunk tag fields unfolded inside the loop
+// (EOP and the REF id are shifted at run time, 0x00369B80-0x00369B8C), recomputes the chunk count every iteration, and
+// keeps the cnt tag and the IMAGE flag in saved registers
+extern "C" void *func_00369AC8(void *buffer, RwUInt32 address, long size, RwUInt8)
+{
+    RwUInt128 *packet = (RwUInt128 *)(((RwUInt32)buffer + 0x3F) & ~0x3F);
+    RwInt32 qwc = (RwInt32)((size + 15) >> 4);
+    const RwInt32 total = qwc;
+    RwUInt128 cnt;
+    RwInt32 i;
+
+    MAKE128(cnt, (u_long)0x50000001 << 32, 0x10000001);
+
+    for (i = 0; i < (total + 0x7FED) / 0x7FEE; i++)
+    {
+        RwUInt128 qword;
+        RwUInt32 n = qwc > 0x7FEE ? 0x7FEE : qwc;
+
+        *packet++ = cnt;
+        MAKE128(qword, 0, (u_long)(n | (0 << 15)) | ((u_long)2 << 58));
+        *packet++ = qword;
+        MAKE128(qword, (u_long)(n | 0x50000000) << 32, (u_long)(n | (3 << 28)) | ((u_long)address << 32));
+        *packet++ = qword;
+
+        address += 0x7FEE * 16;
+        qwc -= 0x7FEE;
+    }
+
+    {
+        RwUInt128 qword;
+
+        MAKE128(qword, (u_long)0x50000002 << 32, 0x60000002);
+        *packet++ = qword;
+        MAKE128(qword, 0xE, ((u_long)1 << 60) | 0x8001);
+        *packet++ = qword;
+        *packet++ = D_0082A880;
+    }
+
+    SyncDCache((void *)(((RwUInt32)buffer + 0x3F) & ~0x3F), (RwUInt8 *)packet + 127);
+    return buffer;
 }
