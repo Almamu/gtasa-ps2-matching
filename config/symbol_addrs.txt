@@ -1524,6 +1524,7 @@ SkyMaterialPipelineNodeInit = 0x00395C20; // type:func (invented name)
 // PS2AllMat.csl's init data processing, named by its own error messages (0x0064FA60)
 PS2AllMatProcessInitData = 0x00395070; // type:func
 RpWorldSectorPS2AllObjectSetupCallBack = 0x00395C98; // type:func (invented name)
+RpWorldSectorPS2AllLightingSetup = 0x00396D58; // type:func (invented name)
 
 // RenderWare camera streaming.
 RwCameraStreamRead = 0x0033ACC8; // type:func

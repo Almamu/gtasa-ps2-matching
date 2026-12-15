@@ -848,6 +848,7 @@ typedef enum SkyFrustumTestResult
 #define RpAtomicPS2AllPrimTypeTransTypeSetupMacro(_p2apd, _inFrustum)                              \
     do                                                                                             \
     {                                                                                              \
+        SkyFrustumTestResult _inF = (_inFrustum);                                                  \
         RwUInt32 _flags = (_p2apd)->meshHeader->flags;                                             \
                                                                                                    \
         if ((_flags & rpMESHHEADERTRISTRIP) == rpMESHHEADERTRISTRIP)                               \
@@ -877,7 +878,7 @@ typedef enum SkyFrustumTestResult
             (_p2apd)->transType = D_00667AC0 | 0x14;                                               \
         }                                                                                          \
                                                                                                    \
-        if ((_inFrustum) != SKYFRUSTUMINSIDE)                                                      \
+        if (_inF != SKYFRUSTUMINSIDE)                                                              \
             (_p2apd)->transType |= 2;                                                              \
     } while (0)
 
@@ -1105,10 +1106,29 @@ void RpWorldSectorPS2AllFrustumTest(RpWorldSector *sector, SkyFrustumTestResult 
     RpWorldSectorPS2AllFrustumTestMacro(sector, inFrustum);
 }
 
+/* World sectors are lit by the world's lights and their own local ones. Name invented after the other
+ * RpWorldSectorPS2All* helpers. */
+#define RpWorldSectorPS2AllLightingSetupMacro(_p2apd)                                              \
+    MACRO_START                                                                                    \
+    {                                                                                              \
+        RpWorldSector *_sector = (RpWorldSector *)(_p2apd)->sourceObject;                          \
+                                                                                                   \
+        if (((const RpWorld *)RWSRCGLOBAL(curWorld))->flags & rpWORLDLIGHT)                        \
+        {                                                                                          \
+            _rpWorldForAllGlobalLights(SkyAddWorldLight, NULL);                                    \
+            _rpWorldSectorForAllLocalLights(_sector, SkyAddWorldLight, NULL);                      \
+        }                                                                                          \
+    }                                                                                              \
+    MACRO_STOP
+
+/* 0x00396D58 */
+void RpWorldSectorPS2AllLightingSetup(RxPS2AllPipeData *ps2AllPipeData)
+{
+    RpWorldSectorPS2AllLightingSetupMacro(ps2AllPipeData);
+}
+
 /* The default world sector object setup callback, which the world sector pipeline at 0x00604B50 installs: what
  * nodePS2All.h's RpWorldSectorPS2All* helpers do, in order. Name invented after them.
- * Near miss (166/223 words, same size and flow): the original reloads the sector from ps2AllPipeData for the local
- * lights, and keeps the mesh header flags in v1 and the frustum test's result in a0 where this build picks a0 and v1.
  * Writing the frustum test as the macro keeps inFrustum in a register (the original's is on the stack), hence the
  * call, which the unit's -finline-functions inlines. */
 RwBool RpWorldSectorPS2AllObjectSetupCallBack(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **transform)
@@ -1122,12 +1142,244 @@ RwBool RpWorldSectorPS2AllObjectSetupCallBack(RxPS2AllPipeData *ps2AllPipeData, 
     RpWorldSectorPS2AllFrustumTest(sector, &inFrustum);
     RpAtomicPS2AllPrimTypeTransTypeSetupMacro(ps2AllPipeData, inFrustum);
     RpWorldSectorPS2AllMatModulateSetupMacro(ps2AllPipeData);
+    RpWorldSectorPS2AllLightingSetupMacro(ps2AllPipeData);
 
-    /* world sectors are lit by the world's lights and their own local ones */
-    if (((const RpWorld *)RWSRCGLOBAL(curWorld))->flags & rpWORLDLIGHT)
+    return TRUE;
+}
+
+/* How the world sector instance callback walks a mesh's vertices: the same table as the Im3D instance callback's
+ * (SkyIm3DIndexTable), the sector code's own copy. Name invented. */
+static const struct
+{
+    RwImVertexIndex zero;
+    RwUInt8 listNext, listFirst, listA[1], listB[1], listStep[1];
+    RwUInt8 fanNext, fanFirst, fanA[3], fanB[3], fanStep[3];
+} SkySectorIndexTable = {0, 0x00, 0, {0xFF}, {0x00}, {1}, 0x09, 1, {0xFF, 0xFF, 0xFF}, {0xFF, 0x00, 0x00}, {0, 1, 0}};
+
+/* A world sector cluster's batches: _batch fills count vertices of the batch at _dst, the last batch ending where
+ * the others do. Name invented. */
+#define SkySectorInstanceCluster(_cluster, _dst, _type, _batch)                                                        \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        RwUInt32 state = 0;                                                                                            \
+        RwInt32 vertex = first;                                                                                        \
+        RwUInt128 *batch = header->data + header->fieldRec[_cluster].dataoffset;                                       \
+        RwInt32 left = numVerts;                                                                                       \
+        _type *_dst = (_type *)batch;                                                                                  \
+                                                                                                                       \
+        while (left > 0)                                                                                               \
+        {                                                                                                              \
+            RwInt32 count;                                                                                             \
+                                                                                                                       \
+            if (left <= header->batchSize)                                                                             \
+            {                                                                                                          \
+                count = left;                                                                                          \
+                left = 0;                                                                                              \
+                batch -= header->fieldRec[_cluster].reverse;                                                           \
+                _dst = (_type *)batch;                                                                                 \
+            }                                                                                                          \
+            else                                                                                                       \
+            {                                                                                                          \
+                count = header->fieldRec[_cluster].numVerts;                                                           \
+                left -= count - overlap;                                                                               \
+            }                                                                                                          \
+            _batch;                                                                                                    \
+            vertex -= overlap;                                                                                         \
+            batch += header->fieldRec[_cluster].skip;                                                                  \
+            _dst = (_type *)batch;                                                                                     \
+        }                                                                                                              \
+    }                                                                                                                  \
+    MACRO_STOP
+
+/* A cluster's attributes in the node's private data. Name invented. */
+#define SkySectorClusterAttrib(_p2apd, _cluster)                                                                       \
+    (((const SkyMaterialNodeData *)(_p2apd)->matPvtData)->clinfo[_cluster].attrib)
+
+/* The vertices of a batch in turn, index (of type _indexType) being each one's in the sector. Name invented. */
+#define SkySectorForBatchVertices(_indexType, _copy)                                                                   \
+    while (count--)                                                                                                    \
+    {                                                                                                                  \
+        _indexType index = (_indexType)(indices[vertex << a[state]] + (vertex << b[state]));                           \
+                                                                                                                       \
+        _copy;                                                                                                         \
+        vertex += step[state];                                                                                         \
+        state = (next >> (state * 2)) & 3;                                                                             \
+    }
+
+/* The world sector material pipelines' instance callback (SkyMaterialInstance's for sectors): expands the mesh's
+ * vertices into the batches of each cluster the node uploads. Name invented.
+ * TODO(#1121): near-miss (647 instructions to the original's 648, the same flow). Left: register allocation. The
+ * game keeps the walk's state and the `state * 2` temporary in different registers ($t5, $a0 at 0x003961A0), so
+ * it runs out of registers for numVerts, which it spills next to the world (0x00396064) and reloads in each
+ * cluster; here both share $a1 and numVerts stays in $t9, which moves most other registers. Declaring state, vertex
+ * and left once for the whole function gives the game's $t5 and $t7 (header), but then the sector is the one spilled
+ * (numVerts has 13 references to its 8, a second one in each cluster's first `left > 0` test). */
+RwBool func_00396018(RxPS2AllPipeData *ps2AllPipeData)
+{
+    const RpWorld *world = (const RpWorld *)RWSRCGLOBAL(curWorld);
+    RpWorldSector *sector = (RpWorldSector *)ps2AllPipeData->sourceObject;
+    SkyPS2AllResEntryHeader *header = (SkyPS2AllResEntryHeader *)(*ps2AllPipeData->cacheEntryRef + 1);
+    RwInt32 numVerts = header->numVerts;
+    const RwUInt8 *a, *b, *step;
+    RwUInt32 next;
+    RwInt32 first;
+    RwInt32 overlap;
+    const RwImVertexIndex *indices;
+
+    if (ps2AllPipeData->meshHeader->flags & rpMESHHEADERTRIFAN)
     {
-        _rpWorldForAllGlobalLights(SkyAddWorldLight, NULL);
-        _rpWorldSectorForAllLocalLights(sector, SkyAddWorldLight, NULL);
+        next = SkySectorIndexTable.fanNext;
+        first = SkySectorIndexTable.fanFirst;
+        a = SkySectorIndexTable.fanA;
+        b = SkySectorIndexTable.fanB;
+        step = SkySectorIndexTable.fanStep;
+    }
+    else
+    {
+        next = SkySectorIndexTable.listNext;
+        first = SkySectorIndexTable.listFirst;
+        a = SkySectorIndexTable.listA;
+        b = SkySectorIndexTable.listB;
+        step = SkySectorIndexTable.listStep;
+    }
+
+    if (ps2AllPipeData->meshHeader->flags & rpMESHHEADERTRISTRIP)
+        overlap = 2;
+    else if (ps2AllPipeData->meshHeader->flags & rpMESHHEADERPOLYLINE)
+        overlap = 1;
+    else
+        overlap = 0;
+
+    indices = &SkySectorIndexTable.zero;
+    if (!(ps2AllPipeData->meshHeader->flags & rpMESHHEADERUNINDEXED))
+    {
+        const RwUInt8 *swap = a;
+
+        a = b;
+        b = swap;
+        indices = ps2AllPipeData->mesh->indices;
+    }
+
+    if ((ps2AllPipeData->meshInstance & 0x10) && (SkySectorClusterAttrib(ps2AllPipeData, CL_XYZ) & CL_ATTRIB_REQUIRED) &&
+        !(SkySectorClusterAttrib(ps2AllPipeData, CL_XYZ) & CL_ATTRIB_DONT_FILL))
+    {
+        const RwV3d *vertices = sector->vertices;
+
+        SkySectorInstanceCluster(CL_XYZ, dst, RwReal, SkySectorForBatchVertices(RwUInt16, {
+            *dst++ = vertices[index].x;
+            *dst++ = vertices[index].y;
+            *dst++ = vertices[index].z;
+        }));
+    }
+
+    if ((ps2AllPipeData->meshInstance & 0x10) && (SkySectorClusterAttrib(ps2AllPipeData, CL_XYZUV) & CL_ATTRIB_REQUIRED) &&
+        !(SkySectorClusterAttrib(ps2AllPipeData, CL_XYZUV) & CL_ATTRIB_DONT_FILL))
+    {
+        const RwV3d *vertices = sector->vertices;
+
+        SkySectorInstanceCluster(CL_XYZUV, dst, RwReal, SkySectorForBatchVertices(RwUInt16, {
+            *dst++ = vertices[index].x;
+            *dst++ = vertices[index].y;
+            *dst++ = vertices[index].z;
+            *(RwUInt32 *)dst++ = 0;
+        }));
+    }
+
+    if ((ps2AllPipeData->meshInstance & 0x180) && (SkySectorClusterAttrib(ps2AllPipeData, CL_UV) & CL_ATTRIB_REQUIRED) &&
+        !(SkySectorClusterAttrib(ps2AllPipeData, CL_UV) & CL_ATTRIB_DONT_FILL) && (world->flags & 0x84))
+    {
+        const RwTexCoords *texCoords = sector->texCoords[0];
+
+        SkySectorInstanceCluster(CL_UV, dst, RwReal, SkySectorForBatchVertices(RwUInt16, {
+            *dst++ = texCoords[index].u;
+            *dst++ = texCoords[index].v;
+        }));
+    }
+
+    if ((ps2AllPipeData->meshInstance & 0x180) && (SkySectorClusterAttrib(ps2AllPipeData, CL_UV2) & CL_ATTRIB_REQUIRED) &&
+        !(SkySectorClusterAttrib(ps2AllPipeData, CL_UV2) & CL_ATTRIB_DONT_FILL) && (world->flags & 0x84))
+    {
+        const RwTexCoords *texCoords1 = sector->texCoords[0];
+        const RwTexCoords *texCoords2 = (world->flags & 0x80) ? sector->texCoords[1] : texCoords1;
+
+        SkySectorInstanceCluster(CL_UV2, dst, RwReal, SkySectorForBatchVertices(RwUInt16, {
+            *dst++ = texCoords1[index].u;
+            *dst++ = texCoords1[index].v;
+            *dst++ = texCoords2[index].u;
+            *dst++ = texCoords2[index].v;
+        }));
+    }
+
+    if ((ps2AllPipeData->meshInstance & 0x40) && (SkySectorClusterAttrib(ps2AllPipeData, CL_RGBA) & CL_ATTRIB_REQUIRED) &&
+        !(SkySectorClusterAttrib(ps2AllPipeData, CL_RGBA) & CL_ATTRIB_DONT_FILL))
+    {
+        const RwRGBA *preLitLum = sector->preLitLum;
+
+        SkySectorInstanceCluster(CL_RGBA, dst, RwUInt32, {
+            if (world->flags & 0x08)
+            {
+                SkySectorForBatchVertices(RwUInt16, {
+                    *dst++ = preLitLum[index].red | (preLitLum[index].green << 8) | (preLitLum[index].blue << 16) |
+                             (preLitLum[index].alpha << 24);
+                });
+            }
+            else
+            {
+                while (count--)
+                    *dst++ = 0xFF000000;
+            }
+        });
+    }
+
+    if ((ps2AllPipeData->meshInstance & 0x20) && (SkySectorClusterAttrib(ps2AllPipeData, CL_NORMAL) & CL_ATTRIB_REQUIRED) &&
+        !(SkySectorClusterAttrib(ps2AllPipeData, CL_NORMAL) & CL_ATTRIB_DONT_FILL))
+    {
+        const RpVertexNormal *normals = sector->normals;
+
+        SkySectorInstanceCluster(CL_NORMAL, dst, RwInt8, {
+            if (world->flags & 0x10)
+            {
+                if (SkySectorClusterAttrib(ps2AllPipeData, CL_NORMAL) & CL_ATTRIB_OPAQUE)
+                {
+                    SkySectorForBatchVertices(RwInt32, {
+                        *dst++ = normals[index].x;
+                        *dst++ = normals[index].y;
+                        *dst++ = normals[index].z;
+                    });
+                }
+                else
+                {
+                    SkySectorForBatchVertices(RwInt32, {
+                        *dst++ = normals[index].x;
+                        *dst++ = normals[index].y;
+                        *dst++ = normals[index].z;
+                        *dst++ = 0;
+                    });
+                }
+            }
+            else
+            {
+                if (SkySectorClusterAttrib(ps2AllPipeData, CL_NORMAL) & CL_ATTRIB_OPAQUE)
+                {
+                    while (count--)
+                    {
+                        *dst++ = 0;
+                        *dst++ = 0;
+                        *dst++ = 0;
+                    }
+                }
+                else
+                {
+                    while (count--)
+                    {
+                        *dst++ = 0;
+                        *dst++ = 0;
+                        *dst++ = 0;
+                        *dst++ = 0;
+                    }
+                }
+            }
+        });
     }
 
     return TRUE;
