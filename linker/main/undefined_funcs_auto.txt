@@ -95,6 +95,6 @@ InitialiseMpegPlayer__Fv = 0x89A010;
 ShutdownMpegPlayer__Fv = 0x89A0D0;
 PlayMpeg__FPCcii = 0x89A0E0;
 Init__17InteriorManager_cFv = 0x89F4D0;
-func_8A1EE0 = 0x8A1EE0;
+JPegCompressScreenToBuffer__FP8RwCameraPPcPUi = 0x8A1EE0;
 JPegDecompressToVramFromMemoryCard__FP8RwRasterPCci = 0x8A2210;
 JPegDecompressToVramFromBuffer__FP8RwRasterPPc = 0x8A2340;

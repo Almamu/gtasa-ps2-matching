@@ -26,6 +26,7 @@ matched:
 - NightVision__12CPostEffectsF6RwRGBA
 - RenderPostWorldFilter__Fv
 - RenderPreWorldFilter__Fv
+- Render__12CPostEffectsFv
 - RestorePostEffectRenderState__Fv
 - ScriptDarknessFilterSwitch__12CPostEffectsFbi
 - ScriptHeatHazeFXSwitch__12CPostEffectsFb
@@ -42,6 +43,13 @@ matched:
 - m_fNightVisionSwitchOnFXCount__12CPostEffects
 - m_fNightVisionSwitchOnFXTime__12CPostEffects
 constants:
+  Render__12CPostEffectsFv+0x18: 0x0066C878
+  Render__12CPostEffectsFv+0x30: 0x0066C874
+  Render__12CPostEffectsFv+0x2d8: 0x006686CC
+  Render__12CPostEffectsFv+0x1dc4: 0x0066C87C
+  Render__12CPostEffectsFv+0x2200: 0x0066C880
+  Render__12CPostEffectsFv+0x223c: 0x0066C884
+  Render__12CPostEffectsFv+0x2290: 0x006686D0
   fDayNightBalanceParamOld: 0x0066C890
   gfFogAngle: 0x0066C888
   gfFogRadius: 0x0066C88C

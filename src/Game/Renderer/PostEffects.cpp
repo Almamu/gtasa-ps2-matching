@@ -44,6 +44,10 @@
 #include "../Vehicles/Automobile.h"
 #include "../ModelInfo/VehicleModelInfo.h"
 #include "../Weapons/Weapon.h"
+#include "../Core/CodeOverlay.h"
+#include "../Core/Pad.h"
+#include "../RwStuff/MemoryMgr.h"
+#include "../SaveLoad/MemoryCard.h"
 
 #include "../Core/Globals.h"
 // newlib's sys/types.h (through <stdlib.h>) defines quad as quad_t, which would rename ms_imf.quad
@@ -652,41 +656,39 @@ void CPostEffects::ScriptCCTVSwitch(bool n)
     m_bCCTV = n;
 }
 
+// the PS2's fog override switch and shade, which Main.cpp sets (0x66C860 and 0x66867C, among this file's data; not
+// defined here yet). RenderFogOverride and RestorePostEffectRenderState are defined below
+extern bool gUsePostEffectFogOverride;
+extern RwUInt32 gPostEffectFogShade;
+void RenderFogOverride(RwInt32 shade);
+void RestorePostEffectRenderState();
+
+// The PS2's: the camera's update is ended for the effects, which mostly send their own GS packets, and begun again at
+// the end; no front buffer copy. The fog comes first, the colour filter is always on, the water has no green lift,
+// and RenderFogOverride and RestorePostEffectRenderState (0x515DEC, 0x515DF8) follow the CCTV. A photo goes to the
+// gallery when L1 is held or the script asks (0x515E20), compressed by JPEG.PM into FrontEndMenuManager's buffer
 void CPostEffects::Render()
 {
     if (m_bDisableAllPostEffect)
         return;
 
-    RwRenderStateSet(rwRENDERSTATETEXTUREADDRESS, (void *)rwTEXTUREADDRESSCLAMP);
-    RwCameraEndUpdate(Scene.camera);
-    RwRasterPushContext(pRasterFrontBuffer);
-    RwRasterRenderFast(RwCameraGetRaster(Scene.camera), 0, 0);
-    RwRasterPopContext();
-    RsCameraBeginUpdate(Scene.camera);
-
     static float extraMultiplierLocal = SCREEN_EXTRA_MULT_BASE_CAP;
     static Int32 currentStrength;
     float extraMultiplier = 1.0f;
+    float normalMultiplier;
     float multiplier;
 
     if (m_bFog)
         Fog();
 
-    // RV: libGTASA declares col and col2 as CRGBAs (DWARF lines 2632 and 2636; Android's CRGBA col(...) and col2(...)
-    // from the PostFx colours); declared so, each calls PC's out-of-line CRGBA::CRGBA(r, g, b, a) (7170c0), and PC's
-    // function makes no such call, so PC's source didn't have them
-    RwRGBA col;
-    RwRGBA col2;
-    col.red = CTimeCycle::GetPostFx1Red();
-    col.green = CTimeCycle::GetPostFx1Green();
-    col.blue = CTimeCycle::GetPostFx1Blue();
-    col.alpha = CTimeCycle::GetPostFx1Alpha();
-    col2.red = CTimeCycle::GetPostFx2Red();
-    col2.green = CTimeCycle::GetPostFx2Green();
-    col2.blue = CTimeCycle::GetPostFx2Blue();
-    col2.alpha = CTimeCycle::GetPostFx2Alpha();
-    // RV: libGTASA declares unused CRGBA fogcol (DWARF line 2640); declared, it calls PC's out-of-line
-    // CRGBA::CRGBA(r, g, b, a) (7170c0), and PC's code here makes no such call, so PC's source didn't have it
+    (RwCameraEndUpdate)(Scene.camera);
+
+    RwRGBA col = {CTimeCycle::GetPostFx1Red(), CTimeCycle::GetPostFx1Green(), CTimeCycle::GetPostFx1Blue(),
+                  CTimeCycle::GetPostFx1Alpha()};
+    RwRGBA col2 = {CTimeCycle::GetPostFx2Red(), CTimeCycle::GetPostFx2Green(), CTimeCycle::GetPostFx2Blue(),
+                   CTimeCycle::GetPostFx2Alpha()};
+    // libGTASA's unused fogcol (DWARF line 2640): the PS2 copies its initialiser (0x6686CC) to the stack
+    RwRGBA fogcol = {127, 127, 127, 0};
 
     if (m_bNightVision)
     {
@@ -728,24 +730,25 @@ void CPostEffects::Render()
             SCREEN_EXTRA_MULT_BASE_MULT * (1.0f - extraMultiplierLocal / SCREEN_EXTRA_MULT_BASE_CAP) + 1.0f;
     }
 
+    // the PS2 scales through CMaths::MultNorm, the second pass by 1, its 1.0f loaded once ahead of the first (0x5141A0)
+    normalMultiplier = 1.0f;
     multiplier = m_colour1Multiplier * extraMultiplier;
-    col.red = MAX(MIN(multiplier * col.red, 255.0f), 0.0f);
-    col.green = MAX(MIN(multiplier * col.green, 255.0f), 0.0f);
-    col.blue = MAX(MIN(multiplier * col.blue, 255.0f), 0.0f);
+    col.red = MAX(MIN(CMaths::MultNorm(col.red, multiplier), 255.0f), 0.0f);
+    col.green = MAX(MIN(CMaths::MultNorm(col.green, multiplier), 255.0f), 0.0f);
+    col.blue = MAX(MIN(CMaths::MultNorm(col.blue, multiplier), 255.0f), 0.0f);
     multiplier = m_colour2Multiplier * extraMultiplier;
-    col2.red = MAX(MIN(multiplier * col2.red, 255.0f), 0.0f);
-    col2.green = MAX(MIN(multiplier * col2.green, 255.0f), 0.0f);
-    col2.blue = MAX(MIN(multiplier * col2.blue, 255.0f), 0.0f);
+    col2.red = MAX(MIN(CMaths::MultNorm(col2.red, multiplier), 255.0f), 0.0f);
+    col2.green = MAX(MIN(CMaths::MultNorm(col2.green, multiplier), 255.0f), 0.0f);
+    col2.blue = MAX(MIN(CMaths::MultNorm(col2.blue, multiplier), 255.0f), 0.0f);
 
-    col.red = MAX(MIN(col.red, 255.0f), 0.0f);
-    col.green = MAX(MIN(col.green, 255.0f), 0.0f);
-    col.blue = MAX(MIN(col.blue, 255.0f), 0.0f);
-    col2.red = MAX(MIN(col2.red, 255.0f), 0.0f);
-    col2.green = MAX(MIN(col2.green, 255.0f), 0.0f);
-    col2.blue = MAX(MIN(col2.blue, 255.0f), 0.0f);
+    col.red = MAX(MIN(CMaths::MultNorm(col.red, normalMultiplier), 255.0f), 0.0f);
+    col.green = MAX(MIN(CMaths::MultNorm(col.green, normalMultiplier), 255.0f), 0.0f);
+    col.blue = MAX(MIN(CMaths::MultNorm(col.blue, normalMultiplier), 255.0f), 0.0f);
+    col2.red = MAX(MIN(CMaths::MultNorm(col2.red, normalMultiplier), 255.0f), 0.0f);
+    col2.green = MAX(MIN(CMaths::MultNorm(col2.green, normalMultiplier), 255.0f), 0.0f);
+    col2.blue = MAX(MIN(CMaths::MultNorm(col2.blue, normalMultiplier), 255.0f), 0.0f);
 
-    if (m_bColorEnable)
-        ColourFilter(col, col2);
+    ColourFilter(col, col2);
 
     if (m_bDarknessFilter && !m_bNightVision && !m_bInfraredVision)
     {
@@ -772,12 +775,12 @@ void CPostEffects::Render()
                 else if (vehicleType == VEHICLE_TYPE_CAR)
                 {
                     CAutomobile *pCar = (CAutomobile *)pVehicle;
-                    if ((pVehicle->hFlagsLocal & HF_NOS_INSTALLED) && pCar->m_fTyreTemp < 0.0)
+                    if ((pVehicle->hFlagsLocal & HF_NOS_INSTALLED) && pCar->m_fTyreTemp < 0.0f)
                     {
-                        float fFwdSpeed = DotProduct(pCar->m_vecMoveSpeed, pCar->GetMatrix().GetForward());
+                        float fFwdSpeed = DotProduct(pCar->GetMoveSpeed(), pCar->GetMatrix().GetForward());
                         if (fFwdSpeed > 0.2f)
                         {
-                            fFwdSpeed = fFwdSpeed * (pCar->GetGasPedal() + 1.0f) * 2.0f;
+                            fFwdSpeed = fFwdSpeed * 2.0f * (pCar->GetGasPedal() + 1.0f);
                             if (fFwdSpeed > 1.0f)
                                 fFwdSpeed = 1.0f;
                             SpeedFXManualSpeedForThisFrame(fFwdSpeed);
@@ -839,7 +842,7 @@ void CPostEffects::Render()
             currentStrength++;
         if (currentStrength > CWeather::Rain * 128.0f)
             currentStrength--;
-        currentStrength = currentStrength < 0 ? 0 : currentStrength;
+        currentStrength = MAX(0, currentStrength);
         if (!CCullZones::CamNoRain() && !CCullZones::PlayerNoRain() && CWeather::UnderWaterness <= 0.0f &&
             CGame::currArea == AREA_MAIN_MAP && TheCamera.GetPosition().z <= WEATHER_NO_RAIN_HEIGHT)
             Grain(currentStrength / 4, true);
@@ -861,9 +864,6 @@ void CPostEffects::Render()
             HeatHazeFX(1.0f, true);
     }
 
-    static float gfWaterGreen;
-    float fWaterGreenMax = 24.0f;
-
     if (m_waterEnable || CWeather::UnderWaterness >= GetWaterFXStartUnderWaterness())
     {
         float fDarknessMult = 1.0f;
@@ -878,91 +878,53 @@ void CPostEffects::Render()
         }
 
         RwRGBA col;
-        float fXoffsetFactor = 1.0f;
-        Int32 r = m_waterCol.red;
-        Int32 g = m_waterCol.green;
-        Int32 b = m_waterCol.blue;
+        col.red = m_waterCol.red * fDarknessMult;
+        col.green = m_waterCol.green * fDarknessMult;
+        col.blue = m_waterCol.blue * fDarknessMult;
 
-        Int32 plusR = 184;
-        Int32 plusG = 184 + gfWaterGreen;
-        Int32 plusB = 184;
-
-        r += plusR;
-        if (r > 255)
-            r = 255;
-        g += plusG;
-        if (g > 255)
-            g = 255;
-        b += plusB;
-        if (b > 255)
-            b = 255;
-
-        col.red = (float)r * fDarknessMult;
-        col.green = (float)g * fDarknessMult;
-        col.blue = (float)b * fDarknessMult;
-
-        gfWaterGreen += CTimer::GetTimeStep();
-        if (gfWaterGreen > fWaterGreenMax)
-            gfWaterGreen = fWaterGreenMax;
-
-        fXoffsetFactor = gfWaterGreen / fWaterGreenMax;
-
-        UnderWaterRipple(col, m_xoffset * fXoffsetFactor * HUD_MULT_X,
-                         m_yoffset * HUD_MULT_Y, m_waterStrength, m_waterSpeed,
-                         m_waterFreq);
+        UnderWaterRipple(col, m_xoffset, m_yoffset, m_waterStrength, m_waterSpeed, m_waterFreq);
     }
-    else
-        gfWaterGreen = 0.0f;
 
     if (m_bCCTV)
         CCTV();
 
-    static bool8 m_SavePhotoInGallery;
+    if (gUsePostEffectFogOverride)
+        RenderFogOverride(gPostEffectFogShade);
+
+    RestorePostEffectRenderState();
+
     static bool8 done_wait_one_frame;
-    if (CWeapon::ms_bTakePhoto && FrontEndMenuManager.m_field5f)
+    static bool8 m_SavePhotoInGallery;
+    if (!done_wait_one_frame && CWeapon::ms_bTakePhoto)
     {
-        CWeapon::ms_bTakePhoto = false;
-        m_bSavePhotoFromScript = false;
+        if (CPad::GetPad(0)->GetLeftShoulder1() || m_bSavePhotoFromScript)
+            m_SavePhotoInGallery = true;
+        done_wait_one_frame = true;
     }
-    if (done_wait_one_frame == false)
-    {
-        if (CWeapon::ms_bTakePhoto)
-        {
-            if (FrontEndMenuManager.m_PrefsSavePhotosToGallery)
-                m_SavePhotoInGallery = true;
-            done_wait_one_frame = true;
-        }
-    }
-    else if (CWeapon::ms_bTakePhoto)
+    else if (done_wait_one_frame && CWeapon::ms_bTakePhoto)
     {
         done_wait_one_frame = false;
         CTimer::Suspend();
         if (m_SavePhotoInGallery)
         {
-            CFileMgr::SetDirMyDocuments();
-            uint32 file_count = 1;
-            sprintf(gString, "Gallery\\gallery%d.jpg", file_count);
-            // the file is opened in the `while` test, as libGTASA has it: fp's declaration line (DWARF 3106) has no
-            // code, and both of the loop's fopen calls sit on the test's row (3107:18, the test at :5)
-            FILE *fp;
-            while ((fp = fopen(gString, "r")))
-            {
-                file_count++;
-                sprintf(gString, "Gallery\\gallery%d.jpg", file_count);
-                fclose(fp);
-            }
-            JPegCompressScreenToFile(TheCamera, gString);
-            CFileMgr::SetDir("");
+            RwCameraShowRaster(Scene.camera, NULL, 0);
+            LoadCodeOverlay("jpeg.pm", _overlay_load);
+            unsigned int size = MC_GALLERY_PICTURE_SIZE;
+            FrontEndMenuManager.gallery_image_buffer = (char *)CMemoryMgr::Malloc(MC_GALLERY_PICTURE_SIZE, 0);
+            JPegCompressScreenToBuffer(TheCamera.m_pRwCamera, &FrontEndMenuManager.gallery_image_buffer, &size);
+            ForgetCodeOverlay();
+            FrontEndMenuManager.m_field35 = true;
+            FrontEndMenuManager.m_field33 = true;
         }
         CTimer::Resume();
         if (!FrontEndMenuManager.m_field33)
-        {
             CSpecialFX::TriggerCameraFlash();
-        }
         m_SavePhotoInGallery = false;
         CWeapon::ms_bTakePhoto = false;
         m_bSavePhotoFromScript = false;
     }
+
+    RsCameraBeginUpdate(Scene.camera);
 }
 
 extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
