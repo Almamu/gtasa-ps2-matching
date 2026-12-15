@@ -10,7 +10,7 @@ dlabel _rpUVAnimParamInterpolatorInfo
     /* 527468 006272E8 C1010000 */ .word 0x000001C1
     /* 52746C 006272EC 20000000 */ .word 0x00000020
     /* 527470 006272F0 20000000 */ .word 0x00000020
-    /* 527474 006272F4 A0E34F00 */ .word func_004FE3A0
+    /* 527474 006272F4 A0E34F00 */ .word RpUVAnimParamKeyFrameApply
     /* 527478 006272F8 80E44F00 */ .word func_004FE480
     /* 52747C 006272FC 60E54F00 */ .word func_004FE560
     /* 527480 00627300 50E64F00 */ .word RpUVAnimParamKeyFrameAdd

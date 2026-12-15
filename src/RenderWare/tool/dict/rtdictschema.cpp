@@ -10,6 +10,15 @@ extern "C" void _rwSListDestroyEndEntries(RwSList *sList, RwInt32 amount);
 extern "C" void *_rwSListGetBegin(RwSList *sList);
 extern "C" void *_rwSListGetEnd(RwSList *sList);
 
+extern "C" RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+
+#define RwStreamWriteChunkHeader(stream, type, size) \
+    func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
+
+/* rwplcore.h's byte-order macros, which do nothing on a little-endian machine */
+#define RwMemNative32(_mem, _size) (_mem)
+#define RwMemLittleEndian32(_mem, _size) (_mem)
+
 /* RWERROR, release build: _rwerror and RwErrorSet are still unnamed in the game */
 #define _rwerror func_003331D8
 #define RwErrorSet func_003332A0
@@ -22,7 +31,9 @@ enum
     rwMEMHINTDUR_GLOBAL = 0x40000,
     rwID_DICTTOOLKIT = 0x1BF,
     E_RW_NOMEM = 0x80000013,
-    rwCHUNKHEADERSIZE = 12
+    rwCHUNKHEADERSIZE = 12,
+    rwLIBRARYCURRENTVERSION = 0x36003,
+    rwLIBRARYBUILD = 0xFFFF
 };
 
 /* the toolkit's plugin ID (rpdbgerr.h's RWERROR) */
@@ -292,6 +303,89 @@ RwUInt32 RtDictStreamGetSize(const RtDict *dict)
     }
 
     return size;
+}
+
+/* Near miss: the game's (0x4fcdc0) inlines RtDictDestroy with RtDictSchemaRemoveDict and _rtDictDestruct in it, which
+   gcc finds too large to inline here (it calls it); declared inline it does (213 of 217 words, registers differ) but is
+   then no longer emitted for 0x4fd700. The game's out-of-line _rtDictDestruct (0x4fdcd8) is likely the trace of it */
+RtDict *RtDictSchemaStreamReadDict(RtDictSchema *schema, RwStream *stream)
+{
+    RwUInt32 size, version;
+    BinaryDict binDict;
+    RtDict *dict;
+
+    if (!RwStreamFindChunk(stream, rwID_STRUCT, &size, &version))
+        return NULL;
+
+    if (version < schema->compatibilityVersion)
+        return schema->streamReadCompatibilityCB(stream);
+
+    if (!RwStreamRead(stream, &binDict, size))
+        return NULL;
+
+    (void)RwMemNative32(&binDict, sizeof(BinaryDict));
+
+    dict = RtDictSchemaCreateDict(schema);
+    if (dict == NULL)
+        return NULL;
+
+    while (binDict.size--)
+    {
+        RtDictEntryType entry;
+
+        if (!RwStreamFindChunk(stream, schema->entryChunkType, &size, &version) ||
+            (entry = schema->streamReadCB(stream)) == NULL)
+        {
+            RtDictDestroy(dict);
+            return NULL;
+        }
+
+        RtDictAddEntry(dict, entry);
+        schema->destroyCB(entry);
+    }
+
+    return dict;
+}
+
+const RtDict *RtDictStreamWrite(const RtDict *dict, RwStream *stream)
+{
+    RwUInt32 length;
+    BinaryDict binDict;
+    Iterator iter;
+
+    length = RtDictStreamGetSize(dict);
+    if (!length)
+        return NULL;
+
+    if (!RwStreamWriteChunkHeader(stream, dict->schema->dictChunkType, length))
+        return NULL;
+
+    if (!RwStreamWriteChunkHeader(stream, rwID_STRUCT, sizeof(BinaryDict)))
+        return NULL;
+
+    binDict.size = 0;
+    IteratorInit(iter, dict->entries);
+    while (iter.cur != iter.end)
+    {
+        binDict.size++;
+        iter.cur++;
+    }
+
+    (void)RwMemLittleEndian32(&binDict, sizeof(BinaryDict));
+    if (!RwStreamWrite(stream, &binDict, sizeof(BinaryDict)))
+        return NULL;
+
+    IteratorInit(iter, dict->entries);
+    while (iter.cur != iter.end)
+    {
+        RtDictEntryConstType entry = *iter.cur;
+
+        if (!dict->schema->streamWriteCB(entry, stream))
+            return NULL;
+        iter.cur++;
+    }
+
+    return dict;
 }
 
 RtDict *_rtDictSchemaInitDict(RtDictSchema *schema, RtDict *dict)

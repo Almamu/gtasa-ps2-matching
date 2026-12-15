@@ -7,28 +7,25 @@ static const char rcsid[] = "@@@@(#)$Id: //RenderWare/dev/rwsdk/plugin/hanim/std
    the up vector's, uv[4] and uv[5] the position's. The subscripts stay bare (#4452): rpuvanim.h's own comment on uv
    gives the layout by them (`| uv[0] uv[1] - | (right)`), so a name would be invented over the SDK's, and the 2x2
    products in MulRecip and Add read as the matrix entries they are; uvInv[4] and uvOrig[4] are that 2x2 part */
+/* Near miss (0x4fe0f8): the game keeps the frame's data pointer in a register of its own (addiu v1,a1,8) where this
+   reuses a1 */
 void RpUVAnimLinearKeyFrameApply(void *pMatrix, void *pVoidIFrame)
 {
+    RpUVAnimLinearKeyFrameData *lkf = &((RpUVAnimInterpFrame *)pVoidIFrame)->data.linear;
     RwMatrix *matrix = (RwMatrix *)pMatrix;
 
-    {
-        RpUVAnimInterpFrame *iFrame = (RpUVAnimInterpFrame *)pVoidIFrame;
-        RpUVAnimLinearKeyFrameData *lkf = &iFrame->data.linear;
-
-        matrix->right.x = lkf->uv[0];
-        matrix->right.y = lkf->uv[1];
-        matrix->right.z = 0.0f;
-        matrix->up.x = lkf->uv[2];
-        matrix->up.y = lkf->uv[3];
-        matrix->up.z = 0.0f;
-        matrix->at.x = 0.0f;
-        matrix->at.y = 0.0f;
-        matrix->at.z = 0.0f;
-        matrix->pos.x = lkf->uv[4];
-        matrix->pos.y = lkf->uv[5];
-        matrix->pos.z = 0.0f;
-    }
-
+    matrix->right.x = lkf->uv[0];
+    matrix->right.y = lkf->uv[1];
+    matrix->right.z = 0.0f;
+    matrix->up.x = lkf->uv[2];
+    matrix->up.y = lkf->uv[3];
+    matrix->up.z = 0.0f;
+    matrix->at.x = 0.0f;
+    matrix->at.y = 0.0f;
+    matrix->at.z = 0.0f;
+    matrix->pos.x = lkf->uv[4];
+    matrix->pos.y = lkf->uv[5];
+    matrix->pos.z = 0.0f;
     RwMatrixUpdate(matrix);
 }
 
@@ -43,13 +40,10 @@ void RpUVAnimLinearKeyFrameInterpolate(void *pVoidOut, void *pVoidIn1, void *pVo
     RpUVAnimLinearKeyFrameData *kIn2 = &pIn2->data.linear;
 
     RwReal fAlpha = (time - pIn1->time) / (pIn2->time - pIn1->time);
+    RwInt32 i;
 
-    kOut->uv[0] = kIn1->uv[0] + fAlpha * (kIn2->uv[0] - kIn1->uv[0]);
-    kOut->uv[1] = kIn1->uv[1] + fAlpha * (kIn2->uv[1] - kIn1->uv[1]);
-    kOut->uv[2] = kIn1->uv[2] + fAlpha * (kIn2->uv[2] - kIn1->uv[2]);
-    kOut->uv[3] = kIn1->uv[3] + fAlpha * (kIn2->uv[3] - kIn1->uv[3]);
-    kOut->uv[4] = kIn1->uv[4] + fAlpha * (kIn2->uv[4] - kIn1->uv[4]);
-    kOut->uv[5] = kIn1->uv[5] + fAlpha * (kIn2->uv[5] - kIn1->uv[5]);
+    for (i = 0; i < 6; i++)
+        kOut->uv[i] = kIn1->uv[i] + fAlpha * (kIn2->uv[i] - kIn1->uv[i]);
 }
 
 void RpUVAnimLinearKeyFrameBlend(void *pVoidOut, void *pVoidIn1, void *pVoidIn2, RwReal fAlpha)
@@ -61,17 +55,13 @@ void RpUVAnimLinearKeyFrameBlend(void *pVoidOut, void *pVoidIn1, void *pVoidIn2,
     RpUVAnimLinearKeyFrameData *kOut = &pOut->data.linear;
     RpUVAnimLinearKeyFrameData *kIn1 = &pIn1->data.linear;
     RpUVAnimLinearKeyFrameData *kIn2 = &pIn2->data.linear;
+    RwInt32 i;
 
-    kOut->uv[0] = kIn1->uv[0] + (kIn2->uv[0] - kIn1->uv[0]) * fAlpha;
-    kOut->uv[1] = kIn1->uv[1] + (kIn2->uv[1] - kIn1->uv[1]) * fAlpha;
-    kOut->uv[2] = kIn1->uv[2] + (kIn2->uv[2] - kIn1->uv[2]) * fAlpha;
-    kOut->uv[3] = kIn1->uv[3] + (kIn2->uv[3] - kIn1->uv[3]) * fAlpha;
-    kOut->uv[4] = kIn1->uv[4] + (kIn2->uv[4] - kIn1->uv[4]) * fAlpha;
-    kOut->uv[5] = kIn1->uv[5] + (kIn2->uv[5] - kIn1->uv[5]) * fAlpha;
+    for (i = 0; i < 6; i++)
+        kOut->uv[i] = kIn1->uv[i] + fAlpha * (kIn2->uv[i] - kIn1->uv[i]);
 }
 
-/* uvOrig is copied before uvInv is worked out, and uvInv[3] is assigned with uvInv[2]: VC6 then factors uvNew[2]
- * and uvNew[3] as (uvOrig[0] + uvOrig[2]) * uvInv[2], as the original does */
+/* uvOrig is copied before uvInv is worked out */
 void RpUVAnimLinearKeyFrameMulRecip(void *pVoidFrame, void *pVoidStart)
 {
     RpUVAnimKeyFrame *pAnimFrame = (RpUVAnimKeyFrame *)pVoidFrame;
@@ -99,19 +89,21 @@ void RpUVAnimLinearKeyFrameMulRecip(void *pVoidFrame, void *pVoidStart)
 
         uvInv[0] = uvStart[3] * invDet;
         uvInv[1] = -uvStart[1] * invDet;
-        /* the original's uvInv[3] is uvInv[2], not uvStart[0] * invDet */
-        uvInv[3] = uvInv[2] = -uvStart[2] * invDet;
+        uvInv[2] = -uvStart[2] * invDet;
+        uvInv[3] = uvStart[0] * invDet;
 
         uvNew[0] = uvInv[0] * uvOrig[0] + uvInv[1] * uvOrig[2];
         uvNew[1] = uvInv[0] * uvOrig[1] + uvInv[1] * uvOrig[3];
-        uvNew[2] = uvInv[2] * uvOrig[0] + uvInv[3] * uvOrig[2];
-        uvNew[3] = uvInv[2] * uvOrig[1] + uvInv[3] * uvOrig[3];
+        /* original bug: uvInv[2] where uvInv[3] belongs (0x4fe094-0x4fe098), uvInv[3] is worked out but unused */
+        uvNew[2] = uvInv[2] * uvOrig[0] + uvInv[2] * uvOrig[2];
+        uvNew[3] = uvInv[2] * uvOrig[1] + uvInv[2] * uvOrig[3];
     }
 
     uvNew[4] -= uvStart[4];
     uvNew[5] -= uvStart[5];
 }
 
+/* Near miss (0x4fe2b8): the first two products load their operands in another order */
 void RpUVAnimLinearKeyFrameAdd(void *pVoidOut, void *pVoidIn1, void *pVoidIn2)
 {
     RpUVAnimInterpFrame *pOut = (RpUVAnimInterpFrame *)pVoidOut;

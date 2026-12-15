@@ -1,14 +1,5 @@
 #include "uvanimprivate.h"
 
-RpUVAnim *RpUVAnimAddRef(RpUVAnim *anim)
-{
-    _rpUVAnimCustomData *data = (_rpUVAnimCustomData *)anim->customData;
-
-    data->refCount++;
-
-    return anim;
-}
-
 const RwChar *RpUVAnimGetName(const RpUVAnim *anim)
 {
     const _rpUVAnimCustomData *data = (const _rpUVAnimCustomData *)anim->customData;

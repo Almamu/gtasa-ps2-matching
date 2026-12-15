@@ -1,8 +1,25 @@
 src: src/RenderWare/plugin/uvanim/uvanimattach.cpp
 compiler: ee-gcc2.95.3-136
+flags: -O2 -finline-functions -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables
 matched:
+- RpMaterialSetUVAnim__FP10RpMaterialP15RtAnimAnimationUi
+- RpMaterialUVAnimAddAnimTime__FP10RpMaterialf
+- RpMaterialUVAnimApplyUpdate__FP10RpMaterial
+- RpMaterialUVAnimExists__FPC10RpMaterial
+- RpMaterialUVAnimSetCurrentTime__FP10RpMaterialf
+- RpMaterialUVAnimSubAnimTime__FP10RpMaterialf
+- RpUVAnimAddRef
+- RpUVAnimCreate__FPCcUiUifPUi20RpUVAnimKeyFrameType
 - RpUVAnimPluginAttach__Fv
+- _rwStreamReadSingleUVAnim__FP8RwStreamPP15RtAnimAnimation
 constants:
   UVAnimClose__FPvii: 0x004FFC88
   UVAnimConstructor__FPvii: 0x004FF6F8
+  UVAnimCopy__FPvPCvii: 0x004FF838
+  UVAnimDestructor__FPvii: 0x004FF730
   UVAnimOpen__FPvii: 0x004FFC08
+  UVAnimRead__FP8RwStreamiPvii: 0x004FE968
+  UVAnimSize__FPCvii: 0x004FFB60
+  UVAnimWrite__FP8RwStreamiPCvii: 0x004FF968
+shared:
+  RpMaterialUVAnimApplyUpdate__FP10RpMaterial+0x13c: 0x0066321C

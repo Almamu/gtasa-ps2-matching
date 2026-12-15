@@ -38,6 +38,8 @@ void RpUVAnimParamKeyFrameApply(void *pMatrix, void *pVoidIFrame)
     }
 }
 
+/* Near miss (0x4fe560; Blend is 0x4fe480, Apply 0x4fe3a0): the game loads -pi before the first theta and aligns the
+   else-if's label after the branch to it (a nop) */
 void RpUVAnimParamKeyFrameInterpolate(void *pVoidOut, void *pVoidIn1, void *pVoidIn2, RwReal time, void *customData)
 {
     RpUVAnimInterpFrame *pOut = (RpUVAnimInterpFrame *)pVoidOut;
@@ -86,14 +88,14 @@ void RpUVAnimParamKeyFrameBlend(void *pVoidOut, void *pVoidIn1, void *pVoidIn2, 
         else if (deltaTheta > rwPI)
             deltaTheta -= 2.0f * rwPI;
 
-        kOut->theta = kIn1->theta + deltaTheta * fAlpha;
+        kOut->theta = kIn1->theta + fAlpha * deltaTheta;
     }
 
-    kOut->s0 = kIn1->s0 + (kIn2->s0 - kIn1->s0) * fAlpha;
-    kOut->s1 = kIn1->s1 + (kIn2->s1 - kIn1->s1) * fAlpha;
-    kOut->skew = kIn1->skew + (kIn2->skew - kIn1->skew) * fAlpha;
-    kOut->x = kIn1->x + (kIn2->x - kIn1->x) * fAlpha;
-    kOut->y = kIn1->y + (kIn2->y - kIn1->y) * fAlpha;
+    kOut->s0 = kIn1->s0 + fAlpha * (kIn2->s0 - kIn1->s0);
+    kOut->s1 = kIn1->s1 + fAlpha * (kIn2->s1 - kIn1->s1);
+    kOut->skew = kIn1->skew + fAlpha * (kIn2->skew - kIn1->skew);
+    kOut->x = kIn1->x + fAlpha * (kIn2->x - kIn1->x);
+    kOut->y = kIn1->y + fAlpha * (kIn2->y - kIn1->y);
 }
 
 /* The parameterized scheme leaves reciprocal multiplication and addition empty. */

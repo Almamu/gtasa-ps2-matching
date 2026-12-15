@@ -257,8 +257,116 @@ typedef struct ADCMeshData
 typedef RpMesh *(*ADCMeshCallback)(RpMesh *mesh, RpMeshHeader *header, void *data);
 extern RpGeometry *func_0037C9A8(RpGeometry *geometry, ADCMeshCallback callback, void *data);
 extern const RpWorldSector *RpWorldSectorForAllMeshes(const RpWorldSector *sector, ADCMeshCallback callback, void *data);
-extern RpMesh *func_0048CC40(RpMesh *mesh, RpMeshHeader *header, void *data);
-extern RpMesh *func_0048CD48(RpMesh *mesh, RpMeshHeader *header, void *data);
+/* First pass over a mesh: counts the indices the conversion keeps (a strip's repeated index is dropped where it only
+   joins two strips, its ADC flag set instead) */
+RpMesh *func_0048CC40(RpMesh *mesh, RpMeshHeader *header, void *pData)
+{
+    ADCMeshData *data = (ADCMeshData *)pData;
+    RwUInt32 i;
+
+    data->indexCount += mesh->numIndices;
+
+    if (data->checkStripNeighbors)
+    {
+        for (i = 0; i < mesh->numIndices; i++)
+        {
+            if (i < 2 || mesh->indices[i] != mesh->indices[i - 1] || mesh->indices[i] == mesh->indices[i - 2] ||
+                (mesh->indices[i - 2] != mesh->indices[i - 3] && mesh->indices[i + 2] != mesh->indices[i + 1]))
+                data->flagCount++;
+        }
+    }
+    else
+    {
+        for (i = 0; i < mesh->numIndices; i++)
+        {
+            if (i == 0 || mesh->indices[i] != mesh->indices[i - 1])
+                data->flagCount++;
+        }
+    }
+
+    return mesh;
+}
+
+/* Second pass: drops the repeated indices the first pass counted out, setting the ADC flag of the index before each,
+   then flags every index that closes a degenerate triangle */
+RpMesh *func_0048CD48(RpMesh *mesh, RpMeshHeader *header, void *pData)
+{
+    ADCMeshData *data = (ADCMeshData *)pData;
+    RwUInt32 numIndices = 0;
+    RwImVertexIndex *source;
+    RwImVertexIndex *indices;
+    RwImVertexIndex *dest;
+    RwInt8 *flags;
+    RwUInt32 i;
+
+    source = RwMalloc(mesh->numIndices * sizeof(RwImVertexIndex), ADCPluginID | 0x10000);
+    memcpy(source, mesh->indices, mesh->numIndices * sizeof(RwImVertexIndex));
+
+    indices = mesh->indices;
+    flags = data->flags;
+    dest = indices;
+
+    if (data->checkStripNeighbors)
+    {
+        for (i = 0; i < mesh->numIndices; i++)
+        {
+            if (i >= 2 && source[i] == source[i - 1])
+            {
+                if (source[i] == source[i - 2] ||
+                    (source[i - 2] != source[i - 3] && source[i + 2] != source[i + 1]))
+                {
+                    numIndices++;
+                    *dest++ = source[i];
+                    *data->flags = 0;
+                    data->flags++;
+                }
+                else
+                    *data->flags = 1;
+            }
+            else
+            {
+                numIndices++;
+                *dest++ = source[i];
+                data->flags++;
+            }
+        }
+
+        for (i = 0; i < numIndices; i++)
+        {
+            if (i >= 2 && (indices[i] == indices[i - 1] || indices[i] == indices[i - 2] ||
+                           indices[i - 1] == indices[i - 2]))
+                flags[i] = 1;
+        }
+    }
+    else
+    {
+        for (i = 0; i < mesh->numIndices; i++)
+        {
+            if (i != 0 && source[i] == source[i - 1])
+                *data->flags = 1;
+            else
+            {
+                numIndices++;
+                *dest++ = source[i];
+                data->flags++;
+            }
+        }
+
+        for (i = 0; i < numIndices; i++)
+        {
+            if (i >= 2 && (indices[i] == indices[i - 1] || indices[i] == indices[i - 2] ||
+                           indices[i - 1] == indices[i - 2]))
+                flags[i] = 1;
+        }
+    }
+
+    header->totalIndicesInMesh -= mesh->numIndices - numIndices;
+    mesh->numIndices = numIndices;
+
+    RwFree(source);
+
+    return mesh;
+}
 
 RwBool ADCGeometryConvert(RpGeometry *geometry)
 {

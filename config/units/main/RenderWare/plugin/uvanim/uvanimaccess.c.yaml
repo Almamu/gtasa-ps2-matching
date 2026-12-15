@@ -3,5 +3,4 @@ compiler: ee-gcc2.95.3-136
 matched:
 - RpMaterialUVAnimGetInterpolator
 - RpMaterialUVAnimSetInterpolator
-- RpUVAnimAddRef
 - RpUVAnimGetName

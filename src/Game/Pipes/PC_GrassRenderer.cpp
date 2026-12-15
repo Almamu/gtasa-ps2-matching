@@ -169,3 +169,68 @@ RwBool8 CGrassRenderer::WriteSetupPacket(const PS2GrassMesh *pMesh)
     }
     return available;
 }
+
+// The grass material pipeline's instance callback (CreateGrassMaterialPipeline sets it): each triangle DrawTriPlants
+// handed over as the Im3D pool's vertices goes into the six clusters, gGrassTriangles moving past them. The model and
+// plant count, and the two intensities, are packed in 11 bits each into the float slot after a vector. Real name
+// unknown; the 0x2C pointer is RW's mesh, whose index count is the number of triangles
+extern "C" RwBool func_0048BA10(void *pData, void **ppClusters)
+{
+    const RpMesh *pMesh = *reinterpret_cast<RpMesh **>(reinterpret_cast<RwUInt8 *>(pData) + 0x2C);
+    RwReal *pV1 = static_cast<RwReal *>(ppClusters[0]);
+    RwReal *pV2 = static_cast<RwReal *>(ppClusters[1]);
+    RwUInt8 *pColor = static_cast<RwUInt8 *>(ppClusters[2]);
+    RwReal *pV3 = static_cast<RwReal *>(ppClusters[3]);
+    RwReal *pScale = static_cast<RwReal *>(ppClusters[4]);
+    RwReal *pSeed = static_cast<RwReal *>(ppClusters[5]);
+    PPTriPlant *pTri = gGrassTriangles;
+    RwInt32 numTriPlants = pMesh->numIndices;
+
+    for (RwInt32 i = 0; i < numTriPlants; i++)
+    {
+        union
+        {
+            RwUInt32 u;
+            RwReal f;
+        } packed;
+
+        *pV1++ = pTri->V1.x;
+        *pV1++ = pTri->V1.y;
+        *pV1++ = pTri->V1.z;
+        *pV1++ = pTri->wind_bend_var;
+
+        *pV2++ = pTri->V2.x;
+        *pV2++ = pTri->V2.y;
+        *pV2++ = pTri->V2.z;
+        // Near miss: the game's or takes the model's half first (0x48bab4: or t4,t5,t4); every form tried gives
+        // or t4,t4,t5 here, while the same form below matches
+        packed.u = (((pTri->model_id * 48) & 0x7FF) << 11) | (pTri->num_plants & 0x7FF);
+        *pV2++ = packed.f;
+
+        *pV3++ = pTri->V3.x;
+        *pV3++ = pTri->V3.y;
+        *pV3++ = pTri->V3.z;
+        *pV3++ = pTri->wind_bend_scale;
+
+        *pColor++ = pTri->color.red;
+        *pColor++ = pTri->color.green;
+        *pColor++ = pTri->color.blue;
+        *pColor++ = pTri->color.alpha;
+
+        *pScale++ = pTri->scale.x;
+        *pScale++ = pTri->scale.y;
+        *pScale++ = pTri->PS2Unknown.x;
+        *pScale++ = pTri->PS2Unknown.y;
+
+        *pSeed++ = pTri->seed;
+        *pSeed++ = pTri->scale_var_xy;
+        *pSeed++ = pTri->scale_var_z;
+        packed.u = ((pTri->intensity_var & 0x7FF) << 11) | (pTri->intensity & 0x7FF);
+        *pSeed++ = packed.f;
+
+        pTri++;
+    }
+
+    gGrassTriangles = pTri;
+    return TRUE;
+}
