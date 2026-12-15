@@ -13,11 +13,15 @@ matched:
 - ClearStuckFlagForCar__14CStuckCarCheckFi
 - Clone__15CTaskSimpleNoneCFv
 - Clone__22CTaskSimpleFinishBrainCFv
+- CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv
+- CollectParameters__14CRunningScriptFs
 - DoFadeScrewUpCheck__15CMissionCleanupFv
 - DrawScriptSpritesAndRectangles__11CTheScriptsFUc
 - EmptyScriptFunction2__Fv
 - GetAt__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_Fi
 - GetCorrectPedModelIndexForEmergencyServiceType__14CRunningScriptFiPi
+- GetIndexOfGlobalVariable__14CRunningScriptFv
+- GetPointerToScriptVariable__14CRunningScriptFUc
 - GetScriptIndexFromPointer__11CTheScriptsFP14CRunningScript
 - GetTaskType__15CTaskSimpleNoneCFv
 - GetTaskType__22CTaskSimpleFinishBrainCFv
@@ -36,11 +40,15 @@ matched:
 - ProcessCommands0To99__14CRunningScriptFi
 - ProcessCommands100To199__14CRunningScriptFi
 - ProcessCommands200To299__14CRunningScriptFi
+- ProcessOneCommand__14CRunningScriptFv
 - ProcessPed__15CTaskSimpleNoneFP4CPed
 - Process__11CTheScriptsFv
 - Process__14CRunningScriptFv
 - Process__14CStuckCarCheckFv
 - Process__15CMissionCleanupFv
+- ReadArrayInformation__14CRunningScriptFiPUsPi
+- ReadParametersForNewlyStartedScript__14CRunningScriptFP14CRunningScript
+- ReadTextLabelFromScript__14CRunningScriptFPcUc
 - RemoveCarFromCheck__14CStuckCarCheckFi
 - RemoveCarFromCheck__19CUpsideDownCarCheckFi
 - RemoveEntityFromList__15CMissionCleanupFiUc
@@ -52,6 +60,7 @@ matched:
 - StartNewScript__11CTheScriptsFPUc
 - StartNewScript__11CTheScriptsFPUcUs
 - StartTestScript__11CTheScriptsFv
+- StoreParameters__14CRunningScriptFs
 - UpdatePC__14CRunningScriptFi
 - WipeLocalVariableMemoryForMissionScript__11CTheScriptsFv
 - __ct__14CDecisionMakerFv
@@ -67,6 +76,8 @@ matched:
 - __sinit_script.cpp
 constants:
   CheckIfCollisionHasLoadedForMissionObjects__15CMissionCleanupFv+0x30: 0x0064C600
+  CollectNextParameterWithoutIncreasingPC__14CRunningScriptFv+0x34: 0x0064C720
+  CollectParameters__14CRunningScriptFs+0x44: 0x0064C6F0
   DrawScriptSpritesAndRectangles__11CTheScriptsFUc+0x94: 0x0064C7B0
   GetCorrectPedModelIndexForEmergencyServiceType__14CRunningScriptFiPi+0x10: 0x0064CB10
   Init__11CTheScriptsFv+0x290: 0x00665270
@@ -81,10 +92,42 @@ constants:
   ProcessCommands0To99__14CRunningScriptFi+0x2c: 0x0064C7F0
   ProcessCommands0To99__14CRunningScriptFi+0x11b8: 0x00665298
   ProcessCommands100To199__14CRunningScriptFi+0x30: 0x0064C980
+  ProcessOneCommand__14CRunningScriptFv+0x2c: 0x0066B6DC
+  ProcessOneCommand__14CRunningScriptFv+0x34: 0x005F92B8
+  ProcessOneCommand__14CRunningScriptFv+0x38: 0x006FE130
+  ProcessOneCommand__14CRunningScriptFv+0x40: 0x005F92C8
+  ProcessOneCommand__14CRunningScriptFv+0x54: 0x005F92D8
+  ProcessOneCommand__14CRunningScriptFv+0x60: 0x005F92F8
+  ProcessOneCommand__14CRunningScriptFv+0x68: 0x005F9308
+  ProcessOneCommand__14CRunningScriptFv+0x70: 0x005F9318
+  ProcessOneCommand__14CRunningScriptFv+0x78: 0x005F92E8
+  ProcessOneCommand__14CRunningScriptFv+0x90: 0x005F9328
+  ProcessOneCommand__14CRunningScriptFv+0x9c: 0x005F9338
+  ProcessOneCommand__14CRunningScriptFv+0xa4: 0x005F9348
+  ProcessOneCommand__14CRunningScriptFv+0xac: 0x005F9358
+  ProcessOneCommand__14CRunningScriptFv+0xb4: 0x005F9368
+  ProcessOneCommand__14CRunningScriptFv+0xbc: 0x005F9458
+  ProcessOneCommand__14CRunningScriptFv+0xc4: 0x005F9378
+  ProcessOneCommand__14CRunningScriptFv+0xf4: 0x005F9388
+  ProcessOneCommand__14CRunningScriptFv+0x124: 0x005F9398
+  ProcessOneCommand__14CRunningScriptFv+0x154: 0x005F93A8
+  ProcessOneCommand__14CRunningScriptFv+0x178: 0x005F93B8
+  ProcessOneCommand__14CRunningScriptFv+0x1ac: 0x005F93C8
+  ProcessOneCommand__14CRunningScriptFv+0x1c0: 0x005F93D8
+  ProcessOneCommand__14CRunningScriptFv+0x1d8: 0x005F93E8
+  ProcessOneCommand__14CRunningScriptFv+0x1f0: 0x005F93F8
+  ProcessOneCommand__14CRunningScriptFv+0x208: 0x005F9408
+  ProcessOneCommand__14CRunningScriptFv+0x220: 0x005F9418
+  ProcessOneCommand__14CRunningScriptFv+0x23c: 0x005F9428
+  ProcessOneCommand__14CRunningScriptFv+0x258: 0x005F9438
+  ProcessOneCommand__14CRunningScriptFv+0x27c: 0x005F9448
   Process__15CMissionCleanupFv+0x5d0: 0x0064C680
+  ReadParametersForNewlyStartedScript__14CRunningScriptFP14CRunningScript+0x44: 0x0064C780
+  ReadTextLabelFromScript__14CRunningScriptFPcUc+0x40: 0x0064C6C0
   RemoveEntityFromList__15CMissionCleanupFiUc+0x54: 0x0064C640
   RemoveScriptTextureDictionary__11CTheScriptsFv+0x40: 0x00665268
   ShutdownThisScript__14CRunningScriptFv+0x5c: 0x0064C7D0
+  StoreParameters__14CRunningScriptFs+0x44: 0x0064C750
 shared:
   AttemptToWarpVehicle__14CStuckCarCheckFP8CVehicleR7CVectorf+0x340: 0x006632C0
   Process__14CStuckCarCheckFv+0x1f4: 0x00663848

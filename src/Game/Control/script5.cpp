@@ -596,13 +596,6 @@ void CTheScripts::CleanUpThisObject(CObject *pObj)
     }
 }
 
-// The two GOTO addresses are read straight through the program counter, `*(Int32 *)pc` (colour, 2026-11-13), as in
-// CStreamedScripts::ReadStreamedScriptData. Through Android's ReadInt32FromScript the first jump was the inline's
-// NewVar, a live range of its own (prio 16) coloured after NumberOfUsedObjects's (22): both took eax, and cl formed
-// the pointer from it and read the count through the pointer. Read directly, the jump has no live range and takes
-// ecx, the count is read through [ecx + ScriptSpace + 8] into ax, and the pointer reuses ecx (`lea ecx`), as the
-// original. Only the first jump's read matters; the second, a dead read, can be either. SecuROM moved it (a stray
-// 0xee after the ret), so it's recorded dual: cl 13 is equivalent and VC10 matches Steam's 48bc30.
 void CTheScripts::ReadObjectNamesFromScript()
 {
     UInt8 *pCurrentProgramCounter;
@@ -618,17 +611,16 @@ void CTheScripts::ReadObjectNamesFromScript()
 
     CurrentCommand = ReadInt16FromScript(pCurrentProgramCounter);
     CurrentInt8 = ReadInt8FromScript(pCurrentProgramCounter);
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3473).
-    // libGTASA's DWARF inlines ReadInt32FromScript for this read (7130); with it cl differs from +0
-    JumpTo = *(Int32 *)pCurrentProgramCounter;
-    pCurrentProgramCounter += 4;
+    // through ReadInt32FromScript, as libGTASA's DWARF has it (7130) and the PS2 reads it (its byte copy at 0x30B9E4)
+    JumpTo = ReadInt32FromScript(pCurrentProgramCounter);
+    // the PS2 reads a byte past the first GOTO too, though the jump leaves it (0x30BA08)
+    CurrentInt8 = ReadInt8FromScript(pCurrentProgramCounter);
 
     pCurrentProgramCounter = &ScriptSpace[JumpTo];
 
     CurrentCommand = ReadInt16FromScript(pCurrentProgramCounter);
     CurrentInt8 = ReadInt8FromScript(pCurrentProgramCounter);
-    JumpTo = *(Int32 *)pCurrentProgramCounter;
-    pCurrentProgramCounter += 4;
+    JumpTo = ReadInt32FromScript(pCurrentProgramCounter);
     CurrentInt8 = ReadInt8FromScript(pCurrentProgramCounter);
 
     NumberOfUsedObjects = ReadInt16FromScript(pCurrentProgramCounter);

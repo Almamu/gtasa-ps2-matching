@@ -23,6 +23,8 @@ matched:
 - LocateObjectCommand__14CRunningScriptFi
 - ObjectInAngledAreaCheckCommand__14CRunningScriptFi
 - ObjectInAreaCheckCommand__14CRunningScriptFi
+- ReadMultiScriptFileOffsetsFromScript__11CTheScriptsFv
+- ReadObjectNamesFromScript__11CTheScriptsFv
 - RemoveThisPed__11CTheScriptsFP4CPed
 - UpdateCompareFlag__14CRunningScriptFUc
 - UpdateObjectIndices__11CTheScriptsFv

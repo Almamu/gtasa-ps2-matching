@@ -6676,6 +6676,8 @@ bool8 CVehicle::DoHeadLightEffect(int32 lightId, CMatrix &matVehicle, bool8 isRi
     return !forcedOff;
 }
 
+extern void AddPS2SpriteTriangleWithVertexColors(const RwV3d *, const RwTexCoords *, const RwRGBA *, bool);
+
 void CVehicle::DoHeadLightBeam(int32 lightId, CMatrix &matVehicle, bool8 isRight)
 {
     CVector lightPosLcl = ((CVehicleModelInfo *)CModelInfo::GetModelInfo(GetModelIndex()))
@@ -6695,17 +6697,12 @@ void CVehicle::DoHeadLightBeam(int32 lightId, CMatrix &matVehicle, bool8 isRight
 
     RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
     RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
-
-    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
     RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
-
-    RwRenderStateSet(rwRENDERSTATESHADEMODE, (void *)rwSHADEMODEGOURAUD);
+    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void *)NULL);
     RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLNONE);
-
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTION, (void *)rwALPHATESTFUNCTIONGREATER);
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)0);
+    RwRenderStateSet(rwRENDERSTATESHADEMODE, (void *)rwSHADEMODEGOURAUD);
 
     uint8 col = 32.0f * (1.0f - CMaths::Abs(dotProd));
 
@@ -6728,43 +6725,62 @@ void CVehicle::DoHeadLightBeam(int32 lightId, CMatrix &matVehicle, bool8 isRight
     verts[3] = lightPos + lightForward * 3.0f + lightUpVec * 0.5f;
     verts[4] = lightPos + lightForward * 0.2f;
 
-    TempBufferRenderIndexList[0] = 0;
-    TempBufferRenderIndexList[1] = 1;
-    TempBufferRenderIndexList[2] = 4;
+    // the PS2 sends the beam's four triangles to its sprite buffer (0x17CB10), untextured, with no alpha test set
+    InitPS2SpriteBuffer();
 
-    TempBufferRenderIndexList[3] = 1;
-    TempBufferRenderIndexList[4] = 3;
-    TempBufferRenderIndexList[5] = 4;
+    RwV3d positions[HEADLIGHT_BEAM_NUM_VERTICES];
+    uint8 alpha[HEADLIGHT_BEAM_NUM_VERTICES];
+    RwRGBA colors[3];
+    RwV3d triangle[3];
+    RwTexCoords uv[3] = {0};
 
-    TempBufferRenderIndexList[6] = 2;
-    TempBufferRenderIndexList[7] = 3;
-    TempBufferRenderIndexList[8] = 4;
+    colors[0].red = colors[1].red = colors[2].red = 255;
+    colors[0].green = colors[1].green = colors[2].green = 255;
+    colors[0].blue = colors[1].blue = colors[2].blue = 255;
 
-    TempBufferRenderIndexList[9] = 0;
-    TempBufferRenderIndexList[10] = 2;
-    TempBufferRenderIndexList[11] = 4;
-
+    TempBufferVerticesStored = 0;
     TempBufferIndicesStored = HEADLIGHT_BEAM_NUM_INDICES;
 
     for (int32 i = 0; i < HEADLIGHT_BEAM_NUM_VERTICES; i++)
     {
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2165).
-        // Android has (i == 2 || i == 3) ? 0 : col in the macro's argument, with which cl works
-        // the colour out three times; the original does once. The five vertices written out with no loop match too.
-        uint8 alpha = col;
-        if (i == 2 || i == 3)
-            alpha = 0;
-        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[i], verts[i].x, verts[i].y, verts[i].z);
-        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[i], 255, 255, 255, alpha);
+        positions[i] = verts[i];
+        // the near three vertices' alpha as a product, the three tests or'ed as values (sltiu, or, mult at 0x17CBAC)
+        alpha[i] = col * ((i == 0) | (i == 1) | (i == 4));
     }
 
-    TempBufferVerticesStored = HEADLIGHT_BEAM_NUM_VERTICES;
+    triangle[0] = positions[0];
+    colors[0].alpha = alpha[0];
+    triangle[1] = positions[1];
+    colors[1].alpha = alpha[1];
+    triangle[2] = positions[4];
+    colors[2].alpha = alpha[4];
+    AddPS2SpriteTriangleWithVertexColors(triangle, uv, colors, true);
 
-    if (RwIm3DTransform(TempVertexBuffer->m_3d, HEADLIGHT_BEAM_NUM_VERTICES, NULL, rwIM3D_VERTEXXYZ | rwIM3D_VERTEXRGBA))
-    {
-        RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, TempBufferRenderIndexList, TempBufferIndicesStored);
-        RwIm3DEnd();
-    }
+    triangle[0] = positions[1];
+    colors[0].alpha = alpha[1];
+    triangle[1] = positions[3];
+    colors[1].alpha = alpha[3];
+    triangle[2] = positions[4];
+    colors[2].alpha = alpha[4];
+    AddPS2SpriteTriangleWithVertexColors(triangle, uv, colors, true);
+
+    triangle[0] = positions[2];
+    colors[0].alpha = alpha[2];
+    triangle[1] = positions[3];
+    colors[1].alpha = alpha[3];
+    triangle[2] = positions[4];
+    colors[2].alpha = alpha[4];
+    AddPS2SpriteTriangleWithVertexColors(triangle, uv, colors, true);
+
+    triangle[0] = positions[0];
+    colors[0].alpha = alpha[0];
+    triangle[1] = positions[2];
+    colors[1].alpha = alpha[2];
+    triangle[2] = positions[4];
+    colors[2].alpha = alpha[4];
+    AddPS2SpriteTriangleWithVertexColors(triangle, uv, colors, true);
+
+    FlushPS2SpriteBuffer();
 
     RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void *)NULL);
     RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);

@@ -40,6 +40,7 @@ matched:
 - DoBladeCollision__8CVehicleF7CVectorR7CMatrixsff
 - DoBoatSplashes__8CVehicleFf
 - DoBurstAndSoftGroundRatios__8CVehicleFv
+- DoHeadLightBeam__8CVehicleFiR7CMatrixUc
 - DoHeadLightEffect__8CVehicleFiR7CMatrixUcUc
 - DoHeadLightReflectionSingle__8CVehicleFR7CMatrixUc
 - DoHeadLightReflectionTwin__8CVehicleFR7CMatrix
@@ -287,6 +288,8 @@ copies:
     AddPassenger__8CVehicleFP4CPed+0x98: 0x006639A0
   CanPedEnterCar__8CVehicleCFv:
     AddPassenger__8CVehicleFP4CPed+0x28: 0x00663994
+  DoHeadLightBeam__8CVehicleFiR7CMatrixUc:
+    BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x874: 0x00663960
   DoHeadLightEffect__8CVehicleFiR7CMatrixUcUc:
     BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x70c: 0x006637B4
   InflictDamage__8CVehicleFP7CEntity11eWeaponTypef7CVector:
@@ -323,6 +326,9 @@ borrows:
   DoBoatSplashes__8CVehicleFf:
     BladeColSectorList__8CVehicleFR8CPtrListR9CColModelR7CMatrixsf+0x874: 0x00663750
     CanPedEnterCar__8CVehicleCFv+0x38: 0x0066364C
+  DoHeadLightBeam__8CVehicleFiR7CMatrixUc:
+    AddExhaustParticles__8CVehicleFv+0x4f8: 0x00663798
+    CanPedEnterCar__8CVehicleCFv+0x38: 0x00663764
   DoPlaneGunFireFX__8CVehicleFP7CWeaponR7CVectorR7CVectori:
     AddWheelDirtAndWater__8CVehicleFR9CColPointUiUcUc+0x298: 0x006639B0
   DoTailLightEffect__8CVehicleFiR7CMatrixUcUcUiUc:

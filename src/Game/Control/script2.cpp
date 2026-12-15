@@ -42,12 +42,11 @@
 // used once with no meaning beyond it. Android's script2.cpp has 26 of their 26 values as literals too, and no name is
 // known for them, so they stay numbers (#4452).
 
-// TODO(#1415): not matched yet. The game's comparison chain leaves every branch delay slot empty where Metrowerks
-// fills every other one with the next comparison's constant (0x317180), and its locals take more saved registers
-// (s0-s4, f20-f23, `this` in s3). The whole function is compiled as if without variable lifetimes (one register per
-// variable: `#pragma opt_lifetimes off` gives the game's prologue), without branch delay slots filled from the
-// fall-through and without if/else assignments turned into set-on-compare (IS_CAR_MODEL at 0x31740C branches into
-// s4); no pragma, unit flag or compiler version tried gives all three, and 400To499 shows none of them.
+// Compiled unlike the other handlers: one register per variable (s0-s4, f20-f23, `this` in s3), no branch delay slot
+// filled from the fall-through (the comparison chain from 0x317180 leaves every one empty) and if/else assignments
+// kept as branches (IS_CAR_MODEL at 0x31740C branches into s4). That is what Metrowerks does to a whole function that
+// holds an `asm volatile`: here DECLARE_MISSION_FLAG's ReadUInt16FromScript, whose byte copy is inline asm (script.h,
+// #1068). 400To499 has none
 Int8 CRunningScript::ProcessCommands300To399(Int32 CurrCommand)
 {
     Bool8 LatestCmpFlagResult;
@@ -150,8 +149,10 @@ Int8 CRunningScript::ProcessCommands300To399(Int32 CurrCommand)
             TempCoors = pPed->m_pMyVehicle->GetPosition();
         else
             TempCoors = pPed->GetPosition();
-        LatestCmpFlagResult = CTheZones::DoesPointLieWithinZoneWithGivenName(&TempCoors, FindZoneInt, ZONE_NAVIGATION) !=
-                          FALSE;
+        if (CTheZones::DoesPointLieWithinZoneWithGivenName(&TempCoors, FindZoneInt, ZONE_NAVIGATION))
+            LatestCmpFlagResult = TRUE;
+        else
+            LatestCmpFlagResult = FALSE;
         UpdateCompareFlag(LatestCmpFlagResult);
         return 0;
     case COMMAND_POINT_CAMERA_AT_CAR:
@@ -199,11 +200,15 @@ Int8 CRunningScript::ProcessCommands300To399(Int32 CurrCommand)
         return 0;
     case COMMAND_ADD_BLIP_FOR_CAR_OLD:
         CollectParameters(3);
+        // the entity is looked up but not used (also in the ADD_BLIP_FOR_* commands and IS_CAR_STUCK_ON_ROOF, 0x317960)
+        pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[0]);
         // the blip's old index is looked up but not used (also in the other ADD_BLIP commands)
         BlipIndex = CollectNextParameterWithoutIncreasingPC();
         ActualIndex = CRadar::GetActualBlipArrayIndex(BlipIndex);
-        ScriptParams[0] = CRadar::SetEntityBlip(BLIPTYPE_CAR, ScriptParams[0], ScriptParams[1],
-                                                (eBlipDisplay)ScriptParams[2], ScriptName);
+        // the display flag read through the parameter as an enum: with a cast it's loaded first (0x31798C)
+        BlipIndex = CRadar::SetEntityBlip(BLIPTYPE_CAR, ScriptParams[0], ScriptParams[1],
+                                          *(eBlipDisplay *)&ScriptParams[2], ScriptName);
+        ScriptParams[0] = BlipIndex;
         StoreParameters(1);
         return 0;
     case COMMAND_ADD_BLIP_FOR_CHAR_OLD:
@@ -227,8 +232,9 @@ Int8 CRunningScript::ProcessCommands300To399(Int32 CurrCommand)
             NewZ = CWorld::FindGroundZForCoord(NewX, NewY);
         BlipIndex = CollectNextParameterWithoutIncreasingPC();
         ActualIndex = CRadar::GetActualBlipArrayIndex(BlipIndex);
-        ScriptParams[0] = CRadar::SetCoordBlip(BLIPTYPE_COORDS, CVector(NewX, NewY, NewZ), ScriptParams[3],
-                                               (eBlipDisplay)ScriptParams[4], ScriptName);
+        BlipIndex = CRadar::SetCoordBlip(BLIPTYPE_COORDS, CVector(NewX, NewY, NewZ), ScriptParams[3],
+                                         *(eBlipDisplay *)&ScriptParams[4], ScriptName);
+        ScriptParams[0] = BlipIndex;
         StoreParameters(1);
         return 0;
     case COMMAND_CHANGE_BLIP_SCALE:
@@ -254,7 +260,10 @@ Int8 CRunningScript::ProcessCommands300To399(Int32 CurrCommand)
         }
         return 0;
     case COMMAND_GET_FADING_STATUS:
-        LatestCmpFlagResult = TheCamera.GetFading() != FALSE;
+        if (TheCamera.GetFading())
+            LatestCmpFlagResult = TRUE;
+        else
+            LatestCmpFlagResult = FALSE;
         UpdateCompareFlag(LatestCmpFlagResult);
         return 0;
     case COMMAND_ADD_HOSPITAL_RESTART:
@@ -302,8 +311,10 @@ Int8 CRunningScript::ProcessCommands300To399(Int32 CurrCommand)
         }
         else
         {
-            CosOfRot = CMaths::Cos(*(float *)&ScriptParams[4]) * *(float *)&ScriptParams[5];
-            SinOfRot = CMaths::Sin(*(float *)&ScriptParams[4]) * *(float *)&ScriptParams[5];
+            CosOfRot = CMaths::Cos(*(float *)&ScriptParams[4]);
+            SinOfRot = CMaths::Sin(*(float *)&ScriptParams[4]);
+            CosOfRot *= *(float *)&ScriptParams[5];
+            SinOfRot *= *(float *)&ScriptParams[5];
         }
         CShadows::StoreShadowToBeRendered(ScriptParams[0], &TempCoors, -SinOfRot, CosOfRot, CosOfRot, SinOfRot,
                                           ScriptParams[6], ScriptParams[7], ScriptParams[8], ScriptParams[9]);
@@ -340,8 +351,7 @@ Int8 CRunningScript::ProcessCommands300To399(Int32 CurrCommand)
             pVehicle = NULL;
         if (!pVehicle)
         {
-            pPed->m_fCurrentHeading = DEGTORAD(fHeading);
-            pPed->m_fDesiredHeading = DEGTORAD(fHeading);
+            pPed->m_fDesiredHeading = pPed->m_fCurrentHeading = DEGTORAD(fHeading);
             pPed->SetHeading(DEGTORAD(fHeading));
             pPed->UpdateRwMatrix();
         }
@@ -349,8 +359,7 @@ Int8 CRunningScript::ProcessCommands300To399(Int32 CurrCommand)
     case COMMAND_GET_CAR_HEADING:
         CollectParameters(1);
         pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[0]);
-        fHeading = pVehicle->GetHeading();
-        fHeading = RADTODEG(fHeading);
+        fHeading = RADTODEG(pVehicle->GetHeading());
         if (fHeading < 0.0f)
             fHeading += 360.0f;
         if (fHeading > 360.0f)
@@ -372,8 +381,7 @@ Int8 CRunningScript::ProcessCommands300To399(Int32 CurrCommand)
     case COMMAND_GET_OBJECT_HEADING:
         CollectParameters(1);
         pObj = CPools::GetObjectPool().GetAt(ScriptParams[0]);
-        fHeading = pObj->GetHeading();
-        fHeading = RADTODEG(fHeading);
+        fHeading = RADTODEG(pObj->GetHeading());
         if (fHeading < 0.0f)
             fHeading += 360.0f;
         if (fHeading > 360.0f)
@@ -450,6 +458,7 @@ Int8 CRunningScript::ProcessCommands300To399(Int32 CurrCommand)
         return 0;
     case COMMAND_ADD_BLIP_FOR_CAR:
         CollectParameters(1);
+        pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[0]);
         BlipIndex = CollectNextParameterWithoutIncreasingPC();
         ActualIndex = CRadar::GetActualBlipArrayIndex(BlipIndex);
         BlipIndex = CRadar::SetEntityBlip(BLIPTYPE_CAR, ScriptParams[0], 0, BLIPDISPLAY_BOTH, ScriptName);
@@ -459,6 +468,7 @@ Int8 CRunningScript::ProcessCommands300To399(Int32 CurrCommand)
         return 0;
     case COMMAND_ADD_BLIP_FOR_CHAR:
         CollectParameters(1);
+        pPed = CPools::GetPedPool().GetAt(ScriptParams[0]);
         BlipIndex = CollectNextParameterWithoutIncreasingPC();
         ActualIndex = CRadar::GetActualBlipArrayIndex(BlipIndex);
         BlipIndex = CRadar::SetEntityBlip(BLIPTYPE_CHAR, ScriptParams[0], 1, BLIPDISPLAY_BOTH, ScriptName);
@@ -468,6 +478,7 @@ Int8 CRunningScript::ProcessCommands300To399(Int32 CurrCommand)
         return 0;
     case COMMAND_ADD_BLIP_FOR_OBJECT:
         CollectParameters(1);
+        pObj = CPools::GetObjectPool().GetAt(ScriptParams[0]);
         BlipIndex = CollectNextParameterWithoutIncreasingPC();
         ActualIndex = CRadar::GetActualBlipArrayIndex(BlipIndex);
         BlipIndex = CRadar::SetEntityBlip(BLIPTYPE_OBJECT, ScriptParams[0], 6, BLIPDISPLAY_BOTH, ScriptName);
@@ -493,7 +504,7 @@ Int8 CRunningScript::ProcessCommands300To399(Int32 CurrCommand)
         return 0;
     case COMMAND_CHANGE_BLIP_DISPLAY:
         CollectParameters(2);
-        CRadar::ChangeBlipDisplay(ScriptParams[0], (eBlipDisplay)ScriptParams[1]);
+        CRadar::ChangeBlipDisplay(ScriptParams[0], *(eBlipDisplay *)&ScriptParams[1]);
         return 0;
     case COMMAND_ADD_ONE_OFF_SOUND:
     {
@@ -515,6 +526,7 @@ Int8 CRunningScript::ProcessCommands300To399(Int32 CurrCommand)
         return 0;
     case COMMAND_IS_CAR_STUCK_ON_ROOF:
         CollectParameters(1);
+        pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[0]);
         LatestCmpFlagResult = FALSE;
         if (CTheScripts::UpsideDownCars.HasCarBeenUpsideDownForAWhile(ScriptParams[0]))
             LatestCmpFlagResult = TRUE;

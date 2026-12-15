@@ -833,13 +833,15 @@ Int32 *CRunningScript::GetPointerToLocalArrayElement(UInt32 BaseAddress, UInt16 
     }
 }
 
+// not inlined: the PS2 calls it (func_001F7110) from the functions after it that read array arguments, which inline
+// GetPointerToLocalVariable, so it was kept out of line on its own
+#pragma auto_inline off
 void CRunningScript::ReadArrayInformation(Int32 bUpdatePC, UInt16 *pReturnArrayBaseAddress, Int32 *pReturnArrayIndex)
 {
     UInt8 *TempPCPointer = PCPointer;
     UInt16 VarIndex;
     UInt16 ArrayInfo;
     UInt16 TypeOfArrayElements, SizeOfThisArray;
-    Int32 ArrayIndex;
     Int32 *pLocalVariable;
 
     *pReturnArrayBaseAddress = CTheScripts::ReadUInt16FromScript(TempPCPointer);
@@ -847,20 +849,20 @@ void CRunningScript::ReadArrayInformation(Int32 bUpdatePC, UInt16 *pReturnArrayB
     ArrayInfo = CTheScripts::ReadUInt16FromScript(TempPCPointer);
     if (ArrayInfo & ARRAY_INDEX_IS_GLOBAL)
     {
-        ArrayIndex = *(Int32 *)&CTheScripts::ScriptSpace[VarIndex];
+        *pReturnArrayIndex = *(Int32 *)&CTheScripts::ScriptSpace[VarIndex];
     }
     else
     {
         pLocalVariable = GetPointerToLocalVariable(VarIndex);
-        ArrayIndex = *pLocalVariable;
+        *pReturnArrayIndex = *pLocalVariable;
     }
-    *pReturnArrayIndex = ArrayIndex;
 
     if (bUpdatePC)
     {
         PCPointer = TempPCPointer;
     }
 }
+#pragma auto_inline on
 
 void CRunningScript::ReadTextLabelFromScript(Char *pStringToFill, UInt8 MaxStringLength)
 {
@@ -978,7 +980,8 @@ void CRunningScript::ReadTextLabelFromScript(Char *pStringToFill, UInt8 MaxStrin
         }
         break;
     case ARGLIST_LOCAL_TEXT_LABEL16_VARIABLE:
-        pLocalVariable = GetPointerToLocalVariable(CTheScripts::ReadUInt16FromScript(PCPointer));
+        VarIndex = CTheScripts::ReadUInt16FromScript(PCPointer);
+        pLocalVariable = GetPointerToLocalVariable(VarIndex);
         if (MaxStringLength < SCRIPT_TEXT_LABEL16_LENGTH)
         {
             strncpy(pStringToFill, (Char *)pLocalVariable, MaxStringLength);
@@ -1056,7 +1059,6 @@ Int32 CRunningScript::CollectNextParameterWithoutIncreasingPC()
     switch (ArgType)
     {
     case ARGLIST_VALUE:
-    case ARGLIST_FLOAT:
         ArgValue = CTheScripts::ReadInt32FromScript(PCPointer);
         break;
     case ARGLIST_GLOBAL:
@@ -1075,6 +1077,9 @@ Int32 CRunningScript::CollectNextParameterWithoutIncreasingPC()
     case ARGLIST_VALUE16:
         ArgValue16 = CTheScripts::ReadInt16FromScript(PCPointer);
         ArgValue = ArgValue16;
+        break;
+    case ARGLIST_FLOAT:
+        ArgValue = CTheScripts::ReadInt32FromScript(PCPointer);
         break;
     case ARGLIST_GLOBAL_ARRAY:
         ReadArrayInformation(false, &ArrayBaseAddress, &ArrayIndex);
@@ -3996,16 +4001,21 @@ Int8 CRunningScript::ProcessOneCommand()
         &CRunningScript::ProcessCommands2600To2699,
     };
     Int16 CurrentCommand;
-    Int8 ReturnValue = -1;  // unused: libGTASA's DWARF (4603, const -1)
+    Int8 ReturnValue = -1;  // libGTASA's DWARF has it unused (4603, const -1); the PS2 returns the handler's result
+                            // through it, sign-extended as an Int8 (0x1FAEC4)
     ScriptFunction fn;
 
     CTheScripts::CommandsExecuted++;
     CurrentCommand = CTheScripts::ReadInt16FromScript(PCPointer);
-    NotForLatestExpression = (CurrentCommand & COMMAND_NOT_FLAG) ? TRUE : FALSE;
+    if (CurrentCommand & COMMAND_NOT_FLAG)
+        NotForLatestExpression = TRUE;
+    else
+        NotForLatestExpression = FALSE;
     CurrentCommand &= COMMAND_ID_MASK;
 
     fn = processCommandFuncs[CurrentCommand / NUM_COMMANDS_PER_PROCESS_FUNCTION];
-    return (this->*fn)(CurrentCommand);
+    ReturnValue = (this->*fn)(CurrentCommand);
+    return ReturnValue;
 }
 
 void CTheScripts::Process()
