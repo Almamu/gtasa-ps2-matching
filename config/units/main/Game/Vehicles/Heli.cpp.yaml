@@ -16,6 +16,7 @@ matched:
 - ProcessFlyingCarStuff__5CHeliFv
 - RenderAllHeliSearchLights__5CHeliFv
 - Render__5CHeliFv
+- SearchLightCone__5CHeliFi7CVector7CVectorffUcUcP7CVectorP7CVectorP7CVectorbffff
 - SendDownSwat__5CHeliFv
 - SetUpWheelColModel__5CHeliFP9CColModel
 - SetupDamageAfterLoad__5CHeliFv

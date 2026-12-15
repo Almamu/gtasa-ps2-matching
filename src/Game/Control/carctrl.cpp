@@ -605,6 +605,9 @@ void CCarCtrl::GenerateRandomCars()
 // - pPlayer is the DWARF's unused local (749, no location, listed with FromNode/ToNode/Dir's no-location group, so a
 //   plain local, not a static) and Android's. Its TempVec (753, the same group) isn't declared: as a CVector it changes
 //   this function's code (1960 bytes from +68; rmt, 2026-11-21).
+// PS2 near miss (2026-12-15): 3801 of 4305 instructions (difflib, relocations and stack offsets masked). Still to
+// find: a 16-byte larger frame (s6..s8 shift by one), the speed's float registers, the `bRequiredInside = true` arms
+// (the PS2 copies a 1 from a0), a 17/18/19 type test order, and scheduling around the link offsets.
 #pragma push
 #pragma inline_depth(8)
 void CCarCtrl::GenerateOneRandomCar()
@@ -701,7 +704,7 @@ void CCarCtrl::GenerateOneRandomCar()
         pPlayerVehicle = FindPlayerVehicle();
         if (pPlayerVehicle)
         {
-            float SpeedX, SpeedY, Speed;
+            float SpeedX, Speed, SpeedY;
             SpeedX = pPlayerVehicle->GetMoveSpeed().x;
             SpeedY = pPlayerVehicle->GetMoveSpeed().y;
             Speed = CMaths::Sqrt(SpeedX * SpeedX + SpeedY * SpeedY);
@@ -799,9 +802,10 @@ void CCarCtrl::GenerateOneRandomCar()
                 {
                     CarModel = MODEL_PREDATOR;  // predator
                     CarRating = CARRATING_POLICEBOAT;
-                    if (!CStreaming::HasModelLoaded(MODEL_PREDATOR))
+                    // through CarModel on the PS2: the model index is in a register (0x1C0DC4)
+                    if (!CStreaming::HasModelLoaded(CarModel))
                     {
-                        CStreaming::RequestModel(MODEL_PREDATOR, STRFLAG_FORCE_LOAD);
+                        CStreaming::RequestModel(CarModel, STRFLAG_FORCE_LOAD);
                         return;
                     }
                 }

@@ -815,55 +815,44 @@ void CShadows::SetRenderModeForShadowType(UInt8 ShadowType)
     SetRenderModeForShadow(ShadowType);
 }
 
-// One corner of a quad on the water: U and V are worked out first, each with its own copy of the corner's offset from
-// the shadow's centre.
-// Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2834).
-// U's functional cast `float(... + 1.0f) * 0.5f` is invented. U needs no bracket node (#615) between
-// its `+ 1.0f` and its `* 0.5f`, in all four corners: `(... + 1.0f) * 0.5f`, the C-style cast, a unary plus, U split in
-// two statements or in a block, `/ 2.0f` and 288 bracket shapes of U all keep it. A by-value inline halving it leaves
-// none either, but the original has no copy of one. The water pass is PC-only, so libGTASA has no rows for it either way.
+// Name inferred from the PS2 sprite buffer routine at 0x003C4CB0.
+extern void AddPS2SpriteTriangleWithVertexColors(const RwV3d *positions, const RwTexCoords *uv, const RwRGBA *colors,
+                                                 bool translucent);
 
+// One corner of a quad on the water
 #define WATER_SHADOW_VERTEX(N, VX, VY) \
     { \
-        float U = float(DotProduct(CVector((float)(VX), (float)(VY), 0.0f) - asShadowsStored[ShadowNum].Coors, CVector(asShadowsStored[ShadowNum].SideX, asShadowsStored[ShadowNum].SideY, 0.0f)) * (1.0f / SideSqr) + 1.0f) * 0.5f; \
-        float V = 0.5f - DotProduct(CVector((float)(VX), (float)(VY), 0.0f) - asShadowsStored[ShadowNum].Coors, CVector(asShadowsStored[ShadowNum].ForwardX, asShadowsStored[ShadowNum].ForwardY, 0.0f)) * (1.0f / ForwardSqr) * 0.5f; \
-        RwIm3DVertexSetRGBA(&pVertex[N], asShadowsStored[ShadowNum].Red, asShadowsStored[ShadowNum].Green, \
-                            asShadowsStored[ShadowNum].Blue, (UInt8)(asShadowsStored[ShadowNum].Brightness * 0.6f)); \
-        RwIm3DVertexSetU(&pVertex[N], U); \
-        RwIm3DVertexSetV(&pVertex[N], V); \
-        RwIm3DVertexSetPos(&pVertex[N], (float)(VX), (float)(VY), Z + 0.06f); \
+        const float vertexX = (float)(VX); \
+        const float vertexY = (float)(VY); \
+        U = 0.5f + 0.5f * DotProduct(CVector(vertexX, vertexY, 0.0f) - asShadowsStored[ShadowNum].Coors, CVector(asShadowsStored[ShadowNum].SideX, asShadowsStored[ShadowNum].SideY, 0.0f)) / SideSqr; \
+        V = 0.5f - 0.5f * DotProduct(CVector(vertexX, vertexY, 0.0f) - asShadowsStored[ShadowNum].Coors, CVector(asShadowsStored[ShadowNum].ForwardX, asShadowsStored[ShadowNum].ForwardY, 0.0f)) / ForwardSqr; \
+        positions[N].x = vertexX; \
+        positions[N].y = vertexY; \
+        positions[N].z = Z + 0.03f; \
+        texCoords[N].u = U; \
+        texCoords[N].v = V; \
     }
 
-// Matches (a70, 2026-11-16) with the two parts s70 found (#2831), both tagged under #2834: U's functional cast in the
-// water corners (an invented inline H round U until 2026-11-24), and MaxDeltaX/MaxDeltaY declared at function scope.
-// Without them it was 750 bytes off, all of it order in the four corners: cl 13's scheduler cut corner 0's region a
-// node early (U's inner #615), and corner 0's V dot product took its x term first (its y members' $T numbers came two
-// locals-class symbols too high). The main pass is Android's.
 // PC has no skipDraw or useFullAlpha and takes no argument (Android's renderAdditive; Main.cpp's calls push nothing):
 // every shadow is drawn and the list is always emptied.
-// It adds a pass that draws each shadow stored OnWater onto the water's waves, in 2 by 2 quads
+// It adds a pass that draws each shadow stored OnWater onto the water's waves, in 2 by 2 quads; the PS2 sends both
+// passes to its sprite buffer.
+// Near miss (2026-12-15): 1254 of 1375 instructions. The main pass and the first water corner match; from the second
+// corner on, the shadow's member addresses are worked out in another order (SideX before SideY), which shifts the
+// registers of corners 1 to 3 and the triangle copies after them.
 void CShadows::RenderStoredShadows()
 {
     CVector ShadowPos;
     CColPoint TestColPoint;
     UInt8 lightingMult;
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2834).
-    // libGTASA's DWARF declares MaxDeltaX and MaxDeltaY inside the RenderShadowNum block (lines
-    // 1659/1660), and this contradicts it. Declared here they leave two locals-class symbols fewer ahead of the first
-    // water corner, which gives its V dot product the original's term order. Dropping TestColPoint (DWARF line 1573,
-    // function scope) does the same; that would remove a local the DWARF lists, so the scope move is kept.
-    float MaxDeltaX, MaxDeltaY;
 
-    RenderBuffer::ClearRenderBuffer();
+    InitPS2SpriteBuffer();
 
     RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
     RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
     RwRenderStateSet(rwRENDERSTATETEXTUREADDRESS, (void *)rwTEXTUREADDRESSCLAMP);
-    RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLNONE);
-    RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)0);
-    RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERLINEAR);
 
     for (int32 ShadowNum = 0; ShadowNum < ShadowsStoredToBeRendered; ShadowNum++)
         asShadowsStored[ShadowNum].bRendered = false;
@@ -872,7 +861,7 @@ void CShadows::RenderStoredShadows()
     {
         if (asShadowsStored[ShadowNum].bRendered == false)
         {
-            SetRenderModeForShadowType(asShadowsStored[ShadowNum].Type);
+            SetRenderModeForShadow(asShadowsStored[ShadowNum].Type);
 
             RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(asShadowsStored[ShadowNum].pTex));
 
@@ -881,10 +870,10 @@ void CShadows::RenderStoredShadows()
                 if (asShadowsStored[ShadowNum].Type == asShadowsStored[RenderShadowNum].Type &&
                     asShadowsStored[ShadowNum].pTex == asShadowsStored[RenderShadowNum].pTex)
                 {
-                    MaxDeltaX = CMaths::Abs(asShadowsStored[RenderShadowNum].ForwardX) +
-                                CMaths::Abs(asShadowsStored[RenderShadowNum].SideX);
-                    MaxDeltaY = CMaths::Abs(asShadowsStored[RenderShadowNum].ForwardY) +
-                                CMaths::Abs(asShadowsStored[RenderShadowNum].SideY);
+                    float MaxDeltaX = CMaths::Abs(asShadowsStored[RenderShadowNum].ForwardX) +
+                                      CMaths::Abs(asShadowsStored[RenderShadowNum].SideX);
+                    float MaxDeltaY = CMaths::Abs(asShadowsStored[RenderShadowNum].ForwardY) +
+                                      CMaths::Abs(asShadowsStored[RenderShadowNum].SideY);
 
                     ShadowPos = asShadowsStored[RenderShadowNum].Coors;
 
@@ -900,13 +889,12 @@ void CShadows::RenderStoredShadows()
 
                     CWorld::AdvanceCurrentScanCode();
 
-                    CStoredShadow *pShadow = &asShadowsStored[RenderShadowNum];
-
                     for (int32 LoopY = nBottom; LoopY <= nTop; LoopY++)
                     {
                         for (int32 LoopX = nLeft; LoopX <= nRight; LoopX++)
                         {
                             CSector &sector = CWorld::GetSector(LoopX, LoopY);
+                            CStoredShadow *pShadow = &asShadowsStored[RenderShadowNum];
                             if (pShadow->pRealTimeShadow)
                             {
                                 CastRealTimeShadowSectorList(sector.GetOverlapBuildingPtrList(), XMin, YMin, XMax, YMax,
@@ -939,7 +927,7 @@ void CShadows::RenderStoredShadows()
                     asShadowsStored[RenderShadowNum].bRendered = true;
                 }
             }
-            RenderBuffer::RenderStuffInBuffer();
+            FlushPS2SpriteBuffer();
         }
 
         if (asShadowsStored[ShadowNum].OnWater)
@@ -949,56 +937,70 @@ void CShadows::RenderStoredShadows()
                                                   &SmallWaves) &&
                 WaterZ < asShadowsStored[ShadowNum].Coors.z)
             {
-                MaxDeltaX = CMaths::Abs(asShadowsStored[ShadowNum].ForwardX) +
-                            CMaths::Abs(asShadowsStored[ShadowNum].SideX);
-                MaxDeltaY = CMaths::Abs(asShadowsStored[ShadowNum].ForwardY) +
-                            CMaths::Abs(asShadowsStored[ShadowNum].SideY);
+                float MaxDeltaX = CMaths::Abs(asShadowsStored[ShadowNum].ForwardX) +
+                                  CMaths::Abs(asShadowsStored[ShadowNum].SideX);
+                float MaxDeltaY = CMaths::Abs(asShadowsStored[ShadowNum].ForwardY) +
+                                  CMaths::Abs(asShadowsStored[ShadowNum].SideY);
 
-                Int32 MinX = (Int32)CMaths::Floor((asShadowsStored[ShadowNum].Coors.x - MaxDeltaX) * 0.5f) * 2;
-                Int32 MinY = (Int32)CMaths::Floor((asShadowsStored[ShadowNum].Coors.y - MaxDeltaY) * 0.5f) * 2;
-                Int32 MaxX = (Int32)CMaths::Ceil((asShadowsStored[ShadowNum].Coors.x + MaxDeltaX) * 0.5f) * 2;
-                Int32 MaxY = (Int32)CMaths::Ceil((asShadowsStored[ShadowNum].Coors.y + MaxDeltaY) * 0.5f) * 2;
+                Int32 MinX = (Int32)CMaths::Floor((asShadowsStored[ShadowNum].Coors.x - MaxDeltaX) / 2.0f) * 2;
+                Int32 MinY = (Int32)CMaths::Floor((asShadowsStored[ShadowNum].Coors.y - MaxDeltaY) / 2.0f) * 2;
+                Int32 MaxX = (Int32)CMaths::Ceil((asShadowsStored[ShadowNum].Coors.x + MaxDeltaX) / 2.0f) * 2;
+                Int32 MaxY = (Int32)CMaths::Ceil((asShadowsStored[ShadowNum].Coors.y + MaxDeltaY) / 2.0f) * 2;
 
                 float ForwardSqr = asShadowsStored[ShadowNum].ForwardX * asShadowsStored[ShadowNum].ForwardX +
                                    asShadowsStored[ShadowNum].ForwardY * asShadowsStored[ShadowNum].ForwardY;
                 float SideSqr = asShadowsStored[ShadowNum].SideX * asShadowsStored[ShadowNum].SideX +
                                 asShadowsStored[ShadowNum].SideY * asShadowsStored[ShadowNum].SideY;
 
-                RenderBuffer::ClearRenderBuffer();
+                RwRGBA colors[3];
+                colors[0].red = colors[1].red = colors[2].red = asShadowsStored[ShadowNum].Red;
+                colors[0].green = colors[1].green = colors[2].green = asShadowsStored[ShadowNum].Green;
+                colors[0].blue = colors[1].blue = colors[2].blue = asShadowsStored[ShadowNum].Blue;
+                colors[0].alpha = colors[1].alpha = colors[2].alpha = asShadowsStored[ShadowNum].Brightness * 0.6f;
 
                 for (Int32 X = MinX; X <= MaxX; X += 2)
                 {
                     for (Int32 Y = MinY; Y <= MaxY; Y += 2)
                     {
-                        RwImVertexIndex *pIndex;
-                        RwIm3DVertex *pVertex;
-                        RenderBuffer::StartStoring(6, 4, &pIndex, &pVertex);
+                        RwV3d triangle[3];
+                        RwTexCoords uv[3];
+                        RwV3d positions[4];
+                        RwTexCoords texCoords[4];
 
-                        float Z;
+                        float Z, U, V;
                         Z = WaterZ;
                         CWaterLevel::AddWaveToResult(X, Y, &Z, BigWaves, SmallWaves);
                         WATER_SHADOW_VERTEX(0, X, Y);
+                        const Int32 nextX = X + 2;
                         Z = WaterZ;
-                        CWaterLevel::AddWaveToResult(X + 2, Y, &Z, BigWaves, SmallWaves);
-                        WATER_SHADOW_VERTEX(1, X + 2, Y);
+                        CWaterLevel::AddWaveToResult(nextX, Y, &Z, BigWaves, SmallWaves);
+                        WATER_SHADOW_VERTEX(1, nextX, Y);
+                        const Int32 nextY = Y + 2;
                         Z = WaterZ;
-                        CWaterLevel::AddWaveToResult(X, Y + 2, &Z, BigWaves, SmallWaves);
-                        WATER_SHADOW_VERTEX(2, X, Y + 2);
+                        CWaterLevel::AddWaveToResult(X, nextY, &Z, BigWaves, SmallWaves);
+                        WATER_SHADOW_VERTEX(2, X, nextY);
                         Z = WaterZ;
-                        CWaterLevel::AddWaveToResult(X + 2, Y + 2, &Z, BigWaves, SmallWaves);
-                        WATER_SHADOW_VERTEX(3, X + 2, Y + 2);
+                        CWaterLevel::AddWaveToResult(nextX, nextY, &Z, BigWaves, SmallWaves);
+                        WATER_SHADOW_VERTEX(3, nextX, nextY);
 
-                        pIndex[0] = 0;
-                        pIndex[1] = 1;
-                        pIndex[2] = 2;
-                        pIndex[3] = 1;
-                        pIndex[4] = 3;
-                        pIndex[5] = 2;
+                        triangle[0] = positions[0];
+                        triangle[1] = positions[1];
+                        triangle[2] = positions[2];
+                        uv[0] = texCoords[0];
+                        uv[1] = texCoords[1];
+                        uv[2] = texCoords[2];
+                        AddPS2SpriteTriangleWithVertexColors(triangle, uv, colors, true);
 
-                        RenderBuffer::StopStoring();
+                        triangle[0] = positions[1];
+                        triangle[1] = positions[3];
+                        triangle[2] = positions[2];
+                        uv[0] = texCoords[1];
+                        uv[1] = texCoords[3];
+                        uv[2] = texCoords[2];
+                        AddPS2SpriteTriangleWithVertexColors(triangle, uv, colors, true);
                     }
                 }
-                RenderBuffer::RenderStuffInBuffer();
+                FlushPS2SpriteBuffer();
             }
         }
     }
@@ -1007,16 +1009,9 @@ void CShadows::RenderStoredShadows()
     RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATETEXTUREADDRESS, (void *)rwTEXTUREADDRESSWRAP);
-    RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLBACK);
 
     ShadowsStoredToBeRendered = 0;
 }
-
-#undef WATER_SHADOW_VERTEX
-
-// Name inferred from the PS2 sprite buffer routine at 0x003C4CB0.
-extern void AddPS2SpriteTriangleWithVertexColors(const RwV3d *positions, const RwTexCoords *uv, const RwRGBA *colors,
-                                                 bool translucent);
 
 void CShadows::RenderStaticShadows()
 {

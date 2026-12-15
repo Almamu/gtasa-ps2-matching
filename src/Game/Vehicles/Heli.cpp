@@ -961,11 +961,14 @@ void CHeli::RenderAllHeliSearchLights()
 // y (docs/symptoms/2026-11-11-1525-*). PC's corona is at the light itself (Android's is 15 towards the camera), only
 // cornerVertices 2 and 3 are stored, as only they're read, and the cone's alpha uses CCustomBuildingDNPipeline's
 // balance where Android calls cbrGetDayNightBalanceParam.
+#pragma push
+#pragma inline_depth(6)  // the PS2 inlines the cone's vector arithmetic (operator* at 0x2FDEE8)
 void CHeli::SearchLightCone(Int32 UniqueID, CVector position, CVector targetPos, float radius, float brightness,
                             bool8 clipIfColliding, bool8 doGroundLight, CVector *pVecEllipseCentre,
                             CVector *pVecEllipseForward, CVector *pVecEllipseSide, bool bFromScript, float topRadius,
                             float normalX, float normalY, float normalZ)
 {
+    bool bCheckCollision = true;  // TODO(#1433): invented; the PS2 keeps it in a register, set at the start (0x2FDE18)
     CVector cornerVertices[4];
     float vertexAlphas[82];
     float vertexAlphaMults[82];
@@ -978,8 +981,8 @@ void CHeli::SearchLightCone(Int32 UniqueID, CVector position, CVector targetPos,
 
         CColPoint colPoint;
         CEntity *pEntity;
-        if (CWorld::ProcessLineOfSight(position, targetPos, colPoint, pEntity, true, false, false, false, false, false,
-                                       false, false))
+        if (bCheckCollision && CWorld::ProcessLineOfSight(position, targetPos, colPoint, pEntity, true, false, false,
+                                                          false, false, false, false, false))
             targetPos = colPoint.GetPosition();
 
         CVector fakePos = position + targetVec * 100.0f;
@@ -1052,10 +1055,12 @@ void CHeli::SearchLightCone(Int32 UniqueID, CVector position, CVector targetPos,
             stripVec.Normalise();
 
             float dotProd = DotProduct(lightToCam, stripVec);
-            dotProd = ABS(dotProd);
+            if (dotProd < 0.0f)
+                dotProd = -dotProd;
             dotProd = dotProd * dotProd;
 
-            maxAlphaMult = MAX(dotProd, maxAlphaMult);
+            if (dotProd > maxAlphaMult)
+                maxAlphaMult = dotProd;
 
             vertexAlphas[TempBufferVerticesStored] = alphaTop;
             vertexAlphaMults[TempBufferVerticesStored] = dotProd;
@@ -1120,8 +1125,9 @@ void CHeli::SearchLightCone(Int32 UniqueID, CVector position, CVector targetPos,
                 camToLight.z = 0.0f;
                 float distToCam = camToLight.Magnitude();
 
+                // TODO(#1433): too far for the ground light: a dead store on the PS2, whose jump out of the arm is left in (0x2FEBD0)
                 if (distToCam > 25.0f)
-                    return;
+                    brightness = 0.0f;
                 else
                 {
                     brightness *= 1.0f - distToCam * 0.04f;
@@ -1219,6 +1225,7 @@ CHeli *CHeli::GenerateHeli(CPed *pTargetPed, bool bNewsHeli)
     return pNewHeli;
 }
 
+#pragma pop
 bool CHeli::TestSniperCollision(CVector *pStartCoors, CVector *pEndCoors)
 {
     float DistZ, LineDist;

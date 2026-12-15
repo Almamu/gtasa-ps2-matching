@@ -61,6 +61,7 @@ matched:
 - TidyUpGarageClose__7CGarageFv
 - TidyUpGarage__7CGarageFv
 - TriggerMessage__8CGaragesFPcsUss
+- Update__7CGarageFi
 - Update__8CGaragesFv
 - __ct__7CGarageFv
 - __dt__7CGarageFv
@@ -69,4 +70,22 @@ constants:
   InitDoorsAtStart__7CGarageFv+0x7c: 0x0064DA00
   PlayerArrestedOrDied__7CGarageFv+0xc: 0x0064DBD0
   RestoreCar__10CStoredCarFv+0xf8: 0x0064DBA0
+  Update__7CGarageFi+0x4c: 0x0064DB80
+  Update__7CGarageFi+0x2e4: 0x0064DAC0
+  Update__7CGarageFi+0x414: 0x00667470
+  Update__7CGarageFi+0x46c: 0x00667478
+  Update__7CGarageFi+0x48c: 0x00667480
+  Update__7CGarageFi+0xdac: 0x00667488
+  Update__7CGarageFi+0xe60: 0x00667490
+  Update__7CGarageFi+0xe7c: 0x00667498
+  Update__7CGarageFi+0xeb4: 0x006674A0
+  Update__7CGarageFi+0xed4: 0x006674A8
+  Update__7CGarageFi+0x1134: 0x006674B0
+  Update__7CGarageFi+0x1174: 0x006674B8
+  Update__7CGarageFi+0x14ac: 0x006674C0
+  Update__7CGarageFi+0x14dc: 0x006674C8
+  Update__7CGarageFi+0x154c: 0x006674D0
+  Update__7CGarageFi+0x157c: 0x006674D8
+  Update__7CGarageFi+0x15ac: 0x006674E0
+  Update__7CGarageFi+0x24e8: 0x006674E8
   Update__8CGaragesFv+0x84: 0x0066C0B8

@@ -403,13 +403,20 @@ void CGarages::ChangeGarageType(Int16 NumGarage, UInt8 NewType, UInt32 ModelInde
 void CGarage::Update(Int32 MyIndex)
 {
     UInt8 NewCol1, NewCol2, NewCol3, NewCol4;
-    bool bChangedColour, bInHeightRange, bChargeMoney, bDone, bPlayerWasWanted;
+    bool bChargeMoney, bChangedColour, bInHeightRange, bDone, bPlayerWasWanted;
     float DistanceSqr;
 
     if (Type != GARAGE_CRUSHER)
     {
-        if (State <= GSTATE_MISSIONCOMPLETED)
+        // a switch on the PS2: every case to one block, through a jump table (0x2E3EF4)
+        switch (State)
         {
+        case GSTATE_CLOSED:
+        case GSTATE_OPEN:
+        case GSTATE_CLOSING:
+        case GSTATE_OPENING:
+        case GSTATE_OPENEDWAITINGTOBEREACTIVATED:
+        case GSTATE_MISSIONCOMPLETED:
             if (FindPlayerPed())
             {
                 if (!Flags.bLeaveCameraAlone)
@@ -435,7 +442,7 @@ void CGarage::Update(Int32 MyIndex)
 
                     if (PlayerVehicle)
                     {
-                        if (!IsEntityEntirelyOutside(PlayerVehicle, 0.0f))
+                        if (IsEntityEntirelyOutside(PlayerVehicle, 0.0f) == false)
                         {
                             TheCamera.pToGarageWeAreInForHackAvoidFirstPerson = this;
                         }
@@ -452,15 +459,22 @@ void CGarage::Update(Int32 MyIndex)
                                 VehicleEnteredGarageCameraZone = true;
                             }
 
+                            // TODO(#1433): an else with a dead store on the PS2: its jump out is left in (0x2E40C8, b to the
+                            // switch's end)
                             if (VehicleEnteredGarageCameraZone)
                             {
                                 CGarages::bCamShouldBeOutside = true;
                                 TheCamera.pToGarageWeAreIn = this;
                             }
+                            else
+                            {
+                                VehicleEnteredGarageCameraZone = false;
+                            }
                         }
                     }
                 }
             }
+            break;
         }
     }
 
@@ -813,7 +827,12 @@ void CGarage::Update(Int32 MyIndex)
         case GSTATE_CLOSED:
             if (CTimer::GetTimeInMilliseconds() > TimeOfNextEvent)
             {
-                if (Type != GARAGE_BOMBSHOP3 || CStreaming::HasModelLoaded(MODEL_BOMB))
+                // the PS2 requests the bomb first (0x2E50F8)
+                if (Type == GARAGE_BOMBSHOP3 && !CStreaming::HasModelLoaded(MODEL_BOMB))
+                {
+                    CStreaming::RequestModel(MODEL_BOMB, STRFLAG_DONTDELETE);
+                }
+                else
                 {
                     switch (Type)
                     {
@@ -888,10 +907,6 @@ void CGarage::Update(Int32 MyIndex)
                         break;
                     }
                 }
-                else
-                {
-                    CStreaming::RequestModel(MODEL_BOMB, STRFLAG_DONTDELETE);
-                }
             }
             break;
 
@@ -958,11 +973,7 @@ void CGarage::Update(Int32 MyIndex)
                 ThrowCarsNearDoorOutOfGarage(pCarToCollect);
             if (SlideDoorClosed())
             {
-                if (Flags.bClosingEmpty)
-                {
-                    SetState(GSTATE_CLOSED);
-                }
-                else
+                if (!Flags.bClosingEmpty)
                 {
                     if (pCarToCollect)
                     {
@@ -976,6 +987,10 @@ void CGarage::Update(Int32 MyIndex)
                     }
                     CPad::GetPad(0)->EnableControlsGarages();
                     FindPlayerWanted()->m_PoliceBackOffGarage = false;
+                }
+                else
+                {
+                    SetState(GSTATE_CLOSED);
                 }
             }
             break;
@@ -1023,6 +1038,8 @@ void CGarage::Update(Int32 MyIndex)
             if (!IsGarageEmpty())
                 SetState(GSTATE_OPENING);
             break;
+        case GSTATE_CLOSED:  // the PS2 compares State with it (0x2E58C0)
+            break;
         case GSTATE_OPENING:
             if (SlideDoorOpen())
                 SetState(GSTATE_OPEN);
@@ -1050,7 +1067,7 @@ void CGarage::Update(Int32 MyIndex)
                 SetState(GSTATE_CLOSING);
                 Flags.bClosingEmpty = true;
             }
-            else if (pCarToCollect == FindPlayerVehicle())
+            else if (pCarToCollect && pCarToCollect == FindPlayerVehicle())
             {
                 if (IsStaticPlayerCarEntirelyInside() && !IsAnyCarBlockingDoor())
                 {
@@ -1067,11 +1084,7 @@ void CGarage::Update(Int32 MyIndex)
                 ThrowCarsNearDoorOutOfGarage(pCarToCollect);
             if (SlideDoorClosed())
             {
-                if (Flags.bClosingEmpty)
-                {
-                    SetState(GSTATE_CLOSED);
-                }
-                else
+                if (!Flags.bClosingEmpty)
                 {
                     if (pCarToCollect)
                     {
@@ -1086,13 +1099,10 @@ void CGarage::Update(Int32 MyIndex)
                     CPad::GetPad(0)->EnableControlsGarages();
                     FindPlayerWanted()->m_PoliceBackOffGarage = false;
                 }
-            }
-            break;
-
-        case GSTATE_OPENING:
-            if (SlideDoorOpen())
-            {
-                SetState(GSTATE_OPEN);
+                else
+                {
+                    SetState(GSTATE_CLOSED);
+                }
             }
             break;
 
@@ -1103,6 +1113,13 @@ void CGarage::Update(Int32 MyIndex)
                     GARAGE_KEEPCAR_OPEN_DISTANCE * GARAGE_KEEPCAR_OPEN_DISTANCE)
             {
                 SetState(GSTATE_OPENING);
+            }
+            break;
+
+        case GSTATE_OPENING:
+            if (SlideDoorOpen())
+            {
+                SetState(GSTATE_OPEN);
             }
             break;
 
@@ -1118,9 +1135,16 @@ void CGarage::Update(Int32 MyIndex)
         }
         break;
 
+    // the PS2 compares State with the empty cases too (0x2E5CD0, 0x2E5D20)
     case GARAGE_FOR_SCRIPT_TO_OPEN:
         switch (State)
         {
+        case GSTATE_OPEN:
+            break;
+        case GSTATE_CLOSING:
+            break;
+        case GSTATE_CLOSED:
+            break;
         case GSTATE_OPENING:
             if (SlideDoorOpen())
                 SetState(GSTATE_OPEN);
@@ -1131,9 +1155,13 @@ void CGarage::Update(Int32 MyIndex)
     case GARAGE_FOR_SCRIPT_TO_OPEN_AND_CLOSE:
         switch (State)
         {
+        case GSTATE_OPEN:
+            break;
         case GSTATE_CLOSING:
             if (SlideDoorClosed())
                 SetState(GSTATE_CLOSED);
+            break;
+        case GSTATE_CLOSED:
             break;
         case GSTATE_OPENING:
             if (SlideDoorOpen())
@@ -1247,11 +1275,14 @@ void CGarage::Update(Int32 MyIndex)
                     }
                     else
                     {
-                        bDone = true;
                         if (Type != GARAGE_HIDEOUT_SEVENTEEN)
                         {
                             bDone = RestoreCarsForThisHideOut(
                                 CGarages::aCarsInSafeHouse[CGarages::FindSafeHouseIndexForGarageType(Type)]);
+                        }
+                        else
+                        {
+                            bDone = true;
                         }
 
                         if (bDone)
@@ -1337,6 +1368,9 @@ void CGarage::Update(Int32 MyIndex)
             }
             break;
 
+        case GSTATE_CLOSED:
+            break;
+
         case GSTATE_OPENING:
             if (SlideDoorOpen())
                 SetState(GSTATE_OPEN);
@@ -1376,11 +1410,14 @@ void CGarage::Update(Int32 MyIndex)
             {
                 NeatlyLineUpStoredCars(CGarages::aCarsInSafeHouse[CGarages::FindSafeHouseIndexForGarageType(Type)]);
                 if (RestoreCarsForThisImpoundingGarage(
-                        CGarages::aCarsInSafeHouse[CGarages::FindSafeHouseIndexForGarageType(Type)]))
+                        CGarages::aCarsInSafeHouse[CGarages::FindSafeHouseIndexForGarageType(Type)]) != false)
                 {
                     SetState(GSTATE_OPEN);
                 }
             }
+            break;
+
+        case GSTATE_OPENING:  // compared with on the PS2 (0x2E6764)
             break;
         }
         break;
@@ -1456,12 +1493,15 @@ void CGarage::Update(Int32 MyIndex)
                 SetState(GSTATE_CLOSED);
             break;
 
+        case GSTATE_CLOSED:
+            break;
+
         case GSTATE_OPENING:
             if (SlideDoorOpen())
                 SetState(GSTATE_OPEN);
             break;
         }
-        return;  // not break: with it, cl cross-jumps the shops' and the impound's shared tails the other way round
+        break;
 
     default:
         break;
