@@ -756,7 +756,10 @@ def main() -> None:
             # (or the function's copy is a literal another file places: it refers to that file's)
             lent = {c: a for c, a in second.items() if const_owner.get(a, src) != src}
             second = {c: a for c, a in second.items() if c not in lent}
-            if any(const_addrs.get(a, c.split(":")[0]) != c.split(":")[0] for c, a in consts.items() if c not in lent) or \
+            # (two of the file's literals may both refer to one another file places: ee-gcc pools a float per
+            # function, the game's link merged them into that file's)
+            if any(const_addrs.get(a, c.split(":")[0]) != c.split(":")[0] for c, a in consts.items()
+                   if c not in lent and not (c.startswith("@") and const_owner.get(a, src) != src)) or \
                     any(not c.startswith("@") for c, a in second.items()) or \
                     any(not c.startswith("@") or TEXT[0] <= a < TEXT[1] for c, a in lent.items()):
                 skip("a constant another function of the file has elsewhere", src, name,
@@ -768,6 +771,13 @@ def main() -> None:
             # this one refers to it by the name it has there (tools/build.py's shared constants)
             borrowed = {c: a for c, a in consts.items() if const_owner.get(a, src) != src or
                         (SLOT and not SLOT[0] <= a < SLOT[1])}  # (an overlay's in main's small data: main's)
+            consts = {c: a for c, a in consts.items() if c not in borrowed}
+            # ee-gcc gives each load of a float a literal of its own, the game's link one for all of a function's
+            # loads of it: the first places it, the others refer to it as another file's would (shared)
+            placed_at: dict[int, str] = {}
+            for c, a in sorted(consts.items(), key=lambda ca: (len(ca[0]), ca[0])):
+                if c.startswith("@") and placed_at.setdefault(a, c) != c:
+                    borrowed[c] = a
             consts = {c: a for c, a in consts.items() if c not in borrowed}
             named_statics = named_static_matches(src, statics, consts, by_addr, previous, claimed)
             # code has one owner: a static function at an address another file's static function or a named function
