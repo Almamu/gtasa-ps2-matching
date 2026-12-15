@@ -481,6 +481,7 @@ extern RwBool _rwStreamReadChunkHeader(RwStream *stream, RwUInt32 *type, RwUInt3
 extern RwStream *RwStreamReadChunkHeaderInfo(RwStream *stream, RwChunkHeaderInfo *chunkHeaderInfo);
 extern RwStream *RwStreamReadReal(RwStream *stream, RwReal *reals, RwUInt32 numBytes);
 extern RwStream *RwStreamReadInt32(RwStream *stream, RwInt32 *ints, RwUInt32 numBytes);
+extern RwStream *RwStreamReadInt16(RwStream *stream, RwInt16 *ints, RwUInt32 numBytes);
 extern RwStream *RwStreamWriteReal(RwStream *stream, const RwReal *reals, RwUInt32 numBytes);
 extern RwStream *RwStreamWriteInt32(RwStream *stream, const RwInt32 *ints, RwUInt32 numBytes);
 
