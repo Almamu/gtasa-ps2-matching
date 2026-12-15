@@ -13,6 +13,10 @@
 tIOPAudioRPCData gIOPAudioRequests __attribute__((aligned(64)));
 tIOPAudioRPCData gIOPAudioStatus __attribute__((aligned(64)));
 
+// 0x876A90, right after the RPC buffers. Its constructor does nothing on the PS2 (Initialise sets it up), which leaves
+// this file the empty static initialiser at 0x65AD30
+CAEAudioHardware AEAudioHardware;
+
 // 0x5576E0
 void CAEAudioHardware::Service()
 {

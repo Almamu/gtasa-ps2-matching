@@ -621,11 +621,11 @@ void FxInterpInfoU255_c::Load(s_native fileId)
 
             ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
             sscanf(lineBuff, "%s %f", charBuff, &floatVar);
-            m_times[j] = floatVar * FX_FIXED_SCALE;
+            m_times[j] = static_cast<int32>(floatVar * FX_FIXED_SCALE);
 
             ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
             sscanf(lineBuff, "%s %f", charBuff, &floatVar);
-            m_keys[i][j] = floatVar * FX_FIXED_SCALE;
+            m_keys[i][j] = static_cast<int32>(floatVar * FX_FIXED_SCALE);
         }
     }
 }
@@ -665,11 +665,11 @@ void FxInterpInfo32_c::Load(s_native fileId)
 
             ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
             sscanf(lineBuff, "%s %f", charBuff, &floatVar);
-            m_times[j] = floatVar * FX_FIXED_SCALE;
+            m_times[j] = static_cast<int32>(floatVar * FX_FIXED_SCALE);
 
             ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
             sscanf(lineBuff, "%s %f", charBuff, &floatVar);
-            m_keys[i][j] = floatVar * FX_KEY32_SCALE;
+            m_keys[i][j] = static_cast<int32>(floatVar * FX_KEY32_SCALE);
         }
     }
 }
@@ -709,11 +709,11 @@ void FxInterpInfo255_c::Load(s_native fileId)
 
             ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
             sscanf(lineBuff, "%s %f", charBuff, &floatVar);
-            m_times[j] = floatVar * FX_FIXED_SCALE;
+            m_times[j] = static_cast<int32>(floatVar * FX_FIXED_SCALE);
 
             ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
             sscanf(lineBuff, "%s %f", charBuff, &floatVar);
-            m_keys[i][j] = floatVar * FX_KEY255_SCALE;
+            m_keys[i][j] = static_cast<int32>(floatVar * FX_KEY255_SCALE);
         }
     }
 }

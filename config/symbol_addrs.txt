@@ -14,6 +14,7 @@ __sinit_ColStore.cpp = 0x0065A000; // type:func (table 0x0065B5F8)
 __sinit_TaskCarUtils.cpp = 0x0065A420; // type:func (table 0x0065B638)
 __sinit_IplStore.cpp = 0x0065AA40; // type:func (table 0x0065B680)
 __sinit_gangwars.cpp = 0x0065ACC0; // type:func (table 0x0065B6A0)
+__sinit_AEAudioHardwarePS2.cpp = 0x0065AD30; // type:func (table 0x0065B6AC)
 
 // RenderWare file interface and the PS2 C library routines it installs.
 _rwFileSystemOpen = 0x00333308; // type:func

@@ -11511,6 +11511,7 @@ gbLARiots = 0x0066B98C;
 gbLARiots_NoPoliceCars = 0x0066B990;
 gStartupMoviesPlayed = 0x0066B994;
 g_bUsingAnimViewer = 0x0066B998;
+VBlankCount = 0x0066B99C;
 gFrameClearColour = 0x0066B9A0;
 gMemoryCardCheckedAtStartup = 0x0066B9A4;
 bPadNotConnected__4CPad = 0x0066B9A8;

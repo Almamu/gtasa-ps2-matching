@@ -756,7 +756,7 @@ nonmatching D_0065B6AC
 
 /* Automatically generated and unreferenced pad */
 dlabel D_0065B6AC
-    /* 55B82C 0065B6AC 30AD6500 */ .word func_0065AD30
+    /* 55B82C 0065B6AC 30AD6500 */ .word __sinit_AEAudioHardwarePS2.cpp
 enddlabel D_0065B6AC
 
 nonmatching D_0065B6B0

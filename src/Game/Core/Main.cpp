@@ -149,6 +149,7 @@ void EmptyMainFunction3() // real name unknown: an empty function nothing calls 
 
 #include "localisation.h"
 #include "../RwStuff/MemoryMgr.h"
+#include <eekernel.h>
 
 // libscf.h language values returned by sceScfGetLanguage.
 enum
@@ -226,13 +227,22 @@ int32 InitialiseMemoryCard()
 }
 
 #ifdef GTA_PS2
-extern "C" int DelayThread(int usec);
-
 // Names inferred from the constructor table, startup movie code and main game loop.
 void InitialiseGlobalObjects();
 void PlayStartupMovies();
 void RunGame();
 extern bool gMemoryCardCheckedAtStartup;
+
+// 0x66B99C (name invented): vertical blanks counted by VBlankCounterHandler; nothing reads it
+int32 VBlankCount;
+
+// 0x2456F0 (name invented): the vertical blank start interrupt handler GameInit (Init_overlay.cpp) installs
+int VBlankCounterHandler(int cause)
+{
+    VBlankCount++;
+    ExitHandler();
+    return 0;
+}
 
 // The PS2 checks memory cards before startup movies only when card initialisation requests it.
 int main()
@@ -312,24 +322,6 @@ extern "C" int sceSifSyncIop(void);
 extern "C" void sceSifLoadFileReset(void);
 extern "C" int sceFsReset(void);
 extern "C" int sceSifLoadModule(const char *filename, int args, const char *argp);
-struct ThreadParam
-{
-    int status;
-    void (*entry)(void *);
-    void *stack;
-    int stackSize;
-    void *gpReg;
-    int initPriority;
-    int currentPriority;
-    uint32 attr;
-    uint32 option;
-    int waitType;
-    int waitId;
-    int wakeupCount;
-};
-extern "C" int CreateThread(struct ThreadParam *);
-extern "C" int StartThread(int, void *arg);
-extern "C" int _gp;
 
 // the disc's folder of IOP modules and replacement IOP image. Names invented
 #define IOP_MODULE_DIR "SYSTEM\\"

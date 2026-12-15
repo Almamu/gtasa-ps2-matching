@@ -41,6 +41,7 @@ matched:
 - StopSound__16CAEAudioHardwareFsUs
 - StopTrack__16CAEAudioHardwareFv
 - UpdateIOP__16CAEAudioHardwareFv
+- __sinit_AEAudioHardwarePS2.cpp
 constants:
   aPanVolumes: 0x0062CAD0
   aSurroundAngles: 0x0062C800
