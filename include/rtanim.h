@@ -66,6 +66,19 @@ struct RtAnimInterpolator
     RtAnimKeyFrameAddCallBack *keyFrameAddCB;
 };
 
+/* The headers every key frame and interpolated frame start with. */
+typedef struct RtAnimKeyFrameHeader
+{
+    void *prevFrame;
+    RwReal time;
+} RtAnimKeyFrameHeader;
+
+typedef struct RtAnimInterpFrameHeader
+{
+    RtAnimKeyFrameHeader *keyFrame1;
+    RtAnimKeyFrameHeader *keyFrame2;
+} RtAnimInterpFrameHeader;
+
 /* Access to the interpolated frames that follow the RtAnimInterpolator in memory. */
 #define rtANIMGETINTERPFRAME(anim, nodeIndex) \
     ((void *)((RwUInt8 *)&(anim[1]) + ((nodeIndex) * anim->currentInterpKeyFrameSize)))
