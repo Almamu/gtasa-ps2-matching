@@ -1257,54 +1257,72 @@ void CWaterLevel::PreRenderWater()
     HandleBeachToysStuff();
 }
 
+void AddPS2SpriteTriangleWithVertexColors(const RwV3d *, const RwTexCoords *, const RwRGBA *, bool);
+
+// PS2: two triangles through the sprite buffer, where PC fills a TempVertexBuffer quad.
+// Near-miss (74 of 139 instructions): the code and stack layout are the game's, but the constants (500, 6, -3000) load
+// in another order and the coordinates take other float registers (0x00182280).
 void CWaterLevel::RenderSeaBedSegment(Int32 BlockX, Int32 BlockY, float MinX, float MaxX, float MinY, float MaxY)
 {
-    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], MinX * WATER_SEABED_TEXTURE_SCALE);
-    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], MinY * WATER_SEABED_TEXTURE_SCALE);
-    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0],
-                       (BlockX + MinX) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE,
-                       (BlockY + MinY) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE, -WATER_SEABED_DEPTH);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], WATER_SEABED_GREY, WATER_SEABED_GREY,
-                        WATER_SEABED_GREY, 255);
+    RwV3d positions[3];
+    RwTexCoords texCoords[3];
+    RwRGBA colors[3];
 
-    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], MinX * WATER_SEABED_TEXTURE_SCALE);
-    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], MaxY * WATER_SEABED_TEXTURE_SCALE);
-    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1],
-                       (BlockX + MinX) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE,
-                       (BlockY + MaxY) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE, -WATER_SEABED_DEPTH);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], WATER_SEABED_GREY, WATER_SEABED_GREY,
-                        WATER_SEABED_GREY, 255);
+    colors[0].red = colors[1].red = colors[2].red = WATER_SEABED_GREY;
+    colors[0].green = colors[1].green = colors[2].green = WATER_SEABED_GREY;
+    colors[0].blue = colors[1].blue = colors[2].blue = WATER_SEABED_GREY;
+    colors[0].alpha = colors[1].alpha = colors[2].alpha = 255;
 
-    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], MaxX * WATER_SEABED_TEXTURE_SCALE);
-    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], MinY * WATER_SEABED_TEXTURE_SCALE);
-    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2],
-                       (BlockX + MaxX) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE,
-                       (BlockY + MinY) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE, -WATER_SEABED_DEPTH);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], WATER_SEABED_GREY, WATER_SEABED_GREY,
-                        WATER_SEABED_GREY, 255);
+    positions[0].x = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + MinX);
+    positions[0].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + MinY);
+    positions[0].z = -WATER_SEABED_DEPTH;
+    texCoords[0].u = WATER_SEABED_TEXTURE_SCALE * MinX;
+    texCoords[0].v = WATER_SEABED_TEXTURE_SCALE * MinY;
+    positions[1].x = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + MinX);
+    positions[1].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + MaxY);
+    positions[1].z = -WATER_SEABED_DEPTH;
+    texCoords[1].u = WATER_SEABED_TEXTURE_SCALE * MinX;
+    texCoords[1].v = WATER_SEABED_TEXTURE_SCALE * MaxY;
+    positions[2].x = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + MaxX);
+    positions[2].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + MinY);
+    positions[2].z = -WATER_SEABED_DEPTH;
+    texCoords[2].u = WATER_SEABED_TEXTURE_SCALE * MaxX;
+    texCoords[2].v = WATER_SEABED_TEXTURE_SCALE * MinY;
+    AddPS2SpriteTriangleWithVertexColors(positions, texCoords, colors, true);
 
-    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], MaxX * WATER_SEABED_TEXTURE_SCALE);
-    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], MaxY * WATER_SEABED_TEXTURE_SCALE);
-    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3],
-                       (BlockX + MaxX) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE,
-                       (BlockY + MaxY) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE, -WATER_SEABED_DEPTH);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], WATER_SEABED_GREY, WATER_SEABED_GREY,
-                        WATER_SEABED_GREY, 255);
-
-    TempBufferRenderIndexList[TempBufferIndicesStored + 0] = TempBufferVerticesStored + 0;
-    TempBufferRenderIndexList[TempBufferIndicesStored + 1] = TempBufferVerticesStored + 1;
-    TempBufferRenderIndexList[TempBufferIndicesStored + 2] = TempBufferVerticesStored + 2;
-    TempBufferRenderIndexList[TempBufferIndicesStored + 3] = TempBufferVerticesStored + 3;
-    TempBufferRenderIndexList[TempBufferIndicesStored + 4] = TempBufferVerticesStored + 1;
-    TempBufferRenderIndexList[TempBufferIndicesStored + 5] = TempBufferVerticesStored + 2;
-
-    TempBufferVerticesStored += WATER_QUAD_VERTICES;
-    TempBufferIndicesStored += WATER_QUAD_INDICES;
+    positions[0].x = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + MaxX);
+    positions[0].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + MaxY);
+    positions[0].z = -WATER_SEABED_DEPTH;
+    texCoords[0].u = WATER_SEABED_TEXTURE_SCALE * MaxX;
+    texCoords[0].v = WATER_SEABED_TEXTURE_SCALE * MaxY;
+    positions[1].x = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + MinX);
+    positions[1].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + MaxY);
+    positions[1].z = -WATER_SEABED_DEPTH;
+    texCoords[1].u = WATER_SEABED_TEXTURE_SCALE * MinX;
+    texCoords[1].v = WATER_SEABED_TEXTURE_SCALE * MaxY;
+    positions[2].x = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + MaxX);
+    positions[2].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + MinY);
+    positions[2].z = -WATER_SEABED_DEPTH;
+    texCoords[2].u = WATER_SEABED_TEXTURE_SCALE * MaxX;
+    texCoords[2].v = WATER_SEABED_TEXTURE_SCALE * MinY;
+    AddPS2SpriteTriangleWithVertexColors(positions, texCoords, colors, true);
 }
 
+// PS2: each piece goes to the sprite buffer as two triangles, as in RenderSeaBedSegment.
+// Near-miss (172 of 230 instructions): the loops and stack layout are the game's, but the game computes each piece's
+// far Y edge before its near one and gives the coordinates other float registers (0x001824B0).
 void CWaterLevel::RenderDetailedSeaBedSegment(Int32 BlockX, Int32 BlockY, float MinX, float MaxX, float MinY,
                                               float MaxY)
 {
+    RwV3d positions[3];
+    RwTexCoords texCoords[3];
+    RwRGBA colors[3];
+
+    colors[0].red = colors[1].red = colors[2].red = WATER_SEABED_GREY;
+    colors[0].green = colors[1].green = colors[2].green = WATER_SEABED_GREY;
+    colors[0].blue = colors[1].blue = colors[2].blue = WATER_SEABED_GREY;
+    colors[0].alpha = colors[1].alpha = colors[2].alpha = 255;
+
     const Int32 DivideX = MAX(1, (Int32)((MaxX - MinX) * 4.0f));
     const Int32 DivideY = MAX(1, (Int32)((MaxY - MinY) * 4.0f));
 
@@ -1317,47 +1335,38 @@ void CWaterLevel::RenderDetailedSeaBedSegment(Int32 BlockX, Int32 BlockY, float 
             const float LMinY = MinY + (MaxY - MinY) * Y / DivideY;
             const float LMaxY = MinY + (MaxY - MinY) * (Y + 1) / DivideY;
 
-            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], LMinX * WATER_SEABED_TEXTURE_SCALE);
-            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], LMinY * WATER_SEABED_TEXTURE_SCALE);
-            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0],
-                               (BlockX + LMinX) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE,
-                               (BlockY + LMinY) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE, -WATER_SEABED_DEPTH);
-            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 0], WATER_SEABED_GREY,
-                                WATER_SEABED_GREY, WATER_SEABED_GREY, 255);
-
-            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], LMinX * WATER_SEABED_TEXTURE_SCALE);
-            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], LMaxY * WATER_SEABED_TEXTURE_SCALE);
-            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1],
-                               (BlockX + LMinX) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE,
-                               (BlockY + LMaxY) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE, -WATER_SEABED_DEPTH);
-            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 1], WATER_SEABED_GREY,
-                                WATER_SEABED_GREY, WATER_SEABED_GREY, 255);
-
-            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], LMaxX * WATER_SEABED_TEXTURE_SCALE);
-            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], LMinY * WATER_SEABED_TEXTURE_SCALE);
-            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2],
-                               (BlockX + LMaxX) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE,
-                               (BlockY + LMinY) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE, -WATER_SEABED_DEPTH);
-            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 2], WATER_SEABED_GREY,
-                                WATER_SEABED_GREY, WATER_SEABED_GREY, 255);
-
-            RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], LMaxX * WATER_SEABED_TEXTURE_SCALE);
-            RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], LMaxY * WATER_SEABED_TEXTURE_SCALE);
-            RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3],
-                               (BlockX + LMaxX) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE,
-                               (BlockY + LMaxY) * WATER_BLOCK_SIZE_F - WORLD_HALF_SIZE, -WATER_SEABED_DEPTH);
-            RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStored + 3], WATER_SEABED_GREY,
-                                WATER_SEABED_GREY, WATER_SEABED_GREY, 255);
-
-            TempBufferRenderIndexList[TempBufferIndicesStored + 0] = TempBufferVerticesStored + 0;
-            TempBufferRenderIndexList[TempBufferIndicesStored + 1] = TempBufferVerticesStored + 1;
-            TempBufferRenderIndexList[TempBufferIndicesStored + 2] = TempBufferVerticesStored + 2;
-            TempBufferRenderIndexList[TempBufferIndicesStored + 3] = TempBufferVerticesStored + 3;
-            TempBufferRenderIndexList[TempBufferIndicesStored + 4] = TempBufferVerticesStored + 1;
-            TempBufferRenderIndexList[TempBufferIndicesStored + 5] = TempBufferVerticesStored + 2;
-
-            TempBufferVerticesStored += WATER_QUAD_VERTICES;
-            TempBufferIndicesStored += WATER_QUAD_INDICES;
+            positions[0].x = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + LMinX);
+            positions[0].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + LMinY);
+            positions[0].z = -WATER_SEABED_DEPTH;
+            texCoords[0].u = WATER_SEABED_TEXTURE_SCALE * LMinX;
+            texCoords[0].v = WATER_SEABED_TEXTURE_SCALE * LMinY;
+            positions[1].x = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + LMinX);
+            positions[1].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + LMaxY);
+            positions[1].z = -WATER_SEABED_DEPTH;
+            texCoords[1].u = WATER_SEABED_TEXTURE_SCALE * LMinX;
+            texCoords[1].v = WATER_SEABED_TEXTURE_SCALE * LMaxY;
+            positions[2].x = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + LMaxX);
+            positions[2].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + LMinY);
+            positions[2].z = -WATER_SEABED_DEPTH;
+            texCoords[2].u = WATER_SEABED_TEXTURE_SCALE * LMaxX;
+            texCoords[2].v = WATER_SEABED_TEXTURE_SCALE * LMinY;
+            AddPS2SpriteTriangleWithVertexColors(positions, texCoords, colors, true);
+            positions[0].x = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + LMaxX);
+            positions[0].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + LMaxY);
+            positions[0].z = -WATER_SEABED_DEPTH;
+            texCoords[0].u = WATER_SEABED_TEXTURE_SCALE * LMaxX;
+            texCoords[0].v = WATER_SEABED_TEXTURE_SCALE * LMaxY;
+            positions[1].x = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + LMinX);
+            positions[1].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + LMaxY);
+            positions[1].z = -WATER_SEABED_DEPTH;
+            texCoords[1].u = WATER_SEABED_TEXTURE_SCALE * LMinX;
+            texCoords[1].v = WATER_SEABED_TEXTURE_SCALE * LMaxY;
+            positions[2].x = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + LMaxX);
+            positions[2].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + LMinY);
+            positions[2].z = -WATER_SEABED_DEPTH;
+            texCoords[2].u = WATER_SEABED_TEXTURE_SCALE * LMaxX;
+            texCoords[2].v = WATER_SEABED_TEXTURE_SCALE * LMinY;
+            AddPS2SpriteTriangleWithVertexColors(positions, texCoords, colors, true);
         }
     }
 }
@@ -3138,8 +3147,6 @@ void CWaterLevel::RenderBoatWakes()
 
     FlushPS2SpriteBuffer();
 }
-
-void AddPS2SpriteTriangleWithVertexColors(const RwV3d *, const RwTexCoords *, const RwRGBA *, bool);
 
 void CWaterLevel::RenderWakeSegment(CVector2D &vecA, CVector2D &vecB, CVector2D &vecC, CVector2D &vecD, float &fWidthA,
                                     float &fWidthB, float &fAlphaA, float &fAlphaB, float &fWakeZ)

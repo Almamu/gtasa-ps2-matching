@@ -33,6 +33,7 @@ matched:
 - FindYRegionForCoors__9CPathFindFf
 - GeneratePedCreationCoors_Interior__9CPathFindFffP7CVectorP12CNodeAddressP12CNodeAddressPf
 - GeneratePedCreationCoors__9CPathFindFffffffP7CVectorP12CNodeAddressP12CNodeAddressPfbP7CMatrix
+- HasCarStoppedBecauseOfLight__11CAutomobileCFv
 - Init__9CPathFindFv
 - IsWaterNodeNearby__9CPathFindF7CVectorf
 - LoadPathFindData__9CPathFindFP8RwStreami

@@ -2102,42 +2102,43 @@ bool CAutomobile::HasCarStoppedBecauseOfLight() const
     {
         Int32 Neighbours;
 
-        if (ThePaths.IsRegionLoaded(AutoPilot.OldNode) && ThePaths.IsRegionLoaded(AutoPilot.NewNode))
-        {
-            for (Neighbours = 0; Neighbours < ThePaths.FindNodePointer(AutoPilot.OldNode)->NumberAdjNodes; Neighbours++)
-            {
-                if (ThePaths
-                        .pAdjacentNodes[AutoPilot.OldNode.GetRegion()]
-                                       [ThePaths.FindNodePointer(AutoPilot.OldNode)->IndexAdjacentNodes + Neighbours] ==
-                    AutoPilot.NewNode)
-                {
-                    CLinkAddress Link =
-                        ThePaths.pAdjacentLinks[AutoPilot.OldNode.GetRegion()]
-                                               [ThePaths.FindNodePointer(AutoPilot.OldNode)->IndexAdjacentNodes +
-                                                Neighbours];
-                    if (ThePaths.IsRegionLoaded(Link) && ThePaths.FindLinkPointer(Link)->TrafficLightsCycle)
-                        return true;
-                }
-            }
+        if (!ThePaths.IsRegionLoaded(AutoPilot.OldNode) || !ThePaths.IsRegionLoaded(AutoPilot.NewNode))
+            return false;
 
-            if (!AutoPilot.VeryOldNode.IsEmpty() && ThePaths.IsRegionLoaded(AutoPilot.VeryOldNode))
+        for (Neighbours = 0; Neighbours < ThePaths.FindNodePointer(AutoPilot.OldNode)->NumberAdjNodes; Neighbours++)
+        {
+            if (ThePaths
+                    .pAdjacentNodes[AutoPilot.OldNode.GetRegion()]
+                                   [ThePaths.FindNodePointer(AutoPilot.OldNode)->IndexAdjacentNodes + Neighbours] ==
+                AutoPilot.NewNode)
             {
-                for (Neighbours = 0; Neighbours < ThePaths.FindNodePointer(AutoPilot.VeryOldNode)->NumberAdjNodes;
-                     Neighbours++)
-                {
-                    if (ThePaths.pAdjacentNodes[AutoPilot.VeryOldNode.GetRegion()]
-                                               [ThePaths.FindNodePointer(AutoPilot.VeryOldNode)->IndexAdjacentNodes +
-                                                Neighbours] == AutoPilot.OldNode)
-                    {
-                        CLinkAddress Link =
-                            ThePaths
-                                .pAdjacentLinks[AutoPilot.VeryOldNode.GetRegion()]
-                                               [ThePaths.FindNodePointer(AutoPilot.VeryOldNode)->IndexAdjacentNodes +
-                                                Neighbours];
-                        if (ThePaths.IsRegionLoaded(Link) && ThePaths.FindLinkPointer(Link)->TrafficLightsCycle)
-                            return true;
-                    }
-                }
+                CLinkAddress Link =
+                    ThePaths.pAdjacentLinks[AutoPilot.OldNode.GetRegion()]
+                                           [ThePaths.FindNodePointer(AutoPilot.OldNode)->IndexAdjacentNodes +
+                                            Neighbours];
+                // the PS2 reads the link's lights without PC's IsRegionLoaded(Link) test (0x001EB8C4)
+                if (ThePaths.FindLinkPointer(Link)->TrafficLightsCycle)
+                    return true;
+            }
+        }
+
+        if (AutoPilot.VeryOldNode.IsEmpty())
+            return false;
+        if (!ThePaths.IsRegionLoaded(AutoPilot.VeryOldNode))
+            return false;
+
+        for (Neighbours = 0; Neighbours < ThePaths.FindNodePointer(AutoPilot.VeryOldNode)->NumberAdjNodes; Neighbours++)
+        {
+            if (ThePaths.pAdjacentNodes[AutoPilot.VeryOldNode.GetRegion()]
+                                       [ThePaths.FindNodePointer(AutoPilot.VeryOldNode)->IndexAdjacentNodes +
+                                        Neighbours] == AutoPilot.OldNode)
+            {
+                CLinkAddress Link =
+                    ThePaths.pAdjacentLinks[AutoPilot.VeryOldNode.GetRegion()]
+                                           [ThePaths.FindNodePointer(AutoPilot.VeryOldNode)->IndexAdjacentNodes +
+                                            Neighbours];
+                if (ThePaths.FindLinkPointer(Link)->TrafficLightsCycle)
+                    return true;
             }
         }
     }

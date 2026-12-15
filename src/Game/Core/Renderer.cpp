@@ -181,11 +181,11 @@ void CRenderer::ConstructRenderList()
     CStreaming::StartRenderEntities();
 }
 
+// Near-miss, blocked by #1410: the game issues a `sync` before the first list (0x0026F87C), which nothing here can
+// emit without inline assembly. With that barrier the rest matches; without it Metrowerks rotates the loops and keeps a
+// pointer per list. The PS2 pre-renders no LODs here.
 void CRenderer::PreRender()
 {
-    for (int32 i = 0; i < ms_nNoOfVisibleLods; i++)
-        ms_aVisibleLodPtrs[i]->PreRender();
-
     for (int32 i = 0; i < ms_nNoOfVisibleEntities; i++)
         ms_aVisibleEntityPtrs[i]->PreRender();
 
@@ -261,15 +261,13 @@ void CRenderer::RenderFadingInUnderwaterEntities()
     CVisibilityPlugins::RenderFadingUnderwaterEntities();
 }
 
+// Near-miss, blocked by #1410: the game issues a `sync` before the visible-entity pass (0x0026FC44), which nothing here
+// can emit without inline assembly. Otherwise the code matches; the PS2 sets no outdoor alpha-test reference.
 void CRenderer::RenderEverythingBarRoads()
 {
     RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
     RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLBACK);
-
-    // a stricter alpha test outdoors, and a looser one below with the micro uzi (one-off references, no names known)
-    if (CGame::currArea == AREA_MAIN_MAP)
-        RwRenderStateSet(rwRENDERSTATEALPHATESTFUNCTIONREF, (void *)140);
 
     for (int32 i = 0; i < ms_nNoOfVisibleEntities; i++)
     {
@@ -302,34 +300,35 @@ void CRenderer::RenderEverythingBarRoads()
                     bUnderwater = true;
             }
 
+            // the PS2 renders what neither list takes from each branch (0x0026FE3C, 0x0026FEF4)
             if (bUnderwater)
             {
-                if (CVisibilityPlugins::InsertEntityIntoUnderwaterList(
+                if (!CVisibilityPlugins::InsertEntityIntoUnderwaterList(
                         pEntity, (ms_vecCameraPosition - pEntity->GetPosition()).Magnitude()))
-                    continue;
+                    RenderOneNonRoad(pEntity);
             }
             else
             {
-                if (CVisibilityPlugins::InsertEntityIntoSortedList(
+                if (!CVisibilityPlugins::InsertEntityIntoSortedList(
                         pEntity, (ms_vecCameraPosition - pEntity->GetPosition()).Magnitude()))
-                    continue;
+                    RenderOneNonRoad(pEntity);
             }
         }
-
-        RenderOneNonRoad(pEntity);
+        else
+            RenderOneNonRoad(pEntity);
     }
 
     float oldZShift = Scene.camera->zShift;
-    RwCameraEndUpdate(Scene.camera);
+    (RwCameraEndUpdate)(Scene.camera);
     Scene.camera->zShift += gfLodZShift;
-    RwCameraBeginUpdate(Scene.camera);
+    (RwCameraBeginUpdate)(Scene.camera);
 
     for (int32 i = 0; i < ms_nNoOfVisibleLods; i++)
         RenderOneNonRoad(ms_aVisibleLodPtrs[i]);
 
-    RwCameraEndUpdate(Scene.camera);
+    (RwCameraEndUpdate)(Scene.camera);
     Scene.camera->zShift = oldZShift;
-    RwCameraBeginUpdate(Scene.camera);
+    (RwCameraBeginUpdate)(Scene.camera);
 }
 
 void CRenderer::RenderFirstPersonVehicle()

@@ -1094,7 +1094,9 @@ Int32 CStats::ConstructStatLine(Int32 LineID, uint8 CurrentCategory)
 }
 
 // PC's "%.2fm" and "%.2fft" have no space, and its weight in kilograms goes to sprintf as a double, with no (Int32).
-// Type is switched on, where Android has an if: the original tests it with a dec and puts the case last
+// Type is switched on, where Android has an if: the original tests it with a dec and puts the case last.
+// Near-miss on the PS2 (func_002D60B0, 239 of 241 instructions): the game fills the delay slots of the NumberPtr test
+// and of the jump table's bounds check (sltiu, lui at 0x002D6250), where this leaves two nops
 void CStats::BuildStatLine(char *TEXT, void *NumberPtr, Int32 bNumberIsFloat, void *NumberPtr2, Int32 Type)
 {
     int32 inum1, inum2;
@@ -1160,17 +1162,9 @@ void CStats::BuildStatLine(char *TEXT, void *NumberPtr, Int32 bNumberIsFloat, vo
                 sprintf(gString2, "%d|", inum1);
                 break;
             case NUMBER_IS_WEIGHT:
+                // PS2: always pounds, with no CLocalisation::Metric() test (0x002D62F8)
                 inum1 = *(Int32 *)NumberPtr;
-                if (CLocalisation::Metric())
-                    // RV: libGTASA's row 1534 converts this argument to int (vcvt.s32.f32 at :43, mobile's fix of the
-                    // %d), but PC's fild/fmul/fstp qword passes the float, so its bytes rule the conversion out. The
-                    // row doesn't show the product's order: its multiply, the 0.4536 load and inum1's int->float all
-                    // sit at :45, which only a one-column macro puts together (r15c, conversion/multiply/inum1:
-                    // `(Int32)(inum1 * 0.4536f)` :42/:49/:43, `(Int32)(0.4536f * inum1)` :42/:51/:53). Android's
-                    // order, as before #3889.
-                    sprintf(gString2, "%dkgs", inum1 * 0.4536f);
-                else
-                    sprintf(gString2, "%dlbs", inum1);
+                sprintf(gString2, "%dlbs", inum1);
                 break;
             case NUMBER_IS_CASH:
                 fnum1 = *(float *)NumberPtr;
