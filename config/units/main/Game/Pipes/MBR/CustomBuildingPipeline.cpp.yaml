@@ -1,6 +1,7 @@
 src: src/Game/Pipes/MBR/CustomBuildingPipeline.cpp
 matched:
 - BuildingBridgeCallBack__FP16RxPS2AllPipeData
+- BuildingInstanceCallBack__FP16RxPS2AllPipeDataPPvUi
 - BuildingMeshInstanceTest__FP16RxPS2AllPipeData
 - BuildingPostMesh__FP16RxPS2AllPipeData
 - SetBuildingVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP14BuildingVertex

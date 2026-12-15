@@ -4546,6 +4546,7 @@ func_003C1D48 = 0x003C1D48; // type:func
 func_003C1DB0 = 0x003C1DB0; // type:func
 func_003C1F30 = 0x003C1F30; // type:func
 func_003C2160 = 0x003C2160; // type:func
+func_003C2228 = 0x003C2228; // type:func
 func_003C2D78 = 0x003C2D78; // type:func
 RpPDS_G3_Skin_PS2AllInstanceCallBack = 0x003C3700; // type:func
 PS2Sprite2dRender__FP15PS2SpriteVertexiP11RwMatrixTagi = 0x003C4260; // type:func
@@ -8786,7 +8787,6 @@ New__64CPool_LT_26CustomEnvMapPipeAtomicData_CM_26CustomEnvMapPipeAtomicData_GT_
 Delete__70CPool_LT_29CustomSpecMapPipeMaterialData_CM_29CustomSpecMapPipeMaterialData_GT_FP29CustomSpecMapPipeMaterialData = 0x00508CA0; // type:func
 New__70CPool_LT_29CustomSpecMapPipeMaterialData_CM_29CustomSpecMapPipeMaterialData_GT_Fv = 0x00508CF0; // type:func
 SetSkinnedAtomicClipMode__FP8RpAtomicPi = 0x00508DA0; // type:func
-func_00508F00 = 0x00508F00; // type:func
 SetVehiclePipelineTextureState__FP9RwTexture = 0x00508FA0; // type:func
 func_005090C0 = 0x005090C0; // type:func
 Init__15InteriorGroup_cFP7CEntityi = 0x005090D0; // type:func

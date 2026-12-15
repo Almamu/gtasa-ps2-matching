@@ -63,7 +63,7 @@ struct RxPS2AllPipeData
 
 extern "C" RwBool func_00393E18(RxPS2AllPipeData *pData);
 extern "C" void func_005090C0(RxPS2AllPipeData *pData, const RwChar *pPipelineName);
-extern "C" void func_00508F00();
+void RestoreEnvMapGSState();
 extern const RwChar D_006293C0[]; // "CVBuildingDNEnvMapPipe"
 
 // The day/night environment-map material pipeline registers these callbacks at 0x008A31F0, 0x008A31F8 and 0x008A3200.
@@ -81,7 +81,7 @@ RwBool BuildingDNEnvMapInstance(RxPS2AllPipeData *pData)
 
 RwBool BuildingDNEnvMapPostMesh(RxPS2AllPipeData *)
 {
-    func_00508F00();
+    RestoreEnvMapGSState();
     return TRUE;
 }
 
@@ -181,7 +181,7 @@ RwBool BuildingEnvMapInstance(RxPS2AllPipeData *pData)
 
 RwBool BuildingEnvMapPostMesh(RxPS2AllPipeData *)
 {
-    func_00508F00();
+    RestoreEnvMapGSState();
     return TRUE;
 }
 

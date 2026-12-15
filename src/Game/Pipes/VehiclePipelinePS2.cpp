@@ -12,25 +12,8 @@
 #include <eestruct.h>
 #include "../ModelInfo/VehicleModelInfo.h"
 #include "../RwStuff/VisibilityPlugins.h"
-// eekernel.h maps DI and EI onto the kernel's DIntr and EIntr calls, but the bridge inlines DI's loop (di, sync.p,
-// mfc0 of Status until its EIE bit reads clear) and EI: the header's own inline forms, as the building pipelines'
-// bridges have them (BuildingEnvMapPipelinePS2.cpp)
-#undef DI
-#undef EI
-#define EI()                    __asm__ volatile("ei")
-// TODO(#1424) DI() keeps the Status mask in a local, as Sony's own interrupt-disable code does (see
-// BuildingEnvMapPipelinePS2.cpp)
-#define DI() \
-{ \
-      u_int stat; \
-      u_int mask = 0x00010000; \
-      do { \
-        __asm__ volatile (".p2align 3"); \
-        __asm__ volatile ("di"); \
-        __asm__ volatile ("sync.p"); \
-        __asm__ volatile ("mfc0 %0, $12" : "=r"(stat):); \
-      } while (stat & mask); \
-}
+// the building pipelines' bridge parts, and their inline DI and EI (BuildingEnvMapPipelinePS2.cpp)
+#include "MBR/PS2BuildingBridge.h"
 
 RxPipeline *CVehiclePipelinePS2::ObjPipeline;
 RxPipeline *CVehiclePipelinePS2::MatPipeline;
@@ -281,7 +264,7 @@ RpMaterial *CVehiclePipelinePS2::CustomPipeMaterialSetup(RpMaterial *pMaterial)
 }
 
 extern "C" RwBool func_00393E18(rwPS2AllPipeData *pData);
-extern "C" void func_00508F00();
+void RestoreEnvMapGSState();
 extern "C" RwBool func_005090C0(rwPS2AllPipeData *pData, const char *pName);
 
 // Names invented. Callbacks for the vehicle material templates at 0x008A2EC0, 0x008A2CE0 and 0x008A2D70.
@@ -308,7 +291,7 @@ RwBool VehicleEnvMapMeshInstanceTest(rwPS2AllPipeData *pData)
 
 RwBool VehicleEnvMapPostMesh(rwPS2AllPipeData *)
 {
-    func_00508F00();
+    RestoreEnvMapGSState();
     return TRUE;
 }
 
@@ -323,47 +306,6 @@ RwBool VehicleEnvMapUV2MeshInstance(rwPS2AllPipeData *pData, void *)
     func_005090C0(pData, "CVCarEnvMapUV2Pipe");
     return FALSE;
 }
-
-// RenderWare's PS2 all-in-one material pipeline data (RxPS2AllPipeData), as the bridge callbacks read it
-struct RxPS2AllMatPvtData
-{
-    void *callbacks[5];
-    RwInt32 vifOffset;
-    void **vu1CodeArray;
-};
-
-struct RxPS2AllPipeData
-{
-    void *objPvtData;
-    RxPS2AllMatPvtData *matPvtData;
-    void *sourceObject;
-    const RpMeshHeader *meshHeader;
-    void *meshCache;
-    RwUInt32 objInstance;
-    RwUInt32 objIdentifier;
-    RwReal spExtra;
-    RwInt32 numMorphTargets;
-    RwUInt32 fastMorphing;
-    RwUInt8 transType;
-    RwUInt8 primType;
-    RwUInt8 matModulate;
-    RwUInt8 vu1CodeIndex;
-    const RpMesh *mesh;
-    RwResEntry **cacheEntryRef;
-    RwUInt32 meshInstance;
-    RwUInt32 meshIdentifier;
-    const RwSurfaceProperties *surfProps;
-    RwTexture *texture;
-    RwRGBA matCol;
-};
-
-// what follows a mesh's RwResEntry: the counts of the DMA chains that reference its instance data
-struct PS2AllResEntryHeader
-{
-    RwInt32 refCnt;
-    RwInt32 clrCnt;
-    RwUInt128 *data;
-};
 
 // a DMA quadword written a word or a float at a time
 union VehicleEnvMapDmaPacket
@@ -415,8 +357,6 @@ extern RwMatrix D_00864770;  // and invEnvMapMatrix2
 extern const RwSurfaceProperties D_005FBCF0;  // a light's surface when it's on: 16, 0, 0 (PC's gLightSurfProps)
 extern RwTexture *gDirtTexture;
 
-#define ADD_TO_PKT(q) (*D_0066C270 = (q), D_0066C270++)
-
 // the atomic's id bits (CVisibilityPlugins::GetAtomicId) the bridge tests. Names invented
 #define VEHICLE_ATOMIC_SKIP_TRANSLUCENT 0x1000
 #define VEHICLE_ATOMIC_NO_ENVMAP 0x6000
@@ -426,6 +366,138 @@ extern RwTexture *gDirtTexture;
 #define VEHICLE_FX_ENVMAP2 2
 #define VEHICLE_FX_SPECULAR 4
 
+// The vehicle material pipeline's bridge callback (CVCarPipe, the fourth callback of the material template at
+// 0x008A2EC0): EnvMapBridgeCallBack's colours and base texture, with the dirt level, without the environment and
+// specular maps; VU1 gets the texture's TEX0 and TEX2, then the rest is RenderWare's default bridge, as the car
+// pipeline's (CarFXRenderer.cpp's) has it. Name invented. Not matched yet: the dirt branch's registers, as in
+// EnvMapBridgeCallBack (the game keeps the dirt level in t0, 0x004FFF50), and gDirtTexture's (a0 in the game,
+// 0x004FFF2C)
+RwBool CVehiclePipelinePS2::BridgeCallBack(RxPS2AllPipeData *pData)
+{
+    RpAtomic *pAtomic = (RpAtomic *)pData->sourceObject;
+
+    if ((CVisibilityPlugins::GetAtomicId(pAtomic) & VEHICLE_ATOMIC_SKIP_TRANSLUCENT) && pData->matCol.alpha < 255)
+        return TRUE;
+
+    // the light, or the colour slot: one variable (a2, 0x004FFDC4 and 0x004FFE68), as DefaultMaterialBridgeCallBack
+    // has it
+    RwInt32 index;
+    RwUInt32 colour = *(RwUInt32 *)&pData->matCol & 0xFFFFFF;
+    RwTexture *pRemapTexture = CVehicleModelInfo::ms_pRemapTexture;
+    if (pRemapTexture && pData->texture && pData->texture->name[0] == '#')
+        pData->texture = pRemapTexture;
+    if (pData->texture == CVehicleModelInfo::ms_pLightsTexture)
+    {
+        index = -1;
+        if (colour == 0x00AFFF)
+            index = CVehicleModelInfo::FRONT_LEFT_LIGHT;
+        else if (colour == 0xC8FF00)
+            index = CVehicleModelInfo::FRONT_RIGHT_LIGHT;
+        else if (colour == 0x00FFB9)
+            index = CVehicleModelInfo::REAR_LEFT_LIGHT;
+        else if (colour == 0x003CFF)
+            index = CVehicleModelInfo::REAR_RIGHT_LIGHT;
+        *(RwUInt32 *)&pData->matCol |= 0xFFFFFF;
+        if (index != -1 && CVehicleModelInfo::ms_lightsOn[index])
+        {
+            pData->texture = CVehicleModelInfo::ms_pLightsOnTexture;
+            pData->surfProps = &D_005FBCF0;
+        }
+    }
+    else
+    {
+        if (colour == 0x00FF3C)
+            index = CVehicleModelInfo::ms_currentCol[0];
+        else if (colour == 0xAF00FF)
+            index = CVehicleModelInfo::ms_currentCol[1];
+        else if (colour == 0xFFFF00)
+            index = CVehicleModelInfo::ms_currentCol[2];
+        else if (colour == 0xFF00FF)
+            index = CVehicleModelInfo::ms_currentCol[3];
+        else
+            goto colourDone;
+        pData->matCol.red = CVehicleModelInfo::ms_vehicleColourTable[index].red;
+        pData->matCol.green = CVehicleModelInfo::ms_vehicleColourTable[index].green;
+        pData->matCol.blue = CVehicleModelInfo::ms_vehicleColourTable[index].blue;
+    }
+colourDone:
+
+    // the base texture in context 1, with the dirt level as its CLUT offset when it's the grunge texture
+    RwUInt64 tex2 = 0;
+    RwUInt64 tex0 = 0;
+    RwTexture *pTexture = pData->texture;
+    uint32 tex0High, tex0Low;
+    if (pTexture)
+    {
+        func_003695B0(pTexture->raster);
+        func_003689C8(pTexture->raster, FALSE);
+        GetRasterTex0(pTexture->raster, &tex0High, &tex0Low);
+        tex0 = ((RwUInt64)tex0High << 32) | tex0Low;
+        tex2 = tex0;
+        if (pTexture == gDirtTexture)
+        {
+            RwUInt64 *pTex2 = &tex2;
+            RwInt32 cbp = CCarFXRenderer::ms_nDirtLevel;
+            *pTex2 &= ~((RwUInt64)0x1F << 56);
+            *pTex2 |= (RwUInt64)(cbp & 0x1F) << 56;
+            RwUInt64 cld = 0;
+            *pTex2 &= ~((RwUInt64)0x7 << 61);
+            *pTex2 |= cld << 61;
+        }
+        else
+        {
+            RwUInt64 *pTex2 = &tex2;
+            RwUInt64 cld = 0;
+            *pTex2 &= ~((RwUInt64)0x7 << 61);
+            *pTex2 |= cld << 61;
+        }
+        D_0066C310 = (RwRaster *)-1;
+    }
+    SetVehiclePipelineTextureState(pTexture);
+
+    // start the VIF uploads
+    {
+        RwUInt32 numInitialQW = 19;
+        RwUInt32 numExtraQW = 1;
+        func_0034E968(0, numInitialQW + 2 + numExtraQW);
+        if (numInitialQW)
+        {
+            RwUInt128 ltmp;
+            RwUInt64 tmp = (1 << 28) | (RwUInt64)numInitialQW;
+            MAKE128(ltmp, 0L, tmp);
+            ADD_TO_PKT(ltmp);
+        }
+    }
+
+    // the texture's TEX0 and TEX2, for VU1 to send to the GS
+    {
+        RwUInt128 *pDma;
+        RwUInt64 tmp, tmp1;
+        RwUInt128 ltmp;
+        VehicleEnvMapDmaPacket packet;
+
+        pDma = D_0066C270;
+        // STCYCL 4/4 and an UNPACK V4-32 of the registers to VU1 memory
+        packet.word[0] = 0;
+        packet.word[1] = 0;
+        packet.word[2] = 0x01000404;
+        packet.word[3] = 0x6C0303CD;
+        *pDma++ = packet.qword;
+
+        tmp = ((RwUInt64)0x10000000 << 32) | 0x8002;
+        MAKE128(ltmp, 0xEL, tmp);
+        *pDma++ = ltmp;
+        MAKE128(ltmp, 0x6L, tex0);
+        *pDma++ = ltmp;
+        MAKE128(ltmp, 0x16L, tex2);
+        *pDma++ = ltmp;
+        D_0066C270 = pDma;
+    }
+
+    BuildingBridgeMaterial(pData);
+    return BuildingBridgeFinish(pData);
+}
+
 // The vehicle environment-map material pipelines' bridge callback (CVCarEnvMapPipe and CVCarEnvMapUV2Pipe, the
 // fourth callback of the material templates at 0x008A2CE0 and 0x008A2D70). It puts the car's colours and lights into
 // the mesh's material colour and texture, as PC's CVehicleModelInfo::SetEditableMaterialsCB does to the materials,
@@ -433,8 +505,8 @@ extern RwTexture *gDirtTexture;
 // environment-map matrices. The rest is RenderWare's default bridge, as the building pipelines' have it. Name
 // invented. TEX2's CLUT offset (the dirt level) and CLUT load control are each cleared, stored, then or'ed in and
 // stored again, and the 0 or'ed into CLD is shifted at run time (0x5070F8): a value in a variable, not a constant.
-// Not matched yet: the colour block's registers (0x506E5C), the dirt branch's scheduling (0x507084) and
-// envTranslation's stack slot (0x1B0 in the game, 0x507390) differ.
+// Not matched yet: the dirt branch's registers (the game keeps the dirt level in t0, 0x005070C0, and the TEX2 it
+// masks in a2) and envTranslation's stack slot (0x1B0 in the game, 0x507390) differ.
 RwBool CVehiclePipelinePS2::EnvMapBridgeCallBack(RxPS2AllPipeData *pData)
 {
     RpAtomic *pAtomic = (RpAtomic *)pData->sourceObject;
@@ -444,23 +516,25 @@ RwBool CVehiclePipelinePS2::EnvMapBridgeCallBack(RxPS2AllPipeData *pData)
     if ((CVisibilityPlugins::GetAtomicId(pAtomic) & VEHICLE_ATOMIC_SKIP_TRANSLUCENT) && pData->matCol.alpha < 255)
         return TRUE;
 
-    RwTexture *pRemapTexture = CVehicleModelInfo::ms_pRemapTexture;
+    // the light, or the colour slot: one variable, as DefaultMaterialBridgeCallBack has it
+    RwInt32 index;
     RwUInt32 colour = *(RwUInt32 *)&pData->matCol & 0xFFFFFF;
+    RwTexture *pRemapTexture = CVehicleModelInfo::ms_pRemapTexture;
     if (pRemapTexture && pData->texture && pData->texture->name[0] == '#')
         pData->texture = pRemapTexture;
     if (pData->texture == CVehicleModelInfo::ms_pLightsTexture)
     {
-        RwInt32 light = -1;
+        index = -1;
         if (colour == 0x00AFFF)
-            light = CVehicleModelInfo::FRONT_LEFT_LIGHT;
+            index = CVehicleModelInfo::FRONT_LEFT_LIGHT;
         else if (colour == 0xC8FF00)
-            light = CVehicleModelInfo::FRONT_RIGHT_LIGHT;
+            index = CVehicleModelInfo::FRONT_RIGHT_LIGHT;
         else if (colour == 0x00FFB9)
-            light = CVehicleModelInfo::REAR_LEFT_LIGHT;
+            index = CVehicleModelInfo::REAR_LEFT_LIGHT;
         else if (colour == 0x003CFF)
-            light = CVehicleModelInfo::REAR_RIGHT_LIGHT;
+            index = CVehicleModelInfo::REAR_RIGHT_LIGHT;
         *(RwUInt32 *)&pData->matCol |= 0xFFFFFF;
-        if (light != -1 && CVehicleModelInfo::ms_lightsOn[light])
+        if (index != -1 && CVehicleModelInfo::ms_lightsOn[index])
         {
             pData->texture = CVehicleModelInfo::ms_pLightsOnTexture;
             pData->surfProps = &D_005FBCF0;
@@ -468,20 +542,19 @@ RwBool CVehiclePipelinePS2::EnvMapBridgeCallBack(RxPS2AllPipeData *pData)
     }
     else
     {
-        RwInt32 col;
         if (colour == 0x00FF3C)
-            col = CVehicleModelInfo::ms_currentCol[0];
+            index = CVehicleModelInfo::ms_currentCol[0];
         else if (colour == 0xAF00FF)
-            col = CVehicleModelInfo::ms_currentCol[1];
+            index = CVehicleModelInfo::ms_currentCol[1];
         else if (colour == 0xFFFF00)
-            col = CVehicleModelInfo::ms_currentCol[2];
+            index = CVehicleModelInfo::ms_currentCol[2];
         else if (colour == 0xFF00FF)
-            col = CVehicleModelInfo::ms_currentCol[3];
+            index = CVehicleModelInfo::ms_currentCol[3];
         else
             goto colourDone;
-        pData->matCol.red = CVehicleModelInfo::ms_vehicleColourTable[col].red;
-        pData->matCol.green = CVehicleModelInfo::ms_vehicleColourTable[col].green;
-        pData->matCol.blue = CVehicleModelInfo::ms_vehicleColourTable[col].blue;
+        pData->matCol.red = CVehicleModelInfo::ms_vehicleColourTable[index].red;
+        pData->matCol.green = CVehicleModelInfo::ms_vehicleColourTable[index].green;
+        pData->matCol.blue = CVehicleModelInfo::ms_vehicleColourTable[index].blue;
     }
 colourDone:
 
@@ -513,9 +586,10 @@ colourDone:
         if (pTexture == gDirtTexture)
         {
             RwUInt64 *pTex2 = &tex2;
-            RwUInt64 cld = 0;
+            RwInt32 cbp = CCarFXRenderer::ms_nDirtLevel;
             *pTex2 &= ~((RwUInt64)0x1F << 56);
-            *pTex2 |= (RwUInt64)(CCarFXRenderer::ms_nDirtLevel & 0x1F) << 56;
+            *pTex2 |= (RwUInt64)(cbp & 0x1F) << 56;
+            RwUInt64 cld = 0;
             *pTex2 &= ~((RwUInt64)0x7 << 61);
             *pTex2 |= cld << 61;
         }
@@ -928,6 +1002,32 @@ void SetSkinnedAtomicClipMode(RpAtomic *atomic, RwInt32 *clipMode)
             break;
         }
         ++plane;
+    }
+}
+
+// The environment-map post-mesh callbacks (VehicleEnvMapPostMesh, BuildingDNEnvMapPostMesh) put back the GS state
+// their bridges saved: TEST_1, ALPHA_1 and FOGCOL, set in Sky's shadows and sent to the GS in one A+D packet.
+// Name invented.
+void RestoreEnvMapGSState()
+{
+    skyTest_1 = D_0066C7B0;
+    D_00667A58 = D_0066C7B8;
+    D_00667A40 = D_0066C7C0;
+
+    const RwInt32 numRegs = 3;
+    if (func_0034E968(0x80000000u, numRegs + 1))
+    {
+        RwUInt128 *pDma = D_0066C270;
+        RwUInt128 ltmp;
+        MAKE128(ltmp, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(numRegs, 1, 0, 0, SCE_GIF_PACKED, 1));
+        *pDma++ = ltmp;
+        MAKE128(ltmp, SCE_GS_ALPHA_1, D_00667A58);
+        *pDma++ = ltmp;
+        MAKE128(ltmp, SCE_GS_TEST_1, skyTest_1);
+        *pDma++ = ltmp;
+        MAKE128(ltmp, SCE_GS_FOGCOL, D_00667A40);
+        *pDma++ = ltmp;
+        D_0066C270 = pDma;
     }
 }
 

@@ -1,6 +1,9 @@
 #include "CarFXRenderer.h"
 #include "../RwStuff/PS2PDSPipeline.h"
 #include "PS2VertexADC.h"
+#include "MBR/PS2BuildingBridge.h"
+#include "MBR/PS2BuildingAtomicSetup.h"
+#include <rpskin.h>
 // Ahead of the others: the original's CVehicleModelInfo::GetDirtMaterial copy (5d5a90) comes ahead of the precompiled
 // CCustomCarEnvMapPipeline::SetEnvMapLightingMult and GetEnvMapLightingMult (5d5aa0/5d5ab0), so the unit's own text
 // ahead of it was shorter than those copies' offset in the precompiled header
@@ -216,6 +219,31 @@ RwBool CarFxPostMesh(RxPS2AllPipeData *)
     return TRUE;
 }
 
+// The car material pipeline's bridge callback (the fourth callback of the template at 0x00627510): RenderWare's
+// default bridge, as the building pipelines' have it, with room for VU1's constants left in the VIF uploads it
+// starts. Name invented
+RwBool CarFxBridgeCallBack(RxPS2AllPipeData *pData)
+{
+    BuildingBridgeTexture(pData);
+
+    // start the VIF uploads
+    {
+        RwUInt32 numInitialQW = 15;
+        RwUInt32 numExtraQW = 1;
+        func_0034E968(0, numInitialQW + 2 + numExtraQW);
+        if (numInitialQW)
+        {
+            RwUInt128 ltmp;
+            RwUInt64 tmp = (1 << 28) | (RwUInt64)numInitialQW;
+            MAKE128(ltmp, 0L, tmp);
+            ADD_TO_PKT(ltmp);
+        }
+    }
+
+    BuildingBridgeMaterial(pData);
+    return BuildingBridgeFinish(pData);
+}
+
 // the materials' PDS pipeline (0x66C7F4), which CreatePipe builds ahead of ObjPipeline. Name invented
 RxPipeline *CCustomCarEnvMapPipeline::MatPipeline;
 
@@ -287,7 +315,279 @@ RxPipeline *CreateCarEnvMapMaterialPipeline()
     return GetPS2Pipeline(CAR_ENVMAP_MATERIAL_PIPELINE_ID);
 }
 
-extern "C" RwBool func_0050FE30(rwPS2AllPipeData *pData, RwMatrix **viewMatrix);
+
+// a DMA quadword written a word at a time
+union CarFxDmaPacket
+{
+    RwUInt128 qword;
+    RwUInt32 word[4];
+};
+
+// Sends the skinned atomic's bone matrices to VU1 memory at vuAddr: a DMA CNT tag with STCYCL 4/4 and an UNPACK
+// V4-32 of the matrices, then the matrices themselves (0x0050FE30's last call). Name invented. The packet's open is
+// tested as a byte (0x0050FBD4). Not matched yet: the tag's words are computed and stored in another order (the game
+// starts with the CNT tag's count, 0x0050FBDC, and stores the STCYCL word first) and the open's result is masked in
+// v0, not v1
+void UploadCarFxBoneMatrices(const RwMatrix *pMatrices, RwInt32 numMatrices, RwUInt32 vuAddr)
+{
+    RwInt32 numQW = numMatrices * 4;
+    if ((RwBool8)func_0034E968(0, numQW + 2))
+    {
+        CarFxDmaPacket packet;
+        packet.word[0] = numQW | 0x10000000L;
+        packet.word[1] = 0;
+        packet.word[2] = 0x01000404;
+        packet.word[3] = (long)vuAddr | 0x6C000000 | ((numQW & 0xFF) << 16);
+        RwUInt128 *pDma = D_0066C270;
+        *pDma++ = packet.qword;
+        for (RwInt32 i = 0; i < numMatrices; i++)
+        {
+            RwUInt128 q1 = ((const RwUInt128 *)pMatrices)[1];
+            RwUInt128 q2 = ((const RwUInt128 *)pMatrices)[2];
+            RwUInt128 q3 = ((const RwUInt128 *)pMatrices)[3];
+            RwUInt128 q0 = ((const RwUInt128 *)pMatrices)[0];
+            pMatrices++;
+            *pDma++ = q0;
+            *pDma++ = q1;
+            *pDma++ = q2;
+            *pDma++ = q3;
+        }
+        D_0066C270 = pDma;
+    }
+}
+
+void SetSkinnedAtomicClipMode(RpAtomic *atomic, RwInt32 *clipMode);
+RwBool SetupSkinnedAtomicLighting(rwPS2AllPipeData *pData);
+extern "C" const RwMatrix *func_003C2228(RpAtomic *atomic, RpSkin *skin);
+
+// RenderWare's skin plugin globals (_rpSkinGlobals, 0x006011C0) and the bone data its RpSkin starts with: the car
+// callback reads the geometry's skin and its bone count straight from the plugin data (0x0050FE60), where the
+// default skinned callback calls RpSkinGeometryGetSkin and RpSkinGetNumBones
+struct CarFxSkinGlobals
+{
+    RwInt32 engineOffset;
+    RwInt32 atomicOffset;
+    RwInt32 geometryOffset;
+};
+
+struct CarFxSkinBoneData
+{
+    RwUInt32 numBones;
+};
+
+extern CarFxSkinGlobals D_006011C0;
+
+#define CARFXSKINGEOMETRYGETDATA(geometry) ((RpSkin **)(((RwUInt8 *)(geometry)) + D_006011C0.geometryOffset))
+
+extern "C" void func_003C2D78(RpMesh *pMesh, const RpSkin *pSkin, void *pWeightCluster); // _rpSkinWeightsInstancing
+
+// a position in the car pipeline's fixed point (1/1024), rounded to the nearest. Name invented
+static inline RwInt16 CarFxFixedPosition(RwReal value)
+{
+    RwInt16 fixed = (RwInt16)(1024.0f * value + 0.5f);
+    if (fixed < 0)
+        fixed--;
+    return fixed;
+}
+
+// The car material pipeline's instance callback (the third callback of the template at 0x00627510): the mesh's
+// positions in fixed point, its texture coordinates in 4.12, its normals in bytes, the skin's weights and the ADC
+// flags. Name invented
+RwBool CarFxInstanceCallBack(RxPS2AllPipeData *pData, void **clusterData, RwUInt32)
+{
+    RpAtomic *pAtomic = (RpAtomic *)pData->sourceObject;
+    BuildingInstanceMorphTargets *pMorphTargets = (BuildingInstanceMorphTargets *)(*pData->cacheEntryRef + 1);
+    RpGeometry *pGeometry = RpAtomicGetGeometry(pAtomic);
+    RwUInt32 flags = RpGeometryGetFlags(pGeometry);
+    const RpMesh *pMesh = pData->mesh;
+
+    pMorphTargets->startMorphTarget = pAtomic->interpolator.startMorphTarget;
+    pMorphTargets->endMorphTarget = pAtomic->interpolator.endMorphTarget;
+    pMorphTargets->numMorphTargets = pGeometry->numMorphTargets;
+
+    CarFxVertex *pPositions = (CarFxVertex *)clusterData[0];
+    RpMorphTarget *pMorphTarget = &pGeometry->morphTarget[pAtomic->interpolator.startMorphTarget];
+    RwInt16 *pTexCoords = (RwInt16 *)clusterData[1];
+    RwInt8 *pNormals = (RwInt8 *)clusterData[2];
+    void *pWeights = clusterData[3];
+
+    // the morph targets a second time (0x0050EB9C), as the game writes them
+    pMorphTargets->startMorphTarget = pAtomic->interpolator.startMorphTarget;
+    pMorphTargets->endMorphTarget = pAtomic->interpolator.endMorphTarget;
+    pMorphTargets->numMorphTargets = pGeometry->numMorphTargets;
+
+    RwInt16 *pVertex = (RwInt16 *)pPositions;
+    RpMorphTarget *pVertexMorphTarget = &pGeometry->morphTarget[pAtomic->interpolator.startMorphTarget];
+    const RwV3d *pVertices = pVertexMorphTarget->verts;
+    const RwImVertexIndex *pIndex = pMesh->indices;
+    RwInt32 numIndices = pMesh->numIndices;
+    for (RwInt32 i = 0; i < numIndices; i++)
+    {
+        const RwV3d *pPos = &pVertices[*pIndex];
+        *pVertex++ = CarFxFixedPosition(pPos->x);
+        *pVertex++ = CarFxFixedPosition(pPos->y);
+        *pVertex++ = CarFxFixedPosition(pPos->z);
+        // TODO(#1452) as in BuildingInstanceCallBack: the index steps ahead of the padding's store (0x0050ECC0)
+        pIndex++;
+        *pVertex++ = 0;
+    }
+
+    if (flags & rpGEOMETRYTEXTURED)
+    {
+        const RwTexCoords *pUVs = pGeometry->texCoords[0];
+        const RwImVertexIndex *pUVIndex = pMesh->indices;
+        RwInt32 numUVs = pMesh->numIndices;
+        for (RwInt32 i = 0; i < numUVs; i++)
+        {
+            const RwTexCoords *pUV = &pUVs[*pUVIndex++];
+            *pTexCoords++ = (RwInt16)(4096.0f * pUV->u);
+            *pTexCoords++ = (RwInt16)(4096.0f * pUV->v);
+        }
+    }
+
+    if (flags & rpGEOMETRYNORMALS)
+    {
+        const RwV3d *pNormalArray = pMorphTarget->normals;
+        const RwImVertexIndex *pNormalIndex = pMesh->indices;
+        RwInt32 numNormals = pMesh->numIndices;
+        for (RwInt32 i = 0; i < numNormals; i++)
+        {
+            const RwV3d *pNormal = &pNormalArray[*pNormalIndex++];
+            *pNormals++ = (RwInt8)(127.0f * pNormal->x);
+            *pNormals++ = (RwInt8)(127.0f * pNormal->y);
+            *pNormals++ = (RwInt8)(127.0f * pNormal->z);
+            *pNormals++ = 0;
+        }
+    }
+    else
+    {
+        RwUInt32 *pNormalWords = (RwUInt32 *)pNormals;
+        RwInt32 numNormals = pMesh->numIndices;
+        for (RwInt32 i = 0; i < numNormals; i++)
+            *pNormalWords++ = 0;
+    }
+
+    func_003C2D78(pData->mesh, *CARFXSKINGEOMETRYGETDATA(pGeometry), pWeights);
+
+    const RwInt8 *pADC = (const RwInt8 *)func_0048D6A0(pGeometry);
+    if (pADC)
+        SetCarFxVertexADC(pData, pADC, pGeometry->mesh, pPositions);
+    return TRUE;
+}
+
+
+// VU1 memory the car environment-map program takes the bone matrices at
+static const RwUInt32 CAR_ENVMAP_BONE_MATRICES_VU_ADDR = 0x2D0;
+
+// The car environment-map atomic pipeline's setup callback (the PDS definition at 0x006275A0). Name invented. The
+// building callback's (SetupBuildingAtomic) with the skinned clip test and lighting, then the bones' matrices sent to
+// VU1, as the default skinned pipeline's (DefaultSkinAtomicPipelineSetup) does
+RwBool CarEnvMapAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix)
+{
+    RpAtomic *atomic = pData->atomic;
+    RpSkin *skin = *CARFXSKINGEOMETRYGETDATA(RpAtomicGetGeometry(atomic));
+    RwUInt32 numBones = ((CarFxSkinBoneData *)skin)->numBones;
+    RpGeometry *geometry = RpAtomicGetGeometry(atomic);
+    pData->meshState = geometry->mesh;
+    if (RpGeometryGetNumMorphTargets(geometry) != 1)
+        pData->meshCache = *GetBuildingMeshCache((RwMeshCache **)((RwUInt8 *)atomic + D_0066C3EC), geometry);
+    else
+        pData->meshCache = *GetBuildingMeshCache((RwMeshCache **)((RwUInt8 *)geometry + meshCacheGeometryOffset), geometry);
+
+    if (pData->meshState->numMeshes <= 0)
+        return FALSE;
+
+    pData->numMorphTargets = RpGeometryGetNumMorphTargets(RpAtomicGetGeometry(atomic));
+    if (pData->numMorphTargets > 1)
+        pData->morphScale = atomic->interpolator.recipTime * atomic->interpolator.position;
+
+    const RpGeometry *const currentGeometry = RpAtomicGetGeometry(atomic);
+    const RwUInt32 geometryFlags = RpGeometryGetFlags(currentGeometry);
+    if (!(geometryFlags & rpGEOMETRYNATIVE))
+    {
+        const RwUInt8 vertexFlags = geometryFlags & (rpGEOMETRYFLAGSMASK &
+            ~(rpGEOMETRYLIGHT | rpGEOMETRYMODULATEMATERIALCOLOR));
+        pData->geometrySignature = pData->meshState->serialNum | (vertexFlags << 16) |
+            (static_cast<RwUInt8>(RpGeometryGetNumMorphTargets(currentGeometry)) << 24);
+        pData->pipelineFlags &= ~1;
+        const RwResEntry *entry = pData->meshCache->meshes[0];
+        if (entry)
+        {
+            const BuildingMeshInstance *instance = reinterpret_cast<const BuildingMeshInstance *>(entry + 1);
+            RpInterpolator *interpolator = &atomic->interpolator;
+            const RwUInt32 oldSignature = instance->geometrySignature;
+            const RwUInt32 signature = pData->geometrySignature;
+            if (signature != oldSignature)
+            {
+                if (static_cast<RwUInt8>(signature >> 16) != static_cast<RwUInt8>(oldSignature >> 16) ||
+                    static_cast<RwUInt8>(signature >> 24) != static_cast<RwUInt8>(oldSignature >> 24))
+                    pData->pipelineFlags |= 8;
+                else
+                    pData->pipelineFlags |= 4;
+            }
+
+            if (currentGeometry->lockedSinceLastInst != 0)
+            {
+                if ((currentGeometry->lockedSinceLastInst & rpGEOMETRYLOCKPOLYGONS) != 0)
+                    pData->pipelineFlags |= 8;
+                else
+                {
+                    pData->pipelineFlags |= 2;
+                    pData->pipelineFlags |= currentGeometry->lockedSinceLastInst << 3;
+                }
+            }
+
+            if ((interpolator->flags & 1) &&
+                (instance->endMorphTarget != interpolator->endMorphTarget ||
+                 instance->startMorphTarget != interpolator->startMorphTarget))
+                pData->pipelineFlags |= 4;
+        }
+    }
+
+    RpAtomicGetGeometry(atomic)->lockedSinceLastInst = 0;
+    atomic->interpolator.flags &= ~1;
+    const RwMatrix *view = RwCameraGetViewMatrix((RwCamera *)RWSRCGLOBAL(curCamera));
+    RwMatrix *ltm = RwFrameGetLTM(RpAtomicGetFrame(atomic));
+    RwMatrixMultiply(*matrix, ltm, view);
+
+    RwInt32 clipMode;
+    SetSkinnedAtomicClipMode(atomic, &clipMode);
+    const RwUInt32 flags = pData->meshState->flags;
+    const RwInt32 mode = clipMode;
+    if ((flags & 1) == 1)
+    {
+        pData->primitiveGroupSize = 4;
+        pData->vifFlags = D_00667AC0;
+    }
+    else if ((flags & 0xFF) == 0 || (flags & 2) == 2)
+    {
+        pData->primitiveGroupSize = 3;
+        pData->vifFlags = D_00667AC0 | 4;
+    }
+    else if ((flags & 0x10) == 0x10)
+    {
+        pData->primitiveGroupSize = 4;
+        pData->vifFlags = D_00667AC0;
+    }
+    else if ((flags & 8) == 8)
+    {
+        pData->primitiveGroupSize = 2;
+        pData->vifFlags = D_00667AC0 | 0x10;
+    }
+    else
+    {
+        pData->primitiveGroupSize = 1;
+        pData->vifFlags = D_00667AC0 | 0x14;
+    }
+    if (mode != 2)
+        pData->vifFlags |= 2;
+
+    pData->modulateMaterialColour = (RpGeometryGetFlags(RpAtomicGetGeometry(atomic)) &
+        rpGEOMETRYMODULATEMATERIALCOLOR) != 0;
+    SetupSkinnedAtomicLighting(pData);
+    UploadCarFxBoneMatrices(func_003C2228(atomic, skin), numBones, CAR_ENVMAP_BONE_MATRICES_VU_ADDR);
+    return TRUE;
+}
 
 static const RwUInt32 CAR_ENVMAP_PDS_PIPELINE_ID = 0x53F20088;
 static const RwUInt32 PS2_ATOMIC_PIPELINE_DEFINITION = 2;
@@ -299,7 +599,7 @@ static inline RxPipeline *CreateCarEnvMapAtomicPipeline(RxPipeline *materialPipe
         return NULL;
 
     static PS2AtomicPipelineDefinition definition = {
-        rwID_PDSPLUGIN, CAR_ENVMAP_PDS_PIPELINE_ID, func_0050FE30, NULL, materialPipeline
+        rwID_PDSPLUGIN, CAR_ENVMAP_PDS_PIPELINE_ID, CarEnvMapAtomicPipelineSetup, NULL, materialPipeline
     };
     PS2PipelineRegistration registration;
     registration.pDefinition = &definition;

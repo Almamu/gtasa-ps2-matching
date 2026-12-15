@@ -437,6 +437,93 @@ RwBool SetBuildingDayNightVertexADC(const RxPS2AllPipeData *pData, const RwInt8 
     return ApplyPS2VertexADC(pData, pADC, pHeader, pVertex);
 }
 
+// The day/night building material pipeline's instance callback (the third callback of the template at 0x008A3020):
+// BuildingInstanceCallBack's positions and texture coordinates, then each colour channel's day (prelit) and night
+// (the extra vertex colours) values side by side, kept under 230 but for the alpha. Name invented
+RwBool BuildingDayNightInstanceCallBack(RxPS2AllPipeData *pData, void **clusterData, RwUInt32)
+{
+    RpAtomic *pAtomic = (RpAtomic *)pData->sourceObject;
+    BuildingInstanceMorphTargets *pMorphTargets = (BuildingInstanceMorphTargets *)(*pData->cacheEntryRef + 1);
+    RpGeometry *pGeometry = RpAtomicGetGeometry(pAtomic);
+    RwUInt32 flags = RpGeometryGetFlags(pGeometry);
+    const RpMesh *pMesh = pData->mesh;
+    BuildingVertex *pPositions = (BuildingVertex *)clusterData[0];
+    RwInt16 *pTexCoords = (RwInt16 *)clusterData[1];
+    RwUInt16 *pColours = (RwUInt16 *)clusterData[2];
+
+    pMorphTargets->startMorphTarget = pAtomic->interpolator.startMorphTarget;
+    pMorphTargets->endMorphTarget = pAtomic->interpolator.endMorphTarget;
+    pMorphTargets->numMorphTargets = pGeometry->numMorphTargets;
+
+    RwInt16 *pVertex = (RwInt16 *)pPositions;
+    RpMorphTarget *pMorphTarget = &pGeometry->morphTarget[pAtomic->interpolator.startMorphTarget];
+    const RwV3d *pVertices = pMorphTarget->verts;
+    const RwImVertexIndex *pIndex = pMesh->indices;
+    RwInt32 numIndices = pMesh->numIndices;
+    for (RwInt32 i = 0; i < numIndices; i++)
+    {
+        const RwV3d *pPos = &pVertices[*pIndex];
+        *pVertex++ = BuildingFixedPosition(pPos->x);
+        *pVertex++ = BuildingFixedPosition(pPos->y);
+        *pVertex++ = BuildingFixedPosition(pPos->z);
+        // TODO(#1452) the index steps ahead of the padding's store: the game increments it before the vertex pointer's
+        // last step (0x004CE560), which a for-loop increment after the body doesn't give
+        pIndex++;
+        *pVertex++ = 0;
+    }
+
+    if (flags & rpGEOMETRYTEXTURED)
+    {
+        const RwTexCoords *pUVs = pGeometry->texCoords[0];
+        const RwImVertexIndex *pUVIndex = pMesh->indices;
+        RwInt32 numUVs = pMesh->numIndices;
+        for (RwInt32 i = 0; i < numUVs; i++)
+        {
+            const RwTexCoords *pUV = &pUVs[*pUVIndex++];
+            *pTexCoords++ = (RwInt16)(4096.0f * pUV->u);
+            *pTexCoords++ = (RwInt16)(4096.0f * pUV->v);
+        }
+    }
+
+    const RwRGBA *pNight = (const RwRGBA *)CCustomBuildingDNPipeline::GetExtraVertColourPtr(pGeometry);
+    const RwRGBA *pPrelit = pGeometry->preLitLum;
+    const RwImVertexIndex *pColourIndex = pMesh->indices;
+    RwInt32 numColours = pMesh->numIndices;
+    if (flags & rpGEOMETRYPRELIT)
+    {
+        for (RwInt32 i = 0; i < numColours; i++, pColourIndex++)
+        {
+            const RwRGBA *pDay = &pPrelit[*pColourIndex];
+            const RwRGBA *pNightColour = &pNight[*pColourIndex];
+            RwInt32 dayRed = pDay->red > 230 ? 230 : pDay->red;
+            RwInt32 nightRed = pNightColour->red > 230 ? 230 : pNightColour->red;
+            *pColours++ = ((RwUInt8)nightRed << 8) | (RwUInt8)dayRed;
+            RwInt32 dayGreen = pDay->green > 230 ? 230 : pDay->green;
+            RwInt32 nightGreen = pNightColour->green > 230 ? 230 : pNightColour->green;
+            *pColours++ = ((RwUInt8)nightGreen << 8) | (RwUInt8)dayGreen;
+            RwInt32 dayBlue = pDay->blue > 230 ? 230 : pDay->blue;
+            RwInt32 nightBlue = pNightColour->blue > 230 ? 230 : pNightColour->blue;
+            *pColours++ = ((RwUInt8)nightBlue << 8) | (RwUInt8)dayBlue;
+            *pColours++ = (pNightColour->alpha << 8) | pDay->alpha;
+        }
+    }
+    else
+    {
+        for (RwInt32 i = 0; i < numColours; i++)
+        {
+            *pColours++ = 0xFFFF;
+            *pColours++ = 0xFFFF;
+            *pColours++ = 0xFFFF;
+            *pColours++ = 0xFFFF;
+        }
+    }
+
+    const RwInt8 *pADC = (const RwInt8 *)func_0048D6A0(pGeometry);
+    if (pADC)
+        SetBuildingDayNightVertexADC(pData, pADC, pGeometry->mesh, pPositions);
+    return TRUE;
+}
+
 RwBool BuildingDayNightMeshInstanceTest(RxPS2AllPipeData *pData)
 {
     return func_00393E18(pData);
@@ -507,5 +594,7 @@ RwBool BuildingDayNightBridgeCallBack(RxPS2AllPipeData *pData)
         D_0066C270 = pDma;
     }
 
-    return BuildingBridgeEnd(pData);
+    BuildingBridgeMaterial(pData);
+    BuildingBridgeCameraSwitch();
+    return BuildingBridgeFinish(pData);
 }

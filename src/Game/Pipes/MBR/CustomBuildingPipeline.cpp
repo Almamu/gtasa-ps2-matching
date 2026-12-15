@@ -235,97 +235,76 @@ RwBool BuildingBridgeCallBack(RxPS2AllPipeData *pData)
         D_0066C270 = pDma;
     }
 
-    return BuildingBridgeEnd(pData);
-}
-
-// the morph targets the instance data was made from, after the signature (BuildingMeshInstance in
-// PS2BuildingAtomicSetup.h). Name invented
-struct BuildingInstanceMorphTargets
-{
-    RwUInt32 reserved0[9];
-    RwInt32 startMorphTarget;
-    RwInt32 endMorphTarget;
-    RwInt32 numMorphTargets;
-};
-
-// a position in the building pipeline's fixed point (1/128), rounded to the nearest. Name invented
-static inline RwInt16 BuildingFixedPosition(RwReal value)
-{
-    RwInt16 fixed = (RwInt16)(128.0f * value + 0.5f);
-    if (fixed < 0)
-        fixed--;
-    return fixed;
+    BuildingBridgeMaterial(pData);
+    BuildingBridgeCameraSwitch();
+    return BuildingBridgeFinish(pData);
 }
 
 // The building material pipeline's instance callback (the third callback of the template at 0x008A2F70): the mesh's
 // positions in fixed point, its texture coordinates in 4.12 and its prelit colours, kept under 230, with the ADC
-// flags. Name invented. Not matched yet: the instructions are the game's, but the registers differ (the atomic is t3
-// in the game, 0x004BE9EC, and the geometry s1) and the colour packing is scheduled differently (0x004BEE48)
+// flags. Name invented
 RwBool BuildingInstanceCallBack(RxPS2AllPipeData *pData, void **clusterData, RwUInt32)
 {
     RpAtomic *pAtomic = (RpAtomic *)pData->sourceObject;
-    RwResEntry **ppEntry = pData->cacheEntryRef;
+    BuildingInstanceMorphTargets *pMorphTargets = (BuildingInstanceMorphTargets *)(*pData->cacheEntryRef + 1);
+    RpGeometry *pGeometry = RpAtomicGetGeometry(pAtomic);
+    RwUInt32 flags = RpGeometryGetFlags(pGeometry);
     const RpMesh *pMesh = pData->mesh;
     BuildingVertex *pPositions = (BuildingVertex *)clusterData[0];
     RwInt16 *pTexCoords = (RwInt16 *)clusterData[1];
     RwUInt32 *pColours = (RwUInt32 *)clusterData[2];
-    RpGeometry *pGeometry = RpAtomicGetGeometry(pAtomic);
-    RwUInt32 flags = RpGeometryGetFlags(pGeometry);
 
-    BuildingInstanceMorphTargets *pMorphTargets = (BuildingInstanceMorphTargets *)(*ppEntry + 1);
     pMorphTargets->startMorphTarget = pAtomic->interpolator.startMorphTarget;
     pMorphTargets->endMorphTarget = pAtomic->interpolator.endMorphTarget;
     pMorphTargets->numMorphTargets = pGeometry->numMorphTargets;
 
-    const RwV3d *pVertices = pGeometry->morphTarget[pAtomic->interpolator.startMorphTarget].verts;
     RwInt16 *pVertex = (RwInt16 *)pPositions;
+    RpMorphTarget *pMorphTarget = &pGeometry->morphTarget[pAtomic->interpolator.startMorphTarget];
+    const RwV3d *pVertices = pMorphTarget->verts;
     const RwImVertexIndex *pIndex = pMesh->indices;
     RwInt32 numIndices = pMesh->numIndices;
-    for (RwInt32 i = 0; i < numIndices; i++, pIndex++)
+    for (RwInt32 i = 0; i < numIndices; i++)
     {
         const RwV3d *pPos = &pVertices[*pIndex];
         *pVertex++ = BuildingFixedPosition(pPos->x);
         *pVertex++ = BuildingFixedPosition(pPos->y);
         *pVertex++ = BuildingFixedPosition(pPos->z);
+        // TODO(#1452) the index steps ahead of the padding's store: the game increments it before the vertex pointer's
+        // last step (0x004BEB30), which a for-loop increment after the body doesn't give
+        pIndex++;
         *pVertex++ = 0;
     }
 
     if (flags & rpGEOMETRYTEXTURED)
     {
         const RwTexCoords *pUVs = pGeometry->texCoords[0];
-        pIndex = pMesh->indices;
-        numIndices = pMesh->numIndices;
-        for (RwInt32 i = 0; i < numIndices; i++)
+        const RwImVertexIndex *pUVIndex = pMesh->indices;
+        RwInt32 numUVs = pMesh->numIndices;
+        for (RwInt32 i = 0; i < numUVs; i++)
         {
-            const RwTexCoords *pUV = &pUVs[*pIndex++];
+            const RwTexCoords *pUV = &pUVs[*pUVIndex++];
             *pTexCoords++ = (RwInt16)(4096.0f * pUV->u);
             *pTexCoords++ = (RwInt16)(4096.0f * pUV->v);
         }
     }
 
-    pIndex = pMesh->indices;
-    numIndices = pMesh->numIndices;
+    const RwRGBA *pPrelit = pGeometry->preLitLum;
+    const RwImVertexIndex *pColourIndex = pMesh->indices;
+    RwInt32 numColours = pMesh->numIndices;
     if (flags & rpGEOMETRYPRELIT)
     {
-        const RwRGBA *pPrelit = pGeometry->preLitLum;
-        for (RwInt32 i = 0; i < numIndices; i++, pIndex++)
+        for (RwInt32 i = 0; i < numColours; i++, pColourIndex++)
         {
-            const RwRGBA *pColour = &pPrelit[*pIndex];
-            RwInt32 green = pColour->green;
-            if (green > 230)
-                green = 230;
-            RwInt32 red = pColour->red;
-            if (red > 230)
-                red = 230;
-            RwInt32 blue = pColour->blue;
-            if (blue > 230)
-                blue = 230;
+            const RwRGBA *pColour = &pPrelit[*pColourIndex];
+            RwInt32 green = pColour->green > 230 ? 230 : pColour->green;
+            RwInt32 red = pColour->red > 230 ? 230 : pColour->red;
+            RwInt32 blue = pColour->blue > 230 ? 230 : pColour->blue;
             *pColours++ = (RwUInt8)red | ((RwUInt8)green << 8) | ((RwUInt8)blue << 16) | (pColour->alpha << 24);
         }
     }
     else
     {
-        for (RwInt32 i = 0; i < numIndices; i++)
+        for (RwInt32 i = 0; i < numColours; i++)
             *pColours++ = 0xFFFFFFFF;
     }
 

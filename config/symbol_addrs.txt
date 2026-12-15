@@ -824,6 +824,7 @@ SetBuildingDayNightVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP14Buildi
 BuildingDayNightMeshInstanceTest__FP16RxPS2AllPipeData = 0x004CF310; // type:func
 BuildingDayNightPostMesh__FP16RxPS2AllPipeData = 0x004CF320; // type:func
 BuildingDayNightBridgeCallBack__FP16RxPS2AllPipeData = 0x004CEAC0; // type:func (invented name)
+BuildingDayNightInstanceCallBack__FP16RxPS2AllPipeDataPPvUi = 0x004CE3F0; // type:func (invented name)
 
 BuildingDayNightAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x004CF330; // type:func (invented name)
 BuildingDayNightEnvMapAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x0052A830; // type:func (invented name)
@@ -845,17 +846,22 @@ VehicleEnvMapMeshInstanceTest__FP16rwPS2AllPipeData = 0x00506D50; // type:func
 VehicleEnvMapPostMesh__FP16rwPS2AllPipeData = 0x00506D60; // type:func
 VehicleEnvMapMeshInstance__FP16rwPS2AllPipeDataPv = 0x00506D80; // type:func
 VehicleEnvMapUV2MeshInstance__FP16rwPS2AllPipeDataPv = 0x00506DB0; // type:func
+BridgeCallBack__19CVehiclePipelinePS2FP16RxPS2AllPipeData = 0x004FFD30; // type:func (invented name)
 EnvMapBridgeCallBack__19CVehiclePipelinePS2FP16RxPS2AllPipeData = 0x00506DE0; // type:func (invented name)
+RestoreEnvMapGSState__Fv = 0x00508F00; // type:func (invented name)
 
 // Sets ADC flags in the car mesh vertex stream. Name invented.
 SetCarFxVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP11CarFxVertex = 0x0050EAA0; // type:func
 
 // Callbacks in the car material pipeline template at 0x00627510. Names invented.
 CarFxMeshInstanceTest__FP16RxPS2AllPipeData = 0x0050FB80; // type:func
+CarFxInstanceCallBack__FP16RxPS2AllPipeDataPPvUi = 0x0050EB30; // type:func (invented name)
+CarFxBridgeCallBack__FP16RxPS2AllPipeData = 0x0050F4A0; // type:func (invented name)
 CarFxPostMesh__FP16RxPS2AllPipeData = 0x0050FB90; // type:func
+UploadCarFxBoneMatrices__FPC11RwMatrixTagiUi = 0x0050FBA0; // type:func (invented name)
 
 // Skinned atomic callback used by the car environment-map registration at 0x006275A8.
-func_0050FE30 = 0x0050FE30; // type:func
+CarEnvMapAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x0050FE30; // type:func (invented name)
 // skyfs.c's (src/Game/skeleton/skyfs.cpp); auto-match kept naming it CAEMP3BankLoader::IsSoundLoaded
 SkyInstallFileSystem__Fv = 0x00113080; // type:func
 // CMonsterTruck::ProcessControl calls this routine for the wheel springs and damping.
