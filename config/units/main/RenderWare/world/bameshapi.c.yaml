@@ -1,6 +1,6 @@
 src: src/RenderWare/world/bameshapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O2 -fstrict-aliasing
+flags: -O2 -fstrict-aliasing -finline-functions -funroll-loops -freduce-all-givs -fmove-all-movables
 matched:
 - _rpBuildMeshAddTriangle
 - _rpBuildMeshCreate
@@ -10,5 +10,8 @@ matched:
 - _rpMeshGetNextSerialNumber
 - _rpMeshHeaderCreate
 - _rpMeshHeaderDestroy
+- _rpMeshHeaderForAllMeshes
 - _rpMeshOpen
+- _rpMeshRead
 - _rpMeshSize
+- _rpMeshWrite

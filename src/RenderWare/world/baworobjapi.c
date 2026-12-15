@@ -90,8 +90,8 @@ extern RwInt32 D_00667BA4;
 extern RwInt32 D_00667BA8;
 extern RwInt32 D_00667BAC;
 
-extern RwStream *func_0037F420(const RpMeshHeader *mesh, const void *object, RwStream *stream, const RpMaterialList *materials);
-extern RpMeshHeader *func_0037F680(RwStream *stream, const void *object, const RpMaterialList *materials);
+extern RwStream *_rpMeshWrite(const RpMeshHeader *mesh, const void *object, RwStream *stream, const RpMaterialList *materials);
+extern RpMeshHeader *_rpMeshRead(RwStream *stream, const void *object, const RpMaterialList *materials);
 extern RwInt32 _rpMeshSize(const RpMeshHeader *mesh, const void *object);
 extern RwStream *func_0038FF78(RwStream *stream, const RpGeometry *geometry);
 extern RpGeometry *func_00390330(RwStream *stream, RpGeometry *geometry);
@@ -106,7 +106,7 @@ static RwStream *writeGeometryMesh(RwStream *stream, RwInt32 binaryLength, const
 {
     const RpGeometry *geometry = (const RpGeometry *)object;
 
-    return func_0037F420(geometry->mesh, geometry, stream, &geometry->matList);
+    return _rpMeshWrite(geometry->mesh, geometry, stream, &geometry->matList);
 }
 
 static RwStream *readGeometryMesh(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
@@ -114,7 +114,7 @@ static RwStream *readGeometryMesh(RwStream *stream, RwInt32 binaryLength, void *
 {
     RpGeometry *geometry = (RpGeometry *)object;
 
-    geometry->mesh = func_0037F680(stream, geometry, &geometry->matList);
+    geometry->mesh = _rpMeshRead(stream, geometry, &geometry->matList);
     if (!geometry->mesh)
     {
         return NULL;
@@ -192,7 +192,7 @@ static RwStream *writeSectorMesh(RwStream *stream, RwInt32 binaryLength, const v
     const RpWorldSector *sector = (const RpWorldSector *)object;
     const RpWorld *world = RpWorldSectorGetWorld(sector);
 
-    return func_0037F420(sector->mesh, world, stream, &world->matList);
+    return _rpMeshWrite(sector->mesh, world, stream, &world->matList);
 }
 
 static RwStream *readSectorMesh(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
@@ -201,7 +201,7 @@ static RwStream *readSectorMesh(RwStream *stream, RwInt32 binaryLength, void *ob
     RpWorldSector *sector = (RpWorldSector *)object;
     const RpWorld *world = RpWorldSectorGetWorld(sector);
 
-    sector->mesh = func_0037F680(stream, world, &world->matList);
+    sector->mesh = _rpMeshRead(stream, world, &world->matList);
     if (!sector->mesh)
     {
         return NULL;

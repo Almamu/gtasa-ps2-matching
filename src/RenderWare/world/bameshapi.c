@@ -151,6 +151,145 @@ void *_rpMeshOpen(void *instance, RwInt32 offset, RwInt32 size)
     return instance;
 }
 
+/* how many indices a mesh streams at a time, as 32-bit values: name Android's (bamesh.c) */
+#define rpINDEXBUFFERLENGTH 256
+
+typedef RwUInt32 RpIndexBuffer[rpINDEXBUFFERLENGTH];
+
+/* babinary.c's stream helpers, still referenced by their original addresses: RwStreamWriteInt32 (0x332F40) and the
+ * reader babinary.c calls RwStreamReadReal (0x332FE0), which the mesh reads its 32-bit values through */
+extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *ints, RwUInt32 numBytes);
+extern RwStream *func_00332FE0(RwStream *stream, void *ints, RwUInt32 numBytes);
+
+RwStream *_rpMeshWrite(const RpMeshHeader *meshHeader, const void *object, RwStream *stream,
+                       const RpMaterialList *matList)
+{
+    binMeshHeader bmh;
+    RwUInt32 numMeshes;
+    const RpMesh *mesh;
+
+    bmh.flags = meshHeader->flags;
+    bmh.numMeshes = meshHeader->numMeshes;
+    bmh.totalIndicesInMesh = meshHeader->totalIndicesInMesh;
+    if (!func_00332F40(stream, (RwInt32 *)&bmh, sizeof(bmh)))
+        return NULL;
+
+    numMeshes = meshHeader->numMeshes;
+    mesh = (const RpMesh *)(meshHeader + 1);
+    while (numMeshes--)
+    {
+        binMesh bm;
+
+        bm.numIndices = mesh->numIndices;
+        bm.matIndex = _rpMaterialListFindMaterialIndex(matList, mesh->material);
+        if (bm.matIndex < 0)
+            bm.matIndex = 0;
+        if (!func_00332F40(stream, (RwInt32 *)&bm, sizeof(bm)))
+            return NULL;
+
+        if ((RwObjectGetType(object) == rpGEOMETRY &&
+             !(RpGeometryGetFlags((const RpGeometry *)object) & rpGEOMETRYNATIVE)) ||
+            (RwObjectGetType(object) == rpWORLD && !(RpWorldGetFlags((const RpWorld *)object) & rpWORLDNATIVE)))
+        {
+            RwUInt32 numIndices = mesh->numIndices;
+            RwImVertexIndex *meshIndices = mesh->indices;
+
+            while (numIndices > 0)
+            {
+                RpIndexBuffer IndexBuffer;
+                RwUInt32 writeIndices = numIndices < rpINDEXBUFFERLENGTH ? numIndices : rpINDEXBUFFERLENGTH;
+                RwUInt32 i;
+
+                for (i = 0; i < writeIndices; i++)
+                    IndexBuffer[i] = *meshIndices++;
+
+                if (!func_00332F40(stream, (RwInt32 *)IndexBuffer, writeIndices * sizeof(RwUInt32)))
+                    return NULL;
+
+                numIndices -= writeIndices;
+            }
+        }
+
+        mesh++;
+    }
+
+    return stream;
+}
+
+RpMeshHeader *_rpMeshRead(RwStream *stream, const void *object, const RpMaterialList *matList)
+{
+    binMeshHeader bmh;
+    RpMeshHeader *meshHeader;
+    RwUInt32 size;
+
+    if (!func_00332FE0(stream, &bmh, sizeof(bmh)))
+        return NULL;
+
+    size = sizeof(RpMeshHeader) + (sizeof(RpMesh) + sizeof(RwUInt32)) * bmh.numMeshes;
+    if ((RwObjectGetType(object) == rpGEOMETRY &&
+         !(RpGeometryGetFlags((const RpGeometry *)object) & rpGEOMETRYNATIVE)) ||
+        (RwObjectGetType(object) == rpWORLD && !(RpWorldGetFlags((const RpWorld *)object) & rpWORLDNATIVE)))
+        size += sizeof(RwImVertexIndex) * bmh.totalIndicesInMesh;
+
+    meshHeader = _rpMeshHeaderCreate(size);
+    if (meshHeader)
+    {
+        RpMesh *mesh;
+        RwImVertexIndex *meshIndices;
+        RwInt32 numMeshes;
+
+        mesh = (RpMesh *)(meshHeader + 1);
+        meshIndices = (RwImVertexIndex *)(mesh + bmh.numMeshes);
+
+        meshHeader->flags = bmh.flags;
+        meshHeader->numMeshes = (RwUInt16)bmh.numMeshes;
+        meshHeader->serialNum = RPMESHGLOBAL(nextSerialNum);
+        meshHeader->totalIndicesInMesh = bmh.totalIndicesInMesh;
+        meshHeader->firstMeshOffset = 0;
+        RPMESHGLOBAL(nextSerialNum)++;
+
+        numMeshes = meshHeader->numMeshes;
+        while (numMeshes--)
+        {
+            binMesh bm;
+
+            if (!func_00332FE0(stream, &bm, sizeof(bm)))
+                return NULL;
+
+            mesh->numIndices = bm.numIndices;
+            mesh->material = _rpMaterialListGetMaterial(matList, bm.matIndex);
+            mesh->indices = meshIndices;
+
+            if ((RwObjectGetType(object) == rpGEOMETRY &&
+                 !(RpGeometryGetFlags((const RpGeometry *)object) & rpGEOMETRYNATIVE)) ||
+                (RwObjectGetType(object) == rpWORLD && !(RpWorldGetFlags((const RpWorld *)object) & rpWORLDNATIVE)))
+            {
+                RwUInt32 remainingIndices = mesh->numIndices;
+
+                while (remainingIndices > 0)
+                {
+                    RpIndexBuffer IndexBuffer;
+                    RwInt32 *source = (RwInt32 *)IndexBuffer;
+                    RwInt32 readIndices =
+                        remainingIndices < rpINDEXBUFFERLENGTH ? remainingIndices : rpINDEXBUFFERLENGTH;
+
+                    if (!func_00332FE0(stream, IndexBuffer, readIndices * sizeof(RwInt32)))
+                        return NULL;
+
+                    remainingIndices -= readIndices;
+
+                    while (readIndices--)
+                        *meshIndices++ = (RwImVertexIndex)*source++;
+                }
+            }
+
+            mesh++;
+        }
+    }
+
+    return meshHeader;
+}
+
 void *_rpMeshClose(void *instance, RwInt32 offset, RwInt32 size)
 {
     D_0066C3C0.numInstances--;
@@ -270,4 +409,23 @@ RpBuildMesh *_rpBuildMeshAddTriangle(RpBuildMesh *mesh, RpMaterial *material, Rw
     mesh->numTriangles++;
 
     return mesh;
+}
+
+typedef RpMesh *(*RpMeshCallBack)(RpMesh *mesh, RpMeshHeader *meshHeader, void *pData);
+
+RpMeshHeader *_rpMeshHeaderForAllMeshes(RpMeshHeader *meshHeader, RpMeshCallBack fpCallBack, void *pData)
+{
+    RwInt32 numMeshes;
+    RpMesh *mesh;
+
+    mesh = (RpMesh *)((RwUInt8 *)(meshHeader + 1) + meshHeader->firstMeshOffset);
+    numMeshes = meshHeader->numMeshes;
+    while (numMeshes--)
+    {
+        if (!fpCallBack(mesh, meshHeader, pData))
+            return meshHeader;
+        mesh++;
+    }
+
+    return meshHeader;
 }

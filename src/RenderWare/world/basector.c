@@ -13,7 +13,7 @@ static RwModuleInfo sectorModule;
 RwPluginRegistry sectorTKList = {sizeof(RpWorldSector), sizeof(RpWorldSector), 0, 0, NULL, NULL};
 
 typedef RpMesh *(*RpMeshCallBack)(RpMesh *mesh, RpMeshHeader *header, void *data);
-extern RpMeshHeader *func_0037FC98(RpMeshHeader *mesh, RpMeshCallBack callback, void *data);
+extern RpMeshHeader *_rpMeshHeaderForAllMeshes(RpMeshHeader *mesh, RpMeshCallBack callback, void *data);
 extern RwInt32 _rwPluginRegistryAddPlgnStrmlwysCB(RwPluginRegistry *registry, RwUInt32 pluginID,
     RwPluginDataChunkAlwaysCallBack callback);
 extern RwInt32 _rwPluginRegistryAddPlgnStrmRightsCB(RwPluginRegistry *registry, RwUInt32 pluginID,
@@ -43,7 +43,7 @@ const RpWorldSector *RpWorldSectorForAllMeshes(const RpWorldSector *sector, RpMe
 {
     if (sector->mesh)
     {
-        if (func_0037FC98(sector->mesh, fpCallBack, pData))
+        if (_rpMeshHeaderForAllMeshes(sector->mesh, fpCallBack, pData))
         {
             return sector;
         }

@@ -7,7 +7,7 @@
 
 extern RwBool _rpMeshDestroy(RpMeshHeader *mesh);
 typedef RpMesh *(*RpMeshCallBack)(RpMesh *mesh, RpMeshHeader *header, void *data);
-extern RpMeshHeader *func_0037FC98(RpMeshHeader *mesh, RpMeshCallBack callback, void *data);
+extern RpMeshHeader *_rpMeshHeaderForAllMeshes(RpMeshHeader *mesh, RpMeshCallBack callback, void *data);
 
 extern RwPluginRegistry geometryTKList;
 extern RwInt32 _rwPluginRegistryAddPlugin(RwPluginRegistry *registry, RwInt32 size, RwUInt32 id,
@@ -142,7 +142,7 @@ RpGeometry *RpGeometryLock(RpGeometry *geometry, RwInt32 lockMode)
 /* RpGeometryForAllMeshes retains the symbol already used by the ADC plugin. */
 RpGeometry *func_0037C9A8(RpGeometry *geometry, RpMeshCallBack callback, void *data)
 {
-    if (geometry->mesh && func_0037FC98(geometry->mesh, callback, data))
+    if (geometry->mesh && _rpMeshHeaderForAllMeshes(geometry->mesh, callback, data))
         return geometry;
     return NULL;
 }

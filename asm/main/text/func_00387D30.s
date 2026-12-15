@@ -272,7 +272,7 @@ glabel func_00387D30
     /* 288264 003880E4 3800053C */  lui        $a1, %hi(func_0037FF40)
     /* 288268 003880E8 2D200002 */  daddu      $a0, $s0, $zero
     /* 28826C 003880EC 40FFA524 */  addiu      $a1, $a1, %lo(func_0037FF40)
-    /* 288270 003880F0 26FF0D0C */  jal        func_0037FC98
+    /* 288270 003880F0 26FF0D0C */  jal        _rpMeshHeaderForAllMeshes
     /* 288274 003880F4 2D300000 */   daddu     $a2, $zero, $zero
     /* 288278 003880F8 B050A326 */  addiu      $v1, $s5, %lo(ourGlobals)
     /* 28827C 003880FC 3801628C */  lw         $v0, 0x138($v1)
