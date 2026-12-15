@@ -1313,6 +1313,8 @@ bool CGarages::Load()
 
 // unlike Android's, no data fences, no mission script or its area, no streamed scripts, no script resources and no odd
 // job state, and the global variables go in 51200-byte pieces
+// Not matched (#1068): the PS2 reads the opening jump's command, argument type and size through unaligned byte copies
+// (8961c0), which no source form found so far gives; its loops aren't strength-reduced either
 void CTheScripts::Save()
 {
     Int32 NumberOfBytesForGlobalVariables, NumberOfActiveScripts;

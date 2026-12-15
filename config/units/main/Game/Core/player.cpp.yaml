@@ -29,6 +29,7 @@ matched:
 - IsRestartingAfterDeath__11CPlayerInfoFv
 - KillPlayer__11CPlayerInfoFv
 - MakePlayerSafe__11CPlayerInfoFbf
+- Process__11CPlayerInfoFi
 - Render__16CPlayerCrossHairFi
 - SetInitialState__14CPlayerPedDataFv
 - SetLastTargetVehicle__11CPlayerInfoFP8CVehicle
@@ -43,6 +44,11 @@ constants:
   OldTargetX: 0x00701BB0
   OldTargetY: 0x00701BE0
   OldTime: 0x00701C10
+  Process__11CPlayerInfoFi+0x2810: 0x0066B9F8
+  Process__11CPlayerInfoFi+0x286c: 0x00701BA0
+  Process__11CPlayerInfoFi+0x28e4: 0x00666330
+  Process__11CPlayerInfoFi+0x2974: 0x00666334
+  Process__11CPlayerInfoFi+0x29ac: 0x0064D090
   Render__16CPlayerCrossHairFi+0xa0: 0x00666348
   WorkOutEnergyFromHunger__11CPlayerInfoFv+0x20: 0x0066BA04
   WorkOutEnergyFromHunger__11CPlayerInfoFv+0x38: 0x0066BA00

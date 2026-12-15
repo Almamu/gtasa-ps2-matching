@@ -271,6 +271,11 @@ void CPedGeometryAnalyser::ComputeEntityBoundingSphere(const CPed &ped, CEntity 
 // `&&` tests, each with its own store (the original keeps a copy of `iChosenPath = 2` there that the `||` form merges
 // away); the forced direction and the returned value are `== 1 ? 1 : 2` (`setne`), and the second route is added
 // under `else if (iChosenPath == 2)`.
+// five levels deep on the PS2: `v + w * t`'s CVector constructors are inline in the loops (no CVector(float, float,
+// float) call in 0x586580). Near miss: the callee-saved registers differ (the first loop's i is s0 on the PS2) and
+// vPath1/vPath2's stores take the element address in a register
+#pragma push
+#pragma inline_depth(5)
 int CPedGeometryAnalyser::ComputeRouteRoundEntityBoundingBox(const CPed &ped, const CVector &vStartPos, CEntity &entity,
                                                              const CVector &vTargetPos, CPointRoute &route,
                                                              int iForceDirection)
@@ -674,6 +679,7 @@ bool CPedGeometryAnalyser::IsInAir(const CPed &ped)
     return false;
 }
 
+#pragma pop
 int CPedGeometryAnalyser::ComputeBuildingHitPoints(const CVector &vStart, const CVector &vTarget)
 {
     CColPoint colPointTmp;

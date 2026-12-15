@@ -933,6 +933,10 @@ void CAnimManager::LoadAnimFile(RwStream *pStream, bool bLoadCompressed,
             }
         }
 
+        size += animSize;  // the PS2 adds it up (0x109DA8: lw/addu/sw of the spilled size)
+
+        // Near miss: in the compressed keys' conversion the PS2 keeps each value in $f2 and the time scale in $f1
+        // (0x109768), this gives the reverse
         if (!bLoadThisAnimCompressed)
         {
             pAnim->RemoveQuaternionFlips();

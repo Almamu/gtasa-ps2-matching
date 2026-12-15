@@ -138,6 +138,8 @@ void CWanted::Update()
             // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3489).
             // bNothingMoved isn't in libGTASA's DWARF (Android reuses bHoleInList, 476 bytes off;
             // see above)
+            // Near miss: the PS2 (27be58) has the flag in $a1 and i in $a2 here; this swaps them. Reusing bEmptySlot,
+            // a new flag, a while loop or reordered declarations doesn't change it
             bHoleInList = true;
             for (i = 0; i < MAX_COPS_IN_PURSUIT; i++)
             {
