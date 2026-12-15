@@ -43,9 +43,6 @@ void _pictureTemporalScalableExtension(MpegExtensionState *state)
 
 unsigned int func_00890E98(MpegExtensionState *state, int count);
 
-/* Not matched yet: ee-gcc 2.9-991111's assembler leaves the delay slots after the IPU_CTRL stores empty, where the
-   original's swapped each store into its call's slot (the 991111-01-dtls13010 toolchain's assembler does, and
-   matches this function byte for byte). */
 void _pictureCodingExtension(MpegExtensionState *state)
 {
     unsigned char vAxis, fieldSequence, subCarrier, burstAmplitude, subCarrierPhase;

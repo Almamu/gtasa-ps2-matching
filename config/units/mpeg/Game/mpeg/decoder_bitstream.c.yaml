@@ -1,5 +1,5 @@
 src: src/Game/mpeg/decoder_bitstream.c
-compiler: ee-gcc2.9-991111
+compiler: ee-gcc2.9-991111-01-dtls13010
 matched:
 - _clearEach
 - sceMpegAddBs

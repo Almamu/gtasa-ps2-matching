@@ -58,6 +58,10 @@ waitIpuIdleForExtension = 0x008931D8; // type:func
 _flushBuf = 0x00893210; // type:func
 flushBuf32 = 0x00893370; // type:func
 flushMacroblockBits = 0x008910E0; // type:func
+
+// Local helpers in the MPEG SDK motion compensation object (libmpeg.a's mpc.o, the same code).
+_getAllRefs = 0x0088E9A8; // type:func
+_getRef0 = 0x0088F300; // type:func
 sceMpegDispCenterOffX = 0x00894790; // type:func
 sceMpegDispCenterOffY = 0x008947A0; // type:func
 

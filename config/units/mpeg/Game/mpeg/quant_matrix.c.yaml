@@ -1,4 +1,4 @@
 src: src/Game/mpeg/quant_matrix.c
-compiler: ee-gcc2.9-991111
+compiler: ee-gcc2.9-991111-01-dtls13010
 matched:
 - _quantMatrixExtension

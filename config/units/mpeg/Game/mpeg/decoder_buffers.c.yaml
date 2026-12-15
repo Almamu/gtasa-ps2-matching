@@ -1,4 +1,4 @@
 src: src/Game/mpeg/decoder_buffers.c
-compiler: ee-gcc2.9-991111
+compiler: ee-gcc2.9-991111-01-dtls13010
 matched:
 - func_008935E8
