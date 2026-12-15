@@ -1,6 +1,6 @@
 src: src/RenderWare/world/baclumpapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O2 -fstrict-aliasing
+flags: -O2 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables
 matched:
 - AtomicDefaultRenderCallBack
 - AtomicSync
@@ -10,6 +10,7 @@ matched:
 - ClumpCameraStreamWrite
 - ClumpLightAddSize
 - ClumpLightStreamWrite
+- RpAtomicClone
 - RpAtomicDestroy
 - RpAtomicGetPluginOffset
 - RpAtomicInstance
@@ -28,6 +29,7 @@ matched:
 - RpClumpAddCamera
 - RpClumpAddLight
 - RpClumpClone
+- RpClumpCreate
 - RpClumpCreateSpace
 - RpClumpDestroy
 - RpClumpForAllAtomics
@@ -47,6 +49,8 @@ matched:
 - RpClumpSetCallBack
 - RpClumpSetFreeListCreateParams
 - RpClumpSetStreamAlwaysCallBack
+- RpClumpStreamGetSize
+- RpClumpStreamWrite
 - RpClumpValidatePlugins
 - RpLightGetClump
 - RwCameraGetClump

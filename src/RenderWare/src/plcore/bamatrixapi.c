@@ -1,5 +1,7 @@
 #include "bamatrix.h"
 
+#include <math.h>
+
 #define RWMATRIXGLOBAL(var) (RWPLUGINOFFSET(rwMatrixGlobals, RwEngineInstance, matrixModule.globalsOffset)->var)
 #define RWMATRIXTOLERANCE (*RWPLUGINOFFSET(RwMatrixTolerance, &((rwMatrixGlobals *)RwEngineInstance)->tolerance, \
                                            matrixModule.globalsOffset))
@@ -21,6 +23,9 @@ extern RwFreeList *func_00335D38(RwInt32 entrySize, RwInt32 entriesPerBlock, RwI
                                RwInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
 extern RwMatrix *func_00333BC0(RwMatrix *dst, const RwMatrix *src);
 extern const RwMatrix *func_00334428(const RwMatrix *matrix, RwV3d *axis, RwReal *angle, RwV3d *center);
+
+extern RwMatrix *RwMatrixRotateOneMinusCosineSine(RwMatrix *matrix, const RwV3d *unitAxis, RwReal oneMinusCosine,
+                                                  RwReal sine, RwOpCombineType combineOp);
 
 RwBool RwEngineSetMatrixTolerances(const RwMatrixTolerance *tolerance);
 
@@ -87,6 +92,26 @@ RwBool _rwMatrixSetOptimizations(RwInt32 optimizeFlags)
     RWMATRIXGLOBAL(matrixOptimizations) = optimizeFlags;
 
     return TRUE;
+}
+
+RwReal _rwMatrixDeterminant(const RwMatrix *matrix)
+{
+    RwReal result;
+    const RwV3d *mx = &matrix->right;
+    const RwV3d *my = &matrix->up;
+    const RwV3d *mz = &matrix->at;
+    RwV3d cross;
+
+    /* RenderWare 3.6's RwV3dCrossProduct is a MACRO_START/MACRO_STOP statement (do { } while (0)); the header's
+       (Android's) is an expression. Its loop notes keep the products' stores ahead of the dot product's loads
+       (0x335638). TODO(#1428): give rwplcore.h's statement macros RenderWare's MACRO_START/MACRO_STOP form */
+    do
+    {
+        RwV3dCrossProduct(&cross, my, mz);
+    } while (0);
+    result = RwV3dDotProduct(&cross, mx);
+
+    return result;
 }
 
 RwReal _rwMatrixNormalError(const RwMatrix *matrix)
@@ -251,4 +276,89 @@ RwMatrix *RwMatrixOrthoNormalize(RwMatrix *dst, const RwMatrix *src)
 const RwMatrix *RwMatrixQueryRotate(const RwMatrix *matrix, RwV3d *axis, RwReal *angle, RwV3d *center)
 {
     return func_00334428(matrix, axis, angle, center);
+}
+
+/* Near-miss (59 of 61 instructions, compiled with -ffast-math, which the game's bare sqrt.s needs; the unit doesn't
+   use it yet): the game keeps combineOp's copy to $s1 in the prologue and fills the axis test's delay slot with the
+   else arm's copy of the root (0x335510); here reorg moves that copy into the slot instead, which also drops the two
+   alignment nops. The do { } while (0) blocks are RenderWare 3.6's
+   MACRO_START/MACRO_STOP statement macros (its inverse square root and RwV3dScale): without them the labels lose
+   their alignment and the scale isn't kept below the test */
+RwMatrix *RwMatrixRotate(RwMatrix *matrix, const RwV3d *axis, RwReal angle, RwOpCombineType combineOp)
+{
+    RwV3d unitAxis;
+    RwReal sinVal, oneMinusCosVal;
+    RwReal radians;
+    RwReal recip;
+
+    radians = angle * (rwPI / ((RwReal)180));
+
+    {
+        RwReal length2 = RwV3dDotProduct(axis, axis);
+        RwReal root = sqrtf(length2);
+
+        do
+        {
+            if (root > (RwReal)0)
+                recip = ((RwReal)1) / root;
+            else
+                recip = root;
+        } while (0);
+    }
+
+    do
+    {
+        RwV3dScale(&unitAxis, axis, recip);
+    } while (0);
+
+    sinVal = (RwReal)sinf(radians);
+    oneMinusCosVal = ((RwReal)1) - (RwReal)cosf(radians);
+
+    RwMatrixRotateOneMinusCosineSine(matrix, &unitAxis, oneMinusCosVal, sinVal, combineOp);
+
+    return matrix;
+}
+
+/* Handwritten: the body is VU0 macro-mode code (lqc2, vmulax/vmadday/vmaddz, sqc2: 0x335258), which ee-gcc 2.95 never
+   emits from C, and its flags are read with lwu, which it doesn't use for a 32-bit load either; RenderWare's PS2 matrix
+   multiply is an asm block. The flags of the product are the two inputs' flags ANDed, as on the PC */
+RwMatrix *RwMatrixMultiply(RwMatrix *dst, const RwMatrix *src1, const RwMatrix *src2)
+{
+    RwUInt32 flags1, flags2;
+
+    __asm__ __volatile__(
+        "lqc2 $vf1, 0x0(%3)\n\t"
+        "lqc2 $vf2, 0x10(%3)\n\t"
+        "lqc2 $vf3, 0x20(%3)\n\t"
+        "lqc2 $vf4, 0x30(%3)\n\t"
+        "lwu %0, 0xc(%3)\n\t"
+        "lqc2 $vf5, 0x0(%4)\n\t"
+        "lqc2 $vf6, 0x10(%4)\n\t"
+        "lqc2 $vf7, 0x20(%4)\n\t"
+        "lqc2 $vf8, 0x30(%4)\n\t"
+        "lwu %1, 0xc(%4)\n\t"
+        "vmulax.xyz ACC, $vf5, $vf1x\n\t"
+        "vmadday.xyz ACC, $vf6, $vf1y\n\t"
+        "vmaddz.xyz $vf9, $vf7, $vf1z\n\t"
+        "vmulax.xyz ACC, $vf5, $vf2x\n\t"
+        "vmadday.xyz ACC, $vf6, $vf2y\n\t"
+        "vmaddz.xyz $vf10, $vf7, $vf2z\n\t"
+        "vmulax.xyz ACC, $vf5, $vf3x\n\t"
+        "vmadday.xyz ACC, $vf6, $vf3y\n\t"
+        "vmaddz.xyz $vf11, $vf7, $vf3z\n\t"
+        "vmulax.xyz ACC, $vf5, $vf4x\n\t"
+        "vmadday.xyz ACC, $vf6, $vf4y\n\t"
+        "vmaddaz.xyz ACC, $vf7, $vf4z\n\t"
+        "vmaddw.xyz $vf12, $vf8, $vf0w\n\t"
+        "and %1, %1, %0\n\t"
+        "sqc2 $vf9, 0x0(%2)\n\t"
+        "sqc2 $vf10, 0x10(%2)\n\t"
+        "sqc2 $vf11, 0x20(%2)\n\t"
+        "sqc2 $vf12, 0x30(%2)\n\t"
+        "sw %1, 0xc(%2)\n\t"
+        : "=&r"(flags1), "=&r"(flags2)
+        : "r"(dst), "r"(src1), "r"(src2)
+        : "memory");
+
+    return dst;
 }

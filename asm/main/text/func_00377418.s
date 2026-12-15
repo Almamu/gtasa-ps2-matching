@@ -140,7 +140,7 @@ glabel func_00377418
     /* 277758 003775D8 06004014 */  bnez       $v0, .L003775F4
     /* 27775C 003775DC 6000043C */   lui       $a0, %hi(atomicTKList)
     /* 277760 003775E0 1800248E */  lw         $a0, 0x18($s1)
-    /* 277764 003775E4 66ED0D0C */  jal        func_0037B598
+    /* 277764 003775E4 66ED0D0C */  jal        RpGeometryStreamWrite
     /* 277768 003775E8 0000058E */   lw        $a1, 0x0($s0)
     /* 27776C 003775EC 07004010 */  beqz       $v0, .L0037760C
     /* 277770 003775F0 6000043C */   lui       $a0, %hi(atomicTKList)

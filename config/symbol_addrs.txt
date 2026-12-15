@@ -196,6 +196,9 @@ geometryModule = 0x0066C3A0; // size:0x8
 _rpGeometryGetTKListFirstRegEntry = 0x0037C530; // type:func
 RpGeometryTransform = 0x0037C540; // type:func
 
+// RenderWare light API.
+RpLightStreamRead = 0x0037CEF0; // type:func
+
 // The skeleton termination wrapper calls the PS2 platform stub.
 RsTerminate__Fv = 0x0039B7B0; // type:func
 // crt0 (0x100008) clears .sbss/.bss, sets $gp, creates the main thread and heap, then calls main(argc, argv)
@@ -1171,11 +1174,13 @@ streamModule = 0x0066C228; // size:0x8
 _rwStreamFreeList = 0x00825010; // type:char
 
 // RenderWare matrix API.
+RwMatrixRotateOneMinusCosineSine = 0x00334920; // type:func
 RwEngineGetMatrixTolerances = 0x00335120; // type:func
 RwEngineSetMatrixTolerances = 0x00335150; // type:func
 RwMatrixSetFreeListCreateParams = 0x00335180; // type:func
 RwMatrixOrthoNormalize = 0x00335498; // type:func
 RwMatrixQueryRotate = 0x003355B0; // type:func
+_rwMatrixDeterminant = 0x003355F0; // type:func
 _rwMatrixNormalError = 0x00335670; // type:func
 _rwMatrixIdentityError = 0x003357B0; // type:func
 _rwMatrixSetOptimizations = 0x00335860; // type:func

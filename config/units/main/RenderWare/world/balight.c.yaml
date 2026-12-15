@@ -3,6 +3,7 @@ compiler: ee-gcc2.95.3-136
 flags: -O2 -fstrict-aliasing
 matched:
 - LightSync
+- RpLightCreate
 - RpLightDestroy
 - RpLightGetPluginOffset
 - RpLightRegisterPlugin

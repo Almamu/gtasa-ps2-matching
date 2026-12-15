@@ -283,7 +283,7 @@ glabel RpClumpStreamRead
     /* 278C8C 00378B0C 2D380000 */   daddu     $a3, $zero, $zero
     /* 278C90 00378B10 07004010 */  beqz       $v0, .L00378B30
     /* 278C94 00378B14 3400A28F */   lw        $v0, 0x34($sp)
-    /* 278C98 00378B18 BCF30D0C */  jal        func_0037CEF0
+    /* 278C98 00378B18 BCF30D0C */  jal        RpLightStreamRead
     /* 278C9C 00378B1C 2D204002 */   daddu     $a0, $s2, $zero
     /* 278CA0 00378B20 2D804000 */  daddu      $s0, $v0, $zero
     /* 278CA4 00378B24 24000016 */  bnez       $s0, .L00378BB8

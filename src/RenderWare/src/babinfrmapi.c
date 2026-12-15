@@ -26,7 +26,7 @@ extern const RwPluginRegistry *_rwPluginRegistryWriteDataChunks(const RwPluginRe
 extern RwFrame *RwFrameAddChildNoUpdate(RwFrame *parent, RwFrame *child);
 extern RwReal _rwMatrixNormalError(const RwMatrix *matrix);
 extern RwReal _rwMatrixOrthogonalError(const RwMatrix *matrix);
-extern RwReal func_003355F0(const RwMatrix *matrix); /* _rwMatrixDeterminant */
+extern RwReal _rwMatrixDeterminant(const RwMatrix *matrix);
 extern const RwPluginRegistry *_rwPluginRegistryReadDataChunks(const RwPluginRegistry *registry, RwStream *stream,
                                                               void *object);
 
@@ -311,7 +311,7 @@ rwFrameList *_rwFrameListStreamRead(RwStream *stream, rwFrameList *frameList)
             /* The streamed basis must be orthonormal and positively oriented (0x0033B49C–0x0033B4D4). */
             if (_rwMatrixNormalError(mat) <= rwFRAMESTREAMORTHONORMALTOLERANCE &&
                 _rwMatrixOrthogonalError(mat) <= rwFRAMESTREAMORTHONORMALTOLERANCE &&
-                func_003355F0(mat) >= 1.0f - rwFRAMESTREAMORTHONORMALTOLERANCE)
+                _rwMatrixDeterminant(mat) >= 1.0f - rwFRAMESTREAMORTHONORMALTOLERANCE)
             {
                 rwMatrixSetFlags(mat, rwMatrixGetFlags(mat) & ~rwMATRIXINTERNALIDENTITY);
             }

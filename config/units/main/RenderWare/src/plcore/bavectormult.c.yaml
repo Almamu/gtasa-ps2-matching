@@ -1,5 +1,8 @@
 src: src/RenderWare/src/plcore/bavectormult.c
 compiler: ee-gcc2.95.3-136
+flags: -O2 -funroll-loops -freduce-all-givs
 matched:
 - VectorMultPoint
 - VectorMultVector
+- func_00339318
+- func_003395C8

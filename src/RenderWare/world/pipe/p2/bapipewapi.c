@@ -15,6 +15,39 @@ extern RwBool _rpCreatePlatformWorldSectorPipelines(void);
 extern RwBool func_0038DBC8(void);
 void func_0038DD38(void);
 
+extern RxPipeline *RxPipelineCreate(void);
+extern RxPipeline *RxPipelineLock(RxPipeline *pipeline);
+extern RxPipeline *RxLockedPipeAddFragment(RxPipeline *pipeline, RwUInt32 *firstIndex, RxNodeDefinition *nodeDef0, ...);
+extern RxPipeline *RxLockedPipeUnlock(RxPipeline *pipeline);
+
+/* the game's own PS2 pipelines, by ID */
+extern RxPipeline *GetPS2Pipeline(RwUInt32 pipelineId);
+
+/* the PS2Im3DFastTransform node definition (its body is func_0038DE60) */
+extern RxNodeDefinition D_006012E0;
+
+enum
+{
+    rwID_COREPLUGIN = 1,
+    rwID_WORLDPLUGIN = 2,
+    E_RW_DEFAULTPIPELINECREATION = 0x80000006
+};
+
+extern RwInt32 func_003331D8(RwInt32 code, ...);
+extern RwError *func_003332A0(RwError *error);
+
+#define _rwerror func_003331D8
+#define RwErrorSet func_003332A0
+
+#define RWERROR(ecode) \
+    do \
+    { \
+        RwError _rwErrorCode; \
+        _rwErrorCode.pluginID = rwID_WORLDPLUGIN; \
+        _rwErrorCode.errorCode = _rwerror ecode; \
+        RwErrorSet(&_rwErrorCode); \
+    } while (0)
+
 RxPipeline *RpWorldSetDefaultSectorPipeline(RxPipeline *pipeline)
 {
     if (!pipeline)
@@ -96,6 +129,70 @@ RwBool _rpWorldPipeAttach(void)
     return TRUE;
 }
 
+/* Creates the world module's platform Im3D pipelines (0x0038DBC8): the fast transform pipeline, and the game's PS2
+   pipelines for rendering. Compiles to the game's bytes, but isn't recorded as matched: tools/auto-match.py can't
+   place the string literal EE GCC puts in the plain .rodata section (its error message), TODO(#1425) */
+static inline RxPipeline *CreateIm3DFastTransformPipeline(void)
+{
+    RxPipeline *pipe;
+
+    pipe = RxPipelineCreate();
+    if (pipe)
+    {
+        RxPipeline *lpipe;
+
+        pipe->pluginId = rwID_COREPLUGIN;
+
+        lpipe = RxPipelineLock(pipe);
+        if (lpipe)
+        {
+            lpipe = RxLockedPipeAddFragment(lpipe, NULL, &D_006012E0, NULL);
+            if (lpipe && RxLockedPipeUnlock(lpipe))
+            {
+                return pipe;
+            }
+        }
+
+        RxPipelineDestroy(pipe);
+    }
+
+    RWERROR((E_RW_DEFAULTPIPELINECREATION, "FastIm3DTransform"));
+    return NULL;
+}
+
+RwBool func_0038DBC8(void)
+{
+    RxPipeline *transform;
+    RxPipeline *triPipe;
+    RxPipeline *linePipe;
+    RxPipeline *triStripPipe;
+    RxPipeline *otherPipe;
+
+    transform = CreateIm3DFastTransformPipeline();
+    triStripPipe = GetPS2Pipeline(4);
+    triPipe = GetPS2Pipeline(6);
+    otherPipe = GetPS2Pipeline(5);
+    linePipe = GetPS2Pipeline(7);
+
+    RWIM3DGLOBAL(platformIm3DRenderPipelines).triList = triPipe;
+    RWIM3DGLOBAL(platformIm3DRenderPipelines).triFan = triPipe;
+    RWIM3DGLOBAL(platformIm3DRenderPipelines).triStrip = triPipe;
+    RWIM3DGLOBAL(platformIm3DRenderPipelines).lineList = linePipe;
+    RWIM3DGLOBAL(platformIm3DRenderPipelines).polyLine = linePipe;
+    RWIM3DGLOBAL(reserved)[1] = (RwUInt32)otherPipe;
+    RWIM3DGLOBAL(reserved)[0] = (RwUInt32)triStripPipe;
+    RWIM3DGLOBAL(platformIm3DTransformPipeline) = transform;
+
+    RwIm3DSetTransformPipeline(transform);
+    func_00369FA0(triPipe, rwPRIMTYPETRILIST);
+    func_00369FA0(triPipe, rwPRIMTYPETRIFAN);
+    func_00369FA0(triPipe, rwPRIMTYPETRISTRIP);
+    func_00369FA0(linePipe, rwPRIMTYPELINELIST);
+    func_00369FA0(linePipe, rwPRIMTYPEPOLYLINE);
+
+    return TRUE;
+}
+
 /* Release the world module's platform Im3D pipelines (0x0038DD38). */
 void func_0038DD38(void)
 {
@@ -128,6 +225,22 @@ RxPipeline *func_0038DDD8(RwPrimitiveType primType)
     }
 
     return RWIM3DGLOBAL(platformIm3DRenderPipelines).triList;
+}
+
+/* the extra platform pipeline for a primitive type (0x0038DE00) */
+RxPipeline *func_0038DE00(RwPrimitiveType primType)
+{
+    if (primType == rwPRIMTYPEPOINTLIST)
+    {
+        return NULL;
+    }
+
+    if (primType & 3)
+    {
+        return (RxPipeline *)RWIM3DGLOBAL(reserved)[1];
+    }
+
+    return (RxPipeline *)RWIM3DGLOBAL(reserved)[0];
 }
 
 RxPipeline *func_0038DE48(void)

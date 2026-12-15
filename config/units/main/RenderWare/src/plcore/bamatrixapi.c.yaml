@@ -5,11 +5,13 @@ matched:
 - RwEngineSetMatrixTolerances
 - RwMatrixCreate
 - RwMatrixDestroy
+- RwMatrixMultiply
 - RwMatrixOrthoNormalize
 - RwMatrixQueryRotate
 - RwMatrixSetFreeListCreateParams
 - RwMatrixUpdate
 - _rwMatrixClose
+- _rwMatrixDeterminant
 - _rwMatrixIdentityError
 - _rwMatrixNormalError
 - _rwMatrixOpen
@@ -18,4 +20,4 @@ matched:
 - _rwMatrixSetOptimizations
 constants:
   MatrixMultiply: 0x00333960
-  defaultTolerance.27: 0x0064E1F0
+  defaultTolerance.30: 0x0064E1F0

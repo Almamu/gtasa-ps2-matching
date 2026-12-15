@@ -63,7 +63,7 @@ glabel RwMatrixRotate
     /* 2356F8 00335578 2D302002 */  daddu      $a2, $s1, $zero
     /* 2356FC 0033557C 2D200002 */  daddu      $a0, $s0, $zero
     /* 235700 00335580 01630046 */  sub.s      $f12, $f12, $f0
-    /* 235704 00335584 48D20C0C */  jal        func_00334920
+    /* 235704 00335584 48D20C0C */  jal        RwMatrixRotateOneMinusCosineSine
     /* 235708 00335588 2D28A003 */   daddu     $a1, $sp, $zero
     /* 23570C 0033558C 2D100002 */  daddu      $v0, $s0, $zero
     /* 235710 00335590 2000B17B */  lq         $s1, 0x20($sp)
