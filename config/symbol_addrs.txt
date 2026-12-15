@@ -976,6 +976,7 @@ ProgressAeroplaneDamage__14CDamageManagerFUc = 0x00162970; // type:func
 ApplyDamage__14CDamageManagerFP11CAutomobile10tComponentff = 0x001629F0; // type:func
 // Both random road-car generation paths supply the damage severity flag.
 SetRandomDamage__11CAutomobileFb = 0x00148570; // type:func
+HydraulicControl__11CAutomobileFv = 0x00142860; // type:func
 
 // Audio initializers in the main constructor table at 0x0065B6B0, 0x0065B6B4, 0x0065B6BC, 0x0065B6D8, and 0x0065B6E0.
 __sinit_AECutsceneTrackManager.cpp = 0x0065AD40; // type:func

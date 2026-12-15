@@ -1796,11 +1796,13 @@ void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDam
             float fSideOffset = 0.0f;
             fPanelDamageMultiplier = 4.0f;  // set here on the PS2 (0x146E20)
 
+            // ApplyDamage's result is tested on the PS2, its branch left empty (0x1471AC): bDamageDone is never read
             switch (nPieceType)
             {
             case COLPOINT_PIECETYPE_FRONTBUMPER:
-                Damage.ApplyDamage(this, CT_PANEL_FRONT_BUMPER, fImpulse * fPanelDamageMultiplier,
-                                   pHandling->fCollisionDamageMultiplier);
+                if (Damage.ApplyDamage(this, CT_PANEL_FRONT_BUMPER, fImpulse * fPanelDamageMultiplier,
+                                       pHandling->fCollisionDamageMultiplier))
+                    bDamageDone = true;
 
                 fSideForce = DotProduct(*pVecDamageNormal, GetMatrix().GetRight());
                 fSideOffset = DotProduct(*pVecDamagePos - GetPosition(), GetMatrix().GetRight());
@@ -1832,8 +1834,9 @@ void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDam
             case COLPOINT_PIECETYPE_BONNET:
                 if (nDamageChoices == 0 || (nDamageChoices & DAMAGE_CHOICE_BONNET))
                 {
-                    Damage.ApplyDamage(this, CT_DOOR_BONNET, fImpulse * fPanelDamageMultiplier,
-                                       pHandling->fCollisionDamageMultiplier);
+                    if (Damage.ApplyDamage(this, CT_DOOR_BONNET, fImpulse * fPanelDamageMultiplier,
+                                           pHandling->fCollisionDamageMultiplier))
+                        bDamageDone = true;
                 }
                 if (nDamageChoices == 0)
                     break;
@@ -1841,8 +1844,9 @@ void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDam
             case COLPOINT_PIECETYPE_FRONTLEFTWING:
                 if (nDamageChoices == 0 || (nDamageChoices & DAMAGE_CHOICE_FRONT_LEFT_WING))
                 {
-                    Damage.ApplyDamage(this, CT_PANEL_FRONT_LEFT, fImpulse * fPanelDamageMultiplier,
-                                       pHandling->fCollisionDamageMultiplier);
+                    if (Damage.ApplyDamage(this, CT_PANEL_FRONT_LEFT, fImpulse * fPanelDamageMultiplier,
+                                           pHandling->fCollisionDamageMultiplier))
+                        bDamageDone = true;
                 }
                 if (nDamageChoices == 0)
                     break;
@@ -1850,8 +1854,9 @@ void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDam
             case COLPOINT_PIECETYPE_FRONTRIGHTWING:
                 if (nDamageChoices == 0 || (nDamageChoices & DAMAGE_CHOICE_FRONT_RIGHT_WING))
                 {
-                    Damage.ApplyDamage(this, CT_PANEL_FRONT_RIGHT, fImpulse * fPanelDamageMultiplier,
-                                       pHandling->fCollisionDamageMultiplier);
+                    if (Damage.ApplyDamage(this, CT_PANEL_FRONT_RIGHT, fImpulse * fPanelDamageMultiplier,
+                                           pHandling->fCollisionDamageMultiplier))
+                        bDamageDone = true;
                 }
                 if (nDamageChoices == 0)
                     break;
@@ -1859,14 +1864,16 @@ void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDam
             case COLPOINT_PIECETYPE_WINDSCREEN:
                 if (nDamageChoices == 0 || (nDamageChoices & DAMAGE_CHOICE_WINDSCREEN))
                 {
-                    Damage.ApplyDamage(this, CT_PANEL_WINDSCREEN, fImpulse * fPanelDamageMultiplier,
-                                       pHandling->fCollisionDamageMultiplier);
+                    if (Damage.ApplyDamage(this, CT_PANEL_WINDSCREEN, fImpulse * fPanelDamageMultiplier,
+                                           pHandling->fCollisionDamageMultiplier))
+                        bDamageDone = true;
                 }
                 break;
 
             case COLPOINT_PIECETYPE_REARBUMPER:
-                Damage.ApplyDamage(this, CT_PANEL_REAR_BUMPER, fImpulse * fPanelDamageMultiplier,
-                                   pHandling->fCollisionDamageMultiplier);
+                if (Damage.ApplyDamage(this, CT_PANEL_REAR_BUMPER, fImpulse * fPanelDamageMultiplier,
+                                       pHandling->fCollisionDamageMultiplier))
+                    bDamageDone = true;
                 // fSideForce isn't read here: libGTASA's DWARF has this DotProduct inlined (line 3002), as in the front
                 // bumper's case
                 fSideForce = DotProduct(*pVecDamageNormal, GetMatrix().GetRight());
@@ -1875,10 +1882,10 @@ void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDam
 
                 // the rear bumper's spread: the boot, and a van's rear doors
                 if (m_nVehicleFlags.bIsVan && fSideOffset > 0.1f && fImpulse > FRONT_DAMAGE_MAG_MIN_WING * m_fMass)
-                    nDamageChoices = DAMAGE_CHOICE_REAR_RIGHT_DOOR;
+                    nDamageChoices |= DAMAGE_CHOICE_REAR_RIGHT_DOOR;  // |= on the PS2 (0x1472B8)
                 else if (m_nVehicleFlags.bIsVan && fSideOffset < -0.1f &&
                          fImpulse > FRONT_DAMAGE_MAG_MIN_WING * m_fMass)
-                    nDamageChoices = DAMAGE_CHOICE_REAR_LEFT_DOOR;
+                    nDamageChoices |= DAMAGE_CHOICE_REAR_LEFT_DOOR;
 
                 if (Damage.GetPanelStatus(REAR_BUMPER) < DT_PANEL_BASHED2)
                     nDamageChoices |= DAMAGE_CHOICE_BOOT;
@@ -1889,8 +1896,9 @@ void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDam
             case COLPOINT_PIECETYPE_TRUNK:
                 if (nDamageChoices == 0 || (nDamageChoices & DAMAGE_CHOICE_BOOT))
                 {
-                    Damage.ApplyDamage(this, CT_DOOR_BOOT, fImpulse * fPanelDamageMultiplier,
-                                       pHandling->fCollisionDamageMultiplier);
+                    if (Damage.ApplyDamage(this, CT_DOOR_BOOT, fImpulse * fPanelDamageMultiplier,
+                                           pHandling->fCollisionDamageMultiplier))
+                        bDamageDone = true;
                 }
                 if (nDamageChoices == 0)
                     break;
@@ -1898,8 +1906,9 @@ void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDam
             case COLPOINT_PIECETYPE_REARLEFTDOOR:
                 if (nDamageChoices == 0 || (nDamageChoices & DAMAGE_CHOICE_REAR_LEFT_DOOR))
                 {
-                    Damage.ApplyDamage(this, CT_DOOR_REAR_LEFT, fImpulse * fPanelDamageMultiplier,
-                                       pHandling->fCollisionDamageMultiplier);
+                    if (Damage.ApplyDamage(this, CT_DOOR_REAR_LEFT, fImpulse * fPanelDamageMultiplier,
+                                           pHandling->fCollisionDamageMultiplier))
+                        bDamageDone = true;
                 }
                 if (nDamageChoices == 0)
                     break;
@@ -1907,19 +1916,22 @@ void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDam
             case COLPOINT_PIECETYPE_REARRIGHTDOOR:
                 if (nDamageChoices == 0 || (nDamageChoices & DAMAGE_CHOICE_REAR_RIGHT_DOOR))
                 {
-                    Damage.ApplyDamage(this, CT_DOOR_REAR_RIGHT, fImpulse * fPanelDamageMultiplier,
-                                       pHandling->fCollisionDamageMultiplier);
+                    if (Damage.ApplyDamage(this, CT_DOOR_REAR_RIGHT, fImpulse * fPanelDamageMultiplier,
+                                           pHandling->fCollisionDamageMultiplier))
+                        bDamageDone = true;
                 }
                 break;
 
             case COLPOINT_PIECETYPE_FRONTLEFTDOOR:
-                Damage.ApplyDamage(this, CT_DOOR_FRONT_LEFT, fImpulse * fPanelDamageMultiplier,
-                                   pHandling->fCollisionDamageMultiplier);
+                if (Damage.ApplyDamage(this, CT_DOOR_FRONT_LEFT, fImpulse * fPanelDamageMultiplier,
+                                       pHandling->fCollisionDamageMultiplier))
+                    bDamageDone = true;
                 break;
 
             case COLPOINT_PIECETYPE_FRONTRIGHTDOOR:
-                Damage.ApplyDamage(this, CT_DOOR_FRONT_RIGHT, fImpulse * fPanelDamageMultiplier,
-                                   pHandling->fCollisionDamageMultiplier);
+                if (Damage.ApplyDamage(this, CT_DOOR_FRONT_RIGHT, fImpulse * fPanelDamageMultiplier,
+                                       pHandling->fCollisionDamageMultiplier))
+                    bDamageDone = true;
                 break;
             }
         }
@@ -1949,20 +1961,14 @@ void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDam
             if (GetDamageEntity() && GetDamageEntity()->GetIsTypeVehicle() &&
                 ((CVehicle *)GetDamageEntity())->pDriver && pDriver && fImpulse > 5.0f)
             {
-                CVehicle *pVehicle = (CVehicle *)GetDamageEntity();
-                CVehicle *pOtherVehicle = this;
-                CVector v;
-                v.FromSubtract(pVehicle->m_vecMoveSpeed, m_vecMoveSpeed);
-
-                if (DotProduct(m_vecDamageNormal, v) < 0.0f)
+                // the PS2's: this car's driver is told when this car is no faster, and the other driver reacts (PC's
+                // compares the damage normal with the relative speed and tells either driver) (0x147560)
+                if (m_vecMoveSpeed.Magnitude() <= ((CVehicle *)GetDamageEntity())->GetMoveSpeed().Magnitude())
                 {
-                    pVehicle = this;
-                    pOtherVehicle = (CVehicle *)GetDamageEntity();
+                    CEventVehicleDamageCollision event(this, GetDamageEntity(), WEAPONTYPE_RAMMEDBYCAR);
+                    pDriver->GetPedIntelligence()->AddEvent(event, false);
+                    ReactToVehicleDamage(((CVehicle *)GetDamageEntity())->pDriver);
                 }
-
-                CEventVehicleDamageCollision event(pVehicle, pOtherVehicle, WEAPONTYPE_RAMMEDBYCAR);
-                pVehicle->pDriver->GetPedIntelligence()->AddEvent(event, false);
-                ReactToVehicleDamage(pVehicle->pDriver);
             }
 
             if (fImpulse > 5.0f)
@@ -2026,7 +2032,7 @@ void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDam
                     if (GetDamageEntity() && GetDamageEntity() == FindPlayerVehicle())
                         m_nHealth -= fImpulse / 1.5f;
                     else
-                        m_nHealth -= fImpulse * 0.25f;
+                        m_nHealth -= fImpulse / 4.0f;  // a division on the PS2 (0x1478B4)
                 }
                 else
                 {
@@ -2658,6 +2664,8 @@ CPhysical *CAutomobile::SpawnFlyingComponent(int32 index, uint32 type)
 }
 
 
+// inlined into ProcessControl and ProcessAI on the PS2 (0x14E784), and kept out of line
+#pragma auto_inline on
 void CAutomobile::ReduceHornCounter()
 {
     if (m_cHorn > 0)
@@ -2665,6 +2673,7 @@ void CAutomobile::ReduceHornCounter()
         m_cHorn--;
     }
 }
+#pragma auto_inline reset
 
 
 // PC computes the splash colour and throws it away, so only the three CTimeCycle calls and the rand are left. Its frame
@@ -3247,12 +3256,11 @@ void CAutomobile::ProcessControl()
         float ratio;
         if (!m_nAutomobileFlags.bIsMonsterTruck)
         {
-            int32 i = 0;
-            do
+            for (int32 i = 0; i < MAX_WHEELS; i++)
             {
                 ratio = 1.0f - m_fSuspensionLength[i] / m_fLineLength[i];
                 m_aWheelRatios[i] = (m_aWheelRatios[i] - ratio) / (1.0f - ratio);
-            } while (++i < MAX_WHEELS);
+            }
         }
 
         CVector aWheelSpeeds[MAX_WHEELS];
@@ -3349,12 +3357,12 @@ void CAutomobile::ProcessControl()
                 case '4':
                     m_nDriveWheelsOnGround++;
                     break;
-                case 'F':
-                    if (i == FRONT_LEFT_WHEEL || i == FRONT_RIGHT_WHEEL)
+                case 'R':  // ahead of 'F' on the PS2
+                    if (i == REAR_LEFT_WHEEL || i == REAR_RIGHT_WHEEL)
                         m_nDriveWheelsOnGround++;
                     break;
-                case 'R':
-                    if (i == REAR_LEFT_WHEEL || i == REAR_RIGHT_WHEEL)
+                case 'F':
+                    if (i == FRONT_LEFT_WHEEL || i == FRONT_RIGHT_WHEEL)
                         m_nDriveWheelsOnGround++;
                     break;
                 }
@@ -3368,7 +3376,7 @@ void CAutomobile::ProcessControl()
             nDriveForceCheat = TRANSMISSION_CHEAT_AI;
 
         fDriveForce = 0.0f;
-        if (m_nVehicleFlags.bEngineOn && !(pHandling->mFlags & (MF_IS_HELI | MF_IS_PLANE)))
+        if (m_nVehicleFlags.bEngineOn && !(pHandling->mFlags & MF_IS_HELI) && !(pHandling->mFlags & MF_IS_PLANE))
         {
             // Columns: the call at 5573:42 and the vdiv at 5574:16 (`/=`) with the mass at 19 fit these two
             // statements at three tabs. The static fThrust is only declared (the DWARF lists it, with no location):
@@ -3382,19 +3390,18 @@ void CAutomobile::ProcessControl()
 
         float fAdhesiveScalar;
         if (GetStatus() == STATUS_PHYSICS)
-            fAdhesiveScalar = m_fExtraTractionMult * G_fGravity * pHandling->fTractionMultiplier;
+            fAdhesiveScalar = m_fExtraTractionMult * G_fGravity * pHandling->fTractionMultiplier / nNumWheels;
         else
-            fAdhesiveScalar = G_fGravity * pHandling->fTractionMultiplier;
+            fAdhesiveScalar = G_fGravity * pHandling->fTractionMultiplier / nNumWheels;
         // G_fGravity (handlingMgr.h, 0x3B83126E: one ulp below 0.004f) and nNumWheels are in the original CU's DWARF,
         // which only lists the constants code uses; G_fGravity is the only use of its value here, the adhesion shared
         // out over the four wheels the likeliest of nNumWheels' (unconfirmed: any 4 compiles the same).
         // m_fMassMultiplier is the DWARF's name for the field at 0x98
-        fAdhesiveScalar /= nNumWheels;
         fAdhesiveScalar /= m_fMassMultiplier;
 
         if (CCheat::IsCheatActive(CCheat::STRONGGRIP_CHEAT))
             fAdhesiveScalar *= 4.0f;
-        else if (GetModelIndex() == MODEL_VORTEX && ((CPlane *)this)->m_fThrottleControl == 0.0)
+        else if (GetModelIndex() == MODEL_VORTEX && ((CPlane *)this)->m_fThrottleControl == 0.0f)
             fAdhesiveScalar *= 4.0f;
 
         if (this != FindPlayerVehicle())
@@ -3413,9 +3420,10 @@ void CAutomobile::ProcessControl()
 
         static float fDoSpeepSteerFrac = 4.0f;
 
+        // one variable on the PS2: the steer limit and the steer angle passed on share $f12 (0x14C3CC)
+        float fUseSteerAngle;
         if (fDoSpeepSteerFrac > 0.0f)
         {
-            float fSteerLimitNotSkid;
             if (fSpeed > 0.01f && (m_aWheelCounts[FRONT_LEFT_WHEEL] > 0.0f || m_aWheelCounts[REAR_LEFT_WHEEL] > 0.0f) &&
                 GetStatus() == STATUS_PLAYER)
             {
@@ -3424,25 +3432,27 @@ void CAutomobile::ProcessControl()
                 CColPoint colTempPoint;
                 colTempPoint.SetSurfaceTypeA(SURFACE_TYPE_WHEELBASE);
                 colTempPoint.SetSurfaceTypeB(SURFACE_TYPE_TARMAC);
-                float fAdhesiveLimit = fAdhesiveScalar * fDoSpeepSteerFrac * 4.0f * g_surfaceInfos.GetAdhesiveLimit(colTempPoint);
+                float fAdhesiveLimit = fAdhesiveScalar * (4.0f * fDoSpeepSteerFrac) * g_surfaceInfos.GetAdhesiveLimit(colTempPoint);
 
                 // two lines, as the original's DWARF has the Min on one (5621) and the ASin and the divide on the next
-                fSteerLimitNotSkid = CMaths::Min(1.0f, fAdhesiveLimit / (fSpeed * fSpeed));
-                fSteerLimitNotSkid = CMaths::ASin(fSteerLimitNotSkid) / DEGTORAD(pHandling->fSteeringLock);
+                fUseSteerAngle = CMaths::ASin(CMaths::Min(1.0f, fAdhesiveLimit / (fSpeed * fSpeed))) /
+                                     DEGTORAD(pHandling->fSteeringLock);
 
-                if ((m_fSteerAngle < 0.0 && fRightDotProd > 0.05f) ||
+                if ((m_fSteerAngle < 0.0f && fRightDotProd > 0.05f) ||
                     (m_fSteerAngle > 0.0f && fRightDotProd < -0.05f) || GetIsHandbrakeOn())
-                    fSteerLimitNotSkid = 1.0f;
+                    fUseSteerAngle = 1.0f;
 
-                fSteerLimitNotSkid = CMaths::Min(1.0f, fSteerLimitNotSkid);
+                fUseSteerAngle = CMaths::Min(1.0f, fUseSteerAngle);
             }
             else
-                fSteerLimitNotSkid = 1.0f;
-            m_fSteerAngle *= fSteerLimitNotSkid;
+                fUseSteerAngle = 1.0f;
+            m_fSteerAngle *= fUseSteerAngle;
         }
 
+        // TODO(#1433): a dead store standing in for whatever the PS2 has here: the front pair's steer angle is
+        // loaded ahead of the bDoRearWheelsFirst test (0x14C48C), its else-arm load gone
+        fUseSteerAngle = m_fSteerAngle;
         bool bDoRearWheelsFirst = hFlagsLocal & HF_PROCESS_REARWHEEL_1ST;
-        float fUseSteerAngle;
         if (!bDoRearWheelsFirst)
         {
             if (hFlagsLocal & HF_STEER_REARWHEELS)
@@ -3546,7 +3556,7 @@ void CAutomobile::ProcessControl()
         fDampRate = CMaths::Pow(CVehicle::WHEELSPIN_FALL_RATE, CTimer::GetTimeStep());
     else
         fDampRate = CMaths::Pow(CVehicle::WHEELSPIN_RISE_RATE, CTimer::GetTimeStep());
-    m_fWheelSpinForAudio = m_fWheelSpinForAudio * fDampRate + fCountWheelSpin * (1.0f - fDampRate);
+    m_fWheelSpinForAudio = fDampRate * m_fWheelSpinForAudio + (1.0f - fDampRate) * fCountWheelSpin;
 
     // the pad's bump and surface shakes are cut for the last 1247 ms of every 2048
     if ((CTimer::GetTimeInMilliseconds() & 2047) > 800)
@@ -3624,10 +3634,11 @@ void CAutomobile::ProcessControl()
             bool bApplyToTractor = false;
             if (m_pTowingVehicle->m_vecMoveSpeed.x != 0.0f || m_pTowingVehicle->m_vecMoveSpeed.y != 0.0f ||
                 m_pTowingVehicle->m_vecMoveSpeed.z != 0.0f || m_vecMoveSpeed.MagnitudeSqr() > 0.1f * 0.1f)
-            {
                 bApplyToTractor = true;
+
+            // tested again on the PS2 (0x14D158)
+            if (bApplyToTractor)
                 m_pTowingVehicle->UpdateTractorLink(false, false);
-            }
             UpdateTrailerLink(false, false);
 
             if (m_pTowingVehicle && GetStatus() == STATUS_TRAILER)
@@ -3780,7 +3791,7 @@ bool CAutomobile::ProcessAI(uint32 &nProcContFlags)
 
     if ((nProcContFlags & PROCCONT_EXTRA_GRIP) || CCheat::IsCheatActive(CCheat::STRONGGRIP_CHEAT))
     {
-        m_vecCOM.z = -m_fHeightAboveRoad + 0.3f * m_fSuspensionLength[FRONT_LEFT_WHEEL];
+        m_vecCOM.z = -1.0f * m_fHeightAboveRoad + 0.3f * m_fSuspensionLength[FRONT_LEFT_WHEEL];
     }
     else if (GetStatus() == STATUS_PHYSICS)
     {
@@ -3822,8 +3833,8 @@ bool CAutomobile::ProcessAI(uint32 &nProcContFlags)
         const CVector &vPos = GetPosition();
         const CVector &vForward = GetMatrix().GetForward();
         const CVector &vRight = GetMatrix().GetRight();
-        const float fForwardDist = 10.0f;
-        const float fRightDist = 3.0f;
+        float fForwardDist = 10.0f;  // not const on the PS2: the constants' registers (0x14DCF8)
+        float fRightDist = 3.0f;
         CVector vTargetPos = vPos + vForward * fForwardDist + vRight * fRightDist;
 
         CColPoint colPoint;
@@ -3855,7 +3866,7 @@ bool CAutomobile::ProcessAI(uint32 &nProcContFlags)
 
         if (GetModelIndex() == MODEL_RCBANDIT && !CVehicle::bDisableRemoteDetonationOnContact)
         {
-            CVector Temp, Temp2 = FindPlayerCoors();  // both unused
+            CVector Temp = GetPosition(), Temp2 = FindPlayerCoors();  // both unused
 
             if (RcbanditCheckHitWheels() || m_nPhysicalFlags.bIsInWater)
             {
@@ -3909,7 +3920,7 @@ bool CAutomobile::ProcessAI(uint32 &nProcContFlags)
                 if (!(GetMatrix().GetRight().z > 0.0f))
                     fCountScale *= -1.0f;
 
-                m_vecCOM.z = pHandling->CentreOfMass.z + fCountScale * CAR_BALANCE_MULT *
+                m_vecCOM.z = pHandling->CentreOfMass.z + CAR_BALANCE_MULT * fCountScale *
                                                              (pPad->GetSteeringLeftRight() / PAD_STICK_RANGE) *
                                                              pColModel->GetBoundBoxMax().z;
             }
@@ -3936,37 +3947,28 @@ bool CAutomobile::ProcessAI(uint32 &nProcContFlags)
             else
                 fRotForce *= CStats::GetFatAndMuscleModifier(STAT_MODIFIER_CAR_INAIR_BALANCE);
 
-            fRotForce *= CMaths::Min(1.0f, 3000.0f / m_fTurnMass);
-            fRotForce *= m_fTurnMass;
+            fRotForce *= m_fTurnMass * CMaths::Min(1.0f, 3000.0f / m_fTurnMass);
 
-            float fStickX = pPad->GetSteeringLeftRight() / PAD_STICK_RANGE;
-            float fStickY = pPad->GetSteeringUpDown() / PAD_STICK_RANGE;
-
-            // PC's: the mouse when it's on for the camera, where Android asks CHID for a keyboard
-            if (CCamera::m_bUseMouse3rdPerson && CMaths::Abs(fStickX) < 0.05f &&
-                CMaths::Abs(fStickY) < 0.05f)
-            {
-                fStickX = CMaths::Min(1.5f, CMaths::Max(-1.5f, pPad->GetAmountMouseMoved().x * CAR_INAIR_MOUSE_MULT));
-                fStickY = CMaths::Min(1.5f, CMaths::Max(-1.5f, pPad->GetAmountMouseMoved().y * CAR_INAIR_MOUSE_MULT));
-            }
-
+            // the PS2 asks the pad for the stick at each use (0x14E308)
             if (pPad->GetHandBrake())
             {
                 fRotSpeed = DotProduct(m_vecTurnSpeed, GetMatrix().GetUp());
-                if ((fRotSpeed < CAR_INAIR_ROTLIM && fStickX < 0.0f) ||
-                    (fRotSpeed > -CAR_INAIR_ROTLIM && fStickX > 0.0f))
+                if ((fRotSpeed < CAR_INAIR_ROTLIM && pPad->GetSteeringLeftRight() < 0.0f) ||
+                    (fRotSpeed > -CAR_INAIR_ROTLIM && pPad->GetSteeringLeftRight() > 0.0f))
                 {
-                    ApplyTurnForce(fRotForce * (fStickX * CTimer::GetTimeStep()) * GetMatrix().GetRight(),
+                    ApplyTurnForce(fRotForce * (pPad->GetSteeringLeftRight() / PAD_STICK_RANGE * CTimer::GetTimeStep()) *
+                                       GetMatrix().GetRight(),
                                    m_vecCOM + GetMatrix().GetForward());
                 }
             }
             else if (!pPad->GetAccelerate())
             {
                 fRotSpeed = DotProduct(m_vecTurnSpeed, GetMatrix().GetForward());
-                if ((fRotSpeed < CAR_INAIR_ROTLIM && fStickX < 0.0f) ||
-                    (fRotSpeed > -CAR_INAIR_ROTLIM && fStickX > 0.0f))
+                if ((fRotSpeed < CAR_INAIR_ROTLIM && pPad->GetSteeringLeftRight() < 0.0f) ||
+                    (fRotSpeed > -CAR_INAIR_ROTLIM && pPad->GetSteeringLeftRight() > 0.0f))
                 {
-                    ApplyTurnForce(fRotForce * (fStickX * CTimer::GetTimeStep()) * GetMatrix().GetRight(),
+                    ApplyTurnForce(fRotForce * (pPad->GetSteeringLeftRight() / PAD_STICK_RANGE * CTimer::GetTimeStep()) *
+                                       GetMatrix().GetRight(),
                                    m_vecCOM + GetMatrix().GetUp());
                 }
             }
@@ -3974,10 +3976,11 @@ bool CAutomobile::ProcessAI(uint32 &nProcContFlags)
             if (!pPad->GetAccelerate())
             {
                 fRotSpeed = DotProduct(m_vecTurnSpeed, GetMatrix().GetRight());
-                if ((fRotSpeed < CAR_INAIR_ROTLIM && fStickY < 0.0f) ||
-                    (fRotSpeed > -CAR_INAIR_ROTLIM && fStickY > 0.0f))
+                if ((fRotSpeed < CAR_INAIR_ROTLIM && pPad->GetSteeringUpDown() < 0.0f) ||
+                    (fRotSpeed > -CAR_INAIR_ROTLIM && pPad->GetSteeringUpDown() > 0.0f))
                 {
-                    ApplyTurnForce((fRotForce * fStickY * CTimer::GetTimeStep()) * GetMatrix().GetUp(),
+                    ApplyTurnForce(fRotForce * (pPad->GetSteeringUpDown() / PAD_STICK_RANGE * CTimer::GetTimeStep()) *
+                                       GetMatrix().GetUp(),
                                    m_vecCOM + GetMatrix().GetForward());
                 }
             }
@@ -4103,7 +4106,7 @@ bool CAutomobile::ProcessAI(uint32 &nProcContFlags)
 
         if (!IsAlarmActivated())
             m_cHorn = 0;
-        return false;
+        break;  // a break on the PS2, as the other cases
     case STATUS_WRECKED:  // after STATUS_PLAYER_DISABLED: the inlined calls' lines (6525-6529)
         SetBrakePedal(0.05f);
         SetIsHandbrakeOn(true);
@@ -4688,6 +4691,13 @@ void CAutomobile::UpdateWheelMatrix(int32 nWheelIndex, int32 nOptionFlags)
     matrix.UpdateRW();
 }
 
+// TODO(#1462): name and body invented: PreRender's hydraulics test (0x154148) compares with TRUE a Bool8 that negates
+// the type's `!= VEHICLE_TYPE_CAR`; the original helper is unknown
+static inline Bool8 IsTypeCar(CVehicle *pVehicle)
+{
+    return !(pVehicle->GetVehicleType() != VEHICLE_TYPE_CAR);
+}
+
 /* PC's, where Android's text differs (read off this binary's bytes): no MobileSettings test on the taxi light, no dummy
    case (an arm64 workaround), the siren cases in PC's order (599, 596 to 598, 427, 416, 407) with only the non-zero
    colours set (case 407 sets all six, as Android's: the original's `xor cl, cl` for Blue2), the colours zeroed inside
@@ -4711,7 +4721,7 @@ void CAutomobile::UpdateWheelMatrix(int32 nWheelIndex, int32 nOptionFlags)
    871014). CEMENT_TILT_ANGLE and CEMENT_ROT_SPEED_MULT are read-only (871050, 871054). */
 void CAutomobile::PreRender()
 {
-    CVector SirenCoors, SirenCoorsL, SirenCoorsR;
+    CVector SirenCoorsL, SirenCoorsR, SirenCoors;  // in this order on the PS2: the stack slots
     UInt8 SirenNum, SirenState;
     UInt8 Red1, Green1, Blue1, Red2, Green2, Blue2;
 
@@ -4736,7 +4746,7 @@ void CAutomobile::PreRender()
 
             float fHeight = pColData->m_pLineArray[i].m_vecStart.z;
             if (ratio > 0.0f)
-                fHeight -= m_fSuspensionLength[i] * ratio;
+                fHeight -= ratio * m_fSuspensionLength[i];
 
             // a literal 1.0f: the original reads the shared 1.0f (858624), not BILLS_EXTENSION_LIMIT's copy (870fd0)
             if (m_aWheelRatios[i] < 1.0f && fHeight > m_aWheelSuspensionHeights[i])
@@ -4792,7 +4802,13 @@ void CAutomobile::PreRender()
                 m_aWheelColPoints[FRONT_LEFT_WHEEL].SetSurfaceTypeB(SURFACE_TYPE_DEFAULT);
             }
 
+            // TODO(#1433): a dead store standing in for the PS2's bodiless speed test here (0x151238): only the
+            // ABS and its compare with 90 are left
             bool32 bProduceWheelDrops;  // unused: declared here in the DWARF (line 7326), with no location
+            if (ABS(fAutomobileSpeed) < 90.0f)
+                bProduceWheelDrops = true;
+            else
+                bProduceWheelDrops = false;
 
             if (GetStatus() == STATUS_PHYSICS || GetStatus() == STATUS_PLAYER ||
                 GetStatus() == STATUS_PLAYER_PLAYBACKFROMBUFFER || GetStatus() == STATUS_SIMPLE)
@@ -4814,7 +4830,7 @@ void CAutomobile::PreRender()
                 {
                     nWheelParticleFlags = 0;
                     if ((i == FRONT_LEFT_WHEEL || i == FRONT_RIGHT_WHEEL) && bDoFrontSkidSmoke == false)
-                        nWheelParticleFlags |= WHEEL_PARTICLES_NO_SKID;
+                        nWheelParticleFlags += WHEEL_PARTICLES_NO_SKID;
 
                     if (bWheelBloody[i])
                         nWheelParticleFlags += WHEEL_PARTICLES_BLOODY;
@@ -4827,7 +4843,7 @@ void CAutomobile::PreRender()
                     else
                         fOutsideVector = 1.0f;
 
-                    AddSingleWheelParticles((tWheelState)m_aWheelState[i], Damage.GetWheelStatus(i), m_aRatioHistory[i], fTempSpeed,
+                    AddSingleWheelParticles(m_aWheelState[i], Damage.GetWheelStatus(i), m_aRatioHistory[i], fTempSpeed,
                                             &m_aWheelColPoints[i], &m_aWheelColPoints[i].GetPosition(), fOutsideVector,
                                             i, aWheelSkidmarkType[i], &bWheelBloody[i], nWheelParticleFlags);
                 }
@@ -4843,7 +4859,7 @@ void CAutomobile::PreRender()
                 nWheelParticleFlags += WHEEL_PARTICLES_MORE_SKIDMARKS;
 
             CVector vecColPosition = m_aWheelColPoints[REAR_LEFT_WHEEL].GetPosition() + GetMatrix().GetForward() * 2.0f;
-            AddSingleWheelParticles((tWheelState)m_aWheelState[REAR_LEFT_WHEEL], Damage.GetWheelStatus(REAR_LEFT_WHEEL),
+            AddSingleWheelParticles(m_aWheelState[REAR_LEFT_WHEEL], Damage.GetWheelStatus(REAR_LEFT_WHEEL),
                                     m_aRatioHistory[REAR_LEFT_WHEEL], fTempSpeed, &m_aWheelColPoints[REAR_LEFT_WHEEL],
                                     &vecColPosition, 1.0f, MIDDLE_LEFT_WHEEL_PARTICLES_INDEX,
                                     aWheelSkidmarkType[REAR_LEFT_WHEEL],
@@ -4856,7 +4872,7 @@ void CAutomobile::PreRender()
                 nWheelParticleFlags += WHEEL_PARTICLES_MORE_SKIDMARKS;
 
             vecColPosition = m_aWheelColPoints[REAR_RIGHT_WHEEL].GetPosition() + GetMatrix().GetForward() * 2.0f;
-            AddSingleWheelParticles((tWheelState)m_aWheelState[REAR_RIGHT_WHEEL], Damage.GetWheelStatus(REAR_RIGHT_WHEEL),
+            AddSingleWheelParticles(m_aWheelState[REAR_RIGHT_WHEEL], Damage.GetWheelStatus(REAR_RIGHT_WHEEL),
                                     m_aRatioHistory[REAR_RIGHT_WHEEL], fTempSpeed, &m_aWheelColPoints[REAR_RIGHT_WHEEL],
                                     &vecColPosition, 1.0f, MIDDLE_RIGHT_WHEEL_PARTICLES_INDEX,
                                     aWheelSkidmarkType[REAR_RIGHT_WHEEL],
@@ -4884,13 +4900,13 @@ void CAutomobile::PreRender()
 
     switch (GetModelIndex())
     {
-    case MODEL_FIRETRUK:
-    case MODEL_AMBULAN:
-    case MODEL_ENFORCER:
-    case MODEL_COPCARLA:
+    case MODEL_COPCARLA:  // in this order on the PS2: Metrowerks tests the cases last to first (0x1516A0)
     case MODEL_COPCARSF:
     case MODEL_COPCARVG:
     case MODEL_COPCARRU:
+    case MODEL_ENFORCER:
+    case MODEL_AMBULAN:
+    case MODEL_FIRETRUK:
         if (m_nVehicleFlags.bSirenOrAlarm)
         {
             // one chained assignment: it stores right to left, so Blue2 is zeroed first and Green2's zero is copied
@@ -4922,9 +4938,7 @@ void CAutomobile::PreRender()
             case MODEL_AMBULAN:
                 SirenCoorsL = CVector(0.6f, 0.9f, 1.2f);
                 SirenCoorsR = CVector(-0.6f, 0.9f, 1.2f);
-                Red1 = 255;
-                Green1 = 0;
-                Blue1 = 0;
+                Red1 = 255;  // the PS2 sets only the non-zero colours (0x1518C8)
                 Red2 = 255;
                 Green2 = 255;
                 Blue2 = 255;
@@ -4933,11 +4947,8 @@ void CAutomobile::PreRender()
                 SirenCoorsL = CVector(0.9f, 3.2f, 1.3f);
                 SirenCoorsR = CVector(-0.9f, 3.2f, 1.3f);
                 Red1 = 255;
-                Green1 = 0;
-                Blue1 = 0;
                 Red2 = 255;
                 Green2 = 255;
-                Blue2 = 0;
                 break;
             }
 
@@ -4989,9 +5000,19 @@ void CAutomobile::PreRender()
                 float Sinus;
                 float Cosinus;
 
+                // computed and not used on the PS2 (0x151F88)
+                Angle = (CTimer::GetTimeInMilliseconds() & 1023) * (6.28f / 1024.0f);
+                Sinus = CMaths::Sin(Angle);
+                Cosinus = CMaths::Cos(Angle);
+
                 CPointLights::AddLight(CPointLights::PLTYPE_POINTLIGHT, Temp + 2.0f * GetMatrix().GetUp(),
                                        CVector(0.0f, 0.0f, 0.0f), 10.0f, Red / 200.0f, Green / 200.0f, Blue / 200.0f,
                                        CPointLights::FOGEFF_OFF, true, NULL);
+
+                // TODO(#1463): self-assignments standing in for whatever the PS2 rewrites the two positions with here:
+                // it reloads both and stores them back in place, after the light (0x1520F4)
+                SirenCoorsL = SirenCoorsL;
+                SirenCoorsR = SirenCoorsR;
 
                 Red1 = Red1 * CTimeCycle::GetSpriteBrightness();
                 Green1 = Green1 * CTimeCycle::GetSpriteBrightness();
@@ -5095,10 +5116,18 @@ void CAutomobile::PreRender()
 
     if (this != FindPlayerVehicle() || !TheCamera.GetLookingForwardFirstPerson())
     {
-        if (m_nVehicleFlags.bIsRCVehicle && GetVehicleType() != VEHICLE_TYPE_CAR)
-            CShadows::StoreShadowForVehicle(this, VEHICLE_SHADOW_RCBARON);
+        // nested on the PS2, each arm its own call (0x152D68)
+        if (m_nVehicleFlags.bIsRCVehicle)
+        {
+            if (GetVehicleType() == VEHICLE_TYPE_CAR)
+                CShadows::StoreShadowForVehicle(this, VEHICLE_SHADOW_CAR);
+            else
+                CShadows::StoreShadowForVehicle(this, VEHICLE_SHADOW_RCBARON);
+        }
         else
+        {
             CShadows::StoreShadowForVehicle(this, VEHICLE_SHADOW_CAR);
+        }
     }
 
     CMatrix matrix;
@@ -5140,10 +5169,10 @@ void CAutomobile::PreRender()
             aWheelOffsets[i] = m_aWheelColPoints[i].GetPosition() - GetPosition();
             aWheelSpeeds[i] = GetSpeed(aWheelOffsets[i]);
             if (i == FRONT_LEFT_WHEEL || i == FRONT_RIGHT_WHEEL)
-                m_aWheelAngularVelocity[i] = ProcessWheelRotation((tWheelState)m_aWheelState[i], vecFrontForward, aWheelSpeeds[i],
+                m_aWheelAngularVelocity[i] = ProcessWheelRotation(m_aWheelState[i], vecFrontForward, aWheelSpeeds[i],
                     pModelInfo->GetWheelScale(i == FRONT_LEFT_WHEEL || i == FRONT_RIGHT_WHEEL) * 0.5f);
             else
-                m_aWheelAngularVelocity[i] = ProcessWheelRotation((tWheelState)m_aWheelState[i], vecRearForward, aWheelSpeeds[i],
+                m_aWheelAngularVelocity[i] = ProcessWheelRotation(m_aWheelState[i], vecRearForward, aWheelSpeeds[i],
                     pModelInfo->GetWheelScale(i == FRONT_LEFT_WHEEL || i == FRONT_RIGHT_WHEEL) * 0.5f);
 
             m_aWheelPitchAngles[i] += m_aWheelAngularVelocity[i] * CTimer::GetTimeStep();
@@ -5344,7 +5373,7 @@ void CAutomobile::PreRender()
         posn = matrix.GetTranslate();
 
         float fAveWheelZ =
-            (m_aWheelSuspensionHeights[FRONT_LEFT_WHEEL] + m_aWheelSuspensionHeights[FRONT_RIGHT_WHEEL]) * 0.5f;
+            (m_aWheelSuspensionHeights[FRONT_LEFT_WHEEL] + m_aWheelSuspensionHeights[FRONT_RIGHT_WHEEL]) / 2.0f;  // a division on the PS2
         float fDiffWheelZ = m_aWheelSuspensionHeights[FRONT_LEFT_WHEEL] - m_aWheelSuspensionHeights[FRONT_RIGHT_WHEEL];
 
         float fAngX = -CMaths::ATan2(fAveWheelZ - wheelPosn.z, posn.y - wheelPosn.y);
@@ -5366,7 +5395,7 @@ void CAutomobile::PreRender()
 
         static float COMBINE_CHASSIS_ROLL_SPEED = 0.95f;
         float fRate = CMaths::Pow(COMBINE_CHASSIS_ROLL_SPEED, CTimer::GetTimeStep());
-        GunOrientation = fRate * GunOrientation + fChassisRollAngle * (1.0f - fRate);
+        GunOrientation = fRate * GunOrientation + (1.0f - fRate) * fChassisRollAngle;
 
         SetComponentRotation(m_aCarNodes[CAR_CHASSIS], ROT_AXIS_Y, GunOrientation, true);
     }
@@ -5415,7 +5444,7 @@ void CAutomobile::PreRender()
     // PC's: the two flags tested one by one, and only cars (the original's `test eax, eax` on the type), where Android
     // masks both at once and excludes monster trucks
     if (GetModelIndex() == MODEL_SANDKING || ((hFlagsLocal & HF_HYDRAULICS_GEOMETRY) && (hFlagsLocal & HF_HYDRAULICS_INSTALLED) &&
-                                   GetVehicleType() == VEHICLE_TYPE_CAR))
+                                   IsTypeCar(this) == TRUE))
     {
         pModelInfo->GetWheelPosn(0, posn, false);
         SetTransmissionRotation(m_aCarNodes[CAR_MISC_A], m_aWheelSuspensionHeights[FRONT_LEFT_WHEEL],
@@ -8272,7 +8301,7 @@ void CAutomobile::ProcessCarWheelPair(int32 nWheel1, int32 nWheel2, float fSteer
                     fAdhesiveLimit *= 1.15f;
             }
 
-            fTempWheelState = (tWheelState)m_aWheelState[nWheel1];
+            fTempWheelState = m_aWheelState[nWheel1];
 
             if (Damage.GetWheelStatus(nWheel1) == DT_WHEEL_BURST)
                 ProcessWheel(vecForward, vecRight, aWheelSpeeds[nWheel1], aWheelOffsets[nWheel1], nNoOfContactWheels,
@@ -8329,7 +8358,7 @@ void CAutomobile::ProcessCarWheelPair(int32 nWheel1, int32 nWheel2, float fSteer
                     fAdhesiveLimit *= 1.15f;
             }
 
-            fTempWheelState = (tWheelState)m_aWheelState[nWheel2];
+            fTempWheelState = m_aWheelState[nWheel2];
 
             if (Damage.GetWheelStatus(nWheel2) == DT_WHEEL_BURST)
                 ProcessWheel(vecForward, vecRight, aWheelSpeeds[nWheel2], aWheelOffsets[nWheel2], nNoOfContactWheels,

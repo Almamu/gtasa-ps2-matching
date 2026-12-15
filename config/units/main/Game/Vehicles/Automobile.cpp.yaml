@@ -57,12 +57,15 @@ matched:
 - PopBoot__11CAutomobileFv
 - PopDoor__11CAutomobileFi6eDoorsb
 - PopPanel__11CAutomobileFi7ePanelsb
+- PreRender__11CAutomobileFv
+- ProcessAI__11CAutomobileFRUi
 - ProcessAutoBusDoors__11CAutomobileFv
 - ProcessBuoyancy__11CAutomobileFv
 - ProcessCarOnFireAndExplode__11CAutomobileFUc
 - ProcessCarWheelPair__11CAutomobileFiifP7CVectorP7CVectorfffb
 - ProcessControlCollisionCheck__11CAutomobileFb
 - ProcessControlInputs__11CAutomobileFUc
+- ProcessControl__11CAutomobileFv
 - ProcessEntityCollision__11CAutomobileFP7CEntityP9CColPoint
 - ProcessFlyingCarStuff__11CAutomobileFv
 - ProcessHarvester__11CAutomobileFv
@@ -98,6 +101,7 @@ matched:
 - TellPlaneToGoToCoors__11CAutomobileFfffff
 - TowTruckControl__11CAutomobileFv
 - UpdateMovingCollision__11CAutomobileFf
+- VehicleDamage__11CAutomobileFfUsP7CEntityP7CVectorP7CVector11eWeaponType
 - __ct__11CAutomobileFiUcUc
 - __ct__9CColPointFv
 - __dt__11CAutomobileFv
@@ -109,6 +113,11 @@ constants:
   DoHeliDustEffect__11CAutomobileFff+0x32c: 0x005F7D00
   DoNitroEffect__11CAutomobileFf+0x198: 0x00664E78
   DoNitroEffect__11CAutomobileFf+0x290: 0x00664E80
+  PreRender__11CAutomobileFv+0x27f8: 0x005F7CD0
+  PreRender__11CAutomobileFv+0x30d0: 0x00664E50
+  PreRender__11CAutomobileFv+0x3100: 0x00664E54
+  PreRender__11CAutomobileFv+0x3170: 0x005F7CE0
+  ProcessAI__11CAutomobileFRUi+0x638: 0x0064BA20
   ProcessBuoyancy__11CAutomobileFv+0xeb0: 0x00664E18
   ProcessBuoyancy__11CAutomobileFv+0xeb8: 0x00664E1C
   ProcessCarOnFireAndExplode__11CAutomobileFUc+0x8d0: 0x005F7CB0
@@ -118,6 +127,11 @@ constants:
   ProcessControlInputs__11CAutomobileFUc+0x63c: 0x0066B3D8
   ProcessControlInputs__11CAutomobileFUc+0x6a8: 0x00664E64
   ProcessControlInputs__11CAutomobileFUc+0x6d4: 0x00664E68
+  ProcessControl__11CAutomobileFv+0xcb8: 0x00664E30
+  ProcessControl__11CAutomobileFv+0xce4: 0x00664E38
+  ProcessControl__11CAutomobileFv+0x1940: 0x00664E20
+  ProcessControl__11CAutomobileFv+0x2620: 0x00664E24
+  ProcessControl__11CAutomobileFv+0x2640: 0x00664E28
   ProcessEntityCollision__11CAutomobileFP7CEntityP9CColPoint+0x740: 0x00664E58
   ProcessEntityCollision__11CAutomobileFP7CEntityP9CColPoint+0x7d4: 0x0066B3D0
   ProcessEntityCollision__11CAutomobileFP7CEntityP9CColPoint+0x7d8: 0x00664E5C
@@ -127,6 +141,8 @@ constants:
   RcbanditCheck1CarWheels__11CAutomobileCFR8CPtrList+0x3c: 0x0066B3DC
   RcbanditCheck1CarWheels__11CAutomobileCFR8CPtrList+0x58: 0x0068AB10
   SpawnFlyingComponent__11CAutomobileFiUi+0x118: 0x0064BA00
+  VehicleDamage__11CAutomobileFfUsP7CEntityP7CVectorP7CVector11eWeaponType+0x238: 0x00664E10
+  VehicleDamage__11CAutomobileFfUsP7CEntityP7CVectorP7CVector11eWeaponType+0x250: 0x00664E14
   pOldMatTexture: 0x0066B3CC
   vecBARREL_END: 0x0064BAB0
   vecTURBAR: 0x0064BAC0
