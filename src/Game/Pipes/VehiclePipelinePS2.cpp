@@ -431,8 +431,10 @@ extern RwTexture *gDirtTexture;
 // the mesh's material colour and texture, as PC's CVehicleModelInfo::SetEditableMaterialsCB does to the materials,
 // then uploads the base texture with the dirt level, the environment and specular maps, and VU1's light and
 // environment-map matrices. The rest is RenderWare's default bridge, as the building pipelines' have it. Name
-// invented. Not matched yet: the colour block's registers (0x506E5C) and the dirt level's TEX2 update (0x507084, a
-// load and store of the whole doubleword for each field) differ.
+// invented. TEX2's CLUT offset (the dirt level) and CLUT load control are each cleared, stored, then or'ed in and
+// stored again, and the 0 or'ed into CLD is shifted at run time (0x5070F8): a value in a variable, not a constant.
+// Not matched yet: the colour block's registers (0x506E5C), the dirt branch's scheduling (0x507084) and
+// envTranslation's stack slot (0x1B0 in the game, 0x507390) differ.
 RwBool CVehiclePipelinePS2::EnvMapBridgeCallBack(RxPS2AllPipeData *pData)
 {
     RpAtomic *pAtomic = (RpAtomic *)pData->sourceObject;
@@ -511,13 +513,18 @@ colourDone:
         if (pTexture == gDirtTexture)
         {
             RwUInt64 *pTex2 = &tex2;
-            *pTex2 = (*pTex2 & ~((RwUInt64)0x1F << 56)) | ((RwUInt64)(CCarFXRenderer::ms_nDirtLevel & 0x1F) << 56);
-            *pTex2 = (*pTex2 & ~((RwUInt64)0x7 << 61)) | ((RwUInt64)0 << 61);
+            RwUInt64 cld = 0;
+            *pTex2 &= ~((RwUInt64)0x1F << 56);
+            *pTex2 |= (RwUInt64)(CCarFXRenderer::ms_nDirtLevel & 0x1F) << 56;
+            *pTex2 &= ~((RwUInt64)0x7 << 61);
+            *pTex2 |= cld << 61;
         }
         else
         {
             RwUInt64 *pTex2 = &tex2;
-            *pTex2 = (*pTex2 & ~((RwUInt64)0x7 << 61)) | ((RwUInt64)0 << 61);
+            RwUInt64 cld = 0;
+            *pTex2 &= ~((RwUInt64)0x7 << 61);
+            *pTex2 |= cld << 61;
         }
     }
 
@@ -580,9 +587,9 @@ colourDone:
         RwUInt128 *pDma;
         RwUInt64 tmp, tmp1;
         RwUInt128 ltmp;
+        RwMatrix envMatrix;
         RwMatrix lightMatrix;
         RwV4d lightDirection;
-        RwMatrix envMatrix;
         RwV2d envTranslation;
         RwV2d envScale;
         VehicleEnvMapDmaPacket packet;

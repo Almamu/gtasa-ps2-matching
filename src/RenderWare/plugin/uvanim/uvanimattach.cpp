@@ -43,49 +43,6 @@ extern RpMaterial *RpMatFXMaterialSetUVTransformMatrices(RpMaterial *material, R
 
 extern "C" const RwV3d D_00652150; /* the z axis the rotation is about (name unknown) */
 
-/* rpuvanim.h's key frame to matrix macros: the key frame Apply callbacks' bodies */
-#define RpUVAnimLinearKeyFrameToMatrixMacro(matrix, iFrame)                                  \
-    do                                                                                       \
-    {                                                                                        \
-        RpUVAnimLinearKeyFrameData *_lkf = &((RpUVAnimInterpFrame *)(iFrame))->data.linear; \
-        (matrix)->right.x = _lkf->uv[0];                                                     \
-        (matrix)->right.y = _lkf->uv[1];                                                     \
-        (matrix)->right.z = 0.0f;                                                            \
-        (matrix)->up.x = _lkf->uv[2];                                                        \
-        (matrix)->up.y = _lkf->uv[3];                                                        \
-        (matrix)->up.z = 0.0f;                                                               \
-        (matrix)->at.x = 0.0f;                                                               \
-        (matrix)->at.y = 0.0f;                                                               \
-        (matrix)->at.z = 0.0f;                                                               \
-        (matrix)->pos.x = _lkf->uv[4];                                                       \
-        (matrix)->pos.y = _lkf->uv[5];                                                       \
-        (matrix)->pos.z = 0.0f;                                                              \
-        RwMatrixUpdate(matrix);                                                              \
-    } while (0)
-
-#define RpUVAnimParamKeyFrameToMatrixMacro(matrix, iFrame, pivot, invPivot)                \
-    do                                                                                     \
-    {                                                                                      \
-        RwV3d _zAxis = D_00652150;                                                         \
-        RpUVAnimParamKeyFrameData *_pkf = &((RpUVAnimInterpFrame *)(iFrame))->data.param; \
-        (matrix)->right.x = _pkf->s0;                                                      \
-        (matrix)->right.y = _pkf->skew;                                                    \
-        (matrix)->right.z = 0.0f;                                                          \
-        (matrix)->up.x = 0.0f;                                                             \
-        (matrix)->up.y = _pkf->s1;                                                         \
-        (matrix)->up.z = 0.0f;                                                             \
-        (matrix)->at.x = 0.0f;                                                             \
-        (matrix)->at.y = 0.0f;                                                             \
-        (matrix)->at.z = 0.0f;                                                             \
-        (matrix)->pos.x = _pkf->x;                                                         \
-        (matrix)->pos.y = _pkf->y;                                                         \
-        (matrix)->pos.z = 0.0f;                                                            \
-        RwMatrixUpdate(matrix);                                                            \
-        RwMatrixTranslate(matrix, pivot, rwCOMBINEPOSTCONCAT);                             \
-        RwMatrixRotate(matrix, &_zAxis, _pkf->theta * (180.0f / rwPI), rwCOMBINEPOSTCONCAT);    \
-        RwMatrixTranslate(matrix, invPivot, rwCOMBINEPOSTCONCAT);                          \
-    } while (0)
-
 #define RtAnimAnimationGetNumNodes func_003C10C8
 #define RwStreamWriteInt32 func_00332F40
 #define RwStreamReadInt32 func_00332FE0
@@ -443,8 +400,8 @@ RpMaterial *RpMaterialUVAnimApplyUpdate(RpMaterial *material)
                                 }
                                 else if (keyFrameApplyCB == RpUVAnimParamKeyFrameApply)
                                 {
-                                    RpUVAnimParamKeyFrameToMatrixMacro(&interpMatrix, nodeInterpFrame, &rpUVAnimPivot,
-                                                                       &rpUVAnimInvPivot);
+                                    RpUVAnimParamKeyFrameToMatrixMacro(&interpMatrix, nodeInterpFrame, D_00652150,
+                                                                       &rpUVAnimPivot, &rpUVAnimInvPivot);
                                 }
                                 else
                                     keyFrameApplyCB(&interpMatrix, nodeInterpFrame);
