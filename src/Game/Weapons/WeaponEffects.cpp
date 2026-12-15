@@ -128,8 +128,9 @@ void CWeaponEffects::ClearAllCrosshairs()
 // clamp is Android's Min then Max on two lines, as the DWARF has them, since CMaths::Min/Max became if/else); the arrow has one size static (15) for Android's 15, 7.5 and 1.5, its apex is triPts[0],
 // and its second triangle is the first moved by a tenth of that and scaled by 0.8; the passenger's crosshair is drawn
 // whatever the ammo, 10 wide, and the lock-on box needs only a target.
-// NONMATCHING: the game keeps two nops after some of its divides (0x13f93c, 0x140494) that this doesn't, and the
-// co-op arrow's arithmetic is scheduled differently (0x140090-0x140244)
+// NONMATCHING: only the co-op arrow's second (inset) triangle is off (0x14013c-0x140244): the game computes the inset
+// and half size back to back and keeps 15 in $f6, and this schedules them apart. The first triangle reads the static
+// in each term (one load) and matches; locals for it, or for the inset triangle's terms inline, are further off
 void CWeaponEffects::Render()
 {
     if (TheCamera.m_WideScreenOn)
@@ -234,28 +235,26 @@ void CWeaponEffects::Render()
                         fRadialAngle = CMaths::ATan2(fOffsetUp, fOffsetRight);
                         float fTempPedSin = CMaths::Sin(fRadialAngle);
                         float fTempPedCos = CMaths::Cos(fRadialAngle);
-                        float fSize = TEST_EXTRA_TRI_SIZE;
                         triPts[0].x = (DEFAULT_SCREEN_WIDTH * 0.5f) * (1.0f - fTempCamCos);
                         triPts[0].y = (DEFAULT_SCREEN_HEIGHT * 0.5f) * (1.0f - fTempCamSin);
-                        float fHalfSize = 0.5f * fSize;
-                        float fBaseX = triPts[0].x + fSize * fTempPedCos;
-                        float fBaseY = triPts[0].y + fSize * fTempPedSin;
-                        float fHalfWidthX = fHalfSize * fTempPedSin;
-                        float fHalfWidthY = fHalfSize * fTempPedCos;
-                        triPts[1].x = fBaseX + fHalfWidthX;
-                        triPts[1].y = fBaseY - fHalfWidthY;
-                        triPts[2].x = fBaseX - fHalfWidthX;
-                        triPts[2].y = fBaseY + fHalfWidthY;
+                        triPts[1].x = triPts[0].x + TEST_EXTRA_TRI_SIZE * fTempPedCos +
+                                      0.5f * TEST_EXTRA_TRI_SIZE * fTempPedSin;
+                        triPts[1].y = triPts[0].y + TEST_EXTRA_TRI_SIZE * fTempPedSin -
+                                      0.5f * TEST_EXTRA_TRI_SIZE * fTempPedCos;
+                        triPts[2].x = triPts[0].x + TEST_EXTRA_TRI_SIZE * fTempPedCos -
+                                      0.5f * TEST_EXTRA_TRI_SIZE * fTempPedSin;
+                        triPts[2].y = triPts[0].y + TEST_EXTRA_TRI_SIZE * fTempPedSin +
+                                      0.5f * TEST_EXTRA_TRI_SIZE * fTempPedCos;
                         CSprite::RenderOneXLUSprite_Triangle(triPts[0].x, triPts[0].y, triPts[1].x, triPts[1].y,
                                                              triPts[2].x, triPts[2].y, 2.5f, 0, 0, 0, 255, 1.0f, 255);
-                        fSize = TEST_EXTRA_TRI_SIZE;
+                        float fSize = TEST_EXTRA_TRI_SIZE;
                         float fInset = 0.1f * fSize;
-                        fHalfSize = 0.5f * fSize;
+                        float fHalfSize = 0.5f * fSize;
                         triPts[0].x += fInset * fTempPedCos;
                         triPts[0].y += fInset * fTempPedSin;
                         float fForwardX = fSize * fTempPedCos;
-                        fHalfWidthX = fHalfSize * fTempPedSin;
-                        fHalfWidthY = fHalfSize * fTempPedCos;
+                        float fHalfWidthX = fHalfSize * fTempPedSin;
+                        float fHalfWidthY = fHalfSize * fTempPedCos;
                         triPts[1].x = triPts[0].x + 0.8f * (fForwardX + fHalfWidthX);
                         triPts[2].x = triPts[0].x + 0.8f * (fForwardX - fHalfWidthX);
                         float fForwardY = fSize * fTempPedSin;
@@ -293,10 +292,11 @@ void CWeaponEffects::Render()
                                       CMaths::Sin(DEGTORAD(i * 120.0f + 15.0f) + gCrossHair[C].m_fRotate);
                         triPts[1].y = -(fOuterRadius + increment[C]) *
                                       CMaths::Cos(DEGTORAD(i * 120.0f + 15.0f) + gCrossHair[C].m_fRotate);
+                        // an add of -15, not a subtract of 15 (add.s at 0x140690, 0x14071c)
                         triPts[2].x = -(fOuterRadius + increment[C]) *
-                                      CMaths::Sin(DEGTORAD(i * 120.0f - 15.0f) + gCrossHair[C].m_fRotate);
+                                      CMaths::Sin(DEGTORAD(i * 120.0f + -15.0f) + gCrossHair[C].m_fRotate);
                         triPts[2].y = -(fOuterRadius + increment[C]) *
-                                      CMaths::Cos(DEGTORAD(i * 120.0f - 15.0f) + gCrossHair[C].m_fRotate);
+                                      CMaths::Cos(DEGTORAD(i * 120.0f + -15.0f) + gCrossHair[C].m_fRotate);
                         triPts[0].x += ScreenCoords.x;
                         triPts[0].y += ScreenCoords.y;
                         triPts[1].x += ScreenCoords.x;

@@ -1,6 +1,6 @@
 #pragma auto_inline on  // the PS2 inlines the file's own functions (RemoveFXSystem in RemoveProjectile, 0x131500)
 #include "ProjectileInfo.h"
-// ahead of what brings in handlingMgr.h, as the 0.0fal's .bss has Camera.h's MIN_HORIZONTAL_ACCEL first (c89190)
+// ahead of what brings in handlingMgr.h, as the original's .bss has Camera.h's MIN_HORIZONTAL_ACCEL first (c89190)
 #include "../Core/Camera.h"
 #include "explosion.h"
 #include "../Audio/AudioEngine.h"
@@ -99,8 +99,10 @@ void CProjectileInfo::RemoveNotAdd(CEntity *pProjOwner, eWeaponType ProjType, CV
         CExplosion::AddExplosion(NULL, pProjOwner, EXP_TYPE_ROCKET, vecPosn, 0, true, -1.0f, false);
 }
 
-// NONMATCHING: the game's frame is 0x1b0 bytes where this one's is 0x1a0, and the throw cases' vectors are
-// built in a different order (0x130220)
+// NONMATCHING: the game's frame is 0x1b0 bytes where this one's is 0x1a0 (0x130220): it saves one more FP register,
+// $f24, as each throw case keeps a 0.0f in $f22 from the case's start through the heading's atan2f call (the
+// ThrowForce test, fSpeed's 0 and SetTranslate's y and z: 0x130310, 0x130370), where this one folds the 0 into fSpeed's
+// register and makes SetTranslate's afresh. A `const float` or plain local for the 0 doesn't change it.
 bool CProjectileInfo::AddProjectile(CEntity *pEntProjOwner, eWeaponType ProjType, CVector vecInitialPosition,
                                     float ThrowForce, CVector *pFireDirn, CEntity *pTargetEntity)
 {
@@ -250,7 +252,7 @@ bool CProjectileInfo::AddProjectile(CEntity *pEntProjOwner, eWeaponType ProjType
 
     // libGTASA's DWARF has i and physical in one block (449-554) that no test row opens
     {
-        // 0.0fal bug: tests the slot before the bound, so a full table reads gaProjectileInfo[MAX_PROJECTILES]
+        // original bug: tests the slot before the bound, so a full table reads gaProjectileInfo[MAX_PROJECTILES]
         int32 i = 0;
         while (gaProjectileInfo[i].m_bProjectileActive && i < MAX_PROJECTILES)
         {
@@ -346,7 +348,7 @@ bool CProjectileInfo::AddProjectile(CEntity *pEntProjOwner, eWeaponType ProjType
         physical->m_pNOCollisionVehicle = pEntProjOwner;
         physical->SetUsesCollisionRecords(true);
 
-        // 0.0fal bug (probably): the owner is made to ignore collisions with itself rather than with the projectile
+        // original bug (probably): the owner is made to ignore collisions with itself rather than with the projectile
         if (pEntProjOwner)
             switch (pEntProjOwner->GetType())
             {
@@ -412,7 +414,7 @@ void CProjectileInfo::RemoveDetonatorProjectiles()
 
 void CProjectileInfo::RemoveProjectile(CProjectileInfo *pProjInfo, CProjectile *pProj)
 {
-    // an if chain, where Android has a switch: the 0.0fal tests the types one by one
+    // an if chain, where Android has a switch: the original tests the types one by one
     if (pProjInfo->m_eProjectileType == WEAPONTYPE_GRENADE)
         CExplosion::AddExplosion(NULL, pProjInfo->m_pEntProjectileOwner, EXP_TYPE_GRENADE, pProj->GetPosition(), 0,
                                  true, -1.0f, false);
@@ -554,7 +556,7 @@ void CProjectileInfo::Update()
                 }
                 else
                 {
-                    // an if chain, where Android has a switch: the 0.0fal tests rocket, flare, molotov and bomb, heat
+                    // an if chain, where Android has a switch: the original tests rocket, flare, molotov and bomb, heat
                     // seeker, satchel
                     if (pProjInfo->m_eProjectileType == WEAPONTYPE_ROCKET)
                     {
@@ -787,7 +789,7 @@ bool CProjectileInfo::IsProjectileInRange(float MinX, float MaxX, float MinY, fl
 
         if (pProjInfo->m_bProjectileActive)
         {
-            // the types one by one, from the last, where Android tests a range: the 0.0fal compares 19, 20, 18, 17, 16
+            // the types one by one, from the last, where Android tests a range: the original compares 19, 20, 18, 17, 16
             if (pProjInfo->m_eProjectileType == WEAPONTYPE_ROCKET || pProjInfo->m_eProjectileType == WEAPONTYPE_ROCKET_HS ||
                 pProjInfo->m_eProjectileType == WEAPONTYPE_MOLOTOV || pProjInfo->m_eProjectileType == WEAPONTYPE_TEARGAS ||
                 pProjInfo->m_eProjectileType == WEAPONTYPE_GRENADE)
