@@ -4,6 +4,11 @@ matched:
 - SkyGetPlatformAtomicPipeline
 - SkyGetPlatformMaterialPipeline
 - SkyGetPlatformSectorPipeline
+- _rpCreatePlatformAtomicPipelines
+- _rpCreatePlatformMaterialPipelines
+- _rpCreatePlatformWorldSectorPipelines
 - _rpDestroyPlatformAtomicPipelines
 - _rpDestroyPlatformMaterialPipelines
 - _rpDestroyPlatformWorldSectorPipelines
+constants:
+  _rpCreatePlatformAtomicPipelines+0x38: 0x0064FE40

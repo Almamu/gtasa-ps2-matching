@@ -8,8 +8,11 @@ matched:
 - _rpWorldPipelineClose
 - _rpWorldPipelineOpen
 - func_0038DB78
+- func_0038DBC8
 - func_0038DD38
 - func_0038DDD8
 - func_0038DE00
 - func_0038DE48
 - func_0038DE60
+constants:
+  func_0038DBC8+0x7c: 0x0064F6D8

@@ -44,8 +44,6 @@ RxPipeline *SkyGetPlatformSectorPipeline(void)
     return RXPIPELINEGLOBAL(platformWorldSectorPipeline);
 }
 
-/* The three creators compile to the game's bytes, but aren't recorded as matched: tools/auto-match.py can't place a
-   string literal EE GCC puts in the plain .rodata section (their error messages), TODO(#1425) */
 RwBool _rpCreatePlatformMaterialPipelines(void)
 {
     RxPipeline *pipe;

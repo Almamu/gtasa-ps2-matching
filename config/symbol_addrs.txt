@@ -400,6 +400,14 @@ RtQuatSetupSlerpCache = 0x003981C0; // type:func
 // (tools/gen-split.py splits the analysis at every symbol)
 D_00650AB0 = 0x00650AB0;
 
+// rtquat.c's "@@(#)$Id:", data of its own after ps2defaultpipeline.c's .rodata (its error strings, 0x64FE40), which
+// then fills its asm files
+D_0064FE88 = 0x0064FE88;
+
+// matinstance.c's "@@@@(#)$Id:", data of its own after bapipewapi.c's .rodata ("FastIm3DTransform", 0x64F6D8), which
+// then fills its asm file
+D_0064F6F0 = 0x0064F6F0;
+
 // The particle vector rotation using the sine lookup table.
 RotateVecAboutVec__FP5RwV3dP5RwV3dP5RwV3df = 0x003CA4D0; // type:func
 

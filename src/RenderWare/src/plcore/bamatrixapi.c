@@ -1,4 +1,5 @@
 #include "bamatrix.h"
+#include "baerr.h"
 
 #include <math.h>
 
@@ -12,8 +13,17 @@ enum
     rwMATRIXOPTIMIZE_IDENTITY = rwMATRIXINTERNALIDENTITY,
     rwMATRIXALIGNMENT = 16,
     rwMEMHINTDUR_GLOBAL = 0x40000,
-    rwMEMHINTDUR_EVENT = 0x30000
+    rwMEMHINTDUR_EVENT = 0x30000,
+    rwID_COREPLUGIN = 1
 };
+
+#define E_RW_BADPARAM 0x80000003
+
+extern RwInt32 func_003331D8(RwInt32 code, ...);
+extern RwError *func_003332A0(RwError *error);
+
+#define _rwerror func_003331D8
+#define RwErrorSet func_003332A0
 
 extern RwModuleInfo matrixModule;
 extern RwInt32 _rwMatrixFreeListBlockSize;
@@ -319,44 +329,86 @@ RwMatrix *RwMatrixRotate(RwMatrix *matrix, const RwV3d *axis, RwReal angle, RwOp
 
 /* Handwritten: the body is VU0 macro-mode code (lqc2, vmulax/vmadday/vmaddz, sqc2: 0x335258), which ee-gcc 2.95 never
    emits from C, and its flags are read with lwu, which it doesn't use for a 32-bit load either; RenderWare's PS2 matrix
-   multiply is an asm block. The flags of the product are the two inputs' flags ANDed, as on the PC */
+   multiply is an asm block, which RwMatrixTransform has inline too (0x335328, 0x3353C0). The flags of the product are
+   the two inputs' flags ANDed, as on the PC */
+#define RwMatrixMultiplyVU0(_dst, _src1, _src2) \
+    do                                          \
+    {                                           \
+        RwUInt32 _flags1, _flags2;              \
+                                                \
+        __asm__ __volatile__(                   \
+            "lqc2 $vf1, 0x0(%3)\n\t"            \
+            "lqc2 $vf2, 0x10(%3)\n\t"           \
+            "lqc2 $vf3, 0x20(%3)\n\t"           \
+            "lqc2 $vf4, 0x30(%3)\n\t"           \
+            "lwu %0, 0xc(%3)\n\t"               \
+            "lqc2 $vf5, 0x0(%4)\n\t"            \
+            "lqc2 $vf6, 0x10(%4)\n\t"           \
+            "lqc2 $vf7, 0x20(%4)\n\t"           \
+            "lqc2 $vf8, 0x30(%4)\n\t"           \
+            "lwu %1, 0xc(%4)\n\t"               \
+            "vmulax.xyz ACC, $vf5, $vf1x\n\t"   \
+            "vmadday.xyz ACC, $vf6, $vf1y\n\t"  \
+            "vmaddz.xyz $vf9, $vf7, $vf1z\n\t"  \
+            "vmulax.xyz ACC, $vf5, $vf2x\n\t"   \
+            "vmadday.xyz ACC, $vf6, $vf2y\n\t"  \
+            "vmaddz.xyz $vf10, $vf7, $vf2z\n\t" \
+            "vmulax.xyz ACC, $vf5, $vf3x\n\t"   \
+            "vmadday.xyz ACC, $vf6, $vf3y\n\t"  \
+            "vmaddz.xyz $vf11, $vf7, $vf3z\n\t" \
+            "vmulax.xyz ACC, $vf5, $vf4x\n\t"   \
+            "vmadday.xyz ACC, $vf6, $vf4y\n\t"  \
+            "vmaddaz.xyz ACC, $vf7, $vf4z\n\t"  \
+            "vmaddw.xyz $vf12, $vf8, $vf0w\n\t" \
+            "and %1, %1, %0\n\t"                \
+            "sqc2 $vf9, 0x0(%2)\n\t"            \
+            "sqc2 $vf10, 0x10(%2)\n\t"          \
+            "sqc2 $vf11, 0x20(%2)\n\t"          \
+            "sqc2 $vf12, 0x30(%2)\n\t"          \
+            "sw %1, 0xc(%2)\n\t"                \
+            : "=&r"(_flags1), "=&r"(_flags2)    \
+            : "r"(_dst), "r"(_src1), "r"(_src2) \
+            : "memory");                        \
+    } while (0)
+
 RwMatrix *RwMatrixMultiply(RwMatrix *dst, const RwMatrix *src1, const RwMatrix *src2)
 {
-    RwUInt32 flags1, flags2;
-
-    __asm__ __volatile__(
-        "lqc2 $vf1, 0x0(%3)\n\t"
-        "lqc2 $vf2, 0x10(%3)\n\t"
-        "lqc2 $vf3, 0x20(%3)\n\t"
-        "lqc2 $vf4, 0x30(%3)\n\t"
-        "lwu %0, 0xc(%3)\n\t"
-        "lqc2 $vf5, 0x0(%4)\n\t"
-        "lqc2 $vf6, 0x10(%4)\n\t"
-        "lqc2 $vf7, 0x20(%4)\n\t"
-        "lqc2 $vf8, 0x30(%4)\n\t"
-        "lwu %1, 0xc(%4)\n\t"
-        "vmulax.xyz ACC, $vf5, $vf1x\n\t"
-        "vmadday.xyz ACC, $vf6, $vf1y\n\t"
-        "vmaddz.xyz $vf9, $vf7, $vf1z\n\t"
-        "vmulax.xyz ACC, $vf5, $vf2x\n\t"
-        "vmadday.xyz ACC, $vf6, $vf2y\n\t"
-        "vmaddz.xyz $vf10, $vf7, $vf2z\n\t"
-        "vmulax.xyz ACC, $vf5, $vf3x\n\t"
-        "vmadday.xyz ACC, $vf6, $vf3y\n\t"
-        "vmaddz.xyz $vf11, $vf7, $vf3z\n\t"
-        "vmulax.xyz ACC, $vf5, $vf4x\n\t"
-        "vmadday.xyz ACC, $vf6, $vf4y\n\t"
-        "vmaddaz.xyz ACC, $vf7, $vf4z\n\t"
-        "vmaddw.xyz $vf12, $vf8, $vf0w\n\t"
-        "and %1, %1, %0\n\t"
-        "sqc2 $vf9, 0x0(%2)\n\t"
-        "sqc2 $vf10, 0x10(%2)\n\t"
-        "sqc2 $vf11, 0x20(%2)\n\t"
-        "sqc2 $vf12, 0x30(%2)\n\t"
-        "sw %1, 0xc(%2)\n\t"
-        : "=&r"(flags1), "=&r"(flags2)
-        : "r"(dst), "r"(src1), "r"(src2)
-        : "memory");
+    RwMatrixMultiplyVU0(dst, src1, src2);
 
     return dst;
+}
+
+/* Near-miss (106 of 112 instructions): the game gives the pre-concatenation's product flags $v0/$v1 (0x335338) and
+   copies the post-concatenation's product back through $a0 (0x3353E0); here they are $v1/$v0 and $a1. Only the
+   registers gcc picks for the multiply's flags and the copy differ */
+RwMatrix *RwMatrixTransform(RwMatrix *matrix, const RwMatrix *transform, RwOpCombineType combineOp)
+{
+    switch (combineOp)
+    {
+    case rwCOMBINEREPLACE:
+        RwMatrixCopy(matrix, transform);
+        break;
+    case rwCOMBINEPRECONCAT:
+    {
+        RwMatrix tmpMat;
+
+        RwMatrixMultiplyVU0(&tmpMat, transform, matrix);
+        RwMatrixCopy(matrix, &tmpMat);
+        break;
+    }
+    case rwCOMBINEPOSTCONCAT:
+    {
+        RwMatrix tmpMat;
+
+        RwMatrixMultiplyVU0(&tmpMat, matrix, transform);
+        RwMatrixCopy(matrix, &tmpMat);
+        break;
+    }
+    default:
+        RWERRORCORE((E_RW_BADPARAM, "Invalid combination type"));
+        matrix = NULL;
+        break;
+    }
+
+    return matrix;
 }

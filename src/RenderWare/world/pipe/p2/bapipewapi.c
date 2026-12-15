@@ -130,8 +130,7 @@ RwBool _rpWorldPipeAttach(void)
 }
 
 /* Creates the world module's platform Im3D pipelines (0x0038DBC8): the fast transform pipeline, and the game's PS2
-   pipelines for rendering. Compiles to the game's bytes, but isn't recorded as matched: tools/auto-match.py can't
-   place the string literal EE GCC puts in the plain .rodata section (its error message), TODO(#1425) */
+   pipelines for rendering */
 static inline RxPipeline *CreateIm3DFastTransformPipeline(void)
 {
     RxPipeline *pipe;
