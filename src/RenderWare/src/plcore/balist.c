@@ -134,13 +134,12 @@ RwBool _rwSListDestroyEntry(RwSList *sList, RwInt32 entry)
 
     /* move the entries after this one down by one */
     nAfter = sList->numElementsFilled - entry - 1;
-    listElements = &sList->listElements[sList->entrySize * entry];
+    listElements = &sList->listElements[entry * sList->entrySize];
 
-    while (nAfter > 0)
+    while (nAfter-- > 0)
     {
         memcpy(listElements, listElements + sList->entrySize, sList->entrySize);
         listElements += sList->entrySize;
-        nAfter--;
     }
 
     sList->numElementsFilled--;

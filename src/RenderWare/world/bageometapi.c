@@ -104,6 +104,27 @@ RpMaterial *RpGeometryTriangleGetMaterial(const RpGeometry *geometry, const RpTr
     return geometry->matList.materials[triangle->matIndex];
 }
 
+RpGeometry *RpGeometryForAllMaterials(RpGeometry *geometry, RpMaterialCallBack fpCallBack, void *pData)
+{
+    RwInt32 numMaterials;
+    RwInt32 i;
+
+    numMaterials = geometry->matList.numMaterials;
+
+    for (i = 0; i < numMaterials; i++)
+    {
+        RpMaterial *material = geometry->matList.materials[i];
+
+        if (!fpCallBack(material, pData))
+        {
+            /* early out */
+            return geometry;
+        }
+    }
+
+    return geometry;
+}
+
 RpGeometry *RpGeometryLock(RpGeometry *geometry, RwInt32 lockMode)
 {
     geometry->lockedSinceLastInst |= lockMode;
@@ -202,6 +223,52 @@ void *_rpGeometryClose(void *instance, RwInt32 offset, RwInt32 size)
 RwPluginRegEntry *_rpGeometryGetTKListFirstRegEntry(void)
 {
     return geometryTKList.firstRegEntry;
+}
+
+extern RwReal _rwV3dNormalize(RwV3d *out, const RwV3d *in);
+
+RpGeometry *RpGeometryTransform(RpGeometry *geometry, const RwMatrix *matrix)
+{
+    if (RpGeometryLock(geometry, rpGEOMETRYLOCKVERTICES | rpGEOMETRYLOCKNORMALS))
+    {
+        RwInt32 i;
+
+        for (i = 0; i < geometry->numMorphTargets; i++)
+        {
+            RpMorphTarget *morphTarget = &geometry->morphTarget[i];
+            RwV3d *verts = morphTarget->verts;
+            RwV3d *normals = morphTarget->normals;
+
+            RwV3dTransformPoints(verts, verts, geometry->numVertices, matrix);
+
+            if (normals)
+            {
+                RwInt32 n;
+
+                RwV3dTransformVectors(normals, normals, geometry->numVertices, matrix);
+
+                n = geometry->numVertices;
+                while (n--)
+                {
+                    _rwV3dNormalize(normals, normals);
+                    normals++;
+                }
+            }
+
+            RpMorphTargetCalcBoundingSphere(morphTarget, &morphTarget->boundingSphere);
+        }
+
+        if (!RpGeometryUnlock(geometry))
+        {
+            RpGeometryDestroy(geometry);
+
+            return NULL;
+        }
+
+        return geometry;
+    }
+
+    return NULL;
 }
 
 RpGeometry *RpGeometryCreateSpace(RwReal radius)

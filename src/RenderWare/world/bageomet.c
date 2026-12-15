@@ -25,46 +25,6 @@ static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/world/bageo
 
 extern RwPluginRegistry geometryTKList;
 
-RpGeometry *RpGeometryTransform(RpGeometry *geometry, const RwMatrix *matrix)
-{
-    RwInt32 i;
-
-    geometry->lockedSinceLastInst |= rpGEOMETRYLOCKVERTICES | rpGEOMETRYLOCKNORMALS;
-
-    for (i = 0; i < geometry->numMorphTargets; i++)
-    {
-        RpMorphTarget *morphTarget = &geometry->morphTarget[i];
-        RwV3d *verts = morphTarget->verts;
-        RwV3d *normals = morphTarget->normals;
-
-        RwV3dTransformPoints(verts, verts, geometry->numVertices, matrix);
-
-        if (normals)
-        {
-            RwInt32 n;
-
-            RwV3dTransformVectors(normals, normals, geometry->numVertices, matrix);
-
-            for (n = geometry->numVertices; n; n--)
-            {
-                _rwV3dNormalize(normals, normals);
-                normals++;
-            }
-        }
-
-        RpMorphTargetCalcBoundingSphere(morphTarget, &morphTarget->boundingSphere);
-    }
-
-    if (!RpGeometryUnlock(geometry))
-    {
-        RpGeometryDestroy(geometry);
-
-        return NULL;
-    }
-
-    return geometry;
-}
-
 RwUInt32 GeometryStreamGetSizeActual(const RpGeometry *geometry);
 
 const RpMorphTarget *RpMorphTargetCalcBoundingSphere(const RpMorphTarget *morphTarget, RwSphere *boundingSphere)
@@ -271,26 +231,6 @@ RpGeometry *RpGeometryRemoveMorphTarget(RpGeometry *geometry, RwInt32 morphTarge
                 aMorph->normals = vertexData;
                 vertexData += geometry->numVertices;
             }
-        }
-    }
-
-    return geometry;
-}
-
-RpGeometry *RpGeometryForAllMaterials(RpGeometry *geometry, RpMaterialCallBack fpCallBack, void *pData)
-{
-    RwInt32 numMaterials;
-    RwInt32 i;
-
-    numMaterials = geometry->matList.numMaterials;
-
-    for (i = 0; i < numMaterials; i++)
-    {
-        RpMaterial *material = geometry->matList.materials[i];
-
-        if (!fpCallBack(material, pData))
-        {
-            break;
         }
     }
 

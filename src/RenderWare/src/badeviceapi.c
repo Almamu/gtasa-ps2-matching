@@ -29,17 +29,22 @@ extern RwBool RwImageSetGamma(RwReal gamma);
 extern void *func_003360A8(RwFreeList *freeList, RwUInt32 hint);
 extern RwFreeList *func_00336618(RwFreeList *freeList, void *entry);
 
+extern RwDevice *_rwDeviceGetHandle(void);
+
 typedef RwBool (*RwDeviceSystemFn)(RwInt32 request, void *out, void *inOut, RwInt32 numIn);
 enum
 {
+    rwDEVICESYSTEMOPEN = 0,
     rwDEVICESYSTEMCLOSE = 1,
     rwDEVICESYSTEMSTART = 2,
     rwDEVICESYSTEMSTOP = 3,
+    rwDEVICESYSTEMREGISTER = 4,
     rwDEVICESYSTEMGETNUMMODES = 5,
     rwDEVICESYSTEMGETMODEINFO = 6,
     rwDEVICESYSTEMUSEMODE = 7,
     rwDEVICESYSTEMFOCUS = 8,
     rwDEVICESYSTEMGETMODE = 10,
+    rwDEVICESYSTEMSTANDARDS = 11,
     rwDEVICESYSTEMGETTEXMEMSIZE = 12,
     rwDEVICESYSTEMGETNUMSUBSYSTEMS = 13,
     rwDEVICESYSTEMGETSUBSYSTEMINFO = 14,
@@ -49,6 +54,9 @@ enum
     rwDEVICESYSTEMINITIATESTOP = 18,
     rwDEVICESYSTEMGETMAXTEXTURESIZE = 19,
     rwID_COREPLUGIN = 1,
+    E_RW_BADENGINESTATE = 0x80000001,
+    E_RW_NOMEM = 0x80000013,
+    E_RW_NULLP = 0x80000016,
     E_RW_SYSTEMREQUEST = 0x18,
     rwENGINEINITNOFREELISTS = 1,
     rwLIBRARYCURRENTVERSION = 0x36003
@@ -63,7 +71,86 @@ enum
         func_003332A0(&error); \
     } while (0)
 
+#define SetEngineError(code) \
+    do \
+    { \
+        RegistryError error; \
+        error.pluginID = rwID_COREPLUGIN; \
+        error.errorCode = func_003331D8 code; \
+        func_003332A0(&error); \
+    } while (0)
+
 static const RwChar singleSubSystemName[] = "Only rendering sub system";
+
+/* inlined into RwEngineOpen: the PS2's globals are static (ourGlobals), so unlike the PC's it allocates no
+   RwEngineInstance. Its requests are calls (0x33e8b4), not _rwDeviceSystemRequest's inline copy: both come before
+   that function's definition below */
+static inline RwBool EngineOpen(RwDevice *device, RwEngineOpenParams *initParams)
+{
+    /* TODO(#1427): RwEngineOpen's frame (0x33e848) has one more RwError slot than its two error sites, below theirs
+       (they're at sp+0x10 and sp+0x20): an error site the compiler drops. The PC's EngineOpen fails here when it
+       can't allocate RwEngineInstance, which the PS2's static globals can't: this never-taken check, its RwError set
+       by hand (the do-while of SetEngineError leaves a loop note that aligns a later label), gives that slot */
+    if (sizeof(RwGlobals) == 0)
+    {
+        RegistryError error;
+
+        error.pluginID = rwID_COREPLUGIN;
+        error.errorCode = func_003331D8(E_RW_NOMEM, engineTKList.sizeOfStruct);
+        func_003332A0(&error);
+
+        return FALSE;
+    }
+
+    _rwDeviceSystemRequest(device, rwDEVICESYSTEMREGISTER, &RWSRCGLOBAL(dOpenDevice), &RWSRCGLOBAL(memoryFuncs), 0);
+
+    if (_rwDeviceSystemRequest(device, rwDEVICESYSTEMOPEN, NULL, initParams, 0))
+    {
+        _rwDeviceSystemRequest(device, rwDEVICESYSTEMSTANDARDS, RWSRCGLOBAL(stdFunc), NULL,
+                               sizeof(RWSRCGLOBAL(stdFunc)) / sizeof(RwStandardFunc));
+
+        engineInstancesOpened++;
+
+        return TRUE;
+    }
+
+    return FALSE;
+}
+
+RwBool RwEngineOpen(RwEngineOpenParams *initParams)
+{
+    RwBool result = FALSE;
+
+    result = (RWSRCGLOBAL(engineStatus) == rwENGINESTATUSINITED);
+    if (result)
+    {
+        result = (initParams != NULL);
+        if (result)
+        {
+            RwDevice *const device = _rwDeviceGetHandle();
+
+            result = (NULL != device);
+            if (result)
+            {
+                result = EngineOpen(device, initParams);
+                if (result)
+                {
+                    RWSRCGLOBAL(engineStatus) = rwENGINESTATUSOPENED;
+                }
+            }
+        }
+        else
+        {
+            SetEngineError((E_RW_NULLP));
+        }
+    }
+    else
+    {
+        SetEngineError((E_RW_BADENGINESTATE));
+    }
+
+    return result;
+}
 
 inline RwBool _rwDeviceSystemRequest(RwDevice *device, RwInt32 requestID, void *pOut, void *pInOut, RwInt32 numIn)
 {

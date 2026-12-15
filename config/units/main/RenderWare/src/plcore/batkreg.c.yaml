@@ -1,10 +1,12 @@
 src: src/RenderWare/src/plcore/batkreg.c
 compiler: ee-gcc2.95.3-136
+flags: -O2 -fstrict-aliasing -freduce-all-givs -funroll-loops
 matched:
 - PluginDefaultConstructor
 - PluginDefaultCopy
 - PluginDefaultDestructor
 - RwPluginRegistrySetFreeListCreateParams
+- _rwPluginRegistryAddPlugin
 - _rwPluginRegistryClose
 - _rwPluginRegistryCopyObject
 - _rwPluginRegistryDeInitObject

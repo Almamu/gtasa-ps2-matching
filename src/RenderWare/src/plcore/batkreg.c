@@ -148,7 +148,7 @@ RwBool _rwPluginRegistryClose(void)
     return TRUE;
 }
 
-extern RwInt32 func_0033EE78(void);
+extern RwUInt32 _rwGetNumEngineInstances(void);
 
 void *PluginDefaultConstructor(void *object, RwInt32 offset, RwInt32 size);
 void *PluginDefaultDestructor(void *object, RwInt32 offset, RwInt32 size);
@@ -165,7 +165,7 @@ RwInt32 _rwPluginRegistryAddPlugin(RwPluginRegistry *reg, RwInt32 size, RwUInt32
 
     if (toolkitRegEntries)
     {
-        if (func_0033EE78())
+        if (_rwGetNumEngineInstances())
         {
             SetRegistryError(0x80000017);
             return -1;
@@ -229,42 +229,40 @@ RwInt32 _rwPluginRegistryAddPlugin(RwPluginRegistry *reg, RwInt32 size, RwUInt32
         }
 
         entry = (RwPluginRegEntry *)RWSRCGLOBAL(memoryAlloc)(toolkitRegEntries, 0x40000);
-        if (!entry)
+        if (entry)
         {
-            return -1;
+            entry->offset = reg->sizeOfStruct;
+            reg->sizeOfStruct = newStructSize;
+
+            entry->size = size;
+            entry->pluginID = pluginID;
+            entry->readCB = NULL;
+            entry->writeCB = NULL;
+            entry->getSizeCB = NULL;
+            entry->alwaysCB = NULL;
+            entry->rightsCB = NULL;
+            entry->constructCB = constructCB ? constructCB : PluginDefaultConstructor;
+            entry->destructCB = destructCB ? destructCB : PluginDefaultDestructor;
+            entry->copyCB = copyCB ? copyCB : PluginDefaultCopy;
+            entry->errStrCB = NULL;
+            entry->nextRegEntry = NULL;
+            entry->prevRegEntry = NULL;
+            entry->parentRegistry = reg;
+
+            if (!reg->firstRegEntry)
+            {
+                reg->firstRegEntry = entry;
+                reg->lastRegEntry = entry;
+            }
+            else
+            {
+                reg->lastRegEntry->nextRegEntry = entry;
+                entry->prevRegEntry = reg->lastRegEntry;
+                reg->lastRegEntry = entry;
+            }
+
+            return entry->offset;
         }
-
-        entry->offset = reg->sizeOfStruct;
-        reg->sizeOfStruct = newStructSize;
-
-        entry->size = size;
-        entry->pluginID = pluginID;
-        entry->readCB = NULL;
-        entry->writeCB = NULL;
-        entry->getSizeCB = NULL;
-        entry->alwaysCB = NULL;
-        entry->rightsCB = NULL;
-        entry->constructCB = constructCB ? constructCB : PluginDefaultConstructor;
-        entry->destructCB = destructCB ? destructCB : PluginDefaultDestructor;
-        entry->copyCB = copyCB ? copyCB : PluginDefaultCopy;
-        entry->errStrCB = NULL;
-        entry->nextRegEntry = NULL;
-        entry->prevRegEntry = NULL;
-        entry->parentRegistry = reg;
-
-        if (!reg->firstRegEntry)
-        {
-            reg->firstRegEntry = entry;
-        }
-        else
-        {
-            reg->lastRegEntry->nextRegEntry = entry;
-            entry->prevRegEntry = reg->lastRegEntry;
-        }
-
-        reg->lastRegEntry = entry;
-
-        return entry->offset;
     }
 
     return -1;

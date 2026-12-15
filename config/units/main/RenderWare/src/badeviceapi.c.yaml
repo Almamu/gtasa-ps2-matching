@@ -15,6 +15,7 @@ matched:
 - RwEngineGetVersion
 - RwEngineGetVideoModeInfo
 - RwEngineInit
+- RwEngineOpen
 - RwEngineRegisterPlugin
 - RwEngineSetFocus
 - RwEngineSetSubSystem
