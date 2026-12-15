@@ -122,7 +122,7 @@ RwReal RwV2dLength(const RwV2d *in)
 
 /* Not matched yet (#799): the retail code loads the first comparison's 0.0f ahead of the register saves (0x338F0C)
    and keeps the length's loads after them; this form gets everything else. RwV3dScale and RWERROR are RenderWare
-   3.6 MACRO_START/MACRO_STOP statements (see _rwV3dNormalize) */
+   3.6 MACRO_START/MACRO_STOP statements */
 RwReal RwV3dNormalize(RwV3d *out, const RwV3d *in)
 {
     RwReal length;
@@ -133,12 +133,7 @@ RwReal RwV3dNormalize(RwV3d *out, const RwV3d *in)
         recip = 1.0f / length;
     else
         recip = length;
-    do
-    {
-        out->x = in->x * recip;
-        out->y = in->y * recip;
-        out->z = in->z * recip;
-    } while (0);
+    RwV3dScale(out, in, recip);
 
     if (length <= 0.0f)
     {
@@ -165,11 +160,7 @@ RwReal RwV2dNormalize(RwV2d *out, const RwV2d *in)
         else
             recip = length;
     } while (0);
-    do
-    {
-        out->x = in->x * recip;
-        out->y = in->y * recip;
-    } while (0);
+    RwV2dScale(out, in, recip);
 
     if (length <= 0.0f)
         SetZeroLengthError();
@@ -177,9 +168,9 @@ RwReal RwV2dNormalize(RwV2d *out, const RwV2d *in)
     return length;
 }
 
-/* RenderWare 3.6's reciprocal and RwV3dScale are MACRO_START/MACRO_STOP statements (do { } while (0)); their loop
-   notes keep the 0.0f next to its comparison (0x3391F4). TODO(#1428): give rwplcore.h's statement macros
-   RenderWare's MACRO_START/MACRO_STOP form */
+/* The reciprocal is in a do { } while (0), as RwV3dScale (a MACRO_START/MACRO_STOP statement in rwplcore.h) is: the
+   loop notes keep the 0.0f next to its comparison (0x3391F4). TODO(#1458): find the RenderWare 3.6 statement macro
+   the reciprocal came from (its PS2 inverse square root) and give it to rwplcore.h */
 RwReal _rwV3dNormalize(RwV3d *out, const RwV3d *in)
 {
     RwReal length;
@@ -193,12 +184,7 @@ RwReal _rwV3dNormalize(RwV3d *out, const RwV3d *in)
         else
             recip = length;
     } while (0);
-    do
-    {
-        out->x = in->x * recip;
-        out->y = in->y * recip;
-        out->z = in->z * recip;
-    } while (0);
+    RwV3dScale(out, in, recip);
 
     return recip;
 }

@@ -336,10 +336,7 @@ RpLight *RpLightCreate(RwInt32 type)
         return NULL;
     }
 
-    /* RenderWare 3.6's rwObjectInitialize is a MACRO_START/MACRO_STOP statement (do { } while (0)); the header's
-       (Android's) has plain braces. The loop note it leaves aligns the return label (the nop at 0x37D23C).
-       TODO(#1428): give rwplcore.h's statement macros RenderWare's MACRO_START/MACRO_STOP form */
-    do rwObjectInitialize(light, rpLIGHT, type) while (0);
+    rwObjectInitialize(light, rpLIGHT, type);
     light->object.sync = LightSync;
 
     light->radius = (RwReal)(0);

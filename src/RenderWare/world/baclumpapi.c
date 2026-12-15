@@ -1314,10 +1314,7 @@ inline RpClump *RpClumpCreate(void)
         return NULL;
     }
 
-    /* RenderWare 3.6's rwObjectInitialize is a MACRO_START/MACRO_STOP statement (do { } while (0)); the header's
-       (Android's) has plain braces. The loop note it leaves aligns the return label (the nop at 0x3796DC).
-       TODO(#1428): give rwplcore.h's statement macros RenderWare's MACRO_START/MACRO_STOP form */
-    do rwObjectInitialize(clump, rpCLUMP, 0) while (0);
+    rwObjectInitialize(clump, rpCLUMP, 0);
 
     rwLinkListInitialize(&clump->atomicList);
     rwLinkListInitialize(&clump->lightList);

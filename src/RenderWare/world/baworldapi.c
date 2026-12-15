@@ -426,9 +426,6 @@ extern RpBuildMesh *_rpBuildMeshCreate(RwUInt32 bufferSize);
    the game's isn't inlined) */
 extern RpWorld *func_00388918(RpWorld *world, RpBuildMesh *buildMesh, RpWorldSector *worldSector, RpMaterial **matBase);
 
-/* Not matched yet: the game falls through from the mesh builder's NULL into the shared `return NULL` block (bnel to
-   carry on), where this source's branch goes straight out with the NULL in its delay slot and that block moves to the
-   end */
 RpWorld *RpWorldUnlock(RpWorld *world)
 {
     RpSector *sector;
@@ -438,46 +435,52 @@ RpWorld *RpWorldUnlock(RpWorld *world)
     sector = world->rootSector;
     stack = 0;
 
-    if (sector)
+    if (!sector)
     {
-        while (stack >= 0)
+        /* A do-while(0) around the return: its loop note keeps this `return NULL` the block the mesh builder's
+           failures share, right after its second call (0x389B84), as RenderWare's RWRETURN-style statement macros
+           would. TODO(#1457): find the RenderWare macro this return came from */
+        do
         {
-            if (sector->type < 0)
-            {
-                RpWorldSector *worldSector = (RpWorldSector *)sector;
-                RpMaterial **matBase = &world->matList.materials[worldSector->matListWindowBase];
-
-                if (!worldSector->mesh)
-                {
-                    RpBuildMesh *buildMesh = _rpBuildMeshCreate(worldSector->numTriangles);
-
-                    if (!buildMesh)
-                    {
-                        return NULL;
-                    }
-
-                    world = func_00388918(world, buildMesh, worldSector, matBase);
-                    if (!world)
-                    {
-                        return NULL;
-                    }
-                }
-
-                sector = sectorStack[stack--];
-            }
-            else
-            {
-                RpPlaneSector *planeSector = (RpPlaneSector *)sector;
-
-                sector = planeSector->leftSubTree;
-                sectorStack[++stack] = planeSector->rightSubTree;
-            }
-        }
-
-        return world;
+            return NULL;
+        } while (0);
     }
 
-    return NULL;
+    while (stack >= 0)
+    {
+        if (sector->type < 0)
+        {
+            RpWorldSector *worldSector = (RpWorldSector *)sector;
+            RpMaterial **matBase = &world->matList.materials[worldSector->matListWindowBase];
+
+            if (!worldSector->mesh)
+            {
+                RpBuildMesh *buildMesh = _rpBuildMeshCreate(worldSector->numTriangles);
+
+                if (!buildMesh)
+                {
+                    return NULL;
+                }
+
+                world = func_00388918(world, buildMesh, worldSector, matBase);
+                if (!world)
+                {
+                    return NULL;
+                }
+            }
+
+            sector = sectorStack[stack--];
+        }
+        else
+        {
+            RpPlaneSector *planeSector = (RpPlaneSector *)sector;
+
+            sector = planeSector->leftSubTree;
+            sectorStack[++stack] = planeSector->rightSubTree;
+        }
+    }
+
+    return world;
 }
 
 RwBool _rpWorldFindBBox(RpWorld *world, RwBBox *boundingBox)

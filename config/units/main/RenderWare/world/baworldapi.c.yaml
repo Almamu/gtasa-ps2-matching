@@ -18,6 +18,7 @@ matched:
 - RpWorldSetSectorRenderCallBack
 - RpWorldSetStreamAlwaysCallBack
 - RpWorldSetStreamRightsCallBack
+- RpWorldUnlock
 - RpWorldValidatePlugins
 - _rpSectorDefaultRenderCallBack
 - _rpWorldFindBBox

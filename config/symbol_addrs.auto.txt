@@ -4099,6 +4099,7 @@ RpWorldSectorSetStreamAlwaysCallBack = 0x00388898; // type:func
 RpWorldSectorSetStreamRightsCallBack = 0x003888C0; // type:func
 RpWorldSectorGetPluginOffset = 0x003888E8; // type:func
 RpWorldSectorValidatePlugins = 0x00388910; // type:func
+func_00388918 = 0x00388918; // type:func
 RpWorldCreate = 0x003890E8; // type:func
 RpWorldPluginAttach = 0x00389490; // type:func
 _rpWorldFindBBox = 0x003895E0; // type:func

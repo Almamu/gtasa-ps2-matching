@@ -110,13 +110,7 @@ RwReal _rwMatrixDeterminant(const RwMatrix *matrix)
     const RwV3d *mz = &matrix->at;
     RwV3d cross;
 
-    /* RenderWare 3.6's RwV3dCrossProduct is a MACRO_START/MACRO_STOP statement (do { } while (0)); the header's
-       (Android's) is an expression. Its loop notes keep the products' stores ahead of the dot product's loads
-       (0x335638). TODO(#1428): give rwplcore.h's statement macros RenderWare's MACRO_START/MACRO_STOP form */
-    do
-    {
-        RwV3dCrossProduct(&cross, my, mz);
-    } while (0);
+    RwV3dCrossProduct(&cross, my, mz);
     result = RwV3dDotProduct(&cross, mx);
 
     return result;
@@ -289,9 +283,9 @@ const RwMatrix *RwMatrixQueryRotate(const RwMatrix *matrix, RwV3d *axis, RwReal 
 /* Near-miss (59 of 61 instructions, compiled with -ffast-math, which the game's bare sqrt.s needs; the unit doesn't
    use it yet): the game keeps combineOp's copy to $s1 in the prologue and fills the axis test's delay slot with the
    else arm's copy of the root (0x335510); here reorg moves that copy into the slot instead, which also drops the two
-   alignment nops. The do { } while (0) blocks are RenderWare 3.6's
-   MACRO_START/MACRO_STOP statement macros (its inverse square root and RwV3dScale): without them the labels lose
-   their alignment and the scale isn't kept below the test */
+   alignment nops. The reciprocal's do { } while (0) stands for a RenderWare 3.6
+   MACRO_START/MACRO_STOP statement macro (its inverse square root), as RwV3dScale is one: without them the labels
+   lose their alignment and the scale isn't kept below the test */
 RwMatrix *RwMatrixRotate(RwMatrix *matrix, const RwV3d *axis, RwReal angle, RwOpCombineType combineOp)
 {
     RwV3d unitAxis;
@@ -314,10 +308,7 @@ RwMatrix *RwMatrixRotate(RwMatrix *matrix, const RwV3d *axis, RwReal angle, RwOp
         } while (0);
     }
 
-    do
-    {
-        RwV3dScale(&unitAxis, axis, recip);
-    } while (0);
+    RwV3dScale(&unitAxis, axis, recip);
 
     sinVal = (RwReal)sinf(radians);
     oneMinusCosVal = ((RwReal)1) - (RwReal)cosf(radians);
