@@ -18,4 +18,5 @@ gGrassMaterialPipeline = 0x66C544;
 gGrassAtomicPipeline = 0x66C548;
 m_countSurfPropsAllocated__17CPlantSurfPropMgr = 0x66C55C;
 m_bRadiosity__12CPostEffects = 0x66C848;
+gGrassModelSlotTab = 0x846B00;
 m_sfLogLookup__15CAEAudioUtility = 0x8801D0;

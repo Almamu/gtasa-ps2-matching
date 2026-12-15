@@ -6,12 +6,32 @@ matched:
 - CreateGrassPipelines__Fv
 - Initialise__14CGrassRendererFv
 - Initialise__17CPlantSurfPropMgrFv
+- Initialise__9CPlantMgrFv
 - InstanceGrassMesh__FP12PS2GrassMeshP8RpAtomicPC5RwV2dPC5RwV2d
 - LoadGrassModelSetPS2__FP12PS2GrassMeshPPCc
 - LoadPlantsDat__17CPlantSurfPropMgrFPCc
 - ReloadConfig__9CPlantMgrFv
 constants:
   Initialise__17CPlantSurfPropMgrFv+0x144: 0x008A2C70
+  Initialise__9CPlantMgrFv+0x28: 0x008A2B40
+  Initialise__9CPlantMgrFv+0x44: 0x008A2B50
+  Initialise__9CPlantMgrFv+0x58: 0x008A2B60
+  Initialise__9CPlantMgrFv+0x94: 0x008A2B70
+  Initialise__9CPlantMgrFv+0xb4: 0x008A2B80
+  Initialise__9CPlantMgrFv+0xbc: 0x008A2B90
+  Initialise__9CPlantMgrFv+0xe0: 0x008A2BA0
+  Initialise__9CPlantMgrFv+0x110: 0x008A2BB0
+  Initialise__9CPlantMgrFv+0x120: 0x008A2BC0
+  Initialise__9CPlantMgrFv+0x12c: 0x008A2BD0
+  Initialise__9CPlantMgrFv+0x138: 0x008A2BE0
+  Initialise__9CPlantMgrFv+0x160: 0x008A2BF0
+  Initialise__9CPlantMgrFv+0x170: 0x008A2C00
+  Initialise__9CPlantMgrFv+0x17c: 0x008A2C10
+  Initialise__9CPlantMgrFv+0x188: 0x008A2C20
+  Initialise__9CPlantMgrFv+0x1b0: 0x008A2C30
+  Initialise__9CPlantMgrFv+0x1c0: 0x008A2C40
+  Initialise__9CPlantMgrFv+0x1cc: 0x008A2C50
+  Initialise__9CPlantMgrFv+0x1d8: 0x008A2C60
   LoadGrassModelSetPS2__FP12PS2GrassMeshPPCc+0x9c: 0x008A2B30
   LoadPlantsDat__17CPlantSurfPropMgrFPCc+0x60: 0x008A2C80
   LoadPlantsDat__17CPlantSurfPropMgrFPCc+0xc0: 0x008A48F0

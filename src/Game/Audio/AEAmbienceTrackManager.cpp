@@ -225,7 +225,7 @@ void CAEAmbienceTrackManager::UpdateAmbienceTrackAndVolume()
         if (CGame::currArea == AREA_MAIN_MAP && !CCullZones::PlayerNoRain() && !CCullZones::CamNoRain())
         {
             NewAmbienceTrackID = AUDIO_TRACK_AMBIENCE_SANDSTORM;
-            fMaxAudioZoneVolume = fMaxAudioZoneVolume + (20.0f * CMaths::Log10(CWeather::Sandstorm));
+            fMaxAudioZoneVolume = -6.0f + (20.0f * CMaths::Log10(CWeather::Sandstorm));
         }
         // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3489).
         // libGTASA's location list has bFadeOut =0 then =1 (Android's text in an r15c compile
@@ -296,11 +296,8 @@ void CAEAmbienceTrackManager::UpdateAmbienceTrackAndVolume()
                     -6.0f + CAEAudioEnvironment::GetDistanceAttenuation(vRelativePosition.Magnitude() / 5.0f);
                 break;
             case AZ_BISTRO:
+                // the PS2 plays the bistro at full volume: no fade by the camera's height (0x59493c)
                 NewAmbienceTrackID = AUDIO_TRACK_AMBIENCE_BISTRO;
-                if (TheCamera.GetPosition().z > 1372.0f)
-                    fMaxAudioZoneVolume = -6.0f;
-                else
-                    fMaxAudioZoneVolume = -6.0f - ((1372.0f - TheCamera.GetPosition().z) * 9.0f);
                 break;
             case AZ_COUNTRYBAR:
                 NewAmbienceTrackID = AUDIO_TRACK_AMBIENCE_BISTRO2;
@@ -393,7 +390,7 @@ void CAEAmbienceTrackManager::UpdateAmbienceTrackAndVolume()
 
     if (m_nAmbienceRadioStation >= 0)
     {
-        if (AudioEngine.IsRadioOn() == false)
+        if (!AudioEngine.IsRadioOn())
             AudioEngine.StartRadio(m_nAmbienceRadioStation, BASS_CUT);
         else if (AudioEngine.GetCurrentRadioStationID() != m_nAmbienceRadioStation)
             AudioEngine.StopRadio(NULL, false);
@@ -511,14 +508,17 @@ void CAEAmbienceTrackManager::UpdateAmbienceTrackAndVolume()
         }
         else if (CGameLogic::LaRiotsActiveHere() && CGame::currArea == AREA_MAIN_MAP)
         {
+            // the PS2 goes through the track and volume it picks (0x594fe8)
+            NewAmbienceTrackID = AUDIO_TRACK_AMBIENCE_RIOT;
+            fMaxAudioZoneVolume = -12.0f;
             if (!IsAmbienceTrackActive())
             {
-                m_RequestedSettings.TrackID = AUDIO_TRACK_AMBIENCE_RIOT;
+                m_RequestedSettings.TrackID = NewAmbienceTrackID;
                 m_nAmbienceStatus = AMBIENCE_STARTING;
                 m_fAmbienceVolume = -34.0f;
                 m_fAmbienceFrequencyScalingFactor = 1.0f;
             }
-            else if (m_RequestedSettings.TrackID != AUDIO_TRACK_AMBIENCE_RIOT)
+            else if (m_RequestedSettings.TrackID != NewAmbienceTrackID)
             {
                 if (m_fAmbienceVolume > -40.0f)
                     m_fAmbienceVolume -= AE_AMBIENCE_STEP(0.4f);
@@ -527,7 +527,7 @@ void CAEAmbienceTrackManager::UpdateAmbienceTrackAndVolume()
             }
             else
             {
-                m_fAmbienceVolume = MIN(m_fAmbienceVolume + AE_AMBIENCE_STEP(1.0f), -12.0f);
+                m_fAmbienceVolume = MIN(m_fAmbienceVolume + AE_AMBIENCE_STEP(1.0f), fMaxAudioZoneVolume);
             }
         }
         else if (IsAmbienceTrackActive())
@@ -548,7 +548,7 @@ void CAEAmbienceTrackManager::UpdateAmbienceTrackAndVolume()
                     if (m_bLastAmbienceOverrodeRadio)
                         AudioEngine.StartRadio(AudioEngine.GetCurrentRadioStationID(), BASS_NORMAL);
                     else if (AudioEngine.IsVehicleRadioActive())
-                        AudioEngine.StartRadio(AudioEngine.GetCurrentRadioStationID(), BASS_NORMAL);
+                        AudioEngine.StartRadio(CAEVehicleAudioEntity::StaticGetPlayerVehicleAudioSettingsForRadio());
                 }
             }
             m_fAmbienceFrequencyScalingFactor = 1.0f;

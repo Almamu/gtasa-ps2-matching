@@ -3,7 +3,6 @@
 #include "../Core/FileLoader.h"
 #include "../Core/FileMgr.h"
 #include "../Core/SurfaceTable.h"
-#include "../Renderer/Streaming.h"
 #include "../Renderer/color.h"
 #include "../RwStuff/PS2AtomicPipelineBuilder.h"
 #include "../RwStuff/PS2MaterialPipeline.h"
@@ -17,16 +16,10 @@
 #include "../Core/Camera.h"
 
 // The numbers left bare in this file (#4452): LoadPlantsDat's `case`s are plants.dat's columns in order
-// (NUM_PLANT_CONFIG_FIELDS of them, each case naming its field), the grass sets' subscripts are the four slots' and
-// models', written out one by one as Android has them, and the rest are buffer sizes, full white and the streaming
-// space made for the grass models
+// (NUM_PLANT_CONFIG_FIELDS of them, each case naming its field), the grass slots' subscripts are written out one by
+// one, and the rest are buffer sizes, full white, the grass meshes' 8 packets per model and their alpha distances
 
-// PC's grass models and textures, which CPlantMgr::Initialise loads: the original has these functions from 5dd040,
-// between PC_PlantsMgr.cpp's last (CPlantMgr::Update) and this file's, and Initialise after ReloadConfig (5dd910), and
-// tex_gras07Si at c09174, this file's .bss (its own section comes after PC_PlantsMgr.cpp's function statics). So they
-// were in this file: Initialise calls loadGrassModelSet with a convention cl only gives a static of the same object.
-static RwTexture *tex_gras07Si;
-
+// The grass models' clumps, which LoadGrassModelSetPS2 instances for the PS2's grass pipeline
 static inline RpClump *ReadGrassClump(const char *pPath)
 {
     RpClump *pClump = NULL;
@@ -38,134 +31,6 @@ static inline RpClump *ReadGrassClump(const char *pPath)
     RwStreamClose(pStream, NULL);
 
     return pClump;
-}
-
-static RwTexture *ReadGrassTexture(const char *pName, const char *pMask)
-{
-    RwTexture *pTexture = RwTextureRead(pName, pMask);
-    RwTextureSetFilterMode(pTexture, rwFILTERLINEAR);
-    RwTextureSetAddressing(pTexture, rwTEXTUREADDRESSWRAP);
-    return pTexture;
-}
-
-static RpMaterial *setGrassMaterial(RpMaterial *pMaterial, void *pData)
-{
-    RwRGBA *pColor = (RwRGBA *)pData;
-    pMaterial->color = *pColor;
-    RpMaterialSetTexture(pMaterial, tex_gras07Si);
-    return pMaterial;
-}
-
-static void setGrassMaterials(RpAtomic *pAtomic, RwRGBA color)
-{
-    RpGeometryForAllMaterials(RpAtomicGetGeometry(pAtomic), setGrassMaterial, &color);
-}
-
-// The loop walks a copy of each triangle pointer: the original copies pTriangles into esi ahead of the loop's test
-// (`rep movsd; mov esi, eax; jle`) and keeps the new array as a difference from it. Indexed with i, cl walks the new
-// array instead and copies it inside the test; with the two copies declared the other way round it's 24 bytes off.
-static RpAtomic *copyAtomicGeometry(RpAtomic *pAtomic)
-{
-    RpGeometry *pGeometry = RpAtomicGetGeometry(pAtomic);
-
-    if (RpGeometryGetFlags(pGeometry) & rpGEOMETRYPRELIT)
-        return pAtomic;
-
-    int32 numVertices = pGeometry->numVertices;
-    int32 numTriangles = pGeometry->numTriangles;
-    RpMorphTarget *pMorphTarget = pGeometry->morphTarget;
-
-    RpGeometry *pNewGeometry = RpGeometryCreate(numVertices, numTriangles, rpGEOMETRYTRISTRIP | rpGEOMETRYTEXTURED | rpGEOMETRYPRELIT);
-    RwTexCoords *pTexCoords = pGeometry->texCoords[0];
-    RwTexCoords *pNewTexCoords = pNewGeometry->texCoords[0];
-
-    memcpy(pNewGeometry->morphTarget->verts, pMorphTarget->verts, numVertices * sizeof(RwV3d));
-    memcpy(pNewTexCoords, pTexCoords, numVertices * sizeof(RwTexCoords));
-
-    RpTriangle *pTriangles = pGeometry->triangles;
-    RpTriangle *pNewTriangles = pNewGeometry->triangles;
-    memcpy(pNewTriangles, pTriangles, numTriangles * sizeof(RpTriangle));
-
-    RpTriangle *pTri = pTriangles;
-    RpTriangle *pNewTri = pNewTriangles;
-    for (int32 i = 0; i < numTriangles; i++)
-    {
-        RpGeometryTriangleSetMaterial(pNewGeometry, pNewTri, RpGeometryTriangleGetMaterial(pGeometry, pTri));
-        pTri++;
-        pNewTri++;
-    }
-
-    RpGeometryUnlock(pNewGeometry);
-    pNewGeometry->flags |= rpGEOMETRYPOSITIONS;
-    RpAtomicSetGeometry(pAtomic, pNewGeometry, rpATOMICSAMEBOUNDINGSPHERE);
-
-    return pAtomic;
-}
-
-// FAKEMATCH (#4966): cover.h is read here only for its IL: it puts setGeometryPreLitLum and loadGrassModelSet past the
-// precompiled CRGBA::~CRGBA they reach, so they come out in place (5dd1e0, 5dd220) under the one precompiled
-// header (#4885)
-#include "../Task/cover.h"
-
-// The colour is a CRGBA by value: a parameter of a class with a destructor keeps cl from inlining this into
-// loadGrassModelSet, which calls it as the original does (with an RwRGBA it inlines it)
-static bool8 setGeometryPreLitLum(RpGeometry *pGeometry, CRGBA color)
-{
-    if (!(RpGeometryGetFlags(pGeometry) & rpGEOMETRYPRELIT))
-        return false;
-
-    RpGeometryLock(pGeometry, rpGEOMETRYLOCKALL);
-
-    uint32 *pPreLit = (uint32 *)pGeometry->preLitLum;
-    if (pPreLit)
-    {
-        int32 numVertices = pGeometry->numVertices;
-        uint32 value = *(uint32 *)&color;
-        for (int32 i = 0; i < numVertices; i++)
-            pPreLit[i] = value;
-    }
-
-    RpGeometryUnlock(pGeometry);
-
-    return true;
-}
-
-// CPlantMgr::Initialise passes ppAtomics and ppNames in ecx and eax. The geometry keeps its prelit colours (set to white
-// here) and drops its normals and lighting, as the mask the original clears (0x30) says.
-static bool8 loadGrassModelSet(RpAtomic **ppAtomics, const char **ppNames)
-{
-    char path[128];
-    RwRGBA color = {0, 0, 0, 50};
-
-    for (int32 i = 0; i < NUM_PLANT_MODELS_PER_SET; i++)
-    {
-        sprintf(path, "models\\grass\\%s", ppNames[i]);
-
-        RpClump *pClump = ReadGrassClump(path);
-        RpAtomic *pAtomic = GetFirstAtomic(pClump);
-
-        SetFilterModeOnAtomicsTextures(pAtomic, rwFILTERMIPLINEAR);
-        copyAtomicGeometry(pAtomic);
-
-        RpGeometry *pGeometry = RpAtomicGetGeometry(pAtomic);
-        RpGeometryLock(pGeometry, rpGEOMETRYLOCKALL);
-        RpGeometrySetFlags(pGeometry, (RpGeometryGetFlags(pGeometry) & ~(rpGEOMETRYNORMALS | rpGEOMETRYLIGHT)) | rpGEOMETRYMODULATEMATERIALCOLOR);
-        RpGeometryUnlock(pGeometry);
-
-        setGeometryPreLitLum(pGeometry, CRGBA(255, 255, 255, 255));
-
-        setGrassMaterials(pAtomic, color);
-
-        RpAtomic *pClone = RpAtomicClone(pAtomic);
-        RpClumpDestroy(pClump);
-
-        SetFilterModeOnAtomicsTextures(pClone, rwFILTERLINEAR);
-        RpAtomicSetFrame(pClone, RwFrameCreate());
-
-        ppAtomics[i] = pClone;
-    }
-
-    return true;
 }
 
 static inline CPlantSurfProp *AllocatePlantSurface(uint16 surface, uint32 &count,
@@ -529,63 +394,6 @@ bool8 CPlantMgr::ReloadConfig()
     return true;
 }
 
-bool8 CPlantMgr::Initialise()
-{
-    if (!ReloadConfig())
-        return false;
-
-    CStreaming::MakeSpaceFor(0x8800);
-    CStreaming::ImGonnaUseStreamingMemory();
-    CTxdStore::PushCurrentTxd();
-
-    int32 txdSlot = CTxdStore::FindTxdSlot("grass_pc");
-    if (txdSlot == -1)
-        txdSlot = CTxdStore::AddTxdSlot("grass_pc");
-
-    CTxdStore::LoadTxd(txdSlot, "models\\grass\\plant1.txd");
-    CTxdStore::AddRef(txdSlot);
-    CTxdStore::SetCurrentTxd(txdSlot);
-
-    PC_PlantTextureTab0[0] = ReadGrassTexture("txgrass0_0", NULL);
-    PC_PlantTextureTab0[1] = ReadGrassTexture("txgrass0_1", NULL);
-    PC_PlantTextureTab0[2] = ReadGrassTexture("txgrass0_2", NULL);
-    PC_PlantTextureTab0[3] = ReadGrassTexture("txgrass0_3", NULL);
-    PC_PlantTextureTab1[0] = ReadGrassTexture("txgrass1_0", NULL);
-    PC_PlantTextureTab1[1] = ReadGrassTexture("txgrass1_1", NULL);
-    PC_PlantTextureTab1[2] = ReadGrassTexture("txgrass1_2", NULL);
-    PC_PlantTextureTab1[3] = ReadGrassTexture("txgrass1_3", NULL);
-    tex_gras07Si = ReadGrassTexture("gras07Si", NULL);
-
-    CTxdStore::PopCurrentTxd();
-    CStreaming::IHaveUsedStreamingMemory();
-
-    PC_PlantSlotTextureTab[0] = PC_PlantTextureTab0;
-    PC_PlantSlotTextureTab[1] = PC_PlantTextureTab1;
-    PC_PlantSlotTextureTab[2] = PC_PlantTextureTab0;
-    PC_PlantSlotTextureTab[3] = PC_PlantTextureTab1;
-
-    const char *grass0[NUM_PLANT_MODELS_PER_SET] = {"grass0_1.dff", "grass0_2.dff", "grass0_3.dff", "grass0_4.dff"};
-    if (!loadGrassModelSet(PC_PlantModelsTab0, grass0))
-        return false;
-
-    const char *grass1[NUM_PLANT_MODELS_PER_SET] = {"grass1_1.dff", "grass1_2.dff", "grass1_3.dff", "grass1_4.dff"};
-    if (!loadGrassModelSet(PC_PlantModelsTab1, grass1))
-        return false;
-
-    PC_PlantModelSlotTab[0] = PC_PlantModelsTab0;
-    PC_PlantModelSlotTab[1] = PC_PlantModelsTab1;
-    PC_PlantModelSlotTab[2] = PC_PlantModelsTab0;
-    PC_PlantModelSlotTab[3] = PC_PlantModelsTab1;
-
-    CGrassRenderer::SetPlantModelsTab(0, PC_PlantModelSlotTab[0]);
-    CGrassRenderer::SetPlantModelsTab(1, PC_PlantModelSlotTab[0]);
-    CGrassRenderer::SetPlantModelsTab(2, PC_PlantModelSlotTab[0]);
-    CGrassRenderer::SetPlantModelsTab(3, PC_PlantModelSlotTab[0]);
-    CGrassRenderer::SetCloseFarAlphaDist(GRASS_CLOSE_ALPHA_DIST, GRASS_FAR_ALPHA_DIST);
-
-    return true;
-}
-
 struct PS2GrassPosition
 {
     int16 x;
@@ -689,5 +497,71 @@ bool8 LoadGrassModelSetPS2(PS2GrassMesh *pModels, const char **ppNames)  // 0x00
         clumps[i] = NULL;
         atomics[i] = NULL;
     }
+    return true;
+}
+
+// Inferred names (#245): the grass texture rasters (0x00845EF0), the two model sets' instanced meshes (0x00845F00,
+// 0x00846500) and the slot table pointing at them (0x00846B00), all in the main executable's .bss
+extern RwRaster *gGrassSlotRasters[NUM_PLANT_SLOTS];
+extern PS2GrassMesh gGrassModelsTab0[NUM_PLANT_MODELS_PER_SET * 8];
+extern PS2GrassMesh gGrassModelsTab1[NUM_PLANT_MODELS_PER_SET * 8];
+extern PS2GrassMesh *gGrassModelSlotTab[NUM_PLANT_SLOTS];
+void SetPlantAlphaDistances(float closeDist, float farDist);
+
+// The PS2's: the grass textures come from the particle txd, and each model set is instanced into a mesh of its own
+bool8 CPlantMgr::Initialise()
+{
+    if (!ReloadConfig())
+        return false;
+
+    int32 txdSlot = CTxdStore::FindTxdSlot("particle");
+    CTxdStore::PushCurrentTxd();
+    CTxdStore::SetCurrentTxd(txdSlot);
+    gGrassSlotRasters[0] = RwTextureGetRaster(RwTextureRead("txgrassbig0", NULL));
+    gGrassSlotRasters[1] = RwTextureGetRaster(RwTextureRead("txgrassbig1", NULL));
+    CTxdStore::PopCurrentTxd();
+
+    gGrassModelSlotTab[0] = gGrassModelsTab0;
+    gGrassModelSlotTab[1] = gGrassModelsTab1;
+    gGrassModelSlotTab[2] = gGrassModelsTab0;
+    gGrassModelSlotTab[3] = gGrassModelsTab1;
+
+    const char *names[NUM_PLANT_MODELS_PER_SET];
+    names[0] = "grass0_1.dff";
+    names[1] = "grass0_2.dff";
+    names[2] = "grass0_3.dff";
+    names[3] = "grass0_4.dff";
+    if (!LoadGrassModelSetPS2(gGrassModelSlotTab[0], names))
+        return false;
+
+    names[0] = "grass1_1.dff";
+    names[1] = "grass1_2.dff";
+    names[2] = "grass1_3.dff";
+    names[3] = "grass1_4.dff";
+    if (!LoadGrassModelSetPS2(gGrassModelSlotTab[1], names))
+        return false;
+
+    names[0] = "grass2_1.dff";
+    names[1] = "grass2_2.dff";
+    names[2] = "grass2_3.dff";
+    names[3] = "grass2_4.dff";
+    if (!LoadGrassModelSetPS2(gGrassModelSlotTab[2], names))
+        return false;
+
+    names[0] = "grass3_1.dff";
+    names[1] = "grass3_2.dff";
+    names[2] = "grass3_3.dff";
+    names[3] = "grass3_4.dff";
+    if (!LoadGrassModelSetPS2(gGrassModelSlotTab[3], names))
+        return false;
+
+    // original bug: the last two get slots 3 and 4, one past the table's end (0x0089C320 reads the word after it,
+    // CGrassRenderer::m_vecCameraPos.x)
+    CGrassRenderer::SetPlantModelsTab(0, (RpAtomic **)gGrassModelSlotTab[0]);
+    CGrassRenderer::SetPlantModelsTab(1, (RpAtomic **)gGrassModelSlotTab[1]);
+    CGrassRenderer::SetPlantModelsTab(2, (RpAtomic **)gGrassModelSlotTab[3]);
+    CGrassRenderer::SetPlantModelsTab(3, (RpAtomic **)gGrassModelSlotTab[4]);
+    SetPlantAlphaDistances(5.0f, 78.0f);
+
     return true;
 }

@@ -1840,3 +1840,7 @@ ProcessCommands1900To1999__14CRunningScriptFi = 0x004D4470; // type:func
 ProcessCommands2200To2299__14CRunningScriptFi = 0x005238D0; // type:func
 ProcessCommands2300To2399__14CRunningScriptFi = 0x00525800; // type:func
 ProcessCommands2400To2499__14CRunningScriptFi = 0x00527550; // type:func
+// The PS2 grass model sets' instanced meshes and their slot table, filled by CPlantMgr::Initialise (0x0089C100)
+gGrassModelsTab0 = 0x00845F00; // size:0x600 (invented name)
+gGrassModelsTab1 = 0x00846500; // size:0x600 (invented name)
+gGrassModelSlotTab = 0x00846B00; // size:0x10 (invented name)

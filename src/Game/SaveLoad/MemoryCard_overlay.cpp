@@ -980,7 +980,9 @@ bool8 CMemoryCard::CheckSaveDirectory(int8 cardID)
 }
 
 // 0x892700: the save slots' states, file names and dates, from the card's save directory
-// NONMATCHING: the game's slot 0 has no ms_SlotSaveDate[0][1] = 0 (0x892788), and its slot loop's registers differ
+// NONMATCHING: the game's slot 0 has no ms_SlotSaveDate[0][1] = 0 (0x892788), and it keeps the date's [1] store
+// as its own pointer from ms_SlotSaveDate + 1 (fp, 0x892964) where this shares the row's (sp+0xC0). With found and
+// i declared once per entry (as here) the entry and slot loops' registers are the game's
 int8 CMemoryCard::PopulateSlotInfo(int8 cardID)
 {
     for (int32 i = 0; i < NUM_SAVE_SLOTS; i++)
@@ -1010,14 +1012,16 @@ int8 CMemoryCard::PopulateSlotInfo(int8 cardID)
     {
         for (int32 entry = 0; entry < MC_MAX_DIRENTRIES; entry++)
         {
+            bool8 found;
+            int32 i;
             if (Cards[cardID].table[entry].EntryName[0] == '\0')
                 continue;
 
             if ((Cards[cardID].table[entry].AttrFile & sceMcFileAttrClosed) &&
                 Cards[cardID].table[entry].FileSizeByte >= MC_SAVE_FILE_MIN_SIZE)
             {
-                bool8 found = false;
-                for (int32 i = 0; i < MC_MAX_DIRENTRIES && found == false; i++)
+                found = false;
+                for (i = 0; i < MC_MAX_DIRENTRIES && found == false; i++)
                 {
                     sprintf(SlotName, "%d", slot + 1);
                     if (SlotName[0] == Cards[cardID].table[entry].EntryName[0])
@@ -1057,8 +1061,8 @@ int8 CMemoryCard::PopulateSlotInfo(int8 cardID)
             }
             else
             {
-                bool8 found = false;
-                for (int32 i = 0; i < MC_MAX_DIRENTRIES && found == false; i++)
+                found = false;
+                for (i = 0; i < MC_MAX_DIRENTRIES && found == false; i++)
                 {
                     sprintf(SlotName, "%d", slot + 1);
                     if (SlotName[0] == Cards[cardID].table[entry].EntryName[0])

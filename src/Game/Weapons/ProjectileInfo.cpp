@@ -1,6 +1,6 @@
 #pragma auto_inline on  // the PS2 inlines the file's own functions (RemoveFXSystem in RemoveProjectile, 0x131500)
 #include "ProjectileInfo.h"
-// ahead of what brings in handlingMgr.h, as the original's .bss has Camera.h's MIN_HORIZONTAL_ACCEL first (c89190)
+// ahead of what brings in handlingMgr.h, as the 0.0fal's .bss has Camera.h's MIN_HORIZONTAL_ACCEL first (c89190)
 #include "../Core/Camera.h"
 #include "explosion.h"
 #include "../Audio/AudioEngine.h"
@@ -99,6 +99,8 @@ void CProjectileInfo::RemoveNotAdd(CEntity *pProjOwner, eWeaponType ProjType, CV
         CExplosion::AddExplosion(NULL, pProjOwner, EXP_TYPE_ROCKET, vecPosn, 0, true, -1.0f, false);
 }
 
+// NONMATCHING: the game's frame is 0x1b0 bytes where this one's is 0x1a0, and the throw cases' vectors are
+// built in a different order (0x130220)
 bool CProjectileInfo::AddProjectile(CEntity *pEntProjOwner, eWeaponType ProjType, CVector vecInitialPosition,
                                     float ThrowForce, CVector *pFireDirn, CEntity *pTargetEntity)
 {
@@ -126,8 +128,8 @@ bool CProjectileInfo::AddProjectile(CEntity *pEntProjOwner, eWeaponType ProjType
         mat.RotateZ(fHeading);
         mat.Translate(vecInitialPosition);
 
-        vecMoveSpeed = CVector(CMaths::Sin(fHeading) * fSpeed * -1.0f, CMaths::Cos(fHeading) * fSpeed,
-                               fSpeed * ((ThrowForce + 1.0f) * 0.4f));
+        vecMoveSpeed = CVector(-1.0f * fSpeed * CMaths::Sin(fHeading), fSpeed * CMaths::Cos(fHeading),
+                               (0.4f + 0.4f * ThrowForce) * fSpeed);
         CollisionSpecial = OB_COL_GRENADE;
         Elasticity = 0.5f;
         break;
@@ -151,8 +153,8 @@ bool CProjectileInfo::AddProjectile(CEntity *pEntProjOwner, eWeaponType ProjType
         mat.RotateZ(fHeading);
         mat.Translate(vecInitialPosition);
 
-        vecMoveSpeed = CVector(CMaths::Sin(fHeading) * fSpeed * -1.0f, CMaths::Cos(fHeading) * fSpeed,
-                               fSpeed * ((ThrowForce + 1.0f) * 0.4f));
+        vecMoveSpeed = CVector(-1.0f * fSpeed * CMaths::Sin(fHeading), fSpeed * CMaths::Cos(fHeading),
+                               (0.4f + 0.4f * ThrowForce) * fSpeed);
         if (pEntProjOwner->GetModelIndex() == MODEL_SENTINEL)
             vecMoveSpeed += ((CPhysical *)pEntProjOwner)->m_vecMoveSpeed;
 
@@ -174,7 +176,7 @@ bool CProjectileInfo::AddProjectile(CEntity *pEntProjOwner, eWeaponType ProjType
         mat.RotateZ(fHeading);
         mat.Translate(vecInitialPosition);
 
-        vecMoveSpeed = CVector(CMaths::Sin(fHeading) * fSpeed * -1.0f, CMaths::Cos(fHeading) * fSpeed,
+        vecMoveSpeed = CVector(-1.0f * fSpeed * CMaths::Sin(fHeading), fSpeed * CMaths::Cos(fHeading),
                                (0.4f + 0.2f * ThrowForce) * fSpeed);
         break;
     case WEAPONTYPE_ROCKET:
@@ -228,22 +230,19 @@ bool CProjectileInfo::AddProjectile(CEntity *pEntProjOwner, eWeaponType ProjType
         break;
     case WEAPONTYPE_FREEFALL_BOMB:
         TimeExpires = CTimer::GetTimeInMilliseconds() + PROJECTILE_FREEFALL_BOMB_LIFETIME;
-        if (pEntProjOwner->GetIsPhysical())
-            vecMoveSpeed = ((CPhysical *)pEntProjOwner)->m_vecMoveSpeed;
-        else
-            vecMoveSpeed.x = vecMoveSpeed.y = vecMoveSpeed.z = 0.0f;
-        mat = pEntProjOwner->GetMatrix();
-        mat.GetTranslate() = vecInitialPosition;
+        // The PS2 also reads the owner's heading at 0x001309AC.
+        fHeading = pEntProjOwner->GetHeading();
+        vecMoveSpeed = ((CPhysical *)pEntProjOwner)->m_vecMoveSpeed;
+        mat = static_cast<const CEntity *>(pEntProjOwner)->GetMatrix();
+        mat.SetTranslate(vecInitialPosition);
         break;
     case WEAPONTYPE_FLARE:
-        CStreaming::RequestModel(MI_FLARE, 0);
         TimeExpires = CTimer::GetTimeInMilliseconds() + PROJECTILE_FLARE_LIFETIME;
-        if (pEntProjOwner->GetIsPhysical())
-            vecMoveSpeed = ((CPhysical *)pEntProjOwner)->m_vecMoveSpeed;
-        else
-            vecMoveSpeed.x = vecMoveSpeed.y = vecMoveSpeed.z = 0.0f;
-        mat = pEntProjOwner->GetMatrix();
-        mat.GetTranslate() = vecInitialPosition;
+        // The PS2 also reads the owner's heading at 0x00130A0C.
+        fHeading = pEntProjOwner->GetHeading();
+        vecMoveSpeed = ((CPhysical *)pEntProjOwner)->m_vecMoveSpeed;
+        mat = static_cast<const CEntity *>(pEntProjOwner)->GetMatrix();
+        mat.SetTranslate(vecInitialPosition);
         break;
     default:
         break;
@@ -251,7 +250,7 @@ bool CProjectileInfo::AddProjectile(CEntity *pEntProjOwner, eWeaponType ProjType
 
     // libGTASA's DWARF has i and physical in one block (449-554) that no test row opens
     {
-        // original bug: tests the slot before the bound, so a full table reads gaProjectileInfo[MAX_PROJECTILES]
+        // 0.0fal bug: tests the slot before the bound, so a full table reads gaProjectileInfo[MAX_PROJECTILES]
         int32 i = 0;
         while (gaProjectileInfo[i].m_bProjectileActive && i < MAX_PROJECTILES)
         {
@@ -309,7 +308,7 @@ bool CProjectileInfo::AddProjectile(CEntity *pEntProjOwner, eWeaponType ProjType
 
         gaProjectileInfo[i].m_eProjectileType = ProjType;
         gaProjectileInfo[i].m_pEntProjectileOwner = pEntProjOwner;
-        REGREF(pEntProjOwner, &gaProjectileInfo[i].m_pEntProjectileOwner);
+        gaProjectileInfo[i].m_pEntProjectileOwner->RegisterReference(&gaProjectileInfo[i].m_pEntProjectileOwner);
         ms_apProjectile[i]->SetMatrix(mat);
         ms_apProjectile[i]->SetMoveSpeed(vecMoveSpeed);
         ms_apProjectile[i]->m_nPhysicalFlags.bDoGravity = bDoGravity;
@@ -320,8 +319,8 @@ bool CProjectileInfo::AddProjectile(CEntity *pEntProjOwner, eWeaponType ProjType
             ms_apProjectile[i]->m_pObjectInfo = &CObjectData::ms_aObjectInfo[OBJECT_INFO_GRENADE];
 
         gaProjectileInfo[i].m_pTargetEntity = pTargetEntity;
-        if (pTargetEntity)
-            REGREF(pTargetEntity, &gaProjectileInfo[i].m_pTargetEntity);
+        if (gaProjectileInfo[i].m_pTargetEntity)
+            gaProjectileInfo[i].m_pTargetEntity->RegisterReference(&gaProjectileInfo[i].m_pTargetEntity);
 
         gaProjectileInfo[i].m_bProjectileActive = true;
         CWorld::Add(ms_apProjectile[i]);
@@ -347,7 +346,7 @@ bool CProjectileInfo::AddProjectile(CEntity *pEntProjOwner, eWeaponType ProjType
         physical->m_pNOCollisionVehicle = pEntProjOwner;
         physical->SetUsesCollisionRecords(true);
 
-        // original bug (probably): the owner is made to ignore collisions with itself rather than with the projectile
+        // 0.0fal bug (probably): the owner is made to ignore collisions with itself rather than with the projectile
         if (pEntProjOwner)
             switch (pEntProjOwner->GetType())
             {
@@ -413,7 +412,7 @@ void CProjectileInfo::RemoveDetonatorProjectiles()
 
 void CProjectileInfo::RemoveProjectile(CProjectileInfo *pProjInfo, CProjectile *pProj)
 {
-    // an if chain, where Android has a switch: the original tests the types one by one
+    // an if chain, where Android has a switch: the 0.0fal tests the types one by one
     if (pProjInfo->m_eProjectileType == WEAPONTYPE_GRENADE)
         CExplosion::AddExplosion(NULL, pProjInfo->m_pEntProjectileOwner, EXP_TYPE_GRENADE, pProj->GetPosition(), 0,
                                  true, -1.0f, false);
@@ -555,7 +554,7 @@ void CProjectileInfo::Update()
                 }
                 else
                 {
-                    // an if chain, where Android has a switch: the original tests rocket, flare, molotov and bomb, heat
+                    // an if chain, where Android has a switch: the 0.0fal tests rocket, flare, molotov and bomb, heat
                     // seeker, satchel
                     if (pProjInfo->m_eProjectileType == WEAPONTYPE_ROCKET)
                     {
@@ -788,7 +787,7 @@ bool CProjectileInfo::IsProjectileInRange(float MinX, float MaxX, float MinY, fl
 
         if (pProjInfo->m_bProjectileActive)
         {
-            // the types one by one, from the last, where Android tests a range: the original compares 19, 20, 18, 17, 16
+            // the types one by one, from the last, where Android tests a range: the 0.0fal compares 19, 20, 18, 17, 16
             if (pProjInfo->m_eProjectileType == WEAPONTYPE_ROCKET || pProjInfo->m_eProjectileType == WEAPONTYPE_ROCKET_HS ||
                 pProjInfo->m_eProjectileType == WEAPONTYPE_MOLOTOV || pProjInfo->m_eProjectileType == WEAPONTYPE_TEARGAS ||
                 pProjInfo->m_eProjectileType == WEAPONTYPE_GRENADE)

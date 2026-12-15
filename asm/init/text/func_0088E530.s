@@ -113,7 +113,7 @@ glabel func_0088E530
     /* D34 0088E6B4 00000000 */   nop
     /* D38 0088E6B8 6867130C */  jal        InitPool__13CQuadTreeNodeFv
     /* D3C 0088E6BC 00000000 */   nop
-    /* D40 0088E6C0 4070220C */  jal        func_0089C100
+    /* D40 0088E6C0 4070220C */  jal        Initialise__9CPlantMgrFv
     /* D44 0088E6C4 00000000 */   nop
     /* D48 0088E6C8 03004014 */  bnez       $v0, .L0088E6D8
     /* D4C 0088E6CC 00000000 */   nop
