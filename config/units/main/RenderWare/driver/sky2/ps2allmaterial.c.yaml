@@ -1,20 +1,42 @@
 src: src/RenderWare/driver/sky2/ps2allmaterial.c
 compiler: ee-gcc2.95.3-136
-flags: -O2 -funroll-loops
+flags: -O2 -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
 - GetSkyMaterialVifPrograms
+- RpAtomicPS2AllClear
+- RpAtomicPS2AllFrustumTest
+- RpAtomicPS2AllGatherMeshMetrics
+- RpAtomicPS2AllGatherObjMetrics
+- RpAtomicPS2AllGetMeshHeaderMeshCache
+- RpAtomicPS2AllMorphSetup
+- RpAtomicPS2AllPrimTypeTransTypeSetup
+- RpAtomicPS2AllResEntryAlloc
+- RpAtomicPS2AllTransformSetup
+- RpWorldSectorPS2AllFrustumTest
+- RpWorldSectorPS2AllGatherObjMetrics
+- RpWorldSectorPS2AllGetMeshHeaderMeshCache
+- RpWorldSectorPS2AllObjInstanceTest
 - SkyAddAtomicLight
 - SkyAddAtomicLightOnce
 - SkyAddWorldLight
 - SkyIm3DMaterialInstance
 - SkyIm3DMaterialPostMesh
+- SkyIm3DPS2AllFrustumTest
+- SkyIm3DPS2AllGatherMeshMetrics
+- SkyIm3DPS2AllGatherObjMetrics
+- SkyIm3DPS2AllGetMeshHeaderMeshCache
+- SkyIm3DPS2AllResEntryAlloc
+- SkyIm3DPS2AllTransformSetup
 - SkyMaterialGetVerticesPerBatch
 - SkyMaterialInstance
 - SkyMaterialNodeBody
+- SkyMaterialPipelineNodeInit
 - SkySetAtomicColourModulation
 - SkySetIm3DInstanceFlags
 - SkySetSectorColourModulation
 - SkySetSectorViewMatrix
+- func_00393EF0
+- func_00394E38
 - func_00395758
 - func_00395768
 - func_00395898

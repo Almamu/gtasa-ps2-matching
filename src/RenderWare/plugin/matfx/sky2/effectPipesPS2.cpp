@@ -151,6 +151,61 @@ static inline u_long MatFXGetEnvMapAlpha(RwBool useFrameBufferAlpha)
     return SCE_GS_SET_ALPHA(SCE_GS_ALPHA_CS, SCE_GS_ALPHA_ZERO, SCE_GS_ALPHA_FIX, SCE_GS_ALPHA_CD, 0x80);
 }
 
+/* GS ALPHA A/B/C/D selectors for each dual pass blend mode pair, [dstBlendMode][srcBlendMode] (0x006015E0). */
+static const RwUInt8 dualBlendModes[6][6] =
+{
+    { 0x8A, 0x0A, 0x88, 0x02, 0x98, 0x12 },
+    { 0x4A, 0x68, 0x48, 0xAA, 0x58, 0xAA },
+    { 0x89, 0x09, 0xAA, 0x01, 0xAA, 0xAA },
+    { 0x46, 0xAA, 0x44, 0xAA, 0xAA, 0xAA },
+    { 0x99, 0x19, 0xAA, 0xAA, 0xAA, 0x11 },
+    { 0x56, 0xAA, 0xAA, 0xAA, 0x54, 0xAA }
+};
+
+/* Maps a blend function to its row/column in dualBlendModes; anything the GS can't do picks the last one. */
+#define MatFXDualBlendModeIndexMacro(_index, _blendMode)                        \
+    do                                                                          \
+    {                                                                           \
+        switch (_blendMode)                                                     \
+        {                                                                       \
+        case rwBLENDZERO:                                                       \
+            (_index) = 0;                                                       \
+            break;                                                              \
+        case rwBLENDONE:                                                        \
+            (_index) = 1;                                                       \
+            break;                                                              \
+        case rwBLENDSRCALPHA:                                                   \
+            (_index) = 2;                                                       \
+            break;                                                              \
+        case rwBLENDINVSRCALPHA:                                                \
+            (_index) = 3;                                                       \
+            break;                                                              \
+        case rwBLENDDESTALPHA:                                                  \
+            (_index) = 4;                                                       \
+            break;                                                              \
+        case rwBLENDINVDESTALPHA:                                               \
+        default:                                                                \
+            (_index) = 5;                                                       \
+            break;                                                              \
+        }                                                                       \
+    } while (0)
+
+// 0x0039AEB8, name invented. RpMatFXMaterialSetDualBlendModes calls it after storing the modes.
+extern "C" void _rpMatFXSetupDualBlendModes(RpMaterial *material)
+{
+    rpMatFXMaterialData *materialData = *MATFXMATERIALGETDATA(material);
+    RwInt32 pass = (materialData->flags == rpMATFXEFFECTDUAL) ? rpSECONDPASS : rpTHIRDPASS;
+    MatFXDualData *dualData = &materialData->data[pass].data.dual;
+    MatFXEffectData *effectData;
+    RwUInt32 src, dst;
+
+    MatFXDualBlendModeIndexMacro(src, dualData->srcBlendMode);
+    MatFXDualBlendModeIndexMacro(dst, dualData->dstBlendMode);
+
+    effectData = &materialData->data[pass];
+    effectData->gsState[0] = (u_long)dualBlendModes[dst][src] | SCE_GS_SET_ALPHA(0, 0, 0, 0, 0x80);
+}
+
 // 0x0039B060, name inferred.
 extern "C" void _rpMatFXSetupEnvMapAlpha(RpMaterial *material)
 {
@@ -206,6 +261,88 @@ extern "C" void _rpMatFXSetupMaterialRenderState(RpMaterial *material)
     default:
         break;
     }
+}
+
+static inline MatFXEffectData *MatFXMaterialGetPassData(rpMatFXMaterialData *materialData, RwInt32 pass)
+{
+    return &materialData->data[pass];
+}
+
+/* The pass holding an effect's GS state: an environment map follows the bump map, and a dual pass the UV
+ * transform. */
+static inline RwInt32 MatFXMaterialGetEffectPass(const rpMatFXMaterialData *materialData, RpMatFXMaterialFlags effect)
+{
+    if ((materialData->flags == rpMATFXEFFECTBUMPENVMAP && effect == rpMATFXEFFECTENVMAP) ||
+        materialData->flags == rpMATFXEFFECTDUALUVTRANSFORM)
+        return rpTHIRDPASS;
+
+    return rpSECONDPASS;
+}
+
+/* Which of an effect's GS register values (gsState) the get/set calls below address. Names invented. */
+enum MatFXGSRegister
+{
+    rpMATFXGSREGISTERALPHA = 1,
+    rpMATFXGSREGISTERSTATE1,
+    rpMATFXGSREGISTERSTATE2
+};
+
+// 0x0039B0F0, name invented. ALPHA takes the A/B/C/D selectors in bits 0-7 and FIX in bits 24-31.
+extern "C" RwBool _rpMatFXMaterialSetGSRegister(RpMaterial *material, RpMatFXMaterialFlags effect,
+                                                RwUInt32 reg, RwUInt32 value)
+{
+    rpMatFXMaterialData *materialData = *MATFXMATERIALGETDATA(material);
+    RwInt32 pass = MatFXMaterialGetEffectPass(materialData, effect);
+
+    switch (reg)
+    {
+    case rpMATFXGSREGISTERALPHA:
+        MatFXMaterialGetPassData(materialData, pass)->gsState[0] =
+            (value & 0xFF) | ((u_long)(value & 0xFF000000) << 8);
+        if (effect == rpMATFXEFFECTDUAL)
+        {
+            /* The blend modes no longer describe the GS state. */
+            MatFXMaterialGetPassData(materialData, pass)->data.dual.srcBlendMode = rwBLENDNABLEND;
+            MatFXMaterialGetPassData(materialData, pass)->data.dual.dstBlendMode = rwBLENDNABLEND;
+        }
+        break;
+    case rpMATFXGSREGISTERSTATE1:
+        MatFXMaterialGetPassData(materialData, pass)->gsState[1] = value;
+        break;
+    case rpMATFXGSREGISTERSTATE2:
+        MatFXMaterialGetPassData(materialData, pass)->gsState[2] = value;
+        break;
+    default:
+        return FALSE;
+    }
+
+    return TRUE;
+}
+
+// 0x0039B1D0, name invented.
+extern "C" RwBool _rpMatFXMaterialGetGSRegister(RpMaterial *material, RpMatFXMaterialFlags effect,
+                                                RwUInt32 reg, RwUInt32 *value)
+{
+    rpMatFXMaterialData *materialData = *MATFXMATERIALGETDATA(material);
+    RwInt32 pass = MatFXMaterialGetEffectPass(materialData, effect);
+
+    switch (reg)
+    {
+    case rpMATFXGSREGISTERALPHA:
+        *value = (RwUInt32)(MatFXMaterialGetPassData(materialData, pass)->gsState[0] |
+                            (MatFXMaterialGetPassData(materialData, pass)->gsState[0] >> 8));
+        break;
+    case rpMATFXGSREGISTERSTATE1:
+        *value = (RwUInt32)MatFXMaterialGetPassData(materialData, pass)->gsState[1];
+        break;
+    case rpMATFXGSREGISTERSTATE2:
+        *value = (RwUInt32)MatFXMaterialGetPassData(materialData, pass)->gsState[2];
+        break;
+    default:
+        return FALSE;
+    }
+
+    return TRUE;
 }
 
 /* The Sky pipeline slots are one-based (0x0039B0C4). The lookup table is at 0x00601608. */

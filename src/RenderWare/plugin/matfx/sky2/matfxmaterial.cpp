@@ -293,7 +293,7 @@ RpMaterial *RpMatFXMaterialSetEnvMapFrameBufferAlpha(RpMaterial *material, RwBoo
 }
 
 extern "C" RwBool _rpMatFXSetupDualRenderState(MatFXDualData *dualData, RwRenderState state);
-extern "C" void func_0039AEB8(RpMaterial *material);
+extern "C" void _rpMatFXSetupDualBlendModes(RpMaterial *material);
 
 RpMaterial *RpMatFXMaterialSetEnvMapTexture(RpMaterial *material, RwTexture *texture)
 {
@@ -351,7 +351,7 @@ RpMaterial *RpMatFXMaterialSetDualBlendModes(RpMaterial *material, RwBlendFuncti
     _rpMatFXSetupDualRenderState(dualData, rwRENDERSTATESRCBLEND);
     _rpMatFXSetupDualRenderState(dualData, rwRENDERSTATEDESTBLEND);
 
-    func_0039AEB8(material);
+    _rpMatFXSetupDualBlendModes(material);
 
     return material;
 }

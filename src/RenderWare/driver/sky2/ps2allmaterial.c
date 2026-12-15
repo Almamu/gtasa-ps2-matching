@@ -1,18 +1,35 @@
 #include <rpworld.h>
 
 #include "../../src/pipe/p2/p2nodetypes.h"
+#include "../../src/pipe/p2/baim3d.h"
 
-typedef struct SkyMaterialPipeData
+/* RenderWare's PS2All pipeline data (nodePS2All.h), handed to every PS2All and PS2AllMat callback. */
+typedef struct RxPS2AllPipeData
 {
-    RwUInt32 reserved[2];
+    void *objPvtData;
+    void *matPvtData;
     void *sourceObject;
-    RwUInt32 reservedC[2];
-    RwUInt32 instanceFlags;
-    RwUInt32 reserved18[4];
-    RwUInt8 vifFlags;
-    RwUInt8 primitiveGroupSize;
-    RwBool8 modulateMaterialColour;
-} SkyMaterialPipeData;
+    RpMeshHeader *meshHeader;
+    RwMeshCache *meshCache;
+    RwUInt32 objInstance;
+    RwUInt32 objIdentifier;
+    RwReal spExtra;
+    RwInt32 numMorphTargets;
+    RwUInt32 fastMorphing;
+    RwUInt8 transType;
+    RwUInt8 primType;
+    RwUInt8 matModulate;
+    RwUInt8 vu1CodeIndex;
+    const RpMesh *mesh;
+    RwResEntry **cacheEntryRef;
+    RwUInt32 meshInstance;
+    RwUInt32 meshIdentifier;
+    const RwSurfaceProperties *surfProps;
+    RwTexture *texture;
+    RwRGBA matCol;
+} RxPS2AllPipeData;
+
+typedef RxPS2AllPipeData SkyMaterialPipeData;
 
 extern RwBool func_00392DF0(SkyMaterialPipeData *data);
 extern RwBool func_00396018(SkyMaterialPipeData *data);
@@ -42,6 +59,8 @@ typedef struct SkyMaterialNodeData
     RwInt32 stripVerticesPerBatch;
     RwUInt32 reservedC4[(0x1F8 - 0xC4) / sizeof(RwUInt32)];
     RwInt32 listVerticesPerBatch;
+    RwUInt32 reserved1FC[(0x328 - 0x1FC) / sizeof(RwUInt32)];
+    RwUInt32 unknown328; /* set to 0x34F9 by the node's pipelineNodeInit (0x00395C54) */
 } SkyMaterialNodeData;
 
 extern RxNodeDefinition D_006013C0;
@@ -195,15 +214,17 @@ RpLight *SkyAddAtomicLightOnce(RpLight *light, void *data)
 
 enum { rpWORLDMODULATEMATERIALCOLOR = 0x40 };
 
+/* nodePS2All.h's RpAtomicPS2AllMatModulateSetup, as a function. */
 void SkySetAtomicColourModulation(const RpAtomic *atomic, SkyMaterialPipeData *data)
 {
-    data->modulateMaterialColour = (atomic->geometry->flags & rpGEOMETRYMODULATEMATERIALCOLOR) != 0;
+    data->matModulate = (atomic->geometry->flags & rpGEOMETRYMODULATEMATERIALCOLOR) != 0;
 }
 
+/* nodePS2All.h's RpWorldSectorPS2AllMatModulateSetup, as a function. */
 void SkySetSectorColourModulation(SkyMaterialPipeData *data)
 {
     const RpWorld *world = (const RpWorld *)RWSRCGLOBAL(curWorld);
-    data->modulateMaterialColour = (world->flags & rpWORLDMODULATEMATERIALCOLOR) != 0;
+    data->matModulate = (world->flags & rpWORLDMODULATEMATERIALCOLOR) != 0;
 }
 
 extern RwBool func_00394970(SkyMaterialPipeData *data);
@@ -223,7 +244,7 @@ RwBool SkyIm3DMaterialPostMesh(SkyMaterialPipeData *data)
 void SkySetIm3DInstanceFlags(SkyMaterialPipeData *data)
 {
     enum { SKY_IM3D_DEFAULT_INSTANCE_FLAGS = 0x7FFF8 };
-    data->instanceFlags = SKY_IM3D_DEFAULT_INSTANCE_FLAGS;
+    data->objInstance = SKY_IM3D_DEFAULT_INSTANCE_FLAGS;
 }
 
 /* The PS2AllMat.csl node stores this body in its definition at 0x006013C0. Name inferred. */
@@ -232,7 +253,7 @@ RwBool SkyMaterialNodeBody(RxPipelineNode *node, const RxPipelineNodeParam *para
     return FALSE;
 }
 
-/* World-sector vertices already use world coordinates (0x00396B90). Name inferred. */
+/* nodePS2All.h's RpWorldSectorPS2AllTransformSetup: world sector vertices already use world coordinates. */
 void SkySetSectorViewMatrix(RwMatrix **viewMatrix)
 {
     RwCamera *camera = (RwCamera *)RWSRCGLOBAL(curCamera);
@@ -386,4 +407,530 @@ RwInt32 SkyMaterialGetVerticesPerBatch(const RxPipelineNode *node, RwUInt32 flag
     if ((flags & SKY_MATERIAL_STRIP_BATCHES) == 0)
         return data->listVerticesPerBatch;
     return data->stripVerticesPerBatch;
+}
+
+/* RenderWare's PS2All atomic helpers (the function forms of nodePS2All.h's RpAtomicPS2All* macros), which the
+ * default atomic object setup callback strings together. */
+extern RwInt32 meshCacheGeometryOffset;
+extern RwInt32 D_0066C3EC;
+extern RwInt32 D_0066C30C;
+extern RwUInt8 D_00667AC0;
+extern RwMeshCache **func_0038FD98(RwMeshCache **meshCache, RwUInt32 numMeshes);
+extern const RwSphere *func_00377A48(RpAtomic *atomic);
+extern RwResEntry *RwResourcesAllocateResEntry(void *owner, RwResEntry **ownerRef, RwInt32 size,
+                                               RwResEntryDestroyNotify destroyNotify);
+
+/* What the frustum tests report: the object straddles the frustum and needs clipping, or is all inside. Names
+ * invented; an enum, not an RwInt32, in the original (0x00394FC0 moves the flags load above the first store). */
+typedef enum SkyFrustumTestResult
+{
+    SKYFRUSTUMCLIP = 1,
+    SKYFRUSTUMINSIDE = 2
+} SkyFrustumTestResult;
+
+/* RenderWare's RpMeshHeaderFlags (rpworld.h). */
+enum
+{
+    rpMESHHEADERTRISTRIP = 0x0001,
+    rpMESHHEADERTRIFAN = 0x0002,
+    rpMESHHEADERLINELIST = 0x0004,
+    rpMESHHEADERPOLYLINE = 0x0008,
+    rpMESHHEADERPOINTLIST = 0x0010,
+    rpMESHHEADERPRIMMASK = 0x00FF,
+    rpMESHHEADERUNINDEXED = 0x0100
+};
+
+/* rpworld.h, next to rpINTERPOLATORDIRTYSPHERE */
+#define rpINTERPOLATORDIRTYINSTANCE 0x01
+
+#define rpMeshCacheGetEntryRefMacro(_object, _offset, _numMeshes)                                  \
+    ((*RWPLUGINOFFSET(RwMeshCache *, _object, _offset) &&                                          \
+      (*RWPLUGINOFFSET(RwMeshCache *, _object, _offset))->lengthOfMeshesArray == (_numMeshes))     \
+         ? RWPLUGINOFFSET(RwMeshCache *, _object, _offset)                                         \
+         : func_0038FD98(RWPLUGINOFFSET(RwMeshCache *, _object, _offset), (_numMeshes)))
+
+/* The atomic helpers are macros in RenderWare's header, each a do { } while (0) block; these are their function
+ * forms. */
+#define RpAtomicPS2AllGetMeshHeaderMeshCacheMacro(_atomic, _p2apd)                                 \
+    do                                                                                             \
+    {                                                                                              \
+        RpGeometry *_geometry = RpAtomicGetGeometry(_atomic);                                      \
+                                                                                                   \
+        (_p2apd)->meshHeader = _geometry->mesh;                                                    \
+        if (RpGeometryGetNumMorphTargets(_geometry) != 1)                                          \
+            (_p2apd)->meshCache =                                                                  \
+                *rpMeshCacheGetEntryRefMacro(_atomic, D_0066C3EC, _geometry->mesh->numMeshes);     \
+        else                                                                                       \
+            (_p2apd)->meshCache =                                                                  \
+                *rpMeshCacheGetEntryRefMacro(_geometry, meshCacheGeometryOffset,                   \
+                                             _geometry->mesh->numMeshes);                          \
+    } while (0)
+
+#define RpAtomicPS2AllMorphSetupMacro(_atomic, _p2apd)                                             \
+    do                                                                                             \
+    {                                                                                              \
+        (_p2apd)->numMorphTargets = RpGeometryGetNumMorphTargets(RpAtomicGetGeometry(_atomic));    \
+        if ((_p2apd)->numMorphTargets > 1)                                                         \
+        {                                                                                          \
+            RpInterpolator *_interpolator = &(_atomic)->interpolator;                              \
+            (_p2apd)->spExtra = _interpolator->recipTime * _interpolator->position;                \
+        }                                                                                          \
+    } while (0)
+
+#define RpAtomicPS2AllClearMacro(_atomic)                                                          \
+    do                                                                                             \
+    {                                                                                              \
+        RpAtomicGetGeometry(_atomic)->lockedSinceLastInst = 0;                                     \
+        (_atomic)->interpolator.flags &= ~rpINTERPOLATORDIRTYINSTANCE;                             \
+    } while (0)
+
+#define RpAtomicPS2AllTransformSetupMacro(_atomic, _transform)                                     \
+    do                                                                                             \
+    {                                                                                              \
+        RwMatrix *_viewMatrix = &((RwCamera *)RWSRCGLOBAL(curCamera))->viewMatrix;                 \
+        RwMatrixMultiply(*(_transform), RwFrameGetLTM(RpAtomicGetFrame(_atomic)), _viewMatrix);    \
+    } while (0)
+
+#define RpAtomicPS2AllFrustumTestMacro(_atomic, _inFrustum)                                        \
+    do                                                                                             \
+    {                                                                                              \
+        const RwSphere *_sphere;                                                                   \
+        const RwFrustumPlane *_frustumPlane;                                                       \
+        RwUInt32 _numPlanes;                                                                       \
+                                                                                                   \
+        *(_inFrustum) = SKYFRUSTUMINSIDE;                                                          \
+        _sphere = func_00377A48(_atomic);                                                          \
+        _frustumPlane = (const RwFrustumPlane *)((const RwUInt8 *)RWSRCGLOBAL(curCamera) +         \
+                                                 D_0066C30C + 0x60);                               \
+        _numPlanes = 6;                                                                            \
+        while (_numPlanes--)                                                                       \
+        {                                                                                          \
+            RwReal _dot = RwV3dDotProduct(&_sphere->center, &_frustumPlane->plane.normal);         \
+            _dot -= _frustumPlane->plane.distance;                                                 \
+            if (_dot > -_sphere->radius)                                                           \
+            {                                                                                      \
+                *(_inFrustum) = SKYFRUSTUMCLIP;                                                    \
+                break;                                                                             \
+            }                                                                                      \
+            _frustumPlane++;                                                                       \
+        }                                                                                          \
+    } while (0)
+
+#define RpAtomicPS2AllPrimTypeTransTypeSetupMacro(_p2apd, _inFrustum)                              \
+    do                                                                                             \
+    {                                                                                              \
+        RwUInt32 _flags = (_p2apd)->meshHeader->flags;                                             \
+                                                                                                   \
+        if ((_flags & rpMESHHEADERTRISTRIP) == rpMESHHEADERTRISTRIP)                               \
+        {                                                                                          \
+            (_p2apd)->primType = 4;                                                                \
+            (_p2apd)->transType = D_00667AC0;                                                      \
+        }                                                                                          \
+        else if ((_flags & rpMESHHEADERPRIMMASK) == 0 ||                                           \
+                 (_flags & rpMESHHEADERTRIFAN) == rpMESHHEADERTRIFAN)                              \
+        {                                                                                          \
+            (_p2apd)->primType = 3;                                                                \
+            (_p2apd)->transType = D_00667AC0 | 4;                                                  \
+        }                                                                                          \
+        else if ((_flags & rpMESHHEADERPOINTLIST) == rpMESHHEADERPOINTLIST)                        \
+        {                                                                                          \
+            (_p2apd)->primType = 4;                                                                \
+            (_p2apd)->transType = D_00667AC0;                                                      \
+        }                                                                                          \
+        else if ((_flags & rpMESHHEADERPOLYLINE) == rpMESHHEADERPOLYLINE)                          \
+        {                                                                                          \
+            (_p2apd)->primType = 2;                                                                \
+            (_p2apd)->transType = D_00667AC0 | 0x10;                                               \
+        }                                                                                          \
+        else                                                                                       \
+        {                                                                                          \
+            (_p2apd)->primType = 1;                                                                \
+            (_p2apd)->transType = D_00667AC0 | 0x14;                                               \
+        }                                                                                          \
+                                                                                                   \
+        if ((_inFrustum) != SKYFRUSTUMINSIDE)                                                      \
+            (_p2apd)->transType |= 2;                                                              \
+    } while (0)
+
+/* 0x00393EF0 */
+RwBool func_00393EF0(void)
+{
+    return TRUE;
+}
+
+void RpAtomicPS2AllGetMeshHeaderMeshCache(RpAtomic *atomic, RxPS2AllPipeData *ps2AllPipeData)
+{
+    RpAtomicPS2AllGetMeshHeaderMeshCacheMacro(atomic, ps2AllPipeData);
+}
+
+/* Empty without RWMETRICS. */
+void RpAtomicPS2AllGatherObjMetrics(RpAtomic *atomic)
+{
+}
+
+void RpAtomicPS2AllMorphSetup(RpAtomic *atomic, RxPS2AllPipeData *ps2AllPipeData)
+{
+    RpAtomicPS2AllMorphSetupMacro(atomic, ps2AllPipeData);
+}
+
+void RpAtomicPS2AllClear(RpAtomic *atomic)
+{
+    RpAtomicPS2AllClearMacro(atomic);
+}
+
+void RpAtomicPS2AllTransformSetup(RpAtomic *atomic, RwMatrix **transform)
+{
+    RpAtomicPS2AllTransformSetupMacro(atomic, transform);
+}
+
+void RpAtomicPS2AllFrustumTest(RpAtomic *atomic, SkyFrustumTestResult *inFrustum)
+{
+    RpAtomicPS2AllFrustumTestMacro(atomic, inFrustum);
+}
+
+void RpAtomicPS2AllPrimTypeTransTypeSetup(RxPS2AllPipeData *ps2AllPipeData, SkyFrustumTestResult inFrustum)
+{
+    RpAtomicPS2AllPrimTypeTransTypeSetupMacro(ps2AllPipeData, inFrustum);
+}
+
+/* An atomic's instance data belongs to the atomic when it morphs, otherwise to its geometry; a natively instanced
+ * geometry's entry comes from the heap instead of the resource arena. Macro name invented. */
+#define RpAtomicPS2AllResEntryAllocMacro(_p2apd, _repEntry, _size, _destroyNotify, _resEntry)      \
+    do                                                                                             \
+    {                                                                                              \
+        if ((_p2apd)->fastMorphing)                                                                \
+        {                                                                                          \
+            (_resEntry) = RwResourcesAllocateResEntry((_p2apd)->sourceObject, (_repEntry), (_size), \
+                                                      (_destroyNotify));                           \
+            *(_repEntry) = (_resEntry);                                                            \
+        }                                                                                          \
+        else                                                                                       \
+        {                                                                                          \
+            RpGeometry *_geometry = RpAtomicGetGeometry((RpAtomic *)(_p2apd)->sourceObject);       \
+                                                                                                   \
+            if (RpGeometryGetFlags(_geometry) & rpGEOMETRYNATIVEINSTANCE)                          \
+            {                                                                                      \
+                (_resEntry) = RwMalloc(sizeof(RwResEntry) + (_size), 0x3050D);                     \
+                (_resEntry)->destroyNotify = (_destroyNotify);                                     \
+                (_resEntry)->owner = _geometry;                                                    \
+                (_resEntry)->size = (_size);                                                       \
+                *(_repEntry) = (_resEntry);                                                        \
+                (_resEntry)->ownerRef = (_repEntry);                                               \
+                (_resEntry)->link.next = NULL;                                                     \
+                (_resEntry)->link.prev = NULL;                                                     \
+            }                                                                                      \
+            else                                                                                   \
+            {                                                                                      \
+                (_resEntry) = RwResourcesAllocateResEntry(_geometry, (_repEntry), (_size),         \
+                                                          (_destroyNotify));                       \
+                *(_repEntry) = (_resEntry);                                                        \
+            }                                                                                      \
+        }                                                                                          \
+    } while (0)
+
+RwResEntry *RpAtomicPS2AllResEntryAlloc(RxPS2AllPipeData *ps2AllPipeData, RwResEntry **repEntry, RwUInt32 size,
+                          RwResEntryDestroyNotify destroyNotify)
+{
+    RwResEntry *resEntry;
+
+    RpAtomicPS2AllResEntryAllocMacro(ps2AllPipeData, repEntry, size, destroyNotify, resEntry);
+
+    return resEntry;
+}
+
+/* Empty like the GatherObjMetrics helpers (0x00394390). Name invented. */
+void RpAtomicPS2AllGatherMeshMetrics(RxPS2AllPipeData *ps2AllPipeData)
+{
+}
+
+/* RenderWare's PS2All world sector helpers: the function forms of nodePS2All.h's RpWorldSectorPS2All* macros. */
+extern RwInt32 D_0066C3F0;
+
+/* RenderWare's RpWorldFlag rpWORLDNATIVE (rpworld.h), and the bits of an RpWorld's flags its instance key keeps. */
+#define rpWORLDNATIVE 0x01000000
+#define rpWORLDINSTANCEFLAGSMASK 0x9D
+
+/* What follows each mesh's RwResEntry (rwPS2AllResEntryHeader), up to the key of what it was instanced from. */
+typedef struct SkyPS2AllResEntryHeader
+{
+    RwInt32 refCnt;
+    RwInt32 clrCnt;
+    RwUInt128 *data;
+    RwUInt32 numVerts;
+    RwUInt32 objIdentifier;
+    RwUInt32 meshIdentifier;
+} SkyPS2AllResEntryHeader;
+
+#define RpWorldSectorPS2AllGetMeshHeaderMeshCacheMacro(_sector, _p2apd)                            \
+    do                                                                                             \
+    {                                                                                              \
+        (_p2apd)->meshHeader = (_sector)->mesh;                                                    \
+        (_p2apd)->meshCache =                                                                      \
+            *rpMeshCacheGetEntryRefMacro(_sector, D_0066C3F0, (_p2apd)->meshHeader->numMeshes);    \
+    } while (0)
+
+#define RpWorldSectorPS2AllObjInstanceTestMacro(_p2apd)                                            \
+    do                                                                                             \
+    {                                                                                              \
+        RpWorld *_world = (RpWorld *)RWSRCGLOBAL(curWorld);                                        \
+                                                                                                   \
+        if (!(_world->flags & rpWORLDNATIVE))                                                      \
+        {                                                                                          \
+            RwResEntry *_resEntry;                                                                 \
+                                                                                                   \
+            (_p2apd)->objIdentifier = (_p2apd)->meshHeader->serialNum |                            \
+                                      ((RwUInt8)(_world->flags & rpWORLDINSTANCEFLAGSMASK) << 16); \
+            (_p2apd)->objInstance &= ~1;                                                           \
+            _resEntry = (_p2apd)->meshCache->meshes[0];                                            \
+            if (_resEntry)                                                                         \
+            {                                                                                      \
+                RwUInt32 _oldIdentifier = ((SkyPS2AllResEntryHeader *)(_resEntry + 1))->objIdentifier; \
+                                                                                                   \
+                if ((_p2apd)->objIdentifier != _oldIdentifier)                                     \
+                {                                                                                  \
+                    if ((RwUInt8)((_p2apd)->objIdentifier >> 16) != (RwUInt8)(_oldIdentifier >> 16)) \
+                        (_p2apd)->objInstance |= 8;                                                \
+                    else                                                                           \
+                        (_p2apd)->objInstance |= 4;                                                \
+                }                                                                                  \
+            }                                                                                      \
+        }                                                                                          \
+    } while (0)
+
+#define RpWorldSectorPS2AllFrustumTestMacro(_sector, _inFrustum)                                   \
+    do                                                                                             \
+    {                                                                                              \
+        const RwFrustumPlane *_frustumPlane;                                                       \
+        RwUInt32 _numPlanes;                                                                       \
+                                                                                                   \
+        *(_inFrustum) = SKYFRUSTUMINSIDE;                                                          \
+        _frustumPlane = (const RwFrustumPlane *)((const RwUInt8 *)RWSRCGLOBAL(curCamera) +         \
+                                                 D_0066C30C + 0x60);                               \
+        _numPlanes = 6;                                                                            \
+        while (_numPlanes--)                                                                       \
+        {                                                                                          \
+            RwV3d _corner;                                                                         \
+            RwReal _dot;                                                                           \
+                                                                                                   \
+            _corner.x = ((const RwV3d *)&(_sector)->tightBoundingBox)[1 - _frustumPlane->closestX].x; \
+            _corner.y = ((const RwV3d *)&(_sector)->tightBoundingBox)[1 - _frustumPlane->closestY].y; \
+            _corner.z = ((const RwV3d *)&(_sector)->tightBoundingBox)[1 - _frustumPlane->closestZ].z; \
+            _dot = RwV3dDotProduct(&_corner, &_frustumPlane->plane.normal);                        \
+            _dot -= _frustumPlane->plane.distance;                                                 \
+            if (_dot > 0.0f)                                                                       \
+            {                                                                                      \
+                *(_inFrustum) = SKYFRUSTUMCLIP;                                                    \
+                break;                                                                             \
+            }                                                                                      \
+            _frustumPlane++;                                                                       \
+        }                                                                                          \
+    } while (0)
+
+void RpWorldSectorPS2AllGetMeshHeaderMeshCache(RpWorldSector *sector, RxPS2AllPipeData *ps2AllPipeData)
+{
+    RpWorldSectorPS2AllGetMeshHeaderMeshCacheMacro(sector, ps2AllPipeData);
+}
+
+void RpWorldSectorPS2AllGatherObjMetrics(RpWorldSector *sector)
+{
+}
+
+void RpWorldSectorPS2AllObjInstanceTest(RxPS2AllPipeData *ps2AllPipeData)
+{
+    RpWorldSectorPS2AllObjInstanceTestMacro(ps2AllPipeData);
+}
+
+void RpWorldSectorPS2AllFrustumTest(RpWorldSector *sector, SkyFrustumTestResult *inFrustum)
+{
+    RpWorldSectorPS2AllFrustumTestMacro(sector, inFrustum);
+}
+
+/* The Im3D material pipeline's helpers: Im3D renders one mesh of the stash's primitives from a static mesh header
+ * and cache. Names invented after the atomic and world sector ones. */
+typedef struct SkyIm3DMeshHeader
+{
+    RpMeshHeader header;
+    RpMesh mesh;
+} SkyIm3DMeshHeader;
+
+/* The Sky driver's globals (RWPLUGINOFFSET from the engine instance) map each RwPrimitiveType to its mesh header
+ * flags. */
+typedef struct SkyIm3DGlobals
+{
+    RwUInt8 reserved[0x27];
+    RwUInt8 primTypeToMeshFlags[rwPRIMTYPEPOINTLIST + 1];
+} SkyIm3DGlobals;
+
+extern SkyIm3DMeshHeader D_00601370;
+extern RpMaterial D_00601390;
+extern RwMeshCache D_00667BE8;
+extern RwInt32 D_0066C3C0;
+
+#define SkyIm3DPS2AllGetMeshHeaderMeshCacheMacro(_stash, _p2apd)                                   \
+    do                                                                                             \
+    {                                                                                              \
+        RpMesh *_mesh;                                                                             \
+                                                                                                   \
+        (_p2apd)->meshCache = &D_00667BE8;                                                         \
+        D_00601370.header.totalIndicesInMesh = (_stash)->numIndices;                               \
+        D_00601370.header.firstMeshOffset = 0;                                                     \
+        (_p2apd)->meshHeader = &D_00601370.header;                                                 \
+        D_00601370.header.flags = RWPLUGINOFFSET(SkyIm3DGlobals, RwEngineInstance, D_0066C3C0)     \
+                                      ->primTypeToMeshFlags[(RwUInt8)(_stash)->primType];          \
+        if (!(_stash)->indices)                                                                    \
+            D_00601370.header.flags |= rpMESHHEADERUNINDEXED;                                      \
+                                                                                                   \
+        (_p2apd)->meshCache->meshes[0] = NULL;                                                     \
+        _mesh = (RpMesh *)((_p2apd)->meshHeader + 1);                                              \
+        _mesh->indices = (_stash)->indices;                                                        \
+        _mesh->material = &D_00601390;                                                             \
+        _mesh->numIndices = (_stash)->numIndices;                                                  \
+    } while (0)
+
+void SkyIm3DPS2AllGetMeshHeaderMeshCache(PS2Im3DStash *stash, RxPS2AllPipeData *ps2AllPipeData)
+{
+    SkyIm3DPS2AllGetMeshHeaderMeshCacheMacro(stash, ps2AllPipeData);
+}
+
+void SkyIm3DPS2AllGatherObjMetrics(PS2Im3DStash *stash)
+{
+}
+
+#define SkyIm3DPS2AllTransformSetupMacro(_stash, _transform)                                       \
+    do                                                                                             \
+    {                                                                                              \
+        RwMatrix *_ltm = (_stash)->ltm;                                                            \
+        RwMatrix *_viewMatrix = &((RwCamera *)RWSRCGLOBAL(curCamera))->viewMatrix;                 \
+                                                                                                   \
+        if (_ltm)                                                                                  \
+            RwMatrixMultiply(*(_transform), _ltm, _viewMatrix);                                    \
+        else                                                                                       \
+            *(_transform) = _viewMatrix;                                                           \
+    } while (0)
+
+#define SkyIm3DPS2AllFrustumTestMacro(_stash, _inFrustum)                                          \
+    do                                                                                             \
+    {                                                                                              \
+        *(_inFrustum) = SKYFRUSTUMCLIP;                                                            \
+        if ((_stash)->flags & rwIM3D_NOCLIP)                                                       \
+            *(_inFrustum) = SKYFRUSTUMINSIDE;                                                      \
+    } while (0)
+
+void SkyIm3DPS2AllTransformSetup(PS2Im3DStash *stash, RwMatrix **transform)
+{
+    SkyIm3DPS2AllTransformSetupMacro(stash, transform);
+}
+
+void SkyIm3DPS2AllFrustumTest(PS2Im3DStash *stash, SkyFrustumTestResult *inFrustum)
+{
+    SkyIm3DPS2AllFrustumTestMacro(stash, inFrustum);
+}
+
+/* Im3D's instance data lives only as long as the DMA packet it is built in. */
+extern RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
+extern RwResEntry *func_0034EF80(RwUInt32 size, RwUInt32 flags);
+
+/* The resource entry callback of the Im3D material pipelines and of the game's own ones that rebuild their meshes
+ * every frame (AtomicMaterialPipelines_overlay.cpp). */
+RwResEntry *func_00394E38(RxPS2AllPipeData *ps2AllPipeData, RwResEntry **repEntry, RwUInt32 size,
+                          RwResEntryDestroyNotify destroyNotify)
+{
+    RwResEntry *resEntry;
+
+    do
+    {
+        func_0034E968(0, 0x80);
+        resEntry = func_0034EF80(size + sizeof(RwResEntry), 0);
+        *repEntry = resEntry;
+        resEntry->owner = ps2AllPipeData->sourceObject;
+        resEntry->size = size;
+        resEntry->destroyNotify = destroyNotify;
+        resEntry->link.prev = NULL;
+        resEntry->link.next = NULL;
+        resEntry->ownerRef = NULL;
+    } while (0);
+
+    return resEntry;
+}
+
+#define SkyIm3DPS2AllResEntryAllocMacro(_p2apd, _repEntry, _size, _destroyNotify)                  \
+    do                                                                                             \
+    {                                                                                              \
+        RwResEntry *_resEntry;                                                                     \
+                                                                                                   \
+        func_0034E968(0, 0x80);                                                                    \
+        _resEntry = func_0034EF80((_size) + sizeof(RwResEntry), 0);                                \
+        _resEntry->owner = (_p2apd)->sourceObject;                                                 \
+        _resEntry->destroyNotify = (_destroyNotify);                                               \
+        *(_repEntry) = _resEntry;                                                                  \
+        _resEntry->size = (_size);                                                                 \
+        _resEntry->link.next = NULL;                                                               \
+        _resEntry->ownerRef = NULL;                                                                \
+        _resEntry->link.prev = NULL;                                                               \
+    } while (0)
+
+void SkyIm3DPS2AllResEntryAlloc(RxPS2AllPipeData *ps2AllPipeData, RwResEntry **repEntry, RwUInt32 size,
+                                RwResEntryDestroyNotify destroyNotify)
+{
+    SkyIm3DPS2AllResEntryAllocMacro(ps2AllPipeData, repEntry, size, destroyNotify);
+}
+
+/* 0x00395068. Name invented. */
+void SkyIm3DPS2AllGatherMeshMetrics(RxPS2AllPipeData *ps2AllPipeData)
+{
+}
+
+extern RwBool func_00395070(RxPipelineNode *self);
+
+/* PS2AllMat.csl's pipelineNodeInit (0x006013D0). Name invented. */
+RwBool SkyMaterialPipelineNodeInit(RxPipelineNode *self)
+{
+    SkyMaterialNodeData *data = self->privateData;
+    RwBool result = func_00395070(self);
+
+    if (!result)
+        return FALSE;
+
+    data->preInstance = NULL;
+    data->allocate = NULL;
+    data->instance = NULL;
+    data->bridge = NULL;
+    data->postMesh = NULL;
+    data->vifPrograms = D_00600EC0;
+    data->numVifPrograms = sizeof(D_00600EC0) / sizeof(D_00600EC0[0]);
+    data->vuDataSize = 0x114;
+    data->unknown328 = 0x34F9;
+
+    return result;
+}
+
+/* Im3D always reinstances everything (the flags SkySetIm3DInstanceFlags sets). */
+/* Only RWMETRICS builds gather metrics. */
+#define SkyIm3DPS2AllGatherObjMetricsMacro(_stash)                                                 \
+    do                                                                                             \
+    {                                                                                              \
+    } while (0)
+
+#define SkyIm3DPS2AllObjInstanceTestMacro(_p2apd)                                                  \
+    do                                                                                             \
+    {                                                                                              \
+        (_p2apd)->objInstance = 0x7FFF8;                                                           \
+    } while (0)
+
+/* The Im3D material pipelines' object setup callback (0x00604C80). Name invented.
+ * Near miss: the original keeps the index count it loads first in a0 where this build picks a1. */
+RwBool SkyIm3DObjectSetupCallBack(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **transform)
+{
+    PS2Im3DStash *stash = ps2AllPipeData->sourceObject;
+    SkyFrustumTestResult inFrustum;
+
+    SkyIm3DPS2AllGetMeshHeaderMeshCacheMacro(stash, ps2AllPipeData);
+    SkyIm3DPS2AllGatherObjMetricsMacro(stash);
+    SkyIm3DPS2AllObjInstanceTestMacro(ps2AllPipeData);
+    SkyIm3DPS2AllTransformSetupMacro(stash, transform);
+    SkyIm3DPS2AllFrustumTestMacro(stash, &inFrustum);
+    RpAtomicPS2AllPrimTypeTransTypeSetupMacro(ps2AllPipeData, inFrustum);
+    ps2AllPipeData->matModulate = TRUE;
+
+    return TRUE;
 }

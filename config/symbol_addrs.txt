@@ -1451,6 +1451,30 @@ RpMatFXWorldSectorQueryEffects__FP13RpWorldSector = 0x0039A0D8; // type:func
 SkyIm3DMaterialPostMesh = 0x00394ED8; // type:func (invented name)
 SkyMaterialNodeBody = 0x00395C90; // type:func (invented name)
 
+// RenderWare PS2All atomic helpers: the function forms of nodePS2All.h's RpAtomicPS2All* macros.
+RpAtomicPS2AllGetMeshHeaderMeshCache = 0x00393FB0; // type:func
+RpAtomicPS2AllGatherObjMetrics = 0x00394070; // type:func
+RpAtomicPS2AllMorphSetup = 0x00394078; // type:func
+RpAtomicPS2AllClear = 0x003940B0; // type:func
+RpAtomicPS2AllTransformSetup = 0x003940D0; // type:func
+RpAtomicPS2AllFrustumTest = 0x00394120; // type:func
+RpAtomicPS2AllPrimTypeTransTypeSetup = 0x00394210; // type:func
+RpAtomicPS2AllResEntryAlloc = 0x003942D0; // type:func (invented name)
+RpAtomicPS2AllGatherMeshMetrics = 0x00394390; // type:func (invented name)
+RpWorldSectorPS2AllGetMeshHeaderMeshCache = 0x00396A80; // type:func
+RpWorldSectorPS2AllGatherObjMetrics = 0x00396AF0; // type:func
+RpWorldSectorPS2AllObjInstanceTest = 0x00396AF8; // type:func
+RpWorldSectorPS2AllFrustumTest = 0x00396BA8; // type:func
+// the Im3D material pipeline's counterparts
+SkyIm3DPS2AllGetMeshHeaderMeshCache = 0x00394EE0; // type:func (invented name)
+SkyIm3DPS2AllGatherObjMetrics = 0x00394F68; // type:func (invented name)
+SkyIm3DPS2AllTransformSetup = 0x00394F80; // type:func (invented name)
+SkyIm3DPS2AllFrustumTest = 0x00394FC0; // type:func (invented name)
+SkyIm3DPS2AllResEntryAlloc = 0x00394FE8; // type:func (invented name)
+SkyIm3DObjectSetupCallBack = 0x00394398; // type:func (invented name)
+SkyIm3DPS2AllGatherMeshMetrics = 0x00395068; // type:func (invented name)
+SkyMaterialPipelineNodeInit = 0x00395C20; // type:func (invented name)
+
 // RenderWare camera streaming.
 RwCameraStreamRead = 0x0033ACC8; // type:func
 RwCameraRegisterPluginStream = 0x0033ADE0; // type:func
@@ -1686,7 +1710,10 @@ EnableIntc = 0x0053C3E8; // type:func
 EnableDmac = 0x0053C4B8; // type:func
 
 // RenderWare PS2 MatFX pipeline lifecycle and render state
+_rpMatFXSetupDualBlendModes = 0x0039AEB8; // type:func (invented name)
 _rpMatFXSetupDualRenderState = 0x0039B0B8; // type:func
+_rpMatFXMaterialSetGSRegister = 0x0039B0F0; // type:func (invented name)
+_rpMatFXMaterialGetGSRegister = 0x0039B1D0; // type:func (invented name)
 _rpMatFXPipelinesCreate = 0x0039B290; // type:func
 _rpMatFXPipelinesDestroy = 0x0039B298; // type:func
 
