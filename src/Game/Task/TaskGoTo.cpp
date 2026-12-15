@@ -1315,9 +1315,6 @@ CVector CTaskComplexFollowPointRoute::GetNextWaypoint(CPed *ped)
     }
 }
 
-const float CTaskComplexFollowNodeRoute::ms_fTargetRadius = 0.5f;
-const int CTaskComplexFollowNodeRoute::ms_iDefaultTime = 50000;
-
 CTask *CTaskComplexFollowPointRoute::ControlSubTask(CPed *pPed)
 {
     if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_COMPLEX_LEAVE_CAR)
@@ -1593,9 +1590,12 @@ CTask *CTaskComplexFollowNodeRoute::CreateSubTask(const int iSubTaskType, CPed *
                                             CTaskSimpleGoTo::ms_fTargetRadius, false, false);
         break;
     case CTaskTypes::TASK_SIMPLE_GO_TO_POINT_FINE:
+        // TODO(#1449): PS2 builds the 0.5 as an immediate here (lui 0x3F00 at 454458), while
+        // CTaskComplexFollowPatrolRoute::CreateSubTask further on reads the route's ms_fTargetRadius from memory
+        // (651338 at 45BE04). Metrowerks folds a const static defined earlier in the file, so one definition can't give
+        // both: the radius is written out here, its definition stays after the patrol route's use
         pSubTask = new CTaskSimpleGoToPointFine(CTaskSimpleGoToPointFine::BaseRatio((eMoveState)m_iMoveState),
-                                                m_pPointRoute->Get(m_iProgress), ms_fTargetRadius,  // PS2: the route's own, an immediate (454458)
-                                                NULL);
+                                                m_pPointRoute->Get(m_iProgress), 0.5f, NULL);
         break;
     case CTaskTypes::TASK_COMPLEX_GO_TO_POINT_AND_STAND_STILL:
         pSubTask = new CTaskComplexGoToPointAndStandStill(m_iMoveState, m_pPointRoute->Get(m_iProgress),
@@ -3761,7 +3761,7 @@ CTask *CTaskComplexFollowPatrolRoute::CreateSubTask(const int iTaskType)
         // NULL store, the same value p already holds, as its else (class U, as the #3296 ruling on #3418's arms: an
         // r15c splice gives libGTASA's code and location lists with it and without it, and it has no row); cl needs
         // it, without it the block is 11 bytes off. PS2: the empty route's test first (bnez over the branch out, 45BD94)
-        // and the patrol route's own target radius, read from memory (45BDF4)
+        // and the node route's target radius, read from memory (651338 at 45BE04), next to its other two
         if (m_pRoute->GetSize() == 0)
             p = NULL;
         else
@@ -3769,7 +3769,7 @@ CTask *CTaskComplexFollowPatrolRoute::CreateSubTask(const int iTaskType)
             if (m_iProgress == m_pRoute->GetSize())
                 m_iProgress--;
             CVector pos = m_pRoute->Get(m_iProgress);
-            p = new CTaskComplexFollowNodeRoute(m_iMoveState, pos, ms_fTargetRadius,
+            p = new CTaskComplexFollowNodeRoute(m_iMoveState, pos, CTaskComplexFollowNodeRoute::ms_fTargetRadius,
                                                 CTaskComplexFollowNodeRoute::ms_fSlowDownDistance,
                                                 CTaskComplexFollowNodeRoute::ms_fFollowNodeThresholdHeightChange,
                                                 false, -1, true);
@@ -3785,14 +3785,15 @@ CTask *CTaskComplexFollowPatrolRoute::CreateSubTask(const int iTaskType)
     return p;
 }
 
-// PS2: defined after CreateSubTask, which reads ms_fTargetRadius from 651338, between CTaskComplexFollowPointRoute's
-// and CTaskComplexFollowNodeRoute's
-const float CTaskComplexFollowPatrolRoute::ms_fTargetRadius = 0.5f;
-const float CTaskComplexFollowPatrolRoute::ms_fSlowDownDistance = 5.0f;
-// defined after their uses here: CTaskComplexGoToPointAnyMeans::CreateSubTask (0x45AE0C) and this one (0x45BE1C)
-// load them
+// defined after their uses here: CTaskComplexGoToPointAnyMeans::CreateSubTask (0x45AE0C) and this one (0x45BE04)
+// load them. In the PS2's data order (651338..651350), after CTaskComplexFollowPointRoute's
+const float CTaskComplexFollowNodeRoute::ms_fTargetRadius = 0.5f;
 const float CTaskComplexFollowNodeRoute::ms_fSlowDownDistance = 3.0f;
 const float CTaskComplexFollowNodeRoute::ms_fFollowNodeThresholdHeightChange = 2.0f;
+const int CTaskComplexFollowNodeRoute::ms_iDefaultTime = 50000;
+// read from memory by TASK_FOLLOW_PATROL_ROUTE (651378 and 651380, 0x503C60), after CTaskComplexGoToPointAnyMeans's
+const float CTaskComplexFollowPatrolRoute::ms_fTargetRadius = 0.5f;
+const float CTaskComplexFollowPatrolRoute::ms_fSlowDownDistance = 5.0f;
 
 // IsEmpty() as Android has it: its body tests the strcmp with the constant first (`0 == strcmp`, TaskAnims.h), which
 // keeps strcmp's int (sbb eax, eax / sbb eax, -1) here as the original does, and gives its copy (667460)

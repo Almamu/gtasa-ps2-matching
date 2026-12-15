@@ -836,6 +836,7 @@ VehicleEnvMapMeshInstanceTest__FP16rwPS2AllPipeData = 0x00506D50; // type:func
 VehicleEnvMapPostMesh__FP16rwPS2AllPipeData = 0x00506D60; // type:func
 VehicleEnvMapMeshInstance__FP16rwPS2AllPipeDataPv = 0x00506D80; // type:func
 VehicleEnvMapUV2MeshInstance__FP16rwPS2AllPipeDataPv = 0x00506DB0; // type:func
+EnvMapBridgeCallBack__19CVehiclePipelinePS2FP16RxPS2AllPipeData = 0x00506DE0; // type:func (invented name)
 
 // Sets ADC flags in the car mesh vertex stream. Name invented.
 SetCarFxVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP11CarFxVertex = 0x0050EAA0; // type:func

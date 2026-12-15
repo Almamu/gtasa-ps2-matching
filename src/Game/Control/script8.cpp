@@ -69,9 +69,10 @@
 // known for them, so they stay numbers (#4452).
 
 // Android's, with PC's changes: 1472, 1476 and 1481 turn a time of -2 into 0x7fffffff, 1497 passes the seek task's
-// ms_fSlowDownDistance and ms_fFollowNodeThresholdHeightChange, 1456 compares with double zeros, sets its two
-// denominators with if/else and works out its determinants through a and b, and the compare-flag cases go through
-// LatestCmpFlagResult with an if.
+// ms_fSlowDownDistance and ms_fFollowNodeThresholdHeightChange, 1456 sets its two denominators with if/else, and the
+// compare-flag cases go through LatestCmpFlagResult with an if. PS2: the constants of 1455 and 1456 are floats
+// (mul.s by 0.5 at 0x3B982C, c.eq.s with 0 at 0x3B9E48), and 1456 works out its determinants through a, b, c and d
+// with b and d 1 (mula.s/msub.s, 0x3B9EDC).
 Int8 CRunningScript::ProcessCommands1400To1499(Int32 CurrCommand)
 {
     Bool8 LatestCmpFlagResult;
@@ -112,8 +113,8 @@ Int8 CRunningScript::ProcessCommands1400To1499(Int32 CurrCommand)
     Int16 CardStackSpacesAvailable;
     float fResult;
 
-    float left1, right1, top1, bottom1;
-    float left2, right2, top2, bottom2;
+    float top1, right1, bottom1, left1;
+    float top2, right2, bottom2, left2;
     CVector CurrentObjectSpeed;
 
     Char TextLabel[10];
@@ -268,10 +269,10 @@ Int8 CRunningScript::ProcessCommands1400To1499(Int32 CurrCommand)
         CollectParameters(1);
         pPlayer = &CWorld::Players[ScriptParams[0]];
         LatestCmpFlagResult = FALSE;
-        // PS2: the vehicle is read (0x3B90E4) with no shortcut taxi to test it against (that dead read isn't
-        // reproduced yet: ProcessCommands1400To1499 is still a near-miss)
-        if (pPlayer->pPed->m_nPedFlags.bInVehicle)
-            pVehicle = pPlayer->pPed->m_pMyVehicle;
+        // TODO(#1450): PS2 reads the vehicle (0x3B90E4) and never uses it: there is no shortcut taxi to compare it
+        // with. A test of it whose result is FALSE either way gives that read; the original's form isn't known
+        if (pPlayer->pPed->m_nPedFlags.bInVehicle && pPlayer->pPed->m_pMyVehicle)
+            LatestCmpFlagResult = FALSE;
         UpdateCompareFlag(LatestCmpFlagResult);
         return 0;
     case COMMAND_IS_CHAR_DUCKING:
@@ -324,7 +325,9 @@ Int8 CRunningScript::ProcessCommands1400To1499(Int32 CurrCommand)
                     else
                         CardStackAddresses[j] = CardStackAddresses[j + 1];
                 }
-                CardStackSpacesAvailable--;
+                // the decrement works from the copy the random range and the loop used (0x3B9320), not the
+                // variable's own register
+                CardStackSpacesAvailable = CardStackSpacesAvailable - 1;
             }
         }
         CTheScripts::CardStackPosition = 0;
@@ -396,10 +399,8 @@ Int8 CRunningScript::ProcessCommands1400To1499(Int32 CurrCommand)
             pObj->SetIsStatic(false);
             pObj->AddToMovingList();
         }
-        XComponent = VelocityVector.x / TIMER_STEPS_PER_SECOND;
-        YComponent = VelocityVector.y / TIMER_STEPS_PER_SECOND;
-        ZComponent = VelocityVector.z / TIMER_STEPS_PER_SECOND;
-        pObj->SetTurnSpeed(XComponent, YComponent, ZComponent);
+        pObj->SetTurnSpeed(VelocityVector.x / TIMER_STEPS_PER_SECOND, VelocityVector.y / TIMER_STEPS_PER_SECOND,
+                           VelocityVector.z / TIMER_STEPS_PER_SECOND);
         return 0;
     case COMMAND_IS_OBJECT_STATIC:
         CollectParameters(1);
@@ -416,8 +417,9 @@ Int8 CRunningScript::ProcessCommands1400To1499(Int32 CurrCommand)
         temp_float3 = *(float *)&ScriptParams[2];
         temp_float4 = *(float *)&ScriptParams[3];
         fResult = temp_float1 * temp_float3 + temp_float2 * temp_float4;
-        fResult = CMaths::ACos(fResult / (CMaths::Sqrt(temp_float1 * temp_float1 + temp_float2 * temp_float2) *
-                                          CMaths::Sqrt(temp_float3 * temp_float3 + temp_float4 * temp_float4)));
+        fResult = fResult / (CMaths::Sqrt(temp_float1 * temp_float1 + temp_float2 * temp_float2) *
+                             CMaths::Sqrt(temp_float3 * temp_float3 + temp_float4 * temp_float4));
+        fResult = CMaths::ACos(fResult);
         fResult = RADTODEG(fResult);
         ScriptParams[0] = *(Int32 *)&fResult;
         StoreParameters(1);
@@ -433,15 +435,15 @@ Int8 CRunningScript::ProcessCommands1400To1499(Int32 CurrCommand)
         temp_float7 = *(float *)&ScriptParams[6];
         temp_float8 = *(float *)&ScriptParams[7];
 
-        top1 = temp_float2 - temp_float4 * 0.5;
-        top2 = temp_float6 - temp_float8 * 0.5;
-        bottom1 = temp_float2 + temp_float4 * 0.5;
-        bottom2 = temp_float6 + temp_float8 * 0.5;
+        top1 = temp_float2 - temp_float4 * 0.5f;
+        top2 = temp_float6 - temp_float8 * 0.5f;
+        bottom1 = temp_float2 + temp_float4 * 0.5f;
+        bottom2 = temp_float6 + temp_float8 * 0.5f;
 
-        left1 = temp_float1 - temp_float3 * 0.5;
-        left2 = temp_float5 - temp_float7 * 0.5;
-        right1 = temp_float1 + temp_float3 * 0.5;
-        right2 = temp_float5 + temp_float7 * 0.5;
+        left1 = temp_float1 - temp_float3 * 0.5f;
+        left2 = temp_float5 - temp_float7 * 0.5f;
+        right1 = temp_float1 + temp_float3 * 0.5f;
+        right2 = temp_float5 + temp_float7 * 0.5f;
 
         LatestCmpFlagResult = TRUE;
         if (bottom1 < top2)
@@ -480,7 +482,7 @@ Int8 CRunningScript::ProcessCommands1400To1499(Int32 CurrCommand)
             CurrentObjectSpeed = pObj->GetMoveSpeed();
             CurrentObjectSpeed.Normalise();
             ObjForwardVec = CurrentObjectSpeed;
-            if (ObjForwardVec.z != 1.0)
+            if (ObjForwardVec.z != 1.0f)
             {
                 ObjUpVec = CVector(0.0f, 0.0f, 1.0f);
                 ObjRightVec = CrossProduct(CurrentObjectSpeed, ObjUpVec);
@@ -489,9 +491,9 @@ Int8 CRunningScript::ProcessCommands1400To1499(Int32 CurrCommand)
                 ObjUpVec.Normalise();
 
                 CurrentObjectSpeed = pObj->GetMoveSpeed();
-                CurrentObjectSpeed += ObjRightVec * TempCoors.x;
-                CurrentObjectSpeed += ObjForwardVec * TempCoors.y;
-                CurrentObjectSpeed += ObjUpVec * TempCoors.z;
+                CurrentObjectSpeed += TempCoors.x * ObjRightVec;
+                CurrentObjectSpeed += TempCoors.y * ObjForwardVec;
+                CurrentObjectSpeed += TempCoors.z * ObjUpVec;
 
                 if (pObj->m_nFlags.bIsStatic)
                 {
@@ -505,7 +507,8 @@ Int8 CRunningScript::ProcessCommands1400To1499(Int32 CurrCommand)
     case COMMAND_GET_OBJECT_SPEED:
         CollectParameters(1);
         pObj = CPools::GetObjectPool().GetAt(ScriptParams[0]);
-        temp_float = pObj->GetMoveSpeed().Magnitude() * TIMER_STEPS_PER_SECOND;
+        temp_float = pObj->GetMoveSpeed().Magnitude();
+        temp_float *= TIMER_STEPS_PER_SECOND;
         ScriptParams[0] = *(Int32 *)&temp_float;
         StoreParameters(1);
         return 0;
@@ -547,12 +550,12 @@ Int8 CRunningScript::ProcessCommands1400To1499(Int32 CurrCommand)
         temp_float8 = *(float *)&ScriptParams[7];
 
         LatestCmpFlagResult = TRUE;
-        if (temp_float1 - temp_float3 == 0.0)
+        if (temp_float1 - temp_float3 == 0.0f)
             temp_float9 = 0.000001f;
         else
             temp_float9 = temp_float1 - temp_float3;
 
-        if (temp_float5 - temp_float7 == 0.0)
+        if (temp_float5 - temp_float7 == 0.0f)
             temp_float10 = 0.000001f;
         else
             temp_float10 = temp_float5 - temp_float7;
@@ -560,15 +563,17 @@ Int8 CRunningScript::ProcessCommands1400To1499(Int32 CurrCommand)
         m1 = (temp_float2 - temp_float4) / temp_float9;
         m2 = (temp_float6 - temp_float8) / temp_float10;
 
-        c1 = temp_float2 - temp_float1 * m1;
-        c2 = temp_float6 - temp_float5 * m2;
+        c1 = temp_float2 - m1 * temp_float1;
+        c2 = temp_float6 - m2 * temp_float5;
 
         a = -m1;
-        b = -m2;
-        determinant1 = a - b;
-        determinant2 = c1 - c2;
-        determinant3 = a * c2 - b * c1;
-        if (determinant1 == 0.0)
+        b = 1.0f;
+        c = -m2;
+        d = 1.0f;
+        determinant1 = a * d - b * c;
+        determinant2 = c1 * d - b * c2;
+        determinant3 = a * c2 - c1 * c;
+        if (determinant1 == 0.0f)
         {
             NewX = -1000000.0f;
             NewY = -1000000.0f;
@@ -576,12 +581,12 @@ Int8 CRunningScript::ProcessCommands1400To1499(Int32 CurrCommand)
         }
         else
         {
-            if (temp_float1 - temp_float3 == 0.0)
+            if (temp_float1 - temp_float3 == 0.0f)
                 NewX = temp_float1;
             else
                 NewX = determinant2 / determinant1;
 
-            if (temp_float2 - temp_float4 == 0.0)
+            if (temp_float2 - temp_float4 == 0.0f)
                 NewY = temp_float2;
             else
                 NewY = determinant3 / determinant1;
@@ -611,14 +616,14 @@ Int8 CRunningScript::ProcessCommands1400To1499(Int32 CurrCommand)
                 temp_float8 = temp_float;
             }
 
-            temp_float1 -= 0.01;
-            temp_float2 -= 0.01;
-            temp_float3 += 0.01;
-            temp_float4 += 0.01;
-            temp_float5 -= 0.01;
-            temp_float6 -= 0.01;
-            temp_float7 += 0.01;
-            temp_float8 += 0.01;
+            temp_float1 -= 0.01f;
+            temp_float2 -= 0.01f;
+            temp_float3 += 0.01f;
+            temp_float4 += 0.01f;
+            temp_float5 -= 0.01f;
+            temp_float6 -= 0.01f;
+            temp_float7 += 0.01f;
+            temp_float8 += 0.01f;
 
             if ((NewX >= temp_float1) && (NewX <= temp_float3) && (NewX >= temp_float5) && (NewX <= temp_float7) &&
                 (NewY >= temp_float2) && (NewY <= temp_float4) && (NewY >= temp_float6) && (NewY <= temp_float8))
@@ -783,16 +788,18 @@ Int8 CRunningScript::ProcessCommands1400To1499(Int32 CurrCommand)
         const int iPedID = ScriptParams[0];
         const int iSay = ScriptParams[1];
 
-        pTask = new CTaskSimpleSay(iSay, -1);
+        // the say task in pTaskSecond and the sequence's wrapper in pTask, as TASK_SHAKE_FIST has them (the say task
+        // stays in $s0, 0x3BA6C4)
+        pTaskSecond = new CTaskSimpleSay(iSay, -1);
         if (iPedID != -1)
         {
             pPed = CPools::GetPedPool().GetAt(iPedID);
-            pPed->GetPedIntelligence()->AddTaskSecondarySay(pTask);
+            pPed->GetPedIntelligence()->AddTaskSecondarySay(pTaskSecond);
         }
         else
         {
-            pTaskSecond = new CTaskSimpleAffectSecondaryBehaviour(true, TASK_SECONDARY_SAY, pTask);
-            CTaskSequences::ms_taskSequence[CTaskSequences::ms_iActiveSequence].AddTask(pTaskSecond);
+            pTask = new CTaskSimpleAffectSecondaryBehaviour(true, TASK_SECONDARY_SAY, pTaskSecond);
+            CTaskSequences::ms_taskSequence[CTaskSequences::ms_iActiveSequence].AddTask(pTask);
         }
         return 0;
     }
@@ -1067,7 +1074,9 @@ Int8 CRunningScript::ProcessCommands1400To1499(Int32 CurrCommand)
         const float y = *(float *)&ScriptParams[1];
         const float z = *(float *)&ScriptParams[2];
         CVector vTarget(x, y, z);
-        CTaskComplexFollowPointRoute::ms_pointRoute.Add(vTarget);
+        // TODO(#1451): PS2 keeps the inlined Add's branch past its `return false` (0x3BB2AC), which only a kept
+        // result gives; likely a check compiled out of the release build
+        const bool bAdded = CTaskComplexFollowPointRoute::ms_pointRoute.Add(vTarget);
         return 0;
     }
     case COMMAND_TASK_FOLLOW_POINT_ROUTE:
@@ -1096,10 +1105,10 @@ Int8 CRunningScript::ProcessCommands1400To1499(Int32 CurrCommand)
         if (iMaxSeekTime == SCRIPT_TIME_FOREVER)
             iMaxSeekTime = -1;
         else if (iMaxSeekTime == SCRIPT_TIME_DEFAULT)
-            iMaxSeekTime = SCRIPT_SEEK_TIME;
+            iMaxSeekTime = CTaskComplexSeekEntity<CEntitySeekPosCalculatorStandard>::ms_iMaxSeekTime;
 
         pTask = new CTaskComplexSeekEntity<CEntitySeekPosCalculatorStandard>(
-            pOtherPed, iMaxSeekTime, 1000, fSeekRadius,
+            pOtherPed, iMaxSeekTime, CTaskComplexSeekEntity<CEntitySeekPosCalculatorStandard>::ms_iPeriod, fSeekRadius,
             CTaskComplexSeekEntity<CEntitySeekPosCalculatorStandard>::ms_fSlowDownDistance,
             CTaskComplexSeekEntity<CEntitySeekPosCalculatorStandard>::ms_fFollowNodeThresholdHeightChange, true, true);
         GivePedScriptedTask(iPedID, pTask, CurrCommand);
@@ -1303,12 +1312,7 @@ Int8 CRunningScript::ProcessCommands1500To1599(Int32 CurrCommand)
             iTime = CTaskComplexFollowNodeRoute::ms_iDefaultTime;
         else if (iTime == SCRIPT_TIME_FOREVER)
             iTime = -1;
-        // TODO(#1448): the original reads the 0.5f at 0x651338 (0x3BBBE4), which the config names
-        // CTaskComplexFollowPatrolRoute::ms_fTargetRadius after the patrol route's CreateSubTask (45BDF4) reads
-        // it. It is likely CTaskComplexFollowNodeRoute's, as PC has here: it precedes the node route's other three
-        // statics (651340..651350), and TASK_FOLLOW_PATROL_ROUTE (0x503C60) reads the patrol route's 0.5 and 5.0
-        // at 651378/651380
-        pTask = new CTaskComplexFollowNodeRoute(iMoveState, vTarget, CTaskComplexFollowPatrolRoute::ms_fTargetRadius,
+        pTask = new CTaskComplexFollowNodeRoute(iMoveState, vTarget, CTaskComplexFollowNodeRoute::ms_fTargetRadius,
                                                 CTaskComplexFollowNodeRoute::ms_fSlowDownDistance,
                                                 CTaskComplexFollowNodeRoute::ms_fFollowNodeThresholdHeightChange, true,
                                                 iTime, true);

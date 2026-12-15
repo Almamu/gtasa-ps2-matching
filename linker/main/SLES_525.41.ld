@@ -50521,7 +50521,7 @@ SECTIONS
         build/asm/main/data/data/ms_fSlowDownDistance__27CTaskComplexGoToPointAiming.rodata.s.o(.rodata);
         build/asm/main/data/data/ms_fTargetRadius__28CTaskComplexFollowPointRoute.rodata.s.o(.rodata);
         build/asm/main/data/data/ms_fSlowDownDistance__28CTaskComplexFollowPointRoute.rodata.s.o(.rodata);
-        build/asm/main/data/data/ms_fTargetRadius__29CTaskComplexFollowPatrolRoute.rodata.s.o(.rodata);
+        build/asm/main/data/data/ms_fTargetRadius__27CTaskComplexFollowNodeRoute.rodata.s.o(.rodata);
         build/asm/main/data/data/ms_fSlowDownDistance__27CTaskComplexFollowNodeRoute.rodata.s.o(.rodata);
         build/asm/main/data/data/ms_fFollowNodeThresholdHeightChange__27CTaskComplexFollowNodeRoute.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00651350.rodata.s.o(.rodata);
@@ -50529,8 +50529,8 @@ SECTIONS
         build/asm/main/data/data/D_00651360.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00651368.rodata.s.o(.rodata);
         build/asm/main/data/data/ms_fTargetRadius__29CTaskComplexGoToPointAnyMeans.rodata.s.o(.rodata);
-        build/asm/main/data/data/D_00651378.rodata.s.o(.rodata);
-        build/asm/main/data/data/D_00651380.rodata.s.o(.rodata);
+        build/asm/main/data/data/ms_fTargetRadius__29CTaskComplexFollowPatrolRoute.rodata.s.o(.rodata);
+        build/asm/main/data/data/ms_fSlowDownDistance__29CTaskComplexFollowPatrolRoute.rodata.s.o(.rodata);
         build/asm/main/data/data/ms_fSlowDownDistance__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorFixedPos_GT_.rodata.s.o(.rodata);
         build/asm/main/data/data/ms_fFollowNodeThresholdHeightChange__58CTaskComplexSeekEntity_LT_32CEntitySeekPosCalculatorFixedPos_GT_.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00651398.rodata.s.o(.rodata);

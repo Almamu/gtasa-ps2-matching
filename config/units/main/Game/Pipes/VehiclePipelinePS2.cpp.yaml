@@ -1,4 +1,5 @@
 src: src/Game/Pipes/VehiclePipelinePS2.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - CustomPipeAtomicSetup__19CVehiclePipelinePS2FP8RpAtomic
 - CustomPipeMaterialSetup__19CVehiclePipelinePS2FP10RpMaterial

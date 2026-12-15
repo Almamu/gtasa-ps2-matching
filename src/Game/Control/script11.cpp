@@ -2360,9 +2360,6 @@ Int8 CRunningScript::ProcessCommands2000To2099(Int32 CurrCommand)
         const int iPedID = ScriptParams[0];
         const int iMoveState = ScriptParams[1];
         const int iMode = ScriptParams[2];
-        // TODO(#1448): the original reads the radius and slow-down distance at 651378 and 651380 (0x503C60), but the
-        // config names 651338 CTaskComplexFollowPatrolRoute::ms_fTargetRadius (see script8.cpp's
-        // TASK_FOLLOW_PATH_NODES_TO_COORD), so this function's code matches but auto-match can't place it
         CTask *pTask = new CTaskComplexFollowPatrolRoute(iMoveState, CTaskComplexFollowPatrolRoute::ms_patrolRoute,
                                                          iMode, CTaskComplexFollowPatrolRoute::ms_fTargetRadius,
                                                          CTaskComplexFollowPatrolRoute::ms_fSlowDownDistance);

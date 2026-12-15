@@ -7,6 +7,6 @@
 nonmatching ms_fTargetRadius__29CTaskComplexFollowPatrolRoute
 
 dlabel ms_fTargetRadius__29CTaskComplexFollowPatrolRoute
-    /* 5514B8 00651338 0000003F */ .float 0.5
-    /* 5514BC 0065133C 00000000 */ .float 0
+    /* 5514F8 00651378 0000003F */ .float 0.5
+    /* 5514FC 0065137C 00000000 */ .float 0
 enddlabel ms_fTargetRadius__29CTaskComplexFollowPatrolRoute

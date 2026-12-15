@@ -11,6 +11,7 @@ matched:
 - Initialise__22CScriptResourceManagerFv
 - LoadStreamedScript__16CStreamedScriptsFP8RwStreami
 - PlayAnimScriptCommand__14CRunningScriptFi
+- ProcessCommands2000To2099__14CRunningScriptFi
 - ProcessCommands2100To2199__14CRunningScriptFi
 - ReInitialise__16CStreamedScriptsFv
 - RegisterScript__16CStreamedScriptsFPCc
@@ -22,6 +23,10 @@ matched:
 - UseSwitchJumpTable__11CTheScriptsFPi
 constants:
   LoadStreamedScript__16CStreamedScriptsFP8RwStreami+0x28: 0x00668588
+  ProcessCommands2000To2099__14CRunningScriptFi+0x50: 0x00652180
+  ProcessCommands2000To2099__14CRunningScriptFi+0x18b0: 0x00652160
+  ProcessCommands2000To2099__14CRunningScriptFi+0x2934: 0x006273B0
+  ProcessCommands2000To2099__14CRunningScriptFi+0x2990: 0x006273D0
   ProcessCommands2100To2199__14CRunningScriptFi+0x3c: 0x00652310
   ProcessCommands2100To2199__14CRunningScriptFi+0x644: 0x00668590
   ProcessCommands2100To2199__14CRunningScriptFi+0x684: 0x00668594

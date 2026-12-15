@@ -38,7 +38,7 @@ dlabel D_008A2D70
     /* 15460 008A2DE0 506D5000 */ .word VehicleEnvMapMeshInstanceTest__FP16rwPS2AllPipeData
     /* 15464 008A2DE4 58263900 */ .word func_00392658
     /* 15468 008A2DE8 B06D5000 */ .word VehicleEnvMapUV2MeshInstance__FP16rwPS2AllPipeDataPv
-    /* 1546C 008A2DEC E06D5000 */ .word func_00506DE0
+    /* 1546C 008A2DEC E06D5000 */ .word EnvMapBridgeCallBack__19CVehiclePipelinePS2FP16RxPS2AllPipeData
     /* 15470 008A2DF0 606D5000 */ .word VehicleEnvMapPostMesh__FP16rwPS2AllPipeData
     /* 15474 008A2DF4 00000000 */ .word 0x00000000
     /* 15478 008A2DF8 00000000 */ .word 0x00000000
