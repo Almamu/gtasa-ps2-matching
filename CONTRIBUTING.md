@@ -99,6 +99,14 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
 - For VU0 calls, use the compiler intrinsic `__I_c2(VCALLMS(addr))` as in Collision.cpp. Existing VU0
   assembly can affect scheduling on either side of the block. When replacing it, verify the surrounding
   instructions as well as the VU0 operation itself.
+- Read disassembly with `objdump -dz`: without `-z`, runs of zero words (the nops Metrowerks pads after
+  `div.s`/`sqrt.s`, which it schedules across blocks) print as `...` and look missing.
+- A gcc-style `asm volatile(...)` and Metrowerks' own `asm(...)`/`asm {}` emit the same instruction but don't
+  compile the same: `asm volatile` changes delay-slot filling and CSE across the whole function. A branch
+  target's first instruction copied into the delay slot with the original left behind (the branch goes to
+  target+4), and loop delay slots left empty, are the sign of a gcc-style `asm volatile` in the original.
+  Whether it shows depends on where the statement sits, so try both forms for each allowed asm statement
+  (RpAnimBlendClumpUpdateAnimations' `sync`). `CMaths::Sqrt`/`RecipSqrt` are `asm volatile` too.
 
 ## Hand-written config
 
