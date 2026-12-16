@@ -233,17 +233,18 @@ void func_0038E540(RxPS2AllPipeData *ps2AllPipeData)
 /* The VU layout of the node's clusters (name invented), from the clusters and buffer sizes the node was set up with
  * (PS2AllMatProcessInitData's last step): how many vertices a batch holds and how many batches a DMA tag takes for
  * strips and lists, and where each cluster goes in a batch on VU1 and in the instance data.
- * TODO(#1121): draft, the same flow (opcodes 470 of 498 in sequence; 503 instructions). The game unrolls the cluster
+ * TODO(#1121): draft, the same flow (opcodes 468 of 498 in sequence; 499 instructions). The game unrolls the cluster
  * count's loop five times and ends it on a pointer compare (0x0038E7B8-0x0038E8B8): the unit is built with
- * -funroll-loops -freduce-all-givs. Left: the constant 1 the game keeps in $t9 for the first setup's stores
- * (0x0038E72C) and the constant 4 it loads once for two of them, register allocation (the second pass and the strip
- * format in $s1 and $s0, the cluster count in $t7) and the order of the opaque batch sizes' divisions (0x0038E914:
- * the game starts the morph batch's before the tag count's and reads batchRound again after it). */
+ * -funroll-loops -freduce-all-givs. The line setup's stripReverse of 1 is totallyOpaque's TRUE (0x0038E72C: the
+ * flag is set before the primitive tests). Left: the game has that register $t9 and sets it again before the loop,
+ * the order of the third setup's two batchRound stores, register allocation (the second pass and the strip format
+ * in $s1 and $s0, the cluster count in $t7) and the order of the opaque batch sizes' divisions (0x0038E914: the game
+ * starts the morph batch's before the tag count's and reads batchRound again after it). */
 RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
 {
     SkyResEntryFormat *format;
-    RwUInt8 numClusters;
-    RwBool totallyOpaque;
+    RwUInt8 numClusters = 0;
+    RwBool totallyOpaque = TRUE;
     RwUInt32 pass;
     RwUInt32 i;
 
@@ -273,8 +274,6 @@ RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
     matPvtData->clinfo[CL_MAXCL].attrib = CL_V3_32 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED;
     matPvtData->clinfo[CL_MAXCL + 1].attrib = CL_V4_8 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED;
 
-    totallyOpaque = TRUE;
-    numClusters = 0;
     for (i = 0; i < CL_MAXCL; i++)
     {
         if (!(matPvtData->clinfo[i].attrib & CL_ATTRIB_REQUIRED))

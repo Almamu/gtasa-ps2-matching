@@ -873,10 +873,10 @@ extern RwBool func_003915B8(RxPS2AllPipeData *ps2AllPipeData);
 
 /* The PS2All.csl node body (RenderWare's PS2AllNodeBody, name invented): the object setup callback, the lights' packet
  * and its upload tag, then each mesh with its material pipeline's instance test, reinstancing, bridge and post-mesh
- * callbacks. Near-miss (191/236; 13/236 without the unit's -funroll-loops -freduce-all-givs): the prologue's
- * scheduling of the pipeline data's initialisation (0x00391208-0x003912B8), the lights' VIF tag's registers
- * (0x00391338-0x0039137C: the game ors the offset with the VIF code before the count), and the registers of the
- * instance test's constant (0x0039147C) and the resource list's globals (0x003914FC). */
+ * callbacks. Near-miss (199/236; 13/236 without the unit's -funroll-loops -freduce-all-givs): the prologue's
+ * scheduling of the pipeline data's initialisation (0x00391208-0x003912B8: the game has the 1 in $a3 and the
+ * matrix's address in $v1), and the registers of the instance test's constant (0x0039147C) and the resource list's
+ * globals (0x003914FC). */
 RwBool func_00391208(RxPipelineNode *self, const RxPipelineNodeParam *params)
 {
     SkyAtomicNodeData *objPvtData;
@@ -935,7 +935,7 @@ RwBool func_00391208(RxPipelineNode *self, const RxPipelineNodeParam *params)
             gLightingPacketQuadwordCount++;
             *(RwUInt128 *)gLightingPacketCursor = objPvtData->gifTag[1];
         }
-        tmp = (((u_long)objPvtData->vifOffset | (u_long)gLightingPacketQuadwordCount << 16 | 0x6C000000) << 32) | 0x01000404;
+        tmp = (((u_long)gLightingPacketQuadwordCount << 16 | 0x6C000000 | (u_long)objPvtData->vifOffset) << 32) | 0x01000404;
         MAKE128(ltmp, tmp, 0L);
         gLightingPacketQuadwordCount++;
         gLightingPacketCursor = (RwReal *)D_0082AA40;

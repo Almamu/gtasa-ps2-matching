@@ -565,14 +565,17 @@ extern "C" void SyncDCache(void *start, void *end);
 
 // Builds the DMA chain that uploads size bytes from address to the GS in IMAGE transfers of at most 0x7FEE quadwords,
 // in the 64-byte aligned buffer.
-// Not matching yet (the packet layout is the game's): it keeps the per-chunk tag fields unfolded inside the loop
-// (EOP and the REF id are shifted at run time, 0x00369B80-0x00369B8C), recomputes the chunk count every iteration, and
-// keeps the cnt tag and the IMAGE flag in saved registers
-extern "C" void *func_00369AC8(void *buffer, RwUInt32 address, long size, RwUInt8)
+// TODO(#1109): near-miss (the same loop, 106 instructions to the original's 109). EOP and the REF id are shifted at run
+// time (0x00369B80-0x00369B8C), so they are set per chunk (the identical arms, as func_00367258's, TODO(#1502)). Left:
+// the game keeps persistent in $s3 across the loop (0x00369B2C) though nothing reads it, and with it the cnt tag in
+// $s0 and the 0x50000000 in $a3 (ours $t9 and $s1); an unused use of persistent that the jump pass removes after
+// register allocation would explain it (a test around the return gives a movn instead)
+extern "C" void *func_00369AC8(void *buffer, RwUInt32 address, long size, RwUInt8 persistent)
 {
     RwUInt128 *packet = (RwUInt128 *)(((RwUInt32)buffer + 0x3F) & ~0x3F);
     RwInt32 qwc = (RwInt32)((size + 15) >> 4);
     const RwInt32 total = qwc;
+    u_long tmp, tmp1;
     RwUInt128 cnt;
     RwInt32 i;
 
@@ -581,12 +584,27 @@ extern "C" void *func_00369AC8(void *buffer, RwUInt32 address, long size, RwUInt
     for (i = 0; i < (total + 0x7FED) / 0x7FEE; i++)
     {
         RwUInt128 qword;
-        RwUInt32 n = qwc > 0x7FEE ? 0x7FEE : qwc;
+        RwUInt32 n, eop, id;
 
         *packet++ = cnt;
-        MAKE128(qword, 0, (u_long)(n | (0 << 15)) | ((u_long)2 << 58));
+        if (qwc > 0x7FEE)
+        {
+            n = 0x7FEE;
+            eop = 0;
+            id = 3;
+        }
+        else
+        {
+            n = qwc;
+            eop = 0;
+            id = 3;
+        }
+        tmp = n | (RwUInt32)(eop << 15) | ((u_long)2 << 58);
+        MAKE128(qword, 0, tmp);
         *packet++ = qword;
-        MAKE128(qword, (u_long)(n | 0x50000000) << 32, (u_long)(n | (3 << 28)) | ((u_long)address << 32));
+        tmp = (n | (id << 28)) | ((u_long)address << 32);
+        tmp1 = (u_long)(n | 0x50000000) << 32;
+        MAKE128(qword, tmp1, tmp);
         *packet++ = qword;
 
         address += 0x7FEE * 16;
@@ -613,19 +631,13 @@ extern "C" void *func_0034EF80(RwUInt32 size, RwUInt32 flags);
 // Builds the DMA chain that uploads a width by height image of the given depth from address (name invented): the
 // buffer is RenderWare's memory when it is kept (persistent), or the DMA's own for this frame, sized for the transfers
 // of at most 0x7FEE quadwords the image takes; the chain is func_00369AC8's.
-// TODO(#1109): draft (158 instructions, this 144). The allocation is the game's; the chain is func_00369AC8's, with its
-// differences (constants the game shifts at run time, the chunk count it divides out every iteration), and the game
-// keeps the persistent flag in a saved register to the end (0x00366BD4, as func_00369AC8 its last argument) though
-// nothing after the allocation reads it.
+// TODO(#1109): draft (158 instructions, this 154): the allocation, then func_00369AC8 inlined (-O3), which brings
+// that function's differences (the game keeps persistent in $s5 to the end, 0x00366BD4, and the aligned buffer in
+// $s4).
 extern "C" void *func_00366BB0(RwUInt32 width, RwUInt32 height, RwUInt32 address, RwUInt32 depth, RwUInt8 persistent)
 {
     u_long size = (width * height * depth) >> 3;
     void *buffer;
-    RwUInt128 *packet;
-    RwInt32 qwc;
-    RwInt32 total;
-    RwUInt128 cnt;
-    RwInt32 i;
 
     if (persistent)
         buffer = RwMalloc((RwInt32)(((size + 15) / (0x7FEE * 16) + 1) * 3 * sizeof(RwUInt128) + 0xB0), 0x30411);
@@ -635,39 +647,7 @@ extern "C" void *func_00366BB0(RwUInt32 width, RwUInt32 height, RwUInt32 address
         buffer = func_0034EF80((RwInt32)(((size + 15) / (0x7FEE * 16) + 1) * 3 * sizeof(RwUInt128) + 0xB0), 0);
     }
 
-    packet = (RwUInt128 *)(((RwUInt32)buffer + 0x3F) & ~0x3F);
-    qwc = (RwInt32)((size + 15) >> 4);
-    total = qwc;
-
-    MAKE128(cnt, (u_long)0x50000001 << 32, 0x10000001);
-
-    for (i = 0; i < (total + 0x7FED) / 0x7FEE; i++)
-    {
-        RwUInt128 qword;
-        RwUInt32 n = qwc > 0x7FEE ? 0x7FEE : qwc;
-
-        *packet++ = cnt;
-        MAKE128(qword, 0, (u_long)(n | (0 << 15)) | ((u_long)2 << 58));
-        *packet++ = qword;
-        MAKE128(qword, (u_long)(n | 0x50000000) << 32, (u_long)(n | (3 << 28)) | ((u_long)address << 32));
-        *packet++ = qword;
-
-        address += 0x7FEE * 16;
-        qwc -= 0x7FEE;
-    }
-
-    {
-        RwUInt128 qword;
-
-        MAKE128(qword, (u_long)0x50000002 << 32, 0x60000002);
-        *packet++ = qword;
-        MAKE128(qword, 0xE, ((u_long)1 << 60) | 0x8001);
-        *packet++ = qword;
-        *packet++ = D_0082A880[0];
-    }
-
-    SyncDCache((void *)(((RwUInt32)buffer + 0x3F) & ~0x3F), (RwUInt8 *)packet + 127);
-    return buffer;
+    return func_00369AC8(buffer, address, size, persistent);
 }
 
 extern const RwInt32 D_0064F488[]; // a palette's width in the upload by depth - 1
@@ -776,8 +756,8 @@ extern "C" void func_00367020(RwUInt32 width, RwUInt32 height, RwUInt32 basePoin
 // Uploads a width by height image row by row (each row stride bytes after the last) through a chain built in this
 // frame's DMA memory (name invented). The loop is unrolled with a second induction variable for the chain's end
 // (0x00367430), which needs -funroll-loops -freduce-all-givs as basky.c has.
-// TODO(#1121): near-miss (the same flow and loop, 215 words to our 219). Left: the game keeps the chain in $s8 and
-// the stride on the stack, ours the other way round, which shifts the unrolled loop's schedule.
+// TODO(#1121): near-miss (207 of 215 instructions in place). Left: the BITBLTBUF word (0x00367368) is built in $v1
+// with 0x50 in $v0, ours in $v0 with 0x50 in $a1 (the first scheduling pass seems to have loaded the 0x50 earlier).
 extern "C" void func_00367258(RwInt32 width, RwInt32 height, const void *pixels, RwUInt32 basePointer,
                               RwUInt32 bufferWidth, RwUInt32 bitsPerPixel, RwUInt32 pixelStorageMode, RwInt32 stride)
 {
@@ -819,6 +799,8 @@ extern "C" void func_00367258(RwInt32 width, RwInt32 height, const void *pixels,
     {
         RwUInt32 eop, id;
 
+        *packet++ = cnt;
+
         // TODO(#1502): the game compares the row with the last (sltu at 0x0036742C) and throws the result away, the
         // EOP bit and REF id staying 0 and 3 for every row; identical arms leave that comparison as the jump pass
         // merges them. The original likely set something else per arm that compiled away.
@@ -832,7 +814,6 @@ extern "C" void func_00367258(RwInt32 width, RwInt32 height, const void *pixels,
             eop = 0;
             id = 3;
         }
-        *packet++ = cnt;
         tmp = qwc | (RwUInt32)(eop << 15) | ((u_long)2 << 58);
         MAKE128(ltmp, 0, tmp);
         *packet++ = ltmp;
