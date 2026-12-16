@@ -115,20 +115,24 @@ extern RwUInt128 D_006010A0;
 
 /* Opens a VU1 batch with a matrix (name invented): as openVU1, with the matrix's rows, the qwords at 0x00601050 and
  * numQwords qwords of data in the batch header; no caller in the game.
- * Near miss (187/226): the game tests the code against the last one sent before testing it for NULL, with branches
- * both (0x00363AE4: the + 20 set before the NULL test, + 19 after it); the other order of the tests, as the upload's
- * at the end, gives the game's saved registers (code in $s2, data in $s3) but a movn, and the game's order a movn
- * too, or branches with code in $s3 (written as an || of the opposite tests). Left besides: the matrix rows' words
- * in other registers (0x00363B7C-0x00363BF8) and the GIF tag shadow's address (0x00363CB4). The data's copy is
- * pointer and increment apart: *data++ in ADD_TO_LOCAL_PKT's do-while gives other registers to the unrolled loop */
+ * Near miss (204/226): the size is the + 20 one unless the code was the last one sent or there is none, as the game
+ * tests (0x00363AE4: the + 20 set before both branches; a conditional expression gives a movn). Left: the matrix rows'
+ * words in other registers (0x00363B7C-0x00363BF8: the game loads y into the row pointer's register; splitting the
+ * words' or into statements gives the game's schedule but not its registers) and the GIF tag shadow's address
+ * (0x00363CB4). The data's copy is pointer and increment apart: *data++ in ADD_TO_LOCAL_PKT's do-while gives other
+ * registers to the unrolled loop */
 RwBool func_00363AB0(RwInt32 primType, const void *code, const RwMatrix *matrix, const RwUInt128 *data,
                      RwUInt32 numQwords)
 {
     RwUInt128 *pkt;
     RwUInt128 ltmp;
     u_long tmp, tmp1;
+    RwUInt32 size;
 
-    func_0034E968(0, (code && D_00667AC4 != code) ? numQwords + 20 : numQwords + 19);
+    size = numQwords + 20;
+    if (D_00667AC4 == code || !code)
+        size = numQwords + 19;
+    func_0034E968(0, size);
     pkt = D_0066C270;
 
     ADD_TO_LOCAL_PKT(D_00600F70);
