@@ -60,6 +60,9 @@ typedef struct SkinGlobals
     RwUInt32 numMatrices;
     RwFreeList *freeList;
     RwModuleInfo module;
+    /* the PS2 setup callback's lighting, when set (0x003C32A8): RenderWare's RxWorldLightingCallBack, called with
+       rpATOMIC and the atomic in place of the default lighting. Name invented */
+    void (*lightingCallBack)(RwInt32 objectType, void *object);
 } SkinGlobals;
 
 /* _rpSkinGlobals */
