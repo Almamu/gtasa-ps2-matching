@@ -1132,11 +1132,11 @@ static inline float FxRand01()
     return (rand() % 10000) * 0.0001f;
 }
 
-// The PS2's radius test is a float abs.s and compare (0x3CE1E8), no double fabs; `1.0 / sqrt` is its rsqrt.s
-// (0x3CE2D4), and each arm multiplies by the radius (0x3CE2E4, 0x3CE34C). Its sine table reads are the unsigned ones
-// RotateVecAboutVec has (0x3CE580). Not matched yet (768 of 790 instructions): the ranges' registers (the game loads
-// the high end first, 0x3CE190), phi's products (a mula/msub pair, 0x3CE548, where this shares angle.x's) and the
-// table lookups, which the game computes one by one where this shares phi's index between two.
+// The PS2's radius test is CMaths::Abs's abs.s (0x3CE1E8): its volatile asm is also why nothing after it in the
+// function is shared (phi's products are a mula/msub pair, 0x3CE548, and each sine table lookup works out its index
+// again, 0x3CE668), where fabsf leaves the compiler free to share them. `1.0 / sqrt` is its rsqrt.s (0x3CE2D4), kept
+// apart from the scale in each arm (the else arm's across rand(), in $f24, 0x3CE2F8). Its sine table reads are the
+// unsigned ones RotateVecAboutVec has (0x3CE580).
 
 FxEmitterPrt_c *FxEmitter_c::CreateParticle(EmissionInfo_t *emissionInfo, RwMatrix *wldMat, RwV3d *velOverride,
                                             float timeSince, FxPrtMult_c *fxMults, float brightness, bool8 createLocal)
@@ -1176,7 +1176,7 @@ FxEmitterPrt_c *FxEmitter_c::CreateParticle(EmissionInfo_t *emissionInfo, RwMatr
 
         float randX, randY, randZ;
 
-        if (fabsf(emissionInfo->radius) >= 0.001f)
+        if (CMaths::Abs(emissionInfo->radius) >= 0.001f)
         {
             float scale;
 
@@ -1185,13 +1185,13 @@ FxEmitterPrt_c *FxEmitter_c::CreateParticle(EmissionInfo_t *emissionInfo, RwMatr
             randZ = FX_RAND_SIGNED();
             if (emissionInfo->radius < 0.0f)
             {
-                scale = 1.0 / sqrt(randX * randX + randY * randY + randZ * randZ);
-                scale = emissionInfo->radius * scale;
+                float invLength = 1.0 / sqrt(randX * randX + randY * randY + randZ * randZ);
+                scale = emissionInfo->radius * invLength;
             }
             else
             {
-                scale = 1.0 / sqrt(randX * randX + randY * randY + randZ * randZ);
-                scale = emissionInfo->radius * (scale * ((rand() % 10000) * 0.0001f));
+                float invLength = 1.0 / sqrt(randX * randX + randY * randY + randZ * randZ);
+                scale = emissionInfo->radius * (invLength * ((rand() % 10000) * 0.0001f));
             }
 
             randX *= scale;

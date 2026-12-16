@@ -1,10 +1,4 @@
-// TODO(#378): Confirm the original optimizer settings for the heap's index calculations and pre-test loops
-// (0x10CD50, 0x10D2C0).
 #pragma auto_inline on
-#pragma opt_propagation off
-#pragma opt_rotateloops off
-#pragma opt_strength_reduction off
-#pragma opt_unroll_loops off
 
 #include "MemoryHeap.h"
 #include "../Core/FileMgr.h"
@@ -14,6 +8,14 @@
 #include <string.h>
 // the original's file works out Camera.h's constants at startup (855630, #383)
 #include "../Core/Camera.h"
+
+// The asserts stop on a break written as a volatile asm, not Metrowerks' __I_break: after one, nothing in the game's
+// function is shared (Realloc's inlined Free works its block out from pMem again, 0x10D9D0; WhereShouldMemoryMove
+// reloads the block size) and its loops aren't rotated (the pre-test loops at 0x10CD50 and 0x10D2C0), which is what a
+// volatile asm does to the code after it and the intrinsic doesn't (it took opt_propagation, opt_rotateloops,
+// opt_strength_reduction, opt_unroll_loops and opt_common_subs off to match without it). Metrowerks' assembler doesn't
+// take `break` by name, so the instruction is given as its word (break 1). Real name unknown. TODO(#1513): the inline asm stands in for the game's assert break
+#define HEAP_BREAK() asm volatile(".word 0x0000004d")
 
 // The numbers left bare in this file (#4452): the heap dump's 16-byte number buffer and its 8-character columns
 
@@ -103,7 +105,7 @@ void CMemoryHeap::Init(void *pBuffer, size_t size, bool bIncludeCommonSizes)
     if (size & (HEAP_BLOCK_ALIGNMENT - 1))
     {
         printf("ASSERT File:%s Line:%d\n", "MemoryHeap.cpp", 152);
-        __I_break(1);
+        HEAP_BREAK();
     }
 
     m_memUsed = 0;
@@ -182,7 +184,7 @@ inline void CMemoryHeap::FillInBlockData(HeapBlockDesc *pBlock, HeapBlockDesc *p
     if (pNextBlock < (HeapBlockDesc *)pNewBlock)
     {
         printf("ASSERT File:%s Line:%d\n", "MemoryHeap.cpp", 259);
-        __I_break(1);
+        HEAP_BREAK();
     }
 
     if ((HeapBlockDesc *)pNewBlock < pNextBlock - 1)
@@ -200,7 +202,7 @@ inline void CMemoryHeap::FillInBlockData(HeapBlockDesc *pBlock, HeapBlockDesc *p
         if (pNewBlock->hb.blockSize == 0)
         {
             printf("ASSERT File:%s Line:%d\n", "MemoryHeap.cpp", 276);
-            __I_break(1);
+            HEAP_BREAK();
         }
 
         if (m_pCommonSizes && pNewBlock->hb.blockSize <= MAX_COMMON_SIZE)
@@ -257,17 +259,17 @@ void *CMemoryHeap::Malloc(size_t size)
         if (pBlock->hb.isAllocated)
         {
             printf("ASSERT File:%s Line:%d\n", "MemoryHeap.cpp", 341);
-            __I_break(1);
+            HEAP_BREAK();
         }
         if ((uint8 *)pBlock < m_pHeap || &pBlock->hb > m_pHeapEnd)
         {
             printf("ASSERT File:%s Line:%d:\n\t%s\n", "MemoryHeap.cpp", 342, "Block outside of memory");
-            __I_break(1);
+            HEAP_BREAK();
         }
         if (!GetNextHeapBlock(&pBlock->hb)->isAllocated)
         {
             printf("ASSERT File:%s Line:%d\n", "MemoryHeap.cpp", 343);
-            __I_break(1);
+            HEAP_BREAK();
         }
         if (pBlock->hb.blockSize >= size)
         {
@@ -288,7 +290,7 @@ void CMemoryHeap::Free(void *pMem)
     if (!pDesc->hb.isAllocated)
     {
         printf("ASSERT File:%s Line:%d:\n\t%s\n", "MemoryHeap.cpp", 376, "MemoryHeap corrupt");
-        __I_break(1);
+        HEAP_BREAK();
     }
 
     RegisterFree(pDesc);
@@ -309,8 +311,6 @@ void CMemoryHeap::Free(void *pMem)
 
 // TODO(#378): Confirm the original inline depth for the allocation path: the PS2 inlines FillInBlockData (with
 // AppendFreeBlocks) into both growing arms and Free into the last (0x10D460).
-// Near-miss (443 of 451 instructions): the inlined Free works out the block from pMem again (0x10D9D0: lbu -0xC(s1),
-// then s1 - 16) where ours reuses pDesc's register
 #pragma push
 #pragma inline_depth(4)
 void *CMemoryHeap::Realloc(void *pMem, size_t size)
@@ -337,7 +337,7 @@ void *CMemoryHeap::Realloc(void *pMem, size_t size)
     if ((uint8 *)pNextDesc < m_pHeap || pNextDesc > m_pHeapEnd)
     {
         printf("ASSERT File:%s Line:%d:\n\t%s\n", "MemoryHeap.cpp", 436, "Block outside of memory");
-        __I_break(1);
+        HEAP_BREAK();
     }
 
     if (pNextDesc->isAllocated == false)
@@ -346,7 +346,7 @@ void *CMemoryHeap::Realloc(void *pMem, size_t size)
         if ((uint8 *)pNextNextDesc < m_pHeap || pNextNextDesc > m_pHeapEnd)
         {
             printf("ASSERT File:%s Line:%d:\n\t%s\n", "MemoryHeap.cpp", 444, "Block outside of memory");
-            __I_break(1);
+            HEAP_BREAK();
         }
 
         if (pDesc->blockSize + pNextDesc->blockSize + sizeof(HeapBlockDesc) >= size)
@@ -560,22 +560,22 @@ void ScratchPadMemcpy(void *dest, void *src, size_t size)
     if ((u_native)dest & (HEAP_BLOCK_ALIGNMENT - 1))
     {
         printf("ASSERT File:%s Line:%d\n", "MemoryHeap.cpp", 807);
-        __I_break(1);
+        HEAP_BREAK();
     }
     if ((u_native)src & (HEAP_BLOCK_ALIGNMENT - 1))
     {
         printf("ASSERT File:%s Line:%d\n", "MemoryHeap.cpp", 808);
-        __I_break(1);
+        HEAP_BREAK();
     }
     if (size & (HEAP_BLOCK_ALIGNMENT - 1))
     {
         printf("ASSERT File:%s Line:%d\n", "MemoryHeap.cpp", 809);
-        __I_break(1);
+        HEAP_BREAK();
     }
     if (size == 0)
     {
         printf("ASSERT File:%s Line:%d\n", "MemoryHeap.cpp", 810);
-        __I_break(1);
+        HEAP_BREAK();
     }
     memcpy(dest, src, size);
 }
@@ -610,10 +610,6 @@ static inline bool IsRestrictedMoveSizeAllowed(size_t newSize, const size_t &old
     return newSizeInBytes < sizeof(HeapBlockDesc) + HEAP_RESTRICTED_MOVE_MAX_GROWTH * oldSize;
 }
 
-// TODO(#378): Confirm the original CSE setting. The PS2 reloads the block size
-// for the free-list search and again for the restricted-growth check.
-#pragma push
-#pragma opt_common_subs off
 HeapFreeBlockDesc *CMemoryHeap::WhereShouldMemoryMove(void *pMem)
 {
     HeapBlockDesc *pBlock = GetHeapBlockFromMemPtr(pMem);
@@ -624,7 +620,7 @@ HeapFreeBlockDesc *CMemoryHeap::WhereShouldMemoryMove(void *pMem)
     if (!pBlock->isAllocated)
     {
         printf("ASSERT File:%s Line:%d\n", "MemoryHeap.cpp", 958);
-        __I_break(1);
+        HEAP_BREAK();
     }
 
     // the block's size once merged with its free neighbours: only worth moving if a free block elsewhere fits it
@@ -652,7 +648,6 @@ HeapFreeBlockDesc *CMemoryHeap::WhereShouldMemoryMove(void *pMem)
     return NULL;
 }
 
-#pragma pop
 
 // TODO(#378): Confirm the original inline depth for the block relocation paths (both MoveMemory overloads: the
 // aligned one inlines FillInBlockData and Free, 0x10E2A0).
@@ -675,7 +670,7 @@ void *CMemoryHeap::MoveMemory(void *pMem, void **ppMemAlign, int32 align)
     if ((u_native)pMemAlign & (align - 1))
     {
         printf("ASSERT File:%s Line:%d:\n\t%s\n", "MemoryHeap.cpp", 1001, "Memory isn't aligned");
-        __I_break(1);
+        HEAP_BREAK();
     }
 
     HeapFreeBlockDesc *pNewBlock = WhereShouldMemoryMove(pMem);
@@ -691,7 +686,7 @@ void *CMemoryHeap::MoveMemory(void *pMem, void **ppMemAlign, int32 align)
         if (alignedSize <= 0 || alignedSize >= pBlock->blockSize)
         {
             printf("ASSERT File:%s Line:%d:\n\t%s\n", "MemoryHeap.cpp", 1013, "Aligned memory is outside memory block");
-            __I_break(1);
+            HEAP_BREAK();
         }
 
         int32 id = m_id;
