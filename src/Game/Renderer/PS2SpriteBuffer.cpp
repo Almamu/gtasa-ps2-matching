@@ -1,5 +1,6 @@
 #include "rwcore.h"
 #include "Game/Core/TimeCycle.h"
+#include "Game/Maths/Vector.h"
 #include "PS2SpriteBuffer.h"
 
 PS2TexturedTriangle *PS2SpriteBuffer::ReserveTexturedTriangles(RwInt32 requested)
@@ -283,9 +284,12 @@ void AddPS2ScreenSpriteUV(RwReal x, RwReal y, RwReal halfWidth, RwReal halfHeigh
     gPS2SpriteBuffer.Commit(mode, 1);
 }
 
-void AddPS2SpriteCorners(const RwV3d &first, const RwV3d &second, const RwV3d &third,
+// The points are CVectors: its only callers, FxEmitterBP_c::Render and RenderHeatHaze (0x3CCC20), copy each RwV3d
+// they pass into a temporary first, the CVector(const RwV3d &) a reference to one makes. useFog is a bool: Render
+// passes its bool local without the int conversion an RwBool would need (0x3CC128)
+void AddPS2SpriteCorners(const CVector &first, const CVector &second, const CVector &third,
                             const RwV2d &dimensions, const RwReal *scales, const RwRGBA &colour,
-                            RwBool alternate, RwBool useFog)
+                            RwBool alternate, bool useFog)
 {
     const RwReal left = dimensions.y * scales[0];
     const RwReal right = dimensions.y * scales[1];

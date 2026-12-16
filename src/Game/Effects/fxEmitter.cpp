@@ -14,6 +14,10 @@
 #include <math.h>
 #include <stdlib.h>
 
+// PS2 only (0x3C4880, PS2SpriteBuffer.cpp): the particles' quads go through the PS2's sprite buffer
+void AddPS2SpriteCorners(const CVector &first, const CVector &second, const CVector &third, const RwV2d &dimensions,
+                         const RwReal *scales, const RwRGBA &colour, RwBool alternate, bool useFog);
+
 // a LOD distance stored as fixed point. libGTASA's rows put all of each `x / 64.0f` (the load, the conversion and the
 // multiply) at one column: a macro (#2777). real name unknown: named from what it does
 #define FX_DIV64(x) ((int32)(x) / FX_LOD_SCALE)  // signed conversions (0x3CDA08)
@@ -260,8 +264,14 @@ int32 FxEmitterBP_c::Update(float deltaTime)
 }
 
 
-// pos and the vecPos local are what gives this frame. The new raster is stored ahead of RenderBegin's call, as the
-// original has it (Android stores it after).
+// The PS2 inlines deeper here: the camera-relative trail's CVector products are inline (0x3CADFC), where the default
+// depth leaves CVector(float, float, float) out of line. Popped after RenderHeatHaze, as Metrowerks reads the pragma
+// when the next function starts
+#pragma push
+#pragma inline_depth(4)
+// The PS2 draws each particle as one quad of its sprite buffer (AddPS2SpriteCorners, 0x3C4880) where PC adds two
+// triangles to an Im3D vertex buffer: RenderBegin's raster check and RenderEnd's flush become plain render state and
+// sprite buffer calls, and the colours go straight into the RwRGBA
 void FxEmitterBP_c::Render(RwCamera *camPtr, uint32 txdHashKey, float brightness, bool8 doHeatHaze)
 {
     bool8 hasHeatHazeInfo = IsFxInfoPresent(FX_INFO_HEATHAZE_DATA);
@@ -291,8 +301,7 @@ void FxEmitterBP_c::Render(RwCamera *camPtr, uint32 txdHashKey, float brightness
         return;
     }
 
-    static RwImVertexIndex axisVertexIndices[4];
-    RwV3d prtUp, prtRight, prtAt;
+    RwV3d prtRight, prtUp, prtAt;
     RwRaster *pRaster = RwTextureGetRaster(m_texturePtr);
     RwRaster *pNewRaster;
 
@@ -313,7 +322,8 @@ void FxEmitterBP_c::Render(RwCamera *camPtr, uint32 txdHashKey, float brightness
         RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)g_blendFunctions[0]);
     }
 
-    RenderBegin(pRaster, NULL, rwIM3D_VERTEXUV);
+    InitPS2SpriteBuffer();
+    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, pRaster);
 
     RwMatrix *camMat = RwFrameGetMatrix(RwCameraGetFrame(camPtr));
 
@@ -368,8 +378,6 @@ void FxEmitterBP_c::Render(RwCamera *camPtr, uint32 txdHashKey, float brightness
         }
 
         RwMatrix prtMat;
-        RwMatrix *pPrtMat = &prtMat;
-        RwMatrixSetIdentityMacro(pPrtMat);
 
         RwV3d prevToCurrVec;
 
@@ -377,13 +385,8 @@ void FxEmitterBP_c::Render(RwCamera *camPtr, uint32 txdHashKey, float brightness
         {
             if (renderInfo.trailId == FX_TRAIL_CAMERA_RELATIVE)
             {
-                CVector vecCurrOffset = CVector(prtPtr->m_pos) - *(CVector *)&camMat->pos;
-                // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2387).
-                // vecPos isn't in the DWARF; CVector(prtPtr->m_pos) in place differs (81 bytes: the
-                // velocity's address isn't shared). The product is Android's `CVector(m_vel) * step`: libGTASA inlines
-                // operator*(const CVector &, float) on this declaration's line (732), and it's exact either way
-                CVector vecPos = prtPtr->m_pos;
-                CVector vecPrevOffset = vecPos - CVector(prtPtr->m_vel) * CTimer::GetTimeStepInSeconds();
+                CVector vecCurrOffset = CVector(prtPtr->m_pos) - CVector(camMat->pos);
+                CVector vecPrevOffset = CVector(prtPtr->m_pos) - CVector(prtPtr->m_vel) * CTimer::GetTimeStepInSeconds();
                 vecPrevOffset -= TheCamera.GetOldMatrix().GetTranslate();
 
                 prevToCurrVec = (vecCurrOffset - vecPrevOffset) * renderInfo.trailTime;
@@ -415,9 +418,9 @@ void FxEmitterBP_c::Render(RwCamera *camPtr, uint32 txdHashKey, float brightness
             RwV3dCrossProduct(&prtRight, &prtUp, &camToPrt);
             RwV3dCrossProduct(&prtAt, &prtUp, &prtRight);
 
-            pPrtMat->right = prtRight;
-            pPrtMat->up = prtUp;
-            pPrtMat->at = prtAt;
+            prtMat.right = prtRight;
+            prtMat.up = prtUp;
+            prtMat.at = prtAt;
         }
         else if (renderInfo.hasDir)
         {
@@ -445,18 +448,18 @@ void FxEmitterBP_c::Render(RwCamera *camPtr, uint32 txdHashKey, float brightness
             RwV3dCrossProduct(&prtRight, &prtUp, &camToPrt);
             RwV3dCrossProduct(&prtAt, &prtUp, &prtRight);
 
-            pPrtMat->right = prtRight;
-            pPrtMat->up = prtUp;
-            pPrtMat->at = prtAt;
+            prtMat.right = prtRight;
+            prtMat.up = prtUp;
+            prtMat.at = prtAt;
         }
         else if (renderInfo.isFlat)
         {
-            *pPrtMat = renderInfo.flatMat;
+            prtMat = renderInfo.flatMat;
             prtAt = renderInfo.flatMat.at;
         }
         else
         {
-            *pPrtMat = *camMat;
+            prtMat = *camMat;
             prtAt = camMat->at;
         }
 
@@ -477,13 +480,13 @@ void FxEmitterBP_c::Render(RwCamera *camPtr, uint32 txdHashKey, float brightness
 
         if (prtPtr->m_currRot > 0.0f)
         {
-            RotateVecAboutVec(&prtRight, &pPrtMat->right, &prtAt, prtPtr->m_currRot * (3.14159f / 180.0f));
+            RotateVecAboutVec(&prtRight, &prtMat.right, &prtAt, prtPtr->m_currRot * (3.14159f / 180.0f));
             RwV3dCrossProduct(&prtUp, &prtAt, &prtRight);
         }
         else
         {
-            prtRight = pPrtMat->right;
-            prtUp = pPrtMat->up;
+            prtRight = prtMat.right;
+            prtUp = prtMat.up;
         }
 
 
@@ -520,30 +523,13 @@ void FxEmitterBP_c::Render(RwCamera *camPtr, uint32 txdHashKey, float brightness
             green += offset;
             blue += offset;
 
-            if (0.0f > red)
-            {
-                red = 0.0f;
-            }
-            if (0.0f > green)
-            {
-                green = 0.0f;
-            }
-            if (0.0f > blue)
-            {
-                blue = 0.0f;
-            }
-            if (255.0f < red)
-            {
-                red = 255.0f;
-            }
-            if (255.0f < green)
-            {
-                green = 255.0f;
-            }
-            if (255.0f < blue)
-            {
-                blue = 255.0f;
-            }
+            // constant first, as fxMults' limits above (0x3CBBBC tests 0.0 <= red)
+            red = MAX(0.0f, red);
+            green = MAX(0.0f, green);
+            blue = MAX(0.0f, blue);
+            red = MIN(255.0f, red);
+            green = MIN(255.0f, green);
+            blue = MIN(255.0f, blue);
         }
 
         if (prtPtr->m_multR < FX_PRT_MULT_ONE)
@@ -621,9 +607,9 @@ void FxEmitterBP_c::Render(RwCamera *camPtr, uint32 txdHashKey, float brightness
 
         if (pRaster != pNewRaster)
         {
-            RenderEnd();
+            FlushPS2SpriteBuffer();
             pRaster = pNewRaster;
-            RenderBegin(pNewRaster, NULL, rwIM3D_VERTEXUV);
+            RwRenderStateSet(rwRENDERSTATETEXTURERASTER, pRaster);
         }
 
         if (renderInfo.trailId > FX_TRAIL_NONE)
@@ -633,38 +619,31 @@ void FxEmitterBP_c::Render(RwCamera *camPtr, uint32 txdHashKey, float brightness
             renderInfo.spriteRect.y = 0.0f;
         }
 
-        RwV3d left, right, top, bottom;
-        RwV3dScale(&top, &prtUp, renderInfo.size.y * renderInfo.spriteRect.x);
-        RwV3dScale(&bottom, &prtUp, renderInfo.size.y * renderInfo.spriteRect.y);
-        RwV3dScale(&left, &prtRight, renderInfo.size.x * renderInfo.spriteRect.z);
-        RwV3dScale(&right, &prtRight, renderInfo.size.x * renderInfo.spriteRect.w);
+        // additive particles are drawn without fog; a bool, as its daddiu (0x3CC128) shows
+        bool useFog = true;
+        if (g_blendFunctions[m_srcBlendId] == rwBLENDSRCALPHA && g_blendFunctions[m_dstBlendId] == rwBLENDONE)
+        {
+            useFog = false;
+        }
 
-        RenderAddTri(prtPos.x + top.x + left.x, prtPos.y + top.y + left.y, prtPos.z + top.z + left.z,
-                     prtPos.x + bottom.x + right.x, prtPos.y + bottom.y + right.y, prtPos.z + bottom.z + right.z,
-                     prtPos.x + top.x + right.x, prtPos.y + top.y + right.y, prtPos.z + top.z + right.z, 0.0f, 0.0f,
-                     1.0f, 1.0f, 1.0f, 0.0f, renderInfo.colour.red, renderInfo.colour.green, renderInfo.colour.blue,
-                     renderInfo.colour.alpha, renderInfo.colour.red, renderInfo.colour.green, renderInfo.colour.blue,
-                     renderInfo.colour.alpha, renderInfo.colour.red, renderInfo.colour.green, renderInfo.colour.blue,
-                     renderInfo.colour.alpha);
-
-        RenderAddTri(prtPos.x + bottom.x + right.x, prtPos.y + bottom.y + right.y, prtPos.z + bottom.z + right.z,
-                     prtPos.x + top.x + left.x, prtPos.y + top.y + left.y, prtPos.z + top.z + left.z,
-                     prtPos.x + bottom.x + left.x, prtPos.y + bottom.y + left.y, prtPos.z + bottom.z + left.z, 1.0f,
-                     1.0f, 0.0f, 0.0f, 0.0f, 1.0f, renderInfo.colour.red, renderInfo.colour.green,
-                     renderInfo.colour.blue, renderInfo.colour.alpha, renderInfo.colour.red, renderInfo.colour.green,
-                     renderInfo.colour.blue, renderInfo.colour.alpha, renderInfo.colour.red, renderInfo.colour.green,
-                     renderInfo.colour.blue, renderInfo.colour.alpha);
+        if (!renderInfo.isFlat)
+        {
+            AddPS2SpriteCorners(prtPos, prtUp, prtRight, renderInfo.size, &renderInfo.spriteRect.x, renderInfo.colour,
+                                FALSE, useFog);
+        }
+        else
+        {
+            AddPS2SpriteCorners(prtPos, prtUp, prtRight, renderInfo.size, &renderInfo.spriteRect.x, renderInfo.colour,
+                                TRUE, useFog);
+        }
 
         prtPtr = (FxEmitterPrt_c *)m_particleList.GetNext(prtPtr);
     }
 
-    RenderEnd();
+    FlushPS2SpriteBuffer();
 }
 
-// The size update is Android's with brackets round the product. Each bracket is a node C2 gives a temporary, so it
-// moves the numbers of the C2 temporaries made after it: the two triangles' shared bottom.x + right.x is tv1036 without
-// them and tv1040 with them, and as a temporary's rank is its number times 64 (16 bits), that's 0x300 against 0x400,
-// beside prtPos.x's 0x3a0 ($29): only the higher one is loaded first (opx, 2026-11-13, the logging compiler's commute lines).
+// Drawn through the sprite buffer as Render is
 void FxEmitterBP_c::RenderHeatHaze(RwCamera *camPtr, uint32 txdHashKey, float brightness)
 {
     if (m_particleList.GetNumItems() == 0)
@@ -672,8 +651,7 @@ void FxEmitterBP_c::RenderHeatHaze(RwCamera *camPtr, uint32 txdHashKey, float br
         return;
     }
 
-    static RwImVertexIndex axisVertexIndices[4];
-    RwV3d prtUp, prtRight, prtAt;
+    RwV3d prtRight, prtUp, prtAt;
     RwRaster *pRaster = RwTextureGetRaster(m_texturePtr);
     RwRaster *pNewRaster;
 
@@ -686,7 +664,8 @@ void FxEmitterBP_c::RenderHeatHaze(RwCamera *camPtr, uint32 txdHashKey, float br
     RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
     RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
 
-    RenderBegin(pRaster, NULL, rwIM3D_VERTEXUV);
+    InitPS2SpriteBuffer();
+    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, pRaster);
 
     RwMatrix *camMat = RwFrameGetMatrix(RwCameraGetFrame(camPtr));
 
@@ -703,7 +682,6 @@ void FxEmitterBP_c::RenderHeatHaze(RwCamera *camPtr, uint32 txdHashKey, float br
             prtPtr->m_fxSysPtr->GetCompositeMatrix(pSysMat);
 
             RwV3dTransformPoints(&prtPos, &prtPtr->m_pos, 1, pSysMat);
-
         }
         else
         {
@@ -715,8 +693,6 @@ void FxEmitterBP_c::RenderHeatHaze(RwCamera *camPtr, uint32 txdHashKey, float br
                                       prtPtr->m_fxSysPtr->m_bpPtr->m_length, false, &renderInfo);
 
         RwMatrix prtMat;
-        RwMatrix *pPrtMat = &prtMat;
-        RwMatrixSetIdentityMacro(pPrtMat);
 
         if (renderInfo.hasDir)
         {
@@ -739,18 +715,18 @@ void FxEmitterBP_c::RenderHeatHaze(RwCamera *camPtr, uint32 txdHashKey, float br
             RwV3dCrossProduct(&prtRight, &prtUp, &camToPrt);
             RwV3dCrossProduct(&prtAt, &prtUp, &prtRight);
 
-            pPrtMat->right = prtRight;
-            pPrtMat->up = prtUp;
-            pPrtMat->at = prtAt;
+            prtMat.right = prtRight;
+            prtMat.up = prtUp;
+            prtMat.at = prtAt;
         }
         else if (renderInfo.isFlat)
         {
-            *pPrtMat = renderInfo.flatMat;
+            prtMat = renderInfo.flatMat;
             prtAt = renderInfo.flatMat.at;
         }
         else
         {
-            *pPrtMat = *camMat;
+            prtMat = *camMat;
             prtAt = camMat->at;
         }
 
@@ -771,15 +747,14 @@ void FxEmitterBP_c::RenderHeatHaze(RwCamera *camPtr, uint32 txdHashKey, float br
 
         if (prtPtr->m_currRot > 0.0f)
         {
-            RotateVecAboutVec(&prtRight, &pPrtMat->right, &prtAt, prtPtr->m_currRot * (3.14159f / 180.0f));
+            RotateVecAboutVec(&prtRight, &prtMat.right, &prtAt, prtPtr->m_currRot * (3.14159f / 180.0f));
             RwV3dCrossProduct(&prtUp, &prtAt, &prtRight);
         }
         else
         {
-            prtRight = pPrtMat->right;
-            prtUp = pPrtMat->up;
+            prtRight = prtMat.right;
+            prtUp = prtMat.up;
         }
-
 
         renderInfo.size.x =
             renderInfo.size.x + (((prtPtr->m_randR / FX_PRT_MULT_SCALE) - 0.5f) * renderInfo.sizeBias.x);
@@ -831,38 +806,29 @@ void FxEmitterBP_c::RenderHeatHaze(RwCamera *camPtr, uint32 txdHashKey, float br
 
         if (pRaster != pNewRaster)
         {
-            RenderEnd();
+            FlushPS2SpriteBuffer();
             pRaster = pNewRaster;
-            RenderBegin(pRaster, NULL, rwIM3D_VERTEXUV);
+            RwRenderStateSet(rwRENDERSTATETEXTURERASTER, pRaster);
         }
 
-        RwV3d left, right, top, bottom;
-        RwV3dScale(&top, &prtUp, renderInfo.size.y * renderInfo.spriteRect.x);
-        RwV3dScale(&bottom, &prtUp, renderInfo.size.y * renderInfo.spriteRect.y);
-        RwV3dScale(&left, &prtRight, renderInfo.size.x * renderInfo.spriteRect.z);
-        RwV3dScale(&right, &prtRight, renderInfo.size.x * renderInfo.spriteRect.w);
-
-        RenderAddTri(prtPos.x + top.x + left.x, prtPos.y + top.y + left.y, prtPos.z + top.z + left.z,
-                     prtPos.x + bottom.x + right.x, prtPos.y + bottom.y + right.y, prtPos.z + bottom.z + right.z,
-                     prtPos.x + top.x + right.x, prtPos.y + top.y + right.y, prtPos.z + top.z + right.z, 0.0f, 0.0f,
-                     1.0f, 1.0f, 1.0f, 0.0f, renderInfo.colour.red, renderInfo.colour.green, renderInfo.colour.blue,
-                     renderInfo.colour.alpha, renderInfo.colour.red, renderInfo.colour.green, renderInfo.colour.blue,
-                     renderInfo.colour.alpha, renderInfo.colour.red, renderInfo.colour.green, renderInfo.colour.blue,
-                     renderInfo.colour.alpha);
-
-        RenderAddTri(prtPos.x + bottom.x + right.x, prtPos.y + bottom.y + right.y, prtPos.z + bottom.z + right.z,
-                     prtPos.x + top.x + left.x, prtPos.y + top.y + left.y, prtPos.z + top.z + left.z,
-                     prtPos.x + bottom.x + left.x, prtPos.y + bottom.y + left.y, prtPos.z + bottom.z + left.z, 1.0f,
-                     1.0f, 0.0f, 0.0f, 0.0f, 1.0f, renderInfo.colour.red, renderInfo.colour.green,
-                     renderInfo.colour.blue, renderInfo.colour.alpha, renderInfo.colour.red, renderInfo.colour.green,
-                     renderInfo.colour.blue, renderInfo.colour.alpha, renderInfo.colour.red, renderInfo.colour.green,
-                     renderInfo.colour.blue, renderInfo.colour.alpha);
+        if (!renderInfo.isFlat)
+        {
+            AddPS2SpriteCorners(prtPos, prtUp, prtRight, renderInfo.size,
+                                &renderInfo.spriteRect.x, renderInfo.colour, FALSE, FALSE);
+        }
+        else
+        {
+            AddPS2SpriteCorners(prtPos, prtUp, prtRight, renderInfo.size,
+                                &renderInfo.spriteRect.x, renderInfo.colour, TRUE, FALSE);
+        }
 
         prtPtr = (FxEmitterPrt_c *)m_particleList.GetNext(prtPtr);
     }
 
-    RenderEnd();
+    FlushPS2SpriteBuffer();
 }
+
+#pragma pop
 
 bool8 FxEmitterBP_c::UpdateParticle(float deltaTime, FxEmitterPrt_c *prtPtr)
 {

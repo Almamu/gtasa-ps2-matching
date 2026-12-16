@@ -530,7 +530,7 @@ AddPS2SpriteRotated__FRC5RwV3dfffUiUiUiUsUci = 0x003C4490; // type:func (invente
 RenderPS2BufferedRotatedSprite__FRC5RwV3dfffUiUiUiUsUci = 0x003C45E0; // type:func (invented name)
 AddPS2ScreenSprite__FffffRC6RwRGBAUsUc = 0x003C45F0; // type:func (invented name)
 AddPS2ScreenSpriteUV__FffffRC6RwRGBAUsRC11RwTexCoordsRC11RwTexCoordsUc = 0x003C4700; // type:func (invented name)
-AddPS2SpriteCorners__FRC5RwV3dRC5RwV3dRC5RwV3dRC5RwV2dPCfRC6RwRGBAii = 0x003C4880; // type:func (invented name)
+AddPS2SpriteCorners__FRC7CVectorRC7CVectorRC7CVectorRC5RwV2dPCfRC6RwRGBAib = 0x003C4880; // type:func (invented name)
 
 
 // PS2 sprite batch operations used by both triangle submission routines (names invented).

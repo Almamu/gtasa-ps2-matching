@@ -7,6 +7,8 @@ matched:
 - FreePrtFromPrim__13FxEmitterBP_cFP10FxSystem_c
 - Init__11FxEmitter_cFP10FxPrimBP_cP10FxSystem_c
 - IsFxInfoPresent__13FxEmitterBP_cFi
+- RenderHeatHaze__13FxEmitterBP_cFP8RwCameraUif
+- Render__13FxEmitterBP_cFP8RwCameraUifUc
 - Reset__11FxEmitter_cFv
 - RotateVecAboutVec__FP5RwV3dP5RwV3dP5RwV3df
 - RotateVecIntoVec__FP5RwV3dP5RwV3dP5RwV3d

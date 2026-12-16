@@ -267,13 +267,15 @@ void CPedGeometryAnalyser::ComputeEntityBoundingSphere(const CPed &ped, CEntity 
 }
 
 // Where PC's code differs from Android's source, read off the asm: the tolerance loop's last two arms test the int
-// sides (`cmp esi, 1`), not the floats again; iPlane2 is tested before iPlane1; a path clear on one side only is two
-// `&&` tests, each with its own store (the original keeps a copy of `iChosenPath = 2` there that the `||` form merges
-// away); the forced direction and the returned value are `== 1 ? 1 : 2` (`setne`), and the second route is added
-// under `else if (iChosenPath == 2)`.
+// sides (`cmp esi, 1`), not the floats again; iPlane2 is tested before iPlane1; the forced direction and the returned
+// value are `== 1 ? 1 : 2` (`setne`), and the second route is added under `else if (iChosenPath == 2)`.
+// The PS2's differ again: every loop but vCentre's runs on i, one register for the whole function (s0, 0x58662C, the
+// line-of-sight loops' 0x5871A0 included); the planes' dot products take the normal first (0x586A04) and their t comes
+// ahead of iPlane1/iPlane2's store (0x586D58); the first two path points are stored as the rest are, index then
+// increment (their stores fold the element's offset, 0x586F5C); the side vector's test takes vDir first (its registers
+// from 0x587214), and a path clear on one side only is a single test (0x587A08), each choice a `? 1 : 2` (0x5879F4).
 // five levels deep on the PS2: `v + w * t`'s CVector constructors are inline in the loops (no CVector(float, float,
-// float) call in 0x586580). Near miss: the callee-saved registers differ (the first loop's i is s0 on the PS2) and
-// vPath1/vPath2's stores take the element address in a register
+// float) call in 0x586580)
 #pragma push
 #pragma inline_depth(5)
 int CPedGeometryAnalyser::ComputeRouteRoundEntityBoundingBox(const CPed &ped, const CVector &vStartPos, CEntity &entity,
@@ -349,12 +351,12 @@ int CPedGeometryAnalyser::ComputeRouteRoundEntityBoundingBox(const CPed &ped, co
         }
         else if (iSide1 == -1 && iSide2 == 1)
         {
-            const float t = -(DotProduct(v, normals[i]) + ds[i]) / DotProduct(normals[i], w);
+            const float t = -(DotProduct(normals[i], v) + ds[i]) / DotProduct(normals[i], w);
             vPos2 = v + w * t;
         }
         else if (iSide1 == 1 && iSide2 == -1)
         {
-            const float t = -(DotProduct(v, normals[i]) + ds[i]) / DotProduct(normals[i], w);
+            const float t = -(DotProduct(normals[i], v) + ds[i]) / DotProduct(normals[i], w);
             vPos1 = v + w * t;
         }
     }
@@ -391,14 +393,14 @@ int CPedGeometryAnalyser::ComputeRouteRoundEntityBoundingBox(const CPed &ped, co
         }
         else if (ffSide1 >= 0.0f && ffSide2 <= 0.0f)
         {
+            const float t = -(DotProduct(normals[i], v) + ds[i]) / DotProduct(normals[i], w);
             iPlane1 = i;
-            const float t = -(ds[i] + DotProduct(v, normals[i])) / DotProduct(normals[i], w);
             vPos1 = v + w * t;
         }
         else if (ffSide1 <= 0.0f && ffSide2 >= 0.0f)
         {
+            const float t = -(DotProduct(normals[i], v) + ds[i]) / DotProduct(normals[i], w);
             iPlane2 = i;
-            const float t = -(ds[i] + DotProduct(v, normals[i])) / DotProduct(normals[i], w);
             vPos2 = v + w * t;
         }
     }
@@ -415,8 +417,10 @@ int CPedGeometryAnalyser::ComputeRouteRoundEntityBoundingBox(const CPed &ped, co
 
     CVector vPath1[5];
     int iPath1Size = 0;
-    vPath1[iPath1Size++] = vStartPos;
-    vPath1[iPath1Size++] = corners[iStartCorner1];
+    vPath1[iPath1Size] = vStartPos;
+    iPath1Size++;
+    vPath1[iPath1Size] = corners[iStartCorner1];
+    iPath1Size++;
     {
         int iStart1 = iStartCorner1;
         while (iStart1 != iTargetCorner2)
@@ -431,8 +435,10 @@ int CPedGeometryAnalyser::ComputeRouteRoundEntityBoundingBox(const CPed &ped, co
 
     CVector vPath2[5];
     int iPath2Size = 0;
-    vPath2[iPath2Size++] = vStartPos;
-    vPath2[iPath2Size++] = corners[iStartCorner2];
+    vPath2[iPath2Size] = vStartPos;
+    iPath2Size++;
+    vPath2[iPath2Size] = corners[iStartCorner2];
+    iPath2Size++;
     {
         int iStart2 = iStartCorner2;
         while (iStart2 != iTargetCorner1)
@@ -460,15 +466,15 @@ int CPedGeometryAnalyser::ComputeRouteRoundEntityBoundingBox(const CPed &ped, co
         bool bIsPath1Clear = true;
         {
             CVector v0 = vPath1[0];
-            for (k = 1; k < iPath1Size; k++)
+            for (i = 1; i < iPath1Size; i++)
             {
-                const CVector &v1 = vPath1[k];
+                const CVector &v1 = vPath1[i];
                 CVector vDir = v1 - v0;
                 vDir.z = 0.0f;
                 vDir.Normalise();
                 vDir *= 0.5f;
                 vDir = CVector(vDir.y, -vDir.x, 0.0f);
-                if (DotProduct(v1 - vCentre, vDir) < 0.0f)
+                if (DotProduct(vDir, v1 - vCentre) < 0.0f)
                     vDir *= -1.0f;
                 CVector v0prime = v0 + vDir;
                 CVector v1prime = v1 + vDir;
@@ -487,7 +493,7 @@ int CPedGeometryAnalyser::ComputeRouteRoundEntityBoundingBox(const CPed &ped, co
                             if (((CPed *)pHitEntity1)->GetMoveState() == PEDMOVE_STILL)
                             {
                                 bIsPath1Clear = false;
-                                iPath1Block = k;
+                                iPath1Block = i;
                                 break;
                             }
                             else
@@ -500,7 +506,7 @@ int CPedGeometryAnalyser::ComputeRouteRoundEntityBoundingBox(const CPed &ped, co
                                 if (fDir < 0.0f)
                                 {
                                     bIsPath1Clear = false;
-                                    iPath1Block = k;
+                                    iPath1Block = i;
                                     break;
                                 }
                             }
@@ -508,7 +514,7 @@ int CPedGeometryAnalyser::ComputeRouteRoundEntityBoundingBox(const CPed &ped, co
                         else
                         {
                             bIsPath1Clear = false;
-                            iPath1Block = k;
+                            iPath1Block = i;
                             break;
                         }
                     }
@@ -524,15 +530,15 @@ int CPedGeometryAnalyser::ComputeRouteRoundEntityBoundingBox(const CPed &ped, co
         bool bIsPath2Clear = true;
         {
             CVector v0 = vPath2[0];
-            for (k = 1; k < iPath2Size; k++)
+            for (i = 1; i < iPath2Size; i++)
             {
-                const CVector &v1 = vPath2[k];
+                const CVector &v1 = vPath2[i];
                 CVector vDir = v1 - v0;
                 vDir.z = 0.0f;
                 vDir.Normalise();
                 vDir *= 0.5f;
                 vDir = CVector(vDir.y, -vDir.x, 0.0f);
-                if (DotProduct(v1 - vCentre, vDir) < 0.0f)
+                if (DotProduct(vDir, v1 - vCentre) < 0.0f)
                     vDir *= -1.0f;
                 CVector v0prime = v0 + vDir;
                 CVector v1prime = v1 + vDir;
@@ -551,20 +557,20 @@ int CPedGeometryAnalyser::ComputeRouteRoundEntityBoundingBox(const CPed &ped, co
                             if (((CPed *)pHitEntity2)->GetMoveState() == PEDMOVE_STILL)
                             {
                                 bIsPath2Clear = false;
-                                iPath2Block = k;
+                                iPath2Block = i;
                                 break;
                             }
                             else if (DotProduct(v1 - v0, pHitEntity2->GetMatrix().GetForward()) < 0.0f)
                             {
                                 bIsPath2Clear = false;
-                                iPath2Block = k;
+                                iPath2Block = i;
                                 break;
                             }
                         }
                         else
                         {
                             bIsPath2Clear = false;
-                            iPath2Block = k;
+                            iPath2Block = i;
                             break;
                         }
                     }
@@ -576,44 +582,31 @@ int CPedGeometryAnalyser::ComputeRouteRoundEntityBoundingBox(const CPed &ped, co
         }
 
         float fLength1 = 0.0f;
-        for (k = 0; k < iPath1Size - 1; k++)
-            fLength1 += (vPath1[k + 1] - vPath1[k]).Magnitude();
+        for (i = 0; i < iPath1Size - 1; i++)
+            fLength1 += (vPath1[i + 1] - vPath1[i]).Magnitude();
         float fLength2 = 0.0f;
-        for (k = 0; k < iPath2Size - 1; k++)
-            fLength2 += (vPath2[k + 1] - vPath2[k]).Magnitude();
+        for (i = 0; i < iPath2Size - 1; i++)
+            fLength2 += (vPath2[i + 1] - vPath2[i]).Magnitude();
 
         if (bIsPath1Clear && bIsPath2Clear)
-        {
-            if (fLength1 < fLength2)
-                iChosenPath = 1;
-            else
-                iChosenPath = 2;
-        }
-        else if (bIsPath1Clear && !bIsPath2Clear)
+            iChosenPath = fLength1 < fLength2 ? 1 : 2;
+        else if (bIsPath1Clear)
             iChosenPath = 1;
-        else if (!bIsPath1Clear && bIsPath2Clear)
+        else if (bIsPath2Clear)
             iChosenPath = 2;
         else if (iPath1Block == 1 && iPath2Block > 1)
             iChosenPath = 2;
         else if (iPath1Block > 1 && iPath2Block == 1)
             iChosenPath = 1;
         else if (pHitEntity1 == pHitEntity2)
-        {
-            if (fLength1 < fLength2)
-                iChosenPath = 1;
-            else
-                iChosenPath = 2;
-        }
+            iChosenPath = fLength1 < fLength2 ? 1 : 2;
         else
         {
             const float fRadiusBlockage1 =
                 CModelInfo::GetColModel(pHitEntity1->GetModelIndex()).GetBoundSphere().m_fRadius;
             const float fRadiusBlockage2 =
                 CModelInfo::GetColModel(pHitEntity2->GetModelIndex()).GetBoundSphere().m_fRadius;
-            if (fRadiusBlockage1 < fRadiusBlockage2)
-                iChosenPath = 1;
-            else
-                iChosenPath = 2;
+            iChosenPath = fRadiusBlockage1 < fRadiusBlockage2 ? 1 : 2;
         }
     }
     else
