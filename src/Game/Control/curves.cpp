@@ -1,3 +1,4 @@
+#pragma inline_depth(8)  // the PS2 inlines CVector's operators and constructor all through CalcCurvePoint
 #include "curves.h"
 #include "../Collision/Collision.h"
 #include "../Maths/Maths.h"
@@ -80,8 +81,10 @@ float CCurves::CalcSpeedScaleFactor(const CVector &startCoors, const CVector &en
 
 // The blends are written with the b term first (`B * t + A * (1 - t)`), as cl evaluates operator+'s right operand first
 // and the original works out the (1 - t) product first, and the bend arm's two sides go to CoorsOnLine1 and CoorsOnLine2
-// before the blend, which is why they're function-scope locals. The brackets round CalcCorrectedDist's first argument
-// place the call's argument pop and resultCoor's pointer load as the original schedules them (tiny6)
+// before the blend, which is why they're function-scope locals. The PS2 keeps the bend fraction in a register for the
+// two sides and reloads it from Interpol (whose address CalcCorrectedDist takes) for the blend (0x1E4BA0), the bend
+// arm's BendDist_Time is a copy of BendDist (0x1E4AF4), and the curved arm's product passed to CalcCorrectedDist is
+// CurrentDist_Time's, the corrected distance another variable's (0x1E4EEC)
 void CCurves::CalcCurvePoint(const CVector &startCoors, const CVector &endCoors, const CVector &startDir,
                              const CVector &endDir, float Time, Int32 TraverselTimeInMillis, CVector &resultCoor,
                              CVector &resultSpeed)
@@ -110,25 +113,27 @@ void CCurves::CalcCurvePoint(const CVector &startCoors, const CVector &endCoors,
         StraightDist2 = DistToPoint2 - BendDistOneSegment;
 
         BendDist = BendDistOneSegment * 2.0f;
+        BendDist_Time = BendDist;
 
-        TotalDist_Time = StraightDist1 + BendDist + StraightDist2;
+        TotalDist_Time = StraightDist1 + BendDist_Time + StraightDist2;
 
-        CurrentDist_Time = Time * TotalDist_Time;
+        CurrentDist_Time = TotalDist_Time * Time;
 
         if (CurrentDist_Time < StraightDist1)
         {
             resultCoor = startCoors + startDir * CurrentDist_Time;
         }
-        else if (CurrentDist_Time < StraightDist1 + BendDist)
+        else if (CurrentDist_Time < StraightDist1 + BendDist_Time)
         {
-            float BendInter = (CurrentDist_Time - StraightDist1) / BendDist;
+            float BendInter = (CurrentDist_Time - StraightDist1) / BendDist_Time;
+            Interpol = BendInter;
 
             CVector BendStartCoors = startCoors + startDir * StraightDist1;
             CVector BendEndCoors = endCoors - endDir * StraightDist2;
 
             CoorsOnLine1 = BendStartCoors + startDir * BendInter * BendDistOneSegment;
             CoorsOnLine2 = BendEndCoors - endDir * (1.0f - BendInter) * BendDistOneSegment;
-            resultCoor = CoorsOnLine2 * BendInter + CoorsOnLine1 * (1.0f - BendInter);
+            resultCoor = CoorsOnLine2 * Interpol + CoorsOnLine1 * (1.0f - Interpol);
         }
         else
         {
@@ -140,10 +145,11 @@ void CCurves::CalcCurvePoint(const CVector &startCoors, const CVector &endCoors,
         BendDist = (startCoors - endCoors).Magnitude2D();
         BendDist_Time = BendDist / (1.0f - SpeedVariation);
 
-        CurrentDist_Time = CalcCorrectedDist((Time * BendDist_Time), BendDist_Time, SpeedVariation, &Interpol);
+        CurrentDist_Time = BendDist_Time * Time;
+        OurTime = CalcCorrectedDist(CurrentDist_Time, BendDist_Time, SpeedVariation, &Interpol);
 
-        CoorsOnLine1 = startCoors + startDir * CurrentDist_Time;
-        CoorsOnLine2 = endCoors + endDir * (CurrentDist_Time - BendDist);
+        CoorsOnLine1 = startCoors + startDir * OurTime;
+        CoorsOnLine2 = endCoors + endDir * (OurTime - BendDist);
 
         resultCoor = CoorsOnLine2 * Interpol + CoorsOnLine1 * (1.0f - Interpol);
         StraightDist2 = 0.0f;

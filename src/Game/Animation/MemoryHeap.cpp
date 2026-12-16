@@ -307,6 +307,12 @@ void CMemoryHeap::Free(void *pMem)
     }
 }
 
+// TODO(#378): Confirm the original inline depth for the allocation path: the PS2 inlines FillInBlockData (with
+// AppendFreeBlocks) into both growing arms and Free into the last (0x10D460).
+// Near-miss (443 of 451 instructions): the inlined Free works out the block from pMem again (0x10D9D0: lbu -0xC(s1),
+// then s1 - 16) where ours reuses pDesc's register
+#pragma push
+#pragma inline_depth(4)
 void *CMemoryHeap::Realloc(void *pMem, size_t size)
 {
     if (pMem == NULL)
@@ -315,7 +321,10 @@ void *CMemoryHeap::Realloc(void *pMem, size_t size)
     HeapBlockDesc *pDesc = GetHeapBlockFromMemPtr(pMem);
 
     if (size & (HEAP_BLOCK_ALIGNMENT - 1))
-        size = (size & ~(HEAP_BLOCK_ALIGNMENT - 1)) + HEAP_BLOCK_ALIGNMENT;
+    {
+        size &= ~(HEAP_BLOCK_ALIGNMENT - 1);
+        size += HEAP_BLOCK_ALIGNMENT;
+    }
 
     if (size <= pDesc->blockSize)
     {
@@ -325,15 +334,24 @@ void *CMemoryHeap::Realloc(void *pMem, size_t size)
     }
 
     HeapBlockDesc *pNextDesc = GetNextHeapBlock(pDesc);
+    if ((uint8 *)pNextDesc < m_pHeap || pNextDesc > m_pHeapEnd)
+    {
+        printf("ASSERT File:%s Line:%d:\n\t%s\n", "MemoryHeap.cpp", 436, "Block outside of memory");
+        __I_break(1);
+    }
 
     if (pNextDesc->isAllocated == false)
     {
-        HeapFreeBlockDesc *pNextFreeDesc = (HeapFreeBlockDesc *)pNextDesc;
         HeapBlockDesc *pNextNextDesc = GetNextHeapBlock(pNextDesc);
+        if ((uint8 *)pNextNextDesc < m_pHeap || pNextNextDesc > m_pHeapEnd)
+        {
+            printf("ASSERT File:%s Line:%d:\n\t%s\n", "MemoryHeap.cpp", 444, "Block outside of memory");
+            __I_break(1);
+        }
 
         if (pDesc->blockSize + pNextDesc->blockSize + sizeof(HeapBlockDesc) >= size)
         {
-            pNextFreeDesc->RemoveHeapFreeBlock();
+            ((HeapFreeBlockDesc *)pNextDesc)->RemoveHeapFreeBlock();
             RegisterFree((HeapFreeBlockDesc *)pDesc);
             FillInBlockData(pDesc, pNextNextDesc, size);
             return pMem;
@@ -352,6 +370,7 @@ void *CMemoryHeap::Realloc(void *pMem, size_t size)
 void CMemoryHeap::PrintMemoryLeaks()
 {
 }
+#pragma pop
 
 void CMemoryHeap::IntegrityCheck() const
 {
@@ -635,7 +654,8 @@ HeapFreeBlockDesc *CMemoryHeap::WhereShouldMemoryMove(void *pMem)
 
 #pragma pop
 
-// TODO(#378): Confirm the original inline depth for the block relocation path.
+// TODO(#378): Confirm the original inline depth for the block relocation paths (both MoveMemory overloads: the
+// aligned one inlines FillInBlockData and Free, 0x10E2A0).
 #pragma push
 #pragma inline_depth(4)
 void *CMemoryHeap::MoveMemory(void *pMem)
@@ -646,22 +666,32 @@ void *CMemoryHeap::MoveMemory(void *pMem)
     return pMem;
 }
 
-#pragma pop
-
+// Near-miss (274 of 342 instructions): the game works out ~(align - 1) afresh for the second mask (0x10E5F8) where ours
+// keeps the first one on the stack, which shifts the stack slots and the inlined FillInBlockData's registers
 void *CMemoryHeap::MoveMemory(void *pMem, void **ppMemAlign, int32 align)
 {
     void *pMemAlign = *ppMemAlign;
+    if ((u_native)pMemAlign & (align - 1))
+    {
+        printf("ASSERT File:%s Line:%d:\n\t%s\n", "MemoryHeap.cpp", 1001, "Memory isn't aligned");
+        __I_break(1);
+    }
 
     HeapFreeBlockDesc *pNewBlock = WhereShouldMemoryMove(pMem);
     if (pNewBlock)
     {
         HeapBlockDesc *pBlock = GetHeapBlockFromMemPtr(pMem);
         int32 unalignedSize = (int32)((uint8 *)pMemAlign - (uint8 *)pMem);
-        int32 alignedSize = (int32)((uint8 *)pMem - (uint8 *)pMemAlign + pBlock->blockSize);
+        int32 alignedSize = (int32)((uint8 *)pMem + pBlock->blockSize - (uint8 *)pMemAlign);
         uint8 *pNewMem = (uint8 *)GetMemPtrFromHeapBlock(&pNewBlock->hb);
         int32 offset;
 
         alignedSize &= ~(align - 1);
+        if (alignedSize <= 0 || alignedSize >= pBlock->blockSize)
+        {
+            printf("ASSERT File:%s Line:%d:\n\t%s\n", "MemoryHeap.cpp", 1013, "Aligned memory is outside memory block");
+            __I_break(1);
+        }
 
         int32 id = m_id;
         m_id = pBlock->refId;
@@ -679,9 +709,11 @@ void *CMemoryHeap::MoveMemory(void *pMem, void **ppMemAlign, int32 align)
 
         memMoved += pBlock->blockSize;
 
-        Free(pMem);
+        Free(GetMemPtrFromHeapBlock(pBlock));
 
         return pNewMem;
     }
     return pMem;
 }
+
+#pragma pop

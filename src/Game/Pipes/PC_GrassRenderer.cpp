@@ -202,9 +202,9 @@ extern "C" RwBool func_0048BA10(void *pData, void **ppClusters)
         *pV2++ = pTri->V2.x;
         *pV2++ = pTri->V2.y;
         *pV2++ = pTri->V2.z;
-        // Near miss: the game's or takes the model's half first (0x48bab4: or t4,t5,t4); every form tried gives
-        // or t4,t4,t5 here, while the same form below matches
-        packed.u = (((pTri->model_id * 48) & 0x7FF) << 11) | (pTri->num_plants & 0x7FF);
+        // the model's half is a variable of its own: the game's or takes it first (0x48bab4: or t4,t5,t4)
+        RwUInt32 model = (pTri->model_id * 48) & 0x7FF;
+        packed.u = (model << 11) | (pTri->num_plants & 0x7FF);
         *pV2++ = packed.f;
 
         *pV3++ = pTri->V3.x;
