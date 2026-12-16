@@ -233,17 +233,19 @@ void func_0038E540(RxPS2AllPipeData *ps2AllPipeData)
 /* The VU layout of the node's clusters (name invented), from the clusters and buffer sizes the node was set up with
  * (PS2AllMatProcessInitData's last step): how many vertices a batch holds and how many batches a DMA tag takes for
  * strips and lists, and where each cluster goes in a batch on VU1 and in the instance data.
- * TODO(#1121): draft, the same flow (opcodes 468 of 498 in sequence; 499 instructions). The game unrolls the cluster
- * count's loop five times and ends it on a pointer compare (0x0038E7B8-0x0038E8B8): the unit is built with
- * -funroll-loops -freduce-all-givs. The line setup's stripReverse of 1 is totallyOpaque's TRUE (0x0038E72C: the
- * flag is set before the primitive tests). Left: the game has that register $t9 and sets it again before the loop,
- * the order of the third setup's two batchRound stores, register allocation (the second pass and the strip format
- * in $s1 and $s0, the cluster count in $t7) and the order of the opaque batch sizes' divisions (0x0038E914: the game
- * starts the morph batch's before the tag count's and reads batchRound again after it). */
+ * TODO(#1121): draft, 432 of 498 instructions in place (the flow and every instruction's opcode bar 5 the same;
+ * 498 instructions). The game unrolls the cluster count's loop five times and ends it on a pointer compare
+ * (0x0038E7B8-0x0038E8B8): the unit is built with -funroll-loops -freduce-all-givs. The line setup's stripReverse of
+ * 1 is totallyOpaque's TRUE (0x0038E72C: the flag is set before the primitive tests) and the game sets it again with
+ * the count before the loop (0x0038E7A4). The opaque batch sizes' tag sums are built up a term at a time (the game
+ * adds the constant to the first term, 0x0038E934), and the layout loops keep a cluster's vertex count for its size
+ * (0x0038EB80). Left: register allocation (the game has matPvtData in $t6 and the count in $t7, this the other way
+ * round: the count's priority comes out higher), the cluster count's loop doing the flag's movz before the count's
+ * increment (0x0038E7DC) and two scratch registers in the morph tag sum (0x0038E974). */
 RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
 {
     SkyResEntryFormat *format;
-    RwUInt8 numClusters = 0;
+    RwUInt8 numClusters;
     RwBool totallyOpaque = TRUE;
     RwUInt32 pass;
     RwUInt32 i;
@@ -258,15 +260,15 @@ RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
     else if (matPvtData->pipeType & (rpMESHHEADERLINELIST | rpMESHHEADERPOLYLINE))
     {
         matPvtData->strip.stripReverse = 1;
-        matPvtData->strip.batchRound = 4;
         matPvtData->list.batchRound = 4;
+        matPvtData->strip.batchRound = 4;
         matPvtData->list.stripReverse = 0;
     }
     else
     {
         matPvtData->list.stripReverse = 0;
-        matPvtData->strip.batchRound = 4;
         matPvtData->list.batchRound = 4;
+        matPvtData->strip.batchRound = 4;
         matPvtData->strip.stripReverse = 0;
     }
 
@@ -274,6 +276,8 @@ RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
     matPvtData->clinfo[CL_MAXCL].attrib = CL_V3_32 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED;
     matPvtData->clinfo[CL_MAXCL + 1].attrib = CL_V4_8 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED;
 
+    totallyOpaque = TRUE;
+    numClusters = 0;
     for (i = 0; i < CL_MAXCL; i++)
     {
         if (!(matPvtData->clinfo[i].attrib & CL_ATTRIB_REQUIRED))
@@ -304,20 +308,27 @@ RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
         if (totallyOpaque)
         {
             RwInt32 batchSize;
+            RwInt32 qw;
+            RwInt32 morphQw;
 
-            format->batchSize = format->maxInputSize / numClusters / format->batchRound * format->batchRound;
+            format->batchSize = format->batchRound * (format->maxInputSize / numClusters / format->batchRound);
             if (format->batchSize < format->batchRound)
                 return FALSE;
             batchSize = format->batchSize;
-            format->batchesPerTag = 0xFFFF / ((batchSize * 4 >> 1) + 5 + ((batchSize + 3) >> 2) +
-                                              ((batchSize * 3 + 15) >> 4));
+            qw = (batchSize * 4 >> 1) + 5;
+            qw += (batchSize + 3) >> 2;
+            qw += (batchSize * 3 + 15) >> 4;
+            format->batchesPerTag = 0xFFFF / qw;
 
             format->morphBatchSize =
-                format->maxInputSize / (numClusters + 2) / format->batchRound * format->batchRound;
+                format->batchRound * (format->maxInputSize / (numClusters + 2) / format->batchRound);
             batchSize = format->morphBatchSize;
-            format->morphBatchesPerTag =
-                0xFFFF / ((batchSize * 4 >> 1) + 7 + ((batchSize + 3) >> 2) + ((batchSize * 3 + 15) >> 4) +
-                          ((batchSize * 3 + 3) >> 2) + ((batchSize * 3 + 15) >> 4));
+            morphQw = (batchSize * 4 >> 1) + 7;
+            morphQw += (batchSize + 3) >> 2;
+            morphQw += (batchSize * 3 + 15) >> 4;
+            morphQw += (batchSize * 3 + 3) >> 2;
+            morphQw += (batchSize * 3 + 15) >> 4;
+            format->morphBatchesPerTag = 0xFFFF / morphQw;
         }
         else
         {
@@ -328,9 +339,9 @@ RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
             format->batchesPerTag = 1;
 
             format->morphBatchSize = format->maxInputSize / (numClusters + 2) - format->stripReverse;
-            format->morphBatchesPerTag = 1;
             format->morphBatchSize =
                 format->stripReverse + format->batchRound * (format->morphBatchSize / format->batchRound);
+            format->morphBatchesPerTag = 1;
         }
 
         /* a batch's size on VU1 */
@@ -381,31 +392,33 @@ RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
                 format->fieldRec[i].vuoffset = vuoffset;
                 if (matPvtData->clinfo[i].attrib & CL_ATTRIB_OPAQUE)
                 {
-                    format->fieldRec[i].numVerts = format->batchSize;
+                    RwInt32 numVerts = format->batchSize;
+
+                    format->fieldRec[i].numVerts = numVerts;
                     dataoffset += 1 + size;
                     format->fieldRec[i].dataoffset = dataoffset;
+                    format->fieldRec[i].skip = skip;
                     format->fieldRec[i].reverse = 0;
                     vuoffset++;
-                    format->fieldRec[i].skip = skip;
                     switch (i)
                     {
                     case CL_XYZ:
-                        size = (format->batchSize * 3 + 3) >> 2;
+                        size = (numVerts * 3 + 3) >> 2;
                         break;
                     case CL_XYZUV:
-                        size = format->batchSize;
+                        size = numVerts;
                         break;
                     case CL_UV:
-                        size = (format->batchSize * 2 + 3) >> 2;
+                        size = (numVerts * 2 + 3) >> 2;
                         break;
                     case CL_UV2:
-                        size = format->batchSize;
+                        size = numVerts;
                         break;
                     case CL_RGBA:
-                        size = (format->batchSize + 3) >> 2;
+                        size = (numVerts + 3) >> 2;
                         break;
                     case CL_NORMAL:
-                        size = (format->batchSize * 3 + 15) >> 4;
+                        size = (numVerts * 3 + 15) >> 4;
                         break;
                     }
                 }
@@ -413,9 +426,9 @@ RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
                 {
                     format->fieldRec[i].numVerts = 0;
                     format->fieldRec[i].dataoffset = 0;
-                    vuoffset++;
-                    format->fieldRec[i].reverse = 0;
                     format->fieldRec[i].skip = 0;
+                    format->fieldRec[i].reverse = 0;
+                    vuoffset++;
                 }
             }
             else if (matPvtData->clinfo[i].attrib & CL_ATTRIB_PLACEHOLDER)
@@ -424,8 +437,8 @@ RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
                 vuoffset++;
                 format->fieldRec[i].numVerts = 0;
                 format->fieldRec[i].dataoffset = 0;
-                format->fieldRec[i].reverse = 0;
                 format->fieldRec[i].skip = 0;
+                format->fieldRec[i].reverse = 0;
             }
         }
 
@@ -483,37 +496,39 @@ RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
                 format->fieldRec[i].vuoffset = vuoffset;
                 if (matPvtData->clinfo[i].attrib & CL_ATTRIB_OPAQUE)
                 {
-                    format->fieldRec[i].morphNumVerts = format->morphBatchSize;
+                    RwInt32 numVerts = format->morphBatchSize;
+
+                    format->fieldRec[i].morphNumVerts = numVerts;
                     dataoffset += 1 + size;
                     format->fieldRec[i].morphDataoffset = dataoffset;
+                    format->fieldRec[i].morphSkip = skip;
                     format->fieldRec[i].reverse = 0;
                     vuoffset++;
-                    format->fieldRec[i].morphSkip = skip;
                     switch (i)
                     {
                     case CL_XYZ:
-                        size = (format->morphBatchSize * 3 + 3) >> 2;
+                        size = (numVerts * 3 + 3) >> 2;
                         break;
                     case CL_XYZUV:
-                        size = format->morphBatchSize;
+                        size = numVerts;
                         break;
                     case CL_UV:
-                        size = (format->morphBatchSize * 2 + 3) >> 2;
+                        size = (numVerts * 2 + 3) >> 2;
                         break;
                     case CL_UV2:
-                        size = format->morphBatchSize;
+                        size = numVerts;
                         break;
                     case CL_RGBA:
-                        size = (format->morphBatchSize + 3) >> 2;
+                        size = (numVerts + 3) >> 2;
                         break;
                     case CL_NORMAL:
-                        size = (format->morphBatchSize * 3 + 15) >> 4;
+                        size = (numVerts * 3 + 15) >> 4;
                         break;
                     case CL_MAXCL:
-                        size = (format->morphBatchSize * 3 + 3) >> 2;
+                        size = (numVerts * 3 + 3) >> 2;
                         break;
                     case CL_MAXCL + 1:
-                        size = (format->morphBatchSize * 3 + 15) >> 4;
+                        size = (numVerts * 3 + 15) >> 4;
                         break;
                     }
                 }
@@ -521,9 +536,9 @@ RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
                 {
                     format->fieldRec[i].morphNumVerts = 0;
                     format->fieldRec[i].morphDataoffset = 0;
-                    vuoffset++;
-                    format->fieldRec[i].reverse = 0;
                     format->fieldRec[i].morphSkip = 0;
+                    format->fieldRec[i].reverse = 0;
+                    vuoffset++;
                 }
             }
             else if (matPvtData->clinfo[i].attrib & CL_ATTRIB_PLACEHOLDER)
@@ -532,8 +547,8 @@ RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
                 vuoffset++;
                 format->fieldRec[i].morphNumVerts = 0;
                 format->fieldRec[i].morphDataoffset = 0;
-                format->fieldRec[i].reverse = 0;
                 format->fieldRec[i].morphSkip = 0;
+                format->fieldRec[i].reverse = 0;
             }
         }
 
@@ -810,7 +825,9 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
  * fills (its stride from the unpack format) and the opaque clusters' unpacks in place, then the batch's ITOP and
  * MSCALF (the first) or MSCNT; a RET tag ends the chain.
  * The zero quadword after each opaque cluster is made once at the function's start (0x0038F524).
- * TODO(#1121): draft, the same flow (opcodes 352 of 496 in sequence; 494 instructions). Left: the game keeps that
+ * The unpack formats' switch has V4_32 as a case of its own (0x0038F6D8: the game's compare tree splits at V3_32, which
+ * takes seven case values; V4_32 jumps to the default, so its test goes).
+ * TODO(#1121): draft, the same flow (opcodes 358 of 496 in sequence; 498 instructions). Left: the game keeps that
  * zero quadword in $t9 where the global allocator spills it here (a 208 byte frame to the game's 192); register
  * allocation from there (the game spills matPvtData, keeps ps2AllPipeData in $fp) and the tails gcc cross-jumps
  * between the opaque cases. */
@@ -898,6 +915,7 @@ RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
                     case 0x68000000: /* V3_32 */
                         stride = 3;
                         break;
+                    case 0x6C000000: /* V4_32 */
                     default:
                         stride = 4;
                         break;

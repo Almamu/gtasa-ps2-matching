@@ -22,3 +22,4 @@ matched:
 - func_003695B0
 - skyTexCacheCloseCache
 - skyTexCacheEndFrame
+- skyTexCacheOpenCache

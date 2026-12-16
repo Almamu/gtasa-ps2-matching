@@ -9,4 +9,5 @@ matched:
 - SkyCreateFrameBufferRasters
 - SkyRasterShowRaster
 - SuspendGameGraphics__Fv
+- _rpSkyFrameBufferRastersUpdate
 - _rwSkyFindMSB

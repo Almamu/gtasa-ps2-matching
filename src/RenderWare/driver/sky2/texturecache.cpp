@@ -180,9 +180,10 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 basePointer, RwUInt32 f
 
 // Locks a raster into the top of the texture cache (uploading it there) or releases it. The cache below the locked
 // entries is flushed first, as FlushTextureCache does (without forgetting the last raster set, D_0066C310).
-// Near miss: the game's flush loop addresses the cache through a copy of its address (daddu $a3, $t1 before the loop,
-// rebuilt from its %hi after it), which also leaves the loop label unpadded; the unlock path's index and entry count
-// sit in $a2/$a3 rather than $v1/$a2. Not matched yet (#1109):
+// The locked entry's base is worked out in each arm (0x00369120, the subtraction in both, the store shared).
+// Near miss (154/181): the game's flush loop addresses the cache through a copy of its address (daddu $a3, $t1 before
+// the loop, rebuilt from its %hi after it), which also leaves the loop label unpadded; the unlock path's index and
+// entry count sit in $a2/$a3 rather than $v1/$a2. Not matched yet (#1109):
 RwBool SetRasterCacheLock(RwRaster *raster, RwBool lock)
 {
     SkyRasterExt *ext = RWPLUGINOFFSET(SkyRasterExt, raster->parent, skyRasterExt);
@@ -231,10 +232,10 @@ RwBool SetRasterCacheLock(RwRaster *raster, RwBool lock)
             entry->raster = raster;
             size = ext->nTexCacheSize;
             if (D_00601180.lastLockedEntry == static_cast<RwUInt32>(D_00667AF0))
-                base = D_00601180.base + D_00601180.size;
+                base = D_00601180.base + D_00601180.size - size;
             else
-                base = D_00601180.entries[D_00601180.lastLockedEntry].base;
-            entry->base = base - size;
+                base = D_00601180.entries[D_00601180.lastLockedEntry].base - size;
+            entry->base = base;
             D_00601180.entries[index].size = ext->nTexCacheSize;
             D_00601180.lastLockedEntry = index;
             ext->cacheEntry = &D_00601180.entries[index];
@@ -354,8 +355,8 @@ extern RwInt32 D_00667AF4;
 extern RwUInt128 D_0082A880[4];
 
 // Name inferred, as skyTexCacheCloseCache's counterpart: the cache takes the GS memory from base to base + size.
-// Near miss (47/64 words): the game stores the entry fields as here, but builds the packet's qwords in other registers
-// and stores them in another order (0x003684A4-0x003684D4), which no order of the statements reproduces
+// The upload packet's fixed qwords are stored as each is made, the GIF tag first, its halves set up beforehand
+// (0x00368490).
 extern "C" RwBool skyTexCacheOpenCache(RwInt32 base, RwInt32 size)
 {
     D_00601180.base = base;
@@ -384,15 +385,18 @@ extern "C" RwBool skyTexCacheOpenCache(RwInt32 base, RwInt32 size)
 
     {
         RwUInt128 texflush, trxpos, trxdir, giftag;
+        u_long tmp, tmp1;
 
-        MAKE128(texflush, SCE_GS_TEXFLUSH, 0);
-        MAKE128(trxpos, SCE_GS_TRXPOS, 0);
-        MAKE128(trxdir, SCE_GS_TRXDIR, 0);
-        MAKE128(giftag, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(5, 1, 0, 0, 0, 1));
-        D_0082A880[0] = texflush;
-        D_0082A880[1] = trxpos;
-        D_0082A880[2] = trxdir;
+        tmp = SCE_GIF_SET_TAG(5, 1, 0, 0, 0, 1);
+        tmp1 = SCE_GIF_PACKED_AD;
+        MAKE128(giftag, tmp1, tmp);
         D_0082A880[3] = giftag;
+        MAKE128(texflush, SCE_GS_TEXFLUSH, 0);
+        D_0082A880[0] = texflush;
+        MAKE128(trxpos, SCE_GS_TRXPOS, 0);
+        D_0082A880[1] = trxpos;
+        MAKE128(trxdir, SCE_GS_TRXDIR, 0);
+        D_0082A880[2] = trxdir;
     }
 
     return TRUE;
@@ -586,7 +590,7 @@ extern "C" void func_003695B0(RwRaster *raster)
 extern "C" void SyncDCache(void *start, void *end);
 
 // Builds the DMA chain that uploads size bytes from address to the GS in IMAGE transfers of at most 0x7FEE quadwords,
-// in the 64-byte aligned buffer.
+// in the 64-byte aligned buffer. The CNT quadword's halves are set up beforehand, its tag first (0x00369AF8).
 // TODO(#1109): near-miss (the same loop, 106 instructions to the original's 109). EOP and the REF id are shifted at run
 // time (0x00369B80-0x00369B8C), so they are set per chunk (the identical arms, as func_00367258's, TODO(#1502)). Left:
 // the game keeps persistent in $s3 across the loop (0x00369B2C) though nothing reads it, and with it the cnt tag in
@@ -604,7 +608,9 @@ extern "C" void *func_00369AC8(void *buffer, RwUInt32 address, long size, RwUInt
     RwUInt128 cnt;
     RwInt32 i;
 
-    MAKE128(cnt, (u_long)0x50000001 << 32, 0x10000001);
+    tmp = 0x10000001;
+    tmp1 = (u_long)0x50000001 << 32;
+    MAKE128(cnt, tmp1, tmp);
 
     for (i = 0; i < (total + 0x7FED) / 0x7FEE; i++)
     {
@@ -870,12 +876,22 @@ extern RwUInt128 *D_0066C274;
 extern const RwInt32 D_0064F4C8[]; // a palette's width in the CLUT by depth - 1
 extern const RwInt32 D_0064F4E8[]; // and its height
 
+// A quadword's parts (the SDK samples' QWdata): the prebuilt chain's address fixes read the quadword's halves through
+// it, which (an access through a union aliasing anything) keeps them behind the copies before them (0x003676E8).
+typedef union
+{
+    u_long128 ul128;
+    u_long ul64[2];
+    u_int ui32[4];
+} QWdata;
+
 // Uploads a raster to the GS memory at address: through the DMA chain the raster brings (a native texture's), or level
 // by level through upload chains (kept with the raster when its pixels are, func_00366BB0) or copied row by row
-// (name invented). The copy loops are unrolled (-funroll-loops, 0x00367668).
-// TODO(#1121): draft (570 instructions to the original's 580, the same flow; opcodes 437 in sequence). Left: register
+// (name invented). The copy loops are unrolled (-funroll-loops, 0x00367668); the palette's copies load their
+// quadwords before storing them (0x00367860).
+// TODO(#1121): draft (572 instructions to the original's 580, the same flow; opcodes 493 in sequence). Left: register
 // allocation: the game keeps the raster in $fp and the levels' upload chain pointers on the stack (0x00367AF0), ours
-// spills the raster; the prebuilt chain's loop schedule.
+// spills the raster; the prebuilt chain's loop schedule (the game keeps its pointer increments after the copies).
 extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
@@ -905,7 +921,7 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
 
             *pkt++ = *src++;
             *pkt++ = *src++;
-            MAKE128(ltmp, ((u_long *)src)[1], ((u_long *)src)[0] + offset);
+            MAKE128(ltmp, ((QWdata *)src)->ul64[1], ((QWdata *)src)->ul64[0] + offset);
             *pkt++ = ltmp;
             src++;
             *pkt++ = *src++;
@@ -924,32 +940,47 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
             palSize -= 0x50;
 
             palette = (RwUInt128 *)raster->palette;
-            if ((RwUInt32)palSize < 0x40)
-            {
-                *pkt++ = palette[0];
-                *pkt++ = palette[1];
-            }
-            else
+            if ((RwUInt32)palSize >= 0x40)
             {
                 while (palSize)
                 {
-                    *pkt++ = *palette++;
-                    *pkt++ = *palette++;
-                    *pkt++ = *palette++;
-                    *pkt++ = *palette++;
+                    RwUInt128 q0 = *palette++;
+                    RwUInt128 q1 = *palette++;
+                    RwUInt128 q2 = *palette++;
+                    RwUInt128 q3 = *palette++;
+
+                    *pkt++ = q0;
+                    *pkt++ = q1;
+                    *pkt++ = q2;
+                    *pkt++ = q3;
                     palSize -= 0x40;
                 }
+            }
+            else
+            {
+                RwUInt128 q0 = palette[0];
+                RwUInt128 q1 = palette[1];
+
+                *pkt++ = q0;
+                *pkt++ = q1;
             }
         }
 
         {
             RwUInt128 ltmp;
+            u_long tmp, tmp1;
 
-            MAKE128(ltmp, (u_long)0x50000002 << 32, 0x10000002);
+            tmp = 0x10000002;
+            tmp1 = (u_long)0x50000002 << 32;
+            MAKE128(ltmp, tmp1, tmp);
             *pkt++ = ltmp;
-            MAKE128(ltmp, 0xE, ((u_long)0x10000000 << 32) | 0x8001);
+            tmp = ((u_long)0x10000000 << 32) | 0x8001;
+            tmp1 = 0xE;
+            MAKE128(ltmp, tmp1, tmp);
             *pkt++ = ltmp;
-            MAKE128(ltmp, 0x7F, 0);
+            tmp = 0;
+            tmp1 = 0x7F;
+            MAKE128(ltmp, tmp1, tmp);
             *pkt++ = ltmp;
         }
         D_0066C274 = pkt;

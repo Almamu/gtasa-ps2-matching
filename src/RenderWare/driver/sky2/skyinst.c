@@ -963,7 +963,9 @@ extern RwReal D_00663240;
 /* Sets up the VU1 batch header's camera qwords (name invented; the camera begin update calls it, 0x00351234): the
  * near and far planes, the frame buffer's size, the z scale and shift, the raster's offset on the GS's 4096x4096
  * drawing plane, the fog range, the guard band clip planes and the projection, perspective or parallel.
- * Not matched yet (80/189 words): the code is the game's, the order its stores and loads are scheduled in isn't */
+ * Not matched yet (93/190 words): the code is the game's, the order its stores and loads are scheduled in isn't. The
+ * game subtracts the parent's half size less 2048 as it stands (0x003667AC, an addiu of -2048), where gcc folds the
+ * 2048 into the offset here; a statement of its own for it gives that but schedules the rest worse (62/190). */
 void func_003666D0(RwCamera *camera)
 {
     RwRaster *raster = camera->frameBuffer;
@@ -971,9 +973,9 @@ void func_003666D0(RwCamera *camera)
     RwInt32 halfWidth, halfHeight, offset;
     RwReal recipDepth;
 
-    QWFLOATS(D_00601050)[0] = QWFLOATS(D_00601050)[1] = QWFLOATS(D_00601050)[3] = QWFLOATS(D_00601050)[2] =
+    QWFLOATS(D_00601050)[0] = QWFLOATS(D_00601050)[1] = QWFLOATS(D_00601050)[2] = QWFLOATS(D_00601050)[3] =
         camera->nearPlane;
-    QWFLOATS(D_00601060)[0] = QWFLOATS(D_00601060)[1] = QWFLOATS(D_00601060)[3] = QWFLOATS(D_00601060)[2] =
+    QWFLOATS(D_00601060)[0] = QWFLOATS(D_00601060)[1] = QWFLOATS(D_00601060)[2] = QWFLOATS(D_00601060)[3] =
         camera->farPlane;
     QWFLOATS(D_00601080)[0] = (RwReal)raster->width;
     QWFLOATS(D_00601080)[1] = (RwReal)raster->height;
@@ -1009,6 +1011,7 @@ void func_003666D0(RwCamera *camera)
         QWFLOATS(D_00601070)[2] = -255.0f / (D_0066C364 - camera->fogPlane);
     }
 
+    recipDepth = 1.0f / (camera->farPlane - camera->nearPlane);
     QWFLOATS(D_00601010)[0] = D_00663240 - (RwReal)(D_006679F8->width >> 1);
     QWFLOATS(D_00601020)[0] = D_00663240 - (RwReal)(D_006679F8->height >> 1);
     QWFLOATS(D_00601030)[0] = (RwReal)((D_006679F8->width >> 1) + 5);
@@ -1017,7 +1020,6 @@ void func_003666D0(RwCamera *camera)
     QWFLOATS(D_00601020)[1] = 1.0f / QWFLOATS(D_00601020)[0];
     QWFLOATS(D_00601030)[1] = 1.0f / QWFLOATS(D_00601030)[0];
     QWFLOATS(D_00601040)[1] = 1.0f / QWFLOATS(D_00601040)[0];
-    recipDepth = 1.0f / (camera->farPlane - camera->nearPlane);
     QWFLOATS(D_00601010)[3] = camera->farPlane;
     QWFLOATS(D_00601020)[3] = camera->nearPlane;
     QWFLOATS(D_00601030)[3] = camera->farPlane;
