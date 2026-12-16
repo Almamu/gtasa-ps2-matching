@@ -328,19 +328,20 @@ union CarFxDmaPacket
 
 // Sends the skinned atomic's bone matrices to VU1 memory at vuAddr: a DMA CNT tag with STCYCL 4/4 and an UNPACK
 // V4-32 of the matrices, then the matrices themselves (0x0050FE30's last call). Name invented. The packet's open is
-// tested as a byte (0x0050FBD4). Not matched yet: the tag's words are computed and stored in another order (the game
-// starts with the CNT tag's count, 0x0050FBDC, and stores the STCYCL word first) and the open's result is masked in
-// v0, not v1
-void UploadCarFxBoneMatrices(const RwMatrix *pMatrices, RwInt32 numMatrices, RwUInt32 vuAddr)
+// a byte, masked in v0 and left there for the return (0x0050FBD4); the caller ignores it. Not matched yet: the tag's
+// words are computed and stored in another order (the game starts with the CNT tag's count, 0x0050FBDC, and stores
+// the STCYCL word first)
+RwBool8 UploadCarFxBoneMatrices(const RwMatrix *pMatrices, RwInt32 numMatrices, RwUInt32 vuAddr)
 {
     RwInt32 numQW = numMatrices * 4;
-    if ((RwBool8)func_0034E968(0, numQW + 2))
+    RwBool8 bOpened = func_0034E968(0, numQW + 2);
+    if (bOpened)
     {
         CarFxDmaPacket packet;
         packet.word[0] = numQW | 0x10000000L;
         packet.word[1] = 0;
         packet.word[2] = 0x01000404;
-        packet.word[3] = (long)vuAddr | 0x6C000000 | ((numQW & 0xFF) << 16);
+        packet.word[3] = (((numQW & 0xFF) << 16) | 0x6C000000L) | (long)vuAddr;
         RwUInt128 *pDma = D_0066C270;
         *pDma++ = packet.qword;
         for (RwInt32 i = 0; i < numMatrices; i++)
@@ -357,6 +358,7 @@ void UploadCarFxBoneMatrices(const RwMatrix *pMatrices, RwInt32 numMatrices, RwU
         }
         D_0066C270 = pDma;
     }
+    return bOpened;
 }
 
 void SetSkinnedAtomicClipMode(RpAtomic *atomic, RwInt32 *clipMode);

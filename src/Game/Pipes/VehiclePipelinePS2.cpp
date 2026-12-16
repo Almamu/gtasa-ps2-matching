@@ -369,9 +369,8 @@ extern RwTexture *gDirtTexture;
 // The vehicle material pipeline's bridge callback (CVCarPipe, the fourth callback of the material template at
 // 0x008A2EC0): EnvMapBridgeCallBack's colours and base texture, with the dirt level, without the environment and
 // specular maps; VU1 gets the texture's TEX0 and TEX2, then the rest is RenderWare's default bridge, as the car
-// pipeline's (CarFXRenderer.cpp's) has it. Name invented. Not matched yet: the dirt branch's registers, as in
-// EnvMapBridgeCallBack (the game keeps the dirt level in t0, 0x004FFF50), and gDirtTexture's (a0 in the game,
-// 0x004FFF2C)
+// pipeline's (CarFXRenderer.cpp's) has it. Name invented. The dirt texture and the dirt level are each read into a
+// variable first, as EnvMapBridgeCallBack has them (the game's registers, a0 at 0x004FFF2C and t0 at 0x004FFF50)
 RwBool CVehiclePipelinePS2::BridgeCallBack(RxPS2AllPipeData *pData)
 {
     RpAtomic *pAtomic = (RpAtomic *)pData->sourceObject;
@@ -434,12 +433,13 @@ colourDone:
         GetRasterTex0(pTexture->raster, &tex0High, &tex0Low);
         tex0 = ((RwUInt64)tex0High << 32) | tex0Low;
         tex2 = tex0;
-        if (pTexture == gDirtTexture)
+        RwTexture *pDirtTexture = gDirtTexture;
+        if (pTexture == pDirtTexture)
         {
             RwUInt64 *pTex2 = &tex2;
-            RwInt32 cbp = CCarFXRenderer::ms_nDirtLevel;
+            RwUInt64 cbp = CCarFXRenderer::ms_nDirtLevel & 0x1F;
             *pTex2 &= ~((RwUInt64)0x1F << 56);
-            *pTex2 |= (RwUInt64)(cbp & 0x1F) << 56;
+            *pTex2 |= cbp << 56;
             RwUInt64 cld = 0;
             *pTex2 &= ~((RwUInt64)0x7 << 61);
             *pTex2 |= cld << 61;
@@ -507,9 +507,9 @@ colourDone:
 // then uploads the base texture with the dirt level, the environment and specular maps, and VU1's light and
 // environment-map matrices. The rest is RenderWare's default bridge, as the building pipelines' have it. Name
 // invented. TEX2's CLUT offset (the dirt level) and CLUT load control are each cleared, stored, then or'ed in and
-// stored again, and the 0 or'ed into CLD is shifted at run time (0x5070F8): a value in a variable, not a constant.
-// Not matched yet: the dirt branch's registers (the game keeps the dirt level in t0, 0x005070C0, and the TEX2 it
-// masks in a2) and envTranslation's stack slot (0x1B0 in the game, 0x507390) differ.
+// stored again, and the 0 or'ed into CLD is shifted at run time (0x5070F8): a value in a variable, not a constant,
+// as the dirt level is a 64-bit variable (t0, 0x005070C0). The environment map's translation and scale are one
+// 16-byte object (0x1B0 and 0x1B8, with 0x1C0 left free below TEX2's slot, 0x507390).
 RwBool CVehiclePipelinePS2::EnvMapBridgeCallBack(RxPS2AllPipeData *pData)
 {
     RpAtomic *pAtomic = (RpAtomic *)pData->sourceObject;
@@ -586,12 +586,13 @@ colourDone:
         GetRasterTex0(pTexture->raster, &tex0High, &tex0Low);
         tex0 = ((RwUInt64)tex0High << 32) | tex0Low;
         tex2 = tex0;
-        if (pTexture == gDirtTexture)
+        RwTexture *pDirtTexture = gDirtTexture;
+        if (pTexture == pDirtTexture)
         {
             RwUInt64 *pTex2 = &tex2;
-            RwInt32 cbp = CCarFXRenderer::ms_nDirtLevel;
+            RwUInt64 cbp = CCarFXRenderer::ms_nDirtLevel & 0x1F;
             *pTex2 &= ~((RwUInt64)0x1F << 56);
-            *pTex2 |= (RwUInt64)(cbp & 0x1F) << 56;
+            *pTex2 |= cbp << 56;
             RwUInt64 cld = 0;
             *pTex2 &= ~((RwUInt64)0x7 << 61);
             *pTex2 |= cld << 61;
@@ -664,11 +665,11 @@ colourDone:
         RwUInt128 *pDma;
         RwUInt64 tmp, tmp1;
         RwUInt128 ltmp;
+        // the environment map's translation, then its scale: one qword for VU1
+        RwV2d envTransform[2];
         RwMatrix envMatrix;
         RwMatrix lightMatrix;
         RwV4d lightDirection;
-        RwV2d envTranslation;
-        RwV2d envScale;
         VehicleEnvMapDmaPacket packet;
         RwReal shininess = pEnvData->GetfShininess();
         RwReal lightingMult = CCustomCarEnvMapPipeline::m_EnvMapLightingMult;
@@ -686,8 +687,8 @@ colourDone:
                 GetEnvMapMatrix(pData, D_0066C760, &D_00864730, &envMatrix);
                 const RwReal spacingX = 50.0f * pEnvData->GetfEnvTransSclX();
                 const RwReal spacingY = 50.0f * pEnvData->GetfEnvTransSclY();
-                envTranslation.x = -((envMatrix.pos.x - spacingX * (RwInt32)(envMatrix.pos.x / spacingX)) / spacingX);
-                envTranslation.y = -((envMatrix.pos.y - spacingY * (RwInt32)(envMatrix.pos.y / spacingY)) / spacingY);
+                envTransform[0].x = -((envMatrix.pos.x - spacingX * (RwInt32)(envMatrix.pos.x / spacingX)) / spacingX);
+                envTransform[0].y = -((envMatrix.pos.y - spacingY * (RwInt32)(envMatrix.pos.y / spacingY)) / spacingY);
             }
             else if (bEnvMap2)
             {
@@ -697,11 +698,11 @@ colourDone:
                 else
                 {
                     GetEnvMapMatrix(pData, D_0066C770, &D_00864770, &envMatrix);
-                    GetEnvMapTranslation(pData, &envMatrix, pEnvData, pAtomicData, &envTranslation);
+                    GetEnvMapTranslation(pData, &envMatrix, pEnvData, pAtomicData, &envTransform[0]);
                 }
             }
-            envScale.x = pEnvData->GetfEnvScaleX();
-            envScale.y = pEnvData->GetfEnvScaleY();
+            envTransform[1].x = pEnvData->GetfEnvScaleX();
+            envTransform[1].y = pEnvData->GetfEnvScaleY();
             if (bSpecular)
             {
                 GetCameraSpaceEnvMapLighting(pData, &lightMatrix, &lightDirection);
@@ -784,8 +785,8 @@ colourDone:
         tmp1 = ((RwUInt64)*(RwUInt32 *)&shininess << 32) | *(RwUInt32 *)&envMatrix.at.z;
         MAKE128(ltmp, tmp1, tmp);
         *pDma++ = ltmp;
-        tmp1 = *(RwUInt64 *)&envScale;
-        tmp = *(RwUInt64 *)&envTranslation;
+        tmp1 = *(RwUInt64 *)&envTransform[1];
+        tmp = *(RwUInt64 *)&envTransform[0];
         MAKE128(ltmp, tmp1, tmp);
         *pDma++ = ltmp;
 

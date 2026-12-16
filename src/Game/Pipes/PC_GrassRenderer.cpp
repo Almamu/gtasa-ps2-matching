@@ -4,6 +4,7 @@
 // the original's file works out Camera.h and handlingMgr.h's constants at startup (850800-8508a0, #383)
 #include "../Core/Camera.h"
 #include "../Vehicles/handlingMgr.h"
+#include "MBR/PS2BuildingBridge.h"
 
 // The main PS2 initializer sets the grass camera position to zero at 0x0065A5C0.
 CVector CGrassRenderer::m_vecCameraPos(0.0f, 0.0f, 0.0f);
@@ -233,4 +234,48 @@ extern "C" RwBool func_0048BA10(void *pData, void **ppClusters)
 
     gGrassTriangles = pTri;
     return TRUE;
+}
+
+// The grass material pipeline's bridge callback (the overlay's plant pipeline setup sets it as callback 4): the
+// grass's own constants when there are plant models, then RenderWare's default bridge (PS2BuildingBridge.h) with an
+// alpha test of its own and the VU1 code gGrassTextureIndex picks. Real name unknown. Not matched yet: the game keeps
+// the alpha test's fields as 64-bit constants (daddiu, 0x0048BE78) with the destination test's bits unextended, and
+// takes ate's 1 apart from numExtraQW's
+extern "C" RwBool func_0048BD10(RxPS2AllPipeData *pData)
+{
+    if (gGrassPlantModels)
+        CGrassRenderer::WriteSetupPacket((const PS2GrassMesh *)gGrassPlantModels);
+
+    BuildingBridgeTexture(pData);
+
+    // the alpha test (TEST_1's low half): pass where alpha >= 0x3F, else write the colour only; no destination alpha
+    // test. The game ors each field in at run time, the destination test's first (0x0048BE8C)
+    {
+        RwInt16 dest = 0;
+        RwUInt32 ate = 1, atst = 5 << 1, aref = 0x3F << 4, afail = 3 << 12;
+        skyTest_1 = (skyTest_1 & ~0xFFFFL) | ((((dest & 1) << 15) | ((dest & 1) << 14) | afail | aref | atst | ate) & 0xFFFF);
+    }
+
+    // start the VIF uploads
+    {
+        RwUInt32 numInitialQW = 15;
+        RwUInt32 numExtraQW = 1;
+        func_0034E968(0, numInitialQW + 2 + numExtraQW);
+        if (numInitialQW)
+        {
+            RwUInt128 ltmp;
+            RwUInt64 tmp = (1 << 28) | (RwUInt64)numInitialQW;
+            MAKE128(ltmp, 0L, tmp);
+            ADD_TO_PKT(ltmp);
+        }
+    }
+
+    BuildingBridgeMaterial(pData);
+    BuildingBridgeClipping(pData);
+    pData->vu1CodeIndex = gGrassTextureIndex;
+    BuildingBridgeCode(pData);
+    // counted as cleared once already, so that BuildingBridgeEnd's count never asks for the instance data's clear
+    PS2AllResEntryHeader *pHeader = (PS2AllResEntryHeader *)(*pData->cacheEntryRef + 1);
+    pHeader->clrCnt = 1;
+    return BuildingBridgeEnd(pData);
 }
