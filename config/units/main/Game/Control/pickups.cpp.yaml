@@ -10,6 +10,8 @@ matched:
 - DoCollectableEffects__8CPickupsFP7CEntity
 - DoMineEffects__8CPickupsFP7CEntity
 - DoMoneyEffects__8CPickupsFP7CEntity
+- DoPickUpEffects__8CPickupsFP7CEntity
+- ExtractAmmoFromPickup__7CPickupFP10CPlayerPed
 - FindPickUpForThisObject__8CPickupsFP7CObject
 - FindStringForTextIndex__7CPickupFi
 - FindTextIndexForString__7CPickupFPc
@@ -27,6 +29,7 @@ matched:
 - ModelForWeapon__8CPickupsF11eWeaponType
 - PassTime__8CPickupsFUi
 - PedCanPickUpPickUp__4CPedFv
+- PickUpShouldBeInvisible__7CPickupFv
 - PickedUpHorseShoe__8CPickupsFv
 - PickedUpOyster__8CPickupsFv
 - PictureTaken__8CPickupsFv
@@ -41,6 +44,7 @@ matched:
 - RenderPickUpText__8CPickupsFv
 - TestForPickupsInBubble__8CPickupsF7CVectorf
 - UpdateMoneyPerDay__8CPickupsFiUs
+- Update__7CPickupFP10CPlayerPedP8CVehiclei
 - Update__8CPickupsFv
 - __sinit_pickups.cpp
 constants:
@@ -57,3 +61,11 @@ constants:
   PictureTaken__8CPickupsFv+0x648: 0x00667418
   PictureTaken__8CPickupsFv+0x6b8: 0x00667420
   RenderPickUpText__8CPickupsFv+0x48: 0x00667410
+  Update__7CPickupFP10CPlayerPedP8CVehiclei+0x374: 0x0064D980
+  Update__7CPickupFP10CPlayerPedP8CVehiclei+0x146c: 0x006673E0
+  Update__7CPickupFP10CPlayerPedP8CVehiclei+0x149c: 0x006673E8
+  Update__7CPickupFP10CPlayerPedP8CVehiclei+0x14cc: 0x006673F0
+  Update__7CPickupFP10CPlayerPedP8CVehiclei+0x1f78: 0x006673F8
+  Update__7CPickupFP10CPlayerPedP8CVehiclei+0x2014: 0x00667400
+  Update__7CPickupFP10CPlayerPedP8CVehiclei+0x2128: 0x00667408
+  aWeaponDisplay: 0x005FF9C0

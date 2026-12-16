@@ -50,7 +50,7 @@ float gMaxYInOccluder;
 // (3b65a0). ProcessLineSegment and ProcessOneOccluder use the one without the scales
 inline bool CalcScreenCoors(const COccVector &In, COccVector *pResult, float *pScaleX, float *pScaleY)
 {
-    *pResult = TheCamera.GetViewMatrix() * In;
+    *pResult = COccVector(TheCamera.GetViewMatrix() * In);
 
     if (pResult->z > 1.0f)
     {
@@ -290,11 +290,12 @@ bool COccluder::ProcessLineSegment(Int32 Pnt1, Int32 Pnt2, CActiveOccluder *pAct
     gMaxYInOccluder = CMaths::Max(gMaxYInOccluder, CoorsPoint1OnScreen.y);
     gMaxYInOccluder = CMaths::Max(gMaxYInOccluder, CoorsPoint2OnScreen.y);
 
-    DeltaX = CoorsPoint2OnScreen.x - CoorsPoint1OnScreen.x;
-    DeltaY = CoorsPoint2OnScreen.y - CoorsPoint1OnScreen.y;
-
+    // the base ahead of the delta on the PS2 (its loads, 3b42b8)
     BaseX = CoorsPoint1OnScreen.x;
     BaseY = CoorsPoint1OnScreen.y;
+
+    DeltaX = CoorsPoint2OnScreen.x - CoorsPoint1OnScreen.x;
+    DeltaY = CoorsPoint2OnScreen.y - CoorsPoint1OnScreen.y;
 
     if (!IsPointInsideLine(BaseX, BaseY, DeltaX, DeltaY, gCenterOnScreen.x, gCenterOnScreen.y, 0.0f))
     {

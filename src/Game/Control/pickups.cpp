@@ -353,8 +353,15 @@ eWeaponType CPickups::WeaponForModel(Int32 MI)
     // the jetpack's model, tested before -1 here, where Android tests it inside
     if (MI == MODEL_JETPACK)
         return WEAPONTYPE_LAST_WEAPONTYPE;
-    if (MI != -1)
+    // -1 is a switch's case on the PS2: its default leaves a label at the model lookup (the alignment nop at 0x2DC27C),
+    // and with the switch inlined, Metrowerks leaves the callers' fall-through delay slots empty (each model test's,
+    // the weapon type going in the following branch's slot, 0x2DC230), as ExtractAmmoFromPickup,
+    // PickUpShouldBeInvisible, DoPickUpEffects and CPickup::Update show (#1436); an if gives filled ones
+    switch (MI)
     {
+    case -1:
+        break;
+    default:
         pModelInfo = CModelInfo::GetModelInfo(MI);
         if (pModelInfo->GetModelType() == MI_TYPE_WEAPON)
             return (eWeaponType)((CWeaponModelInfo *)pModelInfo)->GetWeaponInfo();
@@ -443,13 +450,16 @@ bool CPickup::Update(CPlayerPed *pPlayerPed, CVehicle *pPlayerVehicle, Int32 Pla
     if (pObject)
         pObject->SetPosition(GetCoors());
 
-    if (Type == PICKUP_ASSET_REVENUE)
+    // a switch on the PS2: its one case's test branches over the jump past it (0x2D9F20)
+    switch (Type)
+    {
+    case PICKUP_ASSET_REVENUE:
     {
         UInt32 TimeExpired = CTimer::GetTimeInMilliseconds() - RegenerationTime;
         RegenerationTime = CTimer::GetTimeInMilliseconds();
 
         if ((FindPlayerCoors() - GetCoors()).Magnitude() > 10.0f)
-            CurrentValue += (MoneyPerDay * TimeExpired) / 1440000.0f;
+            CurrentValue += (TimeExpired * MoneyPerDay) / 1440000.0f;
 
         CurrentValue = CMaths::Min(CurrentValue, MonetaryValue);
         if (pObject)
@@ -459,6 +469,8 @@ bool CPickup::Update(CPlayerPed *pPlayerPed, CVehicle *pPlayerVehicle, Int32 Pla
             else
                 pObject->ObjectMessageAmount = CurrentValue / 5.0f;
         }
+        break;
+    }
     }
 
     if (State == PUSTATE_ON)
@@ -633,11 +645,8 @@ bool CPickup::Update(CPlayerPed *pPlayerPed, CVehicle *pPlayerVehicle, Int32 Pla
                     }
                 }
 
+                // the PS2 has no test of a disabled pad on the jetpack here (0x2DAF10)
                 if (pObject->m_nObjectFlags.bDoPreRenderButDontRender)
-                    bPickedUp = false;
-
-                if (pPlayerPed->GetPadFromPlayer() && pPlayerPed->GetPadFromPlayer()->IsDisabled() &&
-                    pObject->GetModelIndex() == MODEL_JETPACK)
                     bPickedUp = false;
 
                 if (bPickedUp)
@@ -650,27 +659,39 @@ bool CPickup::Update(CPlayerPed *pPlayerPed, CVehicle *pPlayerVehicle, Int32 Pla
                     {
                         eWeaponType weaponType = CPickups::WeaponForModel(pObject->GetModelIndex());
 
-                        if (weaponType >= 0 && weaponType < WEAPONTYPE_LAST_WEAPONTYPE)
+                        // the range tested again for the else (0x2DB0A8)
+                        if (weaponType >= 0 && weaponType < WEAPONTYPE_LAST_WEAPONTYPE && CDarkel::FrenzyOnGoing())
                         {
-                        if (CDarkel::FrenzyOnGoing())
-                        {
-                            bHelpMessageDisplayed = false;
                             bPickedUp = false;
+                            bHelpMessageDisplayed = false;
                         }
-                        else if (weaponType != WEAPONTYPE_UNARMED)
+                        else if (weaponType >= 0 && weaponType < WEAPONTYPE_LAST_WEAPONTYPE &&
+                                 weaponType != WEAPONTYPE_UNARMED)
                         {
                             Int32 Slot = CWeaponInfo::GetWeaponInfo(weaponType, WEAPONSKILL_STD)->m_nWeaponSlot;
                             Int32 PlayersWeaponInSlot = pPlayerPed->m_WeaponSlots[Slot].m_eWeaponType;
 
                             if (PlayersWeaponInSlot != weaponType)
                             {
-                                if (CStreaming::HasModelLoaded(pObject->GetModelIndex()) != true)
+                                if (!CStreaming::HasModelLoaded(pObject->GetModelIndex()))
                                 {
                                     bPickedUp = false;
                                 }
-                                else if (PlayersWeaponInSlot != WEAPONTYPE_UNARMED &&
-                                         (pPlayerPed->m_WeaponSlots[Slot].m_nAmmoTotal != 0 ||
-                                          CWeapon::WeaponGroupSharesAmmo(Slot)))
+                                // the PS2 has this arm first, under the opposite test (0x2DB130)
+                                else if (PlayersWeaponInSlot == WEAPONTYPE_UNARMED ||
+                                         (pPlayerPed->m_WeaponSlots[Slot].m_nAmmoTotal == 0 &&
+                                          !CWeapon::WeaponGroupSharesAmmo(Slot)))
+                                {
+                                    if (CTimer::GetTimeInMilliseconds() -
+                                                pPlayerPed->GetPlayerData()->m_LastTimeFiring <
+                                            1500 ||
+                                        !CPickups::PlayerCanPickUpThisWeaponTypeAtThisMoment(weaponType))
+                                    {
+                                        bPickedUp = false;
+                                        CPickups::PlayerOnWeaponPickup = 6;
+                                    }
+                                }
+                                else
                                 {
                                     CPickups::PlayerOnWeaponPickup = 6;
 
@@ -719,19 +740,7 @@ bool CPickup::Update(CPlayerPed *pPlayerPed, CVehicle *pPlayerVehicle, Int32 Pla
                                         1500)
                                         bPickedUp = false;
                                 }
-                                else
-                                {
-                                    if (CTimer::GetTimeInMilliseconds() -
-                                                pPlayerPed->GetPlayerData()->m_LastTimeFiring <
-                                            1500 ||
-                                        !CPickups::PlayerCanPickUpThisWeaponTypeAtThisMoment(weaponType))
-                                    {
-                                        CPickups::PlayerOnWeaponPickup = 6;
-                                        bPickedUp = false;
-                                    }
-                                }
                             }
-                        }
                         }
                     }
                 }
@@ -746,7 +755,7 @@ bool CPickup::Update(CPlayerPed *pPlayerPed, CVehicle *pPlayerVehicle, Int32 Pla
                          FindPlayerPed(0)->GetPlayerWanted()->m_WantedLevel == WANTED_CLEAN) ||
                         (pObject->GetModelIndex() == MI_PICKUP_KILLFRENZY &&
                          (CTheScripts::IsPlayerOnAMission() || CDarkel::FrenzyOnGoing() ||
-                          !CLocalisation::KillFrenzy())) ||
+                          CLocalisation::KillFrenzy() == false)) ||  // compared: its andi (0x2DB524)
                         (pObject->GetModelIndex() == MODEL_JETPACK && pPlayerPed->GetPedIntelligence()->GetTaskJetPack()) ||
                         (Type == PICKUP_ASSET_REVENUE && CurrentValue < 10.0f) ||
                         (Type == PICKUP_2P && CTheScripts::IsPlayerOnAMission())))
@@ -759,6 +768,8 @@ bool CPickup::Update(CPlayerPed *pPlayerPed, CVehicle *pPlayerVehicle, Int32 Pla
 
                         switch (Type)
                         {
+                        case PICKUP_IN_SHOP:  // a case of its own on the PS2 (0x2DB75C), as is the out-of-stock one
+                            break;
                         case PICKUP_ON_STREET:
                         case PICKUP_ON_STREET_SLOW:
                             if (!CPickups::GivePlayerGoodiesWithPickUpMI(pObject->GetModelIndex(), PlayerNum))
@@ -870,6 +881,8 @@ bool CPickup::Update(CPlayerPed *pPlayerPed, CVehicle *pPlayerVehicle, Int32 Pla
                             AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_PICKUP_MONEY, 0.0f, 1.0f);
                             pPlayerPed->Say(CONTEXT_GLOBAL_PICKUP_CASH, 0, 1.0f, false, false, false);
                             break;
+                        case PICKUP_IN_SHOP_OUT_OF_STOCK:
+                            break;
                         case PICKUP_ASSET_REVENUE:
                             CWorld::Players[PlayerNum].Score += CurrentValue;
                             CurrentValue = 0.0f;
@@ -885,11 +898,10 @@ bool CPickup::Update(CPlayerPed *pPlayerPed, CVehicle *pPlayerVehicle, Int32 Pla
                             break;
                         case PICKUP_PROPERTY_FORSALE:
                         {
-                            char txtLabel[8];
-                            strcpy(txtLabel, FindStringForTextIndex(TextIndex));
-                            ModifyStringLabelForControlSetting(txtLabel);
-                            CMessages::InsertNumberInString(TheText.Get(txtLabel), MonetaryValue, 0, 0, 0, 0, 0,
-                                                            gGxtString);
+                            // the PS2 changes the label in place, with no copy (0x2DBC80)
+                            ModifyStringLabelForControlSetting(FindStringForTextIndex(TextIndex));
+                            CMessages::InsertNumberInString(TheText.Get(FindStringForTextIndex(TextIndex)),
+                                                            MonetaryValue, 0, 0, 0, 0, 0, gGxtString);
                             if (!CHud::HelpMessageShown())
                                 CHud::SetHelpMessage(gGxtString, false, false, false);
 
@@ -929,7 +941,8 @@ bool CPickup::Update(CPlayerPed *pPlayerPed, CVehicle *pPlayerVehicle, Int32 Pla
                             else if (!bHelpMessageDisplayed)
                             {
                                 bHelpMessageDisplayed = true;
-                                CHud::SetHelpMessage(TheText.Get("PU_2PLN"), true, false, true);
+                                // PU_2PL on the PS2, not PU_2PLN (0x667408)
+                                CHud::SetHelpMessage(TheText.Get("PU_2PL"), true, false, true);
                             }
                             break;
                         }
@@ -997,11 +1010,7 @@ void CPickup::Remove()
     State = PUSTATE_OFF;
 }
 
-// The PS2's (0x2DC1F0) plays no pickup sound here. Not matched yet: in the inlined WeaponForModel the game leaves each
-// model test's delay slot empty and puts the weapon type in the following branch's slot (0x2DC230), where Metrowerks
-// moves it up into the test's slot; PickUpShouldBeInvisible, DoPickUpEffects and CPickup::Update (all with that
-// inlined copy) show the same, while the out-of-line WeaponForModel fills them. No pragma or compiler version tried
-// changes it.
+// The PS2's (0x2DC1F0) plays no pickup sound here
 void CPickup::ExtractAmmoFromPickup(CPlayerPed *pPlayerPed)
 {
     eWeaponType weaponType = CPickups::WeaponForModel(pObject->GetModelIndex());
@@ -1125,6 +1134,8 @@ void CPickups::DoPickUpEffects(CEntity *pEntity)
         return;
 
     // PC leaves Index unset for the bribe, info, kill frenzy, property and save game pickups, where Android sets it to 0
+    // TODO(#1433): those arms' `bShine = false;` are dead stores standing in for whatever the PS2 has there: each keeps
+    // its own jump to the end (b with an empty delay slot, 0x2DCB8C), where empty arms share the next test's branch
     if (pEntity->GetModelIndex() == MI_PICKUP_ADRENALINE)
     {
         Index = WEAPONTYPE_LAST_WEAPONTYPE;  // the first slot past the weapons
@@ -1135,9 +1146,11 @@ void CPickups::DoPickUpEffects(CEntity *pEntity)
     }
     else if (pEntity->GetModelIndex() == MI_PICKUP_BRIBE)
     {
+        bShine = false;
     }
     else if (pEntity->GetModelIndex() == MI_PICKUP_INFO || pEntity->GetModelIndex() == MI_PICKUP_KILLFRENZY)
     {
+        bShine = false;
     }
     else if (pEntity->GetModelIndex() == MI_PICKUP_HEALTH || pEntity->GetModelIndex() == MI_PICKUP_BONUS)
     {
@@ -1145,6 +1158,7 @@ void CPickups::DoPickUpEffects(CEntity *pEntity)
     }
     else if (pEntity->GetModelIndex() == MI_PICKUP_PROPERTY)
     {
+        bShine = false;
     }
     else if (pEntity->GetModelIndex() == MI_PICKUP_PROPERTY_FORSALE)
     {
@@ -1156,6 +1170,7 @@ void CPickups::DoPickUpEffects(CEntity *pEntity)
     }
     else if (pEntity->GetModelIndex() == MI_PICKUP_SAVEGAME)
     {
+        bShine = false;
     }
     else if (pEntity->GetModelIndex() == MI_PICKUP_CLOTHES)
     {
@@ -1165,6 +1180,9 @@ void CPickups::DoPickUpEffects(CEntity *pEntity)
     {
         Index = WeaponForModel(pEntity->GetModelIndex());
     }
+
+    // never read, but the PS2 works it out and stores it (0x2DCCF8-0x2DCD5C)
+    Coors = pPickUp->GetCoors();
 
     if (((CObject *)pEntity)->m_nObjectFlags.bPickUpCostsMoney ||
         ((CObject *)pEntity)->m_nObjectFlags.bPickUpOutOfStock || ((CObject *)pEntity)->ObjectMessage ||
@@ -1240,7 +1258,9 @@ void CPickups::DoPickUpEffects(CEntity *pEntity)
                   CModelInfo::GetColModel(pEntity->GetModelIndex()).GetBoundBox().m_vecMin.z;
     float Size = MAX(SizeX, MAX(SizeY, SizeZ));
 
-    float Scale = (MAX(1.0f, 1.2f / Size) - 1.0f) * 0.6f + 1.0f;
+    // one variable on the PS2: MAX's result goes straight into Scale's register (f20, 0x2DD548)
+    float Scale = MAX(1.0f, 1.2f / Size);
+    Scale = (Scale - 1.0f) * 0.6f + 1.0f;
 
     if (pEntity->GetModelIndex() == MODEL_MINIGUN)
         Scale = 1.2f;

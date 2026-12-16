@@ -4,12 +4,14 @@ matched:
 - AddOne__10COcclusionFfffffffffUib
 - FarAwayList__10COcclusion
 - Init__10COcclusionFv
+- IsPositionOccluded__10COcclusionF7CVectorf
 - ListWalkThroughFA__10COcclusion
 - NearCamera__9COccluderFv
 - NearbyList__10COcclusion
 - OccluderHidesBehind__10COcclusionFP15CActiveOccluderP15CActiveOccluder
 - PreviousListWalkThroughFA__10COcclusion
 - ProcessBeforeRendering__10COcclusionFv
+- ProcessLineSegment__9COccluderFiiP15CActiveOccluder
 - __ct__15CActiveOccluderFv
 - __ct__9CVuVectorFv
 - __sinit_occlusion.cpp

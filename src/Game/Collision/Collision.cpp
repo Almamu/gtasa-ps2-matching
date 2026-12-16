@@ -1796,8 +1796,8 @@ void ProcessLineTriangles(const CColLine &line, CCollisionData *pColData, int32 
 
 // The PS2's (1221d0), ProcessVerticalLine's shape: the crossings count is cleared, the line transformed by VU0 and cut
 // at the ratio so far, and the triangles processed by ProcessLineTriangles a section at a time where the model has
-// them. NONMATCHING: the line's cut (12226c-122354) is scheduled as in ProcessVerticalLine, with the same CVuVector
-// copy registers, and here the game has no nop after it
+// them. NONMATCHING: the line's cut (12226c-122354) is scheduled as in ProcessVerticalLine, and here the game has no
+// nop after it
 bool CCollision::ProcessLineOfSight(const CColLine &line, const CMatrix &mat, CColModel &colModel, CColPoint &colPoint,
                                     float &fCollisionRatio, bool bSeeThroughStuff, bool bShootThroughStuff)
 {
@@ -2079,8 +2079,8 @@ bool CCollision::ProcessVerticalLineTriangle(const CColLine &line, const Collisi
 // surface checks, and the triangles by ProcessVerticalLineTriangles a section at a time where the model has them.
 // The cut end is a CVector of its own before its quadword copy: written as one expression, under the file's
 // inline_depth(6) the subtraction's RwV3d copies stay calls. NONMATCHING: the cut (122dc8-122eb4) is scheduled
-// differently (the game subtracts z first and reads the second start copy's z back from memory, 122e50), the
-// CVuVector copies' two addresses are in v1/v0 the other way round, and the game has a nop after the cut (122eb4)
+// differently (the game subtracts z first and reads the second start copy's z back from memory, 122e50), and the game
+// has a nop after the cut (122eb4)
 bool CCollision::ProcessVerticalLine(const CColLine &Line, const CMatrix &mat, CColModel &colModel, CColPoint &colPoint,
                                      float &fCollisionRatio, bool bSeeThroughStuff, bool bShootThroughStuff,
                                      CStoredCollPoly *pStoredPoly)
@@ -2154,8 +2154,7 @@ bool CCollision::ProcessVerticalLine(const CColLine &Line, const CMatrix &mat, C
 
 // The PS2's (123290): the poly's plane worked out as PC's is, its normal normalised and its offset put in the normal's
 // w for VU0's line-triangle microprogram (at 0x68), which also gives the intersection. A miss leaves the poly stored.
-// NONMATCHING: the cross product's quadword copy (1233fc) has its two addresses in v1/v0 the other way round, and the
-// line-triangle test's start and normal pointers are in a2/a1 the other way round (123470)
+// NONMATCHING: the line-triangle test's start and normal pointers are in a2/a1 the other way round (123470)
 bool CCollision::IsStoredPolyStillValidVerticalLine(const CVector &vecStart, float zEnd, CColPoint &colPoint,
                                                     CStoredCollPoly *pStoredPoly)
 {
