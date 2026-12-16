@@ -1127,6 +1127,46 @@ void RpWorldSectorPS2AllLightingSetup(RxPS2AllPipeData *ps2AllPipeData)
     RpWorldSectorPS2AllLightingSetupMacro(ps2AllPipeData);
 }
 
+/* RenderWare's RpWorldFlag rpWORLDNATIVEINSTANCE (rpworld.h) */
+#define rpWORLDNATIVEINSTANCE 0x02000000
+
+/* A world sector's instance data belongs to the sector; a natively instanced world's entries come from the heap
+ * instead of the resource arena. Macro name invented after RpAtomicPS2AllResEntryAllocMacro. */
+#define RpWorldSectorPS2AllResEntryAllocMacro(_p2apd, _repEntry, _size, _destroyNotify, _resEntry)  \
+    do                                                                                              \
+    {                                                                                               \
+        if (((const RpWorld *)RWSRCGLOBAL(curWorld))->flags & rpWORLDNATIVEINSTANCE)                \
+        {                                                                                           \
+            void *_owner = (_p2apd)->sourceObject;                                                  \
+                                                                                                    \
+            (_resEntry) = RwMalloc(sizeof(RwResEntry) + (_size), 0x3050D);                          \
+            (_resEntry)->destroyNotify = (_destroyNotify);                                          \
+            (_resEntry)->owner = _owner;                                                            \
+            (_resEntry)->size = (_size);                                                            \
+            *(_repEntry) = (_resEntry);                                                             \
+            (_resEntry)->ownerRef = (_repEntry);                                                    \
+            (_resEntry)->link.next = NULL;                                                          \
+            (_resEntry)->link.prev = NULL;                                                          \
+        }                                                                                           \
+        else                                                                                        \
+        {                                                                                           \
+            (_resEntry) = RwResourcesAllocateResEntry((_p2apd)->sourceObject, (_repEntry), (_size),  \
+                                                      (_destroyNotify));                            \
+            *(_repEntry) = (_resEntry);                                                             \
+        }                                                                                           \
+    } while (0)
+
+/* 0x00396DC0. Name invented after RpAtomicPS2AllResEntryAlloc. */
+RwResEntry *RpWorldSectorPS2AllResEntryAlloc(RxPS2AllPipeData *ps2AllPipeData, RwResEntry **repEntry, RwUInt32 size,
+                                             RwResEntryDestroyNotify destroyNotify)
+{
+    RwResEntry *resEntry;
+
+    RpWorldSectorPS2AllResEntryAllocMacro(ps2AllPipeData, repEntry, size, destroyNotify, resEntry);
+
+    return resEntry;
+}
+
 /* The default world sector object setup callback, which the world sector pipeline at 0x00604B50 installs: what
  * nodePS2All.h's RpWorldSectorPS2All* helpers do, in order. Name invented after them.
  * Writing the frustum test as the macro keeps inFrustum in a register (the original's is on the stack), hence the

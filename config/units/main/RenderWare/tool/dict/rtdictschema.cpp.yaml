@@ -16,4 +16,5 @@ matched:
 - RtDictSchemaSetCurrentDict__FP12RtDictSchemaP6RtDict
 - RtDictStreamGetSize__FPC6RtDict
 - RtDictStreamWrite__FPC6RtDictP8RwStream
+- _rtDictDestruct__FP6RtDict
 - _rtDictSchemaInitDict__FP12RtDictSchemaP6RtDict

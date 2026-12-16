@@ -545,6 +545,103 @@ void _rwDMAUnhook(void)
     SkyDMARemoveHandlers();
 }
 
+/* Sets the DMA buffers up in rwDMAbuf (the driver's own 1MB, unless _rwDMAPreAlloc gave a size or a buffer): the VIF
+   gate's 0x800 bytes, then the two packet buffers sharing what the PU references leave (0x0034F6F0, named as
+   _rwDMAUnhook's counterpart). Not matched yet (133 of 188 instructions in place): the allocation, the handlers'
+   test and the gate's packets are the game's; between them the game keeps the stores in this order with the gate's
+   clearing value and address made just ahead of the first loop (0x0034F7F0), where gcc moves them up among the
+   stores here */
+RwBool _rwDMAHook(void)
+{
+    RwUInt32 bufSize;
+    RwUInt128 *buf;
+    RwUInt32 half;
+    RwInt32 i;
+    RwUInt128 ltmp;
+
+    bufSize = 0x100000;
+    if (rwDMAbufSize)
+        bufSize = rwDMAbufSize;
+    if (!rwDMAbuf)
+    {
+        rwDMAbuf = (RwUInt128 *)RwMalloc(bufSize + dmaBufferAlignment, 0x40411);
+        if (!rwDMAbuf)
+            return FALSE;
+        rwDMAbufSize = 0;
+    }
+
+    buf = (RwUInt128 *)(((RwUInt32)rwDMAbuf + (dmaBufferAlignment - 1)) & ~(dmaBufferAlignment - 1));
+    if (!func_0034F3E0())
+    {
+        if (!rwDMAbufSize)
+            RwFree(rwDMAbuf);
+        return FALSE;
+    }
+
+    rwDMAVIFGate = buf;
+    bufSize -= 0x800;
+    bufSize -= rwDMAPURefSize * 4;
+    buf += 0x80;
+    rwDMADmaBufs[0] = (RwUInt32 *)buf;
+    rwDMACurrentBuf = 0;
+    half = (bufSize >> 1) & ~(dmaBufferAlignment - 1);
+    D_0066C2F8 = 0;
+    D_0066C2B0 = half;
+    rwDMADmaBufs[1] = (RwUInt32 *)((RwUInt32)buf + half);
+    D_0066C2F4 = (void **)((RwUInt32)rwDMADmaBufs[1] + half);
+    D_0066C2FA = 0;
+    rwDMABufCtrlPtr = (RwUInt32 *)buf;
+    D_0066C270 = NULL;
+    D_0066C2C8 = (RwUInt32 *)buf + 30;
+    D_0066C2C4 = (RwUInt32)(buf + 8);
+    D_0066C2B8 = (RwUInt32)rwDMADmaBufs[1];
+    D_0066C2C0 = (RwUInt32)rwDMADmaBufs[1];
+    D_0066C274 = NULL;
+    D_0066C2D0 = NULL;
+    D_0066C2D8 = 0;
+    D_0066C2DC = 0;
+
+    for (i = 127; i >= 0; i--)
+    {
+        MAKE128(ltmp, 0L, 0L);
+        rwDMAVIFGate[i] = ltmp;
+    }
+
+    MAKE128(ltmp, 0x6000000000000000L, 0x11000000L);
+    rwDMAVIFGate[7] = ltmp;
+    MAKE128(ltmp, 0L, 0x06008000L);
+    rwDMAVIFGate[32] = ltmp;
+    MAKE128(ltmp, 0x1300000011000000L, 0x1300000011000000L);
+    rwDMAVIFGate[33] = ltmp;
+    MAKE128(ltmp, 0L, 0x60000040L);
+    rwDMAVIFGate[63] = ltmp;
+    MAKE128(ltmp, 0x7FL, 0L);
+    for (i = 64; i < 128; i++)
+        rwDMAVIFGate[i] = ltmp;
+
+    MAKE128(ltmp, 0x1300000011000000L, ((u_long)(RwUInt32)rwDMAVIFGate << 32) | 0x30000021L);
+    D_00829D70 = ltmp;
+    MAKE128(ltmp, 0x1300000011000000L, ((u_long)(RwUInt32)rwDMAVIFGate << 32) | 0x30000022L);
+    D_00829D90 = ltmp;
+    MAKE128(ltmp, 0x1300000011000000L, 0x10000000L);
+    D_00829D80 = ltmp;
+    MAKE128(ltmp, 0L, 0x10000000L);
+    D_00829DA0 = ltmp;
+
+    SyncDCache(rwDMAVIFGate, (void *)((RwUInt32)rwDMAVIFGate + D_0066C2B0 * 2 + 0x800 - 1));
+
+    rwDMADispatching = FALSE;
+    D_0066C28C = (RwUInt128 *)0x70000000;
+    D_0066C290 = NULL;
+    D_0066C294 = NULL;
+    D_0066C298 = NULL;
+    D_0066C29C = 0;
+    _rwDMAFlipPending = FALSE;
+    D_0066C278 = NULL;
+    rwDMAWaited = FALSE;
+    return TRUE;
+}
+
 void _rwDMAYieldCallbackSet(rwDMAYieldCallback callback)
 {
     rwDMAHYieldFunc = callback;

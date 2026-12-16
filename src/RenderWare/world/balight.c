@@ -109,9 +109,15 @@ RpLight *RpLightSetColor(RpLight *light, const RwRGBAReal *color)
     return light;
 }
 
+/* The arc cosine in place, as bageometapi.c's rwSqrtMacro(&maxRadSq, maxRadSq): the game keeps the cosine and the
+   angle in one register ($f13) and copies it to $f0 at each return (0x0037CC48) */
 RwReal RpLightGetConeAngle(const RpLight *light)
 {
-    return acosf(-light->minusCosAngle);
+    RwReal angle = -light->minusCosAngle;
+
+    RwIEEEACosfMacro(angle, angle);
+
+    return angle;
 }
 
 RpLight *RpLightSetConeAngle(RpLight *light, RwReal angle)

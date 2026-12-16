@@ -45,6 +45,7 @@ RwBool RtDictSchemaDestruct(RtDictSchema *schema);
 RtDictSchema *RtDictSchemaAddDict(RtDictSchema *schema, RtDict *dict);
 
 RtDict *_rtDictSchemaInitDict(RtDictSchema *schema, RtDict *dict);
+RwBool _rtDictDestruct(RtDict *dict);
 RtDictEntryType RtDictAddEntry(RtDict *dict, RtDictEntryType entry);
 
 #endif

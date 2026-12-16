@@ -183,7 +183,9 @@ RtDictSchema *RtDictSchemaSetCurrentDict(RtDictSchema *schema, RtDict *dict)
     return schema;
 }
 
-static RwBool _rtDictDestruct(RtDict *dict)
+/* The toolkit's internal API (as _rtDictSchemaInitDict), not static: besides the copy RtDictDestroy inlines, the game
+   has its own out-of-line copy, after _rtDictSchemaInitDict and called by nothing (0x004FDCD8) */
+RwBool _rtDictDestruct(RtDict *dict)
 {
     Iterator iter;
 

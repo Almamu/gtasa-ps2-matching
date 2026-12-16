@@ -15,6 +15,7 @@ matched:
 - RpMaterialStreamRead
 - RpMaterialStreamWrite
 - RpMaterialValidatePlugins
+- _rpMaterialChunkInfoRead
 - _rpMaterialClose
 - _rpMaterialOpen
 - _rpMaterialSetDefaultSurfaceProperties

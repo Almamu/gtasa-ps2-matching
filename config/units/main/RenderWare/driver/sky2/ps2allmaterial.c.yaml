@@ -19,6 +19,7 @@ matched:
 - RpWorldSectorPS2AllLightingSetup
 - RpWorldSectorPS2AllObjInstanceTest
 - RpWorldSectorPS2AllObjectSetupCallBack
+- RpWorldSectorPS2AllResEntryAlloc
 - SkyAddAtomicLight
 - SkyAddAtomicLightOnce
 - SkyAddWorldLight

@@ -465,6 +465,10 @@ RwTexture *destroyTexture(RwTexture *texture, void *data)
     return texture;
 }
 
+/* Not matched yet (0x0033BDE8, 744 bytes): the dictionary's header is cleared as one word and the device ID is 16 bits
+   in its own 16-byte slot (0x0033BE24, 0x0033BE30), as here. Left: the game gives the two version errors their own
+   slots (sp+0x20 in the loop, sp+0x30 after it) where these share one, which moves size, version and the texture
+   (sp+0x40-0x48); and it keeps &version in $s8 and 0xFFFF in $s4 across the loop, rebuilding &size each time */
 RwTexDictionary *RwTexDictionaryStreamRead(RwStream *stream)
 {
     RwUInt32 size, version;
@@ -478,11 +482,9 @@ RwTexDictionary *RwTexDictionaryStreamRead(RwStream *stream)
     {
         RwTexDictionary *texDict;
         rwStreamTexDictionary binTexDict;
-        RwUInt32 deviceId;
-        RwDevice *device = &RWSRCGLOBAL(dOpenDevice);
+        RwUInt16 deviceId;
 
-        binTexDict.numTextures = 0;
-        binTexDict.deviceId = 0;
+        memset(&binTexDict, 0, sizeof(binTexDict));
         /* original bug: reads the whole chunk into binTexDict, past its end if the chunk is bigger */
         if (RwStreamRead(stream, &binTexDict, size) != size)
         {
@@ -491,7 +493,7 @@ RwTexDictionary *RwTexDictionaryStreamRead(RwStream *stream)
 
         /* not in Android's source, but in this binary: a dictionary for another device isn't read */
         deviceId = 0;
-        _rwDeviceSystemRequest(device, rwDEVICESYSTEMGETID, &deviceId, NULL, 0);
+        _rwDeviceSystemRequest(&RWSRCGLOBAL(dOpenDevice), rwDEVICESYSTEMGETID, &deviceId, NULL, 0);
         deviceId &= 0xFF;
         if ((RwUInt16)deviceId && binTexDict.deviceId && (RwUInt16)deviceId != binTexDict.deviceId)
         {

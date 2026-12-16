@@ -379,6 +379,14 @@ RpMaterialChunkInfo *_rpMaterialChunkInfoRead(RwStream *stream, RpMaterialChunkI
 
     *bytesRead = size + rwCHUNKHEADERSIZE;
 
+    /* the colour through a temporary and back, as in RpMaterialStreamRead (0x0037E340). TODO(#1430): find the
+       conversion it came from. */
+    {
+        RwRGBA color = materialChunkInfo->color;
+
+        materialChunkInfo->color = color;
+    }
+
     if (size <= offsetof(RpMaterialChunkInfo, surfaceProps))
     {
         materialChunkInfo->surfaceProps.ambient = 1.0f;
