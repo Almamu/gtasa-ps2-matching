@@ -220,10 +220,11 @@ RwBool func_00363E38(const RwMatrix *matrix, const RwUInt128 *data, RwUInt32 num
 }
 
 /* Sends one 2D line to VU1: its two vertices of four qwords each between the batch header and the end-of-batch qword
- * (D_00600FE0). D_00667AD8 asks for clipping.
- * Near miss (66/89 words; addCopyVU1Triangle 77/108): the code and schedule are the game's but for the temporaries'
- * registers in the vertex copies (the packet pointer's updates in $v1 and the end qword's address in $a1 in the game,
- * 0x003645D0-0x0036465C) */
+ * (D_00600FE0). D_00667AD8 asks for clipping. The vertices' qwords go straight into the packet, as the batch
+ * functions' do: through ltmp, the packet pointer's updates would share the copies' register (0x003645D0).
+ * Near miss (85/89 words; addCopyVU1Triangle 104/108): the end qword. The game works the packet pointer's last
+ * update out in $v1 before loading it (0x00364650); D_00600FE0 written straight into the packet gives that schedule,
+ * but its address then takes $a0 and the packet pointer $a1, swapped from the game's */
 void addCopyVU1Line(const SkyDispatchModel *model, const void *data, RwIm2DVertex *vert1, RwIm2DVertex *vert2)
 {
     RwBool clip = D_00667AD8 != 0;
@@ -232,7 +233,7 @@ void addCopyVU1Line(const SkyDispatchModel *model, const void *data, RwIm2DVerte
         clip = FALSE;
     if (clip)
     {
-        RwUInt128 ltmp;
+        RwUInt128 ltmp, endQW;
         u_long tmp, tmp1;
 
         tmp = 0x1000000AL;
@@ -243,23 +244,16 @@ void addCopyVU1Line(const SkyDispatchModel *model, const void *data, RwIm2DVerte
         tmp = 0xC000C00020000000L;
         MAKE128(ltmp, tmp1, tmp);
         ADD_TO_PKT(ltmp);
-        ltmp = ((RwUInt128 *)vert1)[0];
-        ADD_TO_PKT(ltmp);
-        ltmp = ((RwUInt128 *)vert1)[1];
-        ADD_TO_PKT(ltmp);
-        ltmp = ((RwUInt128 *)vert1)[2];
-        ADD_TO_PKT(ltmp);
-        ltmp = ((RwUInt128 *)vert1)[3];
-        ADD_TO_PKT(ltmp);
-        ltmp = ((RwUInt128 *)vert2)[0];
-        ADD_TO_PKT(ltmp);
-        ltmp = ((RwUInt128 *)vert2)[1];
-        ADD_TO_PKT(ltmp);
-        ltmp = ((RwUInt128 *)vert2)[2];
-        ADD_TO_PKT(ltmp);
-        ltmp = ((RwUInt128 *)vert2)[3];
-        ADD_TO_PKT(ltmp);
-        ADD_TO_PKT(D_00600FE0);
+        ADD_TO_PKT(((RwUInt128 *)vert1)[0]);
+        ADD_TO_PKT(((RwUInt128 *)vert1)[1]);
+        ADD_TO_PKT(((RwUInt128 *)vert1)[2]);
+        ADD_TO_PKT(((RwUInt128 *)vert1)[3]);
+        ADD_TO_PKT(((RwUInt128 *)vert2)[0]);
+        ADD_TO_PKT(((RwUInt128 *)vert2)[1]);
+        ADD_TO_PKT(((RwUInt128 *)vert2)[2]);
+        ADD_TO_PKT(((RwUInt128 *)vert2)[3]);
+        endQW = D_00600FE0;
+        ADD_TO_PKT(endQW);
         func_00364128();
     }
 }
@@ -274,7 +268,7 @@ void addCopyVU1Triangle(const SkyDispatchModel *model, const void *data, RwIm2DV
         clip = FALSE;
     if (clip)
     {
-        RwUInt128 ltmp;
+        RwUInt128 ltmp, endQW;
         u_long tmp, tmp1;
 
         tmp = 0x1000000EL;
@@ -285,31 +279,20 @@ void addCopyVU1Triangle(const SkyDispatchModel *model, const void *data, RwIm2DV
         tmp = 0xC000C00020000000L;
         MAKE128(ltmp, tmp1, tmp);
         ADD_TO_PKT(ltmp);
-        ltmp = ((RwUInt128 *)vert1)[0];
-        ADD_TO_PKT(ltmp);
-        ltmp = ((RwUInt128 *)vert1)[1];
-        ADD_TO_PKT(ltmp);
-        ltmp = ((RwUInt128 *)vert1)[2];
-        ADD_TO_PKT(ltmp);
-        ltmp = ((RwUInt128 *)vert1)[3];
-        ADD_TO_PKT(ltmp);
-        ltmp = ((RwUInt128 *)vert2)[0];
-        ADD_TO_PKT(ltmp);
-        ltmp = ((RwUInt128 *)vert2)[1];
-        ADD_TO_PKT(ltmp);
-        ltmp = ((RwUInt128 *)vert2)[2];
-        ADD_TO_PKT(ltmp);
-        ltmp = ((RwUInt128 *)vert2)[3];
-        ADD_TO_PKT(ltmp);
-        ltmp = ((RwUInt128 *)vert3)[0];
-        ADD_TO_PKT(ltmp);
-        ltmp = ((RwUInt128 *)vert3)[1];
-        ADD_TO_PKT(ltmp);
-        ltmp = ((RwUInt128 *)vert3)[2];
-        ADD_TO_PKT(ltmp);
-        ltmp = ((RwUInt128 *)vert3)[3];
-        ADD_TO_PKT(ltmp);
-        ADD_TO_PKT(D_00600FE0);
+        ADD_TO_PKT(((RwUInt128 *)vert1)[0]);
+        ADD_TO_PKT(((RwUInt128 *)vert1)[1]);
+        ADD_TO_PKT(((RwUInt128 *)vert1)[2]);
+        ADD_TO_PKT(((RwUInt128 *)vert1)[3]);
+        ADD_TO_PKT(((RwUInt128 *)vert2)[0]);
+        ADD_TO_PKT(((RwUInt128 *)vert2)[1]);
+        ADD_TO_PKT(((RwUInt128 *)vert2)[2]);
+        ADD_TO_PKT(((RwUInt128 *)vert2)[3]);
+        ADD_TO_PKT(((RwUInt128 *)vert3)[0]);
+        ADD_TO_PKT(((RwUInt128 *)vert3)[1]);
+        ADD_TO_PKT(((RwUInt128 *)vert3)[2]);
+        ADD_TO_PKT(((RwUInt128 *)vert3)[3]);
+        endQW = D_00600FE0;
+        ADD_TO_PKT(endQW);
         func_00364128();
     }
 }

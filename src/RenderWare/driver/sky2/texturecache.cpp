@@ -474,8 +474,9 @@ extern sceGsDBuffDc D_008299A0; // the double buffer at the start of skygraphics
 // 0x00351020). A camera raster's TEX0 points at the frame buffer being drawn.
 // Each quadword is a block with its own ltmp, and the MIPTBP base offset one with its own variable: the registers of
 // the TEX1 value and the MIPTBP base are the game's then (0x003694A0, 0x003694BC).
-// Near miss (125/145 words): the GIF tag's NREG 0xE and TEX0's register number are made in $a0 in the game
-// (0x003693B8, 0x00369434), in the quadword's own register here, and the MIPTBP sums' registers differ (0x003694D8).
+// The GIF tag's NREG and TEX0's register number go through tmp1, as the bridges' macros do: the game makes them in
+// $a0 (0x003693B8, 0x00369434), apart from the quadword's register.
+// Near miss (130/145 words): the cache-enabled MIPTBP sums' registers differ (0x003694D8-0x00369518).
 // Not matched yet (#1109):
 extern "C" void func_00369368()
 {
@@ -485,14 +486,15 @@ extern "C" void func_00369368()
     {
         SkyRasterExt *ext = RWPLUGINOFFSET(SkyRasterExt, raster, skyRasterExt);
         RwBool context2 = D_00601180.useContext2;
-        u_long tmp;
+        u_long tmp, tmp1;
 
         func_0034E968(0x80000000, 0x20);
 
         {
             RwUInt128 ltmp;
             tmp = ((u_long)0x10000000 << 32) | 0x8004;
-            MAKE128(ltmp, 0xE, tmp);
+            tmp1 = 0xE;
+            MAKE128(ltmp, tmp1, tmp);
             ADD_TO_PKT(ltmp);
         }
 
@@ -505,7 +507,8 @@ extern "C" void func_00369368()
         }
         {
             RwUInt128 ltmp;
-            MAKE128(ltmp, context2 ? 7 : 6, tmp);
+            tmp1 = context2 ? 7 : 6;
+            MAKE128(ltmp, tmp1, tmp);
             ADD_TO_PKT(ltmp);
         }
 

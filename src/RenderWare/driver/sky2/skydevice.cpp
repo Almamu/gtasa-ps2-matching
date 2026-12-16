@@ -311,9 +311,8 @@ enum
     skyNATIVE_RASTER_HEADER_SIZE = 0x40
 };
 
-// Name inferred: the device's rwSTANDARDRASTERGETMIPLEVELS query.
-// Near-miss: the game places the missing-extension case last (0x0035B53C), storing the count of 1 it already has in
-// $v0 and returning; here it shares the other paths' store
+// Name inferred: the device's rwSTANDARDRASTERGETMIPLEVELS query. Each case stores its own count and the return of
+// TRUE comes after the else's return of FALSE (0x0035B52C), as an if-else with the TRUE return after it compiles.
 extern "C" RwBool SkyRasterGetMipLevels(void *out, void *rasterIn, RwInt32)
 {
     RwInt32 *numMipLevels = static_cast<RwInt32 *>(out);
@@ -322,22 +321,20 @@ extern "C" RwBool SkyRasterGetMipLevels(void *out, void *rasterIn, RwInt32)
 
     if (raster->cpPixels)
     {
-        RwInt32 levels;
-
         if (raster->cFormat & (rwRASTERFORMATMIPMAP >> 8))
         {
-            levels = 1;
             if (ext)
-                levels = (ext->maxMipLevel >> 2) + 1;
+                *numMipLevels = (ext->maxMipLevel >> 2) + 1;
+            else
+                *numMipLevels = 1;
         }
         else
-            levels = 1;
-
-        *numMipLevels = levels;
-        return TRUE;
+            *numMipLevels = 1;
     }
+    else
+        return FALSE;
 
-    return FALSE;
+    return TRUE;
 }
 
 // The texture and raster chunks are written at 0x003579A0, 0x00357A20, 0x00357464 and 0x00357498.

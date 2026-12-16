@@ -871,10 +871,12 @@ extern RwBool func_003915B8(RxPS2AllPipeData *ps2AllPipeData);
 
 /* The PS2All.csl node body (RenderWare's PS2AllNodeBody, name invented): the object setup callback, the lights' packet
  * and its upload tag, then each mesh with its material pipeline's instance test, reinstancing, bridge and post-mesh
- * callbacks. Near-miss (199/236; 13/236 without the unit's -funroll-loops -freduce-all-givs): the prologue's
- * scheduling of the pipeline data's initialisation (0x00391208-0x003912B8: the game has the 1 in $a3 and the
- * matrix's address in $v1), and the registers of the instance test's constant (0x0039147C) and the resource list's
- * globals (0x003914FC). */
+ * callbacks. The pipeline data's initialisation order gives the game's registers in the prologue (the 1 in $a3, the
+ * parameter in $t0 and the matrix's address in $v1, 0x00391208-0x003912B8).
+ * Near-miss (211/236; 13/236 without the unit's -funroll-loops -freduce-all-givs): the prologue's schedule (the game
+ * clears the lights' count first and loads the parameter before the byte stores), and the registers of the instance
+ * test's compare (0x0039147C: the instance flags in $v1, the constant in $v0) and of the resource list's globals
+ * (0x003914FC). */
 RwBool func_00391208(RxPipelineNode *self, const RxPipelineNodeParam *params)
 {
     SkyAtomicNodeData *objPvtData;
@@ -887,7 +889,6 @@ RwBool func_00391208(RxPipelineNode *self, const RxPipelineNodeParam *params)
     gLightingPacketQuadwordCount = 0;
     objPvtData = self->privateData;
     ps2AllPipeData.transType = 0;
-    ps2AllPipeData.matModulate = FALSE;
     {
         RwUInt128 *lightBuffer = D_0082AA40;
 
@@ -895,11 +896,12 @@ RwBool func_00391208(RxPipelineNode *self, const RxPipelineNodeParam *params)
     }
     defaultMatPipe = RXPIPELINEGLOBAL(currentMaterialPipeline);
     ps2AllPipeData.sourceObject = params->dataParam;
-    ps2AllPipeData.numMorphTargets = 1;
-    transform = &transformMatrix;
     ps2AllPipeData.objPvtData = objPvtData;
     ps2AllPipeData.matPvtData = NULL;
     ps2AllPipeData.objInstance = rxINSTANCEDONTINSTANCE;
+    ps2AllPipeData.matModulate = FALSE;
+    ps2AllPipeData.numMorphTargets = 1;
+    transform = &transformMatrix;
     ps2AllPipeData.objIdentifier = 0;
     ps2AllPipeData.spExtra = 0;
     ps2AllPipeData.fastMorphing = 0;
