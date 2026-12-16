@@ -10,6 +10,3 @@ _end = _overlay_load + 0x17880;
 /* Metrowerks callers use the expanded spelling of the GCC TEX0 getter. */
 GetRasterTex0__FP8RwRasterPUiPUi = GetRasterTex0__FP8RwRasterPUiT1;
 
-/* TODO(#1506): skinsky2.c and ps2allmaterial.c still call RpAtomicGetWorldBoundingSphere by its address-made name;
-   remove this once they use the real one. */
-func_00377A48 = RpAtomicGetWorldBoundingSphere;

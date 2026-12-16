@@ -351,7 +351,7 @@ extern RwInt32 D_0066C3EC;
 extern RwInt32 D_0066C30C;
 extern RwUInt8 D_00667AC0;
 extern RwMeshCache **func_0038FD98(RwMeshCache **meshCache, RwUInt32 numMeshes);
-extern const RwSphere *func_00377A48(RpAtomic *atomic);
+extern const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic);
 extern RpLight *SkyAddAtomicLight(RpLight *light, void *data);
 extern RwBool _rpWorldForAllGlobalLights(RpLightCallBack callBack, void *data);
 extern RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
@@ -455,7 +455,7 @@ extern RwUInt128 *D_0066C270;
         RwUInt32 _numPlanes;                                                                       \
                                                                                                    \
         *(_inFrustum) = SKYFRUSTUMINSIDE;                                                          \
-        _sphere = func_00377A48(_atomic);                                                          \
+        _sphere = RpAtomicGetWorldBoundingSphere(_atomic);                                         \
         _frustumPlane = (const RwFrustumPlane *)((const RwUInt8 *)RWSRCGLOBAL(curCamera) +         \
                                                  D_0066C30C + 0x60);                               \
         _numPlanes = 6;                                                                            \
@@ -509,11 +509,8 @@ extern RwUInt128 *D_0066C270;
     } while (0)
 
 #define RpAtomicPS2AllMatModulateSetupMacro(_atomic, _p2apd)                                       \
-    do                                                                                             \
-    {                                                                                              \
-        (_p2apd)->matModulate =                                                                    \
-            (RpGeometryGetFlags(RpAtomicGetGeometry(_atomic)) & rpGEOMETRYMODULATEMATERIALCOLOR) != 0; \
-    } while (0)
+    ((_p2apd)->matModulate =                                                                       \
+         (RpGeometryGetFlags(RpAtomicGetGeometry(_atomic)) & rpGEOMETRYMODULATEMATERIALCOLOR) != 0)
 
 /* The atomic's lighting: the world's global lights, then each local light of the sectors the atomic is in that reaches
  * its bounding sphere, once each (RWSRCGLOBAL(lightFrame)), as RenderWare's other drivers light an atomic. Name
@@ -535,20 +532,24 @@ extern RwUInt128 *D_0066C270;
             RwMatrixInvert(&_lighting.matrix, _ltm);                                               \
             if ((rwMatrixGetFlags(_ltm) & rwMATRIXTYPEMASK) == rwMATRIXTYPEORTHONORMAL)            \
             {                                                                                      \
-                _lighting.secondScale = 1.0f;                                                      \
                 _lighting.firstScale = 1.0f;                                                       \
+                _lighting.secondScale = 1.0f;                                                      \
             }                                                                                      \
             else                                                                                   \
             {                                                                                      \
                 RwReal _length2 = RwV3dDotProduct(&_lighting.matrix.at, &_lighting.matrix.at);     \
                 RwReal _length;                                                                    \
                                                                                                    \
-                rwSqrtMacro(&_length, _length2);                                                   \
-                _lighting.firstScale = _length;                                                    \
-                if (_length > 0.0f)                                                                \
-                    _lighting.secondScale = 1.0f / _length;                                        \
-                else                                                                               \
-                    _lighting.secondScale = _length;                                               \
+                MACRO_START                                                                        \
+                {                                                                                  \
+                    rwSqrtMacro(&_length, _length2);                                               \
+                    _lighting.firstScale = _length;                                                \
+                    if (_length > 0.0f)                                                            \
+                        _lighting.secondScale = 1.0f / _length;                                    \
+                    else                                                                           \
+                        _lighting.secondScale = _length;                                           \
+                }                                                                                  \
+                MACRO_STOP;                                                                        \
             }                                                                                      \
             _lighting.surfaceProps =                                                               \
                 &((const RpMesh *)((const RwUInt8 *)(_geometry->mesh + 1) +                        \
@@ -578,7 +579,7 @@ extern RwUInt128 *D_0066C270;
                                                                                                    \
                         _lightTie->light->lightFrame = RWSRCGLOBAL(lightFrame);                    \
                         _pos = RwMatrixGetPos(RwFrameGetLTM(RpLightGetFrame(_lightTie->light)));   \
-                        _sphere = func_00377A48(_atomic);                                          \
+                        _sphere = RpAtomicGetWorldBoundingSphere(_atomic);                         \
                         RwV3dSub(&_distanceVector, &_sphere->center, _pos);                        \
                         _distanceSquare = RwV3dDotProduct(&_distanceVector, &_distanceVector);     \
                         _distance = _sphere->radius + _lightTie->light->radius;                    \
@@ -598,10 +599,50 @@ extern RwUInt128 *D_0066C270;
 #define MAKE128x32(_res, _w3, _w2, _w1, _w0)                                                       \
     MACRO_START                                                                                    \
     {                                                                                              \
-        RwUInt128 _tmp;                                                                            \
-        __asm__("ppacw %0, %0, %2\n\tppacw %1, %1, %3\n\tppacw %0, %0, %1"                         \
+        u_long _tmp;                                                                               \
+        __asm__("ppacw %0, %0, %3\n\tppacw %1, %1, %5\n\tppacw %0, %0, %1"                         \
                 : "=r"(_res), "=r"(_tmp)                                                           \
-                : "r"((u_long)(_w2)), "r"((u_long)(_w0)), "0"((u_long)(_w3)), "1"((u_long)(_w1)));  \
+                : "0"((u_long)(_w3)), "r"((u_long)(_w2)), "1"((u_long)(_w1)), "r"((u_long)(_w0)));  \
+    }                                                                                              \
+    MACRO_STOP
+
+/* The matrices' VIF codes: STCYCL 1/1 and an UNPACK V4-32 of _numQW quadwords to VU1 memory 0x2BC, after a DMA tag
+ * for them. Macro name invented. */
+#define SkinAddUnpackTag(_pkt, _numQW)                                                             \
+    MACRO_START                                                                                    \
+    {                                                                                              \
+        RwUInt128 _ltmp;                                                                           \
+                                                                                                   \
+        MAKE128x32(_ltmp, 0x6C0002BC | (((_numQW) & 0xFF) << 16), 0x01000101, 0,                     \
+                   0x10000000 | (_numQW));                                                         \
+        *(_pkt)++ = _ltmp;                                                                         \
+    }                                                                                              \
+    MACRO_STOP
+
+/* One matrix's four quadwords. Macro name invented. */
+#define SkinAddMatrix(_pkt, _matrix)                                                               \
+    MACRO_START                                                                                    \
+    {                                                                                              \
+        RwUInt128 _q0 = ((const RwUInt128 *)(_matrix))[0];                                         \
+        RwUInt128 _q1 = ((const RwUInt128 *)(_matrix))[1];                                         \
+        RwUInt128 _q2 = ((const RwUInt128 *)(_matrix))[2];                                         \
+        RwUInt128 _q3 = ((const RwUInt128 *)(_matrix))[3];                                         \
+                                                                                                   \
+        *(_pkt)++ = _q0;                                                                           \
+        *(_pkt)++ = _q1;                                                                           \
+        *(_pkt)++ = _q2;                                                                           \
+        *(_pkt)++ = _q3;                                                                           \
+    }                                                                                              \
+    MACRO_STOP
+
+/* Every bone's matrix. Macro name invented. */
+#define SkinAddMatrices(_pkt, _matrixArray, _numBones)                                             \
+    MACRO_START                                                                                    \
+    {                                                                                              \
+        RwUInt32 _i;                                                                               \
+                                                                                                   \
+        for (_i = 0; _i < (_numBones); _i++, (_matrixArray)++)                                     \
+            SkinAddMatrix(_pkt, _matrixArray);                                                     \
     }                                                                                              \
     MACRO_STOP
 
@@ -616,10 +657,19 @@ static void SkinAtomicPS2AllFrustumTest(RpAtomic *atomic, SkyFrustumTestResult *
  * order), lit by D_006011C0.lightingCallBack when one is set, then the bones' matrices (_rpSkinPrepareAtomicMatrix)
  * sent to VU1 memory 0x2BC with STCYCL 1/1 and an UNPACK V4-32. DefaultPipelinePS2.cpp's DefaultSkinAtomicPipelineSetup
  * is the game's copy of it.
- * Not matched yet (522 instructions, 523 here, about 150 differing): numBones is spilled here, where the original
- * keeps it in $fp and leaves the light loop's RWSRCGLOBAL address unhoisted (rebuilt in the loop, 0x003C33DC); the
- * orthonormal scale test's blocks are laid out differently (0x003C3320-0x003C3380), and the tag's ppacw inputs take
- * other registers. */
+ * The upload is statement macros nested in statement macros (SkinAddUnpackTag, SkinAddMatrices, SkinAddMatrix): their
+ * loop notes weigh numBones' and numQW's uses so that global allocation gives them $fp and $s7 as the game has them
+ * (0x003C2F2C, 0x003C3180), leaving the light loop's RWSRCGLOBAL address without a register (rebuilt in the loop,
+ * 0x003C33DC); RpAtomicPS2AllMatModulateSetupMacro is an expression, so that the callback's address is scheduled into
+ * its block (0x003C3298). TODO(#1505): the nesting is inferred from the register allocation, not from RenderWare's
+ * headers.
+ * The scale's square root is a statement macro of its own, as in ps2allatomic.c's lighting, which puts the 1/length
+ * block before it (0x003C3330, its bc1t goes back).
+ * Not matched yet (522 instructions, 60 differing): the square root and the zero it's compared with take $f1/$f0 where
+ * the game has $f2/$f1 (0x003C3360, as ps2allatomic.c's func_00391FF8), the tag's 0x01000101 is made after the
+ * quadword count's zero extension (0x003C34E8), and the unrolled copies of the matrix loop load the first quadword
+ * last in the game (0x003C3580) where ee-gcc loads it first, the packet pointer's giv step falling into the next copy.
+ */
 RwBool func_003C2ED8(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **transform)
 {
     RpAtomic *atomic;
@@ -654,29 +704,15 @@ RwBool func_003C2ED8(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **transform)
 
     numQW = numBones * 4;
     func_0034E968(0, numQW + 2);
+    MACRO_START
     {
         RwUInt128 *pkt = D_0066C270;
-        RwUInt128 ltmp;
-        RwUInt32 i;
 
-        MAKE128x32(ltmp, 0x6C0002BC | ((numQW & 0xFF) << 16), 0x01000101, 0, 0x10000000 | numQW);
-        *pkt++ = ltmp;
-
-        for (i = 0; i < numBones; i++)
-        {
-            RwUInt128 q1 = ((const RwUInt128 *)matrixArray)[1];
-            RwUInt128 q2 = ((const RwUInt128 *)matrixArray)[2];
-            RwUInt128 q3 = ((const RwUInt128 *)matrixArray)[3];
-            RwUInt128 q0 = ((const RwUInt128 *)matrixArray)[0];
-
-            matrixArray++;
-            *pkt++ = q0;
-            *pkt++ = q1;
-            *pkt++ = q2;
-            *pkt++ = q3;
-        }
+        SkinAddUnpackTag(pkt, numQW);
+        SkinAddMatrices(pkt, matrixArray, numBones);
         D_0066C270 = pkt;
     }
+    MACRO_STOP;
 
     return TRUE;
 }

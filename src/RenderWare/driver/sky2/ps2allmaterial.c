@@ -757,7 +757,7 @@ extern RwInt32 D_0066C3EC;
 extern RwInt32 D_0066C30C;
 extern RwUInt8 D_00667AC0;
 extern RwMeshCache **func_0038FD98(RwMeshCache **meshCache, RwUInt32 numMeshes);
-extern const RwSphere *func_00377A48(RpAtomic *atomic);
+extern const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic);
 extern RwResEntry *RwResourcesAllocateResEntry(void *owner, RwResEntry **ownerRef, RwInt32 size,
                                                RwResEntryDestroyNotify destroyNotify);
 
@@ -828,7 +828,7 @@ typedef enum SkyFrustumTestResult
         RwUInt32 _numPlanes;                                                                       \
                                                                                                    \
         *(_inFrustum) = SKYFRUSTUMINSIDE;                                                          \
-        _sphere = func_00377A48(_atomic);                                                          \
+        _sphere = RpAtomicGetWorldBoundingSphere(_atomic);                                         \
         _frustumPlane = (const RwFrustumPlane *)((const RwUInt8 *)RWSRCGLOBAL(curCamera) +         \
                                                  D_0066C30C + 0x60);                               \
         _numPlanes = 6;                                                                            \

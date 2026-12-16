@@ -532,7 +532,7 @@ extern RwInt32 D_0066C3EC;
 extern RwInt32 D_0066C30C;
 extern RwUInt8 D_00667AC0;
 extern RwMeshCache **func_0038FD98(RwMeshCache **meshCache, RwUInt32 numMeshes);
-extern const RwSphere *func_00377A48(RpAtomic *atomic);
+extern const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic);
 extern RpLight *SkyAddAtomicLight(RpLight *light, void *data);
 extern RwBool _rpWorldForAllGlobalLights(RpLightCallBack callBack, void *data);
 
@@ -623,7 +623,7 @@ typedef struct RpLightTie
         RwUInt32 _numPlanes;                                                                       \
                                                                                                    \
         *(_inFrustum) = SKYFRUSTUMINSIDE;                                                          \
-        _sphere = func_00377A48(_atomic);                                                          \
+        _sphere = RpAtomicGetWorldBoundingSphere(_atomic);                                         \
         _frustumPlane = (const RwFrustumPlane *)((const RwUInt8 *)RWSRCGLOBAL(curCamera) +         \
                                                  D_0066C30C + 0x60);                               \
         _numPlanes = 6;                                                                            \
@@ -746,7 +746,7 @@ typedef struct RpLightTie
                                                                                                    \
                         _lightTie->light->lightFrame = RWSRCGLOBAL(lightFrame);                    \
                         _pos = RwMatrixGetPos(RwFrameGetLTM(RpLightGetFrame(_lightTie->light)));   \
-                        _sphere = func_00377A48(_atomic);                                          \
+                        _sphere = RpAtomicGetWorldBoundingSphere(_atomic);                         \
                         RwV3dSub(&_distanceVector, &_sphere->center, _pos);                        \
                         _distanceSquare = RwV3dDotProduct(&_distanceVector, &_distanceVector);     \
                         _distance = _sphere->radius + _lightTie->light->radius;                    \
