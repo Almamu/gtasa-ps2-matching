@@ -5,13 +5,6 @@
 
 typedef void (*rwMatrixMultFn)(RwMatrix *dst, const RwMatrix *src1, const RwMatrix *src2);
 
-typedef struct RwMatrixTolerance
-{
-    RwReal Normal;
-    RwReal Orthogonal;
-    RwReal Identity;
-} RwMatrixTolerance;
-
 typedef struct rwMatrixGlobals rwMatrixGlobals;
 
 struct rwMatrixGlobals

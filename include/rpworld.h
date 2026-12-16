@@ -367,11 +367,23 @@ extern RpAtomic *RpAtomicClone(RpAtomic *atomic);
 extern RpAtomic *RpAtomicSetFrame(RpAtomic *atomic, RwFrame *frame);
 extern RpAtomic *RpAtomicSetGeometry(RpAtomic *atomic, RpGeometry *geometry, RwUInt32 flags);
 extern RpAtomic *RpAtomicSetRenderCallBack(RpAtomic *atomic, RpAtomicCallBackRender callback);
+/* RW 3.6's macro form: a NULL callback restores the default (RpAtomicCreate, 0x377c1c) */
+#define RpAtomicSetRenderCallBackMacro(_atomic, _callback) \
+    MACRO_START \
+    { \
+        (_atomic)->renderCallBack = (_callback); \
+        if (!(_atomic)->renderCallBack) \
+        { \
+            (_atomic)->renderCallBack = AtomicDefaultRenderCallBack; \
+        } \
+    } \
+    MACRO_STOP
 extern RwSphere *RpAtomicGetBoundingSphere(RpAtomic *atomic);
 /* RW 3.6's non-debug macro form: the game tests interpolator.flags & 2 and calls the resync (0x3778d8) inline
    (cbsCalcMeanBSphereCenterCB 0x110830) */
+#define rpINTERPOLATORDIRTYINSTANCE 0x01
 #define rpINTERPOLATORDIRTYSPHERE 0x02
-extern RpAtomic *_rpAtomicResyncInterpolatedSphere(RpAtomic *atomic);
+extern void _rpAtomicResyncInterpolatedSphere(RpAtomic *atomic);
 #define RpAtomicGetBoundingSphereMacro(_atomic)                                                                     \
     ((((_atomic)->interpolator.flags & rpINTERPOLATORDIRTYSPHERE) ? _rpAtomicResyncInterpolatedSphere(_atomic), 0  \
                                                                    : 0),                                           \

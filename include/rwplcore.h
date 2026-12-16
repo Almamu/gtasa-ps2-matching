@@ -499,6 +499,14 @@ extern RwError *RwErrorGet(RwError *code);
 extern RwError *RwErrorSet(RwError *code);
 
 /* matrices and vectors */
+typedef struct RwMatrixTolerance RwMatrixTolerance;
+struct RwMatrixTolerance
+{
+    RwReal Normal;
+    RwReal Orthogonal;
+    RwReal Identity;
+};
+
 extern RwMatrix *RwMatrixCreate(void);
 extern RwBool RwMatrixDestroy(RwMatrix *mpMat);
 extern RwMatrix *RwMatrixMultiply(RwMatrix *matrixOut, const RwMatrix *MatrixIn1, const RwMatrix *matrixIn2);
@@ -509,7 +517,7 @@ extern RwMatrix *RwMatrixScale(RwMatrix *matrix, const RwV3d *scale, RwOpCombine
 extern RwMatrix *RwMatrixTranslate(RwMatrix *matrix, const RwV3d *translation, RwOpCombineType combineOp);
 extern RwMatrix *RwMatrixRotate(RwMatrix *matrix, const RwV3d *axis, RwReal angle, RwOpCombineType combineOp);
 extern RwMatrix *RwMatrixUpdate(RwMatrix *matrix);
-extern RwMatrix *RwMatrixOptimize(RwMatrix *matrix, const void *tolerance);
+extern RwMatrix *RwMatrixOptimize(RwMatrix *matrix, const RwMatrixTolerance *tolerance);
 extern RwReal RwV3dNormalize(RwV3d *out, const RwV3d *in);
 extern RwReal RwV3dLength(const RwV3d *in);
 extern RwReal RwV2dLength(const RwV2d *in);
@@ -547,6 +555,13 @@ extern RwV3d *RwV3dTransformVector(RwV3d *vectorOut, const RwV3d *vectorIn, cons
     } \
     MACRO_STOP
 #define RwMatrixSetIdentity(m) RwMatrixSetIdentityMacro(m)
+/* RenderWare 3.6's matrix initialiser (bamatrix.h): the flags only */
+#define rwMatrixInitialize(m, t) \
+    MACRO_START \
+    { \
+        rwMatrixSetFlags((m), (t)); \
+    } \
+    MACRO_STOP
 
 /* RenderWare 3.6's vector macros: statements, but for the dot product and assignment */
 #define RwV3dAdd(o, a, b) \
@@ -610,6 +625,28 @@ extern RwV3d *RwV3dTransformVector(RwV3d *vectorOut, const RwV3d *vectorIn, cons
     MACRO_START \
     { \
         *(_root) = (RwReal)sqrtf(_input); \
+    } \
+    MACRO_STOP
+
+/* RenderWare's reciprocal square root, a statement macro over rwSqrtMacro: a root of 0 is returned as it is, which
+   the game's matrix code tests (MatrixOrthoNormalize's axes, 0x333bc0) */
+#define rwInvSqrtMacro(_recip, _input) \
+    MACRO_START \
+    { \
+        RwReal _rwInvSqrtRoot; \
+        rwSqrtMacro(&_rwInvSqrtRoot, _input); \
+        if (_rwInvSqrtRoot > (RwReal)0) \
+            *(_recip) = ((RwReal)1) / _rwInvSqrtRoot; \
+        else \
+            *(_recip) = _rwInvSqrtRoot; \
+    } \
+    MACRO_STOP
+#define _rwV3dNormalizeMacro(_result, _out, _in) \
+    MACRO_START \
+    { \
+        RwReal length2 = RwV3dDotProduct((_in), (_in)); \
+        rwInvSqrtMacro(&(_result), length2); \
+        RwV3dScale(_out, _in, _result); \
     } \
     MACRO_STOP
 
