@@ -5,7 +5,7 @@
 #include "../../../src/pipe/p2/p2nodetypes.h"
 #include "../../../src/pipe/p2/pipelineglobals.h"
 
-extern RxPipeline *func_00369FA0(RxPipeline *pipeline, RwPrimitiveType primType);
+extern RxPipeline *RwIm3DSetRenderPipeline(RxPipeline *pipeline, RwPrimitiveType primType);
 extern void _rpDestroyPlatformWorldSectorPipelines(void);
 extern void _rpDestroyPlatformAtomicPipelines(void);
 extern void _rpDestroyPlatformMaterialPipelines(void);
@@ -183,11 +183,11 @@ RwBool func_0038DBC8(void)
     RWIM3DGLOBAL(platformIm3DTransformPipeline) = transform;
 
     RwIm3DSetTransformPipeline(transform);
-    func_00369FA0(triPipe, rwPRIMTYPETRILIST);
-    func_00369FA0(triPipe, rwPRIMTYPETRIFAN);
-    func_00369FA0(triPipe, rwPRIMTYPETRISTRIP);
-    func_00369FA0(linePipe, rwPRIMTYPELINELIST);
-    func_00369FA0(linePipe, rwPRIMTYPEPOLYLINE);
+    RwIm3DSetRenderPipeline(triPipe, rwPRIMTYPETRILIST);
+    RwIm3DSetRenderPipeline(triPipe, rwPRIMTYPETRIFAN);
+    RwIm3DSetRenderPipeline(triPipe, rwPRIMTYPETRISTRIP);
+    RwIm3DSetRenderPipeline(linePipe, rwPRIMTYPELINELIST);
+    RwIm3DSetRenderPipeline(linePipe, rwPRIMTYPEPOLYLINE);
 
     return TRUE;
 }
@@ -195,11 +195,11 @@ RwBool func_0038DBC8(void)
 /* Release the world module's platform Im3D pipelines (0x0038DD38). */
 void func_0038DD38(void)
 {
-    func_00369FA0(NULL, rwPRIMTYPEPOLYLINE);
-    func_00369FA0(NULL, rwPRIMTYPELINELIST);
-    func_00369FA0(NULL, rwPRIMTYPETRISTRIP);
-    func_00369FA0(NULL, rwPRIMTYPETRIFAN);
-    func_00369FA0(NULL, rwPRIMTYPETRILIST);
+    RwIm3DSetRenderPipeline(NULL, rwPRIMTYPEPOLYLINE);
+    RwIm3DSetRenderPipeline(NULL, rwPRIMTYPELINELIST);
+    RwIm3DSetRenderPipeline(NULL, rwPRIMTYPETRISTRIP);
+    RwIm3DSetRenderPipeline(NULL, rwPRIMTYPETRIFAN);
+    RwIm3DSetRenderPipeline(NULL, rwPRIMTYPETRILIST);
     RwIm3DSetTransformPipeline(NULL);
 
     /* Clear the extra platform pipeline slots at 0x38 and 0x3C. */

@@ -1,8 +1,5 @@
-#include <string.h>
-
 #include "matfxdata.h"
 
-extern "C" RwInt32 MatFXMaterialDataOffset;
 extern RwInt32 MatFXAtomicDataOffset;
 extern RwInt32 MatFXWorldSectorDataOffset;
 extern RpWorldSector *RpMatFXWorldSectorEnableEffects(RpWorldSector *);
@@ -12,13 +9,6 @@ extern "C" RwInt32 RpWorldSectorRegisterPlugin(RwInt32 size,RwUInt32 pluginID,Rw
 extern "C" RwInt32 RpWorldSectorRegisterPluginStream(RwUInt32 pluginID,RwPluginDataChunkReadCallBack read,
     RwPluginDataChunkWriteCallBack write,RwPluginDataChunkGetSizeCallBack size);
 
-struct RwMatFXInfo
-{
-    RwModuleInfo Module;
-    RwFreeList *MaterialData;
-};
-
-extern RwMatFXInfo MatFXInfo;
 extern RwFreeList _rpMatFXMaterialDataFreeList;
 extern RwInt32 _rpMatFXMaterialDataFreeListBlockSize;
 extern RwInt32 _rpMatFXMaterialDataFreeListPreallocBlocks;
@@ -26,11 +16,12 @@ extern "C" RwBool _rpMatFXPipelinesCreate(void);
 extern "C" RwBool _rpMatFXPipelinesDestroy(void);
 
 
-extern "C" void *func_00398B88(void *,const void *,RwInt32,RwInt32);
-extern "C" RwStream *func_003990B8(RwStream *,RwInt32,void *,RwInt32,RwInt32);
+void *MatFXMaterialCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size);
+RwStream *MatFXMaterialStreamRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
+                                  RwInt32 sizeInObject);
 RwStream *MatFXMaterialStreamWrite(RwStream *stream, RwInt32 binaryLength, const void *object,
                                     RwInt32 offsetInObject, RwInt32 sizeInObject);
-extern "C" RwInt32 func_00399588(const void *,RwInt32,RwInt32);
+RwInt32 MatFXMaterialStreamGetSize(const void *object, RwInt32 offsetInObject, RwInt32 sizeInObject);
 
 struct MatFXAtomicData { RwBool enabled; };
 struct MatFXWorldSectorData { RwBool enabled; };
@@ -41,7 +32,6 @@ struct MatFXWorldSectorData { RwBool enabled; };
 #define MATFXWORLDSECTORGETDATA(sector) RWPLUGINOFFSET(MatFXWorldSectorData, sector, MatFXWorldSectorDataOffset)
 #define MATFXWORLDSECTORGETCONSTDATA(sector) ((const MatFXWorldSectorData *)(((const RwUInt8 *)(sector)) + MatFXWorldSectorDataOffset))
 
-enum { rwID_MATERIALEFFECTSPLUGIN = 0x120, rwMEMHINTDUR_GLOBAL = 0x40000, rwMEMHINTDUR_EVENT = 0x30000 };
 
 static void *MatFXClose(void *instance, RwInt32 offset, RwInt32 size)
 {
@@ -246,25 +236,6 @@ extern "C" void _rpMatFXSetupMaterialRenderState(RpMaterial *material);
 RpMaterial *RpMatFXMaterialSetDualBlendModes(RpMaterial *material, RwBlendFunction srcBlendMode,
                                              RwBlendFunction dstBlendMode);
 
-static inline rpMatFXMaterialData *MatFXMaterialGetData(RpMaterial *material)
-{
-    rpMatFXMaterialData *materialData;
-
-    materialData = *MATFXMATERIALGETDATA(material);
-
-    if (materialData == NULL)
-    {
-        materialData = (rpMatFXMaterialData *)RWSRCGLOBAL(memoryAlloc)(MatFXInfo.MaterialData,
-                                                              rwMEMHINTDUR_EVENT | rwID_MATERIALEFFECTSPLUGIN);
-        if (materialData == NULL)
-            return NULL;
-
-        memset(materialData, 0, sizeof(rpMatFXMaterialData));
-        *MATFXMATERIALGETDATA(material) = materialData;
-    }
-
-    return materialData;
-}
 
 RpMaterial *RpMatFXMaterialSetEffects(RpMaterial *material, RpMatFXMaterialFlags flags)
 {
@@ -313,6 +284,134 @@ RpMaterial *RpMatFXMaterialSetEffects(RpMaterial *material, RpMatFXMaterialFlags
     return material;
 }
 
+RwFrame *RpMatFXMaterialGetBumpMapFrame(const RpMaterial *material);
+RwReal RpMatFXMaterialGetBumpMapCoefficient(const RpMaterial *material);
+RpMaterial *RpMatFXMaterialSetBumpMapFrame(RpMaterial *material, RwFrame *frame);
+RpMaterial *RpMatFXMaterialSetBumpMapCoefficient(RpMaterial *material, RwReal coef);
+RwTexture *RpMatFXMaterialGetEnvMapTexture(const RpMaterial *material);
+RwFrame *RpMatFXMaterialGetEnvMapFrame(const RpMaterial *material);
+RwReal RpMatFXMaterialGetEnvMapCoefficient(const RpMaterial *material);
+RwBool RpMatFXMaterialGetEnvMapFrameBufferAlpha(const RpMaterial *material);
+RpMaterial *RpMatFXMaterialSetEnvMapTexture(RpMaterial *material, RwTexture *texture);
+RpMaterial *RpMatFXMaterialSetEnvMapFrame(RpMaterial *material, RwFrame *frame);
+RpMaterial *RpMatFXMaterialSetEnvMapFrameBufferAlpha(RpMaterial *material, RwBool useFrameBufferAlpha);
+RpMaterial *RpMatFXMaterialSetEnvMapCoefficient(RpMaterial *material, RwReal coef);
+RwTexture *RpMatFXMaterialGetDualTexture(const RpMaterial *material);
+const RpMaterial *RpMatFXMaterialGetDualBlendModes(const RpMaterial *material, RwBlendFunction *srcBlendMode,
+                                                   RwBlendFunction *dstBlendMode);
+RpMaterial *RpMatFXMaterialSetDualTexture(RpMaterial *material, RwTexture *texture);
+const RpMaterial *RpMatFXMaterialGetUVTransformMatrices(const RpMaterial *material, RwMatrix **baseTransform,
+                                                        RwMatrix **dualTransform);
+RpMaterial *RpMatFXMaterialSetUVTransformMatrices(RpMaterial *material, RwMatrix *baseTransform,
+                                                  RwMatrix *dualTransform);
+
+void *MatFXMaterialCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size)
+{
+    const RpMaterial *srcMaterial;
+    const rpMatFXMaterialData *srcMaterialData;
+    RpMaterial *dstMaterial;
+    rpMatFXMaterialData *dstMaterialData;
+    RwUInt8 pass;
+
+    srcMaterial = (const RpMaterial *)srcObject;
+    dstMaterial = (RpMaterial *)dstObject;
+
+    srcMaterialData = *MATFXMATERIALGETDATA(srcMaterial);
+
+    if (srcMaterialData == NULL)
+        return NULL;
+
+    dstMaterialData = MatFXMaterialGetData(dstMaterial);
+
+    if (dstMaterialData == NULL)
+        return NULL;
+
+    RpMatFXMaterialSetEffects(dstMaterial, srcMaterialData->flags);
+
+    for (pass = rpSECONDPASS; pass < rpMAXPASS; pass++)
+    {
+        switch (srcMaterialData->data[pass].flag)
+        {
+        case rpMATFXEFFECTNULL:
+            break;
+        case rpMATFXEFFECTBUMPMAP:
+        {
+            const MatFXBumpMapData *srcBumpMapData;
+            MatFXBumpMapData *dstBumpMapData;
+            RwFrame *frame;
+            RwReal coef;
+
+            srcBumpMapData = &srcMaterialData->data[pass].data.bumpMap;
+            dstBumpMapData = &dstMaterialData->data[pass].data.bumpMap;
+
+            frame = RpMatFXMaterialGetBumpMapFrame(srcMaterial);
+            coef = RpMatFXMaterialGetBumpMapCoefficient(srcMaterial);
+
+            RpMatFXMaterialSetBumpMapFrame(dstMaterial, frame);
+            RpMatFXMaterialSetBumpMapCoefficient(dstMaterial, coef);
+
+            dstBumpMapData->texture = srcBumpMapData->texture;
+            dstBumpMapData->bumpTexture = srcBumpMapData->bumpTexture;
+
+            if (dstBumpMapData->texture)
+                RwTextureAddRef(dstBumpMapData->texture);
+
+            if (dstBumpMapData->bumpTexture)
+                RwTextureAddRef(dstBumpMapData->bumpTexture);
+        }
+        break;
+        case rpMATFXEFFECTENVMAP:
+        {
+            RwTexture *texture;
+            RwFrame *frame;
+            RwReal coef;
+            RwBool useFrameBufferAlpha;
+
+            texture = RpMatFXMaterialGetEnvMapTexture(srcMaterial);
+            frame = RpMatFXMaterialGetEnvMapFrame(srcMaterial);
+            coef = RpMatFXMaterialGetEnvMapCoefficient(srcMaterial);
+            useFrameBufferAlpha = RpMatFXMaterialGetEnvMapFrameBufferAlpha(srcMaterial);
+
+            if (texture)
+                RpMatFXMaterialSetEnvMapTexture(dstMaterial, texture);
+
+            RpMatFXMaterialSetEnvMapFrame(dstMaterial, frame);
+            RpMatFXMaterialSetEnvMapFrameBufferAlpha(dstMaterial, useFrameBufferAlpha);
+            RpMatFXMaterialSetEnvMapCoefficient(dstMaterial, coef);
+        }
+        break;
+        case rpMATFXEFFECTDUAL:
+        {
+            RwTexture *texture;
+            RwBlendFunction srcBlendMode;
+            RwBlendFunction dstBlendMode;
+
+            texture = RpMatFXMaterialGetDualTexture(srcMaterial);
+            RpMatFXMaterialGetDualBlendModes(srcMaterial, &srcBlendMode, &dstBlendMode);
+
+            if (texture)
+                RpMatFXMaterialSetDualTexture(dstMaterial, texture);
+
+            RpMatFXMaterialSetDualBlendModes(dstMaterial, srcBlendMode, dstBlendMode);
+        }
+        break;
+        case rpMATFXEFFECTUVTRANSFORM:
+        {
+            RwMatrix *baseTransform;
+            RwMatrix *dualTransform;
+
+            srcMaterial = RpMatFXMaterialGetUVTransformMatrices(srcMaterial, &baseTransform, &dualTransform);
+            dstMaterial = RpMatFXMaterialSetUVTransformMatrices(dstMaterial, baseTransform, dualTransform);
+        }
+        break;
+        default:
+            break;
+        }
+    }
+
+    return dstObject;
+}
+
 RwBool RpMatFXPluginAttach(void)
 {
     RwInt32 offset;
@@ -323,12 +422,12 @@ RwBool RpMatFXPluginAttach(void)
 
     MatFXMaterialDataOffset =
         RpMaterialRegisterPlugin(sizeof(rpMatFXMaterialData *), rwID_MATERIALEFFECTSPLUGIN, MatFXMaterialConstructor,
-                                 MatFXMaterialDestructor, func_00398B88);
+                                 MatFXMaterialDestructor, MatFXMaterialCopy);
     if (MatFXMaterialDataOffset < 0)
         return FALSE;
 
-    offset = RpMaterialRegisterPluginStream(rwID_MATERIALEFFECTSPLUGIN, func_003990B8,
-                                            MatFXMaterialStreamWrite, func_00399588);
+    offset = RpMaterialRegisterPluginStream(rwID_MATERIALEFFECTSPLUGIN, MatFXMaterialStreamRead,
+                                            MatFXMaterialStreamWrite, MatFXMaterialStreamGetSize);
     if (offset < 0)
         return FALSE;
 

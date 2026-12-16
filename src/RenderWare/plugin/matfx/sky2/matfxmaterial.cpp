@@ -54,54 +54,8 @@ RpMaterial *RpMatFXMaterialSetupDualTexture(RpMaterial *material, RwTexture *tex
     return material;
 }
 
-extern "C" RwInt32 MatFXMaterialDataOffset;
-
-namespace
-{
-
-#define MATFXMATERIALGETDATA(_material) ((rpMatFXMaterialData **)(((RwUInt8 *)(_material)) + MatFXMaterialDataOffset))
 #define MATFXMATERIALGETCONSTDATA(_material) \
     ((const rpMatFXMaterialData *const *)(((const RwUInt8 *)(_material)) + MatFXMaterialDataOffset))
-
-static inline MatFXEffectUnion *MatFXGetData(RpMaterial *material, RpMatFXMaterialFlags flags)
-{
-    rpMatFXMaterialData *materialData;
-    RwUInt8 pass;
-
-    materialData = *MATFXMATERIALGETDATA(material);
-
-    for (pass = rpSECONDPASS; pass < rpMAXPASS; pass++)
-    {
-        MatFXEffectData *effect = &materialData->data[pass];
-        if (effect->flag == flags)
-        {
-            return &effect->data;
-        }
-    }
-
-    return NULL;
-}
-
-static inline const MatFXEffectUnion *MatFXGetConstData(const RpMaterial *material, RpMatFXMaterialFlags flags)
-{
-    const rpMatFXMaterialData *materialData;
-    RwUInt8 pass;
-
-    materialData = *MATFXMATERIALGETCONSTDATA(material);
-
-    for (pass = rpSECONDPASS; pass < rpMAXPASS; pass++)
-    {
-        const MatFXEffectData *effect = &materialData->data[pass];
-        if (effect->flag == flags)
-        {
-            return &effect->data;
-        }
-    }
-
-    return NULL;
-}
-
-} // namespace
 
 RpMatFXMaterialFlags RpMatFXMaterialGetEffects(const RpMaterial *material)
 {

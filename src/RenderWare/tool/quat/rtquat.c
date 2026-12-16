@@ -39,11 +39,12 @@ extern RwError *func_003332A0(RwError *error);
 
 typedef RtQuat *(*RwQuatFromDiagDomMatrixFunc)(RtQuat *const, const RwMatrix *const);
 
-static RtQuat *QuatFromPositiveDiagMatrix(RtQuat *const qpQuat, const RwMatrix *const mpMatrix, RwReal rTR)
+static RtQuat *QuatFromPositiveDiagMatrix(RtQuat *const qpQuat, const RwMatrix *const mpMatrix)
 {
     RwReal rS;
 
-    rwSqrtMacro(&rS, rTR + ((RwReal)1));
+    rS = mpMatrix->right.x + mpMatrix->up.y + mpMatrix->at.z + ((RwReal)1);
+    rwSqrtMacro(&rS, rS);
 
     qpQuat->real = rS * ((RwReal)0.5);
     rS = ((RwReal)0.5) / rS;
@@ -117,7 +118,7 @@ RwBool RtQuatConvertFromMatrix(RtQuat *const qpQuat, const RwMatrix *const mpMat
 
         if (rTR > ((RwReal)0))
         {
-            QuatFromPositiveDiagMatrix(qpQuat, mpMatrix, rTR);
+            QuatFromPositiveDiagMatrix(qpQuat, mpMatrix);
         }
         else
         {

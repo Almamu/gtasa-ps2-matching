@@ -294,7 +294,7 @@ static RpAtomic *SkinAtomicAttachBestPipeForAttachedPlugins(RpAtomic *atomic, Rp
     else if (!ToonPluginIsAttached() && type == rpSKINTYPETOON)
         type = rpSKINTYPEGENERIC;
 
-    return func_00375458(atomic, type);
+    return _rpSkinPipelinesAttach(atomic, type);
 }
 
 static RpAtomic *SkinAtomicSetup(RpAtomic *atomic, RpSkinType type)

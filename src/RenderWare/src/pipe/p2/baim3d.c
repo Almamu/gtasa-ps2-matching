@@ -238,38 +238,37 @@ RxPipeline *RwIm3DSetRenderPipeline(RxPipeline *pipeline, RwPrimitiveType primTy
         case rwPRIMTYPETRILIST:
         {
             RWIM3DGLOBAL(im3DRenderPipelines).triList = pipeline;
-            break;
+            return pipeline;
         }
         case rwPRIMTYPETRIFAN:
         {
             RWIM3DGLOBAL(im3DRenderPipelines).triFan = pipeline;
-            break;
+            return pipeline;
         }
         case rwPRIMTYPETRISTRIP:
         {
             RWIM3DGLOBAL(im3DRenderPipelines).triStrip = pipeline;
-            break;
+            return pipeline;
         }
         case rwPRIMTYPELINELIST:
         {
             RWIM3DGLOBAL(im3DRenderPipelines).lineList = pipeline;
-            break;
+            return pipeline;
         }
         case rwPRIMTYPEPOLYLINE:
         {
             RWIM3DGLOBAL(im3DRenderPipelines).polyLine = pipeline;
-            break;
+            return pipeline;
         }
         case rwPRIMTYPEPOINTLIST:
         {
             RWIM3DGLOBAL(im3DRenderPipelines).pointList = pipeline;
-            break;
+            return pipeline;
         }
         default:
-        {
             SetIm3DError((E_RX_INVALIDPRIMTYPE, primType));
-            return NULL;
-        }
+            pipeline = NULL;
+            break;
         }
     }
     else
@@ -286,8 +285,7 @@ RxPipeline *RwIm3DSetRenderPipeline(RxPipeline *pipeline, RwPrimitiveType primTy
             {
                 RWIM3DGLOBAL(im3DRenderPipelines).triList = NULL;
             }
-            pipeline = RWIM3DGLOBAL(im3DRenderPipelines).triList;
-            break;
+            return RWIM3DGLOBAL(im3DRenderPipelines).triList;
         }
         case rwPRIMTYPETRIFAN:
         {
@@ -299,8 +297,7 @@ RxPipeline *RwIm3DSetRenderPipeline(RxPipeline *pipeline, RwPrimitiveType primTy
             {
                 RWIM3DGLOBAL(im3DRenderPipelines).triFan = NULL;
             }
-            pipeline = RWIM3DGLOBAL(im3DRenderPipelines).triFan;
-            break;
+            return RWIM3DGLOBAL(im3DRenderPipelines).triFan;
         }
         case rwPRIMTYPETRISTRIP:
         {
@@ -312,8 +309,7 @@ RxPipeline *RwIm3DSetRenderPipeline(RxPipeline *pipeline, RwPrimitiveType primTy
             {
                 RWIM3DGLOBAL(im3DRenderPipelines).triStrip = NULL;
             }
-            pipeline = RWIM3DGLOBAL(platformIm3DRenderPipelines).triStrip;
-            break;
+            return RWIM3DGLOBAL(platformIm3DRenderPipelines).triStrip;
         }
         case rwPRIMTYPELINELIST:
         {
@@ -325,8 +321,7 @@ RxPipeline *RwIm3DSetRenderPipeline(RxPipeline *pipeline, RwPrimitiveType primTy
             {
                 RWIM3DGLOBAL(im3DRenderPipelines).lineList = NULL;
             }
-            pipeline = RWIM3DGLOBAL(platformIm3DRenderPipelines).lineList;
-            break;
+            return RWIM3DGLOBAL(platformIm3DRenderPipelines).lineList;
         }
         case rwPRIMTYPEPOLYLINE:
         {
@@ -338,8 +333,7 @@ RxPipeline *RwIm3DSetRenderPipeline(RxPipeline *pipeline, RwPrimitiveType primTy
             {
                 RWIM3DGLOBAL(im3DRenderPipelines).polyLine = NULL;
             }
-            pipeline = RWIM3DGLOBAL(platformIm3DRenderPipelines).polyLine;
-            break;
+            return RWIM3DGLOBAL(platformIm3DRenderPipelines).polyLine;
         }
         case rwPRIMTYPEPOINTLIST:
         {
@@ -351,14 +345,12 @@ RxPipeline *RwIm3DSetRenderPipeline(RxPipeline *pipeline, RwPrimitiveType primTy
             {
                 RWIM3DGLOBAL(im3DRenderPipelines).pointList = NULL;
             }
-            pipeline = RWIM3DGLOBAL(platformIm3DRenderPipelines).pointList;
-            break;
+            return RWIM3DGLOBAL(platformIm3DRenderPipelines).pointList;
         }
         default:
-        {
             SetIm3DError((E_RX_INVALIDPRIMTYPE, primType));
-            return NULL;
-        }
+            pipeline = NULL;
+            break;
         }
     }
 

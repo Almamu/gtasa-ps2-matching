@@ -4,6 +4,7 @@ flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
 - _rpSkinDeinitialize
 - _rpSkinGeometryNativeRead
+- _rpSkinPipelinesAttach
 - _rpSkinPipelinesCreate
 - _rpSkinPipelinesDestroy
 - func_003753F8

@@ -1,7 +1,10 @@
 src: src/RenderWare/world/babinworapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O3
+flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
+- RpWorldStreamGetSize
+- RpWorldStreamRead
+- RpWorldStreamWrite
 - _rpBinaryWorldClose
 - _rpBinaryWorldOpen
 - _rpPlaneSectorChunkInfoRead
@@ -14,4 +17,9 @@ matched:
 - _rpWriteSectRights
 - _rpWriteWorldRights
 constants:
+  PlaneSectorStreamGetSize: 0x00375C90
+  PlaneSectorStreamRead: 0x00375F88
+  PlaneSectorStreamWrite: 0x00375E18
+  WorldSectorStreamRead: 0x00375788
+  WorldSectorStreamWrite: 0x003754A0
   binWorldModule: 0x0066C378

@@ -1,10 +1,15 @@
 src: src/RenderWare/plugin/matfx/sky2/matfxstream.cpp
 compiler: ee-gcc2.95.3-136
-flags: -O3
+flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
+- MatFXMaterialStreamGetSize__FPCvii
+- MatFXMaterialStreamRead__FP8RwStreamiPvii
 - MatFXMaterialStreamWrite__FP8RwStreamiPCvii
+- RpMatFXMaterialSetBumpMapTexture__FP10RpMaterialP9RwTexture
 - _rpMatFXStreamReadTexture__FP8RwStreamPP9RwTexture
 - _rpMatFXStreamSizeTexture__FPC9RwTexture
 - _rpMatFXStreamWriteTexture__FP8RwStreamPC9RwTexture
 constants:
+  MatFXMaterialStreamGetSize__FPCvii+0x60: 0x0064FFC0
+  MatFXMaterialStreamRead__FP8RwStreamiPvii+0xdc: 0x0064FFA0
   MatFXMaterialStreamWrite__FP8RwStreamiPCvii+0x8c: 0x0064FF80

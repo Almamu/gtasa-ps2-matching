@@ -7,7 +7,7 @@
 #include "matfxdata.h"
 
 extern "C" RpWorld *RpWorldSectorGetWorld(const RpWorldSector *sector);
-extern "C" RwTexture *func_00399698(const RwTexture *baseTexture, const RwTexture *effectTexture);
+RwTexture *_rpMatFXTextureMaskCreate(const RwTexture *baseTexture, const RwTexture *maskTexture);
 extern "C" RpAtomic *_rpMatFXPipelineAtomicSetup(RpAtomic *atomic);
 extern "C" RpWorldSector *_rpMatFXPipelineWorldSectorSetup(RpWorldSector *worldSector);
 
@@ -363,5 +363,5 @@ extern "C" RpWorldSector *_rpMatFXPipelineWorldSectorSetup(RpWorldSector *worldS
 
 extern "C" RwTexture *_rpMatFXSetupBumpMapTexture(const RwTexture *baseTexture, const RwTexture *effectTexture)
 {
-    return func_00399698(baseTexture, effectTexture);
+    return _rpMatFXTextureMaskCreate(baseTexture, effectTexture);
 }

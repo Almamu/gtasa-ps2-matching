@@ -69,9 +69,9 @@ struct tagStackEntry
 #define POP(_l, _r, _bit) \
     { \
         stackptr--; \
-        (_bit) = stackptr->bit; \
         (_l) = stackptr->l; \
         (_r) = stackptr->r; \
+        (_bit) = stackptr->bit; \
     }
 
 /* A radix exchange sort: each partition is split on one key bit, from the highest down, with an explicit stack of */
@@ -166,11 +166,9 @@ static void _insertionsort(RwUInt8 *elements, RwUInt32 numElements, RwUInt32 ele
     }
 }
 
-/* PC's _msbitpos returns -1 for 0, it sorts more than 5 elements (Android: 6 or more) and more than 1, and the pop
-   reads the bit first. Where Android differs (rwl2, matched under VC6): the minimum's search starts from i, capped at
-   4, which is copied into minKeyIndex before i steps down (Android caps minKeyIndex itself: VC6 then keeps it in one
-   register where the original moves it from eax to esi); _repartition sets savel at the top of each pass (the
-   original stores it again on the back edge), and _insertionsort walks p over the element before the one placed. */
+/* _msbitpos returns -1 for 0, it sorts more than 5 elements and more than 1, and the pop reads the bounds before the
+   bit (0x00372A18). The minimum's search starts from i, capped at 4, which is copied into minKeyIndex before i steps
+   down. */
 void _rx_rxRadixExchangeSort(void *elements, RwUInt32 numElements, RwUInt32 elementSize, RwUInt32 elementKeyOffset,
                              RwUInt32 keyLo, RwUInt32 keyHi)
 {

@@ -304,3 +304,18 @@ RwBool _rpSkinPipelinesDestroy(void)
 }
 
 #undef SetSkinError
+
+/* The game's pipeline registry (Game/RwStuff/PS2PDSPipeline.h) */
+extern RxPipeline *GetPS2Pipeline(RwUInt32 pipelineId);
+
+/* Skinned atomics all get the game's skinned pipeline, 0x11002, whatever their skin type: the original still tests the
+   type (0x00375458), but both of its arms ask for the same pipeline */
+RpAtomic *_rpSkinPipelinesAttach(RpAtomic *atomic, RpSkinType type)
+{
+    if (type == rpNASKINTYPE || type == rpSKINTYPEMATFX || type < rpSKINTYPETOON)
+        atomic->pipeline = GetPS2Pipeline(0x11002);
+    else
+        atomic->pipeline = GetPS2Pipeline(0x11002);
+
+    return atomic;
+}

@@ -6,6 +6,9 @@ matched:
 - RwIm3DRenderLine
 - RwIm3DRenderPrimitive
 - RwIm3DRenderTriangle
+- RwIm3DSetRenderPipeline
 constants:
   RwIm3DRenderIndexedPrimitive+0x50: 0x0064F580
   RwIm3DRenderPrimitive+0x70: 0x0064F5A0
+  RwIm3DSetRenderPipeline+0x1c: 0x0064F5C0
+  RwIm3DSetRenderPipeline+0x114: 0x0064F5E0

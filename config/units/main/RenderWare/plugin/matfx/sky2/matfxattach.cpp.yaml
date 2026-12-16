@@ -2,6 +2,7 @@ src: src/RenderWare/plugin/matfx/sky2/matfxattach.cpp
 compiler: ee-gcc2.95.3-136
 flags: -O3
 matched:
+- MatFXMaterialCopy__FPvPCvii
 - RpMatFXMaterialSetEffects__FP10RpMaterial20RpMatFXMaterialFlags
 - RpMatFXPluginAttach__Fv
 constants:
@@ -13,6 +14,7 @@ constants:
   MatFXAtomicStreamWrite__FP8RwStreamiPCvii: 0x0039AD10
   MatFXClose__FPvii: 0x0039AB28
   MatFXMaterialConstructor__FPvii: 0x0039AC30
+  MatFXMaterialCopy__FPvPCvii+0xe4: 0x0064FF60
   MatFXMaterialDestructor__FPvii: 0x0039AC48
   MatFXOpen__FPvii: 0x0039AB90
   MatFXWorldSectorConstructor__FPvii: 0x0039ADB8

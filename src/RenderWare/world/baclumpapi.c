@@ -619,6 +619,286 @@ RpClump *RpClumpCreateSpace(const RwV3d *position, RwReal radius)
     return clump;
 }
 
+typedef struct RpClumpStreamWriteStatus RpClumpStreamWriteStatus;
+
+struct RpClumpStreamWriteStatus
+{
+    RwStream *stream;
+    rwFrameList fl;
+    rpGeometryList gl;
+    RwBool success;
+};
+
+typedef struct rpAtomicBinary _rpAtomicBinary;
+
+struct rpAtomicBinary
+{
+    RwInt32 frameIndex;
+    RwInt32 geomIndex;
+    RwInt32 flags;
+    RwInt32 unused;
+};
+
+/* what an atomic streams besides its geometry's chunk and its plugins' data: its struct chunk (the header and
+   _rpAtomicBinary) and one more chunk's header (0x28) */
+#define rpATOMICSTREAMSTRUCTSIZE \
+    (rwCHUNKHEADERSIZE + sizeof(_rpAtomicBinary) + rwCHUNKHEADERSIZE)
+
+extern RwUInt32 RpAtomicStreamGetSize(RpAtomic *atomic);
+
+enum
+{
+    E_RW_BADVERSION = 0x80000004,
+    E_RW_READ = 0x8000001A,
+    rwLIBRARYBASEVERSION = 0x34000
+};
+
+extern RwBool _rwFrameListFindFrame(const rwFrameList *frameList, const RwFrame *frame, RwInt32 *npIndex);
+extern RpGeometry *RpGeometryStreamRead(RwStream *stream);
+extern const RwPluginRegistry *_rwPluginRegistryInvokeRights(const RwPluginRegistry *reg, RwUInt32 id, void *obj,
+                                                             RwUInt32 extraData);
+
+/* The original's code (0x00377148), out of line; placed once its only caller, RpClumpStreamRead, matches */
+static rpGeometryList *GeometryListStreamRead(RwStream *stream, rpGeometryList *geomList)
+{
+    RwInt32 gl;
+    RwInt32 i;
+    RwUInt32 size;
+    RwUInt32 version;
+
+    if (!RwStreamFindChunk(stream, rwID_STRUCT, &size, &version))
+    {
+        return NULL;
+    }
+
+    if ((version >= rwLIBRARYBASEVERSION) && (version <= rwLIBRARYCURRENTVERSION))
+    {
+        if (RwStreamRead(stream, &gl, sizeof(gl)) != sizeof(gl))
+        {
+            return NULL;
+        }
+
+        geomList->numGeoms = 0;
+
+        if (gl > 0)
+        {
+            geomList->geometries = (RpGeometry **)RwMalloc(sizeof(RpGeometry *) * gl, rwMEMHINTDUR_EVENT | rwID_GEOMETRY);
+            if (!geomList->geometries)
+            {
+                RWERROR((E_RW_NOMEM, sizeof(RpGeometry *) * gl));
+                return NULL;
+            }
+        }
+        else
+        {
+            geomList->geometries = NULL;
+        }
+
+        for (i = 0; i < gl; i++)
+        {
+            if (!RwStreamFindChunk(stream, rwID_GEOMETRY, NULL, &version))
+            {
+                GeometryListDeinitialize(geomList);
+                return NULL;
+            }
+
+            if ((version >= rwLIBRARYBASEVERSION) && (version <= rwLIBRARYCURRENTVERSION))
+            {
+                if (!(geomList->geometries[i] = RpGeometryStreamRead(stream)))
+                {
+                    GeometryListDeinitialize(geomList);
+                    return NULL;
+                }
+
+                geomList->numGeoms++;
+            }
+            else
+            {
+                GeometryListDeinitialize(geomList);
+                return NULL;
+            }
+        }
+
+    }
+    else
+    {
+        RWERROR((E_RW_BADVERSION));
+        return NULL;
+    }
+
+    return geomList;
+}
+
+static RpAtomic *ClumpAtomicStreamWrite(RpAtomic *atomic, void *pData)
+{
+    RpClumpStreamWriteStatus *status = (RpClumpStreamWriteStatus *)pData;
+    _rpAtomicBinary a;
+
+    if (!status->gl.numGeoms)
+    {
+        if (!RwStreamWriteChunkHeader(status->stream, rwID_ATOMIC, RpAtomicStreamGetSize(atomic)))
+        {
+            status->success = FALSE;
+            return NULL;
+        }
+    }
+    else
+    {
+        RwUInt32 size = _rwPluginRegistryGetSize(&atomicTKList, atomic) + rpATOMICSTREAMSTRUCTSIZE;
+
+        if (!RwStreamWriteChunkHeader(status->stream, rwID_ATOMIC, size))
+        {
+            status->success = FALSE;
+            return NULL;
+        }
+    }
+
+    if (!RwStreamWriteChunkHeader(status->stream, rwID_STRUCT, sizeof(a)))
+    {
+        return NULL;
+    }
+
+    a.flags = RpAtomicGetFlags(atomic);
+    a.unused = 0;
+
+    if (status->fl.numFrames)
+    {
+        if (!_rwFrameListFindFrame(&status->fl, RpAtomicGetFrame(atomic), &a.frameIndex))
+        {
+            status->success = FALSE;
+            return NULL;
+        }
+    }
+
+    if (status->gl.numGeoms)
+    {
+        if (!GeometryListFindGeometry(&status->gl, RpAtomicGetGeometry(atomic), &a.geomIndex))
+        {
+            status->success = FALSE;
+            return NULL;
+        }
+    }
+
+    if (!RwStreamWrite(status->stream, &a, sizeof(a)))
+    {
+        status->success = FALSE;
+        return NULL;
+    }
+
+    if (!status->gl.numGeoms)
+    {
+        if (!RpGeometryStreamWrite(atomic->geometry, status->stream))
+        {
+            status->success = FALSE;
+            return NULL;
+        }
+    }
+
+    if (!_rwPluginRegistryWriteDataChunks(&atomicTKList, status->stream, atomic))
+    {
+        status->success = FALSE;
+        return NULL;
+    }
+
+    return atomic;
+}
+
+static RpAtomic *ClumpAtomicStreamRead(RwStream *stream, rwFrameList *fl, rpGeometryList *gl)
+{
+    RwBool status;
+    RwUInt32 size;
+    RwUInt32 version;
+
+    if (!RwStreamFindChunk(stream, rwID_STRUCT, &size, &version))
+    {
+        RWERROR((E_RW_READ));
+        return NULL;
+    }
+
+    if ((version >= rwLIBRARYBASEVERSION) && (version <= rwLIBRARYCURRENTVERSION))
+    {
+        RpAtomic *atom;
+        _rpAtomicBinary a;
+        RpGeometry *geom;
+
+        memset(&a, 0, sizeof(a));
+        if (size != RwStreamRead(stream, &a, size))
+        {
+            RWERROR((E_RW_READ));
+            return NULL;
+        }
+
+        atom = RpAtomicCreate();
+        if (!atom)
+        {
+            return NULL;
+        }
+
+        RpAtomicSetFlags(atom, a.flags);
+
+        if (fl->numFrames)
+        {
+            RpAtomicSetFrame(atom, fl->frames[a.frameIndex]);
+        }
+
+        if (gl->numGeoms)
+        {
+            RpAtomicSetGeometry(atom, gl->geometries[a.geomIndex], 0);
+        }
+        else
+        {
+            status = RwStreamFindChunk(stream, rwID_GEOMETRY, NULL, &version);
+            if (!status)
+            {
+                RpAtomicDestroy(atom);
+                RWERROR((E_RW_READ));
+                return NULL;
+            }
+
+            if ((version >= rwLIBRARYBASEVERSION) && (version <= rwLIBRARYCURRENTVERSION))
+            {
+                geom = RpGeometryStreamRead(stream);
+                if (!geom)
+                {
+                    RpAtomicDestroy(atom);
+                    RWERROR((E_RW_READ));
+                    return NULL;
+                }
+            }
+            else
+            {
+                RpAtomicDestroy(atom);
+                RWERROR((E_RW_BADVERSION));
+                return NULL;
+            }
+
+            RpAtomicSetGeometry(atom, geom, 0);
+            RpGeometryDestroy(geom);
+        }
+
+        lastSeenRightsPluginId = 0;
+        lastSeenExtraData = 0;
+
+        if (!_rwPluginRegistryReadDataChunks(&atomicTKList, stream, atom))
+        {
+            RWERROR((E_RW_READ));
+            return NULL;
+        }
+
+        if (lastSeenRightsPluginId)
+        {
+            _rwPluginRegistryInvokeRights(&atomicTKList, lastSeenRightsPluginId, atom, lastSeenExtraData);
+        }
+
+        return atom;
+    }
+    else
+    {
+        RWERROR((E_RW_BADVERSION));
+        return NULL;
+    }
+}
+
 inline RpAtomic *RpAtomicSetGeometry(RpAtomic *atomic, RpGeometry *geometry, RwUInt32 flags)
 {
     if (geometry != atomic->geometry)
@@ -884,34 +1164,6 @@ RwInt32 _rpSizeAtomicRights(const void *obj, RwInt32 off, RwInt32 size)
     return 0;
 }
 
-typedef struct RpClumpStreamWriteStatus RpClumpStreamWriteStatus;
-
-struct RpClumpStreamWriteStatus
-{
-    RwStream *stream;
-    rwFrameList fl;
-    rpGeometryList gl;
-    RwBool success;
-};
-
-typedef struct rpAtomicBinary _rpAtomicBinary;
-
-struct rpAtomicBinary
-{
-    RwInt32 frameIndex;
-    RwInt32 geomIndex;
-    RwInt32 flags;
-    RwInt32 unused;
-};
-
-/* what an atomic streams besides its geometry's chunk and its plugins' data: its struct chunk (the header and
-   _rpAtomicBinary) and one more chunk's header (0x28) */
-#define rpATOMICSTREAMSTRUCTSIZE \
-    (rwCHUNKHEADERSIZE + sizeof(_rpAtomicBinary) + rwCHUNKHEADERSIZE)
-
-extern RpAtomic *func_00377418(RpAtomic *atomic, RpClumpStreamWriteStatus *status);
-extern RpAtomic *func_00377628(RwStream *stream, rwFrameList *fl, rpGeometryList *gl);
-
 RwUInt32 RpAtomicStreamGetSize(RpAtomic *atomic)
 {
     RwUInt32 size;
@@ -931,7 +1183,7 @@ RpAtomic *RpAtomicStreamWrite(RpAtomic *atomic, RwStream *stream)
     streamStatus.fl.numFrames = 0;
     streamStatus.gl.numGeoms = 0;
 
-    return func_00377418(atomic, &streamStatus);
+    return ClumpAtomicStreamWrite(atomic, &streamStatus);
 }
 
 RpAtomic *RpAtomicStreamRead(RwStream *stream)
@@ -942,7 +1194,7 @@ RpAtomic *RpAtomicStreamRead(RwStream *stream)
     fl.numFrames = 0;
     gl.numGeoms = 0;
 
-    return func_00377628(stream, &fl, &gl);
+    return ClumpAtomicStreamRead(stream, &fl, &gl);
 }
 
 
@@ -1332,7 +1584,7 @@ RpClump *RpClumpStreamWrite(RpClump *clump, RwStream *stream)
     streamStatus.success = TRUE;
     streamStatus.stream = stream;
 
-    RpClumpForAllAtomics(clump, (RpAtomicCallBack)func_00377418, &streamStatus);
+    RpClumpForAllAtomics(clump, ClumpAtomicStreamWrite, &streamStatus);
 
     if (cl.numLights > 0 && streamStatus.success)
     {
@@ -1428,15 +1680,6 @@ inline RpClump *RpClumpAddAtomic(RpClump *clump, RpAtomic *atomic)
 }
 
 
-enum
-{
-    E_RW_BADVERSION = 0x80000004,
-    E_RW_READ = 0x8000001A,
-    rwLIBRARYBASEVERSION = 0x34000
-};
-
-/* GeometryListStreamRead (baclump.c's static), out of line */
-extern rpGeometryList *func_00377148(RwStream *stream, rpGeometryList *geomList);
 
 extern RpLight *RpLightStreamRead(RwStream *stream);
 extern RwCamera *RwCameraStreamRead(RwStream *stream);
@@ -1509,7 +1752,7 @@ RpClump *RpClumpStreamRead(RwStream *stream)
             return NULL;
         }
 
-        status = (NULL != func_00377148(stream, &gl));
+        status = (NULL != GeometryListStreamRead(stream, &gl));
         if (!status)
         {
             _rwFrameListDeinitialize(&fl);
@@ -1523,7 +1766,7 @@ RpClump *RpClumpStreamRead(RwStream *stream)
             status = RwStreamFindChunk(stream, rwID_ATOMIC, NULL, &version);
             if (status)
             {
-                atom = func_00377628(stream, &fl, &gl);
+                atom = ClumpAtomicStreamRead(stream, &fl, &gl);
                 status = (atom != NULL);
             }
 

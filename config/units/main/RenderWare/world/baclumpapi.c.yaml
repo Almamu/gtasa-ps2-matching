@@ -65,6 +65,8 @@ matched:
 - _rpWriteAtomicRights
 constants:
   ClumpAtomicCloneAndAttach: 0x0037A018
+  ClumpAtomicStreamRead: 0x00377628
+  ClumpAtomicStreamWrite: 0x00377418
   ClumpDeInitCameraExt: 0x0037A0D8
   ClumpDeInitLightExt: 0x0037A100
   ClumpInitCameraEx: 0x0037A0B8
