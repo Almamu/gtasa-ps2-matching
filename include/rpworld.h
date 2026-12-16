@@ -404,6 +404,7 @@ extern RwInt32 RpClumpGetNumAtomics(RpClump *clump);
 extern RpClump *RpClumpStreamRead(RwStream *stream);
 extern RpClump *RpClumpStreamWrite(RpClump *clump, RwStream *stream);
 extern RpGeometry *RpGeometryStreamRead(RwStream *stream);
+extern RwUInt32 RpGeometryStreamGetSize(const RpGeometry *geometry);
 extern RwInt32 RpClumpRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
                                      RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
 extern RpLight *RpLightCreate(RwInt32 type);
