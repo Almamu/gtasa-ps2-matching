@@ -1158,10 +1158,20 @@ void FxEmitter_c::CreateParticles(float currTime, float deltaTime)
 
 }
 
+// The random ranges' fraction through an inline: the game calls rand() before it reads the range (0x3CE194, 0x3CE36C,
+// 0x3CE518), where the expression written out loads the low end first and keeps it in a saved register across the
+// call. TODO(#1476): the helper is a guess; theta's fraction is written out (with the helper its product isn't kept).
+static inline float FxRand01()
+{
+    return (rand() % 10000) * 0.0001f;
+}
+
 // The PS2's radius test is a float abs.s and compare (0x3CE1E8), no double fabs; `1.0 / sqrt` is its rsqrt.s
-// (0x3CE2D4). Not matched yet: from m_currRot on (0x3CE17C) the game loads each random range's low end after the
-// rand() call, where Metrowerks loads it before the call and keeps it in a saved register, and the radius branch
-// multiplies by the radius in each arm (0x3CE2E4).
+// (0x3CE2D4), and each arm multiplies by the radius (0x3CE2E4, 0x3CE34C). Its sine table reads are the unsigned ones
+// RotateVecAboutVec has (0x3CE580). Not matched yet (768 of 790 instructions): the ranges' registers (the game loads
+// the high end first, 0x3CE190), phi's products (a mula/msub pair, 0x3CE548, where this shares angle.x's) and the
+// table lookups, which the game computes one by one where this shares phi's index between two.
+
 FxEmitterPrt_c *FxEmitter_c::CreateParticle(EmissionInfo_t *emissionInfo, RwMatrix *wldMat, RwV3d *velOverride,
                                             float timeSince, FxPrtMult_c *fxMults, float brightness, bool8 createLocal)
 {
@@ -1190,8 +1200,7 @@ FxEmitterPrt_c *FxEmitter_c::CreateParticle(EmissionInfo_t *emissionInfo, RwMatr
         prtPtr->m_randG = (0.0f + (rand() % 10000) * 0.0001f) * FX_PRT_MULT_SCALE;
         prtPtr->m_randB = (0.0f + (rand() % 10000) * 0.0001f) * FX_PRT_MULT_SCALE;
         prtPtr->m_brightness = brightness * FX_PRT_BRIGHTNESS_SCALE;
-        prtPtr->m_currRot =
-            emissionInfo->rot[0] + (0.0f + (rand() % 10000) * 0.0001f) * (emissionInfo->rot[1] - emissionInfo->rot[0]);
+        prtPtr->m_currRot = emissionInfo->rot[0] + FxRand01() * (emissionInfo->rot[1] - emissionInfo->rot[0]);
         prtPtr->m_zRot = FX_PRT_NO_ZROT;
 
         if (prtPtr->m_localToSystem)
@@ -1211,25 +1220,23 @@ FxEmitterPrt_c *FxEmitter_c::CreateParticle(EmissionInfo_t *emissionInfo, RwMatr
             if (emissionInfo->radius < 0.0f)
             {
                 scale = 1.0 / sqrt(randX * randX + randY * randY + randZ * randZ);
+                scale = emissionInfo->radius * scale;
             }
             else
             {
                 scale = 1.0 / sqrt(randX * randX + randY * randY + randZ * randZ);
-                scale = (0.0f + (rand() % 10000) * 0.0001f) * scale;
+                scale = emissionInfo->radius * (scale * ((rand() % 10000) * 0.0001f));
             }
 
-            randX *= scale * emissionInfo->radius;
-            randY *= scale * emissionInfo->radius;
-            randZ *= scale * emissionInfo->radius;
+            randX *= scale;
+            randY *= scale;
+            randZ *= scale;
         }
         else
         {
-            randX = emissionInfo->sizeMin.x +
-                    (0.0f + (rand() % 10000) * 0.0001f) * (emissionInfo->sizeMax.x - emissionInfo->sizeMin.x);
-            randY = emissionInfo->sizeMin.y +
-                    (0.0f + (rand() % 10000) * 0.0001f) * (emissionInfo->sizeMax.y - emissionInfo->sizeMin.y);
-            randZ = emissionInfo->sizeMin.z +
-                    (0.0f + (rand() % 10000) * 0.0001f) * (emissionInfo->sizeMax.z - emissionInfo->sizeMin.z);
+            randX = emissionInfo->sizeMin.x + FxRand01() * (emissionInfo->sizeMax.x - emissionInfo->sizeMin.x);
+            randY = emissionInfo->sizeMin.y + FxRand01() * (emissionInfo->sizeMax.y - emissionInfo->sizeMin.y);
+            randZ = emissionInfo->sizeMin.z + FxRand01() * (emissionInfo->sizeMax.z - emissionInfo->sizeMin.z);
         }
 
         randX += emissionInfo->pos.x;
@@ -1246,20 +1253,18 @@ FxEmitterPrt_c *FxEmitter_c::CreateParticle(EmissionInfo_t *emissionInfo, RwMatr
         }
         else
         {
-            float theta = (0.0f + (rand() % 10000) * 0.0001f) * 6.28318f;
-            float phi =
-                (0.0f + (rand() % 10000) * 0.0001f) *
-                    (emissionInfo->angle.y * (3.14159f / 180.0f) - emissionInfo->angle.x * (3.14159f / 180.0f)) +
-                emissionInfo->angle.x * (3.14159f / 180.0f);
+            float theta = ((rand() % 10000) * 0.0001f) * 6.28318f;
+            float phi = emissionInfo->angle.x * (3.14159f / 180.0f) +
+                        FxRand01() * (emissionInfo->angle.y * (3.14159f / 180.0f) - emissionInfo->angle.x * (3.14159f / 180.0f));
 
             RwV3d vecLcl;
             RwV3d vecWld;
 
-            float fSinPhi = CMaths::SinTabel(phi);
+            float fSinPhi = FxSinTable(phi);
 
-            vecLcl.x = fSinPhi * CMaths::CosTabel(theta);
-            vecLcl.y = CMaths::CosTabel(phi);
-            vecLcl.z = fSinPhi * CMaths::SinTabel(theta);
+            vecLcl.x = fSinPhi * FxCosTable(theta);
+            vecLcl.y = FxCosTable(phi);
+            vecLcl.z = fSinPhi * FxSinTable(theta);
 
             RwV3d wldEmissionDir;
             RwV3d lclEmissionDir;

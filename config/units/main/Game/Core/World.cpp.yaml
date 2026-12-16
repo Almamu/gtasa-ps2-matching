@@ -65,6 +65,7 @@ matched:
 - StopAllLawEnforcersInTheirTracks__6CWorldFv
 - TestSphereAgainstSectorList__6CWorldFR8CPtrList7CVectorfP7CEntityb
 - TestSphereAgainstWorld__6CWorldF7CVectorfP7CEntitybbbbbb
+- TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEntitybf
 - TriggerExplosion__6CWorldFRC7CVectorffP7CEntityP7CEntitybf
 - UseDetonator__6CWorldFP7CEntity
 - VehicleDamage__8CVehicleFfUsP7CEntityP7CVectorP7CVector11eWeaponType
@@ -80,3 +81,5 @@ matched:
 - __sinit_World.cpp
 constants:
   FindRoofZFor3DCoord__6CWorldFfffPb+0x1f8: 0x005FBA50
+  TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEntitybf+0x954: 0x00666820
+  TriggerExplosionSectorList__6CWorldFR8CPtrListRC7CVectorffP7CEntityP7CEntitybf+0x968: 0x00666824

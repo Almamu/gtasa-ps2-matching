@@ -591,6 +591,9 @@ float CStats::GetPercentageProgress()
     } \
     Index++
 
+// The PS2's: eight categories with no default, metres with no Metric() test, the weapon skill's poor case and the
+// strongest gangs' index written out. Near-miss (4 of 2140 instructions, 0x2D5F6C): the game computes GangRatings'
+// address before GangRatingStrength's, where this computes them the other way round
 Int32 CStats::ConstructStatLine(Int32 LineID, uint8 CurrentCategory)
 {
     Int32 Index = 0;
@@ -619,7 +622,8 @@ Int32 CStats::ConstructStatLine(Int32 LineID, uint8 CurrentCategory)
     case 6:
         pCurrent_category = StatsMissionList;
         break;
-    default:
+    // PS2: misc is case 7, with no default (0x2D3F4C)
+    case 7:
         pCurrent_category = StatsMiscList;
         break;
     }
@@ -671,14 +675,8 @@ Int32 CStats::ConstructStatLine(Int32 LineID, uint8 CurrentCategory)
                         STAT_NUMBER_LINE(float, GetStatValue(stat_num), NUMBER_IS_MILES);
                         break;
                     case NUMBER_IS_METERS:
-                        if (CLocalisation::Metric())
-                        {
-                            STAT_NUMBER_LINE(float, GetStatValue(stat_num), NUMBER_IS_METERS);
-                        }
-                        else
-                        {
-                            STAT_NUMBER_LINE(float, GetStatValue(stat_num), NUMBER_IS_FEET);
-                        }
+                        // PS2: always metres, no CLocalisation::Metric() test (0x2D44A8)
+                        STAT_NUMBER_LINE(float, GetStatValue(stat_num), NUMBER_IS_METERS);
                         break;
                     default:
                         STAT_NUMBER_LINE(int32, GetStatValue(stat_num), NUMBER_IS_INT);
@@ -736,7 +734,7 @@ Int32 CStats::ConstructStatLine(Int32 LineID, uint8 CurrentCategory)
                         break;
                     case PLAYING_TIME:
                     {
-                        Int32 Minutes, Hours;
+                        Int32 Hours, Minutes;
                         // ms to minutes, and minutes to hours here and in the flight times below
                         Minutes = CTimer::GetTimeInMilliseconds() / 60000;
                         Hours = Minutes / 60;
@@ -860,7 +858,7 @@ Int32 CStats::ConstructStatLine(Int32 LineID, uint8 CurrentCategory)
                     }
                     case FLIGHT_TIME_JETPACK:
                     {
-                        Int32 FlightMinutes, FlightHours;
+                        Int32 FlightHours, FlightMinutes;
                         FlightMinutes = GetStatValue(FLIGHT_TIME_JETPACK) / 60000.0f;
                         FlightHours = FlightMinutes / 60;
                         FlightMinutes = FlightMinutes % 60;
@@ -872,7 +870,7 @@ Int32 CStats::ConstructStatLine(Int32 LineID, uint8 CurrentCategory)
                     }
                     case PILOT_RANKING:
                     {
-                        Int32 FlightMinutes, FlightHours;
+                        Int32 FlightHours, FlightMinutes;
                         FlightMinutes = GetStatValue(FLIGHT_TIME) / 60000.0f;
                         FlightHours = FlightMinutes / 60;
                         FlightMinutes = FlightMinutes % 60;
@@ -1037,6 +1035,8 @@ Int32 CStats::ConstructStatLine(Int32 LineID, uint8 CurrentCategory)
                             case WEAPONSKILL_PRO:
                                 sprintf(gString2, "WS_PRO");
                                 break;
+                            // PS2: poor is a case of its own, tested first (0x2D5E80)
+                            case WEAPONSKILL_POOR:
                             default:
                                 sprintf(gString2, "WS_POOR");
                                 break;
@@ -1055,12 +1055,12 @@ Int32 CStats::ConstructStatLine(Int32 LineID, uint8 CurrentCategory)
                     case STRONGEST_GANG_2:
                     case STRONGEST_GANG_3:
                     {
-                        Int32 Gang = stat_num - 331;
-                        Int32 GangStrength = CGangWars::GangRatingStrength[Gang];
-                        if (CGangWars::GangRatings[Gang] >= 0)
+                        // PS2: the gang's index written out at each use, no local (0x2D5F5C)
+                        Int32 GangStrength = CGangWars::GangRatingStrength[stat_num - 331];
+                        if (CGangWars::GangRatings[stat_num - 331] >= 0)
                         {
-                            sprintf(gString2, "ST_GNG%d", CGangWars::GangRatings[Gang]);
-                            sprintf(gString, "ST_LAB%d", Gang);
+                            sprintf(gString2, "ST_GNG%d", CGangWars::GangRatings[stat_num - 331]);
+                            sprintf(gString, "ST_LAB%d", stat_num - 331);
                             {
                                 char *LabelString = TheText.Get(gString);
                                 if (Index == LineID)

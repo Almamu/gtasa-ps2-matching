@@ -169,7 +169,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D42E0 002D4160 2D380000 */  daddu      $a3, $zero, $zero
     /* 1D42E4 002D4164 2D400000 */  daddu      $t0, $zero, $zero
     /* 1D42E8 002D4168 00000244 */  mfc1       $v0, $f0
-    /* 1D42EC 002D416C 2C580B0C */  jal        func_002D60B0
+    /* 1D42EC 002D416C 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D42F0 002D4170 2C01A2AF */   sw        $v0, 0x12C($sp)
     /* 1D42F4 002D4174 C2070010 */  b          .L002D6080
     /* 1D42F8 002D4178 2D100000 */   daddu     $v0, $zero, $zero
@@ -203,7 +203,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D4358 002D41D8 2D380000 */  daddu      $a3, $zero, $zero
     /* 1D435C 002D41DC 2D400000 */  daddu      $t0, $zero, $zero
     /* 1D4360 002D41E0 00000244 */  mfc1       $v0, $f0
-    /* 1D4364 002D41E4 2C580B0C */  jal        func_002D60B0
+    /* 1D4364 002D41E4 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D4368 002D41E8 2801A2AF */   sw        $v0, 0x128($sp)
     /* 1D436C 002D41EC A4070010 */  b          .L002D6080
     /* 1D4370 002D41F0 2D100000 */   daddu     $v0, $zero, $zero
@@ -235,7 +235,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D43C8 002D4248 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1D43CC 002D424C 03000624 */  addiu      $a2, $zero, 0x3
     /* 1D43D0 002D4250 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1D43D4 002D4254 2C580B0C */  jal        func_002D60B0
+    /* 1D43D4 002D4254 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D43D8 002D4258 2D400000 */   daddu     $t0, $zero, $zero
     /* 1D43DC 002D425C 88070010 */  b          .L002D6080
     /* 1D43E0 002D4260 2D100000 */   daddu     $v0, $zero, $zero
@@ -269,7 +269,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D4440 002D42C0 2D380000 */  daddu      $a3, $zero, $zero
     /* 1D4444 002D42C4 2D400000 */  daddu      $t0, $zero, $zero
     /* 1D4448 002D42C8 00000244 */  mfc1       $v0, $f0
-    /* 1D444C 002D42CC 2C580B0C */  jal        func_002D60B0
+    /* 1D444C 002D42CC 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D4450 002D42D0 2001A2AF */   sw        $v0, 0x120($sp)
     /* 1D4454 002D42D4 6A070010 */  b          .L002D6080
     /* 1D4458 002D42D8 2D100000 */   daddu     $v0, $zero, $zero
@@ -328,7 +328,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D4514 002D4394 1C01A527 */  addiu      $a1, $sp, 0x11C
     /* 1D4518 002D4398 2D300000 */  daddu      $a2, $zero, $zero
     /* 1D451C 002D439C 1801A727 */  addiu      $a3, $sp, 0x118
-    /* 1D4520 002D43A0 2C580B0C */  jal        func_002D60B0
+    /* 1D4520 002D43A0 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D4524 002D43A4 01000824 */   addiu     $t0, $zero, 0x1
     /* 1D4528 002D43A8 35070010 */  b          .L002D6080
     /* 1D452C 002D43AC 2D100000 */   daddu     $v0, $zero, $zero
@@ -360,7 +360,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D4584 002D4404 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1D4588 002D4408 01000624 */  addiu      $a2, $zero, 0x1
     /* 1D458C 002D440C 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1D4590 002D4410 2C580B0C */  jal        func_002D60B0
+    /* 1D4590 002D4410 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D4594 002D4414 2D400000 */   daddu     $t0, $zero, $zero
     /* 1D4598 002D4418 19070010 */  b          .L002D6080
     /* 1D459C 002D441C 2D100000 */   daddu     $v0, $zero, $zero
@@ -392,7 +392,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D45F4 002D4474 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1D45F8 002D4478 06000624 */  addiu      $a2, $zero, 0x6
     /* 1D45FC 002D447C 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1D4600 002D4480 2C580B0C */  jal        func_002D60B0
+    /* 1D4600 002D4480 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D4604 002D4484 2D400000 */   daddu     $t0, $zero, $zero
     /* 1D4608 002D4488 FD060010 */  b          .L002D6080
     /* 1D460C 002D448C 2D100000 */   daddu     $v0, $zero, $zero
@@ -424,7 +424,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D4664 002D44E4 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1D4668 002D44E8 07000624 */  addiu      $a2, $zero, 0x7
     /* 1D466C 002D44EC 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1D4670 002D44F0 2C580B0C */  jal        func_002D60B0
+    /* 1D4670 002D44F0 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D4674 002D44F4 2D400000 */   daddu     $t0, $zero, $zero
     /* 1D4678 002D44F8 E1060010 */  b          .L002D6080
     /* 1D467C 002D44FC 2D100000 */   daddu     $v0, $zero, $zero
@@ -458,7 +458,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D46DC 002D455C 2D380000 */  daddu      $a3, $zero, $zero
     /* 1D46E0 002D4560 2D400000 */  daddu      $t0, $zero, $zero
     /* 1D46E4 002D4564 00000244 */  mfc1       $v0, $f0
-    /* 1D46E8 002D4568 2C580B0C */  jal        func_002D60B0
+    /* 1D46E8 002D4568 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D46EC 002D456C 0801A2AF */   sw        $v0, 0x108($sp)
     /* 1D46F0 002D4570 C3060010 */  b          .L002D6080
     /* 1D46F4 002D4574 2D100000 */   daddu     $v0, $zero, $zero
@@ -605,7 +605,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D4908 002D4788 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1D490C 002D478C 02000624 */  addiu      $a2, $zero, 0x2
     /* 1D4910 002D4790 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1D4914 002D4794 2C580B0C */  jal        func_002D60B0
+    /* 1D4914 002D4794 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D4918 002D4798 2D400000 */   daddu     $t0, $zero, $zero
     /* 1D491C 002D479C 38060010 */  b          .L002D6080
     /* 1D4920 002D47A0 2D100000 */   daddu     $v0, $zero, $zero
@@ -625,7 +625,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D4950 002D47D0 880540C4 */  lwc1       $f0, 0x588($v0)
     /* 1D4954 002D47D4 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1D4958 002D47D8 00000244 */  mfc1       $v0, $f0
-    /* 1D495C 002D47DC 2C580B0C */  jal        func_002D60B0
+    /* 1D495C 002D47DC 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D4960 002D47E0 0001A2AF */   sw        $v0, 0x100($sp)
     /* 1D4964 002D47E4 26060010 */  b          .L002D6080
     /* 1D4968 002D47E8 2D100000 */   daddu     $v0, $zero, $zero
@@ -666,7 +666,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D49E0 002D4860 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1D49E4 002D4864 02000624 */  addiu      $a2, $zero, 0x2
     /* 1D49E8 002D4868 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1D49EC 002D486C 2C580B0C */  jal        func_002D60B0
+    /* 1D49EC 002D486C 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D49F0 002D4870 2D400000 */   daddu     $t0, $zero, $zero
     /* 1D49F4 002D4874 02060010 */  b          .L002D6080
     /* 1D49F8 002D4878 2D100000 */   daddu     $v0, $zero, $zero
@@ -685,7 +685,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D4A24 002D48A4 F400A727 */  addiu      $a3, $sp, 0xF4
     /* 1D4A28 002D48A8 2D400000 */  daddu      $t0, $zero, $zero
     /* 1D4A2C 002D48AC F800A3AF */  sw         $v1, 0xF8($sp)
-    /* 1D4A30 002D48B0 2C580B0C */  jal        func_002D60B0
+    /* 1D4A30 002D48B0 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D4A34 002D48B4 F400A2AF */   sw        $v0, 0xF4($sp)
     /* 1D4A38 002D48B8 F1050010 */  b          .L002D6080
     /* 1D4A3C 002D48BC 2D100000 */   daddu     $v0, $zero, $zero
@@ -707,7 +707,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D4A74 002D48F4 20008046 */  cvt.s.w    $f0, $f0
     /* 1D4A78 002D48F8 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1D4A7C 002D48FC 00000244 */  mfc1       $v0, $f0
-    /* 1D4A80 002D4900 2C580B0C */  jal        func_002D60B0
+    /* 1D4A80 002D4900 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D4A84 002D4904 F000A2AF */   sw        $v0, 0xF0($sp)
     /* 1D4A88 002D4908 DD050010 */  b          .L002D6080
     /* 1D4A8C 002D490C 2D100000 */   daddu     $v0, $zero, $zero
@@ -729,7 +729,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D4AC4 002D4944 20008046 */  cvt.s.w    $f0, $f0
     /* 1D4AC8 002D4948 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1D4ACC 002D494C 00000244 */  mfc1       $v0, $f0
-    /* 1D4AD0 002D4950 2C580B0C */  jal        func_002D60B0
+    /* 1D4AD0 002D4950 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D4AD4 002D4954 E800A2AF */   sw        $v0, 0xE8($sp)
     /* 1D4AD8 002D4958 C9050010 */  b          .L002D6080
     /* 1D4ADC 002D495C 2D100000 */   daddu     $v0, $zero, $zero
@@ -751,7 +751,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D4B14 002D4994 20008046 */  cvt.s.w    $f0, $f0
     /* 1D4B18 002D4998 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1D4B1C 002D499C 00000244 */  mfc1       $v0, $f0
-    /* 1D4B20 002D49A0 2C580B0C */  jal        func_002D60B0
+    /* 1D4B20 002D49A0 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D4B24 002D49A4 E000A2AF */   sw        $v0, 0xE0($sp)
     /* 1D4B28 002D49A8 B5050010 */  b          .L002D6080
     /* 1D4B2C 002D49AC 2D100000 */   daddu     $v0, $zero, $zero
@@ -777,7 +777,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D4B74 002D49F4 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1D4B78 002D49F8 D800A2AF */  sw         $v0, 0xD8($sp)
     /* 1D4B7C 002D49FC 00000244 */  mfc1       $v0, $f0
-    /* 1D4B80 002D4A00 2C580B0C */  jal        func_002D60B0
+    /* 1D4B80 002D4A00 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D4B84 002D4A04 D400A2AF */   sw        $v0, 0xD4($sp)
     /* 1D4B88 002D4A08 9D050010 */  b          .L002D6080
     /* 1D4B8C 002D4A0C 2D100000 */   daddu     $v0, $zero, $zero
@@ -803,7 +803,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D4BD4 002D4A54 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1D4BD8 002D4A58 D000A2AF */  sw         $v0, 0xD0($sp)
     /* 1D4BDC 002D4A5C 00000244 */  mfc1       $v0, $f0
-    /* 1D4BE0 002D4A60 2C580B0C */  jal        func_002D60B0
+    /* 1D4BE0 002D4A60 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D4BE4 002D4A64 CC00A2AF */   sw        $v0, 0xCC($sp)
     /* 1D4BE8 002D4A68 85050010 */  b          .L002D6080
     /* 1D4BEC 002D4A6C 2D100000 */   daddu     $v0, $zero, $zero
@@ -825,7 +825,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D4C24 002D4AA4 20008046 */  cvt.s.w    $f0, $f0
     /* 1D4C28 002D4AA8 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1D4C2C 002D4AAC 00000244 */  mfc1       $v0, $f0
-    /* 1D4C30 002D4AB0 2C580B0C */  jal        func_002D60B0
+    /* 1D4C30 002D4AB0 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D4C34 002D4AB4 C800A2AF */   sw        $v0, 0xC8($sp)
     /* 1D4C38 002D4AB8 71050010 */  b          .L002D6080
     /* 1D4C3C 002D4ABC 2D100000 */   daddu     $v0, $zero, $zero
@@ -847,7 +847,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D4C74 002D4AF4 20008046 */  cvt.s.w    $f0, $f0
     /* 1D4C78 002D4AF8 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1D4C7C 002D4AFC 00000244 */  mfc1       $v0, $f0
-    /* 1D4C80 002D4B00 2C580B0C */  jal        func_002D60B0
+    /* 1D4C80 002D4B00 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D4C84 002D4B04 C000A2AF */   sw        $v0, 0xC0($sp)
     /* 1D4C88 002D4B08 5D050010 */  b          .L002D6080
     /* 1D4C8C 002D4B0C 2D100000 */   daddu     $v0, $zero, $zero
@@ -873,7 +873,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D4CD4 002D4B54 24000046 */  .word      0x46000024                    # cvt.w.s    $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS>
     /* 1D4CD8 002D4B58 B800A2AF */  sw         $v0, 0xB8($sp)
     /* 1D4CDC 002D4B5C 00000244 */  mfc1       $v0, $f0
-    /* 1D4CE0 002D4B60 2C580B0C */  jal        func_002D60B0
+    /* 1D4CE0 002D4B60 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D4CE4 002D4B64 B400A2AF */   sw        $v0, 0xB4($sp)
     /* 1D4CE8 002D4B68 45050010 */  b          .L002D6080
     /* 1D4CEC 002D4B6C 2D100000 */   daddu     $v0, $zero, $zero
@@ -905,7 +905,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D4D4C 002D4BCC 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1D4D50 002D4BD0 2D300000 */  daddu      $a2, $zero, $zero
     /* 1D4D54 002D4BD4 AC00A727 */  addiu      $a3, $sp, 0xAC
-    /* 1D4D58 002D4BD8 2C580B0C */  jal        func_002D60B0
+    /* 1D4D58 002D4BD8 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D4D5C 002D4BDC 01000824 */   addiu     $t0, $zero, 0x1
     /* 1D4D60 002D4BE0 27050010 */  b          .L002D6080
     /* 1D4D64 002D4BE4 2D100000 */   daddu     $v0, $zero, $zero
@@ -930,7 +930,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D4DA4 002D4C24 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1D4DA8 002D4C28 03000624 */  addiu      $a2, $zero, 0x3
     /* 1D4DAC 002D4C2C 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1D4DB0 002D4C30 2C580B0C */  jal        func_002D60B0
+    /* 1D4DB0 002D4C30 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D4DB4 002D4C34 2D400000 */   daddu     $t0, $zero, $zero
     /* 1D4DB8 002D4C38 11050010 */  b          .L002D6080
     /* 1D4DBC 002D4C3C 2D100000 */   daddu     $v0, $zero, $zero
@@ -965,7 +965,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D4E20 002D4CA0 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1D4E24 002D4CA4 2D300000 */  daddu      $a2, $zero, $zero
     /* 1D4E28 002D4CA8 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1D4E2C 002D4CAC 2C580B0C */  jal        func_002D60B0
+    /* 1D4E2C 002D4CAC 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D4E30 002D4CB0 2D400000 */   daddu     $t0, $zero, $zero
     /* 1D4E34 002D4CB4 F2040010 */  b          .L002D6080
     /* 1D4E38 002D4CB8 2D100000 */   daddu     $v0, $zero, $zero
@@ -1150,7 +1150,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D50BC 002D4F3C 21186900 */  addu       $v1, $v1, $t1
     /* 1D50C0 002D4F40 5C28228C */  lw         $v0, %lo(D_0080285C)($at)
     /* 1D50C4 002D4F44 21104300 */  addu       $v0, $v0, $v1
-    /* 1D50C8 002D4F48 2C580B0C */  jal        func_002D60B0
+    /* 1D50C8 002D4F48 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D50CC 002D4F4C A400A2AF */   sw        $v0, 0xA4($sp)
     /* 1D50D0 002D4F50 4B040010 */  b          .L002D6080
     /* 1D50D4 002D4F54 2D100000 */   daddu     $v0, $zero, $zero
@@ -1170,7 +1170,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D5104 002D4F84 2D380000 */  daddu      $a3, $zero, $zero
     /* 1D5108 002D4F88 2D400000 */  daddu      $t0, $zero, $zero
     /* 1D510C 002D4F8C 02080046 */  mul.s      $f0, $f1, $f0
-    /* 1D5110 002D4F90 2C580B0C */  jal        func_002D60B0
+    /* 1D5110 002D4F90 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D5114 002D4F94 A000A0E7 */   swc1      $f0, 0xA0($sp)
     /* 1D5118 002D4F98 39040010 */  b          .L002D6080
     /* 1D511C 002D4F9C 2D100000 */   daddu     $v0, $zero, $zero
@@ -1187,7 +1187,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D5140 002D4FC0 2D300000 */  daddu      $a2, $zero, $zero
     /* 1D5144 002D4FC4 2D380000 */  daddu      $a3, $zero, $zero
     /* 1D5148 002D4FC8 2D400000 */  daddu      $t0, $zero, $zero
-    /* 1D514C 002D4FCC 2C580B0C */  jal        func_002D60B0
+    /* 1D514C 002D4FCC 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D5150 002D4FD0 9C00A2AF */   sw        $v0, 0x9C($sp)
     /* 1D5154 002D4FD4 2A040010 */  b          .L002D6080
     /* 1D5158 002D4FD8 2D100000 */   daddu     $v0, $zero, $zero
@@ -1202,7 +1202,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D5174 002D4FF4 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1D5178 002D4FF8 2D300000 */  daddu      $a2, $zero, $zero
     /* 1D517C 002D4FFC 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1D5180 002D5000 2C580B0C */  jal        func_002D60B0
+    /* 1D5180 002D5000 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D5184 002D5004 2D400000 */   daddu     $t0, $zero, $zero
     /* 1D5188 002D5008 1D040010 */  b          .L002D6080
     /* 1D518C 002D500C 2D100000 */   daddu     $v0, $zero, $zero
@@ -1412,7 +1412,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D546C 002D52EC 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1D5470 002D52F0 2D300000 */  daddu      $a2, $zero, $zero
     /* 1D5474 002D52F4 9400A727 */  addiu      $a3, $sp, 0x94
-    /* 1D5478 002D52F8 2C580B0C */  jal        func_002D60B0
+    /* 1D5478 002D52F8 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D547C 002D52FC 01000824 */   addiu     $t0, $zero, 0x1
     /* 1D5480 002D5300 5F030010 */  b          .L002D6080
     /* 1D5484 002D5304 2D100000 */   daddu     $v0, $zero, $zero
@@ -1453,7 +1453,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D5504 002D5384 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1D5508 002D5388 2D300000 */  daddu      $a2, $zero, $zero
     /* 1D550C 002D538C 8C00A727 */  addiu      $a3, $sp, 0x8C
-    /* 1D5510 002D5390 2C580B0C */  jal        func_002D60B0
+    /* 1D5510 002D5390 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D5514 002D5394 01000824 */   addiu     $t0, $zero, 0x1
     /* 1D5518 002D5398 39030010 */  b          .L002D6080
     /* 1D551C 002D539C 2D100000 */   daddu     $v0, $zero, $zero
@@ -1492,7 +1492,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D5594 002D5414 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1D5598 002D5418 2D300000 */  daddu      $a2, $zero, $zero
     /* 1D559C 002D541C 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1D55A0 002D5420 2C580B0C */  jal        func_002D60B0
+    /* 1D55A0 002D5420 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D55A4 002D5424 2D400000 */   daddu     $t0, $zero, $zero
     /* 1D55A8 002D5428 15030010 */  b          .L002D6080
     /* 1D55AC 002D542C 2D100000 */   daddu     $v0, $zero, $zero
@@ -1950,7 +1950,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D5BF0 002D5A70 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1D5BF4 002D5A74 2D300000 */  daddu      $a2, $zero, $zero
     /* 1D5BF8 002D5A78 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1D5BFC 002D5A7C 2C580B0C */  jal        func_002D60B0
+    /* 1D5BFC 002D5A7C 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D5C00 002D5A80 2D400000 */   daddu     $t0, $zero, $zero
     /* 1D5C04 002D5A84 7E010010 */  b          .L002D6080
     /* 1D5C08 002D5A88 2D100000 */   daddu     $v0, $zero, $zero
@@ -2027,7 +2027,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D5D08 002D5B88 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1D5D0C 002D5B8C 2D300000 */  daddu      $a2, $zero, $zero
     /* 1D5D10 002D5B90 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1D5D14 002D5B94 2C580B0C */  jal        func_002D60B0
+    /* 1D5D14 002D5B94 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D5D18 002D5B98 2D400000 */   daddu     $t0, $zero, $zero
     /* 1D5D1C 002D5B9C 38010010 */  b          .L002D6080
     /* 1D5D20 002D5BA0 2D100000 */   daddu     $v0, $zero, $zero
@@ -2123,7 +2123,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D5E68 002D5CE8 2D380000 */  daddu      $a3, $zero, $zero
     /* 1D5E6C 002D5CEC 2D400000 */  daddu      $t0, $zero, $zero
     /* 1D5E70 002D5CF0 00000244 */  mfc1       $v0, $f0
-    /* 1D5E74 002D5CF4 2C580B0C */  jal        func_002D60B0
+    /* 1D5E74 002D5CF4 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D5E78 002D5CF8 8800A2AF */   sw        $v0, 0x88($sp)
     /* 1D5E7C 002D5CFC E0000010 */  b          .L002D6080
     /* 1D5E80 002D5D00 2D100000 */   daddu     $v0, $zero, $zero
@@ -2192,7 +2192,7 @@ glabel ConstructStatLine__6CStatsFiUc
     /* 1D5F5C 002D5DDC 00F78424 */  addiu      $a0, $a0, %lo(gString)
     /* 1D5F60 002D5DE0 2D300000 */  daddu      $a2, $zero, $zero
     /* 1D5F64 002D5DE4 2D380000 */  daddu      $a3, $zero, $zero
-    /* 1D5F68 002D5DE8 2C580B0C */  jal        func_002D60B0
+    /* 1D5F68 002D5DE8 2C580B0C */  jal        BuildStatLine__6CStatsFPcPviPvi
     /* 1D5F6C 002D5DEC 2D400000 */   daddu     $t0, $zero, $zero
     /* 1D5F70 002D5DF0 A3000010 */  b          .L002D6080
     /* 1D5F74 002D5DF4 2D100000 */   daddu     $v0, $zero, $zero

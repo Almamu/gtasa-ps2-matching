@@ -1309,7 +1309,12 @@ void CWorld::TriggerExplosion(const CVector &vecPosition, float fEffectRadius, f
 // Android's, with what PC's asm shows: the barrier and ATM models, (r - d) / r * 2 for LocalStrength, the damage as
 // LocalStrength * DamagePercentage * 1100, the vehicle's matrix read without allocating one, the vehicle's push as
 // Min(1, mass / std) * LocalStrength * impulse, and a ped's fall as time step * mass * 0.008. Android's unused
-// vecPhysicalPosition stays: without it cl keeps vecDistance.x in memory instead of on the FPU stack
+// vecPhysicalPosition stays: without it cl keeps vecDistance.x in memory instead of on the FPU stack.
+// The PS2's differs: the damage is LocalStrength * 1100 * DamagePercentage, the vehicle's push LocalStrength *=
+// impulse * Min(1, mass / std), the drag products take the speed first, a ped's fall is 0.008 * mass * time step, and
+// the damage responses are reached through GetDamageResponseData (each kept in a register, 0x2833C8)
+#pragma push
+#pragma inline_depth(8)  // vecDistance / Max(...) is inlined down to CVector's constructor (0x282D40)
 void CWorld::TriggerExplosionSectorList(CPtrList &list, const CVector &vecPosition, float fEffectRadius,
                                         float fImpulseMagnitude, CEntity *pExplodingEntity, CEntity *pExplosionOwner,
                                         bool BlowUpQuick, float DamagePercentage)
@@ -1367,7 +1372,8 @@ void CWorld::TriggerExplosionSectorList(CPtrList &list, const CVector &vecPositi
                                 }
                             }
 
-                            if (pPhysical->GetModelIndex() == miKmbAtm3 && pExplosionOwner == FindPlayerPed())
+                            // the model index read as the member here (bne $a0, $v1 at 0x282B70)
+                            if (pPhysical->m_nModelIndex == miKmbAtm3 && pExplosionOwner == FindPlayerPed())
                             {
                                 // original bug: LocalStrength isn't set for this entity yet, so this is whatever the
                                 // last entity left in it, or garbage for the first
@@ -1410,7 +1416,7 @@ void CWorld::TriggerExplosionSectorList(CPtrList &list, const CVector &vecPositi
 
                                 int32 dir = pVehicle->pDriver->GetLocalDirection(CVector2D(vecForce));
                                 CWeapon::GenerateDamageEvent(pVehicle->pDriver, pVehicle, WEAPONTYPE_EXPLOSION,
-                                                             (int32)(LocalStrength * DamagePercentage * 1100.0f),
+                                                             (int32)(LocalStrength * 1100.0f * DamagePercentage),
                                                              PED_SPHERE_CHEST, dir);
                             }
 
@@ -1418,11 +1424,18 @@ void CWorld::TriggerExplosionSectorList(CPtrList &list, const CVector &vecPositi
                                 CCarCtrl::SwitchVehicleToRealPhysics(pVehicle);
 
                             pVehicle->InflictDamage(pExplosionOwner, WEAPONTYPE_EXPLOSION,
-                                                    LocalStrength * DamagePercentage * 1100.0f,
+                                                    LocalStrength * 1100.0f * DamagePercentage,
                                                     CVector(0.0f, 0.0f, 0.0f));
 
-                            if (BlowUpQuick && pVehicle->DelayedExplosion > 0)
-                                pVehicle->DelayedExplosion = pVehicle->DelayedExplosion / 10 + 1;
+                            // two tests and a compound divide (0x282ECC): the PS2's code divides unsigned
+                            if (BlowUpQuick && pVehicle->DelayedExplosion)
+                            {
+                                if (pVehicle->DelayedExplosion > 0)
+                                {
+                                    pVehicle->DelayedExplosion /= 10;
+                                    pVehicle->DelayedExplosion++;
+                                }
+                            }
 
                             // The force acts where a sphere around the explosion, reaching the car's origin, meets
                             // the car's box (both in the car's axes), not at the car's centre
@@ -1454,11 +1467,11 @@ void CWorld::TriggerExplosionSectorList(CPtrList &list, const CVector &vecPositi
                                     LocalStrength *= VEHICLE_EXPLOSION_THIS_EXPLODING_MULT;
 
                                 static float VEHICLE_EXPLOSION_STD_MASS = 3000.0f;
-                                LocalStrength = CMaths::Min(1.0f, pVehicle->m_fMass / VEHICLE_EXPLOSION_STD_MASS) *
-                                                LocalStrength * fImpulseMagnitude;
+                                LocalStrength *=
+                                    fImpulseMagnitude * CMaths::Min(1.0f, pVehicle->m_fMass / VEHICLE_EXPLOSION_STD_MASS);
 
                                 float fDrag =
-                                    DotProduct(vecForce, pVehicle->GetSpeed(vecApplyPoint)) * pVehicle->m_fMass;
+                                    DotProduct(pVehicle->GetSpeed(vecApplyPoint), vecForce) * pVehicle->m_fMass;
                                 if (fDrag > LocalStrength * 3.0f)
                                     LocalStrength = CMaths::Max(0.0f, LocalStrength - fDrag);
 
@@ -1491,10 +1504,10 @@ void CWorld::TriggerExplosionSectorList(CPtrList &list, const CVector &vecPositi
                                                    WEAPONTYPE_EXPLOSION, PED_SPHERE_CHEST, dir, false,
                                                    pPed->m_nPedFlags.bInVehicle);
                                 if (event.AffectsPed(pPed))
-                                    damageResponseCalculator.ComputeDamageResponse(pPed, event.m_pedDamageResponse,
+                                    damageResponseCalculator.ComputeDamageResponse(pPed, event.GetDamageResponseData(),
                                                                                    true);
                                 else
-                                    event.m_pedDamageResponse.SetDamageCalculated();
+                                    event.GetDamageResponseData().SetDamageCalculated();
                                 pPed->GetPedIntelligence()->AddEvent(event, false);
                             }
                             else
@@ -1504,7 +1517,7 @@ void CWorld::TriggerExplosionSectorList(CPtrList &list, const CVector &vecPositi
                                     if (fForce > pPed->m_fMass * 0.25f)
                                         fForce = pPed->m_fMass * 0.25f;
 
-                                    float fDrag = DotProduct(vecForce, pPed->m_vecMoveSpeed) * pPed->m_fMass;
+                                    float fDrag = DotProduct(pPed->m_vecMoveSpeed, vecForce) * pPed->m_fMass;
                                     if (fDrag > 2.0f * fForce)
                                         fForce = CMaths::Max(0.0f, fForce - fDrag);
 
@@ -1517,7 +1530,7 @@ void CWorld::TriggerExplosionSectorList(CPtrList &list, const CVector &vecPositi
                                     }
                                     else
                                     {
-                                        vecForce.z += CTimer::GetTimeStep() * pPed->m_fMass * PHYSICAL_GRAVITY;
+                                        vecForce.z += PHYSICAL_GRAVITY * pPed->m_fMass * CTimer::GetTimeStep();
                                     }
 
                                     pPed->ApplyMoveForce(vecForce);
@@ -1530,10 +1543,10 @@ void CWorld::TriggerExplosionSectorList(CPtrList &list, const CVector &vecPositi
                                                    WEAPONTYPE_EXPLOSION, PED_SPHERE_CHEST, dir, false,
                                                    pPed->m_nPedFlags.bInVehicle);
                                 if (event.AffectsPed(pPed))
-                                    damageResponseCalculator.ComputeDamageResponse(pPed, event.m_pedDamageResponse,
+                                    damageResponseCalculator.ComputeDamageResponse(pPed, event.GetDamageResponseData(),
                                                                                    true);
                                 else
-                                    event.m_pedDamageResponse.SetDamageCalculated();
+                                    event.GetDamageResponseData().SetDamageCalculated();
                                 pPed->GetPedIntelligence()->AddEvent(event, false);
                             }
 
@@ -1553,7 +1566,7 @@ void CWorld::TriggerExplosionSectorList(CPtrList &list, const CVector &vecPositi
                                 if (vecForce.z < 0.1f)
                                     vecForce.z = 0.2f;
 
-                                float fDrag = DotProduct(vecForce, pPhysical->m_vecMoveSpeed) * pPhysical->m_fMass;
+                                float fDrag = DotProduct(pPhysical->m_vecMoveSpeed, vecForce) * pPhysical->m_fMass;
                                 if (fDrag > fForce * 4.0f)
                                     fForce = CMaths::Max(0.0f, fForce - fDrag);
 
@@ -1601,6 +1614,7 @@ void CWorld::CastShadow(float xmin, float ymin, float xmax, float ymax)
     }
 }
 
+#pragma pop  // after the following function, so TriggerExplosionSectorList is compiled under inline_depth(8)
 void CWorld::CastShadowSectorList(CPtrList &list, float xmin, float ymin, float xmax, float ymax)
 {
     // Nothing's cast here: the walk only stamps the entities
