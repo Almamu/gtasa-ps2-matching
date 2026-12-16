@@ -1213,10 +1213,12 @@ extern const SkyAtomicIndexTable D_0064F990;
 /* A cluster's attributes in the node's private data. Name invented. */
 #define SkyAtomicClusterAttrib(_p2apd, _cluster) (((const SkyMatPvtData *)(_p2apd)->matPvtData)->clinfo[_cluster].attrib)
 
-/* Whether a cluster is filled: the mesh asks for its data and the node uploads it from here. Name invented. */
+/* Whether a cluster is filled: the mesh asks for its data and the node uploads it from here. Name invented. The game
+ * tests the attributes one after the other (0x00392F00); "&&" folds them into one masked compare */
 #define SkyAtomicClusterFilled(_p2apd, _cluster)                                                                       \
-    ((SkyAtomicClusterAttrib(_p2apd, _cluster) & CL_ATTRIB_REQUIRED) &&                                                \
-     !(SkyAtomicClusterAttrib(_p2apd, _cluster) & CL_ATTRIB_DONT_FILL))
+    ((SkyAtomicClusterAttrib(_p2apd, _cluster) & CL_ATTRIB_REQUIRED)                                                   \
+         ? !(SkyAtomicClusterAttrib(_p2apd, _cluster) & CL_ATTRIB_DONT_FILL)                                           \
+         : FALSE)
 
 /* The vertices of a batch in turn, index (of type _indexType) being each one's in the geometry. Name invented. */
 #define SkyAtomicForBatchVertices(_indexType, _copy)                                                                   \
@@ -1241,10 +1243,9 @@ extern const SkyAtomicIndexTable D_0064F990;
         RwInt32 left = numVerts;                                                                                       \
         _type *_dst;                                                                                                   \
                                                                                                                        \
+        batch = header->data + header->fieldRec[_cluster].dataoffset;                                                  \
         if ((_morph) || geometry->numMorphTargets > 1)                                                                 \
             batch = header->data + header->fieldRec[_cluster].morphDataoffset;                                         \
-        else                                                                                                           \
-            batch = header->data + header->fieldRec[_cluster].dataoffset;                                              \
         _dst = (_type *)batch;                                                                                         \
                                                                                                                        \
         while (left > 0)                                                                                               \
@@ -1328,9 +1329,9 @@ extern const SkyAtomicIndexTable D_0064F990;
 /* The atomic material pipelines' instance callback (SkyMaterialInstance's for atomics): expands the mesh's vertices
  * into the batches of each cluster the node uploads, the interpolation's second morph target into the morph clusters.
  * Name invented.
- * TODO(#1121): draft after the world sector's (ps2allmaterial.c's func_00396018), the same flow (opcodes 900 of 1034
- * in sequence; 1025 instructions). Left: the cluster flags, which the game stores as "(attrib & 8) < 1" (sltiu,
- * 0x00392F00) where this has a shift and xor, the order of the setup's loads, and register allocation. */
+ * TODO(#1121): draft after the world sector's (ps2allmaterial.c's func_00396018), the same flow (opcodes 949 of 1034
+ * in sequence; 1037 instructions). Left: register allocation (as the world sector's: the game spills numVerts and
+ * reloads it in each cluster, 0x00392E30, and keeps the batch size in $s2) and the scheduling it moves. */
 RwBool func_00392DF0(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpAtomic *atomic = (RpAtomic *)ps2AllPipeData->sourceObject;

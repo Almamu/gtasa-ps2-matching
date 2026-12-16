@@ -186,12 +186,8 @@ extern RwReal D_0082A530[];
 extern RwReal D_0082A610[];
 
 /* The device's render state getter (RwRenderStateGet's; name invented): reads each state back from the GS registers'
- * shadows.
- * TODO(#1121): near-miss (257 instructions to the original's 259, the same flow). Left: block layout. The game sends
- * the blend states' negative ALPHA_1 test to the default's return FALSE (0x00350A64) and branches on the mismatches
- * with the return value in the delay slot (0x00350AB0), and shares the perspective test's FALSE store with the alpha
- * test function's unknown values (0x003509A0); here gcc gives the first return FALSE a block of its own after the
- * test, inverts the mismatch branches around it, and keeps the alpha test's store apart. */
+ * shadows. The blend states' ALPHA_1 test is one condition, so each mismatch branches straight to the return FALSE
+ * (0x00350AB0) */
 RwBool func_003508F0(RwRenderState state, void *value)
 {
     switch (state)
@@ -200,12 +196,15 @@ RwBool func_003508F0(RwRenderState state, void *value)
         *(RwRaster **)value = (D_0066C310 == (RwRaster *)-1) ? NULL : D_0066C310;
         break;
     case rwRENDERSTATETEXTUREADDRESS:
-        if ((skyClamp_1 & 0x3) != (skyClamp_1 & 0xC))
-            *(RwTextureAddressMode *)value = rwTEXTUREADDRESSNATEXTUREADDRESS;
-        else if (skyClamp_1 & 0x3)
-            *(RwTextureAddressMode *)value = rwTEXTUREADDRESSCLAMP;
+        if ((skyClamp_1 & 0x3) == (skyClamp_1 & 0xC))
+        {
+            if (skyClamp_1 & 0x3)
+                *(RwTextureAddressMode *)value = rwTEXTUREADDRESSCLAMP;
+            else
+                *(RwTextureAddressMode *)value = rwTEXTUREADDRESSWRAP;
+        }
         else
-            *(RwTextureAddressMode *)value = rwTEXTUREADDRESSWRAP;
+            *(RwTextureAddressMode *)value = rwTEXTUREADDRESSNATEXTUREADDRESS;
         break;
     case rwRENDERSTATETEXTUREADDRESSU:
         if (skyClamp_1 & 0x3)
@@ -266,12 +265,8 @@ RwBool func_003508F0(RwRenderState state, void *value)
         if ((long)D_00667A58 < 0)
             return FALSE;
         alpha = D_00600D08[D_00667A74][D_00667A70];
-        if (D_00667A70 == 1 && D_00667A74 == D_00667A70)
-        {
-            if (D_00667A58 != (alpha | 0x8000000000L))
-                return FALSE;
-        }
-        else if (D_00667A58 != alpha)
+        if ((D_00667A70 == 1 && D_00667A74 == D_00667A70) ? D_00667A58 != (alpha | 0x8000000000L)
+                                                           : D_00667A58 != alpha)
             return FALSE;
         switch (D_00667A70)
         {
@@ -305,12 +300,8 @@ RwBool func_003508F0(RwRenderState state, void *value)
         if ((long)D_00667A58 < 0)
             return FALSE;
         alpha = D_00600D08[D_00667A74][D_00667A70];
-        if (D_00667A70 == 1 && D_00667A74 == D_00667A70)
-        {
-            if (D_00667A58 != (alpha | 0x8000000000L))
-                return FALSE;
-        }
-        else if (D_00667A58 != alpha)
+        if ((D_00667A70 == 1 && D_00667A74 == D_00667A70) ? D_00667A58 != (alpha | 0x8000000000L)
+                                                           : D_00667A58 != alpha)
             return FALSE;
         switch (D_00667A74)
         {
@@ -522,10 +513,10 @@ extern RwReal _rwV3dNormalize(RwV3d *out, const RwV3d *in);
 
 /* rwSTANDARDCAMERABEGINUPDATE (name inferred): sets the GS up for the camera's raster (FRAME, XYOFFSET, SCISSOR,
  * TEST and DTHE for both contexts), then works out the camera's frustum widened to the guard band.
- * TODO(#1121): draft, the same flow (opcodes 600 of 639 in sequence; 636 instructions). Left: the game keeps a second
- * copy of the camera in $s3 for the near and far planes' copy (0x00350F14), tmp1 in $t2 throughout, the scissor's
- * maximum x shifted in 32 bits and its maximum y's -1 in 64 (0x00351178, 0x0035118C), the guard band's x scale worked
- * out before its y scale (0x00351248), and each side plane's closest corner flags before its distance's store. */
+ * The near and far planes are copied through cameraIn, which the game keeps next to camera (in $s3, 0x003514C0).
+ * TODO(#1121): near-miss (639 instructions, 532 in place). Left: each side plane's closest corner flags, which the
+ * game reads while the distance's dot product is worked out and stores around it (0x003515C0; here the flags' loads
+ * wait for the distance's store), and the registers of the near and far planes' copy (0x003514C0). */
 RwBool func_00350EF8(void *out, void *cameraIn, RwInt32 flags)
 {
     RwCamera *camera = (RwCamera *)cameraIn;
@@ -535,8 +526,8 @@ RwBool func_00350EF8(void *out, void *cameraIn, RwInt32 flags)
     RwUInt128 ltmp;
     u_long tmp, tmp1;
 
-    if (D_006679F8->width < RwCameraGetRaster(camera)->width ||
-        D_006679F8->height < RwCameraGetRaster(camera)->height)
+    if (RwCameraGetRaster(camera)->width > D_006679F8->width ||
+        RwCameraGetRaster(camera)->height > D_006679F8->height)
     {
         SKYRWERROR(E_RW_INVRASTERSIZE);
         return FALSE;
@@ -596,18 +587,17 @@ RwBool func_00350EF8(void *out, void *cameraIn, RwInt32 flags)
         D_00667A38 = xyOffset;
     }
 
-    tmp = D_00667A38;
     tmp1 = SCE_GS_XYOFFSET_1;
-    MAKE128(ltmp, tmp1, tmp);
+    MAKE128(ltmp, tmp1, D_00667A38);
     ADD_TO_PKT(ltmp);
     tmp1 = SCE_GS_XYOFFSET_2;
-    MAKE128(ltmp, tmp1, tmp);
+    MAKE128(ltmp, tmp1, D_00667A38);
     ADD_TO_PKT(ltmp);
 
     tmp = (RwCameraGetRaster(camera)->nOffsetX & 0x7FF) |
           ((RwCameraGetRaster(camera)->width + RwCameraGetRaster(camera)->nOffsetX - 1) << 16) |
           ((u_long)(RwCameraGetRaster(camera)->nOffsetY & 0x7FF) << 32) |
-          ((u_long)(RwCameraGetRaster(camera)->height + RwCameraGetRaster(camera)->nOffsetY - 1) << 48);
+          (((u_long)(RwCameraGetRaster(camera)->height + RwCameraGetRaster(camera)->nOffsetY) - 1) << 48);
     tmp1 = SCE_GS_SCISSOR_1;
     MAKE128(ltmp, tmp1, tmp);
     ADD_TO_PKT(ltmp);
@@ -615,18 +605,16 @@ RwBool func_00350EF8(void *out, void *cameraIn, RwInt32 flags)
     MAKE128(ltmp, tmp1, tmp);
     ADD_TO_PKT(ltmp);
 
-    tmp = skyTest_1;
     tmp1 = SCE_GS_TEST_1;
-    MAKE128(ltmp, tmp1, tmp);
+    MAKE128(ltmp, tmp1, skyTest_1);
     ADD_TO_PKT(ltmp);
     tmp1 = SCE_GS_TEST_2;
-    MAKE128(ltmp, tmp1, tmp);
+    MAKE128(ltmp, tmp1, skyTest_1);
     ADD_TO_PKT(ltmp);
 
     /* dithered below 24 bits */
-    tmp = (RwUInt32)RwCameraGetRaster(camera)->depth < 24;
     tmp1 = SCE_GS_DTHE;
-    MAKE128(ltmp, tmp1, tmp);
+    MAKE128(ltmp, tmp1, (RwUInt32)RwCameraGetRaster(camera)->depth < 24);
     ADD_TO_PKT(ltmp);
 
     tmp = D_00667A28;
@@ -646,12 +634,12 @@ RwBool func_00350EF8(void *out, void *cameraIn, RwInt32 flags)
         RwV3d *frustumVerts = cameraExt->frustumCorners;
         RwFrustumPlane *frustumPlanes = cameraExt->frustumPlanes;
 
-        xScale = ((D_00663240 - (RwReal)(RwCameraGetRaster(camera)->width >> 1)) /
-                      (RwReal)(RwCameraGetRaster(camera)->width >> 1) -
-                  1.0f) *
-                 0.5f;
         yScale = ((D_00663240 - (RwReal)(RwCameraGetRaster(camera)->height >> 1)) /
                       (RwReal)(RwCameraGetRaster(camera)->height >> 1) -
+                  1.0f) *
+                 0.5f;
+        xScale = ((D_00663240 - (RwReal)(RwCameraGetRaster(camera)->width >> 1)) /
+                      (RwReal)(RwCameraGetRaster(camera)->width >> 1) -
                   1.0f) *
                  0.5f;
 
@@ -678,8 +666,8 @@ RwBool func_00350EF8(void *out, void *cameraIn, RwInt32 flags)
         RwV3dSub(&frustumVerts[7], &camera->frustumCorners[7], &vDiff);
 
         /* the near and far planes stay the camera's */
-        frustumPlanes[0] = camera->frustumPlanes[0];
-        frustumPlanes[1] = camera->frustumPlanes[1];
+        frustumPlanes[0] = ((RwCamera *)cameraIn)->frustumPlanes[0];
+        frustumPlanes[1] = ((RwCamera *)cameraIn)->frustumPlanes[1];
 
         RwV3dSub(&vTmp, &frustumVerts[1], &frustumVerts[5]);
         RwV3dSub(&vTmp2, &frustumVerts[6], &frustumVerts[5]);
@@ -1117,6 +1105,392 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
     return TRUE;
 }
 
+/* The GS block number a block has within its page for each pixel format, from its number counted across the page's
+ * rows (the GS manual's block arrangements) */
+#define SKYBLOCKPSMCT32(_b) \
+    (((_b) & ~0x1E) | (((_b) & 2) << 1) | (((_b) & 4) << 2) | (((_b) & 8) >> 2) | (((_b) & 0x10) >> 1))
+#define SKYBLOCKPSMCT16(_b) \
+    (((_b) & ~0x1F) | (((_b) & 1) << 1) | (((_b) & 2) << 2) | (((_b) & 4) >> 2) | (((_b) & 8) >> 1) | ((_b) & 0x10))
+#define SKYBLOCKPSMCT16S(_b) \
+    (((_b) & ~0x1F) | (((_b) & 1) << 1) | (((_b) & 2) << 3) | (((_b) & 4) >> 2) | ((_b) & 8) | (((_b) & 0x10) >> 2))
+
+/* Lays a texture's mip levels out in GS memory (name invented; _rwSkyRasterCreate's only call, 0x00353D94): each
+ * level's base block and buffer width (MIPTBP), the texel offset of the levels that share a buffer with the one before,
+ * the palette's block and the texture's size in words. Levels too small for a page are packed beside or below the
+ * last one, or in the space left beside earlier ones.
+ * TODO(#1121): draft, the same flow (opcodes 1104 of 1215 in sequence; 1195 instructions). Left: register allocation
+ * (the level count in $t4, the level index's byte offset in $fp, the first loop's free-slot count in $fp and the
+ * free-space column pointer and (u_long)(pageWidth >> 6) hoisted to the stack, 16 bytes more frame), so the narrow
+ * level's "beside" block (0x003526CC) is merged whole with the small level's instead of sharing its tail, and the
+ * swizzle cases cross-jump differently; the level placed below the last adds its height under a movn on blockHeight
+ * (0x00352AC8). */
+void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u_long *tbw, RwUInt32 *offsets,
+                   RwUInt32 *size, RwUInt32 *clut)
+{
+    RwUInt32 pageWidth, pageHeight, blockWidth, blockHeight;
+    RwInt32 pageRows[8];
+    RwInt32 levelBase[8];
+    RwUInt32 freeX[8];
+    RwUInt32 freeHeight[8];
+    RwUInt32 freeWidth[8];
+    RwUInt32 freeBase[8];
+    RwInt32 numLevels, numFree, i;
+    RwUInt32 xOffset, yOffset, below;
+    RwUInt32 bufWidth, bufBase;
+    RwInt32 clutBlock, block;
+
+    switch (psm)
+    {
+    case SCE_GS_PSMCT32:
+    case SCE_GS_PSMCT24:
+    case SCE_GS_PSMT8H:
+    case SCE_GS_PSMT4HL:
+    case SCE_GS_PSMT4HH:
+        blockWidth = 8;
+        blockHeight = 8;
+        pageWidth = 64;
+        pageHeight = 32;
+        break;
+    case SCE_GS_PSMT8:
+        blockWidth = 16;
+        blockHeight = 16;
+        pageWidth = 128;
+        pageHeight = 64;
+        break;
+    case SCE_GS_PSMT4:
+        blockWidth = 32;
+        blockHeight = 16;
+        pageWidth = 128;
+        pageHeight = 128;
+        break;
+    case SCE_GS_PSMZ32:
+    case SCE_GS_PSMZ24:
+        blockWidth = 8;
+        blockHeight = 8;
+        pageWidth = 64;
+        pageHeight = 32;
+        break;
+    case SCE_GS_PSMCT16:
+    case SCE_GS_PSMCT16S:
+    case SCE_GS_PSMZ16:
+        blockWidth = 16;
+        blockHeight = 8;
+        pageWidth = 64;
+        pageHeight = 64;
+        break;
+    case SCE_GS_PSMZ16S:
+    default:
+        blockWidth = 16;
+        blockHeight = 8;
+        pageWidth = 64;
+        pageHeight = 64;
+        break;
+    }
+
+    /* Levels down to 8 texels */
+    i = (width < height) ? width : height;
+    numLevels = 1;
+    while (i > 8 && numLevels < D_00667A78)
+    {
+        i >>= 1;
+        numLevels++;
+    }
+
+    tbp[0] = 0;
+    tbw[0] = ((width + pageWidth - 1) / pageWidth) * (pageWidth >> 6);
+    pageRows[0] = (height + pageHeight - 1) / pageHeight;
+    levelBase[0] = 0;
+    numFree = 0;
+    xOffset = 0;
+    yOffset = 0;
+    below = 0;
+
+    for (i = 1; i < numLevels; i++)
+    {
+        if (width >= pageWidth && height >= pageHeight)
+        {
+            /* A level of whole pages: the next starts behind it, in a buffer of its own */
+            tbp[i] = tbp[i - 1] + (width / blockWidth) * (height / blockHeight);
+            tbw[i] = (((width >> 1) + pageWidth - 1) / pageWidth) * (pageWidth >> 6);
+            pageRows[i] = ((height >> 1) + pageHeight - 1) / pageHeight;
+            levelBase[i] = (RwInt32)tbp[i];
+            xOffset = 0;
+            yOffset = 0;
+        }
+        else if (width < pageWidth && height >= pageHeight)
+        {
+            RwUInt32 levelWidth = (width > blockWidth) ? width : blockWidth;
+
+            levelBase[i] = levelBase[i - 1];
+            tbw[i] = tbw[i - 1];
+            pageRows[i] = pageRows[i - 1];
+            if (xOffset + levelWidth < pageWidth)
+            {
+                freeX[numFree] = xOffset;
+                freeHeight[numFree] = (height > blockHeight) ? height : blockHeight;
+                freeWidth[numFree] = levelWidth;
+                freeBase[numFree] = (RwUInt32)tbp[i - 1] +
+                                    ((height + blockHeight - 1) / blockHeight) * (pageWidth / blockWidth);
+                numFree++;
+                xOffset += levelWidth;
+                tbp[i] = tbp[i - 1] + (width + blockWidth - 1) / blockWidth;
+            }
+            else if (numFree)
+            {
+                RwInt32 slot = numFree - 1;
+                RwUInt32 nextWidth = ((width >> 1) > blockWidth) ? (width >> 1) : blockWidth;
+
+                tbp[i] = freeBase[slot];
+                if (nextWidth < freeWidth[slot])
+                {
+                    freeBase[slot] += ((width >> 1) + blockWidth - 1) / blockWidth;
+                    freeWidth[slot] -= nextWidth;
+                }
+                else
+                {
+                    RwUInt32 nextHeight = ((height >> 1) > blockHeight) ? (height >> 1) : blockHeight;
+
+                    if (nextHeight < freeHeight[slot])
+                    {
+                        freeBase[slot] += ((height >> 1) + blockHeight - 1) / blockHeight *
+                                          (pageWidth / blockWidth);
+                        freeHeight[slot] -= nextHeight;
+                    }
+                    else
+                    {
+                        numFree = slot;
+                    }
+                }
+                below = 1;
+            }
+            else
+            {
+                yOffset += (height > blockHeight) ? height : blockHeight;
+                tbp[i] = tbp[i - 1] + ((height + blockHeight - 1) / blockHeight) * (pageWidth / blockWidth);
+            }
+        }
+        else if (width >= pageWidth && height < pageHeight)
+        {
+            RwUInt32 levelHeight = (height > blockHeight) ? height : blockHeight;
+
+            levelBase[i] = levelBase[i - 1];
+            tbw[i] = tbw[i - 1];
+            pageRows[i] = pageRows[i - 1];
+            if (yOffset + levelHeight < pageHeight)
+            {
+                /* Below the last, across the buffer's pages */
+                yOffset += levelHeight;
+                tbp[i] = tbp[i - 1] + (u_long)(((height + blockHeight - 1) / blockHeight) *
+                                               (pageWidth / blockWidth)) * (tbw[i - 1] / (pageWidth >> 6));
+            }
+            else
+            {
+                /* Beside it */
+                xOffset += (width > blockWidth) ? width : blockWidth;
+                tbp[i] = tbp[i - 1] + (width + blockWidth - 1) / blockWidth;
+            }
+        }
+        else
+        {
+            RwUInt32 levelWidth = (width > blockWidth) ? width : blockWidth;
+
+            levelBase[i] = levelBase[i - 1];
+            tbw[i] = tbw[i - 1];
+            pageRows[i] = pageRows[i - 1];
+            if (xOffset + levelWidth < (tbw[i - 1] << 6))
+            {
+                freeX[numFree] = xOffset;
+                freeHeight[numFree] = (height > blockHeight) ? height : blockHeight;
+                freeWidth[numFree] = levelWidth;
+                freeBase[numFree] = (RwUInt32)tbp[i - 1] +
+                                    ((height + blockHeight - 1) / blockHeight) * (pageWidth / blockWidth);
+                numFree++;
+                xOffset += levelWidth;
+                tbp[i] = tbp[i - 1] + (width + blockWidth - 1) / blockWidth;
+            }
+            else if (yOffset + ((height > blockHeight) ? height : blockHeight) < pageRows[i] * pageHeight &&
+                     !below)
+            {
+                below = i;
+                yOffset += height;
+                tbp[i] = tbp[i - 1] + ((height + blockHeight - 1) / blockHeight) * (pageWidth / blockWidth);
+            }
+            else
+            {
+                RwInt32 slot = numFree - 1;
+                RwUInt32 nextWidth = ((width >> 1) > blockWidth) ? (width >> 1) : blockWidth;
+
+                tbp[i] = freeBase[slot];
+                if (nextWidth < freeWidth[slot])
+                {
+                    freeBase[slot] += ((width >> 1) + blockWidth - 1) / blockWidth;
+                    freeWidth[slot] -= nextWidth;
+                }
+                else
+                {
+                    RwUInt32 nextHeight = ((height >> 1) > blockHeight) ? (height >> 1) : blockHeight;
+
+                    if (nextHeight < freeHeight[slot])
+                    {
+                        freeBase[slot] += ((height >> 1) + blockHeight - 1) / blockHeight *
+                                          (pageWidth / blockWidth);
+                        freeHeight[slot] -= nextHeight;
+                    }
+                    else
+                    {
+                        numFree = slot;
+                    }
+                }
+            }
+        }
+        width >>= 1;
+        height >>= 1;
+    }
+
+    /* The palette goes in the last level's buffer, behind it */
+    if ((tbw[numLevels - 1] << 6) == width && pageRows[numLevels - 1] * pageHeight == height)
+    {
+        if (psm == SCE_GS_PSMT8 || psm == SCE_GS_PSMT4)
+        {
+            clutBlock = levelBase[numLevels - 1] +
+                        (RwInt32)((tbw[numLevels - 1] << 6) / blockWidth * height / blockHeight);
+        }
+        else
+        {
+            clutBlock = 0;
+        }
+    }
+    else if (psm == SCE_GS_PSMT8)
+    {
+        clutBlock = levelBase[numLevels - 1] +
+                    (((tbw[numLevels - 1] << 6) / pageWidth) * pageRows[numLevels - 1] << 5) -
+                    ((tbw[numLevels - 1] << 6) / pageWidth) * (pageWidth / blockWidth) - 2;
+    }
+    else if (psm == SCE_GS_PSMT4)
+    {
+        clutBlock = levelBase[numLevels - 1] +
+                    (((tbw[numLevels - 1] << 6) / pageWidth) * pageRows[numLevels - 1] << 5) - 1;
+    }
+    else
+    {
+        clutBlock = 0;
+    }
+
+    /* Each level's base block in the GS's page and block order, and its texel offset in the buffer it shares */
+    bufWidth = tbw[0];
+    bufBase = levelBase[0];
+    for (i = 0; i < numLevels; i++)
+    {
+        if (tbw[i] != bufWidth ||
+            (tbp[i] - bufBase) * blockWidth / (bufWidth << 6) * blockHeight >= 2048)
+        {
+            bufWidth = tbw[i];
+            bufBase = levelBase[i];
+            offsets[i] = 0;
+        }
+        else
+        {
+            offsets[i] = (RwUInt32)((tbp[i] - bufBase) * blockWidth % (bufWidth << 6)) |
+                         ((RwUInt32)((tbp[i] - bufBase) * blockWidth / (bufWidth << 6) * blockHeight) << 16);
+        }
+
+        if ((bufWidth << 6) / pageWidth > 1)
+        {
+            tbp[i] = (tbp[i] & ~(((bufWidth << 11) / pageWidth) - (pageWidth / blockWidth))) |
+                     ((tbp[i] & (((bufWidth << 6) / blockWidth) - (pageWidth / blockWidth))) *
+                      (((bufWidth << 11) / pageWidth) / ((bufWidth << 6) / blockWidth))) |
+                     ((tbp[i] & (((bufWidth << 11) / pageWidth) - ((bufWidth << 6) / blockWidth))) /
+                      (((bufWidth << 6) / blockWidth) / (pageWidth / blockWidth)));
+        }
+
+        switch (psm)
+        {
+        case SCE_GS_PSMCT32:
+        case SCE_GS_PSMCT24:
+        case SCE_GS_PSMT8H:
+        case SCE_GS_PSMT4HL:
+        case SCE_GS_PSMT4HH:
+            block = SKYBLOCKPSMCT32(tbp[i]);
+            break;
+        case SCE_GS_PSMCT16:
+            block = SKYBLOCKPSMCT16(tbp[i]);
+            break;
+        case SCE_GS_PSMCT16S:
+            block = SKYBLOCKPSMCT16S(tbp[i]);
+            break;
+        case SCE_GS_PSMT8:
+            block = SKYBLOCKPSMCT32(tbp[i]);
+            break;
+        case SCE_GS_PSMT4:
+            block = SKYBLOCKPSMCT16(tbp[i]);
+            break;
+        case SCE_GS_PSMZ32:
+        case SCE_GS_PSMZ24:
+            block = SKYBLOCKPSMCT32(tbp[i]) ^ 0x18;
+            break;
+        case SCE_GS_PSMZ16:
+            block = SKYBLOCKPSMCT16(tbp[i]) ^ 0x18;
+            break;
+        case SCE_GS_PSMZ16S:
+            block = SKYBLOCKPSMCT16S(tbp[i]) ^ 0x18;
+            break;
+        default:
+            block = tbp[i];
+            break;
+        }
+        tbp[i] = block;
+    }
+
+    if ((bufWidth << 6) / pageWidth > 1)
+    {
+        clutBlock = (clutBlock & ~(((bufWidth << 11) / pageWidth) - (pageWidth / blockWidth))) |
+                    ((clutBlock & (((bufWidth << 6) / blockWidth) - (pageWidth / blockWidth))) *
+                     (((bufWidth << 11) / pageWidth) / ((bufWidth << 6) / blockWidth))) |
+                    ((clutBlock & (((bufWidth << 11) / pageWidth) - ((bufWidth << 6) / blockWidth))) /
+                     (((bufWidth << 6) / blockWidth) / (pageWidth / blockWidth)));
+    }
+
+    switch (psm)
+    {
+    case SCE_GS_PSMCT32:
+    case SCE_GS_PSMCT24:
+    case SCE_GS_PSMT8H:
+    case SCE_GS_PSMT4HL:
+    case SCE_GS_PSMT4HH:
+        clutBlock = SKYBLOCKPSMCT32(clutBlock);
+        break;
+    case SCE_GS_PSMCT16:
+        clutBlock = SKYBLOCKPSMCT16(clutBlock);
+        break;
+    case SCE_GS_PSMCT16S:
+        clutBlock = SKYBLOCKPSMCT16S(clutBlock);
+        break;
+    case SCE_GS_PSMT8:
+        clutBlock = SKYBLOCKPSMCT32(clutBlock);
+        break;
+    case SCE_GS_PSMT4:
+        clutBlock = SKYBLOCKPSMCT16(clutBlock);
+        break;
+    case SCE_GS_PSMZ32:
+    case SCE_GS_PSMZ24:
+        clutBlock = SKYBLOCKPSMCT32(clutBlock) ^ 0x18;
+        break;
+    case SCE_GS_PSMZ16:
+        clutBlock = SKYBLOCKPSMCT16(clutBlock) ^ 0x18;
+        break;
+    case SCE_GS_PSMZ16S:
+        clutBlock = SKYBLOCKPSMCT16S(clutBlock) ^ 0x18;
+        break;
+    default:
+        break;
+    }
+    *clut = clutBlock;
+
+    /* The texture's size in words */
+    *size = (levelBase[numLevels - 1] + (tbw[numLevels - 1] << 6) / blockWidth *
+                                            ((pageRows[numLevels - 1] * pageHeight) / blockHeight)) * 64;
+}
+
 /* The DMA packets a raster's originalPixels points to (skynativetexture.c's): one for each mip level's upload and the
  * palette's, each a DMA ref tag (the first's qword count word holding the number of packets sent, and its address
  * the pixels, each level's behind a five quadword header) with a VIF DIRECT, then the transfer's GIF registers.
@@ -1177,6 +1551,729 @@ static void SkyRasterMinMipSize(const SkyRasterExt *ext, RwInt32 *minWidth, RwIn
 
     *minWidth = width;
     *minHeight = height;
+}
+
+/* The bit number of a value's highest set bit (-1 for none) */
+static RwInt32 SkyFindMSB(RwUInt32 value)
+{
+    RwInt32 msb = -1;
+
+    while (value)
+    {
+        value >>= 1;
+        msb++;
+    }
+
+    return msb;
+}
+
+/* The GS's block numbers within a page, by 256-word step, for each upload format (the PSMCT32/24, PSMCT16, PSMCT16S,
+ * PSMT8 and PSMT4 arrangements) and the page size for each raster depth. Names invented */
+extern const RwUInt32 D_0064EA60[8];
+extern const RwUInt32 D_0064EA80[8];
+extern const RwUInt32 D_0064EAA0[8];
+extern const RwUInt32 D_0064EAC0[8];
+extern const RwUInt32 D_0064EAE0[8];
+extern const RwUInt32 D_0064E960[32]; /* page width */
+extern const RwUInt32 D_0064E9E0[32]; /* page height */
+extern RwUInt32 D_00667A90; /* the mipmap K and L (skydevice.cpp) */
+extern RwInt32 D_00667A08; /* set while creating the raster of a version 0 or 1 stream (skynativetexture.c) */
+extern RwBool8 D_00667A04; /* camera rasters may be larger than the display (skygraphics.cpp) */
+extern void func_00366E28(RwRaster *raster);
+
+#define E_RW_NOMEM 0x80000013
+
+/* SKYRWERROR for an error that takes an argument (name invented) */
+#define SKYRWERRORARG(ecode, arg)                                                                                      \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        RwError error;                                                                                                 \
+                                                                                                                       \
+        error.pluginID = 1;                                                                                            \
+        error.errorCode = func_003331D8(ecode, arg);                                                                   \
+        func_003332A0(&error);                                                                                         \
+    }                                                                                                                  \
+    MACRO_STOP
+
+/* rwSTANDARDRASTERCREATE (name inferred): lays a texture out in GS memory (TEX0, MIPTBP1/2, the palette's block) and
+ * builds its upload's DMA packets in front of the pixels (or allocates plain memory for a version 0/1 stream's or a
+ * too large texture); camera, Z buffer and normal rasters only get their sizes.
+ * TODO(#1121): draft, the same flow (opcodes 1612 of 1743 in sequence; 1734 instructions). Left: register allocation
+ * (the mip loop's height and row size in $a3/$a2, the level in $t6), the mip arrays' zeroing order (0x00353A80), the
+ * MIPTBP words built one after the other (0x00353DA0), the packet loop keeping a second tag pointer in $t3 and
+ * 0xFFFEFFFE hoisted instead of the PSMT8/PSMT4 numbers, clutPos read back from the stack (0x00354CA4), the palette's
+ * qwc + 5 worked out in each branch (0x00354C80) and the camera case's video mode copy in $a1 (0x00355038). */
+RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
+{
+    RwRaster *raster = (RwRaster *)rasterIn;
+    SkyRasterExt *ext = RASTEREXTFROMRASTER(raster);
+    RwInt32 i;
+
+    if (!func_00351D58(out, raster, flags))
+        return FALSE;
+
+    if (!(raster->cFormat & ((rwRASTERFORMATPAL4 | rwRASTERFORMATPAL8) >> 8)))
+        raster->cFlags &= ~0x40;
+
+    raster->cpPixels = NULL;
+    raster->palette = NULL;
+    ext->cacheLocked = 0;
+    ext->cpPixelsLocked = 0;
+    ext->flags = 0;
+    ext->palette = NULL;
+    ext->mipPixels[0] = NULL;
+    ext->mipPixels[1] = NULL;
+    ext->mipPixels[2] = NULL;
+    ext->mipPixels[3] = NULL;
+    ext->mipPixels[4] = NULL;
+    ext->mipPixels[5] = NULL;
+    ext->mipPixels[6] = NULL;
+    ext->unknown58 = NULL;
+
+    raster->originalWidth = raster->width;
+    raster->originalHeight = raster->height;
+    raster->originalPixels = raster->cpPixels;
+
+    if (raster->width && raster->height)
+    {
+        switch (raster->cType)
+        {
+        case rwRASTERTYPECAMERATEXTURE:
+            if (raster->cFormat & ((rwRASTERFORMATPAL4 | rwRASTERFORMATPAL8) >> 8))
+            {
+                SKYRWERROR(E_RW_INVRASTERFORMAT);
+                return FALSE;
+            }
+            if (((D_006679F8->width + 63) >> 6) * D_006679F8->height < ((raster->width + 63) >> 6) * raster->height)
+            {
+                SKYRWERROR(E_RW_INVRASTERFORMAT);
+                return FALSE;
+            }
+            /* fall through */
+        case rwRASTERTYPETEXTURE:
+        {
+            u_long tbp[7];
+            u_long tbw[7];
+            RwUInt32 offsets[7];
+            RwUInt32 texSize, palOffset;
+            RwUInt32 pageWidth = D_0064E960[raster->depth - 1];
+            RwUInt32 pageHeight = D_0064E9E0[raster->depth - 1];
+            RwInt32 tw, th;
+            RwInt32 palBytes, palHeight, palWidth;
+            RwUInt32 clutPageWidth, clutPageHeight;
+            RwInt32 minWidth, minHeight;
+            RwInt32 packetSize;
+            RwInt32 numPackets;
+
+            tw = SkyFindMSB(raster->width);
+            tw += ((1 << tw) < raster->width);
+            th = SkyFindMSB(raster->height);
+            th += ((1 << th) < raster->height);
+            ext->lsb = ((pageWidth < (RwUInt32)raster->width) ? (RwUInt32)raster->width >> 6 : pageWidth >> 6) << 14 |
+                       ((tw & 0xF) << 26) | (th << 30);
+            ext->msb = (th & 0xF) >> 2;
+            ext->mipmapKL = (RwUInt16)D_00667A90;
+            ext->cpPixelsLocked = 1;
+
+            switch (raster->cFormat & ((rwRASTERFORMATPAL4 | rwRASTERFORMATPAL8) >> 8))
+            {
+            case 0:
+                palBytes = 0;
+                palHeight = 0;
+                palWidth = 0;
+                clutPageHeight = 0;
+                clutPageWidth = 0;
+                switch (raster->cFormat & (rwRASTERFORMATPIXELFORMATMASK >> 8))
+                {
+                case rwRASTERFORMAT1555 >> 8:
+                    ext->msb |= 4;
+                    ext->lsb |= SCE_GS_PSMCT16S << 20;
+                    break;
+                case rwRASTERFORMAT888 >> 8:
+                    ext->lsb |= SCE_GS_PSMCT24 << 20;
+                    break;
+                case rwRASTERFORMAT8888 >> 8:
+                    ext->msb |= 4;
+                    break;
+                default:
+                    SKYRWERROR(E_RW_INVRASTERFORMAT);
+                    return FALSE;
+                }
+                break;
+            case rwRASTERFORMATPAL4 >> 8:
+                ext->lsb |= SCE_GS_PSMT4 << 20;
+                ext->msb |= 0x20000004;
+                palHeight = 2;
+                palWidth = 8;
+                switch (raster->cFormat & (rwRASTERFORMATPIXELFORMATMASK >> 8))
+                {
+                case rwRASTERFORMAT1555 >> 8:
+                    palBytes = 2;
+                    ext->msb |= SCE_GS_PSMCT16S << 19;
+                    clutPageWidth = 64;
+                    clutPageHeight = 64;
+                    break;
+                case rwRASTERFORMAT8888 >> 8:
+                    palBytes = 4;
+                    clutPageWidth = 64;
+                    clutPageHeight = 32;
+                    break;
+                default:
+                    SKYRWERROR(E_RW_INVRASTERFORMAT);
+                    return FALSE;
+                }
+                break;
+            case rwRASTERFORMATPAL8 >> 8:
+                ext->lsb |= SCE_GS_PSMT8 << 20;
+                ext->msb |= 0x20000004;
+                palWidth = 16;
+                palHeight = 16;
+                switch (raster->cFormat & (rwRASTERFORMATPIXELFORMATMASK >> 8))
+                {
+                case rwRASTERFORMAT1555 >> 8:
+                    palBytes = 2;
+                    ext->msb |= SCE_GS_PSMCT16S << 19;
+                    clutPageWidth = 64;
+                    clutPageHeight = 64;
+                    break;
+                case rwRASTERFORMAT8888 >> 8:
+                    palBytes = 4;
+                    clutPageWidth = 64;
+                    clutPageHeight = 32;
+                    break;
+                default:
+                    SKYRWERROR(E_RW_INVRASTERFORMAT);
+                    return FALSE;
+                }
+                break;
+            default:
+                SKYRWERROR(E_RW_INVRASTERFORMAT);
+                return FALSE;
+            }
+
+            raster->stride = (raster->depth * raster->width) >> 3;
+
+            if (raster->cFormat & (rwRASTERFORMATMIPMAP >> 8))
+            {
+                RwUInt32 level = 0;
+                RwUInt32 width = raster->width;
+                RwUInt32 height = raster->height;
+                RwUInt32 sysMemSize = 0;
+                RwUInt32 levelStart = 0;
+                u_long lastTbw;
+
+                tbp[0] = 0;
+                tbp[1] = 0;
+                tbp[2] = 0;
+                tbp[3] = 0;
+                tbp[4] = 0;
+                tbp[5] = 0;
+                tbp[6] = 0;
+                tbw[0] = 1;
+                tbw[1] = 1;
+                tbw[2] = 1;
+                tbw[3] = 1;
+                tbw[4] = 1;
+                tbw[5] = 1;
+                tbw[6] = 1;
+                texSize = 0;
+                lastTbw = (pageWidth < width) ? width >> 6 : pageWidth >> 6;
+
+                while (width && height && level < (RwUInt32)D_00667A78 &&
+                       (raster->width < 8 || raster->height < 8 || (width >= 8 && height >= 8)))
+                {
+                    RwUInt32 rowBytes;
+                    RwUInt32 block;
+
+                    sysMemSize += (((raster->depth * width * height) >> 3) + 15) & ~15;
+                    tbw[level] = (pageWidth < width) ? width >> 6 : pageWidth >> 6;
+                    rowBytes = (RwUInt32)((raster->depth * (tbw[level] << 6)) >> 3);
+                    if (tbw[level] != lastTbw)
+                    {
+                        /* a new buffer width starts a new page */
+                        texSize = (levelStart + ((((raster->width >> (level - 1)) + (pageWidth - 1)) / pageWidth) *
+                                                 (((raster->height >> (level - 1)) + (pageHeight - 1)) / pageHeight)
+                                                 << 11)) &
+                                  ~0x7FF;
+                    }
+                    texSize = (texSize + 63) & ~63;
+                    lastTbw = tbw[level];
+                    block = (texSize & 0x7FF) >> 8;
+                    switch ((ext->lsb >> 20) & 0x3F)
+                    {
+                    case SCE_GS_PSMCT32:
+                    case SCE_GS_PSMCT24:
+                        tbp[level] = (texSize >> 11) * 32 + D_0064EA60[block];
+                        break;
+                    case SCE_GS_PSMCT16:
+                        tbp[level] = (texSize >> 11) * 32 + D_0064EA80[block];
+                        break;
+                    case SCE_GS_PSMCT16S:
+                        tbp[level] = (texSize >> 11) * 32 + D_0064EAA0[block];
+                        break;
+                    case SCE_GS_PSMT8:
+                        tbp[level] = (texSize >> 11) * 32 + D_0064EAC0[block];
+                        break;
+                    case SCE_GS_PSMT4:
+                        tbp[level] = (texSize >> 11) * 32 + D_0064EAE0[block];
+                        break;
+                    }
+                    levelStart = texSize;
+                    texSize = (texSize + ((height * rowBytes) >> 2) + 63) & ~63;
+                    level++;
+                    width >>= 1;
+                    height >>= 1;
+                }
+
+                func_003522D8(raster->width, raster->height, (ext->lsb >> 20) & 0x3F, tbp, tbw, offsets, &texSize,
+                              &palOffset);
+
+                ext->sysMemPalSize = palWidth * palHeight * palBytes;
+                {
+                    u_long miptbp1 = (tbp[1] & 0x3FFF) | (tbw[1] << 14) | ((tbp[2] & 0x3FFF) << 20) |
+                                     (tbw[2] << 34) | ((tbp[3] & 0x3FFF) << 40) | (tbw[3] << 54);
+                    u_long miptbp2 = (tbp[4] & 0x3FFF) | (tbw[4] << 14) | ((tbp[5] & 0x3FFF) << 20) |
+                                     (tbw[5] << 34) | ((tbp[6] & 0x3FFF) << 40) | (tbw[6] << 54);
+
+                    ext->sysMemSize = sysMemSize;
+                    ext->maxMipLevel = (level - 1) << 2;
+                    ext->miptbp1Lsb = (RwUInt32)miptbp1;
+                    ext->miptbp1Msb = (RwUInt32)(miptbp1 >> 32);
+                    ext->miptbp2Lsb = (RwUInt32)miptbp2;
+                    ext->miptbp2Msb = (RwUInt32)(miptbp2 >> 32);
+                }
+                ext->nTexCacheSize = texSize;
+                if (ext->sysMemPalSize)
+                {
+                    ext->palOffset = palOffset;
+                    /* the palette right behind the texture needs another page */
+                    if ((palOffset << 6) == texSize)
+                        ext->nTexCacheSize = (palOffset << 6) + 0x800;
+                }
+                else
+                    ext->palOffset = 0;
+            }
+            else
+            {
+                RwUInt32 pagesWide, pagesHigh;
+                RwUInt32 size;
+
+                ext->sysMemSize = (raster->height * raster->stride + 15) & ~15;
+                ext->miptbp1Lsb = 0x4000;
+                ext->miptbp1Msb = 0x400004;
+                ext->miptbp2Lsb = 0x4000;
+                ext->miptbp2Msb = 0x400004;
+                ext->maxMipLevel = 0;
+                tbp[0] = 0;
+                offsets[0] = 0;
+                pagesWide = (raster->width + pageWidth - 1) / pageWidth;
+                tbw[0] = pagesWide * (pageWidth >> 6);
+                ext->sysMemPalSize = palWidth * palHeight * palBytes;
+                pagesHigh = (raster->height + (pageHeight - 1)) / pageHeight;
+                size = (pagesWide * pagesHigh) << 11;
+                ext->nTexCacheSize = size;
+                if (ext->sysMemPalSize)
+                {
+                    if (raster->width < (RwInt32)(pagesWide * pageWidth) ||
+                        raster->height < (RwInt32)(pagesHigh * pageHeight))
+                    {
+                        /* the palette fits in the last page's unused corner */
+                        ext->palOffset = (size >> 6) - 4;
+                    }
+                    else
+                    {
+                        ext->palOffset = size >> 6;
+                        ext->nTexCacheSize = (size + ((palWidth + (clutPageWidth - 1)) / clutPageWidth) *
+                                                         ((palHeight + (clutPageHeight - 1)) / clutPageHeight) * 0x800) &
+                                             ~0x7FF;
+                    }
+                }
+                else
+                    ext->palOffset = 0;
+            }
+
+            ext->sysMemSize = (ext->sysMemSize + 15) & ~15;
+
+            if (!D_00667A08 && !(raster->cFlags & rwRASTERDONTALLOCATE) &&
+                ((raster->height * raster->width * raster->depth) >> 7) < 0x7FFF)
+            {
+                u_long clutPos;
+                RwUInt128 *data, *tags;
+                RwUInt128 gifTag3, gifTag1, ltmp;
+                RwInt32 width, height;
+                RwInt32 qwc;
+                u_long tmp, tmp1;
+
+                ext->flags |= 1;
+                clutPos = 0;
+                if (((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT8)
+                {
+                    ext->flags |= 2;
+                    if (((ext->msb >> 19) & 0xF) == SCE_GS_PSMCT32)
+                    {
+                        RwInt32 level = ext->maxMipLevel >> 2;
+
+                        if (tbw[level] == 2)
+                        {
+                            /* the palette's place in the texture's buffer seen as PSMCT32 */
+                            RwInt32 base = (RwInt32)((tbp[level] & ~0x1E) | ((tbp[level] & 2) << 2) |
+                                                     ((tbp[level] & 4) >> 1) | ((tbp[level] & 8) << 1) |
+                                                     ((tbp[level] & 0x10) >> 2));
+                            RwUInt32 cbp = (ext->palOffset & ~0x1E) | ((ext->palOffset & 2) << 2) |
+                                           ((ext->palOffset & 4) >> 1) | ((ext->palOffset & 8) << 1) |
+                                           ((ext->palOffset & 0x10) >> 2);
+                            RwUInt32 offset;
+
+                            base -= (offsets[level] & 0x7FF) >> 4;
+                            base -= (offsets[level] >> 17) & 0x3F8;
+                            offset = cbp - base;
+                            if (((offset >> 3) << 3) < 0x800)
+                                clutPos = (u_long)(((offset >> 3) << 19) | ((offset << 3) & 0x3F)) << 32;
+                        }
+                    }
+                }
+                if (((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT4)
+                {
+                    ext->flags |= 4;
+                    if (((ext->msb >> 19) & 0xF) == SCE_GS_PSMCT16)
+                    {
+                        RwInt32 level = ext->maxMipLevel >> 2;
+
+                        if (tbw[level] == 2)
+                        {
+                            /* the palette's place in the texture's buffer seen as PSMCT16 */
+                            RwInt32 base = (RwInt32)((tbp[level] & ~0x1F) | ((tbp[level] & 1) << 2) |
+                                                     ((tbp[level] & 2) >> 1) | ((tbp[level] & 4) << 1) |
+                                                     ((tbp[level] & 8) >> 2) | (tbp[level] & 0x10));
+                            RwUInt32 cbp = (ext->palOffset & ~0x1F) | ((ext->palOffset & 1) << 2) |
+                                           ((ext->palOffset & 2) >> 1) | ((ext->palOffset & 4) << 1) |
+                                           ((ext->palOffset & 8) >> 2) | (ext->palOffset & 0x10);
+                            RwUInt32 offset;
+
+                            base -= (offsets[level] & 0x7FF) >> 5;
+                            base -= (offsets[level] >> 18) & 0x1FC;
+                            offset = cbp - base;
+                            if (((offset >> 2) << 3) < 0x800)
+                                clutPos = (u_long)(((offset >> 2) << 19) | ((offset << 4) & 0x3F)) << 32;
+                            else
+                                clutPos = 0;
+                        }
+                        else
+                            clutPos = 0;
+                    }
+                }
+
+                /* each level's pixels behind a five quadword header */
+                ext->sysMemSize = ((ext->maxMipLevel >> 2) + 1) * 0x50;
+                SkyRasterMinMipSize(ext, &minWidth, &minHeight);
+                width = raster->width;
+                height = raster->height;
+                for (i = 0; i <= (ext->maxMipLevel >> 2); i++)
+                {
+                    RwInt32 levelWidth = (width < minWidth) ? minWidth : width;
+                    RwInt32 levelHeight = (height < minHeight) ? minWidth : height;
+
+                    ext->sysMemSize += (((levelWidth * levelHeight * raster->depth) >> 3) + 15) & ~15;
+                    width >>= 1;
+                    height >>= 1;
+                }
+                if (ext->sysMemPalSize)
+                {
+                    if (palHeight == 2)
+                        palHeight = 3;
+                    ext->sysMemPalSize = palWidth * palHeight * palBytes + 0x50;
+                }
+
+                /* a packet for each level that starts a new upload, and the palette's */
+                packetSize = 16;
+                numPackets = 0;
+                for (i = 0; i <= (ext->maxMipLevel >> 2); i++)
+                {
+                    if (!offsets[i])
+                    {
+                        packetSize += 64;
+                        numPackets++;
+                    }
+                }
+                if (ext->sysMemPalSize)
+                {
+                    packetSize += 64;
+                    numPackets++;
+                }
+                if (ext->sysMemPalSize && !clutPos)
+                    raster->cpPixels = RwMalloc(packetSize + 0x70 + ((ext->sysMemSize + 127) & ~127) +
+                                                    ((ext->sysMemPalSize + 63) & ~63),
+                                                0x30411);
+                else
+                    raster->cpPixels =
+                        RwMalloc(packetSize + 0x70 + ((ext->sysMemSize + ext->sysMemPalSize + 63) & ~63), 0x30411);
+                if (!raster->cpPixels)
+                {
+                    SKYRWERRORARG(E_RW_NOMEM, packetSize + 0x70 + ((ext->sysMemSize + 127) & ~127) +
+                                                  ((ext->sysMemPalSize + 63) & ~63));
+                    return FALSE;
+                }
+
+                ((SkyRasterPacket *)raster->cpPixels)->numLevels = numPackets;
+                ((SkyRasterPacket *)raster->cpPixels)->pixels =
+                    (RwUInt8 *)(((RwUInt32)raster->cpPixels + (numPackets * 64 + 16) + 127) & ~127);
+                ((SkyRasterPacket *)raster->cpPixels)->numPackets = numPackets;
+                if (ext->sysMemPalSize && !clutPos)
+                    raster->palette = (RwUInt8 *)((((RwInt32)raster->cpPixels + packetSize + 0x70) & ~127) +
+                                                  ((ext->sysMemSize + 127) & ~127) + 0x50);
+
+                tmp = SCE_GIF_SET_TAG(3, 0, 0, 0, 0, 1);
+                tmp1 = SCE_GIF_PACKED_AD;
+                MAKE128(gifTag3, tmp1, tmp);
+                tmp = SCE_GIF_SET_TAG(1, 0, 0, 0, 0, 1);
+                MAKE128(gifTag1, tmp1, tmp);
+                tags = (RwUInt128 *)raster->cpPixels + 1;
+                data = (RwUInt128 *)((SkyRasterPacket *)raster->cpPixels)->pixels;
+                width = raster->width;
+                height = raster->height;
+                for (i = 0; i <= (ext->maxMipLevel >> 2); i++)
+                {
+                    RwInt32 levelWidth, levelHeight;
+
+                    *data++ = gifTag3;
+                    levelWidth = (width < minWidth) ? minWidth : width;
+                    levelHeight = (height < minHeight) ? minHeight : height;
+                    if (((ext->flags & 2) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT8) ||
+                        ((ext->flags & 4) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT4))
+                        tmp = (u_long)(offsets[i] & 0xFFFEFFFE) << 31;
+                    else
+                        tmp = (u_long)offsets[i] << 32;
+                    tmp1 = SCE_GS_TRXPOS;
+                    MAKE128(ltmp, tmp1, tmp);
+                    *data++ = ltmp;
+                    if (((ext->flags & 2) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT8) ||
+                        ((ext->flags & 4) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT4))
+                        tmp = (levelWidth >> 1) | ((u_long)(levelHeight >> 1) << 32);
+                    else
+                        tmp = levelWidth | ((u_long)levelHeight << 32);
+                    tmp1 = SCE_GS_TRXREG;
+                    MAKE128(ltmp, tmp1, tmp);
+                    *data++ = ltmp;
+                    tmp = 0;
+                    tmp1 = SCE_GS_TRXDIR;
+                    MAKE128(ltmp, tmp1, tmp);
+                    *data++ = ltmp;
+                    tmp = ((((levelWidth * levelHeight * raster->depth) >> 3) + 15) >> 4) | ((u_long)2 << 58);
+                    MAKE128(ltmp, 0L, tmp);
+                    *data++ = ltmp;
+                    qwc = (RwInt32)(tmp & 0x7FFF);
+
+                    if (!offsets[i])
+                    {
+                        tmp = 0x10000002;
+                        tmp1 = (u_long)0x50000002 << 32;
+                        MAKE128(ltmp, tmp1, tmp);
+                        *tags++ = ltmp;
+                        *tags++ = gifTag1;
+                        if ((ext->flags & 2) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT8)
+                            tmp = ((tbw[i] & 0x3E) << 15) | (tbp[i] << 32) | ((tbw[i] & 0x3E) << 47);
+                        else if ((ext->flags & 4) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT4)
+                            tmp = ((tbw[i] & 0x3E) << 15) | (tbp[i] << 32) | (SCE_GS_PSMCT16 << 24) |
+                                  ((tbw[i] & 0x3E) << 47) | ((u_long)SCE_GS_PSMCT16 << 56);
+                        else
+                            tmp = (tbw[i] << 16) | (((ext->lsb >> 20) & 0x3F) << 24) | (tbp[i] << 32) |
+                                  (tbw[i] << 48) | ((u_long)((ext->lsb >> 20) & 0x3F) << 56);
+                        MAKE128(ltmp, SCE_GS_BITBLTBUF, tmp);
+                        *tags++ = ltmp;
+                        tmp = (u_long)((qwc + 5) | 0x30000000) | ((u_long)(RwUInt32)(data - 5) << 32);
+                        tmp1 = (u_long)((qwc + 5) | 0x50000000) << 32;
+                        MAKE128(ltmp, tmp1, tmp);
+                        *tags++ = ltmp;
+                    }
+                    else
+                    {
+                        /* the level goes in the previous upload */
+                        tmp = ((u_long) * (RwUInt16 *)((RwUInt32 *)tags - 4) + (qwc + 5)) | (3L << 28);
+                        *((RwUInt32 *)tags - 4) = tmp;
+                        tmp = ((u_long) * (RwUInt16 *)((RwUInt32 *)tags - 1) + (qwc + 5)) | (5L << 28);
+                        *((RwUInt32 *)tags - 1) = tmp;
+                    }
+                    data += qwc;
+                    width >>= 1;
+                    height >>= 1;
+                }
+
+                if (ext->sysMemPalSize)
+                {
+                    RwUInt8 *pal;
+
+                    if (clutPos)
+                        raster->palette = (RwUInt8 *)(data + 5);
+                    pal = raster->palette;
+                    *(RwUInt128 *)(pal - 0x50) = gifTag3;
+                    tmp1 = SCE_GS_TRXPOS;
+                    MAKE128(ltmp, tmp1, clutPos);
+                    *(RwUInt128 *)(pal - 0x40) = ltmp;
+                    tmp = palWidth | ((u_long)palHeight << 32);
+                    tmp1 = SCE_GS_TRXREG;
+                    MAKE128(ltmp, tmp1, tmp);
+                    *(RwUInt128 *)(pal - 0x30) = ltmp;
+                    tmp = 0;
+                    tmp1 = SCE_GS_TRXDIR;
+                    MAKE128(ltmp, tmp1, tmp);
+                    *(RwUInt128 *)(pal - 0x20) = ltmp;
+                    tmp = ((palWidth * palHeight * palBytes) >> 4) | ((u_long)2 << 58);
+                    MAKE128(ltmp, 0L, tmp);
+                    *(RwUInt128 *)(pal - 0x10) = ltmp;
+                    qwc = (RwInt32)(tmp & 0x7FFF);
+
+                    tmp = 0x10000002;
+                    tmp1 = (u_long)0x50000002 << 32;
+                    MAKE128(ltmp, tmp1, tmp);
+                    *tags++ = ltmp;
+                    *tags++ = gifTag1;
+                    if (clutPos)
+                    {
+                        if (!(raster->cFlags & 0x40))
+                        {
+                            /* the palette goes in the last level's upload */
+                            ((SkyRasterPacket *)raster->cpPixels)->numLevels--;
+                            *tags = tags[-4];
+                            tags++;
+                            tmp = ((u_long) * (RwUInt16 *)((RwUInt32 *)tags - 16) + (qwc + 5)) | (3L << 28);
+                            *((RwUInt32 *)tags - 16) = tmp;
+                            tmp = ((u_long) * (RwUInt16 *)((RwUInt32 *)tags - 13) + (qwc + 5)) | (5L << 28);
+                            *((RwUInt32 *)tags - 13) = tmp;
+                        }
+                        else
+                        {
+                            ltmp = tags[-4];
+                            *tags++ = ltmp;
+                        }
+                    }
+                    else
+                    {
+                        tmp = (((ext->msb >> 19) & 0xF) << 24) | 0x10000 | ((u_long)ext->palOffset << 32) |
+                              ((u_long)1 << 48) | ((u_long)((ext->msb >> 19) & 0xF) << 56);
+                        MAKE128(ltmp, SCE_GS_BITBLTBUF, tmp);
+                        *tags++ = ltmp;
+                    }
+                    if (raster->cFlags & 0x40)
+                    {
+                        tmp = (u_long)((qwc + 5) | 0x10000000) | ((u_long)(RwUInt32)(pal - 0x50) << 32);
+                        tmp1 = (u_long)((qwc + 5) | 0x50000000) << 32;
+                        MAKE128(ltmp, tmp1, tmp);
+                        *tags = ltmp;
+                    }
+                    else
+                    {
+                        tmp = (u_long)((qwc + 5) | 0x30000000) | ((u_long)(RwUInt32)(pal - 0x50) << 32);
+                        tmp1 = (u_long)((qwc + 5) | 0x50000000) << 32;
+                        MAKE128(ltmp, tmp1, tmp);
+                        *tags = ltmp;
+                    }
+                }
+
+                if (raster->palette)
+                    SyncDCache(raster->cpPixels, raster->palette + ext->sysMemPalSize + 0x2F);
+                else
+                    SyncDCache(raster->cpPixels, (RwUInt8 *)((((RwInt32)raster->cpPixels + packetSize + 0x70) & ~127) +
+                                                             ((ext->sysMemSize + 127) & ~127)));
+            }
+            else
+            {
+                raster->cFlags &= ~0x40;
+                if (!(raster->cFlags & rwRASTERDONTALLOCATE))
+                {
+                    raster->cpPixels = D_008251E4.rwmalloc(ext->sysMemSize + ext->sysMemPalSize, 0x30411);
+                    if (!raster->cpPixels)
+                    {
+                        SKYRWERRORARG(E_RW_NOMEM, ext->sysMemSize + ext->sysMemPalSize);
+                        return FALSE;
+                    }
+                    if (ext->sysMemPalSize)
+                        raster->palette = raster->cpPixels + ext->sysMemSize;
+                    if (raster->depth == 8)
+                        ext->flags |= 2;
+                    func_00366E28(raster);
+                }
+                else
+                {
+                    raster->cpPixels = NULL;
+                    raster->palette = NULL;
+                    raster->stride = 0;
+                }
+            }
+            raster->originalPixels = raster->cpPixels;
+            raster->originalStride = raster->stride;
+            if ((ext->flags & 1) && !(raster->cFlags & rwRASTERDONTALLOCATE))
+                raster->cpPixels = ((SkyRasterPacket *)raster->cpPixels)->pixels + 0x50;
+            break;
+        }
+        case rwRASTERTYPENORMAL:
+        {
+            RwUInt32 pageWidth = D_0064E960[raster->depth - 1];
+            RwUInt32 pageHeight = D_0064E9E0[raster->depth - 1];
+
+            raster->stride = (raster->depth * raster->width) >> 3;
+            ext->sysMemSize = raster->height * raster->stride;
+            ext->nTexCacheSize = (((raster->width + (pageWidth - 1)) / pageWidth) *
+                                  ((raster->height + (pageHeight - 1)) / pageHeight))
+                                 << 11;
+            if (!(raster->cFlags & rwRASTERDONTALLOCATE))
+            {
+                raster->cpPixels = D_008251E4.rwmalloc(ext->sysMemSize, 0x30411);
+                if (!raster->cpPixels)
+                {
+                    SKYRWERRORARG(E_RW_NOMEM, ext->sysMemSize);
+                    return FALSE;
+                }
+            }
+            else
+                raster->cpPixels = NULL;
+            raster->originalPixels = raster->cpPixels;
+            raster->originalStride = raster->stride;
+            break;
+        }
+        case rwRASTERTYPEZBUFFER:
+            if (((D_006679F8->width + 63) >> 6) * D_006679F8->height < ((raster->width + 63) >> 6) * raster->height)
+            {
+                SKYRWERROR(E_RW_INVRASTERSIZE);
+                return FALSE;
+            }
+            raster->stride = 0;
+            raster->cFlags = rwRASTERDONTALLOCATE;
+            raster->cpPixels = NULL;
+            raster->originalPixels = NULL;
+            raster->originalStride = 0;
+            break;
+        case rwRASTERTYPECAMERA:
+        {
+            const RwVideoMode *videoMode = D_006679F8;
+            RwInt32 stride;
+
+            if ((videoMode->width < raster->width || videoMode->height < raster->height) && !D_00667A04)
+            {
+                SKYRWERROR(E_RW_INVRASTERSIZE);
+                return FALSE;
+            }
+            stride = ((videoMode->depth + 7) >> 3) * ((videoMode->width + 63) >> 6) << 6;
+            raster->cFlags = rwRASTERDONTALLOCATE;
+            raster->cpPixels = NULL;
+            raster->originalPixels = NULL;
+            raster->originalStride = stride;
+            raster->stride = stride;
+            break;
+        }
+        default:
+            return FALSE;
+        }
+    }
+    else
+    {
+        raster->stride = 0;
+        raster->cFlags = rwRASTERDONTALLOCATE;
+        raster->originalStride = 0;
+    }
+
+    RASTEREXTFROMRASTER(raster)->dmaRefCount = 0;
+    RASTEREXTFROMRASTER(raster)->dmaClrCount = 0;
+    return TRUE;
 }
 
 /* Switches a texture uploaded through the PSMT8 and PSMT4 swizzles between those and its own format (name invented):
@@ -1298,20 +2395,6 @@ void func_00355118(RwRaster *raster)
     }
 
     SyncDCache(raster->originalPixels, raster->palette - 80 + ext->sysMemPalSize + 127);
-}
-
-/* The bit number of a value's highest set bit (-1 for none) */
-static RwInt32 SkyFindMSB(RwUInt32 value)
-{
-    RwInt32 msb = -1;
-
-    while (value)
-    {
-        value >>= 1;
-        msb++;
-    }
-
-    return msb;
 }
 
 /* rwSTANDARDRASTERSUBRASTER (name inferred): a texture subraster shares its parent's swizzle, a camera texture

@@ -13,7 +13,7 @@ glabel _f_ulltof
     /* 29BE50 0039BCD0 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 29BE54 0039BCD4 06008018 */  blez       $a0, .L0039BCF0
     /* 29BE58 0039BCD8 0000BFFF */   sd        $ra, 0x0($sp)
-    /* 29BE5C 0039BCDC 52C3140C */  jal        func_00530D48
+    /* 29BE5C 0039BCDC 52C3140C */  jal        __floatdisf
     /* 29BE60 0039BCE0 00000000 */   nop
     /* 29BE64 0039BCE4 08000010 */  b          .L0039BD08
     /* 29BE68 0039BCE8 00000000 */   nop
@@ -21,7 +21,7 @@ glabel _f_ulltof
   .L0039BCF0:
     /* 29BE70 0039BCF0 7A180400 */  dsrl       $v1, $a0, 1
     /* 29BE74 0039BCF4 01008230 */  andi       $v0, $a0, 0x1
-    /* 29BE78 0039BCF8 52C3140C */  jal        func_00530D48
+    /* 29BE78 0039BCF8 52C3140C */  jal        __floatdisf
     /* 29BE7C 0039BCFC 25206200 */   or        $a0, $v1, $v0
     /* 29BE80 0039BD00 00000046 */  add.s      $f0, $f0, $f0
     /* 29BE84 0039BD04 00000000 */  nop

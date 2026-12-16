@@ -1,6 +1,7 @@
 #include <rwcore.h>
 #include <eetypes.h>
 #include <libgraph.h>
+#include <eekernel.h>
 
 // RenderWare's MAKE128: a DMA quadword from its two 64-bit halves (pcpyld, the high half first)
 #define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
@@ -73,25 +74,34 @@ extern RwRaster *D_0066C310;
 
 static const RwUInt32 noCacheEntry = 0xFFFFFFFFu;
 
-struct SkyRasterCacheLink
+// The Sky raster's plugin data (basky.c's SkyRasterExt)
+struct SkyRasterExt
 {
-    RwUInt8 rasterState[8];
-    RwUInt32 tex0Low;
-    RwUInt32 tex0High;
-    RwUInt32 clutOffset;
-    RwUInt16 mipmapKL;      // TEX1's K (12 bits) and L (2 bits)
-    RwUInt8 mipmapSettings; // TEX1's MXL and MTBA bits, in place
+    RwInt32 dmaRefCount; // DMA chains still referencing the raster
+    RwInt32 dmaClrCount;
+    RwUInt32 lsb; // TEX0
+    RwUInt32 msb;
+    RwUInt32 palOffset;
+    RwUInt16 mipmapKL;   // TEX1's K (12 bits) and L (2 bits)
+    RwUInt8 maxMipLevel; // TEX1's MXL and MTBA bits, in place
     RwUInt8 cacheLocked;
-    RwUInt32 mipTbp1Low;
-    RwUInt32 mipTbp1High;
-    RwUInt32 mipTbp2Low;
-    RwUInt32 mipTbp2High;
+    RwUInt32 miptbp1Lsb;
+    RwUInt32 miptbp1Msb;
+    RwUInt32 miptbp2Lsb;
+    RwUInt32 miptbp2Msb;
     RwUInt32 sysMemSize;
-    RwUInt32 hasPalette;
-    RwUInt32 texCacheSize; // the GS memory the raster takes in the cache
-    RwUInt8 rasterState2[0x24];
+    RwUInt32 sysMemPalSize;
+    RwUInt32 nTexCacheSize; // the GS memory the raster takes in the cache
+    RwUInt8 cpPixelsLocked; // the raster keeps its pixels, and its upload chains with them
+    RwUInt8 lockedMipLevel;
+    RwUInt8 flags; // 1: the pixels are a DMA chain (originalPixels); 2, 4: PSMT8 and PSMT4 sent as PSMCT32 and PSMCT16
+    RwUInt8 pad37;
+    void *palette;      // the palette's upload chain
+    void *mipPixels[7]; // and each level's
     SkyTextureCacheEntry *cacheEntry;
 };
+
+#define EXTFROMRASTER(raster) RWPLUGINOFFSET(SkyRasterExt, raster, skyRasterExt)
 
 void FlushTextureCache()
 {
@@ -110,7 +120,7 @@ void FlushTextureCache()
             RwRaster *raster = D_00601180.entries[index].raster;
             if (raster)
             {
-                SkyRasterCacheLink *ext = RWPLUGINOFFSET(SkyRasterCacheLink, raster, skyRasterExt);
+                SkyRasterExt *ext = RWPLUGINOFFSET(SkyRasterExt, raster, skyRasterExt);
                 ext->cacheEntry = NULL;
                 if (D_00601180.entries[index].raster == D_00601180.lastUploadedRaster)
                     D_00601180.lastUploadedRaster = NULL;
@@ -153,7 +163,7 @@ void ClearTextureCacheLocks()
         RwRaster *raster = D_00601180.entries[index].raster;
         if (raster)
         {
-            SkyRasterCacheLink *ext = RWPLUGINOFFSET(SkyRasterCacheLink, raster, skyRasterExt);
+            SkyRasterExt *ext = RWPLUGINOFFSET(SkyRasterExt, raster, skyRasterExt);
             ext->cacheLocked = FALSE;
             ext->cacheEntry = NULL;
             if (D_00601180.entries[index].raster == D_00601180.lastUploadedRaster)
@@ -175,7 +185,7 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 basePointer, RwUInt32 f
 // sit in $a2/$a3 rather than $v1/$a2. Not matched yet (#1109):
 RwBool SetRasterCacheLock(RwRaster *raster, RwBool lock)
 {
-    SkyRasterCacheLink *ext = RWPLUGINOFFSET(SkyRasterCacheLink, raster->parent, skyRasterExt);
+    SkyRasterExt *ext = RWPLUGINOFFSET(SkyRasterExt, raster->parent, skyRasterExt);
 
     if (D_00601180.enabled)
     {
@@ -191,7 +201,7 @@ RwBool SetRasterCacheLock(RwRaster *raster, RwBool lock)
             if (D_00601180.lastLockedEntry < 7)
                 return FALSE;
             if (static_cast<RwUInt32>(D_00601180.entries[D_00601180.lastLockedEntry].base - D_00601180.base) <
-                ext->texCacheSize)
+                ext->nTexCacheSize)
                 return FALSE;
 
             if (D_00601180.newestEntry != noCacheEntry)
@@ -206,7 +216,7 @@ RwBool SetRasterCacheLock(RwRaster *raster, RwBool lock)
                     RwRaster *cached = D_00601180.entries[index].raster;
                     if (cached)
                     {
-                        RWPLUGINOFFSET(SkyRasterCacheLink, cached, skyRasterExt)->cacheEntry = NULL;
+                        RWPLUGINOFFSET(SkyRasterExt, cached, skyRasterExt)->cacheEntry = NULL;
                         if (D_00601180.entries[index].raster == D_00601180.lastUploadedRaster)
                             D_00601180.lastUploadedRaster = NULL;
                         D_00601180.entries[index].raster = NULL;
@@ -219,13 +229,13 @@ RwBool SetRasterCacheLock(RwRaster *raster, RwBool lock)
             index = D_00601180.lastLockedEntry - 1;
             entry = &D_00601180.entries[index];
             entry->raster = raster;
-            size = ext->texCacheSize;
+            size = ext->nTexCacheSize;
             if (D_00601180.lastLockedEntry == static_cast<RwUInt32>(D_00667AF0))
                 base = D_00601180.base + D_00601180.size;
             else
                 base = D_00601180.entries[D_00601180.lastLockedEntry].base;
             entry->base = base - size;
-            D_00601180.entries[index].size = ext->texCacheSize;
+            D_00601180.entries[index].size = ext->nTexCacheSize;
             D_00601180.lastLockedEntry = index;
             ext->cacheEntry = &D_00601180.entries[index];
             ext->cacheLocked = TRUE;
@@ -234,9 +244,9 @@ RwBool SetRasterCacheLock(RwRaster *raster, RwBool lock)
                 func_003675B8(raster, D_00601180.entries[index].base, 0);
 
             RwUInt32 basePointer = static_cast<RwUInt32>(ext->cacheEntry->base) >> 6;
-            ext->tex0Low = (ext->tex0Low & ~0x3FFFu) | (basePointer & 0x3FFF);
-            basePointer += ext->clutOffset;
-            ext->tex0High = (ext->tex0High & ~(0x3FFFu << 5)) | ((basePointer & 0x3FFF) << 5);
+            ext->lsb = (ext->lsb & ~0x3FFFu) | (basePointer & 0x3FFF);
+            basePointer += ext->palOffset;
+            ext->msb = (ext->msb & ~(0x3FFFu << 5)) | ((basePointer & 0x3FFF) << 5);
         }
         else
         {
@@ -271,7 +281,7 @@ RwRaster *SetRasterCachePresent(RwRaster *raster, RwBool present)
 {
     if (!D_00601180.enabled)
     {
-        SkyRasterCacheLink *ext = RWPLUGINOFFSET(SkyRasterCacheLink, raster, skyRasterExt);
+        SkyRasterExt *ext = RWPLUGINOFFSET(SkyRasterExt, raster, skyRasterExt);
         // With cache management disabled, the link slot holds a presence sentinel (0x0036992C).
         ext->cacheEntry = reinterpret_cast<SkyTextureCacheEntry *>(static_cast<RwUInt32>(present != FALSE));
         return raster;
@@ -304,7 +314,7 @@ extern "C" RwBool skyTexCacheCloseCache()
         {
             RwRaster *raster = D_00601180.entries[index].raster;
             if (raster)
-                RWPLUGINOFFSET(SkyRasterCacheLink, raster, skyRasterExt)->cacheEntry = NULL;
+                RWPLUGINOFFSET(SkyRasterExt, raster, skyRasterExt)->cacheEntry = NULL;
             index = (index + 1) % D_00601180.lastLockedEntry;
         }
         // The locked entries also clear the raster lock flag (0x00368598).
@@ -313,7 +323,7 @@ extern "C" RwBool skyTexCacheCloseCache()
             RwRaster *raster = D_00601180.entries[index].raster;
             if (raster)
             {
-                SkyRasterCacheLink *ext = RWPLUGINOFFSET(SkyRasterCacheLink, raster, skyRasterExt);
+                SkyRasterExt *ext = RWPLUGINOFFSET(SkyRasterExt, raster, skyRasterExt);
                 ext->cacheLocked = FALSE;
                 ext->cacheEntry = NULL;
             }
@@ -400,7 +410,7 @@ extern "C" void _skyTexCacheNullUploadRaster(RwRaster *, RwBool)
 
 extern "C" void RpSkyTexCacheReleaseRaster(RwRaster *raster)
 {
-    SkyRasterCacheLink *ext = RWPLUGINOFFSET(SkyRasterCacheLink, raster, skyRasterExt);
+    SkyRasterExt *ext = RWPLUGINOFFSET(SkyRasterExt, raster, skyRasterExt);
     if (D_00601180.enabled)
     {
         if (ext->cacheEntry)
@@ -471,7 +481,7 @@ extern "C" void func_00369368()
 
     if (raster)
     {
-        SkyRasterCacheLink *ext = RWPLUGINOFFSET(SkyRasterCacheLink, raster, skyRasterExt);
+        SkyRasterExt *ext = RWPLUGINOFFSET(SkyRasterExt, raster, skyRasterExt);
         RwBool context2 = D_00601180.useContext2;
         u_long tmp;
         RwUInt128 ltmp;
@@ -482,45 +492,45 @@ extern "C" void func_00369368()
         MAKE128(ltmp, 0xE, tmp);
         ADD_TO_PKT(ltmp);
 
-        tmp = (u_long)ext->tex0Low | ((u_long)ext->tex0High << 32);
+        tmp = (u_long)ext->lsb | ((u_long)ext->msb << 32);
         if ((raster->cType & rwRASTERTYPEMASK) == rwRASTERTYPECAMERA)
         {
             u_long frame = (D_00667A7C & 1) ? *(u_long *)&D_008299A0.draw11.frame1
                                             : *(u_long *)&D_008299A0.draw01.frame1;
-            tmp = (tmp & ~(u_long)0x3FFF) | ((ext->tex0Low & 0x3FFF) + ((frame & 0x1FF) << 5));
+            tmp = (tmp & ~(u_long)0x3FFF) | ((ext->lsb & 0x3FFF) + ((frame & 0x1FF) << 5));
         }
         MAKE128(ltmp, context2 ? 7 : 6, tmp);
         ADD_TO_PKT(ltmp);
 
         D_00667A50 &= ~(((u_long)0xFFF << 32) | (3 << 19) | 0x21C);
-        D_00667A50 |= ext->mipmapSettings | ((u_long)(ext->mipmapKL & 0xFFF) << 32) |
+        D_00667A50 |= ext->maxMipLevel | ((u_long)(ext->mipmapKL & 0xFFF) << 32) |
                       ((u_long)((ext->mipmapKL >> 12) & 3) << 19);
         tmp = D_00667A50;
         MAKE128(ltmp, context2 ? 0x15 : 0x14, tmp);
         ADD_TO_PKT(ltmp);
 
         // the MIPTBP registers hold offsets from the level 0 base while the cache manages the GS memory
-        tmp = ext->tex0Low & 0x3FFF;
+        tmp = ext->lsb & 0x3FFF;
         tmp = tmp | (tmp << 20) | (tmp << 40);
         if (D_00601180.enabled)
         {
             {
-                u_long mipTbp1 = ((u_long)ext->mipTbp1Low | ((u_long)ext->mipTbp1High << 32)) + tmp;
+                u_long mipTbp1 = ((u_long)ext->miptbp1Lsb | ((u_long)ext->miptbp1Msb << 32)) + tmp;
                 MAKE128(ltmp, context2 ? 0x35 : 0x34, mipTbp1);
                 ADD_TO_PKT(ltmp);
             }
             {
-                u_long mipTbp2 = ((u_long)ext->mipTbp2Low | ((u_long)ext->mipTbp2High << 32)) + tmp;
+                u_long mipTbp2 = ((u_long)ext->miptbp2Lsb | ((u_long)ext->miptbp2Msb << 32)) + tmp;
                 MAKE128(ltmp, context2 ? 0x37 : 0x36, mipTbp2);
                 ADD_TO_PKT(ltmp);
             }
         }
         else
         {
-            tmp = (u_long)ext->mipTbp1Low | ((u_long)ext->mipTbp1High << 32);
+            tmp = (u_long)ext->miptbp1Lsb | ((u_long)ext->miptbp1Msb << 32);
             MAKE128(ltmp, context2 ? 0x35 : 0x34, tmp);
             ADD_TO_PKT(ltmp);
-            tmp = (u_long)ext->mipTbp2Low | ((u_long)ext->mipTbp2High << 32);
+            tmp = (u_long)ext->miptbp2Lsb | ((u_long)ext->miptbp2Msb << 32);
             MAKE128(ltmp, context2 ? 0x37 : 0x36, tmp);
             ADD_TO_PKT(ltmp);
         }
@@ -530,7 +540,7 @@ extern "C" void func_00369368()
 // Uploads a raster that isn't in the cache yet and points its TEX0 base and CLUT pointers at its cache entry
 extern "C" void func_003695B0(RwRaster *raster)
 {
-    SkyRasterCacheLink *ext = RWPLUGINOFFSET(SkyRasterCacheLink, raster, skyRasterExt);
+    SkyRasterExt *ext = RWPLUGINOFFSET(SkyRasterExt, raster, skyRasterExt);
 
     if (raster == D_00601180.lastUploadedRaster)
         return;
@@ -545,9 +555,9 @@ extern "C" void func_003695B0(RwRaster *raster)
     if (ext->cacheEntry && D_00601180.enabled)
     {
         RwUInt32 basePointer = static_cast<RwUInt32>(ext->cacheEntry->base) >> 6;
-        ext->tex0Low = (ext->tex0Low & ~0x3FFFu) | (basePointer & 0x3FFF);
-        basePointer += ext->clutOffset;
-        ext->tex0High = (ext->tex0High & ~(0x3FFFu << 5)) | ((basePointer & 0x3FFF) << 5);
+        ext->lsb = (ext->lsb & ~0x3FFFu) | (basePointer & 0x3FFF);
+        basePointer += ext->palOffset;
+        ext->msb = (ext->msb & ~(0x3FFFu << 5)) | ((basePointer & 0x3FFF) << 5);
     }
 }
 
@@ -658,4 +668,591 @@ extern "C" void *func_00366BB0(RwUInt32 width, RwUInt32 height, RwUInt32 address
 
     SyncDCache((void *)(((RwUInt32)buffer + 0x3F) & ~0x3F), (RwUInt8 *)packet + 127);
     return buffer;
+}
+
+extern const RwInt32 D_0064F488[]; // a palette's width in the upload by depth - 1
+extern const RwInt32 D_0064F4A8[]; // and its height
+
+// Builds the upload chains of a raster's pixels, one per mip level, and of its palette, which a persistent raster
+// keeps; a level whose pixels aren't 16-byte aligned or not packed is left without one (name invented).
+// TODO(#1121): near-miss (112 of 126 words, the same flow; the level loop matches). Left: the palette part, where the
+// game sets the 16-bit default in the delay slot of the PSMCT16 test (0x00366FA8) and loads the table index into
+// $v1, ours schedules it first.
+extern "C" void func_00366E28(RwRaster *raster)
+{
+    SkyRasterExt *ext = EXTFROMRASTER(raster);
+    RwInt32 depth = raster->depth;
+    RwBool packed = raster->stride == (raster->width * depth) >> 3;
+    RwUInt8 *pixels = raster->cpPixels;
+    RwInt32 level;
+
+    for (level = 0; level <= (ext->maxMipLevel >> 2); level++)
+    {
+        RwInt32 width = raster->width >> level;
+        RwInt32 height = raster->height >> level;
+        RwInt32 stride = raster->stride >> level;
+
+        if (!((RwUInt32)pixels & 0xF) && packed)
+        {
+            if (!ext->mipPixels[level] && ext->cpPixelsLocked)
+                ext->mipPixels[level] = func_00366BB0(width, height, (RwUInt32)pixels, depth, ext->cpPixelsLocked);
+            if (!ext->cpPixelsLocked)
+                ext->mipPixels[level] = NULL;
+        }
+        pixels += stride * height;
+        if ((RwUInt32)pixels & 0xF)
+            pixels = (RwUInt8 *)(((RwUInt32)pixels + 0xF) & ~0xF);
+    }
+
+    if (ext->sysMemPalSize && raster->depth <= 8)
+    {
+        RwInt32 palHeight = D_0064F4A8[raster->depth - 1];
+        RwInt32 palWidth = D_0064F488[raster->depth - 1];
+        RwInt32 palDepth;
+
+        switch ((ext->msb >> 19) & 0xF)
+        {
+            case SCE_GS_PSMCT32:
+                palDepth = 32;
+                break;
+            case SCE_GS_PSMCT16:
+            case SCE_GS_PSMCT16S:
+            default:
+                palDepth = 16;
+                break;
+        }
+        if (!ext->palette && ext->cpPixelsLocked)
+            ext->palette = func_00366BB0(palWidth, palHeight,
+                                         (RwUInt32)raster->palette, palDepth, ext->cpPixelsLocked);
+        if (!ext->cpPixelsLocked)
+            ext->palette = NULL;
+    }
+}
+
+// Sends a width by height block to the GS at basePointer through an upload chain (func_00366BB0's) (name invented).
+// The game has the same code in both arms (0x00367060 and 0x00367140), with only the trailing TRXDIR qword merged.
+// TODO(#1502): the two identical arms reproduce that; the original's arms must have differed in something that
+// compiled away (the cross-jump stops at the last MAKE128, whose asm carries its source line).
+// TODO(#1121): near-miss (131 of 141 words): the chain address's add and mask take $v1/$v0 the other way round.
+extern "C" void func_00367020(RwUInt32 width, RwUInt32 height, RwUInt32 basePointer, RwUInt32 bufferWidth,
+                              RwUInt32 pixelStorageMode, void *chain, RwUInt8 persistent)
+{
+    u_long tmp;
+    RwUInt128 ltmp;
+
+    if (persistent)
+    {
+        func_0034E468(10);
+        tmp = (u_long)(((RwUInt32)chain + 0x3F) & ~0x3F) << 32;
+        tmp |= 0x50000006;
+        MAKE128(ltmp, 0, tmp);
+        ADD_TO_PKT(ltmp);
+        ADD_TO_PKT(D_0082A880[3]);
+        ADD_TO_PKT(D_0082A880[0]);
+        tmp = ((u_long)pixelStorageMode << 56) | ((u_long)bufferWidth << 48) |
+              ((u_long)(basePointer & 0x3FFF) << 32) | ((u_long)pixelStorageMode << 24) | (10 << 16);
+        MAKE128(ltmp, SCE_GS_BITBLTBUF, tmp);
+        ADD_TO_PKT(ltmp);
+        ADD_TO_PKT(D_0082A880[1]);
+        tmp = ((u_long)height << 32) | width;
+        MAKE128(ltmp, SCE_GS_TRXREG, tmp);
+        ADD_TO_PKT(ltmp);
+        ADD_TO_PKT(D_0082A880[2]);
+    }
+    else
+    {
+        func_0034E468(10);
+        tmp = (u_long)(((RwUInt32)chain + 0x3F) & ~0x3F) << 32;
+        tmp |= 0x50000006;
+        MAKE128(ltmp, 0, tmp);
+        ADD_TO_PKT(ltmp);
+        ADD_TO_PKT(D_0082A880[3]);
+        ADD_TO_PKT(D_0082A880[0]);
+        tmp = ((u_long)pixelStorageMode << 56) | ((u_long)bufferWidth << 48) |
+              ((u_long)(basePointer & 0x3FFF) << 32) | ((u_long)pixelStorageMode << 24) | (10 << 16);
+        MAKE128(ltmp, SCE_GS_BITBLTBUF, tmp);
+        ADD_TO_PKT(ltmp);
+        ADD_TO_PKT(D_0082A880[1]);
+        tmp = ((u_long)height << 32) | width;
+        MAKE128(ltmp, SCE_GS_TRXREG, tmp);
+        ADD_TO_PKT(ltmp);
+        ADD_TO_PKT(D_0082A880[2]);
+    }
+}
+
+// Uploads a width by height image row by row (each row stride bytes after the last) through a chain built in this
+// frame's DMA memory (name invented). The loop is unrolled with a second induction variable for the chain's end
+// (0x00367430), which needs -funroll-loops -freduce-all-givs as basky.c has.
+// TODO(#1121): near-miss (the same flow and loop, 215 words to our 219). Left: the game keeps the chain in $s8 and
+// the stride on the stack, ours the other way round, which shifts the unrolled loop's schedule.
+extern "C" void func_00367258(RwInt32 width, RwInt32 height, const void *pixels, RwUInt32 basePointer,
+                              RwUInt32 bufferWidth, RwUInt32 bitsPerPixel, RwUInt32 pixelStorageMode, RwInt32 stride)
+{
+    u_long qwc = ((((RwUInt32)(width * bitsPerPixel)) >> 3) + 15) >> 4;
+    u_long tmp, tmp1;
+    RwUInt128 cnt;
+    RwUInt32 rowWidth;
+    RwUInt128 *chain;
+    RwUInt128 *packet;
+    RwUInt128 ltmp;
+    RwUInt32 i;
+
+    tmp = 0x10000001;
+    tmp1 = (u_long)0x50000001 << 32;
+    MAKE128(cnt, tmp1, tmp);
+    rowWidth = (qwc << 7) / bitsPerPixel;
+
+    func_0034E468(10);
+    chain = (RwUInt128 *)func_0034EF80(height * 3 * sizeof(RwUInt128) + 0x30, 0);
+
+    func_0034E468(10);
+    tmp = ((u_long)(RwUInt32)chain << 32) | 0x50000006;
+    MAKE128(ltmp, 0, tmp);
+    ADD_TO_PKT(ltmp);
+    ADD_TO_PKT(D_0082A880[3]);
+    ADD_TO_PKT(D_0082A880[0]);
+    tmp = ((u_long)pixelStorageMode << 56) | ((u_long)bufferWidth << 48) | ((u_long)(basePointer & 0x3FFF) << 32) |
+          ((u_long)pixelStorageMode << 24) | (10 << 16);
+    MAKE128(ltmp, SCE_GS_BITBLTBUF, tmp);
+    ADD_TO_PKT(ltmp);
+    ADD_TO_PKT(D_0082A880[1]);
+    tmp = ((u_long)height << 32) | rowWidth;
+    MAKE128(ltmp, SCE_GS_TRXREG, tmp);
+    ADD_TO_PKT(ltmp);
+    ADD_TO_PKT(D_0082A880[2]);
+
+    packet = chain;
+    for (i = 0; i < (RwUInt32)height; i++)
+    {
+        RwUInt32 eop, id;
+
+        // TODO(#1502): the game compares the row with the last (sltu at 0x0036742C) and throws the result away, the
+        // EOP bit and REF id staying 0 and 3 for every row; identical arms leave that comparison as the jump pass
+        // merges them. The original likely set something else per arm that compiled away.
+        if (i < (RwUInt32)height - 1)
+        {
+            eop = 0;
+            id = 3;
+        }
+        else
+        {
+            eop = 0;
+            id = 3;
+        }
+        *packet++ = cnt;
+        tmp = qwc | (RwUInt32)(eop << 15) | ((u_long)2 << 58);
+        MAKE128(ltmp, 0, tmp);
+        *packet++ = ltmp;
+        tmp = (qwc | (id << 28)) | ((u_long)(RwUInt32)pixels << 32);
+        tmp1 = (u_long)(qwc | 0x50000000) << 32;
+        MAKE128(ltmp, tmp1, tmp);
+        *packet++ = ltmp;
+        pixels = (const RwUInt8 *)pixels + stride;
+    }
+
+    tmp = 0x10000002;
+    tmp1 = (u_long)0x50000002 << 32;
+    MAKE128(ltmp, tmp1, tmp);
+    *packet++ = ltmp;
+    tmp = ((u_long)1 << 60) | 0x8001;
+    tmp1 = 0xE;
+    MAKE128(ltmp, tmp1, tmp);
+    *packet++ = ltmp;
+    *packet++ = D_0082A880[0];
+
+    SyncDCache(chain, (RwUInt8 *)packet + 127);
+}
+
+extern "C" void func_0034FA68(void *header);
+extern "C" void func_0034F1E8(RwUInt32 flags, RwUInt32 qwc);
+extern RwUInt128 *D_0066C274;
+extern const RwInt32 D_0064F4C8[]; // a palette's width in the CLUT by depth - 1
+extern const RwInt32 D_0064F4E8[]; // and its height
+
+// Uploads a raster to the GS memory at address: through the DMA chain the raster brings (a native texture's), or level
+// by level through upload chains (kept with the raster when its pixels are, func_00366BB0) or copied row by row
+// (name invented). The copy loops are unrolled (-funroll-loops, 0x00367668).
+// TODO(#1121): draft (570 instructions to the original's 580, the same flow; opcodes 437 in sequence). Left: register
+// allocation: the game keeps the raster in $fp and the levels' upload chain pointers on the stack (0x00367AF0), ours
+// spills the raster; the prebuilt chain's loop schedule.
+extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags)
+{
+    SkyRasterExt *ext = EXTFROMRASTER(raster);
+
+    if (ext->flags & 1)
+    {
+        RwUInt128 *chain = (RwUInt128 *)raster->originalPixels;
+        RwUInt32 numTransfers = *(RwUInt32 *)chain;
+        RwUInt128 *src = chain + 1;
+        RwUInt32 qwc;
+        u_long offset;
+        RwUInt128 *pkt;
+        RwUInt32 i;
+
+        D_00667AF4 = flags;
+        qwc = numTransfers * 4 + 4;
+        if (raster->cFlags & 0x40)
+            qwc += ext->sysMemPalSize >> 4;
+        func_0034F1E8(flags, qwc);
+
+        // the chain's addresses are relative to the raster's base pointer
+        offset = (u_long)(address & ~0x3F) << 32 >> 6;
+        pkt = D_0066C274;
+        for (i = 0; i < numTransfers; i++)
+        {
+            RwUInt128 ltmp;
+
+            *pkt++ = *src++;
+            *pkt++ = *src++;
+            MAKE128(ltmp, ((u_long *)src)[1], ((u_long *)src)[0] + offset);
+            *pkt++ = ltmp;
+            src++;
+            *pkt++ = *src++;
+        }
+
+        if (raster->cFlags & 0x40)
+        {
+            RwInt32 palSize = ext->sysMemPalSize;
+            RwUInt128 *palette = (RwUInt128 *)((RwUInt32 *)src)[-3];
+
+            *pkt++ = *palette++;
+            *pkt++ = *palette++;
+            *pkt++ = *palette++;
+            *pkt++ = *palette;
+            *pkt++ = palette[1];
+            palSize -= 0x50;
+
+            palette = (RwUInt128 *)raster->palette;
+            if ((RwUInt32)palSize < 0x40)
+            {
+                *pkt++ = palette[0];
+                *pkt++ = palette[1];
+            }
+            else
+            {
+                while (palSize)
+                {
+                    *pkt++ = *palette++;
+                    *pkt++ = *palette++;
+                    *pkt++ = *palette++;
+                    *pkt++ = *palette++;
+                    palSize -= 0x40;
+                }
+            }
+        }
+
+        {
+            RwUInt128 ltmp;
+
+            MAKE128(ltmp, (u_long)0x50000002 << 32, 0x10000002);
+            *pkt++ = ltmp;
+            MAKE128(ltmp, 0xE, ((u_long)0x10000000 << 32) | 0x8001);
+            *pkt++ = ltmp;
+            MAKE128(ltmp, 0x7F, 0);
+            *pkt++ = ltmp;
+        }
+        D_0066C274 = pkt;
+    }
+    else
+    {
+        RwInt32 depth = raster->depth;
+        RwUInt32 pixelStorageMode;
+        RwBool packed;
+        RwUInt8 *pixels;
+        RwInt32 basePointers[7];
+        RwUInt32 bufferWidths[7];
+        RwInt32 level;
+
+        D_00667AF4 = 0;
+        pixelStorageMode = (ext->lsb >> 20) & 0x3F;
+        packed = raster->stride == (raster->width * depth) >> 3;
+        pixels = raster->cpPixels;
+
+        // the levels' base pointers (relative to level 0's) and buffer widths from the MIPTBP registers
+        switch (ext->maxMipLevel >> 2)
+        {
+            default:
+            case 6:
+            case 5:
+            case 4:
+            {
+                u_long miptbp = (u_long)ext->miptbp2Lsb | ((u_long)ext->miptbp2Msb << 32);
+
+                basePointers[4] = miptbp & 0x3FFF;
+                basePointers[5] = (miptbp >> 20) & 0x3FFF;
+                basePointers[6] = (miptbp >> 40) & 0x3FFF;
+                bufferWidths[4] = (miptbp >> 14) & 0x3F;
+                bufferWidths[5] = (miptbp >> 34) & 0x3F;
+                bufferWidths[6] = (miptbp >> 54) & 0x3F;
+            }
+            case 3:
+            case 2:
+            case 1:
+            {
+                u_long miptbp = (u_long)ext->miptbp1Lsb | ((u_long)ext->miptbp1Msb << 32);
+
+                basePointers[1] = miptbp & 0x3FFF;
+                basePointers[2] = (miptbp >> 20) & 0x3FFF;
+                basePointers[3] = (miptbp >> 40) & 0x3FFF;
+                bufferWidths[1] = (miptbp >> 14) & 0x3F;
+                bufferWidths[2] = (miptbp >> 34) & 0x3F;
+                bufferWidths[3] = (miptbp >> 54) & 0x3F;
+            }
+            case 0:
+                basePointers[0] = 0;
+                bufferWidths[0] = (ext->lsb >> 14) & 0x3F;
+        }
+
+        for (level = 0; level <= (ext->maxMipLevel >> 2); level++)
+        {
+            RwUInt32 width = raster->width >> level;
+            RwUInt32 height = raster->height >> level;
+            RwUInt32 stride = raster->stride >> level;
+            RwUInt32 basePointer = (address >> 6) + basePointers[level];
+
+            if (!((RwUInt32)pixels & 0xF))
+            {
+                if (packed)
+                {
+                    if (!ext->mipPixels[level])
+                        ext->mipPixels[level] =
+                            func_00366BB0(width, height, (RwUInt32)pixels, depth, ext->cpPixelsLocked);
+
+                    // PSMT8 and PSMT4 textures swizzled to PSMCT32 and PSMCT16
+                    if ((ext->flags & 2) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT8)
+                        func_00367020(width >> 1, height >> 1, basePointer, bufferWidths[level] >> 1, SCE_GS_PSMCT32,
+                                      ext->mipPixels[level], ext->cpPixelsLocked);
+                    else if ((ext->flags & 4) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT4)
+                        func_00367020(width >> 1, height >> 1, basePointer, bufferWidths[level] >> 1, SCE_GS_PSMCT16,
+                                      ext->mipPixels[level], ext->cpPixelsLocked);
+                    else
+                        func_00367020(width, height, basePointer, bufferWidths[level], pixelStorageMode,
+                                      ext->mipPixels[level], ext->cpPixelsLocked);
+
+                    if (!ext->cpPixelsLocked)
+                        ext->mipPixels[level] = NULL;
+                }
+                else
+                {
+                    if ((ext->flags & 2) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT8)
+                        func_00367258(width >> 1, height >> 1, pixels, basePointer, bufferWidths[level] >> 1, 32,
+                                      SCE_GS_PSMCT32, stride);
+                    else if ((ext->flags & 4) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT4)
+                        func_00367258(width >> 1, height >> 1, pixels, basePointer, bufferWidths[level] >> 1, 16,
+                                      SCE_GS_PSMCT16, stride);
+                    else
+                        func_00367258(width, height, pixels, basePointer, bufferWidths[level], depth,
+                                      pixelStorageMode, stride);
+                }
+            }
+            else
+            {
+                // An unaligned level isn't uploaded: the game still tests for a swizzled PSMT8 level (0x00367D1C).
+                // TODO(#1502): an empty if reproduces the leftover test; the original's body compiled away.
+                if ((ext->flags & 2) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT8)
+                {
+                }
+            }
+
+            pixels += stride * height;
+            if ((RwUInt32)pixels & 0xF)
+                pixels = (RwUInt8 *)(((RwUInt32)pixels + 0xF) & ~0xF);
+        }
+
+        if (ext->sysMemPalSize && raster->depth <= 8)
+        {
+            RwInt32 palWidth = D_0064F4C8[raster->depth - 1];
+            RwInt32 palHeight = D_0064F4E8[raster->depth - 1];
+            RwUInt32 clutPointer = (address >> 6) + ext->palOffset;
+            RwUInt32 clutStorageMode = (ext->msb >> 19) & 0xF;
+            RwInt32 palDepth;
+
+            switch (clutStorageMode)
+            {
+                case SCE_GS_PSMCT32:
+                    palDepth = 32;
+                    break;
+                case SCE_GS_PSMCT16:
+                case SCE_GS_PSMCT16S:
+                default:
+                    palDepth = 16;
+                    break;
+            }
+            if (!ext->palette)
+                ext->palette = func_00366BB0(palWidth, palHeight, (RwUInt32)raster->palette, palDepth,
+                                             ext->cpPixelsLocked);
+            func_00367020(palWidth, palHeight, clutPointer, 1, clutStorageMode, ext->palette, ext->cpPixelsLocked);
+            if (!ext->cpPixelsLocked)
+                ext->palette = NULL;
+        }
+    }
+
+    DI();
+    ext->dmaRefCount++;
+    EI();
+    if (++ext->dmaClrCount == 1)
+        func_0034FA68(ext);
+}
+
+
+// Whether an entry at base lies in the GS memory from start to end, the newest entry ending at newestEnd
+#define CACHEENTRYOVERLAPS(base, start, end, newestBase, newestEnd)                                                  \
+    ((base) <= (newestBase) ? ((base) < (end) && (base) >= (start))                                                \
+                            : (((start) >= (newestEnd) && (base) < (end)) || (start) <= (newestBase)))
+
+// The cache's upload callback (installed by skyTexCacheOpenCache): finds the raster GS memory after the newest entry
+// (or at the cache's base), evicting the oldest entries it overlaps, and uploads it there. With lock set, a raster
+// another GS context still draws from isn't overwritten: the upload is left for later (name invented).
+// TODO(#1121): near-miss (125 of 328 words, the same flow: opcodes 304 in sequence, 323 instructions). Left: the game
+// keeps the extension in $s0 and the cache's address in $s1, ours the other way round; the eviction loop's exit test
+// is copied ahead of the loop in the game (0x003682DC) where ours jumps into it.
+extern "C" void func_00367EC8(RwRaster *raster, RwBool lock)
+{
+    SkyRasterExt *ext = EXTFROMRASTER(raster);
+    RwUInt32 top, size, address, end, index, next, newestBase, newestEnd;
+    SkyTextureCacheEntry *entry;
+
+    if ((ext->flags & 1) == 0 && lock != FALSE)
+        return;
+
+    if (ext->cacheEntry)
+    {
+        if (D_00601180.newestEntry == (RwUInt32)(ext->cacheEntry - D_00601180.entries))
+        {
+            if (lock)
+                return;
+
+            DI();
+            ext->dmaRefCount++;
+            EI();
+            if (++ext->dmaClrCount == 1)
+                func_0034FA68(ext);
+            D_00601180.lastUploadedRaster = raster;
+            return;
+        }
+    }
+
+    if (ext->cacheLocked)
+        return;
+
+    if (D_00601180.lastLockedEntry != D_00601180.entryCapacity)
+        top = D_00601180.entries[D_00601180.lastLockedEntry].base;
+    else
+        top = D_00601180.base + D_00601180.size;
+
+    size = ext->nTexCacheSize;
+    if (D_00601180.newestEntry == noCacheEntry ||
+        top - (address = D_00601180.entries[D_00601180.newestEntry].base +
+                         D_00601180.entries[D_00601180.newestEntry].size) < size)
+    {
+        address = D_00601180.base;
+        if (top - address < size)
+            return;
+    }
+
+    if (lock && D_00601180.newestEntry != noCacheEntry)
+    {
+        if (D_00601180.context1Entry != noCacheEntry && !D_00601180.entries[D_00601180.context1Entry].raster)
+            D_00601180.context1Entry = noCacheEntry;
+        if (D_00601180.context2Entry != noCacheEntry && !D_00601180.entries[D_00601180.context2Entry].raster)
+            D_00601180.context2Entry = noCacheEntry;
+    }
+
+    // Nothing another context draws from may be overwritten
+    if (lock && D_00601180.newestEntry != noCacheEntry)
+    {
+        next = D_00601180.newestEntry + 1;
+        if (next == D_00601180.lastLockedEntry)
+            next = 0;
+        index = D_00601180.oldestEntry;
+        if (next == index)
+        {
+            if (next == D_00601180.context1Entry || next == D_00601180.context2Entry)
+                return;
+            if (++index == D_00601180.lastLockedEntry)
+                index = 0;
+        }
+
+        end = address + ((ext->nTexCacheSize + 0x7FF) & ~0x7FF);
+        newestBase = D_00601180.entries[D_00601180.newestEntry].base;
+        newestEnd = newestBase + D_00601180.entries[D_00601180.newestEntry].size;
+        entry = &D_00601180.entries[index];
+        while (index != next &&
+               (!entry->raster ||
+                CACHEENTRYOVERLAPS((RwUInt32)entry->base, address, end, newestBase, newestEnd)))
+        {
+            if (entry->raster && (index == D_00601180.context1Entry || index == D_00601180.context2Entry))
+                return;
+            if (++index == D_00601180.lastLockedEntry)
+                index = 0;
+            entry = &D_00601180.entries[index];
+        }
+    }
+
+    if (ext->cacheEntry)
+    {
+        ext->cacheEntry->raster = NULL;
+        ext->cacheEntry = NULL;
+    }
+
+    func_003675B8(raster, address, lock);
+
+    if (D_00601180.newestEntry != noCacheEntry)
+    {
+        next = D_00601180.newestEntry + 1;
+        if (next == D_00601180.lastLockedEntry)
+            next = 0;
+        if (next == D_00601180.oldestEntry)
+        {
+            // The cache is full: the oldest entry goes
+            entry = &D_00601180.entries[next];
+            if (entry->raster)
+            {
+                SkyRasterExt *oldExt = EXTFROMRASTER(entry->raster);
+                oldExt->cacheEntry->raster = NULL;
+                oldExt->cacheEntry = NULL;
+            }
+            if (++D_00601180.oldestEntry == D_00601180.lastLockedEntry)
+                D_00601180.oldestEntry = 0;
+        }
+
+        ext->cacheEntry = &D_00601180.entries[next];
+        ext->cacheEntry->raster = raster;
+        D_00601180.entries[next].base = address;
+        D_00601180.entries[next].size = (ext->nTexCacheSize + 0x7FF) & ~0x7FF;
+        end = address + D_00601180.entries[next].size;
+
+        // and so do the older entries the raster overlaps
+        entry = &D_00601180.entries[D_00601180.oldestEntry];
+        newestBase = D_00601180.entries[D_00601180.newestEntry].base;
+        newestEnd = newestBase + D_00601180.entries[D_00601180.newestEntry].size;
+        for (;;)
+        {
+            if (entry->raster)
+            {
+                if (next == D_00601180.oldestEntry ||
+                    !CACHEENTRYOVERLAPS((RwUInt32)entry->base, address, end, newestBase, newestEnd))
+                    break;
+                if (entry->raster)
+                {
+                    SkyRasterExt *oldExt = EXTFROMRASTER(entry->raster);
+                    oldExt->cacheEntry->raster = NULL;
+                    oldExt->cacheEntry = NULL;
+                }
+            }
+            if (++D_00601180.oldestEntry == D_00601180.lastLockedEntry)
+                D_00601180.oldestEntry = 0;
+            entry = &D_00601180.entries[D_00601180.oldestEntry];
+        }
+        D_00601180.newestEntry = next;
+    }
+    else
+    {
+        D_00601180.newestEntry = 0;
+        ext->cacheEntry = D_00601180.entries;
+        D_00601180.oldestEntry = 0;
+        ext->cacheEntry->raster = raster;
+        D_00601180.entries[0].base = address;
+        D_00601180.entries[0].size = (ext->nTexCacheSize + 0x7FF) & ~0x7FF;
+    }
 }
