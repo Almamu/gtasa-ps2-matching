@@ -349,9 +349,8 @@ static void *HeapReallocLarger(RxHeap *heap, void *block, RwUInt32 newSize, rxHe
 }
 
 /* Static in RenderWare's p2heap.c; p2heapapi.c's RxHeapRealloc calls it (0x3724B8). The shrinking case is written out
-   here: delta is negated in place (0x3718B4).
-   Draft, near-miss (132 of 146 words): the original gives block $s5 and the aligned size $s6 (here the other way round)
-   and keeps the result in $a1 up to a single return (0x371A70) */
+   here: delta is negated in place (0x3718B4). Each way out sets the result, kept in $a1 up to the single return
+   (0x371A70). */
 void *HeapRealloc(RxHeap *heap, void *block, RwUInt32 newSize, RwBool allowCopy)
 {
     void *result;
@@ -370,15 +369,19 @@ void *HeapRealloc(RxHeap *heap, void *block, RwUInt32 newSize, RwBool allowCopy)
     {
         delta = -delta;
 
-        if (delta >= rxHEAPMINSPLITSIZE)
+        if (delta < rxHEAPMINSPLITSIZE)
+        {
+            result = block;
+        }
+        else
         {
             rxHeapFreeBlock *freeEntry = HeapFreeBlocksNewEntry(heap);
 
             if (freeEntry == NULL)
             {
-                return block;
+                result = block;
             }
-
+            else
             {
                 rxHeapBlockHeader *newBlock = (rxHeapBlockHeader *)((RwUInt8 *)(blockHdr + 1) + newSize);
 
@@ -397,10 +400,10 @@ void *HeapRealloc(RxHeap *heap, void *block, RwUInt32 newSize, RwBool allowCopy)
 
                 freeEntry->ptr = newBlock;
                 freeEntry->size = newBlock->size;
+
+                result = block;
             }
         }
-
-        result = block;
     }
 
     return result;

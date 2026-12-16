@@ -2,8 +2,10 @@ src: src/RenderWare/src/pipe/p2/p2heap.c
 compiler: ee-gcc2.95.3-136
 flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
+- HeapRealloc
 - HeapSuperBlockReset
 - RxHeapAlloc
 - RxHeapFree
 constants:
+  HeapReallocLarger: 0x003716B8
   RxHeapAlloc+0x308: 0x0064F660

@@ -99,11 +99,11 @@ inline RwBool _rxHeapReset(RxHeap *heap)
     return TRUE;
 }
 
-extern void *func_00371850(RxHeap *heap, void *block, RwUInt32 newSize, RwBool allowCopy);
+extern void *HeapRealloc(RxHeap *heap, void *block, RwUInt32 newSize, RwBool allowCopy);
 
 void *RxHeapRealloc(RxHeap *heap, void *block, RwUInt32 newSize, RwBool allowCopy)
 {
-    return func_00371850(heap, block, newSize, allowCopy);
+    return HeapRealloc(heap, block, newSize, allowCopy);
 }
 
 enum
