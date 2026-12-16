@@ -9,7 +9,9 @@ enum
     rwCAMERANUMFRUSTUMPLANES = 6,
     rwCAMERANUMFRUSTUMCORNERS = 8,
     rwID_COREPLUGIN = 1,
-    rwMEMHINTDUR_GLOBAL = 0x40000
+    rwMEMHINTDUR_GLOBAL = 0x40000,
+    rwMEMHINTDUR_EVENT = 0x30000,
+    rwCAMERA = 4
 };
 
 #define E_RW_BADPARAM 0x80000003
@@ -30,13 +32,18 @@ extern RwRaster *RwRasterShowRaster(RwRaster *raster, void *device, RwUInt32 fla
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID);
 extern const RwPluginRegistry *_rwPluginRegistryDeInitObject(const RwPluginRegistry *registry, void *object);
 
-extern RwCamera *CameraBuildPerspViewMatrix(RwCamera *camera);
 extern void CameraBuildPerspClipPlanes(RwCamera *camera);
-extern RwCamera *CameraBuildParallelViewMatrix(RwCamera *camera);
 extern void CameraBuildParallelClipPlanes(RwCamera *camera);
 extern RwBBox *RwBBoxCalculate(RwBBox *bbox, const RwV3d *verts, RwInt32 count);
 extern RwBool _rwFrameSyncDirty(void);
 extern void _rwPipeInitForCamera(const RwCamera *camera);
+extern const RwPluginRegistry *_rwPluginRegistryInitObject(const RwPluginRegistry *registry, void *object);
+extern const RwPluginRegistry *_rwPluginRegistryCopyObject(const RwPluginRegistry *registry, void *dstObject,
+                                                           const void *srcObject);
+
+RwObjectHasFrame *CameraSync(RwObjectHasFrame *type);
+RwCamera *CameraBeginUpdate(RwCamera *camera);
+RwCamera *CameraEndUpdate(RwCamera *camera);
 
 #define RWCAMERAFREELIST (*RWPLUGINOFFSET(RwFreeList *, RwEngineInstance, cameraModule.globalsOffset))
 
@@ -280,6 +287,176 @@ RwCamera *RwCameraSetFarClipPlane(RwCamera *camera, RwReal farClip)
     }
 
     return camera;
+}
+
+#define RwFrameGetLTMMacro(_f) (&(_f)->ltm)
+
+RwCamera *CameraBuildPerspViewMatrix(RwCamera *camera)
+{
+    const RwMatrix *cameraLTM = RwFrameGetLTMMacro(RwCameraGetFrame(camera));
+    RwMatrix *viewMatrix = &camera->viewMatrix;
+    RwV3d vVector;
+    RwReal scale;
+
+    scale = camera->recipViewWindow.x * (RwReal)-0.5;
+    RwV3dScale(&vVector, &cameraLTM->right, scale);
+    scale = (RwReal)0.5 - scale * camera->viewOffset.x;
+    RwV3dIncrementScaled(&vVector, &cameraLTM->at, scale);
+
+    viewMatrix->right.x = vVector.x;
+    viewMatrix->up.x = vVector.y;
+    viewMatrix->at.x = vVector.z;
+    viewMatrix->pos.x = (RwReal)0.5 - (scale + RwV3dDotProduct(&cameraLTM->pos, &vVector));
+
+    scale = camera->recipViewWindow.y * (RwReal)-0.5;
+    RwV3dScale(&vVector, &cameraLTM->up, scale);
+    scale = scale * camera->viewOffset.y + (RwReal)0.5;
+    RwV3dIncrementScaled(&vVector, &cameraLTM->at, scale);
+
+    viewMatrix->right.y = vVector.x;
+    viewMatrix->up.y = vVector.y;
+    viewMatrix->at.y = vVector.z;
+    viewMatrix->pos.y = (RwReal)0.5 - (scale + RwV3dDotProduct(&cameraLTM->pos, &vVector));
+
+    viewMatrix->right.z = cameraLTM->at.x;
+    viewMatrix->up.z = cameraLTM->at.y;
+    viewMatrix->at.z = cameraLTM->at.z;
+    viewMatrix->pos.z = -RwV3dDotProduct(&cameraLTM->pos, &cameraLTM->at);
+
+    RwMatrixOptimize(viewMatrix, NULL);
+
+    return camera;
+}
+
+RwCamera *CameraBuildParallelViewMatrix(RwCamera *camera)
+{
+    const RwMatrix *cameraLTM = RwFrameGetLTMMacro(RwCameraGetFrame(camera));
+    RwMatrix *viewMatrix = &camera->viewMatrix;
+    RwV3d vVector;
+    RwReal scale;
+
+    scale = camera->recipViewWindow.x * (RwReal)-0.5;
+    RwV3dScale(&vVector, &cameraLTM->right, scale);
+    scale = -(scale * camera->viewOffset.x);
+    RwV3dIncrementScaled(&vVector, &cameraLTM->at, scale);
+
+    viewMatrix->right.x = vVector.x;
+    viewMatrix->up.x = vVector.y;
+    viewMatrix->at.x = vVector.z;
+    viewMatrix->pos.x = (RwReal)0.5 - (scale + RwV3dDotProduct(&cameraLTM->pos, &vVector));
+
+    scale = camera->recipViewWindow.y * (RwReal)-0.5;
+    RwV3dScale(&vVector, &cameraLTM->up, scale);
+    scale = scale * camera->viewOffset.y;
+    RwV3dIncrementScaled(&vVector, &cameraLTM->at, scale);
+
+    viewMatrix->right.y = vVector.x;
+    viewMatrix->up.y = vVector.y;
+    viewMatrix->at.y = vVector.z;
+    viewMatrix->pos.y = (RwReal)0.5 - (scale + RwV3dDotProduct(&cameraLTM->pos, &vVector));
+
+    viewMatrix->right.z = cameraLTM->at.x;
+    viewMatrix->up.z = cameraLTM->at.y;
+    viewMatrix->at.z = cameraLTM->at.z;
+    viewMatrix->pos.z = -RwV3dDotProduct(&cameraLTM->pos, &cameraLTM->at);
+
+    RwMatrixOptimize(viewMatrix, NULL);
+
+    return camera;
+}
+
+/* a new camera's clip and fog planes (real names unknown) */
+#define rwCAMERADEFAULTNEARPLANE ((RwReal)0.05)
+#define rwCAMERADEFAULTFARPLANE ((RwReal)10.0)
+#define rwCAMERADEFAULTFOGPLANE ((RwReal)5.0)
+
+#define rwObjectHasFrameInitialize(o, t, s, syncFunc) \
+    MACRO_START \
+    { \
+        rwObjectInitialize(o, t, s); \
+        ((RwObjectHasFrame *)(o))->sync = (syncFunc); \
+    } \
+    MACRO_STOP
+
+/* Near-miss (48 of 83 instructions): the code is the original's but for the order gcc schedules the new camera's
+   member stores in (the original stores the view offset and the clip planes first, 0x33d73c, and the update callbacks
+   after the screen z reads, 0x33d780) */
+RwCamera *RwCameraCreate(void)
+{
+    RwCamera *camera;
+
+    camera = (RwCamera *)RWSRCGLOBAL(memoryAlloc)(RWCAMERAFREELIST, rwMEMHINTDUR_EVENT | rwID_CAMERA);
+    if (!camera)
+    {
+        return NULL;
+    }
+
+    rwObjectHasFrameInitialize(camera, rwCAMERA, 0, CameraSync);
+
+    camera->beginUpdate = CameraBeginUpdate;
+    camera->endUpdate = CameraEndUpdate;
+
+    camera->viewWindow.x = camera->viewWindow.y = (RwReal)1.0;
+    camera->recipViewWindow.x = camera->recipViewWindow.y = (RwReal)1.0;
+
+    camera->viewOffset.x = camera->viewOffset.y = (RwReal)0.0;
+    camera->nearPlane = rwCAMERADEFAULTNEARPLANE;
+    camera->farPlane = rwCAMERADEFAULTFARPLANE;
+    camera->fogPlane = rwCAMERADEFAULTFOGPLANE;
+
+    camera->frameBuffer = NULL;
+    camera->zBuffer = NULL;
+
+    camera->projectionType = rwPERSPECTIVE;
+    CameraUpdateZShiftScale(camera);
+
+    camera->viewMatrix.flags = 0;
+
+    _rwPluginRegistryInitObject(&cameraTKList, camera);
+
+    return camera;
+}
+
+/* Not matching yet: the inlined CameraUpdateZShiftScale spills (farZ - nearZ) to the stack here too (0x33d8f8), as in
+   RwCameraSetProjection (TODO(#879)) */
+RwCamera *RwCameraClone(RwCamera *camera)
+{
+    RwCamera *newCamera;
+
+    newCamera = RwCameraCreate();
+    if (!newCamera)
+    {
+        return NULL;
+    }
+
+    RwCameraSetFrame(newCamera, RwCameraGetFrame(camera));
+
+    newCamera->beginUpdate = camera->beginUpdate;
+    newCamera->endUpdate = camera->endUpdate;
+
+    newCamera->viewWindow.x = camera->viewWindow.x;
+    newCamera->viewWindow.y = camera->viewWindow.y;
+
+    newCamera->recipViewWindow.x = camera->recipViewWindow.x;
+    newCamera->recipViewWindow.y = camera->recipViewWindow.y;
+
+    newCamera->viewOffset.x = camera->viewOffset.x;
+    newCamera->viewOffset.y = camera->viewOffset.y;
+
+    newCamera->nearPlane = camera->nearPlane;
+    newCamera->farPlane = camera->farPlane;
+    newCamera->fogPlane = camera->fogPlane;
+
+    newCamera->frameBuffer = camera->frameBuffer;
+    newCamera->zBuffer = camera->zBuffer;
+
+    newCamera->projectionType = camera->projectionType;
+
+    CameraUpdateZShiftScale(newCamera);
+
+    _rwPluginRegistryCopyObject(&cameraTKList, newCamera, camera);
+
+    return newCamera;
 }
 
 RwInt32 RwCameraRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,

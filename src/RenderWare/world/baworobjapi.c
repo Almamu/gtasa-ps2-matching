@@ -698,7 +698,6 @@ RpWorld *RpWorldRemoveAtomic(RpWorld *world, RpAtomic *atomic)
 }
 
 extern RpClump *RpClumpForAllCameras(RpClump *, RwCameraCallBack, void *);
-extern RwMatrix *func_00334700(RwMatrix *, void *);
 RpWorld *RpWorldAddClump(RpWorld *world, RpClump *clump)
 {
     RpWorldClumpExt *clumpExt = WORLDCLUMPEXTFROMCLUMP(clump);
@@ -714,7 +713,7 @@ RpWorld *RpWorldAddClump(RpWorld *world, RpClump *clump)
 
     if (clumpFrame)
     {
-        func_00334700(RwFrameGetMatrix(clumpFrame), NULL);
+        RwMatrixOptimize(RwFrameGetMatrix(clumpFrame), NULL);
         RwFrameUpdateObjects(clumpFrame);
     }
 

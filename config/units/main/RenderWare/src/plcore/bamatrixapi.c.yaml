@@ -1,15 +1,18 @@
 src: src/RenderWare/src/plcore/bamatrixapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O3
+flags: -O3 -ffast-math -fstrict-aliasing
 matched:
 - RwEngineGetMatrixTolerances
 - RwEngineSetMatrixTolerances
 - RwMatrixCreate
 - RwMatrixDestroy
 - RwMatrixMultiply
+- RwMatrixOptimize
 - RwMatrixOrthoNormalize
 - RwMatrixQueryRotate
+- RwMatrixScale
 - RwMatrixSetFreeListCreateParams
+- RwMatrixTranslate
 - RwMatrixUpdate
 - _rwMatrixClose
 - _rwMatrixDeterminant
@@ -21,4 +24,10 @@ matched:
 - _rwMatrixSetOptimizations
 constants:
   MatrixMultiply: 0x00333960
-  defaultTolerance.30: 0x0064E1F0
+  MatrixQueryRotate: 0x00334428
+  MatrixQueryRotateDegenerateUnitAxis: 0x003342B0
+  RwMatrixScale+0x28: 0x0064E200
+  defaultTolerance.57: 0x0064E1F0
+shared:
+  MatrixQueryRotate+0xf0: 0x0066321C
+  MatrixQueryRotate+0xf4: 0x00663220

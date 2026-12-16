@@ -4,6 +4,8 @@
 #include "../src/plcore/baresour.h"
 #include "../src/pipe/p2/pipelineglobals.h"
 
+#include <math.h>
+
 #define RwStreamWriteChunkHeader(stream, type, size) \
     func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
 
@@ -1018,6 +1020,64 @@ RpAtomic *RpAtomicClone(RpAtomic *atomic)
     return newAtomic;
 }
 
+#define rwObjectHasFrameInitialize(o, t, s, syncFunc) \
+    MACRO_START \
+    { \
+        rwObjectInitialize(o, t, s); \
+        ((RwObjectHasFrame *)(o))->sync = (syncFunc); \
+    } \
+    MACRO_STOP
+
+RpAtomic *RpAtomicCreate(void)
+{
+    RpAtomic *atomic;
+
+    atomic = (RpAtomic *)RWSRCGLOBAL(memoryAlloc)(RWCLUMPGLOBAL(atomicFreeList), rwMEMHINTDUR_EVENT | rwID_ATOMIC);
+    if (!atomic)
+    {
+        return NULL;
+    }
+
+    rwObjectHasFrameInitialize(atomic, rpATOMIC, 0, AtomicSync);
+    atomic->repEntry = NULL;
+
+    rwObjectSetFlags(atomic, rpATOMICCOLLISIONTEST | rpATOMICRENDER);
+    rwObjectSetPrivateFlags(atomic, rpATOMICPRIVATEWORLDBOUNDDIRTY);
+
+    RpAtomicSetFrame(atomic, NULL);
+
+    atomic->geometry = NULL;
+
+    atomic->boundingSphere.radius = (RwReal)0;
+    atomic->boundingSphere.center.x = (RwReal)0;
+    atomic->boundingSphere.center.y = (RwReal)0;
+    atomic->boundingSphere.center.z = (RwReal)0;
+    atomic->worldBoundingSphere.radius = (RwReal)0;
+    atomic->worldBoundingSphere.center.x = (RwReal)0;
+    atomic->worldBoundingSphere.center.y = (RwReal)0;
+    atomic->worldBoundingSphere.center.z = (RwReal)0;
+
+    RpAtomicSetRenderCallBackMacro(atomic, AtomicDefaultRenderCallBack);
+
+    atomic->interpolator.time = (RwReal)1;
+    atomic->interpolator.recipTime = (RwReal)1;
+    atomic->interpolator.startMorphTarget = 0;
+    atomic->interpolator.endMorphTarget = 0;
+    atomic->interpolator.position = (RwReal)0;
+    atomic->interpolator.flags = rpINTERPOLATORDIRTYINSTANCE | rpINTERPOLATORDIRTYSPHERE;
+
+    rwLLLinkInitialize(&atomic->inClumpLink);
+    atomic->clump = NULL;
+
+    atomic->pipeline = NULL;
+
+    rwLinkListInitialize(&atomic->llWorldSectorsInAtomic);
+
+    _rwPluginRegistryInitObject(&atomicTKList, atomic);
+
+    return atomic;
+}
+
 RpAtomic *RpAtomicSetFrame(RpAtomic *atomic, RwFrame *frame)
 {
     _rwObjectHasFrameSetFrame(atomic, frame);
@@ -1562,4 +1622,109 @@ RpClump *RpClumpStreamRead(RwStream *stream)
         RWERROR((E_RW_BADVERSION));
         return NULL;
     }
+}
+
+#define RwRealMax2(a, b) (((a) > (b)) ? (a) : (b))
+#define RwRealMax3(a, b, c) RwRealMax2(a, RwRealMax2(c, b))
+
+void _rpAtomicResyncInterpolatedSphere(RpAtomic *atomic)
+{
+    RpGeometry *geom;
+
+    geom = RpAtomicGetGeometry(atomic);
+    if (geom)
+    {
+        RpInterpolator *interpolator = &atomic->interpolator;
+
+        if ((interpolator->startMorphTarget == interpolator->endMorphTarget) ||
+            (interpolator->startMorphTarget >= geom->numMorphTargets) ||
+            (interpolator->endMorphTarget >= geom->numMorphTargets))
+        {
+            if ((interpolator->startMorphTarget >= geom->numMorphTargets) ||
+                (interpolator->endMorphTarget >= geom->numMorphTargets))
+            {
+                atomic->boundingSphere = geom->morphTarget[0].boundingSphere;
+            }
+            else
+            {
+                atomic->boundingSphere = geom->morphTarget[interpolator->startMorphTarget].boundingSphere;
+            }
+        }
+        else
+        {
+            RpMorphTarget *startMorphTarget;
+            RpMorphTarget *endMorphTarget;
+            RwReal scale;
+
+            scale = interpolator->recipTime * interpolator->position;
+            startMorphTarget = &geom->morphTarget[interpolator->startMorphTarget];
+            endMorphTarget = &geom->morphTarget[interpolator->endMorphTarget];
+
+            atomic->boundingSphere.radius =
+                (endMorphTarget->boundingSphere.radius - startMorphTarget->boundingSphere.radius) * scale +
+                startMorphTarget->boundingSphere.radius;
+
+            RwV3dSub(&atomic->boundingSphere.center, &endMorphTarget->boundingSphere.center,
+                     &startMorphTarget->boundingSphere.center);
+            RwV3dScale(&atomic->boundingSphere.center, &atomic->boundingSphere.center, scale);
+            RwV3dAdd(&atomic->boundingSphere.center, &atomic->boundingSphere.center,
+                     &startMorphTarget->boundingSphere.center);
+        }
+
+        interpolator->flags &= ~rpINTERPOLATORDIRTYSPHERE;
+
+        rwObjectSetPrivateFlags(atomic, rwObjectGetPrivateFlags(atomic) | rpATOMICPRIVATEWORLDBOUNDDIRTY);
+    }
+}
+
+/* Near-miss (73 of 76 instructions with -ffast-math, which the unit doesn't use yet: the game's max.s and bare sqrt.s
+   need it, 0x377b30): the game keeps the larger scale in $f1 for the square root (0x377b34), gcc in $f0 */
+const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic)
+{
+    RwMatrix *matrix;
+    RwFrame *frame;
+
+    frame = RpAtomicGetFrame(atomic);
+
+    if (atomic->interpolator.flags & rpINTERPOLATORDIRTYSPHERE)
+    {
+        _rpAtomicResyncInterpolatedSphere(atomic);
+    }
+
+    if (RwFrameDirty(frame) || (rwObjectGetPrivateFlags(atomic) & rpATOMICPRIVATEWORLDBOUNDDIRTY))
+    {
+        matrix = RwFrameGetLTM(frame);
+        RwV3dTransformPoint(&atomic->worldBoundingSphere.center, &atomic->boundingSphere.center, matrix);
+
+        if (rwMatrixTestFlags(matrix, rwMATRIXTYPEORTHONORMAL) != rwMATRIXTYPEORTHONORMAL)
+        {
+            RwReal atomicXScale2;
+            RwReal atomicYScale2;
+            RwReal atomicZScale2;
+            RwReal atomicScale;
+            RwReal atomicScale2;
+            RwV3d *right, *up, *at;
+
+            right = &matrix->right;
+            up = &matrix->up;
+            at = &matrix->at;
+
+            atomicXScale2 = RwV3dDotProduct(right, right);
+            atomicYScale2 = RwV3dDotProduct(up, up);
+            atomicZScale2 = RwV3dDotProduct(at, at);
+
+            atomicScale2 = RwRealMax3(atomicXScale2, atomicYScale2, atomicZScale2);
+            rwSqrtMacro(&atomicScale, atomicScale2);
+
+            atomic->worldBoundingSphere.radius = atomicScale * atomic->boundingSphere.radius;
+        }
+        else
+        {
+            atomic->worldBoundingSphere.radius = atomic->boundingSphere.radius;
+        }
+
+        rwObjectSetPrivateFlags(atomic, rwObjectGetPrivateFlags(atomic) & ~rpATOMICPRIVATEWORLDBOUNDDIRTY);
+    }
+
+    return &atomic->worldBoundingSphere;
 }

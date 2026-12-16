@@ -1,6 +1,7 @@
 #include <rpworld.h>
 
 #include <string.h>
+#include <math.h>
 
 #include "../src/plcore/baresour.h"
 #include "../src/plcore/batkreg.h"
@@ -32,6 +33,55 @@ extern RwInt32 _rwPluginRegistryAddPlgnStrmlwysCB(RwPluginRegistry *registry, Rw
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 id);
 
 extern RwInt32 RpGeometryAddMorphTargets(RpGeometry *geometry, RwInt32 count);
+
+/* a morph target's bounding sphere is made this much larger than its vertices' (real name unknown) */
+#define rpGEOMETRYBOUNDINGSPHERESCALE ((RwReal)1.001)
+
+extern RwBBox *RwBBoxCalculate(RwBBox *bbox, const RwV3d *verts, RwInt32 numVerts);
+
+const RpMorphTarget *RpMorphTargetCalcBoundingSphere(const RpMorphTarget *morphTarget, RwSphere *boundingSphere)
+{
+    RwSphere sphere;
+    RwBBox bbox;
+    const RwV3d *verts;
+    RwInt32 numVerts;
+    RwReal maxRadSq = (RwReal)0;
+
+    numVerts = morphTarget->parentGeom->numVertices;
+    RwBBoxCalculate(&bbox, morphTarget->verts, numVerts);
+
+    RwV3dAdd(&sphere.center, &bbox.inf, &bbox.sup);
+    RwV3dScale(&sphere.center, &sphere.center, (RwReal)0.5);
+
+    verts = morphTarget->verts;
+
+    while (numVerts--)
+    {
+        RwV3d delta;
+        RwReal radSq;
+
+        RwV3dSub(&delta, verts, &sphere.center);
+        radSq = RwV3dDotProduct(&delta, &delta);
+
+        if (radSq > maxRadSq)
+        {
+            maxRadSq = radSq;
+        }
+
+        verts++;
+    }
+
+    if (maxRadSq > (RwReal)0)
+    {
+        rwSqrtMacro(&maxRadSq, maxRadSq);
+    }
+
+    sphere.radius = maxRadSq * rpGEOMETRYBOUNDINGSPHERESCALE;
+    *boundingSphere = sphere;
+
+    return morphTarget;
+}
+
 
 RwInt32 RpGeometryAddMorphTarget(RpGeometry *geometry)
 {

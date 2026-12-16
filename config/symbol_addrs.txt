@@ -413,6 +413,10 @@ D_00650AB0 = 0x00650AB0;
 // then fills its asm files
 D_0064FE88 = 0x0064FE88;
 
+// bacamera.c's "@@(#)$Id:", data of its own after bamatrix.c's "Invalid combination type" (0x64E200), which then fills
+// its asm file
+D_0064E220 = 0x0064E220;
+
 // rpmatfx.c's "@@@@(#)$Id:", data of its own after rtquat.c's "Invalid combination type" (0x64FEC8), which then fills
 // its asm file
 D_0064FEF0 = 0x0064FEF0;

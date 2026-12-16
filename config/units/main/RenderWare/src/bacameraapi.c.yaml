@@ -3,6 +3,8 @@ compiler: ee-gcc2.95.3-136
 flags: -O3
 matched:
 - CameraBeginUpdate
+- CameraBuildParallelViewMatrix
+- CameraBuildPerspViewMatrix
 - CameraEndUpdate
 - CameraSync
 - RwCameraBeginUpdate

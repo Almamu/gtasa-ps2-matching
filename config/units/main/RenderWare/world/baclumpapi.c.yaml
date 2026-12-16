@@ -11,6 +11,7 @@ matched:
 - ClumpLightAddSize
 - ClumpLightStreamWrite
 - RpAtomicClone
+- RpAtomicCreate
 - RpAtomicDestroy
 - RpAtomicGetPluginOffset
 - RpAtomicInstance
@@ -54,6 +55,7 @@ matched:
 - RpClumpValidatePlugins
 - RpLightGetClump
 - RwCameraGetClump
+- _rpAtomicResyncInterpolatedSphere
 - _rpClumpChunkInfoRead
 - _rpClumpClose
 - _rpClumpOpen

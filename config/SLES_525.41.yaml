@@ -15061,6 +15061,7 @@ segments:
       - [0x54E328, rodata, data/D_0064E1A8]
       - [0x54E370, rodata, data/D_0064E1F0]
       - [0x54E380, rodata, data/D_0064E200]
+      - [0x54E3A0, rodata, data/D_0064E220]
       - [0x54E3E0, rodata, data/D_0064E260]
       - [0x54E478, rodata, data/D_0064E2F8]
       - [0x54E4A0, rodata, data/jtbl_0064E320]
