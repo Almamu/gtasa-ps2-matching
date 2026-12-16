@@ -155,7 +155,10 @@ def source_flags(src: str) -> list[str]:
     unit = source_unit(src)
     if unit.get("compiler") in build.EE_GCC_COMPILERS:
         return [unit.get("flags") or build.default_unit_flags(unit)]
-    return list(FLAG_SETS)
+    # the unit's own first: flags none of the sets has (PlayerPed.cpp's -inline level=5) were the file's choice, and
+    # only a set that matches more than they do, losing nothing, replaces them
+    own = unit.get("flags")
+    return [own, *(f for f in FLAG_SETS if f != own)] if own else list(FLAG_SETS)
 
 
 def precompile(sources: list[str]) -> None:
@@ -544,6 +547,7 @@ def main() -> None:
         sources.sort()
     game = Game()
     providers = overlay_providers() if main_target else {}
+    overlay_functions = {n for n, _ in providers}
     if args.fresh:
         for n, a in read_auto_names().items():
             if game.known.get(n) == a and not any(n in other for other in other_names()):
@@ -590,6 +594,11 @@ def main() -> None:
     # inline copies and template instances other units already place (when only some files are processed)
     previous = {u["src"]: u.get("matched") or [] for u in build.units(TARGET)}
     claimed: dict[str, str] = {}
+    # what the units of the files processed list: an inline copy stays with the unit that has it, whatever order the
+    # files come in (a run over every file otherwise gave the first one with a copy the cutscene's
+    # CEntity::FlagToDestroyWhenNextProcessed, CutsceneObject_overlay.cpp's, in a Building.cpp unit the cutscene
+    # has no code of)
+    listed: dict[str, str] = {}
     # constants' addresses: the Metrowerks linker merges files' literal pools (one 1.0f for all), but a file's
     # constants are its own symbols, so an address is placed by one file
     const_owner: dict[int, str] = {}
@@ -600,10 +609,13 @@ def main() -> None:
             claimed.update({sym: unit["src"] for sym in unit.get("matched") or []})
             own_owner.update({sym: (a, unit["src"]) for sym, a in (unit.get("own") or {}).items()})
             const_owner.update({a: unit["src"] for a in build.unit_constants(unit).values()})
+        elif unit["src"] in sources:
+            listed.update({sym: unit["src"] for sym in unit.get("matched") or []})
     precompile(sources)
     for src in sources:
         best = None
         flag_sets = source_flags(src)
+        own_flags = source_unit(src).get("flags")
         use_mw_flags = not source_unit(src).get("compiler")
         for flags in flag_sets:
             obj = compile_obj(src, flags)
@@ -648,9 +660,12 @@ def main() -> None:
             # functions (those found once, and those it matched before) is this one
             # (not where another function's name is: identical code there, this one an alias of it, says nothing of
             # where the file is — CGame::CanSeeOutSideFromCurrArea's address widened sprite2d.cpp's range)
+            # (its code only: the variables it lists and its static initialiser, in .init after main's text, would
+            # stretch the range over the library's code, whose empty stubs CWorld's empty functions then took)
             own = [a for n, a, _, _ in found if n in binding and
                    (by_addr.get(a, n) == n or AUTO_NAME.match(by_addr[a]))] + \
-                  [game.known[n] for n in previous.get(src, ()) if n in game.known and n in binding]
+                  [game.known[n] for n in previous.get(src, ()) if n in game.known and n in binding and
+                   TEXT[0] <= game.known[n] < TEXT[1]]
 
             def agrees(name, words, relocs, h, named=True) -> bool:
                 """what the code at h references is where the names known already are (the functions it calls):
@@ -738,12 +753,15 @@ def main() -> None:
                     continue
                 resolved.append((name, addr, refs, consts, statics, own))
             found = resolved
-            if best is None or len(found) > len(best[1]):
+            if best is None or len(found) > len(best[1]) and \
+                    (best[0] != own_flags or {f[0] for f in found} >= {f[0] for f in best[1]}):
                 best = (flags, found, set(funcs), obj)
         if not best:
             continue  # doesn't compile: its unit (if any) is left as it is
         # a file that compiles always gets its unit refreshed, even when nothing matches any more
         flags, found, defined, obj = best
+        if own_flags and flags != own_flags:
+            print(f"{src}: its flags ({own_flags}) replaced by {flags}")
         accepted, constants, shared, copies, borrows, own_placed = [], {}, {}, {}, {}, {}
         for name, addr, refs, consts, statics, own in found:
             # the file's constants have one address each, but the game can have a second copy of an anonymous one
@@ -793,7 +811,7 @@ def main() -> None:
                     addr in const_owner:
                 skip("code another file places differently", src, name)
                 continue
-            if claimed.get(name, src) != src:
+            if claimed.get(name, listed.get(name, src)) != src:
                 skip("an inline copy another file places", src, name)
                 continue
             proposed = {name: addr, **refs}
@@ -826,8 +844,13 @@ def main() -> None:
                     return False
                 if names.get(n, game.known.get(n, aliases.get(n, a))) != a:
                     return False
-                if TEXT[0] <= a < TEXT[1] or existing in LINKER_NAMES:
+                if existing in LINKER_NAMES:
                     return True
+                if TEXT[0] <= a < TEXT[1]:
+                    # (not a function an overlay's code has: that's the overlay's own copy, which its link defines
+                    # (INIT.PM's constructors of VehiclePipelinePS2.cpp's CPools): main's alias of it, which
+                    # main's symbols give the overlay's link, would be a second definition there)
+                    return n not in overlay_functions
                 # The same entry offset can have a different name in each overlay. Main must link
                 # both call names, while splat still needs a single label for the shared address.
                 return overlay_alias(providers, n, existing, a)
