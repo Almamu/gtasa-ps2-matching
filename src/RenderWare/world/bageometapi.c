@@ -460,9 +460,7 @@ RwBool RpGeometryDestroy(RpGeometry *geometry)
 }
 
 /* Before RpGeometryLock, which it calls from each failure's expanded RpGeometryDestroy (0x37BB68), and before
-   RpGeometryCreate, RpGeometryAddMorphTargets and RpGeometryUnlock, which it calls.
-   Draft, near-miss (651 of 694 words): the original strength-reduces the morph target loop's offset (0x37C19C, one
-   more saved register) and recomputes &version for the second RwStreamFindChunk (0x37C1A0) */
+   RpGeometryCreate, RpGeometryAddMorphTargets and RpGeometryUnlock, which it calls */
 RpGeometry *RpGeometryStreamRead(RwStream *stream)
 {
     RpGeometry *geometry;
@@ -1150,8 +1148,6 @@ RpGeometry *RpGeometryUnlock(RpGeometry *geometry)
     return geometry;
 }
 
-/* Draft, near-miss (138 of 228 words): the original keeps goffset in a1 where this has a2, and its triangles loop
-   reloads geometry->triangles (0x37B33C) where gcc reuses the stored pointer */
 RpGeometry *RpGeometryCreate(RwInt32 numVerts, RwInt32 numTriangles, RwUInt32 format)
 {
     RpGeometry *geometry;
@@ -1254,6 +1250,7 @@ RpGeometry *RpGeometryCreate(RwInt32 numVerts, RwInt32 numTriangles, RwUInt32 fo
             RwInt32 i;
 
             geometry->triangles = (RpTriangle *)goffset;
+            goffset += numTriangles * sizeof(RpTriangle);
 
             for (i = 0; i < numTriangles; i++)
             {

@@ -9,6 +9,7 @@ matched:
 - _rpMatFXStreamReadTexture__FP8RwStreamPP9RwTexture
 - _rpMatFXStreamSizeTexture__FPC9RwTexture
 - _rpMatFXStreamWriteTexture__FP8RwStreamPC9RwTexture
+- _rpMatFXTextureMaskCreate__FPC9RwTextureT0
 constants:
   MatFXMaterialStreamGetSize__FPCvii+0x60: 0x0064FFC0
   MatFXMaterialStreamRead__FP8RwStreamiPvii+0xdc: 0x0064FFA0

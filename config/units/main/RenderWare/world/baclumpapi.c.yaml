@@ -51,6 +51,7 @@ matched:
 - RpClumpSetFreeListCreateParams
 - RpClumpSetStreamAlwaysCallBack
 - RpClumpStreamGetSize
+- RpClumpStreamRead
 - RpClumpStreamWrite
 - RpClumpValidatePlugins
 - RpLightGetClump
@@ -79,3 +80,4 @@ constants:
   DestroyClumpAtomic: 0x0037A360
   DestroyClumpCamera: 0x0037A148
   DestroyClumpLight: 0x0037A108
+  GeometryListStreamRead: 0x00377148

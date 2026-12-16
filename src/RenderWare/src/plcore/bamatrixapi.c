@@ -81,6 +81,51 @@ RwBool RwEngineSetMatrixTolerances(const RwMatrixTolerance *tolerance);
             : "memory");                        \
     } while (0)
 
+/* The same multiply as an inline statement macro, for RwMatrixRotateOneMinusCosineSine's two products (0x334a60,
+   0x334ae4): the game's registers there are this copy's, whose second flags word is the asm's first output, and not
+   RwMatrixMultiply's. TODO(#1501): two copies of the asm that differ only in their operands' order, for gcc's register
+   choice; one macro should do once the reason for the different allocation is known (RwMatrixTransform has one product
+   each way, 0x335338 and 0x3353d4) */
+#define RwMatrixMultiplyMacro(_dst, _src1, _src2) \
+    do                                          \
+    {                                           \
+        RwUInt32 _flags1, _flags2;              \
+                                                \
+        __asm__ __volatile__(                   \
+            "lqc2 $vf1, 0x0(%3)\n\t"            \
+            "lqc2 $vf2, 0x10(%3)\n\t"           \
+            "lqc2 $vf3, 0x20(%3)\n\t"           \
+            "lqc2 $vf4, 0x30(%3)\n\t"           \
+            "lwu %1, 0xc(%3)\n\t"               \
+            "lqc2 $vf5, 0x0(%4)\n\t"            \
+            "lqc2 $vf6, 0x10(%4)\n\t"           \
+            "lqc2 $vf7, 0x20(%4)\n\t"           \
+            "lqc2 $vf8, 0x30(%4)\n\t"           \
+            "lwu %0, 0xc(%4)\n\t"               \
+            "vmulax.xyz ACC, $vf5, $vf1x\n\t"   \
+            "vmadday.xyz ACC, $vf6, $vf1y\n\t"  \
+            "vmaddz.xyz $vf9, $vf7, $vf1z\n\t"  \
+            "vmulax.xyz ACC, $vf5, $vf2x\n\t"   \
+            "vmadday.xyz ACC, $vf6, $vf2y\n\t"  \
+            "vmaddz.xyz $vf10, $vf7, $vf2z\n\t" \
+            "vmulax.xyz ACC, $vf5, $vf3x\n\t"   \
+            "vmadday.xyz ACC, $vf6, $vf3y\n\t"  \
+            "vmaddz.xyz $vf11, $vf7, $vf3z\n\t" \
+            "vmulax.xyz ACC, $vf5, $vf4x\n\t"   \
+            "vmadday.xyz ACC, $vf6, $vf4y\n\t"  \
+            "vmaddaz.xyz ACC, $vf7, $vf4z\n\t"  \
+            "vmaddw.xyz $vf12, $vf8, $vf0w\n\t" \
+            "and %0, %0, %1\n\t"                \
+            "sqc2 $vf9, 0x0(%2)\n\t"            \
+            "sqc2 $vf10, 0x10(%2)\n\t"          \
+            "sqc2 $vf11, 0x20(%2)\n\t"          \
+            "sqc2 $vf12, 0x30(%2)\n\t"          \
+            "sw %0, 0xc(%2)\n\t"                \
+            : "=&r"(_flags1), "=&r"(_flags2)    \
+            : "r"(_dst), "r"(_src1), "r"(_src2) \
+            : "memory");                        \
+    } while (0)
+
 static void MatrixMultiply(RwMatrix *dstMat, const RwMatrix *matA, const RwMatrix *matB)
 {
     dstMat->right.x = ( (matA->right.x * matB->right.x) +
@@ -552,8 +597,6 @@ RwMatrix *RwMatrixMultiply(RwMatrix *dst, const RwMatrix *src1, const RwMatrix *
     return dst;
 }
 
-/* Near-miss (154 of 162 instructions), as RwMatrixTransform: the inlined RwMatrixMultiply's flags go to $v1/$a0 in the
-   game (0x334a60, 0x334a74) where gcc gives them $a0/$v1; only those registers differ */
 RwMatrix *RwMatrixRotateOneMinusCosineSine(RwMatrix *matrix, const RwV3d *unitAxis, RwReal oneMinusCosine, RwReal sine,
                                            RwOpCombineType combineOp)
 {
@@ -596,11 +639,11 @@ RwMatrix *RwMatrixRotateOneMinusCosineSine(RwMatrix *matrix, const RwV3d *unitAx
         RwMatrixCopy(matrix, &mRotate);
         break;
     case rwCOMBINEPRECONCAT:
-        RwMatrixMultiply(&mLocal, &mRotate, matrix);
+        RwMatrixMultiplyMacro(&mLocal, &mRotate, matrix);
         RwMatrixCopy(matrix, &mLocal);
         break;
     case rwCOMBINEPOSTCONCAT:
-        RwMatrixMultiply(&mLocal, matrix, &mRotate);
+        RwMatrixMultiplyMacro(&mLocal, matrix, &mRotate);
         RwMatrixCopy(matrix, &mLocal);
         break;
     default:

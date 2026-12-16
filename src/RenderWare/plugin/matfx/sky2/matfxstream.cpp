@@ -406,9 +406,8 @@ static void GenBumpedTextureName(RwChar *bumpedTexName, const RwTexture *baseTex
     *newPtr = '\0';
 }
 
-/* Not matched yet (#163): not matching yet (0x00399698, 268 of 283 instructions). The texture's addressing,
-   `U == V ? U : rwTEXTUREADDRESSNATEXTUREADDRESS`, comes out as `0, then U if equal` (movz) where the original has
-   `U, then 0 if not` (movn); one instruction more, which also moves the name loop's alignment nop. */
+/* (RwTextureSetAddressing's U and V halves are ORed together before they go into filterAddressing: the game's
+   `sll; sll; or; or` at 0x3999cc, see rwcore.h) */
 RwTexture *_rpMatFXTextureMaskCreate(const RwTexture *baseTexture, const RwTexture *maskTexture)
 {
     RwRaster *baseRaster;

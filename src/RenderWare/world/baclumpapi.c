@@ -658,7 +658,7 @@ extern RpGeometry *RpGeometryStreamRead(RwStream *stream);
 extern const RwPluginRegistry *_rwPluginRegistryInvokeRights(const RwPluginRegistry *reg, RwUInt32 id, void *obj,
                                                              RwUInt32 extraData);
 
-/* The original's code (0x00377148), out of line; placed once its only caller, RpClumpStreamRead, matches */
+/* Out of line (0x00377148), called only by RpClumpStreamRead */
 static rpGeometryList *GeometryListStreamRead(RwStream *stream, rpGeometryList *geomList)
 {
     RwInt32 gl;
@@ -1626,6 +1626,9 @@ inline RpClump *RpClumpCreate(void)
 
     rwObjectInitialize(clump, rpCLUMP, 0);
 
+    /* no frame yet: the parent cleared again (it orders RpClumpStreamRead's inlined stores, 0x378824) */
+    rwObjectSetParent(clump, NULL);
+
     rwLLLinkInitialize(&clump->inWorldLink);
 
     rwLinkListInitialize(&clump->atomicList);
@@ -1685,10 +1688,6 @@ extern RpLight *RpLightStreamRead(RwStream *stream);
 extern RwCamera *RwCameraStreamRead(RwStream *stream);
 extern rwFrameList *_rwFrameListStreamRead(RwStream *stream, rwFrameList *frameList);
 
-/* Near-miss (456 of 469 instructions under the unit's flags, -O3): everything but the inlined RpClumpCreate's
-   scheduling (0x378824-0x378860), where the game computes the callback's and TKList's addresses before the lists'
-   pointers ($v1/$a2/$a3, as here) and clears inWorldLink after them; here the inWorldLink store comes first. No order of
-   RpClumpCreate's statements that keeps RpClumpCreate itself matching does better */
 RpClump *RpClumpStreamRead(RwStream *stream)
 {
     RwBool status;

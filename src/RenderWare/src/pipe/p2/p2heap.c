@@ -348,42 +348,10 @@ static void *HeapReallocLarger(RxHeap *heap, void *block, RwUInt32 newSize, rxHe
     }
 }
 
-static void *HeapReallocSmaller(RxHeap *heap, void *block, RwUInt32 newSize, rxHeapBlockHeader *blockHdr, RwInt32 delta)
-{
-    delta = -delta;
-
-    if (delta >= rxHEAPMINSPLITSIZE)
-    {
-        rxHeapFreeBlock *freeEntry = HeapFreeBlocksNewEntry(heap);
-
-        if (freeEntry != NULL)
-        {
-            rxHeapBlockHeader *newBlock = (rxHeapBlockHeader *)((RwUInt8 *)(blockHdr + 1) + newSize);
-
-            newBlock->size = delta - sizeof(rxHeapBlockHeader);
-            newBlock->prev = blockHdr;
-            newBlock->next = blockHdr->next;
-            newBlock->freeEntry = freeEntry;
-
-            blockHdr->size = newSize;
-            blockHdr->next = newBlock;
-
-            if (newBlock->next != NULL)
-            {
-                newBlock->next->prev = newBlock;
-            }
-
-            freeEntry->ptr = newBlock;
-            freeEntry->size = newBlock->size;
-        }
-    }
-
-    return block;
-}
-
-/* Static in RenderWare's p2heap.c; p2heapapi.c's RxHeapRealloc calls it (0x3724B8).
-   Draft, near-miss (66 of 143 words): the original keeps delta in s4 and the aligned size in s6, and returns the larger
-   case's result through a register copy (0x3718AC) */
+/* Static in RenderWare's p2heap.c; p2heapapi.c's RxHeapRealloc calls it (0x3724B8). The shrinking case is written out
+   here: delta is negated in place (0x3718B4).
+   Draft, near-miss (132 of 146 words): the original gives block $s5 and the aligned size $s6 (here the other way round)
+   and keeps the result in $a1 up to a single return (0x371A70) */
 void *HeapRealloc(RxHeap *heap, void *block, RwUInt32 newSize, RwBool allowCopy)
 {
     void *result;
@@ -400,7 +368,39 @@ void *HeapRealloc(RxHeap *heap, void *block, RwUInt32 newSize, RwBool allowCopy)
     }
     else
     {
-        result = HeapReallocSmaller(heap, block, newSize, blockHdr, delta);
+        delta = -delta;
+
+        if (delta >= rxHEAPMINSPLITSIZE)
+        {
+            rxHeapFreeBlock *freeEntry = HeapFreeBlocksNewEntry(heap);
+
+            if (freeEntry == NULL)
+            {
+                return block;
+            }
+
+            {
+                rxHeapBlockHeader *newBlock = (rxHeapBlockHeader *)((RwUInt8 *)(blockHdr + 1) + newSize);
+
+                newBlock->size = delta - sizeof(rxHeapBlockHeader);
+                newBlock->prev = blockHdr;
+                newBlock->next = blockHdr->next;
+                newBlock->freeEntry = freeEntry;
+
+                blockHdr->size = newSize;
+                blockHdr->next = newBlock;
+
+                if (newBlock->next != NULL)
+                {
+                    newBlock->next->prev = newBlock;
+                }
+
+                freeEntry->ptr = newBlock;
+                freeEntry->size = newBlock->size;
+            }
+        }
+
+        result = block;
     }
 
     return result;
