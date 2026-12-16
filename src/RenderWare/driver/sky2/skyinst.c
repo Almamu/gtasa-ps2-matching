@@ -1,4 +1,5 @@
 #include <rwcore.h>
+#include <eetypes.h>
 
 typedef struct SkyDispatchModel SkyDispatchModel;
 typedef void (*SkyCopyIndexedPrimitive)(const SkyDispatchModel *, const void *, RwIm2DVertex *, RwImVertexIndex *, RwInt32);
@@ -16,6 +17,27 @@ extern SkyCopyIndexedPrimitive SkyAddCopyVU1IndPrimFuncArray[];
 extern void initVu1DispatchStuff(void);
 extern void addCopyVU1Line(const SkyDispatchModel *, const void *, RwIm2DVertex *, RwIm2DVertex *);
 extern void addCopyVU1Triangle(const SkyDispatchModel *, const void *, RwIm2DVertex *, RwIm2DVertex *, RwIm2DVertex *);
+
+extern RwUInt128 *D_0066C270;
+extern RwUInt128 D_00600F60;
+extern RwUInt128 D_00600F70;
+extern RwUInt128 D_00600FF0;
+
+#define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
+#define ADD_TO_PKT(_q) MACRO_START { *D_0066C270++ = (_q); } MACRO_STOP
+
+/* Ends a VU1 dispatch: the qwords initVu1DispatchStuff builds at 0x00600F70, 0x00600F60 and 0x00600FF0 around a
+ * FLUSH. Name invented. */
+void func_00364128(void)
+{
+    RwUInt128 ltmp;
+
+    ADD_TO_PKT(D_00600F70);
+    MAKE128(ltmp, 0L, 0x11000000L);
+    ADD_TO_PKT(ltmp);
+    ADD_TO_PKT(D_00600F60);
+    ADD_TO_PKT(D_00600FF0);
+}
 
 RwBool SkyIm2DRenderLine(RwIm2DVertex *verts, RwInt32 vertexCount, RwInt32 first, RwInt32 second)
 {

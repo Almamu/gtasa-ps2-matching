@@ -137,7 +137,7 @@ glabel func_0034DD70
     /* 24E0B4 0034DF34 21105100 */  addu       $v0, $v0, $s1
     /* 24E0B8 0034DF38 0000448C */  lw         $a0, 0x0($v0)
     /* 24E0BC 0034DF3C 21288500 */  addu       $a1, $a0, $a1
-    /* 24E0C0 0034DF40 B6F0140C */  jal        func_0053C2D8
+    /* 24E0C0 0034DF40 B6F0140C */  jal        InvalidDCache
     /* 24E0C4 0034DF44 FFFFA524 */   addiu     $a1, $a1, -0x1
   .L0034DF48:
     /* 24E0C8 0034DF48 39000042 */  di /* handwritten instruction */

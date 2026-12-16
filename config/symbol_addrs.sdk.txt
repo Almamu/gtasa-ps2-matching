@@ -115,6 +115,7 @@ kill = 0x0053C078; // type:func
 // libkernl.a: cache.o
 _sceSDC = 0x0053C0F0; // type:func
 _sceIDC = 0x0053C230; // type:func
+InvalidDCache = 0x0053C2D8; // type:func
 
 // libkernl.a: thread.o
 topThread = 0x0053C5A0; // type:func
