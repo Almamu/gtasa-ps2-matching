@@ -10,6 +10,7 @@ matched:
 - RwMatrixOptimize
 - RwMatrixOrthoNormalize
 - RwMatrixQueryRotate
+- RwMatrixRotate
 - RwMatrixRotateOneMinusCosineSine
 - RwMatrixScale
 - RwMatrixSetFreeListCreateParams
@@ -27,6 +28,7 @@ constants:
   MatrixMultiply: 0x00333960
   MatrixQueryRotate: 0x00334428
   MatrixQueryRotateDegenerateUnitAxis: 0x003342B0
+  RwMatrixRotate+0x4: 0x00663224
   RwMatrixRotateOneMinusCosineSine+0x104: 0x0064E200
   defaultTolerance.57: 0x0064E1F0
 shared:

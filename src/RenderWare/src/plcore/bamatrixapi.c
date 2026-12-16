@@ -848,12 +848,6 @@ const RwMatrix *RwMatrixQueryRotate(const RwMatrix *matrix, RwV3d *axis, RwReal 
     return MatrixQueryRotate(matrix, axis, angle, center);
 }
 
-/* Near-miss (59 of 61 instructions with -ffast-math, which the game's bare sqrt.s needs): the game keeps combineOp's
-   copy to $s1 in the prologue and fills the axis test's delay slot with the else arm's copy of the root (0x335510);
-   here reorg moves that copy into the slot instead, which also drops the two alignment nops. The do { } while (0)
-   blocks stand for RenderWare 3.6 MACRO_START/MACRO_STOP statement macros (the length and its inverse square root),
-   as RwV3dScale is one: the outer one keeps the angle's scale in the prologue (0x3354c4), and without the inner one
-   the axis's scale isn't kept below the test */
 RwMatrix *RwMatrixRotate(RwMatrix *matrix, const RwV3d *axis, RwReal angle, RwOpCombineType combineOp)
 {
     RwV3d unitAxis;
@@ -861,24 +855,12 @@ RwMatrix *RwMatrixRotate(RwMatrix *matrix, const RwV3d *axis, RwReal angle, RwOp
     RwReal radians;
     RwReal recip;
 
-    radians = angle * (rwPI / ((RwReal)180));
+    /* The game's factor is pi / 180 correctly rounded (0x3c8efa35 at 0x663224); with this unit's -ffast-math,
+       rwPI / ((RwReal)180) folds to rwPI * (1 / 180) in single precision, one ulp above it. A double quotient
+       rounded once gives the game's. TODO(#1504): the original's spelling of the factor is unknown */
+    radians = angle * ((RwReal)(rwPI / 180.0));
 
-    do
-    {
-        RwReal length2 = RwV3dDotProduct(axis, axis);
-
-        do
-        {
-            RwReal root = sqrtf(length2);
-
-            if (root > (RwReal)0)
-                recip = ((RwReal)1) / root;
-            else
-                recip = root;
-        } while (0);
-    } while (0);
-
-    RwV3dScale(&unitAxis, axis, recip);
+    _rwV3dNormalizeMacro(recip, &unitAxis, axis);
 
     sinVal = (RwReal)sinf(radians);
     oneMinusCosVal = ((RwReal)1) - (RwReal)cosf(radians);

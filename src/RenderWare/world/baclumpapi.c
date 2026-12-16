@@ -1918,8 +1918,8 @@ void _rpAtomicResyncInterpolatedSphere(RpAtomic *atomic)
     }
 }
 
-/* Near-miss (73 of 76 instructions with -ffast-math, which the unit doesn't use yet: the game's max.s and bare sqrt.s
-   need it, 0x377b30): the game keeps the larger scale in $f1 for the square root (0x377b34), gcc in $f0 */
+/* Near-miss (73 of 76 instructions with -ffast-math, which the unit doesn't use yet: the game's max.s needs it,
+   0x377b30): the game keeps the larger scale in $f1 for the square root, sqrt.s $f1, $f1 (0x377b34), gcc in $f0 */
 const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic)
 {
     RwMatrix *matrix;

@@ -8,7 +8,7 @@
 static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/plugin/hanim/stdkey.c#1 $";
 
 /* The standard key frame scheme of the animation plugin: the callbacks RtAnim calls through the interpolation scheme
-   HAnimOpen registers. Built with -ffast-math, which makes rwSqrtMacro's sqrtf the bare sqrt.s. */
+   HAnimOpen registers. */
 
 /* how close to 1 the rotations' cosine may come before the slerp falls back to a lerp */
 #define rpHANIMSLERPEPSILON ((RwReal)0.001) /* real name unknown */
