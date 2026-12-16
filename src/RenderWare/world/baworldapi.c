@@ -569,9 +569,10 @@ RpWorld *RpWorldUnlock(RpWorld *world)
 
     if (!sector)
     {
-        /* A do-while(0) around the return: its loop note keeps this `return NULL` the block the mesh builder's
-           failures share, right after its second call (0x389B84), as RenderWare's RWRETURN-style statement macros
-           would. TODO(#1457): find the RenderWare macro this return came from */
+        /* A do-while(0) around the return, as RenderWare's RWRETURN-style statement macros would have: the barrier
+           after a plain return is outside any loop, so loop.c would move the mesh builder's failure exits out of the
+           loop to it; inside the do-while it isn't, and they stay after its second call (0x389B84).
+           TODO(#1457): find the RenderWare macro this return came from */
         do
         {
             return NULL;
@@ -988,9 +989,10 @@ void _rpWorldUnregisterWorld(RpWorld *world)
     }
 }
 
-/* After _rpWorldRegisterWorld and RpWorldUnlock, which it expands, and before RpWorldDestroy, which it calls.
-   Draft, near-miss (221 of 234 words): the expanded RpWorldUnlock's test for a world without sectors is laid out the
-   other way round (0x3893BC) */
+/* After _rpWorldRegisterWorld and RpWorldUnlock, which it expands, and before RpWorldDestroy, which it calls. Its own
+   `return NULL`s are do-while(0) statements, as RpWorldUnlock's first is: the barrier after a plain one is where
+   loop.c would move the expanded RpWorldUnlock's failure exits out of its loop, where the game keeps them in place
+   (0x389414). TODO(#1457): the RenderWare macro these returns came from */
 RpWorld *RpWorldCreate(RwBBox *boundingBox)
 {
     RpWorld *world;
@@ -1000,7 +1002,10 @@ RpWorld *RpWorldCreate(RwBBox *boundingBox)
     if (!world)
     {
         RWERROR((E_RW_NOMEM, worldTKList.sizeOfStruct));
-        return NULL;
+        do
+        {
+            return NULL;
+        } while (0);
     }
 
     rwObjectInitialize(world, rpWORLD, 0);
@@ -1015,7 +1020,10 @@ RpWorld *RpWorldCreate(RwBBox *boundingBox)
     {
         RWERROR((E_RW_NOMEM, sizeof(RwInt32)));
         RwFree(world);
-        return NULL;
+        do
+        {
+            return NULL;
+        } while (0);
     }
 
     worldSector->type = -1;
@@ -1057,7 +1065,10 @@ RpWorld *RpWorldCreate(RwBBox *boundingBox)
     if (!RpWorldUnlock(world))
     {
         RpWorldDestroy(world);
-        return NULL;
+        do
+        {
+            return NULL;
+        } while (0);
     }
 
     return world;

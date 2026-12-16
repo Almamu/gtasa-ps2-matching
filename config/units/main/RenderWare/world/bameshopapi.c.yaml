@@ -18,6 +18,7 @@ matched:
 - RpTriStripMeshTunnel
 - RpTriStripPolygonFollowStrip
 - SortPolygons
+- SortPolygonsInTriListMesh
 - TriStripBinEntryArrayCreate
 - TriStripJoin
 - TriStripMarkTriUsed

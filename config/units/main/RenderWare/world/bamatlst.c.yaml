@@ -3,6 +3,7 @@ compiler: ee-gcc2.95.3-136
 flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables
 matched:
 - _rpMaterialListAlloc
+- _rpMaterialListAppendMaterial
 - _rpMaterialListCopy
 - _rpMaterialListDeinitialize
 - _rpMaterialListFindMaterialIndex

@@ -162,8 +162,7 @@ extern RwError *func_003332A0(RwError *error);
     } while (0)
 
 /* Reorders a trilist mesh's triangles so that each run shares no vertex (0x37ff40; bameshop.c's
-   SortPolygonsInTriListMesh, _rpTriListMeshGenerate's callback). Draft, near-miss: the code is the game's but for its
-   registers (the game keeps the tag buffer's size in s5 and the old indices in s6, the clear byte in t8) */
+   SortPolygonsInTriListMesh, _rpTriListMeshGenerate's callback) */
 RpMesh *SortPolygonsInTriListMesh(RpMesh *mesh, RpMeshHeader *meshHeader, void *pData)
 {
     RwUInt32 *vertexTagBuffer;
@@ -198,6 +197,10 @@ RpMesh *SortPolygonsInTriListMesh(RpMesh *mesh, RpMeshHeader *meshHeader, void *
             {
                 RwUInt32 inIndex;
 
+                /* the tag buffer's clear is a statement macro's do-while(0): its loop notes count the clear byte's
+                   uses deeper, so global-alloc takes it ahead of the taken-index constant and the inner index (t8,
+                   s1 and t9, 0x380094). TODO(#1510): the RenderWare macro (an inline memset) this came from */
+                do
                 {
                     RwUInt32 count = (maxVertex + 31) / 8;
                     char *cs = (char *)vertexTagBuffer;
@@ -207,7 +210,7 @@ RpMesh *SortPolygonsInTriListMesh(RpMesh *mesh, RpMeshHeader *meshHeader, void *
                     {
                         *cs++ = c;
                     }
-                }
+                } while (0);
 
                 for (inIndex = 0; inIndex < numTriangles; inIndex++)
                 {

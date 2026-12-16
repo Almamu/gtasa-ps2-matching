@@ -3,7 +3,9 @@ compiler: ee-gcc2.95.3-136
 flags: -O3 -ffast-math
 matched:
 - RwV2dLength
+- RwV2dNormalize
 - RwV3dLength
+- RwV3dNormalize
 - RwV3dTransformPoint
 - RwV3dTransformPoints
 - RwV3dTransformVector

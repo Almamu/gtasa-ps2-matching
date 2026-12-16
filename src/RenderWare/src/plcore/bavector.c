@@ -120,19 +120,25 @@ RwReal RwV2dLength(const RwV2d *in)
     return sqrtf(x * x + y * y);
 }
 
-/* Not matched yet (#799): the retail code loads the first comparison's 0.0f ahead of the register saves (0x338F0C)
-   and keeps the length's loads after them; this form gets everything else. RwV3dScale and RWERROR are RenderWare
-   3.6 MACRO_START/MACRO_STOP statements */
+/* The length starts at 0 and the square root and reciprocal are in a do { } while (0) with their own temporary, as
+   a MACRO_START/MACRO_STOP statement would be: the comparison takes its 0.0f from the length's first value, loaded
+   ahead of the register saves (0x338F0C), and the loop notes keep the length's loads after them. TODO(#1458): the
+   RenderWare 3.6 statement macro this came from (as for _rwV3dNormalize) */
 RwReal RwV3dNormalize(RwV3d *out, const RwV3d *in)
 {
-    RwReal length;
+    RwReal length = 0.0f;
     RwReal recip;
 
-    length = VectorLength3D(in);
-    if (length > 0.0f)
-        recip = 1.0f / length;
-    else
-        recip = length;
+    do
+    {
+        RwReal len = VectorLength3D(in);
+
+        if (len > 0.0f)
+            recip = 1.0f / len;
+        else
+            recip = len;
+        length = len;
+    } while (0);
     RwV3dScale(out, in, recip);
 
     if (length <= 0.0f)
@@ -146,19 +152,20 @@ RwReal RwV3dNormalize(RwV3d *out, const RwV3d *in)
     return length;
 }
 
-/* Not matched yet (#799), like RwV3dNormalize: its 0.0f is loaded ahead of the register saves (0x339024) */
 RwReal RwV2dNormalize(RwV2d *out, const RwV2d *in)
 {
-    RwReal length;
+    RwReal length = 0.0f;
     RwReal recip;
 
-    length = VectorLength2D(in);
     do
     {
-        if (length > 0.0f)
-            recip = 1.0f / length;
+        RwReal len = VectorLength2D(in);
+
+        if (len > 0.0f)
+            recip = 1.0f / len;
         else
-            recip = length;
+            recip = len;
+        length = len;
     } while (0);
     RwV2dScale(out, in, recip);
 

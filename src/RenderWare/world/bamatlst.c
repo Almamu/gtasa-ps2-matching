@@ -144,20 +144,22 @@ RpMaterialList *_rpMaterialListSetSize(RpMaterialList *matList, RwInt32 size)
     return matList;
 }
 
-/* Not matched yet: the grow branch matches, but in the branch with room the game keeps the slot's address in its own
-   register ($a3, the list's array in $a0 and the index in $a1), where this source reuses the index's. */
 RwInt32 _rpMaterialListAppendMaterial(RpMaterialList *matList, RpMaterial *material)
 {
+    /* one pointer for both arms: the slot's address in the branch with room shares the reallocated array's register
+       ($a3, 0x37e624) */
+    RpMaterial **materials;
+
     if (matList->space > matList->numMaterials)
     {
-        matList->materials[matList->numMaterials] = material;
+        materials = matList->materials + matList->numMaterials;
+        *materials = material;
         RpMaterialAddRef(material);
         matList->numMaterials++;
         return matList->numMaterials - 1;
     }
     else
     {
-        RpMaterial **materials;
         RwUInt32 memSize = sizeof(RpMaterial *) * (matList->space + rpMATERIALLISTGRANULARITY);
 
         if (matList->materials)
