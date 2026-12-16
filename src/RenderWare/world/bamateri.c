@@ -283,10 +283,14 @@ RpMaterial *RpMaterialStreamRead(RwStream *stream)
     }
 }
 
+/* RpMaterialGetPipeline and RpMaterialSetPipeline as the clone has them, inlined: each gives its material back, and the
+ * clone tests the source and then the copy (0x0037D7C4, 0x0037D7CC). Macro names invented */
+#define RpMaterialGetPipelineMacro(_material, _pipeline) ((*(_pipeline) = (_material)->pipeline), (_material))
+#define RpMaterialSetPipelineMacro(_material, _pipeline) (((_material)->pipeline = (_pipeline)), (_material))
+
 RpMaterial *RpMaterialClone(RpMaterial *material)
 {
     RpMaterial *newMaterial;
-    RwTexture *texture;
     RxPipeline *pipeline;
     const RwSurfaceProperties *surfaceProperties;
 
@@ -294,28 +298,35 @@ RpMaterial *RpMaterialClone(RpMaterial *material)
     if (!newMaterial)
         return NULL;
 
-    texture = material->texture;
-    if (texture)
-        RpMaterialSetTexture(newMaterial, texture);
+    if (material->texture && !RpMaterialSetTexture(newMaterial, material->texture))
+    {
+        RpMaterialDestroy(newMaterial);
+        return NULL;
+    }
 
-    newMaterial->color = material->color;
+    RpMaterialSetColor(newMaterial, RpMaterialGetColor(material));
 
-    pipeline = material->pipeline;
-    newMaterial->pipeline = pipeline;
+    if (!RpMaterialGetPipelineMacro(material, &pipeline) || !RpMaterialSetPipelineMacro(newMaterial, pipeline))
+    {
+        RpMaterialDestroy(newMaterial);
+        return NULL;
+    }
 
-    /* The clone falls back to destruction if its source has no surface properties (0x0037D678). */
+    /* a source with no surface properties destroys the clone (0x0037D830) */
     surfaceProperties = &material->surfaceProps;
     if (surfaceProperties)
     {
         newMaterial->surfaceProps = *surfaceProperties;
-
-        _rwPluginRegistryCopyObject(&materialTKList, newMaterial, material);
-
-        return newMaterial;
+    }
+    else
+    {
+        RpMaterialDestroy(newMaterial);
+        return NULL;
     }
 
-    RpMaterialDestroy(newMaterial);
-    return NULL;
+    _rwPluginRegistryCopyObject(&materialTKList, newMaterial, material);
+
+    return newMaterial;
 }
 
 RpMaterial *RpMaterialSetTexture(RpMaterial *material, RwTexture *texture)

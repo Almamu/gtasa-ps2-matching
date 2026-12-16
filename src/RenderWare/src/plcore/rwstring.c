@@ -383,3 +383,9 @@ RwBool IsAbsolutePath(const RwChar *path)
 
     return absolute;
 }
+
+/* 0x33aa70: nothing in the game calls it; an OS stub that always fails (name unknown) */
+RwBool func_0033AA70(void)
+{
+    return FALSE;
+}

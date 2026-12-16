@@ -193,9 +193,10 @@ RwCamera *RwCameraSetViewWindow(RwCamera *camera, const RwV2d *viewWindow)
 
 /* Inlined into RwCameraSetProjection, RwCameraSetNearClipPlane and RwCameraSetFarClipPlane (no copy of its own).
    TODO(#879): not matching yet. The original spills (farZ - nearZ) to a stack slot (0x0033DBB0, 0x0033DC9C,
-   0x0033DD6C: one placed after the error block's RwError, so a reload spill rather than a local) and reloads it as
-   the divisor; ee-gcc keeps it in a register here, so the frame is 0x10 smaller and every FP register from the
-   screen z values on is one off. A volatile zRange gives the frame but not the registers. */
+   0x0033DD6C) and reloads it as the divisor: going through a RwSplitBits in memory gives that frame and those
+   instructions (RwCameraSetProjection 57 of 68 in place, was 26). Left: the fudge is multiplied into the constant's
+   register and added to the near z first in the original (0x0033DBA8), into the difference's register here, so the
+   FP registers after it differ; the union may not be the original's form either. */
 static inline void CameraUpdateZShiftScale(RwCamera *camera)
 {
     RwReal nearScreenZ, farScreenZ, fudge;
@@ -221,7 +222,12 @@ static inline void CameraUpdateZShiftScale(RwCamera *camera)
     nearScreenZ += fudge;
     farScreenZ -= fudge;
 
-    camera->zScale = (farScreenZ - nearScreenZ) / (farZ - nearZ);
+    {
+        RwSplitBits zRange;
+
+        zRange.nReal = farZ - nearZ;
+        camera->zScale = (farScreenZ - nearScreenZ) / zRange.nReal;
+    }
     camera->zShift = ((farScreenZ + nearScreenZ) - camera->zScale * (farZ + nearZ)) * 0.5f;
 }
 
@@ -417,8 +423,8 @@ RwCamera *RwCameraCreate(void)
     return camera;
 }
 
-/* Not matching yet: the inlined CameraUpdateZShiftScale spills (farZ - nearZ) to the stack here too (0x33d8f8), as in
-   RwCameraSetProjection (TODO(#879)) */
+/* Not matching yet (76 of 88 instructions in place): all that's left is the inlined CameraUpdateZShiftScale's fudge
+   register (0x33d8e8), as in RwCameraSetProjection (TODO(#879)) */
 RwCamera *RwCameraClone(RwCamera *camera)
 {
     RwCamera *newCamera;

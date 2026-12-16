@@ -11,6 +11,7 @@ matched:
 - _rwStringStreamFindAndRead
 - _rwStringStreamGetSize
 - _rwStringStreamWrite
+- func_0033AA70
 constants:
   StrICmp: 0x0033A8B8
   StrLwr: 0x0033A970

@@ -816,7 +816,7 @@ glabel func_00358C60
     /* 2599FC 0035987C CC0300AE */  sw         $zero, 0x3CC($s0)
     /* 259A00 00359880 C80300AE */  sw         $zero, 0x3C8($s0)
     /* 259A04 00359884 C40300AE */  sw         $zero, 0x3C4($s0)
-    /* 259A08 00359888 BC3D0D0C */  jal        func_0034F6F0
+    /* 259A08 00359888 BC3D0D0C */  jal        _rwDMAHook
     /* 259A0C 0035988C C00300AE */   sw        $zero, 0x3C0($s0)
     /* 259A10 00359890 2D884000 */  daddu      $s1, $v0, $zero
     /* 259A14 00359894 05002056 */  bnel       $s1, $zero, .L003598AC

@@ -3704,6 +3704,7 @@ _rwStringOpen = 0x0033A2B0; // type:func
 _rwStringStreamFindAndRead = 0x0033A3B8; // type:func
 StrChr = 0x0033A9B8; // type:func
 StrRChr = 0x0033A9F0; // type:func
+func_0033AA70 = 0x0033AA70; // type:func
 _rwFrameListStreamWrite = 0x0033B010; // type:func
 _rwFrameListStreamRead = 0x0033B300; // type:func
 RwFrameRegisterPluginStream = 0x0033B630; // type:func

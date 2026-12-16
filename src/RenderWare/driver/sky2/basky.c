@@ -180,10 +180,23 @@ RwBool SetSkyRenderState(RwInt32 state, void *value)
 extern u_long D_00667A20; /* the GS ZBUF_1 shadow */
 extern u_long D_00667A40; /* and FOGCOL's */
 extern const RwInt32 D_00600D08[6][6]; /* ALPHA_1 for each destination and source blend, -1 where the GS can't */
-extern RwReal *D_0066C324; /* the fog table in use */
-extern RwReal D_0082A450[];
-extern RwReal D_0082A530[];
-extern RwReal D_0082A610[];
+/* A fog table's DMA packet: its tag, the unpacks' mask, and the VU1 code's 96 fog values, even ones in one unpack and
+ * odd ones in the other. Type and member names invented */
+typedef struct SkyFogPacket
+{
+    RwUInt128 tag;
+    u_long mask;
+    RwUInt32 unpackEven;
+    RwUInt16 even[48];
+    RwUInt32 unpackOdd;
+    RwUInt16 odd[48];
+} SkyFogPacket;
+
+extern SkyFogPacket *D_0066C324; /* the fog table in use */
+extern SkyFogPacket D_0082A450; /* linear */
+extern SkyFogPacket D_0082A530; /* exponential */
+extern SkyFogPacket D_0082A610; /* exponential squared */
+extern SkyFogPacket D_0082A6F0; /* no fog */
 
 /* The device's render state getter (RwRenderStateGet's; name invented): reads each state back from the GS registers'
  * shadows. The blend states' ALPHA_1 test is one condition, so each mismatch branches straight to the return FALSE
@@ -339,11 +352,11 @@ RwBool func_003508F0(RwRenderState state, void *value)
                             0xFF000000;
         break;
     case rwRENDERSTATEFOGTYPE:
-        if (D_0066C324 == D_0082A450)
+        if (D_0066C324 == &D_0082A450)
             *(RwFogType *)value = rwFOGTYPELINEAR;
-        else if (D_0066C324 == D_0082A530)
+        else if (D_0066C324 == &D_0082A530)
             *(RwFogType *)value = rwFOGTYPEEXPONENTIAL;
-        else if (D_0066C324 == D_0082A610)
+        else if (D_0066C324 == &D_0082A610)
             *(RwFogType *)value = rwFOGTYPEEXPONENTIAL2;
         else
             *(RwFogType *)value = rwFOGTYPENAFOGTYPE;
@@ -455,7 +468,16 @@ extern long D_00667A28; /* the GS FRAME_1 register shadow (skyblit.c) */
 
 extern void _rwDMAWaitQueue(void);
 extern RwInt32 D_00667A7C;
-extern sceGsDBuffDc D_008299A0;
+/* The double buffer and, after it, the DMA chains each flip sends (DisplayGs.cpp's GsDisplayState); type and member
+ * names invented */
+typedef struct SkyDisplayBuffers
+{
+    sceGsDBuffDc dBuff;
+    RwUInt8 pad[0x90];
+    void *chain[4];
+} SkyDisplayBuffers;
+
+extern SkyDisplayBuffers D_008299A0;
 extern u_long D_00667A38; /* XYOFFSET_1 */
 /* the DMA's interlace state: whether the field matters, and its parity bits (skyblit.c's) */
 extern RwUInt8 D_0066C27C;
@@ -548,9 +570,9 @@ RwBool func_00350EF8(void *out, void *cameraIn, RwInt32 flags)
         D_00667A28 = ((ext->lsb >> 5) & 0x1FF) | ((ext->lsb << 2) & 0x3F0000) | ((ext->lsb << 4) & 0x3F000000);
     }
     else if (D_00667A7C & 1)
-        D_00667A28 = *(u_long *)&D_008299A0.draw01.frame1;
+        D_00667A28 = *(u_long *)&D_008299A0.dBuff.draw01.frame1;
     else
-        D_00667A28 = *(u_long *)&D_008299A0.draw11.frame1;
+        D_00667A28 = *(u_long *)&D_008299A0.dBuff.draw11.frame1;
 
     if (skyTexCacheRestoreRequired)
     {
@@ -759,9 +781,9 @@ RwBool func_003518F8(void *cameraIn, void *colour, RwInt32 clearMode)
         D_00667A28 = ((ext->lsb >> 5) & 0x1FF) | ((ext->lsb << 2) & 0x3F0000) | ((ext->lsb << 4) & 0x3F000000);
     }
     else if (D_00667A7C & 1)
-        D_00667A28 = *(u_long *)&D_008299A0.draw01.frame1;
+        D_00667A28 = *(u_long *)&D_008299A0.dBuff.draw01.frame1;
     else
-        D_00667A28 = *(u_long *)&D_008299A0.draw11.frame1;
+        D_00667A28 = *(u_long *)&D_008299A0.dBuff.draw11.frame1;
 
     numStrips = (((RwCameraGetRaster(camera)->width + RwCameraGetRaster(camera)->nOffsetX + 31) & ~31) -
                  (RwCameraGetRaster(camera)->nOffsetX & ~31)) >>
@@ -3165,4 +3187,314 @@ void func_00357C90(void)
 
     func_0034FE58(6, 1);
     func_0034FE58(8, 1);
+}
+
+/* the video modes (0x006004B0, read with %hi/%lo), the one in use and its texture memory */
+#define SKYNUMVIDEOMODES 89 /* real name unknown */
+extern RwVideoMode D_006004B0[SKYNUMVIDEOMODES];
+extern RwInt32 D_0066C328; /* the video mode asked for, -1 for the default */
+extern float powf(float x, float y);
+extern void SyncDCache(void *start, void *end);
+extern RwInt32 D_0066C328;
+
+/* The device's open (rwDEVICESYSTEMOPEN; name unknown): makes COP2 usable, builds the fog tables' packets (linear,
+ * exponential and exponential squared, and one with no fog) and selects the default video mode (88) and the linear
+ * fog.
+ * Draft (132 of 188 instructions in place): the loop and the tail are the game's. Left: the registers of the
+ * packets' header stores (the game has the linear table's address in $a0, 0x00357E68) and so the order the loop's
+ * six table pointers are hoisted in (0x00357EF4). */
+RwBool func_00357E08(void)
+{
+    RwUInt128 ltmp;
+    u_long tmp, tmp1;
+    RwUInt32 status;
+    RwInt32 i, j;
+
+    /* the Status register's CU2, COP2 (VU0 macro mode) usable: mfc0/mtc0, which gcc never emits and spimdisasm flags as
+     * handwritten (0x00357E48) */
+    __asm__ volatile("mfc0 %0, $12" : "=r"(status));
+    status |= 0x40000000;
+    __asm__ volatile("mtc0 %0, $12" : : "r"(status));
+
+    tmp = 0xF000000DL;
+    tmp1 = 0x0500000001000102L;
+    MAKE128(ltmp, tmp1, tmp);
+    ((RwUInt128 *)&D_0082A450)[0] = ltmp;
+    ((RwUInt128 *)&D_0082A530)[0] = ltmp;
+    ((RwUInt128 *)&D_0082A610)[0] = ltmp;
+    ((RwUInt128 *)&D_0082A6F0)[0] = ltmp;
+
+    tmp = 0x3F3F3F3F20000000L;
+    tmp1 = 0x71304001L;
+    MAKE128(ltmp, tmp1, tmp);
+    ((RwUInt128 *)&D_0082A450)[1] = ltmp;
+    ((RwUInt128 *)&D_0082A530)[1] = ltmp;
+    ((RwUInt128 *)&D_0082A610)[1] = ltmp;
+    ((RwUInt128 *)&D_0082A6F0)[1] = ltmp;
+
+    tmp = 0;
+    tmp1 = 0x7130420200000000L;
+    MAKE128(ltmp, tmp1, tmp);
+    ((RwUInt128 *)&D_0082A450)[7] = ltmp;
+    ((RwUInt128 *)&D_0082A530)[7] = ltmp;
+    ((RwUInt128 *)&D_0082A610)[7] = ltmp;
+    ((RwUInt128 *)&D_0082A6F0)[7] = ltmp;
+
+    for (i = 0, j = 95; i < 96; i++, j--)
+    {
+        if (!(j & 1))
+        {
+            D_0082A450.even[j >> 1] = (RwInt32)(255.0f - (RwReal)i * (255.0f / 95.0f)) << 4;
+            D_0082A530.even[j >> 1] = (RwInt32)(255.0f / powf(256.0f, (RwReal)i * (1.0f / 95.0f))) << 4;
+            D_0082A610.even[j >> 1] =
+                (RwInt32)(255.0f / powf(256.0f, (RwReal)i * ((RwReal)i * (1.0f / 9025.0f)))) << 4;
+        }
+        else
+        {
+            D_0082A450.odd[j >> 1] = (RwInt32)(255.0f - (RwReal)i * (255.0f / 95.0f)) << 4;
+            D_0082A530.odd[j >> 1] = (RwInt32)(255.0f / powf(256.0f, (RwReal)i * (1.0f / 95.0f))) << 4;
+            D_0082A610.odd[j >> 1] =
+                (RwInt32)(255.0f / powf(256.0f, (RwReal)i * ((RwReal)i * (1.0f / 9025.0f)))) << 4;
+        }
+    }
+
+    SyncDCache(&D_0082A450, (RwUInt8 *)&D_0082A450 + 0x15F);
+    SyncDCache(&D_0082A530, (RwUInt8 *)&D_0082A530 + 0x15F);
+    SyncDCache(&D_0082A610, (RwUInt8 *)&D_0082A610 + 0x15F);
+    SyncDCache(&D_0082A6F0, (RwUInt8 *)&D_0082A6F0 + 0x15F);
+
+    D_0066C324 = &D_0082A450;
+    D_0066C328 = 88;
+    D_0066C330 = FALSE;
+    if (D_006004B0[88].depth == 32)
+    {
+        D_0066C32C = 0x500;
+    }
+    else
+    {
+        D_0066C32C = 0x100;
+    }
+
+    return TRUE;
+}
+
+/* RenderWare's device system requests */
+enum RwCoreDeviceSystemFn
+{
+    rwDEVICESYSTEMOPEN = 0,
+    rwDEVICESYSTEMCLOSE,
+    rwDEVICESYSTEMSTART,
+    rwDEVICESYSTEMSTOP,
+    rwDEVICESYSTEMREGISTER,
+    rwDEVICESYSTEMGETNUMMODES,
+    rwDEVICESYSTEMGETMODEINFO,
+    rwDEVICESYSTEMUSEMODE,
+    rwDEVICESYSTEMFOCUS,
+    rwDEVICESYSTEMINITPIPELINE,
+    rwDEVICESYSTEMGETMODE,
+    rwDEVICESYSTEMSTANDARDS,
+    rwDEVICESYSTEMGETTEXMEMSIZE,
+    rwDEVICESYSTEMGETNUMSUBSYSTEMS,
+    rwDEVICESYSTEMGETSUBSYSTEMINFO,
+    rwDEVICESYSTEMGETCURRENTSUBSYSTEM,
+    rwDEVICESYSTEMSETSUBSYSTEM,
+    rwDEVICESYSTEMFINALIZESTART,
+    rwDEVICESYSTEMINITIATESTOP,
+    rwDEVICESYSTEMGETMAXTEXTURESIZE,
+    rwDEVICESYSTEMRXPIPELINEREQUESTPIPE,
+    rwDEVICESYSTEMGETMETRICBLOCK,
+    rwDEVICESYSTEMGETID
+};
+
+/* The Sky driver's device ID (what rwDEVICESYSTEMGETID gives) */
+#define rwDEVICE_SKY2 6 /* real name unknown */
+
+/* The device's standard functions, by number (0x00600D98); names inferred from RenderWare's other drivers */
+typedef struct SkyStandard
+{
+    RwInt32 nStandard;
+    RwStandardFunc fpStandard;
+} SkyStandard; /* RenderWare's RwStandard, which the headers give the standards' enum */
+
+extern SkyStandard D_00600D98[28];
+extern RwBool SkyNoStandard(void *out, void *inOut, RwInt32 in);
+
+extern RwUInt32 D_0066C33C; /* the GS words the frame buffers take */
+extern void *D_0066C304; /* the memory functions the device was registered with */
+extern RwInt32 D_00667A00;
+extern RwInt32 D_006679FC;
+
+
+extern RwDevice *_rwDeviceGetHandle(void);
+extern RwBool func_00357E08(void);
+extern RwBool func_00358C60(void);
+extern void _rwDMADmaClose(void);
+extern RwBool skyTexCacheCloseCache(void);
+extern void _rwSkyRasterInitiateStop(void);
+extern RwBool DestroyGalleryRasters(void);
+
+/* The device's system function's requests (rwDEVICESYSTEM*). Name invented */
+static inline RwBool SkySystemBody(RwInt32 request, void *out, void *inOut, RwInt32 in)
+{
+    switch (request)
+    {
+        case rwDEVICESYSTEMUSEMODE:
+        {
+            RwBool valid = !D_0066C330 && (in < SKYNUMVIDEOMODES) && (in >= -1);
+
+            if (valid)
+            {
+                D_0066C328 = in;
+                if (in >= 0)
+                {
+                    if (D_006004B0[in].depth == 32)
+                    {
+                        D_0066C32C = 0x500;
+                    }
+                    else
+                    {
+                        D_0066C32C = 0x100;
+                    }
+                }
+                else
+                {
+                    if (D_0082A3D0.frameDepth == 32)
+                    {
+                        D_0066C32C = 0x500;
+                    }
+                    else
+                    {
+                        D_0066C32C = 0x100;
+                    }
+                }
+            }
+
+            return valid;
+        }
+
+        case rwDEVICESYSTEMGETNUMMODES:
+            *(RwInt32 *)out = SKYNUMVIDEOMODES;
+            return TRUE;
+
+        case rwDEVICESYSTEMGETMODEINFO:
+        {
+            RwBool valid = (in >= -1) && (in < SKYNUMVIDEOMODES);
+
+            if (valid)
+            {
+                if (in >= 0)
+                {
+                    *(RwVideoMode *)out = D_006004B0[in];
+                }
+                else
+                {
+                    *(RwVideoMode *)out = *(RwVideoMode *)&D_0082A3D0;
+                }
+            }
+
+            return valid;
+        }
+
+        case rwDEVICESYSTEMGETMODE:
+            *(RwInt32 *)out = D_0066C328;
+            return TRUE;
+
+        case rwDEVICESYSTEMREGISTER:
+            *(RwDevice *)out = *_rwDeviceGetHandle();
+            D_0066C304 = inOut;
+            return TRUE;
+
+        case rwDEVICESYSTEMOPEN:
+            return func_00357E08();
+
+        case rwDEVICESYSTEMSTART:
+            return func_00358C60();
+
+        case rwDEVICESYSTEMSTOP:
+            _rwDMADmaClose();
+            D_008299A0.chain[3] = NULL;
+            D_008299A0.chain[2] = NULL;
+            D_008299A0.chain[1] = NULL;
+            D_008299A0.chain[0] = NULL;
+            skyTexCacheCloseCache();
+            D_0066C330 = FALSE;
+            D_00667A00 = TRUE;
+            D_006679FC = 0;
+            return TRUE;
+
+        case rwDEVICESYSTEMFINALIZESTART:
+            return SkyStart();
+
+        case rwDEVICESYSTEMINITIATESTOP:
+            _rwSkyRasterInitiateStop();
+            DestroyGalleryRasters();
+            _rwSkyUnOverloadPipelines();
+            return TRUE;
+
+        case rwDEVICESYSTEMCLOSE:
+        case rwDEVICESYSTEMFOCUS:
+        case rwDEVICESYSTEMINITPIPELINE:
+            return TRUE;
+
+        case rwDEVICESYSTEMGETMAXTEXTURESIZE:
+            *(RwInt32 *)out = 1024;
+            return TRUE;
+
+        case rwDEVICESYSTEMGETTEXMEMSIZE:
+        {
+            RwBool started = D_0066C330;
+
+            if (started)
+            {
+                *(RwUInt32 *)out = (0x100000 - D_0066C33C) * 4;
+            }
+
+            return started;
+        }
+
+        case rwDEVICESYSTEMSTANDARDS:
+        {
+            RwStandardFunc *standardFunctions = (RwStandardFunc *)out;
+            SkyStandard *standards = D_00600D98;
+            RwInt32 numDriverFunctions;
+            RwInt32 i;
+
+            for (i = 0; i < in; i++)
+            {
+                standardFunctions[i] = SkyNoStandard;
+            }
+
+            numDriverFunctions = sizeof(D_00600D98) / sizeof(SkyStandard);
+            while (numDriverFunctions--)
+            {
+                if ((standards->nStandard < in) && (standards->nStandard >= 0))
+                {
+                    standardFunctions[standards->nStandard] = standards->fpStandard;
+                }
+                standards++;
+            }
+
+            return TRUE;
+        }
+
+        case rwDEVICESYSTEMGETID:
+            *(RwUInt16 *)out = rwDEVICE_SKY2;
+            return TRUE;
+
+        default:
+            break;
+    }
+
+    return FALSE;
+}
+
+/* The device's system function (0x00600E7C; SkySystem, name inferred). The game's cases all leave their result in
+ * $v1 for one move to $v0 at the end, as an inlined function's returns do; ours only does that with the switch in a
+ * function of its own, inlined here.
+ * TODO(#1515): the switch's own function is a guess at what makes the returns share one register.
+ * Near-miss (230 of 232 instructions in place): the register request's result is set in the branch's delay slot in
+ * the game, after the memory functions' store (0x00359B50), before it here. */
+RwBool func_00359970(RwInt32 request, void *out, void *inOut, RwInt32 in)
+{
+    return SkySystemBody(request, out, inOut, in);
 }

@@ -31,11 +31,51 @@ struct SortVert
 #define SORTVERTCORNERSHIFT 30  /* real name unknown */
 #define SORTVERTCORNERMASK 0xC0000000  /* real name unknown */
 
-/* defined in bageomet.c and the D3D9 world pipelines (pipe/p2/d3d9/wrldpipe.c) */
-#include "../../bageomet.h"
-#include "mbr/wrldpipe.h"
+#include "../../../src/plcore/batkreg.h"
 
-extern int func_0038DB78(const void *data1, const void *data2);
+/* defined in bageomet.c (bageomet.h's #pragma once stops ee-gcc's output) */
+extern RwPluginRegEntry *_rpGeometryGetTKListFirstRegEntry(void);
+
+enum
+{
+    rwMEMHINTDUR_FUNCTION = 0x10000,
+    rwID_WORLDPIPEMODULE = 0x50D
+};
+
+#define rpGEOMETRYTEXCOORDSETSSHIFT 16  /* real name unknown */
+#define rpGEOMETRYTEXCOORDSETS(_num) ((((RwUInt32)(_num)) & 0xff) << rpGEOMETRYTEXCOORDSETSSHIFT)
+
+typedef void (*RpGeometrySortByMaterialCallBack)(const RpGeometry *oldGeom, RpGeometry *newGeom, RwUInt16 *remapArray,
+                                                 RwUInt16 numberOfEntries);
+
+extern RwInt32 RpGeometryAddMorphTarget(RpGeometry *geometry);
+extern RpMaterialList *_rpMaterialListCopy(RpMaterialList *matListOut, const RpMaterialList *matListIn);
+
+/* SortVertsByMaterialCB: inlined into RpGeometrySortByMaterial's loops, and kept out of line (0x38db78) for qsort. It
+ * retains its address-based linker name. */
+static int func_0038DB78(const void *data1, const void *data2)
+{
+    const SortVert *vert1 = (const SortVert *)data1;
+    const SortVert *vert2 = (const SortVert *)data2;
+
+    if (vert1->matIndex > vert2->matIndex)
+    {
+        return 1;
+    }
+    if (vert1->matIndex < vert2->matIndex)
+    {
+        return -1;
+    }
+    if (vert1->origIndex > vert2->origIndex)
+    {
+        return 1;
+    }
+    if (vert1->origIndex < vert2->origIndex)
+    {
+        return -1;
+    }
+    return 0;
+}
 
 const RpGeometry *RpGeometryIsCorrectlySorted(const RpGeometry *geometry, RwBool *result)
 {
@@ -82,7 +122,7 @@ const RpGeometry *RpGeometryIsCorrectlySorted(const RpGeometry *geometry, RwBool
 
         for (i = 0; i < geometry->matList.numMaterials; i++)
         {
-            sumOfMeshVertIndexRanges += matIndexBounds[i].maxIndex - matIndexBounds[i].minIndex + 1;
+            sumOfMeshVertIndexRanges += (matIndexBounds[i].maxIndex + 1) - matIndexBounds[i].minIndex;
         }
 
         RwFree(matIndexBounds);
@@ -98,11 +138,9 @@ const RpGeometry *RpGeometryIsCorrectlySorted(const RpGeometry *geometry, RwBool
     return geometry;
 }
 
-/* The SDK object (48 build 9044) inlines SortVertsByMaterialCB's tests in the loops and keeps it out of line for qsort.
- * Where this differs from Android's text, the binary shows it: the prelit pointers are cleared at the top (two stores
- * before the first RwMalloc), the flag tests compare with the flag (and/cmp 10h, and/cmp dl 8), RpGeometryLock's
- * rpGEOMETRYLOCKALL is pushed ahead of RpGeometryCreate's arguments (a nested call), and the failed unlock shares the
- * first failure's RpGeometryDestroy (three copies, not four) with the success return written first. */
+/* The PS2's (0x38ce08), as Android's text but for what the binary shows: the prelit pointers are cleared at the top,
+ * the failed unlock shares the first failure's RpGeometryDestroy with the success return written first, and
+ * curSortVert is one variable for both loops (gcc's loop optimiser orders the second loop's pointer increments by it) */
 RpGeometry *RpGeometrySortByMaterial(const RpGeometry *source, RpGeometrySortByMaterialCallBack callback)
 {
     RpGeometry *newGeom;
@@ -111,6 +149,7 @@ RpGeometry *RpGeometrySortByMaterial(const RpGeometry *source, RpGeometrySortByM
     RwUInt32 format;
     RwBool preLit, normals;
     SortVert *sortVerts;
+    SortVert *curSortVert;
     RwUInt16 *vertexMap;
     RwInt32 i, j;
     RwInt32 currentIndex;
@@ -171,7 +210,7 @@ RpGeometry *RpGeometrySortByMaterial(const RpGeometry *source, RpGeometrySortByM
     currentIndex = -1;
     for (i = 0; i < source->numTriangles * 3; i++)
     {
-        SortVert *curSortVert = &sortVerts[i];
+        curSortVert = &sortVerts[i];
 
         if (i == 0 || func_0038DB78(curSortVert - 1, curSortVert) != 0)
         {
@@ -204,8 +243,9 @@ RpGeometry *RpGeometrySortByMaterial(const RpGeometry *source, RpGeometrySortByM
     for (i = 0; i < source->numTriangles * 3; i++)
     {
         RpTriangle *triangle;
-        SortVert *curSortVert = &sortVerts[i];
         RwUInt32 faceIndex, triVert;
+
+        curSortVert = &sortVerts[i];
 
         faceIndex = curSortVert->faceIndex;
         triVert = faceIndex & SORTVERTCORNERMASK;

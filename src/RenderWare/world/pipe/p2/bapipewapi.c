@@ -271,37 +271,3 @@ RwBool func_0038DE60(RxPipelineNode *node, const RxPipelineNodeParam *params)
 
     return TRUE;
 }
-
-typedef struct SortVert SortVert;
-
-struct SortVert
-{
-    RwInt32 faceIndex; /* the triangle's index, with the vertex's number in it (0 to 2) in the top two bits */
-    RwInt16 matIndex;
-    RwUInt16 origIndex;
-};
-
-/* SortVertsByMaterialCB retains its address-based linker name. */
-int func_0038DB78(const void *data1, const void *data2)
-{
-    const SortVert *vert1 = (const SortVert *)data1;
-    const SortVert *vert2 = (const SortVert *)data2;
-
-    if (vert1->matIndex > vert2->matIndex)
-    {
-        return 1;
-    }
-    if (vert1->matIndex < vert2->matIndex)
-    {
-        return -1;
-    }
-    if (vert1->origIndex > vert2->origIndex)
-    {
-        return 1;
-    }
-    if (vert1->origIndex < vert2->origIndex)
-    {
-        return -1;
-    }
-    return 0;
-}

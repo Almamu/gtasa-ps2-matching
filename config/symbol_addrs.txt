@@ -1370,6 +1370,13 @@ RpWorldDestroy = 0x00388E80; // type:func
 worldTKList = 0x006012A8; // size:0x18
 RpWorldValidatePlugins = 0x0038A2E8; // type:func
 _rpWorldPipeAttach = 0x0038DAA8; // type:func
+RpGeometryIsCorrectlySorted = 0x0038CB20; // type:func
+RpGeometrySortByMaterial = 0x0038CE08; // type:func
+// RenderWare functions whose source exists but had no address yet
+RwCameraClone = 0x0033D7F0; // type:func
+RwTexDictionaryStreamRead = 0x0033BDE8; // type:func
+RpMaterialClone = 0x0037D678; // type:func
+_rwDMAHook = 0x0034F6F0; // type:func
 _rpCreatePlatformMaterialPipelines = 0x00396FA0; // type:func
 _rpCreatePlatformWorldSectorPipelines = 0x00397020; // type:func
 _rpCreatePlatformAtomicPipelines = 0x003970A0; // type:func
@@ -1814,6 +1821,7 @@ RwPalQuantInit = 0x0034C948; // type:func
 // The quantizer calls the sky driver's palettised raster conversion makes (0x00362B80).
 RwPalQuantAddImage = 0x0034A880; // type:func
 RwPalQuantResolvePalette = 0x0034B870; // type:func
+nCut = 0x0034B250; // type:func (Android's palquant name)
 RwPalQuantMatchImage = 0x0034C298; // type:func
 
 // RenderWare's sky2 raster/image conversion (driver/sky2/skyconv.c): the standard image-get-raster function (in the
@@ -1967,6 +1975,8 @@ SkyRasterGetMipLevels = 0x0035B4E8; // type:func (invented name)
 _rwSkyRasterSubRaster = 0x00355590; // type:func (invented name)
 _rwSkyRasterDestroy = 0x00355938; // type:func (invented name)
 _rwSkyRasterUnlock = 0x00357130; // type:func (invented name)
+_rwSkyRasterCreate = 0x003535D8; // type:func (invented name)
+_rwSkyRasterLock = 0x00356880; // type:func (invented name)
 writeTEXToStream = 0x00357340; // type:func (invented name)
 
 // Data spimdisasm reads as words: the values in it that fall in .bss (shorts, packed colours, code copied to

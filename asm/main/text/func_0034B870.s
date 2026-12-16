@@ -465,7 +465,7 @@ glabel RwPalQuantResolvePalette
     /* 24C07C 0034BEFC 2D302002 */  daddu      $a2, $s1, $zero
     /* 24C080 0034BF00 2D38E002 */  daddu      $a3, $s7, $zero
     /* 24C084 0034BF04 0024A526 */  addiu      $a1, $s5, 0x2400
-    /* 24C088 0034BF08 942C0D0C */  jal        func_0034B250
+    /* 24C088 0034BF08 942C0D0C */  jal        nCut
     /* 24C08C 0034BF0C 21286500 */   addu      $a1, $v1, $a1
     /* 24C090 0034BF10 35004010 */  beqz       $v0, .L0034BFE8
     /* 24C094 0034BF14 6400A48F */   lw        $a0, 0x64($sp)
