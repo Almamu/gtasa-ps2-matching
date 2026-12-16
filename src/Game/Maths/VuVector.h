@@ -14,18 +14,39 @@ public:
     float w;
 
     CVuVector() {}
-    CVuVector(const CVector &v);
+    explicit CVuVector(const CVector &v);
+    CVuVector(const RwV3d &v);
     CVuVector &operator=(const CVuVector &v);
     void operator-=(const CVuVector &v);
     float Magnitude() const { return ((const CVector *)this)->Magnitude(); }
     float MagnitudeSqr() const { return ((const CVector *)this)->MagnitudeSqr(); }
 } __attribute__((aligned(16)));
 
-// the CVector read unaligned (ldr/ldl and lw) into one quadword (CRenderer::ShouldModelBeStreamed, 273cc0)
+// The vector read unaligned (ldr/ldl and lw) into one quadword (CRenderer::ShouldModelBeStreamed, 273cc0). The game's
+// copies hold their two addresses in v1/v0 either way round: the source in v1 where the copy is of a CVector written
+// out as one (COcclusion::IsPositionOccluded's view-space point 3b654c, CCollision::IsStoredPolyStillValidVerticalLine's
+// normal 1233fc), the destination in v1 where a vector converts implicitly (CCamera::CalculateFrustumPlanes's normals
+// 21ee04, CRenderer::RequestObjectsInFrustum's camera position 273218).
+// TODO(#1478): two constructors, an explicit one from CVector and the implicit one from RwV3d, their pointers declared in
+// opposite orders, stand in for whatever gives the game the two register orders
 inline CVuVector::CVuVector(const CVector &v)
 {
-    CVuVector *pDst = this;  // ahead of the source: CCamera::CalculateFrustumPlanes's registers (21ee04)
     const CVector *pSrc = &v;
+    CVuVector *pDst = this;
+    asm volatile
+    {
+        ldr t0, 0(pSrc)
+        ldl t0, 7(pSrc)
+        lw t1, 8(pSrc)
+        pcpyld t2, t1, t0
+        sq t2, 0(pDst)
+    }
+}
+
+inline CVuVector::CVuVector(const RwV3d &v)
+{
+    CVuVector *pDst = this;
+    const RwV3d *pSrc = &v;
     asm volatile
     {
         ldr t0, 0(pSrc)
