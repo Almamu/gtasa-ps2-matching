@@ -148,8 +148,66 @@ RwInt32 _rwImageFindAlphaType(const RwImage *image)
     }
 
 IMAGECONVERT(func_00346F48, RwUInt32, RwRGBATo8888)
-/* Near-miss (252 of 264 instructions): the row loop's three pointers get other registers (#163) */
-IMAGECONVERT(func_003473D0, RwUInt32, RwRGBATo888)
+/* Written out rather than through IMAGECONVERT: the game's row loop gives the next row's destination the first of
+   its three registers ($t7 at 0x0034744C, before y's and the source row's), which gcc does when the destination
+   stride is a local copied from the argument after x and y are declared; the macro's other converters are the game's
+   only without the copy. TODO(#1507): a copy of an argument made only for gcc's register order; the original's form of
+   this function is unknown */
+RwBool func_003473D0(RwUInt8 *dst, RwInt32 dstRowStride, const RwImage *image)
+{
+    RwInt32 x, y;
+    const RwInt32 dstStride = dstRowStride;
+    const RwInt32 width = image->width;
+    const RwInt32 height = image->height;
+    const RwInt32 stride = image->stride;
+    const RwUInt8 *row = image->cpPixels;
+
+    switch (image->depth)
+    {
+    case 4:
+    case 8:
+    {
+        const RwRGBA *palette = image->palette;
+
+        for (y = 0; y < height; y++)
+        {
+            const RwUInt8 *src = row;
+            RwUInt32 *pixel = (RwUInt32 *)dst;
+
+            for (x = 0; x < width; x++)
+            {
+                const RwRGBA *color = &palette[src[x]];
+
+                pixel[x] = (RwUInt32)RwRGBATo888(color);
+            }
+            dst += dstStride;
+            row += stride;
+        }
+        break;
+    }
+    case 32:
+        for (y = 0; y < height; y++)
+        {
+            const RwRGBA *color = (const RwRGBA *)row;
+            RwUInt32 *pixel = (RwUInt32 *)dst;
+
+            for (x = 0; x < width; x++)
+            {
+                *pixel = (RwUInt32)RwRGBATo888(color);
+                pixel++;
+                color++;
+            }
+            dst += dstStride;
+            row += stride;
+        }
+        break;
+    default:
+        return FALSE;
+    }
+
+    return TRUE;
+}
+
 IMAGECONVERT(func_003477F0, RwUInt16, RwRGBATo4444)
 IMAGECONVERT(func_00347BE0, RwUInt16, RwRGBATo1555)
 IMAGECONVERT(func_00348000, RwUInt16, RwRGBATo565)
@@ -246,11 +304,13 @@ RwInt32 func_003488A0(const RwRGBA *palette, const RwRGBA *color, RwInt32 numCol
     return bestIndex;
 }
 
-/* An image's 32 bit pixels set from other formats' (names invented). Drafts, not matched yet (#163): the game's
-   loops keep each pixel's stores in source order, before the pointers move on. A statement macro (do-while (0)) for
-   the stores does that, gcc's scheduler not moving code across its loop notes. func_00348B38, func_00348CE8 and
-   func_00348E88 are then the game's but for the next row's and the next source's pointers, which swap registers
-   ($t8/$t9 at 0x00348B6C and 0x00348D1C, $t7/$t8 at 0x00348EB4). Name invented */
+/* An image's 32 bit pixels set from other formats' (names invented). The game's loops keep each pixel's stores in
+   source order, before the pointers move on: a statement macro (do-while (0)) for the stores does that, gcc's
+   scheduler not moving code across its loop notes. The next row's pointer takes its register before the next
+   source's ($t8/$t9 at 0x00348B6C and 0x00348D1C, $t7/$t8 at 0x00348EB4), which gcc does when the source stride is a
+   local copied from the argument after x and y are declared (func_003473D0 has the same for its destination stride).
+   TODO(#1507): the copies are there only for gcc's register order. func_00349020 and func_003492C0 are drafts, not
+   matched yet (#163). Name invented */
 #define IMAGESETPIXEL(_out, _red, _green, _blue, _alpha)                                                               \
     MACRO_START                                                                                                        \
     {                                                                                                                  \
@@ -261,9 +321,10 @@ RwInt32 func_003488A0(const RwRGBA *palette, const RwRGBA *color, RwInt32 numCol
     }                                                                                                                  \
     MACRO_STOP
 
-RwImage *func_00348B38(RwImage *image, const RwUInt8 *src, RwInt32 srcStride)
+RwImage *func_00348B38(RwImage *image, const RwUInt8 *src, RwInt32 srcRowStride)
 {
     RwInt32 x, y;
+    const RwInt32 srcStride = srcRowStride;
     const RwInt32 stride = image->stride;
     const RwInt32 height = image->height;
     const RwInt32 width = image->width;
@@ -289,13 +350,14 @@ RwImage *func_00348B38(RwImage *image, const RwUInt8 *src, RwInt32 srcStride)
     return image;
 }
 
-RwImage *func_00348CE8(RwImage *image, const RwUInt8 *src, RwInt32 srcStride)
+RwImage *func_00348CE8(RwImage *image, const RwUInt8 *src, RwInt32 srcRowStride)
 {
+    RwInt32 x, y;
+    const RwInt32 srcStride = srcRowStride;
     const RwInt32 stride = image->stride;
     const RwInt32 height = image->height;
     const RwInt32 width = image->width;
     RwUInt8 *row = image->cpPixels;
-    RwInt32 x, y;
 
     for (y = 0; y < height; y++)
     {
@@ -317,13 +379,14 @@ RwImage *func_00348CE8(RwImage *image, const RwUInt8 *src, RwInt32 srcStride)
     return image;
 }
 
-RwImage *func_00348E88(RwImage *image, const RwUInt8 *src, RwInt32 srcStride)
+RwImage *func_00348E88(RwImage *image, const RwUInt8 *src, RwInt32 srcRowStride)
 {
+    RwInt32 x, y;
+    const RwInt32 srcStride = srcRowStride;
     const RwInt32 stride = image->stride;
     const RwInt32 height = image->height;
     const RwInt32 width = image->width;
     RwUInt8 *row = image->cpPixels;
-    RwInt32 x, y;
 
     for (y = 0; y < height; y++)
     {

@@ -4,11 +4,15 @@ flags: -O3 -funroll-loops -freduce-all-givs
 matched:
 - _rwImageFindAlphaType
 - func_00346F48
+- func_003473D0
 - func_003477F0
 - func_00347BE0
 - func_00348000
 - func_00348478
 - func_003486B0
+- func_00348B38
+- func_00348CE8
+- func_00348E88
 - func_003494F8
 - func_00349830
 - func_00349B48

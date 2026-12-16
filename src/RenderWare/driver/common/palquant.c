@@ -779,7 +779,9 @@ RwUInt8 GetIndex(_rwPalQuantOctNode *root, OctantMap octants, RwInt32 depth)
     return result;
 }
 
-/* Draft, near-miss: all but the prologue, where the game loads TRUE for the dstPacked test first (0x0034C29C) */
+/* The game loads the TRUE that dstPacked is tested against into a register of its own ahead of the frame's saves
+   (0x0034C29C), which a variable set at its declaration gives; a constant in the test is loaded just before it.
+   TODO(#1508): the variable's original purpose and name are unknown */
 void RwPalQuantMatchImage(RwUInt8 *dstpixels, RwInt32 dststride, RwInt32 dstdepth, RwBool dstPacked, RwPalQuant *pq,
                           RwImage *img)
 {
@@ -787,11 +789,12 @@ void RwPalQuantMatchImage(RwUInt8 *dstpixels, RwInt32 dststride, RwInt32 dstdept
     RwUInt8 *pixels, *dstLinePixels;
     RwUInt8 nodeIndex;
     OctantMap Octs;
+    RwBool packed = TRUE;
 
     stride = img->stride;
     pixels = img->cpPixels;
 
-    if (dstdepth == 4 && dstPacked == TRUE)
+    if (dstdepth == 4 && dstPacked == packed)
     {
         switch (img->depth)
         {

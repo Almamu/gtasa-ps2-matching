@@ -26,11 +26,12 @@ matched:
 - _rwMatrixSetOptimizations
 constants:
   MatrixMultiply: 0x00333960
+  MatrixOrthoNormalize: 0x00333BC0
   MatrixQueryRotate: 0x00334428
   MatrixQueryRotateDegenerateUnitAxis: 0x003342B0
   RwMatrixRotate+0x4: 0x00663224
   RwMatrixRotateOneMinusCosineSine+0x104: 0x0064E200
-  defaultTolerance.57: 0x0064E1F0
+  defaultTolerance.60: 0x0064E1F0
 shared:
   MatrixQueryRotate+0xf0: 0x0066321C
   MatrixQueryRotate+0xf4: 0x00663220

@@ -270,11 +270,8 @@ RwReal _rwMatrixIdentityError(const RwMatrix *matrix)
     return result;
 }
 
-#ifdef NONMATCHING
-/* Near-miss (a few registers short of the original's 338 instructions): the axes' reciprocal lengths stay in vOuter's
-   slot of the frame (0x40) and the dot products' absolute values in vInner's (0x50), as in the original, but gcc gives
-   the at axis's scaled members and the cross products' reciprocals other registers (the original's f4 for vOuter.z at
-   0x333d50, its f1 and f4 for the root and reciprocal at 0x333ef8) */
+/* The dot products go round the axes (up.at, at.right, right.up: the products' operand order at 0x333dc4), and the
+   flags are set and cleared in two steps (ori before and, 0x334068) */
 static RwMatrix *MatrixOrthoNormalize(RwMatrix *dst, const RwMatrix *src)
 {
     RwV3d right, up, at, pos;
@@ -299,7 +296,7 @@ static RwMatrix *MatrixOrthoNormalize(RwMatrix *dst, const RwMatrix *src)
             {
                 vInner.x = RwV3dDotProduct(&up, &at);
                 vInner.x = (vInner.x < 0) ? -vInner.x : vInner.x;
-                vInner.y = RwV3dDotProduct(&right, &at);
+                vInner.y = RwV3dDotProduct(&at, &right);
                 vInner.y = (vInner.y < 0) ? -vInner.y : vInner.y;
                 vInner.z = RwV3dDotProduct(&right, &up);
                 vInner.z = (vInner.z < 0) ? -vInner.z : vInner.z;
@@ -366,15 +363,11 @@ static RwMatrix *MatrixOrthoNormalize(RwMatrix *dst, const RwMatrix *src)
     dst->up = up;
     dst->at = at;
     dst->pos = pos;
-    rwMatrixSetFlags(dst, (rwMatrixGetFlags(dst) & ~(rwMATRIXTYPEMASK | rwMATRIXINTERNALIDENTITY)) |
-                              rwMATRIXTYPEORTHONORMAL);
+    rwMatrixSetFlags(dst, rwMatrixGetFlags(dst) | rwMATRIXTYPEORTHONORMAL);
+    rwMatrixSetFlags(dst, rwMatrixGetFlags(dst) & ~rwMATRIXINTERNALIDENTITY);
 
     return dst;
 }
-#else
-extern RwMatrix *func_00333BC0(RwMatrix *dst, const RwMatrix *src);
-#define MatrixOrthoNormalize func_00333BC0
-#endif
 
 #ifdef NONMATCHING
 /* Near-miss (111 of 140 instructions by longest common run): the cofactors and the determinant are the original's, its
