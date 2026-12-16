@@ -228,9 +228,10 @@ extern RwStream *_rwStreamInitialize(RwStream *stream, RwBool rwOwned, RwStreamT
     ((RwTextureAddressMode)(((t)->filterAddressing & rwTEXTUREADDRESSINGUMASK) >> 8))
 #define RwTextureGetAddressingV(t) \
     ((RwTextureAddressMode)(((t)->filterAddressing & rwTEXTUREADDRESSINGVMASK) >> 12))
+/* the U and V fields are ORed together before they go in (_rpMatFXTextureMaskCreate's `sll; sll; or; or` at 0x3999cc) */
 #define RwTextureSetAddressing(t, a) \
     ((t)->filterAddressing = ((t)->filterAddressing & ~rwTEXTUREADDRESSINGMASK) | \
-     ((((RwUInt32)(a)) << 8) & rwTEXTUREADDRESSINGUMASK) | ((((RwUInt32)(a)) << 12) & rwTEXTUREADDRESSINGVMASK), \
+     (((((RwUInt32)(a)) << 8) & rwTEXTUREADDRESSINGUMASK) | ((((RwUInt32)(a)) << 12) & rwTEXTUREADDRESSINGVMASK)), \
      (t))
 #define RwTextureSetAddressingU(t, a) \
     ((t)->filterAddressing = ((t)->filterAddressing & ~rwTEXTUREADDRESSINGUMASK) | \
