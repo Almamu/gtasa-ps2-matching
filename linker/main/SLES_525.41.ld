@@ -50308,6 +50308,7 @@ SECTIONS
         build/asm/main/data/data/jtbl_0064F600.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064F618.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064F660.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_0064F684.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064F6D8.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064F6F0.rodata.s.o(.rodata);
         build/asm/main/data/data/jtbl_0064F740.rodata.s.o(.rodata);

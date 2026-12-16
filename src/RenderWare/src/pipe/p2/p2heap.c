@@ -4,35 +4,77 @@
 
 #include "../../plcore/baerr.h"
 
-/* The number left in this file is the 3 block headers a super block holds beside its allocation (#4452) */
+/* The PS2 build of RenderWare's p2heap.c: the heap's internals, built with -funroll-loops (RxHeapCreate and the other
+   API functions are in p2heapapi.c) */
 
-/* The file's RCS id, which the exe holds with these bytes */
-static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/pipe/p2/p2heap.c#1 $";
+enum
+{
+    rwCOREPLUGINID = 1,
+    rwMEMHINTDUR_EVENT = 0x30000,
+    rwMEMHINTDUR_GLOBAL = 0x40000,
+    rwMEMHINTFLAG_RESIZABLE = 0x1000000,
+    rwID_PIPEMODULE = 0x409
+};
+#define rwID_COREPLUGIN rwCOREPLUGINID
+#define E_RW_NOMEM 0x80000013u
+
+/* These two error entry points retain address-based linker names. */
+#define _rwerror func_003331D8
+#define RwErrorSet func_003332A0
+extern RwInt32 func_003331D8(RwInt32 error, ...);
+extern RwError *func_003332A0(RwError *error);
 
 /* The heap's sizes (all real names unknown):
    - its free block list grows by this many entries;
    - a super block's start is aligned to 128 bytes, and every block's size to 32 (add the mask, then mask it off);
    - a free block is split, or a shrinking block gives up its tail, only when that leaves this much or more;
    - HeapGrow's message buffer. */
-#define rxHEAPFREEBLOCKSGROWBY 32  /* real name unknown */
-#define rxHEAPSUPERBLOCKALIGNMASK 127  /* real name unknown */
-#define rxHEAPBLOCKALIGNMASK 31  /* real name unknown */
-#define rxHEAPMINSPLITSIZE 256  /* real name unknown */
-#define rxHEAPMESSAGELENGTH 256  /* real name unknown */
+#define rxHEAPFREEBLOCKSGROWBY 32 /* real name unknown */
+#define rxHEAPSUPERBLOCKALIGNMASK 127 /* real name unknown */
+#define rxHEAPBLOCKALIGNMASK 31 /* real name unknown */
+#define rxHEAPMINSPLITSIZE 256 /* real name unknown */
+#define rxHEAPMESSAGELENGTH 256 /* real name unknown */
 
-/* Static, as in Android and the SDK's p2heap.obj. (#458: the callers reached the asm's copy of
- * HeapFreeBlocksNewEntry through an alias while it was a draft) */
-static rxHeapFreeBlock *HeapFreeBlocksNewEntry(RxHeap *heap);
-static RwBool HeapSuperBlockReset(rxHeapSuperBlockDescriptor *superBlock, rxHeapSuperBlockDescriptor *attach2SuperBlock,
-                           RxHeap *heap);
-static void *HeapAllocFrom(RxHeap *heap, rxHeapFreeBlock *freeEntry, RwUInt32 size);
+typedef struct rxHeapFreeBlock rxHeapFreeBlock;
+typedef struct rxHeapSuperBlockDescriptor rxHeapSuperBlockDescriptor;
+typedef struct rxHeapBlockHeader rxHeapBlockHeader;
+typedef struct RxHeap RxHeap;
 
-/* (rwline, 2026-11-14) Matches. libGTASA's line table and locals (the same SDK code built as C++) give the source's
-   shape, each row's column reproduced by compiling this form with Android's own clang (r15c): freeBlocks declared
-   before entriesUsed, the fix-up's test as `(freeBlocks != heap->freeBlocks) && ...` (the member load one column
-   right of the test's start), a do-while whose step `while (iter++, --entriesUsed)` sits below the body, and the end
-   as a one-line `if (freeBlocks) freeBlocks = &freeBlocks[heap->entriesUsed++];` (test, address and increment on one
-   row at columns 9, 35 and 63) with one return. VC6 gives rwcore.lib's p2heap.obj byte for byte. */
+struct rxHeapFreeBlock
+{
+    RwUInt32 size;
+    rxHeapBlockHeader *ptr;
+};
+
+struct rxHeapSuperBlockDescriptor
+{
+    void *start;
+    RwUInt32 size;
+    rxHeapSuperBlockDescriptor *next;
+};
+
+struct rxHeapBlockHeader
+{
+    rxHeapBlockHeader *prev, *next;
+    RwUInt32 size;
+    rxHeapFreeBlock *freeEntry;
+    RwUInt32 pad[4];
+};
+
+struct RxHeap
+{
+    RwUInt32 superBlockSize;
+    rxHeapSuperBlockDescriptor *head;
+    rxHeapBlockHeader *headBlock;
+    rxHeapFreeBlock *freeBlocks;
+    RwUInt32 entriesAlloced;
+    RwUInt32 entriesUsed;
+    RwBool dirty;
+};
+
+void RxHeapFree(RxHeap *heap, void *block);
+void *RxHeapAlloc(RxHeap *heap, RwUInt32 size);
+
 static rxHeapFreeBlock *HeapFreeBlocksNewEntry(RxHeap *heap)
 {
     rxHeapFreeBlock *freeBlocks;
@@ -112,7 +154,8 @@ static void HeapSuperBlockDestroy(rxHeapSuperBlockDescriptor *superBlock)
     RwFree(superBlock);
 }
 
-static RwBool HeapSuperBlockReset(rxHeapSuperBlockDescriptor *superBlock, rxHeapSuperBlockDescriptor *attach2SuperBlock,
+/* Static in RenderWare's p2heap.c; p2heapapi.c's _rxHeapReset calls it (0x372430) */
+RwBool HeapSuperBlockReset(rxHeapSuperBlockDescriptor *superBlock, rxHeapSuperBlockDescriptor *attach2SuperBlock,
                            RxHeap *heap)
 {
     rxHeapFreeBlock *freeEntry;
@@ -243,7 +286,7 @@ static void *HeapAllocFrom(RxHeap *heap, rxHeapFreeBlock *freeEntry, RwUInt32 si
     }
 }
 
-/* RxHeapRealloc's helpers, which the SDK's object has inlined into it: plain statics, VC6 inlines them itself */
+/* Not expanded into HeapRealloc: it's called (0x3719C4) */
 static void *HeapReallocLarger(RxHeap *heap, void *block, RwUInt32 newSize, rxHeapBlockHeader *blockHdr, RwInt32 delta)
 {
     if (blockHdr->next != NULL && blockHdr->next->freeEntry != NULL &&
@@ -338,11 +381,10 @@ static void *HeapReallocSmaller(RxHeap *heap, void *block, RwUInt32 newSize, rxH
     return block;
 }
 
-/* The SDK's p2heap.obj (48 build 9044) has the game's bytes. It calls RxHeapAlloc, which VC6 inlines here unless its
- * body is a little bigger than Android's (RxHeapAlloc's --n != 0); it builds the shrunk or shifted part from
- * blockHdr + 1, as HeapAllocFrom does, and HeapReallocSmaller negates delta once, where Android writes -delta twice
- * (VC6 then folds the size to 0xffffffe0 - delta) */
-static void *HeapRealloc(RxHeap *heap, void *block, RwUInt32 newSize, RwBool allowCopy)
+/* Static in RenderWare's p2heap.c; p2heapapi.c's RxHeapRealloc calls it (0x3724B8).
+   Draft, near-miss (66 of 143 words): the original keeps delta in s4 and the aligned size in s6, and returns the larger
+   case's result through a register copy (0x3718AC) */
+void *HeapRealloc(RxHeap *heap, void *block, RwUInt32 newSize, RwBool allowCopy)
 {
     void *result;
     rxHeapBlockHeader *blockHdr = (rxHeapBlockHeader *)block - 1;
@@ -427,8 +469,6 @@ void RxHeapFree(RxHeap *heap, void *block)
     }
 }
 
-/* The count is tested as --n != 0: VC6's /Ob2 weighs the explicit compare, and with it RxHeapAlloc is big enough that
- * RxHeapRealloc calls it, as the original does (Android's bare --n is inlined there, #1967) */
 void *RxHeapAlloc(RxHeap *heap, RwUInt32 size)
 {
     size = (size + rxHEAPBLOCKALIGNMASK) & ~rxHEAPBLOCKALIGNMASK;
@@ -464,5 +504,3 @@ void *RxHeapAlloc(RxHeap *heap, RwUInt32 size)
     RWERRORCORE((E_RW_NOMEM, size));
     return NULL;
 }
-
-extern RwBool _rxHeapReset(RxHeap *heap);

@@ -54,7 +54,9 @@ void RxHeapDestroy(RxHeap *heap)
     }
 }
 
-extern RwBool func_00371460(rxHeapSuperBlockDescriptor *block, rxHeapSuperBlockDescriptor *next, RxHeap *heap);
+/* in p2heap.c */
+extern RwBool HeapSuperBlockReset(rxHeapSuperBlockDescriptor *superBlock, rxHeapSuperBlockDescriptor *attach2SuperBlock,
+                                  RxHeap *heap);
 
 inline RwBool _rxHeapReset(RxHeap *heap)
 {
@@ -67,7 +69,7 @@ inline RwBool _rxHeapReset(RxHeap *heap)
 
     for (iter = heap->head->next; iter != NULL; iter = iter->next)
     {
-        if (!func_00371460(iter, prev, heap))
+        if (!HeapSuperBlockReset(iter, prev, heap))
         {
             return FALSE;
         }
@@ -82,7 +84,7 @@ inline RwBool _rxHeapReset(RxHeap *heap)
 
     iter = heap->head;
 
-    if (!func_00371460(iter, prev, heap))
+    if (!HeapSuperBlockReset(iter, prev, heap))
     {
         return FALSE;
     }

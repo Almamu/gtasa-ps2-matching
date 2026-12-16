@@ -15124,6 +15124,7 @@ segments:
       - [0x54F780, rodata, data/jtbl_0064F600]
       - [0x54F798, rodata, data/D_0064F618]
       - [0x54F7E0, rodata, data/D_0064F660]
+      - [0x54F804, rodata, data/D_0064F684]
       - [0x54F858, rodata, data/D_0064F6D8]
       - [0x54F870, rodata, data/D_0064F6F0]
       - [0x54F8C0, rodata, data/jtbl_0064F740]

@@ -23,7 +23,6 @@ enum
 };
 
 extern RwInt32 _rwPluginRegistryGetSize(const RwPluginRegistry *registry, const void *object);
-extern RwUInt32 func_0037B3B0(const RpGeometry *geometry);
 extern RpGeometry *RpGeometryCreateSpace(RwReal radius);
 extern const RpLight *RpLightStreamWrite(const RpLight *light, RwStream *stream);
 extern const RwCamera *RwCameraStreamWrite(const RwCamera *camera, RwStream *stream);
@@ -205,7 +204,7 @@ static inline RwUInt32 GeometryListStreamGetSize(const rpGeometryList *geomList)
     {
         RpGeometry *geom = geomList->geometries[i];
 
-        size += func_0037B3B0(geom) + rwCHUNKHEADERSIZE;
+        size += RpGeometryStreamGetSize(geom) + rwCHUNKHEADERSIZE;
     }
 
     return size;
@@ -917,7 +916,7 @@ RwUInt32 RpAtomicStreamGetSize(RpAtomic *atomic)
 {
     RwUInt32 size;
 
-    size = func_0037B3B0(atomic->geometry) + rpATOMICSTREAMSTRUCTSIZE;
+    size = RpGeometryStreamGetSize(atomic->geometry) + rpATOMICSTREAMSTRUCTSIZE;
     size += _rwPluginRegistryGetSize(&atomicTKList, atomic) + rwCHUNKHEADERSIZE;
 
     return size;

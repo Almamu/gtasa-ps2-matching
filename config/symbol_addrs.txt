@@ -423,6 +423,7 @@ D_0064FEF0 = 0x0064FEF0;
 
 // matinstance.c's "@@@@(#)$Id:", data of its own after bapipewapi.c's .rodata ("FastIm3DTransform", 0x64F6D8), which
 // then fills its asm file
+D_0064F684 = 0x0064F684;
 D_0064F6F0 = 0x0064F6F0;
 
 // The particle vector rotation using the sine lookup table.
@@ -1855,6 +1856,8 @@ _rpBuildMeshCreate = 0x0037F970; // type:func
 _rpBuildMeshDestroy = 0x0037FA78; // type:func
 _rpMeshDestroy = 0x0037FAD8; // type:func
 _rpBuildMeshAddTriangle = 0x0037FB30; // type:func
+// RpGeometryUnlock calls it with rpMESHHEADERTRISTRIP or 0 (0x37AFAC), as RenderWare's bameshop.c names it
+_rpMeshOptimise = 0x003886D8; // type:func
 
 _rxExecCtxGlobal = 0x0082A8C0;
 

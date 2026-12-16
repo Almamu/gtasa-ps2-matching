@@ -2,6 +2,7 @@ src: src/RenderWare/world/baworldapi.c
 compiler: ee-gcc2.95.3-136
 flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
+- RpWorldDestroy
 - RpWorldForAllClumps
 - RpWorldForAllLights
 - RpWorldForAllMaterials
@@ -24,12 +25,14 @@ matched:
 - _rpWorldFindBBox
 - _rpWorldForAllGlobalLights
 - _rpWorldRegisterWorld
+- _rpWorldSectorDeinstanceAll
 - _rpWorldSectorDestroyRecurse
 - _rpWorldSectorForAllLocalLights
 - _rpWorldSetupSectorBoundingBoxes
 - _rpWorldUnregisterWorld
 constants:
   FindWorldSector: 0x0038A2F0
+  WorldBuildMeshAtomicSector: 0x00388918
   WorldClose: 0x0038A3D8
   WorldOpen: 0x0038A448
   WorldSectorInstance: 0x0038A4D8

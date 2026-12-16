@@ -238,12 +238,12 @@ glabel func_00375F88
     /* 276450 003762D0 01004230 */  andi       $v0, $v0, 0x1
     /* 276454 003762D4 05004010 */  beqz       $v0, .L003762EC
     /* 276458 003762D8 00000000 */   nop
-    /* 27645C 003762DC FA250E0C */  jal        _rpWorldSectorDestroyRecurse
+    /* 27645C 003762DC FA250E0C */  jal        _rpWorldSectorDeinstanceAll
     /* 276460 003762E0 00000000 */   nop
     /* 276464 003762E4 64FF0010 */  b          .L00376078
     /* 276468 003762E8 080020AE */   sw        $zero, 0x8($s1)
   .L003762EC:
-    /* 27646C 003762EC F4220E0C */  jal        func_00388BD0
+    /* 27646C 003762EC F4220E0C */  jal        _rpWorldSectorDestroyRecurse
     /* 276470 003762F0 00000000 */   nop
     /* 276474 003762F4 60FF0010 */  b          .L00376078
     /* 276478 003762F8 080020AE */   sw        $zero, 0x8($s1)
