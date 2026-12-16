@@ -85,7 +85,7 @@ struct MpegMotionState
 };
 
 extern void _waitIpuIdle(MpegMotionState *);
-extern void _flushBuf(MpegMotionState *, unsigned int count);
+extern void flushMacroblockBits(MpegMotionState *, unsigned int count); /* mpc.o's own _flushBuf (ipu_wait.c) */
 extern void _sceMpegError(MpegMotionState *, const char *message);
 extern void receiveDataFromIPU(void *destination, int bytes);
 extern long _sceMpegWaitIpuIdle64(MpegMotionState *);
@@ -180,9 +180,7 @@ static inline void startIpuCommand(MpegMotionState *state, unsigned int command)
 }
 
 /* macroblock(): its modes and motion vectors read, its blocks decoded by the IPU's BDEC into the buffer's output;
-   0 for a bitstream error.
-   Not matched yet: libmpeg.a's mpc.o (the same code) builds the BDEC command as (dt | dcr) | mbi, then | (qsc | BDEC),
-   loading dctType's pointer first; no order of these five terms gives that here, the rest lines up. */
+   0 for a bitstream error. */
 int _decMB0(MpegMotionState *state, int *flags, int *motionType, int *dctType, int vectors[2][2][2],
             int fieldSelect[2][2], int differential[2])
 {
@@ -257,14 +255,14 @@ int _decMB0(MpegMotionState *state, int *flags, int *motionType, int *dctType, i
         return 0;
 
     if ((*flags & MPEG_MB_INTRA) && state->concealmentMotionVectors)
-        _flushBuf(state, 1); /* marker_bit */
+        flushMacroblockBits(state, 1); /* marker_bit */
 
     if (*flags & (MPEG_MB_INTRA | MPEG_MB_PATTERN))
     {
         receiveDataFromIPU(state->buffers[state->bufferIndex].dmaAddress, 768);
         _waitIpuIdle(state);
-        startIpuCommand(state, *dctType << 25 | state->dcReset << 26 | state->quantiserScaleCode << 16
-                                   | (*flags & MPEG_MB_INTRA) << 27 | SCE_IPU_BDEC);
+        startIpuCommand(state, SCE_IPU_BDEC | (u_int)(*flags & MPEG_MB_INTRA) << 27
+                                   | state->quantiserScaleCode << 16 | (*dctType << 25 | state->dcReset << 26));
     }
     else
         state->buffers[state->bufferIndex].skipped = 1;

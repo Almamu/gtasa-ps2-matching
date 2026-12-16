@@ -1,6 +1,8 @@
 src: src/Game/mpeg/motion_vectors.c
 compiler: ee-gcc2.9-991111-01-dtls13010
 matched:
+- _decMB0
 - _motionVectors
 constants:
   _motionVector: 0x0088FF18
+  invalidMacroblockType: 0x0089D438

@@ -666,8 +666,10 @@ void *CMemoryHeap::MoveMemory(void *pMem)
     return pMem;
 }
 
-// Near-miss (274 of 342 instructions): the game works out ~(align - 1) afresh for the second mask (0x10E5F8) where ours
-// keeps the first one on the stack, which shifts the stack slots and the inlined FillInBlockData's registers
+// Near-miss (340 of 342 instructions): the game computes the realigned pointer's sum straight into pMemAlign's register
+// (0x10E614: subu s0) where ours goes through a temporary first. The second mask is unsigned, so it isn't the first
+// one's ~(align - 1) (the game works it out again, 0x10E5F8), and the new block's memory pointer is worked out again
+// for the return (0x10E7BC)
 void *CMemoryHeap::MoveMemory(void *pMem, void **ppMemAlign, int32 align)
 {
     void *pMemAlign = *ppMemAlign;
@@ -702,7 +704,7 @@ void *CMemoryHeap::MoveMemory(void *pMem, void **ppMemAlign, int32 align)
         memcpy(pNewMem, pMem, unalignedSize);
 
         pMemAlign = pNewMem + pBlock->blockSize - alignedSize;
-        pMemAlign = (void *)((u_native)pMemAlign & ~(align - 1));
+        pMemAlign = (void *)((u_native)pMemAlign & ~(u_native)(align - 1));
         memcpy(pMemAlign, *ppMemAlign, alignedSize);
 
         *ppMemAlign = pMemAlign;
@@ -711,7 +713,7 @@ void *CMemoryHeap::MoveMemory(void *pMem, void **ppMemAlign, int32 align)
 
         Free(GetMemPtrFromHeapBlock(pBlock));
 
-        return pNewMem;
+        return GetMemPtrFromHeapBlock(&pNewBlock->hb);
     }
     return pMem;
 }
