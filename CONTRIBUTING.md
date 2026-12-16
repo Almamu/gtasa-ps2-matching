@@ -107,6 +107,14 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   left behind (the branch goes to target+4) is common Metrowerks output, but when it differs from ours near an
   asm statement, try both forms of that statement (RpAnimBlendClumpUpdateAnimations' `sync`).
   `CMaths::Sqrt`/`RecipSqrt` are `asm volatile`, and need to be.
+- Metrowerks has a whole-function mode in which the delay-slot filler moves nothing between blocks: a slot is filled
+  only by copying a branch target's first instruction (the branch goes to target+4), the original stays behind dead
+  after a `b`, and fall-through slots stay empty (the frame size can change too). Known triggers, anywhere in the
+  function and through inlining: a `switch` whose cases only jump away (`case -1: break;`) and whose `default` has
+  code (pickups.cpp's WeaponForModel); and a gcc-style `asm volatile` near the end of the control flow
+  (`CMaths::Abs/Min/Max/Sqrt` included), in the last straight-line code before the return or ending an if-arm that
+  jumps over an `else` (PlayerPed.cpp's SetRealMoveAnim). When the game shows dead target copies and empty
+  fall-through slots where ours fills them, look for one of these rather than adding nops.
 
 ## Hand-written config
 
