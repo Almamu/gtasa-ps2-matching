@@ -619,12 +619,16 @@ extern RwV3d *RwV3dTransformVector(RwV3d *vectorOut, const RwV3d *vectorIn, cons
 #define RwATan2(_x, _y) atan2f(_x, _y)
 
 /* RenderWare's square root, a statement macro: its do-while is a scheduling barrier ee-gcc keeps around the sqrt.s
-   (RpHAnimKeyFrameInterpolate's at 0x39c128 and 0x39c15c stay where the source has them), and -ffast-math makes
-   sqrtf the bare instruction */
+   (RpHAnimKeyFrameInterpolate's at 0x39c128 and 0x39c15c stay where the source has them). The sqrt.s is an asm
+   statement: RwMatrixRotate (0x3354b8) keeps combineOp's copy in its prologue and fills the axis test's delay slot
+   from the else arm, which ee-gcc's delay-slot filler only does when the root comes from an asm (with -ffast-math's
+   sqrtf it moves the copy into the slot); no other unit's matches change with it */
 #define rwSqrtMacro(_root, _input) \
     MACRO_START \
     { \
-        *(_root) = (RwReal)sqrtf(_input); \
+        RwReal _rwSqrtResult; \
+        __asm__("sqrt.s %0, %1" : "=f"(_rwSqrtResult) : "f"(_input)); \
+        *(_root) = _rwSqrtResult; \
     } \
     MACRO_STOP
 
