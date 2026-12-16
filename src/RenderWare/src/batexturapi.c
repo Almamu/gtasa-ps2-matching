@@ -197,54 +197,6 @@ RwTexDictionary *RwTexDictionarySetCurrent(RwTexDictionary *dict)
     return dict;
 }
 
-const RwTexDictionary *RwTexDictionaryForAllTextures(const RwTexDictionary *dict, RwTextureCallBack fpCallBack, void *pData)
-{
-    const RwLLLink *cur;
-    const RwLLLink *end;
-
-    end = rwLinkListGetTerminator(&dict->texturesInDict);
-    cur = rwLinkListGetFirstLLLink(&dict->texturesInDict);
-
-    while (cur != end)
-    {
-        const RwLLLink *next = rwLLLinkGetNext(cur);
-        RwTexture *texture = rwLLLinkGetData(cur, RwTexture, lInDictionary);
-
-        if (!fpCallBack(texture, pData))
-        {
-            break;
-        }
-
-        cur = next;
-    }
-
-    return dict;
-}
-
-RwBool RwTexDictionaryForAllTexDictionaries(RwTexDictionaryCallBack fpCallBack, void *pData)
-{
-    RwLLLink *cur;
-    RwLLLink *end;
-
-    end = rwLinkListGetTerminator(&RWTEXTUREGLOBAL(texDictList));
-    cur = rwLinkListGetFirstLLLink(&RWTEXTUREGLOBAL(texDictList));
-
-    while (cur != end)
-    {
-        RwLLLink *next = rwLLLinkGetNext(cur);
-        RwTexDictionary *dict = rwLLLinkGetData(cur, RwTexDictionary, lInInstance);
-
-        if (!fpCallBack(dict, pData))
-        {
-            break;
-        }
-
-        cur = next;
-    }
-
-    return TRUE;
-}
-
 RwInt32 RwTextureRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
                                 RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB)
 {
@@ -322,7 +274,7 @@ RwTexDictionary *RwTexDictionaryCreate(void)
     return dict;
 }
 
-static inline RwBool TextureDictionaryDestroy(RwTexDictionary *dict)
+static RwBool TextureDictionaryDestroy(RwTexDictionary *dict)
 {
     if (RWTEXTUREGLOBAL(currentTexDict) == dict)
     {
@@ -370,7 +322,7 @@ RwBool RwTextureDestroy(RwTexture *texture)
     return TRUE;
 }
 
-static inline RwTexture *TextureDictionaryAdd(RwTexDictionary *dict, RwTexture *texture)
+static RwTexture *TextureDictionaryAdd(RwTexDictionary *dict, RwTexture *texture)
 {
     if (texture->dict)
     {
@@ -429,9 +381,8 @@ RwTexture *TextureDefaultFind(const RwChar *name);
 RwBool TextureDefaultMipmapName(RwChar *name, RwChar *maskName, RwUInt8 mipLevel, RwInt32 format);
 extern RwRaster *TextureRasterDefaultBuildMipmaps(RwRaster *raster, RwImage *sourceImage);
 
-/* The callbacks are stored directly: the setters' code isn't called (0x00345FB8).
-   Near-miss: the game has RwTexDictionaryCreate inlined here (0x00345F2C), keeping texDictTKList's high half in $s2
-   for its two uses where this keeps the full address */
+/* The callbacks are stored directly: the setters' code isn't called (0x00345FB8). RwTexDictionaryCreate, defined
+   above, is inlined here (0x00345F2C) */
 void *_rwTextureOpen(void *instance, RwInt32 offset, RwInt32 size)
 {
     textureModule.globalsOffset = offset;
@@ -475,10 +426,10 @@ void *_rwTextureOpen(void *instance, RwInt32 offset, RwInt32 size)
     RWTEXTUREGLOBAL(mipmapGenerationFunc) = TextureRasterDefaultBuildMipmaps;
     RWTEXTUREGLOBAL(mipmapNameFunc) = TextureDefaultMipmapName;
 
-    RWTEXTUREGLOBAL(scratchMemSize) = 0;
     RWTEXTUREGLOBAL(mipmapping) = FALSE;
     RWTEXTUREGLOBAL(autoMipmapping) = FALSE;
     RWTEXTUREGLOBAL(scratchMem) = NULL;
+    RWTEXTUREGLOBAL(scratchMemSize) = 0;
 
     return instance;
 }
@@ -599,7 +550,7 @@ RwTexture *TextureDefaultFind(const RwChar *name)
 }
 
 
-static inline RwChar CalculateIndexCharacter(RwUInt8 mipLevel)
+static RwChar CalculateIndexCharacter(RwUInt8 mipLevel)
 {
     RwChar result;
 
@@ -639,7 +590,7 @@ RwBool TextureDefaultMipmapName(RwChar *name, RwChar *maskName, RwUInt8 mipLevel
     return TRUE;
 }
 
-static inline RwBool StringCompare(const RwChar *cpA, const RwChar *cpB)
+static RwBool StringCompare(const RwChar *cpA, const RwChar *cpB)
 {
     while (*cpA && *cpB)
     {
@@ -694,4 +645,54 @@ RwTexture *RwTexDictionaryFindNamedTexture(RwTexDictionary *dict, const RwChar *
     }
 
     return NULL;
+}
+
+/* Defined after RwTexDictionaryDestroy and _rwTextureClose, which call it (0x00346494, 0x00345D74): at the unit's -O3,
+   gcc would expand it into them if it came first, as it does RwTexDictionaryCreate into _rwTextureOpen */
+const RwTexDictionary *RwTexDictionaryForAllTextures(const RwTexDictionary *dict, RwTextureCallBack fpCallBack, void *pData)
+{
+    const RwLLLink *cur;
+    const RwLLLink *end;
+
+    end = rwLinkListGetTerminator(&dict->texturesInDict);
+    cur = rwLinkListGetFirstLLLink(&dict->texturesInDict);
+
+    while (cur != end)
+    {
+        const RwLLLink *next = rwLLLinkGetNext(cur);
+        RwTexture *texture = rwLLLinkGetData(cur, RwTexture, lInDictionary);
+
+        if (!fpCallBack(texture, pData))
+        {
+            break;
+        }
+
+        cur = next;
+    }
+
+    return dict;
+}
+
+RwBool RwTexDictionaryForAllTexDictionaries(RwTexDictionaryCallBack fpCallBack, void *pData)
+{
+    RwLLLink *cur;
+    RwLLLink *end;
+
+    end = rwLinkListGetTerminator(&RWTEXTUREGLOBAL(texDictList));
+    cur = rwLinkListGetFirstLLLink(&RWTEXTUREGLOBAL(texDictList));
+
+    while (cur != end)
+    {
+        RwLLLink *next = rwLLLinkGetNext(cur);
+        RwTexDictionary *dict = rwLLLinkGetData(cur, RwTexDictionary, lInInstance);
+
+        if (!fpCallBack(dict, pData))
+        {
+            break;
+        }
+
+        cur = next;
+    }
+
+    return TRUE;
 }

@@ -1,5 +1,6 @@
 src: src/RenderWare/plugin/matfx/sky2/matfxmaterial.cpp
 compiler: ee-gcc2.95.3-136
+flags: -O3
 matched:
 - MatFXMaterialDataClean__FP19rpMatFXMaterialData
 - RpMatFXMaterialGetBumpMapBumpedTexture__FPC10RpMaterial

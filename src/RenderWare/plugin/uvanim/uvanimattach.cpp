@@ -140,7 +140,7 @@ static RwStream *UVAnimWrite(RwStream *stream, RwInt32 binaryLength, const void 
     return stream;
 }
 
-/* UVAnimRead and RpMaterialSetUVAnim have it inlined and the game has no copy of its own; -finline-functions finds it
+/* UVAnimRead and RpMaterialSetUVAnim have it inlined and the game has no copy of its own; -O3's inlining finds it
    too large, so it is declared inline. TODO(#1439) */
 static inline RpUVAnimMaterialExtension *_rpUVAnimCreateConsistantMatrices(RpUVAnimMaterialExtension *matExt)
 {

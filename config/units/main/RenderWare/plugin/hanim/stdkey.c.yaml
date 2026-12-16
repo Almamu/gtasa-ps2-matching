@@ -1,6 +1,6 @@
 src: src/RenderWare/plugin/hanim/stdkey.c
 compiler: ee-gcc2.95.3-136
-flags: -O2 -fstrict-aliasing -ffast-math
+flags: -O3 -fstrict-aliasing -ffast-math
 matched:
 - RpHAnimKeyFrameAdd
 - RpHAnimKeyFrameApply

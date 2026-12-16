@@ -30,6 +30,8 @@ matched:
 - _rpSkinGetAlignedMatrixCache
 - func_00373708
 - func_00373D00
+- func_00373E30
+- func_003742A0
 - func_00374AC8
 - func_00374C20
 - func_00374CF0

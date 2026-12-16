@@ -1130,7 +1130,7 @@ void RpWorldSectorPS2AllLightingSetup(RxPS2AllPipeData *ps2AllPipeData)
 /* The default world sector object setup callback, which the world sector pipeline at 0x00604B50 installs: what
  * nodePS2All.h's RpWorldSectorPS2All* helpers do, in order. Name invented after them.
  * Writing the frustum test as the macro keeps inFrustum in a register (the original's is on the stack), hence the
- * call, which the unit's -finline-functions inlines. */
+ * call, which the unit's -O3 inlines. */
 RwBool RpWorldSectorPS2AllObjectSetupCallBack(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **transform)
 {
     RpWorldSector *sector = (RpWorldSector *)ps2AllPipeData->sourceObject;

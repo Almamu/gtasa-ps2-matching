@@ -1,6 +1,6 @@
 src: src/RenderWare/driver/common/palquantapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O2 -fstrict-aliasing -funroll-loops -freduce-all-givs
+flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
 - CalcNodeWeights
 - CountLeafs

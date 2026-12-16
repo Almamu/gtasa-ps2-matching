@@ -4,12 +4,13 @@
 #include <math.h>
 #include <string.h>
 
-/* The unit is built with -finline-functions (as RenderWare's release build was): gcc 2.95 then expands any small
-   function defined earlier in the file into its callers, and outputs the inlinable ones at the end of the object, which
-   is why RwImageCreate and the other small API functions sit after RwImageGammaCorrect in the executable. So the order
-   of definitions here is the original's where it matters: RwImageCreate, RwImageAllocatePixels, RwImageDestroy and
-   RwImageFreePixels come before RwImageApplyMask and RwImageStreamRead (which expand them), while RwImageSetGamma
-   comes after _rwImageOpen and RwImageCopy after RwImageApplyMask (which call them) */
+/* The unit is built at -O3 (as RenderWare's release build was; this gcc's -O3 is -O2 -finline-functions): gcc 2.95
+   then expands any small function defined earlier in the file into its callers, and outputs the inlinable ones at the
+   end of the object, which is why RwImageCreate and the other small API functions sit after RwImageGammaCorrect in
+   the executable. So the order of definitions here is the original's where it matters: RwImageCreate,
+   RwImageAllocatePixels, RwImageDestroy and RwImageFreePixels come before RwImageApplyMask and RwImageStreamRead
+   (which expand them), while RwImageSetGamma comes after _rwImageOpen and RwImageCopy after RwImageApplyMask (which
+   call them) */
 extern RwBool ImageConvertDepth(RwImage *destImage, const RwImage *sourceImage);
 extern RwImage *RwImageCopy(RwImage *destImage, const RwImage *sourceImage);
 extern RwBool RwImageSetGamma(RwReal gammaValue);

@@ -1,6 +1,6 @@
 src: src/RenderWare/tool/dict/rtdictschema.cpp
 compiler: ee-gcc2.95.3-136
-flags: -O2 -finline-functions -fstrict-aliasing -funroll-loops -freduce-all-givs
+flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
 - RtDictAddEntry__FP6RtDictPv
 - RtDictDestroy__FP6RtDict

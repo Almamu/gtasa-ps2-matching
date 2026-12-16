@@ -1,5 +1,6 @@
 src: src/RenderWare/driver/sky2/rastertex0.cpp
 compiler: ee-gcc2.95.3-136
+flags: -O3
 matched:
 - GetRasterMipTbp1__FP8RwRasterPUiT1
 - GetRasterMipTbp__FP8RwRasterPUiN31

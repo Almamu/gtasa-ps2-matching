@@ -1,5 +1,6 @@
 src: src/RenderWare/src/barasterapi.c
 compiler: ee-gcc2.95.3-136
+flags: -O3
 matched:
 - RwRasterClear
 - RwRasterClearRect

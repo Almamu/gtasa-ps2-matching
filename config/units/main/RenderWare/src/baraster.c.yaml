@@ -1,6 +1,6 @@
 src: src/RenderWare/src/baraster.c
 compiler: ee-gcc2.95.3-136
-flags: -O2 -fstrict-aliasing
+flags: -O3 -fstrict-aliasing
 matched:
 - RwRasterPushContext
 - RwRasterSubRaster

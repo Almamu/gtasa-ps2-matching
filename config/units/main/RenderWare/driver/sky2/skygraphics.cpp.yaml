@@ -1,5 +1,6 @@
 src: src/RenderWare/driver/sky2/skygraphics.cpp
 compiler: ee-gcc2.95.3-136
+flags: -O3
 matched:
 - DestroyGalleryRasters__Fv
 - ResumeGameGraphics__Fv

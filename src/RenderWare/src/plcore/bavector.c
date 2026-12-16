@@ -43,7 +43,7 @@ RwBool _rwVectorSetMultFn(rwVectorMultFn multPoint, rwVectorsMultFn multPoints, 
 /* The dispatch wrappers keep their register saves ahead of the dispatch and restore in save order (0x3390D0):
    the call sits in a do { } while (0) whose loop notes the post-reload scheduler doesn't cross. That's the form of
    RenderWare 3.6's MACRO_START/MACRO_STOP statements; which macro, if any, wrapped the dispatch is unknown.
-   TODO(#787): find the original form of the dispatch (this unit is plain -O2 -ffast-math, as _rwV3dNormalize shows) */
+   TODO(#787): find the original form of the dispatch (this unit is plain -O3 -ffast-math, as _rwV3dNormalize shows) */
 RwV3d *RwV3dTransformPoint(RwV3d *pointOut, const RwV3d *pointIn, const RwMatrix *matrix)
 {
     do

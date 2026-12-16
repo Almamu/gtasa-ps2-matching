@@ -9,6 +9,17 @@
    inlined into their callers (SkinFindMaxWeights' loop unrolled by two, the matrix copy by four), and the small
    callbacks come out after the API functions. The executable keeps no RCS id for it. */
 
+/* The stream readers' error exits, as a RenderWare 3.6 MACRO_START/MACRO_STOP statement macro: its loop note keeps
+   each return its own block where gcc would merge them, so the readers' shared return-NULL block is the one plain
+   `return NULL` left in each, where the original has it (0x00373EC8, 0x00374340). TODO(#1475): which exits the SDK
+   wrote with which form is inferred from the code (as RpWorldUnlock's, #1457), not known */
+#define RWRETURN(result) \
+    MACRO_START          \
+    {                    \
+        return (result); \
+    }                    \
+    MACRO_STOP
+
 extern RwInt32 D_00667B34;
 extern RwInt32 D_00667B38;
 extern RwFreeList D_0082A900;
@@ -395,8 +406,6 @@ RwStream *func_00373D00(RwStream *stream, RwInt32 binaryLength, const void *obje
 }
 
 /* SkinGeometryRead (name invented, from the PC build's rpskin.c) */
-/* Not matched yet: the same code as the original but for its alignment nops; the original's shared return-NULL block
-   follows a jump (the first SkinCreate's path to the indices' read), so its label is aligned, where gcc's isn't */
 RwStream *func_00373E30(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
                         RwInt32 sizeInObject)
 {
@@ -415,7 +424,7 @@ RwStream *func_00373E30(RwStream *stream, RwInt32 binaryLength, void *object, Rw
         RwStream *success;
 
         if (!RwStreamReadInt32(stream, (RwInt32 *)&skinInfo, sizeof(RwUInt32)))
-            return NULL;
+            RWRETURN(NULL);
 
         /* skinInfo packs the bone, used bone and weight counts a byte each */
         numBones = skinInfo & 0xFF;
@@ -435,10 +444,10 @@ RwStream *func_00373E30(RwStream *stream, RwInt32 binaryLength, void *object, Rw
         {
             skin = func_00373708(numVertices, numBones, numUsedBones, maxWeights, NULL, NULL, NULL);
             if (!skin)
-                return NULL;
+                RWRETURN(NULL);
 
             if (RwStreamRead(stream, skin->boneData.usedBoneList, numUsedBones) != numUsedBones)
-                return NULL;
+                RWRETURN(NULL);
         }
 
         {
@@ -447,11 +456,11 @@ RwStream *func_00373E30(RwStream *stream, RwInt32 binaryLength, void *object, Rw
             size = sizeof(RwUInt32) * numVertices;
             success = RwStreamReadInt32(stream, (RwInt32 *)skin->vertexMaps.matrixIndices, size);
             if (!success)
-                return NULL;
+                RWRETURN(NULL);
         }
 
         if (!RwStreamReadReal(stream, (RwReal *)skin->vertexMaps.matrixWeights, sizeof(RwMatrixWeights) * numVertices))
-            return NULL;
+            RWRETURN(NULL);
 
         if (!maxWeights)
         {
@@ -460,11 +469,11 @@ RwStream *func_00373E30(RwStream *stream, RwInt32 binaryLength, void *object, Rw
             for (i = 0; i < skin->boneData.numBones; i++)
             {
                 if (!RwStreamSkip(stream, sizeof(RwInt32)))
-                    return NULL;
+                    RWRETURN(NULL);
 
                 success = RwStreamReadReal(stream, (RwReal *)&skin->boneData.invBoneToSkinMat[i], sizeof(RwMatrix));
                 if (!success)
-                    return NULL;
+                    RWRETURN(NULL);
             }
 
             SkinFindMaxWeights(skin, skin->vertexMaps.matrixWeights, numVertices);
@@ -477,10 +486,10 @@ RwStream *func_00373E30(RwStream *stream, RwInt32 binaryLength, void *object, Rw
 
             if (!RwStreamReadReal(stream, (RwReal *)skin->boneData.invBoneToSkinMat,
                                   sizeof(RwMatrix) * skin->boneData.numBones))
-                return NULL;
+                RWRETURN(NULL);
 
             if (!_rpSkinSplitDataStreamRead(stream, skin))
-                return NULL;
+                RWRETURN(NULL);
         }
 
         RpSkinGeometrySetSkin(geometry, skin);
@@ -488,7 +497,7 @@ RwStream *func_00373E30(RwStream *stream, RwInt32 binaryLength, void *object, Rw
     else
     {
         if (!_rpSkinGeometryNativeRead(stream, geometry))
-            return NULL;
+            RWRETURN(NULL);
     }
 
     return stream;
@@ -528,8 +537,6 @@ RwInt32 SkinGeometrySize(const void *object, RwInt32 offset, RwInt32 bytes)
 }
 
 /* SkinAtomicRead (name invented, from the PC build's rpskin.c) */
-/* Not matched yet: the same code as the original, but its shared return-NULL block sits after the weights' read,
-   where gcc puts it after the then-branch */
 RwStream *func_003742A0(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
                         RwInt32 sizeInObject)
 {
@@ -550,17 +557,17 @@ RwStream *func_003742A0(RwStream *stream, RwInt32 binaryLength, void *object, Rw
         RwUInt32 iBone;
 
         if (!RwStreamReadInt32(stream, (RwInt32 *)&numBones, sizeof(RwInt32)))
-            return NULL;
+            RWRETURN(NULL);
 
         numVertices = RpGeometryGetNumVertices(geometry);
 
         skin = func_00373708(numVertices, numBones, numBones, rpSKINMAXWEIGHTS, NULL, NULL, NULL);
 
         if (!RwStreamSkip(stream, sizeof(RwInt32)))
-            return NULL;
+            RWRETURN(NULL);
 
         if (!RwStreamReadInt32(stream, (RwInt32 *)skin->vertexMaps.matrixIndices, sizeof(RwUInt32) * numVertices))
-            return NULL;
+            RWRETURN(NULL);
 
         if (!RwStreamReadReal(stream, (RwReal *)skin->vertexMaps.matrixWeights, sizeof(RwMatrixWeights) * numVertices))
             return NULL;
@@ -568,11 +575,11 @@ RwStream *func_003742A0(RwStream *stream, RwInt32 binaryLength, void *object, Rw
         for (iBone = 0; iBone < skin->boneData.numBones; iBone++)
         {
             if (!RwStreamSkip(stream, sizeof(RwInt32) * 3))
-                return NULL;
+                RWRETURN(NULL);
 
             success = RwStreamReadReal(stream, (RwReal *)&skin->boneData.invBoneToSkinMat[iBone], sizeof(RwMatrix));
             if (!success)
-                return NULL;
+                RWRETURN(NULL);
         }
 
         SkinFindMaxWeights(skin, skin->vertexMaps.matrixWeights, numVertices);
@@ -585,7 +592,7 @@ RwStream *func_003742A0(RwStream *stream, RwInt32 binaryLength, void *object, Rw
     {
         success = RwStreamSkip(stream, sizeInObject);
         if (!success)
-            return NULL;
+            RWRETURN(NULL);
     }
 
     return stream;
