@@ -3,9 +3,11 @@ compiler: ee-gcc2.95.3-136
 flags: -O3 -ffast-math -fstrict-aliasing -fmove-all-movables
 matched:
 - RxNodeDefinitionGetPS2Atomic
+- RxPS2AllDefaultAtomicSetup
 - RxPS2AtomicSetMaterialPipeline
 - RxPS2AtomicSetSetupCallback
 - func_003919A0
 - func_00391A20
+- func_00391AD8
 - func_00391EE0
 - func_00392248

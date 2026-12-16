@@ -154,6 +154,134 @@ RxPipelineNode *func_003919A0(RxPipelineNode *node, RwUInt32 vifOffset)
     return node;
 }
 
+/* rpLIGHT* subtypes (rpworld.h) */
+#define rpNALIGHTTYPE 0
+#define rpLIGHTDIRECTIONAL 1
+#define rpLIGHTAMBIENT 2
+#define rpLIGHTPOINT 0x80
+#define rpLIGHTSPOT 0x81
+#define rpLIGHTSPOTSOFT 0x82
+
+/* The lights' packet (the game's DefaultPipelinePS2.cpp writes it too) */
+extern RwReal *gLightingPacketCursor;
+extern RwUInt32 gLightingPacketQuadwordCount;
+
+/* Adds a light to the lights' packet: the object's inverse matrix (or the identity) with its scales before the first
+ * one, then the light's colour and type, and the direction, position and radius, or both and the cone, its type uses;
+ * the packet holds 124 quadwords. The switch has the no-light type's case of its own (the game tests it, 0x00391D38).
+ * Name invented. */
+void func_00391AD8(RpLight *light, const RwMatrix *matrix, RwReal scale, RwReal w)
+{
+    RwUInt32 type = RpLightGetType(light);
+    RwFrame *frame = RpLightGetFrame(light);
+    const RwRGBAReal *colour = RpLightGetColor(light);
+
+    if (gLightingPacketQuadwordCount < 0x7C)
+    {
+        const RwV3d *pos, *at;
+
+        if (gLightingPacketQuadwordCount == 0)
+        {
+            if (matrix)
+            {
+                *gLightingPacketCursor++ = matrix->right.x;
+                *gLightingPacketCursor++ = matrix->right.y;
+                *gLightingPacketCursor++ = matrix->right.z;
+                *gLightingPacketCursor++ = scale;
+                *gLightingPacketCursor++ = matrix->up.x;
+                *gLightingPacketCursor++ = matrix->up.y;
+                *gLightingPacketCursor++ = matrix->up.z;
+                *gLightingPacketCursor++ = scale;
+                *gLightingPacketCursor++ = matrix->at.x;
+                *gLightingPacketCursor++ = matrix->at.y;
+                *gLightingPacketCursor++ = matrix->at.z;
+                *gLightingPacketCursor++ = scale;
+                *gLightingPacketCursor++ = matrix->pos.x;
+                *gLightingPacketCursor++ = matrix->pos.y;
+                *gLightingPacketCursor++ = matrix->pos.z;
+                *gLightingPacketCursor++ = w;
+            }
+            else
+            {
+                *gLightingPacketCursor++ = 1.0f;
+                *gLightingPacketCursor++ = 0.0f;
+                *gLightingPacketCursor++ = 0.0f;
+                *gLightingPacketCursor++ = scale;
+                *gLightingPacketCursor++ = 0.0f;
+                *gLightingPacketCursor++ = 1.0f;
+                *gLightingPacketCursor++ = 0.0f;
+                *gLightingPacketCursor++ = scale;
+                *gLightingPacketCursor++ = 0.0f;
+                *gLightingPacketCursor++ = 0.0f;
+                *gLightingPacketCursor++ = 1.0f;
+                *gLightingPacketCursor++ = scale;
+                *gLightingPacketCursor++ = 0.0f;
+                *gLightingPacketCursor++ = 0.0f;
+                *gLightingPacketCursor++ = 0.0f;
+                *gLightingPacketCursor++ = w;
+            }
+            gLightingPacketQuadwordCount += 4;
+        }
+
+        if (frame)
+        {
+            RwMatrix *ltm = RwFrameGetLTM(frame);
+
+            at = &ltm->at;
+            pos = &ltm->pos;
+        }
+        else
+        {
+            pos = NULL;
+            at = NULL;
+        }
+
+        gLightingPacketCursor[0] = colour->red;
+        gLightingPacketCursor[1] = colour->green;
+        gLightingPacketCursor[2] = colour->blue;
+        ((RwUInt32 *)gLightingPacketCursor)[3] = type;
+
+        switch (type)
+        {
+            case rpNALIGHTTYPE:
+                break;
+            case rpLIGHTDIRECTIONAL:
+                gLightingPacketCursor += 4;
+                *gLightingPacketCursor++ = at->x;
+                *gLightingPacketCursor++ = at->y;
+                *gLightingPacketCursor++ = at->z;
+                *gLightingPacketCursor++ = 0.0f;
+                gLightingPacketQuadwordCount += 2;
+                break;
+            case rpLIGHTAMBIENT:
+                gLightingPacketCursor += 4;
+                gLightingPacketQuadwordCount += 1;
+                break;
+            case rpLIGHTPOINT:
+                gLightingPacketCursor += 4;
+                *gLightingPacketCursor++ = pos->x;
+                *gLightingPacketCursor++ = pos->y;
+                *gLightingPacketCursor++ = pos->z;
+                *gLightingPacketCursor++ = light->radius;
+                gLightingPacketQuadwordCount += 2;
+                break;
+            case rpLIGHTSPOT:
+            case rpLIGHTSPOTSOFT:
+                gLightingPacketCursor += 4;
+                *gLightingPacketCursor++ = pos->x;
+                *gLightingPacketCursor++ = pos->y;
+                *gLightingPacketCursor++ = pos->z;
+                *gLightingPacketCursor++ = light->radius;
+                *gLightingPacketCursor++ = at->x;
+                *gLightingPacketCursor++ = at->y;
+                *gLightingPacketCursor++ = at->z;
+                *gLightingPacketCursor++ = light->minusCosAngle;
+                gLightingPacketQuadwordCount += 3;
+                break;
+        }
+    }
+}
+
 /* RenderWare's PS2All pipeline data (nodePS2All.h), as ps2allmaterial.c has it */
 typedef struct rwPS2AllPipeData
 {
@@ -246,10 +374,6 @@ RwBool func_00393E18(RxPS2AllPipeData *ps2AllPipeData)
     SkyMeshTestMeshIDMacro(ps2AllPipeData);
     return TRUE;
 }
-
-/* The lights' packet (the game's DefaultPipelinePS2.cpp writes it too) */
-extern RwReal *gLightingPacketCursor;
-extern RwUInt32 gLightingPacketQuadwordCount;
 
 /* Writes a light transform's matrix to the lights' packet, a row at a time with the scale after each and the
  * translation's w last; no matrix means no lights. The writes are a statement of their own: the game aligns the else
@@ -410,7 +534,6 @@ extern RwUInt8 D_00667AC0;
 extern RwMeshCache **func_0038FD98(RwMeshCache **meshCache, RwUInt32 numMeshes);
 extern const RwSphere *func_00377A48(RpAtomic *atomic);
 extern RpLight *SkyAddAtomicLight(RpLight *light, void *data);
-extern void func_00391AD8(RpLight *light, const RwMatrix *matrix, RwReal firstScale, RwReal secondScale);
 extern RwBool _rpWorldForAllGlobalLights(RpLightCallBack callBack, void *data);
 
 typedef enum SkyFrustumTestResult
@@ -520,7 +643,6 @@ typedef struct RpLightTie
 #define RpAtomicPS2AllPrimTypeTransTypeSetupMacro(_p2apd, _inFrustum)                              \
     do                                                                                             \
     {                                                                                              \
-        SkyFrustumTestResult _inF = (_inFrustum);                                                  \
         RwUInt32 _flags = (_p2apd)->meshHeader->flags;                                             \
                                                                                                    \
         if ((_flags & 1) == 1)                                                                     \
@@ -549,16 +671,13 @@ typedef struct RpLightTie
             (_p2apd)->transType = D_00667AC0 | 0x14;                                               \
         }                                                                                          \
                                                                                                    \
-        if (_inF != SKYFRUSTUMINSIDE)                                                              \
+        if ((_inFrustum) != SKYFRUSTUMINSIDE)                                                      \
             (_p2apd)->transType |= 2;                                                              \
     } while (0)
 
 #define RpAtomicPS2AllMatModulateSetupMacro(_atomic, _p2apd)                                       \
-    do                                                                                             \
-    {                                                                                              \
-        (_p2apd)->matModulate =                                                                    \
-            (RpGeometryGetFlags(RpAtomicGetGeometry(_atomic)) & rpGEOMETRYMODULATEMATERIALCOLOR) != 0; \
-    } while (0)
+    ((_p2apd)->matModulate =                                                                       \
+         (RpGeometryGetFlags(RpAtomicGetGeometry(_atomic)) & rpGEOMETRYMODULATEMATERIALCOLOR) ? TRUE : FALSE)
 
 /* The atomic's lighting: the world's global lights, then each local light of the sectors the atomic is in that reaches
  * its bounding sphere, once each (RWSRCGLOBAL(lightFrame)), as RenderWare's other drivers light an atomic. Name
@@ -580,20 +699,24 @@ typedef struct RpLightTie
             RwMatrixInvert(&_lighting.matrix, _ltm);                                               \
             if ((rwMatrixGetFlags(_ltm) & rwMATRIXTYPEMASK) == rwMATRIXTYPEORTHONORMAL)            \
             {                                                                                      \
-                _lighting.secondScale = 1.0f;                                                      \
                 _lighting.firstScale = 1.0f;                                                       \
+                _lighting.secondScale = 1.0f;                                                      \
             }                                                                                      \
             else                                                                                   \
             {                                                                                      \
                 RwReal _length2 = RwV3dDotProduct(&_lighting.matrix.at, &_lighting.matrix.at);     \
                 RwReal _length;                                                                    \
                                                                                                    \
-                rwSqrtMacro(&_length, _length2);                                                   \
-                _lighting.firstScale = _length;                                                    \
-                if (_length > 0.0f)                                                                \
-                    _lighting.secondScale = 1.0f / _length;                                        \
-                else                                                                               \
-                    _lighting.secondScale = _length;                                               \
+                MACRO_START                                                                        \
+                {                                                                                  \
+                    rwSqrtMacro(&_length, _length2);                                               \
+                    _lighting.firstScale = _length;                                                \
+                    if (_length > 0.0f)                                                            \
+                        _lighting.secondScale = 1.0f / _length;                                    \
+                    else                                                                           \
+                        _lighting.secondScale = _length;                                           \
+                }                                                                                  \
+                MACRO_STOP;                                                                        \
             }                                                                                      \
             _lighting.surfaceProps =                                                               \
                 &((const RpMesh *)((const RwUInt8 *)(_geometry->mesh + 1) +                        \
@@ -650,9 +773,15 @@ static void SkyAtomicPS2AllFrustumTest(RpAtomic *atomic, SkyFrustumTestResult *i
     RpAtomicPS2AllFrustumTestMacro(atomic, inFrustum);
 }
 
+/* The primitive and transform type setup as a function (inlined) too: the game reads inFrustum, the argument, before
+ * the mesh header's tests (0x0039258C). Name invented. */
+static void SkyAtomicPS2AllPrimTypeTransTypeSetup(RxPS2AllPipeData *ps2AllPipeData, SkyFrustumTestResult inFrustum)
+{
+    RpAtomicPS2AllPrimTypeTransTypeSetupMacro(ps2AllPipeData, inFrustum);
+}
+
 /* The default atomic object setup callback (name invented): nodePS2All.h's helpers in order, the instance test and
- * the lighting as calls. Near-miss: the primitive type's tests from 0x0039257C on take other delay slots and
- * registers (the game loads inFrustum into $a1, this into $a0); the first 136 instructions are the game's. */
+ * the lighting as calls */
 RwBool RxPS2AllDefaultAtomicSetup(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **transform)
 {
     RpAtomic *atomic = (RpAtomic *)ps2AllPipeData->sourceObject;
@@ -664,17 +793,52 @@ RwBool RxPS2AllDefaultAtomicSetup(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **t
     RpAtomicPS2AllClearMacro(atomic);
     RpAtomicPS2AllTransformSetupMacro(atomic, transform);
     SkyAtomicPS2AllFrustumTest(atomic, &inFrustum);
-    RpAtomicPS2AllPrimTypeTransTypeSetupMacro(ps2AllPipeData, inFrustum);
+    SkyAtomicPS2AllPrimTypeTransTypeSetup(ps2AllPipeData, inFrustum);
     RpAtomicPS2AllMatModulateSetupMacro(atomic, ps2AllPipeData);
     func_00391FF8(ps2AllPipeData);
 
     return TRUE;
 }
 
-/* RpAtomicPS2AllLightingSetup (name invented): the local lights' SkyAddAtomicLight is inlined (0x003921E4).
- * Near-miss, as skinsky2.c's copy: the game lays the reciprocal scale's block out before the scale's square root
- * (0x00392090), and stores the orthonormal case's second scale first (0x00392084); the rest is the game's. */
+/* RpAtomicPS2AllLightingSetup (name invented): the local lights' SkyAddAtomicLight is inlined (0x003921E4). The
+ * scales are a statement of their own: the game lays the reciprocal's block out before the square root's
+ * (0x00392090), what gcc does with an if-else in a do-while. Near-miss: the game keeps the root in $f2 and the zero in
+ * $f1 (0x003920C0-0x003920C8), $f1 and $f0 here; the rest is the game's. */
 void func_00391FF8(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpAtomicPS2AllLightingSetupMacro(ps2AllPipeData);
+}
+
+/* PS2AllMat.csl's private data, the start of it (ps2allmaterial.c has it all) */
+typedef struct SkyMaterialNodeData
+{
+    void *preInstance;
+    void *allocate;
+    void *instance;
+    void *bridge;
+    void *postMesh;
+    RwUInt32 vuDataSize;
+    const void **vifPrograms;
+    RwUInt32 numVifPrograms;
+} SkyMaterialNodeData;
+
+#include "../../world/pipe/p2/sky2/ps2allbridge.h"
+
+/* The default material bridge (RenderWare's, name invented): nodePS2All.h's statements in order, a fifteen quadword
+ * header and one extra. Near-miss: the second zero quadword of an untextured mesh goes through $v1 in the game
+ * (0x00392C60), $v0 here; the rest is the game's. */
+RwBool func_00392750(RxPS2AllPipeData *ps2AllPipeData)
+{
+    RpMeshPS2AllAsyncTextureUploadMacro(ps2AllPipeData);
+    RpMeshPS2AllSyncTextureUploadMacro(ps2AllPipeData);
+    RpMeshPS2AllStartVIFUploadsMacro(0xF, 1);
+    RpMeshPS2AllGIFTagUploadMacro(ps2AllPipeData);
+    RpMeshPS2AllMatColUploadMacro(ps2AllPipeData);
+    RpMeshPS2AllSurfPropsUploadMacro(ps2AllPipeData);
+    RpMeshPS2AllClipInfoUploadMacro(ps2AllPipeData);
+    RpMeshPS2AllTextureStateUploadMacro(ps2AllPipeData);
+    RpMeshPS2AllVU1CodeIndexSetupMacro(ps2AllPipeData);
+    RpMeshPS2AllVU1CodeUploadMacro(ps2AllPipeData);
+    RpMeshPS2AllEndVIFUploadsMacro(ps2AllPipeData);
+    return TRUE;
 }

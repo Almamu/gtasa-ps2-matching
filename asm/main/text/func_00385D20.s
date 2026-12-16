@@ -25,19 +25,19 @@ glabel func_00385D20
     /* 285ED0 00385D50 409C1634 */  ori        $s6, $zero, 0x9C40
     /* 285ED4 00385D54 0000BFFF */  sd         $ra, 0x0($sp)
     /* 285ED8 00385D58 2D980000 */  daddu      $s3, $zero, $zero
-    /* 285EDC 00385D5C 58200E0C */  jal        func_00388160
+    /* 285EDC 00385D5C 58200E0C */  jal        RpTriStripPolygonFollowStrip
     /* 285EE0 00385D60 300054AE */   sw        $s4, 0x30($s2)
     /* 285EE4 00385D64 2D884000 */  daddu      $s1, $v0, $zero
     /* 285EE8 00385D68 0C002012 */  beqz       $s1, .L00385D9C
     /* 285EEC 00385D6C 2D202002 */   daddu     $a0, $s1, $zero
     /* 285EF0 00385D70 300034AE */  sw         $s4, 0x30($s1)
-    /* 285EF4 00385D74 58200E0C */  jal        func_00388160
+    /* 285EF4 00385D74 58200E0C */  jal        RpTriStripPolygonFollowStrip
     /* 285EF8 00385D78 2D284002 */   daddu     $a1, $s2, $zero
     /* 285EFC 00385D7C 2D804000 */  daddu      $s0, $v0, $zero
     /* 285F00 00385D80 07000012 */  beqz       $s0, .L00385DA0
     /* 285F04 00385D84 2D200002 */   daddu     $a0, $s0, $zero
     /* 285F08 00385D88 300014AE */  sw         $s4, 0x30($s0)
-    /* 285F0C 00385D8C 58200E0C */  jal        func_00388160
+    /* 285F0C 00385D8C 58200E0C */  jal        RpTriStripPolygonFollowStrip
     /* 285F10 00385D90 2D282002 */   daddu     $a1, $s1, $zero
     /* 285F14 00385D94 03000010 */  b          .L00385DA4
     /* 285F18 00385D98 2D504000 */   daddu     $t2, $v0, $zero
@@ -154,7 +154,7 @@ glabel func_00385D20
     /* 28608C 00385F0C 2D880002 */  daddu      $s1, $s0, $zero
     /* 286090 00385F10 2D804001 */  daddu      $s0, $t2, $zero
     /* 286094 00385F14 2D282002 */  daddu      $a1, $s1, $zero
-    /* 286098 00385F18 58200E0C */  jal        func_00388160
+    /* 286098 00385F18 58200E0C */  jal        RpTriStripPolygonFollowStrip
     /* 28609C 00385F1C 2D200002 */   daddu     $a0, $s0, $zero
     /* 2860A0 00385F20 2D504000 */  daddu      $t2, $v0, $zero
     /* 2860A4 00385F24 A2FF4055 */  bnel       $t2, $zero, .L00385DB0

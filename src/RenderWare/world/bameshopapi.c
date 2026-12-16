@@ -352,3 +352,182 @@ RpMeshHeader *_rpMeshOptimise(RpBuildMesh *mesh, RwUInt32 flags)
 
     return NULL;
 }
+
+/* The tri-stripper's polygons and edges (RenderWare's RpTriStripPolygon and RpTriStripEdge, laid out as the code
+ * uses them: an edge's polygons at 0x10/0x14 and its strip flag at 0x1C, a polygon's edge count at 0x18 and edges
+ * from 0x1C; the members in between are guessed) */
+typedef struct RpTriStripPolygon RpTriStripPolygon;
+typedef struct RpTriStripEdge RpTriStripEdge;
+
+struct RpTriStripEdge
+{
+    RwLLLink inEdgeList;
+    RwLLLink inMeshList;
+    RpTriStripPolygon *poly1;
+    RpTriStripPolygon *poly2;
+    RwUInt16 vert1;
+    RwUInt16 vert2;
+    RwBool strip;
+};
+
+struct RpTriStripPolygon
+{
+    RwLLLink inEndLink;
+    RwLLLink inUsedLink;
+    RpTriStripPolygon *testing;
+    RwUInt32 pad14;
+    RwUInt32 numEdges;
+    RpTriStripEdge *edges[3];
+};
+
+/* RpTriStripPolygonFollowStrip: the polygon after curr in its strip, coming from prev (RenderWare's API name) */
+RpTriStripPolygon *RpTriStripPolygonFollowStrip(RpTriStripPolygon *curr, RpTriStripPolygon *prev)
+{
+    RwUInt32 i;
+    RpTriStripPolygon *next = NULL;
+
+    for (i = 0; i < curr->numEdges; i++)
+    {
+        if (curr->edges[i]->strip && prev != curr->edges[i]->poly1 && prev != curr->edges[i]->poly2)
+        {
+            next = curr == curr->edges[i]->poly1 ? curr->edges[i]->poly2 : curr->edges[i]->poly1;
+            break;
+        }
+    }
+
+    return next;
+}
+
+/* The default tri-stripper's triangles (invented names; laid out as the code uses them): each with its three edges,
+ * the links of the list of triangles with as many free neighbours (numFree) and its used and strip end flags; an
+ * edge holds the triangles on either side at 0x4/0x8 */
+typedef struct SkyStripPoly SkyStripPoly;
+typedef struct SkyStripEdge
+{
+    RwUInt32 pad0;
+    SkyStripPoly *poly[2];
+} SkyStripEdge;
+
+struct SkyStripPoly
+{
+    RwUInt32 pad0;
+    SkyStripEdge *edges[3];
+    SkyStripPoly *next;
+    SkyStripPoly *prev;
+    RwBool used;
+    RwBool end;
+    RwUInt8 numFree;
+};
+
+/* Takes a triangle out of its free-neighbour list */
+#define SkyStripPolyUnlinkMacro(_poly, _lists)                                                                        \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        if ((_lists)[(_poly)->numFree] == (_poly))                                                                     \
+        {                                                                                                              \
+            (_lists)[(_poly)->numFree] = (_poly)->next;                                                                \
+            if ((_lists)[(_poly)->numFree])                                                                            \
+                (_lists)[(_poly)->numFree]->prev = NULL;                                                               \
+        }                                                                                                              \
+        else                                                                                                           \
+        {                                                                                                              \
+            if ((_poly)->next)                                                                                         \
+                (_poly)->next->prev = (_poly)->prev;                                                                   \
+            if ((_poly)->prev)                                                                                         \
+                (_poly)->prev->next = (_poly)->next;                                                                   \
+        }                                                                                                              \
+    }                                                                                                                  \
+    MACRO_STOP
+
+/* Uses a triangle in a strip that is long enough (four or more), or marks a short strip's triangle as an end: each
+ * unused neighbour has one free neighbour less and moves to the front of that list. Name invented. Near-miss: the game
+ * loads the used flag's TRUE on its own (0x00380630) where this shares the end flag's (0x00380624); the rest is the
+ * game's. */
+void func_00380618(SkyStripPoly *poly, SkyStripPoly **lists, RwInt32 length)
+{
+    RwUInt8 i;
+
+    if (length < 4)
+    {
+        poly->end = TRUE;
+        return;
+    }
+
+    poly->used = TRUE;
+    SkyStripPolyUnlinkMacro(poly, lists);
+
+    for (i = 0; i < 3; i++)
+    {
+        SkyStripPoly *other = NULL;
+
+        if (poly->edges[i]->poly[0] && poly->edges[i]->poly[0] != poly && !poly->edges[i]->poly[0]->used)
+            other = poly->edges[i]->poly[0];
+        else if (poly->edges[i]->poly[1] && !poly->edges[i]->poly[1]->used)
+            other = poly->edges[i]->poly[1];
+
+        if (other)
+        {
+            SkyStripPolyUnlinkMacro(other, lists);
+            other->numFree--;
+            other->next = lists[other->numFree];
+            if (other->next)
+                other->next->prev = other;
+            lists[other->numFree] = other;
+            other->prev = NULL;
+        }
+    }
+}
+
+/* The tri-strip mesh's start (RenderWare's RpTriStripMesh: the list of polygons that end a strip at 0x4) and a tunnel,
+ * a path of alternately strip and non-strip edges and the polygons along it (invented layout: its length, edges and
+ * polygons at 0x0, 0x8 and 0xC) */
+typedef struct RpTriStripMesh
+{
+    RwUInt32 numPolygons;
+    RwLinkList polygonEndList;
+} RpTriStripMesh;
+
+typedef struct SkyTriStripTunnel
+{
+    RwUInt32 length;
+    RwUInt32 pad4;
+    RpTriStripEdge **edges;
+    RpTriStripPolygon **polygons;
+} SkyTriStripTunnel;
+
+/* Flips a tunnel's edges in and out of the strips, then puts the polygons along it with fewer than two strip edges in
+ * the mesh's end list and takes the others out of it. Name invented. Near-miss: registers only, the game counts the
+ * first loop in $a3 and walks the edges in $a2, and keeps the polygon index in $v1, setting it again from i + 1 on each
+ * path (0x00383554-0x0038359C); the rest is the game's. */
+void func_00383410(RpTriStripMesh *mesh, SkyTriStripTunnel *tunnel)
+{
+    RwUInt32 i;
+
+    for (i = 0; i < tunnel->length; i++)
+        tunnel->edges[i]->strip = !tunnel->edges[i]->strip;
+
+    for (i = 0; i <= tunnel->length; i++)
+    {
+        RpTriStripPolygon *poly = tunnel->polygons[i];
+        RwUInt32 j, numStripEdges = 0;
+
+        for (j = 0; j < poly->numEdges; j++)
+        {
+            if (poly->edges[j]->strip)
+                numStripEdges++;
+        }
+
+        if (rwLLLinkAttached(&poly->inEndLink))
+        {
+            if (numStripEdges >= 2)
+            {
+                rwLinkListRemoveLLLink(&poly->inEndLink);
+                rwLLLinkInitialize(&poly->inEndLink);
+            }
+        }
+        else if (numStripEdges < 2)
+        {
+            rwLinkListAddLLLink(&mesh->polygonEndList, &poly->inEndLink);
+        }
+    }
+}

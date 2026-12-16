@@ -489,7 +489,7 @@ glabel func_00386188
   .L003867EC:
     /* 28696C 003867EC 2D280000 */  daddu      $a1, $zero, $zero
     /* 286970 003867F0 2D200002 */  daddu      $a0, $s0, $zero
-    /* 286974 003867F4 58200E0C */  jal        func_00388160
+    /* 286974 003867F4 58200E0C */  jal        RpTriStripPolygonFollowStrip
     /* 286978 003867F8 2D900000 */   daddu     $s2, $zero, $zero
     /* 28697C 003867FC 08004010 */  beqz       $v0, .L00386820
     /* 286980 00386800 00000000 */   nop
@@ -497,7 +497,7 @@ glabel func_00386188
   .L00386808:
     /* 286988 00386808 2D804000 */  daddu      $s0, $v0, $zero
     /* 28698C 0038680C 2D284002 */  daddu      $a1, $s2, $zero
-    /* 286990 00386810 58200E0C */  jal        func_00388160
+    /* 286990 00386810 58200E0C */  jal        RpTriStripPolygonFollowStrip
     /* 286994 00386814 2D200002 */   daddu     $a0, $s0, $zero
     /* 286998 00386818 FBFF4054 */  bnel       $v0, $zero, .L00386808
     /* 28699C 0038681C 2D900002 */   daddu     $s2, $s0, $zero
@@ -1277,7 +1277,7 @@ glabel func_00386188
     /* 2873F0 00387270 2D804002 */  daddu      $s0, $s2, $zero
     /* 2873F4 00387274 05000012 */  beqz       $s0, .L0038728C
     /* 2873F8 00387278 2D284000 */   daddu     $a1, $v0, $zero
-    /* 2873FC 0038727C 58200E0C */  jal        func_00388160
+    /* 2873FC 0038727C 58200E0C */  jal        RpTriStripPolygonFollowStrip
     /* 287400 00387280 2D200002 */   daddu     $a0, $s0, $zero
     /* 287404 00387284 02000010 */  b          .L00387290
     /* 287408 00387288 2D904000 */   daddu     $s2, $v0, $zero
