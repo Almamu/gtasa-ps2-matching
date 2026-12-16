@@ -125,20 +125,6 @@ RpGeometry *RpGeometryForAllMaterials(RpGeometry *geometry, RpMaterialCallBack f
     return geometry;
 }
 
-RpGeometry *RpGeometryLock(RpGeometry *geometry, RwInt32 lockMode)
-{
-    geometry->lockedSinceLastInst |= lockMode;
-    if (lockMode & rpGEOMETRYLOCKPOLYGONS)
-    {
-        if (geometry->mesh)
-        {
-            _rpMeshDestroy(geometry->mesh);
-            geometry->mesh = NULL;
-        }
-    }
-    return geometry;
-}
-
 /* RpGeometryForAllMeshes retains the symbol already used by the ADC plugin. */
 RpGeometry *func_0037C9A8(RpGeometry *geometry, RpMeshCallBack callback, void *data)
 {
@@ -336,4 +322,19 @@ RwBool RpGeometryDestroy(RpGeometry *geometry)
     }
 
     return TRUE;
+}
+
+/* after RpGeometryTransform and RpGeometryDestroy, which call it rather than inline it (0x37c56c, 0x37ca2c) */
+RpGeometry *RpGeometryLock(RpGeometry *geometry, RwInt32 lockMode)
+{
+    geometry->lockedSinceLastInst |= lockMode;
+    if (lockMode & rpGEOMETRYLOCKPOLYGONS)
+    {
+        if (geometry->mesh)
+        {
+            _rpMeshDestroy(geometry->mesh);
+            geometry->mesh = NULL;
+        }
+    }
+    return geometry;
 }

@@ -578,37 +578,6 @@ RpWorld *RpWorldForAllMaterials(RpWorld *world, RpMaterialCallBack fpCallBack, v
     return world;
 }
 
-RpWorld *RpWorldForAllWorldSectors(RpWorld *world, RpWorldSectorCallBack fpCallBack, void *pData)
-{
-    RpSector *spaStack[rpWORLDMAXBSPDEPTH];
-    RwInt32 nStack = 0;
-    RpSector *spSect;
-
-    spSect = world->rootSector;
-
-    do
-    {
-        if (spSect->type < 0)
-        {
-            if (!fpCallBack((RpWorldSector *)spSect, pData))
-            {
-                return world;
-            }
-
-            spSect = spaStack[nStack--];
-        }
-        else
-        {
-            RpPlaneSector *pspPlane = (RpPlaneSector *)spSect;
-
-            spSect = pspPlane->leftSubTree;
-            spaStack[++nStack] = pspPlane->rightSubTree;
-        }
-    } while (nStack >= 0);
-
-    return world;
-}
-
 RpWorld *RpWorldForAllLights(RpWorld *world, RpLightCallBack fpCallBack, void *pData)
 {
     RwLLLink *cur, *next, *term;
@@ -746,6 +715,39 @@ RwBool RpWorldInstance(RpWorld *world)
     world->flags = (world->flags & ~rpWORLDNATIVEINSTANCE) | rpWORLDNATIVE;
 
     return TRUE;
+}
+
+/* defined after RpWorldSectorGetWorld and RpWorldInstance, which call it rather than inline it (0x38a1a4,
+   0x38a0bc) */
+RpWorld *RpWorldForAllWorldSectors(RpWorld *world, RpWorldSectorCallBack fpCallBack, void *pData)
+{
+    RpSector *spaStack[rpWORLDMAXBSPDEPTH];
+    RwInt32 nStack = 0;
+    RpSector *spSect;
+
+    spSect = world->rootSector;
+
+    do
+    {
+        if (spSect->type < 0)
+        {
+            if (!fpCallBack((RpWorldSector *)spSect, pData))
+            {
+                return world;
+            }
+
+            spSect = spaStack[nStack--];
+        }
+        else
+        {
+            RpPlaneSector *pspPlane = (RpPlaneSector *)spSect;
+
+            spSect = pspPlane->leftSubTree;
+            spaStack[++nStack] = pspPlane->rightSubTree;
+        }
+    } while (nStack >= 0);
+
+    return world;
 }
 
 extern RxPipeline *RxPipelineExecute(RxPipeline *pipe, void *data, RwBool tight);

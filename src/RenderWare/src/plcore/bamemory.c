@@ -21,8 +21,10 @@ extern RwFreeList _masterFreeList;
 extern RwBool _freeListModuleOpen;
 extern RwFreeList *_masterFreeListPtr;
 
-extern RwFreeList *func_00336D90(RwUInt32 entrySize, RwUInt32 entriesPerBlock, RwUInt32 alignment,
-                                 RwUInt32 numBlocks, RwFreeList *freeList, RwUInt32 hint);
+/* defined below _rwMemoryOpen, which calls it out of line (0x336c04): gcc only inlines what is defined before the
+   call, and emits the referenced static copy last (0x336d90) */
+static RwFreeList *FreeListCreate(RwUInt32 entrySize, RwUInt32 entriesPerBlock, RwUInt32 alignment,
+                                  RwUInt32 blocks, RwFreeList *freeList, RwUInt32 hint);
 
 
 /* the master free list (of the free lists themselves): entries per block */
@@ -33,11 +35,80 @@ void _rwFreeListEnable(RwBool enabled)
     FreeListsEnabled = enabled;
 }
 
+static inline RwBool _rwFreeListModuleOpen(void)
+{
+    rwLinkListInitialize(&_freeListList);
+    _freeListModuleOpen = TRUE;
+
+    _masterFreeListPtr =
+        FreeListCreate(sizeof(RwFreeList), rwMASTERFREELISTBLOCKSIZE, sizeof(RwUInt128), 0, &_masterFreeList,
+                        rwMEMHINTDUR_GLOBAL);
+    if (!_masterFreeListPtr)
+    {
+        _freeListModuleOpen = FALSE;
+        return FALSE;
+    }
+
+    rwLinkListRemoveLLLink(&_masterFreeListPtr->link);
+
+    return TRUE;
+}
+
+static void *HMalloc(size_t size, RwUInt32 hint)
+{
+    return malloc(size);
+}
+
+static void *HRealloc(void *mem, size_t newSize, RwUInt32 hint)
+{
+    return realloc(mem, newSize);
+}
+
+static void *HCalloc(size_t numObj, size_t sizeObj, RwUInt32 hint)
+{
+    return calloc(numObj, sizeObj);
+}
+
+RwBool _rwMemoryOpen(const RwMemoryFunctions *memFuncs)
+{
+    if (!_rwFreeListModuleOpen())
+    {
+        return FALSE;
+    }
+
+    if (memFuncs)
+    {
+        RWSRCGLOBAL(memoryFuncs) = *memFuncs;
+    }
+    else
+    {
+        RWSRCGLOBAL(memoryFuncs).rwmalloc = HMalloc;
+        RWSRCGLOBAL(memoryFuncs).rwfree = free;
+        RWSRCGLOBAL(memoryFuncs).rwrealloc = HRealloc;
+        RWSRCGLOBAL(memoryFuncs).rwcalloc = HCalloc;
+    }
+
+    return TRUE;
+}
+
+/* defined before RwFreeListDestroy, which it calls rather than inlining (0x336b90) */
+void _rwMemoryClose(void)
+{
+    RwLLLink *link;
+
+    while ((link = rwLinkListGetFirstLLLink(&_freeListList)) != rwLinkListGetTerminator(&_freeListList))
+        RwFreeListDestroy(rwLLLinkGetData(link, RwFreeList, link));
+
+    RwFreeListDestroy(_masterFreeListPtr);
+    _masterFreeListPtr = NULL;
+    _freeListModuleOpen = FALSE;
+}
+
 /* defined after FreeListCreate, which calls it rather than inlining it (0x335a64) */
 void _RwFreeListFree(RwFreeList *freeList);
 
-/* inlined into RwFreeListCreate and RwFreeListCreateAndPreallocateSpace; _rwMemoryOpen calls the out-of-line copy at
-   0x336d90 */
+/* inlined into RwFreeListCreate and RwFreeListCreateAndPreallocateSpace; _rwMemoryOpen, defined above, calls the
+   out-of-line copy at 0x336d90 (invented name) */
 static inline RwFreeList *FreeListCreate(RwUInt32 entrySize, RwUInt32 entriesPerBlock, RwUInt32 alignment,
                                          RwUInt32 blocks, RwFreeList *freeList, RwUInt32 hint)
 {
@@ -415,74 +486,6 @@ RwInt32 RwFreeListPurgeAllFreeLists(void)
     }
 
     return memoryFreed;
-}
-
-static inline RwBool _rwFreeListModuleOpen(void)
-{
-    rwLinkListInitialize(&_freeListList);
-    _freeListModuleOpen = TRUE;
-
-    _masterFreeListPtr =
-        func_00336D90(sizeof(RwFreeList), rwMASTERFREELISTBLOCKSIZE, sizeof(RwUInt128), 0, &_masterFreeList,
-                       rwMEMHINTDUR_GLOBAL);
-    if (!_masterFreeListPtr)
-    {
-        _freeListModuleOpen = FALSE;
-        return FALSE;
-    }
-
-    rwLinkListRemoveLLLink(&_masterFreeListPtr->link);
-
-    return TRUE;
-}
-
-static void *HMalloc(size_t size, RwUInt32 hint)
-{
-    return malloc(size);
-}
-
-static void *HRealloc(void *mem, size_t newSize, RwUInt32 hint)
-{
-    return realloc(mem, newSize);
-}
-
-static void *HCalloc(size_t numObj, size_t sizeObj, RwUInt32 hint)
-{
-    return calloc(numObj, sizeObj);
-}
-
-RwBool _rwMemoryOpen(const RwMemoryFunctions *memFuncs)
-{
-    if (!_rwFreeListModuleOpen())
-    {
-        return FALSE;
-    }
-
-    if (memFuncs)
-    {
-        RWSRCGLOBAL(memoryFuncs) = *memFuncs;
-    }
-    else
-    {
-        RWSRCGLOBAL(memoryFuncs).rwmalloc = HMalloc;
-        RWSRCGLOBAL(memoryFuncs).rwfree = free;
-        RWSRCGLOBAL(memoryFuncs).rwrealloc = HRealloc;
-        RWSRCGLOBAL(memoryFuncs).rwcalloc = HCalloc;
-    }
-
-    return TRUE;
-}
-
-void _rwMemoryClose(void)
-{
-    RwLLLink *link;
-
-    while ((link = rwLinkListGetFirstLLLink(&_freeListList)) != rwLinkListGetTerminator(&_freeListList))
-        RwFreeListDestroy(rwLLLinkGetData(link, RwFreeList, link));
-
-    RwFreeListDestroy(_masterFreeListPtr);
-    _masterFreeListPtr = NULL;
-    _freeListModuleOpen = FALSE;
 }
 
 RwMemoryFunctions *RwOsGetMemoryInterface(void)

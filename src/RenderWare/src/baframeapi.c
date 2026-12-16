@@ -271,6 +271,52 @@ RwBool RwFrameValidatePlugins(const RwFrame *frame)
     return TRUE;
 }
 
+/* defined before RwFrameUpdateObjects, which it and RwFrameCloneHierarchy call rather than inline (0x33fda0,
+   0x33f4f0) */
+inline RwFrame *_rwFrameCloneAndLinkClones(RwFrame *root)
+{
+    RwFrame *newFrame;
+
+    newFrame = func_0033EEE0(root, NULL);
+
+    if (newFrame)
+    {
+        rwObjectSetPrivateFlags(newFrame, rwObjectGetPrivateFlags(newFrame) &
+                                              ~(rwFRAMEPRIVATEHIERARCHYSYNCLTM | rwFRAMEPRIVATEHIERARCHYSYNCOBJ));
+        RwFrameUpdateObjects(newFrame);
+    }
+
+    return newFrame;
+}
+
+inline RwFrame *_rwFramePurgeClone(RwFrame *root)
+{
+    RwFrame *parent;
+
+    parent = RwFrameGetParent(root);
+    if (parent)
+    {
+        rwSetHierarchyRoot(root, parent->root);
+    }
+    else
+    {
+        rwSetHierarchyRoot(root, root);
+    }
+
+    return root;
+}
+
+RwFrame *RwFrameCloneHierarchy(RwFrame *root)
+{
+    RwFrame *newFrame;
+
+    newFrame = _rwFrameCloneAndLinkClones(root);
+
+    _rwFramePurgeClone(root);
+
+    return newFrame;
+}
+
 static inline RwFrame *FrameUpdateObjects(RwFrame *frame)
 {
     RwFrame *root = RwFrameGetRootMacro(frame);
@@ -332,50 +378,6 @@ RwFrame *RwFrameOrthoNormalize(RwFrame *frame)
     FrameUpdateObjects(frame);
 
     return frame;
-}
-
-inline RwFrame *_rwFrameCloneAndLinkClones(RwFrame *root)
-{
-    RwFrame *newFrame;
-
-    newFrame = func_0033EEE0(root, NULL);
-
-    if (newFrame)
-    {
-        rwObjectSetPrivateFlags(newFrame, rwObjectGetPrivateFlags(newFrame) &
-                                              ~(rwFRAMEPRIVATEHIERARCHYSYNCLTM | rwFRAMEPRIVATEHIERARCHYSYNCOBJ));
-        RwFrameUpdateObjects(newFrame);
-    }
-
-    return newFrame;
-}
-
-inline RwFrame *_rwFramePurgeClone(RwFrame *root)
-{
-    RwFrame *parent;
-
-    parent = RwFrameGetParent(root);
-    if (parent)
-    {
-        rwSetHierarchyRoot(root, parent->root);
-    }
-    else
-    {
-        rwSetHierarchyRoot(root, root);
-    }
-
-    return root;
-}
-
-RwFrame *RwFrameCloneHierarchy(RwFrame *root)
-{
-    RwFrame *newFrame;
-
-    newFrame = _rwFrameCloneAndLinkClones(root);
-
-    _rwFramePurgeClone(root);
-
-    return newFrame;
 }
 
 RwFrame *RwFrameForAllChildren(RwFrame *frame, RwFrameCallBack callBack, void *data)

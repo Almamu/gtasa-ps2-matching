@@ -82,6 +82,58 @@ enum
 
 static const RwChar singleSubSystemName[] = "Only rendering sub system";
 
+enum
+{
+    rwID_ERRORMODULE = 0x40f,
+    rwID_VECTORMODULE = 0x401,
+    rwID_COLORMODULE = 0x40d,
+    rwID_MATRIXMODULE = 0x402,
+    rwID_FRAMEMODULE = 0x403,
+    rwID_STREAMMODULE = 0x404,
+    rwID_CAMERAMODULE = 0x405,
+    rwID_IMAGEMODULE = 0x406,
+    rwID_RASTERMODULE = 0x407,
+    rwID_TEXTUREMODULE = 0x408,
+    rwID_PIPEMODULE = 0x409,
+    rwID_CHUNKGROUPMODULE = 0x412,
+    rwID_IMMEDIATEMODULE = 0x40a,
+    rwID_RESOURCESMODULE = 0x40b
+};
+
+/* the first function at 0x33e0d8, ahead of the API, and too big to inline: RwEngineInit calls it (0x33ea7c), and its
+   registrations call RwEngineRegisterPlugin, defined below (invented name) */
+static RwBool CorePluginAttach(void)
+{
+    RwInt32 state = 0;
+
+    state |= RwEngineRegisterPlugin(sizeof(rwErrorGlobals), rwID_ERRORMODULE, _rwErrorOpen, _rwErrorClose);
+    state |= RwEngineRegisterPlugin(sizeof(rwVectorGlobals), rwID_VECTORMODULE, _rwVectorOpen, _rwVectorClose);
+    state |= RwEngineRegisterPlugin(0, rwID_COLORMODULE, _rwColorOpen, _rwColorClose);
+    state |= RwEngineRegisterPlugin(sizeof(rwMatrixGlobals), rwID_MATRIXMODULE, _rwMatrixOpen, _rwMatrixClose);
+    state |= RwEngineRegisterPlugin(sizeof(rwFrameGlobals), rwID_FRAMEMODULE, _rwFrameOpen, _rwFrameClose);
+    state |=
+        RwEngineRegisterPlugin(sizeof(rwStreamGlobals), rwID_STREAMMODULE, _rwStreamModuleOpen, _rwStreamModuleClose);
+    state |= RwEngineRegisterPlugin(sizeof(rwCameraGlobals), rwID_CAMERAMODULE, _rwCameraOpen, _rwCameraClose);
+    state |= RwEngineRegisterPlugin(sizeof(rwImageGlobals), rwID_IMAGEMODULE, _rwImageOpen, _rwImageClose);
+    state |= RwEngineRegisterPlugin(sizeof(rwRasterGlobals), rwID_RASTERMODULE, _rwRasterOpen, _rwRasterClose);
+    state |= RwEngineRegisterPlugin(sizeof(rwTextureGlobals), rwID_TEXTUREMODULE, _rwTextureOpen, _rwTextureClose);
+    state |=
+        RwEngineRegisterPlugin(sizeof(RxPipelineGlobals), rwID_PIPEMODULE, _rwRenderPipelineOpen, _rwRenderPipelineClose);
+    state |= RwEngineRegisterPlugin(sizeof(RwFreeList *), rwID_CHUNKGROUPMODULE, _rwChunkGroupOpen, _rwChunkGroupClose);
+    state |= _rwPipeAttach();
+    state |= RwEngineRegisterPlugin(sizeof(rwImmediGlobals), rwID_IMMEDIATEMODULE, _rwIm3DOpen, _rwIm3DClose);
+    state |=
+        RwEngineRegisterPlugin(sizeof(rwResourcesGlobals), rwID_RESOURCESMODULE, _rwResourcesOpen, _rwResourcesClose);
+
+    /* each registration returns its offset, or -1 on failure: OR-ing them leaves the sign bit set if any failed */
+    if (state > -1)
+    {
+        return TRUE;
+    }
+
+    return FALSE;
+}
+
 /* inlined into RwEngineOpen: the PS2's globals are static (ourGlobals), so unlike the PC's it allocates no
    RwEngineInstance. Its requests are calls (0x33e8b4), not _rwDeviceSystemRequest's inline copy: both come before
    that function's definition below */
@@ -388,56 +440,6 @@ static RwFreeList *FreeWrapper(RwFreeList *fl, void *pData)
     RwFree(pData);
 
     return fl;
-}
-
-enum
-{
-    rwID_ERRORMODULE = 0x40f,
-    rwID_VECTORMODULE = 0x401,
-    rwID_COLORMODULE = 0x40d,
-    rwID_MATRIXMODULE = 0x402,
-    rwID_FRAMEMODULE = 0x403,
-    rwID_STREAMMODULE = 0x404,
-    rwID_CAMERAMODULE = 0x405,
-    rwID_IMAGEMODULE = 0x406,
-    rwID_RASTERMODULE = 0x407,
-    rwID_TEXTUREMODULE = 0x408,
-    rwID_PIPEMODULE = 0x409,
-    rwID_CHUNKGROUPMODULE = 0x412,
-    rwID_IMMEDIATEMODULE = 0x40a,
-    rwID_RESOURCESMODULE = 0x40b
-};
-
-static RwBool CorePluginAttach(void)
-{
-    RwInt32 state = 0;
-
-    state |= RwEngineRegisterPlugin(sizeof(rwErrorGlobals), rwID_ERRORMODULE, _rwErrorOpen, _rwErrorClose);
-    state |= RwEngineRegisterPlugin(sizeof(rwVectorGlobals), rwID_VECTORMODULE, _rwVectorOpen, _rwVectorClose);
-    state |= RwEngineRegisterPlugin(0, rwID_COLORMODULE, _rwColorOpen, _rwColorClose);
-    state |= RwEngineRegisterPlugin(sizeof(rwMatrixGlobals), rwID_MATRIXMODULE, _rwMatrixOpen, _rwMatrixClose);
-    state |= RwEngineRegisterPlugin(sizeof(rwFrameGlobals), rwID_FRAMEMODULE, _rwFrameOpen, _rwFrameClose);
-    state |=
-        RwEngineRegisterPlugin(sizeof(rwStreamGlobals), rwID_STREAMMODULE, _rwStreamModuleOpen, _rwStreamModuleClose);
-    state |= RwEngineRegisterPlugin(sizeof(rwCameraGlobals), rwID_CAMERAMODULE, _rwCameraOpen, _rwCameraClose);
-    state |= RwEngineRegisterPlugin(sizeof(rwImageGlobals), rwID_IMAGEMODULE, _rwImageOpen, _rwImageClose);
-    state |= RwEngineRegisterPlugin(sizeof(rwRasterGlobals), rwID_RASTERMODULE, _rwRasterOpen, _rwRasterClose);
-    state |= RwEngineRegisterPlugin(sizeof(rwTextureGlobals), rwID_TEXTUREMODULE, _rwTextureOpen, _rwTextureClose);
-    state |=
-        RwEngineRegisterPlugin(sizeof(RxPipelineGlobals), rwID_PIPEMODULE, _rwRenderPipelineOpen, _rwRenderPipelineClose);
-    state |= RwEngineRegisterPlugin(sizeof(RwFreeList *), rwID_CHUNKGROUPMODULE, _rwChunkGroupOpen, _rwChunkGroupClose);
-    state |= _rwPipeAttach();
-    state |= RwEngineRegisterPlugin(sizeof(rwImmediGlobals), rwID_IMMEDIATEMODULE, _rwIm3DOpen, _rwIm3DClose);
-    state |=
-        RwEngineRegisterPlugin(sizeof(rwResourcesGlobals), rwID_RESOURCESMODULE, _rwResourcesOpen, _rwResourcesClose);
-
-    /* each registration returns its offset, or -1 on failure: OR-ing them leaves the sign bit set if any failed */
-    if (state > -1)
-    {
-        return TRUE;
-    }
-
-    return FALSE;
 }
 
 RwBool RwEngineInit(const RwMemoryFunctions *memFuncs, RwUInt32 initFlags, RwUInt32 resArenaSize)

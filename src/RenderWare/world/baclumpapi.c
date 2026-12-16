@@ -424,30 +424,6 @@ RpClumpCallBack RpClumpGetCallBack(const RpClump *clump)
     return NULL;
 }
 
-RpClump *RpClumpRemoveLight(RpClump *clump, RpLight *light)
-{
-    RpClumpLightExt *lightExt = RPCLUMPLIGHTEXTFROMLIGHT(light);
-
-    lightExt->clump = NULL;
-    rwLinkListRemoveLLLink(&lightExt->inClumpLink);
-    lightExt->inClumpLink.next = NULL;
-    lightExt->inClumpLink.prev = NULL;
-
-    return clump;
-}
-
-RpClump *RpClumpRemoveCamera(RpClump *clump, RwCamera *camera)
-{
-    RpClumpCameraExt *cameraExt = RPCLUMPCAMERAEXTFROMCAMERA(camera);
-
-    cameraExt->clump = NULL;
-    rwLinkListRemoveLLLink(&cameraExt->inClumpLink);
-    cameraExt->inClumpLink.next = NULL;
-    cameraExt->inClumpLink.prev = NULL;
-
-    return clump;
-}
-
 RwInt32 RpAtomicRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
                                RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB)
 {
@@ -505,14 +481,6 @@ RwBool RpAtomicValidatePlugins(const RpAtomic *atomic)
 RwBool RpClumpValidatePlugins(const RpClump *clump)
 {
     return TRUE;
-}
-
-RpAtomic *RpAtomicSetFrame(RpAtomic *atomic, RwFrame *frame)
-{
-    _rwObjectHasFrameSetFrame(atomic, frame);
-    rwObjectSetPrivateFlags(atomic, rwObjectGetPrivateFlags(atomic) | rpATOMICPRIVATEWORLDBOUNDDIRTY);
-
-    return atomic;
 }
 
 static void *ClumpInitCameraEx(void *object, RwInt32 offset, RwInt32 size)
@@ -700,51 +668,6 @@ inline RpAtomic *RpAtomicSetGeometry(RpAtomic *atomic, RpGeometry *geometry, RwU
 
 extern const RwPluginRegistry *_rwPluginRegistryCopyObject(const RwPluginRegistry *registry, void *destination,
                                                            const void *source);
-
-RpAtomic *RpAtomicClone(RpAtomic *atomic)
-{
-    RpAtomic *newAtomic;
-
-    newAtomic = RpAtomicCreate();
-    if (!newAtomic)
-    {
-        return NULL;
-    }
-
-    rwObjectCopy(newAtomic, atomic);
-    RpAtomicSetFlags(newAtomic, RpAtomicGetFlags(atomic));
-
-    RpAtomicSetFrame(newAtomic, NULL);
-
-    RpAtomicSetGeometry(newAtomic, atomic->geometry, 0);
-
-    newAtomic->boundingSphere = atomic->boundingSphere;
-    newAtomic->renderCallBack = atomic->renderCallBack;
-    newAtomic->pipeline = atomic->pipeline;
-    newAtomic->interpolator = atomic->interpolator;
-
-    _rwPluginRegistryCopyObject(&atomicTKList, newAtomic, atomic);
-
-    return newAtomic;
-}
-
-RwBool RpAtomicDestroy(RpAtomic *atomic)
-{
-    _rwPluginRegistryDeInitObject(&atomicTKList, atomic);
-
-    if (atomic->repEntry)
-    {
-        RwResourcesFreeResEntry(atomic->repEntry);
-    }
-
-    RpAtomicSetGeometry(atomic, NULL, 0);
-
-    _rwObjectHasFrameReleaseFrame(atomic);
-
-    RWSRCGLOBAL(memoryFree)(RWCLUMPGLOBAL(atomicFreeList), atomic);
-
-    return TRUE;
-}
 
 RpClump *RpClumpRemoveAtomic(RpClump *clump, RpAtomic *atomic)
 {
@@ -1068,6 +991,83 @@ static RpAtomic *ClumpAtomicCloneAndAttach(RpAtomic *atomic, void *pData)
     return NULL;
 }
 
+RpAtomic *RpAtomicClone(RpAtomic *atomic)
+{
+    RpAtomic *newAtomic;
+
+    newAtomic = RpAtomicCreate();
+    if (!newAtomic)
+    {
+        return NULL;
+    }
+
+    rwObjectCopy(newAtomic, atomic);
+    RpAtomicSetFlags(newAtomic, RpAtomicGetFlags(atomic));
+
+    RpAtomicSetFrame(newAtomic, NULL);
+
+    RpAtomicSetGeometry(newAtomic, atomic->geometry, 0);
+
+    newAtomic->boundingSphere = atomic->boundingSphere;
+    newAtomic->renderCallBack = atomic->renderCallBack;
+    newAtomic->pipeline = atomic->pipeline;
+    newAtomic->interpolator = atomic->interpolator;
+
+    _rwPluginRegistryCopyObject(&atomicTKList, newAtomic, atomic);
+
+    return newAtomic;
+}
+
+RpAtomic *RpAtomicSetFrame(RpAtomic *atomic, RwFrame *frame)
+{
+    _rwObjectHasFrameSetFrame(atomic, frame);
+    rwObjectSetPrivateFlags(atomic, rwObjectGetPrivateFlags(atomic) | rpATOMICPRIVATEWORLDBOUNDDIRTY);
+
+    return atomic;
+}
+
+RwBool RpAtomicDestroy(RpAtomic *atomic)
+{
+    _rwPluginRegistryDeInitObject(&atomicTKList, atomic);
+
+    if (atomic->repEntry)
+    {
+        RwResourcesFreeResEntry(atomic->repEntry);
+    }
+
+    RpAtomicSetGeometry(atomic, NULL, 0);
+
+    _rwObjectHasFrameReleaseFrame(atomic);
+
+    RWSRCGLOBAL(memoryFree)(RWCLUMPGLOBAL(atomicFreeList), atomic);
+
+    return TRUE;
+}
+
+RpClump *RpClumpRemoveLight(RpClump *clump, RpLight *light)
+{
+    RpClumpLightExt *lightExt = RPCLUMPLIGHTEXTFROMLIGHT(light);
+
+    lightExt->clump = NULL;
+    rwLinkListRemoveLLLink(&lightExt->inClumpLink);
+    lightExt->inClumpLink.next = NULL;
+    lightExt->inClumpLink.prev = NULL;
+
+    return clump;
+}
+
+RpClump *RpClumpRemoveCamera(RpClump *clump, RwCamera *camera)
+{
+    RpClumpCameraExt *cameraExt = RPCLUMPCAMERAEXTFROMCAMERA(camera);
+
+    cameraExt->clump = NULL;
+    rwLinkListRemoveLLLink(&cameraExt->inClumpLink);
+    cameraExt->inClumpLink.next = NULL;
+    cameraExt->inClumpLink.prev = NULL;
+
+    return clump;
+}
+
 RpClump *RpClumpClone(RpClump *clump)
 {
     RpClumpCloneStatus clumpCloneStatus;
@@ -1315,11 +1315,11 @@ inline RpClump *RpClumpCreate(void)
 
     rwObjectInitialize(clump, rpCLUMP, 0);
 
+    rwLLLinkInitialize(&clump->inWorldLink);
+
     rwLinkListInitialize(&clump->atomicList);
     rwLinkListInitialize(&clump->lightList);
     rwLinkListInitialize(&clump->cameraList);
-
-    rwLLLinkInitialize(&clump->inWorldLink);
 
     clump->callback = ClumpCallBack;
 
@@ -1383,10 +1383,10 @@ extern RpLight *RpLightStreamRead(RwStream *stream);
 extern RwCamera *RwCameraStreamRead(RwStream *stream);
 extern rwFrameList *_rwFrameListStreamRead(RwStream *stream, rwFrameList *frameList);
 
-/* Near-miss (454 of 469 instructions under the unit's flags): everything but the inlined RpClumpCreate's list stores
-   (0x378840-0x378860), which the game schedules after the callback's and TKList's addresses with the lists' pointers in
-   $v1/$a2/$a3; here they come before them in $a3/$a2/$v1. Putting rwLLLinkInitialize first in RpClumpCreate gets 456
-   (RpClumpCreate itself matches either way); no order of its statements, nor do { } while (0) around them, matches */
+/* Near-miss (456 of 469 instructions under the unit's flags, -O3): everything but the inlined RpClumpCreate's
+   scheduling (0x378824-0x378860), where the game computes the callback's and TKList's addresses before the lists'
+   pointers ($v1/$a2/$a3, as here) and clears inWorldLink after them; here the inWorldLink store comes first. No order of
+   RpClumpCreate's statements that keeps RpClumpCreate itself matching does better */
 RpClump *RpClumpStreamRead(RwStream *stream)
 {
     RwBool status;

@@ -1,6 +1,6 @@
 src: src/RenderWare/world/bageometapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O2 -fstrict-aliasing -freduce-all-givs -funroll-loops
+flags: -O3 -fstrict-aliasing -freduce-all-givs -funroll-loops
 matched:
 - RpGeometryAddMorphTarget
 - RpGeometryAddRef

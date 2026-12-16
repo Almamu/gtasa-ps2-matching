@@ -8,32 +8,17 @@
 
 extern "C" RpWorld *RpWorldSectorGetWorld(const RpWorldSector *sector);
 extern "C" RwTexture *func_00399698(const RwTexture *baseTexture, const RwTexture *effectTexture);
+extern "C" RpAtomic *_rpMatFXPipelineAtomicSetup(RpAtomic *atomic);
+extern "C" RpWorldSector *_rpMatFXPipelineWorldSectorSetup(RpWorldSector *worldSector);
 
 static const RwUInt32 rpWORLDTEXTURED2 = 0x80;
 // MatFX registration IDs selected by the sector setup at 0x0039B2F8.
 static const RwUInt32 MATFX_WORLD_SECTOR_PIPELINE = 0x1100F;
 static const RwUInt32 MATFX_WORLD_SECTOR_UV2_PIPELINE = 0x11010;
 
-extern "C" RpWorldSector *_rpMatFXPipelineWorldSectorSetup(RpWorldSector *worldSector)
-{
-    RpWorld *world = RpWorldSectorGetWorld(worldSector);
-    RxPipeline *pPipeline;
-    if (world->flags & rpWORLDTEXTURED2)
-        pPipeline = GetPS2Pipeline(MATFX_WORLD_SECTOR_UV2_PIPELINE);
-    else
-        pPipeline = GetPS2Pipeline(MATFX_WORLD_SECTOR_PIPELINE);
-    worldSector->pipeline = pPipeline;
-    return worldSector;
-}
-
 extern "C" RwBool _rpMatFXSetupDualRenderState(MatFXDualData *, RwRenderState)
 {
     return TRUE;
-}
-
-extern "C" RwTexture *_rpMatFXSetupBumpMapTexture(const RwTexture *baseTexture, const RwTexture *effectTexture)
-{
-    return func_00399698(baseTexture, effectTexture);
 }
 
 extern RwInt32 _rpMatFXMaterialDataFreeListBlockSize;
@@ -61,19 +46,6 @@ struct MatFXWorldSectorData
 #define MATFXWORLDSECTORGETDATA(sector) RWPLUGINOFFSET(MatFXWorldSectorData, sector, MatFXWorldSectorDataOffset)
 
 } // namespace
-
-extern "C" RpAtomic *_rpMatFXPipelineAtomicSetup(RpAtomic *atomic)
-{
-    RpGeometry *geometry = atomic->geometry;
-    RxPipeline *pipeline;
-    if (geometry->flags & rpGEOMETRYTEXTURED2)
-        pipeline = GetPS2Pipeline(MATFX_ATOMIC_UV2_PIPELINE);
-    else
-        pipeline = GetPS2Pipeline(MATFX_ATOMIC_PIPELINE);
-
-    atomic->pipeline = pipeline;
-    return atomic;
-}
 
 void RpMatFXMaterialDataSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
 {
@@ -360,4 +332,36 @@ static const RwUInt32 matFXPipelineIds[] =
 RxPipeline *RpMatFXGetPS2Pipeline(RwUInt32 pipeline)
 {
     return GetPS2Pipeline(matFXPipelineIds[pipeline - 1]);
+}
+
+/* the pipeline setups follow the API (0x39b2a0 on): RpMatFXAtomicEnableEffects and RpMatFXWorldSectorEnableEffects
+   call them rather than inline them (0x39a030, 0x39a0a0) */
+extern "C" RpAtomic *_rpMatFXPipelineAtomicSetup(RpAtomic *atomic)
+{
+    RpGeometry *geometry = atomic->geometry;
+    RxPipeline *pipeline;
+    if (geometry->flags & rpGEOMETRYTEXTURED2)
+        pipeline = GetPS2Pipeline(MATFX_ATOMIC_UV2_PIPELINE);
+    else
+        pipeline = GetPS2Pipeline(MATFX_ATOMIC_PIPELINE);
+
+    atomic->pipeline = pipeline;
+    return atomic;
+}
+
+extern "C" RpWorldSector *_rpMatFXPipelineWorldSectorSetup(RpWorldSector *worldSector)
+{
+    RpWorld *world = RpWorldSectorGetWorld(worldSector);
+    RxPipeline *pPipeline;
+    if (world->flags & rpWORLDTEXTURED2)
+        pPipeline = GetPS2Pipeline(MATFX_WORLD_SECTOR_UV2_PIPELINE);
+    else
+        pPipeline = GetPS2Pipeline(MATFX_WORLD_SECTOR_PIPELINE);
+    worldSector->pipeline = pPipeline;
+    return worldSector;
+}
+
+extern "C" RwTexture *_rpMatFXSetupBumpMapTexture(const RwTexture *baseTexture, const RwTexture *effectTexture)
+{
+    return func_00399698(baseTexture, effectTexture);
 }
