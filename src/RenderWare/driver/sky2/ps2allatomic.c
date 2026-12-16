@@ -1067,6 +1067,13 @@ typedef struct SkyResEntryHeaderFull
 typedef RwResEntry *(*SkyResEntryAllocCallback)(RxPS2AllPipeData *, RwResEntry **, RwUInt32, RwResEntryDestroyNotify);
 typedef RwBool (*SkyInstanceCallback)(RxPS2AllPipeData *, void **, RwUInt32);
 
+/* How the node uploads each cluster (ps2allmaterial.c's) */
+typedef struct SkyClusterInstanceInfo
+{
+    RwUInt32 attrib;
+    RwUInt32 stride;
+} SkyClusterInstanceInfo;
+
 typedef struct SkyMatPvtData
 {
     SkyMeshCallback meshInstanceTest;
@@ -1077,11 +1084,7 @@ typedef struct SkyMatPvtData
     RwUInt32 vuDataSize;
     const void *vifPrograms;
     RwUInt32 numVifPrograms;
-    struct
-    {
-        RwUInt32 attrib;
-        RwUInt32 stride;
-    } clinfo[12];
+    SkyClusterInstanceInfo clinfo[12];
     RwUInt32 breakOuts[12];
     RwUInt32 primTypes;
     RwUInt8 alignData; /* invented */
@@ -1096,9 +1099,8 @@ extern void SyncDCache(void *start, void *end);
 
 /* Reinstances a mesh (RenderWare's PS2AllReInstance?, name invented): a congruent or full reinstance works out the
  * layout, allocates the resource entry and fills its header and the clusters' quick info, then the material's instance
- * callback gets the clusters' data. Near-miss (204/212; 105/212 without the unit's -funroll-loops -freduce-all-givs):
- * the game walks the clusters' info from its attributes (0x00391798, $a3) and the field records in $a2, here the
- * other way round. */
+ * callback gets the clusters' data. The cluster's info is a pointer of its own: the game walks it from its attributes
+ * (0x00391798, $a3) */
 RwBool func_003915B8(RxPS2AllPipeData *ps2AllPipeData)
 {
     SkyFieldRec fieldRec[12];
@@ -1156,14 +1158,16 @@ RwBool func_003915B8(RxPS2AllPipeData *ps2AllPipeData)
         j = 0;
         for (i = 0; i < ps2AllPipeData->fastMorphing + 10; i++)
         {
-            if ((matPvtData->clinfo[i].attrib & 0x2001) == 1)
+            SkyClusterInstanceInfo *clinfo = &matPvtData->clinfo[i];
+
+            if ((clinfo->attrib & 0x2001) == 1)
             {
                 RwInt32 offset = header->fieldRec[i].dataoffset;
 
                 if (ps2AllPipeData->fastMorphing)
                     offset = header->fieldRec[i].morphDataoffset;
                 header->clquickinfo[j].data = header->data + offset;
-                header->clquickinfo[j].stride = matPvtData->clinfo[i].stride << 2;
+                header->clquickinfo[j].stride = clinfo->stride << 2;
                 j++;
             }
         }

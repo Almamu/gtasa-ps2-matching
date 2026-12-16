@@ -1271,9 +1271,7 @@ RwBool TriStripStripTris(RpBuildMeshTriangle *triList, RwUInt32 numTris, TriStri
 }
 
 
-/* TriStripStripTrisExhaustive (bameshop.c's): the exhaustive tristripper's strips. Draft: the code is close to the
- * game's but for its registers; the game keeps startTrisUsed and startTrisUsed + 1 in $t6/$t7, saved around the calls
- * (its frame is 32 bytes larger) */
+/* TriStripStripTrisExhaustive (bameshop.c's): the exhaustive tristripper's strips */
 RwBool TriStripStripTrisExhaustive(RpBuildMeshTriangle *triList, RwUInt32 numTris, TriStripList *stripList)
 {
     Edge *edgelist = NULL;
@@ -1399,8 +1397,8 @@ RwBool TriStripStripTrisExhaustive(RpBuildMeshTriangle *triList, RwUInt32 numTri
                             buildStrip->stripLen = 3;
 
                             TriStripMarkTriUsed(entry, binListArray, 1);
-                            trisUsed = startTrisUsed + 1 +
-                                TriStripFollow(buildStrip, nextEdge, binListArray, triList, 1);
+                            trisUsed = startTrisUsed + 1;
+                            trisUsed += TriStripFollow(buildStrip, nextEdge, binListArray, triList, 1);
                             length =
                                 (trisUsed - startTrisUsed) -
                                 (buildStrip->stripLen - (trisUsed - startTrisUsed));
@@ -1597,10 +1595,12 @@ static Edge *TriStripGetTriEdge(TriBinEntry *binEntry, RwUInt16 v1, RwUInt16 v2)
     return NULL;
 }
 
-/* TriStripFollow (bameshop.c's): follows a strip from an edge, using its triangles; how many it added. Draft,
- * near-miss: the game keeps the count in $t4, saved around the call, as every callee-saved register is taken: it
- * computes currentAttempt < TRISTRIPNUMTRIALS twice, once before the loop (kept on the stack) and once in it ($s6).
- * The third vertex's edge is indexed three times, each % 3 with its own divide-by-zero check (0x3808d4-0x380910) */
+/* TriStripFollow (bameshop.c's): follows a strip from an edge, using its triangles; how many it added. The edge tests
+ * set turnResult, one variable for both (the game's code after the call lines up only so). Draft, near-miss: the game
+ * keeps the count in $t4, saved around the call, as every callee-saved register is taken: it computes currentAttempt <
+ * TRISTRIPNUMTRIALS twice, once before the loop for the triangle's choice (kept on the stack) and once in it for the
+ * edge tests ($s6); here the three are one, in $s7. The third vertex's edge is indexed three times, each % 3 with its
+ * own divide-by-zero check (0x3808d4-0x380910) */
 RwUInt32 TriStripFollow(TriStripListEntry *strip, Edge *nextEdge, TriBinList *binListArray,
                                RpBuildMeshTriangle *triList, RwInt32 currentAttempt)
 {
@@ -1680,11 +1680,12 @@ RwUInt32 TriStripFollow(TriStripListEntry *strip, Edge *nextEdge, TriBinList *bi
         prevEdge = nextEdge;
         nextEdge = TriStripGetTriEdge(bestTri, strip->strip[strip->stripLen - 1], v3);
 
-        if ((currentAttempt < TRISTRIPNUMTRIALS) ? (!nextEdge || !EDGEFREE2(nextEdge))
-                                                 : (!nextEdge || !EDGEFREE(nextEdge)))
+        if (currentAttempt < TRISTRIPNUMTRIALS)
+            turnResult = !nextEdge || !EDGEFREE2(nextEdge);
+        else
+            turnResult = !nextEdge || !EDGEFREE(nextEdge);
+        if (turnResult)
         {
-            turnResult = FALSE;
-
             if (bestTri->edge[0] != prevEdge && bestTri->edge[0] != nextEdge)
             {
                 otherEdge = bestTri->edge[0];
@@ -1698,11 +1699,10 @@ RwUInt32 TriStripFollow(TriStripListEntry *strip, Edge *nextEdge, TriBinList *bi
                 otherEdge = bestTri->edge[2];
             }
 
-            if (!((currentAttempt < TRISTRIPNUMTRIALS) ? (!otherEdge || !EDGEFREE2(otherEdge))
-                                                       : (!otherEdge || !EDGEFREE(otherEdge))))
-            {
-                turnResult = TRUE;
-            }
+            if (currentAttempt < TRISTRIPNUMTRIALS)
+                turnResult = otherEdge && EDGEFREE2(otherEdge);
+            else
+                turnResult = otherEdge && EDGEFREE(otherEdge);
 
             if (turnResult)
             {
@@ -2078,12 +2078,6 @@ RwBool _rpTriStripTunnelFind(_rpTriStripTunnel *tunnel, RpTriStripTunnelData *da
     return FALSE;
 }
 
-/* The frame number _rpTriStripTunnelCost marks the polygons it has costed with (0x667b94). TODO(#1498): RenderWare has
- * it as a static inside _rpTriStripTunnelCost; it's at file scope here because the build's small-data split
- * (mwobj.gcc_split_named_small_data) finds a variable by its .sdata.<name> section, and ee-gcc names a function's
- * static `testFrame.87` in a section `.sdata.testFrame` */
-static RwUInt32 testFrame = 1;
-
 /* bameshop.c's _rpTriStripTunnelEdges: flips a tunnel's edges in or out of the strips */
 static void _rpTriStripTunnelEdges(_rpTriStripTunnel *tunnel)
 {
@@ -2123,6 +2117,8 @@ static RwBool _rpTriStripTunnelCheckStrips(_rpTriStripTunnel *tunnel)
  * start */
 static RwUInt32 _rpTriStripTunnelCost(_rpTriStripTunnel *tunnel, RpTriStripTunnelData *tunnelData)
 {
+    /* the frame number it marks the polygons it has costed with (0x667b94) */
+    static RwUInt32 testFrame = 1;
     RwUInt32 i, cost = 0;
 
     for (i = 0; i <= tunnel->length; i++)

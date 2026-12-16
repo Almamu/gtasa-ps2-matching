@@ -6,6 +6,7 @@ matched:
 - RxPS2AllDefaultAtomicSetup
 - RxPS2AtomicSetMaterialPipeline
 - RxPS2AtomicSetSetupCallback
+- func_003915B8
 - func_003919A0
 - func_00391A20
 - func_00391AD8

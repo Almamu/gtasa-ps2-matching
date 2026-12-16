@@ -23,6 +23,7 @@ matched:
 - TriStripMarkTriUsed
 - TriStripMeshGenerate
 - TriStripStripTris
+- TriStripStripTrisExhaustive
 - _rpMeshOptimise
 - _rpTriListMeshGenerate
 - _rpTriStripGetStrip
@@ -33,4 +34,4 @@ matched:
 - _rpTriStripTunnelValid
 constants:
   RpTriStripMeshTunnel+0xcc: 0x006632B8
-  testFrame: 0x00667B94
+  testFrame.87: 0x00667B94
