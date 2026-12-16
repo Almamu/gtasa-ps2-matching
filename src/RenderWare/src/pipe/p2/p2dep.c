@@ -1,18 +1,151 @@
-#include "p2define.h"
-#include "p2resort.h"
-#include "../../plcore/baerr.h"
+#include <rwcore.h>
 
 #include <string.h>
 
-/* The file's RCS id, which the exe holds with these bytes */
-static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/pipe/p2/p2dep.c#1 $";
+#include "../../plcore/baerr.h"
+#include "p2nodetypes.h"
 
-/* The helpers are static, as in Android and in the SDK's p2dep.obj. _rxChaseDependencies calls them
- * out of line, so VC6 emits them; it inlines _ReqAddEntry,
- * _IoSpecSearch4Cluster and _PropDownElimPath everywhere else, as the original does (#822) */
+/* The PS2 build of RenderWare's p2dep.c: the pipeline unlock's cluster dependency chase. The helpers are static;
+   _ReqCreate, _ReqAddEntry and the searches are expanded inline, the passes are not */
 
-/* PC's code returns NULL once, at the end, where Android returns it after each failed allocation: the SDK's p2dep.obj
- * (and the game) share one `xor eax, eax` epilogue */
+enum
+{
+    rwID_COREPLUGIN = 1
+};
+
+/* the chase's errors (RenderWare's rx error codes) */
+enum
+{
+    E_RX_DEP_DEPENDENCIESMISMATCH = 0x1D,
+    E_RX_DEP_DUPLICATECLUSTERDEFS = 0x1E,
+    E_RX_DEP_NULLCLUSTERDEF = 0x1F,
+    E_RX_DEP_OUTOFMEMORY = 0x20
+};
+
+/* These two error entry points retain address-based linker names. */
+#define _rwerror func_003331D8
+#define RwErrorSet func_003332A0
+extern RwInt32 func_003331D8(RwInt32 error, ...);
+extern RwError *func_003332A0(RwError *error);
+
+#define rxSTALACUNIT sizeof(void *)
+#define rxSTALACMASK (rxSTALACUNIT - 1)
+
+typedef enum RxClusterValid
+{
+    rxCLVALID_NOCHANGE = 0,
+    rxCLVALID_VALID = 1,
+    rxCLVALID_INVALID = 2,
+    rxCLUSTERVALIDFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
+} RxClusterValid;
+
+enum
+{
+    rxCLALLOWABSENT = 0,
+    rxCLFORCEPRESENT = 1
+};
+
+struct RxOutputSpec
+{
+    RwChar *name;
+    RxClusterValid *outputClusters;
+    RxClusterValid allOtherClusters;
+};
+
+struct RxClusterDefinition
+{
+    RwChar *name;
+    RwUInt32 defaultStride;
+    RwUInt32 defaultAttributes;
+    const RwChar *attributeSet;
+};
+
+struct RxPipelineCluster
+{
+    RxClusterDefinition *clusterRef;
+    RwUInt32 creationAttributes;
+};
+
+typedef struct RxPipelineRequiresCluster
+{
+    RxClusterDefinition *clusterDef;
+    RxClusterValidityReq rqdOrOpt;
+    RwUInt32 slotIndex;
+} RxPipelineRequiresCluster;
+
+typedef struct RxCluster
+{
+    RwUInt16 flags;
+    RwUInt16 stride;
+    void *data;
+    void *currentData;
+    RwUInt32 numAlloced;
+    RwUInt32 numUsed;
+    RxPipelineCluster *clusterRef;
+    RwUInt32 attributes;
+} RxCluster;
+
+typedef struct RxPacket
+{
+    RwUInt16 flags;
+    RwUInt16 numClusters;
+    RxPipeline *pipeline;
+    RwUInt32 *inputToClusterSlot;
+    RwUInt32 *slotsContinue;
+    RxPipelineCluster **slotClusterRefs;
+    RxCluster clusters[1];
+} RxPacket;
+
+typedef struct rxReq rxReq;
+typedef struct RwReqEntry RwReqEntry;
+typedef struct RwScopeTrace RwScopeTrace;
+
+struct RxPipelineNodeTopSortData
+{
+    RwUInt32 numIns;
+    RwUInt32 numInsVisited;
+    rxReq *req;
+};
+
+struct rxReq
+{
+    RwUInt32 numused;
+    RwUInt32 numalloced;
+    RwUInt32 unavailslots;
+    RwReqEntry *reqentries;
+    RxPipelineNode *node;
+};
+
+struct RwReqEntry
+{
+    RxClusterDefinition *clusterDef;
+    RxClusterValidityReq required;
+    RwUInt32 inputs;
+    RwScopeTrace *st;
+    RwReqEntry *next;
+    rxReq *req;
+    RwUInt32 outbf;
+    RwUInt32 assignedslot;
+    RxPipelineNode *originatingNode;
+};
+
+struct RwScopeTrace
+{
+    RwReqEntry *head;
+    RwScopeTrace *continuation;
+    RwScopeTrace *next;
+    RwScopeTrace *parent;
+};
+
+/* in p2define.c */
+extern void *StalacTiteAlloc(RwUInt32 size);
+extern void *StalacMiteAlloc(RwUInt32 size);
+extern RwUInt32 PipelineCalcNumUniqueClusters(RxPipeline *pipeline);
+
+/* in p2resort.c */
+extern void _rx_rxRadixExchangeSort(void *elements, RwUInt32 numElements, RwUInt32 elementSize,
+                                    RwUInt32 elementKeyOffset, RwUInt32 keyLo, RwUInt32 keyHi);
+
 static rxReq *_ReqCreate(RxPipelineNode *node, RwUInt32 numClusters)
 {
     rxReq *req;
@@ -80,7 +213,6 @@ static RwReqEntry *_ReqAddEntry(rxReq *req, RxClusterDefinition *clusterDef, RxC
     reqentry->clusterDef = clusterDef;
     reqentry->required = required;
     reqentry->inputs = inputs;
-    /* st after req, where Android has it before next: the order the original stores them in, inlined or not */
     reqentry->next = NULL;
     reqentry->req = req;
     reqentry->st = NULL;
@@ -116,6 +248,9 @@ static RwUInt32 _IoSpecSearch4Cluster(RxIoSpec *iospec, RxClusterDefinition *clu
     return (RwUInt32)-1;
 }
 
+#ifdef NONMATCHING
+/* Near-miss: the inlined searches keep their counter and pointers in other registers, and the original bumps the
+   counter once per unrolled copy (0x36f8ac) where gcc adds 4 at the loop's end; also in the three passes below */
 static void _PropDownElimPath(RxPipeline *pipeline, RxPipelineNode *node, RxClusterDefinition *clusterDef)
 {
     RwUInt32 i;
@@ -157,7 +292,6 @@ static void _PropDownElimPath(RxPipeline *pipeline, RxPipelineNode *node, RxClus
     }
 }
 
-/* As _ReqCreate, PC's code returns NULL on its own */
 static RwScopeTrace *_ScopeTraceCreate(RwScopeTrace **headref)
 {
     RwScopeTrace *scopetrace;
@@ -220,7 +354,10 @@ static void _ScopeTraceMerge(RwScopeTrace **headref, RwScopeTrace *p, RwScopeTra
     }
 }
 
-/* inlined into _rxChaseDependencies, its only caller */
+#endif
+
+#ifdef NONMATCHING
+/* Near-misses, as _PropDownElimPath */
 static RwUInt32 _PropagateDependenciesAndKillDeadPaths(RxPipeline *pipeline)
 {
     RwUInt32 numUniqueClusters;
@@ -234,10 +371,6 @@ static RwUInt32 _PropagateDependenciesAndKillDeadPaths(RxPipeline *pipeline)
     {
         RxIoSpec *iospec = &node->nodeDef->io;
 
-        /* The first loop reads its bounds and clusters through node->nodeDef->io, not iospec (Android's text). Compiled
-           with r15c, both give libGTASA's code, but only this form gives its DWARF: iospec has no location at all in
-           the original, as here (Android's iospec reads give it one), and the cluster reads get the original's rows
-           and columns, 530:35 and 530:57 for cluster's, 541:61 for cluster2's (Android's give one row) */
         for (j = 0; j < node->nodeDef->io.numClustersOfInterest; j++)
         {
             RxClusterDefinition *cluster =
@@ -256,12 +389,6 @@ static RwUInt32 _PropagateDependenciesAndKillDeadPaths(RxPipeline *pipeline)
 
                 if (cluster == cluster2)
                 {
-                    /* cluster2 named in the duplicate error, where Android names cluster (the same pointer there;
-                       libGTASA's code and DWARF are the same for both, so Android's choice isn't evidence). The SDK
-                       object reads the name through cluster2's register (`mov eax, [esi]` at 80f3ed, esi loaded at
-                       80f131) while cluster sits in its slot ([esp+20h]), and VC6 doesn't swap a pointer for one it
-                       was just compared equal to: with cluster->name it reads through cluster (fm8, 724 bytes off).
-                       So the read the asm executes is cluster2->name. */
                     RWERRORCORE((E_RX_DEP_DUPLICATECLUSTERDEFS, node->nodeDef->name, cluster2->name));
                     return E_RX_DEP_DUPLICATECLUSTERDEFS;
                 }
@@ -474,6 +601,14 @@ static RwUInt32 _TraceClusterScopes(RxPipeline *pipeline, RwScopeTrace **stheadr
 
     return 0;
 }
+#else
+extern RwUInt32 func_0036FB30(RxPipeline *pipeline);
+extern RwUInt32 func_003702D0(RxPipeline *pipeline);
+extern RwUInt32 func_00370938(RxPipeline *pipeline, RwScopeTrace **stheadref);
+#define _PropagateDependenciesAndKillDeadPaths func_0036FB30
+#define _ForAllNodeReqsAddOutputClustersAndBuildContinuityBitfields func_003702D0
+#define _TraceClusterScopes func_00370938
+#endif
 
 static RwUInt32 _AssignClusterSlots(RxPipeline *pipeline, RwScopeTrace **stheadref)
 {
@@ -622,8 +757,6 @@ static void _MyEnumPipelineClustersCallBack(RxClusterDefinition *clusterdef, RwU
     pipelineCluster->creationAttributes = clusterdef->defaultAttributes;
 }
 
-/* The packet is sized for packetNumClusterSlots - 1 clusters with no test for 0, as PC does. The counts are tested
- * > 0, and pipelineCluster and reqEntry are initialised where declared (VC6 keeps reqEntry's bounds test then) */
 static RwUInt32 _ForAllNodesWriteClusterAllocations(RxPipeline *pipeline, RwScopeTrace *stHead)
 {
     RwUInt32 numPipelineRequiresClusters;
@@ -666,7 +799,7 @@ static RwUInt32 _ForAllNodesWriteClusterAllocations(RxPipeline *pipeline, RwScop
         }
 
         node->slotsContinue =
-            (RwUInt32 *)StalacMiteAlloc(rxSTALACUNIT + pipeline->packetNumClusterSlots * rxSTALACUNIT);
+            (RwUInt32 *)StalacMiteAlloc((pipeline->packetNumClusterSlots + 1) * rxSTALACUNIT);
 
         if (node->nodeDef->io.numClustersOfInterest > 0)
         {
@@ -732,13 +865,7 @@ static RwUInt32 _ForAllNodesWriteClusterAllocations(RxPipeline *pipeline, RwScop
     return 0;
 }
 
-/* The original inlines _PropagateDependenciesAndKillDeadPaths but calls _ReqCreate, _ReqAddEntry and
- * _IoSpecSearch4Cluster from it, while it inlines _ReqAddEntry and _IoSpecSearch4Cluster into the smaller
- * _ForAllNodeReqsAddOutputClustersAndBuildContinuityBitfields (the #822 helpers static, as in the SDK). It matches with
- * the propagation's first loop reading the clusters through node->nodeDef->io (#2538): `iospec->` reads under VC6 give
- * node ebp and iospec ebx where the original has node in ebx and iospec and cluster in their slots (solo93,
- * 2026-11-15), and r15c compiles of Android's p2dep.cpp show the nodeDef reads are libGTASA's too (its location lists
- * and the rows 530:35/57 and 541:61, #3396) */
+/* _AssignClusterSlots is expanded inline here */
 RwUInt32 _rxChaseDependencies(RxPipeline *pipeline)
 {
     RwScopeTrace *sthead = NULL;

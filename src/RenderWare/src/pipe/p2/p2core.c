@@ -218,10 +218,6 @@ RxPipelineNode *RxPipelineNodeForAllConnectedOutputs(RxPipelineNode *node, RxPip
     return NULL;
 }
 
-void _rwPipelineCheckForTramplingOfNodePrivateSpace(RxPipeline *pipeline)
-{
-}
-
 RxPipeline *RxPipelineExecute(RxPipeline *pipeline, void *data, RwBool heapReset)
 {
     RxPipelineNode *node;

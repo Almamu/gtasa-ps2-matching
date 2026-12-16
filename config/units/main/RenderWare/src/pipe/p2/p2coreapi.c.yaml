@@ -12,5 +12,6 @@ matched:
 - RxPipelineNodeGetPipelineCluster
 - RxPipelineNodeSendConfigMsg
 - RxPipelineSetFreeListCreateParams
+- _rwPipelineCheckForTramplingOfNodePrivateSpace
 - _rxPipelineClose
 - _rxPipelineOpen

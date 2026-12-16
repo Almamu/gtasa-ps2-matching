@@ -1,6 +1,6 @@
 src: src/RenderWare/world/bameshopapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O3
+flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
 - RpBuildMeshGenerateDefaultIgnoreWindingTriStrip
 - RpBuildMeshGenerateDefaultTriStrip
@@ -8,5 +8,7 @@ matched:
 - RpBuildMeshGenerateExhaustiveTriStrip
 - RpBuildMeshGeneratePreprocessIgnoreWindingTriStrip
 - RpBuildMeshGeneratePreprocessTriStrip
+- RpBuildMeshGenerateTrivialTriStrip
 - RpMeshGetTriStripMethod
 - RpMeshSetTriStripMethod
+- _rpMeshOptimise

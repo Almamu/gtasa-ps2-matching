@@ -97,15 +97,15 @@ glabel func_0036FB30
     /* 26FDE8 0036FC68 D1FF4014 */  bnez       $v0, .L0036FBB0
     /* 26FDEC 0036FC6C 18102C02 */   mult      $v0, $s1, $t4
   .L0036FC70:
-    /* 26FDF0 0036FC70 96BA0D0C */  jal        func_0036EA58
+    /* 26FDF0 0036FC70 96BA0D0C */  jal        PipelineCalcNumUniqueClusters
     /* 26FDF4 0036FC74 6000A48F */   lw        $a0, 0x60($sp)
     /* 26FDF8 0036FC78 2D884000 */  daddu      $s1, $v0, $zero
-    /* 26FDFC 0036FC7C F2BA0D0C */  jal        func_0036EBC8
+    /* 26FDFC 0036FC7C F2BA0D0C */  jal        StalacTiteAlloc
     /* 26FE00 0036FC80 14000424 */   addiu     $a0, $zero, 0x14
     /* 26FE04 0036FC84 2D804000 */  daddu      $s0, $v0, $zero
     /* 26FE08 0036FC88 0C000012 */  beqz       $s0, .L0036FCBC
     /* 26FE0C 0036FC8C 24000524 */   addiu     $a1, $zero, 0x24
-    /* 26FE10 0036FC90 F2BA0D0C */  jal        func_0036EBC8
+    /* 26FE10 0036FC90 F2BA0D0C */  jal        StalacTiteAlloc
     /* 26FE14 0036FC94 18202502 */   mult      $a0, $s1, $a1
     /* 26FE18 0036FC98 08004010 */  beqz       $v0, .L0036FCBC
     /* 26FE1C 0036FC9C 0C0002AE */   sw        $v0, 0xC($s0)

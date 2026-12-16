@@ -42,7 +42,7 @@ glabel func_00370938
     /* 270B24 003709A4 0C00228E */  lw         $v0, 0xC($s1)
     /* 270B28 003709A8 1D004054 */  bnel       $v0, $zero, .L00370A20
     /* 270B2C 003709AC 1C00628E */   lw        $v0, 0x1C($s3)
-    /* 270B30 003709B0 F2BA0D0C */  jal        func_0036EBC8
+    /* 270B30 003709B0 F2BA0D0C */  jal        StalacTiteAlloc
     /* 270B34 003709B4 10000424 */   addiu     $a0, $zero, 0x10
     /* 270B38 003709B8 2D184000 */  daddu      $v1, $v0, $zero
     /* 270B3C 003709BC 08006010 */  beqz       $v1, .L003709E0

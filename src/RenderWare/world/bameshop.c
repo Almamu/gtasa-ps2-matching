@@ -2539,49 +2539,6 @@ static void _rpTriStripMeshCreateOutput(RpTriStripMesh *inMesh, RpMesh *outMesh,
     outMesh->numIndices = (RwUInt32)(indices - outMesh->indices);
 }
 
-RpMeshHeader *RpBuildMeshGenerateTrivialTriStrip(RpBuildMesh *buildMesh, void *data)
-{
-    RpMeshHeader *result;
-    RpBuildMeshTriangle *meshTriangles;
-    RwUInt32 numIndices;
-    RwUInt32 numTriangles;
-    RwInt32 numStrips;
-    RwUInt32 meshSize;
-    RxVertexIndex *FillStripInds;
-    RpMesh *FillStripEl;
-
-    numTriangles = buildMesh->numTriangles;
-    meshTriangles = buildMesh->meshTriangles;
-    numStrips = numTriangles;
-    numIndices = numTriangles * 3;
-
-    meshSize = sizeof(RpMeshHeader) + numStrips * sizeof(RpMesh) + numIndices * sizeof(RxVertexIndex);
-    result = _rpMeshHeaderCreate(meshSize);
-    memset(result, TRISTRIPMESHFILL, meshSize);
-
-    result->flags = rpMESHHEADERTRISTRIP;
-    result->numMeshes = (RwUInt16)numStrips;
-    result->serialNum = 0;
-    result->totalIndicesInMesh = numIndices;
-    result->firstMeshOffset = 0;
-
-    FillStripEl = (RpMesh *)(result + 1);
-    FillStripInds = (RxVertexIndex *)(FillStripEl + numStrips);
-    while (--numStrips >= 0)
-    {
-        FillStripEl->indices = FillStripInds;
-        FillStripEl->numIndices = 3;
-        FillStripEl->material = meshTriangles->material;
-        *FillStripInds++ = meshTriangles->vertIndex[0];
-        *FillStripInds++ = meshTriangles->vertIndex[1];
-        *FillStripInds++ = meshTriangles->vertIndex[2];
-        meshTriangles++;
-        FillStripEl++;
-    }
-
-    return result;
-}
-
 /* Inlined into BuildMeshGenerateExhaustiveTriStrip, its only caller, in the SDK's object as here (VC6 does so by itself).
  * Each trial strip counts from a copy of trisUsed, as libGTASA's DWARF and columns give it (rwline2): startTrisUsed
  * (line 1512 of its source, beside source), `trisUsed = startTrisUsed + 1 +` with TriStripFollow on the next line
@@ -3546,42 +3503,5 @@ RpMeshHeader *_rpTriListMeshGenerate(RpBuildMesh *buildMesh, void *data)
     }
 
     RWERROR((E_RW_NOMEM, sizeof(RpBuildMeshTriangle *) * buildMesh->numTriangles));
-    return NULL;
-}
-
-RpMeshHeader *_rpMeshOptimise(RpBuildMesh *mesh, RwUInt32 flags)
-{
-    RpTriStripMeshCallBack func;
-    void *data;
-
-    if (mesh)
-    {
-        RpMeshHeader *newMesh;
-
-        if (!mesh->numTriangles)
-        {
-            _rpBuildMeshDestroy(mesh);
-            return &MeshopStatic.nullMeshHeader;
-        }
-
-        if (flags & rpMESHHEADERTRISTRIP)
-        {
-            func = MeshopStatic.meshTristripMethod;
-            data = MeshopStatic.data;
-        }
-        else
-        {
-            func = _rpTriListMeshGenerate;
-            data = NULL;
-        }
-
-        newMesh = func(mesh, data);
-        if (newMesh)
-        {
-            _rpBuildMeshDestroy(mesh);
-            return newMesh;
-        }
-    }
-
     return NULL;
 }

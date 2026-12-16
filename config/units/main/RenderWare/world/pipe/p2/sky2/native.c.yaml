@@ -1,0 +1,3 @@
+src: src/RenderWare/world/pipe/p2/sky2/native.c
+compiler: ee-gcc2.95.3-136
+flags: -O3

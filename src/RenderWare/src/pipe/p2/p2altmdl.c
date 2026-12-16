@@ -1,14 +1,69 @@
 #include <rwcore.h>
 
-#include "p2core.h"
+#include "p2nodetypes.h"
 
-/* The file's common, a global with no value, which the linker lays out after every file's .bss (c9bc40) */
-RxExecutionContext _rxExecCtxGlobal;
+/* The PS2 build of RenderWare's p2altmdl.c: the embedded packet's moves between pipelines and nodes (0x36a848-0x36af84,
+   between bapipe.c's and p2core.c's code, as the SDK's file order has it). Drafts, none matched yet: the bodies are the
+   PC version's. _rxPacketDestroy is closest (its unrolled loop has the original's shape, but the original leaves a nop
+   after the cluster's first cleared word, 0x36ad3c, and allocates other registers) */
+
+enum
+{
+    rxCLFLAGS_NULL = 0x00,
+    rxCLFLAGS_CLUSTERVALID = 0x01,
+    rxCLFLAGS_EXTERNAL = 0x02,
+    rxCLFLAGS_EXTERNALMODIFIABLE = 0x04 | rxCLFLAGS_EXTERNAL,
+    rxCLFLAGS_MODIFIED = 0x08
+};
+
+struct RxPipelineCluster
+{
+    RxClusterDefinition *clusterRef;
+    RwUInt32 creationAttributes;
+};
+
+typedef struct RxPipelineRequiresCluster
+{
+    RxClusterDefinition *clusterDef;
+    RxClusterValidityReq rqdOrOpt;
+    RwUInt32 slotIndex;
+} RxPipelineRequiresCluster;
+
+typedef struct RxCluster
+{
+    RwUInt16 flags;
+    RwUInt16 stride;
+    void *data;
+    void *currentData;
+    RwUInt32 numAlloced;
+    RwUInt32 numUsed;
+    RxPipelineCluster *clusterRef;
+    RwUInt32 attributes;
+} RxCluster;
+
+typedef struct RxPacket
+{
+    RwUInt16 flags;
+    RwUInt16 numClusters;
+    RxPipeline *pipeline;
+    RwUInt32 *inputToClusterSlot;
+    RwUInt32 *slotsContinue;
+    RxPipelineCluster **slotClusterRefs;
+    RxCluster clusters[1];
+} RxPacket;
+
+typedef struct RxHeap RxHeap;
+
+/* in p2core.c */
+extern RxHeap *_rxHeapGlobal;
+
+/* in p2heap.c */
+extern void RxHeapFree(RxHeap *heap, void *block);
 
 void _rxPacketDestroy(RxPacket *packet);
 
-/* Moves the clusters the next pipeline needs from the old packet into its own (Android's p2altmdl.cpp, with the cluster
-   count read once per requirement as PC's asm does) */
+/* Moves the clusters the next pipeline needs from the old packet into its own, the cluster count read once per
+   requirement */
 static void rxPacketCrossPipelineAlignClusters(RxPacket *packet, RxPipeline *toPipeline, RxPacket *oldPacket)
 {
     RwUInt32 i, j;
@@ -88,7 +143,7 @@ RxPipelineNode *_rxEmbeddedPacketBetweenNodes(RxPipeline *pipeline, RxPipelineNo
                             {
                                 RxHeapFree(_rxHeapGlobal, cl->data);
                             }
-                            /* flags and stride cleared as one word, as Android's */
+                            /* flags and stride cleared as one word */
                             *(RwUInt32 *)&cl->flags = 0;
                             cl->data = NULL;
                             cl->numAlloced = 0;
@@ -131,7 +186,7 @@ void _rxPacketDestroy(RxPacket *packet)
             {
                 RxHeapFree(_rxHeapGlobal, cl->data);
             }
-            /* flags and stride cleared as one word, as Android's */
+            /* flags and stride cleared as one word */
             *(RwUInt32 *)&cl->flags = 0;
             cl->data = NULL;
             cl->numAlloced = 0;

@@ -289,6 +289,19 @@ RxPipelineNode *RxPipelineNodeForAllConnectedOutputs(RxPipelineNode *node, RxPip
     return NULL;
 }
 
+/* The release build's checks: the loop over the nodes is left with nothing in it (0x36bd80) */
+void _rwPipelineCheckForTramplingOfNodePrivateSpace(RxPipeline *pipeline)
+{
+    if (pipeline != NULL)
+    {
+        RwUInt32 i;
+
+        for (i = 0; i < pipeline->numNodes; i++)
+        {
+        }
+    }
+}
+
 RxPipelineCluster *RxPipelineNodeGetPipelineCluster(RxPipelineNode *node, RwUInt32 clustersOfInterestIndex)
 {
     RxPipelineCluster *result = NULL;

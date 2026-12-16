@@ -1860,6 +1860,9 @@ _rpBuildMeshAddTriangle = 0x0037FB30; // type:func
 _rpMeshOptimise = 0x003886D8; // type:func
 
 _rxExecCtxGlobal = 0x0082A8C0;
+// p2define.c's stalactite/stalagmite limits (static in RenderWare, a two-pointer struct in .sdata), which
+// StalacTiteAlloc, StalacMiteAlloc and RxLockedPipeUnlock read
+gMemoryLimits = 0x00667B20;
 
 LightSync = 0x0037D670; // type:func
 
