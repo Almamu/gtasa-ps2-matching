@@ -128,9 +128,10 @@ void CWeaponEffects::ClearAllCrosshairs()
 // clamp is Android's Min then Max on two lines, as the DWARF has them, since CMaths::Min/Max became if/else); the arrow has one size static (15) for Android's 15, 7.5 and 1.5, its apex is triPts[0],
 // and its second triangle is the first moved by a tenth of that and scaled by 0.8; the passenger's crosshair is drawn
 // whatever the ammo, 10 wide, and the lock-on box needs only a target.
-// NONMATCHING: only the co-op arrow's second (inset) triangle is off (0x14013c-0x140244): the game computes the inset
-// and half size back to back and keeps 15 in $f6, and this schedules them apart. The first triangle reads the static
-// in each term (one load) and matches; locals for it, or for the inset triangle's terms inline, are further off
+// NONMATCHING: only the co-op arrow's second (inset) triangle is off (0x140180-0x140214), and only in its float
+// registers: the schedule is the game's, but the game keeps 0.8 in $f4 where this has $f2 (and rotates $f2/$f3/$f4
+// for triPts[0]'s reloads and the y terms). The first triangle reads the static in each term (one load) and matches;
+// the inset triangle reads it the same way, with locals for the forward terms and the y half width
 void CWeaponEffects::Render()
 {
     if (TheCamera.m_WideScreenOn)
@@ -247,17 +248,13 @@ void CWeaponEffects::Render()
                                       0.5f * TEST_EXTRA_TRI_SIZE * fTempPedCos;
                         CSprite::RenderOneXLUSprite_Triangle(triPts[0].x, triPts[0].y, triPts[1].x, triPts[1].y,
                                                              triPts[2].x, triPts[2].y, 2.5f, 0, 0, 0, 255, 1.0f, 255);
-                        float fSize = TEST_EXTRA_TRI_SIZE;
-                        float fInset = 0.1f * fSize;
-                        float fHalfSize = 0.5f * fSize;
-                        triPts[0].x += fInset * fTempPedCos;
-                        triPts[0].y += fInset * fTempPedSin;
-                        float fForwardX = fSize * fTempPedCos;
-                        float fHalfWidthX = fHalfSize * fTempPedSin;
-                        float fHalfWidthY = fHalfSize * fTempPedCos;
-                        triPts[1].x = triPts[0].x + 0.8f * (fForwardX + fHalfWidthX);
-                        triPts[2].x = triPts[0].x + 0.8f * (fForwardX - fHalfWidthX);
-                        float fForwardY = fSize * fTempPedSin;
+                        triPts[0].x += 0.1f * TEST_EXTRA_TRI_SIZE * fTempPedCos;
+                        triPts[0].y += 0.1f * TEST_EXTRA_TRI_SIZE * fTempPedSin;
+                        float fForwardX = TEST_EXTRA_TRI_SIZE * fTempPedCos;
+                        triPts[1].x = triPts[0].x + 0.8f * (fForwardX + 0.5f * TEST_EXTRA_TRI_SIZE * fTempPedSin);
+                        triPts[2].x = triPts[0].x + 0.8f * (fForwardX - 0.5f * TEST_EXTRA_TRI_SIZE * fTempPedSin);
+                        float fForwardY = TEST_EXTRA_TRI_SIZE * fTempPedSin;
+                        float fHalfWidthY = 0.5f * TEST_EXTRA_TRI_SIZE * fTempPedCos;
                         triPts[1].y = triPts[0].y + 0.8f * (fForwardY - fHalfWidthY);
                         triPts[2].y = triPts[0].y + 0.8f * (fForwardY + fHalfWidthY);
                         CSprite::RenderOneXLUSprite_Triangle(

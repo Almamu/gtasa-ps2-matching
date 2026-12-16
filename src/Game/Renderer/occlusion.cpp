@@ -344,6 +344,8 @@ inline bool CActiveOccluder::IsPointWithinOcclusionArea(float PointX, float Poin
 // Android's `a != b && ProcessLineSegment(...)` on one line each (columns [7 30 56]), but `!=` is cl's cmp, not the
 // original's xor, so the PC text differs from the mobile one there anyway. GetRotX's call without the draft's extra
 // brackets round it, with the tests nested, puts the EH state store after the second product's lea, as the original.
+// Near miss (PS2, 0x3B1CB0): the code lines up the whole way; left are the stack offsets of the centre's first copy and of
+// the four matrices (see COccluder::GetCenter).
 bool COccluder::ProcessOneOccluder(CActiveOccluder *pActive)
 {
     CVector VecX, VecY, VecZ, Pos;
@@ -353,7 +355,7 @@ bool COccluder::ProcessOneOccluder(CActiveOccluder *pActive)
 
     pActive->LinesUsed = 0;
 
-    Pos = CVector(GetCenterX(), GetCenterY(), GetCenterZ());
+    Pos = GetCenter();
 
     if (!CalcScreenCoors(Pos, &gCenterOnScreen))
         return false;
