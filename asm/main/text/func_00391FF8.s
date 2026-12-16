@@ -109,7 +109,7 @@ glabel func_00391FF8
     /* 2922E4 00392164 4CFE0C0C */  jal        RwFrameGetLTM
     /* 2922E8 00392168 3C0065A4 */   sh        $a1, 0x3C($v1)
     /* 2922EC 0039216C 2D804000 */  daddu      $s0, $v0, $zero
-    /* 2922F0 00392170 92DE0D0C */  jal        func_00377A48
+    /* 2922F0 00392170 92DE0D0C */  jal        RpAtomicGetWorldBoundingSphere
     /* 2922F4 00392174 2D208002 */   daddu     $a0, $s4, $zero
     /* 2922F8 00392178 30000326 */  addiu      $v1, $s0, 0x30
     /* 2922FC 0039217C 000044C4 */  lwc1       $f4, 0x0($v0)

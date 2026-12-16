@@ -766,7 +766,7 @@ RpWorld *RpWorldRemoveClump(RpWorld *world, RpClump *clump)
 
 #undef SetWorldError
 
-extern const RwSphere *func_00377A48(RpAtomic *atomic);
+extern const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic);
 
 RwCamera *RwCameraForAllClumpsInFrustum(RwCamera *camera, void *data)
 {
@@ -810,7 +810,7 @@ RwCamera *RwCameraForAllClumpsInFrustum(RwCamera *camera, void *data)
 
                 if (clumpExt->unk4 != renderFrame)
                 {
-                    const RwSphere *sphere = func_00377A48(tie->apAtom);
+                    const RwSphere *sphere = RpAtomicGetWorldBoundingSphere(tie->apAtom);
 
                     if (RwCameraFrustumTestSphere(camera, sphere) != rwSPHEREOUTSIDE)
                     {
@@ -1102,7 +1102,7 @@ static void WorldAttachAtomicSphere(RpWorld *world, RpAtomic *atomic)
 
     nStack = 0;
 
-    worldSphere = func_00377A48(atomic);
+    worldSphere = RpAtomicGetWorldBoundingSphere(atomic);
     inf = worldSphere->center;
     sup = inf;
     inf.x -= worldSphere->radius;
@@ -1424,7 +1424,7 @@ RwCamera *RwCameraForAllAtomicsInFrustum(RwCamera *camera, RpAtomicCallBack call
 
             if (atomic && atomic->renderFrame != renderFrame)
             {
-                const RwSphere *sphere = func_00377A48(tie->apAtom);
+                const RwSphere *sphere = RpAtomicGetWorldBoundingSphere(tie->apAtom);
 
                 if (RwCameraFrustumTestSphere(camera, sphere) != rwSPHEREOUTSIDE)
                 {

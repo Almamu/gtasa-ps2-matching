@@ -186,7 +186,7 @@ glabel func_003C2ED8
     /* 2C32D0 003C3150 7000B027 */  addiu      $s0, $sp, 0x70
     /* 2C32D4 003C3154 02000224 */  addiu      $v0, $zero, 0x2
     /* 2C32D8 003C3158 2D20A002 */  daddu      $a0, $s5, $zero
-    /* 2C32DC 003C315C 92DE0D0C */  jal        func_00377A48
+    /* 2C32DC 003C315C 92DE0D0C */  jal        RpAtomicGetWorldBoundingSphere
     /* 2C32E0 003C3160 7000A2AF */   sw        $v0, 0x70($sp)
     /* 2C32E4 003C3164 2D204000 */  daddu      $a0, $v0, $zero
     /* 2C32E8 003C3168 1C11838F */  lw         $v1, %gp_rel(D_0066C30C)($gp)
@@ -377,7 +377,7 @@ glabel func_003C2ED8
     /* 2C3588 003C3408 4CFE0C0C */  jal        RwFrameGetLTM
     /* 2C358C 003C340C 3C0065A4 */   sh        $a1, 0x3C($v1)
     /* 2C3590 003C3410 2D804000 */  daddu      $s0, $v0, $zero
-    /* 2C3594 003C3414 92DE0D0C */  jal        func_00377A48
+    /* 2C3594 003C3414 92DE0D0C */  jal        RpAtomicGetWorldBoundingSphere
     /* 2C3598 003C3418 2D208002 */   daddu     $a0, $s4, $zero
     /* 2C359C 003C341C 30000326 */  addiu      $v1, $s0, 0x30
     /* 2C35A0 003C3420 000044C4 */  lwc1       $f4, 0x0($v0)

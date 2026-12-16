@@ -912,7 +912,7 @@ RpWorldSector *_rpSectorDefaultRenderCallBack(RpWorldSector *sector)
 }
 
 extern RwCamera *RwCameraForAllSectorsInFrustum(RwCamera *camera, RpWorldSectorCallBack callback, void *data);
-extern const RwSphere *func_00377A48(RpAtomic *atomic);
+extern const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic);
 
 static RpWorldSector *WorldSectorRender(RpWorldSector *sector, void *pData)
 {
@@ -932,7 +932,7 @@ static RpWorldSector *WorldSectorRender(RpWorldSector *sector, void *pData)
                 if (atomic->renderFrame != RWSRCGLOBAL(renderFrame))
                 {
                     if (RwCameraFrustumTestSphere((RwCamera *)RWSRCGLOBAL(curCamera),
-                                                  func_00377A48(atomic)) != rwSPHEREOUTSIDE)
+                                                  RpAtomicGetWorldBoundingSphere(atomic)) != rwSPHEREOUTSIDE)
                     {
                         atomic->renderCallBack(atomic);
                     }

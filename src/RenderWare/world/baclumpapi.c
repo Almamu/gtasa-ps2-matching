@@ -1866,7 +1866,7 @@ RpClump *RpClumpStreamRead(RwStream *stream)
 }
 
 #define RwRealMax2(a, b) (((a) > (b)) ? (a) : (b))
-#define RwRealMax3(a, b, c) RwRealMax2(a, RwRealMax2(c, b))
+#define RwRealMax3(a, b, c) RwRealMax2(RwRealMax2(c, b), a)
 
 void _rpAtomicResyncInterpolatedSphere(RpAtomic *atomic)
 {
@@ -1918,8 +1918,9 @@ void _rpAtomicResyncInterpolatedSphere(RpAtomic *atomic)
     }
 }
 
-/* Near-miss (73 of 76 instructions with -ffast-math, which the unit doesn't use yet: the game's max.s needs it,
-   0x377b30): the game keeps the larger scale in $f1 for the square root, sqrt.s $f1, $f1 (0x377b34), gcc in $f0 */
+/* The unit is built with -ffast-math: the game's max.s needs it (0x377b30). The outer maximum takes the x scale
+   second and the radius is multiplied by the scale, not the other way round: the scale stays in $f1 for the square
+   root, sqrt.s $f1, $f1 (0x377b38) */
 const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic)
 {
     RwMatrix *matrix;
@@ -1957,7 +1958,7 @@ const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic)
             atomicScale2 = RwRealMax3(atomicXScale2, atomicYScale2, atomicZScale2);
             rwSqrtMacro(&atomicScale, atomicScale2);
 
-            atomic->worldBoundingSphere.radius = atomicScale * atomic->boundingSphere.radius;
+            atomic->worldBoundingSphere.radius = atomic->boundingSphere.radius * atomicScale;
         }
         else
         {

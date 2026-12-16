@@ -1,6 +1,6 @@
 src: src/RenderWare/world/baclumpapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables
+flags: -O3 -ffast-math -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables
 matched:
 - AtomicDefaultRenderCallBack
 - AtomicSync
@@ -14,6 +14,7 @@ matched:
 - RpAtomicCreate
 - RpAtomicDestroy
 - RpAtomicGetPluginOffset
+- RpAtomicGetWorldBoundingSphere
 - RpAtomicInstance
 - RpAtomicRegisterPlugin
 - RpAtomicRegisterPluginStream
