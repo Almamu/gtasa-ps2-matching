@@ -511,7 +511,15 @@ void CAEAmbienceTrackManager::UpdateAmbienceTrackAndVolume()
             // the PS2 goes through the track and volume it picks (0x594fe8)
             NewAmbienceTrackID = AUDIO_TRACK_AMBIENCE_RIOT;
             fMaxAudioZoneVolume = -12.0f;
-            if (!IsAmbienceTrackActive())
+            // The PS2 (0x594ff0) builds IsAmbienceTrackActive()'s 0/1 straight in bFadeOut's register and tests it;
+            // calling the inline (into bFadeOut or not) leaves it in $v1, or adds an andi
+            // TODO(#1491): the inline's test written out, with the dead store ahead of it, gives that
+            bFadeOut = true;
+            if (m_nAmbienceStatus == AMBIENCE_STOPPED)
+                bFadeOut = false;
+            else
+                bFadeOut = true;
+            if (!bFadeOut)
             {
                 m_RequestedSettings.TrackID = NewAmbienceTrackID;
                 m_nAmbienceStatus = AMBIENCE_STARTING;

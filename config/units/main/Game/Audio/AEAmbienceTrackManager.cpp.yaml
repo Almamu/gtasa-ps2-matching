@@ -11,6 +11,7 @@ matched:
 - StartTrackPlayback__23CAEAmbienceTrackManagerFv
 - StopAmbienceTrack__23CAEAmbienceTrackManagerFv
 - StopSpecialMissionAmbienceTrack__23CAEAmbienceTrackManagerFv
+- UpdateAmbienceTrackAndVolume__23CAEAmbienceTrackManagerFv
 - __sinit_AEAmbienceTrackManager.cpp
 constants:
   GetAmbienceTrackStatus__23CAEAmbienceTrackManagerFv+0xc: 0x00655690

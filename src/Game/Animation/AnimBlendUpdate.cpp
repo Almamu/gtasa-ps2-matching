@@ -21,13 +21,6 @@
 // The numbers left bare in this file (#4452): the root keyframe's height adjustment between -0.8f and -0.4f (its
 // 2.5f and 2.0f), as Android has them
 
-// Every frame callback's inlined CQuaternion::Normalise sums its squares unfused (mul, mul, mul, add, mul, add, add,
-// up to 0x1048cc) where Metrowerks otherwise uses the float accumulator (mula/madd), hence the pragma. TODO(#1454): the
-// game fuses DotProduct's sum in the same functions (0x1031f8), so the setting can't be the original's; no source
-// shape of Normalise found keeps it unfused with the accumulator on (separate `+=` statements give the right
-// instructions in other registers)
-#pragma usefloatacc off
-
 // inline: the game has no copy of its own, RpAnimBlendClumpUpdateAnimations has it twice (0x102b84, 0x102bc0)
 inline void CAnimBlendAssociation::UpdateTimeStep(float fTimeStep, float oneOverTotalTime)
 {
@@ -356,9 +349,6 @@ void FrameUpdateCallBackSkinned(AnimBlendFrameData *pFrameData, void *pData)
 
     AnimBlendUpdateData *pAnimBlendUpdateData = (AnimBlendUpdateData *)pData;
     RpHAnimBlendInterpFrame *pStdKeyFrame = pFrameData->pStdKeyFrame;
-    // NONMATCHING (TODO(#1454)): with `usefloatacc off` (see the top of the file) DotProduct's sum is unfused here,
-    // where the game's (0x1031f8) is mula/madd/adda/madd; the same goes for the velocity extraction (0x1035f8) and
-    // compressed (0x103fbc) copies. Everything else matches
     CVector vec, tempTrans(0.0f, 0.0f, 0.0f);
     CQuaternion quat, tempQuat(0.0f, 0.0f, 0.0f, 0.0f);
     float blendWithTrans = 0.0f;
