@@ -220,7 +220,10 @@ extern RwStream *_rwStreamInitialize(RwStream *stream, RwBool rwOwned, RwStreamT
     ((t)->filterAddressing = ((t)->filterAddressing & ~rwTEXTUREFILTERMODEMASK) | \
      (((RwUInt32)(f)) & rwTEXTUREFILTERMODEMASK), (t))
 #define RwTextureGetAddressing(t) \
-    ((RwTextureAddressMode)(((t)->filterAddressing & rwTEXTUREADDRESSINGUMASK) >> 8))
+    (((((t)->filterAddressing & rwTEXTUREADDRESSINGUMASK) >> 8) == \
+      (((t)->filterAddressing & rwTEXTUREADDRESSINGVMASK) >> 12)) \
+         ? ((RwTextureAddressMode)(((t)->filterAddressing & rwTEXTUREADDRESSINGUMASK) >> 8)) \
+         : rwTEXTUREADDRESSNATEXTUREADDRESS)
 #define RwTextureGetAddressingU(t) \
     ((RwTextureAddressMode)(((t)->filterAddressing & rwTEXTUREADDRESSINGUMASK) >> 8))
 #define RwTextureGetAddressingV(t) \

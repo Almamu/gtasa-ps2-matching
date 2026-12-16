@@ -1,6 +1,8 @@
 #ifndef RWPS2_MATFXDATA_H
 #define RWPS2_MATFXDATA_H
 
+#include <string.h>
+
 #include <rpmatfx.h>
 
 /* The PS2 puts each pass's effect tag at 0x20 in a 0x40-byte slot. */
@@ -18,6 +20,8 @@ struct MatFXBumpMapData
     RwTexture *texture;
     RwTexture *bumpTexture;
     RwReal coef;
+    /* 1 / the generated texture's width (0x003990B8, 0x00399DA0) */
+    RwReal invBumpWidth;
 };
 
 struct MatFXEnvMapData
@@ -65,5 +69,82 @@ struct __attribute__((aligned(16))) rpMatFXMaterialData
     MatFXEffectData data[rpMAXPASS];
     RpMatFXMaterialFlags flags;
 };
+
+struct RwMatFXInfo
+{
+    RwModuleInfo Module;
+    RwFreeList *MaterialData;
+};
+
+extern RwMatFXInfo MatFXInfo;
+extern "C" RwInt32 MatFXMaterialDataOffset;
+
+enum
+{
+    rwID_MATERIALEFFECTSPLUGIN = 0x120,
+    rwMEMHINTDUR_GLOBAL = 0x40000,
+    rwMEMHINTDUR_EVENT = 0x30000
+};
+
+/* A material's effect data, allocated on first use (inlined into the copy and stream read callbacks and
+   RpMatFXMaterialSetEffects) */
+static inline rpMatFXMaterialData *MatFXMaterialGetData(RpMaterial *material)
+{
+    rpMatFXMaterialData *materialData;
+
+    materialData = *RWPLUGINOFFSET(rpMatFXMaterialData *, material, MatFXMaterialDataOffset);
+
+    if (materialData == NULL)
+    {
+        materialData = (rpMatFXMaterialData *)RWSRCGLOBAL(memoryAlloc)(MatFXInfo.MaterialData,
+                                                                       rwMEMHINTDUR_EVENT | rwID_MATERIALEFFECTSPLUGIN);
+        if (materialData == NULL)
+            return NULL;
+
+        memset(materialData, 0, sizeof(rpMatFXMaterialData));
+        *RWPLUGINOFFSET(rpMatFXMaterialData *, material, MatFXMaterialDataOffset) = materialData;
+    }
+
+    return materialData;
+}
+
+/* The effect data of the pass that has this effect (NULL if none does) */
+static inline MatFXEffectUnion *MatFXGetData(RpMaterial *material, RpMatFXMaterialFlags flags)
+{
+    rpMatFXMaterialData *materialData;
+    RwUInt8 pass;
+
+    materialData = *RWPLUGINOFFSET(rpMatFXMaterialData *, material, MatFXMaterialDataOffset);
+
+    for (pass = rpSECONDPASS; pass < rpMAXPASS; pass++)
+    {
+        MatFXEffectData *effect = &materialData->data[pass];
+        if (effect->flag == flags)
+        {
+            return &effect->data;
+        }
+    }
+
+    return NULL;
+}
+
+static inline const MatFXEffectUnion *MatFXGetConstData(const RpMaterial *material, RpMatFXMaterialFlags flags)
+{
+    const rpMatFXMaterialData *materialData;
+    RwUInt8 pass;
+
+    materialData = *RWPLUGINOFFSETCONST(rpMatFXMaterialData *, material, MatFXMaterialDataOffset);
+
+    for (pass = rpSECONDPASS; pass < rpMAXPASS; pass++)
+    {
+        const MatFXEffectData *effect = &materialData->data[pass];
+        if (effect->flag == flags)
+        {
+            return &effect->data;
+        }
+    }
+
+    return NULL;
+}
 
 #endif

@@ -108,6 +108,6 @@ extern RwBool _rpSkinPipelinesDestroy(void);
 extern RpGeometry *func_00374E30(RpGeometry *geometry); /* _rpSkinInitialize */
 extern RwStream *func_003750C0(RwStream *stream, const RpGeometry *geometry); /* _rpSkinGeometryNativeWrite */
 extern RwInt32 func_003753F8(const RpGeometry *geometry); /* _rpSkinGeometryNativeSize */
-extern RpAtomic *func_00375458(RpAtomic *atomic, RpSkinType type); /* _rpSkinPipelinesAttach */
+extern RpAtomic *_rpSkinPipelinesAttach(RpAtomic *atomic, RpSkinType type);
 
 #endif /* SKIN_H */

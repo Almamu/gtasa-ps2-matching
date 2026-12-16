@@ -1,4 +1,5 @@
-#pragma once
+#ifndef P2RESORT_H
+#define P2RESORT_H
 
 #include <rwcore.h>
 
@@ -8,3 +9,5 @@ void _rx_rxRadixExchangeSort(void *elements, RwUInt32 numElements, RwUInt32 elem
 
 void _rxSelectionSort(void *elements, RwUInt32 numElements, RwUInt32 elementSize, RwUInt32 elementKeyOffset,
                       RwUInt32 keyLo, RwUInt32 keyHi);
+
+#endif
