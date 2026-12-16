@@ -2,6 +2,13 @@ src: src/RenderWare/driver/sky2/ps2meshcache.c
 compiler: ee-gcc2.95.3-136
 flags: -O3
 matched:
+- SkyMeshCachePluginAttach
 - SkyMeshCachePluginConstruct
 - SkyMeshCachePluginDestruct
 - SkyMeshEntryDestroyNotify
+constants:
+  SkyAtomicMeshCacheCopy: 0x00397258
+  SkyAtomicMeshCacheStreamAlways: 0x00397378
+  SkyGeometryMeshCacheCopy: 0x003971D0
+  SkyWorldSectorMeshCacheCopy: 0x003972F0
+  SkyWorldSectorMeshCacheStreamAlways: 0x00397448

@@ -36,7 +36,6 @@ extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length,
 #define rwSTRINGSTREAMBUFFERLENGTH 64  /* real name unknown */
 
 extern const RwChar nullString[1];
-extern int StrICmp(const RwChar *s1, const RwChar *s2);
 
 typedef union RwPtrChar
 {
@@ -90,6 +89,46 @@ RwChar *StrRChr(const RwChar *s, int c)
 
     return result.ptrChar;
 }
+
+#ifdef NONMATCHING
+/* 17 of 26 instructions: the original's loop leaves through the mismatch's return at its end (0x33a918) with the
+   result's zero set before the null tests, gcc's returns the difference in the loop */
+static int StrICmp(const RwChar *s1, const RwChar *s2)
+{
+    if (s1 && s2)
+    {
+        RwChar c1, c2;
+
+        do
+        {
+            c1 = *s1;
+            c2 = *s2;
+
+            if (c1 >= 'A' && c1 <= 'Z')
+            {
+                c1 = (RwChar)(c1 + ('a' - 'A'));
+            }
+
+            if (c2 >= 'A' && c2 <= 'Z')
+            {
+                c2 = (RwChar)(c2 + ('a' - 'A'));
+            }
+
+            if (c1 != c2)
+            {
+                return c1 - c2;
+            }
+
+            s1++;
+            s2++;
+        } while (c1);
+    }
+
+    return 0;
+}
+#else
+extern int StrICmp(const RwChar *s1, const RwChar *s2);
+#endif
 
 static RwChar *StrUpr(RwChar *s)
 {

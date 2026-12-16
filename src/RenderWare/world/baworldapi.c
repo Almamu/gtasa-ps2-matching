@@ -43,7 +43,7 @@ static void *WorldOpen(void *instance, RwInt32 offset, RwInt32 size);
 extern void *_rpBinaryWorldOpen(void *instance, RwInt32 offset, RwInt32 size);
 extern void *_rpBinaryWorldClose(void *instance, RwInt32 offset, RwInt32 size);
 extern RwBool _rpWorldObjRegisterExtensions(void);
-extern RwBool func_00396E78(void);
+extern RwBool SkyMeshCachePluginAttach(void);
 
 extern RwPluginRegistry worldTKList;
 extern RwInt32 _rwPluginRegistryAddPluginStream(RwPluginRegistry *registry, RwUInt32 id,
@@ -161,7 +161,7 @@ RwBool RpWorldPluginAttach(void)
         return FALSE;
     }
 
-    if (!func_00396E78())
+    if (!SkyMeshCachePluginAttach())
     {
         return FALSE;
     }
@@ -779,7 +779,7 @@ RpWorldSector *_rpSectorDefaultRenderCallBack(RpWorldSector *sector)
     return sector;
 }
 
-extern RwCamera *func_0038BA38(RwCamera *camera, RpWorldSectorCallBack callback, void *data);
+extern RwCamera *RwCameraForAllSectorsInFrustum(RwCamera *camera, RpWorldSectorCallBack callback, void *data);
 extern const RwSphere *func_00377A48(RpAtomic *atomic);
 
 static RpWorldSector *WorldSectorRender(RpWorldSector *sector, void *pData)
@@ -818,7 +818,7 @@ static RpWorldSector *WorldSectorRender(RpWorldSector *sector, void *pData)
 
 RpWorld *RpWorldRender(RpWorld *world)
 {
-    func_0038BA38((RwCamera *)RWSRCGLOBAL(curCamera), WorldSectorRender, world);
+    RwCameraForAllSectorsInFrustum((RwCamera *)RWSRCGLOBAL(curCamera), WorldSectorRender, world);
 
     return world;
 }

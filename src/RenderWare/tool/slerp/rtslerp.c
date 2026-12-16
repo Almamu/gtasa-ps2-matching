@@ -4,15 +4,34 @@
 #include <rpcriter.h>
 #include <rtquat.h>
 #include <rtslerp.h>
-/* RWERROR: rpdbgerr.h's release one, with the slerp toolkit's ID from this folder's rpplugin.h */
 #include <rpdbgerr.h>
 
 /* The file's RCS id, which the exe holds with these bytes */
 static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/tool/slerp/rtslerp.c#1 $";
 
-/* The slerp toolkit (the SDK's tool/slerp/rtslerp.obj in rtslerp.lib, which has the game's bytes). Its seven functions
-   were filed under rtbmp's chunk (#355) as sub_7ebd50 to sub_7ec5e0: rtslerp.obj's functions have the same sizes in the
-   same order, and Android's rtslerp.cpp has the same seven in that order, which gives them their names. */
+enum
+{
+    rwID_SLERPPLUGIN = 0x183,
+    rwMEMHINTDUR_EVENT = 0x30000
+};
+
+#define E_RW_NOMEM 0x80000013
+
+extern RwInt32 func_003331D8(RwInt32 code, ...);
+extern RwError *func_003332A0(RwError *error);
+#define _rwerror func_003331D8
+#define RwErrorSet func_003332A0
+
+/* RenderWare's release RWERROR, with this toolkit's plugin ID */
+#define RWERROR(ecode) \
+    MACRO_START \
+    { \
+        RwError _rwErrorCode; \
+        _rwErrorCode.pluginID = rwID_SLERPPLUGIN; \
+        _rwErrorCode.errorCode = _rwerror ecode; \
+        RwErrorSet(&_rwErrorCode); \
+    } \
+    MACRO_STOP
 
 /* from this cosine of the angle between the two rotations up, the angle counts as zero (nearlyZeroOm) */
 #define rtSLERPNEARLYZEROCOS ((RwReal)0.99999) /* real name unknown */
@@ -101,9 +120,8 @@ void RtSlerpDestroy(RtSlerp *spSlerp)
     RwFree(spSlerp);
 }
 
-/* Under VC6 a return in each end's branch gives the original's shared copy and register saves, and the position is
- * computed component by component, (end - start) * nDelta + start with nothing stored between, where Android's
- * RwV3dSub, RwV3dScale and RwV3dAdd store each step */
+/* The lerp's scratch matrix starts as the identity (0x397eb8), and the slerp's position is interpolated in the result's
+   own pos (0x398194) */
 RwMatrix *RtSlerpGetMatrix(RtSlerp *spSlerp, RwMatrix *mpResultMat, RwReal nDelta)
 {
     if (nDelta <= ((RwReal)0))
@@ -127,6 +145,8 @@ RwMatrix *RtSlerpGetMatrix(RtSlerp *spSlerp, RwMatrix *mpResultMat, RwReal nDelt
     else if (spSlerp->useLerp)
     {
         RwMatrix mLerpMat;
+
+        RwMatrixSetIdentityMacro(&mLerpMat);
 
         RwV3dSub(&mLerpMat.right, &spSlerp->endMat->right, &spSlerp->startMat->right);
         RwV3dSub(&mLerpMat.up, &spSlerp->endMat->up, &spSlerp->startMat->up);
@@ -160,14 +180,11 @@ RwMatrix *RtSlerpGetMatrix(RtSlerp *spSlerp, RwMatrix *mpResultMat, RwReal nDelt
         mpResultMat->pos.y = ((RwReal)0);
         mpResultMat->pos.z = ((RwReal)0);
 
-        /* The angle bracketed, as libGTASA's rows have it (the call's second line, 379: the angle's load at 35 and
-           the multiply at 42, one column more than the bare product gives); it makes VC6 load the angle after the
-           copy, as the original does */
         RwMatrixRotate(mpResultMat, &spSlerp->axis, (spSlerp->angle) * nDelta, rwCOMBINEPOSTCONCAT);
 
-        mpResultMat->pos.x = (vEndPos.x - vStartPos.x) * nDelta + vStartPos.x;
-        mpResultMat->pos.y = (vEndPos.y - vStartPos.y) * nDelta + vStartPos.y;
-        mpResultMat->pos.z = (vEndPos.z - vStartPos.z) * nDelta + vStartPos.z;
+        RwV3dSub(&mpResultMat->pos, &vEndPos, &vStartPos);
+        RwV3dScale(&mpResultMat->pos, &mpResultMat->pos, nDelta);
+        RwV3dAdd(&mpResultMat->pos, &mpResultMat->pos, &vStartPos);
     }
 
     return mpResultMat;
@@ -180,7 +197,6 @@ RtSlerp *RtSlerpSetLerp(RtSlerp *spSlerp, RwBool useLerp)
     return spSlerp;
 }
 
-/* The clamp to 1 is written `cosOm > 1`, not Android's RwRealMin2(cosOm, 1): the original compares that way round */
 void RtQuatSetupSlerpCache(RtQuat *qpFrom, RtQuat *qpTo, RtQuatSlerpCache *sCache)
 {
     RwReal cosOm;

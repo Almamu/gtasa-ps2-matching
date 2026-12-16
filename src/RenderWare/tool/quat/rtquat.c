@@ -3,14 +3,39 @@
 #include <rwcore.h>
 #include <rpcriter.h>
 #include <rtquat.h>
-/* RWERROR: rpdbgerr.h's release one, with the quaternion toolkit's ID from this folder's rpplugin.h */
 #include <rpdbgerr.h>
 
 /* The file's RCS id, which the exe holds with these bytes */
 static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/tool/quat/rtquat.c#1 $";
 
-/* The quaternion toolkit (the SDK's tool/quat/rtquat.obj in rtquat.lib, which has the game's bytes). Its functions
-   were filed under rtbmp's chunk (#355). */
+enum { rwID_QUATPLUGIN = 0x195 };
+
+#define E_RW_BADPARAM 0x80000003
+#define E_RW_NULLP 0x80000016
+
+extern RwInt32 func_003331D8(RwInt32 code, ...);
+extern RwError *func_003332A0(RwError *error);
+#define _rwerror func_003331D8
+#define RwErrorSet func_003332A0
+
+/* RenderWare's release RWERROR, with this toolkit's plugin ID */
+#define RWERROR(ecode) \
+    MACRO_START \
+    { \
+        RwError _rwErrorCode; \
+        _rwErrorCode.pluginID = rwID_QUATPLUGIN; \
+        _rwErrorCode.errorCode = _rwerror ecode; \
+        RwErrorSet(&_rwErrorCode); \
+    } \
+    MACRO_STOP
+
+#define RtQuatModulusMacro(result, q) \
+    MACRO_START \
+    { \
+        (result) = (q)->real * (q)->real + RwV3dDotProduct(&(q)->imag, &(q)->imag); \
+        rwSqrtMacro(&(result), (result)); \
+    } \
+    MACRO_STOP
 
 typedef RtQuat *(*RwQuatFromDiagDomMatrixFunc)(RtQuat *const, const RwMatrix *const);
 
@@ -18,13 +43,13 @@ static RtQuat *QuatFromPositiveDiagMatrix(RtQuat *const qpQuat, const RwMatrix *
 {
     RwReal rS;
 
-    rS = _rwSqrt(rTR + ((RwReal)1));
+    rwSqrtMacro(&rS, rTR + ((RwReal)1));
 
     qpQuat->real = rS * ((RwReal)0.5);
     rS = ((RwReal)0.5) / rS;
-    qpQuat->imag.x = rS * (mpMatrix->up.z - mpMatrix->at.y);
-    qpQuat->imag.y = rS * (mpMatrix->at.x - mpMatrix->right.z);
-    qpQuat->imag.z = rS * (mpMatrix->right.y - mpMatrix->up.x);
+    qpQuat->imag.x = (mpMatrix->up.z - mpMatrix->at.y) * rS;
+    qpQuat->imag.y = (mpMatrix->at.x - mpMatrix->right.z) * rS;
+    qpQuat->imag.z = (mpMatrix->right.y - mpMatrix->up.x) * rS;
 
     return qpQuat;
 }
@@ -35,13 +60,13 @@ static RtQuat *QuatFromXDiagDomMatrix(RtQuat *const qpQuat, const RwMatrix *cons
 
     rS = mpMatrix->right.x - (mpMatrix->up.y + mpMatrix->at.z) + ((RwReal)1);
 
-    rS = _rwSqrt(rS);
+    rwSqrtMacro(&rS, rS);
 
     qpQuat->imag.x = rS * ((RwReal)0.5);
     rS = ((RwReal)0.5) / rS;
-    qpQuat->real = rS * (mpMatrix->up.z - mpMatrix->at.y);
-    qpQuat->imag.y = rS * (mpMatrix->right.y + mpMatrix->up.x);
-    qpQuat->imag.z = rS * (mpMatrix->right.z + mpMatrix->at.x);
+    qpQuat->real = (mpMatrix->up.z - mpMatrix->at.y) * rS;
+    qpQuat->imag.y = (mpMatrix->right.y + mpMatrix->up.x) * rS;
+    qpQuat->imag.z = (mpMatrix->right.z + mpMatrix->at.x) * rS;
 
     return qpQuat;
 }
@@ -52,13 +77,13 @@ static RtQuat *QuatFromYDiagDomMatrix(RtQuat *const qpQuat, const RwMatrix *cons
 
     rS = mpMatrix->up.y - (mpMatrix->at.z + mpMatrix->right.x) + ((RwReal)1);
 
-    rS = _rwSqrt(rS);
+    rwSqrtMacro(&rS, rS);
 
     qpQuat->imag.y = rS * ((RwReal)0.5);
     rS = ((RwReal)0.5) / rS;
-    qpQuat->real = rS * (mpMatrix->at.x - mpMatrix->right.z);
-    qpQuat->imag.z = rS * (mpMatrix->up.z + mpMatrix->at.y);
-    qpQuat->imag.x = rS * (mpMatrix->up.x + mpMatrix->right.y);
+    qpQuat->real = (mpMatrix->at.x - mpMatrix->right.z) * rS;
+    qpQuat->imag.z = (mpMatrix->up.z + mpMatrix->at.y) * rS;
+    qpQuat->imag.x = (mpMatrix->up.x + mpMatrix->right.y) * rS;
 
     return qpQuat;
 }
@@ -69,13 +94,13 @@ static RtQuat *QuatFromZDiagDomMatrix(RtQuat *const qpQuat, const RwMatrix *cons
 
     rS = mpMatrix->at.z - (mpMatrix->right.x + mpMatrix->up.y) + ((RwReal)1);
 
-    rS = _rwSqrt(rS);
+    rwSqrtMacro(&rS, rS);
 
     qpQuat->imag.z = rS * ((RwReal)0.5);
     rS = ((RwReal)0.5) / rS;
-    qpQuat->real = rS * (mpMatrix->right.y - mpMatrix->up.x);
-    qpQuat->imag.x = rS * (mpMatrix->at.x + mpMatrix->right.z);
-    qpQuat->imag.y = rS * (mpMatrix->at.y + mpMatrix->up.z);
+    qpQuat->real = (mpMatrix->right.y - mpMatrix->up.x) * rS;
+    qpQuat->imag.x = (mpMatrix->at.x + mpMatrix->right.z) * rS;
+    qpQuat->imag.y = (mpMatrix->at.y + mpMatrix->up.z) * rS;
 
     return qpQuat;
 }
@@ -113,9 +138,9 @@ static RtQuat *QuatRotate(RtQuat *quat, const RwV3d *axis, RwReal angle)
     /* angle is in degrees; the quaternion holds half of it */
     const RwReal radians = angle * (rwPI / ((RwReal)360));
 
-    const RwReal sin_radians = sin(radians);
+    const RwReal sin_radians = RwSin(radians);
 
-    quat->real = cos(radians);
+    quat->real = RwCos(radians);
 
     RwV3dNormalize(&quat->imag, axis);
     RwV3dScale(&quat->imag, &quat->imag, sin_radians);
@@ -177,11 +202,11 @@ const RtQuat *RtQuatQueryRotate(const RtQuat *quat, RwV3d *unitAxis, RwReal *ang
 
         R_sin_half_theta = RwV3dDotProduct(&quat->imag, &quat->imag);
 
-        R_sin_half_theta = _rwSqrt(R_sin_half_theta);
+        rwSqrtMacro(&R_sin_half_theta, R_sin_half_theta);
 
         factor = (R_sin_half_theta > ((RwReal)0)) ? (((RwReal)1) / R_sin_half_theta) : ((RwReal)0);
 
-        radians = atan2(R_sin_half_theta, quat->real);
+        radians = RwATan2(R_sin_half_theta, quat->real);
 
         if (radians > (rwPI / ((RwReal)2)))
         {
@@ -230,8 +255,8 @@ RwV3d *RtQuatTransformVectors(RwV3d *vectorsOut, const RwV3d *vectorsIn, const R
             RwV3dIncrementScaled(target, &quat->imag, dot);
             RwV3dIncrementScaled(target, source, CosTwoTheta);
 
-            target++;
             source++;
+            target++;
         }
     }
 

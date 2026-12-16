@@ -396,6 +396,14 @@ IncrementStat__6CStatsFUsf = 0x002D2B00; // type:func
 
 
 RtQuatSetupSlerpCache = 0x003981C0; // type:func
+RtQuatQueryRotate = 0x00397B30; // type:func
+RtQuatModulus = 0x00397C88; // type:func
+RtSlerpGetMatrix = 0x00397E40; // type:func
+RtQuatSetupSlerpArgandCache = 0x00398648; // type:func
+RtSlerpCreate = 0x00398828; // type:func
+RtSlerpDestroy = 0x003988E8; // type:func
+RtSlerpInitialize = 0x00398948; // type:func
+RtSlerpSetLerp = 0x00398A90; // type:func
 
 // "@@@@(#)$Id:", data of its own after CTaskSimpleCower's "Cower" (0x650AA8), which then fills its asm file
 // (tools/gen-split.py splits the analysis at every symbol)
@@ -404,6 +412,10 @@ D_00650AB0 = 0x00650AB0;
 // rtquat.c's "@@(#)$Id:", data of its own after ps2defaultpipeline.c's .rodata (its error strings, 0x64FE40), which
 // then fills its asm files
 D_0064FE88 = 0x0064FE88;
+
+// rpmatfx.c's "@@@@(#)$Id:", data of its own after rtquat.c's "Invalid combination type" (0x64FEC8), which then fills
+// its asm file
+D_0064FEF0 = 0x0064FEF0;
 
 // matinstance.c's "@@@@(#)$Id:", data of its own after bapipewapi.c's .rodata ("FastIm3DTransform", 0x64F6D8), which
 // then fills its asm file
@@ -1444,6 +1456,7 @@ CreateDebugFont__Fv = 0x00110480; // type:func
 
 // The PS2 pipeline definition registrar and its default atomic setup.
 RxPS2AllDefaultAtomicSetup = 0x00392368; // type:func (invented name)
+SkyMeshCachePluginAttach = 0x00396E78; // type:func (invented name)
 RegisterPS2Pipeline = 0x003C1838; // type:func (invented name)
 GetPS2Pipeline = 0x003C1888; // type:func (invented name)
 
