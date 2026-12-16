@@ -596,3 +596,66 @@ extern "C" void *func_00369AC8(void *buffer, RwUInt32 address, long size, RwUInt
     SyncDCache((void *)(((RwUInt32)buffer + 0x3F) & ~0x3F), (RwUInt8 *)packet + 127);
     return buffer;
 }
+
+extern "C" void func_0034E468(RwUInt32 count);
+extern "C" void *func_0034EF80(RwUInt32 size, RwUInt32 flags);
+
+// Builds the DMA chain that uploads a width by height image of the given depth from address (name invented): the
+// buffer is RenderWare's memory when it is kept (persistent), or the DMA's own for this frame, sized for the transfers
+// of at most 0x7FEE quadwords the image takes; the chain is func_00369AC8's.
+// TODO(#1109): draft (158 instructions, this 144). The allocation is the game's; the chain is func_00369AC8's, with its
+// differences (constants the game shifts at run time, the chunk count it divides out every iteration), and the game
+// keeps the persistent flag in a saved register to the end (0x00366BD4, as func_00369AC8 its last argument) though
+// nothing after the allocation reads it.
+extern "C" void *func_00366BB0(RwUInt32 width, RwUInt32 height, RwUInt32 address, RwUInt32 depth, RwUInt8 persistent)
+{
+    u_long size = (width * height * depth) >> 3;
+    void *buffer;
+    RwUInt128 *packet;
+    RwInt32 qwc;
+    RwInt32 total;
+    RwUInt128 cnt;
+    RwInt32 i;
+
+    if (persistent)
+        buffer = RwMalloc((RwInt32)(((size + 15) / (0x7FEE * 16) + 1) * 3 * sizeof(RwUInt128) + 0xB0), 0x30411);
+    else
+    {
+        func_0034E468(10);
+        buffer = func_0034EF80((RwInt32)(((size + 15) / (0x7FEE * 16) + 1) * 3 * sizeof(RwUInt128) + 0xB0), 0);
+    }
+
+    packet = (RwUInt128 *)(((RwUInt32)buffer + 0x3F) & ~0x3F);
+    qwc = (RwInt32)((size + 15) >> 4);
+    total = qwc;
+
+    MAKE128(cnt, (u_long)0x50000001 << 32, 0x10000001);
+
+    for (i = 0; i < (total + 0x7FED) / 0x7FEE; i++)
+    {
+        RwUInt128 qword;
+        RwUInt32 n = qwc > 0x7FEE ? 0x7FEE : qwc;
+
+        *packet++ = cnt;
+        MAKE128(qword, 0, (u_long)(n | (0 << 15)) | ((u_long)2 << 58));
+        *packet++ = qword;
+        MAKE128(qword, (u_long)(n | 0x50000000) << 32, (u_long)(n | (3 << 28)) | ((u_long)address << 32));
+        *packet++ = qword;
+
+        address += 0x7FEE * 16;
+        qwc -= 0x7FEE;
+    }
+
+    {
+        RwUInt128 qword;
+
+        MAKE128(qword, (u_long)0x50000002 << 32, 0x60000002);
+        *packet++ = qword;
+        MAKE128(qword, 0xE, ((u_long)1 << 60) | 0x8001);
+        *packet++ = qword;
+        *packet++ = D_0082A880[0];
+    }
+
+    SyncDCache((void *)(((RwUInt32)buffer + 0x3F) & ~0x3F), (RwUInt8 *)packet + 127);
+    return buffer;
+}

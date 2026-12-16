@@ -1093,7 +1093,7 @@ typedef struct SkyMatPvtData
 
 extern RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyFieldRec *fieldRec,
                               RwInt32 *batchSize, RwInt32 *batchesPerTag, RwInt32 *numBatches);
-extern void func_0038F518(RxPS2AllPipeData *ps2AllPipeData);
+extern RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData);
 extern void SkyMeshEntryDestroyNotify(RwResEntry *entry);
 extern void SyncDCache(void *start, void *end);
 
@@ -1182,4 +1182,311 @@ RwBool func_003915B8(RxPS2AllPipeData *ps2AllPipeData)
     result = matPvtData->instance(ps2AllPipeData, clusterData, numBreakOuts);
     SyncDCache(header->data, (RwUInt8 *)(*ps2AllPipeData->cacheEntryRef + 1) + (*ps2AllPipeData->cacheEntryRef)->size + 0xC3);
     return result;
+}
+
+/* The instance callback's clusters (ps2allmaterial.c's) */
+#define CL_XYZ 0
+#define CL_XYZUV 1
+#define CL_UV 2
+#define CL_UV2 3
+#define CL_RGBA 4
+#define CL_NORMAL 5
+#define CL_MAXCL 10
+#define CL_ATTRIB_REQUIRED 0x00000001
+#define CL_ATTRIB_DONT_FILL 0x00000008
+#define CL_ATTRIB_OPAQUE 0x00002000
+#define rpMESHHEADERTRISTRIP 0x0001
+#define rpMESHHEADERPOLYLINE 0x0008
+#define rpMESHHEADERUNINDEXED 0x0100
+
+/* How the atomic instance callback walks a mesh's vertices: the world sector's table (ps2allmaterial.c's
+ * SkySectorIndexTable), this file's own copy. Name invented. */
+typedef struct SkyAtomicIndexTable
+{
+    RwImVertexIndex zero;
+    RwUInt8 listNext, listFirst, listA[1], listB[1], listStep[1];
+    RwUInt8 fanNext, fanFirst, fanA[3], fanB[3], fanStep[3];
+} SkyAtomicIndexTable;
+
+extern const SkyAtomicIndexTable D_0064F990;
+
+/* A cluster's attributes in the node's private data. Name invented. */
+#define SkyAtomicClusterAttrib(_p2apd, _cluster) (((const SkyMatPvtData *)(_p2apd)->matPvtData)->clinfo[_cluster].attrib)
+
+/* Whether a cluster is filled: the mesh asks for its data and the node uploads it from here. Name invented. */
+#define SkyAtomicClusterFilled(_p2apd, _cluster)                                                                       \
+    ((SkyAtomicClusterAttrib(_p2apd, _cluster) & CL_ATTRIB_REQUIRED) &&                                                \
+     !(SkyAtomicClusterAttrib(_p2apd, _cluster) & CL_ATTRIB_DONT_FILL))
+
+/* The vertices of a batch in turn, index (of type _indexType) being each one's in the geometry. Name invented. */
+#define SkyAtomicForBatchVertices(_indexType, _copy)                                                                   \
+    while (count--)                                                                                                    \
+    {                                                                                                                  \
+        _indexType index = (_indexType)(indices[vertex << a[state]] + (vertex << b[state]));                           \
+                                                                                                                       \
+        _copy;                                                                                                         \
+        vertex += step[state];                                                                                         \
+        state = (next >> (state * 2)) & 3;                                                                             \
+    }
+
+/* A cluster's batches: _batch fills count vertices of the batch at _dst, the last batch ending where the others do.
+ * The field record's morph values are used when the geometry has more than one morph target (_morph forces them, for
+ * the second target's clusters). Name invented. */
+#define SkyAtomicInstanceCluster(_cluster, _morph, _dst, _type, _batch)                                                \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        RwUInt32 state = 0;                                                                                            \
+        RwInt32 vertex = first;                                                                                        \
+        RwUInt128 *batch;                                                                                              \
+        RwInt32 left = numVerts;                                                                                       \
+        _type *_dst;                                                                                                   \
+                                                                                                                       \
+        if ((_morph) || geometry->numMorphTargets > 1)                                                                 \
+            batch = header->data + header->fieldRec[_cluster].morphDataoffset;                                         \
+        else                                                                                                           \
+            batch = header->data + header->fieldRec[_cluster].dataoffset;                                              \
+        _dst = (_type *)batch;                                                                                         \
+                                                                                                                       \
+        while (left > 0)                                                                                               \
+        {                                                                                                              \
+            RwInt32 count;                                                                                             \
+                                                                                                                       \
+            if (left <= header->batchSize)                                                                             \
+            {                                                                                                          \
+                count = left;                                                                                          \
+                left = 0;                                                                                              \
+                batch -= header->fieldRec[_cluster].reverse;                                                           \
+                _dst = (_type *)batch;                                                                                 \
+            }                                                                                                          \
+            else                                                                                                       \
+            {                                                                                                          \
+                if ((_morph) || geometry->numMorphTargets > 1)                                                         \
+                    count = header->fieldRec[_cluster].morphNumVerts;                                                  \
+                else                                                                                                   \
+                    count = header->fieldRec[_cluster].numVerts;                                                       \
+                left -= count - overlap;                                                                               \
+            }                                                                                                          \
+            _batch;                                                                                                    \
+            vertex -= overlap;                                                                                         \
+            if ((_morph) || geometry->numMorphTargets > 1)                                                             \
+                batch += header->fieldRec[_cluster].morphSkip;                                                         \
+            else                                                                                                       \
+                batch += header->fieldRec[_cluster].skip;                                                              \
+            _dst = (_type *)batch;                                                                                     \
+        }                                                                                                              \
+    }                                                                                                                  \
+    MACRO_STOP
+
+/* The compressed normals' clusters: three bytes a vertex where the cluster is opaque, four otherwise (the last zero),
+ * zero when the geometry has none. Name invented. */
+#define SkyAtomicInstanceNormals(_cluster, _morph)                                                                     \
+    SkyAtomicInstanceCluster(_cluster, _morph, dst, RwInt8, {                                                          \
+        if (geometry->flags & rpGEOMETRYNORMALS)                                                                       \
+        {                                                                                                              \
+            if (SkyAtomicClusterAttrib(ps2AllPipeData, _cluster) & CL_ATTRIB_OPAQUE)                                   \
+            {                                                                                                          \
+                SkyAtomicForBatchVertices(RwInt32, {                                                                   \
+                    *dst++ = (RwInt8)(normals[index].x * 127.0f);                                                      \
+                    *dst++ = (RwInt8)(normals[index].y * 127.0f);                                                      \
+                    *dst++ = (RwInt8)(normals[index].z * 127.0f);                                                      \
+                });                                                                                                    \
+            }                                                                                                          \
+            else                                                                                                       \
+            {                                                                                                          \
+                SkyAtomicForBatchVertices(RwInt32, {                                                                   \
+                    *dst++ = (RwInt8)(normals[index].x * 127.0f);                                                      \
+                    *dst++ = (RwInt8)(normals[index].y * 127.0f);                                                      \
+                    *dst++ = (RwInt8)(normals[index].z * 127.0f);                                                      \
+                    *dst++ = 0;                                                                                        \
+                });                                                                                                    \
+            }                                                                                                          \
+        }                                                                                                              \
+        else                                                                                                           \
+        {                                                                                                              \
+            if (SkyAtomicClusterAttrib(ps2AllPipeData, _cluster) & CL_ATTRIB_OPAQUE)                                   \
+            {                                                                                                          \
+                while (count--)                                                                                        \
+                {                                                                                                      \
+                    *dst++ = 0;                                                                                        \
+                    *dst++ = 0;                                                                                        \
+                    *dst++ = 0;                                                                                        \
+                }                                                                                                      \
+            }                                                                                                          \
+            else                                                                                                       \
+            {                                                                                                          \
+                while (count--)                                                                                        \
+                {                                                                                                      \
+                    *dst++ = 0;                                                                                        \
+                    *dst++ = 0;                                                                                        \
+                    *dst++ = 0;                                                                                        \
+                    *dst++ = 0;                                                                                        \
+                }                                                                                                      \
+            }                                                                                                          \
+        }                                                                                                              \
+    })
+
+/* The atomic material pipelines' instance callback (SkyMaterialInstance's for atomics): expands the mesh's vertices
+ * into the batches of each cluster the node uploads, the interpolation's second morph target into the morph clusters.
+ * Name invented.
+ * TODO(#1121): draft after the world sector's (ps2allmaterial.c's func_00396018), the same flow (opcodes 900 of 1034
+ * in sequence; 1025 instructions). Left: the cluster flags, which the game stores as "(attrib & 8) < 1" (sltiu,
+ * 0x00392F00) where this has a shift and xor, the order of the setup's loads, and register allocation. */
+RwBool func_00392DF0(RxPS2AllPipeData *ps2AllPipeData)
+{
+    RpAtomic *atomic = (RpAtomic *)ps2AllPipeData->sourceObject;
+    RpGeometry *geometry = atomic->geometry;
+    RpInterpolator *interpolator = &atomic->interpolator;
+    SkyResEntryHeaderFull *header = (SkyResEntryHeaderFull *)(*ps2AllPipeData->cacheEntryRef + 1);
+    RwInt32 numVerts = header->numVerts;
+    const RwUInt8 *a, *b, *step;
+    RwUInt32 next;
+    RwInt32 first;
+    RwInt32 overlap;
+    const RwImVertexIndex *indices;
+    RwBool doXYZ, doXYZUV, doNormals;
+    RpMorphTarget *morphTarget;
+
+    if (ps2AllPipeData->meshHeader->flags & rpMESHHEADERTRIFAN)
+    {
+        next = D_0064F990.fanNext;
+        first = D_0064F990.fanFirst;
+        a = D_0064F990.fanA;
+        b = D_0064F990.fanB;
+        step = D_0064F990.fanStep;
+    }
+    else
+    {
+        next = D_0064F990.listNext;
+        first = D_0064F990.listFirst;
+        a = D_0064F990.listA;
+        b = D_0064F990.listB;
+        step = D_0064F990.listStep;
+    }
+
+    if (ps2AllPipeData->meshHeader->flags & rpMESHHEADERTRISTRIP)
+        overlap = 2;
+    else if (ps2AllPipeData->meshHeader->flags & rpMESHHEADERPOLYLINE)
+        overlap = 1;
+    else
+        overlap = 0;
+
+    indices = &D_0064F990.zero;
+    if (!(ps2AllPipeData->meshHeader->flags & rpMESHHEADERUNINDEXED))
+    {
+        const RwUInt8 *swap = a;
+
+        a = b;
+        b = swap;
+        indices = ps2AllPipeData->mesh->indices;
+    }
+
+    doXYZ = (ps2AllPipeData->meshInstance & 0x10) && SkyAtomicClusterFilled(ps2AllPipeData, CL_XYZ);
+    doXYZUV = (ps2AllPipeData->meshInstance & 0x10) && SkyAtomicClusterFilled(ps2AllPipeData, CL_XYZUV);
+    doNormals = (ps2AllPipeData->meshInstance & 0x20) && SkyAtomicClusterFilled(ps2AllPipeData, CL_NORMAL);
+
+    morphTarget = &geometry->morphTarget[interpolator->startMorphTarget];
+
+    if (doXYZ)
+    {
+        const RwV3d *vertices = morphTarget->verts;
+
+        SkyAtomicInstanceCluster(CL_XYZ, FALSE, dst, RwReal, SkyAtomicForBatchVertices(RwUInt16, {
+            *dst++ = vertices[index].x;
+            *dst++ = vertices[index].y;
+            *dst++ = vertices[index].z;
+        }));
+    }
+
+    if (doXYZUV)
+    {
+        const RwV3d *vertices = morphTarget->verts;
+
+        SkyAtomicInstanceCluster(CL_XYZUV, FALSE, dst, RwReal, SkyAtomicForBatchVertices(RwUInt16, {
+            *dst++ = vertices[index].x;
+            *dst++ = vertices[index].y;
+            *dst++ = vertices[index].z;
+            *(RwUInt32 *)dst++ = 0;
+        }));
+    }
+
+    if (doNormals)
+    {
+        const RwV3d *normals = morphTarget->normals;
+
+        SkyAtomicInstanceNormals(CL_NORMAL, FALSE);
+    }
+
+    header->morphStart = interpolator->startMorphTarget;
+    header->morphFinish = interpolator->endMorphTarget;
+    header->morphNum = geometry->numMorphTargets;
+
+    if (geometry->numMorphTargets > 1)
+    {
+        morphTarget = &geometry->morphTarget[interpolator->endMorphTarget];
+
+        if (doXYZ)
+        {
+            const RwV3d *vertices = morphTarget->verts;
+
+            SkyAtomicInstanceCluster(CL_MAXCL, TRUE, dst, RwReal, SkyAtomicForBatchVertices(RwUInt16, {
+                *dst++ = vertices[index].x;
+                *dst++ = vertices[index].y;
+                *dst++ = vertices[index].z;
+            }));
+        }
+
+        if (doNormals)
+        {
+            const RwV3d *normals = morphTarget->normals;
+
+            SkyAtomicInstanceNormals(CL_MAXCL + 1, TRUE);
+        }
+    }
+
+    if ((ps2AllPipeData->meshInstance & 0x180) && SkyAtomicClusterFilled(ps2AllPipeData, CL_UV) &&
+        (geometry->flags & (rpGEOMETRYTEXTURED | rpGEOMETRYTEXTURED2)))
+    {
+        const RwTexCoords *texCoords = geometry->texCoords[0];
+
+        SkyAtomicInstanceCluster(CL_UV, FALSE, dst, RwReal, SkyAtomicForBatchVertices(RwUInt16, {
+            *dst++ = texCoords[index].u;
+            *dst++ = texCoords[index].v;
+        }));
+    }
+
+    if ((ps2AllPipeData->meshInstance & 0x180) && SkyAtomicClusterFilled(ps2AllPipeData, CL_UV2) &&
+        (geometry->flags & (rpGEOMETRYTEXTURED | rpGEOMETRYTEXTURED2)))
+    {
+        const RwTexCoords *texCoords1 = geometry->texCoords[0];
+        const RwTexCoords *texCoords2 = (geometry->flags & rpGEOMETRYTEXTURED2) ? geometry->texCoords[1] : texCoords1;
+
+        SkyAtomicInstanceCluster(CL_UV2, FALSE, dst, RwReal, SkyAtomicForBatchVertices(RwUInt16, {
+            *dst++ = texCoords1[index].u;
+            *dst++ = texCoords1[index].v;
+            *dst++ = texCoords2[index].u;
+            *dst++ = texCoords2[index].v;
+        }));
+    }
+
+    if ((ps2AllPipeData->meshInstance & 0x40) && SkyAtomicClusterFilled(ps2AllPipeData, CL_RGBA))
+    {
+        const RwRGBA *preLitLum = geometry->preLitLum;
+
+        SkyAtomicInstanceCluster(CL_RGBA, FALSE, dst, RwUInt32, {
+            if (geometry->flags & rpGEOMETRYPRELIT)
+            {
+                SkyAtomicForBatchVertices(RwUInt16, {
+                    *dst++ = preLitLum[index].red | (preLitLum[index].green << 8) | (preLitLum[index].blue << 16) |
+                             (preLitLum[index].alpha << 24);
+                });
+            }
+            else
+            {
+                while (count--)
+                    *dst++ = 0xFF000000;
+            }
+        });
+    }
+
+    return TRUE;
 }

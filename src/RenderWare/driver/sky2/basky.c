@@ -408,39 +408,20 @@ RwBool func_003508F0(RwRenderState state, void *value)
     return TRUE;
 }
 
-/* rwSTANDARDCAMERAENDUPDATE (name inferred): flushes the texture cache after a camera raster's frame, rebuilds its
- * mipmaps when it asks for automatic ones, and ends the frame's render timing */
-RwBool SkyCameraEndUpdate(void *out, void *cameraIn, RwInt32 flags)
-{
-    RwCamera *camera = (RwCamera *)cameraIn;
+extern RwInt32 func_003331D8(RwInt32 code, ...); /* _rwerror */
+extern RwError *func_003332A0(RwError *error); /* RwErrorSet */
 
-    if ((camera->frameBuffer->cType & rwRASTERTYPEMASK) == rwRASTERTYPECAMERATEXTURE)
-    {
-        func_0034E968(0x80000000, 2);
-        {
-            RwUInt128 ltmp;
-            u_long tmp, tmp1;
-
-            tmp = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);
-            tmp1 = SCE_GIF_PACKED_AD;
-            MAKE128(ltmp, tmp1, tmp);
-            ADD_TO_PKT(ltmp);
-            tmp = 0;
-            tmp1 = SCE_GS_TEXFLUSH;
-            MAKE128(ltmp, tmp1, tmp);
-            ADD_TO_PKT(ltmp);
-        }
-
-        if ((camera->frameBuffer->cFormat & ((rwRASTERFORMATMIPMAP | rwRASTERFORMATAUTOMIPMAP) >> 8)) ==
-            ((rwRASTERFORMATMIPMAP | rwRASTERFORMATAUTOMIPMAP) >> 8))
-            func_0035A420(camera->frameBuffer);
-    }
-
-    if (skyRenderTimeInProgress)
-        skyRenderTimeInProgress = FALSE;
-
-    return TRUE;
-}
+/* RWERROR with the core plugin's ID (name invented) */
+#define SKYRWERROR(ecode)                                                                                              \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        RwError error;                                                                                                 \
+                                                                                                                       \
+        error.pluginID = 1;                                                                                            \
+        error.errorCode = func_003331D8(ecode);                                                                        \
+        func_003332A0(&error);                                                                                         \
+    }                                                                                                                  \
+    MACRO_STOP
 
 extern RwInt32 skyRasterExt;
 extern void RpSkyTexCacheReleaseRaster(RwRaster *raster);
@@ -507,6 +488,265 @@ extern volatile RwUInt8 _rwDMAFlipPending;
                          :                                                                                             \
                          : "r"(0x00010000));                                                                           \
     } while (0)
+
+/* The camera's plugin data (name invented): its frustum widened to the GS guard band, which the pipelines cull and clip
+ * against (ps2allatomic.c's frustum test reads the planes) */
+typedef struct SkyCameraExt SkyCameraExt;
+struct SkyCameraExt
+{
+    RwV3d frustumCorners[8];
+    RwFrustumPlane frustumPlanes[6];
+};
+
+extern RwInt32 D_0066C30C; /* the camera plugin's offset */
+extern const RwVideoMode *D_006679F8;
+extern RwBool skyTexCacheRestoreRequired;
+extern void func_00369368(void);
+extern void func_003666D0(RwCamera *camera);
+extern RwReal D_00663240; /* the guard band's half size */
+extern u_long D_00667A80; /* the display's XYOFFSET x and y */
+extern u_long D_00667A88;
+extern RwReal _rwV3dNormalize(RwV3d *out, const RwV3d *in);
+
+#define E_RW_INVRASTERSIZE 0x80000010 /* name guessed */
+
+/* As RenderWare's camera code sets a frustum plane's closest corner, from its normal's sign bits */
+#define SkyFrustumPlaneSetClosest(p)                                                                                   \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        (p)->closestX = (RwUInt8)(1 + (*(const RwInt32 *)&(p)->plane.normal.x >> 31));                                \
+        (p)->closestY = (RwUInt8)(1 + (*(const RwInt32 *)&(p)->plane.normal.y >> 31));                                \
+        (p)->closestZ = (RwUInt8)(1 + (*(const RwInt32 *)&(p)->plane.normal.z >> 31));                                \
+    }                                                                                                                  \
+    MACRO_STOP
+
+/* rwSTANDARDCAMERABEGINUPDATE (name inferred): sets the GS up for the camera's raster (FRAME, XYOFFSET, SCISSOR,
+ * TEST and DTHE for both contexts), then works out the camera's frustum widened to the guard band.
+ * TODO(#1121): draft, the same flow (opcodes 600 of 639 in sequence; 636 instructions). Left: the game keeps a second
+ * copy of the camera in $s3 for the near and far planes' copy (0x00350F14), tmp1 in $t2 throughout, the scissor's
+ * maximum x shifted in 32 bits and its maximum y's -1 in 64 (0x00351178, 0x0035118C), the guard band's x scale worked
+ * out before its y scale (0x00351248), and each side plane's closest corner flags before its distance's store. */
+RwBool func_00350EF8(void *out, void *cameraIn, RwInt32 flags)
+{
+    RwCamera *camera = (RwCamera *)cameraIn;
+    SkyCameraExt *cameraExt = (SkyCameraExt *)((RwUInt8 *)camera + D_0066C30C);
+    RwV3d vUp, vRight, vSum, vDiff;
+    RwV3d vTmp, vTmp2;
+    RwUInt128 ltmp;
+    u_long tmp, tmp1;
+
+    if (D_006679F8->width < RwCameraGetRaster(camera)->width ||
+        D_006679F8->height < RwCameraGetRaster(camera)->height)
+    {
+        SKYRWERROR(E_RW_INVRASTERSIZE);
+        return FALSE;
+    }
+
+    _rwDMAWaitQueue();
+
+    if (!skyRenderTimeInProgress)
+        skyRenderTimeInProgress = TRUE;
+
+    if ((RwCameraGetRaster(camera)->cType & rwRASTERTYPEMASK) == rwRASTERTYPECAMERATEXTURE)
+    {
+        SkyRasterExt *ext = RASTEREXTFROMRASTER(RwCameraGetRaster(camera)->parent);
+
+        if (!ext->cacheLocked)
+            return FALSE;
+        /* the texture's TBP0, TBW and PSM as FRAME_1's FBP, FBW and PSM */
+        D_00667A28 = ((ext->lsb >> 5) & 0x1FF) | ((ext->lsb << 2) & 0x3F0000) | ((ext->lsb << 4) & 0x3F000000);
+    }
+    else if (D_00667A7C & 1)
+        D_00667A28 = *(u_long *)&D_008299A0.draw01.frame1;
+    else
+        D_00667A28 = *(u_long *)&D_008299A0.draw11.frame1;
+
+    if (skyTexCacheRestoreRequired)
+    {
+        func_00369368();
+        skyTexCacheRestoreRequired = FALSE;
+    }
+
+    func_0034E968(0x80000000, 9);
+
+    tmp = SCE_GIF_SET_TAG(9, 1, 0, 0, 0, 1);
+    tmp1 = SCE_GIF_PACKED_AD;
+    MAKE128(ltmp, tmp1, tmp);
+    ADD_TO_PKT(ltmp);
+
+    if ((RwCameraGetRaster(camera)->cType & rwRASTERTYPEMASK) == rwRASTERTYPECAMERATEXTURE)
+    {
+        /* the texture's middle at the GS's */
+        D_00667A38 = ((2048 - ((long)RwCameraGetRaster(camera)->parent->width >> 1)) << 4) |
+                     ((2048 - ((long)RwCameraGetRaster(camera)->parent->height >> 1)) << 36);
+    }
+    else
+    {
+        u_long xyOffset = (D_00667A80 << 4) | (D_00667A88 << 36);
+
+        if (D_0066C27C)
+        {
+            u_long field;
+
+            DI();
+            field = D_0066C27D ^ (D_0066C27E & 1) ^ _rwDMAFlipPending;
+            EI();
+            xyOffset |= field << 35;
+        }
+        D_00667A38 = xyOffset;
+    }
+
+    tmp = D_00667A38;
+    tmp1 = SCE_GS_XYOFFSET_1;
+    MAKE128(ltmp, tmp1, tmp);
+    ADD_TO_PKT(ltmp);
+    tmp1 = SCE_GS_XYOFFSET_2;
+    MAKE128(ltmp, tmp1, tmp);
+    ADD_TO_PKT(ltmp);
+
+    tmp = (RwCameraGetRaster(camera)->nOffsetX & 0x7FF) |
+          ((RwCameraGetRaster(camera)->width + RwCameraGetRaster(camera)->nOffsetX - 1) << 16) |
+          ((u_long)(RwCameraGetRaster(camera)->nOffsetY & 0x7FF) << 32) |
+          ((u_long)(RwCameraGetRaster(camera)->height + RwCameraGetRaster(camera)->nOffsetY - 1) << 48);
+    tmp1 = SCE_GS_SCISSOR_1;
+    MAKE128(ltmp, tmp1, tmp);
+    ADD_TO_PKT(ltmp);
+    tmp1 = SCE_GS_SCISSOR_2;
+    MAKE128(ltmp, tmp1, tmp);
+    ADD_TO_PKT(ltmp);
+
+    tmp = skyTest_1;
+    tmp1 = SCE_GS_TEST_1;
+    MAKE128(ltmp, tmp1, tmp);
+    ADD_TO_PKT(ltmp);
+    tmp1 = SCE_GS_TEST_2;
+    MAKE128(ltmp, tmp1, tmp);
+    ADD_TO_PKT(ltmp);
+
+    /* dithered below 24 bits */
+    tmp = (RwUInt32)RwCameraGetRaster(camera)->depth < 24;
+    tmp1 = SCE_GS_DTHE;
+    MAKE128(ltmp, tmp1, tmp);
+    ADD_TO_PKT(ltmp);
+
+    tmp = D_00667A28;
+    tmp1 = SCE_GS_FRAME_1;
+    MAKE128(ltmp, tmp1, tmp);
+    ADD_TO_PKT(ltmp);
+    tmp1 = SCE_GS_FRAME_2;
+    MAKE128(ltmp, tmp1, tmp);
+    ADD_TO_PKT(ltmp);
+
+    func_003666D0(camera);
+
+    /* The frustum widened to the guard band: the corners pushed out along the view window's sides by the share of the
+     * guard band outside the raster, then the side planes through them */
+    {
+        RwReal xScale, yScale;
+        RwV3d *frustumVerts = cameraExt->frustumCorners;
+        RwFrustumPlane *frustumPlanes = cameraExt->frustumPlanes;
+
+        xScale = ((D_00663240 - (RwReal)(RwCameraGetRaster(camera)->width >> 1)) /
+                      (RwReal)(RwCameraGetRaster(camera)->width >> 1) -
+                  1.0f) *
+                 0.5f;
+        yScale = ((D_00663240 - (RwReal)(RwCameraGetRaster(camera)->height >> 1)) /
+                      (RwReal)(RwCameraGetRaster(camera)->height >> 1) -
+                  1.0f) *
+                 0.5f;
+
+        RwV3dSub(&vUp, &camera->frustumCorners[1], &camera->frustumCorners[2]);
+        RwV3dSub(&vRight, &camera->frustumCorners[3], &camera->frustumCorners[2]);
+        RwV3dScale(&vUp, &vUp, yScale);
+        RwV3dScale(&vRight, &vRight, xScale);
+        RwV3dAdd(&vSum, &vUp, &vRight);
+        RwV3dSub(&vDiff, &vUp, &vRight);
+        RwV3dAdd(&frustumVerts[0], &camera->frustumCorners[0], &vSum);
+        RwV3dAdd(&frustumVerts[1], &camera->frustumCorners[1], &vDiff);
+        RwV3dSub(&frustumVerts[2], &camera->frustumCorners[2], &vSum);
+        RwV3dSub(&frustumVerts[3], &camera->frustumCorners[3], &vDiff);
+
+        RwV3dSub(&vUp, &camera->frustumCorners[5], &camera->frustumCorners[6]);
+        RwV3dSub(&vRight, &camera->frustumCorners[7], &camera->frustumCorners[6]);
+        RwV3dScale(&vUp, &vUp, yScale);
+        RwV3dScale(&vRight, &vRight, xScale);
+        RwV3dAdd(&vSum, &vUp, &vRight);
+        RwV3dSub(&vDiff, &vUp, &vRight);
+        RwV3dAdd(&frustumVerts[4], &camera->frustumCorners[4], &vSum);
+        RwV3dAdd(&frustumVerts[5], &camera->frustumCorners[5], &vDiff);
+        RwV3dSub(&frustumVerts[6], &camera->frustumCorners[6], &vSum);
+        RwV3dSub(&frustumVerts[7], &camera->frustumCorners[7], &vDiff);
+
+        /* the near and far planes stay the camera's */
+        frustumPlanes[0] = camera->frustumPlanes[0];
+        frustumPlanes[1] = camera->frustumPlanes[1];
+
+        RwV3dSub(&vTmp, &frustumVerts[1], &frustumVerts[5]);
+        RwV3dSub(&vTmp2, &frustumVerts[6], &frustumVerts[5]);
+        RwV3dCrossProduct(&frustumPlanes[2].plane.normal, &vTmp, &vTmp2);
+        _rwV3dNormalize(&frustumPlanes[2].plane.normal, &frustumPlanes[2].plane.normal);
+        frustumPlanes[2].plane.distance = RwV3dDotProduct(&frustumVerts[1], &frustumPlanes[2].plane.normal);
+        SkyFrustumPlaneSetClosest(&frustumPlanes[2]);
+
+        RwV3dSub(&vTmp2, &frustumVerts[4], &frustumVerts[5]);
+        RwV3dCrossProduct(&frustumPlanes[3].plane.normal, &vTmp2, &vTmp);
+        _rwV3dNormalize(&frustumPlanes[3].plane.normal, &frustumPlanes[3].plane.normal);
+        frustumPlanes[3].plane.distance = RwV3dDotProduct(&frustumVerts[1], &frustumPlanes[3].plane.normal);
+        SkyFrustumPlaneSetClosest(&frustumPlanes[3]);
+
+        RwV3dSub(&vTmp, &frustumVerts[3], &frustumVerts[7]);
+        RwV3dSub(&vTmp2, &frustumVerts[4], &frustumVerts[7]);
+        RwV3dCrossProduct(&frustumPlanes[4].plane.normal, &vTmp, &vTmp2);
+        _rwV3dNormalize(&frustumPlanes[4].plane.normal, &frustumPlanes[4].plane.normal);
+        frustumPlanes[4].plane.distance = RwV3dDotProduct(&frustumVerts[3], &frustumPlanes[4].plane.normal);
+        SkyFrustumPlaneSetClosest(&frustumPlanes[4]);
+
+        RwV3dSub(&vTmp2, &frustumVerts[6], &frustumVerts[7]);
+        RwV3dCrossProduct(&frustumPlanes[5].plane.normal, &vTmp2, &vTmp);
+        _rwV3dNormalize(&frustumPlanes[5].plane.normal, &frustumPlanes[5].plane.normal);
+        frustumPlanes[5].plane.distance = RwV3dDotProduct(&frustumVerts[3], &frustumPlanes[5].plane.normal);
+        SkyFrustumPlaneSetClosest(&frustumPlanes[5]);
+    }
+
+    D_0082A2C0 = camera->viewMatrix;
+    D_0066C320++;
+
+    return TRUE;
+}
+
+/* rwSTANDARDCAMERAENDUPDATE (name inferred): flushes the texture cache after a camera raster's frame, rebuilds its
+ * mipmaps when it asks for automatic ones, and ends the frame's render timing */
+RwBool SkyCameraEndUpdate(void *out, void *cameraIn, RwInt32 flags)
+{
+    RwCamera *camera = (RwCamera *)cameraIn;
+
+    if ((camera->frameBuffer->cType & rwRASTERTYPEMASK) == rwRASTERTYPECAMERATEXTURE)
+    {
+        func_0034E968(0x80000000, 2);
+        {
+            RwUInt128 ltmp;
+            u_long tmp, tmp1;
+
+            tmp = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);
+            tmp1 = SCE_GIF_PACKED_AD;
+            MAKE128(ltmp, tmp1, tmp);
+            ADD_TO_PKT(ltmp);
+            tmp = 0;
+            tmp1 = SCE_GS_TEXFLUSH;
+            MAKE128(ltmp, tmp1, tmp);
+            ADD_TO_PKT(ltmp);
+        }
+
+        if ((camera->frameBuffer->cFormat & ((rwRASTERFORMATMIPMAP | rwRASTERFORMATAUTOMIPMAP) >> 8)) ==
+            ((rwRASTERFORMATMIPMAP | rwRASTERFORMATAUTOMIPMAP) >> 8))
+            func_0035A420(camera->frameBuffer);
+    }
+
+    if (skyRenderTimeInProgress)
+        skyRenderTimeInProgress = FALSE;
+
+    return TRUE;
+}
 
 /* rwSTANDARDCAMERACLEAR (name inferred): draws the camera's raster over in 32 pixel wide sprites, colour and depth as
  * the clear mode asks; a camera texture is drawn into through its texture's place in GS memory, which it needs to be
@@ -659,6 +899,220 @@ RwBool func_003518F8(void *cameraIn, void *colour, RwInt32 clearMode)
     tmp1 = SCE_GS_XYOFFSET_2;
     MAKE128(ltmp, tmp1, tmp);
     ADD_TO_PKT(ltmp);
+
+    return TRUE;
+}
+
+
+
+/* The display mode the driver opened (skygraphics.cpp's): the frame and display buffers' depths and raster formats */
+typedef struct SkyDisplayMode
+{
+    RwInt32 frameWidth, frameHeight, frameDepth;
+    RwUInt8 frameModeData[8];
+    RwInt32 frameRasterFormat;
+    RwInt32 displayWidth, displayHeight, displayDepth;
+    RwUInt32 flags;
+    RwUInt8 displayModeData[4];
+    RwInt32 displayRasterFormat;
+} SkyDisplayMode;
+
+extern SkyDisplayMode D_0082A3D0;
+extern const RwVideoMode *D_006679F8;
+extern RwInt32 D_0066C32C; /* the camera rasters' default format */
+extern RwInt32 D_00667A94; /* the Z buffer's depth (skydisplay.cpp) */
+
+#define E_RW_INVRASTERDEPTH 0x8000000C
+#define E_RW_INVRASTERFORMAT 0x8000000D
+
+/* Checks a raster's type, depth and format and fills in the defaults (name invented; _rwSkyRasterCreate's first
+ * step) */
+RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
+{
+    RwInt32 mipmapFlags, format, palFlags;
+
+    raster->cType = (RwUInt8)(flags & rwRASTERTYPEMASK);
+    raster->cFlags = (RwUInt8)(flags & 0xF8);
+
+    mipmapFlags = flags & (rwRASTERFORMATMIPMAP | rwRASTERFORMATAUTOMIPMAP);
+    palFlags = flags & (rwRASTERFORMATPAL4 | rwRASTERFORMATPAL8);
+    format = flags & rwRASTERFORMATPIXELFORMATMASK;
+
+    switch (raster->cType)
+    {
+    case rwRASTERTYPENORMAL:
+        if (palFlags || mipmapFlags)
+        {
+            SKYRWERROR(E_RW_INVRASTERFORMAT);
+            return FALSE;
+        }
+        /* fall through */
+    case rwRASTERTYPECAMERATEXTURE:
+        if (palFlags)
+        {
+            SKYRWERROR(E_RW_INVRASTERFORMAT);
+            return FALSE;
+        }
+        /* fall through */
+    case rwRASTERTYPETEXTURE:
+        if (!format)
+        {
+            switch (raster->depth)
+            {
+            case 4:
+                format = rwRASTERFORMAT1555;
+                palFlags = rwRASTERFORMATPAL4;
+                break;
+            case 8:
+                format = rwRASTERFORMAT1555;
+                palFlags = rwRASTERFORMATPAL8;
+                break;
+            case 16:
+                format = rwRASTERFORMAT1555;
+                break;
+            case 24:
+                format = rwRASTERFORMAT888;
+                break;
+            case 32:
+                format = rwRASTERFORMAT8888;
+                break;
+            default:
+                format = rwRASTERFORMAT1555;
+                break;
+            }
+        }
+        raster->cFormat = (RwUInt8)((format | mipmapFlags | palFlags) >> 8);
+
+        switch (palFlags)
+        {
+        case 0:
+            switch (format)
+            {
+            case rwRASTERFORMAT1555:
+                if (raster->depth && raster->depth != 16)
+                {
+                    SKYRWERROR(E_RW_INVRASTERDEPTH);
+                    return FALSE;
+                }
+                raster->depth = 16;
+                break;
+            case rwRASTERFORMAT888:
+                if (raster->depth && raster->depth != 24)
+                {
+                    SKYRWERROR(E_RW_INVRASTERDEPTH);
+                    return FALSE;
+                }
+                raster->depth = 24;
+                break;
+            case rwRASTERFORMAT8888:
+                if (raster->depth && raster->depth != 32)
+                {
+                    SKYRWERROR(E_RW_INVRASTERDEPTH);
+                    return FALSE;
+                }
+                raster->depth = 32;
+                break;
+            default:
+                SKYRWERROR(E_RW_INVRASTERFORMAT);
+                return FALSE;
+            }
+            break;
+        case rwRASTERFORMATPAL4:
+            if (raster->depth && raster->depth != 4)
+            {
+                SKYRWERROR(E_RW_INVRASTERDEPTH);
+                return FALSE;
+            }
+            raster->depth = 4;
+            if ((format & rwRASTERFORMATPIXELFORMATMASK) != rwRASTERFORMAT1555 &&
+                (format & rwRASTERFORMATPIXELFORMATMASK) != rwRASTERFORMAT8888)
+            {
+                SKYRWERROR(E_RW_INVRASTERFORMAT);
+                return FALSE;
+            }
+            break;
+        case rwRASTERFORMATPAL8:
+            if (raster->depth && raster->depth != 8)
+            {
+                SKYRWERROR(E_RW_INVRASTERDEPTH);
+                return FALSE;
+            }
+            raster->depth = 8;
+            if ((format & rwRASTERFORMATPIXELFORMATMASK) != rwRASTERFORMAT1555 &&
+                (format & rwRASTERFORMATPIXELFORMATMASK) != rwRASTERFORMAT8888)
+            {
+                SKYRWERROR(E_RW_INVRASTERFORMAT);
+                return FALSE;
+            }
+            break;
+        default:
+            SKYRWERROR(E_RW_INVRASTERFORMAT);
+            return FALSE;
+        }
+        break;
+
+    case rwRASTERTYPECAMERA:
+        if (mipmapFlags || palFlags)
+        {
+            SKYRWERROR(E_RW_INVRASTERFORMAT);
+            return FALSE;
+        }
+        if (raster->depth && raster->depth != D_0082A3D0.frameDepth && raster->depth != D_0082A3D0.displayDepth)
+        {
+            SKYRWERROR(E_RW_INVRASTERDEPTH);
+            return FALSE;
+        }
+        if (!raster->depth)
+            raster->depth = D_006679F8->depth;
+        if (format && format != D_0066C32C && format != D_0082A3D0.frameRasterFormat &&
+            format != D_0082A3D0.displayRasterFormat)
+        {
+            SKYRWERROR(E_RW_INVRASTERFORMAT);
+            return FALSE;
+        }
+        if (!format)
+            format = D_0066C32C;
+        if (raster->depth == 32)
+        {
+            if (format != rwRASTERFORMAT8888)
+            {
+                SKYRWERROR(E_RW_INVRASTERFORMAT);
+                return FALSE;
+            }
+        }
+        else if (format != rwRASTERFORMAT1555)
+        {
+            SKYRWERROR(E_RW_INVRASTERFORMAT);
+            return FALSE;
+        }
+        raster->cFormat = (RwUInt8)(format >> 8);
+        break;
+
+    default:
+        return FALSE;
+
+    /* last: its format falls into the return (0x003522A8) */
+    case rwRASTERTYPEZBUFFER:
+        if (mipmapFlags || palFlags)
+        {
+            SKYRWERROR(E_RW_INVRASTERFORMAT);
+            return FALSE;
+        }
+        if (raster->depth && raster->depth != D_00667A94)
+        {
+            SKYRWERROR(E_RW_INVRASTERDEPTH);
+            return FALSE;
+        }
+        raster->depth = D_00667A94;
+        if (format && ((raster->depth == 16) ? (format != rwRASTERFORMAT16) : (format != rwRASTERFORMAT32)))
+        {
+            SKYRWERROR(E_RW_INVRASTERFORMAT);
+            return FALSE;
+        }
+        format = (D_00667A94 == 16) ? rwRASTERFORMAT16 : rwRASTERFORMAT32;
+        raster->cFormat = (RwUInt8)(format >> 8);
+        break;
+    }
 
     return TRUE;
 }
@@ -1082,8 +1536,6 @@ RwBool _rwSkyRasterUnlock(void *out, void *rasterIn, RwInt32 flags)
     return TRUE;
 }
 
-extern RwInt32 func_003331D8(RwInt32 code, ...); /* _rwerror */
-extern RwError *func_003332A0(RwError *error); /* RwErrorSet */
 extern void func_00355B50(RwRaster *raster);
 extern void func_00355E38(RwRaster *raster);
 extern sceGsStoreImage D_0082A800; /* the read back's GS store image packet */
@@ -1091,17 +1543,6 @@ extern sceGsStoreImage D_0082A800; /* the read back's GS store image packet */
 #define E_RW_INVRASTERLOCKREQ 0x8000000E
 #define E_RW_INVRASTERMIPLEVEL 0x8000000F
 
-/* RWERROR with the core plugin's ID (name invented) */
-#define SKYRWERROR(ecode)                                                                                              \
-    MACRO_START                                                                                                        \
-    {                                                                                                                  \
-        RwError error;                                                                                                 \
-                                                                                                                       \
-        error.pluginID = 1;                                                                                            \
-        error.errorCode = func_003331D8(ecode);                                                                        \
-        func_003332A0(&error);                                                                                         \
-    }                                                                                                                  \
-    MACRO_STOP
 
 /* Reads a camera raster's pixels back from GS memory into its system memory copy, as many rows at a time as a
  * transfer takes (less than a megabyte, a quadword multiple), and locks it for reading. Name invented. */

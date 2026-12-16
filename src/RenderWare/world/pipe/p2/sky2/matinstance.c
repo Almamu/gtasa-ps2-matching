@@ -5,8 +5,7 @@
 /* world/pipe/p2/sky2/matinstance.c by its RCS id (0x0054F870), the code from 0x0038DEB8 to 0x0038FD68: the PS2All
  * material pipelines' bridge functions, the function versions of the RpMeshPS2All*Macro statements (ps2allmaterial.c's
  * func_00394530 and the game's bridges, DefaultPipelinePS2.cpp, use the macros: each a MACRO_START/MACRO_STOP block,
- * which is why every body is one), the instance layout code (0x0038E710-0x0038FCD4; the DMA chain at 0x0038F518 isn't
- * written yet) and the mesh tests. The
+ * which is why every body is one), the instance layout code (0x0038E710-0x0038FCD4) and the mesh tests. The
  * function names are RenderWare's macros' without the Macro; the game's names for them aren't known. */
 
 /* RenderWare's PS2All pipeline data (nodePS2All.h), as ps2allmaterial.c has it */
@@ -804,6 +803,277 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
     *batchesPerTagOut = batchesPerTag;
     *numBatchesOut = numBatches;
     return (size << 4) + sizeof(SkyResEntryHeader) + 127;
+}
+
+/* The DMA chain of a mesh's instance data (name invented; ps2allatomic.c's reinstance calls it after the layout):
+ * for each batch, a CNT tag every batchesPerTag batches, then a REF tag for each cluster the instance callback
+ * fills (its stride from the unpack format) and the opaque clusters' unpacks in place, then the batch's ITOP and
+ * MSCALF (the first) or MSCNT; a RET tag ends the chain.
+ * TODO(#1121): draft, the same flow (opcodes 353 of 496 in sequence; 491 instructions). Left: the zero quadword after
+ * each opaque cluster, which the game makes once at the function's start ($t9, 0x0038F524) and keeps in a register
+ * where this makes it in the loop; register allocation from there (the game spills matPvtData, keeps
+ * ps2AllPipeData in $fp) and the tails gcc cross-jumps between the opaque cases. */
+RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
+{
+    SkyMaterialNodeData *matPvtData = (SkyMaterialNodeData *)ps2AllPipeData->matPvtData;
+    SkyResEntryHeader *header = (SkyResEntryHeader *)(*ps2AllPipeData->cacheEntryRef + 1);
+    RwUInt32 sizeOnVU = matPvtData->sizeOnVU;
+    RwUInt32 batchesPerTag = header->batchesPerTag;
+    RwInt32 totalVerts = header->numVerts, stripReverse;
+    RwUInt128 *data = header->data, *lastTag;
+    RwBool tagOpen;
+    RwInt32 i;
+    u_long tmp, tmp1;
+    u_long128 ltmp;
+
+    if (ps2AllPipeData->meshHeader->flags & (rpMESHHEADERTRISTRIP | rpMESHHEADERPOLYLINE))
+    {
+        stripReverse = matPvtData->strip.stripReverse;
+        totalVerts += stripReverse * (header->numBatches - 1);
+    }
+    else
+    {
+        stripReverse = matPvtData->list.stripReverse;
+    }
+
+    lastTag = data;
+    tagOpen = FALSE;
+    for (i = 0; i < header->numBatches; i++)
+    {
+        RwInt32 batchVerts;
+        RwInt32 j;
+
+        if (i < header->numBatches - 1)
+            batchVerts = header->batchSize;
+        else
+            batchVerts = totalVerts - header->batchSize * (header->numBatches - 1);
+
+        if (!(i % batchesPerTag))
+        {
+            /* CNT, the batches' data since the last one */
+            tmp = ((data - lastTag) - 1) | 0x10000000l;
+            tmp1 = 0x1100000011000000l; /* FLUSH, FLUSH */
+            if (i)
+                tmp1 = 0;
+            MAKE128(ltmp, tmp1, tmp);
+            if (matPvtData->totallyOpaque && i)
+            {
+                *(u_long *)lastTag = tmp;
+                tagOpen = TRUE;
+                lastTag = data;
+            }
+            else
+            {
+                *lastTag = ltmp;
+                lastTag = data++;
+            }
+        }
+
+        for (j = 0; j < (RwInt32)ps2AllPipeData->fastMorphing + CL_MAXCL; j++)
+        {
+            RwUInt32 attrib = matPvtData->clinfo[j].attrib;
+
+            if (attrib & CL_ATTRIB_REQUIRED)
+            {
+                if (!(attrib & CL_ATTRIB_OPAQUE))
+                {
+                    RwInt32 stride;
+                    RwInt32 offset;
+                    RwInt32 numWords;
+
+                    switch (attrib & 0xFF000000)
+                    {
+                    case 0x60000000: /* S_32 */
+                    case 0x65000000: /* V2_16 */
+                    case 0x6E000000: /* V4_8 */
+                        stride = 1;
+                        break;
+                    case 0x64000000: /* V2_32 */
+                    case 0x6D000000: /* V4_16 */
+                        stride = 2;
+                        break;
+                    case 0x68000000: /* V3_32 */
+                        stride = 3;
+                        break;
+                    default:
+                        stride = 4;
+                        break;
+                    }
+
+                    offset = header->fieldRec[j].dataoffset;
+                    if (ps2AllPipeData->fastMorphing)
+                        offset = header->fieldRec[j].morphDataoffset;
+
+                    numWords = batchVerts * stride;
+
+                    /* REF, the cluster's part of the batch */
+                    tmp = (u_long)(RwUInt32)(i * (stride << 2) * (header->batchSize - stripReverse)) +
+                          (u_long)(header->data + offset);
+                    tmp = (((numWords + 3) >> 2) | 0x30000000l) | (tmp << 32);
+                    tmp1 = (u_long)((batchVerts + (((numWords + 3) & ~3) - numWords - 1 + stride) / stride) << 16) |
+                           ((u_long)((matPvtData->clinfo[j].attrib & 0xFF004000) | 0x8000) |
+                            header->fieldRec[j].vuoffset);
+                    tmp1 = (tmp1 << 32) | (sizeOnVU | 0x01000100l);
+                    MAKE128(ltmp, tmp1, tmp);
+                    *lastTag = ltmp;
+                    MAKE128(ltmp, 0, 0x10000000l);
+                    *data++ = ltmp;
+                    lastTag = data++;
+                }
+            }
+        }
+
+        for (j = 0; j < (RwInt32)ps2AllPipeData->fastMorphing + CL_MAXCL; j++)
+        {
+            RwUInt32 attrib = matPvtData->clinfo[j].attrib;
+
+            if (attrib & CL_ATTRIB_REQUIRED)
+            {
+                if (attrib & CL_ATTRIB_OPAQUE)
+                {
+                    switch (j)
+                    {
+                    case CL_XYZ:
+                        if (tagOpen)
+                        {
+                            tmp = *(u_long *)data;
+                            tagOpen = FALSE;
+                        }
+                        else
+                            tmp = 0x0500000000000000l; /* NOP, STMOD */
+                        tmp1 = (batchVerts << 16) | 0x68008000;
+                        tmp1 |= header->fieldRec[j].vuoffset;
+                        tmp1 = (tmp1 << 32) | (sizeOnVU | 0x01000100l);
+                        MAKE128(ltmp, tmp1, tmp);
+                        *data = ltmp;
+                        data += (batchVerts * 3 + 3) >> 2;
+                        break;
+                    case CL_XYZUV:
+                        if (tagOpen)
+                        {
+                            tmp = *(u_long *)data;
+                            tagOpen = FALSE;
+                        }
+                        else
+                            tmp = 0x0500000000000000l;
+                        tmp1 = (batchVerts << 16) | 0x6C008000;
+                        tmp1 |= header->fieldRec[j].vuoffset;
+                        tmp1 = (tmp1 << 32) | (sizeOnVU | 0x01000100l);
+                        MAKE128(ltmp, tmp1, tmp);
+                        *data = ltmp;
+                        data += batchVerts;
+                        break;
+                    case CL_UV:
+                        if (tagOpen)
+                        {
+                            tmp = *(u_long *)data;
+                            tagOpen = FALSE;
+                        }
+                        else
+                            tmp = 0x0500000000000000l;
+                        tmp1 = (batchVerts << 16) | 0x64008000;
+                        tmp1 |= header->fieldRec[j].vuoffset;
+                        tmp1 = (tmp1 << 32) | (sizeOnVU | 0x01000100l);
+                        MAKE128(ltmp, tmp1, tmp);
+                        *data = ltmp;
+                        data += (batchVerts * 2 + 3) >> 2;
+                        break;
+                    case CL_UV2:
+                        if (tagOpen)
+                        {
+                            tmp = *(u_long *)data;
+                            tagOpen = FALSE;
+                        }
+                        else
+                            tmp = 0x0500000000000000l;
+                        tmp1 = (batchVerts << 16) | 0x6C008000;
+                        tmp1 |= header->fieldRec[j].vuoffset;
+                        tmp1 = (tmp1 << 32) | (sizeOnVU | 0x01000100l);
+                        MAKE128(ltmp, tmp1, tmp);
+                        *data = ltmp;
+                        data += batchVerts;
+                        break;
+                    case CL_RGBA:
+                        if (tagOpen)
+                        {
+                            tmp = *(u_long *)data;
+                            tagOpen = FALSE;
+                        }
+                        else
+                            tmp = 0x0500000000000000l;
+                        tmp1 = (batchVerts << 16) | 0x6E00C000;
+                        tmp1 |= header->fieldRec[j].vuoffset;
+                        tmp1 = (tmp1 << 32) | (sizeOnVU | 0x01000100l);
+                        MAKE128(ltmp, tmp1, tmp);
+                        *data = ltmp;
+                        data += (batchVerts + 3) >> 2;
+                        break;
+                    case CL_NORMAL:
+                        if (tagOpen)
+                        {
+                            tmp = *(u_long *)data;
+                            tagOpen = FALSE;
+                        }
+                        else
+                            tmp = 0x0500000000000000l;
+                        tmp1 = (batchVerts << 16) | 0x6A008000;
+                        tmp1 |= header->fieldRec[j].vuoffset;
+                        tmp1 = (tmp1 << 32) | (sizeOnVU | 0x01000100l);
+                        MAKE128(ltmp, tmp1, tmp);
+                        *data = ltmp;
+                        data += (batchVerts * 3 + 15) >> 4;
+                        break;
+                    case CL_MAXCL:
+                        if (tagOpen)
+                        {
+                            tmp = *(u_long *)data;
+                            tagOpen = FALSE;
+                        }
+                        else
+                            tmp = 0x0500000000000000l;
+                        tmp1 = (u_long)((batchVerts * sizeOnVU) | (batchVerts << 16) | 0x68008000) << 32 | 0x01000404l;
+                        MAKE128(ltmp, tmp1, tmp);
+                        *data = ltmp;
+                        data += (batchVerts * 3 + 3) >> 2;
+                        break;
+                    case CL_MAXCL + 1:
+                        if (tagOpen)
+                        {
+                            tmp = *(u_long *)data;
+                            tagOpen = FALSE;
+                        }
+                        else
+                            tmp = 0x0500000000000000l;
+                        tmp1 = (u_long)((batchVerts * sizeOnVU + batchVerts) | (batchVerts << 16) | 0x6A008000) << 32 |
+                               0x01000404l;
+                        MAKE128(ltmp, tmp1, tmp);
+                        *data = ltmp;
+                        data += (batchVerts * 3 + 15) >> 4;
+                        break;
+                    }
+                    MAKE128(ltmp, 0, 0);
+                    *data++ = ltmp;
+                }
+            }
+        }
+
+        /* ITOP and MSCALF the first batch, MSCNT the others */
+        tmp = 0x1700000000000000l;
+        if (!i)
+            tmp = 0x1500000000000000l;
+        tmp |= batchVerts | 0x04000000;
+        MAKE128(ltmp, 0, tmp);
+        *data++ = ltmp;
+    }
+
+    /* RET, the last batches' data */
+    ((u_long *)data)[-1] = 0x1100000011000000l;
+    tmp = ((data - lastTag) - 1) | 0x60000000l;
+    *(u_long *)lastTag = tmp;
+    if (!matPvtData->totallyOpaque)
+        ((u_long *)lastTag)[1] = 0;
+
+    return TRUE;
 }
 
 /* A mesh's vertex count as instanced: a fan's indices expanded to a list's, three for each triangle after the first
