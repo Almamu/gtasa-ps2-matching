@@ -23,6 +23,7 @@ extern "C" {
 extern RwBool RpSkinPluginAttach(void);
 extern RpSkin *RpSkinCreate(RwUInt32 numVertices, RwUInt32 numBones, RwMatrixWeights *vertexWeights,
                             RwUInt32 *vertexIndices, RwMatrix *inverseMatrices);
+extern RpSkin *RpSkinDestroy(RpSkin *skin);
 extern RpSkin *RpSkinGeometryGetSkin(RpGeometry *geometry);
 extern RpGeometry *RpSkinGeometrySetSkin(RpGeometry *geometry, RpSkin *skin);
 extern RpAtomic *RpSkinAtomicSetHAnimHierarchy(RpAtomic *atomic, RpHAnimHierarchy *hierarchy);

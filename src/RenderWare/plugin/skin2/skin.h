@@ -1,32 +1,31 @@
 #ifndef SKIN_H
 #define SKIN_H
 
-#include <rwcore.h>
-#include <rpworld.h>
 #include <rpskin.h>
-#include <rphanim.h>
 
-/* The skin plugin's private types (Android's plugin/skin2/skin.h). Offsets are this binary's: skinSplitData is at 0x24,
-   and _rpSkinGlobals (0x54 bytes, from the SDK's skind3d9.obj) is at c978a0 */
+/* The skin plugin's private types, shared by rpskin.c, bsplit.c and the PS2 code (rpskinapi.c). Offsets are this
+   binary's: the PS2 platform data (16 bytes) is at 0x1C, the split data at 0x2C and the unaligned block at 0x44
+   (0x48 bytes, the memset in SkinCreate at 0x00373708) */
 
 /* a vertex's most weights: RwMatrixWeights' four (rpskin.h), and a matrix index's four bytes */
 #define rpSKINMAXWEIGHTS 4 /* real name unknown */
-/* the most bones a skin can use: a bone index is a byte (the used-bone list, the matrix cache) */
-#define rpSKINMAXBONES 256 /* real name unknown */
 
-enum SkinPipeline
+typedef struct SkinBoneData
 {
-    rpNASKINPIPELINE = 0,
-    rpSKINPIPELINESKINGENERIC = 1,
-    rpSKINPIPELINESKINMATFX = 2,
-    rpSKINPIPELINESKINTOON = 4,
-    rpSKINPIPELINEFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
-};
-typedef enum SkinPipeline SkinPipeline;
+    RwUInt32 numBones;
+    RwUInt32 numUsedBones;
+    RwUInt8 *usedBoneList;
+    RwMatrix *invBoneToSkinMat;
+} SkinBoneData;
 
-typedef struct SkinSplitData SkinSplitData;
+typedef struct SkinVertexMaps
+{
+    RwUInt32 maxWeights;
+    RwUInt32 *matrixIndices;
+    RwMatrixWeights *matrixWeights;
+} SkinVertexMaps;
 
-struct SkinSplitData
+typedef struct SkinSplitData
 {
     RwUInt32 boneLimit;
     RwUInt32 numMeshes;
@@ -34,85 +33,78 @@ struct SkinSplitData
     RwUInt8 *matrixRemapIndices;
     RwUInt8 *meshRLECount;
     RwUInt8 *meshRLE;
-};
-
-typedef struct SkinBoneData SkinBoneData;
-
-struct SkinBoneData
-{
-    RwUInt32 numBones;
-    RwUInt32 numUsedBones;
-    RwUInt8 *usedBoneList;
-    RwMatrix *invBoneToSkinMat;
-};
-
-typedef struct SkinVertexMaps SkinVertexMaps;
-
-struct SkinVertexMaps
-{
-    RwUInt32 maxWeights;
-    RwUInt32 *matrixIndices;
-    RwMatrixWeights *matrixWeights;
-};
-
-typedef struct SkinPlatformData SkinPlatformData;
-typedef struct SkinGlobalPlatform SkinGlobalPlatform;
-
-/* the platform's data and functions (Android's mbr/skinmbr.h, which libGTASA's DWARF gives for both structs) */
-#include "d3d9/skind3d9.h"
-
-typedef void *SkinUnaligned;
+} SkinSplitData;
 
 struct RpSkin
 {
     SkinBoneData boneData;
     SkinVertexMaps vertexMaps;
-    SkinPlatformData platformData;
+    /* The PS2 split data begins at 0x2C (0x003735CC). */
+    RwUInt8 platformData[0x10];
     SkinSplitData skinSplitData;
-    SkinUnaligned *unaligned;
+    void *unaligned;
 };
 
-typedef struct SkinAtomicData SkinAtomicData;
-
-struct SkinAtomicData
+typedef struct SkinAtomicData
 {
     RpHAnimHierarchy *hierarchy;
-};
+} SkinAtomicData;
 
-typedef struct SkinMatrixCache SkinMatrixCache;
-
-struct SkinMatrixCache
-{
-    RwMatrix *aligned;
-    SkinUnaligned unaligned;
-};
-
-typedef struct SkinGlobals SkinGlobals;
-
-struct SkinGlobals
+typedef struct SkinGlobals
 {
     RwInt32 engineOffset;
     RwInt32 atomicOffset;
     RwInt32 geometryOffset;
-    SkinMatrixCache matrixCache;
+    RwMatrix *alignedMatrixCache;
+    void *unalignedMatrixCache;
     RwUInt32 numMatrices;
     RwFreeList *freeList;
     RwModuleInfo module;
-    SkinGlobalPlatform platform;
-    SkinSplitData *skinSplitData;
+} SkinGlobals;
+
+/* _rpSkinGlobals */
+extern SkinGlobals D_006011C0;
+
+enum
+{
+    rwCHUNKHEADERSIZE = 12,
+    rwID_SKINPLUGIN = 0x116,
+    rwID_MATERIALEFFECTSPLUGIN = 0x120,
+    rwID_TOONPLUGIN = 0x12E,
+    rwMEMHINTDUR_EVENT = 0x30000,
+    rwMEMHINTDUR_GLOBAL = 0x40000,
+    rpSKINPIPELINESKINGENERIC = 1,
+    rpSKINPIPELINESKINMATFX = 2,
+    rpSKINPIPELINESKINTOON = 4,
+    rpSKINMAXBONES = 256
 };
 
-/* defined with the platform code (the SDK's skind3d9.obj) */
-extern SkinGlobals _rpSkinGlobals;
+enum
+{
+    rwLIBRARYBASEVERSION = 0x34000,
+    rwLIBRARYCURRENTVERSION = 0x36003,
+    rwPLATFORM_PS2 = 4,
+    E_RW_BADVERSION = 0x80000004u
+};
 
-#define RPSKINATOMICGETDATA(atomic) ((SkinAtomicData *)(((RwUInt8 *)(atomic)) + _rpSkinGlobals.atomicOffset))
-#define RPSKINATOMICGETCONSTDATA(atomic) \
-    ((const SkinAtomicData *)(((const RwUInt8 *)(atomic)) + _rpSkinGlobals.atomicOffset))
-#define RPSKINGEOMETRYGETDATA(geometry) ((RpSkin **)(((RwUInt8 *)(geometry)) + _rpSkinGlobals.geometryOffset))
-#define RPSKINGEOMETRYGETCONSTDATA(geometry) \
-    ((const RpSkin *const *)(((const RwUInt8 *)(geometry)) + _rpSkinGlobals.geometryOffset))
+#define RPSKINATOMICGETDATA(atomic) RWPLUGINOFFSET(SkinAtomicData, (atomic), D_006011C0.atomicOffset)
+#define RPSKINATOMICGETCONSTDATA(atomic) RWPLUGINOFFSET(const SkinAtomicData, (atomic), D_006011C0.atomicOffset)
+#define RPSKINGEOMETRYGETDATA(geometry) RWPLUGINOFFSET(RpSkin *, (geometry), D_006011C0.geometryOffset)
+
+/* RwStreamWriteInt32 */
+extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *data, RwUInt32 size);
 
 /* rpskin.c */
 extern RwMatrix *_rpSkinGetAlignedMatrixCache(void);
+
+/* the PS2 code (rpskinapi.c) */
+extern RpGeometry *_rpSkinDeinitialize(RpGeometry *geometry);
+extern RwStream *_rpSkinGeometryNativeRead(RwStream *stream, RpGeometry *geometry);
+extern RwBool _rpSkinPipelinesCreate(RwUInt32 pipelines);
+extern RwBool _rpSkinPipelinesDestroy(void);
+extern RpGeometry *func_00374E30(RpGeometry *geometry); /* _rpSkinInitialize */
+extern RwStream *func_003750C0(RwStream *stream, const RpGeometry *geometry); /* _rpSkinGeometryNativeWrite */
+extern RwInt32 func_003753F8(const RpGeometry *geometry); /* _rpSkinGeometryNativeSize */
+extern RpAtomic *func_00375458(RpAtomic *atomic, RpSkinType type); /* _rpSkinPipelinesAttach */
 
 #endif /* SKIN_H */
