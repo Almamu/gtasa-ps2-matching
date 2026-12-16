@@ -842,3 +842,339 @@ RwBool func_00392750(RxPS2AllPipeData *ps2AllPipeData)
     RpMeshPS2AllEndVIFUploadsMacro(ps2AllPipeData);
     return TRUE;
 }
+/* The node body's parameters (p2core.h) */
+struct RxPipelineNodeParam
+{
+    void *dataParam;
+    void *heap;
+};
+
+typedef RwBool (*SkyMeshCallback)(RxPS2AllPipeData *);
+
+/* The material pipelines' private data, as far as the node body uses it */
+typedef struct SkyMatNodeData
+{
+    SkyMeshCallback meshInstanceTest;
+    void *resEntryAlloc;
+    void *instance;
+    SkyMeshCallback bridge;
+    SkyMeshCallback postMesh;
+} SkyMatNodeData;
+
+extern RwUInt128 D_0082AA40[];
+extern RwRGBA D_00667BD8[];
+extern RwInt32 D_0066C370;
+extern RwModuleInfo resourcesModule;
+extern void func_00363E38(RwMatrix *transform, RwReal *lights, RwUInt32 numQW);
+extern RwBool func_003915B8(RxPS2AllPipeData *ps2AllPipeData);
+
+#define RXPIPELINEGLOBAL(var) (RWPLUGINOFFSET(struct { RwUInt8 pad[0x44]; RxPipeline *currentMaterialPipeline; }, RwEngineInstance, D_0066C370)->var)
+#define RWRESOURCESGLOBAL(var) (RWPLUGINOFFSET(struct { RwUInt8 pad[0x24]; RwLinkList *usedEntries; }, RwEngineInstance, resourcesModule.globalsOffset)->var)
+
+/* The PS2All.csl node body (RenderWare's PS2AllNodeBody, name invented): the object setup callback, the lights' packet
+ * and its upload tag, then each mesh with its material pipeline's instance test, reinstancing, bridge and post-mesh
+ * callbacks. Near-miss (191/236 with -funroll-loops -freduce-all-givs, which the unit doesn't have yet): the prologue's
+ * scheduling of the pipeline data's initialisation (0x00391208-0x003912B8), the lights' VIF tag's registers
+ * (0x00391338-0x0039137C: the game ors the offset with the VIF code before the count), and the registers of the
+ * instance test's constant (0x0039147C) and the resource list's globals (0x003914FC). */
+RwBool func_00391208(RxPipelineNode *self, const RxPipelineNodeParam *params)
+{
+    SkyAtomicNodeData *objPvtData;
+    RxPS2AllPipeData ps2AllPipeData;
+    RwMatrix transformMatrix;
+    RwMatrix *transform;
+    RxPipeline *defaultMatPipe;
+
+    ps2AllPipeData.primType = 0xFF;
+    gLightingPacketQuadwordCount = 0;
+    objPvtData = self->privateData;
+    ps2AllPipeData.transType = 0;
+    ps2AllPipeData.matModulate = FALSE;
+    {
+        RwUInt128 *lightBuffer = D_0082AA40;
+
+        gLightingPacketCursor = (RwReal *)(lightBuffer + 1);
+    }
+    defaultMatPipe = RXPIPELINEGLOBAL(currentMaterialPipeline);
+    ps2AllPipeData.sourceObject = params->dataParam;
+    ps2AllPipeData.numMorphTargets = 1;
+    transform = &transformMatrix;
+    ps2AllPipeData.objPvtData = objPvtData;
+    ps2AllPipeData.matPvtData = NULL;
+    ps2AllPipeData.objInstance = rxINSTANCEDONTINSTANCE;
+    ps2AllPipeData.objIdentifier = 0;
+    ps2AllPipeData.spExtra = 0;
+    ps2AllPipeData.fastMorphing = 0;
+    ps2AllPipeData.meshHeader = NULL;
+    ps2AllPipeData.meshCache = NULL;
+
+    if (!objPvtData->setup(&ps2AllPipeData, &transform))
+        return TRUE;
+
+    if (ps2AllPipeData.numMorphTargets > 1)
+        ps2AllPipeData.fastMorphing = 2;
+
+    if (gLightingPacketQuadwordCount == 0)
+    {
+        gLightingPacketQuadwordCount = 2;
+        gLightingPacketCursor = (RwReal *)objPvtData->gifTag;
+    }
+    else if ((RwInt32)gLightingPacketQuadwordCount == -1)
+    {
+        gLightingPacketQuadwordCount = 0;
+    }
+    else
+    {
+        RwUInt128 ltmp;
+        u_long tmp;
+
+        if ((RwInt32)gLightingPacketQuadwordCount == -5)
+            gLightingPacketQuadwordCount = 4;
+        else
+        {
+            gLightingPacketQuadwordCount++;
+            *(RwUInt128 *)gLightingPacketCursor = objPvtData->gifTag[1];
+        }
+        tmp = (((u_long)objPvtData->vifOffset | (u_long)gLightingPacketQuadwordCount << 16 | 0x6C000000) << 32) | 0x01000404;
+        MAKE128(ltmp, tmp, 0L);
+        gLightingPacketQuadwordCount++;
+        gLightingPacketCursor = (RwReal *)D_0082AA40;
+        *(RwUInt128 *)gLightingPacketCursor = ltmp;
+    }
+
+    func_00363E38(transform, gLightingPacketCursor, gLightingPacketQuadwordCount);
+
+    {
+        RpMeshHeader *meshHeader = ps2AllPipeData.meshHeader;
+        RwMeshCache *meshCache = ps2AllPipeData.meshCache;
+        const RpMesh *mesh = (const RpMesh *)((RwUInt8 *)(meshHeader + 1) + meshHeader->firstMeshOffset);
+        RxPipeline *lastPipe = NULL;
+        SkyMatNodeData *matPvtData = NULL;
+        RwUInt32 n;
+
+        for (n = 0; n < meshHeader->numMeshes; n++)
+        {
+            RxPipeline *matPipe;
+            RwRGBA matCol = D_00667BD8[0];
+
+            matPipe = objPvtData->materialPipeline;
+            if (!matPipe)
+            {
+                matPipe = mesh->material->pipeline;
+                if (!matPipe)
+                    matPipe = defaultMatPipe;
+            }
+            if (matPipe != lastPipe)
+            {
+                matPvtData = matPipe->nodes[0].privateData;
+                lastPipe = matPipe;
+                ps2AllPipeData.matPvtData = matPvtData;
+            }
+
+            ps2AllPipeData.vu1CodeIndex = ps2AllPipeData.transType & 0x1F;
+            ps2AllPipeData.mesh = mesh;
+            ps2AllPipeData.meshInstance = ps2AllPipeData.objInstance;
+            ps2AllPipeData.cacheEntryRef = &meshCache->meshes[n];
+            ps2AllPipeData.meshIdentifier = 0;
+            ps2AllPipeData.surfProps = &mesh->material->surfaceProps;
+            ps2AllPipeData.texture = mesh->material->texture;
+            ps2AllPipeData.matCol = matCol;
+            if (ps2AllPipeData.matModulate)
+                ps2AllPipeData.matCol = mesh->material->color;
+
+            if (ps2AllPipeData.objInstance != rxINSTANCEDONTINSTANCE)
+            {
+                SkyMatNodeData *matData = ps2AllPipeData.matPvtData;
+
+                ps2AllPipeData.meshInstance |= rxINSTANCEDONTINSTANCE;
+                if (*ps2AllPipeData.cacheEntryRef)
+                {
+                    if (matData->meshInstanceTest)
+                        matData->meshInstanceTest(&ps2AllPipeData);
+                }
+                else
+                    ps2AllPipeData.meshInstance |= 0x7FFF8;
+
+                if (ps2AllPipeData.meshInstance & 0xE)
+                {
+                    if (!func_003915B8(&ps2AllPipeData))
+                        return FALSE;
+                }
+                {
+                    RwResEntry *resEntry = *ps2AllPipeData.cacheEntryRef;
+
+                    if (resEntry->link.next)
+                    {
+                        rwLinkListRemoveLLLink(&resEntry->link);
+                        rwLinkListAddLLLink(RWRESOURCESGLOBAL(usedEntries), &resEntry->link);
+                    }
+                }
+            }
+
+            mesh++;
+            ((SkyMatNodeData *)ps2AllPipeData.matPvtData)->bridge(&ps2AllPipeData);
+            if (matPvtData->postMesh)
+                matPvtData->postMesh(&ps2AllPipeData);
+
+        }
+    }
+
+    if (objPvtData->finalize)
+        ((SkyMeshCallback)objPvtData->finalize)(&ps2AllPipeData);
+
+    return TRUE;
+}
+
+/* The instance data's cluster field records and its full header (ps2allpipe.h's rwPS2AllFieldRec and
+ * rwPS2AllResEntryHeader) */
+typedef struct SkyFieldRec
+{
+    RwInt32 numVerts;
+    RwInt32 morphNumVerts;
+    RwInt32 dataoffset;
+    RwInt32 morphDataoffset;
+    RwInt16 skip;
+    RwInt16 morphSkip;
+    RwInt16 reverse;
+    RwUInt8 vuoffset;
+    RwUInt8 pad;
+} SkyFieldRec;
+
+typedef struct SkyClusterQuickInfo
+{
+    RwUInt128 *data;
+    RwUInt32 stride;
+} SkyClusterQuickInfo;
+
+typedef struct SkyResEntryHeaderFull
+{
+    RwInt32 refCnt;
+    RwInt32 clrCnt;
+    RwUInt128 *data;
+    RwUInt32 numVerts;
+    RwUInt32 objIdentifier;
+    RwUInt32 meshIdentifier;
+    RwInt32 batchSize;
+    RwInt32 numBatches;
+    RwInt32 batchesPerTag;
+    RwInt32 morphStart;
+    RwInt32 morphFinish;
+    RwInt32 morphNum;
+    SkyClusterQuickInfo clquickinfo[12];
+    SkyFieldRec fieldRec[12];
+} SkyResEntryHeaderFull;
+
+typedef RwResEntry *(*SkyResEntryAllocCallback)(RxPS2AllPipeData *, RwResEntry **, RwUInt32, RwResEntryDestroyNotify);
+typedef RwBool (*SkyInstanceCallback)(RxPS2AllPipeData *, void **, RwUInt32);
+
+typedef struct SkyMatPvtData
+{
+    SkyMeshCallback meshInstanceTest;
+    SkyResEntryAllocCallback resEntryAlloc;
+    SkyInstanceCallback instance;
+    SkyMeshCallback bridge;
+    SkyMeshCallback postMesh;
+    RwUInt32 vuDataSize;
+    const void *vifPrograms;
+    RwUInt32 numVifPrograms;
+    struct
+    {
+        RwUInt32 attrib;
+        RwUInt32 stride;
+    } clinfo[12];
+    RwUInt32 breakOuts[12];
+    RwUInt32 primTypes;
+    RwUInt8 alignData; /* invented */
+    RwUInt8 numBreakOuts;
+} SkyMatPvtData;
+
+extern RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyFieldRec *fieldRec,
+                              RwInt32 *batchSize, RwInt32 *batchesPerTag, RwInt32 *numBatches);
+extern void func_0038F518(RxPS2AllPipeData *ps2AllPipeData);
+extern void SkyMeshEntryDestroyNotify(RwResEntry *entry);
+extern void SyncDCache(void *start, void *end);
+
+/* Reinstances a mesh (RenderWare's PS2AllReInstance?, name invented): a congruent or full reinstance works out the
+ * layout, allocates the resource entry and fills its header and the clusters' quick info, then the material's instance
+ * callback gets the clusters' data. Near-miss (204/212 with -funroll-loops -freduce-all-givs): the game walks the
+ * clusters' info from its attributes (0x00391798, $a3) and the field records in $a2, here the other way round. */
+RwBool func_003915B8(RxPS2AllPipeData *ps2AllPipeData)
+{
+    SkyFieldRec fieldRec[12];
+    void *clusterData[12];
+    RwInt32 batchSize = 0, batchesPerTag = 0, numBatches = 0;
+    RwResEntry **cacheEntryRef = ps2AllPipeData->cacheEntryRef;
+    SkyMatPvtData *matPvtData = ps2AllPipeData->matPvtData;
+    SkyResEntryHeaderFull *header = (SkyResEntryHeaderFull *)(*cacheEntryRef + 1);
+    RwBool result;
+    RwUInt32 i;
+    RwUInt32 j;
+    RwUInt32 numBreakOuts;
+
+    if (ps2AllPipeData->meshInstance & (rxINSTANCECONGRUENTINSTANCE | rxINSTANCEFULLINSTANCE))
+    {
+        RwUInt32 numVerts;
+        RwUInt32 size;
+        RwResEntry *resEntry;
+        RwUInt128 *data;
+
+        ps2AllPipeData->meshInstance |= 0x7FFF0;
+        SkyMeshGetNumVertsMacro(numVerts, ps2AllPipeData);
+        size = func_0038EED8(ps2AllPipeData, numVerts, fieldRec, &batchSize, &batchesPerTag, &numBatches);
+        if (*cacheEntryRef)
+        {
+            (*cacheEntryRef)->ownerRef = NULL;
+            *cacheEntryRef = NULL;
+        }
+        resEntry = matPvtData->resEntryAlloc(ps2AllPipeData, cacheEntryRef, size, SkyMeshEntryDestroyNotify);
+        *cacheEntryRef = resEntry;
+        if (!resEntry)
+            return FALSE;
+
+        header = (SkyResEntryHeaderFull *)(resEntry + 1);
+        header->refCnt = 0;
+        header->clrCnt = 0;
+        header->objIdentifier = ps2AllPipeData->objIdentifier;
+        ps2AllPipeData->meshIdentifier = ps2AllPipeData->meshHeader->flags;
+        header->meshIdentifier = ps2AllPipeData->meshIdentifier;
+        header->numVerts = numVerts;
+        for (i = 0; i < ps2AllPipeData->fastMorphing + 10; i++)
+            header->fieldRec[i] = fieldRec[i];
+        header->batchSize = batchSize;
+        header->numBatches = numBatches;
+        header->batchesPerTag = batchesPerTag;
+        header->morphStart = 0;
+        header->morphFinish = 0;
+        header->morphNum = 1;
+
+        data = (RwUInt128 *)(((RwUInt32)header + sizeof(SkyResEntryHeaderFull) + 63) & ~63);
+        if (matPvtData->alignData)
+            data = (RwUInt128 *)(((RwUInt32)data + 127) & ~127);
+        header->data = data;
+
+        j = 0;
+        for (i = 0; i < ps2AllPipeData->fastMorphing + 10; i++)
+        {
+            if ((matPvtData->clinfo[i].attrib & 0x2001) == 1)
+            {
+                RwInt32 offset = header->fieldRec[i].dataoffset;
+
+                if (ps2AllPipeData->fastMorphing)
+                    offset = header->fieldRec[i].morphDataoffset;
+                header->clquickinfo[j].data = header->data + offset;
+                header->clquickinfo[j].stride = matPvtData->clinfo[i].stride << 2;
+                j++;
+            }
+        }
+
+        func_0038F518(ps2AllPipeData);
+    }
+
+    numBreakOuts = matPvtData->numBreakOuts;
+    for (i = 0; i < numBreakOuts; i++)
+        clusterData[i] = header->clquickinfo[i].data;
+
+    result = matPvtData->instance(ps2AllPipeData, clusterData, numBreakOuts);
+    SyncDCache(header->data, (RwUInt8 *)(*ps2AllPipeData->cacheEntryRef + 1) + (*ps2AllPipeData->cacheEntryRef)->size + 0xC3);
+    return result;
+}

@@ -14,3 +14,8 @@ matched:
 - RpTriStripPolygonFollowStrip
 - SortPolygons
 - _rpMeshOptimise
+- func_00380618
+- func_00383410
+- func_00385F68
+constants:
+  func_00385F68+0xcc: 0x006632B8

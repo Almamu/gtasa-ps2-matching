@@ -1,6 +1,7 @@
 #include <rpworld.h>
 
 #include <string.h>
+#include <math.h>
 
 typedef struct RpBuildMeshTriangle RpBuildMeshTriangle;
 typedef struct RpBuildMesh RpBuildMesh;
@@ -419,9 +420,9 @@ struct SkyStripPoly
     RwUInt8 numFree;
 };
 
-/* Takes a triangle out of its free-neighbour list */
+/* Takes a triangle out of its free-neighbour list. A plain block, no MACRO_START: the game schedules the used flag's
+ * store among the first unlink's loads (0x00380628-0x00380640) and has no loop label padding around either unlink */
 #define SkyStripPolyUnlinkMacro(_poly, _lists)                                                                        \
-    MACRO_START                                                                                                        \
     {                                                                                                                  \
         if ((_lists)[(_poly)->numFree] == (_poly))                                                                     \
         {                                                                                                              \
@@ -436,13 +437,10 @@ struct SkyStripPoly
             if ((_poly)->prev)                                                                                         \
                 (_poly)->prev->next = (_poly)->next;                                                                   \
         }                                                                                                              \
-    }                                                                                                                  \
-    MACRO_STOP
+    }
 
 /* Uses a triangle in a strip that is long enough (four or more), or marks a short strip's triangle as an end: each
- * unused neighbour has one free neighbour less and moves to the front of that list. Name invented. Near-miss: the game
- * loads the used flag's TRUE on its own (0x00380630) where this shares the end flag's (0x00380624); the rest is the
- * game's. */
+ * unused neighbour has one free neighbour less and moves to the front of that list. Name invented. */
 void func_00380618(SkyStripPoly *poly, SkyStripPoly **lists, RwInt32 length)
 {
     RwUInt8 i;
@@ -479,8 +477,8 @@ void func_00380618(SkyStripPoly *poly, SkyStripPoly **lists, RwInt32 length)
 }
 
 /* The tri-strip mesh's start (RenderWare's RpTriStripMesh: the list of polygons that end a strip at 0x4) and a tunnel,
- * a path of alternately strip and non-strip edges and the polygons along it (invented layout: its length, edges and
- * polygons at 0x0, 0x8 and 0xC) */
+ * a path of alternately strip and non-strip edges and the polygons along it (invented layout: its length, the longest
+ * one searched for, edges and polygons at 0x0, 0x4, 0x8 and 0xC) */
 typedef struct RpTriStripMesh
 {
     RwUInt32 numPolygons;
@@ -490,25 +488,182 @@ typedef struct RpTriStripMesh
 typedef struct SkyTriStripTunnel
 {
     RwUInt32 length;
-    RwUInt32 pad4;
+    RwUInt32 maxLength;
     RpTriStripEdge **edges;
     RpTriStripPolygon **polygons;
 } SkyTriStripTunnel;
 
+/* RpTriStripMeshTunnel's data (RenderWare's RpTriStripTunnelData) */
+typedef struct RpTriStripTunnelData
+{
+    RwReal quality;
+    RwUInt32 lengthLimit;
+} RpTriStripTunnelData;
+
+/* The tunnel search's stack: an edge to cross, the polygon past it and the tunnel's length there (invented layout) */
+typedef struct SkyTriStripTunnelStep
+{
+    RpTriStripEdge *edge;
+    RpTriStripPolygon *poly;
+    RwUInt32 length;
+} SkyTriStripTunnelStep;
+
+extern RwBool func_003835B8(SkyTriStripTunnel *tunnel, RpTriStripTunnelData *data);
+
+/* Looks for a tunnel from the polygon at its start, depth first: from each polygon reached, the edges that alternate
+ * with the last one crossed (non-strip edges first) lead to polygons not already on it, up to the length searched
+ * for; TRUE when func_003835B8 takes the tunnel found. Name invented. Near-miss: registers (the game has i in $a0 and the
+ * edge in $a1 in the first loop, the polygon in $t2 in the second) and the tunnel's length copied twice for the search
+ * of the polygons already on it (0x00383A2C-0x00383A44). */
+RwBool func_003838A8(SkyTriStripTunnel *tunnel, RpTriStripTunnelData *data, SkyTriStripTunnelStep *steps)
+{
+    SkyTriStripTunnelStep *top = steps;
+    RwUInt32 i;
+
+    for (i = 0; i < tunnel->polygons[0]->numEdges; i++)
+    {
+        RpTriStripEdge *edge = tunnel->polygons[0]->edges[i];
+
+        if (!edge->strip)
+        {
+            RpTriStripPolygon *other = edge->poly1;
+
+            if (tunnel->polygons[0] == other)
+                other = edge->poly2;
+            if (other)
+            {
+                top->edge = edge;
+                top->poly = other;
+                top->length = 1;
+                top++;
+            }
+        }
+    }
+
+    while (top > steps)
+    {
+        RwUInt32 length;
+        RwBool strip;
+
+        top--;
+        length = top->length;
+        tunnel->edges[length - 1] = top->edge;
+        tunnel->polygons[length] = top->poly;
+        tunnel->length = length;
+        strip = length & 1;
+
+        if (func_003835B8(tunnel, data))
+            return TRUE;
+
+        if (tunnel->length < tunnel->maxLength)
+        {
+            RpTriStripPolygon *poly = tunnel->polygons[tunnel->length];
+
+            for (i = 0; i < poly->numEdges; i++)
+            {
+                RpTriStripEdge *edge = poly->edges[i];
+
+                if (edge->strip == strip && edge != tunnel->edges[tunnel->length - 1])
+                {
+                    RpTriStripPolygon *other = edge->poly1;
+                    RwUInt32 j;
+
+                    if (poly == other)
+                        other = edge->poly2;
+                    top->poly = other;
+                    if (other)
+                    {
+                        RwUInt32 numPolygons = tunnel->length;
+
+                        for (j = 0; j <= numPolygons && tunnel->polygons[j] != top->poly; j++)
+                            ;
+                        if (j > numPolygons)
+                        {
+                            top->edge = edge;
+                            top->length = numPolygons + 1;
+                            top++;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    return FALSE;
+}
+
+/* The tunnelling strip improver (RenderWare's RpTriStripMeshTunnel?, name kept): from each strip end, looks for a tunnel
+ * no longer than the current limit and flips it, starting again after each; the limit grows until the moving average
+ * of tunnels found per polygon falls under 0.001 to the power of the quality or the length limit is reached */
+RpTriStripMesh *func_00385F68(RpTriStripMesh *mesh, void *data)
+{
+    RpTriStripTunnelData *tunnelData = (RpTriStripTunnelData *)data;
+
+    if (tunnelData->lengthLimit)
+    {
+        SkyTriStripTunnel *tunnel;
+        SkyTriStripTunnelStep *steps;
+        RwReal average = 0.0f, limit;
+        RwUInt32 numTunnels = 0;
+        RwLLLink *link;
+
+        tunnel = (SkyTriStripTunnel *)RwMalloc(sizeof(SkyTriStripTunnel) + sizeof(RpTriStripEdge *) * tunnelData->lengthLimit +
+                                                   sizeof(RpTriStripPolygon *) * (tunnelData->lengthLimit + 1),
+                                               rwMEMHINTDUR_FUNCTION | rwID_MESHMODULE);
+        tunnel->edges = (RpTriStripEdge **)(tunnel + 1);
+        tunnel->polygons = (RpTriStripPolygon **)(tunnel->edges + tunnelData->lengthLimit);
+        tunnel->length = 0;
+        tunnel->maxLength = 1;
+        steps = (SkyTriStripTunnelStep *)RwMalloc(sizeof(SkyTriStripTunnelStep) * 3 * tunnelData->lengthLimit,
+                                                  rwMEMHINTDUR_FUNCTION | rwID_MESHMODULE);
+        limit = powf(0.001f, tunnelData->quality);
+
+        for (;;)
+        {
+            for (link = rwLinkListGetFirstLLLink(&mesh->polygonEndList);
+                 link != rwLinkListGetTerminator(&mesh->polygonEndList); link = rwLLLinkGetNext(link))
+            {
+                tunnel->polygons[0] = rwLLLinkGetData(link, RpTriStripPolygon, inEndLink);
+                if (func_003838A8(tunnel, tunnelData, steps))
+                    break;
+            }
+
+            if (link == rwLinkListGetTerminator(&mesh->polygonEndList))
+            {
+                average = average * 0.5f + (RwReal)numTunnels / (RwReal)mesh->numPolygons;
+                numTunnels = 0;
+                tunnel->maxLength++;
+                if (average < limit || tunnel->maxLength >= tunnelData->lengthLimit)
+                    break;
+            }
+            else
+            {
+                func_00383410(mesh, tunnel);
+                numTunnels++;
+                tunnel->length = 0;
+            }
+        }
+
+        RwFree(steps);
+        RwFree(tunnel);
+    }
+
+    return mesh;
+}
+
 /* Flips a tunnel's edges in and out of the strips, then puts the polygons along it with fewer than two strip edges in
- * the mesh's end list and takes the others out of it. Name invented. Near-miss: registers only, the game counts the
- * first loop in $a3 and walks the edges in $a2, and keeps the polygon index in $v1, setting it again from i + 1 on each
- * path (0x00383554-0x0038359C); the rest is the game's. */
+ * the mesh's end list and takes the others out of it. The two loops count in different variables (the game has them in
+ * $a3 and $v1). Name invented. */
 void func_00383410(RpTriStripMesh *mesh, SkyTriStripTunnel *tunnel)
 {
-    RwUInt32 i;
+    RwUInt32 i, k;
 
     for (i = 0; i < tunnel->length; i++)
         tunnel->edges[i]->strip = !tunnel->edges[i]->strip;
 
-    for (i = 0; i <= tunnel->length; i++)
+    for (k = 0; k <= tunnel->length; k++)
     {
-        RpTriStripPolygon *poly = tunnel->polygons[i];
+        RpTriStripPolygon *poly = tunnel->polygons[k];
         RwUInt32 j, numStripEdges = 0;
 
         for (j = 0; j < poly->numEdges; j++)
