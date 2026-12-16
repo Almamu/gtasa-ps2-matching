@@ -472,8 +472,10 @@ extern sceGsDBuffDc D_008299A0; // the double buffer at the start of skygraphics
 
 // Sends the last uploaded raster's TEX0, TEX1 and MIPTBP registers again (when skyTexCacheRestoreRequired is set,
 // 0x00351020). A camera raster's TEX0 points at the frame buffer being drawn.
-// Near miss (104/145 words): the code and its schedule are the game's, the registers of the per-statement
-// temporaries aren't (the GIF tag's NREG 0xE in $a0, the TEX1 value in $a2 and the MIPTBP sums in $a1 in the game).
+// Each quadword is a block with its own ltmp, and the MIPTBP base offset one with its own variable: the registers of
+// the TEX1 value and the MIPTBP base are the game's then (0x003694A0, 0x003694BC).
+// Near miss (125/145 words): the GIF tag's NREG 0xE and TEX0's register number are made in $a0 in the game
+// (0x003693B8, 0x00369434), in the quadword's own register here, and the MIPTBP sums' registers differ (0x003694D8).
 // Not matched yet (#1109):
 extern "C" void func_00369368()
 {
@@ -484,13 +486,15 @@ extern "C" void func_00369368()
         SkyRasterExt *ext = RWPLUGINOFFSET(SkyRasterExt, raster, skyRasterExt);
         RwBool context2 = D_00601180.useContext2;
         u_long tmp;
-        RwUInt128 ltmp;
 
         func_0034E968(0x80000000, 0x20);
 
-        tmp = ((u_long)0x10000000 << 32) | 0x8004;
-        MAKE128(ltmp, 0xE, tmp);
-        ADD_TO_PKT(ltmp);
+        {
+            RwUInt128 ltmp;
+            tmp = ((u_long)0x10000000 << 32) | 0x8004;
+            MAKE128(ltmp, 0xE, tmp);
+            ADD_TO_PKT(ltmp);
+        }
 
         tmp = (u_long)ext->lsb | ((u_long)ext->msb << 32);
         if ((raster->cType & rwRASTERTYPEMASK) == rwRASTERTYPECAMERA)
@@ -499,27 +503,37 @@ extern "C" void func_00369368()
                                             : *(u_long *)&D_008299A0.draw01.frame1;
             tmp = (tmp & ~(u_long)0x3FFF) | ((ext->lsb & 0x3FFF) + ((frame & 0x1FF) << 5));
         }
-        MAKE128(ltmp, context2 ? 7 : 6, tmp);
-        ADD_TO_PKT(ltmp);
+        {
+            RwUInt128 ltmp;
+            MAKE128(ltmp, context2 ? 7 : 6, tmp);
+            ADD_TO_PKT(ltmp);
+        }
 
         D_00667A50 &= ~(((u_long)0xFFF << 32) | (3 << 19) | 0x21C);
         D_00667A50 |= ext->maxMipLevel | ((u_long)(ext->mipmapKL & 0xFFF) << 32) |
                       ((u_long)((ext->mipmapKL >> 12) & 3) << 19);
-        tmp = D_00667A50;
-        MAKE128(ltmp, context2 ? 0x15 : 0x14, tmp);
-        ADD_TO_PKT(ltmp);
+        {
+            RwUInt128 ltmp;
+            tmp = D_00667A50;
+            MAKE128(ltmp, context2 ? 0x15 : 0x14, tmp);
+            ADD_TO_PKT(ltmp);
+        }
 
         // the MIPTBP registers hold offsets from the level 0 base while the cache manages the GS memory
-        tmp = ext->lsb & 0x3FFF;
-        tmp = tmp | (tmp << 20) | (tmp << 40);
+        {
+            u_long tbp = ext->lsb & 0x3FFF;
+            tmp = tbp | (tbp << 20) | (tbp << 40);
+        }
         if (D_00601180.enabled)
         {
             {
+                RwUInt128 ltmp;
                 u_long mipTbp1 = ((u_long)ext->miptbp1Lsb | ((u_long)ext->miptbp1Msb << 32)) + tmp;
                 MAKE128(ltmp, context2 ? 0x35 : 0x34, mipTbp1);
                 ADD_TO_PKT(ltmp);
             }
             {
+                RwUInt128 ltmp;
                 u_long mipTbp2 = ((u_long)ext->miptbp2Lsb | ((u_long)ext->miptbp2Msb << 32)) + tmp;
                 MAKE128(ltmp, context2 ? 0x37 : 0x36, mipTbp2);
                 ADD_TO_PKT(ltmp);
@@ -527,6 +541,7 @@ extern "C" void func_00369368()
         }
         else
         {
+            RwUInt128 ltmp;
             tmp = (u_long)ext->miptbp1Lsb | ((u_long)ext->miptbp1Msb << 32);
             MAKE128(ltmp, context2 ? 0x35 : 0x34, tmp);
             ADD_TO_PKT(ltmp);

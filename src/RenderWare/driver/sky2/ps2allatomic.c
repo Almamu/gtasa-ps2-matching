@@ -338,20 +338,7 @@ typedef struct SkyResEntryHeader
     }                                                                                                                   \
     MACRO_STOP
 
-/* RpMeshPS2AllTestNumVertsMacro: a mesh whose vertex count isn't its instance data's is reinstanced */
-#define SkyMeshTestNumVertsMacro(_p2apd)                                                                               \
-    MACRO_START                                                                                                        \
-    {                                                                                                                  \
-        SkyResEntryHeader *_header = (SkyResEntryHeader *)(*(_p2apd)->cacheEntryRef + 1);                              \
-        RwUInt32 _numVerts;                                                                                            \
-                                                                                                                       \
-        SkyMeshGetNumVertsMacro(_numVerts, _p2apd);                                                                    \
-        if (_numVerts != _header->numVerts)                                                                            \
-            (_p2apd)->meshInstance |= rxINSTANCEINPUTDATACHANGE;                                                       \
-    }                                                                                                                  \
-    MACRO_STOP
-
-/* RpMeshPS2AllTestMeshIDMacro: so is one whose mesh header flags changed since it was instanced */
+/* RpMeshPS2AllTestMeshIDMacro: a mesh whose mesh header flags changed since it was instanced is reinstanced */
 #define SkyMeshTestMeshIDMacro(_p2apd)                                                                                 \
     MACRO_START                                                                                                        \
     {                                                                                                                  \
@@ -363,12 +350,20 @@ typedef struct SkyResEntryHeader
     }                                                                                                                  \
     MACRO_STOP
 
-/* The default mesh instance test (RpMeshPS2AllMeshInstanceTestCallBack): the game's pipelines call it too. Near-miss:
- * registers only, the game has the resource entry reference in $v1 and the entry in $v0, the mesh in $v1 and its header
- * in $a0 (0x00393E1C-0x00393E4C), the other way round here; matinstance.c's func_0038FCD8, the same test, matches */
+/* The default mesh instance test (RpMeshPS2AllMeshInstanceTestCallBack): the game's pipelines call it too. A mesh
+ * whose vertex count isn't its instance data's is reinstanced, and so is one whose mesh header flags changed since it
+ * was instanced; the instance header is worked out first (0x00393E1C-0x00393E24) and serves both tests. Near-miss
+ * (30/36), registers only: the game has the resource entry reference in $v1 and the entry in $v0 (0x00393E1C), and
+ * the fan's count minus 2 in a register of its own (0x00393E40); matinstance.c's func_0038FCD8, the first test on its
+ * own, matches */
 RwBool func_00393E18(RxPS2AllPipeData *ps2AllPipeData)
 {
-    SkyMeshTestNumVertsMacro(ps2AllPipeData);
+    SkyResEntryHeader *header = (SkyResEntryHeader *)(*ps2AllPipeData->cacheEntryRef + 1);
+    RwUInt32 numVerts;
+
+    SkyMeshGetNumVertsMacro(numVerts, ps2AllPipeData);
+    if (numVerts != header->numVerts)
+        ps2AllPipeData->meshInstance |= rxINSTANCEINPUTDATACHANGE;
     if (ps2AllPipeData->meshInstance & rxINSTANCEINPUTDATACHANGE)
         return TRUE;
     SkyMeshTestMeshIDMacro(ps2AllPipeData);
@@ -681,7 +676,11 @@ typedef struct RpLightTie
 
 /* The atomic's lighting: the world's global lights, then each local light of the sectors the atomic is in that reaches
  * its bounding sphere, once each (RWSRCGLOBAL(lightFrame)), as RenderWare's other drivers light an atomic. Name
- * invented after the other RpAtomicPS2All* helpers. */
+ * invented after the other RpAtomicPS2All* helpers.
+ * The scale's square root is the sqrt.s as an asm statement of its own, not rwSqrtMacro: the macro's do-while would
+ * keep the comparison's zero after the root, where the game makes it before (it takes $f1 with the dot product in
+ * $f0, the root $f2: 0x003920C0). The sqrt.s itself is one ee-gcc can't emit (its sqrtf is MIPS IV's encoding, which
+ * the EE reads as c1 0x10044). TODO(#1509): RenderWare's form of this square root is unknown. */
 #define RpAtomicPS2AllLightingSetupMacro(_p2apd)                                                   \
     MACRO_START                                                                                    \
     {                                                                                              \
@@ -709,7 +708,7 @@ typedef struct RpLightTie
                                                                                                    \
                 MACRO_START                                                                        \
                 {                                                                                  \
-                    rwSqrtMacro(&_length, _length2);                                               \
+                    __asm__("sqrt.s %0, %1" : "=f"(_length) : "f"(_length2));                      \
                     _lighting.firstScale = _length;                                                \
                     if (_length > 0.0f)                                                            \
                         _lighting.secondScale = 1.0f / _length;                                    \
@@ -802,8 +801,7 @@ RwBool RxPS2AllDefaultAtomicSetup(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **t
 
 /* RpAtomicPS2AllLightingSetup (name invented): the local lights' SkyAddAtomicLight is inlined (0x003921E4). The
  * scales are a statement of their own: the game lays the reciprocal's block out before the square root's
- * (0x00392090), what gcc does with an if-else in a do-while. Near-miss: the game keeps the root in $f2 and the zero in
- * $f1 (0x003920C0-0x003920C8), $f1 and $f0 here; the rest is the game's. */
+ * (0x00392090), what gcc does with an if-else in a do-while. */
 void func_00391FF8(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpAtomicPS2AllLightingSetupMacro(ps2AllPipeData);

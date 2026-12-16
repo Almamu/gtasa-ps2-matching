@@ -514,7 +514,11 @@ extern RwUInt128 *D_0066C270;
 
 /* The atomic's lighting: the world's global lights, then each local light of the sectors the atomic is in that reaches
  * its bounding sphere, once each (RWSRCGLOBAL(lightFrame)), as RenderWare's other drivers light an atomic. Name
- * invented after the other RpAtomicPS2All* helpers. */
+ * invented after the other RpAtomicPS2All* helpers.
+ * The scale's square root is the sqrt.s as an asm statement of its own, not rwSqrtMacro: the macro's do-while would
+ * keep the comparison's zero after the root, where the game makes it before (it takes $f1 with the dot product in
+ * $f0, the root $f2: 0x003C3360). The sqrt.s itself is one ee-gcc can't emit (its sqrtf is MIPS IV's encoding, which
+ * the EE reads as c1 0x10044). TODO(#1509): RenderWare's form of this square root is unknown. */
 #define RpAtomicPS2AllLightingSetupMacro(_p2apd)                                                   \
     MACRO_START                                                                                    \
     {                                                                                              \
@@ -542,7 +546,7 @@ extern RwUInt128 *D_0066C270;
                                                                                                    \
                 MACRO_START                                                                        \
                 {                                                                                  \
-                    rwSqrtMacro(&_length, _length2);                                               \
+                    __asm__("sqrt.s %0, %1" : "=f"(_length) : "f"(_length2));                      \
                     _lighting.firstScale = _length;                                                \
                     if (_length > 0.0f)                                                            \
                         _lighting.secondScale = 1.0f / _length;                                    \
@@ -595,14 +599,16 @@ extern RwUInt128 *D_0066C270;
     MACRO_STOP
 
 /* Handwritten: a quadword from four words (_w0 lowest) through three ppacw, an MMI instruction ee-gcc never emits
- * from C (0x003C34F8-0x003C3500), as the material uploads in ps2allmaterial.c are. Macro name invented. */
+ * from C (0x003C34F8-0x003C3500), as the material uploads in ps2allmaterial.c are. Only the lowest word goes in as a
+ * u_long: the game zero-extends it (0x003C34E0) and builds the 0x01000101 word with a lui and an ori around that
+ * (0x003C34E8), which ee-gcc only splits so for a 32-bit constant. Macro name invented. */
 #define MAKE128x32(_res, _w3, _w2, _w1, _w0)                                                       \
     MACRO_START                                                                                    \
     {                                                                                              \
         u_long _tmp;                                                                               \
         __asm__("ppacw %0, %0, %3\n\tppacw %1, %1, %5\n\tppacw %0, %0, %1"                         \
                 : "=r"(_res), "=r"(_tmp)                                                           \
-                : "0"((u_long)(_w3)), "r"((u_long)(_w2)), "1"((u_long)(_w1)), "r"((u_long)(_w0)));  \
+                : "0"(_w3), "r"(_w2), "1"(_w1), "r"((u_long)(_w0)));                               \
     }                                                                                              \
     MACRO_STOP
 
@@ -665,9 +671,7 @@ static void SkinAtomicPS2AllFrustumTest(RpAtomic *atomic, SkyFrustumTestResult *
  * headers.
  * The scale's square root is a statement macro of its own, as in ps2allatomic.c's lighting, which puts the 1/length
  * block before it (0x003C3330, its bc1t goes back).
- * Not matched yet (522 instructions, 60 differing): the square root and the zero it's compared with take $f1/$f0 where
- * the game has $f2/$f1 (0x003C3360, as ps2allatomic.c's func_00391FF8), the tag's 0x01000101 is made after the
- * quadword count's zero extension (0x003C34E8), and the unrolled copies of the matrix loop load the first quadword
+ * Not matched yet (522 instructions, 52 differing): the unrolled copies of the matrix loop load the first quadword
  * last in the game (0x003C3580) where ee-gcc loads it first, the packet pointer's giv step falling into the next copy.
  */
 RwBool func_003C2ED8(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **transform)
