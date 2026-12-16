@@ -233,15 +233,15 @@ void func_0038E540(RxPS2AllPipeData *ps2AllPipeData)
 /* The VU layout of the node's clusters (name invented), from the clusters and buffer sizes the node was set up with
  * (PS2AllMatProcessInitData's last step): how many vertices a batch holds and how many batches a DMA tag takes for
  * strips and lists, and where each cluster goes in a batch on VU1 and in the instance data.
- * TODO(#1121): draft, 432 of 498 instructions in place (the flow and every instruction's opcode bar 5 the same;
- * 498 instructions). The game unrolls the cluster count's loop five times and ends it on a pointer compare
- * (0x0038E7B8-0x0038E8B8): the unit is built with -funroll-loops -freduce-all-givs. The line setup's stripReverse of
- * 1 is totallyOpaque's TRUE (0x0038E72C: the flag is set before the primitive tests) and the game sets it again with
- * the count before the loop (0x0038E7A4). The opaque batch sizes' tag sums are built up a term at a time (the game
- * adds the constant to the first term, 0x0038E934), and the layout loops keep a cluster's vertex count for its size
- * (0x0038EB80). Left: register allocation (the game has matPvtData in $t6 and the count in $t7, this the other way
- * round: the count's priority comes out higher), the cluster count's loop doing the flag's movz before the count's
- * increment (0x0038E7DC) and two scratch registers in the morph tag sum (0x0038E974). */
+ * TODO(#1121): near-miss, 489 of 498 instructions in place (498 instructions). The game unrolls the cluster count's
+ * loop five times and ends it on a pointer compare (0x0038E7B8-0x0038E8B8): the unit is built with -funroll-loops
+ * -freduce-all-givs. The line setup's stripReverse of 1 is totallyOpaque's TRUE (0x0038E72C: the flag is set before
+ * the primitive tests) and the game sets it again with the count before the loop (0x0038E7A4). The count loop skips
+ * an unused cluster with a continue and counts the others in one place (the required arm's movz before its increment,
+ * 0x0038E7DC, and matPvtData in $t6). The opaque batch sizes' tag sums are built up a term at a time (the game adds
+ * the constant to the first term, 0x0038E934), and the layout loops keep a cluster's vertex count for its size
+ * (0x0038EB80). Left: two scratch registers swapped in the morph tag sum (0x0038E974: the game has batchSize * 3 in
+ * $a0 and batchSize + 3 in $v1). */
 RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
 {
     SkyResEntryFormat *format;
@@ -282,15 +282,15 @@ RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
     {
         if (!(matPvtData->clinfo[i].attrib & CL_ATTRIB_REQUIRED))
         {
-            if (matPvtData->clinfo[i].attrib & CL_ATTRIB_PLACEHOLDER)
-                numClusters++;
+            if (!(matPvtData->clinfo[i].attrib & CL_ATTRIB_PLACEHOLDER))
+                continue;
         }
         else
         {
             if (!(matPvtData->clinfo[i].attrib & CL_ATTRIB_OPAQUE))
                 totallyOpaque = FALSE;
-            numClusters++;
         }
+        numClusters++;
     }
     matPvtData->totallyOpaque = totallyOpaque;
 

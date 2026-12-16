@@ -1135,9 +1135,13 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
 // The cache's upload callback (installed by skyTexCacheOpenCache): finds the raster GS memory after the newest entry
 // (or at the cache's base), evicting the oldest entries it overlaps, and uploads it there. With lock set, a raster
 // another GS context still draws from isn't overwritten: the upload is left for later (name invented).
-// TODO(#1121): near-miss (125 of 328 words, the same flow: opcodes 304 in sequence, 323 instructions). Left: the game
-// keeps the extension in $s0 and the cache's address in $s1, ours the other way round; the eviction loop's exit test
-// is copied ahead of the loop in the game (0x003682DC) where ours jumps into it.
+// TODO(#1121): draft (119 of 328 words, the same flow: opcodes 311 in sequence, 323 instructions). The eviction loop
+// works out its entry at the top and tests the overlap as an if/else of breaks: the game's exit test, moved to the
+// loop's end by expand_end_loop, holds the raster test, the newest entry test and the first arm of the overlap test
+// only (0x00368354-0x0036838C), which needs the second arm's breaks more than 30 insns from the loop's start. Left:
+// the game keeps the extension in $s0 and the cache's address in $s1, ours the other way round; the game also copies
+// that exit test ahead of the loop (0x003682DC: jump.c's duplicate_loop_exit_test, which refuses a test holding a
+// label, and every "if (...) break;" leaves one), where ours jumps into it.
 extern "C" void func_00367EC8(RwRaster *raster, RwBool lock)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
@@ -1255,15 +1259,21 @@ extern "C" void func_00367EC8(RwRaster *raster, RwBool lock)
         end = address + D_00601180.entries[next].size;
 
         // and so do the older entries the raster overlaps
-        entry = &D_00601180.entries[D_00601180.oldestEntry];
         newestBase = D_00601180.entries[D_00601180.newestEntry].base;
         newestEnd = newestBase + D_00601180.entries[D_00601180.newestEntry].size;
         for (;;)
         {
+            entry = &D_00601180.entries[D_00601180.oldestEntry];
             if (entry->raster)
             {
-                if (next == D_00601180.oldestEntry ||
-                    !CACHEENTRYOVERLAPS((RwUInt32)entry->base, address, end, newestBase, newestEnd))
+                if (next == D_00601180.oldestEntry)
+                    break;
+                if ((RwUInt32)entry->base <= newestBase)
+                {
+                    if ((RwUInt32)entry->base >= end || (RwUInt32)entry->base < address)
+                        break;
+                }
+                else if ((address < newestEnd || (RwUInt32)entry->base >= end) && address > newestBase)
                     break;
                 if (entry->raster)
                 {
@@ -1274,7 +1284,6 @@ extern "C" void func_00367EC8(RwRaster *raster, RwBool lock)
             }
             if (++D_00601180.oldestEntry == D_00601180.lastLockedEntry)
                 D_00601180.oldestEntry = 0;
-            entry = &D_00601180.entries[D_00601180.oldestEntry];
         }
         D_00601180.newestEntry = next;
     }
