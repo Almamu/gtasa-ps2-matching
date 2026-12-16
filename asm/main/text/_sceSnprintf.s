@@ -388,7 +388,7 @@ glabel _sceSnprintf
     /* 43DD04 0053DB84 2D200002 */  daddu      $a0, $s0, $zero
     /* 43DD08 0053DB88 FF004230 */  andi       $v0, $v0, 0xFF
     /* 43DD0C 0053DB8C 0A000524 */  addiu      $a1, $zero, 0xA
-    /* 43DD10 0053DB90 6EC0140C */  jal        func_005301B8
+    /* 43DD10 0053DB90 6EC0140C */  jal        __udivdi3
     /* 43DD14 0053DB94 000022A2 */   sb        $v0, 0x0($s1)
     /* 43DD18 0053DB98 FFFF3126 */  addiu      $s1, $s1, -0x1
     /* 43DD1C 0053DB9C 2D804000 */  daddu      $s0, $v0, $zero

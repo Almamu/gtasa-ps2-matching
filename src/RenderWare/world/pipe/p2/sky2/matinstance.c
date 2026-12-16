@@ -809,10 +809,11 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
  * for each batch, a CNT tag every batchesPerTag batches, then a REF tag for each cluster the instance callback
  * fills (its stride from the unpack format) and the opaque clusters' unpacks in place, then the batch's ITOP and
  * MSCALF (the first) or MSCNT; a RET tag ends the chain.
- * TODO(#1121): draft, the same flow (opcodes 353 of 496 in sequence; 491 instructions). Left: the zero quadword after
- * each opaque cluster, which the game makes once at the function's start ($t9, 0x0038F524) and keeps in a register
- * where this makes it in the loop; register allocation from there (the game spills matPvtData, keeps
- * ps2AllPipeData in $fp) and the tails gcc cross-jumps between the opaque cases. */
+ * The zero quadword after each opaque cluster is made once at the function's start (0x0038F524).
+ * TODO(#1121): draft, the same flow (opcodes 352 of 496 in sequence; 494 instructions). Left: the game keeps that
+ * zero quadword in $t9 where the global allocator spills it here (a 208 byte frame to the game's 192); register
+ * allocation from there (the game spills matPvtData, keeps ps2AllPipeData in $fp) and the tails gcc cross-jumps
+ * between the opaque cases. */
 RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
 {
     SkyMaterialNodeData *matPvtData = (SkyMaterialNodeData *)ps2AllPipeData->matPvtData;
@@ -825,7 +826,9 @@ RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
     RwInt32 i;
     u_long tmp, tmp1;
     u_long128 ltmp;
+    u_long128 nullQW;
 
+    MAKE128(nullQW, 0, 0);
     if (ps2AllPipeData->meshHeader->flags & (rpMESHHEADERTRISTRIP | rpMESHHEADERPOLYLINE))
     {
         stripReverse = matPvtData->strip.stripReverse;
@@ -1051,8 +1054,7 @@ RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
                         data += (batchVerts * 3 + 15) >> 4;
                         break;
                     }
-                    MAKE128(ltmp, 0, 0);
-                    *data++ = ltmp;
+                    *data++ = nullQW;
                 }
             }
         }

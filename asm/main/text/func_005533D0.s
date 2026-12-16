@@ -81,7 +81,7 @@ glabel func_005533D0
   .L005534C8:
     /* 453648 005534C8 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 45364C 005534CC 2D280002 */  daddu      $a1, $s0, $zero
-    /* 453650 005534D0 6EC0140C */  jal        func_005301B8
+    /* 453650 005534D0 6EC0140C */  jal        __udivdi3
     /* 453654 005534D4 2DB80002 */   daddu     $s7, $s0, $zero
     /* 453658 005534D8 FFFF0424 */  addiu      $a0, $zero, -0x1
     /* 45365C 005534DC 2D280002 */  daddu      $a1, $s0, $zero

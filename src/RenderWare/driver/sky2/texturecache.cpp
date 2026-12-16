@@ -756,8 +756,9 @@ extern "C" void func_00367020(RwUInt32 width, RwUInt32 height, RwUInt32 basePoin
 // Uploads a width by height image row by row (each row stride bytes after the last) through a chain built in this
 // frame's DMA memory (name invented). The loop is unrolled with a second induction variable for the chain's end
 // (0x00367430), which needs -funroll-loops -freduce-all-givs as basky.c has.
-// TODO(#1121): near-miss (207 of 215 instructions in place). Left: the BITBLTBUF word (0x00367368) is built in $v1
-// with 0x50 in $v0, ours in $v0 with 0x50 in $a1 (the first scheduling pass seems to have loaded the 0x50 earlier).
+// The BITBLTBUF and TRXREG quadwords have their own variables: built in the shared ltmp (live across the loop, so
+// given its register by the global allocator) the BITBLTBUF word lands in $v0 and the 0x50 in $a1, not the game's
+// $v1 and $v0 (0x00367368).
 extern "C" void func_00367258(RwInt32 width, RwInt32 height, const void *pixels, RwUInt32 basePointer,
                               RwUInt32 bufferWidth, RwUInt32 bitsPerPixel, RwUInt32 pixelStorageMode, RwInt32 stride)
 {
@@ -768,6 +769,7 @@ extern "C" void func_00367258(RwInt32 width, RwInt32 height, const void *pixels,
     RwUInt128 *chain;
     RwUInt128 *packet;
     RwUInt128 ltmp;
+    RwUInt128 bitbltbuf, trxreg;
     RwUInt32 i;
 
     tmp = 0x10000001;
@@ -786,12 +788,12 @@ extern "C" void func_00367258(RwInt32 width, RwInt32 height, const void *pixels,
     ADD_TO_PKT(D_0082A880[0]);
     tmp = ((u_long)pixelStorageMode << 56) | ((u_long)bufferWidth << 48) | ((u_long)(basePointer & 0x3FFF) << 32) |
           ((u_long)pixelStorageMode << 24) | (10 << 16);
-    MAKE128(ltmp, SCE_GS_BITBLTBUF, tmp);
-    ADD_TO_PKT(ltmp);
+    MAKE128(bitbltbuf, SCE_GS_BITBLTBUF, tmp);
+    ADD_TO_PKT(bitbltbuf);
     ADD_TO_PKT(D_0082A880[1]);
     tmp = ((u_long)height << 32) | rowWidth;
-    MAKE128(ltmp, SCE_GS_TRXREG, tmp);
-    ADD_TO_PKT(ltmp);
+    MAKE128(trxreg, SCE_GS_TRXREG, tmp);
+    ADD_TO_PKT(trxreg);
     ADD_TO_PKT(D_0082A880[2]);
 
     packet = chain;
