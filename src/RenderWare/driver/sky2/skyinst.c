@@ -40,6 +40,54 @@ extern RwInt32 D_00667ADC;
 #define ADD_TO_PKT(_q) MACRO_START { *D_0066C270++ = (_q); } MACRO_STOP
 
 extern void func_00364128(void);
+extern RwBool func_0034E968(RwUInt32 flags, RwUInt32 count);
+extern u_long skyPrim_State;
+extern RwUInt128 D_00600F90; /* the GIF tag's shadow, PRIM in bits 47-57 */
+extern RwUInt128 D_006010B0;
+extern RwUInt128 D_006010E0;
+extern RwUInt128 D_006010F0;
+extern RwUInt128 D_00601100;
+extern RwUInt128 D_00601120;
+extern const void *D_00667AC4; /* the VU1 code last sent */
+
+/* The 2D dispatch models' openVU1 (name invented): reserves the batch's packet space and sends the qwords that start
+ * it, the GIF tag with the primitive's PRIM among them, and an MPG of the batch's microcode when another one is loaded */
+RwBool func_00363900(RwInt32 kind, RwInt32 numQwords, RwBool clip, RwInt32 primType, const void *code,
+                     const void *data)
+{
+    RwInt32 batchQW = numQwords * clip + 9;
+    RwInt32 size = kind * ((RwUInt32)(clip + 15) >> 4);
+    RwUInt128 ltmp;
+    u_long tmp;
+
+    size += batchQW;
+    func_0034E968(0, D_00667AC4 == code ? size + 12 : size + 13);
+
+    ADD_TO_PKT(D_00600F70);
+    tmp = 0x01000404L;
+    MAKE128(ltmp, 0x11000000L, tmp);
+    ADD_TO_PKT(ltmp);
+    ADD_TO_PKT(D_00601100);
+    ADD_TO_PKT(D_00601120);
+    ((RwUInt32 *)&D_00600F90)[1] = (((RwUInt32 *)&D_00600F90)[1] & 0xFC007FFF) |
+                                   ((RwInt32)((skyPrim_State | (RwUInt32)primType) & 0x7FF) << 15);
+    ADD_TO_PKT(D_00600F90);
+    if (skyPrim_State & 0x10)
+        ADD_TO_PKT(D_006010F0);
+    else
+        ADD_TO_PKT(D_006010E0);
+    ADD_TO_PKT(D_00600F70);
+    ADD_TO_PKT(D_006010B0);
+    if (D_00667AC4 != code)
+    {
+        tmp = ((u_long)(RwUInt32)code << 32) | 0x50000000;
+        MAKE128(ltmp, 0L, tmp);
+        ADD_TO_PKT(ltmp);
+        D_00667AC4 = code;
+    }
+
+    return TRUE;
+}
 
 /* Sends one 2D line to VU1: its two vertices of four qwords each between the batch header and the end-of-batch qword
  * (D_00600FE0). D_00667AD8 asks for clipping.
@@ -132,6 +180,68 @@ void addCopyVU1Triangle(const SkyDispatchModel *model, const void *data, RwIm2DV
         ltmp = ((RwUInt128 *)vert3)[3];
         ADD_TO_PKT(ltmp);
         ADD_TO_PKT(D_00600FE0);
+        func_00364128();
+    }
+}
+
+extern const RwUInt128 D_00600F40;
+
+/* SkyAddCopyVU1PrimFuncArray's line list (name invented): sends the lines in batches of up to D_00667AD8, each batch in
+ * chunks of up to 16 lines behind their GIF tag; the first chunk ends with D_00600FE0, the others with D_00600F40.
+ * Near miss (218/227 words, with -funroll-loops -freduce-all-givs -fmove-all-movables, which its unrolled copy loop
+ * shows the unit was built with; this unit's flags don't have them yet): the game schedules the batch's minimum among
+ * openVU1's argument loads (0x00364B60-0x00364B84) and tests the line count first. */
+void func_00364840(const SkyDispatchModel *model, const void *data, RwIm2DVertex *verts, RwInt32 numVerts)
+{
+    RwUInt32 numLines = (RwUInt32)numVerts >> 1;
+
+    for (;;)
+    {
+        RwUInt32 batch = D_00667AD8;
+        RwUInt128 endQW;
+
+        if (batch >= numLines)
+            batch = numLines;
+        if (!numLines || !model->openVU1(3, 8, batch, 1, model->lineCode, data))
+            batch = 0;
+        if (!batch)
+            break;
+
+        endQW = D_00600FE0;
+        numLines -= batch;
+        do
+        {
+            RwUInt32 n = batch < 17 ? batch : 16;
+            RwUInt128 ltmp;
+            u_long tmp, tmp1;
+
+            tmp = (u_long)(n << 3) + 2 | 0x10000000;
+            tmp1 = (u_long)(n | 0x04000000) | ((u_long)0x01000404 << 32);
+            MAKE128(ltmp, tmp1, tmp);
+            batch -= n;
+            ADD_TO_PKT(ltmp);
+            tmp1 = (u_long)((n << 19) | 0x7C008000) << 32;
+            tmp = 0xC000C00020000000L;
+            MAKE128(ltmp, tmp1, tmp);
+            ADD_TO_PKT(ltmp);
+            while (n--)
+            {
+                RwIm2DVertex *vert1 = &verts[0];
+                RwIm2DVertex *vert2 = &verts[1];
+
+                ADD_TO_PKT(((RwUInt128 *)vert1)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[3]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[3]);
+                verts += 2;
+            }
+            ADD_TO_PKT(endQW);
+            endQW = D_00600F40;
+        } while (batch);
         func_00364128();
     }
 }

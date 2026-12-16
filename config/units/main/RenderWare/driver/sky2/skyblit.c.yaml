@@ -3,8 +3,12 @@ compiler: ee-gcc2.95.3-136
 flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables
 matched:
 - _rwSkyRasterClear
+- _rwSkyRasterClearRect
 - _rwSkyRasterFinaliseStart
 - _rwSkyRasterInitiateStop
 - _rwSkyRasterSetContext
+- func_0035B830
+- func_0035BA88
+- func_0035BC00
 - scaledSpriteClip
 - unScaledSpriteClip
