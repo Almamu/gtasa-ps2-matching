@@ -382,7 +382,7 @@ extern CarFxSkinGlobals D_006011C0;
 
 #define CARFXSKINGEOMETRYGETDATA(geometry) ((RpSkin **)(((RwUInt8 *)(geometry)) + D_006011C0.geometryOffset))
 
-extern "C" void func_003C2D78(RpMesh *pMesh, const RpSkin *pSkin, void *pWeightCluster); // _rpSkinWeightsInstancing
+extern "C" void _rpSkinWeightsInstancing(RpMesh *pMesh, const RpSkin *pSkin, void *pWeightCluster);
 
 // a position in the car pipeline's fixed point (1/1024), rounded to the nearest. Name invented
 static inline RwInt16 CarFxFixedPosition(RwReal value)
@@ -470,7 +470,7 @@ RwBool CarFxInstanceCallBack(RxPS2AllPipeData *pData, void **clusterData, RwUInt
             *pNormalWords++ = 0;
     }
 
-    func_003C2D78(pData->mesh, *CARFXSKINGEOMETRYGETDATA(pGeometry), pWeights);
+    _rpSkinWeightsInstancing(pData->mesh, *CARFXSKINGEOMETRYGETDATA(pGeometry), pWeights);
 
     const RwInt8 *pADC = (const RwInt8 *)func_0048D6A0(pGeometry);
     if (pADC)

@@ -24,8 +24,7 @@ extern void RtAnimInterpolatorDestroy(RtAnimInterpolator *anim);
 extern RwBool RtAnimInterpolatorSetCurrentTime(RtAnimInterpolator *animI, RwReal time);
 extern RwBool RtAnimInterpolatorAddAnimTime(RtAnimInterpolator *animI, RwReal time);
 extern RwBool RtAnimInterpolatorSubAnimTime(RtAnimInterpolator *animI, RwReal time);
-/* RtAnimAnimationGetNumNodes, still unnamed in the game */
-extern RwInt32 func_003C10C8(const RtAnimAnimation *animation);
+extern RwInt32 RtAnimAnimationGetNumNodes(const RtAnimAnimation *animation);
 extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *values, RwUInt32 numBytes);
 extern RpUVAnimKeyFrame *RpUVAnimKeyFrameInit(const RtAnimAnimation *animation, RpUVAnimKeyFrame *keyFrame,
@@ -42,7 +41,6 @@ extern RpMaterial *RpMatFXMaterialSetUVTransformMatrices(RpMaterial *material, R
 
 extern "C" const RwV3d D_00652150; /* the z axis the rotation is about (name unknown) */
 
-#define RtAnimAnimationGetNumNodes func_003C10C8
 #define RwStreamWriteInt32 func_00332F40
 #define RwStreamWriteChunkHeader(stream, type, size) func_00332E50(stream, type, size, 0x36003, 0xFFFF)
 

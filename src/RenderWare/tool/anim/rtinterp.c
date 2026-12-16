@@ -6,6 +6,7 @@ enum { rwMEMHINTDUR_EVENT = 0x30000 };
 
 extern RwBool RtAnimInterpolatorSubAnimTime(RtAnimInterpolator *interp, RwReal time);
 extern RwBool RtAnimInterpolatorAddAnimTime(RtAnimInterpolator *interp, RwReal time);
+extern RwBool RtAnimInterpolatorSetCurrentAnim(RtAnimInterpolator *animI, RtAnimAnimation *anim);
 
 /* The interpolation schemes live in the toolkit's static table at 0x00835F28. */
 extern RtAnimInterpolatorInfo D_00835F28[];
@@ -39,6 +40,25 @@ static RtAnimInterpolatorInfo *GetInterpolatorInfo(RwInt32 typeID)
     } while (0);
 
     return NULL;
+}
+
+/* (in rtanim.c, the game's 0x003C10C8, just before RtAnimInterpolatorCreate) */
+RwInt32 RtAnimAnimationGetNumNodes(const RtAnimAnimation *animation)
+{
+    RwInt32 numNodes = 0;
+    RtAnimKeyFrameHeader *kf;
+    RwInt32 kfSize;
+
+    kfSize = animation->interpInfo->animKeyFrameSize;
+    kf = (RtAnimKeyFrameHeader *)animation->pFrames;
+
+    while (kf->prevFrame != animation->pFrames)
+    {
+        numNodes++;
+        kf = (RtAnimKeyFrameHeader *)((RwUInt8 *)kf + kfSize);
+    }
+
+    return numNodes;
 }
 
 RtAnimInterpolator *RtAnimInterpolatorCreate(RwInt32 numNodes, RwInt32 maxInterpKeyFrameSize)
@@ -137,6 +157,61 @@ RwBool RtAnimInterpolatorSetCurrentTime(RtAnimInterpolator *anim, RwReal time)
     return TRUE;
 }
 
+/* (in rtanim.c, the game's 0x003C04B8: here, after the interpolator functions it inlines) */
+RwBool RtAnimAnimationMakeDelta(RtAnimAnimation *animation, RwInt32 numNodes, RwReal time)
+{
+    RtAnimInterpolator *pAnim;
+    RwInt32 i;
+    RtAnimKeyFrameHeader *pAnimNodeFrame;
+    RtAnimKeyFrameHeader *pAnimationNodeFrame;
+    RtAnimKeyFrameHeader *pNextAnimFrame;
+
+    pAnim = RtAnimInterpolatorCreate(numNodes, animation->interpInfo->interpKeyFrameSize);
+
+    if (!pAnim)
+    {
+        return FALSE;
+    }
+
+    RtAnimInterpolatorSetCurrentAnim(pAnim, animation);
+    RtAnimInterpolatorSetCurrentTime(pAnim, time);
+
+    pAnimNodeFrame = (RtAnimKeyFrameHeader *)rtANIMGETINTERPFRAME(pAnim, 0);
+    pAnimationNodeFrame = (RtAnimKeyFrameHeader *)animation->pFrames;
+
+    for (i = 0; i < numNodes; i++)
+    {
+        pNextAnimFrame = pAnimationNodeFrame;
+
+        while (TRUE)
+        {
+            RtAnimKeyFrameHeader *pSearchFrame;
+
+            animation->interpInfo->keyFrameMulRecipCB(pNextAnimFrame, pAnimNodeFrame);
+
+            if (pNextAnimFrame->time == animation->duration)
+            {
+                break;
+            }
+
+            pSearchFrame = pNextAnimFrame;
+            while (pSearchFrame->prevFrame != pNextAnimFrame)
+            {
+                pSearchFrame = (RtAnimKeyFrameHeader *)((RwUInt8 *)pSearchFrame + pAnim->currentAnimKeyFrameSize);
+            }
+
+            pNextAnimFrame = pSearchFrame;
+        }
+
+        pAnimNodeFrame = (RtAnimKeyFrameHeader *)((RwUInt8 *)pAnimNodeFrame + pAnim->currentInterpKeyFrameSize);
+        pAnimationNodeFrame = (RtAnimKeyFrameHeader *)((RwUInt8 *)pAnimationNodeFrame + pAnim->currentAnimKeyFrameSize);
+    }
+
+    RtAnimInterpolatorDestroy(pAnim);
+
+    return TRUE;
+}
+
 RwBool RtAnimInterpolatorBlend(RtAnimInterpolator *outAnim, RtAnimInterpolator *inAnim1, RtAnimInterpolator *inAnim2,
                                RwReal alpha)
 {
@@ -182,4 +257,26 @@ RtAnimInterpolator *RtAnimInterpolatorCreateSubInterpolator(RtAnimInterpolator *
     anim->isSubInterpolator = TRUE;
 
     return anim;
+}
+
+RwBool RtAnimInterpolatorAddSubInterpolator(RtAnimInterpolator *outAnim, RtAnimInterpolator *mainAnim,
+                                            RtAnimInterpolator *subAnim)
+{
+    RwInt32 i;
+    RwInt32 outOffset;
+
+    outOffset = 0;
+    if (!outAnim->isSubInterpolator)
+    {
+        outOffset = subAnim->offsetInParent;
+    }
+
+    for (i = 0; i < outAnim->numNodes; i++)
+    {
+        RtAnimKeyFrameAddTogether(outAnim, rtANIMGETINTERPFRAME(outAnim, i + outOffset),
+                                  rtANIMGETINTERPFRAME(mainAnim, i + subAnim->offsetInParent),
+                                  rtANIMGETINTERPFRAME(subAnim, i));
+    }
+
+    return TRUE;
 }

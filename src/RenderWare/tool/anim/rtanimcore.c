@@ -1,7 +1,9 @@
+#include <string.h>
+
 #include <rtanim.h>
 
 /* The animation toolkit's code from 0x003BF9E8 up to rtanimplugin.c (file name invented): reading an animation from a
- * stream and running an interpolator through it. */
+ * stream, running an interpolator through it and blending sub-interpolators. */
 
 extern RtAnimInterpolatorInfo D_00835F28[];
 extern RwInt32 RtAnimInterpolatorInfoBlockNumEntries;
@@ -354,6 +356,61 @@ RwBool RtAnimInterpolatorAddAnimTime(RtAnimInterpolator *interp, RwReal time)
                 interp->pAnimLoopCallBack = NULL;
             }
         }
+    }
+
+    return TRUE;
+}
+
+RwBool RtAnimInterpolatorBlendSubInterpolator(RtAnimInterpolator *outAnim, RtAnimInterpolator *inAnim1,
+                                              RtAnimInterpolator *inAnim2, RwReal alpha)
+{
+    RwInt32 i;
+
+    if (outAnim->isSubInterpolator == TRUE)
+    {
+        RwInt32 outOffset = outAnim->offsetInParent;
+        RwInt32 in1Offset = inAnim1->offsetInParent;
+        RwInt32 in2Offset = inAnim2->offsetInParent;
+
+        for (i = outAnim->offsetInParent; i < outAnim->numNodes + outAnim->offsetInParent; i++)
+        {
+            RtAnimKeyFrameBlend(outAnim, rtANIMGETINTERPFRAME(outAnim, i - outOffset),
+                                rtANIMGETINTERPFRAME(inAnim1, i - in1Offset),
+                                rtANIMGETINTERPFRAME(inAnim2, i - in2Offset), alpha);
+        }
+    }
+    else if (inAnim1->isSubInterpolator == TRUE)
+    {
+        memcpy(rtANIMGETINTERPFRAME(outAnim, 0), rtANIMGETINTERPFRAME(inAnim2, 0),
+               outAnim->currentInterpKeyFrameSize * inAnim1->offsetInParent);
+
+        for (i = inAnim1->offsetInParent; i < inAnim1->offsetInParent + inAnim1->numNodes; i++)
+        {
+            RtAnimKeyFrameBlend(outAnim, rtANIMGETINTERPFRAME(outAnim, i),
+                                rtANIMGETINTERPFRAME(inAnim1, i - inAnim1->offsetInParent),
+                                rtANIMGETINTERPFRAME(inAnim2, i), alpha);
+        }
+
+        memcpy(rtANIMGETINTERPFRAME(outAnim, inAnim1->offsetInParent + inAnim1->numNodes),
+               rtANIMGETINTERPFRAME(inAnim2, inAnim1->offsetInParent + inAnim1->numNodes),
+               outAnim->currentInterpKeyFrameSize *
+                   (outAnim->numNodes - (inAnim1->offsetInParent + inAnim1->numNodes)));
+    }
+    else
+    {
+        memcpy(rtANIMGETINTERPFRAME(outAnim, 0), rtANIMGETINTERPFRAME(inAnim1, 0),
+               outAnim->currentInterpKeyFrameSize * inAnim2->offsetInParent);
+
+        for (i = inAnim2->offsetInParent; i < inAnim2->offsetInParent + inAnim2->numNodes; i++)
+        {
+            RtAnimKeyFrameBlend(outAnim, rtANIMGETINTERPFRAME(outAnim, i), rtANIMGETINTERPFRAME(inAnim1, i),
+                                rtANIMGETINTERPFRAME(inAnim2, i - inAnim2->offsetInParent), alpha);
+        }
+
+        memcpy(rtANIMGETINTERPFRAME(outAnim, inAnim2->offsetInParent + inAnim2->numNodes),
+               rtANIMGETINTERPFRAME(inAnim1, inAnim2->offsetInParent + inAnim2->numNodes),
+               outAnim->currentInterpKeyFrameSize *
+                   (outAnim->numNodes - (inAnim2->offsetInParent + inAnim2->numNodes)));
     }
 
     return TRUE;

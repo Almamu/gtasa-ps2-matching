@@ -52,6 +52,8 @@ extern RtAnimInterpolator *RtAnimInterpolatorCreate(RwInt32 numNodes, RwInt32 ma
 extern RtAnimInterpolator *RtAnimInterpolatorCreateSubInterpolator(RtAnimInterpolator *parentAnim,
     RwInt32 startNode, RwInt32 numNodes, RwInt32 maxInterpKeyFrameSize);
 extern void RtAnimInterpolatorDestroy(RtAnimInterpolator *anim);
+/* RwStreamWriteInt32, which the native stream module provides at 0x00332F40 (as stdkeystream.c calls it) */
+extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *data, RwUInt32 size);
 
 #define rpHANIMMAXSTACKDEPTH 32
 
@@ -64,12 +66,12 @@ extern RwFreeList _rpHAnimHierarchyFreeList;
 static void *HAnimOpen(void *instance, RwInt32 offset, RwInt32 size);
 static void *HAnimClose(void *instance, RwInt32 offset, RwInt32 size);
 static void *HAnimConstructor(void *object, RwInt32 offset, RwInt32 size);
-extern void *func_0039EA30(void *object, RwInt32 offset, RwInt32 size);
+static void *HAnimDestructor(void *object, RwInt32 offset, RwInt32 size);
 static void *HAnimCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size);
-extern RwStream *func_0039CC80(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offsetInObject,
-                              RwInt32 sizeInObject);
-extern RwStream *func_0039CE08(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
-                              RwInt32 sizeInObject);
+static RwStream *HAnimWrite(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offsetInObject,
+                            RwInt32 sizeInObject);
+static RwStream *HAnimRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
+                           RwInt32 sizeInObject);
 static RwInt32 HAnimSize(const void *object, RwInt32 offsetInObject, RwInt32 sizeInObject);
 
 void RpHAnimHierarchySetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
@@ -87,9 +89,9 @@ RwBool RpHAnimPluginAttach(void)
         return FALSE;
 
     RpHAnimAtomicGlobals.engineOffset = RwFrameRegisterPlugin(sizeof(RpHAnimFrameExtension), rwID_HANIMPLUGIN,
-                                                              HAnimConstructor, func_0039EA30, HAnimCopy);
+                                                              HAnimConstructor, HAnimDestructor, HAnimCopy);
 
-    success = RwFrameRegisterPluginStream(rwID_HANIMPLUGIN, func_0039CE08, func_0039CC80, HAnimSize);
+    success = RwFrameRegisterPluginStream(rwID_HANIMPLUGIN, HAnimRead, HAnimWrite, HAnimSize);
 
     return success >= 0 && RpHAnimAtomicGlobals.engineOffset >= 0;
 }
@@ -212,38 +214,38 @@ static RwStream *HAnimWrite(RwStream *stream, RwInt32 binaryLength, const void *
     RpHAnimHierarchy *animHierarchy;
     RwInt32 streamVersion = rpHANIMSTREAMCURRENTVERSION;
 
-    if (!RwStreamWriteInt32(stream, &streamVersion, sizeof(RwInt32)))
+    if (!func_00332F40(stream, &streamVersion, sizeof(RwInt32)))
         return NULL;
 
     frameExt = FRAMEEXTCONST(object);
 
-    if (!RwStreamWriteInt32(stream, &frameExt->id, sizeof(RwInt32)))
+    if (!func_00332F40(stream, &frameExt->id, sizeof(RwInt32)))
         return NULL;
 
     animHierarchy = frameExt->hierarchy;
 
     if (animHierarchy && !(animHierarchy->flags & rpHANIMHIERARCHYSUBHIERARCHY))
     {
-        if (!RwStreamWriteInt32(stream, &animHierarchy->numNodes, sizeof(RwInt32)))
+        if (!func_00332F40(stream, &animHierarchy->numNodes, sizeof(RwInt32)))
             return NULL;
 
-        if (!RwStreamWriteInt32(stream, &animHierarchy->flags, sizeof(RwInt32)))
+        if (!func_00332F40(stream, &animHierarchy->flags, sizeof(RwInt32)))
             return NULL;
 
-        if (!RwStreamWriteInt32(stream, &animHierarchy->currentAnim->maxInterpKeyFrameSize, sizeof(RwInt32)))
+        if (!func_00332F40(stream, &animHierarchy->currentAnim->maxInterpKeyFrameSize, sizeof(RwInt32)))
             return NULL;
 
         pNodeInfo = animHierarchy->pNodeInfo;
 
         for (i = 0; i < animHierarchy->numNodes; i++)
         {
-            if (!RwStreamWriteInt32(stream, &pNodeInfo->nodeID, sizeof(RwInt32)))
+            if (!func_00332F40(stream, &pNodeInfo->nodeID, sizeof(RwInt32)))
                 return NULL;
 
-            if (!RwStreamWriteInt32(stream, &pNodeInfo->nodeIndex, sizeof(RwInt32)))
+            if (!func_00332F40(stream, &pNodeInfo->nodeIndex, sizeof(RwInt32)))
                 return NULL;
 
-            if (!RwStreamWriteInt32(stream, &pNodeInfo->flags, sizeof(RwInt32)))
+            if (!func_00332F40(stream, &pNodeInfo->flags, sizeof(RwInt32)))
                 return NULL;
 
             pNodeInfo++;
@@ -253,7 +255,7 @@ static RwStream *HAnimWrite(RwStream *stream, RwInt32 binaryLength, const void *
     {
         RwInt32 numNodes = 0;
 
-        if (!RwStreamWriteInt32(stream, &numNodes, sizeof(RwInt32)))
+        if (!func_00332F40(stream, &numNodes, sizeof(RwInt32)))
             return NULL;
     }
 
@@ -293,8 +295,8 @@ static RwStream *HAnimRead(RwStream *stream, RwInt32 binaryLength, void *object,
         if (!RwStreamReadInt32(stream, &maxInterpKeyFrameSize, sizeof(RwInt32)))
             return NULL;
 
-        pHierarchy = (RpHAnimHierarchy *)RwFreeListAlloc(RpHAnimAtomicGlobals.HAnimFreeList,
-                                                         rwMEMHINTDUR_EVENT | rwID_HANIMPLUGIN);
+        pHierarchy = (RpHAnimHierarchy *)RWSRCGLOBAL(memoryAlloc)(RpHAnimAtomicGlobals.HAnimFreeList,
+                                                                  rwMEMHINTDUR_EVENT | rwID_HANIMPLUGIN);
         memset(pHierarchy, 0, sizeof(RpHAnimHierarchy));
 
         if (pHierarchy)
@@ -473,7 +475,7 @@ RpHAnimHierarchy *RpHAnimHierarchyCreateSubHierarchy(RpHAnimHierarchy *parentHie
         pNodeInfo++;
     }
 
-    ptr = RwFreeListAlloc(RpHAnimAtomicGlobals.HAnimFreeList, rwMEMHINTDUR_EVENT | rwID_HANIMPLUGIN);
+    ptr = RWSRCGLOBAL(memoryAlloc)(RpHAnimAtomicGlobals.HAnimFreeList, rwMEMHINTDUR_EVENT | rwID_HANIMPLUGIN);
     pHierarchy = (RpHAnimHierarchy *)ptr;
 
     pHierarchy->flags = flags | rpHANIMHIERARCHYSUBHIERARCHY;

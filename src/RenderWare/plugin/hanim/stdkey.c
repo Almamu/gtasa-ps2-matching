@@ -1,48 +1,53 @@
+#include <math.h>
+
 #include <rwcore.h>
 #include <rpworld.h>
-#include "RenderWare/tool/anim/rtanim.h"
 #include <rphanim.h>
 
-/* The file's RCS id, which the exe holds with these bytes */
+/* The file's RCS id (the exe has no copy of this one: its only stdkey.c id, //RenderWare/dev/...#27 at 0x652098, is uvanim's) */
 static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/plugin/hanim/stdkey.c#1 $";
 
-/* The standard key frame scheme of the animation plugin: the SDK's plugin/hanim/stdkey.obj in rphanim.lib, which has the
-   game's bytes for all eight functions (filed under rphanim.cpp's chunk, #349). */
+/* The standard key frame scheme of the animation plugin: the callbacks RtAnim calls through the interpolation scheme
+   HAnimOpen registers. Built with -ffast-math, which makes rwSqrtMacro's sqrtf the bare sqrt.s. */
 
 /* how close to 1 the rotations' cosine may come before the slerp falls back to a lerp */
 #define rpHANIMSLERPEPSILON ((RwReal)0.001) /* real name unknown */
 
-/* RenderWare's (bamath.h's, not in the SDK headers): one over RwSinMinusPiToPiMacro */
-#define RwCosecMinusPiToPiMacro(result, x)                                                                    \
-    {                                                                                                         \
-        const float z = (x) * (x);                                                                            \
-        const float r = (_RW_S2 + z * (_RW_S3 + z * (_RW_S4 + z * (_RW_S5 + z * _RW_S6))));                  \
-        const float v = z * (x);                                                                              \
-        (result) = ((RwReal)1) / ((x) + v * (_RW_S1 + z * r));                                                \
-    }
+/* the translations' lerp */
+#define RpV3dInterpolate(o, a, s, b) \
+    MACRO_START \
+    { \
+        (o)->x = (((a)->x) + ((s)) * (((b)->x) - ((a)->x))); \
+        (o)->y = (((a)->y) + ((s)) * (((b)->y) - ((a)->y))); \
+        (o)->z = (((a)->z) + ((s)) * (((b)->z) - ((a)->z))); \
+    } \
+    MACRO_STOP
+
+/* RpHAnimKeyFrameAdd's body: a statement macro of its own (its do-while's loop notes keep ee-gcc's first scheduling
+   pass from moving loads across it, which the game's register choice at 0x39c980 shows) */
+#define RpHAnimKeyFrameAddMacro(_pOut, _pIn1, _pIn2) \
+    MACRO_START \
+    { \
+        RtQuatMultiplyMacro(&(_pOut)->q, &(_pIn1)->q, &(_pIn2)->q); \
+        RwV3dAdd(&(_pOut)->t, &(_pIn1)->t, &(_pIn2)->t); \
+    } \
+    MACRO_STOP
 
 void RpHAnimKeyFrameApply(void *pMatrix, void *pVoidIFrame)
 {
-    RpHAnimInterpFrame *iFrame = (RpHAnimInterpFrame *)pVoidIFrame;
-
-    RtQuatUnitConvertToMatrix(&iFrame->q, (RwMatrix *)pMatrix);
-    ((RwMatrix *)pMatrix)->pos.x = iFrame->t.x;
-    ((RwMatrix *)pMatrix)->pos.y = iFrame->t.y;
-    ((RwMatrix *)pMatrix)->pos.z = iFrame->t.z;
+    RpHAnimKeyFrameToMatrixMacro((RwMatrix *)pMatrix, pVoidIFrame);
 }
 
-/* The flip negates the imaginary part, then the real part, as the SDK object does (Android's stdkey_hanim.cpp has a
-   macro of its own in this order); rtquat.h's RtQuatNegate negates the real part first, which gives VC6 other code here
-   and in RpHAnimKeyFrameBlend */
 void RpHAnimKeyFrameInterpolate(void *pVoidOut, void *pVoidIn1, void *pVoidIn2, RwReal time, void *customData)
 {
     RpHAnimInterpFrame *pOut = (RpHAnimInterpFrame *)pVoidOut;
     RpHAnimKeyFrame *pIn1 = (RpHAnimKeyFrame *)pVoidIn1;
     RpHAnimKeyFrame *pIn2 = (RpHAnimKeyFrame *)pVoidIn2;
     RwReal fAlpha;
-    RwReal fCosTheta = (RwV3dDotProduct(&pIn1->q.imag, &pIn2->q.imag) + (pIn1->q.real * pIn2->q.real));
     RwReal fBeta;
+    RwReal fCosTheta = RtQuatDot(&pIn1->q, &pIn2->q);
     RwBool bObtuseTheta;
+    RwBool bNearlyZeroTheta;
 
     fAlpha = ((time - pIn1->time) / (pIn2->time - pIn1->time));
 
@@ -59,13 +64,16 @@ void RpHAnimKeyFrameInterpolate(void *pVoidOut, void *pVoidIn1, void *pVoidIn2, 
 
     fBeta = ((RwReal)1) - fAlpha;
 
-    if (!(fCosTheta >= (((RwReal)1) - rpHANIMSLERPEPSILON)))
+    bNearlyZeroTheta = (fCosTheta >= (((RwReal)1) - rpHANIMSLERPEPSILON));
+
+    if (!bNearlyZeroTheta)
     {
         RwReal fTheta;
         RwReal fCosecTheta;
 
         RwIEEEACosfMacro(fTheta, fCosTheta);
-        RwCosecMinusPiToPiMacro(fCosecTheta, fTheta);
+        RwSinMinusPiToPiMacro(fCosecTheta, fTheta);
+        fCosecTheta = ((RwReal)1) / fCosecTheta;
 
         fBeta *= fTheta;
         RwSinMinusPiToPiMacro(fBeta, fBeta);
@@ -87,9 +95,10 @@ void RpHAnimKeyFrameBlend(void *pVoidOut, void *pVoidIn1, void *pVoidIn2, RwReal
     RpHAnimInterpFrame *pOut = (RpHAnimInterpFrame *)pVoidOut;
     RpHAnimInterpFrame *pIn1 = (RpHAnimInterpFrame *)pVoidIn1;
     RpHAnimInterpFrame *pIn2 = (RpHAnimInterpFrame *)pVoidIn2;
-    RwReal fBeta, fTheta;
-    RwReal fCosTheta = (RwV3dDotProduct(&pIn1->q.imag, &pIn2->q.imag) + pIn1->q.real * pIn2->q.real);
+    RwReal fBeta;
+    RwReal fCosTheta = RtQuatDot(&pIn1->q, &pIn2->q);
     RwBool bObtuseTheta;
+    RwBool bNearlyZeroTheta;
 
     RpV3dInterpolate(&pOut->t, &pIn1->t, fAlpha, &pIn2->t);
 
@@ -104,12 +113,16 @@ void RpHAnimKeyFrameBlend(void *pVoidOut, void *pVoidIn1, void *pVoidIn2, RwReal
 
     fBeta = ((RwReal)1) - fAlpha;
 
-    if (!(fCosTheta >= (((RwReal)1) - rpHANIMSLERPEPSILON)))
+    bNearlyZeroTheta = (fCosTheta >= (((RwReal)1) - rpHANIMSLERPEPSILON));
+
+    if (!bNearlyZeroTheta)
     {
+        RwReal fTheta;
         RwReal fCosecTheta;
 
         RwIEEEACosfMacro(fTheta, fCosTheta);
-        RwCosecMinusPiToPiMacro(fCosecTheta, fTheta);
+        RwSinMinusPiToPiMacro(fCosecTheta, fTheta);
+        fCosecTheta = ((RwReal)1) / fCosecTheta;
 
         fBeta *= fTheta;
         RwSinMinusPiToPiMacro(fBeta, fBeta);
@@ -132,10 +145,10 @@ void RpHAnimKeyFrameMulRecip(void *pVoidFrame, void *pVoidStart)
     RpHAnimKeyFrame *pStartFrame = (RpHAnimKeyFrame *)pVoidStart;
     RtQuat qInverse, qFrame;
 
-    RtQuatReciprocal(&qInverse, &pStartFrame->q);
+    RtQuatReciprocalMacro(&qInverse, &pStartFrame->q);
 
     qFrame = pAnimFrame->q;
-    RtQuatMultiply(&pAnimFrame->q, &qInverse, &qFrame);
+    RtQuatMultiplyMacro(&pAnimFrame->q, &qInverse, &qFrame);
 
     RwV3dSub(&pAnimFrame->t, &pAnimFrame->t, &pStartFrame->t);
 }
@@ -146,7 +159,5 @@ void RpHAnimKeyFrameAdd(void *pVoidOut, void *pVoidIn1, void *pVoidIn2)
     RpHAnimInterpFrame *pIn1 = (RpHAnimInterpFrame *)pVoidIn1;
     RpHAnimInterpFrame *pIn2 = (RpHAnimInterpFrame *)pVoidIn2;
 
-    RtQuatMultiply(&pOut->q, &pIn1->q, &pIn2->q);
-
-    RwV3dAdd(&pOut->t, &pIn1->t, &pIn2->t);
+    RpHAnimKeyFrameAddMacro(pOut, pIn1, pIn2);
 }
