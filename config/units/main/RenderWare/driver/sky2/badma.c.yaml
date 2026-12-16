@@ -6,7 +6,10 @@ matched:
 - _rwDMADmaClose
 - _rwDMAMinVsyncCntSet
 - _rwDMAPreAlloc
+- _rwDMAReqFlip
 - _rwDMAWaitQueue
 - _rwDMAYieldCallbackSet
+- func_0034EE20
 - func_0034F3E0
+- func_0034F9F0
 - func_0034FBE8

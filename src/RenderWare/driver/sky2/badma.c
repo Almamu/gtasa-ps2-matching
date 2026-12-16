@@ -39,8 +39,8 @@ extern RwUInt128 *D_0066C270;
 extern RwUInt128 *D_0066C274;
 extern RwUInt128 *D_0066C278;
 extern volatile RwUInt8 D_0066C27E;
-extern RwUInt32 D_0066C28C;
-extern RwUInt32 D_0066C290;
+extern RwUInt128 *D_0066C28C;
+extern RwUInt128 *D_0066C290;
 /* The control entry of the last packet closed, written once its copy out of the scratchpad is waited for. */
 extern RwUInt128 *D_0066C294;
 extern RwUInt128 *D_0066C298;
@@ -83,19 +83,20 @@ extern void SkyDMARemoveHandlers(void);
 #undef DI
 #undef EI
 #define EI() __asm__ volatile("ei")
-// TODO(#1424) DI() keeps the Status mask in a local, as Sony's own interrupt-disable code does (see
-// src/Game/Pipes/DefaultPipelinePS2.cpp)
+// TODO(#1424, #1488) DI() as one asm loop that reads Status into $v1 without telling the compiler: only the mask is an operand.
+// The game's loop is never split from the code around it (no loop alignment in func_0034F9F0, 0x0034F9FC), the mask
+// is set up by the compiler outside it (0x0034F9F4), Status is always in $v1 and the first value after the loop goes
+// in $v1 too (0x0034E414, 0x0034FA18), which a declared output or clobber wouldn't allow. func_0034DD70's loops read
+// Status into $v0 (0x0034DE90) instead, so this isn't the whole story.
 #define DI()                                                                                                           \
+    do                                                                                                                 \
     {                                                                                                                  \
-        u_int stat;                                                                                                    \
-        u_int mask = 0x00010000; \
-        do                                                                                                             \
-        {                                                                                                              \
-            __asm__ volatile("di");                                                                                    \
-            __asm__ volatile("sync.p");                                                                                \
-            __asm__ volatile("mfc0 %0, $12" : "=r"(stat) :);                                                           \
-        } while (stat & mask);                                                                                         \
-    }
+        __asm__ volatile(".set push\n\t.set noreorder\n"                                                               \
+                         "1:\n\tdi\n\tsync.p\n\tmfc0 $3, $12\n\tand $3, $3, %0\n\tnop\n\tbnez $3, 1b\n\tnop\n"          \
+                         ".set pop"                                                                                    \
+                         :                                                                                             \
+                         : "r"(0x00010000));                                                                           \
+    } while (0)
 
 #define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
 #define ADD_TO_PKT(_q) MACRO_START { *D_0066C270++ = (_q); } MACRO_STOP
@@ -114,27 +115,36 @@ extern void SkyDMARemoveHandlers(void);
     }                                                                                                                  \
     MACRO_STOP
 
-/* Starts the copy of the scratchpad half filled so far to main memory, and moves to the other half. */
+/* Starts the copy of the scratchpad half filled so far to main memory, and moves to the other half. The scratchpad
+ * and main memory addresses are pointers, not RwUInt32s: the game loads each one before the DMA register store ahead
+ * of its own (0x0034EE94, 0x0034EEA4), which only a different alias set allows. The last tag's fixup and the move to
+ * the other half are a block of their own: the join after the fixup is aligned as a loop start is (0x0034EF10). */
 #define _rwDMAKickSPR()                                                                                                \
     MACRO_START                                                                                                        \
     {                                                                                                                  \
         RwUInt32 size = 0;                                                                                             \
                                                                                                                        \
         if (D_0066C270)                                                                                                \
-            size = (RwUInt32)D_0066C270 - D_0066C28C;                                                                  \
+            size = (RwUInt32)D_0066C270 - (RwUInt32)D_0066C28C;                                                        \
         if (size)                                                                                                      \
         {                                                                                                              \
             _rwDMAWaitSPR();                                                                                           \
             *(volatile u_int *)0x1000E100 = 0x100;                                                                     \
-            *D8_SADR = D_0066C28C;                                                                                     \
-            *D8_MADR = D_0066C290;                                                                                     \
+            *D8_SADR = (u_int)D_0066C28C;                                                                              \
+            *D8_MADR = (u_int)D_0066C290;                                                                              \
             *D8_QWC = size >> 4;                                                                                       \
             *D8_CHCR = 0x100;                                                                                          \
             __asm__ volatile("sync.l\n\tsync.p");                                                                      \
-            if (D_0066C278 && ((RwUInt32)D_0066C278 & 0xFFFFC000) == 0x70000000)                                       \
-                D_0066C278 = (RwUInt128 *)((D_0066C290 + ((RwUInt32)D_0066C278 - D_0066C28C)) | 0x20000000);          \
-            D_0066C290 += size;                                                                                        \
-            D_0066C270 = (RwUInt128 *)(D_0066C28C ^= 0x2000);                                                          \
+            MACRO_START                                                                                                \
+            {                                                                                                          \
+                if (D_0066C278 && ((RwUInt32)D_0066C278 & 0xFFFFC000) == 0x70000000)                                   \
+                    D_0066C278 = (RwUInt128 *)(((RwUInt32)D_0066C290 +                                                 \
+                                                ((RwUInt32)D_0066C278 - (RwUInt32)D_0066C28C)) |                       \
+                                               0x20000000);                                                            \
+                D_0066C290 = (RwUInt128 *)((RwUInt32)D_0066C290 + size);                                               \
+                D_0066C270 = D_0066C28C = (RwUInt128 *)((RwUInt32)D_0066C28C ^ 0x2000);                                \
+            }                                                                                                          \
+            MACRO_STOP;                                                                                                \
         }                                                                                                              \
     }                                                                                                                  \
     MACRO_STOP
@@ -217,7 +227,7 @@ void func_0034D8F8(void)
 
     if (D_0066C2DC & 0x80000000)
     {
-        RwUInt32 qwc = ((D_0066C290 - D_0066C2D8) + ((RwUInt32)D_0066C270 - D_0066C28C)) >> 4;
+        RwUInt32 qwc = (((RwUInt32)D_0066C290 - D_0066C2D8) + ((RwUInt32)D_0066C270 - (RwUInt32)D_0066C28C)) >> 4;
 
         qwc -= 1;
         if (qwc)
@@ -228,7 +238,7 @@ void func_0034D8F8(void)
             *(RwUInt128 *)(D_0066C2D8 | 0x20000000) = ltmp;
         }
         else
-            D_0066C290 -= 16;
+            D_0066C290 -= 1;
         D_0066C2D8 = 0;
         D_0066C2DC &= 0x7FFFFFFF;
     }
@@ -286,7 +296,9 @@ void func_0034D8F8(void)
         rwDMAFlushPURefs();
 }
 
-/* Draft (near-miss): the interrupt-disable loops' registers and the kick sequence's scheduling differ. */
+/* Draft (near-miss): the game keeps DI's mask in $s0 for both loops (0x0034DE84, 0x0034DF54) and reads Status into $v0,
+ * where DI() reads it into $v1 and sets the mask up again; the busy loop's start and the last control entry's stores
+ * differ too. */
 void func_0034DD70(void)
 {
     RwUInt32 freeSpace;
@@ -412,8 +424,6 @@ void func_0034E100(RwUInt32 a, RwUInt32 b)
     }
 }
 
-/* Near-miss: only the interrupt-disable loop's registers ($v0 mask and $v1 status in the game, 0x0034E3F8), as in
- * func_0034F9F0. */
 void _rwDMAReqFlip(void *buffers, RwUInt8 frame)
 {
     func_0034E968(0, 24);
@@ -476,8 +486,7 @@ void _rwDMAReqFlip(void *buffers, RwUInt8 frame)
     EI();
 }
 
-/* Copies the packet filled so far out of the scratchpad and waits for it. Near-miss: the game loads the scratchpad
- * half's address and the destination each one store earlier in the kick (0x0034EE94, 0x0034EEA4). */
+/* Copies the packet filled so far out of the scratchpad and waits for it. */
 void func_0034EE20(void)
 {
     _rwDMAKickSPR();
@@ -628,8 +637,6 @@ void _rwDMAWaitQueue(void)
 }
 
 // A dispatch still running whose last packet ends with a 0x4F tag byte is restarted from here.
-// Near-miss: the game's interrupt-disable loop isn't aligned (0x0034F9FC), unlike every other copy of it in the file,
-// and its registers differ
 RwBool func_0034F9F0(void)
 {
     DI();
