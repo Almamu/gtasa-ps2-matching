@@ -39,8 +39,10 @@ fileReadMode = 0x00667900; // size:0x4 (invented name)
 dummyTexDict = 0x00667990; // size:0x4
 nullTextureMaskName = 0x006679A0; // size:0x8 (invented name)
 
-// Zero words after palquant.c's QuantDepth and native.c's second platform word, split off so those place as 4 bytes.
+// Zero words after palquant.c's QuantDepth, bameshopapi.c's testFrame and native.c's second platform word, split off so
+// those place as 4 bytes.
 D_006679BC = 0x006679BC;
+D_00667B98 = 0x00667B98;
 D_00667BD0 = 0x00667BD0;
 
 // RenderWare Sky GS state, from the Sky SDK declarations and the basky object layout.

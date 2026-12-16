@@ -873,7 +873,7 @@ extern RwBool func_003915B8(RxPS2AllPipeData *ps2AllPipeData);
 
 /* The PS2All.csl node body (RenderWare's PS2AllNodeBody, name invented): the object setup callback, the lights' packet
  * and its upload tag, then each mesh with its material pipeline's instance test, reinstancing, bridge and post-mesh
- * callbacks. Near-miss (191/236 with -funroll-loops -freduce-all-givs, which the unit doesn't have yet): the prologue's
+ * callbacks. Near-miss (191/236; 13/236 without the unit's -funroll-loops -freduce-all-givs): the prologue's
  * scheduling of the pipeline data's initialisation (0x00391208-0x003912B8), the lights' VIF tag's registers
  * (0x00391338-0x0039137C: the game ors the offset with the VIF code before the count), and the registers of the
  * instance test's constant (0x0039147C) and the resource list's globals (0x003914FC). */
@@ -1096,8 +1096,9 @@ extern void SyncDCache(void *start, void *end);
 
 /* Reinstances a mesh (RenderWare's PS2AllReInstance?, name invented): a congruent or full reinstance works out the
  * layout, allocates the resource entry and fills its header and the clusters' quick info, then the material's instance
- * callback gets the clusters' data. Near-miss (204/212 with -funroll-loops -freduce-all-givs): the game walks the
- * clusters' info from its attributes (0x00391798, $a3) and the field records in $a2, here the other way round. */
+ * callback gets the clusters' data. Near-miss (204/212; 105/212 without the unit's -funroll-loops -freduce-all-givs):
+ * the game walks the clusters' info from its attributes (0x00391798, $a3) and the field records in $a2, here the
+ * other way round. */
 RwBool func_003915B8(RxPS2AllPipeData *ps2AllPipeData)
 {
     SkyFieldRec fieldRec[12];

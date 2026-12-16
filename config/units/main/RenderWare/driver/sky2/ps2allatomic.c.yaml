@@ -1,6 +1,6 @@
 src: src/RenderWare/driver/sky2/ps2allatomic.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -ffast-math -fstrict-aliasing -fmove-all-movables
+flags: -O3 -ffast-math -fstrict-aliasing -fmove-all-movables -funroll-loops -freduce-all-givs
 matched:
 - RxNodeDefinitionGetPS2Atomic
 - RxPS2AllDefaultAtomicSetup

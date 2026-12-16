@@ -601,6 +601,12 @@ struct MeshOpFreeLists
     RwFreeList *edgeFreeList;
 };
 
+/* Android's (not in its DWARF): how many of an edge's triangles are free for a trial (currentAttempt up to 3) and for
+ * real */
+#define EDGEFREE2(edge) (((edge)->tri1 && !(edge)->tri1->used2) + ((edge)->tri2 && !(edge)->tri2->used2))
+#define EDGEFREE(edge) (((edge)->tri1 && !(edge)->tri1->used) + ((edge)->tri2 && !(edge)->tri2->used))
+#define EDGEAVAIL(e) (((e)->tri1 && !(e)->tri1->used) + ((e)->tri2 && !(e)->tri2->used))
+
 /* the passes before the real one (currentAttempt 0 to 3), which only try strips out (real name unknown) */
 #define TRISTRIPNUMTRIALS 4 /* real name unknown */
 /* the triangles' bins, by how many free neighbours they have (0 to 3) (real name unknown) */
@@ -617,9 +623,7 @@ RwUInt32 TriStripFollow(TriStripListEntry *strip, Edge *nextEdge, TriBinList *bi
                         RpBuildMeshTriangle *triList, RwInt32 currentAttempt);
 void TriStripMarkTriUsed(TriBinEntry *tri, TriBinList *binListArray, RwInt32 currentAttempt);
 
-/* TriStripMeshGenerate (bameshop.c's): the default tristripper, material by material. Draft, near-miss: the game
- * schedules the triangle copy's RwMalloc in the material loop differently (0x00382e20-0x00382e40: the globals' address
- * first, the loop step before the call) */
+/* TriStripMeshGenerate (bameshop.c's): the default tristripper, material by material */
 RpMeshHeader *TriStripMeshGenerate(RpBuildMesh *mesh, RwBool preprocess, RwBool maintainWinding)
 {
     RpMeshHeader *result;
@@ -786,8 +790,7 @@ RpMeshHeader *TriStripMeshGenerate(RpBuildMesh *mesh, RwBool preprocess, RwBool 
 }
 
 
-/* BuildMeshGenerateExhaustiveTriStrip (bameshop.c's): the exhaustive tristripper, material by material. Draft,
- * near-miss: as TriStripMeshGenerate's (0x00385730-0x00385750) */
+/* BuildMeshGenerateExhaustiveTriStrip (bameshop.c's): the exhaustive tristripper, material by material */
 RpMeshHeader *BuildMeshGenerateExhaustiveTriStrip(RpBuildMesh *buildMesh, void *data, RwBool maintainWinding)
 {
     RpMeshHeader *result;
@@ -984,7 +987,7 @@ static TriBinEntry **TriStripBinEntryArrayDestroy(RwUInt32 numTris, MeshOpFreeLi
 }
 
 
-/* TriStripStripTris (bameshop.c's): the default tristripper's strips. Draft, far from the game's code */
+/* TriStripStripTris (bameshop.c's): the default tristripper's strips */
 RwBool TriStripStripTris(RpBuildMeshTriangle *triList, RwUInt32 numTris, TriStripList *stripList,
                                 RwBool preprocess)
 {
@@ -1268,7 +1271,9 @@ RwBool TriStripStripTris(RpBuildMeshTriangle *triList, RwUInt32 numTris, TriStri
 }
 
 
-/* TriStripStripTrisExhaustive (bameshop.c's): the exhaustive tristripper's strips. Draft, far from the game's code */
+/* TriStripStripTrisExhaustive (bameshop.c's): the exhaustive tristripper's strips. Draft: the code is close to the
+ * game's but for its registers; the game keeps startTrisUsed and startTrisUsed + 1 in $t6/$t7, saved around the calls
+ * (its frame is 32 bytes larger) */
 RwBool TriStripStripTrisExhaustive(RpBuildMeshTriangle *triList, RwUInt32 numTris, TriStripList *stripList)
 {
     Edge *edgelist = NULL;
@@ -1592,8 +1597,10 @@ static Edge *TriStripGetTriEdge(TriBinEntry *binEntry, RwUInt16 v1, RwUInt16 v2)
     return NULL;
 }
 
-/* TriStripFollow (bameshop.c's): follows a strip from an edge, using its triangles; how many it added. Draft: the
- * game's is longer (1040 bytes) and keeps the count in $t4, saved around the call */
+/* TriStripFollow (bameshop.c's): follows a strip from an edge, using its triangles; how many it added. Draft,
+ * near-miss: the game keeps the count in $t4, saved around the call, as every callee-saved register is taken: it
+ * computes currentAttempt < TRISTRIPNUMTRIALS twice, once before the loop (kept on the stack) and once in it ($s6).
+ * The third vertex's edge is indexed three times, each % 3 with its own divide-by-zero check (0x3808d4-0x380910) */
 RwUInt32 TriStripFollow(TriStripListEntry *strip, Edge *nextEdge, TriBinList *binListArray,
                                RpBuildMeshTriangle *triList, RwInt32 currentAttempt)
 {
@@ -1609,7 +1616,6 @@ RwUInt32 TriStripFollow(TriStripListEntry *strip, Edge *nextEdge, TriBinList *bi
     {
         TriBinEntry *bestTri;
         RwInt32 edgeIndex;
-        Edge *thirdEdge;
         RwUInt16 v3;
 
         edgeIndex = -1;
@@ -1662,14 +1668,13 @@ RwUInt32 TriStripFollow(TriStripListEntry *strip, Edge *nextEdge, TriBinList *bi
             edgeIndex = 2;
         }
 
-        thirdEdge = bestTri->edge[(edgeIndex + 1) % 3];
-        if (thirdEdge->tri1 == bestTri)
+        if (bestTri->edge[(edgeIndex + 1) % 3]->tri1 == bestTri)
         {
-            v3 = thirdEdge->v2;
+            v3 = bestTri->edge[(edgeIndex + 1) % 3]->v2;
         }
         else
         {
-            v3 = thirdEdge->v1;
+            v3 = bestTri->edge[(edgeIndex + 1) % 3]->v1;
         }
 
         prevEdge = nextEdge;
@@ -1821,8 +1826,8 @@ void TriStripMarkTriUsed(TriBinEntry *tri, TriBinList *binListArray, RwInt32 cur
 #define TRISTRIPJOINEXTRA 6 /* real name unknown */
 
 /* TriStripJoin (bameshop.c's): joins the strips into one, starting each on the vertex the last ended on where it can,
- * else stitching them with repeated vertices. Draft: the game rotates the two searches' loops and keeps the last
- * vertices out of them */
+ * else stitching them with repeated vertices. The stitch without a shared vertex tests for the two-vertex case first
+ * (0x38289c: its code first, the three-vertex one after) */
 RwBool TriStripJoin(TriStripList *stripList, RwBool maintainWinding)
 {
     RwUInt32 i;
@@ -1874,6 +1879,13 @@ RwBool TriStripJoin(TriStripList *stripList, RwBool maintainWinding)
                     newStrip->strip[newStrip->stripLen] = tempStrip->strip[0];
                     newStrip->stripLen++;
                 }
+                else
+                {
+                    /* TODO(#1497): empty, but its jump keeps the break past the 30 instructions gcc's expand_end_loop
+                     * looks through for the loop's exit test: without it the whole found case is rolled to the end
+                     * with the test, and the search isn't rotated or its invariant loads hoisted as in the game
+                     * (0x382808-0x382838), as the second search is */
+                }
                 break;
             }
             tempStrip = tempStrip->next;
@@ -1906,18 +1918,18 @@ RwBool TriStripJoin(TriStripList *stripList, RwBool maintainWinding)
         if (!tempStrip)
         {
             tempStrip = stripPtr;
-            if ((newStrip->stripLen & 1) && maintainWinding)
+            if (!(newStrip->stripLen & 1) || !maintainWinding)
             {
                 newStrip->strip[newStrip->stripLen] = newStrip->strip[newStrip->stripLen - 1];
                 newStrip->strip[newStrip->stripLen + 1] = tempStrip->strip[0];
-                newStrip->strip[newStrip->stripLen + 2] = tempStrip->strip[0];
-                newStrip->stripLen += 3;
+                newStrip->stripLen += 2;
             }
             else
             {
                 newStrip->strip[newStrip->stripLen] = newStrip->strip[newStrip->stripLen - 1];
                 newStrip->strip[newStrip->stripLen + 1] = tempStrip->strip[0];
-                newStrip->stripLen += 2;
+                newStrip->strip[newStrip->stripLen + 2] = tempStrip->strip[0];
+                newStrip->stripLen += 3;
             }
         }
 
@@ -2066,8 +2078,11 @@ RwBool _rpTriStripTunnelFind(_rpTriStripTunnel *tunnel, RpTriStripTunnelData *da
     return FALSE;
 }
 
-/* The frame number the cost function marks the polygons it has costed with (0x667b94, initialised to 1) */
-extern RwUInt32 D_00667B94;
+/* The frame number _rpTriStripTunnelCost marks the polygons it has costed with (0x667b94). TODO(#1498): RenderWare has
+ * it as a static inside _rpTriStripTunnelCost; it's at file scope here because the build's small-data split
+ * (mwobj.gcc_split_named_small_data) finds a variable by its .sdata.<name> section, and ee-gcc names a function's
+ * static `testFrame.87` in a section `.sdata.testFrame` */
+static RwUInt32 testFrame = 1;
 
 /* bameshop.c's _rpTriStripTunnelEdges: flips a tunnel's edges in or out of the strips */
 static void _rpTriStripTunnelEdges(_rpTriStripTunnel *tunnel)
@@ -2114,7 +2129,7 @@ static RwUInt32 _rpTriStripTunnelCost(_rpTriStripTunnel *tunnel, RpTriStripTunne
     {
         RpTriStripPolygon *start = tunnel->polygons[i];
 
-        if (D_00667B94 != start->testFrame)
+        if (testFrame != start->testFrame)
         {
             RpTriStripPolygon *next = RpTriStripPolygonFollowStrip(start, NULL);
 
@@ -2126,10 +2141,10 @@ static RwUInt32 _rpTriStripTunnelCost(_rpTriStripTunnel *tunnel, RpTriStripTunne
                 next = temp;
             }
 
-            cost += tunnelData->costCB(start, D_00667B94, tunnelData->data);
+            cost += tunnelData->costCB(start, testFrame, tunnelData->data);
         }
     }
-    D_00667B94++;
+    testFrame++;
 
     return cost;
 }
@@ -2557,12 +2572,15 @@ static RwUInt32 _rpTriStripPolygonAdjCount(RpTriStripPolygon *polygon)
     return adj;
 }
 
-
+/* bameshop.c's _rpTriStripEdgeFindNext, which RpTriStripMeshQuick inlines: the polygon's next edge along the strip,
+ * one away from otherIndex first, else any. The game tries the second search only when the first found nothing and
+ * tests i == 3 again after both (0x386518: the first search's exit there, i ^ 3 in its delay slot), with testEdge
+ * cleared first */
 static RpTriStripEdge *_rpTriStripEdgeFindNext(RpTriStripEdge *edge, RpTriStripPolygon *polygon,
                                                RxVertexIndex otherIndex, RwUInt32 testFrame)
 {
     RwUInt32 i;
-    RpTriStripEdge *testEdge;
+    RpTriStripEdge *testEdge = NULL;
     RpTriStripPolygon *testPolygon;
 
     for (i = 0; i < 3; i++)
@@ -2578,20 +2596,18 @@ static RpTriStripEdge *_rpTriStripEdgeFindNext(RpTriStripEdge *edge, RpTriStripP
         }
     }
 
-    if (i != 3)
+    if (i == 3)
     {
-        return testEdge;
-    }
-
-    for (i = 0; i < 3; i++)
-    {
-        testEdge = polygon->edges[i];
-        if (edge != testEdge)
+        for (i = 0; i < 3; i++)
         {
-            testPolygon = polygon == testEdge->poly1 ? testEdge->poly2 : testEdge->poly1;
-            if (testPolygon && testFrame != testPolygon->testFrame && testPolygon->inFreeLink.next)
+            testEdge = polygon->edges[i];
+            if (edge != testEdge)
             {
-                break;
+                testPolygon = polygon == testEdge->poly1 ? testEdge->poly2 : testEdge->poly1;
+                if (testPolygon && testFrame != testPolygon->testFrame && testPolygon->inFreeLink.next)
+                {
+                    break;
+                }
             }
         }
     }
@@ -2606,7 +2622,7 @@ static RpTriStripEdge *_rpTriStripEdgeFindNext(RpTriStripEdge *edge, RpTriStripP
 
 
 /* _rpTriStripMeshCreate (bameshop.c's): a tri-strip mesh of the triangles, with an edge between each two that share
- * two vertices. Draft, near-miss: the game's frame is larger and its list heads are set in another order */
+ * two vertices */
 RpTriStripMesh *_rpTriStripMeshCreate(RpBuildMeshTriangle **triangles, RwUInt32 numTriangles)
 {
     RwUInt32 i, j;
@@ -3004,8 +3020,7 @@ void _rpTriStripGetStrip(RwLLLink *link, RpTriStripPolygon **polygon1, RpTriStri
 }
 
 
-/* RpTriStripMeshQuick (bameshop.c's): the quick stripper, from the polygons with fewest neighbours. Draft, far from
- * the game's code (its frame is larger) */
+/* RpTriStripMeshQuick (bameshop.c's): the quick stripper, from the polygons with fewest neighbours */
 RpTriStripMesh *RpTriStripMeshQuick(RpTriStripMesh *mesh, void *data)
 {
     RwLLLink *end, *curr;

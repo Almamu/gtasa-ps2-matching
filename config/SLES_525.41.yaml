@@ -19974,6 +19974,7 @@ segments:
       - [0x567CF8, sdata, sdata/_rpMaterialFreeListPreallocBlocks]
       - [0x567D08, sdata, sdata/D_00667B88]
       - [0x567D14, sdata, sdata/D_00667B94]
+      - [0x567D18, sdata, sdata/D_00667B98]
       - [0x567D20, sdata, sdata/D_00667BA0]
       - [0x567D24, sdata, sdata/D_00667BA4]
       - [0x567D28, sdata, sdata/D_00667BA8]

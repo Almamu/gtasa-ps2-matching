@@ -55561,6 +55561,7 @@ SECTIONS
         build/asm/main/data/sdata/_rpMaterialFreeListPreallocBlocks.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667B88.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667B94.sdata.s.o(.sdata);
+        build/asm/main/data/sdata/D_00667B98.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667BA0.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667BA4.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667BA8.sdata.s.o(.sdata);
