@@ -2,63 +2,21 @@
 
 #include "skin.h"
 #include "bsplit.h"
-#include "d3d9/skind3d9.h"
-#include "d3d9/skind3d9plain.h"
 
-/* The numbers left in this file: `+ 15` and `& ~15` align the matrices to 16 bytes (for the SSE skinning), a bone
-   index is a byte of the packed indices (>> j * 8), the stream skips 3 RwInt32s, and the free list's 20 is its block
-   size (#4452) */
+#include "../../src/plcore/batkreg.h"
 
-/* The file's RCS id, which the exe holds with these bytes */
-static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/plugin/skin2/rpskin.c#1 $";
+/* The PS2 build of rpskin.c, at -O3 -funroll-loops (as bsplit.c and the PS2 code are): the static helpers are
+   inlined into their callers (SkinFindMaxWeights' loop unrolled by two, the matrix copy by four), and the small
+   callbacks come out after the API functions. The executable keeps no RCS id for it. */
 
-static RwBool MatfxPluginIsAttached(void)
-{
-    return RwEngineGetPluginOffset(rwID_MATERIALEFFECTSPLUGIN) != -1;
-}
+extern RwInt32 D_00667B34;
+extern RwInt32 D_00667B38;
+extern RwFreeList D_0082A900;
 
-static RwBool ToonPluginIsAttached(void)
-{
-    return RwEngineGetPluginOffset(rwID_TOONPLUGIN) != -1;
-}
+extern RwInt32 RpAtomicGetPluginOffset(RwUInt32 pluginID);
+extern RwInt32 RpAtomicSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack callback);
+extern RwInt32 RpAtomicSetStreamRightsCallBack(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack callback);
 
-/* The SDK's rpskin.obj has no copy of these two: VC6 inlines them into SkinAtomicAlways, SkinAtomicRights and
-   RpSkinAtomicSetType */
-static RpAtomic *SkinAtomicAttachBestPipeForAttachedPlugins(RpAtomic *atomic, RpSkinType type)
-{
-    if (!MatfxPluginIsAttached() && type == rpSKINTYPEMATFX)
-        type = rpSKINTYPEGENERIC;
-    else if (!ToonPluginIsAttached() && type == rpSKINTYPETOON)
-        type = rpSKINTYPEGENERIC;
-
-    return _rpSkinPipelinesAttach(atomic, type);
-}
-
-static RpAtomic *SkinAtomicSetup(RpAtomic *atomic, RpSkinType type)
-{
-    RpGeometry *geometry;
-
-    geometry = RpAtomicGetGeometry(atomic);
-
-    if (geometry)
-    {
-        RpSkin *skin;
-
-        skin = RpSkinGeometryGetSkin(geometry);
-
-        if (skin)
-        {
-            RpAtomic *success;
-
-            success = SkinAtomicAttachBestPipeForAttachedPlugins(atomic, type);
-        }
-    }
-
-    return atomic;
-}
-
-/* SkinFindMaxWeights and SkinCreate have no copy of their own in the SDK's rpskin.obj: VC6 inlines them into every
-   caller, as the SDK's compiler did */
 static void SkinFindMaxWeights(RpSkin *skin, RwMatrixWeights *matrixWeights, RwUInt32 numVertices)
 {
     RwUInt32 i;
@@ -69,21 +27,19 @@ static void SkinFindMaxWeights(RpSkin *skin, RwMatrixWeights *matrixWeights, RwU
     {
         RwUInt32 j;
 
-        /* a vertex's four weights are tested by their bits; the first zero one ends its list */
         for (j = skin->vertexMaps.maxWeights; j < rpSKINMAXWEIGHTS; j++)
         {
-            if (!((RwUInt32 *)&matrixWeights[i])[j])
+            if (((RwUInt32 *)&matrixWeights[i])[j])
+            {
+                skin->vertexMaps.maxWeights++;
+                if (skin->vertexMaps.maxWeights == rpSKINMAXWEIGHTS)
+                    return;
+            }
+            else
                 break;
-
-            skin->vertexMaps.maxWeights++;
-
-            if (skin->vertexMaps.maxWeights == rpSKINMAXWEIGHTS)
-                return;
         }
     }
 }
-
-/* VC6 calls it out of line from the inlined SkinCreate, as the original does */
 static void SkinFindNumUsedBones(RpSkin *skin, RwUInt32 *indices, RwMatrixWeights *weights, RwUInt8 *usedBoneList,
                                  RwUInt32 *numUsedBones, RwUInt32 numVertices)
 {
@@ -126,7 +82,6 @@ static void SkinFindNumUsedBones(RpSkin *skin, RwUInt32 *indices, RwMatrixWeight
     }
 }
 
-/* Called out of line from the SkinCreates inlined into SkinGeometryRead and SkinAtomicRead */
 static RwBool SkinCreateSkinData(RpSkin *skin, RwUInt32 numBones, RwUInt32 numUsedBones, RwUInt32 numVertices,
                                  RwUInt8 *usedBoneList, RwMatrixWeights *vertexWeights, RwUInt32 *vertexIndices,
                                  RwMatrix *inverseMatrices)
@@ -137,7 +92,7 @@ static RwBool SkinCreateSkinData(RpSkin *skin, RwUInt32 numBones, RwUInt32 numUs
     size =
         (sizeof(RwMatrix) * numBones + (sizeof(RwUInt32) + sizeof(RwMatrixWeights)) * numVertices + numUsedBones) + 15;
 
-    skin->unaligned = (SkinUnaligned *)RwMalloc(size, rwID_SKINPLUGIN | rwMEMHINTDUR_EVENT);
+    skin->unaligned = RwMalloc(size, rwID_SKINPLUGIN | rwMEMHINTDUR_EVENT);
     if (skin->unaligned == NULL)
         return FALSE;
 
@@ -153,7 +108,7 @@ static RwBool SkinCreateSkinData(RpSkin *skin, RwUInt32 numBones, RwUInt32 numUs
     if ((NULL != usedBoneList) && numUsedBones)
         memcpy(skin->boneData.usedBoneList, usedBoneList, numUsedBones);
 
-    if (inverseMatrices && skin->boneData.numBones)
+    if (inverseMatrices)
     {
         RwUInt32 iBone;
 
@@ -181,13 +136,15 @@ static RwBool SkinCreateSkinData(RpSkin *skin, RwUInt32 numBones, RwUInt32 numUs
     return TRUE;
 }
 
-static RpSkin *SkinCreate(RwUInt32 numVertices, RwUInt32 numBones, RwUInt32 numBonesUsed, RwUInt32 maxWeights,
-                          RwMatrixWeights *vertexWeights, RwUInt32 *vertexIndices, RwMatrix *inverseMatrices)
+/* SkinCreate (name from the PC build's rpskin.c): too big to inline, so RpSkinCreate, SkinGeometryRead and
+   SkinAtomicRead call it */
+RpSkin *func_00373708(RwUInt32 numVertices, RwUInt32 numBones, RwUInt32 numBonesUsed, RwUInt32 maxWeights,
+                      RwMatrixWeights *vertexWeights, RwUInt32 *vertexIndices, RwMatrix *inverseMatrices)
 {
     RwUInt8 usedBoneList[rpSKINMAXBONES];
     RpSkin *skin;
 
-    skin = (RpSkin *)RwFreeListAlloc(_rpSkinGlobals.freeList, rwID_SKINPLUGIN | rwMEMHINTDUR_EVENT);
+    skin = (RpSkin *)RWSRCGLOBAL(memoryAlloc)(D_006011C0.freeList, rwID_SKINPLUGIN | rwMEMHINTDUR_EVENT);
     memset(skin, 0, sizeof(RpSkin));
 
     if (!maxWeights)
@@ -199,28 +156,159 @@ static RpSkin *SkinCreate(RwUInt32 numVertices, RwUInt32 numBones, RwUInt32 numB
     if (!SkinCreateSkinData(skin, numBones, numBonesUsed, numVertices, usedBoneList, vertexWeights, vertexIndices,
                             inverseMatrices))
     {
-        RwFreeListFree(_rpSkinGlobals.freeList, skin);
+        RWSRCGLOBAL(memoryFree)(D_006011C0.freeList, skin);
         return NULL;
     }
 
     return skin;
 }
 
-extern void *SkinOpen(void *instance, RwInt32 offset, RwInt32 size);
+void *SkinOpen(void *instance, RwInt32 offset, RwInt32 pluginSize)
+{
+    if (D_006011C0.module.numInstances == 0)
+    {
+        RwUInt32 pipes;
+        RwUInt32 size;
 
-extern void *SkinGeometryConstructor(void *object, RwInt32 offset, RwInt32 size);
+        pipes = rpSKINPIPELINESKINGENERIC;
 
-extern void *SkinGeometryDestructor(void *object, RwInt32 offset, RwInt32 size);
+        if (RwEngineGetPluginOffset(rwID_MATERIALEFFECTSPLUGIN) != -1)
+        {
+            pipes |= rpSKINPIPELINESKINMATFX;
+        }
 
-extern void *SkinGeometryCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size);
+        if (RwEngineGetPluginOffset(rwID_TOONPLUGIN) != -1)
+        {
+            pipes |= rpSKINPIPELINESKINTOON;
+        }
 
-extern void *SkinAtomicConstructor(void *object, RwInt32 offset, RwInt32 size);
+        _rpSkinPipelinesCreate(pipes);
 
-extern void *SkinAtomicDestructor(void *object, RwInt32 offset, RwInt32 size);
+        D_006011C0.freeList =
+            RwFreeListCreateAndPreallocateSpace(sizeof(RpSkin), D_00667B34, sizeof(RwUInt32), D_00667B38, &D_0082A900,
+                          rwID_SKINPLUGIN | rwMEMHINTDUR_GLOBAL);
 
-extern void *SkinAtomicCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size);
+        size = sizeof(RwMatrix) * rpSKINMAXBONES + 15;
+        D_006011C0.unalignedMatrixCache = RwMalloc(size, rwID_SKINPLUGIN | rwMEMHINTDUR_GLOBAL);
+        memset(D_006011C0.unalignedMatrixCache, 0, size);
+        D_006011C0.alignedMatrixCache = (RwMatrix *)(((RwUInt32)D_006011C0.unalignedMatrixCache + 15) & ~15);
+    }
 
-static RwBool SkinAtomicAlways(void *object, RwInt32 offset, RwInt32 size)
+    D_006011C0.module.numInstances++;
+
+    return instance;
+}
+
+/* SkinClose retains its address-based linker name. */
+void *func_00374AC8(void *instance, RwInt32 offset, RwInt32 size)
+{
+    SkinGlobals *globals = &D_006011C0;
+
+    if (--globals->module.numInstances == 0)
+    {
+        _rpSkinPipelinesDestroy();
+        RwFreeListDestroy(globals->freeList);
+        globals->freeList = NULL;
+
+        RwFree(globals->unalignedMatrixCache);
+        globals->unalignedMatrixCache = NULL;
+    }
+
+    return instance;
+}
+
+void *SkinGeometryConstructor(void *object, RwInt32 offset, RwInt32 size)
+{
+    *RPSKINGEOMETRYGETDATA(object) = NULL;
+    return object;
+}
+
+void *SkinGeometryDestructor(void *object, RwInt32 offset, RwInt32 size)
+{
+    RpGeometry *geometry = (RpGeometry *)object;
+    RpSkin *skin = *RPSKINGEOMETRYGETDATA(geometry);
+
+    if (skin)
+    {
+        _rpSkinDeinitialize(geometry);
+        *RPSKINGEOMETRYGETDATA(geometry) = RpSkinDestroy(skin);
+    }
+
+    return object;
+}
+
+void *SkinGeometryCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size)
+{
+    return dstObject;
+}
+
+void *SkinAtomicConstructor(void *object, RwInt32 offset, RwInt32 size)
+{
+    RPSKINATOMICGETDATA(object)->hierarchy = NULL;
+    return object;
+}
+
+void *SkinAtomicDestructor(void *object, RwInt32 offset, RwInt32 size)
+{
+    SkinAtomicData *atomicData = RPSKINATOMICGETDATA(object);
+
+    if (atomicData->hierarchy)
+    {
+        atomicData->hierarchy = NULL;
+    }
+
+    return object;
+}
+
+void *SkinAtomicCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size)
+{
+    RPSKINATOMICGETDATA(dstObject)->hierarchy = RPSKINATOMICGETCONSTDATA(srcObject)->hierarchy;
+    return dstObject;
+}
+
+static RwBool MatfxPluginIsAttached(void)
+{
+    return RwEngineGetPluginOffset(rwID_MATERIALEFFECTSPLUGIN) != -1;
+}
+
+static RwBool ToonPluginIsAttached(void)
+{
+    return RwEngineGetPluginOffset(rwID_TOONPLUGIN) != -1;
+}
+
+static RpAtomic *SkinAtomicAttachBestPipeForAttachedPlugins(RpAtomic *atomic, RpSkinType type)
+{
+    if (!MatfxPluginIsAttached() && type == rpSKINTYPEMATFX)
+        type = rpSKINTYPEGENERIC;
+    else if (!ToonPluginIsAttached() && type == rpSKINTYPETOON)
+        type = rpSKINTYPEGENERIC;
+
+    return func_00375458(atomic, type);
+}
+
+static RpAtomic *SkinAtomicSetup(RpAtomic *atomic, RpSkinType type)
+{
+    RpGeometry *geometry;
+
+    geometry = RpAtomicGetGeometry(atomic);
+
+    if (geometry)
+    {
+        RpSkin *skin;
+
+        skin = RpSkinGeometryGetSkin(geometry);
+
+        if (skin)
+        {
+            SkinAtomicAttachBestPipeForAttachedPlugins(atomic, type);
+        }
+    }
+
+    return atomic;
+}
+
+/* SkinAtomicAlways (name invented, from the PC build's rpskin.c) */
+RwBool func_00374C20(void *object, RwInt32 offset, RwInt32 size)
 {
     RpSkinType type;
     RpAtomic *atomic;
@@ -240,7 +328,8 @@ static RwBool SkinAtomicAlways(void *object, RwInt32 offset, RwInt32 size)
     return TRUE;
 }
 
-static RwBool SkinAtomicRights(void *object, RwInt32 offset, RwInt32 size, RwUInt32 extraData)
+/* SkinAtomicRights (name invented, from the PC build's rpskin.c) */
+RwBool func_00374CF0(void *object, RwInt32 offset, RwInt32 size, RwUInt32 extraData)
 {
     RpAtomic *atomic;
     RpSkinType type;
@@ -253,16 +342,15 @@ static RwBool SkinAtomicRights(void *object, RwInt32 offset, RwInt32 size, RwUIn
     return TRUE;
 }
 
-/* Android tests for the native geometry first and casts the bone count to RwUInt8; this order and the mask are the
-   original's code layout and its and eax, 0xff */
-static RwStream *SkinGeometryWrite(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offsetInObject,
-                                   RwInt32 sizeInObject)
+/* SkinGeometryWrite (name invented, from the PC build's rpskin.c) */
+RwStream *func_00373D00(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offsetInObject,
+                        RwInt32 sizeInObject)
 {
     const RpGeometry *geometry;
     const RpSkin *skin;
 
     geometry = (const RpGeometry *)object;
-    skin = *RPSKINGEOMETRYGETCONSTDATA(geometry);
+    skin = *RWPLUGINOFFSETCONST(RpSkin *, geometry, D_006011C0.geometryOffset);
 
     if (skin != NULL)
     {
@@ -273,17 +361,16 @@ static RwStream *SkinGeometryWrite(RwStream *stream, RwInt32 binaryLength, const
         {
             numVertices = RpGeometryGetNumVertices(geometry);
 
-            skinInfo = ((RwUInt8)skin->vertexMaps.maxWeights << 16) | ((RwUInt8)skin->boneData.numUsedBones << 8) |
-                       (skin->boneData.numBones & 0xFF);
+            skinInfo = ((skin->vertexMaps.maxWeights << 16) & 0xFF0000) | ((skin->boneData.numUsedBones << 8) & 0xFF00) |
+                       (RwUInt8)skin->boneData.numBones;
 
-            if (!RwStreamWriteInt32(stream, (RwInt32 *)&skinInfo, sizeof(RwUInt32)))
+            if (!func_00332F40(stream, (RwInt32 *)&skinInfo, sizeof(RwUInt32)))
                 return NULL;
 
             if (!RwStreamWrite(stream, skin->boneData.usedBoneList, skin->boneData.numUsedBones))
                 return NULL;
 
-            if (!RwStreamWriteInt32(stream, (const RwInt32 *)skin->vertexMaps.matrixIndices,
-                                    sizeof(RwUInt32) * numVertices))
+            if (!func_00332F40(stream, (const RwInt32 *)skin->vertexMaps.matrixIndices, sizeof(RwUInt32) * numVertices))
                 return NULL;
 
             if (!RwStreamWriteReal(stream, (const RwReal *)skin->vertexMaps.matrixWeights,
@@ -294,14 +381,12 @@ static RwStream *SkinGeometryWrite(RwStream *stream, RwInt32 binaryLength, const
                                    sizeof(RwMatrix) * skin->boneData.numBones))
                 return NULL;
 
-            /* each writer tested where it's called, as the ones above are: the original has a test and an epilogue
-               in each branch, where Android's one test of a success local after the if/else is shared (#1902) */
             if (!_rpSkinSplitDataStreamWrite(stream, skin))
                 return NULL;
         }
         else
         {
-            if (!_rpSkinGeometryNativeWrite(stream, geometry))
+            if (!func_003750C0(stream, geometry))
                 return NULL;
         }
     }
@@ -309,8 +394,11 @@ static RwStream *SkinGeometryWrite(RwStream *stream, RwInt32 binaryLength, const
     return stream;
 }
 
-static RwStream *SkinGeometryRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
-                                  RwInt32 sizeInObject)
+/* SkinGeometryRead (name invented, from the PC build's rpskin.c) */
+/* Not matched yet: the same code as the original but for its alignment nops; the original's shared return-NULL block
+   follows a jump (the first SkinCreate's path to the indices' read), so its label is aligned, where gcc's isn't */
+RwStream *func_00373E30(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
+                        RwInt32 sizeInObject)
 {
     RpGeometry *geometry;
 
@@ -339,13 +427,13 @@ static RwStream *SkinGeometryRead(RwStream *stream, RwInt32 binaryLength, void *
            weight and used-bone counts worked out after reading */
         if (!maxWeights)
         {
-            skin = SkinCreate(numVertices, numBones, numBones, rpSKINMAXWEIGHTS, NULL, NULL, NULL);
+            skin = func_00373708(numVertices, numBones, numBones, rpSKINMAXWEIGHTS, NULL, NULL, NULL);
             if (!skin)
                 return NULL;
         }
         else
         {
-            skin = SkinCreate(numVertices, numBones, numUsedBones, maxWeights, NULL, NULL, NULL);
+            skin = func_00373708(numVertices, numBones, numUsedBones, maxWeights, NULL, NULL, NULL);
             if (!skin)
                 return NULL;
 
@@ -406,8 +494,44 @@ static RwStream *SkinGeometryRead(RwStream *stream, RwInt32 binaryLength, void *
     return stream;
 }
 
-static RwStream *SkinAtomicRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
-                                RwInt32 sizeInObject)
+RwInt32 SkinGeometrySize(const void *object, RwInt32 offset, RwInt32 bytes)
+{
+    const RpGeometry *geometry;
+    const RpSkin *skin;
+    RwInt32 size = 0;
+
+    geometry = (const RpGeometry *)object;
+    skin = *RWPLUGINOFFSETCONST(RpSkin *, geometry, D_006011C0.geometryOffset);
+
+    if (skin != NULL)
+    {
+        if (!(RpGeometryGetFlags(geometry) & rpGEOMETRYNATIVE))
+        {
+            RwUInt32 numVertices;
+
+            numVertices = RpGeometryGetNumVertices(geometry);
+
+            size = sizeof(RwUInt32) + skin->boneData.numUsedBones;
+            size += sizeof(RwUInt32) * numVertices;
+            size += sizeof(RwMatrixWeights) * numVertices;
+            size += sizeof(RwMatrix) * skin->boneData.numBones;
+
+            size += _rpSkinSplitDataStreamGetSize(skin);
+        }
+        else
+        {
+            size = func_003753F8(geometry);
+        }
+    }
+
+    return size;
+}
+
+/* SkinAtomicRead (name invented, from the PC build's rpskin.c) */
+/* Not matched yet: the same code as the original, but its shared return-NULL block sits after the weights' read,
+   where gcc puts it after the then-branch */
+RwStream *func_003742A0(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
+                        RwInt32 sizeInObject)
 {
     RpAtomic *atomic;
     RpGeometry *geometry;
@@ -430,7 +554,7 @@ static RwStream *SkinAtomicRead(RwStream *stream, RwInt32 binaryLength, void *ob
 
         numVertices = RpGeometryGetNumVertices(geometry);
 
-        skin = SkinCreate(numVertices, numBones, numBones, rpSKINMAXWEIGHTS, NULL, NULL, NULL);
+        skin = func_00373708(numVertices, numBones, numBones, rpSKINMAXWEIGHTS, NULL, NULL, NULL);
 
         if (!RwStreamSkip(stream, sizeof(RwInt32)))
             return NULL;
@@ -467,12 +591,144 @@ static RwStream *SkinAtomicRead(RwStream *stream, RwInt32 binaryLength, void *ob
     return stream;
 }
 
-extern RwStream *SkinAtomicWrite(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offsetInObject,
-                                 RwInt32 sizeInObject);
+RwStream *SkinAtomicWrite(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offsetInObject,
+                          RwInt32 sizeInObject)
+{
+    return stream;
+}
 
-extern RwInt32 SkinAtomicGetSize(const void *object, RwInt32 offsetInObject, RwInt32 sizeInObject);
+RwInt32 SkinAtomicGetSize(const void *object, RwInt32 offsetInObject, RwInt32 sizeInObject)
+{
+    return 0;
+}
+
+RwBool RpSkinPluginAttach(void)
+{
+    D_006011C0.engineOffset = RwEngineRegisterPlugin(0, rwID_SKINPLUGIN, SkinOpen, func_00374AC8);
+
+    D_006011C0.atomicOffset = RpAtomicRegisterPlugin(sizeof(SkinAtomicData), rwID_SKINPLUGIN, SkinAtomicConstructor,
+                                                         SkinAtomicDestructor, SkinAtomicCopy);
+
+    RpAtomicRegisterPluginStream(rwID_SKINPLUGIN, func_003742A0, SkinAtomicWrite, SkinAtomicGetSize);
+
+    RpAtomicSetStreamAlwaysCallBack(rwID_SKINPLUGIN, func_00374C20);
+
+    RpAtomicSetStreamRightsCallBack(rwID_SKINPLUGIN, func_00374CF0);
+
+    D_006011C0.geometryOffset = RpGeometryRegisterPlugin(sizeof(RpSkin *), rwID_SKINPLUGIN, SkinGeometryConstructor,
+                                                             SkinGeometryDestructor, SkinGeometryCopy);
+
+    RpGeometryRegisterPluginStream(rwID_SKINPLUGIN, func_00373E30, func_00373D00, SkinGeometrySize);
+
+    return TRUE;
+}
+
+void RpSkinSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
+{
+    D_00667B34 = blockSize;
+    D_00667B38 = numBlocksToPrealloc;
+}
+
+RpAtomic *RpSkinAtomicSetHAnimHierarchy(RpAtomic *atomic, RpHAnimHierarchy *hierarchy)
+{
+    RPSKINATOMICGETDATA(atomic)->hierarchy = hierarchy;
+    return atomic;
+}
+
+RpHAnimHierarchy *RpSkinAtomicGetHAnimHierarchy(const RpAtomic *atomic)
+{
+    return RPSKINATOMICGETCONSTDATA(atomic)->hierarchy;
+}
+
+RpGeometry *RpSkinGeometrySetSkin(RpGeometry *geometry, RpSkin *skin)
+{
+    RpSkin *oldSkin = *RPSKINGEOMETRYGETDATA(geometry);
+
+    if (skin != oldSkin)
+    {
+        if (oldSkin)
+        {
+            _rpSkinDeinitialize(geometry);
+        }
+
+        *RPSKINGEOMETRYGETDATA(geometry) = skin;
+        if (skin && !func_00374E30(geometry))
+        {
+            return NULL;
+        }
+    }
+
+    return geometry;
+}
+
+RpSkin *RpSkinGeometryGetSkin(RpGeometry *geometry)
+{
+    return *RPSKINGEOMETRYGETDATA(geometry);
+}
+
+RpSkin *RpSkinCreate(RwUInt32 numVertices, RwUInt32 numBones, RwMatrixWeights *vertexWeights,
+                     RwUInt32 *vertexIndices, RwMatrix *inverseMatrices)
+{
+    return func_00373708(numVertices, numBones, 0, 0, vertexWeights, vertexIndices, inverseMatrices);
+}
+
+RpSkin *RpSkinDestroy(RpSkin *skin)
+{
+    if (skin->unaligned)
+    {
+        RwFree(skin->unaligned);
+    }
+
+    _rpSkinSplitDataDestroy(skin);
+    RWSRCGLOBAL(memoryFree)(D_006011C0.freeList, skin);
+    return NULL;
+}
+
+RwUInt32 RpSkinGetNumBones(RpSkin *skin)
+{
+    return skin->boneData.numBones;
+}
+
+const RwMatrixWeights *RpSkinGetVertexBoneWeights(RpSkin *skin)
+{
+    return skin->vertexMaps.matrixWeights;
+}
+
+const RwUInt32 *RpSkinGetVertexBoneIndices(RpSkin *skin)
+{
+    return skin->vertexMaps.matrixIndices;
+}
+
+const RwMatrix *RpSkinGetSkinToBoneMatrices(RpSkin *skin)
+{
+    return skin->boneData.invBoneToSkinMat;
+}
+
+RwBool RpSkinIsSplit(RpSkin *skin)
+{
+    return skin->skinSplitData.numMeshes > 0;
+}
 
 RpAtomic *RpSkinAtomicSetType(RpAtomic *atomic, RpSkinType type)
 {
     return SkinAtomicAttachBestPipeForAttachedPlugins(atomic, type);
+}
+
+RpSkinType RpSkinAtomicGetType(RpAtomic *atomic)
+{
+    RxPipeline *pipeline = atomic->pipeline;
+
+    RpSkinType type = rpNASKINTYPE;
+
+    if (pipeline->pluginId == rwID_SKINPLUGIN)
+    {
+        type = (RpSkinType)pipeline->pluginData;
+    }
+
+    return type;
+}
+
+RwMatrix *_rpSkinGetAlignedMatrixCache(void)
+{
+    return D_006011C0.alignedMatrixCache;
 }

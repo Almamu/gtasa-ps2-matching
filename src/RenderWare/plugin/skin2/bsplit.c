@@ -1,4 +1,140 @@
-/* The file's RCS id, which the exe holds with these bytes */
-static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/plugin/skin2/bsplit.c#1 $";
+#include <string.h>
 
-/* The PS2 split-data routines are implemented in rpskinapi.c. */
+#include "bsplit.h"
+
+/* The PS2 executable keeps no RCS id for the skin plugin's files: the strings went with the asserts */
+
+RwUInt8 *_rpSkinGetMeshBoneRemapIndices(RpSkin *skin)
+{
+    return skin->skinSplitData.matrixRemapIndices;
+}
+
+RwUInt8 *_rpSkinGetMeshBoneRLECount(RpSkin *skin)
+{
+    return skin->skinSplitData.meshRLECount;
+}
+
+RwUInt8 *_rpSkinGetMeshBoneRLE(RpSkin *skin)
+{
+    return skin->skinSplitData.meshRLE;
+}
+
+RpSkin *_rpSkinSplitDataCreate(RpSkin *skin, RwUInt32 boneLimit, RwUInt32 numMatrices, RwUInt32 numMeshes,
+                                    RwUInt32 numRLE)
+{
+    SkinSplitData *skinSplitData;
+    RwUInt32 size;
+    RwUInt32 meshBytes;
+    RwUInt8 *meshRLECount;
+
+    skinSplitData = &skin->skinSplitData;
+
+    _rpSkinSplitDataDestroy(skin);
+
+    /* one buffer: the matrix remap indices, then two bytes per mesh (the RLE counts) and two per RLE entry */
+    meshBytes = numMeshes * 2;
+    size = numMatrices + meshBytes + numRLE * 2;
+    skinSplitData->matrixRemapIndices = (RwUInt8 *)RwMalloc(size, rwID_SKINPLUGIN | rwMEMHINTDUR_EVENT);
+    if (skinSplitData->matrixRemapIndices == NULL)
+        return NULL;
+
+    memset(skinSplitData->matrixRemapIndices, 0, size);
+
+    meshRLECount = &skinSplitData->matrixRemapIndices[numMatrices];
+    skinSplitData->boneLimit = boneLimit;
+    skinSplitData->numMeshes = numMeshes;
+    skinSplitData->numRLE = numRLE;
+    skinSplitData->meshRLECount = meshRLECount;
+    skinSplitData->meshRLE = &meshRLECount[meshBytes];
+
+    return skin;
+}
+
+RwBool _rpSkinSplitDataDestroy(RpSkin *skin)
+{
+    SkinSplitData *skinSplitData = &skin->skinSplitData;
+
+    if (skinSplitData->matrixRemapIndices)
+    {
+        RwFree(skinSplitData->matrixRemapIndices);
+    }
+
+    skinSplitData->boneLimit = 0;
+    skinSplitData->numMeshes = 0;
+    skinSplitData->numRLE = 0;
+    skinSplitData->matrixRemapIndices = NULL;
+    skinSplitData->meshRLECount = NULL;
+    skinSplitData->meshRLE = NULL;
+    return TRUE;
+}
+
+RwStream *_rpSkinSplitDataStreamWrite(RwStream *stream, const RpSkin *skin)
+{
+    RwInt32 streamSize;
+    const SkinSplitData *skinSplitData;
+
+    skinSplitData = &skin->skinSplitData;
+
+    if (!func_00332F40(stream, (const RwInt32 *)&skinSplitData->boneLimit, sizeof(RwInt32)))
+        return NULL;
+
+    if (!func_00332F40(stream, (const RwInt32 *)&skinSplitData->numMeshes, sizeof(RwInt32)))
+        return NULL;
+
+    if (!func_00332F40(stream, (const RwInt32 *)&skinSplitData->numRLE, sizeof(RwInt32)))
+        return NULL;
+
+    if (skin->skinSplitData.numMeshes != 0)
+    {
+        streamSize = skin->boneData.numBones + skinSplitData->numMeshes * 2 + skinSplitData->numRLE * 2;
+        if (!RwStreamWrite(stream, skinSplitData->matrixRemapIndices, streamSize))
+            return NULL;
+    }
+
+    return stream;
+}
+
+RwStream *_rpSkinSplitDataStreamRead(RwStream *stream, RpSkin *skin)
+{
+    RwInt32 streamSize, numMeshes, numRLE, boneLimit;
+    SkinSplitData *skinSplitData;
+
+    skinSplitData = &skin->skinSplitData;
+
+    if (!RwStreamReadInt32(stream, &boneLimit, sizeof(RwInt32)))
+        return NULL;
+
+    if (!RwStreamReadInt32(stream, &numMeshes, sizeof(RwInt32)))
+        return NULL;
+
+    if (!RwStreamReadInt32(stream, &numRLE, sizeof(RwInt32)))
+        return NULL;
+
+    if (numMeshes > 0)
+    {
+        if (!_rpSkinSplitDataCreate(skin, boneLimit, skin->boneData.numBones, numMeshes, numRLE))
+            return NULL;
+
+        streamSize = skin->boneData.numBones + skinSplitData->numMeshes * 2 + skinSplitData->numRLE * 2;
+        if (!RwStreamRead(stream, skinSplitData->matrixRemapIndices, streamSize))
+        {
+            /* The failed read frees the embedded split-data address (0x00373478). */
+            RwFree(skinSplitData);
+            return NULL;
+        }
+    }
+
+    return stream;
+}
+
+RwInt32 _rpSkinSplitDataStreamGetSize(const RpSkin *skin)
+{
+    RwUInt32 streamSize;
+
+    streamSize = sizeof(RwInt32) * 3; /* the split data's three ints */
+
+    if (skin->skinSplitData.numMeshes != 0)
+        streamSize += skin->boneData.numBones + skin->skinSplitData.numMeshes * 2 + skin->skinSplitData.numRLE * 2;
+
+    return streamSize;
+}

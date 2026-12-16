@@ -1,0 +1,12 @@
+src: src/RenderWare/plugin/skin2/bsplit.c
+compiler: ee-gcc2.95.3-136
+flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs
+matched:
+- _rpSkinGetMeshBoneRLE
+- _rpSkinGetMeshBoneRLECount
+- _rpSkinGetMeshBoneRemapIndices
+- _rpSkinSplitDataCreate
+- _rpSkinSplitDataDestroy
+- _rpSkinSplitDataStreamGetSize
+- _rpSkinSplitDataStreamRead
+- _rpSkinSplitDataStreamWrite
