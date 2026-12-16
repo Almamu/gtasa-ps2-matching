@@ -430,6 +430,7 @@ def gcc_split_small_data(obj: Object, symtab_index: int, section_symbols: dict[i
 GCC_NAMED_SDATA = re.compile(r'^\t\.section\s+\.sdata\.([A-Za-z0-9_.$]+),"aw",@progbits$')
 GCC_SECTION_CHANGE = re.compile(r"^\s*\.(section|text|data|rdata|sdata|bss|sbss|previous|subsection)\b")
 GCC_ALIGN = re.compile(r"^\s*\.align\s+(\d+)\s*$")
+GCC_LABEL = re.compile(r"^([A-Za-z0-9_.$]+):$")
 GCC_POOL_START = 16  # the small-data pool's start after the variables: past any alignment it has inside
 
 
@@ -439,12 +440,16 @@ def gcc_small_data_asm(text: str) -> tuple[str, dict | None]:
     variable with lui and a %lo instead of the $gp-relative access the game's code has (its RenderWare was built
     without -fdata-sections, a file's small data in one `.sdata`). Put them in `.sdata` for the assembler, the
     variables in subsection 0 and the anonymous pool (short strings and literals, plain `.sdata`) in subsection 1,
-    so that `gcc_split_named_small_data` can give each variable its section back. Returns the new text and each
-    variable's and the pool's alignment (None: nothing to do)."""
+    so that `gcc_split_named_small_data` can give each variable its section back. A function's static is named
+    apart from its section (`testFrame.87` in `.sdata.testFrame`): the variables go by the label each section
+    defines. Returns the new text, each variable's and the pool's alignment and each variable's section name (None:
+    nothing to do)."""
     lines = text.split("\n")
     if not any(GCC_NAMED_SDATA.match(line) for line in lines):
         return text, None
     variables: dict[str, int] = {}
+    sections: dict[str, str] = {}  # a variable's section name, where it isn't the variable's
+    labelled = set()  # the variables whose label has been seen
     pool = 0
     current = None  # a variable's name, "" for the pool, None elsewhere
     out = []
@@ -455,6 +460,14 @@ def gcc_small_data_asm(text: str) -> tuple[str, dict | None]:
             variables.setdefault(current, 1)
             out += ["\t.section\t.sdata", "\t.subsection\t0"]
             continue
+        label = GCC_LABEL.match(line)
+        if label and current and current not in labelled:
+            if label.group(1) != current:
+                # the section's variable is a function's static: it goes by its own name
+                variables[label.group(1)] = variables.pop(current)
+                sections[label.group(1)] = current
+                current = label.group(1)
+            labelled.add(current)
         if line.strip() == ".sdata":
             out += ["\t.section\t.sdata", "\t.subsection\t1"]
             if current != "" and not pool:
@@ -471,7 +484,7 @@ def gcc_small_data_asm(text: str) -> tuple[str, dict | None]:
             else:
                 pool = max(pool, 1 << int(align.group(1)))
         out.append(line)
-    return "\n".join(out), {"variables": variables, "pool": pool}
+    return "\n".join(out), {"variables": variables, "pool": pool, "sections": sections}
 
 
 def gcc_split_named_small_data(path: Path, layout: dict) -> None:
@@ -590,7 +603,7 @@ def gcc_split_named_small_data(path: Path, layout: dict) -> None:
     for value, size, _, name, _, offset in pieces:
         section = pool.copy()
         section[0] = len(names)
-        names += f".sdata.{name}".encode() + b"\0"
+        names += f".sdata.{layout.get('sections', {}).get(name, name)}".encode() + b"\0"
         section[4], section[5], section[8] = pool[4] + value, size, layout["variables"][name]
         piece_sections.append(len(obj.sections))
         obj.sections.append(section)
