@@ -476,7 +476,12 @@ extern sceGsDBuffDc D_008299A0; // the double buffer at the start of skygraphics
 // the TEX1 value and the MIPTBP base are the game's then (0x003694A0, 0x003694BC).
 // The GIF tag's NREG and TEX0's register number go through tmp1, as the bridges' macros do: the game makes them in
 // $a0 (0x003693B8, 0x00369434), apart from the quadword's register.
-// Near miss (130/145 words): the cache-enabled MIPTBP sums' registers differ (0x003694D8-0x00369518).
+// The cache-enabled MIPTBP values are one variable, set and offset in two statements, and the two quadwords share an
+// ltmp, as the else arm's do: the game keeps the values apart from the quadwords' temporaries, in the register after
+// theirs (0x003694E0). The first is written MSB first: the game loads that one's MSB into the register after the
+// 0x34/0x35 choice's (0x003694D8), the second's into the one before (0x00369514); the source's actual difference
+// between the two isn't known.
+// Near miss (144/145 words): the first sum's or takes the LSB as its first operand in the game (0x003694F0).
 // Not matched yet (#1109):
 extern "C" void func_00369368()
 {
@@ -529,18 +534,17 @@ extern "C" void func_00369368()
         }
         if (D_00601180.enabled)
         {
-            {
-                RwUInt128 ltmp;
-                u_long mipTbp1 = ((u_long)ext->miptbp1Lsb | ((u_long)ext->miptbp1Msb << 32)) + tmp;
-                MAKE128(ltmp, context2 ? 0x35 : 0x34, mipTbp1);
-                ADD_TO_PKT(ltmp);
-            }
-            {
-                RwUInt128 ltmp;
-                u_long mipTbp2 = ((u_long)ext->miptbp2Lsb | ((u_long)ext->miptbp2Msb << 32)) + tmp;
-                MAKE128(ltmp, context2 ? 0x37 : 0x36, mipTbp2);
-                ADD_TO_PKT(ltmp);
-            }
+            RwUInt128 ltmp;
+            u_long mipTbp;
+
+            mipTbp = ((u_long)ext->miptbp1Msb << 32) | (u_long)ext->miptbp1Lsb;
+            mipTbp += tmp;
+            MAKE128(ltmp, context2 ? 0x35 : 0x34, mipTbp);
+            ADD_TO_PKT(ltmp);
+            mipTbp = (u_long)ext->miptbp2Lsb | ((u_long)ext->miptbp2Msb << 32);
+            mipTbp += tmp;
+            MAKE128(ltmp, context2 ? 0x37 : 0x36, mipTbp);
+            ADD_TO_PKT(ltmp);
         }
         else
         {
