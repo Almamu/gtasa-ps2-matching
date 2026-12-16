@@ -1212,7 +1212,6 @@ void CMenuManager::PrintRadioStationList()
 
 // PC only: Android's is empty. The current category's stats scroll up the screen (m_field0 picks the way, m_field4
 // the speed) and fade in and out at the edges, with the criminal rating above them
-#pragma opt_loop_invariants off  // the PS2 works out the lines' wrap in the loops (0x235FD0)
 void CMenuManager::PrintStats()
 {
     static uint8 OldStatCategory = 15;
@@ -1305,7 +1304,6 @@ void CMenuManager::PrintStats()
     CFont::PrintString(StretchX(STATS_X), StretchY(40.0f), gGxtString);
     CFont::PrintString(StretchX(STATS_X), StretchY(57.0f), RatingNumber);
 }
-#pragma opt_loop_invariants reset
 
 // The PS2's (0x236760, invented name): the gallery. Outside its options (InOptionsMenu) the number of photos on the
 // card, or why there are none; inside them the photo picked (CurrentGallerySelected, past the gallery file's EMPTY
