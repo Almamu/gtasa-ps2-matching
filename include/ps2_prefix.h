@@ -17,6 +17,10 @@
    function's static object (CAEGlobalWeaponAudioEntity::ServiceAmbientGunFire's CPhysical, 598490) included */
 #pragma no_static_dtors on
 
+/* and without run-time type information: every vtable's first word is 0 where Metrowerks puts the class's
+   __RTTI__ descriptor (__vt__14CAEAudioEntity at 663050), and the game has no descriptors */
+#pragma RTTI off
+
 /* the EE's quadwords as CodeWarrior's own PS2 prefix (PREFIX_PS2.h) types them for the SDK's headers, whose
    eetypes.h has them only for gcc */
 typedef signed __int128 long128;
