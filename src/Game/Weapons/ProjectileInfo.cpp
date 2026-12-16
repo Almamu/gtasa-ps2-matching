@@ -336,12 +336,10 @@ bool CProjectileInfo::AddProjectile(CEntity *pEntProjOwner, eWeaponType ProjType
         {
             RwV3d offset = {0.0f, 0.0f, 0.0f};
             RwMatrix *pParentMat = ms_apProjectile[i]->GetRwMatrix();
-            if (pParentMat)
-            {
-                gaProjectileInfo[i].m_fxSystem = g_fxMan.CreateFxSystem("teargasAD", &offset, pParentMat, false);
-                if (gaProjectileInfo[i].m_fxSystem)
-                    gaProjectileInfo[i].m_fxSystem->Play();
-            }
+            // no test of the matrix on the PS2: CreateFxSystem straight after GetRwMatrix (0x130FB0)
+            gaProjectileInfo[i].m_fxSystem = g_fxMan.CreateFxSystem("teargasAD", &offset, pParentMat, false);
+            if (gaProjectileInfo[i].m_fxSystem)
+                gaProjectileInfo[i].m_fxSystem->Play();
         }
 
         CPhysical *physical = ms_apProjectile[i];

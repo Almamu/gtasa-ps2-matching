@@ -677,9 +677,10 @@ void __stdcall EmptyPlayerPedFunction(int unused) // real name unknown: an empty
 {
 }
 
-// Near-miss: the game's branch layout differs in places: some delay slots stay empty (the RunStop1 SetFlag after the
-// time test), and each inlined GetPadFromPlayer keeps the `1` it copies into the bnez's delay slot ahead of the bne
-// (1a2464), as -O4,p's 8-byte branch target alignment does, though the rest of the function isn't padded
+// The turn anims' speeds take CMaths::Abs, not fabsf: its asm volatile, ending the left turn's arm (which jumps over the
+// right turn's), puts Metrowerks in the mode where it moves nothing into a delay slot, only copies a branch target's
+// first instruction there and leaves the original (each inlined GetPadFromPlayer's `1`, 1a2468; the fall-through slots
+// left empty, 1a2350)
 void CPlayerPed::SetRealMoveAnim()
 {
     CAnimBlendAssociation *pWalk = RpAnimBlendClumpGetAssociation((RpClump *)m_pRwObject, ANIM_STD_WALK);
@@ -746,7 +747,7 @@ void CPlayerPed::SetRealMoveAnim()
                 if (pLeft == NULL || pLeft->GetBlendDelta() < 0.0f ||
                     (pLeft->GetBlendAmount() < 1.0f && pLeft->GetBlendDelta() <= 0.0f))
                     pLeft = CAnimManager::BlendAnimation((RpClump *)m_pRwObject, ANIM_STD_PED, ANIM_STD_TURN_L, 16.0f);
-                pLeft->SetSpeed(fabsf(GetPadFromPlayer()->AimWeaponLeftRight(NULL)) *
+                pLeft->SetSpeed(CMaths::Abs(GetPadFromPlayer()->AimWeaponLeftRight(NULL)) *
                                 PLAYER_TURN_ON_SPOT_ANIM_SPEED_MULT / PAD_STICK_RANGE);
             }
             else
@@ -754,7 +755,7 @@ void CPlayerPed::SetRealMoveAnim()
                 if (pRight == NULL || pRight->GetBlendDelta() < 0.0f ||
                     (pRight->GetBlendAmount() < 1.0f && pRight->GetBlendDelta() <= 0.0f))
                     pRight = CAnimManager::BlendAnimation((RpClump *)m_pRwObject, ANIM_STD_PED, ANIM_STD_TURN_R, 16.0f);
-                pRight->SetSpeed(fabsf(GetPadFromPlayer()->AimWeaponLeftRight(NULL)) *
+                pRight->SetSpeed(CMaths::Abs(GetPadFromPlayer()->AimWeaponLeftRight(NULL)) *
                                  PLAYER_TURN_ON_SPOT_ANIM_SPEED_MULT / PAD_STICK_RANGE);
             }
 
@@ -779,6 +780,10 @@ void CPlayerPed::SetRealMoveAnim()
                         CAnimManager::BlendAnimation((RpClump *)m_pRwObject, ANIM_STD_PED, ANIM_STD_IDLE_TIRED, 4.0f);
                 pIdleTired->SetFlag(ABA_FLAG_ISPLAYING);
             }
+            // a test of the frame counter whose arm compiles to nothing (1a28b0): what the original did there is
+            // unknown; TODO(#1479): a dead store stands in for it
+            else if ((CTimer::m_FrameCounter & 3) == 0)
+                pIdleTired = NULL;
         }
         else if (pIdleTired && pIdleTired->GetBlendAmount() > 0.0f && pIdleTired->GetBlendDelta() >= 0.0f)
         {
@@ -808,7 +813,9 @@ void CPlayerPed::SetRealMoveAnim()
             delete pIdle;
             if (pIdleTired)
                 pIdleTired->SetBlendDelta(-4.0f);
-            delete pSprint;
+            // tested before the delete's own test (1a29a0)
+            if (pSprint)
+                delete pSprint;
             pSprint = NULL;
             m_eMoveState = PEDMOVE_WALK;
         }
