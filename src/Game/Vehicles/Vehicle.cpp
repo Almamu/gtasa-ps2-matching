@@ -2413,9 +2413,10 @@ float CVehicle::HeightAboveCeiling(float Height, eFlightModel nType)
 // The PS2's (0x16c9f0): two early returns; HeightAboveCeiling inlined; no GetCarGunUpDown pitch override for the
 // planes; the RC plane's lift is CVector(0, 0, 1) * 0.5f * gravity; the roll and wing lift products take the
 // handling's multiplier first; the helicopter's minimum tilt divides by 0.25f; each damping term is worked out in three
-// statements.
-// Not matched yet: every instruction is in place but the float registers the four control parameters live in (the
-// game keeps yaw, pitch, roll and throttle in f21, f20, f25 and f24; this gives f22, f21, f20 and f25)
+// statements; the rotor cases have no fThrottleMult (their thrust lands in fThrottleControl's register, f24, 0x16e55c
+// and 0x16eb4c); the pitch term reuses fSideSlipAngle (the game keeps both in one register, f1 at 0x16deb4).
+// Not matched yet: 25 instructions in the stall and lift section (0x16df8c-0x16e0e8) give the angle of attack f0 and
+// the temporaries round it f1, where the game has them the other way round
 void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitchControl, float fRollControl,
                              float fThrottleControl)
 {
@@ -2553,18 +2554,15 @@ void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitch
             if (fForwardSpd > 0.0f && pFlyingHandling->fThrustFallOff < 1.0f)
             {
                 if (pFlyingHandling->fThrustFallOff >= 0.0f)
-                {
-                    float fForwardSpeedDelta = fForwardSpd - pFlyingHandling->fThrustFallOff;
-                    fThrottleControl *= MAX(0.0f, 1.0f - 0.65f * fForwardSpeedDelta * fForwardSpeedDelta);
-                }
+                    fThrottleControl *= MAX(0.0f, 1.0f - 0.65f * (fForwardSpd - pFlyingHandling->fThrustFallOff) *
+                                                             (fForwardSpd - pFlyingHandling->fThrustFallOff));
                 else
-                {
-                    float fForwardSpeedDelta = fForwardSpd + pFlyingHandling->fThrustFallOff;
-                    fThrottleControl *= MAX(0.0f, 1.0f - 3.0f * fForwardSpeedDelta * fForwardSpeedDelta);
-                }
+                    fThrottleControl *= MAX(0.0f, 1.0f - 3.0f * (fForwardSpd + pFlyingHandling->fThrustFallOff) *
+                                                             (fForwardSpd + pFlyingHandling->fThrustFallOff));
             }
         }
-        else if (fThrottleControl < 0.0f && DotProduct(GetMatrix().GetForward(), m_vecMoveSpeed) < 0.02f)
+        // GetMoveSpeed(), not the member: the game multiplies the y terms first (0x16d64c)
+        else if (fThrottleControl < 0.0f && DotProduct(GetMatrix().GetForward(), GetMoveSpeed()) < 0.02f)
             fThrottleControl = pFlyingHandling->fThrust * MIN(0.0f, fThrottleControl - 7.76f * fForwardSpd);
         else
             fThrottleControl = 0.0f;
@@ -2637,17 +2635,18 @@ void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitch
 
         vecRudderForce = GetMatrix().GetUp();
         // Android's one statement: libGTASA's columns for 3839 are its text's (a separate `*= -1.0f`, same code)
-        float fAngleOfAttack = -1.0f * DotProduct(GetSpeed(vecTailOffset), GetMatrix().GetUp());
+        fSideSlipAngle = -1.0f * DotProduct(GetSpeed(vecTailOffset), GetMatrix().GetUp());
         // A unary minus on the pitch term: the line table has fPitchMult's load (col 40) and its multiplies before the
         // operator (col 77, folded into the vsub) and fPitchStabilise (col 96) after it, and the original computes
         // stabilise minus pitch.
         vecRudderForce *= (pFlyingHandling->fPitchMult * fPitchControl * fForwardSpd +
-                           pFlyingHandling->fPitchStabilise * fAngleOfAttack * CMaths::Abs(fAngleOfAttack)) *
+                           pFlyingHandling->fPitchStabilise * fSideSlipAngle * CMaths::Abs(fSideSlipAngle)) *
                           m_fTurnMass * CTimer::GetTimeStep();
         ApplyTurnForce(vecRudderForce, vecTailOffset + vecCOM);
 
         // PC's angle has the other sign (times -1 after the arcsine), so the stall test and the lift's term turn round
-        fAngleOfAttack = DotProduct(vecAirSpeed, GetMatrix().GetUp()) / CMaths::Max(0.01f, vecAirSpeed.Magnitude());
+        float fAngleOfAttack =
+            DotProduct(vecAirSpeed, GetMatrix().GetUp()) / CMaths::Max(0.01f, vecAirSpeed.Magnitude());
         // libGTASA's 3847 is one expression with no bracket round the Min call
         fAngleOfAttack = CMaths::ASin(CMaths::Max(-1.0f, CMaths::Min(1.0f, fAngleOfAttack)));
         fAngleOfAttack *= -1.0f;
@@ -2685,7 +2684,7 @@ void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitch
         m_vecMoveSpeed.y *= fMoveResistance;
         m_vecMoveSpeed.z *= fMoveResistance;
 
-        float fSpeedThroRotor, fThrottleMult;
+        float fSpeedThroRotor;
         if (nType == FLIGHTMODEL_AUTOGYRO)
         {
             fSpeedThroRotor = DotProduct(vecAirSpeed, GetMatrix().GetForward());
@@ -2696,13 +2695,13 @@ void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitch
                     fThrottleControl = (pPad->GetAccelerate() - pPad->GetBrake()) / 255.0f;
             }
             if (fSpeedThroRotor > 0.0f || fThrottleControl > 0.0f)
-                fThrottleMult =
+                fThrottleControl =
                     pFlyingHandling->fThrust * (fThrottleControl - pFlyingHandling->fThrustFallOff * fSpeedThroRotor);
             else
-                fThrottleMult =
+                fThrottleControl =
                     pFlyingHandling->fThrust *
-                    MIN(0.0f, fThrottleControl - fSpeedThroRotor * pFlyingHandling->fThrustFallOff * 8.0f);
-            ApplyMoveForce(GetMatrix().GetForward() * fThrottleMult * m_fMass * CTimer::GetTimeStep());
+                    MIN(0.0f, fThrottleControl - pFlyingHandling->fThrustFallOff * 8.0f * fSpeedThroRotor);
+            ApplyMoveForce(GetMatrix().GetForward() * fThrottleControl * m_fMass * CTimer::GetTimeStep());
 
             CVector vecRotorUp = GetMatrix().GetUp() - AUTOGYRO_ROTORTILT_ANGLE * GetMatrix().GetForward();
             vecRotorUp.Normalise();
@@ -2761,15 +2760,15 @@ void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitch
                 }
             }
 
-            fThrottleMult = fThrottleControl * pFlyingHandling->fThrust + 0.45f;
+            fThrottleControl = pFlyingHandling->fThrust * fThrottleControl + 0.45f;
             // one product, the mass and time step last (arm64 loads m_fMass after the subtraction); the columns (the
             // subtraction at 51, m_fMass at 93) suggest more text before it: unconfirmed
             ApplyMoveForce(CVector(0.0f, 0.0f, 1.0f) * (0.5f - m_vecMoveSpeed.z) * PHYSICAL_GRAVITY * m_fMass *
                            CTimer::GetTimeStep());
-            fThrottleMult -= fSpeedThroRotor * pFlyingHandling->fThrustFallOff;
+            fThrottleControl -= pFlyingHandling->fThrustFallOff * fSpeedThroRotor;
             if (HeightAboveCeiling(GetPosition().z, nType) > 0.0f)
-                fThrottleMult *= 10.0f / (HeightAboveCeiling(GetPosition().z, nType) + 10.0f);
-            ApplyMoveForce(vecLift * PHYSICAL_GRAVITY * fThrottleMult * m_fMass * CTimer::GetTimeStep());
+                fThrottleControl *= 10.0f / (HeightAboveCeiling(GetPosition().z, nType) + 10.0f);
+            ApplyMoveForce(vecLift * PHYSICAL_GRAVITY * fThrottleControl * m_fMass * CTimer::GetTimeStep());
         }
 
         float fForceOffset = 0.0f;
@@ -3553,8 +3552,10 @@ void CVehicle::ProcessBoatControl(tBoatHandlingData *pBoatHandling, float &fPrev
                     {
                         if (GetStatus() == STATUS_PLAYER)
                         {
-                            bool32 bSpecialCameraMode = false;
-                            if (TheCamera.Cams[TheCamera.ActiveCam].Mode != CCam::MODE_TOPDOWN &&
+                            // a bool (true is `daddiu fp, zero, 1`, 0x17272c), set for the top-down camera or
+                            // Obbe's: the game's beq on Mode == 1 goes to the assignment (0x172710)
+                            bool bSpecialCameraMode = false;
+                            if (TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_TOPDOWN ||
                                 TheCamera.WhoIsInControlOfTheCamera == OBBE_CAM_CONTROL)
                                 bSpecialCameraMode = true;
                             CVector vecWakeOffset = GetColModel().GetBoundBoxMin();

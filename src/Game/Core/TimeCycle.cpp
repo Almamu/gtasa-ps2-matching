@@ -478,6 +478,9 @@ float CTimeCycle::GetAmbientBlue_Obj()
 // declares and never uses: cl folds each product away and keeps the assignment, a member copied onto itself in memory,
 // which is what the original has there (docs/symptoms/2026-11-13-0504-a-member-copied-onto-itself-is-a-product-with-a-constant-one.md)
 // On the PS2 the ambient ones have their lowest bit cleared too (27a208) and the sky ones fold away entirely.
+// Not matched yet: register allocation in two places, the stored value's index and the clock's hours and minutes
+// (278df8: the game has the minutes in v1, this the index) and the six ambient truncations (27a3ec on: the game
+// converts in f0 with the hoisted 1.0f / 255.0f in f1, this the other way round)
 void CTimeCycle::CalcColoursForPoint(CVector Coors, CColourSet *pResult)
 {
     // in this order: the PS2's registers for them (TimeInt2 f20 up to WInt2 f23, 2785a8)
@@ -514,11 +517,11 @@ void CTimeCycle::CalcColoursForPoint(CVector Coors, CColourSet *pResult)
     // the hours first, as libGTASA's line 732 has them (the hours' convert at :26 before the first add at :55, then the
     // minutes and seconds): r15c gives libGTASA's code only with this order, and the minutes-first one gives other code
     // On the PS2 the quotients and the interpolation values worked out from them have their lowest bit cleared
-    // (NormalizeMultErr, 27843c on), and the table products are MultNorms (InterpColorInt and the like)
-    float TimeFloat = CMaths::Min(CClock::GetGameClockHours() +
-                                      CMaths::NormalizeMultErr(CClock::GetGameClockMinutes() / 60.0f) +
-                                      CMaths::NormalizeMultErr(CClock::GetGameClockSeconds() / 3600.0f),
-                                  23.999f);
+    // (NormalizeMultErr, 27843c on), and the table products are MultNorms (InterpColorInt and the like). The Min is a
+    // statement of its own: the sum lands in the seconds' register and stays there (add.s/min.s $f2, 2784d0)
+    float TimeFloat = CClock::GetGameClockHours() + CMaths::NormalizeMultErr(CClock::GetGameClockMinutes() / 60.0f) +
+                      CMaths::NormalizeMultErr(CClock::GetGameClockSeconds() / 3600.0f);
+    TimeFloat = CMaths::Min(TimeFloat, 23.999f);
 
     int32 nSample1, nSample2;
     for (nSample1 = 0; TimeFloat >= aTimeSamples[nSample1 + 1]; nSample1++)
@@ -852,8 +855,8 @@ void CTimeCycle::CalcColoursForPoint(CVector Coors, CColourSet *pResult)
     float AmbientMult = 1.0f;
     if (FrontEndMenuManager.m_field3c < 256.0f)
     {
-        float Fraction = FrontEndMenuManager.m_field3c / 256.0f;
-        AmbientMult = 0.2f + 0.8f * Fraction;
+        // one expression: with a Fraction local the 0.2f is loaded first and the product waits a cycle (27aa1c)
+        AmbientMult = 0.2f + 0.8f * (FrontEndMenuManager.m_field3c / 256.0f);
         m_CurrentColours.m_fAmbientRed *= AmbientMult;
         m_CurrentColours.m_fAmbientGreen *= AmbientMult;
         m_CurrentColours.m_fAmbientBlue *= AmbientMult;

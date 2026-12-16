@@ -98,6 +98,7 @@ matched:
 - PreRenderDriverAndPassengers__8CVehicleFv
 - PreRender__8CVehicleFv
 - ProcessBikeWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectoriffffcPfP11tWheelState17eBikeWheelSpecialUs
+- ProcessBoatControl__8CVehicleFP17tBoatHandlingDataRfbb
 - ProcessCarAlarm__8CVehicleFv
 - ProcessControlInputs__8CVehicleFUc
 - ProcessDelayedExplosion__8CVehicleFv
@@ -210,6 +211,12 @@ constants:
   ProcessBikeWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectoriffffcPfP11tWheelState17eBikeWheelSpecialUs+0x110: 0x0066B424
   ProcessBikeWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectoriffffcPfP11tWheelState17eBikeWheelSpecialUs+0x308: 0x00663984
   ProcessBikeWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectoriffffcPfP11tWheelState17eBikeWheelSpecialUs+0x46c: 0x0066394C
+  ProcessBoatControl__8CVehicleFP17tBoatHandlingDataRfbb+0xfc: 0x00663794
+  ProcessBoatControl__8CVehicleFP17tBoatHandlingDataRfbb+0x408: 0x0066379C
+  ProcessBoatControl__8CVehicleFP17tBoatHandlingDataRfbb+0x464: 0x006637A0
+  ProcessBoatControl__8CVehicleFP17tBoatHandlingDataRfbb+0xdc4: 0x006637A8
+  ProcessBoatControl__8CVehicleFP17tBoatHandlingDataRfbb+0x10f4: 0x006637B0
+  ProcessBoatControl__8CVehicleFP17tBoatHandlingDataRfbb+0x1814: 0x006637B8
   ProcessDelayedExplosion__8CVehicleFv+0x14: 0x00663760
   ProcessDrivingAnims__8CVehicleFP4CPedUc+0x64c: 0x00663720
   ProcessOpenDoor__8CVehicleFP4CPedUiUiUif+0xbc: 0x0064BD00
@@ -230,7 +237,6 @@ constants:
   TestBladeColData: 0x006974C0
   TestBladeColSphere: 0x006974E0
   UpdateTrailerLink__8CVehicleFbb+0x124: 0x00663990
-  UpdateWinch__8CVehicleFv+0x44: 0x006639A8
   __sinit_Vehicle.cpp+0x60: 0x00663264
   __sinit_Vehicle.cpp+0x6c: 0x00663268
   __sinit_Vehicle.cpp+0x78: 0x0066326C
@@ -279,13 +285,15 @@ shared:
   AddSingleWheelParticles__8CVehicleF11tWheelStateUiffP9CColPointP7CVectorfiUiPbUi+0x868: 0x00663308
   AddSingleWheelParticles__8CVehicleF11tWheelStateUiffP9CColPointP7CVectorfiUiPbUi+0xa98: 0x00663758
   AddWaterSplashParticles__8CVehicleFv+0x158: 0x006634A4
-  AddWaterSplashParticles__8CVehicleFv+0x334: 0x00663740
+  AddWaterSplashParticles__8CVehicleFv+0x334: 0x006637A4
   AddWheelDirtAndWater__8CVehicleFR9CColPointUiUcUc+0x298: 0x0066371C
   ApplyBoatWaterResistance__8CVehicleFP17tBoatHandlingDataf+0x2c: 0x0066351C
   CanPedEnterCar__8CVehicleCFv+0x7c: 0x00663854
   CanPedJumpOutCar__8CVehicleCFP4CPed+0x44: 0x0066353C
   DoHeadLightEffect__8CVehicleFiR7CMatrixUcUc+0x238: 0x00663574
   IsOnItsSide__8CVehicleCFv+0x18: 0x00663528
+  ProcessBoatControl__8CVehicleFP17tBoatHandlingDataRfbb+0xff8: 0x006637AC
+  ProcessBoatControl__8CVehicleFP17tBoatHandlingDataRfbb+0x10f0: 0x0066377C
   ProcessDrivingAnims__8CVehicleFP4CPedUc+0x5b8: 0x0066368C
   ScanAndMarkTargetForHeatSeekingMissile__8CVehicleFP7CEntity+0x1e4: 0x00663594
   SetTransmissionRotation__8CVehicleFP7RwFrameff7CVectorb+0xc8: 0x006632C0
@@ -306,8 +314,12 @@ copies:
     AddWheelDirtAndWater__8CVehicleFR9CColPointUiUcUc+0x298: 0x0066349C
   ProcessBikeWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectoriffffcPfP11tWheelState17eBikeWheelSpecialUs:
     AddSingleWheelParticles__8CVehicleF11tWheelStateUiffP9CColPointP7CVectorfiUiPbUi+0x56c: 0x0066395C
+  ProcessBoatControl__8CVehicleFP17tBoatHandlingDataRfbb:
+    AddSingleWheelParticles__8CVehicleF11tWheelStateUiffP9CColPointP7CVectorfiUiPbUi+0x4bc: 0x006637B4
+    CanPedJumpOutCar__8CVehicleCFP4CPed+0x140: 0x00663790
   UpdateWinch__8CVehicleFv:
     AddPassenger__8CVehicleFP4CPed+0x98: 0x006639A0
+    ProcessBoatControl__8CVehicleFP17tBoatHandlingDataRfbb+0xfc: 0x006639A8
   __sinit_Vehicle.cpp:
     IsOnItsSide__8CVehicleCFv+0x18: 0x006632A0
 borrows:
@@ -319,8 +331,6 @@ borrows:
     AddExhaustParticles__8CVehicleFv+0x4f8: 0x00663798
     AddSingleWheelParticles__8CVehicleF11tWheelStateUiffP9CColPointP7CVectorfiUiPbUi+0x270: 0x00663764
     AddSingleWheelParticles__8CVehicleF11tWheelStateUiffP9CColPointP7CVectorfiUiPbUi+0x4bc: 0x00663848
-  AddWaterSplashParticles__8CVehicleFv:
-    AddWaterSplashParticles__8CVehicleFv+0x334: 0x006637A4
   AddWheelDirtAndWater__8CVehicleFR9CColPointUiUcUc:
     AddWheelDirtAndWater__8CVehicleFR9CColPointUiUcUc+0x298: 0x006638D0
   ApplyBoatWaterResistance__8CVehicleFP17tBoatHandlingDataf:
@@ -341,6 +351,7 @@ borrows:
   DoBoatSplashes__8CVehicleFf:
     AddSingleWheelParticles__8CVehicleF11tWheelStateUiffP9CColPointP7CVectorfiUiPbUi+0x270: 0x0066364C
     AddSingleWheelParticles__8CVehicleF11tWheelStateUiffP9CColPointP7CVectorfiUiPbUi+0x358: 0x00663750
+    AddWaterSplashParticles__8CVehicleFv+0x334: 0x00663740
   DoHeadLightBeam__8CVehicleFiR7CMatrixUc:
     AddExhaustParticles__8CVehicleFv+0x4f8: 0x00663798
     AddSingleWheelParticles__8CVehicleF11tWheelStateUiffP9CColPointP7CVectorfiUiPbUi+0x270: 0x00663764
@@ -354,6 +365,11 @@ borrows:
     AddExhaustParticles__8CVehicleFv+0x290: 0x00663710
   ProcessBikeWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectoriffffcPfP11tWheelState17eBikeWheelSpecialUs:
     AddExhaustParticles__8CVehicleFv+0x4f8: 0x00663798
+  ProcessBoatControl__8CVehicleFP17tBoatHandlingDataRfbb:
+    AddExhaustParticles__8CVehicleFv+0x290: 0x00663710
+    AddExhaustParticles__8CVehicleFv+0x4f8: 0x00663798
+    AddSingleWheelParticles__8CVehicleF11tWheelStateUiffP9CColPointP7CVectorfiUiPbUi+0x270: 0x00663764
+    AddSingleWheelParticles__8CVehicleF11tWheelStateUiffP9CColPointP7CVectorfiUiPbUi+0x56c: 0x00663788
   ProcessOpenDoor__8CVehicleFP4CPedUiUiUif:
     AddExhaustParticles__8CVehicleFv+0x290: 0x00663710
     AddSingleWheelParticles__8CVehicleF11tWheelStateUiffP9CColPointP7CVectorfiUiPbUi+0x270: 0x0066364C
