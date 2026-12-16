@@ -22,7 +22,7 @@ typedef struct MpegPackHeader
     int hasSystemHeader;
 } MpegPackHeader;
 
-/* What _pes_packet (0x008967A8, name invented) reads of a PES packet: offsets in bits from the start of the data. */
+/* What _PES_packet (system_header.c) reads of a PES packet: offsets in bits from the start of the data. */
 typedef struct MpegPesPacket
 {
     unsigned long id;

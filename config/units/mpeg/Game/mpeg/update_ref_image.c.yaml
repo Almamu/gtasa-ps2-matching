@@ -1,2 +1,4 @@
 src: src/Game/mpeg/update_ref_image.c
 compiler: ee-gcc2.9-991111-01-dtls13010
+matched:
+- _updateRefImage

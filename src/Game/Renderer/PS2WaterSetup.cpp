@@ -1,4 +1,7 @@
 #include "Game/Maths/Vector.h"
+#include "PS2Im3D.h"
+#include "../Pipes/MBR/PS2BuildingBridge.h"
+#include <libgraph.h>
 
 union PS2WaterDmaPacket
 {
@@ -79,4 +82,34 @@ RwBool8 PS2WaterWriteSetupPacket()
         D_0066C270++;
     }
     return available;
+}
+
+extern RwInt32 D_00667D68; // the VU1 program, PS2WaterPacketBuffer.cpp's PS2WaterProgram
+
+// 0x003C5F20, name invented: the water material pipeline's bridge (ImmediateModePipelines_overlay.cpp's), the sprite
+// bridges' (SpritePipelinePS2.cpp) without a texture of its own
+RwBool PS2WaterBridgeCallBack(RxPS2AllPipeData *pData)
+{
+    PS2WaterWriteSetupPacket();
+    // alpha test: pass from 0x40 up, the rest only writes the frame buffer
+    RwUInt32 alphaTest = SCE_GS_SET_TEST(1, SCE_GS_ALPHA_GEQUAL, 0x40, SCE_GS_AFAIL_FB_ONLY, 0, 0, 0, 0);
+    skyTest_1 = (skyTest_1 & ~0xFFFF) | alphaTest;
+    // start the VIF uploads
+    RwUInt32 numInitialQW = 15;
+    RwUInt32 numExtraQW = 1;
+    func_0034E968(0, numInitialQW + 2 + numExtraQW);
+    if (numInitialQW)
+    {
+        RwUInt128 ltmp;
+        RwUInt64 tmp = (1 << 28) | (RwUInt64)numInitialQW;
+        MAKE128(ltmp, 0L, tmp);
+        ADD_TO_PKT(ltmp);
+    }
+    BuildingBridgeMaterial(pData);
+    BuildingBridgeClipping(pData);
+    pData->vu1CodeIndex = D_00667D68;
+    BuildingBridgeCode(pData);
+    RwResEntry *pEntry = *pData->cacheEntryRef;
+    ((PS2AllResEntryHeader *)(pEntry + 1))->clrCnt = 1;
+    return BuildingBridgeEnd(pData);
 }

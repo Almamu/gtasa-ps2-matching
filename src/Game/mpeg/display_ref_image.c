@@ -51,7 +51,9 @@ typedef struct MpegDisplayState
     int nextPtsState;
     char unknown10C[0x1C];
     int unknown128;
-    char unknown12C[0x708];
+    char unknown12C[0x58];
+    int pictureStructure;
+    char unknown188[0x6AC];
     int pictureOutput;
     char unknown838[0x30];
     sceMpeg *mpeg;
@@ -74,13 +76,17 @@ static inline u_long pictureFlags(MpegImage *image)
 }
 
 /* a decoded frame into the caller's buffer (RAW8 or RGB32), its PTS from the stream, or counted on from the last by
-   the default gap */
+   the default gap.
+   Not matched yet: libmpeg.a's output.o (the same code) rereads lastPts after __muldi3 and, after the counted PTS's
+   store, state->mpeg and the field count; it keeps pts in its own register and doesn't fold showCount & 1's mask out
+   of the rounding. This one keeps them all. */
 void _dispRefImage(MpegDisplayState *state, MpegImage *image, int frame)
 {
     char message[256];
-    long *pts = &state->mpeg->pts;
-    long *dts = &state->mpeg->dts;
-    u_long *flags = &state->mpeg->flags;
+    sceMpeg *mpeg = state->mpeg;
+    long *pts = &mpeg->pts;
+    long *dts = &mpeg->dts;
+    u_long *flags = &mpeg->flags;
     int fits;
 
     if (state->ptsGapSet)
@@ -91,7 +97,7 @@ void _dispRefImage(MpegDisplayState *state, MpegImage *image, int frame)
         {
             int showCount = state->showCount;
             int odd = showCount & 1;
-            int round = odd & state->fieldCount & 1 & state->ptsGap;
+            int round = odd & (state->fieldCount & 1) & (state->ptsGap & 1);
             state->mpeg->pts = state->lastPts + ((int)((state->ptsGap * showCount) >> 1) + round);
             if (odd & state->ptsGap)
                 state->fieldCount++;
@@ -109,8 +115,8 @@ void _dispRefImage(MpegDisplayState *state, MpegImage *image, int frame)
     *flags = pictureFlags(image);
     state->lastPts = state->mpeg->pts;
     state->showCount = _showCount[(state->mpeg->flags >> 5) & 15];
-    state->unknownE0 = image->unknown60;
-    state->unknownE4 = image->unknown64;
+    state->unknownE0 = image->unknown5C;
+    state->unknownE4 = image->unknown60;
     state->unknownC8[0] = image->unknown44[0];
     state->unknownC8[1] = image->unknown44[1];
     state->unknownC8[2] = image->unknown44[2];
@@ -133,6 +139,128 @@ void _dispRefImage(MpegDisplayState *state, MpegImage *image, int frame)
             _sceMpegCscStoreRefImage(state, image);
         else
             _cpr8(state, image);
+        if (state->outputState != 2)
+        {
+            state->outputState = 2;
+            state->outputFlags = state->unknown128;
+        }
+        state->pictureOutput = 1;
+    }
+}
+
+/* a decoded field pair into the caller's buffer, the first field's time stamps and flags in the decoder's, the second
+   field's in its 2nd ones; the field decoded first shown first.
+   Not matched yet (a draft from libmpeg.a's output.o): as _dispRefImage, and its pointers to the time stamps differ */
+void _dispRefImageField(MpegDisplayState *state, MpegImage *image, MpegImage *other, int frame)
+{
+    char message[256];
+    int topFirst = 0;
+    MpegImage *first;
+    MpegImage *second;
+    long *pts;
+    long *dts;
+    u_long *flags;
+    int fits;
+
+    if (state->pictureStructure == SCE_MPEG_BOT_FIELD)
+    {
+        topFirst = 64;
+        first = image;
+        second = other;
+    }
+    else
+    {
+        first = other;
+        second = image;
+    }
+
+    pts = &state->mpeg->pts;
+    dts = &state->mpeg->dts;
+    flags = &state->mpeg->flags;
+    if (state->ptsGapSet)
+    {
+        if (first->pts >= 0 || state->lastPts < 0)
+            *pts = first->pts;
+        else
+        {
+            int showCount = state->showCount;
+            int odd = showCount & 1;
+            int round = odd & (state->fieldCount & 1) & (state->ptsGap & 1);
+            state->mpeg->pts = state->lastPts + ((int)((state->ptsGap * showCount) >> 1) + round);
+            if (odd & state->ptsGap)
+                state->fieldCount++;
+        }
+    }
+    else
+        *pts = first->pts;
+    if (state->nextPtsState == 2 && state->nextPts >= 0)
+    {
+        *pts = state->nextPts;
+        state->nextPtsState = 0;
+        state->nextPts = -1;
+    }
+    *dts = first->dts;
+    *flags = pictureFlags(first);
+    state->lastPts = state->mpeg->pts;
+    state->showCount = 1;
+
+    pts = &state->mpeg->pts2nd;
+    dts = &state->mpeg->dts2nd;
+    flags = &state->mpeg->flags2nd;
+    if (state->ptsGapSet)
+    {
+        if (second->pts >= 0 || state->lastPts < 0)
+            *pts = second->pts;
+        else
+        {
+            int showCount = state->showCount;
+            int odd = showCount & 1;
+            int round = odd & (state->fieldCount & 1) & (state->ptsGap & 1);
+            state->mpeg->pts2nd = state->lastPts + ((int)((state->ptsGap * showCount) >> 1) + round);
+            if (odd & state->ptsGap)
+                state->fieldCount++;
+        }
+    }
+    else
+        *pts = second->pts;
+    if (state->nextPtsState == 2 && state->nextPts >= 0)
+    {
+        *pts = state->nextPts;
+        state->nextPtsState = 0;
+        state->nextPts = -1;
+    }
+    *dts = second->dts;
+    *flags = pictureFlags(second);
+    state->lastPts = state->mpeg->pts2nd;
+    state->showCount = 1;
+
+    state->mpeg->flags |= topFirst;
+    state->mpeg->flags2nd |= topFirst;
+    state->unknownE0 = first->unknown5C;
+    state->unknownE4 = first->unknown60;
+    state->unknownC8[0] = first->unknown44[0];
+    state->unknownC8[1] = second->unknown44[1];
+    state->unknownC8[3] = first->unknown44[3];
+    state->unknownC8[4] = second->unknown44[4];
+
+    if (state->outputHeight)
+        fits = state->outputWidth >= image->width && state->outputHeight >= image->height;
+    else
+        fits = state->outputMacroblocks >= image->macroblockWidth * image->macroblockHeight;
+    if (!fits)
+    {
+        sceSnprintf(message, sizeof(message), bufferTooSmall, image->width, image->height);
+        _sceMpegError(state, message);
+    }
+    if (fits && image->complete == 1 && other->complete == 1)
+    {
+        /* the two fields interleaved in the frame's buffer */
+        image->macroblockHeight *= 2;
+        if (state->outputRgb)
+            _sceMpegCscStoreRefImage(state, image);
+        else
+            _cpr8(state, image);
+        image->macroblockHeight >>= 1;
         if (state->outputState != 2)
         {
             state->outputState = 2;

@@ -4568,6 +4568,7 @@ PS2Sprite2dRender__FP15PS2SpriteVertexiP11RwMatrixTagi = 0x003C4260; // type:fun
 FlushPS2SpriteBuffer__Fv = 0x003C4E90; // type:func
 InitPS2SpriteBuffer__Fv = 0x003C4EA0; // type:func
 PS2WaterInstance__FP20PS2WaterInstanceDataPPv = 0x003C5B40; // type:func
+PS2WaterBridgeCallBack__FP16RxPS2AllPipeData = 0x003C5F20; // type:func
 ImmediateMode3DAtomicSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x003C6500; // type:func
 LoadCodeOverlay__FPCcPv = 0x003C6A80; // type:func
 ForgetCodeOverlay__Fv = 0x003C6B90; // type:func

@@ -1,6 +1,7 @@
 src: src/Game/mpeg/stream_id.c
 compiler: ee-gcc2.9-991111-01-dtls13010
 matched:
+- _sceMpegId2type
 - _sceMpegType2id
 - sceMpegAddStrCallback
 constants:

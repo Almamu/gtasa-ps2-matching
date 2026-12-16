@@ -126,6 +126,7 @@ int sceMpegCreate(sceMpeg *mp, u_char *work_area, int work_area_size)
 {
     MpegBufferState *state;
     int size;
+    int misalignment;
 
     memset(work_area, 0, work_area_size);
     state = (MpegBufferState *)(((u_int)work_area + 3) / 4 * 4);
@@ -205,14 +206,16 @@ int sceMpegCreate(sceMpeg *mp, u_char *work_area, int work_area_size)
     state->unknown85C = 0;
     state->unknown864 = 0;
 
-    if ((u_int)state->bstag & 63)
+    misalignment = (u_int)state->bstag & 63;
+    if (misalignment)
     {
-        _sceMpegError1(state, bstagAlignmentError, (u_int)state->bstag & 63);
+        _sceMpegError1(state, bstagAlignmentError, misalignment);
         return 0;
     }
-    if ((u_int)state->referenceData & 63)
+    misalignment = (u_int)state->referenceData & 63;
+    if (misalignment)
     {
-        _sceMpegError1(state, idctAlignmentError, (u_int)state->referenceData & 63);
+        _sceMpegError1(state, idctAlignmentError, misalignment);
         return 0;
     }
     return 1;

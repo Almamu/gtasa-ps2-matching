@@ -37,10 +37,10 @@ int DIntr(void);
 int func_005459B0(void);
 void FlushCache(int);
 
-/* a source chain tag for qwc quadwords at address (id 3: REF, 0: REFE) (invented name) */
-static inline u_long dmaTag(void *address, int id, int qwc)
+/* a source chain tag for qwc quadwords at the physical address (id 3: REF, 0: REFE) (invented name) */
+static inline u_long dmaTag(u_int address, int id, int qwc)
 {
-    return ((u_long)((u_int)address & 0x0FFFFFFF) << 32) | ((u_long)id << 28) | (u_int)qwc;
+    return ((u_long)address << 32) | ((u_long)id << 28) | (u_int)qwc;
 }
 
 /* bytes of bitstream sent to the IPU by toIPU's source chain (0xFFF40 bytes a tag), the tags in the decoder's work
@@ -55,7 +55,7 @@ void _sendDataToIPU(MpegDecoderState *state, unsigned char *data, int bytes)
     {
         int size = bytes > 0xFFF40 ? 0xFFF40 : bytes;
         bytes -= size;
-        *tag = dmaTag(data, bytes ? 3 : 0, (size + 15) / 16);
+        *tag = dmaTag((u_int)data & 0x0FFFFFFF, bytes ? 3 : 0, (size + 15) / 16);
         __asm__ volatile("sync.l"); /* no C for it: the SDK's own inline asm, as eekernel.h's ExitHandler() */
         data += size;
         tag += 2;

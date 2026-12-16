@@ -57,6 +57,7 @@ void _doCSC2(MpegCscState *state, unsigned int output, int macroblocks)
     MpegCscTransfer transfer;
     int handler;
     int interruptsWereEnabled;
+    int qwc = 1023 << 6; /* a slice's RGB32 */
 
     transfer.slices = macroblocks / 1023 + 1;
     transfer.lastSlice = macroblocks;
@@ -73,7 +74,7 @@ void _doCSC2(MpegCscState *state, unsigned int output, int macroblocks)
 
     interruptsWereEnabled = DIntr();
     *D3_MADR = output & 0x0FFFFFFF;
-    *D3_QWC = 0xFFC0;
+    *D3_QWC = qwc;
     *D3_CHCR = D_CHCR_STR_M;
     if (interruptsWereEnabled)
         func_005459B0();
@@ -112,13 +113,14 @@ static inline void _doCSC(MpegCscState *state, unsigned int output, int macroblo
 {
     sceMpegCbData payload;
     int interruptsWereEnabled;
+    int qwc = macroblocks << 6; /* RGB32: 64 quadwords a macroblock */
 
     while (sceIpuIsBusy())
     {
     }
     interruptsWereEnabled = DIntr();
     *D3_MADR = output & 0x0FFFFFFF;
-    *D3_QWC = macroblocks << 6;
+    *D3_QWC = qwc;
     *D3_CHCR = D_CHCR_STR_M;
     if (interruptsWereEnabled)
         func_005459B0();

@@ -1,2 +1,6 @@
 src: src/Game/mpeg/macroblock_decode.c
 compiler: ee-gcc2.9-991111-01-dtls13010
+matched:
+- _sceMpegMbAddressIncrement
+constants:
+  invalidAddressIncrement: 0x0089D458

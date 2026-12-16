@@ -221,6 +221,7 @@ FlushPS2WaterPackets__Fv = 0x003C57B0; // type:func (invented name)
 Flush__20PS2WaterPacketBufferFv = 0x003C57C0; // type:func (invented name)
 PS2WaterInstance__FP20PS2WaterInstanceDataPPv = 0x003C5B40; // type:func (invented name)
 PS2WaterWriteSetupPacket__Fv = 0x003C5D70; // type:func (invented name)
+PS2WaterBridgeCallBack__FP16RxPS2AllPipeData = 0x003C5F20; // type:func (invented name)
 PS2WaterRender__FPC22PS2WaterInstancePacketUiP11RwMatrixTag13PS2WaterShape = 0x003C6720; // type:func (invented name)
 
 // These keyboard stubs are called by script commands 1845 and 1846.

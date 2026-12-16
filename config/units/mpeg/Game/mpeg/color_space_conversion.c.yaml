@@ -3,3 +3,7 @@ compiler: ee-gcc2.9-991111-01-dtls13010
 matched:
 - _ch3dmaCSC
 - _ch4dma
+- _doCSC2
+- _sceMpegCscStoreRefImage
+constants:
+  cscHandlerError: 0x0089D878

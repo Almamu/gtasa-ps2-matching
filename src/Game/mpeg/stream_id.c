@@ -31,13 +31,15 @@ int _sceMpegId2type(int *type, int *channel, unsigned long id)
 
     for (index = 0; index < sizeof(_strmap) / sizeof(_strmap[0]) && !found; index++)
     {
-        unsigned long mask;
-        int channelMask;
+        unsigned long masked;
+        unsigned long streamId;
+        long channelMask;
 
         switch (_strmap[index].mask)
         {
         case 0xFFFFFFFFFFUL:
-            if ((id & 0xFFFFFF0000UL) == _strmap[index].id)
+            masked = id & 0xFFFFFF0000UL;
+            if (masked == _strmap[index].id)
             {
                 *type = index;
                 *channel = id & 0xFFFF;
@@ -45,25 +47,26 @@ int _sceMpegId2type(int *type, int *channel, unsigned long id)
             }
             break;
         case 0xFFFF000000UL:
-            mask = _strmap[index].mask;
-            switch (_strmap[index].id)
+            streamId = _strmap[index].id;
+            switch (streamId)
             {
             case 0xBD20000000UL:
-                mask = 0xFFE0000000UL;
+                masked = id & 0xFFE0000000UL;
                 channelMask = 31;
                 break;
             case 0xBD80000000UL:
             case 0xBD88000000UL:
             case 0xBD90000000UL:
             case 0xBDA0000000UL:
-                mask = 0xFFF8000000UL;
+                masked = id & 0xFFF8000000UL;
                 channelMask = 7;
                 break;
             default:
+                masked = id & 0xFFFF000000UL;
                 channelMask = 0;
                 break;
             }
-            if ((id & mask) == _strmap[index].id)
+            if (masked == streamId)
             {
                 *type = index;
                 *channel = (id >> 24) & channelMask;
@@ -71,22 +74,23 @@ int _sceMpegId2type(int *type, int *channel, unsigned long id)
             }
             break;
         case 0xFF00000000UL:
-            mask = _strmap[index].mask;
-            switch (_strmap[index].id)
+            streamId = _strmap[index].id;
+            if (streamId == 0xE000000000UL)
             {
-            case 0xE000000000UL:
-                mask = 0xF000000000UL;
+                masked = id & 0xF000000000UL;
                 channelMask = 15;
-                break;
-            case 0xC000000000UL:
-                mask = 0xE000000000UL;
-                channelMask = 31;
-                break;
-            default:
-                channelMask = 0;
-                break;
             }
-            if ((id & mask) == _strmap[index].id)
+            else if (streamId == 0xC000000000UL)
+            {
+                masked = id & 0xE000000000UL;
+                channelMask = 31;
+            }
+            else
+            {
+                masked = id & _strmap[index].mask;
+                channelMask = 0;
+            }
+            if (masked == streamId)
             {
                 *type = index;
                 *channel = (id >> 32) & channelMask;

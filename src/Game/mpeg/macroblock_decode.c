@@ -61,6 +61,13 @@ int _sceMpegMbAddressIncrement(MpegMacroblockState *state)
         code = decodeVlc(state, SCE_IPU_VDEC_MBAI);
         switch (code)
         {
+        case 34: /* macroblock_stuffing */
+            more = 1;
+            break;
+        case 35: /* macroblock_escape */
+            more = 1;
+            increment += 33;
+            break;
         case 0:
             bits = _sceMpegPeepBit(state, 11);
             if (state->mpeg2 && bits == 15)
@@ -72,13 +79,6 @@ int _sceMpegMbAddressIncrement(MpegMacroblockState *state)
             _sceMpegError1(state, invalidAddressIncrement, code);
             state->macroblockError = 1;
             return 1;
-        case 34: /* macroblock_stuffing */
-            more = 1;
-            break;
-        case 35: /* macroblock_escape */
-            increment += 33;
-            more = 1;
-            break;
         default:
             increment += code;
             more = 0;

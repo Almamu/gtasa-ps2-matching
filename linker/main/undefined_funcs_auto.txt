@@ -15,6 +15,7 @@ RpGeometryTransform = 0x37C540;
 DefaultAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x3A9CD0;
 Update__22WaterCreatureManager_cFf = 0x3B7F40;
 PS2WaterInstance__FP20PS2WaterInstanceDataPPv = 0x3C5B40;
+PS2WaterBridgeCallBack__FP16RxPS2AllPipeData = 0x3C5F20;
 InitialiseVehicleRendererPS2Texture__Fv = 0x3C8D90;
 OpenFile__FPCcPCc = 0x3D6D00;
 CloseFile__Fi = 0x3D6D20;

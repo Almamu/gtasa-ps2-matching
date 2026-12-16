@@ -58,8 +58,8 @@ typedef struct MpegUpdateState
    into the older reference, which then becomes the backward one); whether the references it needs are there */
 int _updateRefImage(MpegUpdateState *state, int secondField)
 {
-    int ready = 0;
     MpegImage *image = 0;
+    int ready = 0;
     int needed = state->pictureStructure == SCE_MPEG_FRAME ? 2 : 4;
 
     if (state->pictureCodingType == SCE_MPEG_B_PIC)
@@ -129,14 +129,14 @@ int _updateRefImage(MpegUpdateState *state, int secondField)
 
     switch (state->pictureStructure)
     {
+    case SCE_MPEG_FRAME:
+        image = state->images[0][2];
+        break;
     case SCE_MPEG_TOP_FIELD:
         image = state->images[1][2];
         break;
     case SCE_MPEG_BOT_FIELD:
         image = state->images[2][2];
-        break;
-    case SCE_MPEG_FRAME:
-        image = state->images[0][2];
         break;
     }
     image->complete = 0;
