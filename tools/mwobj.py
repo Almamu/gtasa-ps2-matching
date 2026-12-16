@@ -427,8 +427,205 @@ def gcc_split_small_data(obj: Object, symtab_index: int, section_symbols: dict[i
     return pieces, loads
 
 
-def prepare_gcc_object(path: Path) -> None:
-    """Normalize EE GCC's ELF section references and local-symbol boundary."""
+GCC_NAMED_SDATA = re.compile(r'^\t\.section\s+\.sdata\.([A-Za-z0-9_.$]+),"aw",@progbits$')
+GCC_SECTION_CHANGE = re.compile(r"^\s*\.(section|text|data|rdata|sdata|bss|sbss|previous|subsection)\b")
+GCC_ALIGN = re.compile(r"^\s*\.align\s+(\d+)\s*$")
+GCC_POOL_START = 16  # the small-data pool's start after the variables: past any alignment it has inside
+
+
+def gcc_small_data_asm(text: str) -> tuple[str, dict | None]:
+    """EE GCC's -fdata-sections gives every initialised small variable a `.sdata.<name>` section, which the EE
+    assembler (2.9-ee-991111) doesn't take for small data: only `.sdata` and `.sbss` are, so the code reaches the
+    variable with lui and a %lo instead of the $gp-relative access the game's code has (its RenderWare was built
+    without -fdata-sections, a file's small data in one `.sdata`). Put them in `.sdata` for the assembler, the
+    variables in subsection 0 and the anonymous pool (short strings and literals, plain `.sdata`) in subsection 1,
+    so that `gcc_split_named_small_data` can give each variable its section back. Returns the new text and each
+    variable's and the pool's alignment (None: nothing to do)."""
+    lines = text.split("\n")
+    if not any(GCC_NAMED_SDATA.match(line) for line in lines):
+        return text, None
+    variables: dict[str, int] = {}
+    pool = 0
+    current = None  # a variable's name, "" for the pool, None elsewhere
+    out = []
+    for line in lines:
+        named = GCC_NAMED_SDATA.match(line)
+        if named:
+            current = named.group(1)
+            variables.setdefault(current, 1)
+            out += ["\t.section\t.sdata", "\t.subsection\t0"]
+            continue
+        if line.strip() == ".sdata":
+            out += ["\t.section\t.sdata", "\t.subsection\t1"]
+            if current != "" and not pool:
+                out.append(f"\t.align\t{GCC_POOL_START.bit_length() - 1}")
+            current = ""
+            pool = max(pool, 1)
+            continue
+        if GCC_SECTION_CHANGE.match(line):
+            current = None
+        align = GCC_ALIGN.match(line)
+        if align and current is not None:
+            if current:
+                variables[current] = max(variables[current], 1 << int(align.group(1)))
+            else:
+                pool = max(pool, 1 << int(align.group(1)))
+        out.append(line)
+    return "\n".join(out), {"variables": variables, "pool": pool}
+
+
+def gcc_split_named_small_data(path: Path, layout: dict) -> None:
+    """Give each variable `gcc_small_data_asm` put in `.sdata` its own `.sdata.<name>` section again, and the
+    anonymous pool after them its own bytes at the start of `.sdata`, as EE GCC's -fdata-sections object has them;
+    the references into `.sdata` (its section symbol) follow. Leaves the object as it is (with a warning) for any
+    reference it can't follow."""
+    obj = Object(path)
+    symtab_index = next(i for i, sh in enumerate(obj.sections) if sh[1] == SHT_SYMTAB)
+    pool_index = next((i for i in range(1, obj.shnum) if obj.section_name(i) == ".sdata"), None)
+    if pool_index is None:
+        return
+
+    def fail(reason: str) -> None:
+        print(f"warning: {path}: small data left in one .sdata: {reason}")
+
+    pool = obj.sections[pool_index]
+    pool_symbol = None
+    pieces = []  # (value, size, symbol index, name, global, symbol entry's file offset)
+    for index, name, info, section, offset in obj.symbols():
+        if section != pool_index:
+            continue
+        if info & 0xF == STT_SECTION:
+            pool_symbol = index
+        elif info & 0xF == STT_OBJECT and name in layout["variables"]:
+            _, value, size, _, _, _ = SYM.unpack_from(obj.data, offset)
+            pieces.append((value, size, index, name, info >> 4 != 0, offset))
+    pieces.sort()
+    if sorted(name for *_, name, _, _ in pieces) != sorted(layout["variables"]):
+        return fail("a variable's symbol is missing")
+    end = 0
+    for value, size, *_ in pieces:
+        if value < end or not size:
+            return fail("variables overlap")
+        end = value + size
+    start = pool[5]
+    if layout["pool"] and pool[5] > end:
+        start = -(-end // GCC_POOL_START) * GCC_POOL_START
+    if start > pool[5] or any(obj.data[pool[4] + end:pool[4] + start]):
+        return fail("unexpected bytes between the variables and the pool")
+    gp = object_gp(obj)
+
+    def place(offset: int) -> tuple[int | None, int, bool]:
+        """(the variable's piece, or None for the pool; the offset in it; whether its symbol is global)"""
+        for n, (value, size, _, _, is_global, _) in enumerate(pieces):
+            if value <= offset < value + size:
+                return n, offset - value, is_global
+        if start <= offset <= pool[5]:
+            return None, offset - start, False
+        raise ValueError(offset)
+
+    pool_rel = [rel for rel in obj.sections if rel[1] == SHT_REL and rel[7] == pool_index]
+    edits = []  # (file offset, struct format, value)
+    retargets = {}  # relocation entry's file offset -> new symbol index
+    moved = {}  # relocation entry's file offset -> (piece, new r_offset)
+    try:
+        for rel in obj.sections:
+            if rel[1] != SHT_REL or rel[6] != symtab_index or not 0 < rel[7] < obj.shnum:
+                continue
+            target = obj.sections[rel[7]]
+            high = None  # the last %hi: (entry offset, instruction offset, whether a %lo used it)
+            for entry in range(rel[4], rel[4] + rel[5], 8):
+                r_offset, info = struct.unpack_from("<II", obj.data, entry)
+                if rel in pool_rel:
+                    n, new_offset, _ = place(r_offset)
+                    moved[entry] = (n, new_offset)
+                if info >> 8 != pool_symbol:
+                    continue
+                kind = info & 0xFF
+                at = target[4] + r_offset
+                if kind == R_MIPS_GPREL16:
+                    immediate, = struct.unpack_from("<h", obj.data, at)
+                    n, new, is_global = place(immediate + gp)
+                    if n is not None:
+                        retargets[entry] = pieces[n][2]
+                    edits.append((at, "<H", (new - (0 if is_global else gp)) & 0xFFFF))
+                elif kind == R_MIPS_32:
+                    word, = struct.unpack_from("<I", obj.data, at)
+                    n, new, _ = place(word)
+                    if n is not None:
+                        retargets[entry] = pieces[n][2]
+                    edits.append((at, "<I", new))
+                elif kind == R_MIPS_HI16:
+                    if high is not None and not high[2]:
+                        raise ValueError("a %hi without a %lo")
+                    high = (entry, at, False)
+                elif kind == R_MIPS_LO16 and high is not None:
+                    hi, = struct.unpack_from("<H", obj.data, high[1])
+                    lo, = struct.unpack_from("<h", obj.data, at)
+                    n, new, _ = place((hi << 16) + lo)
+                    for reference in (high[0], entry):
+                        if n is not None:
+                            retargets[reference] = pieces[n][2]
+                    edits.append((high[1], "<H", ((new + 0x8000) >> 16) & 0xFFFF))
+                    edits.append((at, "<H", new & 0xFFFF))
+                    high = (high[0], high[1], True)
+                else:
+                    raise ValueError(f"relocation type {kind}")
+            if high is not None and not high[2]:
+                raise ValueError("a %hi without a %lo")
+    except ValueError as e:
+        return fail(f"a reference it can't follow ({e})")
+    # several %lo of one %hi must agree on it
+    if len({(at, value) for at, _, value in edits}) != len({at for at, _, _ in edits}):
+        return fail("a %hi shared by references that now differ")
+
+    for at, fmt, value in edits:
+        struct.pack_into(fmt, obj.data, at, value)
+    for entry, symbol in retargets.items():
+        info, = struct.unpack_from("<I", obj.data, entry + 4)
+        struct.pack_into("<I", obj.data, entry + 4, (symbol << 8) | (info & 0xFF))
+
+    shstrtab = obj.sections[obj.shstrndx]
+    names = bytearray(obj.data[shstrtab[4]:shstrtab[4] + shstrtab[5]])
+    piece_sections = []
+    for value, size, _, name, _, offset in pieces:
+        section = pool.copy()
+        section[0] = len(names)
+        names += f".sdata.{name}".encode() + b"\0"
+        section[4], section[5], section[8] = pool[4] + value, size, layout["variables"][name]
+        piece_sections.append(len(obj.sections))
+        obj.sections.append(section)
+        struct.pack_into("<I", obj.data, offset + 4, 0)  # its value
+        struct.pack_into("<H", obj.data, offset + 14, len(obj.sections) - 1)  # its section
+    shstrtab[4], shstrtab[5] = len(obj.data), len(names)
+    obj.data += names
+    obj.data += b"\0" * (-len(obj.data) % 4)
+    for rel in pool_rel:
+        kept = b""
+        by_piece: dict[int, bytes] = {}
+        for entry in range(rel[4], rel[4] + rel[5], 8):
+            n, new_offset = moved[entry]
+            record = struct.pack("<I", new_offset) + obj.data[entry + 4:entry + 8]
+            if n is None:
+                kept += record
+            else:
+                by_piece[n] = by_piece.get(n, b"") + record
+        for n, records in sorted(by_piece.items()):
+            section = rel.copy()
+            section[4], section[5], section[7] = len(obj.data), len(records), piece_sections[n]
+            obj.data += records
+            obj.sections.append(section)
+        rel[4], rel[5] = len(obj.data), len(kept)
+        obj.data += kept
+    pool[4], pool[5] = pool[4] + start, pool[5] - start
+    pool[8] = layout["pool"] or pool[8]
+    obj.save()
+
+
+def prepare_gcc_object(path: Path, small_data: dict | None = None) -> None:
+    """Normalize EE GCC's ELF section references and local-symbol boundary (`small_data`: what
+    `gcc_small_data_asm` gave the object's assembly)."""
+    if small_data is not None:
+        gcc_split_named_small_data(path, small_data)
     obj = Object(path)
     symtab_index = next(i for i, sh in enumerate(obj.sections) if sh[1] == SHT_SYMTAB)
     symbols = list(obj.symbols())

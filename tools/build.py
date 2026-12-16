@@ -315,8 +315,15 @@ def compile_unit(unit: dict, obj: Path, nonmatching: bool) -> None:
             version = EE_GCC_COMPILERS[compiler]
             command = ["wibo", str(root / "bin/ee-gcc.exe"),
                        "-B", f"{root}/lib/gcc-lib/ee/{version}/"]
-        run([*command, "-c", *flags, *EE_GCC_FLAGS, *defines, src, "-o", output])
-        mwobj.prepare_gcc_object(obj)
+        # compiled to assembly first: the initialised small variables' sections need renaming for the assembler
+        # (mwobj.gcc_small_data_asm)
+        asm = obj.with_suffix(".s")
+        run([*command, "-S", *flags, *EE_GCC_FLAGS, *defines, src, "-o", str(asm.relative_to(ROOT))])
+        text, small_data = mwobj.gcc_small_data_asm(asm.read_text(encoding="latin-1"))
+        if small_data is not None:
+            asm.write_text(text, encoding="latin-1")
+        run([*command, "-c", *flags, *EE_GCC_FLAGS, str(asm.relative_to(ROOT)), "-o", output])
+        mwobj.prepare_gcc_object(obj, small_data)
     elif compiler:
         raise SystemExit(f"{src}: unsupported compiler {compiler}")
     else:
