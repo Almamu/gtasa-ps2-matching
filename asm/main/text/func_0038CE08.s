@@ -162,7 +162,7 @@ glabel func_0038CE08
     /* 28D1B8 0038D038 2128A300 */  addu       $a1, $a1, $v1
     /* 28D1BC 0038D03C 78DBE724 */  addiu      $a3, $a3, %lo(func_0038DB78)
     /* 28D1C0 0038D040 2D204002 */  daddu      $a0, $s2, $zero
-    /* 28D1C4 0038D044 503E150C */  jal        func_0054F940
+    /* 28D1C4 0038D044 503E150C */  jal        qsort
     /* 28D1C8 0038D048 08000624 */   addiu     $a2, $zero, 0x8
     /* 28D1CC 0038D04C 2D880000 */  daddu      $s1, $zero, $zero
     /* 28D1D0 0038D050 1000638E */  lw         $v1, 0x10($s3)

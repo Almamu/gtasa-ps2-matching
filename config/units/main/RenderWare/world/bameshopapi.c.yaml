@@ -8,14 +8,22 @@ matched:
 - RpBuildMeshGenerateExhaustiveTriStrip
 - RpBuildMeshGeneratePreprocessIgnoreWindingTriStrip
 - RpBuildMeshGeneratePreprocessTriStrip
+- RpBuildMeshGenerateTriStrip
 - RpBuildMeshGenerateTrivialTriStrip
 - RpMeshGetTriStripMethod
 - RpMeshSetTriStripMethod
+- RpTriStripDefaultCost
+- RpTriStripMeshTunnel
 - RpTriStripPolygonFollowStrip
 - SortPolygons
+- TriStripBinEntryArrayCreate
+- TriStripMarkTriUsed
 - _rpMeshOptimise
-- func_00380618
-- func_00383410
-- func_00385F68
+- _rpTriListMeshGenerate
+- _rpTriStripGetStrip
+- _rpTriStripMeshComplementTunnel
+- _rpTriStripMeshCreateOutput
+- _rpTriStripTunnelFind
+- _rpTriStripTunnelValid
 constants:
-  func_00385F68+0xcc: 0x006632B8
+  RpTriStripMeshTunnel+0xcc: 0x006632B8

@@ -38,7 +38,7 @@ glabel func_00380BC0
     /* 280DA4 00380C24 3C00A0AF */  sw         $zero, 0x3C($sp)
     /* 280DA8 00380C28 1000A0AF */  sw         $zero, 0x10($sp)
     /* 280DAC 00380C2C 4000A0AF */  sw         $zero, 0x40($sp)
-    /* 280DB0 00380C30 A0000E0C */  jal        func_00380280
+    /* 280DB0 00380C30 A0000E0C */  jal        TriStripBinEntryArrayCreate
     /* 280DB4 00380C34 1400A0AF */   sw        $zero, 0x14($sp)
     /* 280DB8 00380C38 3800A2AF */  sw         $v0, 0x38($sp)
     /* 280DBC 00380C3C 2800A28F */  lw         $v0, 0x28($sp)
@@ -714,7 +714,7 @@ glabel func_00380BC0
     /* 281724 003815A4 00006294 */  lhu        $v0, 0x0($v1)
     /* 281728 003815A8 0400B6AE */  sw         $s6, 0x4($s5)
     /* 28172C 003815AC 040062A5 */  sh         $v0, 0x4($t3)
-    /* 281730 003815B0 86010E0C */  jal        func_00380618
+    /* 281730 003815B0 86010E0C */  jal        TriStripMarkTriUsed
     /* 281734 003815B4 5000AC7F */   sq        $t4, 0x50($sp)
     /* 281738 003815B8 3C00A58F */  lw         $a1, 0x3C($sp)
     /* 28173C 003815BC 2D20A002 */  daddu      $a0, $s5, $zero
