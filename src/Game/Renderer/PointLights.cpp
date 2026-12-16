@@ -253,8 +253,8 @@ void RenderPS2BufferedRotatedSprite(const RwV3d &, RwReal, RwReal, RwReal, RwUIn
 // from the field of view (448 * 70 / ms_fFOV, 0x2A44A4), with no fog render state, and the directional fog's strength
 // is worked out as 50 * foggyness * Dot / LengthRel. A FOGEFF_ALWAYS light's point fog gets 16 added to its colour
 // (0x2A4550); libGTASA's DWARF has a uint32 decreaseFogTexBanding among the locals, which this is taken to be.
-// Near miss (2026-12-15): 956 of 957 instructions; the point fog's angle adds RandomKey * 2300 and the time the other
-// way round (addu v0,a0,v0 at 0x2A51B8), which neither operand order nor casts change.
+// The point fog's angle adds RandomKey * 2300 to the time product first (addu v0,a0,v0 at 0x2A51B8): only with the
+// product in a local of its own; written as one expression, either way round, Metrowerks puts the time first.
 // The PS2 inlines Coors + Dir * 12's CVector constructor (0x2A45D0), three levels down: deeper than Metrowerks' default
 #pragma push
 #pragma inline_depth(8)
@@ -451,15 +451,16 @@ void CPointLights::RenderFogEffect()
                                                  (1.0f - (Dist / EFFECTSIZERADIUS) * (Dist / EFFECTSIZERADIUS));
 
                                             CVector SpritePos(LoopX, LoopY, ZVal + 1.6f);
-                                            // TODO(#1437): invented locals, as in the directional fog above
+                                            // TODO(#1437): invented locals (KeyOffset too), as in the directional fog
                                             UInt32 Time = CTimer::GetTimeInMilliseconds();
                                             UInt32 Red = decreaseFogTexBanding + I * aLights[Light].Red;
                                             UInt32 Green = decreaseFogTexBanding + I * aLights[Light].Green;
                                             UInt32 Blue = decreaseFogTexBanding + I * aLights[Light].Blue;
+                                            UInt32 KeyOffset = RandomKey * 2300;
                                             RenderPS2BufferedRotatedSprite(
                                                 SpritePos, spriteScale * FogSizes[RandomKey],
                                                 spriteScale * FogSizes[RandomKey],
-                                                ((Time + RandomKey * 2300) & 32767) * (6.28f / 32768.0f), Red,
+                                                ((KeyOffset + Time) & 32767) * (6.28f / 32768.0f), Red,
                                                 Green, Blue, 255, 255, FALSE);
                                         }
                                     }

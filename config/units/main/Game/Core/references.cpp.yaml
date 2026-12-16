@@ -3,6 +3,7 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - CleanUpOldReference__7CEntityFPP7CEntity
 - Init__11CReferencesFv
+- PruneAllReferencesInWorld__11CReferencesFv
 - PruneReferences__7CEntityFv
 - RegisterReference__7CEntityFPP7CEntity
 - RemoveReferencesToPlayer__11CReferencesFv

@@ -186,7 +186,7 @@ void CEntity::PruneReferences()
         if (*pRef->ppReferenceAddress != this)
         {
             pNextRef = pRef->pNext;
-            *ppRef = pNextRef;
+            *ppRef = pRef->pNext;
             pRef->pNext = CReferences::pEmptyList;
             CReferences::pEmptyList = pRef;
             pRef->ppReferenceAddress = NULL;
@@ -216,8 +216,6 @@ void CReferences::RemoveReferencesToPlayer()
     }
 }
 
-// Not matched yet: in each loop the PS2 gives the inlined PruneReferences' next reference the lower register and the
-// slot's offset the next one (a0/a1 for the peds), this the other way round
 void CReferences::PruneAllReferencesInWorld()
 {
     CPedPool &PedPool = CPools::GetPedPool();
