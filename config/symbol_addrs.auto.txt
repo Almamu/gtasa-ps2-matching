@@ -4005,6 +4005,7 @@ RxPipelineFindNodeByName = 0x0036F2D8; // type:func
 RxPipelineFindNodeByIndex = 0x0036F560; // type:func
 RxLockedPipeDeleteNode = 0x0036F590; // type:func
 RxLockedPipeSetEntryPoint = 0x0036F5F0; // type:func
+RxLockedPipeGetEntryPoint = 0x0036F678; // type:func
 RxLockedPipeAddPath = 0x0036F6D0; // type:func
 RxLockedPipeDeletePath = 0x0036F768; // type:func
 func_0036FB30 = 0x0036FB30; // type:func

@@ -267,14 +267,10 @@ RwUInt32 PipelineCalcNumUniqueClusters(RxPipeline *pipeline)
     return numUniqueClusters;
 }
 
-#ifdef NONMATCHING
-/* Near-miss (17 of 166 instructions in place, all there): the original tests the new block with a plain beqz, its delay
-   slot taking the difference (0x36be30); gcc predicts the error taken (a branch-likely) and the rest moves up */
 static RwBool ReallocAndFixupSuperBlock(RxPipeline *pipeline, RwUInt32 newSize)
 {
     void *oldBlock, *newBlock;
     RwUInt32 i;
-    RwBool result;
 
     oldBlock = pipeline->superBlock;
     newBlock = RwRealloc(oldBlock, newSize, rwMEMHINTFLAG_RESIZABLE | rwMEMHINTDUR_GLOBAL | rwID_PIPEMODULE);
@@ -312,21 +308,15 @@ static RwBool ReallocAndFixupSuperBlock(RxPipeline *pipeline, RwUInt32 newSize)
                 pipeline->nodes[i].topSortData =
                     (RxPipelineNodeTopSortData *)((RwUInt8 *)pipeline->nodes[i].topSortData + diff);
         }
-
-        result = TRUE;
     }
     else
     {
         RWERRORCORE((E_RW_NOMEM, newSize));
-        result = FALSE;
+        return FALSE;
     }
 
-    return result;
+    return TRUE;
 }
-#else
-extern RwBool func_0036BDF8(RxPipeline *pipeline, RwUInt32 newSize);
-#define ReallocAndFixupSuperBlock func_0036BDF8
-#endif
 
 static RwBool LockPipelineExpandData(RxPipeline *dstPipe, RxPipeline *srcPipe)
 {
@@ -431,11 +421,12 @@ static RwUInt32 CalcUnlockPersistentMemSize(RxPipeline *pipeline, RwUInt32 numCl
     return blockSize;
 }
 
-/* Draft, near-miss (56 of 248): the original copies the clusters of interest a word at a time through two pointers
-   (0x36c6b8), the structure copy here uses ldl/sdl pairs; registers differ throughout */
+/* Draft, near-miss (234 of 247): the original reloads the copy's clusters of interest from the new definition and
+   copies them from the last word down (0x36c6b0), adds the size loop's output index the other way round (0x36c5c8) and
+   stores InputPipesCnt ahead of the private data size and editable (0x36c84c) */
 RxNodeDefinition *_NodeClone(RxPipelineNode *node, RxClusterDefinition *cluster2add)
 {
-    RxNodeDefinition *result;
+    RxNodeDefinition *result = NULL;
     RxNodeDefinition *source;
     RwUInt32 destnumcli, size, i;
     RwUInt8 *block;
@@ -475,7 +466,9 @@ RxNodeDefinition *_NodeClone(RxPipelineNode *node, RxClusterDefinition *cluster2
 
         for (i = 0; i < source->io.numClustersOfInterest; i++)
         {
-            result->io.clustersOfInterest[i] = source->io.clustersOfInterest[i];
+            result->io.clustersOfInterest[i].clusterDef = source->io.clustersOfInterest[i].clusterDef;
+            result->io.clustersOfInterest[i].forcePresent = source->io.clustersOfInterest[i].forcePresent;
+            result->io.clustersOfInterest[i].reserved = source->io.clustersOfInterest[i].reserved;
         }
 
         if (cluster2add != NULL)
@@ -531,12 +524,13 @@ RxNodeDefinition *_NodeClone(RxPipelineNode *node, RxClusterDefinition *cluster2
         }
 
         node->nodeDef = result;
-
-        return result;
+    }
+    else
+    {
+        RWERRORCORE((E_RW_NOMEM, size));
     }
 
-    RWERRORCORE((E_RW_NOMEM, size));
-    return NULL;
+    return result;
 }
 
 #ifdef NONMATCHING
@@ -1025,12 +1019,7 @@ RxPipeline *RxPipelineClone(RxPipeline *pipeline)
 
 RxPipelineNode *RxPipelineFindNodeByIndex(RxPipeline *pipeline, RwUInt32 nodeindex)
 {
-    if (pipeline != NULL && nodeindex < pipeline->numNodes)
-    {
-        return &pipeline->nodes[nodeindex];
-    }
-
-    return NULL;
+    return (pipeline != NULL && nodeindex < pipeline->numNodes) ? &pipeline->nodes[nodeindex] : NULL;
 }
 
 RxPipeline *RxLockedPipeDeleteNode(RxPipeline *pipeline, RxPipelineNode *node)
@@ -1525,8 +1514,6 @@ RxPipeline *RxLockedPipeSetEntryPoint(RxPipeline *pipeline, RxPipelineNode *in)
     return NULL;
 }
 
-/* Draft, near-miss (9 of 19): the original keeps the inlined RxPipelineFindNodeByIndex's result apart and copies it
-   (0x36f6c0) */
 RxPipelineNode *RxLockedPipeGetEntryPoint(RxPipeline *pipeline)
 {
     RxPipelineNode *entryNode = NULL;

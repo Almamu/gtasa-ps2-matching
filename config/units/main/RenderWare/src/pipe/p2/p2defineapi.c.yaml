@@ -7,6 +7,7 @@ matched:
 - RxLockedPipeAddPath
 - RxLockedPipeDeleteNode
 - RxLockedPipeDeletePath
+- RxLockedPipeGetEntryPoint
 - RxLockedPipeReplaceNode
 - RxLockedPipeSetEntryPoint
 - RxLockedPipeUnlock
@@ -29,4 +30,5 @@ constants:
   LockPipelineExpandData: 0x0036C098
   PipelineTopSort: 0x0036CAC8
   PipelineUnlockTopSort: 0x0036CEA0
+  ReallocAndFixupSuperBlock: 0x0036BDF8
   gMemoryLimits: 0x00667B20

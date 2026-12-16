@@ -8,6 +8,7 @@ matched:
 - GetIndex
 - LeafAddPixel
 - RepresentativeColor
+- RwPalQuantAddImage
 - RwPalQuantGetMaxDepth
 - RwPalQuantInit
 - RwPalQuantSetMaxDepth

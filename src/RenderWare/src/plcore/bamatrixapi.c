@@ -846,11 +846,12 @@ const RwMatrix *RwMatrixQueryRotate(const RwMatrix *matrix, RwV3d *axis, RwReal 
     return MatrixQueryRotate(matrix, axis, angle, center);
 }
 
-/* Near-miss (59 of 61 instructions with -ffast-math, which the game's bare sqrt.s needs): the game keeps combineOp's copy to $s1 in the prologue and fills the axis test's delay slot with the
-   else arm's copy of the root (0x335510); here reorg moves that copy into the slot instead, which also drops the two
-   alignment nops. The reciprocal's do { } while (0) stands for a RenderWare 3.6
-   MACRO_START/MACRO_STOP statement macro (its inverse square root), as RwV3dScale is one: without them the labels
-   lose their alignment and the scale isn't kept below the test */
+/* Near-miss (59 of 61 instructions with -ffast-math, which the game's bare sqrt.s needs): the game keeps combineOp's
+   copy to $s1 in the prologue and fills the axis test's delay slot with the else arm's copy of the root (0x335510);
+   here reorg moves that copy into the slot instead, which also drops the two alignment nops. The do { } while (0)
+   blocks stand for RenderWare 3.6 MACRO_START/MACRO_STOP statement macros (the length and its inverse square root),
+   as RwV3dScale is one: the outer one keeps the angle's scale in the prologue (0x3354c4), and without the inner one
+   the axis's scale isn't kept below the test */
 RwMatrix *RwMatrixRotate(RwMatrix *matrix, const RwV3d *axis, RwReal angle, RwOpCombineType combineOp)
 {
     RwV3d unitAxis;
@@ -860,18 +861,20 @@ RwMatrix *RwMatrixRotate(RwMatrix *matrix, const RwV3d *axis, RwReal angle, RwOp
 
     radians = angle * (rwPI / ((RwReal)180));
 
+    do
     {
         RwReal length2 = RwV3dDotProduct(axis, axis);
-        RwReal root = sqrtf(length2);
 
         do
         {
+            RwReal root = sqrtf(length2);
+
             if (root > (RwReal)0)
                 recip = ((RwReal)1) / root;
             else
                 recip = root;
         } while (0);
-    }
+    } while (0);
 
     RwV3dScale(&unitAxis, axis, recip);
 
@@ -883,9 +886,9 @@ RwMatrix *RwMatrixRotate(RwMatrix *matrix, const RwV3d *axis, RwReal angle, RwOp
     return matrix;
 }
 
-/* Near-miss (106 of 112 instructions): the game gives the pre-concatenation's product flags $v0/$v1 (0x335338) and
-   copies the post-concatenation's product back through $a0 (0x3353E0); here they are $v1/$v0 and $a1. Only the
-   registers gcc picks for the multiply's flags and the copy differ */
+/* Near-miss (110 of 112 instructions): the pre-concatenation's product has RwMatrixRotateOneMinusCosineSine's
+   registers (flags $v0/$v1, 0x335338: TODO(#1501), the second copy of the multiply asm); the game copies the
+   post-concatenation's product back through $a0 (0x335438) where gcc picks $a1 */
 RwMatrix *RwMatrixTransform(RwMatrix *matrix, const RwMatrix *transform, RwOpCombineType combineOp)
 {
     switch (combineOp)
@@ -897,7 +900,7 @@ RwMatrix *RwMatrixTransform(RwMatrix *matrix, const RwMatrix *transform, RwOpCom
     {
         RwMatrix tmpMat;
 
-        RwMatrixMultiply(&tmpMat, transform, matrix);
+        RwMatrixMultiplyMacro(&tmpMat, transform, matrix);
         RwMatrixCopy(matrix, &tmpMat);
         break;
     }

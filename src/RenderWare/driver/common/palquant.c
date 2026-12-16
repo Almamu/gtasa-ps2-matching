@@ -270,21 +270,18 @@ static inline _rwPalQuantOctNode *AllocateToLeaf(RwPalQuant *pq, _rwPalQuantOctN
                           depth - 1);
 }
 
-/* Draft, near-miss: the game copies the row pointer before the inner loop (0x0034A924), one more instruction, and its
-   registers differ from there */
 void RwPalQuantAddImage(RwPalQuant *pq, RwImage *img, RwReal weight)
 {
     RwInt32 stride = img->stride;
     RwRGBA *palette = img->palette;
     RwUInt8 *pixels = img->cpPixels;
-    RwInt32 x, y;
+    RwInt32 x, y = img->height;
 
     switch (img->depth)
     {
         case 4:
         case 8:
         {
-            y = img->height;
             while (y--)
             {
                 RwUInt8 *pixel = pixels;
@@ -309,7 +306,6 @@ void RwPalQuantAddImage(RwPalQuant *pq, RwImage *img, RwReal weight)
         }
         case 32:
         {
-            y = img->height;
             while (y--)
             {
                 RwRGBA *color = (RwRGBA *)pixels;
