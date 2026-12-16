@@ -1945,3 +1945,15 @@ RenderHeatHaze__13FxEmitterBP_cFP8RwCameraUif = 0x003CC2D0; // type:func
 
 // The stat line formatter: ConstructStatLine calls it 35 times (the first at 0x2D416C); not matched yet.
 BuildStatLine__6CStatsFPcPviPvi = 0x002D60B0; // type:func
+// basky.c's VU0 maths (installed by SkyStart), camera end and start; skygraphics.cpp's frame buffer setup;
+// texcache's open
+_rwSkyMatrixMultiply = 0x0035B5E8; // type:func (invented name)
+_rwSkyV3dTransformPoint = 0x0035B660; // type:func (invented name)
+_rwSkyV3dTransformPoints = 0x0035B6C0; // type:func (invented name)
+_rwSkyV3dTransformVector = 0x0035B750; // type:func (invented name)
+_rwSkyV3dTransformVectors = 0x0035B7A8; // type:func (invented name)
+SkyCameraEndUpdate = 0x0035B1D0; // type:func (invented name)
+SkyStart = 0x003580F8; // type:func (invented name)
+SkyCreateFrameBufferRasters = 0x0035A348; // type:func (invented name)
+skyTexCacheOpenCache = 0x003683E8; // type:func (invented name)
+SkyRasterGetMipLevels = 0x0035B4E8; // type:func (invented name)

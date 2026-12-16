@@ -212,21 +212,24 @@ struct SkyTextureCacheEntry
     RwInt32 size;
 };
 
-// The frame buffers' entries, one per buffer of each double-buffered pair, 16 bytes apart (name invented).
+// The frame buffers' entries, one per buffer of each double-buffered pair (name invented): four variables, not two
+// arrays, as the game addresses each by its own symbol (%hi/%lo at 0x0035A35C-0x0035A3C4, 0x00359E54-0x00359E74).
 struct SkyFrameBufferCacheEntry
 {
     SkyTextureCacheEntry entry;
     RwUInt32 unused;
 };
 
-extern SkyFrameBufferCacheEntry D_0082A408[2];
-extern SkyFrameBufferCacheEntry D_0082A428[2];
+extern SkyFrameBufferCacheEntry D_0082A408;
+extern SkyFrameBufferCacheEntry D_0082A418;
+extern SkyFrameBufferCacheEntry D_0082A428;
+extern SkyFrameBufferCacheEntry D_0082A438;
 
 /* Points a frame buffer raster's TEX0 (TBP0, and CBP: its CLUT follows the pixels) at a buffer and makes the raster
    that buffer's owner, taking it from the buffer it owned before. A block, not a MACRO_START/MACRO_STOP do-while: that
    loop puts a label alignment nop into the second copy, which the game doesn't have. The raster is read again from the
    global for the owner store (the game reloads it after the stores through the entries). Names invented.
-   Near miss (24/76 words): the game loads TEX0's two words and computes TBP0 & 0x3FFF before any store, then stores
+   Near miss (20/76 words): the game loads TEX0's two words and computes TBP0 & 0x3FFF before any store, then stores
    TEX0 high, the owner, TEX0 low and the cache entry; here TEX0 low is loaded after the owner store, which shifts the
    register allocation by one (ext in t0, not t1). TODO(#1132) */
 #define SkyFrameBufferRasterUpdateMacro(_raster, _buffer)                                                         \
@@ -255,13 +258,13 @@ extern "C" void _rpSkyFrameBufferRastersUpdate()
     SkyFrameBufferCacheEntry *displayBuffer;
     if (D_00667A7C & 1)
     {
-        frameBuffer = &D_0082A428[0];
-        displayBuffer = &D_0082A408[0];
+        frameBuffer = &D_0082A428;
+        displayBuffer = &D_0082A408;
     }
     else
     {
-        frameBuffer = &D_0082A428[1];
-        displayBuffer = &D_0082A408[1];
+        frameBuffer = &D_0082A438;
+        displayBuffer = &D_0082A418;
     }
 
     if (D_00667A60)
@@ -286,5 +289,27 @@ extern "C" RwBool SkyRasterShowRaster(void *, void *, RwInt32)
         D_008299A0.galleryPackets[2] || D_008299A0.galleryPackets[3])
         skyTexCacheRestoreRequired = TRUE;
 
+    return TRUE;
+}
+
+// Name invented. Gives the four frame buffer cache entries the GS addresses of the buffers sceGsSetDefDBuffDc set up
+// (FBP counts 2048-word pages), then creates the frame and display buffer rasters on them; the device start calls it.
+extern "C" RwBool SkyCreateFrameBufferRasters()
+{
+    if (!D_0066C330)
+        return FALSE;
+
+    D_0082A408.entry.base = (*(long *)&D_008299A0.buffers.draw01.frame1 & GS_FRAME_FBP_M) << 11;
+    D_0082A418.entry.base = (*(long *)&D_008299A0.buffers.draw11.frame1 & GS_FRAME_FBP_M) << 11;
+    D_0082A428.entry.base = (*(long *)&D_008299A0.buffers.disp[0].dispfb & GS_DISPFB2_FBP_M) << 11;
+    D_0082A438.entry.base = (*(long *)&D_008299A0.buffers.disp[1].dispfb & GS_DISPFB2_FBP_M) << 11;
+    D_0082A408.entry.raster = NULL;
+    D_0082A418.entry.raster = NULL;
+    D_0082A428.entry.raster = NULL;
+    D_0082A438.entry.raster = NULL;
+
+    D_00667A64 = SkyCreateFBRaster();
+    D_00667A60 = SkyCreateDBRaster();
+    _rpSkyFrameBufferRastersUpdate();
     return TRUE;
 }

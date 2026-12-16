@@ -2,6 +2,16 @@
 #include <eetypes.h>
 
 typedef struct SkyDispatchModel SkyDispatchModel;
+
+/* The 2D dispatch models: the function that opens a VU1 batch and the microcode of each primitive (names invented;
+ * addCopyVU1Line passes the second word at 0x00364554, addCopyVU1Triangle the third at 0x003646C4) */
+struct SkyDispatchModel
+{
+    RwBool (*openVU1)(RwInt32 kind, RwInt32 numQwords, RwBool clip, RwInt32 primType, const void *code,
+                      const void *data);
+    const void *lineCode;
+    const void *triangleCode;
+};
 typedef void (*SkyCopyIndexedPrimitive)(const SkyDispatchModel *, const void *, RwIm2DVertex *, RwImVertexIndex *, RwInt32);
 
 enum { rxSKYTRANSTYPEFOG = 1 };
@@ -22,9 +32,109 @@ extern RwUInt128 *D_0066C270;
 extern RwUInt128 D_00600F60;
 extern RwUInt128 D_00600F70;
 extern RwUInt128 D_00600FF0;
+extern const RwUInt128 D_00600FE0;
+extern RwInt32 D_00667AD8;
+extern RwInt32 D_00667ADC;
 
 #define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
 #define ADD_TO_PKT(_q) MACRO_START { *D_0066C270++ = (_q); } MACRO_STOP
+
+extern void func_00364128(void);
+
+/* Sends one 2D line to VU1: its two vertices of four qwords each between the batch header and the end-of-batch qword
+ * (D_00600FE0). D_00667AD8 asks for clipping.
+ * Near miss (66/89 words; addCopyVU1Triangle 77/108): the code and schedule are the game's but for the temporaries'
+ * registers in the vertex copies (the packet pointer's updates in $v1 and the end qword's address in $a1 in the game,
+ * 0x003645D0-0x0036465C) */
+void addCopyVU1Line(const SkyDispatchModel *model, const void *data, RwIm2DVertex *vert1, RwIm2DVertex *vert2)
+{
+    RwBool clip = D_00667AD8 != 0;
+
+    if (!model->openVU1(3, 8, clip, 1, model->lineCode, data))
+        clip = FALSE;
+    if (clip)
+    {
+        RwUInt128 ltmp;
+        u_long tmp, tmp1;
+
+        tmp = 0x1000000AL;
+        tmp1 = 0x0100040404000001L;
+        MAKE128(ltmp, tmp1, tmp);
+        ADD_TO_PKT(ltmp);
+        tmp1 = 0xF811L << 47;
+        tmp = 0xC000C00020000000L;
+        MAKE128(ltmp, tmp1, tmp);
+        ADD_TO_PKT(ltmp);
+        ltmp = ((RwUInt128 *)vert1)[0];
+        ADD_TO_PKT(ltmp);
+        ltmp = ((RwUInt128 *)vert1)[1];
+        ADD_TO_PKT(ltmp);
+        ltmp = ((RwUInt128 *)vert1)[2];
+        ADD_TO_PKT(ltmp);
+        ltmp = ((RwUInt128 *)vert1)[3];
+        ADD_TO_PKT(ltmp);
+        ltmp = ((RwUInt128 *)vert2)[0];
+        ADD_TO_PKT(ltmp);
+        ltmp = ((RwUInt128 *)vert2)[1];
+        ADD_TO_PKT(ltmp);
+        ltmp = ((RwUInt128 *)vert2)[2];
+        ADD_TO_PKT(ltmp);
+        ltmp = ((RwUInt128 *)vert2)[3];
+        ADD_TO_PKT(ltmp);
+        ADD_TO_PKT(D_00600FE0);
+        func_00364128();
+    }
+}
+
+/* As addCopyVU1Line, for a triangle (D_00667ADC asks for clipping) */
+void addCopyVU1Triangle(const SkyDispatchModel *model, const void *data, RwIm2DVertex *vert1, RwIm2DVertex *vert2,
+                        RwIm2DVertex *vert3)
+{
+    RwBool clip = D_00667ADC != 0;
+
+    if (!model->openVU1(3, 12, clip, 5, model->triangleCode, data))
+        clip = FALSE;
+    if (clip)
+    {
+        RwUInt128 ltmp;
+        u_long tmp, tmp1;
+
+        tmp = 0x1000000EL;
+        tmp1 = 0x0100040404000001L;
+        MAKE128(ltmp, tmp1, tmp);
+        ADD_TO_PKT(ltmp);
+        tmp1 = 0xF819L << 47;
+        tmp = 0xC000C00020000000L;
+        MAKE128(ltmp, tmp1, tmp);
+        ADD_TO_PKT(ltmp);
+        ltmp = ((RwUInt128 *)vert1)[0];
+        ADD_TO_PKT(ltmp);
+        ltmp = ((RwUInt128 *)vert1)[1];
+        ADD_TO_PKT(ltmp);
+        ltmp = ((RwUInt128 *)vert1)[2];
+        ADD_TO_PKT(ltmp);
+        ltmp = ((RwUInt128 *)vert1)[3];
+        ADD_TO_PKT(ltmp);
+        ltmp = ((RwUInt128 *)vert2)[0];
+        ADD_TO_PKT(ltmp);
+        ltmp = ((RwUInt128 *)vert2)[1];
+        ADD_TO_PKT(ltmp);
+        ltmp = ((RwUInt128 *)vert2)[2];
+        ADD_TO_PKT(ltmp);
+        ltmp = ((RwUInt128 *)vert2)[3];
+        ADD_TO_PKT(ltmp);
+        ltmp = ((RwUInt128 *)vert3)[0];
+        ADD_TO_PKT(ltmp);
+        ltmp = ((RwUInt128 *)vert3)[1];
+        ADD_TO_PKT(ltmp);
+        ltmp = ((RwUInt128 *)vert3)[2];
+        ADD_TO_PKT(ltmp);
+        ltmp = ((RwUInt128 *)vert3)[3];
+        ADD_TO_PKT(ltmp);
+        ADD_TO_PKT(D_00600FE0);
+        func_00364128();
+    }
+}
 
 /* Ends a VU1 dispatch: the qwords initVu1DispatchStuff builds at 0x00600F70, 0x00600F60 and 0x00600FF0 around a
  * FLUSH. Name invented. */

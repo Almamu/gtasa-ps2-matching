@@ -705,7 +705,7 @@ glabel func_00358C60
   .L003596CC:
     /* 25984C 003596CC 4C11848F */  lw         $a0, %gp_rel(D_0066C33C)($gp)
     /* 259850 003596D0 1000053C */  lui        $a1, (0x100000 >> 16)
-    /* 259854 003596D4 FAA00D0C */  jal        func_003683E8
+    /* 259854 003596D4 FAA00D0C */  jal        skyTexCacheOpenCache
     /* 259858 003596D8 2328A400 */   subu      $a1, $a1, $a0
     /* 25985C 003596DC 01000324 */  addiu      $v1, $zero, 0x1
     /* 259860 003596E0 01000424 */  addiu      $a0, $zero, 0x1

@@ -2,6 +2,9 @@
 #include <eetypes.h>
 #include <libgraph.h>
 
+// RenderWare's MAKE128: a DMA quadword from its two 64-bit halves (pcpyld, the high half first)
+#define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
+
 typedef void (*SkyRasterCacheUploadCallBack)(RwRaster *raster, RwBool lock);
 typedef void (*SkyCacheReleaseCallBack)(RwRaster *raster);
 
@@ -333,6 +336,58 @@ extern "C" RwBool skyTexCacheCloseCache()
     return TRUE;
 }
 
+extern "C" void _skyTexCacheNullUploadRaster(RwRaster *, RwBool);
+extern "C" void func_00367EC8(RwRaster *raster, RwBool lock);
+extern RwInt32 D_00667AF4;
+
+// The upload packet's fixed qwords: TEXFLUSH, TRXPOS, TRXDIR and its GIF tag (A+D, five registers).
+extern RwUInt128 D_0082A880[4];
+
+// Name inferred, as skyTexCacheCloseCache's counterpart: the cache takes the GS memory from base to base + size.
+// Near miss (45/64 words): the game stores the entries' fields and the packet's qwords in another order
+// (0x00368400-0x00368408, 0x0036845C-0x0036847C, 0x003684C4-0x003684D4), which the statement order only partly steers
+extern "C" RwBool skyTexCacheOpenCache(RwInt32 base, RwInt32 size)
+{
+    D_00601180.base = base;
+    D_00601180.initialBase = base;
+    D_00601180.size = size;
+    D_00667AF4 = 0;
+
+    if (D_00601180.enabled)
+    {
+        D_00601180.entries =
+            static_cast<SkyTextureCacheEntry *>(RwMalloc(D_00667AF0 * sizeof(SkyTextureCacheEntry), 0x40411));
+        if (!D_00601180.entries)
+            return FALSE;
+
+        D_00601180.context2Entry = noCacheEntry;
+        D_00601180.oldestEntry = noCacheEntry;
+        D_00601180.entryCapacity = D_00667AF0;
+        D_00601180.lastLockedEntry = D_00667AF0;
+        D_00601180.uploadRaster = func_00367EC8;
+        D_00601180.lastUploadedRaster = NULL;
+        D_00601180.context1Entry = noCacheEntry;
+        D_00601180.newestEntry = noCacheEntry;
+    }
+    else
+        D_00601180.uploadRaster = _skyTexCacheNullUploadRaster;
+
+    {
+        RwUInt128 texflush, trxpos, trxdir, giftag;
+
+        MAKE128(texflush, SCE_GS_TEXFLUSH, 0);
+        MAKE128(trxpos, SCE_GS_TRXPOS, 0);
+        MAKE128(trxdir, SCE_GS_TRXDIR, 0);
+        MAKE128(giftag, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(5, 1, 0, 0, 0, 1));
+        D_0082A880[0] = texflush;
+        D_0082A880[1] = trxpos;
+        D_0082A880[2] = trxdir;
+        D_0082A880[3] = giftag;
+    }
+
+    return TRUE;
+}
+
 extern "C" RwInt32 RpSkyTexCacheGetStartAddress()
 {
     return D_00601180.base;
@@ -396,9 +451,6 @@ extern "C" void RpSkyTexCacheReleaseRaster(RwRaster *raster)
     if (raster == D_00601180.lastUploadedRaster)
         D_00601180.lastUploadedRaster = NULL;
 }
-
-// RenderWare's MAKE128: a DMA quadword from its two 64-bit halves (pcpyld, the high half first)
-#define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
 
 extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
 extern RwUInt128 *D_0066C270;
@@ -500,7 +552,6 @@ extern "C" void func_003695B0(RwRaster *raster)
 }
 
 extern "C" void SyncDCache(void *start, void *end);
-extern RwUInt128 D_0082A880;
 
 // Builds the DMA chain that uploads size bytes from address to the GS in IMAGE transfers of at most 0x7FEE quadwords,
 // in the 64-byte aligned buffer.
@@ -539,7 +590,7 @@ extern "C" void *func_00369AC8(void *buffer, RwUInt32 address, long size, RwUInt
         *packet++ = qword;
         MAKE128(qword, 0xE, ((u_long)1 << 60) | 0x8001);
         *packet++ = qword;
-        *packet++ = D_0082A880;
+        *packet++ = D_0082A880[0];
     }
 
     SyncDCache((void *)(((RwUInt32)buffer + 0x3F) & ~0x3F), (RwUInt8 *)packet + 127);

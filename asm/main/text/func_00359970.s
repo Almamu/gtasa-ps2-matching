@@ -168,7 +168,7 @@ glabel func_00359970
     /* 259D28 00359BA8 53000010 */  b          .L00359CF8
     /* 259D2C 00359BAC 0CC880AF */   sw        $zero, %gp_rel(D_006679FC)($gp)
   jlabel .L00359BB0
-    /* 259D30 00359BB0 3E600D0C */  jal        func_003580F8
+    /* 259D30 00359BB0 3E600D0C */  jal        SkyStart
     /* 259D34 00359BB4 00000000 */   nop
     /* 259D38 00359BB8 4F000010 */  b          .L00359CF8
     /* 259D3C 00359BBC 2D184000 */   daddu     $v1, $v0, $zero
