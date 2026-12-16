@@ -36,13 +36,20 @@ public:
     float GetCenterX() { return (1.0f / OCCLUDER_UNITS_PER_METRE) * iCenterX; }
     float GetCenterY() { return (1.0f / OCCLUDER_UNITS_PER_METRE) * iCenterY; }
     float GetCenterZ() { return (1.0f / OCCLUDER_UNITS_PER_METRE) * iCenterZ; }
+    // ProcessOneOccluder's Pos takes each float through two more copies before its quadword store (0x3B1CF8-0x3B1D60:
+    // built, copied as an RwV3d, made a CVector again), which this inline's RwV3d return conversion gives.
+    // TODO(#1503): the (RwV3d) cast stands in for whatever made the game copy the centre twice; the game's first copy
+    // is also a frame slot of its own (0x1E0, before the matrices) where this one shares one, so the matrices sit
+    // 0x10 lower than the game's
+    CVector GetCenter() { return (RwV3d)CVector(GetCenterX(), GetCenterY(), GetCenterZ()); }
     void SetCenterX(float Val) { iCenterX = Val * OCCLUDER_UNITS_PER_METRE; }
     void SetCenterY(float Val) { iCenterY = Val * OCCLUDER_UNITS_PER_METRE; }
     void SetCenterZ(float Val) { iCenterZ = Val * OCCLUDER_UNITS_PER_METRE; }
 
     float GetLength() { return (1.0f / OCCLUDER_UNITS_PER_METRE) * iLength; }
     float GetWidth() { return (1.0f / OCCLUDER_UNITS_PER_METRE) * iWidth; }
-    float GetHeight() { return iHeight / OCCLUDER_UNITS_PER_METRE; }
+    // a multiply by the reciprocal like the others on the PS2 (lui 0x3E80 at 0x3B1EA4), not PC's divide
+    float GetHeight() { return (1.0f / OCCLUDER_UNITS_PER_METRE) * iHeight; }
     void SetLength(float Val) { iLength = Val * OCCLUDER_UNITS_PER_METRE; }
     void SetWidth(float Val) { iWidth = Val * OCCLUDER_UNITS_PER_METRE; }
     void SetHeight(float Val) { iHeight = Val * OCCLUDER_UNITS_PER_METRE; }
