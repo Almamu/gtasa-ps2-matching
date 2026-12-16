@@ -177,6 +177,237 @@ RwBool SetSkyRenderState(RwInt32 state, void *value)
     return TRUE;
 }
 
+extern u_long D_00667A20; /* the GS ZBUF_1 shadow */
+extern u_long D_00667A40; /* and FOGCOL's */
+extern const RwInt32 D_00600D08[6][6]; /* ALPHA_1 for each destination and source blend, -1 where the GS can't */
+extern RwReal *D_0066C324; /* the fog table in use */
+extern RwReal D_0082A450[];
+extern RwReal D_0082A530[];
+extern RwReal D_0082A610[];
+
+/* The device's render state getter (RwRenderStateGet's; name invented): reads each state back from the GS registers'
+ * shadows.
+ * TODO(#1121): near-miss (257 instructions to the original's 259, the same flow). Left: block layout. The game sends
+ * the blend states' negative ALPHA_1 test to the default's return FALSE (0x00350A64) and branches on the mismatches
+ * with the return value in the delay slot (0x00350AB0), and shares the perspective test's FALSE store with the alpha
+ * test function's unknown values (0x003509A0); here gcc gives the first return FALSE a block of its own after the
+ * test, inverts the mismatch branches around it, and keeps the alpha test's store apart. */
+RwBool func_003508F0(RwRenderState state, void *value)
+{
+    switch (state)
+    {
+    case rwRENDERSTATETEXTURERASTER:
+        *(RwRaster **)value = (D_0066C310 == (RwRaster *)-1) ? NULL : D_0066C310;
+        break;
+    case rwRENDERSTATETEXTUREADDRESS:
+        if ((skyClamp_1 & 0x3) != (skyClamp_1 & 0xC))
+            *(RwTextureAddressMode *)value = rwTEXTUREADDRESSNATEXTUREADDRESS;
+        else if (skyClamp_1 & 0x3)
+            *(RwTextureAddressMode *)value = rwTEXTUREADDRESSCLAMP;
+        else
+            *(RwTextureAddressMode *)value = rwTEXTUREADDRESSWRAP;
+        break;
+    case rwRENDERSTATETEXTUREADDRESSU:
+        if (skyClamp_1 & 0x3)
+            *(RwTextureAddressMode *)value = rwTEXTUREADDRESSCLAMP;
+        else
+            *(RwTextureAddressMode *)value = rwTEXTUREADDRESSWRAP;
+        break;
+    case rwRENDERSTATETEXTUREADDRESSV:
+        if (skyClamp_1 & 0xC)
+            *(RwTextureAddressMode *)value = rwTEXTUREADDRESSCLAMP;
+        else
+            *(RwTextureAddressMode *)value = rwTEXTUREADDRESSWRAP;
+        break;
+    case rwRENDERSTATETEXTUREPERSPECTIVE:
+        if (skyPrim_State & 0x100)
+            *(RwBool *)value = FALSE;
+        else
+            *(RwBool *)value = TRUE;
+        break;
+    case rwRENDERSTATEZTESTENABLE:
+        *(RwBool *)value = (skyTest_1 & 0x60000) == 0x40000;
+        break;
+    case rwRENDERSTATESHADEMODE:
+        *(RwShadeMode *)value = (skyPrim_State & 0x8) ? rwSHADEMODEGOURAUD : rwSHADEMODEFLAT;
+        break;
+    case rwRENDERSTATEZWRITEENABLE:
+        *(RwBool *)value = !((RwInt32)(D_00667A20 >> 32) & 1);
+        break;
+    case rwRENDERSTATETEXTUREFILTER:
+        switch ((long)D_00667A50 & 0x1E0)
+        {
+        case 0x000:
+            *(RwTextureFilterMode *)value = rwFILTERNEAREST;
+            break;
+        case 0x060:
+            *(RwTextureFilterMode *)value = rwFILTERLINEAR;
+            break;
+        case 0x080:
+            *(RwTextureFilterMode *)value = rwFILTERMIPNEAREST;
+            break;
+        case 0x120:
+            *(RwTextureFilterMode *)value = rwFILTERMIPLINEAR;
+            break;
+        case 0x0C0:
+            *(RwTextureFilterMode *)value = rwFILTERLINEARMIPNEAREST;
+            break;
+        case 0x160:
+            *(RwTextureFilterMode *)value = rwFILTERLINEARMIPLINEAR;
+            break;
+        default:
+            return FALSE;
+        }
+        break;
+    case rwRENDERSTATESRCBLEND:
+    {
+        RwInt32 alpha;
+
+        if ((long)D_00667A58 < 0)
+            return FALSE;
+        alpha = D_00600D08[D_00667A74][D_00667A70];
+        if (D_00667A70 == 1 && D_00667A74 == D_00667A70)
+        {
+            if (D_00667A58 != (alpha | 0x8000000000L))
+                return FALSE;
+        }
+        else if (D_00667A58 != alpha)
+            return FALSE;
+        switch (D_00667A70)
+        {
+        case 0:
+            *(RwBlendFunction *)value = rwBLENDZERO;
+            break;
+        case 1:
+            *(RwBlendFunction *)value = rwBLENDONE;
+            break;
+        case 2:
+            *(RwBlendFunction *)value = rwBLENDSRCALPHA;
+            break;
+        case 3:
+            *(RwBlendFunction *)value = rwBLENDINVSRCALPHA;
+            break;
+        case 4:
+            *(RwBlendFunction *)value = rwBLENDDESTALPHA;
+            break;
+        case 5:
+            *(RwBlendFunction *)value = rwBLENDINVDESTALPHA;
+            break;
+        default:
+            return FALSE;
+        }
+        break;
+    }
+    case rwRENDERSTATEDESTBLEND:
+    {
+        RwInt32 alpha;
+
+        if ((long)D_00667A58 < 0)
+            return FALSE;
+        alpha = D_00600D08[D_00667A74][D_00667A70];
+        if (D_00667A70 == 1 && D_00667A74 == D_00667A70)
+        {
+            if (D_00667A58 != (alpha | 0x8000000000L))
+                return FALSE;
+        }
+        else if (D_00667A58 != alpha)
+            return FALSE;
+        switch (D_00667A74)
+        {
+        case 0:
+            *(RwBlendFunction *)value = rwBLENDZERO;
+            break;
+        case 1:
+            *(RwBlendFunction *)value = rwBLENDONE;
+            break;
+        case 2:
+            *(RwBlendFunction *)value = rwBLENDSRCALPHA;
+            break;
+        case 3:
+            *(RwBlendFunction *)value = rwBLENDINVSRCALPHA;
+            break;
+        case 4:
+            *(RwBlendFunction *)value = rwBLENDDESTALPHA;
+            break;
+        case 5:
+            *(RwBlendFunction *)value = rwBLENDINVDESTALPHA;
+            break;
+        default:
+            return FALSE;
+        }
+        break;
+    }
+    case rwRENDERSTATEVERTEXALPHAENABLE:
+        *(RwBool *)value = D_0066C318;
+        break;
+    case rwRENDERSTATEFOGENABLE:
+        *(RwBool *)value = (RwInt32)(skyPrim_State >> 5) & 1;
+        break;
+    case rwRENDERSTATEFOGCOLOR:
+        *(RwInt32 *)value = ((D_00667A40 & 0xFF) << 16) | (D_00667A40 & 0xFF00) | ((D_00667A40 >> 16) & 0xFF) |
+                            0xFF000000;
+        break;
+    case rwRENDERSTATEFOGTYPE:
+        if (D_0066C324 == D_0082A450)
+            *(RwFogType *)value = rwFOGTYPELINEAR;
+        else if (D_0066C324 == D_0082A530)
+            *(RwFogType *)value = rwFOGTYPEEXPONENTIAL;
+        else if (D_0066C324 == D_0082A610)
+            *(RwFogType *)value = rwFOGTYPEEXPONENTIAL2;
+        else
+            *(RwFogType *)value = rwFOGTYPENAFOGTYPE;
+        break;
+    case rwRENDERSTATECULLMODE:
+        *(RwCullMode *)value = D_0066C31C;
+        break;
+    case rwRENDERSTATEALPHATESTFUNCTION:
+        if (!(skyTest_1 & 0x1))
+            *(RwAlphaTestFunction *)value = rwALPHATESTFUNCTIONALWAYS;
+        else
+        {
+            switch (skyTest_1 & 0x300E)
+            {
+            case 0x0:
+                *(RwAlphaTestFunction *)value = rwALPHATESTFUNCTIONNEVER;
+                break;
+            case 0x2:
+                *(RwAlphaTestFunction *)value = rwALPHATESTFUNCTIONALWAYS;
+                break;
+            case 0x4:
+                *(RwAlphaTestFunction *)value = rwALPHATESTFUNCTIONLESS;
+                break;
+            case 0x6:
+                *(RwAlphaTestFunction *)value = rwALPHATESTFUNCTIONLESSEQUAL;
+                break;
+            case 0x8:
+                *(RwAlphaTestFunction *)value = rwALPHATESTFUNCTIONEQUAL;
+                break;
+            case 0xA:
+                *(RwAlphaTestFunction *)value = rwALPHATESTFUNCTIONGREATEREQUAL;
+                break;
+            case 0xC:
+                *(RwAlphaTestFunction *)value = rwALPHATESTFUNCTIONGREATER;
+                break;
+            case 0xD: /* sic: NOTEQUAL is 0xE (0x00350C3C's table) */
+                *(RwAlphaTestFunction *)value = rwALPHATESTFUNCTIONNOTEQUAL;
+                break;
+            default:
+                *(RwAlphaTestFunction *)value = rwALPHATESTFUNCTIONNAALPHATESTFUNCTION;
+                break;
+            }
+        }
+        break;
+    case rwRENDERSTATEALPHATESTFUNCTIONREF:
+        /* 1 / 0.50196123, the setter's scale (0x00663238) */
+        *(RwInt32 *)value = (RwInt32)((RwReal)(long)((skyTest_1 & 0xFF0) >> 4) * 1.9921883f);
+        break;
+    default:
+        return FALSE;
+    }
+
+    return TRUE;
+}
+
 /* rwSTANDARDCAMERAENDUPDATE (name inferred): flushes the texture cache after a camera raster's frame, rebuilds its
  * mipmaps when it asks for automatic ones, and ends the frame's render timing */
 RwBool SkyCameraEndUpdate(void *out, void *cameraIn, RwInt32 flags)
@@ -243,11 +474,184 @@ struct SkyRasterExt
     RwUInt8 pad37;
     void *palette;
     void *mipPixels[7];
+    void *unknown58; /* a camera texture's, which a lock needs (0x00356B80) */
 };
 
 #define RASTEREXTFROMRASTER(raster) ((SkyRasterExt *)(((RwUInt8 *)(raster)) + skyRasterExt))
 
 extern long D_00667A28; /* the GS FRAME_1 register shadow (skyblit.c) */
+
+extern void _rwDMAWaitQueue(void);
+extern RwInt32 D_00667A7C;
+extern sceGsDBuffDc D_008299A0;
+extern u_long D_00667A38; /* XYOFFSET_1 */
+/* the DMA's interlace state: whether the field matters, and its parity bits (skyblit.c's) */
+extern RwUInt8 D_0066C27C;
+extern RwUInt8 D_0066C27D;
+extern volatile RwUInt8 D_0066C27E;
+extern volatile RwUInt8 _rwDMAFlipPending;
+
+/* eekernel.h maps DI and EI onto the kernel's DIntr and EIntr calls; the driver inlines DI's loop and EI (as skyblit.c)
+ * TODO(#1496) EI is a memory barrier here as well: the packet pointer is read again after it (0x00351D0C). */
+#undef DI
+#undef EI
+#define EI() __asm__ volatile("ei" : : : "memory")
+/* TODO(#1424, #1488) DI() as one asm loop that reads Status into $v1 without telling the compiler (as badma.c's): the
+ * mask is set up outside it (0x00351CBC) */
+#define DI()                                                                                                           \
+    do                                                                                                                 \
+    {                                                                                                                  \
+        __asm__ volatile(".set push\n\t.set noreorder\n"                                                               \
+                         "1:\n\tdi\n\tsync.p\n\tmfc0 $3, $12\n\tand $3, $3, %0\n\tnop\n\tbnez $3, 1b\n\tnop\n"         \
+                         ".set pop"                                                                                    \
+                         :                                                                                             \
+                         : "r"(0x00010000));                                                                           \
+    } while (0)
+
+/* rwSTANDARDCAMERACLEAR (name inferred): draws the camera's raster over in 32 pixel wide sprites, colour and depth as
+ * the clear mode asks; a camera texture is drawn into through its texture's place in GS memory, which it needs to be
+ * locked in the texture cache for.
+ * TODO(#1121): near-miss (275 instructions to the original's 279, the same flow). Left: the GIF tag's loop count, which
+ * the game works out in 64 bits from the strip count kept in $s0 over the call (0x003519FC, an add chain where a
+ * multiply by three gives shifts), and the register allocation that follows: the GS register values go through $a0,
+ * not a callee-saved register, and the XYOFFSET value has a register of its own (0x00351D00). */
+RwBool func_003518F8(void *camera, void *colour, RwInt32 clearMode)
+{
+    RwRaster *raster;
+    RwInt32 numStrips;
+    RwInt32 x;
+    RwUInt128 ltmp;
+    u_long tmp, tmp1;
+
+    _rwDMAWaitQueue();
+
+    raster = ((RwCamera *)camera)->frameBuffer;
+    if ((raster->cType & rwRASTERTYPEMASK) == rwRASTERTYPECAMERATEXTURE)
+    {
+        SkyRasterExt *ext = RASTEREXTFROMRASTER(raster->parent);
+
+        if (!ext->cacheLocked)
+            return FALSE;
+        /* the texture's TBP0, TBW and PSM as FRAME_1's FBP, FBW and PSM */
+        D_00667A28 = ((ext->lsb >> 5) & 0x1FF) | ((ext->lsb << 2) & 0x3F0000) | ((ext->lsb << 4) & 0x3F000000);
+    }
+    else if (D_00667A7C & 1)
+        D_00667A28 = *(u_long *)&D_008299A0.draw01.frame1;
+    else
+        D_00667A28 = *(u_long *)&D_008299A0.draw11.frame1;
+
+    raster = ((RwCamera *)camera)->frameBuffer;
+    numStrips = (((raster->width + raster->nOffsetX + 31) & ~31) - (raster->nOffsetX & ~31)) >> 5;
+    func_0034E968(0x80000000, numStrips * 3 + 11);
+
+    tmp = SCE_GIF_SET_TAG(numStrips * 3 + 10, 1, 0, 0, 0, 1);
+    tmp1 = SCE_GIF_PACKED_AD;
+    MAKE128(ltmp, tmp1, tmp);
+    ADD_TO_PKT(ltmp);
+
+    if (clearMode & rwCAMERACLEARIMAGE)
+    {
+        tmp = (RwUInt32)D_00667A28;
+        tmp1 = SCE_GS_FRAME_1;
+        MAKE128(ltmp, tmp1, tmp);
+        ADD_TO_PKT(ltmp);
+    }
+    else
+    {
+        tmp = D_00667A28 | ((u_long)0xFFFFFFFF << 32);
+        tmp1 = SCE_GS_FRAME_1;
+        MAKE128(ltmp, tmp1, tmp);
+        ADD_TO_PKT(ltmp);
+    }
+
+    if (clearMode & rwCAMERACLEARZ)
+    {
+        tmp = D_00667A20 & ~((u_long)1 << 32);
+        tmp1 = SCE_GS_ZBUF_1;
+        MAKE128(ltmp, tmp1, tmp);
+        ADD_TO_PKT(ltmp);
+    }
+    else
+    {
+        tmp = D_00667A20 | ((u_long)1 << 32);
+        tmp1 = SCE_GS_ZBUF_1;
+        MAKE128(ltmp, tmp1, tmp);
+        ADD_TO_PKT(ltmp);
+    }
+
+    tmp = (skyTest_1 & ~0x54001L) | 0x30000;
+    tmp1 = SCE_GS_TEST_1;
+    MAKE128(ltmp, tmp1, tmp);
+    ADD_TO_PKT(ltmp);
+    tmp1 = SCE_GS_XYOFFSET_1;
+    MAKE128(ltmp, tmp1, 0);
+    ADD_TO_PKT(ltmp);
+    tmp1 = SCE_GS_SCISSOR_1;
+    MAKE128(ltmp, tmp1, 0x7FFF00007FFF0000L);
+    ADD_TO_PKT(ltmp);
+    tmp1 = SCE_GS_PRIM;
+    MAKE128(ltmp, tmp1, SCE_GS_PRIM_SPRITE);
+    ADD_TO_PKT(ltmp);
+
+    raster = ((RwCamera *)camera)->frameBuffer;
+    for (x = raster->nOffsetX; x < raster->width + raster->nOffsetX; x = (x + 32) & ~31)
+    {
+        RwInt32 x1;
+
+        tmp = (raster->nOffsetY << 20) | (x << 4);
+        tmp1 = SCE_GS_XYZ2;
+        MAKE128(ltmp, tmp1, tmp);
+        ADD_TO_PKT(ltmp);
+
+        if (clearMode & rwCAMERACLEARIMAGE)
+        {
+            const RwRGBA *rgba = (const RwRGBA *)colour;
+
+            tmp = (RwUInt32)(((RwInt32)(rgba->alpha * 0.502f) << 24) | (rgba->blue << 16) | (rgba->green << 8) |
+                             rgba->red);
+        }
+        else
+            tmp = 0;
+        tmp1 = SCE_GS_RGBAQ;
+        MAKE128(ltmp, tmp1, tmp);
+        ADD_TO_PKT(ltmp);
+
+        raster = ((RwCamera *)camera)->frameBuffer;
+        x1 = x + 32;
+        if (raster->width + raster->nOffsetX < x1)
+            x1 = raster->width + raster->nOffsetX;
+        tmp = ((raster->height + raster->nOffsetY) << 20) | (x1 << 4);
+        tmp1 = SCE_GS_XYZ2;
+        MAKE128(ltmp, tmp1, tmp);
+        ADD_TO_PKT(ltmp);
+    }
+
+    tmp1 = SCE_GS_FRAME_1;
+    MAKE128(ltmp, tmp1, D_00667A28);
+    ADD_TO_PKT(ltmp);
+    tmp1 = SCE_GS_ZBUF_1;
+    MAKE128(ltmp, tmp1, D_00667A20);
+    ADD_TO_PKT(ltmp);
+
+    tmp = D_00667A38 & ~((u_long)1 << 35);
+    if (D_0066C27C)
+    {
+        u_long field;
+
+        DI();
+        field = D_0066C27D ^ (D_0066C27E & 1) ^ _rwDMAFlipPending;
+        EI();
+        tmp |= field << 35;
+    }
+    tmp1 = SCE_GS_XYOFFSET_1;
+    MAKE128(ltmp, tmp1, tmp);
+    ADD_TO_PKT(ltmp);
+    tmp1 = SCE_GS_XYOFFSET_2;
+    MAKE128(ltmp, tmp1, tmp);
+    ADD_TO_PKT(ltmp);
+
+    return TRUE;
+}
 
 /* The bit number of a value's highest set bit (-1 for none) */
 static RwInt32 SkyFindMSB(RwUInt32 value)
@@ -483,6 +887,276 @@ RwBool _rwSkyRasterUnlock(void *out, void *rasterIn, RwInt32 flags)
         raster->privateFlags &= ~(skyRASTERPIXELLOCKED | skyRASTERPIXELLOCKEDRAW);
 
     return TRUE;
+}
+
+extern RwInt32 func_003331D8(RwInt32 code, ...); /* _rwerror */
+extern RwError *func_003332A0(RwError *error); /* RwErrorSet */
+extern void func_00355B50(RwRaster *raster);
+extern void func_00355E38(RwRaster *raster);
+extern sceGsStoreImage D_0082A800; /* the read back's GS store image packet */
+
+#define E_RW_INVRASTERLOCKREQ 0x8000000E
+#define E_RW_INVRASTERMIPLEVEL 0x8000000F
+
+/* RWERROR with the core plugin's ID (name invented) */
+#define SKYRWERROR(ecode)                                                                                              \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        RwError error;                                                                                                 \
+                                                                                                                       \
+        error.pluginID = 1;                                                                                            \
+        error.errorCode = func_003331D8(ecode);                                                                        \
+        func_003332A0(&error);                                                                                         \
+    }                                                                                                                  \
+    MACRO_STOP
+
+/* Reads a camera raster's pixels back from GS memory into its system memory copy, as many rows at a time as a
+ * transfer takes (less than a megabyte, a quadword multiple), and locks it for reading. Name invented. */
+#define SkyRasterReadBack(_raster, _sbp, _sbw, _spsm)                                                                  \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        RwInt32 rows, y, numRows;                                                                                      \
+        RwUInt8 *dst;                                                                                                  \
+                                                                                                                       \
+        if (!(_raster)->cpPixels || ((RwUInt32)(_raster)->cpPixels & 0xF))                                             \
+            return FALSE;                                                                                              \
+                                                                                                                       \
+        func_0034DD70();                                                                                               \
+        func_0034DD70();                                                                                               \
+        sceGsSyncPath(0, 0);                                                                                           \
+                                                                                                                       \
+        rows = (_raster)->height;                                                                                      \
+        y = (_raster)->nOffsetY;                                                                                       \
+        dst = (_raster)->cpPixels;                                                                                     \
+        numRows = 0xFFFF0 / (((_raster)->width * (_raster)->depth) >> 3);                                              \
+        if (numRows < rows)                                                                                            \
+        {                                                                                                              \
+            RwInt32 size = numRows * (((_raster)->width * (_raster)->depth) >> 3);                                     \
+                                                                                                                       \
+            while (size & 0xF)                                                                                         \
+            {                                                                                                          \
+                numRows--;                                                                                             \
+                size = numRows * (((_raster)->width * (_raster)->depth) >> 3);                                         \
+            }                                                                                                          \
+            if (!numRows)                                                                                              \
+                return FALSE;                                                                                          \
+        }                                                                                                              \
+        else                                                                                                           \
+            numRows = rows;                                                                                            \
+                                                                                                                       \
+        SyncDCache((_raster)->cpPixels, (_raster)->cpPixels + (((_raster)->width * (_raster)->depth) >> 3) *           \
+                                                                  (_raster)->height);                                  \
+                                                                                                                       \
+        while (rows)                                                                                                   \
+        {                                                                                                              \
+            RwInt32 result;                                                                                            \
+                                                                                                                       \
+            sceGsSetDefStoreImage(&D_0082A800, (_sbp), (_sbw), (_spsm), (_raster)->nOffsetX & 0x7FF, y & 0x7FF,        \
+                                  (_raster)->width, numRows);                                                          \
+            SyncDCache(&D_0082A800, (RwUInt8 *)&D_0082A800 + 0x70);                                                    \
+            while (*(volatile u_int *)&sceDmaGetChan(1)->chcr & D_CHCR_STR_M)                                          \
+                ;                                                                                                      \
+            while (*(volatile u_int *)&sceDmaGetChan(2)->chcr & D_CHCR_STR_M)                                          \
+                ;                                                                                                      \
+            sceGsSyncPath(0, 0);                                                                                       \
+            result = sceGsExecStoreImage(&D_0082A800, (u_long128 *)dst);                                               \
+            if (result == -1 && sceGsExecStoreImage(&D_0082A800, (u_long128 *)dst) == result)                          \
+                return FALSE;                                                                                          \
+                                                                                                                       \
+            rows -= numRows;                                                                                           \
+            y += numRows;                                                                                              \
+            dst += (((_raster)->width * (_raster)->depth) >> 3) * numRows;                                             \
+            if (rows < numRows)                                                                                        \
+                numRows = rows;                                                                                        \
+        }                                                                                                              \
+                                                                                                                       \
+        (_raster)->stride = ((_raster)->width * (_raster)->depth) >> 3;                                                \
+        *pixels = (_raster)->cpPixels;                                                                                 \
+        (_raster)->privateFlags |= skyRASTERPIXELLOCKEDREAD;                                                           \
+        return TRUE;                                                                                                   \
+    }                                                                                                                  \
+    MACRO_STOP
+
+/* The smallest width and height a texture's mip level keeps for its pixel format (name invented) */
+static void SkyRasterMinMipSize(const SkyRasterExt *ext, RwInt32 *minWidth, RwInt32 *minHeight)
+{
+    u_long psm = (ext->lsb >> 20) & 0x3F;
+    RwInt32 width = 0;
+    RwInt32 height = 1;
+
+    switch (psm)
+    {
+    case SCE_GS_PSMCT32:
+    case SCE_GS_PSMZ32:
+        width = 2;
+        break;
+    case SCE_GS_PSMCT16:
+    case SCE_GS_PSMCT16S:
+    case SCE_GS_PSMZ16:
+    case SCE_GS_PSMZ16S:
+        width = 4;
+        break;
+    case SCE_GS_PSMCT24:
+    case SCE_GS_PSMT8:
+    case SCE_GS_PSMT4:
+    case SCE_GS_PSMT8H:
+    case SCE_GS_PSMT4HL:
+    case SCE_GS_PSMT4HH:
+    case SCE_GS_PSMZ24:
+        width = 8;
+        break;
+    }
+
+    if ((ext->flags & 2) && psm == SCE_GS_PSMT8)
+    {
+        width = 16;
+        height = 4;
+    }
+    if ((ext->flags & 4) && psm == SCE_GS_PSMT4)
+    {
+        width = 32;
+        height = 4;
+    }
+
+    *minWidth = width;
+    *minHeight = height;
+}
+
+/* rwSTANDARDRASTERLOCK (name inferred): a camera raster or camera texture is read back from GS memory; a texture's
+ * pixels are those of the mip level asked for, untwiddled from the GS's 8 and 4 bit order unless locked raw.
+ * TODO(#1121): near-miss (554 instructions to the original's 556, the same flow). Left: register allocation (the
+ * game has the raster in $s1, the mip level in $s2 and the raw flag in $s4, and keeps the store image's -1 in $fp,
+ * 0x00356A34), the camera's FRAME_1 fields, which it masks before shifting (0x00356A50), and the order of the mip
+ * loops' loads. */
+RwBool _rwSkyRasterLock(void *pixelsIn, void *rasterIn, RwInt32 accessMode)
+{
+    RwUInt8 **pixels = (RwUInt8 **)pixelsIn;
+    RwRaster *raster = (RwRaster *)rasterIn;
+    RwUInt8 mipLevel = (RwUInt8)((accessMode & 0xFF00) >> 8);
+
+    accessMode &= 0xFF & ~rwRASTERLOCKNOFETCH;
+
+    switch (raster->cType & rwRASTERTYPEMASK)
+    {
+    case rwRASTERTYPECAMERA:
+        if (accessMode & ~rwRASTERLOCKREAD)
+        {
+            SKYRWERROR(E_RW_INVRASTERLOCKREQ);
+            return FALSE;
+        }
+        if (mipLevel)
+        {
+            SKYRWERROR(E_RW_INVRASTERMIPLEVEL);
+            return FALSE;
+        }
+        SkyRasterReadBack(raster, (RwUInt16)(D_00667A28 & 0x1FF) << 5, (RwUInt16)((D_00667A28 & 0x3F0000) >> 16),
+                          (RwUInt16)((D_00667A28 & 0x3F000000) >> 24));
+
+    case rwRASTERTYPECAMERATEXTURE:
+    {
+        SkyRasterExt *ext;
+
+        if (raster->cFlags & rwRASTERDONTALLOCATE)
+            return FALSE;
+        ext = RASTEREXTFROMRASTER(raster);
+        if (accessMode & ~rwRASTERLOCKREAD)
+        {
+            SKYRWERROR(E_RW_INVRASTERLOCKREQ);
+            return FALSE;
+        }
+        if (!ext->unknown58)
+        {
+            SKYRWERROR(E_RW_INVRASTERLOCKREQ);
+            return FALSE;
+        }
+        if (mipLevel)
+        {
+            SKYRWERROR(E_RW_INVRASTERMIPLEVEL);
+            return FALSE;
+        }
+        SkyRasterReadBack(raster, ext->lsb & 0x3FFF, (ext->lsb >> 14) & 0x3F, (ext->lsb >> 20) & 0x3F);
+    }
+
+    case rwRASTERTYPEZBUFFER:
+        SKYRWERROR(E_RW_INVRASTERLOCKREQ);
+        return FALSE;
+
+    default:
+    {
+        SkyRasterExt *ext = RASTEREXTFROMRASTER(raster);
+        RwInt32 rawMode, readMode, writeMode;
+        RwUInt8 i;
+
+        if ((RwUInt32)(ext->maxMipLevel >> 2) < mipLevel)
+        {
+            SKYRWERROR(E_RW_INVRASTERMIPLEVEL);
+            return FALSE;
+        }
+
+        writeMode = accessMode & rwRASTERLOCKWRITE;
+        if (writeMode)
+            RpSkyTexCacheReleaseRaster(raster);
+
+        if (!(ext->flags & 1))
+        {
+            rawMode = accessMode & rwRASTERLOCKRAW;
+            readMode = accessMode & rwRASTERLOCKREAD;
+            for (i = 0; i < mipLevel; i++)
+            {
+                raster->stride = (raster->depth * raster->width) >> 3;
+                raster->cpPixels = (RwUInt8 *)(((RwUInt32)raster->cpPixels + 15) & ~15);
+                raster->width >>= 1;
+                raster->cpPixels += raster->stride * raster->height;
+                raster->height >>= 1;
+            }
+            raster->cpPixels = (RwUInt8 *)(((RwUInt32)raster->cpPixels + 15) & ~15);
+            raster->stride = (raster->depth * raster->width) >> 3;
+        }
+        else
+        {
+            RwInt32 minWidth, minHeight;
+            RwInt32 width, height;
+
+            SkyRasterMinMipSize(ext, &minWidth, &minHeight);
+            rawMode = accessMode & rwRASTERLOCKRAW;
+            width = raster->width;
+            readMode = accessMode & rwRASTERLOCKREAD;
+            height = raster->height;
+            for (i = 0; i < mipLevel; i++)
+            {
+                /* sic: a level narrower than the minimum is as high as the minimum width too */
+                RwInt32 levelWidth = (width < minWidth) ? minWidth : width;
+                RwInt32 levelHeight = (height < minHeight) ? minWidth : height;
+
+                raster->cpPixels += ((((levelWidth * levelHeight * raster->depth) >> 3) + 15) & ~15) + 0x50;
+                width >>= 1;
+                height >>= 1;
+            }
+            raster->width = width;
+            raster->height = height;
+            raster->stride = (raster->depth * ((width < minWidth) ? minWidth : width)) >> 3;
+        }
+
+        if (readMode)
+        {
+            if ((ext->flags & 2) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT8 && raster->stride >= 16 && !rawMode)
+                func_00355B50(raster);
+            else if ((ext->flags & 4) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT4 && raster->stride >= 16 &&
+                     !rawMode)
+                func_00355E38(raster);
+        }
+
+        *pixels = raster->cpPixels;
+        ext->lockedMipLevel = mipLevel;
+        if (readMode)
+            raster->privateFlags |= skyRASTERPIXELLOCKEDREAD;
+        if (writeMode)
+            raster->privateFlags |= skyRASTERPIXELLOCKEDWRITE;
+        if (rawMode)
+            raster->privateFlags |= skyRASTERPIXELLOCKEDRAW;
+        return TRUE;
+    }
+    }
 }
 
 /* Where a PSMT8 page column's swizzle puts byte i of a 16x4 pixel block (as row * 16 + column): the column's rows are
