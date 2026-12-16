@@ -82,6 +82,14 @@ matched:
 - __dt__24CTaskSimplePutDownEntityFv
 - __dt__26CTaskComplexGoPickUpEntityFv
 - __dt__35CTaskSimpleAffectSecondaryBehaviourFv
+- __vt__17CTaskSimpleFacial
+- __vt__18CTaskComplexFacial
+- __vt__20CTaskSimpleShakeFist
+- __vt__21CTaskSimpleHoldEntity
+- __vt__23CTaskSimplePickUpEntity
+- __vt__24CTaskSimplePutDownEntity
+- __vt__26CTaskComplexGoPickUpEntity
+- __vt__35CTaskSimpleAffectSecondaryBehaviour
 - ms_nLengthOfDuck__15CTaskSimpleDuck
 constants:
   ChoosePutDownHeight__21CTaskSimpleHoldEntityFP4CPed+0x174: 0x006638FC

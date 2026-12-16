@@ -116,6 +116,7 @@ matched:
 - m_waterStrength__12CPostEffects
 - m_xoffset__12CPostEffects
 - m_yoffset__12CPostEffects
+- ms_imf__12CPostEffects
 constants:
   Render__12CPostEffectsFv+0x18: 0x0066C878
   Render__12CPostEffectsFv+0x30: 0x0066C874

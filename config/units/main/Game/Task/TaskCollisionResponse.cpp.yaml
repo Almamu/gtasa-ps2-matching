@@ -126,6 +126,22 @@ matched:
 - __dt__31CTaskComplexEvasiveDiveAndGetUpFv
 - __dt__36CTaskComplexWalkRoundBuildingAttemptFv
 - __dt__42CTaskComplexDiveFromAttachedEntityAndGetUpFv
+- __vt__18CTaskSimpleHitHead
+- __vt__18CTaskSimpleHitWall
+- __vt__22CTaskSimpleEvasiveDive
+- __vt__22CTaskSimpleEvasiveStep
+- __vt__23CTaskComplexEvasiveStep
+- __vt__24CTaskComplexWalkRoundCar
+- __vt__24CTaskSimpleHitFromBehind
+- __vt__25CTaskComplexHitPedWithCar
+- __vt__25CTaskComplexWalkRoundFire
+- __vt__25CTaskSimpleHurtPedWithCar
+- __vt__25CTaskSimpleKillPedWithCar
+- __vt__27CTaskComplexMoveBackAndJump
+- __vt__27CTaskComplexWalkRoundObject
+- __vt__31CTaskComplexEvasiveDiveAndGetUp
+- __vt__36CTaskComplexWalkRoundBuildingAttempt
+- __vt__42CTaskComplexDiveFromAttachedEntityAndGetUp
 - ms_iDownTime__25CTaskComplexHitPedWithCar
 constants:
   '@STRING@__ct__18CTaskSimpleHitWallFv': 0x006512C8

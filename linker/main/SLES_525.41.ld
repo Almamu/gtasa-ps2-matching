@@ -60357,6 +60357,7 @@ SECTIONS
         build/asm/main/data/bss/D_00880184.bss.s.o(.bss);
         build/asm/main/data/bss/D_00880185.bss.s.o(.bss);
         build/asm/main/data/bss/D_00880187.bss.s.o(.bss);
+        build/asm/main/data/bss/m_sfLogLookup__15CAEAudioUtility.bss.s.o(.bss);
         build/asm/main/data/bss/D_008801E0.bss.s.o(.bss);
         build/asm/main/data/bss/D_00880243.bss.s.o(.bss);
         build/asm/main/data/bss/D_00880283.bss.s.o(.bss);

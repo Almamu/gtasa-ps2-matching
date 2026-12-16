@@ -131,6 +131,9 @@ matched:
 - __dt__40CTaskSimpleWaitUntilLeaderAreaCodesMatchFv
 - __dt__9CPedGroupFv
 - __sinit_PedGroup.cpp
+- __vt__15CTaskSimpleChat
+- __vt__23CEventCreatePartnerTask
+- __vt__32CEventPlayerCommandToGroupAttack
 - __vt__33CPedGroupDefaultTaskAllocatorChat
 - __vt__35CPedGroupDefaultTaskAllocatorRandom
 - __vt__39CPedGroupDefaultTaskAllocatorStandStill

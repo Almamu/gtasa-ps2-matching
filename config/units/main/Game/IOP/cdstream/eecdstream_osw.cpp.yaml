@@ -6,3 +6,5 @@ matched:
 - CdStreamRead__FiPvUiUi
 - CdStreamShutdown__Fv
 - CdStreamSync__Fi
+- cdClient
+- cdReceiveBuffer

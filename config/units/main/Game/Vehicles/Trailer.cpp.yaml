@@ -18,5 +18,6 @@ matched:
 - TRAILER_TOWED_MINRATIO
 - __ct__8CTrailerFiUc
 - __dt__8CTrailerFv
+- __vt__8CTrailer
 - m_fTrailerDampingForce__8CTrailer
 - m_fTrailerSuspensionForce__8CTrailer

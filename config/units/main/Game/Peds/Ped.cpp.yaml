@@ -118,7 +118,9 @@ matched:
 - __nw__4CPedFUi
 - __nw__4CPedFUii
 - __sinit_Ped.cpp
+- __vt__16CEventSoundQuiet
 - __vt__23CAEPedWeaponAudioEntity
+- __vt__4CPed
 - aStdBonePosisions
 - m_sGunFlashBlendStart__4CPed
 - vecTestTemp

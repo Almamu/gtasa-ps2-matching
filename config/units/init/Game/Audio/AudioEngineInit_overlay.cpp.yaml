@@ -23,6 +23,7 @@ matched:
 - StaticInitialise__25CAEWaterCannonAudioEntityFv
 - StaticInitialise__27CAEPoliceScannerAudioEntityFv
 - __ct__25CAEPhysicallyPlayingSoundFv
+- gIOPAudioInitBuffer
 constants:
   Initialise__12CAudioEngineFv+0xf0: 0x008A4640
   Initialise__15CAESoundManagerFv+0x220: 0x008A4660

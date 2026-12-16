@@ -122,7 +122,8 @@ Int32 gnTalkRadioShowLengthsMs[NUM_TALK_SHOWS] = {
     129000, 120000, 46000,  58000,  165000, 355000, 243000, 325000, 351000,
 };
 
-Int32 gnRadioStationRestrictedAdverts[13][23] = {
+// twelve rows on the PS2, the ones listed (0x648BA0 is 12 * 23 words, gnRadioStationSpecificNewsLookup follows)
+Int32 gnRadioStationRestrictedAdverts[12][23] = {
     {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1},
     {70, 71, 72, 77, 94, 95, 103, 106, 107, 120, 121, 122, 125, 127, 128, 129, -1, -1, -1, -1, -1, -1, -1},
     {68, 69, 76, 99, 100, 121, 123, 127, 129, 130, 133, 134, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1},
@@ -137,7 +138,8 @@ Int32 gnRadioStationRestrictedAdverts[13][23] = {
     {66, 68, 69, 74, 78, 99, 110, 133, 134, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1},
 };
 
-Int32 gnRadioStationSpecificNewsLookup[13][22] = {
+// twelve rows too (0x648FF0: 12 * 22 words)
+Int32 gnRadioStationSpecificNewsLookup[12][22] = {
     {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1},
     {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1},
     {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 344, 341, 343, -1, 340, -1},

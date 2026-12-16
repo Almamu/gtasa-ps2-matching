@@ -49,33 +49,29 @@ public:
     static bool m_waterEnable;
     struct imf
     {
-        // the front buffer's UVs first on the PS2: CPostEffects::DrawQuad (512d40) reads screenZ at 0x10, and the
-        // initialiser (5127d0) writes screenZ to sizeDrawBufferY at 0x10-0x20
-        RwReal fFrontBufferU1;  // 0x0
-        RwReal fFrontBufferV1;  // 0x4
-        RwReal fFrontBufferU2;  // 0x8
-        RwReal fFrontBufferV2;  // 0xc
-        RwReal screenZ;  // 0x10
-        RwReal recipCameraZ;  // 0x14
-        RwRaster *pRasterDrawBuffer;  // 0x18
-        Int32 sizeDrawBufferX;  // 0x1c
-        Int32 sizeDrawBufferY;  // 0x20
-        RwIm2DVertex triangle[3];  // 0x24
-        RwReal uMinTri;  // 0x78
-        RwReal uMaxTri;  // 0x7c
-        RwReal vMinTri;  // 0x80
-        RwReal vMaxTri;  // 0x84
-        RwIm2DVertex quad[6];  // 0x88
-        RwBlendFunction blendSrc;  // 0x130
-        RwBlendFunction blendDst;  // 0x134
-        RwBool bFog;  // 0x138
-        RwCullMode cullMode;  // 0x13c
-        RwBool bZTest;  // 0x140
-        RwBool bZWrite;  // 0x144
-        RwShadeMode shadeMode;  // 0x148
-        RwBool bVertexAlpha;  // 0x14c
-        RwTextureAddressMode textureAddress;  // 0x150
-        RwTextureFilterMode textureFilter;  // 0x154
+        // screenZ first, as on PC: ms_imf is at 0x869F90 (CPostEffects::DrawQuad, 512d40, and the initialiser,
+        // 5127d0, reach nothing before it), right after g_procObjMan (0x865370-0x869F84)
+        RwReal screenZ;  // 0x0
+        RwReal recipCameraZ;  // 0x4
+        RwRaster *pRasterDrawBuffer;  // 0x8
+        Int32 sizeDrawBufferX;  // 0xc
+        Int32 sizeDrawBufferY;  // 0x10
+        RwIm2DVertex triangle[3];  // 0x14
+        RwReal uMinTri;  // 0x68
+        RwReal uMaxTri;  // 0x6c
+        RwReal vMinTri;  // 0x70
+        RwReal vMaxTri;  // 0x74
+        RwIm2DVertex quad[6];  // 0x78
+        RwBlendFunction blendSrc;  // 0x120
+        RwBlendFunction blendDst;  // 0x124
+        RwBool bFog;  // 0x128
+        RwCullMode cullMode;  // 0x12c
+        RwBool bZTest;  // 0x130
+        RwBool bZWrite;  // 0x134
+        RwShadeMode shadeMode;  // 0x138
+        RwBool bVertexAlpha;  // 0x13c
+        RwTextureAddressMode textureAddress;  // 0x140
+        RwTextureFilterMode textureFilter;  // 0x144
     };
     static CPostEffects::imf ms_imf;
     static void FilterFX_StoreAndSetDayNightBalance();

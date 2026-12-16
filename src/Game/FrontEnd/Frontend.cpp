@@ -91,7 +91,9 @@ CMousePointerStateHelper MousePointerStateHelper;
 CMenuManager FrontEndMenuManager;
 
 // the sprites' texture and mask names (0x8cdf28), Android's
-char *FrontEndFilenames[SPRITEI_MAX_NUM][2] = {
+// The PS2's (0x5F9E30): no mouse pointers (FrontEndSprites' size), and the controller picture
+// (PrintController draws it) in the MP3 player's slot
+char *FrontEndFilenames[SPRITEI_MOUSE_POINTER][2] = {
     {"arrow", "arrowA"},
     {"radio_playback", ""},
     {"radio_krose", ""},
@@ -104,7 +106,7 @@ char *FrontEndFilenames[SPRITEI_MAX_NUM][2] = {
     {"radio_kjah", ""},
     {"radio_mastersounds", ""},
     {"radio_WCTR", ""},
-    {"radio_TPLAYER", ""},
+    {"CONTROLLER_PS2", "CONTROLLER_PS2A"},
     {"back2", ""},
     {"back3", ""},
     {"back4", ""},
@@ -115,8 +117,6 @@ char *FrontEndFilenames[SPRITEI_MAX_NUM][2] = {
     {"map", ""},
     {"back8_top", ""},
     {"back8_right", ""},
-    {"mouse", "mousea"},
-    {"crosshair", "crosshaira"},
 };
 
 

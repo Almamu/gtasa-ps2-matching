@@ -19,6 +19,7 @@ matched:
 - SetUpWheelColModel__4CBmxFP9CColModel
 - __ct__4CBmxFiUc
 - __dt__4CBmxFv
+- __vt__4CBmx
 constants:
   PreRender__4CBmxFv+0xa68: 0x0066C4EC
   ProcessAI__4CBmxFRUi+0x88: 0x00650B10

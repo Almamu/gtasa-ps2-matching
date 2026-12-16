@@ -21,6 +21,7 @@ matched:
 - __ct__5CBoatFiUc
 - __dt__5CBoatFv
 - __sinit_boat.cpp
+- __vt__5CBoat
 - apFrameWakeGeneratingBoats__5CBoat
 - fTimeMult
 constants:

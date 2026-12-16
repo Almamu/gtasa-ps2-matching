@@ -50,6 +50,29 @@ def symbols(path: Path) -> list[tuple[str, int | None, int]]:
     return out
 
 
+SIZED = re.compile(r"^\s*(\S+)\s*=\s*(0x[0-9A-Fa-f]+)\s*;.*\bsize:(0x[0-9A-Fa-f]+)")
+
+
+def sized_symbols(cfg: dict) -> list[tuple[int, int]]:
+    """(address, end) of every symbol the config's symbol_addrs files give a size (`size:0x..`): a variable whose
+    members code reaches, which is no place to split"""
+    paths = cfg["options"].get("symbol_addrs_path") or []
+    out = []
+    for path in [paths] if isinstance(paths, str) else paths:
+        f = ROOT / path
+        for line in f.read_text().splitlines() if f.exists() else []:
+            if m := SIZED.match(line):
+                out.append((int(m.group(2), 16), int(m.group(2), 16) + int(m.group(3), 16)))
+    return sorted(out)
+
+
+def inside(sized: list[tuple[int, int]], addr: int) -> bool:
+    """addr is inside (not at the start of) a sized symbol"""
+    import bisect
+    i = bisect.bisect_left(sized, (addr, 0)) - 1
+    return any(start < addr < end for start, end in sized[max(0, i - 8):i + 1])
+
+
 def subsegment(sub) -> tuple[int | None, str, str, int | None]:
     if isinstance(sub, list):
         return sub[0], sub[1], sub[2], None
@@ -61,6 +84,7 @@ def main() -> None:
     text = src.read_text()
     cfg = yaml.safe_load(text)
     asm_path = ROOT / cfg["options"]["asm_path"]
+    sized = sized_symbols(cfg)
 
     header, _, _ = text.partition("\nsegments:\n")
     header = re.sub(r"\A(#[^\n]*\n)+", "", header)
@@ -117,6 +141,9 @@ def main() -> None:
             # split where a symbol starts word aligned; the others share the file of the symbol before them
             if kind not in ("bss", "sbss"):
                 syms = [s for i, s in enumerate(syms) if i == 0 or s[1] % 4 == 0]
+            # nor inside a variable the symbol files give a size (a member, or a word of a table that only looked
+            # like a pointer): it stays one file
+            syms = [s for i, s in enumerate(syms) if i == 0 or s[2] is None or not inside(sized, s[2])]
             for sym, rom, addr in syms:
                 path = unique(f"{name}/{sym}", addr if addr is not None else rom)
                 if kind in ("bss", "sbss"):

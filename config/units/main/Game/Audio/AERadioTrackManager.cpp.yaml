@@ -57,6 +57,8 @@ matched:
 - gRadioMusicOutros
 - gRadioMusicTracks
 - gRadioNumMusicTracksPerStation
+- gnRadioStationRestrictedAdverts
+- gnRadioStationSpecificNewsLookup
 - gnTalkRadioShowLengthsMs
 - m_nAdvertIndexHistory__20CAERadioTrackManager
 - m_nDJBanterIndexHistory__20CAERadioTrackManager

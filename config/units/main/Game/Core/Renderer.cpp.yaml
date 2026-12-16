@@ -47,6 +47,8 @@ matched:
 - m_pFirstPersonVehicle__9CRenderer
 - ms_aInVisibleEntityPtrs__9CRenderer
 - ms_aVisibleEntityPtrs__9CRenderer
+- ms_aVisibleLodPtrs__9CRenderer
+- ms_aVisibleSuperLodPtrs__9CRenderer
 - ms_bInTheSky__9CRenderer
 - ms_bRenderOutsideTunnels__9CRenderer
 - ms_bRenderTunnels__9CRenderer
@@ -60,6 +62,7 @@ matched:
 - ms_nNoOfVisibleSuperLods__9CRenderer
 - ms_pLodDontRenderList__9CRenderer
 - ms_pLodRenderList__9CRenderer
+- ms_vecCameraPosition__9CRenderer
 constants:
   RequestObjectsInDirection__9CRendererFRC7CVectorfi+0x4: 0x005FAD60
   RequestObjectsInDirection__9CRendererFRC7CVectorfi+0xc: 0x005FAD70

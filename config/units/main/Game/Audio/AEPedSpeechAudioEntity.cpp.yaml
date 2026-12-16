@@ -86,6 +86,7 @@ matched:
 - __sinit_AEPedSpeechAudioEntity.cpp
 - __vt__23CAEPedSpeechAudioEntity
 - __vt__27CAEPedlessSpeechAudioEntity
+- aAudioPedTypeNames
 - gEmgSpeechLookup
 - gEmgSpeechVoiceLookup
 - gEmgSpeechVoiceToBankLookup
@@ -106,6 +107,7 @@ matched:
 - gPlySpeechVoiceToBankLookup
 - gSpecialPedVoiceLookup
 - gSpecialPedVoiceNameLookup
+- gSpeechContextLookup
 - s_ConversationLength__23CAEPedSpeechAudioEntity
 - s_Conversation__23CAEPedSpeechAudioEntity
 - s_NextSpeechSlot__23CAEPedSpeechAudioEntity
@@ -154,3 +156,9 @@ constants:
   StopCurrentSpeech__23CAEPedSpeechAudioEntityFv+0x80: 0x00655950
   StopCurrentSpeech__27CAEPedlessSpeechAudioEntityFv+0x44: 0x00655A00
   WillPedChatAboutTopic__23CAEPedSpeechAudioEntityFs+0x18: 0x00655970
+  aAudioPedTypeNames+0x0: 0x006468D0
+  aAudioPedTypeNames+0x4: 0x006468E0
+  aAudioPedTypeNames+0x8: 0x006468F0
+  aAudioPedTypeNames+0xc: 0x00646900
+  aAudioPedTypeNames+0x10: 0x00646910
+  aAudioPedTypeNames+0x14: 0x00646920

@@ -74,6 +74,15 @@ matched:
 - __dt__23CTaskInteriorBeInOfficeFv
 - __dt__23CTaskInteriorShopKeeperFv
 - __dt__23CTaskInteriorSitInChairFv
+- __vt__20CTaskInteriorUseInfo
+- __vt__21CTaskInteriorBeInShop
+- __vt__21CTaskInteriorGoToInfo
+- __vt__21CTaskInteriorLieInBed
+- __vt__22CTaskInteriorBeInHouse
+- __vt__22CTaskInteriorSitAtDesk
+- __vt__23CTaskInteriorBeInOffice
+- __vt__23CTaskInteriorShopKeeper
+- __vt__23CTaskInteriorSitInChair
 constants:
   ProcessPed__23CTaskInteriorSitInChairFP4CPed+0x6dc: 0x00625F30
   ScanForStuff__21CTaskInteriorBeInShopFP4CPed+0x140: 0x00625F20

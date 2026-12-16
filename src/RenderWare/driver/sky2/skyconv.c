@@ -474,11 +474,11 @@ static void SkyRGBAFrom8888(RwRGBA *color, RwUInt32 pixel)
 
 // Reads a raster back into an image of its size: palettised images take the raster's palette (and its indices, a 4-bit
 // raster's unpacked to a byte each), 32-bit ones the colours themselves (0x003617C0).
-// TODO(#1283): 942/978 words match; same size and shape. One counter, i, serves the palette loops and the pixel loops
-// alike (a separate x was 630/978). The palette loops walk the image's palette pointer itself: loop.c then ends them
-// on the source pointer (src + 0x20, 0x003618D8), as the original does, where &palette[i] (or a copy of the pointer
-// walked instead) ends them on the palette giv. Left: the 32-bit image's palettised pixel loops, where the original
-// keeps the index and the pixel in $a1 (0x00362268, 0x00362320, 0x0036246C), here $v0 and $v1.
+// TODO(#1283): 744/978 words match; same size and shape. One counter, i, serves the palette loops and the pixel loops
+// alike (a separate x was 630/978). What's left is the palette pointer: a1 in the original, a2 here; the original
+// copies it into a2 before each palette loop and loop.c ends the loop on the source pointer (src + 0x20), where this
+// ends it on the palette giv (palette + 0x40), which renames the temporaries of every palette loop. Swapping the
+// helpers' parameters, statement macros, palette + i, a pointer walk and declaration orders don't change it.
 RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
 {
     RwImage *image = (RwImage *)imageIn;
@@ -516,10 +516,7 @@ RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
                 const RwUInt16 *src = (const RwUInt16 *)raster->palette;
 
                 for (i = 0; i < 16; i++)
-                {
-                    SkyRGBAFrom1555(palette, src[i]);
-                    palette++;
-                }
+                    SkyRGBAFrom1555(&palette[i], src[i]);
                 break;
             }
             case rwRASTERFORMAT8888 >> 8:
@@ -527,10 +524,7 @@ RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
                 const RwUInt32 *src = (const RwUInt32 *)raster->palette;
 
                 for (i = 0; i < 16; i++)
-                {
-                    SkyRGBAFrom8888(palette, src[i]);
-                    palette++;
-                }
+                    SkyRGBAFrom8888(&palette[i], src[i]);
                 break;
             }
             }
@@ -573,10 +567,7 @@ RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
                 const RwUInt16 *src = (const RwUInt16 *)raster->palette;
 
                 for (i = 0; i < 16; i++)
-                {
-                    SkyRGBAFrom1555(palette, src[i]);
-                    palette++;
-                }
+                    SkyRGBAFrom1555(&palette[i], src[i]);
                 break;
             }
             case rwRASTERFORMAT8888 >> 8:
@@ -584,10 +575,7 @@ RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
                 const RwUInt32 *src = (const RwUInt32 *)raster->palette;
 
                 for (i = 0; i < 16; i++)
-                {
-                    SkyRGBAFrom8888(palette, src[i]);
-                    palette++;
-                }
+                    SkyRGBAFrom8888(&palette[i], src[i]);
                 break;
             }
             }
@@ -618,10 +606,7 @@ RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
                 const RwUInt16 *src = (const RwUInt16 *)raster->palette;
 
                 for (i = 0; i < 256; i++)
-                {
-                    SkyRGBAFrom1555(palette, src[(i & 0xE7) | skyClutSwizzle[(i >> 3) & 3]]);
-                    palette++;
-                }
+                    SkyRGBAFrom1555(&palette[i], src[(i & 0xE7) | skyClutSwizzle[(i >> 3) & 3]]);
                 break;
             }
             case rwRASTERFORMAT8888 >> 8:
@@ -629,10 +614,7 @@ RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
                 const RwUInt32 *src = (const RwUInt32 *)raster->palette;
 
                 for (i = 0; i < 256; i++)
-                {
-                    SkyRGBAFrom8888(palette, src[(i & 0xE7) | skyClutSwizzle[(i >> 3) & 3]]);
-                    palette++;
-                }
+                    SkyRGBAFrom8888(&palette[i], src[(i & 0xE7) | skyClutSwizzle[(i >> 3) & 3]]);
                 break;
             }
             }

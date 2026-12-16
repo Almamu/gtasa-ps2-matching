@@ -77,6 +77,10 @@ matched:
 - __dt__19CEventNewGangMemberFv
 - __dt__25CEventDontJoinPlayerGroupFv
 - __dt__32CEventPlayerCommandToGroupGatherFv
+- __vt__10CPlayerPed
+- __vt__19CEventNewGangMember
+- __vt__25CEventDontJoinPlayerGroup
+- __vt__32CEventPlayerCommandToGroupGather
 - abTempNeverLeavesGroup
 - bHasDisplayedPlayerQuitEnterCarHelpText__10CPlayerPed
 - playerIdlesAnimBlock

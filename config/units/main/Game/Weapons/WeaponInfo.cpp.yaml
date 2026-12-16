@@ -11,3 +11,54 @@ matched:
 - __sinit_WeaponInfo.cpp
 - aWeaponInfo
 - ms_aWeaponAimOffsets__11CWeaponInfo
+- ms_aWeaponNames__11CWeaponInfo
+constants:
+  ms_aWeaponNames__11CWeaponInfo+0x0: 0x00664D00
+  ms_aWeaponNames__11CWeaponInfo+0x4: 0x005F7A68
+  ms_aWeaponNames__11CWeaponInfo+0x8: 0x005F7A78
+  ms_aWeaponNames__11CWeaponInfo+0xc: 0x005F7A88
+  ms_aWeaponNames__11CWeaponInfo+0x10: 0x00664D08
+  ms_aWeaponNames__11CWeaponInfo+0x14: 0x005F7A98
+  ms_aWeaponNames__11CWeaponInfo+0x18: 0x00664D10
+  ms_aWeaponNames__11CWeaponInfo+0x1c: 0x00664D18
+  ms_aWeaponNames__11CWeaponInfo+0x20: 0x00664D20
+  ms_aWeaponNames__11CWeaponInfo+0x24: 0x005F7AA8
+  ms_aWeaponNames__11CWeaponInfo+0x28: 0x00664D28
+  ms_aWeaponNames__11CWeaponInfo+0x2c: 0x00664D30
+  ms_aWeaponNames__11CWeaponInfo+0x30: 0x00664D38
+  ms_aWeaponNames__11CWeaponInfo+0x34: 0x00664D40
+  ms_aWeaponNames__11CWeaponInfo+0x38: 0x00664D48
+  ms_aWeaponNames__11CWeaponInfo+0x3c: 0x00664D50
+  ms_aWeaponNames__11CWeaponInfo+0x40: 0x00664D58
+  ms_aWeaponNames__11CWeaponInfo+0x44: 0x00664D60
+  ms_aWeaponNames__11CWeaponInfo+0x48: 0x00664D68
+  ms_aWeaponNames__11CWeaponInfo+0x4c: 0x00664D70
+  ms_aWeaponNames__11CWeaponInfo+0x50: 0x005F7AB8
+  ms_aWeaponNames__11CWeaponInfo+0x54: 0x005F7AC8
+  ms_aWeaponNames__11CWeaponInfo+0x58: 0x00664D78
+  ms_aWeaponNames__11CWeaponInfo+0x5c: 0x005F7AE0
+  ms_aWeaponNames__11CWeaponInfo+0x60: 0x005F7AF0
+  ms_aWeaponNames__11CWeaponInfo+0x64: 0x00664D80
+  ms_aWeaponNames__11CWeaponInfo+0x68: 0x00664D88
+  ms_aWeaponNames__11CWeaponInfo+0x6c: 0x00664D90
+  ms_aWeaponNames__11CWeaponInfo+0x70: 0x005F7B00
+  ms_aWeaponNames__11CWeaponInfo+0x74: 0x00664D98
+  ms_aWeaponNames__11CWeaponInfo+0x78: 0x00664DA0
+  ms_aWeaponNames__11CWeaponInfo+0x7c: 0x00664DA8
+  ms_aWeaponNames__11CWeaponInfo+0x80: 0x00664DB0
+  ms_aWeaponNames__11CWeaponInfo+0x84: 0x005F7B10
+  ms_aWeaponNames__11CWeaponInfo+0x88: 0x005F7B20
+  ms_aWeaponNames__11CWeaponInfo+0x8c: 0x005F7B30
+  ms_aWeaponNames__11CWeaponInfo+0x90: 0x005F7B40
+  ms_aWeaponNames__11CWeaponInfo+0x94: 0x005F7B50
+  ms_aWeaponNames__11CWeaponInfo+0x98: 0x00664DB8
+  ms_aWeaponNames__11CWeaponInfo+0x9c: 0x005F7B60
+  ms_aWeaponNames__11CWeaponInfo+0xa0: 0x005F7B70
+  ms_aWeaponNames__11CWeaponInfo+0xa4: 0x005F7B80
+  ms_aWeaponNames__11CWeaponInfo+0xa8: 0x005F7B90
+  ms_aWeaponNames__11CWeaponInfo+0xac: 0x00664DC0
+  ms_aWeaponNames__11CWeaponInfo+0xb0: 0x005F7BA0
+  ms_aWeaponNames__11CWeaponInfo+0xb4: 0x005F7BB0
+  ms_aWeaponNames__11CWeaponInfo+0xb8: 0x005F7BC0
+  ms_aWeaponNames__11CWeaponInfo+0xbc: 0x00664DC8
+  ms_aWeaponNames__11CWeaponInfo+0xc0: 0x00664DD0

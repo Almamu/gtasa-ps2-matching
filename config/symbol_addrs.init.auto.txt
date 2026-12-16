@@ -68,6 +68,7 @@ gGrassModelsTab1 = 0x00846500;
 gGrassModelSlotTab = 0x00846B00;
 m_SurfPropTab__17CPlantSurfPropMgr = 0x00847E30;
 m_sfLogLookup__15CAEAudioUtility = 0x008801D0;
+AESoundManager = 0x00881D70;
 Initialise3D__FPv = 0x0088DA00; // type:func
 AddDiscDirectoryToFileTable__FPCciii = 0x0088DA60; // type:func
 GameInit__Fv = 0x0088DDD0; // type:func

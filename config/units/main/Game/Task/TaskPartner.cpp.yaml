@@ -72,6 +72,15 @@ matched:
 - __dt__24CTaskComplexPartnerGreetFv
 - __dt__24CTaskComplexPartnerShoveFv
 - __dt__28CTaskComplexWalkAlongsidePedFv
+- __vt__16CTaskComplexChat
+- __vt__19CTaskComplexPartner
+- __vt__22CTaskComplexBeInCouple
+- __vt__22CTaskComplexWaitForPed
+- __vt__23CTaskComplexPartnerChat
+- __vt__23CTaskComplexPartnerDeal
+- __vt__24CTaskComplexPartnerGreet
+- __vt__24CTaskComplexPartnerShove
+- __vt__28CTaskComplexWalkAlongsidePed
 constants:
   Clone__23CTaskComplexPartnerDealCFv+0x88: 0x00668428
   Clone__24CTaskComplexPartnerGreetCFv+0x94: 0x00668420

@@ -16,6 +16,7 @@ matched:
 - __dt__17CTaskComplexBeCopFv
 - __dt__21CTaskComplexWanderCopFv
 - __sinit_setpieces.cpp
+- __vt__17CTaskComplexBeCop
 - aSetPieces__10CSetPieces
 - bDebug__10CSetPieces
 constants:

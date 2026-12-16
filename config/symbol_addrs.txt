@@ -1981,6 +1981,7 @@ D_00645F74 = 0x00645F74; // can_reference:False
 D_006295F0 = 0x006295F0; // can_reference:False
 D_0066A2A0 = 0x0066A2A0; // can_reference:False
 D_006299B0 = 0x006299B0; // can_reference:False
+D_00667310 = 0x00667310; // can_reference:False ("%d|", not a pointer into ms_aInfoForModel)
 ms_aAnimAssocDefinitions__12CAnimManager = 0x005F56B0; // can_reference:False
 ms_ped_DM_Names__29CDecisionMakerTypesFileLoader = 0x00625740; // can_reference:False
 
@@ -2003,3 +2004,21 @@ m_BelowHorizonGrey__10CTimeCycle = 0x0066BAFC; // size:0x4
 
 // the anonymous strings after aStdAnimDescs (its asm file ran on into them)
 D_005EF308 = 0x005EF308;
+
+// Overlay functions main's vtables point at (the class's slot holds the overlay's address: they're only called
+// while that overlay is loaded): MC.PM's savegame Load and Save methods and INIT.PM's effect loaders (not CLOTHES.PM's
+// COctTree methods: main's OctTree.cpp unit defines them too, and its discarded copies would take the names)
+Load__4CPedFv = 0x00894CC0; // type:func
+Load__10CPlayerPedFv = 0x00894E50; // type:func
+Load__8CVehicleFv = 0x00895030; // type:func
+Load__11CAutomobileFv = 0x00895220; // type:func
+LoadTextures__13FxEmitterBP_cFP10FxName32_ti = 0x008996B0; // type:func
+Load__19FxInterpInfoFloat_cFi = 0x0089B240; // type:func
+Load__18FxInterpInfoU255_cFi = 0x0089B470; // type:func
+Load__16FxInterpInfo32_cFi = 0x0089B6B0; // type:func
+Load__17FxInterpInfo255_cFi = 0x0089B8F0; // type:func
+Save__4CPedFv = 0x00894BB0; // type:func
+Save__10CPlayerPedFv = 0x00894D50; // type:func
+Save__8CVehicleFv = 0x00894F40; // type:func
+Save__11CAutomobileFv = 0x00895120; // type:func
+Load__13FxEmitterBP_cFiiP10FxName32_t = 0x00899810; // type:func

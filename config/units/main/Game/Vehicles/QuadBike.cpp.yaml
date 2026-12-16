@@ -16,6 +16,7 @@ matched:
 - __ct__9CQuadBikeFiUc
 - __dt__9CQuadBikeFv
 - __sinit_QuadBike.cpp
+- __vt__9CQuadBike
 - bDoQuadDamping
 - vecQuadResistance
 constants:

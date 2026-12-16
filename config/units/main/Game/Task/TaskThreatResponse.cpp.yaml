@@ -25,6 +25,9 @@ matched:
 - __dt__27CTaskComplexExtinguishFiresFv
 - __dt__29CTaskComplexReactToGunAimedAtFv
 - __dt__30CTaskComplexInvestigateDeadPedFv
+- __vt__27CTaskComplexExtinguishFires
+- __vt__29CTaskComplexReactToGunAimedAt
+- __vt__30CTaskComplexInvestigateDeadPed
 constants:
   CreateNextSubTask__30CTaskComplexInvestigateDeadPedFP4CPed+0x110: 0x006256C0
   CreateSubTask__30CTaskComplexInvestigateDeadPedFiP4CPed+0xa8: 0x006256D0

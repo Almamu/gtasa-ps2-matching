@@ -1,5 +1,6 @@
 src: src/Game/Audio/AEAudioHardwarePS2.cpp
 matched:
+- AEAudioHardware
 - ApplyChannelPositions__16CAEAudioHardwareFv
 - EnableEffectsLoading__16CAEAudioHardwareFv
 - GetActiveTrackID__16CAEAudioHardwareFv
@@ -42,6 +43,7 @@ matched:
 - StopTrack__16CAEAudioHardwareFv
 - UpdateIOP__16CAEAudioHardwareFv
 - __sinit_AEAudioHardwarePS2.cpp
+- gIOPAudioRequests
 - gIOPAudioStatus
 constants:
   aPanVolumes: 0x0062CAD0

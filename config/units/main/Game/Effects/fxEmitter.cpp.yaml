@@ -22,5 +22,6 @@ matched:
 - __nw__13FxEmitterBP_cFUi
 - __nwa__14FxEmitterPrt_cFUi
 - __vt__11FxEmitter_c
+- __vt__13FxEmitterBP_c
 constants:
   RotateVecIntoVec__FP5RwV3dP5RwV3dP5RwV3d+0x1c: 0x00624B58

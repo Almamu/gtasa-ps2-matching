@@ -146,6 +146,7 @@ matched:
 - WeaveThroughObjectsSectorList__8CCarCtrlFR8CPtrListP8CVehicleffffPfPf
 - WeaveThroughPedsSectorList__8CCarCtrlFR8CPtrListP8CVehicleP9CPhysicalffffPfPf
 - __dt__25CEventAcquaintancePedHateFv
+- __vt__25CEventAcquaintancePedHate
 - aCarsToKeepTime
 - apCarsToKeep
 - bAllowEmergencyServicesToBeCreated__8CCarCtrl

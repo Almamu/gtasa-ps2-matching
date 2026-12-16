@@ -29,6 +29,8 @@ matched:
 - __ct__23CTaskSimplePlayerOnFootFv
 - __dt__15CTaskSimpleSwimFv
 - __dt__23CTaskSimplePlayerOnFootFv
+- __vt__15CTaskSimpleSwim
+- __vt__23CTaskSimplePlayerOnFoot
 constants:
   '@STRING@CreateFxSystem__15CTaskSimpleSwimFP4CPedP11RwMatrixTag': 0x00625660
   Clone__23CTaskSimplePlayerOnFootCFv+0x28: 0x006256B0

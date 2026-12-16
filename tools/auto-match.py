@@ -232,7 +232,7 @@ class Game:
         return nxt
 
     def alignment(self, nxt: int) -> int:
-        return SECTION_END_ALIGN if nxt in self.ends else build.lowest_bit_alignment(nxt)
+        return SECTION_END_ALIGN if nxt in self.ends else build.lowest_bit_alignment(nxt, nxt in self.data_objects)
 
     def constant_fits(self, addr: int, section: str, body: bytes, size: int, relocs=(), resolve=None,
                       place=None) -> bool:
@@ -1177,8 +1177,12 @@ def initializers(game: "Game", obj: Path, constants: dict[str, int],
 
 
 def overlay_pointer_data(game: "Game", obj: Path, functions: list[str], matched: set[str],
-                         constants: dict[str, int], shared: dict[str, int]) -> set[str]:
-    """Verify named overlay pointer tables and literal data reached through named main pointers."""
+                         constants: dict[str, int], shared: dict[str, int],
+                         blocked: frozenset[int] = frozenset()) -> set[str]:
+    """Verify named pointer tables (a listed `char *names[]`: its anonymous strings, placed where the game's
+    pointers say) and, in an overlay, literal data reached through named main pointers. Main's run too (its
+    0x5A2280 data is typed rodata, tools/gen-split.py): its strings are the unit's constants, unless another unit
+    places that address (`blocked`)."""
     tables = {name for name in matched if game.data_objects.get(game.known[name]) == ".rodata"}
     if not tables:
         return set()
@@ -1188,12 +1192,12 @@ def overlay_pointer_data(game: "Game", obj: Path, functions: list[str], matched:
     if not tables:
         return set()
 
-    low, high = SLOT
+    low, high = SLOT or (0, 1 << 32)  # (main's strings are all its own)
     placed = {**constants, **shared}
     names = {**game.known, **placed}
 
     def place_literal(name: str, address: int, pending: dict[str, int]) -> bool:
-        if name not in data or not name.startswith("@") or relocs.get(name):
+        if name not in data or not name.startswith("@") or relocs.get(name) or address in blocked:
             return False
         if placed.get(name, address) != address or pending.get(name, address) != address:
             return False
@@ -1311,8 +1315,12 @@ def write_units(unit_matches: dict, game: "Game", target: str, storage_owners: d
         elif startup:
             print(f"{src}: {len(startup) // 2} overlay initializer(s) and table entries matched")
         named_data = set(kept)
+        # (main's run too, for its string tables listed by hand. An overlay's table whose strings don't fit is
+        # dropped; main's are kept: a vtable or a table of named pointers can fail this check and still link right,
+        # and the build's comparison decides)
+        rejected = overlay_pointer_data(game, obj, funcs, named_data, constants, shared, blocked)
         if target != "main":
-            named_data -= overlay_pointer_data(game, obj, funcs, named_data, constants, shared)
+            named_data -= rejected
         if target != "main":
             blocked = {a for a, owner in storage_owners.items() if owner != src}
             blocked.update(own.values())

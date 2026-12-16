@@ -24759,6 +24759,7 @@ segments:
       - { start: 0x56b400, type: bss, vram: 0x00880184, name: bss/D_00880184 }
       - { start: 0x56b400, type: bss, vram: 0x00880185, name: bss/D_00880185 }
       - { start: 0x56b400, type: bss, vram: 0x00880187, name: bss/D_00880187 }
+      - { start: 0x56b400, type: bss, vram: 0x008801D0, name: bss/m_sfLogLookup__15CAEAudioUtility }
       - { start: 0x56b400, type: bss, vram: 0x008801E0, name: bss/D_008801E0 }
       - { start: 0x56b400, type: bss, vram: 0x00880243, name: bss/D_00880243 }
       - { start: 0x56b400, type: bss, vram: 0x00880283, name: bss/D_00880283 }

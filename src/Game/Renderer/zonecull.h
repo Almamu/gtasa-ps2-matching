@@ -22,7 +22,7 @@
 #define ATTRZONE_FEWERCARS 0x8000
 
 // CCullZones' zone arrays. Real names unknown: Android has the literals
-#define NUM_ATTRIBUTE_ZONES 1300  // real name unknown
+#define NUM_ATTRIBUTE_ZONES 1175  // real name unknown: the PS2's (PC: 1300), aTunnelAttributeZones follows at +0x52A0
 #define NUM_TUNNEL_ATTRIBUTE_ZONES 40  // real name unknown
 #define NUM_MIRROR_ATTRIBUTE_ZONES 72  // real name unknown
 // CMirrorAttributeZone::MirrorNormalX/Y/Z: the normal's components in hundredths, in an Int8 each. Real name unknown

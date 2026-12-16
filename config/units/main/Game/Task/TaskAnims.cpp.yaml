@@ -36,6 +36,12 @@ matched:
 - __dt__23CTaskSimpleRunNamedAnimFv
 - __dt__29CTaskSimplePlayHandSignalAnimFv
 - __dt__30CTaskComplexPlayHandSignalAnimFv
+- __vt__15CTaskSimpleAnim
+- __vt__18CTaskSimpleRunAnim
+- __vt__23CTaskSimpleRunNamedAnim
+- __vt__23CTaskSimpleRunTimedAnim
+- __vt__29CTaskSimplePlayHandSignalAnim
+- __vt__30CTaskComplexPlayHandSignalAnim
 - ms_animBlock__30CTaskComplexPlayHandSignalAnim
 constants:
   ControlSubTask__30CTaskComplexPlayHandSignalAnimFP4CPed+0x1dc: 0x00667EF8

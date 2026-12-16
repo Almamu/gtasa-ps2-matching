@@ -51,6 +51,7 @@ matched:
 - __ct__6CTrainFiUc
 - __dt__6CTrainFv
 - __sinit_train.cpp
+- __vt__6CTrain
 - aStationCoors__6CTrain
 - bDisableRandomTrains__6CTrain
 - pTrackNodes

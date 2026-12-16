@@ -63,6 +63,14 @@ matched:
 - __dt__26CTaskComplexDriveFireTruckFv
 - __dt__26CTaskComplexUseWaterCannonFv
 - __dt__32CTaskComplexMedicTreatInjuredPedFv
+- __vt__17CTaskSimpleAbseil
+- __vt__18CTaskSimpleGiveCPR
+- __vt__23CTaskComplexUseSwatRope
+- __vt__23CTaskComplexWanderMedic
+- __vt__25CTaskComplexTreatAccident
+- __vt__26CTaskComplexDriveFireTruck
+- __vt__26CTaskComplexUseWaterCannon
+- __vt__32CTaskComplexMedicTreatInjuredPed
 constants:
   '@STRING@__ct__17CTaskSimpleAbseilFv': 0x006512E0
   CreateFirstSubTask__25CTaskComplexTreatAccidentFP4CPed+0x84: 0x006255C0

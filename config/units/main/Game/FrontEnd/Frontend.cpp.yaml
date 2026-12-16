@@ -20,6 +20,7 @@ matched:
 - DrawWindow__12CMenuManagerFRC5CRectPcUc5CRGBAUcUc
 - DrawWindowedText__12CMenuManagerFfffPcPcUc
 - FindFreeGalleryPhotoSlot__12CMenuManagerFv
+- FrontEndFilenames
 - GetNumberOfMenuOptions__12CMenuManagerFv
 - HasLanguageChanged__12CMenuManagerFv
 - InitialiseChangedLanguageSettings__12CMenuManagerFv
@@ -209,6 +210,52 @@ constants:
   FindFreeGalleryPhotoSlot__12CMenuManagerFv+0x6c: 0x006660C0
   FindFreeGalleryPhotoSlot__12CMenuManagerFv+0x70: 0x005FA228
   FindFreeGalleryPhotoSlot__12CMenuManagerFv+0xcc: 0x006660C8
+  FrontEndFilenames+0x0: 0x006656C8
+  FrontEndFilenames+0x4: 0x006656D0
+  FrontEndFilenames+0x8: 0x005F9D30
+  FrontEndFilenames+0xc: 0x006656D8
+  FrontEndFilenames+0x10: 0x005F9D40
+  FrontEndFilenames+0x14: 0x006656DC
+  FrontEndFilenames+0x18: 0x005F9D50
+  FrontEndFilenames+0x1c: 0x006656E0
+  FrontEndFilenames+0x20: 0x005F9D60
+  FrontEndFilenames+0x24: 0x006656E4
+  FrontEndFilenames+0x28: 0x005F9D70
+  FrontEndFilenames+0x2c: 0x006656E8
+  FrontEndFilenames+0x30: 0x005F9D80
+  FrontEndFilenames+0x34: 0x006656EC
+  FrontEndFilenames+0x38: 0x005F9D90
+  FrontEndFilenames+0x3c: 0x006656F0
+  FrontEndFilenames+0x40: 0x005F9DA0
+  FrontEndFilenames+0x44: 0x006656F4
+  FrontEndFilenames+0x48: 0x005F9DB0
+  FrontEndFilenames+0x4c: 0x006656F8
+  FrontEndFilenames+0x50: 0x005F9DC0
+  FrontEndFilenames+0x54: 0x006656FC
+  FrontEndFilenames+0x58: 0x005F9DD8
+  FrontEndFilenames+0x5c: 0x00665700
+  FrontEndFilenames+0x60: 0x005F9DE8
+  FrontEndFilenames+0x64: 0x005F9E00
+  FrontEndFilenames+0x68: 0x00665708
+  FrontEndFilenames+0x6c: 0x00665710
+  FrontEndFilenames+0x70: 0x00665718
+  FrontEndFilenames+0x74: 0x00665720
+  FrontEndFilenames+0x78: 0x00665728
+  FrontEndFilenames+0x7c: 0x00665730
+  FrontEndFilenames+0x80: 0x00665738
+  FrontEndFilenames+0x84: 0x00665740
+  FrontEndFilenames+0x88: 0x00665748
+  FrontEndFilenames+0x8c: 0x00665750
+  FrontEndFilenames+0x90: 0x00665758
+  FrontEndFilenames+0x94: 0x00665760
+  FrontEndFilenames+0x98: 0x00665768
+  FrontEndFilenames+0x9c: 0x00665770
+  FrontEndFilenames+0xa0: 0x00665774
+  FrontEndFilenames+0xa4: 0x00665778
+  FrontEndFilenames+0xa8: 0x005F9E10
+  FrontEndFilenames+0xac: 0x0066577C
+  FrontEndFilenames+0xb0: 0x005F9E20
+  FrontEndFilenames+0xb4: 0x00665780
   GetNumberOfMenuOptions__12CMenuManagerFv+0x2c: 0x00665C60
   GetNumberOfMenuOptions__12CMenuManagerFv+0x38: 0x0066B934
   Initialise__12CMenuManagerFv+0x180: 0x00665784

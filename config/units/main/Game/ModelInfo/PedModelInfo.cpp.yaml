@@ -12,3 +12,17 @@ matched:
 - SetFaceTexture__13CPedModelInfoFP9RwTexture
 - __vt__13CPedModelInfo
 - m_pColNodeInfos__13CPedModelInfo
+- m_pPedIds__13CPedModelInfo
+constants:
+  m_pPedIds__13CPedModelInfo+0x0: 0x00666878
+  m_pPedIds__13CPedModelInfo+0xc: 0x00666880
+  m_pPedIds__13CPedModelInfo+0x18: 0x005FBAA0
+  m_pPedIds__13CPedModelInfo+0x24: 0x005FBAB0
+  m_pPedIds__13CPedModelInfo+0x30: 0x00666888
+  m_pPedIds__13CPedModelInfo+0x3c: 0x00666890
+  m_pPedIds__13CPedModelInfo+0x48: 0x005FBAC0
+  m_pPedIds__13CPedModelInfo+0x54: 0x005FBAD0
+  m_pPedIds__13CPedModelInfo+0x60: 0x00666898
+  m_pPedIds__13CPedModelInfo+0x6c: 0x006668A0
+  m_pPedIds__13CPedModelInfo+0x78: 0x005FBAE0
+  m_pPedIds__13CPedModelInfo+0x84: 0x005FBAF0

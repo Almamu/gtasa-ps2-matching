@@ -121,6 +121,7 @@ matched:
 - __dt__11CAutomobileFv
 - __dt__28CEventVehicleDamageCollisionFv
 - __sinit_Automobile.cpp
+- __vt__11CAutomobile
 - aAutomobileColPoints
 - dmgDrawCarCollidingParticles__11CAutomobileFRC7CVectorf11eWeaponType
 - fBurstForceMult

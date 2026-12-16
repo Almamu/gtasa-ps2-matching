@@ -54,6 +54,13 @@ matched:
 - __dt__24CTaskComplexFleeShootingFv
 - __dt__26CTaskComplexSmartFleePointFv
 - __dt__27CTaskComplexSmartFleeEntityFv
+- __vt__21CTaskComplexFleePoint
+- __vt__22CTaskComplexFleeEntity
+- __vt__22CTaskComplexWanderFlee
+- __vt__24CTaskComplexFleeAnyMeans
+- __vt__24CTaskComplexFleeShooting
+- __vt__26CTaskComplexSmartFleePoint
+- __vt__27CTaskComplexSmartFleeEntity
 - ms_fEntityPosChangeThreshold__22CTaskComplexFleeEntity
 - ms_fEntityPosChangeThreshold__27CTaskComplexSmartFleeEntity
 - ms_fSafeDistance__21CTaskComplexFleePoint

@@ -27,6 +27,7 @@ matched:
 - drawMenu__Fv
 - g_bUsingAnimViewer
 - main
+- version_name
 constants:
   IdleThreadStack: 0x007001F0
   InitialiseMemoryCard__Fv+0xc: 0x00666250

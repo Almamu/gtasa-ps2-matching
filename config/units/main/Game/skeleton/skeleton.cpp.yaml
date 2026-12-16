@@ -10,6 +10,7 @@ matched:
 - RsRwTerminate__Fv
 - RsSelectDevice__Fv
 - RsTerminate__Fv
+- Scene
 - psNativeTextureSupport__Fv
 - psTerminate__Fv
 constants:

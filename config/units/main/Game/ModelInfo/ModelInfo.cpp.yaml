@@ -38,6 +38,8 @@ matched:
 - __dt__17CLodTimeModelInfoFv
 - __dt__17CVehicleModelInfoFv
 - __sinit_ModelInfo.cpp
+- __vt__14CTimeModelInfo
+- __vt__17CLodTimeModelInfo
 - ms_2dEffectStore
 - ms_lastPositionSearched__10CModelInfo
 - ms_modelInfoPtrs__10CModelInfo

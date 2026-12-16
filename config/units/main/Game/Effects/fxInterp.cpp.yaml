@@ -15,3 +15,7 @@ matched:
 - __dt__18FxInterpInfoU255_cFv
 - __dt__19FxInterpInfoFloat_cFv
 - __vt__14FxInterpInfo_c
+- __vt__16FxInterpInfo32_c
+- __vt__17FxInterpInfo255_c
+- __vt__18FxInterpInfoU255_c
+- __vt__19FxInterpInfoFloat_c

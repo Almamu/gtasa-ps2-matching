@@ -42,6 +42,7 @@ matched:
 - WeAreInInteriorTransition__17CEntryExitManagerFv
 - __ct__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FiPCc
 - __dt__26CTaskSimpleUninterruptableFv
+- __vt__26CTaskSimpleUninterruptable
 - mp_Active__17CEntryExitManager
 - mp_QuadTree__17CEntryExitManager
 - mp_poolEntryExits__17CEntryExitManager

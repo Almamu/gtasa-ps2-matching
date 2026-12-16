@@ -136,6 +136,8 @@ matched:
 - __dt__22CTaskSimpleFinishBrainFv
 - __dt__22intro_script_rectangleFv
 - __sinit_script.cpp
+- __vt__15CTaskSimpleNone
+- __vt__22CTaskSimpleFinishBrain
 - bAddNextMessageToPreviousBriefs__11CTheScripts
 - bAlreadyRunningAMissionScript__11CTheScripts
 - bDisplayHud__11CTheScripts

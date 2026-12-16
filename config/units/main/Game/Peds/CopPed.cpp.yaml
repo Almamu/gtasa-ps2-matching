@@ -7,5 +7,6 @@ matched:
 - SetPartner__7CCopPedFP7CCopPed
 - __ct__7CCopPedF8eCopType
 - __dt__7CCopPedFv
+- __vt__7CCopPed
 constants:
   __ct__7CCopPedF8eCopType+0x38: 0x0064BE20

@@ -6,7 +6,8 @@
     python tools/progress.py --decompilationl report.json   # decompilati.onl's format (POST /api/v1/progress)
 
 Sizes come from the per-symbol configs: each function or variable spans up to the next one. A symbol counts as
-decompiled when the unit config places compiled code or data at its address in the matching build.
+decompiled when the unit config places compiled code or data at its address in the matching build, or when a placed
+variable covers it (its asm file follows the placed one's and is gone: tools/build.py deletes the files it covers).
 """
 import argparse
 import importlib.util
@@ -101,7 +102,15 @@ def report(target: str) -> dict:
     matched = matched_addresses(target, build.symbol_addresses(t))
     lib_data = library_data().get(target, set())
     r = {k: 0 for k in ("code", "code_matched", "functions", "functions_matched", "data", "data_matched")}
+    # a placed variable can cover the asm files after its own (the analysis split it at members code reaches):
+    # tools/build.py deletes those with the placed one's, so a missing asm file right after a placed one is part of it
+    objects = build.asm_objects(t)
+    previous = False
     for vram, size, kind in symbol_sizes(t):
+        if vram not in matched and previous and kind in DATA | BSS and vram in objects and \
+                not (ROOT / objects[vram][0]).exists():
+            matched.add(vram)
+        previous = vram in matched
         if kind in CODE:
             if is_library(target, vram):
                 continue

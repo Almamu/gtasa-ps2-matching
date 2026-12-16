@@ -180,6 +180,7 @@ matched:
 - __dt__8CVehicleFv
 - __nw__8CVehicleFUi
 - __sinit_Vehicle.cpp
+- __vt__8CVehicle
 - aDriveAnimIdsBad
 - aDriveAnimIdsBadSlow
 - aDriveAnimIdsBoat

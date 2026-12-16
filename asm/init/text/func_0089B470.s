@@ -67,17 +67,17 @@ glabel Load__18FxInterpInfoU255_cFi
     /* DBC4 0089B544 08006016 */  bnez       $s3, .L0089B568
     /* DBC8 0089B548 050082A2 */   sb        $v0, 0x5($s4)
     /* DBCC 0089B54C 05008282 */  lb         $v0, 0x5($s4)
-    /* DBD0 0089B550 8400043C */  lui        $a0, %hi(D_83E6E8)
-    /* DBD4 0089B554 E8E68424 */  addiu      $a0, $a0, %lo(D_83E6E8)
+    /* DBD0 0089B550 8400043C */  lui        $a0, %hi(g_fxMan + 0x88)
+    /* DBD4 0089B554 E8E68424 */  addiu      $a0, $a0, %lo(g_fxMan + 0x88)
     /* DBD8 0089B558 02000624 */  addiu      $a2, $zero, 0x2
     /* DBDC 0089B55C 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* DBE0 0089B560 40280200 */   sll       $a1, $v0, 1
     /* DBE4 0089B564 080082AE */  sw         $v0, 0x8($s4)
   .L0089B568:
     /* DBE8 0089B568 05008282 */  lb         $v0, 0x5($s4)
-    /* DBEC 0089B56C 8400043C */  lui        $a0, %hi(D_83E6E8)
+    /* DBEC 0089B56C 8400043C */  lui        $a0, %hi(g_fxMan + 0x88)
     /* DBF0 0089B570 02000624 */  addiu      $a2, $zero, 0x2
-    /* DBF4 0089B574 E8E68424 */  addiu      $a0, $a0, %lo(D_83E6E8)
+    /* DBF4 0089B574 E8E68424 */  addiu      $a0, $a0, %lo(g_fxMan + 0x88)
     /* DBF8 0089B578 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* DBFC 0089B57C 40280200 */   sll       $a1, $v0, 1
     /* DC00 0089B580 0C00838E */  lw         $v1, 0xC($s4)

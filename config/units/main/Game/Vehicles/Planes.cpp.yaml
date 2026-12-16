@@ -42,6 +42,7 @@ matched:
 - __ct__6CPlaneFiUc
 - __dt__6CPlaneFv
 - __sinit_Planes.cpp
+- __vt__6CPlane
 - vecRCBaronGunPos
 constants:
   DoPlaneGenerationAndRemoval__6CPlaneFv+0x2e0: 0x0064E080

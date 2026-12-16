@@ -23,6 +23,7 @@ matched:
 - ms_LoadFileName__19CGenericGameStorage
 - ms_SaveFileNameJustSaved__19CGenericGameStorage
 - ms_SlotFileName__19CGenericGameStorage
+- ms_SlotSaveDate__19CGenericGameStorage
 - ms_Slots__19CGenericGameStorage
 - ms_ValidSaveName__19CGenericGameStorage
 - ms_WorkBufferPos__19CGenericGameStorage

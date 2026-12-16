@@ -40,6 +40,14 @@ matched:
 - __dt__22CTaskSimpleScratchHeadFv
 - __dt__23CTaskSimpleRunTimedAnimFv
 - __dt__30CEventLeaderEnteredCarAsDriverFv
+- __vt__14CTaskSimpleSay
+- __vt__16CTaskSimpleCower
+- __vt__16CTaskSimplePause
+- __vt__17CTaskSimpleUseAtm
+- __vt__18CTaskSimpleHandsUp
+- __vt__20CTaskSimpleLookAbout
+- __vt__22CTaskSimpleScratchHead
+- __vt__30CEventLeaderEnteredCarAsDriver
 constants:
   '@STRING@__ct__16CTaskSimpleCowerFv': 0x00650AA8
   '@STRING@__ct__17CTaskSimpleUseAtmFv': 0x00650A90

@@ -12,3 +12,6 @@ matched:
 - __dt__12CTaskComplexFv
 - __dt__5CTaskFv
 - __nw__5CTaskFUi
+- __vt__11CTaskSimple
+- __vt__12CTaskComplex
+- __vt__5CTask
