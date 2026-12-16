@@ -3914,6 +3914,7 @@ addCopyVU1Triangle = 0x00364690; // type:func
 func_00364840 = 0x00364840; // type:func
 func_00364BD0 = 0x00364BD0; // type:func
 func_00364F68 = 0x00364F68; // type:func
+func_003651F0 = 0x003651F0; // type:func
 func_003654A0 = 0x003654A0; // type:func
 func_00365728 = 0x00365728; // type:func
 func_00365AD8 = 0x00365AD8; // type:func

@@ -470,9 +470,7 @@ void func_00364F68(const SkyDispatchModel *model, const void *data, RwIm2DVertex
 }
 
 /* SkyAddCopyVU1PrimFuncArray's triangle strip (name invented): as the triangle list, each triangle from a vertex and
- * the next two, those two swapped every other triangle to keep the winding.
- * Near miss (156/171 words): the game gives the copy loop's count $t1 and the vertex pointer's copy $t0 (swapped here,
- * 0x00365288-0x003653FC); the indexed version (0x00366148), written the same way, matches */
+ * the next two, those two swapped every other triangle to keep the winding */
 void func_003651F0(const SkyDispatchModel *model, const void *data, RwIm2DVertex *verts, RwInt32 numVerts)
 {
     RwUInt32 numTris = (RwUInt32)numVerts < 3 ? 0 : numVerts - 2;
@@ -524,8 +522,15 @@ void func_003651F0(const SkyDispatchModel *model, const void *data, RwIm2DVertex
                 ADD_TO_PKT(((RwUInt128 *)vert3)[1]);
                 ADD_TO_PKT(((RwUInt128 *)vert3)[2]);
                 ADD_TO_PKT(((RwUInt128 *)vert3)[3]);
-                verts++;
-                flip ^= 3;
+                /* TODO(#1511) the step to the next triangle as a statement of its own: one loop level deeper, its
+                 * pseudos outrank the copy loop's count, which takes $t1 and leaves $t0 to the vertex pointer's copy
+                 * as in the game (0x00365288-0x003653FC); RenderWare's own advance macro isn't known */
+                MACRO_START
+                {
+                    verts++;
+                    flip ^= 3;
+                }
+                MACRO_STOP;
             }
             ADD_TO_PKT(endQW);
             endQW = D_00600F40;

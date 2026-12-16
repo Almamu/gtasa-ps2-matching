@@ -415,7 +415,12 @@ extern RwResEntry *RwResourcesAllocateResEntry(void *owner, RwResEntry **ownerRe
  * the sector and an atomic's to the atomic when it morphs, otherwise to its geometry; natively instanced worlds and
  * geometries take theirs from the heap instead of the resource arena. Name invented. Near-miss: the game keeps the
  * entry reference in $s1 and the size in $s2, lays both heap allocations out before the atomic's tests and shares one
- * call of the resource arena's allocation (0x00392658-0x0039274C); the source's shape isn't found yet. */
+ * call of the resource arena's allocation (0x00392658-0x0039274C); the source's shape isn't found yet. The layout is
+ * loop.c's exit-block move: the geometry's heap block, inside a do-while(0) and ending in a jump out of it, goes back
+ * to the barrier after the world's (both labels aligned, 0x00392660 and 0x00392718), and the world's own resource
+ * arena call is cross-jumped into the shared one at its jal (0x00392724). A world arm `if (native) heap else
+ * allocate` with the geometry arm as `do { if (!fastMorphing) { geometry; if (native) { heap; return } } allocate }
+ * while (0)` and one final `return *repEntry` gets the registers and both ends (38/62), but not the move. */
 RwResEntry *func_00392658(RxPS2AllPipeData *ps2AllPipeData, RwResEntry **repEntry, RwUInt32 size,
                           RwResEntryDestroyNotify destroyNotify)
 {
