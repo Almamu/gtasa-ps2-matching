@@ -598,7 +598,11 @@ extern "C" void SyncDCache(void *start, void *end);
 // register allocation would explain it (a test around the return gives a movn instead). An `else if (persistent)`
 // arm identical to the else gives that (45/109), but gcc 2.95 only inlines a function of fewer than 8 * (8 + its
 // arguments) insns as expanded (96 here; 3 times that in insn uids): this is 94, that 99, so func_00366BB0 would stop
-// inlining it. -finline-limit-N doesn't move that threshold.
+// inlining it. -finline-limit-N doesn't move that threshold. The use is after the loop: one there (identical
+// SyncDCache arms) gives persistent a priority below the loop's constants, so it lands in $s3 and the 0x50000000 in
+// $a3, and the loop is then the game's register for register; a use inside the loop gets $a3 for persistent instead.
+// The tail's MAKE128s take their low half first in the game (0x00369BF8), as tmp and tmp1 statements give, but each
+// line costs an insn uid, which this function has two of to spare (286 of 288).
 extern "C" void *func_00369AC8(void *buffer, RwUInt32 address, long size, RwUInt8 persistent)
 {
     RwUInt128 *packet = (RwUInt128 *)(((RwUInt32)buffer + 0x3F) & ~0x3F);

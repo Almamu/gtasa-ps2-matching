@@ -4323,6 +4323,7 @@ func_00393EF0 = 0x00393EF0; // type:func
 SkyAddAtomicLight = 0x00393EF8; // type:func
 SkyAddAtomicLightOnce = 0x00393F40; // type:func
 SkySetAtomicColourModulation = 0x003942B8; // type:func
+func_00394530 = 0x00394530; // type:func
 func_00394970 = 0x00394970; // type:func
 func_00394E38 = 0x00394E38; // type:func
 SkyIm3DMaterialInstance = 0x00394EB8; // type:func
