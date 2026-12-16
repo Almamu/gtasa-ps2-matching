@@ -13,7 +13,12 @@
 /* Handwritten: RenderWare's sky2 matrix products are VU0 macro-mode asm blocks (lqc2, vmulax/vmadday/vmaddz, sqc2),
  * which ee-gcc 2.95 never emits from C, as bamatrixapi.c's RwMatrixMultiply is; these are its .xyzw form, without the
  * flags. The two loops (0x003C2918, 0x003C29B8) are asm loops: their add/addi and three-operand mult are instructions
- * gcc doesn't emit (spimdisasm marks them handwritten). Macro names invented. */
+ * gcc doesn't emit (spimdisasm marks them handwritten). Macro names invented.
+ * The loops are written with .set noreorder: their bne has its own nop in the delay slot and nothing after it (in
+ * reorder mode the assembler adds a second one, 0x003C29A4). Each loop is a statement macro nested in the array
+ * product's: the doubled loop depth weighs the uses of the hierarchy's matrices and node count there, so that global
+ * allocation gives them $s1 and $s2 as the game has them (0x003C2278).
+ * TODO(#1505): the nesting is inferred from the register allocation, not from RenderWare's headers. */
 
 /* _dst = _src1 * _src2 */
 #define SkinMatrixMultiplyVU0(_dst, _src1, _src2)                                                                      \
@@ -54,47 +59,53 @@
 #define SkinMatrixMultiplyArrayVU0(_dst, _src1, _src2, _num)                                                           \
     MACRO_START                                                                                                        \
     {                                                                                                                  \
-        __asm__ __volatile__(".set noat\n\t"                                                                           \
-                             "mult $1, %0, %1\n\t"                                                                     \
-                             "add $5, %2, $0\n\t"                                                                      \
-                             "add $4, %3, $0\n\t"                                                                      \
-                             "add $3, %4, $0\n\t"                                                                      \
-                             "add $1, $3, $1\n"                                                                        \
-                             "1:\n\t"                                                                                  \
-                             "lqc2 $vf1, 0x0($5)\n\t"                                                                  \
-                             "lqc2 $vf2, 0x10($5)\n\t"                                                                 \
-                             "lqc2 $vf3, 0x20($5)\n\t"                                                                 \
-                             "lqc2 $vf4, 0x30($5)\n\t"                                                                 \
-                             "lqc2 $vf5, 0x0($4)\n\t"                                                                  \
-                             "lqc2 $vf6, 0x10($4)\n\t"                                                                 \
-                             "lqc2 $vf7, 0x20($4)\n\t"                                                                 \
-                             "lqc2 $vf8, 0x30($4)\n\t"                                                                 \
-                             "vmulax.xyzw ACC, $vf5, $vf1x\n\t"                                                        \
-                             "vmadday.xyzw ACC, $vf6, $vf1y\n\t"                                                       \
-                             "vmaddz.xyzw $vf9, $vf7, $vf1z\n\t"                                                       \
-                             "vmulax.xyzw ACC, $vf5, $vf2x\n\t"                                                        \
-                             "vmadday.xyzw ACC, $vf6, $vf2y\n\t"                                                       \
-                             "vmaddz.xyzw $vf10, $vf7, $vf2z\n\t"                                                      \
-                             "vmulax.xyzw ACC, $vf5, $vf3x\n\t"                                                        \
-                             "vmadday.xyzw ACC, $vf6, $vf3y\n\t"                                                       \
-                             "vmaddz.xyzw $vf11, $vf7, $vf3z\n\t"                                                      \
-                             "vmulax.xyzw ACC, $vf5, $vf4x\n\t"                                                        \
-                             "vmadday.xyzw ACC, $vf6, $vf4y\n\t"                                                       \
-                             "vmaddaz.xyzw ACC, $vf7, $vf4z\n\t"                                                       \
-                             "vmaddw.xyzw $vf12, $vf8, $vf0w\n\t"                                                      \
-                             "sqc2 $vf9, 0x0($3)\n\t"                                                                  \
-                             "sqc2 $vf10, 0x10($3)\n\t"                                                                \
-                             "sqc2 $vf11, 0x20($3)\n\t"                                                                \
-                             "sqc2 $vf12, 0x30($3)\n\t"                                                                \
-                             "addi $3, $3, 0x40\n\t"                                                                   \
-                             "add $5, $5, %1\n\t"                                                                      \
-                             "add $4, $4, %1\n\t"                                                                      \
-                             "bne $1, $3, 1b\n\t"                                                                      \
-                             "nop\n\t"                                                                                 \
-                             ".set at\n\t"                                                                             \
-                             :                                                                                         \
-                             : "r"(_num), "r"(sizeof(RwMatrix)), "r"(_src1), "r"(_src2), "r"(_dst)                     \
-                             : "a0", "a1", "v1", "memory");                                                            \
+        MACRO_START                                                                                                    \
+        {                                                                                                              \
+            __asm__ __volatile__(".set noat\n\t"                                                                       \
+                                 ".set noreorder\n\t"                                                                  \
+                                 "mult $1, %0, %1\n\t"                                                                 \
+                                 "add $5, %2, $0\n\t"                                                                  \
+                                 "add $4, %3, $0\n\t"                                                                  \
+                                 "add $3, %4, $0\n\t"                                                                  \
+                                 "add $1, $3, $1\n"                                                                    \
+                                 "1:\n\t"                                                                              \
+                                 "lqc2 $vf1, 0x0($5)\n\t"                                                              \
+                                 "lqc2 $vf2, 0x10($5)\n\t"                                                             \
+                                 "lqc2 $vf3, 0x20($5)\n\t"                                                             \
+                                 "lqc2 $vf4, 0x30($5)\n\t"                                                             \
+                                 "lqc2 $vf5, 0x0($4)\n\t"                                                              \
+                                 "lqc2 $vf6, 0x10($4)\n\t"                                                             \
+                                 "lqc2 $vf7, 0x20($4)\n\t"                                                             \
+                                 "lqc2 $vf8, 0x30($4)\n\t"                                                             \
+                                 "vmulax.xyzw ACC, $vf5, $vf1x\n\t"                                                    \
+                                 "vmadday.xyzw ACC, $vf6, $vf1y\n\t"                                                   \
+                                 "vmaddz.xyzw $vf9, $vf7, $vf1z\n\t"                                                   \
+                                 "vmulax.xyzw ACC, $vf5, $vf2x\n\t"                                                    \
+                                 "vmadday.xyzw ACC, $vf6, $vf2y\n\t"                                                   \
+                                 "vmaddz.xyzw $vf10, $vf7, $vf2z\n\t"                                                  \
+                                 "vmulax.xyzw ACC, $vf5, $vf3x\n\t"                                                    \
+                                 "vmadday.xyzw ACC, $vf6, $vf3y\n\t"                                                   \
+                                 "vmaddz.xyzw $vf11, $vf7, $vf3z\n\t"                                                  \
+                                 "vmulax.xyzw ACC, $vf5, $vf4x\n\t"                                                    \
+                                 "vmadday.xyzw ACC, $vf6, $vf4y\n\t"                                                   \
+                                 "vmaddaz.xyzw ACC, $vf7, $vf4z\n\t"                                                   \
+                                 "vmaddw.xyzw $vf12, $vf8, $vf0w\n\t"                                                  \
+                                 "sqc2 $vf9, 0x0($3)\n\t"                                                              \
+                                 "sqc2 $vf10, 0x10($3)\n\t"                                                            \
+                                 "sqc2 $vf11, 0x20($3)\n\t"                                                            \
+                                 "sqc2 $vf12, 0x30($3)\n\t"                                                            \
+                                 "addi $3, $3, 0x40\n\t"                                                               \
+                                 "add $5, $5, %1\n\t"                                                                  \
+                                 "add $4, $4, %1\n\t"                                                                  \
+                                 "bne $1, $3, 1b\n\t"                                                                  \
+                                 "nop\n\t"                                                                             \
+                                 ".set reorder\n\t"                                                                    \
+                                 ".set at\n\t"                                                                         \
+                                 :                                                                                     \
+                                 : "r"(_num), "r"(sizeof(RwMatrix)), "r"(_src1), "r"(_src2), "r"(_dst)                 \
+                                 : "a0", "a1", "v1", "memory");                                                        \
+        }                                                                                                              \
+        MACRO_STOP;                                                                                                    \
     }                                                                                                                  \
     MACRO_STOP
 
@@ -102,77 +113,83 @@
 #define SkinMatrixMultiplyArrayPostVU0(_dst, _src1, _src2, _post, _num)                                                \
     MACRO_START                                                                                                        \
     {                                                                                                                  \
-        __asm__ __volatile__(".set noat\n\t"                                                                           \
-                             "mult $1, %0, %1\n\t"                                                                     \
-                             "add $5, %2, $0\n\t"                                                                      \
-                             "add $4, %3, $0\n\t"                                                                      \
-                             "add $2, %4, $0\n\t"                                                                      \
-                             "lqc2 $vf13, 0x0(%5)\n\t"                                                                 \
-                             "lqc2 $vf14, 0x10(%5)\n\t"                                                                \
-                             "lqc2 $vf15, 0x20(%5)\n\t"                                                                \
-                             "lqc2 $vf16, 0x30(%5)\n\t"                                                                \
-                             "add $1, $2, $1\n"                                                                        \
-                             "1:\n\t"                                                                                  \
-                             "lqc2 $vf1, 0x0($5)\n\t"                                                                  \
-                             "lqc2 $vf2, 0x10($5)\n\t"                                                                 \
-                             "lqc2 $vf3, 0x20($5)\n\t"                                                                 \
-                             "lqc2 $vf4, 0x30($5)\n\t"                                                                 \
-                             "lqc2 $vf5, 0x0($4)\n\t"                                                                  \
-                             "lqc2 $vf6, 0x10($4)\n\t"                                                                 \
-                             "lqc2 $vf7, 0x20($4)\n\t"                                                                 \
-                             "lqc2 $vf8, 0x30($4)\n\t"                                                                 \
-                             "vmulax.xyzw ACC, $vf5, $vf1x\n\t"                                                        \
-                             "vmadday.xyzw ACC, $vf6, $vf1y\n\t"                                                       \
-                             "vmaddz.xyzw $vf9, $vf7, $vf1z\n\t"                                                       \
-                             "vmulax.xyzw ACC, $vf5, $vf2x\n\t"                                                        \
-                             "vmadday.xyzw ACC, $vf6, $vf2y\n\t"                                                       \
-                             "vmaddz.xyzw $vf10, $vf7, $vf2z\n\t"                                                      \
-                             "vmulax.xyzw ACC, $vf5, $vf3x\n\t"                                                        \
-                             "vmadday.xyzw ACC, $vf6, $vf3y\n\t"                                                       \
-                             "vmaddz.xyzw $vf11, $vf7, $vf3z\n\t"                                                      \
-                             "vmulax.xyzw ACC, $vf5, $vf4x\n\t"                                                        \
-                             "vmadday.xyzw ACC, $vf6, $vf4y\n\t"                                                       \
-                             "vmaddaz.xyzw ACC, $vf7, $vf4z\n\t"                                                       \
-                             "vmaddw.xyzw $vf12, $vf8, $vf0w\n\t"                                                      \
-                             "vmulax.xyzw ACC, $vf13, $vf9x\n\t"                                                       \
-                             "vmadday.xyzw ACC, $vf14, $vf9y\n\t"                                                      \
-                             "vmaddz.xyzw $vf1, $vf15, $vf9z\n\t"                                                      \
-                             "vmulax.xyzw ACC, $vf13, $vf10x\n\t"                                                      \
-                             "vmadday.xyzw ACC, $vf14, $vf10y\n\t"                                                     \
-                             "vmaddz.xyzw $vf2, $vf15, $vf10z\n\t"                                                     \
-                             "vmulax.xyzw ACC, $vf13, $vf11x\n\t"                                                      \
-                             "vmadday.xyzw ACC, $vf14, $vf11y\n\t"                                                     \
-                             "vmaddz.xyzw $vf3, $vf15, $vf11z\n\t"                                                     \
-                             "vmulax.xyzw ACC, $vf13, $vf12x\n\t"                                                      \
-                             "vmadday.xyzw ACC, $vf14, $vf12y\n\t"                                                     \
-                             "vmaddaz.xyzw ACC, $vf15, $vf12z\n\t"                                                     \
-                             "vmaddw.xyzw $vf4, $vf16, $vf0w\n\t"                                                      \
-                             "sqc2 $vf1, 0x0($2)\n\t"                                                                  \
-                             "sqc2 $vf2, 0x10($2)\n\t"                                                                 \
-                             "sqc2 $vf3, 0x20($2)\n\t"                                                                 \
-                             "sqc2 $vf4, 0x30($2)\n\t"                                                                 \
-                             "addi $2, $2, 0x40\n\t"                                                                   \
-                             "add $5, $5, %1\n\t"                                                                      \
-                             "add $4, $4, %1\n\t"                                                                      \
-                             "bne $1, $2, 1b\n\t"                                                                      \
-                             "nop\n\t"                                                                                 \
-                             ".set at\n\t"                                                                             \
-                             :                                                                                         \
-                             : "r"(_num), "r"(sizeof(RwMatrix)), "r"(_src1), "r"(_src2), "r"(_dst), "r"(_post)         \
-                             : "a0", "a1", "v0", "memory");                                                            \
+        MACRO_START                                                                                                    \
+        {                                                                                                              \
+            __asm__ __volatile__(".set noat\n\t"                                                                       \
+                                 ".set noreorder\n\t"                                                                  \
+                                 "mult $1, %0, %1\n\t"                                                                 \
+                                 "add $5, %2, $0\n\t"                                                                  \
+                                 "add $4, %3, $0\n\t"                                                                  \
+                                 "add $2, %4, $0\n\t"                                                                  \
+                                 "lqc2 $vf13, 0x0(%5)\n\t"                                                             \
+                                 "lqc2 $vf14, 0x10(%5)\n\t"                                                            \
+                                 "lqc2 $vf15, 0x20(%5)\n\t"                                                            \
+                                 "lqc2 $vf16, 0x30(%5)\n\t"                                                            \
+                                 "add $1, $2, $1\n"                                                                    \
+                                 "1:\n\t"                                                                              \
+                                 "lqc2 $vf1, 0x0($5)\n\t"                                                              \
+                                 "lqc2 $vf2, 0x10($5)\n\t"                                                             \
+                                 "lqc2 $vf3, 0x20($5)\n\t"                                                             \
+                                 "lqc2 $vf4, 0x30($5)\n\t"                                                             \
+                                 "lqc2 $vf5, 0x0($4)\n\t"                                                              \
+                                 "lqc2 $vf6, 0x10($4)\n\t"                                                             \
+                                 "lqc2 $vf7, 0x20($4)\n\t"                                                             \
+                                 "lqc2 $vf8, 0x30($4)\n\t"                                                             \
+                                 "vmulax.xyzw ACC, $vf5, $vf1x\n\t"                                                    \
+                                 "vmadday.xyzw ACC, $vf6, $vf1y\n\t"                                                   \
+                                 "vmaddz.xyzw $vf9, $vf7, $vf1z\n\t"                                                   \
+                                 "vmulax.xyzw ACC, $vf5, $vf2x\n\t"                                                    \
+                                 "vmadday.xyzw ACC, $vf6, $vf2y\n\t"                                                   \
+                                 "vmaddz.xyzw $vf10, $vf7, $vf2z\n\t"                                                  \
+                                 "vmulax.xyzw ACC, $vf5, $vf3x\n\t"                                                    \
+                                 "vmadday.xyzw ACC, $vf6, $vf3y\n\t"                                                   \
+                                 "vmaddz.xyzw $vf11, $vf7, $vf3z\n\t"                                                  \
+                                 "vmulax.xyzw ACC, $vf5, $vf4x\n\t"                                                    \
+                                 "vmadday.xyzw ACC, $vf6, $vf4y\n\t"                                                   \
+                                 "vmaddaz.xyzw ACC, $vf7, $vf4z\n\t"                                                   \
+                                 "vmaddw.xyzw $vf12, $vf8, $vf0w\n\t"                                                  \
+                                 "vmulax.xyzw ACC, $vf13, $vf9x\n\t"                                                   \
+                                 "vmadday.xyzw ACC, $vf14, $vf9y\n\t"                                                  \
+                                 "vmaddz.xyzw $vf1, $vf15, $vf9z\n\t"                                                  \
+                                 "vmulax.xyzw ACC, $vf13, $vf10x\n\t"                                                  \
+                                 "vmadday.xyzw ACC, $vf14, $vf10y\n\t"                                                 \
+                                 "vmaddz.xyzw $vf2, $vf15, $vf10z\n\t"                                                 \
+                                 "vmulax.xyzw ACC, $vf13, $vf11x\n\t"                                                  \
+                                 "vmadday.xyzw ACC, $vf14, $vf11y\n\t"                                                 \
+                                 "vmaddz.xyzw $vf3, $vf15, $vf11z\n\t"                                                 \
+                                 "vmulax.xyzw ACC, $vf13, $vf12x\n\t"                                                  \
+                                 "vmadday.xyzw ACC, $vf14, $vf12y\n\t"                                                 \
+                                 "vmaddaz.xyzw ACC, $vf15, $vf12z\n\t"                                                 \
+                                 "vmaddw.xyzw $vf4, $vf16, $vf0w\n\t"                                                  \
+                                 "sqc2 $vf1, 0x0($2)\n\t"                                                              \
+                                 "sqc2 $vf2, 0x10($2)\n\t"                                                             \
+                                 "sqc2 $vf3, 0x20($2)\n\t"                                                             \
+                                 "sqc2 $vf4, 0x30($2)\n\t"                                                             \
+                                 "addi $2, $2, 0x40\n\t"                                                               \
+                                 "add $5, $5, %1\n\t"                                                                  \
+                                 "add $4, $4, %1\n\t"                                                                  \
+                                 "bne $1, $2, 1b\n\t"                                                                  \
+                                 "nop\n\t"                                                                             \
+                                 ".set reorder\n\t"                                                                    \
+                                 ".set at\n\t"                                                                         \
+                                 :                                                                                     \
+                                 : "r"(_num), "r"(sizeof(RwMatrix)), "r"(_src1), "r"(_src2), "r"(_dst), "r"(_post)     \
+                                 : "a0", "a1", "v0", "memory");                                                        \
+        }                                                                                                              \
+        MACRO_STOP;                                                                                                    \
     }                                                                                                                  \
     MACRO_STOP
 
 /* _rpSkinPrepareAtomicMatrix (the d3d9 build's name; this one finds the hierarchy itself): the skin's bone matrices
  * in the aligned matrix cache, each bone's skin-to-bone matrix times its hierarchy matrix (in the atomic's space), or
- * identities when the atomic has no hierarchy (DefaultPipelinePS2.cpp and CarFXRenderer.cpp call it). Not matched
- * yet: the same code as the original but for two pairs of swapped callee-saved registers (numNodes and the
- * hierarchy's matrices are $s2/$s1 there, $s1/$s2 here; the matrix cache and the unrolled loop's counter $s7/$fp
- * there) and the alignment nops after the asm loops (725 instructions for 723). */
+ * identities when the atomic has no hierarchy (DefaultPipelinePS2.cpp and CarFXRenderer.cpp call it). The hierarchy
+ * case returns by itself: the matrix cache's extra use puts it in $s7 ahead of the unrolled loop's counter ($fp) */
 const RwMatrix *func_003C2228(RpAtomic *atomic, RpSkin *skin)
 {
     RpHAnimHierarchy *hierarchy;
     RwMatrix *matrixArray;
+    RwUInt32 numBones;
+    RwUInt32 i;
 
     hierarchy = RPSKINATOMICGETDATA(atomic)->hierarchy;
     matrixArray = D_006011C0.alignedMatrixCache;
@@ -192,6 +209,7 @@ const RwMatrix *func_003C2228(RpAtomic *atomic, RpSkin *skin)
             RpHAnimNodeInfo *nodeInfo;
             RwMatrix inverseAtomicLTM;
             RwMatrix tempMatrix;
+            RwMatrix *ltm;
             RwInt32 i;
 
             nodeInfo = hierarchy->pNodeInfo;
@@ -199,12 +217,11 @@ const RwMatrix *func_003C2228(RpAtomic *atomic, RpSkin *skin)
             rwMatrixSetFlags(&inverseAtomicLTM, 0);
             rwMatrixSetFlags(&tempMatrix, 0);
 
-            RwMatrixInvert(&inverseAtomicLTM, RwFrameGetLTM(RpAtomicGetFrame(atomic)));
+            ltm = RwFrameGetLTM(RpAtomicGetFrame(atomic));
+            RwMatrixInvert(&inverseAtomicLTM, ltm);
 
             for (i = 0; i < numNodes; i++)
             {
-                RwMatrix *ltm;
-
                 ltm = RwFrameGetLTM(nodeInfo[i].pFrame);
 
                 SkinMatrixMultiplyVU0(&tempMatrix, &skinToBone[i], ltm);
@@ -218,25 +235,23 @@ const RwMatrix *func_003C2228(RpAtomic *atomic, RpSkin *skin)
         else
         {
             RwMatrix inverseAtomicLTM;
+            RwMatrix *ltm;
 
             rwMatrixSetFlags(&inverseAtomicLTM, 0);
 
-            RwMatrixInvert(&inverseAtomicLTM, RwFrameGetLTM(RpAtomicGetFrame(atomic)));
+            ltm = RwFrameGetLTM(RpAtomicGetFrame(atomic));
+            RwMatrixInvert(&inverseAtomicLTM, ltm);
 
             SkinMatrixMultiplyArrayPostVU0(matrixArray, skinToBone, hierarchyMatrices, &inverseAtomicLTM, numNodes);
         }
+
+        return matrixArray;
     }
-    else
+
+    numBones = skin->boneData.numBones;
+    for (i = 0; i < numBones; i++)
     {
-        RwUInt32 numBones;
-        RwUInt32 i;
-
-        numBones = skin->boneData.numBones;
-
-        for (i = 0; i < numBones; i++)
-        {
-            RwMatrixSetIdentity(&matrixArray[i]);
-        }
+        RwMatrixSetIdentity(&matrixArray[i]);
     }
 
     return matrixArray;

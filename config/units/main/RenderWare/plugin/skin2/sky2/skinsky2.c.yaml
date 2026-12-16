@@ -3,3 +3,4 @@ compiler: ee-gcc2.95.3-136
 flags: -O3 -ffast-math -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
 - _rpSkinWeightsInstancing
+- func_003C2228
