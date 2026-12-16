@@ -78,7 +78,7 @@ glabel RwPalQuantResolvePalette
     /* 24BAF0 0034B970 04004010 */  beqz       $v0, .L0034B984
     /* 24BAF4 0034B974 2D304000 */   daddu     $a2, $v0, $zero
     /* 24BAF8 0034B978 2D202002 */  daddu      $a0, $s1, $zero
-    /* 24BAFC 0034B97C 46290D0C */  jal        func_0034A518
+    /* 24BAFC 0034B97C 46290D0C */  jal        StatsAdd
     /* 24BB00 0034B980 2D282002 */   daddu     $a1, $s1, $zero
   .L0034B984:
     /* 24BB04 0034B984 C8C7838F */  lw         $v1, %gp_rel(QuantDepth)($gp)
@@ -115,7 +115,7 @@ glabel RwPalQuantResolvePalette
     /* 24BB80 0034BA00 04004010 */  beqz       $v0, .L0034BA14
     /* 24BB84 0034BA04 2D304000 */   daddu     $a2, $v0, $zero
     /* 24BB88 0034BA08 2D202002 */  daddu      $a0, $s1, $zero
-    /* 24BB8C 0034BA0C 46290D0C */  jal        func_0034A518
+    /* 24BB8C 0034BA0C 46290D0C */  jal        StatsAdd
     /* 24BB90 0034BA10 2D282002 */   daddu     $a1, $s1, $zero
   .L0034BA14:
     /* 24BB94 0034BA14 0200B526 */  addiu      $s5, $s5, 0x2
@@ -310,7 +310,7 @@ glabel RwPalQuantResolvePalette
     /* 24BE50 0034BCD0 6800A28F */   lw        $v0, 0x68($sp)
   .L0034BCD4:
     /* 24BE54 0034BCD4 2D200002 */  daddu      $a0, $s0, $zero
-    /* 24BE58 0034BCD8 E2290D0C */  jal        func_0034A788
+    /* 24BE58 0034BCD8 E2290D0C */  jal        RepresentativeColor
     /* 24BE5C 0034BCDC 2D282002 */   daddu     $a1, $s1, $zero
     /* 24BE60 0034BCE0 5F010010 */  b          .L0034C260
     /* 24BE64 0034BCE4 180020A2 */   sb        $zero, 0x18($s1)
@@ -343,7 +343,7 @@ glabel RwPalQuantResolvePalette
     /* 24BECC 0034BD4C 080040AC */  sw         $zero, 0x8($v0)
     /* 24BED0 0034BD50 0C0040AC */  sw         $zero, 0xC($v0)
     /* 24BED4 0034BD54 100040AC */  sw         $zero, 0x10($v0)
-    /* 24BED8 0034BD58 E82B0D0C */  jal        func_0034AFA0
+    /* 24BED8 0034BD58 E82B0D0C */  jal        addvolume
     /* 24BEDC 0034BD5C 140040AC */   sw        $zero, 0x14($v0)
     /* 24BEE0 0034BD60 6400A28F */  lw         $v0, 0x64($sp)
     /* 24BEE4 0034BD64 6000A38F */  lw         $v1, 0x60($sp)
@@ -486,7 +486,7 @@ glabel RwPalQuantResolvePalette
     /* 24C0D0 0034BF50 080040AC */  sw         $zero, 0x8($v0)
     /* 24C0D4 0034BF54 0C0040AC */  sw         $zero, 0xC($v0)
     /* 24C0D8 0034BF58 100040AC */  sw         $zero, 0x10($v0)
-    /* 24C0DC 0034BF5C E82B0D0C */  jal        func_0034AFA0
+    /* 24C0DC 0034BF5C E82B0D0C */  jal        addvolume
     /* 24C0E0 0034BF60 140040AC */   sw        $zero, 0x14($v0)
     /* 24C0E4 0034BF64 6400A38F */  lw         $v1, 0x64($sp)
     /* 24C0E8 0034BF68 2D38E002 */  daddu      $a3, $s7, $zero
@@ -508,7 +508,7 @@ glabel RwPalQuantResolvePalette
     /* 24C128 0034BFA8 080040AC */  sw         $zero, 0x8($v0)
     /* 24C12C 0034BFAC 0C0040AC */  sw         $zero, 0xC($v0)
     /* 24C130 0034BFB0 100040AC */  sw         $zero, 0x10($v0)
-    /* 24C134 0034BFB4 E82B0D0C */  jal        func_0034AFA0
+    /* 24C134 0034BFB4 E82B0D0C */  jal        addvolume
     /* 24C138 0034BFB8 140040AC */   sw        $zero, 0x14($v0)
     /* 24C13C 0034BFBC 21187502 */  addu       $v1, $s3, $s5
     /* 24C140 0034BFC0 6C00A58F */  lw         $a1, 0x6C($sp)
@@ -563,11 +563,11 @@ glabel RwPalQuantResolvePalette
     /* 24C1F8 0034C078 5400A0AF */  sw         $zero, 0x54($sp)
     /* 24C1FC 0034C07C 01001624 */  addiu      $s6, $zero, 0x1
     /* 24C200 0034C080 5800A0AF */  sw         $zero, 0x58($sp)
-    /* 24C204 0034C084 582B0D0C */  jal        func_0034AD60
+    /* 24C204 0034C084 582B0D0C */  jal        assignindex
     /* 24C208 0034C088 5C00A0AF */   sw        $zero, 0x5C($sp)
     /* 24C20C 0034C08C 2D286002 */  daddu      $a1, $s3, $zero
     /* 24C210 0034C090 2D20C003 */  daddu      $a0, $fp, $zero
-    /* 24C214 0034C094 E2290D0C */  jal        func_0034A788
+    /* 24C214 0034C094 E2290D0C */  jal        RepresentativeColor
     /* 24C218 0034C098 1C24F326 */   addiu     $s3, $s7, 0x241C
     /* 24C21C 0034C09C 0400DE27 */  addiu      $fp, $fp, 0x4
     /* 24C220 0034C0A0 2000F726 */  addiu      $s7, $s7, 0x20
@@ -583,10 +583,10 @@ glabel RwPalQuantResolvePalette
     /* 24C244 0034C0C4 5000A0AF */  sw         $zero, 0x50($sp)
     /* 24C248 0034C0C8 5400A0AF */  sw         $zero, 0x54($sp)
     /* 24C24C 0034C0CC 5800A0AF */  sw         $zero, 0x58($sp)
-    /* 24C250 0034C0D0 582B0D0C */  jal        func_0034AD60
+    /* 24C250 0034C0D0 582B0D0C */  jal        assignindex
     /* 24C254 0034C0D4 5C00A0AF */   sw        $zero, 0x5C($sp)
     /* 24C258 0034C0D8 2D20C003 */  daddu      $a0, $fp, $zero
-    /* 24C25C 0034C0DC E2290D0C */  jal        func_0034A788
+    /* 24C25C 0034C0DC E2290D0C */  jal        RepresentativeColor
     /* 24C260 0034C0E0 2D286002 */   daddu     $a1, $s3, $zero
     /* 24C264 0034C0E4 1C007326 */  addiu      $s3, $s3, 0x1C
     /* 24C268 0034C0E8 0400DE27 */  addiu      $fp, $fp, 0x4
@@ -603,10 +603,10 @@ glabel RwPalQuantResolvePalette
     /* 24C28C 0034C10C 5400A0AF */  sw         $zero, 0x54($sp)
     /* 24C290 0034C110 2000F726 */  addiu      $s7, $s7, 0x20
     /* 24C294 0034C114 5800A0AF */  sw         $zero, 0x58($sp)
-    /* 24C298 0034C118 582B0D0C */  jal        func_0034AD60
+    /* 24C298 0034C118 582B0D0C */  jal        assignindex
     /* 24C29C 0034C11C 5C00A0AF */   sw        $zero, 0x5C($sp)
     /* 24C2A0 0034C120 2D20C003 */  daddu      $a0, $fp, $zero
-    /* 24C2A4 0034C124 E2290D0C */  jal        func_0034A788
+    /* 24C2A4 0034C124 E2290D0C */  jal        RepresentativeColor
     /* 24C2A8 0034C128 2D286002 */   daddu     $a1, $s3, $zero
     /* 24C2AC 0034C12C 1C007326 */  addiu      $s3, $s3, 0x1C
     /* 24C2B0 0034C130 6000A38F */  lw         $v1, 0x60($sp)
@@ -629,11 +629,11 @@ glabel RwPalQuantResolvePalette
     /* 24C2EC 0034C16C 5800A0AF */  sw         $zero, 0x58($sp)
     /* 24C2F0 0034C170 38007426 */  addiu      $s4, $s3, 0x38
     /* 24C2F4 0034C174 5C00A0AF */  sw         $zero, 0x5C($sp)
-    /* 24C2F8 0034C178 582B0D0C */  jal        func_0034AD60
+    /* 24C2F8 0034C178 582B0D0C */  jal        assignindex
     /* 24C2FC 0034C17C 0800D227 */   addiu     $s2, $fp, 0x8
     /* 24C300 0034C180 54007526 */  addiu      $s5, $s3, 0x54
     /* 24C304 0034C184 2D20C003 */  daddu      $a0, $fp, $zero
-    /* 24C308 0034C188 E2290D0C */  jal        func_0034A788
+    /* 24C308 0034C188 E2290D0C */  jal        RepresentativeColor
     /* 24C30C 0034C18C 2D286002 */   daddu     $a1, $s3, $zero
     /* 24C310 0034C190 70007326 */  addiu      $s3, $s3, 0x70
     /* 24C314 0034C194 6400A68F */  lw         $a2, 0x64($sp)
@@ -648,10 +648,10 @@ glabel RwPalQuantResolvePalette
     /* 24C338 0034C1B8 5000A0AF */  sw         $zero, 0x50($sp)
     /* 24C33C 0034C1BC 5400A0AF */  sw         $zero, 0x54($sp)
     /* 24C340 0034C1C0 5800A0AF */  sw         $zero, 0x58($sp)
-    /* 24C344 0034C1C4 582B0D0C */  jal        func_0034AD60
+    /* 24C344 0034C1C4 582B0D0C */  jal        assignindex
     /* 24C348 0034C1C8 5C00A0AF */   sw        $zero, 0x5C($sp)
     /* 24C34C 0034C1CC 2D200002 */  daddu      $a0, $s0, $zero
-    /* 24C350 0034C1D0 E2290D0C */  jal        func_0034A788
+    /* 24C350 0034C1D0 E2290D0C */  jal        RepresentativeColor
     /* 24C354 0034C1D4 2D282002 */   daddu     $a1, $s1, $zero
     /* 24C358 0034C1D8 6400A38F */  lw         $v1, 0x64($sp)
     /* 24C35C 0034C1DC 5000A527 */  addiu      $a1, $sp, 0x50
@@ -662,10 +662,10 @@ glabel RwPalQuantResolvePalette
     /* 24C370 0034C1F0 5000A0AF */  sw         $zero, 0x50($sp)
     /* 24C374 0034C1F4 5400A0AF */  sw         $zero, 0x54($sp)
     /* 24C378 0034C1F8 5800A0AF */  sw         $zero, 0x58($sp)
-    /* 24C37C 0034C1FC 582B0D0C */  jal        func_0034AD60
+    /* 24C37C 0034C1FC 582B0D0C */  jal        assignindex
     /* 24C380 0034C200 5C00A0AF */   sw        $zero, 0x5C($sp)
     /* 24C384 0034C204 2D288002 */  daddu      $a1, $s4, $zero
-    /* 24C388 0034C208 E2290D0C */  jal        func_0034A788
+    /* 24C388 0034C208 E2290D0C */  jal        RepresentativeColor
     /* 24C38C 0034C20C 2D204002 */   daddu     $a0, $s2, $zero
     /* 24C390 0034C210 6400A58F */  lw         $a1, 0x64($sp)
     /* 24C394 0034C214 6000E726 */  addiu      $a3, $s7, 0x60
@@ -678,10 +678,10 @@ glabel RwPalQuantResolvePalette
     /* 24C3B0 0034C230 5400A0AF */  sw         $zero, 0x54($sp)
     /* 24C3B4 0034C234 8000F726 */  addiu      $s7, $s7, 0x80
     /* 24C3B8 0034C238 5800A0AF */  sw         $zero, 0x58($sp)
-    /* 24C3BC 0034C23C 582B0D0C */  jal        func_0034AD60
+    /* 24C3BC 0034C23C 582B0D0C */  jal        assignindex
     /* 24C3C0 0034C240 5C00A0AF */   sw        $zero, 0x5C($sp)
     /* 24C3C4 0034C244 7000A48F */  lw         $a0, 0x70($sp)
-    /* 24C3C8 0034C248 E2290D0C */  jal        func_0034A788
+    /* 24C3C8 0034C248 E2290D0C */  jal        RepresentativeColor
     /* 24C3CC 0034C24C 2D28A002 */   daddu     $a1, $s5, $zero
     /* 24C3D0 0034C250 6000A68F */  lw         $a2, 0x60($sp)
     /* 24C3D4 0034C254 2A10C602 */  slt        $v0, $s6, $a2

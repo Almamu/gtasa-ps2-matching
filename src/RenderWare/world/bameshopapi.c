@@ -42,6 +42,170 @@ extern RpMeshHeader *func_00385348(RpBuildMesh *buildMesh, void *data, RwBool ma
 /* in bamesh.c */
 extern RpMeshHeader *_rpMeshHeaderCreate(RwUInt32 size);
 
+/* The order of two triangles for the mesh builder's sort: translucent materials last, then by raster, pipeline,
+   texture and material index (0x37fde8; bameshop.c's SortPolygons, qsort's comparator). The triangles are read
+   through the sort's pointers again for their indices (0x37feb8) */
+int SortPolygons(const void *pA, const void *pB)
+{
+    const RwUInt32 transBIT = 16;
+    const RwUInt32 rastBIT = 8;
+    const RwUInt32 pipeBIT = 4;
+    const RwUInt32 texBIT = 2;
+    const RwUInt32 matBIT = 1;
+    const RpBuildMeshTriangle *const *mtpA = (const RpBuildMeshTriangle *const *)pA;
+    const RpBuildMeshTriangle *const *mtpB = (const RpBuildMeshTriangle *const *)pB;
+    RpMaterial *materialA = (*mtpA)->material;
+    RpMaterial *materialB = (*mtpB)->material;
+    RwRaster *rasterA;
+    RwRaster *rasterB;
+    RwUInt32 orderA = 0;
+    RwUInt32 orderB = 0;
+
+    if (materialA == materialB)
+    {
+        return 0;
+    }
+
+    if (materialA)
+    {
+        if (materialA->texture)
+        {
+            rasterA = materialA->texture->raster;
+            if ((RwRasterGetFormat(rasterA) & rwRASTERFORMATPIXELFORMATMASK) == rwRASTERFORMAT1555 ||
+                (RwRasterGetFormat(rasterA) & rwRASTERFORMATPIXELFORMATMASK) == rwRASTERFORMAT4444 ||
+                (RwRasterGetFormat(rasterA) & rwRASTERFORMATPIXELFORMATMASK) == rwRASTERFORMAT8888)
+            {
+                orderA |= transBIT;
+            }
+        }
+
+        if (materialA->color.alpha != 0xFF)
+        {
+            orderA |= transBIT;
+        }
+    }
+
+    if (materialB)
+    {
+        if (materialB->texture)
+        {
+            rasterB = materialB->texture->raster;
+            if ((RwRasterGetFormat(rasterB) & rwRASTERFORMATPIXELFORMATMASK) == rwRASTERFORMAT1555 ||
+                (RwRasterGetFormat(rasterB) & rwRASTERFORMATPIXELFORMATMASK) == rwRASTERFORMAT4444 ||
+                (RwRasterGetFormat(rasterB) & rwRASTERFORMATPIXELFORMATMASK) == rwRASTERFORMAT8888)
+            {
+                orderB |= transBIT;
+            }
+        }
+
+        if (materialB->color.alpha != 0xFF)
+        {
+            orderB |= transBIT;
+        }
+    }
+
+    orderA |= ((*mtpA)->rasterIndex > (*mtpB)->rasterIndex) ? rastBIT : 0;
+    orderB |= ((*mtpA)->rasterIndex < (*mtpB)->rasterIndex) ? rastBIT : 0;
+    orderA |= ((*mtpA)->pipelineIndex > (*mtpB)->pipelineIndex) ? pipeBIT : 0;
+    orderB |= ((*mtpA)->pipelineIndex < (*mtpB)->pipelineIndex) ? pipeBIT : 0;
+    orderA |= ((*mtpA)->textureIndex > (*mtpB)->textureIndex) ? texBIT : 0;
+    orderB |= ((*mtpA)->textureIndex < (*mtpB)->textureIndex) ? texBIT : 0;
+    orderA |= ((*mtpA)->matIndex > (*mtpB)->matIndex) ? matBIT : 0;
+    orderB |= ((*mtpA)->matIndex < (*mtpB)->matIndex) ? matBIT : 0;
+
+    return orderA - orderB;
+}
+
+/* A taken triangle's indices in SortPolygonsInTriListMesh (real name unknown) */
+#define TRISTRIPTAKENINDEX 0xFFFF /* real name unknown */
+
+enum
+{
+    rwMEMHINTDUR_FUNCTION = 0x10000,
+    rwID_MESHMODULE = 0x502
+};
+
+/* Reorders a trilist mesh's triangles so that each run shares no vertex (0x37ff40; bameshop.c's
+   SortPolygonsInTriListMesh, _rpTriListMeshGenerate's callback). Draft, near-miss: the code is the game's but for its
+   registers (the game keeps the tag buffer's size in s5 and the old indices in s6, the clear byte in t8) */
+RpMesh *SortPolygonsInTriListMesh(RpMesh *mesh, RpMeshHeader *meshHeader, void *pData)
+{
+    RwUInt32 *vertexTagBuffer;
+    RwUInt32 maxVertex, i, numTriangles;
+    RwImVertexIndex *indices;
+
+    indices = mesh->indices;
+    numTriangles = mesh->numIndices / 3;
+
+    maxVertex = 0;
+    for (i = 0; i < mesh->numIndices; i++)
+    {
+        maxVertex |= indices[i];
+    }
+
+    vertexTagBuffer = (RwUInt32 *)RwMalloc((maxVertex + 31) / 8, rwMEMHINTDUR_FUNCTION | rwID_MESHMODULE);
+    if (vertexTagBuffer)
+    {
+        RwImVertexIndex *oldIndices;
+        RwUInt32 arraySize;
+
+        arraySize = mesh->numIndices * sizeof(RwImVertexIndex);
+        oldIndices = (RwImVertexIndex *)RwMalloc(arraySize, rwMEMHINTDUR_FUNCTION | rwID_MESHMODULE);
+        if (oldIndices)
+        {
+            RwUInt32 outIndex;
+
+            memcpy(oldIndices, indices, arraySize);
+
+            outIndex = 0;
+            while (outIndex < numTriangles)
+            {
+                RwUInt32 inIndex;
+
+                {
+                    RwUInt32 count = (maxVertex + 31) / 8;
+                    char *cs = (char *)vertexTagBuffer;
+                    char c = 0;
+
+                    while (count--)
+                    {
+                        *cs++ = c;
+                    }
+                }
+
+                for (inIndex = 0; inIndex < numTriangles; inIndex++)
+                {
+                    RwImVertexIndex *testInds = &oldIndices[inIndex * 3];
+
+                    if ((testInds[0] & testInds[1] & testInds[2]) != TRISTRIPTAKENINDEX &&
+                        !(vertexTagBuffer[testInds[0] >> 5] & (1 << (testInds[0] & 31))) &&
+                        !(vertexTagBuffer[testInds[1] >> 5] & (1 << (testInds[1] & 31))) &&
+                        !(vertexTagBuffer[testInds[2] >> 5] & (1 << (testInds[2] & 31))))
+                    {
+                        vertexTagBuffer[testInds[0] >> 5] |= 1 << (testInds[0] & 31);
+                        vertexTagBuffer[testInds[1] >> 5] |= 1 << (testInds[1] & 31);
+                        vertexTagBuffer[testInds[2] >> 5] |= 1 << (testInds[2] & 31);
+
+                        *indices++ = testInds[0];
+                        *indices++ = testInds[1];
+                        *indices++ = testInds[2];
+
+                        testInds[0] = testInds[1] = testInds[2] = TRISTRIPTAKENINDEX;
+
+                        outIndex++;
+                    }
+                }
+            }
+
+            RwFree(oldIndices);
+        }
+
+        RwFree(vertexTagBuffer);
+    }
+
+    return mesh;
+}
+
 /* a new tristrip mesh header's fill, before it's written (real name unknown) */
 #define TRISTRIPMESHFILL 0xCD /* real name unknown */
 

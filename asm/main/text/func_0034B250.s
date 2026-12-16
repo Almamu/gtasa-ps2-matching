@@ -68,11 +68,11 @@ glabel func_0034B250
     /* 24B4A8 0034B328 4800A0AF */  sw         $zero, 0x48($sp)
     /* 24B4AC 0034B32C 4C00A0AF */  sw         $zero, 0x4C($sp)
     /* 24B4B0 0034B330 5000A0AF */  sw         $zero, 0x50($sp)
-    /* 24B4B4 0034B334 E82B0D0C */  jal        func_0034AFA0
+    /* 24B4B4 0034B334 E82B0D0C */  jal        addvolume
     /* 24B4B8 0034B338 5400A0AF */   sw        $zero, 0x54($sp)
     /* 24B4BC 0034B33C 6000A427 */  addiu      $a0, $sp, 0x60
     /* 24B4C0 0034B340 2D288002 */  daddu      $a1, $s4, $zero
-    /* 24B4C4 0034B344 98290D0C */  jal        func_0034A660
+    /* 24B4C4 0034B344 98290D0C */  jal        StatsSub
     /* 24B4C8 0034B348 4000A627 */   addiu     $a2, $sp, 0x40
     /* 24B4CC 0034B34C 4000A0C7 */  lwc1       $f0, 0x40($sp)
     /* 24B4D0 0034B350 32001546 */  c.eq.s     $f0, $f21
@@ -150,11 +150,11 @@ glabel func_0034B250
     /* 24B5E0 0034B460 B800A0AF */  sw         $zero, 0xB8($sp)
     /* 24B5E4 0034B464 BC00A0AF */  sw         $zero, 0xBC($sp)
     /* 24B5E8 0034B468 C000A0AF */  sw         $zero, 0xC0($sp)
-    /* 24B5EC 0034B46C E82B0D0C */  jal        func_0034AFA0
+    /* 24B5EC 0034B46C E82B0D0C */  jal        addvolume
     /* 24B5F0 0034B470 C400A0AF */   sw        $zero, 0xC4($sp)
     /* 24B5F4 0034B474 D000A427 */  addiu      $a0, $sp, 0xD0
     /* 24B5F8 0034B478 2D288002 */  daddu      $a1, $s4, $zero
-    /* 24B5FC 0034B47C 98290D0C */  jal        func_0034A660
+    /* 24B5FC 0034B47C 98290D0C */  jal        StatsSub
     /* 24B600 0034B480 B000A627 */   addiu     $a2, $sp, 0xB0
     /* 24B604 0034B484 B000A0C7 */  lwc1       $f0, 0xB0($sp)
     /* 24B608 0034B488 32001546 */  c.eq.s     $f0, $f21
@@ -232,11 +232,11 @@ glabel func_0034B250
     /* 24B718 0034B598 2801A0AF */  sw         $zero, 0x128($sp)
     /* 24B71C 0034B59C 2C01A0AF */  sw         $zero, 0x12C($sp)
     /* 24B720 0034B5A0 3001A0AF */  sw         $zero, 0x130($sp)
-    /* 24B724 0034B5A4 E82B0D0C */  jal        func_0034AFA0
+    /* 24B724 0034B5A4 E82B0D0C */  jal        addvolume
     /* 24B728 0034B5A8 3401A0AF */   sw        $zero, 0x134($sp)
     /* 24B72C 0034B5AC 4001A427 */  addiu      $a0, $sp, 0x140
     /* 24B730 0034B5B0 2D288002 */  daddu      $a1, $s4, $zero
-    /* 24B734 0034B5B4 98290D0C */  jal        func_0034A660
+    /* 24B734 0034B5B4 98290D0C */  jal        StatsSub
     /* 24B738 0034B5B8 2001A627 */   addiu     $a2, $sp, 0x120
     /* 24B73C 0034B5BC 2001A0C7 */  lwc1       $f0, 0x120($sp)
     /* 24B740 0034B5C0 32001546 */  c.eq.s     $f0, $f21
@@ -314,11 +314,11 @@ glabel func_0034B250
     /* 24B850 0034B6D0 9801A0AF */  sw         $zero, 0x198($sp)
     /* 24B854 0034B6D4 9C01A0AF */  sw         $zero, 0x19C($sp)
     /* 24B858 0034B6D8 A001A0AF */  sw         $zero, 0x1A0($sp)
-    /* 24B85C 0034B6DC E82B0D0C */  jal        func_0034AFA0
+    /* 24B85C 0034B6DC E82B0D0C */  jal        addvolume
     /* 24B860 0034B6E0 A401A0AF */   sw        $zero, 0x1A4($sp)
     /* 24B864 0034B6E4 B001A427 */  addiu      $a0, $sp, 0x1B0
     /* 24B868 0034B6E8 2D288002 */  daddu      $a1, $s4, $zero
-    /* 24B86C 0034B6EC 98290D0C */  jal        func_0034A660
+    /* 24B86C 0034B6EC 98290D0C */  jal        StatsSub
     /* 24B870 0034B6F0 9001A627 */   addiu     $a2, $sp, 0x190
     /* 24B874 0034B6F4 9001A0C7 */  lwc1       $f0, 0x190($sp)
     /* 24B878 0034B6F8 32001546 */  c.eq.s     $f0, $f21

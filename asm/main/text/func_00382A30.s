@@ -100,9 +100,9 @@ glabel func_00382A30
     /* 282CF4 00382B74 1000C624 */   addiu     $a2, $a2, 0x10
   .L00382B78:
     /* 282CF8 00382B78 0400258E */  lw         $a1, 0x4($s1)
-    /* 282CFC 00382B7C 3800073C */  lui        $a3, %hi(func_0037FDE8)
+    /* 282CFC 00382B7C 3800073C */  lui        $a3, %hi(SortPolygons)
     /* 282D00 00382B80 0C00A48F */  lw         $a0, 0xC($sp)
-    /* 282D04 00382B84 E8FDE724 */  addiu      $a3, $a3, %lo(func_0037FDE8)
+    /* 282D04 00382B84 E8FDE724 */  addiu      $a3, $a3, %lo(SortPolygons)
     /* 282D08 00382B88 04000624 */  addiu      $a2, $zero, 0x4
     /* 282D0C 00382B8C 503E150C */  jal        func_0054F940
     /* 282D10 00382B90 01001224 */   addiu     $s2, $zero, 0x1

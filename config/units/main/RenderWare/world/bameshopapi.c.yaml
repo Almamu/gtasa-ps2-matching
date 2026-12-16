@@ -11,4 +11,5 @@ matched:
 - RpBuildMeshGenerateTrivialTriStrip
 - RpMeshGetTriStripMethod
 - RpMeshSetTriStripMethod
+- SortPolygons
 - _rpMeshOptimise

@@ -1,0 +1,31 @@
+src: src/RenderWare/driver/common/palquant.c
+compiler: ee-gcc2.95.3-136
+flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables -fno-builtin
+matched:
+- CalcNodeWeights
+- CountLeafs
+- ExtractNodes
+- GetIndex
+- LeafAddPixel
+- RepresentativeColor
+- RwPalQuantGetMaxDepth
+- RwPalQuantInit
+- RwPalQuantSetMaxDepth
+- RwPalQuantTerm
+- StatsAdd
+- StatsSub
+- addvolume
+- assignindex
+- func_0034A408
+constants:
+  DeleteOctTree: 0x0034CFF8
+  LeafAddPixel+0x70: 0x00663200
+  LeafAddPixel+0x94: 0x00663204
+  LeafAddPixel+0x98: 0x00663208
+  RepresentativeColor+0x3c: 0x00663210
+  RepresentativeColor+0x40: 0x00663214
+  RepresentativeColor+0x4c: 0x00663218
+shared:
+  func_0034A408+0x84: 0x0066320C
+  func_0034A408+0xa0: 0x00663204
+  func_0034A408+0xa4: 0x00663208

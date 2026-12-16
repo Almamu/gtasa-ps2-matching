@@ -1,3 +1,10 @@
 src: src/RenderWare/world/pipe/p2/sky2/native.c
 compiler: ee-gcc2.95.3-136
-flags: -O3
+flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs
+matched:
+- func_0038FD98
+- func_0038FEB8
+- func_00390C98
+- func_00390DF0
+- func_00390F58
+- func_003910D8

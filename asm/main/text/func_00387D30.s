@@ -91,8 +91,8 @@ glabel _rpTriListMeshGenerate
     /* 287FD4 00387E54 1000C624 */   addiu     $a2, $a2, 0x10
   .L00387E58:
     /* 287FD8 00387E58 0400458E */  lw         $a1, 0x4($s2)
-    /* 287FDC 00387E5C 3800073C */  lui        $a3, %hi(func_0037FDE8)
-    /* 287FE0 00387E60 E8FDE724 */  addiu      $a3, $a3, %lo(func_0037FDE8)
+    /* 287FDC 00387E5C 3800073C */  lui        $a3, %hi(SortPolygons)
+    /* 287FE0 00387E60 E8FDE724 */  addiu      $a3, $a3, %lo(SortPolygons)
     /* 287FE4 00387E64 2D206002 */  daddu      $a0, $s3, $zero
     /* 287FE8 00387E68 503E150C */  jal        func_0054F940
     /* 287FEC 00387E6C 04000624 */   addiu     $a2, $zero, 0x4

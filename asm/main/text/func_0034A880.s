@@ -174,7 +174,7 @@ glabel RwPalQuantAddImage
     /* 24AC68 0034AAE8 2000A97F */  sq         $t1, 0x20($sp)
     /* 24AC6C 0034AAEC 2D200001 */  daddu      $a0, $t0, $zero
     /* 24AC70 0034AAF0 2D282002 */  daddu      $a1, $s1, $zero
-    /* 24AC74 0034AAF4 B4280D0C */  jal        func_0034A2D0
+    /* 24AC74 0034AAF4 B4280D0C */  jal        LeafAddPixel
     /* 24AC78 0034AAF8 06A30046 */   mov.s     $f12, $f20
     /* 24AC7C 0034AAFC 2D106002 */  daddu      $v0, $s3, $zero
     /* 24AC80 0034AB00 1C00A38F */  lw         $v1, 0x1C($sp)
@@ -312,7 +312,7 @@ glabel RwPalQuantAddImage
     /* 24AE74 0034ACF4 2000A97F */  sq         $t1, 0x20($sp)
     /* 24AE78 0034ACF8 2D206000 */  daddu      $a0, $v1, $zero
     /* 24AE7C 0034ACFC 06A30046 */  mov.s      $f12, $f20
-    /* 24AE80 0034AD00 B4280D0C */  jal        func_0034A2D0
+    /* 24AE80 0034AD00 B4280D0C */  jal        LeafAddPixel
     /* 24AE84 0034AD04 2D904001 */   daddu     $s2, $t2, $zero
     /* 24AE88 0034AD08 2D106002 */  daddu      $v0, $s3, $zero
     /* 24AE8C 0034AD0C 2000A97B */  lq         $t1, 0x20($sp)

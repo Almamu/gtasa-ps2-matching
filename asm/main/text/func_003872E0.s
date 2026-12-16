@@ -184,11 +184,11 @@ glabel func_003872E0
     /* 2876D8 00387558 BBFF4014 */  bnez       $v0, .L00387448
     /* 2876DC 0038755C 5000E724 */   addiu     $a3, $a3, 0x50
   .L00387560:
-    /* 2876E0 00387560 3800073C */  lui        $a3, %hi(func_0037FDE8)
+    /* 2876E0 00387560 3800073C */  lui        $a3, %hi(SortPolygons)
     /* 2876E4 00387564 0000A48F */  lw         $a0, 0x0($sp)
     /* 2876E8 00387568 0800A58F */  lw         $a1, 0x8($sp)
     /* 2876EC 0038756C 04000624 */  addiu      $a2, $zero, 0x4
-    /* 2876F0 00387570 E8FDE724 */  addiu      $a3, $a3, %lo(func_0037FDE8)
+    /* 2876F0 00387570 E8FDE724 */  addiu      $a3, $a3, %lo(SortPolygons)
     /* 2876F4 00387574 503E150C */  jal        func_0054F940
     /* 2876F8 00387578 01001E24 */   addiu     $fp, $zero, 0x1
     /* 2876FC 0038757C 0800A68F */  lw         $a2, 0x8($sp)
