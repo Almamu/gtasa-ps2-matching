@@ -3,3 +3,4 @@ matched:
 - AppendStringToKey__7CKeyGenFUiPCc
 - GetKey__7CKeyGenFPCc
 - GetUppercaseKey__7CKeyGenFPCc
+- keyTable__7CKeyGen

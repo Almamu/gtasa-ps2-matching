@@ -48,6 +48,7 @@ matched:
 - MakesCarDirty__14SurfaceInfos_cFUi
 - ProducesFootDust__14SurfaceInfos_cFUi
 - __sinit_SurfaceTable.cpp
+- g_surfaceInfos
 constants:
   GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x18: 0x00666750
   GetSurfaceIdFromName__14SurfaceInfos_cFPc+0x38: 0x00666758

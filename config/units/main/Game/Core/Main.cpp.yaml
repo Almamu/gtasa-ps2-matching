@@ -21,9 +21,11 @@ matched:
 - RenderScene__Fv
 - ResetIop__Fv
 - RunGame__Fv
+- VBlankCount
 - VBlankCounterHandler__Fi
 - __sinit_Main.cpp
 - drawMenu__Fv
+- g_bUsingAnimViewer
 - main
 constants:
   IdleThreadStack: 0x007001F0

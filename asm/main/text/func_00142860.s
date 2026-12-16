@@ -87,9 +87,9 @@ glabel HydraulicControl__11CAutomobileFv
     /* 42AF8 00142978 93042782 */  lb         $a3, 0x493($s1)
     /* 42AFC 0014297C C842033C */  lui        $v1, (0x42C80000 >> 16)
     /* 42B00 00142980 00008344 */  mtc1       $v1, $f0
-    /* 42B04 00142984 6900043C */  lui        $a0, %hi(D_006973F8)
+    /* 42B04 00142984 6900043C */  lui        $a0, %hi(m_aSpecialHydraulicData__8CVehicle + 0x8)
     /* 42B08 00142988 6900063C */  lui        $a2, %hi(m_aSpecialColModel__8CVehicle)
-    /* 42B0C 0014298C F8738424 */  addiu      $a0, $a0, %lo(D_006973F8)
+    /* 42B0C 0014298C F8738424 */  addiu      $a0, $a0, %lo(m_aSpecialHydraulicData__8CVehicle + 0x8)
     /* 42B10 00142990 2073C624 */  addiu      $a2, $a2, %lo(m_aSpecialColModel__8CVehicle)
     /* 42B14 00142994 40280700 */  sll        $a1, $a3, 1
     /* 42B18 00142998 80180700 */  sll        $v1, $a3, 2
@@ -153,10 +153,10 @@ glabel HydraulicControl__11CAutomobileFv
   .L00142A70:
     /* 42BF0 00142A70 93042782 */  lb         $a3, 0x493($s1)
     /* 42BF4 00142A74 6900053C */  lui        $a1, %hi(m_aSpecialHydraulicData__8CVehicle)
-    /* 42BF8 00142A78 6900043C */  lui        $a0, %hi(D_006973F4)
+    /* 42BF8 00142A78 6900043C */  lui        $a0, %hi(m_aSpecialHydraulicData__8CVehicle + 0x4)
     /* 42BFC 00142A7C 00DF1A46 */  add.s      $f28, $f27, $f26
     /* 42C00 00142A80 F073A524 */  addiu      $a1, $a1, %lo(m_aSpecialHydraulicData__8CVehicle)
-    /* 42C04 00142A84 F4738424 */  addiu      $a0, $a0, %lo(D_006973F4)
+    /* 42C04 00142A84 F4738424 */  addiu      $a0, $a0, %lo(m_aSpecialHydraulicData__8CVehicle + 0x4)
     /* 42C08 00142A88 0100033C */  lui        $v1, (0x10000 >> 16)
     /* 42C0C 00142A8C 80300700 */  sll        $a2, $a3, 2
     /* 42C10 00142A90 2130C700 */  addu       $a2, $a2, $a3
@@ -196,21 +196,21 @@ glabel HydraulicControl__11CAutomobileFv
     /* 42C8C 00142B0C 9A996434 */  ori        $a0, $v1, (0x3E19999A & 0xFFFF)
     /* 42C90 00142B10 93042982 */  lb         $t1, 0x493($s1)
     /* 42C94 00142B14 CC3D033C */  lui        $v1, (0x3DCCCCCD >> 16)
-    /* 42C98 00142B18 6900083C */  lui        $t0, %hi(D_006973F8)
+    /* 42C98 00142B18 6900083C */  lui        $t0, %hi(m_aSpecialHydraulicData__8CVehicle + 0x8)
     /* 42C9C 00142B1C CDCC6334 */  ori        $v1, $v1, (0x3DCCCCCD & 0xFFFF)
-    /* 42CA0 00142B20 6900073C */  lui        $a3, %hi(D_006973FC)
+    /* 42CA0 00142B20 6900073C */  lui        $a3, %hi(m_aSpecialHydraulicData__8CVehicle + 0xC)
     /* 42CA4 00142B24 00008344 */  mtc1       $v1, $f0
-    /* 42CA8 00142B28 6900063C */  lui        $a2, %hi(D_00697400)
+    /* 42CA8 00142B28 6900063C */  lui        $a2, %hi(m_aSpecialHydraulicData__8CVehicle + 0x10)
     /* 42CAC 00142B2C 00088444 */  mtc1       $a0, $f1
-    /* 42CB0 00142B30 6900053C */  lui        $a1, %hi(D_00697404)
+    /* 42CB0 00142B30 6900053C */  lui        $a1, %hi(m_aSpecialHydraulicData__8CVehicle + 0x14)
     /* 42CB4 00142B34 00A51D46 */  add.s      $f20, $f20, $f29
-    /* 42CB8 00142B38 F8730825 */  addiu      $t0, $t0, %lo(D_006973F8)
+    /* 42CB8 00142B38 F8730825 */  addiu      $t0, $t0, %lo(m_aSpecialHydraulicData__8CVehicle + 0x8)
     /* 42CBC 00142B3C 80180900 */  sll        $v1, $t1, 2
-    /* 42CC0 00142B40 FC73E724 */  addiu      $a3, $a3, %lo(D_006973FC)
+    /* 42CC0 00142B40 FC73E724 */  addiu      $a3, $a3, %lo(m_aSpecialHydraulicData__8CVehicle + 0xC)
     /* 42CC4 00142B44 21186900 */  addu       $v1, $v1, $t1
-    /* 42CC8 00142B48 0074C624 */  addiu      $a2, $a2, %lo(D_00697400)
+    /* 42CC8 00142B48 0074C624 */  addiu      $a2, $a2, %lo(m_aSpecialHydraulicData__8CVehicle + 0x10)
     /* 42CCC 00142B4C C0180300 */  sll        $v1, $v1, 3
-    /* 42CD0 00142B50 0474A524 */  addiu      $a1, $a1, %lo(D_00697404)
+    /* 42CD0 00142B50 0474A524 */  addiu      $a1, $a1, %lo(m_aSpecialHydraulicData__8CVehicle + 0x14)
     /* 42CD4 00142B54 21180301 */  addu       $v1, $t0, $v1
     /* 42CD8 00142B58 000079E4 */  swc1       $f25, 0x0($v1)
     /* 42CDC 00142B5C 93042482 */  lb         $a0, 0x493($s1)
@@ -262,13 +262,13 @@ glabel HydraulicControl__11CAutomobileFv
     /* 42D90 00142C10 6900033C */  lui        $v1, %hi(m_aSpecialHydraulicData__8CVehicle)
     /* 42D94 00142C14 F0736324 */  addiu      $v1, $v1, %lo(m_aSpecialHydraulicData__8CVehicle)
     /* 42D98 00142C18 21206500 */  addu       $a0, $v1, $a1
-    /* 42D9C 00142C1C 6900033C */  lui        $v1, %hi(D_006973F4)
-    /* 42DA0 00142C20 F4736324 */  addiu      $v1, $v1, %lo(D_006973F4)
+    /* 42D9C 00142C1C 6900033C */  lui        $v1, %hi(m_aSpecialHydraulicData__8CVehicle + 0x4)
+    /* 42DA0 00142C20 F4736324 */  addiu      $v1, $v1, %lo(m_aSpecialHydraulicData__8CVehicle + 0x4)
     /* 42DA4 00142C24 21186500 */  addu       $v1, $v1, $a1
     /* 42DA8 00142C28 00007BC4 */  lwc1       $f27, 0x0($v1)
     /* 42DAC 00142C2C 00009CC4 */  lwc1       $f28, 0x0($a0)
-    /* 42DB0 00142C30 6900033C */  lui        $v1, %hi(D_006973FC)
-    /* 42DB4 00142C34 FC736324 */  addiu      $v1, $v1, %lo(D_006973FC)
+    /* 42DB0 00142C30 6900033C */  lui        $v1, %hi(m_aSpecialHydraulicData__8CVehicle + 0xC)
+    /* 42DB4 00142C34 FC736324 */  addiu      $v1, $v1, %lo(m_aSpecialHydraulicData__8CVehicle + 0xC)
     /* 42DB8 00142C38 21186500 */  addu       $v1, $v1, $a1
     /* 42DBC 00142C3C 000078C4 */  lwc1       $f24, 0x0($v1)
     /* 42DC0 00142C40 81E61B46 */  sub.s      $f26, $f28, $f27
@@ -536,14 +536,14 @@ glabel HydraulicControl__11CAutomobileFv
     /* 431A0 00143020 27008314 */  bne        $a0, $v1, .L001430C0
     /* 431A4 00143024 00000000 */   nop
     /* 431A8 00143028 93042882 */  lb         $t0, 0x493($s1)
-    /* 431AC 0014302C 6900063C */  lui        $a2, %hi(D_00697408)
-    /* 431B0 00143030 6900053C */  lui        $a1, %hi(D_0069740C)
-    /* 431B4 00143034 6900043C */  lui        $a0, %hi(D_00697410)
-    /* 431B8 00143038 6900033C */  lui        $v1, %hi(D_00697414)
-    /* 431BC 0014303C 0874C624 */  addiu      $a2, $a2, %lo(D_00697408)
-    /* 431C0 00143040 0C74A524 */  addiu      $a1, $a1, %lo(D_0069740C)
-    /* 431C4 00143044 10748424 */  addiu      $a0, $a0, %lo(D_00697410)
-    /* 431C8 00143048 14746324 */  addiu      $v1, $v1, %lo(D_00697414)
+    /* 431AC 0014302C 6900063C */  lui        $a2, %hi(m_aSpecialHydraulicData__8CVehicle + 0x18)
+    /* 431B0 00143030 6900053C */  lui        $a1, %hi(m_aSpecialHydraulicData__8CVehicle + 0x1C)
+    /* 431B4 00143034 6900043C */  lui        $a0, %hi(m_aSpecialHydraulicData__8CVehicle + 0x20)
+    /* 431B8 00143038 6900033C */  lui        $v1, %hi(m_aSpecialHydraulicData__8CVehicle + 0x24)
+    /* 431BC 0014303C 0874C624 */  addiu      $a2, $a2, %lo(m_aSpecialHydraulicData__8CVehicle + 0x18)
+    /* 431C0 00143040 0C74A524 */  addiu      $a1, $a1, %lo(m_aSpecialHydraulicData__8CVehicle + 0x1C)
+    /* 431C4 00143044 10748424 */  addiu      $a0, $a0, %lo(m_aSpecialHydraulicData__8CVehicle + 0x20)
+    /* 431C8 00143048 14746324 */  addiu      $v1, $v1, %lo(m_aSpecialHydraulicData__8CVehicle + 0x24)
     /* 431CC 0014304C 80380800 */  sll        $a3, $t0, 2
     /* 431D0 00143050 2138E800 */  addu       $a3, $a3, $t0
     /* 431D4 00143054 C0380700 */  sll        $a3, $a3, 3
@@ -792,10 +792,10 @@ glabel HydraulicControl__11CAutomobileFv
     /* 43570 001433F0 0F008014 */  bnez       $a0, .L00143430
     /* 43574 001433F4 00000000 */   nop
     /* 43578 001433F8 93042682 */  lb         $a2, 0x493($s1)
-    /* 4357C 001433FC 6900043C */  lui        $a0, %hi(D_00697400)
-    /* 43580 00143400 6900033C */  lui        $v1, %hi(D_00697404)
-    /* 43584 00143404 00748424 */  addiu      $a0, $a0, %lo(D_00697400)
-    /* 43588 00143408 04746324 */  addiu      $v1, $v1, %lo(D_00697404)
+    /* 4357C 001433FC 6900043C */  lui        $a0, %hi(m_aSpecialHydraulicData__8CVehicle + 0x10)
+    /* 43580 00143400 6900033C */  lui        $v1, %hi(m_aSpecialHydraulicData__8CVehicle + 0x14)
+    /* 43584 00143404 00748424 */  addiu      $a0, $a0, %lo(m_aSpecialHydraulicData__8CVehicle + 0x10)
+    /* 43588 00143408 04746324 */  addiu      $v1, $v1, %lo(m_aSpecialHydraulicData__8CVehicle + 0x14)
     /* 4358C 0014340C 80280600 */  sll        $a1, $a2, 2
     /* 43590 00143410 2128A600 */  addu       $a1, $a1, $a2
     /* 43594 00143414 C0280500 */  sll        $a1, $a1, 3
@@ -1045,14 +1045,14 @@ glabel HydraulicControl__11CAutomobileFv
     /* 43924 001437A4 00000000 */   nop
   .L001437A8:
     /* 43928 001437A8 93042882 */  lb         $t0, 0x493($s1)
-    /* 4392C 001437AC 6900063C */  lui        $a2, %hi(D_00697408)
-    /* 43930 001437B0 6900053C */  lui        $a1, %hi(D_0069740C)
-    /* 43934 001437B4 6900043C */  lui        $a0, %hi(D_00697410)
-    /* 43938 001437B8 6900033C */  lui        $v1, %hi(D_00697414)
-    /* 4393C 001437BC 0874C624 */  addiu      $a2, $a2, %lo(D_00697408)
-    /* 43940 001437C0 0C74A524 */  addiu      $a1, $a1, %lo(D_0069740C)
-    /* 43944 001437C4 10748424 */  addiu      $a0, $a0, %lo(D_00697410)
-    /* 43948 001437C8 14746324 */  addiu      $v1, $v1, %lo(D_00697414)
+    /* 4392C 001437AC 6900063C */  lui        $a2, %hi(m_aSpecialHydraulicData__8CVehicle + 0x18)
+    /* 43930 001437B0 6900053C */  lui        $a1, %hi(m_aSpecialHydraulicData__8CVehicle + 0x1C)
+    /* 43934 001437B4 6900043C */  lui        $a0, %hi(m_aSpecialHydraulicData__8CVehicle + 0x20)
+    /* 43938 001437B8 6900033C */  lui        $v1, %hi(m_aSpecialHydraulicData__8CVehicle + 0x24)
+    /* 4393C 001437BC 0874C624 */  addiu      $a2, $a2, %lo(m_aSpecialHydraulicData__8CVehicle + 0x18)
+    /* 43940 001437C0 0C74A524 */  addiu      $a1, $a1, %lo(m_aSpecialHydraulicData__8CVehicle + 0x1C)
+    /* 43944 001437C4 10748424 */  addiu      $a0, $a0, %lo(m_aSpecialHydraulicData__8CVehicle + 0x20)
+    /* 43948 001437C8 14746324 */  addiu      $v1, $v1, %lo(m_aSpecialHydraulicData__8CVehicle + 0x24)
     /* 4394C 001437CC 80380800 */  sll        $a3, $t0, 2
     /* 43950 001437D0 2138E800 */  addu       $a3, $a3, $t0
     /* 43954 001437D4 C0380700 */  sll        $a3, $a3, 3

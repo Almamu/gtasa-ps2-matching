@@ -4,5 +4,6 @@ matched:
 - GetModelType__16CWeaponModelInfoFv
 - Init__16CWeaponModelInfoFv
 - SetClump__16CWeaponModelInfoFP7RpClump
+- __vt__16CWeaponModelInfo
 constants:
   SetClump__16CWeaponModelInfoFP7RpClump+0x2c: 0x00604740

@@ -9,6 +9,8 @@ matched:
 - AddMessageWithNumber__9CMessagesFPcUiUsiiiiiib
 - AddMessage__9CMessagesFPcUiUsb
 - AddToPreviousBriefArray__9CMessagesFPciiiiiiPc
+- BIGMessages__9CMessages
+- BriefMessages__9CMessages
 - ClearAllMessagesDisplayedByGame__9CMessagesFUc
 - ClearMessages__9CMessagesFUc
 - ClearPreviousBriefArray__9CMessagesFv
@@ -24,6 +26,7 @@ matched:
 - InsertNumberInString__9CMessagesFPciiiiiiPc
 - InsertPlayerControlKeysInString__9CMessagesFPc
 - InsertStringInString__9CMessagesFPcPc
+- PreviousBriefs__9CMessages
 - Process__9CMessagesFv
 constants:
   InsertNumberInString__9CMessagesFPciiiiiiPc+0x60: 0x00664FD8

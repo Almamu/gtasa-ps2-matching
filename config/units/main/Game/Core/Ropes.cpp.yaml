@@ -6,11 +6,13 @@ matched:
 - FindCoorsAlongRope__6CRopesFUifP7CVectorP7CVector
 - FindRope__6CRopesFUi
 - Init__6CRopesFv
+- PlayerControlsCrane__6CRopes
 - RegisterRope__6CRopesFUiUi7CVectorbUcbP9CPhysicali
 - ReleasePickedUpObject__5CRopeFv
 - Remove__5CRopeFv
 - Render__5CRopeFv
 - Render__6CRopesFv
+- RopeIndices
 - SetSpeedOfTopNode__6CRopesFUi7CVector
 - Shutdown__6CRopesFv
 - UpdateWeightInRope__5CRopeF7CVectorfP7CVector
@@ -18,6 +20,7 @@ matched:
 - Update__6CRopesFv
 - __ct__5CRopeFv
 - __sinit_Ropes.cpp
+- aRopes__6CRopes
 constants:
   CreateHookObjectForRope__5CRopeFv+0x28: 0x006506E0
   CreateRopeForSwatPed__6CRopesFRC7CVector+0x18: 0x0066C438

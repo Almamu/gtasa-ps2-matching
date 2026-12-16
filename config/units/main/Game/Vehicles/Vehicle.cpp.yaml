@@ -1,6 +1,12 @@
 src: src/Game/Vehicles/Vehicle.cpp
 flags: -O4 -pragma 'cpp_extensions on'
 matched:
+- AUTOGYRO_ROTORLIFT_FALLOFF
+- AUTOGYRO_ROTORLIFT_MULT
+- AUTOGYRO_ROTORSPIN_DAMP
+- AUTOGYRO_ROTORSPIN_MULT
+- AUTOGYRO_ROTORSPIN_MULTLIMIT
+- AUTOGYRO_ROTORTILT_ANGLE
 - ActivateBombWhenEntered__8CVehicleFv
 - ActivateBomb__8CVehicleFv
 - AddDamagedVehicleParticles__8CVehicleFv
@@ -110,6 +116,9 @@ matched:
 - ProcessWheelRotation__8CVehicleF11tWheelStateRC7CVectorRC7CVectorf
 - ProcessWheel__8CVehicleFR7CVectorR7CVectorR7CVectorR7CVectorifffcPfP11tWheelStateUs
 - QueryPickedUpEntityWithWinch__8CVehicleFv
+- ROTOR_AUDIO_IMPACT_TIME_MAX
+- ROTOR_AUDIO_IMPACT_TIME_MIN
+- ROTOR_SEMI_THICKNESS
 - ReactToVehicleDamage__8CVehicleFP4CPed
 - ReleasePickedUpEntityWithWinch__8CVehicleFv
 - RemoveAllUpgradesCB__FP8RpAtomicPv
@@ -158,6 +167,12 @@ matched:
 - UpdateTrailerLink__8CVehicleFbb
 - UpdateWinch__8CVehicleFv
 - UsesSiren__8CVehicleCFv
+- WHEELSPIN_FALL_RATE__8CVehicle
+- WHEELSPIN_INAIR_TARGET_RATE__8CVehicle
+- WHEELSPIN_RISE_RATE__8CVehicle
+- WHEELSPIN_TARGET_RATE__8CVehicle
+- WS_ALREADY_SPINNING_LOSS
+- WS_TRAC_FRAC_LIMIT
 - __ct__13CRideAnimDataFv
 - __ct__8CVehicleFUc
 - __dl__8CVehicleFPv
@@ -165,6 +180,31 @@ matched:
 - __dt__8CVehicleFv
 - __nw__8CVehicleFUi
 - __sinit_Vehicle.cpp
+- aDriveAnimIdsBad
+- aDriveAnimIdsBadSlow
+- aDriveAnimIdsBoat
+- aDriveAnimIdsKart
+- aDriveAnimIdsLow
+- aDriveAnimIdsPro
+- aDriveAnimIdsProSlow
+- aDriveAnimIdsStd
+- aDriveAnimIdsStdSlow
+- aDriveAnimIdsTruck
+- bDisableRemoteDetonationOnContact__8CVehicle
+- bDisableRemoteDetonation__8CVehicle
+- fBurstBikeSpeedMax
+- fBurstBikeTyreMod
+- fBurstSpeedMax
+- fBurstTyreMod
+- fTweakBikeWheelTurnForce
+- m_aSpecialColModel__8CVehicle
+- m_aSpecialColVehicle__8CVehicle
+- m_aSpecialHydraulicData__8CVehicle
+- m_fAirResistanceMult__8CVehicle
+- ms_fRailTrackResistanceDefault__8CVehicle
+- ms_fRailTrackResistance__8CVehicle
+- ms_forceVehicleLightsOff__8CVehicle
+- s_bPlaneGunsEjectShellCasings__8CVehicle
 constants:
   ActivateBomb__8CVehicleFv+0x50: 0x00664F18
   ActivateBomb__8CVehicleFv+0x7c: 0x00664F20

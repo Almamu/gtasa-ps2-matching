@@ -32,5 +32,12 @@ matched:
 - UncompressAnimation__12CAnimManagerFP19CAnimBlendHierarchy
 - __ct__10CAnimBlockFv
 - __sinit_AnimManager.cpp
+- ms_aAnimAssocGroups__12CAnimManager
+- ms_aAnimBlocks__12CAnimManager
+- ms_aAnimations__12CAnimManager
+- ms_animCache__12CAnimManager
+- ms_numAnimAssocDefinitions__12CAnimManager
+- ms_numAnimBlocks__12CAnimManager
+- ms_numAnimations__12CAnimManager
 constants:
   LoadAnimFiles__12CAnimManagerFv+0x4: 0x005EED00

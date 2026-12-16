@@ -3,6 +3,8 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - AddBullet__11CBulletInfoFP7CEntity11eWeaponType7CVector7CVector
 - Initialise__11CBulletInfoFv
+- PlayerSniperBulletEnd
+- PlayerSniperBulletStart
 - Update__11CBulletInfoFv
 - __ct__11CBulletInfoFv
 - __sinit_BulletInfo.cpp

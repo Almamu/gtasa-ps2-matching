@@ -22,6 +22,19 @@ matched:
 - Update__14CConversationsFv
 - Update__19CConversationForPedFv
 - Update__25CPedToPlayerConversationsFv
+- m_AwkwardSayStatus__14CConversations
+- m_SettingUpConversationNumNodes__14CConversations
+- m_StartTime__25CPedToPlayerConversations
+- m_State__25CPedToPlayerConversations
+- m_TimeOfLastPlayerConversation__25CPedToPlayerConversations
+- m_Topic__25CPedToPlayerConversations
+- m_aConversations__14CConversations
+- m_aNodes__14CConversations
+- m_aTempNodes__14CConversations
+- m_bPositiveOpening__25CPedToPlayerConversations
+- m_bSettingUpConversation__14CConversations
+- m_pPed__25CPedToPlayerConversations
+- m_pSettingUpConversationPed__14CConversations
 constants:
   Update__19CConversationForPedFv+0x250: 0x00668290
   Update__19CConversationForPedFv+0x448: 0x00668294

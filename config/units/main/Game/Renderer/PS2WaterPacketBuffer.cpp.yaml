@@ -12,3 +12,4 @@ matched:
 - Reserve__20PS2WaterPacketBufferFi
 - SetMode__20PS2WaterPacketBufferFi
 - __sinit_PS2WaterPacketBuffer.cpp
+- gPS2WaterPacketBuffer

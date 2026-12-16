@@ -1,6 +1,7 @@
 src: src/Game/Control/darkel.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- AmmoInterruptedWeapon__7CDarkel
 - CheckDamagedWeaponType__7CDarkelFii
 - DealWithWeaponChangeAtEndOfFrenzy__7CDarkelFv
 - DrawMessages__7CDarkelFv
@@ -8,17 +9,34 @@ matched:
 - FindTotalPedsKilledByPlayer__7CDarkelFi
 - FrenzyOnGoing__7CDarkelFv
 - Init__7CDarkelFv
+- InterruptedWeaponTypeSelected__7CDarkel
+- InterruptedWeaponType__7CDarkel
+- KillsNeeded__7CDarkel
+- ModelToKill2__7CDarkel
+- ModelToKill3__7CDarkel
+- ModelToKill4__7CDarkel
+- ModelToKill__7CDarkel
+- PreviousTime__7CDarkel
 - QueryModelsKilledByPlayer__7CDarkelFii
 - ReadStatus__7CDarkelFv
 - RegisterCarBlownUpByPlayer__7CDarkelFP8CVehiclei
 - RegisterKillByPlayer__7CDarkelFPC4CPed11eWeaponTypebi
 - RegisterKillNotByPlayer__7CDarkelFPC4CPed11eWeaponType
+- RegisteredKills__7CDarkel
 - ResetModelsKilledByPlayer__7CDarkelFi
 - ResetOnPlayerDeath__7CDarkelFv
 - StartFrenzy__7CDarkelF11eWeaponTypeiUsiPUsiiibb
+- Status__7CDarkel
 - ThisPedShouldBeKilledForFrenzy__7CDarkelFPC4CPed
 - ThisVehicleShouldBeKilledForFrenzy__7CDarkelFPC8CVehicle
+- TimeLimit__7CDarkel
+- TimeOfFrenzyStart__7CDarkel
 - Update__7CDarkelFv
+- WeaponType__7CDarkel
+- bNeedHeadShot__7CDarkel
+- bProperKillFrenzy__7CDarkel
+- bStandardSoundAndMessages__7CDarkel
+- pStartMessage__7CDarkel
 constants:
   CheckDamagedWeaponType__7CDarkelFii+0x28: 0x0064D780
   CheckDamagedWeaponType__7CDarkelFii+0x68: 0x0064D690

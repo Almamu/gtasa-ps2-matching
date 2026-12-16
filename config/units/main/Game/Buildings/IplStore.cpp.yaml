@@ -34,6 +34,8 @@ matched:
 - SetupRelatedIpls__9CIplStoreFPCciPP7CEntity
 - __ct__22CPool_LT_6IplDef_CM_6IplDef_GT_FiPCc
 - __sinit_IplStore.cpp
+- ms_pPool__9CIplStore
+- ms_pQuadTree__9CIplStore
 constants:
   EnsureIplsAreInMemory__9CIplStoreFRC7CVector+0x16c: 0x006682D8
   Initialise__9CIplStoreFv+0x40: 0x00626878

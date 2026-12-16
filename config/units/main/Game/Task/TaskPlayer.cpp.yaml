@@ -5,6 +5,7 @@ matched:
 - Clone__15CTaskSimpleSwimCFv
 - Clone__23CTaskSimplePlayerOnFootCFv
 - DestroyFxSystem__15CTaskSimpleSwimFv
+- FIGHTER_NOLOCK_BREAKFIGHT_COUNTER
 - GetTaskType__15CTaskSimpleSwimCFv
 - GetTaskType__23CTaskSimplePlayerOnFootCFv
 - MakeAbortable__15CTaskSimpleSwimFP4CPediPC6CEvent
@@ -22,6 +23,8 @@ matched:
 - ProcessPlayerWeapon__23CTaskSimplePlayerOnFootFP10CPlayerPed
 - ProcessSwimAnims__15CTaskSimpleSwimFP4CPed
 - ProcessSwimmingResistance__15CTaskSimpleSwimFP4CPed
+- SWIM_DIVE_UNDER_ANGLE__15CTaskSimpleSwim
+- SWIM_STOP_TIME__15CTaskSimpleSwim
 - __ct__15CTaskSimpleSwimFPC7CVectorP4CPed
 - __ct__23CTaskSimplePlayerOnFootFv
 - __dt__15CTaskSimpleSwimFv

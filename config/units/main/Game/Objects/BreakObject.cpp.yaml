@@ -23,6 +23,8 @@ matched:
 - __ct__13BreakObject_cFv
 - __dt__13BreakObject_cFv
 - __sinit_BreakObject.cpp
+- g_BreakablePlugin
+- g_breakMan
 constants:
   DoCollisionResponse__13BreakObject_cFP12BreakGroup_tfP5RwV3df+0xa8: 0x00668084
   DoCollisionResponse__13BreakObject_cFP12BreakGroup_tfP5RwV3df+0x1bc: 0x0066808C

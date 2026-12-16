@@ -20,6 +20,8 @@ matched:
 - Shutdown__9CPedStatsFv
 - __ct__8CPedTypeFv
 - __dt__8CPedTypeFv
+- ms_apPedStats__9CPedStats
+- ms_apPedTypes__8CPedType
 constants:
   FindPedType__8CPedTypeFPc+0x58: 0x005F8F60
   FindPedType__8CPedTypeFPc+0x78: 0x005F8F70

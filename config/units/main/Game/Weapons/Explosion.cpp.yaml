@@ -10,6 +10,7 @@ matched:
 - Update__10CExplosionFv
 - __ct__10CExplosionFv
 - __sinit_Explosion.cpp
+- m_ExplosionAudioEntity__10CExplosion
 constants:
   AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUcfUc+0x94: 0x00664CAC
   AddExplosion__10CExplosionFP7CEntityP7CEntity14eExplosionType7CVectorUiUcfUc+0x450: 0x0064B850

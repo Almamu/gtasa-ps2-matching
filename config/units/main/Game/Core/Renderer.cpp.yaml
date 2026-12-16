@@ -43,6 +43,23 @@ matched:
 - SetupVehiclePedLights__9CRendererFP9CPhysical
 - ShouldModelBeStreamed__9CRendererFP7CEntityRC7CVectorf
 - __sinit_Renderer.cpp
+- m_loadingPriority__9CRenderer
+- m_pFirstPersonVehicle__9CRenderer
+- ms_aInVisibleEntityPtrs__9CRenderer
+- ms_aVisibleEntityPtrs__9CRenderer
+- ms_bInTheSky__9CRenderer
+- ms_bRenderOutsideTunnels__9CRenderer
+- ms_bRenderTunnels__9CRenderer
+- ms_fCameraHeading__9CRenderer
+- ms_fFarClipPlane__9CRenderer
+- ms_lodDistScale__9CRenderer
+- ms_lowLodDistScale__9CRenderer
+- ms_nNoOfInVisibleEntities__9CRenderer
+- ms_nNoOfVisibleEntities__9CRenderer
+- ms_nNoOfVisibleLods__9CRenderer
+- ms_nNoOfVisibleSuperLods__9CRenderer
+- ms_pLodDontRenderList__9CRenderer
+- ms_pLodRenderList__9CRenderer
 constants:
   RequestObjectsInDirection__9CRendererFRC7CVectorfi+0x4: 0x005FAD60
   RequestObjectsInDirection__9CRendererFRC7CVectorfi+0xc: 0x005FAD70

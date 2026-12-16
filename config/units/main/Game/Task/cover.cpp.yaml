@@ -18,3 +18,6 @@ matched:
 - Update__6CCoverFv
 - __ct__11CCoverPointFv
 - __sinit_cover.cpp
+- m_ListOfProcessedBuildings__6CCover
+- m_NumPoints__6CCover
+- m_aPoints__6CCover

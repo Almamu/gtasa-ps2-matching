@@ -2,3 +2,16 @@ src: src/Game/Collision/TempColModels.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - __sinit_TempColModels.cpp
+- ms_colModelBBox__14CTempColModels
+- ms_colModelBodyPart1__14CTempColModels
+- ms_colModelBodyPart2__14CTempColModels
+- ms_colModelBonnet1__14CTempColModels
+- ms_colModelBoot1__14CTempColModels
+- ms_colModelBumper1__14CTempColModels
+- ms_colModelCutObj__14CTempColModels
+- ms_colModelDoor1__14CTempColModels
+- ms_colModelPanel1__14CTempColModels
+- ms_colModelPed1__14CTempColModels
+- ms_colModelPed2__14CTempColModels
+- ms_colModelWeapon__14CTempColModels
+- ms_colModelWheel1__14CTempColModels

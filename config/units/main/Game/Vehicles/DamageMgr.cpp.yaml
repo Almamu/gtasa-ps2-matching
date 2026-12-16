@@ -2,7 +2,9 @@ src: src/Game/Vehicles/DamageMgr.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - ApplyDamage__14CDamageManagerFP11CAutomobile10tComponentff
+- DAMAGE_THESHOLD
 - FuckCarCompletely__14CDamageManagerFb
+- G_aComponentDamage
 - GetAeroplaneCompStatus__14CDamageManagerCFi
 - GetCarNodeIndexFromDoor__14CDamageManagerF6eDoors
 - GetCarNodeIndexFromPanel__14CDamageManagerF7ePanels

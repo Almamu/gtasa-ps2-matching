@@ -23,6 +23,10 @@ matched:
 - SetTextureAndModel__15CPedClothesDescFUiUii
 - __ct__15CPedClothesDescFv
 - __sinit_clothes.cpp
+- gOldClothesState
+- ms_clothesImageId__8CClothes
+- ms_clothesRules__8CClothes
+- ms_numRuleTags__8CClothes
 constants:
   GetClothesModelFromName__FPCc+0x4: 0x00668130
   GetClothesModelFromName__FPCc+0x30: 0x00668138

@@ -13,3 +13,5 @@ matched:
 - __ct__15WaterCreature_cFv
 - __dt__15WaterCreature_cFv
 - __sinit_WaterCreatures.cpp
+- g_waterCreatureMan
+- ms_waterCreatureInfos__22WaterCreatureManager_c

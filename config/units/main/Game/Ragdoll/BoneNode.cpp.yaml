@@ -19,6 +19,8 @@ matched:
 - __ct__10BoneNode_cFv
 - __dt__10BoneNode_cFv
 - __sinit_BoneNode.cpp
+- g_boneNodeMan
+- ms_boneInfos__17BoneNodeManager_c
 constants:
   ClampLimitsCurrent__10BoneNode_cFUcUcUc+0x24: 0x0066855C
   ClampLimitsDefault__10BoneNode_cFUcUcUc+0x24: 0x00668558

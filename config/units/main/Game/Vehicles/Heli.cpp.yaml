@@ -7,7 +7,9 @@ matched:
 - FindSwatPositionRelativeToHeli__5CHeliFi
 - Fix__5CHeliFv
 - GenerateHeli__5CHeliFP4CPedb
+- HeliSearchLights__5CHeli
 - InitHelis__5CHeliFv
+- NumberOfSearchLights__5CHeli
 - Post_SearchLightCone__5CHeliFv
 - PreRender__5CHeliFv
 - Pre_SearchLightCone__5CHeliFv
@@ -21,13 +23,18 @@ matched:
 - SetUpWheelColModel__5CHeliFP9CColModel
 - SetupDamageAfterLoad__5CHeliFv
 - SwitchPoliceHelis__5CHeliFb
+- TestForNewRandomHelisTimer__5CHeli
 - TestSniperCollision__5CHeliFP7CVectorP7CVector
 - UpdateHelis__5CHeliFv
 - __ct__15HeliSearchLightFv
 - __ct__5CHeliFiUc
 - __dt__5CHeliFv
 - __sinit_Heli.cpp
+- bHeliControlsCheat__5CHeli
+- bPoliceHelisAllowed__5CHeli
 - nullsub_428__Fv
+- pHelis__5CHeli
+- vecHunterGunPos__11CAutomobile
 constants:
   PreRender__5CHeliFv+0x29c: 0x00667564
   ProcessControl__5CHeliFv+0x6cc: 0x0064DCC0

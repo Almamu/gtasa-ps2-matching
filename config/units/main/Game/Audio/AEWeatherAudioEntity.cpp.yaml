@@ -6,5 +6,10 @@ matched:
 - UpdateParameters__21CAEWeatherAudioEntityFP8CAESounds
 - VirtualChannelSoundAllocated__21CAEWeatherAudioEntityFsP8CAESound
 - __sinit_AEWeatherAudioEntity.cpp
+- __vt__21CAEWeatherAudioEntity
+- m_sRainSoundL__21CAEWeatherAudioEntity
+- m_sRainSoundR__21CAEWeatherAudioEntity
+- m_sfRainVolume__21CAEWeatherAudioEntity
+- m_snLastRainDropSoundID__21CAEWeatherAudioEntity
 constants:
   gfThunderFrequencyVariations: 0x0064A5B0

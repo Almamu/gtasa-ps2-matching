@@ -7,6 +7,7 @@ matched:
 - GetWanderType__21CTaskComplexWanderCopCFv
 - Init__10CSetPiecesFv
 - MakeAbortable__12CTaskComplexFP4CPediPC6CEvent
+- NumSetPieces__10CSetPieces
 - TryToGenerateCopCar__9CSetPieceF9CVector2D9CVector2D
 - TryToGenerateCopPed__9CSetPieceF9CVector2D
 - Update__10CSetPiecesFv
@@ -15,5 +16,7 @@ matched:
 - __dt__17CTaskComplexBeCopFv
 - __dt__21CTaskComplexWanderCopFv
 - __sinit_setpieces.cpp
+- aSetPieces__10CSetPieces
+- bDebug__10CSetPieces
 constants:
   Update__9CSetPieceFv+0xfc: 0x00650720

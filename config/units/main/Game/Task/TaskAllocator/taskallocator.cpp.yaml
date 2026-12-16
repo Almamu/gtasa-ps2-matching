@@ -33,6 +33,13 @@ matched:
 - __dt__33CTaskAllocatorPlayerCommandAttackFv
 - __dt__41CTaskAllocatorKillThreatsBasicRandomGroupFv
 - __nw__14CTaskAllocatorFUi
+- __vt__14CTaskAllocator
+- __vt__20CTaskAllocatorAttack
+- __vt__24CTaskAllocatorKillOnFoot
+- __vt__30CTaskAllocatorKillThreatsBasic
+- __vt__32CTaskAllocatorKillThreatsDriveby
+- __vt__33CTaskAllocatorPlayerCommandAttack
+- __vt__41CTaskAllocatorKillThreatsBasicRandomGroup
 constants:
   AllocateTasks__24CTaskAllocatorKillOnFootFP21CPedGroupIntelligence+0x88: 0x0066C71C
   AllocateTasks__30CTaskAllocatorKillThreatsBasicFP21CPedGroupIntelligence+0x8c: 0x00626C60

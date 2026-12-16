@@ -9,6 +9,7 @@ matched:
 - UpdateGenericWaterCannonSound__25CAEWaterCannonAudioEntityFUcsssff7CVectorf
 - UpdateParameters__25CAEWaterCannonAudioEntityFP8CAESounds
 - VirtualChannelSoundAllocated__25CAEWaterCannonAudioEntityFsP8CAESound
+- __vt__25CAEWaterCannonAudioEntity
 constants:
   AE_WATER_CANNON_SPLASH_FREQUENCY: 0x00668E54
   AE_WATER_CANNON_SPLASH_ROLL_OFF: 0x00668E58

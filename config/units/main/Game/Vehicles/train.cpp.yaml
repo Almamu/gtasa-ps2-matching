@@ -14,6 +14,11 @@ matched:
 - FindNumCarriagesPulled__6CTrainFv
 - FindPositionOnTrackFromCoors__6CTrainFv
 - FindSideStationIsOn__6CTrainFv
+- GenTrain_Direction__6CTrain
+- GenTrain_GenerationNode__6CTrain
+- GenTrain_Status__6CTrain
+- GenTrain_Track__6CTrain
+- GenTrain_TrainConfig__6CTrain
 - GetDooorAngleOpenRatio__6CTrainCF6eDoors
 - GetDooorAngleOpenRatio__6CTrainCFUi
 - GetLightingFromCollision__10CTrainNodeFv
@@ -21,6 +26,7 @@ matched:
 - IsNextStationAllowed__6CTrainFP6CTrain
 - IsRoomForPedToLeaveCar__6CTrainFUiP7CVector
 - MarkSurroundingEntitiesForCollisionWithTrain__F7CVectorfP7CEntity
+- NumTrackNodes
 - OpenDoor__6CTrainFP4CPedi6eDoorsfb
 - PreRender__6CTrainFv
 - ProcessControl__6CTrainFv
@@ -37,6 +43,7 @@ matched:
 - SetTrainCruiseSpeed__6CTrainFP6CTrainf
 - SetTrainSpeed__6CTrainFP6CTrainf
 - SkipToNextAllowedStation__6CTrainFP6CTrain
+- StationDist
 - Teleport__6CTrainF7CVectorUc
 - TrainHitStuff__FR8CPtrListP7CEntity
 - UpdateTrains__6CTrainFv
@@ -44,6 +51,9 @@ matched:
 - __ct__6CTrainFiUc
 - __dt__6CTrainFv
 - __sinit_train.cpp
+- aStationCoors__6CTrain
+- bDisableRandomTrains__6CTrain
+- pTrackNodes
 constants:
   DoTrainGenerationAndRemoval__6CTrainFv+0x60: 0x0066BE18
   DoTrainGenerationAndRemoval__6CTrainFv+0x68c: 0x0066BE1C

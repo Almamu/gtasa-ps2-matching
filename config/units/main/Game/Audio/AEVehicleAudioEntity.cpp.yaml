@@ -98,6 +98,14 @@ matched:
 - VirtualChannelSoundAllocated__21CAEVehicleAudioEntityFsP8CAESound
 - __ct__21CAEVehicleAudioEntityFv
 - __sinit_AEVehicleAudioEntity.cpp
+- __vt__21CAEVehicleAudioEntity
+- gfCarriageFrequencyVariations
+- s_DummyEngineSlots__21CAEVehicleAudioEntity
+- s_HelicoptorsDisabled__21CAEVehicleAudioEntity
+- s_NextDummyEngineSlot__21CAEVehicleAudioEntity
+- s_pPlayerAttachedForRadio__21CAEVehicleAudioEntity
+- s_pPlayerDriver__21CAEVehicleAudioEntity
+- s_pVehicleAudioSettingsForRadio__21CAEVehicleAudioEntity
 constants:
   AE_ACC_FOR_CRZ_COUNT: 0x00668A54
   AE_ACC_MAX_LOOP_RESTART_PERCENT: 0x00668A8C

@@ -235,6 +235,11 @@ matched:
 - __dt__35CTaskComplexEnterCarAsPassengerWaitFv
 - __dt__35CTaskComplexLeaveCarAsPassengerWaitFv
 - __dt__36CTaskComplexEnterCarAsPassengerTimedFv
+- __vt__33CTaskComplexEnterCarAsDriverTimed
+- __vt__36CTaskComplexEnterCarAsPassengerTimed
+- aTestAnimList
+- ms_iTime__33CTaskComplexEnterCarAsDriverTimed
+- ms_iTime__36CTaskComplexEnterCarAsPassengerTimed
 constants:
   CreateFirstSubTask__20CTaskComplexLeaveCarFP4CPed+0x70: 0x00625510
   CreateNextSubTask_AfterSimpleCarAlign__20CTaskComplexEnterCarFP4CPed+0xb54: 0x006254E8

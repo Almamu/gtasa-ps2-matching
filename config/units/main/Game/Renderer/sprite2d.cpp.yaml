@@ -10,6 +10,8 @@ matched:
 - Draw__9CSprite2dFffffRC5CRGBA
 - Draw__9CSprite2dFffffffffRC5CRGBA
 - InitPerFrame__9CSprite2dFv
+- NearScreenZ__9CSprite2d
+- RecipNearClip__9CSprite2d
 - SetAddressing__9CSprite2dF20RwTextureAddressMode
 - SetMaskVertices__9CSprite2dFiPff
 - SetRecipNearClip__9CSprite2dFv
@@ -21,5 +23,8 @@ matched:
 - SetVertices__9CSprite2dFiPfPfRC5CRGBA
 - __ct__9CSprite2dFv
 - __dt__9CSprite2dFv
+- maVertices__9CSprite2d
+- nextBufferIndex__9CSprite2d
+- nextBufferVertex__9CSprite2d
 constants:
   DrawBarChart__9CSprite2dFffUsUcfScbb5CRGBA5CRGBA+0x814: 0x00666EE0

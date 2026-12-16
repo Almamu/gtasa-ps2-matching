@@ -20,5 +20,6 @@ matched:
 - TempBufferRenderIndexList
 - TempVertexBuffer
 - __sinit_PS2SpriteBuffer.cpp
+- gPS2SpriteBuffer
 constants:
   Flush__15PS2SpriteBufferFv+0x28: 0x00650AE0

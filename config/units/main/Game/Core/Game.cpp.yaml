@@ -21,6 +21,11 @@ matched:
 - TidyUpMemoryPerFrame__Fv
 - TidyUpMemory__5CGameFbb
 - TidyUpModelInfo__FP14CBaseModelInfob
+- aDatFile__5CGame
+- bMissionPackGame__5CGame
+- currArea__5CGame
+- currLevel__5CGame
+- gameTxdSlot
 constants:
   DrasticTidyUpMemory__5CGameFb+0x1c: 0x0066B974
   InitialiseWhenRestarting__5CGameFv+0x44: 0x006661E0

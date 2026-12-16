@@ -11,7 +11,7 @@ nonmatching Render__14CWeaponEffectsFv, 0x1924
 
 glabel Render__14CWeaponEffectsFv
     /* 3F900 0013F780 50FFBD27 */  addiu      $sp, $sp, -0xB0
-    /* 3F904 0013F784 7000013C */  lui        $at, %hi(D_006FE66D)
+    /* 3F904 0013F784 7000013C */  lui        $at, %hi(TheCamera + 0x3D)
     /* 3F908 0013F788 3000BFFF */  sd         $ra, 0x30($sp)
     /* 3F90C 0013F78C 2000B17F */  sq         $s1, 0x20($sp)
     /* 3F910 0013F790 1000B07F */  sq         $s0, 0x10($sp)
@@ -19,7 +19,7 @@ glabel Render__14CWeaponEffectsFv
     /* 3F918 0013F798 0800B6E7 */  swc1       $f22, 0x8($sp)
     /* 3F91C 0013F79C 0400B5E7 */  swc1       $f21, 0x4($sp)
     /* 3F920 0013F7A0 0000B4E7 */  swc1       $f20, 0x0($sp)
-    /* 3F924 0013F7A4 6DE62390 */  lbu        $v1, %lo(D_006FE66D)($at)
+    /* 3F924 0013F7A4 6DE62390 */  lbu        $v1, %lo(TheCamera + 0x3D)($at)
     /* 3F928 0013F7A8 35066014 */  bnez       $v1, .L00141080
     /* 3F92C 0013F7AC 00000000 */   nop
     /* 3F930 0013F7B0 05050010 */  b          .L00140BC8
@@ -27,9 +27,9 @@ glabel Render__14CWeaponEffectsFv
   .L0013F7B8:
     /* 3F938 0013F7B8 80381100 */  sll        $a3, $s1, 2
     /* 3F93C 0013F7BC 2120F100 */  addu       $a0, $a3, $s1
-    /* 3F940 0013F7C0 6900033C */  lui        $v1, %hi(D_00688354)
+    /* 3F940 0013F7C0 6900033C */  lui        $v1, %hi(gCrossHair + 0x4)
     /* 3F944 0013F7C4 40200400 */  sll        $a0, $a0, 1
-    /* 3F948 0013F7C8 54836324 */  addiu      $v1, $v1, %lo(D_00688354)
+    /* 3F948 0013F7C8 54836324 */  addiu      $v1, $v1, %lo(gCrossHair + 0x4)
     /* 3F94C 0013F7CC 21209100 */  addu       $a0, $a0, $s1
     /* 3F950 0013F7D0 80300400 */  sll        $a2, $a0, 2
     /* 3F954 0013F7D4 21286600 */  addu       $a1, $v1, $a2
@@ -50,9 +50,9 @@ glabel Render__14CWeaponEffectsFv
   .L0013F810:
     /* 3F990 0013F810 80301100 */  sll        $a2, $s1, 2
     /* 3F994 0013F814 2118D100 */  addu       $v1, $a2, $s1
-    /* 3F998 0013F818 6900043C */  lui        $a0, %hi(D_00688354)
+    /* 3F998 0013F818 6900043C */  lui        $a0, %hi(gCrossHair + 0x4)
     /* 3F99C 0013F81C 40280300 */  sll        $a1, $v1, 1
-    /* 3F9A0 0013F820 54838424 */  addiu      $a0, $a0, %lo(D_00688354)
+    /* 3F9A0 0013F820 54838424 */  addiu      $a0, $a0, %lo(gCrossHair + 0x4)
     /* 3F9A4 0013F824 2128B100 */  addu       $a1, $a1, $s1
     /* 3F9A8 0013F828 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 3F9AC 0013F82C 80280500 */  sll        $a1, $a1, 2
@@ -95,15 +95,15 @@ glabel Render__14CWeaponEffectsFv
     /* 3FA38 0013F8B8 00006390 */  lbu        $v1, 0x0($v1)
     /* 3FA3C 0013F8BC C0046010 */  beqz       $v1, .L00140BC0
     /* 3FA40 0013F8C0 00000000 */   nop
-    /* 3FA44 0013F8C4 6900023C */  lui        $v0, %hi(D_00688378)
+    /* 3FA44 0013F8C4 6900023C */  lui        $v0, %hi(gCrossHair + 0x28)
     /* 3FA48 0013F8C8 01000824 */  addiu      $t0, $zero, 0x1
-    /* 3FA4C 0013F8CC 78834224 */  addiu      $v0, $v0, %lo(D_00688378)
+    /* 3FA4C 0013F8CC 78834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x28)
     /* 3FA50 0013F8D0 21104500 */  addu       $v0, $v0, $a1
     /* 3FA54 0013F8D4 00004290 */  lbu        $v0, 0x0($v0)
     /* 3FA58 0013F8D8 25014814 */  bne        $v0, $t0, .L0013FD70
-    /* 3FA5C 0013F8DC 6900023C */   lui       $v0, %hi(D_00688358)
+    /* 3FA5C 0013F8DC 6900023C */   lui       $v0, %hi(gCrossHair + 0x8)
     /* 3FA60 0013F8E0 8000A427 */  addiu      $a0, $sp, 0x80
-    /* 3FA64 0013F8E4 58834224 */  addiu      $v0, $v0, %lo(D_00688358)
+    /* 3FA64 0013F8E4 58834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x8)
     /* 3FA68 0013F8E8 AC00A627 */  addiu      $a2, $sp, 0xAC
     /* 3FA6C 0013F8EC 21104500 */  addu       $v0, $v0, $a1
     /* 3FA70 0013F8F0 A800A727 */  addiu      $a3, $sp, 0xA8
@@ -180,9 +180,9 @@ glabel Render__14CWeaponEffectsFv
     /* 3FB88 0013FA08 29000146 */  min.s      $f0, $f0, $f1
     /* 3FB8C 0013FA0C 80101100 */  sll        $v0, $s1, 2
     /* 3FB90 0013FA10 21105100 */  addu       $v0, $v0, $s1
-    /* 3FB94 0013FA14 6900033C */  lui        $v1, %hi(D_00688364)
+    /* 3FB94 0013FA14 6900033C */  lui        $v1, %hi(gCrossHair + 0x14)
     /* 3FB98 0013FA18 40100200 */  sll        $v0, $v0, 1
-    /* 3FB9C 0013FA1C 64836324 */  addiu      $v1, $v1, %lo(D_00688364)
+    /* 3FB9C 0013FA1C 64836324 */  addiu      $v1, $v1, %lo(gCrossHair + 0x14)
     /* 3FBA0 0013FA20 21205100 */  addu       $a0, $v0, $s1
     /* 3FBA4 0013FA24 FF000724 */  addiu      $a3, $zero, 0xFF
     /* 3FBA8 0013FA28 80200400 */  sll        $a0, $a0, 2
@@ -196,9 +196,9 @@ glabel Render__14CWeaponEffectsFv
     /* 3FBC8 0013FA48 80101100 */  sll        $v0, $s1, 2
     /* 3FBCC 0013FA4C 21105100 */  addu       $v0, $v0, $s1
     /* 3FBD0 0013FA50 40100200 */  sll        $v0, $v0, 1
-    /* 3FBD4 0013FA54 6900033C */  lui        $v1, %hi(D_00688365)
+    /* 3FBD4 0013FA54 6900033C */  lui        $v1, %hi(gCrossHair + 0x15)
     /* 3FBD8 0013FA58 21105100 */  addu       $v0, $v0, $s1
-    /* 3FBDC 0013FA5C 65836324 */  addiu      $v1, $v1, %lo(D_00688365)
+    /* 3FBDC 0013FA5C 65836324 */  addiu      $v1, $v1, %lo(gCrossHair + 0x15)
     /* 3FBE0 0013FA60 80300200 */  sll        $a2, $v0, 2
     /* 3FBE4 0013FA64 21186500 */  addu       $v1, $v1, $a1
     /* 3FBE8 0013FA68 233C023C */  lui        $v0, (0x3C23D70A >> 16)
@@ -209,23 +209,23 @@ glabel Render__14CWeaponEffectsFv
     /* 3FBFC 0013FA7C 80101100 */  sll        $v0, $s1, 2
     /* 3FC00 0013FA80 9C00ADC7 */  lwc1       $f13, 0x9C($sp)
     /* 3FC04 0013FA84 A000AEC7 */  lwc1       $f14, 0xA0($sp)
-    /* 3FC08 0013FA88 6900033C */  lui        $v1, %hi(D_00688366)
-    /* 3FC0C 0013FA8C 66836324 */  addiu      $v1, $v1, %lo(D_00688366)
+    /* 3FC08 0013FA88 6900033C */  lui        $v1, %hi(gCrossHair + 0x16)
+    /* 3FC0C 0013FA8C 66836324 */  addiu      $v1, $v1, %lo(gCrossHair + 0x16)
     /* 3FC10 0013FA90 21186600 */  addu       $v1, $v1, $a2
     /* 3FC14 0013FA94 00006690 */  lbu        $a2, 0x0($v1)
     /* 3FC18 0013FA98 C2AB0246 */  mul.s      $f15, $f21, $f2
     /* 3FC1C 0013FA9C 21185100 */  addu       $v1, $v0, $s1
     /* 3FC20 0013FAA0 40180300 */  sll        $v1, $v1, 1
-    /* 3FC24 0013FAA4 6900023C */  lui        $v0, %hi(D_00688367)
+    /* 3FC24 0013FAA4 6900023C */  lui        $v0, %hi(gCrossHair + 0x17)
     /* 3FC28 0013FAA8 21187100 */  addu       $v1, $v1, $s1
-    /* 3FC2C 0013FAAC 67834224 */  addiu      $v0, $v0, %lo(D_00688367)
+    /* 3FC2C 0013FAAC 67834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x17)
     /* 3FC30 0013FAB0 80180300 */  sll        $v1, $v1, 2
     /* 3FC34 0013FAB4 21104300 */  addu       $v0, $v0, $v1
     /* 3FC38 0013FAB8 00004890 */  lbu        $t0, 0x0($v0)
     /* 3FC3C 0013FABC 00908044 */  mtc1       $zero, $f18
     /* 3FC40 0013FAC0 5479040C */  jal        RenderOneXLUSprite_Rotate_Aspect__7CSpriteFfffffUcUcUcsffUc
     /* 3FC44 0013FAC4 02AC0046 */   mul.s     $f16, $f21, $f0
-    /* 3FC48 0013FAC8 BC01838F */  lw         $v1, %gp_rel(D_0066B3AC)($gp)
+    /* 3FC48 0013FAC8 BC01838F */  lw         $v1, %gp_rel(gpCrossHairTexFlight + 0x4)($gp)
     /* 3FC4C 0013FACC 8200013C */  lui        $at, %hi(D_008250D0)
     /* 3FC50 0013FAD0 D050228C */  lw         $v0, %lo(D_008250D0)($at)
     /* 3FC54 0013FAD4 0000658C */  lw         $a1, 0x0($v1)
@@ -254,8 +254,8 @@ glabel Render__14CWeaponEffectsFv
     /* 3FCA8 0013FB28 40100200 */  sll        $v0, $v0, 1
     /* 3FCAC 0013FB2C 21185100 */  addu       $v1, $v0, $s1
     /* 3FCB0 0013FB30 02050146 */  mul.s      $f20, $f0, $f1
-    /* 3FCB4 0013FB34 6900023C */  lui        $v0, %hi(D_00688370)
-    /* 3FCB8 0013FB38 70834224 */  addiu      $v0, $v0, %lo(D_00688370)
+    /* 3FCB4 0013FB34 6900023C */  lui        $v0, %hi(gCrossHair + 0x20)
+    /* 3FCB8 0013FB38 70834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x20)
     /* 3FCBC 0013FB3C 80180300 */  sll        $v1, $v1, 2
     /* 3FCC0 0013FB40 21184300 */  addu       $v1, $v0, $v1
     /* 3FCC4 0013FB44 A041023C */  lui        $v0, (0x41A00000 >> 16)
@@ -275,9 +275,9 @@ glabel Render__14CWeaponEffectsFv
     /* 3FCF8 0013FB78 80101100 */  sll        $v0, $s1, 2
     /* 3FCFC 0013FB7C 21185100 */  addu       $v1, $v0, $s1
     /* 3FD00 0013FB80 40180300 */  sll        $v1, $v1, 1
-    /* 3FD04 0013FB84 6900023C */  lui        $v0, %hi(D_00688370)
+    /* 3FD04 0013FB84 6900023C */  lui        $v0, %hi(gCrossHair + 0x20)
     /* 3FD08 0013FB88 21187100 */  addu       $v1, $v1, $s1
-    /* 3FD0C 0013FB8C 70834224 */  addiu      $v0, $v0, %lo(D_00688370)
+    /* 3FD0C 0013FB8C 70834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x20)
     /* 3FD10 0013FB90 80200300 */  sll        $a0, $v1, 2
     /* 3FD14 0013FB94 21104400 */  addu       $v0, $v0, $a0
     /* 3FD18 0013FB98 000041C4 */  lwc1       $f1, 0x0($v0)
@@ -285,25 +285,25 @@ glabel Render__14CWeaponEffectsFv
     /* 3FD20 0013FBA0 00000000 */  nop
     /* 3FD24 0013FBA4 32000146 */  c.eq.s     $f0, $f1
     /* 3FD28 0013FBA8 07000045 */  bc1f       .L0013FBC8
-    /* 3FD2C 0013FBAC 6900023C */   lui       $v0, %hi(D_00688374)
+    /* 3FD2C 0013FBAC 6900023C */   lui       $v0, %hi(gCrossHair + 0x24)
     /* 3FD30 0013FBB0 803F033C */  lui        $v1, (0x3F800000 >> 16)
-    /* 3FD34 0013FBB4 74834224 */  addiu      $v0, $v0, %lo(D_00688374)
+    /* 3FD34 0013FBB4 74834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x24)
     /* 3FD38 0013FBB8 21104400 */  addu       $v0, $v0, $a0
     /* 3FD3C 0013FBBC 06000010 */  b          .L0013FBD8
     /* 3FD40 0013FBC0 000043AC */   sw        $v1, 0x0($v0)
     /* 3FD44 0013FBC4 00000000 */  nop
   .L0013FBC8:
-    /* 3FD48 0013FBC8 6900023C */  lui        $v0, %hi(D_00688374)
-    /* 3FD4C 0013FBCC 74834224 */  addiu      $v0, $v0, %lo(D_00688374)
+    /* 3FD48 0013FBC8 6900023C */  lui        $v0, %hi(gCrossHair + 0x24)
+    /* 3FD4C 0013FBCC 74834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x24)
     /* 3FD50 0013FBD0 21104400 */  addu       $v0, $v0, $a0
     /* 3FD54 0013FBD4 000040E4 */  swc1       $f0, 0x0($v0)
   .L0013FBD8:
     /* 3FD58 0013FBD8 9AEC140C */  jal        sinf
     /* 3FD5C 0013FBDC 06A30046 */   mov.s     $f12, $f20
     /* 3FD60 0013FBE0 80181100 */  sll        $v1, $s1, 2
-    /* 3FD64 0013FBE4 6900023C */  lui        $v0, %hi(D_00688370)
+    /* 3FD64 0013FBE4 6900023C */  lui        $v0, %hi(gCrossHair + 0x20)
     /* 3FD68 0013FBE8 21187100 */  addu       $v1, $v1, $s1
-    /* 3FD6C 0013FBEC 70834224 */  addiu      $v0, $v0, %lo(D_00688370)
+    /* 3FD6C 0013FBEC 70834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x20)
     /* 3FD70 0013FBF0 40180300 */  sll        $v1, $v1, 1
     /* 3FD74 0013FBF4 21187100 */  addu       $v1, $v1, $s1
     /* 3FD78 0013FBF8 80180300 */  sll        $v1, $v1, 2
@@ -314,9 +314,9 @@ glabel Render__14CWeaponEffectsFv
     /* 3FD8C 0013FC0C CEEB140C */  jal        cosf
     /* 3FD90 0013FC10 D00180E7 */   swc1      $f0, %gp_rel(D_0066B3C0)($gp)
     /* 3FD94 0013FC14 80101100 */  sll        $v0, $s1, 2
-    /* 3FD98 0013FC18 6900043C */  lui        $a0, %hi(D_00688370)
+    /* 3FD98 0013FC18 6900043C */  lui        $a0, %hi(gCrossHair + 0x20)
     /* 3FD9C 0013FC1C 21185100 */  addu       $v1, $v0, $s1
-    /* 3FDA0 0013FC20 70838424 */  addiu      $a0, $a0, %lo(D_00688370)
+    /* 3FDA0 0013FC20 70838424 */  addiu      $a0, $a0, %lo(gCrossHair + 0x20)
     /* 3FDA4 0013FC24 4C3F023C */  lui        $v0, (0x3F4CCCCD >> 16)
     /* 3FDA8 0013FC28 40280300 */  sll        $a1, $v1, 1
     /* 3FDAC 0013FC2C CDCC4334 */  ori        $v1, $v0, (0x3F4CCCCD & 0xFFFF)
@@ -341,9 +341,9 @@ glabel Render__14CWeaponEffectsFv
     /* 3FDF8 0013FC78 FF000824 */  addiu      $t0, $zero, 0xFF
     /* 3FDFC 0013FC7C 40100200 */  sll        $v0, $v0, 1
     /* 3FE00 0013FC80 21185100 */  addu       $v1, $v0, $s1
-    /* 3FE04 0013FC84 6900023C */  lui        $v0, %hi(D_00688364)
+    /* 3FE04 0013FC84 6900023C */  lui        $v0, %hi(gCrossHair + 0x14)
     /* 3FE08 0013FC88 80180300 */  sll        $v1, $v1, 2
-    /* 3FE0C 0013FC8C 64834224 */  addiu      $v0, $v0, %lo(D_00688364)
+    /* 3FE0C 0013FC8C 64834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x14)
     /* 3FE10 0013FC90 21184300 */  addu       $v1, $v0, $v1
     /* 3FE14 0013FC94 00006490 */  lbu        $a0, 0x0($v1)
     /* 3FE18 0013FC98 80101100 */  sll        $v0, $s1, 2
@@ -353,17 +353,17 @@ glabel Render__14CWeaponEffectsFv
     /* 3FE28 0013FCA8 80101100 */  sll        $v0, $s1, 2
     /* 3FE2C 0013FCAC 80280500 */  sll        $a1, $a1, 2
     /* 3FE30 0013FCB0 21105100 */  addu       $v0, $v0, $s1
-    /* 3FE34 0013FCB4 6900033C */  lui        $v1, %hi(D_00688365)
+    /* 3FE34 0013FCB4 6900033C */  lui        $v1, %hi(gCrossHair + 0x15)
     /* 3FE38 0013FCB8 40100200 */  sll        $v0, $v0, 1
-    /* 3FE3C 0013FCBC 65836324 */  addiu      $v1, $v1, %lo(D_00688365)
+    /* 3FE3C 0013FCBC 65836324 */  addiu      $v1, $v1, %lo(gCrossHair + 0x15)
     /* 3FE40 0013FCC0 21186500 */  addu       $v1, $v1, $a1
     /* 3FE44 0013FCC4 00006590 */  lbu        $a1, 0x0($v1)
     /* 3FE48 0013FCC8 C2AB0246 */  mul.s      $f15, $f21, $f2
     /* 3FE4C 0013FCCC 9800A3C7 */  lwc1       $f3, 0x98($sp)
     /* 3FE50 0013FCD0 21185100 */  addu       $v1, $v0, $s1
-    /* 3FE54 0013FCD4 6900023C */  lui        $v0, %hi(D_00688366)
+    /* 3FE54 0013FCD4 6900023C */  lui        $v0, %hi(gCrossHair + 0x16)
     /* 3FE58 0013FCD8 80180300 */  sll        $v1, $v1, 2
-    /* 3FE5C 0013FCDC 66834224 */  addiu      $v0, $v0, %lo(D_00688366)
+    /* 3FE5C 0013FCDC 66834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x16)
     /* 3FE60 0013FCE0 21184300 */  addu       $v1, $v0, $v1
     /* 3FE64 0013FCE4 00006690 */  lbu        $a2, 0x0($v1)
     /* 3FE68 0013FCE8 80101100 */  sll        $v0, $s1, 2
@@ -375,8 +375,8 @@ glabel Render__14CWeaponEffectsFv
     /* 3FE80 0013FD00 9C00A1C7 */  lwc1       $f1, 0x9C($sp)
     /* 3FE84 0013FD04 80380700 */  sll        $a3, $a3, 2
     /* 3FE88 0013FD08 D40180C7 */  lwc1       $f0, %gp_rel(D_0066B3C4)($gp)
-    /* 3FE8C 0013FD0C 6900033C */  lui        $v1, %hi(D_00688367)
-    /* 3FE90 0013FD10 67836324 */  addiu      $v1, $v1, %lo(D_00688367)
+    /* 3FE8C 0013FD0C 6900033C */  lui        $v1, %hi(gCrossHair + 0x17)
+    /* 3FE90 0013FD10 67836324 */  addiu      $v1, $v1, %lo(gCrossHair + 0x17)
     /* 3FE94 0013FD14 0AD74234 */  ori        $v0, $v0, (0x3C23D70A & 0xFFFF)
     /* 3FE98 0013FD18 21186700 */  addu       $v1, $v1, $a3
     /* 3FE9C 0013FD1C 00006390 */  lbu        $v1, 0x0($v1)
@@ -464,49 +464,49 @@ glabel Render__14CWeaponEffectsFv
     /* 3FFD8 0013FE58 58870A0C */  jal        IsCoopGameGoingOn__10CGameLogicFv
     /* 3FFDC 0013FE5C 00000000 */   nop
     /* 3FFE0 0013FE60 47034010 */  beqz       $v0, .L00140B80
-    /* 3FFE4 0013FE64 7000013C */   lui       $at, %hi(D_006FEFB0)
+    /* 3FFE4 0013FE64 7000013C */   lui       $at, %hi(TheCamera + 0x980)
     /* 3FFE8 0013FE68 80101100 */  sll        $v0, $s1, 2
-    /* 3FFEC 0013FE6C B0EF27C4 */  lwc1       $f7, %lo(D_006FEFB0)($at)
+    /* 3FFEC 0013FE6C B0EF27C4 */  lwc1       $f7, %lo(TheCamera + 0x980)($at)
     /* 3FFF0 0013FE70 21105100 */  addu       $v0, $v0, $s1
     /* 3FFF4 0013FE74 40100200 */  sll        $v0, $v0, 1
-    /* 3FFF8 0013FE78 6900033C */  lui        $v1, %hi(D_00688360)
+    /* 3FFF8 0013FE78 6900033C */  lui        $v1, %hi(gCrossHair + 0x10)
     /* 3FFFC 0013FE7C 21205100 */  addu       $a0, $v0, $s1
-    /* 40000 0013FE80 7000063C */  lui        $a2, %hi(D_006FEFE0)
-    /* 40004 0013FE84 E0EFC624 */  addiu      $a2, $a2, %lo(D_006FEFE0)
-    /* 40008 0013FE88 6900023C */  lui        $v0, %hi(D_0068835C)
-    /* 4000C 0013FE8C 60836324 */  addiu      $v1, $v1, %lo(D_00688360)
+    /* 40000 0013FE80 7000063C */  lui        $a2, %hi(TheCamera + 0x9B0)
+    /* 40004 0013FE84 E0EFC624 */  addiu      $a2, $a2, %lo(TheCamera + 0x9B0)
+    /* 40008 0013FE88 6900023C */  lui        $v0, %hi(gCrossHair + 0xC)
+    /* 4000C 0013FE8C 60836324 */  addiu      $v1, $v1, %lo(gCrossHair + 0x10)
     /* 40010 0013FE90 80280400 */  sll        $a1, $a0, 2
     /* 40014 0013FE94 21206500 */  addu       $a0, $v1, $a1
-    /* 40018 0013FE98 5C834224 */  addiu      $v0, $v0, %lo(D_0068835C)
-    /* 4001C 0013FE9C 7000013C */  lui        $at, %hi(D_006FEFB4)
+    /* 40018 0013FE98 5C834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0xC)
+    /* 4001C 0013FE9C 7000013C */  lui        $at, %hi(TheCamera + 0x984)
     /* 40020 0013FEA0 21184500 */  addu       $v1, $v0, $a1
-    /* 40024 0013FEA4 B4EF25C4 */  lwc1       $f5, %lo(D_006FEFB4)($at)
-    /* 40028 0013FEA8 6900023C */  lui        $v0, %hi(D_00688358)
-    /* 4002C 0013FEAC 58834224 */  addiu      $v0, $v0, %lo(D_00688358)
+    /* 40024 0013FEA4 B4EF25C4 */  lwc1       $f5, %lo(TheCamera + 0x984)($at)
+    /* 40028 0013FEA8 6900023C */  lui        $v0, %hi(gCrossHair + 0x8)
+    /* 4002C 0013FEAC 58834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x8)
     /* 40030 0013FEB0 21104500 */  addu       $v0, $v0, $a1
     /* 40034 0013FEB4 0800C0C4 */  lwc1       $f0, 0x8($a2)
     /* 40038 0013FEB8 000081C4 */  lwc1       $f1, 0x0($a0)
     /* 4003C 0013FEBC 0400C4C4 */  lwc1       $f4, 0x4($a2)
-    /* 40040 0013FEC0 7000013C */  lui        $at, %hi(D_006FEFB8)
-    /* 40044 0013FEC4 B8EF23C4 */  lwc1       $f3, %lo(D_006FEFB8)($at)
+    /* 40040 0013FEC0 7000013C */  lui        $at, %hi(TheCamera + 0x988)
+    /* 40044 0013FEC4 B8EF23C4 */  lwc1       $f3, %lo(TheCamera + 0x988)($at)
     /* 40048 0013FEC8 000069C4 */  lwc1       $f9, 0x0($v1)
     /* 4004C 0013FECC 000048C4 */  lwc1       $f8, 0x0($v0)
     /* 40050 0013FED0 0000C6C4 */  lwc1       $f6, 0x0($a2)
     /* 40054 0013FED4 810A0046 */  sub.s      $f10, $f1, $f0
-    /* 40058 0013FED8 7000013C */  lui        $at, %hi(D_006FEFD0)
-    /* 4005C 0013FEDC D0EF22C4 */  lwc1       $f2, %lo(D_006FEFD0)($at)
+    /* 40058 0013FED8 7000013C */  lui        $at, %hi(TheCamera + 0x9A0)
+    /* 4005C 0013FEDC D0EF22C4 */  lwc1       $f2, %lo(TheCamera + 0x9A0)($at)
     /* 40060 0013FEE0 414A0446 */  sub.s      $f9, $f9, $f4
     /* 40064 0013FEE4 01420646 */  sub.s      $f8, $f8, $f6
-    /* 40068 0013FEE8 7000013C */  lui        $at, %hi(D_006FEFD4)
-    /* 4006C 0013FEEC D4EF21C4 */  lwc1       $f1, %lo(D_006FEFD4)($at)
+    /* 40068 0013FEE8 7000013C */  lui        $at, %hi(TheCamera + 0x9A4)
+    /* 4006C 0013FEEC D4EF21C4 */  lwc1       $f1, %lo(TheCamera + 0x9A4)($at)
     /* 40070 0013FEF0 86490046 */  mov.s      $f6, $f9
     /* 40074 0013FEF4 7000A8E7 */  swc1       $f8, 0x70($sp)
     /* 40078 0013FEF8 42310546 */  mul.s      $f5, $f6, $f5
-    /* 4007C 0013FEFC 7000013C */  lui        $at, %hi(D_006FEFD8)
+    /* 4007C 0013FEFC 7000013C */  lui        $at, %hi(TheCamera + 0x9A8)
     /* 40080 0013FF00 06420046 */  mov.s      $f8, $f8
     /* 40084 0013FF04 42300146 */  mul.s      $f1, $f6, $f1
     /* 40088 0013FF08 82410746 */  mul.s      $f6, $f8, $f7
-    /* 4008C 0013FF0C D8EF20C4 */  lwc1       $f0, %lo(D_006FEFD8)($at)
+    /* 4008C 0013FF0C D8EF20C4 */  lwc1       $f0, %lo(TheCamera + 0x9A8)($at)
     /* 40090 0013FF10 82400246 */  mul.s      $f2, $f8, $f2
     /* 40094 0013FF14 06510046 */  mov.s      $f4, $f10
     /* 40098 0013FF18 18300546 */  adda.s     $f6, $f5
@@ -541,46 +541,46 @@ glabel Render__14CWeaponEffectsFv
     /* 40108 0013FF88 04006624 */  addiu      $a2, $v1, 0x4
     /* 4010C 0013FF8C 00000000 */  nop
   .L0013FF90:
-    /* 40110 0013FF90 7000013C */  lui        $at, %hi(D_006FEFB0)
-    /* 40114 0013FF94 B0EF27C4 */  lwc1       $f7, %lo(D_006FEFB0)($at)
+    /* 40110 0013FF90 7000013C */  lui        $at, %hi(TheCamera + 0x980)
+    /* 40114 0013FF94 B0EF27C4 */  lwc1       $f7, %lo(TheCamera + 0x980)($at)
     /* 40118 0013FF98 80101100 */  sll        $v0, $s1, 2
     /* 4011C 0013FF9C 21105100 */  addu       $v0, $v0, $s1
-    /* 40120 0013FFA0 6900033C */  lui        $v1, %hi(D_00688360)
+    /* 40120 0013FFA0 6900033C */  lui        $v1, %hi(gCrossHair + 0x10)
     /* 40124 0013FFA4 40100200 */  sll        $v0, $v0, 1
-    /* 40128 0013FFA8 60836324 */  addiu      $v1, $v1, %lo(D_00688360)
+    /* 40128 0013FFA8 60836324 */  addiu      $v1, $v1, %lo(gCrossHair + 0x10)
     /* 4012C 0013FFAC 21205100 */  addu       $a0, $v0, $s1
-    /* 40130 0013FFB0 6900023C */  lui        $v0, %hi(D_0068835C)
+    /* 40130 0013FFB0 6900023C */  lui        $v0, %hi(gCrossHair + 0xC)
     /* 40134 0013FFB4 80280400 */  sll        $a1, $a0, 2
     /* 40138 0013FFB8 21206500 */  addu       $a0, $v1, $a1
-    /* 4013C 0013FFBC 5C834224 */  addiu      $v0, $v0, %lo(D_0068835C)
-    /* 40140 0013FFC0 7000013C */  lui        $at, %hi(D_006FEFB4)
+    /* 4013C 0013FFBC 5C834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0xC)
+    /* 40140 0013FFC0 7000013C */  lui        $at, %hi(TheCamera + 0x984)
     /* 40144 0013FFC4 21184500 */  addu       $v1, $v0, $a1
-    /* 40148 0013FFC8 B4EF25C4 */  lwc1       $f5, %lo(D_006FEFB4)($at)
-    /* 4014C 0013FFCC 6900023C */  lui        $v0, %hi(D_00688358)
-    /* 40150 0013FFD0 58834224 */  addiu      $v0, $v0, %lo(D_00688358)
+    /* 40148 0013FFC8 B4EF25C4 */  lwc1       $f5, %lo(TheCamera + 0x984)($at)
+    /* 4014C 0013FFCC 6900023C */  lui        $v0, %hi(gCrossHair + 0x8)
+    /* 40150 0013FFD0 58834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x8)
     /* 40154 0013FFD4 21104500 */  addu       $v0, $v0, $a1
     /* 40158 0013FFD8 0800C0C4 */  lwc1       $f0, 0x8($a2)
     /* 4015C 0013FFDC 000081C4 */  lwc1       $f1, 0x0($a0)
     /* 40160 0013FFE0 0400C4C4 */  lwc1       $f4, 0x4($a2)
-    /* 40164 0013FFE4 7000013C */  lui        $at, %hi(D_006FEFB8)
-    /* 40168 0013FFE8 B8EF23C4 */  lwc1       $f3, %lo(D_006FEFB8)($at)
+    /* 40164 0013FFE4 7000013C */  lui        $at, %hi(TheCamera + 0x988)
+    /* 40168 0013FFE8 B8EF23C4 */  lwc1       $f3, %lo(TheCamera + 0x988)($at)
     /* 4016C 0013FFEC 000069C4 */  lwc1       $f9, 0x0($v1)
     /* 40170 0013FFF0 000048C4 */  lwc1       $f8, 0x0($v0)
     /* 40174 0013FFF4 0000C6C4 */  lwc1       $f6, 0x0($a2)
     /* 40178 0013FFF8 810A0046 */  sub.s      $f10, $f1, $f0
-    /* 4017C 0013FFFC 7000013C */  lui        $at, %hi(D_006FEFD0)
-    /* 40180 00140000 D0EF22C4 */  lwc1       $f2, %lo(D_006FEFD0)($at)
+    /* 4017C 0013FFFC 7000013C */  lui        $at, %hi(TheCamera + 0x9A0)
+    /* 40180 00140000 D0EF22C4 */  lwc1       $f2, %lo(TheCamera + 0x9A0)($at)
     /* 40184 00140004 414A0446 */  sub.s      $f9, $f9, $f4
     /* 40188 00140008 01420646 */  sub.s      $f8, $f8, $f6
-    /* 4018C 0014000C 7000013C */  lui        $at, %hi(D_006FEFD4)
-    /* 40190 00140010 D4EF21C4 */  lwc1       $f1, %lo(D_006FEFD4)($at)
+    /* 4018C 0014000C 7000013C */  lui        $at, %hi(TheCamera + 0x9A4)
+    /* 40190 00140010 D4EF21C4 */  lwc1       $f1, %lo(TheCamera + 0x9A4)($at)
     /* 40194 00140014 86490046 */  mov.s      $f6, $f9
     /* 40198 00140018 7400A6E7 */  swc1       $f6, 0x74($sp)
     /* 4019C 0014001C 86310046 */  mov.s      $f6, $f6
     /* 401A0 00140020 6000A8E7 */  swc1       $f8, 0x60($sp)
     /* 401A4 00140024 06420046 */  mov.s      $f8, $f8
     /* 401A8 00140028 06510046 */  mov.s      $f4, $f10
-    /* 401AC 0014002C 7000013C */  lui        $at, %hi(D_006FEFD8)
+    /* 401AC 0014002C 7000013C */  lui        $at, %hi(TheCamera + 0x9A8)
     /* 401B0 00140030 7000A8E7 */  swc1       $f8, 0x70($sp)
     /* 401B4 00140034 7800A4E7 */  swc1       $f4, 0x78($sp)
     /* 401B8 00140038 06420046 */  mov.s      $f8, $f8
@@ -589,7 +589,7 @@ glabel Render__14CWeaponEffectsFv
     /* 401C4 00140044 82410746 */  mul.s      $f6, $f8, $f7
     /* 401C8 00140048 7800A4C7 */  lwc1       $f4, 0x78($sp)
     /* 401CC 0014004C 18300546 */  adda.s     $f6, $f5
-    /* 401D0 00140050 D8EF20C4 */  lwc1       $f0, %lo(D_006FEFD8)($at)
+    /* 401D0 00140050 D8EF20C4 */  lwc1       $f0, %lo(TheCamera + 0x9A8)($at)
     /* 401D4 00140054 82400246 */  mul.s      $f2, $f8, $f2
     /* 401D8 00140058 5C230346 */  madd.s     $f13, $f4, $f3
     /* 401DC 0014005C 18100146 */  adda.s     $f2, $f1
@@ -653,17 +653,17 @@ glabel Render__14CWeaponEffectsFv
     /* 402C4 00140144 CDCC4234 */  ori        $v0, $v0, (0x3DCCCCCD & 0xFFFF)
     /* 402C8 00140148 003F033C */  lui        $v1, (0x3F000000 >> 16)
     /* 402CC 0014014C 00088244 */  mtc1       $v0, $f1
-    /* 402D0 00140150 6900053C */  lui        $a1, %hi(D_00688364)
+    /* 402D0 00140150 6900053C */  lui        $a1, %hi(gCrossHair + 0x14)
     /* 402D4 00140154 00008344 */  mtc1       $v1, $f0
-    /* 402D8 00140158 6900043C */  lui        $a0, %hi(D_00688365)
+    /* 402D8 00140158 6900043C */  lui        $a0, %hi(gCrossHair + 0x15)
     /* 402DC 0014015C 4C3F023C */  lui        $v0, (0x3F4CCCCD >> 16)
     /* 402E0 00140160 2040093C */  lui        $t1, (0x40200000 >> 16)
     /* 402E4 00140164 CDCC4234 */  ori        $v0, $v0, (0x3F4CCCCD & 0xFFFF)
-    /* 402E8 00140168 6900033C */  lui        $v1, %hi(D_00688366)
+    /* 402E8 00140168 6900033C */  lui        $v1, %hi(gCrossHair + 0x16)
     /* 402EC 0014016C 42090646 */  mul.s      $f5, $f1, $f6
-    /* 402F0 00140170 6483A524 */  addiu      $a1, $a1, %lo(D_00688364)
-    /* 402F4 00140174 65838424 */  addiu      $a0, $a0, %lo(D_00688365)
-    /* 402F8 00140178 66836324 */  addiu      $v1, $v1, %lo(D_00688366)
+    /* 402F0 00140170 6483A524 */  addiu      $a1, $a1, %lo(gCrossHair + 0x14)
+    /* 402F4 00140174 65838424 */  addiu      $a0, $a0, %lo(gCrossHair + 0x15)
+    /* 402F8 00140178 66836324 */  addiu      $v1, $v1, %lo(gCrossHair + 0x16)
     /* 402FC 0014017C 42000646 */  mul.s      $f1, $f0, $f6
     /* 40300 00140180 4000A3C7 */  lwc1       $f3, 0x40($sp)
     /* 40304 00140184 02281446 */  mul.s      $f0, $f5, $f20
@@ -722,9 +722,9 @@ glabel Render__14CWeaponEffectsFv
   .L00140258:
     /* 403D8 00140258 80101100 */  sll        $v0, $s1, 2
     /* 403DC 0014025C 21105100 */  addu       $v0, $v0, $s1
-    /* 403E0 00140260 6900033C */  lui        $v1, %hi(D_00688368)
+    /* 403E0 00140260 6900033C */  lui        $v1, %hi(gCrossHair + 0x18)
     /* 403E4 00140264 40200200 */  sll        $a0, $v0, 1
-    /* 403E8 00140268 68836324 */  addiu      $v1, $v1, %lo(D_00688368)
+    /* 403E8 00140268 68836324 */  addiu      $v1, $v1, %lo(gCrossHair + 0x18)
     /* 403EC 0014026C 21209100 */  addu       $a0, $a0, $s1
     /* 403F0 00140270 993F023C */  lui        $v0, (0x3F99999A >> 16)
     /* 403F4 00140274 80200400 */  sll        $a0, $a0, 2
@@ -736,9 +736,9 @@ glabel Render__14CWeaponEffectsFv
     /* 4040C 0014028C 29080046 */  min.s      $f0, $f1, $f0
     /* 40410 00140290 80101100 */  sll        $v0, $s1, 2
     /* 40414 00140294 21105100 */  addu       $v0, $v0, $s1
-    /* 40418 00140298 6900033C */  lui        $v1, %hi(D_00688368)
+    /* 40418 00140298 6900033C */  lui        $v1, %hi(gCrossHair + 0x18)
     /* 4041C 0014029C 40200200 */  sll        $a0, $v0, 1
-    /* 40420 001402A0 68836324 */  addiu      $v1, $v1, %lo(D_00688368)
+    /* 40420 001402A0 68836324 */  addiu      $v1, $v1, %lo(gCrossHair + 0x18)
     /* 40424 001402A4 21209100 */  addu       $a0, $a0, $s1
     /* 40428 001402A8 80101100 */  sll        $v0, $s1, 2
     /* 4042C 001402AC 80200400 */  sll        $a0, $a0, 2
@@ -747,9 +747,9 @@ glabel Render__14CWeaponEffectsFv
     /* 40438 001402B8 40100200 */  sll        $v0, $v0, 1
     /* 4043C 001402BC 000060E4 */  swc1       $f0, 0x0($v1)
     /* 40440 001402C0 21105100 */  addu       $v0, $v0, $s1
-    /* 40444 001402C4 6900033C */  lui        $v1, %hi(D_00688368)
+    /* 40444 001402C4 6900033C */  lui        $v1, %hi(gCrossHair + 0x18)
     /* 40448 001402C8 80200200 */  sll        $a0, $v0, 2
-    /* 4044C 001402CC 68836324 */  addiu      $v1, $v1, %lo(D_00688368)
+    /* 4044C 001402CC 68836324 */  addiu      $v1, $v1, %lo(gCrossHair + 0x18)
     /* 40450 001402D0 993E023C */  lui        $v0, (0x3E99999A >> 16)
     /* 40454 001402D4 21186400 */  addu       $v1, $v1, $a0
     /* 40458 001402D8 9A994234 */  ori        $v0, $v0, (0x3E99999A & 0xFFFF)
@@ -759,9 +759,9 @@ glabel Render__14CWeaponEffectsFv
     /* 40468 001402E8 28080046 */  max.s      $f0, $f1, $f0
     /* 4046C 001402EC 80101100 */  sll        $v0, $s1, 2
     /* 40470 001402F0 21105100 */  addu       $v0, $v0, $s1
-    /* 40474 001402F4 6900033C */  lui        $v1, %hi(D_00688368)
+    /* 40474 001402F4 6900033C */  lui        $v1, %hi(gCrossHair + 0x18)
     /* 40478 001402F8 40200200 */  sll        $a0, $v0, 1
-    /* 4047C 001402FC 68836324 */  addiu      $v1, $v1, %lo(D_00688368)
+    /* 4047C 001402FC 68836324 */  addiu      $v1, $v1, %lo(gCrossHair + 0x18)
     /* 40480 00140300 80101100 */  sll        $v0, $s1, 2
     /* 40484 00140304 21209100 */  addu       $a0, $a0, $s1
     /* 40488 00140308 21105100 */  addu       $v0, $v0, $s1
@@ -770,8 +770,8 @@ glabel Render__14CWeaponEffectsFv
     /* 40494 00140314 21186400 */  addu       $v1, $v1, $a0
     /* 40498 00140318 21105100 */  addu       $v0, $v0, $s1
     /* 4049C 0014031C 80200200 */  sll        $a0, $v0, 2
-    /* 404A0 00140320 6900023C */  lui        $v0, %hi(D_00688368)
-    /* 404A4 00140324 68834224 */  addiu      $v0, $v0, %lo(D_00688368)
+    /* 404A0 00140320 6900023C */  lui        $v0, %hi(gCrossHair + 0x18)
+    /* 404A4 00140324 68834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x18)
     /* 404A8 00140328 000060E4 */  swc1       $f0, 0x0($v1)
     /* 404AC 0014032C 21204400 */  addu       $a0, $v0, $a0
     /* 404B0 00140330 000080C4 */  lwc1       $f0, 0x0($a0)
@@ -784,8 +784,8 @@ glabel Render__14CWeaponEffectsFv
     /* 404CC 0014034C 21105100 */  addu       $v0, $v0, $s1
     /* 404D0 00140350 80280200 */  sll        $a1, $v0, 2
     /* 404D4 00140354 42150046 */  mul.s      $f21, $f2, $f0
-    /* 404D8 00140358 6900043C */  lui        $a0, %hi(D_00688368)
-    /* 404DC 0014035C 68838424 */  addiu      $a0, $a0, %lo(D_00688368)
+    /* 404D8 00140358 6900043C */  lui        $a0, %hi(gCrossHair + 0x18)
+    /* 404DC 0014035C 68838424 */  addiu      $a0, $a0, %lo(gCrossHair + 0x18)
     /* 404E0 00140360 2040023C */  lui        $v0, (0x40200000 >> 16)
     /* 404E4 00140364 21208500 */  addu       $a0, $a0, $a1
     /* 404E8 00140368 000082C4 */  lwc1       $f2, 0x0($a0)
@@ -817,9 +817,9 @@ glabel Render__14CWeaponEffectsFv
     /* 4054C 001403CC 089B81C7 */  lwc1       $f1, %gp_rel(D_00664CF8)($gp)
     /* 40550 001403D0 80101100 */  sll        $v0, $s1, 2
     /* 40554 001403D4 21105100 */  addu       $v0, $v0, $s1
-    /* 40558 001403D8 6900033C */  lui        $v1, %hi(D_00688368)
+    /* 40558 001403D8 6900033C */  lui        $v1, %hi(gCrossHair + 0x18)
     /* 4055C 001403DC 40200200 */  sll        $a0, $v0, 1
-    /* 40560 001403E0 68836324 */  addiu      $v1, $v1, %lo(D_00688368)
+    /* 40560 001403E0 68836324 */  addiu      $v1, $v1, %lo(gCrossHair + 0x18)
     /* 40564 001403E4 21209100 */  addu       $a0, $a0, $s1
     /* 40568 001403E8 A041023C */  lui        $v0, (0x41A00000 >> 16)
     /* 4056C 001403EC 80200400 */  sll        $a0, $a0, 2
@@ -859,9 +859,9 @@ glabel Render__14CWeaponEffectsFv
     /* 405EC 0014046C 80101100 */  sll        $v0, $s1, 2
     /* 405F0 00140470 21105100 */  addu       $v0, $v0, $s1
     /* 405F4 00140474 40180200 */  sll        $v1, $v0, 1
-    /* 405F8 00140478 6900023C */  lui        $v0, %hi(D_0068836C)
+    /* 405F8 00140478 6900023C */  lui        $v0, %hi(gCrossHair + 0x1C)
     /* 405FC 0014047C 21187100 */  addu       $v1, $v1, $s1
-    /* 40600 00140480 6C834224 */  addiu      $v0, $v0, %lo(D_0068836C)
+    /* 40600 00140480 6C834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x1C)
     /* 40604 00140484 80180300 */  sll        $v1, $v1, 2
     /* 40608 00140488 43100146 */  div.s      $f1, $f2, $f1
     /* 4060C 0014048C 21104300 */  addu       $v0, $v0, $v1
@@ -887,8 +887,8 @@ glabel Render__14CWeaponEffectsFv
     /* 4065C 001404DC 80180200 */  sll        $v1, $v0, 2
     /* 40660 001404E0 4940023C */  lui        $v0, (0x40490FDB >> 16)
     /* 40664 001404E4 DB0F4534 */  ori        $a1, $v0, (0x40490FDB & 0xFFFF)
-    /* 40668 001404E8 6900023C */  lui        $v0, %hi(D_0068836C)
-    /* 4066C 001404EC 6C834224 */  addiu      $v0, $v0, %lo(D_0068836C)
+    /* 40668 001404E8 6900023C */  lui        $v0, %hi(gCrossHair + 0x1C)
+    /* 4066C 001404EC 6C834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x1C)
     /* 40670 001404F0 40A80446 */  add.s      $f1, $f21, $f4
     /* 40674 001404F4 21104300 */  addu       $v0, $v0, $v1
     /* 40678 001404F8 47080046 */  neg.s      $f1, $f1
@@ -921,8 +921,8 @@ glabel Render__14CWeaponEffectsFv
     /* 406E4 00140564 82180246 */  mul.s      $f2, $f3, $f2
     /* 406E8 00140568 4940023C */  lui        $v0, (0x40490FDB >> 16)
     /* 406EC 0014056C DB0F4534 */  ori        $a1, $v0, (0x40490FDB & 0xFFFF)
-    /* 406F0 00140570 6900023C */  lui        $v0, %hi(D_0068836C)
-    /* 406F4 00140574 6C834224 */  addiu      $v0, $v0, %lo(D_0068836C)
+    /* 406F0 00140570 6900023C */  lui        $v0, %hi(gCrossHair + 0x1C)
+    /* 406F4 00140574 6C834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x1C)
     /* 406F8 00140578 C0080246 */  add.s      $f3, $f1, $f2
     /* 406FC 0014057C 21104300 */  addu       $v0, $v0, $v1
     /* 40700 00140580 40A80446 */  add.s      $f1, $f21, $f4
@@ -956,8 +956,8 @@ glabel Render__14CWeaponEffectsFv
     /* 40770 001405F0 82180246 */  mul.s      $f2, $f3, $f2
     /* 40774 001405F4 4940023C */  lui        $v0, (0x40490FDB >> 16)
     /* 40778 001405F8 DB0F4534 */  ori        $a1, $v0, (0x40490FDB & 0xFFFF)
-    /* 4077C 001405FC 6900023C */  lui        $v0, %hi(D_0068836C)
-    /* 40780 00140600 6C834224 */  addiu      $v0, $v0, %lo(D_0068836C)
+    /* 4077C 001405FC 6900023C */  lui        $v0, %hi(gCrossHair + 0x1C)
+    /* 40780 00140600 6C834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x1C)
     /* 40784 00140604 C0080246 */  add.s      $f3, $f1, $f2
     /* 40788 00140608 21104300 */  addu       $v0, $v0, $v1
     /* 4078C 0014060C 40A00446 */  add.s      $f1, $f20, $f4
@@ -991,8 +991,8 @@ glabel Render__14CWeaponEffectsFv
     /* 407FC 0014067C 82180246 */  mul.s      $f2, $f3, $f2
     /* 40800 00140680 4940023C */  lui        $v0, (0x40490FDB >> 16)
     /* 40804 00140684 DB0F4534 */  ori        $a1, $v0, (0x40490FDB & 0xFFFF)
-    /* 40808 00140688 6900023C */  lui        $v0, %hi(D_0068836C)
-    /* 4080C 0014068C 6C834224 */  addiu      $v0, $v0, %lo(D_0068836C)
+    /* 40808 00140688 6900023C */  lui        $v0, %hi(gCrossHair + 0x1C)
+    /* 4080C 0014068C 6C834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x1C)
     /* 40810 00140690 C0080246 */  add.s      $f3, $f1, $f2
     /* 40814 00140694 21104300 */  addu       $v0, $v0, $v1
     /* 40818 00140698 40A00446 */  add.s      $f1, $f20, $f4
@@ -1026,8 +1026,8 @@ glabel Render__14CWeaponEffectsFv
     /* 40888 00140708 82180246 */  mul.s      $f2, $f3, $f2
     /* 4088C 0014070C 4940023C */  lui        $v0, (0x40490FDB >> 16)
     /* 40890 00140710 DB0F4534 */  ori        $a1, $v0, (0x40490FDB & 0xFFFF)
-    /* 40894 00140714 6900023C */  lui        $v0, %hi(D_0068836C)
-    /* 40898 00140718 6C834224 */  addiu      $v0, $v0, %lo(D_0068836C)
+    /* 40894 00140714 6900023C */  lui        $v0, %hi(gCrossHair + 0x1C)
+    /* 40898 00140718 6C834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x1C)
     /* 4089C 0014071C C0080246 */  add.s      $f3, $f1, $f2
     /* 408A0 00140720 21104300 */  addu       $v0, $v0, $v1
     /* 408A4 00140724 40A00446 */  add.s      $f1, $f20, $f4
@@ -1074,8 +1074,8 @@ glabel Render__14CWeaponEffectsFv
     /* 40948 001407C8 40100546 */  add.s      $f1, $f2, $f5
     /* 4094C 001407CC 00988244 */  mtc1       $v0, $f19
     /* 40950 001407D0 80310746 */  add.s      $f6, $f6, $f7
-    /* 40954 001407D4 6900023C */  lui        $v0, %hi(D_00688367)
-    /* 40958 001407D8 67834224 */  addiu      $v0, $v0, %lo(D_00688367)
+    /* 40954 001407D4 6900023C */  lui        $v0, %hi(gCrossHair + 0x17)
+    /* 40958 001407D8 67834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x17)
     /* 4095C 001407DC 21104300 */  addu       $v0, $v0, $v1
     /* 40960 001407E0 00210546 */  add.s      $f4, $f4, $f5
     /* 40964 001407E4 00000546 */  add.s      $f0, $f0, $f5
@@ -1148,21 +1148,21 @@ glabel Render__14CWeaponEffectsFv
     /* 40A70 001408F0 09F84000 */  jalr       $v0
     /* 40A74 001408F4 08000524 */   addiu     $a1, $zero, 0x8
     /* 40A78 001408F8 80101100 */  sll        $v0, $s1, 2
-    /* 40A7C 001408FC 6900063C */  lui        $a2, %hi(D_00688364)
+    /* 40A7C 001408FC 6900063C */  lui        $a2, %hi(gCrossHair + 0x14)
     /* 40A80 00140900 21105100 */  addu       $v0, $v0, $s1
-    /* 40A84 00140904 6900043C */  lui        $a0, %hi(D_00688366)
+    /* 40A84 00140904 6900043C */  lui        $a0, %hi(gCrossHair + 0x16)
     /* 40A88 00140908 40100200 */  sll        $v0, $v0, 1
-    /* 40A8C 0014090C 6900053C */  lui        $a1, %hi(D_00688365)
+    /* 40A8C 0014090C 6900053C */  lui        $a1, %hi(gCrossHair + 0x15)
     /* 40A90 00140910 21105100 */  addu       $v0, $v0, $s1
     /* 40A94 00140914 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* 40A98 00140918 80400200 */  sll        $t0, $v0, 2
-    /* 40A9C 0014091C 6483C624 */  addiu      $a2, $a2, %lo(D_00688364)
-    /* 40AA0 00140920 6900023C */  lui        $v0, %hi(D_00688367)
-    /* 40AA4 00140924 66838424 */  addiu      $a0, $a0, %lo(D_00688366)
+    /* 40A9C 0014091C 6483C624 */  addiu      $a2, $a2, %lo(gCrossHair + 0x14)
+    /* 40AA0 00140920 6900023C */  lui        $v0, %hi(gCrossHair + 0x17)
+    /* 40AA4 00140924 66838424 */  addiu      $a0, $a0, %lo(gCrossHair + 0x16)
     /* 40AA8 00140928 2138C800 */  addu       $a3, $a2, $t0
-    /* 40AAC 0014092C 6583A524 */  addiu      $a1, $a1, %lo(D_00688365)
+    /* 40AAC 0014092C 6583A524 */  addiu      $a1, $a1, %lo(gCrossHair + 0x15)
     /* 40AB0 00140930 21308800 */  addu       $a2, $a0, $t0
-    /* 40AB4 00140934 67834224 */  addiu      $v0, $v0, %lo(D_00688367)
+    /* 40AB4 00140934 67834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x17)
     /* 40AB8 00140938 2128A800 */  addu       $a1, $a1, $t0
     /* 40ABC 0014093C 21104800 */  addu       $v0, $v0, $t0
     /* 40AC0 00140940 0000E490 */  lbu        $a0, 0x0($a3)
@@ -1185,9 +1185,9 @@ glabel Render__14CWeaponEffectsFv
     /* 40B00 00140980 0300022A */  slti       $v0, $s0, 0x3
     /* 40B04 00140984 AEFE4014 */  bnez       $v0, .L00140440
     /* 40B08 00140988 80201100 */   sll       $a0, $s1, 2
-    /* 40B0C 0014098C 6900023C */  lui        $v0, %hi(D_00688354)
+    /* 40B0C 0014098C 6900023C */  lui        $v0, %hi(gCrossHair + 0x4)
     /* 40B10 00140990 21189100 */  addu       $v1, $a0, $s1
-    /* 40B14 00140994 54834224 */  addiu      $v0, $v0, %lo(D_00688354)
+    /* 40B14 00140994 54834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x4)
     /* 40B18 00140998 40180300 */  sll        $v1, $v1, 1
     /* 40B1C 0014099C 21187100 */  addu       $v1, $v1, $s1
     /* 40B20 001409A0 80300300 */  sll        $a2, $v1, 2
@@ -1197,9 +1197,9 @@ glabel Render__14CWeaponEffectsFv
     /* 40B30 001409B0 FFFF0224 */   addiu     $v0, $zero, -0x1
     /* 40B34 001409B4 1C006210 */  beq        $v1, $v0, .L00140A28
     /* 40B38 001409B8 00000000 */   nop
-    /* 40B3C 001409BC 6900023C */  lui        $v0, %hi(D_0068836C)
+    /* 40B3C 001409BC 6900023C */  lui        $v0, %hi(gCrossHair + 0x1C)
     /* 40B40 001409C0 403F033C */  lui        $v1, (0x3F400000 >> 16)
-    /* 40B44 001409C4 6C834224 */  addiu      $v0, $v0, %lo(D_0068836C)
+    /* 40B44 001409C4 6C834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x1C)
     /* 40B48 001409C8 21284600 */  addu       $a1, $v0, $a2
     /* 40B4C 001409CC 0000A3C4 */  lwc1       $f3, 0x0($a1)
     /* 40B50 001409D0 C8018227 */  addiu      $v0, $gp, %gp_rel(D_0066B3B8)
@@ -1207,9 +1207,9 @@ glabel Render__14CWeaponEffectsFv
     /* 40B58 001409D8 21204400 */  addu       $a0, $v0, $a0
     /* 40B5C 001409DC 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* 40B60 001409E0 00008244 */  mtc1       $v0, $f0
-    /* 40B64 001409E4 6900023C */  lui        $v0, %hi(D_00688368)
+    /* 40B64 001409E4 6900023C */  lui        $v0, %hi(gCrossHair + 0x18)
     /* 40B68 001409E8 80180246 */  add.s      $f2, $f3, $f2
-    /* 40B6C 001409EC 68834224 */  addiu      $v0, $v0, %lo(D_00688368)
+    /* 40B6C 001409EC 68834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x18)
     /* 40B70 001409F0 21184600 */  addu       $v1, $v0, $a2
     /* 40B74 001409F4 663F023C */  lui        $v0, (0x3F666666 >> 16)
     /* 40B78 001409F8 66664234 */  ori        $v0, $v0, (0x3F666666 & 0xFFFF)
@@ -1227,9 +1227,9 @@ glabel Render__14CWeaponEffectsFv
   .L00140A28:
     /* 40BA8 00140A28 80101100 */  sll        $v0, $s1, 2
     /* 40BAC 00140A2C 21105100 */  addu       $v0, $v0, $s1
-    /* 40BB0 00140A30 6900033C */  lui        $v1, %hi(D_0068836C)
+    /* 40BB0 00140A30 6900033C */  lui        $v1, %hi(gCrossHair + 0x1C)
     /* 40BB4 00140A34 40200200 */  sll        $a0, $v0, 1
-    /* 40BB8 00140A38 6C836324 */  addiu      $v1, $v1, %lo(D_0068836C)
+    /* 40BB8 00140A38 6C836324 */  addiu      $v1, $v1, %lo(gCrossHair + 0x1C)
     /* 40BBC 00140A3C 21209100 */  addu       $a0, $a0, $s1
     /* 40BC0 00140A40 4C3D023C */  lui        $v0, (0x3D4CCCCD >> 16)
     /* 40BC4 00140A44 80200400 */  sll        $a0, $a0, 2
@@ -1244,9 +1244,9 @@ glabel Render__14CWeaponEffectsFv
   .L00140A68:
     /* 40BE8 00140A68 80101100 */  sll        $v0, $s1, 2
     /* 40BEC 00140A6C 21105100 */  addu       $v0, $v0, $s1
-    /* 40BF0 00140A70 6900033C */  lui        $v1, %hi(D_0068836C)
+    /* 40BF0 00140A70 6900033C */  lui        $v1, %hi(gCrossHair + 0x1C)
     /* 40BF4 00140A74 40200200 */  sll        $a0, $v0, 1
-    /* 40BF8 00140A78 6C836324 */  addiu      $v1, $v1, %lo(D_0068836C)
+    /* 40BF8 00140A78 6C836324 */  addiu      $v1, $v1, %lo(gCrossHair + 0x1C)
     /* 40BFC 00140A7C 21209100 */  addu       $a0, $a0, $s1
     /* 40C00 00140A80 C940023C */  lui        $v0, (0x40C90FDB >> 16)
     /* 40C04 00140A84 80200400 */  sll        $a0, $a0, 2
@@ -1263,9 +1263,9 @@ glabel Render__14CWeaponEffectsFv
   .L00140AB0:
     /* 40C30 00140AB0 80381100 */  sll        $a3, $s1, 2
     /* 40C34 00140AB4 2118F100 */  addu       $v1, $a3, $s1
-    /* 40C38 00140AB8 6900023C */  lui        $v0, %hi(D_00688354)
+    /* 40C38 00140AB8 6900023C */  lui        $v0, %hi(gCrossHair + 0x4)
     /* 40C3C 00140ABC 40180300 */  sll        $v1, $v1, 1
-    /* 40C40 00140AC0 54834224 */  addiu      $v0, $v0, %lo(D_00688354)
+    /* 40C40 00140AC0 54834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x4)
     /* 40C44 00140AC4 21187100 */  addu       $v1, $v1, $s1
     /* 40C48 00140AC8 80180300 */  sll        $v1, $v1, 2
     /* 40C4C 00140ACC 21104300 */  addu       $v0, $v0, $v1
@@ -1276,9 +1276,9 @@ glabel Render__14CWeaponEffectsFv
     /* 40C60 00140AE0 0000C290 */  lbu        $v0, 0x0($a2)
     /* 40C64 00140AE4 18004010 */  beqz       $v0, .L00140B48
     /* 40C68 00140AE8 00000000 */   nop
-    /* 40C6C 00140AEC 6900023C */  lui        $v0, %hi(D_00688368)
+    /* 40C6C 00140AEC 6900023C */  lui        $v0, %hi(gCrossHair + 0x18)
     /* 40C70 00140AF0 0040043C */  lui        $a0, (0x40000000 >> 16)
-    /* 40C74 00140AF4 68834224 */  addiu      $v0, $v0, %lo(D_00688368)
+    /* 40C74 00140AF4 68834224 */  addiu      $v0, $v0, %lo(gCrossHair + 0x18)
     /* 40C78 00140AF8 21284300 */  addu       $a1, $v0, $v1
     /* 40C7C 00140AFC 0000A2C4 */  lwc1       $f2, 0x0($a1)
     /* 40C80 00140B00 C8018227 */  addiu      $v0, $gp, %gp_rel(D_0066B3B8)
@@ -1337,10 +1337,10 @@ glabel Render__14CWeaponEffectsFv
   .L00140BC8:
     /* 40D48 00140BC8 0200232A */  slti       $v1, $s1, 0x2
     /* 40D4C 00140BCC FAFA6014 */  bnez       $v1, .L0013F7B8
-    /* 40D50 00140BD0 7000013C */   lui       $at, %hi(D_006FE689)
-    /* 40D54 00140BD4 7000043C */  lui        $a0, %hi(D_006FE7B0)
-    /* 40D58 00140BD8 89E62690 */  lbu        $a2, %lo(D_006FE689)($at)
-    /* 40D5C 00140BDC B0E78424 */  addiu      $a0, $a0, %lo(D_006FE7B0)
+    /* 40D50 00140BD0 7000013C */   lui       $at, %hi(TheCamera + 0x59)
+    /* 40D54 00140BD4 7000043C */  lui        $a0, %hi(TheCamera + 0x180)
+    /* 40D58 00140BD8 89E62690 */  lbu        $a2, %lo(TheCamera + 0x59)($at)
+    /* 40D5C 00140BDC B0E78424 */  addiu      $a0, $a0, %lo(TheCamera + 0x180)
     /* 40D60 00140BE0 31000324 */  addiu      $v1, $zero, 0x31
     /* 40D64 00140BE4 C0280600 */  sll        $a1, $a2, 3
     /* 40D68 00140BE8 2128A600 */  addu       $a1, $a1, $a2
@@ -1398,21 +1398,21 @@ glabel Render__14CWeaponEffectsFv
     /* 40E34 00140CB4 40080146 */  add.s      $f1, $f1, $f1
   .L00140CB8:
     /* 40E38 00140CB8 C93B023C */  lui        $v0, (0x3BC90FDB >> 16)
-    /* 40E3C 00140CBC 7000013C */  lui        $at, %hi(D_006FE689)
+    /* 40E3C 00140CBC 7000013C */  lui        $at, %hi(TheCamera + 0x59)
     /* 40E40 00140CC0 DB0F4234 */  ori        $v0, $v0, (0x3BC90FDB & 0xFFFF)
-    /* 40E44 00140CC4 89E62B90 */  lbu        $t3, %lo(D_006FE689)($at)
+    /* 40E44 00140CC4 89E62B90 */  lbu        $t3, %lo(TheCamera + 0x59)($at)
     /* 40E48 00140CC8 00008244 */  mtc1       $v0, $f0
-    /* 40E4C 00140CCC 70000A3C */  lui        $t2, %hi(D_006FE8AC)
-    /* 40E50 00140CD0 7000073C */  lui        $a3, %hi(D_006FE8B0)
+    /* 40E4C 00140CCC 70000A3C */  lui        $t2, %hi(TheCamera + 0x27C)
+    /* 40E50 00140CD0 7000073C */  lui        $a3, %hi(TheCamera + 0x280)
     /* 40E54 00140CD4 2044093C */  lui        $t1, (0x44200000 >> 16)
     /* 40E58 00140CD8 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* 40E5C 00140CDC 003F083C */  lui        $t0, (0x3F000000 >> 16)
     /* 40E60 00140CE0 00288244 */  mtc1       $v0, $f5
     /* 40E64 00140CE4 C842063C */  lui        $a2, (0x42C80000 >> 16)
     /* 40E68 00140CE8 2041033C */  lui        $v1, (0x41200000 >> 16)
-    /* 40E6C 00140CEC ACE84A25 */  addiu      $t2, $t2, %lo(D_006FE8AC)
+    /* 40E6C 00140CEC ACE84A25 */  addiu      $t2, $t2, %lo(TheCamera + 0x27C)
     /* 40E70 00140CF0 C0100B00 */  sll        $v0, $t3, 3
-    /* 40E74 00140CF4 B0E8E724 */  addiu      $a3, $a3, %lo(D_006FE8B0)
+    /* 40E74 00140CF4 B0E8E724 */  addiu      $a3, $a3, %lo(TheCamera + 0x280)
     /* 40E78 00140CF8 21104B00 */  addu       $v0, $v0, $t3
     /* 40E7C 00140CFC E043053C */  lui        $a1, (0x43E00000 >> 16)
     /* 40E80 00140D00 C0200200 */  sll        $a0, $v0, 3
@@ -1444,8 +1444,8 @@ glabel Render__14CWeaponEffectsFv
     /* 40EE8 00140D68 00888244 */  mtc1       $v0, $f17
     /* 40EEC 00140D6C 5479040C */  jal        RenderOneXLUSprite_Rotate_Aspect__7CSpriteFfffffUcUcUcsffUc
     /* 40EF0 00140D70 067C0046 */   mov.s     $f16, $f15
-    /* 40EF4 00140D74 7100013C */  lui        $at, %hi(D_0070988C)
-    /* 40EF8 00140D78 8C98308C */  lw         $s0, %lo(D_0070988C)($at)
+    /* 40EF4 00140D74 7100013C */  lui        $at, %hi(Players__6CWorld + 0x1BC)
+    /* 40EF8 00140D78 8C98308C */  lw         $s0, %lo(Players__6CWorld + 0x1BC)($at)
     /* 40EFC 00140D7C 7100013C */  lui        $at, %hi(Players__6CWorld)
     /* 40F00 00140D80 D096238C */  lw         $v1, %lo(Players__6CWorld)($at)
     /* 40F04 00140D84 CC05628C */  lw         $v0, 0x5CC($v1)
@@ -1480,14 +1480,14 @@ glabel Render__14CWeaponEffectsFv
     /* 40F70 00140DF0 04000426 */  addiu      $a0, $s0, 0x4
     /* 40F74 00140DF4 00000000 */  nop
   .L00140DF8:
-    /* 40F78 00140DF8 7000013C */  lui        $at, %hi(D_006FE689)
-    /* 40F7C 00140DFC 89E62890 */  lbu        $t0, %lo(D_006FE689)($at)
+    /* 40F78 00140DF8 7000013C */  lui        $at, %hi(TheCamera + 0x59)
+    /* 40F7C 00140DFC 89E62890 */  lbu        $t0, %lo(TheCamera + 0x59)($at)
     /* 40F80 00140E00 0040023C */  lui        $v0, (0x40000000 >> 16)
     /* 40F84 00140E04 00008244 */  mtc1       $v0, $f0
-    /* 40F88 00140E08 7000073C */  lui        $a3, %hi(D_006FE8AC)
-    /* 40F8C 00140E0C 7000033C */  lui        $v1, %hi(D_006FE8B0)
-    /* 40F90 00140E10 ACE8E724 */  addiu      $a3, $a3, %lo(D_006FE8AC)
-    /* 40F94 00140E14 B0E86324 */  addiu      $v1, $v1, %lo(D_006FE8B0)
+    /* 40F88 00140E08 7000073C */  lui        $a3, %hi(TheCamera + 0x27C)
+    /* 40F8C 00140E0C 7000033C */  lui        $v1, %hi(TheCamera + 0x280)
+    /* 40F90 00140E10 ACE8E724 */  addiu      $a3, $a3, %lo(TheCamera + 0x27C)
+    /* 40F94 00140E14 B0E86324 */  addiu      $v1, $v1, %lo(TheCamera + 0x280)
     /* 40F98 00140E18 2D280000 */  daddu      $a1, $zero, $zero
     /* 40F9C 00140E1C 82030146 */  mul.s      $f14, $f0, $f1
     /* 40FA0 00140E20 C0100800 */  sll        $v0, $t0, 3

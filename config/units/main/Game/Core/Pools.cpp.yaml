@@ -63,6 +63,21 @@ matched:
 - __ct__48CPool_LT_18CPtrNodeDoubleLink_CM_18CPtrNodeDoubleLink_GT_FiPCc
 - __ct__48CPool_LT_18CPtrNodeSingleLink_CM_18CPtrNodeSingleLink_GT_FiPCc
 - __ct__59CPool_LT_14CTaskAllocator_CM_33CTaskAllocatorPlayerCommandAttack_GT_FiPCc
+- ms_pBuildingPool__6CPools
+- ms_pColModelPool__6CPools
+- ms_pDummyPool__6CPools
+- ms_pEntryInfoNodePool__6CPools
+- ms_pEventPool__6CPools
+- ms_pNodeRoutePool__6CPools
+- ms_pObjectPool__6CPools
+- ms_pPatrolRoutePool__6CPools
+- ms_pPedPool__6CPools
+- ms_pPointRoutePool__6CPools
+- ms_pPtrNodeDoubleLinkPool__6CPools
+- ms_pPtrNodeSingleLinkPool__6CPools
+- ms_pTaskAllocatorPool__6CPools
+- ms_pTaskPool__6CPools
+- ms_pVehiclePool__6CPools
 constants:
   CheckPoolsEmpty__6CPoolsFv+0xc4: 0x005FA660
   CheckPoolsEmpty__6CPoolsFv+0xec: 0x005FA690

@@ -51,6 +51,15 @@ matched:
 - __ct__5CBikeFiUc
 - __dt__5CBikeFv
 - __sinit_Bike.cpp
+- fBikeBurstFallSpeed
+- fBikeBurstFallSpeedPlayer
+- fBikeBurstForceMult
+- vecBmxHandleBarPos
+- vecChopperHandleBarPos
+- vecMtbHandleBarPos
+- vecTestResistance
+- vecTweakHandleBarPos
+- vecTweakHandleBarPos2
 constants:
   DoBurstAndSoftGroundRatios__5CBikeFv+0x44: 0x006678E4
   GetComponentWorldPosition__5CBikeFiR7CVector+0x68: 0x00600230

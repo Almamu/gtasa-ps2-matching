@@ -22,5 +22,7 @@ matched:
 - __ct__17CEventGlobalGroupFv
 - __dt__11CEventGroupFv
 - __dt__17CEventGlobalGroupFv
+- __vt__11CEventGroup
+- __vt__17CEventGlobalGroup
 constants:
   GetEventGlobalGroup__Fv+0x8: 0x0066C4F0

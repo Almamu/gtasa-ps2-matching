@@ -1,6 +1,8 @@
 src: src/Game/Task/TaskCarAccessories.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- BMX_PUSHOFF_FORCE_MULT
+- BMX_PUSHOFF_START_FRAME
 - CheckDoorsFreeOfPeds__37CTaskSimpleCarWaitForDoorNotToBeInUseFRC8CVehicleiRbRb
 - Clone__19CTaskSimpleCarAlignCFv
 - Clone__19CTaskSimpleCarGetInCFv
@@ -263,6 +265,10 @@ matched:
 - __dt__39CTaskSimpleCarOpenLockedDoorFromOutsideFv
 - __dt__41CTaskComplexCarSlowBeDraggedOutAndStandUpFv
 - __dt__48CTaskSimpleCarGoToPointNearDoorUntilDoorNotInUseFv
+- ms_fMaxSeekDistance__36CTaskComplexGoToCarDoorAndStandStill
+- ms_fSlowDownDistance__36CTaskComplexGoToCarDoorAndStandStill
+- ms_fTargetRadius__36CTaskComplexGoToCarDoorAndStandStill
+- ms_iMaxSeekTime__36CTaskComplexGoToCarDoorAndStandStill
 constants:
   ControlSubTask__33CTaskComplexGoToBoatSteeringWheelFP4CPed+0xf8: 0x006636CC
   ControlSubTask__36CTaskComplexGoToCarDoorAndStandStillFP4CPed+0x1e4: 0x006636A0

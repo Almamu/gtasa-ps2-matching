@@ -160,7 +160,7 @@ CAnimManager::AnimDescriptor aStdAnimDescs[] = {
     {ANIM_STD_HANDSCOWER, 0x58},
     {ANIM_STD_PARTIAL_FUCKU, 0x41c},
     {ANIM_STD_PHONE_IN, 0x18},
-    {ANIM_STD_PHONE_OUT, 0x418},
+    {ANIM_STD_PHONE_OUT, 0x18}, // the PS2's, without the PC's 0x400 (5ef1a4)
     {ANIM_STD_PHONE_TALK, 0x416},
     {ANIM_STD_SEAT_DOWN, 0x1c},
     {ANIM_STD_SEAT_UP, 0x1c},

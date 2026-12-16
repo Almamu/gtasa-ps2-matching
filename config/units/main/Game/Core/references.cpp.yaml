@@ -8,3 +8,5 @@ matched:
 - RegisterReference__7CEntityFPP7CEntity
 - RemoveReferencesToPlayer__11CReferencesFv
 - ResolveReferences__7CEntityFv
+- aRefs__11CReferences
+- pEmptyList__11CReferences

@@ -15,6 +15,7 @@ matched:
 - CustomPipeMaterialSetup__24CCustomCarEnvMapPipelineFP10RpMaterialPv
 - Initialise__14CCarFXRendererFv
 - IsCCPCPipelineAttached__14CCarFXRendererFP8RpAtomic
+- MatPipeline__24CCustomCarEnvMapPipeline
 - SetCarFxVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP11CarFxVertex
 constants:
   CreatePipe__24CCustomCarEnvMapPipelineFv+0x38: 0x0066C7F0

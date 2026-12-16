@@ -67,17 +67,17 @@ glabel Load__17FxInterpInfo255_cFi
     /* E044 0089B9C4 08006016 */  bnez       $s3, .L0089B9E8
     /* E048 0089B9C8 050082A2 */   sb        $v0, 0x5($s4)
     /* E04C 0089B9CC 05008282 */  lb         $v0, 0x5($s4)
-    /* E050 0089B9D0 8400043C */  lui        $a0, %hi(D_0083E6E8)
-    /* E054 0089B9D4 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
+    /* E050 0089B9D0 8400043C */  lui        $a0, %hi(D_83E6E8)
+    /* E054 0089B9D4 E8E68424 */  addiu      $a0, $a0, %lo(D_83E6E8)
     /* E058 0089B9D8 02000624 */  addiu      $a2, $zero, 0x2
     /* E05C 0089B9DC 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* E060 0089B9E0 40280200 */   sll       $a1, $v0, 1
     /* E064 0089B9E4 080082AE */  sw         $v0, 0x8($s4)
   .L0089B9E8:
     /* E068 0089B9E8 05008282 */  lb         $v0, 0x5($s4)
-    /* E06C 0089B9EC 8400043C */  lui        $a0, %hi(D_0083E6E8)
+    /* E06C 0089B9EC 8400043C */  lui        $a0, %hi(D_83E6E8)
     /* E070 0089B9F0 02000624 */  addiu      $a2, $zero, 0x2
-    /* E074 0089B9F4 E8E68424 */  addiu      $a0, $a0, %lo(D_0083E6E8)
+    /* E074 0089B9F4 E8E68424 */  addiu      $a0, $a0, %lo(D_83E6E8)
     /* E078 0089B9F8 74ED130C */  jal        GetMem__14FxMemoryPool_cFii
     /* E07C 0089B9FC 40280200 */   sll       $a1, $v0, 1
     /* E080 0089BA00 0C00838E */  lw         $v1, 0xC($s4)

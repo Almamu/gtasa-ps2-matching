@@ -28,6 +28,8 @@ matched:
 - __ct__5CFireFv
 - __dt__5CFireFv
 - __sinit_Fire.cpp
+- gFireManager
+- m_aFireStatus__13CCreepingFire
 constants:
   CreateFxSysForStrength__5CFireFP5RwV3dP11RwMatrixTag+0x60: 0x00666D70
   CreateFxSysForStrength__5CFireFP5RwV3dP11RwMatrixTag+0x90: 0x005FE8F0

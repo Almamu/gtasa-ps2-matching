@@ -203,8 +203,8 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C0AA0 001C0920 0D000224 */  addiu      $v0, $zero, 0xD
     /* C0AA4 001C0924 0C06A2AF */  sw         $v0, 0x60C($sp)
   .L001C0928:
-    /* C0AA8 001C0928 7000013C */  lui        $at, %hi(D_006FEFC8)
-    /* C0AAC 001C092C C8EF21C4 */  lwc1       $f1, %lo(D_006FEFC8)($at)
+    /* C0AA8 001C0928 7000013C */  lui        $at, %hi(TheCamera + 0x998)
+    /* C0AAC 001C092C C8EF21C4 */  lwc1       $f1, %lo(TheCamera + 0x998)($at)
     /* C0AB0 001C0930 66BF023C */  lui        $v0, (0xBF666666 >> 16)
     /* C0AB4 001C0934 66664234 */  ori        $v0, $v0, (0xBF666666 & 0xFFFF)
     /* C0AB8 001C0938 00008244 */  mtc1       $v0, $f0
@@ -332,13 +332,13 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C0C80 001C0B00 2D800000 */   daddu     $s0, $zero, $zero
     /* C0C84 001C0B04 00000000 */  nop
   .L001C0B08:
-    /* C0C88 001C0B08 7000013C */  lui        $at, %hi(D_006FE70C)
-    /* C0C8C 001C0B0C 0CE736C4 */  lwc1       $f22, %lo(D_006FE70C)($at)
+    /* C0C88 001C0B08 7000013C */  lui        $at, %hi(TheCamera + 0xDC)
+    /* C0C8C 001C0B0C 0CE736C4 */  lwc1       $f22, %lo(TheCamera + 0xDC)($at)
     /* C0C90 001C0B10 4809828F */  lw         $v0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* C0C94 001C0B14 01000324 */  addiu      $v1, $zero, 0x1
-    /* C0C98 001C0B18 7000013C */  lui        $at, %hi(D_006FE710)
+    /* C0C98 001C0B18 7000013C */  lui        $at, %hi(TheCamera + 0xE0)
     /* C0C9C 001C0B1C 01004230 */  andi       $v0, $v0, 0x1
-    /* C0CA0 001C0B20 10E735C4 */  lwc1       $f21, %lo(D_006FE710)($at)
+    /* C0CA0 001C0B20 10E735C4 */  lwc1       $f21, %lo(TheCamera + 0xE0)($at)
     /* C0CA4 001C0B24 0C004310 */  beq        $v0, $v1, .L001C0B58
     /* C0CA8 001C0B28 01000464 */   daddiu    $a0, $zero, 0x1
     /* C0CAC 001C0B2C 04004010 */  beqz       $v0, .L001C0B40
@@ -361,13 +361,13 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C0CE8 001C0B68 2D800000 */   daddu     $s0, $zero, $zero
     /* C0CEC 001C0B6C 00000000 */  nop
   .L001C0B70:
-    /* C0CF0 001C0B70 7000013C */  lui        $at, %hi(D_006FE70C)
-    /* C0CF4 001C0B74 0CE736C4 */  lwc1       $f22, %lo(D_006FE70C)($at)
+    /* C0CF0 001C0B70 7000013C */  lui        $at, %hi(TheCamera + 0xDC)
+    /* C0CF4 001C0B74 0CE736C4 */  lwc1       $f22, %lo(TheCamera + 0xDC)($at)
     /* C0CF8 001C0B78 4809828F */  lw         $v0, %gp_rel(m_FrameCounter__6CTimer)($gp)
     /* C0CFC 001C0B7C 01000324 */  addiu      $v1, $zero, 0x1
-    /* C0D00 001C0B80 7000013C */  lui        $at, %hi(D_006FE710)
+    /* C0D00 001C0B80 7000013C */  lui        $at, %hi(TheCamera + 0xE0)
     /* C0D04 001C0B84 01004230 */  andi       $v0, $v0, 0x1
-    /* C0D08 001C0B88 10E735C4 */  lwc1       $f21, %lo(D_006FE710)($at)
+    /* C0D08 001C0B88 10E735C4 */  lwc1       $f21, %lo(TheCamera + 0xE0)($at)
     /* C0D0C 001C0B8C 0C004310 */  beq        $v0, $v1, .L001C0BC0
     /* C0D10 001C0B90 01000464 */   daddiu    $a0, $zero, 0x1
     /* C0D14 001C0B94 04004010 */  beqz       $v0, .L001C0BA8
@@ -399,8 +399,8 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C0D70 001C0BF0 00000000 */   nop
     /* C0D74 001C0BF4 01001264 */  daddiu     $s2, $zero, 0x1
   .L001C0BF8:
-    /* C0D78 001C0BF8 7000013C */  lui        $at, %hi(D_006FE724)
-    /* C0D7C 001C0BFC 24E720C4 */  lwc1       $f0, %lo(D_006FE724)($at)
+    /* C0D78 001C0BF8 7000013C */  lui        $at, %hi(TheCamera + 0xF4)
+    /* C0D7C 001C0BFC 24E720C4 */  lwc1       $f0, %lo(TheCamera + 0xF4)($at)
     /* C0D80 001C0C00 2B101200 */  sltu       $v0, $zero, $s2
     /* C0D84 001C0C04 01004A38 */  xori       $t2, $v0, 0x1
     /* C0D88 001C0C08 2D280002 */  daddu      $a1, $s0, $zero
@@ -420,10 +420,10 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C0DC0 001C0C40 86A30046 */   mov.s     $f14, $f20
     /* C0DC4 001C0C44 3A0F4010 */  beqz       $v0, .L001C4930
     /* C0DC8 001C0C48 1006A327 */   addiu     $v1, $sp, 0x610
-    /* C0DCC 001C0C4C 6A00023C */  lui        $v0, %hi(D_006A6A84)
+    /* C0DCC 001C0C4C 6A00023C */  lui        $v0, %hi(ThePaths + 0x804)
     /* C0DD0 001C0C50 000060C4 */  lwc1       $f0, 0x0($v1)
     /* C0DD4 001C0C54 F405A527 */  addiu      $a1, $sp, 0x5F4
-    /* C0DD8 001C0C58 846A4224 */  addiu      $v0, $v0, %lo(D_006A6A84)
+    /* C0DD8 001C0C58 846A4224 */  addiu      $v0, $v0, %lo(ThePaths + 0x804)
     /* C0DDC 001C0C5C 1406A827 */  addiu      $t0, $sp, 0x614
     /* C0DE0 001C0C60 F805A427 */  addiu      $a0, $sp, 0x5F8
     /* C0DE4 001C0C64 0000A0E4 */  swc1       $f0, 0x0($a1)
@@ -494,9 +494,9 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C0EE0 001C0D60 E805A227 */  addiu      $v0, $sp, 0x5E8
     /* C0EE4 001C0D64 000060C4 */  lwc1       $f0, 0x0($v1)
     /* C0EE8 001C0D68 000040E4 */  swc1       $f0, 0x0($v0)
-    /* C0EEC 001C0D6C 6A00033C */  lui        $v1, %hi(D_006A6A84)
+    /* C0EEC 001C0D6C 6A00033C */  lui        $v1, %hi(ThePaths + 0x804)
     /* C0EF0 001C0D70 EA05A597 */  lhu        $a1, 0x5EA($sp)
-    /* C0EF4 001C0D74 846A6324 */  addiu      $v1, $v1, %lo(D_006A6A84)
+    /* C0EF4 001C0D74 846A6324 */  addiu      $v1, $v1, %lo(ThePaths + 0x804)
     /* C0EF8 001C0D78 E805A497 */  lhu        $a0, 0x5E8($sp)
     /* C0EFC 001C0D7C C0100500 */  sll        $v0, $a1, 3
     /* C0F00 001C0D80 80200400 */  sll        $a0, $a0, 2
@@ -520,9 +520,9 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C0F48 001C0DC8 0C06A2AF */  sw         $v0, 0x60C($sp)
     /* C0F4C 001C0DCC 5C030264 */  daddiu     $v0, $zero, 0x35C
     /* C0F50 001C0DD0 21185400 */  addu       $v1, $v0, $s4
-    /* C0F54 001C0DD4 7C00023C */  lui        $v0, %hi(D_007C3D76)
+    /* C0F54 001C0DD4 7C00023C */  lui        $v0, %hi(ms_aInfoForModel__10CStreaming + 0x6)
     /* C0F58 001C0DD8 80180300 */  sll        $v1, $v1, 2
-    /* C0F5C 001C0DDC 763D4224 */  addiu      $v0, $v0, %lo(D_007C3D76)
+    /* C0F5C 001C0DDC 763D4224 */  addiu      $v0, $v0, %lo(ms_aInfoForModel__10CStreaming + 0x6)
     /* C0F60 001C0DE0 21104300 */  addu       $v0, $v0, $v1
     /* C0F64 001C0DE4 00004290 */  lbu        $v0, 0x0($v0)
     /* C0F68 001C0DE8 07004230 */  andi       $v0, $v0, 0x7
@@ -540,9 +540,9 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C0F94 001C0E14 FFFF0324 */  addiu      $v1, $zero, -0x1
     /* C0F98 001C0E18 0B008312 */  beq        $s4, $v1, .L001C0E48
     /* C0F9C 001C0E1C 40181400 */   sll       $v1, $s4, 1
-    /* C0FA0 001C0E20 7C00043C */  lui        $a0, %hi(D_007C3D76)
+    /* C0FA0 001C0E20 7C00043C */  lui        $a0, %hi(ms_aInfoForModel__10CStreaming + 0x6)
     /* C0FA4 001C0E24 21287400 */  addu       $a1, $v1, $s4
-    /* C0FA8 001C0E28 763D8424 */  addiu      $a0, $a0, %lo(D_007C3D76)
+    /* C0FA8 001C0E28 763D8424 */  addiu      $a0, $a0, %lo(ms_aInfoForModel__10CStreaming + 0x6)
     /* C0FAC 001C0E2C 80280500 */  sll        $a1, $a1, 2
     /* C0FB0 001C0E30 01000324 */  addiu      $v1, $zero, 0x1
     /* C0FB4 001C0E34 21208500 */  addu       $a0, $a0, $a1
@@ -578,16 +578,16 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C101C 001C0E9C 1E06A387 */  lh         $v1, 0x61E($sp)
     /* C1020 001C0EA0 A30E6014 */  bnez       $v1, .L001C4930
     /* C1024 001C0EA4 FFFF0334 */   ori       $v1, $zero, 0xFFFF
-    /* C1028 001C0EA8 6A000C3C */  lui        $t4, %hi(D_006A6CC4)
+    /* C1028 001C0EA8 6A000C3C */  lui        $t4, %hi(ThePaths + 0xA44)
     /* C102C 001C0EAC 0006A3A7 */  sh         $v1, 0x600($sp)
-    /* C1030 001C0EB0 6A00053C */  lui        $a1, %hi(D_006A6A84)
+    /* C1030 001C0EB0 6A00053C */  lui        $a1, %hi(ThePaths + 0x804)
     /* C1034 001C0EB4 2D480000 */  daddu      $t1, $zero, $zero
     /* C1038 001C0EB8 3405A327 */  addiu      $v1, $sp, 0x534
-    /* C103C 001C0EBC C46C8C25 */  addiu      $t4, $t4, %lo(D_006A6CC4)
+    /* C103C 001C0EBC C46C8C25 */  addiu      $t4, $t4, %lo(ThePaths + 0xA44)
     /* C1040 001C0EC0 1406A727 */  addiu      $a3, $sp, 0x614
     /* C1044 001C0EC4 E405A627 */  addiu      $a2, $sp, 0x5E4
     /* C1048 001C0EC8 05000010 */  b          .L001C0EE0
-    /* C104C 001C0ECC 846AA524 */   addiu     $a1, $a1, %lo(D_006A6A84)
+    /* C104C 001C0ECC 846AA524 */   addiu     $a1, $a1, %lo(ThePaths + 0x804)
   .L001C0ED0:
     /* C1050 001C0ED0 01002425 */  addiu      $a0, $t1, 0x1
     /* C1054 001C0ED4 3C4C0400 */  dsll32     $t1, $a0, 16
@@ -648,13 +648,13 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C1124 001C0FA4 000060C4 */  lwc1       $f0, 0x0($v1)
     /* C1128 001C0FA8 3005A427 */  addiu      $a0, $sp, 0x530
     /* C112C 001C0FAC 3C440900 */  dsll32     $t0, $t1, 16
-    /* C1130 001C0FB0 6A000A3C */  lui        $t2, %hi(D_006A6A84)
-    /* C1134 001C0FB4 6A00053C */  lui        $a1, %hi(D_006A7024)
-    /* C1138 001C0FB8 6A00063C */  lui        $a2, %hi(D_006A6BA4)
-    /* C113C 001C0FBC 846A4A25 */  addiu      $t2, $t2, %lo(D_006A6A84)
-    /* C1140 001C0FC0 2470A524 */  addiu      $a1, $a1, %lo(D_006A7024)
+    /* C1130 001C0FB0 6A000A3C */  lui        $t2, %hi(ThePaths + 0x804)
+    /* C1134 001C0FB4 6A00053C */  lui        $a1, %hi(ThePaths + 0xDA4)
+    /* C1138 001C0FB8 6A00063C */  lui        $a2, %hi(ThePaths + 0x924)
+    /* C113C 001C0FBC 846A4A25 */  addiu      $t2, $t2, %lo(ThePaths + 0x804)
+    /* C1140 001C0FC0 2470A524 */  addiu      $a1, $a1, %lo(ThePaths + 0xDA4)
     /* C1144 001C0FC4 3F440800 */  dsra32     $t0, $t0, 16
-    /* C1148 001C0FC8 A46BC624 */  addiu      $a2, $a2, %lo(D_006A6BA4)
+    /* C1148 001C0FC8 A46BC624 */  addiu      $a2, $a2, %lo(ThePaths + 0x924)
     /* C114C 001C0FCC 000080E4 */  swc1       $f0, 0x0($a0)
     /* C1150 001C0FD0 3205AC97 */  lhu        $t4, 0x532($sp)
     /* C1154 001C0FD4 3005AB97 */  lhu        $t3, 0x530($sp)
@@ -700,8 +700,8 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C11F0 001C1070 13006010 */  beqz       $v1, .L001C10C0
     /* C11F4 001C1074 00000000 */   nop
     /* C11F8 001C1078 0006A397 */  lhu        $v1, 0x600($sp)
-    /* C11FC 001C107C 6A00043C */  lui        $a0, %hi(D_006A6BA4)
-    /* C1200 001C1080 A46B8424 */  addiu      $a0, $a0, %lo(D_006A6BA4)
+    /* C11FC 001C107C 6A00043C */  lui        $a0, %hi(ThePaths + 0x924)
+    /* C1200 001C1080 A46B8424 */  addiu      $a0, $a0, %lo(ThePaths + 0x924)
     /* C1204 001C1084 FF036630 */  andi       $a2, $v1, 0x3FF
     /* C1208 001C1088 831A0300 */  sra        $v1, $v1, 10
     /* C120C 001C108C 80280300 */  sll        $a1, $v1, 2
@@ -719,8 +719,8 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C123C 001C10BC 00000000 */  nop
   .L001C10C0:
     /* C1240 001C10C0 0006A397 */  lhu        $v1, 0x600($sp)
-    /* C1244 001C10C4 6A00043C */  lui        $a0, %hi(D_006A6BA4)
-    /* C1248 001C10C8 A46B8424 */  addiu      $a0, $a0, %lo(D_006A6BA4)
+    /* C1244 001C10C4 6A00043C */  lui        $a0, %hi(ThePaths + 0x924)
+    /* C1248 001C10C8 A46B8424 */  addiu      $a0, $a0, %lo(ThePaths + 0x924)
     /* C124C 001C10CC FF036630 */  andi       $a2, $v1, 0x3FF
     /* C1250 001C10D0 831A0300 */  sra        $v1, $v1, 10
     /* C1254 001C10D4 80280300 */  sll        $a1, $v1, 2
@@ -1238,8 +1238,8 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C19AC 001C182C 00000344 */  mfc1       $v1, $f0
     /* C19B0 001C1830 00000000 */  nop
     /* C19B4 001C1834 04006010 */  beqz       $v1, .L001C1848
-    /* C19B8 001C1838 8900013C */   lui       $at, %hi(D_0088D81F)
-    /* C19BC 001C183C 1FD82390 */  lbu        $v1, %lo(D_0088D81F)($at)
+    /* C19B8 001C1838 8900013C */   lui       $at, %hi(m_aCheatsActive__6CCheat + 0x1F)
+    /* C19BC 001C183C 1FD82390 */  lbu        $v1, %lo(m_aCheatsActive__6CCheat + 0x1F)($at)
     /* C19C0 001C1840 05006010 */  beqz       $v1, .L001C1858
     /* C19C4 001C1844 00000000 */   nop
   .L001C1848:
@@ -1255,8 +1255,8 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C19E8 001C1868 803F033C */  lui        $v1, (0x3F800000 >> 16)
     /* C19EC 001C186C 00108344 */  mtc1       $v1, $f2
     /* C19F0 001C1870 003E123C */  lui        $s2, (0x3E000000 >> 16)
-    /* C19F4 001C1874 6A000C3C */  lui        $t4, %hi(D_006A6A84)
-    /* C19F8 001C1878 6A00093C */  lui        $t1, %hi(D_006A6A84)
+    /* C19F4 001C1874 6A000C3C */  lui        $t4, %hi(ThePaths + 0x804)
+    /* C19F8 001C1878 6A00093C */  lui        $t1, %hi(ThePaths + 0x804)
     /* C19FC 001C187C 003F033C */  lui        $v1, (0x3F000000 >> 16)
     /* C1A00 001C1880 8088E724 */  addiu      $a3, $a3, %lo(ms_modelInfoPtrs__10CModelInfo)
     /* C1A04 001C1884 3C440400 */  dsll32     $t0, $a0, 16
@@ -1268,19 +1268,19 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C1A1C 001C189C 80300600 */  sll        $a2, $a2, 2
     /* C1A20 001C18A0 2138E800 */  addu       $a3, $a3, $t0
     /* C1A24 001C18A4 2128A600 */  addu       $a1, $a1, $a2
-    /* C1A28 001C18A8 6A00043C */  lui        $a0, %hi(D_006A6A84)
+    /* C1A28 001C18A8 6A00043C */  lui        $a0, %hi(ThePaths + 0x804)
     /* C1A2C 001C18AC 0000E68C */  lw         $a2, 0x0($a3)
     /* C1A30 001C18B0 00088344 */  mtc1       $v1, $f1
-    /* C1A34 001C18B4 846A8424 */  addiu      $a0, $a0, %lo(D_006A6A84)
+    /* C1A34 001C18B4 846A8424 */  addiu      $a0, $a0, %lo(ThePaths + 0x804)
     /* C1A38 001C18B8 1006AE27 */  addiu      $t6, $sp, 0x610
     /* C1A3C 001C18BC 1406A327 */  addiu      $v1, $sp, 0x614
     /* C1A40 001C18C0 DC05AD27 */  addiu      $t5, $sp, 0x5DC
     /* C1A44 001C18C4 000060C4 */  lwc1       $f0, 0x0($v1)
-    /* C1A48 001C18C8 846A8C25 */  addiu      $t4, $t4, %lo(D_006A6A84)
+    /* C1A48 001C18C8 846A8C25 */  addiu      $t4, $t4, %lo(ThePaths + 0x804)
     /* C1A4C 001C18CC 00689244 */  mtc1       $s2, $f13
     /* C1A50 001C18D0 1406AB27 */  addiu      $t3, $sp, 0x614
     /* C1A54 001C18D4 D805AA27 */  addiu      $t2, $sp, 0x5D8
-    /* C1A58 001C18D8 846A2925 */  addiu      $t1, $t1, %lo(D_006A6A84)
+    /* C1A58 001C18D8 846A2925 */  addiu      $t1, $t1, %lo(ThePaths + 0x804)
     /* C1A5C 001C18DC 0000A78C */  lw         $a3, 0x0($a1)
     /* C1A60 001C18E0 1006B827 */  addiu      $t8, $sp, 0x610
     /* C1A64 001C18E4 1400C88C */  lw         $t0, 0x14($a2)
@@ -1298,21 +1298,21 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C1A94 001C1914 003E053C */  lui        $a1, (0x3E000000 >> 16)
     /* C1A98 001C1918 0C00E624 */  addiu      $a2, $a3, 0xC
     /* C1A9C 001C191C 00B08544 */  mtc1       $a1, $f22
-    /* C1AA0 001C1920 6A00073C */  lui        $a3, %hi(D_006A6A84)
+    /* C1AA0 001C1920 6A00073C */  lui        $a3, %hi(ThePaths + 0x804)
     /* C1AA4 001C1924 0400C4C4 */  lwc1       $f4, 0x4($a2)
-    /* C1AA8 001C1928 846AE724 */  addiu      $a3, $a3, %lo(D_006A6A84)
+    /* C1AA8 001C1928 846AE724 */  addiu      $a3, $a3, %lo(ThePaths + 0x804)
     /* C1AAC 001C192C 003E053C */  lui        $a1, (0x3E000000 >> 16)
     /* C1AB0 001C1930 00B88544 */  mtc1       $a1, $f23
-    /* C1AB4 001C1934 6A00083C */  lui        $t0, %hi(D_006A6A84)
+    /* C1AB4 001C1934 6A00083C */  lui        $t0, %hi(ThePaths + 0x804)
     /* C1AB8 001C1938 003E053C */  lui        $a1, (0x3E000000 >> 16)
-    /* C1ABC 001C193C 846A0825 */  addiu      $t0, $t0, %lo(D_006A6A84)
+    /* C1ABC 001C193C 846A0825 */  addiu      $t0, $t0, %lo(ThePaths + 0x804)
     /* C1AC0 001C1940 00988544 */  mtc1       $a1, $f19
     /* C1AC4 001C1944 000060E4 */  swc1       $f0, 0x0($v1)
-    /* C1AC8 001C1948 6A00063C */  lui        $a2, %hi(D_006A6A84)
+    /* C1AC8 001C1948 6A00063C */  lui        $a2, %hi(ThePaths + 0x804)
     /* C1ACC 001C194C 003E053C */  lui        $a1, (0x3E000000 >> 16)
     /* C1AD0 001C1950 E005A397 */  lhu        $v1, 0x5E0($sp)
     /* C1AD4 001C1954 00A08544 */  mtc1       $a1, $f20
-    /* C1AD8 001C1958 846AC624 */  addiu      $a2, $a2, %lo(D_006A6A84)
+    /* C1AD8 001C1958 846AC624 */  addiu      $a2, $a2, %lo(ThePaths + 0x804)
     /* C1ADC 001C195C 01200346 */  sub.s      $f0, $f4, $f3
     /* C1AE0 001C1960 003E053C */  lui        $a1, (0x3E000000 >> 16)
     /* C1AE4 001C1964 00908544 */  mtc1       $a1, $f18
@@ -1333,8 +1333,8 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C1B20 001C19A0 21208500 */  addu       $a0, $a0, $a1
     /* C1B24 001C19A4 00008F8C */  lw         $t7, 0x0($a0)
     /* C1B28 001C19A8 80180300 */  sll        $v1, $v1, 2
-    /* C1B2C 001C19AC 6A00053C */  lui        $a1, %hi(D_006A6A84)
-    /* C1B30 001C19B0 846AA524 */  addiu      $a1, $a1, %lo(D_006A6A84)
+    /* C1B2C 001C19AC 6A00053C */  lui        $a1, %hi(ThePaths + 0x804)
+    /* C1B30 001C19B0 846AA524 */  addiu      $a1, $a1, %lo(ThePaths + 0x804)
     /* C1B34 001C19B4 003E043C */  lui        $a0, (0x3E000000 >> 16)
     /* C1B38 001C19B8 00708444 */  mtc1       $a0, $f14
     /* C1B3C 001C19BC 2120E301 */  addu       $a0, $t7, $v1
@@ -1349,14 +1349,14 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C1B60 001C19E0 003E033C */  lui        $v1, (0x3E000000 >> 16)
     /* C1B64 001C19E4 00D09244 */  mtc1       $s2, $f26
     /* C1B68 001C19E8 00C08F44 */  mtc1       $t7, $f24
-    /* C1B6C 001C19EC 6A00043C */  lui        $a0, %hi(D_006A6A84)
+    /* C1B6C 001C19EC 6A00043C */  lui        $a0, %hi(ThePaths + 0x804)
     /* C1B70 001C19F0 00588344 */  mtc1       $v1, $f11
     /* C1B74 001C19F4 003E143C */  lui        $s4, (0x3E000000 >> 16)
     /* C1B78 001C19F8 20E78046 */  cvt.s.w    $f28, $f28
     /* C1B7C 001C19FC 003F0F3C */  lui        $t7, (0x3F000000 >> 16)
     /* C1B80 001C1A00 003E033C */  lui        $v1, (0x3E000000 >> 16)
     /* C1B84 001C1A04 003E123C */  lui        $s2, (0x3E000000 >> 16)
-    /* C1B88 001C1A08 846A8424 */  addiu      $a0, $a0, %lo(D_006A6A84)
+    /* C1B88 001C1A08 846A8424 */  addiu      $a0, $a0, %lo(ThePaths + 0x804)
     /* C1B8C 001C1A0C A0D68046 */  cvt.s.w    $f26, $f26
     /* C1B90 001C1A10 20C68046 */  cvt.s.w    $f24, $f24
     /* C1B94 001C1A14 00308344 */  mtc1       $v1, $f6
@@ -1668,8 +1668,8 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
   .L001C1EB8:
     /* C2038 001C1EB8 1606A797 */  lhu        $a3, 0x616($sp)
     /* C203C 001C1EBC 1406A697 */  lhu        $a2, 0x614($sp)
-    /* C2040 001C1EC0 6A00043C */  lui        $a0, %hi(D_006A6A84)
-    /* C2044 001C1EC4 846A8424 */  addiu      $a0, $a0, %lo(D_006A6A84)
+    /* C2040 001C1EC0 6A00043C */  lui        $a0, %hi(ThePaths + 0x804)
+    /* C2044 001C1EC4 846A8424 */  addiu      $a0, $a0, %lo(ThePaths + 0x804)
     /* C2048 001C1EC8 01000524 */  addiu      $a1, $zero, 0x1
     /* C204C 001C1ECC C0180700 */  sll        $v1, $a3, 3
     /* C2050 001C1ED0 80300600 */  sll        $a2, $a2, 2
@@ -1699,8 +1699,8 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
   .L001C1F28:
     /* C20A8 001C1F28 1406A227 */  addiu      $v0, $sp, 0x614
     /* C20AC 001C1F2C 000040C4 */  lwc1       $f0, 0x0($v0)
-    /* C20B0 001C1F30 6A00033C */  lui        $v1, %hi(D_006A6A84)
-    /* C20B4 001C1F34 846A6324 */  addiu      $v1, $v1, %lo(D_006A6A84)
+    /* C20B0 001C1F30 6A00033C */  lui        $v1, %hi(ThePaths + 0x804)
+    /* C20B4 001C1F34 846A6324 */  addiu      $v1, $v1, %lo(ThePaths + 0x804)
     /* C20B8 001C1F38 C005A227 */  addiu      $v0, $sp, 0x5C0
     /* C20BC 001C1F3C 000040E4 */  swc1       $f0, 0x0($v0)
     /* C20C0 001C1F40 C205A597 */  lhu        $a1, 0x5C2($sp)
@@ -1717,13 +1717,13 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C20EC 001C1F6C 1406A327 */  addiu      $v1, $sp, 0x614
     /* C20F0 001C1F70 000060C4 */  lwc1       $f0, 0x0($v1)
     /* C20F4 001C1F74 2C05A427 */  addiu      $a0, $sp, 0x52C
-    /* C20F8 001C1F78 6A00063C */  lui        $a2, %hi(D_006A6A84)
-    /* C20FC 001C1F7C 846AC624 */  addiu      $a2, $a2, %lo(D_006A6A84)
+    /* C20F8 001C1F78 6A00063C */  lui        $a2, %hi(ThePaths + 0x804)
+    /* C20FC 001C1F7C 846AC624 */  addiu      $a2, $a2, %lo(ThePaths + 0x804)
     /* C2100 001C1F80 0F00A530 */  andi       $a1, $a1, 0xF
     /* C2104 001C1F84 1A004500 */  div        $zero, $v0, $a1
-    /* C2108 001C1F88 6A00033C */  lui        $v1, %hi(D_006A7024)
+    /* C2108 001C1F88 6A00033C */  lui        $v1, %hi(ThePaths + 0xDA4)
     /* C210C 001C1F8C 000080E4 */  swc1       $f0, 0x0($a0)
-    /* C2110 001C1F90 24706324 */  addiu      $v1, $v1, %lo(D_006A7024)
+    /* C2110 001C1F90 24706324 */  addiu      $v1, $v1, %lo(ThePaths + 0xDA4)
     /* C2114 001C1F94 2E05A897 */  lhu        $t0, 0x52E($sp)
     /* C2118 001C1F98 2C05A797 */  lhu        $a3, 0x52C($sp)
     /* C211C 001C1F9C 1406A497 */  lhu        $a0, 0x614($sp)
@@ -1753,9 +1753,9 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C2178 001C1FF8 CBFF8310 */  beq        $a0, $v1, .L001C1F28
     /* C217C 001C1FFC 00000000 */   nop
     /* C2180 001C2000 0806A397 */  lhu        $v1, 0x608($sp)
-    /* C2184 001C2004 6A00093C */  lui        $t1, %hi(D_006A6A84)
+    /* C2184 001C2004 6A00093C */  lui        $t1, %hi(ThePaths + 0x804)
     /* C2188 001C2008 BC05A427 */  addiu      $a0, $sp, 0x5BC
-    /* C218C 001C200C 846A2925 */  addiu      $t1, $t1, %lo(D_006A6A84)
+    /* C218C 001C200C 846A2925 */  addiu      $t1, $t1, %lo(ThePaths + 0x804)
     /* C2190 001C2010 AC0363A6 */  sh         $v1, 0x3AC($s3)
     /* C2194 001C2014 AC036386 */  lh         $v1, 0x3AC($s3)
     /* C2198 001C2018 000083A4 */  sh         $v1, 0x0($a0)
@@ -1781,9 +1781,9 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C21E0 001C2060 1406A227 */  addiu      $v0, $sp, 0x614
     /* C21E4 001C2064 000040C4 */  lwc1       $f0, 0x0($v0)
     /* C21E8 001C2068 2805A427 */  addiu      $a0, $sp, 0x528
-    /* C21EC 001C206C 6A00033C */  lui        $v1, %hi(D_006A6CC4)
+    /* C21EC 001C206C 6A00033C */  lui        $v1, %hi(ThePaths + 0xA44)
     /* C21F0 001C2070 3C2C1700 */  dsll32     $a1, $s7, 16
-    /* C21F4 001C2074 C46C6324 */  addiu      $v1, $v1, %lo(D_006A6CC4)
+    /* C21F4 001C2074 C46C6324 */  addiu      $v1, $v1, %lo(ThePaths + 0xA44)
     /* C21F8 001C2078 3F2C0500 */  dsra32     $a1, $a1, 16
     /* C21FC 001C207C 000080E4 */  swc1       $f0, 0x0($a0)
     /* C2200 001C2080 2805A797 */  lhu        $a3, 0x528($sp)
@@ -1836,18 +1836,18 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C22AC 001C212C C803A227 */  addiu      $v0, $sp, 0x3C8
     /* C22B0 001C2130 003E033C */  lui        $v1, (0x3E000000 >> 16)
     /* C22B4 001C2134 C803A227 */  addiu      $v0, $sp, 0x3C8
-    /* C22B8 001C2138 6A00073C */  lui        $a3, %hi(D_006A6A84)
+    /* C22B8 001C2138 6A00073C */  lui        $a3, %hi(ThePaths + 0x804)
     /* C22BC 001C213C D803A227 */  addiu      $v0, $sp, 0x3D8
-    /* C22C0 001C2140 6A00043C */  lui        $a0, %hi(D_006A6A84)
+    /* C22C0 001C2140 6A00043C */  lui        $a0, %hi(ThePaths + 0x804)
     /* C22C4 001C2144 E804A227 */  addiu      $v0, $sp, 0x4E8
     /* C22C8 001C2148 2005A827 */  addiu      $t0, $sp, 0x520
     /* C22CC 001C214C 1406A227 */  addiu      $v0, $sp, 0x614
-    /* C22D0 001C2150 846AE724 */  addiu      $a3, $a3, %lo(D_006A6A84)
+    /* C22D0 001C2150 846AE724 */  addiu      $a3, $a3, %lo(ThePaths + 0x804)
     /* C22D4 001C2154 000040C4 */  lwc1       $f0, 0x0($v0)
     /* C22D8 001C2158 1006A627 */  addiu      $a2, $sp, 0x610
     /* C22DC 001C215C 00108344 */  mtc1       $v1, $f2
     /* C22E0 001C2160 2405A527 */  addiu      $a1, $sp, 0x524
-    /* C22E4 001C2164 846A8424 */  addiu      $a0, $a0, %lo(D_006A6A84)
+    /* C22E4 001C2164 846A8424 */  addiu      $a0, $a0, %lo(ThePaths + 0x804)
     /* C22E8 001C2168 003E033C */  lui        $v1, (0x3E000000 >> 16)
     /* C22EC 001C216C 00288344 */  mtc1       $v1, $f5
     /* C22F0 001C2170 000000E5 */  swc1       $f0, 0x0($t0)
@@ -1967,11 +1967,11 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C24B0 001C2330 003E0D3C */  lui        $t5, (0x3E000000 >> 16)
     /* C24B4 001C2334 803F023C */  lui        $v0, (0x3F800000 >> 16)
     /* C24B8 001C2338 00208D44 */  mtc1       $t5, $f4
-    /* C24BC 001C233C 6A00083C */  lui        $t0, %hi(D_006A6A84)
+    /* C24BC 001C233C 6A00083C */  lui        $t0, %hi(ThePaths + 0x804)
     /* C24C0 001C2340 00388244 */  mtc1       $v0, $f7
     /* C24C4 001C2344 003E033C */  lui        $v1, (0x3E000000 >> 16)
     /* C24C8 001C2348 00188344 */  mtc1       $v1, $f3
-    /* C24CC 001C234C 6A00053C */  lui        $a1, %hi(D_006A6BA4)
+    /* C24CC 001C234C 6A00053C */  lui        $a1, %hi(ThePaths + 0x924)
     /* C24D0 001C2350 003E023C */  lui        $v0, (0x3E000000 >> 16)
     /* C24D4 001C2354 003E0E3C */  lui        $t6, (0x3E000000 >> 16)
     /* C24D8 001C2358 100080E4 */  swc1       $f0, 0x10($a0)
@@ -1985,37 +1985,37 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C24F8 001C2378 003E023C */  lui        $v0, (0x3E000000 >> 16)
     /* C24FC 001C237C B405A927 */  addiu      $t1, $sp, 0x5B4
     /* C2500 001C2380 00108244 */  mtc1       $v0, $f2
-    /* C2504 001C2384 846A0825 */  addiu      $t0, $t0, %lo(D_006A6A84)
+    /* C2504 001C2384 846A0825 */  addiu      $t0, $t0, %lo(ThePaths + 0x804)
     /* C2508 001C2388 00088E44 */  mtc1       $t6, $f1
     /* C250C 001C238C AE036726 */  addiu      $a3, $s3, 0x3AE
     /* C2510 001C2390 140060E5 */  swc1       $f0, 0x14($t3)
     /* C2514 001C2394 003E023C */  lui        $v0, (0x3E000000 >> 16)
     /* C2518 001C2398 00008D44 */  mtc1       $t5, $f0
-    /* C251C 001C239C 6A000E3C */  lui        $t6, %hi(D_006A6BA4)
+    /* C251C 001C239C 6A000E3C */  lui        $t6, %hi(ThePaths + 0x924)
     /* C2520 001C23A0 14006B8E */  lw         $t3, 0x14($s3)
     /* C2524 001C23A4 F004A5C7 */  lwc1       $f5, 0x4F0($sp)
     /* C2528 001C23A8 003E0D3C */  lui        $t5, (0x3E000000 >> 16)
     /* C252C 001C23AC B805A627 */  addiu      $a2, $sp, 0x5B8
     /* C2530 001C23B0 00408D44 */  mtc1       $t5, $f8
-    /* C2534 001C23B4 A46BA524 */  addiu      $a1, $a1, %lo(D_006A6BA4)
+    /* C2534 001C23B4 A46BA524 */  addiu      $a1, $a1, %lo(ThePaths + 0x924)
     /* C2538 001C23B8 00508244 */  mtc1       $v0, $f10
     /* C253C 001C23BC 9C036426 */  addiu      $a0, $s3, 0x39C
     /* C2540 001C23C0 003E0D3C */  lui        $t5, (0x3E000000 >> 16)
     /* C2544 001C23C4 A803AC27 */  addiu      $t4, $sp, 0x3A8
     /* C2548 001C23C8 00308D44 */  mtc1       $t5, $f6
-    /* C254C 001C23CC 6A00023C */  lui        $v0, %hi(D_006A6A84)
+    /* C254C 001C23CC 6A00023C */  lui        $v0, %hi(ThePaths + 0x804)
     /* C2550 001C23D0 180065E5 */  swc1       $f5, 0x18($t3)
     /* C2554 001C23D4 AC05A327 */  addiu      $v1, $sp, 0x5AC
     /* C2558 001C23D8 14006D8E */  lw         $t5, 0x14($s3)
     /* C255C 001C23DC FC04B0C7 */  lwc1       $f16, 0x4FC($sp)
     /* C2560 001C23E0 00788044 */  mtc1       $zero, $f15
-    /* C2564 001C23E4 846A4224 */  addiu      $v0, $v0, %lo(D_006A6A84)
+    /* C2564 001C23E4 846A4224 */  addiu      $v0, $v0, %lo(ThePaths + 0x804)
     /* C2568 001C23E8 00708044 */  mtc1       $zero, $f14
     /* C256C 001C23EC AE037226 */  addiu      $s2, $s3, 0x3AE
     /* C2570 001C23F0 00688044 */  mtc1       $zero, $f13
     /* C2574 001C23F4 B005AF27 */  addiu      $t7, $sp, 0x5B0
     /* C2578 001C23F8 00488044 */  mtc1       $zero, $f9
-    /* C257C 001C23FC A46BCE25 */  addiu      $t6, $t6, %lo(D_006A6BA4)
+    /* C257C 001C23FC A46BCE25 */  addiu      $t6, $t6, %lo(ThePaths + 0x924)
     /* C2580 001C2400 00288044 */  mtc1       $zero, $f5
     /* C2584 001C2404 7803AB27 */  addiu      $t3, $sp, 0x378
     /* C2588 001C2408 0000B0E5 */  swc1       $f16, 0x0($t5)
@@ -2191,17 +2191,17 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C2830 001C26B0 34000146 */  c.lt.s     $f0, $f1
     /* C2834 001C26B4 BC000045 */  bc1f       .L001C29A8
     /* C2838 001C26B8 98036226 */   addiu     $v0, $s3, 0x398
-    /* C283C 001C26BC 6A000B3C */  lui        $t3, %hi(D_006A6A84)
+    /* C283C 001C26BC 6A000B3C */  lui        $t3, %hi(ThePaths + 0x804)
     /* C2840 001C26C0 00004584 */  lh         $a1, 0x0($v0)
-    /* C2844 001C26C4 6A00083C */  lui        $t0, %hi(D_006A6BA4)
+    /* C2844 001C26C4 6A00083C */  lui        $t0, %hi(ThePaths + 0x924)
     /* C2848 001C26C8 02004484 */  lh         $a0, 0x2($v0)
     /* C284C 001C26CC A405A627 */  addiu      $a2, $sp, 0x5A4
     /* C2850 001C26D0 003E033C */  lui        $v1, (0x3E000000 >> 16)
-    /* C2854 001C26D4 846A6B25 */  addiu      $t3, $t3, %lo(D_006A6A84)
+    /* C2854 001C26D4 846A6B25 */  addiu      $t3, $t3, %lo(ThePaths + 0x804)
     /* C2858 001C26D8 00588344 */  mtc1       $v1, $f11
     /* C285C 001C26DC AC036A26 */  addiu      $t2, $s3, 0x3AC
     /* C2860 001C26E0 A805A927 */  addiu      $t1, $sp, 0x5A8
-    /* C2864 001C26E4 A46B0825 */  addiu      $t0, $t0, %lo(D_006A6BA4)
+    /* C2864 001C26E4 A46B0825 */  addiu      $t0, $t0, %lo(ThePaths + 0x924)
     /* C2868 001C26E8 00288044 */  mtc1       $zero, $f5
     /* C286C 001C26EC 4803A327 */  addiu      $v1, $sp, 0x348
     /* C2870 001C26F0 98036726 */  addiu      $a3, $s3, 0x398
@@ -2214,11 +2214,11 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C288C 001C270C A605AC97 */  lhu        $t4, 0x5A6($sp)
     /* C2890 001C2710 003E023C */  lui        $v0, (0x3E000000 >> 16)
     /* C2894 001C2714 00188244 */  mtc1       $v0, $f3
-    /* C2898 001C2718 6A00053C */  lui        $a1, %hi(D_006A6A84)
+    /* C2898 001C2718 6A00053C */  lui        $a1, %hi(ThePaths + 0x804)
     /* C289C 001C271C 00388444 */  mtc1       $a0, $f7
     /* C28A0 001C2720 A005A627 */  addiu      $a2, $sp, 0x5A0
     /* C28A4 001C2724 003E023C */  lui        $v0, (0x3E000000 >> 16)
-    /* C28A8 001C2728 846AA524 */  addiu      $a1, $a1, %lo(D_006A6A84)
+    /* C28A8 001C2728 846AA524 */  addiu      $a1, $a1, %lo(ThePaths + 0x804)
     /* C28AC 001C272C 00088244 */  mtc1       $v0, $f1
     /* C28B0 001C2730 FFFFAD31 */  andi       $t5, $t5, 0xFFFF
     /* C28B4 001C2734 FFFF8E31 */  andi       $t6, $t4, 0xFFFF
@@ -2388,25 +2388,25 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C2B30 001C29B0 98036226 */  addiu      $v0, $s3, 0x398
     /* C2B34 001C29B4 003E033C */  lui        $v1, (0x3E000000 >> 16)
     /* C2B38 001C29B8 00004684 */  lh         $a2, 0x0($v0)
-    /* C2B3C 001C29BC 6A00043C */  lui        $a0, %hi(D_006A6A84)
+    /* C2B3C 001C29BC 6A00043C */  lui        $a0, %hi(ThePaths + 0x804)
     /* C2B40 001C29C0 02004584 */  lh         $a1, 0x2($v0)
     /* C2B44 001C29C4 9805A727 */  addiu      $a3, $sp, 0x598
-    /* C2B48 001C29C8 6A000A3C */  lui        $t2, %hi(D_006A6BA4)
+    /* C2B48 001C29C8 6A000A3C */  lui        $t2, %hi(ThePaths + 0x924)
     /* C2B4C 001C29CC 003E123C */  lui        $s2, (0x3E000000 >> 16)
     /* C2B50 001C29D0 00489244 */  mtc1       $s2, $f9
-    /* C2B54 001C29D4 846A8424 */  addiu      $a0, $a0, %lo(D_006A6A84)
+    /* C2B54 001C29D4 846A8424 */  addiu      $a0, $a0, %lo(ThePaths + 0x804)
     /* C2B58 001C29D8 00808344 */  mtc1       $v1, $f16
     /* C2B5C 001C29DC AE036C26 */  addiu      $t4, $s3, 0x3AE
     /* C2B60 001C29E0 003E123C */  lui        $s2, (0x3E000000 >> 16)
     /* C2B64 001C29E4 9C05AB27 */  addiu      $t3, $sp, 0x59C
     /* C2B68 001C29E8 00409244 */  mtc1       $s2, $f8
-    /* C2B6C 001C29EC A46B4A25 */  addiu      $t2, $t2, %lo(D_006A6BA4)
+    /* C2B6C 001C29EC A46B4A25 */  addiu      $t2, $t2, %lo(ThePaths + 0x924)
     /* C2B70 001C29F0 0000E6A4 */  sh         $a2, 0x0($a3)
     /* C2B74 001C29F4 003E023C */  lui        $v0, (0x3E000000 >> 16)
     /* C2B78 001C29F8 0200E5A4 */  sh         $a1, 0x2($a3)
     /* C2B7C 001C29FC 00608244 */  mtc1       $v0, $f12
     /* C2B80 001C2A00 9805A597 */  lhu        $a1, 0x598($sp)
-    /* C2B84 001C2A04 6A00073C */  lui        $a3, %hi(D_006A6A84)
+    /* C2B84 001C2A04 6A00073C */  lui        $a3, %hi(ThePaths + 0x804)
     /* C2B88 001C2A08 9A05A397 */  lhu        $v1, 0x59A($sp)
     /* C2B8C 001C2A0C 003E023C */  lui        $v0, (0x3E000000 >> 16)
     /* C2B90 001C2A10 00008244 */  mtc1       $v0, $f0
@@ -2418,7 +2418,7 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C2BA8 001C2A28 00108244 */  mtc1       $v0, $f2
     /* C2BAC 001C2A2C 9005A827 */  addiu      $t0, $sp, 0x590
     /* C2BB0 001C2A30 FFFFAD30 */  andi       $t5, $a1, 0xFFFF
-    /* C2BB4 001C2A34 846AE724 */  addiu      $a3, $a3, %lo(D_006A6A84)
+    /* C2BB4 001C2A34 846AE724 */  addiu      $a3, $a3, %lo(ThePaths + 0x804)
     /* C2BB8 001C2A38 FFFF6530 */  andi       $a1, $v1, 0xFFFF
     /* C2BBC 001C2A3C 003E023C */  lui        $v0, (0x3E000000 >> 16)
     /* C2BC0 001C2A40 80180D00 */  sll        $v1, $t5, 2
@@ -2430,11 +2430,11 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C2BD8 001C2A58 23186500 */  subu       $v1, $v1, $a1
     /* C2BDC 001C2A5C C802B427 */  addiu      $s4, $sp, 0x2C8
     /* C2BE0 001C2A60 80700300 */  sll        $t6, $v1, 2
-    /* C2BE4 001C2A64 6A00053C */  lui        $a1, %hi(D_006A6BA4)
+    /* C2BE4 001C2A64 6A00053C */  lui        $a1, %hi(ThePaths + 0x924)
     /* C2BE8 001C2A68 00708244 */  mtc1       $v0, $f14
     /* C2BEC 001C2A6C 003E033C */  lui        $v1, (0x3E000000 >> 16)
     /* C2BF0 001C2A70 00588344 */  mtc1       $v1, $f11
-    /* C2BF4 001C2A74 A46BA524 */  addiu      $a1, $a1, %lo(D_006A6BA4)
+    /* C2BF4 001C2A74 A46BA524 */  addiu      $a1, $a1, %lo(ThePaths + 0x924)
     /* C2BF8 001C2A78 003E023C */  lui        $v0, (0x3E000000 >> 16)
     /* C2BFC 001C2A7C 9802B227 */  addiu      $s2, $sp, 0x298
     /* C2C00 001C2A80 2168AE01 */  addu       $t5, $t5, $t6
@@ -2466,9 +2466,9 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C2C68 001C2AE8 00008044 */  mtc1       $zero, $f0
     /* C2C6C 001C2AEC 003E023C */  lui        $v0, (0x3E000000 >> 16)
     /* C2C70 001C2AF0 00308244 */  mtc1       $v0, $f6
-    /* C2C74 001C2AF4 6A00023C */  lui        $v0, %hi(D_006A6A84)
+    /* C2C74 001C2AF4 6A00023C */  lui        $v0, %hi(ThePaths + 0x804)
     /* C2C78 001C2AF8 00006CA5 */  sh         $t4, 0x0($t3)
-    /* C2C7C 001C2AFC 846A4224 */  addiu      $v0, $v0, %lo(D_006A6A84)
+    /* C2C7C 001C2AFC 846A4224 */  addiu      $v0, $v0, %lo(ThePaths + 0x804)
     /* C2C80 001C2B00 9C05AC97 */  lhu        $t4, 0x59C($sp)
     /* C2C84 001C2B04 E002ACC7 */  lwc1       $f12, 0x2E0($sp)
     /* C2C88 001C2B08 9C05AB97 */  lhu        $t3, 0x59C($sp)
@@ -2673,9 +2673,9 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
   .L001C2E18:
     /* C2F98 001C2E18 AC036886 */  lh         $t0, 0x3AC($s3)
     /* C2F9C 001C2E1C 8805A927 */  addiu      $t1, $sp, 0x588
-    /* C2FA0 001C2E20 6A00023C */  lui        $v0, %hi(D_006A6BA4)
+    /* C2FA0 001C2E20 6A00023C */  lui        $v0, %hi(ThePaths + 0x924)
     /* C2FA4 001C2E24 233C033C */  lui        $v1, (0x3C23D70A >> 16)
-    /* C2FA8 001C2E28 A46B4224 */  addiu      $v0, $v0, %lo(D_006A6BA4)
+    /* C2FA8 001C2E28 A46B4224 */  addiu      $v0, $v0, %lo(ThePaths + 0x924)
     /* C2FAC 001C2E2C 0AD76334 */  ori        $v1, $v1, (0x3C23D70A & 0xFFFF)
     /* C2FB0 001C2E30 8405A727 */  addiu      $a3, $sp, 0x584
     /* C2FB4 001C2E34 00108344 */  mtc1       $v1, $f2
@@ -2781,10 +2781,10 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C3144 001C2FC4 AC40023C */  lui        $v0, (0x40ACCCCD >> 16)
     /* C3148 001C2FC8 BF036582 */  lb         $a1, 0x3BF($s3)
     /* C314C 001C2FCC CDCC4234 */  ori        $v0, $v0, (0x40ACCCCD & 0xFFFF)
-    /* C3150 001C2FD0 6A00033C */  lui        $v1, %hi(D_006A6BA4)
+    /* C3150 001C2FD0 6A00033C */  lui        $v1, %hi(ThePaths + 0x924)
     /* C3154 001C2FD4 00088244 */  mtc1       $v0, $f1
     /* C3158 001C2FD8 7405A427 */  addiu      $a0, $sp, 0x574
-    /* C315C 001C2FDC A46B6324 */  addiu      $v1, $v1, %lo(D_006A6BA4)
+    /* C315C 001C2FDC A46B6324 */  addiu      $v1, $v1, %lo(ThePaths + 0x924)
     /* C3160 001C2FE0 AE036286 */  lh         $v0, 0x3AE($s3)
     /* C3164 001C2FE4 00108544 */  mtc1       $a1, $f2
     /* C3168 001C2FE8 00000000 */  nop
@@ -2825,8 +2825,8 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C31F0 001C3070 9C036486 */  lh         $a0, 0x39C($s3)
     /* C31F4 001C3074 9E036286 */  lh         $v0, 0x39E($s3)
     /* C31F8 001C3078 7005A527 */  addiu      $a1, $sp, 0x570
-    /* C31FC 001C307C 6A00033C */  lui        $v1, %hi(D_006A6A84)
-    /* C3200 001C3080 846A6324 */  addiu      $v1, $v1, %lo(D_006A6A84)
+    /* C31FC 001C307C 6A00033C */  lui        $v1, %hi(ThePaths + 0x804)
+    /* C3200 001C3080 846A6324 */  addiu      $v1, $v1, %lo(ThePaths + 0x804)
     /* C3204 001C3084 0000A4A4 */  sh         $a0, 0x0($a1)
     /* C3208 001C3088 0200A2A4 */  sh         $v0, 0x2($a1)
     /* C320C 001C308C 7205A597 */  lhu        $a1, 0x572($sp)
@@ -2862,9 +2862,9 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C327C 001C30FC DC0360C6 */  lwc1       $f0, 0x3DC($s3)
     /* C3280 001C3100 003E033C */  lui        $v1, (0x3E000000 >> 16)
     /* C3284 001C3104 00088344 */  mtc1       $v1, $f1
-    /* C3288 001C3108 6A00023C */  lui        $v0, %hi(D_006A6BA4)
+    /* C3288 001C3108 6A00023C */  lui        $v0, %hi(ThePaths + 0x924)
     /* C328C 001C310C 5005AD27 */  addiu      $t5, $sp, 0x550
-    /* C3290 001C3110 A46B4224 */  addiu      $v0, $v0, %lo(D_006A6BA4)
+    /* C3290 001C3110 A46B4224 */  addiu      $v0, $v0, %lo(ThePaths + 0x924)
     /* C3294 001C3114 233C033C */  lui        $v1, (0x3C23D70A >> 16)
     /* C3298 001C3118 5405A827 */  addiu      $t0, $sp, 0x554
     /* C329C 001C311C 0AD76334 */  ori        $v1, $v1, (0x3C23D70A & 0xFFFF)
@@ -3083,10 +3083,10 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
   .L001C3464:
     /* C35E4 001C3464 A80360C6 */  lwc1       $f0, 0x3A8($s3)
     /* C35E8 001C3468 003E033C */  lui        $v1, (0x3E000000 >> 16)
-    /* C35EC 001C346C 6A00023C */  lui        $v0, %hi(D_006A6BA4)
+    /* C35EC 001C346C 6A00023C */  lui        $v0, %hi(ThePaths + 0x924)
     /* C35F0 001C3470 4005AD27 */  addiu      $t5, $sp, 0x540
     /* C35F4 001C3474 00088344 */  mtc1       $v1, $f1
-    /* C35F8 001C3478 A46B4224 */  addiu      $v0, $v0, %lo(D_006A6BA4)
+    /* C35F8 001C3478 A46B4224 */  addiu      $v0, $v0, %lo(ThePaths + 0x924)
     /* C35FC 001C347C 4405AC27 */  addiu      $t4, $sp, 0x544
     /* C3600 001C3480 4805AB27 */  addiu      $t3, $sp, 0x548
     /* C3604 001C3484 4C05A827 */  addiu      $t0, $sp, 0x54C
@@ -3187,8 +3187,8 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C3780 001C3600 000043C4 */  lwc1       $f3, 0x0($v0)
     /* C3784 001C3604 1C05A427 */  addiu      $a0, $sp, 0x51C
     /* C3788 001C3608 00008344 */  mtc1       $v1, $f0
-    /* C378C 001C360C 6A00073C */  lui        $a3, %hi(D_006A6A84)
-    /* C3790 001C3610 846AE724 */  addiu      $a3, $a3, %lo(D_006A6A84)
+    /* C378C 001C360C 6A00073C */  lui        $a3, %hi(ThePaths + 0x804)
+    /* C3790 001C3610 846AE724 */  addiu      $a3, $a3, %lo(ThePaths + 0x804)
     /* C3794 001C3614 1406A627 */  addiu      $a2, $sp, 0x614
     /* C3798 001C3618 003E033C */  lui        $v1, (0x3E000000 >> 16)
     /* C379C 001C361C 1805A527 */  addiu      $a1, $sp, 0x518
@@ -3200,9 +3200,9 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C37B4 001C3634 003E023C */  lui        $v0, (0x3E000000 >> 16)
     /* C37B8 001C3638 1C05A897 */  lhu        $t0, 0x51C($sp)
     /* C37BC 001C363C 00208244 */  mtc1       $v0, $f4
-    /* C37C0 001C3640 6A00043C */  lui        $a0, %hi(D_006A6A84)
+    /* C37C0 001C3640 6A00043C */  lui        $a0, %hi(ThePaths + 0x804)
     /* C37C4 001C3644 003E023C */  lui        $v0, (0x3E000000 >> 16)
-    /* C37C8 001C3648 846A8424 */  addiu      $a0, $a0, %lo(D_006A6A84)
+    /* C37C8 001C3648 846A8424 */  addiu      $a0, $a0, %lo(ThePaths + 0x804)
     /* C37CC 001C364C 00088244 */  mtc1       $v0, $f1
     /* C37D0 001C3650 00288344 */  mtc1       $v1, $f5
     /* C37D4 001C3654 FFFF2931 */  andi       $t1, $t1, 0xFFFF
@@ -3291,21 +3291,21 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C3920 001C37A0 6E4E043C */  lui        $a0, (0x4E6E6B28 >> 16)
     /* C3924 001C37A4 286B8434 */  ori        $a0, $a0, (0x4E6E6B28 & 0xFFFF)
     /* C3928 001C37A8 003E063C */  lui        $a2, (0x3E000000 >> 16)
-    /* C392C 001C37AC 6A000F3C */  lui        $t7, %hi(D_006A6A84)
+    /* C392C 001C37AC 6A000F3C */  lui        $t7, %hi(ThePaths + 0x804)
     /* C3930 001C37B0 003E0D3C */  lui        $t5, (0x3E000000 >> 16)
     /* C3934 001C37B4 003E0E3C */  lui        $t6, (0x3E000000 >> 16)
     /* C3938 001C37B8 003E0C3C */  lui        $t4, (0x3E000000 >> 16)
-    /* C393C 001C37BC 6A00093C */  lui        $t1, %hi(D_006A6A84)
+    /* C393C 001C37BC 6A00093C */  lui        $t1, %hi(ThePaths + 0x804)
     /* C3940 001C37C0 003E073C */  lui        $a3, (0x3E000000 >> 16)
     /* C3944 001C37C4 003E083C */  lui        $t0, (0x3E000000 >> 16)
     /* C3948 001C37C8 B801A227 */  addiu      $v0, $sp, 0x1B8
     /* C394C 001C37CC C801A227 */  addiu      $v0, $sp, 0x1C8
     /* C3950 001C37D0 1006B427 */  addiu      $s4, $sp, 0x610
     /* C3954 001C37D4 3805B227 */  addiu      $s2, $sp, 0x538
-    /* C3958 001C37D8 846AEF25 */  addiu      $t7, $t7, %lo(D_006A6A84)
+    /* C3958 001C37D8 846AEF25 */  addiu      $t7, $t7, %lo(ThePaths + 0x804)
     /* C395C 001C37DC 1406AB27 */  addiu      $t3, $sp, 0x614
     /* C3960 001C37E0 3C05AA27 */  addiu      $t2, $sp, 0x53C
-    /* C3964 001C37E4 846A2925 */  addiu      $t1, $t1, %lo(D_006A6A84)
+    /* C3964 001C37E4 846A2925 */  addiu      $t1, $t1, %lo(ThePaths + 0x804)
     /* C3968 001C37E8 B801A327 */  addiu      $v1, $sp, 0x1B8
     /* C396C 001C37EC C801A227 */  addiu      $v0, $sp, 0x1C8
     /* C3970 001C37F0 83030F46 */  div.s      $f14, $f0, $f15
@@ -3694,8 +3694,8 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C3F18 001C3D98 1800648E */  lw         $a0, 0x18($s3)
     /* C3F1C 001C3D9C 58480A0C */  jal        SetClumpAlpha__18CVisibilityPluginsFP7RpClumpi
     /* C3F20 001C3DA0 2D280000 */   daddu     $a1, $zero, $zero
-    /* C3F24 001C3DA4 8900013C */  lui        $at, %hi(D_0088D846)
-    /* C3F28 001C3DA8 46D82290 */  lbu        $v0, %lo(D_0088D846)($at)
+    /* C3F24 001C3DA4 8900013C */  lui        $at, %hi(m_aCheatsActive__6CCheat + 0x46)
+    /* C3F28 001C3DA8 46D82290 */  lbu        $v0, %lo(m_aCheatsActive__6CCheat + 0x46)($at)
     /* C3F2C 001C3DAC 08004010 */  beqz       $v0, .L001C3DD0
     /* C3F30 001C3DB0 00000000 */   nop
     /* C3F34 001C3DB4 CC05628E */  lw         $v0, 0x5CC($s3)
@@ -3748,8 +3748,8 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C3FE4 001C3E64 00000000 */  nop
     /* C3FE8 001C3E68 20008046 */  cvt.s.w    $f0, $f0
     /* C3FEC 001C3E6C 28300046 */  max.s      $f0, $f6, $f0
-    /* C3FF0 001C3E70 7000013C */  lui        $at, %hi(D_006FE724)
-    /* C3FF4 001C3E74 24E721C4 */  lwc1       $f1, %lo(D_006FE724)($at)
+    /* C3FF0 001C3E70 7000013C */  lui        $at, %hi(TheCamera + 0xF4)
+    /* C3FF4 001C3E74 24E721C4 */  lwc1       $f1, %lo(TheCamera + 0xF4)($at)
     /* C3FF8 001C3E78 02080046 */  mul.s      $f0, $f1, $f0
     /* C3FFC 001C3E7C 36100046 */  c.le.s     $f2, $f0
     /* C4000 001C3E80 07000045 */  bc1f       .L001C3EA0
@@ -3783,17 +3783,17 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C4060 001C3EE0 04006526 */  addiu      $a1, $s3, 0x4
     /* C4064 001C3EE4 00000000 */  nop
   .L001C3EE8:
-    /* C4068 001C3EE8 7000013C */  lui        $at, %hi(D_006FE644)
-    /* C406C 001C3EEC 44E6238C */  lw         $v1, %lo(D_006FE644)($at)
+    /* C4068 001C3EE8 7000013C */  lui        $at, %hi(TheCamera + 0x14)
+    /* C406C 001C3EEC 44E6238C */  lw         $v1, %lo(TheCamera + 0x14)($at)
     /* C4070 001C3EF0 03006010 */  beqz       $v1, .L001C3F00
     /* C4074 001C3EF4 30006624 */   addiu     $a2, $v1, 0x30
     /* C4078 001C3EF8 03000010 */  b          .L001C3F08
     /* C407C 001C3EFC 00000000 */   nop
   .L001C3F00:
-    /* C4080 001C3F00 7000063C */  lui        $a2, %hi(D_006FE634)
-    /* C4084 001C3F04 34E6C624 */  addiu      $a2, $a2, %lo(D_006FE634)
+    /* C4080 001C3F00 7000063C */  lui        $a2, %hi(TheCamera + 0x4)
+    /* C4084 001C3F04 34E6C624 */  addiu      $a2, $a2, %lo(TheCamera + 0x4)
   .L001C3F08:
-    /* C4088 001C3F08 7000013C */  lui        $at, %hi(D_006FE724)
+    /* C4088 001C3F08 7000013C */  lui        $at, %hi(TheCamera + 0xF4)
     /* C408C 001C3F0C 0800C7C4 */  lwc1       $f7, 0x8($a2)
     /* C4090 001C3F10 A542033C */  lui        $v1, (0x42A50000 >> 16)
     /* C4094 001C3F14 0800A6C4 */  lwc1       $f6, 0x8($a1)
@@ -3802,7 +3802,7 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C40A0 001C3F20 0400A4C4 */  lwc1       $f4, 0x4($a1)
     /* C40A4 001C3F24 0000C3C4 */  lwc1       $f3, 0x0($a2)
     /* C40A8 001C3F28 0000A2C4 */  lwc1       $f2, 0x0($a1)
-    /* C40AC 001C3F2C 24E720C4 */  lwc1       $f0, %lo(D_006FE724)($at)
+    /* C40AC 001C3F2C 24E720C4 */  lwc1       $f0, %lo(TheCamera + 0xF4)($at)
     /* C40B0 001C3F30 00088344 */  mtc1       $v1, $f1
     /* C40B4 001C3F34 81390646 */  sub.s      $f6, $f7, $f6
     /* C40B8 001C3F38 01290446 */  sub.s      $f4, $f5, $f4
@@ -4157,8 +4157,8 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
   .L001C4458:
     /* C45D8 001C4458 2C00428C */  lw         $v0, 0x2C($v0)
     /* C45DC 001C445C 38004014 */  bnez       $v0, .L001C4540
-    /* C45E0 001C4460 8900013C */   lui       $at, %hi(D_0088D81F)
-    /* C45E4 001C4464 1FD82290 */  lbu        $v0, %lo(D_0088D81F)($at)
+    /* C45E0 001C4460 8900013C */   lui       $at, %hi(m_aCheatsActive__6CCheat + 0x1F)
+    /* C45E4 001C4464 1FD82290 */  lbu        $v0, %lo(m_aCheatsActive__6CCheat + 0x1F)($at)
     /* C45E8 001C4468 07004014 */  bnez       $v0, .L001C4488
     /* C45EC 001C446C 00000000 */   nop
     /* C45F0 001C4470 900381C7 */  lwc1       $f1, %gp_rel(TimeNextMadDriverChaseCreated__8CCarCtrl)($gp)
@@ -4395,8 +4395,8 @@ glabel GenerateOneRandomCar__8CCarCtrlFv
     /* C4954 001C47D4 808D0A0C */  jal        LaRiotsActiveHere__10CGameLogicFv
     /* C4958 001C47D8 4C0060E6 */   swc1      $f0, 0x4C($s3)
     /* C495C 001C47DC 04004014 */  bnez       $v0, .L001C47F0
-    /* C4960 001C47E0 8900013C */   lui       $at, %hi(D_0088D81F)
-    /* C4964 001C47E4 1FD82290 */  lbu        $v0, %lo(D_0088D81F)($at)
+    /* C4960 001C47E0 8900013C */   lui       $at, %hi(m_aCheatsActive__6CCheat + 0x1F)
+    /* C4964 001C47E4 1FD82290 */  lbu        $v0, %lo(m_aCheatsActive__6CCheat + 0x1F)($at)
     /* C4968 001C47E8 0B004010 */  beqz       $v0, .L001C4818
     /* C496C 001C47EC 00000000 */   nop
   .L001C47F0:

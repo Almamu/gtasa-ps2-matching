@@ -10,3 +10,7 @@ matched:
 - WriteSetupPacket__14CGrassRendererFPC12PS2GrassMesh
 - __sinit_PC_GrassRenderer.cpp
 - func_0048BA10
+- m_closeDist__14CGrassRenderer
+- m_farDist__14CGrassRenderer
+- m_vecCameraPos__14CGrassRenderer
+- m_windBending__14CGrassRenderer

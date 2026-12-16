@@ -2,3 +2,4 @@ src: src/Game/Audio/AEAudioEntity.cpp
 matched:
 - UpdateParameters__14CAEAudioEntityFP8CAESounds
 - VirtualChannelSoundAllocated__14CAEAudioEntityFsP8CAESound
+- __vt__14CAEAudioEntity

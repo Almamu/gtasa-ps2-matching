@@ -22,6 +22,7 @@ matched:
 - UpdateParameters__17CAEPedAudioEntityFP8CAESounds
 - VirtualChannelSoundAllocated__17CAEPedAudioEntityFsP8CAESound
 - __sinit_AEPedAudioEntity.cpp
+- __vt__17CAEPedAudioEntity
 constants:
   AE_GAS_DEC: 0x006688C8
   AE_GAS_INC: 0x006688CC

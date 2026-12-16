@@ -1,5 +1,6 @@
 src: src/Game/Animation/RpAnimBlend.cpp
 matched:
+- ClumpOffset
 - RpAnimBlendAllocateData__FP7RpClump
 - RpAnimBlendCreateAnimationForHierarchy__FP16RpHAnimHierarchy
 - RpAnimBlendKeyFrameInterpolate__FPvPvPvfPv

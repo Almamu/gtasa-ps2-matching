@@ -1,6 +1,8 @@
 src: src/Game/Renderer/clouds.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- CloudRotation__7CClouds
+- IndividualRotation__7CClouds
 - Init__7CCloudsFv
 - MovingFogInit__7CCloudsFv
 - MovingFogRender__7CCloudsFv
@@ -13,9 +15,15 @@ matched:
 - VolumetricCloudsRender__7CCloudsFv
 - VolumetricClouds_Create__7CCloudsFP7CVector
 - __sinit_clouds.cpp
+- gpCloudTex
+- gpMoonMask
+- m_VolumetricCloudsUsedNum__7CClouds
 - m_bVolumetricCloudHeightSwitch__7CClouds
 - m_fVolumetricCloudDensity__7CClouds
+- m_fVolumetricCloudMaxDistance__7CClouds
 - m_fVolumetricCloudWindMoveFactor__7CClouds
+- ms_mf__7CClouds
+- ms_vc__7CClouds
 constants:
   Init__7CCloudsFv+0x10: 0x005FFCC8
   Init__7CCloudsFv+0x24: 0x00667518

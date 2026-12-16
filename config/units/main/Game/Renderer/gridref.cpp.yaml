@@ -1,6 +1,7 @@
 src: src/Game/Renderer/gridref.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- GridRefList
 - Init__8CGridRefFv
 constants:
   Init__8CGridRefFv+0x4: 0x00668068

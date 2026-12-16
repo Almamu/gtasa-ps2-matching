@@ -29,6 +29,8 @@ matched:
 - CanPhysicalBeDamaged__9CPhysicalF11eWeaponTypePUc
 - CheckCollision_SimpleCar__9CPhysicalFv
 - CheckCollision__9CPhysicalFv
+- DAMPING_LIMIT_IN_FRAME
+- DAMPING_LIMIT_OF_SPRING_FORCE
 - DettachAutoAttachedEntity__9CPhysicalFv
 - DettachEntityFromEntity__9CPhysicalFfffb
 - GetBoundRect__9CPhysicalCFv
@@ -36,6 +38,12 @@ matched:
 - GetLightingFromCol__9CPhysicalCFb
 - GetLightingTotal__9CPhysicalCFv
 - GetSpeed__9CPhysicalF7CVector
+- HIGHSPEED_ELASTICITY_MULT_COPCAR
+- PHYSICAL_CARCAR_FRICTION_MULT
+- PHYSICAL_CAR_FRICTION_MULT
+- PHYSICAL_CAR_FRICTION_SPEED_LIMSQR
+- PHYSICAL_CAR_FRICTION_TURN_LIMSQR
+- PHYSICAL_SHIFT_SPEED_DAMP
 - PlacePhysicalRelativeToOtherPhysical__9CPhysicalFP9CPhysicalP9CPhysical7CVector
 - PositionAttachedEntity__9CPhysicalFv
 - ProcessCollisionSectorList_SimpleCar__9CPhysicalFP13CRepeatSector
@@ -49,11 +57,18 @@ matched:
 - RemoveFromMovingList__9CPhysicalFv
 - RemoveRefsToEntity__9CPhysicalFP7CEntity
 - Remove__9CPhysicalFv
+- SOFTCOL_CARLINE_SPEED_MULT
+- SOFTCOL_DEPTH_MIN
+- SOFTCOL_DEPTH_MULT
+- SOFTCOL_SPEED_MULT
+- SOFTCOL_SPEED_MULT2
 - SetDamagedPieceRecord__9CPhysicalFfP7CEntityR9CColPointf
 - SkipPhysics__9CPhysicalFv
+- TEST_ADD_AMBIENT_LIGHT_FRAC
 - TestCollision__9CPhysicalFb
 - __ct__9CPhysicalFv
 - __dt__9CPhysicalFv
+- __vt__9CPhysical
 constants:
   ApplyCollision__9CPhysicalFP9CPhysicalR9CColPointRfRf+0xe98: 0x006662D8
   ApplyCollision__9CPhysicalFP9CPhysicalR9CColPointRfRf+0x1184: 0x006662DC

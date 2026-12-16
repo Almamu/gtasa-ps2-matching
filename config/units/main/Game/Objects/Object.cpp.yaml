@@ -53,6 +53,11 @@ matched:
 - __dt__7CObjectFv
 - __nw__7CObjectFUi
 - __nw__7CObjectFUii
+- __vt__7CObject
+- bAircraftCarrierSamSiteDisabled__7CObject
+- bArea51SamSiteDisabled__7CObject
+- fDistToNearestTree__7CObject
+- nNoTempObjects__7CObject
 constants:
   CanBeDeleted__7CObjectFv+0xc: 0x0064C0C0
   ProcessControl__7CObjectFv+0xa40: 0x00665224

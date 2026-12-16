@@ -7,17 +7,23 @@ matched:
 - BoostJumpControl__11CAutomobileFv
 - BreakTowLink__11CAutomobileFv
 - BurstTyre__11CAutomobileFUcb
+- CAR_BALANCE_MULT
 - ClearHeliOrientation__11CAutomobileFv
 - CloneEditable__28CEventVehicleDamageCollisionCFv
 - CloseAllDoors__11CAutomobileFv
 - CustomCarPlate_AfterRenderingStop__11CAutomobileFP17CVehicleModelInfo
 - CustomCarPlate_BeforeRenderingStart__11CAutomobileFP17CVehicleModelInfo
+- DEFAULT_COLLISION_EXTENDLIMIT
+- DOZER_COL_PIVOT
 - DeadPedMakesTyresBloody__4CPedFv
 - DoBurstAndSoftGroundRatios__11CAutomobileFv
 - DoHeliDustEffect__11CAutomobileFff
 - DoHoverSuspensionRatios__11CAutomobileFv
 - DoNitroEffect__11CAutomobileFf
 - DoSoftGroundResistance__11CAutomobileFRUi
+- FRONT_DAMAGE_MAG_MIN_BONNET
+- FRONT_DAMAGE_MAG_MIN_WING
+- FRONT_DAMAGE_MAG_MIN_WSCREEN
 - FindWheelWidth__11CAutomobileFb
 - FixDoor__11CAutomobileFi6eDoors
 - FixPanel__11CAutomobileFi7ePanels
@@ -51,6 +57,7 @@ matched:
 - MakeTyresMuddySectorList__4CPedFR8CPtrList
 - NitrousControl__11CAutomobileFSc
 - OpenDoor__11CAutomobileFP4CPedi6eDoorsfb
+- PACKER_COL_PIVOT
 - PlaceOnRoadProperly__11CAutomobileFv
 - PlayCarHorn__11CAutomobileFv
 - PlayHornIfNecessary__11CAutomobileFv
@@ -71,6 +78,7 @@ matched:
 - ProcessHarvester__11CAutomobileFv
 - ProcessSuspension__11CAutomobileFv
 - ProcessSwingingDoor__11CAutomobileFi6eDoors
+- ROLL_ONTO_WHEELS_FORCE
 - RcbanditCheck1CarWheels__11CAutomobileCFR8CPtrList
 - RcbanditCheckHitWheels__11CAutomobileCFv
 - ReduceHornCounter__11CAutomobileFv
@@ -95,6 +103,12 @@ matched:
 - ShowAllComps__11CAutomobileFv
 - SpawnFlyingComponent__11CAutomobileFiUi
 - StopNitroEffect__11CAutomobileFv
+- TIGER_GUNFIRE_RATE
+- TIGER_GUN_POS
+- TOWTRUCK_HOIST_DOWN_LIMIT
+- TOWTRUCK_HOIST_UP_LIMIT
+- TOWTRUCK_ROT_ANGLE
+- TOWTRUCK_WIRE_LENGTH
 - TankControl__11CAutomobileFv
 - Teleport__11CAutomobileF7CVectorUc
 - TellHeliToGoToCoors__11CAutomobileFfffff
@@ -107,7 +121,10 @@ matched:
 - __dt__11CAutomobileFv
 - __dt__28CEventVehicleDamageCollisionFv
 - __sinit_Automobile.cpp
+- aAutomobileColPoints
 - dmgDrawCarCollidingParticles__11CAutomobileFRC7CVectorf11eWeaponType
+- fBurstForceMult
+- m_sAllTaxiLights__11CAutomobile
 constants:
   AddMovingCollisionSpeed__11CAutomobileFR7CVector+0x298: 0x00664E00
   DoHeliDustEffect__11CAutomobileFff+0x32c: 0x005F7D00

@@ -9,3 +9,5 @@ matched:
 - __ct__11CWeaponInfoFv
 - __dt__11CWeaponInfoFv
 - __sinit_WeaponInfo.cpp
+- aWeaponInfo
+- ms_aWeaponAimOffsets__11CWeaponInfo

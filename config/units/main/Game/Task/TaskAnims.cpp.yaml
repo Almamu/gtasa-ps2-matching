@@ -36,5 +36,6 @@ matched:
 - __dt__23CTaskSimpleRunNamedAnimFv
 - __dt__29CTaskSimplePlayHandSignalAnimFv
 - __dt__30CTaskComplexPlayHandSignalAnimFv
+- ms_animBlock__30CTaskComplexPlayHandSignalAnim
 constants:
   ControlSubTask__30CTaskComplexPlayHandSignalAnimFP4CPed+0x1dc: 0x00667EF8

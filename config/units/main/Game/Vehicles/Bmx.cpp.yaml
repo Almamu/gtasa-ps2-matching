@@ -1,10 +1,16 @@
 src: src/Game/Vehicles/Bmx.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- BMX_PEDAL_LEANMULT
+- BMX_PEDAL_LEANSTART
+- BMX_SPRINT_LEANMULT
+- BMX_SPRINT_LEANSTART
 - BlowUpCar__4CBmxFP7CEntityUc
 - BurstTyre__4CBmxFUcb
 - FindWheelWidth__4CBmxFb
 - LaunchBunnyHopCB__4CBmxFP21CAnimBlendAssociationPv
+- MTB_PEDAL_LEANMULT
+- MTB_SPRINT_LEANMULT
 - PreRender__4CBmxFv
 - ProcessAI__4CBmxFRUi
 - ProcessBunnyHop__4CBmxFv

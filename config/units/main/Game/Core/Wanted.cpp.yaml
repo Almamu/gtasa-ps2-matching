@@ -15,6 +15,7 @@ matched:
 - Initialise__7CWantedFv
 - IsClosestCop__7CWantedCFP4CPedi
 - IsInPursuit__7CWantedFP7CCopPed
+- MaximumWantedLevel__7CWanted
 - NumOfHelisRequired__7CWantedFv
 - RegisterCrime_Immediately__7CWantedF10eCrimeTypeRC7CVectorib
 - RegisterCrime__7CWantedF10eCrimeTypeRC7CVectorib
@@ -32,6 +33,8 @@ matched:
 - UpdateEachFrame__7CWantedFv
 - UpdateWantedLevel__7CWantedFv
 - WorkOutPolicePresence__7CWantedF7CVectorf
+- bUseNewsHeliInAdditionToPolice__7CWanted
+- nMaximumWantedLevel__7CWanted
 constants:
   ReportCrimeNow__7CWantedF10eCrimeTypeRC7CVectorb+0xdc: 0x0064D410
   SetMaximumWantedLevel__7CWantedFi+0xc: 0x0064D3F0

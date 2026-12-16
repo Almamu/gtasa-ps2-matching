@@ -10,6 +10,14 @@ matched:
 - ShutdownForRestart__17CStuntJumpManagerFv
 - Update__17CStuntJumpManagerFv
 - __ct__32CPool_LT_10CStuntJump_CM_10CStuntJump_GT_FiPCc
+- m_bActive__17CStuntJumpManager
+- m_bHitReward__17CStuntJumpManager
+- m_iNumCompleted__17CStuntJumpManager
+- m_iNumJumps__17CStuntJumpManager
+- m_iTimer__17CStuntJumpManager
+- m_jumpState__17CStuntJumpManager
+- mp_Active__17CStuntJumpManager
+- mp_poolStuntJumps__17CStuntJumpManager
 constants:
   Init__17CStuntJumpManagerFv+0x1c: 0x006274F8
   Update__17CStuntJumpManagerFv+0x1e0: 0x00663848

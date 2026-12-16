@@ -11,6 +11,7 @@ matched:
 - Roadsign_GetNumLettersFromFlags__9C2dEffectF18CRoadsignAttrFlags
 - Roadsign_GetNumLinesFromFlags__9C2dEffectF18CRoadsignAttrFlags
 - Roadsign_GetPaletteIDFromFlags__9C2dEffectF18CRoadsignAttrFlags
+- ScriptReferenceIndex__18CScripted2dEffects
 - __ct__15CEffectUserListFv
 - __ct__19CScriptedEffectPairFv
 - __ct__20CScriptedEffectPairsFv
@@ -19,6 +20,14 @@ matched:
 - __dt__19CScriptedEffectPairFv
 - __dt__20CScriptedEffectPairsFv
 - __sinit_2dEffect.cpp
+- g2dEffectPluginOffset
+- ms_activated__18CScripted2dEffects
+- ms_effectPairs__18CScripted2dEffects
+- ms_effectSequenceTaskIDs__18CScripted2dEffects
+- ms_effects__18CScripted2dEffects
+- ms_radii__18CScripted2dEffects
+- ms_useAgainFlags__18CScripted2dEffects
+- ms_userLists__18CScripted2dEffects
 constants:
   RpGeometry2dEffectConstructor__FPvii: 0x004A32F0
   RpGeometry2dEffectCopy__FPvPCvii: 0x004A3460

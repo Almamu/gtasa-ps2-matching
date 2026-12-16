@@ -1,8 +1,10 @@
 src: src/Game/skeleton/skeleton.cpp
 matched:
+- DefaultVideoMode
 - RsCameraBeginUpdate__FP8RwCamera
 - RsCameraShowRaster__FP8RwCamera
 - RsEventHandler__F7RsEventPv
+- RsGlobal
 - RsInitialize__Fv
 - RsRwInitialize__FPv
 - RsRwTerminate__Fv

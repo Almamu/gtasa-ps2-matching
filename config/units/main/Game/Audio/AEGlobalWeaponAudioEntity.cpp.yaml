@@ -5,6 +5,7 @@ matched:
 - PickAmbientGunFire__26CAEGlobalWeaponAudioEntityFRiR11eWeaponTypeRi
 - ProjectileFire__26CAEGlobalWeaponAudioEntityF11eWeaponTypeP9CPhysicali
 - ServiceAmbientGunFire__26CAEGlobalWeaponAudioEntityFv
+- gfRocketFrequencyVariations
 constants:
   ServiceAmbientGunFire__26CAEGlobalWeaponAudioEntityFv+0x10: 0x0066CBF0
   ServiceAmbientGunFire__26CAEGlobalWeaponAudioEntityFv+0x18: 0x0088D560

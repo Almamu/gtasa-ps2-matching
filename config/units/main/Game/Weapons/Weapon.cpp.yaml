@@ -31,9 +31,13 @@ matched:
 - Initialise__7CWeaponF11eWeaponTypeiP4CPed
 - IsTypeMelee__7CWeaponCFv
 - MakePedsJumpAtShot__7CWeaponFP7CEntityP7CVectorP7CVector
+- PELLET_COL_SCALE_RATIO_MULT
 - PickTargetForHeatSeekingMissile__7CWeaponF7CVector7CVectorfP7CEntitybP7CEntity
 - ProcessLineOfSight__7CWeaponFRC7CVectorRC7CVectorR9CColPointRP7CEntity11eWeaponTypeP7CEntitybbbbbbb
 - Reload__7CWeaponFP4CPed
+- SHOTGUN_NUM_PELLETS
+- SHOTGUN_SPREAD_RATE
+- SPAS_NUM_PELLETS
 - SetUpPelletCol__7CWeaponFiP7CEntityP7CEntityR7CVectorR9CColPointR7CMatrix
 - Shutdown__7CWeaponFv
 - StopWeaponEffect__7CWeaponFv
@@ -43,6 +47,13 @@ matched:
 - Update__7CWeaponFP4CPed
 - __ct__7CWeaponF11eWeaponTypei
 - __sinit_Weapon.cpp
+- fPlayerAimRotRate
+- fPlayerAimScale
+- fPlayerAimScaleDist
+- ms_PelletTestCol__7CWeapon
+- ms_bPhotographHasBeenTaken__7CWeapon
+- ms_bTakePhoto__7CWeapon
+- ms_fExtinguisherAimAngle__7CWeapon
 constants:
   AddGunshell__7CWeaponFP7CEntityRC7CVectorRC9CVector2Df+0x108: 0x006634C4
   DoBulletImpact__7CWeaponFP7CEntityP7CEntityP7CVectorP7CVectorP9CColPointi+0xf4: 0x00663488

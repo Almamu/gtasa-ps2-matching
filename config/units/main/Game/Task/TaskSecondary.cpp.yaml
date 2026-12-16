@@ -35,6 +35,8 @@ matched:
 - GetTaskType__24CTaskSimplePutDownEntityCFv
 - GetTaskType__26CTaskComplexGoPickUpEntityCFv
 - GetTaskType__35CTaskSimpleAffectSecondaryBehaviourCFv
+- MAX_GOTO_TIME__26CTaskComplexGoPickUpEntity
+- MAX_PICKUP_TIME__26CTaskComplexGoPickUpEntity
 - MakeAbortable__15CTaskSimpleDuckFP4CPediPC6CEvent
 - MakeAbortable__17CTaskSimpleFacialFP4CPediPC6CEvent
 - MakeAbortable__18CTaskComplexFacialFP4CPediPC6CEvent
@@ -80,6 +82,7 @@ matched:
 - __dt__24CTaskSimplePutDownEntityFv
 - __dt__26CTaskComplexGoPickUpEntityFv
 - __dt__35CTaskSimpleAffectSecondaryBehaviourFv
+- ms_nLengthOfDuck__15CTaskSimpleDuck
 constants:
   ChoosePutDownHeight__21CTaskSimpleHoldEntityFP4CPed+0x174: 0x006638FC
   ChoosePutDownHeight__21CTaskSimpleHoldEntityFP4CPed+0x188: 0x00663900

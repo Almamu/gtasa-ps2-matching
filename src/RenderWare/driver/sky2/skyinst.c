@@ -38,9 +38,6 @@ extern RwInt32 D_00667ADC;
 
 #define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
 #define ADD_TO_LOCAL_PKT(_q) MACRO_START { *pkt++ = (_q); } MACRO_STOP
-/* The local packet pointer's write back. TODO(#1514): a statement macro of its own, as the game's schedule shows: the
- * store comes before the epilogue's restores (0x00363E10, 0x003640F8), which only a barrier after it gives */
-#define CLOSE_LOCAL_PKT() MACRO_START { D_0066C270 = pkt; } MACRO_STOP
 #define ADD_TO_PKT(_q) MACRO_START { *D_0066C270++ = (_q); } MACRO_STOP
 
 extern void func_00364128(void);
@@ -115,24 +112,17 @@ extern RwUInt128 D_006010A0;
 
 /* Opens a VU1 batch with a matrix (name invented): as openVU1, with the matrix's rows, the qwords at 0x00601050 and
  * numQwords qwords of data in the batch header; no caller in the game.
- * Near miss (204/226): the size is the + 20 one unless the code was the last one sent or there is none, as the game
- * tests (0x00363AE4: the + 20 set before both branches; a conditional expression gives a movn). Left: the matrix rows'
- * words in other registers (0x00363B7C-0x00363BF8: the game loads y into the row pointer's register; splitting the
- * words' or into statements gives the game's schedule but not its registers) and the GIF tag shadow's address
- * (0x00363CB4). The data's copy is pointer and increment apart: *data++ in ADD_TO_LOCAL_PKT's do-while gives other
- * registers to the unrolled loop */
+ * Near miss: the game tests the code against the last one sent before testing it for NULL with a branch (0x00363AE4,
+ * here a movn), keeps code in $s2 and data in $s3 (swapped here) and loads the matrix rows' words into other
+ * registers (0x00363B7C-0x00363BF8) */
 RwBool func_00363AB0(RwInt32 primType, const void *code, const RwMatrix *matrix, const RwUInt128 *data,
                      RwUInt32 numQwords)
 {
     RwUInt128 *pkt;
     RwUInt128 ltmp;
     u_long tmp, tmp1;
-    RwUInt32 size;
 
-    size = numQwords + 20;
-    if (D_00667AC4 == code || !code)
-        size = numQwords + 19;
-    func_0034E968(0, size);
+    func_0034E968(0, D_00667AC4 != code && code ? numQwords + 20 : numQwords + 19);
     pkt = D_0066C270;
 
     ADD_TO_LOCAL_PKT(D_00600F70);
@@ -162,10 +152,7 @@ RwBool func_00363AB0(RwInt32 primType, const void *code, const RwMatrix *matrix,
     ADD_TO_LOCAL_PKT(D_00600F70);
     ADD_TO_LOCAL_PKT(D_006010B0);
     while (numQwords--)
-    {
-        ADD_TO_LOCAL_PKT(*data);
-        data++;
-    }
+        ADD_TO_LOCAL_PKT(*data++);
     if (code && D_00667AC4 != code)
     {
         tmp = ((u_long)(RwUInt32)code << 32) | 0x50000000;
@@ -173,7 +160,7 @@ RwBool func_00363AB0(RwInt32 primType, const void *code, const RwMatrix *matrix,
         ADD_TO_LOCAL_PKT(ltmp);
         D_00667AC4 = code;
     }
-    CLOSE_LOCAL_PKT();
+    D_0066C270 = pkt;
 
     return TRUE;
 }
@@ -182,9 +169,8 @@ extern RwUInt128 D_006010C0;
 
 /* Opens a VU1 batch for the PS2All atomic pipeline's lights (name invented; ps2allatomic.c calls it with the lighting
  * packet): the matrix's rows (when there is one), the qwords at 0x00601070 and numQwords qwords of data.
- * Near miss (113/187): the game keeps the header qword count in $s1 and reuses $s0 for the tags' high words
- * (0x00363E44-0x00363EEC); the saved registers are allocated in another order here. The data's copy as
- * func_00363AB0's */
+ * Near miss: the game keeps the header qword count in $s1 and reuses $s0 for the tags' high words (0x00363E44-
+ * 0x00363EEC); the saved registers are allocated in another order here */
 RwBool func_00363E38(const RwMatrix *matrix, const RwUInt128 *data, RwUInt32 numQwords)
 {
     RwUInt128 *pkt;
@@ -227,11 +213,8 @@ RwBool func_00363E38(const RwMatrix *matrix, const RwUInt128 *data, RwUInt32 num
     ADD_TO_LOCAL_PKT(D_006010A0);
     ADD_TO_LOCAL_PKT(D_006010B0);
     while (numQwords--)
-    {
-        ADD_TO_LOCAL_PKT(*data);
-        data++;
-    }
-    CLOSE_LOCAL_PKT();
+        ADD_TO_LOCAL_PKT(*data++);
+    D_0066C270 = pkt;
 
     return TRUE;
 }

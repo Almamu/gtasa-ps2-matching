@@ -2,6 +2,7 @@ src: src/Game/Animation/AnimManagerData.cpp
 matched:
 - ConvertBoneTag2BoneName__Fi
 - ConvertPedNode2BoneTag__Fi
+- aStdAnimDescs
 constants:
   ConvertBoneTag2BoneName__Fi+0x14c: 0x00664BB0
   ConvertBoneTag2BoneName__Fi+0x154: 0x00664BB8

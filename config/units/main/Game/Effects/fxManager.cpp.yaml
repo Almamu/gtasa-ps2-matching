@@ -19,5 +19,6 @@ matched:
 - __ct__14FxEmitterPrt_cFv
 - __dt__14FxEmitterPrt_cFv
 - __sinit_fxManager.cpp
+- g_fxMan
 constants:
   FindFxSystemBP__11FxManager_cFPc+0x58: 0x00624B70

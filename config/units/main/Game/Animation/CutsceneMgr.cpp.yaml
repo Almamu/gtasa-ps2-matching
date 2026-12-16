@@ -12,6 +12,18 @@ matched:
 - RemoveCutscenePlayer__12CCutsceneMgrFv
 - RemoveEverythingBecauseCutsceneDoesntFitInMemory__12CCutsceneMgrFv
 - Update__12CCutsceneMgrFv
+- ms_animLoaded__12CCutsceneMgr
+- ms_cAppendAnimName__12CCutsceneMgr
+- ms_cAppendObjectName__12CCutsceneMgr
+- ms_cutsceneLoadStatus__12CCutsceneMgr
+- ms_cutsceneProcessing__12CCutsceneMgr
+- ms_hasFileInfo__12CCutsceneMgr
+- ms_numAppendObjectNames__12CCutsceneMgr
+- ms_pCutsceneDir__12CCutsceneMgr
+- ms_running__12CCutsceneMgr
+- ms_useCutsceneShadows__12CCutsceneMgr
+- ms_useLodMultiplier__12CCutsceneMgr
+- ms_wasCutsceneSkipped__12CCutsceneMgr
 constants:
   LoadCutsceneData__12CCutsceneMgrFPCc+0x14: 0x006000D0
   LoadCutsceneData__12CCutsceneMgrFPCc+0x34: 0x006000E0

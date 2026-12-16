@@ -1,5 +1,6 @@
 src: src/Game/Audio/AECutsceneTrackManager.cpp
 matched:
+- AECutsceneTrackManager
 - CheckForPause__23CAECutsceneTrackManagerFv
 - IsCutsceneTrackActive__23CAECutsceneTrackManagerFv
 - PauseTrack__23CAECutsceneTrackManagerFUc
@@ -10,6 +11,7 @@ matched:
 - StartTrackPlayback__23CAECutsceneTrackManagerFv
 - StopCutsceneTrack__23CAECutsceneTrackManagerFv
 - __sinit_AECutsceneTrackManager.cpp
+- gBeatTrackLookup
 constants:
   Service__23CAECutsceneTrackManagerFi+0x18: 0x00668880
   Service__23CAECutsceneTrackManagerFi+0x4c: 0x00655670

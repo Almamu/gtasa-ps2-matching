@@ -25,6 +25,8 @@ matched:
 - SetIfCollisionIsRequired__FRC9CVector2DPv
 - __ct__22CPool_LT_6ColDef_CM_6ColDef_GT_FiPCc
 - __sinit_ColStore.cpp
+- ms_pColPool__9CColStore
+- ms_pQuadTree__9CColStore
 constants:
   AddColSlot__9CColStoreFPCc+0x64: 0x00667CA0
   AddColSlot__9CColStoreFPCc+0x74: 0x00604760

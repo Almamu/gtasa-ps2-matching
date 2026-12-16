@@ -17,6 +17,7 @@ matched:
 - RenderExtraPlayerShadows__8CShadowsFv
 - RenderIndicatorShadow__8CShadowsFUiUcP9RwTextureP7CVectorffffs
 - RenderStaticShadows__8CShadowsFv
+- ShadowsStoredToBeRendered__8CShadows
 - StoreCarLightShadow__8CShadowsFP8CVehicleiP9RwTextureP7CVectorffffUcUcUcf
 - StoreCutsceneShadow__FP7CEntityffffff
 - StoreShadowForPedObject__8CShadowsFP7CEntityffffff
@@ -34,6 +35,23 @@ matched:
 - __ct__13CStoredShadowFv
 - __ct__16CPermanentShadowFv
 - __sinit_Shadows.cpp
+- aPermanentShadows__8CShadows
+- aPolyBunches__8CShadows
+- aStaticShadows__8CShadows
+- asShadowsStored__8CShadows
+- gpBloodPoolTex
+- gpCrackedGlassTex
+- gpHandManTex
+- gpPostShadowTex
+- gpShadowBaronTex
+- gpShadowBikeTex
+- gpShadowCarTex
+- gpShadowExplosionTex
+- gpShadowHeadLightsTex
+- gpShadowHeadLightsTex2
+- gpShadowHeliTex
+- gpShadowPedTex
+- pEmptyBunchList__8CShadows
 constants:
   COLMISSIONMARKER: 0x0064B7A8
   CastShadowEntityXYZ__8CShadowsFP7CEntityP7CVectorffffsUcUcUcffPP10CPolyBunchP15CCutsceneShadowPUc+0x90: 0x005F7878

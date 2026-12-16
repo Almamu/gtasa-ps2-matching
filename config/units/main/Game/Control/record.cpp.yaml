@@ -9,7 +9,13 @@ matched:
 - InterpolateInfoForCar__17CVehicleRecordingFP8CVehicleP22CVehicleStateEachFramef
 - IsPlaybackGoingOnForCar__17CVehicleRecordingFP8CVehicle
 - Load__17CVehicleRecordingFP8RwStreamii
+- NumPlayBackFiles__17CVehicleRecording
 - PausePlaybackRecordedCar__17CVehicleRecordingFP8CVehicle
+- PlayBackStreamingIndex__17CVehicleRecording
+- PlaybackBufferSize__17CVehicleRecording
+- PlaybackIndex__17CVehicleRecording
+- PlaybackRunningTime__17CVehicleRecording
+- PlaybackSpeed__17CVehicleRecording
 - ProcessControlCollisionCheck__8CVehicleFb
 - RegisterRecordingFile__17CVehicleRecordingFPCc
 - RemoveAllRecordingsThatArentUsed__17CVehicleRecordingFv
@@ -26,7 +32,14 @@ matched:
 - StartPlaybackRecordedCar__17CVehicleRecordingFP8CVehicleUibb
 - StopPlaybackRecordedCar__17CVehicleRecordingFP8CVehicle
 - StopPlaybackWithIndex__17CVehicleRecordingFi
+- StreamingArray__17CVehicleRecording
 - UnpausePlaybackRecordedCar__17CVehicleRecordingFP8CVehicle
+- bPlaybackGoingOn__17CVehicleRecording
+- bPlaybackLooped__17CVehicleRecording
+- bPlaybackPaused__17CVehicleRecording
+- bUseCarAI__17CVehicleRecording
+- pPlaybackBuffer__17CVehicleRecording
+- pVehicleForPlayback__17CVehicleRecording
 constants:
   RegisterRecordingFile__17CVehicleRecordingFPCc+0x4: 0x005F9248
   RegisterRecordingFile__17CVehicleRecordingFPCc+0x2c: 0x005F9258

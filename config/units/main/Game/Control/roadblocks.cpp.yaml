@@ -8,10 +8,15 @@ matched:
 - GenerateRoadBlocks__11CRoadBlocksFv
 - GetHeightAboveRoad__11CAutomobileCFv
 - GetRoadBlockNodeInfo__11CRoadBlocksF12CNodeAddressRfR7CVector
+- InOrOut__11CRoadBlocks
 - Init__11CRoadBlocksFv
+- NumRoadBlocks__11CRoadBlocks
 - RegisterScriptRoadBlock__11CRoadBlocksF7CVector7CVectorb
+- RoadBlockNodes__11CRoadBlocks
 - __ct__16CScriptRoadBlockFv
 - __sinit_roadblocks.cpp
+- aScriptRoadBlocks__11CRoadBlocks
+- bGenerateDynamicRoadBlocks__11CRoadBlocks
 constants:
   Init__11CRoadBlocksFv+0x90: 0x005F9270
   Init__11CRoadBlocksFv+0x9c: 0x00665258

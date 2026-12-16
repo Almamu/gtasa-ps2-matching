@@ -16,3 +16,7 @@ matched:
 - RemovePedsThatDontListenToPlayer__8CPedListFv
 - ReturnTargetPedForPed__10CFormationFP4CPedPP4CPed
 - __sinit_formation.cpp
+- m_DestinationPeds__10CFormation
+- m_Destinations__10CFormation
+- m_Peds__10CFormation
+- m_aFinalPedLinkToDestinations__10CFormation

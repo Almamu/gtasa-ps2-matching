@@ -13,6 +13,7 @@ matched:
 - __ct__12CWaterCannonFv
 - __dt__12CWaterCannonFv
 - __sinit_watercannon.cpp
+- aCannons__13CWaterCannons
 constants:
   WaterCannonIndexList: 0x0081BFC0
   WaterCannonVertices: 0x0081BFF0

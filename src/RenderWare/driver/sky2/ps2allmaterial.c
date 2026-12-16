@@ -1582,19 +1582,15 @@ RwBool SkyIm3DObjectSetupCallBack(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **t
     {                                                                                                                  \
         __asm__ volatile("ei");                                                                                        \
     } while (0)
-/* TODO(#1424, #1488) DI() as one asm loop that reads Status into $v1 without telling the compiler (badma.c's). The
- * "memory" clobber makes it a barrier, as DI() is: an asm without outputs or clobbers flushes cse's table (the
- * header's address would then not be the node pointer's + 24 at 0x0039492C), and a declared output or $v1 clobber
- * keeps the next value out of $v1 (0x00394918-0x0039492C) */
 #define DI()                                                                                                           \
     do                                                                                                                 \
     {                                                                                                                  \
+        u_int stat;                                                                                                    \
         __asm__ volatile(".set push\n\t.set noreorder\n"                                                               \
-                         "1:\n\tdi\n\tsync.p\n\tmfc0 $3, $12\n\tand $3, $3, %0\n\tnop\n\tbnez $3, 1b\n\tnop\n"          \
+                         "1:\n\tdi\n\tsync.p\n\tmfc0 %0, $12\n\tand %0, %0, %1\n\tnop\n\tbnez %0, 1b\n\tnop\n"          \
                          ".set pop"                                                                                    \
-                         :                                                                                             \
-                         : "r"(0x00010000)                                                                             \
-                         : "memory");                                                                                  \
+                         : "=&r"(stat)                                                                                 \
+                         : "r"(0x00010000));                                                                           \
     } while (0)
 
 /* The bridge's DMA packet: RenderWare's MAKE128 and ADD_TO_PKT (the write position at 0x0066C270). */
@@ -1664,7 +1660,8 @@ extern void func_0034FA68(void *ref);
 /* The Im3D material pipelines' bridge callback: uploads the material and its state, then the instance data. Name
  * invented. Each block is one of RenderWare's bridge statement macros (RpMeshPS2AllStartVIFUploadMacro and on, as
  * DefaultPipelinePS2.cpp's bridge has them), whose MACRO_START/MACRO_STOP keep the scheduler within each.
- */
+ * Near-miss (268/271): the interrupt-disable loop's register is $v1 in the game (0x00394918), $a0 here as in badma.c's
+ * func_0034F9F0. */
 RwBool func_00394530(RxPS2AllPipeData *ps2AllPipeData)
 {
     /* start the VIF uploads */

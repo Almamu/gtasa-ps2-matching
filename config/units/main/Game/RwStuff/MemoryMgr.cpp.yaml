@@ -29,6 +29,13 @@ matched:
 - __nw__FUi
 - __nwa__FUi
 - __sinit_MemoryMgr.cpp
+- gMemoryMgrSema
+- gScratchPadSema
+- m_blocksUsed__10CMemoryMgr
+- m_idStack__10CMemoryMgr
+- m_id__10CMemoryMgr
+- m_pBlockArray__10CMemoryMgr
+- m_pMemUsedArray__10CMemoryMgr
 - pop__12CStack_LT_i_CM_16_GT_Fv
 - push__12CStack_LT_i_CM_16_GT_FRCi
 constants:

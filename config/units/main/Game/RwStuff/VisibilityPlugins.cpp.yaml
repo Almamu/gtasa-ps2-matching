@@ -79,6 +79,25 @@ matched:
 - Shutdown__50CLinkList_LT_Q218CVisibilityPlugins15AlphaObjectInfo_GT_Fv
 - VehicleVisibilityCB__18CVisibilityPluginsFP7RpClump
 - __sinit_VisibilityPlugins.cpp
+- gVehicleDistanceFromCamera
+- m_alphaBoatAtomicList__18CVisibilityPlugins
+- m_alphaEntityList__18CVisibilityPlugins
+- m_alphaList__18CVisibilityPlugins
+- m_alphaReallyDrawLastList__18CVisibilityPlugins
+- m_alphaUnderwaterEntityList__18CVisibilityPlugins
+- ms_atomicPluginOffset__18CVisibilityPlugins
+- ms_bigVehicleLod0Dist__18CVisibilityPlugins
+- ms_clumpPluginOffset__18CVisibilityPlugins
+- ms_cullBigCompsDist__18CVisibilityPlugins
+- ms_cullCompsDist__18CVisibilityPlugins
+- ms_framePluginOffset__18CVisibilityPlugins
+- ms_pCameraPosn__18CVisibilityPlugins
+- ms_pCamera__18CVisibilityPlugins
+- ms_pedFadeDist__18CVisibilityPlugins
+- ms_pedLodDist__18CVisibilityPlugins
+- ms_vehicleLod0Dist__18CVisibilityPlugins
+- ms_vehicleLod0RenderMultiPassDist__18CVisibilityPlugins
+- ms_vehicleLod1Dist__18CVisibilityPlugins
 constants:
   clearClumpForAllAtomicsFlagCB__FP8RpAtomicPv: 0x00290BF0
   gAngleWithHorizontal: 0x0066BC1C

@@ -16,3 +16,8 @@ matched:
 - __dt__17FurnitureEntity_cFv
 - __dt__19FurnitureSubGroup_cFv
 - __sinit_FurnitureManager.cpp
+- g_currFurnitureId
+- g_currSubGroupId
+- g_furnitureMan
+- g_furnitureStore
+- g_subGroupStore

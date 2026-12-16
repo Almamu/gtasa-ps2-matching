@@ -24,5 +24,14 @@ matched:
 - __dt__12CPlantLocTriFv
 - __dt__17CPlantColEntEntryFv
 - __sinit_PC_PlantsMgr.cpp
+- m_AmbientColor__9CPlantMgr
+- m_CloseColEntListHead__9CPlantMgr
+- m_CloseLocTriListHead__9CPlantMgr
+- m_ColEntCacheTab__9CPlantMgr
+- m_LocTrisTab__9CPlantMgr
+- m_UnusedColEntListHead__9CPlantMgr
+- m_UnusedLocTriListHead__9CPlantMgr
+- m_scanCode__9CPlantMgr
+- nUpdateEntCache
 constants:
   Update__9CPlantMgrFRC7CVector+0x80: 0x0066C538

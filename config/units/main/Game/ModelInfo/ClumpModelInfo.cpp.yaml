@@ -22,6 +22,7 @@ matched:
 - SetFrameIds__15CClumpModelInfoFP24RwObjectNameIdAssocation
 - Shutdown__15CClumpModelInfoFv
 - __dt__15CClumpModelInfoFv
+- __vt__15CClumpModelInfo
 constants:
   SetAnimFile__15CClumpModelInfoFPCc+0x20: 0x00666830
   SetAtomicPipeCB__FP8RpAtomicPv: 0x0028AC40

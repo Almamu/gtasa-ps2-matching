@@ -9,9 +9,14 @@ matched:
 - ProcessControl__8CTrailerFv
 - ProcessEntityCollision__8CTrailerFP7CEntityP9CColPoint
 - ProcessSuspension__8CTrailerFv
+- RELINK_TRAILER_DIFF_LIMIT_XY
+- RELINK_TRAILER_DIFF_LIMIT_Z
 - ResetSuspension__8CTrailerFv
 - ScanForTowLink__8CTrailerFv
 - SetTowLink__8CTrailerFP8CVehicleb
 - SetupSuspensionLines__8CTrailerFv
+- TRAILER_TOWED_MINRATIO
 - __ct__8CTrailerFiUc
 - __dt__8CTrailerFv
+- m_fTrailerDampingForce__8CTrailer
+- m_fTrailerSuspensionForce__8CTrailer

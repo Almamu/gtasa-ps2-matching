@@ -12,6 +12,10 @@ matched:
 - Read__8CFileMgrFiPci
 - Seek__8CFileMgrFiii
 - SetDir__8CFileMgrFPCc
+- ms_dirName__8CFileMgr
+- ms_dualLayer__8CFileMgr
+- ms_layerStart__8CFileMgr
+- ms_rootDirName__8CFileMgr
 constants:
   ChangeDir__8CFileMgrFPCc+0x6c: 0x006656C0
   SetDir__8CFileMgrFPCc+0x58: 0x006656C4

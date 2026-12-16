@@ -9,6 +9,9 @@ matched:
 - SetupClump__18CCustomCarPlateMgrFP7RpClumpPcUc
 - SetupMaterialPlateTexture__18CCustomCarPlateMgrFP10RpMaterialPcUc
 - SetupMaterialPlatebackTexture__18CCustomCarPlateMgrFP10RpMaterialUc
+- pCharsetTex__18CCustomCarPlateMgr
+- pPalette1555Tab__18CCustomCarPlateMgr
+- pPlatebackTexTab__18CCustomCarPlateMgr
 constants:
   Initialise__18CCustomCarPlateMgrFv+0x4: 0x00668098
   Initialise__18CCustomCarPlateMgrFv+0x28: 0x00625C60

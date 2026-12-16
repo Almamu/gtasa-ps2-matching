@@ -64,6 +64,8 @@ matched:
 - LookAroundUpDown__4CPadFv
 - MeleeAttackJustDown__4CPadFb
 - NextStationJustUp__4CPadFv
+- PadDmaBuffers
+- Pads
 - SetDrunkInputDelay__4CPadFi
 - SetInputOccured__4CPadFv
 - ShiftTargetLeftJustDown__4CPadFv
@@ -86,6 +88,11 @@ matched:
 - __ct__4CPadFv
 - __dt__4CPadFv
 - __sinit_Pad.cpp
+- bInvertLook4Pad__4CPad
+- bSniperAimWithRightStick__4CPad
+- bSniperAllowMovement__4CPad
+- m_bDebugCamPCOn__4CPad
+- m_bMapPadOneToPadTwo__4CPad
 constants:
   GetAnaloguePadDown__4CPadFv+0x14: 0x0066B9D4
   GetAnaloguePadLeftJustUp__4CPadFv+0x10: 0x0066B9E0

@@ -2,6 +2,7 @@ src: src/Game/FrontEnd/Radar.cpp
 flags: -O4 -pragma 'cpp_extensions on'
 matched:
 - AddBlipToLegendList__6CRadarFUci
+- ArrowBlipColour__6CRadar
 - CalculateBlipAlpha__6CRadarFf
 - CalculateCachedSinCos__6CRadarFv
 - ChangeBlipColour__6CRadarFiUi
@@ -36,6 +37,9 @@ matched:
 - LimitToMap__6CRadarFPfPf
 - LineRadarBoxCollision__FR9CVector2DRC9CVector2DRC9CVector2D
 - LoadTextures__6CRadarFv
+- MapLegendCounter__6CRadar
+- MapLegendList__6CRadar
+- RadarBlipSprites__6CRadar
 - RemoveMapSection__6CRadarFii
 - RemoveRadarSections__6CRadarFv
 - RequestMapSection__6CRadarFii
@@ -57,6 +61,14 @@ matched:
 - TransformRealWorldPointToRadarSpace__6CRadarFR9CVector2DRC9CVector2D
 - __ct__11sRadarTraceFv
 - __sinit_Radar.cpp
+- airstrip_blip__6CRadar
+- airstrip_location__6CRadar
+- airstrip_table
+- gRadarTextures
+- m_radarRange__6CRadar
+- m_radarRect__6CRadar
+- ms_RadarTrace__6CRadar
+- vec2DRadarOrigin__6CRadar
 constants:
   COLMISSIONMARKER: 0x0064D0B0
   DisplayThisBlip__6CRadarFiSc+0xb8: 0x0064D2A0

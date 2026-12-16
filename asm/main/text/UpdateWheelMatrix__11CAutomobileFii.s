@@ -503,8 +503,8 @@ glabel UpdateWheelMatrix__11CAutomobileFii
     /* 509C8 00150848 3D010010 */  b          .L00150D40
     /* 509CC 0015084C 00000000 */   nop
   .L00150850:
-    /* 509D0 00150850 8900013C */  lui        $at, %hi(D_0088D822)
-    /* 509D4 00150854 22D82290 */  lbu        $v0, %lo(D_0088D822)($at)
+    /* 509D0 00150850 8900013C */  lui        $at, %hi(m_aCheatsActive__6CCheat + 0x22)
+    /* 509D4 00150854 22D82290 */  lbu        $v0, %lo(m_aCheatsActive__6CCheat + 0x22)($at)
     /* 509D8 00150858 05004014 */  bnez       $v0, .L00150870
     /* 509DC 0015085C 00000000 */   nop
     /* 509E0 00150860 22008386 */  lh         $v1, 0x22($s4)
@@ -606,9 +606,9 @@ glabel UpdateWheelMatrix__11CAutomobileFii
     /* 50B58 001509D8 01004230 */  andi       $v0, $v0, 0x1
     /* 50B5C 001509DC 18004010 */  beqz       $v0, .L00150A40
     /* 50B60 001509E0 0040023C */   lui       $v0, (0x40000000 >> 16)
-    /* 50B64 001509E4 8400013C */  lui        $at, %hi(D_00840798)
+    /* 50B64 001509E4 8400013C */  lui        $at, %hi(g_fx + 0x38)
     /* 50B68 001509E8 00008244 */  mtc1       $v0, $f0
-    /* 50B6C 001509EC 9807248C */  lw         $a0, %lo(D_00840798)($at)
+    /* 50B6C 001509EC 9807248C */  lw         $a0, %lo(g_fx + 0x38)($at)
     /* 50B70 001509F0 3801A1C7 */  lwc1       $f1, 0x138($sp)
     /* 50B74 001509F4 4001A527 */  addiu      $a1, $sp, 0x140
     /* 50B78 001509F8 80BF023C */  lui        $v0, (0xBF800000 >> 16)
@@ -632,8 +632,8 @@ glabel UpdateWheelMatrix__11CAutomobileFii
   .L00150A40:
     /* 50BC0 00150A40 80BF023C */  lui        $v0, (0xBF800000 >> 16)
     /* 50BC4 00150A44 00688244 */  mtc1       $v0, $f13
-    /* 50BC8 00150A48 8400013C */  lui        $at, %hi(D_00840780)
-    /* 50BCC 00150A4C 8007248C */  lw         $a0, %lo(D_00840780)($at)
+    /* 50BC8 00150A48 8400013C */  lui        $at, %hi(g_fx + 0x20)
+    /* 50BCC 00150A4C 8007248C */  lw         $a0, %lo(g_fx + 0x20)($at)
     /* 50BD0 00150A50 00608044 */  mtc1       $zero, $f12
     /* 50BD4 00150A54 993F023C */  lui        $v0, (0x3F99999A >> 16)
     /* 50BD8 00150A58 4001A527 */  addiu      $a1, $sp, 0x140
@@ -679,9 +679,9 @@ glabel UpdateWheelMatrix__11CAutomobileFii
     /* 50C74 00150AF4 585B0F0C */  jal        __ct__11FxPrtMult_cFfffffff
     /* 50C78 00150AF8 9000A427 */   addiu     $a0, $sp, 0x90
     /* 50C7C 00150AFC 80BF023C */  lui        $v0, (0xBF800000 >> 16)
-    /* 50C80 00150B00 8400013C */  lui        $at, %hi(D_00840778)
+    /* 50C80 00150B00 8400013C */  lui        $at, %hi(g_fx + 0x18)
     /* 50C84 00150B04 00688244 */  mtc1       $v0, $f13
-    /* 50C88 00150B08 7807248C */  lw         $a0, %lo(D_00840778)($at)
+    /* 50C88 00150B08 7807248C */  lw         $a0, %lo(g_fx + 0x18)($at)
     /* 50C8C 00150B0C 00608044 */  mtc1       $zero, $f12
     /* 50C90 00150B10 4001A527 */  addiu      $a1, $sp, 0x140
     /* 50C94 00150B14 993F023C */  lui        $v0, (0x3F99999A >> 16)

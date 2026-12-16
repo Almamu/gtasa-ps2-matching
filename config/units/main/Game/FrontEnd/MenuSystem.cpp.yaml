@@ -6,6 +6,7 @@ matched:
 - CheckForAccept__11CMenuSystemFUc
 - CheckForSelected__11CMenuSystemFUc
 - CreateNewMenu__11CMenuSystemFUcPcfffUcUcUcUc
+- CurrentMenuInUse__11CMenuSystem
 - DisplayGridMenu__11CMenuSystemFUcUc
 - DisplayStandardMenu__11CMenuSystemFUcUc
 - Display__11CMenuSystemFUcUc
@@ -18,9 +19,12 @@ matched:
 - Input__11CMenuSystemFUc
 - InsertMenu__11CMenuSystemFUcUcPcPcPcPcPcPcPcPcPcPcPcPcPc
 - InsertOneMenuItemWithNumber__11CMenuSystemFUcUcUcPcii
+- MenuInUse__11CMenuSystem
+- MenuNumber
 - Process__11CMenuSystemFSc
 - SetActiveMenuItem__11CMenuSystemFUcSc
 - SetColumnOrientation__11CMenuSystemFUcUcUc
 - SetColumnWidth__11CMenuSystemFUcUcUs
 - SwitchOffMenu__11CMenuSystemFUc
 - __ct__5CRGBAFv
+- num_menus_in_use__11CMenuSystem

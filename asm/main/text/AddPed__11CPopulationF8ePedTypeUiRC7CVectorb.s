@@ -45,11 +45,11 @@ glabel AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* ABF5C 001ABDDC 00000000 */  nop
   .L001ABDE0:
     /* ABF60 001ABDE0 2D984000 */  daddu      $s3, $v0, $zero
-    /* ABF64 001ABDE4 8900013C */  lui        $at, %hi(D_0088D810)
-    /* ABF68 001ABDE8 10D82290 */  lbu        $v0, %lo(D_0088D810)($at)
+    /* ABF64 001ABDE4 8900013C */  lui        $at, %hi(m_aCheatsActive__6CCheat + 0x10)
+    /* ABF68 001ABDE8 10D82290 */  lbu        $v0, %lo(m_aCheatsActive__6CCheat + 0x10)($at)
     /* ABF6C 001ABDEC 04004014 */  bnez       $v0, .L001ABE00
-    /* ABF70 001ABDF0 8900013C */   lui       $at, %hi(D_0088D80E)
-    /* ABF74 001ABDF4 0ED82290 */  lbu        $v0, %lo(D_0088D80E)($at)
+    /* ABF70 001ABDF0 8900013C */   lui       $at, %hi(m_aCheatsActive__6CCheat + 0xE)
+    /* ABF74 001ABDF4 0ED82290 */  lbu        $v0, %lo(m_aCheatsActive__6CCheat + 0xE)($at)
     /* ABF78 001ABDF8 C1004010 */  beqz       $v0, .L001AC100
     /* ABF7C 001ABDFC 00000000 */   nop
   .L001ABE00:
@@ -150,8 +150,8 @@ glabel AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* AC0C4 001ABF44 00000000 */  nop
   .L001ABF48:
     /* AC0C8 001ABF48 2D984000 */  daddu      $s3, $v0, $zero
-    /* AC0CC 001ABF4C 8900013C */  lui        $at, %hi(D_0088D82C)
-    /* AC0D0 001ABF50 2CD82290 */  lbu        $v0, %lo(D_0088D82C)($at)
+    /* AC0CC 001ABF4C 8900013C */  lui        $at, %hi(m_aCheatsActive__6CCheat + 0x2C)
+    /* AC0D0 001ABF50 2CD82290 */  lbu        $v0, %lo(m_aCheatsActive__6CCheat + 0x2C)($at)
     /* AC0D4 001ABF54 06004010 */  beqz       $v0, .L001ABF70
     /* AC0D8 001ABF58 2D880000 */   daddu     $s1, $zero, $zero
     /* AC0DC 001ABF5C 0D000224 */  addiu      $v0, $zero, 0xD
@@ -415,8 +415,8 @@ glabel AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* AC498 001AC318 9C7E110C */  jal        SetTask__12CTaskManagerFP5CTaskib
     /* AC49C 001AC31C 04004424 */   addiu     $a0, $v0, 0x4
   .L001AC320:
-    /* AC4A0 001AC320 8900013C */  lui        $at, %hi(D_0088D82D)
-    /* AC4A4 001AC324 2DD82290 */  lbu        $v0, %lo(D_0088D82D)($at)
+    /* AC4A0 001AC320 8900013C */  lui        $at, %hi(m_aCheatsActive__6CCheat + 0x2D)
+    /* AC4A4 001AC324 2DD82290 */  lbu        $v0, %lo(m_aCheatsActive__6CCheat + 0x2D)($at)
     /* AC4A8 001AC328 29004010 */  beqz       $v0, .L001AC3D0
     /* AC4AC 001AC32C 16000224 */   addiu     $v0, $zero, 0x16
     /* AC4B0 001AC330 27000216 */  bne        $s0, $v0, .L001AC3D0
@@ -460,8 +460,8 @@ glabel AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
     /* AC548 001AC3C8 C8990F0C */  jal        __dt__13CEventSexyPedFv
     /* AC54C 001AC3CC FFFF0524 */   addiu     $a1, $zero, -0x1
   .L001AC3D0:
-    /* AC550 001AC3D0 8900013C */  lui        $at, %hi(D_0088D80E)
-    /* AC554 001AC3D4 0ED82290 */  lbu        $v0, %lo(D_0088D80E)($at)
+    /* AC550 001AC3D0 8900013C */  lui        $at, %hi(m_aCheatsActive__6CCheat + 0xE)
+    /* AC554 001AC3D4 0ED82290 */  lbu        $v0, %lo(m_aCheatsActive__6CCheat + 0xE)($at)
     /* AC558 001AC3D8 5F004010 */  beqz       $v0, .L001AC558
     /* AC55C 001AC3DC 00000000 */   nop
     /* AC560 001AC3E0 2808888F */  lw         $t0, %gp_rel(ms_pPedPool__6CPools)($gp)

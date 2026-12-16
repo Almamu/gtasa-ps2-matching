@@ -5,6 +5,7 @@ matched:
 - CreateRoadsignTexture__18CCustomRoadsignMgrFPci
 - Initialise__18CCustomRoadsignMgrFv
 - RenderRoadsignAtomic__18CCustomRoadsignMgrFP8RpAtomicRC7CVector
+- pCharsetTex__18CCustomRoadsignMgr
 constants:
   CreateRoadsignAtomicA__18CCustomRoadsignMgrFffiPcPcPcPciUc+0x114: 0x00668564
   CreateRoadsignAtomicA__18CCustomRoadsignMgrFffiPcPcPcPciUc+0x2e4: 0x00627260

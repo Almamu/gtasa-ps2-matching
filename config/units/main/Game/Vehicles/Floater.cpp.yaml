@@ -9,6 +9,12 @@ matched:
 - SimpleCalcBuoyancy__9cBuoyancyFP9CPhysical
 - SimpleSumBuoyancyData__9cBuoyancyFR7CVector11tWaterLevel
 - __sinit_Floater.cpp
+- fBoatVolumeDistribution
+- fBoatVolumeDistributionDinghy
+- fBoatVolumeDistributionSail
+- fBoatVolumeDistributionSpeed
+- fVolMultiplier
+- mod_Buoyancy
 constants:
   AddSplashParticles__9cBuoyancyFP9CPhysical7CVector7CVector7CVectorUc+0x108: 0x00664EB8
   ProcessBuoyancyBoat__9cBuoyancyFP8CVehiclefP7CVectorP7CVectorb+0x23c: 0x00664EB4

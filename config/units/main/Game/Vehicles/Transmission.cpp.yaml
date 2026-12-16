@@ -3,6 +3,12 @@ matched:
 - CalculateDriveAcceleration__13cTransmissionFRCfRUcRfRCfPfPfUcUc
 - CalculateGearForSimpleCar__13cTransmissionFfRUc
 - InitGearRatios__13cTransmissionFv
+- TRANSMISSION_AI_CHEAT_INERTIA_MULT
+- TRANSMISSION_AI_CHEAT_MULT
+- TRANSMISSION_FREE_ACCELERATION
+- TRANSMISSION_NITROS_INERTIA_MULT
+- TRANSMISSION_NITROS_MULT
+- TRANSMISSION_SMOOTHER_FRAC
 - __ct__13cTransmissionFv
 constants:
   CalculateDriveAcceleration__13cTransmissionFRCfRUcRfRCfPfPfUcUc+0xc: 0x0066B400

@@ -2,8 +2,13 @@ src: src/Game/RwStuff/lights.cpp
 matched:
 - ActivateDirectional__Fv
 - AddAnExtraDirectionalLight__FP7RpWorldffffff
+- AmbientLightColourForFrame
+- AmbientLightColourForFrame_PedsCarsAndObjects
 - DeActivateDirectional__Fv
+- DirectionalLightColourForFrame
+- LightStrengths
 - LightsDestroy__FP7RpWorld
+- NumExtraDirLightsInWorld
 - ReSetAmbientAndDirectionalColours__Fv
 - RemoveExtraDirectionalLights__FP7RpWorld
 - RestoreLightsForInfraredVisionHeatObjects__Fv
@@ -17,6 +22,9 @@ matched:
 - SetLightsWithTimeOfDayColour__FP7RpWorld
 - StoreAndSetLightsForInfraredVisionHeatObjects__Fv
 - WorldReplaceNormalLightsWithScorched__FP7RpWorldf
+- pAmbient
+- pDirect
+- pExtraDirectionals
 constants:
   AmbientLightColour: 0x006795C0
   DirectionalLightColour: 0x006795D0

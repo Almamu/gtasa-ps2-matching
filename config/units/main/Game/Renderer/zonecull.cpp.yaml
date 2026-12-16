@@ -8,6 +8,8 @@ matched:
 - CamCloseInForPlayer__10CCullZonesFv
 - CamNoRain__10CCullZonesFv
 - CamStairsForPlayer__10CCullZonesFv
+- CurrentFlags_Camera__10CCullZones
+- CurrentFlags_Player__10CCullZones
 - DoExtraAirResistanceForPlayer__10CCullZonesFv
 - FewerCars__10CCullZonesFv
 - FewerPeds__10CCullZonesFv
@@ -18,6 +20,12 @@ matched:
 - FindZoneWithStairsAttributeForPlayer__10CCullZonesFv
 - Init__10CCullZonesFv
 - NoPolice__10CCullZonesFv
+- NumAttributeZones__10CCullZones
+- NumMirrorAttributeZones__10CCullZones
+- NumTunnelAttributeZones__10CCullZones
 - PlayerNoRain__10CCullZonesFv
 - PoliceAbandonCars__10CCullZonesFv
 - Update__10CCullZonesFv
+- aMirrorAttributeZones__10CCullZones
+- aTunnelAttributeZones__10CCullZones
+- bMilitaryZonesDisabled__10CCullZones

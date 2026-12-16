@@ -8,4 +8,7 @@ ms_FilePos__19CGenericGameStorage = 0x66C4C4;
 ms_FileSize__19CGenericGameStorage = 0x66C4C8;
 ms_bFailed__19CGenericGameStorage = 0x66C4CC;
 ms_bLoading__19CGenericGameStorage = 0x66C4D0;
+D_6FEFB0 = 0x6FEFB0;
+D_6FEFE0 = 0x6FEFE0;
+D_7BFB60 = 0x7BFB60;
 D_008996AA = 0x8996AA;

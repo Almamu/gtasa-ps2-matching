@@ -35,8 +35,11 @@ matched:
 - UpdateAnim__7CEntityFv
 - UpdateRpHAnim__7CEntityFv
 - UpdateRwFrame__7CEntityFv
+- WindTabel
 - __ct__7CEntityFv
 - __dt__7CEntityFv
+- __vt__7CEntity
+- gBuildings
 constants:
   CreateEffects__7CEntityFv+0x1bc: 0x005F9C80
   CreateEffects__7CEntityFv+0x1c0: 0x005F9C90

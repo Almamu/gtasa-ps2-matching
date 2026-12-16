@@ -16,10 +16,19 @@ matched:
 - GetZoneInfo__9CTheZonesFPC7CVectorPP5CZone
 - InitZonesPopulationSettings__9CTheZonesFv
 - Init__9CTheZonesFv
+- MapZoneArray__9CTheZones
+- NavigationZoneArray__9CTheZones
 - ResetZonesRevealed__9CTheZonesFv
 - SetCurrentZoneAsUnlocked__9CTheZonesFv
+- TotalNumberOfMapZones__9CTheZones
+- TotalNumberOfNavigationZones__9CTheZones
+- TotalNumberOfZoneInfos__9CTheZones
 - Update__9CTheZonesFv
+- ZoneInfoArray__9CTheZones
 - ZoneIsEntirelyContainedWithinOtherZone__9CTheZonesFP5CZoneP5CZone
+- ZonesRevealed__9CTheZones
+- ZonesVisited__9CTheZones
+- m_CurrLevel__9CTheZones
 constants:
   Init__9CTheZonesFv+0xb8: 0x00666D28
   Init__9CTheZonesFv+0xc8: 0x00666D30

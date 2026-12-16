@@ -17,6 +17,7 @@ matched:
 - SetupVehicleUpgradeFlags__16CAtomicModelInfoFPCc
 - __dt__16CAtomicModelInfoFv
 - __dt__22CDamageAtomicModelInfoFv
+- m_bCreateDamagedVersion__22CDamageAtomicModelInfo
 constants:
   FindOtherTimeModel__9CTimeInfoFPCc+0x34: 0x00667E88
   FindOtherTimeModel__9CTimeInfoFPCc+0x40: 0x00667E8C

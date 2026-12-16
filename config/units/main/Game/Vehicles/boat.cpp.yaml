@@ -7,6 +7,7 @@ matched:
 - GetBoatAtomicObjectCB__FP8RwObjectPv
 - GetComponentWorldPosition__5CBoatFiR7CVector
 - IsComponentPresent__5CBoatCFi
+- MIN_WAKE_INTERVAL__5CBoat
 - PreRender__5CBoatFv
 - ProcessControlInputs__5CBoatFUc
 - ProcessControl__5CBoatFv
@@ -16,9 +17,11 @@ matched:
 - SetModelIndex__5CBoatFUi
 - SetupModelNodes__5CBoatFv
 - Teleport__5CBoatF7CVectorUc
+- WAKE_LIFETIME__5CBoat
 - __ct__5CBoatFiUc
 - __dt__5CBoatFv
 - __sinit_boat.cpp
+- apFrameWakeGeneratingBoats__5CBoat
 - fTimeMult
 constants:
   KeepWaterOutIndices: 0x0068AB70

@@ -12,6 +12,18 @@ matched:
 - getColDef__9CColAccelFR6ColDef
 - getIplDef__9CColAccelFi
 - isCacheLoading__9CColAccelFv
+- m_colBounds__9CColAccel
+- m_iCacheState__9CColAccel
+- m_iCachingColSize__9CColAccel
+- m_iCachingIPLSize__9CColAccel
+- m_iNumColBounds__9CColAccel
+- m_iNumColItems__9CColAccel
+- m_iNumIPLItems__9CColAccel
+- m_iNumSections__9CColAccel
+- m_iSectionSize__9CColAccel
+- m_iplDefs__9CColAccel
+- mp_caccColItems__9CColAccel
+- mp_caccIPLItems__9CColAccel
 - setIplDef__9CColAccelFi6IplDef
 - startCache__9CColAccelFv
 constants:

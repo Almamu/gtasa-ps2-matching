@@ -97,6 +97,9 @@ matched:
 - IsRespondingToEvent__16CPedIntelligenceCFi
 - IsScanPermitted__23CPedAcquaintanceScannerCFRC4CPed
 - IsThreatenedBy__16CPedIntelligenceCFRC4CPed
+- LIGHT_AI_LEVEL_MAX
+- LIGHT_AI_SCALE_RANGE
+- LIGHT_AI_SCALE_RANGE2
 - LoadDecisionMaker__29CDecisionMakerTypesFileLoaderFPCcR14CDecisionMaker
 - LoadDecisionMaker__29CDecisionMakerTypesFileLoaderFPCcUcUc
 - LoadEventIndices__19CDecisionMakerTypesFv
@@ -117,6 +120,7 @@ matched:
 - RemoveDecisionMaker__19CDecisionMakerTypesFi
 - Respects__16CPedIntelligenceCFRC4CPed
 - RestorePedDecisionMakerType__16CPedIntelligenceFv
+- STEALTH_KILL_RANGE
 - ScanAcquaintanceTypes__23CPedAcquaintanceScannerFRC4CPediiP4CPedRP4CPedRi
 - ScanForAttractorsInPtrList__17CAttractorScannerFR8CPtrListRC4CPed
 - ScanForAttractorsInRange__17CAttractorScannerFRC4CPed
@@ -130,6 +134,7 @@ matched:
 - ScanForPedPotentialCollisionEvents__29CPedPotentialCollisionScannerCFRC4CPedP4CPed
 - ScanForSexyPedEvents__15CSexyPedScannerFRC4CPedPP7CEntityi
 - ScanForVehiclePotentialCollisionEvents__33CVehiclePotentialCollisionScannerFRC4CPedPP7CEntityi
+- ScriptReferenceIndex__19CDecisionMakerTypes
 - SetDefault__9CDecisionFv
 - SetEffectInUse__16CPedIntelligenceFP9C2dEffect
 - SetHearingRange__16CPedIntelligenceFf
@@ -160,6 +165,28 @@ matched:
 - __dt__28CEventPlayerCollisionWithPedFv
 - __dt__33CEventAcquaintancePedHateBadlyLitFv
 - __sinit_PedIntelligence.cpp
+- __vt__11CPedScanner
+- __vt__14CEntityScanner
+- __vt__14CObjectScanner
+- __vt__15CVehicleScanner
+- g_InterestingEvents
+- m_bIsActive__19CDecisionMakerTypes
+- m_pPedDecisionTypes__19CDecisionMakerTypes
+- m_sDeadPedWalkingTimer__13CEventScanner
+- m_types__19CDecisionMakerTypes
+- ms_fMinAvoidScaredSpeed__33CVehiclePotentialCollisionScanner
+- ms_fMinAvoidSpeed__33CVehiclePotentialCollisionScanner
+- ms_fNearbyFireRange__18CNearbyFireScanner
+- ms_fNormalZThreshold__34CBuildingPotentialCollisionScanner
+- ms_fPedAvoidDistance__29CPedPotentialCollisionScanner
+- ms_fSenseRangeOfMissionPeds__16CPedIntelligence
+- ms_fThresholdDotProduct__23CPedAcquaintanceScanner
+- ms_fVehicleThreatMultiplier__33CVehiclePotentialCollisionScanner
+- ms_iAcquaintanceLatencyPeriodDefinite__23CPedAcquaintanceScanner
+- ms_iAcquaintanceLatencyPeriodMaybe__23CPedAcquaintanceScanner
+- ms_iAcquaintanceScanPeriod__23CPedAcquaintanceScanner
+- ms_iDesiredMoveState__16CPedIntelligence
+- ms_iStaticCounterStuckCount__16CPedIntelligence
 constants:
   GetUsingParachute__16CPedIntelligenceCFv+0x90: 0x006258D8
   LoadDecisionMaker__29CDecisionMakerTypesFileLoaderFPCcR14CDecisionMaker+0x34: 0x00625770

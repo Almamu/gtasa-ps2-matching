@@ -42,6 +42,20 @@ matched:
 - WeAreInInteriorTransition__17CEntryExitManagerFv
 - __ct__32CPool_LT_10CEntryExit_CM_10CEntryExit_GT_FiPCc
 - __dt__26CTaskSimpleUninterruptableFv
+- mp_Active__17CEntryExitManager
+- mp_QuadTree__17CEntryExitManager
+- mp_poolEntryExits__17CEntryExitManager
+- ms_bBurglaryHousesEnabled__17CEntryExitManager
+- ms_bDisabled__17CEntryExitManager
+- ms_bWarping__10CEntryExit
+- ms_entryExitStackPosn__17CEntryExitManager
+- ms_entryExitStack__17CEntryExitManager
+- ms_exitEnterState__17CEntryExitManager
+- ms_numVisibleEntities__17CEntryExitManager
+- ms_oldAreaCode__17CEntryExitManager
+- ms_pDoor__10CEntryExit
+- ms_spawnPoint__10CEntryExit
+- ms_visibleEntityList__17CEntryExitManager
 constants:
   GenerateAmbientPeds__10CEntryExitFRC7CVector+0x68: 0x006680F8
   GenerateAmbientPeds__10CEntryExitFRC7CVector+0x7c: 0x00668100

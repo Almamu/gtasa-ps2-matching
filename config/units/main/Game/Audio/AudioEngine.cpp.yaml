@@ -4,6 +4,7 @@ matched:
 - AttachMissionAudioToObject__12CAudioEngineFUcP7CObject
 - AttachMissionAudioToPed__12CAudioEngineFUcP4CPed
 - AttachMissionAudioToPhysical__12CAudioEngineFUcP9CPhysical
+- AudioEngine
 - ClearMissionAudio__12CAudioEngineFUc
 - DisplayRadioStationName__12CAudioEngineFv
 - DoesAmbienceTrackOverrideRadio__12CAudioEngineFv

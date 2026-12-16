@@ -1,6 +1,7 @@
 src: src/Game/Vehicles/Planes.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- ANDROM_COL_ANGLE_MULT__6CPlane
 - AreWeInNoBigPlaneZone__6CPlaneFv
 - AreWeInNoPlaneZone__6CPlaneFv
 - BlowUpCar__6CPlaneFP7CEntityUc
@@ -9,9 +10,24 @@ matched:
 - DoPlaneGenerationAndRemoval__6CPlaneFv
 - FindPlaneCreationCoors__6CPlaneFP7CVectorP7CVectorPfPfb
 - Fix__6CPlaneFv
+- GenPlane_Active__6CPlane
+- GenPlane_LastTimeGenerated__6CPlane
+- GenPlane_ModelIndex__6CPlane
+- GenPlane_Status__6CPlane
+- HARRIER_NOZZLE_ROTATERATE
+- HARRIER_NOZZLE_ROTATE_LIMIT__6CPlane
+- HARRIER_NOZZLE_SWITCH_LIMIT__6CPlane
 - InitPlaneGenerationAndRemoval__6CPlaneFv
 - IsAlreadyFlying__6CPlaneFv
 - OpenDoor__6CPlaneFP4CPedi6eDoorsfb
+- PLANE_DAMAGE_DESTROY_THRESHHOLD
+- PLANE_DAMAGE_SCALE_MASS
+- PLANE_DAMAGE_THRESHHOLD
+- PLANE_DAMAGE_WAVE_COUNTER_VAR
+- PLANE_MAX_PROP_SPEED__6CPlane
+- PLANE_MIN_PROP_SPEED__6CPlane
+- PLANE_ROC_PROP_SPEED__6CPlane
+- PLANE_STD_PROP_SPEED__6CPlane
 - PreRender__6CPlaneFv
 - ProcessControlInputs__6CPlaneFUc
 - ProcessControl__6CPlaneFv
@@ -26,6 +42,7 @@ matched:
 - __ct__6CPlaneFiUc
 - __dt__6CPlaneFv
 - __sinit_Planes.cpp
+- vecRCBaronGunPos
 constants:
   DoPlaneGenerationAndRemoval__6CPlaneFv+0x2e0: 0x0064E080
   DoPlaneGenerationAndRemoval__6CPlaneFv+0x5b8: 0x006634BC

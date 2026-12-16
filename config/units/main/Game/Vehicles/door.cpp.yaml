@@ -1,6 +1,12 @@
 src: src/Game/Vehicles/door.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- BOUNCE_HANGING_DAMP_MULT__14CBouncingPanel
+- BOUNCE_HANGING_RETURN_MULT__14CBouncingPanel
+- BOUNCE_SPRING_DAMP_MULT__14CBouncingPanel
+- BOUNCE_SPRING_RETURN_MULT__14CBouncingPanel
+- BOUNCE_VEL_CHANGE_LIMIT__14CBouncingPanel
+- DOOR_SPEED_MAX_CAPPED__5CDoor
 - GetAngleOpenRatio__5CDoorCFv
 - IsClosed__5CDoorCFv
 - IsFullyOpen__5CDoorCFv

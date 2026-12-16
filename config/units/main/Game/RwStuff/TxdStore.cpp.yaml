@@ -32,6 +32,9 @@ matched:
 - TxdStoreLoadCB__FPCcPCc
 - __ct__22CPool_LT_6TxdDef_CM_6TxdDef_GT_FiPCc
 - __dt__22CPool_LT_6TxdDef_CM_6TxdDef_GT_Fv
+- ms_lastSlotFound__9CTxdStore
+- ms_pStoredTxd__9CTxdStore
+- ms_pTxdPool__9CTxdStore
 constants:
   Initialise__9CTxdStoreFv+0x28: 0x006000C0
   Initialise__9CTxdStoreFv+0x54: 0x006677F8

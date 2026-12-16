@@ -15,3 +15,7 @@ matched:
 - __dt__10CPlaceableFv
 - __dt__11CMatrixLinkFv
 - __sinit_Placeable.cpp
+- __vt__10CPlaceable
+- gDummyMatrix
+- gMatrixList
+- numMatrices

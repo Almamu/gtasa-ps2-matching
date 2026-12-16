@@ -57,6 +57,21 @@ matched:
 - __ct__Q217CVehicleModelInfo17CVehicleStructureFv
 - __dt__15UpgradePosnDescFv
 - __sinit_VehicleModelInfo.cpp
+- __vt__17CVehicleModelInfo
+- gpWhiteTexture
+- m_pInfoPool__Q217CVehicleModelInfo17CVehicleStructure
+- ms_compsToUse__17CVehicleModelInfo
+- ms_compsUsed__17CVehicleModelInfo
+- ms_currentCol__17CVehicleModelInfo
+- ms_lightsOn__17CVehicleModelInfo
+- ms_linkedUpgrades__17CVehicleModelInfo
+- ms_numWheelUpgrades__17CVehicleModelInfo
+- ms_pLightsOnTexture__17CVehicleModelInfo
+- ms_pLightsTexture__17CVehicleModelInfo
+- ms_pRemapTexture__17CVehicleModelInfo
+- ms_upgradeWheels__17CVehicleModelInfo
+- ms_vehicleColourTable__17CVehicleModelInfo
+- vehicleTxd
 constants:
   AreMaterialsEqual__FP10RpMaterialP10RpMaterial: 0x0028FEA0
   FindTextureCB__17CVehicleModelInfoFPCc+0x4c: 0x00666C78

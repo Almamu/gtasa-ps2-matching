@@ -47,6 +47,25 @@ matched:
 - __ct__7CVectorFfff
 - __ml__FfRC7CVector
 - __sinit_Collision.cpp
+- bCamCollideWithBuildings__10CCollision
+- bCamCollideWithObjects__10CCollision
+- bCamCollideWithPeds__10CCollision
+- bCamCollideWithVehicles__10CCollision
+- gLimitPrecisionOfBinarySearch
+- gNumColCacheEntries
+- gNumEntitiesSetInvisible
+- gTopSphereCastTest
+- gnBottom
+- gnLeft
+- gnRight
+- gnTop
+- gpColCache
+- gpColCache2
+- gpMadeInvisibleEntities
+- ms_colModelCache__10CCollision
+- ms_collisionInMemory__10CCollision
+- ms_iProcessLineNumCrossings__10CCollision
+- relVelCamCollisionVehiclesSqr__10CCollision
 constants:
   CheckCameraCollisionVehicles__10CCollisionFiiP7CColBoxP10CColSphereP10CColSphereP10CColSphereP7CVector+0xa8: 0x0066B384
   CheckCameraCollisionVehicles__10CCollisionFiiP7CColBoxP10CColSphereP10CColSphereP10CColSphereP7CVector+0x2b8: 0x0066B388

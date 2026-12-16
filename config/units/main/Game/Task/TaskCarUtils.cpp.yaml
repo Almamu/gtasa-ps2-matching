@@ -38,6 +38,16 @@ matched:
 - __ct__28CTaskUtilityLineUpPedWithCarFRC7CVectoriii
 - __dt__28CTaskUtilityLineUpPedWithCarFv
 - __sinit_TaskCarUtils.cpp
+- ms_bPedOffsetsCalculated__13CCarEnterExit
+- ms_fMaxSpeed_CanDragPedOut__13CCarEnterExit
+- ms_fMaxSpeed_PlayerCanDragPedOut__13CCarEnterExit
+- ms_fPlayerMinQuitTime__13CCarEnterExit
+- ms_vecPedBedLAnimOffset__13CCarEnterExit
+- ms_vecPedBedRAnimOffset__13CCarEnterExit
+- ms_vecPedChairAnimOffset__13CCarEnterExit
+- ms_vecPedDeskAnimOffset__13CCarEnterExit
+- ms_vecPedGetUpAnimOffset__13CCarEnterExit
+- ms_vecPedQuickDraggedOutCarAnimOffset__13CCarEnterExit
 constants:
   GetNearestCarDoor__13CCarEnterExitFRC4CPedRC8CVehicleR7CVectorRi+0x1ac: 0x00663690
   GetNearestCarDoor__13CCarEnterExitFRC4CPedRC8CVehicleR7CVectorRi+0x3d0: 0x006636B0

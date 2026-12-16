@@ -126,6 +126,7 @@ matched:
 - __dt__31CTaskComplexEvasiveDiveAndGetUpFv
 - __dt__36CTaskComplexWalkRoundBuildingAttemptFv
 - __dt__42CTaskComplexDiveFromAttachedEntityAndGetUpFv
+- ms_iDownTime__25CTaskComplexHitPedWithCar
 constants:
   '@STRING@__ct__18CTaskSimpleHitWallFv': 0x006512C8
   '@STRING@__ct__24CTaskSimpleHitFromBehindFv': 0x006512D0

@@ -420,6 +420,12 @@ matched:
 - __dt__43CTaskComplexUseClosestFreeScriptedAttractorFv
 - __dt__49CTaskComplexObserveTrafficLightsAndAchieveHeadingFv
 - __sinit_TaskBasic.cpp
+- ms_bIsOpened__14CTaskSequences
+- ms_entries__23CScriptedBrainTaskStore
+- ms_iActiveSequence__14CTaskSequences
+- ms_iDuration__38CTaskComplexSitDownThenIdleThenStandUp
+- ms_iStandStillTime__21CTaskSimpleStandStill
+- ms_taskSequence__14CTaskSequences
 constants:
   '@STRING@__ct__22CTaskSimpleHitFromBackFv': 0x006511D8
   '@STRING@__ct__22CTaskSimpleHitFromLeftFv': 0x006511C8

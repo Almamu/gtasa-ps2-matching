@@ -18,5 +18,6 @@ matched:
 - __ct__38CPool_LT_13CQuadTreeNode_CM_13CQuadTreeNode_GT_FiPCc
 - __ct__8CPtrNodeFPv
 - __nw__13CQuadTreeNodeFUi
+- ms_pQuadTreeNodePool__13CQuadTreeNode
 constants:
   InitPool__13CQuadTreeNodeFv+0x24: 0x00626868

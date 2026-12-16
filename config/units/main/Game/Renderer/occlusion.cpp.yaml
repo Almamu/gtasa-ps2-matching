@@ -9,6 +9,9 @@ matched:
 - ListWalkThroughFA__10COcclusion
 - NearCamera__9COccluderFv
 - NearbyList__10COcclusion
+- NumActiveOccluders__10COcclusion
+- NumInteriorOccludersOnMap__10COcclusion
+- NumOccludersOnMap__10COcclusion
 - OccluderHidesBehind__10COcclusionFP15CActiveOccluderP15CActiveOccluder
 - PreviousListWalkThroughFA__10COcclusion
 - ProcessBeforeRendering__10COcclusionFv
@@ -16,3 +19,14 @@ matched:
 - __ct__15CActiveOccluderFv
 - __ct__9CVuVectorFv
 - __sinit_occlusion.cpp
+- aActiveOccluders__10COcclusion
+- aInteriorOccluders__10COcclusion
+- aOccluders__10COcclusion
+- gCenterOnScreen
+- gMaxXInOccluder
+- gMaxYInOccluder
+- gMinXInOccluder
+- gMinYInOccluder
+- gOccluderCoors
+- gOccluderCoorsOnScreen
+- gOccluderCoorsValid

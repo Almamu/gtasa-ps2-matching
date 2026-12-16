@@ -7,5 +7,6 @@ matched:
 - Update__9CShotInfoFv
 - __ct__9CShotInfoFv
 - __sinit_ShotInfo.cpp
+- ms_afRandTable__9CShotInfo
 constants:
   gaShotInfo: 0x006871A0

@@ -379,22 +379,22 @@ glabel AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVector
     /* 308FC 0013077C 2D208002 */   daddu     $a0, $s4, $zero
     /* 30900 00130780 40004010 */  beqz       $v0, .L00130884
     /* 30904 00130784 00000000 */   nop
-    /* 30908 00130788 7000013C */  lui        $at, %hi(D_006FE689)
-    /* 3090C 0013078C 7000093C */  lui        $t1, %hi(D_006FE934)
-    /* 30910 00130790 89E62B90 */  lbu        $t3, %lo(D_006FE689)($at)
-    /* 30914 00130794 7000083C */  lui        $t0, %hi(D_006FE958)
-    /* 30918 00130798 7000073C */  lui        $a3, %hi(D_006FE938)
-    /* 3091C 0013079C 7000063C */  lui        $a2, %hi(D_006FE95C)
-    /* 30920 001307A0 7000053C */  lui        $a1, %hi(D_006FE93C)
-    /* 30924 001307A4 7000033C */  lui        $v1, %hi(D_006FE960)
+    /* 30908 00130788 7000013C */  lui        $at, %hi(TheCamera + 0x59)
+    /* 3090C 0013078C 7000093C */  lui        $t1, %hi(TheCamera + 0x304)
+    /* 30910 00130790 89E62B90 */  lbu        $t3, %lo(TheCamera + 0x59)($at)
+    /* 30914 00130794 7000083C */  lui        $t0, %hi(TheCamera + 0x328)
+    /* 30918 00130798 7000073C */  lui        $a3, %hi(TheCamera + 0x308)
+    /* 3091C 0013079C 7000063C */  lui        $a2, %hi(TheCamera + 0x32C)
+    /* 30920 001307A0 7000053C */  lui        $a1, %hi(TheCamera + 0x30C)
+    /* 30924 001307A4 7000033C */  lui        $v1, %hi(TheCamera + 0x330)
     /* 30928 001307A8 7000023C */  lui        $v0, %hi(TheCamera)
-    /* 3092C 001307AC 34E92925 */  addiu      $t1, $t1, %lo(D_006FE934)
-    /* 30930 001307B0 58E90825 */  addiu      $t0, $t0, %lo(D_006FE958)
-    /* 30934 001307B4 38E9E724 */  addiu      $a3, $a3, %lo(D_006FE938)
-    /* 30938 001307B8 5CE9C624 */  addiu      $a2, $a2, %lo(D_006FE95C)
-    /* 3093C 001307BC 3CE9A524 */  addiu      $a1, $a1, %lo(D_006FE93C)
+    /* 3092C 001307AC 34E92925 */  addiu      $t1, $t1, %lo(TheCamera + 0x304)
+    /* 30930 001307B0 58E90825 */  addiu      $t0, $t0, %lo(TheCamera + 0x328)
+    /* 30934 001307B4 38E9E724 */  addiu      $a3, $a3, %lo(TheCamera + 0x308)
+    /* 30938 001307B8 5CE9C624 */  addiu      $a2, $a2, %lo(TheCamera + 0x32C)
+    /* 3093C 001307BC 3CE9A524 */  addiu      $a1, $a1, %lo(TheCamera + 0x30C)
     /* 30940 001307C0 C0500B00 */  sll        $t2, $t3, 3
-    /* 30944 001307C4 60E96324 */  addiu      $v1, $v1, %lo(D_006FE960)
+    /* 30944 001307C4 60E96324 */  addiu      $v1, $v1, %lo(TheCamera + 0x330)
     /* 30948 001307C8 21504B01 */  addu       $t2, $t2, $t3
     /* 3094C 001307CC 30E64224 */  addiu      $v0, $v0, %lo(TheCamera)
     /* 30950 001307D0 C0500A00 */  sll        $t2, $t2, 3
@@ -566,10 +566,10 @@ glabel AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVector
     /* 30BC4 00130A44 F03B040C */  jal        SetTranslate__7CMatrixFfff
     /* 30BC8 00130A48 C000A427 */   addiu     $a0, $sp, 0xC0
   .L00130A4C:
-    /* 30BCC 00130A4C 6800033C */  lui        $v1, %hi(D_00686CB0)
+    /* 30BCC 00130A4C 6800033C */  lui        $v1, %hi(gaProjectileInfo + 0x10)
     /* 30BD0 00130A50 2D880000 */  daddu      $s1, $zero, $zero
     /* 30BD4 00130A54 02000010 */  b          .L00130A60
-    /* 30BD8 00130A58 B06C6324 */   addiu     $v1, $v1, %lo(D_00686CB0)
+    /* 30BD8 00130A58 B06C6324 */   addiu     $v1, $v1, %lo(gaProjectileInfo + 0x10)
   .L00130A5C:
     /* 30BDC 00130A5C 01003126 */  addiu      $s1, $s1, 0x1
   .L00130A60:
@@ -782,10 +782,10 @@ glabel AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVector
     /* 30EDC 00130D5C 6800033C */  lui        $v1, %hi(gaProjectileInfo)
     /* 30EE0 00130D60 21205100 */  addu       $a0, $v0, $s1
     /* 30EE4 00130D64 A06C6324 */  addiu      $v1, $v1, %lo(gaProjectileInfo)
-    /* 30EE8 00130D68 6800023C */  lui        $v0, %hi(D_00686CA4)
+    /* 30EE8 00130D68 6800023C */  lui        $v0, %hi(gaProjectileInfo + 0x4)
     /* 30EEC 00130D6C 80200400 */  sll        $a0, $a0, 2
     /* 30EF0 00130D70 21186400 */  addu       $v1, $v1, $a0
-    /* 30EF4 00130D74 A46C4224 */  addiu      $v0, $v0, %lo(D_00686CA4)
+    /* 30EF4 00130D74 A46C4224 */  addiu      $v0, $v0, %lo(gaProjectileInfo + 0x4)
     /* 30EF8 00130D78 21104400 */  addu       $v0, $v0, $a0
     /* 30EFC 00130D7C 000073AC */  sw         $s3, 0x0($v1)
     /* 30F00 00130D80 000054AC */  sw         $s4, 0x0($v0)
@@ -810,9 +810,9 @@ glabel AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVector
     /* 30F4C 00130DCC 9001A0C7 */  lwc1       $f0, 0x190($sp)
     /* 30F50 00130DD0 0000288D */  lw         $t0, 0x0($t1)
     /* 30F54 00130DD4 C0101100 */  sll        $v0, $s1, 3
-    /* 30F58 00130DD8 6800043C */  lui        $a0, %hi(D_00686CAC)
+    /* 30F58 00130DD8 6800043C */  lui        $a0, %hi(gaProjectileInfo + 0xC)
     /* 30F5C 00130DDC 21105100 */  addu       $v0, $v0, $s1
-    /* 30F60 00130DE0 AC6C8424 */  addiu      $a0, $a0, %lo(D_00686CAC)
+    /* 30F60 00130DE0 AC6C8424 */  addiu      $a0, $a0, %lo(gaProjectileInfo + 0xC)
     /* 30F64 00130DE4 80280200 */  sll        $a1, $v0, 2
     /* 30F68 00130DE8 21208500 */  addu       $a0, $a0, $a1
     /* 30F6C 00130DEC 05000224 */  addiu      $v0, $zero, 0x5
@@ -836,9 +836,9 @@ glabel AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVector
     /* 30FB4 00130E34 5C0143AC */  sw         $v1, 0x15C($v0)
   .L00130E38:
     /* 30FB8 00130E38 C0181100 */  sll        $v1, $s1, 3
-    /* 30FBC 00130E3C 6800023C */  lui        $v0, %hi(D_00686CA8)
+    /* 30FBC 00130E3C 6800023C */  lui        $v0, %hi(gaProjectileInfo + 0x8)
     /* 30FC0 00130E40 21187100 */  addu       $v1, $v1, $s1
-    /* 30FC4 00130E44 A86C4224 */  addiu      $v0, $v0, %lo(D_00686CA8)
+    /* 30FC4 00130E44 A86C4224 */  addiu      $v0, $v0, %lo(gaProjectileInfo + 0x8)
     /* 30FC8 00130E48 80180300 */  sll        $v1, $v1, 2
     /* 30FCC 00130E4C 21104300 */  addu       $v0, $v0, $v1
     /* 30FD0 00130E50 00005EAC */  sw         $fp, 0x0($v0)
@@ -854,9 +854,9 @@ glabel AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVector
   .L00130E78:
     /* 30FF8 00130E78 01000524 */  addiu      $a1, $zero, 0x1
     /* 30FFC 00130E7C 21185100 */  addu       $v1, $v0, $s1
-    /* 31000 00130E80 6800023C */  lui        $v0, %hi(D_00686CB0)
+    /* 31000 00130E80 6800023C */  lui        $v0, %hi(gaProjectileInfo + 0x10)
     /* 31004 00130E84 80200300 */  sll        $a0, $v1, 2
-    /* 31008 00130E88 B06C4224 */  addiu      $v0, $v0, %lo(D_00686CB0)
+    /* 31008 00130E88 B06C4224 */  addiu      $v0, $v0, %lo(gaProjectileInfo + 0x10)
     /* 3100C 00130E8C 80181100 */  sll        $v1, $s1, 2
     /* 31010 00130E90 21204400 */  addu       $a0, $v0, $a0
     /* 31014 00130E94 6800023C */  lui        $v0, %hi(ms_apProjectile__15CProjectileInfo)
@@ -886,15 +886,15 @@ glabel AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVector
     /* 31070 00130EF0 0000E0C4 */  lwc1       $f0, 0x0($a3)
     /* 31074 00130EF4 C0101100 */  sll        $v0, $s1, 3
     /* 31078 00130EF8 21105100 */  addu       $v0, $v0, $s1
-    /* 3107C 00130EFC 6800033C */  lui        $v1, %hi(D_00686CB4)
+    /* 3107C 00130EFC 6800033C */  lui        $v1, %hi(gaProjectileInfo + 0x14)
     /* 31080 00130F00 80300200 */  sll        $a2, $v0, 2
-    /* 31084 00130F04 B46C6324 */  addiu      $v1, $v1, %lo(D_00686CB4)
+    /* 31084 00130F04 B46C6324 */  addiu      $v1, $v1, %lo(gaProjectileInfo + 0x14)
     /* 31088 00130F08 21286600 */  addu       $a1, $v1, $a2
-    /* 3108C 00130F0C 6800023C */  lui        $v0, %hi(D_00686CB8)
-    /* 31090 00130F10 B86C4224 */  addiu      $v0, $v0, %lo(D_00686CB8)
-    /* 31094 00130F14 6800033C */  lui        $v1, %hi(D_00686CBC)
+    /* 3108C 00130F0C 6800023C */  lui        $v0, %hi(gaProjectileInfo + 0x18)
+    /* 31090 00130F10 B86C4224 */  addiu      $v0, $v0, %lo(gaProjectileInfo + 0x18)
+    /* 31094 00130F14 6800033C */  lui        $v1, %hi(gaProjectileInfo + 0x1C)
     /* 31098 00130F18 21204600 */  addu       $a0, $v0, $a2
-    /* 3109C 00130F1C BC6C6324 */  addiu      $v1, $v1, %lo(D_00686CBC)
+    /* 3109C 00130F1C BC6C6324 */  addiu      $v1, $v1, %lo(gaProjectileInfo + 0x1C)
     /* 310A0 00130F20 0000A0E4 */  swc1       $f0, 0x0($a1)
     /* 310A4 00130F24 13000224 */  addiu      $v0, $zero, 0x13
     /* 310A8 00130F28 0400E0C4 */  lwc1       $f0, 0x4($a3)
@@ -942,9 +942,9 @@ glabel AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVector
     /* 31144 00130FC4 88510F0C */  jal        CreateFxSystem__11FxManager_cFPcP5RwV3dP11RwMatrixTagUc
     /* 31148 00130FC8 2D400000 */   daddu     $t0, $zero, $zero
     /* 3114C 00130FCC C0201100 */  sll        $a0, $s1, 3
-    /* 31150 00130FD0 6800033C */  lui        $v1, %hi(D_00686CC0)
+    /* 31150 00130FD0 6800033C */  lui        $v1, %hi(gaProjectileInfo + 0x20)
     /* 31154 00130FD4 21209100 */  addu       $a0, $a0, $s1
-    /* 31158 00130FD8 C06C6324 */  addiu      $v1, $v1, %lo(D_00686CC0)
+    /* 31158 00130FD8 C06C6324 */  addiu      $v1, $v1, %lo(gaProjectileInfo + 0x20)
     /* 3115C 00130FDC 80200400 */  sll        $a0, $a0, 2
     /* 31160 00130FE0 21186400 */  addu       $v1, $v1, $a0
     /* 31164 00130FE4 000062AC */  sw         $v0, 0x0($v1)

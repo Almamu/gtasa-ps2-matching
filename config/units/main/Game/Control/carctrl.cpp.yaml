@@ -2,6 +2,7 @@ src: src/Game/Control/carctrl.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - CanBeInterruptedBySameEvent__21CEventAcquaintancePedCFv
+- CarDensityMultiplier__8CCarCtrl
 - ChooseBoatModel__8CCarCtrlFv
 - ChooseCarModelToLoad__8CCarCtrlFi
 - ChooseModel__8CCarCtrlFPi
@@ -11,6 +12,7 @@ matched:
 - CloneEditable__25CEventAcquaintancePedHateCFv
 - Clone__22CEventEditableResponseCFv
 - Cos__6CMathsFf
+- CountDownToCarsAtStart__8CCarCtrl
 - CreateCarForScript__8CCarCtrlFi7CVectorUc
 - CreateConvoy__8CCarCtrlFP8CVehiclei
 - CreatePoliceChase__8CCarCtrlFP8CVehiclei12CNodeAddress
@@ -63,7 +65,18 @@ matched:
 - JoinCarWithRoadAccordingToMission__8CCarCtrlFP8CVehicle
 - JoinCarWithRoadSystemGotoCoors__8CCarCtrlFP8CVehicleRC7CVectorbb
 - JoinCarWithRoadSystem__8CCarCtrlFP8CVehicle
+- LastTimeAmbulanceCreated__8CCarCtrl
+- LastTimeFireTruckCreated__8CCarCtrl
+- LastTimeLawEnforcerCreated__8CCarCtrl
 - MapCouldMoveInThisArea__8CCarCtrlFff
+- MaxNumberOfCarsInUse__8CCarCtrl
+- NumAmbulancesOnDuty__8CCarCtrl
+- NumFireTrucksOnDuty__8CCarCtrl
+- NumLawEnforcerCars__8CCarCtrl
+- NumMissionCars__8CCarCtrl
+- NumParkedCars__8CCarCtrl
+- NumPermanentVehicles__8CCarCtrl
+- NumRandomCars__8CCarCtrl
 - PickNextNodeAccordingStrategy__8CCarCtrlFP8CVehicle
 - PickNextNodeRandomly__8CCarCtrlFP8CVehicle
 - PickNextNodeToChaseCar__8CCarCtrlFP8CVehiclefffP8CVehicle
@@ -78,6 +91,8 @@ matched:
 - RemoveFromInterestingVehicleList__8CCarCtrlFP8CVehicle
 - ScanForPedDanger__8CCarCtrlFP8CVehicle
 - ScriptGenerateOneEmergencyServicesCar__8CCarCtrlFUi7CVector
+- SequenceElements
+- SequenceRandomOffset
 - SetCoordsOfScriptCar__8CCarCtrlFP8CVehiclefffUcUc
 - SetUpDriverAndPassengersForVehicle__8CCarCtrlFP8CVehicleiibbi
 - Sin__6CMathsFf
@@ -120,6 +135,7 @@ matched:
 - TestForThisAngle__FfP7CVectorP7CVectorP7CVectorP7CVectorP7CVectorP7CVectorP7CVectorP7CVectorfffb
 - ThisRoadObjectCouldMove__8CCarCtrlFUi
 - ThisVehicleShouldTryNotToTurn__8CCarCtrlFP8CVehicle
+- TimeNextMadDriverChaseCreated__8CCarCtrl
 - TriggerDogFightMoves__8CCarCtrlFP8CVehicleP8CVehicle
 - UpdateCarCount__8CCarCtrlFP8CVehicleUc
 - UpdateCarOnRails__8CCarCtrlFP8CVehicle
@@ -130,6 +146,12 @@ matched:
 - WeaveThroughObjectsSectorList__8CCarCtrlFR8CPtrListP8CVehicleffffPfPf
 - WeaveThroughPedsSectorList__8CCarCtrlFR8CPtrListP8CVehicleP9CPhysicalffffPfPf
 - __dt__25CEventAcquaintancePedHateFv
+- aCarsToKeepTime
+- apCarsToKeep
+- bAllowEmergencyServicesToBeCreated__8CCarCtrl
+- bCarIsBeingCreated__8CCarCtrl
+- bCarsGeneratedAroundCamera__8CCarCtrl
+- bSequenceOtherWay
 constants:
   '@LOCAL@FindFlightHeight__FP6CPlanef@AnglesToTest': 0x005F9230
   FlyAIPlaneInCertainDirection__8CCarCtrlFP6CPlane+0x5d8: 0x00665244

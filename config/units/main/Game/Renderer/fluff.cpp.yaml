@@ -16,6 +16,7 @@ matched:
 - Shutdown__11CEscalatorsFv
 - Shutdown__13CMovingThingsFv
 - SwitchOff__10CEscalatorFv
+- TrailIndices
 - Update__10CEscalatorFv
 - Update__11CEscalatorsFv
 - Update__12CPlaneTrailsFv
@@ -24,3 +25,6 @@ matched:
 - __ct__11CPlaneTrailFv
 - __dt__10CEscalatorFv
 - __sinit_fluff.cpp
+- aArray__11CEscalators
+- aArray__12CPlaneTrails
+- deletingEscalator

@@ -7,6 +7,11 @@ matched:
 - RenderOneXLUSprite_Rotate_Aspect__7CSpriteFfffffUcUcUcsffUc
 - RenderOneXLUSprite_Triangle__7CSpriteFfffffffUcUcUcsfUc
 - RenderOneXLUSprite__7CSpriteFfffffUcUcUcsfUcUcUc
+- TempBufferIndicesStored
+- TempBufferVerticesStored
+- m_bFlushSpriteBufferSwitchZTest__7CSprite
+- m_f2DFarScreenZ__7CSprite
+- m_f2DNearScreenZ__7CSprite
 constants:
   nSpriteBufferIndex: 0x0066B34C
   verts: 0x00685840

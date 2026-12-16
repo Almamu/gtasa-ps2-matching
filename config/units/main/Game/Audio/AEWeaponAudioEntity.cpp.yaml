@@ -19,6 +19,8 @@ matched:
 - VirtualChannelSoundAllocated__20CAEWeaponAudioEntityFsP8CAESound
 - WeaponFire__20CAEWeaponAudioEntityF11eWeaponTypeP9CPhysicali
 - WeaponReload__20CAEWeaponAudioEntityF11eWeaponTypeP9CPhysicali
+- __vt__20CAEWeaponAudioEntity
+- gfWeaponPlaneFrequencyVariations
 constants:
   UpdateParameters__20CAEWeaponAudioEntityFP8CAESounds+0x34: 0x00657B80
   WeaponFire__20CAEWeaponAudioEntityF11eWeaponTypeP9CPhysicali+0x28: 0x00657BC0

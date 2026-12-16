@@ -10,7 +10,9 @@ matched:
 - CustomPipeMaterialSetup__23CCustomBuildingPipelineFP10RpMaterial
 - IsCBPCMaterialPipelineAttached__23CCustomBuildingRendererFP10RpMaterial
 - IsCBPCPipelineAttached__23CCustomBuildingRendererFP8RpAtomic
+- MatPipeline__23CCustomBuildingPipeline
 - PluginAttach__23CCustomBuildingRendererFv
 - UpdateBuildingAmbientColours__Fv
 - UpdateDayNightBalanceParam__23CCustomBuildingRendererFv
 - Update__23CCustomBuildingRendererFv
+- gbCustomBuildingGeometryHasNormals

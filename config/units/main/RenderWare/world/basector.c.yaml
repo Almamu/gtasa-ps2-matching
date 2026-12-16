@@ -12,5 +12,6 @@ matched:
 - RpWorldSectorValidatePlugins
 - _rpSectorClose
 - _rpSectorOpen
+- sectorTKList
 constants:
   sectorModule: 0x0066C3C8

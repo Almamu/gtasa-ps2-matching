@@ -1,6 +1,7 @@
 src: src/Game/Audio/AEAmbienceTrackManager.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- AEAmbienceTrackManager
 - CheckForPause__23CAEAmbienceTrackManagerFv
 - GetAmbienceTrackStatus__23CAEAmbienceTrackManagerFv
 - IsAmbienceRadioActive__23CAEAmbienceTrackManagerFv

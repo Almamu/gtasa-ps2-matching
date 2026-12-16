@@ -2,6 +2,8 @@ src: src/Game/Core/FileLoader.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - AsDamageAtomicModelInfoPtr__14CBaseModelInfoFv
+- D_0083E640
+- D_0083E650
 - FinishLoadClumpFile__11CFileLoaderFP8RwStreamUi
 - GetModelType__15CClumpModelInfoFv
 - GetNameAndDamage__FPCcPcRb
@@ -17,6 +19,7 @@ matched:
 - LoadObjectInstance__11CFileLoaderFPCc
 - SetRelatedModelInfoCB__11CFileLoaderFP8RpAtomicPv
 - __sinit_FileLoader.cpp
+- ms_line__11CFileLoader
 constants:
   ClumpAtomicCloneAndAttach__FP8RpAtomicPv: 0x003C7680
   LoadObjectInstance__11CFileLoaderFPCc+0x4: 0x00624B20

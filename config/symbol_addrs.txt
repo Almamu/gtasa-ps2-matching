@@ -399,7 +399,7 @@ RenderRainStreaks__8CWeatherFv = 0x002BEB00; // type:func
 
 // used by CClock
 m_snTimeInMilliseconds__6CTimer = 0x0066BB14; // size:0x4
-m_aCheatsActive__6CCheat = 0x0088D800; // bool8[92] (FASTWEATHER_CHEAT = 11 at 0x88D80B, MIDNIGHT 55, DUSK 56)
+m_aCheatsActive__6CCheat = 0x0088D800; // size:0x5C bool8[92] (FASTWEATHER_CHEAT = 11 at 0x88D80B, MIDNIGHT 55, DUSK 56)
 IncrementStat__6CStatsFUsf = 0x002D2B00; // type:func
 
 
@@ -1420,8 +1420,8 @@ ms_patrolRoute__29CTaskComplexFollowPatrolRoute = 0x008403C0;
 // Main constructor table entries for the train, water-creature and quad-bike initializers.
 __sinit_train.cpp = 0x00659A40; // type:func
 __sinit_occlusion.cpp = 0x0065A090; // type:func
-gOccluderCoors = 0x008343D0;
-gOccluderCoorsOnScreen = 0x00834460;
+gOccluderCoors = 0x008343D0; // size:0x80
+gOccluderCoorsOnScreen = 0x00834460; // size:0x80
 __sinit_WaterCreatures.cpp = 0x0065A110; // type:func
 __sinit_QuadBike.cpp = 0x0065A2E0; // type:func
 
@@ -1967,3 +1967,39 @@ _rwSkyRasterSubRaster = 0x00355590; // type:func (invented name)
 _rwSkyRasterDestroy = 0x00355938; // type:func (invented name)
 _rwSkyRasterUnlock = 0x00357130; // type:func (invented name)
 writeTEXToStream = 0x00357340; // type:func (invented name)
+
+// Data spimdisasm reads as words: the values in it that fall in .bss (shorts, packed colours, code copied to
+// the scratchpad, DMA packets, strings' pointers) mustn't become labels that split the variables there
+D_00655F74 = 0x00655F74; // can_reference:False
+D_00656C64 = 0x00656C64; // can_reference:False
+D_00646570 = 0x00646570; // can_reference:False
+D_00629A80 = 0x00629A80; // can_reference:False
+D_00629BA0 = 0x00629BA0; // can_reference:False
+D_00629C60 = 0x00629C60; // can_reference:False
+D_0062A428 = 0x0062A428; // can_reference:False
+D_00645F74 = 0x00645F74; // can_reference:False
+D_006295F0 = 0x006295F0; // can_reference:False
+D_0066A2A0 = 0x0066A2A0; // can_reference:False
+D_006299B0 = 0x006299B0; // can_reference:False
+ms_aAnimAssocDefinitions__12CAnimManager = 0x005F56B0; // can_reference:False
+ms_ped_DM_Names__29CDecisionMakerTypesFileLoader = 0x00625740; // can_reference:False
+
+// Variables code reaches at a member: sized, so the asm refers to the member by an offset from the variable
+ThePaths = 0x006A6280; // size:0x3C80
+TheCamera = 0x006FE630; // size:0xD90
+m_CurrentColours__10CTimeCycle = 0x007068C0; // size:0xA0
+Players__6CWorld = 0x007096D0; // size:0x378
+g_fx = 0x00840760; // size:0x58
+g_fxMan = 0x0083E660; // size:0x98
+gpCoronaTexture = 0x007BFB80; // size:0x28
+asShadowsStored__8CShadows = 0x0067A380; // size:0x9C0
+gCenterOnScreen = 0x00834450; // size:0x10
+ms_aInfoForModel__10CStreaming = 0x007C3D70; // size:0x3A9C8
+m_aSpecialHydraulicData__8CVehicle = 0x006973F0; // size:0xA0
+gaProjectileInfo = 0x00686CA0; // size:0x480
+gCrossHair = 0x00688350; // size:0x58
+gpCrossHairTexFlight = 0x0066B3A8; // size:0x8
+m_BelowHorizonGrey__10CTimeCycle = 0x0066BAFC; // size:0x4
+
+// the anonymous strings after aStdAnimDescs (its asm file ran on into them)
+D_005EF308 = 0x005EF308;

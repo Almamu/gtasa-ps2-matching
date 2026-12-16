@@ -1,3 +1,5 @@
 src: src/Game/Clothes/OctTree.cpp
 matched:
 - New__26CPool_LT_8COctTree_CM_8COctTree_GT_Fv
+- ms_bFailed__8COctTree
+- ms_level__8COctTree

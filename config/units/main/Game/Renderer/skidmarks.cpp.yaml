@@ -8,6 +8,7 @@ matched:
 - Update__10CSkidmarksFv
 - __ct__15CActiveSkidmarkFv
 - __sinit_skidmarks.cpp
+- aSkidmarks__10CSkidmarks
 constants:
   Init__10CSkidmarksFv+0x10: 0x005FF258
   Init__10CSkidmarksFv+0x24: 0x005FF268

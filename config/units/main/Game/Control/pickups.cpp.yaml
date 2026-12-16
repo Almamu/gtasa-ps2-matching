@@ -2,11 +2,15 @@ src: src/Game/Control/pickups.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - AddToCollectedPickupsArray__8CPickupsFi
+- AmmoForWeapon_OnStreet
+- CollectPickupBuffer
+- CollectedPickUpIndex__8CPickups
 - CreateDeadPedMoney__4CPedFv
 - CreateDeadPedPickupCoors__4CPedFPfPfPf
 - CreateDeadPedWeaponPickups__4CPedFv
 - CreatePickupCoorsCloseToCoors__8CPickupsFfffPfPfPf
 - CreateSomeMoney__8CPickupsF7CVectori
+- DisplayHelpMessage__8CPickups
 - DoCollectableEffects__8CPickupsFP7CEntity
 - DoMineEffects__8CPickupsFP7CEntity
 - DoMoneyEffects__8CPickupsFP7CEntity
@@ -27,6 +31,7 @@ matched:
 - IsPickUpCloseEnoughForObjects__7CPickupFv
 - IsPickUpPickedUp__8CPickupsFi
 - ModelForWeapon__8CPickupsF11eWeaponType
+- NumMessages__8CPickups
 - PassTime__8CPickupsFUi
 - PedCanPickUpPickUp__4CPedFv
 - PickUpShouldBeInvisible__7CPickupFv
@@ -34,6 +39,7 @@ matched:
 - PickedUpOyster__8CPickupsFv
 - PictureTaken__8CPickupsFv
 - PlayerCanPickUpThisWeaponTypeAtThisMoment__8CPickupsF11eWeaponType
+- PlayerOnWeaponPickup__8CPickups
 - ReInit__8CPickupsFv
 - RemoveMissionPickUps__8CPickupsFv
 - RemovePickUp__8CPickupsFi
@@ -42,11 +48,18 @@ matched:
 - RemoveUnnecessaryPickups__8CPickupsFRC7CVectorf
 - Remove__7CPickupFv
 - RenderPickUpText__8CPickupsFv
+- StaticCamCoors__8CPickups
+- StaticCamStartTime__8CPickups
 - TestForPickupsInBubble__8CPickupsF7CVectorf
 - UpdateMoneyPerDay__8CPickupsFiUs
 - Update__7CPickupFP10CPlayerPedP8CVehiclei
 - Update__8CPickupsFv
 - __sinit_pickups.cpp
+- aMessages__8CPickups
+- aPickUpsCollected__8CPickups
+- aPickUps__8CPickups
+- bPickUpcamActivated__8CPickups
+- pPlayerVehicle__8CPickups
 constants:
   FindStringForTextIndex__7CPickupFi+0x24: 0x00667458
   FindStringForTextIndex__7CPickupFi+0x2c: 0x00667460

@@ -13,6 +13,9 @@ matched:
 - LightForPeds__14CTrafficLightsFv
 - ShouldCarStopForBridge__14CTrafficLightsFP8CVehicle
 - ShouldCarStopForLight__14CTrafficLightsFP8CVehicleb
+- aTrafficLightColoursB
+- aTrafficLightColoursG
+- aTrafficLightColoursR
 constants:
   DisplayActualLight__14CTrafficLightsFP7CEntity+0x6c: 0x00663374
   DisplayActualLight__14CTrafficLightsFP7CEntity+0x5ec: 0x006652A8

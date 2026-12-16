@@ -10,3 +10,5 @@ matched:
 - IncrementVoice__13CPedModelInfoFv
 - SetClump__13CPedModelInfoFP7RpClump
 - SetFaceTexture__13CPedModelInfoFP9RwTexture
+- __vt__13CPedModelInfo
+- m_pColNodeInfos__13CPedModelInfo

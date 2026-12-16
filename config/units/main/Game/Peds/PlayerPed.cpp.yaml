@@ -12,6 +12,7 @@ matched:
 - CloneEditable__32CEventPlayerCommandToGroupGatherCFv
 - Clone__19CEventNewGangMemberCFv
 - Clone__25CEventDontJoinPlayerGroupCFv
+- ConeShift
 - ControlButtonSprint__10CPlayerPedF11eSprintType
 - DeactivatePlayerPed__10CPlayerPedFi
 - DisbandPlayerGroup__10CPlayerPedFv
@@ -48,6 +49,8 @@ matched:
 - MakePlayerGroupReappear__10CPlayerPedFv
 - MakeThisPedJoinOurGroup__10CPlayerPedFv
 - MovementDisabledBecauseOfTargeting__10CPlayerPedFv
+- PLAYER_SPRINT_SET
+- PLAYER_SPRINT_THRESHOLD
 - PedCanBeTargettedVehicleWise__10CPlayerPedFP4CPed
 - PickWeaponAllowedFor2Player__10CPlayerPedFv
 - PlayerHasJustAttackedSomeone__10CPlayerPedFv
@@ -66,12 +69,17 @@ matched:
 - SetWantedLevelNoDrop__10CPlayerPedFi
 - SetWantedLevel__10CPlayerPedFi
 - SetupPlayerPed__10CPlayerPedFi
+- TargetAngleCone
 - TellGroupToStartFollowingPlayer__10CPlayerPedFbbb
+- WiderTargetAngleCone
 - __ct__10CPlayerPedFi
 - __dt__10CPlayerPedFv
 - __dt__19CEventNewGangMemberFv
 - __dt__25CEventDontJoinPlayerGroupFv
 - __dt__32CEventPlayerCommandToGroupGatherFv
+- abTempNeverLeavesGroup
+- bHasDisplayedPlayerQuitEnterCarHelpText__10CPlayerPed
+- playerIdlesAnimBlock
 constants:
   EvaluateNeighbouringTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb+0x15c: 0x00663654
   EvaluateNeighbouringTarget__10CPlayerPedFP7CEntityPP7CEntityPfffb+0x17c: 0x00663650

@@ -329,6 +329,8 @@ matched:
 - IsValid__19CEventScriptCommandCFP4CPed
 - IsValid__6CEventCFP4CPed
 - New__20CPool_LT_6CEvent_CM_A68_c_GT_Fv
+- PLAYERPED_HITBREAK_LONG
+- PLAYERPED_HITBREAK_SHORT
 - ProcessDamage__12CEventDamageCFP4CPed
 - Process__17CInformGroupEventFv
 - Process__19CInformFriendsEventFv
@@ -477,6 +479,19 @@ matched:
 - __dt__6CEventFv
 - __nw__6CEventFUi
 - __sinit_Events.cpp
+- __vt__12CEventDamage
+- __vt__13CEventGunShot
+- __vt__16CEventGunAimedAt
+- __vt__18CEventKnockOffBike
+- __vt__22CEventGunShotWhizzedBy
+- __vt__22CEventVehicleHitAndRun
+- ms_fDamageThresholdSpeed__22CEventVehicleCollision
+- ms_fGunShotSenseRangeForRiot2__13CEventGunShot
+- ms_fMaxPlayerImpulse__22CEventVehicleCollision
+- ms_fPedBrushKnockdown__25CEventPedCollisionWithPed
+- ms_fThresholdDist__22CEventGunShotWhizzedBy
+- ms_informFriendsEvents__24CInformFriendsEventQueue
+- ms_informGroupEvents__22CInformGroupEventQueue
 constants:
   AccountForPedDamageStats__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponse+0x2c: 0x00663480
   AffectsPed__15CEventAttractorCFP4CPed+0x198: 0x00663284

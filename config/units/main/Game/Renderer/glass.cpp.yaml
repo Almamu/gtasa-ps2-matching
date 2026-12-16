@@ -5,8 +5,10 @@ matched:
 - BreakGlassPhysically__6CGlassF7CVectorf
 - CalcAlphaWithNormal__6CGlassFP7CVector
 - CarWindscreenShatters__6CGlassFP8CVehicleb
+- CentersWithTriangle
 - GeneratePanesForWindow__6CGlassFUi7CVector7CVector7CVector7CVector7CVectorfbbib
 - Init__6CGlassFv
+- NumGlassEntities__6CGlass
 - RenderGlassPane__FP17CFallingGlassPaneUc
 - Render__6CGlassFv
 - SetGlassHighlightRenderState__Fv
@@ -20,6 +22,8 @@ matched:
 - __ct__17CFallingGlassPaneFv
 - __dt__17CFallingGlassPaneFv
 - __sinit_glass.cpp
+- aGlassPanes__6CGlass
+- apEntitiesToBeRendered__6CGlass
 constants:
   BreakGlassPhysically__6CGlassF7CVectorf+0x48: 0x0066C1D0
   CalcAlphaWithNormal__6CGlassFP7CVector+0x44: 0x00663CB8

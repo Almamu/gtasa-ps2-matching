@@ -9,7 +9,11 @@ matched:
 - PointGunInDirection__6CPedIKFffbf
 - RotateTorsoForArm__6CPedIKFRC7CVector
 - RotateTorso__6CPedIKFP18AnimBlendFrameDataR15LimbOrientationb
+- XaxisIK__6CPedIK
+- YaxisIK__6CPedIK
+- ZaxisIK__6CPedIK
 - __ct__6CPedIKFP4CPed
+- ms_torsoInfo__6CPedIK
 constants:
   PitchForSlope__6CPedIKFv+0x528: 0x0066BDFC
   RotateTorsoForArm__6CPedIKFRC7CVector+0x14c: 0x00666EE8

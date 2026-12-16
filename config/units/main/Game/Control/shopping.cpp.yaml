@@ -34,6 +34,18 @@ matched:
 - StoreVehicleMods__9CShoppingFv
 - UpdateStats__9CShoppingFib
 - __sinit_shopping.cpp
+- ms_bHasBought__9CShopping
+- ms_keys__9CShopping
+- ms_numBuyableItems__9CShopping
+- ms_numItemsInShop__9CShopping
+- ms_numPriceModifiers__9CShopping
+- ms_numPrices__9CShopping
+- ms_priceModifiers__9CShopping
+- ms_priceSectionLoaded__9CShopping
+- ms_prices__9CShopping
+- ms_shopContents__9CShopping
+- ms_shopLoaded__9CShopping
+- ms_statModifiers__9CShopping
 constants:
   BuyCarMod__FUi: 0x004F2A20
   Buy__9CShoppingFUii+0x104: 0x00651ED0

@@ -7,6 +7,7 @@ matched:
 - GetNextModelInfoId__21CModelInfoAcceleratorFv
 - __dt__21CModelInfoAcceleratorFv
 - __sinit_ModelInfoAccel.cpp
+- gModelInfoAccelerator
 constants:
   Begin__21CModelInfoAcceleratorFPc+0x2c: 0x006687F8
   __sinit_ModelInfoAccel.cpp+0x14: 0x006687FC

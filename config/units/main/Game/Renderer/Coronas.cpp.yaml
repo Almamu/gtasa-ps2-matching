@@ -1,20 +1,35 @@
 src: src/Game/Renderer/Coronas.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- CoronaWhiteCoreBlue
+- CoronaWhiteCoreGreen
+- CoronaWhiteCoreRed
+- CoronaWhiteCoreSizeScale
 - DoSunAndMoon__8CCoronasFv
 - GetDayNightBalance__Fv
+- HeadLightsFlareDef
 - Init__8CCoronasFv
+- LightsMult__8CCoronas
+- MoonSize__8CCoronas
+- NumCoronas__8CCoronas
 - ProcessLightsForEntity__7CEntityFv
 - RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffP9RwTextureUcUcUcUcfbfbfbb
 - RegisterCorona__8CCoronasFUiP7CEntityUcUcUcUcRC7CVectorffUcUcUcUcUcfbfbfbb
 - RenderReflections__8CCoronasFv
 - RenderSunReflection__8CCoronasFv
 - Render__8CCoronasFv
+- SunBlockedByClouds__8CCoronas
+- SunFlareDef
+- SunScreenX__8CCoronas
+- SunScreenY__8CCoronas
 - UpdateCoronaCoors__8CCoronasFUiRC7CVectorff
 - Update__17CRegisteredCoronaFv
 - Update__8CCoronasFv
 - __ct__17CRegisteredCoronaFv
 - __sinit_Coronas.cpp
+- aCoronas__8CCoronas
+- bChangeBrightnessImmediately__8CCoronas
+- gpCoronaTexture
 constants:
   Init__8CCoronasFv+0x20: 0x005FE8C0
   ProcessLightsForEntity__7CEntityFv+0x11c: 0x005FE8D0

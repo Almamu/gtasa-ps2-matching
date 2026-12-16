@@ -1,6 +1,7 @@
 src: src/Game/Renderer/font.cpp
 matched:
 - AsciiToGxtChar__FPCcPc
+- Details__5CFont
 - FilterOutTokensFromString__5CFontFPc
 - FindSubFontCharacter__5CFontFUcUc
 - GetNextSpace__5CFontFPc
@@ -13,6 +14,9 @@ matched:
 - InitPerFrame__5CFontFv
 - LoadFontValues__5CFontFv
 - MakeUpperCase__FPc
+- NewLine__5CFont
+- PS2Sprite__5CFont
+- PS2Symbol__5CFont
 - ParseToken__5CFontFPcR5CRGBAUcPc
 - PrintChar__5CFontFffUc
 - PrintStringFromBottom__5CFontFffPc
@@ -21,6 +25,7 @@ matched:
 - ProcessStringToDisplay__5CFontFffPc
 - RenderFontBuffer__5CFontFv
 - RenderFontBuffer__Fv
+- RenderState__5CFont
 - RenderString__5CFontFffPcPcf
 - SetAlphaFade__5CFontFf
 - SetBackgroundColor__5CFontF5CRGBA
@@ -41,6 +46,8 @@ matched:
 - SetSlant__5CFontFf
 - SetWrapx__5CFontFf
 - Shutdown__5CFontFv
+- Size__5CFont
+- Sprite__5CFont
 - __sinit_font.cpp
 constants:
   LoadFontValues__5CFontFv+0x4: 0x00666DD8
