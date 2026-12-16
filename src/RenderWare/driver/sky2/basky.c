@@ -501,22 +501,22 @@ extern RwReal _rwV3dNormalize(RwV3d *out, const RwV3d *in);
 
 #define E_RW_INVRASTERSIZE 0x80000010 /* name guessed */
 
-/* As RenderWare's camera code sets a frustum plane's closest corner, from its normal's sign bits */
+/* As RenderWare's camera code sets a frustum plane's closest corner, from its normal's sign bits. A plain block, not
+ * MACRO_START/STOP: the game loads the normal while the plane's distance is worked out and stores the flags around
+ * it (0x003515A0-0x003515D8), which a do-while's barrier prevents */
 #define SkyFrustumPlaneSetClosest(p)                                                                                   \
-    MACRO_START                                                                                                        \
     {                                                                                                                  \
         (p)->closestX = (RwUInt8)(1 + (*(const RwInt32 *)&(p)->plane.normal.x >> 31));                                \
         (p)->closestY = (RwUInt8)(1 + (*(const RwInt32 *)&(p)->plane.normal.y >> 31));                                \
         (p)->closestZ = (RwUInt8)(1 + (*(const RwInt32 *)&(p)->plane.normal.z >> 31));                                \
-    }                                                                                                                  \
-    MACRO_STOP
+    }
 
 /* rwSTANDARDCAMERABEGINUPDATE (name inferred): sets the GS up for the camera's raster (FRAME, XYOFFSET, SCISSOR,
  * TEST and DTHE for both contexts), then works out the camera's frustum widened to the guard band.
  * The near and far planes are copied through cameraIn, which the game keeps next to camera (in $s3, 0x003514C0).
- * TODO(#1121): near-miss (639 instructions, 532 in place). Left: each side plane's closest corner flags, which the
- * game reads while the distance's dot product is worked out and stores around it (0x003515C0; here the flags' loads
- * wait for the distance's store), and the registers of the near and far planes' copy (0x003514C0). */
+ * TODO(#1121): near-miss (639 instructions, 619 in place). Left: the registers of the near and far planes' copy
+ * (0x003514C0-0x0035150C): the game's block moves go through $a0, $a1 and $v0, ours through $v0, $v1 and $a0 (the
+ * reload pass picks them; no source form tried changes it). */
 RwBool func_00350EF8(void *out, void *cameraIn, RwInt32 flags)
 {
     RwCamera *camera = (RwCamera *)cameraIn;

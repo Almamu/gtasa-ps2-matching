@@ -675,9 +675,6 @@ extern const RwInt32 D_0064F4A8[]; // and its height
 
 // Builds the upload chains of a raster's pixels, one per mip level, and of its palette, which a persistent raster
 // keeps; a level whose pixels aren't 16-byte aligned or not packed is left without one (name invented).
-// TODO(#1121): near-miss (112 of 126 words, the same flow; the level loop matches). Left: the palette part, where the
-// game sets the 16-bit default in the delay slot of the PSMCT16 test (0x00366FA8) and loads the table index into
-// $v1, ours schedules it first.
 extern "C" void func_00366E28(RwRaster *raster)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
@@ -706,11 +703,12 @@ extern "C" void func_00366E28(RwRaster *raster)
 
     if (ext->sysMemPalSize && raster->depth <= 8)
     {
-        RwInt32 palHeight = D_0064F4A8[raster->depth - 1];
+        RwUInt32 psm = (ext->msb >> 19) & 0xF;
         RwInt32 palWidth = D_0064F488[raster->depth - 1];
+        RwInt32 palHeight = D_0064F4A8[raster->depth - 1];
         RwInt32 palDepth;
 
-        switch ((ext->msb >> 19) & 0xF)
+        switch (psm)
         {
             case SCE_GS_PSMCT32:
                 palDepth = 32;
@@ -733,7 +731,6 @@ extern "C" void func_00366E28(RwRaster *raster)
 // The game has the same code in both arms (0x00367060 and 0x00367140), with only the trailing TRXDIR qword merged.
 // TODO(#1502): the two identical arms reproduce that; the original's arms must have differed in something that
 // compiled away (the cross-jump stops at the last MAKE128, whose asm carries its source line).
-// TODO(#1121): near-miss (131 of 141 words): the chain address's add and mask take $v1/$v0 the other way round.
 extern "C" void func_00367020(RwUInt32 width, RwUInt32 height, RwUInt32 basePointer, RwUInt32 bufferWidth,
                               RwUInt32 pixelStorageMode, void *chain, RwUInt8 persistent)
 {
@@ -743,9 +740,7 @@ extern "C" void func_00367020(RwUInt32 width, RwUInt32 height, RwUInt32 basePoin
     if (persistent)
     {
         func_0034E468(10);
-        tmp = (u_long)(((RwUInt32)chain + 0x3F) & ~0x3F) << 32;
-        tmp |= 0x50000006;
-        MAKE128(ltmp, 0, tmp);
+        MAKE128(ltmp, 0, ((u_long)(((RwUInt32)chain + 0x3F) & ~0x3F) << 32) | 0x50000006);
         ADD_TO_PKT(ltmp);
         ADD_TO_PKT(D_0082A880[3]);
         ADD_TO_PKT(D_0082A880[0]);
@@ -762,9 +757,7 @@ extern "C" void func_00367020(RwUInt32 width, RwUInt32 height, RwUInt32 basePoin
     else
     {
         func_0034E468(10);
-        tmp = (u_long)(((RwUInt32)chain + 0x3F) & ~0x3F) << 32;
-        tmp |= 0x50000006;
-        MAKE128(ltmp, 0, tmp);
+        MAKE128(ltmp, 0, ((u_long)(((RwUInt32)chain + 0x3F) & ~0x3F) << 32) | 0x50000006);
         ADD_TO_PKT(ltmp);
         ADD_TO_PKT(D_0082A880[3]);
         ADD_TO_PKT(D_0082A880[0]);

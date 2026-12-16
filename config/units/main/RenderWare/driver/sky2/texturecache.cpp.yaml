@@ -16,6 +16,8 @@ matched:
 - SetTextureCacheBase__Fi
 - SetTextureCacheDisabled__Fi
 - _skyTexCacheNullUploadRaster
+- func_00366E28
+- func_00367020
 - func_003695B0
 - skyTexCacheCloseCache
 - skyTexCacheEndFrame
