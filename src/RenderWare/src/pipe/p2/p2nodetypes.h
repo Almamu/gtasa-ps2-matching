@@ -49,7 +49,7 @@ typedef enum RxClusterValidityReq
 typedef struct RxClusterRef
 {
     RxClusterDefinition *clusterDef;
-    RwUInt32 creationAttributes; /* RxClusterForcePresent */
+    RwUInt32 forcePresent; /* RxClusterForcePresent */
     RwUInt32 reserved;
 } RxClusterRef;
 
