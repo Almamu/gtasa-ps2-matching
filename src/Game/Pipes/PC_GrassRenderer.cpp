@@ -238,9 +238,8 @@ extern "C" RwBool func_0048BA10(void *pData, void **ppClusters)
 
 // The grass material pipeline's bridge callback (the overlay's plant pipeline setup sets it as callback 4): the
 // grass's own constants when there are plant models, then RenderWare's default bridge (PS2BuildingBridge.h) with an
-// alpha test of its own and the VU1 code gGrassTextureIndex picks. Real name unknown. Not matched yet: the game keeps
-// the alpha test's fields as 64-bit constants (daddiu, 0x0048BE78) with the destination test's bits unextended, and
-// takes ate's 1 apart from numExtraQW's
+// alpha test of its own and the VU1 code gGrassTextureIndex picks. Real name unknown. Not matched yet (464 of 471):
+// in the alpha test, skyTest_1's load and the atst or's result have other registers (0x0048BE88, 0x0048BEA4)
 extern "C" RwBool func_0048BD10(RxPS2AllPipeData *pData)
 {
     if (gGrassPlantModels)
@@ -251,9 +250,12 @@ extern "C" RwBool func_0048BD10(RxPS2AllPipeData *pData)
     // the alpha test (TEST_1's low half): pass where alpha >= 0x3F, else write the colour only; no destination alpha
     // test. The game ors each field in at run time, the destination test's first (0x0048BE8C)
     {
-        RwInt16 dest = 0;
+        // dest is unsigned (andi 0xFFFF, 0x0048BE70); the 64-bit first term makes the fields' ors 64-bit, so their
+        // values are daddiu constants and ate's 1 isn't numExtraQW's
+        RwUInt16 dest = 0;
         RwUInt32 ate = 1, atst = 5 << 1, aref = 0x3F << 4, afail = 3 << 12;
-        skyTest_1 = (skyTest_1 & ~0xFFFFL) | ((((dest & 1) << 15) | ((dest & 1) << 14) | afail | aref | atst | ate) & 0xFFFF);
+        skyTest_1 = (skyTest_1 & ~0xFFFFL) |
+                    (((RwUInt64)((dest & 1) << 15) | ((dest & 1) << 14) | afail | aref | atst | ate) & 0xFFFF);
     }
 
     // start the VIF uploads

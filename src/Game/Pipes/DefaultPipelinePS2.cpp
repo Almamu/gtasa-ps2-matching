@@ -312,8 +312,6 @@ extern RwUInt128 *D_0066C270;
 // The default skinned atomic pipeline's setup callback (InitialiseDefaultAtomicPipelines' alpha pipeline and the
 // skinned pipeline 0x11002's). Name invented. The default setup, with the skinned clip test and lighting, then the
 // bones' matrices sent to VU1
-// Not matched yet: the game ors the UNPACK's 0x6C000000 and its address 0x2BC into the count one at a time
-// (0x003AA3FC); Metrowerks folds the two constants here
 RwBool DefaultSkinAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix)
 {
     RpAtomic *atomic = pData->atomic;
@@ -415,7 +413,10 @@ RwBool DefaultSkinAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix
     RwUInt128 *pDma = D_0066C270;
     {
         RwUInt128 ltmp;
-        RwUInt64 tmp1 = (((RwUInt64)((numQW & 0xFF) << 16) | 0x6C0002BC) << 32) | 0x01000404;
+        // the count as a signed long ored with the UNPACK, then the address: the game ors 0x6C000000 and 0x2BC in
+        // one at a time (0x003AA404), which Metrowerks only does when the two ors' types differ.
+        // TODO(#1512): the casts stand in for the original UNPACK macro's types
+        RwUInt64 tmp1 = (((RwUInt64)((RwInt64)((numQW & 0xFF) << 16) | 0x6C000000) | 0x2BC) << 32) | 0x01000404;
         RwUInt64 tmp = (1 << 28) | (RwUInt64)numQW;
         MAKE128(ltmp, tmp1, tmp);
         *pDma++ = ltmp;

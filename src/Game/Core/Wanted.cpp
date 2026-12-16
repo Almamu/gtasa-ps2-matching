@@ -139,7 +139,8 @@ void CWanted::Update()
             // bNothingMoved isn't in libGTASA's DWARF (Android reuses bHoleInList, 476 bytes off;
             // see above)
             // Near miss: the PS2 (27be58) has the flag in $a1 and i in $a2 here; this swaps them. Reusing bEmptySlot,
-            // a new flag, a while loop or reordered declarations doesn't change it
+            // a new flag, a while loop or reordered declarations doesn't change it (nor: any order of the four
+            // declarations, the flag set in the for's init, j declared outside, a temp for the moved pointer)
             bHoleInList = true;
             for (i = 0; i < MAX_COPS_IN_PURSUIT; i++)
             {

@@ -3,6 +3,7 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - DefaultAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag
 - DefaultMaterialBridgeCallBack__FP16RxPS2AllPipeData
+- DefaultSkinAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag
 - FlagPipelineLightsChanged__Fv
 - SetDefaultAtomicPipeline__FP8RpAtomic
 - SetDefaultMaterialPipeline__FP10RpMaterial

@@ -173,10 +173,6 @@ bool CCarEnterExit::IsDriverDoorFlag(const CVehicle &vehicle, const uint8 flag, 
     return bIsDoor;
 }
 
-// NONMATCHING: 10 instructions off at the end (0x440a7c-0x440b5c): the game keeps bHit in $v1 (so the return-false
-// path's `daddu $v0, $zero, $zero` fills the bnez's delay slot) and compares ZCeiling with 0 as c.eq.s $f20, $f0,
-// where this keeps bHit in $v0 and compares the other way round. Tried: a return-value local, the tests as one return
-// expression, separate bools for the two lines, the declarations in other orders.
 bool CCarEnterExit::IsRoomForPedToLeaveCar(const CVehicle &vehicle, const int iDoor, CVector *pvecCarJackOffset)
 {
     CVector vecLocalSeatPosition, Seat, ExitPoint, AnimExitPoint, ExtendedExitPoint, Diff, vecAnimPos;
@@ -278,8 +274,8 @@ bool CCarEnterExit::IsRoomForPedToLeaveCar(const CVehicle &vehicle, const int iD
     if (vehicle.GetBaseVehicleType() == VEHICLE_TYPE_BOAT || vehicle.GetModelIndex() == MODEL_SKIMMER ||
         vehicle.GetModelIndex() == MODEL_VORTEX || vehicle.GetModelIndex() == MODEL_SEASPAR || vehicle.GetModelIndex() == MODEL_LEVIATHN)
     {
+        bHit = true;  // set before ZFloor: the PS2 keeps bHit out of $v0 (0x440afc)
         ZFloor = TestColPoint.GetPosition().z - 1.0f;
-        bHit = true;
     }
     else
     {
@@ -290,7 +286,7 @@ bool CCarEnterExit::IsRoomForPedToLeaveCar(const CVehicle &vehicle, const int iD
     if (!bHit)
         return false;
 
-    if (ZCeiling != 0.0f && ZCeiling < ZFloor)
+    if (ZCeiling && ZCeiling < ZFloor)  // ZCeiling first in the compare (0x440b5c)
         return false;
     else
         return true;

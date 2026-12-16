@@ -558,7 +558,8 @@ bool8 CPlantMgr::_ProcessEntryCollisionDataSections(CPlantColEntEntry *pEntry, c
 
 // Not matched (129 of 140 instructions): the PS2 keeps the first triangle pointer in $s0 and the index's offset in $s1
 // (0x0048A6D8), this gives them the other way round; tried so far: one pointer variable for both reads, the pointer
-// or the index declared first, no inner block, no pEntity, the skip test wrapping the rest
+// or the index declared first, no inner block, no pEntity, the skip test wrapping the rest, the first pointer re-read
+// from the array at each use
 void CPlantMgr::_ProcessEntryCollisionDataSections_RemoveLocTris(CPlantColEntEntry *pEntry, const CVector &camPos,
                                                                  int32 iTriProcessSkipMask, int32 colStartIndex,
                                                                  int32 colEndIndex)
