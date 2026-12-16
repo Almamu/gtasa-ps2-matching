@@ -117,10 +117,9 @@ enum
 
 extern RwStream *func_00332E50(RwStream *stream, RwInt32 type, RwInt32 size, RwUInt32 version, RwUInt32 buildNum);
 
-/* The platform words the native data start with (4, the geometry's and the sector's): initialised statics in .sdata,
-   which can't be placed from here yet (#1481) */
-extern RwUInt32 D_00667BC8;
-extern RwUInt32 D_00667BCC;
+/* The platform words the native data start with (rwID_PS2 (4), the geometry's and the sector's) */
+static RwUInt32 D_00667BC8 = 4;
+static RwUInt32 D_00667BCC = 4;
 
 /* _rpGeometryNativeWrite: a geometry's instanced meshes to the stream, each mesh's size, whether its data needs no
    fixing up and its DMA chain with the ref tags made relative to the data (then made absolute again). The chunk's

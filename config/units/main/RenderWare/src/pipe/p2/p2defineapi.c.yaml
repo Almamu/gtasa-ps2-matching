@@ -29,3 +29,4 @@ constants:
   LockPipelineExpandData: 0x0036C098
   PipelineTopSort: 0x0036CAC8
   PipelineUnlockTopSort: 0x0036CEA0
+  gMemoryLimits: 0x00667B20

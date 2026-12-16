@@ -25,10 +25,10 @@ extern RwBool D_0066C330;
 extern RwUInt32 D_0066C334;
 extern RwBool D_0066C360;
 extern RwReal D_0066C364;
-/* TODO(#1481) initialised .sdata: the GS ALPHA_1 and TEST_1 shadows and the mipmap level count */
-extern u_long D_00667A58;
-extern u_long skyTest_1;
-extern RwInt32 D_00667A78;
+/* The GS ALPHA_1 and TEST_1 shadows (the game's pipelines read them too) and the mipmap level count */
+u_long D_00667A58 = 0;
+u_long skyTest_1 = 0;
+RwInt32 D_00667A78 = 7;
 
 /* Resets the VIFs, the GIF and VU0 and VU1, then the GS path and the DMA controller. Name invented. The VU resets are
  * written to VU0's FBRST control register with ctc2, which ee-gcc never emits (0x0034FE1C-0x0034FE34). */

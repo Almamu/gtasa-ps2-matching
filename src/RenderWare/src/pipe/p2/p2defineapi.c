@@ -175,11 +175,8 @@ struct tagTopSortData
     RwUInt32 nodesArraySlot;
 };
 
-/* TODO(#1482): the file's static P2MemoryLimits gMemoryLimits, which the original keeps in .sdata (0x667b20, both
-   members zero-initialised, so explicitly initialised to NULL). Under the build's -fdata-sections an initialised static
-   gets its own section and a lui/lw pair instead of $gp-relative access, and an uninitialised one goes to .sbss, which
-   auto-match can't place over the original's .sdata: declared here as the address's global instead */
-extern P2MemoryLimits gMemoryLimits;
+/* In .sdata, so initialised (both members zero) */
+static P2MemoryLimits gMemoryLimits = { NULL, NULL };
 
 extern RxPipeline *RxPipelineCreate(void);
 extern void RxPipelineDestroy(RxPipeline *pipeline);

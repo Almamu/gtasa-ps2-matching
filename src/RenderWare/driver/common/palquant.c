@@ -6,9 +6,8 @@
    to the end of the file in rwcore.h's order (RwPalQuantSetMaxDepth at 0x0034C930) and outputs the recursive statics
    it couldn't inline after them (CalcNodeWeights at 0x0034CB90) */
 
-/* The tree's depth (6 until RwPalQuantSetMaxDepth sets another): an initialised static in .sdata, which can't be
-   placed from here yet (#1481) */
-extern RwUInt32 QuantDepth;
+/* The tree's depth (6 until RwPalQuantSetMaxDepth sets another) */
+static RwUInt32 QuantDepth = 6;
 
 /* One nibble a level, so 64 bits for RWPALQUANT_MAXDEPTH levels (splice's 8-byte entries, 0x0034A9C4) */
 typedef unsigned long OctantMap;

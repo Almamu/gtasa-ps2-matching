@@ -1,0 +1,22 @@
+src: src/RenderWare/world/pipe/p2/sky2/matinstance.c
+compiler: ee-gcc2.95.3-136
+flags: -O3
+matched:
+- func_0038E018
+- func_0038E0E8
+- func_0038E300
+- func_0038E328
+- func_0038E388
+- func_0038E4C8
+- func_0038E4F0
+- func_0038E540
+- func_0038E648
+- func_0038E6C0
+- func_0038FD30
+constants:
+  func_0038E648+0x4: 0x006632FC
+  func_0038E6C0+0x4: 0x00663300
+shared:
+  func_0038E388+0x38: 0x0066320C
+  func_0038E388+0x48: 0x006632FC
+  func_0038E388+0x74: 0x006632FC

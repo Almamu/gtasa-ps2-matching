@@ -5,3 +5,4 @@ matched:
 - RxNodeDefinitionGetPS2Atomic
 - RxPS2AtomicSetMaterialPipeline
 - RxPS2AtomicSetSetupCallback
+- func_003919A0

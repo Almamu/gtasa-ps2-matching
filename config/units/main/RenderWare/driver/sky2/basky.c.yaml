@@ -2,4 +2,7 @@ src: src/RenderWare/driver/sky2/basky.c
 compiler: ee-gcc2.95.3-136
 flags: -O3 -fstrict-aliasing
 matched:
+- D_00667A58
+- D_00667A78
 - func_0034FDF0
+- skyTest_1
