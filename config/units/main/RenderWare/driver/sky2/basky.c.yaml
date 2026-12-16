@@ -8,6 +8,7 @@ matched:
 - SkyStart
 - _rwSkyMatrixMultiply
 - _rwSkyRasterDestroy
+- _rwSkyRasterSubRaster
 - _rwSkyRasterUnlock
 - _rwSkyV3dTransformPoint
 - _rwSkyV3dTransformPoints

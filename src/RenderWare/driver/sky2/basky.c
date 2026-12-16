@@ -247,6 +247,116 @@ struct SkyRasterExt
 
 #define RASTEREXTFROMRASTER(raster) ((SkyRasterExt *)(((RwUInt8 *)(raster)) + skyRasterExt))
 
+extern long D_00667A28; /* the GS FRAME_1 register shadow (skyblit.c) */
+
+/* The bit number of a value's highest set bit (-1 for none) */
+static RwInt32 SkyFindMSB(RwUInt32 value)
+{
+    RwInt32 msb = -1;
+
+    while (value)
+    {
+        value >>= 1;
+        msb++;
+    }
+
+    return msb;
+}
+
+/* rwSTANDARDRASTERSUBRASTER (name inferred): a texture subraster shares its parent's swizzle, a camera texture
+ * subraster of the frame buffer is grown to whole GS pages and powers of two and gets its own TEX0; then the pixels
+ * are found in the parent's */
+RwBool _rwSkyRasterSubRaster(void *out, void *rasterIn, RwInt32 flags)
+{
+    RwRaster *raster = (RwRaster *)out;
+    RwRaster *in = (RwRaster *)rasterIn;
+    SkyRasterExt *inExt = RASTEREXTFROMRASTER(in);
+    SkyRasterExt *ext = RASTEREXTFROMRASTER(raster);
+    RwRaster *pixelOwner = in->parent;
+
+    if ((raster->cType & rwRASTERTYPEMASK) == rwRASTERTYPETEXTURE)
+    {
+        ext->flags &= ~1;
+        if (inExt->flags & 2)
+            ext->flags |= 2;
+        else
+            ext->flags &= ~2;
+    }
+
+    if (inExt->flags & 2)
+    {
+        /* gcc tests both offsets with one load of their word (0x003555EC) */
+        if ((raster->nOffsetX & 0x15) || (raster->nOffsetY & 7))
+            return FALSE;
+        ext->flags |= 2;
+    }
+
+    raster->cFormat = in->cFormat;
+    raster->stride = in->stride;
+    raster->depth = in->depth;
+
+    if ((in->cType & rwRASTERTYPEMASK) == rwRASTERTYPECAMERA &&
+        (raster->cType & rwRASTERTYPEMASK) == rwRASTERTYPECAMERATEXTURE)
+    {
+        RwInt32 extra, msb;
+        long tbp;
+        SkyRasterExt *rasExt;
+
+        raster->cType = in->cType | rwRASTERDONTALLOCATE;
+
+        /* start on a page column, and round the width up to a power of two */
+        extra = raster->nOffsetX & 0x3F;
+        raster->nOffsetX -= extra;
+        raster->width += extra;
+        msb = SkyFindMSB(raster->width);
+        extra = raster->width & ((1 << msb) - 1);
+        if (extra)
+            raster->width = (raster->width - extra) * 2;
+        extra = raster->nOffsetX + raster->width - in->width;
+        if (extra > 0 && extra < raster->nOffsetX)
+            raster->nOffsetX -= extra;
+
+        /* and the same down the page rows */
+        extra = raster->nOffsetY & (320 / (in->stride >> 8) - 1);
+        raster->nOffsetY -= extra;
+        raster->height += extra;
+        msb = SkyFindMSB(raster->height);
+        extra = raster->height & ((1 << msb) - 1);
+        if (extra)
+            raster->height = (raster->height - extra) * 2;
+        extra = raster->nOffsetY + raster->height - in->height;
+        if (extra > 0 && extra < raster->nOffsetY)
+            raster->nOffsetY -= extra;
+
+        rasExt = RASTEREXTFROMRASTER(raster);
+        tbp = raster->nOffsetY * (in->stride >> 8);
+        tbp += (raster->nOffsetX & 0xFFF) >> 1;
+        rasExt->lsb = (RwInt32)(tbp & 0x1FF) |
+                      ((RwInt32)((D_00667A28 >> GS_FRAME_FBW_O) & 0x3F) << GS_TEX0_TBW_O) |
+                      ((RwInt32)((D_00667A28 >> GS_FRAME_PSM_O) & 0x3F) << GS_TEX0_PSM_O);
+        msb = SkyFindMSB(raster->width);
+        rasExt->msb = 0;
+        rasExt->lsb |= (msb & 0xF) << GS_TEX0_TW_O;
+        msb = SkyFindMSB(raster->height);
+        rasExt->lsb |= msb << GS_TEX0_TH_O;
+        msb = SkyFindMSB(raster->height);
+        rasExt->msb |= (msb & 0xF) >> (32 - GS_TEX0_TH_O);
+        rasExt->maxMipLevel = 0;
+    }
+    else
+        raster->cType = in->cType;
+
+    raster->cpPixels = pixelOwner->cpPixels + pixelOwner->stride * raster->nOffsetY +
+                       ((raster->nOffsetX * ((pixelOwner->depth + 3) >> 2)) >> 1);
+    raster->palette = pixelOwner->palette;
+    raster->originalPixels = raster->cpPixels;
+    raster->originalWidth = raster->width;
+    raster->originalHeight = raster->height;
+    raster->originalStride = raster->stride;
+
+    return TRUE;
+}
+
 /* rwSTANDARDRASTERDESTROY (name inferred): unlocks the raster from the texture cache, waits for the DMA chains that
  * still use it and frees its pixels, palette and mip level copies */
 RwBool _rwSkyRasterDestroy(void *out, void *rasterIn, RwInt32 flags)
@@ -373,6 +483,57 @@ RwBool _rwSkyRasterUnlock(void *out, void *rasterIn, RwInt32 flags)
         raster->privateFlags &= ~(skyRASTERPIXELLOCKED | skyRASTERPIXELLOCKEDRAW);
 
     return TRUE;
+}
+
+/* Where a PSMT8 page column's swizzle puts byte i of a 16x4 pixel block (as row * 16 + column): the column's rows are
+ * interleaved four bytes at a time, and every other block of four rows has its byte pairs swapped (odd) */
+#define SKYTWIDDLE8ROWS(i) \
+    ((((i) & 0x02) << 2) | (((i) & 0x04) >> 2) | (((i) & 0x08) >> 2) | (((i) & 0x10) >> 2) | (((i) & 0x20) >> 1))
+
+/* Twiddles a locked 8 bit texture's pixels back into the GS's PSMT8 order, four rows at a time (name invented).
+ * Not matched yet: the game reloads the raster's stride and pixels inside the row loops, and its byte loop counts j up
+ * and adds i + j in both arms of the odd-row test (0x00356360-0x00356438); here gcc reverses that loop and steps a
+ * pointer */
+void func_003561F0(RwRaster *raster)
+{
+    RwUInt8 rows[4][1024];
+    RwUInt8 block[64];
+    RwInt32 y, x, row, i, j;
+
+    for (y = 0; y < raster->height; y += 4)
+    {
+        for (row = 0; row < 4; row++)
+        {
+            RwUInt128 *src = (RwUInt128 *)(raster->cpPixels + (y + row) * raster->stride);
+            RwUInt128 *dst = (RwUInt128 *)rows[row];
+
+            for (x = 0; x < raster->width; x += 16)
+                *dst++ = *src++;
+        }
+
+        for (x = 0; x < raster->width; x += 16)
+        {
+            for (i = 0; i < 64; i += 16)
+            {
+                for (j = 0; j < 16; j++)
+                {
+                    RwInt32 k = i + j;
+                    RwInt32 index;
+
+                    if (y & 4)
+                        index = SKYTWIDDLE8ROWS(k) ^ (((k & 1) << 5) | ((~k & 1) << 2));
+                    else
+                        index = SKYTWIDDLE8ROWS(k) ^ (((k & 1) << 5) | ((k & 1) << 2));
+                    block[i + j] = rows[index >> 4][x + (index & 0xF)];
+                }
+            }
+
+            ((RwUInt128 *)(raster->cpPixels + y * raster->stride + x * 2))[0] = ((RwUInt128 *)block)[0];
+            ((RwUInt128 *)(raster->cpPixels + y * raster->stride + x * 2))[1] = ((RwUInt128 *)block)[1];
+            ((RwUInt128 *)(raster->cpPixels + (y + 2) * raster->stride + x * 2))[0] = ((RwUInt128 *)block)[2];
+            ((RwUInt128 *)(raster->cpPixels + (y + 2) * raster->stride + x * 2))[1] = ((RwUInt128 *)block)[3];
+        }
+    }
 }
 
 /* The VU0 matrix and vector functions the device installs with _rwMatrixSetMultFn and _rwVectorSetMultFn (0x00358140,

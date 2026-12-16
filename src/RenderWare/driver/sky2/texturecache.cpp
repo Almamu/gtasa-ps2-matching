@@ -344,8 +344,8 @@ extern RwInt32 D_00667AF4;
 extern RwUInt128 D_0082A880[4];
 
 // Name inferred, as skyTexCacheCloseCache's counterpart: the cache takes the GS memory from base to base + size.
-// Near miss (45/64 words): the game stores the entries' fields and the packet's qwords in another order
-// (0x00368400-0x00368408, 0x0036845C-0x0036847C, 0x003684C4-0x003684D4), which the statement order only partly steers
+// Near miss (47/64 words): the game stores the entry fields as here, but builds the packet's qwords in other registers
+// and stores them in another order (0x003684A4-0x003684D4), which no order of the statements reproduces
 extern "C" RwBool skyTexCacheOpenCache(RwInt32 base, RwInt32 size)
 {
     D_00601180.base = base;
@@ -360,14 +360,14 @@ extern "C" RwBool skyTexCacheOpenCache(RwInt32 base, RwInt32 size)
         if (!D_00601180.entries)
             return FALSE;
 
-        D_00601180.context2Entry = noCacheEntry;
+        D_00601180.newestEntry = noCacheEntry;
         D_00601180.oldestEntry = noCacheEntry;
         D_00601180.entryCapacity = D_00667AF0;
         D_00601180.lastLockedEntry = D_00667AF0;
         D_00601180.uploadRaster = func_00367EC8;
         D_00601180.lastUploadedRaster = NULL;
         D_00601180.context1Entry = noCacheEntry;
-        D_00601180.newestEntry = noCacheEntry;
+        D_00601180.context2Entry = noCacheEntry;
     }
     else
         D_00601180.uploadRaster = _skyTexCacheNullUploadRaster;

@@ -14,7 +14,7 @@ struct SkyDispatchModel
 };
 typedef void (*SkyCopyIndexedPrimitive)(const SkyDispatchModel *, const void *, RwIm2DVertex *, RwImVertexIndex *, RwInt32);
 
-enum { rxSKYTRANSTYPEFOG = 1 };
+enum { rxSKYTRANSTYPEFOG = 1, rxSKYTRANSTYPEISO = 8 };
 
 // The SDK names this transform flag byte skyTransType (0x00366A20).
 extern RwUInt8 D_00667AC0;
@@ -961,6 +961,99 @@ RwBool SkyIm2DRenderIndexedPrimitive(RwPrimitiveType prim, RwIm2DVertex *verts, 
     if (prim >= rwPRIMTYPELINELIST && prim <= rwPRIMTYPETRIFAN)
         SkyAddCopyVU1IndPrimFuncArray[prim](model, NULL, verts, indices, indexCount);
     return TRUE;
+}
+
+extern RwUInt128 D_00601010;
+extern RwUInt128 D_00601020;
+extern RwUInt128 D_00601030;
+extern RwUInt128 D_00601040;
+extern RwBool D_0066C360;
+extern RwReal D_0066C364;
+extern const RwVideoMode *D_006679F8;
+extern RwReal D_00663240;
+
+#define QWFLOATS(_q) ((RwReal *)&(_q))
+#define QWWORDS(_q) ((RwUInt32 *)&(_q))
+
+/* Sets up the VU1 batch header's camera qwords (name invented; the camera begin update calls it, 0x00351234): the
+ * near and far planes, the frame buffer's size, the z scale and shift, the raster's offset on the GS's 4096x4096
+ * drawing plane, the fog range, the guard band clip planes and the projection, perspective or parallel.
+ * Not matched yet (80/189 words): the code is the game's, the order its stores and loads are scheduled in isn't */
+void func_003666D0(RwCamera *camera)
+{
+    RwRaster *raster = camera->frameBuffer;
+    RwRaster *parent;
+    RwInt32 halfWidth, halfHeight, offset;
+    RwReal recipDepth;
+
+    QWFLOATS(D_00601050)[0] = QWFLOATS(D_00601050)[1] = QWFLOATS(D_00601050)[3] = QWFLOATS(D_00601050)[2] =
+        camera->nearPlane;
+    QWFLOATS(D_00601060)[0] = QWFLOATS(D_00601060)[1] = QWFLOATS(D_00601060)[3] = QWFLOATS(D_00601060)[2] =
+        camera->farPlane;
+    QWFLOATS(D_00601080)[0] = (RwReal)raster->width;
+    QWFLOATS(D_00601080)[1] = (RwReal)raster->height;
+    QWFLOATS(D_00601080)[2] = camera->zScale;
+    QWFLOATS(D_00601080)[3] = 0.0f;
+    QWFLOATS(D_00601090)[0] = 0.0f;
+    QWFLOATS(D_00601090)[1] = 0.0f;
+    QWFLOATS(D_00601090)[2] = camera->zShift;
+    QWFLOATS(D_00601090)[3] = 0.0f;
+
+    parent = raster->parent;
+    halfWidth = raster->width / 2;
+    halfHeight = raster->height / 2;
+    offset = raster->nOffsetX - (parent->width / 2 - 2048);
+    QWFLOATS(D_006010A0)[0] = (RwReal)(offset + halfWidth);
+    QWFLOATS(D_00601120)[0] = (RwReal)offset;
+    offset = raster->nOffsetY - (parent->height / 2 - 2048);
+    QWFLOATS(D_006010A0)[3] = 0.0f;
+    QWFLOATS(D_006010A0)[1] = (RwReal)(offset + halfHeight);
+    QWFLOATS(D_00601120)[1] = (RwReal)offset;
+    QWFLOATS(D_00601120)[3] = 0.0f;
+    QWFLOATS(D_00601120)[2] = 0.0f;
+    QWFLOATS(D_006010A0)[2] = 0.0f;
+
+    if (D_0066C360)
+    {
+        QWFLOATS(D_00601070)[3] = camera->farPlane;
+        QWFLOATS(D_00601070)[2] = -255.0f / (camera->farPlane - camera->fogPlane);
+    }
+    else
+    {
+        QWFLOATS(D_00601070)[3] = D_0066C364;
+        QWFLOATS(D_00601070)[2] = -255.0f / (D_0066C364 - camera->fogPlane);
+    }
+
+    QWFLOATS(D_00601010)[0] = D_00663240 - (RwReal)(D_006679F8->width >> 1);
+    QWFLOATS(D_00601020)[0] = D_00663240 - (RwReal)(D_006679F8->height >> 1);
+    QWFLOATS(D_00601030)[0] = (RwReal)((D_006679F8->width >> 1) + 5);
+    QWFLOATS(D_00601040)[0] = (RwReal)((D_006679F8->height >> 1) + 5);
+    QWFLOATS(D_00601010)[1] = 1.0f / QWFLOATS(D_00601010)[0];
+    QWFLOATS(D_00601020)[1] = 1.0f / QWFLOATS(D_00601020)[0];
+    QWFLOATS(D_00601030)[1] = 1.0f / QWFLOATS(D_00601030)[0];
+    QWFLOATS(D_00601040)[1] = 1.0f / QWFLOATS(D_00601040)[0];
+    recipDepth = 1.0f / (camera->farPlane - camera->nearPlane);
+    QWFLOATS(D_00601010)[3] = camera->farPlane;
+    QWFLOATS(D_00601020)[3] = camera->nearPlane;
+    QWFLOATS(D_00601030)[3] = camera->farPlane;
+    QWFLOATS(D_00601040)[3] = camera->nearPlane;
+
+    if (camera->projectionType == rwPERSPECTIVE)
+    {
+        QWFLOATS(D_00601010)[2] = camera->farPlane * (camera->nearPlane * -2.0f) * recipDepth;
+        QWFLOATS(D_00601030)[2] = QWFLOATS(D_00601010)[2];
+        D_00667AC0 &= ~rxSKYTRANSTYPEISO;
+        QWFLOATS(D_00601020)[2] = (camera->farPlane + camera->nearPlane) * recipDepth;
+        QWFLOATS(D_00601040)[2] = QWFLOATS(D_00601020)[2];
+    }
+    else
+    {
+        QWFLOATS(D_00601020)[2] = recipDepth + recipDepth;
+        QWFLOATS(D_00601040)[2] = recipDepth + recipDepth;
+        D_00667AC0 |= rxSKYTRANSTYPEISO;
+        QWFLOATS(D_00601010)[2] = (camera->farPlane + camera->nearPlane) * -recipDepth;
+        QWFLOATS(D_00601030)[2] = QWFLOATS(D_00601010)[2];
+    }
 }
 
 void _rwSkyOverloadPipelines(void)
