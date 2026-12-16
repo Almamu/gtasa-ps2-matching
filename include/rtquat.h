@@ -33,10 +33,12 @@ typedef struct RtQuat { RwV3d imag; RwReal real; } RtQuat;
     MACRO_STOP
 #define RtQuatDot(a, b) (RwV3dDotProduct(&(a)->imag, &(b)->imag) + (a)->real * (b)->real)
 #define RtQuatModulusSquared(q) RtQuatDot((q), (q))
-/* RenderWare's macro form of RtQuatReciprocal (IKChain_c::MoveBonesToTarget inlines it, 4f9ff8) */
+/* RenderWare's macro form of RtQuatReciprocal (IKChain_c::MoveBonesToTarget inlines it, 4f9ff8): the modulus squared
+   with the real part's square first, as ee-gcc's RpHAnimKeyFrameMulRecip adds it (0x39c818; Metrowerks' code at
+   4f9ff8 is the same either way) */
 #define RtQuatReciprocalMacro(qpQuat, qpIn) \
     do { \
-        RwReal uTerm = RtQuatModulusSquared(qpIn); \
+        RwReal uTerm = (qpIn)->real * (qpIn)->real + RwV3dDotProduct(&(qpIn)->imag, &(qpIn)->imag); \
         if (uTerm > ((RwReal)0)) { \
             uTerm = ((RwReal)1) / uTerm; \
             (qpQuat)->real = (qpIn)->real * uTerm; \
@@ -44,6 +46,18 @@ typedef struct RtQuat { RwV3d imag; RwReal real; } RtQuat;
             RwV3dScale(&(qpQuat)->imag, &(qpIn)->imag, uTerm); \
         } \
     } while (0)
+
+/* RenderWare's quaternion product: the real part first, then the cross product and the two scaled imaginary parts
+   (RpHAnimKeyFrameMulRecip and RpHAnimKeyFrameAdd inline it, 0x39c818 and 0x39c980) */
+#define RtQuatMultiplyMacro(qpQuat, qpQ1, qpQ2) \
+    MACRO_START \
+    { \
+        (qpQuat)->real = (qpQ1)->real * (qpQ2)->real - RwV3dDotProduct(&(qpQ1)->imag, &(qpQ2)->imag); \
+        RwV3dCrossProduct(&(qpQuat)->imag, &(qpQ1)->imag, &(qpQ2)->imag); \
+        RwV3dIncrementScaled(&(qpQuat)->imag, &(qpQ2)->imag, (qpQ1)->real); \
+        RwV3dIncrementScaled(&(qpQuat)->imag, &(qpQ1)->imag, (qpQ2)->real); \
+    } \
+    MACRO_STOP
 
 /* RenderWare 3.6's form: the squares, cross products and imaginary part times the real part kept in RwV3ds
    (rphanim.c's RpHAnimKeyFrameToMatrixMacro uses, HAnimHierarchyUpdateFramesOnly at 0x0039D598) */

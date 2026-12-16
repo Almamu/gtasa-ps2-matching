@@ -15,6 +15,14 @@ typedef signed char RwInt8;
 typedef unsigned char RwUInt8;
 typedef char RwChar;
 typedef float RwReal;
+/* RenderWare's view of a real's bits */
+typedef union RwSplitBits RwSplitBits;
+union RwSplitBits
+{
+    RwReal nReal;
+    volatile RwInt32 nInt;
+    volatile RwUInt32 nUInt;
+};
 typedef RwInt32 RwBool;
 typedef long long RwInt64;
 typedef unsigned long long RwUInt64;
@@ -588,6 +596,105 @@ extern RwV3d *RwV3dTransformVector(RwV3d *vectorOut, const RwV3d *vectorIn, cons
         const RwReal v = z * (x); \
         const RwReal r = (_RW_S2 + z * (_RW_S3 + z * (_RW_S4 + z * (_RW_S5 + z * _RW_S6)))); \
         (result) = (x) + v * (_RW_S1 + z * r); \
+    } \
+    MACRO_STOP
+/* RenderWare's square root, a statement macro: its do-while is a scheduling barrier ee-gcc keeps around the sqrt.s
+   (RpHAnimKeyFrameInterpolate's at 0x39c128 and 0x39c15c stay where the source has them), and -ffast-math makes
+   sqrtf the bare instruction */
+#define rwSqrtMacro(_root, _input) \
+    MACRO_START \
+    { \
+        *(_root) = (RwReal)sqrtf(_input); \
+    } \
+    MACRO_STOP
+
+/* fdlibm's GET_FLOAT_WORD and SET_FLOAT_WORD (math_private.h), statement macros too, through RenderWare's
+   RwSplitBits (names invented) */
+#define _rwIEEEGetFloatWord(_i, _d) \
+    MACRO_START \
+    { \
+        RwSplitBits gf_u; \
+        gf_u.nReal = (_d); \
+        (_i) = gf_u.nInt; \
+    } \
+    MACRO_STOP
+#define _rwIEEESetFloatWord(_d, _i) \
+    MACRO_START \
+    { \
+        RwSplitBits sf_u; \
+        sf_u.nInt = (_i); \
+        (_d) = sf_u.nReal; \
+    } \
+    MACRO_STOP
+
+/* RenderWare 3.6's arc cosine: fdlibm's e_acosf.c as a statement macro, |x| >= 1 giving 0 or pi (no NaN case); the
+   constants are fdlibm's, pi + 2 * pio2_lo and pio2_hi + pio2_lo folded (the PS2's .sdata has them at
+   0x6632c0-0x6632f8, read by RpHAnimKeyFrameInterpolate at 0x39be88) */
+#define _RW_pi ((RwReal)3.1415925026e+00)
+#define _RW_pio2_hi ((RwReal)1.5707962513e+00)
+#define _RW_pio2_lo ((RwReal)7.5497894159e-08)
+#define _RW_pS0 ((RwReal)1.6666667163e-01)
+#define _RW_pS1 ((RwReal)-3.2556581497e-01)
+#define _RW_pS2 ((RwReal)2.0121252537e-01)
+#define _RW_pS3 ((RwReal)-4.0055535734e-02)
+#define _RW_pS4 ((RwReal)7.9153501429e-04)
+#define _RW_pS5 ((RwReal)3.4793309169e-05)
+#define _RW_qS1 ((RwReal)-2.4033949375e+00)
+#define _RW_qS2 ((RwReal)2.0209457874e+00)
+#define _RW_qS3 ((RwReal)-6.8828397989e-01)
+#define _RW_qS4 ((RwReal)7.7038154006e-02)
+#define RwIEEEACosfMacro(result, x) \
+    MACRO_START \
+    { \
+        RwReal z, p, q, r, w, s, c, df; \
+        RwInt32 hx, ix; \
+        _rwIEEEGetFloatWord(hx, (x)); \
+        ix = hx & 0x7fffffff; \
+        if (ix >= 0x3f800000) \
+        { \
+            if (hx > 0) \
+                (result) = (RwReal)0; \
+            else \
+                (result) = _RW_pi + ((RwReal)2) * _RW_pio2_lo; \
+        } \
+        else if (ix < 0x3f000000) \
+        { \
+            if (ix <= 0x23000000) \
+                (result) = _RW_pio2_hi + _RW_pio2_lo; \
+            else \
+            { \
+                z = (x) * (x); \
+                p = z * (_RW_pS0 + z * (_RW_pS1 + z * (_RW_pS2 + z * (_RW_pS3 + z * (_RW_pS4 + z * _RW_pS5))))); \
+                q = ((RwReal)1) + z * (_RW_qS1 + z * (_RW_qS2 + z * (_RW_qS3 + z * _RW_qS4))); \
+                r = p / q; \
+                (result) = _RW_pio2_hi - ((x) - (_RW_pio2_lo - (x) * r)); \
+            } \
+        } \
+        else if (hx < 0) \
+        { \
+            z = (((RwReal)1) + (x)) * ((RwReal)0.5); \
+            p = z * (_RW_pS0 + z * (_RW_pS1 + z * (_RW_pS2 + z * (_RW_pS3 + z * (_RW_pS4 + z * _RW_pS5))))); \
+            q = ((RwReal)1) + z * (_RW_qS1 + z * (_RW_qS2 + z * (_RW_qS3 + z * _RW_qS4))); \
+            rwSqrtMacro(&s, z); \
+            r = p / q; \
+            w = r * s - _RW_pio2_lo; \
+            (result) = _RW_pi - ((RwReal)2) * (s + w); \
+        } \
+        else \
+        { \
+            RwInt32 idf; \
+            z = (((RwReal)1) - (x)) * ((RwReal)0.5); \
+            rwSqrtMacro(&s, z); \
+            df = s; \
+            _rwIEEEGetFloatWord(idf, df); \
+            _rwIEEESetFloatWord(df, idf & 0xfffff000); \
+            c = (z - df * df) / (s + df); \
+            p = z * (_RW_pS0 + z * (_RW_pS1 + z * (_RW_pS2 + z * (_RW_pS3 + z * (_RW_pS4 + z * _RW_pS5))))); \
+            q = ((RwReal)1) + z * (_RW_qS1 + z * (_RW_qS2 + z * (_RW_qS3 + z * _RW_qS4))); \
+            r = p / q; \
+            w = r * s + c; \
+            (result) = ((RwReal)2) * (df + w); \
+        } \
     } \
     MACRO_STOP
 #define RwV3dNegate(o, a) \
