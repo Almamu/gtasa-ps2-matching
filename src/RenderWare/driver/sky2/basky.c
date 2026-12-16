@@ -510,14 +510,10 @@ extern volatile RwUInt8 _rwDMAFlipPending;
 
 /* rwSTANDARDCAMERACLEAR (name inferred): draws the camera's raster over in 32 pixel wide sprites, colour and depth as
  * the clear mode asks; a camera texture is drawn into through its texture's place in GS memory, which it needs to be
- * locked in the texture cache for.
- * TODO(#1121): near-miss (275 instructions to the original's 279, the same flow). Left: the GIF tag's loop count, which
- * the game works out in 64 bits from the strip count kept in $s0 over the call (0x003519FC, an add chain where a
- * multiply by three gives shifts), and the register allocation that follows: the GS register values go through $a0,
- * not a callee-saved register, and the XYOFFSET value has a register of its own (0x00351D00). */
-RwBool func_003518F8(void *camera, void *colour, RwInt32 clearMode)
+ * locked in the texture cache for. The strips are the 32 pixel columns the raster touches. */
+RwBool func_003518F8(void *cameraIn, void *colour, RwInt32 clearMode)
 {
-    RwRaster *raster;
+    RwCamera *camera = (RwCamera *)cameraIn;
     RwInt32 numStrips;
     RwInt32 x;
     RwUInt128 ltmp;
@@ -525,10 +521,9 @@ RwBool func_003518F8(void *camera, void *colour, RwInt32 clearMode)
 
     _rwDMAWaitQueue();
 
-    raster = ((RwCamera *)camera)->frameBuffer;
-    if ((raster->cType & rwRASTERTYPEMASK) == rwRASTERTYPECAMERATEXTURE)
+    if ((RwCameraGetRaster(camera)->cType & rwRASTERTYPEMASK) == rwRASTERTYPECAMERATEXTURE)
     {
-        SkyRasterExt *ext = RASTEREXTFROMRASTER(raster->parent);
+        SkyRasterExt *ext = RASTEREXTFROMRASTER(RwCameraGetRaster(camera)->parent);
 
         if (!ext->cacheLocked)
             return FALSE;
@@ -540,11 +535,14 @@ RwBool func_003518F8(void *camera, void *colour, RwInt32 clearMode)
     else
         D_00667A28 = *(u_long *)&D_008299A0.draw11.frame1;
 
-    raster = ((RwCamera *)camera)->frameBuffer;
-    numStrips = (((raster->width + raster->nOffsetX + 31) & ~31) - (raster->nOffsetX & ~31)) >> 5;
+    numStrips = (((RwCameraGetRaster(camera)->width + RwCameraGetRaster(camera)->nOffsetX + 31) & ~31) -
+                 (RwCameraGetRaster(camera)->nOffsetX & ~31)) >>
+                5;
     func_0034E968(0x80000000, numStrips * 3 + 11);
 
-    tmp = SCE_GIF_SET_TAG(numStrips * 3 + 10, 1, 0, 0, 0, 1);
+    /* TODO(#1499): the game adds the strip count three times in 64 bits (0x003519FC); "numStrips * 3 + 10" gives a
+     * shift and a 32 bit add */
+    tmp = SCE_GIF_SET_TAG((u_long)numStrips + 10 + numStrips + numStrips, 1, 0, 0, 0, 1);
     tmp1 = SCE_GIF_PACKED_AD;
     MAKE128(ltmp, tmp1, tmp);
     ADD_TO_PKT(ltmp);
@@ -558,47 +556,54 @@ RwBool func_003518F8(void *camera, void *colour, RwInt32 clearMode)
     }
     else
     {
-        tmp = D_00667A28 | ((u_long)0xFFFFFFFF << 32);
+        tmp = D_00667A28;
+        tmp |= ((u_long)0xFFFFFFFF << 32);
         tmp1 = SCE_GS_FRAME_1;
         MAKE128(ltmp, tmp1, tmp);
         ADD_TO_PKT(ltmp);
     }
 
+    tmp = D_00667A20;
     if (clearMode & rwCAMERACLEARZ)
     {
-        tmp = D_00667A20 & ~((u_long)1 << 32);
+        tmp &= ~((u_long)1 << 32);
         tmp1 = SCE_GS_ZBUF_1;
         MAKE128(ltmp, tmp1, tmp);
         ADD_TO_PKT(ltmp);
     }
     else
     {
-        tmp = D_00667A20 | ((u_long)1 << 32);
+        tmp |= ((u_long)1 << 32);
         tmp1 = SCE_GS_ZBUF_1;
         MAKE128(ltmp, tmp1, tmp);
         ADD_TO_PKT(ltmp);
     }
 
-    tmp = (skyTest_1 & ~0x54001L) | 0x30000;
+    tmp = skyTest_1;
+    tmp &= ~0x54001L;
+    tmp |= 0x30000;
     tmp1 = SCE_GS_TEST_1;
     MAKE128(ltmp, tmp1, tmp);
     ADD_TO_PKT(ltmp);
+    tmp = 0;
     tmp1 = SCE_GS_XYOFFSET_1;
-    MAKE128(ltmp, tmp1, 0);
+    MAKE128(ltmp, tmp1, tmp);
     ADD_TO_PKT(ltmp);
+    tmp = 0x7FFF00007FFF0000L;
     tmp1 = SCE_GS_SCISSOR_1;
-    MAKE128(ltmp, tmp1, 0x7FFF00007FFF0000L);
+    MAKE128(ltmp, tmp1, tmp);
     ADD_TO_PKT(ltmp);
+    tmp = SCE_GS_PRIM_SPRITE;
     tmp1 = SCE_GS_PRIM;
-    MAKE128(ltmp, tmp1, SCE_GS_PRIM_SPRITE);
+    MAKE128(ltmp, tmp1, tmp);
     ADD_TO_PKT(ltmp);
 
-    raster = ((RwCamera *)camera)->frameBuffer;
-    for (x = raster->nOffsetX; x < raster->width + raster->nOffsetX; x = (x + 32) & ~31)
+    for (x = RwCameraGetRaster(camera)->nOffsetX;
+         x < RwCameraGetRaster(camera)->width + RwCameraGetRaster(camera)->nOffsetX; x = (x + 32) & ~31)
     {
         RwInt32 x1;
 
-        tmp = (raster->nOffsetY << 20) | (x << 4);
+        tmp = (RwCameraGetRaster(camera)->nOffsetY << 20) | (x << 4);
         tmp1 = SCE_GS_XYZ2;
         MAKE128(ltmp, tmp1, tmp);
         ADD_TO_PKT(ltmp);
@@ -616,32 +621,37 @@ RwBool func_003518F8(void *camera, void *colour, RwInt32 clearMode)
         MAKE128(ltmp, tmp1, tmp);
         ADD_TO_PKT(ltmp);
 
-        raster = ((RwCamera *)camera)->frameBuffer;
-        x1 = x + 32;
-        if (raster->width + raster->nOffsetX < x1)
-            x1 = raster->width + raster->nOffsetX;
-        tmp = ((raster->height + raster->nOffsetY) << 20) | (x1 << 4);
+        x1 = (RwCameraGetRaster(camera)->width + RwCameraGetRaster(camera)->nOffsetX < x + 32)
+                 ? RwCameraGetRaster(camera)->width + RwCameraGetRaster(camera)->nOffsetX
+                 : x + 32;
+        tmp = ((RwCameraGetRaster(camera)->height + RwCameraGetRaster(camera)->nOffsetY) << 20) | (x1 << 4);
         tmp1 = SCE_GS_XYZ2;
         MAKE128(ltmp, tmp1, tmp);
         ADD_TO_PKT(ltmp);
     }
 
+    tmp = D_00667A28;
     tmp1 = SCE_GS_FRAME_1;
-    MAKE128(ltmp, tmp1, D_00667A28);
+    MAKE128(ltmp, tmp1, tmp);
     ADD_TO_PKT(ltmp);
+    tmp = D_00667A20;
     tmp1 = SCE_GS_ZBUF_1;
-    MAKE128(ltmp, tmp1, D_00667A20);
+    MAKE128(ltmp, tmp1, tmp);
     ADD_TO_PKT(ltmp);
 
-    tmp = D_00667A38 & ~((u_long)1 << 35);
-    if (D_0066C27C)
     {
-        u_long field;
+        u_long xyOffset = D_00667A38 & ~((u_long)1 << 35);
 
-        DI();
-        field = D_0066C27D ^ (D_0066C27E & 1) ^ _rwDMAFlipPending;
-        EI();
-        tmp |= field << 35;
+        if (D_0066C27C)
+        {
+            u_long field;
+
+            DI();
+            field = D_0066C27D ^ (D_0066C27E & 1) ^ _rwDMAFlipPending;
+            EI();
+            xyOffset |= field << 35;
+        }
+        tmp = xyOffset;
     }
     tmp1 = SCE_GS_XYOFFSET_1;
     MAKE128(ltmp, tmp1, tmp);
@@ -651,6 +661,189 @@ RwBool func_003518F8(void *camera, void *colour, RwInt32 clearMode)
     ADD_TO_PKT(ltmp);
 
     return TRUE;
+}
+
+/* The DMA packets a raster's originalPixels points to (skynativetexture.c's): one for each mip level's upload and the
+ * palette's, each a DMA ref tag (the first's qword count word holding the number of packets sent, and its address
+ * the pixels, each level's behind a five quadword header) with a VIF DIRECT, then the transfer's GIF registers.
+ * Names invented */
+typedef struct SkyRasterPacket SkyRasterPacket;
+struct SkyRasterPacket
+{
+    RwUInt32 numLevels;
+    RwUInt8 *pixels;
+    RwUInt32 numPackets;
+    RwUInt32 vifDirect;
+    u_long gifTag[2];
+    u_long reg0[2];
+    u_long bitBltBuf[2];
+};
+
+/* The smallest width and height a texture's mip level keeps for its pixel format (name invented) */
+static void SkyRasterMinMipSize(const SkyRasterExt *ext, RwInt32 *minWidth, RwInt32 *minHeight)
+{
+    RwUInt8 flags = ext->flags;
+    u_long psm = (ext->lsb >> 20) & 0x3F;
+    RwInt32 width = 0;
+    RwInt32 height = 1;
+
+    switch (psm)
+    {
+    case SCE_GS_PSMCT32:
+    case SCE_GS_PSMZ32:
+        width = 2;
+        break;
+    case SCE_GS_PSMCT16:
+    case SCE_GS_PSMCT16S:
+    case SCE_GS_PSMZ16:
+    case SCE_GS_PSMZ16S:
+        width = 4;
+        break;
+    case SCE_GS_PSMCT24:
+    case SCE_GS_PSMT8:
+    case SCE_GS_PSMT4:
+    case SCE_GS_PSMT8H:
+    case SCE_GS_PSMT4HL:
+    case SCE_GS_PSMT4HH:
+    case SCE_GS_PSMZ24:
+        width = 8;
+        break;
+    }
+
+    if ((flags & 2) && psm == SCE_GS_PSMT8)
+    {
+        width = 16;
+        height = 4;
+    }
+    if ((flags & 4) && psm == SCE_GS_PSMT4)
+    {
+        width = 32;
+        height = 4;
+    }
+
+    *minWidth = width;
+    *minHeight = height;
+}
+
+/* Switches a texture uploaded through the PSMT8 and PSMT4 swizzles between those and its own format (name invented):
+ * each level's transfer sizes and BITBLTBUF are halved for the swizzled 32 and 16 bit uploads, doubled back
+ * otherwise, and the palette's upload follows.
+ * TODO(#1121): near-miss (282 instructions to the original's 285, the same flow). Left: register allocation (the
+ * game has the upload format in $t0, 0x00355170, the inlined minimum size's width and format in $a1 and $a2, and the
+ * first loop's width and pointer in $t0 and $t1), the BITBLTBUF loop's count kept in $a3 before it is copied to $t4
+ * (0x00355338), and the palette tags: the game zero-extends the added count (0x00355514) and stores the level count
+ * before reading the tags (0x003554BC). */
+void func_00355118(RwRaster *raster)
+{
+    SkyRasterExt *ext = RASTEREXTFROMRASTER(raster);
+    SkyRasterPacket *packets;
+    RwUInt32 psm;
+    u_long uploadPsm;
+    RwInt32 minWidth, minHeight;
+    RwInt32 width, height;
+    RwUInt128 *qw;
+    RwInt32 i;
+
+    if (!(ext->flags & 1))
+        return;
+    psm = (ext->lsb >> 20) & 0x3F;
+    if (psm != SCE_GS_PSMT8 && psm != SCE_GS_PSMT4)
+        return;
+
+    uploadPsm = (((SkyRasterPacket *)raster->originalPixels)->bitBltBuf[0] >> 24) & 0x3F;
+    if ((ext->flags & 2) && uploadPsm == SCE_GS_PSMCT32)
+        return;
+    if ((ext->flags & 4) && uploadPsm == SCE_GS_PSMCT16)
+        return;
+    if (!(ext->flags & 6) && psm == uploadPsm)
+        return;
+
+    if (ext->dmaRefCount > 0)
+    {
+        func_0034DD70();
+        func_0034DD70();
+    }
+
+    SkyRasterMinMipSize(ext, &minWidth, &minHeight);
+
+    /* each level's TRXREG and its copy */
+    width = raster->width;
+    height = raster->height;
+    qw = (RwUInt128 *)((SkyRasterPacket *)raster->originalPixels)->pixels;
+    for (i = 0; i <= (ext->maxMipLevel >> 2); i++)
+    {
+        RwInt32 levelWidth = (width < minWidth) ? minWidth : width;
+        RwInt32 levelHeight = (height < minHeight) ? minHeight : height;
+
+        qw++;
+        if (ext->flags & 6)
+            *(u_long *)qw >>= 1;
+        else
+            *(u_long *)qw <<= 1;
+        qw++;
+        if (ext->flags & 6)
+            *(u_long *)qw >>= 1;
+        else
+            *(u_long *)qw <<= 1;
+        qw += 3;
+        qw += (((levelWidth * levelHeight * raster->depth) >> 3) + 15) >> 4;
+        width >>= 1;
+        height >>= 1;
+    }
+
+    /* each level's BITBLTBUF */
+    qw = (RwUInt128 *)raster->originalPixels + 1;
+    for (i = 0; i < (RwInt32)((SkyRasterPacket *)raster->originalPixels)->numPackets - 1; i++)
+    {
+        u_long bitBltBuf;
+
+        qw += 2;
+        bitBltBuf = *(u_long *)qw;
+        if ((ext->flags & 2) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT8)
+            bitBltBuf = ((bitBltBuf & 0x3F0000) >> 1) | (bitBltBuf & 0x3FFF00000000L) |
+                        ((bitBltBuf & 0x3F000000000000L) >> 1);
+        else if ((ext->flags & 4) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT4)
+            bitBltBuf = ((bitBltBuf & 0x3F0000) >> 1) | (bitBltBuf & 0x3FFF00000000L) | 0x2000000 |
+                        ((bitBltBuf & 0x3F000000000000L) >> 1) | 0x200000000000000L;
+        else
+            bitBltBuf = ((bitBltBuf & 0x3F0000) << 1) | (((ext->lsb >> 20) & 0x3F) << 24) |
+                        (bitBltBuf & 0x3FFF00000000L) | ((bitBltBuf & 0x3F000000000000L) << 1) |
+                        ((u_long)((ext->lsb >> 20) & 0x3F) << 56);
+        *(u_long *)qw = bitBltBuf;
+        qw += 2;
+    }
+
+    /* the palette's upload, the last packet's: its DMA tag's and VIF DIRECT's quadword counts */
+    if (*(u_long *)(raster->palette - 64))
+    {
+        RwUInt32 palWidth = (raster->depth == 8) ? 16 : 8;
+        RwUInt32 palHeight = (raster->depth == 8) ? 16 : 2;
+        RwUInt32 cpsm = (ext->msb >> 19) & 0xF;
+        RwUInt32 palBytes = cpsm ? 2 : 4;
+        RwInt32 palQW = (palWidth * palHeight * palBytes) >> 4;
+
+        u_long tag;
+
+        packets = (SkyRasterPacket *)raster->originalPixels;
+        if (!(ext->flags & 6))
+        {
+            packets->numLevels = packets->numPackets;
+            tag = ((u_long)*(RwUInt16 *)((RwUInt32 *)qw - 4) - (palQW + 5)) | (3L << 28);
+            *((RwUInt32 *)qw - 4) = tag;
+            tag = ((u_long)*(RwUInt16 *)((RwUInt32 *)qw - 1) - (palQW + 5)) | (5L << 28);
+            *((RwUInt32 *)qw - 1) = tag;
+        }
+        else if (((ext->flags & 2) && cpsm == SCE_GS_PSMCT32) || ((ext->flags & 4) && cpsm == SCE_GS_PSMCT16))
+        {
+            packets->numLevels = packets->numPackets - 1;
+            tag = ((u_long)*(RwUInt16 *)((RwUInt32 *)qw - 4) + (RwUInt32)(palQW + 5)) | (3L << 28);
+            *((RwUInt32 *)qw - 4) = tag;
+            tag = ((u_long)*(RwUInt16 *)((RwUInt32 *)qw - 1) + (RwUInt32)(palQW + 5)) | (5L << 28);
+            *((RwUInt32 *)qw - 1) = tag;
+        }
+    }
+
+    SyncDCache(raster->originalPixels, raster->palette - 80 + ext->sysMemPalSize + 127);
 }
 
 /* The bit number of a value's highest set bit (-1 for none) */
@@ -977,57 +1170,12 @@ extern sceGsStoreImage D_0082A800; /* the read back's GS store image packet */
     }                                                                                                                  \
     MACRO_STOP
 
-/* The smallest width and height a texture's mip level keeps for its pixel format (name invented) */
-static void SkyRasterMinMipSize(const SkyRasterExt *ext, RwInt32 *minWidth, RwInt32 *minHeight)
-{
-    u_long psm = (ext->lsb >> 20) & 0x3F;
-    RwInt32 width = 0;
-    RwInt32 height = 1;
-
-    switch (psm)
-    {
-    case SCE_GS_PSMCT32:
-    case SCE_GS_PSMZ32:
-        width = 2;
-        break;
-    case SCE_GS_PSMCT16:
-    case SCE_GS_PSMCT16S:
-    case SCE_GS_PSMZ16:
-    case SCE_GS_PSMZ16S:
-        width = 4;
-        break;
-    case SCE_GS_PSMCT24:
-    case SCE_GS_PSMT8:
-    case SCE_GS_PSMT4:
-    case SCE_GS_PSMT8H:
-    case SCE_GS_PSMT4HL:
-    case SCE_GS_PSMT4HH:
-    case SCE_GS_PSMZ24:
-        width = 8;
-        break;
-    }
-
-    if ((ext->flags & 2) && psm == SCE_GS_PSMT8)
-    {
-        width = 16;
-        height = 4;
-    }
-    if ((ext->flags & 4) && psm == SCE_GS_PSMT4)
-    {
-        width = 32;
-        height = 4;
-    }
-
-    *minWidth = width;
-    *minHeight = height;
-}
-
 /* rwSTANDARDRASTERLOCK (name inferred): a camera raster or camera texture is read back from GS memory; a texture's
  * pixels are those of the mip level asked for, untwiddled from the GS's 8 and 4 bit order unless locked raw.
  * TODO(#1121): near-miss (554 instructions to the original's 556, the same flow). Left: register allocation (the
  * game has the raster in $s1, the mip level in $s2 and the raw flag in $s4, and keeps the store image's -1 in $fp,
- * 0x00356A34), the camera's FRAME_1 fields, which it masks before shifting (0x00356A50), and the order of the mip
- * loops' loads. */
+ * 0x00356A34), the camera's FRAME_1 fields, which it masks and then shifts arithmetically (0x00356A50: gcc folds
+ * "(x & 0x3F0000) >> 16" into a logical shift and a mask in every form tried), and the order of the mip loops' loads. */
 RwBool _rwSkyRasterLock(void *pixelsIn, void *rasterIn, RwInt32 accessMode)
 {
     RwUInt8 **pixels = (RwUInt8 **)pixelsIn;
@@ -1128,7 +1276,7 @@ RwBool _rwSkyRasterLock(void *pixelsIn, void *rasterIn, RwInt32 accessMode)
                 RwInt32 levelWidth = (width < minWidth) ? minWidth : width;
                 RwInt32 levelHeight = (height < minHeight) ? minWidth : height;
 
-                raster->cpPixels += ((((levelWidth * levelHeight * raster->depth) >> 3) + 15) & ~15) + 0x50;
+                raster->cpPixels = raster->cpPixels + ((((levelWidth * levelHeight * raster->depth) >> 3) + 15) & ~15) + 0x50;
                 width >>= 1;
                 height >>= 1;
             }

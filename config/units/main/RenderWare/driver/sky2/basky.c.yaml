@@ -15,4 +15,7 @@ matched:
 - _rwSkyV3dTransformVector
 - _rwSkyV3dTransformVectors
 - func_0034FDF0
+- func_003518F8
 - skyTest_1
+constants:
+  func_003518F8+0x26c: 0x0066324C

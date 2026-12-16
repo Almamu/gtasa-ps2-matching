@@ -234,10 +234,11 @@ void func_0038E540(RxPS2AllPipeData *ps2AllPipeData)
 /* The VU layout of the node's clusters (name invented), from the clusters and buffer sizes the node was set up with
  * (PS2AllMatProcessInitData's last step): how many vertices a batch holds and how many batches a DMA tag takes for
  * strips and lists, and where each cluster goes in a batch on VU1 and in the instance data.
- * TODO(#1121): draft, the same flow with -funroll-loops (503 instructions to the original's 498). The game unrolls the
- * cluster count's loop five times (0x0038E7B8-0x0038E8B4), so the unit was built with -funroll-loops, which its flags
- * don't have yet (the matched functions keep matching with it). Left: register allocation (the game keeps the second pass and the strip format in
- * $s1 and $s0, the cluster count in $t7) and the order of the opaque batch sizes' divisions (0x0038E914). */
+ * TODO(#1121): draft, the same flow (501 instructions to the original's 498). The game unrolls the cluster count's loop
+ * five times (0x0038E7B8-0x0038E8B4): the unit is built with -funroll-loops. Left: that loop ends on a pointer compare
+ * (0x0038E8B8) where gcc counts here, the constant 1 the game keeps in $t9 for the first setup's stores (0x0038E72C),
+ * register allocation (the second pass and the strip format in $s1 and $s0, the cluster count in $t7) and the order of
+ * the opaque batch sizes' divisions (0x0038E914). */
 RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
 {
     SkyResEntryFormat *format;
