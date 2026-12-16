@@ -8,6 +8,7 @@ matched:
 - Init__17CVehicleRecordingFv
 - InterpolateInfoForCar__17CVehicleRecordingFP8CVehicleP22CVehicleStateEachFramef
 - IsPlaybackGoingOnForCar__17CVehicleRecordingFP8CVehicle
+- Load__17CVehicleRecordingFP8RwStreamii
 - PausePlaybackRecordedCar__17CVehicleRecordingFP8CVehicle
 - ProcessControlCollisionCheck__8CVehicleFb
 - RegisterRecordingFile__17CVehicleRecordingFPCc

@@ -16,6 +16,7 @@ matched:
 - DrawAreaOnRadar__6CRadarFRC5CRectRC5CRGBAb
 - DrawBlips__6CRadarFv
 - DrawCoordBlip__6CRadarFiUc
+- DrawEntityBlip__6CRadarFiUc
 - DrawLegend__6CRadarFiii
 - DrawMap__6CRadarFv
 - DrawRadarGangOverlay__6CRadarFb
@@ -64,6 +65,13 @@ constants:
   DrawBlips__6CRadarFv+0xb0: 0x00663D38
   DrawBlips__6CRadarFv+0x250: 0x0064D0F0
   DrawBlips__6CRadarFv+0x360: 0x0064D0C0
+  DrawEntityBlip__6CRadarFiUc+0x78: 0x0064D120
+  DrawEntityBlip__6CRadarFiUc+0x348: 0x0066BA78
+  DrawEntityBlip__6CRadarFiUc+0x384: 0x0066BA74
+  DrawEntityBlip__6CRadarFiUc+0x388: 0x0066BA80
+  DrawEntityBlip__6CRadarFiUc+0x3c4: 0x0066BA7C
+  DrawEntityBlip__6CRadarFiUc+0x530: 0x0066BA84
+  DrawEntityBlip__6CRadarFiUc+0x5a8: 0x0066BA70
   DrawLegend__6CRadarFiii+0x2c: 0x0064D150
   DrawLegend__6CRadarFiii+0x4c: 0x00666490
   DrawLegend__6CRadarFiii+0x64: 0x00666498
@@ -150,8 +158,8 @@ shared:
   Draw3dMarkers__6CRadarFv+0x20c: 0x00663B84
   Draw3dMarkers__6CRadarFv+0x498: 0x00663308
   DrawBlips__6CRadarFv+0x5cc: 0x00663BA8
+  DrawEntityBlip__6CRadarFiUc+0x50c: 0x00663978
   DrawMap__6CRadarFv+0xbc: 0x00663848
-  DrawMap__6CRadarFv+0xf0: 0x00663978
   DrawRadarMask__6CRadarFv+0x28c: 0x006637E0
   DrawRadarSection__6CRadarFii+0x370: 0x00663C74
   DrawRotatingRadarSprite__6CRadarFP9CSprite2dfffUiUi5CRGBA+0x10c: 0x00663C34

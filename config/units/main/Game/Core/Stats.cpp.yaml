@@ -2,6 +2,7 @@ src: src/Game/Core/Stats.cpp
 flags: -O4 -pragma 'cpp_extensions on'
 matched:
 - CheckForStatsMessage__6CStatsFv
+- ConstructStatLine__6CStatsFiUc
 - ConvertToMins__6CStatsFi
 - ConvertToSecs__6CStatsFi
 - DecrementStat__6CStatsFUsf
@@ -42,6 +43,61 @@ matched:
 - UpdateStatsWhenSwimming__6CStatsFbb
 - UpdateStatsWhenWeaponHit__6CStatsFi
 constants:
+  ConstructStatLine__6CStatsFiUc+0x34: 0x0064D8F0
+  ConstructStatLine__6CStatsFiUc+0x128: 0x005FF860
+  ConstructStatLine__6CStatsFiUc+0x150: 0x00667160
+  ConstructStatLine__6CStatsFiUc+0x168: 0x00667168
+  ConstructStatLine__6CStatsFiUc+0x1a8: 0x0064D8C0
+  ConstructStatLine__6CStatsFiUc+0xd88: 0x0064D8A0
+  ConstructStatLine__6CStatsFiUc+0xdb4: 0x00667170
+  ConstructStatLine__6CStatsFiUc+0xdf0: 0x00667178
+  ConstructStatLine__6CStatsFiUc+0xe2c: 0x00667180
+  ConstructStatLine__6CStatsFiUc+0xe68: 0x00667188
+  ConstructStatLine__6CStatsFiUc+0xea4: 0x00667190
+  ConstructStatLine__6CStatsFiUc+0xee0: 0x00667198
+  ConstructStatLine__6CStatsFiUc+0xf1c: 0x006671A0
+  ConstructStatLine__6CStatsFiUc+0xf58: 0x006671A8
+  ConstructStatLine__6CStatsFiUc+0x10ec: 0x0064D870
+  ConstructStatLine__6CStatsFiUc+0x111c: 0x006671B0
+  ConstructStatLine__6CStatsFiUc+0x115c: 0x006671B8
+  ConstructStatLine__6CStatsFiUc+0x119c: 0x006671C0
+  ConstructStatLine__6CStatsFiUc+0x11dc: 0x006671C8
+  ConstructStatLine__6CStatsFiUc+0x121c: 0x006671D0
+  ConstructStatLine__6CStatsFiUc+0x125c: 0x006671D8
+  ConstructStatLine__6CStatsFiUc+0x129c: 0x006671E0
+  ConstructStatLine__6CStatsFiUc+0x12dc: 0x006671E8
+  ConstructStatLine__6CStatsFiUc+0x131c: 0x006671F0
+  ConstructStatLine__6CStatsFiUc+0x1524: 0x006671F8
+  ConstructStatLine__6CStatsFiUc+0x1570: 0x00667200
+  ConstructStatLine__6CStatsFiUc+0x15c0: 0x00667208
+  ConstructStatLine__6CStatsFiUc+0x1610: 0x00667210
+  ConstructStatLine__6CStatsFiUc+0x1660: 0x00667218
+  ConstructStatLine__6CStatsFiUc+0x16b0: 0x00667220
+  ConstructStatLine__6CStatsFiUc+0x1700: 0x00667228
+  ConstructStatLine__6CStatsFiUc+0x1750: 0x00667230
+  ConstructStatLine__6CStatsFiUc+0x17a0: 0x00667238
+  ConstructStatLine__6CStatsFiUc+0x17f0: 0x00667240
+  ConstructStatLine__6CStatsFiUc+0x183c: 0x00667248
+  ConstructStatLine__6CStatsFiUc+0x188c: 0x00667250
+  ConstructStatLine__6CStatsFiUc+0x18d8: 0x00667258
+  ConstructStatLine__6CStatsFiUc+0x1928: 0x00667260
+  ConstructStatLine__6CStatsFiUc+0x1974: 0x00667268
+  ConstructStatLine__6CStatsFiUc+0x19c8: 0x00667270
+  ConstructStatLine__6CStatsFiUc+0x1a18: 0x00667278
+  ConstructStatLine__6CStatsFiUc+0x1a64: 0x00667280
+  ConstructStatLine__6CStatsFiUc+0x1aa0: 0x00667288
+  ConstructStatLine__6CStatsFiUc+0x1e08: 0x005FF870
+  ConstructStatLine__6CStatsFiUc+0x1e2c: 0x00667290
+  ConstructStatLine__6CStatsFiUc+0x1e40: 0x00667298
+  ConstructStatLine__6CStatsFiUc+0x1ed0: 0x005FF880
+  ConstructStatLine__6CStatsFiUc+0x1ef8: 0x006672A0
+  ConstructStatLine__6CStatsFiUc+0x1f10: 0x006672A8
+  ConstructStatLine__6CStatsFiUc+0x1f68: 0x006672B0
+  ConstructStatLine__6CStatsFiUc+0x1f7c: 0x006672B8
+  ConstructStatLine__6CStatsFiUc+0x1f94: 0x006672C0
+  ConstructStatLine__6CStatsFiUc+0x2044: 0x005FF890
+  ConstructStatLine__6CStatsFiUc+0x2058: 0x005FF8A0
+  ConstructStatLine__6CStatsFiUc+0x20d0: 0x006672C8
   FindCriminalRatingString__6CStatsFv+0x28: 0x00666F80
   FindCriminalRatingString__6CStatsFv+0x44: 0x00666F88
   FindCriminalRatingString__6CStatsFv+0x68: 0x00666F90

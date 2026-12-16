@@ -485,22 +485,26 @@ void CRadar::DrawCoordBlip(int32 BlipIndex, bool8 bDrawSpriteBlip)
 // PC's: the legend's group m_field45[2] hides the arrows on the map, the sprites' sizes are HUD-scaled where Android's
 // come from the radar widget, and the airstrip transforms its point once more before moving it along the runway.
 // The PS2's (0x268AB0): CalculateBlipAlpha after each LimitRadarPoint, its result unused, and a ped blip's entity
-// cleared again when the pool has no ped. Near-miss (1011 of 1022 instructions): the game keeps bAirStrip in $s1 and
-// pPickup in $s0 (swapped here, which no declaration order fixes), tests a ped's entry-exit twice (0x268D84) and two
-// of its returns branch to the epilogue differently
+// cleared again when the pool has no ped.
 void CRadar::DrawEntityBlip(int32 BlipIndex, bool8 bDrawSpriteBlip)
 {
     CPed *pPed;
-    CEntity *pEntity = NULL;
+    CEntity *pEntity;
     CVector2D radarPt;
     CVector2D screenPt;
     float AlphaMult;
     int32 ActualSearchlightIndex;
-    script_searchlight_struct *pSearchLight = NULL;
-    bool8 bAirStrip = false;
+    script_searchlight_struct *pSearchLight;
+    bool8 bAirStrip;
     int32 ActualPickupIndex;
-    CPickup *pPickup = NULL;
+    CPickup *pPickup;
     CVector WorldPosition;
+
+    // the PS2 clears the airstrip flag first (0x268B00)
+    bAirStrip = false;
+    pEntity = NULL;
+    pSearchLight = NULL;
+    pPickup = NULL;
 
     switch (ms_RadarTrace[BlipIndex].BlipType)
     {
@@ -551,16 +555,21 @@ void CRadar::DrawEntityBlip(int32 BlipIndex, bool8 bDrawSpriteBlip)
                          (airstrip_table[airstrip_location].pos_y - FindPlayerVehicle()->GetPosition().y) *
                              (airstrip_table[airstrip_location].pos_y - FindPlayerVehicle()->GetPosition().y));
 
-    if (pEntity || pSearchLight || pPickup || bAirStrip)
+    // the PS2 tests the airstrip ahead of the pickup (0x268D34)
+    if (pEntity || pSearchLight || bAirStrip || pPickup)
     {
         if (pEntity)
         {
             WorldPosition = pEntity->GetPosition();
             if (pEntity->GetIsTypePed())
             {
-                CEntryExit *pEE = ((CPed *)pEntity)->m_pLastEntryExit;
-                if (pEE)
-                    pEE->GetPositionRelativeToOutsideWorld(WorldPosition);
+                // the PS2 tests the ped's entry-exit twice (0x268D94, 0x268D9C)
+                if (((CPed *)pEntity)->m_pLastEntryExit)
+                {
+                    CEntryExit *pEE = ((CPed *)pEntity)->m_pLastEntryExit;
+                    if (pEE)
+                        pEE->GetPositionRelativeToOutsideWorld(WorldPosition);
+                }
             }
         }
         else if (pSearchLight)
@@ -637,6 +646,8 @@ void CRadar::DrawEntityBlip(int32 BlipIndex, bool8 bDrawSpriteBlip)
         if (ms_RadarTrace[BlipIndex].bShortRange && AlphaMult > 1.0f && !FrontEndMenuManager.DisplayingMap)
             return;
 
+        // the zoomed-in blip and the rest are an if/else with nothing after them: each of the zoomed-in blip's ends
+        // branches straight to the epilogue (0x269320, 0x26951C)
         if (CTheScripts::RadarZoomValue && !FindPlayerVehicle() &&
             ms_RadarTrace[BlipIndex].BlipType != BLIPTYPE_OBJECT &&
             ms_RadarTrace[BlipIndex].BlipType != BLIPTYPE_PICKUP)
@@ -685,10 +696,8 @@ void CRadar::DrawEntityBlip(int32 BlipIndex, bool8 bDrawSpriteBlip)
                     }
                 }
             }
-            return;
         }
-
-        if (!bDrawSpriteBlip)
+        else if (!bDrawSpriteBlip)
         {
             if (!ms_RadarTrace[BlipIndex].nBlipSprite)
             {

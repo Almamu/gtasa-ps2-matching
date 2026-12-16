@@ -586,8 +586,9 @@ void CVehicleRecording::Load(RwStream *pStream, Int32 Index, Int32 FileSize)
     Int32 IndexInFile = 0;
     while (IndexInFile < StreamingArray[Index].RecordingDataSize)
     {
-        CVehicleStateEachFrame *pVehState = &((CVehicleStateEachFrame *)StreamingArray[Index]
-                                                  .pRecordingData)[IndexInFile / sizeof(CVehicleStateEachFrame)];
+        // PS2: the frame pointer is the recording's start, then stepped on (its own register, 0x1F1D58)
+        CVehicleStateEachFrame *pVehState = (CVehicleStateEachFrame *)StreamingArray[Index].pRecordingData;
+        pVehState += IndexInFile / sizeof(CVehicleStateEachFrame);
 
         if (pVehState->TimeInRecording == 0 && IndexInFile != 0)
         {

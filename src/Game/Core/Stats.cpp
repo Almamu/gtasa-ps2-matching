@@ -592,8 +592,7 @@ float CStats::GetPercentageProgress()
     Index++
 
 // The PS2's: eight categories with no default, metres with no Metric() test, the weapon skill's poor case and the
-// strongest gangs' index written out. Near-miss (4 of 2140 instructions, 0x2D5F6C): the game computes GangRatings'
-// address before GangRatingStrength's, where this computes them the other way round
+// strongest gangs' index written out
 Int32 CStats::ConstructStatLine(Int32 LineID, uint8 CurrentCategory)
 {
     Int32 Index = 0;
@@ -1055,11 +1054,12 @@ Int32 CStats::ConstructStatLine(Int32 LineID, uint8 CurrentCategory)
                     case STRONGEST_GANG_2:
                     case STRONGEST_GANG_3:
                     {
-                        // PS2: the gang's index written out at each use, no local (0x2D5F5C)
+                        // PS2: the gang read before its strength (0x2D5F6C), both ahead of the test
+                        Int32 Gang = CGangWars::GangRatings[stat_num - 331];
                         Int32 GangStrength = CGangWars::GangRatingStrength[stat_num - 331];
-                        if (CGangWars::GangRatings[stat_num - 331] >= 0)
+                        if (Gang >= 0)
                         {
-                            sprintf(gString2, "ST_GNG%d", CGangWars::GangRatings[stat_num - 331]);
+                            sprintf(gString2, "ST_GNG%d", Gang);
                             sprintf(gString, "ST_LAB%d", stat_num - 331);
                             {
                                 char *LabelString = TheText.Get(gString);

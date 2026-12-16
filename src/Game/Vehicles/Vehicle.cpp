@@ -2415,8 +2415,6 @@ float CVehicle::HeightAboveCeiling(float Height, eFlightModel nType)
 // handling's multiplier first; the helicopter's minimum tilt divides by 0.25f; each damping term is worked out in three
 // statements; the rotor cases have no fThrottleMult (their thrust lands in fThrottleControl's register, f24, 0x16e55c
 // and 0x16eb4c); the pitch term reuses fSideSlipAngle (the game keeps both in one register, f1 at 0x16deb4).
-// Not matched yet: 25 instructions in the stall and lift section (0x16df8c-0x16e0e8) give the angle of attack f0 and
-// the temporaries round it f1, where the game has them the other way round
 void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitchControl, float fRollControl,
                              float fThrottleControl)
 {
@@ -2644,13 +2642,14 @@ void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitch
                           m_fTurnMass * CTimer::GetTimeStep();
         ApplyTurnForce(vecRudderForce, vecTailOffset + vecCOM);
 
-        // PC's angle has the other sign (times -1 after the arcsine), so the stall test and the lift's term turn round
-        float fAngleOfAttack =
+        // PC's angle has the other sign (times -1 after the arcsine), so the stall test and the lift's term turn round.
+        // The PS2 works the angle of attack out in fSideSlipAngle too (f1 from the divide to the lift,
+        // 0x16df8c-0x16e0d4), with the -1 ahead of the arcsine (mul.s f1, f1(-1), f0 at 0x16dfc0)
+        fSideSlipAngle =
             DotProduct(vecAirSpeed, GetMatrix().GetUp()) / CMaths::Max(0.01f, vecAirSpeed.Magnitude());
         // libGTASA's 3847 is one expression with no bracket round the Min call
-        fAngleOfAttack = CMaths::ASin(CMaths::Max(-1.0f, CMaths::Min(1.0f, fAngleOfAttack)));
-        fAngleOfAttack *= -1.0f;
-        if (GetVehicleType() == VEHICLE_TYPE_PLANE && fAngleOfAttack > PLANE_STALL_ANGLE)
+        fSideSlipAngle = -1.0f * CMaths::ASin(CMaths::Max(-1.0f, CMaths::Min(1.0f, fSideSlipAngle)));
+        if (GetVehicleType() == VEHICLE_TYPE_PLANE && fSideSlipAngle > PLANE_STALL_ANGLE)
             ((CPlane *)this)->m_nStallCounter += CTimer::GetTimeElapsedInMilliseconds();
 
         float fFormLift = pFlyingHandling->fFormLiftMult;
@@ -2665,7 +2664,7 @@ void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitch
         else if (GetVehicleType() == VEHICLE_TYPE_PLANE && ((CPlane *)this)->m_fLGearAngle < 1.0f)
             fFormLift *= pFlyingHandling->fGearDownLiftMult;
 
-        float fWingForce = (fFormLift + pFlyingHandling->fAttackLiftMult * fAngleOfAttack) * fForwardSpdSqr * m_fMass *
+        float fWingForce = (fFormLift + pFlyingHandling->fAttackLiftMult * fSideSlipAngle) * fForwardSpdSqr * m_fMass *
                            CTimer::GetTimeStep();
         if (fWingForce > CTimer::GetTimeStep() * PHYSICAL_GRAVITY * m_fMass &&
             HeightAboveCeiling(GetPosition().z, nType) > 0.0f)
