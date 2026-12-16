@@ -152,8 +152,38 @@ void func_0038E5F0(RwTextureFilterMode filtering);
 void func_0038E648(const RwRGBA *colour, RwReal scale);
 void func_0038E6C0(const RwSurfaceProperties *surfProps, RwReal extra);
 
+/* The GS TEX1_1 filter bits (MMAG, MMIN) for a texture's filter mode, in asm: the game tests the modes from 6 down to
+ * 2 with `ori $at, $zero, n; beql $at, $a0`, the assembler's expansion of a branch on an immediate, which ee-gcc never
+ * emits (it loads a constant into a register of its own; GNU as expands `beql %1, 6` to `addiu $at` and the operands the
+ * other way round), each OR in the branch-likely's slot, then ORs 0 for the default and lands on a nop
+ * (0x0038E5FC-0x0038E63C, inlined at 0x0038DF5C-0x0038DF9C), so the expansion is written out */
+#define SkyTex1FilterBits(_tex1, _filtering)                                                                            \
+    MACRO_START                                                                                                         \
+    {                                                                                                                   \
+        __asm__ volatile(".set push\n\t.set noreorder\n\t.set noat\n\t"                                                 \
+                         "ori $1, $0, 6\n\tbeql $1, %1, 1f\n\tori %0, %0, 0x160\n\t" /* LINEARMIPLINEAR */              \
+                         "ori $1, $0, 5\n\tbeql $1, %1, 1f\n\tori %0, %0, 0xC0\n\t"  /* LINEARMIPNEAREST */             \
+                         "ori $1, $0, 4\n\tbeql $1, %1, 1f\n\tori %0, %0, 0x120\n\t" /* MIPLINEAR */                    \
+                         "ori $1, $0, 3\n\tbeql $1, %1, 1f\n\tori %0, %0, 0x80\n\t"  /* MIPNEAREST */                   \
+                         "ori $1, $0, 2\n\tbeql $1, %1, 1f\n\tori %0, %0, 0x60\n\t"  /* LINEAR */                       \
+                         "ori %0, %0, 0x0\n"                                                                            \
+                         "1:\n\tnop\n\t.set pop"                                                                        \
+                         : "+r"(_tex1)                                                                                  \
+                         : "r"(_filtering));                                                                            \
+    }                                                                                                                   \
+    MACRO_STOP
+
+/* The texture filter mode's TEX1_1 bits */
+void func_0038E5F0(RwTextureFilterMode filtering)
+{
+    u_long tex1 = D_00667A50 & ~0x1E0L;
+
+    SkyTex1FilterBits(tex1, filtering);
+    D_00667A50 = tex1;
+}
+
 /* RpMeshPS2AllSyncTextureUpload: the texture's raster in the cache and the GS texture state that goes with it. Name
- * from the macro the game's bridges use. Near-miss: func_0038E5F0's filter bits inlined (see there). */
+ * from the macro the game's bridges use; func_0038E5F0 inlined (0x0038DF4C-0x0038DFA0). */
 void func_0038DEB8(RxPS2AllPipeData *ps2AllPipeData)
 {
     RwTexture *texture = ps2AllPipeData->texture;
@@ -259,55 +289,58 @@ void func_0038E0E8(RxPS2AllPipeData *ps2AllPipeData)
     ADD_TO_PKT(ltmp);
 }
 
-/* RpMeshPS2AllTextureStateUpload. Near-miss: the game shares the last upload's pcpyld and sq between the two arms
- * (0x0038E2E8), this repeats them in each */
+/* RpMeshPS2AllTextureStateUpload, as a macro: the game shares the last upload's pcpyld and sq between the two arms
+ * (0x0038E2E8), which gcc's cross-jumping does only for asm statements from one source line */
+#define RpMeshPS2AllTextureStateUploadMacro(_p2apd)                                                                     \
+    MACRO_START                                                                                                         \
+    {                                                                                                                   \
+        u_long tmp, tmp1;                                                                                               \
+        RwUInt128 ltmp = 0;                                                                                             \
+                                                                                                                        \
+        if ((_p2apd)->texture)                                                                                          \
+        {                                                                                                               \
+            tmp1 = (u_long)0x50000004 << 32;                                                                            \
+            MAKE128(ltmp, tmp1, 0L);                                                                                    \
+            ADD_TO_PKT(ltmp);                                                                                           \
+            tmp = ((u_long)0x10000000 << 32) | 0x8003;                                                                  \
+            tmp1 = 0xE;                                                                                                 \
+            MAKE128(ltmp, tmp1, tmp);                                                                                   \
+            ADD_TO_PKT(ltmp);                                                                                           \
+            tmp = skyTest_1;                                                                                            \
+            tmp1 = 0x47;                                                                                                \
+            MAKE128(ltmp, tmp1, tmp);                                                                                   \
+            ADD_TO_PKT(ltmp);                                                                                           \
+            tmp = D_00667A50;                                                                                           \
+            tmp1 = 0x14;                                                                                                \
+            MAKE128(ltmp, tmp1, tmp);                                                                                   \
+            ADD_TO_PKT(ltmp);                                                                                           \
+            tmp = skyClamp_1;                                                                                           \
+            tmp1 = 0x8;                                                                                                 \
+            MAKE128(ltmp, tmp1, tmp);                                                                                   \
+            ADD_TO_PKT(ltmp);                                                                                           \
+        }                                                                                                               \
+        else                                                                                                            \
+        {                                                                                                               \
+            ADD_TO_PKT(ltmp);                                                                                           \
+            ADD_TO_PKT(ltmp);                                                                                           \
+            tmp1 = (u_long)0x50000002 << 32;                                                                            \
+            MAKE128(ltmp, tmp1, 0L);                                                                                    \
+            ADD_TO_PKT(ltmp);                                                                                           \
+            tmp = ((u_long)0x10000000 << 32) | 0x8001;                                                                  \
+            tmp1 = 0xE;                                                                                                 \
+            MAKE128(ltmp, tmp1, tmp);                                                                                   \
+            ADD_TO_PKT(ltmp);                                                                                           \
+            tmp = skyTest_1;                                                                                            \
+            tmp1 = 0x47;                                                                                                \
+            MAKE128(ltmp, tmp1, tmp);                                                                                   \
+            ADD_TO_PKT(ltmp);                                                                                           \
+        }                                                                                                               \
+    }                                                                                                                   \
+    MACRO_STOP
+
 void func_0038E1F8(RxPS2AllPipeData *ps2AllPipeData)
 {
-    MACRO_START
-    {
-        u_long tmp, tmp1;
-        RwUInt128 ltmp = 0;
-
-        if (ps2AllPipeData->texture)
-        {
-            tmp1 = (u_long)0x50000004 << 32;
-            MAKE128(ltmp, tmp1, 0L);
-            ADD_TO_PKT(ltmp);
-            tmp = ((u_long)0x10000000 << 32) | 0x8003;
-            tmp1 = 0xE;
-            MAKE128(ltmp, tmp1, tmp);
-            ADD_TO_PKT(ltmp);
-            tmp1 = 0x47;
-            tmp = skyTest_1;
-            MAKE128(ltmp, tmp1, tmp);
-            ADD_TO_PKT(ltmp);
-            tmp1 = 0x14;
-            tmp = D_00667A50;
-            MAKE128(ltmp, tmp1, tmp);
-            ADD_TO_PKT(ltmp);
-            tmp1 = 0x8;
-            tmp = skyClamp_1;
-            MAKE128(ltmp, tmp1, tmp);
-            ADD_TO_PKT(ltmp);
-        }
-        else
-        {
-            ADD_TO_PKT(ltmp);
-            ADD_TO_PKT(ltmp);
-            tmp1 = (u_long)0x50000002 << 32;
-            MAKE128(ltmp, tmp1, 0L);
-            ADD_TO_PKT(ltmp);
-            tmp = ((u_long)0x10000000 << 32) | 0x8001;
-            tmp1 = 0xE;
-            MAKE128(ltmp, tmp1, tmp);
-            ADD_TO_PKT(ltmp);
-            tmp1 = 0x47;
-            tmp = skyTest_1;
-            MAKE128(ltmp, tmp1, tmp);
-            ADD_TO_PKT(ltmp);
-        }
-    }
-    MACRO_STOP;
+    RpMeshPS2AllTextureStateUploadMacro(ps2AllPipeData);
 }
 
 /* RpMeshPS2AllAsyncTextureUpload */
@@ -357,8 +390,7 @@ void func_0038E388(RxPS2AllPipeData *ps2AllPipeData)
     MACRO_STOP;
 }
 
-/* RpMeshPS2AllSurfPropsUpload. Near-miss: registers only, the game has the tag's zero in $a1 and the packet pointer
- * in $v1 (0x0038E460-0x0038E474), the other way round here */
+/* RpMeshPS2AllSurfPropsUpload: the tag, then the upload as a statement of its own */
 void func_0038E448(RxPS2AllPipeData *ps2AllPipeData)
 {
     MACRO_START
@@ -368,10 +400,9 @@ void func_0038E448(RxPS2AllPipeData *ps2AllPipeData)
 
         MAKE128(ltmp, tmp, 0L);
         ADD_TO_PKT(ltmp);
-
-        SkyUploadSurfaceProperties(ps2AllPipeData->surfProps, ps2AllPipeData->spExtra);
     }
     MACRO_STOP;
+    SkyUploadSurfaceProperties(ps2AllPipeData->surfProps, ps2AllPipeData->spExtra);
 }
 
 /* The material colour upload (RenderWare's own function for the bridges, the game's call it) */
@@ -441,49 +472,27 @@ void func_0038E540(RxPS2AllPipeData *ps2AllPipeData)
     MACRO_STOP;
 }
 
-/* The GS TEX1_1 filter bits (MMAG, MMIN) for a texture's filter mode. Near-miss: the game tests the modes from 6 down
- * to 2 with `ori $at, $zero, n; beql $at, $a0`, the assembler's expansion of a branch on an immediate, which ee-gcc
- * never emits (it loads the constant into a register of its own), then ORs 0 for the default (0x0038E5FC-0x0038E63C,
- * inlined at 0x0038DF5C): RenderWare's own asm, it seems; this switch compiles to a jump table. */
-void func_0038E5F0(RwTextureFilterMode filtering)
-{
-    D_00667A50 &= ~0x1E0L;
-    switch (filtering)
-    {
-        case rwFILTERLINEARMIPLINEAR:
-            D_00667A50 |= 0x160;
-            break;
-        case rwFILTERLINEARMIPNEAREST:
-            D_00667A50 |= 0xC0;
-            break;
-        case rwFILTERMIPLINEAR:
-            D_00667A50 |= 0x120;
-            break;
-        case rwFILTERMIPNEAREST:
-            D_00667A50 |= 0x80;
-            break;
-        case rwFILTERLINEAR:
-            D_00667A50 |= 0x60;
-            break;
-        default:
-            D_00667A50 |= 0;
-            break;
-    }
-}
+/* A mesh's vertex count as instanced: a fan's indices expanded to a list's, three for each triangle after the first
+ * two. A statement of its own: the game works the instance header out first (0x0038FCDC-0x0038FCE4, and in
+ * ps2allatomic.c's func_00393E18) */
+#define SkyMeshGetNumVertsMacro(_numVerts, _p2apd)                                                                      \
+    MACRO_START                                                                                                         \
+    {                                                                                                                   \
+        (_numVerts) = (_p2apd)->mesh->numIndices;                                                                       \
+        if ((_p2apd)->meshHeader->flags & rpMESHHEADERTRIFAN)                                                           \
+            (_numVerts) = ((_numVerts) - 2) * 3;                                                                        \
+    }                                                                                                                   \
+    MACRO_STOP
 
-/* Near-miss (as ps2allatomic.c's func_00393E18, which has the same test): the game works the header out before it
- * loads the mesh and then the mesh header (0x0038FCDC-0x0038FCF0), this schedules the mesh header's flags first.
- * RpMeshPS2AllTestNumVerts: a mesh whose vertex count isn't its instance data's is reinstanced (a fan's indices
- * expanded to a list's: three for each triangle after the first two) */
+/* RpMeshPS2AllTestNumVerts: a mesh whose vertex count isn't its instance data's is reinstanced */
 void func_0038FCD8(RxPS2AllPipeData *ps2AllPipeData)
 {
     MACRO_START
     {
         SkyResEntryHeader *header = (SkyResEntryHeader *)(*ps2AllPipeData->cacheEntryRef + 1);
-        RwUInt32 numVerts = ps2AllPipeData->mesh->numIndices;
+        RwUInt32 numVerts;
 
-        if (ps2AllPipeData->meshHeader->flags & rpMESHHEADERTRIFAN)
-            numVerts = (numVerts - 2) * 3;
+        SkyMeshGetNumVertsMacro(numVerts, ps2AllPipeData);
         if (numVerts != header->numVerts)
             ps2AllPipeData->meshInstance |= rxINSTANCEINPUTDATACHANGE;
     }
