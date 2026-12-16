@@ -31,6 +31,39 @@ typedef struct RtQuat { RwV3d imag; RwReal real; } RtQuat;
         RwV3dScale(&(o)->imag, &(i)->imag, (s)); \
     } \
     MACRO_STOP
+#define RtQuatScaleMacro(o, i, s) RtQuatScale((o), (i), (s))
+/* the real part first, as rtslerp.c's RtQuatSetupSlerpArgandCache negates and subtracts (0x3986c4, 0x3987e0) */
+#define RtQuatNegateMacro(o, i) \
+    MACRO_START \
+    { \
+        (o)->real = -(i)->real; \
+        (o)->imag.x = -(i)->imag.x; \
+        (o)->imag.y = -(i)->imag.y; \
+        (o)->imag.z = -(i)->imag.z; \
+    } \
+    MACRO_STOP
+#define RtQuatSubMacro(o, a, b) \
+    MACRO_START \
+    { \
+        (o)->real = (a)->real - (b)->real; \
+        RwV3dSub(&(o)->imag, &(a)->imag, &(b)->imag); \
+    } \
+    MACRO_STOP
+/* a unit quaternion's logarithm: the half angle over its sine times the imaginary part, no real part (rtslerp.c's
+   RtQuatSetupSlerpArgandCache, 0x398708) */
+#define RtQuatUnitLogMacro(qpLogUnitQuat, qpUnitQuat) \
+    MACRO_START \
+    { \
+        RwReal rSinHalfOmega = RwV3dDotProduct(&(qpUnitQuat)->imag, &(qpUnitQuat)->imag); \
+        RwReal rHalfOmega; \
+        RwReal rScale; \
+        rwSqrtMacro(&rSinHalfOmega, rSinHalfOmega); \
+        rHalfOmega = (RwReal)RwATan2(rSinHalfOmega, (qpUnitQuat)->real); \
+        rScale = (rSinHalfOmega > ((RwReal)0)) ? (rHalfOmega / rSinHalfOmega) : ((RwReal)0); \
+        RwV3dScale(&(qpLogUnitQuat)->imag, &(qpUnitQuat)->imag, rScale); \
+        (qpLogUnitQuat)->real = ((RwReal)0); \
+    } \
+    MACRO_STOP
 #define RtQuatDot(a, b) (RwV3dDotProduct(&(a)->imag, &(b)->imag) + (a)->real * (b)->real)
 #define RtQuatModulusSquared(q) RtQuatDot((q), (q))
 /* RenderWare's macro form of RtQuatReciprocal (IKChain_c::MoveBonesToTarget inlines it, 4f9ff8): the modulus squared

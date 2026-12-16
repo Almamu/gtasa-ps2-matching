@@ -598,6 +598,11 @@ extern RwV3d *RwV3dTransformVector(RwV3d *vectorOut, const RwV3d *vectorIn, cons
         (result) = (x) + v * (_RW_S1 + z * r); \
     } \
     MACRO_STOP
+/* RenderWare's trigonometry, the float functions on the PS2 (rtquat.c's RtQuatRotate calls sinf and cosf, 0x3974b0) */
+#define RwSin(_x) sinf(_x)
+#define RwCos(_x) cosf(_x)
+#define RwATan2(_x, _y) atan2f(_x, _y)
+
 /* RenderWare's square root, a statement macro: its do-while is a scheduling barrier ee-gcc keeps around the sqrt.s
    (RpHAnimKeyFrameInterpolate's at 0x39c128 and 0x39c15c stay where the source has them), and -ffast-math makes
    sqrtf the bare instruction */
