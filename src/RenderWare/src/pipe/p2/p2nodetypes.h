@@ -46,10 +46,19 @@ typedef enum RxClusterValidityReq
     rxCLUSTERVALIDITYREQFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
 } RxClusterValidityReq;
 
+typedef enum RxClusterForcePresent
+{
+    rxCLALLOWABSENT = 0,
+    rxCLFORCEPRESENT = 1,
+    rxCLUSTERFORCEPRESENTFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
+} RxClusterForcePresent;
+
+/* forcePresent is the enum, not a plain RwUInt32: with -fstrict-aliasing gcc then lets the copies' loads of it and of
+   reserved pass each other's stores (_NodeClone's copy loop, 0x36c6b0) */
 typedef struct RxClusterRef
 {
     RxClusterDefinition *clusterDef;
-    RwUInt32 forcePresent; /* RxClusterForcePresent */
+    RxClusterForcePresent forcePresent;
     RwUInt32 reserved;
 } RxClusterRef;
 
@@ -65,13 +74,20 @@ typedef struct RxIoSpec
     RxOutputSpec *outputs;
 } RxIoSpec;
 
+typedef enum RxNodeDefEditable
+{
+    rxNODEDEFCONST = FALSE,
+    rxNODEDEFEDITABLE = TRUE,
+    rxNODEDEFEDITABLEFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
+} RxNodeDefEditable;
+
 struct RxNodeDefinition
 {
     const RwChar *name;
     RxNodeMethods nodeMethods;
     RxIoSpec io;
     RwUInt32 pipelineNodePrivateDataSize;
-    RwBool editable; /* RxNodeDefEditable */
+    RxNodeDefEditable editable;
     RwInt32 InputPipesCnt;
 };
 
