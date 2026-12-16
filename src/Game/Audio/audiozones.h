@@ -10,7 +10,8 @@
 // the audio spheres and boxes CAudioZones can hold, and how many of each can be active at once. Real names unknown:
 // Android has the literals
 #define NUM_AUDIO_SPHERES 3  // real name unknown
-#define NUM_AUDIO_BOXES 158  // real name unknown
+// (the PS2's: its .bss has 148 boxes, 88ba20-88c800; PC and Android have 158)
+#define NUM_AUDIO_BOXES 148  // real name unknown
 #define NUM_ACTIVE_AUDIO_ZONES 10  // real name unknown
 
 class CAudioZoneData

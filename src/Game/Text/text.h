@@ -21,7 +21,8 @@
 
 // the text strings the game builds GXT text in (gGxtString, gGxtString2), CText::Get's empty answer
 // (GxtErrorString), and GxtCharToAscii's and GxtCharToAsciiForSaveLoad's results
-#define GXT_STRING_LENGTH 550  // real name unknown
+// (the PS2's: its .bss has 0x160 bytes for each, 69fe20 and 69ff80, room for 337 to 352; 550 on PC)
+#define GXT_STRING_LENGTH 350  // real name unknown
 #define GXT_ERROR_STRING_LENGTH 25  // real name unknown
 #define GXT_ASCII_STRING_LENGTH 256  // real name unknown
 

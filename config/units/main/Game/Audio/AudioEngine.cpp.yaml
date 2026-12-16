@@ -77,3 +77,4 @@ matched:
 - StopPoliceScanner__12CAudioEngineFUc
 - StopRadio__12CAudioEngineFP21tVehicleAudioSettingsUc
 - __sinit_AudioEngine.cpp
+- __vt__26CAEGlobalWeaponAudioEntity

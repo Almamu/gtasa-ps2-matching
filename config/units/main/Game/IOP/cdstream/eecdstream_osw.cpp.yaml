@@ -8,3 +8,4 @@ matched:
 - CdStreamSync__Fi
 - cdClient
 - cdReceiveBuffer
+- cdSendBuffer

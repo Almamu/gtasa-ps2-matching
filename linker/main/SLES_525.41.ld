@@ -47046,6 +47046,7 @@ SECTIONS
         build/asm/main/data/data/D_005EED00.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005EED10.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005EF308.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_005EF318.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005EF330.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005EF340.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005EF350.rodata.s.o(.rodata);
@@ -47199,7 +47200,6 @@ SECTIONS
         build/asm/main/data/data/D_005F001C.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F0028.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F0040.rodata.s.o(.rodata);
-        build/asm/main/data/data/D_005F005C.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F0060.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F0068.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F0070.rodata.s.o(.rodata);
@@ -47212,7 +47212,11 @@ SECTIONS
         build/asm/main/data/data/D_005F0108.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F0118.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F0130.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_005F0140.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_005F0150.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F0168.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_005F0170.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_005F0190.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F01A8.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F01C0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F01D8.rodata.s.o(.rodata);
@@ -47251,6 +47255,10 @@ SECTIONS
         build/asm/main/data/data/D_005F0448.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F0458.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F0468.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_005F0478.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_005F0488.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_005F0498.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_005F04A8.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F04C0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F04E0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F04E8.rodata.s.o(.rodata);
@@ -47628,6 +47636,7 @@ SECTIONS
         build/asm/main/data/data/D_005F2610.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F2620.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F2630.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_005F2648.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F2658.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F2668.rodata.s.o(.rodata);
         build/asm/main/data/data/D_005F2680.rodata.s.o(.rodata);
@@ -50319,7 +50328,7 @@ SECTIONS
         build/asm/main/data/data/jtbl_00650B10.rodata.s.o(.rodata);
         build/asm/main/data/data/ms_fDamageThresholdSpeed__22CEventVehicleCollision.rodata.s.o(.rodata);
         build/asm/main/data/data/ms_fMaxPlayerImpulse__22CEventVehicleCollision.rodata.s.o(.rodata);
-        build/asm/main/data/data/ms_fLowDamageImpulseThreshold__22CEventVehicleCollision.rodata.s.o(.rodata);
+        build/asm/main/data/data/ms_fHighDamageImpulseThreshold__22CEventVehicleCollision.rodata.s.o(.rodata);
         build/asm/main/data/data/ms_fPedBrushKnockdown__25CEventPedCollisionWithPed.rodata.s.o(.rodata);
         build/asm/main/data/data/jtbl_00650B60.rodata.s.o(.rodata);
         build/asm/main/data/data/PLAYERPED_HITBREAK_SHORT.rodata.s.o(.rodata);

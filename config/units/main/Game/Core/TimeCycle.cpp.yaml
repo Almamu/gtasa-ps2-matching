@@ -86,6 +86,7 @@ matched:
 - m_nSunCoreRed__10CTimeCycle
 - m_nSunCoronaBlue__10CTimeCycle
 - m_nSunCoronaGreen__10CTimeCycle
+- m_nSunCoronaRed__10CTimeCycle
 - m_nWaterFogAlpha__10CTimeCycle
 - m_vecDirnLightToSun__10CTimeCycle
 constants:

@@ -2003,8 +2003,20 @@ gCrossHair = 0x00688350; // size:0x58
 gpCrossHairTexFlight = 0x0066B3A8; // size:0x8
 m_BelowHorizonGrey__10CTimeCycle = 0x0066BAFC; // size:0x4
 
-// the anonymous strings after aStdAnimDescs (its asm file ran on into them)
+// the anonymous strings after AnimManagerData.cpp's tables (their asm files ran on into them)
 D_005EF308 = 0x005EF308;
+D_005EF318 = 0x005EF318;
+D_005F0140 = 0x005F0140;
+D_005F0150 = 0x005F0150;
+D_005F0170 = 0x005F0170;
+D_005F0190 = 0x005F0190;
+D_005F0478 = 0x005F0478;
+D_005F0488 = 0x005F0488;
+D_005F0498 = 0x005F0498;
+D_005F04A8 = 0x005F04A8;
+D_005F2648 = 0x005F2648;
+// int16 pairs in D_00640060 look like pointers to it, the zeros after a string of AnimManagerData.cpp
+D_005F005C = 0x005F005C; // can_reference:False
 
 // Overlay functions main's vtables point at (the class's slot holds the overlay's address: they're only called
 // while that overlay is loaded): MC.PM's savegame Load and Save methods and INIT.PM's effect loaders (not CLOTHES.PM's
@@ -2023,3 +2035,16 @@ Save__10CPlayerPedFv = 0x00894D50; // type:func
 Save__8CVehicleFv = 0x00894F40; // type:func
 Save__11CAutomobileFv = 0x00895120; // type:func
 Load__13FxEmitterBP_cFiiP10FxName32_t = 0x00899810; // type:func
+
+// INIT.PM's data main's tables point at (read only while it's loaded): the default animation group's names,
+// AnimManagerData_overlay.cpp's, which ms_aAnimAssocDefinitions' first entry points at
+aStdAnimations = 0x008A4340;
+
+// variables found by their bytes: clouds.cpp's statics, in its order, and lights.cpp's
+LowCloudsX = 0x005FFBB0;
+LowCloudsY = 0x005FFBE0;
+LowCloudsZ = 0x005FFC10;
+StarCoorsX = 0x005FFC40;
+StarCoorsY = 0x005FFC70;
+StarSizes = 0x005FFCA0;
+FullLight = 0x005F7CA0;

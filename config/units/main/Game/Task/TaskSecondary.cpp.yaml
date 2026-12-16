@@ -82,6 +82,7 @@ matched:
 - __dt__24CTaskSimplePutDownEntityFv
 - __dt__26CTaskComplexGoPickUpEntityFv
 - __dt__35CTaskSimpleAffectSecondaryBehaviourFv
+- __vt__15CTaskSimpleDuck
 - __vt__17CTaskSimpleFacial
 - __vt__18CTaskComplexFacial
 - __vt__20CTaskSimpleShakeFist

@@ -123,6 +123,9 @@ matched:
 - __ct__25CEventAcquaintancePedHateFP4CPed
 - __ct__7CVectorFRC7CVector
 - __ml__FRC7CVectorf
+- m_CheatString__6CCheat
+- m_aCheatFunctions__6CCheat
+- m_aCheatHashKeys__6CCheat
 - m_aCheatsActive__6CCheat
 - m_bHasPlayerCheated__6CCheat
 constants:

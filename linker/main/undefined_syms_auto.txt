@@ -86,6 +86,7 @@ gGrassModelSlotTab = 0x846B00;
 ms_cutsceneOffset__12CCutsceneMgr = 0x893C98;
 ms_pCutsceneObjects__12CCutsceneMgr = 0x893CB0;
 ms_aUncompressedCutsceneAnims__12CCutsceneMgr = 0x894ED0;
+aStdAnimations = 0x8A4340;
 D_FFFFFF = 0xFFFFFF;
 D_20000001 = 0x20000001;
 D_20000010 = 0x20000010;

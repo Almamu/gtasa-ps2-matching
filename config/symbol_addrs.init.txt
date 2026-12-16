@@ -8,3 +8,4 @@ CreateVehicleEnvMapMaterialPipelines__FPP10RxPipelinePP10RxPipeline = 0x0089D100
 Load__18FxInterpInfoU255_cFi = 0x0089B470; // type:func
 Load__16FxInterpInfo32_cFi = 0x0089B6B0; // type:func
 Load__17FxInterpInfo255_cFi = 0x0089B8F0; // type:func
+aStdAnimations = 0x008A4340; // size:0x2FC

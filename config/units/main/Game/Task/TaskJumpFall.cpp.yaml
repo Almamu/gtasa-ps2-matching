@@ -154,6 +154,7 @@ matched:
 - __vt__22CTaskComplexStuckInAir
 - __vt__23CTaskComplexFallToDeath
 - __vt__24CTaskComplexFallAndGetUp
+- __vt__24CTaskComplexInAirAndLand
 - __vt__30CTaskComplexGetUpAndStandStill
 - ms_ClimbColModel__16CTaskSimpleClimb
 - ms_FallVerticalDistance__23CTaskComplexFallToDeath

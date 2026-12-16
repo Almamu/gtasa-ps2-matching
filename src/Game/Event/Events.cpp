@@ -75,7 +75,6 @@ float CEventGunShot::ms_fGunShotSenseRangeForRiot2 = -1.0f;
 const float CEventVehicleCollision::ms_fDamageThresholdSpeed = 0.05f;
 const float CEventVehicleCollision::ms_fMaxPlayerImpulse = 20.0f;
 const float CEventVehicleCollision::ms_fHighDamageImpulseThreshold = 13.0f;
-const float CEventVehicleCollision::ms_fLowDamageImpulseThreshold = 5.0f;
 
 const float CEventPedCollisionWithPed::ms_fPedBrushKnockdown = 1.5f;
 
@@ -3985,18 +3984,6 @@ CEntity *CEventVehicleDamage::GetSourceEntity() const
     return m_pInflictor;
 }
 
-bool CEventVehicleDamage::IsCriminalEvent() const
-{
-    if (m_pInflictor)
-    {
-        // 0x3E2A20: one test
-        if (m_pInflictor->GetType() == ENTITY_TYPE_PED && ((CPed *)m_pInflictor)->IsPlayer() ||
-            m_pInflictor->GetType() == ENTITY_TYPE_VEHICLE && ((CVehicle *)m_pInflictor)->pDriver == FindPlayerPed())
-            return true;
-    }
-    return false;
-}
-
 CEventSpecial::CEventSpecial()
     : CEventEditableResponse()
 {
@@ -4018,17 +4005,6 @@ CEventGotKnockedOverByCar::~CEventGotKnockedOverByCar()
 {
     if (m_pVehicle)
         TIDYREF(m_pVehicle, (CEntity **)&m_pVehicle);
-}
-
-void CEventVehicleDamage::ReportCriminalEvent(CPed *pPed) const
-{
-    if (IsCriminalEvent() && m_pInflictor)
-    {
-        bool bPoliceDontCare = CPedType::PoliceDontCareAboutCrimesAgainstPedType(pPed->GetPedType());
-        if (pPed->GetPedType() == PEDTYPE_COP)
-            FindPlayerWanted()->RegisterCrime(CRIME_RECKLESS_DRIVING, m_pInflictor->GetPosition(), (u_native)pPed,
-                                                bPoliceDontCare);
-    }
 }
 
 bool CEventGotKnockedOverByCar::AffectsPed(CPed *pPed) const

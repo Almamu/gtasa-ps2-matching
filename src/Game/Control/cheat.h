@@ -8,7 +8,8 @@ typedef void (*CheatFunction)();
 
 // the typed keys AddToCheatString keeps (newest first) and the shortest text it hashes. Real names unknown: Android has
 // the literals
-#define CHEAT_STRING_LEN 30  // real name unknown
+// (the PS2's: AddToCheatString keeps 12 buttons and a terminator, and the .bss has 16 bytes, 88d860-88d870)
+#define CHEAT_STRING_LEN 13  // real name unknown
 #define CHEAT_MIN_LENGTH 6  // real name unknown
 
 // the cheats' values: the money, the wanted levels added, the time scale's limits, the dusk hour, the stats' and the
@@ -63,8 +64,8 @@ protected:
     // #4452: the 92 is NUM_CHEATS, whose enum this class declares after them
     static bool8 m_aCheatsActive[92];
     static char m_CheatString[CHEAT_STRING_LEN];
-    static uint32 m_aCheatHashKeys[92];
-    static CheatFunction m_aCheatFunctions[92];
+    static const uint32 m_aCheatHashKeys[92];
+    static const CheatFunction m_aCheatFunctions[92];
 
 public:
     static bool8 IsCheatActive(uint32 ch) { return m_aCheatsActive[ch]; }

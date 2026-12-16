@@ -259,6 +259,19 @@ class Game:
             nxt = self.next_of(nxt)
         if nxt is None:
             return False
+        # in .bss, unnamed files in its padding too (a label where code's pointer stops, past the last element: they
+        # become offsets in it, tools/build.py span_end)
+        align = self.alignment(nxt)
+        if own in (".sbss", ".bss") and (end + align - 1) & ~(align - 1) != nxt:
+            gap = nxt
+            while gap < (end + build.DATA_ALIGNMENT - 1) & ~(build.DATA_ALIGNMENT - 1) and \
+                    self.data_objects.get(gap) == own and gap not in self.ends and \
+                    not (gap in self.by_addr and not AUTO_NAME.match(self.by_addr[gap])) and \
+                    self.next_start.get(gap) is not None:
+                gap = self.next_start[gap]
+            align = build.lowest_bit_alignment(gap, True)
+            if gap != nxt and (end + align - 1) & ~(align - 1) == gap:
+                nxt = gap
         align = self.alignment(nxt)
         if (end + align - 1) & ~(align - 1) != nxt:
             return False  # anything else moves what follows
@@ -577,6 +590,13 @@ def main() -> None:
                     game.hints.setdefault(sym, a)
                     if aliases.get(sym, a) != a:
                         del aliases[sym]  # (the folds of masked code were wrong where vtables say otherwise)
+                elif a in game.starts and aliases.get(sym) != a and \
+                        all(game.data_word(game.known[vt] + o) == game.known[s] for o, k, s in entries
+                            if k == mwobj.R_MIPS_32 and s in game.known):
+                    # a fold into another named function: the one the vtable has (whose other slots agree), not the
+                    # one masked code matched first (CEventInteriorUseInfo::IsValid is CEventSignalAtPed's, 3ea340)
+                    game.hints.setdefault(sym, a)
+                    aliases.pop(sym, None)
 
     # every vtable the last run's objects have: a function another file's vtable names is placed by it too (an
     # inline copy's file can come before the vtable's)
@@ -603,6 +623,7 @@ def main() -> None:
     # constants are its own symbols, so an address is placed by one file
     const_owner: dict[int, str] = {}
     own_owner: dict[str, tuple[int, str]] = {}  # an overlay's own copies of main's inline functions: (address, unit)
+    prior_owner: dict[int, str] = {}  # the constants the files processed placed before this run
     for unit in build.units(TARGET):
         if unit["src"] not in sources and (ROOT / unit["src"]).exists() and \
                 (not main_target or not is_overlay(unit["src"])):
@@ -611,6 +632,10 @@ def main() -> None:
             const_owner.update({a: unit["src"] for a in build.unit_constants(unit).values()})
         elif unit["src"] in sources:
             listed.update({sym: unit["src"] for sym in unit.get("matched") or []})
+            # (and its constants: a literal two of the files processed share stays with the file placing it, whatever
+            # order they come in; checked below once each has run, in case its owner no longer places it)
+            prior_owner.update({a: unit["src"] for a in build.unit_constants(unit).values()})
+    const_owner.update({a: src for a, src in prior_owner.items() if a not in const_owner})
     precompile(sources)
     for src in sources:
         best = None
@@ -911,6 +936,7 @@ def main() -> None:
             found_names = {entry[0] for entry in found} | set(accepted)
             print(f"{src} ({flags}): {len(accepted)} of {len(found_names)} found functions")
 
+    reclaim_orphans(unit_matches, prior_owner, const_owner)
     write_names(names, game, args.fresh)
     if main_names:
         write_main_names(main_names)
@@ -924,6 +950,39 @@ def main() -> None:
 
 
 ALIASES = ROOT / "config/symbol_aliases.auto.txt"
+
+
+def reclaim_orphans(unit_matches: dict, prior_owner: dict[int, str], const_owner: dict[int, str]) -> None:
+    """A literal a processed file borrowed from the processed file that placed it before this run, which no longer
+    does (its function stopped matching, or uses the literal no more): the first file referring to it places it now,
+    and the others keep borrowing it from that one"""
+    def places(src: str, a: int) -> bool:
+        _, _, _, constants, _, copies, _, _, _ = unit_matches[src]
+        return a in constants.values() or any(a in m.values() for m in copies.values())
+
+    orphans = {a for a, owner in prior_owner.items()
+               if const_owner.get(a) == owner and owner in unit_matches and not places(owner, a)}
+    if not orphans:
+        return
+    for src, (_, _, _, constants, shared, copies, borrows, _, _) in unit_matches.items():
+        for c, a in list(shared.items()):
+            if a in orphans and const_owner.get(a) != src and not places(const_owner[a], a):
+                del shared[c]
+                constants[c] = a
+                const_owner[a] = src
+                print(f"{src}: places {c} at 0x{a:08X} ({prior_owner[a]} no longer does)")
+        for f, lent in borrows.items():
+            for c, a in list(lent.items()):
+                if a in orphans and const_owner.get(a) != src and not places(const_owner[a], a):
+                    del lent[c]
+                    if constants.get(c, a) == a:
+                        constants[c] = a
+                    else:
+                        copies.setdefault(f, {})[c] = a
+                    const_owner[a] = src
+                    print(f"{src}: places {c} at 0x{a:08X} ({prior_owner[a]} no longer does)")
+        for f in [f for f, lent in borrows.items() if not lent]:
+            del borrows[f]
 
 
 def read_aliases(path: Path | None = None) -> dict[str, int]:
@@ -1197,14 +1256,22 @@ def overlay_pointer_data(game: "Game", obj: Path, functions: list[str], matched:
     names = {**game.known, **placed}
 
     def place_literal(name: str, address: int, pending: dict[str, int]) -> bool:
-        if name not in data or not name.startswith("@") or relocs.get(name) or address in blocked:
+        # an anonymous literal, or a static table the file's (a `static const char *aDoorAnimations[]` a listed
+        # table points at), its own pointers placed in turn
+        if name not in data or address in blocked:
+            return False
+        if not name.startswith("@") and (data[name][0] != 0 or name in game.known):
             return False
         if placed.get(name, address) != address or pending.get(name, address) != address:
             return False
+        if name in pending:
+            return True  # (a table several entries point at)
         _, section, body, size = data[name]
-        if not game.constant_fits(address, section, body, size):
-            return False
         pending[name] = address
+        if not game.constant_fits(address, section, body, size, relocs.get(name, ()), names.get,
+                                  lambda n, a: place_literal(n, a, pending)):
+            del pending[name]
+            return False
         return True
 
     def keep_literals(pending: dict[str, int]) -> None:

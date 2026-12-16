@@ -6,6 +6,7 @@ matched:
 - AmbientLightColourForFrame_PedsCarsAndObjects
 - DeActivateDirectional__Fv
 - DirectionalLightColourForFrame
+- FullLight
 - LightStrengths
 - LightsDestroy__FP7RpWorld
 - NumExtraDirLightsInWorld

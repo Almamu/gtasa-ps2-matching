@@ -273,8 +273,9 @@ class CEventVehicleCollision : public CEvent
 public:
     static const float ms_fDamageThresholdSpeed;
     static const float ms_fMaxPlayerImpulse;
+    // the PS2 has no ms_fLowDamageImpulseThreshold (PC's 5.0f): its .rodata goes from this one (650b48) to
+    // CEventPedCollisionWithPed's
     static const float ms_fHighDamageImpulseThreshold;
-    static const float ms_fLowDamageImpulseThreshold;
 private:
     uint16 m_iPieceType;
     uint16 m_nForceReaction;
@@ -1695,8 +1696,8 @@ public:
     virtual bool AffectsPed(CPed *pPed) const;  // vtable 5
     virtual float GetLocalSoundLevel() const { return 55.0f; }  // vtable 12
     virtual CEntity *GetSourceEntity() const;  // vtable 10
-    virtual bool IsCriminalEvent() const;  // vtable 7
-    virtual void ReportCriminalEvent(CPed *pPed) const;  // vtable 8
+    // no IsCriminalEvent and ReportCriminalEvent of its own on the PS2 (PC's): its vtables (65db90, and its
+    // subclasses' 65b710 and 65b890) have CEvent's
     CVehicle *GetVehicle() const { return m_pVehicle; }
     CEntity *GetInflictor() const { return m_pInflictor; }
     eWeaponType GetWeaponUsed() const { return m_eWeaponUsed; }

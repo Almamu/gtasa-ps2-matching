@@ -66,7 +66,9 @@ bool8 CCheat::m_bHasPlayerCheated = false;
 int CCheat::m_nLastScriptBypasstime = 0;
 char CCheat::m_CheatString[CHEAT_STRING_LEN];
 
-CheatFunction CCheat::m_aCheatFunctions[NUM_CHEATS] = {
+// the PS2's: 90 entries (the last two are 0), const, in .rodata (64a5e0). Not wanted has no function here (its slot
+// is a flag), and the countryside invasion is slot 77
+const CheatFunction CCheat::m_aCheatFunctions[NUM_CHEATS] = {
     CCheat::WeaponCheat1,
     CCheat::WeaponCheat2,
     CCheat::WeaponCheat3,
@@ -132,7 +134,7 @@ CheatFunction CCheat::m_aCheatFunctions[NUM_CHEATS] = {
     NULL,
     CCheat::ParachuteCheat,
     CCheat::JetpackCheat,
-    CCheat::NotWantedCheat,
+    NULL,
     CCheat::WantedCheat,
     NULL,
     NULL,
@@ -142,9 +144,9 @@ CheatFunction CCheat::m_aCheatFunctions[NUM_CHEATS] = {
     NULL,
     CCheat::DrivebyCheat,
     NULL,
+    NULL,
+    NULL,
     CCheat::CountrysideInvasionCheat,
-    NULL,
-    NULL,
     NULL,
     NULL,
     NULL,
@@ -157,12 +159,10 @@ CheatFunction CCheat::m_aCheatFunctions[NUM_CHEATS] = {
     CCheat::DozerCheat,
     CCheat::StuntPlaneCheat,
     CCheat::MonsterTruckCheat,
-    NULL,
-    NULL,
 };
 
-// Android's values, the first 92 of them (it has more cheats)
-uint32 CCheat::m_aCheatHashKeys[NUM_CHEATS] = {
+// the PS2's keys (CheatKeys.h): 90 of them, the last two slots 0, const, in .rodata (64a750)
+const uint32 CCheat::m_aCheatHashKeys[NUM_CHEATS] = {
     CHEAT_KEY_WEAPON1,
     CHEAT_KEY_WEAPON2,
     CHEAT_KEY_WEAPON3,
@@ -182,7 +182,7 @@ uint32 CCheat::m_aCheatHashKeys[NUM_CHEATS] = {
     CHEAT_KEY_WEAPONSFORALL,
     CHEAT_KEY_TANK,
     CHEAT_KEY_STOCKCAR,
-    0,
+    CHEAT_KEY_STOCKCAR2,
     CHEAT_KEY_STOCKCAR3,
     CHEAT_KEY_STOCKCAR4,
     CHEAT_KEY_HEARSE,
@@ -197,7 +197,7 @@ uint32 CCheat::m_aCheatHashKeys[NUM_CHEATS] = {
     CHEAT_KEY_MADDRIVERS,
     CHEAT_KEY_PINKCARS,
     CHEAT_KEY_BLACKCARS,
-    0,
+    CHEAT_KEY_BACKTOTHEFUTURE,
     CHEAT_KEY_FLYINGFISH,
     CHEAT_KEY_FAT,
     CHEAT_KEY_MUSCLE,
@@ -222,7 +222,7 @@ uint32 CCheat::m_aCheatHashKeys[NUM_CHEATS] = {
     CHEAT_KEY_DUSK,
     CHEAT_KEY_STORM,
     CHEAT_KEY_SANDSTORM,
-    0,
+    CHEAT_KEY_PREDATOR,
     CHEAT_KEY_HIGHJUMP,
     CHEAT_KEY_BULLETPROOF,
     CHEAT_KEY_SCUBA,
@@ -238,9 +238,9 @@ uint32 CCheat::m_aCheatHashKeys[NUM_CHEATS] = {
     CHEAT_KEY_AMMO,
     CHEAT_KEY_DRIVEBY,
     CHEAT_KEY_WASTELAND,
-    CHEAT_KEY_COUNTRYSIDEINVASION,
+    CHEAT_KEY_SLOT75,
     CHEAT_KEY_RECRUITME,
-    CHEAT_KEY_RECRUITME_AK47,
+    CHEAT_KEY_COUNTRYSIDEINVASION,
     CHEAT_KEY_RECRUITME_ROCKET,
     CHEAT_KEY_RESPECT,
     CHEAT_KEY_SEXAPPEAL,
@@ -253,8 +253,6 @@ uint32 CCheat::m_aCheatHashKeys[NUM_CHEATS] = {
     CHEAT_KEY_DOZER,
     CHEAT_KEY_STUNTPLANE,
     CHEAT_KEY_MONSTERTRUCK,
-    0,
-    0,
 };
 
 // The PS2 checks the controller buttons in this order and records their cheat codes (0x59D080).

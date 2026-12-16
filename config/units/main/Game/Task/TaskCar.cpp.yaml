@@ -240,6 +240,7 @@ matched:
 - __vt__20CTaskComplexEnterCar
 - __vt__20CTaskComplexLeaveCar
 - __vt__20CTaskComplexStealCar
+- __vt__21CTaskComplexLeaveBoat
 - __vt__23CTaskComplexLeaveAnyCar
 - __vt__24CTaskComplexDriveToPoint
 - __vt__24CTaskComplexShuffleSeats

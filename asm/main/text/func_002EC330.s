@@ -702,11 +702,11 @@ glabel Render__7CCloudsFv
     /* 1ECEC4 002ECD44 1A002502 */  div        $zero, $s1, $a1
     /* 1ECEC8 002ECD48 B442023C */  lui        $v0, (0x42B40000 >> 16)
     /* 1ECECC 002ECD4C 00208244 */  mtc1       $v0, $f4
-    /* 1ECED0 002ECD50 6000043C */  lui        $a0, %hi(D_005FFC40)
-    /* 1ECED4 002ECD54 6000033C */  lui        $v1, %hi(D_005FFC70)
-    /* 1ECED8 002ECD58 40FC8424 */  addiu      $a0, $a0, %lo(D_005FFC40)
+    /* 1ECED0 002ECD50 6000043C */  lui        $a0, %hi(StarCoorsX)
+    /* 1ECED4 002ECD54 6000033C */  lui        $v1, %hi(StarCoorsY)
+    /* 1ECED8 002ECD58 40FC8424 */  addiu      $a0, $a0, %lo(StarCoorsX)
     /* 1ECEDC 002ECD5C A042023C */  lui        $v0, (0x42A00000 >> 16)
-    /* 1ECEE0 002ECD60 70FC6324 */  addiu      $v1, $v1, %lo(D_005FFC70)
+    /* 1ECEE0 002ECD60 70FC6324 */  addiu      $v1, $v1, %lo(StarCoorsY)
     /* 1ECEE4 002ECD64 00108244 */  mtc1       $v0, $f2
     /* 1ECEE8 002ECD68 3801B027 */  addiu      $s0, $sp, 0x138
     /* 1ECEEC 002ECD6C 3801A5C7 */  lwc1       $f5, 0x138($sp)
@@ -742,10 +742,10 @@ glabel Render__7CCloudsFv
     /* 1ECF64 002ECDE4 09000B24 */  addiu      $t3, $zero, 0x9
     /* 1ECF68 002ECDE8 1F004230 */  andi       $v0, $v0, 0x1F
     /* 1ECF6C 002ECDEC 1A002B02 */  div        $zero, $s1, $t3
-    /* 1ECF70 002ECDF0 6000033C */  lui        $v1, %hi(D_005FFCA0)
+    /* 1ECF70 002ECDF0 6000033C */  lui        $v1, %hi(StarSizes)
     /* 1ECF74 002ECDF4 00008244 */  mtc1       $v0, $f0
     /* 1ECF78 002ECDF8 803F053C */  lui        $a1, (0x3F800000 >> 16)
-    /* 1ECF7C 002ECDFC A0FC6324 */  addiu      $v1, $v1, %lo(D_005FFCA0)
+    /* 1ECF7C 002ECDFC A0FC6324 */  addiu      $v1, $v1, %lo(StarSizes)
     /* 1ECF80 002ECE00 2D200002 */  daddu      $a0, $s0, $zero
     /* 1ECF84 002ECE04 A0008046 */  cvt.s.w    $f2, $f0
     /* 1ECF88 002ECE08 753C023C */  lui        $v0, (0x3C75C28F >> 16)
@@ -1049,14 +1049,14 @@ glabel Render__7CCloudsFv
     /* 1ED3C8 002ED248 7000033C */  lui        $v1, %hi(TheCamera + 0x4)
     /* 1ED3CC 002ED24C 34E66324 */  addiu      $v1, $v1, %lo(TheCamera + 0x4)
   .L002ED250:
-    /* 1ED3D0 002ED250 6000023C */  lui        $v0, %hi(D_005FFBB0)
+    /* 1ED3D0 002ED250 6000023C */  lui        $v0, %hi(LowCloudsX)
     /* 1ED3D4 002ED254 80301000 */  sll        $a2, $s0, 2
-    /* 1ED3D8 002ED258 B0FB4224 */  addiu      $v0, $v0, %lo(D_005FFBB0)
+    /* 1ED3D8 002ED258 B0FB4224 */  addiu      $v0, $v0, %lo(LowCloudsX)
     /* 1ED3DC 002ED25C 21284600 */  addu       $a1, $v0, $a2
     /* 1ED3E0 002ED260 1801A427 */  addiu      $a0, $sp, 0x118
-    /* 1ED3E4 002ED264 6000023C */  lui        $v0, %hi(D_005FFBE0)
+    /* 1ED3E4 002ED264 6000023C */  lui        $v0, %hi(LowCloudsY)
     /* 1ED3E8 002ED268 2D382002 */  daddu      $a3, $s1, $zero
-    /* 1ED3EC 002ED26C E0FB4224 */  addiu      $v0, $v0, %lo(D_005FFBE0)
+    /* 1ED3EC 002ED26C E0FB4224 */  addiu      $v0, $v0, %lo(LowCloudsY)
     /* 1ED3F0 002ED270 7F000824 */  addiu      $t0, $zero, 0x7F
     /* 1ED3F4 002ED274 21604600 */  addu       $t4, $v0, $a2
     /* 1ED3F8 002ED278 FF000924 */  addiu      $t1, $zero, 0xFF
@@ -1075,8 +1075,8 @@ glabel Render__7CCloudsFv
     /* 1ED42C 002ED2AC 0000A6C4 */  lwc1       $f6, 0x0($a1)
     /* 1ED430 002ED2B0 00388344 */  mtc1       $v1, $f7
     /* 1ED434 002ED2B4 020B1646 */  mul.s      $f12, $f1, $f22
-    /* 1ED438 002ED2B8 6000033C */  lui        $v1, %hi(D_005FFC10)
-    /* 1ED43C 002ED2BC 10FC6324 */  addiu      $v1, $v1, %lo(D_005FFC10)
+    /* 1ED438 002ED2B8 6000033C */  lui        $v1, %hi(LowCloudsZ)
+    /* 1ED43C 002ED2BC 10FC6324 */  addiu      $v1, $v1, %lo(LowCloudsZ)
     /* 1ED440 002ED2C0 21586600 */  addu       $t3, $v1, $a2
     /* 1ED444 002ED2C4 2042033C */  lui        $v1, (0x42200000 >> 16)
     /* 1ED448 002ED2C8 2D286002 */  daddu      $a1, $s3, $zero

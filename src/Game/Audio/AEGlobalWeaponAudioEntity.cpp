@@ -18,34 +18,12 @@
 
 float gfRocketFrequencyVariations[3] = {1.08f, 1.0f, 0.92f};
 
-CAESound *pFogHorn;
-CAESound *pWaterfall[3];
-
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's AEGlobalWeaponAudioEntity.cpp has 27 of their 27 values as literals
 // too, and no name is known for them, so they stay numbers (#4452).
 
-void CAEGlobalWeaponAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
-{
-    if (PlayTime == -1)
-    {
-        if (pSound == pFogHorn)
-        {
-            pFogHorn = NULL;
-        }
-        else
-        {
-            for (int i = 0; i < 3; i++)
-            {
-                if (pSound == pWaterfall[i])
-                {
-                    pWaterfall[i] = NULL;
-                    break;
-                }
-            }
-        }
-    }
-}
+// No UpdateParameters of its own on the PS2, nor PC's fog horn and waterfall sounds it forgets: the class's vtable
+// (663040) has CAEWeaponAudioEntity's
 
 // The PS2's (0x5987d0) picks with CGeneral's random numbers, and each weapon's delay is fixed
 void CAEGlobalWeaponAudioEntity::PickAmbientGunFire(Int32 &GunShots, eWeaponType &Weapon, Int32 &Delay)

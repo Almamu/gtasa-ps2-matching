@@ -504,6 +504,7 @@ matched:
 - __vt__19CEventCarUpsideDown
 - __vt__19CEventDraggedOutCar
 - __vt__19CEventScriptCommand
+- __vt__19CEventVehicleDamage
 - __vt__19CEventVehicleOnFire
 - __vt__20CEventVehicleToSteal
 - __vt__21CEventAcquaintancePed
@@ -529,6 +530,7 @@ matched:
 - __vt__6CEvent
 - ms_fDamageThresholdSpeed__22CEventVehicleCollision
 - ms_fGunShotSenseRangeForRiot2__13CEventGunShot
+- ms_fHighDamageImpulseThreshold__22CEventVehicleCollision
 - ms_fMaxPlayerImpulse__22CEventVehicleCollision
 - ms_fPedBrushKnockdown__25CEventPedCollisionWithPed
 - ms_fThresholdDist__22CEventGunShotWhizzedBy

@@ -14,4 +14,5 @@ matched:
 - m_NumSpheres__11CAudioZones
 - m_aActiveBoxes__11CAudioZones
 - m_aActiveSpheres__11CAudioZones
+- m_aBoxes__11CAudioZones
 - m_aSpheres__11CAudioZones

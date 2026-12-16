@@ -75,6 +75,7 @@ matched:
 - __dt__23CTaskInteriorShopKeeperFv
 - __dt__23CTaskInteriorSitInChairFv
 - __vt__20CTaskInteriorUseInfo
+- __vt__21CEventInteriorUseInfo
 - __vt__21CTaskInteriorBeInShop
 - __vt__21CTaskInteriorGoToInfo
 - __vt__21CTaskInteriorLieInBed

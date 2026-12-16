@@ -47,6 +47,7 @@ matched:
 - Update__7CWeaponFP4CPed
 - __ct__7CWeaponF11eWeaponTypei
 - __sinit_Weapon.cpp
+- __vt__25CEventVehicleDamageWeapon
 - fPlayerAimRotRate
 - fPlayerAimScale
 - fPlayerAimScaleDist

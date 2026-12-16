@@ -151,9 +151,9 @@ class CAERadioTrackManager
     float m_fDialogueRadioDuckingReleaseStep;
     tRadioSettings m_RequestedSettings;
     tRadioSettings m_ActiveSettings;
-    tRadioStationTracking m_StationTrackingList[14];
-    UInt32 m_numInvalidTracks;
-    int8 m_lastRadioMode;
+    // one per station, 13 on the PS2 (no user tracks), and none of PC's m_numInvalidTracks and m_lastRadioMode after
+    // it: the PS2's AERadioTrackManager is 0x330 bytes (881a40-881d70)
+    tRadioStationTracking m_StationTrackingList[13];
 public:
     CAERadioTrackManager() { m_nHardwareClientHandle = -1; }
     ~CAERadioTrackManager() {}

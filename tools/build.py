@@ -467,6 +467,35 @@ def lowest_bit_alignment(addr: int, data: bool = False) -> int:
     return min(cap, addr & -addr) if addr else cap
 
 
+UNNAMED = re.compile(r"(D|jtbl)_[0-9A-F]{8}$")
+
+
+def span_end(objects: dict, starts: list[int], by_addr: dict[int, str], addr: int, size: int) -> int:
+    """where the asm files a placed variable covers end: those it spans (splat split it at its members), and in
+    .bss the unnamed ones in the padding up to the next file (labels code's pointers made past an array's last
+    element: m_nMusicTrackIndexHistory's at +0x10C), when that next file is where the variable's end aligns to, as
+    tools/auto-match.py's constant_fits checks"""
+    end = addr + size
+    kind = objects.get(addr, (None, None))[1]
+    if kind not in (".bss", ".sbss"):
+        return end
+    i = bisect.bisect_left(starts, end)
+    if i == len(starts):
+        return end
+    align = lowest_bit_alignment(starts[i], True)
+    if (end + align - 1) & ~(align - 1) == starts[i]:
+        return end  # (its padding has none)
+    gap = end
+    while i < len(starts) and starts[i] < (end + DATA_ALIGNMENT - 1) & ~(DATA_ALIGNMENT - 1) and \
+            objects[starts[i]][1] == kind and UNNAMED.match(by_addr.get(starts[i], f"D_{starts[i]:08X}")):
+        gap = starts[i] + 1
+        i += 1
+    if gap == end or i == len(starts):
+        return end
+    align = lowest_bit_alignment(starts[i], True)
+    return gap if (end + align - 1) & ~(align - 1) == starts[i] else end
+
+
 def prune_matched(t: dict, target: str) -> int:
     """delete the asm splat writes for symbols that units match: it's never linked"""
     addrs, objects = symbol_addresses(t), asm_objects(t)
@@ -514,6 +543,7 @@ def link_units(script: str, t: dict, unit_objs: list[tuple[dict, Path, dict]], n
     covering = set() if covering is None else covering
     addrs, objects = symbol_addresses(t), asm_objects(t)
     starts = sorted(objects)
+    by_addr = {a: n for n, a in addrs.items()}
     # Keep object placements in script order and index them by object. Each
     # placement owns its leading whitespace, as in the generated linker script.
     fragments = []
@@ -568,9 +598,9 @@ def link_units(script: str, t: dict, unit_objs: list[tuple[dict, Path, dict]], n
             # the asm files a variable covers after its first (splat split it at its members): prepare_unit gives
             # their labels to the offsets in it
             if sym in spanning:
-                size = section_sizes[section]
+                end = span_end(objects, starts, by_addr, addrs[sym], section_sizes[section])
                 i = bisect.bisect_right(starts, addrs[sym])
-                while i < len(starts) and starts[i] < addrs[sym] + size:
+                while i < len(starts) and starts[i] < end:
                     covered, _ = objects[starts[i]]
                     for _, other, _ in placements.pop(covered, []):
                         fragments[other] = ""
@@ -660,14 +690,16 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> tuple[dic
     # a variable splat split at its members covers the asm files after its first: their names, at their offsets
     # (a constant's, or a matched symbol's: tools/build.py link_units drops those files, as it does a constant's)
     sizes = mwobj.section_sizes(obj)
-    starts = sorted(asm_objects(t))
+    objects = asm_objects(t)
+    starts = sorted(objects)
     spanning = dict(constants)
     spanning.update({s_: addrs[s_] for s_ in unit.get("matched") or [] if s_ in addrs and s_ not in spanning})
     for s_, a in spanning.items():
         if s_ not in sections:
             continue
         i = bisect.bisect_right(starts, a)
-        while i < len(starts) and starts[i] < a + sizes.get(sections[s_], 0):
+        end = span_end(objects, starts, by_addr, a, sizes.get(sections[s_], 0))
+        while i < len(starts) and starts[i] < end:
             b = starts[i]
             label = by_addr.get(b, f'D_{b:08X}')
             if label not in exported:  # (the object's own global of that name is the label)
@@ -704,6 +736,12 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> tuple[dic
         startup = sorted(s for s in matched if sections[s].startswith(".init."))
         if startup:
             run([PREFIX + "objcopy", *[arg for s in startup for arg in ("--globalize-symbol", s)], str(obj)])
+    # a file's static variable the unit lists by its name (config/symbol_addrs.txt names it): code still in asm
+    # refers to it by that name
+    statics = sorted(s for s in matched if s in sections and s not in exported and not sections[s].startswith(".text")
+                     and s in addrs and s not in constants)  # (a constant's has its asm name already)
+    if statics:
+        run([PREFIX + "objcopy", *[arg for s in statics for arg in ("--globalize-symbol", s)], str(obj)])
     return unit, sections
 
 

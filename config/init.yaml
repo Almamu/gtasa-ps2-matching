@@ -613,6 +613,7 @@ segments:
       - [0x16988, rodata, data/D_008A4308]
       - [0x16998, rodata, data/D_008A4318]
       - [0x169A8, rodata, data/D_008A4328]
+      - [0x169C0, rodata, data/aStdAnimations]
       - [0x16CC0, rodata, data/D_008A4640]
       - [0x16CE0, rodata, data/D_008A4660]
       - [0x16D00, rodata, data/jtbl_008A4680]

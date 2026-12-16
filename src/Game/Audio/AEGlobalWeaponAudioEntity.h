@@ -15,7 +15,6 @@ public:
     CAEGlobalWeaponAudioEntity() { m_nLastMissileFrequencyIndex = 0; }
     ~CAEGlobalWeaponAudioEntity() {}
     void AddAudioEvent(tAudioEvent AudioEvent, eWeaponType WeaponType, CPhysical *pParentPhysical);
-    virtual void UpdateParameters(CAESound *pSound, Int16 PlayTime);
     static void ServiceAmbientGunFire();
 
 private:

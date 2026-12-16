@@ -42,7 +42,8 @@
 #define DNGEOMDAYCOLTABLE(_geometry) (DNGEOMEXTENSION(_geometry)->m_pDayColTable)
 
 int32 CCustomBuildingDNPipeline::ms_extraVertColourPluginOffset = -1;
-float CCustomBuildingDNPipeline::m_fDNBalanceParam = 1.0f;
+// no initialiser on the PS2: it's in its .sbss (66c660), PC's .data has 1.0f
+float CCustomBuildingDNPipeline::m_fDNBalanceParam;
 // defined last to first of the original's .bss (c02c14-c02c27), as the precompiled header lays out the last defined first
 RwBool CCustomBuildingDNPipeline::m_bDeviceSupportsVS11;
 RxPipeline *CCustomBuildingDNPipeline::ObjPipeline;

@@ -1054,9 +1054,10 @@ void CEventHandler::ComputeVehicleCollisionResponse(CEvent *pEvent, CTask *pTask
             {
                 fImpMag = CEventVehicleCollision::ms_fMaxPlayerImpulse;
             }
-            // the PS2 compares the impulse with the low damage threshold here, nothing depending on it (0x3F0F2C)
+            // the PS2 compares the impulse with the high damage threshold here (650b48), nothing depending on it
+            // (0x3F0F2C)
             int iUnused = 0;
-            if (fImpMag > CEventVehicleCollision::ms_fLowDamageImpulseThreshold)
+            if (fImpMag > CEventVehicleCollision::ms_fHighDamageImpulseThreshold)
                 iUnused = 1;
             m_pTaskEventResponse = new CTaskComplexHitPedWithCar(pVehicle, fImpMag);
         }

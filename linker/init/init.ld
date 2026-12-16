@@ -722,6 +722,7 @@ SECTIONS
         build/asm/init/data/data/D_008A4308.rodata.s.o(.rodata);
         build/asm/init/data/data/D_008A4318.rodata.s.o(.rodata);
         build/asm/init/data/data/D_008A4328.rodata.s.o(.rodata);
+        build/asm/init/data/data/aStdAnimations.rodata.s.o(.rodata);
         build/asm/init/data/data/D_008A4640.rodata.s.o(.rodata);
         build/asm/init/data/data/D_008A4660.rodata.s.o(.rodata);
         build/asm/init/data/data/jtbl_008A4680.rodata.s.o(.rodata);

@@ -523,8 +523,8 @@ glabel HydraulicControl__11CAutomobileFv
     /* 43170 00142FF0 D5010010 */  b          .L00143748
     /* 43174 00142FF4 00000000 */   nop
   .L00142FF8:
-    /* 43178 00142FF8 5F00033C */  lui        $v1, %hi(D_005F7CA0)
-    /* 4317C 00142FFC A07C6324 */  addiu      $v1, $v1, %lo(D_005F7CA0)
+    /* 43178 00142FF8 5F00033C */  lui        $v1, %hi(FullLight)
+    /* 4317C 00142FFC A07C6324 */  addiu      $v1, $v1, %lo(FullLight)
     /* 43180 00143000 9000A527 */  addiu      $a1, $sp, 0x90
     /* 43184 00143004 00006478 */  lq         $a0, 0x0($v1)
     /* 43188 00143008 00A88044 */  mtc1       $zero, $f21
