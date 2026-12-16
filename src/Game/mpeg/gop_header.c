@@ -11,20 +11,20 @@ typedef struct MpegGopState {
 } MpegGopState;
 
 extern void _extensionAndUserData(MpegGopState *state);
-extern unsigned int func_00890E98(MpegGopState *state, int count);
+extern unsigned int _sceMpegNextBit(MpegGopState *state, int count);
 
 void _groupOfPicturesHeader(MpegGopState *state)
 {
     state->gopReset = 0;
     state->foundGop = 1;
     state->firstGopFrame = state->decodedFrames + 1;
-    func_00890E98(state, 1);
-    func_00890E98(state, 5);
-    func_00890E98(state, 6);
-    func_00890E98(state, 1);
-    func_00890E98(state, 6);
-    func_00890E98(state, 6);
-    state->closedGop = func_00890E98(state, 1);
-    state->brokenLink = func_00890E98(state, 1);
+    _sceMpegNextBit(state, 1);
+    _sceMpegNextBit(state, 5);
+    _sceMpegNextBit(state, 6);
+    _sceMpegNextBit(state, 1);
+    _sceMpegNextBit(state, 6);
+    _sceMpegNextBit(state, 6);
+    state->closedGop = _sceMpegNextBit(state, 1);
+    state->brokenLink = _sceMpegNextBit(state, 1);
     _extensionAndUserData(state);
 }

@@ -19,7 +19,7 @@ typedef struct MpegPictureDecodeState {
 extern void _sceMpegError(MpegPictureDecodeState *, const char *);
 extern const char D_0089D7C8[];
 extern const char D_0089D7E8[];
-extern int func_0088F9A8(MpegPictureDecodeState *);
+extern int _sceMpegPictureData0(MpegPictureDecodeState *);
 
 int _decPicture(MpegPictureDecodeState *state)
 {
@@ -47,7 +47,7 @@ int _decPicture(MpegPictureDecodeState *state)
         _sceMpegError(state, D_0089D7E8);
         break;
     }
-    result = func_0088F9A8(state);
+    result = _sceMpegPictureData0(state);
     if (result)
         image->valid = 1;
     return result;

@@ -22,6 +22,82 @@ static MpegStreamIdFormat _strmap[] =
     { 0xBD90000000UL, 0xFFFF000000UL }
 };
 
+/* the stream type and channel of a stream ID (the stream_id, and for private stream 1 its sub-stream ID, as
+   _sceMpegType2id makes them); 0 for an ID no type has */
+int _sceMpegId2type(int *type, int *channel, unsigned long id)
+{
+    int found = 0;
+    int index;
+
+    for (index = 0; index < sizeof(_strmap) / sizeof(_strmap[0]) && !found; index++)
+    {
+        unsigned long mask;
+        int channelMask;
+
+        switch (_strmap[index].mask)
+        {
+        case 0xFFFFFFFFFFUL:
+            if ((id & 0xFFFFFF0000UL) == _strmap[index].id)
+            {
+                *type = index;
+                *channel = id & 0xFFFF;
+                found = 1;
+            }
+            break;
+        case 0xFFFF000000UL:
+            mask = _strmap[index].mask;
+            switch (_strmap[index].id)
+            {
+            case 0xBD20000000UL:
+                mask = 0xFFE0000000UL;
+                channelMask = 31;
+                break;
+            case 0xBD80000000UL:
+            case 0xBD88000000UL:
+            case 0xBD90000000UL:
+            case 0xBDA0000000UL:
+                mask = 0xFFF8000000UL;
+                channelMask = 7;
+                break;
+            default:
+                channelMask = 0;
+                break;
+            }
+            if ((id & mask) == _strmap[index].id)
+            {
+                *type = index;
+                *channel = (id >> 24) & channelMask;
+                found = 1;
+            }
+            break;
+        case 0xFF00000000UL:
+            mask = _strmap[index].mask;
+            switch (_strmap[index].id)
+            {
+            case 0xE000000000UL:
+                mask = 0xF000000000UL;
+                channelMask = 15;
+                break;
+            case 0xC000000000UL:
+                mask = 0xE000000000UL;
+                channelMask = 31;
+                break;
+            default:
+                channelMask = 0;
+                break;
+            }
+            if ((id & mask) == _strmap[index].id)
+            {
+                *type = index;
+                *channel = (id >> 32) & channelMask;
+                found = 1;
+            }
+            break;
+        }
+    }
+    return found;
+}
+
 inline unsigned long _sceMpegType2id(unsigned int type, int channel)
 {
     unsigned long id = 0;

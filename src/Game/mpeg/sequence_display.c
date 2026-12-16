@@ -6,19 +6,19 @@ typedef struct MpegSequenceState
     int displayVerticalSize;
 } MpegSequenceState;
 
-unsigned int func_00890E98(MpegSequenceState *state, int bits);
+unsigned int _sceMpegNextBit(MpegSequenceState *state, int bits);
 
 void _sequenceDisplayExtension(MpegSequenceState *state)
 {
-    func_00890E98(state, 3); /* video_format */
-    if (func_00890E98(state, 1)) /* colour_description */
+    _sceMpegNextBit(state, 3); /* video_format */
+    if (_sceMpegNextBit(state, 1)) /* colour_description */
     {
-        func_00890E98(state, 8); /* colour_primaries */
-        func_00890E98(state, 8); /* transfer_characteristics */
-        state->matrixCoefficients = func_00890E98(state, 8);
+        _sceMpegNextBit(state, 8); /* colour_primaries */
+        _sceMpegNextBit(state, 8); /* transfer_characteristics */
+        state->matrixCoefficients = _sceMpegNextBit(state, 8);
     }
 
-    state->displayHorizontalSize = func_00890E98(state, 14);
-    func_00890E98(state, 1); /* marker_bit */
-    state->displayVerticalSize = func_00890E98(state, 14);
+    state->displayHorizontalSize = _sceMpegNextBit(state, 14);
+    _sceMpegNextBit(state, 1); /* marker_bit */
+    state->displayVerticalSize = _sceMpegNextBit(state, 14);
 }

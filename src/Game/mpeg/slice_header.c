@@ -15,8 +15,8 @@ void flushByteBoundary(MpegSliceState *state);
 void flushBuf32(MpegSliceState *state);
 void _flushBuf(MpegSliceState *state, unsigned int count);
 unsigned int _sceMpegPeepBit(MpegSliceState *state, unsigned int count);
-unsigned int func_00890E98(MpegSliceState *state, int count);
-int func_00890A38(MpegSliceState *state);
+unsigned int _sceMpegNextBit(MpegSliceState *state, int count);
+int _sceMpegMbAddressIncrement(MpegSliceState *state);
 void _sceMpegError(MpegSliceState *state, const char *description);
 void _sceMpegError1(MpegSliceState *state, const char *format, ...);
 
@@ -41,16 +41,16 @@ int _sceMpegSliceA0(MpegSliceState *state, int total, int *index, int *increment
     }
 
     flushBuf32(state);
-    state->quantiserScaleCode = func_00890E98(state, 5);
-    if (func_00890E98(state, 1))
+    state->quantiserScaleCode = _sceMpegNextBit(state, 5);
+    if (_sceMpegNextBit(state, 1))
     {
-        func_00890E98(state, 1);
+        _sceMpegNextBit(state, 1);
         _flushBuf(state, 7);
-        while (func_00890E98(state, 1))
+        while (_sceMpegNextBit(state, 1))
             _flushBuf(state, 8);
     }
 
-    firstIncrement = func_00890A38(state);
+    firstIncrement = _sceMpegMbAddressIncrement(state);
     *increment = firstIncrement;
     if (state->macroblockError)
     {

@@ -1,8 +1,59 @@
 #include <libmpeg.h>
+#include <string.h>
+
+typedef struct MpegWorkArea
+{
+    unsigned char *base;
+    unsigned int capacity;
+    unsigned char *next;
+    unsigned char *dynamicStart;
+} MpegWorkArea;
+
+typedef struct MpegCallbackEntry
+{
+    sceMpegCallback function;
+    void *data;
+    void *moduleGp;
+} MpegCallbackEntry;
+
+typedef struct MpegImage
+{
+    unsigned char *pixels;
+    int width;
+    int height;
+    int macroblockWidth;
+    int macroblockHeight;
+    char unknown14[0x54];
+} MpegImage;
 
 typedef struct MpegBufferState
 {
-    char decoder[0x5A0];
+    int endOfStream;
+    int referenceCount;
+    int pictureCount;
+    MpegCallbackEntry callbacks[sceMpegCbStr + 1];
+    void *streamCallbacks;
+    int streamCallbackCount;
+    char unknown68[0x24];
+    int unknown8C;
+    long unknown90;
+    int streamId;
+    int unknown9C;
+    long unknownA0;
+    int unknownA8[3];
+    char unknownB4[0xC];
+    int outputFlags;
+    int outputMode;
+    int unknownC8[14];
+    long unknown100;
+    int unknown108;
+    unsigned char *imageBuffers[3];
+    MpegWorkArea workArea;
+    char unknown128[0xA0];
+    MpegImage *images[3][4]; /* per frame, top and bottom field: forward, backward, current, the third buffer */
+    MpegImage frames[3];
+    MpegImage topFields[3];
+    MpegImage bottomFields[3];
     void *firstReferenceBase;
     void *firstReferenceDma;
     char unknown5A8[0x138];
@@ -12,13 +63,26 @@ typedef struct MpegBufferState
     int currentBuffer;
     char unknown824[0xC];
     void *workBuffer;
-    char unknown834[0x48];
+    char unknown834[0x28];
+    int unknown85C;
+    int unknown860;
+    int unknown864;
+    sceMpeg *mpeg;
+    char unknown86C[0x10];
     int bufferType;
-    char referenceData[0x600];
-    char workData[1];
+    char referenceData[0x600]; /* the IPU's output (libmpeg's _idct) */
+    char workData[0x300];
+    u_long128 bstag[0x82]; /* toIPU's source chain tags */
 } MpegBufferState;
 
 void _sceMpegError(MpegBufferState *state, const char *message);
+void _sceMpegError1(MpegBufferState *state, const char *format, int value);
+void _sceMpegAlalcInit(MpegWorkArea *area, unsigned char *base, unsigned int capacity);
+void _sceMpegAlalcSetDynamic(MpegWorkArea *area);
+void *_sceMpegAlalcAlloc(MpegBufferState *state, MpegWorkArea *area, unsigned int size, unsigned int alignment);
+int _sceMpegDefaultStopDMA(sceMpeg *mpeg, sceMpegCbData *data, void *context);
+int _sceMpegDefaultRestartDMA(sceMpeg *mpeg, sceMpegCbData *data, void *context);
+
 extern const char D_0089D680[];
 
 static inline void *uncachedDmaAddress(void *address)
@@ -26,7 +90,7 @@ static inline void *uncachedDmaAddress(void *address)
     return (void *)(((unsigned int)address & 0x0FFFFFFF) | 0x30000000);
 }
 
-void func_008935E8(MpegBufferState *state)
+void _clearOnce(MpegBufferState *state)
 {
     *IPU_CTRL = (*IPU_CTRL & ~IPU_CTRL_MP1_M) | IPU_CTRL_MP1_M;
     if (state->bufferType == 0)
@@ -50,4 +114,106 @@ void func_008935E8(MpegBufferState *state)
     }
     else
         _sceMpegError(state, D_0089D680);
+}
+
+static const char bstagAlignmentError[] = "internal alignment error. _bstag:%d";
+static const char idctAlignmentError[] = "internal alignment error. _idct:%d";
+static const char workAreaTooSmall[] = "The size of work area is too small";
+
+/* the decoder made in work_area: its state, then the work area allocator's (the stream callbacks, the reference
+   pictures) */
+int sceMpegCreate(sceMpeg *mp, u_char *work_area, int work_area_size)
+{
+    MpegBufferState *state;
+    int size;
+
+    memset(work_area, 0, work_area_size);
+    state = (MpegBufferState *)(((u_int)work_area + 3) / 4 * 4);
+    size = work_area_size - ((u_char *)state - work_area);
+    if (size < (int)sizeof(MpegBufferState))
+    {
+        _sceMpegError(state, workAreaTooSmall);
+        return 0;
+    }
+    mp->sys = state;
+    _sceMpegAlalcInit(&state->workArea, (u_char *)state + sizeof(MpegBufferState), size - sizeof(MpegBufferState));
+
+    mp->width = 0;
+    mp->height = 0;
+    mp->frameCount = 0;
+    mp->pts = -1;
+    mp->dts = -1;
+    mp->flags = 0;
+    mp->pts2nd = -1;
+    mp->dts2nd = -1;
+    mp->flags2nd = 0;
+
+    state->unknownC8[0] = 0;
+    state->unknownC8[1] = 0;
+    state->unknownC8[2] = 0;
+    state->unknownC8[3] = 0;
+    state->unknownC8[4] = 0;
+    state->unknownC8[5] = 0;
+    state->unknownC8[6] = 0;
+    state->unknownC8[7] = 0;
+    state->unknownC8[8] = 0;
+    state->unknownC8[9] = 0;
+    state->unknownC8[10] = 0;
+    state->unknownC8[11] = 0;
+    state->unknownC8[12] = 0;
+    state->unknownC8[13] = 0;
+    state->unknown108 = 0;
+    state->unknown100 = -1;
+    state->callbacks[sceMpegCbError].function = 0;
+    state->callbacks[sceMpegCbNodata].function = 0;
+    state->callbacks[sceMpegCbStopDMA].function = (sceMpegCallback)_sceMpegDefaultStopDMA;
+    state->callbacks[sceMpegCbRestartDMA].function = (sceMpegCallback)_sceMpegDefaultRestartDMA;
+    state->callbacks[sceMpegCbBackground].function = 0;
+    state->callbacks[sceMpegCbTimeStamp].function = 0;
+    state->callbacks[sceMpegCbStr].function = 0;
+    state->streamCallbacks = _sceMpegAlalcAlloc(state, &state->workArea, 64 * 32, 8);
+    state->streamCallbackCount = 0;
+    state->imageBuffers[0] = 0;
+    state->imageBuffers[1] = 0;
+    state->imageBuffers[2] = 0;
+    state->unknown8C = 0;
+    state->unknown90 = 0;
+    state->streamId = -1;
+    state->unknownA0 = 0;
+    state->unknown9C = 0;
+    state->outputFlags = 0;
+    state->unknownA8[0] = -1;
+    state->unknownA8[1] = -1;
+    state->unknownA8[2] = -1;
+    state->mpeg = mp;
+    state->outputMode = 1;
+    _clearOnce(state);
+    sceMpegReset(mp);
+    sceMpegClearRefBuff(mp);
+
+    state->images[0][0] = &state->frames[0];
+    state->images[0][1] = &state->frames[1];
+    state->images[0][3] = &state->frames[2];
+    state->images[1][0] = &state->topFields[0];
+    state->images[1][1] = &state->topFields[1];
+    state->images[1][3] = &state->topFields[2];
+    state->images[2][0] = &state->bottomFields[0];
+    state->images[2][1] = &state->bottomFields[1];
+    state->images[2][3] = &state->bottomFields[2];
+    _sceMpegAlalcSetDynamic(&state->workArea);
+    state->unknown860 = -1;
+    state->unknown85C = 0;
+    state->unknown864 = 0;
+
+    if ((u_int)state->bstag & 63)
+    {
+        _sceMpegError1(state, bstagAlignmentError, (u_int)state->bstag & 63);
+        return 0;
+    }
+    if ((u_int)state->referenceData & 63)
+    {
+        _sceMpegError1(state, idctAlignmentError, (u_int)state->referenceData & 63);
+        return 0;
+    }
+    return 1;
 }

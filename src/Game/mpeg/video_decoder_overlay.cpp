@@ -133,7 +133,7 @@ extern "C" int videoDecFlush(VideoDecoder *decoder)
     return 1;
 }
 
-extern "C" int func_008936B8(MpegDecoder *, unsigned char *, int);
+extern "C" int sceMpegCreate(MpegDecoder *, unsigned char *, int);
 extern "C" MpegCallback sceMpegAddCallback(MpegDecoder *, int, MpegCallback, void *);
 extern "C" int mpegError(MpegDecoder *, void *, void *);
 extern "C" int mpegNodata(MpegDecoder *, void *, void *);
@@ -154,7 +154,7 @@ enum MpegCallbackType
 extern "C" int videoDecCreate(VideoDecoder *decoder, unsigned char *work, int workSize, void *input,
                               void *dmaTags, int tagCount, VideoTimestamp *timestamps, int timestampCount)
 {
-    func_008936B8(&decoder->mpeg, work, workSize);
+    sceMpegCreate(&decoder->mpeg, work, workSize);
 
     sceMpegAddCallback(&decoder->mpeg, MPEG_CALLBACK_ERROR, mpegError, 0);
     sceMpegAddCallback(&decoder->mpeg, MPEG_CALLBACK_NO_DATA, mpegNodata, 0);

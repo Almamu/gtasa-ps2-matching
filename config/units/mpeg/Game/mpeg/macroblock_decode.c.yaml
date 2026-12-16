@@ -1,0 +1,2 @@
+src: src/Game/mpeg/macroblock_decode.c
+compiler: ee-gcc2.9-991111-01-dtls13010

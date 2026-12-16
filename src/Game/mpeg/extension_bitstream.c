@@ -63,30 +63,30 @@ void flushByteBoundary(MpegExtensionState *state)
 }
 
 unsigned int _sceMpegPeepBit(MpegExtensionState *state, int count);
-unsigned int func_00890E98(MpegExtensionState *state, int count);
-void func_00892720(MpegExtensionState *state);
+unsigned int _sceMpegNextBit(MpegExtensionState *state, int count);
+void _sequenceHeader(MpegExtensionState *state);
 void _groupOfPicturesHeader(MpegExtensionState *state);
 void _extensionAndUserData(MpegExtensionState *state);
 
 void _pictureHeader(MpegExtensionState *state)
 {
-    int temporalReference = func_00890E98(state, 10);
+    int temporalReference = _sceMpegNextBit(state, 10);
     int wrap;
     int reference;
 
-    state->pictureType = func_00890E98(state, 3);
-    func_00890E98(state, 16);
+    state->pictureType = _sceMpegNextBit(state, 3);
+    _sceMpegNextBit(state, 16);
     if (state->pictureType == SCE_MPEG_P_PIC || state->pictureType == SCE_MPEG_B_PIC)
     {
-        state->fullPelForward = func_00890E98(state, 1);
-        state->forwardFCode = func_00890E98(state, 3);
+        state->fullPelForward = _sceMpegNextBit(state, 1);
+        state->forwardFCode = _sceMpegNextBit(state, 3);
     }
     if (state->pictureType == SCE_MPEG_B_PIC)
     {
-        state->fullPelBackward = func_00890E98(state, 1);
-        state->backwardFCode = func_00890E98(state, 3);
+        state->fullPelBackward = _sceMpegNextBit(state, 1);
+        state->backwardFCode = _sceMpegNextBit(state, 3);
     }
-    while (func_00890E98(state, 1))
+    while (_sceMpegNextBit(state, 1))
         _flushBuf(state, 8);
 
     _extensionAndUserData(state);
@@ -127,10 +127,10 @@ int _sceMpegNextHeader(MpegExtensionState *state)
         while (_sceMpegPeepBit(state, 24) != 1 && !state->abortPicture)
             _flushBuf(state, 8);
 
-        switch (func_00890E98(state, 32))
+        switch (_sceMpegNextBit(state, 32))
         {
         case MPEG_SEQUENCE_HEADER:
-            func_00892720(state);
+            _sequenceHeader(state);
             break;
         case MPEG_SEQUENCE_END:
             return 0;
@@ -177,10 +177,10 @@ void _pictureDisplayExtension(MpegExtensionState *state)
 
     for (i = 0; i < offsets; ++i)
     {
-        state->horizontalOffset[i] = func_00890E98(state, 16);
-        func_00890E98(state, 1);
-        state->verticalOffset[i] = func_00890E98(state, 16);
-        func_00890E98(state, 1);
+        state->horizontalOffset[i] = _sceMpegNextBit(state, 16);
+        _sceMpegNextBit(state, 1);
+        state->verticalOffset[i] = _sceMpegNextBit(state, 16);
+        _sceMpegNextBit(state, 1);
     }
 }
 
@@ -195,16 +195,16 @@ void _pictureTemporalScalableExtension(MpegExtensionState *);
 
 static inline unsigned int readCopyrightNumberPart(MpegExtensionState *state, int bits)
 {
-    func_00890E98(state, 1);  /* marker_bit */
-    return func_00890E98(state, bits);
+    _sceMpegNextBit(state, 1);  /* marker_bit */
+    return _sceMpegNextBit(state, bits);
 }
 
 static void _copyrightExtension(MpegExtensionState *state)
 {
-    func_00890E98(state, 1);  /* copyright_flag */
-    func_00890E98(state, 8);  /* copyright_identifier */
-    func_00890E98(state, 1);  /* original_or_copy */
-    func_00890E98(state, 7);  /* reserved */
+    _sceMpegNextBit(state, 1);  /* copyright_flag */
+    _sceMpegNextBit(state, 8);  /* copyright_identifier */
+    _sceMpegNextBit(state, 1);  /* original_or_copy */
+    _sceMpegNextBit(state, 7);  /* reserved */
     readCopyrightNumberPart(state, 20);
     readCopyrightNumberPart(state, 22);
     readCopyrightNumberPart(state, 22);
@@ -250,7 +250,7 @@ void _extensionAndUserData(MpegExtensionState *state)
         {
             unsigned int id;
             flushBuf32(state);
-            id = func_00890E98(state, 4);
+            id = _sceMpegNextBit(state, 4);
             id = id > 10 ? 0 : id;
             extensions.parse[id](state);
             flushByteBoundary(state);

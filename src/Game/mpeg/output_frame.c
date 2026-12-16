@@ -39,8 +39,8 @@ typedef struct MpegFrameOutputState {
     void *oppositeBidirectionalField;
 } MpegFrameOutputState;
 
-extern void func_00894C48(MpegFrameOutputState *, void *, int);
-extern void func_00894F08(MpegFrameOutputState *, void *, void *, int);
+extern void _dispRefImage(MpegFrameOutputState *, void *, int);
+extern void _dispRefImageField(MpegFrameOutputState *, void *, void *, int);
 
 void _sceMpegOutputFrame(MpegFrameOutputState *state, int frame, int display)
 {
@@ -49,7 +49,7 @@ void _sceMpegOutputFrame(MpegFrameOutputState *state, int frame, int display)
         if (state->pictureStructure == 3)
         {
             void *image = state->pictureType == 3 ? state->bidirectionalFrame : state->forwardFrame;
-            func_00894C48(state, image, frame - 1);
+            _dispRefImage(state, image, frame - 1);
         }
         else
         {
@@ -66,7 +66,7 @@ void _sceMpegOutputFrame(MpegFrameOutputState *state, int frame, int display)
                 first = state->forwardField;
                 second = state->oppositeForwardField;
             }
-            func_00894F08(state, first, second, frame - 1);
+            _dispRefImageField(state, first, second, frame - 1);
         }
     }
     if (state->referenceStatus == 1)
@@ -88,9 +88,9 @@ int _sceMpegFlush(sceMpeg *mpeg)
             if (state->missingSecondField)
                 _sceMpegError(state, D_0089D858);
             else if (state->pictureStructure == 3)
-                func_00894C48(state, state->pendingFrame, frame - 1);
+                _dispRefImage(state, state->pendingFrame, frame - 1);
             else
-                func_00894F08(state, state->pendingTopField, state->pendingBottomField, frame - 1);
+                _dispRefImageField(state, state->pendingTopField, state->pendingBottomField, frame - 1);
             state->missingSecondField = 0;
             mpeg->frameCount = state->lastReferenceFrame - state->firstFrame;
             state->referenceCount = 0;

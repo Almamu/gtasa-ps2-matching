@@ -1,0 +1,5 @@
+src: src/Game/mpeg/color_space_conversion.c
+compiler: ee-gcc2.9-991111-01-dtls13010
+matched:
+- _ch3dmaCSC
+- _ch4dma

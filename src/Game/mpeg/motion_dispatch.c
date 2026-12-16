@@ -31,11 +31,11 @@ typedef struct MotionCompensationState
 } MotionCompensationState;
 
 void _sceMpegError(MotionCompensationState *state, const char *message);
-void func_00891298(void *destination, void *source);
-void func_008911A8(void *destination, void *source, void *prediction);
+void _copyRefImage(void *destination, void *source);
+void _copyAddRefImage(void *destination, void *source, void *prediction);
 extern const char D_0089D3B0[];
 
-void func_0088F788(MotionCompensationState *state, int index)
+void _doMC(MotionCompensationState *state, int index)
 {
     int prediction;
     if (state->buffers[index].hasPrediction)
@@ -51,9 +51,9 @@ void func_0088F788(MotionCompensationState *state, int index)
         _sceMpegError(state, D_0089D3B0);
 
     if (state->buffers[index].intraMacroblock)
-        func_00891298(state->buffers[index].destination, state->buffers[index].dmaAddress);
+        _copyRefImage(state->buffers[index].destination, state->buffers[index].dmaAddress);
     else if (state->buffers[index].skipMacroblock)
-        func_00891298(state->buffers[index].destination, state->workBuffer);
+        _copyRefImage(state->buffers[index].destination, state->workBuffer);
     else
-        func_008911A8(state->buffers[index].destination, state->workBuffer, state->buffers[index].dmaAddress);
+        _copyAddRefImage(state->buffers[index].destination, state->workBuffer, state->buffers[index].dmaAddress);
 }

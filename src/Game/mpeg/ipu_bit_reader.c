@@ -17,7 +17,7 @@ typedef struct MpegIpuWaitState
 void _waitIpuIdle(MpegIpuWaitState *state);
 long _sceMpegWaitIpuIdle64(MpegIpuWaitState *state);
 
-unsigned int func_00890E98(MpegIpuWaitState *state, int count)
+unsigned int _sceMpegNextBit(MpegIpuWaitState *state, int count)
 {
     unsigned int bits;
     unsigned int readCommand;

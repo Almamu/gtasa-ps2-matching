@@ -28,7 +28,7 @@ typedef struct FrameDecodeState
     int abortPicture;
 } FrameDecodeState;
 
-int func_00893C70(FrameDecodeState *, int);
+int _updateRefImage(FrameDecodeState *, int);
 int _decPicture(FrameDecodeState *);
 void _sceMpegOutputFrame(FrameDecodeState *, int, int);
 
@@ -66,12 +66,12 @@ int _decodeOrSkipFrame(sceMpeg *mpeg, int decodeIndex, int decodeLimit)
             mpeg->frameCount = 0;
             state->started = 1;
         }
-        result = func_00893C70(state, 0);
+        result = _updateRefImage(state, 0);
         result = result && _decPicture(state) != 0;
     }
     else
     {
-        result = func_00893C70(state, 0);
+        result = _updateRefImage(state, 0);
         dispatchNoData(mpeg);
         skipped = 1;
     }
@@ -107,7 +107,7 @@ int _decodeOrSkipField(sceMpeg *mpeg, int decodeIndex, int decodeLimit)
         mpeg->frameCount = 0;
         state->started = 1;
     }
-    if (func_00893C70(state, 0) && decode)
+    if (_updateRefImage(state, 0) && decode)
         _decPicture(state);
     if (state->abortPicture)
         return 0;
@@ -129,7 +129,7 @@ int _decodeOrSkipField(sceMpeg *mpeg, int decodeIndex, int decodeLimit)
 
     {
         int ready = 0;
-        if (func_00893C70(state, 1))
+        if (_updateRefImage(state, 1))
             ready = 1;
         result = 0;
         if (ready && decode && _decPicture(state))
@@ -148,4 +148,25 @@ int _decodeOrSkipField(sceMpeg *mpeg, int decodeIndex, int decodeLimit)
         dispatchNoData(mpeg);
     }
     return result;
+}
+
+int func_005459B0(void);
+
+/* stops the IPU's two DMA channels (with DMA suspended around it) and resets the IPU */
+int sceMpegInit(void)
+{
+    const unsigned int dmaSuspend = 1U << 16;
+    int interruptsWereEnabled;
+
+    interruptsWereEnabled = DIntr();
+    *D_ENABLEW = *D_ENABLER | dmaSuspend;
+    *D3_CHCR &= ~D_CHCR_STR_M;
+    *D4_CHCR &= ~D_CHCR_STR_M;
+    *D_ENABLEW = *D_ENABLER & ~dmaSuspend;
+    if (interruptsWereEnabled)
+        func_005459B0(); /* EIntr */
+    *D3_QWC = 0;
+    *D4_QWC = 0;
+    sceIpuInit();
+    return 1;
 }

@@ -41,35 +41,35 @@ void _pictureTemporalScalableExtension(MpegExtensionState *state)
     _sceMpegError(state, pictureTemporalScalableError);
 }
 
-unsigned int func_00890E98(MpegExtensionState *state, int count);
+unsigned int _sceMpegNextBit(MpegExtensionState *state, int count);
 
 void _pictureCodingExtension(MpegExtensionState *state)
 {
     unsigned char vAxis, fieldSequence, subCarrier, burstAmplitude, subCarrierPhase;
 
-    state->fCode[0][0] = func_00890E98(state, 4);
-    state->fCode[0][1] = func_00890E98(state, 4);
-    state->fCode[1][0] = func_00890E98(state, 4);
-    state->fCode[1][1] = func_00890E98(state, 4);
-    *IPU_CTRL = (*IPU_CTRL & ~IPU_CTRL_IDP_M) | (func_00890E98(state, 2) << IPU_CTRL_IDP_O);
-    state->pictureStructure = func_00890E98(state, 2);
+    state->fCode[0][0] = _sceMpegNextBit(state, 4);
+    state->fCode[0][1] = _sceMpegNextBit(state, 4);
+    state->fCode[1][0] = _sceMpegNextBit(state, 4);
+    state->fCode[1][1] = _sceMpegNextBit(state, 4);
+    *IPU_CTRL = (*IPU_CTRL & ~IPU_CTRL_IDP_M) | (_sceMpegNextBit(state, 2) << IPU_CTRL_IDP_O);
+    state->pictureStructure = _sceMpegNextBit(state, 2);
     if (!state->firstPictureStructure)
         state->firstPictureStructure = state->pictureStructure;
-    state->topFieldFirst = func_00890E98(state, 1);
-    state->framePredFrameDct = func_00890E98(state, 1);
-    state->concealmentMotionVectors = func_00890E98(state, 1);
-    *IPU_CTRL = (*IPU_CTRL & ~IPU_CTRL_QST_M) | (func_00890E98(state, 1) << IPU_CTRL_QST_O);
-    *IPU_CTRL = (*IPU_CTRL & ~IPU_CTRL_IVF_M) | (func_00890E98(state, 1) << IPU_CTRL_IVF_O);
-    *IPU_CTRL = (*IPU_CTRL & ~IPU_CTRL_AS_M) | (func_00890E98(state, 1) << IPU_CTRL_AS_O);
-    state->repeatFirstField = func_00890E98(state, 1);
-    func_00890E98(state, 1);
-    state->progressiveFrame = func_00890E98(state, 1);
-    if (func_00890E98(state, 1))
+    state->topFieldFirst = _sceMpegNextBit(state, 1);
+    state->framePredFrameDct = _sceMpegNextBit(state, 1);
+    state->concealmentMotionVectors = _sceMpegNextBit(state, 1);
+    *IPU_CTRL = (*IPU_CTRL & ~IPU_CTRL_QST_M) | (_sceMpegNextBit(state, 1) << IPU_CTRL_QST_O);
+    *IPU_CTRL = (*IPU_CTRL & ~IPU_CTRL_IVF_M) | (_sceMpegNextBit(state, 1) << IPU_CTRL_IVF_O);
+    *IPU_CTRL = (*IPU_CTRL & ~IPU_CTRL_AS_M) | (_sceMpegNextBit(state, 1) << IPU_CTRL_AS_O);
+    state->repeatFirstField = _sceMpegNextBit(state, 1);
+    _sceMpegNextBit(state, 1);
+    state->progressiveFrame = _sceMpegNextBit(state, 1);
+    if (_sceMpegNextBit(state, 1))
     {
-        vAxis = func_00890E98(state, 1);
-        fieldSequence = func_00890E98(state, 3);
-        subCarrier = func_00890E98(state, 1);
-        burstAmplitude = func_00890E98(state, 7);
-        subCarrierPhase = func_00890E98(state, 8);
+        vAxis = _sceMpegNextBit(state, 1);
+        fieldSequence = _sceMpegNextBit(state, 3);
+        subCarrier = _sceMpegNextBit(state, 1);
+        burstAmplitude = _sceMpegNextBit(state, 7);
+        subCarrierPhase = _sceMpegNextBit(state, 8);
     }
 }

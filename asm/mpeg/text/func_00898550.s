@@ -122,7 +122,7 @@ glabel sceMpegDemuxPssRing
     /* AD60 008986E0 8100A012 */  beqz       $s5, .L008988E8
     /* AD64 008986E4 2D208002 */   daddu     $a0, $s4, $zero
     /* AD68 008986E8 2D282002 */  daddu      $a1, $s1, $zero
-    /* AD6C 008986EC EA59220C */  jal        func_008967A8
+    /* AD6C 008986EC EA59220C */  jal        _PES_packet
     /* AD70 008986F0 18004626 */   addiu     $a2, $s2, 0x18
     /* AD74 008986F4 0800248E */  lw         $a0, 0x8($s1)
     /* AD78 008986F8 2A10C402 */  slt        $v0, $s6, $a0

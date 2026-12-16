@@ -40,6 +40,7 @@ sceMpegDispHeight = 0x00894780; // type:func
 setD3_CHCR = 0x0088E1E0; // type:func
 setD4_CHCR = 0x0088E258; // type:func
 setD4ControlForIpuInit = 0x0088E570; // type:func (invented name for the ipuinit.o copy)
+sceIpuInit = 0x0088E5E8; // type:func
 
 // Local error printer in the MPEG SDK error object.
 _ErrMessage = 0x00898B28; // type:func
@@ -73,3 +74,49 @@ _showCount = 0x0089CE00;
 
 // The libmpeg demultiplexer (demux_controls.c).
 sceMpegDemuxPssRing = 0x00898550; // type:func
+
+// The rest of libmpeg.a's objects, named by their symbol tables (same sizes and order).
+// mpc.o: macroblock decoding, the reference image copies and the reference block functions.
+_sceMpegNextBit = 0x00890E98; // type:func
+_doMC = 0x0088F788; // type:func
+_sceMpegPictureData0 = 0x0088F9A8; // type:func
+_decMB0 = 0x008904E0; // type:func
+_sceMpegMbAddressIncrement = 0x00890A38; // type:func
+_copyAddRefImage = 0x008911A8; // type:func
+_copyRefImage = 0x00891298; // type:func
+dmaRefImage = 0x00891358; // type:func
+_rix_000 = 0x008914D8; // type:func
+_ri0_000 = 0x00891550; // type:func
+_rix_001 = 0x008915E8; // type:func
+_ri0_001 = 0x008916A0; // type:func
+_rix_010 = 0x00891770; // type:func
+_ri0_010 = 0x00891820; // type:func
+_rix_011 = 0x008918D8; // type:func
+_ri0_011 = 0x008919D0; // type:func
+_rix_100 = 0x00891AD0; // type:func
+_ri0_100 = 0x00891B70; // type:func
+_rix_101 = 0x00891C20; // type:func
+_ri0_101 = 0x00891D00; // type:func
+_rix_110 = 0x00891DE8; // type:func
+_ri0_110 = 0x00891EC0; // type:func
+_rix_111 = 0x00891F90; // type:func
+_ri0_111 = 0x008920B0; // type:func
+// ext.o
+_initSeq = 0x00892408; // type:func
+_sequenceHeader = 0x00892720; // type:func
+// mpeg.o
+_clearOnce = 0x008935E8; // type:func
+sceMpegCreate = 0x008936B8; // type:func
+_sendDataToIPU = 0x008938F0; // type:func
+_updateRefImage = 0x00893C70; // type:func
+// output.o
+_dispRefImage = 0x00894C48; // type:func
+_dispRefImageField = 0x00894F08; // type:func
+// csc.o
+_doCSC2 = 0x00895478; // type:func
+_sceMpegCscStoreRefImage = 0x00895638; // type:func
+_ch3dmaCSC = 0x00895B10; // type:func
+_ch4dma = 0x00895C58; // type:func
+// pack.o
+_sceMpegId2type = 0x00895D30; // type:func
+_PES_packet = 0x008967A8; // type:func

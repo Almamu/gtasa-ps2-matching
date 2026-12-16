@@ -132,7 +132,7 @@ int _sceMpegSetPtm(sceMpeg *mpeg, long time)
     return 1;
 }
 
-extern void func_008935E8(MpegDecoderState *state);
+extern void _clearOnce(MpegDecoderState *state);
 
 int sceMpegSetBuffType(sceMpeg *mpeg, int type)
 {
@@ -140,7 +140,7 @@ int sceMpegSetBuffType(sceMpeg *mpeg, int type)
     if ((unsigned int)type <= 1)
     {
         state->bufferType = type;
-        func_008935E8(state);
+        _clearOnce(state);
         return 1;
     }
     return -1;

@@ -1,7 +1,7 @@
 src: src/Game/mpeg/picture_data.c
 compiler: ee-gcc2.9-991111-01-dtls13010
 matched:
-- func_0088F9A8
+- _sceMpegPictureData0
 constants:
   _slice0: 0x0088FBE8
   tooManyMacroblocks: 0x0089D3E8

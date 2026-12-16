@@ -1,7 +1,7 @@
 src: src/Game/mpeg/ipu_initialization.c
 compiler: ee-gcc2.9-991111-01-dtls13010
 matched:
-- func_0088E5E8
+- sceIpuInit
 constants:
   iqval: 0x0089CCD0
   vqval: 0x0089CD20

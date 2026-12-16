@@ -2,7 +2,7 @@
 
 typedef struct MpegMotionState MpegMotionState;
 
-extern unsigned int func_00890E98(MpegMotionState *, int);
+extern unsigned int _sceMpegNextBit(MpegMotionState *, int);
 static void _motionVector(MpegMotionState *, int predictor[2], int differential[2],
                          int horizontalRange, int verticalRange, int dualPrime,
                          int scaleVertical, int fullPel);
@@ -17,7 +17,7 @@ void _motionVectors(MpegMotionState *state, int predictors[2][2][2], int differe
     if (vectorCount == 1)
     {
         if (vectorFormat == FieldVectors && !dualPrime)
-            fieldSelect[1][direction] = fieldSelect[0][direction] = func_00890E98(state, 1);
+            fieldSelect[1][direction] = fieldSelect[0][direction] = _sceMpegNextBit(state, 1);
         _motionVector(state, predictors[0][direction], differential, horizontalRange,
                       verticalRange, dualPrime, scaleVertical, 0);
         predictors[1][direction][0] = predictors[0][direction][0];
@@ -25,10 +25,10 @@ void _motionVectors(MpegMotionState *state, int predictors[2][2][2], int differe
     }
     else
     {
-        fieldSelect[0][direction] = func_00890E98(state, 1);
+        fieldSelect[0][direction] = _sceMpegNextBit(state, 1);
         _motionVector(state, predictors[0][direction], differential, horizontalRange,
                       verticalRange, dualPrime, scaleVertical, 0);
-        fieldSelect[1][direction] = func_00890E98(state, 1);
+        fieldSelect[1][direction] = _sceMpegNextBit(state, 1);
         _motionVector(state, predictors[1][direction], differential, horizontalRange,
                       verticalRange, dualPrime, scaleVertical, 0);
     }
@@ -101,7 +101,7 @@ static void _motionVector(MpegMotionState *state, int predictor[2], int differen
     int residual;
     _waitIpuIdle(state);
     code = decodeMotionCode(state, SCE_IPU_VDEC_MOTIONCODE);
-    residual = horizontalRange && code ? func_00890E98(state, horizontalRange) : 0;
+    residual = horizontalRange && code ? _sceMpegNextBit(state, horizontalRange) : 0;
     updatePredictor(&predictor[0], horizontalRange, code, residual, fullPel);
     if (dualPrime)
     {
@@ -111,7 +111,7 @@ static void _motionVector(MpegMotionState *state, int predictor[2], int differen
 
     _waitIpuIdle(state);
     code = decodeMotionCode(state, SCE_IPU_VDEC_MOTIONCODE);
-    residual = verticalRange && code ? func_00890E98(state, verticalRange) : 0;
+    residual = verticalRange && code ? _sceMpegNextBit(state, verticalRange) : 0;
     if (scaleVertical)
         predictor[1] >>= 1;
     updatePredictor(&predictor[1], verticalRange, code, residual, fullPel);

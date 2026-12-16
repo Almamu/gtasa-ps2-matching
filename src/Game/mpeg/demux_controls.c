@@ -67,7 +67,7 @@ enum
 };
 
 int _pack_header(MpegDemuxBits *bits, MpegPackHeader *pack);
-int func_008967A8(MpegStreamCallbackState *state, MpegDemuxBits *bits, MpegPesPacket *pes);
+int _PES_packet(MpegStreamCallbackState *state, MpegDemuxBits *bits, MpegPesPacket *pes);
 
 static inline void initBits(MpegDemuxBits *bits, unsigned char *data, unsigned char *ring, int ringSize)
 {
@@ -142,7 +142,7 @@ int sceMpegDemuxPssRing(sceMpeg *mp, unsigned char *pss, int pss_size, unsigned 
         while (peekBits(bp, 24) == 1 && peekBits(bp, 32) != MPEG_PACK_START_CODE &&
                peekBits(bp, 32) != MPEG_END_CODE && (int)bp->consumed < sizeInBits && keepGoing)
         {
-            func_008967A8(state, bp, &pp->pes);
+            _PES_packet(state, bp, &pp->pes);
             if ((int)bp->consumed > sizeInBits)
                 continue;
 

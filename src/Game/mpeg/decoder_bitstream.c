@@ -33,14 +33,49 @@ enum { MPEG_OUTPUT_RAW8 = 0 };
 
 int _getpic(sceMpeg *mpeg);
 
-void func_008938F0(void *state, u_long128 *data, int bytes);
+int DIntr(void);
+int func_005459B0(void);
+void FlushCache(int);
+
+/* a source chain tag for qwc quadwords at address (id 3: REF, 0: REFE) (invented name) */
+static inline u_long dmaTag(void *address, int id, int qwc)
+{
+    return ((u_long)((u_int)address & 0x0FFFFFFF) << 32) | ((u_long)id << 28) | (u_int)qwc;
+}
+
+/* bytes of bitstream sent to the IPU by toIPU's source chain (0xFFF40 bytes a tag), the tags in the decoder's work
+   area */
+void _sendDataToIPU(MpegDecoderState *state, unsigned char *data, int bytes)
+{
+    u_long *tags = (u_long *)(((u_int)state + 0x118F) / 16 * 16);
+    u_long *tag = tags;
+    int interruptsWereEnabled;
+
+    while (bytes > 0)
+    {
+        int size = bytes > 0xFFF40 ? 0xFFF40 : bytes;
+        bytes -= size;
+        *tag = dmaTag(data, bytes ? 3 : 0, (size + 15) / 16);
+        __asm__ volatile("sync.l"); /* no C for it: the SDK's own inline asm, as eekernel.h's ExitHandler() */
+        data += size;
+        tag += 2;
+    }
+    FlushCache(0);
+
+    interruptsWereEnabled = DIntr();
+    *D4_TADR = (u_int)tags & 0x0FFFFFFF;
+    *D4_QWC = 0;
+    *D4_CHCR = 0x105;
+    if (interruptsWereEnabled)
+        func_005459B0();
+}
 
 int sceMpegAddBs(sceMpeg *mpeg, u_long128 *data, int size)
 {
     const int endCodeSize = 4;
     const int alignment = sizeof(u_long128);
     int dmaSize = (size + endCodeSize + alignment - 1) / alignment * alignment;
-    func_008938F0(mpeg->sys, data, dmaSize);
+    _sendDataToIPU(mpeg->sys, (unsigned char *)data, dmaSize);
     return 1;
 }
 

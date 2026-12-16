@@ -47,7 +47,7 @@ static inline void writeIpuInput(const volatile u_long128 *quadword)
     DPUT_IPU_in_FIFO(*quadword);
 }
 
-void func_0088E5E8(void)
+void sceIpuInit(void)
 {
     setD4ControlForIpuInit(1);
     sceIpuReset();

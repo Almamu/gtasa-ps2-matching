@@ -80,7 +80,7 @@ extern MpegReferenceFunc D_0089CD60[8];
 
 void _getRef0(MpegMotionState *state, MpegMotionImage *image, int fieldSelect, int destField, int offset,
               int rows, int pixelX, int pixelY, int mvx, int mvy, int fieldPicture, int average);
-void func_00891358(MpegMotionState *);
+void dmaRefImage(MpegMotionState *);
 void _sceMpegError1(MpegMotionState *, const char *, int);
 
 static const char invalidFrameMotionType[] = "(a) invalid motion_type(%d)-0";
@@ -415,7 +415,7 @@ int _motionComp0(MpegMotionState *state, int address, int dctType, int flags, in
         _getAllRefs(state, pixelX, pixelY, flags, motionType, vectors, fieldSelect, differential);
         while ((*D9_CHCR >> D_CHCR_STR_O) & 1)
             ;
-        func_00891358(state);
+        dmaRefImage(state);
         state->buffers[state->bufferIndex].hasPrediction = 1;
     }
 

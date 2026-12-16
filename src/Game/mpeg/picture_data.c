@@ -32,8 +32,8 @@ static int _slice0(MpegPictureDataState *state, int macroblocks);
 int _sceMpegSliceA0(MpegPictureDataState *state, int macroblocks, int *address, int *increment,
                     int vectors[2][2][2]);
 unsigned int _sceMpegPeepBit(MpegPictureDataState *state, int count);
-int func_00890A38(MpegPictureDataState *state);
-int func_008904E0(MpegPictureDataState *state, int *flags, int *motionType, int *dctType, int vectors[2][2][2],
+int _sceMpegMbAddressIncrement(MpegPictureDataState *state);
+int _decMB0(MpegPictureDataState *state, int *flags, int *motionType, int *dctType, int vectors[2][2][2],
                   int fieldSelect[2][2], int differential[2]);
 int _skipMB0(MpegPictureDataState *state, int vectors[2][2][2], int *motionType, int fieldSelect[2][2], int *flags);
 int _motionComp0(MpegPictureDataState *state, int address, int increment, int flags, int motionType,
@@ -41,7 +41,7 @@ int _motionComp0(MpegPictureDataState *state, int address, int increment, int fl
 void _waitIpuIdle(MpegPictureDataState *state);
 void _sceMpegStopIpuDma(void);
 void _sceMpegErrorBdec(MpegPictureDataState *state);
-void func_0088F788(MpegPictureDataState *state, int firstMacroblock);
+void _doMC(MpegPictureDataState *state, int firstMacroblock);
 void _sceMpegError(MpegPictureDataState *state, const char *message);
 extern const char D_0089D3C8[];
 
@@ -79,7 +79,7 @@ static inline int waitForPictureOutput(MpegPictureDataState *state)
     return completed;
 }
 
-int func_0088F9A8(MpegPictureDataState *state)
+int _sceMpegPictureData0(MpegPictureDataState *state)
 {
     int macroblocks;
     int status;
@@ -109,7 +109,7 @@ int func_0088F9A8(MpegPictureDataState *state)
     {
     }
     if (!status)
-        func_0088F788(state, !state->bufferIndex);
+        _doMC(state, !state->bufferIndex);
     if (status == 1 || status == 2)
         _sceMpegError(state, D_0089D3C8);
     return status == 0;
@@ -150,7 +150,7 @@ static int _slice0(MpegPictureDataState *state, int macroblocks)
                 state->macroblockError = 0;
                 return 3;
             }
-            increment = func_00890A38(state);
+            increment = _sceMpegMbAddressIncrement(state);
             if (state->macroblockError)
             {
                 state->macroblockError = 0;
@@ -164,7 +164,7 @@ static int _slice0(MpegPictureDataState *state, int macroblocks)
         }
         if (increment == 1)
         {
-            if (!func_008904E0(state, &flags, &motionType, &dctType, vectors, fieldSelect, differential))
+            if (!_decMB0(state, &flags, &motionType, &dctType, vectors, fieldSelect, differential))
             {
                 state->macroblockError = 0;
                 return 1;
@@ -181,7 +181,7 @@ static int _slice0(MpegPictureDataState *state, int macroblocks)
             return 2;
         }
         if (address)
-            func_0088F788(state, state->bufferIndex ^ 1);
+            _doMC(state, state->bufferIndex ^ 1);
         address++;
         state->bufferIndex ^= 1;
         increment--;
