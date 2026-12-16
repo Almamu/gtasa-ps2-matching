@@ -67,6 +67,7 @@ def symbol_sizes(t: dict) -> list[tuple[int, int, str]]:
 LIBRARIES = {
     "main": [
         (0x00100000, 0x00100250),  # crt0 (_start, _exit, _root), two syscall stubs
+        (0x0039BCD0, 0x0039BD78),  # Metrowerks' runtime: PS2_Support/gcc_wrapper.c's _f_ulltof and _d_utod
         (0x0051C458, 0x0051DF50),  # libcdvd
         (0x0052F418, 0x00556350),  # libgcc (from __muldi3), libpad, libscf, libmc, libkernl, libgraph, libdma, libc/libm
         (0x00556350, 0x005567C0),  # Metrowerks' runtime: array construction/destruction, static initializers

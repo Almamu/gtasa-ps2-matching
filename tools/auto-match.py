@@ -758,8 +758,13 @@ def main() -> None:
             second = {c: a for c, a in second.items() if c not in lent}
             # (two of the file's literals may both refer to one another file places: ee-gcc pools a float per
             # function, the game's link merged them into that file's)
+            # (nor two of its functions' literals at one address: ee-gcc pools a float per function, the game's link
+            # merged them, and the later function refers to the earlier one's like another file's, below)
+            merged = {c: a for c, a in consts.items() if c.startswith("@") and c not in lent and
+                      const_addrs.get(a, c).startswith("@") and const_addrs.get(a, c) != c}
             if any(const_addrs.get(a, c.split(":")[0]) != c.split(":")[0] for c, a in consts.items()
-                   if c not in lent and not (c.startswith("@") and const_owner.get(a, src) != src)) or \
+                   if c not in lent and c not in merged and
+                   not (c.startswith("@") and const_owner.get(a, src) != src)) or \
                     any(not c.startswith("@") for c, a in second.items()) or \
                     any(not c.startswith("@") or TEXT[0] <= a < TEXT[1] for c, a in lent.items()):
                 skip("a constant another function of the file has elsewhere", src, name,
@@ -769,7 +774,7 @@ def main() -> None:
             consts = {c: a for c, a in consts.items() if c not in second and c not in lent}
             # the linker merged this file's literal with another file's (one 1.0f for all): that file places it, and
             # this one refers to it by the name it has there (tools/build.py's shared constants)
-            borrowed = {c: a for c, a in consts.items() if const_owner.get(a, src) != src or
+            borrowed = {c: a for c, a in consts.items() if const_owner.get(a, src) != src or c in merged or
                         (SLOT and not SLOT[0] <= a < SLOT[1])}  # (an overlay's in main's small data: main's)
             consts = {c: a for c, a in consts.items() if c not in borrowed}
             # ee-gcc gives each load of a float a literal of its own, the game's link one for all of a function's
