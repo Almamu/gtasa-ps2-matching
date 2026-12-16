@@ -69,7 +69,9 @@ public:
         w *= f;
     }
     // The original's copies record the locals lenSqr and det, both at the body's top level (no block), and no
-    // Scale: an early return (FrameUpdateCallBackWithVelocityExtractionSkinned, quaternion.h:343-356)
+    // Scale: an early return (FrameUpdateCallBackWithVelocityExtractionSkinned, quaternion.h:343-356). The sum is taken
+    // again for RecipSqrt: the PS2's copies add the squares up unfused (mul, mul, mul, add, mul, add, add, 0x1032c8)
+    // where a sum passed on through lenSqr is fused (mula/madd)
     void Normalise()
     {
         float lenSqr = GetLengthSquared();
@@ -78,7 +80,7 @@ public:
             w = 1.0f;
             return;
         }
-        float det = CMaths::RecipSqrt(lenSqr);
+        float det = CMaths::RecipSqrt(GetLengthSquared());
         x *= det;
         y *= det;
         z *= det;
