@@ -4,6 +4,7 @@ matched:
 - Init__11CMemoryHeapFPvUib
 - Malloc__11CMemoryHeapFUi
 - MoveMemory__11CMemoryHeapFPv
+- MoveMemory__11CMemoryHeapFPvPPvi
 - RegisterFree__11CMemoryHeapFP17HeapFreeBlockDesc
 - RegisterMalloc__11CMemoryHeapFP13HeapBlockDesc
 - SetDebugInfo__11CMemoryHeapFPvUi
@@ -38,5 +39,14 @@ constants:
   MoveMemory__11CMemoryHeapFPv+0x388: 0x005F75D0
   MoveMemory__11CMemoryHeapFPv+0x38c: 0x005F75F0
   MoveMemory__11CMemoryHeapFPv+0x390: 0x005F7600
+  MoveMemory__11CMemoryHeapFPvPPvi+0x4c: 0x005F7620
+  MoveMemory__11CMemoryHeapFPvPPvi+0x50: 0x005F7640
+  MoveMemory__11CMemoryHeapFPvPPvi+0x54: 0x005F7650
+  MoveMemory__11CMemoryHeapFPvPPvi+0xc8: 0x005F7670
+  MoveMemory__11CMemoryHeapFPvPPvi+0xcc: 0x005F7690
+  MoveMemory__11CMemoryHeapFPvPPvi+0xd0: 0x005F76A0
+  MoveMemory__11CMemoryHeapFPvPPvi+0x3a8: 0x005F76D0
+  MoveMemory__11CMemoryHeapFPvPPvi+0x3ac: 0x005F76F0
+  MoveMemory__11CMemoryHeapFPvPPvi+0x3b0: 0x005F7700
   WhereShouldMemoryMove__11CMemoryHeapFPv+0x28: 0x005F74E0
   WhereShouldMemoryMove__11CMemoryHeapFPv+0x2c: 0x005F74F8

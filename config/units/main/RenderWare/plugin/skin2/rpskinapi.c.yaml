@@ -7,4 +7,5 @@ matched:
 - _rpSkinPipelinesAttach
 - _rpSkinPipelinesCreate
 - _rpSkinPipelinesDestroy
+- func_003750C0
 - func_003753F8

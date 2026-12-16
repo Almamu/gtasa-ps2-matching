@@ -39,11 +39,6 @@ typedef enum RxClusterValid
     rxCLUSTERVALIDFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
 } RxClusterValid;
 
-enum
-{
-    rxCLALLOWABSENT = 0,
-    rxCLFORCEPRESENT = 1
-};
 
 struct RxOutputSpec
 {

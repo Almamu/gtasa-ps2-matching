@@ -156,16 +156,16 @@ RwInt32 func_003753F8(const RpGeometry *geometry)
     size += skin->boneData.numUsedBones;
     splitSize = _rpSkinSplitDataStreamGetSize(skin);
     size += sizeof(skin->platformData);
+    size += splitSize;
 
-    return size + splitSize;
+    return size;
 }
 
 /* _rwStreamWriteVersionedChunkHeader */
 extern RwStream *func_00332E50(RwStream *stream, RwInt32 type, RwInt32 size, RwUInt32 version, RwUInt32 buildNum);
 
-/* _rpSkinGeometryNativeWrite (named after _rpSkinGeometryNativeRead). Not matched yet: func_003753F8 is inlined here
-   as in the original, but the original keeps its size + 16 apart from the - 12 of the chunk header, where gcc folds
-   them into one + 4 (one instruction short). */
+/* _rpSkinGeometryNativeWrite (named after _rpSkinGeometryNativeRead), with func_003753F8 inlined: its size, summed
+   into the variable it returns, stays apart from the chunk header's - 12 (0x003750C0's + 16, then - 12) */
 RwStream *func_003750C0(RwStream *stream, const RpGeometry *geometry)
 {
     RwUInt32 platformID;

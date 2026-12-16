@@ -12,5 +12,6 @@ matched:
 - _rwStringStreamGetSize
 - _rwStringStreamWrite
 constants:
+  StrICmp: 0x0033A8B8
   StrLwr: 0x0033A970
   StrUpr: 0x0033A928

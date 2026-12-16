@@ -90,9 +90,7 @@ RwChar *StrRChr(const RwChar *s, int c)
     return result.ptrChar;
 }
 
-#ifdef NONMATCHING
-/* 17 of 26 instructions: the original's loop leaves through the mismatch's return at its end (0x33a918) with the
-   result's zero set before the null tests, gcc's returns the difference in the loop */
+/* The loop leaves on the first difference and the difference is returned after it (0x33a918) */
 static int StrICmp(const RwChar *s1, const RwChar *s2)
 {
     if (s1 && s2)
@@ -116,19 +114,21 @@ static int StrICmp(const RwChar *s1, const RwChar *s2)
 
             if (c1 != c2)
             {
-                return c1 - c2;
+                break;
             }
 
             s1++;
             s2++;
         } while (c1);
+
+        if (c1 != c2)
+        {
+            return c1 - c2;
+        }
     }
 
     return 0;
 }
-#else
-extern int StrICmp(const RwChar *s1, const RwChar *s2);
-#endif
 
 static RwChar *StrUpr(RwChar *s)
 {

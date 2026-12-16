@@ -258,9 +258,14 @@ RpLight *RpLightStreamRead(RwStream *stream)
 
         if (version < rwLIBRARYVERSION30300)
         {
-            /* The legacy record stores the cone angle's tangent (0x0037CFA0). */
+            /* The legacy record stores the cone angle's tangent (0x0037CFA0); the root is the bare sqrt.s (0x0037CFB8),
+               which the unit's -ffast-math gives */
             RwReal tangent = lite.minusCosAngle;
-            light->minusCosAngle = -sqrtf(1.0f / (tangent * tangent + 1.0f));
+            RwReal cosSquared = 1.0f / (tangent * tangent + 1.0f);
+            RwReal cosine;
+
+            rwSqrtMacro(&cosine, cosSquared);
+            light->minusCosAngle = -cosine;
         }
         else
         {

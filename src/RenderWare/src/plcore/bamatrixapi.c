@@ -655,13 +655,15 @@ RwMatrix *RwMatrixRotateOneMinusCosineSine(RwMatrix *matrix, const RwV3d *unitAx
     return matrix;
 }
 
-/* Near-miss: the game masks the flags with rwMATRIXINTERNALIDENTITY before the optimisations' word (0x334bd0) and keeps
-   src in $a1 throughout; gcc masks the optimisations first and copies src to $a2 */
+/* Near-miss (56 of 93): the identity test masks the optimisations first, so the game's and of the masked flags with
+   them (0x334bd0) and its src kept in $a1 come out; but the game reads the flags ahead of the optimisations' word and
+   copies dst to $s0 first (0x334bb4), and the inlined MatrixInvertOrthoNormalized's floats get other registers
+   (0x334c54) */
 RwMatrix *RwMatrixInvert(RwMatrix *dst, const RwMatrix *src)
 {
     RwInt32 flags = rwMatrixGetFlags(src);
 
-    if (flags & rwMATRIXINTERNALIDENTITY & RWMATRIXGLOBAL(matrixOptimizations))
+    if ((RWMATRIXGLOBAL(matrixOptimizations) & rwMATRIXOPTIMIZE_IDENTITY) & flags)
     {
         RwMatrixCopy(dst, src);
     }

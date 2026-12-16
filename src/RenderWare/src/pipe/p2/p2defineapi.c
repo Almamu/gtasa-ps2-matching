@@ -56,17 +56,6 @@ typedef enum RxClusterValid
     rxCLUSTERVALIDFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
 } RxClusterValid;
 
-enum
-{
-    rxCLALLOWABSENT = 0,
-    rxCLFORCEPRESENT = 1
-};
-
-enum
-{
-    rxNODEDEFCONST = FALSE,
-    rxNODEDEFEDITABLE = TRUE
-};
 
 struct RxOutputSpec
 {
@@ -421,9 +410,8 @@ static RwUInt32 CalcUnlockPersistentMemSize(RxPipeline *pipeline, RwUInt32 numCl
     return blockSize;
 }
 
-/* Draft, near-miss (234 of 247): the original reloads the copy's clusters of interest from the new definition and
-   copies them from the last word down (0x36c6b0), adds the size loop's output index the other way round (0x36c5c8) and
-   stores InputPipesCnt ahead of the private data size and editable (0x36c84c) */
+/* Draft, near-miss (246 of 247): the size loop adds the output's offset to the outputs the other way round
+   (0x36c5c8: addu v0,v0,s4, gcc gives addu v0,s4,v0) */
 RxNodeDefinition *_NodeClone(RxPipelineNode *node, RxClusterDefinition *cluster2add)
 {
     RxNodeDefinition *result = NULL;
@@ -466,8 +454,8 @@ RxNodeDefinition *_NodeClone(RxPipelineNode *node, RxClusterDefinition *cluster2
 
         for (i = 0; i < source->io.numClustersOfInterest; i++)
         {
-            result->io.clustersOfInterest[i].clusterDef = source->io.clustersOfInterest[i].clusterDef;
             result->io.clustersOfInterest[i].forcePresent = source->io.clustersOfInterest[i].forcePresent;
+            result->io.clustersOfInterest[i].clusterDef = source->io.clustersOfInterest[i].clusterDef;
             result->io.clustersOfInterest[i].reserved = source->io.clustersOfInterest[i].reserved;
         }
 

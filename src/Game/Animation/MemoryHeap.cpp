@@ -666,10 +666,9 @@ void *CMemoryHeap::MoveMemory(void *pMem)
     return pMem;
 }
 
-// Near-miss (340 of 342 instructions): the game computes the realigned pointer's sum straight into pMemAlign's register
-// (0x10E614: subu s0) where ours goes through a temporary first. The second mask is unsigned, so it isn't the first
-// one's ~(align - 1) (the game works it out again, 0x10E5F8), and the new block's memory pointer is worked out again
-// for the return (0x10E7BC)
+// The realigned pointer is worked out in an integer of its own, masked in place (0x10E614: subu s0; and s0). The second
+// mask is unsigned, so it isn't the first one's ~(align - 1) (the game works it out again, 0x10E5F8), and the new
+// block's memory pointer is worked out again for the return (0x10E7BC)
 void *CMemoryHeap::MoveMemory(void *pMem, void **ppMemAlign, int32 align)
 {
     void *pMemAlign = *ppMemAlign;
@@ -703,11 +702,11 @@ void *CMemoryHeap::MoveMemory(void *pMem, void **ppMemAlign, int32 align)
 
         memcpy(pNewMem, pMem, unalignedSize);
 
-        pMemAlign = pNewMem + pBlock->blockSize - alignedSize;
-        pMemAlign = (void *)((u_native)pMemAlign & ~(u_native)(align - 1));
-        memcpy(pMemAlign, *ppMemAlign, alignedSize);
+        u_native newAlign = (u_native)(pNewMem + pBlock->blockSize - alignedSize);
+        newAlign &= ~(u_native)(align - 1);
+        memcpy((void *)newAlign, *ppMemAlign, alignedSize);
 
-        *ppMemAlign = pMemAlign;
+        *ppMemAlign = (void *)newAlign;
 
         memMoved += pBlock->blockSize;
 

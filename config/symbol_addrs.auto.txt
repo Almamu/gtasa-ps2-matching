@@ -3702,7 +3702,6 @@ func_003395C8 = 0x003395C8; // type:func
 _rwResHeapRealloc = 0x00339948; // type:func
 _rwStringOpen = 0x0033A2B0; // type:func
 _rwStringStreamFindAndRead = 0x0033A3B8; // type:func
-StrICmp = 0x0033A8B8; // type:func
 StrChr = 0x0033A9B8; // type:func
 StrRChr = 0x0033A9F0; // type:func
 _rwFrameListStreamWrite = 0x0033B010; // type:func
