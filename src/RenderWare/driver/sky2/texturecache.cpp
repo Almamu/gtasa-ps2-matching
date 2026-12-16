@@ -591,7 +591,10 @@ extern "C" void SyncDCache(void *start, void *end);
 // time (0x00369B80-0x00369B8C), so they are set per chunk (the identical arms, as func_00367258's, TODO(#1502)). Left:
 // the game keeps persistent in $s3 across the loop (0x00369B2C) though nothing reads it, and with it the cnt tag in
 // $s0 and the 0x50000000 in $a3 (ours $t9 and $s1); an unused use of persistent that the jump pass removes after
-// register allocation would explain it (a test around the return gives a movn instead)
+// register allocation would explain it (a test around the return gives a movn instead). An `else if (persistent)`
+// arm identical to the else gives that (45/109), but gcc 2.95 only inlines a function of fewer than 8 * (8 + its
+// arguments) insns as expanded (96 here; 3 times that in insn uids): this is 94, that 99, so func_00366BB0 would stop
+// inlining it. -finline-limit-N doesn't move that threshold.
 extern "C" void *func_00369AC8(void *buffer, RwUInt32 address, long size, RwUInt8 persistent)
 {
     RwUInt128 *packet = (RwUInt128 *)(((RwUInt32)buffer + 0x3F) & ~0x3F);

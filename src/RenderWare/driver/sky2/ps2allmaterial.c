@@ -1660,9 +1660,8 @@ extern void func_0034FA68(void *ref);
 /* The Im3D material pipelines' bridge callback: uploads the material and its state, then the instance data. Name
  * invented. Each block is one of RenderWare's bridge statement macros (RpMeshPS2AllStartVIFUploadMacro and on, as
  * DefaultPipelinePS2.cpp's bridge has them), whose MACRO_START/MACRO_STOP keep the scheduler within each.
- * Near-miss: the end of the uploads only: the game reads the instance data's header before the node's VIF offset
- * (0x003948C0-0x003948D8, here the scheduler hoists the offset's loads), and its interrupt-disable loop's register is
- * $v1 (0x00394918), $a0 here as in badma.c's func_0034F9F0. */
+ * Near-miss (268/271): the interrupt-disable loop's register is $v1 in the game (0x00394918), $a0 here as in badma.c's
+ * func_0034F9F0. */
 RwBool func_00394530(RxPS2AllPipeData *ps2AllPipeData)
 {
     /* start the VIF uploads */
@@ -1794,6 +1793,16 @@ RwBool func_00394530(RxPS2AllPipeData *ps2AllPipeData)
     }
     MACRO_STOP;
 
+    /* Im3D's instance data is new each time (0x003948C8). A statement of its own: the game reads the instance data's
+     * header before the node's VIF offset (0x003948C0-0x003948D8), which the scheduler would otherwise hoist */
+    MACRO_START
+    {
+        rwPS2AllResEntryHeader *header = (rwPS2AllResEntryHeader *)(*ps2AllPipeData->cacheEntryRef + 1);
+
+        header->clrCnt = 1;
+    }
+    MACRO_STOP;
+
     /* end the VIF uploads */
     MACRO_START
     {
@@ -1801,7 +1810,6 @@ RwBool func_00394530(RxPS2AllPipeData *ps2AllPipeData)
         RwUInt128 ltmp;
         u_long tmp, tmp1;
 
-        header->clrCnt = 1; /* Im3D's instance data is new each time (0x003948C8) */
         tmp = ((u_long)(RwUInt32)header->data << 32) | 0x50000000;
         tmp1 = (((u_long)((SkyMaterialNodeData *)ps2AllPipeData->matPvtData)->vuDataSize | 0x02000000) << 32) |
                0x03000000;

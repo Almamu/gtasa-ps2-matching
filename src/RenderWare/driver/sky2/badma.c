@@ -653,8 +653,8 @@ RwBool func_0034F9F0(void)
 
 
 // The SDK's packet reference queue: rwDMAPURefSize slots; when it fills up, half of it is flushed by func_0034D8F8.
-// Near-miss: the game reads rwDMAPURefSize once and keeps it (and a zero-extended copy) across the stores to the
-// queue's head (0x0034FA8C-0x0034FADC); here it's read again after them
+// Half the size is a shift: the game reuses the zero-extended size read for the first test (0x0034FAB0), which a
+// division by 2, signed after the promotion, doesn't
 void func_0034FA68(void *ref)
 {
     D_0066C2F4[D_0066C2FA++] = ref;
@@ -666,7 +666,7 @@ void func_0034FA68(void *ref)
         RwUInt16 saved = D_0066C2FA;
         RwUInt16 newest;
 
-        D_0066C2FA = D_0066C2F8 + rwDMAPURefSize / 2;
+        D_0066C2FA = D_0066C2F8 + (rwDMAPURefSize >> 1);
         if (D_0066C2FA >= rwDMAPURefSize)
             D_0066C2FA -= rwDMAPURefSize;
         newest = D_0066C2FA;

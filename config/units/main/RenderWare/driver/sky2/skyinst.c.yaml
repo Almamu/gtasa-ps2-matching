@@ -8,6 +8,8 @@ matched:
 - SkyIm2DRenderTriangle
 - _rwSkyOverloadPipelines
 - _rwSkyUnOverloadPipelines
+- addCopyVU1Line
+- addCopyVU1Triangle
 - func_00363900
 - func_00364128
 - func_00364840
