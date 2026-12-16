@@ -4,6 +4,7 @@ matched:
 - AddOne__10COcclusionFfffffffffUib
 - FarAwayList__10COcclusion
 - Init__10COcclusionFv
+- IsEntityOccluded__7CEntityFv
 - IsPositionOccluded__10COcclusionF7CVectorf
 - ListWalkThroughFA__10COcclusion
 - NearCamera__9COccluderFv
