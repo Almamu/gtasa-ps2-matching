@@ -1,0 +1,449 @@
+#include <rwcore.h>
+
+/* The image format helpers shared by the drivers (file name invented: the object sits between src/batypehf.c and
+   driver/common/palquant.c, from _rwImageFindAlphaType at 0x00346C28 to 0x0034A2D0, and keeps no RCS id) */
+
+enum
+{
+    imageAlphaOpaque = 1,     /* every pixel's alpha is (nearly) 0xFF */
+    imageAlphaMask = 2,       /* some pixels are (nearly) transparent, none in between */
+    imageAlphaFractional = 3  /* some pixel's alpha is in between (skyconv.c picks 8888 for it) */
+};
+
+RwInt32 _rwImageFindAlphaType(const RwImage *image)
+{
+    RwBool masked = FALSE;
+    const RwInt32 width = image->width;
+    const RwInt32 height = image->height;
+    const RwInt32 stride = image->stride;
+    RwInt32 x, y;
+
+    switch (image->depth)
+    {
+    case 4:
+    case 8:
+    {
+        const RwUInt8 *row = image->cpPixels;
+        const RwRGBA *palette = image->palette;
+
+        for (y = 0; y < height; y++)
+        {
+            const RwUInt8 *pixel = row;
+
+            for (x = 0; x < width; x++)
+            {
+                const RwUInt8 alpha = palette[*pixel].alpha;
+
+                if (alpha < 0xF0)
+                {
+                    if (alpha >= 0x10)
+                        return imageAlphaFractional;
+                    masked = TRUE;
+                }
+                pixel++;
+            }
+            row += stride;
+        }
+        break;
+    }
+    case 32:
+    {
+        const RwUInt8 *row = image->cpPixels;
+
+        for (y = 0; y < height; y++)
+        {
+            const RwRGBA *pixels = (const RwRGBA *)row;
+
+            for (x = 0; x < width; x++)
+            {
+                const RwUInt8 alpha = pixels[x].alpha;
+
+                if (alpha != 0xFF)
+                {
+                    if (alpha >= 0x10)
+                        return imageAlphaFractional;
+                    masked = TRUE;
+                }
+            }
+            row += stride;
+        }
+        break;
+    }
+    }
+
+    if (masked)
+        return imageAlphaMask;
+    return imageAlphaOpaque;
+}
+
+/* An image's pixels in the four pixel formats the drivers convert to: 8888 and 888 as words (alpha in the top byte),
+   4444, 1555 and 565 as halfwords */
+#define RwRGBATo8888(c)                                                                                                \
+    (((RwUInt32)(c)->alpha << 24) | ((RwUInt32)(c)->red << 16) | ((RwUInt32)(c)->green << 8) | (c)->blue)
+#define RwRGBATo888(c) (0xFF000000 | ((RwUInt32)(c)->red << 16) | ((RwUInt32)(c)->green << 8) | (c)->blue)
+#define RwRGBATo4444(c)                                                                                                \
+    ((((RwUInt32)(c)->alpha << 8) & 0xF000) | (((RwUInt32)(c)->red << 4) & 0x0F00) | ((RwUInt32)(c)->green & 0x00F0) | \
+     ((RwUInt32)(c)->blue >> 4))
+#define RwRGBATo1555(c)                                                                                                \
+    ((((RwUInt32)(c)->alpha << 8) & 0x8000) | (((RwUInt32)(c)->red << 7) & 0x7C00) |                                   \
+     (((RwUInt32)(c)->green << 2) & 0x03E0) | ((RwUInt32)(c)->blue >> 3))
+#define RwRGBATo565(c)                                                                                                 \
+    ((((RwUInt32)(c)->red << 8) & 0xF800) | (((RwUInt32)(c)->green << 3) & 0x07E0) | ((RwUInt32)(c)->blue >> 3))
+
+/* The converters from an image (4 or 8 bit palettised, or 32 bit) to a pixel format, a row of dstStride bytes at a
+   time (names invented: nothing in the game calls them) */
+#define IMAGECONVERT(_name, _type, _convert)                                                                           \
+    RwBool _name(RwUInt8 *dst, RwInt32 dstStride, const RwImage *image)                                                \
+    {                                                                                                                  \
+        RwInt32 x, y;                                                                                                  \
+        const RwInt32 width = image->width;                                                                            \
+        const RwInt32 height = image->height;                                                                          \
+        const RwInt32 stride = image->stride;                                                                          \
+        const RwUInt8 *row = image->cpPixels;                                                                          \
+                                                                                                                       \
+        switch (image->depth)                                                                                          \
+        {                                                                                                              \
+        case 4:                                                                                                        \
+        case 8:                                                                                                        \
+        {                                                                                                              \
+            const RwRGBA *palette = image->palette;                                                                    \
+                                                                                                                       \
+            for (y = 0; y < height; y++)                                                                               \
+            {                                                                                                          \
+                const RwUInt8 *src = row;                                                                              \
+                _type *pixel = (_type *)dst;                                                                           \
+                                                                                                                       \
+                for (x = 0; x < width; x++)                                                                            \
+                {                                                                                                      \
+                    const RwRGBA *color = &palette[src[x]];                                                            \
+                                                                                                                       \
+                    pixel[x] = (_type)_convert(color);                                                                 \
+                }                                                                                                      \
+                dst += dstStride;                                                                                      \
+                row += stride;                                                                                         \
+            }                                                                                                          \
+            break;                                                                                                     \
+        }                                                                                                              \
+        case 32:                                                                                                       \
+            for (y = 0; y < height; y++)                                                                               \
+            {                                                                                                          \
+                const RwRGBA *color = (const RwRGBA *)row;                                                             \
+                _type *pixel = (_type *)dst;                                                                           \
+                                                                                                                       \
+                for (x = 0; x < width; x++)                                                                            \
+                {                                                                                                      \
+                    *pixel = (_type)_convert(color);                                                                   \
+                    pixel++;                                                                                           \
+                    color++;                                                                                           \
+                }                                                                                                      \
+                dst += dstStride;                                                                                      \
+                row += stride;                                                                                         \
+            }                                                                                                          \
+            break;                                                                                                     \
+        default:                                                                                                       \
+            return FALSE;                                                                                              \
+        }                                                                                                              \
+                                                                                                                       \
+        return TRUE;                                                                                                   \
+    }
+
+IMAGECONVERT(func_00346F48, RwUInt32, RwRGBATo8888)
+/* Near-miss (252 of 264 instructions): the row loop's three pointers get other registers (#163) */
+IMAGECONVERT(func_003473D0, RwUInt32, RwRGBATo888)
+IMAGECONVERT(func_003477F0, RwUInt16, RwRGBATo4444)
+IMAGECONVERT(func_00347BE0, RwUInt16, RwRGBATo1555)
+IMAGECONVERT(func_00348000, RwUInt16, RwRGBATo565)
+
+/* The average colour of the (1 << shift) by (1 << shift) block of an image's pixels from src, for the mipmap
+   converters below */
+typedef void (*ImageSampleFn)(RwRGBA *color, const RwUInt8 *src, const RwImage *image, RwInt32 shift);
+
+void func_00348478(RwRGBA *color, const RwUInt8 *src, const RwImage *image, RwInt32 shift)
+{
+    const RwRGBA *palette = image->palette;
+    const RwInt32 size = 1 << shift;
+    RwInt32 red, green, blue, alpha;
+    RwInt32 x, y;
+
+    red = green = blue = alpha = 0;
+    for (y = 0; y < size; y++)
+    {
+        const RwUInt8 *in = src;
+
+        for (x = 0; x < size; x++)
+        {
+            const RwRGBA *c = &palette[*in];
+
+            red += c->red;
+            green += c->green;
+            blue += c->blue;
+            alpha += c->alpha;
+            in++;
+        }
+        src += image->stride;
+    }
+
+    shift *= 2;
+    color->red = (RwUInt8)(red >> shift);
+    color->green = (RwUInt8)(green >> shift);
+    color->blue = (RwUInt8)(blue >> shift);
+    color->alpha = (RwUInt8)(alpha >> shift);
+}
+
+void func_003486B0(RwRGBA *color, const RwUInt8 *src, const RwImage *image, RwInt32 shift)
+{
+    const RwInt32 size = 1 << shift;
+    RwInt32 red, green, blue, alpha;
+    RwInt32 x, y;
+
+    red = green = blue = alpha = 0;
+    for (y = 0; y < size; y++)
+    {
+        const RwRGBA *c = (const RwRGBA *)src;
+
+        for (x = 0; x < size; x++)
+        {
+            red += c->red;
+            green += c->green;
+            blue += c->blue;
+            alpha += c->alpha;
+            c++;
+        }
+        src += image->stride;
+    }
+
+    shift *= 2;
+    color->red = (RwUInt8)(red >> shift);
+    color->green = (RwUInt8)(green >> shift);
+    color->blue = (RwUInt8)(blue >> shift);
+    color->alpha = (RwUInt8)(alpha >> shift);
+}
+
+/* The index of the palette entry nearest a colour, weighing the channels 30:59:11 and alpha 50. Draft, not matched
+   yet (#163): the game keeps the weights out of the loop's registers and spills the colour's channels */
+RwInt32 func_003488A0(const RwRGBA *palette, const RwRGBA *color, RwInt32 numColors)
+{
+    RwInt32 best = 0x7FFFFFFF;
+    RwInt32 bestIndex = 0;
+    RwInt32 i;
+
+    for (i = 0; i < numColors; i++)
+    {
+        const RwUInt8 dr = color->red - palette->red;
+        const RwUInt8 dg = color->green - palette->green;
+        const RwUInt8 db = color->blue - palette->blue;
+        const RwUInt8 da = color->alpha - palette->alpha;
+        const RwInt32 distance = dr * dr * 30 + dg * dg * 59 + db * db * 11 + da * da * 50;
+
+        if (distance < best)
+        {
+            best = distance;
+            bestIndex = i;
+        }
+        palette++;
+    }
+
+    return bestIndex;
+}
+
+/* An image's 32 bit pixels set from other formats' (names invented). Drafts, not matched yet (#163): the game's
+   loops keep each pixel's stores in source order, before the pointers move on */
+RwImage *func_00348B38(RwImage *image, const RwUInt8 *src, RwInt32 srcStride)
+{
+    RwInt32 x, y;
+    const RwInt32 stride = image->stride;
+    const RwInt32 height = image->height;
+    const RwInt32 width = image->width;
+    RwUInt8 *row = image->cpPixels;
+
+    for (y = 0; y < height; y++)
+    {
+        const RwUInt32 *in = (const RwUInt32 *)src;
+        RwRGBA *out = (RwRGBA *)row;
+
+        for (x = 0; x < width; x++)
+        {
+            const RwUInt32 pixel = *in;
+
+            out->alpha = (RwUInt8)(pixel >> 16);
+            out->red = (RwUInt8)(pixel >> 8);
+            out->green = (RwUInt8)(pixel >> 8);
+            out->blue = (RwUInt8)pixel;
+            in++;
+            out++;
+        }
+        row += stride;
+        src += srcStride;
+    }
+
+    return image;
+}
+
+RwImage *func_00348CE8(RwImage *image, const RwUInt8 *src, RwInt32 srcStride)
+{
+    const RwInt32 stride = image->stride;
+    const RwInt32 height = image->height;
+    const RwInt32 width = image->width;
+    RwUInt8 *row = image->cpPixels;
+    RwInt32 x, y;
+
+    for (y = 0; y < height; y++)
+    {
+        const RwUInt32 *in = (const RwUInt32 *)src;
+        RwRGBA *out = (RwRGBA *)row;
+
+        for (x = 0; x < width; x++)
+        {
+            const RwUInt32 pixel = *in;
+
+            out->alpha = 0xFF;
+            out->blue = (RwUInt8)pixel;
+            out->green = (RwUInt8)(pixel >> 8);
+            out->red = (RwUInt8)(pixel >> 8);
+            in++;
+            out++;
+        }
+        row += stride;
+        src += srcStride;
+    }
+
+    return image;
+}
+
+RwImage *func_00348E88(RwImage *image, const RwUInt8 *src, RwInt32 srcStride)
+{
+    const RwInt32 stride = image->stride;
+    const RwInt32 height = image->height;
+    const RwInt32 width = image->width;
+    RwUInt8 *row = image->cpPixels;
+    RwInt32 x, y;
+
+    for (y = 0; y < height; y++)
+    {
+        const RwUInt16 *in = (const RwUInt16 *)src;
+        RwRGBA *out = (RwRGBA *)row;
+
+        for (x = 0; x < width; x++)
+        {
+            const RwUInt32 pixel = *in;
+
+            out->alpha = 0;
+            out->blue = (RwUInt8)pixel;
+            out->green = (RwUInt8)(pixel >> 8);
+            out->red = (RwUInt8)(pixel >> 8);
+            in++;
+            out++;
+        }
+        row += stride;
+        src += srcStride;
+    }
+
+    return image;
+}
+
+RwImage *func_00349020(RwImage *image, const RwUInt8 *src, RwInt32 srcStride)
+{
+    const RwInt32 height = image->height;
+    const RwInt32 stride = image->stride;
+    const RwInt32 width = image->width;
+    RwUInt8 *row = image->cpPixels;
+    RwInt32 x, y;
+
+    for (y = 0; y < height; y++)
+    {
+        const RwUInt16 *in = (const RwUInt16 *)src;
+        RwRGBA *out = (RwRGBA *)row;
+
+        for (x = 0; x < width; x++)
+        {
+            const RwUInt32 pixel = *in;
+
+            out->alpha = (pixel & 0x8000) ? 0xFF : 0;
+            out->red = (RwUInt8)((pixel >> 7) & 0xF8);
+            out->green = (RwUInt8)((pixel >> 2) & 0xF8);
+            out->blue = (RwUInt8)(pixel << 3);
+            in++;
+            out++;
+        }
+        row += stride;
+        src += srcStride;
+    }
+
+    return image;
+}
+
+RwImage *func_003492C0(RwImage *image, const RwUInt8 *src, RwInt32 srcStride)
+{
+    const RwInt32 height = image->height;
+    const RwInt32 stride = image->stride;
+    const RwInt32 width = image->width;
+    RwUInt8 *row = image->cpPixels;
+    RwInt32 x, y;
+
+    for (y = 0; y < height; y++)
+    {
+        const RwUInt16 *in = (const RwUInt16 *)src;
+        RwRGBA *out = (RwRGBA *)row;
+
+        for (x = 0; x < width; x++)
+        {
+            const RwUInt32 pixel = *in;
+
+            out->alpha = 0xFF;
+            out->red = (RwUInt8)((pixel >> 8) & 0xF8);
+            out->green = (RwUInt8)((pixel >> 3) & 0xFC);
+            out->blue = (RwUInt8)(pixel << 3);
+            in++;
+            out++;
+        }
+        row += stride;
+        src += srcStride;
+    }
+
+    return image;
+}
+
+/* The samplers by image depth less one (name invented) */
+static ImageSampleFn ImageSamplers[32] = {
+    NULL, NULL, NULL, NULL, NULL, NULL, NULL, func_00348478, NULL, NULL, NULL,
+    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,          NULL, NULL, NULL,
+    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,          NULL, func_003486B0};
+
+/* The mipmap converters: the image reduced by 1 << shift each way, its blocks averaged by the depth's sampler */
+#define IMAGEMIPCONVERT(_name, _type, _convert)                                                                        \
+    RwBool _name(RwUInt8 *dst, RwInt32 dstStride, const RwImage *image, RwInt32 shift)                                 \
+    {                                                                                                                  \
+        RwInt32 x, y;                                                                                                  \
+        const ImageSampleFn sample = ImageSamplers[image->depth - 1];                                                  \
+        const RwInt32 height = image->height >> shift;                                                                 \
+        const RwInt32 width = image->width >> shift;                                                                   \
+        const RwInt32 stride = image->stride << shift;                                                                 \
+        const RwInt32 step = 1 << shift;                                                                               \
+        const RwUInt8 *row = image->cpPixels;                                                                          \
+                                                                                                                       \
+        for (y = 0; y < height; y++)                                                                                   \
+        {                                                                                                              \
+            const RwUInt8 *src = row;                                                                                  \
+            _type *pixel = (_type *)dst;                                                                               \
+                                                                                                                       \
+            for (x = 0; x < width; x++)                                                                                \
+            {                                                                                                          \
+                RwRGBA color;                                                                                          \
+                                                                                                                       \
+                sample(&color, src, image, shift);                                                                     \
+                *pixel = (_type)_convert(&color);                                                                      \
+                src += step;                                                                                           \
+                pixel++;                                                                                               \
+            }                                                                                                          \
+            row += stride;                                                                                             \
+            dst += dstStride;                                                                                          \
+        }                                                                                                              \
+                                                                                                                       \
+        return TRUE;                                                                                                   \
+    }
+
+IMAGEMIPCONVERT(func_003494F8, RwUInt32, RwRGBATo8888)
+IMAGEMIPCONVERT(func_00349830, RwUInt32, RwRGBATo888)
+IMAGEMIPCONVERT(func_00349B48, RwUInt16, RwRGBATo4444)
+IMAGEMIPCONVERT(func_00349D68, RwUInt16, RwRGBATo1555)
+IMAGEMIPCONVERT(func_00349F98, RwUInt16, RwRGBATo565)

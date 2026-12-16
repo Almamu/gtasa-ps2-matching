@@ -4,7 +4,18 @@ flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
 - func_0038FD98
 - func_0038FEB8
+- func_0038FF78
+- func_00390330
+- func_00390600
+- func_003909C0
 - func_00390C98
 - func_00390DF0
 - func_00390F58
 - func_003910D8
+constants:
+  func_0038FF78+0x25c: 0x0064F880
+  func_0038FF78+0x304: 0x0064F8A0
+  func_00390330+0x21c: 0x0064F8C0
+  func_00390600+0x264: 0x0064F8E0
+  func_00390600+0x30c: 0x0064F900
+  func_003909C0+0x224: 0x0064F920
