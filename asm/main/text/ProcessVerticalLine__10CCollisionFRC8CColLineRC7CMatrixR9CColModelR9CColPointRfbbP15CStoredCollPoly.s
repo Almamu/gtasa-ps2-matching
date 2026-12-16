@@ -196,7 +196,7 @@ glabel ProcessVerticalLine__10CCollisionFRC8CColLineRC7CMatrixR9CColModelR9CColP
     /* 2316C 00122FEC 2D408002 */  daddu      $t0, $s4, $zero
     /* 23170 00122FF0 3C02A927 */  addiu      $t1, $sp, 0x23C
     /* 23174 00122FF4 E000AA27 */  addiu      $t2, $sp, 0xE0
-    /* 23178 00122FF8 BC89040C */  jal        func_001226F0
+    /* 23178 00122FF8 BC89040C */  jal        ProcessVerticalLineTriangles__10CCollisionFRC8CColLineP14CCollisionDataiiR9CColPointRfP15CStoredCollPoly
     /* 2317C 00122FFC 01004724 */   addiu     $a3, $v0, 0x1
   .L00123000:
     /* 23180 00123000 01001026 */  addiu      $s0, $s0, 0x1
@@ -228,7 +228,7 @@ glabel ProcessVerticalLine__10CCollisionFRC8CColLineRC7CMatrixR9CColModelR9CColP
     /* 231D8 00123058 2D300000 */  daddu      $a2, $zero, $zero
     /* 231DC 0012305C 2D408002 */  daddu      $t0, $s4, $zero
     /* 231E0 00123060 3C02A927 */  addiu      $t1, $sp, 0x23C
-    /* 231E4 00123064 BC89040C */  jal        func_001226F0
+    /* 231E4 00123064 BC89040C */  jal        ProcessVerticalLineTriangles__10CCollisionFRC8CColLineP14CCollisionDataiiR9CColPointRfP15CStoredCollPoly
     /* 231E8 00123068 E000AA27 */   addiu     $t2, $sp, 0xE0
     /* 231EC 0012306C 00000000 */  nop
   .L00123070:

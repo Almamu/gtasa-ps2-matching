@@ -698,7 +698,7 @@ glabel ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModel
     /* 24500 00124380 21204300 */  addu       $a0, $v0, $v1
     /* 24504 00124384 2001A28F */  lw         $v0, 0x120($sp)
     /* 24508 00124388 60090324 */  addiu      $v1, $zero, 0x960
-    /* 2450C 0012438C DC8D040C */  jal        func_00123770
+    /* 2450C 0012438C DC8D040C */  jal        TestSphereTriangles__FPiRC9CVuVectorPC16CompressedVectorPC12CColTrianglePC17CColTrianglePlaneiii
     /* 24510 00124390 23586200 */   subu      $t3, $v1, $v0
     /* 24514 00124394 2001A38F */  lw         $v1, 0x120($sp)
     /* 24518 00124398 21186200 */  addu       $v1, $v1, $v0
@@ -738,7 +738,7 @@ glabel ProcessColModels__10CCollisionFRC7CMatrixR9CColModelRC7CMatrixR9CColModel
     /* 2458C 0012440C 4001A88F */  lw         $t0, 0x140($sp)
     /* 24590 00124410 D003A527 */  addiu      $a1, $sp, 0x3D0
     /* 24594 00124414 2D480000 */  daddu      $t1, $zero, $zero
-    /* 24598 00124418 DC8D040C */  jal        func_00123770
+    /* 24598 00124418 DC8D040C */  jal        TestSphereTriangles__FPiRC9CVuVectorPC16CompressedVectorPC12CColTrianglePC17CColTrianglePlaneiii
     /* 2459C 0012441C 60090B24 */   addiu     $t3, $zero, 0x960
     /* 245A0 00124420 2001A2AF */  sw         $v0, 0x120($sp)
     /* 245A4 00124424 00000000 */  nop

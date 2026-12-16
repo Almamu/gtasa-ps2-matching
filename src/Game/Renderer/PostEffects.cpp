@@ -2088,8 +2088,7 @@ void CPostEffects::Grain(int32 strengthMask, bool update)
 
 // The PS2's ripple: the gallery copied into the depth buffer at half brightness in 32-pixel-wide sprites, then drawn
 // back as a triangle strip of rows yoffset apart, each row's U shifted by a sine wave, blended in by strength. Not
-// matched yet (0x0051AC90): the original keeps two induction variables for the rows' V and Y, and schedules the
-// setup registers differently
+// matched yet (0x0051AC90, 470/476): the last row's V and Y take each other's registers
 void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, int32 strength, float speed, float freq)
 {
     RwInt32 width, format, depthFormat;
@@ -2121,7 +2120,8 @@ void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, in
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(0, 2, 2, 2, 0x80));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 1, 0, 1, 0, 1, 0, 0));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(127, 127, 127, 0, 0));
-    for (RwInt32 i = 0; i < width >> 5; i++)
+    const RwInt32 numStrips = width >> 5;
+    for (RwInt32 i = 0; i < numStrips; i++)
     {
         RwInt32 x = i * 32;
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(x * 16, 8));
@@ -2140,16 +2140,15 @@ void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, in
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(col.red, col.green, col.blue, strength, 0));
 
     RwInt32 y;
-    RwInt32 row = 0;
+    RwInt32 screenY = 0;
     float xofs;
-    for (y = 0; y < DEFAULT_SCREEN_HEIGHT; y += yoffset, row++)
+    for (y = 0; y < DEFAULT_SCREEN_HEIGHT; y += yoffset, screenY += (RwInt32)yoffset)
     {
-        RwInt32 screenY = row * (RwInt32)yoffset * 16;
         xofs = xoffset * CMaths::Sin(y * freq + speed * CTimer::GetTimeInMilliseconds());
-        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV((RwInt32)(xoffset + xofs) * 16 + 8, screenY + 8));
-        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, screenY, 0));
-        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV((RwInt32)(width + xofs - xoffset) * 16 + 8, screenY + 8));
-        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(width * 16, screenY, 0));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV((RwInt32)(xoffset + xofs) * 16 + 8, screenY * 16 + 8));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, screenY * 16, 0));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV((RwInt32)(width + xofs - xoffset) * 16 + 8, screenY * 16 + 8));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(width * 16, screenY * 16, 0));
     }
 
     // the last row's offset isn't scaled by xoffset, as on the PC

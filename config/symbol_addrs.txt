@@ -1889,6 +1889,8 @@ FindPS2PipelineRegistration = 0x003C1E48; // type:func
 
 // The sphere cast's triangle test (called from SphereCastVsEntity and SphereCastVsCaches).
 SphereCastVersusVsPoly__10CCollisionFP10CColSphereP10CColSphereP12CColTriangleP17CColTrianglePlaneP16CompressedVector = 0x00128BF0; // type:func
+ProcessVerticalLineTriangles__10CCollisionFRC8CColLineP14CCollisionDataiiR9CColPointRfP15CStoredCollPoly = 0x001226F0; // type:func (invented name)
+TestSphereTriangles__FPiRC9CVuVectorPC16CompressedVectorPC12CColTrianglePC17CColTrianglePlaneiii = 0x00123770; // type:func (invented name)
 
 // Script commands 400 to 499 (script2.cpp): its switch tests 0x1F3 (COMMAND_IS_CAR_IN_AIR_PROPER) down to 0x190.
 ProcessCommands400To499__14CRunningScriptFi = 0x00318A00; // type:func

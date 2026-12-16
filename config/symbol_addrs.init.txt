@@ -5,3 +5,6 @@ CreatePipe__19CVehiclePipelinePS2Fv = 0x0089D840; // type:func (invented name)
 RxPS2AllDefaultAtomicSetup = 0x00392368; // type:func (invented name)
 
 CreateVehicleEnvMapMaterialPipelines__FPP10RxPipelinePP10RxPipeline = 0x0089D100; // type:func (invented name)
+Load__18FxInterpInfoU255_cFi = 0x0089B470; // type:func
+Load__16FxInterpInfo32_cFi = 0x0089B6B0; // type:func
+Load__17FxInterpInfo255_cFi = 0x0089B8F0; // type:func

@@ -1900,9 +1900,9 @@ bool CCollision::ProcessLineOfSight(const CColLine &line, const CMatrix &mat, CC
 }
 
 // The PS2's (1226f0): ProcessLineTriangles' loop with no surface checks, each hit also storing the triangle's vertices
-// in the poly for IsStoredPolyStillValidVerticalLine. Real name unknown. NONMATCHING: ahead of the loop the game
-// works out the first plane's address again (sll, 1227b4) where ours reuses the triangle's start * 8, as in
-// TestSphereTriangles
+// in the poly for IsStoredPolyStillValidVerticalLine. Real name unknown. NONMATCHING (280 of 399): ahead of the loop
+// and in it the game works out the plane's address again (sll, 1227b4, 1228b4) where ours reuses the triangle's
+// i * 8, as in TestSphereTriangles; the value kept takes one more saved register ($s7, a frame 0x10 bigger)
 void CCollision::ProcessVerticalLineTriangles(const CColLine &line, CCollisionData *pColData, int32 start, int32 end,
                                               CColPoint &colPoint, float &fCollisionRatio,
                                               CStoredCollPoly *pStoredPoly)
@@ -1913,13 +1913,13 @@ void CCollision::ProcessVerticalLineTriangles(const CColLine &line, CCollisionDa
     RwUInt128 aQuads[4];
     CColTriangle *pTriangle = &aTriangles[start];
     CColTriangle *pLastTriangle;
-    int32 i = start;
+    int32 i;
 
-    LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, *pTriangle, aPlanes[i]);
+    LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, *pTriangle, aPlanes[start]);
     StartLineTriangleTest(line, aQuads);
     pLastTriangle = pTriangle;
 
-    for (i++; i < end; i++)
+    for (i = start + 1; i < end; i++)
     {
         pTriangle = &aTriangles[i];
         LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, *pTriangle, aPlanes[i]);
@@ -2255,8 +2255,9 @@ bool CCollision::IsStoredPolyStillValidVerticalLine(const CVector &vecStart, flo
 // The PS2's (123770), ProcessColModels' sphere-triangle loop: VU0's sphere-triangle microprogram (as in
 // TestSphereTriangle) on the triangles from start up to end, each loaded while VU0 tests the one before; each hit
 // writes the triangle's three vertex indices and its own index, up to max words. Returns the words written. Real name
-// unknown. NONMATCHING: the loop matches; before it, the game works out the first plane's address from its own copy
-// of start (sll again, 123814) where ours reuses the triangle's start * 8, which changes the registers up to the loop
+// unknown. NONMATCHING (145 of 154): the loop matches; before it, the game works out the first plane's address from
+// its own copy of start (sll again, 123814) where ours reuses the triangle's start * 8, and clears n ahead of the
+// vertex indices' arithmetic (123798) where ours clears it after the plane's load
 int32 TestSphereTriangles(int32 *pOut, const CVuVector &sphere, const CollisionVector *aVectors,
                           const CColTriangle *aTriangles, const CColTrianglePlane *aPlanes, int32 start, int32 end,
                           int32 max)
@@ -2264,12 +2265,13 @@ int32 TestSphereTriangles(int32 *pOut, const CVuVector &sphere, const CollisionV
     RwUInt128 aQuads[4];
     const CColTriangle *pTriangle = &aTriangles[start];
     const CColTriangle *pLast;
-    int32 n = 0;
-    int32 i = start;
+    int32 n;
+    int32 i;
 
-    LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, *pTriangle, aPlanes[i]);
+    LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, *pTriangle, aPlanes[start]);
+    n = 0;
     StartSphereTriangleTest(sphere, aQuads);
-    for (i++; i < end; i++)
+    for (i = start + 1; i < end; i++)
     {
         pLast = pTriangle;
         pTriangle++;
