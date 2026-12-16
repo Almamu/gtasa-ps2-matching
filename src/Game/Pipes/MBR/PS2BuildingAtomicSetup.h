@@ -34,7 +34,7 @@ extern RwInt32 D_0066C3EC;
 extern RwInt32 meshCacheGeometryOffset;
 extern RwUInt8 D_00667AC0;
 extern "C" RwMeshCache **func_0038FD98(RwMeshCache **cache, RwInt32 numMeshes);
-extern "C" const RwSphere *func_00377A48(RpAtomic *atomic);
+extern "C" const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic);
 
 static inline RwMeshCache **GetBuildingMeshCache(RwMeshCache **cache, RpGeometry *geometry)
 {
@@ -49,7 +49,7 @@ static inline RwMeshCache **GetBuildingMeshCache(RwMeshCache **cache, RpGeometry
 static inline void SetBuildingAtomicClipMode(RpAtomic *atomic, RwInt32 *clipMode)
 {
     *clipMode = 2;
-    const RwSphere *sphere = func_00377A48(atomic);
+    const RwSphere *sphere = RpAtomicGetWorldBoundingSphere(atomic);
     // The Sky camera extension stores six clipping planes from offset 0x60 (0x004BFA98).
     const RwFrustumPlane *plane = reinterpret_cast<const RwFrustumPlane *>(
         static_cast<const RwUInt8 *>(RWSRCGLOBAL(curCamera)) + D_0066C30C + 0x60);
