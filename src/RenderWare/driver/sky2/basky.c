@@ -1118,9 +1118,10 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * level's base block and buffer width (MIPTBP), the texel offset of the levels that share a buffer with the one before,
  * the palette's block and the texture's size in words. Levels too small for a page are packed beside or below the
  * last one, or in the space left beside earlier ones.
- * TODO(#1121): draft, the same flow (opcodes 1104 of 1215 in sequence; 1195 instructions). Left: register allocation
+ * TODO(#1121): draft, the same flow (368/1215 in place, opcodes 1151 in sequence; 1223 instructions, with the unit's
+ * -fmove-all-movables, which gives the frame's size and its first 368 instructions). Left: register allocation
  * (the level count in $t4, the level index's byte offset in $fp, the first loop's free-slot count in $fp and the
- * free-space column pointer and (u_long)(pageWidth >> 6) hoisted to the stack, 16 bytes more frame), so the narrow
+ * free-space column pointer and (u_long)(pageWidth >> 6) on the stack, other spill slots), so the narrow
  * level's "beside" block (0x003526CC) is merged whole with the small level's instead of sharing its tail, and the
  * swizzle cases cross-jump differently; the level placed below the last adds its height under a movn on blockHeight
  * (0x00352AC8). */
@@ -2699,10 +2700,13 @@ extern sceGsStoreImage D_0082A800; /* the read back's GS store image packet */
 
 /* rwSTANDARDRASTERLOCK (name inferred): a camera raster or camera texture is read back from GS memory; a texture's
  * pixels are those of the mip level asked for, untwiddled from the GS's 8 and 4 bit order unless locked raw.
- * TODO(#1121): near-miss (554 instructions to the original's 556, the same flow). Left: register allocation (the
- * game has the raster in $s1, the mip level in $s2 and the raw flag in $s4, and keeps the store image's -1 in $fp,
- * 0x00356A34), the camera's FRAME_1 fields, which it masks and then shifts arithmetically (0x00356A50: gcc folds
- * "(x & 0x3F0000) >> 16" into a logical shift and a mask in every form tried), and the order of the mip loops' loads. */
+ * TODO(#1121): near-miss (558 instructions to the original's 556, the same flow; 129/556 in place). The unit's
+ * -fmove-all-movables gives the camera's FRAME_1 masks (0x00356A50: the constants are hoisted and rematerialised
+ * by reload, so combine never folds the mask and shift) and the store image's -1 in $fp (0x00356A34). Left: register
+ * allocation (the game has the raster in $s1, the mip level and numRows in $s2, the extension in $s3, the raw flag in
+ * $s4 and the read flag in $s0; here the first read back's numRows outranks the raster), and the Z buffer case's
+ * error, which the game builds from the raster type's register in the switch's branch-likely slot (0x003568E0).
+ * Making SkyRasterReadBack a static inline function gives both, but evaluates its arguments before the loop. */
 RwBool _rwSkyRasterLock(void *pixelsIn, void *rasterIn, RwInt32 accessMode)
 {
     RwUInt8 **pixels = (RwUInt8 **)pixelsIn;

@@ -889,9 +889,10 @@ typedef union
 // by level through upload chains (kept with the raster when its pixels are, func_00366BB0) or copied row by row
 // (name invented). The copy loops are unrolled (-funroll-loops, 0x00367668); the palette's copies load their
 // quadwords before storing them (0x00367860).
-// TODO(#1121): draft (572 instructions to the original's 580, the same flow; opcodes 493 in sequence). Left: register
-// allocation: the game keeps the raster in $fp and the levels' upload chain pointers on the stack (0x00367AF0), ours
-// spills the raster; the prebuilt chain's loop schedule (the game keeps its pointer increments after the copies).
+// TODO(#1121): draft (579 instructions to the original's 580, the same flow; opcodes 502 in sequence, with the unit's
+// -fmove-all-movables). Left: register allocation: the game keeps the raster in $fp and the levels' upload chain
+// pointers on the stack (0x00367AF0), ours spills the raster; the prebuilt chain's loop schedule (the game keeps its
+// pointer increments and the unrolled loop's counter after the copies, 0x003676B8).
 extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
