@@ -359,7 +359,7 @@ extern "C" RwBool SkyNativeTextureGetSize(void *sizeOut, void *textureIn, RwInt3
 
 extern "C" RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 extern "C" const RwChar *_rwStringStreamWrite(const RwChar *string, RwStream *stream);
-extern "C" RwRaster *func_00357340(RwStream *stream, RwRaster *raster, RwUInt32 size);
+extern "C" RwRaster *writeTEXToStream(RwStream *stream, RwRaster *raster, RwUInt32 size);
 
 struct SkyNativeTextureHeader
 {
@@ -393,7 +393,7 @@ extern "C" RwBool SkyNativeTextureWrite(void *streamIn, void *textureIn, RwInt32
     if (!func_00332E50(stream, rwID_STRUCT, rasterSize, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD))
         return FALSE;
 
-    return func_00357340(stream, raster, rasterSize) != NULL;
+    return writeTEXToStream(stream, raster, rasterSize) != NULL;
 }
 
 enum

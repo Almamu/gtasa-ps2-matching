@@ -37,6 +37,7 @@ extern RwInt32 D_00667AD8;
 extern RwInt32 D_00667ADC;
 
 #define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
+#define ADD_TO_LOCAL_PKT(_q) MACRO_START { *pkt++ = (_q); } MACRO_STOP
 #define ADD_TO_PKT(_q) MACRO_START { *D_0066C270++ = (_q); } MACRO_STOP
 
 extern void func_00364128(void);
@@ -85,6 +86,135 @@ RwBool func_00363900(RwInt32 kind, RwInt32 numQwords, RwBool clip, RwInt32 primT
         ADD_TO_PKT(ltmp);
         D_00667AC4 = code;
     }
+
+    return TRUE;
+}
+
+extern RwUInt128 D_00600FA0;
+extern RwUInt128 D_00601000;
+extern RwUInt128 D_00601050;
+extern RwUInt128 D_00601060;
+extern RwUInt128 D_00601070;
+extern RwUInt128 D_00601080;
+extern RwUInt128 D_00601090;
+extern RwUInt128 D_006010A0;
+
+#define V3D_TO_PKT(_v)                                                                                         \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        const RwV3d *_p = (_v); \
+        tmp = *(const RwUInt32 *)&_p->x | ((u_long)*(const RwUInt32 *)&_p->y << 32); \
+        tmp1 = *(const RwUInt32 *)&_p->z | ((u_long)*(const RwUInt32 *)&_p->z << 32); \
+        MAKE128(ltmp, tmp1, tmp);                                                                                      \
+        ADD_TO_LOCAL_PKT(ltmp);                                                                                        \
+    }                                                                                                                  \
+    MACRO_STOP
+
+/* Opens a VU1 batch with a matrix (name invented): as openVU1, with the matrix's rows, the qwords at 0x00601050 and
+ * numQwords qwords of data in the batch header; no caller in the game.
+ * Near miss: the game tests the code against the last one sent before testing it for NULL with a branch (0x00363AE4,
+ * here a movn), keeps code in $s2 and data in $s3 (swapped here) and loads the matrix rows' words into other
+ * registers (0x00363B7C-0x00363BF8) */
+RwBool func_00363AB0(RwInt32 primType, const void *code, const RwMatrix *matrix, const RwUInt128 *data,
+                     RwUInt32 numQwords)
+{
+    RwUInt128 *pkt;
+    RwUInt128 ltmp;
+    u_long tmp, tmp1;
+
+    func_0034E968(0, D_00667AC4 != code && code ? numQwords + 20 : numQwords + 19);
+    pkt = D_0066C270;
+
+    ADD_TO_LOCAL_PKT(D_00600F70);
+    tmp = 0x11000000L;
+    MAKE128(ltmp, tmp, tmp);
+    ADD_TO_LOCAL_PKT(ltmp);
+    tmp = 0x1000000DL;
+    tmp1 = 0x6C0D03F001000404L;
+    MAKE128(ltmp, tmp1, tmp);
+    ADD_TO_LOCAL_PKT(ltmp);
+    V3D_TO_PKT(&matrix->right);
+    V3D_TO_PKT(&matrix->up);
+    V3D_TO_PKT(&matrix->at);
+    V3D_TO_PKT(&matrix->pos);
+    ADD_TO_LOCAL_PKT(D_00601050);
+    ADD_TO_LOCAL_PKT(D_00601060);
+    ADD_TO_LOCAL_PKT(D_00601070);
+    ADD_TO_LOCAL_PKT(D_00601080);
+    ADD_TO_LOCAL_PKT(D_00601090);
+    ADD_TO_LOCAL_PKT(D_006010A0);
+    ((RwUInt32 *)&D_00600F90)[1] = (((RwUInt32 *)&D_00600F90)[1] & 0xFC007FFF) |
+                                   ((RwInt32)((skyPrim_State | (RwUInt32)primType) & 0x7FF) << 15);
+    D_00600FA0 = D_00600F90;
+    ADD_TO_LOCAL_PKT(D_00600FA0);
+    ADD_TO_LOCAL_PKT(D_00601000);
+    ADD_TO_LOCAL_PKT(D_00601000);
+    ADD_TO_LOCAL_PKT(D_00600F70);
+    ADD_TO_LOCAL_PKT(D_006010B0);
+    while (numQwords--)
+        ADD_TO_LOCAL_PKT(*data++);
+    if (code && D_00667AC4 != code)
+    {
+        tmp = ((u_long)(RwUInt32)code << 32) | 0x50000000;
+        MAKE128(ltmp, 0L, tmp);
+        ADD_TO_LOCAL_PKT(ltmp);
+        D_00667AC4 = code;
+    }
+    D_0066C270 = pkt;
+
+    return TRUE;
+}
+
+extern RwUInt128 D_006010C0;
+
+/* Opens a VU1 batch for the PS2All atomic pipeline's lights (name invented; ps2allatomic.c calls it with the lighting
+ * packet): the matrix's rows (when there is one), the qwords at 0x00601070 and numQwords qwords of data.
+ * Near miss: the game keeps the header qword count in $s1 and reuses $s0 for the tags' high words (0x00363E44-
+ * 0x00363EEC); the saved registers are allocated in another order here */
+RwBool func_00363E38(const RwMatrix *matrix, const RwUInt128 *data, RwUInt32 numQwords)
+{
+    RwUInt128 *pkt;
+    RwUInt128 ltmp;
+    u_long tmp, tmp1;
+    RwUInt32 numHeader = 6;
+    RwUInt32 addr = 0x3F0;
+    RwUInt32 size;
+
+    if (!matrix)
+    {
+        numHeader = 0;
+        addr = 0x3F6;
+    }
+    numHeader += 4;
+    size = numQwords + 2 + numHeader;
+    func_0034E968(0, size + 3);
+    pkt = D_0066C270;
+
+    tmp = (u_long)((size + 1) | 0x10000000);
+    MAKE128(ltmp, 0L, tmp);
+    ADD_TO_LOCAL_PKT(ltmp);
+    ADD_TO_LOCAL_PKT(D_006010C0);
+    tmp1 = ((u_long)((numHeader << 16) | addr | 0x6C000000) << 32) | 0x01000404L;
+    MAKE128(ltmp, tmp1, 0L);
+    ADD_TO_LOCAL_PKT(ltmp);
+    if (matrix)
+    {
+        V3D_TO_PKT(&matrix->right);
+        V3D_TO_PKT(&matrix->up);
+        V3D_TO_PKT(&matrix->at);
+        V3D_TO_PKT(&matrix->pos);
+        ltmp = 0;
+        ADD_TO_LOCAL_PKT(ltmp);
+        ADD_TO_LOCAL_PKT(ltmp);
+    }
+    ADD_TO_LOCAL_PKT(D_00601070);
+    ADD_TO_LOCAL_PKT(D_00601080);
+    ADD_TO_LOCAL_PKT(D_00601090);
+    ADD_TO_LOCAL_PKT(D_006010A0);
+    ADD_TO_LOCAL_PKT(D_006010B0);
+    while (numQwords--)
+        ADD_TO_LOCAL_PKT(*data++);
+    D_0066C270 = pkt;
 
     return TRUE;
 }
@@ -188,21 +318,19 @@ extern const RwUInt128 D_00600F40;
 
 /* SkyAddCopyVU1PrimFuncArray's line list (name invented): sends the lines in batches of up to D_00667AD8, each batch in
  * chunks of up to 16 lines behind their GIF tag; the first chunk ends with D_00600FE0, the others with D_00600F40.
- * Near miss (218/227 words, with -funroll-loops -freduce-all-givs -fmove-all-movables, which its unrolled copy loop
- * shows the unit was built with; this unit's flags don't have them yet): the game schedules the batch's minimum among
- * openVU1's argument loads (0x00364B60-0x00364B84) and tests the line count first. */
+ * Its copy loop is unrolled by two (0x00364A08), as 0x00363AB0's and 0x00363E38's are by four: the unit is built
+ * with -funroll-loops -freduce-all-givs -fmove-all-movables. */
 void func_00364840(const SkyDispatchModel *model, const void *data, RwIm2DVertex *verts, RwInt32 numVerts)
 {
     RwUInt32 numLines = (RwUInt32)numVerts >> 1;
 
     for (;;)
     {
-        RwUInt32 batch = D_00667AD8;
+        RwUInt32 batch;
         RwUInt128 endQW;
 
-        if (batch >= numLines)
-            batch = numLines;
-        if (!numLines || !model->openVU1(3, 8, batch, 1, model->lineCode, data))
+        if (!numLines ||
+            !model->openVU1(3, 8, batch = ((batch = D_00667AD8) < numLines ? batch : numLines), 1, model->lineCode, data))
             batch = 0;
         if (!batch)
             break;
@@ -238,6 +366,544 @@ void func_00364840(const SkyDispatchModel *model, const void *data, RwIm2DVertex
                 ADD_TO_PKT(((RwUInt128 *)vert2)[2]);
                 ADD_TO_PKT(((RwUInt128 *)vert2)[3]);
                 verts += 2;
+            }
+            ADD_TO_PKT(endQW);
+            endQW = D_00600F40;
+        } while (batch);
+        func_00364128();
+    }
+}
+
+/* SkyAddCopyVU1PrimFuncArray's polyline (name invented): as the line list, each line from a vertex to the next */
+void func_00364BD0(const SkyDispatchModel *model, const void *data, RwIm2DVertex *verts, RwInt32 numVerts)
+{
+    RwUInt32 numLines = numVerts - 1;
+
+    for (;;)
+    {
+        RwUInt32 batch;
+        RwUInt128 endQW;
+
+        if (!numLines ||
+            !model->openVU1(3, 8, batch = ((batch = D_00667AD8) < numLines ? batch : numLines), 1, model->lineCode, data))
+            batch = 0;
+        if (!batch)
+            break;
+
+        endQW = D_00600FE0;
+        numLines -= batch;
+        do
+        {
+            RwUInt32 n = batch < 17 ? batch : 16;
+            RwUInt128 ltmp;
+            u_long tmp, tmp1;
+
+            tmp = (u_long)(n << 3) + 2 | 0x10000000;
+            tmp1 = (u_long)(n | 0x04000000) | ((u_long)0x01000404 << 32);
+            MAKE128(ltmp, tmp1, tmp);
+            batch -= n;
+            ADD_TO_PKT(ltmp);
+            tmp1 = (u_long)((n << 19) | 0x7C008000) << 32;
+            tmp = 0xC000C00020000000L;
+            MAKE128(ltmp, tmp1, tmp);
+            ADD_TO_PKT(ltmp);
+            while (n--)
+            {
+                RwIm2DVertex *vert1 = &verts[0];
+                RwIm2DVertex *vert2 = &verts[1];
+
+                ADD_TO_PKT(((RwUInt128 *)vert1)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[3]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[3]);
+                verts++;
+            }
+            ADD_TO_PKT(endQW);
+            endQW = D_00600F40;
+        } while (batch);
+        func_00364128();
+    }
+}
+
+/* SkyAddCopyVU1PrimFuncArray's triangle list (name invented): as the line list, with D_00667ADC triangles a batch */
+void func_00364F68(const SkyDispatchModel *model, const void *data, RwIm2DVertex *verts, RwInt32 numVerts)
+{
+    RwUInt32 numTris = (RwUInt32)numVerts / 3;
+
+    for (;;)
+    {
+        RwUInt32 batch;
+        RwUInt128 endQW;
+
+        if (!numTris ||
+            !model->openVU1(3, 12, batch = ((batch = D_00667ADC) < numTris ? batch : numTris), 5, model->triangleCode, data))
+            batch = 0;
+        if (!batch)
+            break;
+
+        endQW = D_00600FE0;
+        numTris -= batch;
+        do
+        {
+            RwUInt32 n = batch < 17 ? batch : 16;
+            RwUInt128 ltmp;
+            u_long tmp, tmp1;
+
+            tmp = (u_long)(n * 12) + 2 | 0x10000000;
+            tmp1 = (u_long)(n | 0x04000000) | ((u_long)0x01000404 << 32);
+            MAKE128(ltmp, tmp1, tmp);
+            batch -= n;
+            ADD_TO_PKT(ltmp);
+            tmp1 = (u_long)(((n * 12) << 16) | 0x7C008000) << 32;
+            tmp = 0xC000C00020000000L;
+            MAKE128(ltmp, tmp1, tmp);
+            ADD_TO_PKT(ltmp);
+            while (n--)
+            {
+                RwIm2DVertex *vert1 = &verts[0];
+                RwIm2DVertex *vert2 = &verts[1];
+                RwIm2DVertex *vert3 = &verts[2];
+
+                ADD_TO_PKT(((RwUInt128 *)vert1)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[3]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[3]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[3]);
+                verts += 3;
+            }
+            ADD_TO_PKT(endQW);
+            endQW = D_00600F40;
+        } while (batch);
+        func_00364128();
+    }
+}
+
+/* SkyAddCopyVU1PrimFuncArray's triangle strip (name invented): as the triangle list, each triangle from a vertex and
+ * the next two, those two swapped every other triangle to keep the winding.
+ * Near miss (156/171 words): the game gives the copy loop's count $t1 and the vertex pointer's copy $t0 (swapped here,
+ * 0x00365288-0x003653FC); the indexed version (0x00366148), written the same way, matches */
+void func_003651F0(const SkyDispatchModel *model, const void *data, RwIm2DVertex *verts, RwInt32 numVerts)
+{
+    RwUInt32 numTris = (RwUInt32)numVerts < 3 ? 0 : numVerts - 2;
+    RwUInt32 flip = 1;
+
+    for (;;)
+    {
+        RwUInt32 batch;
+        RwUInt128 endQW;
+
+        if (!numTris ||
+            !model->openVU1(3, 12, batch = ((batch = D_00667ADC) < numTris ? batch : numTris), 5, model->triangleCode, data))
+            batch = 0;
+        if (!batch)
+            break;
+
+        endQW = D_00600FE0;
+        numTris -= batch;
+        do
+        {
+            RwUInt32 n = batch < 17 ? batch : 16;
+            RwUInt128 ltmp;
+            u_long tmp, tmp1;
+
+            tmp = (u_long)(n * 12) + 2 | 0x10000000;
+            tmp1 = (u_long)(n | 0x04000000) | ((u_long)0x01000404 << 32);
+            MAKE128(ltmp, tmp1, tmp);
+            batch -= n;
+            ADD_TO_PKT(ltmp);
+            tmp1 = (u_long)(((n * 12) << 16) | 0x7C008000) << 32;
+            tmp = 0xC000C00020000000L;
+            MAKE128(ltmp, tmp1, tmp);
+            ADD_TO_PKT(ltmp);
+            while (n--)
+            {
+                RwIm2DVertex *vert1 = &verts[0];
+                RwIm2DVertex *vert2 = &verts[flip];
+                RwIm2DVertex *vert3 = &verts[flip ^ 3];
+
+                ADD_TO_PKT(((RwUInt128 *)vert1)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[3]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[3]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[3]);
+                verts++;
+                flip ^= 3;
+            }
+            ADD_TO_PKT(endQW);
+            endQW = D_00600F40;
+        } while (batch);
+        func_00364128();
+    }
+}
+
+/* SkyAddCopyVU1PrimFuncArray's triangle fan (name invented): as the triangle list, each triangle from the first vertex
+ * and the next two */
+void func_003654A0(const SkyDispatchModel *model, const void *data, RwIm2DVertex *verts, RwInt32 numVerts)
+{
+    RwUInt32 numTris = (RwUInt32)numVerts < 3 ? 0 : numVerts - 2;
+    RwIm2DVertex *centre = verts;
+
+    for (;;)
+    {
+        RwUInt32 batch;
+        RwUInt128 endQW;
+
+        if (!numTris ||
+            !model->openVU1(3, 12, batch = ((batch = D_00667ADC) < numTris ? batch : numTris), 5, model->triangleCode, data))
+            batch = 0;
+        if (!batch)
+            break;
+
+        endQW = D_00600FE0;
+        numTris -= batch;
+        do
+        {
+            RwUInt32 n = batch < 17 ? batch : 16;
+            RwUInt128 ltmp;
+            u_long tmp, tmp1;
+
+            tmp = (u_long)(n * 12) + 2 | 0x10000000;
+            tmp1 = (u_long)(n | 0x04000000) | ((u_long)0x01000404 << 32);
+            MAKE128(ltmp, tmp1, tmp);
+            batch -= n;
+            ADD_TO_PKT(ltmp);
+            tmp1 = (u_long)(((n * 12) << 16) | 0x7C008000) << 32;
+            tmp = 0xC000C00020000000L;
+            MAKE128(ltmp, tmp1, tmp);
+            ADD_TO_PKT(ltmp);
+            while (n--)
+            {
+                RwIm2DVertex *vert2 = &verts[1];
+                RwIm2DVertex *vert3 = &verts[2];
+
+                ADD_TO_PKT(((RwUInt128 *)centre)[0]);
+                ADD_TO_PKT(((RwUInt128 *)centre)[1]);
+                ADD_TO_PKT(((RwUInt128 *)centre)[2]);
+                ADD_TO_PKT(((RwUInt128 *)centre)[3]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[3]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[3]);
+                verts++;
+            }
+            ADD_TO_PKT(endQW);
+            endQW = D_00600F40;
+        } while (batch);
+        func_00364128();
+    }
+}
+
+/* SkyAddCopyVU1IndPrimFuncArray's line list (name invented): as the non-indexed one, its vertices by index */
+void func_00365728(const SkyDispatchModel *model, const void *data, RwIm2DVertex *verts, RwImVertexIndex *indices,
+                   RwInt32 numIndices)
+{
+    RwUInt32 numLines = (RwUInt32)numIndices >> 1;
+
+    for (;;)
+    {
+        RwUInt32 batch;
+        RwUInt128 endQW;
+
+        if (!numLines ||
+            !model->openVU1(3, 8, batch = ((batch = D_00667AD8) < numLines ? batch : numLines), 1, model->lineCode, data))
+            batch = 0;
+        if (!batch)
+            break;
+
+        endQW = D_00600FE0;
+        numLines -= batch;
+        do
+        {
+            RwUInt32 n = batch < 17 ? batch : 16;
+            RwUInt128 ltmp;
+            u_long tmp, tmp1;
+
+            tmp = (u_long)(n << 3) + 2 | 0x10000000;
+            tmp1 = (u_long)(n | 0x04000000) | ((u_long)0x01000404 << 32);
+            MAKE128(ltmp, tmp1, tmp);
+            batch -= n;
+            ADD_TO_PKT(ltmp);
+            tmp1 = (u_long)((n << 19) | 0x7C008000) << 32;
+            tmp = 0xC000C00020000000L;
+            MAKE128(ltmp, tmp1, tmp);
+            ADD_TO_PKT(ltmp);
+            while (n--)
+            {
+                RwIm2DVertex *vert1 = &verts[indices[0]];
+                RwIm2DVertex *vert2 = &verts[indices[1]];
+
+                ADD_TO_PKT(((RwUInt128 *)vert1)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[3]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[3]);
+                indices += 2;
+            }
+            ADD_TO_PKT(endQW);
+            endQW = D_00600F40;
+        } while (batch);
+        func_00364128();
+    }
+}
+
+/* SkyAddCopyVU1IndPrimFuncArray's polyline (name invented) */
+void func_00365AD8(const SkyDispatchModel *model, const void *data, RwIm2DVertex *verts, RwImVertexIndex *indices,
+                   RwInt32 numIndices)
+{
+    RwUInt32 numLines = numIndices - 1;
+
+    for (;;)
+    {
+        RwUInt32 batch;
+        RwUInt128 endQW;
+
+        if (!numLines ||
+            !model->openVU1(3, 8, batch = ((batch = D_00667AD8) < numLines ? batch : numLines), 1, model->lineCode, data))
+            batch = 0;
+        if (!batch)
+            break;
+
+        endQW = D_00600FE0;
+        numLines -= batch;
+        do
+        {
+            RwUInt32 n = batch < 17 ? batch : 16;
+            RwUInt128 ltmp;
+            u_long tmp, tmp1;
+
+            tmp = (u_long)(n << 3) + 2 | 0x10000000;
+            tmp1 = (u_long)(n | 0x04000000) | ((u_long)0x01000404 << 32);
+            MAKE128(ltmp, tmp1, tmp);
+            batch -= n;
+            ADD_TO_PKT(ltmp);
+            tmp1 = (u_long)((n << 19) | 0x7C008000) << 32;
+            tmp = 0xC000C00020000000L;
+            MAKE128(ltmp, tmp1, tmp);
+            ADD_TO_PKT(ltmp);
+            while (n--)
+            {
+                RwIm2DVertex *vert1 = &verts[indices[0]];
+                RwIm2DVertex *vert2 = &verts[indices[1]];
+
+                ADD_TO_PKT(((RwUInt128 *)vert1)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[3]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[3]);
+                indices++;
+            }
+            ADD_TO_PKT(endQW);
+            endQW = D_00600F40;
+        } while (batch);
+        func_00364128();
+    }
+}
+
+/* SkyAddCopyVU1IndPrimFuncArray's triangle list (name invented) */
+void func_00365E88(const SkyDispatchModel *model, const void *data, RwIm2DVertex *verts, RwImVertexIndex *indices,
+                   RwInt32 numIndices)
+{
+    RwUInt32 numTris = (RwUInt32)numIndices / 3;
+
+    for (;;)
+    {
+        RwUInt32 batch;
+        RwUInt128 endQW;
+
+        if (!numTris ||
+            !model->openVU1(3, 12, batch = ((batch = D_00667ADC) < numTris ? batch : numTris), 5, model->triangleCode, data))
+            batch = 0;
+        if (!batch)
+            break;
+
+        endQW = D_00600FE0;
+        numTris -= batch;
+        do
+        {
+            RwUInt32 n = batch < 17 ? batch : 16;
+            RwUInt128 ltmp;
+            u_long tmp, tmp1;
+
+            tmp = (u_long)(n * 12) + 2 | 0x10000000;
+            tmp1 = (u_long)(n | 0x04000000) | ((u_long)0x01000404 << 32);
+            MAKE128(ltmp, tmp1, tmp);
+            batch -= n;
+            ADD_TO_PKT(ltmp);
+            tmp1 = (u_long)(((n * 12) << 16) | 0x7C008000) << 32;
+            tmp = 0xC000C00020000000L;
+            MAKE128(ltmp, tmp1, tmp);
+            ADD_TO_PKT(ltmp);
+            while (n--)
+            {
+                RwIm2DVertex *vert1 = &verts[indices[0]];
+                RwIm2DVertex *vert2 = &verts[indices[1]];
+                RwIm2DVertex *vert3 = &verts[indices[2]];
+
+                ADD_TO_PKT(((RwUInt128 *)vert1)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[3]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[3]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[3]);
+                indices += 3;
+            }
+            ADD_TO_PKT(endQW);
+            endQW = D_00600F40;
+        } while (batch);
+        func_00364128();
+    }
+}
+
+/* SkyAddCopyVU1IndPrimFuncArray's triangle strip (name invented) */
+void func_00366148(const SkyDispatchModel *model, const void *data, RwIm2DVertex *verts, RwImVertexIndex *indices,
+                   RwInt32 numIndices)
+{
+    RwUInt32 numTris = (RwUInt32)numIndices < 3 ? 0 : numIndices - 2;
+    RwUInt32 flip = 1;
+
+    for (;;)
+    {
+        RwUInt32 batch;
+        RwUInt128 endQW;
+
+        if (!numTris ||
+            !model->openVU1(3, 12, batch = ((batch = D_00667ADC) < numTris ? batch : numTris), 5, model->triangleCode, data))
+            batch = 0;
+        if (!batch)
+            break;
+
+        endQW = D_00600FE0;
+        numTris -= batch;
+        do
+        {
+            RwUInt32 n = batch < 17 ? batch : 16;
+            RwUInt128 ltmp;
+            u_long tmp, tmp1;
+
+            tmp = (u_long)(n * 12) + 2 | 0x10000000;
+            tmp1 = (u_long)(n | 0x04000000) | ((u_long)0x01000404 << 32);
+            MAKE128(ltmp, tmp1, tmp);
+            batch -= n;
+            ADD_TO_PKT(ltmp);
+            tmp1 = (u_long)(((n * 12) << 16) | 0x7C008000) << 32;
+            tmp = 0xC000C00020000000L;
+            MAKE128(ltmp, tmp1, tmp);
+            ADD_TO_PKT(ltmp);
+            while (n--)
+            {
+                RwIm2DVertex *vert1 = &verts[indices[0]];
+                RwIm2DVertex *vert2 = &verts[indices[flip]];
+                RwIm2DVertex *vert3 = &verts[indices[flip ^ 3]];
+
+                ADD_TO_PKT(((RwUInt128 *)vert1)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert1)[3]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[3]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[3]);
+                indices++;
+                flip ^= 3;
+            }
+            ADD_TO_PKT(endQW);
+            endQW = D_00600F40;
+        } while (batch);
+        func_00364128();
+    }
+}
+
+/* SkyAddCopyVU1IndPrimFuncArray's triangle fan (name invented) */
+void func_00366418(const SkyDispatchModel *model, const void *data, RwIm2DVertex *verts, RwImVertexIndex *indices,
+                   RwInt32 numIndices)
+{
+    RwUInt32 numTris = (RwUInt32)numIndices < 3 ? 0 : numIndices - 2;
+    RwIm2DVertex *centre = &verts[indices[0]];
+
+    for (;;)
+    {
+        RwUInt32 batch;
+        RwUInt128 endQW;
+
+        if (!numTris ||
+            !model->openVU1(3, 12, batch = ((batch = D_00667ADC) < numTris ? batch : numTris), 5, model->triangleCode, data))
+            batch = 0;
+        if (!batch)
+            break;
+
+        endQW = D_00600FE0;
+        numTris -= batch;
+        do
+        {
+            RwUInt32 n = batch < 17 ? batch : 16;
+            RwUInt128 ltmp;
+            u_long tmp, tmp1;
+
+            tmp = (u_long)(n * 12) + 2 | 0x10000000;
+            tmp1 = (u_long)(n | 0x04000000) | ((u_long)0x01000404 << 32);
+            MAKE128(ltmp, tmp1, tmp);
+            batch -= n;
+            ADD_TO_PKT(ltmp);
+            tmp1 = (u_long)(((n * 12) << 16) | 0x7C008000) << 32;
+            tmp = 0xC000C00020000000L;
+            MAKE128(ltmp, tmp1, tmp);
+            ADD_TO_PKT(ltmp);
+            while (n--)
+            {
+                RwIm2DVertex *vert2 = &verts[indices[1]];
+                RwIm2DVertex *vert3 = &verts[indices[2]];
+
+                ADD_TO_PKT(((RwUInt128 *)centre)[0]);
+                ADD_TO_PKT(((RwUInt128 *)centre)[1]);
+                ADD_TO_PKT(((RwUInt128 *)centre)[2]);
+                ADD_TO_PKT(((RwUInt128 *)centre)[3]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert2)[3]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[0]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[1]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[2]);
+                ADD_TO_PKT(((RwUInt128 *)vert3)[3]);
+                indices++;
             }
             ADD_TO_PKT(endQW);
             endQW = D_00600F40;

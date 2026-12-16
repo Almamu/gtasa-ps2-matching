@@ -211,6 +211,170 @@ RwBool SkyCameraEndUpdate(void *out, void *cameraIn, RwInt32 flags)
     return TRUE;
 }
 
+extern RwInt32 skyRasterExt;
+extern void RpSkyTexCacheReleaseRaster(RwRaster *raster);
+extern RwBool SetRasterCacheLock__FP8RwRasteri(RwRaster *raster, RwBool lock); /* texturecache.cpp's C++ name */
+extern void func_0034DD70(void);
+/* A second set of memory functions the driver frees raster pixels and palettes with (skyblit.c) */
+extern RwMemoryFunctions D_008251E4;
+
+/* The Sky raster's plugin data (names after the SDK's _SkyRasterExt) */
+typedef struct SkyRasterExt SkyRasterExt;
+struct SkyRasterExt
+{
+    RwInt32 dmaRefCount; /* DMA chains still referencing the raster */
+    RwInt32 dmaClrCount;
+    RwUInt32 lsb;
+    RwUInt32 msb;
+    RwUInt32 palOffset;
+    RwUInt16 mipmapKL;
+    RwUInt8 maxMipLevel;
+    RwUInt8 cacheLocked;
+    RwUInt32 miptbp1Lsb;
+    RwUInt32 miptbp1Msb;
+    RwUInt32 miptbp2Lsb;
+    RwUInt32 miptbp2Msb;
+    RwUInt32 sysMemSize;
+    RwUInt32 sysMemPalSize;
+    RwUInt32 nTexCacheSize;
+    RwUInt8 cpPixelsLocked;
+    RwUInt8 lockedMipLevel;
+    RwUInt8 flags;
+    RwUInt8 pad37;
+    void *palette;
+    void *mipPixels[7];
+};
+
+#define RASTEREXTFROMRASTER(raster) ((SkyRasterExt *)(((RwUInt8 *)(raster)) + skyRasterExt))
+
+/* rwSTANDARDRASTERDESTROY (name inferred): unlocks the raster from the texture cache, waits for the DMA chains that
+ * still use it and frees its pixels, palette and mip level copies */
+RwBool _rwSkyRasterDestroy(void *out, void *rasterIn, RwInt32 flags)
+{
+    RwRaster *raster = (RwRaster *)rasterIn;
+    SkyRasterExt *ext;
+    RwInt32 i;
+
+    if (RASTEREXTFROMRASTER(raster)->cacheLocked)
+        SetRasterCacheLock__FP8RwRasteri(raster, FALSE);
+    RpSkyTexCacheReleaseRaster(raster);
+
+    if (!(raster->cFlags & rwRASTERDONTALLOCATE))
+    {
+        ext = RASTEREXTFROMRASTER(raster);
+        while (ext->dmaRefCount > 0)
+        {
+            func_0034DD70();
+            func_0034DD70();
+        }
+        ext->dmaRefCount = 0;
+
+        if (raster->originalPixels)
+            D_008251E4.rwfree(raster->originalPixels);
+
+        if (!ext->dmaRefCount)
+        {
+            if (ext->palette)
+            {
+                D_008251E4.rwfree(ext->palette);
+                ext->palette = NULL;
+            }
+            for (i = 0; i < 7; i++)
+            {
+                if (ext->mipPixels[i])
+                {
+                    RwFree(ext->mipPixels[i]);
+                    ext->mipPixels[i] = NULL;
+                }
+            }
+        }
+        else
+        {
+            if (ext->palette)
+                ext->palette = NULL;
+            for (i = 0; i < 7; i++)
+            {
+                if (ext->mipPixels[i])
+                    ext->mipPixels[i] = NULL;
+            }
+        }
+    }
+
+    return TRUE;
+}
+
+extern void SyncDCache(void *start, void *end);
+extern RwBool RwTextureRasterGenerateMipmaps(RwRaster *raster, RwImage *image);
+extern void func_003561F0(RwRaster *raster);
+extern void func_003564D0(RwRaster *raster);
+
+/* The raster's private lock flags: locked for reading and writing, and locked raw (without twiddling the pixels back) */
+enum
+{
+    skyRASTERPIXELLOCKEDREAD = 0x02,
+    skyRASTERPIXELLOCKEDWRITE = 0x04,
+    skyRASTERPIXELLOCKED = skyRASTERPIXELLOCKEDREAD | skyRASTERPIXELLOCKEDWRITE,
+    skyRASTERPIXELLOCKEDRAW = 0x20
+};
+
+/* rwSTANDARDRASTERUNLOCK (name inferred): twiddles a texture's 8 and 4 bit pixels back for the GS, writes the
+ * pixels back from the data cache, gives the raster its whole size again and rebuilds automatic mipmaps after a write */
+RwBool _rwSkyRasterUnlock(void *out, void *rasterIn, RwInt32 flags)
+{
+    RwRaster *raster = (RwRaster *)rasterIn;
+
+    if (!(raster->privateFlags & skyRASTERPIXELLOCKED))
+        return FALSE;
+
+    switch (raster->cType & rwRASTERTYPEMASK)
+    {
+    case rwRASTERTYPEZBUFFER:
+    case rwRASTERTYPECAMERA:
+    case rwRASTERTYPECAMERATEXTURE:
+        if (raster->cpPixels)
+            SyncDCache(raster->cpPixels,
+                       raster->cpPixels + raster->width * raster->height * raster->depth / 8 + 127);
+        break;
+
+    default:
+    {
+        SkyRasterExt *ext = RASTEREXTFROMRASTER(raster);
+
+        if (raster->cpPixels)
+        {
+            if ((ext->flags & 2) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT8 && raster->stride >= 16 &&
+                !(raster->privateFlags & skyRASTERPIXELLOCKEDRAW))
+                func_003561F0(raster);
+            else if ((ext->flags & 4) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT4 && raster->stride >= 16 &&
+                     !(raster->privateFlags & skyRASTERPIXELLOCKEDRAW))
+                func_003564D0(raster);
+            SyncDCache(raster->cpPixels,
+                       raster->cpPixels + raster->width * raster->height * raster->depth / 8 + 127);
+        }
+
+        raster->width = raster->originalWidth;
+        raster->height = raster->originalHeight;
+        raster->stride = raster->originalStride;
+        raster->cpPixels = raster->originalPixels;
+        if (ext->flags & 1)
+            raster->cpPixels = ((RwUInt8 **)raster->originalPixels)[1] + 80;
+        break;
+    }
+    }
+
+    if ((raster->privateFlags & skyRASTERPIXELLOCKEDWRITE) &&
+        (raster->cFormat & ((rwRASTERFORMATMIPMAP | rwRASTERFORMATAUTOMIPMAP) >> 8)) ==
+            ((rwRASTERFORMATMIPMAP | rwRASTERFORMATAUTOMIPMAP) >> 8))
+    {
+        raster->privateFlags &= ~(skyRASTERPIXELLOCKED | skyRASTERPIXELLOCKEDRAW);
+        RwTextureRasterGenerateMipmaps(raster, NULL);
+    }
+    else
+        raster->privateFlags &= ~(skyRASTERPIXELLOCKED | skyRASTERPIXELLOCKEDRAW);
+
+    return TRUE;
+}
+
 /* The VU0 matrix and vector functions the device installs with _rwMatrixSetMultFn and _rwVectorSetMultFn (0x00358140,
  * 0x00358164); names invented. The bodies are VU0 macro-mode code (lqc2, vmulax/vmadday/vmaddz, qmtc2/qmfc2), which
  * ee-gcc never emits from C, and the vector ones use $at (0x0035B670, 0x0035B75C), which ee-gcc never allocates. */

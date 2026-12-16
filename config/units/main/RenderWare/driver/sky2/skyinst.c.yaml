@@ -1,6 +1,6 @@
 src: src/RenderWare/driver/sky2/skyinst.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -fstrict-aliasing
+flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables
 matched:
 - SkyIm2DRenderIndexedPrimitive
 - SkyIm2DRenderLine
@@ -10,3 +10,12 @@ matched:
 - _rwSkyUnOverloadPipelines
 - func_00363900
 - func_00364128
+- func_00364840
+- func_00364BD0
+- func_00364F68
+- func_003654A0
+- func_00365728
+- func_00365AD8
+- func_00365E88
+- func_00366148
+- func_00366418
