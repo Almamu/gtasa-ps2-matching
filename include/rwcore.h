@@ -606,6 +606,14 @@ struct RwResEntry
     RwResEntryDestroyNotify destroyNotify;
 };
 
+/* RenderWare 3.6's PS2All instance flags (ps2all.h): how an object or mesh gets reinstanced, the type of
+   RxPS2AllPipeData's objInstance and meshInstance (the driver's files name the bits they use) */
+typedef enum RxInstanceFlags
+{
+    rxINSTANCENAINSTANCEFLAG = 0x00,
+    rxINSTANCEFLAGSFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
+} RxInstanceFlags;
+
 /* RenderWare 3.6's mesh cache (rwcore.h): an object's instanced meshes, one resource entry each */
 typedef struct RwMeshCache
 {
@@ -631,12 +639,13 @@ enum RwVideoModeFlag
     rwVIDEOMODEFSAA1 = 0x0010,
     rwVIDEOMODEFLAGFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
 };
+typedef enum RwVideoModeFlag RwVideoModeFlag;
 typedef struct RwVideoMode
 {
     RwInt32 width;
     RwInt32 height;
     RwInt32 depth;
-    RwInt32 flags;
+    RwVideoModeFlag flags;
     RwInt32 refRate;
     RwInt32 format;
 } RwVideoMode;
