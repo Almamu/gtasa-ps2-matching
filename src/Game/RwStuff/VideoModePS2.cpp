@@ -26,7 +26,7 @@ extern "C" void func_00511BC0()
     mode->raster.width = DEFAULT_SCREEN_WIDTH;
     mode->raster.height = DEFAULT_SCREEN_HEIGHT;
     mode->raster.depth = 32;
-    mode->raster.flags = 0;
+    mode->raster.flags = (RwVideoModeFlag)0;
     mode->raster.format = 0;
     mode->displayWidth = DEFAULT_SCREEN_WIDTH;
     mode->displayHeight = 512;

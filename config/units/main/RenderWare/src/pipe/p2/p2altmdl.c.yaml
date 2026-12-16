@@ -1,3 +1,6 @@
 src: src/RenderWare/src/pipe/p2/p2altmdl.c
 compiler: ee-gcc2.95.3-136
 flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs
+matched:
+- _rxEmbeddedPacketBetweenPipelines
+- _rxPacketDestroy

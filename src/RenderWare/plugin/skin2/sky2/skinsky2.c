@@ -271,7 +271,7 @@ typedef struct RxPS2AllPipeData
     void *sourceObject;
     RpMeshHeader *meshHeader;
     RwMeshCache *meshCache;
-    RwUInt32 objInstance;
+    RxInstanceFlags objInstance;
     RwUInt32 objIdentifier;
     RwReal spExtra;
     RwInt32 numMorphTargets;

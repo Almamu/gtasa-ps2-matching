@@ -290,7 +290,7 @@ typedef struct rwPS2AllPipeData
     void *sourceObject;
     RpMeshHeader *meshHeader;
     RwMeshCache *meshCache;
-    RwUInt32 objInstance;
+    RxInstanceFlags objInstance;
     RwUInt32 objIdentifier;
     RwReal spExtra;
     RwInt32 numMorphTargets;
@@ -301,7 +301,7 @@ typedef struct rwPS2AllPipeData
     RwUInt8 vu1CodeIndex;
     const RpMesh *mesh;
     RwResEntry **cacheEntryRef;
-    RwUInt32 meshInstance;
+    RxInstanceFlags meshInstance;
     RwUInt32 meshIdentifier;
     const RwSurfaceProperties *surfProps;
     RwTexture *texture;

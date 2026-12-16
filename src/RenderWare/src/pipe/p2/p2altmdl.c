@@ -3,9 +3,8 @@
 #include "p2nodetypes.h"
 
 /* The PS2 build of RenderWare's p2altmdl.c: the embedded packet's moves between pipelines and nodes (0x36a848-0x36af84,
-   between bapipe.c's and p2core.c's code, as the SDK's file order has it). Drafts, none matched yet: the bodies are the
-   PC version's. _rxPacketDestroy is closest (its unrolled loop has the original's shape, but the original leaves a nop
-   after the cluster's first cleared word, 0x36ad3c, and allocates other registers) */
+   between bapipe.c's and p2core.c's code, as the SDK's file order has it). Only _rxPacketDestroy matches; the others
+   are drafts, the PC version's bodies */
 
 enum
 {
@@ -62,8 +61,36 @@ extern void RxHeapFree(RxHeap *heap, void *block);
 
 void _rxPacketDestroy(RxPacket *packet);
 
-/* Moves the clusters the next pipeline needs from the old packet into its own, the cluster count read once per
-   requirement */
+/* A cluster's release and reset as statement macros (names invented): the game's loop has the nops gcc leaves where
+   a do-while (0) starts on an unaligned address (0x36ad34, 0x36ad54), which plain statements don't give */
+#define rxClusterResetMacro(_cl)                                                                                       \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        /* flags and stride cleared as one word */                                                                     \
+        *(RwUInt32 *)&(_cl)->flags = 0;                                                                                \
+        (_cl)->data = NULL;                                                                                            \
+        (_cl)->numAlloced = 0;                                                                                         \
+        (_cl)->numUsed = 0;                                                                                            \
+        (_cl)->clusterRef = NULL;                                                                                      \
+    }                                                                                                                  \
+    MACRO_STOP
+
+#define rxClusterDestroyMacro(_cl)                                                                                     \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        if ((_cl)->clusterRef != NULL)                                                                                 \
+        {                                                                                                              \
+            if ((_cl)->data != NULL && !((_cl)->flags & rxCLFLAGS_EXTERNAL))                                           \
+            {                                                                                                          \
+                RxHeapFree(_rxHeapGlobal, (_cl)->data);                                                                \
+            }                                                                                                          \
+            rxClusterResetMacro(_cl);                                                                                  \
+        }                                                                                                              \
+    }                                                                                                                  \
+    MACRO_STOP
+
+/* Moves the clusters the next pipeline needs from the old packet into its own (the search loop tests the old packet's
+   cluster count, which gcc reads once per requirement, 0x36a8a4) */
 static void rxPacketCrossPipelineAlignClusters(RxPacket *packet, RxPipeline *toPipeline, RxPacket *oldPacket)
 {
     RwUInt32 i, j;
@@ -71,9 +98,8 @@ static void rxPacketCrossPipelineAlignClusters(RxPacket *packet, RxPipeline *toP
     for (i = 0; i < toPipeline->numInputRequirements; i++)
     {
         RxPipelineRequiresCluster *reqdCluster = &toPipeline->inputRequirements[i];
-        RwUInt32 numClusters = oldPacket->numClusters;
 
-        for (j = 0; j < numClusters; j++)
+        for (j = 0; j < oldPacket->numClusters; j++)
         {
             if (oldPacket->clusters[j].clusterRef != NULL &&
                 oldPacket->clusters[j].clusterRef->clusterRef == reqdCluster->clusterDef)
@@ -82,7 +108,7 @@ static void rxPacketCrossPipelineAlignClusters(RxPacket *packet, RxPipeline *toP
             }
         }
 
-        if (j != numClusters && oldPacket->clusters[j].data != NULL)
+        if (j != oldPacket->numClusters && oldPacket->clusters[j].data != NULL)
         {
             packet->clusters[reqdCluster->slotIndex] = oldPacket->clusters[j];
             packet->clusters[reqdCluster->slotIndex].clusterRef =
@@ -137,19 +163,7 @@ RxPipelineNode *_rxEmbeddedPacketBetweenNodes(RxPipeline *pipeline, RxPipelineNo
                     {
                         RxCluster *cl = &packet->clusters[n - 1];
 
-                        if (cl->clusterRef != NULL)
-                        {
-                            if (cl->data != NULL && !(cl->flags & rxCLFLAGS_EXTERNAL))
-                            {
-                                RxHeapFree(_rxHeapGlobal, cl->data);
-                            }
-                            /* flags and stride cleared as one word */
-                            *(RwUInt32 *)&cl->flags = 0;
-                            cl->data = NULL;
-                            cl->numAlloced = 0;
-                            cl->numUsed = 0;
-                            cl->clusterRef = NULL;
-                        }
+                        rxClusterDestroyMacro(cl);
                     }
                 } while (--n);
             }
@@ -180,19 +194,7 @@ void _rxPacketDestroy(RxPacket *packet)
     cl = &packet->clusters[0];
     do
     {
-        if (cl->clusterRef != NULL)
-        {
-            if (cl->data != NULL && !(cl->flags & rxCLFLAGS_EXTERNAL))
-            {
-                RxHeapFree(_rxHeapGlobal, cl->data);
-            }
-            /* flags and stride cleared as one word */
-            *(RwUInt32 *)&cl->flags = 0;
-            cl->data = NULL;
-            cl->numAlloced = 0;
-            cl->numUsed = 0;
-            cl->clusterRef = NULL;
-        }
+        rxClusterDestroyMacro(cl);
         cl++;
     } while (--n);
 

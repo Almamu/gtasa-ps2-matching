@@ -26,6 +26,7 @@ matched:
 - RxPipelineNodeRequestCluster
 - StalacMiteAlloc
 - StalacTiteAlloc
+- _NodeClone
 constants:
   LockPipelineExpandData: 0x0036C098
   PipelineTopSort: 0x0036CAC8
