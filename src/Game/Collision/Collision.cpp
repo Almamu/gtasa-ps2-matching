@@ -2427,22 +2427,28 @@ inline void TransformAlignedVector(CVuVector &out, const CMatrix &mat, const CVe
 
 // The PS2's (1239e0): Android's tests, with the spheres and lines transformed by TransformPoints into the scratchpad and
 // the triangles tested by VU0 (B's list made by TestSphereTriangles, A's by the same loop written out; each listed
-// triangle tested while the next one loads), so no ProcessSphereTriangle or ProcessLineTriangle. NONMATCHING: register
-// and stack slot choices (ours spills one value more: a frame of 0x5a0 for the game's 0x590), the scheduling that
-// follows from them, and a few delay slots (302 nops for the game's 299)
+// triangle tested while the next one loads), so no ProcessSphereTriangle or ProcessLineTriangle. The locals are declared
+// in the order of the game's spill slots (pMatAB's at 0x220, then bCollided, the sphere pointer, pLine, aSpheresA, ...)
+// and saved registers (pSphere's $s1 above j's $s2): see CONTRIBUTING's Metrowerks spilling. NONMATCHING: the frame and
+// the spill slots are the game's, but the game reloads the spilled aTriangleIndicesB for each of LOAD_COL_QUADS's
+// indices (1246f4) where ours reloads it once, and the register choices and scheduling that follow differ
 int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, const CMatrix &matB, CColModel &colModelB,
                                    CColPoint *aColPoints, CColPoint *aLineColPoints, float *aLineRatios,
                                    bool bReturnAllCollisions)
 {
     CMatrix *pMatAB = &COLMODELS_SCRATCHPAD->matAB;
-    CColSphere *pSphere;
     RwUInt128 aQuads[4];
 
     CCollisionData *pColDataA = colModelA.GetCollisionData();
     CCollisionData *pColDataB = colModelB.GetCollisionData();
 
     bool bCollided = false;
+    // one variable for every loop's transformed sphere, A's and B's: the game spills them all to one slot (0x200), which
+    // a pointer declared in each loop wouldn't share. Name unknown
+    CVuVector *pSphereVu;
+    CColLine *pLine;
     int32 i, j;
+    CColSphere *pSphere;
 
     if (pColDataA == NULL || pColDataB == NULL)
         return 0;
@@ -2546,9 +2552,9 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
 
     CalculateTrianglePlanes(pColDataB);
     CollisionVector *aVectorsB = pColDataB->m_pTriCompressedVectorArray;
-    int32 nNoOfTriangleIndicesB = 0;
     CColTrianglePlane *aPlanesB = pColDataB->m_pTrianglePlaneArray;
     CColTriangle *aTrianglesB = pColDataB->m_pTriangleArray;
+    int32 nNoOfTriangleIndicesB = 0;
 
     if (pColDataB->m_nNoOfTriangles)
     {
@@ -2579,20 +2585,20 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
         return 0;
 
     int32 nNoOfCollisions = 0;
-    aColPoints[nNoOfCollisions].SetDepth(-1.0f);
+    aColPoints[0].SetDepth(-1.0f);
 
     for (j = 0; j < nNoOfSphereIndicesA; j++)
     {
         bCollided = false;
         pSphere = &pColDataA->m_pSphereArray[aSphereIndicesA[j]];
+        pSphereVu = &aSpheresA[aSphereIndicesA[j]];
         float fDistanceSqr = 1.0e24f;
-        CVuVector *pSphereA = &aSpheresA[aSphereIndicesA[j]];
 
         for (i = 0; i < nNoOfSphereIndicesB; i++)
         {
             if (aSphereIndicesB[i] < pColDataB->m_nNoOfSpheres)
             {
-                if (ProcessSphereSphere((CColSphere &)*pSphereA, pColDataB->m_pSphereArray[aSphereIndicesB[i]],
+                if (ProcessSphereSphere((CColSphere &)*pSphereVu, pColDataB->m_pSphereArray[aSphereIndicesB[i]],
                                         aColPoints[nNoOfCollisions], fDistanceSqr))
                 {
                     bCollided = true;
@@ -2601,7 +2607,7 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
             }
             else if (pColDataB->m_useDisksNotLines && pColDataB->m_nNoOfDisks)
             {
-                if (ProcessSphereSphere((CColSphere &)*pSphereA,
+                if (ProcessSphereSphere((CColSphere &)*pSphereVu,
                                         pColDataB->m_pDiskArray[aSphereIndicesB[i] - pColDataB->m_nNoOfSpheres],
                                         aColPoints[nNoOfCollisions], fDistanceSqr))
                 {
@@ -2613,7 +2619,7 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
 
         for (i = 0; i < nNoOfBoxIndicesB; i++)
         {
-            if (ProcessSphereBox((CColSphere &)*pSphereA, pColDataB->m_pBoxArray[aBoxIndicesB[i]],
+            if (ProcessSphereBox((CColSphere &)*pSphereVu, pColDataB->m_pBoxArray[aBoxIndicesB[i]],
                                  aColPoints[nNoOfCollisions], fDistanceSqr))
             {
                 aColPoints[nNoOfCollisions].SetDataA(pSphere->m_data);
@@ -2635,7 +2641,7 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
         {
             LOAD_COL_QUADS(aQuads, aVectorsB, aTriangleIndicesB[0], aTriangleIndicesB[1], aTriangleIndicesB[2],
                            aPlanesB[aTriangleIndicesB[3]]);
-            StartSphereTriangleTest(*pSphereA, aQuads);
+            StartSphereTriangleTest(*pSphereVu, aQuads);
 
             for (i = 4; i < nNoOfTriangleIndicesB; i += 4)
             {
@@ -2660,7 +2666,7 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
                     else
                         bCollided = true;
                 }
-                StartSphereTriangleTest(*pSphereA, aQuads);
+                StartSphereTriangleTest(*pSphereVu, aQuads);
             }
 
             if (StoreSphereTriangleHit(*pSphere, aColPoints[nNoOfCollisions]))
@@ -2719,7 +2725,7 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
             if (TestSphereBox((CSphere &)aSpheresA[i], colModelB.GetBoundBox()))
             {
                 bCollided = false;
-                CVuVector *pSphereA = &aSpheresA[i];
+                pSphereVu = &aSpheresA[i];
                 pSphere = &pColDataA->m_pDiskArray[i];
                 // a variable: the game keeps it in f21 for the resets below (124e5c, 125060, 125374). Name unknown
                 float fMaxDistanceSqr = 1.0e24f;
@@ -2728,7 +2734,7 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
 
                 for (j = 0; j < nNoOfSphereIndicesB; j++)
                 {
-                    if (ProcessSphereSphere((CColSphere &)*pSphereA, pColDataB->m_pSphereArray[aSphereIndicesB[j]],
+                    if (ProcessSphereSphere((CColSphere &)*pSphereVu, pColDataB->m_pSphereArray[aSphereIndicesB[j]],
                                             aColPoints[nNoOfCollisions], fDistanceSqr))
                     {
                         TransformAlignedPoint(vecTempColPt, *pMatBA, aColPoints[nNoOfCollisions].GetPosition());
@@ -2754,7 +2760,7 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
 
                 for (j = 0; j < nNoOfBoxIndicesB; j++)
                 {
-                    if (ProcessSphereBox((CColSphere &)*pSphereA, pColDataB->m_pBoxArray[aBoxIndicesB[j]],
+                    if (ProcessSphereBox((CColSphere &)*pSphereVu, pColDataB->m_pBoxArray[aBoxIndicesB[j]],
                                          aColPoints[nNoOfCollisions], fDistanceSqr))
                     {
                         TransformAlignedPoint(vecTempColPt, *pMatBA, aColPoints[nNoOfCollisions].GetPosition());
@@ -2803,7 +2809,7 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
 
                     LOAD_COL_QUADS(aQuads, aVectorsB, aTriangleIndicesB[0], aTriangleIndicesB[1],
                                    aTriangleIndicesB[2], aPlanesB[aTriangleIndicesB[3]]);
-                    StartSphereTriangleTest(*pSphereA, aQuads);
+                    StartSphereTriangleTest(*pSphereVu, aQuads);
 
                     for (j = 4; j < nNoOfTriangleIndicesB; j += 4)
                     {
@@ -2827,7 +2833,7 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
                                                      aLineColPoints[i]))
                                 bCollided = true;
                         }
-                        StartSphereTriangleTest(*pSphereA, aQuads);
+                        StartSphereTriangleTest(*pSphereVu, aQuads);
                     }
 
                     tempTriCol.SetDepth(-1.0f);
@@ -2879,7 +2885,7 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
 
         for (j = 0; j < pColDataA->m_nNoOfLines; j++)
         {
-            CColLine *pLine = &aLinesA[j];
+            pLine = &aLinesA[j];
             aCollided[j] = false;
 
             for (i = 0; i < nNoOfSphereIndicesB; i++)
@@ -3017,11 +3023,11 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
             {
                 bCollided = false;
                 pSphere = &pColDataB->m_pSphereArray[aSphereIndicesB[j]];
-                CVuVector *pSphereB = &aSpheresB[aSphereIndicesB[j]];
+                pSphereVu = &aSpheresB[aSphereIndicesB[j]];
 
                 LOAD_COL_QUADS(aQuads, aVectorsA, aTriangleIndicesA[0], aTriangleIndicesA[1], aTriangleIndicesA[2],
                                aPlanesA[aTriangleIndicesA[3]]);
-                StartSphereTriangleTest(*pSphereB, aQuads);
+                StartSphereTriangleTest(*pSphereVu, aQuads);
 
                 for (i = 4; i < nNoOfTriangleIndicesA; i += 4)
                 {
@@ -3036,7 +3042,7 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
                         aColPoints[nNoOfCollisions].SetPieceTypeB(COLPOINT_PIECETYPE_DEFAULT);
                         aColPoints[nNoOfCollisions].SetLightingB(triangle.m_nLighting);
                     }
-                    StartSphereTriangleTest(*pSphereB, aQuads);
+                    StartSphereTriangleTest(*pSphereVu, aQuads);
                 }
 
                 if (StoreSphereTriangleHit(*pSphere, aColPoints[nNoOfCollisions]))
@@ -3071,11 +3077,11 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
             for (j = 0; j < nNoOfSphereIndicesB - nNoOfDiskIndicesB; j++)
             {
                 pSphere = &pColDataB->m_pSphereArray[aSphereIndicesB[j]];
-                CVuVector *pSphereB = &aSpheresB[aSphereIndicesB[j]];
+                pSphereVu = &aSpheresB[aSphereIndicesB[j]];
 
                 for (i = 0; i < nNoOfBoxIndicesA; i++)
                 {
-                    if (ProcessSphereBox((CColSphere &)*pSphereB, pColDataA->m_pBoxArray[aBoxIndicesA[i]],
+                    if (ProcessSphereBox((CColSphere &)*pSphereVu, pColDataA->m_pBoxArray[aBoxIndicesA[i]],
                                          aColPoints[nNoOfCollisions], fDistanceSqr))
                     {
                         aColPoints[nNoOfCollisions].SetDataA(pColDataA->m_pBoxArray[aBoxIndicesA[i]].m_data);

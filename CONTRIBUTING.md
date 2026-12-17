@@ -403,6 +403,81 @@ for now, the rotation conditions or something local, not a missing or extra `CMa
 game's `i % 4` is computed once and its inner loops rotated, so the optimiser ran and only the outer loop failed
 rotation).
 
+## Metrowerks spilling and stack layout
+
+When ours and the game's differ in stack offsets, in the frame size, or in which values live in memory, work it out
+from the rules below (read from mwccps2.exe and checked against small test files) rather than permuting source.
+
+**The frame**, from the bottom: the saved registers (`$f20` up, then `sq s0` up, then `ra`), the spill slots, then
+the locals. FUN_004a0d30 hands out every slot downwards from the top (`counter += size; counter = align(counter);
+offset = -counter`), so whatever is allocated earlier sits higher.
+
+**Locals in memory** (arrays, structures, anything whose address is taken; FUN_00435690) are allocated grouped by
+alignment, smallest first (1, 2, 4, 8, 16), and within a group in creation order. A local's alignment
+(FUN_0045cb20) is its declared one if it has one, otherwise its type's, raised to 4 for a structure, to 8 for
+anything larger than 4 bytes and to 16 for anything of 16 bytes or more. So a `char[3]` sits at the top, a 12-byte
+`CVector` or a `bool[6]` (8-aligned) below the ints and floats, and a `CVuVector`, a `CMatrix` or a 72-byte array
+(16-aligned) at the bottom of the locals. Creation order is declaration order for named locals, inner blocks'
+included (`V a; if (c) { V b; } V d;` gives a, b, d from the top), and **every temporary comes after all of them**,
+in the order code generation meets it: an out-of-line call's structure return, an inline's return value, then that
+inline's own locals (`use(&mk(a)); use(&Mk(a));` puts mk's temporary above Mk's return value, and that above Mk's
+local; a local declared after both still sits above all three). So a temporary that the game has *below* the
+16-aligned locals is itself 16 bytes or more: COccluder::ProcessOneOccluder's first copy of the centre is at 0x1E0
+under the four matrices, where our 12-byte `CVector` temporary sits among the 8-aligned locals and moves everything
+from there down by 0x10.
+
+**Colouring and spilling** (Coloring.c, 0x4c4480-0x4c4b00; Spill.c, 0x516d50-0x517660), per register class:
+
+1. *Simplify* (FUN_004c4480) sweeps the virtual registers from the lowest number up, again and again, pushing each one
+   whose degree is under the number of registers and removing it from its neighbours' degrees. When a sweep removes
+   nothing, the spill costs are worked out (FUN_00516d50) and the blocked value with the **lowest cost / degree** is
+   pushed anyway (optimistically); on a tie the highest-numbered one wins. The cost is, over every instruction, the
+   block's weight (a field of the block, 1 throughout when optimising for size) for each definition and twice that
+   for each use (once for a value that can be rematerialised); two operand flags make a value cost FLT_MAX or
+   FLT_MAX / 2, so it's chosen last or never.
+2. *Select* (FUN_004c47f0) pops them (the last pushed first), giving each the lowest-numbered register no neighbour
+   holds. Only when none is free does it add a new saved register to the set (FUN_004aed10: `$s0`, `$s1`, ... in
+   order) and retry; only when there are none left is the value marked spilled.
+3. If anything was spilled, spill code goes in (FUN_00517580) and the whole thing runs again (at most ten rounds):
+   **every instruction** that reads a spilled value gets its own reload into a fresh virtual register just before it
+   (two uses in two instructions are two loads from the slot, even back to back), every definition a store just after.
+
+**Spill slots** (FUN_005173e0) are allocated after all the locals, so below them, in each round in ascending virtual
+register number (the lowest-numbered at the top). A spilled integer value gets a **16-byte slot** (its spill type is
+a 128-bit integer, 0x560210; even a `bool`), a float one a 4-byte slot, and **each spilled virtual register gets a
+slot of its own**: two block-local variables, or the separate live ranges of one variable (which the IR optimiser
+makes separate virtual registers, see *Metrowerks register allocation*), are two slots, never shared, even when
+they're never live at the same time. With the IR optimiser off for the function (an inlined `asm volatile`) a
+variable keeps one virtual register for all its uses, so a function-scope variable reused by several loops spills to
+one slot, stored again at each assignment, where a variable declared in each loop takes a slot per loop (checked in a
+test file: eleven ints reused by two blocks spill to four slots with the optimiser off, eight with it on or declared
+in each block). A parameter that's spilled is stored to a home of its own allocated at the same time (ProcessColModels'
+references took 16-byte homes, its `bool` one byte). So:
+
+- **A frame 16 bytes too large, or slots shifted by 16** means one integer value more spilled in ours. Pair the slots
+  by their use pattern (store, then loads, at which instructions) to see which. In CCollision::ProcessColModels the
+  game's slot 0x200 holds four pointer computations (`&aSpheresA[...]` in two loops, `&aSpheresB[...]` in two more),
+  so they're one function-scope variable (the optimiser is off there), where ours had a pointer declared in each loop.
+- **The order of the slots is the order of the spilled values' numbers**, so it gives the declaration order of the
+  spilled locals: ProcessColModels' slots run pMatAB, bCollided, the sphere pointer, pLine, aSpheresA, ...,
+  aVectorsB, aPlanesB, aTrianglesB, nNoOfTriangleIndicesB, which is how they're declared now.
+- **Which saved register a value gets** follows the same numbering (rule 2 of *Metrowerks register allocation*): in
+  ProcessColModels pSphere is declared after `int32 i, j;` because the game gives it `$s1` above j's `$s2`.
+
+**Forwarding a store to a load** (LocalCSE.c, FUN_004bdab0 per block; loads in FUN_004bd630, the forwarding test in
+FUN_004bd5e0 and FUN_004b0710): within a basic block, a load from memory is replaced by the register a store put
+there only if that store is **the most recent store to the same variable** (any member: a store to `t.z` ends the
+forwarding of `t.x`), with nothing in between that may write it (a call ends all of it, a store through a pointer
+everything that pointer may reach). Each variable remembers one store, its last. So of a temporary written x, y, z
+and read back, only z's load goes, and of an inline's structure copied out z, y, x (see the scheduling section) only
+x's: `out = Neg(V(p[0], p[1], p[2]));` reloads the temporaries' other members from the stack. **The function's first
+block isn't processed at all** (a block with no predecessors): the same statement as the first thing in a function
+keeps every load, after a call or inside an `if` it loses one per temporary. So where the game reloads a member ours
+takes from a register, look for a later store to the same variable, a call or a store through a pointer between the
+two in the game's source, or for the code being in the entry block there (the line cuts of
+CCollision::ProcessLineOfSight and ProcessVerticalLine, 0x12226c, where ours reuses the last stores to its second and
+third copies of the line's ends and the game reloads them; not solved yet).
+
 ## ee-gcc 2.95 register allocation and scheduling
 
 RenderWare, the SDK-style drivers and the MPEG overlay are ee-gcc 2.95.3 (`compiler: ee-gcc2.95.3-136`). Its passes
