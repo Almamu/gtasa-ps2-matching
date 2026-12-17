@@ -1,0 +1,7 @@
+src: src/RenderWare/driver/sky2/skyinst.dsm
+compiler: ee-dvp-as
+matched:
+- vu_005A2A50
+- vu_005A2C50
+- vu_005A2EC0
+- vu_005A3020

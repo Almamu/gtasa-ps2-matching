@@ -8,8 +8,8 @@ work merges cleanly, and `tools/resync.py` regenerates whatever doesn't.
 - **Your own copy of the game**: the PAL disc of GTA San Andreas, `SLES-52541` (`SYSTEM.CNF` version 1.03). Its image
   and the files extracted from it are never committed (`*.iso` and `iso/` are ignored): put the image at
   `SLES-52541.iso` and extract it with `7zz x -oiso SLES-52541.iso`. The build checks every executable against it.
-- **The build tools**: the compilers (Metrowerks CodeWarrior for PS2 3.0b52, ee-gcc 2.95.3), the PS2 SDK parts and
-  Metrowerks' Standard Library, packed in `gtasa-ps2-buildtools.zip`. Download the copy the pipeline uses and check
+- **The build tools**: the compilers (Metrowerks CodeWarrior for PS2 3.0b52, ee-gcc 2.95.3), the PS2 SDK parts (Sony's
+  VU assembler `ee-dvp-as` among them) and Metrowerks' Standard Library, packed in `gtasa-ps2-buildtools.zip`. Download the copy the pipeline uses and check
   it against `tools/deps-zip.sha256`:
 
       mkdir -p build
@@ -18,8 +18,8 @@ work merges cleanly, and `tools/resync.py` regenerates whatever doesn't.
 
   (`python tools/package-deps.py` makes the zip from a local `deps/` and `tools/compilers/`; it's reproducible.)
 - **Nix with [devenv](https://devenv.sh)**: `devenv shell` (or `direnv allow`) gives Python with splat and spimdisasm,
-  GNU binutils for MIPS and `wibo`, which runs the Windows compilers. Run every tool inside it:
-  `devenv shell -- python tools/build.py`.
+  GNU binutils for MIPS, `wibo`, which runs the Windows compilers, and a 32-bit glibc (`$EE_GCC_GLIBC`) for the SDK's
+  32-bit Linux executables (`ee-dvp-as`). Run every tool inside it: `devenv shell -- python tools/build.py`.
 
 ## Setup
 
@@ -163,6 +163,27 @@ moves a number:
 A harness for trying these: compile a test file with the unit's flags (`wibo tools/compilers/mwcps2-3.0b52-030722/
 mwccps2.exe -c -O4,p -pragma 'cpp_extensions on' -lang c++ -nostdinc -gccinc -Iinclude -Isrc -prefix ps2_prefix.h
 -o t.o t.cpp` with `MWCIncludes=.`) and read it with `objdump -dz -M no-aliases,gpr-names=o32`.
+
+## VU microcode
+
+The VU microcode in main's data (77 DMA chains, `vu_XXXXXXXX` in `config/symbol_addrs.vu.txt`) is built from source
+like the C and C++, with the original tool: Sony's VU assembler from the SDK, `ee-dvp-as` (GNU as 2.12 for the `dvp`
+target). The sources are `.dsm` files next to the code that uploads them (`src/Game/Pipes/VehiclePipelinePS2.dsm`,
+`src/RenderWare/driver/sky2/skyinst.dsm`), and each has a unit (`config/units/main/<path>.dsm.yaml`,
+`compiler: ee-dvp-as`, `matched`: its chains).
+
+- A chain is written as ee-dvp-as takes it: a global label, `DMAret *` (`DMAcnt *` ... `DMAend` for VU0's),
+  `MPG 0, *`, the instruction pairs (`upper  lower`, `[e]`/`[i]` bits on the upper one), `.EndMPG`, `.EndDmaData`.
+  The assembler writes the DMA tag, splits the upload into MPGs of 256 pairs and pads with VIF NOPs, as the game has.
+  Branch targets are labels (`L5DD5B0_001E`: the chain's address and the instruction's index).
+- `tools/build.py` runs `ee-dvp-as` through the 32-bit glibc's loader (`$EE_GCC_GLIBC/ld-linux.so.2`; it needs no
+  execute bit), takes the code out of the `.vudata` section it writes, and puts each chain (a global label in it, up
+  to the next one) in a section of its own (`.rodata.<name>`), placed at its address like any matched variable.
+- The sources were written by `tools/vu-disasm.py` from the game's bytes, with objdump built for ps2dev's `dvp` target
+  (ps2dev/ps2toolchain-dvp; `--objdump`), not needed by the build. `--check` assembles every source and compares each
+  chain with the game's. It overwrites the sources: don't rerun it once one is edited by hand.
+- ee-dvp-as warns about some of the original code (`cannot be placed in E bit delay slot`); the build ignores warnings.
+  `.word` is only used for pairs that aren't instructions (the zero pair some programs end with).
 
 ## Hand-written config
 

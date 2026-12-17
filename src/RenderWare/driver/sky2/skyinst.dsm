@@ -1,0 +1,276 @@
+; RenderWare's 2D immediate mode VU1 code: dispatchModel2DFog's and dispatchModel2DNoFog's (skyinst.c).
+;
+; Disassembled by tools/vu-disasm.py; tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA
+; packet whose VIF codes upload the code that follows (DMA/MPG, .EndMPG, .EndDmaData).
+
+	.data
+
+; vu_005A2A50: 62 instruction pairs
+	.global vu_005A2A50
+vu_005A2A50:
+	DMAret *
+	MPG 0, *
+	nop                                     	iaddiu vi14, vi00, 1
+	nop                                     	isw.w vi00, 1021(vi00)w
+	nop                                     	iaddiu vi01, vi00, 0x200
+	nop                                     	isw.w vi01, 1022(vi00)w
+	nop                                     	lq.w vf05w, 1014(vi00)
+	nop                                     	lq.w vf07w, 1013(vi00)
+L5A2A50_0006:
+	nop                                     	xtop vi10
+	nop                                     	xitop vi12
+	nop                                     	iaddiu vi11, vi10, 0xc0
+	nop                                     	ibeq vi12, vi00, L5A2A50_003A
+	nop                                     	isw.w vi11, 1023(vi00)w
+	nop                                     	lq.xyzw vf28xyzw, 1019(vi00)
+	nop                                     	lq.xy vf29xy, 1017(vi00)
+	nop                                     	lq.yzw vf31yzw, 1018(vi00)
+	nop                                     	iaddiu vi13, vi00, 2
+	nop                                     	mfir.x vf31x, vi13
+L5A2A50_0010:
+	nop                                     	lq.xyz vf15xyz, 1(vi10)
+	nop                                     	lq.xyz vf16xyz, 5(vi10)
+	nop                                     	lq.xyzw vf08xyzw, 0(vi10)
+	nop                                     	lq.xyzw vf09xyzw, 4(vi10)
+	mulz.xy vf15xy, vf15xy, vf15z           	lq.xyzw vf22xyzw, 2(vi10)
+	mulz.xy vf16xy, vf16xy, vf16z           	lq.xyzw vf23xyzw, 6(vi10)
+	sub.w vf15w, vf08w, vf07w               	nop
+	sub.w vf16w, vf09w, vf07w               	nop
+	add.xy vf08xy, vf08xy, vf29xy           	isubiu vi12, vi12, 1
+	add.xy vf09xy, vf09xy, vf29xy           	iaddiu vi10, vi10, 8
+	max.w vf15w, vf15w, vf05w               	nop
+	max.w vf16w, vf16w, vf05w               	nop
+	mul.xyzw vf22xyzw, vf22xyzw, vf28xyzw   	nop
+	mul.xyzw vf23xyzw, vf23xyzw, vf28xyzw   	nop
+	mulz.w vf15w, vf15w, vf05z              	nop
+	mulz.w vf16w, vf16w, vf05z              	nop
+	ftoi4.xyz vf08xyz, vf08xyz              	sq.xyzw vf31xyzw, 0(vi11)
+	ftoi4.xyz vf09xyz, vf09xyz              	sq.xyz vf15xyz, 1(vi11)
+	ftoi0.w vf15w, vf15w                    	nop
+	ftoi0.w vf16w, vf16w                    	nop
+	ftoi0.xyzw vf22xyzw, vf22xyzw           	sq.xyz vf16xyz, 4(vi11)
+	ftoi0.xyzw vf23xyzw, vf23xyzw           	iaddiu vi11, vi11, 7
+	nop                                     	mtir vi02, vf15w
+	nop                                     	iand vi01, vi02, vi14
+	nop                                     	ilw.w vi01, 1021(vi01)w
+	nop                                     	iadd vi02, vi02, vi01
+	nop                                     	lq.w vf08w, 1(vi02)
+	nop                                     	mtir vi03, vf16w
+	nop                                     	iand vi01, vi03, vi14
+	nop                                     	ilw.w vi01, 1021(vi01)w
+	nop                                     	iadd vi03, vi03, vi01
+	nop                                     	lq.w vf09w, 1(vi03)
+	nop                                     	sq.xyzw vf22xyzw, -5(vi11)
+	nop                                     	sq.xyzw vf23xyzw, -2(vi11)
+	nop                                     	sq.xyzw vf08xyzw, -4(vi11)
+	nop                                     	ibgtz vi12, L5A2A50_0010
+	nop                                     	sq.xyzw vf09xyzw, -1(vi11)
+	nop                                     	iaddiu vi01, vi00, 0x4000
+	nop                                     	iadd vi01, vi01, vi01
+	nop                                     	iswr.x vi01, (vi11)x
+	nop                                     	ilw.w vi13, 1023(vi00)w
+	nop                                     	xgkick vi13
+L5A2A50_003A:
+	nop[e]                                  	nop
+	nop                                     	nop
+	nop                                     	b L5A2A50_0006
+	nop                                     	nop
+	.EndMPG
+	.EndDmaData
+
+; vu_005A2C50: 76 instruction pairs
+	.global vu_005A2C50
+vu_005A2C50:
+	DMAret *
+	MPG 0, *
+	nop                                     	iaddiu vi14, vi00, 1
+	nop                                     	isw.w vi00, 1021(vi00)w
+	nop                                     	iaddiu vi01, vi00, 0x200
+	nop                                     	isw.w vi01, 1022(vi00)w
+	nop                                     	lq.w vf05w, 1014(vi00)
+	nop                                     	lq.w vf07w, 1013(vi00)
+L5A2C50_0006:
+	nop                                     	xtop vi10
+	nop                                     	xitop vi12
+	nop                                     	iaddiu vi11, vi10, 0xc0
+	nop                                     	ibeq vi12, vi00, L5A2C50_0048
+	nop                                     	isw.w vi11, 1023(vi00)w
+	nop                                     	lq.xyzw vf28xyzw, 1019(vi00)
+	nop                                     	lq.xy vf29xy, 1017(vi00)
+	nop                                     	lq.yzw vf31yzw, 1018(vi00)
+	nop                                     	iaddiu vi13, vi00, 3
+	nop                                     	mfir.x vf31x, vi13
+L5A2C50_0010:
+	nop                                     	lq.xyz vf15xyz, 1(vi10)
+	nop                                     	lq.xyz vf16xyz, 5(vi10)
+	nop                                     	lq.xyz vf17xyz, 9(vi10)
+	nop                                     	lq.xyzw vf08xyzw, 0(vi10)
+	mulz.xy vf15xy, vf15xy, vf15z           	lq.xyzw vf09xyzw, 4(vi10)
+	mulz.xy vf16xy, vf16xy, vf16z           	lq.xyzw vf10xyzw, 8(vi10)
+	mulz.xy vf17xy, vf17xy, vf17z           	lq.xyzw vf22xyzw, 2(vi10)
+	sub.w vf15w, vf08w, vf07w               	nop
+	sub.w vf16w, vf09w, vf07w               	nop
+	sub.w vf17w, vf10w, vf07w               	nop
+	add.xy vf08xy, vf08xy, vf29xy           	lq.xyzw vf23xyzw, 6(vi10)
+	max.w vf15w, vf15w, vf05w               	nop
+	max.w vf16w, vf16w, vf05w               	nop
+	max.w vf17w, vf17w, vf05w               	nop
+	add.xy vf09xy, vf09xy, vf29xy           	lq.xyzw vf24xyzw, 10(vi10)
+	mulz.w vf15w, vf15w, vf05z              	nop
+	mulz.w vf16w, vf16w, vf05z              	nop
+	mulz.w vf17w, vf17w, vf05z              	nop
+	add.xy vf10xy, vf10xy, vf29xy           	isubiu vi12, vi12, 1
+	ftoi0.w vf15w, vf15w                    	nop
+	ftoi0.w vf16w, vf16w                    	nop
+	ftoi0.w vf17w, vf17w                    	nop
+	mul.xyzw vf22xyzw, vf22xyzw, vf28xyzw   	iaddiu vi10, vi10, 12
+	nop                                     	mtir vi02, vf15w
+	nop                                     	iand vi01, vi02, vi14
+	nop                                     	ilw.w vi01, 1021(vi01)w
+	nop                                     	iadd vi02, vi02, vi01
+	nop                                     	mtir vi03, vf16w
+	nop                                     	iand vi01, vi03, vi14
+	nop                                     	ilw.w vi01, 1021(vi01)w
+	nop                                     	iadd vi03, vi03, vi01
+	nop                                     	mtir vi04, vf17w
+	nop                                     	iand vi01, vi04, vi14
+	nop                                     	ilw.w vi01, 1021(vi01)w
+	nop                                     	iadd vi04, vi04, vi01
+	mul.xyzw vf23xyzw, vf23xyzw, vf28xyzw   	lq.w vf08w, 1(vi02)
+	mul.xyzw vf24xyzw, vf24xyzw, vf28xyzw   	lq.w vf09w, 1(vi03)
+	ftoi4.xyz vf08xyz, vf08xyz              	lq.w vf10w, 1(vi04)
+	ftoi4.xyz vf09xyz, vf09xyz              	sq.xyzw vf31xyzw, 0(vi11)
+	ftoi4.xyz vf10xyz, vf10xyz              	sq.xyz vf15xyz, 1(vi11)
+	ftoi0.xyzw vf22xyzw, vf22xyzw           	sq.xyz vf16xyz, 4(vi11)
+	ftoi0.xyzw vf23xyzw, vf23xyzw           	sq.xyz vf17xyz, 7(vi11)
+	ftoi0.xyzw vf24xyzw, vf24xyzw           	sq.xyzw vf08xyzw, 3(vi11)
+	nop                                     	sq.xyzw vf09xyzw, 6(vi11)
+	nop                                     	sq.xyzw vf10xyzw, 9(vi11)
+	nop                                     	sq.xyzw vf22xyzw, 2(vi11)
+	nop                                     	sq.xyzw vf23xyzw, 5(vi11)
+	nop                                     	sq.xyzw vf24xyzw, 8(vi11)
+	nop                                     	iaddiu vi11, vi11, 10
+	nop                                     	ibgtz vi12, L5A2C50_0010
+	nop                                     	nop
+	nop                                     	iaddiu vi01, vi00, 0x4000
+	nop                                     	iadd vi01, vi01, vi01
+	nop                                     	iswr.x vi01, (vi11)x
+	nop                                     	ilw.w vi13, 1023(vi00)w
+	nop                                     	xgkick vi13
+L5A2C50_0048:
+	nop[e]                                  	nop
+	nop                                     	nop
+	nop                                     	b L5A2C50_0006
+	nop                                     	nop
+	.EndMPG
+	.EndDmaData
+
+; vu_005A2EC0: 41 instruction pairs
+	.global vu_005A2EC0
+vu_005A2EC0:
+	DMAret *
+	MPG 0, *
+	nop                                     	iaddiu vi14, vi00, 0xff0
+L5A2EC0_0001:
+	nop                                     	xtop vi10
+	nop                                     	xitop vi12
+	nop                                     	iaddiu vi11, vi10, 0xc0
+	nop                                     	ibeq vi12, vi00, L5A2EC0_0025
+	nop                                     	isw.w vi11, 1023(vi00)w
+	nop                                     	lq.xyzw vf28xyzw, 1019(vi00)
+	nop                                     	lq.xy vf29xy, 1017(vi00)
+	nop                                     	lq.yzw vf31yzw, 1018(vi00)
+	nop                                     	iaddiu vi13, vi00, 2
+	nop                                     	mfir.x vf31x, vi13
+L5A2EC0_000B:
+	nop                                     	lq.xyz vf15xyz, 1(vi10)
+	nop                                     	lq.xyz vf16xyz, 5(vi10)
+	nop                                     	lq.xyzw vf08xyzw, 0(vi10)
+	nop                                     	lq.xyzw vf09xyzw, 4(vi10)
+	mulz.xy vf15xy, vf15xy, vf15z           	lq.xyzw vf22xyzw, 2(vi10)
+	mulz.xy vf16xy, vf16xy, vf16z           	lq.xyzw vf23xyzw, 6(vi10)
+	add.xy vf08xy, vf08xy, vf29xy           	isubiu vi12, vi12, 1
+	add.xy vf09xy, vf09xy, vf29xy           	iaddiu vi10, vi10, 8
+	mul.xyzw vf22xyzw, vf22xyzw, vf28xyzw   	mfir.w vf08w, vi14
+	mul.xyzw vf23xyzw, vf23xyzw, vf28xyzw   	mfir.w vf09w, vi14
+	ftoi4.xyz vf08xyz, vf08xyz              	sq.xyzw vf31xyzw, 0(vi11)
+	ftoi4.xyz vf09xyz, vf09xyz              	sq.xyz vf15xyz, 1(vi11)
+	ftoi0.xyzw vf22xyzw, vf22xyzw           	sq.xyz vf16xyz, 4(vi11)
+	ftoi0.xyzw vf23xyzw, vf23xyzw           	nop
+	nop                                     	sq.xyzw vf08xyzw, 3(vi11)
+	nop                                     	sq.xyzw vf09xyzw, 6(vi11)
+	nop                                     	sq.xyzw vf22xyzw, 2(vi11)
+	nop                                     	sq.xyzw vf23xyzw, 5(vi11)
+	nop                                     	iaddiu vi11, vi11, 7
+	nop                                     	ibgtz vi12, L5A2EC0_000B
+	nop                                     	nop
+	nop                                     	iaddiu vi01, vi00, 0x4000
+	nop                                     	iadd vi01, vi01, vi01
+	nop                                     	iswr.x vi01, (vi11)x
+	nop                                     	ilw.w vi13, 1023(vi00)w
+	nop                                     	xgkick vi13
+L5A2EC0_0025:
+	nop[e]                                  	nop
+	nop                                     	nop
+	nop                                     	b L5A2EC0_0001
+	nop                                     	nop
+	.EndMPG
+	.EndDmaData
+
+; vu_005A3020: 47 instruction pairs
+	.global vu_005A3020
+vu_005A3020:
+	DMAret *
+	MPG 0, *
+	nop                                     	iaddiu vi14, vi00, 0xff0
+L5A3020_0001:
+	nop                                     	xtop vi10
+	nop                                     	xitop vi12
+	nop                                     	iaddiu vi11, vi10, 0xc0
+	nop                                     	ibeq vi12, vi00, L5A3020_002B
+	nop                                     	isw.w vi11, 1023(vi00)w
+	nop                                     	lq.xyzw vf28xyzw, 1019(vi00)
+	nop                                     	lq.xy vf29xy, 1017(vi00)
+	nop                                     	lq.yzw vf31yzw, 1018(vi00)
+	nop                                     	iaddiu vi13, vi00, 3
+	nop                                     	mfir.x vf31x, vi13
+L5A3020_000B:
+	nop                                     	lq.xyz vf15xyz, 1(vi10)
+	nop                                     	lq.xyz vf16xyz, 5(vi10)
+	nop                                     	lq.xyz vf17xyz, 9(vi10)
+	nop                                     	lq.xyzw vf08xyzw, 0(vi10)
+	mulz.xy vf15xy, vf15xy, vf15z           	lq.xyzw vf09xyzw, 4(vi10)
+	mulz.xy vf16xy, vf16xy, vf16z           	lq.xyzw vf10xyzw, 8(vi10)
+	mulz.xy vf17xy, vf17xy, vf17z           	lq.xyzw vf22xyzw, 2(vi10)
+	add.xy vf08xy, vf08xy, vf29xy           	lq.xyzw vf23xyzw, 6(vi10)
+	add.xy vf09xy, vf09xy, vf29xy           	lq.xyzw vf24xyzw, 10(vi10)
+	add.xy vf10xy, vf10xy, vf29xy           	isubiu vi12, vi12, 1
+	mul.xyzw vf22xyzw, vf22xyzw, vf28xyzw   	iaddiu vi10, vi10, 12
+	mul.xyzw vf23xyzw, vf23xyzw, vf28xyzw   	mfir.w vf08w, vi14
+	mul.xyzw vf24xyzw, vf24xyzw, vf28xyzw   	mfir.w vf09w, vi14
+	ftoi4.xyz vf08xyz, vf08xyz              	mfir.w vf10w, vi14
+	ftoi4.xyz vf09xyz, vf09xyz              	sq.xyzw vf31xyzw, 0(vi11)
+	ftoi4.xyz vf10xyz, vf10xyz              	sq.xyz vf15xyz, 1(vi11)
+	ftoi0.xyzw vf22xyzw, vf22xyzw           	sq.xyz vf16xyz, 4(vi11)
+	ftoi0.xyzw vf23xyzw, vf23xyzw           	sq.xyz vf17xyz, 7(vi11)
+	ftoi0.xyzw vf24xyzw, vf24xyzw           	sq.xyzw vf08xyzw, 3(vi11)
+	nop                                     	sq.xyzw vf09xyzw, 6(vi11)
+	nop                                     	sq.xyzw vf10xyzw, 9(vi11)
+	nop                                     	sq.xyzw vf22xyzw, 2(vi11)
+	nop                                     	sq.xyzw vf23xyzw, 5(vi11)
+	nop                                     	sq.xyzw vf24xyzw, 8(vi11)
+	nop                                     	iaddiu vi11, vi11, 10
+	nop                                     	ibgtz vi12, L5A3020_000B
+	nop                                     	nop
+	nop                                     	iaddiu vi01, vi00, 0x4000
+	nop                                     	iadd vi01, vi01, vi01
+	nop                                     	iswr.x vi01, (vi11)x
+	nop                                     	ilw.w vi13, 1023(vi00)w
+	nop                                     	xgkick vi13
+L5A3020_002B:
+	nop[e]                                  	nop
+	nop                                     	nop
+	nop                                     	b L5A3020_0001
+	nop                                     	nop
+	.EndMPG
+	.EndDmaData

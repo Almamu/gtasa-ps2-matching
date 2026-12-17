@@ -1,0 +1,19 @@
+; RenderWare's empty VU1 program, in every slot of ps2allmaterial.c's default VIF programs (D_00600EC0).
+;
+; Disassembled by tools/vu-disasm.py; tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA
+; packet whose VIF codes upload the code that follows (DMA/MPG, .EndMPG, .EndDmaData).
+
+	.data
+
+; vu_005A31B0: 4 instruction pairs
+	.global vu_005A31B0
+vu_005A31B0:
+	DMAret *
+	MPG 0, *
+L5A31B0_0000:
+	nop[e]                                  	nop
+	nop                                     	nop
+	nop                                     	b L5A31B0_0000
+	nop                                     	nop
+	.EndMPG
+	.EndDmaData

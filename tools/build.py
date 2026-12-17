@@ -52,6 +52,11 @@ MWCC_FLAGS = ["-nostdinc", "-gccinc", "-wchar_t", "on", "-str", "noreuse", "-Iin
               "-Ideps/sdk-3.0.3/rtlibs/ee/gcc/lib/gcc-lib/ee/3.2-ee-040921/include", "-Isrc",
               "-Ideps/sdk-3.0.3/rtlibs/ee/include", "-prefix", "ps2_prefix.h"]
 DEFAULT_CFLAGS = "-O4,p"
+# the VU microcode (src/**/*.dsm, a unit's `compiler: ee-dvp-as`): Sony's VU assembler from the SDK, a 32-bit Linux
+# executable. It's run through the 32-bit glibc's loader (the devenv's $EE_GCC_GLIBC; /lib/ld-linux.so.2 elsewhere),
+# which needs no execute bit on it (the build tools' zip has none).
+VU_ASSEMBLER = "ee-dvp-as"
+DVP_AS = "deps/sdk-3.0.3/rtlibs/ee/gcc/bin/ee-dvp-as"
 
 TARGETS = {
     "main": {
@@ -321,10 +326,47 @@ def default_unit_flags(unit: dict) -> str:
     return EE_GCC_DEFAULT_FLAGS if unit.get("compiler") in EE_GCC_COMPILERS else DEFAULT_CFLAGS
 
 
+def dvp_as_command() -> list[str]:
+    glibc = os.environ.get("EE_GCC_GLIBC")
+    loader = Path(glibc) / "ld-linux.so.2" if glibc else Path("/lib/ld-linux.so.2")
+    if not loader.exists():
+        raise SystemExit(f"{DVP_AS} needs a 32-bit glibc ({loader} is missing): run this from the devenv shell")
+    return [str(loader), *(["--library-path", glibc] if glibc else []), str(ROOT / DVP_AS)]
+
+
+VUDATA_SYMBOL = re.compile(r"^([0-9a-f]{8}) [DdT] (\S+)$", re.M)
+
+
+def assemble_vu(src: Path, obj: Path) -> dict[str, bytes]:
+    """Assemble a VU source with ee-dvp-as into an object of a section per DMA chain (.rodata.<name>, like the
+    others' -fdata-sections): ee-dvp-as puts a source's `.data` in .vudata, with its own overlay tables beside it.
+    Each global label in .vudata starts a chain, which runs to the next one. Returns name -> bytes."""
+    obj.parent.mkdir(parents=True, exist_ok=True)
+    dvp, blob, wrapper = (obj.with_name(obj.name + ext) for ext in (".dvp.o", ".bin", ".s"))
+    run([*dvp_as_command(), "-I", str(src.parent), "-o", str(dvp), str(src)])
+    run([PREFIX + "objcopy", "-O", "binary", "-j", ".vudata", str(dvp), str(blob)])
+    data = blob.read_bytes()
+    nm = subprocess.run([PREFIX + "nm", "-g", "--defined-only", str(dvp)], capture_output=True, text=True, check=True)
+    starts = sorted((int(a, 16), name) for a, name in VUDATA_SYMBOL.findall(nm.stdout))
+    chains, lines = {}, []
+    for i, (a, name) in enumerate(starts):
+        end = starts[i + 1][0] if i + 1 < len(starts) else len(data)
+        chains[name] = data[a:end]
+        lines += [f'.section .rodata.{name}, "a"', ".balign 16", f".global {name}", f".type {name}, @object",
+                  f"{name}:", f'.incbin "{blob}", {a}, {end - a}', f".size {name}, {end - a}"]
+    wrapper.write_text("\n".join(lines) + "\n")
+    run([PREFIX + "as", *AS_FLAGS, "-o", str(obj), str(wrapper)])
+    mark_eabi64(obj)
+    return chains
+
+
 def compile_unit(unit: dict, obj: Path, nonmatching: bool) -> None:
     obj.parent.mkdir(parents=True, exist_ok=True)
     src = unit["src"]
     compiler = unit.get("compiler")
+    if compiler == VU_ASSEMBLER:
+        assemble_vu(ROOT / src, obj)
+        return
     defines = ["-DNONMATCHING"] if nonmatching else []
     output = str(obj.relative_to(ROOT))
     flags = shlex.split(unit.get("flags") or default_unit_flags(unit))
@@ -712,6 +754,14 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> tuple[dic
     """Split the compiled object into a section per symbol. In the matching build, give each matched symbol the
     alignment of its original address and weaken the rest, which the asm still defines. Returns the unit with its
     constants under the object's names (resolve_unit), and symbol -> section."""
+    if unit.get("compiler") == VU_ASSEMBLER:
+        # (assemble_vu: a section per chain, no relocations, nothing else defined)
+        sections = {s.removeprefix(".rodata."): s for s in mwobj.section_sizes(obj) if s.startswith(".rodata.")}
+        if not nonmatching:
+            addrs = symbol_addresses(t)
+            mwobj.set_alignment(obj, {sections[s]: lowest_bit_alignment(addrs[s], True)
+                                      for s in unit.get("matched") or [] if s in sections and s in addrs})
+        return unit, sections
     mwobj.rename_symbols(obj)  # template instances' names (mwobj.linker_name)
     # the config names numbered constants by a relocation to each: resolved before anything here redirects relocations
     unit = resolve_unit(unit, mwobj.relocation_map(obj))

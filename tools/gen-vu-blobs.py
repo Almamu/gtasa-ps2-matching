@@ -7,6 +7,8 @@ instructions, but some look like addresses into the executable by chance and spi
 references, which would change them as soon as anything moves in a non-matching build.
 
     python tools/gen-vu-blobs.py iso/SLES_525.41 > config/symbol_addrs.vu.txt
+
+The chains themselves are built from source (src/**/*.dsm, written by tools/vu-disasm.py) with Sony's ee-dvp-as.
 """
 import struct
 import sys

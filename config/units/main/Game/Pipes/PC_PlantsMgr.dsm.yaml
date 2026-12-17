@@ -1,0 +1,5 @@
+src: src/Game/Pipes/PC_PlantsMgr.dsm
+compiler: ee-dvp-as
+matched:
+- vu_005D1F50
+- vu_005D1F80

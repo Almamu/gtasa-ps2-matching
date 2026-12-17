@@ -33,6 +33,9 @@ PATHS = [
     f"{SDK}/iop/modules",
     f"{SDK}/ee/gcc/ee/include",
     f"{SDK}/ee/gcc/ee/lib",
+    # Sony's VU assembler (GNU as 2.12 for the dvp target, a 32-bit Linux executable): it builds the VU microcode
+    # sources (src/**/*.dsm; tools/build.py runs it through the 32-bit glibc's loader, so it needs no execute bit)
+    f"{SDK}/ee/gcc/bin/ee-dvp-as",
     f"{GCC_LIB}/include",
     f"{GCC_LIB}/libgcc.a",
     f"{GCC_LIB}/crti.o",

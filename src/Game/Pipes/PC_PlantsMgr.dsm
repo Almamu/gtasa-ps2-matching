@@ -1,0 +1,622 @@
+; VU1 code of the plants' pipeline (PC_PlantsMgr_overlay.cpp).
+;
+; Disassembled by tools/vu-disasm.py; tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA
+; packet whose VIF codes upload the code that follows (DMA/MPG, .EndMPG, .EndDmaData).
+
+	.data
+
+; vu_005D1F50: 4 instruction pairs
+	.global vu_005D1F50
+vu_005D1F50:
+	DMAret *
+	MPG 0, *
+L5D1F50_0000:
+	nop[e]                                  	nop
+	nop                                     	nop
+	nop                                     	b L5D1F50_0000
+	nop                                     	nop
+	.EndMPG
+	.EndDmaData
+
+; vu_005D1F80: 584 instruction pairs
+	.global vu_005D1F80
+vu_005D1F80:
+	DMAret *
+	MPG 0, *
+	sub.z vf01z, vf01z, vf01z               	mr32.z vf04z, vf00z
+	sub.z vf02z, vf02z, vf02z               	nop
+	sub[i].z vf03z, vf03z, vf03z            	loi 0.5
+	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, 1008(vi00)
+	nop                                     	lq.xyw vf02xyw, 1009(vi00)
+	nop                                     	lq.xyw vf03xyw, 1010(vi00)
+	nop                                     	lq.xyw vf04xyw, 1011(vi00)
+	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, 1016(vi00)
+	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, 1017(vi00)
+	mul.w vf07w, vf08w, vf03w               	nop
+	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, 1015(vi00)
+	subw.xy vf01xy, vf01xy, vf05w           	nop
+	subw.xy vf02xy, vf02xy, vf06w           	nop
+	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, 1021(vi00)
+	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, 1022(vi00)
+	add.xy vf30xy, vf30xy, vf31xy           	mr32.x vf26x, vf26x
+	mul.xy vf01xy, vf01xy, vf29xy           	mr32.x vf24x, vf26x
+	mul.xy vf02xy, vf02xy, vf29xy           	nop
+	mul.xy vf03xy, vf03xy, vf29xy           	nop
+	mul.xyz vf04xyz, vf04xyz, vf29xyz       	nop
+	nop                                     	sq.xyzw vf26xyzw, 1021(vi00)
+	nop                                     	sq.xyzw vf24xyzw, 1022(vi00)
+	nop                                     	sq.xyzw vf30xyzw, 1017(vi00)
+	nop                                     	xtop vi03
+	nop                                     	iaddiu vi02, vi00, 0x90
+	nop                                     	iaddiu vi01, vi00, 0x1b1
+	nop                                     	sq.xyzw vf04xyzw, 1011(vi00)
+	nop                                     	lq.zw vf04zw, 1014(vi00)
+	max[i].x vf04x, vf00x, vf00x            	loi 255.0
+	addi.y vf04y, vf00y, i                  	sq.xyzw vf01xyzw, 1008(vi00)
+	nop                                     	sq.xyzw vf02xyzw, 1009(vi00)
+	nop                                     	sq.xyzw vf03xyzw, 1010(vi00)
+	nop                                     	isw.x vi03, 993(vi00)x
+	nop                                     	mr32.xyzw vf04xyzw, vf04xyzw
+	nop                                     	iaddiu vi03, vi00, 0x48
+	nop                                     	isw.w vi01, 993(vi00)w
+	nop                                     	ilw.w vi01, 735(vi00)w
+	nop                                     	mr32.xyzw vf04xyzw, vf04xyzw
+	nop                                     	isw.y vi03, 993(vi00)y
+	nop                                     	isw.z vi02, 993(vi00)z
+	nop                                     	ibeq vi01, vi00, L5D1F80_002C
+	nop                                     	sq.xyzw vf04xyzw, 992(vi00)
+	nop                                     	bal vi01, L5D1F80_0224
+	nop                                     	isw.w vi00, 735(vi00)w
+L5D1F80_002C:
+	nop                                     	ilw.x vi01, 993(vi00)x
+	nop                                     	xitop vi02
+	nop                                     	isw.x vi02, 994(vi00)x
+	nop                                     	isw.z vi01, 994(vi00)z
+L5D1F80_0030:
+	nop                                     	ilw.z vi01, 994(vi00)z
+	nop                                     	lq.z vf10z, 734(vi00)
+	nop[i]                                  	loi 0.00048828125
+	nop                                     	iaddiu vi02, vi00, 0x7ff
+	nop                                     	lq.xyzw vf05xyzw, 0(vi01)
+	nop                                     	lq.xyzw vf06xyzw, 1(vi01)
+	nop                                     	lq.xyzw vf07xyzw, 3(vi01)
+	nop                                     	lq.xyzw vf11xyzw, 2(vi01)
+	nop                                     	lq.xyzw vf09xyzw, 5(vi01)
+	nop                                     	iaddiu vi03, vi01, 6
+	nop                                     	lq.xyzw vf08xyzw, 4(vi01)
+	nop                                     	isw.z vi03, 994(vi00)z
+	addw.x vf10x, vf00x, vf07w              	rinit r, vf09x
+	itof0.w vf06w, vf06w                    	mtir vi01, vf06w
+	nop                                     	sq.xyzw vf09xyzw, 995(vi00)
+	itof0.w vf07w, vf09w                    	mtir vi03, vf09w
+	mulz.x vf10x, vf10x, vf10z              	iaddiu vi04, vi00, 0x7ff
+	muli[i].w vf06w, vf06w, i               	loi 0.00048828125
+	addw.y vf09y, vf00y, vf05w              	iand vi03, vi03, vi04
+	muli.w vf05w, vf07w, i                  	mfir.y vf10y, vi03
+	nop[i]                                  	loi 0.00390625
+	ftoi0.w vf06w, vf06w                    	sq.x vf10x, 996(vi00)
+	nop                                     	sq.y vf09y, 996(vi00)
+	ftoi0.w vf05w, vf05w                    	rnext.x vf00x, r
+	nop                                     	rnext.x vf00x, r
+	nop                                     	mtir vi03, vf06w
+	nop                                     	iand vi03, vi03, vi02
+	nop                                     	mtir vi05, vf05w
+	nop                                     	iand vi04, vi05, vi04
+	nop                                     	mfir.x vf10x, vi04
+	nop                                     	rnext.x vf00x, r
+	nop                                     	rnext.x vf00x, r
+	nop                                     	rnext.x vf00x, r
+	nop                                     	rnext.x vf09x, r
+	nop                                     	rnext.x vf00x, r
+	nop                                     	rnext.x vf00x, r
+	nop                                     	rnext.x vf00x, r
+	nop                                     	rnext.x vf00x, r
+	itof0.xy vf10xy, vf10xy                 	rnext.x vf00x, r
+	nop                                     	rnext.y vf09y, r
+	nop                                     	iand vi02, vi01, vi02
+	itof0.xyzw vf11xyzw, vf11xyzw           	mfir.w vf09w, vi03
+	muli.xy vf10xy, vf10xy, i               	iaddiu vi01, vi00, 0x10
+	subw.xy vf12xy, vf09xy, vf00w           	iaddiu vi03, vi00, 0x3a0
+L5D1F80_005C:
+	nop                                     	iaddi vi04, vi01, -8
+	nop                                     	rnext.xyz vf00xyz, r
+	nop                                     	ibgez vi04, L5D1F80_0069
+	nop                                     	rnext.xyz vf00xyz, r
+	nop                                     	iaddiu vi04, vi00, 0x10
+	nop                                     	isub vi04, vi04, vi01
+	nop                                     	rnext.xyz vf00xyz, r
+	nop                                     	ibeq vi04, vi00, L5D1F80_0069
+	nop                                     	rnext.xyz vf00xyz, r
+	nop                                     	bal vi03, L5D1F80_010D
+	nop                                     	isw.y vi04, 994(vi00)y
+	nop                                     	iaddiu vi01, vi00, 0x10
+	nop                                     	iaddiu vi03, vi00, 0x3a0
+L5D1F80_0069:
+	nop                                     	rnext.x vf00x, r
+	nop                                     	rnext.x vf00x, r
+	add.xy vf09xy, vf00xy, vf12xy           	rnext.x vf00x, r
+	addw.z vf09z, vf00z, vf00w              	rnext.x vf00x, r
+	mul.x vf12x, vf10x, vf12x               	rnext.x vf00x, r
+	max.w vf03w, vf09w, vf09w               	rnext.x vf02x, r
+	max.w vf13w, vf11w, vf11w               	rnext.x vf00x, r
+	subx.z vf01z, vf09z, vf09x              	rnext.x vf00x, r
+	addy.x vf12x, vf12x, vf10y              	rnext.x vf00x, r
+	addw.z vf12z, vf00z, vf00w              	rnext.x vf00x, r
+	max.w vf01w, vf09w, vf09w               	sqrt q, vf09y
+	addw.z vf09z, vf00z, vf00w              	rnext.x vf00x, r
+	miniw.x vf12x, vf12x, vf00w             	rnext.y vf02y, r
+	max.w vf02w, vf11w, vf11w               	rnext.x vf00x, r
+	max.w vf12w, vf11w, vf11w               	rnext.x vf00x, r
+	addw.z vf02z, vf00z, vf00w              	rnext.x vf00x, r
+	subw.xy vf03xy, vf02xy, vf00w           	rnext.x vf00x, r
+	addq.y vf02y, vf00y, q                  	rnext.x vf00x, r
+	mulx.xyz vf04xyz, vf11xyz, vf12x        	rnext.x vf01x, r
+	addw.z vf10z, vf00z, vf00w              	rnext.x vf00x, r
+	add.xy vf12xy, vf00xy, vf03xy           	rnext.x vf00x, r
+	suby.w vf05w, vf00w, vf02y              	rnext.x vf00x, r
+	max.w vf04w, vf11w, vf11w               	rnext.x vf00x, r
+	mul.x vf03x, vf10x, vf03x               	rnext.x vf00x, r
+	mulx.y vf09y, vf02y, vf09x              	rnext.y vf01y, r
+	addw.x vf09x, vf00x, vf05w              	sqrt q, vf12y
+	muly.z vf03z, vf01z, vf02y              	rnext.x vf00x, r
+	subx.z vf01z, vf02z, vf12x              	rnext.x vf00x, r
+	subw.xy vf02xy, vf01xy, vf00w           	rnext.x vf00x, r
+	mulax.xyz accxyz, vf05xyz, vf09x        	rnext.x vf00x, r
+	addy.x vf01x, vf03x, vf10y              	rnext.x vf00x, r
+	madday.xyz accxyz, vf06xyz, vf09y       	rnext.x vf09x, r
+	addq.y vf03y, vf00y, q                  	rnext.x vf00x, r
+	maddz.xyz vf14xyz, vf07xyz, vf03z       	rnext.x vf00x, r
+	miniw.x vf13x, vf01x, vf00w             	rnext.x vf00x, r
+	add.xy vf01xy, vf00xy, vf02xy           	rnext.x vf00x, r
+	suby.w vf05w, vf00w, vf03y              	rnext.x vf00x, r
+	mul.x vf03x, vf10x, vf02x               	rnext.y vf09y, r
+	mulx.y vf12y, vf03y, vf12x              	rnext.x vf00x, r
+	mulx.xyz vf13xyz, vf11xyz, vf13x        	sqrt q, vf01y
+	addw.x vf12x, vf00x, vf05w              	rnext.x vf00x, r
+	muly.z vf01z, vf01z, vf03y              	rnext.x vf00x, r
+	subw.xy vf02xy, vf09xy, vf00w           	rnext.x vf00x, r
+	addy.x vf09x, vf03x, vf10y              	rnext.x vf00x, r
+	mulax.xyz accxyz, vf05xyz, vf12x        	sq.xyzw vf13xyzw, 5(vi03)
+	madday.xyz accxyz, vf06xyz, vf12y       	rnext.x vf12x, r
+	maddz.xyz vf03xyz, vf07xyz, vf01z       	rnext.x vf00x, r
+	addq.y vf13y, vf00y, q                  	rnext.x vf00x, r
+	subx.z vf12z, vf12z, vf01x              	rnext.x vf00x, r
+	miniw.x vf13x, vf09x, vf00w             	rnext.x vf00x, r
+	add.xy vf09xy, vf00xy, vf02xy           	rnext.x vf00x, r
+	suby.w vf05w, vf00w, vf13y              	sq.xyzw vf03xyzw, 3(vi03)
+	mul.x vf03x, vf10x, vf02x               	rnext.y vf12y, r
+	mulx.y vf01y, vf13y, vf01x              	sq.xyzw vf04xyzw, 2(vi03)
+	mulx.xyz vf02xyz, vf11xyz, vf13x        	sqrt q, vf09y
+	addw.x vf01x, vf00x, vf05w              	rnext.x vf00x, r
+	muly.z vf12z, vf12z, vf13y              	rnext.x vf00x, r
+	subw.xy vf12xy, vf12xy, vf00w           	rnext.x vf00x, r
+	addy.x vf04x, vf03x, vf10y              	rnext.x vf00x, r
+	mulax.xyz accxyz, vf05xyz, vf01x        	sq.xyzw vf02xyzw, 8(vi03)
+	madday.xyz accxyz, vf06xyz, vf01y       	rnext.x vf00x, r
+	maddz.xyz vf01xyz, vf07xyz, vf12z       	rnext.x vf02x, r
+	addq.y vf03y, vf00y, q                  	rnext.x vf00x, r
+	subx.z vf09z, vf09z, vf09x              	rnext.x vf00x, r
+	miniw.x vf03x, vf04x, vf00w             	rnext.x vf00x, r
+	add.xy vf04xy, vf00xy, vf12xy           	rnext.x vf00x, r
+	suby.w vf05w, vf00w, vf03y              	sq.xyzw vf01xyzw, 6(vi03)
+	mul.x vf01x, vf10x, vf12x               	rnext.x vf00x, r
+	mulx.y vf09y, vf03y, vf09x              	rnext.y vf02y, r
+	mulx.xyz vf12xyz, vf11xyz, vf03x        	sq.xyzw vf08xyzw, 13(vi03)
+	addw.x vf09x, vf00x, vf05w              	sqrt q, vf04y
+	muly.z vf09z, vf09z, vf03y              	rnext.x vf00x, r
+	subw.xy vf02xy, vf02xy, vf00w           	rnext.x vf00x, r
+	max.w vf03w, vf09w, vf09w               	rnext.x vf00x, r
+	mulax.xyz accxyz, vf05xyz, vf09x        	sq.xyzw vf12xyzw, 11(vi03)
+	madday.xyz accxyz, vf06xyz, vf09y       	rnext.x vf00x, r
+	maddz.xyz vf03xyz, vf07xyz, vf09z       	rnext.x vf00x, r
+	addy.x vf01x, vf01x, vf10y              	rnext.x vf12x, r
+	addq.y vf04y, vf00y, q                  	rnext.x vf00x, r
+	subx.z vf09z, vf10z, vf04x              	rnext.x vf00x, r
+	add.xy vf09xy, vf00xy, vf02xy           	rnext.x vf00x, r
+	miniw.x vf01x, vf01x, vf00w             	sq.xyzw vf03xyzw, 9(vi03)
+	suby.w vf05w, vf00w, vf04y              	rnext.x vf00x, r
+	muly.z vf09z, vf09z, vf04y              	rnext.x vf00x, r
+	max.w vf03w, vf09w, vf09w               	rnext.y vf12y, r
+	mulx.xyz vf01xyz, vf11xyz, vf01x        	sqrt q, vf09y
+	addw.x vf03x, vf00x, vf05w              	isubiu vi02, vi02, 8
+	mulx.y vf09y, vf04y, vf04x              	isubiu vi01, vi01, 8
+	mul.x vf04x, vf10x, vf02x               	move.w vf12w, vf09w
+	subw.xy vf02xy, vf12xy, vf00w           	move.w vf01w, vf11w
+	mulax.xyz accxyz, vf05xyz, vf03x        	rnext.x vf00x, r
+	madday.xyz accxyz, vf06xyz, vf09y       	rnext.x vf00x, r
+	addq.y vf09y, vf00y, q                  	rnext.x vf00x, r
+	maddz.xyz vf03xyz, vf07xyz, vf09z       	sq.xyzw vf01xyzw, 14(vi03)
+	addw.z vf09z, vf00z, vf00w              	move.w vf01w, vf11w
+	addy.x vf12x, vf04x, vf10y              	rnext.x vf00x, r
+	suby.w vf05w, vf00w, vf09y              	rnext.x vf00x, r
+	add.xy vf04xy, vf00xy, vf02xy           	sq.xyzw vf03xyzw, 12(vi03)
+	subx.z vf09z, vf09z, vf09x              	rnext.x vf03x, r
+	miniw.x vf01x, vf12x, vf00w             	rnext.x vf00x, r
+	addw.x vf12x, vf00x, vf05w              	rnext.x vf00x, r
+	mulx.y vf12y, vf09y, vf09x              	rnext.x vf00x, r
+	muly.z vf09z, vf09z, vf09y              	rnext.x vf00x, r
+	mulx.xyz vf01xyz, vf11xyz, vf01x        	rnext.x vf00x, r
+	mulax.xyz accxyz, vf05xyz, vf12x        	sqrt q, vf04y
+	madday.xyz accxyz, vf06xyz, vf12y       	rnext.y vf03y, r
+	maddz.xyz vf12xyz, vf07xyz, vf09z       	rnext.x vf00x, r
+	max.w vf14w, vf09w, vf09w               	sq.xyzw vf01xyzw, 17(vi03)
+	mul.x vf09x, vf10x, vf02x               	rnext.x vf00x, r
+	addw.z vf09z, vf00z, vf00w              	rnext.x vf00x, r
+	subw.xy vf01xy, vf03xy, vf00w           	sq.xyzw vf12xyzw, 15(vi03)
+	addq.y vf12y, vf00y, q                  	rnext.x vf00x, r
+	addy.x vf02x, vf09x, vf10y              	rnext.x vf00x, r
+	subx.z vf09z, vf09z, vf04x              	rnext.x vf12x, r
+	add.xy vf09xy, vf00xy, vf01xy           	rnext.x vf00x, r
+	suby.w vf05w, vf00w, vf12y              	rnext.x vf00x, r
+	mulx.y vf01y, vf12y, vf04x              	rnext.x vf00x, r
+	muly.z vf09z, vf09z, vf12y              	rnext.x vf00x, r
+	miniw.x vf04x, vf02x, vf00w             	rnext.x vf00x, r
+	addw.x vf03x, vf00x, vf05w              	rnext.y vf12y, r
+	max.w vf01w, vf09w, vf09w               	sqrt q, vf09y
+	mul.x vf02x, vf10x, vf01x               	move.w vf04w, vf11w
+	mulx.xyz vf04xyz, vf11xyz, vf04x        	nop
+	mulax.xyz accxyz, vf05xyz, vf03x        	nop
+	madday.xyz accxyz, vf06xyz, vf01y       	nop
+	maddz.xyz vf01xyz, vf07xyz, vf09z       	nop
+	addy.x vf04x, vf02x, vf10y              	sq.xyzw vf04xyzw, 20(vi03)
+	addq.y vf09y, vf00y, q                  	nop
+	addw.z vf09z, vf00z, vf00w              	sq.xyzw vf14xyzw, 0(vi03)
+	miniw.x vf01x, vf04x, vf00w             	sq.xyzw vf01xyzw, 18(vi03)
+	suby.w vf05w, vf00w, vf09y              	sq.xyzw vf08xyzw, 10(vi03)
+	subx.z vf09z, vf09z, vf09x              	move.w vf01w, vf11w
+	mulx.xyz vf01xyz, vf11xyz, vf01x        	sq.xyzw vf08xyzw, 16(vi03)
+	addw.x vf04x, vf00x, vf05w              	sq.xyzw vf08xyzw, 19(vi03)
+	mulx.y vf04y, vf09y, vf09x              	sq.xyzw vf08xyzw, 22(vi03)
+	muly.z vf09z, vf09z, vf09y              	sq.xyzw vf08xyzw, 7(vi03)
+	max.w vf01w, vf09w, vf09w               	sq.xyzw vf01xyzw, 23(vi03)
+	mulax.xyz accxyz, vf05xyz, vf04x        	sq.xyzw vf08xyzw, 4(vi03)
+	madday.xyz accxyz, vf06xyz, vf04y       	sq.xyzw vf08xyzw, 1(vi03)
+	maddz.xyz vf01xyz, vf07xyz, vf09z       	iaddiu vi03, vi03, 0x18
+	nop                                     	ibne vi02, vi00, L5D1F80_005C
+	subw.xy vf12xy, vf12xy, vf00w           	sq.xyzw vf01xyzw, -3(vi03)
+	nop                                     	iaddiu vi02, vi00, 0x10
+	nop                                     	isub vi01, vi02, vi01
+	nop                                     	rnext.xyz vf00xyz, r
+	nop                                     	ibeq vi01, vi00, L5D1F80_00FE
+	nop                                     	rnext.xyz vf00xyz, r
+	nop                                     	bal vi03, L5D1F80_010D
+	nop                                     	isw.y vi01, 994(vi00)y
+L5D1F80_00FE:
+	nop                                     	ilw.x vi01, 994(vi00)x
+	nop                                     	isubiu vi01, vi01, 1
+	nop                                     	isw.x vi01, 994(vi00)x
+	nop                                     	ibne vi01, vi00, L5D1F80_0030
+	nop                                     	nop
+	nop                                     	ilw.x vi02, 993(vi00)x
+	nop                                     	ilw.y vi01, 993(vi00)y
+	nop                                     	iadd vi03, vi00, vi02
+	nop                                     	iadd vi02, vi00, vi01
+	nop                                     	iadd vi01, vi00, vi03
+	nop                                     	isw.x vi02, 993(vi00)x
+	nop[e]                                  	isw.y vi01, 993(vi00)y
+	nop                                     	nop
+	nop                                     	b L5D1F80_002C
+	nop                                     	nop
+L5D1F80_010D:
+	nop                                     	iaddiu vi04, vi00, 0x3a0
+L5D1F80_010E:
+	nop                                     	ilw.z vi05, 993(vi00)z
+	nop                                     	lq.yzw vf13yzw, 733(vi00)
+	nop                                     	iaddiu vi07, vi00, 0x4000
+	nop                                     	iaddiu vi06, vi00, 0x20
+	nop                                     	iadd vi07, vi07, vi07
+	nop                                     	ior vi06, vi07, vi06
+	nop                                     	sq.yzw vf13yzw, 0(vi05)
+	nop                                     	isw.x vi06, 0(vi05)x
+	nop                                     	iaddiu vi05, vi05, 1
+	nop                                     	lq.xyzw vf13xyzw, 0(vi04)
+	nop                                     	lq.xyzw vf14xyzw, 2(vi04)
+	nop                                     	lq.xyzw vf08xyzw, 1(vi04)
+	nop                                     	bal vi07, L5D1F80_0136
+	nop                                     	iaddiu vi06, vi04, 3
+	nop                                     	lq.xyzw vf13xyzw, 0(vi06)
+	nop                                     	lq.xyzw vf14xyzw, 2(vi06)
+	nop                                     	lq.xyzw vf08xyzw, 1(vi06)
+	nop                                     	bal vi07, L5D1F80_0136
+	nop                                     	iaddiu vi04, vi06, 3
+	nop                                     	lq.xyzw vf13xyzw, 0(vi04)
+	nop                                     	lq.xyzw vf14xyzw, 2(vi04)
+	nop                                     	lq.xyzw vf08xyzw, 1(vi04)
+	nop                                     	bal vi07, L5D1F80_0136
+	nop                                     	iaddiu vi06, vi04, 3
+	nop                                     	lq.xyzw vf13xyzw, 0(vi06)
+	nop                                     	lq.xyzw vf14xyzw, 2(vi06)
+	nop                                     	lq.xyzw vf08xyzw, 1(vi06)
+	nop                                     	bal vi07, L5D1F80_0136
+	nop                                     	iaddiu vi04, vi06, 3
+	nop                                     	ilw.z vi01, 993(vi00)z
+	nop                                     	ilw.w vi06, 993(vi00)w
+	nop                                     	ilw.y vi05, 994(vi00)y
+	nop                                     	xgkick vi01
+	nop                                     	isw.z vi06, 993(vi00)z
+	nop                                     	isubiu vi05, vi05, 4
+	nop                                     	isw.w vi01, 993(vi00)w
+	nop                                     	ibne vi05, vi00, L5D1F80_010E
+	nop                                     	isw.y vi05, 994(vi00)y
+	nop                                     	jr vi03
+	nop                                     	nop
+L5D1F80_0136:
+	nop                                     	lq.xyz vf04xyz, 735(vi00)
+	nop                                     	lq.xy vf09xy, 734(vi00)
+	nop                                     	lq.xyz vf15xyz, 1019(vi00)
+	sub.xyz vf04xyz, vf04xyz, vf13xyz       	rnext.x vf00x, r
+	nop                                     	rnext.x vf00x, r
+	nop                                     	rnext.x vf00x, r
+	nop                                     	rnext.x vf00x, r
+	mul.xyz vf04xyz, vf04xyz, vf04xyz       	rnext.x vf00x, r
+	nop                                     	rnext.x vf03x, r
+	nop                                     	rnext.z vf00z, r
+	nop                                     	rnext.z vf00z, r
+	addy.x vf01x, vf04x, vf04y              	rnext.z vf00z, r
+	nop                                     	rnext.z vf00z, r
+	nop                                     	rnext.z vf00z, r
+	addy.z vf03z, vf00z, vf08y              	rnext.z vf09z, r
+	addz.x vf01x, vf01x, vf04z              	rnext.x vf00x, r
+	addx.y vf03y, vf00y, vf08x              	rnext.x vf00x, r
+	subw.x vf04x, vf03x, vf00w              	rnext.x vf00x, r
+	mul.xyz vf15xyz, vf14xyz, vf15xyz       	rnext.x vf00x, r
+	muly.x vf14x, vf01x, vf09y              	rnext.x vf00x, r
+	addx.x vf03x, vf00x, vf08x              	rnext.x vf01x, r
+	addx.y vf04y, vf00y, vf04x              	lq.yz vf01yz, 995(vi00)
+	subw[i].z vf09z, vf09z, vf00w           	loi 2.0
+	addx.x vf02x, vf14x, vf09x              	lq.y vf14y, 996(vi00)
+	subw.x vf14x, vf01x, vf00w              	mtir vi08, vf13w
+	muly.xy vf04xy, vf04xy, vf01y           	iaddiu vi08, vi08, 0x2e0
+	mulz.z vf04z, vf09z, vf01z              	lq.xyw vf01xyw, 1008(vi00)
+	max.x vf30x, vf02x, vf00x               	lq.xyz vf28xyz, 1(vi08)
+	muli[i].x vf14x, vf14x, i               	loi 1.0
+	addw.y vf16y, vf00y, vf08w              	lq.xyzw vf21xyzw, 2(vi08)
+	add.xyz vf09xyz, vf03xyz, vf04xyz       	lq.xyzw vf04xyzw, 1011(vi00)
+	miniw.x vf26x, vf30x, vf00w             	rnext.xyz vf00xyz, r
+	subi.x vf14x, vf14x, i                  	lq.xyzw vf19xyzw, 5(vi08)
+	addz.x vf16x, vf00x, vf08z              	rnext.xyz vf00xyz, r
+	addz.x vf20x, vf00x, vf21z              	rnext.xyz vf00xyz, r
+	mulx.w vf15w, vf14w, vf26x              	rnext.xyz vf00xyz, r
+	muly.x vf26x, vf14x, vf14y              	lq.x vf14x, 996(vi00)
+	add.xy vf25xy, vf21xy, vf16xy           	lq.xyz vf21xyz, 3(vi08)
+	nop                                     	rnext.xyz vf00xyz, r
+	addz.x vf17x, vf00x, vf19z              	rnext.xyz vf00xyz, r
+	mulx.x vf26x, vf14x, vf26x              	rnext.xyz vf00xyz, r
+	add.xy vf18xy, vf19xy, vf16xy           	lq.xyz vf19xyz, 4(vi08)
+	nop                                     	rnext.xyz vf00xyz, r
+	nop                                     	rnext.xyz vf00xyz, r
+	add.x vf14x, vf14x, vf26x               	rnext.xyz vf00xyz, r
+	nop                                     	rnext.xyz vf00xyz, r
+	nop                                     	rnext.xyz vf00xyz, r
+	addw.z vf20z, vf00z, vf00w              	rnext.xyz vf00xyz, r
+	addx.z vf10z, vf00z, vf14x              	lq.xyz vf14xyz, 0(vi08)
+	addw.z vf17z, vf00z, vf00w              	rnext.xyz vf00xyz, r
+	addw.z vf25z, vf00z, vf00w              	rnext.xyz vf00xyz, r
+	addw.y vf20y, vf00y, vf21w              	rnext.xyz vf00xyz, r
+	addw.y vf17y, vf00y, vf19w              	sq.z vf10z, 996(vi00)
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	lq.z vf01z, 996(vi00)
+	ftoi0.xyzw vf15xyzw, vf15xyzw           	rnext.xyz vf00xyz, r
+	add.xy vf20xy, vf20xy, vf16xy           	rnext.xyz vf00xyz, r
+	add.xy vf17xy, vf17xy, vf16xy           	rnext.xyz vf00xyz, r
+	mulz.z vf10z, vf14z, vf01z              	rnext.xyz vf00xyz, r
+	mulz.z vf18z, vf28z, vf01z              	rnext.xyz vf00xyz, r
+	mulz.z vf02z, vf21z, vf01z              	rnext.xyz vf00xyz, r
+	mulz.z vf01z, vf19z, vf01z              	rnext.xyz vf00xyz, r
+	addz.xy vf14xy, vf14xy, vf10z           	rnext.xyz vf00xyz, r
+	addz.xy vf28xy, vf28xy, vf18z           	rnext.xyz vf00xyz, r
+	addz.xy vf21xy, vf21xy, vf02z           	rnext.xyz vf00xyz, r
+	addz.xy vf19xy, vf19xy, vf01z           	rnext.xyz vf00xyz, r
+	mul.xyz vf22xyz, vf14xyz, vf09xyz       	rnext.xyz vf00xyz, r
+	mul.xyz vf14xyz, vf28xyz, vf09xyz       	rnext.xyz vf00xyz, r
+	mul.xyz vf23xyz, vf21xyz, vf09xyz       	rnext.xyz vf00xyz, r
+	mul.xyz vf28xyz, vf19xyz, vf09xyz       	rnext.xyz vf00xyz, r
+	add.xyz vf21xyz, vf22xyz, vf13xyz       	rnext.xyz vf00xyz, r
+	add.xyz vf14xyz, vf14xyz, vf13xyz       	lq.xyw vf02xyw, 1009(vi00)
+	add.xyz vf19xyz, vf23xyz, vf13xyz       	lq.xyzw vf03xyzw, 1010(vi00)
+	add.xyz vf28xyz, vf28xyz, vf13xyz       	nop
+	maddax.xyw accxyw, vf01xyw, vf21x       	nop
+	madday.xyw accxyw, vf02xyw, vf21y       	nop
+	maddz.xyzw vf21xyzw, vf03xyzw, vf21z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	maddax.xyw accxyw, vf01xyw, vf14x       	nop
+	madday.xyw accxyw, vf02xyw, vf14y       	lq.xyw vf26xyw, 992(vi00)
+	maddz.xyzw vf14xyzw, vf03xyzw, vf14z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	div q, vf00w, vf21w
+	addw.z vf18z, vf00z, vf00w              	nop
+	suby.w vf06w, vf21w, vf26y              	nop
+	maddax.xyw accxyw, vf01xyw, vf19x       	nop
+	suby.w vf05w, vf14w, vf26y              	nop
+	madday.xyw accxyw, vf02xyw, vf19y       	nop
+	mulx.w vf06w, vf06w, vf26x              	nop
+	addq.x vf23x, vf00x, q                  	nop
+	maddz.xyzw vf19xyzw, vf03xyzw, vf19z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	mulx.w vf05w, vf05w, vf26x              	nop
+	maddax.xyw accxyw, vf01xyw, vf28x       	nop
+	max.w vf06w, vf06w, vf00w               	nop
+	mulx.xyz vf23xyz, vf21xyz, vf23x        	div q, vf00w, vf14w
+	madday.xyw accxyw, vf02xyw, vf28y       	lq.z vf26z, 1021(vi00)
+	suby.w vf07w, vf19w, vf26y              	nop
+	max.w vf05w, vf05w, vf00w               	nop
+	maddz.xyzw vf28xyzw, vf03xyzw, vf28z    	nop
+	adda.z accz, vf00z, vf26z               	lq.xyz vf24xyz, 1022(vi00)
+	mini.w vf20w, vf06w, vf26w              	nop
+	addq.y vf22y, vf00y, q                  	lq.xyz vf30xyz, 1017(vi00)
+	mulx.w vf06w, vf07w, vf26x              	nop
+	maddw.z vf25z, vf24z, vf21w             	sq.xyz vf25xyz, 0(vi05)
+	mul.xy vf25xy, vf21xy, vf24xy           	div q, vf00w, vf19w
+	add.xyz vf20xyz, vf23xyz, vf30xyz       	sq.xyz vf20xyz, 3(vi05)
+	suby.w vf07w, vf28w, vf26y              	nop
+	maddw.z vf21z, vf24z, vf14w             	nop
+	max.w vf06w, vf06w, vf00w               	fcset 0x3ffff
+	clipw.xyz vf25xyz, vf21w                	nop
+	mul.xy vf21xy, vf14xy, vf24xy           	iaddiu vi09, vi05, 0x48
+	addq.z vf01z, vf00z, q                  	iaddiu vi08, vi08, 6
+	mini.w vf17w, vf05w, vf26w              	sq.xyz vf17xyz, 7(vi05)
+	muly.xyz vf17xyz, vf14xyz, vf22y        	iaddiu vi10, vi00, 0x7fff
+	ftoi4.xyzw vf25xyzw, vf20xyzw           	iaddiu vi10, vi10, 1
+	mulz.xyz vf18xyz, vf19xyz, vf01z        	sq.xyz vf18xyz, 5(vi05)
+	mulx.w vf05w, vf07w, vf26x              	div q, vf00w, vf28w
+	mul.xy vf14xy, vf19xy, vf24xy           	fcand vi01, 0x3ffff
+	add.xyz vf17xyz, vf17xyz, vf30xyz       	iaddiu vi11, vi01, 0x7fff
+	mini.w vf20w, vf06w, vf26w              	iand vi11, vi10, vi11
+	clipw.xyz vf21xyz, vf14w                	mtir vi01, vf25w
+	maddw.z vf14z, vf24z, vf19w             	ior vi11, vi01, vi11
+	add.xyz vf20xyz, vf18xyz, vf30xyz       	mfir.w vf25w, vi11
+	max.w vf05w, vf05w, vf00w               	sq.xyzw vf15xyzw, 1(vi05)
+	mulq.xyz vf19xyz, vf28xyz, q            	iaddiu vi05, vi05, 9
+	clipw.xyz vf14xyz, vf19w                	fcand vi01, 0x3ffff
+	mul.xy vf25xy, vf28xy, vf24xy           	sq.xyzw vf25xyzw, -7(vi05)
+	mini.w vf18w, vf05w, vf26w              	iaddiu vi11, vi01, 0x7fff
+	add.xyz vf18xyz, vf19xyz, vf30xyz       	iand vi11, vi10, vi11
+L5D1F80_01B6:
+	maddw.z vf25z, vf24z, vf28w             	nop
+	ftoi4.xyzw vf17xyzw, vf17xyzw           	nop
+	addw.z vf19z, vf00z, vf00w              	lq.xyz vf28xyz, 1(vi08)
+	addw.z vf14z, vf00z, vf00w              	lq.xyzw vf27xyzw, 2(vi08)
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	lq.xyz vf23xyz, 0(vi08)
+	clipw.xyz vf25xyz, vf28w                	rnext.xyz vf00xyz, r
+	ftoi4.xyzw vf18xyzw, vf18xyzw           	lq.xyzw vf25xyzw, 5(vi08)
+	addz.x vf19x, vf00x, vf27z              	fcand vi01, 0x3ffff
+	addw.y vf19y, vf00y, vf27w              	rnext.xyz vf00xyz, r
+	add.xy vf22xy, vf27xy, vf16xy           	lq.z vf01z, 996(vi00)
+	addz.x vf26x, vf00x, vf25z              	rnext.xyz vf00xyz, r
+	addw.y vf26y, vf00y, vf25w              	rnext.xyz vf00xyz, r
+	add.xy vf21xy, vf25xy, vf16xy           	lq.xyz vf27xyz, 3(vi08)
+	add.xy vf19xy, vf19xy, vf16xy           	lq.xyz vf25xyz, 4(vi08)
+	mulz.z vf12z, vf23z, vf01z              	rnext.xyz vf00xyz, r
+	mulz.z vf10z, vf28z, vf01z              	rnext.xyz vf00xyz, r
+	mulz.z vf02z, vf27z, vf01z              	rnext.xyz vf00xyz, r
+	mulz.z vf01z, vf25z, vf01z              	rnext.xyz vf00xyz, r
+	add.xy vf14xy, vf26xy, vf16xy           	rnext.xyz vf00xyz, r
+	addz.xy vf23xy, vf23xy, vf12z           	rnext.xyz vf00xyz, r
+	addz.xy vf28xy, vf28xy, vf10z           	rnext.xyz vf00xyz, r
+	addz.xy vf27xy, vf27xy, vf02z           	rnext.xyz vf00xyz, r
+	addz.xy vf25xy, vf25xy, vf01z           	rnext.xyz vf00xyz, r
+	mul.xyz vf29xyz, vf23xyz, vf09xyz       	rnext.xyz vf00xyz, r
+	mul.xyz vf23xyz, vf28xyz, vf09xyz       	rnext.xyz vf00xyz, r
+	mul.xyz vf31xyz, vf27xyz, vf09xyz       	rnext.xyz vf00xyz, r
+	mul.xyz vf28xyz, vf25xyz, vf09xyz       	rnext.xyz vf00xyz, r
+	add.xyz vf27xyz, vf29xyz, vf13xyz       	rnext.xyz vf00xyz, r
+	add.xyz vf23xyz, vf23xyz, vf13xyz       	rnext.xyz vf00xyz, r
+	add.xyz vf25xyz, vf31xyz, vf13xyz       	rnext.xyz vf00xyz, r
+	add.xyz vf28xyz, vf28xyz, vf13xyz       	rnext.xyz vf00xyz, r
+	maddax.xyw accxyw, vf01xyw, vf27x       	rnext.xyz vf00xyz, r
+	madday.xyw accxyw, vf02xyw, vf27y       	rnext.xyz vf00xyz, r
+	maddz.xyzw vf27xyzw, vf03xyzw, vf27z    	rnext.xyz vf00xyz, r
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	rnext.xyz vf00xyz, r
+	maddax.xyw accxyw, vf01xyw, vf23x       	rnext.xyz vf00xyz, r
+	madday.xyw accxyw, vf02xyw, vf23y       	lq.xyw vf26xyw, 992(vi00)
+	maddz.xyzw vf23xyzw, vf03xyzw, vf23z    	rnext.xyz vf00xyz, r
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	div q, vf00w, vf27w
+	addw.z vf21z, vf00z, vf00w              	rnext.xyz vf00xyz, r
+	suby.w vf06w, vf27w, vf26y              	mtir vi12, vf17w
+	maddax.xyw accxyw, vf01xyw, vf25x       	ior vi12, vi12, vi11
+	ftoi4.xyzw vf20xyzw, vf20xyzw           	iaddiu vi11, vi01, 0x7fff
+	suby.w vf05w, vf23w, vf26y              	fcand vi01, 0x3ffff
+	madday.xyw accxyw, vf02xyw, vf25y       	mfir.w vf17w, vi12
+	mulx.w vf06w, vf06w, vf26x              	div q, vf00w, vf23w
+	addq.x vf31x, vf00x, q                  	iand vi12, vi10, vi11
+	maddz.xyzw vf25xyzw, vf03xyzw, vf25z    	iaddiu vi11, vi01, 0x7fff
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	mtir vi01, vf20w
+	mulx.w vf05w, vf05w, vf26x              	iand vi11, vi10, vi11
+	maddax.xyw accxyw, vf01xyw, vf28x       	ior vi10, vi01, vi12
+	max.w vf20w, vf06w, vf00w               	mtir vi01, vf18w
+	mulx.xyz vf31xyz, vf27xyz, vf31x        	div q, vf00w, vf25w
+	madday.xyw accxyw, vf02xyw, vf28y       	rnext.xyz vf00xyz, r
+	addw.z vf22z, vf00z, vf00w              	rnext.xyz vf00xyz, r
+	suby.w vf06w, vf25w, vf26y              	rnext.xyz vf00xyz, r
+	addq.y vf29y, vf00y, q                  	ior vi11, vi01, vi11
+	max.w vf05w, vf05w, vf00w               	mfir.w vf18w, vi11
+	maddz.xyzw vf28xyzw, vf03xyzw, vf28z    	rnext.xyz vf00xyz, r
+	adda.z accz, vf00z, vf26z               	iaddiu vi08, vi08, 6
+	mini.w vf19w, vf20w, vf26w              	sq.xyz vf22xyz, 0(vi05)
+	addq.z vf01z, vf00z, q                  	sq.xyzw vf15xyzw, 1(vi05)
+	mulx.w vf07w, vf06w, vf26x              	mfir.w vf20w, vi10
+	maddw.z vf27z, vf24z, vf27w             	sq.xyz vf19xyz, 3(vi05)
+	mul.xy vf27xy, vf27xy, vf24xy           	sq.xyzw vf17xyzw, -5(vi05)
+	add.xyz vf19xyz, vf31xyz, vf30xyz       	sq.xyz vf21xyz, 5(vi05)
+	suby.w vf06w, vf28w, vf26y              	sq.xyzw vf20xyzw, -3(vi05)
+	maddw.z vf14z, vf24z, vf23w             	sq.xyz vf14xyz, 7(vi05)
+	mulz.xyz vf20xyz, vf25xyz, vf01z        	sq.xyzw vf18xyzw, -1(vi05)
+	max.w vf20w, vf07w, vf00w               	nop
+	clipw.xyz vf27xyz, vf27w                	nop
+	mul.xy vf14xy, vf23xy, vf24xy           	div q, vf00w, vf28w
+	mini.w vf17w, vf05w, vf26w              	iaddiu vi10, vi00, 0x7fff
+	muly.xyz vf17xyz, vf23xyz, vf29y        	iaddiu vi10, vi10, 1
+	ftoi4.xyzw vf18xyzw, vf19xyzw           	fcand vi01, 0x3ffff
+	mulx.w vf05w, vf06w, vf26x              	iaddiu vi11, vi01, 0x7fff
+	mul.xy vf23xy, vf25xy, vf24xy           	iand vi11, vi10, vi11
+	add.xyz vf17xyz, vf17xyz, vf30xyz       	nop
+	mini.w vf20w, vf20w, vf26w              	mtir vi01, vf18w
+	clipw.xyz vf14xyz, vf23w                	ior vi11, vi01, vi11
+	maddw.z vf23z, vf24z, vf25w             	nop
+	add.xyz vf20xyz, vf20xyz, vf30xyz       	mfir.w vf18w, vi11
+	max.w vf05w, vf05w, vf00w               	iaddiu vi05, vi05, 9
+	mulq.xyz vf25xyz, vf28xyz, q            	fcand vi01, 0x3ffff
+	clipw.xyz vf23xyz, vf25w                	iaddiu vi11, vi01, 0x7fff
+	nop                                     	sq.xyzw vf18xyzw, -7(vi05)
+	mini.w vf18w, vf05w, vf26w              	iand vi11, vi10, vi11
+	add.xyz vf18xyz, vf25xyz, vf30xyz       	ibne vi05, vi09, L5D1F80_01B6
+	mul.xy vf25xy, vf28xy, vf24xy           	nop
+	maddw.z vf25z, vf24z, vf28w             	nop
+	ftoi4.xyzw vf17xyzw, vf17xyzw           	nop
+	clipw.xyz vf25xyz, vf28w                	fcand vi01, 0x3ffff
+	nop                                     	mtir vi08, vf17w
+	nop                                     	ior vi08, vi08, vi11
+	nop                                     	iaddiu vi11, vi01, 0x7fff
+	ftoi4.xyzw vf20xyzw, vf20xyzw           	fcand vi01, 0x3ffff
+	nop                                     	mfir.w vf17w, vi08
+	nop                                     	iand vi08, vi10, vi11
+	ftoi4.xyzw vf18xyzw, vf18xyzw           	iaddiu vi11, vi01, 0x7fff
+	nop                                     	mtir vi01, vf20w
+	nop                                     	iand vi11, vi10, vi11
+	nop                                     	ior vi10, vi01, vi08
+	nop                                     	mtir vi01, vf18w
+	nop                                     	ior vi11, vi01, vi11
+	nop                                     	mfir.w vf18w, vi11
+	nop                                     	mfir.w vf20w, vi10
+	nop                                     	sq.xyzw vf17xyzw, -5(vi05)
+	nop                                     	sq.xyzw vf18xyzw, -1(vi05)
+	nop                                     	jr vi07
+	nop                                     	sq.xyzw vf20xyzw, -3(vi05)
+L5D1F80_0224:
+	nop                                     	iaddiu vi02, vi00, 0x2e0
+	nop                                     	lq.xyz vf06xyz, 1(vi02)
+	nop[i]                                  	loi 0.000244140625
+	addi.x vf01x, vf00x, i                  	lq.xyzw vf05xyzw, 2(vi02)
+	itof0.xyz vf02xyz, vf06xyz              	lq.xyz vf10xyz, 0(vi02)
+	nop                                     	lq.xyz vf07xyz, 3(vi02)
+	mulx.xyz vf02xyz, vf02xyz, vf01x        	lq.xyzw vf06xyzw, 5(vi02)
+	itof0.xyzw vf05xyzw, vf05xyzw           	lq.xyz vf03xyz, 4(vi02)
+	itof0.xyz vf10xyz, vf10xyz              	iaddiu vi03, vi02, 0xc0
+	itof0.xyz vf07xyz, vf07xyz              	iaddiu vi02, vi02, 6
+	itof0.xyzw vf06xyzw, vf06xyzw           	sq.xyz vf02xyz, -5(vi02)
+L5D1F80_022F:
+	itof0.xyz vf12xyz, vf03xyz              	lq.xyz vf04xyz, 1(vi02)
+	mulx.xyz vf11xyz, vf10xyz, vf01x        	lq.xyzw vf02xyzw, 2(vi02)
+	mulx.xyzw vf10xyzw, vf05xyzw, vf01x     	lq.xyz vf05xyz, 3(vi02)
+	mulx.xyz vf09xyz, vf07xyz, vf01x        	lq.xyz vf03xyz, 4(vi02)
+	itof0.xyz vf08xyz, vf04xyz              	lq.xyzw vf04xyzw, 5(vi02)
+	mulx.xyz vf12xyz, vf12xyz, vf01x        	lq.xyz vf07xyz, 0(vi02)
+	nop                                     	sq.xyz vf11xyz, -6(vi02)
+	mulx.xyzw vf11xyzw, vf06xyzw, vf01x     	sq.xyzw vf10xyzw, -4(vi02)
+	nop                                     	sq.xyz vf09xyz, -3(vi02)
+	mulx.xyz vf06xyz, vf08xyz, vf01x        	sq.xyz vf12xyz, -2(vi02)
+	itof0.xyz vf10xyz, vf07xyz              	iaddiu vi02, vi02, 6
+	itof0.xyz vf07xyz, vf05xyz              	sq.xyzw vf11xyzw, -7(vi02)
+	itof0.xyzw vf05xyzw, vf02xyzw           	ibne vi02, vi03, L5D1F80_022F
+	itof0.xyzw vf06xyzw, vf04xyzw           	sq.xyz vf06xyz, -5(vi02)
+	itof0.xyz vf02xyz, vf03xyz              	nop
+	mulx.xyz vf10xyz, vf10xyz, vf01x        	nop
+	mulx.xyzw vf05xyzw, vf05xyzw, vf01x     	nop
+	mulx.xyz vf07xyz, vf07xyz, vf01x        	nop
+	mulx.xyz vf02xyz, vf02xyz, vf01x        	nop
+	nop                                     	sq.xyz vf10xyz, -6(vi02)
+	mulx.xyzw vf05xyzw, vf06xyzw, vf01x     	sq.xyzw vf05xyzw, -4(vi02)
+	nop                                     	sq.xyz vf07xyz, -3(vi02)
+	nop                                     	sq.xyz vf02xyz, -2(vi02)
+	nop                                     	jr vi01
+	nop                                     	sq.xyzw vf05xyzw, -1(vi02)
+	.EndMPG
+	.EndDmaData

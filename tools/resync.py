@@ -255,17 +255,20 @@ def main() -> None:
     # what to match again: the files whose source or unit config changed since the base
     changed = set(git("diff", "--name-only", base, "--", "src", "include", "config/units").splitlines())
     changed |= set(git("ls-files", "--others", "--exclude-standard", "--", "src", "config/units").splitlines())
-    headers = any(not p.startswith("config/") and not p.endswith((".cpp", ".c")) for p in changed)
+    # (the VU sources, src/**/*.dsm, aren't auto-matched: their units list their chains, tools/vu-disasm.py)
+    headers = any(not p.startswith("config/") and not p.endswith((".cpp", ".c", ".dsm")) for p in changed)
     units_now = current_units()
     todo: dict[str, set[str]] = {t: set() for t in build.TARGETS}
     for (t, src), u in units_now.items():
+        if u.get("compiler") == build.VU_ASSEMBLER:
+            continue
         if headers or src in changed or str(build.unit_path(t, src).relative_to(ROOT)) in changed:
             todo[t].add(src)
     for p in changed:
         if p.startswith("config/units/"):
             t = p.split("/")[2]
             src = "src/" + p.split("/", 3)[3][:-len(".yaml")]
-            if t in todo and (ROOT / src).exists():
+            if t in todo and (ROOT / src).exists() and not src.endswith(".dsm"):
                 todo[t].add(src)
         elif p.endswith(".cpp") and (ROOT / p).exists() and not p.endswith("_overlay.cpp"):
             todo["main"].add(p)

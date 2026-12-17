@@ -46,5 +46,8 @@ in
 
   # readelf output is localized otherwise, which breaks grepping
   env.LC_ALL = "C";
+  # nixpkgs' 32-bit glibc, for the SDK's 32-bit Linux executables: the native ee-gcc builds (patched to it by
+  # tools/fetch-compilers.py) and Sony's VU assembler ee-dvp-as, which tools/build.py runs through its loader
+  # (`$EE_GCC_GLIBC/ld-linux.so.2 --library-path $EE_GCC_GLIBC ee-dvp-as ...`)
   env.EE_GCC_GLIBC = "${pkgs.pkgsi686Linux.glibc}/lib";
 }

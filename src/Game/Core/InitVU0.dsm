@@ -1,0 +1,272 @@
+; VU0 microcode, uploaded through VIF0 at start-up (Init_overlay.cpp). File name invented.
+;
+; Disassembled by tools/vu-disasm.py; tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA
+; packet whose VIF codes upload the code that follows (DMA/MPG, .EndMPG, .EndDmaData).
+
+	.data
+
+; vu_005A2280: 245 instruction pairs
+	.global vu_005A2280
+vu_005A2280:
+	DMAcnt *
+	MPG 0, *
+L5A2280_0000:
+	nop[e]                                  	iaddiu vi01, vi00, 0
+	nop                                     	nop
+	nop[e]                                  	iaddiu vi01, vi00, 1
+	nop                                     	nop
+	itof0[i].xyzw vf17xyzw, vf17xyzw        	loi 0x397fffd5
+	itof0.xyzw vf14xyzw, vf14xyzw           	nop
+	itof0.xyzw vf15xyzw, vf15xyzw           	nop
+	itof0.xyzw vf16xyzw, vf16xyzw           	nop
+	muli[i].xyz vf17xyz, vf17xyz, i         	loi 0.0078125
+	muli.w vf17w, vf17w, i                  	nop
+	muli.xyzw vf14xyzw, vf14xyzw, i         	nop
+	muli.xyzw vf15xyzw, vf15xyzw, i         	nop
+	muli.xyzw vf16xyzw, vf16xyzw, i         	nop
+	mul[i].xyz vf10xyz, vf17xyz, vf12xyz    	loi 0.5
+	mul.xyz vf11xyz, vf17xyz, vf13xyz       	nop
+	sub.xyz vf02xyz, vf13xyz, vf12xyz       	nop
+	add.xyz vf17xyz, vf17xyz, vf00xyz       	nop
+	muli.w vf03w, vf00w, i                  	nop
+	mulax.w accw, vf00w, vf10x              	nop
+	madday.w accw, vf00w, vf10y             	iaddiu vi06, vi00, 0xe0
+	maddz.w vf10w, vf00w, vf10z             	fmand vi05, vi06
+	mulax.w accw, vf00w, vf11x              	nop
+	madday.w accw, vf00w, vf11y             	nop
+	maddz.w vf11w, vf00w, vf11z             	nop
+	sub.w vf09w, vf17w, vf10w               	nop
+	clipw.xyz vf17xyz, vf03w                	nop
+	nop                                     	iaddiu vi02, vi00, 0x10
+	suba.w accw, vf17w, vf11w               	nop
+	sub.w vf08w, vf11w, vf10w               	fmand vi01, vi02
+	nop                                     	nop
+	nop                                     	nop
+	nop                                     	fmand vi02, vi02
+	nop                                     	ibeq vi01, vi02, L5A2280_0000
+	nop                                     	nop
+	nop                                     	div q, vf09w, vf08w
+	nop                                     	fcand vi01, 3
+	nop                                     	iaddiu vi02, vi01, 0x7f
+	nop                                     	iaddiu vi06, vi00, 0x80
+	nop                                     	iand vi02, vi02, vi06
+	nop                                     	fcand vi01, 12
+	nop                                     	iaddiu vi03, vi01, 0x3f
+	mulaw.xyz accxyz, vf12xyz, vf00w        	iaddiu vi06, vi00, 0x40
+	maddq.xyz vf01xyz, vf02xyz, q           	iand vi03, vi03, vi06
+	mulx.w vf01w, vf00w, vf00x              	fcand vi01, 0x30
+	addq.x vf03x, vf00x, q                  	iaddiu vi04, vi01, 0x1f
+	sub.xyz vf05xyz, vf15xyz, vf14xyz       	iaddiu vi06, vi00, 0x20
+	sub.xyz vf08xyz, vf01xyz, vf14xyz       	iand vi04, vi04, vi06
+	sub.xyz vf06xyz, vf16xyz, vf15xyz       	iadd vi06, vi02, vi03
+	sub.xyz vf09xyz, vf01xyz, vf15xyz       	iadd vi06, vi06, vi04
+	sub.xyz vf07xyz, vf14xyz, vf16xyz       	nop
+	sub.xyz vf10xyz, vf01xyz, vf16xyz       	nop
+	opmula.xyz accxyz, vf08xyz, vf05xyz     	nop
+	opmsub.xyz vf18xyz, vf05xyz, vf08xyz    	nop
+	opmula.xyz accxyz, vf09xyz, vf06xyz     	nop
+	opmsub.xyz vf19xyz, vf06xyz, vf09xyz    	nop
+	opmula.xyz accxyz, vf10xyz, vf07xyz     	nop
+	opmsub.xyz vf20xyz, vf07xyz, vf10xyz    	fmand vi02, vi06
+	nop                                     	nop
+	nop                                     	fmand vi03, vi06
+	nop                                     	nop
+	nop                                     	fmand vi04, vi06
+	nop                                     	nop
+	nop                                     	ibne vi03, vi02, L5A2280_0000
+	nop                                     	nop
+	nop                                     	ibne vi04, vi02, L5A2280_0000
+	nop                                     	nop
+	mulw.xyz vf02xyz, vf17xyz, vf00w        	iaddiu vi01, vi00, 1
+	nop[e]                                  	nop
+	nop                                     	nop
+L5A2280_0045:
+	sub.xyz vf20xyz, vf12xyz, vf14xyz       	nop
+	mul.xyz vf21xyz, vf15xyz, vf15xyz       	nop
+	adda.xyz accxyz, vf14xyz, vf15xyz       	nop
+	msubw.xyz vf25xyz, vf12xyz, vf00w       	nop
+	mul.xyz vf22xyz, vf20xyz, vf20xyz       	nop
+	mul.xyz vf23xyz, vf20xyz, vf15xyz       	nop
+	mulax.w accw, vf00w, vf21x              	nop
+	madday.w accw, vf00w, vf21y             	nop
+	maddz.w vf21w, vf00w, vf21z             	nop
+	mulax.w accw, vf00w, vf23x              	nop
+	madday.w accw, vf00w, vf23y             	nop
+	maddz.w vf23w, vf00w, vf23z             	nop
+	mulax.w accw, vf00w, vf22x              	nop
+	madday.w accw, vf00w, vf22y             	nop
+	maddz.w vf22w, vf00w, vf22z             	iaddiu vi08, vi00, 0x10
+	mul.xyz vf25xyz, vf25xyz, vf25xyz       	fmand vi08, vi08
+	nop                                     	div q, vf23w, vf21w
+	nop                                     	ibne vi00, vi08, L5A2280_006A
+	nop                                     	nop
+	adda.xyz accxyz, vf00xyz, vf14xyz       	nop
+	maddq.xyz vf16xyz, vf15xyz, q           	waitq
+	addq.x vf24x, vf00x, q                  	nop
+	nop                                     	nop
+	nop                                     	nop
+	sub.xyz vf26xyz, vf16xyz, vf12xyz       	nop
+	clipw.xyz vf24xyz, vf00w                	nop
+	nop                                     	nop
+	nop                                     	nop
+	mul.xyz vf26xyz, vf26xyz, vf26xyz       	nop
+	nop                                     	fcand vi01, 1
+	nop                                     	ibne vi00, vi01, L5A2280_006E
+	nop                                     	nop
+	mulax.w accw, vf00w, vf26x              	nop
+	madday.w accw, vf00w, vf26y             	nop
+	maddz.w vf16w, vf00w, vf26z             	nop
+	nop                                     	jr vi15
+	nop                                     	nop
+L5A2280_006A:
+	add.xyz vf16xyz, vf00xyz, vf14xyz       	nop
+	mul.w vf16w, vf00w, vf22w               	nop
+	nop                                     	jr vi15
+	nop                                     	nop
+L5A2280_006E:
+	mulax.w accw, vf00w, vf25x              	nop
+	madday.w accw, vf00w, vf25y             	nop
+	maddz.w vf16w, vf00w, vf25z             	nop
+	add.xyz vf16xyz, vf14xyz, vf15xyz       	nop
+	nop                                     	jr vi15
+	nop                                     	nop
+	itof0[i].xyzw vf17xyzw, vf17xyzw        	loi 0x397fffd5
+	itof0.xyzw vf14xyzw, vf14xyzw           	nop
+	itof0.xyzw vf15xyzw, vf15xyzw           	nop
+	itof0.xyzw vf16xyzw, vf16xyzw           	nop
+	muli[i].xyz vf17xyz, vf17xyz, i         	loi 0.0078125
+	muli.w vf17w, vf17w, i                  	nop
+	muli.xyzw vf14xyzw, vf14xyzw, i         	nop
+	muli.xyzw vf15xyzw, vf15xyzw, i         	nop
+	muli.xyzw vf16xyzw, vf16xyzw, i         	nop
+	mul[i].xyz vf02xyz, vf12xyz, vf17xyz    	loi 0x3dcccccd
+	add.xyz vf17xyz, vf17xyz, vf00xyz       	nop
+	addw.x vf13x, vf00x, vf12w              	nop
+	nop                                     	nop
+	mulax.w accw, vf00w, vf02x              	iaddiu vi06, vi00, 0xe0
+	madday.w accw, vf00w, vf02y             	fmand vi05, vi06
+	maddaz.w accw, vf00w, vf02z             	nop
+	msub.w vf02w, vf00w, vf17w              	nop
+	muli.w vf03w, vf00w, i                  	move.xyzw vf04xyzw, vf03xyzw
+	nop                                     	nop
+	nop                                     	nop
+	clipw.xyz vf13xyz, vf02w                	nop
+	clipw.xyz vf17xyz, vf03w                	nop
+	mulaw.xyz accxyz, vf12xyz, vf00w        	iaddiu vi07, vi00, 0
+	msubw.xyz vf01xyz, vf17xyz, vf02w       	nop
+	mulx.w vf01w, vf00w, vf00x              	fcand vi01, 3
+	abs.w vf02w, vf02w                      	ibeq vi00, vi01, L5A2280_0000
+	nop                                     	nop
+	nop                                     	fcand vi01, 3
+	sub.xyz vf02xyz, vf12xyz, vf01xyz       	iaddiu vi02, vi01, 0x7f
+	nop                                     	iaddiu vi06, vi00, 0x80
+	sub.xyz vf05xyz, vf15xyz, vf14xyz       	iand vi02, vi02, vi06
+	sub.xyz vf08xyz, vf01xyz, vf14xyz       	fcand vi01, 12
+	sub.xyz vf06xyz, vf16xyz, vf15xyz       	iaddiu vi03, vi01, 0x3f
+	sub.xyz vf09xyz, vf01xyz, vf15xyz       	iaddiu vi06, vi00, 0x40
+	sub.xyz vf07xyz, vf14xyz, vf16xyz       	iand vi03, vi03, vi06
+	sub.xyz vf10xyz, vf01xyz, vf16xyz       	fcand vi01, 0x30
+	mul.xyz vf03xyz, vf02xyz, vf02xyz       	iaddiu vi04, vi01, 0x1f
+	opmula.xyz accxyz, vf08xyz, vf05xyz     	iaddiu vi06, vi00, 0x20
+	opmsub.xyz vf18xyz, vf05xyz, vf08xyz    	iand vi04, vi04, vi06
+	opmula.xyz accxyz, vf09xyz, vf06xyz     	nop
+	opmsub.xyz vf19xyz, vf06xyz, vf09xyz    	iadd vi06, vi02, vi03
+	opmula.xyz accxyz, vf10xyz, vf07xyz     	iadd vi06, vi06, vi04
+	opmsub.xyz vf20xyz, vf07xyz, vf10xyz    	fmand vi02, vi06
+	mulax.w accw, vf00w, vf03x              	iand vi05, vi05, vi06
+	madday.w accw, vf00w, vf03y             	fmand vi03, vi06
+	maddz.w vf03w, vf00w, vf03z             	iaddiu vi08, vi00, 3
+	nop                                     	fmand vi04, vi06
+	nop                                     	nop
+	nop                                     	ibne vi02, vi05, L5A2280_00A7
+	nop                                     	rsqrt q, vf00w, vf03w
+	add.xyz vf04xyz, vf00xyz, vf16xyz       	iaddiu vi07, vi07, 1
+L5A2280_00A7:
+	nop                                     	ibne vi03, vi05, L5A2280_00AA
+	nop                                     	nop
+	add.xyz vf04xyz, vf00xyz, vf14xyz       	iaddiu vi07, vi07, 1
+L5A2280_00AA:
+	nop                                     	ibne vi04, vi05, L5A2280_00B0
+	nop                                     	nop
+	add.xyz vf04xyz, vf00xyz, vf15xyz       	iaddiu vi07, vi07, 1
+	nop                                     	nop
+	nop                                     	ibeq vi07, vi08, L5A2280_00E4
+	nop                                     	nop
+L5A2280_00B0:
+	mul.x vf13x, vf13x, vf13x               	iaddiu vi08, vi00, 2
+	mulq.xyz vf02xyz, vf02xyz, q            	waitq
+	nop                                     	ibne vi07, vi08, L5A2280_00C9
+	nop                                     	nop
+	nop                                     	ibeq vi02, vi05, L5A2280_00BB
+	nop                                     	nop
+	nop                                     	move.xyzw vf15xyzw, vf05xyzw
+	nop                                     	bal vi15, L5A2280_0045
+	nop                                     	nop
+	nop                                     	b L5A2280_00E8
+	nop                                     	nop
+L5A2280_00BB:
+	nop                                     	ibeq vi03, vi05, L5A2280_00C3
+	nop                                     	nop
+	nop                                     	move.xyzw vf14xyzw, vf15xyzw
+	nop                                     	move.xyzw vf15xyzw, vf06xyzw
+	nop                                     	bal vi15, L5A2280_0045
+	nop                                     	nop
+	nop                                     	b L5A2280_00E8
+	nop                                     	nop
+L5A2280_00C3:
+	nop                                     	move.xyzw vf14xyzw, vf16xyzw
+	nop                                     	move.xyzw vf15xyzw, vf07xyzw
+	nop                                     	bal vi15, L5A2280_0045
+	nop                                     	nop
+	nop                                     	b L5A2280_00E8
+	nop                                     	nop
+L5A2280_00C9:
+	sub.xyz vf05xyz, vf04xyz, vf12xyz       	nop
+	add.xyz vf01xyz, vf00xyz, vf04xyz       	nop
+	sub.xyz vf02xyz, vf12xyz, vf04xyz       	nop
+	nop                                     	nop
+	mul.xyz vf05xyz, vf05xyz, vf05xyz       	nop
+	nop                                     	nop
+	nop                                     	nop
+	nop                                     	nop
+	mulax.w accw, vf00w, vf05x              	nop
+	madday.w accw, vf00w, vf05y             	nop
+	maddz.w vf05w, vf00w, vf05z             	nop
+	nop                                     	nop
+	nop                                     	nop
+	nop                                     	nop
+	clipw.xyz vf13xyz, vf05w                	sqrt q, vf05w
+	nop                                     	nop
+	nop                                     	nop
+	nop                                     	nop
+	nop                                     	fcand vi01, 1
+	addq.x vf03x, vf00x, q                  	waitq
+	nop                                     	ibeq vi00, vi01, L5A2280_0000
+	nop                                     	nop
+	nop                                     	nop
+	nop                                     	div q, vf00w, vf03x
+	mulq.xyz vf02xyz, vf02xyz, q            	waitq
+	nop[e]                                  	nop
+	nop                                     	nop
+L5A2280_00E4:
+	addw.x vf03x, vf00x, vf02w              	waitq
+	mulq.xyz vf02xyz, vf02xyz, q            	nop
+	nop[e]                                  	iaddiu vi01, vi00, 1
+	nop                                     	nop
+L5A2280_00E8:
+	clipw.xyz vf13xyz, vf16w                	sqrt q, vf16w
+	add.xyz vf01xyz, vf00xyz, vf16xyz       	nop
+	sub.xyz vf02xyz, vf12xyz, vf16xyz       	nop
+	nop                                     	nop
+	nop                                     	fcand vi01, 1
+	addq.x vf03x, vf00x, q                  	waitq
+	nop                                     	ibeq vi00, vi01, L5A2280_0000
+	nop                                     	nop
+	nop                                     	nop
+	nop                                     	div q, vf00w, vf03x
+	mulq.xyz vf02xyz, vf02xyz, q            	waitq
+	nop[e]                                  	nop
+	nop                                     	nop
+	.EndMPG
+	.EndDmaData
+	DMAend

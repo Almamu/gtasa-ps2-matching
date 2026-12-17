@@ -1,0 +1,5 @@
+src: src/Game/Pipes/CarFXRenderer.dsm
+compiler: ee-dvp-as
+matched:
+- vu_005DD580
+- vu_005DD5B0
