@@ -485,6 +485,18 @@ last pass left before the branch.
 - block_alloc first gives a register to the quantities with a suggested hard register (qty_phys_sugg: tied by a copy
   to or from a hard register), in qty_sugg_compare's order, and only then colours the rest by priority.
 - An `asm` with several outputs numbers them last output first (gcc walks the PARALLEL backwards).
+- With exactly two or three quantities in a block, block_alloc doesn't qsort: it swaps slots by hand but compares
+  quantities 0, 1 and 2 by number, not the ones in those slots (`qty_compare (0, 1)`, then `(1, 2)`, then `(0, 1)`
+  again). So three quantities come out in an order that isn't by priority: badma.c's func_0034F9F0 colours the
+  pointer (5000) before the loaded byte (10000) and its constant, as the game does.
+- A quantity coloured with its fake lifetime marks that whole extended range as held (post_mark_life gets the range
+  find_free_reg searched), so the next one born right after it still avoids it: a block copy's TImode temporaries
+  alternate `$v0`/`$v1`. And a block that starts with notes records the hard registers live into it at index 0, so
+  a quantity born in its first insn avoids an incoming argument register that dies there (ps2allatomic.c's
+  func_00391A20 keeps the parameter's load out of `$a0`).
+- An indirect call's address register is suggested the return register (call_value's operand 1 against operand
+  0), so it takes `$v0` in the suggested-register pass even where the call's own `$v0` is live right after
+  (badma.c's rwDMAHandler, ps2allatomic.c's func_00392658: `jalr $v0`).
 - Worked out this way, func_00393E18 (ps2allatomic.c) was matched from its `.lreg` alone: the game has the resource
   entry coloured before the entry reference, so the entry's refs must outweigh the reference's, which they do when the
   reference is read outside the statement macro and dereferenced inside it.
@@ -511,6 +523,14 @@ preferences, then the dispositions):
   leaf function the `$t8`/`$t9` come before any `$s` register, and a pseudo whose `$t8` and `$t9` are taken gets `$s0`.
   Replaying a `.greg`'s allocation order with these rules shows which priorities the game's registers need before
   looking for the source.
+- The allocation order (allocno_compare) covers every pseudo, the ones local-alloc already placed too: their
+  priorities come from the `.lreg`'s refs and lengths like the others', and regs_someone_prefers counts their
+  preferences, so a register a local lower-priority neighbour prefers is skipped in the first pass (matinstance.c's
+  func_0038E710: two of its variables take `$a2`, not the `$a1` the plain search gives, because a local neighbour
+  prefers `$a1`).
+- One variable reused for two values is one pseudo with both values' refs and both lives: ps2allatomic.c's
+  func_00392DF0 has the interpolation's end morph target in a variable of its own, as one variable for both targets
+  (7 refs over 245 insns) outranks the hoisted batch sizes and swaps their call-saved registers (0x00392F6C).
 - One variable for several loops merges the preferences of its copies (expand_preferences) into one pseudo: the
   instance callbacks' batch `count` at function scope keeps `$a1` in the colour cluster, whose own local copy is in
   `$a3` (0x00394D14).
@@ -533,6 +553,17 @@ preferences, then the dispositions):
   that dies right before a higher-priority temporary is born can't share its register (ps2allmaterial.c's
   func_00394530: the game has both in `$v1`); and a temporary born right after an `asm` avoids every local register
   the `asm` holds, outputs and dying inputs (bamatrixapi.c's RwMatrixTransform, 0x00335438).
+
+**Replaying the allocators.** Two scratch scripts replay a function's dumps and print each pseudo's register next to
+the dump's: `lsim.py` reads the `.lreg` (the RTL after local-alloc, with its REG_DEAD/REG_UNUSED notes) and redoes
+block_alloc per block (quantities, ties, suggested registers, the priority order with the 2-3 quantity quirk, the
+fake lifetime and the HI/LO classes taken from the dump), `gsim.py` reads the `.greg`'s conflicts and preferences
+(plus the `.lreg` for calls crossed, classes and every allocno's priority) and redoes find_reg (both passes,
+regs_someone_prefers, copy preferences first, the caller-save retry). Over all the ee-gcc units' dumps (1647
+functions) lsim gives the dump's register to 99.6% of the local pseudos (1601 functions exactly) and gsim to 99.3%
+of the global ones (1624 functions exactly), so a difference from the game can be replayed with a changed priority
+(`--refs`, `--move`) to see what order the game's registers need before looking for the source. They are scratch
+tools for now (under `build/`, not in the repository).
 
 **Reload** chooses a register for each reload (a constant that has to be loaded, `por $v0,$zero,$zero` for a zero
 quadword store) in two steps (reload1.c). First the set, per insn (`Spilling for insn N` in the `.greg`, printed for
@@ -580,6 +611,11 @@ before, `$a0` when the last one took `$v1` (basky.c's SkyCameraBeginUpdate, 0x00
   (so is an int's negative constant stored in an unsigned variable: ps2allatomic.c's func_00392248).
 - A function is inlined only below 8 × (8 + its argument count) insns as expanded (`-finline-limit` doesn't move it).
 - Line notes are per source line: two statements written on one line share one note.
+- Two arms ending in the same statements are cross-jumped by jump2 after sched2, so the shared code was scheduled in
+  each arm's block: there a constant for a store is ready before an insn waiting on a call's result, where one shared
+  block after the join would put the longer chain first. skyblit.c's skyBlitRasterSetTexRegs writes the 8-bit and
+  4-bit palettised sizes as two complete arms, which gives the game's hasPalette `li` ahead of the shift
+  (0x0035C868).
 - sched2 runs before jump2, so cross-jumped tails are compared in sched2's order; reorg then fills a delay slot with
   the insn before the branch, or with a copy of the target's first insn (the branch going to target+4).
 - Which `return` survives cross-jumping (jump.c's jump_optimize_1, jump2): in a function without a frame each

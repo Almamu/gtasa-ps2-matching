@@ -1406,11 +1406,14 @@ extern const SkyAtomicIndexTable D_0064F990;
  * Name invented.
  * Not matched yet (#1493): written as the world sector's (ps2allmaterial.c's func_00396018, matched): the walk's
  * variables and the batch count at function scope, set by a plain-brace cluster macro, one statement macro for the
- * walk's setup, the copies reading each vertex through a pointer to it. 1034 instructions as the game's, 20 lines
- * differ beyond the registers. Left: the geometry's load ahead of the cache entry's (0x00392E24) and the XYZ test's
- * after the morph target's (0x00392F70), the morph target and the hoisted batch size in each other's registers
- * ($s7/$s2, 0x00392F6C), and the batch skip, in $a1 in the game (0x003930B4: a lower-priority neighbour's preference
- * keeps it off $v1 and $a0, global.c's regs_someone_prefers) and in $v1 here. */
+ * walk's setup, the copies reading each vertex through a pointer to it. The second morph target is a variable of its
+ * own: one variable for both has 7 refs over 245 insns, which puts it ahead of the hoisted batch sizes in global
+ * allocation and swaps their registers ($s7/$s2, 0x00392F6C). 1034 instructions as the game's, 64 lines differ, 20
+ * beyond the registers. Left: the geometry's load ahead of the cache entry's (0x00392E24) and the XYZ test's after
+ * the morph target's (0x00392F70: the game reloads doXYZ into $a0, which the morph target's addu reads, so reorg
+ * fills the branch's delay slot from its target), and the batch skip, in $a1 in the game (0x003930B4) and in $v1
+ * here: replayed, it needs $v1 and $a0 unavailable to it in find_reg's first pass (a conflict, or a lower-priority
+ * neighbour's preference: regs_someone_prefers), and here no neighbour holds or prefers either. */
 RwBool func_00392DF0(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpAtomic *atomic = (RpAtomic *)ps2AllPipeData->sourceObject;
@@ -1474,11 +1477,11 @@ RwBool func_00392DF0(RxPS2AllPipeData *ps2AllPipeData)
 
     if (geometry->numMorphTargets > 1)
     {
-        morphTarget = &geometry->morphTarget[interpolator->endMorphTarget];
+        const RpMorphTarget *endMorphTarget = &geometry->morphTarget[interpolator->endMorphTarget];
 
         if (doXYZ)
         {
-            const RwV3d *vertices = morphTarget->verts;
+            const RwV3d *vertices = endMorphTarget->verts;
 
             SkyAtomicInstanceCluster(CL_MAXCL, TRUE, dst, RwReal, SkyAtomicForBatchVertices(RwUInt16, {
                 *dst++ = vertices[index].x;
@@ -1489,7 +1492,7 @@ RwBool func_00392DF0(RxPS2AllPipeData *ps2AllPipeData)
 
         if (doNormals)
         {
-            const RwV3d *normals = morphTarget->normals;
+            const RwV3d *normals = endMorphTarget->normals;
 
             SkyAtomicInstanceNormals(CL_MAXCL + 1, TRUE);
         }
