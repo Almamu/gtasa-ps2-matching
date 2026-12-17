@@ -1864,6 +1864,14 @@ SkyRasterLockPalette = 0x0035B330; // type:func
 SkyNativeTextureGetSize = 0x0035B548; // type:func
 SkyHintRenderFront2Back = 0x0035B5D8; // type:func
 SkyNoStandard = 0x0035B5E0; // type:func
+// Named after their slot (not invented): the standards table at 0x00600D98 (rwSTANDARDCAMERABEGINUPDATE is slot 1,
+// rwSTANDARDCAMERACLEAR slot 21; Sky<Standard> as the table's other static entries) and the RwDevice at 0x00600E78
+// (fpSystem, fpRenderStateSet, fpRenderStateGet)
+SkyCameraBeginUpdate = 0x00350EF8; // type:func
+SkyCameraClear = 0x003518F8; // type:func
+SkySystem = 0x00359970; // type:func
+SkyRenderStateSet = 0x0034FE58; // type:func
+SkyRenderStateGet = 0x003508F0; // type:func
 
 // Sky device API table getter used by RwEngineOpen.
 _rwDeviceGetHandle = 0x0035AB30; // type:func
@@ -1970,7 +1978,7 @@ _rwSkyV3dTransformPoint = 0x0035B660; // type:func (invented name)
 _rwSkyV3dTransformPoints = 0x0035B6C0; // type:func (invented name)
 _rwSkyV3dTransformVector = 0x0035B750; // type:func (invented name)
 _rwSkyV3dTransformVectors = 0x0035B7A8; // type:func (invented name)
-SkyCameraEndUpdate = 0x0035B1D0; // type:func (invented name)
+SkyCameraEndUpdate = 0x0035B1D0; // type:func (the standards table's slot 10, rwSTANDARDCAMERAENDUPDATE)
 SkyStart = 0x003580F8; // type:func (invented name)
 SkyCreateFrameBufferRasters = 0x0035A348; // type:func (invented name)
 skyTexCacheOpenCache = 0x003683E8; // type:func (invented name)

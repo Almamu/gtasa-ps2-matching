@@ -563,6 +563,124 @@ extern "C" void func_00369368()
     }
 }
 
+extern RwUInt128 *D_0066C278; // the last DMA tag written (badma.c)
+
+// Makes a raster the texture of the next primitives (context 2's if asked to): uploads it into the cache if it isn't
+// there yet and sends its TEX0, MIPTBP1 and MIPTBP2 registers (and TEX1, in context 1) unless they're set already
+// (name invented).
+extern "C" RwBool func_003689C8(RwRaster *raster, RwBool context2)
+{
+    SkyRasterExt *ext = RWPLUGINOFFSET(SkyRasterExt, raster, skyRasterExt);
+    u_long tmp, tmp1;
+    RwUInt128 ltmp;
+
+    if (raster != D_00601180.lastUploadedRaster && !(raster->cType & rwRASTERDONTALLOCATE) && raster->cpPixels &&
+        !ext->cacheEntry)
+        D_00601180.uploadRaster(raster, FALSE);
+
+    if (ext->cacheEntry && D_00601180.enabled)
+    {
+        RwUInt32 basePointer = static_cast<RwUInt32>(ext->cacheEntry->base) >> 6;
+        ext->lsb = (ext->lsb & ~0x3FFFu) | (basePointer & 0x3FFF);
+        basePointer += ext->palOffset;
+        ext->msb = (ext->msb & ~(0x3FFFu << 5)) | ((basePointer & 0x3FFF) << 5);
+    }
+
+    if ((raster->cType & rwRASTERTYPEMASK) != rwRASTERTYPECAMERA && !ext->cacheEntry)
+        return FALSE;
+
+    if (D_00601180.lastUploadedRaster == raster && D_0066C310 != (RwRaster *)noCacheEntry &&
+        D_00601180.useContext2 == context2)
+    {
+        if ((raster->cType & rwRASTERTYPEMASK) != rwRASTERTYPECAMERA)
+            return TRUE;
+        if (raster->parent == raster)
+            return TRUE;
+    }
+
+    D_00601180.lastUploadedRaster = raster;
+    D_00601180.useContext2 = context2;
+    if (ext->cacheEntry && D_00601180.enabled)
+    {
+        if (!context2)
+            D_00601180.context1Entry = ext->cacheEntry - D_00601180.entries;
+        else
+            D_00601180.context2Entry = ext->cacheEntry - D_00601180.entries;
+    }
+
+    if (!ext->cacheLocked && !D_00667AF4 && D_00601180.enabled)
+        D_0066C278 = NULL;
+
+    func_0034E968(0x80000000, context2 ? 0x1F : 0x20);
+
+    {
+        tmp = ((u_long)0x10000000 << 32) | (context2 ? 0x8004 : 0x8005);
+        tmp1 = 0xE;
+        MAKE128(ltmp, tmp1, tmp);
+        ADD_TO_PKT(ltmp);
+    }
+    {
+        MAKE128(ltmp, 0x3F, 0);
+        ADD_TO_PKT(ltmp);
+    }
+
+    tmp = (u_long)ext->lsb | ((u_long)ext->msb << 32);
+    if ((raster->cType & rwRASTERTYPEMASK) == rwRASTERTYPECAMERA)
+    {
+        u_long frame = (D_00667A7C & 1) ? *(u_long *)&D_008299A0.draw11.frame1
+                                        : *(u_long *)&D_008299A0.draw01.frame1;
+        tmp = (tmp & ~(u_long)0x3FFF) | ((ext->lsb & 0x3FFF) + ((frame & 0x1FF) << 5));
+    }
+    {
+        tmp1 = context2 ? 7 : 6;
+        MAKE128(ltmp, tmp1, tmp);
+        ADD_TO_PKT(ltmp);
+    }
+
+    if (!context2)
+    {
+        D_00667A50 &= ~(((u_long)0xFFF << 32) | (3 << 19) | 0x21C);
+        D_00667A50 |= ext->maxMipLevel | ((u_long)(ext->mipmapKL & 0xFFF) << 32) |
+                      ((u_long)((ext->mipmapKL >> 12) & 3) << 19);
+        {
+                tmp = D_00667A50;
+            MAKE128(ltmp, 0x14, tmp);
+            ADD_TO_PKT(ltmp);
+        }
+    }
+
+    {
+        u_long tbp = ext->lsb & 0x3FFF;
+        u_long base = tbp | (tbp << 20) | (tbp << 40);
+
+        if (D_00601180.enabled)
+        {
+    
+            tmp = (u_long)ext->miptbp1Lsb | ((u_long)ext->miptbp1Msb << 32);
+            tmp += base;
+            MAKE128(ltmp, context2 ? 0x35 : 0x34, tmp);
+            ADD_TO_PKT(ltmp);
+            tmp = (u_long)ext->miptbp2Lsb | ((u_long)ext->miptbp2Msb << 32);
+            tmp += base;
+            MAKE128(ltmp, context2 ? 0x37 : 0x36, tmp);
+            ADD_TO_PKT(ltmp);
+        }
+        else
+        {
+    
+            tmp = (u_long)ext->miptbp1Lsb | ((u_long)ext->miptbp1Msb << 32);
+            MAKE128(ltmp, context2 ? 0x35 : 0x34, tmp);
+            ADD_TO_PKT(ltmp);
+            tmp = (u_long)ext->miptbp2Lsb | ((u_long)ext->miptbp2Msb << 32);
+            MAKE128(ltmp, context2 ? 0x37 : 0x36, tmp);
+            ADD_TO_PKT(ltmp);
+        }
+    }
+
+    D_00667AF4 = 0;
+    return TRUE;
+}
+
 // Uploads a raster that isn't in the cache yet and points its TEX0 base and CLUT pointers at its cache entry
 extern "C" void func_003695B0(RwRaster *raster)
 {
@@ -1124,6 +1242,115 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
     EI();
     if (++ext->dmaClrCount == 1)
         func_0034FA68(ext);
+}
+
+// Uploads a cached raster's palette again, through the end of the DMA chain the raster brings, after it was
+// unlocked (SkyRasterUnlockPalette, 0x0035B4B8), and sends TEX0 again if the raster is the one set (name invented).
+// Not matched yet (#1109): first draft, the flow only (229 instructions to the game's 236). Left: the early returns'
+// layout (the game's first failure is a block of its own the flags test branches back to, 0x00368648); the game keeps
+// the copies strictly in order, its loads of the palette size and pointer after the fourth quadword's store
+// (0x003686F4), and keeps %hi(D_00601180) in $s3 (0x00368774).
+extern "C" RwBool func_00368618(RwRaster *raster)
+{
+    SkyRasterExt *ext = EXTFROMRASTER(raster);
+    RwUInt128 *chain;
+    RwUInt128 *src;
+    RwUInt128 *palette;
+    RwUInt128 *pkt;
+    RwInt32 palSize;
+    u_long offset;
+    u_long tmp, tmp1;
+    RwUInt128 ltmp;
+
+    if (!ext->cacheEntry || !(raster->cFlags & 0x40) || !(ext->flags & 1))
+        return FALSE;
+
+    // the palette's transfer is the chain's last
+    chain = (RwUInt128 *)raster->originalPixels;
+    src = chain + 1;
+    src += (*(RwUInt32 *)chain - 1) * 4;
+    func_0034F1E8(0, (ext->sysMemPalSize >> 4) + 8);
+
+    offset = (u_long)((RwUInt32)ext->cacheEntry->base & ~0x3F) << 32 >> 6;
+    pkt = D_0066C274;
+    *pkt++ = *src++;
+    *pkt++ = *src++;
+    MAKE128(ltmp, ((QWdata *)src)->ul64[1], ((QWdata *)src)->ul64[0] + offset);
+    *pkt++ = ltmp;
+    src++;
+    *pkt++ = *src;
+
+    palSize = ext->sysMemPalSize;
+    palette = (RwUInt128 *)((RwUInt32 *)src)[1];
+    *pkt++ = *palette++;
+    *pkt++ = *palette++;
+    *pkt++ = *palette++;
+    *pkt++ = *palette;
+    *pkt++ = palette[1];
+    palSize -= 0x50;
+
+    palette = (RwUInt128 *)raster->palette;
+    if ((RwUInt32)palSize >= 0x40)
+    {
+        while (palSize)
+        {
+            RwUInt128 q0 = *palette++;
+            RwUInt128 q1 = *palette++;
+            RwUInt128 q2 = *palette++;
+            RwUInt128 q3 = *palette++;
+
+            *pkt++ = q0;
+            *pkt++ = q1;
+            *pkt++ = q2;
+            *pkt++ = q3;
+            palSize -= 0x40;
+        }
+    }
+    else
+    {
+        RwUInt128 q0 = palette[0];
+        RwUInt128 q1 = palette[1];
+
+        *pkt++ = q0;
+        *pkt++ = q1;
+    }
+
+    tmp = 0x10000002;
+    tmp1 = (u_long)0x50000002 << 32;
+    MAKE128(ltmp, tmp1, tmp);
+    *pkt++ = ltmp;
+    tmp = ((u_long)0x10000000 << 32) | 0x8001;
+    tmp1 = 0xE;
+    MAKE128(ltmp, tmp1, tmp);
+    *pkt++ = ltmp;
+    tmp = 0;
+    tmp1 = 0x7F;
+    MAKE128(ltmp, tmp1, tmp);
+    *pkt++ = ltmp;
+    D_0066C274 = pkt;
+
+    if (D_00601180.lastUploadedRaster != raster)
+        return TRUE;
+    if (D_00601180.useContext2)
+    {
+        if (ext->cacheEntry != &D_00601180.entries[D_00601180.context2Entry])
+            return TRUE;
+    }
+    else if (ext->cacheEntry != &D_00601180.entries[D_00601180.context1Entry])
+        return TRUE;
+
+    func_0034E968(0x80000000, 3);
+    tmp = ((u_long)0x10000000 << 32) | 0x8002;
+    tmp1 = 0xE;
+    MAKE128(ltmp, tmp1, tmp);
+    ADD_TO_PKT(ltmp);
+    MAKE128(ltmp, 0x3F, 0);
+    ADD_TO_PKT(ltmp);
+    tmp = (u_long)ext->lsb | ((u_long)ext->msb << 32);
+    tmp1 = D_00601180.useContext2 ? 7 : 6;
+    MAKE128(ltmp, tmp1, tmp);
+    ADD_TO_PKT(ltmp);
+    return TRUE;
 }
 
 

@@ -4,7 +4,9 @@ flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
 - D_00667A58
 - D_00667A78
+- SkyCameraClear
 - SkyCameraEndUpdate
+- SkyRenderStateGet
 - SkyStart
 - _rwSkyMatrixMultiply
 - _rwSkyRasterDestroy
@@ -15,16 +17,14 @@ matched:
 - _rwSkyV3dTransformVector
 - _rwSkyV3dTransformVectors
 - func_0034FDF0
-- func_003508F0
-- func_003518F8
 - func_00351D58
 - skyTest_1
 constants:
-  func_003508F0+0x1c: 0x0064E4D0
-  func_003508F0+0x1e0: 0x0064E550
-  func_003508F0+0x26c: 0x0064E570
-  func_003508F0+0x34c: 0x0064E590
-  func_003508F0+0x3d8: 0x0066323C
-  func_003518F8+0x26c: 0x0066324C
+  SkyCameraClear+0x26c: 0x0066324C
+  SkyRenderStateGet+0x1c: 0x0064E4D0
+  SkyRenderStateGet+0x1e0: 0x0064E550
+  SkyRenderStateGet+0x26c: 0x0064E570
+  SkyRenderStateGet+0x34c: 0x0064E590
+  SkyRenderStateGet+0x3d8: 0x0066323C
   func_00351D58+0x30: 0x0064E5F0
   func_00351D58+0xb8: 0x0064E610

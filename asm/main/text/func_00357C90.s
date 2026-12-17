@@ -89,10 +89,10 @@ glabel func_00357C90
     /* 257F40 00357DC0 60006324 */  addiu      $v1, $v1, 0x60
     /* 257F44 00357DC4 801083AF */  sw         $v1, %gp_rel(D_0066C270)($gp)
     /* 257F48 00357DC8 06000424 */  addiu      $a0, $zero, 0x6
-    /* 257F4C 00357DCC 963F0D0C */  jal        func_0034FE58
+    /* 257F4C 00357DCC 963F0D0C */  jal        SkyRenderStateSet
     /* 257F50 00357DD0 01000524 */   addiu     $a1, $zero, 0x1
     /* 257F54 00357DD4 08000424 */  addiu      $a0, $zero, 0x8
-    /* 257F58 00357DD8 963F0D0C */  jal        func_0034FE58
+    /* 257F58 00357DD8 963F0D0C */  jal        SkyRenderStateSet
     /* 257F5C 00357DDC 01000524 */   addiu     $a1, $zero, 0x1
     /* 257F60 00357DE0 7000B07B */  lq         $s0, 0x70($sp)
     /* 257F64 00357DE4 6000B17B */  lq         $s1, 0x60($sp)

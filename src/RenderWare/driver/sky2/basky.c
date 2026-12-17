@@ -25,7 +25,7 @@ extern u_long skyClamp_1;
 extern RwBool D_0066C318;
 extern RwBool skyAlphaTex;
 extern RwRaster *D_0066C310;
-extern RwBool func_0034FE58(RwInt32 state, RwInt32 value);
+extern RwBool SkyRenderStateSet(RwRenderState state, void *value);
 extern void _rwSkyOverloadPipelines(void);
 extern void _rwSkyUnOverloadPipelines(void);
 extern RwBool _rwSkyRasterFinaliseStart(void);
@@ -198,10 +198,398 @@ extern SkyFogPacket D_0082A530; /* exponential */
 extern SkyFogPacket D_0082A610; /* exponential squared */
 extern SkyFogPacket D_0082A6F0; /* no fog */
 
-/* The device's render state getter (RwRenderStateGet's; name invented): reads each state back from the GS registers'
+extern RwUInt8 D_00667AC0; /* the VU1 code's flags: 1 fog, 0x20 back face culling */
+extern void func_003695B0(RwRaster *raster);
+extern RwBool func_003689C8(RwRaster *raster, RwBool context2);
+
+/* One A+D register write in a packet of its own (name invented) */
+#define SKYSENDREGISTER(_reg, _value)                                                                                  \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        RwUInt128 ltmp;                                                                                                \
+        u_long tmp, tmp1;                                                                                              \
+                                                                                                                       \
+        func_0034E968(0x80000000, 2);                                                                                  \
+        tmp = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);                                                                       \
+        tmp1 = SCE_GIF_PACKED_AD;                                                                                      \
+        MAKE128(ltmp, tmp1, tmp);                                                                                      \
+        ADD_TO_PKT(ltmp);                                                                                              \
+        tmp1 = (_reg);                                                                                                 \
+        MAKE128(ltmp, tmp1, (_value));                                                                                 \
+        ADD_TO_PKT(ltmp);                                                                                              \
+    }                                                                                                                  \
+    MACRO_STOP
+
+/* The device's render state setter (RwDevice's fpRenderStateSet, 0x00600E88; named after the slot): keeps the GS
+ * registers' shadows and sends each register changed.
+ * Not matched yet (#1487): 677 instructions as the game's, 533 in place; the flow, the cases' code and the shared
+ * tails are the game's. Left: the packets' registers: the game builds the GIF tag and each register's value in $a1
+ * and the register number in $a0, the quadword in $a0 too (0x0034FF74), where ours uses $v1/$a0 (or $a0/$v0), and
+ * so schedules a global's store before the call's arguments where the game has it in the call's delay slot
+ * (0x0034FF64). No placement of the temporaries (block, function, the macro's or literals) changes it. */
+RwBool SkyRenderStateSet(RwRenderState state, void *value)
+{
+    RwUInt32 param = (RwUInt32)value;
+
+    switch (state)
+    {
+    case rwRENDERSTATETEXTURERASTER:
+    {
+        RwRaster *raster = (RwRaster *)value;
+        RwBool result = TRUE;
+
+        D_0066C310 = raster;
+        if (raster)
+        {
+            func_003695B0(raster);
+            if (func_003689C8(D_0066C310, FALSE))
+            {
+                skyPrim_State |= 0x10;
+                if ((D_0066C310->cFormat & 0xF) == (rwRASTERFORMAT888 >> 8))
+                    skyAlphaTex = FALSE;
+                else
+                    skyAlphaTex = TRUE;
+            }
+            else
+            {
+                skyAlphaTex = FALSE;
+                result = FALSE;
+                skyPrim_State &= ~0x10;
+                D_0066C310 = NULL;
+            }
+        }
+        else
+        {
+            skyAlphaTex = FALSE;
+            skyPrim_State &= ~0x10;
+        }
+
+        if (D_0066C318 || skyAlphaTex)
+            skyPrim_State |= 0x40;
+        else
+            skyPrim_State &= ~0x40;
+
+        if (skyAlphaTex)
+        {
+            if (!(skyTest_1 & 1))
+            {
+                skyTest_1 |= 1;
+                SKYSENDREGISTER(SCE_GS_TEST_1, skyTest_1);
+            }
+        }
+        else if ((RwBool)(skyTest_1 & 1))
+        {
+            skyTest_1 &= ~1;
+            SKYSENDREGISTER(SCE_GS_TEST_1, skyTest_1);
+        }
+        return result;
+    }
+
+    case rwRENDERSTATETEXTUREADDRESS:
+        switch (param)
+        {
+        case rwTEXTUREADDRESSWRAP:
+            skyClamp_1 = 0;
+            break;
+        case rwTEXTUREADDRESSMIRROR:
+            return FALSE;
+        case rwTEXTUREADDRESSCLAMP:
+            skyClamp_1 = 5;
+            break;
+        default:
+            return FALSE;
+        }
+        SKYSENDREGISTER(SCE_GS_CLAMP_1, skyClamp_1);
+        break;
+
+    case rwRENDERSTATETEXTUREADDRESSU:
+        switch (param)
+        {
+        case rwTEXTUREADDRESSWRAP:
+            skyClamp_1 &= ~3;
+            break;
+        case rwTEXTUREADDRESSMIRROR:
+            return FALSE;
+        case rwTEXTUREADDRESSCLAMP:
+            skyClamp_1 |= 1;
+            break;
+        default:
+            return FALSE;
+        }
+        SKYSENDREGISTER(SCE_GS_CLAMP_1, skyClamp_1);
+        break;
+
+    case rwRENDERSTATETEXTUREADDRESSV:
+        switch (param)
+        {
+        case rwTEXTUREADDRESSWRAP:
+            skyClamp_1 &= ~0xC;
+            break;
+        case rwTEXTUREADDRESSMIRROR:
+            return FALSE;
+        case rwTEXTUREADDRESSCLAMP:
+            skyClamp_1 |= 4;
+            break;
+        default:
+            return FALSE;
+        }
+        SKYSENDREGISTER(SCE_GS_CLAMP_1, skyClamp_1);
+        break;
+
+    case rwRENDERSTATETEXTUREPERSPECTIVE:
+        /* always on */
+        if (!param)
+            return FALSE;
+        skyPrim_State &= ~0x100;
+        break;
+
+    case rwRENDERSTATEZTESTENABLE:
+        if (param)
+            skyTest_1 = (skyTest_1 & ~0x70000L) | 0x50000;
+        else
+            skyTest_1 = (skyTest_1 & ~0x70000L) | 0x30000;
+        SKYSENDREGISTER(SCE_GS_TEST_1, skyTest_1);
+        break;
+
+    case rwRENDERSTATESHADEMODE:
+        if (param == rwSHADEMODEFLAT)
+            skyPrim_State &= ~0x8;
+        else if (param == rwSHADEMODEGOURAUD)
+            skyPrim_State |= 0x8;
+        else
+            return FALSE;
+        break;
+
+    case rwRENDERSTATEZWRITEENABLE:
+        if (param)
+        {
+            /* the Z test stays on (always passing) while Z is written */
+            D_00667A20 &= ~((u_long)1 << 32);
+            if (!(skyTest_1 & 0x10000))
+                skyTest_1 = (skyTest_1 & ~0x70000L) | 0x30000;
+        }
+        else
+            D_00667A20 |= (u_long)1 << 32;
+        func_0034E968(0x80000000, 3);
+        MACRO_START
+        {
+            RwUInt128 ltmp;
+            u_long tmp, tmp1;
+
+            tmp = SCE_GIF_SET_TAG(2, 1, 0, 0, 0, 1);
+            tmp1 = SCE_GIF_PACKED_AD;
+            MAKE128(ltmp, tmp1, tmp);
+            ADD_TO_PKT(ltmp);
+            tmp = D_00667A20;
+            tmp1 = SCE_GS_ZBUF_1;
+            MAKE128(ltmp, tmp1, tmp);
+            ADD_TO_PKT(ltmp);
+            tmp = skyTest_1;
+            tmp1 = SCE_GS_TEST_1;
+            MAKE128(ltmp, tmp1, tmp);
+            ADD_TO_PKT(ltmp);
+        }
+        MACRO_STOP;
+        break;
+
+    case rwRENDERSTATETEXTUREFILTER:
+        switch (param)
+        {
+        case rwFILTERNEAREST:
+            D_00667A50 &= ~0x1E0L;
+            break;
+        case rwFILTERLINEAR:
+            D_00667A50 = (D_00667A50 & ~0x1E0L) | 0x60;
+            break;
+        case rwFILTERMIPNEAREST:
+            D_00667A50 = (D_00667A50 & ~0x1E0L) | 0x80;
+            break;
+        case rwFILTERMIPLINEAR:
+            D_00667A50 = (D_00667A50 & ~0x1E0L) | 0x120;
+            break;
+        case rwFILTERLINEARMIPNEAREST:
+            D_00667A50 = (D_00667A50 & ~0x1E0L) | 0xC0;
+            break;
+        case rwFILTERLINEARMIPLINEAR:
+            D_00667A50 = (D_00667A50 & ~0x1E0L) | 0x160;
+            break;
+        default:
+            return FALSE;
+        }
+        SKYSENDREGISTER(SCE_GS_TEX1_1, D_00667A50);
+        break;
+
+    case rwRENDERSTATESRCBLEND:
+        switch (param)
+        {
+        case rwBLENDZERO:
+            D_00667A70 = 0;
+            break;
+        case rwBLENDONE:
+            D_00667A70 = 1;
+            break;
+        case rwBLENDSRCALPHA:
+            D_00667A70 = 2;
+            break;
+        case rwBLENDINVSRCALPHA:
+            D_00667A70 = 3;
+            break;
+        case rwBLENDDESTALPHA:
+            D_00667A70 = 4;
+            break;
+        case rwBLENDINVDESTALPHA:
+            D_00667A70 = 5;
+            break;
+        default:
+            return FALSE;
+        }
+        D_00667A58 = D_00600D08[D_00667A74][D_00667A70];
+        if ((long)D_00667A58 < 0)
+            return FALSE;
+        if (D_00667A70 == 1 && D_00667A74 == D_00667A70)
+            D_00667A58 |= 0x8000000000L;
+        SKYSENDREGISTER(SCE_GS_ALPHA_1, D_00667A58);
+        break;
+
+    case rwRENDERSTATEDESTBLEND:
+        switch (param)
+        {
+        case rwBLENDZERO:
+            D_00667A74 = 0;
+            break;
+        case rwBLENDONE:
+            D_00667A74 = 1;
+            break;
+        case rwBLENDSRCALPHA:
+            D_00667A74 = 2;
+            break;
+        case rwBLENDINVSRCALPHA:
+            D_00667A74 = 3;
+            break;
+        case rwBLENDDESTALPHA:
+            D_00667A74 = 4;
+            break;
+        case rwBLENDINVDESTALPHA:
+            D_00667A74 = 5;
+            break;
+        default:
+            return FALSE;
+        }
+        D_00667A58 = D_00600D08[D_00667A74][D_00667A70];
+        if ((long)D_00667A58 < 0)
+            return FALSE;
+        if (D_00667A70 == 1 && D_00667A74 == D_00667A70)
+            D_00667A58 |= 0x8000000000L;
+        SKYSENDREGISTER(SCE_GS_ALPHA_1, D_00667A58);
+        break;
+
+    case rwRENDERSTATEVERTEXALPHAENABLE:
+        D_0066C318 = (param != 0);
+        if (D_0066C318 || skyAlphaTex)
+            skyPrim_State |= 0x40;
+        else
+            skyPrim_State &= ~0x40;
+        break;
+
+    case rwRENDERSTATEFOGENABLE:
+        if (param)
+        {
+            skyPrim_State |= 0x20;
+            D_00667AC0 |= 1;
+        }
+        else
+        {
+            skyPrim_State &= ~0x20;
+            D_00667AC0 &= ~1;
+        }
+        break;
+
+    case rwRENDERSTATEFOGCOLOR:
+        MACRO_START
+        {
+            RwUInt128 ltmp;
+            u_long tmp, tmp1;
+
+            func_0034E968(0x80000000, 2);
+            /* RwRGBA's red and blue swapped for the GS */
+            D_00667A40 = ((param >> 16) & 0xFF) | (param & 0xFF00) | ((param & 0xFF) << 16);
+            tmp = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);
+            tmp1 = SCE_GIF_PACKED_AD;
+            MAKE128(ltmp, tmp1, tmp);
+            ADD_TO_PKT(ltmp);
+            tmp1 = SCE_GS_FOGCOL;
+            MAKE128(ltmp, tmp1, D_00667A40);
+            ADD_TO_PKT(ltmp);
+        }
+        MACRO_STOP;
+        break;
+
+    case rwRENDERSTATEFOGTYPE:
+        if (param != rwFOGTYPELINEAR)
+            return FALSE;
+        D_0066C324 = &D_0082A450;
+        break;
+
+    case rwRENDERSTATECULLMODE:
+        if (param == rwCULLMODECULLNONE)
+            D_00667AC0 &= ~0x20;
+        else
+            D_00667AC0 |= 0x20;
+        D_0066C31C = param;
+        break;
+
+    case rwRENDERSTATEALPHATESTFUNCTION:
+        switch (param)
+        {
+        case rwALPHATESTFUNCTIONNEVER:
+            skyTest_1 = (skyTest_1 & ~0xFL) | 0x1;
+            break;
+        case rwALPHATESTFUNCTIONLESS:
+            skyTest_1 = (skyTest_1 & ~0xFL) | 0x5;
+            break;
+        case rwALPHATESTFUNCTIONEQUAL:
+            skyTest_1 = (skyTest_1 & ~0xFL) | 0x9;
+            break;
+        case rwALPHATESTFUNCTIONLESSEQUAL:
+            skyTest_1 = (skyTest_1 & ~0xFL) | 0x7;
+            break;
+        case rwALPHATESTFUNCTIONGREATER:
+            skyTest_1 = (skyTest_1 & ~0xFL) | 0xD;
+            break;
+        case rwALPHATESTFUNCTIONNOTEQUAL:
+            skyTest_1 = (skyTest_1 & ~0xFL) | 0xF;
+            break;
+        case rwALPHATESTFUNCTIONGREATEREQUAL:
+            skyTest_1 = (skyTest_1 & ~0xFL) | 0xB;
+            break;
+        case rwALPHATESTFUNCTIONALWAYS:
+            skyTest_1 = (skyTest_1 & ~0xFL) | 0x2;
+            break;
+        default:
+            return FALSE;
+        }
+        /* a failing pixel isn't drawn */
+        if ((RwBool)(skyTest_1 & 1))
+            skyTest_1 &= ~0x3000L;
+        SKYSENDREGISTER(SCE_GS_TEST_1, skyTest_1);
+        break;
+
+    case rwRENDERSTATEALPHATESTFUNCTIONREF:
+        skyTest_1 = (skyTest_1 & ~0xFF0L) | ((RwInt32)((RwReal)(RwInt32)param * 0.50196123f) << 4);
+        SKYSENDREGISTER(SCE_GS_TEST_1, skyTest_1);
+        break;
+
+    default:
+        return FALSE;
+    }
+
+    return TRUE;
+}
+
+/* The device's render state getter (RwDevice's fpRenderStateGet, 0x00600E8C; named after the slot): reads each state back from the GS registers'
  * shadows. The blend states' ALPHA_1 test is one condition, so each mismatch branches straight to the return FALSE
  * (0x00350AB0) */
-RwBool func_003508F0(RwRenderState state, void *value)
+RwBool SkyRenderStateGet(RwRenderState state, void *value)
 {
     switch (state)
     {
@@ -533,13 +921,13 @@ extern RwReal _rwV3dNormalize(RwV3d *out, const RwV3d *in);
         (p)->closestZ = (RwUInt8)(1 + (*(const RwInt32 *)&(p)->plane.normal.z >> 31));                                \
     }
 
-/* rwSTANDARDCAMERABEGINUPDATE (name inferred): sets the GS up for the camera's raster (FRAME, XYOFFSET, SCISSOR,
+/* rwSTANDARDCAMERABEGINUPDATE (the standards table's slot 1, 0x00600D98; named after it as SkyCameraEndUpdate): sets the GS up for the camera's raster (FRAME, XYOFFSET, SCISSOR,
  * TEST and DTHE for both contexts), then works out the camera's frustum widened to the guard band.
  * The near and far planes are copied through cameraIn, which the game keeps next to camera (in $s3, 0x003514C0).
  * TODO(#1121): near-miss (639 instructions, 619 in place). Left: the registers of the near and far planes' copy
  * (0x003514C0-0x0035150C): the game's block moves go through $a0, $a1 and $v0, ours through $v0, $v1 and $a0 (the
  * reload pass picks them; no source form tried changes it). */
-RwBool func_00350EF8(void *out, void *cameraIn, RwInt32 flags)
+RwBool SkyCameraBeginUpdate(void *out, void *cameraIn, RwInt32 flags)
 {
     RwCamera *camera = (RwCamera *)cameraIn;
     SkyCameraExt *cameraExt = (SkyCameraExt *)((RwUInt8 *)camera + D_0066C30C);
@@ -758,10 +1146,10 @@ RwBool SkyCameraEndUpdate(void *out, void *cameraIn, RwInt32 flags)
     return TRUE;
 }
 
-/* rwSTANDARDCAMERACLEAR (name inferred): draws the camera's raster over in 32 pixel wide sprites, colour and depth as
+/* rwSTANDARDCAMERACLEAR (the standards table's slot 21, 0x00600DA8; named after it): draws the camera's raster over in 32 pixel wide sprites, colour and depth as
  * the clear mode asks; a camera texture is drawn into through its texture's place in GS memory, which it needs to be
  * locked in the texture cache for. The strips are the 32 pixel columns the raster touches. */
-RwBool func_003518F8(void *cameraIn, void *colour, RwInt32 clearMode)
+RwBool SkyCameraClear(void *cameraIn, void *colour, RwInt32 clearMode)
 {
     RwCamera *camera = (RwCamera *)cameraIn;
     RwInt32 numStrips;
@@ -2910,6 +3298,54 @@ void func_003561F0(RwRaster *raster)
     }
 }
 
+/* Untwiddles a locked 8 bit texture's pixels out of the GS's PSMT8 order, four rows at a time (_rwSkyRasterLock's,
+ * 0x003569B4; name invented): func_003561F0's inverse.
+ * Not matched yet (#1487): first draft (176 instructions to the game's 186, the same loops). Left: func_003561F0's
+ * problem, the game's byte loop counts j up and adds i + j in both arms of the odd-row test (0x00355C5C, 0x00355CAC)
+ * where gcc reverses it and steps a pointer; the game also keeps the width and height in $s5/$s4 and reloads the
+ * width for each row of blocks (0x00355BB0). */
+void func_00355B50(RwRaster *raster)
+{
+    RwUInt8 rows[4][1024];
+    RwUInt8 block[64];
+    RwInt32 y, x, row, i, j;
+
+    for (y = 0; y < raster->height; y += 4)
+    {
+        for (x = 0; x < raster->width; x += 16)
+        {
+            ((RwUInt128 *)block)[0] = ((RwUInt128 *)(raster->cpPixels + y * raster->stride + x * 2))[0];
+            ((RwUInt128 *)block)[1] = ((RwUInt128 *)(raster->cpPixels + y * raster->stride + x * 2))[1];
+            ((RwUInt128 *)block)[2] = ((RwUInt128 *)(raster->cpPixels + (y + 2) * raster->stride + x * 2))[0];
+            ((RwUInt128 *)block)[3] = ((RwUInt128 *)(raster->cpPixels + (y + 2) * raster->stride + x * 2))[1];
+
+            for (i = 0; i < 64; i += 16)
+            {
+                for (j = 0; j < 16; j++)
+                {
+                    RwInt32 k = i + j;
+                    RwInt32 index;
+
+                    if (y & 4)
+                        index = SKYTWIDDLE8ROWS(k) ^ (((k & 1) << 5) | ((~k & 1) << 2));
+                    else
+                        index = SKYTWIDDLE8ROWS(k) ^ (((k & 1) << 5) | ((k & 1) << 2));
+                    rows[index >> 4][x + (index & 0xF)] = block[i + j];
+                }
+            }
+        }
+
+        for (row = 0; row < 4; row++)
+        {
+            RwUInt128 *dst = (RwUInt128 *)(raster->cpPixels + (y + row) * raster->stride);
+            RwUInt128 *src = (RwUInt128 *)rows[row];
+
+            for (x = 0; x < raster->width; x += 16)
+                *dst++ = *src++;
+        }
+    }
+}
+
 /* The VU0 matrix and vector functions the device installs with _rwMatrixSetMultFn and _rwVectorSetMultFn (0x00358140,
  * 0x00358164); names invented. The bodies are VU0 macro-mode code (lqc2, vmulax/vmadday/vmaddz, qmtc2/qmfc2), which
  * ee-gcc never emits from C, and the vector ones use $at (0x0035B670, 0x0035B75C), which ee-gcc never allocates. */
@@ -3188,8 +3624,8 @@ void func_00357C90(void)
     ADD_TO_PKT(dimx);
     ADD_TO_PKT(colclamp);
 
-    func_0034FE58(6, 1);
-    func_0034FE58(8, 1);
+    SkyRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
+    SkyRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
 }
 
 /* the video modes (0x006004B0, read with %hi/%lo), the one in use and its texture memory */
@@ -4126,13 +4562,13 @@ static inline RwBool SkySystemBody(RwInt32 request, void *out, void *inOut, RwIn
     return FALSE;
 }
 
-/* The device's system function (0x00600E7C; SkySystem, name inferred). The game's cases all leave their result in
+/* The device's system function (RwDevice's fpSystem, 0x00600E7C; named after the slot). The game's cases all leave their result in
  * $v1 for one move to $v0 at the end, as an inlined function's returns do; ours only does that with the switch in a
  * function of its own, inlined here.
  * TODO(#1515): the switch's own function is a guess at what makes the returns share one register.
  * Near-miss (230 of 232 instructions in place): the register request's result is set in the branch's delay slot in
  * the game, after the memory functions' store (0x00359B50), before it here. */
-RwBool func_00359970(RwInt32 request, void *out, void *inOut, RwInt32 in)
+RwBool SkySystem(RwInt32 request, void *out, void *inOut, RwInt32 in)
 {
     return SkySystemBody(request, out, inOut, in);
 }
