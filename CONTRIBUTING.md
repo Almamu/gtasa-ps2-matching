@@ -284,6 +284,11 @@ moves a number:
   CTimeCycle::CalcColoursForPoint), where the game has the hours' product before the minutes and no plausible source
   for it yet: reading the hours through `GetGameClockHours()` (or a local in the inline) loads them first but still
   numbers the minutes ahead of the product; a local or an inline for the product splits the sum around the seconds.
+  Clock.h has `(int32)(uint32)` there for now, a workaround marked TODO.
+- **A dead comparison's loads can survive**: with the IR optimiser off, the back end's dead-code pass removes the
+  body of `if (w != h) a = ...;` (a dead), then the branch (now to the next block), but not the loads it read; `<` or
+  `>` leave their `slt` too. The join stays a padded branch target, though, so it costs an alignment nop where the
+  next instruction is at 4 mod 8 (CClouds::Render's dead raster loads, 0x002EC404, aren't this for that reason).
 - **A constant passed to an inline is numbered after the other argument's load even as the first argument**:
   `MultNorm(1.0f / 255.0f, p->x)` generates the load, then the constant (`mul.s` still takes the constant first), where
   the product written at the call, `NormalizeMultErr(p->x * (1.0f / 255.0f))`, materialises the constant first. So a

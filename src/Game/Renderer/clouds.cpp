@@ -140,15 +140,16 @@ void AddPS2SpriteRotated(const RwV3d &, RwReal, RwReal, RwReal, RwUInt32, RwUInt
 // from the field of view (0x002EC36C), where PC projects each one with CSprite::CalcScreenCoors; the moon is still
 // drawn through CSprite. The stars' brightness is worked out before its hour tests, its big star reuses
 // StarsBrightNess, and the low clouds turn the other way (-ms_cameraRoll).
-// Near miss (2026-12-17): 1420 of the original's 1428 instructions line up. Left: the four dead loads after the render
-// states (0x002EC404: Scene.camera's raster, its width and height) and the registers of GetMinutesSinceMidnight's three
-// copies (the hours in a1 there, a0 here). The game works out hours * 60 before loading the minutes; Metrowerks loads
-// the minutes first whatever the terms' order, unless the product has a cast of its own that changes it: `(int32)` does
-// in CTimeCycle::CalcColoursForPoint (0x00278DFC) but is dropped here (cpp_extensions on), `(int32)(uint32)` fixes
-// both, `(uint16)` leaves an andi. None of those reads like the original, so Clock.h keeps the plain sum. The dead
-// loads aren't unused locals, bare RwRasterGetWidth/Height statements, an empty inline's arguments or an empty `if`'s
-// test, unused locals inside an inline or set from an inline's result, a local RwRect's members, values used only under
-// `if (0)` or after a return (none leave a load; a local struct keeps its stores too).
+// Near miss (2026-12-17): 1424 of the original's 1428 instructions, all in place but for the four dead loads after the
+// render states (0x002EC404: Scene.camera's raster, its width and height); GetMinutesSinceMidnight's registers match
+// with Clock.h's cast. The dead loads aren't unused locals, bare RwRasterGetWidth/Height statements, an empty inline's
+// arguments or an empty `if`'s test, unused locals inside an inline or set from an inline's result, a local RwRect's
+// members, values used only under `if (0)` or after a return (none leave a load; a local struct keeps its stores too).
+// What does leave exactly these loads (raster loaded once, width in v1, height in v0) is a dead local set under a
+// comparison of the two for (in)equality, `float a = 1.0f; if (w != h) a = (float)w / h;`: the body goes, then the
+// branch (its target being the next block), but not the loads it read. That costs an alignment nop, though: the `if`'s
+// join stays a padded branch target (the jal is at 4 mod 8 here), so it's one instruction worse and isn't used. `<`
+// or `>` leave their slt, `?:` and if/else their branches, unsigned-to-float conversions their bltz
 // The PS2 inlines the shooting star's CoorsOffset * 1000.0f (0x002ED77C), deeper than Metrowerks' default
 #pragma push
 #pragma inline_depth(8)

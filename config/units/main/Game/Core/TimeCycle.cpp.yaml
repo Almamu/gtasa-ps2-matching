@@ -1,6 +1,7 @@
 src: src/Game/Core/TimeCycle.cpp
 matched:
 - AddOne__10CTimeCycleFR4CBoxsifff
+- CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet
 - FindFarClipForCoors__10CTimeCycleF7CVector
 - FindTimeCycleBox__10CTimeCycleF7CVectorPP13CTimeCycleBoxPfbbP13CTimeCycleBox
 - GetAmbientBlue_Obj__10CTimeCycleFv
@@ -90,5 +91,8 @@ matched:
 - m_nWaterFogAlpha__10CTimeCycle
 - m_vecDirnLightToSun__10CTimeCycle
 constants:
+  CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet+0x2030: 0x00666808
+  CalcColoursForPoint__10CTimeCycleF7CVectorP10CColourSet+0x2510: 0x00666810
+  aTimeSamples: 0x005FB9D8
   newWeather: 0x0066BB10
   oldWeather: 0x0066BB0C

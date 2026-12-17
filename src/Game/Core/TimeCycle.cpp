@@ -478,8 +478,7 @@ float CTimeCycle::GetAmbientBlue_Obj()
 // declares and never uses: cl folds each product away and keeps the assignment, a member copied onto itself in memory,
 // which is what the original has there (docs/symptoms/2026-11-13-0504-a-member-copied-onto-itself-is-a-product-with-a-constant-one.md)
 // On the PS2 the ambient ones have their lowest bit cleared too (27a208) and the sky ones fold away entirely.
-// Not matched yet: register allocation in one place, the stored value's index and the clock's hours and minutes
-// (278df8: the game has the minutes in v1, this the index; CClouds::Render's comment has the casts that fix it).
+// The clock's hours and minutes (278df8, the minutes in v1) need Clock.h's cast on the hours' product (a TODO there).
 // The ambient colours' scaling to 0-1 is a product in this function cleared by NormalizeMultErr (27a4bc): 1.0f / 255.0f
 // is numbered ahead of each colour's load there, as a constant operand written here is, where MultNorm's parameter
 // numbers it after the load (and the six truncations before then take f1 for the first constant)
