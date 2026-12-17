@@ -436,6 +436,11 @@ D_0064E284 = 0x0064E284;
 // its asm file
 D_0064FEF0 = 0x0064FEF0;
 
+// ps2allmat.c's and wrldpipe.c's "@@@@(#)$Id:", after the walk tables of the Im3D and world sector instance callbacks
+// (ps2allmaterial.c's SkyIm3DIndexTable at 0x64F9F8, SkySectorIndexTable at 0x64FDD8), which then fill their asm files
+D_0064FA10 = 0x0064FA10;
+D_0064FDF0 = 0x0064FDF0;
+
 // matinstance.c's "@@@@(#)$Id:", data of its own after bapipewapi.c's .rodata ("FastIm3DTransform", 0x64F6D8), which
 // then fills its asm file
 D_0064F684 = 0x0064F684;

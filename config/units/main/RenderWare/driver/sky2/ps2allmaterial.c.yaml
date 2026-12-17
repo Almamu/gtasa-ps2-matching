@@ -42,6 +42,7 @@ matched:
 - SkySetSectorViewMatrix
 - func_00393EF0
 - func_00394530
+- func_00394970
 - func_00394E38
 - func_003954D8
 - func_00395758
@@ -51,6 +52,7 @@ matched:
 - func_00395AE0
 - func_00395B10
 - func_00395B90
+- func_00396018
 constants:
   PS2AllMatProcessInitData+0x1a0: 0x0064FC00
   PS2AllMatProcessInitData+0x27c: 0x0064FCC8
@@ -69,6 +71,8 @@ constants:
   PS2AllMatProcessInitData+0x400: 0x0064FA60
   PS2AllMatProcessInitData+0x418: 0x0064FAE0
   PS2AllMatProcessInitData+0x430: 0x0064FB70
+  SkyIm3DIndexTable: 0x0064F9F8
+  SkySectorIndexTable: 0x0064FDD8
   func_00394530+0x1d4: 0x00663A18
   func_003954D8+0x44: 0x0064FD50
   func_003954D8+0x74: 0x00667C50

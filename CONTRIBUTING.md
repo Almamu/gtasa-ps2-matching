@@ -494,6 +494,21 @@ preferences, then the dispositions):
   function-scope `state`, `vertex` and `left`: with block-local walk variables and a do-while, each cluster's
   `left = numVerts` counts twice and numVerts (13 refs) outweighs the sector (8), so the sector is the one spilled
   where the game spills numVerts (func_00396018, 0x00396064; func_00394970 went from 78 differing lines to 2).
+- live_length is the `.lreg`'s `across N insns`, not the `.flow`'s: sched1 recounts it (`;; register N life shortened`
+  in the `.sched` with `-fsched-verbose`), then local-alloc.c's update_equiv_regs **doubles** it for a register whose
+  first set (in insn order) carries a REG_EQUAL/REG_EQUIV note of a constant or symbol address, even when a later set
+  then drops the equivalence. So `p = &table.zero; if (...) p = mesh->indices;` halves p's priority, and writing the
+  load first (`if (...) p = mesh->indices; else p = &table.zero;`) gives the game's (the walk's indices in `$t8`,
+  func_00394970 and func_00396018, which match so).
+- find_reg takes the first register (in number order: `$v0`-`$t7`, `$s0`-`$s7`, `$t8`, `$t9`) that is free, but in a
+  first pass skips the registers nothing has used yet (a call-saved one before its first allocation) and those a
+  conflicting lower-priority pseudo prefers (regs_someone_prefers); only then a second pass takes any free one. So in a
+  leaf function the `$t8`/`$t9` come before any `$s` register, and a pseudo whose `$t8` and `$t9` are taken gets `$s0`.
+  Replaying a `.greg`'s allocation order with these rules shows which priorities the game's registers need before
+  looking for the source.
+- One variable for several loops merges the preferences of its copies (expand_preferences) into one pseudo: the
+  instance callbacks' batch `count` at function scope keeps `$a1` in the colour cluster, whose own local copy is in
+  `$a3` (0x00394D14).
 - A pseudo crossing calls gets a call-saved register; only when none is free does find_reg retry with the call-used
   ones, and only if CALLER_SAVE_PROFITABLE (regs.h: refs > 4 × calls crossed, loop-weighted; local-alloc.c's
   find_free_reg has the same test). Then caller-save.c saves it around each call in a stack slot (sq/lq, the GPRs'

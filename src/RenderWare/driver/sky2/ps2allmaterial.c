@@ -1196,21 +1196,69 @@ static const struct
     RwUInt8 fanNext, fanFirst, fanA[3], fanB[3], fanStep[3];
 } SkySectorIndexTable = {0, 0x00, 0, {0xFF}, {0x00}, {1}, 0x09, 1, {0xFF, 0xFF, 0xFF}, {0xFF, 0x00, 0x00}, {0, 1, 0}};
 
-/* A world sector cluster's batches: _batch fills count vertices of the batch at _dst, the last batch ending where
- * the others do. Name invented. */
-#define SkySectorInstanceCluster(_cluster, _dst, _type, _batch)                                                        \
+/* The walk's setup for the mesh (name invented): the table's entries for the primitive type, the vertices a batch
+ * repeats from the one before it, and the indices, with the two shifts swapped for an indexed mesh (the index term
+ * first). Sets the caller's a, b, step, next, first, overlap and indices. TODO(#1514): a statement macro, as the
+ * game's code shows: the fan arm's else label is aligned (0x003949E8, 0x003960A0) as a loop note makes it, and the
+ * loop depth weighs the walk's variables up as the game's registers need (the swap puts a and b ahead of overlap,
+ * global.c's allocno priority). The indices are set from the mesh first: the constant set first would give them a
+ * REG_EQUIV note and double their live length (local-alloc.c's update_equiv_regs), and the game has them in $t8
+ * ahead of the table's other entries */
+#define SkyInstanceWalkSetup(_p2apd, _table)                                                                           \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        if ((_p2apd)->meshHeader->flags & rpMESHHEADERTRIFAN)                                                          \
+        {                                                                                                              \
+            next = (_table).fanNext;                                                                                   \
+            first = (_table).fanFirst;                                                                                 \
+            a = (_table).fanA;                                                                                         \
+            b = (_table).fanB;                                                                                         \
+            step = (_table).fanStep;                                                                                   \
+        }                                                                                                              \
+        else                                                                                                           \
+        {                                                                                                              \
+            next = (_table).listNext;                                                                                  \
+            first = (_table).listFirst;                                                                                \
+            a = (_table).listA;                                                                                        \
+            b = (_table).listB;                                                                                        \
+            step = (_table).listStep;                                                                                  \
+        }                                                                                                              \
+                                                                                                                       \
+        if ((_p2apd)->meshHeader->flags & rpMESHHEADERTRISTRIP)                                                        \
+            overlap = 2;                                                                                               \
+        else if ((_p2apd)->meshHeader->flags & rpMESHHEADERPOLYLINE)                                                   \
+            overlap = 1;                                                                                               \
+        else                                                                                                           \
+            overlap = 0;                                                                                               \
+                                                                                                                       \
+        if (!((_p2apd)->meshHeader->flags & rpMESHHEADERUNINDEXED))                                                    \
+        {                                                                                                              \
+            const RwUInt8 *swap = a;                                                                                   \
+                                                                                                                       \
+            a = b;                                                                                                     \
+            b = swap;                                                                                                  \
+            indices = (_p2apd)->mesh->indices;                                                                         \
+        }                                                                                                              \
+        else                                                                                                           \
+            indices = &(_table).zero;                                                                                  \
+    }                                                                                                                  \
+    MACRO_STOP
+
+/* A world sector cluster's batches: _setup sets the cluster's source arrays (after the batch's start: the UV2 cluster
+ * computes its batch before its second set's test, 0x003964F0), and _batch fills count vertices of the batch at _dst,
+ * the last batch ending where the others do. Name invented. */
+#define SkySectorInstanceCluster(_cluster, _dst, _type, _setup, _batch)                                                \
     {                                                                                                                  \
         RwUInt128 *batch = header->data + header->fieldRec[_cluster].dataoffset;                                       \
         _type *_dst = (_type *)batch;                                                                                  \
                                                                                                                        \
+        _setup;                                                                                                        \
         state = 0;                                                                                                     \
         vertex = first;                                                                                                \
         left = numVerts;                                                                                               \
                                                                                                                        \
         while (left > 0)                                                                                               \
         {                                                                                                              \
-            RwInt32 count;                                                                                             \
-                                                                                                                       \
             if (left <= header->batchSize)                                                                             \
             {                                                                                                          \
                 count = left;                                                                                          \
@@ -1234,11 +1282,12 @@ static const struct
 #define SkySectorClusterAttrib(_p2apd, _cluster)                                                                       \
     (((const SkyMaterialNodeData *)(_p2apd)->matPvtData)->clinfo[_cluster].attrib)
 
-/* The vertices of a batch in turn, index (of type _indexType) being each one's in the sector. Name invented. */
+/* The vertices of a batch in turn, index (of type _indexType) being each one's in the sector. The shifted term comes
+ * first: the normals' 32-bit index keeps its register (0x0039688C). Name invented. */
 #define SkySectorForBatchVertices(_indexType, _copy)                                                                   \
     while (count--)                                                                                                    \
     {                                                                                                                  \
-        _indexType index = (_indexType)(indices[vertex << a[state]] + (vertex << b[state]));                           \
+        _indexType index = (_indexType)((vertex << b[state]) + indices[vertex << a[state]]);                           \
                                                                                                                        \
         _copy;                                                                                                         \
         vertex += step[state];                                                                                         \
@@ -1247,16 +1296,14 @@ static const struct
 
 /* The world sector material pipelines' instance callback (SkyMaterialInstance's for sectors): expands the mesh's
  * vertices into the batches of each cluster the node uploads. Name invented.
- * The walk's state, vertex and count left are the function's variables, which the cluster macro sets (as the Im3D
- * callback's): the game keeps state in $t5 and the `state * 2` temporary in $a0 (0x003961A0) and runs out of
- * registers for numVerts, spilled next to the world (0x00396064) and reloaded in each cluster. The cluster macro is
- * plain braces, not a statement macro: a do-while's loop depth doubles the weight of each cluster's `left = numVerts`
- * (13 references to the sector's 8, global.c's allocno priority), which keeps numVerts in a register and spills the
- * sector instead.
- * Not matched yet (#1121): 647 instructions as the game's, 484 in place. Left: the pipe data in $t9 where the game
- * has $s0 (0x00396020) and with it the order of the first loads, and the walk table's else arm, whose label the game
- * aligns (0x003960A0: a statement macro, as the Im3D callback's SkyIm3DIndexTableSetup; written so here, the
- * overlap's tests take another layout). */
+ * The walk's state, vertex, count left and batch count are the function's variables, which the cluster macro sets
+ * (as the Im3D callback's): the game keeps state in $t5 and the `state * 2` temporary in $a0 (0x003961A0) and runs
+ * out of registers for numVerts, spilled next to the world (0x00396064) and reloaded in each cluster. The cluster
+ * macro is plain braces, not a statement macro: a do-while's loop depth doubles the weight of each cluster's
+ * `left = numVerts` (13 references to the sector's 8, global.c's allocno priority), which keeps numVerts in a
+ * register and spills the sector instead. One count for all the clusters merges the preferences of its copies, so the
+ * colour cluster's keeps the others' $a1 (0x00396674). The copies read the vertex through a pointer to it (the
+ * array's base the first operand of the sum, 0x00396470). */
 RwBool func_00396018(RxPS2AllPipeData *ps2AllPipeData)
 {
     const RpWorld *world = (const RpWorld *)RWSRCGLOBAL(curWorld);
@@ -1271,47 +1318,16 @@ RwBool func_00396018(RxPS2AllPipeData *ps2AllPipeData)
     RwUInt32 state;
     RwInt32 vertex;
     RwInt32 left;
+    RwInt32 count;
 
-    if (ps2AllPipeData->meshHeader->flags & rpMESHHEADERTRIFAN)
-    {
-        next = SkySectorIndexTable.fanNext;
-        first = SkySectorIndexTable.fanFirst;
-        a = SkySectorIndexTable.fanA;
-        b = SkySectorIndexTable.fanB;
-        step = SkySectorIndexTable.fanStep;
-    }
-    else
-    {
-        next = SkySectorIndexTable.listNext;
-        first = SkySectorIndexTable.listFirst;
-        a = SkySectorIndexTable.listA;
-        b = SkySectorIndexTable.listB;
-        step = SkySectorIndexTable.listStep;
-    }
-
-    if (ps2AllPipeData->meshHeader->flags & rpMESHHEADERTRISTRIP)
-        overlap = 2;
-    else if (ps2AllPipeData->meshHeader->flags & rpMESHHEADERPOLYLINE)
-        overlap = 1;
-    else
-        overlap = 0;
-
-    indices = &SkySectorIndexTable.zero;
-    if (!(ps2AllPipeData->meshHeader->flags & rpMESHHEADERUNINDEXED))
-    {
-        const RwUInt8 *swap = a;
-
-        a = b;
-        b = swap;
-        indices = ps2AllPipeData->mesh->indices;
-    }
+    SkyInstanceWalkSetup(ps2AllPipeData, SkySectorIndexTable);
 
     if ((ps2AllPipeData->meshInstance & 0x10) && (SkySectorClusterAttrib(ps2AllPipeData, CL_XYZ) & CL_ATTRIB_REQUIRED) &&
         !(SkySectorClusterAttrib(ps2AllPipeData, CL_XYZ) & CL_ATTRIB_DONT_FILL))
     {
-        const RwV3d *vertices = sector->vertices;
+        const RwV3d *vertices;
 
-        SkySectorInstanceCluster(CL_XYZ, dst, RwReal, SkySectorForBatchVertices(RwUInt16, {
+        SkySectorInstanceCluster(CL_XYZ, dst, RwReal, vertices = sector->vertices, SkySectorForBatchVertices(RwUInt16, {
             *dst++ = vertices[index].x;
             *dst++ = vertices[index].y;
             *dst++ = vertices[index].z;
@@ -1321,52 +1337,61 @@ RwBool func_00396018(RxPS2AllPipeData *ps2AllPipeData)
     if ((ps2AllPipeData->meshInstance & 0x10) && (SkySectorClusterAttrib(ps2AllPipeData, CL_XYZUV) & CL_ATTRIB_REQUIRED) &&
         !(SkySectorClusterAttrib(ps2AllPipeData, CL_XYZUV) & CL_ATTRIB_DONT_FILL))
     {
-        const RwV3d *vertices = sector->vertices;
+        const RwV3d *vertices;
 
-        SkySectorInstanceCluster(CL_XYZUV, dst, RwReal, SkySectorForBatchVertices(RwUInt16, {
+        SkySectorInstanceCluster(CL_XYZUV, dst, RwReal, vertices = sector->vertices, SkySectorForBatchVertices(RwUInt16, {
             *dst++ = vertices[index].x;
             *dst++ = vertices[index].y;
             *dst++ = vertices[index].z;
-            *(RwUInt32 *)dst++ = 0;
+            *dst++ = 0.0f;
         }));
     }
 
     if ((ps2AllPipeData->meshInstance & 0x180) && (SkySectorClusterAttrib(ps2AllPipeData, CL_UV) & CL_ATTRIB_REQUIRED) &&
         !(SkySectorClusterAttrib(ps2AllPipeData, CL_UV) & CL_ATTRIB_DONT_FILL) && (world->flags & 0x84))
     {
-        const RwTexCoords *texCoords = sector->texCoords[0];
+        const RwTexCoords *texCoords;
 
-        SkySectorInstanceCluster(CL_UV, dst, RwReal, SkySectorForBatchVertices(RwUInt16, {
-            *dst++ = texCoords[index].u;
-            *dst++ = texCoords[index].v;
+        SkySectorInstanceCluster(CL_UV, dst, RwReal, texCoords = sector->texCoords[0], SkySectorForBatchVertices(RwUInt16, {
+            const RwTexCoords *uv = &texCoords[index];
+
+            *dst++ = uv->u;
+            *dst++ = uv->v;
         }));
     }
 
     if ((ps2AllPipeData->meshInstance & 0x180) && (SkySectorClusterAttrib(ps2AllPipeData, CL_UV2) & CL_ATTRIB_REQUIRED) &&
         !(SkySectorClusterAttrib(ps2AllPipeData, CL_UV2) & CL_ATTRIB_DONT_FILL) && (world->flags & 0x84))
     {
-        const RwTexCoords *texCoords1 = sector->texCoords[0];
-        const RwTexCoords *texCoords2 = (world->flags & 0x80) ? sector->texCoords[1] : texCoords1;
+        const RwTexCoords *texCoords1;
+        const RwTexCoords *texCoords2;
 
-        SkySectorInstanceCluster(CL_UV2, dst, RwReal, SkySectorForBatchVertices(RwUInt16, {
-            *dst++ = texCoords1[index].u;
-            *dst++ = texCoords1[index].v;
-            *dst++ = texCoords2[index].u;
-            *dst++ = texCoords2[index].v;
+        SkySectorInstanceCluster(CL_UV2, dst, RwReal, {
+            texCoords1 = sector->texCoords[0];
+            texCoords2 = (world->flags & 0x80) ? sector->texCoords[1] : texCoords1;
+        }, SkySectorForBatchVertices(RwUInt16, {
+            const RwTexCoords *uv = &texCoords1[index];
+
+            *dst++ = uv->u;
+            *dst++ = uv->v;
+            uv = &texCoords2[index];
+            *dst++ = uv->u;
+            *dst++ = uv->v;
         }));
     }
 
     if ((ps2AllPipeData->meshInstance & 0x40) && (SkySectorClusterAttrib(ps2AllPipeData, CL_RGBA) & CL_ATTRIB_REQUIRED) &&
         !(SkySectorClusterAttrib(ps2AllPipeData, CL_RGBA) & CL_ATTRIB_DONT_FILL))
     {
-        const RwRGBA *preLitLum = sector->preLitLum;
+        const RwRGBA *preLitLum;
 
-        SkySectorInstanceCluster(CL_RGBA, dst, RwUInt32, {
+        SkySectorInstanceCluster(CL_RGBA, dst, RwUInt32, preLitLum = sector->preLitLum, {
             if (world->flags & 0x08)
             {
                 SkySectorForBatchVertices(RwUInt16, {
-                    *dst++ = preLitLum[index].red | (preLitLum[index].green << 8) | (preLitLum[index].blue << 16) |
-                             (preLitLum[index].alpha << 24);
+                    const RwRGBA *colour = &preLitLum[index];
+
+                    *dst++ = colour->red | (colour->green << 8) | (colour->blue << 16) | (colour->alpha << 24);
                 });
             }
             else
@@ -1380,25 +1405,29 @@ RwBool func_00396018(RxPS2AllPipeData *ps2AllPipeData)
     if ((ps2AllPipeData->meshInstance & 0x20) && (SkySectorClusterAttrib(ps2AllPipeData, CL_NORMAL) & CL_ATTRIB_REQUIRED) &&
         !(SkySectorClusterAttrib(ps2AllPipeData, CL_NORMAL) & CL_ATTRIB_DONT_FILL))
     {
-        const RpVertexNormal *normals = sector->normals;
+        const RpVertexNormal *normals;
 
-        SkySectorInstanceCluster(CL_NORMAL, dst, RwInt8, {
+        SkySectorInstanceCluster(CL_NORMAL, dst, RwInt8, normals = sector->normals, {
             if (world->flags & 0x10)
             {
                 if (SkySectorClusterAttrib(ps2AllPipeData, CL_NORMAL) & CL_ATTRIB_OPAQUE)
                 {
                     SkySectorForBatchVertices(RwInt32, {
-                        *dst++ = normals[index].x;
-                        *dst++ = normals[index].y;
-                        *dst++ = normals[index].z;
+                        const RpVertexNormal *normal = &normals[index];
+
+                        *dst++ = normal->x;
+                        *dst++ = normal->y;
+                        *dst++ = normal->z;
                     });
                 }
                 else
                 {
                     SkySectorForBatchVertices(RwInt32, {
-                        *dst++ = normals[index].x;
-                        *dst++ = normals[index].y;
-                        *dst++ = normals[index].z;
+                        const RpVertexNormal *normal = &normals[index];
+
+                        *dst++ = normal->x;
+                        *dst++ = normal->y;
+                        *dst++ = normal->z;
                         *dst++ = 0;
                     });
                 }
@@ -1889,8 +1918,8 @@ static const struct
     RwUInt8 fanNext, fanFirst, fanA[3], fanB[3], fanStep[3];
 } SkyIm3DIndexTable = {0, 0x00, 0, {0xFF}, {0x00}, {1}, 0x09, 1, {0xFF, 0xFF, 0xFF}, {0xFF, 0x00, 0x00}, {0, 1, 0}};
 
-/* One cluster's batches. The walk's state, vertex and count left are the caller's variables, set again for each
- * cluster, so that global allocation colours them once for the function as the game's registers have it (306
+/* One cluster's batches. The walk's state, vertex, count left and batch count are the caller's variables, set again
+ * for each cluster, so that global allocation colours them once for the function as the game's registers have it (306
  * instructions, the UV loop's vertices spilled as the game's are, 0x00394BD8). Plain braces, not a statement macro:
  * the loop depth of a do-while would weigh the walk's references up (global.c's allocno priority) and give the pipe
  * data and the walk table other registers */
@@ -1906,8 +1935,6 @@ static const struct
                                                                                                                        \
         while (left > 0)                                                                                               \
         {                                                                                                              \
-            RwInt32 count;                                                                                             \
-                                                                                                                       \
             if (left <= header->batchSize)                                                                             \
             {                                                                                                          \
                 count = left;                                                                                          \
@@ -1935,51 +1962,9 @@ static const struct
         }                                                                                                              \
     }
 
-/* The walk's table for the primitive type (name invented). TODO(#1514): a statement macro of its own, as the game's
- * code shows: its else arm's label is aligned (0x003949E8), as a loop note makes it, and the walk's variables take the
- * game's registers only so */
-#define SkyIm3DIndexTableSetup(_flags)                                                                                 \
-    MACRO_START                                                                                                        \
-    {                                                                                                                  \
-        if ((_flags) & rpMESHHEADERTRIFAN)                                                                             \
-        {                                                                                                              \
-            next = SkyIm3DIndexTable.fanNext;                                                                          \
-            first = SkyIm3DIndexTable.fanFirst;                                                                        \
-            a = SkyIm3DIndexTable.fanA;                                                                                \
-            b = SkyIm3DIndexTable.fanB;                                                                                \
-            step = SkyIm3DIndexTable.fanStep;                                                                          \
-        }                                                                                                              \
-        else                                                                                                           \
-        {                                                                                                              \
-            next = SkyIm3DIndexTable.listNext;                                                                         \
-            first = SkyIm3DIndexTable.listFirst;                                                                       \
-            a = SkyIm3DIndexTable.listA;                                                                               \
-            b = SkyIm3DIndexTable.listB;                                                                               \
-            step = SkyIm3DIndexTable.listStep;                                                                         \
-        }                                                                                                              \
-    }                                                                                                                  \
-    MACRO_STOP
-
-/* The vertices a batch repeats from the one before it (name invented). TODO(#1514): a statement macro of its own, as
- * the table's is (the game's registers for the walk's variables need both) */
-#define SkyIm3DOverlapSetup(_flags)                                                                                    \
-    MACRO_START                                                                                                        \
-    {                                                                                                                  \
-        if ((_flags) & rpMESHHEADERTRISTRIP)                                                                           \
-            overlap = 2;                                                                                               \
-        else if ((_flags) & rpMESHHEADERPOLYLINE)                                                                      \
-            overlap = 1;                                                                                               \
-        else                                                                                                           \
-            overlap = 0;                                                                                               \
-    }                                                                                                                  \
-    MACRO_STOP
-
 /* The Im3D material pipelines' instance callback: expands the primitive's vertices into the batches of each cluster
- * the stash has. Name invented.
- * Not matched yet (#1121): 306 instructions as the game's, 2 lines differ beyond the registers (the swap's
- * schedule, 0x00394A38). Left: the global allocation's order: the hoisted vertex size constant of the UV cluster
- * (0x24) takes $t6 ahead of the pipe data (priority 0.1786 to 0.1774: 5 references over 56 insns, 11 over 186),
- * which the game keeps in $t6, and the rest moves with it (`next` in $s0, the indices in $t8 in the game). */
+ * the stash has. Name invented. The batch count is the function's, as the sector callback's: the colour cluster's
+ * count keeps $a1 (0x00394D14). */
 RwBool func_00394970(RxPS2AllPipeData *ps2AllPipeData)
 {
     PS2Im3DStash *stash = ps2AllPipeData->sourceObject;
@@ -1993,20 +1978,9 @@ RwBool func_00394970(RxPS2AllPipeData *ps2AllPipeData)
     RwUInt32 state;
     RwInt32 vertex;
     RwInt32 left;
+    RwInt32 count;
 
-    SkyIm3DIndexTableSetup(ps2AllPipeData->meshHeader->flags);
-
-    SkyIm3DOverlapSetup(ps2AllPipeData->meshHeader->flags);
-
-    indices = &SkyIm3DIndexTable.zero;
-    if (!(ps2AllPipeData->meshHeader->flags & rpMESHHEADERUNINDEXED))
-    {
-        const RwUInt8 *swap = a;
-
-        a = b;
-        b = swap;
-        indices = ps2AllPipeData->mesh->indices;
-    }
+    SkyInstanceWalkSetup(ps2AllPipeData, SkyIm3DIndexTable);
 
     if ((ps2AllPipeData->meshInstance & 0x10) && (stash->flags & 0x08))
     {
