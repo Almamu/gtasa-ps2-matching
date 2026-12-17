@@ -12,6 +12,7 @@ matched:
 - RwCameraBeginUpdate
 - RwCameraClear
 - RwCameraClone
+- RwCameraCreate
 - RwCameraDestroy
 - RwCameraEndUpdate
 - RwCameraFrustumTestSphere
@@ -33,9 +34,13 @@ matched:
 - cameraModule
 - cameraTKList
 constants:
+  RwCameraCreate+0xcc: 0x00663230
+  RwCameraCreate+0xd4: 0x00663234
   RwCameraSetProjection+0xd8: 0x0064E260
 shared:
   RwCameraClone+0xec: 0x0066322C
+  RwCameraCreate+0x80: 0x00663228
+  RwCameraCreate+0xc0: 0x0066322C
   RwCameraSetFarClipPlane+0x60: 0x0066322C
   RwCameraSetNearClipPlane+0x60: 0x0066322C
   RwCameraSetProjection+0x84: 0x0066322C

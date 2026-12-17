@@ -478,7 +478,10 @@ static void SkyRGBAFrom8888(RwRGBA *color, RwUInt32 pixel)
 // alike (a separate x was 630/978). What's left is the palette pointer: a1 in the original, a2 here; the original
 // copies it into a2 before each palette loop and loop.c ends the loop on the source pointer (src + 0x20), where this
 // ends it on the palette giv (palette + 0x40), which renames the temporaries of every palette loop. Swapping the
-// helpers' parameters, statement macros, palette + i, a pointer walk and declaration orders don't change it.
+// helpers' parameters, statement macros, palette + i, a pointer walk and declaration orders don't change it: loop.c
+// puts the exit test on the first giv whose register outlives strength reduction, and src + i only feeds the load (the
+// palette's pointer is kept for the four stores). Walking the palette (dst++) does end it on src + 0x20, but then
+// the stores go through one pointer instead of the game's four.
 RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
 {
     RwImage *image = (RwImage *)imageIn;

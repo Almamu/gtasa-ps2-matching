@@ -594,9 +594,6 @@ RwCamera *CameraBuildParallelViewMatrix(RwCamera *camera)
     } \
     MACRO_STOP
 
-/* Near-miss (48 of 83 instructions): the code is the original's but for the order gcc schedules the new camera's
-   member stores in (the original stores the view offset and the clip planes first, 0x33d73c, and the update callbacks
-   after the screen z reads, 0x33d780) */
 RwCamera *RwCameraCreate(void)
 {
     RwCamera *camera;
@@ -626,7 +623,8 @@ RwCamera *RwCameraCreate(void)
     camera->projectionType = rwPERSPECTIVE;
     CameraUpdateZShiftScale(camera);
 
-    camera->viewMatrix.flags = 0;
+    /* the matrix initialiser's statement macro keeps the store after the z shift and scale (0x0033D7C0) */
+    rwMatrixInitialize(&camera->viewMatrix, 0);
 
     _rwPluginRegistryInitObject(&cameraTKList, camera);
 

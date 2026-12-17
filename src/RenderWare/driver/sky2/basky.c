@@ -926,7 +926,10 @@ extern RwReal _rwV3dNormalize(RwV3d *out, const RwV3d *in);
  * The near and far planes are copied through cameraIn, which the game keeps next to camera (in $s3, 0x003514C0).
  * TODO(#1121): near-miss (639 instructions, 619 in place). Left: the registers of the near and far planes' copy
  * (0x003514C0-0x0035150C): the game's block moves go through $a0, $a1 and $v0, ours through $v0, $v1 and $a0 (the
- * reload pass picks them; no source form tried changes it). */
+ * reload pass picks them; no source form tried changes it). The four scratch registers are the same, only their
+ * order differs, which points at reload handing spill registers out round-robin across insns (allocate_reload_reg's
+ * last_spill_reg): the start would follow the function's earlier reloads (ours are the frustum corners' float
+ * stores just before, 0x003514BC) rather than this statement. */
 RwBool SkyCameraBeginUpdate(void *out, void *cameraIn, RwInt32 flags)
 {
     RwCamera *camera = (RwCamera *)cameraIn;
@@ -4474,9 +4477,15 @@ extern RwBool skyTexCacheCloseCache(void);
 extern void _rwSkyRasterInitiateStop(void);
 extern RwBool DestroyGalleryRasters(void);
 
-/* The device's system function's requests (rwDEVICESYSTEM*). Name invented */
-static inline RwBool SkySystemBody(RwInt32 request, void *out, void *inOut, RwInt32 in)
+/* The device's system function (RwDevice's fpSystem, 0x00600E7C; named after the slot). The game's cases all leave
+ * their result in $v1 for one move to $v0 at the end: one result variable, returned once.
+ * Near-miss (230 of 232 instructions in place): the register request's result is set in the branch's delay slot in
+ * the game, after the memory functions' store (0x00359B50), before it here: sched2 takes the constant first, as it
+ * doesn't depend on the block copy's last part the store follows. */
+RwBool SkySystem(RwInt32 request, void *out, void *inOut, RwInt32 in)
 {
+    RwBool result;
+
     switch (request)
     {
         case rwDEVICESYSTEMUSEMODE:
@@ -4510,12 +4519,14 @@ static inline RwBool SkySystemBody(RwInt32 request, void *out, void *inOut, RwIn
                 }
             }
 
-            return valid;
+            result = valid;
+            break;
         }
 
         case rwDEVICESYSTEMGETNUMMODES:
             *(RwInt32 *)out = SKYNUMVIDEOMODES;
-            return TRUE;
+            result = TRUE;
+            break;
 
         case rwDEVICESYSTEMGETMODEINFO:
         {
@@ -4533,23 +4544,28 @@ static inline RwBool SkySystemBody(RwInt32 request, void *out, void *inOut, RwIn
                 }
             }
 
-            return valid;
+            result = valid;
+            break;
         }
 
         case rwDEVICESYSTEMGETMODE:
             *(RwInt32 *)out = D_0066C328;
-            return TRUE;
+            result = TRUE;
+            break;
 
         case rwDEVICESYSTEMREGISTER:
             *(RwDevice *)out = *_rwDeviceGetHandle();
             D_0066C304 = inOut;
-            return TRUE;
+            result = TRUE;
+            break;
 
         case rwDEVICESYSTEMOPEN:
-            return func_00357E08();
+            result = func_00357E08();
+            break;
 
         case rwDEVICESYSTEMSTART:
-            return func_00358C60();
+            result = func_00358C60();
+            break;
 
         case rwDEVICESYSTEMSTOP:
             _rwDMADmaClose();
@@ -4561,25 +4577,30 @@ static inline RwBool SkySystemBody(RwInt32 request, void *out, void *inOut, RwIn
             D_0066C330 = FALSE;
             D_00667A00 = TRUE;
             D_006679FC = 0;
-            return TRUE;
+            result = TRUE;
+            break;
 
         case rwDEVICESYSTEMFINALIZESTART:
-            return SkyStart();
+            result = SkyStart();
+            break;
 
         case rwDEVICESYSTEMINITIATESTOP:
             _rwSkyRasterInitiateStop();
             DestroyGalleryRasters();
             _rwSkyUnOverloadPipelines();
-            return TRUE;
+            result = TRUE;
+            break;
 
         case rwDEVICESYSTEMCLOSE:
         case rwDEVICESYSTEMFOCUS:
         case rwDEVICESYSTEMINITPIPELINE:
-            return TRUE;
+            result = TRUE;
+            break;
 
         case rwDEVICESYSTEMGETMAXTEXTURESIZE:
             *(RwInt32 *)out = 1024;
-            return TRUE;
+            result = TRUE;
+            break;
 
         case rwDEVICESYSTEMGETTEXMEMSIZE:
         {
@@ -4590,7 +4611,8 @@ static inline RwBool SkySystemBody(RwInt32 request, void *out, void *inOut, RwIn
                 *(RwUInt32 *)out = (0x100000 - D_0066C33C) * 4;
             }
 
-            return started;
+            result = started;
+            break;
         }
 
         case rwDEVICESYSTEMSTANDARDS:
@@ -4615,27 +4637,19 @@ static inline RwBool SkySystemBody(RwInt32 request, void *out, void *inOut, RwIn
                 standards++;
             }
 
-            return TRUE;
+            result = TRUE;
+            break;
         }
 
         case rwDEVICESYSTEMGETID:
             *(RwUInt16 *)out = rwDEVICE_SKY2;
-            return TRUE;
+            result = TRUE;
+            break;
 
         default:
+            result = FALSE;
             break;
     }
 
-    return FALSE;
-}
-
-/* The device's system function (RwDevice's fpSystem, 0x00600E7C; named after the slot). The game's cases all leave their result in
- * $v1 for one move to $v0 at the end, as an inlined function's returns do; ours only does that with the switch in a
- * function of its own, inlined here.
- * TODO(#1515): the switch's own function is a guess at what makes the returns share one register.
- * Near-miss (230 of 232 instructions in place): the register request's result is set in the branch's delay slot in
- * the game, after the memory functions' store (0x00359B50), before it here. */
-RwBool SkySystem(RwInt32 request, void *out, void *inOut, RwInt32 in)
-{
-    return SkySystemBody(request, out, inOut, in);
+    return result;
 }

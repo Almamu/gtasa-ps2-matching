@@ -278,7 +278,9 @@ last pass left before the branch.
   pointer global) are independent. `_rwDMAPutLastCtrl` in badma.c is a worked example: the game's store order there
   fixes the source order of the stores that go through the moved pointer relative to the others.
 - Loop notes (a `do { } while (0)`) and `asm volatile` are barriers: the insn they're attached to depends on
-  everything before it and everything after depends on it, so nothing is scheduled across them.
+  everything before it and everything after depends on it, so nothing is scheduled across them. So a store the game
+  keeps after an inlined function's code, though nothing else orders it, is a statement macro's: bacameraapi.c's
+  RwCameraCreate sets the view matrix's flags with `rwMatrixInitialize` (0x0033D7C0).
 
 **Local allocation** (`.lreg`: `Register N used R times across L insns in block B` then `;; Register N in H`):
 
@@ -322,6 +324,10 @@ both times unless something allocated to `$v0` is live at the second store.
 
 **Other rules found so far** (the function comments cite the addresses):
 
+- loop.c rewrites a counted loop's exit test onto one of the counter's givs: the first in the giv list (the loop
+  body's last first) whose register is still used after strength reduction. A giv that only feeds one address (the
+  `src[i]` of a load) is reduced into the address and skipped, so the test goes to the pointer the body keeps in a
+  register (skyconv.c's _rwSkyImageGetRaster ends its palette loops on `&palette[i]`, the game on the source).
 - loop.c moves a loop's exit blocks (code ending in a jump out of the loop) back to the nearest earlier barrier (after
   a `return` or an unconditional jump); a `do { ... } while (0)` around a `return` keeps it in place.
 - fold moves a literal onto the following term of a sum; a 32-bit constant in SImode is built with `lui` and `ori`
