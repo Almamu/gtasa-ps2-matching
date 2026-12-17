@@ -116,6 +116,54 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   jumps over an `else` (PlayerPed.cpp's SetRealMoveAnim). When the game shows dead target copies and empty
   fall-through slots where ours fills them, look for one of these rather than adding nops.
 
+## Metrowerks register allocation
+
+When ours differs from the game only in which registers hold which values, the cause is almost always the order in
+which the colourer reached them. Metrowerks' colourer (Coloring.c in mwccps2.exe, checked against small test
+functions) works like this, separately for the integer and the float registers:
+
+1. **Virtual registers are numbered in creation order.** Parameters first (in order), then each local variable kept
+   in a register when its *declaration* is reached, then every temporary as code generation reaches it: an
+   expression's operands are generated before the operation, the operand needing more registers first (otherwise
+   left to right), and a constant is materialised where it appears. Later passes add new numbers above all of these.
+2. **They're coloured from the highest number down, each taking the lowest-numbered free register**: `$v0`, `$v1`,
+   `$a0`-`$a3`, `$t0`-`$t9` for integers, `$f0`-`$f19` for floats (`$f12`-`$f19` included), skipping any register an
+   already-coloured value that interferes with it holds. Only when none is free does a value get a saved register,
+   handed out in order (`$s0`, `$s1`, ... and `$f20`, `$f21`, ...): a value live across a call can't take a volatile
+   one, so the highest-numbered such value gets `$s0`. (A value with as many neighbours as there are registers, about 25
+   integer or 32 float, is set aside by the simplifier and coloured before the others: only in very large functions.)
+3. **Copies are coalesced first**: a copy whose two sides don't interfere is deleted and the two values merged under
+   the lower number, so a value copied into `$a0`/`$f12` for a call or into `$v0`/`$f0` to be returned simply becomes
+   that register; a parameter that isn't live across a call stays in its `$a`/`$f` register.
+4. **Interference is that of the code after the first scheduling pass**, which moves loads up; a second pass after
+   colouring moves things again, so the final order is only a guide. `#pragma schedule off` at the top of a test file
+   shows the unscheduled order the numbers come from.
+
+So, in ours versus the game's, **whichever of two clashing values got the lower register was numbered later**. What
+moves a number:
+
+- **Declaration order** of register locals: `int a, b;` versus `int b, a;` swaps them even when they're assigned in
+  the same order (`b = p[1]; a = p[0]; *q = 0; return a - b;` gives b `$v0`, a `$v1`; declared `b, a` it's the other
+  way round). A local declared in an inner block is numbered there, after the outer ones (Collision.cpp's
+  IsStoredPolyStillValidVerticalLine: pStart declared ahead of pNormal).
+- **A variable with several live ranges** (a loop counter reused by two loops, a flag set again later) keeps its
+  declaration number for the first one; the others get new numbers above everything, variable by variable *in the
+  order of the variables' first assignments*, even a dead one (`uint8 i = 0;` then `for (i = 0; ...)` numbers i's
+  second loop before a flag assigned between the two: Wanted.cpp's CWanted::Update).
+- **A load is re-read where it's used**: `float v = *p; return (int)(v * 256.0f);` loads `*p` after the constant
+  (the constant is coloured last: `$f1`, `*p` `$f0`); with a store between the two (`float v = *p; *q = 0; ...`) v
+  keeps its early number and the registers swap. The value an inline function returns (`inline float Get(const
+  float *p) { return *p; }`) is likewise numbered inside the inline, before the caller's constant.
+- **A float constant operand of `*` or `+` is put first** when the source is parsed (`x * 256.0f` is `mul.s fd, const,
+  x`), but not when it only becomes a constant through an inline's parameter (`Mul(x, 256.0f)` keeps x first).
+- **In a function returning `void`, `$v0` counts as live from its last call (or its entry) to the return**, so no
+  value there gets it: a void leaf function's temporaries start at `$v1`. A function returning a float or a value
+  doesn't have this.
+
+A harness for trying these: compile a test file with the unit's flags (`wibo tools/compilers/mwcps2-3.0b52-030722/
+mwccps2.exe -c -O4,p -pragma 'cpp_extensions on' -lang c++ -nostdinc -gccinc -Iinclude -Isrc -prefix ps2_prefix.h
+-o t.o t.cpp` with `MWCIncludes=.`) and read it with `objdump -dz -M no-aliases,gpr-names=o32`.
+
 ## Hand-written config
 
 - `config/symbol_addrs.txt` (and `symbol_addrs.<overlay>.txt`): hand-given names, mangled

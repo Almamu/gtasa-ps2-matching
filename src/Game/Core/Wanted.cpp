@@ -107,7 +107,10 @@ void CWanted::Update()
 
         UpdateCrimesQ();
 
-        uint8 i;
+        // i's initialiser is overwritten by the for below, but it is i's first assignment: Metrowerks numbers a
+        // variable's later live ranges (both loops' i and bHoleInList) in the order of the variables' first
+        // assignments, and i's coming first puts the second loop's flag in $a1 and i in $a2 (27be58)
+        uint8 i = 0;
         uint8 nTotal = 0;
         uint8 bEmptySlot = false;
         uint8 bHoleInList = false;
@@ -138,9 +141,6 @@ void CWanted::Update()
             // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3489).
             // bNothingMoved isn't in libGTASA's DWARF (Android reuses bHoleInList, 476 bytes off;
             // see above)
-            // Near miss: the PS2 (27be58) has the flag in $a1 and i in $a2 here; this swaps them. Reusing bEmptySlot,
-            // a new flag, a while loop or reordered declarations doesn't change it (nor: any order of the four
-            // declarations, the flag set in the for's init, j declared outside, a temp for the moved pointer)
             bHoleInList = true;
             for (i = 0; i < MAX_COPS_IN_PURSUIT; i++)
             {

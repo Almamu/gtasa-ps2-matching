@@ -2210,9 +2210,11 @@ bool CCollision::IsStoredPolyStillValidVerticalLine(const CVector &vecStart, flo
     }
     normal.w = normal.x * pStoredPoly->V1.x + normal.y * pStoredPoly->V1.y + normal.z * pStoredPoly->V1.z;
 
+    // pStart before pNormal: Metrowerks numbers a register variable at its declaration and colours the later
+    // numbers first, so pNormal ($a1) is coloured before pStart ($a2) at 123470
+    const CVuVector *pStart = &vecLineStart;
     CVuVector *pNormal;
     {
-        const CVuVector *pStart = &vecLineStart;
         const CVuVector *pEnd = &vecLineEnd;
         const CVuVector *pV1 = &pStoredPoly->V1;
         const CVuVector *pV2 = &pStoredPoly->V2;

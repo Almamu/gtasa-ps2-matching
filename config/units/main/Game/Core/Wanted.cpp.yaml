@@ -32,6 +32,7 @@ matched:
 - UpdateCrimesQ__7CWantedFv
 - UpdateEachFrame__7CWantedFv
 - UpdateWantedLevel__7CWantedFv
+- Update__7CWantedFv
 - WorkOutPolicePresence__7CWantedF7CVectorf
 - bUseNewsHeliInAdditionToPolice__7CWanted
 - nMaximumWantedLevel__7CWanted
@@ -39,3 +40,5 @@ constants:
   ReportCrimeNow__7CWantedF10eCrimeTypeRC7CVectorb+0xdc: 0x0064D410
   SetMaximumWantedLevel__7CWantedFi+0xc: 0x0064D3F0
   SetWantedLevel__7CWantedFi+0x48: 0x0064D3D0
+  Update__7CWantedFv+0x2d8: 0x005FB9F0
+  Update__7CWantedFv+0x2ec: 0x005FBA20
