@@ -10,6 +10,7 @@ matched:
 - _rwDMAWaitQueue
 - _rwDMAYieldCallbackSet
 - func_0034EE20
+- func_0034EF80
 - func_0034F3E0
 - func_0034F9F0
 - func_0034FA68

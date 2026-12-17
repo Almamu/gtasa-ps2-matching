@@ -1,5 +1,6 @@
 #include <rwcore.h>
 #include <eetypes.h>
+#include <eekernel.h>
 
 typedef struct SkyDispatchModel SkyDispatchModel;
 
@@ -32,7 +33,7 @@ extern RwUInt128 *D_0066C270;
 extern RwUInt128 D_00600F60;
 extern RwUInt128 D_00600F70;
 extern RwUInt128 D_00600FF0;
-extern const RwUInt128 D_00600FE0;
+extern RwUInt128 D_00600FE0;
 extern RwInt32 D_00667AD8;
 extern RwInt32 D_00667ADC;
 
@@ -294,7 +295,7 @@ void addCopyVU1Triangle(const SkyDispatchModel *model, const void *data, RwIm2DV
     }
 }
 
-extern const RwUInt128 D_00600F40;
+extern RwUInt128 D_00600F40;
 
 /* SkyAddCopyVU1PrimFuncArray's line list (name invented): sends the lines in batches of up to D_00667AD8, each batch in
  * chunks of up to 16 lines behind their GIF tag; the first chunk ends with D_00600FE0, the others with D_00600F40.
@@ -909,6 +910,100 @@ void func_00364128(void)
     ADD_TO_PKT(D_00600F60);
     ADD_TO_PKT(D_00600FF0);
 }
+extern RwUInt128 D_00600F50;
+extern RwUInt128 D_00600F80;
+extern const RwVideoMode *D_006679F8;
+extern RwReal D_00663240;
+#define QWFLOATS(_q) ((RwReal *)&(_q))
+#define QWWORDS(_q) ((RwUInt32 *)&(_q))
+extern RwUInt128 D_00600FB0;
+/* the VU1 code's initial upload, SyncDCache'd as a whole (0x00364508) */
+extern RwUInt128 D_00600FC0[10];
+extern RwUInt128 D_006010D0;
+extern RwUInt128 D_00601110;
+extern RwReal D_00663244;
+extern RwReal D_00663248;
+
+/* Builds the VU1 dispatch's constant qwords: the DMA and VIF tags the dispatches send, the guard band's scale and
+ * the batch sizes that fit VU1's memory (name from _rwSkyOverloadPipelines' call, 0x00366A08). The tags here are
+ * per the VIF codes they hold (0x11 FLUSH, 0x15 MSCALF, 0x17 MSCNT, 0x6C UNPACK V4-32). Not matched yet (#1321):
+ * first draft (198 instructions to the game's 230): the game makes all the tags first, spilling six to the stack
+ * (0x003641D0-0x0036428C), and stores them after. */
+void initVu1DispatchStuff(void)
+{
+    RwUInt128 ltmp;
+    u_long tmp;
+
+    tmp = 0x1000000DL;
+    MAKE128(ltmp, (u_long)0x6C0D03F0 << 32, tmp);
+    D_00601110 = ltmp;
+    tmp = 0x10000003L;
+    MAKE128(ltmp, (u_long)0x6C0303F9 << 32, tmp);
+    D_00601100 = ltmp;
+    tmp = ((u_long)0x30004000 << 32) | 1;
+    MAKE128(ltmp, 0x412L, tmp);
+    D_00600F90 = ltmp;
+    tmp = 0x10000001L;
+    MAKE128(ltmp, 0L, tmp);
+    D_00600F60 = ltmp;
+    tmp = 0x60000001L;
+    MAKE128(ltmp, 0L, tmp);
+    D_00600F80 = ltmp;
+    tmp = 0x10000001L;
+    MAKE128(ltmp, 0L, tmp);
+    D_00600F70 = ltmp;
+    tmp = 0x1000000AL;
+    MAKE128(ltmp, 0L, tmp);
+    D_00600F50 = ltmp;
+    tmp = ((u_long)0x15000000 << 32) | 0x11000000;
+    MAKE128(ltmp, 0L, tmp);
+    D_00600FE0 = ltmp;
+    tmp = ((u_long)0x17000000 << 32) | 0x10000000;
+    MAKE128(ltmp, 0L, tmp);
+    D_00600F40 = ltmp;
+    tmp = 0x11000000L;
+    MAKE128(ltmp, tmp, 0L);
+    D_006010C0 = ltmp;
+    tmp = 0x10000000L;
+    MAKE128(ltmp, 0L, tmp);
+    D_006010D0 = ltmp;
+    tmp = ((u_long)0x020001E1 << 32) | 0x03000000;
+    MAKE128(ltmp, 0L, tmp);
+    D_006010B0 = ltmp;
+    MAKE128(ltmp, 0L, 0L);
+    D_00601000 = ltmp;
+
+    QWFLOATS(D_00601070)[0] =
+        (RwReal)D_006679F8->width / (D_00663240 - (RwReal)(D_006679F8->width >> 1));
+    QWFLOATS(D_00601070)[1] =
+        (RwReal)D_006679F8->height / (D_00663240 - (RwReal)(D_006679F8->height >> 1));
+    QWFLOATS(D_006010F0)[0] = QWFLOATS(D_006010F0)[1] = QWFLOATS(D_006010F0)[2] = QWFLOATS(D_006010F0)[3] =
+        D_00663244;
+    QWFLOATS(D_006010E0)[0] = QWFLOATS(D_006010E0)[1] = QWFLOATS(D_006010E0)[2] = D_00663248;
+    QWFLOATS(D_006010E0)[3] = D_00663244;
+
+    /* the most vertices a batch takes: 12 qwords each, a GIF tag's 3 for each 16, and 32 more within 511 */
+    for (D_00667ADC = 0; (D_00667ADC + 1) * 12 + ((D_00667ADC + 16) >> 4) * 3 + 32 < 0x1FF; D_00667ADC++)
+        ;
+    for (D_00667AD8 = 0; (D_00667AD8 + 1) * 12 + ((D_00667AD8 + 16) >> 4) * 3 + 32 < 0x1FF; D_00667AD8++)
+        ;
+
+    tmp = ((u_long)0x11000000 << 32) | 0x11000000;
+    MAKE128(ltmp, 0x11000000L, tmp);
+    D_00600FB0 = ltmp;
+    tmp = 0x11000000L;
+    MAKE128(ltmp, 0L, tmp);
+    D_00600FF0 = ltmp;
+    tmp = 0x10000001L;
+    MAKE128(ltmp, 0x6C0103D401000404L, tmp);
+    D_00600FC0[0] = ltmp;
+    QWWORDS(D_00600FC0[1])[0] = 0;
+    QWWORDS(D_00600FC0[1])[1] = 0;
+    QWWORDS(D_00600FC0[1])[2] = 0;
+    QWWORDS(D_00600FC0[1])[3] = 0;
+    SyncDCache(D_00600FC0, (RwUInt8 *)&D_00600FC0[10] - 1);
+}
+
 
 RwBool SkyIm2DRenderLine(RwIm2DVertex *verts, RwInt32 vertexCount, RwInt32 first, RwInt32 second)
 {

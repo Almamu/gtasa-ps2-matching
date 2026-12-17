@@ -118,7 +118,8 @@ struct SkyFrameBufferRasterState
     RwUInt16 mipmapParameters;
     RwUInt8 mipmapSettings;
     RwUInt8 cacheLocked;
-    RwUInt8 rasterRegistersAndState[0x40];
+    RwUInt32 miptbp1Low, miptbp1High, miptbp2Low, miptbp2High;
+    RwUInt8 rasterRegistersAndState[0x30];
     struct SkyTextureCacheEntry *cacheEntry;
 };
 
@@ -313,4 +314,207 @@ extern "C" RwBool SkyCreateFrameBufferRasters()
     D_00667A60 = SkyCreateDBRaster();
     _rpSkyFrameBufferRastersUpdate();
     return TRUE;
+}
+
+extern "C" RwBool func_0034E968(RwUInt32 flags, RwUInt32 count);
+extern RwUInt128 *D_0066C270; /* the open packet's write position in the scratchpad (badma.c) */
+extern u_long skyTest_1;      /* the GS TEST_1, ZBUF_1 and CLAMP_1 shadows (basky.c) */
+extern u_long D_00667A20;
+extern u_long skyClamp_1;
+
+#define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
+#define ADD_TO_PKT(_q) MACRO_START { *D_0066C270++ = (_q); } MACRO_STOP
+#define SKYADDREGISTER(_reg, _value)                                                                                   \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        tmp = (_value);                                                                                                \
+        tmp1 = (_reg);                                                                                                 \
+        MAKE128(ltmp, tmp1, tmp);                                                                                      \
+        ADD_TO_PKT(ltmp);                                                                                              \
+    }                                                                                                                  \
+    MACRO_STOP
+
+/* Builds a camera texture's mip levels on the GS (SkyCameraEndUpdate, 0x0035B270): each level is drawn into the next
+ * as sprites at most 64 texels wide, sampled bilinearly, with the next level's MIPTBP address as the frame buffer at
+ * its place in the GS's block arrangement. Name invented. Here and not in basky.c: it lies between this file's
+ * SkyCreateFrameBufferRasters and skydisplay.cpp's first function, and its strip loop isn't unrolled, as basky.c's
+ * -funroll-loops would. Not matched yet (#1487): first draft (456 instructions to the game's 452); the jump tables
+ * (0x0064EEB0, 0x0064EED0) are the two switches'. */
+extern "C" void func_0035A420(RwRaster *raster)
+{
+    SkyFrameBufferRasterState *ext = RWPLUGINOFFSET(SkyFrameBufferRasterState, raster, skyRasterExt);
+    u_long tmp, tmp1;
+    RwUInt128 ltmp;
+
+    if (ext->mipmapSettings >> 2)
+    {
+        RwUInt32 levels = ext->mipmapSettings >> 2;
+        RwUInt32 width = raster->width;
+        RwUInt32 height;
+        RwUInt32 extra = 0;
+        RwInt32 level;
+        u_long base = ext->tex0Low & 0x3FFF;
+
+        /* TBP0 added to each of a MIPTBP register's three base pointers */
+        base = base | (base << 20) | (base << 40);
+
+        /* the sprites past the first of each level */
+        while (width > 64)
+        {
+            levels--;
+            extra += ((width >> 6) - 1) * 4;
+            width >>= 1;
+            if (!levels)
+                break;
+        }
+
+        func_0034E968(0x80000000, (ext->mipmapSettings >> 2) * 9 + extra + 9);
+        SKYADDREGISTER(SCE_GIF_PACKED_AD,
+                       SCE_GIF_SET_TAG((ext->mipmapSettings >> 2) * 9 + extra + 8, 1, 1,
+                                       SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, 1, 0, 0, 0, 1, 0, 0), 0, 1));
+        SKYADDREGISTER(SCE_GS_TEX1_1, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
+        SKYADDREGISTER(SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
+        SKYADDREGISTER(SCE_GS_ZBUF_1, D_00667A20 | ((u_long)1 << 32));
+        SKYADDREGISTER(SCE_GS_CLAMP_1, SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0));
+        SKYADDREGISTER(SCE_GS_XYOFFSET_1, 0);
+
+        width = raster->width;
+        height = raster->height;
+        for (level = 0; level < ext->mipmapSettings >> 2; level++)
+        {
+            u_long tex0 = (u_long)ext->tex0Low | ((u_long)((ext->tex0High & ~0x18) | 8) << 32);
+            u_long frame;
+            RwInt32 block;
+            RwInt32 x, y, n;
+            RwUInt32 strip;
+
+            /* the level drawn from: its base pointer and width from MIPTBP, its size halved level times */
+            switch (level)
+            {
+                case 1:
+                    tex0 = ((tex0 & ~0xFFFFFL) | (((u_long)ext->miptbp1Low + base) & 0xFFFFF)) - 0x44000000L;
+                    break;
+                case 2:
+                    tex0 = ((tex0 & ~0xFFFFFL) |
+                            (((((u_long)ext->miptbp1High << 32) | ext->miptbp1Low) + base) >> 20 & 0xFFFFF)) -
+                           0x88000000L;
+                    break;
+                case 3:
+                    tex0 = ((tex0 & ~0xFFFFFL) | ((((u_long)ext->miptbp1High << 32) + base) >> 40 & 0xFFFFF)) -
+                           0xCC000000L;
+                    break;
+                case 4:
+                    tex0 = ((tex0 & ~0xFFFFFL) | (((u_long)ext->miptbp2Low + base) & 0xFFFFF)) - 0x110000000L;
+                    break;
+                case 5:
+                    tex0 = ((tex0 & ~0xFFFFFL) |
+                            (((((u_long)ext->miptbp2High << 32) | ext->miptbp2Low) + base) >> 20 & 0xFFFFF)) -
+                           0x154000000L;
+                    break;
+            }
+            SKYADDREGISTER(SCE_GS_TEX0_1, tex0);
+
+            /* the level drawn into: FBP and FBW from its TBP and TBW, and where in its page its block starts */
+            frame = (tex0 & 0x3F00000) << 4;
+            switch (level)
+            {
+                case 0:
+                {
+                    u_long tbp = (u_long)ext->miptbp1Low + base;
+
+                    frame |= ((tbp << 2) & 0x3F000) | ((tbp >> 5) & 0x1FF);
+                    block = tbp & 0x1F;
+                    break;
+                }
+                case 1:
+                {
+                    u_long tbp = (((u_long)ext->miptbp1High << 32) | ext->miptbp1Low) + base;
+
+                    frame |= ((tbp >> 18) & 0x3F000) | ((tbp >> 25) & 0x1FF);
+                    block = (tbp >> 20) & 0x1F;
+                    break;
+                }
+                case 2:
+                {
+                    u_long tbp = ((u_long)ext->miptbp1High << 32) + base;
+
+                    frame |= ((tbp >> 38) & 0x3F000) | ((tbp >> 45) & 0x1FF);
+                    block = (tbp >> 40) & 0x1F;
+                    break;
+                }
+                case 3:
+                {
+                    u_long tbp = (u_long)ext->miptbp2Low + base;
+
+                    frame |= ((tbp << 2) & 0x3F000) | ((tbp >> 5) & 0x1FF);
+                    block = tbp & 0x1F;
+                    break;
+                }
+                case 4:
+                {
+                    u_long tbp = (((u_long)ext->miptbp2High << 32) | ext->miptbp2Low) + base;
+
+                    frame |= ((tbp >> 18) & 0x3F000) | ((tbp >> 25) & 0x1FF);
+                    block = (tbp >> 20) & 0x1F;
+                    break;
+                }
+                case 5:
+                {
+                    u_long tbp = ((u_long)ext->miptbp2High << 32) + base;
+
+                    frame |= ((tbp >> 38) & 0x3F000) | ((tbp >> 45) & 0x1FF);
+                    block = (tbp >> 40) & 0x1F;
+                    break;
+                }
+                default:
+                    block = 0;
+                    break;
+            }
+            SKYADDREGISTER(SCE_GS_FRAME_1, frame);
+
+            /* the block's place in its page: 8x8 pixel blocks in a 64x32 page for PSMCT32/24, 16x8 ones in a 64x64
+             * page for PSMCT16S */
+            if (((frame >> 24) & 0x3F) < SCE_GS_PSMCT16)
+            {
+                n = (block & 1) | ((block & 4) >> 1) | ((block & 0x10) >> 2) | ((block & 2) << 2) | ((block & 8) << 1);
+                y = (n / 8) * 8;
+                x = (n - y) << 3;
+            }
+            else if (((frame >> 24) & 0x3F) == SCE_GS_PSMCT16S)
+            {
+                n = ((block & 1) << 2) | ((block & 2) >> 1) | ((block & 4) << 2) | (block & 8) | ((block & 0x10) >> 3);
+                y = (n / 4) * 8;
+                x = (n - (n / 4) * 4) << 4;
+            }
+            else
+            {
+                y = 0;
+                x = 0;
+            }
+
+            SKYADDREGISTER(SCE_GS_SCISSOR_1,
+                           SCE_GS_SET_SCISSOR(x, x + (width >> 1) - 1, y, y + (height >> 1) - 1));
+
+            for (strip = 0; strip < width; strip += 64)
+            {
+                SKYADDREGISTER(SCE_GS_UV, (RwUInt32)(((strip + 1) << 4) | (16 << 16)));
+                SKYADDREGISTER(SCE_GS_XYZ2, (RwUInt32)(((x + (strip >> 1)) << 4) | (y << 20)));
+                SKYADDREGISTER(SCE_GS_UV,
+                               (RwUInt32)(((strip + (width <= 64 ? width : 64) + 1) << 4) | ((height + 1) << 20)));
+                SKYADDREGISTER(SCE_GS_XYZ2, (RwUInt32)(((x + (strip >> 1) + ((width >> 1) < 64 ? (width >> 1) : 32))
+                                                        << 4) |
+                                                       ((y + (height >> 1)) << 20)));
+            }
+
+            SKYADDREGISTER(SCE_GS_TEXFLUSH, 0);
+            width >>= 1;
+            height >>= 1;
+            SKYADDREGISTER(SCE_GS_FRAME_1, SCE_GS_SET_FRAME(0, 1, 0, 0));
+        }
+
+        skyTexCacheRestoreRequired = TRUE;
+        SKYADDREGISTER(SCE_GS_TEST_1, skyTest_1);
+        SKYADDREGISTER(SCE_GS_ZBUF_1, D_00667A20);
+        SKYADDREGISTER(SCE_GS_CLAMP_1, skyClamp_1);
+    }
 }

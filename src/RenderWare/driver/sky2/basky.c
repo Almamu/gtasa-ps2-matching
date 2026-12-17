@@ -3297,6 +3297,73 @@ void func_003561F0(RwRaster *raster)
         }
     }
 }
+/* Where a PSMT4 page column's swizzle puts nibble i of a 32x4 pixel block (as row * 32 + column) */
+#define SKYTWIDDLE4ROWS(i) \
+    ((((i) & 0x02) << 2) | (((i) & 0x20) >> 1) | (((i) & 0x04) >> 2) | (((i) & 0x08) >> 2) | (((i) & 0x10) >> 2) | \
+     (((i) & 0x40) >> 1))
+/* The byte of the four rows copied out that holds the nibble a block's index picks */
+#define SKYTWIDDLE4PIXEL(rows, x, index) (((RwUInt8 *)(rows))[((x) + ((index) & 0x1F) + (((index) >> 5) << 10)) >> 1])
+
+/* Twiddles a locked 4 bit texture's pixels back into the GS's PSMT4 order, four rows at a time, a nibble at a time
+ * (name invented). Not matched yet (#1487): first draft (231 instructions to the game's 236). Its byte loop counts
+ * up as the game's does (unlike func_003561F0's here); left: the game reloads the raster's stride and pixels for each
+ * row copied (0x00356520), where gcc hoists them out of the y loop. */
+void func_003564D0(RwRaster *raster)
+{
+    RwUInt8 rows[4][512];
+    RwUInt8 block[64];
+    RwInt32 y, x, row, i, j;
+
+    for (y = 0; y < raster->height; y += 4)
+    {
+        for (row = 0; row < 4; row++)
+        {
+            RwUInt128 *src = (RwUInt128 *)(raster->cpPixels + (y + row) * raster->stride);
+            RwUInt128 *dst = (RwUInt128 *)rows[row];
+
+            for (x = 0; x < raster->width >> 1; x += 16)
+                *dst++ = *src++;
+        }
+
+        for (x = 0; x < raster->width; x += 32)
+        {
+            for (i = 0; i < 128; i += 32)
+            {
+                for (j = 0; j < 32; j++)
+                {
+                    RwInt32 index;
+                    RwUInt8 *dst;
+
+                    if (y & 4)
+                        index = SKYTWIDDLE4ROWS(i + j) ^ ((((i + j) & 1) << 6) | ((~(i + j) & 1) << 2));
+                    else
+                        index = SKYTWIDDLE4ROWS(i + j) ^ ((((i + j) & 1) << 6) | (((i + j) & 1) << 2));
+                    dst = &block[(i + j) >> 1];
+                    if (j & 1)
+                    {
+                        if (index & 1)
+                            *dst |= SKYTWIDDLE4PIXEL(rows, x, index) & 0xF0;
+                        else
+                            *dst |= (SKYTWIDDLE4PIXEL(rows, x, index) & 0xF) << 4;
+                    }
+                    else
+                    {
+                        if (index & 1)
+                            *dst = SKYTWIDDLE4PIXEL(rows, x, index) >> 4;
+                        else
+                            *dst = SKYTWIDDLE4PIXEL(rows, x, index) & 0xF;
+                    }
+                }
+            }
+
+            ((RwUInt128 *)(raster->cpPixels + y * raster->stride + x))[0] = ((RwUInt128 *)block)[0];
+            ((RwUInt128 *)(raster->cpPixels + y * raster->stride + x))[1] = ((RwUInt128 *)block)[1];
+            ((RwUInt128 *)(raster->cpPixels + (y + 2) * raster->stride + x))[0] = ((RwUInt128 *)block)[2];
+            ((RwUInt128 *)(raster->cpPixels + (y + 2) * raster->stride + x))[1] = ((RwUInt128 *)block)[3];
+        }
+    }
+}
+
 
 /* Untwiddles a locked 8 bit texture's pixels out of the GS's PSMT8 order, four rows at a time (_rwSkyRasterLock's,
  * 0x003569B4; name invented): func_003561F0's inverse.
