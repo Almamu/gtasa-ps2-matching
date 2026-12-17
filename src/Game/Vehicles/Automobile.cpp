@@ -4634,14 +4634,11 @@ void CAutomobile::UpdateWheelMatrix(int32 nWheelIndex, int32 nOptionFlags)
         if (nWheelNumber > 1) nOppositeWheel = nWheelNumber - 2;
         else nOppositeWheel = nWheelNumber + 2;
 
-        // the PS2 takes the height difference first and uses PLAYERCAR_WHEELTILT_MULT (0x1507F8)
-        // Near miss (794/798): the game multiplies (-1.0f * fRhsWheel) by the height difference after the ATan2's x
-        // (0x150830); here the difference is the left operand. The product as a local (before or after
-        // fHeightDiff), the ATan2's arguments as locals and every operand order don't give both: Metrowerks puts a
-        // variable operand ahead of a computed one, and the difference written in the argument is worked out after
-        // the Abs
-        float fHeightDiff = m_aWheelSuspensionHeights[nWheelNumber] - m_aWheelSuspensionHeights[nOppositeWheel];
-        float fTiltAngle = CMaths::ATan2(fHeightDiff * fRhsWheel * PLAYERCAR_WHEELTILT_MULT, 2.0f * CMaths::Abs(posn.y));
+        // the PS2 takes the height difference first, into fTiltAngle itself (0x150814), and has a -1.0f of its own:
+        // with the difference in a local of its own, or with PLAYERCAR_WHEELTILT_MULT, the difference becomes the
+        // product's left operand where the game has (-1.0f * fRhsWheel) there (0x150838)
+        float fTiltAngle = m_aWheelSuspensionHeights[nWheelNumber] - m_aWheelSuspensionHeights[nOppositeWheel];
+        fTiltAngle = CMaths::ATan2(-1.0f * fRhsWheel * fTiltAngle, 2.0f * CMaths::Abs(posn.y));
         matrix.RotateY(fTiltAngle);
     }
     else if ((CCheat::IsCheatActive(CCheat::BACKTOTHEFUTURE_CHEAT) || GetModelIndex() == MODEL_VORTEX) &&

@@ -181,7 +181,9 @@ def compare(func, replays, obj, target, addr=None):
                 o = ours[j1 + k] if j1 + k < j2 else ''
                 lines.append(f"{'':8} {tag[0]} {o:<40} {g}")
     same = sum(b.size for b in sm.get_matching_blocks())
-    summary = f'{func.name} @ {addr:#x}: ours {len(ours)} instructions, the game {len(theirs)}, {same} align'
+    # an operand order or a register differing where every value's register agrees still counts here
+    summary = (f'{func.name} @ {addr:#x}: ours {len(ours)} instructions, the game {len(theirs)}, {same} align, '
+               f'{len(lines)} differ')
     return summary, lines, votes
 
 

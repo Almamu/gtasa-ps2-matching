@@ -115,6 +115,7 @@ matched:
 - TellPlaneToGoToCoors__11CAutomobileFfffff
 - TowTruckControl__11CAutomobileFv
 - UpdateMovingCollision__11CAutomobileFf
+- UpdateWheelMatrix__11CAutomobileFii
 - VehicleDamage__11CAutomobileFfUsP7CEntityP7CVectorP7CVector11eWeaponType
 - __ct__11CAutomobileFiUcUc
 - __ct__9CColPointFv
@@ -160,6 +161,10 @@ constants:
   RcbanditCheck1CarWheels__11CAutomobileCFR8CPtrList+0x3c: 0x0066B3DC
   RcbanditCheck1CarWheels__11CAutomobileCFR8CPtrList+0x58: 0x0068AB10
   SpawnFlyingComponent__11CAutomobileFiUi+0x118: 0x0064BA00
+  UpdateWheelMatrix__11CAutomobileFii+0x5c: 0x00664E44
+  UpdateWheelMatrix__11CAutomobileFii+0x88: 0x0064BA80
+  UpdateWheelMatrix__11CAutomobileFii+0x36c: 0x00664E48
+  UpdateWheelMatrix__11CAutomobileFii+0x37c: 0x00664E4C
   VehicleDamage__11CAutomobileFfUsP7CEntityP7CVectorP7CVector11eWeaponType+0x238: 0x00664E10
   VehicleDamage__11CAutomobileFfUsP7CEntityP7CVectorP7CVector11eWeaponType+0x250: 0x00664E14
   pOldMatTexture: 0x0066B3CC

@@ -253,7 +253,9 @@ moves a number:
   x`), but not when it only becomes a constant through an inline's parameter (`Mul(x, 256.0f)` keeps x first).
   Likewise a plain operand (a variable, a parameter or a load) is put ahead of a computed one: `(a * b) * c` and
   `c * (a * b)` are both `mul.s fd, c, ab`, and with `float d = p - q;` written before, `ATan2(K * r * d, ...)` gives
-  `d` first whatever the order (CAutomobile::UpdateWheelMatrix, 0x150830, where the game has `K * r` first).
+  `d` first whatever the order. Not when the variable is the one being assigned and the constant a literal: `t = p -
+  q; t = ATan2(-1.0f * r * t, ...);` keeps `(-1.0f * r)` first, where a separate local `d`, or a `static const float`
+  in place of the literal, puts t first (CAutomobile::UpdateWheelMatrix, 0x150838: that form matched it).
 - **The operand needing more registers is generated first**, so moving part of an expression into a local reorders
   it: in `g = (g & ~0xFFFF) | ((a | b | c) & 0xFFFF);` the right side is worked out first and g's load and the mask
   come after it; with `t = a | b | c;` ahead and `(t & 0xFFFF)` on the right, the left side is (PC_GrassRenderer.cpp's
@@ -324,9 +326,10 @@ every register class and checks them against the compiler's (`tools/mwsim/__init
 Values are named by the local they hold (`pPed`), the IR optimiser's temporary (`@14226`) or where they're first
 defined (`B3.4 lw L576`: block 3, instruction 4 of `--listing`, from source line 576; every instruction carries the
 line of the statement it came from, an inlined call's code the caller's). `--game` aligns our code with the game's and
-gives each value the game's register where ours has it; `--numbering` lists the values in creation order (named
-locals, then `@` temporaries, then the rest as code generation reaches them) with the line each came from, which is
-the first thing to read when two values' registers are swapped; `--schedule` prints each block in code generation
+gives each value the game's register where ours has it (its summary's `differ` counts the instructions that aren't the
+game's, an operand order included, which no value's register shows); `--numbering` lists the values in creation order
+(named locals, then `@` temporaries, then the rest as code generation reaches them) with the line each came from, which
+is the first thing to read when two values' registers are swapped; `--schedule` prints each block in code generation
 order (read just before the first scheduling pass) with where that pass put every instruction, which separates a
 generation-order difference from a scheduler choice; `--edge`/`--drop-edge`/`--cost` replay a changed graph and list
 the values that move. A variant given with `--file` is compiled as the unit whose source it starts like.
@@ -368,7 +371,12 @@ Metrowerks unit (all 416 units of the nine targets: 18215 colourings, 317 of the
   pLocTri, so the offset gets `$s0` where the game has the pointer, and PostEffects.cpp's UnderWaterRipple numbers its
   two `<< 16` subexpressions the other way round from the game. RemoveLocTris's two are values of the same sweep, so
   the game's pointer was numbered above the optimiser's offset; one pLocTri for both blocks, a reference to the
-  array's element or the element written out each time don't do it (2026-12-17).
+  array's element or the element written out each time don't do it (2026-12-17). The pass that can give a variable's
+  value a number that late is IRO_SplitLifetimes (0x533e30, the optimiser's last pass, after strength reduction and
+  the CSE): for each variable the web of its first definition in code order keeps the variable, and every other web
+  becomes a new temporary (0x533d10; the trace prints `Splitting range for variable` with the web's def and use
+  sets). One pLocTri for both blocks splits off the second block's web, not the first's; the game's numbering
+  needs the first block's pointer to be a later web of its variable, which no plausible shape found gives.
 - **`@` temporaries are numbered in `@` order, the front end's before the IR optimiser's**: an inline's local (or
   parameter) becomes one of the front end's, so moving a value into an inline can't number it above an optimiser
   temporary (RemoveLocTris with the first block in an inline taking the pointer: the pointer `@4029`, the offset
@@ -376,7 +384,10 @@ Metrowerks unit (all 416 units of the nine targets: 18215 colourings, 317 of the
   rather than giving the variable a first live range of its own. Two common subexpressions can come from different
   optimiser sweeps over the blocks: UnderWaterRipple's last row has `(y * 16 + 8) << 16` as `@10804` and
   `(y * 16) << 16` as `@10840`, with B0-B13's temporaries in between, so brackets and operand order there change
-  nothing (the game has them the other way round; 2026-12-17).
+  nothing (the game has them the other way round; 2026-12-17). The flow graph dumps show why: the first pass's CSE
+  makes both (`@10804`, then `(y << 4) << 16` as `@10808`), but `SCE_GS_SET_XYZ(0, y * 16, 0)` folds to that
+  temporary alone, a plain copy, so copy propagation removes `@10808` and the second pass's CSE makes it again as
+  `@10840`; the V's temporary is ORed with the U and stays. (`8 + y * 16` is the same expression to the CSE.)
 - **A float constant written at each use is materialised once per block, numbered at its first use**; a non-const
   local holding it is one long-lived value instead (CWeaponEffects::Render's 0.8f as `float fScale`: 32 neighbours,
   a late sweep, `$f0`), and a `const float` local is folded back into the literal. In that function the game's registers need
@@ -438,7 +449,11 @@ So two equal chains (a vector's x and y) come out in the order they were generat
   computed there, in the first occurrences' order, and only the numbering follows the copies: `g0 = 1 - vx * a;
   g1 = 2 - vy * a; s = sn(a); use(s - vx * a, s - vy * a);` computes `vx * a` first and gives it `$f20` (numbered
   last), and with the second line `use(s - vy * a, s - vx * a)` `vy * a` gets `$f20`. So "x computed first and
-  numbered last" needs first occurrences x, y in separate statements and second occurrences x, y.
+  numbered last" needs first occurrences x, y in separate statements and second occurrences x, y. The copies take
+  their operand order from the first occurrence: in CTaskSimpleCarAlign::FixHeading (0x435918) the hoisted products
+  are `alpha * vCar.y`, `alpha * vCar.x` (Vector.h's `v * f` is `f * v`); with `v * f` written out as `CVector(v.x * f,
+  ...)` they're `vCar.y * alpha`, `vCar.x * alpha`, the game's operand order, but still y first (the game has x
+  first). Written `alpha * vCar` at the first occurrence and `vCar * alpha` at the second, they take the first's form.
 - **A structure copied from an inline's temporary into memory** (`*o = CVector(...)`) computes its members last to
   first (z, y, x) before storing them in order; constructing a local in registers (`CVector r(...)`, `CVector r =
   CVector(...)`) computes them first to last.
@@ -470,17 +485,19 @@ the test (a preheader is then made at the end of the function, 0x504630, and the
 in `tools/compilers`), setting the byte at file offset 0xd46a8 to 1 makes each compile write `<source>.log` beside the
 source: functions, loops and their headers, induction variables, strength reductions. Also setting the byte at 0xd47db
 dumps the flow graph after every pass (`Dumping function X after IRO_RotateLoop` appears only for a loop it rotated,
-and a function with no `IRO pass loop` dump was skipped). The dumps run to tens of megabytes for a large unit.
+and a function with no `IRO pass loop` dump was skipped). The dumps run to tens of megabytes for a large unit. The first
+dump with `Operand @N <assigned>` in it says which pass (and which `Dumps for pass = k`) made temporary `@N`.
 
 **Checking a function's optimiser state.** Two more scratch copies settle whether the IR optimiser should run on a
 function: with the two `mov byte [0x5b7f7d], 1` stores in 0x500ba0 made to store 0 (file offsets 0x10021a and
 0x100226, `c6 05 7d 7f 5b 00 01` → `... 00`) an `asm volatile` no longer turns it off, and with the store that clears
 the flag at each function's start made to store 1 (file offset 0xfffd4, `c6 05 7d 7f 5b 00 00` → `... 01`) it never
 runs. (The offsets are the stored byte's; each instruction starts 6 bytes earlier.) Of the unmatched functions these
-have it off (2026-12-17): CWeaponEffects::Render, CAutomobile::UpdateWheelMatrix and HydraulicControl, CCollision's
-TestLineOfSight, ProcessLineOfSight, ProcessVerticalLine and ProcessColModels, CShadows::RenderStoredShadows,
-COccluder::ProcessOneOccluder, CPopulation::AddPed, DisplayGs.cpp's func_00511C40, CCarCtrl::GenerateOneRandomCar,
-CTimeCycle::CalcColoursForPoint and CClouds::Render. Compile the unit with each (`tools/build.py`'s `MWCC` pointed at the copy) and compare with the game: the right
+have it off (2026-12-17): CWeaponEffects::Render, CAutomobile::UpdateWheelMatrix (matched since) and
+HydraulicControl, CCollision's TestLineOfSight, ProcessLineOfSight, ProcessVerticalLine and ProcessColModels,
+CShadows::RenderStoredShadows, COccluder::ProcessOneOccluder, CPopulation::AddPed, DisplayGs.cpp's func_00511C40,
+CCarCtrl::GenerateOneRandomCar, CTimeCycle::CalcColoursForPoint and CClouds::Render. Compile the unit with each
+(`tools/build.py`'s `MWCC` pointed at the copy) and compare with the game: the right
 state is the one far closer (flipping it typically changes a few hundred instructions of a large function). Swept
 this way (2026-12-17), every unmatched Metrowerks function with a known address (main, MC.PM, INIT.PM) already has the
 game's state, and `tools/auto-match.py` run over every unit and overlay with either copy matches no function that the
