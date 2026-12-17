@@ -1954,7 +1954,10 @@ struct SkyRasterPacket
     u_long bitBltBuf[2];
 };
 
-/* The smallest width and height a texture's mip level keeps for its pixel format (name invented) */
+/* The smallest width and height a texture's mip level keeps for its pixel format (name invented). The 24 bit and the
+ * palettised formats are two cases of their own, both 8 wide: jump2 cross-jumps them into the game's one arm, but the
+ * width counts 8 references in global allocation, not 7, and outranks the format, so the two take the game's $a1 and
+ * $a2 in _rwSkyRasterLock (0x00356EF4) */
 static void SkyRasterMinMipSize(RwUInt8 flags, u_long psm, RwInt32 *minWidth, RwInt32 *minHeight)
 {
     RwInt32 width = 0;
@@ -1973,12 +1976,14 @@ static void SkyRasterMinMipSize(RwUInt8 flags, u_long psm, RwInt32 *minWidth, Rw
         width = 4;
         break;
     case SCE_GS_PSMCT24:
+    case SCE_GS_PSMZ24:
+        width = 8;
+        break;
     case SCE_GS_PSMT8:
-    case SCE_GS_PSMT4:
     case SCE_GS_PSMT8H:
+    case SCE_GS_PSMT4:
     case SCE_GS_PSMT4HL:
     case SCE_GS_PSMT4HH:
-    case SCE_GS_PSMZ24:
         width = 8;
         break;
     }
@@ -3153,11 +3158,14 @@ extern sceGsStoreImage D_0082A800; /* the read back's GS store image packet */
  * before its pointers are set up, so the flags' load comes ahead of &minHeight (0x00356EE4). A mip level's size and
  * its 0x50 bytes are added to the pixels in two statements: loop.c keeps the pixels in a register through the level
  * loop (load_mems), and with both adds on it (10 refs) global allocation gives it $a2 ahead of the width, height and
- * level counter, which then take $a3, $t0 and $t1 as in the game (0x00356FE8); one sum leaves it 6 refs. Left: the
- * minimum mip size's psm and width registers swapped ($a2/$a1 in the game, 0x00356EF4: `tools/gcc-regalloc.py
- * --game` wants 8 refs on the width, which has 7), and the raster's width stored ahead of its height (0x00357004:
- * the height's store frees its register, so sched1 takes it first; computing the stride first gives the game's order
- * but makes the height's life one insn longer than the level counter's priority allows). */
+ * level counter, which then take $a3, $t0 and $t1 as in the game (0x00356FE8); one sum leaves it 6 refs. Left (552/556):
+ * the raster's width stored ahead of its height (0x00357004: the height's store frees its register, so sched1 takes
+ * it first; computing the stride first gives the game's order but makes the height's life one insn longer, and it
+ * then ranks below the level counter i, 9090 to 9130), and the level counter's zero ahead of the read flag
+ * (0x00356F00). Both are one difference: sched1 issues the read flag (insn 1358) before i = 0 (1676) by their input
+ * order, every other rank being equal; combine puts i = 0 where the loop's entry test was (it folds `0 < mipLevel`
+ * into the branch through the test's insn), which is after every statement before the loop, so no statement order
+ * gives the game's; there i's life is two insns longer (length 48), which would also put it below the height. */
 RwBool _rwSkyRasterLock(void *pixelsIn, void *rasterIn, RwInt32 accessMode)
 {
     RwUInt8 **pixels = (RwUInt8 **)pixelsIn;
