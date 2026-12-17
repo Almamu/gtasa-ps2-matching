@@ -223,8 +223,10 @@ functions) works like this, separately for the integer and the float registers:
    `$a0`-`$a3`, `$t0`-`$t9` for integers, `$f0`-`$f19` for floats (`$f12`-`$f19` included), skipping any register an
    already-coloured value that interferes with it holds. Only when none is free does a value get a saved register,
    handed out in order (`$s0`, `$s1`, ... and `$f20`, `$f21`, ...): a value live across a call can't take a volatile
-   one, so the highest-numbered such value gets `$s0`. (A value with as many neighbours as there are registers, about 25
-   integer or 32 float, is set aside by the simplifier and coloured before the others: only in very large functions.)
+   one, so the highest-numbered such value gets `$s0`. (A value with as many neighbours as there are registers, 25
+   integer or 32 float, is set aside by the simplifier and coloured before the others. Physical registers count as
+   neighbours, so a value live across a call starts with about 19 and often gets there in a function of a few hundred
+   instructions: see *Replaying the colourer* below.)
 3. **Copies are coalesced first**: a copy whose two sides don't interfere is deleted and the two values merged under
    the lower number, so a value copied into `$a0`/`$f12` for a call or into `$v0`/`$f0` to be returned simply becomes
    that register; a parameter that isn't live across a call stays in its `$a`/`$f` register.
@@ -300,6 +302,63 @@ moves a number:
 A harness for trying these: compile a test file with the unit's flags (`wibo tools/compilers/mwcps2-3.0b52-030722/
 mwccps2.exe -c -O4,p -pragma 'cpp_extensions on' -lang c++ -nostdinc -gccinc -Iinclude -Isrc -prefix ps2_prefix.h
 -o t.o t.cpp` with `MWCIncludes=.`) and read it with `objdump -dz -M no-aliases,gpr-names=o32`.
+
+**Replaying the colourer.** The colourer's input can be read out of a real compile instead of guessed. wibo runs
+mwccps2.exe as native 32-bit code at its own base, so gdb can stop it in the allocator: `gdb --args wibo
+mwccps2.exe <the unit's command line>`, `starti`, a *hardware* breakpoint at 0x436b50 (the image isn't mapped yet), and
+software breakpoints once that has been hit. The places and structures (mwccps2 3.0b52, 2026-12-17):
+
+- 0x436b50 runs the back end for one function: `[esp+4]` is its object, whose link name is a name node at +0x30 (the
+  string at +0xa).
+- 0x4c4b00 allocates each register class in turn (the class is the byte at 0x5b7f5d: 0 integer, 1 float): build and
+  coalesce (0x4bc7b0), simplify (0x4c4480), select (0x4c47f0, its argument the stack, last pushed first, linked at +0),
+  then 0x4c4970 (operands rewritten with the colours) or, if something spilled, 0x517580 (spill code) and another round.
+- A class's physical registers are numbers 0 to `u32[0x5b6348+4c]`, its virtual ones up to `u32[0x5b6880+4c]`; K is
+  the number of physical ones with a zero byte at `0x5a6a00+32c+r` (25 integer: not zero, at, k0, k1, gp, sp, ra); the
+  volatile registers are `u32[0x5a47f0+4(32c+i)]` (count `u32[0x5b4d18+4c]`), the saved ones in their order
+  `u32[0x5a51b0+4(32c+i)]` (count `u32[0x5b6370+4c]`).
+- The nodes are an array at `u32[0x5b63c4]`, 0x1e bytes per register number: +4 the local variable's object (its name
+  node at +8) when the value is a named local, +8 non-zero for a rematerialisable value, +0xc the spill cost, +0x12
+  the colour, +0x14 flags (1 spilled, 2 pushed, 4 fixed, 0x200 a register pair, 0x80/0x400 cost FLT_MAX or
+  FLT_MAX/2), +0x16 the degree, +0x1a the edges (an edge holds its two numbers at +0xc/+0xe and continues the lower
+  one's list at +4, the higher one's at +8).
+- The code: blocks from `u32[0x5b639c]` (linked at +0, weight +0x28, number +0x1c, first instruction +0x14),
+  instructions linked at +0 with the opcode at +0x28 (its name `*u32[0x5a8488+op*0x2c]`), the operand count at +0x2a
+  and the operands from +0x3c, 0x16 bytes each (kind byte, 0 for a register; class byte; flags halfword, 1 use, 2
+  definition; the register number at +4).
+
+Replaying simplify and select (*Colouring and spilling* below) on that input gives the compiler's own pushes and
+colours for every class and round, spill rounds included, of every Metrowerks unit (17133 colourings in main, 448 in
+MC.PM and INIT.PM, 2026-12-17), and with the code it names each value (`pPed`, `@14226`, or the instruction that
+defines it) and says which neighbour took each lower register. What it showed:
+
+- **"Highest number first" holds within one sweep.** The first sweep pushes every value with fewer than K neighbours,
+  lowest number first; a value with K or more waits for a later sweep, after enough of its neighbours have gone, and is
+  then popped, so coloured, before every value of the earlier sweeps whatever their numbers. Long-lived values (loop
+  counters, hoisted addresses, anything live across a call) are typically second-sweep values and pick first. In
+  CCollision::ProcessColModels the three addresses StoreSphereTriangleHit's loop hoists (1247e4) are second-sweep
+  values numbered 242-244, and two temporaries of the hit's stores (the `lbu` at 1249a4 with 25 neighbours, the hit
+  pointer with 28) go in the same sweep with higher numbers and take `$a0`/`$a1` first; in the game those two get
+  `$t2`/`$t1` (first sweep) and the addresses `$a0`-`$a2`, so the game's temporaries have fewer neighbours.
+- **A register an asm statement names is a neighbour wherever it is live**, and `ldr`/`ldl` read their destination:
+  VuVector.h's `ldr t0, 0(pIn)` makes `$t0` live from every point that can reach it without a call or another write of
+  `t0`, which in ProcessColModels is most of the function (about 600 values have `$t0` as a neighbour), the two
+  temporaries above included: with a plain load in its place (a test, not a fix) the addresses move one register
+  towards the game's.
+- **Values of equal degree come off in one sweep.** In CPopulation::AddPed the five values live across the calls
+  (PedType, PedOcc, vecPosition, weaponType, pPed) all reach 25 neighbours; pushing bGiveDefaultTask (lowest cost per
+  neighbour) frees them in one sweep, so they're pushed in number order and pPed gets `$s0`, PedType `$s4`. The game's
+  PedType `$s0`, PedOcc `$s1`, weaponType `$s2`, pPed `$s3`, vecPosition `$s4` needs them to come off one per sweep,
+  pPed first, i.e. PedType with the most neighbours left: a difference in what is live, not in the numbering.
+- **When nothing can be pushed**, the value with the lowest cost per neighbour goes (the cost: the block's weight for
+  each definition and twice that for each use, a rematerialisable value's uses once and its definitions negative; on a
+  tie the highest number).
+- **A saved register, once handed out, is the lowest free choice for later values**: select adds `$s0`, `$s1`, ... to
+  the volatile set only when nothing is free, but after that `$s0` (16) goes before `$t8`/`$t9` (24, 25).
+- **Constants and temporaries the IR optimiser makes** (`@11777`) are numbered after every named local, in the order
+  the optimiser creates them: CPlantMgr's RemoveLocTris gives its strength-reduced `i * 4` (`@4168`) a number above
+  pLocTri, so the offset gets `$s0` where the game has the pointer, and PostEffects.cpp's UnderWaterRipple numbers its
+  two `<< 16` subexpressions the other way round from the game.
 
 ## Metrowerks instruction scheduling
 
