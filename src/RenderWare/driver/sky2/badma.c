@@ -283,8 +283,8 @@ extern void SkyDMARemoveHandlers(void);
  * ~channel kept on the stack for the callback (0x0034D1C0-0x0034D200, with the unit's -fmove-all-movables) are the
  * game's, and so are the PATH3 waits written as `for (;;) { if (...) break; }`: they test once before the loop
  * (0x0034D34C, 0x0034D3B4), as a `while (...);` doesn't. Left: the paths-busy waits, which the game enters with a
- * jump into the body and whose busy test it places above it (0x0034D2E8), the register allocation (the frame is 16
- * bytes larger in the game) and the caller-saved registers saved around the callback (0x0034D5D4). Spimdisasm flags
+ * jump into the body and whose busy test it places above it (0x0034D2E8), the register allocation (the frame is the
+ * game's, 0x120) and the caller-saved registers saved around the callback (0x0034D5D4). Spimdisasm flags
  * the function as handwritten for the `ei` alone: the rest is ee-gcc's (the caller-saves, the movz if-conversions),
  * so it's C with inline asm. */
 RwInt32 rwDMAHandler(RwInt32 channel)

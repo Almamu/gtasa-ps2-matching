@@ -233,20 +233,20 @@ void func_0038E540(RxPS2AllPipeData *ps2AllPipeData)
 /* The VU layout of the node's clusters (name invented), from the clusters and buffer sizes the node was set up with
  * (PS2AllMatProcessInitData's last step): how many vertices a batch holds and how many batches a DMA tag takes for
  * strips and lists, and where each cluster goes in a batch on VU1 and in the instance data.
- * TODO(#1121): near-miss, 489 of 498 instructions in place (498 instructions). The game unrolls the cluster count's
- * loop five times and ends it on a pointer compare (0x0038E7B8-0x0038E8B8): the unit is built with -funroll-loops
- * -freduce-all-givs. The line setup's stripReverse of 1 is totallyOpaque's TRUE (0x0038E72C: the flag is set before
- * the primitive tests) and the game sets it again with the count before the loop (0x0038E7A4). The count loop skips
- * an unused cluster with a continue and counts the others in one place (the required arm's movz before its increment,
- * 0x0038E7DC, and matPvtData in $t6). The opaque batch sizes' tag sums are built up a term at a time (the game adds
- * the constant to the first term, 0x0038E934), and the layout loops keep a cluster's vertex count for its size
- * (0x0038EB80). Left: two scratch registers swapped in the morph tag sum (0x0038E974: the game has batchSize * 3 in
- * $a0 and batchSize + 3 in $v1). The instruction order is the game's; in the .lreg batchSize << 1 and batchSize * 3
+ * Not matched yet (#1494): near-miss, 489 of 498 instructions in place (498 instructions). The game unrolls the cluster
+ * count's loop five times and ends it on a pointer compare (0x0038E7B8-0x0038E8B8): the unit is built with
+ * -funroll-loops -freduce-all-givs. The line setup's stripReverse of 1 is totallyOpaque's TRUE (0x0038E72C: the flag is
+ * set before the primitive tests) and the game sets it again with the count before the loop (0x0038E7A4). The count
+ * loop skips an unused cluster with a continue and counts the others in one place (the required arm's movz before its
+ * increment, 0x0038E7DC, and matPvtData in $t6). The opaque batch sizes' tag sums are built up a term at a time (the
+ * game adds the constant to the first term, 0x0038E934), and the layout loops keep a cluster's vertex count for its
+ * size (0x0038EB80). Left: two scratch registers swapped in the morph tag sum (0x0038E974: the game has batchSize * 3
+ * in $a0 and batchSize + 3 in $v1). The instruction order is the game's; in the .lreg batchSize << 1 and batchSize * 3
  * are one quantity (the add's output tied to the shift it kills, 10 refs from the shift to the + 3) and it takes $v1
- * ahead of batchSize + 3 (4 refs over 2 insns). By qty_compare's priority alone (counting insns as block_alloc
- * does) the short one would go first, and so would (batchSize * 3 + 15) and take $v1, which it doesn't ($a2):
- * block_alloc places the quantities with a suggested hard register (qty_phys_sugg) before the others, which is
- * presumably what reorders them here; not worked out yet. Writing 3 * batchSize, batchSize + batchSize * 2, 3 + batchSize or unsigned
+ * ahead of batchSize + 3 (4 refs over 2 insns). By qty_compare's priority alone (counting insns as block_alloc does)
+ * the short one would go first, and so would (batchSize * 3 + 15) and take $v1, which it doesn't ($a2): block_alloc
+ * places the quantities with a suggested hard register (qty_phys_sugg) before the others, which is presumably what
+ * reorders them here; not worked out yet. Writing 3 * batchSize, batchSize + batchSize * 2, 3 + batchSize or unsigned
  * terms changes nothing; one statement, the terms swapped or batchSize * 2 for the halved product change more. */
 RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
 {
@@ -566,7 +566,7 @@ RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
 
 /* The instance layout of a mesh (name invented; ps2allatomic.c's reinstance calls it): the batches its vertices
  * take, each cluster's place in the instance data, and the size of the resource entry that holds them.
- * TODO(#1121): near-miss, the same flow (opcodes 384 of 400 in sequence; 403 instructions). Left: register
+ * Not matched yet (#1494): near-miss, the same flow (opcodes 384 of 400 in sequence; 403 instructions). Left: register
  * allocation: the game keeps ps2AllPipeData in $t9 and batchesPerTag in $t1 and has a copy of numBatches in $s2
  * (0x0038EF70) for the totally opaque layout, where this needs one callee-saved register more. */
 RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyFieldRec *fieldRec,
@@ -833,10 +833,10 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
  * The zero quadword after each opaque cluster is made once at the function's start (0x0038F524).
  * The unpack formats' switch has V4_32 as a case of its own (0x0038F6D8: the game's compare tree splits at V3_32, which
  * takes seven case values; V4_32 jumps to the default, so its test goes).
- * TODO(#1121): draft, the same flow (opcodes 357 of 496 in sequence; 498 instructions). Left: the game keeps that
- * zero quadword in $t9 where the global allocator spills it here (a 208 byte frame to the game's 192); register
- * allocation from there (the game spills matPvtData, keeps ps2AllPipeData in $fp) and the tails gcc cross-jumps
- * between the opaque cases. */
+ * Not matched yet (#1494): draft, the same flow (opcodes 357 of 496 in sequence; 498 instructions). Left: the game
+ * keeps that zero quadword in $t9 where the global allocator spills it here (a 208 byte frame to the game's 192);
+ * register allocation from there (the game spills matPvtData, keeps ps2AllPipeData in $fp) and the tails gcc
+ * cross-jumps between the opaque cases. */
 RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
 {
     SkyMaterialNodeData *matPvtData = (SkyMaterialNodeData *)ps2AllPipeData->matPvtData;

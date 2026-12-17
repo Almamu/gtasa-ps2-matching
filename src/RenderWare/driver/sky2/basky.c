@@ -3895,14 +3895,13 @@ typedef struct SkyDisplayPad
 /* Builds the four packets that copy a frame buffer to the display buffers (name invented; the device's start calls
  * it, 0x0035992C): FRAME, XYOFFSET, SCISSOR, TEST, ZBUF, DTHE and CLAMP, the frame buffer as the texture and a
  * sprite scaled from the frame to the display size, per frame and field.
- * Not matched yet (#1487): draft, the same flow (451 instructions to the game's 456, opcodes 352 in sequence). Left:
- * the frame (the game's is 16 bytes larger, 0x130), the register allocation (buffers in $s2, the game's saved
- * registers in another order) and one test's sense (the game's beqz at 0x003586B0). The frame's extra 16 bytes are
- * caller-save's slot for field: the game keeps it in $t4 across the three __floatdisf calls (sq/lq at 0x60, the
- * GPRs' save mode being TImode), which global.c's CALLER_SAVE_PROFITABLE only allows above 4 refs per call crossed,
- * i.e. 13 loop-weighted refs to the 10 here: the game sets field with the shift and again with the mask (sra $t4 then
- * andi $t4, 0x00358358), which `field = i >> 1; field &= 1;` gives (frame 0x130, field caller-saved at 0x60), but
- * not yet the rest of the allocation. */
+ * field is set with the shift and again with the mask (sra $t4 then andi $t4, 0x00358358): the game keeps it in
+ * $t4 across the three __floatdisf calls, saved around them in caller-save's slot (sq/lq at 0x60, the GPRs' save
+ * mode being TImode, so the frame is 0x130), which global.c's CALLER_SAVE_PROFITABLE only allows above 4 refs per
+ * call crossed (13 loop-weighted refs; one statement gives 10 and a call-saved register).
+ * Not matched yet (#1487): draft, the same flow (450 instructions to the game's 456, opcodes 360 in sequence). Left:
+ * the register allocation (buffers in $s2, the game's saved registers in another order) and one test's sense (the
+ * game's beqz at 0x003586B0). */
 void func_003581E8(SkyDisplayBuffers *buffers)
 {
     RwInt32 i;
@@ -3946,7 +3945,8 @@ void func_003581E8(SkyDisplayBuffers *buffers)
         field = 0;
         if (!(D_0082A3D0.flags & 2))
         {
-            field = (i >> 1) & 1;
+            field = i >> 1;
+            field &= 1;
         }
 
         /* the DMA tag and the GIF tag for 18 registers */

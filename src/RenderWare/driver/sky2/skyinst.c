@@ -192,36 +192,49 @@ RwBool func_00363AB0(RwInt32 primType, const void *code, const RwMatrix *matrix,
 
 extern RwUInt128 D_006010C0;
 
+/* Takes the DMA packet's write position as the local packet and starts it with a DMA cnt tag of qwc qwords (name
+ * invented). TODO(#1514): a statement macro of its own, as the game's schedule shows: the tag's constant and zero
+ * only come after the packet pointer's load (0x00363E94), which only a barrier on the load gives */
+#define OPEN_LOCAL_PKT_CNT(qwc)                                                                                        \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        pkt = D_0066C270;                                                                                              \
+        tmp = (u_long)((qwc) | 0x10000000);                                                                            \
+        MAKE128(ltmp, 0L, tmp);                                                                                        \
+        ADD_TO_LOCAL_PKT(ltmp);                                                                                        \
+    }                                                                                                                  \
+    MACRO_STOP
+
 /* Opens a VU1 batch for the PS2All atomic pipeline's lights (name invented; ps2allatomic.c calls it with the lighting
  * packet): the matrix's rows (when there is one), the qwords at 0x00601070 and numQwords qwords of data.
- * Near miss (122/187): the game keeps the header qword count in $s1 and reuses $s0 for the tags' high words
- * (0x00363E44-0x00363EEC); the saved registers are allocated in another order here. The data's copy as
- * func_00363AB0's */
+ * The header's qword count is the matrix's plus 4, a variable set once (so local-alloc ties the UNPACK code's shifts
+ * to it, $s1 at 0x00363ECC). The DMA count is written header + 2 + data + 1: fold moves the 2 onto numQwords (the
+ * game's numQwords + 2, then + header, 0x00363E7C; next to the header, cse folds it into numMatrix + 6), and the + 1
+ * is computed before the call, the count crossing it in $s0 (the delay slot's addiu, 0x00363E90). The UNPACK code's
+ * constant goes before addr (0x00363EDC). The data's copy as func_00363AB0's */
 RwBool func_00363E38(const RwMatrix *matrix, const RwUInt128 *data, RwUInt32 numQwords)
 {
     RwUInt128 *pkt;
     RwUInt128 ltmp;
     u_long tmp, tmp1;
     const RwV3d *vec;
-    RwUInt32 numHeader = 6;
+    RwUInt32 numMatrix = 6;
     RwUInt32 addr = 0x3F0;
+    RwUInt32 numHeader;
     RwUInt32 size;
 
     if (!matrix)
     {
-        numHeader = 0;
+        numMatrix = 0;
         addr = 0x3F6;
     }
-    numHeader += 4;
-    size = numQwords + 2 + numHeader;
-    func_0034E968(0, size + 3);
-    pkt = D_0066C270;
+    numHeader = numMatrix + 4;
+    size = numHeader + 2 + numQwords + 1;
+    func_0034E968(0, size + 2);
 
-    tmp = (u_long)((size + 1) | 0x10000000);
-    MAKE128(ltmp, 0L, tmp);
-    ADD_TO_LOCAL_PKT(ltmp);
+    OPEN_LOCAL_PKT_CNT(size);
     ADD_TO_LOCAL_PKT(D_006010C0);
-    tmp1 = ((u_long)((numHeader << 16) | addr | 0x6C000000) << 32) | 0x01000404L;
+    tmp1 = ((u_long)((numHeader << 16) | 0x6C000000 | addr) << 32) | 0x01000404L;
     MAKE128(ltmp, tmp1, 0L);
     ADD_TO_LOCAL_PKT(ltmp);
     if (matrix)

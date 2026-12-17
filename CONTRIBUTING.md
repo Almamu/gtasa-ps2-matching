@@ -439,7 +439,9 @@ last pass left before the branch.
   keeps after an inlined function's code, though nothing else orders it, is a statement macro's: bacameraapi.c's
   RwCameraCreate sets the view matrix's flags with `rwMatrixInitialize` (0x0033D7C0). The note goes on the macro's
   first insn, and `*p++ = q` expands the store before the increment, so a statement macro's `*p++ = q` always issues
-  its store first (ps2allbridge.h's ADD_TO_PKT).
+  its store first (ps2allbridge.h's ADD_TO_PKT). A macro that starts with a load puts all that follows behind it:
+  skyinst.c's func_00363E38 loads the packet pointer before the DMA tag's constants (0x00363E94) because the load is
+  the first insn of the macro that writes the tag (OPEN_LOCAL_PKT_CNT).
 - alias.c sees through a pseudo only by its reg_known_value, the REG_EQUAL or REG_EQUIV note of its one set
   (canon_rtx): `q = p + 2` has none, so stores through `q` and through `p` always conflict, however the offsets
   compare.
@@ -463,7 +465,8 @@ last pass left before the branch.
   1` keeps y's register; an `asm`'s `=r` output too, not an `=&r` one): the two become one quantity. A global input
   can't be tied, so the next dying input is tried: bacameraapi.c's CameraUpdateZShiftScale keeps the screen z range in
   a variable assigned twice (so global), and the fudge, `range * 0.0001f`, takes the constant's register as the
-  game's does (0x0033DBA8).
+  game's does (0x0033DBA8). The other way round, a count set once (`numHeader = numMatrix + 4;`, not `numHeader += 4`)
+  is local and its shifts stay in its register (skyinst.c's func_00363E38, the UNPACK code built in `$s1`).
 - block_alloc first gives a register to the quantities with a suggested hard register (qty_phys_sugg: tied by a copy
   to or from a hard register), in qty_sugg_compare's order, and only then colours the rest by priority.
 - An `asm` with several outputs numbers them last output first (gcc walks the PARALLEL backwards).
@@ -475,7 +478,17 @@ last pass left before the branch.
 preferences, then the dispositions):
 
 - Priority `floor_log2(refs) * refs / live_length * size`, refs loop-weighted again; ties go to the lower pseudo number
-  (the declaration order of user variables).
+  (the declaration order of user variables). The loop weighting makes a macro's form visible: a do-while(0) macro
+  doubles the weight of every reference inside it, plain braces don't. RenderWare's walk macros (ps2allmaterial.c's
+  SkyIm3DInstanceCluster and SkySectorInstanceCluster, ps2allatomic.c's) are plain braces setting the caller's
+  function-scope `state`, `vertex` and `left`: with block-local walk variables and a do-while, each cluster's
+  `left = numVerts` counts twice and numVerts (13 refs) outweighs the sector (8), so the sector is the one spilled
+  where the game spills numVerts (func_00396018, 0x00396064; func_00394970 went from 78 differing lines to 2).
+- A pseudo crossing calls gets a call-saved register; only when none is free does find_reg retry with the call-used
+  ones, and only if CALLER_SAVE_PROFITABLE (regs.h: refs > 4 × calls crossed, loop-weighted; local-alloc.c's
+  find_free_reg has the same test). Then caller-save.c saves it around each call in a stack slot (sq/lq, the GPRs'
+  save mode being TImode: 16 bytes more frame). A variable set twice (`field = i >> 1; field &= 1;`) has the refs for
+  it where one statement doesn't (basky.c's func_003581E8, 0x00358358).
 - **Preferences**: a set gets its destination a preference for the hard register of its source, or of its source's
   *first operand* (`x = a | b` prefers a's register, `x = b | a` b's); the preferences of a pseudo that dies in an insn
   setting another are merged into that one. The first preferred register that's free wins. In texturecache.cpp's

@@ -1263,16 +1263,16 @@ extern const SkyAtomicIndexTable D_0064F990;
 
 /* A cluster's batches: _batch fills count vertices of the batch at _dst, the last batch ending where the others do.
  * The field record's morph values are used when the geometry has more than one morph target (_morph forces them, for
- * the second target's clusters). Name invented. */
+ * the second target's clusters). Name invented. The walk's state, vertex and count left are the caller's variables
+ * and the macro is plain braces, as ps2allmaterial.c's cluster macros (see SkyIm3DInstanceCluster). */
 #define SkyAtomicInstanceCluster(_cluster, _morph, _dst, _type, _batch)                                                \
-    MACRO_START                                                                                                        \
     {                                                                                                                  \
-        RwUInt32 state = 0;                                                                                            \
-        RwInt32 vertex = first;                                                                                        \
         RwUInt128 *batch;                                                                                              \
-        RwInt32 left = numVerts;                                                                                       \
         _type *_dst;                                                                                                   \
                                                                                                                        \
+        state = 0;                                                                                                     \
+        vertex = first;                                                                                                \
+        left = numVerts;                                                                                               \
         batch = header->data + header->fieldRec[_cluster].dataoffset;                                                  \
         if ((_morph) || geometry->numMorphTargets > 1)                                                                 \
             batch = header->data + header->fieldRec[_cluster].morphDataoffset;                                         \
@@ -1305,8 +1305,7 @@ extern const SkyAtomicIndexTable D_0064F990;
                 batch += header->fieldRec[_cluster].skip;                                                              \
             _dst = (_type *)batch;                                                                                     \
         }                                                                                                              \
-    }                                                                                                                  \
-    MACRO_STOP
+    }
 
 /* The compressed normals' clusters: three bytes a vertex where the cluster is opaque, four otherwise (the last zero),
  * zero when the geometry has none. Name invented. */
@@ -1356,12 +1355,53 @@ extern const SkyAtomicIndexTable D_0064F990;
         }                                                                                                              \
     })
 
+/* The walk's table for the primitive type (name invented). TODO(#1514): a statement macro of its own, as the Im3D
+ * callback's in ps2allmaterial.c: the global allocation of the walk's variables (the interpolator and numVerts
+ * spilled, 0x00392E30) is the game's only so */
+#define SkyAtomicIndexTableSetup(_flags)                                                                               \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        if ((_flags) & rpMESHHEADERTRIFAN)                                                                             \
+        {                                                                                                              \
+            next = D_0064F990.fanNext;                                                                                 \
+            first = D_0064F990.fanFirst;                                                                               \
+            a = D_0064F990.fanA;                                                                                       \
+            b = D_0064F990.fanB;                                                                                       \
+            step = D_0064F990.fanStep;                                                                                 \
+        }                                                                                                              \
+        else                                                                                                           \
+        {                                                                                                              \
+            next = D_0064F990.listNext;                                                                                \
+            first = D_0064F990.listFirst;                                                                              \
+            a = D_0064F990.listA;                                                                                      \
+            b = D_0064F990.listB;                                                                                      \
+            step = D_0064F990.listStep;                                                                                \
+        }                                                                                                              \
+    }                                                                                                                  \
+    MACRO_STOP
+
+/* The vertices a batch repeats from the one before it (name invented). TODO(#1514): a statement macro of its own, as
+ * the table's is */
+#define SkyAtomicOverlapSetup(_flags)                                                                                  \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        if ((_flags) & rpMESHHEADERTRISTRIP)                                                                           \
+            overlap = 2;                                                                                               \
+        else if ((_flags) & rpMESHHEADERPOLYLINE)                                                                      \
+            overlap = 1;                                                                                               \
+        else                                                                                                           \
+            overlap = 0;                                                                                               \
+    }                                                                                                                  \
+    MACRO_STOP
+
 /* The atomic material pipelines' instance callback (SkyMaterialInstance's for atomics): expands the mesh's vertices
  * into the batches of each cluster the node uploads, the interpolation's second morph target into the morph clusters.
  * Name invented.
- * TODO(#1121): draft after the world sector's (ps2allmaterial.c's func_00396018), the same flow (opcodes 952 of 1034
- * in sequence; 1037 instructions). Left: register allocation (as the world sector's: the game spills numVerts and
- * reloads it in each cluster, 0x00392E30, and keeps the batch size in $s2) and the scheduling it moves. */
+ * Not matched yet (#1493): draft after the world sector's (ps2allmaterial.c's func_00396018), the same flow (opcodes
+ * 978 of 1034 in sequence; 1031 instructions). The walk is written as the Im3D callback's: its variables at function
+ * scope, set by a plain-brace cluster macro, and the table and overlap setups as statement macros, which gives the
+ * game's spills (the interpolator and numVerts, 0x00392E30) and frame. Left: register allocation (the pipe data in $s1
+ * and the batch size in $s2 in the game) and the scheduling it moves. */
 RwBool func_00392DF0(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpAtomic *atomic = (RpAtomic *)ps2AllPipeData->sourceObject;
@@ -1376,30 +1416,13 @@ RwBool func_00392DF0(RxPS2AllPipeData *ps2AllPipeData)
     const RwImVertexIndex *indices;
     RwBool doXYZ, doXYZUV, doNormals;
     RpMorphTarget *morphTarget;
+    RwUInt32 state;
+    RwInt32 vertex;
+    RwInt32 left;
 
-    if (ps2AllPipeData->meshHeader->flags & rpMESHHEADERTRIFAN)
-    {
-        next = D_0064F990.fanNext;
-        first = D_0064F990.fanFirst;
-        a = D_0064F990.fanA;
-        b = D_0064F990.fanB;
-        step = D_0064F990.fanStep;
-    }
-    else
-    {
-        next = D_0064F990.listNext;
-        first = D_0064F990.listFirst;
-        a = D_0064F990.listA;
-        b = D_0064F990.listB;
-        step = D_0064F990.listStep;
-    }
+    SkyAtomicIndexTableSetup(ps2AllPipeData->meshHeader->flags);
 
-    if (ps2AllPipeData->meshHeader->flags & rpMESHHEADERTRISTRIP)
-        overlap = 2;
-    else if (ps2AllPipeData->meshHeader->flags & rpMESHHEADERPOLYLINE)
-        overlap = 1;
-    else
-        overlap = 0;
+    SkyAtomicOverlapSetup(ps2AllPipeData->meshHeader->flags);
 
     indices = &D_0064F990.zero;
     if (!(ps2AllPipeData->meshHeader->flags & rpMESHHEADERUNINDEXED))
