@@ -925,13 +925,14 @@ extern RwReal _rwV3dNormalize(RwV3d *out, const RwV3d *in);
  * TEST and DTHE for both contexts), then works out the camera's frustum widened to the guard band.
  * The near and far planes are copied through cameraIn, which the game keeps next to camera (in $s3, 0x003514C0).
  * TODO(#1121): near-miss (639 instructions, 619 in place). Left: the registers of the near and far planes' copy
- * (0x003514C0-0x0035150C): the game's block moves go through $a0, $a1 and $v0, ours through $v0, $v1 and $a0 (the
- * reload pass picks them; no source form tried changes it). The four scratch registers are the same, only their
- * order differs, which points at reload handing spill registers out round-robin across insns (allocate_reload_reg's
- * last_spill_reg): the start would follow the function's earlier reloads (ours are the frustum corners' float
- * stores just before, 0x003514BC) rather than this statement. The .greg agrees: each copy is one movstrsi_internal
- * with four scratch reloads (it clobbers $v0-$a1, "Spilling reg 2" to 5 for both), so the set is fixed per insn and
- * only the rotation (game $a0 $a1 $v0 $v1, ours $v0 $v1 $a0 $a1, the same for both copies) differs. */
+ * (0x003514C0-0x0035150C): the game's block moves go through $a0, $a1 and $v0, ours through $v0, $v1 and $a0. Each
+ * copy is one movstrsi_internal with four scratch reloads, its spill registers $v0-$a1 for both. reload1.c's
+ * allocate_reload_reg hands an insn's reloads out from the function's spill registers (in register order) starting
+ * after the last one any reload of the function took (last_spill_reg, reset per function). Here no reload before the
+ * copies takes a register (the stores before them only have optional reloads, which never allocate), so the first
+ * starts at $v0 and the second, after $a1, at $v0 again. The game's rotation ($a0 $a1 $v0 $v1, both copies) needs the
+ * last reload before the first copy to have taken $v1: some earlier statement the game reloads (a constant or a
+ * spilled value going through $v0 then $v1, say) that ours gives a register; not found yet. */
 RwBool SkyCameraBeginUpdate(void *out, void *cameraIn, RwInt32 flags)
 {
     RwCamera *camera = (RwCamera *)cameraIn;
@@ -3997,14 +3998,9 @@ void func_003581E8(SkyDisplayBuffers *buffers)
         _size *= 4
 
 /* Checks the display mode the device is to start with and fills in its GS mode and raster formats (the device's
- * start, 0x0035904C; name unknown).
- * Near-miss (212 of 214 instructions, the rest the same code): only where the shared `return FALSE` lands differs.
- * The game keeps the first one, after the height checks (0x00358950), and the others branch back to it; here
- * gcc's cross-jumping keeps the display format's (so the last height test branches forward, and the memory tests
- * end the other way round). The returns merge in jump2 (after reload), where the frame format's depth-32 return
- * (#7) survives; a do-while(0) round any one return or any set of them, or round the format checks or the rest of
- * the body, doesn't move the survivor to the first (213-222 instructions; round whole checks, the registers
- * change too). */
+ * start, 0x0035904C; name unknown). Every `return FALSE` shares the first one's code (0x00358950): cross-jumping
+ * (jump2) merges each into the first only while each later one starts with a label or a branch around it, so the
+ * raster format and memory checks are one condition each */
 RwBool func_00358908(void)
 {
     RwUInt32 frameSize, displaySize, zBufferSize, memory;
@@ -4065,11 +4061,7 @@ RwBool func_00358908(void)
     if (format)
     {
         depth = D_0082A3D0.frameDepth;
-        if (depth == 16 && format != rwRASTERFORMAT1555)
-        {
-            return FALSE;
-        }
-        if (depth == 32 && format != rwRASTERFORMAT8888)
+        if ((depth == 16 && format != rwRASTERFORMAT1555) || (depth == 32 && format != rwRASTERFORMAT8888))
         {
             return FALSE;
         }
@@ -4083,11 +4075,7 @@ RwBool func_00358908(void)
     if (format)
     {
         depth = D_0082A3D0.displayDepth;
-        if (depth == 16 && format != rwRASTERFORMAT1555)
-        {
-            return FALSE;
-        }
-        if (depth == 32 && format != rwRASTERFORMAT8888)
+        if ((depth == 16 && format != rwRASTERFORMAT1555) || (depth == 32 && format != rwRASTERFORMAT8888))
         {
             return FALSE;
         }
@@ -4099,14 +4087,8 @@ RwBool func_00358908(void)
 
     /* the GS's 4MB */
     memory = frameSize * D_0082A3D0.fieldData[0];
-    if (!D_0082A3D0.sharedDisplay)
-    {
-        if (displaySize * D_0082A3D0.fieldData[1] + memory + zBufferSize > 0x400000)
-        {
-            return FALSE;
-        }
-    }
-    else if (memory + zBufferSize > 0x400000)
+    if ((!D_0082A3D0.sharedDisplay && displaySize * D_0082A3D0.fieldData[1] + memory + zBufferSize > 0x400000) ||
+        (D_0082A3D0.sharedDisplay && memory + zBufferSize > 0x400000))
     {
         return FALSE;
     }
@@ -4482,8 +4464,11 @@ extern RwBool DestroyGalleryRasters(void);
 /* The device's system function (RwDevice's fpSystem, 0x00600E7C; named after the slot). The game's cases all leave
  * their result in $v1 for one move to $v0 at the end: one result variable, returned once.
  * Near-miss (230 of 232 instructions in place): the register request's result is set in the branch's delay slot in
- * the game, after the memory functions' store (0x00359B50), before it here: sched2 takes the constant first, as it
- * doesn't depend on the block copy's last part the store follows. */
+ * the game, after the memory functions' store (0x00359B50), before it here. In sched2 both become ready after the
+ * copy (the constant has an output dependence on its $v1 scratch, the store an anti one) and tie on everything
+ * haifa-sched.c's rank_for_schedule compares (priority, the class of dependence on the insn just scheduled, the
+ * number of insns depending on each), so the earlier in sched1's output goes first: sched1 sets the result before
+ * the copy (it depends on nothing there), the store has to wait for it. */
 RwBool SkySystem(RwInt32 request, void *out, void *inOut, RwInt32 in)
 {
     RwBool result;

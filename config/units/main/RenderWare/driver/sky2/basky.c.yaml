@@ -18,6 +18,7 @@ matched:
 - _rwSkyV3dTransformVectors
 - func_0034FDF0
 - func_00351D58
+- func_00358908
 - skyTest_1
 constants:
   SkyCameraClear+0x26c: 0x0066324C

@@ -311,15 +311,21 @@ last pass left before the branch.
   block usually tie, and so do the constants they store.
 - Ties go, in order, to: (sched1 only) the insn that **frees more registers**, counting the registers it sets minus
   those that die in it (`p + 8` whose p dies there beats `p + 0x78` whose p lives on, and a store whose value dies beats
-  both: badma.c's func_0034DF88, 0x0034E0C8); the insn independent of (or 1 cycle after) the last one scheduled; then
-  the **earlier insn in the pass's input order** (its luid). For sched1 that is the RTL's order, i.e. the source's; for
-  sched2 it is sched1's output. Two insns issue per cycle (one memory, ALU on two units) and they're emitted in the
-  order picked; the list is sorted once per cycle, so an insn freed by one picked this cycle waits for the next.
+  both: badma.c's func_0034DF88, 0x0034E0C8); the insn independent of (or 1 cycle after) the last one scheduled, then
+  one only anti or output dependent on it, before one data dependent on it; the insn **more later insns depend on**;
+  then the **earlier insn in the pass's input order** (its luid; haifa-sched.c's rank_for_schedule). For sched1 that
+  is the RTL's order, i.e. the source's; for sched2 it is sched1's output, so two insns that only become ready
+  together after reload keep sched1's order (basky.c's SkySystem, 0x00359B50). Two insns issue per cycle (one
+  memory, ALU on two units) and they're emitted in the order picked; the list is sorted once per cycle, so an insn
+  freed by one picked this cycle waits for the next.
 - Memory dependences decide which stores can pass each other: stores through **the same base register at different
   offsets** are independent, stores through **different base registers** (`p[1]` and `(p + 2)[1]` once `p + 2` is a
   register of its own) are kept in source order, and with `-fstrict-aliasing` stores of different types (an `int` and a
-  pointer global) are independent. `_rwDMAPutLastCtrl` in badma.c is a worked example: the game's store order there
-  fixes the source order of the stores that go through the moved pointer relative to the others.
+  pointer global) are independent. A local's stack slot never conflicts with a global or with memory reached through
+  a parameter (alias.c's base_alias_check), so a local struct's initialisation and the globals' setup only follow the
+  scheduler's ties (ps2allatomic.c's func_00391208 sets the globals up first). `_rwDMAPutLastCtrl` in badma.c is a
+  worked example: the game's store order there fixes the source order of the stores that go through the moved
+  pointer relative to the others.
 - Loop notes (a `do { } while (0)`) and `asm volatile` are barriers: the insn they're attached to depends on
   everything before it and everything after depends on it, so nothing is scheduled across them. So a store the game
   keeps after an inlined function's code, though nothing else orders it, is a statement macro's: bacameraapi.c's
@@ -327,7 +333,8 @@ last pass left before the branch.
 
 **Local allocation** (`.lreg`: `Register N used R times across L insns in block B` then `;; Register N in H`):
 
-- A pseudo is allocated locally only if it lives in one basic block and **dies once**. A variable assigned in several
+- A pseudo is allocated locally only if it lives in one basic block and **dies once** (local-alloc.c's
+  local_alloc; flow.c counts a REG_UNUSED, an output never read, as a death too). A variable assigned in several
   places (two live ranges, `dies in 2 places`) or live across a block boundary goes to global allocation, after all the
   local ones are fixed.
 - In each block the quantities are coloured by priority `floor_log2(refs) * refs * size / (death - birth)`, highest
@@ -366,13 +373,17 @@ preferences, then the dispositions):
   the `asm` holds, outputs and dying inputs (bamatrixapi.c's RwMatrixTransform, 0x00335438).
 
 **Reload** chooses a register for each reload (a constant that has to be loaded, `por $v0,$zero,$zero` for a zero
-quadword store) per insn: the cheapest hard register among those not live in or across the insn, the cost being the
-refs of the pseudos it would spill, **ties by allocation order** (`$v0` first). A zero stored twice in a row takes `$v0`
-both times unless something allocated to `$v0` is live at the second store. The set of registers an insn's reloads
-get is chosen per insn (`Spilling for insn N` in the `.greg`), their order isn't: a block move's four scratch
-registers (`movstrsi_internal`, an unaligned struct copy's `ldl`/`ldr`) are always `$v0`-`$a1`, but which one each
-chunk gets differs (basky.c's SkyCameraBeginUpdate, 0x003514C0), as reload1.c's `allocate_reload_reg` hands spill
-registers out round-robin from the function's previous reload (`last_spill_reg`; not worked out yet).
+quadword store) in two steps (reload1.c). First the set, per insn (`Spilling for insn N` in the `.greg`, printed for
+every insn with a reload, optional ones included): `order_regs_for_reload` ranks the hard registers not live (as hard
+registers) into or out of the insn, those no pseudo live into or out of it is allocated to first, **in allocation
+order** (`$v0` first), then by the refs of the pseudos they would spill; the insn's needs take the first ones. A zero
+stored twice in a row takes `$v0` both times unless a pseudo in `$v0` is live at the second store (ps2allatomic.c's
+func_00392750, 0x00392C60: the game computes the next write position first). Then the order: `allocate_reload_reg`
+hands each reload the first free register of that set, searching the function's spill registers (all of them, in
+register order) **from just after the one the function's previous reload took** (`last_spill_reg`, reset per
+function; optional reloads never take one). So a block move's four scratch registers (`movstrsi_internal`, an
+unaligned struct copy's `ldl`/`ldr`), always `$v0`-`$a1`, rotate: the first chunk gets `$v0` when no reload came
+before, `$a0` when the last one took `$v1` (basky.c's SkyCameraBeginUpdate, 0x003514C0).
 
 **Other rules found so far** (the function comments cite the addresses):
 
@@ -384,18 +395,33 @@ registers out round-robin from the function's previous reload (`last_spill_reg`;
   the reduced giv register that took the test.
 - loop.c moves a loop's exit blocks (code ending in a jump out of the loop) back to the nearest earlier barrier (after
   a `return` or an unconditional jump); a `do { ... } while (0)` around a `return` keeps it in place.
-- cse follows a conditional jump into its target only when the target's label has one use: a store reached by
+- cse follows a conditional jump into its target only when the target's label has one use and follows a barrier
+  (cse.c's cse_end_of_basic_block), and stops at any other label: a store reached by
   several jumps (one `else` shared by `a && b && c`) keeps a pointer variable's register (`*pts`), where a copy of
   it inside the tests' path gets the pointer's value folded in (`&mpeg->pts` as `0x10($s4)`; display_ref_image.c's
   _dispRefImage, 0x00894D18). A 64-bit multiply's `__muldi3` is a const libcall: cse keeps memory values across it.
+  cse's stores only invalidate what may alias them (cse.c's invalidate, true_dependence: with `-fstrict-aliasing` a
+  `long` store keeps a pointer load). gcse has no alias analysis at all: any store or non-const call in a block
+  kills every memory load there (gcse.c's compute_transp, oprs_unchanged_p).
 - fold moves `a & (b & 1)`'s literal onto the first term (`(a & 1) & b`), and combine then drops it when it knows
-  `a` is 0 or 1; a conversion in between (`a` a `long`, `b` an `int`) keeps both masks.
+  `a` is 0 or 1 (fold-const.c's fold, `associate:`: split_tree looks through conversions that keep the mode only).
+  A conversion in between (`a` a `long`, `b` an `int`) keeps both masks, and so does a mask in a variable of its own
+  (display_ref_image.c's _dispRefImage, 0x00894CBC: `long` variables give the game's masks and sign extension).
 - fold moves a literal onto the following term of a sum; a 32-bit constant in SImode is built with `lui` and `ori`
   (so is an int's negative constant stored in an unsigned variable: ps2allatomic.c's func_00392248).
 - A function is inlined only below 8 × (8 + its argument count) insns as expanded (`-finline-limit` doesn't move it).
 - Line notes are per source line: two statements written on one line share one note.
 - sched2 runs before jump2, so cross-jumped tails are compared in sched2's order; reorg then fills a delay slot with
   the insn before the branch, or with a copy of the target's first insn (the branch going to target+4).
+- Which `return` survives cross-jumping (jump.c's jump_optimize_1, jump2): in a function without a frame each
+  `return <value>`'s jump becomes a RETURN as jump2's scan reaches it (pushed on `jump_chain[0]`), then merges into
+  the first RETURN on that stack with the same value before it. It can only merge if the insn before its value is a
+  label or a conditional jump to just after it (find_cross_jump's `minimum`). In the scan's first pass that finds the
+  nearest earlier one still there, but a `return` whose value follows such a jump and whose next insn sets `$v0` too
+  is skipped (the `if (...) { x = a; goto l; } x = b;` test before the cross-jumping matches and ends in
+  `if (changed) continue;`); in the second pass the first one left merges into the last one left. So the first
+  `return FALSE` keeps the code only if every later one can merge and isn't skipped: basky.c's func_00358908 writes
+  its raster format and memory checks as one `||` condition each, so their returns follow a label.
 - ee-as pads a short loop (the EE's short-loop erratum) with nops, counting words, not instructions.
 
 ## VU microcode

@@ -179,10 +179,12 @@ extern void SkyDMARemoveHandlers(void);
 
 /* Writes the control entry of the last packet closed: its VIF part and the GIF part after it, if it has one. Plain
  * braces, no MACRO_START: the game doesn't align the else arm's label (0x0034F5BC), as a loop note would make it.
- * Each entry's address goes in before its command, as the link entries' (func_0034E968's new control block), and
- * the last-entry pointer moves on to the GIF entry first: the closest order found (func_0034DF88, _rwDMAUnhook and
- * func_0034D8F8 are each left with the GIF entry's address store, which the game makes through the moved pointer,
- * 0x0034E02C `sw a3,4(a0)`, with the pointer's own store last, in the branch's slot). */
+ * The last-entry pointer moves on to the GIF entry first and the GIF entry's address goes in through it (the game's
+ * `sw a3,4(a0)`, 0x0034E02C). The closest order found: it gives the game's registers, but sched keeps that store
+ * ahead of the others (stores through different base registers stay in source order), where the game makes it after
+ * the VIF entry's address and the GIF command (func_0034DF88, _rwDMAUnhook and func_0034D8F8, 2 lines each). The
+ * game's order would need the scheduler to tell the two bases' stores apart, or another statement order (the others
+ * tried change the registers). */
 #define _rwDMAPutLastCtrl()                                                                                            \
     {                                                                                                                  \
         if (D_0066C298)                                                                                                \
@@ -190,9 +192,9 @@ extern void SkyDMARemoveHandlers(void);
             RwUInt32 *ctrl = D_0066C2A0;                                                                               \
                                                                                                                        \
             D_0066C2A0 = ctrl + 2;                                                                                     \
+            D_0066C2A0[1] = (RwUInt32)D_0066C298;                                                                      \
             ctrl[1] = (RwUInt32)D_0066C294;                                                                            \
             ctrl[0] = 0x1121;                                                                                          \
-            ctrl[3] = (RwUInt32)D_0066C298;                                                                            \
             ctrl[2] = 0x122;                                                                                           \
         }                                                                                                              \
         else                                                                                                           \
@@ -534,8 +536,8 @@ static void rwDMAFlushPURefs(void)
  * share one ltmp (the game builds them all in $t1 and merges the arms' increments, 0x0034DB10) and are added with
  * plain statements: a do-while macro's loop notes change the arms. The new last packet is copied from the open one in
  * the globals' address order, its control entry's place taken through a local (the game loads all four before the
- * first store, 0x0034DC6C, and moves the control pointer on twice, 0x0034DC94). Not matched yet (#1313): 5
- * lines differ of 286, the last packet's control entry as in func_0034DF88 (_rwDMAPutLastCtrl). */
+ * first store, 0x0034DC6C, and moves the control pointer on twice, 0x0034DC94). Not matched yet (#1313): 2
+ * lines differ of 285, the last packet's control entry as in func_0034DF88 (_rwDMAPutLastCtrl). */
 void func_0034D8F8(void)
 {
     RwUInt128 ltmp;
@@ -647,8 +649,8 @@ void func_0034DD70(void)
     EI();
 }
 
-/* Queues one control entry. Near-miss (7 lines): the GIF entry's address store of the last packet's entry
- * (0x0034E02C, see _rwDMAPutLastCtrl) and one instruction's schedule (0x0034E0D0). */
+/* Queues one control entry. Near-miss (4 lines): the place of the GIF entry's address store in the last packet's
+ * entry (0x0034E02C, see _rwDMAPutLastCtrl) and one instruction's schedule (0x0034E0D0). */
 void func_0034DF88(void *addr, RwUInt32 cmd)
 {
     if ((RwUInt32)D_0066C270 | (RwUInt32)D_0066C274)
@@ -1138,8 +1140,8 @@ RwBool func_0034F3E0(void)
     return TRUE;
 }
 
-/* Near-miss (4 lines): the GIF entry's address store of the last packet's control entry (0x0034F5AC, see
- * _rwDMAPutLastCtrl). */
+/* Near-miss (2 lines): the place of the GIF entry's address store of the last packet's control entry (0x0034F5AC,
+ * see _rwDMAPutLastCtrl). */
 void _rwDMAUnhook(void)
 {
     func_0034D8F8();

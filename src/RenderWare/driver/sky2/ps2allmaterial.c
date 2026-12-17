@@ -1622,7 +1622,10 @@ RwBool SkyIm3DObjectSetupCallBack(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **t
  * allocated afterwards and only conflicts with the mask in $v0). badma.c's form ($3 written into the template, not
  * told to gcc) changes the registers of the upload before it (0x003948B8-0x0039490C); with a "$3" clobber everything
  * else matches but the counter avoids the clobbered $v1 and takes $a0. A C loop round the asm (stat live across
- * the loop's blocks) puts a nop before the di and swaps the registers. */
+ * the loop's blocks) puts a nop before the di and swaps the registers. local-alloc.c leaves a pseudo to global-alloc
+ * when it lives in more than one block, dies (REG_DEAD or REG_UNUSED, flow.c) other than once, or prefers a class
+ * CLASS_LIKELY_SPILLED_P: an asm's unused output dies once, at the asm, so stat is local in any single-block form
+ * (an inline function with or without a return value, an "=r" output: unchanged). */
 #undef DI
 #undef EI
 #define EI()                                                                                                           \

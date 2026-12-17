@@ -79,15 +79,19 @@ static inline u_long pictureFlags(MpegImage *image)
    the default gap. The three ways of taking the stream's PTS are one `else`: the game stores it once (0x00894D18,
    the other two tests' branch-likely slots are copies of it) and through pts's register, which cse only keeps when
    the store's block is reached by several jumps (a copy of it in each branch gets &mpeg->pts folded in).
+   The rounding's masks are the game's with the odd field and gap bits as long variables: in one expression fold
+   moves a & (x & 1)'s literal onto a (its associate: split_tree looks only through conversions that keep the mode)
+   and combine then drops it, as it knows a is 0 or 1 (0x00894CBC-0x00894CD4).
    Not matched yet (#828): libmpeg.a's output.o (the same code) rereads lastPts after __muldi3 (a const libcall,
    which cse keeps memory across, so the counted block seems to be off the test's cse path in the original) and,
-   after the counted PTS's store, state->mpeg and the field count, and keeps the fieldCount & 1 and ptsGap & 1 masks
-   (fold moves odd & (x & 1)'s literal onto odd, then combine drops it; a long odd keeps the first). Compiled with
+   after the counted PTS's store, state->mpeg and the field count. Compiled with
    -fno-strict-aliasing (output_frame.c's and raw8_output.c's matched functions, output.o's too, match with it as
    well) the fieldCount and state->mpeg rereads after the counted PTS's store appear, but the game also keeps
-   state->mpeg in one register through the merge ($s4, reloaded only on the counted path: gcse's load PRE, which
-   needs the stream PTS's store not to kill state->mpeg) and rereads lastPts after __muldi3, which that doesn't
-   give. */
+   state->mpeg in one register through the merge ($s4, reloaded only on the counted path) and rereads lastPts after
+   __muldi3, which that doesn't give. That $s4 isn't gcse's: gcse.c has no alias analysis (any store or non-const
+   call in a block kills every memory load there: compute_transp, oprs_unchanged_p), so it only reuses a load at the
+   merge if each path loads it after its last store, and the stream PTS's path stores without reloading it. cse
+   (whose invalidate does use alias analysis) doesn't carry values into a block with several predecessors either. */
 void _dispRefImage(MpegDisplayState *state, MpegImage *image, int frame)
 {
     char message[256];
@@ -101,7 +105,9 @@ void _dispRefImage(MpegDisplayState *state, MpegImage *image, int frame)
     {
         int showCount = state->showCount;
         int odd = showCount & 1;
-        int round = odd & (state->fieldCount & 1) & (state->ptsGap & 1);
+        long fieldOdd = state->fieldCount & 1;
+        long gapOdd = state->ptsGap & 1;
+        int round = odd & fieldOdd & gapOdd;
         state->mpeg->pts = state->lastPts + ((int)((state->ptsGap * showCount) >> 1) + round);
         if (odd & state->ptsGap)
             state->fieldCount++;
@@ -185,7 +191,9 @@ void _dispRefImageField(MpegDisplayState *state, MpegImage *image, MpegImage *ot
     {
         int showCount = state->showCount;
         int odd = showCount & 1;
-        int round = odd & (state->fieldCount & 1) & (state->ptsGap & 1);
+        long fieldOdd = state->fieldCount & 1;
+        long gapOdd = state->ptsGap & 1;
+        int round = odd & fieldOdd & gapOdd;
         state->mpeg->pts = state->lastPts + ((int)((state->ptsGap * showCount) >> 1) + round);
         if (odd & state->ptsGap)
             state->fieldCount++;
@@ -210,7 +218,9 @@ void _dispRefImageField(MpegDisplayState *state, MpegImage *image, MpegImage *ot
     {
         int showCount = state->showCount;
         int odd = showCount & 1;
-        int round = odd & (state->fieldCount & 1) & (state->ptsGap & 1);
+        long fieldOdd = state->fieldCount & 1;
+        long gapOdd = state->ptsGap & 1;
+        int round = odd & fieldOdd & gapOdd;
         state->mpeg->pts2nd = state->lastPts + ((int)((state->ptsGap * showCount) >> 1) + round);
         if (odd & state->ptsGap)
             state->fieldCount++;

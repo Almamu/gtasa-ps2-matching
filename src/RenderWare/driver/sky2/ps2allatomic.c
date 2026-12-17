@@ -837,7 +837,11 @@ typedef struct SkyMaterialNodeData
 
 /* The default material bridge (RenderWare's, name invented): nodePS2All.h's statements in order, a fifteen quadword
  * header and one extra. Near-miss: the second zero quadword of an untextured mesh goes through $v1 in the game
- * (0x00392C60), $v0 here; the rest is the game's. */
+ * (0x00392C60), $v0 here; the rest is the game's. The zero is a reload, whose register reload1.c's
+ * order_regs_for_reload picks: the first in allocation order that no pseudo live into or out of the store holds. So
+ * in the game something in $v0 is live across that store: the next write position (r306 + 0x20 in the .sched), set
+ * before the store in its sched1 order. Here ADD_TO_PKT's MACRO_START (a loop note: a scheduling barrier) keeps the
+ * store first; a plain block or a plain statement for the second quadword unsettles the rest of the function. */
 RwBool func_00392750(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpMeshPS2AllAsyncTextureUploadMacro(ps2AllPipeData);
@@ -884,12 +888,13 @@ extern RwBool func_003915B8(RxPS2AllPipeData *ps2AllPipeData);
 
 /* The PS2All.csl node body (RenderWare's PS2AllNodeBody, name invented): the object setup callback, the lights' packet
  * and its upload tag, then each mesh with its material pipeline's instance test, reinstancing, bridge and post-mesh
- * callbacks. The pipeline data's initialisation order gives the game's registers in the prologue (the 1 in $a3, the
- * parameter in $t0 and the matrix's address in $v1, 0x00391208-0x003912B8).
- * Near-miss (211/236; 13/236 without the unit's -funroll-loops -freduce-all-givs): the prologue's schedule (the game
- * clears the lights' count first and loads the parameter before the byte stores), and the registers of the instance
- * test's compare (0x0039147C: the instance flags in $v1, the constant in $v0) and of the resource list's globals
- * (0x003914FC). */
+ * callbacks. The globals' setup comes before the pipeline data's, and the data's initialisation order gives the
+ * game's prologue schedule and registers (the 1 in $a3, the parameter in $t0 and the matrix's address in $v1,
+ * 0x00391208-0x003912B8; the stack stores don't depend on the globals' or the parameters' loads and stores, so only
+ * the scheduler's ties order them).
+ * Near-miss (229/236): the registers of the instance test's compare (0x0039147C: the instance flags in $v1, the
+ * constant in $v0; loop.c hoists the 1 out of the mesh loop here, so reload makes it after the flags took $v0) and of
+ * the resource list's globals (0x003914FC). */
 RwBool func_00391208(RxPipelineNode *self, const RxPipelineNodeParam *params)
 {
     SkyAtomicNodeData *objPvtData;
@@ -898,10 +903,8 @@ RwBool func_00391208(RxPipelineNode *self, const RxPipelineNodeParam *params)
     RwMatrix *transform;
     RxPipeline *defaultMatPipe;
 
-    ps2AllPipeData.primType = 0xFF;
     gLightingPacketQuadwordCount = 0;
     objPvtData = self->privateData;
-    ps2AllPipeData.transType = 0;
     {
         RwUInt128 *lightBuffer = D_0082AA40;
 
@@ -909,7 +912,9 @@ RwBool func_00391208(RxPipelineNode *self, const RxPipelineNodeParam *params)
     }
     defaultMatPipe = RXPIPELINEGLOBAL(currentMaterialPipeline);
     ps2AllPipeData.sourceObject = params->dataParam;
+    ps2AllPipeData.primType = 0xFF;
     ps2AllPipeData.objPvtData = objPvtData;
+    ps2AllPipeData.transType = 0;
     ps2AllPipeData.matPvtData = NULL;
     ps2AllPipeData.objInstance = rxINSTANCEDONTINSTANCE;
     ps2AllPipeData.matModulate = FALSE;
