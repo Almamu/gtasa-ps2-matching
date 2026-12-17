@@ -64,7 +64,6 @@ struct RxPS2AllPipeData
 extern "C" RwBool func_00393E18(RxPS2AllPipeData *pData);
 extern "C" void func_005090C0(RxPS2AllPipeData *pData, const RwChar *pPipelineName);
 void RestoreEnvMapGSState();
-extern const RwChar D_006293C0[]; // "CVBuildingDNEnvMapPipe"
 
 // The day/night environment-map material pipeline registers these callbacks at 0x008A31F0, 0x008A31F8 and 0x008A3200.
 // Callback names are invented.
@@ -75,7 +74,7 @@ RwBool BuildingDNEnvMapInstanceTest(RxPS2AllPipeData *pData)
 
 RwBool BuildingDNEnvMapInstance(RxPS2AllPipeData *pData)
 {
-    func_005090C0(pData, D_006293C0);
+    func_005090C0(pData, "CVBuildingDNEnvMapPipe");
     return FALSE;
 }
 
@@ -84,6 +83,16 @@ RwBool BuildingDNEnvMapPostMesh(RxPS2AllPipeData *)
     RestoreEnvMapGSState();
     return TRUE;
 }
+
+extern const RwUInt32 vu_005D8120[];
+
+// The day/night environment-map material pipeline's VU programs, one a sky transform (0x006293E0, the program table
+// its VU code block at 0x0066A608 gives with 32 slots): BuildingPipelines_overlay.cpp sets the ones it draws with.
+// Name invented
+const RwUInt32 *gBuildingDNEnvMapVUPrograms[32] = {
+    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120,
+    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120
+};
 
 struct BuildingPipelineObjectData
 {
@@ -166,7 +175,6 @@ RwFrame *GetBuildingEnvMapViewMatrix(const BuildingPipelineObjectData *pData, Rw
 
 // The environment-map material pipeline registers the callbacks at 0x008A3140,
 // 0x008A3148 and 0x008A3150. The callback names are invented.
-extern const RwChar D_00629460[]; // "CVBuildingEnvMapPipe"
 
 RwBool BuildingEnvMapInstanceTest(RxPS2AllPipeData *pData)
 {
@@ -175,7 +183,7 @@ RwBool BuildingEnvMapInstanceTest(RxPS2AllPipeData *pData)
 
 RwBool BuildingEnvMapInstance(RxPS2AllPipeData *pData)
 {
-    func_005090C0(pData, D_00629460);
+    func_005090C0(pData, "CVBuildingEnvMapPipe");
     return FALSE;
 }
 

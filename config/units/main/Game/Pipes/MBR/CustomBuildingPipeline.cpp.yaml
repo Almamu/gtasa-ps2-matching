@@ -6,3 +6,4 @@ matched:
 - BuildingPostMesh__FP16RxPS2AllPipeData
 - ObjPipeline__23CCustomBuildingPipeline
 - SetBuildingVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP14BuildingVertex
+- gBuildingAmbientColour

@@ -136,7 +136,9 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   code is weak there and never placed) places it: `tools/auto-match.py --target <overlay> <file>` writes that unit's
   `constants` (the literals and statics the overlay's unit takes from main, its `shared`) and adds the file's
   variables there to its `matched`, each once it fits main's asm file at its address. Main's own run of the file keeps
-  them.
+  them. Its data's pointers to what the overlay's unit places go to the overlay's copy, in main's link too
+  (`tools/build.py` `overlay_places`): CCutsceneObject's vtable slot to the cutscene overlay's own
+  `CEntity::FlagToDestroyWhenNextProcessed`, ClothesBuilder.cpp's `torsoTxdName` to its string in CLOTHES.PM.
 
 ## Conflicts
 

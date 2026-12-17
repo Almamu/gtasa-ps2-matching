@@ -7,6 +7,6 @@
 nonmatching D_006685D0
 
 dlabel D_006685D0
-    /* 568750 006685D0 C0756200 */ .word D_006275C0
+    /* 568750 006685D0 C0756200 */ .word gCarEnvMapVUPrograms
     /* 568754 006685D4 20000000 */ .word 0x00000020
 enddlabel D_006685D0

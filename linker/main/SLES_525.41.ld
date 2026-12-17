@@ -49544,6 +49544,7 @@ SECTIONS
         build/asm/main/data/data/D_006276F8.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006276FC.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00627750.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_00627780.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00627790.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00627794.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00627798.rodata.s.o(.rodata);
@@ -49577,7 +49578,9 @@ SECTIONS
         build/asm/main/data/data/D_0062932C.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00629330.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006293C0.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_006293E0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00629460.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_00629478.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00629488.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0062948C.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00629490.rodata.s.o(.rodata);
@@ -59991,6 +59994,7 @@ SECTIONS
         build/asm/main/data/bss/D_00845F8B.bss.s.o(.bss);
         build/asm/main/data/bss/D_00846058.bss.s.o(.bss);
         build/asm/main/data/bss/D_00846500.bss.s.o(.bss);
+        build/asm/main/data/bss/D_00846B00.bss.s.o(.bss);
         build/asm/main/data/bss/m_vecCameraPos__14CGrassRenderer.bss.s.o(.bss);
         build/asm/main/data/bss/D_00846B20.bss.s.o(.bss);
         build/asm/main/data/bss/D_00846B30.bss.s.o(.bss);

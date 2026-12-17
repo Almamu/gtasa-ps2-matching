@@ -217,27 +217,27 @@ static const PS2DefaultMaterialPipelineDefinition buildingEnvMapMaterialDefiniti
      (PS2MaterialPipelineCallBack)BuildingEnvMapPostMesh}
 };
 extern const RwUInt32 vu_005E0710[];
-extern const RwUInt32 *D_006293E0[];
+extern const RwUInt32 *gBuildingDNEnvMapVUPrograms[];  // (BuildingEnvMapPipelinePS2.cpp)
 
 extern "C" RxPipeline *func_0089E9F0()
 {
     // TODO(#672) Recover the original VU program table initializer.
-    D_006293E0[4] = vu_005E0710;
-    D_006293E0[5] = vu_005E0710;
-    D_006293E0[1] = vu_005E0710;
-    D_006293E0[6] = vu_005E0710;
-    D_006293E0[7] = vu_005E0710;
-    D_006293E0[2] = vu_005E0710;
-    D_006293E0[3] = vu_005E0710;
-    D_006293E0[12] = vu_005E0710;
-    D_006293E0[13] = vu_005E0710;
-    D_006293E0[8] = vu_005E0710;
-    D_006293E0[9] = vu_005E0710;
-    D_006293E0[14] = vu_005E0710;
-    D_006293E0[15] = vu_005E0710;
-    D_006293E0[10] = vu_005E0710;
-    D_006293E0[11] = vu_005E0710;
-    D_006293E0[0] = vu_005E0710;
+    gBuildingDNEnvMapVUPrograms[4] = vu_005E0710;
+    gBuildingDNEnvMapVUPrograms[5] = vu_005E0710;
+    gBuildingDNEnvMapVUPrograms[1] = vu_005E0710;
+    gBuildingDNEnvMapVUPrograms[6] = vu_005E0710;
+    gBuildingDNEnvMapVUPrograms[7] = vu_005E0710;
+    gBuildingDNEnvMapVUPrograms[2] = vu_005E0710;
+    gBuildingDNEnvMapVUPrograms[3] = vu_005E0710;
+    gBuildingDNEnvMapVUPrograms[12] = vu_005E0710;
+    gBuildingDNEnvMapVUPrograms[13] = vu_005E0710;
+    gBuildingDNEnvMapVUPrograms[8] = vu_005E0710;
+    gBuildingDNEnvMapVUPrograms[9] = vu_005E0710;
+    gBuildingDNEnvMapVUPrograms[14] = vu_005E0710;
+    gBuildingDNEnvMapVUPrograms[15] = vu_005E0710;
+    gBuildingDNEnvMapVUPrograms[10] = vu_005E0710;
+    gBuildingDNEnvMapVUPrograms[11] = vu_005E0710;
+    gBuildingDNEnvMapVUPrograms[0] = vu_005E0710;
 
     return CreateBuildingEnvMapMaterialPipeline(D_0086BE40, D_0086BE50, D_0086BE60, D_0086BE70,
         VIF_UNPACK_V4_8, &buildingEnvMapMaterialDefinition, 0x53F2008D);

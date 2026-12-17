@@ -1236,6 +1236,8 @@ RwStreamReadInt16 = 0x00333030; // type:func
 
 // RenderWare animation toolkit freelist settings.
 RtAnimAnimationFreeListCreateParams = 0x003C0968; // type:func
+// the anim toolkit's registered interpolation schemes (rtanimplugin.c)
+RtAnimInterpolatorInfoBlock = 0x00835F28; // size:0x300
 
 // RenderWare stream lifecycle.
 RwStreamSetFreeListCreateParams = 0x00338020; // type:func
@@ -2083,3 +2085,12 @@ FullLight = 0x005F7CA0;
 D_00625758 = 0x00625758;
 D_0064A400 = 0x0064A400;
 D_006276F0 = 0x006276F0;
+// CarFXRenderer.cpp's car environment-map VU program table
+gCarEnvMapVUPrograms = 0x006275C0; // size:0x80 (invented name)
+// BuildingEnvMapPipelinePS2.cpp's day/night VU program table, and the libpad version string after its
+// "CVBuildingEnvMapPipe"
+gBuildingDNEnvMapVUPrograms = 0x006293E0; // size:0x80 (invented name)
+D_00629478 = 0x00629478;
+// what follows PostEffects.cpp's FX_SPEED_VARS (it ends at 0x627760): the libcdvd version string, after the padding to
+// its alignment
+D_00627780 = 0x00627780;

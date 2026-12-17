@@ -5,7 +5,7 @@
 /* The animation toolkit's code from 0x003BF9E8 up to rtanimplugin.c (file name invented): reading an animation from a
  * stream, running an interpolator through it and blending sub-interpolators. */
 
-extern RtAnimInterpolatorInfo D_00835F28[];
+extern RtAnimInterpolatorInfo RtAnimInterpolatorInfoBlock[];
 extern RwInt32 RtAnimInterpolatorInfoBlockNumEntries;
 extern RwInt32 func_003331D8(RwInt32 code, ...);
 extern RwError *func_003332A0(RwError *error);
@@ -38,9 +38,9 @@ static RtAnimInterpolatorInfo *GetInterpolatorInfo(RwInt32 typeID)
 
     for (i = 0; i < RtAnimInterpolatorInfoBlockNumEntries; i++)
     {
-        if (D_00835F28[i].typeID == typeID)
+        if (RtAnimInterpolatorInfoBlock[i].typeID == typeID)
         {
-            return &D_00835F28[i];
+            return &RtAnimInterpolatorInfoBlock[i];
         }
     }
 

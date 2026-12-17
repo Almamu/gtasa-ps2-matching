@@ -33,6 +33,8 @@
 CKeyboardState CPad::NewKeyState;
 CKeyboardState CPad::OldKeyState;
 CKeyboardState CPad::TempKeyState;
+bool8 CPad::bPadNotConnected[2];
+bool8 CPad::bPadLost[2];
 bool8 CPad::m_bMapPadOneToPadTwo = false;
 bool8 CPad::m_bDebugCamPCOn = false;
 bool8 CPad::bInvertLook4Pad = false;

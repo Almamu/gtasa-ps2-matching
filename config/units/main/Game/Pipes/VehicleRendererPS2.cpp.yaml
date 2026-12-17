@@ -8,6 +8,8 @@ matched:
 - SetVehicleEnvironmentTexture__FP10RpMaterialP9RwTexture
 - SetVehicleSpecularTexture__FP10RpMaterialP9RwTexture
 - VehicleRendererPS2MaterialSetupCB__FP10RpMaterialPv
+- gDirtTexture
+- ms_nDirtLevel__14CCarFXRenderer
 constants:
   InitialiseVehicleRendererPS2Texture__Fv+0x10: 0x00624B48
   InitialiseVehicleRendererPS2Texture__Fv+0x24: 0x00667DA0

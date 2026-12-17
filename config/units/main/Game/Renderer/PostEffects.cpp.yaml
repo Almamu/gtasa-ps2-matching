@@ -6,6 +6,7 @@ matched:
 - DarknessFilter__12CPostEffectsFi
 - DrawQuadSetDefaultUVs__12CPostEffectsFv
 - DrawQuad__12CPostEffectsFffffUcUcUcUcP8RwRaster
+- FX_SPEED_VARS
 - FilterFX_RestoreDayNightBalance__12CPostEffectsFv
 - FilterFX_StoreAndSetDayNightBalance__12CPostEffectsFv
 - Fog__12CPostEffectsFv

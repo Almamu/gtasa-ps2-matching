@@ -24,6 +24,11 @@ matched:
 - __dt__12CPlantLocTriFv
 - __dt__17CPlantColEntEntryFv
 - __sinit_PC_PlantsMgr.cpp
+- gGrassModelSlotTab
+- gGrassModelsTab0
+- gGrassModelsTab1
+- gGrassSlotRasters
+- gPlantTriangleMinDistanceSquared
 - m_AmbientColor__9CPlantMgr
 - m_CloseColEntListHead__9CPlantMgr
 - m_CloseLocTriListHead__9CPlantMgr

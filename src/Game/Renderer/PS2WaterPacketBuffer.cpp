@@ -198,7 +198,8 @@ struct PS2WaterInstancePacket
     RwReal largeWaveAmplitudes[4];
 };
 
-extern const PS2WaterInstancePacket *D_0066C49C;
+// the next packet PS2WaterInstance takes (0x66C49C, name invented)
+static const PS2WaterInstancePacket *gPS2WaterNextPacket;
 
 union PS2PackedWaterWaves
 {
@@ -233,7 +234,7 @@ RwBool PS2WaterInstance(PS2WaterInstanceData *pData, void **clusters)
     RwReal *pBaseHeights = (RwReal *)clusters[2];
     RwReal *pPackedWaves = (RwReal *)clusters[3];
     RwReal *pTextureOriginAndStep = (RwReal *)clusters[4];
-    const PS2WaterInstancePacket *packet = D_0066C49C;
+    const PS2WaterInstancePacket *packet = gPS2WaterNextPacket;
 
     for (RwUInt32 i = 0; i < pMesh->numIndices; i++, packet++)
     {
@@ -262,14 +263,17 @@ RwBool PS2WaterInstance(PS2WaterInstanceData *pData, void **clusters)
         *pTextureOriginAndStep++ = packet->textureOriginAndStep[2];
         *pTextureOriginAndStep++ = packet->textureOriginAndStep[3];
     }
-    D_0066C49C = packet;
+    gPS2WaterNextPacket = packet;
     return TRUE;
 }
 
 RwBool8 PS2WaterWriteSetupPacket();
 
-extern RwMatrix *D_0066C490;
-extern RxPipeline *gImmediateMode3DAtomicPipeline;
+// the identity matrix PS2WaterRender draws with when given none (0x66C490, name invented)
+static RwMatrix *gPS2WaterIdentityMatrix;
+// the immediate mode pipelines (ImmediateModePipelines_overlay.cpp creates them): this file's .sbss
+RxPipeline *gImmediateMode3DMaterialPipeline;
+RxPipeline *gImmediateMode3DAtomicPipeline;
 
 enum PS2WaterShape
 {
@@ -292,20 +296,20 @@ extern PS2WaterProgram D_00667D68;
 RwBool PS2WaterRender(const PS2WaterInstancePacket *packets, RwUInt32 count,
     RwMatrix *pMatrix, PS2WaterShape shape)
 {
-    if (D_0066C490 == NULL)
+    if (gPS2WaterIdentityMatrix == NULL)
     {
-        D_0066C490 = RwMatrixCreate();
-        RwMatrixSetIdentity(D_0066C490);
+        gPS2WaterIdentityMatrix = RwMatrixCreate();
+        RwMatrixSetIdentity(gPS2WaterIdentityMatrix);
     }
     if (pMatrix == NULL)
-        pMatrix = D_0066C490;
+        pMatrix = gPS2WaterIdentityMatrix;
 
     if (packets)
     {
         RwBool clip = func_0035AF60();
-        D_0066C49C = packets;
+        gPS2WaterNextPacket = packets;
         PS2Im3DPool *pPool = _rwIm3DGetPool();
-        pPool->elements = (void *)D_0066C49C;
+        pPool->elements = (void *)gPS2WaterNextPacket;
         pPool->stride = sizeof(PS2WaterInstancePacket);
         pPool->stash.ltm = pMatrix;
         pPool->stash.flags = 0;

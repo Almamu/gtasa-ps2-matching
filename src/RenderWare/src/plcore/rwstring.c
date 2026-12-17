@@ -35,7 +35,7 @@ extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length,
 /* the string readers' buffers: a streamed string is read and converted this many characters at a time */
 #define rwSTRINGSTREAMBUFFERLENGTH 64  /* real name unknown */
 
-extern const RwChar nullString[1];
+const RwChar nullString[1] = "";
 
 typedef union RwPtrChar
 {

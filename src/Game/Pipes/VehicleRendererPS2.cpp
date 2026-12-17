@@ -8,6 +8,11 @@
 
 RwBool CreateVehicleEnvMapPipeline();  // 0x0089D430, name invented
 
+// the vehicles' dirt texture, which CFileLoader's overlay loads and the car pipeline (VehiclePipelinePS2.cpp) draws
+// with (0x66C4D8, name inferred), and the dirt level CVehicle::Render stores for it (0x66C4DC): this file's .sbss
+RwTexture *gDirtTexture;
+UInt8 CCarFXRenderer::ms_nDirtLevel;
+
 RwBool CVehicleRendererPS2::Initialise()
 {
     if (!CreateVehicleEnvMapPipeline())

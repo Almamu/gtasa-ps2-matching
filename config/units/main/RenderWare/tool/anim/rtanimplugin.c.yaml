@@ -9,6 +9,8 @@ matched:
 - RtAnimAnimationFreeListSpace
 - RtAnimGetInterpolatorInfo
 - RtAnimInitialize
+- RtAnimInterpolatorInfoBlock
+- RtAnimInterpolatorInfoBlockNumEntries
 - RtAnimRegisterInterpolationScheme
 - _rtAnimAnimationFreeListBlockSize
 - _rtAnimAnimationFreeListPreallocBlocks

@@ -2,17 +2,26 @@ src: src/Game/Clothes/ClothesBuilder.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - faceTex
+- faceTxdName
+- fatFaceTex
+- fatLegsTex
+- fatTorsoTex
 - feetDffName
+- feetTxdName
 - handsDffName
 - headDffName
 - legsDffName
 - legsTex
+- legsTxdName
 - ms_geometryHasChanged__15CClothesBuilder
 - ms_pOldClothesState__15CClothesBuilder
 - ms_ratiosHaveChanged__15CClothesBuilder
 - ms_textureHasChanged__15CClothesBuilder
+- rippedLegsTex
+- rippedTorsoTex
 - torsoDffName
 - torsoTex
+- torsoTxdName
 constants:
   ConstructGeometryArray__15CClothesBuilderFPP10RpGeometryPUifff+0x70: 0x0066A878
   ConstructGeometryArray__15CClothesBuilderFPP10RpGeometryPUifff+0xdc: 0x0066A880

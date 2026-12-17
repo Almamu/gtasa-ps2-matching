@@ -444,7 +444,8 @@ def gcc_split_small_data(obj: Object, symtab_index: int, section_symbols: dict[i
     return pieces, loads
 
 
-GCC_NAMED_SDATA = re.compile(r'^\t\.section\s+\.sdata\.([A-Za-z0-9_.$]+),"aw",@progbits$')
+# (a const one's section is read-only, "a": the game's const small data is in .sdata too, rwstring.c's nullString)
+GCC_NAMED_SDATA = re.compile(r'^\t\.section\s+\.sdata\.([A-Za-z0-9_.$]+),"aw?",@progbits$')
 GCC_SECTION_CHANGE = re.compile(r"^\s*\.(section|text|data|rdata|sdata|bss|sbss|previous|subsection)\b")
 GCC_ALIGN = re.compile(r"^\s*\.align\s+(\d+)\s*$")
 GCC_LABEL = re.compile(r"^([A-Za-z0-9_.$]+):$")

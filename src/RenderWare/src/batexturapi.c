@@ -8,7 +8,6 @@
 enum { rwID_COREPLUGIN = 1, E_RW_READTEXMASK = 0x16, rwMEMHINTDUR_EVENT = 0x30000, rwMEMHINTDUR_GLOBAL = 0x40000,
        rwTEXTUREMAXMIPLEVELS = 16, rwID_TEXTUREMODULE = 0x408 };
 
-extern const RwChar nullTextureMaskName[];
 extern const RwChar textureMipmapSuffixDigits[];
 RwTexDictionary *dummyTexDict = NULL;
 RwModuleInfo textureModule;
@@ -999,7 +998,7 @@ RwTexture *RwTextureRead(const RwChar *name, const RwChar *maskName)
         }
         else
         {
-            SetTextureError((E_RW_READTEXMASK, name, nullTextureMaskName));
+            SetTextureError((E_RW_READTEXMASK, name, RWSTRING("(null)")));
         }
 
         return NULL;

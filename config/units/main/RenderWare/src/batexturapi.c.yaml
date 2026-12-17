@@ -59,5 +59,6 @@ matched:
 - textureModule
 constants:
   PalettizeMipmaps: 0x00344488
+  RwTextureRead+0xa4: 0x006679A0
   TextureDefaultMipmapRead+0x688: 0x00667998
   TextureImageReadAndSize: 0x00344818

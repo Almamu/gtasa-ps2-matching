@@ -24,6 +24,7 @@ matched:
 - ms_numTags__11CTagManager
 - ms_tagDesc__11CTagManager
 constants:
+  CreateTagMaterialPipe__Fv+0x4: 0x00626280
   SetAlpha__11CTagManagerFP7CEntityUc+0xdc: 0x006681C8
   SetAlpha__11CTagManagerFP7CEntityUc+0x108: 0x006681D0
   gpTagMaterialPipe: 0x0066C644

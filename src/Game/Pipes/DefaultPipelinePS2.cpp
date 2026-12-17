@@ -59,7 +59,7 @@ void WriteDefaultLightingMatrix(const CMatrix &matrix)
 
 // Names inferred from the light-change store at 0x003AAE98 and the pipeline load at 0x003AAEC0.
 static bool bPipelineLightsChanged = true;
-extern RxPipeline *gDefaultAtomicPipeline;
+RxPipeline *gDefaultAtomicPipeline;  // (DefaultPipelines_overlay.cpp creates them)
 
 void FlagPipelineLightsChanged()
 {
@@ -72,7 +72,7 @@ void SetDefaultAtomicPipeline(RpAtomic *pAtomic)
         pAtomic->pipeline = gDefaultAtomicPipeline;
 }
 
-extern RxPipeline *gDefaultMaterialPipeline;
+RxPipeline *gDefaultMaterialPipeline;
 
 // Preserve a custom building pipeline when supplying the default material pipeline.
 void SetDefaultMaterialPipeline(RpMaterial *pMaterial)

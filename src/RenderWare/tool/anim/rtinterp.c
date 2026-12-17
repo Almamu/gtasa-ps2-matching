@@ -9,7 +9,7 @@ extern RwBool RtAnimInterpolatorAddAnimTime(RtAnimInterpolator *interp, RwReal t
 extern RwBool RtAnimInterpolatorSetCurrentAnim(RtAnimInterpolator *animI, RtAnimAnimation *anim);
 
 /* The interpolation schemes live in the toolkit's static table at 0x00835F28. */
-extern RtAnimInterpolatorInfo D_00835F28[];
+extern RtAnimInterpolatorInfo RtAnimInterpolatorInfoBlock[];
 extern RwInt32 RtAnimInterpolatorInfoBlockNumEntries;
 extern RwInt32 func_003331D8(RwInt32 code, ...);
 extern RwError *func_003332A0(RwError *error);
@@ -24,9 +24,9 @@ static RtAnimInterpolatorInfo *GetInterpolatorInfo(RwInt32 typeID)
 
     for (i = 0; i < RtAnimInterpolatorInfoBlockNumEntries; i++)
     {
-        if (D_00835F28[i].typeID == typeID)
+        if (RtAnimInterpolatorInfoBlock[i].typeID == typeID)
         {
-            return &D_00835F28[i];
+            return &RtAnimInterpolatorInfoBlock[i];
         }
     }
 

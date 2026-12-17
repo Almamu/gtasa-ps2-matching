@@ -549,7 +549,7 @@ RwBool BuildingDayNightAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **m
 #pragma pop
 
 
-extern "C" RwRGBA gBuildingDNAmbientColour;
+extern "C" RwRGBA gBuildingDNAmbientColour = { 255, 255, 255, 255 };
 
 // The day/night building material pipeline's bridge callback (the fourth callback of the template at 0x008A3020):
 // VU1 gets the day/night balance, how dry the roads are and the ambient colour. Name invented

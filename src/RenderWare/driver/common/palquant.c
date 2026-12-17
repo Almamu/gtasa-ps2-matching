@@ -84,7 +84,7 @@ enum
 #define RwInt32FromRealMacro(x) ((RwInt32)(x))
 
 /* splice[v] spreads v's QuantDepth bits one per nibble, most significant bit in the lowest nibble */
-extern OctantMap splice[1 << palQuantChannelBits];
+OctantMap splice[1 << palQuantChannelBits];
 
 static inline void InitLeaf(_rwPalQuantLeafNode *Leaf)
 {

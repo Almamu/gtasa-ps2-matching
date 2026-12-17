@@ -11,6 +11,8 @@ matched:
 - SetupSkinnedAtomicLighting__FP16rwPS2AllPipeData
 - WriteDefaultAtomicLightData__FP8RpAtomici
 - WriteDefaultLightingMatrix__FRC7CMatrix
+- gDefaultAtomicPipeline
+- gDefaultMaterialPipeline
 constants:
   bLastGeometryLit: 0x00667CE4
   bPipelineLightsChanged: 0x00667CE0

@@ -17,8 +17,10 @@ matched:
 - IsCCPCPipelineAttached__14CCarFXRendererFP8RpAtomic
 - MatPipeline__24CCustomCarEnvMapPipeline
 - SetCarFxVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP11CarFxVertex
+- gCarEnvMapVUPrograms
 constants:
   CreatePipe__24CCustomCarEnvMapPipelineFv+0x38: 0x0066C7F0
   CreatePipe__24CCustomCarEnvMapPipelineFv+0x40: 0x006275A0
+  carEnvMapMaterialDefinition: 0x00627510
   customCarPipelineSetupAtomicCB__FP8RpAtomicPv: 0x0050E9A0
   customCarPipelineSetupMaterialCB__FP10RpMaterialPv: 0x0050E940

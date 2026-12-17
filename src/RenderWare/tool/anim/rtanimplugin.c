@@ -1,12 +1,12 @@
 #include <rtanim.h>
 #include "RenderWare/src/plcore/bamemory.h"
 
+RwInt32 RtAnimInterpolatorInfoBlockNumEntries = 0;
 RwInt32 _rtAnimAnimationFreeListBlockSize = 128;
 RwInt32 _rtAnimAnimationFreeListPreallocBlocks = 1;
 RwFreeList *RtAnimAnimationFreeList;
 /* (0x835F00) */
 RwFreeList RtAnimAnimationFreeListSpace;
-extern RwInt32 RtAnimInterpolatorInfoBlockNumEntries;
 
 
 enum { rwMEMHINTDUR_GLOBAL = 0x40000, rwMEMHINTDUR_EVENT = 0x30000, rwID_ANIMTOOLKIT = 0x1B7 };
@@ -52,8 +52,6 @@ RwBool RtAnimInitialize(void)
     return result;
 }
 
-/* The interpolation schemes live in the toolkit's static table at 0x00835F28. */
-extern RtAnimInterpolatorInfo D_00835F28[];
 extern RwInt32 func_003331D8(RwInt32 code, ...);
 extern RwError *func_003332A0(RwError *error);
 
@@ -64,6 +62,9 @@ enum
     E_RT_ANIM_INTERP_BLOCKFULL = 1,
     E_RT_ANIM_INTERP_IDUNKNOWN = 2
 };
+
+/* the registered interpolation schemes (0x00835F28) */
+RtAnimInterpolatorInfo RtAnimInterpolatorInfoBlock[rtANIMMAXINTERPOLATORS];
 
 #define SetAnimError(code) \
     do \
@@ -82,14 +83,14 @@ RwBool RtAnimRegisterInterpolationScheme(RtAnimInterpolatorInfo *interpInfo)
 
         for (i = 0; i < RtAnimInterpolatorInfoBlockNumEntries; i++)
         {
-            if (D_00835F28[i].typeID == interpInfo->typeID)
+            if (RtAnimInterpolatorInfoBlock[i].typeID == interpInfo->typeID)
             {
                 SetAnimError(E_RT_ANIM_INTERP_IDINUSE);
                 return FALSE;
             }
         }
 
-        D_00835F28[RtAnimInterpolatorInfoBlockNumEntries] = *interpInfo;
+        RtAnimInterpolatorInfoBlock[RtAnimInterpolatorInfoBlockNumEntries] = *interpInfo;
         RtAnimInterpolatorInfoBlockNumEntries++;
 
         return TRUE;
@@ -105,9 +106,9 @@ RtAnimInterpolatorInfo *RtAnimGetInterpolatorInfo(RwInt32 typeID)
 
     for (i = 0; i < RtAnimInterpolatorInfoBlockNumEntries; i++)
     {
-        if (D_00835F28[i].typeID == typeID)
+        if (RtAnimInterpolatorInfoBlock[i].typeID == typeID)
         {
-            return &D_00835F28[i];
+            return &RtAnimInterpolatorInfoBlock[i];
         }
     }
 

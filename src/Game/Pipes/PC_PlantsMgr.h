@@ -170,3 +170,34 @@ private:
     friend class CPlantColEntEntry;
     friend class CPlantLocTri;
 };
+
+// The PS2's grass models, instanced by CPlantMgr::Initialise (0x0089C100) into meshes of 16-bit fixed-point
+// positions and texture coordinates (scaled by 4096). Real names unknown
+struct PS2GrassPosition
+{
+    int16 x;
+    int16 y;
+    int16 z;
+    int16 w;
+};
+
+struct PS2GrassTexCoord
+{
+    int16 u;
+    int16 v;
+};
+
+struct PS2GrassMesh
+{
+    PS2GrassPosition positions01[2];
+    PS2GrassTexCoord texCoords01[2];
+    PS2GrassPosition positions23[2];
+    PS2GrassTexCoord texCoords23[2];
+};
+
+// Inferred names (#245): the grass texture rasters (0x00845EF0), the two model sets' instanced meshes (0x00845F00,
+// 0x00846500) and the slot table pointing at them (0x00846B00), PC_PlantsMgr.cpp's .bss
+extern RwRaster *gGrassSlotRasters[NUM_PLANT_SLOTS];
+extern PS2GrassMesh gGrassModelsTab0[NUM_PLANT_MODELS_PER_SET * 8];
+extern PS2GrassMesh gGrassModelsTab1[NUM_PLANT_MODELS_PER_SET * 8];
+extern PS2GrassMesh *gGrassModelSlotTab[NUM_PLANT_SLOTS];

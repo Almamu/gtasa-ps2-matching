@@ -16,6 +16,7 @@
 #include "../RwStuff/handy.h"
 #include <rpadc.h>
 #include "../RwStuff/PS2MaterialPipeline.h"
+#include "../RwStuff/PS2DefaultMaterialPipeline.h"
 #include <string.h>
 // FAKEMATCH (#4966): fxManager.h is read here only for its IL: the unit's functions then come after the precompiled
 // CCustomCarEnvMapPipeline::SetEnvMapLightingMult and GetEnvMapLightingMult (5d5aa0, 5d5ab0), as the original's do
@@ -255,9 +256,32 @@ extern PS2MaterialCluster D_00865330;
 extern PS2MaterialCluster D_00865340;
 extern PS2MaterialCluster D_00865350;
 extern PS2MaterialCluster D_00865360;
-extern const RwUInt32 D_00627510[];
 extern const RwUInt32 vu_005DD5B0[];
-extern const RwUInt32 *D_006275C0[16];
+extern const RwUInt32 vu_005DD580[];
+
+// The car environment-map material pipeline's VU programs, one a sky transform (0x006275C0, the program table its VU
+// code block at 0x006685D0 gives with 32 slots): CreateCarEnvMapMaterialPipeline sets the ones it draws with. Name
+// invented
+const RwUInt32 *gCarEnvMapVUPrograms[32] = {
+    vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580,
+    vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580
+};
+
+extern const RwUInt32 D_006685D0[];
+extern "C" RwBool func_00392658();
+RwBool CarFxInstanceCallBack(RxPS2AllPipeData *pData, void **clusterData, RwUInt32);
+
+// the car environment-map material pipeline (0x00627510), which CreateCarEnvMapMaterialPipeline registers. Name
+// invented
+static const PS2DefaultMaterialPipelineDefinition carEnvMapMaterialDefinition = {
+    rwID_PDSPLUGIN, 0x53F20089,
+    {{&D_00865330, 6}, {&D_00865340, 7}, {&D_00865350, 8}, {&D_00865360, 9}, {NULL, 10}, {NULL, 10}, {NULL, 10},
+     {NULL, 10}},  // (the last two slots unused: zero)
+    {4, 4, 0x30, 0x10, 0xC0},
+    D_006685D0,
+    {(void (*)())CarFxMeshInstanceTest, (void (*)())func_00392658, (void (*)())CarFxInstanceCallBack,
+     (void (*)())CarFxBridgeCallBack, (void (*)())CarFxPostMesh}
+};
 
 static const RwUInt32 VIF_UNPACK_V4_32 = 0xC;
 static const RwUInt32 CAR_ENVMAP_MATERIAL_PIPELINE_ID = 0x53F20089;
@@ -275,8 +299,8 @@ enum SkyTriangleTransform
 
 static inline void SetCarEnvMapFogVariants(RwUInt32 transform)
 {
-    D_006275C0[transform] = vu_005DD5B0;
-    D_006275C0[transform | SKY_TRANSFORM_FOG] = vu_005DD5B0;
+    gCarEnvMapVUPrograms[transform] = vu_005DD5B0;
+    gCarEnvMapVUPrograms[transform | SKY_TRANSFORM_FOG] = vu_005DD5B0;
 }
 
 // The material pipeline definition at 0x00627510 selects the car environment-map VU program.
@@ -284,7 +308,7 @@ static inline void SetCarEnvMapFogVariants(RwUInt32 transform)
 RxPipeline *CreateCarEnvMapMaterialPipeline()
 {
     SetCarEnvMapFogVariants(SKY_TRANSFORM_LIST);
-    D_006275C0[SKY_TRANSFORM_STRIP | SKY_TRANSFORM_FOG] = vu_005DD5B0;
+    gCarEnvMapVUPrograms[SKY_TRANSFORM_STRIP | SKY_TRANSFORM_FOG] = vu_005DD5B0;
     SetCarEnvMapFogVariants(SKY_TRANSFORM_LIST | SKY_TRANSFORM_CLIP);
     SetCarEnvMapFogVariants(SKY_TRANSFORM_STRIP | SKY_TRANSFORM_CLIP);
 
@@ -294,7 +318,7 @@ RxPipeline *CreateCarEnvMapMaterialPipeline()
     SetCarEnvMapFogVariants(SKY_TRANSFORM_ORTHOGRAPHIC | SKY_TRANSFORM_STRIP | SKY_TRANSFORM_CLIP);
 
     // The default perspective strip has neither clipping nor fog enabled.
-    D_006275C0[SKY_TRANSFORM_STRIP] = vu_005DD5B0;
+    gCarEnvMapVUPrograms[SKY_TRANSFORM_STRIP] = vu_005DD5B0;
 
     memcpy(&D_00865330, &D_00601590, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(D_00865330, VifUnpackCommand(VIF_UNPACK_V4_16), 1);
@@ -309,7 +333,7 @@ RxPipeline *CreateCarEnvMapMaterialPipeline()
     SetPS2MaterialClusterUnpack(D_00865360, VifUnpackCommand(VIF_UNPACK_V4_32), 1);
 
     PS2PipelineRegistration registration;
-    registration.pDefinition = D_00627510;
+    registration.pDefinition = &carEnvMapMaterialDefinition;
     registration.materialPipelineId = 0;
     registration.pipelineId = CAR_ENVMAP_MATERIAL_PIPELINE_ID;
     registration.definitionType = PS2_MATERIAL_PIPELINE_DEFINITION;

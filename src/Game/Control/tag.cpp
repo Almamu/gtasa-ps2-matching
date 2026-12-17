@@ -231,7 +231,18 @@ CEntity *CTagManager::GetNearestTag(const CVector &posn)
     return ms_tagDesc[nearestTag].m_pEntity;
 }
 
-extern const PS2DefaultMaterialPipelineDefinition D_00626280;
+// the tag material pipeline's clusters, VU programs and callbacks: main's (RenderWare's sky2 driver's, and the tag
+// bridge below)
+struct RxPS2AllPipeData;
+extern const PS2MaterialCluster D_00601530;
+extern const PS2MaterialCluster D_00601550;
+extern const PS2MaterialCluster D_00601570;
+extern const PS2MaterialCluster D_00601580;
+extern const RwUInt32 D_00667D20[];
+extern "C" RwBool func_00393E18(RxPS2AllPipeData *pData);
+extern "C" RwBool func_00392658();
+extern "C" RwBool SkyMaterialInstance();
+RwBool TagBridgeCallBack(RxPS2AllPipeData *pData);
 void CreateTagMaterialPipe();
 
 // The PS2 lazily creates the tag pipeline. No geometry flags are changed (0x4C1D80).
@@ -251,8 +262,16 @@ void CTagManager::SetupAtomic(RpAtomic *pAtomic)
 
 void CreateTagMaterialPipe()
 {
-    // The definition at 0x626280 uses the tag render callback at 0x4C1DE0.
-    PS2DefaultMaterialPipelineDefinition materialDefinition = D_00626280;
+    // (its initial values: 0x626280) The tag render callback is at 0x4C1DE0.
+    PS2DefaultMaterialPipelineDefinition materialDefinition = {
+        0x253F2, 0x5004,
+        {{&D_00601530, 0}, {&D_00601550, 2}, {&D_00601570, 4}, {&D_00601580, 5}, {NULL, 10}, {NULL, 10}, {NULL, 10},
+         {NULL, 10}, {NULL, 10}, {NULL, 10}},
+        {4, 4, 0x45, 0x17, 0x114},
+        D_00667D20,
+        {(void (*)())func_00393E18, (void (*)())func_00392658, (void (*)())SkyMaterialInstance,
+         (void (*)())TagBridgeCallBack, NULL}
+    };
     gpTagMaterialPipe = func_003C1F30(&materialDefinition);
 }
 

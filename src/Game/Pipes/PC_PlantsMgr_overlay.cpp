@@ -394,28 +394,6 @@ bool8 CPlantMgr::ReloadConfig()
     return true;
 }
 
-struct PS2GrassPosition
-{
-    int16 x;
-    int16 y;
-    int16 z;
-    int16 w;
-};
-
-struct PS2GrassTexCoord
-{
-    int16 u;
-    int16 v;
-};
-
-struct PS2GrassMesh
-{
-    PS2GrassPosition positions01[2];
-    PS2GrassTexCoord texCoords01[2];
-    PS2GrassPosition positions23[2];
-    PS2GrassTexCoord texCoords23[2];
-};
-
 static inline void PackGrassPosition(PS2GrassPosition &out, const RwV3d &in)
 {
     const CVector position(in);
@@ -500,12 +478,6 @@ bool8 LoadGrassModelSetPS2(PS2GrassMesh *pModels, const char **ppNames)  // 0x00
     return true;
 }
 
-// Inferred names (#245): the grass texture rasters (0x00845EF0), the two model sets' instanced meshes (0x00845F00,
-// 0x00846500) and the slot table pointing at them (0x00846B00), all in the main executable's .bss
-extern RwRaster *gGrassSlotRasters[NUM_PLANT_SLOTS];
-extern PS2GrassMesh gGrassModelsTab0[NUM_PLANT_MODELS_PER_SET * 8];
-extern PS2GrassMesh gGrassModelsTab1[NUM_PLANT_MODELS_PER_SET * 8];
-extern PS2GrassMesh *gGrassModelSlotTab[NUM_PLANT_SLOTS];
 void SetPlantAlphaDistances(float closeDist, float farDist);
 
 // The PS2's: the grass textures come from the particle txd, and each model set is instanced into a mesh of its own

@@ -192,7 +192,7 @@ RwBool BuildingPostMesh(RxPS2AllPipeData *)
 }
 
 
-extern "C" RwRGBA gBuildingAmbientColour;
+extern "C" RwRGBA gBuildingAmbientColour = { 255, 255, 255, 255 };
 
 // The building material pipeline's bridge callback (the fourth callback of the template at 0x008A2F70): VU1 gets the
 // ambient colour. Name invented

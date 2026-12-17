@@ -161,6 +161,7 @@ def mark_eabi64(obj: Path) -> None:
 
 
 OVERLAY_SLOT = (0x0088D980, 0x008A5200)
+MAIN_TEXT = (0x00100000, 0x005A2280)
 AUTO = re.compile(r"^(\S+) = (0x[0-9A-Fa-f]+);", re.M)
 
 
@@ -187,6 +188,10 @@ def auto_symbols(build: Path, out: Path, aliases: Path, overlay_names: bool = Fa
             if OVERLAY_SLOT[0] <= addr < OVERLAY_SLOT[1]:
                 val = f"_overlay_load + 0x{addr - OVERLAY_SLOT[0]:X}"
             lines.append(f"{sym} = {val};")
+    if overlay_names:
+        # the overlays' functions main's units of their files point at (overlay_places)
+        for sym, addr in sorted(main_overlay_copies().items()):
+            lines.append(f"{sym} = _overlay_load + 0x{addr - OVERLAY_SLOT[0]:X};")
     out.write_text("\n".join(lines) + "\n")
 
 
@@ -415,6 +420,58 @@ def own_name(sym: str) -> str:
     return f"{sym}$overlay"
 
 
+def overlay_copy_name(sym: str, overlay: str) -> str:
+    """the name main's link gives an overlay's function that main's data points at, where main has the name at
+    another address (or not at all)"""
+    return f"{sym}${overlay}"
+
+
+def overlay_constant_name(overlay: str, addr: int) -> str:
+    """the name main's link gives an overlay's constant that main's data points at (a string of its own)"""
+    return f"{overlay}$0x{addr:08X}"
+
+
+def overlay_places(src: str) -> tuple[dict[str, tuple[str, int]], dict[str, tuple[str, int]]]:
+    """main's unit of an overlay's file (its code weak and never placed, write_main_data in tools/auto-match.py):
+    what the overlay's unit of the file places in the overlay, which the file's data in main points at. Functions,
+    name -> (overlay, address), those main has no symbol at that address for: CCutsceneObject's vtable's slot 21
+    is the cutscene overlay's own CEntity::FlagToDestroyWhenNextProcessed (0x890A50), not main's (0x18FB60). And
+    constants, the overlay unit's key -> (overlay, address): ClothesBuilder.cpp's torsoTxdName, in main's .sdata,
+    points at its string "player_torso" in CLOTHES.PM's data. Main's unit object refers to each under
+    overlay_copy_name or overlay_constant_name, which main's link defines (auto_symbols)."""
+    functions, constants = {}, {}
+    main_addrs = symbol_addresses(TARGETS["main"])
+    path = unit_path("main", src)
+    mine = (read_unit(path).get("matched") or []) if path.exists() else []
+    if any(MAIN_TEXT[0] <= main_addrs.get(s, 0) < MAIN_TEXT[1] for s in mine):
+        return functions, constants  # (a file main has code of too: its code's calls are main's)
+    for overlay, t in TARGETS.items():
+        if overlay == "main" or not unit_path(overlay, src).exists():
+            continue
+        addrs = symbol_addresses(t)
+        unit = read_unit(unit_path(overlay, src))
+        for s in unit.get("matched") or []:
+            a = addrs.get(s)
+            if a is not None and OVERLAY_SLOT[0] <= a < OVERLAY_SLOT[1] and main_addrs.get(s) != a:
+                functions[s] = (overlay, a)
+        for k, a in (unit.get("constants") or {}).items():
+            if OVERLAY_SLOT[0] <= a < OVERLAY_SLOT[1]:
+                constants[k] = (overlay, a)
+    return functions, constants
+
+
+def main_overlay_copies() -> dict[str, int]:
+    """overlay_copy_name and overlay_constant_name -> address, for every main unit of an overlay's file
+    (overlay_places)"""
+    out = {}
+    for u in units("main"):
+        if u.get("matched") or u.get("constants"):
+            functions, constants = overlay_places(u["src"])
+            out.update({overlay_copy_name(s, o): a for s, (o, a) in functions.items()})
+            out.update({overlay_constant_name(o, a): a for o, a in constants.values()})
+    return out
+
+
 def unit_constants(unit: dict) -> dict[str, int]:
     """the unit's constants by address, their copies (tools/auto-match.py's `copies`: function -> constants the game
     has a second copy of for it) included, and an overlay's own copies of inline functions main has (`own`)"""
@@ -497,8 +554,12 @@ def span_end(objects: dict, starts: list[int], by_addr: dict[int, str], addr: in
             objects[starts[i]][1] == kind and UNNAMED.match(by_addr.get(starts[i], f"D_{starts[i]:08X}")):
         gap = starts[i] + 1
         i += 1
-    if gap == end or i == len(starts):
+    if gap == end:
         return end
+    if i == len(starts):
+        # nothing after them: the padding at the end of an overlay's .bss, which the link script's ALIGN(0x80) makes
+        # (jpeg.cpp's gJpegLoadImage, JPEG.PM's last variable)
+        return gap
     align = lowest_bit_alignment(starts[i], True)
     return gap if (end + align - 1) & ~(align - 1) == starts[i] else end
 
@@ -654,6 +715,24 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> tuple[dic
     if own:
         mwobj.rename_symbols(obj, own)
         sections.update({own[s]: sections.pop(s) for s in own})
+    if target == "main":
+        # main's unit of an overlay's file: its data points at the overlay's functions and strings (overlay_places)
+        functions, constants = overlay_places(unit["src"])
+        theirs = {s: overlay_copy_name(s, o) for s, (o, _) in functions.items()}
+        if theirs:
+            mwobj.rename_symbols(obj, theirs)
+            sections.update({theirs[s]: sections.pop(s) for s in theirs if s in sections})
+        if constants:
+            refs = mwobj.relocation_map(obj)
+            literals = {}
+            for key, (o, a) in constants.items():
+                try:
+                    sym = mwobj.resolve_key(key, refs)
+                except KeyError:
+                    continue  # (what refers to it isn't in main's object)
+                if sym not in (unit.get("constants") or {}):
+                    literals[sym] = overlay_constant_name(o, a)
+            mwobj.externalize(obj, literals)
     addrs = symbol_addresses(t)
     # constants the game has a second copy of for one function (two copies of a float the compiler pools into
     # one): a copy of the constant in a section of its own, which that function's relocations go to

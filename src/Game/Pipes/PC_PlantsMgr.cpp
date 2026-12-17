@@ -125,7 +125,7 @@ void CPlantMgr::Shutdown()
 }
 
 // The PS2 plant update shares these values with the cache warm-up (0x489130).
-extern float gPlantTriangleMinDistanceSquared; // invented name
+float gPlantTriangleMinDistanceSquared = 65.0f * 65.0f; // invented name
 uint8 nUpdateEntCache = 0;
 
 bool8 CPlantMgr::PreUpdateOnceForNewCameraPos(const CVector &newCameraPos)
@@ -208,8 +208,11 @@ float CPlantMgr::CalculateWindBending()
 
 extern "C" RwBool GetSkyRenderState(int32 state, void *value);
 extern "C" RwBool SetSkyRenderState(int32 state, void *value);
-// Inferred name. The INIT plant loader writes the texture rasters at 0x0089c16c and 0x0089c17c.
-extern RwRaster *gGrassSlotRasters[NUM_PLANT_SLOTS];
+// (PC_PlantsMgr.h) The INIT plant loader writes the texture rasters at 0x0089c16c and 0x0089c17c.
+RwRaster *gGrassSlotRasters[NUM_PLANT_SLOTS];
+PS2GrassMesh gGrassModelsTab0[NUM_PLANT_MODELS_PER_SET * 8];
+PS2GrassMesh gGrassModelsTab1[NUM_PLANT_MODELS_PER_SET * 8];
+PS2GrassMesh *gGrassModelSlotTab[NUM_PLANT_SLOTS];
 static const int32 gsAlphaTestState = 3;
 
 static inline bool _IsLocTriVisible(CPlantLocTri *pLocTri)

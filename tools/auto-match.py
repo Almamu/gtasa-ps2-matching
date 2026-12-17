@@ -61,6 +61,7 @@ RELOC = re.compile(r"^\s*([0-9a-f]+): (R_MIPS_\w+)\s+(\S+)")
 RELOC_MASK = {"R_MIPS_26": 0xFC000000, "R_MIPS_HI16": 0xFFFF0000, "R_MIPS_LO16": 0xFFFF0000,
               "R_MIPS_GPREL16": 0xFFFF0000, "R_MIPS_LITERAL": 0xFFFF0000}
 AUTO_NAME = re.compile(r"(func|D|jtbl|vu)_[0-9A-F]+$")
+ADDRESS_NAME = re.compile(r"(?:func|D|jtbl|vu)_([0-9A-F]{8})$")
 # section boundaries the startup code uses by these names, where the game's code has a variable of its own (crt0
 # clears .sbss from _fbss; CMemoryMgr::m_memUsed is .sbss's first variable): the variable's name is an alias there
 LINKER_NAMES = {"_fbss", "__exception_table_start__"}
@@ -253,8 +254,9 @@ class Game:
         if self.slot and not self.slot[0] <= addr < self.slot[1]:
             return self.main_constant(addr, section, body, size, relocs)
         own = self.data_objects.get(addr)
-        # the game's 0x5A2280 region is .data typed rodata (tools/gen-split.py); the literal pools are small data
-        kind = {"data": "rodata", "lit4": "sdata", "lit8": "sdata"}
+        # the game's 0x5A2280 region is .data typed rodata (tools/gen-split.py); the literal pools are small data;
+        # Metrowerks' .vtables are in .data (CCutsceneObject's, which main's unit of an overlay's file places)
+        kind = {"data": "rodata", "vtables": "rodata", "lit4": "sdata", "lit8": "sdata"}
         if own is None or kind.get(own.lstrip("."), own.lstrip(".")) != \
                 kind.get(section.lstrip(".").split(".")[0], section.lstrip(".").split(".")[0]):
             return False
@@ -304,6 +306,10 @@ class Game:
                     return False
                 addend, = struct.unpack_from("<I", body, r_off)
                 target = resolve(sym) if resolve else None
+                if target is None and (m := ADDRESS_NAME.match(sym)):
+                    # a name splat made from the address (the asm's label, or its undefined_*_auto.txt): the link
+                    # resolves it there (a pipeline definition's sky2 driver clusters and callbacks)
+                    target = int(m.group(1), 16)
                 if target is None and place is not None:
                     # a constant of the file's this one points to (a table's anonymous strings): where the
                     # original's pointer says, once it fits there in turn
@@ -1423,7 +1429,7 @@ def overlay_main_constants(src: str, unit: dict) -> dict[str, int]:
 
 
 def write_main_data(src: str, obj: Path, unit: dict, raw_shared: dict[str, int], shared: dict[str, int],
-                    refs: dict[str, int]) -> bool:
+                    refs: dict[str, int], raw_constants: dict[str, int]) -> bool:
     """An overlay's file has small data in main: the overlays share main's $gp, and the game's link put the file's
     small variables and literals in main's .sdata/.sbss (OctTree.cpp's ms_level, the credits' short strings). Main's
     unit of the same file places them (its `constants`, and its named variables in `matched`), which the overlay's
@@ -1441,13 +1447,26 @@ def write_main_data(src: str, obj: Path, unit: dict, raw_shared: dict[str, int],
             others.update(build.unit_constants(other).values())
 
     literals: dict[str, int] = {}  # what the variables point to (torsoDffName's "torso"): placed with them
+    # the overlay's functions and constants the file's data in main points at (CCutsceneObject's vtable,
+    # ClothesBuilder.cpp's torsoTxdName: tools/build.py's overlay_places, which main's link follows); `raw_constants`
+    # are the overlay unit's constants under the object's names
+    overlay_addrs = build.symbol_addresses(build.TARGETS[TARGET])
+    main_text = any(build.MAIN_TEXT[0] <= game.known.get(s, 0) < build.MAIN_TEXT[1]
+                    for s in main_unit.get("matched") or [])
+    in_slot = lambda a: build.OVERLAY_SLOT[0] <= a < build.OVERLAY_SLOT[1]
+    theirs = {} if main_text else {
+        **{s: a for s, a in raw_constants.items() if in_slot(a)},
+        **{s: overlay_addrs[s] for s in unit.get("matched") or [] if in_slot(overlay_addrs.get(s, 0))}}
+
+    def resolve(sym: str) -> int | None:
+        return theirs[sym] if sym in theirs else game.known.get(sym)
 
     def fits(sym: str, a: int) -> bool:
         if sym not in data or a in others:
             return False
         _, section, body, size = data[sym]
         before = dict(literals)
-        if game.constant_fits(a, section, body, size, relocs.get(sym, ()), game.known.get, place):
+        if game.constant_fits(a, section, body, size, relocs.get(sym, ()), resolve, place):
             return True
         literals.clear()
         literals.update(before)
@@ -1526,13 +1545,14 @@ def write_units(unit_matches: dict, game: "Game", target: str, storage_owners: d
             if local_code:
                 print(f"{src}: {len(local_code)} local table function(s) matched")
         unit["matched"] = sorted(named_data | set(funcs) | startup)
-        raw_shared = dict(shared)
+        raw_shared, raw_constants = dict(shared), dict(constants)
         constants, shared, copies, borrows = stable_keys(obj, unit["matched"], constants, shared, copies, borrows)
         if target == "main":
             # (what main's unit places for the file's overlay code, write_main_data, stays)
             constants = {**overlay_main_constants(src, unit), **constants}
         else:
-            changed += write_main_data(src, obj, unit, raw_shared, shared, main_refs.get(src, {}))
+            changed += write_main_data(src, obj, unit, raw_shared, shared, main_refs.get(src, {}),
+                                       raw_constants)
         # the anonymous constants and static variables they use, by address (keyed by a relocation to each), those
         # another file places (merged literals: this file's references go to that file's), second copies of a
         # constant and other files' copies by the function using them, and an overlay's own copies of inline
