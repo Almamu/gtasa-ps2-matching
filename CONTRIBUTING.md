@@ -102,11 +102,18 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
 - Read disassembly with `objdump -dz`: without `-z`, runs of zero words (the nops Metrowerks pads after
   `div.s`/`sqrt.s`, which it schedules across blocks) print as `...` and look missing.
 - A gcc-style `asm volatile(...)` and Metrowerks' own `asm(...)`/`asm {}` emit the same instruction but don't
-  compile the same: `asm volatile` changes delay-slot filling and CSE across the whole function, depending on
-  where the statement sits. A branch target's first instruction copied into the delay slot with the original
-  left behind (the branch goes to target+4) is common Metrowerks output, but when it differs from ours near an
-  asm statement, try both forms of that statement (RpAnimBlendClumpUpdateAnimations' `sync`).
+  compile the same: `asm volatile` changes delay-slot filling across the whole function, depending on where the
+  statement sits, and turns the IR optimiser off wherever it sits (next point). A branch target's first
+  instruction copied into the delay slot with the original left behind (the branch goes to target+4) is common
+  Metrowerks output, but when it differs from ours near an asm statement, try both forms of that statement
+  (RpAnimBlendClumpUpdateAnimations' `sync`).
   `CMaths::Sqrt`/`RecipSqrt` are `asm volatile`, and need to be.
+- A gcc-style `asm volatile` anywhere in a function, inlined ones included (`CMaths::Sqrt`, `CVector::MagnitudeSqr`),
+  switches Metrowerks' IR optimiser off for the whole function (mwccps2.exe 0x500ba0 sets the flag at 0x5b7f7d, and
+  0x4d4870 then skips its pass loop): no loop rotation, copy propagation, common subexpressions, strength reduction or
+  invariant motion, wherever the statement sits. `asm(...)` without `volatile` and `asm {}` leave it on. So a game
+  function with all its loops in the `b test` shape and its expressions recomputed may have one of these inlined
+  (Population.cpp's AddPed: with the optimiser on it's 505 instructions where the game has 521).
 - Metrowerks has a whole-function mode in which the delay-slot filler moves nothing between blocks: a slot is filled
   only by copying a branch target's first instruction (the branch goes to target+4), the original stays behind dead
   after a `b`, and fall-through slots stay empty (the frame size can change too). Known triggers, anywhere in the
@@ -115,6 +122,15 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   (`CMaths::Abs/Min/Max/Sqrt` included), in the last straight-line code before the return or ending an if-arm that
   jumps over an `else` (PlayerPed.cpp's SetRealMoveAnim). When the game shows dead target copies and empty
   fall-through slots where ours fills them, look for one of these rather than adding nops.
+- Outside that mode, a conditional branch's slot (mwccps2.exe 0x4c7690) takes an instruction from the branch's own
+  block if one can go; failing that, the branch target's first instruction, moved if the target has no other
+  predecessor and otherwise copied (the branch then goes to target+4), except that a `lui` of an address isn't
+  copied (the slot stays a nop); only when the target's first instruction is ruled out (it writes a register live
+  at the branch, 0x4c7320, it's already in or copied into a slot, or it's a branch itself) is the fall-through
+  block's first instruction moved up, and only if that block has no other predecessor. So a slot the game fills
+  from the fall-through where ours has a nop means the game's target began differently at that point. In a test a
+  `lui` target left the nop at `-O4` and was passed over at `-O4,p` (Stats.cpp's BuildStatLine, a size-optimised
+  unit, still differs this way).
 
 ## Metrowerks register allocation
 
@@ -243,9 +259,22 @@ IRO_DoCommonLoopTransformations) then copies the test in front of the loop as a 
 exit`) and lets the body fall in, but only when the test is the loop's header and the loop has a single
 predecessor outside it that ends in that jump; when optimising for size (`-O4` without `,p`, or `#pragma
 optimize_for_size on`) only loops with a constant count are rotated. So a game loop that starts with `b test` in a
-`-O4,p` function either sits in a size-optimised stretch (its branch targets then aren't padded either) or failed
-one of those conditions; `#pragma opt_rotateloops off` reproduces it but is a steering pragma, not an explanation
-(InteriorShop.cpp's Shop_FurnishAisles).
+`-O4,p` function either sits in a size-optimised stretch (its branch targets then aren't padded either), sits in a
+function the IR optimiser skipped (an inlined `asm volatile`, see the PS2 conventions; then no loop in it is rotated),
+or failed one of those conditions; `#pragma opt_rotateloops off` reproduces it but is a steering pragma, not an
+explanation (InteriorShop.cpp's Shop_FurnishAisles). The conditions exactly, as the loops are processed (last header
+in the layout first, so an outer loop before its inner ones): the test's block must be the header and end in a
+conditional branch, with the block after it in the layout outside the loop (0x506bd0); the header must have exactly
+one predecessor outside the loop (0x504b90), that predecessor must end in a `goto`, and the block laid out after it
+must be the test's one successor inside the loop (0x5077e0), i.e. the body. A second way in fails it: `int i = 0;
+if (c) f(); for (; i < n; i++)` leaves the loop unrotated, because jump chaining sends the `if`'s branch straight to
+the test (a preheader is then made at the end of the function, 0x504630, and the check fails on it).
+
+**Watching the IR optimiser.** mwccps2.exe keeps its optimiser's trace, switched off. In a scratch copy (never the one
+in `tools/compilers`), setting the byte at file offset 0xd46a8 to 1 makes each compile write `<source>.log` beside the
+source: functions, loops and their headers, induction variables, strength reductions. Also setting the byte at 0xd47db
+dumps the flow graph after every pass (`Dumping function X after IRO_RotateLoop` appears only for a loop it rotated,
+and a function with no `IRO pass loop` dump was skipped). The dumps run to tens of megabytes for a large unit.
 
 ## ee-gcc 2.95 register allocation and scheduling
 

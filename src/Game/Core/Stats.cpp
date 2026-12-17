@@ -1096,7 +1096,9 @@ Int32 CStats::ConstructStatLine(Int32 LineID, uint8 CurrentCategory)
 // PC's "%.2fm" and "%.2fft" have no space, and its weight in kilograms goes to sprintf as a double, with no (Int32).
 // Type is switched on, where Android has an if: the original tests it with a dec and puts the case last.
 // Near-miss on the PS2 (func_002D60B0, 239 of 241 instructions): the game fills the delay slots of the NumberPtr test
-// and of the jump table's bounds check (sltiu, lui at 0x002D6250), where this leaves two nops
+// and of the jump table's bounds check (sltiu, lui at 0x002D6250), where this leaves two nops: both branches go to
+// GxtCharStrcpy's `lui a0`, which the delay-slot filler won't copy, so the slots stay empty (CONTRIBUTING.md); the
+// game's filler passed that target over and took the fall-through, so its target began differently there
 void CStats::BuildStatLine(char *TEXT, void *NumberPtr, Int32 bNumberIsFloat, void *NumberPtr2, Int32 Type)
 {
     int32 inum1, inum2;

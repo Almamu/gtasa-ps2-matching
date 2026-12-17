@@ -310,7 +310,10 @@ void Interior_c::Shop_FurnishEdges()
 // shapes) while its inner loops are rotated, and it keeps top in $s4 and width in $s7 where this has them the other
 // way round. `#pragma opt_rotateloops off` gives the jump (18 differ) but unrotates the inner loops too; the size
 // pragma drops the branch-target padding the game has; a while loop, the && form of the early return and the
-// declaration orders don't change it
+// declaration orders don't change it. The optimiser's trace shows this loop meeting every rotation condition (its
+// test is reached only from the jump after the AddGotoPt calls, with the body laid out next), so the original's
+// failed one, most likely with a second way into the test; none found yet (two separate returns, `i <= right - left`,
+// `i` set ahead of the loop, a plain `else` for the fourth aisle and a `switch` all still rotate it)
 void Interior_c::Shop_FurnishAisles()
 {
     int32 left = 3;

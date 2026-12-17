@@ -1172,7 +1172,9 @@ Finished:
 
 // Near-miss: the code is the game's but for the saved registers. The game keeps PedType in $s0, PedOcc (and the gang
 // weapon) in $s1, RandomInt and the civilian weapon in $s2, pPed in $s3 and vecPosition in $s4; this gives the
-// parameters $s4-$s2 whatever order the locals are declared in
+// parameters $s4-$s2 whatever order the locals are declared in. The MAYHEM loop's CVector::MagnitudeSqr (asm
+// volatile) turns the IR optimiser off for the whole function, in the game too (with it on this is 505 instructions,
+// not 521), so the difference is the colourer's alone
 CPed *CPopulation::AddPed(ePedType PedType, UInt32 PedOcc, const CVector &vecPosition, bool bGiveDefaultTask)
 {
     eWeaponType weaponType;
