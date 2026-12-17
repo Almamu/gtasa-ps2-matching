@@ -913,14 +913,20 @@ RwBool func_0034E468(RwUInt32 count)
 /* Opens a VIF packet of count quadwords (4 more for its tags, one more when flags asks for a DIRECT part): an open VIF
  * packet is grown if there's room, its DIRECT part ended or started to follow flags; else a new packet is opened in
  * the current control block. As in func_0034E468 the retry is a tail call, but with only one quadword taken off
- * the five or six added (0x0034EDFC), so each retry asks for three more. Not matched yet (#1313): 86 lines differ
- * of 302, all register allocation and scheduling. */
+ * the five or six added (0x0034EDFC), so each retry asks for three more.
+ * The DIRECT bit tests are written so that fold keeps the game's association: flags & 0x80000000 first where the
+ * game ands the flags with the bit (0x0034E98C), the not-yet-open bit first where it ands ~D_0066C2DC with it
+ * (0x0034EBAC), the bit before ~flags in the close test (0x0034EB24); the DIRECT part's start is taken with a
+ * post-increment, which keeps the packet pointer's step after its store (0x0034ECD8).
+ * Not matched yet (#1313): 15 lines of 302 differ (was 86): the new control block's stores (0x0034ED44), where ee-gcc
+ * moves the link entry's 0x7F ahead (its store may alias D_0066C2C4's, which puts it on the longest path) and the
+ * game keeps the source order; func_0034E468 and func_0034E100 differ there the same way. */
 RwBool func_0034E968(RwUInt32 flags, RwUInt32 count)
 {
     RwUInt32 start;
 
     count += 4;
-    if (flags & ~D_0066C2DC & 0x80000000)
+    if (flags & (0x80000000 & ~D_0066C2DC))
         count++;
     if (D_0066C2DC)
     {
@@ -935,22 +941,21 @@ RwBool func_0034E968(RwUInt32 flags, RwUInt32 count)
                 D_0066C2C4 = (RwUInt32)D_0066C290 + (count << 4) + (RwUInt32)D_0066C270 - (RwUInt32)D_0066C28C;
                 if ((D_0066C2DC & 0x80000000) == flags)
                     return TRUE;
-                if (D_0066C2DC & ~flags & 0x80000000)
+                if (D_0066C2DC & 0x80000000 & ~flags)
                 {
                     _rwDMAEndDirect();
                     D_0066C2DC &= 0x7FFFFFFF;
                 }
-                if (flags & ~D_0066C2DC & 0x80000000)
+                if ((0x80000000 & ~D_0066C2DC) & flags)
                 {
                     _rwDMAKickSPR();
-                    D_0066C2D8 = (RwUInt32)D_0066C290;
+                    D_0066C2D8 = (RwUInt32)D_0066C290++;
                     D_0066C2DC |= 0x80000000;
-                    D_0066C290 += 1;
                 }
                 return TRUE;
             }
         }
-        if (flags & ~D_0066C2DC & 0x80000000)
+        if (flags & (0x80000000 & ~D_0066C2DC))
             count--;
         func_0034D8F8();
     }

@@ -3264,9 +3264,12 @@ RwBool _rwSkyRasterLock(void *pixelsIn, void *rasterIn, RwInt32 accessMode)
     ((((i) & 0x02) << 2) | (((i) & 0x04) >> 2) | (((i) & 0x08) >> 2) | (((i) & 0x10) >> 2) | (((i) & 0x20) >> 1))
 
 /* Twiddles a locked 8 bit texture's pixels back into the GS's PSMT8 order, four rows at a time (name invented).
- * Not matched yet: the game reloads the raster's stride and pixels inside the row loops, and its byte loop counts j up
- * and adds i + j in both arms of the odd-row test (0x00356360-0x00356438); here gcc reverses that loop and steps a
- * pointer */
+ * The byte loop writes i + j out in both arms of the odd-row test, as the game adds it in each (0x00356360-0x00356438):
+ * with one k = i + j before the test gcc reverses the loop and steps a pointer.
+ * Not matched yet (#1487): 183 instructions as the game's, 82 lines differ (was 108). Left: loop.c's invariant motion:
+ * the game reloads the raster's stride and pixels for each row copied (0x00356240) and keeps the height and width in
+ * registers across the rows of blocks, where gcc hoists the stride and pixels out of both loops and not the height
+ * (the `.loop` dump's "not desirable"). */
 void func_003561F0(RwRaster *raster)
 {
     RwUInt8 rows[4][1024];
@@ -3290,13 +3293,12 @@ void func_003561F0(RwRaster *raster)
             {
                 for (j = 0; j < 16; j++)
                 {
-                    RwInt32 k = i + j;
                     RwInt32 index;
 
                     if (y & 4)
-                        index = SKYTWIDDLE8ROWS(k) ^ (((k & 1) << 5) | ((~k & 1) << 2));
+                        index = SKYTWIDDLE8ROWS(i + j) ^ ((((i + j) & 1) << 5) | ((~(i + j) & 1) << 2));
                     else
-                        index = SKYTWIDDLE8ROWS(k) ^ (((k & 1) << 5) | ((k & 1) << 2));
+                        index = SKYTWIDDLE8ROWS(i + j) ^ ((((i + j) & 1) << 5) | (((i + j) & 1) << 2));
                     block[i + j] = rows[index >> 4][x + (index & 0xF)];
                 }
             }
@@ -3378,10 +3380,11 @@ void func_003564D0(RwRaster *raster)
 
 /* Untwiddles a locked 8 bit texture's pixels out of the GS's PSMT8 order, four rows at a time (_rwSkyRasterLock's,
  * 0x003569B4; name invented): func_003561F0's inverse.
- * Not matched yet (#1487): first draft (176 instructions to the game's 186, the same loops). Left: func_003561F0's
- * problem, the game's byte loop counts j up and adds i + j in both arms of the odd-row test (0x00355C5C, 0x00355CAC)
- * where gcc reverses it and steps a pointer; the game also keeps the width and height in $s5/$s4 and reloads the
- * width for each row of blocks (0x00355BB0). */
+ * As in func_003561F0 the byte loop writes i + j out in both arms of the odd-row test (0x00355C5C, 0x00355CAC), which
+ * keeps it counting j up as the game's does.
+ * Not matched yet (#1487): 180 instructions to the game's 185, the same loops, 91 lines differ (was 116). Left: the
+ * invariant motion of func_003561F0: the game keeps the width and height in $s5/$s4 and reloads the width for each
+ * row of blocks (0x00355BB0), and the stride and pixels for each row copied back. */
 void func_00355B50(RwRaster *raster)
 {
     RwUInt8 rows[4][1024];
@@ -3401,13 +3404,12 @@ void func_00355B50(RwRaster *raster)
             {
                 for (j = 0; j < 16; j++)
                 {
-                    RwInt32 k = i + j;
                     RwInt32 index;
 
                     if (y & 4)
-                        index = SKYTWIDDLE8ROWS(k) ^ (((k & 1) << 5) | ((~k & 1) << 2));
+                        index = SKYTWIDDLE8ROWS(i + j) ^ ((((i + j) & 1) << 5) | ((~(i + j) & 1) << 2));
                     else
-                        index = SKYTWIDDLE8ROWS(k) ^ (((k & 1) << 5) | ((k & 1) << 2));
+                        index = SKYTWIDDLE8ROWS(i + j) ^ ((((i + j) & 1) << 5) | (((i + j) & 1) << 2));
                     rows[index >> 4][x + (index & 0xF)] = block[i + j];
                 }
             }
