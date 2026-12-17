@@ -441,6 +441,10 @@ from there down by 0x10.
 3. If anything was spilled, spill code goes in (FUN_00517580) and the whole thing runs again (at most ten rounds):
    **every instruction** that reads a spilled value gets its own reload into a fresh virtual register just before it
    (two uses in two instructions are two loads from the slot, even back to back), every definition a store just after.
+   They go back together only in the local CSE that runs after allocation (FUN_004bdd80, after FUN_004c4b00; see
+   *Forwarding* below): a reload into a register that still holds the slot's value is deleted. So two uses share one
+   reload only where the colourer gave both reloads one register with nothing overwriting it between (ProcessColModels'
+   `lw t0,336(sp)` then two `addu ...,t0,...`, 124858), and in a block that pass skips every reload stays.
 
 **Spill slots** (FUN_005173e0) are allocated after all the locals, so below them, in each round in ascending virtual
 register number (the lowest-numbered at the top). A spilled integer value gets a **16-byte slot** (its spill type is
@@ -466,17 +470,34 @@ references took 16-byte homes, its `bool` one byte). So:
 
 **Forwarding a store to a load** (LocalCSE.c, FUN_004bdab0 per block; loads in FUN_004bd630, the forwarding test in
 FUN_004bd5e0 and FUN_004b0710): within a basic block, a load from memory is replaced by the register a store put
-there only if that store is **the most recent store to the same variable** (any member: a store to `t.z` ends the
-forwarding of `t.x`), with nothing in between that may write it (a call ends all of it, a store through a pointer
-everything that pointer may reach). Each variable remembers one store, its last. So of a temporary written x, y, z
-and read back, only z's load goes, and of an inline's structure copied out z, y, x (see the scheduling section) only
-x's: `out = Neg(V(p[0], p[1], p[2]));` reloads the temporaries' other members from the stack. **The function's first
-block isn't processed at all** (a block with no predecessors): the same statement as the first thing in a function
-keeps every load, after a call or inside an `if` it loses one per temporary. So where the game reloads a member ours
-takes from a register, look for a later store to the same variable, a call or a store through a pointer between the
-two in the game's source, or for the code being in the entry block there (the line cuts of
-CCollision::ProcessLineOfSight and ProcessVerticalLine, 0x12226c, where ours reuses the last stores to its second and
-third copies of the line's ends and the game reloads them; not solved yet).
+there only if that store is **the most recent store of all**: any store in between ends it, to another member (a
+store to `t.z` ends the forwarding of `t.x`), to another local or a global (`a.z = p[2]; G = 1.0f; ... a.z` reloads
+a.z, as does `b[0] = q[0];` in between), and so does a call. So of a temporary written x, y, z and read back, only
+z's load goes, and of an inline's structure copied out z, y, x (see the scheduling section) only x's: `out =
+Neg(V(p[0], p[1], p[2]));` reloads the temporaries' other members from the stack; of two temporaries written one
+after the other only the second's last member goes. The pass runs before allocation, in the generation order, and
+again after it (FUN_00436b50), in the first schedule's order, where a load it forwards becomes a `mov.s` (in ours'
+cut of CCollision::ProcessVerticalLine the difference's y, loaded in the generation order, ends up a `mov.s`). **The
+function's first block isn't processed at all** (a block with no predecessors): the same statement as the first thing
+in a function keeps every load, after a call or inside an `if` it loses one per temporary.
+
+**Blocks the local CSE skips.** FUN_004bdab0 does nothing to a block whose flags have 0x80 or 0x100: no forwarding, no
+common loads, no merged reloads, and the zero-extension `andi` after an `lhu` stays. The 0x80 is the asm state's
+(see Collision.cpp's notes on its VU0 code): the first instruction of a volatile asm starts a new block and sets 0x80
+in the state only when the state hasn't it already (FUN_004ccae0); while it's set (until a `.set reorder`), any asm
+lands in the current block, and the state is ORed into that block after each asm instruction (FUN_004cd5a0), so the C
+code around the asm loses its CSE too, though it's still scheduled. So code with every reload or load kept but
+scheduled sits in a block holding an asm after an earlier volatile one: CCollision::ProcessColModels' LOAD_COL_QUADS
+has its first vertex's asm ahead of its `.set noreorder`, and after TransformPoint's asm volatile the indices' block
+reloads the spilled aTriangleIndicesB for each index (1246f4) and A's triangles keep their `andi`s (126408), where
+after a `.set reorder` the same macro's block keeps its CSE (124800).
+
+So where the game reloads a member ours takes from a register, look for a store or a call between the two in the
+game's source, for the code being in the entry block there, or for an asm in its block. The line cuts of
+CCollision::ProcessLineOfSight and ProcessVerticalLine (0x12226c, 0x122dc8) aren't a skipped block: the game's has
+CSE (the start's members loaded once for both its copies) but reloads the last-written member of the end's copy and of
+the second start copy, so in its generation order another store follows each copy before the subtraction and the sum
+read them. Not found yet: named copies, `+=`, `*=`, the sum reversed and the constructor form don't give it.
 
 ## ee-gcc 2.95 register allocation and scheduling
 

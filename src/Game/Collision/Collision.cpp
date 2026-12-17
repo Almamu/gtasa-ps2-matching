@@ -1471,12 +1471,14 @@ bool CCollision::ProcessLineTriangle(const CColLine &line, const CollisionVector
 // instruction sets 0x80 in it, `.set noreorder` sets 0x4088 and `.set reorder` clears 0x4088 (0x80 included), each
 // directive starting a new basic block, and every block holding an asm instruction takes the state on. A block with
 // 0x80 gets no CSE, copy propagation or zero-extension elimination (lhu then andi 0xffff), one with 0x4000 no
-// delay-slot filling and one with 0x8 no scheduling; an asm holding vcallms or vcallmsr sets 0x80 on its own block.
-// One placement fits every VU0 collision function: each macro below that reads or writes VU0's data for the
-// microprograms is a `.set noreorder` ... `.set reorder` pair, and the microprogram's start is plain asm ending in its
-// vcallms. So a triangle's loads are a noreorder block of their own (the plane's address worked out again after the
-// triangle's, 1227b4, 123814); the start's block has the vcallms's 0x80 (sp+0 worked out again, 1270ac) but is
-// scheduled (ProcessVerticalLineTriangles' pLastTriangle copy between the 1/128's lui and mtc1, 122800, and
+// delay-slot filling and one with 0x8 no scheduling; an asm holding vcallms or vcallmsr sets 0x80 on its own block. (So
+// a volatile asm starts a block only when the state hasn't 0x80: once one has set it, until a `.set reorder`, any asm
+// lands in the current block, which takes the 0x80 on with the C code around it.) One placement fits every VU0
+// collision function: each macro below that reads or writes VU0's data for the microprograms is a `.set noreorder` ...
+// `.set reorder` pair (LOAD_COL_QUADS with its first vertex ahead of it), and the microprogram's start is plain asm
+// ending in its vcallms. So a triangle's loads are a noreorder block of their own (the plane's address worked out again
+// after the triangle's, 1227b4, 123814); the start's block has the vcallms's 0x80 (sp+0 worked out again, 1270ac) but
+// is scheduled (ProcessVerticalLineTriangles' pLastTriangle copy between the 1/128's lui and mtc1, 122800, and
 // ProcessColModels' 1.0e24f's ori in the loop jump's delay slot, 1247f8); and a result read keeps its hit test's delay
 // slot empty (1234f0) and gives the code after it its CSE back (SphereCastVersusVsPoly, 128d60). Only the result reads
 // are volatile: with no volatile asm in a function the loops get strength-reduced and rotated (pointer induction
@@ -1487,8 +1489,12 @@ bool CCollision::ProcessLineTriangle(const CColLine &line, const CollisionVector
 // A triangle's three vertices and its plane loaded as VU0's integer quadwords (each 16 bits sign-extended to 32: the
 // vertices' w is the plane's x, unused) for its line-triangle microprogram. The vertices' addresses are worked out
 // third first (121488), and the loop of the PS2's ProcessLineOfSight (121cd0) loads a triangle the same way.
-// LOAD_COL_QUADS takes the vertex indices themselves, as ProcessColModels has them in its triangle lists, and works out
-// the plane's address first (124800). Real names unknown
+// LOAD_COL_QUADS takes the vertex indices themselves, as ProcessColModels has them in its triangle lists (and A's
+// triangles, 126408), and works out the plane's address first (124800). Its first vertex's asm comes before the
+// noreorder block, so it joins the block of the addresses: where an earlier asm volatile (TransformPoint) has left the
+// state's 0x80 set, that block takes it on and gets no CSE, so the spilled aTriangleIndicesB is reloaded for each index
+// (1246f4) and A's indices keep their andi (126408); after a `.set reorder` the block keeps its CSE (124800). Which of
+// the other three vertices' asm opens the noreorder block doesn't show in the code. Real names unknown
 #define LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, triangle, plane)                                                     \
     {                                                                                                                  \
         const CollisionVector *pV1, *pV2, *pV3;                                                                        \
@@ -1521,11 +1527,11 @@ bool CCollision::ProcessLineTriangle(const CColLine &line, const CollisionVector
         pV3 = &aVectors[index3];                                                                                       \
         pV2 = &aVectors[index2];                                                                                       \
         pV1 = &aVectors[index1];                                                                                       \
-        asm(".set noreorder\n\t"                                                                                       \
-            "lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tpextlw %0, $9, $10"               \
+        asm("lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tpextlw %0, $9, $10"             \
             : "=r"(q) : "r"(pV1) : "$8", "$9", "$10");                                                                 \
         aQuads[0] = q;                                                                                                 \
-        asm("lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tpextlw %0, $9, $10"             \
+        asm(".set noreorder\n\t"                                                                                       \
+            "lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tpextlw %0, $9, $10"               \
             : "=r"(q) : "r"(pV2) : "$8", "$9", "$10");                                                                 \
         aQuads[1] = q;                                                                                                 \
         asm("lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tpextlw %0, $9, $10"             \
@@ -2429,9 +2435,10 @@ inline void TransformAlignedVector(CVuVector &out, const CMatrix &mat, const CVe
 // the triangles tested by VU0 (B's list made by TestSphereTriangles, A's by the same loop written out; each listed
 // triangle tested while the next one loads), so no ProcessSphereTriangle or ProcessLineTriangle. The locals are declared
 // in the order of the game's spill slots (pMatAB's at 0x220, then bCollided, the sphere pointer, pLine, aSpheresA, ...)
-// and saved registers (pSphere's $s1 above j's $s2): see CONTRIBUTING's Metrowerks spilling. NONMATCHING: the frame and
-// the spill slots are the game's, but the game reloads the spilled aTriangleIndicesB for each of LOAD_COL_QUADS's
-// indices (1246f4) where ours reloads it once, and the register choices and scheduling that follow differ
+// and saved registers (pSphere's $s1 above j's $s2): see CONTRIBUTING's Metrowerks spilling. NONMATCHING: the frame,
+// the spill slots and the blocks are the game's, but from the first triangle loop on (1247b4) the colourer gives the
+// temporaries and the values hoisted out of the loops other registers (ours a2, a3, t5 for StoreSphereTriangleHit's
+// pointers where the game has a0-a2)
 int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, const CMatrix &matB, CColModel &colModelB,
                                    CColPoint *aColPoints, CColPoint *aLineColPoints, float *aLineRatios,
                                    bool bReturnAllCollisions)
@@ -2977,13 +2984,15 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
             // TestSphereTriangles on all of A's triangles, but a full list ends the loop rather than the test
             CColTriangle *pTriangle = aTrianglesA;
             CColTriangle *pLast;
-            LOAD_COL_TRIANGLE_QUADS(aQuads, aVectorsA, *pTriangle, aPlanesA[0]);
+            LOAD_COL_QUADS(aQuads, aVectorsA, pTriangle->m_nIndex1, pTriangle->m_nIndex2, pTriangle->m_nIndex3,
+                           aPlanesA[0]);
             StartSphereTriangleTest(sphereBoundB, aQuads);
             for (i = 1; i < pColDataA->m_nNoOfTriangles; i++)
             {
                 pLast = pTriangle;
                 pTriangle++;
-                LOAD_COL_TRIANGLE_QUADS(aQuads, aVectorsA, *pTriangle, aPlanesA[i]);
+                LOAD_COL_QUADS(aQuads, aVectorsA, pTriangle->m_nIndex1, pTriangle->m_nIndex2, pTriangle->m_nIndex3,
+                               aPlanesA[i]);
                 if (LineTriangleTestResult())
                 {
                     aTriangleIndicesA[nNoOfTriangleIndicesA + 0] = pLast->m_nIndex1;
