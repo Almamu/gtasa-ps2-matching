@@ -134,21 +134,34 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   have there.
 - How the back end does that (mwccps2.exe, checked with scratch copies and small test files, 2026-12-17). Its local
   CSE (LocalCSE.c, 0x4bdab0) works on extended basic blocks (0x4bdcb0: a successor with a single predecessor carries
-  on with the table), copy propagation included, and skips a whole block whose flags have 0x80 or 0x100. A call
-  (`jal`, flag 8) empties the table; an entry also dies when its result register is redefined. Code generation keeps
-  a per-function asm state (0x5b7f26, cleared for each function at 0x437e5b): a volatile asm instruction starts a new
-  block and sets 0x80 in the state (0x4ccb9e), and every asm instruction emitted after that, in code-generation
-  order, ORs the state into its own block (0x4cd834). So after the first instruction of an asm volatile, every later block that
-  holds any asm instruction loses CSE, copy propagation and zero-extension elimination (`lhu` then `andi 0xffff`),
-  and blocks without asm keep them: a volatile `cfc2.i` in a loop's body leaves the triangle loads before it alone
-  (they were generated earlier) but not those of a later loop; an `asm volatile("")` with no instruction does
-  nothing. `vcallms`/`vcallmsr` (opcodes 0x24f-0x251) set 0x80 on their own block whether volatile or not (0x4cd65e),
-  which is the "code before it in its block"; `__I_c2` isn't an asm instruction and sets nothing. `.set noreorder` in
-  an asm block sets 0x4088 until `.set reorder`. Of the three CSE runs before register allocation (0x436b50), the one
-  after 0x4c1ed0 is the one that merges the triangle loops' addresses. Still unexplained: the game's
-  ProcessVerticalLineTriangles, TestSphereTriangles and TestLineWithSpecificTris work the plane's `i * 8` out again
-  after the triangle's (no call between, no `andi`), which none of the asm forms gives; a call would (the
-  IsSeeThrough calls do it in TestLineTriangles).
+  on with the table), copy propagation included, and makes no replacements in a block whose flags have 0x80 or 0x100
+  (it still records the block's values). A call (`jal`, flag 8) empties the table; an entry also dies when its result
+  register is redefined. Code generation keeps a per-function asm state (0x5b7f26, cleared for each function at
+  0x437e5b): the first volatile asm instruction starts a new block and sets 0x80 in the state (0x4ccb9e), and every
+  asm instruction emitted after that, in code-generation order, ORs the state into its own block (0x4cd834). So after
+  the first instruction of an asm volatile, every later block that holds any asm instruction loses CSE, copy
+  propagation and zero-extension elimination (`lhu` then `andi 0xffff`), and blocks without asm keep them: a volatile
+  `cfc2.i` in a loop's body leaves the triangle loads before it alone (they were generated earlier) but not those of a
+  later loop; an `asm volatile("")` with no instruction does nothing. `vcallms`/`vcallmsr` (opcodes 0x24f-0x251) set
+  0x80 on their own block whether volatile or not (0x4cd65e), which is the "code before it in its block"; `__I_c2`
+  isn't an asm instruction and sets nothing. Of the three CSE runs before register allocation (0x436b50), the one
+  after 0x4c1ed0 is the one that merges the triangle loops' addresses. Zero-extension elimination is a separate
+  peephole pass (rules registered through 0x4be0a0, the `andi` rule at 0x512680, driver at 0x4be150) with the same
+  gate as CSE: it skips blocks with 0x80/0x100 and only folds an `andi` into a load in the same block. Neither pass
+  clears its table at a flagged block, so code after one can still reuse values from before it.
+- `.set noreorder` and `.set reorder` (pseudo-op 0x461, 0x4cd5c0) each start a new basic block (unless the current one
+  is empty) and set its flags to the asm state: noreorder ORs 0x4088 into the state (0x80: no CSE or zero-extension
+  elimination; 0x4000: no delay-slot filling for the block's branch, 0x4c769d; 0x8: not scheduled), reorder clears
+  0x4088 *including an asm volatile's 0x80*. Only asm-holding blocks and directive-made blocks take the state, so a
+  noreorder stretch costs CSE only in blocks with asm in them, and a `.set reorder` gives the code after a volatile
+  asm its CSE back. An asm volatile's new block is only started while the state has no 0x80, so inside a noreorder
+  stretch it starts none. The game's VU0 collision code shows such a stretch from a triangle's first vertex load to
+  the result read (Collision.cpp's LOAD_COL_TRIANGLE_QUADS and LineTriangleTestResult): the plane's `i * 8` worked out
+  again after the triangle's with no `andi` (the triangle's indices sit in the block before the stretch), empty
+  result-branch slots (the old `asm("nop")`s), and SphereCastVersusVsPoly's CSE back after its inlined test. Syntax:
+  in a gcc-style asm string a directive must come first (`".set noreorder\n\tlh ..."`); after a register operand
+  Metrowerks reads `.set` as a VU field suffix and fails with "')' expected", so a closing `.set reorder` is an
+  `asm(".set reorder");` of its own (or follows a `)`, with a trailing `\n`).
 - Metrowerks has a whole-function mode in which the delay-slot filler moves nothing between blocks: a slot is filled
   only by copying a branch target's first instruction (the branch goes to target+4), the original stays behind dead
   after a `b`, and fall-through slots stay empty (the frame size can change too). Known triggers, anywhere in the
@@ -156,7 +169,12 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   code (pickups.cpp's WeaponForModel); and a gcc-style `asm volatile` near the end of the control flow
   (`CMaths::Abs/Min/Max/Sqrt` included), in the last straight-line code before the return or ending an if-arm that
   jumps over an `else` (PlayerPed.cpp's SetRealMoveAnim). When the game shows dead target copies and empty
-  fall-through slots where ours fills them, look for one of these rather than adding nops.
+  fall-through slots where ours fills them, look for one of these rather than adding nops. The filler's driver
+  (0x4c7a30, called at 0x437225) runs the moving filler (0x4c7690) on every block only when the function was compiled
+  at optimisation level 3 or more (the per-function snapshot 0x5a5c85) and isn't a generated thunk; otherwise only the
+  copying one (0x4c73d0), and blocks with 0x4000 (a `.set noreorder` stretch) are left alone in either mode. Empty
+  slots confined to VU0 code are the stretch, not this mode (ProcessColModels: 253 nops before the stretch was
+  modelled, 300 after, the game's 299).
 - Outside that mode, a conditional branch's slot (mwccps2.exe 0x4c7690) takes an instruction from the branch's own
   block if one can go; failing that, the branch target's first instruction, moved if the target has no other
   predecessor and otherwise copied (the branch then goes to target+4), except that a `lui` of an address isn't
