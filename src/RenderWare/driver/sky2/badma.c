@@ -128,7 +128,6 @@ extern void SkyDMARemoveHandlers(void);
     } while (0)
 
 #define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
-#define ADD_TO_PKT(_q) MACRO_START { *D_0066C270++ = (_q); } MACRO_STOP
 
 /* Waits for the copy out of the scratchpad (DMA channel 8): CPCOND0 is pointed at the channel and the loop spins on
  * bc0f, which ee-gcc has no way to emit (0x0034DFE4-0x0034E004 and each copy). The nops in the loop are ee-as's own
@@ -198,6 +197,29 @@ extern void SkyDMARemoveHandlers(void);
             D_0066C2A0[1] = (RwUInt32)D_0066C294;                                                                      \
         }                                                                                                              \
     }
+
+/* Ends an open DIRECT packet's VIF DIRECT tag: it gets the size of what followed it, or goes if nothing did. Name
+ * invented; a statement macro of its own: the game aligns the join after the size's if as a loop start (0x0034DA28,
+ * 0x0034E688), as _rwDMAKickSPR's inner block does, and func_0034E468 doesn't clear the packet type's DIRECT bit
+ * after it. */
+#define _rwDMAEndDirect()                                                                                              \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        RwUInt32 qwc =                                                                                                 \
+            ((((RwUInt32)D_0066C290 - D_0066C2D8) + ((RwUInt32)D_0066C270 - (RwUInt32)D_0066C28C)) >> 4) - 1;         \
+                                                                                                                       \
+        if (qwc)                                                                                                       \
+        {                                                                                                              \
+            RwUInt128 ltmp;                                                                                            \
+                                                                                                                       \
+            MAKE128(ltmp, (u_long)(qwc | 0x50000000) << 32, (RwUInt32)(qwc | 0x10000000));                            \
+            *(RwUInt128 *)(D_0066C2D8 | 0x20000000) = ltmp;                                                            \
+        }                                                                                                              \
+        else                                                                                                           \
+            D_0066C290 -= 1;                                                                                           \
+        D_0066C2D8 = 0;                                                                                                \
+    }                                                                                                                  \
+    MACRO_STOP
 
 /* Writes it once the copy out of the scratchpad is done. */
 #define _rwDMAWriteLastCtrl()                                                                                          \
@@ -504,10 +526,15 @@ static void rwDMAFlushPURefs(void)
     }
 }
 
-/* Closes the open packet: ends its DMA chain, copies it out of the scratchpad and queues its control entry. Draft:
- * near-miss. */
+/* Closes the open packet: ends its DMA chain, copies it out of the scratchpad and queues its control entry. The tags
+ * share one ltmp (the game builds them all in $t1 and merges the arms' increments, 0x0034DB10) and are added with
+ * plain statements: a do-while macro's loop notes change the arms. Not matched yet (#1313): 41 lines differ of 286,
+ * the schedule of the stores of the last packet's control entry (as in func_0034DF88) and of the new last packet's
+ * globals (0x0034DC6C), which the game stores in source order. */
 void func_0034D8F8(void)
 {
+    RwUInt128 ltmp;
+
     if (!D_0066C2DC)
     {
         if (D_0066C2F8 != D_0066C2FA)
@@ -517,51 +544,35 @@ void func_0034D8F8(void)
 
     if (D_0066C2DC & 0x80000000)
     {
-        RwUInt32 qwc = (((RwUInt32)D_0066C290 - D_0066C2D8) + ((RwUInt32)D_0066C270 - (RwUInt32)D_0066C28C)) >> 4;
-
-        qwc -= 1;
-        if (qwc)
-        {
-            RwUInt128 ltmp;
-
-            MAKE128(ltmp, (u_long)(qwc | 0x50000000) << 32, (RwUInt32)(qwc | 0x10000000));
-            *(RwUInt128 *)(D_0066C2D8 | 0x20000000) = ltmp;
-        }
-        else
-            D_0066C290 -= 1;
-        D_0066C2D8 = 0;
+        _rwDMAEndDirect();
         D_0066C2DC &= 0x7FFFFFFF;
     }
 
     if (D_0066C274)
     {
-        RwUInt128 ltmp;
-
         if (D_0066C2DC != 0x102)
         {
             MAKE128(ltmp, 0L, 0x70000000L);
             *D_0066C274 = ltmp;
             MAKE128(ltmp, ((u_long)0x50000002 << 32) | 0x11000000, 0x70000003L);
-            ADD_TO_PKT(ltmp);
+            *D_0066C270++ = ltmp;
             MAKE128(ltmp, 0xEL, ((u_long)0x10000000 << 32) | 0x8001);
-            ADD_TO_PKT(ltmp);
+            *D_0066C270++ = ltmp;
             MAKE128(ltmp, 0x7FL, 0L);
-            ADD_TO_PKT(ltmp);
+            *D_0066C270++ = ltmp;
             MAKE128(ltmp, 0x06000000L, 0x13000000L);
-            ADD_TO_PKT(ltmp);
+            *D_0066C270++ = ltmp;
         }
         else
         {
             MAKE128(ltmp, 0L, 0x70000000L);
-            ADD_TO_PKT(ltmp);
+            *D_0066C270++ = ltmp;
         }
     }
     else
     {
-        RwUInt128 ltmp;
-
         MAKE128(ltmp, 0x06000000L, 0x70000000L);
-        ADD_TO_PKT(ltmp);
+        *D_0066C270++ = ltmp;
     }
     D_0066C278 = NULL;
 
@@ -779,7 +790,7 @@ void _rwDMAReqFlip(void *buffers, RwUInt8 frame)
 /* Opens a GIF packet of count quadwords in main memory, after a GIF tag in the scratchpad that points at it: an open
  * GIF packet is grown if the space allows, else the open VIF packet with a GIF part gets its GIF part ended and
  * pointed here. The size is counted with the tag's quadword and the retry passes it back without (0x0034E948): a
- * tail call. Not matched yet (#1313): first draft (313 instructions to the game's 320); the flow is the game's, the
+ * tail call. Not matched yet (#1313): first draft (315 instructions to the game's 320); the flow is the game's, the
  * register allocation isn't (the type stays in $t0, the size is copied to $t2 per block, 0x0034E4B8), nor the order
  * of the new control block's stores (0x0034E8B0). */
 RwBool func_0034E468(RwUInt32 count)
@@ -809,27 +820,15 @@ RwBool func_0034E468(RwUInt32 count)
             if ((((RwUInt32)D_0066C290 + used + 0xFF) & ~0x7F) + (count << 4) <= D_0066C2C0)
             {
                 if (D_0066C2DC & 0x80000000)
-                {
-                    RwUInt32 qwc = (((RwUInt32)D_0066C290 - D_0066C2D8) + used) >> 4;
-
-                    qwc -= 1;
-                    if (qwc)
-                    {
-                        MAKE128(ltmp, (u_long)(qwc | 0x50000000) << 32, (RwUInt32)(qwc | 0x10000000));
-                        *(RwUInt128 *)(D_0066C2D8 | 0x20000000) = ltmp;
-                    }
-                    else
-                        D_0066C290 -= 1;
-                    D_0066C2D8 = 0;
-                }
+                    _rwDMAEndDirect();
                 MAKE128(ltmp, ((u_long)0x50000002 << 32) | 0x11000000, 0x70000003L);
-                ADD_TO_PKT(ltmp);
+                *D_0066C270++ = ltmp;
                 MAKE128(ltmp, 0xEL, ((u_long)0x10000000 << 32) | 0x8001);
-                ADD_TO_PKT(ltmp);
+                *D_0066C270++ = ltmp;
                 MAKE128(ltmp, 0x7FL, 0L);
-                ADD_TO_PKT(ltmp);
+                *D_0066C270++ = ltmp;
                 MAKE128(ltmp, 0x06000000L, 0x13000000L);
-                ADD_TO_PKT(ltmp);
+                *D_0066C270++ = ltmp;
 
                 _rwDMAKickSPR();
 
@@ -889,12 +888,11 @@ RwBool func_0034E468(RwUInt32 count)
 /* Opens a VIF packet of count quadwords (4 more for its tags, one more when flags asks for a DIRECT part): an open VIF
  * packet is grown if there's room, its DIRECT part ended or started to follow flags; else a new packet is opened in
  * the current control block. As in func_0034E468 the retry is a tail call, but with only one quadword taken off
- * the five or six added (0x0034EDFC), so each retry asks for three more. Not matched yet (#1313): 132 lines differ
+ * the five or six added (0x0034EDFC), so each retry asks for three more. Not matched yet (#1313): 86 lines differ
  * of 302, all register allocation and scheduling. */
 RwBool func_0034E968(RwUInt32 flags, RwUInt32 count)
 {
     RwUInt32 start;
-    RwUInt128 ltmp;
 
     count += 4;
     if (flags & ~D_0066C2DC & 0x80000000)
@@ -914,18 +912,7 @@ RwBool func_0034E968(RwUInt32 flags, RwUInt32 count)
                     return TRUE;
                 if (D_0066C2DC & ~flags & 0x80000000)
                 {
-                    RwUInt32 qwc =
-                        (((RwUInt32)D_0066C290 - D_0066C2D8) + ((RwUInt32)D_0066C270 - (RwUInt32)D_0066C28C)) >> 4;
-
-                    qwc -= 1;
-                    if (qwc)
-                    {
-                        MAKE128(ltmp, (u_long)(qwc | 0x50000000) << 32, (RwUInt32)(qwc | 0x10000000));
-                        *(RwUInt128 *)(D_0066C2D8 | 0x20000000) = ltmp;
-                    }
-                    else
-                        D_0066C290 -= 1;
-                    D_0066C2D8 = 0;
+                    _rwDMAEndDirect();
                     D_0066C2DC &= 0x7FFFFFFF;
                 }
                 if (flags & ~D_0066C2DC & 0x80000000)
@@ -1045,8 +1032,8 @@ retry:
 
 /* Opens a packet that uploads qwc quadwords from main memory through the GIF's PATH3: a VIF packet holding the gate
  * that waits for PATH3, and the upload's own chain, in the space left after the last one if it fits or a new
- * persistent block if not. Not matched yet (#1313): 33 lines differ of 126: the game doesn't merge the packet
- * pointer's increment of the two arms (0x0034F384), which differ in their registers. */
+ * persistent block if not. The tags are added with plain statements, not ADD_TO_PKT: its do-while's loop notes make
+ * gcc merge the arms' increments of the packet pointer, which the game keeps in each arm (0x0034F384). */
 RwBool func_0034F1E8(RwUInt32 flags, RwUInt32 qwc)
 {
     RwUInt32 addr;
@@ -1085,12 +1072,12 @@ RwBool func_0034F1E8(RwUInt32 flags, RwUInt32 qwc)
         if (((RwUInt32)D_0066C278 & 0xFFFFC000) != 0x70000000)
             _rwDMAWaitSPR();
         *D_0066C278 = D_00829D70;
-        ADD_TO_PKT(D_00829D80);
+        *D_0066C270++ = D_00829D80;
     }
     else
-        ADD_TO_PKT(D_00829D90);
+        *D_0066C270++ = D_00829D90;
     D_0066C278 = D_0066C270;
-    ADD_TO_PKT(D_00829DA0);
+    *D_0066C270++ = D_00829DA0;
     return TRUE;
 }
 
