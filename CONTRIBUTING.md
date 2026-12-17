@@ -221,6 +221,12 @@ So two equal chains (a vector's x and y) come out in the order they were generat
   C = B - vCar * alpha;`) is computed once, early, and the copies are created in *reverse* order of their second
   occurrences: `a = g[0] - v[0] * f; b = g[1] - v[1] * f; use(a - v[0] * f, b - v[1] * f);` computes `v[1] * f`
   first, and `use(b - v[1] * f, a - v[0] * f)` computes `v[0] * f` first; the first occurrences' order doesn't count.
+  That is when both occurrences fold into one expression (single-use locals are substituted). When the first
+  occurrence stays a statement of its own (its result stored, or a call between it and the reuse), each value is
+  computed there, in the first occurrences' order, and only the numbering follows the copies: `g0 = 1 - vx * a;
+  g1 = 2 - vy * a; s = sn(a); use(s - vx * a, s - vy * a);` computes `vx * a` first and gives it `$f20` (numbered
+  last), and with the second line `use(s - vy * a, s - vx * a)` `vy * a` gets `$f20`. So "x computed first and
+  numbered last" needs first occurrences x, y in separate statements and second occurrences x, y.
 - **A structure copied from an inline's temporary into memory** (`*o = CVector(...)`) computes its members last to
   first (z, y, x) before storing them in order; constructing a local in registers (`CVector r(...)`, `CVector r =
   CVector(...)`) computes them first to last.
@@ -230,6 +236,16 @@ allocation sees the unscheduled code). The latency and unit tables were read fro
 functions at 0x4c1ff0-0x4c2f20, the selection at 0x4c4140); small leaf functions' schedules follow the rules above,
 but load latencies and the second pass's anti-dependences are only partly checked, so treat a prediction involving
 loads as a guide.
+
+**Loop shapes.** The front end lays every `for`/`while` loop out as a jump to its test at the bottom (`b test`, the
+body, `test: slt; bne body`). The loop optimiser's IRO_RotateLoop (0x538cd0 in mwccps2.exe, under
+IRO_DoCommonLoopTransformations) then copies the test in front of the loop as a guard (`slt at,zero,n; beq at,zero,
+exit`) and lets the body fall in, but only when the test is the loop's header and the loop has a single
+predecessor outside it that ends in that jump; when optimising for size (`-O4` without `,p`, or `#pragma
+optimize_for_size on`) only loops with a constant count are rotated. So a game loop that starts with `b test` in a
+`-O4,p` function either sits in a size-optimised stretch (its branch targets then aren't padded either) or failed
+one of those conditions; `#pragma opt_rotateloops off` reproduces it but is a steering pragma, not an explanation
+(InteriorShop.cpp's Shop_FurnishAisles).
 
 ## ee-gcc 2.95 register allocation and scheduling
 

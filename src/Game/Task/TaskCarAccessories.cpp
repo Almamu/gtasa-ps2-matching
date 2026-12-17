@@ -498,7 +498,11 @@ bool CTaskSimpleCarAlign::SetPedPosition(CPed *pPed)
 
 // Near-miss (98.7%): the game multiplies the right vector's components by alpha (vCar.x * alpha, as if
 // operator*(const CVector &, float) were v.x * f) and does x before y; Vector.h's f * v gives alpha * vCar.y first.
-// Changing that operator gives the operand order but still schedules y first
+// Changing that operator gives the operand order but still schedules y first. The products are computed ahead of the
+// third GetForward, where the first `vCar * alpha` (a temporary, built z, y, x) is, and numbered from the second
+// occurrences (x, y: x is numbered last and gets $f20, as in the game); the game's x first needs a first occurrence
+// built x, y (CONTRIBUTING.md, common subexpressions). A member-wise CVector (FromMultiply) gives the order but numbers
+// the products at its declaration (8 differ)
 void CTaskSimpleCarAlign::FixHeading(CPed *pPed)
 {
     if (m_pTargetVehicle && m_pTargetVehicle->GetBaseVehicleType() == VEHICLE_TYPE_CAR)

@@ -306,6 +306,11 @@ void Interior_c::Shop_FurnishEdges()
     SetTilesStatus(3, 3, right - 3, 1, TILE_ROUTE, false);
 }
 
+// Not matched (0x004A9C80): the game's aisle loop starts with a jump to its test (not rotated: CONTRIBUTING.md, loop
+// shapes) while its inner loops are rotated, and it keeps top in $s4 and width in $s7 where this has them the other
+// way round. `#pragma opt_rotateloops off` gives the jump (18 differ) but unrotates the inner loops too; the size
+// pragma drops the branch-target padding the game has; a while loop, the && form of the early return and the
+// declaration orders don't change it
 void Interior_c::Shop_FurnishAisles()
 {
     int32 left = 3;
