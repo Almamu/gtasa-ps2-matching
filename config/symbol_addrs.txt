@@ -428,6 +428,10 @@ D_0064FE88 = 0x0064FE88;
 // its asm file
 D_0064E220 = 0x0064E220;
 
+// badevice.c's data after bacameraapi.c's "Invalid projection type specified" (0x64E260), which then fills its asm
+// file
+D_0064E284 = 0x0064E284;
+
 // rpmatfx.c's "@@@@(#)$Id:", data of its own after rtquat.c's "Invalid combination type" (0x64FEC8), which then fills
 // its asm file
 D_0064FEF0 = 0x0064FEF0;

@@ -194,14 +194,15 @@ RwCamera *RwCameraSetViewWindow(RwCamera *camera, const RwV2d *viewWindow)
 #define RWZBUFFERFUDGE ((RwReal)0.0001)
 
 /* Inlined into RwCameraSetProjection, RwCameraSetNearClipPlane and RwCameraSetFarClipPlane (no copy of its own).
-   TODO(#879): not matching yet. The original spills (farZ - nearZ) to a stack slot (0x0033DBB0, 0x0033DC9C,
-   0x0033DD6C) and reloads it as the divisor: going through a RwSplitBits in memory gives that frame and those
-   instructions (RwCameraSetProjection 57 of 68 in place, was 26). Left: the fudge is multiplied into the constant's
-   register and added to the near z first in the original (0x0033DBA8), into the difference's register here, so the
-   FP registers after it differ; the union may not be the original's form either. */
+   The screen z range is one variable, set again once the fudge is taken off: assigned twice, it goes to global
+   allocation, so local allocation can't give the fudge its register and gives it the constant's instead (0x0033DBA8);
+   the far z moves first, the near z second, which gcc schedules near z first as the game has it.
+   TODO(#879): the original spills (farZ - nearZ) to a stack slot (0x0033DBB0, 0x0033DC9C, 0x0033DD6C) and reloads it
+   as the divisor: going through a RwSplitBits in memory gives that frame and those instructions; the union may not be
+   the original's form. */
 static inline void CameraUpdateZShiftScale(RwCamera *camera)
 {
-    RwReal nearScreenZ, farScreenZ, fudge;
+    RwReal nearScreenZ, farScreenZ, screenRange, fudge;
     RwReal nearZ, farZ;
 
     nearScreenZ = RwIm2DGetNearScreenZ();
@@ -220,15 +221,17 @@ static inline void CameraUpdateZShiftScale(RwCamera *camera)
             break;
     }
 
-    fudge = (farScreenZ - nearScreenZ) * RWZBUFFERFUDGE;
-    nearScreenZ += fudge;
+    screenRange = farScreenZ - nearScreenZ;
+    fudge = screenRange * RWZBUFFERFUDGE;
     farScreenZ -= fudge;
+    nearScreenZ += fudge;
+    screenRange = farScreenZ - nearScreenZ;
 
     {
         RwSplitBits zRange;
 
         zRange.nReal = farZ - nearZ;
-        camera->zScale = (farScreenZ - nearScreenZ) / zRange.nReal;
+        camera->zScale = screenRange / zRange.nReal;
     }
     camera->zShift = ((farScreenZ + nearScreenZ) - camera->zScale * (farZ + nearZ)) * 0.5f;
 }
@@ -630,8 +633,6 @@ RwCamera *RwCameraCreate(void)
     return camera;
 }
 
-/* Not matching yet (76 of 88 instructions in place): all that's left is the inlined CameraUpdateZShiftScale's fudge
-   register (0x33d8e8), as in RwCameraSetProjection (TODO(#879)) */
 RwCamera *RwCameraClone(RwCamera *camera)
 {
     RwCamera *newCamera;

@@ -231,6 +231,91 @@ functions at 0x4c1ff0-0x4c2f20, the selection at 0x4c4140); small leaf functions
 but load latencies and the second pass's anti-dependences are only partly checked, so treat a prediction involving
 loads as a guide.
 
+## ee-gcc 2.95 register allocation and scheduling
+
+RenderWare, the SDK-style drivers and the MPEG overlay are ee-gcc 2.95.3 (`compiler: ee-gcc2.95.3-136`). Its passes
+are GCC 2.95's (local-alloc.c, global.c, reload1.c, haifa-sched.c, loop.c, jump.c, cse.c), and the compiler's own RTL
+dumps show what each did, so work out a difference instead of permuting source. Compile the unit with its flags (through
+`wibo tools/compilers/ee-gcc2.95.3-136/bin/ee-gcc.exe -B tools/compilers/ee-gcc2.95.3-136/lib/gcc-lib/ee/2.95.3/`
+and `tools/build.py`'s `EE_GCC_FLAGS`) plus `-dc -dS -dl -dg -dR -dj -dL -fsched-verbose-4`: the dumps (`<file>.combine`,
+`.sched`, `.lreg`, `.greg`, `.sched2`, `.jump`, `.loop`; `.cc.*` for C++) land in the working directory.
+
+The pass order matters: cse, loop, cse2, flow, combine, **sched1** (before register allocation, on pseudos),
+**local-alloc**, **global-alloc + reload**, **sched2**, **jump2** (cross-jumping), then delayed-branch filling (reorg)
+and ee-as. So sched2 sees local-alloc's registers, cross-jumping sees sched2's order, and the delay slot gets what the
+last pass left before the branch.
+
+**Scheduling** (`.sched`/`.sched2`, `;; Ready list (t = N)`, best candidate printed last):
+
+- An insn's priority is its longest latency path to the end of the block: a load costs 2, an ALU op 1, and an **anti
+  or output dependence costs 0** (mips_adjust_cost). Stores and the block's last jump are leaves, so all the stores of a
+  block usually tie, and so do the constants they store.
+- Ties go, in order, to: (sched1 only) the insn that **frees more registers**, counting the registers it sets minus
+  those that die in it (`p + 8` whose p dies there beats `p + 0x78` whose p lives on, and a store whose value dies beats
+  both: badma.c's func_0034DF88, 0x0034E0C8); the insn independent of (or 1 cycle after) the last one scheduled; then
+  the **earlier insn in the pass's input order** (its luid). For sched1 that is the RTL's order, i.e. the source's; for
+  sched2 it is sched1's output. Two insns issue per cycle (one memory, ALU on two units) and they're emitted in the
+  order picked; the list is sorted once per cycle, so an insn freed by one picked this cycle waits for the next.
+- Memory dependences decide which stores can pass each other: stores through **the same base register at different
+  offsets** are independent, stores through **different base registers** (`p[1]` and `(p + 2)[1]` once `p + 2` is a
+  register of its own) are kept in source order, and with `-fstrict-aliasing` stores of different types (an `int` and a
+  pointer global) are independent. `_rwDMAPutLastCtrl` in badma.c is a worked example: the game's store order there
+  fixes the source order of the stores that go through the moved pointer relative to the others.
+- Loop notes (a `do { } while (0)`) and `asm volatile` are barriers: the insn they're attached to depends on
+  everything before it and everything after depends on it, so nothing is scheduled across them.
+
+**Local allocation** (`.lreg`: `Register N used R times across L insns in block B` then `;; Register N in H`):
+
+- A pseudo is allocated locally only if it lives in one basic block and **dies once**. A variable assigned in several
+  places (two live ranges, `dies in 2 places`) or live across a block boundary goes to global allocation, after all the
+  local ones are fixed.
+- In each block the quantities are coloured by priority `floor_log2(refs) * refs * size / (death - birth)`, highest
+  first, ties by birth order. **refs are weighted by loop depth** (each set or use counts 1 + the number of enclosing
+  loops, do-while(0) included: `used 4 times` for a set and a use inside one statement macro), which is how a statement
+  macro raises a temporary's priority. Births and deaths count 2 per insn (an input dies at 2n, an output is born at
+  2n, so they can share a register); `size` is in 8-byte words (a TImode quadword counts 2).
+- Each takes the first free register in `$v0 $v1 $a0-$a3 $t0-$t9 ...` order, but first **avoids any register an
+  already-coloured quantity holds in the insn just before its birth or just after its death** (local-alloc's
+  scheduling-aware fake lifetime; only if that fails does it take one that's merely free). So a temporary loaded right
+  after another one dies doesn't take that one's register unless nothing else is free.
+- Before colouring, an output is tied to the first of its insn's inputs that dies there and is itself local (`x = y +
+  1` keeps y's register; an `asm`'s `=r` output too, not an `=&r` one): the two become one quantity. A global input
+  can't be tied, so the next dying input is tried: bacameraapi.c's CameraUpdateZShiftScale keeps the screen z range in
+  a variable assigned twice (so global), and the fudge, `range * 0.0001f`, takes the constant's register as the
+  game's does (0x0033DBA8).
+- An `asm` with several outputs numbers them last output first (gcc walks the PARALLEL backwards).
+- Worked out this way, func_00393E18 (ps2allatomic.c) was matched from its `.lreg` alone: the game has the resource
+  entry coloured before the entry reference, so the entry's refs must outweigh the reference's, which they do when the
+  reference is read outside the statement macro and dereferenced inside it.
+
+**Global allocation** (`.greg`: `;; N regs to allocate: a b c` is the priority order, then each pseudo's conflicts and
+preferences, then the dispositions):
+
+- Priority `floor_log2(refs) * refs / live_length * size`, refs loop-weighted again; ties go to the lower pseudo number
+  (the declaration order of user variables).
+- **Preferences**: a set gets its destination a preference for the hard register of its source, or of its source's
+  *first operand* (`x = a | b` prefers a's register, `x = b | a` b's); the preferences of a pseudo that dies in an insn
+  setting another are merged into that one. The first preferred register that's free wins. In texturecache.cpp's
+  func_00369368 the shared quadword `ltmp` takes `$v1` because the MIPTBP value it's built from is first set by an `or`
+  whose first operand is in `$v1`.
+
+**Reload** chooses a register for each reload (a constant that has to be loaded, `por $v0,$zero,$zero` for a zero
+quadword store) per insn: the cheapest hard register among those not live in or across the insn, the cost being the
+refs of the pseudos it would spill, **ties by allocation order** (`$v0` first). A zero stored twice in a row takes `$v0`
+both times unless something allocated to `$v0` is live at the second store.
+
+**Other rules found so far** (the function comments cite the addresses):
+
+- loop.c moves a loop's exit blocks (code ending in a jump out of the loop) back to the nearest earlier barrier (after
+  a `return` or an unconditional jump); a `do { ... } while (0)` around a `return` keeps it in place.
+- fold moves a literal onto the following term of a sum; a 32-bit constant in SImode is built with `lui` and `ori`
+  (so is an int's negative constant stored in an unsigned variable: ps2allatomic.c's func_00392248).
+- A function is inlined only below 8 × (8 + its argument count) insns as expanded (`-finline-limit` doesn't move it).
+- Line notes are per source line: two statements written on one line share one note.
+- sched2 runs before jump2, so cross-jumped tails are compared in sched2's order; reorg then fills a delay slot with
+  the insn before the branch, or with a copy of the target's first insn (the branch going to target+4).
+- ee-as pads a short loop (the EE's short-loop erratum) with nops, counting words, not instructions.
+
 ## VU microcode
 
 The VU microcode in main's data (77 DMA chains, `vu_XXXXXXXX` in `config/symbol_addrs.vu.txt`) is built from source

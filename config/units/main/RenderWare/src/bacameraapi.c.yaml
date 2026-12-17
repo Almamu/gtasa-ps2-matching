@@ -11,12 +11,16 @@ matched:
 - CameraSync
 - RwCameraBeginUpdate
 - RwCameraClear
+- RwCameraClone
 - RwCameraDestroy
 - RwCameraEndUpdate
 - RwCameraFrustumTestSphere
 - RwCameraGetPluginOffset
 - RwCameraRegisterPlugin
+- RwCameraSetFarClipPlane
 - RwCameraSetFreeListCreateParams
+- RwCameraSetNearClipPlane
+- RwCameraSetProjection
 - RwCameraSetViewOffset
 - RwCameraSetViewWindow
 - RwCameraShowRaster
@@ -28,3 +32,10 @@ matched:
 - _rwCameraOpen
 - cameraModule
 - cameraTKList
+constants:
+  RwCameraSetProjection+0xd8: 0x0064E260
+shared:
+  RwCameraClone+0xec: 0x0066322C
+  RwCameraSetFarClipPlane+0x60: 0x0066322C
+  RwCameraSetNearClipPlane+0x60: 0x0066322C
+  RwCameraSetProjection+0x84: 0x0066322C

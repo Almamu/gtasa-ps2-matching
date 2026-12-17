@@ -352,18 +352,26 @@ typedef struct SkyResEntryHeader
 
 /* The default mesh instance test (RpMeshPS2AllMeshInstanceTestCallBack): the game's pipelines call it too. A mesh
  * whose vertex count isn't its instance data's is reinstanced, and so is one whose mesh header flags changed since it
- * was instanced; the instance header is worked out first (0x00393E1C-0x00393E24) and serves both tests. Near-miss
- * (30/36), registers only: the game has the resource entry reference in $v1 and the entry in $v0 (0x00393E1C), and
- * the fan's count minus 2 in a register of its own (0x00393E40); matinstance.c's func_0038FCD8, the first test on its
- * own, matches */
+ * was instanced. The vertex count test is a statement of its own, as matinstance.c's func_0038FCD8 has it: its loop
+ * notes weigh the fan's count minus 2 so that local allocation gives it a register of its own, $v0 (0x00393E40).
+ * TODO(#1516): the resource entry reference is read ahead of that statement: local allocation then counts the
+ * reference's load at the function's loop depth and the entry's inside the statement, so the entry is coloured first
+ * and takes $v0, the reference $v1 (0x00393E1C), as the game has them; read inside, the two tie and the reference
+ * (born first) takes $v0. Where RenderWare's macro reads it isn't known. */
 RwBool func_00393E18(RxPS2AllPipeData *ps2AllPipeData)
 {
-    SkyResEntryHeader *header = (SkyResEntryHeader *)(*ps2AllPipeData->cacheEntryRef + 1);
-    RwUInt32 numVerts;
+    RwResEntry **cacheEntryRef = ps2AllPipeData->cacheEntryRef;
 
-    SkyMeshGetNumVertsMacro(numVerts, ps2AllPipeData);
-    if (numVerts != header->numVerts)
-        ps2AllPipeData->meshInstance |= rxINSTANCEINPUTDATACHANGE;
+    MACRO_START
+    {
+        SkyResEntryHeader *header = (SkyResEntryHeader *)(*cacheEntryRef + 1);
+        RwUInt32 numVerts;
+
+        SkyMeshGetNumVertsMacro(numVerts, ps2AllPipeData);
+        if (numVerts != header->numVerts)
+            ps2AllPipeData->meshInstance |= rxINSTANCEINPUTDATACHANGE;
+    }
+    MACRO_STOP;
     if (ps2AllPipeData->meshInstance & rxINSTANCEINPUTDATACHANGE)
         return TRUE;
     SkyMeshTestMeshIDMacro(ps2AllPipeData);
