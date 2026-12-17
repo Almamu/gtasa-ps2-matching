@@ -276,6 +276,20 @@ source: functions, loops and their headers, induction variables, strength reduct
 dumps the flow graph after every pass (`Dumping function X after IRO_RotateLoop` appears only for a loop it rotated,
 and a function with no `IRO pass loop` dump was skipped). The dumps run to tens of megabytes for a large unit.
 
+**Checking a function's optimiser state.** Two more scratch copies settle whether the IR optimiser should run on a
+function: with the two `mov byte [0x5b7f7d], 1` stores in 0x500ba0 made to store 0 (file offsets 0x10021a and
+0x100226, `c6 05 7d 7f 5b 00 01` → `... 00`) an `asm volatile` no longer turns it off, and with the store that clears
+the flag at each function's start made to store 1 (file offset 0xfffd4, `c6 05 7d 7f 5b 00 00` → `... 01`) it never
+runs. Compile the unit with each (`tools/build.py`'s `MWCC` pointed at the copy) and compare with the game: the right
+state is the one far closer (flipping it typically changes a few hundred instructions of a large function). Swept
+this way (2026-12-17), every unmatched Metrowerks function with a known address (main, MC.PM, INIT.PM) already has the
+game's state, and `tools/auto-match.py` run over every unit and overlay with either copy matches no function that the
+normal compiler doesn't; it loses 942 of main's matches with the optimiser forced on (functions with an inlined
+`asm volatile`, rightly off) and 3431 with it forced off. So a near miss whose loops or reloads look "unoptimised" is,
+for now, the rotation conditions or something local, not a missing or extra `CMaths` helper (Shop_FurnishAisles: the
+game's `i % 4` is computed once and its inner loops rotated, so the optimiser ran and only the outer loop failed
+rotation).
+
 ## ee-gcc 2.95 register allocation and scheduling
 
 RenderWare, the SDK-style drivers and the MPEG overlay are ee-gcc 2.95.3 (`compiler: ee-gcc2.95.3-136`). Its passes
