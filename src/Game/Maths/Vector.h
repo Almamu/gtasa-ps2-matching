@@ -120,6 +120,8 @@ inline CVector operator*(float f, const CVector &v)
 {
     return CVector(f * v.x, f * v.y, f * v.z);
 }
+// f * v, not CVector(v.x * f, ...): the game's out-of-line copy of this one (cheat.obj, 0x59EB40) is a `j` to
+// Collision.obj's copy of the one above (0x129BC0, f first in each product)
 inline CVector operator*(const CVector &v, float f)
 {
     return f * v;
