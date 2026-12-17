@@ -278,13 +278,15 @@ extern void SkyDMARemoveHandlers(void);
  * or a flip waits for its VSYNC, it dispatches the queued control entries in turn. A VIF/GIF pair (0x1121, 0x122)
  * waits for both paths to be idle and starts the two together with PATH3 masked; a VIF (0x1101) or GIF (0x102) entry
  * starts its transfer; 0x40/0x41 queue a flip, 0x42 releases packet references, 0x4F calls back and 0x7F links to
- * the next block of entries. Not matched yet (#1313): first draft (322 instructions to the game's 348). The flow,
- * the cases' order and the gate's MSKPATH3 qword hoisted out of the loop (0x0034D1C0) are the game's; the game also
- * hoists VIF1_FIFO, GIF_STAT and the DMA MADR addresses and keeps ~channel on the stack for the callback
- * (0x0034D1C8, 0x0034D200), saving the caller-saved registers around it (0x0034D5D4), and its PATH3 waits test once
- * before their loops (0x0034D34C, 0x0034D3B4) as an `if` around the `while` would. Spimdisasm flags the function as
- * handwritten for the `ei` alone: the rest is ee-gcc's (the caller-saves, the movz if-conversions), so it's C with
- * inline asm. */
+ * the next block of entries. Not matched yet (#1313): first draft (345 instructions to the game's 348). The flow,
+ * the cases' order, the gate's MSKPATH3 qword, VIF1_FIFO, GIF_STAT and the DMA addresses hoisted out of the loop and
+ * ~channel kept on the stack for the callback (0x0034D1C0-0x0034D200, with the unit's -fmove-all-movables) are the
+ * game's, and so are the PATH3 waits written as `for (;;) { if (...) break; }`: they test once before the loop
+ * (0x0034D34C, 0x0034D3B4), as a `while (...);` doesn't. Left: the paths-busy waits, which the game enters with a
+ * jump into the body and whose busy test it places above it (0x0034D2E8), the register allocation (the frame is 16
+ * bytes larger in the game) and the caller-saved registers saved around the callback (0x0034D5D4). Spimdisasm flags
+ * the function as handwritten for the `ei` alone: the rest is ee-gcc's (the caller-saves, the movz if-conversions),
+ * so it's C with inline asm. */
 RwInt32 rwDMAHandler(RwInt32 channel)
 {
     RwUInt32 savedGP = 0;
@@ -307,13 +309,16 @@ RwInt32 rwDMAHandler(RwInt32 channel)
 
                 do
                     rwDMAGetPathsBusy(busy);
-                while ((*GIF_STAT & GIF_STAT_APATH_M) || busy);
+                while (busy || (*GIF_STAT & GIF_STAT_APATH_M));
 
                 MAKE128(ltmp, 0L, 0x06008000L);
                 *VIF1_FIFO = ltmp;
                 rwDMASyncL();
-                while (!(*GIF_STAT & GIF_STAT_M3P_M))
-                    ;
+                for (;;)
+                {
+                    if (*GIF_STAT & GIF_STAT_M3P_M)
+                        break;
+                }
                 *GIF_MODE = GIF_MODE_IMT_M;
                 *D2_TADR = rwDMADispatchPtr[3];
                 *D2_QWC = 0;
@@ -321,8 +326,11 @@ RwInt32 rwDMAHandler(RwInt32 channel)
                 *D1_TADR = rwDMADispatchPtr[1];
                 *D1_QWC = 0;
                 rwDMASyncL();
-                while (!(*GIF_STAT & GIF_STAT_FQC_M))
-                    ;
+                for (;;)
+                {
+                    if (*GIF_STAT & GIF_STAT_FQC_M)
+                        break;
+                }
                 *D1_CHCR = 0x145;
                 rwDMADispatchPtr += 2;
                 rwDMADispatching += 2;
@@ -334,7 +342,7 @@ RwInt32 rwDMAHandler(RwInt32 channel)
 
                 do
                     rwDMAGetPathsBusy(busy);
-                while ((*GIF_STAT & GIF_STAT_APATH_M) || busy);
+                while (busy || (*GIF_STAT & GIF_STAT_APATH_M));
 
                 *GIF_MODE = 0;
                 if (rwDMADispatchPtr[0] & 0x300)
@@ -694,8 +702,9 @@ void func_0034DF88(void *addr, RwUInt32 cmd)
     }
 }
 
-/* Queues a VIF/GIF control entry pair. Draft: near-miss (12 lines): the last packet's entry as in func_0034DF88, the
- * new control block's stores (0x0034E284: both limits before the link entry) and the copy wait's loop: six nops
+/* Queues a VIF/GIF control entry pair. Draft: near-miss (114 instructions to the game's 116, 22 lines): the last
+ * packet's entry as in func_0034DF88, the new control block's stores (0x0034E284: both limits before the link entry,
+ * the entries' stores ordered as func_0034E968's note works out) and the copy wait's loop: six nops
  * before the bc0f in the game (0x0034E164-0x0034E17C), five in every other copy of the wait. ee-as (2.9-ee-991111b)
  * pads a backward branch's loop to five words before the branch, counting the bytes between the label and the
  * branch; it never sees an address, and the whole unit assembled as one .text at any of 2100 offsets still gives
@@ -817,10 +826,10 @@ void _rwDMAReqFlip(void *buffers, RwUInt8 frame)
  * pointed here. The size is counted with the tag's quadword and the retry passes it back without (0x0034E948): a
  * tail call. The space found, its aligned top and the packet's start are kept apart as the game's registers are
  * (0x0034E8D8, as func_0034E968's).
- * Not matched yet (#1313): first draft (315 instructions to the game's 320); the flow is the game's, the
- * register allocation isn't (the type stays in $t0, the size is copied to $t2 per block, 0x0034E4B8: gcse's PRE
- * inserts count << 4 at the end of both arms of the 0x102 test, where the game computes it in each block and copies
- * it to $t2 for the later use), nor the order of the new control block's stores (0x0034E8B0). */
+ * Not matched yet (#1313): 320 instructions as the game's, 258 in place. The arms compute count << 4 themselves and
+ * copy it to the PRE register ($t2) for their later uses as the game does (see the final test). Left: the D_0066C274
+ * arm's start in $t2 (the game reuses $v1, 0x0034E834) and the new control block's stores, as in func_0034E968, and
+ * the final test's form. */
 RwBool func_0034E468(RwUInt32 count)
 {
     RwUInt32 free;
@@ -908,7 +917,11 @@ RwBool func_0034E468(RwUInt32 count)
             return TRUE;
         }
     }
-    if (D_0066C2B0 < (count << 4) + 0x130)
+    // TODO(#1520): the game computes (count << 4) + 0x130 here (0x0034E930). Written so, count << 4 is anticipated on
+    // every path from the 0x102 test, and gcse's PRE inserts it at the end of the test's block and of the arm's
+    // compare (`PRE/HOIST: end of bb 2` in the -dG dump), so the D_0066C274 arm reuses it instead of computing it
+    // itself and copying it to $t2 as the game does (0x0034E604); this form keeps the expression off that path.
+    if (D_0066C2B0 < ((count + 0x13) << 4))
         return FALSE;
     func_0034DD70();
     return func_0034E468(count - 1);
@@ -925,12 +938,17 @@ RwBool func_0034E468(RwUInt32 count)
  * The space found is a variable of its own, aligned into start: the game keeps the two in $a1 and $a0 (0x0034ED78),
  * and the new control block's arm reads it back from D_0066C2C4, which puts the link pointer in $a3 and the block's
  * end in $a2 as the game has them (0x0034ED44).
- * Not matched yet (#1313): 9 lines of 302 differ (was 15): the link entry's 0x7F is still loaded first (the game
- * loads it after two stores, 0x0034ED4C) and the space found isn't given the block's register. Its store may alias
- * D_0066C2C4's (both RwUInt32), and a memory output dependence costs 1 in ee-gcc's priorities (the .sched dump's
- * `prio` column with -fsched-verbose-9): the game's order fits a link store that doesn't alias D_0066C2C4, but an
- * enum-typed command there loses func_0034DF88 (4 lines to 51); func_0034E468 and func_0034E100 differ there the
- * same way. */
+ * Not matched yet (#1313): 9 lines of 302 differ: the link entry's 0x7F is still loaded first (the game loads it
+ * after two stores, 0x0034ED4C) and the space found isn't given the block's register. All 120 orders of the arm's
+ * five stores (times free = D_0066C2C4 or block + 0x80) were compiled: none gets below 9 lines. The game's order
+ * (ctrl[1], rwDMABufCtrlPtr, D_0066C2C8, ctrl[0], D_0066C2C4: the source's natural one) is what sched1 makes when the
+ * two entry stores conflict with the two pointer globals' stores as well as with D_0066C2C4's, i.e. when the
+ * entries' stores are in alias set 0 or the globals are integers: with the entries written through a union
+ * ({RwUInt32; void *}) and the block's end in a variable of its own (computed before rwDMABufCtrlPtr's store, so the
+ * block dies there), sched1's output is the game's insn for insn. The allocation then isn't (the block in $v1, not
+ * $a1: in the game something in $v1 overlaps it, the 0x7F's load before rwDMABufCtrlPtr's store in sched1, moved
+ * after it by sched2), 17 lines; the control entries' real type isn't known (func_0034E468 and func_0034E100 have
+ * the same arm and differ there the same way). */
 RwBool func_0034E968(RwUInt32 flags, RwUInt32 count)
 {
     RwUInt32 free;

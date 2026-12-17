@@ -1542,7 +1542,7 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * level's base block and buffer width (MIPTBP), the texel offset of the levels that share a buffer with the one before,
  * the palette's block and the texture's size in words. Levels too small for a page are packed beside or below the
  * last one, or in the space left beside earlier ones.
- * TODO(#1121): draft, the same flow (368/1215 in place, opcodes 1151 in sequence; 1223 instructions, with the unit's
+ * TODO(#1121): draft, the same flow (368/1215 in place, opcodes 1152 in sequence; 1223 instructions, with the unit's
  * -fmove-all-movables, which gives the frame's size and its first 368 instructions). Left: register allocation
  * (the level count in $t4, the level index's byte offset in $fp, the first loop's free-slot count in $fp and the
  * free-space column pointer and (u_long)(pageWidth >> 6) on the stack, other spill slots), so the narrow
@@ -2023,7 +2023,7 @@ extern void func_00366E28(RwRaster *raster);
 /* rwSTANDARDRASTERCREATE (name inferred): lays a texture out in GS memory (TEX0, MIPTBP1/2, the palette's block) and
  * builds its upload's DMA packets in front of the pixels (or allocates plain memory for a version 0/1 stream's or a
  * too large texture); camera, Z buffer and normal rasters only get their sizes.
- * TODO(#1121): draft, the same flow (opcodes 1612 of 1743 in sequence; 1734 instructions). Left: register allocation
+ * TODO(#1121): draft, the same flow (opcodes 1636 of 1743 in sequence; 1736 instructions). Left: register allocation
  * (the mip loop's height and row size in $a3/$a2, the level in $t6), the mip arrays' zeroing order (0x00353A80), the
  * MIPTBP words built one after the other (0x00353DA0), the packet loop keeping a second tag pointer in $t3 and
  * 0xFFFEFFFE hoisted instead of the PSMT8/PSMT4 numbers, clutPos read back from the stack (0x00354CA4), the palette's
@@ -3762,7 +3762,7 @@ extern RwInt32 D_0066C328;
 /* The device's open (rwDEVICESYSTEMOPEN; name unknown): makes COP2 usable, builds the fog tables' packets (linear,
  * exponential and exponential squared, and one with no fog) and selects the default video mode (88) and the linear
  * fog.
- * Draft (132 of 188 instructions in place): the loop and the tail are the game's. Left: the registers of the
+ * Draft (131 of 188 instructions in place): the loop and the tail are the game's. Left: the registers of the
  * packets' header stores (the game has the linear table's address in $a0, 0x00357E68) and so the order the loop's
  * six table pointers are hoisted in (0x00357EF4). */
 RwBool func_00357E08(void)
@@ -3870,6 +3870,12 @@ typedef struct SkyDisplayPad
 #define SKYDISPLAYFRAME(_dispfb) \
     (((_dispfb).PSM << 24) | ((D_0082A3D0.displayWidth >> 6) << 16) | (_dispfb).FBP)
 
+/* Builds the four packets that copy a frame buffer to the display buffers (name invented; the device's start calls
+ * it, 0x0035992C): FRAME, XYOFFSET, SCISSOR, TEST, ZBUF, DTHE and CLAMP, the frame buffer as the texture and a
+ * sprite scaled from the frame to the display size, per frame and field.
+ * Not matched yet (#1487): draft, the same flow (451 instructions to the game's 456, opcodes 352 in sequence). Left:
+ * the frame (the game's is 16 bytes larger, 0x130), the register allocation (buffers in $s2, the game's saved
+ * registers in another order) and one test's sense (the game's beqz at 0x003586B0). */
 void func_003581E8(SkyDisplayBuffers *buffers)
 {
     RwInt32 i;
@@ -4519,9 +4525,8 @@ extern RwBool DestroyGalleryRasters(void);
  * haifa-sched.c's rank_for_schedule compares (priority, the class of dependence on the insn just scheduled, the
  * number of insns depending on each), so the earlier in sched1's output goes first: sched1 sets the result before
  * the copy (it depends on nothing there), the store has to wait for it. In detail (the .sched2 dump): both depend
- * on the copy's second half, the constant by an output dependence on $v1, the store by an anti one, and
- * mips_adjust_cost makes those cost 0, so both are class 2 (class 3 needs a cost of 1), with one dependent each (the
- * jump). In sched1 the constant only waits for the call (sched_analyze_1 makes a set of a pseudo that crosses no call
+ * on the copy's second half, the constant by an output dependence on $v1, the store by an anti one; those cost 1
+ * (insn_cost raises the target's lower cost to 1), so both are class 3, with one dependent each (the jump). In sched1 the constant only waits for the call (sched_analyze_1 makes a set of a pseudo that crosses no call
  * anti-dependent on the last call, "don't let it cross a call"), so it is ready with the copy at t = 2 and issued in
  * that cycle, while the store is only freed by the copy (the copy's BLKmode memory conflicts with every store) and
  * waits for t = 3. Whatever the statements' order, the game's needs the constant to depend on the store (a barrier

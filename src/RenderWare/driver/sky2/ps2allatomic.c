@@ -1359,7 +1359,7 @@ extern const SkyAtomicIndexTable D_0064F990;
 /* The atomic material pipelines' instance callback (SkyMaterialInstance's for atomics): expands the mesh's vertices
  * into the batches of each cluster the node uploads, the interpolation's second morph target into the morph clusters.
  * Name invented.
- * TODO(#1121): draft after the world sector's (ps2allmaterial.c's func_00396018), the same flow (opcodes 949 of 1034
+ * TODO(#1121): draft after the world sector's (ps2allmaterial.c's func_00396018), the same flow (opcodes 952 of 1034
  * in sequence; 1037 instructions). Left: register allocation (as the world sector's: the game spills numVerts and
  * reloads it in each cluster, 0x00392E30, and keeps the batch size in $s2) and the scheduling it moves. */
 RwBool func_00392DF0(RxPS2AllPipeData *ps2AllPipeData)

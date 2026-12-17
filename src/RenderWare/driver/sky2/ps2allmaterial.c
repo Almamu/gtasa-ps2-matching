@@ -1248,7 +1248,7 @@ static const struct
 
 /* The world sector material pipelines' instance callback (SkyMaterialInstance's for sectors): expands the mesh's
  * vertices into the batches of each cluster the node uploads. Name invented.
- * TODO(#1121): near-miss (647 instructions to the original's 648, the same flow). Left: register allocation. The
+ * TODO(#1121): near-miss (647 instructions as the original's, 256 in place, the same flow). Left: register allocation. The
  * game keeps the walk's state and the `state * 2` temporary in different registers ($t5, $a0 at 0x003961A0), so
  * it runs out of registers for numVerts, which it spills next to the world (0x00396064) and reloads in each
  * cluster; here both share $a1 and numVerts stays in $t9, which moves most other registers. Declaring state, vertex

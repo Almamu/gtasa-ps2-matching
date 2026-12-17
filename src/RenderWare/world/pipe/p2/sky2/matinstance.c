@@ -833,7 +833,7 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
  * The zero quadword after each opaque cluster is made once at the function's start (0x0038F524).
  * The unpack formats' switch has V4_32 as a case of its own (0x0038F6D8: the game's compare tree splits at V3_32, which
  * takes seven case values; V4_32 jumps to the default, so its test goes).
- * TODO(#1121): draft, the same flow (opcodes 358 of 496 in sequence; 498 instructions). Left: the game keeps that
+ * TODO(#1121): draft, the same flow (opcodes 357 of 496 in sequence; 498 instructions). Left: the game keeps that
  * zero quadword in $t9 where the global allocator spills it here (a 208 byte frame to the game's 192); register
  * allocation from there (the game spills matPvtData, keeps ps2AllPipeData in $fp) and the tails gcc cross-jumps
  * between the opaque cases. */

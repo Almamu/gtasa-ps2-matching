@@ -797,7 +797,7 @@ extern "C" void *func_0034EF80(RwUInt32 size, RwUInt32 flags);
 // Builds the DMA chain that uploads a width by height image of the given depth from address (name invented): the
 // buffer is RenderWare's memory when it is kept (persistent), or the DMA's own for this frame, sized for the transfers
 // of at most 0x7FEE quadwords the image takes; the chain is func_00369AC8's.
-// TODO(#1109): draft (158 instructions, this 154): the allocation, then func_00369AC8 inlined (-O3), which brings
+// TODO(#1109): draft (158 instructions, this 155): the allocation, then func_00369AC8 inlined (-O3), which brings
 // that function's differences (the game keeps persistent in $s5 to the end, 0x00366BD4, and the aligned buffer in
 // $s4).
 extern "C" void *func_00366BB0(RwUInt32 width, RwUInt32 height, RwUInt32 address, RwUInt32 depth, RwUInt8 persistent)
@@ -1024,7 +1024,7 @@ typedef union
 // by level through upload chains (kept with the raster when its pixels are, func_00366BB0) or copied row by row
 // (name invented). The copy loops are unrolled (-funroll-loops, 0x00367668); the palette's copies load their
 // quadwords before storing them (0x00367860).
-// TODO(#1121): draft (579 instructions to the original's 580, the same flow; opcodes 502 in sequence, with the unit's
+// TODO(#1121): draft (579 instructions to the original's 580, the same flow; opcodes 501 in sequence, with the unit's
 // -fmove-all-movables). Left: register allocation: the game keeps the raster in $fp and the levels' upload chain
 // pointers on the stack (0x00367AF0), ours spills the raster; the prebuilt chain's loop schedule (the game keeps its
 // pointer increments and the unrolled loop's counter after the copies, 0x003676B8).
@@ -1216,7 +1216,11 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
             else
             {
                 // An unaligned level isn't uploaded: the game still tests for a swizzled PSMT8 level (0x00367D1C).
-                // TODO(#1502): an empty if reproduces the leftover test; the original's body compiled away.
+                // TODO(#1502): the game keeps the flags test's branch and the PSM's computation, with 0x13 loaded
+                // into $a0, but not the compare's branch: a body that only went dead in flow (after cse2's jump
+                // pass), the branch then deleted by jump2 without its computation. An empty if loses all of it
+                // (cse2's jump pass), dead assignments here (width >>= 1; basePointer >>= 1;) keep the flags test
+                // only (jump2's delete_computation takes the PSM too) and one alone is if-converted away.
                 if ((ext->flags & 2) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT8)
                 {
                 }
@@ -1264,7 +1268,7 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
 
 // Uploads a cached raster's palette again, through the end of the DMA chain the raster brings, after it was
 // unlocked (SkyRasterUnlockPalette, 0x0035B4B8), and sends TEX0 again if the raster is the one set (name invented).
-// Not matched yet (#1109): first draft, the flow only (229 instructions to the game's 236). Left: the early returns'
+// Not matched yet (#1109): first draft, the flow only (229 instructions to the game's 235). Left: the early returns'
 // layout (the game's first failure is a block of its own the flags test branches back to, 0x00368648); the game keeps
 // the copies strictly in order, its loads of the palette size and pointer after the fourth quadword's store
 // (0x003686F4), and keeps %hi(D_00601180) in $s3 (0x00368774).

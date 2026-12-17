@@ -369,23 +369,28 @@ last pass left before the branch.
 
 **Scheduling** (`.sched`/`.sched2`, `;; Ready list (t = N)`, best candidate printed last):
 
-- An insn's priority is its longest latency path to the end of the block: a load costs 2, an ALU op 1, and an **anti
-  or output dependence costs 0** (mips_adjust_cost). Stores and the block's last jump are leaves, so all the stores of a
-  block usually tie, and so do the constants they store.
+- An insn's priority is its longest latency path to the end of the block: a load (or a store, to a later load) costs
+  2, an ALU op 1, and an **anti or output dependence costs 1** whatever the producer: the target's ADJUST_COST lowers
+  it, and haifa-sched.c's insn_cost raises anything below 1 back to 1 (`-fsched-verbose-9`'s prio column: a load
+  whose only successor is an anti-dependent store has the store's priority + 1). Stores and the block's last jump are
+  leaves, so all the stores of a block usually tie, and so do the constants they store.
 - Ties go, in order, to: (sched1 only) the insn that **frees more registers**, counting the registers it sets minus
   those that die in it (`p + 8` whose p dies there beats `p + 0x78` whose p lives on, and a store whose value dies beats
-  both: badma.c's func_0034DF88, 0x0034E0C8); the insn independent of (or 1 cycle after) the last one scheduled, then
-  one only anti or output dependent on it, before one data dependent on it; the insn **more later insns depend on**;
+  both: badma.c's func_0034DF88, 0x0034E0C8); the insn independent of the last one scheduled or dependent on it at a
+  cost of 1 (an ALU op's result, any anti or output dependence), before one data dependent on a slower one (a load's
+  result); the insn **more later insns depend on**;
   then the **earlier insn in the pass's input order** (its luid; haifa-sched.c's rank_for_schedule). For sched1 that
   is the RTL's order, i.e. the source's; for sched2 it is sched1's output, so two insns that only become ready
   together after reload keep sched1's order (basky.c's SkySystem, 0x00359B50). Two insns issue per cycle (one
   memory, ALU on two units) and they're emitted in the order picked; the list is sorted once per cycle, so an insn
   freed by one picked this cycle waits for the next.
-- The dependence classes: an anti or output dependence costs 0, so an insn only anti or output dependent on the last
-  one scheduled is class 2, not 3 (class 3 needs no dependence or a cost of exactly 1). A set of a pseudo that crosses
-  no call is anti dependent on the block's last call (sched_analyze_1: "don't let it cross a call"), so a constant
-  set after a call becomes ready with the call's other successors, in the cycle after it, while a store waiting for a
-  block copy only becomes ready after the copy: SkySystem's result constant always precedes its store in sched1.
+- The dependence classes (rank_for_schedule): class 3 is no dependence on the last insn scheduled or one costing
+  exactly 1, so an insn only anti or output dependent on it is class 3 like an independent one (class 2, an anti or
+  output dependence costing more, doesn't occur), and only a data dependence on a slower insn (a load) is class 1. A
+  set of a pseudo that crosses no call is anti dependent on the block's last call (sched_analyze_1: "don't let it
+  cross a call"), so a constant set after a call becomes ready with the call's other successors, in the cycle after
+  it, while a store waiting for a block copy only becomes ready after the copy: SkySystem's result constant always
+  precedes its store in sched1.
 - Memory dependences decide which stores can pass each other: stores through **the same base register at different
   offsets** are independent, stores through **different base registers** (`p[1]` and `(p + 2)[1]` once `p + 2` is a
   register of its own) are kept in source order, and with `-fstrict-aliasing` stores of different types (an `int` and a
