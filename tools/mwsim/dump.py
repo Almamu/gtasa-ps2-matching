@@ -45,6 +45,7 @@ class Function:
     name: str
     rounds: list = field(default_factory=list)
     after: list | None = None      # the code with the final registers (gdb_dump's "after"), if dumped
+    sched: dict = field(default_factory=dict)   # 'before'/'after' the first scheduling pass: the code, if dumped
 
     def last_rounds(self):
         """class -> its last round, the one whose colours the code got"""
@@ -128,10 +129,12 @@ def compile_dump(unit, func='', out=None, obj=None, source=None, pcode=True, exa
            'MWSIM_EXACT': '1' if exact else ''}
     proc = subprocess.run([gdb_path(), '-nx', '--batch', '-x', str(GDB_SCRIPT), '--args', *command, *extra,
                            '-o', str(obj), src], cwd=ROOT, env=env, capture_output=True, text=True)
-    errors = [line for line in (proc.stdout + proc.stderr).splitlines()
-              if re.search(r'\b(Error|Traceback|Exception)\b|rror:', line)]
+    lines = (proc.stdout + proc.stderr).splitlines()
+    errors = [line for line in lines if re.search(r'\b(Error|Traceback|Exception)\b|rror:', line)]
+    if errors:   # the compiler's messages in full: the file, the line and the text around each caret
+        errors = [line for line in lines if line.startswith('#') or re.search(r'Traceback|Exception', line)] or errors
     if errors or not obj.exists():
-        raise RuntimeError(f"{src}: compile under gdb failed\n" + '\n'.join(errors[:30]))
+        raise RuntimeError(f"{src}: compile under gdb failed\n" + '\n'.join(errors[:60]))
     return out, obj
 
 
@@ -155,6 +158,8 @@ def load(path):
                 pending.result = r
             elif ev == 'after':
                 cur.after = r['pcode']
+            elif ev == 'sched':
+                cur.sched[r['when']] = r['pcode']
     return funcs
 
 
@@ -175,11 +180,24 @@ def function_dump(name, src=None, target=None, source=None, pcode=True):
     units = [find_unit(src, target)] if src else units_defining(name, target)
     if not units:
         raise SystemExit(f'{name}: no Metrowerks unit mentions it (give --src)')
+    if source and not src:
+        # a copy of a unit's source: the units whose source starts as the copy does first
+        text = Path(source).read_text(errors='replace')
+        units.sort(key=lambda u: not text.startswith((ROOT / u.src).read_text(errors='replace')[:200]))
+    failed = None
     for unit in units:
-        out, obj = compile_dump(unit, link_filter(name), source=source, pcode=pcode)
+        try:
+            out, obj = compile_dump(unit, link_filter(name), source=source, pcode=pcode)
+        except RuntimeError as e:   # another unit's copy (its folder's headers aren't found from this one): next
+            if not source or src:
+                raise
+            failed = failed or e
+            continue
         func = pick(load(out), name)
         if func:
             return unit, func, obj
+    if failed:
+        raise failed
     raise SystemExit(f'{name}: not compiled in ' + ', '.join(u.src for u in units))
 
 

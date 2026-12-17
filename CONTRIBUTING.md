@@ -317,12 +317,19 @@ every register class and checks them against the compiler's (`tools/mwsim/__init
     python tools/mwcc-regalloc.py ProcessColModels --class 0 --round 1 --drop-edge 912,8 --values 242,243,244
                                                              # what if v912 didn't interfere with $t0 (8)
     python tools/mwcc-regalloc.py AddPed --file build/try/Population.cpp     # a variant, the unit's flags
+    python tools/mwcc-regalloc.py AddPed --numbering --class 0          # the values in number order, each with its line
+    python tools/mwcc-regalloc.py HydraulicControl --schedule --lines 857   # generation order -> first schedule's order
     python tools/mwcc-regalloc.py --all                      # every Metrowerks unit: every round replayed exactly?
 
 Values are named by the local they hold (`pPed`), the IR optimiser's temporary (`@14226`) or where they're first
-defined (`B3.4 lw`: block 3, instruction 4 of `--listing`). `--game` aligns our code with the game's and gives each
-value the game's register where ours has it; `--edge`/`--drop-edge`/`--cost` replay a changed graph and list the
-values that move.
+defined (`B3.4 lw L576`: block 3, instruction 4 of `--listing`, from source line 576; every instruction carries the
+line of the statement it came from, an inlined call's code the caller's). `--game` aligns our code with the game's and
+gives each value the game's register where ours has it; `--numbering` lists the values in creation order (named
+locals, then `@` temporaries, then the rest as code generation reaches them) with the line each came from, which is
+the first thing to read when two values' registers are swapped; `--schedule` prints each block in code generation
+order (read just before the first scheduling pass) with where that pass put every instruction, which separates a
+generation-order difference from a scheduler choice; `--edge`/`--drop-edge`/`--cost` replay a changed graph and list
+the values that move. A variant given with `--file` is compiled as the unit whose source it starts like.
 
 The replay gives the compiler's own pushes and colours for every class and round, spill rounds included, of every
 Metrowerks unit (all 416 units of the nine targets: 18215 colourings, 317 of them after a spill, 17133 in main;
@@ -362,6 +369,24 @@ Metrowerks unit (all 416 units of the nine targets: 18215 colourings, 317 of the
   two `<< 16` subexpressions the other way round from the game. RemoveLocTris's two are values of the same sweep, so
   the game's pointer was numbered above the optimiser's offset; one pLocTri for both blocks, a reference to the
   array's element or the element written out each time don't do it (2026-12-17).
+- **`@` temporaries are numbered in `@` order, the front end's before the IR optimiser's**: an inline's local (or
+  parameter) becomes one of the front end's, so moving a value into an inline can't number it above an optimiser
+  temporary (RemoveLocTris with the first block in an inline taking the pointer: the pointer `@4029`, the offset
+  still `@4179`), and with the optimiser on a dead first assignment (`pLocTri = NULL;` before the loop) is removed
+  rather than giving the variable a first live range of its own. Two common subexpressions can come from different
+  optimiser sweeps over the blocks: UnderWaterRipple's last row has `(y * 16 + 8) << 16` as `@10804` and
+  `(y * 16) << 16` as `@10840`, with B0-B13's temporaries in between, so brackets and operand order there change
+  nothing (the game has them the other way round; 2026-12-17).
+- **A float constant written at each use is materialised once per block, numbered at its first use**; a non-const
+  local holding it is one long-lived value instead (CWeaponEffects::Render's 0.8f as `float fScale`: 32 neighbours,
+  a late sweep, `$f0`), and a `const float` local is folded back into the literal. In that function the game's registers need
+  0.8f numbered before `triPts[0]`'s `+=` loads that precede its first use, which neither gives (2026-12-17).
+- **The first scheduling pass parks an out-of-line call's argument moves wherever an integer slot is free**: they
+  have no predecessors and a height of 1, so in a block whose length is set by the unpipelined FPU they issue early.
+  HydraulicControl's last two wheel loops generate `dmove $a3, $zero` (GetWheelPosn's `false`) last, `--schedule`
+  shows it issued ahead of the line pointer's `addu`, which then can't have `$a3` as in the game; computing the
+  fNewUpper/fNewLength pair after the line pointer instead moves the pair's `sub.s` but breaks the other loops'
+  operand orders (2026-12-17).
 
 ## Metrowerks instruction scheduling
 

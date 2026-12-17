@@ -21,6 +21,9 @@ Where things are (Coloring.c and its callers):
               each: build the interference graph and coalesce (0x4bc7b0), simplify (0x4c4480), select (0x4c47f0,
               its argument the stack: the node last pushed, linked through +0), then rewrite the operands with the
               colours (0x4c4970) or, if something spilled, insert spill code (0x517580) and go round again
+    0x436e39  in 0x436b50, the first scheduling pass (0x4c4440, every block; 0x4c4430 sets the machine model up):
+              the code before it is in code generation order (after the back end's CSE, loop-invariant motion and
+              coalescing), 0x436e3e is after it
     0x436eb0  in 0x436b50 after the allocation: the code with physical registers
 
     u32[0x5b6348 + 4c]  a class's number of physical registers (virtual ones follow them up to u32[0x5b6880 + 4c])
@@ -41,7 +44,8 @@ Where things are (Coloring.c and its callers):
               at +4 and the higher one's at +8
 
     u32[0x5b639c]  the code: blocks linked through +0, with the weight at +0x28 and the first instruction at +0x14;
-        instructions linked through +0, flags at +0xc, opcode at +0x28 (its name *u32[0x5a8488 + 0x2c op]), operand
+        instructions linked through +0, flags at +0xc, the source line of the statement it came from at +0x20
+        (an inlined call's code carries the caller's line; 0xffffffff for code the back end adds), opcode at +0x28 (its name *u32[0x5a8488 + 0x2c op]), operand
         count at +0x2a, operands from +0x3c, 0x16 bytes each: kind byte (0 a register, 2 an immediate), class byte,
         flags halfword (1 use, 2 definition, 0x10/0x40 the cost flags above), the register number (s16) at +4
 
@@ -53,6 +57,7 @@ Records written (one JSON object per line):
     {"ev": "select", "cls", "order": the stack, popped first first, "costs": {n: [cost, flags, degree]}}
         at select: the push order and the spill costs simplify computed
     {"ev": "result", "cls", "ok": false if this round spilled, "regs": {n: [colour, flags]}, "saved_used"}
+    {"ev": "sched", "when": "before"/"after", "pcode": blocks}   the first scheduling pass's input and output
     {"ev": "after", "pcode": blocks}   the code with the final registers
 """
 import json
@@ -176,7 +181,8 @@ def pcode():
                     kind, oc, of = struct.unpack_from('<BBH', ob, k * OPERAND_SIZE)
                     val = struct.unpack_from('<h', ob, k * OPERAND_SIZE + 4)[0]
                     ops.append([kind, oc, of, val])
-            ins.append(dict(a=i, op=opname(op), f=struct.unpack_from('<I', ib, 0xc)[0], ops=ops))
+            ins.append(dict(a=i, op=opname(op), f=struct.unpack_from('<I', ib, 0xc)[0],
+                            ln=struct.unpack_from('<I', ib, 0x20)[0], ops=ops))
             i = u32(i)
         blocks.append(dict(a=b, w=u32(b + 0x28), ins=ins))
         b = u32(b)
@@ -264,6 +270,18 @@ class AfterAllocation(gdb.Breakpoint):
         return False
 
 
+class Schedule(gdb.Breakpoint):
+    """the code before and after the first scheduling pass (both have virtual registers)"""
+    def __init__(self, spec, when):
+        super().__init__(spec, internal=True)
+        self.when = when
+
+    def stop(self):
+        if state['on'] and PCODE:
+            emit(dict(ev='sched', when=self.when, pcode=pcode()))
+        return False
+
+
 class FirstFunction(gdb.Breakpoint):
     """the hardware breakpoint that waits for the image to be mapped, then sets the others"""
     def stop(self):
@@ -275,12 +293,17 @@ class FirstFunction(gdb.Breakpoint):
             Result('*0x4c4970', True)
             Result('*0x517580', False)
             AfterAllocation('*0x436eb0', internal=True)
+            Schedule('*0x436e39', 'before')
+            Schedule('*0x436e3e', 'after')
             FunctionStart.stop(self)   # this stop is the first function's
         return False
 
 
 gdb.execute('set pagination off')
 gdb.execute('set startup-with-shell off')
+# gdb decodes the compiler's 32-bit code as 64-bit when it steps over a breakpoint out of line (a `call` or an absolute
+# address becomes RIP-relative and the compile crashes): step over in place
+gdb.execute('set displaced-stepping off')
 gdb.execute('handle SIGSEGV nostop noprint pass')
 gdb.execute('handle SIGUSR1 nostop noprint pass')
 gdb.execute('starti')

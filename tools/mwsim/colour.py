@@ -209,18 +209,20 @@ class Replay:
                     for kind, oc, of, val in i['ops']:
                         if kind == 0 and oc == self.c and val in self.nodes:
                             out.setdefault(val, []).append(
-                                (bi, ii, i['op'], ('d' if of & 2 else '') + ('u' if of & 1 else '')))
+                                (bi, ii, i['op'], ('d' if of & 2 else '') + ('u' if of & 1 else ''), i.get('ln')))
             self._occ = out
         return self._occ
 
     def describe(self, n):
-        """`pPed [12 refs, first B3.4 lw]`: the local's name if it is one, and where the value is defined first"""
+        """`pPed [12 refs, first B3.4 lw L576]`: the local's name if it is one, and where the value is defined first
+        (and the line of the statement that instruction came from: an inline's code has its caller's)"""
         d = self.nodes[n]
         s = d['name'] or ''
         occ = self.occurrences().get(n)
         if occ:
             first = next((o for o in occ if 'd' in o[3]), occ[0])
-            s += f" [{len(occ)} refs, first B{first[0]}.{first[1]} {first[2]}]"
+            line = f" L{first[4]}" if first[4] and first[4] < 0x10000000 else ''
+            s += f" [{len(occ)} refs, first B{first[0]}.{first[1]} {first[2]}{line}]"
         return s.strip()
 
     def neighbour_text(self, m):
