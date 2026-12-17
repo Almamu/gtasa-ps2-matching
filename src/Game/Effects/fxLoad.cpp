@@ -588,7 +588,10 @@ void FxInterpInfoFloat_c::Load(s_native fileId)
 
 // The three fixed-point loaders (0x89B470, 0x89B6B0, 0x89B8F0 in INIT.PM) are 140 of 143 instructions each: the
 // game loads a key's float into $f1 and its scale into $f0 and multiplies into the scale's register, where this
-// takes them the other way round (the times' conversion just before comes out right)
+// takes them the other way round (the times' conversion just before comes out right). The game numbers the key's
+// value before the scale, where floatVar's load is generated at its use, after the constant (CONTRIBUTING.md, register
+// allocation); an inline converter (by value, reference or pointer), a copy in a local, separate variables, the
+// constant first, a static const scale and the unsigned casts all keep that order
 void FxInterpInfoU255_c::Load(s_native fileId)
 {
     char lineBuff[FX_LINE_LENGTH];

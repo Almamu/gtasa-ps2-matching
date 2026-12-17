@@ -156,6 +156,18 @@ moves a number:
   float *p) { return *p; }`) is likewise numbered inside the inline, before the caller's constant.
 - **A float constant operand of `*` or `+` is put first** when the source is parsed (`x * 256.0f` is `mul.s fd, const,
   x`), but not when it only becomes a constant through an inline's parameter (`Mul(x, 256.0f)` keeps x first).
+- **The operand needing more registers is generated first**, so moving part of an expression into a local reorders
+  it: in `g = (g & ~0xFFFF) | ((a | b | c) & 0xFFFF);` the right side is worked out first and g's load and the mask
+  come after it; with `t = a | b | c;` ahead and `(t & 0xFFFF)` on the right, the left side is (PC_GrassRenderer.cpp's
+  func_0048BD10, as PS2WaterSetup.cpp's alphaTest).
+- **A named local's load stays where it's used, inlines included**: for a local `x` (address taken, say by sscanf),
+  `Get(&x) * 256.0f`, `Id(x) * 256.0f` and an inline taking `const float &` all load x after the constant. Only a load
+  the compiler doesn't tie to the variable (a member function through a cast pointer, `((Box *)&x)->Get()`) is
+  numbered inside the inline, and a register copy (`float v = x;`) is folded back into the load unless a store comes
+  between the two.
+- **`v = v * c` and `v *= c` keep v first** (no constant-first reordering), and assigning to an inline's parameter
+  makes it a variable numbered at the call: `inline int F(float f) { f *= 256.0f; return (int)f; }` numbers f before
+  the constant and gives `mul.s $f1, $f1, $f0`.
 - **In a function returning `void`, `$v0` counts as live from its last call (or its entry) to the return**, so no
   value there gets it: a void leaf function's temporaries start at `$v1`. A function returning a float or a value
   doesn't have this.

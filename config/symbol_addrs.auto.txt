@@ -7650,6 +7650,7 @@ Release__12CPlantLocTriFv = 0x0048B610; // type:func
 AddEntry__17CPlantColEntEntryFP7CEntity = 0x0048B710; // type:func
 ReleaseEntry__17CPlantColEntEntryFv = 0x0048B880; // type:func
 func_0048BA10 = 0x0048BA10; // type:func
+func_0048BD10 = 0x0048BD10; // type:func
 GrassAtomicSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag = 0x0048C470; // type:func
 SetGlobalCameraPos__14CGrassRendererFRC7CVector = 0x0048C810; // type:func
 SetGlobalWindBending__14CGrassRendererFf = 0x0048C860; // type:func

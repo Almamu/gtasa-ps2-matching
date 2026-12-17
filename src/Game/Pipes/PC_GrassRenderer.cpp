@@ -240,8 +240,7 @@ extern "C" RwBool func_0048BA10(void *pData, void **ppClusters)
 
 // The grass material pipeline's bridge callback (the overlay's plant pipeline setup sets it as callback 4): the
 // grass's own constants when there are plant models, then RenderWare's default bridge (PS2BuildingBridge.h) with an
-// alpha test of its own and the VU1 code gGrassTextureIndex picks. Real name unknown. Not matched yet (464 of 471):
-// in the alpha test, skyTest_1's load and the atst or's result have other registers (0x0048BE88, 0x0048BEA4)
+// alpha test of its own and the VU1 code gGrassTextureIndex picks. Real name unknown
 extern "C" RwBool func_0048BD10(RxPS2AllPipeData *pData)
 {
     if (gGrassPlantModels)
@@ -256,8 +255,10 @@ extern "C" RwBool func_0048BD10(RxPS2AllPipeData *pData)
         // values are daddiu constants and ate's 1 isn't numExtraQW's
         RwUInt16 dest = 0;
         RwUInt32 ate = 1, atst = 5 << 1, aref = 0x3F << 4, afail = 3 << 12;
-        skyTest_1 = (skyTest_1 & ~0xFFFFL) |
-                    (((RwUInt64)((dest & 1) << 15) | ((dest & 1) << 14) | afail | aref | atst | ate) & 0xFFFF);
+        // the fields in a local of their own, as PS2WaterSetup.cpp's alphaTest: the PS2 works skyTest_1's half out
+        // first (its load and mask are numbered ahead of the fields' value), which a single expression reverses
+        RwUInt64 alphaTest = (RwUInt64)((dest & 1) << 15) | ((dest & 1) << 14) | afail | aref | atst | ate;
+        skyTest_1 = (skyTest_1 & ~0xFFFFL) | (alphaTest & 0xFFFF);
     }
 
     // start the VIF uploads
