@@ -318,6 +318,11 @@ last pass left before the branch.
   together after reload keep sched1's order (basky.c's SkySystem, 0x00359B50). Two insns issue per cycle (one
   memory, ALU on two units) and they're emitted in the order picked; the list is sorted once per cycle, so an insn
   freed by one picked this cycle waits for the next.
+- The dependence classes: an anti or output dependence costs 0, so an insn only anti or output dependent on the last
+  one scheduled is class 2, not 3 (class 3 needs no dependence or a cost of exactly 1). A set of a pseudo that crosses
+  no call is anti dependent on the block's last call (sched_analyze_1: "don't let it cross a call"), so a constant
+  set after a call becomes ready with the call's other successors, in the cycle after it, while a store waiting for a
+  block copy only becomes ready after the copy: SkySystem's result constant always precedes its store in sched1.
 - Memory dependences decide which stores can pass each other: stores through **the same base register at different
   offsets** are independent, stores through **different base registers** (`p[1]` and `(p + 2)[1]` once `p + 2` is a
   register of its own) are kept in source order, and with `-fstrict-aliasing` stores of different types (an `int` and a
@@ -329,7 +334,12 @@ last pass left before the branch.
 - Loop notes (a `do { } while (0)`) and `asm volatile` are barriers: the insn they're attached to depends on
   everything before it and everything after depends on it, so nothing is scheduled across them. So a store the game
   keeps after an inlined function's code, though nothing else orders it, is a statement macro's: bacameraapi.c's
-  RwCameraCreate sets the view matrix's flags with `rwMatrixInitialize` (0x0033D7C0).
+  RwCameraCreate sets the view matrix's flags with `rwMatrixInitialize` (0x0033D7C0). The note goes on the macro's
+  first insn, and `*p++ = q` expands the store before the increment, so a statement macro's `*p++ = q` always issues
+  its store first (ps2allbridge.h's ADD_TO_PKT).
+- alias.c sees through a pseudo only by its reg_known_value, the REG_EQUAL or REG_EQUIV note of its one set
+  (canon_rtx): `q = p + 2` has none, so stores through `q` and through `p` always conflict, however the offsets
+  compare.
 
 **Local allocation** (`.lreg`: `Register N used R times across L insns in block B` then `;; Register N in H`):
 
@@ -351,6 +361,8 @@ last pass left before the branch.
   can't be tied, so the next dying input is tried: bacameraapi.c's CameraUpdateZShiftScale keeps the screen z range in
   a variable assigned twice (so global), and the fudge, `range * 0.0001f`, takes the constant's register as the
   game's does (0x0033DBA8).
+- block_alloc first gives a register to the quantities with a suggested hard register (qty_phys_sugg: tied by a copy
+  to or from a hard register), in qty_sugg_compare's order, and only then colours the rest by priority.
 - An `asm` with several outputs numbers them last output first (gcc walks the PARALLEL backwards).
 - Worked out this way, func_00393E18 (ps2allatomic.c) was matched from its `.lreg` alone: the game has the resource
   entry coloured before the entry reference, so the entry's refs must outweigh the reference's, which they do when the
@@ -365,7 +377,11 @@ preferences, then the dispositions):
   *first operand* (`x = a | b` prefers a's register, `x = b | a` b's); the preferences of a pseudo that dies in an insn
   setting another are merged into that one. The first preferred register that's free wins. In texturecache.cpp's
   func_00369368 the shared quadword `ltmp` takes `$v1` because the MIPTBP value it's built from is first set by an `or`
-  whose first operand is in `$v1`.
+  whose first operand is in `$v1`. Only the source itself or its first operand counts (set_preference looks at
+  `XEXP (src, 0)` when the source's format starts with an expression): a constant, an `asm`'s operands or a load from
+  `offset(reg)` give none. Each set adds its own, and find_reg tries the plain copies' preferences first, then the
+  others, each in hard register number order, so a value set twice prefers the lower of its two sources' registers
+  (func_00369368: `$v1` from the first `or` beats `$a1` from the second).
 
 - A quantity coloured later also avoids the registers of those held where it dies, so an `asm`'s unused output
   that dies right before a higher-priority temporary is born can't share its register (ps2allmaterial.c's
@@ -393,6 +409,13 @@ before, `$a0` when the last one took `$v1` (basky.c's SkyCameraBeginUpdate, 0x00
   register (skyconv.c's _rwSkyImageGetRaster ends its palette loops on `&palette[i]`, the game on the source).
   With `-frerun-loop-opt` the second pass's `Cannot eliminate biv N: biv used in insn M` (the `.loop` dump) names
   the reduced giv register that took the test.
+- loop.c hoists a loop invariant (a constant, an address) out of the loop when `threshold * savings * lifetime >=`
+  the loop's insn count (move_movables; `Insn N: regno R (life L), ... moved to M` in the `.loop` dump): threshold is
+  `(1 + n_non_fixed_regs)` in a loop with calls (twice that without) and drops by 3 per move, so in a big loop the
+  later movables stay. A hoisted constant that doesn't get a call-saved register is spilled, and reload remakes the
+  constant at each use: a reload register (allocate_reload_reg's rotation), and an address as one `la`,
+  its `lui` and `addiu` together, where an unhoisted one is two insns sched can separate (ps2allatomic.c's
+  func_00391208).
 - loop.c moves a loop's exit blocks (code ending in a jump out of the loop) back to the nearest earlier barrier (after
   a `return` or an unconditional jump); a `do { ... } while (0)` around a `return` keeps it in place.
 - cse follows a conditional jump into its target only when the target's label has one use and follows a barrier

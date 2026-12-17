@@ -486,6 +486,13 @@ extern sceGsDBuffDc D_008299A0; // the double buffer at the start of skygraphics
 // 0x34/0x35 choice's (0x003694D8), the second's into the one before (0x00369514); the source's actual difference
 // between the two isn't known.
 // Near miss (144/145 words): the first sum's or takes the LSB as its first operand in the game (0x003694F0).
+// Written LSB first, the or matches but the shared ltmp moves from $v1 to $a1 (four lines): global.c's
+// set_preference gives a set's destination the register of its source's first operand only (an asm's operands and
+// a load from offset(reg) give none), expand_preferences merges mipTbp's preferences into ltmp at the pcpyld where it
+// dies, and find_reg takes the lowest-numbered free preferred register. MSB first, mipTbp prefers $v1 (the first or's
+// shifted MSB) and $a1 (the second's LSB), so ltmp takes $v1; LSB first, only $a1. The game's ltmp has $v1 from
+// somewhere else: the compound forms (`mipTbp = lsb; mipTbp |= msb << 32;`, the sum in one statement, tmp first)
+// don't give it.
 // Not matched yet (#1109):
 extern "C" void func_00369368()
 {

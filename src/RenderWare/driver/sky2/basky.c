@@ -932,7 +932,12 @@ extern RwReal _rwV3dNormalize(RwV3d *out, const RwV3d *in);
  * copies takes a register (the stores before them only have optional reloads, which never allocate), so the first
  * starts at $v0 and the second, after $a1, at $v0 again. The game's rotation ($a0 $a1 $v0 $v1, both copies) needs the
  * last reload before the first copy to have taken $v1: some earlier statement the game reloads (a constant or a
- * spilled value going through $v0 then $v1, say) that ours gives a register; not found yet. */
+ * spilled value going through $v0 then $v1, say) that ours gives a register; not found yet. The last GPR scratch
+ * use before the copies (after func_003666D0, the rest is FPU code) is the raster's halved width and height for the
+ * scales: `lw $v0, 0xC($a0)` / `lw $v1, 0x10($a0)`, each shifted and moved to the FPU (0x00351294-0x003512B4). Here
+ * they are local pseudos (floatsisf2 takes a GPR, no reload); the same code as reloads of unallocated pseudos
+ * equivalent to the two fields (REG_EQUIV memory: reload1.c loads them into the first spill registers, width $v0,
+ * height $v1) would leave last_spill_reg at $v1 and give the game's rotation. */
 RwBool SkyCameraBeginUpdate(void *out, void *cameraIn, RwInt32 flags)
 {
     RwCamera *camera = (RwCamera *)cameraIn;
@@ -4468,7 +4473,14 @@ extern RwBool DestroyGalleryRasters(void);
  * copy (the constant has an output dependence on its $v1 scratch, the store an anti one) and tie on everything
  * haifa-sched.c's rank_for_schedule compares (priority, the class of dependence on the insn just scheduled, the
  * number of insns depending on each), so the earlier in sched1's output goes first: sched1 sets the result before
- * the copy (it depends on nothing there), the store has to wait for it. */
+ * the copy (it depends on nothing there), the store has to wait for it. In detail (the .sched2 dump): both depend
+ * on the copy's second half, the constant by an output dependence on $v1, the store by an anti one, and
+ * mips_adjust_cost makes those cost 0, so both are class 2 (class 3 needs a cost of 1), with one dependent each (the
+ * jump). In sched1 the constant only waits for the call (sched_analyze_1 makes a set of a pseudo that crosses no call
+ * anti-dependent on the last call, "don't let it cross a call"), so it is ready with the copy at t = 2 and issued in
+ * that cycle, while the store is only freed by the copy (the copy's BLKmode memory conflicts with every store) and
+ * waits for t = 3. Whatever the statements' order, the game's needs the constant to depend on the store (a barrier
+ * between them, say); not found yet. */
 RwBool SkySystem(RwInt32 request, void *out, void *inOut, RwInt32 in)
 {
     RwBool result;

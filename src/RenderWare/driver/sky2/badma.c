@@ -184,7 +184,13 @@ extern void SkyDMARemoveHandlers(void);
  * ahead of the others (stores through different base registers stay in source order), where the game makes it after
  * the VIF entry's address and the GIF command (func_0034DF88, _rwDMAUnhook and func_0034D8F8, 2 lines each). The
  * game's order would need the scheduler to tell the two bases' stores apart, or another statement order (the others
- * tried change the registers). */
+ * tried change the registers). The source order is what's left: alias.c's canon_rtx sees through a pseudo only by its
+ * reg_known_value (a REG_EQUAL or REG_EQUIV note on its one set), and `ctrl + 2` has none, so the GIF entry's store
+ * conflicts with each store through ctrl and sched1 keeps their source order. All 60 orders of the five statements
+ * (the pointer's move before its store) were compiled: the six with the game's store order (ctrl[2] and ctrl[1],
+ * then the GIF entry's address, then ctrl[0]) colour the constants and the moved pointer differently (0x122 in $a0,
+ * ctrl + 2 in $v1: sched1 issues 0x122 first, by rank_for_schedule's last tie, the input order), and none gets below
+ * 4 differing lines; ctrl[3] or a pointer-typed store for the GIF entry change the address or the code around it. */
 #define _rwDMAPutLastCtrl()                                                                                            \
     {                                                                                                                  \
         if (D_0066C298)                                                                                                \

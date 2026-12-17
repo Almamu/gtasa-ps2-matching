@@ -841,7 +841,10 @@ typedef struct SkyMaterialNodeData
  * order_regs_for_reload picks: the first in allocation order that no pseudo live into or out of the store holds. So
  * in the game something in $v0 is live across that store: the next write position (r306 + 0x20 in the .sched), set
  * before the store in its sched1 order. Here ADD_TO_PKT's MACRO_START (a loop note: a scheduling barrier) keeps the
- * store first; a plain block or a plain statement for the second quadword unsettles the rest of the function. */
+ * store first: `*p++ = q` expands the store before the increment, so the loop note is attached to the store
+ * (haifa-sched.c's sched_analyze: everything after it depends on it), and the increment can only follow it. A plain
+ * statement for the second quadword still issues its store first (the third ADD_TO_PKT's barrier follows) and moves
+ * the shared tmp1 from $v1 to $a1 in both arms (global allocation); a plain statement for both unsettles more. */
 RwBool func_00392750(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpMeshPS2AllAsyncTextureUploadMacro(ps2AllPipeData);
@@ -893,8 +896,17 @@ extern RwBool func_003915B8(RxPS2AllPipeData *ps2AllPipeData);
  * 0x00391208-0x003912B8; the stack stores don't depend on the globals' or the parameters' loads and stores, so only
  * the scheduler's ties order them).
  * Near-miss (229/236): the registers of the instance test's compare (0x0039147C: the instance flags in $v1, the
- * constant in $v0; loop.c hoists the 1 out of the mesh loop here, so reload makes it after the flags took $v0) and of
- * the resource list's globals (0x003914FC). */
+ * constant in $v0) and of the resource list's globals (0x003914FC). Here loop.c's move_movables hoists four
+ * constants out of the mesh loop (the .loop dump: the colour's lui, the 1, 0x7FFF8 and &ourGlobals, each "life 1,
+ * savings 1" and moved while threshold * savings * lifetime >= the loop's 93 insns, the threshold, (1 +
+ * n_non_fixed_regs) in a loop with calls, dropping by 3 per move). Only 0x7FFF8 gets a register across the calls
+ * ($s6, as in the game); the others are spilled to their REG_EQUIV constants and reload remakes them at each use: the
+ * 1 as the compare's only reload, after local-alloc gave the flags $v0, and &ourGlobals as one `la` (lui and addiu
+ * together, where the game schedules them apart, i.e. two insns of the loop body). So in the game the 1 and
+ * &ourGlobals stay in the loop, unhoisted (the 1 is then a local pseudo with the shorter life: $v0 first, the flags
+ * $v1), while 0x7FFF8, later in the loop, is hoisted. With equal savings and lifetimes move_movables can't decline an
+ * earlier movable and take a later one, so the game's loop differs in what loop.c sees (the 1 not a movable: set
+ * more than once, or with a longer-lived 0x7FFF8); not found yet. */
 RwBool func_00391208(RxPipelineNode *self, const RxPipelineNodeParam *params)
 {
     SkyAtomicNodeData *objPvtData;

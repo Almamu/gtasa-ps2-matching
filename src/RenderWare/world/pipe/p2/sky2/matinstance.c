@@ -241,7 +241,13 @@ void func_0038E540(RxPS2AllPipeData *ps2AllPipeData)
  * 0x0038E7DC, and matPvtData in $t6). The opaque batch sizes' tag sums are built up a term at a time (the game adds
  * the constant to the first term, 0x0038E934), and the layout loops keep a cluster's vertex count for its size
  * (0x0038EB80). Left: two scratch registers swapped in the morph tag sum (0x0038E974: the game has batchSize * 3 in
- * $a0 and batchSize + 3 in $v1). */
+ * $a0 and batchSize + 3 in $v1). The instruction order is the game's; in the .lreg batchSize << 1 and batchSize * 3
+ * are one quantity (the add's output tied to the shift it kills, 10 refs from the shift to the + 3) and it takes $v1
+ * ahead of batchSize + 3 (4 refs over 2 insns). By qty_compare's priority alone (counting insns as block_alloc
+ * does) the short one would go first, and so would (batchSize * 3 + 15) and take $v1, which it doesn't ($a2):
+ * block_alloc places the quantities with a suggested hard register (qty_phys_sugg) before the others, which is
+ * presumably what reorders them here; not worked out yet. Writing 3 * batchSize, batchSize + batchSize * 2, 3 + batchSize or unsigned
+ * terms changes nothing; one statement, the terms swapped or batchSize * 2 for the halved product change more. */
 RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
 {
     SkyResEntryFormat *format;
