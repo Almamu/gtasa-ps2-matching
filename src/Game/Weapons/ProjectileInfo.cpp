@@ -99,14 +99,14 @@ void CProjectileInfo::RemoveNotAdd(CEntity *pProjOwner, eWeaponType ProjType, CV
         CExplosion::AddExplosion(NULL, pProjOwner, EXP_TYPE_ROCKET, vecPosn, 0, true, -1.0f, false);
 }
 
-// NONMATCHING: the game's frame is 0x1b0 bytes where this one's is 0x1a0 (0x130220): it saves one more FP register,
-// $f24, as each throw case keeps a 0.0f in $f22 from the case's start through the heading's atan2f call (the
-// ThrowForce test, fSpeed's 0 and SetTranslate's y and z: 0x130310, 0x130370), where this one folds the 0 into fSpeed's
-// register and makes SetTranslate's afresh. A `const float` or plain local for the 0 doesn't change it.
+// The IR optimiser is off here (Magnitude's CMaths::Sqrt), so the throw cases' 0.0f kept in $f22 from the case's start
+// through the heading's atan2f call (the ThrowForce test, fSpeed's 0 and SetTranslate's y and z: 0x130310, 0x1305cc)
+// was a variable (CONTRIBUTING.md, PS2 conventions), the test's left operand (`c.eq.s $f22,$f24`)
 bool CProjectileInfo::AddProjectile(CEntity *pEntProjOwner, eWeaponType ProjType, CVector vecInitialPosition,
                                     float ThrowForce, CVector *pFireDirn, CEntity *pTargetEntity)
 {
     float fHeading;
+    float fZero;  // TODO(#1437): invented local, the throw cases' 0.0f (above); the name is unknown
     float fSpeed;
     CMatrix mat;
     CVector vecMoveSpeed;
@@ -119,14 +119,15 @@ bool CProjectileInfo::AddProjectile(CEntity *pEntProjOwner, eWeaponType ProjType
     {
     case WEAPONTYPE_TEARGAS:
         TimeExpires = CTimer::GetTimeInMilliseconds() + PROJECTILE_TEARGAS_LIFETIME;
+        fZero = 0.0f;
 
-        if (ThrowForce == 0.0f)
-            fSpeed = 0.0f;
+        if (fZero == ThrowForce)
+            fSpeed = fZero;
         else
             fSpeed = ThrowForce * PROJECTILE_THROW_SPEED_MULT + PROJECTILE_THROW_SPEED_BASE;
 
         fHeading = pEntProjOwner->GetHeading();
-        mat.SetTranslate(0.0f, 0.0f, 0.0f);
+        mat.SetTranslate(0.0f, fZero, fZero);
         mat.RotateZ(fHeading);
         mat.Translate(vecInitialPosition);
 
@@ -138,9 +139,10 @@ bool CProjectileInfo::AddProjectile(CEntity *pEntProjOwner, eWeaponType ProjType
     case WEAPONTYPE_GRENADE:
     case WEAPONTYPE_REMOTE_SATCHEL_CHARGE:
         TimeExpires = CTimer::GetTimeInMilliseconds() + PROJECTILE_GRENADE_LIFETIME;
+        fZero = 0.0f;
 
-        if (ThrowForce == 0.0f)
-            fSpeed = 0.0f;
+        if (fZero == ThrowForce)
+            fSpeed = fZero;
         else
             fSpeed = ThrowForce * PROJECTILE_THROW_SPEED_MULT + PROJECTILE_THROW_SPEED_BASE;
 
@@ -151,7 +153,7 @@ bool CProjectileInfo::AddProjectile(CEntity *pEntProjOwner, eWeaponType ProjType
         if (pEntProjOwner->GetIsTypeVehicle())
             fHeading = CGeneral::LimitRadianAngle(fHeading + PI);
 
-        mat.SetTranslate(0.0f, 0.0f, 0.0f);
+        mat.SetTranslate(0.0f, fZero, fZero);
         mat.RotateZ(fHeading);
         mat.Translate(vecInitialPosition);
 
@@ -167,6 +169,7 @@ bool CProjectileInfo::AddProjectile(CEntity *pEntProjOwner, eWeaponType ProjType
         break;
     case WEAPONTYPE_MOLOTOV:
         TimeExpires = CTimer::GetTimeInMilliseconds() + PROJECTILE_GRENADE_LIFETIME;
+        fZero = 0.0f;
 
         fSpeed = ThrowForce * PROJECTILE_THROW_SPEED_MULT + PROJECTILE_THROW_SPEED_BASE;
 
@@ -174,7 +177,7 @@ bool CProjectileInfo::AddProjectile(CEntity *pEntProjOwner, eWeaponType ProjType
             fSpeed = 0.2f;
         fHeading = pEntProjOwner->GetHeading();
 
-        mat.SetTranslate(0.0f, 0.0f, 0.0f);
+        mat.SetTranslate(0.0f, fZero, fZero);
         mat.RotateZ(fHeading);
         mat.Translate(vecInitialPosition);
 
@@ -194,10 +197,14 @@ bool CProjectileInfo::AddProjectile(CEntity *pEntProjOwner, eWeaponType ProjType
             fSpeed = PROJECTILE_ROCKET_HS_SPEED;
         }
 
+        // TODO(#1521): the PS2 copies straight into mat's rows (0x13073c, 0x1307fc: stores to the stack slots, no address
+        // register), as an assignment to the row itself does. Through GetTranslate() and the like, a reference from an
+        // inline, a function the IR optimiser skips copies through an address register a member at a time. The
+        // original's CMatrix probably had CVector rows, where ours has floats
         if (pEntProjOwner->GetIsTypeVehicle())
         {
             mat = pEntProjOwner->GetMatrix();
-            mat.GetTranslate() = vecInitialPosition;
+            *(CVector *)&mat.tx = vecInitialPosition;
             fSpeed += ((CPhysical *)pEntProjOwner)->m_vecMoveSpeed.Magnitude();
         }
         else if (pEntProjOwner->GetIsTypePed() && ((CPed *)pEntProjOwner)->IsPlayer())
@@ -215,14 +222,14 @@ bool CProjectileInfo::AddProjectile(CEntity *pEntProjOwner, eWeaponType ProjType
             mat.xx = Right.x;
             mat.yx = Right.y;
             mat.zx = Right.z;
-            mat.GetTranslate() = vecInitialPosition;
+            *(CVector *)&mat.tx = vecInitialPosition;
         }
         else if (pFireDirn)
         {
-            mat.GetForward() = *pFireDirn;
-            mat.GetRight() = pEntProjOwner->GetMatrix().GetRight();
-            mat.GetUp() = CrossProduct(mat.GetRight(), mat.GetForward());
-            mat.GetTranslate() = vecInitialPosition;
+            *(CVector *)&mat.xy = *pFireDirn;
+            *(CVector *)&mat.xx = pEntProjOwner->GetMatrix().GetRight();
+            *(CVector *)&mat.xz = CrossProduct(mat.GetRight(), mat.GetForward());
+            *(CVector *)&mat.tx = vecInitialPosition;
         }
         else
             mat = pEntProjOwner->GetMatrix();
@@ -262,12 +269,13 @@ bool CProjectileInfo::AddProjectile(CEntity *pEntProjOwner, eWeaponType ProjType
         if (i == MAX_PROJECTILES)
             return false;
 
+        // the labels in the order the PS2 tests them, last first (0x130ab0: molotov, grenade, satchel, teargas)
         switch (ProjType)
         {
-        case WEAPONTYPE_GRENADE:
         case WEAPONTYPE_TEARGAS:
-        case WEAPONTYPE_MOLOTOV:
         case WEAPONTYPE_REMOTE_SATCHEL_CHARGE:
+        case WEAPONTYPE_GRENADE:
+        case WEAPONTYPE_MOLOTOV:
             ms_apProjectile[i] = new CProjectile(CWeaponInfo::GetWeaponInfo(ProjType, WEAPONSKILL_STD)->GetModelId());
             if (ms_apProjectile[i])
             {

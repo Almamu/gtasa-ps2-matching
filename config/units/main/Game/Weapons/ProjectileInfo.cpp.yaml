@@ -1,6 +1,7 @@
 src: src/Game/Weapons/ProjectileInfo.cpp
 flags: -O4 -pragma 'cpp_extensions on'
 matched:
+- AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVectorP7CEntity
 - GetIndex__33CPool_LT_7CObject_CM_15CCutsceneObject_GT_FP7CObject
 - Initialise__15CProjectileInfoFv
 - IsProjectileInRange__15CProjectileInfoFffffffb
@@ -15,6 +16,8 @@ matched:
 - gaProjectileInfo
 - ms_apProjectile__15CProjectileInfo
 constants:
+  AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVectorP7CEntity+0xd94: 0x005F79C8
+  AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVectorP7CEntity+0xebc: 0x00664CB0
   Update__15CProjectileInfoFv+0x110: 0x00663C98
   Update__15CProjectileInfoFv+0x674: 0x00663C9C
   Update__15CProjectileInfoFv+0x6f4: 0x00663CA0
@@ -22,8 +25,14 @@ constants:
   Update__15CProjectileInfoFv+0xf8c: 0x00664CBC
   Update__15CProjectileInfoFv+0xf90: 0x00664CB8
 shared:
+  AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVectorP7CEntity+0x10c: 0x006634BC
+  AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVectorP7CEntity+0x110: 0x00663478
+  AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVectorP7CEntity+0x1d4: 0x00663500
+  AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVectorP7CEntity+0x288: 0x006632C0
+  AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVectorP7CEntity+0x398: 0x00663504
+  AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVectorP7CEntity+0x3a8: 0x00663284
+  AddProjectile__15CProjectileInfoFP7CEntity11eWeaponType7CVectorfP7CVectorP7CEntity+0xafc: 0x00663508
   Update__15CProjectileInfoFv+0xf8: 0x00663BD0
-  Update__15CProjectileInfoFv+0x150: 0x00663504
   Update__15CProjectileInfoFv+0x298: 0x00663848
   Update__15CProjectileInfoFv+0x2a0: 0x006637F0
   Update__15CProjectileInfoFv+0x378: 0x00663B54

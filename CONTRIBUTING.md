@@ -128,7 +128,18 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   (Population.cpp's AddPed: with the optimiser on it's 505 instructions where the game has 521).
   Without it nothing carries a constant across blocks either, so a float constant the game keeps in a saved register
   for later stores (`mtc1` once, then `swc1 $f21` where the source writes `x = 1.0e24f;`) was a variable in the
-  original (Collision.cpp's ProcessColModels, 124e5c).
+  original (Collision.cpp's ProcessColModels, 124e5c). The same goes for a 0.0f held in a saved register across a call
+  and used as an operand (ProjectileInfo.cpp's AddProjectile: `c.eq.s $f22,$f24`, `mov.s $f21,$f22`, SetTranslate's y
+  and z, with `mtc1 zero,$f22` at each case's start): a variable assigned in each case, and since variables keep
+  their operand order, `fZero == ThrowForce` where the game's register comes first.
+- In a function the IR optimiser skips, an assignment through an inline that returns a reference
+  (`mat.GetTranslate() = v`, `GetForward()`, any `T &Get() { return m; }`) goes through an address register, a member at a
+  time (`addiu v0,sp,240`, `swc1 $f0,0(v0)`, ...); assigning the object itself (a member, `*(CVector *)&mat.tx = v`)
+  stores straight to its offsets (`swc1 $f2,240(sp)`), loads first. So a game copy into a matrix row or a member with
+  no address register was not written through the accessor there (AddProjectile, 13073c).
+- A `switch` compiled as a chain of compares tests its labels in reverse source order, the last label first (`case 16:
+  case 17: case 39:` tests 39, 17, 16), so the game's compare order gives the order of the labels (AddProjectile's second
+  switch, 130ab0).
 - In a function the IR optimiser skips, an asm volatile (gcc-style or `asm volatile {}`) can take common
   subexpressions and copy propagation away from the code after it well past its own block, through branches and
   calls: Collision.cpp's SphereCastVersusVsPoly, which inlines TestSphereTriangle, got every 1/4096 and 1/128
