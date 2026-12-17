@@ -1,4 +1,5 @@
 #include <rwcore.h>
+#include "RenderWare/src/plcore/bamemory.h"
 #include "baframe.h"
 #include "plcore/batkreg.h"
 
@@ -12,7 +13,8 @@ extern RwPluginRegistry frameTKList;
 extern RwModuleInfo frameModule;
 extern RwInt32 _rwFrameFreeListBlockSize;
 extern RwInt32 _rwFrameFreeListPreallocBlocks;
-extern RwFreeList frameFreeList;
+/* (0x8290B0) */
+RwFreeList frameFreeList;
 extern void func_0033F030(RwFrame *frame);
 extern RwFrame *func_0033EEE0(RwFrame *frame, RwFrame *root);
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID);

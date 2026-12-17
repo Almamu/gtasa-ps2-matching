@@ -1,6 +1,6 @@
 src: src/RenderWare/src/plcore/bamatrixapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -ffast-math -fstrict-aliasing
+flags: -O3 -ffast-math -fstrict-aliasing -fno-common
 matched:
 - RwEngineGetMatrixTolerances
 - RwEngineSetMatrixTolerances
@@ -24,6 +24,7 @@ matched:
 - _rwMatrixOrthogonalError
 - _rwMatrixSetMultFn
 - _rwMatrixSetOptimizations
+- matrixFreeList
 constants:
   MatrixMultiply: 0x00333960
   MatrixOrthoNormalize: 0x00333BC0

@@ -1,6 +1,7 @@
 #include <rwcore.h>
 #include "plcore/batkreg.h"
 #include "plcore/baerr.h"
+#include "plcore/bamemory.h"
 
 #undef RwCameraBeginUpdate
 #undef RwCameraEndUpdate
@@ -26,7 +27,8 @@ extern RwPluginRegistry cameraTKList;
 extern RwModuleInfo cameraModule;
 extern RwInt32 _rwCameraFreeListBlockSize;
 extern RwInt32 _rwCameraFreeListPreallocBlocks;
-extern RwFreeList _rwCameraFreeList;
+/* (0x825088; bacamera.c uses it too) */
+RwFreeList _rwCameraFreeList;
 extern void _rwObjectHasFrameReleaseFrame(void *object);
 extern RwRaster *RwRasterShowRaster(RwRaster *raster, void *device, RwUInt32 flags);
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID);

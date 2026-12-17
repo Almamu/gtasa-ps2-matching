@@ -91,7 +91,9 @@ extern "C" void jpeg_reset_error_mgr(j_common_ptr cinfo)
     cinfo->err->msg_code = 0;
 }
 
-extern const char *const jpegMessageTable[2];
+// the PS2's message table: only the first of libjpeg's messages (jerror.h's JMSG_NOMESSAGE is "Bogus message code
+// %d"), and the NULL that ends it
+extern const char *const jpegMessageTable[2] = {"No errors", NULL};
 
 jpeg_error_mgr *jpeg_std_error(jpeg_error_mgr *error)
 {

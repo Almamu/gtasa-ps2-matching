@@ -1,4 +1,5 @@
 #include <rwplcore.h>
+#include "bamemory.h"
 #include <string.h>
 
 enum
@@ -35,7 +36,8 @@ extern RwModuleInfo chunkGroupModule;
 
 extern RwInt32 _rwChunkGroupFListBlockSize;
 extern RwInt32 _rwChunkGroupFListPreallocBlocks;
-extern RwFreeList _rwChunkGroupFList;
+/* (0x825060) */
+RwFreeList _rwChunkGroupFList;
 
 void *_rwChunkGroupOpen(void *instance, RwInt32 offset, RwInt32 size)
 {

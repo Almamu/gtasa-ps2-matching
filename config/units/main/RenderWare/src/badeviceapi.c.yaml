@@ -1,6 +1,6 @@
 src: src/RenderWare/src/badeviceapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -fstrict-aliasing
+flags: -O3 -fstrict-aliasing -fno-common
 matched:
 - RwEngineClose
 - RwEngineGetCurrentSubSystem
@@ -25,6 +25,7 @@ matched:
 - RwEngineTerm
 - _rwDeviceSystemRequest
 - _rwGetNumEngineInstances
+- ourGlobals
 constants:
   CorePluginAttach: 0x0033E0D8
   FreeWrapper: 0x0033EEA8

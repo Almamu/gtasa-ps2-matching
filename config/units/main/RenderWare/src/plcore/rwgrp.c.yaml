@@ -1,6 +1,6 @@
 src: src/RenderWare/src/plcore/rwgrp.c
 compiler: ee-gcc2.95.3-136
-flags: -O3
+flags: -O3 -fno-common
 matched:
 - RwChunkGroupBeginStreamRead
 - RwChunkGroupBeginStreamWrite
@@ -12,4 +12,5 @@ matched:
 - RwChunkGroupSetName
 - RwChunkGroupStreamGetSize
 - _rwChunkGroupClose
+- _rwChunkGroupFList
 - _rwChunkGroupOpen

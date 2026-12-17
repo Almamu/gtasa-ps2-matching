@@ -1,6 +1,6 @@
 src: src/RenderWare/src/plcore/bamemory.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables
+flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables -fno-common
 matched:
 - RwFreeListCreate
 - RwFreeListCreateAndPreallocateSpace
@@ -12,6 +12,7 @@ matched:
 - RwFreeListSetFlags
 - RwOsGetMemoryInterface
 - _RwFreeListFree
+- _masterFreeList
 - _rwFreeListAllocReal
 - _rwFreeListEnable
 - _rwFreeListFreeReal

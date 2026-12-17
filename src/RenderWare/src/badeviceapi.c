@@ -17,6 +17,10 @@
 #include "plcore/bavector.h"
 #include "plcore/rwgrp.h"
 
+/* the engine instance of RenderWare's RWGLOBALSIZE build (rwplcore.h): RwGlobals and the plugins' globals after it,
+   16 KB (0x8250B0, up to frameFreeList at 0x8290B0) */
+RwUInt32 ourGlobals[16384 / sizeof(RwUInt32)];
+
 extern RwPluginRegistry engineTKList;
 extern RwUInt32 engineInstancesOpened;
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID);

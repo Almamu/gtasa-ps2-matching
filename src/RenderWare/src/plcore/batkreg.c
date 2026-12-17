@@ -1,4 +1,5 @@
 #include "batkreg.h"
+#include "bamemory.h"
 
 RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID)
 {
@@ -58,7 +59,8 @@ const RwPluginRegistry *_rwPluginRegistryCopyObject(const RwPluginRegistry *regi
 extern RwInt32 _rwPluginRegFreeListBlockSize;
 extern RwInt32 _rwPluginRegListPreallocBlocks;
 extern RwUInt32 numRegToolkits;
-extern RwFreeList toolkitRegEntriesSpace;
+/* (0x825038) */
+RwFreeList toolkitRegEntriesSpace;
 extern RwFreeList *toolkitRegEntries;
 
 void RwPluginRegistrySetFreeListCreateParams(RwInt32 entriesPerBlock, RwInt32 numBlocks)

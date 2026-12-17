@@ -2,6 +2,9 @@
 // AddToCheatString hashes them, each button the letter DoCheats records (T, C, X, S, U, D, L, R, and 1-4 for L1, L2,
 // R1, R2). The comment is the sequence as typed, oldest first, and the slot; the sequences named are the published
 // PS2 codes, checked against these keys. CHEAT_KEY_ and Android's eCheat name for the slot.
+// Slot 34's was found by trying every sequence of up to 12 buttons against the unidentified keys: it's the only
+// sequence of 8 buttons or fewer that gives any of them. Longer ones can't be told apart from chance (a 32-bit key
+// has about one 9-button sequence by chance and a couple of thousand 12-button ones), so the rest stay unidentified.
 // Slots 90 and 91 have no key: the table has 0 there.
 // Only macros, so including it adds no symbols; include it only where it's used.
 #pragma once
@@ -40,7 +43,7 @@
 #define CHEAT_KEY_MADDRIVERS 0x8fa0b3bfu  // RIGHT R2 UP UP R2 CIRCLE SQUARE R2 L1 RIGHT DOWN L1, 31
 #define CHEAT_KEY_PINKCARS 0x9c57938au  // CIRCLE L1 DOWN L2 LEFT CROSS R1 L1 RIGHT CIRCLE, 32
 #define CHEAT_KEY_BLACKCARS 0x7620f788u  // CIRCLE L2 UP R1 LEFT CROSS R1 L1 LEFT CIRCLE, 33
-#define CHEAT_KEY_BACKTOTHEFUTURE 0xfd27f498u  // sequence unidentified, 34
+#define CHEAT_KEY_BACKTOTHEFUTURE 0xfd27f498u  // RIGHT R2 CIRCLE R1 L2 SQUARE R1 R2, 34
 #define CHEAT_KEY_FLYINGFISH 0x56e4bb70u  // R2 CIRCLE UP L1 RIGHT R1 RIGHT UP SQUARE TRIANGLE, 35
 #define CHEAT_KEY_FAT 0x9a5f52b5u  // TRIANGLE UP UP LEFT RIGHT SQUARE CIRCLE DOWN, 36
 #define CHEAT_KEY_MUSCLE 0x49ba4900u  // TRIANGLE UP UP LEFT RIGHT SQUARE CIRCLE LEFT, 37

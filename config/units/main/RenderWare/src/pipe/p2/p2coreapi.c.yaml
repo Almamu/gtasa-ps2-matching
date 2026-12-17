@@ -1,6 +1,6 @@
 src: src/RenderWare/src/pipe/p2/p2coreapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs
+flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fno-common
 matched:
 - RxClusterLockWrite
 - RxHeapGetGlobalHeap
@@ -15,3 +15,4 @@ matched:
 - _rwPipelineCheckForTramplingOfNodePrivateSpace
 - _rxPipelineClose
 - _rxPipelineOpen
+- _rxPipesFreeList

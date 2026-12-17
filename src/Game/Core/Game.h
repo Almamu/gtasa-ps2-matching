@@ -62,7 +62,6 @@ public:
     static bool InitialiseCoreDataAfterRW();
     static void ShutdownRenderWare();
     static void FinalShutdown();
-    static void InitAfterLostFocus();
     static bool Init1(const char *pDatFile);
     static bool Init2(const char *pDatFile);
     static bool Init3(const char *pDatFile);

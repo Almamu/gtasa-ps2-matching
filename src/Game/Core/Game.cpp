@@ -192,12 +192,6 @@ void CGame::FinalShutdown()
     CdStreamShutdown();
 }
 
-void CGame::InitAfterLostFocus()
-{
-    if (!FrontEndMenuManager.m_MainMenu && !FrontEndMenuManager.m_field5c)
-        FrontEndMenuManager.m_field33 = true;
-}
-
 bool CGame::Initialise(const char *pDatFile)
 {
     Init1(pDatFile);

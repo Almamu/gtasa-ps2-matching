@@ -2029,8 +2029,11 @@ D_005F2648 = 0x005F2648;
 D_005F005C = 0x005F005C; // can_reference:False
 
 // Overlay functions main's vtables point at (the class's slot holds the overlay's address: they're only called
-// while that overlay is loaded): MC.PM's savegame Load and Save methods and INIT.PM's effect loaders (not CLOTHES.PM's
-// COctTree methods: main's OctTree.cpp unit defines them too, and its discarded copies would take the names)
+// while that overlay is loaded): MC.PM's savegame Load and Save methods, INIT.PM's effect loaders and CLOTHES.PM's
+// COctTree methods. OctTree.cpp is one file in the game: its code went to CLOTHES.PM, its small data (ms_level...)
+// and vtables (0x6630F0, 0x663100, at the end of main's .data with CCutsceneObject's) to main. Main's OctTree.cpp
+// unit places its data; its own copies of the methods are weak and unplaced, and main's link names them (tools/build.py
+// auto_symbols) as the overlay's
 Load__4CPedFv = 0x00894CC0; // type:func
 Load__10CPlayerPedFv = 0x00894E50; // type:func
 Load__8CVehicleFv = 0x00895030; // type:func
@@ -2045,6 +2048,10 @@ Save__10CPlayerPedFv = 0x00894D50; // type:func
 Save__8CVehicleFv = 0x00894F40; // type:func
 Save__11CAutomobileFv = 0x00895120; // type:func
 Load__13FxEmitterBP_cFiiP10FxName32_t = 0x00899810; // type:func
+InsertTree__8COctTreeFUcUcUc = 0x0088DF30; // type:func
+FillPalette__8COctTreeFPUc = 0x0088E4C0; // type:func
+InsertTree__12COctTreeBaseFUcUcUc = 0x0088EAA0; // type:func
+FillPalette__12COctTreeBaseFPUc = 0x0088F1D0; // type:func
 
 // INIT.PM's data main's tables point at (read only while it's loaded): the default animation group's names,
 // AnimManagerData_overlay.cpp's, which ms_aAnimAssocDefinitions' first entry points at

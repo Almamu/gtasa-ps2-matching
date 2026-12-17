@@ -17,7 +17,8 @@ typedef void (*RwFreeListCallBack)(void *entry, void *data);
 
 extern RwBool FreeListsEnabled;
 extern RwLinkList _freeListList;
-extern RwFreeList _masterFreeList;
+/* the free list of free lists (0x824FE8) */
+RwFreeList _masterFreeList;
 extern RwBool _freeListModuleOpen;
 extern RwFreeList *_masterFreeListPtr;
 

@@ -1,6 +1,6 @@
 src: src/RenderWare/src/plcore/batkreg.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -fstrict-aliasing -freduce-all-givs -funroll-loops
+flags: -O3 -fstrict-aliasing -freduce-all-givs -funroll-loops -fno-common
 matched:
 - PluginDefaultConstructor
 - PluginDefaultCopy
@@ -14,5 +14,6 @@ matched:
 - _rwPluginRegistryInitObject
 - _rwPluginRegistryOpen
 - _rwPluginRegistrySetStaticPluginsSize
+- toolkitRegEntriesSpace
 constants:
   rwDestroyEntry: 0x00338EA8

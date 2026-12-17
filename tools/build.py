@@ -164,17 +164,21 @@ OVERLAY_SLOT = (0x0088D980, 0x008A5200)
 AUTO = re.compile(r"^(\S+) = (0x[0-9A-Fa-f]+);", re.M)
 
 
-def auto_symbols(build: Path, out: Path, aliases: Path) -> None:
+def auto_symbols(build: Path, out: Path, aliases: Path, overlay_names: bool = False) -> None:
     """splat's undefined_*_auto.txt as PROVIDEs: some of their symbols are defined by objects too (a plain
     assignment would silently override those and pin them to their original address). Addresses in the
-    overlay slot are written relative to it, so they follow it."""
+    overlay slot are written relative to it, so they follow it. `overlay_names` (main's link): an overlay's
+    function main's data names (a vtable's slot: COctTree's in CLOTHES.PM) is a plain assignment, over the weak
+    copy a main unit compiling the same file has (main's OctTree.cpp unit places only its data)."""
     lines = []
     for name in ("undefined_syms_auto.txt", "undefined_funcs_auto.txt"):
         for sym, val in AUTO.findall((build / name).read_text()):
             addr = int(val, 16)
+            plain = False
             if OVERLAY_SLOT[0] <= addr < OVERLAY_SLOT[1]:
                 val = f"_overlay_load + 0x{addr - OVERLAY_SLOT[0]:X}"
-            lines.append(f"PROVIDE({sym} = {val});")
+                plain = overlay_names
+            lines.append(f"{sym} = {val};" if plain else f"PROVIDE({sym} = {val});")
     # folded functions' other names (tools/auto-match.py): a plain assignment, over the weak copies units have
     # (an overlay's own, relative to the slot as well)
     if aliases.exists():
@@ -841,7 +845,7 @@ def build(name: str, t: dict, split: bool, analyze: bool, nonmatching: bool = Fa
     out = out_dir / t["out"]
     print(f"[{name}] linking")
     auto = t["build"] / "auto_symbols.ld"
-    auto_symbols(t["linker"], auto, t["aliases"])
+    auto_symbols(t["linker"], auto, t["aliases"], name == "main")
     ld_extra = t["ld_extra"]
     if nonmatching:
         # overlays link against the non-matching main executable

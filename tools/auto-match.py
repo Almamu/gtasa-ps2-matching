@@ -788,7 +788,23 @@ def main() -> None:
         if own_flags and flags != own_flags:
             print(f"{src}: its flags ({own_flags}) replaced by {flags}")
         accepted, constants, shared, copies, borrows, own_placed = [], {}, {}, {}, {}, {}
+        # code alike another class's but for its vtable isn't a fold of it (two vtables are two places), nor is code
+        # calling such a function where the other calls its own: CTaskComplexEvasiveCower's constructor, destructor
+        # and Clone are CTaskComplexEvasiveStep's with the relocated fields masked, and the vtable they set (0x660D30)
+        # is EvasiveStep's (its GetTaskType returns 502, TASK_COMPLEX_EVASIVE_STEP; nothing returns the cower's 512)
+        foreign: set[str] = set()
+        while True:
+            more = {name for name, _, refs, *_ in found if name not in foreign and any(
+                by_addr.get(a, n) != n and (n in foreign or n.startswith("__vt__") and by_addr[a].startswith("__vt__"))
+                for n, a in refs.items())}
+            if not more:
+                break
+            foreign |= more
         for name, addr, refs, consts, statics, own in found:
+            if name in foreign:
+                aliases.pop(name, None)
+                skip("another class's code but for its vtable (not a fold of it)", src, name)
+                continue
             # the file's constants have one address each, but the game can have a second copy of an anonymous one
             # (a float the compiler pools into one) for a function: tools/build.py gives that function a copy of
             # its own (`copies`). Not a constant another file places, nor two constants at one address

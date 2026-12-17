@@ -395,7 +395,7 @@ public:
     // m_field31)
     bool8 m_DisplayControllerOnFoot;  // 0x35
     bool8 m_field32;  // 0x36: MENUOPT_RESUME sets it
-    bool8 m_field33;  // 0x37: CGame::InitAfterLostFocus sets it
+    bool8 m_field33;  // 0x37: PC's CGame::InitAfterLostFocus sets it (the PS2 has none)
     bool8 bPauseWhenInWidescreen;  // 0x38: lets the pause menu open while the camera is in widescreen (SwitchMenuOnAndOff)
     bool8 m_field35;  // 0x39: with m_field33, SwitchMenuOnAndOff opens the menu without its start sound
     // PS2 only, unknown: with m_field35, JumpToGenericMessageScreen's gallery message goes on to screen 44 (0x239eb8)
@@ -435,7 +435,7 @@ public:
     bool8 DisplayingMap;  // 0x65: Android's name
     bool8 m_field5a;  // 0x66
     bool8 m_field5b;  // 0x67: what Process passes ProcessStreaming
-    bool8 m_field5c;  // 0x68: CGame::InitAfterLostFocus reads it
+    bool8 m_field5c;  // 0x68: PC's CGame::InitAfterLostFocus reads it
     bool8 m_WantsToRestartGame;  // 0x69
     int8 m_field5e;  // 0x6a: WinMain's game state after a restart, 1 for the menu
     bool8 m_field5f;  // 0x6b
@@ -505,74 +505,10 @@ private:
     uint32 TimeToStopPadShaking;
 
 public:
-    // PC's members the PS2's layout hasn't placed (most are PC only): kept here for the PC code that names them
-    bool8 m_field1ade;  // LoadSettings sets it
-private:
-    eMouseButtons MouseButtonJustClicked;
-    eJOY_BUTTONS JoyButtonJustClicked;
-public:
-    bool8 m_field1ae8;  // set when the action being defined is a button combination
-private:
-    bool8 MenuIsAbleToQuit;
-    int8 DisplayWarningScreenForUnboundControls;
-    bool DisplayWarningScreenForUserTrackScanning;
-    Int32 DefaultsFadeCounter;
-    bool8 key_pressed[NUM_MENU_KEYS];
-    Int32 oldMousePosX;
-    Int32 oldMousePosY;
-    Int32 MouseInBounds;
-    Int32 CurrentMouseOption;
-    bool m_bJustEnteredOption;
-    bool8 m_EditingControlOptions;
-    bool8 m_DeleteAllBoundControls;
-    bool8 m_DeleteAllNextDefine;
-    Int32 OptionToChange;
-    Int32 OptionProcessing;
-    bool8 CanBeDefined;
-    bool8 JustExitedRedefine;
-    int CurrentHelperMessage;
-
-public:
-    bool8 LoadedLanguage;
-    Int32 ListSelection;
-    // libGTASA's DWARF member after ListSelection and before gallery_image_buffer, as here (was _pad94)
-    Int32 RenderScreenOnce;
-    // libGTASA's DWARF members (Frontend.h:371-375) between gallery_image_buffer and m_PrefsLastUserTrackID, as here, the
-    // same four bytes apart (Android's Frontend.h:177-180; was _pad9c)
-    RwRaster *gpJpgTex;
-    bool8 m_bStartUpFrontEndRequestedForPads;
-    int32 ScreenXOffset;
-    int32 ScreenYOffset;
-    uint32 m_PrefsLastUserTrackID;
-    int8 m_PrefsPlayMode;
-    bool m_PrefsJoyLeftXInvert;
-    bool m_PrefsJoyLeftYInvert;
-    bool m_PrefsJoyRightXInvert;
-    bool m_PrefsJoyRightYInvert;
-    bool m_PrefsJoyLeftAxisInvert;
-    bool m_PrefsJoyRightAxisInvert;
-    uint8 RedefiningControls;
-    bool8 DisplayTheMouse;
-    Int32 MousePosX;
-    Int32 MousePosY;
-    bool m_PrefsMipMap;
-    bool m_PrefsAutoMediaScan;
-    RwInt32 m_PrefsAntiAliasing;
-    RwInt32 m_PrefsAntiAliasingDisp;
-    Int8 m_ControlMethod;  // 0 mouse and keyboard, 1 joypad
-    RwInt32 m_PrefsResolution;
-    RwInt32 m_PrefsResolutionDisp;
-    int32 m_PrefsSubSystem;
-    Int32 WinMousePosX;
-    Int32 WinMousePosY;
-    bool m_PrefsSavePhotosToGallery;
-    bool8 m_MainMenu;
-private:
-    uint8 CurrentPadInUse;
-public:
-    void *m_fieldec;  // CheckRedefineControlInput tests it with pControlEdit
-private:
-    RwInt32 *pControlEdit;
+    // 0x784-0x78f on the PS2: not mapped yet (no code found reads them). FrontEndMenuManager is 0x790 bytes, up
+    // to the next variable (0x7001D0); PC's members after TimeToStopPadShaking (the mouse, the redefined controls,
+    // the user tracks' play mode, the resolutions) aren't the PS2's
+    uint8 _pad784[0x790 - 0x784];
 
 public:
     CMenuManager();

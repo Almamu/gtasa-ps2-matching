@@ -1,6 +1,6 @@
 src: src/RenderWare/src/baframeapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -fstrict-aliasing
+flags: -O3 -fstrict-aliasing -fno-common
 matched:
 - RwFrameAddChild
 - RwFrameAddChildNoUpdate
@@ -34,6 +34,7 @@ matched:
 - _rwFrameOpen
 - _rwFramePurgeClone
 - _rwFrameSetStaticPluginsSize
+- frameFreeList
 constants:
   rwFrameDestroyRecurse: 0x0033FF98
   rwSetHierarchyRoot: 0x0033FF40

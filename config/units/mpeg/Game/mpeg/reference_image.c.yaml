@@ -1,5 +1,6 @@
 src: src/Game/mpeg/reference_image.c
 compiler: ee-gcc2.9-991111-01-dtls13010
+flags: -O2 -fno-common
 matched:
 - _copyAddRefImage
 - _copyRefImage
@@ -19,4 +20,5 @@ matched:
 - _rix_101
 - _rix_110
 - _rix_111
+- _sprtagdata
 - dmaRefImage

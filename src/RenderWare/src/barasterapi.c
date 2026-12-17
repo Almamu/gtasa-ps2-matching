@@ -1,4 +1,5 @@
 #include "baraster.h"
+#include "RenderWare/src/plcore/bamemory.h"
 #include "plcore/batkreg.h"
 
 #include <string.h>
@@ -15,7 +16,8 @@ enum
 
 extern RwPluginRegistry rasterTKList;
 extern RwModuleInfo rasterModule;
-extern RwFreeList _rwRasterFreeList;
+/* (0x829128) */
+RwFreeList _rwRasterFreeList;
 extern RwInt32 _rwRasterFreeListBlockSize;
 extern RwInt32 _rwRasterFreeListPreallocBlocks;
 extern void _rwResourcesPurge(void);

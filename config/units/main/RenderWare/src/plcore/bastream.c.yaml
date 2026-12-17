@@ -1,6 +1,6 @@
 src: src/RenderWare/src/plcore/bastream.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -fstrict-aliasing
+flags: -O3 -fstrict-aliasing -fno-common
 matched:
 - RwStreamClose
 - RwStreamOpen
@@ -8,6 +8,7 @@ matched:
 - RwStreamSetFreeListCreateParams
 - RwStreamSkip
 - RwStreamWrite
+- _rwStreamFreeList
 - _rwStreamInitialize__FP8RwStreami12RwStreamType18RwStreamAccessTypePCv
 - _rwStreamModuleClose
 - _rwStreamModuleOpen

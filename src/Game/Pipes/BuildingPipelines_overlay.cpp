@@ -2,23 +2,59 @@
 #include "MBR/CustomBuildingDNPipeline.h"
 #include "../RwStuff/PS2PDSPipeline.h"
 #include "../RwStuff/PS2MaterialPipeline.h"
+#include "../RwStuff/PS2DefaultMaterialPipeline.h"
 #include <string.h>
 
 static const RwUInt32 BUILDING_PDS_PIPELINE_ID = 0x53F20080;
 static const RwUInt32 BUILDING_DAY_NIGHT_PDS_PIPELINE_ID = 0x53F20082;
 static const RwUInt32 PS2_ATOMIC_PIPELINE_DEFINITION = 2;
 
+// the material pipelines' definitions (INIT.PM's .rodata, 0x8A2F70-0x8A3370; their names invented): each one's
+// callbacks are the mesh instance test, RenderWare's resource entry allocator (0x392658), and the instance, bridge
+// and post-mesh callbacks, the building pipelines' (MBR/); the VU programs' tables and counts are in main's small data
+struct RxPS2AllPipeData;
+typedef void (*PS2MaterialPipelineCallBack)();
+extern "C" RwBool func_00392658();
+RwBool BuildingMeshInstanceTest(RxPS2AllPipeData *pData);
+RwBool BuildingInstanceCallBack(RxPS2AllPipeData *pData, void **clusterData, RwUInt32);
+RwBool BuildingBridgeCallBack(RxPS2AllPipeData *pData);
+RwBool BuildingPostMesh(RxPS2AllPipeData *);
+RwBool BuildingDayNightMeshInstanceTest(RxPS2AllPipeData *pData);
+RwBool BuildingDayNightInstanceCallBack(RxPS2AllPipeData *pData, void **clusterData, RwUInt32);
+RwBool BuildingDayNightBridgeCallBack(RxPS2AllPipeData *pData);
+RwBool BuildingDayNightPostMesh(RxPS2AllPipeData *);
+RwBool BuildingEnvMapInstanceTest(RxPS2AllPipeData *pData);
+RwBool BuildingEnvMapInstance(RxPS2AllPipeData *pData);
+RwBool BuildingEnvMapBridgeCallBack(RxPS2AllPipeData *pData);
+RwBool BuildingEnvMapPostMesh(RxPS2AllPipeData *);
+RwBool BuildingDNEnvMapInstanceTest(RxPS2AllPipeData *pData);
+RwBool BuildingDNEnvMapInstance(RxPS2AllPipeData *pData);
+RwBool BuildingDNEnvMapBridgeCallBack(RxPS2AllPipeData *pData);
+RwBool BuildingDNEnvMapPostMesh(RxPS2AllPipeData *);
+RwBool BuildingUVAInstanceTest(RxPS2AllPipeData *pData);
+RwBool BuildingUVAInstance(RxPS2AllPipeData *pData);
+RwBool BuildingUVABridgeCallBack(RxPS2AllPipeData *pData);
+RwBool BuildingUVAPostMesh(RxPS2AllPipeData *);
+RwBool BuildingDNUVAInstanceTest(RxPS2AllPipeData *pData);
+RwBool BuildingDNUVAInstance(RxPS2AllPipeData *pData);
+RwBool BuildingDNUVABridgeCallBack(RxPS2AllPipeData *pData);
+RwBool BuildingDNUVAPostMesh(RxPS2AllPipeData *);
+extern const RwUInt32 D_0066A5F8[];
+extern const RwUInt32 D_0066A600[];
+extern const RwUInt32 D_0066A608[];
+extern const RwUInt32 D_0066A610[];
+extern const RwUInt32 D_0066A618[];
+extern const RwUInt32 D_0066A620[];
+
 RwBool BuildingAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 extern PS2MaterialCluster D_008566B0;
 extern PS2MaterialCluster D_008566C0;
 extern PS2MaterialCluster D_008566D0;
-extern const RwUInt32 D_008A2F70[];
 extern const RwUInt32 vu_005D5AA0[];
 extern const RwUInt32 *D_00626130[];
 extern PS2MaterialCluster D_00857C80;
 extern PS2MaterialCluster D_00857C90;
 extern PS2MaterialCluster D_00857CA0;
-extern const RwUInt32 D_008A3020[];
 extern const RwUInt32 vu_005D8150[];
 extern const RwUInt32 *D_0062638C[];
 
@@ -26,8 +62,35 @@ static const RwUInt32 BUILDING_MATERIAL_PIPELINE_ID = 0x53F20081;
 static const RwUInt32 BUILDING_DAY_NIGHT_MATERIAL_PIPELINE_ID = 0x53F20083;
 static const RwUInt32 PS2_MATERIAL_PIPELINE_DEFINITION = 1;
 
+static const PS2DefaultMaterialPipelineDefinition buildingMaterialDefinition = {  // 0x8A2F70: name invented
+    rwID_PDSPLUGIN, BUILDING_MATERIAL_PIPELINE_ID,
+    {{&D_008566B0, 6}, {&D_008566C0, 7}, {&D_008566D0, 8}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 10},
+     {NULL, 10}, {NULL, 0}, {NULL, 0}},
+    {4, 3, 0x51, 0x1B, 0xF3},
+    D_0066A5F8,
+    {(PS2MaterialPipelineCallBack)BuildingMeshInstanceTest,
+     (PS2MaterialPipelineCallBack)func_00392658,
+     (PS2MaterialPipelineCallBack)BuildingInstanceCallBack,
+     (PS2MaterialPipelineCallBack)BuildingBridgeCallBack,
+     (PS2MaterialPipelineCallBack)BuildingPostMesh}
+};
+
+static const PS2DefaultMaterialPipelineDefinition buildingDayNightMaterialDefinition = {  // 0x8A3020: name invented
+    rwID_PDSPLUGIN, BUILDING_DAY_NIGHT_MATERIAL_PIPELINE_ID,
+    {{&D_00857C80, 6}, {&D_00857C90, 7}, {&D_00857CA0, 8}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 10},
+     {NULL, 10}, {NULL, 0}, {NULL, 0}},
+    {4, 3, 0x51, 0x1B, 0xF3},
+    D_0066A600,
+    {(PS2MaterialPipelineCallBack)BuildingDayNightMeshInstanceTest,
+     (PS2MaterialPipelineCallBack)func_00392658,
+     (PS2MaterialPipelineCallBack)BuildingDayNightInstanceCallBack,
+     (PS2MaterialPipelineCallBack)BuildingDayNightBridgeCallBack,
+     (PS2MaterialPipelineCallBack)BuildingDayNightPostMesh}
+};
+
 static inline RxPipeline *CreateBuildingMaterialPipeline(PS2MaterialCluster &position, PS2MaterialCluster &texCoords,
-    PS2MaterialCluster &colour, RwUInt32 colourFormat, const RwUInt32 *definition, RwUInt32 pipelineId)
+    PS2MaterialCluster &colour, RwUInt32 colourFormat, const PS2DefaultMaterialPipelineDefinition *definition,
+    RwUInt32 pipelineId)
 {
     memcpy(&position, &D_00601590, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(position, VifUnpackCommand(VIF_UNPACK_V4_16));
@@ -53,14 +116,14 @@ extern "C" RxPipeline *func_0089E550()
 {
     D_00626130[0] = vu_005D5AA0;
     return CreateBuildingMaterialPipeline(D_008566B0, D_008566C0, D_008566D0,
-        VIF_UNPACK_V4_8, D_008A2F70, BUILDING_MATERIAL_PIPELINE_ID);
+        VIF_UNPACK_V4_8, &buildingMaterialDefinition, BUILDING_MATERIAL_PIPELINE_ID);
 }
 
 extern "C" RxPipeline *func_0089E7A0()
 {
     D_0062638C[1] = vu_005D8150;
     return CreateBuildingMaterialPipeline(D_00857C80, D_00857C90, D_00857CA0,
-        VIF_UNPACK_V4_16, D_008A3020, BUILDING_DAY_NIGHT_MATERIAL_PIPELINE_ID);
+        VIF_UNPACK_V4_16, &buildingDayNightMaterialDefinition, BUILDING_DAY_NIGHT_MATERIAL_PIPELINE_ID);
 }
 
 RwBool BuildingDayNightAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
@@ -112,7 +175,7 @@ RwBool CCustomBuildingDNPipeline::CreatePipe()
 
 static inline RxPipeline *CreateBuildingEnvMapMaterialPipeline(PS2MaterialCluster &position, PS2MaterialCluster &texCoords,
     PS2MaterialCluster &colour, PS2MaterialCluster &envMapColour, RwUInt32 colourFormat,
-    const RwUInt32 *definition, RwUInt32 pipelineId)
+    const PS2DefaultMaterialPipelineDefinition *definition, RwUInt32 pipelineId)
 {
     memcpy(&position, &D_00601590, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(position, VifUnpackCommand(VIF_UNPACK_V4_16));
@@ -141,7 +204,18 @@ extern PS2MaterialCluster D_0086BE50;
 extern PS2MaterialCluster D_0086BE60;
 extern PS2MaterialCluster D_0086BE70;
 
-extern const RwUInt32 D_008A30D0[];
+static const PS2DefaultMaterialPipelineDefinition buildingEnvMapMaterialDefinition = {  // 0x8A30D0: name invented
+    rwID_PDSPLUGIN, 0x53F2008D,
+    {{&D_0086BE40, 6}, {&D_0086BE50, 7}, {&D_0086BE60, 8}, {&D_0086BE70, 9}, {NULL, 10}, {NULL, 10},
+     {NULL, 10}, {NULL, 10}, {NULL, 0}, {NULL, 0}},
+    {4, 4, 0x38, 0x12, 0xE0},
+    D_0066A608,
+    {(PS2MaterialPipelineCallBack)BuildingEnvMapInstanceTest,
+     (PS2MaterialPipelineCallBack)func_00392658,
+     (PS2MaterialPipelineCallBack)BuildingEnvMapInstance,
+     (PS2MaterialPipelineCallBack)BuildingEnvMapBridgeCallBack,
+     (PS2MaterialPipelineCallBack)BuildingEnvMapPostMesh}
+};
 extern const RwUInt32 vu_005E0710[];
 extern const RwUInt32 *D_006293E0[];
 
@@ -166,7 +240,7 @@ extern "C" RxPipeline *func_0089E9F0()
     D_006293E0[0] = vu_005E0710;
 
     return CreateBuildingEnvMapMaterialPipeline(D_0086BE40, D_0086BE50, D_0086BE60, D_0086BE70,
-        VIF_UNPACK_V4_8, D_008A30D0, 0x53F2008D);
+        VIF_UNPACK_V4_8, &buildingEnvMapMaterialDefinition, 0x53F2008D);
 }
 
 RwBool BuildingEnvMapAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
@@ -191,7 +265,18 @@ extern PS2MaterialCluster D_0086BDD0;
 extern PS2MaterialCluster D_0086BDE0;
 extern PS2MaterialCluster D_0086BDF0;
 
-extern const RwUInt32 D_008A3180[];
+static const PS2DefaultMaterialPipelineDefinition buildingDNEnvMapMaterialDefinition = {  // 0x8A3180: name invented
+    rwID_PDSPLUGIN, 0x53F2008F,
+    {{&D_0086BDC0, 6}, {&D_0086BDD0, 7}, {&D_0086BDE0, 8}, {&D_0086BDF0, 9}, {NULL, 10}, {NULL, 10},
+     {NULL, 10}, {NULL, 10}, {NULL, 0}, {NULL, 0}},
+    {4, 4, 0x38, 0x12, 0xE0},
+    D_0066A610,
+    {(PS2MaterialPipelineCallBack)BuildingDNEnvMapInstanceTest,
+     (PS2MaterialPipelineCallBack)func_00392658,
+     (PS2MaterialPipelineCallBack)BuildingDNEnvMapInstance,
+     (PS2MaterialPipelineCallBack)BuildingDNEnvMapBridgeCallBack,
+     (PS2MaterialPipelineCallBack)BuildingDNEnvMapPostMesh}
+};
 extern const RwUInt32 vu_005E1FD0[];
 extern const RwUInt32 *D_00629340[];
 
@@ -216,7 +301,7 @@ extern "C" RxPipeline *func_0089ED10()
     D_00629340[11] = vu_005E1FD0;
 
     return CreateBuildingEnvMapMaterialPipeline(D_0086BDC0, D_0086BDD0, D_0086BDE0, D_0086BDF0,
-        VIF_UNPACK_V4_16, D_008A3180, 0x53F2008F);
+        VIF_UNPACK_V4_16, &buildingDNEnvMapMaterialDefinition, 0x53F2008F);
 }
 
 RwBool BuildingDayNightEnvMapAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
@@ -239,7 +324,18 @@ extern "C" RwBool func_0089EF70()
 extern PS2MaterialCluster D_0088D0A0;
 extern PS2MaterialCluster D_0088D0B0;
 extern PS2MaterialCluster D_0088D0C0;
-extern const RwUInt32 D_008A3230[];
+static const PS2DefaultMaterialPipelineDefinition buildingUVAMaterialDefinition = {  // 0x8A3230: name invented
+    rwID_PDSPLUGIN, 0x53F20091,
+    {{&D_0088D0A0, 6}, {&D_0088D0B0, 7}, {&D_0088D0C0, 8}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 10},
+     {NULL, 10}, {NULL, 0}, {NULL, 0}},
+    {4, 3, 0x50, 0x1A, 0xF0},
+    D_0066A618,
+    {(PS2MaterialPipelineCallBack)BuildingUVAInstanceTest,
+     (PS2MaterialPipelineCallBack)func_00392658,
+     (PS2MaterialPipelineCallBack)BuildingUVAInstance,
+     (PS2MaterialPipelineCallBack)BuildingUVABridgeCallBack,
+     (PS2MaterialPipelineCallBack)BuildingUVAPostMesh}
+};
 extern const RwUInt32 vu_005E62D0[];
 extern const RwUInt32 *D_0064A350[];
 
@@ -247,7 +343,7 @@ extern "C" RxPipeline *func_0089F030()
 {
     D_0064A350[0] = vu_005E62D0;
     return CreateBuildingMaterialPipeline(D_0088D0A0, D_0088D0B0, D_0088D0C0,
-        VIF_UNPACK_V4_8, D_008A3230, 0x53F20091);
+        VIF_UNPACK_V4_8, &buildingUVAMaterialDefinition, 0x53F20091);
 }
 
 RwBool BuildingUVAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
@@ -270,7 +366,18 @@ extern "C" RwBool func_0089F1C0()
 extern PS2MaterialCluster D_0088D070;
 extern PS2MaterialCluster D_0088D080;
 extern PS2MaterialCluster D_0088D090;
-extern const RwUInt32 D_008A32E0[];
+static const PS2DefaultMaterialPipelineDefinition buildingDNUVAMaterialDefinition = {  // 0x8A32E0: name invented
+    rwID_PDSPLUGIN, 0x53F20093,
+    {{&D_0088D070, 6}, {&D_0088D080, 7}, {&D_0088D090, 8}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 10},
+     {NULL, 10}, {NULL, 0}, {NULL, 0}},
+    {4, 3, 0x50, 0x1A, 0xF0},
+    D_0066A620,
+    {(PS2MaterialPipelineCallBack)BuildingDNUVAInstanceTest,
+     (PS2MaterialPipelineCallBack)func_00392658,
+     (PS2MaterialPipelineCallBack)BuildingDNUVAInstance,
+     (PS2MaterialPipelineCallBack)BuildingDNUVABridgeCallBack,
+     (PS2MaterialPipelineCallBack)BuildingDNUVAPostMesh}
+};
 extern const RwUInt32 vu_005E89D0[];
 extern const RwUInt32 *D_0064A2B0[];
 
@@ -278,7 +385,7 @@ extern "C" RxPipeline *func_0089F280()
 {
     D_0064A2B0[0] = vu_005E89D0;
     return CreateBuildingMaterialPipeline(D_0088D070, D_0088D080, D_0088D090,
-        VIF_UNPACK_V4_16, D_008A32E0, 0x53F20093);
+        VIF_UNPACK_V4_16, &buildingDNUVAMaterialDefinition, 0x53F20093);
 }
 
 RwBool BuildingDayNightUVAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);

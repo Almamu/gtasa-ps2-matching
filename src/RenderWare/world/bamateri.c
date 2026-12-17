@@ -1,4 +1,5 @@
 #include <rpworld.h>
+#include "RenderWare/src/plcore/bamemory.h"
 #include <string.h>
 
 #include "../src/plcore/batkreg.h"
@@ -46,7 +47,8 @@ extern RwPluginRegistry materialTKList;
 extern RwSurfaceProperties defaultSurfaceProperties;
 extern RwInt32 _rpMaterialFreeListBlockSize;
 extern RwInt32 _rpMaterialFreeListPreallocBlocks;
-extern RwFreeList _rpMaterialFreeList;
+/* (0x82A9A0) */
+RwFreeList _rpMaterialFreeList;
 extern RwUInt32 materialRightsPlugin;
 extern RwUInt32 materialRightsValue;
 extern RwModuleInfo materialModule;

@@ -3,6 +3,7 @@
 #include "CarFXRenderer.h"
 #include "../RwStuff/PS2PDSPipeline.h"
 #include "../RwStuff/PS2MaterialPipeline.h"
+#include "../RwStuff/PS2DefaultMaterialPipeline.h"
 #include "../RwStuff/PS2GSState.h"
 #include <rpadc.h>
 #include <rpskin.h>
@@ -25,12 +26,27 @@ extern PS2MaterialCluster D_00864640;
 extern PS2MaterialCluster D_00864650;
 extern PS2MaterialCluster D_00864660;
 extern PS2MaterialCluster D_00864670;
-extern const RwUInt32 D_008A2EC0[];
 extern const RwUInt32 vu_005DA980[];
 extern const RwUInt32 *D_00627320[];
+// the VU programs' tables and their counts, in main's small data (0x66A5F0, 0x66A5E8)
+extern const RwUInt32 D_0066A5F0[];
+extern const RwUInt32 D_0066A5E8[];
 
 static const RwUInt32 VEHICLE_MATERIAL_PIPELINE_ID = 0x53F20085;
 static const RwUInt32 PS2_MATERIAL_PIPELINE_DEFINITION = 1;
+
+// the material pipelines' callbacks (defined below): the mesh instance test, the resource entry allocator
+// (RenderWare's, 0x392658), the instance, bridge and post-mesh callbacks
+extern "C" RwBool func_00392658();
+RwBool VehicleMeshInstanceTest(rwPS2AllPipeData *pData);
+RwBool VehicleMeshInstance(rwPS2AllPipeData *pData, void *);
+RwBool VehiclePostMesh(rwPS2AllPipeData *);
+RwBool VehicleEnvMapMeshInstanceTest(rwPS2AllPipeData *pData);
+RwBool VehicleEnvMapMeshInstance(rwPS2AllPipeData *pData, void *);
+RwBool VehicleEnvMapUV2MeshInstance(rwPS2AllPipeData *pData, void *);
+RwBool VehicleEnvMapPostMesh(rwPS2AllPipeData *);
+
+typedef void (*PS2MaterialPipelineCallBack)();
 
 RxPipeline *CreateVehicleMaterialPipeline()
 {
@@ -50,8 +66,19 @@ RxPipeline *CreateVehicleMaterialPipeline()
     memcpy(&D_00864670, &D_006015C0, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(D_00864670, VifUnpackCommand(VIF_UNPACK_V4_8), 1);
 
+    // (0x8A2EC0)
+    static const PS2DefaultMaterialPipelineDefinition definition = {
+        rwID_PDSPLUGIN, VEHICLE_MATERIAL_PIPELINE_ID,
+        {{&D_00864640, 6}, {&D_00864650, 7}, {&D_00864660, 8}, {&D_00864670, 9}, {NULL, 10}, {NULL, 10}, {NULL, 10},
+         {NULL, 10}, {NULL, 0}, {NULL, 0}},
+        {4, 4, 0x45, 0x17, 0x114},
+        D_0066A5F0,
+        {(PS2MaterialPipelineCallBack)VehicleMeshInstanceTest, (PS2MaterialPipelineCallBack)func_00392658,
+         (PS2MaterialPipelineCallBack)VehicleMeshInstance, (PS2MaterialPipelineCallBack)CVehiclePipelinePS2::BridgeCallBack,
+         (PS2MaterialPipelineCallBack)VehiclePostMesh}
+    };
     PS2PipelineRegistration registration;
-    registration.pDefinition = D_008A2EC0;
+    registration.pDefinition = &definition;
     registration.materialPipelineId = 0;
     registration.pipelineId = VEHICLE_MATERIAL_PIPELINE_ID;
     registration.definitionType = PS2_MATERIAL_PIPELINE_DEFINITION;
@@ -103,8 +130,6 @@ extern PS2MaterialCluster D_00864690;
 extern PS2MaterialCluster D_008646A0;
 extern PS2MaterialCluster D_008646B0;
 extern PS2MaterialCluster D_008646C0;
-extern const RwUInt32 D_008A2CE0[];
-extern const RwUInt32 D_008A2D70[];
 extern const RwUInt32 vu_005CE630[];
 extern const RwUInt32 *D_006273F0[];
 
@@ -146,8 +171,31 @@ RxPipeline *CreateVehicleEnvMapMaterialPipelines(RxPipeline **pMaterial, RxPipel
     memcpy(&D_008646C0, &D_006015C0, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(D_008646C0, VifUnpackCommand(VIF_UNPACK_V4_8));
 
+    // (0x8A2CE0, 0x8A2D70)
+    static const PS2DefaultMaterialPipelineDefinition materialDefinition = {
+        rwID_PDSPLUGIN, VEHICLE_ENV_MAP_MATERIAL_ID,
+        {{&D_00864680, 6}, {&D_00864690, 7}, {&D_008646B0, 8}, {&D_008646C0, 9}, {NULL, 10}, {NULL, 10}, {NULL, 10},
+         {NULL, 10}, {NULL, 0}, {NULL, 0}},
+        {4, 4, 0x38, 0x12, 0xE0},
+        D_0066A5E8,
+        {(PS2MaterialPipelineCallBack)VehicleEnvMapMeshInstanceTest, (PS2MaterialPipelineCallBack)func_00392658,
+         (PS2MaterialPipelineCallBack)VehicleEnvMapMeshInstance,
+         (PS2MaterialPipelineCallBack)CVehiclePipelinePS2::EnvMapBridgeCallBack,
+         (PS2MaterialPipelineCallBack)VehicleEnvMapPostMesh}
+    };
+    static const PS2DefaultMaterialPipelineDefinition specularDefinition = {
+        rwID_PDSPLUGIN, VEHICLE_SPECULAR_MATERIAL_ID,
+        {{&D_00864680, 6}, {&D_008646A0, 7}, {&D_008646B0, 8}, {&D_008646C0, 9}, {NULL, 10}, {NULL, 10}, {NULL, 10},
+         {NULL, 10}, {NULL, 0}, {NULL, 0}},
+        {4, 4, 0x38, 0x12, 0xE0},
+        D_0066A5E8,
+        {(PS2MaterialPipelineCallBack)VehicleEnvMapMeshInstanceTest, (PS2MaterialPipelineCallBack)func_00392658,
+         (PS2MaterialPipelineCallBack)VehicleEnvMapUV2MeshInstance,
+         (PS2MaterialPipelineCallBack)CVehiclePipelinePS2::EnvMapBridgeCallBack,
+         (PS2MaterialPipelineCallBack)VehicleEnvMapPostMesh}
+    };
     PS2PipelineRegistration materialRegistration;
-    materialRegistration.pDefinition = D_008A2CE0;
+    materialRegistration.pDefinition = &materialDefinition;
     materialRegistration.materialPipelineId = 0;
     materialRegistration.pipelineId = VEHICLE_ENV_MAP_MATERIAL_ID;
     materialRegistration.definitionType = PS2_MATERIAL_PIPELINE_DEFINITION;
@@ -157,7 +205,7 @@ RxPipeline *CreateVehicleEnvMapMaterialPipelines(RxPipeline **pMaterial, RxPipel
 
     PS2PipelineRegistration specularRegistration;
     *pMaterial = material;
-    specularRegistration.pDefinition = D_008A2D70;
+    specularRegistration.pDefinition = &specularDefinition;
     specularRegistration.materialPipelineId = 0;
     specularRegistration.pipelineId = VEHICLE_SPECULAR_MATERIAL_ID;
     specularRegistration.definitionType = PS2_MATERIAL_PIPELINE_DEFINITION;

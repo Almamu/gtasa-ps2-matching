@@ -21,6 +21,7 @@ matched:
 - DrawWindowedText__12CMenuManagerFfffPcPcUc
 - FindFreeGalleryPhotoSlot__12CMenuManagerFv
 - FrontEndFilenames
+- FrontEndMenuManager
 - GetNumberOfMenuOptions__12CMenuManagerFv
 - HasLanguageChanged__12CMenuManagerFv
 - InitialiseChangedLanguageSettings__12CMenuManagerFv

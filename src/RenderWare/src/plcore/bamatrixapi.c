@@ -1,5 +1,6 @@
 #include "bamatrix.h"
 #include "baerr.h"
+#include "bamemory.h"
 
 #include <math.h>
 
@@ -31,7 +32,8 @@ extern RwError *func_003332A0(RwError *error);
 extern RwModuleInfo matrixModule;
 extern RwInt32 _rwMatrixFreeListBlockSize;
 extern RwInt32 _rwMatrixFreeListPreallocBlocks;
-extern RwFreeList matrixFreeList;
+/* (0x824FC0) */
+RwFreeList matrixFreeList;
 extern RwMatrix *RwMatrixRotateOneMinusCosineSine(RwMatrix *matrix, const RwV3d *unitAxis, RwReal oneMinusCosine,
                                                   RwReal sine, RwOpCombineType combineOp);
 

@@ -1,6 +1,6 @@
 src: src/RenderWare/src/barasterapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O3
+flags: -O3 -fno-common
 matched:
 - RwRasterClear
 - RwRasterClearRect
@@ -23,4 +23,5 @@ matched:
 - RwRasterUnlockPalette
 - RwRasterValidatePlugins
 - _rwRasterClose
+- _rwRasterFreeList
 - _rwRasterOpen

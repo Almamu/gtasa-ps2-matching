@@ -1,4 +1,5 @@
 #include <rwcore.h>
+#include "RenderWare/src/plcore/bamemory.h"
 #include <string.h>
 
 #include "pipelineglobals.h"
@@ -21,7 +22,8 @@ extern RxHeap *_rxHeapGlobal;
 extern RwInt32 _rxPipesFreeListBlockSize, _rxPipesFreeListPreallocBlocks;
 extern RwInt32 _rxHeapInitialSize;
 extern RwInt32 _rxPipelineMaxNodes;
-extern RwFreeList _rxPipesFreeList;
+/* (0x82A8D8) */
+RwFreeList _rxPipesFreeList;
 
 extern RxHeap *RxHeapCreate(RwUInt32 size);
 extern void RxHeapDestroy(RxHeap *heap);

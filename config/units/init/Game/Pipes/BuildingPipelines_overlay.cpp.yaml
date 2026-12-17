@@ -16,6 +16,12 @@ matched:
 constants:
   CreatePipe__23CCustomBuildingPipelineFv+0x40: 0x008A3000
   CreatePipe__25CCustomBuildingDNPipelineFv+0x40: 0x008A30B0
+  buildingDNEnvMapMaterialDefinition: 0x008A3180
+  buildingDNUVAMaterialDefinition: 0x008A32E0
+  buildingDayNightMaterialDefinition: 0x008A3020
+  buildingEnvMapMaterialDefinition: 0x008A30D0
+  buildingMaterialDefinition: 0x008A2F70
+  buildingUVAMaterialDefinition: 0x008A3230
   func_0089EC50+0x40: 0x008A3160
   func_0089EF70+0x40: 0x008A3210
   func_0089F1C0+0x40: 0x008A32C0

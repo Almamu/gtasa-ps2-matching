@@ -83,8 +83,8 @@ matched:
 - ControlSubTask__22CTaskComplexWaitForBusFP4CPed
 - ControlSubTask__23CTaskComplexHitResponseFP4CPed
 - ControlSubTask__23CTaskComplexUseSequenceFP4CPed
+- ControlSubTask__24CTaskComplexUseAttractorFP4CPed
 - ControlSubTask__26CTaskComplexUseMobilePhoneFP4CPed
-- ControlSubTask__27CTaskComplexWaitAtAttractorFP4CPed
 - ControlSubTask__28CTaskComplexHitByGunResponseFP4CPed
 - ControlSubTask__28CTaskComplexUseScriptedBrainFP4CPed
 - ControlSubTask__29CTaskComplexWaitForDryWeatherFP4CPed
@@ -459,6 +459,7 @@ matched:
 - __vt__24CTaskComplexUseAttractor
 - __vt__24CTaskSimpleTriggerLookAt
 - __vt__26CTaskComplexUseMobilePhone
+- __vt__27CTaskComplexWaitAtAttractor
 - __vt__28CTaskComplexUseEffectRunning
 - __vt__28CTaskComplexUseScriptedBrain
 - __vt__29CTaskComplexWaitForDryWeather

@@ -1,6 +1,6 @@
 src: src/RenderWare/world/balight.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -fstrict-aliasing -ffast-math
+flags: -O3 -fstrict-aliasing -ffast-math -fno-common
 matched:
 - LightSync
 - RpLightCreate
@@ -20,6 +20,7 @@ matched:
 - RpLightValidatePlugins
 - _rpLightChunkInfoRead
 - _rpLightClose
+- _rpLightFreeList
 - _rpLightOpen
 constants:
   LightTidyDestroyLight: 0x0037D650

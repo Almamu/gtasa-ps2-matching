@@ -164,7 +164,8 @@ int func_005459B0(void);
 
 /* TODO(#1464): libmpeg's is dmaRefImage's own static (_sprtagdata.51). gcc gives a static (the function's or the
    file's) no symbol of its own in .bss, only a relocation against the section, which the build can't place by
-   address, so it's a global here */
+   address, so it's a global here, and the unit is compiled with -fno-common so that it's in .bss (a common symbol
+   has no section to place) */
 u_long _sprtagdata[64] __attribute__((aligned(64))); /* the source chain: a REF tag per half, the last an REFE */
 
 /* a source chain tag (3: REF, 0: REFE) for one 48-quadword half (invented name) */

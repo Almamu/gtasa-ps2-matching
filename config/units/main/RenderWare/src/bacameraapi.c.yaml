@@ -1,6 +1,6 @@
 src: src/RenderWare/src/bacameraapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -fstrict-aliasing
+flags: -O3 -fstrict-aliasing -fno-common
 matched:
 - CameraBeginUpdate
 - CameraBuildParallelViewMatrix
@@ -20,4 +20,5 @@ matched:
 - RwCameraShowRaster
 - RwCameraValidatePlugins
 - _rwCameraClose
+- _rwCameraFreeList
 - _rwCameraOpen

@@ -4540,6 +4540,8 @@ void CMenuManager::SetFrontEndRenderStates()
     RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
 }
 
+// without PC's members, which the PS2's CMenuManager doesn't have (the user tracks, the resolution, the mouse and
+// joystick settings)
 void CMenuManager::SetDefaultPreferences(int8 ScreenToDefault)
 {
     switch (ScreenToDefault)
@@ -4550,8 +4552,6 @@ void CMenuManager::SetDefaultPreferences(int8 ScreenToDefault)
         m_PrefsAudioOutputMode = AE_OUTPUT_MODE_STEREO;
         m_PrefsUseBass = true;
         m_PrefsAutoRetune = true;
-        m_PrefsAutoMediaScan = false;
-        m_PrefsPlayMode = AE_PLAY_MODE_RADIO;
         AudioEngine.SetMusicMasterVolume(FrontEndMenuManager.m_PrefsMusicVolume);
         AudioEngine.SetEffectsMasterVolume(FrontEndMenuManager.m_PrefsSfxVolume);
         AudioEngine.SetBassEnhanceOnOff(FrontEndMenuManager.m_PrefsUseBass);
@@ -4566,31 +4566,19 @@ void CMenuManager::SetDefaultPreferences(int8 ScreenToDefault)
         CRenderer::SetLodDistanceScale(m_PrefsLOD);
         m_PrefsFrameLimiter = true;
         m_PrefsDisplayHud = true;
-        m_PrefsSavePhotosToGallery = true;
-        m_PrefsMipMap = true;
-        m_PrefsAntiAliasing = 1;
-        m_PrefsAntiAliasingDisp = 1;
         m_PrefsUseWideScreen = false;
         m_PrefsShowLegend = false;
         m_field24 = 0;
-        m_PrefsResolutionDisp = m_PrefsResolution;
         for (int32 i = 0; i < NUM_MAP_LEGEND_GROUPS; i++)
             m_field45[i] = true;
         m_PrefsShowSubtitles = false;
         break;
     case SCR_CONTROLLER_CONFIG_PC:
-        m_ControlMethod = 0;
         MousePointerStateHelper.SetUpAndDownInverted(false);
         CVehicle::m_bEnableMouseSteering = false;
         CCamera::m_fMouseAccelHorzntl = MOUSE_ACCEL_DEFAULT;
         CCamera::m_bUseMouse3rdPerson = true;
         CVehicle::m_bEnableMouseFlying = true;
-        m_PrefsJoyLeftXInvert = false;
-        m_PrefsJoyLeftYInvert = false;
-        m_PrefsJoyRightXInvert = false;
-        m_PrefsJoyRightYInvert = false;
-        m_PrefsJoyLeftAxisInvert = false;
-        m_PrefsJoyRightAxisInvert = false;
         break;
     }
 }

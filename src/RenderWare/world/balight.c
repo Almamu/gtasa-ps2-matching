@@ -1,4 +1,5 @@
 #include <rpworld.h>
+#include "RenderWare/src/plcore/bamemory.h"
 #include <math.h>
 #include <string.h>
 
@@ -38,7 +39,8 @@ extern RwModuleInfo lightModule;
 extern RwPluginRegistry lightTKList;
 extern RwInt32 _rpLightFreeListBlockSize;
 extern RwInt32 _rpLightFreeListPreallocBlocks;
-extern RwFreeList _rpLightFreeList;
+/* (0x82A978) */
+RwFreeList _rpLightFreeList;
 
 extern RwInt32 _rwPluginRegistryAddPlgnStrmlwysCB(RwPluginRegistry *registry, RwUInt32 pluginID,
                                                  RwPluginDataChunkAlwaysCallBack callback);

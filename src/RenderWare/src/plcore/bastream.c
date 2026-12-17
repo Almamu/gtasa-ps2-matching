@@ -1,4 +1,5 @@
 #include <rwplcore.h>
+#include "bamemory.h"
 
 #include <string.h>
 
@@ -25,7 +26,8 @@ enum
 extern RwModuleInfo streamModule;
 extern RwInt32 _rwStreamFreeListBlockSize;
 extern RwInt32 _rwStreamFreeListPreallocBlocks;
-extern RwFreeList _rwStreamFreeList;
+/* (0x825010) */
+RwFreeList _rwStreamFreeList;
 
 extern RwInt32 func_003331D8(RwInt32 code, ...);
 extern RwError *func_003332A0(RwError *error);
