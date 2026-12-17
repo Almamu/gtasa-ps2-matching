@@ -132,6 +132,23 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   (128d60). An asm holding `vcallms` (volatile or not) does the same to the code before it in its block only. So code
   after an inlined VU0 helper that looks unoptimised where the game's isn't points at a volatile asm the game didn't
   have there.
+- How the back end does that (mwccps2.exe, checked with scratch copies and small test files, 2026-12-17). Its local
+  CSE (LocalCSE.c, 0x4bdab0) works on extended basic blocks (0x4bdcb0: a successor with a single predecessor carries
+  on with the table), copy propagation included, and skips a whole block whose flags have 0x80 or 0x100. A call
+  (`jal`, flag 8) empties the table; an entry also dies when its result register is redefined. Code generation keeps
+  a per-function asm state (0x5b7f26, cleared for each function at 0x437e5b): a volatile asm instruction starts a new
+  block and sets 0x80 in the state (0x4ccb9e), and every asm instruction emitted after that, in code-generation
+  order, ORs the state into its own block (0x4cd834). So after the first instruction of an asm volatile, every later block that
+  holds any asm instruction loses CSE, copy propagation and zero-extension elimination (`lhu` then `andi 0xffff`),
+  and blocks without asm keep them: a volatile `cfc2.i` in a loop's body leaves the triangle loads before it alone
+  (they were generated earlier) but not those of a later loop; an `asm volatile("")` with no instruction does
+  nothing. `vcallms`/`vcallmsr` (opcodes 0x24f-0x251) set 0x80 on their own block whether volatile or not (0x4cd65e),
+  which is the "code before it in its block"; `__I_c2` isn't an asm instruction and sets nothing. `.set noreorder` in
+  an asm block sets 0x4088 until `.set reorder`. Of the three CSE runs before register allocation (0x436b50), the one
+  after 0x4c1ed0 is the one that merges the triangle loops' addresses. Still unexplained: the game's
+  ProcessVerticalLineTriangles, TestSphereTriangles and TestLineWithSpecificTris work the plane's `i * 8` out again
+  after the triangle's (no call between, no `andi`), which none of the asm forms gives; a call would (the
+  IsSeeThrough calls do it in TestLineTriangles).
 - Metrowerks has a whole-function mode in which the delay-slot filler moves nothing between blocks: a slot is filled
   only by copying a branch target's first instruction (the branch goes to target+4), the original stays behind dead
   after a `b`, and fall-through slots stay empty (the frame size can change too). Known triggers, anywhere in the
