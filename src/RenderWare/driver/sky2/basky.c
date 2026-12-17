@@ -925,6 +925,9 @@ typedef struct SkyDisplayMode
     RwUInt32 flags;
     RwUInt8 displayModeData[4];
     RwInt32 displayRasterFormat;
+    RwUInt8 fieldData[2]; /* the frame and display buffers' counts (func_00358908) */
+    RwUInt8 gsMode;
+    RwUInt8 sharedDisplay; /* the display buffers are in the frame buffers' memory (name invented) */
 } SkyDisplayMode;
 
 extern SkyDisplayMode D_0082A3D0;
@@ -3273,6 +3276,130 @@ RwBool func_00357E08(void)
     else
     {
         D_0066C32C = 0x100;
+    }
+
+    return TRUE;
+}
+
+/* The GS memory a buffer of this size and depth takes: whole pages, 64x64 pixels at 16 bits, 64x32 at 32 (name
+ * invented) */
+#define SKYBUFFERSIZE(_size, _width, _height, _depth)                                                                 \
+    _size = (((_width) + 63) & ~63) * (((_depth) == 16) ? (((_height) + 63) & ~63) : (((_height) + 31) & ~31));     \
+    if ((_depth) == 16)                                                                                              \
+        _size *= 2;                                                                                                  \
+    else                                                                                                             \
+        _size *= 4
+
+/* Checks the display mode the device is to start with and fills in its GS mode and raster formats (the device's
+ * start, 0x0035904C; name unknown).
+ * Near-miss (212 of 214 instructions, the rest the same code): only where the shared `return FALSE` lands differs.
+ * The game keeps the first one, after the height checks (0x00358950), and the others branch back to it; here
+ * gcc's cross-jumping keeps the display format's (so the last height test branches forward, and the memory tests
+ * end the other way round). */
+RwBool func_00358908(void)
+{
+    RwUInt32 frameSize, displaySize, zBufferSize, memory;
+    RwInt32 format, depth;
+
+    if (!D_0082A3D0.gsMode)
+    {
+        if (D_0082A3D0.displayHeight != 224 && D_0082A3D0.displayHeight != 448 &&
+            D_0082A3D0.displayHeight != 256 && D_0082A3D0.displayHeight != 480 &&
+            D_0082A3D0.displayHeight != 512)
+        {
+            return FALSE;
+        }
+
+        if (D_0082A3D0.displayHeight == 480)
+        {
+            D_0082A3D0.gsMode = SCE_GS_DTV480P;
+        }
+        else if (D_0082A3D0.displayHeight == 256 || D_0082A3D0.displayHeight == 512)
+        {
+            D_0082A3D0.gsMode = SCE_GS_PAL;
+        }
+        else
+        {
+            D_0082A3D0.gsMode = SCE_GS_NTSC;
+        }
+    }
+
+    if (D_0082A3D0.gsMode != SCE_GS_NTSC && D_0082A3D0.gsMode != SCE_GS_DTV480P && D_0082A3D0.gsMode != SCE_GS_PAL)
+    {
+        return FALSE;
+    }
+
+    /* both buffer counts at once (0x003589C8) */
+    if (D_0082A3D0.sharedDisplay && *(RwUInt16 *)D_0082A3D0.fieldData != 0x202)
+    {
+        return FALSE;
+    }
+
+    if ((D_0082A3D0.fieldData[0] < 1 || D_0082A3D0.fieldData[0] > 2) ||
+        (D_0082A3D0.fieldData[1] < 1 || D_0082A3D0.fieldData[1] > 2) ||
+        (D_0082A3D0.frameDepth != 16 && D_0082A3D0.frameDepth != 32) ||
+        (D_0082A3D0.displayDepth != 16 && D_0082A3D0.displayDepth != 32))
+    {
+        return FALSE;
+    }
+
+    SKYBUFFERSIZE(frameSize, D_0082A3D0.frameWidth, D_0082A3D0.frameHeight, D_0082A3D0.frameDepth);
+    SKYBUFFERSIZE(displaySize, D_0082A3D0.displayWidth, D_0082A3D0.displayHeight, D_0082A3D0.displayDepth);
+    SKYBUFFERSIZE(zBufferSize, D_0082A3D0.frameWidth, D_0082A3D0.frameHeight, D_00667A94);
+
+    if (D_0082A3D0.sharedDisplay && frameSize < displaySize)
+    {
+        return FALSE;
+    }
+
+    format = D_0082A3D0.frameRasterFormat;
+    if (format)
+    {
+        depth = D_0082A3D0.frameDepth;
+        if (depth == 16 && format != rwRASTERFORMAT1555)
+        {
+            return FALSE;
+        }
+        if (depth == 32 && format != rwRASTERFORMAT8888)
+        {
+            return FALSE;
+        }
+    }
+    else
+    {
+        D_0082A3D0.frameRasterFormat = (D_0082A3D0.frameDepth == 16) ? rwRASTERFORMAT1555 : rwRASTERFORMAT8888;
+    }
+
+    format = D_0082A3D0.displayRasterFormat;
+    if (format)
+    {
+        depth = D_0082A3D0.displayDepth;
+        if (depth == 16 && format != rwRASTERFORMAT1555)
+        {
+            return FALSE;
+        }
+        if (depth == 32 && format != rwRASTERFORMAT8888)
+        {
+            return FALSE;
+        }
+    }
+    else
+    {
+        D_0082A3D0.displayRasterFormat = (D_0082A3D0.displayDepth == 16) ? rwRASTERFORMAT1555 : rwRASTERFORMAT8888;
+    }
+
+    /* the GS's 4MB */
+    memory = frameSize * D_0082A3D0.fieldData[0];
+    if (!D_0082A3D0.sharedDisplay)
+    {
+        if (displaySize * D_0082A3D0.fieldData[1] + memory + zBufferSize > 0x400000)
+        {
+            return FALSE;
+        }
+    }
+    else if (memory + zBufferSize > 0x400000)
+    {
+        return FALSE;
     }
 
     return TRUE;

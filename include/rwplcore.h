@@ -6,8 +6,8 @@
 #include <stddef.h>
 
 /* basic types */
-typedef long RwFixed;
 typedef int RwInt32;
+typedef RwInt32 RwFixed; /* 32 bits, as the image resampling's shifts show (baresamp.c) */
 typedef unsigned int RwUInt32;
 typedef short RwInt16;
 typedef unsigned short RwUInt16;

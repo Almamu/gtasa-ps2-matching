@@ -3,6 +3,7 @@ compiler: ee-gcc2.95.3-136
 flags: -O3 -fstrict-aliasing -fno-common
 matched:
 - CameraBeginUpdate
+- CameraBuildParallelClipPlanes
 - CameraBuildParallelViewMatrix
 - CameraBuildPerspViewMatrix
 - CameraEndUpdate

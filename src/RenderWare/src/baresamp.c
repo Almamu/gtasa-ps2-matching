@@ -2,21 +2,72 @@
 
 /* The number left in this file is the 32 bits a pixel of the images it resamples in (#4452) */
 
-/* The file's RCS id, which the exe holds with these bytes */
-static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/baresamp.c#1 $";
+/* The PS2's executable has no RCS id for this file (it has bacamera.c's and badevice.c's), so none here */
 
-/* The SDK's baresamp.obj (rwcore.lib, stamped 48 build 9044) has the same bytes as the game. Android's (baresamp.cpp) */
+/* Built for the PS2 with the sky2 driver files' flags (-funroll-loops unrolls RwImageResample's row loop by two).
+   GetSpan (0x003435C0) and GetAvgPixel (0x003438C0) keep their own copies: gcc inlines neither. The fixed point
+   conversions are rwplcore.h's RwFixedToInt, RwIntToFixed, RwFixedToReal and RwRealToFixed, and a span's first whole
+   pixel is RwIntToFixed(RwFixedToInt(start) + 1) (0x00343680, 0x00343960: the add comes before the shift) */
 
-/* The fixed point conversions are rwplcore.h's RwFixedToInt, RwIntToFixed and RwFixedToReal (Android's own
-   rwFIXEDTOREAL, without the bracket round the cast, moves one fmul under VC6; its rwFIXEDONE is the SDK's
-   RwIntToFixed(1), as rpworld.h writes it) */
+/* rwplcore.h's fixed point and colour macros */
+#define RwFixedToInt(a) ((a) >> 16)
+#define RwIntToFixed(a) ((a) << 16)
+#define RwRealToFixed(a) ((RwFixed)((a) * (RwReal)65536.0))
+#define RwFixedToReal(a) ((RwReal)(a) * (RwReal)(1.0 / 65536.0))
 
-/* Both match against rwcore.lib's baresamp.obj (the game's bytes) once each one-row arm makes its own scale from the
-   fixed point span again (`nScale = RwFixedToReal(end - start);`, where the drafts reused nArea), GetAvgPixel's nPos
-   is initialised where it's declared (as GetSpan's is) and the conversions are rwplcore.h's macros. libGTASA's
-   DWARF gives nScale nArea's value at the start of the one-row arms (rwline2). Before that, VC6 kept nArea on the x87
-   stack through GetSpan's else arm and RwImageResample copied it once per pixel instead of the original's two copies
-   (rwsched, rw6a, rwp2a, free3, rwline). */
+#define RwInt32FromRealMacro(x) ((RwInt32)(x))
+
+#define RwRGBARealAdd(o, a, b)                                                                                         \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        (o)->red = (((a)->red) + ((b)->red));                                                                          \
+        (o)->green = (((a)->green) + ((b)->green));                                                                    \
+        (o)->blue = (((a)->blue) + ((b)->blue));                                                                       \
+        (o)->alpha = (((a)->alpha) + ((b)->alpha));                                                                    \
+    }                                                                                                                  \
+    MACRO_STOP
+
+#define RwRGBARealScale(o, a, scale)                                                                                   \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        (o)->red = (((a)->red) * (scale));                                                                             \
+        (o)->green = (((a)->green) * (scale));                                                                         \
+        (o)->blue = (((a)->blue) * (scale));                                                                           \
+        (o)->alpha = (((a)->alpha) * (scale));                                                                         \
+    }                                                                                                                  \
+    MACRO_STOP
+
+#define RwRGBARealFromRwRGBA(o, i)                                                                                     \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        (o)->red = (((RwReal)(((i)->red))) * ((RwReal)((1.0 / 255.0))));                                               \
+        (o)->green = (((RwReal)(((i)->green))) * ((RwReal)((1.0 / 255.0))));                                           \
+        (o)->blue = (((RwReal)(((i)->blue))) * ((RwReal)((1.0 / 255.0))));                                             \
+        (o)->alpha = (((RwReal)(((i)->alpha))) * ((RwReal)((1.0 / 255.0))));                                           \
+    }                                                                                                                  \
+    MACRO_STOP
+
+#define RwRGBAFromRwRGBAReal(o, i)                                                                                     \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        RwInt32 quantize;                                                                                              \
+                                                                                                                       \
+        quantize = RwInt32FromRealMacro(((i)->red * (RwReal)255.0) + (RwReal)0.5);                                     \
+        (o)->red = (RwUInt8)quantize;                                                                                  \
+        quantize = RwInt32FromRealMacro(((i)->green * (RwReal)255.0) + (RwReal)0.5);                                   \
+        (o)->green = (RwUInt8)quantize;                                                                                \
+        quantize = RwInt32FromRealMacro(((i)->blue * (RwReal)255.0) + (RwReal)0.5);                                    \
+        (o)->blue = (RwUInt8)quantize;                                                                                 \
+        quantize = RwInt32FromRealMacro(((i)->alpha * (RwReal)255.0) + (RwReal)0.5);                                   \
+        (o)->alpha = (RwUInt8)quantize;                                                                                \
+    }                                                                                                                  \
+    MACRO_STOP
+
+enum
+{
+    rwIMAGEGAMMACORRECTED = 2
+};
+
 static void ImageResampleGetSpan(const RwImage *_image, RwFixed _nStartX, RwFixed _nEndX, RwFixed _nY,
                                  RwRGBAReal *_rrpCol)
 {
@@ -36,7 +87,7 @@ static void ImageResampleGetSpan(const RwImage *_image, RwFixed _nStartX, RwFixe
     else
     {
         RwRGBAReal rrAdd;
-        RwFixed nPos = RwIntToFixed(RwFixedToInt(_nStartX)) + RwIntToFixed(1);
+        RwFixed nPos = RwIntToFixed(RwFixedToInt(_nStartX) + 1);
 
         RwRGBARealFromRwRGBA(_rrpCol, rpSpan);
         nScale = RwFixedToReal(nPos - _nStartX);
@@ -61,7 +112,6 @@ static void ImageResampleGetSpan(const RwImage *_image, RwFixed _nStartX, RwFixe
     RwRGBARealScale(_rrpCol, _rrpCol, nScale);
 }
 
-/* the original inlines this into RwImageResample, and it has no address of its own (VC6 does so by itself) */
 static void ImageResampleGetAvgPixel(const RwImage *_image, RwFixed _nXStart, RwFixed _nXEnd, RwFixed _nYStart,
                                      RwFixed __nYEnd, RwRGBAReal *_rrpCol)
 {
@@ -79,10 +129,11 @@ static void ImageResampleGetAvgPixel(const RwImage *_image, RwFixed _nXStart, Rw
     else
     {
         RwRGBAReal rrAdd;
-        RwFixed nPos = RwIntToFixed(RwFixedToInt(_nYStart)) + RwIntToFixed(1);
+        RwFixed nPos = RwIntToFixed(RwFixedToInt(_nYStart) + 1);
 
         ImageResampleGetSpan(_image, _nXStart, _nXEnd, _nYStart, _rrpCol);
-        RwRGBARealScale(_rrpCol, _rrpCol, RwFixedToReal(nPos - _nYStart));
+        nScale = RwFixedToReal(nPos - _nYStart);
+        RwRGBARealScale(_rrpCol, _rrpCol, nScale);
 
         while (RwFixedToInt(nPos) != RwFixedToInt(__nYEnd))
         {

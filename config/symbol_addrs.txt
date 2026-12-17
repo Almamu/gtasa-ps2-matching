@@ -174,6 +174,9 @@ RwImageGammaCorrect = 0x00341A68; // type:func
 _rwImageGammaCorrectArrayOfRGBA = 0x003426D8; // type:func
 _rwImageGammaUnCorrectArrayOfRGBA = 0x00342758; // type:func
 RwImageResample = 0x00343B40; // type:func
+// baresamp.c's statics (names from Android's baresamp.cpp)
+ImageResampleGetSpan = 0x003435C0; // type:func
+ImageResampleGetAvgPixel = 0x003438C0; // type:func
 
 // RenderWare pipeline SDK names.
 RxClusterUnlock = 0x0036BB80; // type:func
