@@ -92,9 +92,15 @@ inline CCompressedAnimBlendKeyFrame &CAnimBlendSequence::GetCompressedKeyFrame(i
         return *(CCompressedAnimBlendKeyFrame *)(m_pKeyFrames + i * sizeof(CCompressedAnimBlendKeyFrameNoTrans));
 }
 
+// The time in a local of its own: declared in the inline, it's numbered at the call, ahead of the scale, as
+// CAnimManager::LoadAnimFile's conversions have it (109768: key.time in $f2, 60.0f in $f1); with the parameter used
+// directly the key's load is generated after the constant, and assigning the parameter (`f = f * ...`) reorders the
+// two constants instead. CAnimBlendSequence::CompressKeyframes is the same either way.
+// TODO(#1522): a copy only the register numbering needs; the original's form is unknown
 inline CompressedFloat CompressKeyframeTimeFloat(const float f)
 {
-    return f * COMPRESSED_KEYFRAME_TIME_SCALE + 0.5f;
+    float time = f;
+    return time * COMPRESSED_KEYFRAME_TIME_SCALE + 0.5f;
 }
 
 inline float DecompressKeyframeTimeFloat(const CompressedFloat i)
