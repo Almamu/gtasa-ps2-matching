@@ -96,6 +96,16 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   GenerateOneRandomCar). `auto_inline` is different: what counts is its state when the *called* function is parsed,
   so an `auto_inline` region may end right after a function. A function is only inlined into callers defined after
   it, so definition order matters too.
+- Metrowerks' auto-inliner (`#pragma auto_inline on`, for functions not declared `inline`) goes by the callee's
+  statement count before any inlining into it: up to 14 statements it's inlined, from 15 it's called. A call of an
+  inline function counts as one statement however big that function is, a macro's block as all of its statements (the
+  braces add none). With `extern int g[64];`, `void f(int a)` made
+  of 14 `g[i] = a;` lines is inlined into `void h(int a) { f(a); }`, with 15 it's called, and so is 14 lines plus a
+  call of an `inline` function of ten. Functions declared `inline` are inlined whatever their size. So when the game
+  inlines a function that ours calls (or the reverse) and no `inline_depth` explains it, compare their sizes: moving
+  statements into an `inline` helper brings one under the limit (Collision.cpp's LoadColTriangleQuads and
+  SphereTriangleTest, for TestSphereTriangle). A sweep (2026-12-17) found no unmatched Metrowerks function (main,
+  MC.PM, INIT.PM) whose out-of-line calls differ from the game's any more.
 - For VU0 calls, use the compiler intrinsic `__I_c2(VCALLMS(addr))` as in Collision.cpp. Existing VU0
   assembly can affect scheduling on either side of the block. When replacing it, verify the surrounding
   instructions as well as the VU0 operation itself.
@@ -114,6 +124,14 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   invariant motion, wherever the statement sits. `asm(...)` without `volatile` and `asm {}` leave it on. So a game
   function with all its loops in the `b test` shape and its expressions recomputed may have one of these inlined
   (Population.cpp's AddPed: with the optimiser on it's 505 instructions where the game has 521).
+- In a function the IR optimiser skips, an asm volatile (gcc-style or `asm volatile {}`) can take common
+  subexpressions and copy propagation away from the code after it well past its own block, through branches and
+  calls: Collision.cpp's SphereCastVersusVsPoly, which inlines TestSphereTriangle, got every 1/4096 and 1/128
+  rematerialised and each short copied, sign-extended (`dsll32`/`dsra32`), into DecompressNormalFloat's parameter until
+  nothing in the inlined function was volatile; the game loads each scale once and converts the shorts as they are
+  (128d60). An asm holding `vcallms` (volatile or not) does the same to the code before it in its block only. So code
+  after an inlined VU0 helper that looks unoptimised where the game's isn't points at a volatile asm the game didn't
+  have there.
 - Metrowerks has a whole-function mode in which the delay-slot filler moves nothing between blocks: a slot is filled
   only by copying a branch target's first instruction (the branch goes to target+4), the original stays behind dead
   after a `b`, and fall-through slots stay empty (the frame size can change too). Known triggers, anywhere in the

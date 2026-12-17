@@ -1567,6 +1567,60 @@ inline void StartSphereTriangleTest(const CVuVector &sphere, const RwUInt128 *pQ
     __I_c2(VCALLMS(0x3a0));
 }
 
+// TestSphereTriangle's VU0 work in one asm: the sphere and triangle loaded, the sphere-triangle microprogram (at 0x3a0)
+// run and its result (vi1) read. An asm holding vcallms gives the code before it in its block no CSE or zero-extension
+// elimination, as the game's TestSphereTriangle shows (the indices' andi, 1270d0; sp+0 worked out twice, 1270ac), and
+// with nothing volatile the code after it keeps both (SphereCastVersusVsPoly, see LoadVectorQuad). Real name unknown.
+// TODO(#1518): a Metrowerks asm block standing in for the original's VU0 forms
+inline int32 SphereTriangleTest(const CVuVector &sphere, const RwUInt128 *aQuads)
+{
+    const CVuVector *pSphere = &sphere;
+    const RwUInt128 *pQuads = aQuads;
+    int32 result;
+    asm
+    {
+        lqc2 vf12, 0(pSphere)
+        lqc2 vf14, 0(pQuads)
+        lqc2 vf15, 16(pQuads)
+        lqc2 vf16, 32(pQuads)
+        lqc2 vf17, 48(pQuads)
+        vcallms 0x3a0
+        cfc2.i result, vi1
+    }
+    return result;
+}
+
+// TODO(#1518): CVuVector's conversion from a CVector and its assignment (VuVector.h) again, as asm without volatile:
+// in a function the IR optimiser skips, Metrowerks gives the code after an asm volatile no common subexpressions or
+// copy propagation, to the function's end, and SphereCastVersusVsPoly, which inlines TestSphereTriangle, has them
+// after it (its two scales loaded once and the shorts converted without sign extension, 128d60), while
+// CCollision::IsStoredPolyStillValidVerticalLine and COccluder::ProcessLineSegment need VuVector.h's volatile ones.
+// Real names unknown
+inline void LoadVectorQuad(CVuVector &quad, const CVector &v)
+{
+    const CVector *pSrc = &v;
+    CVuVector *pDst = &quad;
+    asm
+    {
+        ldr t0, 0(pSrc)
+        ldl t0, 7(pSrc)
+        lw t1, 8(pSrc)
+        pcpyld t2, t1, t0
+        sq t2, 0(pDst)
+    }
+}
+
+inline void CopyQuad(CVuVector &dst, const CVuVector &src)
+{
+    CVuVector *pDst = &dst;
+    const CVuVector *pSrc = &src;
+    asm
+    {
+        lq t0, 0(pSrc)
+        sq t0, 0(pDst)
+    }
+}
+
 // The PS2's (127090): VU0's sphere-triangle microprogram on the sphere's quadword and the triangle's, loaded as for the
 // line test
 bool CCollision::TestSphereTriangle(const CColSphere &sphere, const CollisionVector *aVectors,
@@ -1574,12 +1628,13 @@ bool CCollision::TestSphereTriangle(const CColSphere &sphere, const CollisionVec
 {
     RwUInt128 aQuads[4];
     CVuVector sphereQuad;
+    CVuVector centre;
 
-    sphereQuad = CVuVector(sphere.m_vecCentre);
+    LoadVectorQuad(centre, sphere.m_vecCentre);
+    CopyQuad(sphereQuad, centre);
     sphereQuad.w = sphere.m_fRadius;
     LoadColTriangleQuads(aQuads, aVectors, triangle, plane);
-    StartSphereTriangleTest(sphereQuad, aQuads);
-    return LineTriangleTestResult() != 0;
+    return SphereTriangleTest(sphereQuad, aQuads) != 0;
 }
 
 // The PS2's triangle loop (121430), TestLineOfSight's from start up to end: each triangle is loaded while VU0 tests
@@ -3722,18 +3777,21 @@ void CCollision::ClosestPointOnPoly(CColTriangle *pP, CVector *pVerts, CVector *
 }
 
 // Moves a point along a vector onto the plane through a point with the given normal, when the vector takes it there from
-// in front of the plane. Inlined twice into the PS2's SphereCastVersusVsPoly (128d3c and 129a40). Real name unknown
-inline bool MovePointOntoPlane(CVector &point, const CVector &onPlane, const CVector &n, const CVector &v)
+// in front of the plane. Inlined twice into the PS2's SphereCastVersusVsPoly (128d3c and 129a40): an int, its TRUE an
+// addiu (128f80; a bool's true is a daddiu), and the quotient in t's register (div.s $f8, $f8, $f1 at 129b14). Real name
+// unknown
+inline int32 MovePointOntoPlane(CVector &point, const CVector &onPlane, const CVector &n, const CVector &v)
 {
     CVector d = onPlane - point;
     float t = DotProduct(d, n);
     if (t > 0.0f)
-        return false;
+        return FALSE;
     float s = DotProduct(v, n);
     if (t <= s)
-        return false;
-    point += v * (t / s);
-    return true;
+        return FALSE;
+    t /= s;
+    point += v * t;
+    return TRUE;
 }
 
 // The PS2's: the triangle is skipped when see-through, and both spheres are tested against it on VU0 before the cast.
@@ -3742,11 +3800,10 @@ inline bool MovePointOntoPlane(CVector &point, const CVector &onPlane, const CVe
 // end's top. The game inlines TestSphereTriangle here (both vcallms 0x3a0) but calls PointInPoly (12910c, 129b70) and,
 // in the inlined ClosestPointOnLine, operator*(float, const CVector &) (129240) out of line. The rest of the cast is
 // the first PointInPoly's miss arm: the return true after it is the function's last block (129b90).
-// NONMATCHING: 925 of the game's 1011 instructions (difflib, relocations masked; 466 before the structure above). The
-// game decompresses the plane's normal and the vertices with no sign extension of the shorts (lh, then mtc1: ours
-// copies each into DecompressNormalFloat's and DecompressTranslationFloat's parameter, dsll32/dsra32, as the game's
-// CShadows::CastShadowEntityXY does at 1190c4) and loads its two scales once, ahead of them (128d64); the edge tests'
-// stack slots differ
+// NONMATCHING: 1007 of the game's 1011 instructions (difflib, relocations masked; 925 before TestSphereTriangle's
+// non-volatile asm, see LoadVectorQuad). The game leaves both inlined TestSphereTriangle's result branches' delay slots
+// empty and puts the `return true` in the jump's (128d4c, 1299e4), as an asm volatile cfc2.i gives, but that would
+// take the CSE from all the code after it
 bool CCollision::SphereCastVersusVsPoly(CColSphere *pA, CColSphere *pB, CColTriangle *pP, CColTrianglePlane *pPlane,
                                         CollisionVector *pVerts)
 {
@@ -3756,10 +3813,10 @@ bool CCollision::SphereCastVersusVsPoly(CColSphere *pA, CColSphere *pB, CColTria
         return true;
 
     CVector V[3], pip, n;
-    float r = pA->m_fRadius;
 
     pPlane->GetNormal(n);
     float pdtp = DotProduct(pA->m_vecCentre, n) - pPlane->GetNormalOffset();
+    float r = pA->m_fRadius;
     DecompressTranslationVector(V[0], pVerts[pP->m_nIndex1]);
     CVector vel = pB->m_vecCentre - pA->m_vecCentre;
     if (CMaths::Abs(pdtp) > r)
@@ -3778,7 +3835,8 @@ bool CCollision::SphereCastVersusVsPoly(CColSphere *pA, CColSphere *pB, CColTria
     if (!PointInPoly(&pip, pP, &n, V))
     {
         ClosestPointOnPoly(pP, V, &pip);
-        CColLine line(pip, pip - vel);
+        CVector end = pip - vel;
+        CColLine line(pip, end);
         if (TestLineSphere(line, *pA))
             return true;
         if (TestSphereTriangle(*pB, pVerts, *pP, *pPlane))
