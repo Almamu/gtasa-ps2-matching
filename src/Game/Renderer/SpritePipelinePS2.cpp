@@ -21,7 +21,7 @@ struct PS2SpriteVertex
     RwReal sine, cosine;
 };
 
-extern const PS2SpriteVertex *D_0066CB98;
+const PS2SpriteVertex *D_0066CB98;
 
 // The init overlay assigns the sprite instance callbacks at 0x896FA8 and 0x897A30.
 // The two instance and two render function names are invented.
@@ -68,7 +68,7 @@ struct PS2SpriteCorners
     RwUInt8 pad54[12];
 };
 
-extern const PS2SpriteCorners *D_0066CB84;
+const PS2SpriteCorners *D_0066CB84;
 
 RwBool PS2SpriteCornersInstance(PS2SpriteMeshData *pData, void **clusters)
 {
@@ -114,10 +114,10 @@ RwBool PS2SpriteCornersInstance(PS2SpriteMeshData *pData, void **clusters)
     return TRUE;
 }
 
-extern RxPipeline *D_0066CB94;
-extern RxPipeline *D_0066CB80;
-extern RwUInt8 D_0066CB88;
-extern RwUInt8 D_0066CB8C;
+RxPipeline *D_0066CB94;
+RxPipeline *D_0066CB80;
+RwUInt8 D_0066CB88;
+RwUInt8 D_0066CB8C;
 
 RwBool PS2SpriteRender(PS2SpriteVertex *pVerts, RwUInt32 count, RwMatrix *matrix)
 {
@@ -182,10 +182,10 @@ struct PS2TexturedTriangle
     RwRGBA colors[3];
 };
 
-extern const PS2TexturedTriangle *D_0066CC4C;
-extern RxPipeline *D_0066CC48;
-extern RwBool8 D_0066CC50;
-extern bool D_00668E88;
+const PS2TexturedTriangle *D_0066CC4C;
+RxPipeline *D_0066CC48;
+RwBool8 D_0066CC50;
+bool D_00668E88 = true;
 
 // The init overlay assigns the alternate triangle callbacks at 0x898CA4 and 0x898CB8.
 // The instance and packet writer names are invented.
@@ -471,10 +471,10 @@ RwBool PS2SpriteBridgeCallBack(RxPS2AllPipeData *pData)
     return BuildingBridgeEnd(pData);
 }
 
-extern const PS2TexturedTriangle *D_0066C5E4;
-extern RxPipeline *D_0066C5E0;
-extern RwBool8 D_0066C5E8;
-extern bool D_006680BC;
+const PS2TexturedTriangle *D_0066C5E4;
+RxPipeline *D_0066C5E0;
+RwBool8 D_0066C5E8;
+bool D_006680BC = true;
 
 RwBool PS2TexturedTrianglesRender(PS2TexturedTriangle *triangles, RwInt32 count, RwMatrix *matrix)
 {
@@ -516,14 +516,23 @@ struct PS2SpriteQuad
     RwUInt8 pad44[12];
 };
 
-extern const PS2SpriteQuad *D_0066C5D0;
-extern RxPipeline *D_0066C5CC;
-extern RwBool8 D_0066C5D4;
-extern const PS2SpriteCorners *D_0066C5C4;
-extern RxPipeline *D_0066C5C0;
-extern const PS2SpriteVertex *D_0066C474;
-extern RxPipeline *D_0066C470;
-extern RwBool D_0066C478;
+const PS2SpriteQuad *D_0066C5D0;
+RxPipeline *D_0066C5CC;
+RwBool8 D_0066C5D4;
+const PS2SpriteCorners *D_0066C5C4;
+RxPipeline *D_0066C5C0;
+const PS2SpriteVertex *D_0066C474;
+RxPipeline *D_0066C470;
+RwBool D_0066C478;
+
+// the material pipelines AtomicMaterialPipelines_overlay.cpp creates (each with the atomic pipeline after it)
+RxPipeline *D_0066C46C;
+RxPipeline *D_0066C5BC;
+RxPipeline *D_0066C5C8;
+RxPipeline *D_0066C5DC;
+RxPipeline *D_0066CB7C;
+RxPipeline *D_0066CB90;
+RxPipeline *D_0066CC44;
 
 RwBool PS2SpriteQuadsRender(PS2SpriteQuad *vertices, RwInt32 count, RwMatrix *matrix, RwBool fog)
 {
@@ -947,7 +956,7 @@ struct PS2ImmediateModeMeshState
     RwUInt32 reservedC;
     RwImVertexIndex *indices;
     RwUInt32 numIndices;
-    const RxRenderStateVector *renderState;
+    const RpMaterial *material;
 };
 
 struct rwPS2AllPipeData
@@ -971,7 +980,9 @@ extern PS2ImmediateModeMeshState D_00601370;
 extern RwMeshCache D_00667BE8;
 extern RwInt32 D_0066C3C0;
 extern RwUInt8 D_00667AC0;
-extern const RxRenderStateVector D_0064B5A0;
+// the immediate-mode pipelines' meshes' materials (untextured white, alpha 254), in .data after each material
+// pipeline's VU program table
+RpMaterial D_0064B5A0 = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
 
 enum
 {
@@ -987,7 +998,7 @@ static inline void SetImmediateModeClipMode(const PS2Im3DStash &stash, RwInt32 *
         *pMode = PS2_IMMEDIATE_NO_CLIP;
 }
 static inline RwBool SetupPS2ImmediateModeAtomic(rwPS2AllPipeData *pObject, RwMatrix **pMatrix,
-                                                 const RxRenderStateVector *pRenderState)
+                                                 const RpMaterial *pMaterial)
 {
     PS2Im3DPool *pPool = _rwIm3DGetPool();
     PS2Im3DStash &stash = pPool->stash;
@@ -1004,7 +1015,7 @@ static inline RwBool SetupPS2ImmediateModeAtomic(rwPS2AllPipeData *pObject, RwMa
         pObject->meshState->flags |= 0x100;
     pObject->meshCache->meshes[0] = NULL;
     PS2ImmediateModeMeshState *pMeshState = pObject->meshState;
-    pMeshState->renderState = pRenderState;
+    pMeshState->material = pMaterial;
     pMeshState->indices = stash.indices;
     pMeshState->numIndices = stash.numIndices;
     pObject->pipelineFlags = 0x7FFF8;
@@ -1057,10 +1068,10 @@ RwBool PS2TexturedTrianglesAlternateAtomicSetup(rwPS2AllPipeData *pObject, RwMat
     return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &D_0064B5A0);
 }
 
-extern const RxRenderStateVector D_0064A540;
-extern const RxRenderStateVector D_0064A4A0;
-extern const RxRenderStateVector D_00624A20;
-extern const RxRenderStateVector D_00624AC0;
+RpMaterial D_0064A540 = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
+RpMaterial D_0064A4A0 = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
+RpMaterial D_00624A20 = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
+RpMaterial D_00624AC0 = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
 
 RwBool PS2SpriteAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
 {
@@ -1082,28 +1093,28 @@ RwBool ImmediateMode3DAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
     return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &D_00624AC0);
 }
 
-extern const RxRenderStateVector D_00625B70;
+RpMaterial D_00625B70 = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
 
 RwBool GrassAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
 {
     return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &D_00625B70);
 }
 
-extern const RxRenderStateVector D_00625DC0;
+RpMaterial D_00625DC0 = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
 
 RwBool PS2SpriteQuadsAlternateAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
 {
     return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &D_00625DC0);
 }
 
-extern const RxRenderStateVector D_00625E60;
+RpMaterial D_00625E60 = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
 
 RwBool PS2SpriteQuadsAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
 {
     return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &D_00625E60);
 }
 
-extern const RxRenderStateVector D_00625F00;
+RpMaterial D_00625F00 = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
 
 RwBool PS2TexturedTrianglesAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
 {

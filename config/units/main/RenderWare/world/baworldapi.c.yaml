@@ -31,6 +31,7 @@ matched:
 - _rpWorldSectorForAllLocalLights
 - _rpWorldSetupSectorBoundingBoxes
 - _rpWorldUnregisterWorld
+- worldTKList
 constants:
   FindWorldSector: 0x0038A2F0
   WorldBuildMeshAtomicSector: 0x00388918

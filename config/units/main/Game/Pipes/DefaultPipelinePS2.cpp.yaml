@@ -13,6 +13,7 @@ matched:
 - WriteDefaultLightingMatrix__FRC7CMatrix
 - gDefaultAtomicPipeline
 - gDefaultMaterialPipeline
+- gDefaultSkinAtomicPipeline
 constants:
   bLastGeometryLit: 0x00667CE4
   bPipelineLightsChanged: 0x00667CE0

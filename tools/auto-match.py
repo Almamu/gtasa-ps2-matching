@@ -1357,6 +1357,34 @@ def overlay_pointer_data(game: "Game", obj: Path, functions: list[str], matched:
     return rejected
 
 
+def check_listed_data(game: "Game", obj: Path, src: str, listed: set[str], rejected: set[str],
+                      placed: dict[str, int]) -> None:
+    """Warn about the variables a unit lists by hand (`matched`) that the file doesn't define, or whose bytes (or, in
+    .bss, size) don't fit the game's asm file at their address: otherwise only the build's comparison finds them.
+    A warning, no more: they stay listed (a table of pointers to what the link resolves can fail this and still
+    build right). overlay_pointer_data has checked the pointer tables (`rejected`: the ones that failed)."""
+    data = mwobj.data_symbols(obj)
+    relocs = mwobj.data_relocations(obj)
+    names = {**game.known, **placed}
+    # (main's unit of an overlay's file: its data's pointers to what the overlay's unit places go to the overlay's
+    # copy, tools/build.py overlay_places: as the game's words have them)
+    resolve = (lambda symbol: None) if TARGET == "main" and is_overlay(src) else names.get
+    for name in sorted(listed):
+        address = game.known.get(name)
+        if address is None:
+            continue
+        if name not in data:
+            print(f"{src}: warning: {name}, listed by hand, isn't a variable the file defines")
+            continue
+        _, section, body, size = data[name]
+        # (a pointer to what has no name here, a vtable's folded or aliased function, an anonymous string: as the
+        # game's word has it)
+        if name in rejected or not game.constant_fits(address, section, body, size, relocs.get(name, ()), resolve,
+                                                      lambda symbol, target: True):
+            print(f"{src}: warning: {name}, listed by hand, doesn't fit the game's asm file at 0x{address:08X} "
+                  f"({section}, {size} bytes: bytes, size or section differ)")
+
+
 def local_table_functions(game, obj, constants, shared, blocked, gp0):
     """Place named file-local code referenced by verified data tables."""
     data = mwobj.data_symbols(obj)
@@ -1533,6 +1561,7 @@ def write_units(unit_matches: dict, game: "Game", target: str, storage_owners: d
         # dropped; main's are kept: a vtable or a table of named pointers can fail this check and still link right,
         # and the build's comparison decides)
         rejected = overlay_pointer_data(game, obj, funcs, named_data, constants, shared, blocked)
+        check_listed_data(game, obj, src, named_data, rejected, {**constants, **shared})
         if target != "main":
             named_data -= rejected
         if target != "main":

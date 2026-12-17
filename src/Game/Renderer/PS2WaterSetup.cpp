@@ -13,9 +13,10 @@ union PS2WaterDmaPacket
 
 extern RwUInt128 *D_0066C270;
 extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
-extern RwReal D_0066C488;
-extern RwReal D_00667D40, D_00667D44, D_00667D48, D_00667D4C;
-extern RwReal D_00667D50, D_00667D54, D_00667D58, D_00667D5C, D_00667D60, D_00667D64;
+RwReal D_0066C488;  // (CWaterLevel::RenderWater sets it)
+// the setup packet's wave parameters (CWaterLevel::RenderWater sets them), 1.0 to begin with (0x667D40-0x667D64)
+RwReal D_00667D40 = 1.0f, D_00667D44 = 1.0f, D_00667D48 = 1.0f, D_00667D4C = 1.0f;
+RwReal D_00667D50 = 1.0f, D_00667D54 = 1.0f, D_00667D58 = 1.0f, D_00667D5C = 1.0f, D_00667D60 = 1.0f, D_00667D64 = 1.0f;
 // The setup packet reads the camera position saved by CWaterLevel::RenderWater.
 CVector D_0083D3B0(0.0f, 0.0f, 0.0f);
 

@@ -163,8 +163,8 @@ RxPipelineNode *func_003919A0(RxPipelineNode *node, RwUInt32 vifOffset)
 #define rpLIGHTSPOTSOFT 0x82
 
 /* The lights' packet (the game's DefaultPipelinePS2.cpp writes it too) */
-extern RwReal *gLightingPacketCursor;
-extern RwUInt32 gLightingPacketQuadwordCount;
+RwReal *gLightingPacketCursor;
+RwUInt32 gLightingPacketQuadwordCount;
 
 /* Adds a light to the lights' packet: the object's inverse matrix (or the identity) with its scales before the first
  * one, then the light's colour and type, and the direction, position and radius, or both and the cone, its type uses;

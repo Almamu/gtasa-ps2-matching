@@ -98,6 +98,8 @@ matched:
 - StartAnim__18CTaskSimpleHitHeadFP4CPed
 - StartAnim__22CTaskSimpleEvasiveDiveFP4CPed
 - StartAnim__22CTaskSimpleEvasiveStepFP4CPed
+- WalkRoundCar_min_dot
+- WalkRoundObject_min_dot
 - __ct__18CTaskSimpleHitHeadFv
 - __ct__23CTaskComplexEvasiveStepFP7CEntityRC7CVector
 - __ct__24CTaskComplexWalkRoundCarFiRC7CVectorPC8CVehiclebi

@@ -201,15 +201,22 @@ extern "C" RwBool func_0048BD10(void *);
 extern const PS2MaterialCluster D_00601540;
 extern const PS2MaterialCluster D_00601560;
 extern const PS2MaterialCluster D_00601570;
-extern PS2MaterialCluster D_00846B20;
-extern PS2MaterialCluster D_00846B30;
-extern PS2MaterialCluster D_00846B40;
-extern PS2MaterialCluster D_00846B50;
-extern PS2MaterialCluster D_00846B60;
-extern PS2MaterialCluster D_00846B70;
+PS2MaterialCluster D_00846B20;
+PS2MaterialCluster D_00846B30;
+PS2MaterialCluster D_00846B40;
+PS2MaterialCluster D_00846B50;
+PS2MaterialCluster D_00846B60;
+PS2MaterialCluster D_00846B70;
 
 extern const RwUInt32 vu_005D1F80[];
-extern const RwUInt32 *D_00625AF0[];
+extern const RwUInt32 vu_005D1F50[];
+
+// the material pipeline's VU program table (32 slots, the first 16 the default program to begin with), in main's
+// .data: the function below sets the programs it draws with
+const RwUInt32 *D_00625AF0[32] = {
+    vu_005D1F50, vu_005D1F50, vu_005D1F50, vu_005D1F50, vu_005D1F50, vu_005D1F50, vu_005D1F50, vu_005D1F50,
+    vu_005D1F50, vu_005D1F50, vu_005D1F50, vu_005D1F50, vu_005D1F50, vu_005D1F50, vu_005D1F50, vu_005D1F50
+};
 
 static const RwUInt32 VIF_UNPACK_V4_32 = 12;
 static inline void SetGrassVertexClusterFlags(PS2MaterialCluster &cluster)

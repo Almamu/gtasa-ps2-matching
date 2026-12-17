@@ -9,6 +9,8 @@ enum { rwID_COREPLUGIN = 1, E_RW_READTEXMASK = 0x16, rwMEMHINTDUR_EVENT = 0x3000
        rwTEXTUREMAXMIPLEVELS = 16, rwID_TEXTUREMODULE = 0x408 };
 
 extern const RwChar textureMipmapSuffixDigits[];
+RwPluginRegistry textureTKList = { sizeof(RwTexture), sizeof(RwTexture), 0, 0, NULL, NULL };
+RwPluginRegistry texDictTKList = { sizeof(RwTexDictionary), sizeof(RwTexDictionary), 0, 0, NULL, NULL };
 RwTexDictionary *dummyTexDict = NULL;
 RwModuleInfo textureModule;
 RwInt32 _rwTextureFreeListBlockSize = 128;

@@ -13,6 +13,11 @@ matched:
 - CustomCarPipeMaterialSetup__14CCarFXRendererFP10RpMaterialPv
 - CustomPipeAtomicSetup__24CCustomCarEnvMapPipelineFP8RpAtomic
 - CustomPipeMaterialSetup__24CCustomCarEnvMapPipelineFP10RpMaterialPv
+- D_006685D0
+- D_00865330
+- D_00865340
+- D_00865350
+- D_00865360
 - Initialise__14CCarFXRendererFv
 - IsCCPCPipelineAttached__14CCarFXRendererFP8RpAtomic
 - MatPipeline__24CCustomCarEnvMapPipeline

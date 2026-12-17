@@ -24,7 +24,7 @@ struct MoviePlayerMemory
     unsigned char drawState[0x673300 - 0x6730B8];
 };
 
-extern MoviePlaybackWork *D_0066CC54;
+MoviePlaybackWork *D_0066CC54;  // (in main's .sbss)
 
 extern "C" char *strcpy(char *, const char *);
 extern "C" void sceSifInitRpc(unsigned int);
@@ -104,7 +104,7 @@ extern "C" int printf(const char *, ...);
 extern "C" void initAll(const char *);
 extern "C" int readMpeg(VideoDecoder *, MovieReadRing *, MovieStreamFile *, bool, int);
 extern "C" void termAll();
-extern int D_0066CC58;
+int D_0066CC58;  // (in main's .sbss)
 
 // 0x89A0E0: name invented.
 extern "C" void playMovie(const char *filename, bool canSkip, int skipAfterBytes)

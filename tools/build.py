@@ -532,7 +532,8 @@ def lowest_bit_alignment(addr: int, data: bool = False) -> int:
 UNNAMED = re.compile(r"(D|jtbl)_[0-9A-F]{8}$")
 
 
-def span_end(objects: dict, starts: list[int], by_addr: dict[int, str], addr: int, size: int) -> int:
+def span_end(objects: dict, starts: list[int], by_addr: dict[int, str], addr: int, size: int,
+             padded_end: bool = True) -> int:
     """where the asm files a placed variable covers end: those it spans (splat split it at its members), and in
     .bss the unnamed ones in the padding up to the next file (labels code's pointers made past an array's last
     element: m_nMusicTrackIndexHistory's at +0x10C, jpeg.cpp's gJpegStoreImage's right at its end), when that next
@@ -558,8 +559,10 @@ def span_end(objects: dict, starts: list[int], by_addr: dict[int, str], addr: in
         return end
     if i == len(starts):
         # nothing after them: the padding at the end of an overlay's .bss, which the link script's ALIGN(0x80) makes
-        # (jpeg.cpp's gJpegLoadImage, JPEG.PM's last variable)
-        return gap
+        # (jpeg.cpp's gJpegLoadImage, JPEG.PM's last variable); main's .bss ends with no such alignment
+        # (`padded_end`): its last file (0x88D950, after AtomicMaterialPipelines_overlay.cpp's D_0088D940) keeps its
+        # bytes, which _overlay_load follows
+        return gap if padded_end else end
     align = lowest_bit_alignment(starts[i], True)
     return gap if (end + align - 1) & ~(align - 1) == starts[i] else end
 
@@ -568,11 +571,18 @@ def span_names(t: dict) -> dict[int, str]:
     """address -> name, for span_end: the names files go by, and the units' constants (a file a constant takes the
     place of isn't padding another variable covers, though its asm name is D_XXXXXXXX)"""
     target = next(k for k, v in TARGETS.items() if v is t)
-    by_addr = {a: n for n, a in symbol_addresses(t).items()}
+    addrs = symbol_addresses(t)
+    by_addr = {a: n for n, a in addrs.items()}
     for unit in units(target):
         for name, a in unit_constants(unit).items():
             if UNNAMED.match(by_addr.get(a, "D_00000000")):
                 by_addr[a] = name
+        # nor is a variable a unit lists, whatever name the address goes by here (AtomicMaterialPipelines_overlay.cpp's
+        # D_00856350, right after its D_00856340; DefaultPipelinePS2.cpp's gDefaultSkinAtomicPipeline, which
+        # symbol_addrs.overlay-refs.txt can call D_0066C42C)
+        for name in unit.get("matched") or []:
+            if name in addrs and UNNAMED.match(by_addr.get(addrs[name], "D_00000000")):
+                by_addr[addrs[name]] = f"{name} (placed)"
     return by_addr
 
 
@@ -678,7 +688,7 @@ def link_units(script: str, t: dict, unit_objs: list[tuple[dict, Path, dict]], n
             # the asm files a variable covers after its first (splat split it at its members): prepare_unit gives
             # their labels to the offsets in it
             if sym in spanning:
-                end = span_end(objects, starts, by_addr, addrs[sym], section_sizes[section])
+                end = span_end(objects, starts, by_addr, addrs[sym], section_sizes[section], t is not TARGETS["main"])
                 i = bisect.bisect_right(starts, addrs[sym])
                 while i < len(starts) and starts[i] < end:
                     covered, _ = objects[starts[i]]
@@ -797,7 +807,7 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> tuple[dic
         if s_ not in sections:
             continue
         i = bisect.bisect_right(starts, a)
-        end = span_end(objects, starts, named, a, sizes.get(sections[s_], 0))
+        end = span_end(objects, starts, named, a, sizes.get(sections[s_], 0), t is not TARGETS["main"])
         while i < len(starts) and starts[i] < end:
             b = starts[i]
             label = by_addr.get(b, f'D_{b:08X}')

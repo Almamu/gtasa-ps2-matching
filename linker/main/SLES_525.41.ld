@@ -49056,6 +49056,7 @@ SECTIONS
         build/asm/main/data/data/D_00600270.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00600288.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006002A0.rodata.s.o(.rodata);
+        build/asm/main/data/data/_rwMsbBit.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006003B8.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006003D0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006003E8.rodata.s.o(.rodata);
@@ -49115,7 +49116,6 @@ SECTIONS
         build/asm/main/data/data/D_006011F0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00601208.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00601220.rodata.s.o(.rodata);
-        build/asm/main/data/data/D_00601230.rodata.s.o(.rodata);
         build/asm/main/data/data/lightTKList.rodata.s.o(.rodata);
         build/asm/main/data/data/materialTKList.rodata.s.o(.rodata);
         build/asm/main/data/data/defaultSurfaceProperties.rodata.s.o(.rodata);
@@ -49187,6 +49187,7 @@ SECTIONS
         build/asm/main/data/data/D_00604A50.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00604A70.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00604A7C.rodata.s.o(.rodata);
+        build/asm/main/data/data/gPDSGenericVU1Transforms.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00604AB0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00604B38.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00604B50.rodata.s.o(.rodata);
@@ -49194,6 +49195,7 @@ SECTIONS
         build/asm/main/data/data/D_00604BF0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00604C78.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00604C90.rodata.s.o(.rodata);
+        build/asm/main/data/data/gPDSSkinVU1Transforms.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00604CD0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00604D58.rodata.s.o(.rodata);
         build/asm/main/data/data/vu_00604D70.rodata.s.o(.rodata);
@@ -49441,6 +49443,7 @@ SECTIONS
         build/asm/main/data/data/D_00626370.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00626380.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0062638C.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_00626390.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00626410.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00626420.rodata.s.o(.rodata);
         build/asm/main/data/data/keyTable__7CKeyGen.rodata.s.o(.rodata);
@@ -49872,7 +49875,7 @@ SECTIONS
         build/asm/main/data/data/gCollisionLookup.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064A2B0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064A330.rodata.s.o(.rodata);
-        build/asm/main/data/data/D_0064A344.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_0064A350.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064A3D0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064A3E4.rodata.s.o(.rodata);
         build/asm/main/data/data/gfExplosionFrequencyVariations.rodata.s.o(.rodata);
@@ -49925,6 +49928,7 @@ SECTIONS
         build/asm/main/data/data/D_0064B500.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064B520.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064B5A0.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_0064B5C0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064B600.rodata.s.o(.rodata);
         build/asm/main/data/data/jtbl_0064B700.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064B750.rodata.s.o(.rodata);
@@ -52642,6 +52646,7 @@ SECTIONS
         build/asm/main/data/sdata/D_00663DAC.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00663DB0.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00663DB4.sdata.s.o(.sdata);
+        build/asm/main/data/sdata/D_00663DB8.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00663E00.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00663E08.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00663E10.sdata.s.o(.sdata);
@@ -57556,6 +57561,7 @@ SECTIONS
         build/asm/main/data/sdata/D_0066B23C.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_0066B240.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_0066B244.sdata.s.o(.sdata);
+        build/asm/main/data/sdata/D_0066B248.sdata.s.o(.sdata);
         small_SDATA_END = .;
         small_SDATA_SIZE = ABSOLUTE(small_SDATA_END - small_SDATA_START);
     }
@@ -58609,7 +58615,6 @@ SECTIONS
         build/asm/main/data/sbss/D_0066C360.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C364.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C368.sbss.s.o(.sbss);
-        build/asm/main/data/sbss/D_0066C36C.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C370.sbss.s.o(.sbss);
         build/asm/main/data/sbss/binWorldModule.sbss.s.o(.sbss);
         build/asm/main/data/sbss/lastSeenWorldRightsPluginId.sbss.s.o(.sbss);
@@ -59199,6 +59204,7 @@ SECTIONS
         build/asm/main/data/sbss/D_0066CD0C.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066CD10.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066CD14.sbss.s.o(.sbss);
+        build/asm/main/data/sbss/D_0066CD18.sbss.s.o(.sbss);
         small_SBSS_END = .;
         small_SBSS_SIZE = ABSOLUTE(small_SBSS_END - small_SBSS_START);
         small_BSS_START = .;

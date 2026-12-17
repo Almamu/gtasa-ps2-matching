@@ -1,3 +1,6 @@
 src: src/Game/mpeg/movie_player_overlay.cpp
+matched:
+- D_0066CC54
+- D_0066CC58
 constants:
   allocateMoviePlayerWork+0x2c: 0x00668E8C

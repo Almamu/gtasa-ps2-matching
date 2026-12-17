@@ -135,33 +135,33 @@ extern const PS2MaterialCluster D_00601530;
 extern const PS2MaterialCluster D_00601570;
 extern const PS2MaterialCluster D_00601540;
 
-extern PS2MaterialCluster D_00836230;
-extern PS2MaterialCluster D_00836240;
-extern PS2MaterialCluster D_00836250;
-extern PS2MaterialCluster D_00836260;
-extern PS2MaterialCluster D_0088D140;
-extern PS2MaterialCluster D_0088D150;
-extern PS2MaterialCluster D_0088D160;
-extern PS2MaterialCluster D_0088D170;
-extern PS2MaterialCluster D_008563B0;
-extern PS2MaterialCluster D_008563C0;
-extern PS2MaterialCluster D_008563D0;
-extern PS2MaterialCluster D_008563E0;
-extern PS2MaterialCluster D_008563F0;
-extern PS2MaterialCluster D_0088D0D0;
-extern PS2MaterialCluster D_0088D130;
-extern PS2MaterialCluster D_0088D100;
-extern PS2MaterialCluster D_0088D110;
-extern PS2MaterialCluster D_0088D120;
-extern PS2MaterialCluster D_0088D0E0;
-extern PS2MaterialCluster D_0088D0F0;
-extern PS2MaterialCluster D_00856340;
-extern PS2MaterialCluster D_008563A0;
-extern PS2MaterialCluster D_00856370;
-extern PS2MaterialCluster D_00856380;
-extern PS2MaterialCluster D_00856390;
-extern PS2MaterialCluster D_00856350;
-extern PS2MaterialCluster D_00856360;
+PS2MaterialCluster D_00836230;
+PS2MaterialCluster D_00836240;
+PS2MaterialCluster D_00836250;
+PS2MaterialCluster D_00836260;
+PS2MaterialCluster D_0088D140;
+PS2MaterialCluster D_0088D150;
+PS2MaterialCluster D_0088D160;
+PS2MaterialCluster D_0088D170;
+PS2MaterialCluster D_008563B0;
+PS2MaterialCluster D_008563C0;
+PS2MaterialCluster D_008563D0;
+PS2MaterialCluster D_008563E0;
+PS2MaterialCluster D_008563F0;
+PS2MaterialCluster D_0088D0D0;
+PS2MaterialCluster D_0088D130;
+PS2MaterialCluster D_0088D100;
+PS2MaterialCluster D_0088D110;
+PS2MaterialCluster D_0088D120;
+PS2MaterialCluster D_0088D0E0;
+PS2MaterialCluster D_0088D0F0;
+PS2MaterialCluster D_00856340;
+PS2MaterialCluster D_008563A0;
+PS2MaterialCluster D_00856370;
+PS2MaterialCluster D_00856380;
+PS2MaterialCluster D_00856390;
+PS2MaterialCluster D_00856350;
+PS2MaterialCluster D_00856360;
 
 extern const RwUInt32 vu_005CB3C0[];
 extern const RwUInt32 vu_005CB970[];
@@ -171,12 +171,30 @@ extern const RwUInt32 vu_005D3990[];
 extern const RwUInt32 vu_005EB040[];
 extern const RwUInt32 vu_005EBEF0[];
 extern const RwUInt32 vu_005D4360[];
+extern const RwUInt32 vu_005CB390[];
 
-extern const RwUInt32 *D_006249A0[];
-extern const RwUInt32 *D_0064A4C0[];
-extern const RwUInt32 *D_00625DE0[];
-extern const RwUInt32 *D_0064A420[];
-extern const RwUInt32 *D_00625D40[];
+// the material pipelines' VU program tables (32 slots, the first 16 the default program to begin with), in main's
+// .data: each pipeline's function below sets the programs it draws with
+const RwUInt32 *D_006249A0[32] = {
+    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390,
+    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390
+};
+const RwUInt32 *D_0064A4C0[32] = {
+    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390,
+    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390
+};
+const RwUInt32 *D_00625DE0[32] = {
+    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390,
+    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390
+};
+const RwUInt32 *D_0064A420[32] = {
+    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390,
+    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390
+};
+const RwUInt32 *D_00625D40[32] = {
+    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390,
+    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390
+};
 
 static const RwUInt32 VIF_UNPACK_V3_32 = 8;
 static const RwUInt32 VIF_UNPACK_V4_32 = 12;
@@ -437,8 +455,14 @@ extern const RwUInt32 vu_005D4C00[];
 extern const RwUInt32 vu_005D5290[];
 extern const RwUInt32 vu_005EDDD0[];
 
-extern const RwUInt32 *D_00625E80[];
-extern const RwUInt32 *D_0064B520[];
+const RwUInt32 *D_00625E80[32] = {
+    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390,
+    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390
+};
+const RwUInt32 *D_0064B520[32] = {
+    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390,
+    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390
+};
 
 RwBool PS2TexturedTrianglesInstance(PS2SpriteMeshData *, void **);
 RwBool PS2TexturedTrianglesAlternateInstance(PS2SpriteMeshData *, void **);
@@ -454,13 +478,13 @@ static inline void SetMaterialAuxiliaryClusterFlags(PS2MaterialCluster &cluster)
     cluster.vifCommand |= 8;
 }
 
-extern PS2MaterialCluster D_00856400;
-extern PS2MaterialCluster D_00856410;
-extern PS2MaterialCluster D_00856420;
-extern PS2MaterialCluster D_00856430;
-extern PS2MaterialCluster D_00856440;
-extern PS2MaterialCluster D_00856450;
-extern PS2MaterialCluster D_00856460;
+PS2MaterialCluster D_00856400;
+PS2MaterialCluster D_00856410;
+PS2MaterialCluster D_00856420;
+PS2MaterialCluster D_00856430;
+PS2MaterialCluster D_00856440;
+PS2MaterialCluster D_00856450;
+PS2MaterialCluster D_00856460;
 
 // Textured triangle material pipeline.
 extern "C" RxPipeline *func_00898130()
@@ -516,15 +540,15 @@ extern "C" RxPipeline *func_00898130()
     return pPipeline;
 }
 
-extern PS2MaterialCluster D_0088D8C0;
-extern PS2MaterialCluster D_0088D8D0;
-extern PS2MaterialCluster D_0088D8E0;
-extern PS2MaterialCluster D_0088D8F0;
-extern PS2MaterialCluster D_0088D900;
-extern PS2MaterialCluster D_0088D910;
-extern PS2MaterialCluster D_0088D920;
-extern PS2MaterialCluster D_0088D930;
-extern PS2MaterialCluster D_0088D940;
+PS2MaterialCluster D_0088D8C0;
+PS2MaterialCluster D_0088D8D0;
+PS2MaterialCluster D_0088D8E0;
+PS2MaterialCluster D_0088D8F0;
+PS2MaterialCluster D_0088D900;
+PS2MaterialCluster D_0088D910;
+PS2MaterialCluster D_0088D920;
+PS2MaterialCluster D_0088D930;
+PS2MaterialCluster D_0088D940;
 
 // Alternate textured triangle material pipeline.
 extern "C" RxPipeline *func_00898700()

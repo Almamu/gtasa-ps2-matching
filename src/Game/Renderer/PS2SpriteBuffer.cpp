@@ -55,8 +55,8 @@ PS2SpriteBuffer gPS2SpriteBuffer;
 RwImVertexIndex *TempBufferRenderIndexList = gPS2SpriteBuffer.immediateMode.indices;
 
 // The PS2 sprite buffer caches the near and far screen depths at 0x003C4EB0.
-extern RwReal D_0066C480;
-extern RwReal D_0066C47C;
+RwReal D_0066C480;
+RwReal D_0066C47C;
 extern "C" float sinf(float angle);
 extern "C" float cosf(float angle);
 

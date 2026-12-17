@@ -20,7 +20,7 @@ struct MovieStreamFile
 extern "C" int sceCdLayerSearchFile(sceCdlFILE *file, const char *path, int layer);
 extern "C" int printf(const char *, ...);
 extern "C" int DelayThread(int usec);
-extern int D_0066CC5C;
+int D_0066CC5C;  // (in main's .sbss)
 
 extern "C" int strFileOpen(MovieStreamFile *file, const char *filename)
 {

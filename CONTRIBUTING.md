@@ -125,7 +125,8 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   segment entry in the per-symbol config `config/<target>.yaml` (`- [0x..., data, ...]`): the split only makes asm
   files for the config's entries.
 - The `*.auto.txt` name files, `config/units/`, `asm/` and `linker/` are generated: don't edit them by hand (a unit's
-  `matched` may list variables by hand; auto-match keeps those).
+  `matched` may list variables by hand; auto-match keeps those, and warns about one the file doesn't define or whose
+  bytes, size or section don't fit the asm file at its address: the build would fail on it).
 - A variable is listed in `matched` by the name the source defines it under, once it's defined in the file that has
   it in the game (its neighbours' units say which: a file's data is in one piece). Uninitialised globals of the
   RenderWare (gcc) units need `-fno-common` in the unit's `flags` (without it they're common symbols, which can't be

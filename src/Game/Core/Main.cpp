@@ -70,6 +70,7 @@
 #include "../RwStuff/lights.h"
 #include "../RwStuff/PipelinePlugin.h"
 #include "../RwStuff/PS2PDSPipeline.h"
+#include "../RwStuff/PS2DefaultMaterialPipeline.h"
 #include <rpskin.h>
 #include <rtanim.h>
 #include <rphanim.h>
@@ -520,16 +521,16 @@ void DoRWStuffEndOfFrame()
 extern "C" RwBool RpPDSPluginAttach(RwInt32 maximumPipelines);
 extern "C" RwBool RpADCPluginAttach();
 
-// The RenderWare world, immediate-mode, and skin pipeline definitions use these PDS entries.
-extern "C" const RwUInt8 D_00604AB0[];
-extern "C" const RwUInt8 D_00604B38[];
-extern "C" const RwUInt8 D_00604B50[];
-extern "C" const RwUInt8 D_00604B68[];
-extern "C" const RwUInt8 D_00604BF0[];
-extern "C" const RwUInt8 D_00604C78[];
-extern "C" const RwUInt8 D_00604C90[];
-extern "C" const RwUInt8 D_00604CD0[];
-extern "C" const RwUInt8 D_00604D58[];
+// The RenderWare world, immediate-mode, and skin pipeline definitions use these PDS entries (PS2PDSRegistry.cpp's)
+extern PS2DefaultMaterialPipelineDefinition gPDSGenericMatPipeDefinition;
+extern PS2AtomicPipelineDefinition gPDSGenericAtomicPipeDefinition;
+extern PS2AtomicPipelineDefinition gPDSGenericSectorPipeDefinition;
+extern PS2DefaultMaterialPipelineDefinition gPDSIm3DMatPipeDefinition;
+extern PS2DefaultMaterialPipelineDefinition gPDSIm3DMatPipe2Definition;
+extern PS2AtomicPipelineDefinition gPDSIm3DObjPipeDefinition;
+extern PS2AtomicPipelineDefinition gPDSIm3DObjPipe2Definition;
+extern PS2DefaultMaterialPipelineDefinition gPDSSkinMatPipeDefinition;
+extern PS2AtomicPipelineDefinition gPDSSkinAtomicPipeDefinition;
 
 static const RwUInt32 PS2_MATERIAL_PIPELINE_DEFINITION = 1;
 static const RwUInt32 PS2_OBJECT_PIPELINE_DEFINITION = 2;
@@ -565,20 +566,20 @@ RwBool PluginAttach()
     if (!RpWorldPluginAttach())
         return FALSE;
 
-    RegisterBuiltinMaterialPipeline(D_00604AB0, 0x1001);
-    RegisterBuiltinObjectPipeline(D_00604B38, 0x1002, 0x1001);
-    RegisterBuiltinObjectPipeline(D_00604B50, 0x1003, 0x1001);
+    RegisterBuiltinMaterialPipeline(&gPDSGenericMatPipeDefinition, 0x1001);
+    RegisterBuiltinObjectPipeline(&gPDSGenericAtomicPipeDefinition, 0x1002, 0x1001);
+    RegisterBuiltinObjectPipeline(&gPDSGenericSectorPipeDefinition, 0x1003, 0x1001);
 
-    RegisterBuiltinMaterialPipeline(D_00604B68, 0x4);
-    RegisterBuiltinMaterialPipeline(D_00604BF0, 0x5);
-    RegisterBuiltinObjectPipeline(D_00604C78, 0x6, 0x4);
-    RegisterBuiltinObjectPipeline(D_00604C90, 0x7, 0x5);
+    RegisterBuiltinMaterialPipeline(&gPDSIm3DMatPipeDefinition, 0x4);
+    RegisterBuiltinMaterialPipeline(&gPDSIm3DMatPipe2Definition, 0x5);
+    RegisterBuiltinObjectPipeline(&gPDSIm3DObjPipeDefinition, 0x6, 0x4);
+    RegisterBuiltinObjectPipeline(&gPDSIm3DObjPipe2Definition, 0x7, 0x5);
 
     if (!RpSkinPluginAttach())
         return FALSE;
 
-    RegisterBuiltinMaterialPipeline(D_00604CD0, 0x11001);
-    RegisterBuiltinObjectPipeline(D_00604D58, 0x11002, 0x11001);
+    RegisterBuiltinMaterialPipeline(&gPDSSkinMatPipeDefinition, 0x11001);
+    RegisterBuiltinObjectPipeline(&gPDSSkinAtomicPipeDefinition, 0x11002, 0x11001);
 
     if (!RtAnimInitialize())
         return FALSE;

@@ -56,7 +56,9 @@ matched:
 - _rwTextureOpen
 - _rwTextureSetAutoMipMapState
 - dummyTexDict
+- texDictTKList
 - textureModule
+- textureTKList
 constants:
   PalettizeMipmaps: 0x00344488
   RwTextureRead+0xa4: 0x006679A0

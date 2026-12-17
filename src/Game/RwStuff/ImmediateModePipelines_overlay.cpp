@@ -20,17 +20,24 @@ RwBool PS2WaterBridgeCallBack(RxPS2AllPipeData *pData);  // 0x003C5F20, name inv
 
 extern const PS2MaterialCluster D_00601540;
 extern const PS2MaterialCluster D_00601570;
-extern PS2MaterialCluster D_0083D3C0;
-extern PS2MaterialCluster D_0083D3D0;
-extern PS2MaterialCluster D_0083D3E0;
-extern PS2MaterialCluster D_0083D3F0;
-extern PS2MaterialCluster D_0083D400;
+PS2MaterialCluster D_0083D3C0;
+PS2MaterialCluster D_0083D3D0;
+PS2MaterialCluster D_0083D3E0;
+PS2MaterialCluster D_0083D3F0;
+PS2MaterialCluster D_0083D400;
 
 extern const RwUInt32 vu_005CBD90[];
 extern const RwUInt32 vu_005CCC40[];
 extern const RwUInt32 vu_005E5390[];
 extern const RwUInt32 vu_005E3910[];
-extern const RwUInt32 *D_00624A40[];
+extern const RwUInt32 vu_005CBD60[];
+
+// the material pipeline's VU program table (32 slots, the first 16 the default program to begin with), in main's
+// .data: the function below sets the programs it draws with
+const RwUInt32 *D_00624A40[32] = {
+    vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60,
+    vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60
+};
 
 static const RwUInt32 VIF_UNPACK_V4_32 = 0xC;
 

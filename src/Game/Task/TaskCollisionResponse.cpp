@@ -974,7 +974,9 @@ CTask *CTaskComplexWalkRoundCar::CreateFirstSubTask(CPed *pPed)
     }
 }
 
-const float WalkRoundCar_min_dot = 0.0f;
+// (extern: the block-scope declaration above doesn't reach here, and a plain const would be a file-local the compiler
+// never emits, the game's .rodata copy then unplaced)
+extern const float WalkRoundCar_min_dot = 0.0f;
 
 CTask *CTaskComplexWalkRoundCar::ControlSubTask(CPed *pPed)
 {
@@ -1668,7 +1670,7 @@ CTask *CTaskComplexWalkRoundObject::CreateFirstSubTask(CPed *pPed)
     }
 }
 
-const float WalkRoundObject_min_dot = 0.0f;
+extern const float WalkRoundObject_min_dot = 0.0f;
 
 CTask *CTaskComplexWalkRoundObject::CreateRouteTask(const CPed *pPed) const
 {

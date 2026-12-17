@@ -5,6 +5,8 @@
 /* The RCS identification string is present in the retail executable. */
 static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/plcore/baresour.c#1 $";
 
+RwModuleInfo resourcesModule;
+
 enum
 {
     rwID_COREPLUGIN = 1,

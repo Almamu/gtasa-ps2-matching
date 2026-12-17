@@ -1,5 +1,6 @@
 src: src/Game/Core/CodeOverlay.cpp
 matched:
+- D_0066C4A0
 - ForgetCodeOverlay__Fv
 - LoadCodeOverlay__FPCcPv
 - ReadCodeOverlay__FPCcPv

@@ -20,7 +20,7 @@ RwBool DefaultSkinAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **ppView
 extern "C" RxPipeline *func_003C2160(PS2AtomicPipelineDefinition *pDefinition);
 
 extern RxPipeline *gDefaultAtomicPipeline;
-extern RxPipeline *D_0066C42C;
+extern RxPipeline *gDefaultSkinAtomicPipeline;
 extern RxPipeline *gDefaultMaterialPipeline;
 
 RwBool InitialiseDefaultAtomicPipelines()
@@ -39,7 +39,7 @@ RwBool InitialiseDefaultAtomicPipelines()
     };
 
     gDefaultAtomicPipeline = func_003C2160(&atomicDefinition);
-    D_0066C42C = func_003C2160(&skinAtomicDefinition);
+    gDefaultSkinAtomicPipeline = func_003C2160(&skinAtomicDefinition);
     gDefaultMaterialPipeline = func_003C1F30(&materialDefinition);
 
     RxPipeline *pPipeline = GetPS2Pipeline(0x11002);

@@ -100,19 +100,16 @@ struct BuildingPipelineObjectData
     RwObject *object;
 };
 
-extern RwFrame *D_0066C910;
-extern RwObject *D_0066C914;
-extern RwUInt32 D_0066C918;
-extern RwMatrix D_0086BE00;
-
-extern RwFrame *D_0066C930;
-extern RwObject *D_0066C934;
-extern RwUInt32 D_0066C938;
-extern RwMatrix D_0086BE80;
-// Name invented. The material bridge uses this matrix to transform environment-map normals.
-template <RwFrame *&cachedFrame, RwObject *&cachedObject, RwUInt32 &cachedFrameId, RwMatrix &cachedMatrix>
+// Name invented. The material bridge uses this matrix to transform environment-map normals. Each pipeline's instance
+// keeps its own cache: the day/night one's at 0x66C910 (its matrix at 0x86BE00), the other's at 0x66C930 (0x86BE80).
+// The template's parameter is invented
+template <RwBool dayNight>
 static inline void GetBuildingEnvMapViewMatrixCached(const BuildingPipelineObjectData *pData, RwFrame *&pViewFrame, RwMatrix &outMatrix)
 {
+    static RwFrame *cachedFrame;
+    static RwObject *cachedObject;
+    static RwUInt32 cachedFrameId;
+    static RwMatrix cachedMatrix;
     RwObject *pObject;
     RwUInt32 renderFrame;
     RpClump *pClump;
@@ -163,13 +160,13 @@ static inline void GetBuildingEnvMapViewMatrixCached(const BuildingPipelineObjec
 
 RwFrame *GetBuildingDNEnvMapViewMatrix(const BuildingPipelineObjectData *pData, RwFrame *pViewFrame, RwMatrix *pMatrix)
 {
-    GetBuildingEnvMapViewMatrixCached<D_0066C910, D_0066C914, D_0066C918, D_0086BE00>(pData, pViewFrame, *pMatrix);
+    GetBuildingEnvMapViewMatrixCached<TRUE>(pData, pViewFrame, *pMatrix);
     return pViewFrame;
 }
 
 RwFrame *GetBuildingEnvMapViewMatrix(const BuildingPipelineObjectData *pData, RwFrame *pViewFrame, RwMatrix *pMatrix)
 {
-    GetBuildingEnvMapViewMatrixCached<D_0066C930, D_0066C934, D_0066C938, D_0086BE80>(pData, pViewFrame, *pMatrix);
+    GetBuildingEnvMapViewMatrixCached<FALSE>(pData, pViewFrame, *pMatrix);
     return pViewFrame;
 }
 
@@ -193,7 +190,12 @@ RwBool BuildingEnvMapPostMesh(RxPS2AllPipeData *)
     return TRUE;
 }
 
-extern RxPipeline *D_0066C900;
+// the environment-map pipelines BuildingPipelines_overlay.cpp creates: the day/night material and atomic ones, and
+// the other material and atomic ones (CustomBuildingRenderer.cpp sets that material pipeline)
+RxPipeline *D_0066C900;
+RxPipeline *D_0066C904;
+RxPipeline *D_0066C91C;
+RxPipeline *D_0066C920;
 
 RpMaterial *BuildingDNEnvMapMaterialSetPipeline(RpMaterial *pMaterial)
 {
@@ -323,8 +325,9 @@ extern RwUInt128 D_00601010;
 extern RwUInt128 D_00601020;
 extern RwUInt128 D_00601030;
 extern RwUInt128 D_00601040;
-extern RwReal D_00668830;
-extern RwReal D_00668834;
+// the environment map's intensity, the day/night pipeline's and the other's (0x668830, 0x668834)
+RwReal D_00668830 = 1.0f;
+RwReal D_00668834 = 1.0f;
 extern "C" RwRGBA gBuildingAmbientColour;
 extern "C" RwRGBA gBuildingDNAmbientColour;
 

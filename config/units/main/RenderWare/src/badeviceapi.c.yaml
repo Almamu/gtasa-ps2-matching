@@ -25,7 +25,9 @@ matched:
 - RwEngineTerm
 - _rwDeviceSystemRequest
 - _rwGetNumEngineInstances
+- _rwMsbBit
 - engineInstancesOpened
+- engineTKList
 - ourGlobals
 constants:
   CorePluginAttach: 0x0033E0D8

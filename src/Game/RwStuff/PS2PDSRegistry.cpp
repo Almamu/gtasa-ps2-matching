@@ -276,3 +276,99 @@ extern "C" PS2PipelineRegistration *FindPS2PipelineRegistration(PS2PipelineRegis
     }
     return NULL;
 }
+
+// RenderWare's built-in PDS pipelines, which PluginAttach (Main.cpp) registers: the generic world's (its material,
+// atomic and world sector pipelines), the immediate mode's and the skin's, after the plugin's globals
+// (0x604A90-0x604D70). Names invented
+extern "C" const RwUInt32 vu_00604D70[], vu_00607C20[], vu_0060B5E0[], vu_0060D070[], vu_0060EDC0[], vu_00611820[],
+    vu_00614310[], vu_006174A0[], vu_0061B130[], vu_0061CE90[], vu_0061EEB0[], vu_00621BE0[];
+extern const PS2MaterialCluster D_00601530;
+extern const PS2MaterialCluster D_00601550;
+extern const PS2MaterialCluster D_00601570;
+extern const PS2MaterialCluster D_00601580;
+extern const PS2MaterialCluster D_00601590;
+extern "C" const RwUInt32 D_00667D20[];
+extern "C" const RwUInt32 D_00667D30[];
+extern "C" RwBool func_00393E18();
+extern "C" RwBool func_00392658();
+extern "C" RwBool SkyMaterialInstance();
+extern "C" RwBool func_00392750();
+extern "C" RwBool func_00394E38();
+extern "C" RwBool SkyIm3DMaterialInstance();
+extern "C" RwBool func_00394530();
+extern "C" RwBool SkyIm3DMaterialPostMesh();
+extern "C" RwBool RpPDS_G3_Skin_PS2AllInstanceCallBack();
+extern "C" RwBool RxPS2AllDefaultAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+extern "C" RwBool RpWorldSectorPS2AllObjectSetupCallBack(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+extern "C" RwBool SkyIm3DObjectSetupCallBack(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+extern "C" RwBool func_003C2ED8(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+
+// the generic material pipelines' VU programs, by transform type (D_00667D20 gives them)
+const RwUInt32 *gPDSGenericVU1Transforms[8] = {
+    vu_00611820, vu_00607C20, vu_0060EDC0, vu_00604D70, vu_0060D070, vu_0060D070, vu_0060B5E0, vu_0060B5E0
+};
+
+PS2DefaultMaterialPipelineDefinition gPDSGenericMatPipeDefinition = {
+    rwID_PDSPLUGIN, 1,
+    {{&D_00601530, 0}, {&D_00601550, 2}, {&D_00601570, 4}, {&D_00601580, 5}, {NULL, 10}, {NULL, 10}, {NULL, 10},
+     {NULL, 10}, {NULL, 10}, {NULL, 10}},
+    {4, 4, 0x45, 0x17, 0x114},
+    D_00667D20,
+    {(void (*)())func_00393E18, (void (*)())func_00392658, (void (*)())SkyMaterialInstance,
+     (void (*)())func_00392750, NULL}
+};
+
+PS2AtomicPipelineDefinition gPDSGenericAtomicPipeDefinition = {
+    rwID_PDSPLUGIN, 2, RxPS2AllDefaultAtomicSetup, NULL, NULL
+};
+
+PS2AtomicPipelineDefinition gPDSGenericSectorPipeDefinition = {
+    rwID_PDSPLUGIN, 3, RpWorldSectorPS2AllObjectSetupCallBack, NULL, NULL
+};
+
+PS2DefaultMaterialPipelineDefinition gPDSIm3DMatPipeDefinition = {
+    rwID_PDSPLUGIN, 4,
+    {{&D_00601530, 0}, {&D_00601550, 2}, {&D_00601570, 4}, {&D_00601580, 5}, {NULL, 10}, {NULL, 10}, {NULL, 10},
+     {NULL, 10}, {NULL, 10}, {NULL, 10}},
+    {4, 4, 0x45, 0x17, 0x114},
+    D_00667D20,
+    {NULL, (void (*)())func_00394E38, (void (*)())SkyIm3DMaterialInstance,
+     (void (*)())func_00394530, (void (*)())SkyIm3DMaterialPostMesh}
+};
+
+PS2DefaultMaterialPipelineDefinition gPDSIm3DMatPipe2Definition = {
+    rwID_PDSPLUGIN, 5,
+    {{&D_00601530, 0}, {&D_00601550, 2}, {&D_00601570, 4}, {&D_00601580, 5}, {NULL, 10}, {NULL, 10}, {NULL, 10},
+     {NULL, 10}, {NULL, 10}, {NULL, 10}},
+    {1, 4, 0x45, 0x22, 0x114},
+    D_00667D20,
+    {NULL, (void (*)())func_00394E38, (void (*)())SkyIm3DMaterialInstance,
+     (void (*)())func_00394530, (void (*)())SkyIm3DMaterialPostMesh}
+};
+
+PS2AtomicPipelineDefinition gPDSIm3DObjPipeDefinition = {
+    rwID_PDSPLUGIN, 6, SkyIm3DObjectSetupCallBack, NULL, NULL
+};
+
+PS2AtomicPipelineDefinition gPDSIm3DObjPipe2Definition = {
+    rwID_PDSPLUGIN, 7, SkyIm3DObjectSetupCallBack, NULL, NULL
+};
+
+// the skin material pipeline's VU programs (D_00667D30 gives them)
+const RwUInt32 *gPDSSkinVU1Transforms[8] = {
+    vu_00621BE0, vu_006174A0, vu_0061EEB0, vu_00614310, vu_0061CE90, vu_0061CE90, vu_0061B130, vu_0061B130
+};
+
+PS2DefaultMaterialPipelineDefinition gPDSSkinMatPipeDefinition = {
+    rwID_PDSPLUGIN, 0x10001,
+    {{&D_00601530, 0}, {&D_00601550, 2}, {&D_00601570, 4}, {&D_00601580, 5}, {&D_00601590, 6}, {NULL, 10},
+     {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 10}},
+    {4, 5, 0x2B, 0x0E, 0xD7},
+    D_00667D30,
+    {(void (*)())func_00393E18, (void (*)())func_00392658, (void (*)())RpPDS_G3_Skin_PS2AllInstanceCallBack,
+     (void (*)())func_00392750, NULL}
+};
+
+PS2AtomicPipelineDefinition gPDSSkinAtomicPipeDefinition = {
+    rwID_PDSPLUGIN, 0x10002, func_003C2ED8, NULL, NULL
+};

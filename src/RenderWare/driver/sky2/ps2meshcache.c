@@ -33,9 +33,9 @@ void *SkyMeshCachePluginDestruct(void *object, RwInt32 offset, RwInt32 size)
 #include <rpworld.h>
 
 /* The mesh cache plugin's offsets in a geometry, an atomic and a world sector */
-extern RwInt32 meshCacheGeometryOffset;
-extern RwInt32 D_0066C3EC;
-extern RwInt32 D_0066C3F0;
+RwInt32 meshCacheGeometryOffset;
+RwInt32 D_0066C3EC; /* (an atomic's: name unknown) */
+RwInt32 D_0066C3F0; /* (a world sector's: name unknown) */
 
 /* Resizes an object's mesh cache to this many meshes, freeing the entries it had (0x0038FD98) */
 extern RwMeshCache **func_0038FD98(RwMeshCache **cacheRef, RwUInt32 numMeshes);

@@ -290,7 +290,7 @@ enum PS2WaterProgram
     WATER_FLAT_RECTANGLE_PROGRAM,
     WATER_DETAILED_RECTANGLE_PROGRAM
 };
-extern PS2WaterProgram D_00667D68;
+PS2WaterProgram D_00667D68 = WATER_FLAT_RECTANGLE_PROGRAM;  // (0x667D68)
 
 // 0x003C6720, name invented
 RwBool PS2WaterRender(const PS2WaterInstancePacket *packets, RwUInt32 count,

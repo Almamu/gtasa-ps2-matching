@@ -14,3 +14,14 @@ matched:
 - func_003C1BF0
 - func_003C1D48
 - func_003C1DB0
+- gPDSGenericAtomicPipeDefinition
+- gPDSGenericMatPipeDefinition
+- gPDSGenericSectorPipeDefinition
+- gPDSGenericVU1Transforms
+- gPDSIm3DMatPipe2Definition
+- gPDSIm3DMatPipeDefinition
+- gPDSIm3DObjPipe2Definition
+- gPDSIm3DObjPipeDefinition
+- gPDSSkinAtomicPipeDefinition
+- gPDSSkinMatPipeDefinition
+- gPDSSkinVU1Transforms

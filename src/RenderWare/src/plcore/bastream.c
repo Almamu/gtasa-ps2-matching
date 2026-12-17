@@ -115,10 +115,6 @@ static inline RwStream *StreamFileInitialize(RwStream *stream, const void *pData
     return stream;
 }
 
-extern const RwChar D_00667920[]; // "rb"
-extern const RwChar D_00667928[]; // "wb"
-extern const RwChar D_00667930[]; // "ab"
-
 static inline RwStream *StreamFileNameInitialize(RwStream *stream, RwStreamAccessType accessType, const void *pData)
 {
     RwStream *result = NULL;
@@ -128,13 +124,13 @@ static inline RwStream *StreamFileNameInitialize(RwStream *stream, RwStreamAcces
     switch (accessType)
     {
     case rwSTREAMREAD:
-        fp = RwFopen(cpFile, D_00667920);
+        fp = RwFopen(cpFile, "rb");
         break;
     case rwSTREAMWRITE:
-        fp = RwFopen(cpFile, D_00667928);
+        fp = RwFopen(cpFile, "wb");
         break;
     case rwSTREAMAPPEND:
-        fp = RwFopen(cpFile, D_00667930);
+        fp = RwFopen(cpFile, "ab");
         break;
     default:
         SetStreamError((E_RW_INVSTREAMACCESSTYPE));

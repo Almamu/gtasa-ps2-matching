@@ -15,3 +15,7 @@ matched:
 - _rwStreamModuleClose
 - _rwStreamModuleOpen
 - streamModule
+constants:
+  _rwStreamInitialize__FP8RwStreami12RwStreamType18RwStreamAccessTypePCv+0xe4: 0x00667920
+  _rwStreamInitialize__FP8RwStreami12RwStreamType18RwStreamAccessTypePCv+0xf8: 0x00667928
+  _rwStreamInitialize__FP8RwStreami12RwStreamType18RwStreamAccessTypePCv+0x10c: 0x00667930

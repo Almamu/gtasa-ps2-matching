@@ -11,6 +11,12 @@ matched:
 - BuildingEnvMapInstanceTest__FP16RxPS2AllPipeData
 - BuildingEnvMapInstance__FP16RxPS2AllPipeData
 - BuildingEnvMapPostMesh__FP16RxPS2AllPipeData
+- D_00668830
+- D_00668834
+- D_0066C900
+- D_0066C904
+- D_0066C91C
+- D_0066C920
 - GetBuildingDNEnvMapTexture__FP10RpMaterial
 - GetBuildingDNEnvMapViewMatrix__FPC26BuildingPipelineObjectDataP7RwFrameP11RwMatrixTag
 - GetBuildingEnvMapTexture__FP10RpMaterial
@@ -21,3 +27,11 @@ matched:
 constants:
   BuildingDNEnvMapInstance__FP16RxPS2AllPipeData+0x4: 0x006293C0
   BuildingEnvMapInstance__FP16RxPS2AllPipeData+0x4: 0x00629460
+  GetBuildingDNEnvMapViewMatrix__FPC26BuildingPipelineObjectDataP7RwFrameP11RwMatrixTag+0x60: 0x0066C914
+  GetBuildingDNEnvMapViewMatrix__FPC26BuildingPipelineObjectDataP7RwFrameP11RwMatrixTag+0x6c: 0x0066C910
+  GetBuildingDNEnvMapViewMatrix__FPC26BuildingPipelineObjectDataP7RwFrameP11RwMatrixTag+0x78: 0x0066C918
+  GetBuildingDNEnvMapViewMatrix__FPC26BuildingPipelineObjectDataP7RwFrameP11RwMatrixTag+0xc8: 0x0086BE00
+  GetBuildingEnvMapViewMatrix__FPC26BuildingPipelineObjectDataP7RwFrameP11RwMatrixTag+0x60: 0x0066C934
+  GetBuildingEnvMapViewMatrix__FPC26BuildingPipelineObjectDataP7RwFrameP11RwMatrixTag+0x6c: 0x0066C930
+  GetBuildingEnvMapViewMatrix__FPC26BuildingPipelineObjectDataP7RwFrameP11RwMatrixTag+0x78: 0x0066C938
+  GetBuildingEnvMapViewMatrix__FPC26BuildingPipelineObjectDataP7RwFrameP11RwMatrixTag+0xc8: 0x0086BE80

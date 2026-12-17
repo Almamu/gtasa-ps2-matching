@@ -59,8 +59,11 @@ struct RxPS2AllPipeData
 extern "C" RwBool func_00393E18(RxPS2AllPipeData *pData);
 extern "C" void func_005090C0(RxPS2AllPipeData *pData, const RwChar *pPipelineName);
 
-extern RxPipeline *D_0066CB40;
-extern RxPipeline *D_0066CB48;
+// the UV-animated pipelines BuildingPipelines_overlay.cpp creates: each material pipeline with its atomic one after it
+RxPipeline *D_0066CB40;
+RxPipeline *D_0066CB44;
+RxPipeline *D_0066CB48;
+RxPipeline *D_0066CB4C;
 
 // The callback and material setup names in this file are invented.
 // The day/night UV pipeline registers these callbacks at 0x8A3350, 0x8A3358 and 0x8A3360.

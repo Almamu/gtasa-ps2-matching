@@ -31,7 +31,7 @@ struct CodeOverlayHeader
 };
 
 extern char D_0083D410[32];
-extern bool D_0066C4A0;
+bool D_0066C4A0;
 
 extern "C" char *func_00553630(char *pText);
 extern "C" void __initialize_cpp_rts_overlay(OverlayInitializer *begin, OverlayInitializer *end,

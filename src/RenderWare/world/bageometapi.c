@@ -10,7 +10,7 @@ extern RwBool _rpMeshDestroy(RpMeshHeader *mesh);
 typedef RpMesh *(*RpMeshCallBack)(RpMesh *mesh, RpMeshHeader *header, void *data);
 extern RpMeshHeader *_rpMeshHeaderForAllMeshes(RpMeshHeader *mesh, RpMeshCallBack callback, void *data);
 
-extern RwPluginRegistry geometryTKList;
+RwPluginRegistry geometryTKList = { sizeof(RpGeometry), sizeof(RpGeometry), 0, 0, NULL, NULL };
 extern RwInt32 _rwPluginRegistryAddPlugin(RwPluginRegistry *registry, RwInt32 size, RwUInt32 id,
                                           RwPluginObjectConstructor construct, RwPluginObjectDestructor destruct,
                                           RwPluginObjectCopy copy);

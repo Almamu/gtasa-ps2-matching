@@ -5,6 +5,7 @@ matched:
 - AddPS2FlatWaterRectangle__FRC9CVector2DRC9CVector2DRC9CVector2DRC9CVector2DRC5CRGBARC9CVector2DRC9CVector2D
 - AddPS2FlatWaterTriangle__FRC9CVector2DRC9CVector2DRC9CVector2DRC9CVector2DRC5CRGBARC7CVector
 - Commit__20PS2WaterPacketBufferFii
+- D_00667D68
 - FlushPS2WaterPackets__Fv
 - Flush__20PS2WaterPacketBufferFv
 - PS2WaterInstance__FP20PS2WaterInstanceDataPPv

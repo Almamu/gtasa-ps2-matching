@@ -252,10 +252,10 @@ RwBool CarFxBridgeCallBack(RxPS2AllPipeData *pData)
 RxPipeline *CCustomCarEnvMapPipeline::MatPipeline;
 
 
-extern PS2MaterialCluster D_00865330;
-extern PS2MaterialCluster D_00865340;
-extern PS2MaterialCluster D_00865350;
-extern PS2MaterialCluster D_00865360;
+PS2MaterialCluster D_00865330;
+PS2MaterialCluster D_00865340;
+PS2MaterialCluster D_00865350;
+PS2MaterialCluster D_00865360;
 extern const RwUInt32 vu_005DD5B0[];
 extern const RwUInt32 vu_005DD580[];
 
@@ -267,7 +267,15 @@ const RwUInt32 *gCarEnvMapVUPrograms[32] = {
     vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580
 };
 
-extern const RwUInt32 D_006685D0[];
+// the program table's VU code block, which the material pipeline definition gives (0x6685D0, in .sdata). The
+// struct's name is invented
+struct PS2VU1CodeArray
+{
+    const RwUInt32 **programs;
+    RwUInt32 numPrograms;
+};
+PS2VU1CodeArray D_006685D0 = { gCarEnvMapVUPrograms, 32 };
+
 extern "C" RwBool func_00392658();
 RwBool CarFxInstanceCallBack(RxPS2AllPipeData *pData, void **clusterData, RwUInt32);
 
@@ -278,7 +286,7 @@ static const PS2DefaultMaterialPipelineDefinition carEnvMapMaterialDefinition = 
     {{&D_00865330, 6}, {&D_00865340, 7}, {&D_00865350, 8}, {&D_00865360, 9}, {NULL, 10}, {NULL, 10}, {NULL, 10},
      {NULL, 10}},  // (the last two slots unused: zero)
     {4, 4, 0x30, 0x10, 0xC0},
-    D_006685D0,
+    (const RwUInt32 *)&D_006685D0,
     {(void (*)())CarFxMeshInstanceTest, (void (*)())func_00392658, (void (*)())CarFxInstanceCallBack,
      (void (*)())CarFxBridgeCallBack, (void (*)())CarFxPostMesh}
 };
