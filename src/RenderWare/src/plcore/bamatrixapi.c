@@ -867,7 +867,12 @@ RwMatrix *RwMatrixRotate(RwMatrix *matrix, const RwV3d *axis, RwReal angle, RwOp
 
 /* Near-miss (110 of 112 instructions): the pre-concatenation's product has RwMatrixRotateOneMinusCosineSine's
    registers (flags $v0/$v1, 0x335338: TODO(#1501), the second copy of the multiply asm); the game copies the
-   post-concatenation's product back through $a0 (0x335438) where gcc picks $a1 */
+   post-concatenation's product back through $a0 (0x335438) where gcc picks $a1. From the .lreg: the copy's first
+   quadword (priority 1) is coloured after the asm's three local quantities (dst in $v0, the flags in $a0 and $v1,
+   priority 2) and, born in the insn after the asm, avoids all three (local-alloc's fake lifetime), so it takes $a1
+   (transform's, a global pseudo not allocated yet). The game's $a0 means _flags1 wasn't a local quantity held at the
+   asm there (a global one is allocated afterwards and still gets $a0); an initialiser doesn't do it (flow deletes
+   it), nor does the asm without its do-while(0) */
 RwMatrix *RwMatrixTransform(RwMatrix *matrix, const RwMatrix *transform, RwOpCombineType combineOp)
 {
     switch (combineOp)

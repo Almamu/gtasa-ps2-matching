@@ -929,7 +929,9 @@ extern RwReal _rwV3dNormalize(RwV3d *out, const RwV3d *in);
  * reload pass picks them; no source form tried changes it). The four scratch registers are the same, only their
  * order differs, which points at reload handing spill registers out round-robin across insns (allocate_reload_reg's
  * last_spill_reg): the start would follow the function's earlier reloads (ours are the frustum corners' float
- * stores just before, 0x003514BC) rather than this statement. */
+ * stores just before, 0x003514BC) rather than this statement. The .greg agrees: each copy is one movstrsi_internal
+ * with four scratch reloads (it clobbers $v0-$a1, "Spilling reg 2" to 5 for both), so the set is fixed per insn and
+ * only the rotation (game $a0 $a1 $v0 $v1, ours $v0 $v1 $a0 $a1, the same for both copies) differs. */
 RwBool SkyCameraBeginUpdate(void *out, void *cameraIn, RwInt32 flags)
 {
     RwCamera *camera = (RwCamera *)cameraIn;

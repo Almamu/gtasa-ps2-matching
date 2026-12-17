@@ -346,10 +346,19 @@ preferences, then the dispositions):
   func_00369368 the shared quadword `ltmp` takes `$v1` because the MIPTBP value it's built from is first set by an `or`
   whose first operand is in `$v1`.
 
+- A quantity coloured later also avoids the registers of those held where it dies, so an `asm`'s unused output
+  that dies right before a higher-priority temporary is born can't share its register (ps2allmaterial.c's
+  func_00394530: the game has both in `$v1`); and a temporary born right after an `asm` avoids every local register
+  the `asm` holds, outputs and dying inputs (bamatrixapi.c's RwMatrixTransform, 0x00335438).
+
 **Reload** chooses a register for each reload (a constant that has to be loaded, `por $v0,$zero,$zero` for a zero
 quadword store) per insn: the cheapest hard register among those not live in or across the insn, the cost being the
 refs of the pseudos it would spill, **ties by allocation order** (`$v0` first). A zero stored twice in a row takes `$v0`
-both times unless something allocated to `$v0` is live at the second store.
+both times unless something allocated to `$v0` is live at the second store. The set of registers an insn's reloads
+get is chosen per insn (`Spilling for insn N` in the `.greg`), their order isn't: a block move's four scratch
+registers (`movstrsi_internal`, an unaligned struct copy's `ldl`/`ldr`) are always `$v0`-`$a1`, but which one each
+chunk gets differs (basky.c's SkyCameraBeginUpdate, 0x003514C0), as reload1.c's `allocate_reload_reg` hands spill
+registers out round-robin from the function's previous reload (`last_spill_reg`; not worked out yet).
 
 **Other rules found so far** (the function comments cite the addresses):
 
@@ -357,8 +366,16 @@ both times unless something allocated to `$v0` is live at the second store.
   body's last first) whose register is still used after strength reduction. A giv that only feeds one address (the
   `src[i]` of a load) is reduced into the address and skipped, so the test goes to the pointer the body keeps in a
   register (skyconv.c's _rwSkyImageGetRaster ends its palette loops on `&palette[i]`, the game on the source).
+  With `-frerun-loop-opt` the second pass's `Cannot eliminate biv N: biv used in insn M` (the `.loop` dump) names
+  the reduced giv register that took the test.
 - loop.c moves a loop's exit blocks (code ending in a jump out of the loop) back to the nearest earlier barrier (after
   a `return` or an unconditional jump); a `do { ... } while (0)` around a `return` keeps it in place.
+- cse follows a conditional jump into its target only when the target's label has one use: a store reached by
+  several jumps (one `else` shared by `a && b && c`) keeps a pointer variable's register (`*pts`), where a copy of
+  it inside the tests' path gets the pointer's value folded in (`&mpeg->pts` as `0x10($s4)`; display_ref_image.c's
+  _dispRefImage, 0x00894D18). A 64-bit multiply's `__muldi3` is a const libcall: cse keeps memory values across it.
+- fold moves `a & (b & 1)`'s literal onto the first term (`(a & 1) & b`), and combine then drops it when it knows
+  `a` is 0 or 1; a conversion in between (`a` a `long`, `b` an `int`) keeps both masks.
 - fold moves a literal onto the following term of a sum; a 32-bit constant in SImode is built with `lui` and `ori`
   (so is an int's negative constant stored in an unsigned variable: ps2allatomic.c's func_00392248).
 - A function is inlined only below 8 × (8 + its argument count) insns as expanded (`-finline-limit` doesn't move it).

@@ -76,13 +76,18 @@ static inline u_long pictureFlags(MpegImage *image)
 }
 
 /* a decoded frame into the caller's buffer (RAW8 or RGB32), its PTS from the stream, or counted on from the last by
-   the default gap.
-   Not matched yet: libmpeg.a's output.o (the same code) rereads lastPts after __muldi3 and, after the counted PTS's
-   store, state->mpeg and the field count; it keeps pts in its own register and doesn't fold showCount & 1's mask out
-   of the rounding. This one keeps them all. Compiled with -fno-strict-aliasing (output_frame.c's and raw8_output.c's
-   matched functions, output.o's too, match with it as well) the fieldCount and state->mpeg rereads after the
-   counted PTS's store appear, but the game also keeps state->mpeg in one register through the merge ($s4, reloaded
-   only on the counted path) and rereads lastPts after __muldi3, which that doesn't give. */
+   the default gap. The three ways of taking the stream's PTS are one `else`: the game stores it once (0x00894D18,
+   the other two tests' branch-likely slots are copies of it) and through pts's register, which cse only keeps when
+   the store's block is reached by several jumps (a copy of it in each branch gets &mpeg->pts folded in).
+   Not matched yet (#828): libmpeg.a's output.o (the same code) rereads lastPts after __muldi3 (a const libcall,
+   which cse keeps memory across, so the counted block seems to be off the test's cse path in the original) and,
+   after the counted PTS's store, state->mpeg and the field count, and keeps the fieldCount & 1 and ptsGap & 1 masks
+   (fold moves odd & (x & 1)'s literal onto odd, then combine drops it; a long odd keeps the first). Compiled with
+   -fno-strict-aliasing (output_frame.c's and raw8_output.c's matched functions, output.o's too, match with it as
+   well) the fieldCount and state->mpeg rereads after the counted PTS's store appear, but the game also keeps
+   state->mpeg in one register through the merge ($s4, reloaded only on the counted path: gcse's load PRE, which
+   needs the stream PTS's store not to kill state->mpeg) and rereads lastPts after __muldi3, which that doesn't
+   give. */
 void _dispRefImage(MpegDisplayState *state, MpegImage *image, int frame)
 {
     char message[256];
@@ -92,19 +97,14 @@ void _dispRefImage(MpegDisplayState *state, MpegImage *image, int frame)
     u_long *flags = &mpeg->flags;
     int fits;
 
-    if (state->ptsGapSet)
+    if (state->ptsGapSet && image->pts < 0 && state->lastPts >= 0)
     {
-        if (image->pts >= 0 || state->lastPts < 0)
-            *pts = image->pts;
-        else
-        {
-            int showCount = state->showCount;
-            int odd = showCount & 1;
-            int round = odd & (state->fieldCount & 1) & (state->ptsGap & 1);
-            state->mpeg->pts = state->lastPts + ((int)((state->ptsGap * showCount) >> 1) + round);
-            if (odd & state->ptsGap)
-                state->fieldCount++;
-        }
+        int showCount = state->showCount;
+        int odd = showCount & 1;
+        int round = odd & (state->fieldCount & 1) & (state->ptsGap & 1);
+        state->mpeg->pts = state->lastPts + ((int)((state->ptsGap * showCount) >> 1) + round);
+        if (odd & state->ptsGap)
+            state->fieldCount++;
     }
     else
         *pts = image->pts;
@@ -153,7 +153,8 @@ void _dispRefImage(MpegDisplayState *state, MpegImage *image, int frame)
 
 /* a decoded field pair into the caller's buffer, the first field's time stamps and flags in the decoder's, the second
    field's in its 2nd ones; the field decoded first shown first.
-   Not matched yet (a draft from libmpeg.a's output.o): as _dispRefImage, and its pointers to the time stamps differ */
+   Not matched yet (#828; a draft from libmpeg.a's output.o): as _dispRefImage, and its pointers to the time stamps
+   differ */
 void _dispRefImageField(MpegDisplayState *state, MpegImage *image, MpegImage *other, int frame)
 {
     char message[256];
@@ -180,19 +181,14 @@ void _dispRefImageField(MpegDisplayState *state, MpegImage *image, MpegImage *ot
     pts = &state->mpeg->pts;
     dts = &state->mpeg->dts;
     flags = &state->mpeg->flags;
-    if (state->ptsGapSet)
+    if (state->ptsGapSet && first->pts < 0 && state->lastPts >= 0)
     {
-        if (first->pts >= 0 || state->lastPts < 0)
-            *pts = first->pts;
-        else
-        {
-            int showCount = state->showCount;
-            int odd = showCount & 1;
-            int round = odd & (state->fieldCount & 1) & (state->ptsGap & 1);
-            state->mpeg->pts = state->lastPts + ((int)((state->ptsGap * showCount) >> 1) + round);
-            if (odd & state->ptsGap)
-                state->fieldCount++;
-        }
+        int showCount = state->showCount;
+        int odd = showCount & 1;
+        int round = odd & (state->fieldCount & 1) & (state->ptsGap & 1);
+        state->mpeg->pts = state->lastPts + ((int)((state->ptsGap * showCount) >> 1) + round);
+        if (odd & state->ptsGap)
+            state->fieldCount++;
     }
     else
         *pts = first->pts;
@@ -210,19 +206,14 @@ void _dispRefImageField(MpegDisplayState *state, MpegImage *image, MpegImage *ot
     pts = &state->mpeg->pts2nd;
     dts = &state->mpeg->dts2nd;
     flags = &state->mpeg->flags2nd;
-    if (state->ptsGapSet)
+    if (state->ptsGapSet && second->pts < 0 && state->lastPts >= 0)
     {
-        if (second->pts >= 0 || state->lastPts < 0)
-            *pts = second->pts;
-        else
-        {
-            int showCount = state->showCount;
-            int odd = showCount & 1;
-            int round = odd & (state->fieldCount & 1) & (state->ptsGap & 1);
-            state->mpeg->pts2nd = state->lastPts + ((int)((state->ptsGap * showCount) >> 1) + round);
-            if (odd & state->ptsGap)
-                state->fieldCount++;
-        }
+        int showCount = state->showCount;
+        int odd = showCount & 1;
+        int round = odd & (state->fieldCount & 1) & (state->ptsGap & 1);
+        state->mpeg->pts2nd = state->lastPts + ((int)((state->ptsGap * showCount) >> 1) + round);
+        if (odd & state->ptsGap)
+            state->fieldCount++;
     }
     else
         *pts = second->pts;

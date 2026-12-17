@@ -1614,7 +1614,15 @@ RwBool SkyIm3DObjectSetupCallBack(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **t
 
 
 /* eekernel.h maps DI and EI onto the kernel's DIntr and EIntr calls; the bridge disables interrupts inline, with
- * badma.c's loop (0x00394910-0x00394928: the nop between the and and the bnez, and the explicit delay slot nop). */
+ * badma.c's loop (0x00394910-0x00394928: the nop between the and and the bnez, and the explicit delay slot nop).
+ * Not matched yet in func_00394530 (#1424, #1488): the game reads Status into $v1 and then increments refCnt in $v1
+ * too (0x00394918, 0x0039492C); here stat takes $a0. In the .lreg the counter (priority 6) is coloured before stat
+ * (3 loop-weighted refs over 2 half-insns: 1) and takes $v1; stat dies at the asm, right before the counter's birth,
+ * so the fake lifetime keeps it off $v1. The game's pair needs stat out of local allocation (a global pseudo is
+ * allocated afterwards and only conflicts with the mask in $v0). badma.c's form ($3 written into the template, not
+ * told to gcc) changes the registers of the upload before it (0x003948B8-0x0039490C); with a "$3" clobber everything
+ * else matches but the counter avoids the clobbered $v1 and takes $a0. A C loop round the asm (stat live across
+ * the loop's blocks) puts a nop before the di and swaps the registers. */
 #undef DI
 #undef EI
 #define EI()                                                                                                           \
