@@ -50,8 +50,13 @@ public:
     {
         // the parentheses round the seconds are CTimeCycle::CalcColoursForPoint's (5603d0, matched): it's 9 bytes off
         // without them, and also in Android's order (minutes first, no parentheses). The seconds' 60.0f is
-        // CLOCK_SECONDS_PER_MINUTE as a float
-        return ms_nGameClockHours * CLOCK_MINUTES_PER_HOUR + ms_nGameClockMinutes + (ms_nGameClockSeconds / 60.0f);
+        // CLOCK_SECONDS_PER_MINUTE as a float.
+        // TODO(#1523): the (int32)(uint32) cast on the hours' product is a workaround. The game works the product out
+        // before loading the minutes (CalcColoursForPoint, CClouds::Render); written plainly, `a * k + b` loads b
+        // first. A cast of the product's own type is dropped under cpp_extensions, so only a type-changing cast (this
+        // one, or `* 60u`) gives the product its own numbering; the original's form is unknown
+        return (int32)(uint32)(ms_nGameClockHours * CLOCK_MINUTES_PER_HOUR) + ms_nGameClockMinutes +
+               (ms_nGameClockSeconds / 60.0f);
     }
     static void StoreClock();
     static void RestoreClock();
