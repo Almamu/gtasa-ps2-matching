@@ -77,7 +77,9 @@ public:
     float GetNormalX() const { return DecompressNormalFloat(m_compressedNormal.x); }
     float GetNormalY() const { return DecompressNormalFloat(m_compressedNormal.y); }
     float GetNormalZ() const { return DecompressNormalFloat(m_compressedNormal.z); }
-    // compressed like the vertices, 1/128 to a unit; the parentheses are SphereCastVersusVsPoly's (#2213). After
-    // GetNormalZ, as in libGTASA's DWARF (ColTriangle.h:97, :98) and the original's copies (Collision.obj 411d60, 411d80)
-    float GetNormalOffset() const { return (m_compressedNormalOffset / COMPRESSED_TRANSLATION_SCALE); }
+    // compressed like the vertices, 1/128 to a unit, and decompressed as they are: the PS2's SphereCastVersusVsPoly,
+    // compiled without the IR optimiser, multiplies by 1/128 (128e04; where the optimiser runs, a division by 128
+    // compiles to that product too, ProcessVerticalLineTriangles' 122800). After GetNormalZ, as in libGTASA's DWARF
+    // (ColTriangle.h:97, :98) and the original's copies (Collision.obj 411d60, 411d80)
+    float GetNormalOffset() const { return DecompressTranslationFloat(m_compressedNormalOffset); }
 };
