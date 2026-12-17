@@ -4,6 +4,7 @@ matched:
 - AddMember__15CLoadedCarGroupFi
 - AddPedAtAttractor__11CPopulationFiP9C2dEffect7CVectorP7CEntityi
 - AddPedInCar__11CPopulationFP8CVehiclebiibb
+- AddPed__11CPopulationF8ePedTypeUiRC7CVectorb
 - AddToPopulation__11CPopulationFffff
 - ArePedStatsCompatible__11CPopulationFii
 - ChooseCivilianCoupleOccupations__11CPopulationFRiRi
@@ -93,6 +94,7 @@ matched:
 - ms_nTotalMissionPeds__11CPopulation
 - ms_nTotalPeds__11CPopulation
 constants:
+  AddPed__11CPopulationF8ePedTypeUiRC7CVectorb+0x40: 0x0064BEC0
   ChooseCivilianOccupation__11CPopulationFbbiiibbbPc+0x1b0: 0x0064BF80
   ChooseCivilianOccupation__11CPopulationFbbiiibbbPc+0x218: 0x0064BF30
   CreateWaitingCoppers__11CPopulationF7CVectorf+0xa4: 0x0064BFA0

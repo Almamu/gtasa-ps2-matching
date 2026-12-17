@@ -1170,16 +1170,14 @@ Finished:
     return bMorePedsNeeded;
 }
 
-// Near-miss: the code is the game's but for the saved registers. The game keeps PedType in $s0, PedOcc (and the gang
-// weapon) in $s1, RandomInt and the civilian weapon in $s2, pPed in $s3 and vecPosition in $s4; this gives the
-// parameters $s4-$s2 whatever order the locals are declared in. The MAYHEM loop's CVector::MagnitudeSqr (asm
-// volatile) turns the IR optimiser off for the whole function, in the game too (with it on this is 505 instructions,
-// not 521), so the difference is the colourer's alone
+// The game keeps the gangs' random number in the civilians' weapon's register ($s2) and the gangs' weapon in another
+// ($s1, PedOcc's): one variable for the first two, declared after pPed, and a local of the gangs' own for their weapon
+// (its name invented). The MAYHEM loop's CVector::MagnitudeSqr (asm volatile) turns the IR optimiser off for the whole
+// function, in the game too (with it on this is 505 instructions, not 521)
 CPed *CPopulation::AddPed(ePedType PedType, UInt32 PedOcc, const CVector &vecPosition, bool bGiveDefaultTask)
 {
-    eWeaponType weaponType;
-    Int32 RandomInt;
     CPed *pPed;
+    eWeaponType weaponType;
 
     switch (PedType)
     {
@@ -1236,40 +1234,40 @@ CPed *CPopulation::AddPed(ePedType PedType, UInt32 PedOcc, const CVector &vecPos
     case PEDTYPE_GANG10:
     {
         pPed = new CCivilianPed(PedType, PedOcc);
-        weaponType = WEAPONTYPE_UNARMED;
+        eWeaponType gangWeapon = WEAPONTYPE_UNARMED;
         if (CCheat::IsCheatActive(CCheat::NINJA_CHEAT) && PedType == PEDTYPE_GANG7)
         {
-            weaponType = WEAPONTYPE_KATANA;
+            gangWeapon = WEAPONTYPE_KATANA;
         }
         else if (CGeneral::GetRandomNumberInRange(0, 100) < 33)
         {
-            RandomInt = CGeneral::GetRandomNumberInRange(0, 100);
+            weaponType = (eWeaponType)CGeneral::GetRandomNumberInRange(0, 100);
             if (CGangs::Gang[PedType - PEDTYPE_GANG1].ThirdWeapon)
             {
-                if (RandomInt < 33)
-                    weaponType = CGangs::Gang[PedType - PEDTYPE_GANG1].FirstWeapon;
-                else if (RandomInt < 66)
-                    weaponType = CGangs::Gang[PedType - PEDTYPE_GANG1].SecondWeapon;
+                if (weaponType < 33)
+                    gangWeapon = CGangs::Gang[PedType - PEDTYPE_GANG1].FirstWeapon;
+                else if (weaponType < 66)
+                    gangWeapon = CGangs::Gang[PedType - PEDTYPE_GANG1].SecondWeapon;
                 else
-                    weaponType = CGangs::Gang[PedType - PEDTYPE_GANG1].ThirdWeapon;
+                    gangWeapon = CGangs::Gang[PedType - PEDTYPE_GANG1].ThirdWeapon;
             }
             else if (CGangs::Gang[PedType - PEDTYPE_GANG1].SecondWeapon)
             {
-                if (RandomInt < 50)
-                    weaponType = CGangs::Gang[PedType - PEDTYPE_GANG1].FirstWeapon;
+                if (weaponType < 50)
+                    gangWeapon = CGangs::Gang[PedType - PEDTYPE_GANG1].FirstWeapon;
                 else
-                    weaponType = CGangs::Gang[PedType - PEDTYPE_GANG1].SecondWeapon;
+                    gangWeapon = CGangs::Gang[PedType - PEDTYPE_GANG1].SecondWeapon;
             }
             else
             {
-                weaponType = CGangs::Gang[PedType - PEDTYPE_GANG1].FirstWeapon;
+                gangWeapon = CGangs::Gang[PedType - PEDTYPE_GANG1].FirstWeapon;
             }
         }
 
-        if (weaponType)
+        if (gangWeapon)
         {
-            pPed->GiveDelayedWeapon(weaponType, 25001);
-            pPed->SetCurrentWeapon(CWeaponInfo::GetWeaponInfo(weaponType, 1)->m_nWeaponSlot);
+            pPed->GiveDelayedWeapon(gangWeapon, 25001);
+            pPed->SetCurrentWeapon(CWeaponInfo::GetWeaponInfo(gangWeapon, 1)->m_nWeaponSlot);
         }
         break;
     }

@@ -303,34 +303,30 @@ A harness for trying these: compile a test file with the unit's flags (`wibo too
 mwccps2.exe -c -O4,p -pragma 'cpp_extensions on' -lang c++ -nostdinc -gccinc -Iinclude -Isrc -prefix ps2_prefix.h
 -o t.o t.cpp` with `MWCIncludes=.`) and read it with `objdump -dz -M no-aliases,gpr-names=o32`.
 
-**Replaying the colourer.** The colourer's input can be read out of a real compile instead of guessed. wibo runs
-mwccps2.exe as native 32-bit code at its own base, so gdb can stop it in the allocator: `gdb --args wibo
-mwccps2.exe <the unit's command line>`, `starti`, a *hardware* breakpoint at 0x436b50 (the image isn't mapped yet), and
-software breakpoints once that has been hit. The places and structures (mwccps2 3.0b52, 2026-12-17):
+**Replaying the colourer.** The colourer's input can be read out of a real compile instead of guessed, and
+`tools/mwcc-regalloc.py` does it: it compiles a function's unit with its flags under gdb (wibo runs mwccps2.exe as
+native 32-bit code at its own base, so gdb can stop it in the allocator), reads the interference graph, the push
+order, the spill costs, the colours and the code at the allocator's entry points (`tools/mwsim/gdb_dump.py` lists the
+breakpoints and the compiler's structures; dumps in `build/mwsim/`), replays simplify and select on every round of
+every register class and checks them against the compiler's (`tools/mwsim/__init__.py` has the model):
 
-- 0x436b50 runs the back end for one function: `[esp+4]` is its object, whose link name is a name node at +0x30 (the
-  string at +0xa).
-- 0x4c4b00 allocates each register class in turn (the class is the byte at 0x5b7f5d: 0 integer, 1 float): build and
-  coalesce (0x4bc7b0), simplify (0x4c4480), select (0x4c47f0, its argument the stack, last pushed first, linked at +0),
-  then 0x4c4970 (operands rewritten with the colours) or, if something spilled, 0x517580 (spill code) and another round.
-- A class's physical registers are numbers 0 to `u32[0x5b6348+4c]`, its virtual ones up to `u32[0x5b6880+4c]`; K is
-  the number of physical ones with a zero byte at `0x5a6a00+32c+r` (25 integer: not zero, at, k0, k1, gp, sp, ra); the
-  volatile registers are `u32[0x5a47f0+4(32c+i)]` (count `u32[0x5b4d18+4c]`), the saved ones in their order
-  `u32[0x5a51b0+4(32c+i)]` (count `u32[0x5b6370+4c]`).
-- The nodes are an array at `u32[0x5b63c4]`, 0x1e bytes per register number: +4 the local variable's object (its name
-  node at +8) when the value is a named local, +8 non-zero for a rematerialisable value, +0xc the spill cost, +0x12
-  the colour, +0x14 flags (1 spilled, 2 pushed, 4 fixed, 0x200 a register pair, 0x80/0x400 cost FLT_MAX or
-  FLT_MAX/2), +0x16 the degree, +0x1a the edges (an edge holds its two numbers at +0xc/+0xe and continues the lower
-  one's list at +4, the higher one's at +8).
-- The code: blocks from `u32[0x5b639c]` (linked at +0, weight +0x28, number +0x1c, first instruction +0x14),
-  instructions linked at +0 with the opcode at +0x28 (its name `*u32[0x5a8488+op*0x2c]`), the operand count at +0x2a
-  and the operands from +0x3c, 0x16 bytes each (kind byte, 0 for a register; class byte; flags halfword, 1 use, 2
-  definition; the register number at +4).
+    python tools/mwcc-regalloc.py AddPed                     # finds the unit; --src src/...cpp, --target mc to name it
+    python tools/mwcc-regalloc.py CPopulation::AddPed --explain --class 0   # each value: register, push, lower ones
+    python tools/mwcc-regalloc.py AddPed --why 32=s0         # who holds $s0 among v32's neighbours, popped when
+    python tools/mwcc-regalloc.py AddPed --game              # per value: ours, the game's, what holds the game's
+    python tools/mwcc-regalloc.py ProcessColModels --class 0 --round 1 --drop-edge 912,8 --values 242,243,244
+                                                             # what if v912 didn't interfere with $t0 (8)
+    python tools/mwcc-regalloc.py AddPed --file build/try/Population.cpp     # a variant, the unit's flags
+    python tools/mwcc-regalloc.py --all                      # every Metrowerks unit: every round replayed exactly?
 
-Replaying simplify and select (*Colouring and spilling* below) on that input gives the compiler's own pushes and
-colours for every class and round, spill rounds included, of every Metrowerks unit (17133 colourings in main, 448 in
-MC.PM and INIT.PM, 2026-12-17), and with the code it names each value (`pPed`, `@14226`, or the instruction that
-defines it) and says which neighbour took each lower register. What it showed:
+Values are named by the local they hold (`pPed`), the IR optimiser's temporary (`@14226`) or where they're first
+defined (`B3.4 lw`: block 3, instruction 4 of `--listing`). `--game` aligns our code with the game's and gives each
+value the game's register where ours has it; `--edge`/`--drop-edge`/`--cost` replay a changed graph and list the
+values that move.
+
+The replay gives the compiler's own pushes and colours for every class and round, spill rounds included, of every
+Metrowerks unit (all 416 units of the nine targets: 18215 colourings, 317 of them after a spill, 17133 in main;
+2026-12-17; `--all` takes about 30 seconds), and says which neighbour took each lower register. What it showed:
 
 - **"Highest number first" holds within one sweep.** The first sweep pushes every value with fewer than K neighbours,
   lowest number first; a value with K or more waits for a later sweep, after enough of its neighbours have gone, and is
@@ -345,11 +341,16 @@ defines it) and says which neighbour took each lower register. What it showed:
   `t0`, which in ProcessColModels is most of the function (about 600 values have `$t0` as a neighbour), the two
   temporaries above included: with a plain load in its place (a test, not a fix) the addresses move one register
   towards the game's.
-- **Values of equal degree come off in one sweep.** In CPopulation::AddPed the five values live across the calls
+- **Values of equal degree come off in one sweep.** In CPopulation::AddPed the values live across the calls
   (PedType, PedOcc, vecPosition, weaponType, pPed) all reach 25 neighbours; pushing bGiveDefaultTask (lowest cost per
-  neighbour) frees them in one sweep, so they're pushed in number order and pPed gets `$s0`, PedType `$s4`. The game's
-  PedType `$s0`, PedOcc `$s1`, weaponType `$s2`, pPed `$s3`, vecPosition `$s4` needs them to come off one per sweep,
-  pPed first, i.e. PedType with the most neighbours left: a difference in what is live, not in the numbering.
+  neighbour) frees them in one sweep, so they're pushed in number order and the highest number gets `$s0`. The game's
+  registers didn't fit any declaration order of those five; `--game` showed why: ours had weaponType in `$s1` in both
+  the civilians' and the gangs' cases, where the game has the civilians' weapon in `$s2`, the gangs' in `$s1`, and the
+  gangs' random number, which crosses no call, in `$s2` too (`mfc1 s2,$f0` at 1ac008). The random number and the
+  civilians' weapon were one variable (one value even though they're in different cases of the switch, so in a saved
+  register) and the gangs' weapon a local of its own, a sixth value; declared after pPed, that gives every register
+  as the game has it (matched 2026-12-17). So a value in a saved register that crosses no call can be part of a
+  variable that crosses one elsewhere.
 - **When nothing can be pushed**, the value with the lowest cost per neighbour goes (the cost: the block's weight for
   each definition and twice that for each use, a rematerialisable value's uses once and its definitions negative; on a
   tie the highest number).
@@ -358,7 +359,9 @@ defines it) and says which neighbour took each lower register. What it showed:
 - **Constants and temporaries the IR optimiser makes** (`@11777`) are numbered after every named local, in the order
   the optimiser creates them: CPlantMgr's RemoveLocTris gives its strength-reduced `i * 4` (`@4168`) a number above
   pLocTri, so the offset gets `$s0` where the game has the pointer, and PostEffects.cpp's UnderWaterRipple numbers its
-  two `<< 16` subexpressions the other way round from the game.
+  two `<< 16` subexpressions the other way round from the game. RemoveLocTris's two are values of the same sweep, so
+  the game's pointer was numbered above the optimiser's offset; one pLocTri for both blocks, a reference to the
+  array's element or the element written out each time don't do it (2026-12-17).
 
 ## Metrowerks instruction scheduling
 
