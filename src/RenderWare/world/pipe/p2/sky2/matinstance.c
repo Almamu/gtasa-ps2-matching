@@ -566,9 +566,17 @@ RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
 
 /* The instance layout of a mesh (name invented; ps2allatomic.c's reinstance calls it): the batches its vertices
  * take, each cluster's place in the instance data, and the size of the resource entry that holds them.
- * Not matched yet (#1494): near-miss, the same flow (opcodes 384 of 400 in sequence; 403 instructions). Left: register
+ * The batch count rounds up with the divisor less one as a term of its own: fold moves a literal off the second term
+ * of a sum onto the first, so the vertices less one are added to it (0x0038EF4C), where a literal on the first term
+ * goes onto the second. The offset's two words per batch are a shift (0x0038F1D0): fold would move a `* 2` onto the
+ * breakouts. A cluster the instance callback fills sets its reverse last, so the store whose address dies goes first
+ * in sched1 and the three stores keep the game's order (0x0038F3D0).
+ * Not matched yet (#1494): near-miss, the same flow (opcodes 388 of 400 in sequence; 403 instructions). Left: register
  * allocation: the game keeps ps2AllPipeData in $t9 and batchesPerTag in $t1 and has a copy of numBatches in $s2
- * (0x0038EF70) for the totally opaque layout, where this needs one callee-saved register more. */
+ * (0x0038EF70) for the totally opaque layout, where this needs one callee-saved register more; in the opaque cases the
+ * game's skip, batchQW and dataoffset take $a0-$a2, where here a lower-priority neighbour's merged preference for
+ * $a0/$a1 (`tools/gcc-regalloc.py`) sends skip to $t2, and the game's XYZ and normal cases keep skip * (numBatches - 1)
+ * in $s2 (0x0038F25C), as if it were a global pseudo. */
 RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyFieldRec *fieldRec,
                        RwInt32 *batchSizeOut, RwInt32 *batchesPerTagOut, RwInt32 *numBatchesOut)
 {
@@ -592,7 +600,7 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
         batchesPerTag = format->morphBatchesPerTag;
     }
 
-    numBatches = (numVerts - format->stripReverse - 1 + (batchSize - format->stripReverse)) /
+    numBatches = (numVerts - format->stripReverse + (batchSize - format->stripReverse - 1)) /
                  (batchSize - format->stripReverse);
     totalVerts = numVerts + format->stripReverse * (numBatches - 1);
 
@@ -681,7 +689,7 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
     {
         RwInt32 lastBatchVerts = totalVerts - batchSize * (numBatches - 1);
         RwInt32 reverse = 0;
-        RwUInt32 offset = (matPvtData->numBreakOuts + 1) * (numBatches * 2);
+        RwUInt32 offset = (matPvtData->numBreakOuts + 1) * (numBatches << 1);
         RwInt32 batchQW, lastQW;
         RwInt32 skip, dataoffset;
 
@@ -779,9 +787,9 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
                 else
                 {
                     size += (numVerts * matPvtData->clinfo[i].stride + 3) >> 2;
-                    fieldRec[i].reverse = 0;
                     fieldRec[i].numVerts = numVerts;
                     fieldRec[i].morphNumVerts = numVerts;
+                    fieldRec[i].reverse = 0;
                 }
             }
         }

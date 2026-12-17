@@ -582,9 +582,11 @@ last pass left before the branch.
   it, and haifa-sched.c's insn_cost raises anything below 1 back to 1 (`-fsched-verbose-9`'s prio column: a load
   whose only successor is an anti-dependent store has the store's priority + 1). Stores and the block's last jump are
   leaves, so all the stores of a block usually tie, and so do the constants they store.
-- Ties go, in order, to: (sched1 only) the insn that **frees more registers**, counting the registers it sets minus
-  those that die in it (`p + 8` whose p dies there beats `p + 0x78` whose p lives on, and a store whose value dies beats
-  both: badma.c's func_0034DF88, 0x0034E0C8); the insn independent of the last one scheduled or dependent on it at a
+- Ties go, in order, to: (sched1 only) the insn that **frees more registers**, counting the registers it sets (a
+  store counts one too: its pattern is a SET) minus those that die in it (`p + 8` whose p dies there beats `p + 0x78`
+  whose p lives on, and a store whose value dies beats both: badma.c's func_0034DF88, 0x0034E0C8; of three stores
+  through one address the last in the source, where the address dies, goes first: matinstance.c's func_0038EED8
+  writes the reverse after the vertex counts to get the game's reverse, count, morph count, 0x0038F3D0); the insn independent of the last one scheduled or dependent on it at a
   cost of 1 (an ALU op's result, any anti or output dependence), before one data dependent on a slower one (a load's
   result); the insn **more later insns depend on**;
   then the **earlier insn in the pass's input order** (its luid; haifa-sched.c's rank_for_schedule). For sched1 that
@@ -753,6 +755,24 @@ register needed 10 refs for its `$a2`: two statements for the mip level's size a
 matinstance.c's func_0038E710 (`--refs 225=6`: the morph tag sum's RGBA term needs 10 refs for its quantity to be
 coloured before batchSize * 3's).
 
+**Replaying the scheduler.** `tools/gccsim/sched.py` compiles a function's unit with `-dN -dS -dR -dg
+-fsched-verbose-9` (dumps in `build/gccsim/sched/`) and re-sorts every ready list the `.sched` and `.sched2` dumps
+print with rank_for_schedule's rules above (priority; sched1's register weight, counted on the pass's input, the
+`.regmove`: +1 for a SET or CLOBBER pattern, a store too, or each one in a PARALLEL, -1 for each REG_DEAD and
+REG_UNUSED note; the class against the last insn issued in an earlier cycle; the dependents; the luid). For each insn
+issued it prints its rank inputs and the rule that put it ahead of the next one in the list, so a tie broken by the
+luid says that moving the statement changes the order, one broken by the weight that a death does:
+
+    python tools/gccsim/sched.py skyBlitRasterSetTexRegs              # both passes, every block
+    python tools/gccsim/sched.py func_00392DF0 --pass 1 --uid 1080    # sched1, the block with insn 1080
+    python tools/gccsim/sched.py _rwSkyRasterLock --check             # blocks whose every ready list is the dump's
+
+Over badma.c, basky.c, bamatrixapi.c and skyblit.c it gives the dump's order to 99.6% of the cycles (29300). The
+rest show what ee-gcc's own scheduler adds to FSF's: a multiply (the `r5900imuldiv` unit) is moved ahead of
+higher-priority ALU insns (skyblit.c's _rwSkyRasterRender), and some register copies are taken ahead of or after where
+the rules put them (a copy from an incoming argument register, `r116=$4`, after a shift of the same rank: basky.c's
+_rwSkyRasterLock; a loop's copies first in func_003581E8); `--check` and `-v` show those blocks.
+
 **Reload** chooses a register for each reload (a constant that has to be loaded, `por $v0,$zero,$zero` for a zero
 quadword store) in two steps (reload1.c). First the set, per insn (`Spilling for insn N` in the `.greg`, printed for
 every insn with a reload, optional ones included): `order_regs_for_reload` ranks the hard registers not live (as hard
@@ -796,7 +816,12 @@ before, `$a0` when the last one took `$v1` (basky.c's SkyCameraBeginUpdate, 0x00
   A conversion in between (`a` a `long`, `b` an `int`) keeps both masks, and so does a mask in a variable of its own
   (display_ref_image.c's _dispRefImage, 0x00894CBC: `long` variables give the game's masks and sign extension).
 - fold moves a literal onto the following term of a sum; a 32-bit constant in SImode is built with `lui` and `ori`
-  (so is an int's negative constant stored in an unsigned variable: ps2allatomic.c's func_00392248).
+  (so is an int's negative constant stored in an unsigned variable: ps2allatomic.c's func_00392248). The other way
+  round, a literal on the second term goes onto the first (fold-const.c's `associate:`, split_tree on the second
+  operand): `a - 1 + b` is computed as `a + (b - 1)` and `a + (b - 1)` as `(a - 1) + b`, so the round-up division
+  `(n - r + (size - r - 1)) / (size - r)` subtracts the one from the vertices (matinstance.c's func_0038EED8,
+  0x0038EF4C). A multiplication's literal moves the same way (`a * (b * 2)` is `(a * 2) * b`); a shift doesn't
+  (`a * (b << 1)`, 0x0038F1D0).
 - A function is inlined only below 8 × (8 + its argument count) insns as expanded (`-finline-limit` doesn't move it).
 - Line notes are per source line: two statements written on one line share one note.
 - Two arms ending in the same statements are cross-jumped by jump2 after sched2, so the shared code was scheduled in

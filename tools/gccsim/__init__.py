@@ -10,6 +10,8 @@ Modules:
     dumps         compiles a unit (tools/build.py's units, flags and compiler command) with `-dl -dg`
     gamemap       maps the game's registers to the pseudos (our code aligned with the game's through `-dp` and an
                   assembler listing) and searches the --refs changes that give them
+    sched         haifa-sched's ready list ranking (rank_for_schedule) re-sorted from the -fsched-verbose dumps,
+                  with the rule that ordered each insn issued (`python tools/gccsim/sched.py FUNCTION`)
 
 Both replays read everything from the dumps: flow's refs and live lengths, REG_DEAD/REG_UNUSED notes, the conflict
 and preference lists global-alloc prints. What they recompute is the allocators' choices, and they compare each one

@@ -1955,10 +1955,8 @@ struct SkyRasterPacket
 };
 
 /* The smallest width and height a texture's mip level keeps for its pixel format (name invented) */
-static void SkyRasterMinMipSize(const SkyRasterExt *ext, RwInt32 *minWidth, RwInt32 *minHeight)
+static void SkyRasterMinMipSize(RwUInt8 flags, u_long psm, RwInt32 *minWidth, RwInt32 *minHeight)
 {
-    RwUInt8 flags = ext->flags;
-    u_long psm = (ext->lsb >> 20) & 0x3F;
     RwInt32 width = 0;
     RwInt32 height = 1;
 
@@ -2412,7 +2410,7 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
 
                 /* each level's pixels behind a five quadword header */
                 ext->sysMemSize = ((ext->maxMipLevel >> 2) + 1) * 0x50;
-                SkyRasterMinMipSize(ext, &minWidth, &minHeight);
+                SkyRasterMinMipSize(ext->flags, (ext->lsb >> 20) & 0x3F, &minWidth, &minHeight);
                 width = raster->width;
                 height = raster->height;
                 for (i = 0; i <= (ext->maxMipLevel >> 2); i++)
@@ -2764,7 +2762,7 @@ void func_00355118(RwRaster *raster)
         func_0034DD70();
     }
 
-    SkyRasterMinMipSize(ext, &minWidth, &minHeight);
+    SkyRasterMinMipSize(ext->flags, (ext->lsb >> 20) & 0x3F, &minWidth, &minHeight);
 
     /* each level's TRXREG and its copy */
     width = raster->width;
@@ -3146,18 +3144,20 @@ extern sceGsStoreImage D_0082A800; /* the read back's GS store image packet */
 
 /* rwSTANDARDRASTERLOCK (name inferred): a camera raster or camera texture is read back from GS memory; a texture's
  * pixels are those of the mip level asked for, untwiddled from the GS's 8 and 4 bit order unless locked raw.
- * TODO(#1121): near-miss (558 instructions to the original's 556, the same flow; 175/556 in place). The unit's
- * -fmove-all-movables gives the camera's FRAME_1 masks (0x00356A50: the constants are hoisted and rematerialised
- * by reload, so combine never folds the mask and shift) and the store image's -1 in $fp (0x00356A34).
- * The read flag is set ahead of the raw one, so accessMode dies in the raw flag's and the read flag can take its $s0
- * (0x00356E50). A mip level's size and its 0x50 bytes are added to the pixels in two statements: loop.c keeps the
- * pixels in a register through the level loop (load_mems), and with both adds on it (10 refs) global allocation
- * gives it $a2 ahead of the width, height and level counter, which then take $a3, $t0 and $t1 as in the game
- * (0x00356FE8); one sum leaves it 6 refs. Left: the minimum mip size's psm and width registers swapped ($a2/$a1 in
- * the game, 0x00356EF4: the width needs one ref more than the inlined SkyRasterMinMipSize gives it), and the Z buffer
- * case's error, which the game builds from the raster type's register in the switch's branch-likely slot
- * (0x003568E0). Making SkyRasterReadBack a static inline function gives that, but evaluates its arguments before
- * the loop. */
+ * TODO(#1121): near-miss (539/556 in place, the same flow). The unit's -fmove-all-movables gives the camera's
+ * FRAME_1 masks (0x00356A50: the constants are hoisted and rematerialised by reload, so combine never folds the mask
+ * and shift) and the store image's -1 in $fp (0x00356A34). The camera texture's extension is set where it's declared,
+ * ahead of the don't-allocate test: its address goes in that test's delay slot and the return threads to an earlier
+ * one (0x00356B48). The read flag is set ahead of the raw one, so accessMode dies in the raw flag's and the read flag
+ * can take its $s0 (0x00356E50). SkyRasterMinMipSize takes the flags and format, not the extension: they're loaded
+ * before its pointers are set up, so the flags' load comes ahead of &minHeight (0x00356EE4). A mip level's size and
+ * its 0x50 bytes are added to the pixels in two statements: loop.c keeps the pixels in a register through the level
+ * loop (load_mems), and with both adds on it (10 refs) global allocation gives it $a2 ahead of the width, height and
+ * level counter, which then take $a3, $t0 and $t1 as in the game (0x00356FE8); one sum leaves it 6 refs. Left: the
+ * minimum mip size's psm and width registers swapped ($a2/$a1 in the game, 0x00356EF4: `tools/gcc-regalloc.py
+ * --game` wants 8 refs on the width, which has 7), and the raster's width stored ahead of its height (0x00357004:
+ * the height's store frees its register, so sched1 takes it first; computing the stride first gives the game's order
+ * but makes the height's life one insn longer than the level counter's priority allows). */
 RwBool _rwSkyRasterLock(void *pixelsIn, void *rasterIn, RwInt32 accessMode)
 {
     RwUInt8 **pixels = (RwUInt8 **)pixelsIn;
@@ -3184,11 +3184,10 @@ RwBool _rwSkyRasterLock(void *pixelsIn, void *rasterIn, RwInt32 accessMode)
 
     case rwRASTERTYPECAMERATEXTURE:
     {
-        SkyRasterExt *ext;
+        SkyRasterExt *ext = RASTEREXTFROMRASTER(raster);
 
         if (raster->cFlags & rwRASTERDONTALLOCATE)
             return FALSE;
-        ext = RASTEREXTFROMRASTER(raster);
         if (accessMode & ~rwRASTERLOCKREAD)
         {
             SKYRWERROR(E_RW_INVRASTERLOCKREQ);
@@ -3247,7 +3246,7 @@ RwBool _rwSkyRasterLock(void *pixelsIn, void *rasterIn, RwInt32 accessMode)
             RwInt32 minWidth, minHeight;
             RwInt32 width, height;
 
-            SkyRasterMinMipSize(ext, &minWidth, &minHeight);
+            SkyRasterMinMipSize(ext->flags, (ext->lsb >> 20) & 0x3F, &minWidth, &minHeight);
             readMode = accessMode & rwRASTERLOCKREAD;
             width = raster->width;
             rawMode = accessMode & rwRASTERLOCKRAW;
