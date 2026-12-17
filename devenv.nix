@@ -31,6 +31,9 @@ in
     # the native Linux ee-gcc builds are 32-bit and expect /lib/ld-linux.so.2: tools/fetch-compilers.py points them
     # at nixpkgs' 32-bit glibc (EE_GCC_GLIBC)
     patchelf
+
+    # tools/mwcc-regalloc.py reads Metrowerks' register allocator out of mwccps2.exe running under wibo
+    gdb
   ];
 
   # splat splits the binaries and spimdisasm (driven by splat) disassembles them with symbolic references;

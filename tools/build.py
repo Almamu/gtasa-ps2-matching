@@ -373,6 +373,14 @@ def ee_gcc_command(compiler: str, root: Path | None = None) -> list[str]:
     return ["wibo", str(folder / "bin/ee-gcc.exe"), "-B", f"{folder}/lib/gcc-lib/ee/{EE_GCC_COMPILERS[compiler]}/"]
 
 
+def mwcc_command(src: str, flags: list[str]) -> tuple[list[str], dict[str, str]]:
+    """the Metrowerks compiler's command line for a source with a unit's flags, up to the output and source
+    arguments (`-o OBJ SRC` follow), and its environment: mwccps2.exe under wibo, its paths relative to the
+    repository (to run from there; tools/mwsim runs it under gdb)"""
+    lang = ["-lang", "c++"] if src.endswith(".cpp") else []
+    return ["wibo", MWCC, "-c", *flags, *lang, *MWCC_FLAGS], {**os.environ, "MWCIncludes": "."}
+
+
 def compile_unit(unit: dict, obj: Path, nonmatching: bool) -> None:
     obj.parent.mkdir(parents=True, exist_ok=True)
     src = unit["src"]
@@ -397,9 +405,8 @@ def compile_unit(unit: dict, obj: Path, nonmatching: bool) -> None:
     elif compiler:
         raise SystemExit(f"{src}: unsupported compiler {compiler}")
     else:
-        lang = ["-lang", "c++"] if src.endswith(".cpp") else []
-        run(["wibo", MWCC, "-c", *flags, *lang, *MWCC_FLAGS, *defines, "-o", output, src],
-            env={**os.environ, "MWCIncludes": "."})
+        command, env = mwcc_command(src, flags)
+        run([*command, *defines, "-o", output, src], env=env)
 
 
 _YAML_CACHE: dict[Path, tuple[int, object]] = {}
