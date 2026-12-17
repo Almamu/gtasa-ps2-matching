@@ -559,6 +559,15 @@ last pass left before the branch.
   is local and its shifts stay in its register (skyinst.c's func_00363E38, the UNPACK code built in `$s1`).
 - block_alloc first gives a register to the quantities with a suggested hard register (qty_phys_sugg: tied by a copy
   to or from a hard register), in qty_sugg_compare's order, and only then colours the rest by priority.
+  qty_sugg_compare puts every quantity suggested by a plain copy (`x = $a0`, `$a1 = x`) before those suggested by
+  an operation (`$a0 = x + 1`), then the fewer suggestions first: a plugin registration's pluginID, copied from
+  `$a0` to `$a1`, keeps `$a0`, and the `lui` of the list address `$a0` is then built from takes `$v0` (babincam.c's
+  RwCameraRegisterPluginStream).
+- A conditional move (`x = c ? y : 0`, movn/movz) only ties its output to one of the two values, never to the
+  condition's register: the `if_then_else` pattern's alternatives each have one value matching the output.
+- A multiply's HI/LO-class result isn't tied to a general register's quantity (reg_meets_class_p), and an `int`
+  punned as a `float` (`(subreg:SF (reg:SI N) 0)`, class FP_REGS) gets no register at all: it lives in memory
+  (bacameraapi.c's RwCameraSetNearClipPlane).
 - An `asm` with several outputs numbers them last output first (gcc walks the PARALLEL backwards).
 - With exactly two or three quantities in a block, block_alloc doesn't qsort: it swaps slots by hand but compares
   quantities 0, 1 and 2 by number, not the ones in those slots (`qty_compare (0, 1)`, then `(1, 2)`, then `(0, 1)`
@@ -629,16 +638,24 @@ preferences, then the dispositions):
   func_00394530: the game has both in `$v1`); and a temporary born right after an `asm` avoids every local register
   the `asm` holds, outputs and dying inputs (bamatrixapi.c's RwMatrixTransform, 0x00335438).
 
-**Replaying the allocators.** Two scratch scripts replay a function's dumps and print each pseudo's register next to
-the dump's: `lsim.py` reads the `.lreg` (the RTL after local-alloc, with its REG_DEAD/REG_UNUSED notes) and redoes
-block_alloc per block (quantities, ties, suggested registers, the priority order with the 2-3 quantity quirk, the
-fake lifetime and the HI/LO classes taken from the dump), `gsim.py` reads the `.greg`'s conflicts and preferences
-(plus the `.lreg` for calls crossed, classes and every allocno's priority) and redoes find_reg (both passes,
-regs_someone_prefers, copy preferences first, the caller-save retry). Over all the ee-gcc units' dumps (1647
-functions) lsim gives the dump's register to 99.6% of the local pseudos (1601 functions exactly) and gsim to 99.3%
-of the global ones (1624 functions exactly), so a difference from the game can be replayed with a changed priority
-(`--refs`, `--move`) to see what order the game's registers need before looking for the source. They are scratch
-tools for now (under `build/`, not in the repository).
+**Replaying the allocators.** `tools/gcc-regalloc.py` compiles a function's unit with its flags and `-dl -dg`
+(dumps in `build/gccsim/`), replays local-alloc's block_alloc on the `.lreg` (quantities, ties, suggested registers,
+the priority order with the 2-3 quantity quirk, the fake lifetime) and global-alloc's find_reg on the `.greg`
+(allocno_compare's order, both passes, regs_someone_prefers, copy preferences first, the caller-save retry), and
+prints each quantity's and pseudo's priority inputs (refs with the loop depths of their mentions, live range or
+length, size), its register, whether that is the dump's, and why (the registers skipped and what held them):
+
+    python tools/gcc-regalloc.py func_00392DF0             # finds the unit; --src src/...c to name it
+    python tools/gcc-regalloc.py func_00392DF0 -m          # only the pseudos the replay gets wrong
+    python tools/gcc-regalloc.py func_00392DF0 --global --refs 138=20 --move 1080:after:1075
+    python tools/gcc-regalloc.py func_00392DF0 --file build/try/ps2allatomic.c   # a variant, the unit's flags
+    python tools/gcc-regalloc.py --all                     # every ee-gcc unit: how often the replay is exact
+
+Over all the ee-gcc units' dumps (1647 functions) it gives the dump's register to 99.96% of the local pseudos (1640
+functions exactly) and 99.3% of the global ones (1628 functions exactly); `tools/gccsim/__init__.py` lists what it
+doesn't model (the multiply unit's HI/LO classes, reload's retry_global_alloc). So a difference from the game can be
+replayed with a changed priority (`--refs`, `--move`, `--order`) to see what order the game's registers need before
+looking for the source.
 
 **Reload** chooses a register for each reload (a constant that has to be loaded, `por $v0,$zero,$zero` for a zero
 quadword store) in two steps (reload1.c). First the set, per insn (`Spilling for insn N` in the `.greg`, printed for

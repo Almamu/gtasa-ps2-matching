@@ -360,6 +360,19 @@ def assemble_vu(src: Path, obj: Path) -> dict[str, bytes]:
     return chains
 
 
+def ee_gcc_command(compiler: str, root: Path | None = None) -> list[str]:
+    """the driver of an ee-gcc (EE_GCC_COMPILERS): a native build if the compiler has one, else the Windows one
+    under wibo. Its paths are relative to the repository (to run from there), or under `root` if given (to run
+    from another directory: tools/gccsim compiles in its dump folder, where the compiler writes its dumps)"""
+    folder = Path("tools/compilers") / compiler
+    if root is not None:
+        folder = root / folder
+    native = folder / "bin/ee-gcc"
+    if native.is_file():
+        return [str(native), "-B", f"{folder}/bin/"]
+    return ["wibo", str(folder / "bin/ee-gcc.exe"), "-B", f"{folder}/lib/gcc-lib/ee/{EE_GCC_COMPILERS[compiler]}/"]
+
+
 def compile_unit(unit: dict, obj: Path, nonmatching: bool) -> None:
     obj.parent.mkdir(parents=True, exist_ok=True)
     src = unit["src"]
@@ -371,14 +384,7 @@ def compile_unit(unit: dict, obj: Path, nonmatching: bool) -> None:
     output = str(obj.relative_to(ROOT))
     flags = shlex.split(unit.get("flags") or default_unit_flags(unit))
     if compiler in EE_GCC_COMPILERS:
-        root = Path("tools/compilers") / compiler
-        native = root / "bin/ee-gcc"
-        if native.is_file():
-            command = [str(native), "-B", f"{root}/bin/"]
-        else:
-            version = EE_GCC_COMPILERS[compiler]
-            command = ["wibo", str(root / "bin/ee-gcc.exe"),
-                       "-B", f"{root}/lib/gcc-lib/ee/{version}/"]
+        command = ee_gcc_command(compiler)
         # compiled to assembly first: the initialised small variables' sections need renaming for the assembler
         # (mwobj.gcc_small_data_asm)
         asm = obj.with_suffix(".s")
