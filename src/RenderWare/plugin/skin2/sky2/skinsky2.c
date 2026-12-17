@@ -673,7 +673,12 @@ static void SkinAtomicPS2AllFrustumTest(RpAtomic *atomic, SkyFrustumTestResult *
  * block before it (0x003C3330, its bc1t goes back).
  * Not matched yet (522 instructions, 52 differing): the unrolled copies of the matrix loop load the first quadword
  * last in the game (0x003C3580) where ee-gcc loads it first, the packet pointer's giv step falling into the next copy.
- */
+ * The RTL has the four loads in source order (the biv's register goes to the last one, the fourth quadword's, as in
+ * the game), and two things put the first one first: it heads the chain of stores through the moving packet pointer
+ * (sched1 priority 13, the others 12, in the remainder copies), and in the unrolled copies after the first it is
+ * SkinAddMatrix's first insn, so its loop note makes it a barrier the other loads depend on. Without the inner
+ * statement macro the barrier goes, but the loop's increments then move into the copies (114 lines differ); loading
+ * the first quadword last in the source gives the givs other registers (126). */
 RwBool func_003C2ED8(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **transform)
 {
     RpAtomic *atomic;

@@ -202,34 +202,40 @@ extern RwUInt8 D_00667AC0; /* the VU1 code's flags: 1 fog, 0x20 back face cullin
 extern void func_003695B0(RwRaster *raster);
 extern RwBool func_003689C8(RwRaster *raster, RwBool context2);
 
-/* One A+D register write in a packet of its own (name invented) */
+/* One A+D register write: the GIF tag and the register, into the packet the caller opened with func_0034E968 (name
+ * invented), through the caller's tmp, tmp1 and ltmp as skygraphics.cpp's SKYADDREGISTER is: the value and the
+ * register number go through tmp and tmp1 as the tag's words do. The packet is opened outside the statement macro, as
+ * rwRENDERSTATEZWRITEENABLE's is, so a shadow register's update before it goes into the call's delay slot
+ * (0x0034FF74) instead of ahead of the call's arguments. */
 #define SKYSENDREGISTER(_reg, _value)                                                                                  \
     MACRO_START                                                                                                        \
     {                                                                                                                  \
-        RwUInt128 ltmp;                                                                                                \
-        u_long tmp, tmp1;                                                                                              \
-                                                                                                                       \
-        func_0034E968(0x80000000, 2);                                                                                  \
         tmp = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);                                                                       \
         tmp1 = SCE_GIF_PACKED_AD;                                                                                      \
         MAKE128(ltmp, tmp1, tmp);                                                                                      \
         ADD_TO_PKT(ltmp);                                                                                              \
+        tmp = (_value);                                                                                                \
         tmp1 = (_reg);                                                                                                 \
-        MAKE128(ltmp, tmp1, (_value));                                                                                 \
+        MAKE128(ltmp, tmp1, tmp);                                                                                      \
         ADD_TO_PKT(ltmp);                                                                                              \
     }                                                                                                                  \
     MACRO_STOP
 
 /* The device's render state setter (RwDevice's fpRenderStateSet, 0x00600E88; named after the slot): keeps the GS
  * registers' shadows and sends each register changed.
- * Not matched yet (#1487): 677 instructions as the game's, 533 in place; the flow, the cases' code and the shared
- * tails are the game's. Left: the packets' registers: the game builds the GIF tag and each register's value in $a1
- * and the register number in $a0, the quadword in $a0 too (0x0034FF74), where ours uses $v1/$a0 (or $a0/$v0), and
- * so schedules a global's store before the call's arguments where the game has it in the call's delay slot
- * (0x0034FF64). No placement of the temporaries (block, function, the macro's or literals) changes it. */
+ * The packets' temporaries are the function's, shared by every case: global allocation then gives the GIF tag and each
+ * register's value $a1, and the register number and the quadword $a0 (0x0034FF78-0x0034FF88), as they conflict with
+ * the packet pointer and the fog colour, held in $v0 and $v1 where they live. The fog colour is worked out in a
+ * variable of its own before the packet's statement macro and its shadow stored inside it, after the tag's constants
+ * (0x003506CC).
+ * Not matched yet (#1487): 2 lines of 677 differ: the fog colour's `sll` and first `or` are swapped (the game shifts
+ * the low byte first, 0x003506B0); sched1 prefers the `or`, which frees a register, and no grouping or order of the
+ * three terms changes that. */
 RwBool SkyRenderStateSet(RwRenderState state, void *value)
 {
     RwUInt32 param = (RwUInt32)value;
+    RwUInt128 ltmp;
+    u_long tmp, tmp1;
 
     switch (state)
     {
@@ -274,12 +280,14 @@ RwBool SkyRenderStateSet(RwRenderState state, void *value)
             if (!(skyTest_1 & 1))
             {
                 skyTest_1 |= 1;
+                func_0034E968(0x80000000, 2);
                 SKYSENDREGISTER(SCE_GS_TEST_1, skyTest_1);
             }
         }
         else if ((RwBool)(skyTest_1 & 1))
         {
             skyTest_1 &= ~1;
+            func_0034E968(0x80000000, 2);
             SKYSENDREGISTER(SCE_GS_TEST_1, skyTest_1);
         }
         return result;
@@ -299,6 +307,7 @@ RwBool SkyRenderStateSet(RwRenderState state, void *value)
         default:
             return FALSE;
         }
+        func_0034E968(0x80000000, 2);
         SKYSENDREGISTER(SCE_GS_CLAMP_1, skyClamp_1);
         break;
 
@@ -316,6 +325,7 @@ RwBool SkyRenderStateSet(RwRenderState state, void *value)
         default:
             return FALSE;
         }
+        func_0034E968(0x80000000, 2);
         SKYSENDREGISTER(SCE_GS_CLAMP_1, skyClamp_1);
         break;
 
@@ -333,6 +343,7 @@ RwBool SkyRenderStateSet(RwRenderState state, void *value)
         default:
             return FALSE;
         }
+        func_0034E968(0x80000000, 2);
         SKYSENDREGISTER(SCE_GS_CLAMP_1, skyClamp_1);
         break;
 
@@ -348,6 +359,7 @@ RwBool SkyRenderStateSet(RwRenderState state, void *value)
             skyTest_1 = (skyTest_1 & ~0x70000L) | 0x50000;
         else
             skyTest_1 = (skyTest_1 & ~0x70000L) | 0x30000;
+        func_0034E968(0x80000000, 2);
         SKYSENDREGISTER(SCE_GS_TEST_1, skyTest_1);
         break;
 
@@ -373,9 +385,6 @@ RwBool SkyRenderStateSet(RwRenderState state, void *value)
         func_0034E968(0x80000000, 3);
         MACRO_START
         {
-            RwUInt128 ltmp;
-            u_long tmp, tmp1;
-
             tmp = SCE_GIF_SET_TAG(2, 1, 0, 0, 0, 1);
             tmp1 = SCE_GIF_PACKED_AD;
             MAKE128(ltmp, tmp1, tmp);
@@ -416,6 +425,7 @@ RwBool SkyRenderStateSet(RwRenderState state, void *value)
         default:
             return FALSE;
         }
+        func_0034E968(0x80000000, 2);
         SKYSENDREGISTER(SCE_GS_TEX1_1, D_00667A50);
         break;
 
@@ -448,6 +458,7 @@ RwBool SkyRenderStateSet(RwRenderState state, void *value)
             return FALSE;
         if (D_00667A70 == 1 && D_00667A74 == D_00667A70)
             D_00667A58 |= 0x8000000000L;
+        func_0034E968(0x80000000, 2);
         SKYSENDREGISTER(SCE_GS_ALPHA_1, D_00667A58);
         break;
 
@@ -480,6 +491,7 @@ RwBool SkyRenderStateSet(RwRenderState state, void *value)
             return FALSE;
         if (D_00667A70 == 1 && D_00667A74 == D_00667A70)
             D_00667A58 |= 0x8000000000L;
+        func_0034E968(0x80000000, 2);
         SKYSENDREGISTER(SCE_GS_ALPHA_1, D_00667A58);
         break;
 
@@ -505,24 +517,26 @@ RwBool SkyRenderStateSet(RwRenderState state, void *value)
         break;
 
     case rwRENDERSTATEFOGCOLOR:
+    {
+        u_long col;
+
+        func_0034E968(0x80000000, 2);
+        /* RwRGBA's red and blue swapped for the GS */
+        col = ((param >> 16) & 0xFF) | (param & 0xFF00) | ((param & 0xFF) << 16);
         MACRO_START
         {
-            RwUInt128 ltmp;
-            u_long tmp, tmp1;
-
-            func_0034E968(0x80000000, 2);
-            /* RwRGBA's red and blue swapped for the GS */
-            D_00667A40 = ((param >> 16) & 0xFF) | (param & 0xFF00) | ((param & 0xFF) << 16);
             tmp = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);
             tmp1 = SCE_GIF_PACKED_AD;
+            D_00667A40 = col;
             MAKE128(ltmp, tmp1, tmp);
             ADD_TO_PKT(ltmp);
             tmp1 = SCE_GS_FOGCOL;
-            MAKE128(ltmp, tmp1, D_00667A40);
+            MAKE128(ltmp, tmp1, col);
             ADD_TO_PKT(ltmp);
         }
         MACRO_STOP;
         break;
+    }
 
     case rwRENDERSTATEFOGTYPE:
         if (param != rwFOGTYPELINEAR)
@@ -571,11 +585,13 @@ RwBool SkyRenderStateSet(RwRenderState state, void *value)
         /* a failing pixel isn't drawn */
         if ((RwBool)(skyTest_1 & 1))
             skyTest_1 &= ~0x3000L;
+        func_0034E968(0x80000000, 2);
         SKYSENDREGISTER(SCE_GS_TEST_1, skyTest_1);
         break;
 
     case rwRENDERSTATEALPHATESTFUNCTIONREF:
         skyTest_1 = (skyTest_1 & ~0xFF0L) | ((RwInt32)((RwReal)(RwInt32)param * 0.50196123f) << 4);
+        func_0034E968(0x80000000, 2);
         SKYSENDREGISTER(SCE_GS_TEST_1, skyTest_1);
         break;
 
