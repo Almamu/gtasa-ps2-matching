@@ -2,7 +2,7 @@
 
 #define RWERRORGLOBAL(var) (RWPLUGINOFFSET(rwErrorGlobals, RwEngineInstance, errorModule.globalsOffset)->var)
 
-extern RwModuleInfo errorModule;
+RwModuleInfo errorModule;
 
 typedef struct rwErrorGlobals { RwError errorCode; } rwErrorGlobals;
 

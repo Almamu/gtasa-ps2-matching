@@ -1,0 +1,8 @@
+src: src/Game/Pipes/BuildingPipelines_overlay.cpp
+constants:
+  CreatePipe__23CCustomBuildingPipelineFv+0x38: 0x0066CC64
+  CreatePipe__25CCustomBuildingDNPipelineFv+0x38: 0x0066CC68
+  func_0089EC50+0x38: 0x0066CC6C
+  func_0089EF70+0x38: 0x0066CC70
+  func_0089F1C0+0x38: 0x0066CC74
+  func_0089F410+0x38: 0x0066CC78

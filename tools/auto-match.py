@@ -112,16 +112,24 @@ def functions(obj: Path, gp0: int = 0):
     out = subprocess.run([OBJDUMP, "-d", "-r", "-z", str(obj)], capture_output=True, text=True, check=True).stdout
     elf = mwobj.Object(obj)
     section_objects = {elf.section_name(i): name for i, name in mwobj.rodata_section_objects(elf).items()}
+    # (a variable's own section, gcc's references to it: their $gp-relative addends are a local symbol's, below)
+    variable_sections = {elf.section_name(i): name for i, name in mwobj.data_section_objects(elf).items()}
+    via_section = set()  # (function, relocation index)
     funcs = {}
     cur = None
     for line in out.splitlines():
         if m := SYMBOL.match(line):
             cur = funcs.setdefault(m.group(1), ([], []))
+            cur_name = m.group(1)
         elif cur is not None and (m := INSN.match(line)):
             cur[0].append([int(m.group(2), 16), 0xFFFFFFFF])
         elif cur is not None and (m := RELOC.match(line)):
             cur[0][-1][1] = RELOC_MASK.get(m.group(2), 0)
             symbol = m.group(3)
+            # (objdump shows a local $gp-relative one with the object's $gp offset: `.sbss+0x4000`)
+            if symbol.split("+")[0] in variable_sections and symbol not in section_objects:
+                via_section.add((cur_name, len(cur[1])))
+                symbol = variable_sections[symbol.split("+")[0]]
             cur[1].append((len(cur[0]) - 1, m.group(2), section_objects.get(symbol, symbol)))
     table = subprocess.run([OBJDUMP, "-t", str(obj)], capture_output=True, text=True, check=True).stdout
     binding = {}  # every symbol's: g (global), w (weak), l (local)
@@ -132,9 +140,9 @@ def functions(obj: Path, gp0: int = 0):
     if gp0:
         # GCC's local GPREL16 addends are relative to the object's GP.
         # Compare them as ordinary symbol addends without changing the object.
-        for words, relocs in funcs.values():
-            for i, kind, symbol in relocs:
-                if kind == "R_MIPS_GPREL16" and binding.get(symbol) == "l":
+        for name, (words, relocs) in funcs.items():
+            for n, (i, kind, symbol) in enumerate(relocs):
+                if kind == "R_MIPS_GPREL16" and (binding.get(symbol) == "l" or (name, n) in via_section):
                     word = words[i][0]
                     words[i][0] = (word & 0xFFFF0000) | ((word + gp0) & 0xFFFF)
     return funcs, binding
@@ -189,10 +197,14 @@ def compile_obj(src: str, flags: str) -> Path | None:
 
 
 class Game:
-    def __init__(self):
-        t = build.TARGETS[TARGET]
+    def __init__(self, target: str | None = None):
+        """the target searched (TARGET), or main's data as another target's run sees it (write_main_data)"""
+        t = build.TARGETS[target or TARGET]
+        # (main's for an overlay's run: main_game)
+        self.text = text = TEXT if target is None else (0x00100000, 0x005A2280)
+        self.slot = SLOT if target is None else None
         img = load_image(str(t["original"]))
-        self.words = struct.unpack_from(f"<{(TEXT[1] - TEXT[0]) // 4}I", img.data, TEXT[0] - img.vram)
+        self.words = struct.unpack_from(f"<{(text[1] - text[0]) // 4}I", img.data, text[0] - img.vram)
         self.index = collections.defaultdict(list)
         for i, w in enumerate(self.words):
             self.index[w].append(i)
@@ -204,7 +216,7 @@ class Game:
         self.hints: dict[str, int] = {}
         self.by_addr = {a: n for n, a in self.known.items()}
         self.image = img
-        self.main_image = img if TARGET == "main" else None
+        self.main_image = img if self.slot is None else None
         self.main = None  # main's code, for an overlay's (in_main)
         # the asm files of data, and the address each one ends at (the next one's start)
         self.data_objects = {a: sec for a, (_, sec) in objects.items() if sec != ".text"}
@@ -212,12 +224,12 @@ class Game:
         self.next_start = {a: b for a, b in zip(starts, starts[1:])}
         # an overlay's sections end padded to 0x80 (its code, its initialised data, its .bss: tools/build.py aligns
         # them so): the last file of each ends there, which no file starts
-        if TARGET == "main":
+        if self.slot is None:
             # Main's text ends on a 0x80 boundary before the VU data.
-            self.ends = {TEXT[1]}
+            self.ends = {text[1]}
         else:
             data_end = img.vram + len(img.data)
-            self.ends = {TEXT[1], data_end, data_end + img.bss_size}
+            self.ends = {text[1], data_end, data_end + img.bss_size}
             # its static initialisers' code, after its read-only data (the first one the table names), starts at a
             # multiple of 0x80 too: the read-only data ends padded to it
             if img.ctors and img.ctors[0] != img.ctors[1]:
@@ -238,7 +250,7 @@ class Game:
                       place=None) -> bool:
         """a unit's constant or static variable can take the place of the asm file at addr: it starts one, has
         the original's bytes, and ends where it does (up to the next file's alignment, zeros in between)"""
-        if SLOT and not SLOT[0] <= addr < SLOT[1]:
+        if self.slot and not self.slot[0] <= addr < self.slot[1]:
             return self.main_constant(addr, section, body, size, relocs)
         own = self.data_objects.get(addr)
         # the game's 0x5A2280 region is .data typed rodata (tools/gen-split.py); the literal pools are small data
@@ -275,6 +287,11 @@ class Game:
         align = self.alignment(nxt)
         if (end + align - 1) & ~(align - 1) != nxt:
             return False  # anything else moves what follows
+        if self.slot is None and own not in (".sbss", ".bss") and self.data_objects.get(nxt) in (".sbss", ".bss") \
+                and end != nxt:
+            # main's last initialised file before .bss: the padding to the .bss after it is no alignment of the
+            # link's (its output section ends with the file, and the next section's file offset follows that)
+            return False
         if own in (".sbss", ".bss"):
             return True  # no bytes to compare
         off = addr - self.image.vram
@@ -315,8 +332,8 @@ class Game:
         return self.main_image.data[off:off + size] == body
 
     def word(self, addr: int) -> int:
-        if TEXT[0] <= addr < TEXT[1]:
-            return self.words[(addr - TEXT[0]) // 4]
+        if self.text[0] <= addr < self.text[1]:
+            return self.words[(addr - self.text[0]) // 4]
         return self.data_word(addr)
 
     def data_word(self, addr: int) -> int:
@@ -333,7 +350,7 @@ class Game:
             return []
         hits = []
         for pos in self.index.get(words[anchor][0], []):
-            addr = TEXT[0] + (pos - anchor) * 4
+            addr = self.text[0] + (pos - anchor) * 4
             if addr in self.starts and self.matches(addr, words) and self.fits(addr, words):
                 hits.append(addr)
         return hits
@@ -362,7 +379,7 @@ class Game:
         return False
 
     def matches(self, addr: int, words) -> bool:
-        start = (addr - TEXT[0]) // 4
+        start = (addr - self.text[0]) // 4
         if start < 0 or start + len(words) > len(self.words):
             return False
         return all((self.words[start + i] ^ w) & m == 0 for i, (w, m) in enumerate(words))
@@ -512,7 +529,7 @@ class Game:
         align = self.alignment(nxt)
         if nxt not in self.starts and (end + align - 1) & ~(align - 1) != nxt:
             return False
-        return all(self.word(a) == 0 for a in range(end, nxt, 4) if TEXT[0] <= a < TEXT[1])
+        return all(self.word(a) == 0 for a in range(end, nxt, 4) if self.text[0] <= a < self.text[1])
 
 
 def trim(words):
@@ -572,6 +589,7 @@ def main() -> None:
     main_names: dict[str, int] = {}  # (an overlay's run: names its matches give main)
     by_addr: dict[int, str] = {a: n for n, a in game.known.items()}
     unit_matches: dict[str, tuple[str, list[str]]] = {}
+    main_refs: dict[str, dict[str, int]] = collections.defaultdict(dict)  # an overlay's matches' references into main
     skipped = collections.Counter()
     main_aliases = read_aliases(build.TARGETS["main"]["aliases"]) if SLOT else {}
     aliases: dict[str, int] = {} if args.fresh else read_aliases()  # derived anew too: a fold found with masked
@@ -932,6 +950,8 @@ def main() -> None:
                 by_addr[a] = n
             accepted.extend(n for n in sorted(named_statics) if n not in accepted)
             accepted.append(name)
+            if SLOT:  # (its own variables among them: write_main_data)
+                main_refs[src].update({n: a for n, a in refs.items() if not SLOT[0] <= a < SLOT[1]})
             claimed.update({n: src for n in named_statics | {name}})
             const_owner.update({a: src for a in [*consts.values(), *second.values()]})
             constants.update(consts)
@@ -959,7 +979,7 @@ def main() -> None:
     storage_owners = {game.known[n]: owner for n, owner in claimed.items() if n in game.known}
     storage_owners.update({a: src for a, src in own_owner.values()})
     storage_owners.update(const_owner)
-    write_units(unit_matches, game, TARGET, storage_owners, aliases)
+    write_units(unit_matches, game, TARGET, storage_owners, aliases, main_refs)
     write_aliases(aliases, names, game)
     total = sum(len(v[1]) for v in unit_matches.values())
     print(f"{total} functions matched in {sum(1 for v in unit_matches.values() if v[1])} files; {len(names)} names; skipped: {dict(skipped)}")
@@ -1258,7 +1278,8 @@ def overlay_pointer_data(game: "Game", obj: Path, functions: list[str], matched:
     pointers say) and, in an overlay, literal data reached through named main pointers. Main's run too (its
     0x5A2280 data is typed rodata, tools/gen-split.py): its strings are the unit's constants, unless another unit
     places that address (`blocked`)."""
-    tables = {name for name in matched if game.data_objects.get(game.known[name]) == ".rodata"}
+    # (and a listed pointer in small data: CColAccel::mp_cCacheName's string)
+    tables = {name for name in matched if game.data_objects.get(game.known[name]) in (".rodata", ".sdata")}
     if not tables:
         return set()
     data = mwobj.data_symbols(obj)
@@ -1372,8 +1393,99 @@ def local_table_functions(game, obj, constants, shared, blocked, gp0):
     return placed
 
 
+_MAIN_GAME = None
+STB_LOCAL = 0
+
+
+def main_game() -> Game:
+    """main's data, as an overlay's run checks its variables there against (write_main_data)"""
+    global _MAIN_GAME
+    if _MAIN_GAME is None:
+        _MAIN_GAME = Game("main")
+    return _MAIN_GAME
+
+
+def overlay_shared(src: str) -> dict[str, int]:
+    """what the overlays' units of a file take from main (their `shared`)"""
+    out = {}
+    for target in build.TARGETS:
+        path = build.unit_path(target, src)
+        if target != "main" and path.exists():
+            out.update(build.read_unit(path).get("shared") or {})
+    return out
+
+
+def overlay_main_constants(src: str, unit: dict) -> dict[str, int]:
+    """the constants main's unit of a file places for the file's overlay code (write_main_data): those an overlay's
+    unit of the file takes from main"""
+    shared = overlay_shared(src)
+    return {k: a for k, a in (unit.get("constants") or {}).items() if shared.get(k) == a}
+
+
+def write_main_data(src: str, obj: Path, unit: dict, raw_shared: dict[str, int], shared: dict[str, int],
+                    refs: dict[str, int]) -> bool:
+    """An overlay's file has small data in main: the overlays share main's $gp, and the game's link put the file's
+    small variables and literals in main's .sdata/.sbss (OctTree.cpp's ms_level, the credits' short strings). Main's
+    unit of the same file places them (its `constants`, and its named variables in `matched`), which the overlay's
+    unit takes from main (its `shared`, and main's names): those no other main unit places, once each fits the asm
+    file at its address in main. `raw_shared` is `shared` under the object's names (stable_keys keeps the order)."""
+    game = main_game()
+    data = mwobj.data_symbols(obj)
+    relocs = mwobj.data_relocations(obj)
+    path = build.unit_path("main", src)
+    main_unit = build.read_unit(path) if path.exists() else {"src": src}
+    others = set()
+    for other in build.units("main"):
+        if other["src"] != src:
+            others.update(game.known[s] for s in other.get("matched") or [] if s in game.known)
+            others.update(build.unit_constants(other).values())
+
+    literals: dict[str, int] = {}  # what the variables point to (torsoDffName's "torso"): placed with them
+
+    def fits(sym: str, a: int) -> bool:
+        if sym not in data or a in others:
+            return False
+        _, section, body, size = data[sym]
+        before = dict(literals)
+        if game.constant_fits(a, section, body, size, relocs.get(sym, ()), game.known.get, place):
+            return True
+        literals.clear()
+        literals.update(before)
+        return False
+
+    def place(sym: str, a: int) -> bool:
+        if sym in literals:
+            return literals[sym] == a
+        if not sym.startswith("@") or sym not in data:
+            return False
+        literals[sym] = a
+        return fits(sym, a)
+
+    previous = {**(unit.get("shared") or {}), **shared}  # (the overlay unit's before this run and now)
+    constants = {k: a for k, a in (main_unit.get("constants") or {}).items() if previous.get(k) != a}
+    constants.update({key: a for (sym, a), key in zip(raw_shared.items(), shared)
+                      if (sym.startswith("@") or data.get(sym, (1,))[0] == STB_LOCAL) and fits(sym, a)})
+    variables = {n for n, a in refs.items()
+                 if n in data and data[n][0] != STB_LOCAL and game.known.get(n) == a and fits(n, a)}
+    main_unit["matched"] = sorted(set(main_unit.get("matched") or []) | variables)
+    placed = set(constants.values())
+    literals = {sym: a for sym, a in literals.items() if a not in placed}
+    if literals:
+        constants.update(stable_keys(obj, main_unit["matched"], literals, {}, {}, {})[0])
+    if constants:
+        main_unit["constants"] = constants
+    else:
+        main_unit.pop("constants", None)
+    if not path.exists():
+        if not main_unit["matched"] and not constants:
+            return False
+        # (compiled as the overlay's: a file main has code of keeps its own flags)
+        main_unit.update({k: unit[k] for k in ("flags", "compiler") if unit.get(k)})
+    return build.write_unit("main", main_unit)
+
+
 def write_units(unit_matches: dict, game: "Game", target: str, storage_owners: dict[int, str],
-                aliases: dict[str, int]) -> None:
+                aliases: dict[str, int], main_refs: dict[str, dict[str, int]]) -> None:
     """each processed file's unit (config/units/<target>/<file>.yaml): only those, so a run over some files leaves
     every other unit's file as it is"""
     changed = 0
@@ -1414,7 +1526,13 @@ def write_units(unit_matches: dict, game: "Game", target: str, storage_owners: d
             if local_code:
                 print(f"{src}: {len(local_code)} local table function(s) matched")
         unit["matched"] = sorted(named_data | set(funcs) | startup)
+        raw_shared = dict(shared)
         constants, shared, copies, borrows = stable_keys(obj, unit["matched"], constants, shared, copies, borrows)
+        if target == "main":
+            # (what main's unit places for the file's overlay code, write_main_data, stays)
+            constants = {**overlay_main_constants(src, unit), **constants}
+        else:
+            changed += write_main_data(src, obj, unit, raw_shared, shared, main_refs.get(src, {}))
         # the anonymous constants and static variables they use, by address (keyed by a relocation to each), those
         # another file places (merged literals: this file's references go to that file's), second copies of a
         # constant and other files' copies by the function using them, and an overlay's own copies of inline
@@ -1426,7 +1544,7 @@ def write_units(unit_matches: dict, game: "Game", target: str, storage_owners: d
             else:
                 unit.pop(field, None)
         if target == "main" and is_overlay(src):
-            unit["matched"] = []  # (the overlays' sources are no part of main)
+            unit["matched"] = kept  # (the overlays' sources are no part of main, but for their data there)
         changed += build.write_unit(target, unit)
     # units whose source is gone
     for unit in build.units(target):

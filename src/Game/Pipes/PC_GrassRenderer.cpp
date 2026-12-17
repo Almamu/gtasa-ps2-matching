@@ -55,12 +55,14 @@ void SetPlantWindBending(float bending)
     CGrassRenderer::SetGlobalWindBending(bending);
 }
 
-extern RxPipeline *gGrassAtomicPipeline;
-// The following draw state names are inferred from the PS2 grass pipeline.
-extern RwMatrix *gGrassIdentityMatrix;
-extern PPTriPlant *gGrassTriangles;
-extern RwInt32 gGrassTextureIndex;
-extern RpAtomic **gGrassPlantModels;
+// The following draw state names are inferred from the PS2 grass pipeline (PC_PlantsMgr_overlay.cpp creates the
+// pipelines).
+RwMatrix *gGrassIdentityMatrix;
+RxPipeline *gGrassMaterialPipeline;
+RxPipeline *gGrassAtomicPipeline;
+PPTriPlant *gGrassTriangles;
+RwInt32 gGrassTextureIndex;
+RpAtomic **gGrassPlantModels;
 
 RwBool CGrassRenderer::DrawTriPlants(PPTriPlant *triPlants, RwInt32 numTriPlants, RpAtomic **plantModelsTab,
                                      RwMatrix *pLTM)

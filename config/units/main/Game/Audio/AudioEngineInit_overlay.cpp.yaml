@@ -1,0 +1,6 @@
+src: src/Game/Audio/AudioEngineInit_overlay.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+matched:
+- m_pAudioEventVolumes__14CAEAudioEntity
+constants:
+  Initialise__12CAudioEngineFv+0x100: 0x0066A738

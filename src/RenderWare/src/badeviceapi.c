@@ -22,7 +22,7 @@
 RwUInt32 ourGlobals[16384 / sizeof(RwUInt32)];
 
 extern RwPluginRegistry engineTKList;
-extern RwUInt32 engineInstancesOpened;
+RwUInt32 engineInstancesOpened = 0;
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID);
 extern void _rwFileSystemClose(void);
 extern RwBool _rwFileSystemOpen(void);

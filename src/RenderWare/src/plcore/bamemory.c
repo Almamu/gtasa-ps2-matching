@@ -15,12 +15,12 @@ typedef void (*RwFreeListCallBack)(void *entry, void *data);
 
 #define RwMemoryHintGetDuration(hint) ((hint) & 0xFF0000)
 
-extern RwBool FreeListsEnabled;
-extern RwLinkList _freeListList;
+RwBool FreeListsEnabled = TRUE;
+RwLinkList _freeListList;
 /* the free list of free lists (0x824FE8) */
 RwFreeList _masterFreeList;
-extern RwBool _freeListModuleOpen;
-extern RwFreeList *_masterFreeListPtr;
+RwBool _freeListModuleOpen = FALSE;
+RwFreeList *_masterFreeListPtr = NULL;
 
 /* defined below _rwMemoryOpen, which calls it out of line (0x336c04): gcc only inlines what is defined before the
    call, and emits the referenced static copy last (0x336d90) */

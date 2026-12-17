@@ -1,5 +1,6 @@
 #include "baimage.h"
 #include "plcore/batkreg.h"
+#include "plcore/bamemory.h"
 
 #include <math.h>
 #include <string.h>
@@ -38,14 +39,14 @@ typedef struct _rwImage
     RwInt32 stride;
 } _rwImage;
 
-extern RwPluginRegistry imageTKList;
-extern RwModuleInfo imageModule;
-extern RwInt32 _rwImageFreeListBlockSize;
-extern RwInt32 _rwImageFreeListPreallocBlocks;
-extern RwInt32 _rwImageFormatFreeListBlockSize;
-extern RwInt32 _rwImageFormatFreeListPreallocBlocks;
-extern RwFreeList _rwImageFreeList;
-extern RwFreeList _rwImageFormatFreeList;
+RwPluginRegistry imageTKList = { sizeof(RwImage), sizeof(RwImage), 0, 0, NULL, NULL };
+RwModuleInfo imageModule;
+RwInt32 _rwImageFreeListBlockSize = 128;
+RwInt32 _rwImageFreeListPreallocBlocks = 1;
+RwInt32 _rwImageFormatFreeListBlockSize = 3;
+RwInt32 _rwImageFormatFreeListPreallocBlocks = 1;
+RwFreeList _rwImageFreeList;
+RwFreeList _rwImageFormatFreeList;
 extern RwImage *RwImageFreePixels(RwImage *image);
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID);
 extern const RwPluginRegistry *_rwPluginRegistryInitObject(const RwPluginRegistry *registry, void *object);

@@ -656,10 +656,11 @@ void CPostEffects::ScriptCCTVSwitch(bool n)
     m_bCCTV = n;
 }
 
-// the PS2's fog override switch and shade, which Main.cpp sets (0x66C860 and 0x66867C, among this file's data; not
-// defined here yet). RenderFogOverride and RestorePostEffectRenderState are defined below
-extern bool gUsePostEffectFogOverride;
-extern RwUInt32 gPostEffectFogShade;
+// the PS2's fog override switch, shade and far clip, which Main.cpp sets (0x66C860, 0x66867C and 0x668680, among this
+// file's data). RenderFogOverride and RestorePostEffectRenderState are defined below
+bool gUsePostEffectFogOverride;
+RwUInt32 gPostEffectFogShade = 128;
+RwInt32 gPostEffectFarClip = 75;
 void RenderFogOverride(RwInt32 shade);
 void RestorePostEffectRenderState();
 

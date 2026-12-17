@@ -43,7 +43,6 @@ void _sceMpegStopIpuDma(void);
 void _sceMpegErrorBdec(MpegPictureDataState *state);
 void _doMC(MpegPictureDataState *state, int firstMacroblock);
 void _sceMpegError(MpegPictureDataState *state, const char *message);
-extern const char D_0089D3C8[];
 
 static inline int waitForPictureOutput(MpegPictureDataState *state)
 {
@@ -111,7 +110,7 @@ int _sceMpegPictureData0(MpegPictureDataState *state)
     if (!status)
         _doMC(state, !state->bufferIndex);
     if (status == 1 || status == 2)
-        _sceMpegError(state, D_0089D3C8);
+        _sceMpegError(state, "= Skip to the next picture =");
     return status == 0;
 }
 

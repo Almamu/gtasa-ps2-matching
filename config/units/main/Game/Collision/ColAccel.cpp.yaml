@@ -22,9 +22,11 @@ matched:
 - m_iNumSections__9CColAccel
 - m_iSectionSize__9CColAccel
 - m_iplDefs__9CColAccel
+- mp_cCacheName__9CColAccel
 - mp_caccColItems__9CColAccel
 - mp_caccIPLItems__9CColAccel
 - setIplDef__9CColAccelFi6IplDef
 - startCache__9CColAccelFv
 constants:
+  mp_cCacheName__9CColAccel+0x0: 0x0064A400
   startCache__9CColAccelFv+0x78: 0x00668D8C

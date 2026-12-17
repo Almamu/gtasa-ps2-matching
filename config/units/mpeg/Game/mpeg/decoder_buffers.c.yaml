@@ -4,6 +4,7 @@ matched:
 - _clearOnce
 - sceMpegCreate
 constants:
+  _clearOnce+0x78: 0x0089D680
   bstagAlignmentError: 0x0089D698
   idctAlignmentError: 0x0089D6C0
   workAreaTooSmall: 0x0089D6E8

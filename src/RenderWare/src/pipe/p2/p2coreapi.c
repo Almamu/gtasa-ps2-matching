@@ -17,11 +17,11 @@ typedef struct RxHeap
     RwBool dirty;
 } RxHeap;
 
-extern RwBool RxPipelineInstanced;
-extern RxHeap *_rxHeapGlobal;
-extern RwInt32 _rxPipesFreeListBlockSize, _rxPipesFreeListPreallocBlocks;
-extern RwInt32 _rxHeapInitialSize;
-extern RwInt32 _rxPipelineMaxNodes;
+RwBool RxPipelineInstanced = FALSE;
+RxHeap *_rxHeapGlobal = NULL;
+RwInt32 _rxPipesFreeListBlockSize = 64, _rxPipesFreeListPreallocBlocks = 1;
+RwInt32 _rxHeapInitialSize = 4096;
+RwInt32 _rxPipelineMaxNodes = 64;
 /* (0x82A8D8) */
 RwFreeList _rxPipesFreeList;
 
@@ -411,7 +411,7 @@ typedef struct RxExecutionContext
 } RxExecutionContext;
 
 
-extern RxExecutionContext _rxExecCtxGlobal;
+RxExecutionContext _rxExecCtxGlobal;
 
 RxPacket *RxPacketCreate(RxPipelineNode *self)
 {

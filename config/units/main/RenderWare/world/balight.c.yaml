@@ -21,7 +21,10 @@ matched:
 - _rpLightChunkInfoRead
 - _rpLightClose
 - _rpLightFreeList
+- _rpLightFreeListBlockSize
 - _rpLightOpen
+- lightModule
+- lightTKList
 constants:
   LightTidyDestroyLight: 0x0037D650
   RpLightGetConeAngle+0x70: 0x006632C8

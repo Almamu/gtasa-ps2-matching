@@ -33,7 +33,6 @@ typedef struct MotionCompensationState
 void _sceMpegError(MotionCompensationState *state, const char *message);
 void _copyRefImage(void *destination, void *source);
 void _copyAddRefImage(void *destination, void *source, void *prediction);
-extern const char D_0089D3B0[];
 
 void _doMC(MotionCompensationState *state, int index)
 {
@@ -48,7 +47,7 @@ void _doMC(MotionCompensationState *state, int index)
     }
 
     if (state->buffers[index].intraMacroblock && state->buffers[index].skipMacroblock)
-        _sceMpegError(state, D_0089D3B0);
+        _sceMpegError(state, "intra && skip MB");
 
     if (state->buffers[index].intraMacroblock)
         _copyRefImage(state->buffers[index].destination, state->buffers[index].dmaAddress);

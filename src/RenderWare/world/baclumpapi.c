@@ -28,22 +28,22 @@ extern const RpLight *RpLightStreamWrite(const RpLight *light, RwStream *stream)
 extern const RwCamera *RwCameraStreamWrite(const RwCamera *camera, RwStream *stream);
 extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 extern RwStream *func_00332F40(RwStream *stream, const void *data, RwUInt32 bytes);
-extern RwUInt32 lastSeenRightsPluginId;
-extern RwUInt32 lastSeenExtraData;
+RwUInt32 lastSeenRightsPluginId;
+RwUInt32 lastSeenExtraData;
 
 extern RxPipeline *RxPipelineExecute(RxPipeline *pipeline, void *data, RwBool heapReset);
 extern RwModuleInfo D_0066C390;
 extern RpWorld *RpAtomicGetWorld(const RpAtomic *atomic);
 extern const RwPluginRegistry *_rwPluginRegistryDeInitObject(const RwPluginRegistry *registry, void *object);
-extern RwFreeList _rpAtomicFreeList, _rpClumpFreeList;
+RwFreeList _rpAtomicFreeList, _rpClumpFreeList;
 extern RwFreeList *RwFreeListForAllUsed(RwFreeList *list, void (*callback)(void *, void *), void *data);
 extern void _rwObjectHasFrameReleaseFrame(void *object);
 extern void func_00390DF0(RpGeometry *geometry);
-extern RwPluginRegistry atomicTKList;
-extern RwPluginRegistry clumpTKList;
-extern RwInt32 _rpClumpCameraExtOffset, _rpClumpLightExtOffset;
-extern RwInt32 _rpAtomicFreeListBlockSize, _rpAtomicFreeListPreallocBlocks;
-extern RwInt32 _rpClumpFreeListBlockSize, _rpClumpFreeListPreallocBlocks;
+RwPluginRegistry atomicTKList = { sizeof(RpAtomic), sizeof(RpAtomic), 0, 0, NULL, NULL };
+RwPluginRegistry clumpTKList = { sizeof(RpClump), sizeof(RpClump), 0, 0, NULL, NULL };
+RwInt32 _rpClumpCameraExtOffset = 0, _rpClumpLightExtOffset = 0;
+RwInt32 _rpAtomicFreeListBlockSize = 128, _rpAtomicFreeListPreallocBlocks = 1;
+RwInt32 _rpClumpFreeListBlockSize = 128, _rpClumpFreeListPreallocBlocks = 1;
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *, RwUInt32);
 extern RpClump *RpClumpForAllCameras(RpClump *, RwCameraCallBack, void *);
 extern RwInt32 RpLightRegisterPlugin(RwInt32 size, RwUInt32 id, RwPluginObjectConstructor construct,

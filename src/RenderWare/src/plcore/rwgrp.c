@@ -32,10 +32,10 @@ extern RwUInt32 RwChunkGroupStreamGetSize(const RwChunkGroup *grp);
 /* the module's globals are just its free list */
 #define RWCHUNKGROUPFREELIST (*RWPLUGINOFFSET(RwFreeList *, RwEngineInstance, chunkGroupModule.globalsOffset))
 
-extern RwModuleInfo chunkGroupModule;
+RwModuleInfo chunkGroupModule;
 
-extern RwInt32 _rwChunkGroupFListBlockSize;
-extern RwInt32 _rwChunkGroupFListPreallocBlocks;
+RwInt32 _rwChunkGroupFListBlockSize = 16;
+RwInt32 _rwChunkGroupFListPreallocBlocks = 1;
 /* (0x825060) */
 RwFreeList _rwChunkGroupFList;
 

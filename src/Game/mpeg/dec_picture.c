@@ -17,8 +17,6 @@ typedef struct MpegPictureDecodeState {
 } MpegPictureDecodeState;
 
 extern void _sceMpegError(MpegPictureDecodeState *, const char *);
-extern const char D_0089D7C8[];
-extern const char D_0089D7E8[];
 extern int _sceMpegPictureData0(MpegPictureDecodeState *);
 
 int _decPicture(MpegPictureDecodeState *state)
@@ -28,7 +26,7 @@ int _decPicture(MpegPictureDecodeState *state)
 
     if (state->pictureStructure == 3 && state->pendingField)
     {
-        _sceMpegError(state, D_0089D7C8);
+        _sceMpegError(state, "odd number of field pictures");
         state->pendingField = 0;
     }
     switch (state->pictureStructure)
@@ -44,7 +42,7 @@ int _decPicture(MpegPictureDecodeState *state)
         break;
     default:
         image = state->frame;
-        _sceMpegError(state, D_0089D7E8);
+        _sceMpegError(state, "unknown picture sutructure");
         break;
     }
     result = _sceMpegPictureData0(state);

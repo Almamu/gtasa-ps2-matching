@@ -1,0 +1,4 @@
+src: src/Game/mpeg/video_decoder_overlay.cpp
+constants:
+  mpegError+0x10: 0x00668E94
+  videoDecFlush+0x14: 0x00668E90

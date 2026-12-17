@@ -9,10 +9,10 @@ enum
     rwMEMHINTDUR_GLOBAL = 0x40000
 };
 
-extern RwPluginRegistry frameTKList;
-extern RwModuleInfo frameModule;
-extern RwInt32 _rwFrameFreeListBlockSize;
-extern RwInt32 _rwFrameFreeListPreallocBlocks;
+RwPluginRegistry frameTKList = { sizeof(RwFrame), sizeof(RwFrame), 0, 0, NULL, NULL };
+RwModuleInfo frameModule;
+RwInt32 _rwFrameFreeListBlockSize = 50;
+RwInt32 _rwFrameFreeListPreallocBlocks = 1;
 /* (0x8290B0) */
 RwFreeList frameFreeList;
 extern void func_0033F030(RwFrame *frame);

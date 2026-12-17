@@ -126,6 +126,17 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   files for the config's entries.
 - The `*.auto.txt` name files, `config/units/`, `asm/` and `linker/` are generated: don't edit them by hand (a unit's
   `matched` may list variables by hand; auto-match keeps those).
+- A variable is listed in `matched` by the name the source defines it under, once it's defined in the file that has
+  it in the game (its neighbours' units say which: a file's data is in one piece). Uninitialised globals of the
+  RenderWare (gcc) units need `-fno-common` in the unit's `flags` (without it they're common symbols, which can't be
+  placed); each of a gcc unit's `.bss`/`.sbss` variables gets a section of its own, so each is listed.
+- An overlay's file can have data in main: the overlays share main's `$gp`, and the game's link put their files'
+  small data (short strings, floats, small variables: OctTree.cpp's `ms_level`, the credits' names) in main's
+  `.sdata`/`.sbss`. Main's unit of the same source file (`config/units/main/<path>.yaml`, compiled for main too; its
+  code is weak there and never placed) places it: `tools/auto-match.py --target <overlay> <file>` writes that unit's
+  `constants` (the literals and statics the overlay's unit takes from main, its `shared`) and adds the file's
+  variables there to its `matched`, each once it fits main's asm file at its address. Main's own run of the file keeps
+  them.
 
 ## Conflicts
 

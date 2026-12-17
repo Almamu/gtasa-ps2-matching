@@ -14,12 +14,12 @@ enum
     rwRASTERPALETTELOCKED = 0x18
 };
 
-extern RwPluginRegistry rasterTKList;
-extern RwModuleInfo rasterModule;
+RwPluginRegistry rasterTKList = { sizeof(RwRaster), sizeof(RwRaster), 0, 0, NULL, NULL };
+RwModuleInfo rasterModule;
 /* (0x829128) */
 RwFreeList _rwRasterFreeList;
-extern RwInt32 _rwRasterFreeListBlockSize;
-extern RwInt32 _rwRasterFreeListPreallocBlocks;
+RwInt32 _rwRasterFreeListBlockSize = 128;
+RwInt32 _rwRasterFreeListPreallocBlocks = 1;
 extern void _rwResourcesPurge(void);
 extern const RwPluginRegistry *_rwPluginRegistryDeInitObject(const RwPluginRegistry *, void *);
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *, RwUInt32);

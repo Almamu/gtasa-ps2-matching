@@ -49342,6 +49342,7 @@ SECTIONS
         build/asm/main/data/data/D_00625720.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00625730.rodata.s.o(.rodata);
         build/asm/main/data/data/ms_ped_DM_Names__29CDecisionMakerTypesFileLoader.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_00625758.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00625770.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00625790.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006258D8.rodata.s.o(.rodata);
@@ -49538,6 +49539,7 @@ SECTIONS
         build/asm/main/data/data/D_006276E4.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006276E8.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006276EC.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_006276F0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006276F4.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006276F8.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006276FC.rodata.s.o(.rodata);
@@ -49871,6 +49873,7 @@ SECTIONS
         build/asm/main/data/data/D_0064A3D0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064A3E4.rodata.s.o(.rodata);
         build/asm/main/data/data/gfExplosionFrequencyVariations.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_0064A400.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064A420.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064A4A0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064A4C0.rodata.s.o(.rodata);

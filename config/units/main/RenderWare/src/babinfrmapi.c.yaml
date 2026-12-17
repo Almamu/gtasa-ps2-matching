@@ -6,6 +6,7 @@ matched:
 - RwFrameRegisterPluginStream
 - RwFrameSetStreamAlwaysCallBack
 - _rwFrameListDeinitialize
+- _rwFrameListDirtyListUpdate
 - _rwFrameListFindFrame
 - _rwFrameListInitialize
 - _rwFrameListStreamGetSize

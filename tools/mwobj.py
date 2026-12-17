@@ -134,6 +134,23 @@ def rodata_section_objects(obj: Object) -> dict[int, str]:
     return {i: names[0] for i, names in owners.items() if len(names) == 1 and names[0]}
 
 
+def data_section_objects(obj: Object) -> dict[int, str]:
+    """GCC's references to a file's own variables go to their section (gas reduces them to its section symbol, a
+    $gp-relative one's too): the variable at the section's start names it (a .bss with several variables, the
+    first's: the others are at an offset in it, as in the game's link)"""
+    owners: dict[int, list[str]] = {}
+    for _, name, info, shndx, off in obj.symbols():
+        if info & 0xF != STT_OBJECT or not 0 < shndx < obj.shnum:
+            continue
+        section = obj.section_name(shndx)
+        if not section.startswith((".sdata", ".sbss", ".bss", ".data")) or section.startswith(".sdata.gcc_literal"):
+            continue
+        value, = struct.unpack_from("<I", obj.data, off + 4)
+        if value == 0:
+            owners.setdefault(shndx, []).append(name)
+    return {i: names[0] for i, names in owners.items() if len(names) == 1}
+
+
 SHT_REL = 9
 R_MIPS_32, R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16 = 2, 4, 5, 6
 R_MIPS_GPREL16, R_MIPS_LITERAL = 7, 8
@@ -634,11 +651,114 @@ def gcc_split_named_small_data(path: Path, layout: dict) -> None:
     obj.save()
 
 
+def gcc_split_bss(path: Path) -> None:
+    """Give each of the variables in EE GCC's .bss and .sbss a section of its own. GCC lays a file's uninitialised
+    variables out in one section, the statics after the globals (babinworapi.c's binWorldModule), where the game's
+    has them in another order: each is placed at its own address then. The references to the section (its symbol,
+    as gas writes a file's own variables' $gp-relative and %hi/%lo ones) go to the variable's symbol instead, the
+    addend made an offset into it. Leaves a section as it is (with a warning) for any reference it can't follow."""
+    obj = Object(path)
+    symtab_index = next(i for i, sh in enumerate(obj.sections) if sh[1] == SHT_SYMTAB)
+    gp = object_gp(obj)
+    symbols = list(obj.symbols())
+    changed = False
+    for index in range(1, obj.shnum):
+        sh = obj.sections[index]
+        name = obj.section_name(index)
+        if sh[1] != SHT_NOBITS or not sh[2] & SHF_ALLOC or name not in (".bss", ".sbss"):
+            continue
+        section_symbol = None
+        pieces = []  # (value, size, symbol index, name, global, entry's file offset)
+        for n, sym, info, shndx, off in symbols:
+            if shndx != index:
+                continue
+            _, value, size, _, _, _ = SYM.unpack_from(obj.data, off)
+            if info & 0xF == STT_SECTION:
+                section_symbol = n
+            elif sym and size and info & 0xF in (STT_OBJECT, 0):  # (old gas: a static's NOTYPE)
+                pieces.append((value, size, n, sym, info >> 4 != 0, off))
+        pieces.sort()
+        if len(pieces) < 2 or any(a[0] + a[1] > b[0] for a, b in zip(pieces, pieces[1:])):
+            continue
+
+        def place(offset: int) -> tuple[int, int]:
+            for k, (value, size, *_) in enumerate(pieces):
+                if value <= offset < value + size:
+                    return k, offset - value
+            for k, (value, size, *_) in enumerate(pieces):
+                if offset == value + size:  # (a pointer past its end)
+                    return k, offset - value
+            raise ValueError(offset)
+
+        edits, retargets = [], {}
+        try:
+            for rel in obj.sections:
+                if rel[1] != SHT_REL or rel[6] != symtab_index or not 0 < rel[7] < len(obj.sections):
+                    continue
+                target = obj.sections[rel[7]]
+                high = None
+                for entry in range(rel[4], rel[4] + rel[5], 8):
+                    info, = struct.unpack_from("<I", obj.data, entry + 4)
+                    if info >> 8 != section_symbol:
+                        continue
+                    kind, at = info & 0xFF, target[4] + struct.unpack_from("<I", obj.data, entry)[0]
+                    if kind == R_MIPS_GPREL16:
+                        immediate, = struct.unpack_from("<h", obj.data, at)
+                        k, new = place(immediate + gp)
+                        retargets[entry] = pieces[k][2]
+                        edits.append((at, "<H", (new - (0 if pieces[k][4] else gp)) & 0xFFFF))
+                    elif kind == R_MIPS_32:
+                        k, new = place(struct.unpack_from("<I", obj.data, at)[0])
+                        retargets[entry] = pieces[k][2]
+                        edits.append((at, "<I", new))
+                    elif kind == R_MIPS_HI16:
+                        high = (entry, at)
+                    elif kind == R_MIPS_LO16 and high is not None:
+                        hi, = struct.unpack_from("<H", obj.data, high[1])
+                        lo, = struct.unpack_from("<h", obj.data, at)
+                        k, new = place((hi << 16) + lo)
+                        retargets[high[0]] = retargets[entry] = pieces[k][2]
+                        edits.append((high[1], "<H", ((new + 0x8000) >> 16) & 0xFFFF))
+                        edits.append((at, "<H", new & 0xFFFF))
+                    else:
+                        raise ValueError(f"relocation type {kind}")
+        except ValueError as e:
+            print(f"warning: {path}: {name} left in one section: a reference it can't follow ({e})")
+            continue
+        if len({(at, value) for at, _, value in edits}) != len({at for at, _, _ in edits}):
+            print(f"warning: {path}: {name} left in one section: a %hi shared by references that now differ")
+            continue
+        for at, fmt, value in edits:
+            struct.pack_into(fmt, obj.data, at, value)
+        for entry, symbol in retargets.items():
+            info, = struct.unpack_from("<I", obj.data, entry + 4)
+            struct.pack_into("<I", obj.data, entry + 4, (symbol << 8) | (info & 0xFF))
+        shstrtab = obj.sections[obj.shstrndx]
+        names = bytearray(obj.data[shstrtab[4]:shstrtab[4] + shstrtab[5]])
+        for value, size, n, sym, _, off in pieces:
+            section = sh.copy()
+            section[0] = len(names)
+            names += f"{name}.{section_suffix(sym)}".encode() + b"\0"
+            section[5] = size
+            obj.sections.append(section)
+            struct.pack_into("<I", obj.data, off + 4, 0)  # its value
+            obj.data[off + 12] = (obj.data[off + 12] & 0xF0) | STT_OBJECT
+            struct.pack_into("<H", obj.data, off + 14, len(obj.sections) - 1)  # its section
+        sh[5] = 0
+        obj.data += b"\0" * (-len(obj.data) % 4)
+        shstrtab[4], shstrtab[5] = len(obj.data), len(names)
+        obj.data += names
+        changed = True
+    if changed:
+        obj.save()
+
+
 def prepare_gcc_object(path: Path, small_data: dict | None = None) -> None:
     """Normalize EE GCC's ELF section references and local-symbol boundary (`small_data`: what
     `gcc_small_data_asm` gave the object's assembly)."""
     if small_data is not None:
         gcc_split_named_small_data(path, small_data)
+    gcc_split_bss(path)
     obj = Object(path)
     symtab_index = next(i for i, sh in enumerate(obj.sections) if sh[1] == SHT_SYMTAB)
     symbols = list(obj.symbols())
@@ -771,9 +891,14 @@ def split_sections(path: Path) -> dict[str, str]:
     """Rename every function's and variable's section after it; returns symbol -> section name. Idempotent."""
     obj = Object(path)
     owner: dict[int, str] = {}
-    for _, name, info, shndx, _ in obj.symbols():
-        if info & 0xF in (STT_FUNC, STT_OBJECT) and 0 < shndx < obj.shnum and shndx not in owner:
-            owner[shndx] = name
+    at_start: set[int] = set()  # (a section whose owner starts it: gcc's .bss of several variables, in any order)
+    for _, name, info, shndx, off in obj.symbols():
+        if info & 0xF in (STT_FUNC, STT_OBJECT) and 0 < shndx < obj.shnum and shndx not in at_start:
+            value, = struct.unpack_from("<I", obj.data, off + 4)
+            if shndx not in owner or value == 0:
+                owner[shndx] = name
+            if value == 0:
+                at_start.add(shndx)
     names = bytearray(obj.data[obj.sections[obj.shstrndx][4]:][:obj.sections[obj.shstrndx][5]])
     result = {}
     for shndx, sym in owner.items():

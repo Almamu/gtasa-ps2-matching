@@ -4,3 +4,5 @@ matched:
 - _sceMpegFlush
 - _sceMpegOutputFrame
 - _showCount
+constants:
+  _sceMpegFlush+0x3c: 0x0089D858

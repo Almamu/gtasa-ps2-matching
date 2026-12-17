@@ -23,9 +23,9 @@ enum
     E_RW_WRITE = 0x8000001C
 };
 
-extern RwModuleInfo streamModule;
-extern RwInt32 _rwStreamFreeListBlockSize;
-extern RwInt32 _rwStreamFreeListPreallocBlocks;
+RwModuleInfo streamModule;
+RwInt32 _rwStreamFreeListBlockSize = 16;
+RwInt32 _rwStreamFreeListPreallocBlocks = 1;
 /* (0x825010) */
 RwFreeList _rwStreamFreeList;
 

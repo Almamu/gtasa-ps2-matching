@@ -2,3 +2,5 @@ src: src/Game/mpeg/motion_dispatch.c
 compiler: ee-gcc2.9-991111-01-dtls13010
 matched:
 - _doMC
+constants:
+  _doMC+0x128: 0x0089D3B0

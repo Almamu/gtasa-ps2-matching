@@ -2,7 +2,7 @@
 
 #include <math.h>
 
-extern RwModuleInfo vectorModule;
+RwModuleInfo vectorModule;
 #define RWVECTORGLOBAL(var) (RWPLUGINOFFSET(rwVectorGlobals, RwEngineInstance, vectorModule.globalsOffset)->var)
 
 extern RwV3d *VectorMultPoint(RwV3d *, const RwV3d *, const RwMatrix *);

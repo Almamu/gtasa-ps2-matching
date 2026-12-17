@@ -1,6 +1,6 @@
 src: src/RenderWare/src/baimageapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -funroll-loops -fstrict-aliasing -freduce-all-givs
+flags: -O3 -funroll-loops -fstrict-aliasing -freduce-all-givs -fno-common
 matched:
 - ImageAttempRead
 - ImageConvertDepth
@@ -35,10 +35,18 @@ matched:
 - RwRGBASetFromPixel
 - RwRGBAToPixel
 - _rwImageClose
+- _rwImageFormatFreeList
+- _rwImageFormatFreeListBlockSize
+- _rwImageFormatFreeListPreallocBlocks
+- _rwImageFreeList
+- _rwImageFreeListBlockSize
+- _rwImageFreeListPreallocBlocks
 - _rwImageGammaCorrectArrayOfRGBA
 - _rwImageGammaUnCorrectArrayOfRGBA
 - _rwImageOpen
 - _rwImageSwapPath
+- imageModule
+- imageTKList
 constants:
   ImageDetermineExtender: 0x00342838
   RwImageSetGamma+0x64: 0x0066320C

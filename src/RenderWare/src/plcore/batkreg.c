@@ -56,12 +56,12 @@ const RwPluginRegistry *_rwPluginRegistryCopyObject(const RwPluginRegistry *regi
     return registry;
 }
 
-extern RwInt32 _rwPluginRegFreeListBlockSize;
-extern RwInt32 _rwPluginRegListPreallocBlocks;
-extern RwUInt32 numRegToolkits;
+RwInt32 _rwPluginRegFreeListBlockSize = 64;
+RwInt32 _rwPluginRegListPreallocBlocks = 1;
+RwUInt32 numRegToolkits = 0;
 /* (0x825038) */
 RwFreeList toolkitRegEntriesSpace;
-extern RwFreeList *toolkitRegEntries;
+RwFreeList *toolkitRegEntries;
 
 void RwPluginRegistrySetFreeListCreateParams(RwInt32 entriesPerBlock, RwInt32 numBlocks)
 {
@@ -83,7 +83,7 @@ RwBool _rwPluginRegistryOpen(void)
 typedef void (*RegistryEntryCallBack)(void *entry, void *data);
 extern RwFreeList *RwFreeListForAllUsed(RwFreeList *freeList, RegistryEntryCallBack callback, void *data);
 extern void *_rwFreeListAllocReal(RwFreeList *freeList, RwUInt32 hint);
-extern RwPluginRegistry **toolkitNonFLRegList;
+RwPluginRegistry **toolkitNonFLRegList = NULL;
 
 static void rwDestroyEntry(void *object, void *freeList)
 {

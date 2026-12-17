@@ -23,7 +23,6 @@ extern int func_0053E588(const char *, ...);
 extern int _sceMpegNextHeader(MpegPictureState *);
 extern int _sceMpegFlush(sceMpeg *);
 extern int _decodeOrSkip(sceMpeg *, int, int);
-extern const char D_0089D710[], D_0089D750[], D_0089D790[];
 
 int _getpic(sceMpeg *mpeg)
 {
@@ -34,12 +33,12 @@ int _getpic(sceMpeg *mpeg)
     state->endOfStream = 0;
     if (state->outputStride & 63)
     {
-        _sceMpegError1(state, D_0089D710, state->outputStride);
+        _sceMpegError1(state, "image buffer needs to be aligned to 64byte boundary(0x%08x)", state->outputStride);
         return -1;
     }
     if (state->abortPicture)
     {
-        func_0053E588(D_0089D750);
+        func_0053E588("Need to re-setup libipu since sceMpegGetPicture was aborted\n");
         return -1;
     }
     state->pictureReady = 0;
@@ -76,7 +75,7 @@ int _getpic(sceMpeg *mpeg)
         }
         if (state->abortPicture)
         {
-            func_0053E588(D_0089D790);
+            func_0053E588("sceMpegGetPicture is aborted\n");
             return -1;
         }
         if (state->pictureReady)

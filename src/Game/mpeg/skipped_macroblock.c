@@ -16,7 +16,6 @@ typedef struct {
 } MpegMacroblockState;
 
 extern void _sceMpegError(MpegMacroblockState *, const char *);
-extern const char D_0089D408[];
 
 int _skipMB0(MpegMacroblockState *state, int motion[2][2][2], int *motionType,
              int fieldSelect[2], int *flags)
@@ -40,7 +39,7 @@ int _skipMB0(MpegMacroblockState *state, int motion[2][2][2], int *motionType,
     }
     if (state->pictureType == 1)
     {
-        _sceMpegError(state, D_0089D408);
+        _sceMpegError(state, "skiped macroblock in I picure is not allowed");
         accepted = 0;
     }
     *flags &= ~1;

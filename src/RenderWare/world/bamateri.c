@@ -43,15 +43,15 @@ extern const RwPluginRegistry *_rwPluginRegistryWriteDataChunks(const RwPluginRe
 extern const RwPluginRegistry *_rwPluginRegistryInvokeRights(const RwPluginRegistry *registry, RwUInt32 pluginID,
                                                             void *object, RwUInt32 extraData);
 
-extern RwPluginRegistry materialTKList;
-extern RwSurfaceProperties defaultSurfaceProperties;
-extern RwInt32 _rpMaterialFreeListBlockSize;
-extern RwInt32 _rpMaterialFreeListPreallocBlocks;
+RwPluginRegistry materialTKList = { sizeof(RpMaterial), sizeof(RpMaterial), 0, 0, NULL, NULL };
+RwSurfaceProperties defaultSurfaceProperties = { 1.0f, 1.0f, 1.0f };
+RwInt32 _rpMaterialFreeListBlockSize = 256;
+RwInt32 _rpMaterialFreeListPreallocBlocks = 1;
 /* (0x82A9A0) */
 RwFreeList _rpMaterialFreeList;
-extern RwUInt32 materialRightsPlugin;
-extern RwUInt32 materialRightsValue;
-extern RwModuleInfo materialModule;
+RwModuleInfo materialModule;
+RwUInt32 materialRightsPlugin;
+RwUInt32 materialRightsValue;
 
 extern RwStream *func_00332F40(RwStream *stream, const void *data, RwUInt32 size);
 extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);

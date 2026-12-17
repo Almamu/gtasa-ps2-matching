@@ -23,4 +23,8 @@ matched:
 - RwCameraValidatePlugins
 - _rwCameraClose
 - _rwCameraFreeList
+- _rwCameraFreeListBlockSize
+- _rwCameraFreeListPreallocBlocks
 - _rwCameraOpen
+- cameraModule
+- cameraTKList

@@ -35,10 +35,10 @@ enum
     E_RW_BADVERSION = 0x80000004
 };
 
-extern RwModuleInfo lightModule;
-extern RwPluginRegistry lightTKList;
-extern RwInt32 _rpLightFreeListBlockSize;
-extern RwInt32 _rpLightFreeListPreallocBlocks;
+RwModuleInfo lightModule;
+RwPluginRegistry lightTKList = { sizeof(RpLight), sizeof(RpLight), 0, 0, NULL, NULL };
+RwInt32 _rpLightFreeListBlockSize = 32;
+RwInt32 _rpLightFreeListPreallocBlocks = 1;
 /* (0x82A978) */
 RwFreeList _rpLightFreeList;
 

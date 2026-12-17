@@ -12,8 +12,6 @@ typedef struct MpegQuantMatrixState {
 extern void waitIpuIdleForExtension(MpegQuantMatrixState *);
 extern unsigned int _sceMpegNextBit(MpegQuantMatrixState *, int);
 extern void _sceMpegError(MpegQuantMatrixState *, const char *);
-extern const char D_0089D540[];
-extern const char D_0089D568[];
 
 void _quantMatrixExtension(MpegQuantMatrixState *state)
 {
@@ -34,7 +32,7 @@ void _quantMatrixExtension(MpegQuantMatrixState *state)
         waitIpuIdleForExtension(state);
     }
     if (_sceMpegNextBit(state, 1))
-        _sceMpegError(state, D_0089D540);
+        _sceMpegError(state, "load_chroma_intra_quantizer_matrix == 1");
     if (_sceMpegNextBit(state, 1))
-        _sceMpegError(state, D_0089D568);
+        _sceMpegError(state, "load_chroma_non_intra_quantizer_matrix == 1");
 }

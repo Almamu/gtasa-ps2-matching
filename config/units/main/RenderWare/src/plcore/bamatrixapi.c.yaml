@@ -18,6 +18,8 @@ matched:
 - RwMatrixUpdate
 - _rwMatrixClose
 - _rwMatrixDeterminant
+- _rwMatrixFreeListBlockSize
+- _rwMatrixFreeListPreallocBlocks
 - _rwMatrixIdentityError
 - _rwMatrixNormalError
 - _rwMatrixOpen
@@ -25,6 +27,7 @@ matched:
 - _rwMatrixSetMultFn
 - _rwMatrixSetOptimizations
 - matrixFreeList
+- matrixModule
 constants:
   MatrixMultiply: 0x00333960
   MatrixOrthoNormalize: 0x00333BC0

@@ -25,6 +25,9 @@ matched:
 - VBlankCounterHandler__Fi
 - __sinit_Main.cpp
 - drawMenu__Fv
+- gFrameClearColour
+- gMemoryCardCheckedAtStartup
+- gStartupMoviesPlayed
 - g_bUsingAnimViewer
 - main
 - version_name

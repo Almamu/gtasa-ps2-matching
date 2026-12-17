@@ -231,7 +231,7 @@ int32 InitialiseMemoryCard()
 void InitialiseGlobalObjects();
 void PlayStartupMovies();
 void RunGame();
-extern bool gMemoryCardCheckedAtStartup;
+bool gMemoryCardCheckedAtStartup;
 
 // 0x66B99C (name invented): vertical blanks counted by VBlankCounterHandler; nothing reads it
 int32 VBlankCount;
@@ -285,7 +285,7 @@ void InitialiseMpegPlayer();
 void ShutdownMpegPlayer();
 void PlayMpeg(const char *filename, RwBool canSkip, int minimumBytesBeforeSkip);
 
-extern RwBool gStartupMoviesPlayed;
+RwBool gStartupMoviesPlayed;
 
 void PlayStartupMovies()
 {
@@ -1300,7 +1300,7 @@ void Idle(void *param)
 extern bool gUsePostEffectFogOverride;
 extern RwUInt32 gPostEffectFogShade;
 extern RwInt32 gPostEffectFarClip;
-extern RwRGBA gFrameClearColour;
+RwRGBA gFrameClearColour;
 
 static inline void BeginWorldFrame()
 {

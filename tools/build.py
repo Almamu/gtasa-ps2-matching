@@ -296,9 +296,10 @@ def dump_unit(unit: dict) -> str:
 
 
 def write_unit(target: str, unit: dict) -> bool:
-    """Write a unit, preserving explicit compiler selection before its first match."""
+    """Write a unit, preserving explicit compiler selection before its first match (and a unit that only places
+    constants: main's of an overlay's file, tools/auto-match.py's write_main_data)."""
     path = unit_path(target, unit["src"])
-    if not unit.get("matched") and not unit.get("compiler"):
+    if not unit.get("matched") and not unit.get("constants") and not unit.get("compiler"):
         if path.exists():
             path.unlink()
             return True
@@ -477,8 +478,8 @@ UNNAMED = re.compile(r"(D|jtbl)_[0-9A-F]{8}$")
 def span_end(objects: dict, starts: list[int], by_addr: dict[int, str], addr: int, size: int) -> int:
     """where the asm files a placed variable covers end: those it spans (splat split it at its members), and in
     .bss the unnamed ones in the padding up to the next file (labels code's pointers made past an array's last
-    element: m_nMusicTrackIndexHistory's at +0x10C), when that next file is where the variable's end aligns to, as
-    tools/auto-match.py's constant_fits checks"""
+    element: m_nMusicTrackIndexHistory's at +0x10C, jpeg.cpp's gJpegStoreImage's right at its end), when that next
+    file is where the variable's end aligns to, as tools/auto-match.py's constant_fits checks"""
     end = addr + size
     kind = objects.get(addr, (None, None))[1]
     if kind not in (".bss", ".sbss"):
@@ -487,7 +488,9 @@ def span_end(objects: dict, starts: list[int], by_addr: dict[int, str], addr: in
     if i == len(starts):
         return end
     align = lowest_bit_alignment(starts[i], True)
-    if (end + align - 1) & ~(align - 1) == starts[i]:
+    at_end = starts[i] == end and objects[starts[i]][1] == kind and \
+        UNNAMED.match(by_addr.get(starts[i], f"D_{starts[i]:08X}"))
+    if (end + align - 1) & ~(align - 1) == starts[i] and not at_end:
         return end  # (its padding has none)
     gap = end
     while i < len(starts) and starts[i] < (end + DATA_ALIGNMENT - 1) & ~(DATA_ALIGNMENT - 1) and \
@@ -498,6 +501,18 @@ def span_end(objects: dict, starts: list[int], by_addr: dict[int, str], addr: in
         return end
     align = lowest_bit_alignment(starts[i], True)
     return gap if (end + align - 1) & ~(align - 1) == starts[i] else end
+
+
+def span_names(t: dict) -> dict[int, str]:
+    """address -> name, for span_end: the names files go by, and the units' constants (a file a constant takes the
+    place of isn't padding another variable covers, though its asm name is D_XXXXXXXX)"""
+    target = next(k for k, v in TARGETS.items() if v is t)
+    by_addr = {a: n for n, a in symbol_addresses(t).items()}
+    for unit in units(target):
+        for name, a in unit_constants(unit).items():
+            if UNNAMED.match(by_addr.get(a, "D_00000000")):
+                by_addr[a] = name
+    return by_addr
 
 
 def prune_matched(t: dict, target: str) -> int:
@@ -547,7 +562,7 @@ def link_units(script: str, t: dict, unit_objs: list[tuple[dict, Path, dict]], n
     covering = set() if covering is None else covering
     addrs, objects = symbol_addresses(t), asm_objects(t)
     starts = sorted(objects)
-    by_addr = {a: n for n, a in addrs.items()}
+    by_addr = span_names(t)
     # Keep object placements in script order and index them by object. Each
     # placement owns its leading whitespace, as in the generated linker script.
     fragments = []
@@ -698,11 +713,12 @@ def prepare_unit(unit: dict, obj: Path, t: dict, nonmatching: bool) -> tuple[dic
     starts = sorted(objects)
     spanning = dict(constants)
     spanning.update({s_: addrs[s_] for s_ in unit.get("matched") or [] if s_ in addrs and s_ not in spanning})
+    named = span_names(t)
     for s_, a in spanning.items():
         if s_ not in sections:
             continue
         i = bisect.bisect_right(starts, a)
-        end = span_end(objects, starts, by_addr, a, sizes.get(sections[s_], 0))
+        end = span_end(objects, starts, named, a, sizes.get(sections[s_], 0))
         while i < len(starts) and starts[i] < end:
             b = starts[i]
             label = by_addr.get(b, f'D_{b:08X}')
@@ -786,7 +802,7 @@ def build(name: str, t: dict, split: bool, analyze: bool, nonmatching: bool = Fa
         return resolved, obj, sections
 
     # each compile is its own process (the compiler under wibo): all of them at once, in the units' order
-    todo = [u for u in units(name) if nonmatching or u.get("matched")]
+    todo = [u for u in units(name) if nonmatching or u.get("matched") or u.get("constants")]
     with ThreadPoolExecutor(os.cpu_count()) as pool:
         unit_objs = list(pool.map(unit_object, todo))
     if unit_objs:

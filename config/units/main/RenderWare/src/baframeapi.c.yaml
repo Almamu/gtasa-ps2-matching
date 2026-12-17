@@ -30,11 +30,15 @@ matched:
 - RwFrameValidatePlugins
 - _rwFrameCloneAndLinkClones
 - _rwFrameClose
+- _rwFrameFreeListBlockSize
+- _rwFrameFreeListPreallocBlocks
 - _rwFrameInternalDeInit
 - _rwFrameOpen
 - _rwFramePurgeClone
 - _rwFrameSetStaticPluginsSize
 - frameFreeList
+- frameModule
+- frameTKList
 constants:
   rwFrameDestroyRecurse: 0x0033FF98
   rwSetHierarchyRoot: 0x0033FF40

@@ -74,7 +74,6 @@ void _sceMpegOutputFrame(MpegFrameOutputState *state, int frame, int display)
 }
 
 extern void _sceMpegError(MpegFrameOutputState *, const char *);
-extern const char D_0089D858[];
 
 int _sceMpegFlush(sceMpeg *mpeg)
 {
@@ -86,7 +85,7 @@ int _sceMpegFlush(sceMpeg *mpeg)
         {
             int frame = state->lastReferenceFrame;
             if (state->missingSecondField)
-                _sceMpegError(state, D_0089D858);
+                _sceMpegError(state, "the second field is missing");
             else if (state->pictureStructure == 3)
                 _dispRefImage(state, state->pendingFrame, frame - 1);
             else

@@ -1,0 +1,5 @@
+src: src/Game/Core/Globals.cpp
+matched:
+- gbLARiots
+- gbLARiots_NoPoliceCars
+- gfLaRiotsLightMult

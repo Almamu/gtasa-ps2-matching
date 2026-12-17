@@ -24,4 +24,8 @@ matched:
 - RwRasterValidatePlugins
 - _rwRasterClose
 - _rwRasterFreeList
+- _rwRasterFreeListBlockSize
+- _rwRasterFreeListPreallocBlocks
 - _rwRasterOpen
+- rasterModule
+- rasterTKList

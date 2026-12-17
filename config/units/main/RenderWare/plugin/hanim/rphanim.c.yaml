@@ -1,7 +1,8 @@
 src: src/RenderWare/plugin/hanim/rphanim.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables
+flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables -fno-common
 matched:
+- RpHAnimAtomicGlobals
 - RpHAnimFrameGetHierarchy
 - RpHAnimFrameGetID
 - RpHAnimFrameSetHierarchy
@@ -19,6 +20,9 @@ matched:
 - RpHAnimHierarchyUpdateMatrices
 - RpHAnimIDGetIndex
 - RpHAnimPluginAttach
+- _rpHAnimHierarchyFreeList
+- _rpHAnimHierarchyFreeListBlockSize
+- _rpHAnimHierarchyFreeListPreallocBlocks
 constants:
   HAnimClose: 0x0039E9D8
   HAnimConstructor: 0x0039EA10

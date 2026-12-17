@@ -195,11 +195,13 @@ matched:
 - ms_fSenseRangeOfMissionPeds__16CPedIntelligence
 - ms_fThresholdDotProduct__23CPedAcquaintanceScanner
 - ms_fVehicleThreatMultiplier__33CVehiclePotentialCollisionScanner
+- ms_grp_DM_Names__29CDecisionMakerTypesFileLoader
 - ms_iAcquaintanceLatencyPeriodDefinite__23CPedAcquaintanceScanner
 - ms_iAcquaintanceLatencyPeriodMaybe__23CPedAcquaintanceScanner
 - ms_iAcquaintanceScanPeriod__23CPedAcquaintanceScanner
 - ms_iDesiredMoveState__16CPedIntelligence
 - ms_iStaticCounterStuckCount__16CPedIntelligence
+- ms_ped_DM_Names__29CDecisionMakerTypesFileLoader
 constants:
   GetUsingParachute__16CPedIntelligenceCFv+0x90: 0x006258D8
   LoadDecisionMaker__29CDecisionMakerTypesFileLoaderFPCcR14CDecisionMaker+0x34: 0x00625770
@@ -216,3 +218,9 @@ constants:
   ScanForCollisionEvents__22CCollisionEventScannerFR4CPedP11CEventGroup+0x10b4: 0x00668028
   ScanForCollisionEvents__22CCollisionEventScannerFR4CPedP11CEventGroup+0x10c4: 0x0066C510
   ScanForCollisionEvents__22CCollisionEventScannerFR4CPedP11CEventGroup+0x10dc: 0x00668024
+  ms_grp_DM_Names__29CDecisionMakerTypesFileLoader+0x0: 0x00625758
+  ms_ped_DM_Names__29CDecisionMakerTypesFileLoader+0x0: 0x006256F0
+  ms_ped_DM_Names__29CDecisionMakerTypesFileLoader+0x4: 0x00625700
+  ms_ped_DM_Names__29CDecisionMakerTypesFileLoader+0x8: 0x00625710
+  ms_ped_DM_Names__29CDecisionMakerTypesFileLoader+0xc: 0x00625720
+  ms_ped_DM_Names__29CDecisionMakerTypesFileLoader+0x10: 0x00625730

@@ -2076,3 +2076,10 @@ StarCoorsX = 0x005FFC40;
 StarCoorsY = 0x005FFC70;
 StarSizes = 0x005FFCA0;
 FullLight = 0x005F7CA0;
+
+// Literals the analysis merged into the variable before them: ms_grp_DM_Names' "MISSION.grp" (after ms_ped_DM_Names),
+// CColAccel::mp_cCacheName's "MODELS\CINFO.BIN" (after gfExplosionFrequencyVariations), and what follows
+// m_fInfraredVisionHeatObjectCol's last member
+D_00625758 = 0x00625758;
+D_0064A400 = 0x0064A400;
+D_006276F0 = 0x006276F0;

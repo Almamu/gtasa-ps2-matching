@@ -9,6 +9,9 @@ matched:
 - RwStreamSkip
 - RwStreamWrite
 - _rwStreamFreeList
+- _rwStreamFreeListBlockSize
+- _rwStreamFreeListPreallocBlocks
 - _rwStreamInitialize__FP8RwStreami12RwStreamType18RwStreamAccessTypePCv
 - _rwStreamModuleClose
 - _rwStreamModuleOpen
+- streamModule

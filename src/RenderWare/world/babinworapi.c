@@ -7,10 +7,10 @@
 
 extern RwStream *func_00332F40(RwStream *stream, const void *data, RwUInt32 bytes);
 
-extern RwUInt32 lastSeenSectExtraData;
-extern RwUInt32 lastSeenWorldExtraData;
-extern RwUInt32 lastSeenWorldRightsPluginId;
-extern RwUInt32 lastSeenSectRightsPluginId;
+RwUInt32 lastSeenWorldRightsPluginId;
+RwUInt32 lastSeenWorldExtraData;
+RwUInt32 lastSeenSectRightsPluginId;
+RwUInt32 lastSeenSectExtraData;
 
 static RwModuleInfo binWorldModule;
 

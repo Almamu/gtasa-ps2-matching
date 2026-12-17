@@ -1,0 +1,6 @@
+src: src/Game/SaveLoad/savegame_overlay.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+constants:
+  Construct__29CSimpleVariablesSaveStructureFv+0x44: 0x0066AC90
+  Construct__29CSimpleVariablesSaveStructureFv+0x64: 0x0066AC98
+  Construct__29CSimpleVariablesSaveStructureFv+0x70: 0x0066AC88

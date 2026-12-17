@@ -1,0 +1,3 @@
+src: src/Game/mpeg/movie_player_overlay.cpp
+constants:
+  allocateMoviePlayerWork+0x2c: 0x00668E8C

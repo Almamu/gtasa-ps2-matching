@@ -23,10 +23,10 @@ extern RwError *func_003332A0(RwError *error);
 #define _rwerror func_003331D8
 #define RwErrorSet func_003332A0
 
-extern RwPluginRegistry cameraTKList;
-extern RwModuleInfo cameraModule;
-extern RwInt32 _rwCameraFreeListBlockSize;
-extern RwInt32 _rwCameraFreeListPreallocBlocks;
+RwPluginRegistry cameraTKList = { sizeof(RwCamera), sizeof(RwCamera), 0, 0, NULL, NULL };
+RwModuleInfo cameraModule;
+RwInt32 _rwCameraFreeListBlockSize = 4;
+RwInt32 _rwCameraFreeListPreallocBlocks = 1;
 /* (0x825088; bacamera.c uses it too) */
 RwFreeList _rwCameraFreeList;
 extern void _rwObjectHasFrameReleaseFrame(void *object);

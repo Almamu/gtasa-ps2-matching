@@ -54,7 +54,7 @@ struct _rwStreamFrameList
     RwInt32 numFrames;
 };
 
-extern RwBool _rwFrameListDirtyListUpdate;
+RwBool _rwFrameListDirtyListUpdate = TRUE;
 extern RwPluginRegistry frameTKList;
 extern RwInt32 _rwPluginRegistryAddPlgnStrmlwysCB(RwPluginRegistry *registry, RwUInt32 pluginID,
                                                  RwPluginDataChunkAlwaysCallBack callback);

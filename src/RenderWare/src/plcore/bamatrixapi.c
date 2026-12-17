@@ -29,9 +29,9 @@ extern RwError *func_003332A0(RwError *error);
 #define _rwerror func_003331D8
 #define RwErrorSet func_003332A0
 
-extern RwModuleInfo matrixModule;
-extern RwInt32 _rwMatrixFreeListBlockSize;
-extern RwInt32 _rwMatrixFreeListPreallocBlocks;
+RwModuleInfo matrixModule;
+RwInt32 _rwMatrixFreeListBlockSize = 256;
+RwInt32 _rwMatrixFreeListPreallocBlocks = 1;
 /* (0x824FC0) */
 RwFreeList matrixFreeList;
 extern RwMatrix *RwMatrixRotateOneMinusCosineSine(RwMatrix *matrix, const RwV3d *unitAxis, RwReal oneMinusCosine,

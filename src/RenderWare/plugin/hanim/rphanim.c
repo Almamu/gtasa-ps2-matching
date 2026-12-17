@@ -59,9 +59,9 @@ extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *data, RwUInt32 s
 
 RpHAnimAtomicGlobalVars RpHAnimAtomicGlobals;
 
-extern RwInt32 _rpHAnimHierarchyFreeListBlockSize;
-extern RwInt32 _rpHAnimHierarchyFreeListPreallocBlocks;
-extern RwFreeList _rpHAnimHierarchyFreeList;
+RwInt32 _rpHAnimHierarchyFreeListBlockSize = 128;
+RwInt32 _rpHAnimHierarchyFreeListPreallocBlocks = 1;
+RwFreeList _rpHAnimHierarchyFreeList;
 
 static void *HAnimOpen(void *instance, RwInt32 offset, RwInt32 size);
 static void *HAnimClose(void *instance, RwInt32 offset, RwInt32 size);

@@ -19,8 +19,14 @@ matched:
 - _rpMaterialChunkInfoRead
 - _rpMaterialClose
 - _rpMaterialFreeList
+- _rpMaterialFreeListBlockSize
 - _rpMaterialOpen
 - _rpMaterialSetDefaultSurfaceProperties
 - _rpReadMaterialRights
 - _rpSizeMaterialRights
 - _rpWriteMaterialRights
+- defaultSurfaceProperties
+- materialModule
+- materialRightsPlugin
+- materialRightsValue
+- materialTKList

@@ -3,18 +3,19 @@
 
 #include "batextur.h"
 #include "plcore/batkreg.h"
+#include "plcore/bamemory.h"
 
 enum { rwID_COREPLUGIN = 1, E_RW_READTEXMASK = 0x16, rwMEMHINTDUR_EVENT = 0x30000, rwMEMHINTDUR_GLOBAL = 0x40000,
        rwTEXTUREMAXMIPLEVELS = 16, rwID_TEXTUREMODULE = 0x408 };
 
 extern const RwChar nullTextureMaskName[];
 extern const RwChar textureMipmapSuffixDigits[];
-extern RwTexDictionary *dummyTexDict;
-extern RwModuleInfo textureModule;
-extern RwInt32 _rwTextureFreeListBlockSize;
-extern RwInt32 _rwTextureFreeListPreallocBlocks;
-extern RwInt32 _rwTexDictionaryFreeListBlockSize;
-extern RwInt32 _rwTexDictionaryFreeListPreallocBlocks;
+RwTexDictionary *dummyTexDict = NULL;
+RwModuleInfo textureModule;
+RwInt32 _rwTextureFreeListBlockSize = 128;
+RwInt32 _rwTextureFreeListPreallocBlocks = 1;
+RwInt32 _rwTexDictionaryFreeListBlockSize = 5;
+RwInt32 _rwTexDictionaryFreeListPreallocBlocks = 1;
 
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 id);
 extern const RwPluginRegistry *_rwPluginRegistryInitObject(const RwPluginRegistry *registry, void *object);
@@ -1012,8 +1013,8 @@ RwTexture *RwTextureRead(const RwChar *name, const RwChar *maskName)
     return texture;
 }
 
-extern RwFreeList _rwTextureFreeList;
-extern RwFreeList _rwTexDictionaryFreeList;
+RwFreeList _rwTextureFreeList;
+RwFreeList _rwTexDictionaryFreeList;
 extern RwTexture *TextureDefaultRead(const RwChar *name, const RwChar *maskName);
 RwTexture *TextureDefaultFind(const RwChar *name);
 RwBool TextureDefaultMipmapName(RwChar *name, RwChar *maskName, RwUInt8 mipLevel, RwInt32 format);

@@ -1,6 +1,6 @@
 src: src/RenderWare/src/batexturapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -fstrict-aliasing -freduce-all-givs -funroll-loops
+flags: -O3 -fstrict-aliasing -freduce-all-givs -funroll-loops -fno-common
 matched:
 - RwTexDictionaryAddTexture
 - RwTexDictionaryCreate
@@ -45,10 +45,18 @@ matched:
 - TextureDefaultNormalRead
 - TextureDefaultRead
 - TextureRasterDefaultBuildMipmaps
+- _rwTexDictionaryFreeList
+- _rwTexDictionaryFreeListBlockSize
+- _rwTexDictionaryFreeListPreallocBlocks
 - _rwTextureClose
+- _rwTextureFreeList
+- _rwTextureFreeListBlockSize
+- _rwTextureFreeListPreallocBlocks
 - _rwTextureGetAutoMipMapState
 - _rwTextureOpen
 - _rwTextureSetAutoMipMapState
+- dummyTexDict
+- textureModule
 constants:
   PalettizeMipmaps: 0x00344488
   TextureDefaultMipmapRead+0x688: 0x00667998

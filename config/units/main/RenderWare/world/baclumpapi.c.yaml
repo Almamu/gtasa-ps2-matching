@@ -1,6 +1,6 @@
 src: src/RenderWare/world/baclumpapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -ffast-math -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables
+flags: -O3 -ffast-math -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables -fno-common
 matched:
 - AtomicDefaultRenderCallBack
 - AtomicSync
@@ -57,14 +57,25 @@ matched:
 - RpClumpValidatePlugins
 - RpLightGetClump
 - RwCameraGetClump
+- _rpAtomicFreeList
+- _rpAtomicFreeListBlockSize
+- _rpAtomicFreeListPreallocBlocks
 - _rpAtomicResyncInterpolatedSphere
+- _rpClumpCameraExtOffset
 - _rpClumpChunkInfoRead
 - _rpClumpClose
+- _rpClumpFreeList
+- _rpClumpFreeListBlockSize
+- _rpClumpLightExtOffset
 - _rpClumpOpen
 - _rpClumpRegisterExtensions
 - _rpReadAtomicRights
 - _rpSizeAtomicRights
 - _rpWriteAtomicRights
+- atomicTKList
+- clumpTKList
+- lastSeenExtraData
+- lastSeenRightsPluginId
 constants:
   ClumpAtomicCloneAndAttach: 0x0037A018
   ClumpAtomicStreamRead: 0x00377628

@@ -83,7 +83,6 @@ void *_sceMpegAlalcAlloc(MpegBufferState *state, MpegWorkArea *area, unsigned in
 int _sceMpegDefaultStopDMA(sceMpeg *mpeg, sceMpegCbData *data, void *context);
 int _sceMpegDefaultRestartDMA(sceMpeg *mpeg, sceMpegCbData *data, void *context);
 
-extern const char D_0089D680[];
 
 static inline void *uncachedDmaAddress(void *address)
 {
@@ -113,7 +112,7 @@ void _clearOnce(MpegBufferState *state)
         state->currentBuffer = 0;
     }
     else
-        _sceMpegError(state, D_0089D680);
+        _sceMpegError(state, "Unknown buff type.");
 }
 
 static const char bstagAlignmentError[] = "internal alignment error. _bstag:%d";

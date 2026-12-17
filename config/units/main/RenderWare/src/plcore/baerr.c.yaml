@@ -1,9 +1,10 @@
 src: src/RenderWare/src/plcore/baerr.c
 compiler: ee-gcc2.95.3-136
-flags: -O3
+flags: -O3 -fno-common
 matched:
 - RwErrorGet
 - _rwErrorClose
 - _rwErrorOpen
+- errorModule
 - func_003331D8
 - func_003332A0

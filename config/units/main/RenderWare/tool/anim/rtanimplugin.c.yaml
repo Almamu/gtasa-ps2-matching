@@ -4,11 +4,14 @@ flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fno-common
 matched:
 - RtAnimAnimationCreate
 - RtAnimAnimationDestroy
+- RtAnimAnimationFreeList
 - RtAnimAnimationFreeListCreateParams
 - RtAnimAnimationFreeListSpace
 - RtAnimGetInterpolatorInfo
 - RtAnimInitialize
 - RtAnimRegisterInterpolationScheme
+- _rtAnimAnimationFreeListBlockSize
+- _rtAnimAnimationFreeListPreallocBlocks
 constants:
   AnimClose: 0x003C1718
   AnimOpen: 0x003C16C0

@@ -13,4 +13,7 @@ matched:
 - RwChunkGroupStreamGetSize
 - _rwChunkGroupClose
 - _rwChunkGroupFList
+- _rwChunkGroupFListBlockSize
+- _rwChunkGroupFListPreallocBlocks
 - _rwChunkGroupOpen
+- chunkGroupModule

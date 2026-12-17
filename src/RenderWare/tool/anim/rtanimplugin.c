@@ -1,9 +1,9 @@
 #include <rtanim.h>
 #include "RenderWare/src/plcore/bamemory.h"
 
-extern RwInt32 _rtAnimAnimationFreeListBlockSize;
-extern RwInt32 _rtAnimAnimationFreeListPreallocBlocks;
-extern RwFreeList *RtAnimAnimationFreeList;
+RwInt32 _rtAnimAnimationFreeListBlockSize = 128;
+RwInt32 _rtAnimAnimationFreeListPreallocBlocks = 1;
+RwFreeList *RtAnimAnimationFreeList;
 /* (0x835F00) */
 RwFreeList RtAnimAnimationFreeListSpace;
 extern RwInt32 RtAnimInterpolatorInfoBlockNumEntries;

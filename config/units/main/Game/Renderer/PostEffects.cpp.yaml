@@ -40,9 +40,12 @@ matched:
 - SpeedFX__12CPostEffectsFf
 - Update__12CPostEffectsFv
 - __sinit_PostEffects.cpp
+- gPostEffectFarClip
+- gPostEffectFogShade
 - gPostWorldFilterGreenMask
 - gPostWorldFilterScreenOffset
 - gPreWorldFilterTint
+- gUsePostEffectFogOverride
 - gWorldFilterEnabled
 - gWorldFilterPadding
 - m_CCTVcol__12CPostEffects
@@ -102,6 +105,7 @@ matched:
 - m_fHeatHazeFXFadeSpeed__12CPostEffects
 - m_fHeatHazeFXInsideBuildingFadeSpeed__12CPostEffects
 - m_fInfraredVisionFilterRadius__12CPostEffects
+- m_fInfraredVisionHeatObjectCol__12CPostEffects
 - m_fNightVisionSwitchOnFXCount__12CPostEffects
 - m_fNightVisionSwitchOnFXTime__12CPostEffects
 - m_fSpeedFXManualSpeedCurrentFrame__12CPostEffects

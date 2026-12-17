@@ -3,4 +3,7 @@ compiler: ee-gcc2.9-991111-01-dtls13010
 matched:
 - _getpic
 constants:
+  _getpic+0x38: 0x0089D710
+  _getpic+0x58: 0x0089D750
+  _getpic+0x70: 0x0089D790
   _getpic+0xcc: 0x0089D7B0
