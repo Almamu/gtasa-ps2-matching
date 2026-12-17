@@ -479,8 +479,9 @@ float CTimeCycle::GetAmbientBlue_Obj()
 // which is what the original has there (docs/symptoms/2026-11-13-0504-a-member-copied-onto-itself-is-a-product-with-a-constant-one.md)
 // On the PS2 the ambient ones have their lowest bit cleared too (27a208) and the sky ones fold away entirely.
 // Not matched yet: register allocation in two places, the stored value's index and the clock's hours and minutes
-// (278df8: the game has the minutes in v1, this the index) and the six ambient truncations (27a3ec on: the game
-// converts in f0 with the hoisted 1.0f / 255.0f in f1, this the other way round)
+// (278df8: the game has the minutes in v1, this the index; CClouds::Render's comment has the casts that fix it) and
+// the six ambient truncations (27a3ec on: the game converts in f0 with the first MultNorm's 1.0f / 255.0f in f1, this
+// the other way round; the game materialises the constant again for each MultNorm, so it isn't a variable)
 void CTimeCycle::CalcColoursForPoint(CVector Coors, CColourSet *pResult)
 {
     // in this order: the PS2's registers for them (TimeInt2 f20 up to WInt2 f23, 2785a8)

@@ -7,6 +7,9 @@ matched:
 - Load__12FxSystemBP_cFPcii
 - Load__13FxEmitterBP_cFiiP10FxName32_t
 - Load__15FxInfoManager_cFii
+- Load__16FxInterpInfo32_cFi
+- Load__17FxInterpInfo255_cFi
+- Load__18FxInterpInfoU255_cFi
 - Load__19FxInterpInfoFloat_cFi
 constants:
   LoadFxProject__11FxManager_cFPc+0xe8: 0x008A26C0
@@ -105,6 +108,27 @@ shared:
   Load__15FxInfoManager_cFii+0x1274: 0x0066A4F8
   Load__15FxInfoManager_cFii+0x1324: 0x0066A500
   Load__15FxInfoManager_cFii+0x13d4: 0x0066A508
+  Load__16FxInterpInfo32_cFi+0x54: 0x0066A570
+  Load__16FxInterpInfo32_cFi+0x74: 0x0066A574
+  Load__16FxInterpInfo32_cFi+0x94: 0x0066A578
+  Load__16FxInterpInfo32_cFi+0xc0: 0x0066A580
+  Load__16FxInterpInfo32_cFi+0x144: 0x0066A588
+  Load__16FxInterpInfo32_cFi+0x164: 0x0066A590
+  Load__16FxInterpInfo32_cFi+0x1ac: 0x0066A598
+  Load__17FxInterpInfo255_cFi+0x54: 0x0066A5A0
+  Load__17FxInterpInfo255_cFi+0x74: 0x0066A5A4
+  Load__17FxInterpInfo255_cFi+0x94: 0x0066A5A8
+  Load__17FxInterpInfo255_cFi+0xc0: 0x0066A5B0
+  Load__17FxInterpInfo255_cFi+0x144: 0x0066A5B8
+  Load__17FxInterpInfo255_cFi+0x164: 0x0066A5C0
+  Load__17FxInterpInfo255_cFi+0x1ac: 0x0066A5C8
+  Load__18FxInterpInfoU255_cFi+0x54: 0x0066A540
+  Load__18FxInterpInfoU255_cFi+0x74: 0x0066A544
+  Load__18FxInterpInfoU255_cFi+0x94: 0x0066A548
+  Load__18FxInterpInfoU255_cFi+0xc0: 0x0066A550
+  Load__18FxInterpInfoU255_cFi+0x144: 0x0066A558
+  Load__18FxInterpInfoU255_cFi+0x164: 0x0066A560
+  Load__18FxInterpInfoU255_cFi+0x1ac: 0x0066A568
   Load__19FxInterpInfoFloat_cFi+0x54: 0x0066A510
   Load__19FxInterpInfoFloat_cFi+0x74: 0x0066A514
   Load__19FxInterpInfoFloat_cFi+0x94: 0x0066A518

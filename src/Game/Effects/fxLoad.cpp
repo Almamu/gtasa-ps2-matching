@@ -586,12 +586,18 @@ void FxInterpInfoFloat_c::Load(s_native fileId)
     }
 }
 
-// The three fixed-point loaders (0x89B470, 0x89B6B0, 0x89B8F0 in INIT.PM) are 140 of 143 instructions each: the
-// game loads a key's float into $f1 and its scale into $f0 and multiplies into the scale's register, where this
-// takes them the other way round (the times' conversion just before comes out right). The game numbers the key's
-// value before the scale, where floatVar's load is generated at its use, after the constant (CONTRIBUTING.md, register
-// allocation); an inline converter (by value, reference or pointer), a copy in a local, separate variables, the
-// constant first, a static const scale and the unsigned casts all keep that order
+// A key's fixed-point conversion (invented name). The three fixed-point loaders (0x89B470, 0x89B6B0, 0x89B8F0 in
+// INIT.PM) load a key's float into $f1 and its scale into $f0 and multiply into the scale's register: the key's value
+// is numbered ahead of the scale, which the value's copy declared in here gives (CONTRIBUTING.md, register
+// allocation), and `scale * value` keeps the scale the first operand. The times' conversion just before each is written
+// out: through this it takes the registers the other way round (the times' are $f0 and $f1 in the game).
+// TODO(#1522): a copy only the register numbering needs; the original's form is unknown
+inline int32 FxKeyToFixed(const float value, const float scale)
+{
+    float key = value;
+    return scale * key;
+}
+
 void FxInterpInfoU255_c::Load(s_native fileId)
 {
     char lineBuff[FX_LINE_LENGTH];
@@ -631,7 +637,7 @@ void FxInterpInfoU255_c::Load(s_native fileId)
 
             ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
             sscanf(lineBuff, "%s %f", charBuff, &floatVar);
-            m_keys[i][j] = static_cast<int32>(floatVar * FX_FIXED_SCALE);
+            m_keys[i][j] = FxKeyToFixed(floatVar, FX_FIXED_SCALE);
         }
     }
 }
@@ -675,7 +681,7 @@ void FxInterpInfo32_c::Load(s_native fileId)
 
             ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
             sscanf(lineBuff, "%s %f", charBuff, &floatVar);
-            m_keys[i][j] = static_cast<int32>(floatVar * FX_KEY32_SCALE);
+            m_keys[i][j] = FxKeyToFixed(floatVar, FX_KEY32_SCALE);
         }
     }
 }
@@ -719,7 +725,7 @@ void FxInterpInfo255_c::Load(s_native fileId)
 
             ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
             sscanf(lineBuff, "%s %f", charBuff, &floatVar);
-            m_keys[i][j] = static_cast<int32>(floatVar * FX_KEY255_SCALE);
+            m_keys[i][j] = FxKeyToFixed(floatVar, FX_KEY255_SCALE);
         }
     }
 }

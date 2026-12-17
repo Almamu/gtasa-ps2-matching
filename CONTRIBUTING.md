@@ -264,6 +264,23 @@ moves a number:
 - **In a function returning `void`, `$v0` counts as live from its last call (or its entry) to the return**, so no
   value there gets it: a void leaf function's temporaries start at `$v1`. A function returning a float or a value
   doesn't have this.
+- **A local declared in an inline is numbered at the call**, ahead of the inline's constants: `inline short C(const
+  float f) { float t = f; return t * 60.0f + 0.5f; }` numbers the argument's load first (`mul.s` still takes 60.0f
+  first), where `return f * 60.0f + 0.5f;` generates the load at its use, after 60.0f, and assigning the parameter
+  (`f = f * 60.0f + 0.5f;`) numbers f first but generates 0.5f before 60.0f (AnimBlendSequence.h's
+  CompressKeyframeTimeFloat: CAnimManager::LoadAnimFile needs the copy, CompressKeyframes matches either way). The
+  same copy in the caller (`float t = x;`) is folded back into the load. So when one user of an inline wants an
+  argument numbered early and another doesn't care, try a copy in the inline; when two conversions in one function
+  want different orders, they were two forms (fxLoad.cpp's fixed-point loaders: the times written out, the keys
+  through FxKeyToFixed). Whether the copy survives depends on the unit (a scalar local's copy was folded under
+  `cpp_extensions on` in a test file), so check it in the real unit.
+- **An integer sum `a * k + b` (k a constant, b a plain load) loads b first whatever the terms' order**; a cast of
+  its own on the product (`(int32)(a * k) + b`) makes it work the product out first, but under `cpp_extensions on` a
+  cast to the same type is dropped, and only one that changes it keeps the order (`(int32)(uint32)`, or `(uint16)`,
+  which adds an `andi`). Seen in CClock::GetMinutesSinceMidnight's copies (CClouds::Render, CTimeCycle::
+  CalcColoursForPoint), where the game has the hours' product before the minutes and no plausible source for it yet.
+- **`if (f)` and `if (f != 0.0f)` differ for a float**: the comparison with the literal puts 0.0f first (`c.eq.s
+  zero, f`, 0.0f numbered first), the plain test compares f first (CClouds::Render's rainbow test, 0x002ED334).
 
 A harness for trying these: compile a test file with the unit's flags (`wibo tools/compilers/mwcps2-3.0b52-030722/
 mwccps2.exe -c -O4,p -pragma 'cpp_extensions on' -lang c++ -nostdinc -gccinc -Iinclude -Isrc -prefix ps2_prefix.h

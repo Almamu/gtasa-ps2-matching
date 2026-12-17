@@ -140,12 +140,14 @@ void AddPS2SpriteRotated(const RwV3d &, RwReal, RwReal, RwReal, RwUInt32, RwUInt
 // from the field of view (0x002EC36C), where PC projects each one with CSprite::CalcScreenCoors; the moon is still
 // drawn through CSprite. The stars' brightness is worked out before its hour tests, its big star reuses
 // StarsBrightNess, and the low clouds turn the other way (-ms_cameraRoll).
-// Near miss (2026-12-15): 1404 of the original's 1428 instructions line up. Left: the four dead loads after the render
-// states (0x002EC404: Scene.camera's raster, its width and height), the registers of GetMinutesSinceMidnight's three
-// copies (the hours in a1 there, a0 here) and of the rainbow test (0x002ED334). GetMinutesSinceMidnight reading the
-// hours through GetGameClockHours() gives the hours a1 here and in CTimeCycle::CalcColoursForPoint (same registers,
-// 0x00278DFC) but not the minutes' v1; the term order, the 60's side and the parentheses don't change it. The dead
-// loads aren't unused locals or bare RwRasterGetWidth/Height statements (none leave a load).
+// Near miss (2026-12-17): 1420 of the original's 1428 instructions line up. Left: the four dead loads after the render
+// states (0x002EC404: Scene.camera's raster, its width and height) and the registers of GetMinutesSinceMidnight's three
+// copies (the hours in a1 there, a0 here). The game works out hours * 60 before loading the minutes; Metrowerks loads
+// the minutes first whatever the terms' order, unless the product has a cast of its own that changes it: `(int32)` does
+// in CTimeCycle::CalcColoursForPoint (0x00278DFC) but is dropped here (cpp_extensions on), `(int32)(uint32)` fixes
+// both, `(uint16)` leaves an andi. None of those reads like the original, so Clock.h keeps the plain sum. The dead
+// loads aren't unused locals, bare RwRasterGetWidth/Height statements, an empty inline's arguments or an empty `if`'s
+// test (none leave a load).
 // The PS2 inlines the shooting star's CoorsOffset * 1000.0f (0x002ED77C), deeper than Metrowerks' default
 #pragma push
 #pragma inline_depth(8)
@@ -308,7 +310,7 @@ void CClouds::Render()
     }
     FlushPS2SpriteBuffer();
 
-    if (CWeather::Rainbow != 0.0f)
+    if (CWeather::Rainbow)  // a plain test: the value is compared first, with 0 after it (0x002ED334)
     {
         RwRenderStateSet(rwRENDERSTATETEXTURERASTER,
                          RwTextureGetRaster(gpCoronaTexture[CCoronas::CORONATYPE_SHINYSTAR]));

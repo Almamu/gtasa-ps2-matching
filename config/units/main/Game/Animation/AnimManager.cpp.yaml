@@ -19,6 +19,7 @@ matched:
 - GetNumRefsToAnimBlock__12CAnimManagerFi
 - Insert__29CLink_LT_P19CAnimBlendHierarchy_GT_FP29CLink_LT_P19CAnimBlendHierarchy_GT_
 - Insert__33CLinkList_LT_P19CAnimBlendHierarchy_GT_FRCP19CAnimBlendHierarchy
+- LoadAnimFile__12CAnimManagerFP8RwStreambPA32_Cc
 - LoadAnimFile__12CAnimManagerFPCc
 - LoadAnimFiles__12CAnimManagerFv
 - RegisterAnimBlock__12CAnimManagerFPCc
@@ -40,4 +41,10 @@ matched:
 - ms_numAnimBlocks__12CAnimManager
 - ms_numAnimations__12CAnimManager
 constants:
+  LoadAnimFile__12CAnimManagerFP8RwStreambPA32_Cc+0x48: 0x00663E00
+  LoadAnimFile__12CAnimManagerFP8RwStreambPA32_Cc+0x5c: 0x00663E08
+  LoadAnimFile__12CAnimManagerFP8RwStreambPA32_Cc+0x74: 0x00663E10
+  LoadAnimFile__12CAnimManagerFP8RwStreambPA32_Cc+0xb24: 0x00663E18
+  LoadAnimFile__12CAnimManagerFP8RwStreambPA32_Cc+0xb6c: 0x00663E20
+  LoadAnimFile__12CAnimManagerFP8RwStreambPA32_Cc+0xbb4: 0x00663E28
   LoadAnimFiles__12CAnimManagerFv+0x4: 0x005EED00
