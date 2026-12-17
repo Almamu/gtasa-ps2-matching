@@ -1,20 +1,39 @@
-; VU0 microcode, uploaded through VIF0 at start-up (Init_overlay.cpp). File name invented.
+; VU0 microcode, uploaded through VIF0 at start-up (CGame::Init1, Init_overlay.cpp). File name invented.
 ;
-; Disassembled by tools/vu-disasm.py; tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA
-; packet whose VIF codes upload the code that follows (DMA/MPG, .EndMPG, .EndDmaData).
+; Hand-maintained: first disassembled from the game's bytes by tools/vu-disasm.py (don't rerun it over this file),
+; then named and commented; `python3 tools/vu-disasm.py --verify` checks that each chain still assembles to the
+; game's bytes. tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA packet whose VIF codes upload
+; the code that follows (DMA/MPG, .EndMPG, .EndDmaData; VU0's ends with an empty DMAend). Names (symbols, labels,
+; register roles) are ours.
 
 	.data
 
-; vu_005A2280: 245 instruction pairs
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005A2280: the collision tests' micro subroutines; 245 instruction pairs
+;
+; Three entry points, which the EE starts with VCALLMS in macro mode (Collision.cpp: StartLineTriangleTest,
+; StartSphereTriangleTest, the PS2's ProcessLineOfSight and ProcessColModels), having loaded the operands into VU0's
+; registers with LQC2; the EE then reads the result with CFC2.I (which waits for the program's end) and QMFC2/SQC2:
+;   0x20  line_tri_packed  a line (vf12, vf13) against a triangle of a collision model's packed quadwords (vf14-vf17)
+;   0x68  line_tri_float   the same with the triangle (vf14-vf16) and its plane (vf17) as floats
+;   0x3a0 sphere_tri       a sphere (vf12: centre, radius) against a packed triangle (vf14-vf17)
+; Results: vi01 1 on a hit, 0 otherwise; vf01 the hit point (or the contact point), vf02 the normal (the sphere test:
+; the direction from the contact point to the centre, normalised), vf03.x the line's ratio (the sphere test: the
+; distance). vf18-vf20 the edge cross products, vi02-vi07 the flags' work; vi15 closest_point_on_edge's return.
 	.global vu_005A2280
 vu_005A2280:
 	DMAcnt *
 	MPG 0, *
-L5A2280_0000:
+	; the programs end here: vi01 = 0, no hit (the tests branch back to it)
+no_hit:
 	nop[e]                                  	iaddiu vi01, vi00, 0
 	nop                                     	nop
+	; vi01 = 1: a hit (not used: the tests end on their own)
 	nop[e]                                  	iaddiu vi01, vi00, 1
 	nop                                     	nop
+	; line-triangle test, packed triangle (VCALLMS 0x20): vf14-vf16 the vertices and vf17 the plane as integers,
+	; converted and scaled (positions by 1/128, the normal by 0x397fffd5, just under 1/4096)
+line_tri_packed:
 	itof0[i].xyzw vf17xyzw, vf17xyzw        	loi 0x397fffd5
 	itof0.xyzw vf14xyzw, vf14xyzw           	nop
 	itof0.xyzw vf15xyzw, vf15xyzw           	nop
@@ -24,6 +43,10 @@ L5A2280_0000:
 	muli.xyzw vf14xyzw, vf14xyzw, i         	nop
 	muli.xyzw vf15xyzw, vf15xyzw, i         	nop
 	muli.xyzw vf16xyzw, vf16xyzw, i         	nop
+	; line-triangle test, float triangle (VCALLMS 0x68): vf12/vf13 the line's ends, vf14-vf16 the vertices, vf17 the
+	; plane (normal, distance); vf10.w/vf11.w the ends' distances along the normal, vf02 the line; the add of vf00
+	; sets the MAC flags to the normal's signs (vi05)
+line_tri_float:
 	mul[i].xyz vf10xyz, vf17xyz, vf12xyz    	loi 0.5
 	mul.xyz vf11xyz, vf17xyz, vf13xyz       	nop
 	sub.xyz vf02xyz, vf13xyz, vf12xyz       	nop
@@ -36,16 +59,20 @@ L5A2280_0000:
 	madday.w accw, vf00w, vf11y             	nop
 	maddz.w vf11w, vf00w, vf11z             	nop
 	sub.w vf09w, vf17w, vf10w               	nop
+	; the normal's main axes (CLIP: the components beyond 0.5)
 	clipw.xyz vf17xyz, vf03w                	nop
 	nop                                     	iaddiu vi02, vi00, 0x10
 	suba.w accw, vf17w, vf11w               	nop
+	; both ends on the same side of the plane: no hit
 	sub.w vf08w, vf11w, vf10w               	fmand vi01, vi02
 	nop                                     	nop
 	nop                                     	nop
 	nop                                     	fmand vi02, vi02
-	nop                                     	ibeq vi01, vi02, L5A2280_0000
+	nop                                     	ibeq vi01, vi02, no_hit
 	nop                                     	nop
 	nop                                     	div q, vf09w, vf08w
+	; vi06 = the MAC sign bits of those axes (0x80 x, 0x40 y, 0x20 z); the point in the plane vf01 = start + q * line,
+	; vf03.x the ratio q
 	nop                                     	fcand vi01, 3
 	nop                                     	iaddiu vi02, vi01, 0x7f
 	nop                                     	iaddiu vi06, vi00, 0x80
@@ -56,6 +83,7 @@ L5A2280_0000:
 	maddq.xyz vf01xyz, vf02xyz, q           	iand vi03, vi03, vi06
 	mulx.w vf01w, vf00w, vf00x              	fcand vi01, 0x30
 	addq.x vf03x, vf00x, q                  	iaddiu vi04, vi01, 0x1f
+	; the point against each edge: the cross products' signs on the largest axis (vi02-vi04) must all agree
 	sub.xyz vf05xyz, vf15xyz, vf14xyz       	iaddiu vi06, vi00, 0x20
 	sub.xyz vf08xyz, vf01xyz, vf14xyz       	iand vi04, vi04, vi06
 	sub.xyz vf06xyz, vf16xyz, vf15xyz       	iadd vi06, vi02, vi03
@@ -73,14 +101,18 @@ L5A2280_0000:
 	nop                                     	nop
 	nop                                     	fmand vi04, vi06
 	nop                                     	nop
-	nop                                     	ibne vi03, vi02, L5A2280_0000
+	nop                                     	ibne vi03, vi02, no_hit
 	nop                                     	nop
-	nop                                     	ibne vi04, vi02, L5A2280_0000
+	nop                                     	ibne vi04, vi02, no_hit
 	nop                                     	nop
+	; a hit: vf01 the point, vf02 the normal, vf03.x the ratio, vi01 = 1
+line_tri_hit:
 	mulw.xyz vf02xyz, vf17xyz, vf00w        	iaddiu vi01, vi00, 1
 	nop[e]                                  	nop
 	nop                                     	nop
-L5A2280_0045:
+	; closest_point_on_edge (bal vi15): the point of the edge vf14 + t * vf15 (0 <= t <= 1) closest to vf12;
+	; returns it in vf16, the squared distance in vf16.w (vf22.w before the start, vf25.w past the end)
+closest_point_on_edge:
 	sub.xyz vf20xyz, vf12xyz, vf14xyz       	nop
 	mul.xyz vf21xyz, vf15xyz, vf15xyz       	nop
 	adda.xyz accxyz, vf14xyz, vf15xyz       	nop
@@ -98,7 +130,7 @@ L5A2280_0045:
 	maddz.w vf22w, vf00w, vf22z             	iaddiu vi08, vi00, 0x10
 	mul.xyz vf25xyz, vf25xyz, vf25xyz       	fmand vi08, vi08
 	nop                                     	div q, vf23w, vf21w
-	nop                                     	ibne vi00, vi08, L5A2280_006A
+	nop                                     	ibne vi00, vi08, edge_before_start
 	nop                                     	nop
 	adda.xyz accxyz, vf00xyz, vf14xyz       	nop
 	maddq.xyz vf16xyz, vf15xyz, q           	waitq
@@ -111,25 +143,28 @@ L5A2280_0045:
 	nop                                     	nop
 	mul.xyz vf26xyz, vf26xyz, vf26xyz       	nop
 	nop                                     	fcand vi01, 1
-	nop                                     	ibne vi00, vi01, L5A2280_006E
+	nop                                     	ibne vi00, vi01, edge_past_end
 	nop                                     	nop
 	mulax.w accw, vf00w, vf26x              	nop
 	madday.w accw, vf00w, vf26y             	nop
 	maddz.w vf16w, vf00w, vf26z             	nop
 	nop                                     	jr vi15
 	nop                                     	nop
-L5A2280_006A:
+edge_before_start:
 	add.xyz vf16xyz, vf00xyz, vf14xyz       	nop
 	mul.w vf16w, vf00w, vf22w               	nop
 	nop                                     	jr vi15
 	nop                                     	nop
-L5A2280_006E:
+edge_past_end:
 	mulax.w accw, vf00w, vf25x              	nop
 	madday.w accw, vf00w, vf25y             	nop
 	maddz.w vf16w, vf00w, vf25z             	nop
 	add.xyz vf16xyz, vf14xyz, vf15xyz       	nop
 	nop                                     	jr vi15
 	nop                                     	nop
+	; sphere-triangle test (VCALLMS 0x3a0): vf12 the sphere (centre, radius as w), vf14-vf16 the vertices and vf17
+	; the plane as integers (packed as for the line test)
+sphere_tri:
 	itof0[i].xyzw vf17xyzw, vf17xyzw        	loi 0x397fffd5
 	itof0.xyzw vf14xyzw, vf14xyzw           	nop
 	itof0.xyzw vf15xyzw, vf15xyzw           	nop
@@ -140,6 +175,7 @@ L5A2280_006E:
 	muli.xyzw vf15xyzw, vf15xyzw, i         	nop
 	muli.xyzw vf16xyzw, vf16xyzw, i         	nop
 	mul[i].xyz vf02xyz, vf12xyz, vf17xyz    	loi 0x3dcccccd
+	; vf02.w the centre's distance from the plane, vf13.x the radius; the normal's main axes are those beyond 0.1 here
 	add.xyz vf17xyz, vf17xyz, vf00xyz       	nop
 	addw.x vf13x, vf00x, vf12w              	nop
 	nop                                     	nop
@@ -151,12 +187,14 @@ L5A2280_006E:
 	nop                                     	nop
 	nop                                     	nop
 	clipw.xyz vf13xyz, vf02w                	nop
+	; farther from the plane than the radius: no hit; vf01 the centre projected onto the plane
 	clipw.xyz vf17xyz, vf03w                	nop
 	mulaw.xyz accxyz, vf12xyz, vf00w        	iaddiu vi07, vi00, 0
 	msubw.xyz vf01xyz, vf17xyz, vf02w       	nop
 	mulx.w vf01w, vf00w, vf00x              	fcand vi01, 3
-	abs.w vf02w, vf02w                      	ibeq vi00, vi01, L5A2280_0000
+	abs.w vf02w, vf02w                      	ibeq vi00, vi01, no_hit
 	nop                                     	nop
+	; the projected point against each edge, as in the line test; vi07 counts the edges it's inside of
 	nop                                     	fcand vi01, 3
 	sub.xyz vf02xyz, vf12xyz, vf01xyz       	iaddiu vi02, vi01, 0x7f
 	nop                                     	iaddiu vi06, vi00, 0x80
@@ -178,49 +216,53 @@ L5A2280_006E:
 	maddz.w vf03w, vf00w, vf03z             	iaddiu vi08, vi00, 3
 	nop                                     	fmand vi04, vi06
 	nop                                     	nop
-	nop                                     	ibne vi02, vi05, L5A2280_00A7
+	; vf04 = the vertex opposite each edge the point is inside of (with one, the vertex the other two share);
+	; inside all three: the face is hit
+	nop                                     	ibne vi02, vi05, sphere_tri_test_edge1
 	nop                                     	rsqrt q, vf00w, vf03w
 	add.xyz vf04xyz, vf00xyz, vf16xyz       	iaddiu vi07, vi07, 1
-L5A2280_00A7:
-	nop                                     	ibne vi03, vi05, L5A2280_00AA
+sphere_tri_test_edge1:
+	nop                                     	ibne vi03, vi05, sphere_tri_test_edge2
 	nop                                     	nop
 	add.xyz vf04xyz, vf00xyz, vf14xyz       	iaddiu vi07, vi07, 1
-L5A2280_00AA:
-	nop                                     	ibne vi04, vi05, L5A2280_00B0
+sphere_tri_test_edge2:
+	nop                                     	ibne vi04, vi05, sphere_tri_not_inside
 	nop                                     	nop
 	add.xyz vf04xyz, vf00xyz, vf15xyz       	iaddiu vi07, vi07, 1
 	nop                                     	nop
-	nop                                     	ibeq vi07, vi08, L5A2280_00E4
+	nop                                     	ibeq vi07, vi08, sphere_tri_face
 	nop                                     	nop
-L5A2280_00B0:
+	; outside two edges: the vertex they share is the closest point; outside one: the closest point on that edge
+sphere_tri_not_inside:
 	mul.x vf13x, vf13x, vf13x               	iaddiu vi08, vi00, 2
 	mulq.xyz vf02xyz, vf02xyz, q            	waitq
-	nop                                     	ibne vi07, vi08, L5A2280_00C9
+	nop                                     	ibne vi07, vi08, sphere_tri_vertex
 	nop                                     	nop
-	nop                                     	ibeq vi02, vi05, L5A2280_00BB
+	nop                                     	ibeq vi02, vi05, sphere_tri_not_edge0
 	nop                                     	nop
 	nop                                     	move.xyzw vf15xyzw, vf05xyzw
-	nop                                     	bal vi15, L5A2280_0045
+	nop                                     	bal vi15, closest_point_on_edge
 	nop                                     	nop
-	nop                                     	b L5A2280_00E8
+	nop                                     	b sphere_tri_edge_hit
 	nop                                     	nop
-L5A2280_00BB:
-	nop                                     	ibeq vi03, vi05, L5A2280_00C3
+sphere_tri_not_edge0:
+	nop                                     	ibeq vi03, vi05, sphere_tri_edge2
 	nop                                     	nop
 	nop                                     	move.xyzw vf14xyzw, vf15xyzw
 	nop                                     	move.xyzw vf15xyzw, vf06xyzw
-	nop                                     	bal vi15, L5A2280_0045
+	nop                                     	bal vi15, closest_point_on_edge
 	nop                                     	nop
-	nop                                     	b L5A2280_00E8
+	nop                                     	b sphere_tri_edge_hit
 	nop                                     	nop
-L5A2280_00C3:
+sphere_tri_edge2:
 	nop                                     	move.xyzw vf14xyzw, vf16xyzw
 	nop                                     	move.xyzw vf15xyzw, vf07xyzw
-	nop                                     	bal vi15, L5A2280_0045
+	nop                                     	bal vi15, closest_point_on_edge
 	nop                                     	nop
-	nop                                     	b L5A2280_00E8
+	nop                                     	b sphere_tri_edge_hit
 	nop                                     	nop
-L5A2280_00C9:
+	; a vertex (vf04): a hit if it's within the radius (vf13.x now the radius squared)
+sphere_tri_vertex:
 	sub.xyz vf05xyz, vf04xyz, vf12xyz       	nop
 	add.xyz vf01xyz, vf00xyz, vf04xyz       	nop
 	sub.xyz vf02xyz, vf12xyz, vf04xyz       	nop
@@ -241,26 +283,28 @@ L5A2280_00C9:
 	nop                                     	nop
 	nop                                     	fcand vi01, 1
 	addq.x vf03x, vf00x, q                  	waitq
-	nop                                     	ibeq vi00, vi01, L5A2280_0000
+	nop                                     	ibeq vi00, vi01, no_hit
 	nop                                     	nop
 	nop                                     	nop
 	nop                                     	div q, vf00w, vf03x
 	mulq.xyz vf02xyz, vf02xyz, q            	waitq
 	nop[e]                                  	nop
 	nop                                     	nop
-L5A2280_00E4:
+	; the face: vf03.x the distance, vf02 the direction to the centre normalised (q from the rsqrt above)
+sphere_tri_face:
 	addw.x vf03x, vf00x, vf02w              	waitq
 	mulq.xyz vf02xyz, vf02xyz, q            	nop
 	nop[e]                                  	iaddiu vi01, vi00, 1
 	nop                                     	nop
-L5A2280_00E8:
+	; an edge's closest point (vf16): a hit if it's within the radius
+sphere_tri_edge_hit:
 	clipw.xyz vf13xyz, vf16w                	sqrt q, vf16w
 	add.xyz vf01xyz, vf00xyz, vf16xyz       	nop
 	sub.xyz vf02xyz, vf12xyz, vf16xyz       	nop
 	nop                                     	nop
 	nop                                     	fcand vi01, 1
 	addq.x vf03x, vf00x, q                  	waitq
-	nop                                     	ibeq vi00, vi01, L5A2280_0000
+	nop                                     	ibeq vi00, vi01, no_hit
 	nop                                     	nop
 	nop                                     	nop
 	nop                                     	div q, vf00w, vf03x

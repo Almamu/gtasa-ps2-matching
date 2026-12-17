@@ -1,72 +1,140 @@
-; VU1 code of the vehicles' environment map pipeline (CarFXRenderer.cpp).
+; VU1 code of the car pipeline in CarFXRenderer.cpp (CCustomCarEnvMapPipeline's material pipeline,
+; CreateCarEnvMapMaterialPipeline): the skinned car program (vu_005DD5B0) and the empty program its table starts
+; with (vu_005DD580).
 ;
-; Disassembled by tools/vu-disasm.py; tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA
-; packet whose VIF codes upload the code that follows (DMA/MPG, .EndMPG, .EndDmaData).
+; Hand-maintained: first disassembled from the game's bytes by tools/vu-disasm.py (don't rerun it over this file),
+; then named and commented; `python3 tools/vu-disasm.py --verify` checks that each chain still assembles to the
+; game's bytes. tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA packet whose VIF codes upload
+; the code that follows (DMA/MPG, .EndMPG, .EndDmaData). Names (symbols, labels, register roles) are ours.
 
 	.data
 
-; vu_005DD580: 4 instruction pairs
+	; VU1 memory RenderWare's driver fills before a batch (names are ours): the lights (ps2allatomic.c, at the
+	; atomic pipeline's VIF offset, 0x3D0 by default), the camera block (skyinst.c's func_00363E38, from
+	; func_003666D0's values) and the material's (ps2allbridge.h's RpMeshPS2All*Upload macros)
+	.equ VU1_LIGHT_MATRIX,  976	; 976-979: the lights' space (the object's inverse matrix, scaled)
+	.equ VU1_LIGHTS,        980	; the lights: colour + type, then direction / position, ...; an empty one ends them
+	.equ VU1_MATRIX,        1008	; 1008-1011: object to camera (the LTM times the view matrix), a row each, w = z
+	.equ VU1_FOG,           1014	; x, y: the guard band's ratios; z: -255 / (fog end - fog start); w: fog end
+	.equ VU1_SCREEN_SCALE,  1015	; x, y: the raster's width and height; z: the camera's z scale
+	.equ VU1_SCREEN_SHIFT,  1016	; z: the camera's z shift
+	.equ VU1_SCREEN_OFFSET, 1017	; x, y: the raster's centre on the GS's 4096x4096 drawing plane
+	.equ VU1_GIF_TAG,       1018	; the batch's GIF tag, PRIM set (NLOOP filled in by the code)
+	.equ VU1_COLOUR_SCALE,  1019	; rgba: the material's colour times the colour scale
+	.equ VU1_SURF_PROPS,    1020	; x ambient, y specular, z diffuse, w the extra
+	.equ VU1_CLIP_X,        1021	; x: the clip frame's half width (2048 - width/2, or width/2 + 5), y: 1/x,
+					;    z: the projection's z term (-2fn/(f-n), parallel -(f+n)/(f-n)), w: far
+	.equ VU1_CLIP_Y,        1022	; likewise for the height; z: (f+n)/(f-n) (parallel 2/(f-n)), w: near
+	.equ VU1_SWITCH,        1023	; x: the transform flags (1 fog, 2 clip, 4 list, 8 the tight clip frame),
+					;    z: 0x20 when culling front faces, w: D_00667ACC
+	; uploaded by CarEnvMapAtomicPipelineSetup (UploadCarFxBoneMatrices)
+	.equ BONE_MATRICES,     0x2d0	; the bone matrices, four qwords each (CAR_ENVMAP_BONE_MATRICES_VU_ADDR)
+	; the program's own
+	.equ REG_SAVE,          1012	; xyzw: vi06-vi09 kept over the skinning
+	.equ LIGHT_DIRECTIONAL, 1	; the lights' types (VU1_LIGHTS, .w)
+	.equ LIGHT_AMBIENT,     2
+	.equ LIGHT_POINT,       0x80
+	.equ LIGHT_SPOT,        0x81
+	.equ LIGHT_SOFTSPOT,    0x82
+	.equ GIF_EOP,           0x8000	; a GIF tag's EOP bit
+	; two output buffers in turn, the staging buffer of the clipping back ends and where it's flushed
+	.equ OUT_A,             0x180
+	.equ OUT_B,             0x228	; unclipped
+	.equ OUT_B_CLIP,        0x1e1	; clipped
+	.equ STAGE,             0x242
+	.equ STAGE_END_CSTRIP,  0x29a
+	.equ STAGE_END_GSTRIP,  0x2ba
+	.equ STAGE_END_LIST,    0x286
+
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005DD580: an empty program (stops at once): the starting value of every slot of the program table
+; (gCarEnvMapVUPrograms); 4 instruction pairs
 	.global vu_005DD580
 vu_005DD580:
 	DMAret *
 	MPG 0, *
-L5DD580_0000:
+empty_stop:
 	nop[e]                                  	nop
 	nop                                     	nop
-	nop                                     	b L5DD580_0000
+	nop                                     	b empty_stop
 	nop                                     	nop
 	.EndMPG
 	.EndDmaData
 
-; vu_005DD5B0: 1571 instruction pairs
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005DD5B0: the skinned car program (CreateCarEnvMapMaterialPipeline puts it in every transform's slot of
+; gCarEnvMapVUPrograms); 1571 instruction pairs
+;
+; VehiclePipelinePS2.dsm's vu_005DA980 with skinning and back-face culling: per batch, unpack and skin the vertices,
+; light them, cull the back faces (ADC), transform them by the back end for the transform type (VU1_SWITCH: unclipped,
+; unclipped with fog, strips or lists clipped to the frame, strips or lists inside the guard band) into an output
+; buffer and kick it. Labels as vu_005DA980's where the code is the same (carfx_ for veh_). No GS registers are kicked
+; from VU memory: the bridge (CarFxBridgeCallBack) sends the texture's directly.
+;
+; Input, ITOP vertices of four qwords at TOPS (the material pipeline's clusters):
+;   +0  x, y, z: V4-16 (/1024); w the ADC (strip restart) flag
+;   +1  u, v: V2-16 (/4096)
+;   +2  the normal: V4-8 (/128); replaced by the colour, (0, 0, 0, 255), then lit
+;   +3  the bone weights: V4-32 floats, the bones' matrix offsets in their low bits; replaced by the skinned normal
+; Output: VU1_GIF_TAG (NLOOP and EOP filled in), then STQ, RGBAQ and XYZ2 or XYZF2 per vertex.
+;
+; Registers: vf28-vf31 the object-to-screen matrix, vf02 the screen shift + offset, vf01 the GIF tag (yzw);
+; vi01 the input, vi10 its end, vi11 the end rounded up (lighting) / the input (transform), vi12-vi14 the output
+; buffers (vi14 the one filled), vi15 the back end, vi07 the staging buffer's end, vi09 the vertex count (NLOOP),
+; vi08 subroutine returns.
 	.global vu_005DD5B0
 vu_005DD5B0:
 	DMAret *
 	MPG 0, *
+	; set-up: the object-to-screen matrix (VU1_MATRIX, xy less half of w, times VU1_SCREEN_SCALE), the screen
+	; shift and offset; then vi15 = the transform back end for the transform flags (VU1_SWITCH.x) and
+	; vi12-vi14 = the output buffers (two in turn)
 	sub[i].z vf28z, vf28z, vf28z            	loi 0.5
-	sub.z vf29z, vf29z, vf29z               	lq.xyw vf28xyw, 1008(vi00)
-	sub.z vf30z, vf30z, vf30z               	lq.xyw vf29xyw, 1009(vi00)
-	addw.z vf31z, vf00z, vf00w              	lq.xyw vf30xyw, 1010(vi00)
-	sub.w vf02w, vf02w, vf02w               	lq.xyw vf31xyw, 1011(vi00)
-	muli.w vf21w, vf28w, i                  	ilw.x vi02, 1023(vi00)x
-	muli.w vf22w, vf29w, i                  	lq.xyz vf02xyz, 1016(vi00)
+	sub.z vf29z, vf29z, vf29z               	lq.xyw vf28xyw, VU1_MATRIX(vi00)
+	sub.z vf30z, vf30z, vf30z               	lq.xyw vf29xyw, VU1_MATRIX+1(vi00)
+	addw.z vf31z, vf00z, vf00w              	lq.xyw vf30xyw, VU1_MATRIX+2(vi00)
+	sub.w vf02w, vf02w, vf02w               	lq.xyw vf31xyw, VU1_MATRIX+3(vi00)
+	muli.w vf21w, vf28w, i                  	ilw.x vi02, VU1_SWITCH(vi00)x
+	muli.w vf22w, vf29w, i                  	lq.xyz vf02xyz, VU1_SCREEN_SHIFT(vi00)
 	muli.w vf23w, vf30w, i                  	iaddiu vi03, vi00, 2
-	muli.w vf25w, vf31w, i                  	lq.xyz vf05xyz, 1015(vi00)
+	muli.w vf25w, vf31w, i                  	lq.xyz vf05xyz, VU1_SCREEN_SCALE(vi00)
 	subw.xy vf28xy, vf28xy, vf21w           	iand vi03, vi02, vi03
-	subw.xy vf29xy, vf29xy, vf22w           	lq.xy vf03xy, 1017(vi00)
-	subw.xy vf30xy, vf30xy, vf23w           	ibeq vi03, vi00, L5DD5B0_001E
+	subw.xy vf29xy, vf29xy, vf22w           	lq.xy vf03xy, VU1_SCREEN_OFFSET(vi00)
+	subw.xy vf30xy, vf30xy, vf23w           	ibeq vi03, vi00, carfx_noclip_setup
 	subw.xy vf31xy, vf31xy, vf25w           	iaddiu vi05, vi00, 4
 	mul.xy vf28xy, vf28xy, vf05xy           	iand vi05, vi02, vi05
 	mul.xy vf29xy, vf29xy, vf05xy           	iaddiu vi06, vi00, 8
-	mul.xy vf30xy, vf30xy, vf05xy           	iaddiu vi12, vi00, 0x180
-	mul.xyz vf31xyz, vf31xyz, vf05xyz       	ibeq vi05, vi00, L5DD5B0_0018
+	mul.xy vf30xy, vf30xy, vf05xy           	iaddiu vi12, vi00, OUT_A
+	mul.xyz vf31xyz, vf31xyz, vf05xyz       	ibeq vi05, vi00, carfx_clip_strip_setup
 	add.xy vf02xy, vf02xy, vf03xy           	iand vi06, vi02, vi06
-	nop                                     	iaddiu vi13, vi00, 0x1e1
+	nop                                     	iaddiu vi13, vi00, OUT_B_CLIP
 	nop                                     	iadd vi14, vi00, vi12
-	nop                                     	ibeq vi06, vi00, L5DD5B0_0027
-	nop                                     	iaddiu vi15, vi00, 0x5b1
-	nop                                     	b L5DD5B0_0027
-	nop                                     	iaddiu vi15, vi00, 0x493
-L5DD5B0_0018:
-	nop                                     	iaddiu vi13, vi00, 0x1e1
+	nop                                     	ibeq vi06, vi00, carfx_store_transform
+	nop                                     	iaddiu vi15, vi00, 0x5b1                	; lists: carfx_glist
+	nop                                     	b carfx_store_transform
+	nop                                     	iaddiu vi15, vi00, 0x493                	; carfx_clist
+carfx_clip_strip_setup:
+	nop                                     	iaddiu vi13, vi00, OUT_B_CLIP
 	nop                                     	iadd vi14, vi00, vi12
-	nop                                     	ibeq vi06, vi00, L5DD5B0_0027
-	nop                                     	iaddiu vi15, vi00, 0x442
-	nop                                     	b L5DD5B0_0027
-	nop                                     	iaddiu vi15, vi00, 0x311
-L5DD5B0_001E:
+	nop                                     	ibeq vi06, vi00, carfx_store_transform
+	nop                                     	iaddiu vi15, vi00, 0x442                	; carfx_gstrip
+	nop                                     	b carfx_store_transform
+	nop                                     	iaddiu vi15, vi00, 0x311                	; carfx_cstrip
+carfx_noclip_setup:
 	mul.xy vf28xy, vf28xy, vf05xy           	iaddiu vi04, vi00, 1
 	mul.xy vf29xy, vf29xy, vf05xy           	iand vi04, vi02, vi04
-	mul.xy vf30xy, vf30xy, vf05xy           	iaddiu vi12, vi00, 0x180
-	mul.xyz vf31xyz, vf31xyz, vf05xyz       	iaddiu vi13, vi00, 0x228
-	add.xy vf02xy, vf02xy, vf03xy           	ibeq vi04, vi00, L5DD5B0_0026
+	mul.xy vf30xy, vf30xy, vf05xy           	iaddiu vi12, vi00, OUT_A
+	mul.xyz vf31xyz, vf31xyz, vf05xyz       	iaddiu vi13, vi00, OUT_B
+	add.xy vf02xy, vf02xy, vf03xy           	ibeq vi04, vi00, carfx_noclip_nofog
 	nop                                     	iadd vi14, vi00, vi12
-	nop                                     	b L5DD5B0_0027
-	nop                                     	iaddiu vi15, vi00, 0x2cc
-L5DD5B0_0026:
-	nop                                     	iaddiu vi15, vi00, 0x288
-L5DD5B0_0027:
-	nop                                     	isw.y vi15, 1023(vi00)y
+	nop                                     	b carfx_store_transform
+	nop                                     	iaddiu vi15, vi00, 0x2cc                	; carfx_fog
+carfx_noclip_nofog:
+	nop                                     	iaddiu vi15, vi00, 0x288                	; carfx_noclip
+carfx_store_transform:
+	nop                                     	isw.y vi15, VU1_SWITCH(vi00)y
+	; a batch: ITOP vertices of 4 qwords from TOPS (vi01); vi10 = the end, vi11 = the end rounded up to 16
+carfx_batch:
 	nop                                     	xtop vi01
 	nop                                     	xitop vi09
 	nop                                     	iadd vi10, vi09, vi09
@@ -74,14 +142,17 @@ L5DD5B0_0027:
 	nop                                     	iadd vi10, vi10, vi09
 	nop                                     	iaddiu vi08, vi00, 0x7ff0
 	nop                                     	iaddiu vi11, vi10, 12
-	nop                                     	ilw.y vi15, 1023(vi00)y
+	nop                                     	ilw.y vi15, VU1_SWITCH(vi00)y
 	nop                                     	iand vi11, vi11, vi08
 	nop                                     	iadd vi10, vi01, vi10
 	nop                                     	iadd vi11, vi01, vi11
-	nop                                     	isw.x vi06, 1012(vi00)x
-	nop                                     	isw.y vi07, 1012(vi00)y
-	nop                                     	isw.z vi08, 1012(vi00)z
-	nop                                     	isw.w vi09, 1012(vi00)w
+	nop                                     	isw.x vi06, REG_SAVE(vi00)x             	; vi06-vi09 kept over the skinning
+	nop                                     	isw.y vi07, REG_SAVE(vi00)y
+	nop                                     	isw.z vi08, REG_SAVE(vi00)z
+	nop                                     	isw.w vi09, REG_SAVE(vi00)w
+	; unpack and skin the vertices in place: position (V4-16, /1024) and normal (V4-8, /128) through the
+	; weighted sum of four bone matrices (BONE_MATRICES; the weights in +3, each one's low bits the bone's
+	; matrix offset, presumably (bone + 1) * 4), texture coordinates (/4096), the colour set to (0, 0, 0, 255)
 	nop[i]                                  	loi 255.0
 	nop                                     	iadd vi02, vi00, vi01
 	muli[i].xyzw vf01xyzw, vf00xyzw, i      	loi 0.0009765625
@@ -97,23 +168,23 @@ L5DD5B0_0027:
 	itof0.xyz vf09xyz, vf09xyz              	ilw.z vi06, 0(vi02)z
 	itof0.xy vf07xy, vf07xy                 	ilw.w vi07, 0(vi02)w
 	itof0.xyz vf06xyz, vf06xyz              	lqi.xyzw vf08xyzw, (vi02++)
-	nop                                     	lq.xyz vf11xyz, 719(vi04)
-	mulx.xyz vf09xyz, vf09xyz, vf03x        	lq.xyz vf12xyz, 719(vi05)
-	muly.xy vf07xy, vf07xy, vf04y           	lq.xyz vf13xyz, 719(vi06)
-	mulz.xyz vf10xyz, vf06xyz, vf05z        	lq.xyz vf14xyz, 719(vi07)
-L5DD5B0_004A:
-	nop                                     	lq.xyzw vf17xyzw, 716(vi04)
-	nop                                     	lq.xyzw vf16xyzw, 716(vi05)
-	mulax.xyz accxyz, vf11xyz, vf08x        	lq.xyzw vf15xyzw, 717(vi04)
-	madday.xyz accxyz, vf12xyz, vf08y       	lq.xyzw vf19xyzw, 716(vi06)
-	maddaz.xyz accxyz, vf13xyz, vf08z       	lq.xyzw vf12xyzw, 717(vi05)
-	maddw.xyz vf13xyz, vf14xyz, vf08w       	lq.xyzw vf14xyzw, 716(vi07)
-	mulax.xyzw accxyzw, vf17xyzw, vf08x     	lq.xyzw vf11xyzw, 718(vi04)
-	madday.xyzw accxyzw, vf16xyzw, vf08y    	lq.xyzw vf18xyzw, 717(vi06)
-	maddaz.xyzw accxyzw, vf19xyzw, vf08z    	lq.xyzw vf16xyzw, 718(vi05)
-	maddw.xyzw vf14xyzw, vf14xyzw, vf08w    	lq.xyzw vf19xyzw, 717(vi07)
-	mulax.xyzw accxyzw, vf15xyzw, vf08x     	lq.xyzw vf17xyzw, 718(vi06)
-	madday.xyzw accxyzw, vf12xyzw, vf08y    	lq.xyzw vf15xyzw, 718(vi07)
+	nop                                     	lq.xyz vf11xyz, BONE_MATRICES-1(vi04)
+	mulx.xyz vf09xyz, vf09xyz, vf03x        	lq.xyz vf12xyz, BONE_MATRICES-1(vi05)
+	muly.xy vf07xy, vf07xy, vf04y           	lq.xyz vf13xyz, BONE_MATRICES-1(vi06)
+	mulz.xyz vf10xyz, vf06xyz, vf05z        	lq.xyz vf14xyz, BONE_MATRICES-1(vi07)
+carfx_skin_loop:
+	nop                                     	lq.xyzw vf17xyzw, BONE_MATRICES-4(vi04)
+	nop                                     	lq.xyzw vf16xyzw, BONE_MATRICES-4(vi05)
+	mulax.xyz accxyz, vf11xyz, vf08x        	lq.xyzw vf15xyzw, BONE_MATRICES-3(vi04)
+	madday.xyz accxyz, vf12xyz, vf08y       	lq.xyzw vf19xyzw, BONE_MATRICES-4(vi06)
+	maddaz.xyz accxyz, vf13xyz, vf08z       	lq.xyzw vf12xyzw, BONE_MATRICES-3(vi05)
+	maddw.xyz vf13xyz, vf14xyz, vf08w       	lq.xyzw vf14xyzw, BONE_MATRICES-4(vi07)
+	mulax.xyzw accxyzw, vf17xyzw, vf08x     	lq.xyzw vf11xyzw, BONE_MATRICES-2(vi04)
+	madday.xyzw accxyzw, vf16xyzw, vf08y    	lq.xyzw vf18xyzw, BONE_MATRICES-3(vi06)
+	maddaz.xyzw accxyzw, vf19xyzw, vf08z    	lq.xyzw vf16xyzw, BONE_MATRICES-2(vi05)
+	maddw.xyzw vf14xyzw, vf14xyzw, vf08w    	lq.xyzw vf19xyzw, BONE_MATRICES-3(vi07)
+	mulax.xyzw accxyzw, vf15xyzw, vf08x     	lq.xyzw vf17xyzw, BONE_MATRICES-2(vi06)
+	madday.xyzw accxyzw, vf12xyzw, vf08y    	lq.xyzw vf15xyzw, BONE_MATRICES-2(vi07)
 	maddaz.xyzw accxyzw, vf18xyzw, vf08z    	move.w vf09w, vf06w
 	maddw.xyzw vf12xyzw, vf19xyzw, vf08w    	sq.xyzw vf07xyzw, 1(vi03)
 	mulax.xyzw accxyzw, vf11xyzw, vf08x     	lq.w vf06w, 0(vi02)
@@ -124,57 +195,60 @@ L5DD5B0_004A:
 	maddax.xyz accxyz, vf14xyz, vf09x       	ilw.w vi07, 0(vi02)w
 	madday.xyz accxyz, vf12xyz, vf09y       	ilw.y vi05, 0(vi02)y
 	maddz.xyz vf09xyz, vf11xyz, vf09z       	ilw.x vi04, 0(vi02)x
-	mulax.xyzw accxyzw, vf14xyzw, vf10x     	lq.xyz vf13xyz, 719(vi06)
-	madday.xyzw accxyzw, vf12xyzw, vf10y    	lq.xyz vf14xyz, 719(vi07)
-	maddz.xyzw vf15xyzw, vf11xyzw, vf10z    	lq.xyz vf12xyz, 719(vi05)
+	mulax.xyzw accxyzw, vf14xyzw, vf10x     	lq.xyz vf13xyz, BONE_MATRICES-1(vi06)
+	madday.xyzw accxyzw, vf12xyzw, vf10y    	lq.xyz vf14xyz, BONE_MATRICES-1(vi07)
+	maddz.xyzw vf15xyzw, vf11xyzw, vf10z    	lq.xyz vf12xyz, BONE_MATRICES-1(vi05)
 	itof0.xyz vf09xyz, vf06xyz              	sq.xyzw vf09xyzw, 0(vi03)
-	itof0.xy vf07xy, vf07xy                 	lq.xyz vf11xyz, 719(vi04)
+	itof0.xy vf07xy, vf07xy                 	lq.xyz vf11xyz, BONE_MATRICES-1(vi04)
 	itof0.xyz vf10xyz, vf08xyz              	sq.xyzw vf01xyzw, 2(vi03)
 	nop                                     	iaddiu vi03, vi03, 4
 	mulx.xyz vf09xyz, vf09xyz, vf03x        	lqi.xyzw vf08xyzw, (vi02++)
-	muly.xy vf07xy, vf07xy, vf04y           	ibne vi03, vi10, L5DD5B0_004A
+	muly.xy vf07xy, vf07xy, vf04y           	ibne vi03, vi10, carfx_skin_loop
 	mulz.xyz vf10xyz, vf10xyz, vf05z        	sq.xyzw vf15xyzw, -1(vi03)
-	nop                                     	ilw.x vi06, 1012(vi00)x
-	nop                                     	ilw.y vi07, 1012(vi00)y
-	nop                                     	ilw.z vi08, 1012(vi00)z
-	nop                                     	ilw.w vi09, 1012(vi00)w
+	nop                                     	ilw.x vi06, REG_SAVE(vi00)x
+	nop                                     	ilw.y vi07, REG_SAVE(vi00)y
+	nop                                     	ilw.z vi08, REG_SAVE(vi00)z
+	nop                                     	ilw.w vi09, REG_SAVE(vi00)w
+	; lighting, as vu_005CE630's in VehiclePipelinePS2.dsm: each light of the list at VU1_LIGHTS adds to the colour
 	sub.w vf15w, vf00w, vf00w               	move.yz vf27yz, vf00yz
-	nop                                     	lq.xyzw vf03xyzw, 1020(vi00)
-	addx.w vf25w, vf00w, vf00x              	ilw.w vi03, 980(vi00)w
+	nop                                     	lq.xyzw vf03xyzw, VU1_SURF_PROPS(vi00)
+	addx.w vf25w, vf00w, vf00x              	ilw.w vi03, VU1_LIGHTS(vi00)w
 	addw[i].xyz vf25xyz, vf00xyz, vf00w     	loi 0.0078125
-	nop                                     	lq.xyzw vf08xyzw, 976(vi00)
-	addx.w vf24w, vf03w, vf00x              	lq.xyzw vf09xyzw, 977(vi00)
-	subw.w vf27w, vf00w, vf03w              	ibeq vi03, vi00, L5DD5B0_01F8
-	addw.x vf27x, vf00x, vf03w              	iaddiu vi04, vi00, 1
-	nop                                     	lq.xyzw vf10xyzw, 978(vi00)
+	nop                                     	lq.xyzw vf08xyzw, VU1_LIGHT_MATRIX(vi00)
+	addx.w vf24w, vf03w, vf00x              	lq.xyzw vf09xyzw, VU1_LIGHT_MATRIX+1(vi00)
+	subw.w vf27w, vf00w, vf03w              	ibeq vi03, vi00, carfx_cull
+	addw.x vf27x, vf00x, vf03w              	iaddiu vi04, vi00, LIGHT_DIRECTIONAL
+	nop                                     	lq.xyzw vf10xyzw, VU1_LIGHT_MATRIX+2(vi00)
 	nop                                     	fmand vi03, vi04
-	mulw.xyz vf08xyz, vf08xyz, vf08w        	iaddiu vi05, vi00, 2
-	mulw.xyz vf09xyz, vf09xyz, vf08w        	iaddiu vi02, vi00, 0x3d3
+	mulw.xyz vf08xyz, vf08xyz, vf08w        	iaddiu vi05, vi00, LIGHT_AMBIENT
+	mulw.xyz vf09xyz, vf09xyz, vf08w        	iaddiu vi02, vi00, VU1_LIGHT_MATRIX+3   	; the matrix's last row, then the lights
 	mulw.xyz vf10xyz, vf10xyz, vf08w        	nop
 	muli.xyzw vf26xyzw, vf27xyzw, i         	lqi.xyzw vf11xyzw, (vi02++)
-L5DD5B0_007C:
+	; the light's type (.w): 1 directional, 2 ambient, 0x80 point, 0x81 spot, 0x82 soft spot; 0 ends the list
+carfx_light_loop:
 	nop                                     	ilw.w vi03, 0(vi02)w
 	nop                                     	lq.xyzw vf05xyzw, 1(vi02)
 	nop                                     	lq.xyzw vf06xyzw, 2(vi02)
 	nop                                     	lq.xyzw vf04xyzw, 0(vi02)
-	nop                                     	ibeq vi03, vi05, L5DD5B0_00C1
-	mulax.xyz accxyz, vf08xyz, vf05x        	iaddiu vi06, vi00, 0x80
-	madday.xyz accxyz, vf09xyz, vf05y       	ibeq vi03, vi04, L5DD5B0_009D
-	maddz.xyz vf07xyz, vf10xyz, vf05z       	iaddiu vi07, vi00, 0x81
-	maddaz.xyz accxyz, vf10xyz, vf05z       	ibeq vi03, vi06, L5DD5B0_00D2
-	maddw.xyz vf05xyz, vf11xyz, vf00w       	iaddiu vi06, vi00, 0x82
-	nop                                     	ibeq vi03, vi07, L5DD5B0_0124
+	nop                                     	ibeq vi03, vi05, carfx_light_ambient
+	mulax.xyz accxyz, vf08xyz, vf05x        	iaddiu vi06, vi00, LIGHT_POINT
+	madday.xyz accxyz, vf09xyz, vf05y       	ibeq vi03, vi04, carfx_light_directional
+	maddz.xyz vf07xyz, vf10xyz, vf05z       	iaddiu vi07, vi00, LIGHT_SPOT
+	maddaz.xyz accxyz, vf10xyz, vf05z       	ibeq vi03, vi06, carfx_light_point
+	maddw.xyz vf05xyz, vf11xyz, vf00w       	iaddiu vi06, vi00, LIGHT_SOFTSPOT
+	nop                                     	ibeq vi03, vi07, carfx_light_spot
 	nop[i]                                  	loi 255.0
-	nop                                     	ibeq vi03, vi06, L5DD5B0_0187
+	nop                                     	ibeq vi03, vi06, carfx_light_softspot
+	; the end of the list: clamp the colours to 255 and scale them by VU1_COLOUR_SCALE
 	nop                                     	lq.xyzw vf12xyzw, 2(vi01)
 	nop                                     	lq.xyzw vf13xyzw, 6(vi01)
 	nop                                     	lq.xyzw vf14xyzw, 10(vi01)
 	nop                                     	lq.xyzw vf15xyzw, 14(vi01)
-	minii.xyzw vf16xyzw, vf12xyzw, i        	lq.xyzw vf20xyzw, 1019(vi00)
+	minii.xyzw vf16xyzw, vf12xyzw, i        	lq.xyzw vf20xyzw, VU1_COLOUR_SCALE(vi00)
 	minii.xyzw vf17xyzw, vf13xyzw, i        	iaddiu vi03, vi01, 0x10
 	minii.xyzw vf18xyzw, vf14xyzw, i        	nop
 	minii.xyzw vf19xyzw, vf15xyzw, i        	nop
-L5DD5B0_0091:
+carfx_colour_scale_loop:
 	mul.xyzw vf16xyzw, vf16xyzw, vf20xyzw   	lq.xyzw vf12xyzw, 2(vi03)
 	mul.xyzw vf17xyzw, vf17xyzw, vf20xyzw   	lq.xyzw vf13xyzw, 6(vi03)
 	mul.xyzw vf18xyzw, vf18xyzw, vf20xyzw   	lq.xyzw vf14xyzw, 10(vi03)
@@ -183,11 +257,12 @@ L5DD5B0_0091:
 	nop                                     	sq.xyzw vf17xyzw, -10(vi03)
 	minii.xyzw vf16xyzw, vf12xyzw, i        	sq.xyzw vf18xyzw, -6(vi03)
 	minii.xyzw vf17xyzw, vf13xyzw, i        	sq.xyzw vf19xyzw, -2(vi03)
-	minii.xyzw vf18xyzw, vf14xyzw, i        	ibne vi03, vi11, L5DD5B0_0091
+	minii.xyzw vf18xyzw, vf14xyzw, i        	ibne vi03, vi11, carfx_colour_scale_loop
 	minii.xyzw vf19xyzw, vf15xyzw, i        	iaddiu vi03, vi03, 0x10
-	nop                                     	b L5DD5B0_01F8
+	nop                                     	b carfx_cull
 	nop                                     	nop
-L5DD5B0_009D:
+	; directional
+carfx_light_directional:
 	sub.xyz vf07xyz, vf00xyz, vf07xyz       	lq.xyz vf12xyz, 3(vi01)
 	mulz.xyz vf04xyz, vf04xyz, vf03z        	lq.xyz vf13xyz, 7(vi01)
 	nop                                     	lq.xyz vf14xyz, 11(vi01)
@@ -200,7 +275,7 @@ L5DD5B0_009D:
 	addx.y vf13y, vf13y, vf13x              	nop
 	addy.z vf14z, vf14z, vf14y              	iaddiu vi03, vi01, 0
 	addz.y vf15y, vf15y, vf15z              	mr32.xyzw vf26xyzw, vf15xyzw
-L5DD5B0_00A9:
+carfx_directional_loop:
 	addy.x vf24x, vf12x, vf12y              	lq.xyz vf12xyz, 19(vi03)
 	addz.y vf24y, vf13y, vf13z              	lq.xyz vf13xyz, 23(vi03)
 	addx.z vf24z, vf14z, vf14x              	lq.xyz vf14xyz, 27(vi03)
@@ -221,17 +296,18 @@ L5DD5B0_00A9:
 	maddw.xyz vf23xyz, vf04xyz, vf24w       	sq.xyz vf21xyz, -10(vi03)
 	addz.x vf12x, vf12x, vf12z              	nop
 	addx.y vf13y, vf13y, vf13x              	sq.xyz vf22xyz, -6(vi03)
-	addy.z vf14z, vf14z, vf14y              	ibne vi03, vi11, L5DD5B0_00A9
+	addy.z vf14z, vf14z, vf14y              	ibne vi03, vi11, carfx_directional_loop
 	addz.y vf15y, vf15y, vf15z              	sq.xyz vf23xyz, -2(vi03)
-	nop                                     	b L5DD5B0_007C
+	nop                                     	b carfx_light_loop
 	nop                                     	iaddiu vi02, vi02, 2
-L5DD5B0_00C1:
+	; ambient
+carfx_light_ambient:
 	mulx.xyz vf04xyz, vf04xyz, vf03x        	lq.xyz vf12xyz, 2(vi01)
 	nop                                     	lq.xyz vf13xyz, 6(vi01)
 	nop                                     	lq.xyz vf14xyz, 10(vi01)
 	nop                                     	lq.xyz vf15xyz, 14(vi01)
 	nop                                     	iaddiu vi03, vi01, 0x10
-L5DD5B0_00C6:
+carfx_ambient_loop:
 	add.xyz vf16xyz, vf12xyz, vf04xyz       	lq.xyz vf12xyz, 2(vi03)
 	add.xyz vf17xyz, vf13xyz, vf04xyz       	lq.xyz vf13xyz, 6(vi03)
 	add.xyz vf18xyz, vf14xyz, vf04xyz       	lq.xyz vf14xyz, 10(vi03)
@@ -240,11 +316,12 @@ L5DD5B0_00C6:
 	nop                                     	sq.xyz vf17xyz, -10(vi03)
 	nop                                     	sq.xyz vf18xyz, -6(vi03)
 	nop                                     	sq.xyz vf19xyz, -2(vi03)
-	nop                                     	ibne vi03, vi11, L5DD5B0_00C6
+	nop                                     	ibne vi03, vi11, carfx_ambient_loop
 	nop                                     	iaddiu vi03, vi03, 0x10
-	nop                                     	b L5DD5B0_007C
+	nop                                     	b carfx_light_loop
 	nop                                     	iaddiu vi02, vi02, 1
-L5DD5B0_00D2:
+	; point
+carfx_light_point:
 	mul.w vf05w, vf05w, vf08w               	lq.xyz vf20xyz, 0(vi01)
 	mulz.xyz vf04xyz, vf04xyz, vf03z        	lq.xyz vf21xyz, 4(vi01)
 	sub.w vf04w, vf04w, vf04w               	lq.xyz vf22xyz, 8(vi01)
@@ -273,7 +350,7 @@ L5DD5B0_00D2:
 	addaz.x accx, vf13x, vf13z              	nop
 	maddy.x vf13x, vf25x, vf13y             	nop
 	mulaw.xyz accxyz, vf12xyz, vf04w        	waitq
-L5DD5B0_00EE:
+carfx_point_loop:
 	maddq.xyz vf12xyz, vf12xyz, q           	rsqrt q, vf00w, vf27x
 	maxx.x vf13x, vf13x, vf00x              	nop
 	mul.xyz vf24xyz, vf22xyz, vf22xyz       	nop
@@ -285,7 +362,7 @@ L5DD5B0_00EE:
 	add.xyz vf16xyz, vf16xyz, vf12xyz       	lq.xyz vf15xyz, 15(vi03)
 	addaz.x accx, vf14x, vf14z              	iaddiu vi03, vi03, 4
 	maddy.x vf14x, vf25x, vf14y             	nop
-	sub.xyz vf23xyz, vf05xyz, vf23xyz       	ibeq vi03, vi10, L5DD5B0_0122
+	sub.xyz vf23xyz, vf05xyz, vf23xyz       	ibeq vi03, vi10, carfx_point_done
 	mulaw.xyz accxyz, vf13xyz, vf04w        	sq.xyz vf16xyz, -2(vi03)
 	maddq.xyz vf13xyz, vf13xyz, q           	rsqrt q, vf00w, vf24x
 	maxx.x vf14x, vf14x, vf00x              	nop
@@ -298,7 +375,7 @@ L5DD5B0_00EE:
 	add.xyz vf17xyz, vf17xyz, vf13xyz       	lq.xyz vf12xyz, 15(vi03)
 	addaz.x accx, vf15x, vf15z              	iaddiu vi03, vi03, 4
 	maddy.x vf15x, vf25x, vf15y             	nop
-	sub.xyz vf20xyz, vf05xyz, vf20xyz       	ibeq vi03, vi10, L5DD5B0_0122
+	sub.xyz vf20xyz, vf05xyz, vf20xyz       	ibeq vi03, vi10, carfx_point_done
 	mulaw.xyz accxyz, vf14xyz, vf04w        	sq.xyz vf17xyz, -2(vi03)
 	maddq.xyz vf14xyz, vf14xyz, q           	rsqrt q, vf00w, vf07x
 	maxx.x vf15x, vf15x, vf00x              	nop
@@ -311,7 +388,7 @@ L5DD5B0_00EE:
 	add.xyz vf18xyz, vf18xyz, vf14xyz       	lq.xyz vf13xyz, 15(vi03)
 	addaz.x accx, vf12x, vf12z              	iaddiu vi03, vi03, 4
 	maddy.x vf12x, vf25x, vf12y             	nop
-	sub.xyz vf21xyz, vf05xyz, vf21xyz       	ibeq vi03, vi10, L5DD5B0_0122
+	sub.xyz vf21xyz, vf05xyz, vf21xyz       	ibeq vi03, vi10, carfx_point_done
 	mulaw.xyz accxyz, vf15xyz, vf04w        	sq.xyz vf18xyz, -2(vi03)
 	maddq.xyz vf15xyz, vf15xyz, q           	rsqrt q, vf00w, vf26x
 	maxx.x vf12x, vf12x, vf00x              	nop
@@ -324,12 +401,13 @@ L5DD5B0_00EE:
 	add.xyz vf19xyz, vf19xyz, vf15xyz       	lq.xyz vf14xyz, 15(vi03)
 	addaz.x accx, vf13x, vf13z              	iaddiu vi03, vi03, 4
 	maddy.x vf13x, vf25x, vf13y             	nop
-	sub.xyz vf22xyz, vf05xyz, vf22xyz       	ibne vi03, vi10, L5DD5B0_00EE
+	sub.xyz vf22xyz, vf05xyz, vf22xyz       	ibne vi03, vi10, carfx_point_loop
 	mulaw.xyz accxyz, vf12xyz, vf04w        	sq.xyz vf19xyz, -2(vi03)
-L5DD5B0_0122:
-	nop                                     	b L5DD5B0_007C
+carfx_point_done:
+	nop                                     	b carfx_light_loop
 	nop                                     	iaddiu vi02, vi02, 2
-L5DD5B0_0124:
+	; spot
+carfx_light_spot:
 	mul.w vf05w, vf05w, vf08w               	lq.xyz vf20xyz, 0(vi01)
 	mulax.xyz accxyz, vf08xyz, vf06x        	lq.xyz vf21xyz, 4(vi01)
 	madday.xyz accxyz, vf09xyz, vf06y       	lq.xyz vf12xyz, 3(vi01)
@@ -355,7 +433,7 @@ L5DD5B0_0124:
 	addaz.x accx, vf27x, vf27z              	nop
 	maddy.x vf27x, vf25x, vf27y             	nop
 	mulx.xyz vf12xyz, vf04xyz, vf12x        	nop
-L5DD5B0_013D:
+carfx_spot_loop:
 	addaz.x accx, vf13x, vf13z              	nop
 	maddy.x vf13x, vf25x, vf13y             	waitq
 	mulq.x vf20x, vf20x, q                  	rsqrt q, vf00w, vf27x
@@ -367,13 +445,13 @@ L5DD5B0_013D:
 	maxx.xyz vf12xyz, vf12xyz, vf00x        	lq.xyz vf16xyz, 2(vi03)
 	addaz.x accx, vf21x, vf21z              	iaddiu vi06, vi00, 0x10
 	maddy.x vf21x, vf25x, vf21y             	fmand vi07, vi06
-	mul.xyz vf24xyz, vf22xyz, vf22xyz       	ibne vi07, vi00, L5DD5B0_014B
+	mul.xyz vf24xyz, vf22xyz, vf22xyz       	ibne vi07, vi00, carfx_spot_outside_1
 	mul.xyz vf14xyz, vf22xyz, vf14xyz       	nop
 	add.xyz vf16xyz, vf16xyz, vf12xyz       	nop
-L5DD5B0_014B:
+carfx_spot_outside_1:
 	mul.xyz vf22xyz, vf22xyz, vf06xyz       	iaddiu vi03, vi03, 4
 	mulx.xyz vf13xyz, vf04xyz, vf13x        	nop
-	addaz.x accx, vf24x, vf24z              	ibeq vi03, vi10, L5DD5B0_0185
+	addaz.x accx, vf24x, vf24z              	ibeq vi03, vi10, carfx_spot_done
 	maddy.x vf24x, vf25x, vf24y             	sq.xyz vf16xyz, -2(vi03)
 	addaz.x accx, vf14x, vf14z              	nop
 	maddy.x vf14x, vf25x, vf14y             	waitq
@@ -386,13 +464,13 @@ L5DD5B0_014B:
 	maxx.xyz vf13xyz, vf13xyz, vf00x        	lq.xyz vf17xyz, 2(vi03)
 	addaz.x accx, vf22x, vf22z              	iaddiu vi06, vi00, 0x10
 	maddy.x vf22x, vf25x, vf22y             	fmand vi07, vi06
-	mul.xyz vf07xyz, vf23xyz, vf23xyz       	ibne vi07, vi00, L5DD5B0_015D
+	mul.xyz vf07xyz, vf23xyz, vf23xyz       	ibne vi07, vi00, carfx_spot_outside_2
 	mul.xyz vf15xyz, vf23xyz, vf15xyz       	nop
 	add.xyz vf17xyz, vf17xyz, vf13xyz       	nop
-L5DD5B0_015D:
+carfx_spot_outside_2:
 	mul.xyz vf23xyz, vf23xyz, vf06xyz       	iaddiu vi03, vi03, 4
 	mulx.xyz vf14xyz, vf04xyz, vf14x        	nop
-	addaz.x accx, vf07x, vf07z              	ibeq vi03, vi10, L5DD5B0_0185
+	addaz.x accx, vf07x, vf07z              	ibeq vi03, vi10, carfx_spot_done
 	maddy.x vf07x, vf25x, vf07y             	sq.xyz vf17xyz, -2(vi03)
 	addaz.x accx, vf15x, vf15z              	nop
 	maddy.x vf15x, vf25x, vf15y             	waitq
@@ -405,13 +483,13 @@ L5DD5B0_015D:
 	maxx.xyz vf14xyz, vf14xyz, vf00x        	lq.xyz vf18xyz, 2(vi03)
 	addaz.x accx, vf23x, vf23z              	iaddiu vi06, vi00, 0x10
 	maddy.x vf23x, vf25x, vf23y             	fmand vi07, vi06
-	mul.xyz vf26xyz, vf20xyz, vf20xyz       	ibne vi07, vi00, L5DD5B0_016F
+	mul.xyz vf26xyz, vf20xyz, vf20xyz       	ibne vi07, vi00, carfx_spot_outside_3
 	mul.xyz vf12xyz, vf20xyz, vf12xyz       	nop
 	add.xyz vf18xyz, vf18xyz, vf14xyz       	nop
-L5DD5B0_016F:
+carfx_spot_outside_3:
 	mul.xyz vf20xyz, vf20xyz, vf06xyz       	iaddiu vi03, vi03, 4
 	mulx.xyz vf15xyz, vf04xyz, vf15x        	nop
-	addaz.x accx, vf26x, vf26z              	ibeq vi03, vi10, L5DD5B0_0185
+	addaz.x accx, vf26x, vf26z              	ibeq vi03, vi10, carfx_spot_done
 	maddy.x vf26x, vf25x, vf26y             	sq.xyz vf18xyz, -2(vi03)
 	addaz.x accx, vf12x, vf12z              	nop
 	maddy.x vf12x, vf25x, vf12y             	waitq
@@ -424,18 +502,19 @@ L5DD5B0_016F:
 	maxx.xyz vf15xyz, vf15xyz, vf00x        	lq.xyz vf19xyz, 2(vi03)
 	addaz.x accx, vf20x, vf20z              	iaddiu vi06, vi00, 0x10
 	maddy.x vf20x, vf25x, vf20y             	fmand vi07, vi06
-	mul.xyz vf27xyz, vf21xyz, vf21xyz       	ibne vi07, vi00, L5DD5B0_0181
+	mul.xyz vf27xyz, vf21xyz, vf21xyz       	ibne vi07, vi00, carfx_spot_outside_4
 	mul.xyz vf13xyz, vf21xyz, vf13xyz       	nop
 	add.xyz vf19xyz, vf19xyz, vf15xyz       	nop
-L5DD5B0_0181:
+carfx_spot_outside_4:
 	mul.xyz vf21xyz, vf21xyz, vf06xyz       	iaddiu vi03, vi03, 4
 	mulx.xyz vf12xyz, vf04xyz, vf12x        	nop
-	addaz.x accx, vf27x, vf27z              	ibne vi03, vi10, L5DD5B0_013D
+	addaz.x accx, vf27x, vf27z              	ibne vi03, vi10, carfx_spot_loop
 	maddy.x vf27x, vf25x, vf27y             	sq.xyz vf19xyz, -2(vi03)
-L5DD5B0_0185:
-	nop                                     	b L5DD5B0_007C
+carfx_spot_done:
+	nop                                     	b carfx_light_loop
 	nop                                     	iaddiu vi02, vi02, 3
-L5DD5B0_0187:
+	; soft spot
+carfx_light_softspot:
 	add.w vf07w, vf00w, vf06w               	lq.xyz vf20xyz, 0(vi01)
 	mul.w vf05w, vf05w, vf08w               	lq.xyz vf12xyz, 3(vi01)
 	mulax.xyz accxyz, vf08xyz, vf06x        	lq.xyz vf21xyz, 4(vi01)
@@ -463,7 +542,7 @@ L5DD5B0_0187:
 	mulx.xyz vf12xyz, vf04xyz, vf12x        	nop
 	addaz.x accx, vf27x, vf27z              	nop
 	maddy.x vf27x, vf25x, vf27y             	nop
-L5DD5B0_01A2:
+carfx_softspot_loop:
 	addaz.x accx, vf13x, vf13z              	nop
 	maddy.x vf13x, vf25x, vf13y             	nop
 	addaz.x accx, vf21x, vf21z              	nop
@@ -483,7 +562,7 @@ L5DD5B0_01A2:
 	maddw.xyz vf16xyz, vf12xyz, vf20w       	nop
 	mul.xyz vf22xyz, vf22xyz, vf06xyz       	iaddiu vi03, vi03, 4
 	mulx.xyz vf13xyz, vf04xyz, vf13x        	nop
-	addaz.x accx, vf24x, vf24z              	ibeq vi03, vi10, L5DD5B0_01F6
+	addaz.x accx, vf24x, vf24z              	ibeq vi03, vi10, carfx_softspot_done
 	maddy.x vf24x, vf25x, vf24y             	sq.xyz vf16xyz, -2(vi03)
 	addaz.x accx, vf14x, vf14z              	nop
 	maddy.x vf14x, vf25x, vf14y             	nop
@@ -504,7 +583,7 @@ L5DD5B0_01A2:
 	maddw.xyz vf17xyz, vf13xyz, vf21w       	nop
 	mul.xyz vf23xyz, vf23xyz, vf06xyz       	iaddiu vi03, vi03, 4
 	mulx.xyz vf14xyz, vf04xyz, vf14x        	nop
-	addaz.x accx, vf07x, vf07z              	ibeq vi03, vi10, L5DD5B0_01F6
+	addaz.x accx, vf07x, vf07z              	ibeq vi03, vi10, carfx_softspot_done
 	maddy.x vf07x, vf25x, vf07y             	sq.xyz vf17xyz, -2(vi03)
 	addaz.x accx, vf15x, vf15z              	nop
 	maddy.x vf15x, vf25x, vf15y             	nop
@@ -525,7 +604,7 @@ L5DD5B0_01A2:
 	maddw.xyz vf18xyz, vf14xyz, vf22w       	nop
 	mul.xyz vf20xyz, vf20xyz, vf06xyz       	iaddiu vi03, vi03, 4
 	mulx.xyz vf15xyz, vf04xyz, vf15x        	nop
-	addaz.x accx, vf26x, vf26z              	ibeq vi03, vi10, L5DD5B0_01F6
+	addaz.x accx, vf26x, vf26z              	ibeq vi03, vi10, carfx_softspot_done
 	maddy.x vf26x, vf25x, vf26y             	sq.xyz vf18xyz, -2(vi03)
 	addaz.x accx, vf12x, vf12z              	nop
 	maddy.x vf12x, vf25x, vf12y             	nop
@@ -546,20 +625,23 @@ L5DD5B0_01A2:
 	maddw.xyz vf19xyz, vf15xyz, vf23w       	nop
 	mul.xyz vf21xyz, vf21xyz, vf06xyz       	iaddiu vi03, vi03, 4
 	mulx.xyz vf12xyz, vf04xyz, vf12x        	nop
-	addaz.x accx, vf27x, vf27z              	ibne vi03, vi10, L5DD5B0_01A2
+	addaz.x accx, vf27x, vf27z              	ibne vi03, vi10, carfx_softspot_loop
 	maddy.x vf27x, vf25x, vf27y             	sq.xyz vf19xyz, -2(vi03)
-L5DD5B0_01F6:
-	nop                                     	b L5DD5B0_007C
+carfx_softspot_done:
+	nop                                     	b carfx_light_loop
 	nop                                     	iaddiu vi02, vi02, 3
-L5DD5B0_01F8:
-	nop                                     	ilw.y vi15, 1023(vi00)y
-	nop                                     	ilw.x vi02, 1023(vi00)x
+	; back-face culling: each triangle's facing from the cross product of its screen-space edges; a culled
+	; triangle's last vertex gets ADC (0x8000 in its w); when every triangle is culled the batch ends
+	; (vi15 = carfx_batch_done). Lists here, strips at carfx_cull_strip
+carfx_cull:
+	nop                                     	ilw.y vi15, VU1_SWITCH(vi00)y
+	nop                                     	ilw.x vi02, VU1_SWITCH(vi00)x
 	nop                                     	iaddiu vi01, vi00, 4
 	nop                                     	xtop vi11
 	nop                                     	nop
 	nop                                     	iand vi01, vi01, vi02
 	nop                                     	nop
-	nop                                     	ibeq vi01, vi00, L5DD5B0_024E
+	nop                                     	ibeq vi01, vi00, carfx_cull_strip
 	nop                                     	nop
 	addw.z vf01z, vf00z, vf28w              	nop
 	max.xy vf01xy, vf28xy, vf28xy           	nop
@@ -597,7 +679,7 @@ L5DD5B0_01F8:
 	maddz.xyz vf09xyz, vf04xyz, vf12z       	iaddiu vi01, vi01, 1
 	addax.z accz, vf10z, vf10x              	iadd vi02, vi00, vi01
 	maddy.z vf00z, vf06z, vf10y             	iaddiu vi03, vi00, 0x20
-L5DD5B0_0225:
+carfx_cull_list_loop:
 	nop                                     	lq.xyz vf10xyz, 24(vi04)
 	opmula.xyz accxyz, vf09xyz, vf08xyz     	nop
 	opmsub.xyz vf08xyz, vf08xyz, vf09xyz    	nop
@@ -614,7 +696,7 @@ L5DD5B0_0225:
 	maddax.xyz accxyz, vf01xyz, vf12x       	iand vi02, vi02, vi05
 	madday.xyz accxyz, vf03xyz, vf12y       	iaddiu vi05, vi04, 12
 	maddz.xyz vf12xyz, vf04xyz, vf12z       	isw.w vi06, 4(vi04)w
-	addax.z accz, vf07z, vf07x              	ibeq vi05, vi10, L5DD5B0_0249
+	addax.z accz, vf07z, vf07x              	ibeq vi05, vi10, carfx_cull_list_done
 	maddy.z vf00z, vf06z, vf07y             	isw.w vi06, 8(vi04)w
 	nop                                     	lq.xyz vf07xyz, 24(vi05)
 	opmula.xyz accxyz, vf12xyz, vf11xyz     	nop
@@ -632,16 +714,17 @@ L5DD5B0_0225:
 	maddax.xyz accxyz, vf01xyz, vf09x       	iand vi02, vi02, vi04
 	madday.xyz accxyz, vf03xyz, vf09y       	iaddiu vi04, vi05, 12
 	maddz.xyz vf09xyz, vf04xyz, vf09z       	isw.w vi06, 4(vi05)w
-	addax.z accz, vf10z, vf10x              	ibne vi04, vi10, L5DD5B0_0225
+	addax.z accz, vf10z, vf10x              	ibne vi04, vi10, carfx_cull_list_loop
 	maddy.z vf00z, vf06z, vf10y             	isw.w vi06, 8(vi05)w
-L5DD5B0_0249:
-	nop                                     	ibeq vi02, vi00, L5DD5B0_024C
+carfx_cull_list_done:
+	nop                                     	ibeq vi02, vi00, carfx_cull_list_transform
 	nop                                     	nop
-	nop                                     	iaddiu vi15, vi00, 0x5e5
-L5DD5B0_024C:
+	nop                                     	iaddiu vi15, vi00, 0x5e5                	; carfx_batch_done
+	; on to the transform back end (vi15), with vi11 = the input again
+carfx_cull_list_transform:
 	nop                                     	jr vi15
 	nop                                     	xtop vi11
-L5DD5B0_024E:
+carfx_cull_strip:
 	addw.z vf01z, vf00z, vf28w              	nop
 	addw.xy vf05xy, vf31xy, vf00w           	iadd vi01, vi00, vi11
 	addw.z vf05z, vf00z, vf31w              	move.xy vf03xy, vf29xy
@@ -671,7 +754,7 @@ L5DD5B0_024E:
 	nop                                     	iaddiu vi01, vi01, 1
 	addax.z accz, vf10z, vf10x              	iadd vi02, vi00, vi01
 	maddy.z vf00z, vf06z, vf10y             	iaddiu vi03, vi00, 0x20
-L5DD5B0_026B:
+carfx_cull_strip_loop:
 	max.xyz vf10xyz, vf08xyz, vf08xyz       	move.xyz vf11xyz, vf09xyz
 	opmula.xyz accxyz, vf10xyz, vf11xyz     	lq.xyz vf12xyz, 8(vi04)
 	opmsub.xyz vf08xyz, vf11xyz, vf10xyz    	iaddiu vi07, vi04, 4
@@ -682,7 +765,7 @@ L5DD5B0_026B:
 	madday.xyz accxyz, vf03xyz, vf12y       	ior vi05, vi05, vi06
 	maddz.xyz vf12xyz, vf04xyz, vf12z       	isw.w vi05, 0(vi04)w
 	nop                                     	iand vi02, vi02, vi06
-	addax.z accz, vf07z, vf07x              	ibeq vi07, vi10, L5DD5B0_0283
+	addax.z accz, vf07z, vf07x              	ibeq vi07, vi10, carfx_cull_strip_done
 	maddy.z vf00z, vf06z, vf07y             	ilw.w vi06, 4(vi04)w
 	max.xyz vf07xyz, vf11xyz, vf11xyz       	move.xyz vf08xyz, vf12xyz
 	opmula.xyz accxyz, vf08xyz, vf07xyz     	lq.xyz vf09xyz, 8(vi07)
@@ -694,17 +777,20 @@ L5DD5B0_026B:
 	madday.xyz accxyz, vf03xyz, vf09y       	ior vi06, vi06, vi05
 	maddz.xyz vf09xyz, vf04xyz, vf09z       	isw.w vi06, 0(vi07)w
 	nop                                     	iand vi02, vi02, vi05
-	addax.z accz, vf10z, vf10x              	ibne vi04, vi10, L5DD5B0_026B
+	addax.z accz, vf10z, vf10x              	ibne vi04, vi10, carfx_cull_strip_loop
 	maddy.z vf00z, vf06z, vf10y             	ilw.w vi05, 4(vi07)w
-L5DD5B0_0283:
-	nop                                     	ibeq vi02, vi00, L5DD5B0_0286
+carfx_cull_strip_done:
+	nop                                     	ibeq vi02, vi00, carfx_transform
 	nop                                     	nop
-	nop                                     	iaddiu vi15, vi00, 0x5e5
-L5DD5B0_0286:
+	nop                                     	iaddiu vi15, vi00, 0x5e5                	; carfx_batch_done
+	; on to the transform back end (vi15), with vi11 = the input again
+carfx_transform:
 	nop                                     	jr vi15
 	nop                                     	xtop vi11
-	nop                                     	lq.yzw vf01yzw, 1018(vi00)
-	nop                                     	iaddiu vi08, vi00, 0x4000
+	; unclipped, no fog: STQ, RGBA, XYZ2 (ADC from the input's w) for each vertex; kick the vertices
+carfx_noclip:
+	nop                                     	lq.yzw vf01yzw, VU1_GIF_TAG(vi00)
+	nop                                     	iaddiu vi08, vi00, GIF_EOP/2
 	nop                                     	iadd vi08, vi08, vi08
 	nop                                     	ior vi09, vi08, vi09
 	mulaw.xyzw accxyzw, vf31xyzw, vf00w     	lq.xyz vf09xyz, 0(vi11)
@@ -723,7 +809,7 @@ L5DD5B0_0286:
 	madday.xyw accxyw, vf29xyw, vf10y       	sq.yzw vf01yzw, 0(vi14)
 	maddz.xyzw vf10xyzw, vf30xyzw, vf10z    	iaddiu vi02, vi14, 1
 	mulaw.xyz accxyz, vf02xyz, vf00w        	sq.xyz vf11xyz, 0(vi02)
-L5DD5B0_029C:
+carfx_noclip_loop:
 	maddq.xyz vf08xyz, vf08xyz, q           	lq.xyz vf11xyz, 8(vi01)
 	mulq.xyz vf13xyz, vf03xyz, q            	div q, vf00w, vf10w
 	ftoi0.xyzw vf12xyzw, vf07xyzw           	lq.w vf08w, 0(vi01)
@@ -732,7 +818,7 @@ L5DD5B0_029C:
 	maddax.xyw accxyw, vf28xyw, vf11x       	sq.xyz vf13xyz, 0(vi02)
 	madday.xyw accxyw, vf29xyw, vf11y       	sq.xyzw vf12xyzw, 1(vi02)
 	maddz.xyzw vf12xyzw, vf30xyzw, vf11z    	lq.xyzw vf11xyzw, 10(vi01)
-	nop                                     	ibeq vi03, vi10, L5DD5B0_02C5
+	nop                                     	ibeq vi03, vi10, carfx_noclip_kick
 	mulaw.xyz accxyz, vf02xyz, vf00w        	sq.xyzw vf08xyzw, 2(vi02)
 	maddq.xyz vf07xyz, vf10xyz, q           	lq.xyz vf13xyz, 8(vi03)
 	mulq.xyz vf08xyz, vf04xyz, q            	div q, vf00w, vf12w
@@ -742,7 +828,7 @@ L5DD5B0_029C:
 	maddax.xyw accxyw, vf28xyw, vf13x       	sq.xyz vf08xyz, 3(vi02)
 	madday.xyw accxyw, vf29xyw, vf13y       	sq.xyzw vf14xyzw, 4(vi02)
 	maddz.xyzw vf14xyzw, vf30xyzw, vf13z    	lq.xyzw vf13xyzw, 10(vi03)
-	nop                                     	ibeq vi01, vi10, L5DD5B0_02C5
+	nop                                     	ibeq vi01, vi10, carfx_noclip_kick
 	mulaw.xyz accxyz, vf02xyz, vf00w        	sq.xyzw vf07xyzw, 5(vi02)
 	maddq.xyz vf09xyz, vf12xyz, q           	lq.xyz vf07xyz, 8(vi01)
 	mulq.xyz vf10xyz, vf05xyz, q            	div q, vf00w, vf14w
@@ -752,7 +838,7 @@ L5DD5B0_029C:
 	maddax.xyw accxyw, vf28xyw, vf07x       	sq.xyz vf10xyz, 6(vi02)
 	madday.xyw accxyw, vf29xyw, vf07y       	sq.xyzw vf08xyzw, 7(vi02)
 	maddz.xyzw vf08xyzw, vf30xyzw, vf07z    	lq.xyzw vf07xyzw, 10(vi01)
-	nop                                     	ibeq vi03, vi10, L5DD5B0_02C5
+	nop                                     	ibeq vi03, vi10, carfx_noclip_kick
 	mulaw.xyz accxyz, vf02xyz, vf00w        	sq.xyzw vf09xyzw, 8(vi02)
 	maddq.xyz vf11xyz, vf14xyz, q           	lq.xyz vf09xyz, 8(vi03)
 	mulq.xyz vf12xyz, vf06xyz, q            	div q, vf00w, vf08w
@@ -763,21 +849,23 @@ L5DD5B0_029C:
 	madday.xyw accxyw, vf29xyw, vf09y       	sq.xyzw vf10xyzw, 10(vi02)
 	maddz.xyzw vf10xyzw, vf30xyzw, vf09z    	lq.xyzw vf09xyzw, 10(vi03)
 	nop                                     	sq.xyzw vf11xyzw, 11(vi02)
-	nop                                     	ibne vi01, vi10, L5DD5B0_029C
+	nop                                     	ibne vi01, vi10, carfx_noclip_loop
 	mulaw.xyz accxyz, vf02xyz, vf00w        	iaddiu vi02, vi02, 12
-L5DD5B0_02C5:
+carfx_noclip_kick:
 	nop                                     	iaddiu vi07, vi10, 0
 	nop                                     	iadd vi15, vi00, vi12
 	nop                                     	iadd vi12, vi00, vi13
 	nop                                     	iadd vi13, vi00, vi15
 	nop                                     	xgkick vi14
-	nop                                     	b L5DD5B0_05E5
+	nop                                     	b carfx_batch_done
 	nop                                     	iadd vi14, vi00, vi12
-	nop                                     	lq.yzw vf01yzw, 1018(vi00)
-	nop                                     	iaddiu vi08, vi00, 0x4000
+	; unclipped with fog (XYZF2)
+carfx_fog:
+	nop                                     	lq.yzw vf01yzw, VU1_GIF_TAG(vi00)
+	nop                                     	iaddiu vi08, vi00, GIF_EOP/2
 	nop                                     	iadd vi08, vi08, vi08
 	nop                                     	ior vi09, vi08, vi09
-	max.xyz vf03xyz, vf31xyz, vf31xyz       	lq.zw vf07zw, 1014(vi00)
+	max.xyz vf03xyz, vf31xyz, vf31xyz       	lq.zw vf07zw, VU1_FOG(vi00)
 	max.xy vf04xy, vf28xy, vf28xy           	nop
 	max[i].xyz vf06xyz, vf30xyz, vf30xyz    	loi 255.0
 	mulai.w accw, vf00w, i                  	nop
@@ -803,15 +891,15 @@ L5DD5B0_02C5:
 	mini.w vf13w, vf13w, vf12w              	isw.x vi09, 0(vi14)x
 	mulq.xyz vf13xyz, vf13xyz, q            	mr32.z vf09z, vf00z
 	mulq.xyz vf14xyz, vf08xyz, q            	iaddiu vi04, vi14, 1
-L5DD5B0_02EA:
-	max.w vf07w, vf17w, vf10w               	ibne vi02, vi00, L5DD5B0_02EE
+carfx_fog_loop:
+	max.w vf07w, vf17w, vf10w               	ibne vi02, vi00, carfx_fog_adc_1
 	nop                                     	div q, vf07z, vf17w
-	sub.xyzw vf13xyzw, vf13xyzw, vf10xyzw   	b L5DD5B0_02F0
+	sub.xyzw vf13xyzw, vf13xyzw, vf10xyzw   	b carfx_fog_vertex_1
 	mulaw.xyzw accxyzw, vf03xyzw, vf00w     	sq.xyz vf14xyz, 0(vi04)
-L5DD5B0_02EE:
-	sub.xyzw vf13xyzw, vf13xyzw, vf11xyzw   	b L5DD5B0_02F0
+carfx_fog_adc_1:
+	sub.xyzw vf13xyzw, vf13xyzw, vf11xyzw   	b carfx_fog_vertex_1
 	mulaw.xyzw accxyzw, vf03xyzw, vf00w     	sq.xyz vf14xyz, 0(vi04)
-L5DD5B0_02F0:
+carfx_fog_vertex_1:
 	nop                                     	lq.xyz vf12xyz, 8(vi01)
 	ftoi4.xyzw vf20xyzw, vf13xyzw           	nop
 	mini.w vf14w, vf07w, vf12w              	ilw.w vi02, 8(vi01)w
@@ -819,16 +907,16 @@ L5DD5B0_02F0:
 	madday.xyw accxyw, vf05xyw, vf12y       	iaddiu vi05, vi01, 4
 	maddz.xyzw vf20xyzw, vf06xyzw, vf12z    	sq.xyzw vf20xyzw, 2(vi04)
 	ftoi0.xyzw vf18xyzw, vf16xyzw           	sq.xyzw vf15xyzw, 1(vi04)
-	mulq.xyz vf14xyz, vf17xyz, q            	ibeq vi05, vi10, L5DD5B0_0308
+	mulq.xyz vf14xyz, vf17xyz, q            	ibeq vi05, vi10, carfx_fog_kick
 	mulq.xyz vf12xyz, vf09xyz, q            	lq.xyzw vf19xyzw, 10(vi01)
-	max.w vf07w, vf20w, vf10w               	ibne vi03, vi00, L5DD5B0_02FD
+	max.w vf07w, vf20w, vf10w               	ibne vi03, vi00, carfx_fog_adc_2
 	nop                                     	div q, vf07z, vf20w
-	sub.xyzw vf21xyzw, vf14xyzw, vf10xyzw   	b L5DD5B0_02FF
+	sub.xyzw vf21xyzw, vf14xyzw, vf10xyzw   	b carfx_fog_vertex_2
 	mulaw.xyzw accxyzw, vf03xyzw, vf00w     	sq.xyz vf12xyz, 3(vi04)
-L5DD5B0_02FD:
-	sub.xyzw vf21xyzw, vf14xyzw, vf11xyzw   	b L5DD5B0_02FF
+carfx_fog_adc_2:
+	sub.xyzw vf21xyzw, vf14xyzw, vf11xyzw   	b carfx_fog_vertex_2
 	mulaw.xyzw accxyzw, vf03xyzw, vf00w     	sq.xyz vf12xyz, 3(vi04)
-L5DD5B0_02FF:
+carfx_fog_vertex_2:
 	nop                                     	lq.xyz vf17xyz, 8(vi05)
 	mini.w vf13w, vf07w, vf12w              	ilw.w vi03, 8(vi05)w
 	ftoi4.xyzw vf14xyzw, vf21xyzw           	lq.xy vf09xy, 9(vi05)
@@ -836,29 +924,30 @@ L5DD5B0_02FF:
 	madday.xyw accxyw, vf05xyw, vf17y       	sq.xyzw vf18xyzw, 4(vi04)
 	maddz.xyzw vf17xyzw, vf06xyzw, vf17z    	lq.xyzw vf16xyzw, 10(vi05)
 	ftoi0.xyzw vf15xyzw, vf19xyzw           	sq.xyzw vf14xyzw, 5(vi04)
-	mulq.xyz vf13xyz, vf20xyz, q            	ibne vi01, vi10, L5DD5B0_02EA
+	mulq.xyz vf13xyz, vf20xyz, q            	ibne vi01, vi10, carfx_fog_loop
 	mulq.xyz vf14xyz, vf08xyz, q            	iaddiu vi04, vi04, 6
-L5DD5B0_0308:
+carfx_fog_kick:
 	nop                                     	iaddiu vi07, vi10, 0
 	nop                                     	iadd vi15, vi00, vi12
 	nop                                     	iadd vi12, vi00, vi13
 	nop                                     	iadd vi13, vi00, vi15
 	nop                                     	xgkick vi14
-	nop                                     	b L5DD5B0_05E5
+	nop                                     	b carfx_batch_done
 	nop                                     	iadd vi14, vi00, vi12
-	nop                                     	b L5DD5B0_05E5
+	nop                                     	b carfx_batch_done
 	nop                                     	nop
-L5DD5B0_0311:
+	; strips clipped to the frame, as vu_005CE630's env_cstrip (VehiclePipelinePS2.dsm)
+carfx_cstrip:
 	sub.w vf23w, vf00w, vf00w               	fcset 0
 	sub.w vf25w, vf00w, vf00w               	iaddiu vi04, vi00, 0
-	sub.xzw vf17xzw, vf00xzw, vf00xzw       	lq.xyzw vf26xyzw, 1021(vi00)
+	sub.xzw vf17xzw, vf00xzw, vf00xzw       	lq.xyzw vf26xyzw, VU1_CLIP_X(vi00)
 	addw.y vf17y, vf00y, vf00w              	lq.xyzw vf03xyzw, 0(vi11)
-	addw.z vf19z, vf00z, vf00w              	lq.xyzw vf27xyzw, 1022(vi00)
+	addw.z vf19z, vf00z, vf00w              	lq.xyzw vf27xyzw, VU1_CLIP_Y(vi00)
 	sub.xyw vf19xyw, vf00xyw, vf00xyw       	lq.xyzw vf04xyzw, 4(vi11)
 	mulaw.xyzw accxyzw, vf31xyzw, vf00w     	lq.xyzw vf05xyzw, 8(vi11)
 	maddax.xyw accxyw, vf28xyw, vf03x       	mr32.x vf26x, vf26x
 	madday.xyw accxyw, vf29xyw, vf03y       	mr32.x vf24x, vf26x
-	maddz.xyzw vf03xyzw, vf30xyzw, vf03z    	lq.yz vf24yz, 1022(vi00)
+	maddz.xyzw vf03xyzw, vf30xyzw, vf03z    	lq.yz vf24yz, VU1_CLIP_Y(vi00)
 	mulaw.xyzw accxyzw, vf31xyzw, vf00w     	mr32.x vf27x, vf27x
 	maddax.xyw accxyw, vf28xyw, vf04x       	nop
 	madday.xyw accxyw, vf29xyw, vf04y       	nop
@@ -868,14 +957,14 @@ L5DD5B0_0311:
 	madday.xyw accxyw, vf29xyw, vf05y       	move.xyzw vf16xyzw, vf03xyzw
 	maddz.xyzw vf05xyzw, vf30xyzw, vf05z    	move.xyzw vf18xyzw, vf04xyzw
 	adda.z accz, vf00z, vf26z               	iaddiu vi09, vi00, 0
-	mul.xy vf01xy, vf03xy, vf24xy           	iaddiu vi07, vi00, 0x242
+	mul.xy vf01xy, vf03xy, vf24xy           	iaddiu vi07, vi00, STAGE
 	maddw.z vf01z, vf24z, vf03w             	iaddiu vi11, vi11, 8
 	mul.xy vf23xy, vf04xy, vf24xy           	iaddiu vi05, vi00, 1
 	maddw.z vf23z, vf24z, vf04w             	sq.xyzw vf00xyzw, 3(vi14)
 	mul.xy vf25xy, vf05xy, vf24xy           	sq.xyzw vf17xyzw, 5(vi14)
 	maddw.z vf25z, vf24z, vf05w             	sq.xyzw vf19xyzw, 1(vi14)
 	clipw.xyz vf00xyz, vf00w                	lq.xyzw vf15xyzw, 4(vi11)
-L5DD5B0_032B:
+carfx_cstrip_loop:
 	clipw.xyz vf01xyz, vf03w                	sq.xyzw vf03xyzw, 4(vi14)
 	clipw.xyz vf23xyz, vf04w                	sq.xyzw vf04xyzw, 0(vi14)
 	clipw.xyz vf25xyz, vf05w                	sq.xyzw vf05xyzw, 2(vi14)
@@ -883,24 +972,25 @@ L5DD5B0_032B:
 	mulaw.xyzw accxyzw, vf31xyzw, vf00w     	move.xyzw vf01xyzw, vf23xyzw
 	maddax.xyw accxyw, vf28xyw, vf15x       	iaddiu vi08, vi14, 6
 	madday.xyw accxyw, vf29xyw, vf15y       	iaddiu vi03, vi14, 0
-	maddz.xyzw vf15xyzw, vf30xyzw, vf15z    	ibne vi01, vi00, L5DD5B0_042E
+	maddz.xyzw vf15xyzw, vf30xyzw, vf15z    	ibne vi01, vi00, carfx_cstrip_restart
 	addx.xyzw vf23xyzw, vf25xyzw, vf00x     	fcand vi01, 0xffffff
-	addx.xyzw vf16xyzw, vf03xyzw, vf00x     	ibeq vi01, vi00, L5DD5B0_0416
+	addx.xyzw vf16xyzw, vf03xyzw, vf00x     	ibeq vi01, vi00, carfx_cstrip_inside
 	nop                                     	fcor vi01, 0x7df7df
-	addw.y vf06y, vf00y, vf18w              	ibne vi01, vi00, L5DD5B0_042E
+	addw.y vf06y, vf00y, vf18w              	ibne vi01, vi00, carfx_cstrip_restart
 	addw.x vf06x, vf00x, vf03w              	fcand vi01, 0x820820
-	nop                                     	ibeq vi01, vi00, L5DD5B0_0355
+	nop                                     	ibeq vi01, vi00, carfx_cstrip_zpos
 	subw.w vf20w, vf18w, vf16w              	lq.xyzw vf17xyzw, -1(vi08)
 	clipw.xyz vf00xyz, vf00w                	iaddiu vi04, vi08, 0
-L5DD5B0_033B:
+	; clip the polygon against -z
+carfx_cstrip_zneg_loop:
 	subw.xy vf07xy, vf06xy, vf27w           	lq.xyzw vf08xyzw, 2(vi03)
 	addy.x vf06x, vf00x, vf06y              	lq.xyzw vf19xyzw, 1(vi03)
 	mul.xy vf09xy, vf18xy, vf24xy           	iaddiu vi03, vi03, 2
 	adda.z accz, vf00z, vf26z               	div q, vf00w, vf20w
 	addw.y vf06y, vf00y, vf08w              	fmand vi01, vi02
-	maddw.z vf09z, vf24z, vf18w             	ibeq vi01, vi02, L5DD5B0_0351
+	maddw.z vf09z, vf24z, vf18w             	ibeq vi01, vi02, carfx_cstrip_zneg_next
 	mulay.xyzw accxyzw, vf16xyzw, vf07y     	move.xyzw vf16xyzw, vf18xyzw
-	msubx.xyzw vf22xyzw, vf18xyzw, vf07x    	ibeq vi01, vi00, L5DD5B0_034F
+	msubx.xyzw vf22xyzw, vf18xyzw, vf07x    	ibeq vi01, vi00, carfx_cstrip_zneg_keep
 	mulay.xyzw accxyzw, vf17xyzw, vf07y     	nop
 	msubx.xyzw vf21xyzw, vf19xyzw, vf07x    	nop
 	nop                                     	nop
@@ -911,195 +1001,201 @@ L5DD5B0_033B:
 	mul.xy vf20xy, vf22xy, vf24xy           	sqi.xyzw vf22xyzw, (vi08++)
 	nop                                     	nop
 	nop                                     	sqi.xyzw vf21xyzw, (vi08++)
-	nop                                     	ibeq vi01, vi02, L5DD5B0_0351
+	nop                                     	ibeq vi01, vi02, carfx_cstrip_zneg_next
 	clipw.xyz vf20xyz, vf22w                	iaddiu vi02, vi00, 0xc0
-L5DD5B0_034F:
+carfx_cstrip_zneg_keep:
 	nop                                     	sqi.xyzw vf18xyzw, (vi08++)
 	clipw.xyz vf09xyz, vf18w                	sqi.xyzw vf19xyzw, (vi08++)
-L5DD5B0_0351:
-	addx.xyzw vf18xyzw, vf08xyzw, vf00x     	ibne vi03, vi04, L5DD5B0_033B
+carfx_cstrip_zneg_next:
+	addx.xyzw vf18xyzw, vf08xyzw, vf00x     	ibne vi03, vi04, carfx_cstrip_zneg_loop
 	subw.w vf20w, vf08w, vf16w              	move.xyzw vf17xyzw, vf19xyzw
-	nop                                     	ibeq vi08, vi04, L5DD5B0_042E
+	nop                                     	ibeq vi08, vi04, carfx_cstrip_restart
 	nop                                     	lq.xyzw vf16xyzw, -2(vi08)
-L5DD5B0_0355:
+	; +z
+carfx_cstrip_zpos:
 	nop                                     	fcand vi01, 0x7df7df
-	nop                                     	ibeq vi01, vi00, L5DD5B0_03F1
+	nop                                     	ibeq vi01, vi00, carfx_cstrip_fan
 	subw.y vf06y, vf00y, vf18w              	fcor vi01, 0xbefbef
-	subw.x vf06x, vf00x, vf16w              	ibne vi01, vi00, L5DD5B0_042E
+	subw.x vf06x, vf00x, vf16w              	ibne vi01, vi00, carfx_cstrip_restart
 	nop                                     	fcand vi01, 0x410410
-	nop                                     	ibeq vi01, vi00, L5DD5B0_0374
+	nop                                     	ibeq vi01, vi00, carfx_cstrip_yneg
 	nop                                     	lq.xyzw vf17xyzw, -1(vi08)
 	subx.y vf20y, vf06y, vf06x              	iaddiu vi04, vi08, 0
-L5DD5B0_035D:
+carfx_cstrip_zpos_loop:
 	addw.xy vf07xy, vf06xy, vf26w           	lq.xyzw vf08xyzw, 2(vi03)
 	addx.xyzw vf22xyzw, vf16xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi03)
 	addx.xyzw vf16xyzw, vf18xyzw, vf00x     	iaddiu vi03, vi03, 2
 	addy.x vf06x, vf00x, vf06y              	div q, vf00w, vf20y
 	subw.y vf06y, vf00y, vf08w              	fmand vi01, vi02
-	mulay.xyzw accxyzw, vf22xyzw, vf07y     	ibeq vi01, vi02, L5DD5B0_036F
+	mulay.xyzw accxyzw, vf22xyzw, vf07y     	ibeq vi01, vi02, carfx_cstrip_zpos_next
 	msubx.xyzw vf22xyzw, vf16xyzw, vf07x    	sq.xyzw vf22xyzw, 0(vi08)
 	mulay.xyzw accxyzw, vf17xyzw, vf07y     	sq.xyzw vf17xyzw, 1(vi08)
-	msubx.xyzw vf21xyzw, vf19xyzw, vf07x    	ibeq vi01, vi00, L5DD5B0_036F
+	msubx.xyzw vf21xyzw, vf19xyzw, vf07x    	ibeq vi01, vi00, carfx_cstrip_zpos_next
 	nop                                     	iaddiu vi08, vi08, 2
 	nop                                     	nop
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	iaddiu vi02, vi00, 0x40
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi02, L5DD5B0_036D
+	nop                                     	ibeq vi01, vi02, carfx_cstrip_zpos_keep
 	nop                                     	iaddiu vi02, vi00, 0xc0
 	nop                                     	isubiu vi08, vi08, 2
-L5DD5B0_036D:
+carfx_cstrip_zpos_keep:
 	nop                                     	sqi.xyzw vf22xyzw, (vi08++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi08++)
-L5DD5B0_036F:
-	addx.xyzw vf18xyzw, vf08xyzw, vf00x     	ibne vi03, vi04, L5DD5B0_035D
+carfx_cstrip_zpos_next:
+	addx.xyzw vf18xyzw, vf08xyzw, vf00x     	ibne vi03, vi04, carfx_cstrip_zpos_loop
 	subx.y vf20y, vf06y, vf06x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf16xyzw, -2(vi08)
-	nop                                     	ibeq vi08, vi04, L5DD5B0_042E
+	nop                                     	ibeq vi08, vi04, carfx_cstrip_restart
 	nop                                     	nop
-L5DD5B0_0374:
+	; -y
+carfx_cstrip_yneg:
 	addaw.y accy, vf00y, vf18w              	fcand vi01, 0x3cf3cf
-	maddy.y vf06y, vf27y, vf18y             	ibeq vi01, vi00, L5DD5B0_03F1
+	maddy.y vf06y, vf27y, vf18y             	ibeq vi01, vi00, carfx_cstrip_fan
 	addaw.x accx, vf00x, vf16w              	fcor vi01, 0xdf7df7
-	maddy.x vf06x, vf27x, vf16y             	ibne vi01, vi00, L5DD5B0_042E
+	maddy.x vf06x, vf27x, vf16y             	ibne vi01, vi00, carfx_cstrip_restart
 	nop                                     	fcand vi01, 0x208208
-	nop                                     	ibeq vi01, vi00, L5DD5B0_0394
+	nop                                     	ibeq vi01, vi00, carfx_cstrip_ypos
 	nop                                     	lq.xyzw vf17xyzw, -1(vi08)
 	subx.y vf20y, vf06y, vf06x              	iaddiu vi04, vi08, 0
-L5DD5B0_037C:
+carfx_cstrip_yneg_loop:
 	add.xy vf07xy, vf06xy, vf00xy           	lq.xyzw vf08xyzw, 2(vi03)
 	addx.xyzw vf22xyzw, vf16xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi03)
 	addx.xyzw vf16xyzw, vf18xyzw, vf00x     	iaddiu vi03, vi03, 2
 	addy.x vf06x, vf00x, vf06y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf08w              	fmand vi01, vi02
 	maddy.y vf06y, vf27y, vf08y             	sq.xyzw vf22xyzw, 0(vi08)
-	mulay.xyzw accxyzw, vf22xyzw, vf07y     	ibeq vi01, vi02, L5DD5B0_038F
+	mulay.xyzw accxyzw, vf22xyzw, vf07y     	ibeq vi01, vi02, carfx_cstrip_yneg_next
 	msubx.xyzw vf22xyzw, vf16xyzw, vf07x    	sq.xyzw vf17xyzw, 1(vi08)
-	mulay.xyzw accxyzw, vf17xyzw, vf07y     	ibeq vi01, vi00, L5DD5B0_038F
+	mulay.xyzw accxyzw, vf17xyzw, vf07y     	ibeq vi01, vi00, carfx_cstrip_yneg_next
 	msubx.xyzw vf21xyzw, vf19xyzw, vf07x    	iaddiu vi08, vi08, 2
 	nop                                     	nop
 	nop                                     	iaddiu vi02, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi02, L5DD5B0_038D
+	nop                                     	ibeq vi01, vi02, carfx_cstrip_yneg_keep
 	nop                                     	iaddiu vi02, vi00, 0xc0
 	nop                                     	isubiu vi08, vi08, 2
-L5DD5B0_038D:
+carfx_cstrip_yneg_keep:
 	nop                                     	sqi.xyzw vf22xyzw, (vi08++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi08++)
-L5DD5B0_038F:
-	addx.xyzw vf18xyzw, vf08xyzw, vf00x     	ibne vi03, vi04, L5DD5B0_037C
+carfx_cstrip_yneg_next:
+	addx.xyzw vf18xyzw, vf08xyzw, vf00x     	ibne vi03, vi04, carfx_cstrip_yneg_loop
 	subx.y vf20y, vf06y, vf06x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf16xyzw, -2(vi08)
-	nop                                     	ibeq vi08, vi04, L5DD5B0_042E
+	nop                                     	ibeq vi08, vi04, carfx_cstrip_restart
 	nop                                     	nop
-L5DD5B0_0394:
+	; +y
+carfx_cstrip_ypos:
 	addaw.y accy, vf00y, vf18w              	fcand vi01, 0x1c71c7
-	msuby.y vf06y, vf27y, vf18y             	ibeq vi01, vi00, L5DD5B0_03F1
+	msuby.y vf06y, vf27y, vf18y             	ibeq vi01, vi00, carfx_cstrip_fan
 	addaw.x accx, vf00x, vf16w              	fcor vi01, 0xefbefb
-	msuby.x vf06x, vf27x, vf16y             	ibne vi01, vi00, L5DD5B0_042E
+	msuby.x vf06x, vf27x, vf16y             	ibne vi01, vi00, carfx_cstrip_restart
 	nop                                     	fcand vi01, 0x104104
-	nop                                     	ibeq vi01, vi00, L5DD5B0_03B4
+	nop                                     	ibeq vi01, vi00, carfx_cstrip_xneg
 	nop                                     	lq.xyzw vf17xyzw, -1(vi08)
 	subx.y vf20y, vf06y, vf06x              	iaddiu vi04, vi08, 0
-L5DD5B0_039C:
+carfx_cstrip_ypos_loop:
 	add.xy vf07xy, vf06xy, vf00xy           	lq.xyzw vf08xyzw, 2(vi03)
 	addx.xyzw vf22xyzw, vf16xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi03)
 	addx.xyzw vf16xyzw, vf18xyzw, vf00x     	iaddiu vi03, vi03, 2
 	addy.x vf06x, vf00x, vf06y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf08w              	fmand vi01, vi02
 	msuby.y vf06y, vf27y, vf08y             	sq.xyzw vf22xyzw, 0(vi08)
-	mulay.xyzw accxyzw, vf22xyzw, vf07y     	ibeq vi01, vi02, L5DD5B0_03AF
+	mulay.xyzw accxyzw, vf22xyzw, vf07y     	ibeq vi01, vi02, carfx_cstrip_ypos_next
 	msubx.xyzw vf22xyzw, vf16xyzw, vf07x    	sq.xyzw vf17xyzw, 1(vi08)
-	mulay.xyzw accxyzw, vf17xyzw, vf07y     	ibeq vi01, vi00, L5DD5B0_03AF
+	mulay.xyzw accxyzw, vf17xyzw, vf07y     	ibeq vi01, vi00, carfx_cstrip_ypos_next
 	msubx.xyzw vf21xyzw, vf19xyzw, vf07x    	iaddiu vi08, vi08, 2
 	nop                                     	nop
 	nop                                     	iaddiu vi02, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi02, L5DD5B0_03AD
+	nop                                     	ibeq vi01, vi02, carfx_cstrip_ypos_keep
 	nop                                     	iaddiu vi02, vi00, 0xc0
 	nop                                     	isubiu vi08, vi08, 2
-L5DD5B0_03AD:
+carfx_cstrip_ypos_keep:
 	nop                                     	sqi.xyzw vf22xyzw, (vi08++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi08++)
-L5DD5B0_03AF:
-	addx.xyzw vf18xyzw, vf08xyzw, vf00x     	ibne vi03, vi04, L5DD5B0_039C
+carfx_cstrip_ypos_next:
+	addx.xyzw vf18xyzw, vf08xyzw, vf00x     	ibne vi03, vi04, carfx_cstrip_ypos_loop
 	subx.y vf20y, vf06y, vf06x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf16xyzw, -2(vi08)
-	nop                                     	ibeq vi08, vi04, L5DD5B0_042E
+	nop                                     	ibeq vi08, vi04, carfx_cstrip_restart
 	nop                                     	nop
-L5DD5B0_03B4:
+	; -x
+carfx_cstrip_xneg:
 	addaw.y accy, vf00y, vf18w              	fcand vi01, 0xc30c3
-	maddx.y vf06y, vf26y, vf18x             	ibeq vi01, vi00, L5DD5B0_03F1
+	maddx.y vf06y, vf26y, vf18x             	ibeq vi01, vi00, carfx_cstrip_fan
 	addaw.x accx, vf00x, vf16w              	fcor vi01, 0xf7df7d
-	maddx.x vf06x, vf26x, vf16x             	ibne vi01, vi00, L5DD5B0_042E
+	maddx.x vf06x, vf26x, vf16x             	ibne vi01, vi00, carfx_cstrip_restart
 	nop                                     	fcand vi01, 0x82082
-	nop                                     	ibeq vi01, vi00, L5DD5B0_03D4
+	nop                                     	ibeq vi01, vi00, carfx_cstrip_xpos
 	nop                                     	lq.xyzw vf17xyzw, -1(vi08)
 	subx.y vf20y, vf06y, vf06x              	iaddiu vi04, vi08, 0
-L5DD5B0_03BC:
+carfx_cstrip_xneg_loop:
 	add.xy vf07xy, vf06xy, vf00xy           	lq.xyzw vf08xyzw, 2(vi03)
 	addx.xyzw vf22xyzw, vf16xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi03)
 	addx.xyzw vf16xyzw, vf18xyzw, vf00x     	iaddiu vi03, vi03, 2
 	addy.x vf06x, vf00x, vf06y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf08w              	fmand vi01, vi02
 	maddx.y vf06y, vf26y, vf08x             	sq.xyzw vf22xyzw, 0(vi08)
-	mulay.xyzw accxyzw, vf22xyzw, vf07y     	ibeq vi01, vi02, L5DD5B0_03CF
+	mulay.xyzw accxyzw, vf22xyzw, vf07y     	ibeq vi01, vi02, carfx_cstrip_xneg_next
 	msubx.xyzw vf22xyzw, vf16xyzw, vf07x    	sq.xyzw vf17xyzw, 1(vi08)
-	mulay.xyzw accxyzw, vf17xyzw, vf07y     	ibeq vi01, vi00, L5DD5B0_03CF
+	mulay.xyzw accxyzw, vf17xyzw, vf07y     	ibeq vi01, vi00, carfx_cstrip_xneg_next
 	msubx.xyzw vf21xyzw, vf19xyzw, vf07x    	iaddiu vi08, vi08, 2
 	nop                                     	nop
 	nop                                     	iaddiu vi02, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi02, L5DD5B0_03CD
+	nop                                     	ibeq vi01, vi02, carfx_cstrip_xneg_keep
 	nop                                     	iaddiu vi02, vi00, 0xc0
 	nop                                     	isubiu vi08, vi08, 2
-L5DD5B0_03CD:
+carfx_cstrip_xneg_keep:
 	nop                                     	sqi.xyzw vf22xyzw, (vi08++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi08++)
-L5DD5B0_03CF:
-	addx.xyzw vf18xyzw, vf08xyzw, vf00x     	ibne vi03, vi04, L5DD5B0_03BC
+carfx_cstrip_xneg_next:
+	addx.xyzw vf18xyzw, vf08xyzw, vf00x     	ibne vi03, vi04, carfx_cstrip_xneg_loop
 	subx.y vf20y, vf06y, vf06x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf16xyzw, -2(vi08)
-	nop                                     	ibeq vi08, vi04, L5DD5B0_042E
+	nop                                     	ibeq vi08, vi04, carfx_cstrip_restart
 	nop                                     	nop
-L5DD5B0_03D4:
+	; +x
+carfx_cstrip_xpos:
 	addaw.y accy, vf00y, vf18w              	fcand vi01, 0x41041
-	msubx.y vf06y, vf26y, vf18x             	ibeq vi01, vi00, L5DD5B0_03F1
+	msubx.y vf06y, vf26y, vf18x             	ibeq vi01, vi00, carfx_cstrip_fan
 	addaw.x accx, vf00x, vf16w              	fcor vi01, 0xfbefbe
-	msubx.x vf06x, vf26x, vf16x             	ibne vi01, vi00, L5DD5B0_042E
+	msubx.x vf06x, vf26x, vf16x             	ibne vi01, vi00, carfx_cstrip_restart
 	nop                                     	fcand vi01, 0x41041
-	nop                                     	ibeq vi01, vi00, L5DD5B0_03F1
+	nop                                     	ibeq vi01, vi00, carfx_cstrip_fan
 	nop                                     	lq.xyzw vf17xyzw, -1(vi08)
 	subx.y vf20y, vf06y, vf06x              	iaddiu vi04, vi08, 0
-L5DD5B0_03DC:
+carfx_cstrip_xpos_loop:
 	add.xy vf07xy, vf06xy, vf00xy           	lq.xyzw vf08xyzw, 2(vi03)
 	addx.xyzw vf22xyzw, vf16xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi03)
 	addx.xyzw vf16xyzw, vf18xyzw, vf00x     	iaddiu vi03, vi03, 2
 	addy.x vf06x, vf00x, vf06y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf08w              	fmand vi01, vi02
 	msubx.y vf06y, vf26y, vf08x             	sq.xyzw vf22xyzw, 0(vi08)
-	mulay.xyzw accxyzw, vf22xyzw, vf07y     	ibeq vi01, vi02, L5DD5B0_03EF
+	mulay.xyzw accxyzw, vf22xyzw, vf07y     	ibeq vi01, vi02, carfx_cstrip_xpos_next
 	msubx.xyzw vf22xyzw, vf16xyzw, vf07x    	sq.xyzw vf17xyzw, 1(vi08)
-	mulay.xyzw accxyzw, vf17xyzw, vf07y     	ibeq vi01, vi00, L5DD5B0_03EF
+	mulay.xyzw accxyzw, vf17xyzw, vf07y     	ibeq vi01, vi00, carfx_cstrip_xpos_next
 	msubx.xyzw vf21xyzw, vf19xyzw, vf07x    	iaddiu vi08, vi08, 2
 	nop                                     	nop
 	nop                                     	iaddiu vi02, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi02, L5DD5B0_03ED
+	nop                                     	ibeq vi01, vi02, carfx_cstrip_xpos_keep
 	nop                                     	iaddiu vi02, vi00, 0xc0
 	nop                                     	isubiu vi08, vi08, 2
-L5DD5B0_03ED:
+carfx_cstrip_xpos_keep:
 	nop                                     	sqi.xyzw vf22xyzw, (vi08++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi08++)
-L5DD5B0_03EF:
-	addx.xyzw vf18xyzw, vf08xyzw, vf00x     	ibne vi03, vi04, L5DD5B0_03DC
+carfx_cstrip_xpos_next:
+	addx.xyzw vf18xyzw, vf08xyzw, vf00x     	ibne vi03, vi04, carfx_cstrip_xpos_loop
 	subx.y vf20y, vf06y, vf06x              	move.xyzw vf17xyzw, vf19xyzw
-L5DD5B0_03F1:
+	; the clipped polygon as a fan of triangles
+carfx_cstrip_fan:
 	nop[i]                                  	loi 2047.0
-	addi.w vf01w, vf00w, i                  	ibeq vi08, vi04, L5DD5B0_042E
+	addi.w vf01w, vf00w, i                  	ibeq vi08, vi04, carfx_cstrip_restart
 	nop                                     	nop
 	nop                                     	lqi.xyw vf03xyw, (vi04++)
 	nop                                     	lqi.yzw vf14yzw, (vi04++)
@@ -1115,7 +1211,7 @@ L5DD5B0_03F1:
 	mulay.xyzw accxyzw, vf11xyzw, vf14y     	lqd.xyw vf06xyw, (--vi08)
 	maddaz.xyzw accxyzw, vf12xyzw, vf14z    	sq.w vf01w, -3(vi07)
 	maddw.xyzw vf14xyzw, vf13xyzw, vf14w    	lq.w vf07w, 0(vi11)
-L5DD5B0_0402:
+carfx_cstrip_fan_loop:
 	nop                                     	isub vi01, vi08, vi04
 	nop                                     	sq.xyzw vf03xyzw, 0(vi07)
 	nop                                     	lqi.xyw vf03xyw, (vi04++)
@@ -1123,7 +1219,7 @@ L5DD5B0_0402:
 	maddaz.xy accxy, vf09xy, vf16z          	sq.xyzw vf14xyzw, 2(vi07)
 	maddw.xy vf07xy, vf10xy, vf16w          	lqi.yzw vf17yzw, (vi04++)
 	mulay.xyzw accxyzw, vf11xyzw, vf16y     	iaddiu vi07, vi07, 4
-	maddaz.xyzw accxyzw, vf12xyzw, vf16z    	ibltz vi01, L5DD5B0_0414
+	maddaz.xyzw accxyzw, vf12xyzw, vf16z    	ibltz vi01, carfx_cstrip_fan_done
 	maddw.xyzw vf18xyzw, vf13xyzw, vf16w    	iaddiu vi09, vi09, 1
 	nop                                     	isub vi01, vi08, vi04
 	nop                                     	lqd.yzw vf16yzw, (--vi08)
@@ -1132,14 +1228,15 @@ L5DD5B0_0402:
 	maddaz.xy accxy, vf09xy, vf17z          	sq.xyzw vf18xyzw, 2(vi07)
 	maddw.xy vf07xy, vf10xy, vf17w          	iaddiu vi07, vi07, 4
 	mulay.xyzw accxyzw, vf11xyzw, vf17y     	lqd.xyw vf06xyw, (--vi08)
-	maddaz.xyzw accxyzw, vf12xyzw, vf17z    	ibgez vi01, L5DD5B0_0402
+	maddaz.xyzw accxyzw, vf12xyzw, vf17z    	ibgez vi01, carfx_cstrip_fan_loop
 	maddw.xyzw vf14xyzw, vf13xyzw, vf17w    	iaddiu vi09, vi09, 1
-L5DD5B0_0414:
-	nop                                     	b L5DD5B0_042E
+carfx_cstrip_fan_done:
+	nop                                     	b carfx_cstrip_restart
 	nop                                     	iaddiu vi09, vi09, 1
-L5DD5B0_0416:
+	; the whole triangle is inside: copy it
+carfx_cstrip_inside:
 	nop[i]                                  	loi 2047.0
-	addi.w vf01w, vf00w, i                  	ibeq vi05, vi00, L5DD5B0_0426
+	addi.w vf01w, vf00w, i                  	ibeq vi05, vi00, carfx_cstrip_vertex
 	nop                                     	iaddiu vi09, vi09, 1
 	nop                                     	lq.xyzw vf09xyzw, -6(vi11)
 	nop                                     	lq.xy vf07xy, -7(vi11)
@@ -1154,44 +1251,47 @@ L5DD5B0_0416:
 	nop                                     	sq.xyzw vf03xyzw, 0(vi07)
 	nop                                     	iaddiu vi07, vi07, 8
 	nop                                     	iaddiu vi05, vi00, 0
-L5DD5B0_0426:
+carfx_cstrip_vertex:
 	nop                                     	lq.w vf01w, 0(vi11)
 	nop                                     	lq.xyzw vf06xyzw, 2(vi11)
 	nop                                     	lq.xy vf03xy, 1(vi11)
 	itof4.w vf03w, vf01w                    	sq.xyzw vf05xyzw, 0(vi07)
 	nop                                     	iaddiu vi07, vi07, 4
 	nop                                     	sq.xyzw vf06xyzw, -2(vi07)
-	nop                                     	b L5DD5B0_042F
+	nop                                     	b carfx_cstrip_next
 	mulw.z vf25z, vf24z, vf15w              	sq.xyw vf03xyw, -3(vi07)
-L5DD5B0_042E:
+carfx_cstrip_restart:
 	mulw.z vf25z, vf24z, vf15w              	iaddiu vi05, vi00, 1
-L5DD5B0_042F:
-	addx.xyzw vf03xyzw, vf04xyzw, vf00x     	isubiu vi01, vi07, 0x29a
+carfx_cstrip_next:
+	addx.xyzw vf03xyzw, vf04xyzw, vf00x     	isubiu vi01, vi07, STAGE_END_CSTRIP
 	addx.xyzw vf04xyzw, vf05xyzw, vf00x     	iaddiu vi11, vi11, 4
-	mul.xy vf25xy, vf15xy, vf24xy           	ibgez vi01, L5DD5B0_0435
+	mul.xy vf25xy, vf15xy, vf24xy           	ibgez vi01, carfx_cstrip_flush
 	addx.xyzw vf05xyzw, vf15xyzw, vf00x     	lq.xyzw vf15xyzw, 4(vi11)
-	add.z vf25z, vf25z, vf26z               	ibne vi11, vi10, L5DD5B0_032B
+	add.z vf25z, vf25z, vf26z               	ibne vi11, vi10, carfx_cstrip_loop
 	clipw.xyz vf00xyz, vf00w                	move.xyzw vf18xyzw, vf04xyzw
-L5DD5B0_0435:
+	; flush the staging buffer (carfx_emit_clipped)
+carfx_cstrip_flush:
 	nop                                     	iadd vi07, vi00, vi07
 	nop                                     	isubiu vi05, vi09, 3
-	nop                                     	lq.yzw vf01yzw, 1018(vi00)
-	nop                                     	ibltz vi05, L5DD5B0_05E5
-	nop                                     	iaddiu vi01, vi00, 0x242
-	nop                                     	bal vi08, L5DD5B0_05E9
+	nop                                     	lq.yzw vf01yzw, VU1_GIF_TAG(vi00)
+	nop                                     	ibltz vi05, carfx_batch_done
+	nop                                     	iaddiu vi01, vi00, STAGE
+	nop                                     	bal vi08, carfx_emit_clipped
 	nop                                     	iadd vi15, vi00, vi12
 	nop                                     	iadd vi12, vi00, vi13
 	nop                                     	iadd vi13, vi00, vi15
-	nop                                     	ibeq vi11, vi10, L5DD5B0_05E5
+	nop                                     	ibeq vi11, vi10, carfx_batch_done
 	nop                                     	iadd vi14, vi00, vi12
-	nop                                     	b L5DD5B0_0311
+	nop                                     	b carfx_cstrip
 	nop                                     	isubiu vi11, vi11, 8
-L5DD5B0_0442:
-	nop                                     	lq.yz vf01yz, 1021(vi00)
+	; strips inside the guard band: a vertex whose triangle has any clip flag set gets ADC, into the
+	; staging buffer
+carfx_gstrip:
+	nop                                     	lq.yz vf01yz, VU1_CLIP_X(vi00)
 	nop[i]                                  	loi 2047.0
 	addi.w vf03w, vf00w, i                  	iaddiu vi02, vi00, 0x7fff
 	nop                                     	lq.xyz vf04xyz, 0(vi11)
-	nop                                     	lq.yz vf03yz, 1022(vi00)
+	nop                                     	lq.yz vf03yz, VU1_CLIP_Y(vi00)
 	mulaw.xyzw accxyzw, vf31xyzw, vf00w     	lq.xyzw vf08xyzw, 2(vi11)
 	max.w vf01w, vf03w, vf03w               	mr32.x vf03x, vf01x
 	maddax.xyw accxyw, vf28xyw, vf04x       	lq.xyz vf07xyz, 4(vi11)
@@ -1201,7 +1301,7 @@ L5DD5B0_0442:
 	maddax.xyw accxyw, vf28xyw, vf07x       	lq.xyz vf05xyz, 12(vi11)
 	madday.xyw accxyw, vf29xyw, vf07y       	lq.xy vf12xy, 5(vi11)
 	maddz.xyzw vf07xyzw, vf30xyzw, vf07z    	iaddiu vi09, vi00, 0
-	mulaw.xyzw accxyzw, vf31xyzw, vf00w     	iaddiu vi07, vi00, 0x242
+	mulaw.xyzw accxyzw, vf31xyzw, vf00w     	iaddiu vi07, vi00, STAGE
 	mul.xy vf13xy, vf10xy, vf03xy           	move.w vf12w, vf03w
 	maddax.xyw accxyw, vf28xyw, vf04x       	fcset 0
 	madday.xyw accxyw, vf29xyw, vf04y       	iaddiu vi02, vi02, 1
@@ -1218,7 +1318,7 @@ L5DD5B0_0442:
 	madday.xyw accxyw, vf29xyw, vf05y       	ilw.w vi03, 0(vi11)w
 	maddz.xyzw vf05xyzw, vf30xyzw, vf05z    	lq.xyz vf08xyz, 1(vi11)
 	clipw.xyz vf11xyz, vf07w                	lq.xyzw vf09xyzw, 2(vi11)
-L5DD5B0_0461:
+carfx_gstrip_loop:
 	clipw.xyz vf07xyz, vf04w                	ilw.w vi04, 4(vi11)w
 	nop                                     	lq.xyz vf10xyz, 5(vi11)
 	nop                                     	lq.xyzw vf11xyzw, 6(vi11)
@@ -1232,11 +1332,11 @@ L5DD5B0_0461:
 	madday.xyw accxyw, vf29xyw, vf06y       	lq.xyz vf13xyz, 12(vi11)
 	maddz.xyzw vf06xyzw, vf30xyzw, vf06z    	iaddiu vi09, vi09, 1
 	itof4.w vf08w, vf08w                    	iaddiu vi07, vi07, 4
-	adda.z accz, vf00z, vf01z               	isubiu vi03, vi07, 0x2ba
+	adda.z accz, vf00z, vf01z               	isubiu vi03, vi07, STAGE_END_GSTRIP
 	mul.xy vf12xy, vf05xy, vf03xy           	iaddiu vi11, vi11, 4
-	maddw.z vf12z, vf03z, vf05w             	ibgez vi03, L5DD5B0_0487
+	maddw.z vf12z, vf03z, vf05w             	ibgez vi03, carfx_gstrip_flush
 	max.xyzw vf04xyzw, vf06xyzw, vf06xyzw   	sq.xyzw vf08xyzw, -3(vi07)
-	nop                                     	ibeq vi11, vi10, L5DD5B0_0487
+	nop                                     	ibeq vi11, vi10, carfx_gstrip_flush
 	nop                                     	nop
 	clipw.xyz vf12xyz, vf05w                	ilw.w vi03, 4(vi11)w
 	nop                                     	lq.xyz vf08xyz, 5(vi11)
@@ -1251,32 +1351,33 @@ L5DD5B0_0461:
 	madday.xyw accxyw, vf29xyw, vf13y       	lq.xyz vf06xyz, 12(vi11)
 	maddz.xyzw vf13xyzw, vf30xyzw, vf13z    	iaddiu vi09, vi09, 1
 	itof4.w vf10w, vf10w                    	iaddiu vi07, vi07, 4
-	adda.z accz, vf00z, vf01z               	isubiu vi04, vi07, 0x2ba
+	adda.z accz, vf00z, vf01z               	isubiu vi04, vi07, STAGE_END_GSTRIP
 	mul.xy vf07xy, vf04xy, vf03xy           	iaddiu vi11, vi11, 4
-	maddw.z vf07z, vf03z, vf04w             	ibgez vi04, L5DD5B0_0487
+	maddw.z vf07z, vf03z, vf04w             	ibgez vi04, carfx_gstrip_flush
 	max.xyzw vf05xyzw, vf13xyzw, vf13xyzw   	sq.xyzw vf10xyzw, -3(vi07)
-	nop                                     	ibne vi11, vi10, L5DD5B0_0461
+	nop                                     	ibne vi11, vi10, carfx_gstrip_loop
 	nop                                     	nop
-L5DD5B0_0487:
+carfx_gstrip_flush:
 	nop                                     	isubiu vi05, vi09, 3
-	nop                                     	lq.yzw vf01yzw, 1018(vi00)
-	nop                                     	ibltz vi05, L5DD5B0_05E5
-	nop                                     	iaddiu vi01, vi00, 0x242
-	nop                                     	bal vi08, L5DD5B0_05E9
+	nop                                     	lq.yzw vf01yzw, VU1_GIF_TAG(vi00)
+	nop                                     	ibltz vi05, carfx_batch_done
+	nop                                     	iaddiu vi01, vi00, STAGE
+	nop                                     	bal vi08, carfx_emit_clipped
 	nop                                     	iadd vi15, vi00, vi12
 	nop                                     	iadd vi12, vi00, vi13
 	nop                                     	iadd vi13, vi00, vi15
-	nop                                     	ibeq vi11, vi10, L5DD5B0_05E5
+	nop                                     	ibeq vi11, vi10, carfx_batch_done
 	nop                                     	iadd vi14, vi00, vi12
-	nop                                     	b L5DD5B0_0442
+	nop                                     	b carfx_gstrip
 	nop                                     	isubiu vi11, vi11, 8
-L5DD5B0_0493:
+	; lists clipped to the frame, as env_clist
+carfx_clist:
 	sub.zw vf01zw, vf00zw, vf00zw           	nop
 	sub.zw vf06zw, vf00zw, vf00zw           	fcset 0
 	sub.zw vf07zw, vf00zw, vf00zw           	iaddiu vi04, vi00, 0
-	sub.xzw vf17xzw, vf00xzw, vf00xzw       	lq.xyzw vf26xyzw, 1021(vi00)
+	sub.xzw vf17xzw, vf00xzw, vf00xzw       	lq.xyzw vf26xyzw, VU1_CLIP_X(vi00)
 	addw.y vf17y, vf00y, vf00w              	lq.xyzw vf03xyzw, 0(vi11)
-	addw.z vf19z, vf00z, vf00w              	lq.xyzw vf27xyzw, 1022(vi00)
+	addw.z vf19z, vf00z, vf00w              	lq.xyzw vf27xyzw, VU1_CLIP_Y(vi00)
 	sub.xyw vf19xyw, vf00xyw, vf00xyw       	lq.xyzw vf04xyzw, 4(vi11)
 	mulaw.xyzw accxyzw, vf31xyzw, vf00w     	mr32.x vf26x, vf26x
 	maddax.xyw accxyw, vf28xyw, vf03x       	mr32.x vf24x, vf26x
@@ -1286,10 +1387,10 @@ L5DD5B0_0493:
 	maddax.xyw accxyw, vf28xyw, vf04x       	iaddiu vi09, vi00, 0
 	madday.xyw accxyw, vf29xyw, vf04y       	lq.xyzw vf05xyzw, 8(vi11)
 	maddz.xyzw vf18xyzw, vf30xyzw, vf04z    	iaddiu vi02, vi00, 0xc0
-	maddz.xyzw vf04xyzw, vf30xyzw, vf04z    	iaddiu vi05, vi00, 0x242
+	maddz.xyzw vf04xyzw, vf30xyzw, vf04z    	iaddiu vi05, vi00, STAGE
 	addx.xyzw vf16xyzw, vf03xyzw, vf00x     	sq.xyzw vf03xyzw, 4(vi14)
 	addx.yz vf24yz, vf27yz, vf00x           	mr32.x vf27x, vf27x
-L5DD5B0_04A5:
+carfx_clist_loop:
 	mulaw.xyzw accxyzw, vf31xyzw, vf00w     	lq.xy vf01xy, 1(vi11)
 	maddax.xyw accxyw, vf28xyw, vf05x       	lq.xy vf06xy, 5(vi11)
 	madday.xyw accxyw, vf29xyw, vf05y       	lq.xy vf07xy, 9(vi11)
@@ -1309,24 +1410,25 @@ L5DD5B0_04A5:
 	mulaw.xyzw accxyzw, vf31xyzw, vf00w     	lq.xyzw vf04xyzw, 16(vi11)
 	maddax.xyw accxyw, vf28xyw, vf03x       	iaddiu vi08, vi14, 6
 	madday.xyw accxyw, vf29xyw, vf03y       	iaddiu vi03, vi14, 0
-	maddz.xyzw vf03xyzw, vf30xyzw, vf03z    	ibne vi01, vi00, L5DD5B0_059E
+	maddz.xyzw vf03xyzw, vf30xyzw, vf03z    	ibne vi01, vi00, carfx_clist_next
 	nop                                     	fcand vi01, 0xffffff
-	addw.y vf20y, vf00y, vf00w              	ibeq vi01, vi00, L5DD5B0_0599
+	addw.y vf20y, vf00y, vf00w              	ibeq vi01, vi00, carfx_clist_inside
 	addw.x vf12x, vf00x, vf16w              	fcor vi01, 0x7df7df
-	addw.y vf12y, vf00y, vf18w              	ibne vi01, vi00, L5DD5B0_059E
+	addw.y vf12y, vf00y, vf18w              	ibne vi01, vi00, carfx_clist_next
 	addaw.y accy, vf00y, vf18w              	fcand vi01, 0x820820
-	msubw.y vf20y, vf20y, vf16w             	ibeq vi01, vi00, L5DD5B0_04DB
+	msubw.y vf20y, vf20y, vf16w             	ibeq vi01, vi00, carfx_clist_zpos
 	nop                                     	lq.xyzw vf17xyzw, -1(vi08)
 	clipw.xyz vf00xyz, vf00w                	iaddiu vi04, vi08, 0
-L5DD5B0_04C1:
+	; clip the polygon against -z
+carfx_clist_zneg_loop:
 	subw.xy vf13xy, vf12xy, vf27w           	lq.xyzw vf14xyzw, 2(vi03)
 	addy.x vf12x, vf00x, vf12y              	lq.xyzw vf19xyzw, 1(vi03)
 	mul.xy vf23xy, vf18xy, vf24xy           	iaddiu vi03, vi03, 2
 	adda.z accz, vf00z, vf26z               	div q, vf00w, vf20y
 	addw.y vf12y, vf00y, vf14w              	fmand vi01, vi02
-	maddw.z vf23z, vf24z, vf18w             	ibeq vi01, vi02, L5DD5B0_04D7
+	maddw.z vf23z, vf24z, vf18w             	ibeq vi01, vi02, carfx_clist_zneg_next
 	mulay.xyw accxyw, vf16xyw, vf13y        	move.xyzw vf16xyzw, vf18xyzw
-	msubx.xyw vf22xyw, vf18xyw, vf13x       	ibeq vi01, vi00, L5DD5B0_04D5
+	msubx.xyw vf22xyw, vf18xyw, vf13x       	ibeq vi01, vi00, carfx_clist_zneg_keep
 	mulay.xyzw accxyzw, vf17xyzw, vf13y     	nop
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	nop
 	nop                                     	nop
@@ -1337,194 +1439,200 @@ L5DD5B0_04C1:
 	mul.xy vf20xy, vf22xy, vf24xy           	sqi.xyzw vf22xyzw, (vi08++)
 	nop                                     	nop
 	nop                                     	sqi.xyzw vf21xyzw, (vi08++)
-	nop                                     	ibeq vi01, vi02, L5DD5B0_04D7
+	nop                                     	ibeq vi01, vi02, carfx_clist_zneg_next
 	clipw.xyz vf20xyz, vf22w                	iaddiu vi02, vi00, 0xc0
-L5DD5B0_04D5:
+carfx_clist_zneg_keep:
 	nop                                     	sqi.xyzw vf18xyzw, (vi08++)
 	clipw.xyz vf23xyz, vf18w                	sqi.xyzw vf19xyzw, (vi08++)
-L5DD5B0_04D7:
-	addx.xyzw vf18xyzw, vf14xyzw, vf00x     	ibne vi03, vi04, L5DD5B0_04C1
+carfx_clist_zneg_next:
+	addx.xyzw vf18xyzw, vf14xyzw, vf00x     	ibne vi03, vi04, carfx_clist_zneg_loop
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
-	nop                                     	ibeq vi08, vi04, L5DD5B0_059E
+	nop                                     	ibeq vi08, vi04, carfx_clist_next
 	nop                                     	lq.xyzw vf16xyzw, -2(vi08)
-L5DD5B0_04DB:
+	; +z
+carfx_clist_zpos:
 	nop                                     	fcand vi01, 0x7df7df
-	nop                                     	ibeq vi01, vi00, L5DD5B0_0577
+	nop                                     	ibeq vi01, vi00, carfx_clist_fan
 	subw.y vf12y, vf00y, vf18w              	fcor vi01, 0xbefbef
-	subw.x vf12x, vf00x, vf16w              	ibne vi01, vi00, L5DD5B0_059E
+	subw.x vf12x, vf00x, vf16w              	ibne vi01, vi00, carfx_clist_next
 	nop                                     	fcand vi01, 0x410410
-	nop                                     	ibeq vi01, vi00, L5DD5B0_04FA
+	nop                                     	ibeq vi01, vi00, carfx_clist_yneg
 	nop                                     	lq.xyzw vf17xyzw, -1(vi08)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi04, vi08, 0
-L5DD5B0_04E3:
+carfx_clist_zpos_loop:
 	addw.xy vf13xy, vf12xy, vf26w           	lq.xyzw vf14xyzw, 2(vi03)
 	addx.xyzw vf22xyzw, vf16xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi03)
 	addx.xyzw vf16xyzw, vf18xyzw, vf00x     	iaddiu vi03, vi03, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	subw.y vf12y, vf00y, vf14w              	fmand vi01, vi02
-	mulay.xy accxy, vf22xy, vf13y           	ibeq vi01, vi02, L5DD5B0_04F5
+	mulay.xy accxy, vf22xy, vf13y           	ibeq vi01, vi02, carfx_clist_zpos_next
 	msubx.xy vf22xy, vf16xy, vf13x          	sq.xyzw vf22xyzw, 0(vi08)
 	mulay.xyzw accxyzw, vf17xyzw, vf13y     	sq.xyzw vf17xyzw, 1(vi08)
-	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	ibeq vi01, vi00, L5DD5B0_04F5
+	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	ibeq vi01, vi00, carfx_clist_zpos_next
 	mulw.w vf22w, vf00w, vf26w              	iaddiu vi08, vi08, 2
 	mulq.xy vf22xy, vf22xy, q               	nop
 	nop                                     	iaddiu vi02, vi00, 0x40
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi02, L5DD5B0_04F3
+	nop                                     	ibeq vi01, vi02, carfx_clist_zpos_keep
 	nop                                     	iaddiu vi02, vi00, 0xc0
 	nop                                     	isubiu vi08, vi08, 2
-L5DD5B0_04F3:
+carfx_clist_zpos_keep:
 	nop                                     	sqi.xyzw vf22xyzw, (vi08++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi08++)
-L5DD5B0_04F5:
-	addx.xyzw vf18xyzw, vf14xyzw, vf00x     	ibne vi03, vi04, L5DD5B0_04E3
+carfx_clist_zpos_next:
+	addx.xyzw vf18xyzw, vf14xyzw, vf00x     	ibne vi03, vi04, carfx_clist_zpos_loop
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf16xyzw, -2(vi08)
-	nop                                     	ibeq vi08, vi04, L5DD5B0_059E
+	nop                                     	ibeq vi08, vi04, carfx_clist_next
 	nop                                     	nop
-L5DD5B0_04FA:
+	; -y
+carfx_clist_yneg:
 	addaw.y accy, vf00y, vf18w              	fcand vi01, 0x3cf3cf
-	maddy.y vf12y, vf27y, vf18y             	ibeq vi01, vi00, L5DD5B0_0577
+	maddy.y vf12y, vf27y, vf18y             	ibeq vi01, vi00, carfx_clist_fan
 	addaw.x accx, vf00x, vf16w              	fcor vi01, 0xdf7df7
-	maddy.x vf12x, vf27x, vf16y             	ibne vi01, vi00, L5DD5B0_059E
+	maddy.x vf12x, vf27x, vf16y             	ibne vi01, vi00, carfx_clist_next
 	nop                                     	fcand vi01, 0x208208
-	nop                                     	ibeq vi01, vi00, L5DD5B0_051A
+	nop                                     	ibeq vi01, vi00, carfx_clist_ypos
 	nop                                     	lq.xyzw vf17xyzw, -1(vi08)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi04, vi08, 0
-L5DD5B0_0502:
+carfx_clist_yneg_loop:
 	add.xy vf13xy, vf12xy, vf00xy           	lq.xyzw vf14xyzw, 2(vi03)
 	addx.xyzw vf22xyzw, vf16xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi03)
 	addx.xyzw vf16xyzw, vf18xyzw, vf00x     	iaddiu vi03, vi03, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf14w              	fmand vi01, vi02
 	maddy.y vf12y, vf27y, vf14y             	sq.xyzw vf22xyzw, 0(vi08)
-	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi02, L5DD5B0_0515
+	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi02, carfx_clist_yneg_next
 	msubx.xyzw vf22xyzw, vf16xyzw, vf13x    	sq.xyzw vf17xyzw, 1(vi08)
-	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, L5DD5B0_0515
+	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, carfx_clist_yneg_next
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	iaddiu vi08, vi08, 2
 	nop                                     	iaddiu vi02, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	nop                                     	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi02, L5DD5B0_0513
+	nop                                     	ibeq vi01, vi02, carfx_clist_yneg_keep
 	nop                                     	iaddiu vi02, vi00, 0xc0
 	nop                                     	isubiu vi08, vi08, 2
-L5DD5B0_0513:
+carfx_clist_yneg_keep:
 	nop                                     	sqi.xyzw vf22xyzw, (vi08++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi08++)
-L5DD5B0_0515:
-	addx.xyzw vf18xyzw, vf14xyzw, vf00x     	ibne vi03, vi04, L5DD5B0_0502
+carfx_clist_yneg_next:
+	addx.xyzw vf18xyzw, vf14xyzw, vf00x     	ibne vi03, vi04, carfx_clist_yneg_loop
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf16xyzw, -2(vi08)
-	nop                                     	ibeq vi08, vi04, L5DD5B0_059E
+	nop                                     	ibeq vi08, vi04, carfx_clist_next
 	nop                                     	nop
-L5DD5B0_051A:
+	; +y
+carfx_clist_ypos:
 	addaw.y accy, vf00y, vf18w              	fcand vi01, 0x1c71c7
-	msuby.y vf12y, vf27y, vf18y             	ibeq vi01, vi00, L5DD5B0_0577
+	msuby.y vf12y, vf27y, vf18y             	ibeq vi01, vi00, carfx_clist_fan
 	addaw.x accx, vf00x, vf16w              	fcor vi01, 0xefbefb
-	msuby.x vf12x, vf27x, vf16y             	ibne vi01, vi00, L5DD5B0_059E
+	msuby.x vf12x, vf27x, vf16y             	ibne vi01, vi00, carfx_clist_next
 	nop                                     	fcand vi01, 0x104104
-	nop                                     	ibeq vi01, vi00, L5DD5B0_053A
+	nop                                     	ibeq vi01, vi00, carfx_clist_xneg
 	nop                                     	lq.xyzw vf17xyzw, -1(vi08)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi04, vi08, 0
-L5DD5B0_0522:
+carfx_clist_ypos_loop:
 	add.xy vf13xy, vf12xy, vf00xy           	lq.xyzw vf14xyzw, 2(vi03)
 	addx.xyzw vf22xyzw, vf16xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi03)
 	addx.xyzw vf16xyzw, vf18xyzw, vf00x     	iaddiu vi03, vi03, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf14w              	fmand vi01, vi02
 	msuby.y vf12y, vf27y, vf14y             	sq.xyzw vf22xyzw, 0(vi08)
-	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi02, L5DD5B0_0535
+	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi02, carfx_clist_ypos_next
 	msubx.xyzw vf22xyzw, vf16xyzw, vf13x    	sq.xyzw vf17xyzw, 1(vi08)
-	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, L5DD5B0_0535
+	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, carfx_clist_ypos_next
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	iaddiu vi08, vi08, 2
 	nop                                     	iaddiu vi02, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	nop                                     	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi02, L5DD5B0_0533
+	nop                                     	ibeq vi01, vi02, carfx_clist_ypos_keep
 	nop                                     	iaddiu vi02, vi00, 0xc0
 	nop                                     	isubiu vi08, vi08, 2
-L5DD5B0_0533:
+carfx_clist_ypos_keep:
 	nop                                     	sqi.xyzw vf22xyzw, (vi08++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi08++)
-L5DD5B0_0535:
-	addx.xyzw vf18xyzw, vf14xyzw, vf00x     	ibne vi03, vi04, L5DD5B0_0522
+carfx_clist_ypos_next:
+	addx.xyzw vf18xyzw, vf14xyzw, vf00x     	ibne vi03, vi04, carfx_clist_ypos_loop
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf16xyzw, -2(vi08)
-	nop                                     	ibeq vi08, vi04, L5DD5B0_059E
+	nop                                     	ibeq vi08, vi04, carfx_clist_next
 	nop                                     	nop
-L5DD5B0_053A:
+	; -x
+carfx_clist_xneg:
 	addaw.y accy, vf00y, vf18w              	fcand vi01, 0xc30c3
-	maddx.y vf12y, vf26y, vf18x             	ibeq vi01, vi00, L5DD5B0_0577
+	maddx.y vf12y, vf26y, vf18x             	ibeq vi01, vi00, carfx_clist_fan
 	addaw.x accx, vf00x, vf16w              	fcor vi01, 0xf7df7d
-	maddx.x vf12x, vf26x, vf16x             	ibne vi01, vi00, L5DD5B0_059E
+	maddx.x vf12x, vf26x, vf16x             	ibne vi01, vi00, carfx_clist_next
 	nop                                     	fcand vi01, 0x82082
-	nop                                     	ibeq vi01, vi00, L5DD5B0_055A
+	nop                                     	ibeq vi01, vi00, carfx_clist_xpos
 	nop                                     	lq.xyzw vf17xyzw, -1(vi08)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi04, vi08, 0
-L5DD5B0_0542:
+carfx_clist_xneg_loop:
 	add.xy vf13xy, vf12xy, vf00xy           	lq.xyzw vf14xyzw, 2(vi03)
 	addx.xyzw vf22xyzw, vf16xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi03)
 	addx.xyzw vf16xyzw, vf18xyzw, vf00x     	iaddiu vi03, vi03, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf14w              	fmand vi01, vi02
 	maddx.y vf12y, vf26y, vf14x             	sq.xyzw vf22xyzw, 0(vi08)
-	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi02, L5DD5B0_0555
+	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi02, carfx_clist_xneg_next
 	msubx.xyzw vf22xyzw, vf16xyzw, vf13x    	sq.xyzw vf17xyzw, 1(vi08)
-	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, L5DD5B0_0555
+	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, carfx_clist_xneg_next
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	iaddiu vi08, vi08, 2
 	nop                                     	iaddiu vi02, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	nop                                     	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi02, L5DD5B0_0553
+	nop                                     	ibeq vi01, vi02, carfx_clist_xneg_keep
 	nop                                     	iaddiu vi02, vi00, 0xc0
 	nop                                     	isubiu vi08, vi08, 2
-L5DD5B0_0553:
+carfx_clist_xneg_keep:
 	nop                                     	sqi.xyzw vf22xyzw, (vi08++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi08++)
-L5DD5B0_0555:
-	addx.xyzw vf18xyzw, vf14xyzw, vf00x     	ibne vi03, vi04, L5DD5B0_0542
+carfx_clist_xneg_next:
+	addx.xyzw vf18xyzw, vf14xyzw, vf00x     	ibne vi03, vi04, carfx_clist_xneg_loop
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf16xyzw, -2(vi08)
-	nop                                     	ibeq vi08, vi04, L5DD5B0_059E
+	nop                                     	ibeq vi08, vi04, carfx_clist_next
 	nop                                     	nop
-L5DD5B0_055A:
+	; +x
+carfx_clist_xpos:
 	addaw.y accy, vf00y, vf18w              	fcand vi01, 0x41041
-	msubx.y vf12y, vf26y, vf18x             	ibeq vi01, vi00, L5DD5B0_0577
+	msubx.y vf12y, vf26y, vf18x             	ibeq vi01, vi00, carfx_clist_fan
 	addaw.x accx, vf00x, vf16w              	fcor vi01, 0xfbefbe
-	msubx.x vf12x, vf26x, vf16x             	ibne vi01, vi00, L5DD5B0_059E
+	msubx.x vf12x, vf26x, vf16x             	ibne vi01, vi00, carfx_clist_next
 	nop                                     	fcand vi01, 0x41041
-	nop                                     	ibeq vi01, vi00, L5DD5B0_0577
+	nop                                     	ibeq vi01, vi00, carfx_clist_fan
 	nop                                     	lq.xyzw vf17xyzw, -1(vi08)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi04, vi08, 0
-L5DD5B0_0562:
+carfx_clist_xpos_loop:
 	add.xy vf13xy, vf12xy, vf00xy           	lq.xyzw vf14xyzw, 2(vi03)
 	addx.xyzw vf22xyzw, vf16xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi03)
 	addx.xyzw vf16xyzw, vf18xyzw, vf00x     	iaddiu vi03, vi03, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf14w              	fmand vi01, vi02
 	msubx.y vf12y, vf26y, vf14x             	sq.xyzw vf22xyzw, 0(vi08)
-	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi02, L5DD5B0_0575
+	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi02, carfx_clist_xpos_next
 	msubx.xyzw vf22xyzw, vf16xyzw, vf13x    	sq.xyzw vf17xyzw, 1(vi08)
-	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, L5DD5B0_0575
+	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, carfx_clist_xpos_next
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	iaddiu vi08, vi08, 2
 	nop                                     	iaddiu vi02, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	nop                                     	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi02, L5DD5B0_0573
+	nop                                     	ibeq vi01, vi02, carfx_clist_xpos_keep
 	nop                                     	iaddiu vi02, vi00, 0xc0
 	nop                                     	isubiu vi08, vi08, 2
-L5DD5B0_0573:
+carfx_clist_xpos_keep:
 	nop                                     	sqi.xyzw vf22xyzw, (vi08++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi08++)
-L5DD5B0_0575:
-	addx.xyzw vf18xyzw, vf14xyzw, vf00x     	ibne vi03, vi04, L5DD5B0_0562
+carfx_clist_xpos_next:
+	addx.xyzw vf18xyzw, vf14xyzw, vf00x     	ibne vi03, vi04, carfx_clist_xpos_loop
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
-L5DD5B0_0577:
-	nop                                     	ibeq vi08, vi04, L5DD5B0_059E
+	; the clipped polygon as a fan of triangles
+carfx_clist_fan:
+	nop                                     	ibeq vi08, vi04, carfx_clist_next
 	nop                                     	nop
 	add.z vf05z, vf00z, vf31z               	lqd.yzw vf14yzw, (--vi08)
 	add.z vf11z, vf00z, vf31z               	nop
@@ -1541,7 +1649,7 @@ L5DD5B0_0577:
 	mulay.xyzw accxyzw, vf08xyzw, vf16y     	nop
 	maddaz.xyzw accxyzw, vf09xyzw, vf16z    	nop
 	maddw.xyzw vf16xyzw, vf10xyzw, vf16w    	lqd.xyw vf11xyw, (--vi08)
-L5DD5B0_0588:
+carfx_clist_fan_loop:
 	nop                                     	sq.xyzw vf05xyzw, 0(vi05)
 	nop                                     	lqd.yzw vf17yzw, (--vi08)
 	nop                                     	sq.xyzw vf13xyzw, 1(vi05)
@@ -1555,52 +1663,54 @@ L5DD5B0_0588:
 	maddw.xyzw vf16xyzw, vf10xyzw, vf17w    	iaddiu vi05, vi05, 12
 	nop                                     	iaddiu vi09, vi09, 3
 	nop                                     	sq.xyzw vf15xyzw, -3(vi05)
-	nop                                     	ibne vi04, vi08, L5DD5B0_0588
+	nop                                     	ibne vi04, vi08, carfx_clist_fan_loop
 	nop                                     	sq.xyzw vf16xyzw, -2(vi05)
-	nop                                     	b L5DD5B0_059E
+	nop                                     	b carfx_clist_next
 	nop                                     	nop
-L5DD5B0_0599:
+	; the whole triangle is inside: copy it
+carfx_clist_inside:
 	nop                                     	sq.xyzw vf16xyzw, 0(vi05)
 	nop                                     	sq.xyzw vf18xyzw, 4(vi05)
 	nop                                     	sq.xyzw vf05xyzw, 8(vi05)
 	nop                                     	iaddiu vi05, vi05, 12
 	nop                                     	iaddiu vi09, vi09, 3
-L5DD5B0_059E:
-	addx.xyzw vf16xyzw, vf03xyzw, vf00x     	isubiu vi01, vi05, 0x286
+carfx_clist_next:
+	addx.xyzw vf16xyzw, vf03xyzw, vf00x     	isubiu vi01, vi05, STAGE_END_LIST
 	mulaw.xyzw accxyzw, vf31xyzw, vf00w     	iaddiu vi11, vi11, 12
-	maddax.xyw accxyw, vf28xyw, vf04x       	ibgez vi01, L5DD5B0_05A4
+	maddax.xyw accxyw, vf28xyw, vf04x       	ibgez vi01, carfx_clist_flush
 	madday.xyw accxyw, vf29xyw, vf04y       	lq.xyzw vf05xyzw, 8(vi11)
-	maddz.xyzw vf18xyzw, vf30xyzw, vf04z    	ibne vi11, vi10, L5DD5B0_04A5
+	maddz.xyzw vf18xyzw, vf30xyzw, vf04z    	ibne vi11, vi10, carfx_clist_loop
 	maddz.xyzw vf04xyzw, vf30xyzw, vf04z    	sq.xyzw vf03xyzw, 4(vi14)
-L5DD5B0_05A4:
+carfx_clist_flush:
 	nop                                     	iadd vi07, vi00, vi05
 	nop                                     	isubiu vi05, vi09, 3
-	nop                                     	lq.yzw vf01yzw, 1018(vi00)
-	nop                                     	ibltz vi05, L5DD5B0_05E5
-	nop                                     	iaddiu vi01, vi00, 0x242
-	nop                                     	bal vi08, L5DD5B0_05E9
+	nop                                     	lq.yzw vf01yzw, VU1_GIF_TAG(vi00)
+	nop                                     	ibltz vi05, carfx_batch_done
+	nop                                     	iaddiu vi01, vi00, STAGE
+	nop                                     	bal vi08, carfx_emit_clipped
 	nop                                     	iadd vi15, vi00, vi12
 	nop                                     	iadd vi12, vi00, vi13
 	nop                                     	iadd vi13, vi00, vi15
-	nop                                     	ibne vi11, vi10, L5DD5B0_0493
+	nop                                     	ibne vi11, vi10, carfx_clist
 	nop                                     	iadd vi14, vi00, vi12
-	nop                                     	b L5DD5B0_05E5
+	nop                                     	b carfx_batch_done
 	nop                                     	nop
-L5DD5B0_05B1:
+	; lists inside the guard band: triangles with any clip flag set are dropped
+carfx_glist:
 	sub.zw vf04zw, vf00zw, vf00zw           	lq.xyz vf07xyz, 0(vi11)
 	mulaw.xyzw accxyzw, vf31xyzw, vf00w     	lq.xyz vf08xyz, 4(vi11)
 	maddax.xyw accxyw, vf28xyw, vf07x       	lq.xyz vf09xyz, 8(vi11)
-	madday.xyw accxyw, vf29xyw, vf07y       	lq.yz vf01yz, 1021(vi00)
+	madday.xyw accxyw, vf29xyw, vf07y       	lq.yz vf01yz, VU1_CLIP_X(vi00)
 	maddz.xyzw vf07xyzw, vf30xyzw, vf07z    	lq.xyzw vf10xyzw, 2(vi11)
 	mulaw.xyzw accxyzw, vf31xyzw, vf00w     	move.zw vf05zw, vf04zw
 	maddax.xyw accxyw, vf28xyw, vf08x       	move.zw vf06zw, vf04zw
 	madday.xyw accxyw, vf29xyw, vf08y       	mr32.x vf03x, vf01x
 	maddz.xyzw vf08xyzw, vf30xyzw, vf08z    	iaddiu vi09, vi00, 0
 	mulaw.xyzw accxyzw, vf31xyzw, vf00w     	lq.xy vf04xy, 1(vi11)
-	maddax.xyw accxyw, vf28xyw, vf09x       	lq.yz vf03yz, 1022(vi00)
+	maddax.xyw accxyw, vf28xyw, vf09x       	lq.yz vf03yz, VU1_CLIP_Y(vi00)
 	madday.xyw accxyw, vf29xyw, vf09y       	fcset 0
-	maddz.xyzw vf09xyzw, vf30xyzw, vf09z    	iaddiu vi07, vi00, 0x242
-L5DD5B0_05BE:
+	maddz.xyzw vf09xyzw, vf30xyzw, vf09z    	iaddiu vi07, vi00, STAGE
+carfx_glist_loop:
 	adda.z accz, vf00z, vf01z               	sq.xyzw vf08xyzw, 4(vi07)
 	mul.xy vf12xy, vf07xy, vf03xy           	lq.xy vf05xy, 5(vi11)
 	maddw.z vf12z, vf03z, vf07w             	lq.xyzw vf11xyzw, 6(vi11)
@@ -1617,41 +1727,44 @@ L5DD5B0_05BE:
 	maddz.xyzw vf07xyzw, vf30xyzw, vf07z    	fcand vi01, 0x3ffff
 	mulaw.xyzw accxyzw, vf31xyzw, vf00w     	iadd vi01, vi01, vi02
 	maddax.xyw accxyw, vf28xyw, vf08x       	lq.xyz vf12xyz, 20(vi11)
-	madday.xyw accxyw, vf29xyw, vf08y       	ibne vi01, vi00, L5DD5B0_05D4
+	madday.xyw accxyw, vf29xyw, vf08y       	ibne vi01, vi00, carfx_glist_next
 	maddz.xyzw vf08xyzw, vf30xyzw, vf08z    	sq.xyzw vf06xyzw, 9(vi07)
 	nop                                     	sq.xyzw vf09xyzw, 8(vi07)
 	nop                                     	sq.xyzw vf11xyzw, 10(vi07)
 	nop                                     	iaddiu vi07, vi07, 12
 	nop                                     	iaddiu vi09, vi09, 3
-L5DD5B0_05D4:
-	nop                                     	isubiu vi01, vi07, 0x286
+carfx_glist_next:
+	nop                                     	isubiu vi01, vi07, STAGE_END_LIST
 	mulaw.xyzw accxyzw, vf31xyzw, vf00w     	lq.xy vf04xy, 13(vi11)
 	maddax.xyw accxyw, vf28xyw, vf12x       	iaddiu vi11, vi11, 12
-	madday.xyw accxyw, vf29xyw, vf12y       	ibgez vi01, L5DD5B0_05DB
+	madday.xyw accxyw, vf29xyw, vf12y       	ibgez vi01, carfx_glist_flush
 	maddz.xyzw vf09xyzw, vf30xyzw, vf12z    	lq.xyzw vf10xyzw, 2(vi11)
-	nop                                     	ibne vi11, vi10, L5DD5B0_05BE
+	nop                                     	ibne vi11, vi10, carfx_glist_loop
 	nop                                     	nop
-L5DD5B0_05DB:
+carfx_glist_flush:
 	nop                                     	isubiu vi05, vi09, 3
-	nop                                     	lq.yzw vf01yzw, 1018(vi00)
-	nop                                     	ibltz vi05, L5DD5B0_05E5
-	nop                                     	iaddiu vi01, vi00, 0x242
-	nop                                     	bal vi08, L5DD5B0_05E9
+	nop                                     	lq.yzw vf01yzw, VU1_GIF_TAG(vi00)
+	nop                                     	ibltz vi05, carfx_batch_done
+	nop                                     	iaddiu vi01, vi00, STAGE
+	nop                                     	bal vi08, carfx_emit_clipped
 	nop                                     	iadd vi15, vi00, vi12
 	nop                                     	iadd vi12, vi00, vi13
 	nop                                     	iadd vi13, vi00, vi15
-	nop                                     	ibne vi11, vi10, L5DD5B0_05B1
+	nop                                     	ibne vi11, vi10, carfx_glist
 	nop                                     	iadd vi14, vi00, vi12
-L5DD5B0_05E5:
-	nop[e]                                  	iaddiu vi15, vi00, 0x28
+	; end of the batch: stop, and start again at carfx_batch
+carfx_batch_done:
+	nop[e]                                  	iaddiu vi15, vi00, 0x28                 	; carfx_batch
 	nop                                     	nop
 	nop                                     	jr vi15
 	nop                                     	nop
-L5DD5B0_05E9:
-	nop                                     	iaddiu vi02, vi00, 0x4000
+	; subroutine (return vi08): project the staging buffer from vi01 (vi07 its end) into the output buffer
+	; vi14 with fog and the GIF tag, and kick it
+carfx_emit_clipped:
+	nop                                     	iaddiu vi02, vi00, GIF_EOP/2
 	nop                                     	iadd vi02, vi02, vi02
 	nop                                     	ior vi09, vi09, vi02
-	addax.xyzw accxyzw, vf02xyzw, vf00x     	lq.zw vf03zw, 1014(vi00)
+	addax.xyzw accxyzw, vf02xyzw, vf00x     	lq.zw vf03zw, VU1_FOG(vi00)
 	nop                                     	lq.xyzw vf07xyzw, 0(vi01)
 	msubaz.w accw, vf03w, vf03z             	lq.xyw vf04xyw, 1(vi01)
 	maddz.w vf07w, vf07w, vf03z             	div q, vf00w, vf07w
@@ -1664,7 +1777,7 @@ L5DD5B0_05E9:
 	maddq.xyz vf07xyz, vf07xyz, q           	iaddiu vi03, vi14, 1
 	max.w vf06w, vf07w, vf02w               	isw.x vi09, 0(vi14)x
 	mulq.xyz vf08xyz, vf04xyz, q            	sq.yzw vf01yzw, 0(vi14)
-L5DD5B0_05F9:
+carfx_emit_clipped_loop:
 	ftoi0.xyzw vf16xyzw, vf05xyzw           	div q, vf00w, vf09w
 	add.w vf07w, vf06w, vf04w               	lq.xyzw vf14xyzw, 8(vi02)
 	minii.w vf09w, vf13w, i                 	lq.xyw vf15xyw, 9(vi02)
@@ -1673,7 +1786,7 @@ L5DD5B0_05F9:
 	ftoi4.xyzw vf07xyzw, vf07xyzw           	iaddiu vi04, vi02, 4
 	max.w vf01w, vf09w, vf02w               	move.w vf03w, vf15w
 	mulq.xyz vf06xyz, vf10xyz, q            	lq.xyzw vf16xyzw, 10(vi02)
-	maddz.w vf08w, vf14w, vf03z             	ibeq vi04, vi07, L5DD5B0_0621
+	maddz.w vf08w, vf14w, vf03z             	ibeq vi04, vi07, carfx_emit_clipped_kick
 	maddq.xyz vf04xyz, vf09xyz, q           	sq.xyzw vf07xyzw, 2(vi03)
 	ftoi0.xyzw vf18xyzw, vf12xyzw           	div q, vf00w, vf14w
 	add.w vf04w, vf01w, vf11w               	sq.xyz vf06xyz, 3(vi03)
@@ -1683,7 +1796,7 @@ L5DD5B0_05F9:
 	ftoi4.xyzw vf04xyzw, vf04xyzw           	iaddiu vi02, vi04, 4
 	max.w vf06w, vf14w, vf02w               	lq.xyzw vf18xyzw, 10(vi04)
 	maddq.xyz vf01xyz, vf14xyz, q           	move.w vf17w, vf10w
-	mulq.xyz vf07xyz, vf15xyz, q            	ibeq vi02, vi07, L5DD5B0_0621
+	mulq.xyz vf07xyz, vf15xyz, q            	ibeq vi02, vi07, carfx_emit_clipped_kick
 	maddz.w vf13w, vf09w, vf03z             	sq.xyzw vf04xyzw, 5(vi03)
 	add.w vf01w, vf06w, vf03w               	lq.xyw vf15xyw, 9(vi02)
 	ftoi0.xyzw vf05xyzw, vf16xyzw           	div q, vf00w, vf09w
@@ -1693,7 +1806,7 @@ L5DD5B0_05F9:
 	ftoi4.xyzw vf01xyzw, vf01xyzw           	sq.xyzw vf05xyzw, 7(vi03)
 	maddz.w vf07w, vf14w, vf03z             	lq.xyzw vf05xyzw, 10(vi02)
 	max.w vf08w, vf09w, vf02w               	sq.xyz vf07xyz, 6(vi03)
-	maddq.xyz vf19xyz, vf09xyz, q           	ibeq vi04, vi07, L5DD5B0_0621
+	maddq.xyz vf19xyz, vf09xyz, q           	ibeq vi04, vi07, carfx_emit_clipped_kick
 	mulq.xyz vf06xyz, vf10xyz, q            	sq.xyzw vf01xyzw, 8(vi03)
 	minii.w vf12w, vf07w, i                 	div q, vf00w, vf14w
 	add.w vf19w, vf08w, vf17w               	lq.xyw vf10xyw, 9(vi04)
@@ -1703,9 +1816,9 @@ L5DD5B0_05F9:
 	ftoi4.xyzw vf19xyzw, vf19xyzw           	sq.xyz vf06xyz, 9(vi03)
 	max.w vf11w, vf10w, vf10w               	sq.xyzw vf07xyzw, 10(vi03)
 	maddq.xyz vf07xyz, vf14xyz, q           	iaddiu vi03, vi03, 12
-	maddz.w vf13w, vf09w, vf03z             	ibne vi02, vi07, L5DD5B0_05F9
+	maddz.w vf13w, vf09w, vf03z             	ibne vi02, vi07, carfx_emit_clipped_loop
 	mulq.xyz vf08xyz, vf15xyz, q            	sq.xyzw vf19xyzw, -1(vi03)
-L5DD5B0_0621:
+carfx_emit_clipped_kick:
 	nop                                     	jr vi08
 	nop                                     	xgkick vi14
 	.EndMPG

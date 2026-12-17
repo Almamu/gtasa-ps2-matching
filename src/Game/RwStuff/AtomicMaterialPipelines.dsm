@@ -1,56 +1,119 @@
-; VU1 code of the atomic and material pipelines (AtomicMaterialPipelines_overlay.cpp).
+; VU1 code of the sprite and textured-triangle material pipelines that AtomicMaterialPipelines_overlay.cpp creates
+; (func_00896860 and on); their bridges are SpritePipelinePS2.cpp's. They draw camera-facing sprites, quads given by
+; a corner and two axes, and loose textured triangles, from the instance data the sprite render functions make.
 ;
-; Disassembled by tools/vu-disasm.py; tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA
-; packet whose VIF codes upload the code that follows (DMA/MPG, .EndMPG, .EndDmaData).
+; Hand-maintained: first disassembled from the game's bytes by tools/vu-disasm.py (don't rerun it over this file),
+; then named and commented; `python3 tools/vu-disasm.py --verify` checks that each chain still assembles to the
+; game's bytes. tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA packet whose VIF codes upload
+; the code that follows (DMA/MPG, .EndMPG, .EndDmaData). Names (symbols, labels, register roles) are ours.
+;
+; What the programs share:
+;   - The input: the PS2All material pipeline's clusters, one qword each, interleaved per primitive in the order of
+;     their cluster slots (func_003954D8), the stride the pipeline's func_00395768 call gives; a batch is ITOP
+;     primitives. The pipeline's VIF offset (func_00395AE0) is where the second input buffer starts: the programs keep
+;     both buffers' addresses (TOPS and the other) and swap them after each batch instead of reading XTOP again.
+;   - The transform: RenderWare's object-to-camera matrix (VU1_MATRIX, w = z) folded with the raster's size into an
+;     object-to-screen matrix (vf01-vf04): each row's x, y less half its w, times the width and height, the last
+;     row's z times the z scale. x/w and y/w then land on the raster; vf30 adds the screen offset and the z shift.
+;   - Clipping: vf24 and vf26 hold the clip frame's scales (1/half width, 1/half height) and the projection's z
+;     terms, which take the transformed point to RenderWare's clip space for CLIPW. Without a clipper a primitive
+;     that crosses the frame gets ADC set in the w the code writes into its XYZF2s (FCAND of the last flags plus
+;     0x7FFF: 0x8000, else F = 255), so the GS doesn't draw it.
+;   - The output: two output buffers after the input ones, alternated per batch: a GIF tag (SPRITE_GIF_TAG's PRIM and
+;     registers, NLOOP the primitive count, EOP), the primitives, then XGKICK.
+;   - The clipping programs (vu_005EB040, vu_005EBEF0, vu_005ECF20, vu_005EDDD0) first write the batch's triangles
+;     to a list after the output buffers (7 qwords a triangle: ST, the colour and xyz of the first vertex, ST and xyz
+;     of the other two; 9, ST RGBA xyz a vertex, when each vertex has its colour), then clip each triangle against
+;     the six planes of the clip frame (near, far, -y, +y, -x, +x) into a polygon and emit it as a fan of triangles
+;     (ST RGBAQ XYZF2 a vertex) into the output buffer (OUT_BUFFERS), which is projected and kicked whenever it
+;     fills up.
 
 	.data
 
-; vu_005CB390: 4 instruction pairs
+	; VU1 memory RenderWare's driver fills before a batch (names are ours): the camera block (skyinst.c's
+	; func_00363E38, from func_003666D0's values) and the material's (ps2allbridge.h's RpMeshPS2All*Upload macros)
+	.equ VU1_MATRIX,        1008	; 1008-1011: object to camera (the LTM times the view matrix), a row each, w = z
+	.equ VU1_FOG,           1014	; x, y: the guard band's ratios; z: -255 / (fog end - fog start); w: fog end
+	.equ VU1_SCREEN_SCALE,  1015	; x, y: the raster's width and height; z: the camera's z scale
+	.equ VU1_SCREEN_SHIFT,  1016	; z: the camera's z shift
+	.equ VU1_SCREEN_OFFSET, 1017	; x, y: the raster's centre on the GS's 4096x4096 drawing plane
+	.equ VU1_COLOUR_SCALE,  1019	; rgba: the material's colour times the colour scale
+	.equ VU1_CLIP_X,        1021	; x: the clip frame's half width (2048 - width/2, or width/2 + 5), y: 1/x,
+					;    z: the projection's z term (-2fn/(f-n), parallel -(f+n)/(f-n)), w: far
+	.equ VU1_CLIP_Y,        1022	; likewise for the height; z: (f+n)/(f-n) (parallel 2/(f-n)), w: near
+	; the sprite bridges' (SpritePipelinePS2.cpp) and the programs' own
+	.equ SPRITE_GIF_TAG,    975	; the primitives' GIF tag (VU_GIFTAG_ADDRESS, 0x3CF): PRIM, the registers
+	.equ FOG_CONSTS,        996	; the clipping programs' fog: x -255 / (fog end - fog start), y fog end, w 255
+	.equ OUT_BUFFERS,       998	; x: the output buffer being filled, y: the other one (the clipping programs)
+
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005CB390: the empty program; 4 instruction pairs
+; (every pipeline's default program slots)
+;
+; Ends at once ([e]); the next MSCNT starts over.
 	.global vu_005CB390
 vu_005CB390:
 	DMAret *
 	MPG 0, *
-L5CB390_0000:
+empty_program:
 	nop[e]                                  	nop
 	nop                                     	nop
-	nop                                     	b L5CB390_0000
+	nop                                     	b empty_program
 	nop                                     	nop
 	.EndMPG
 	.EndDmaData
 
-; vu_005CB3C0: 180 instruction pairs
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005CB3C0: screen-facing sprites; 180 instruction pairs
+; (func_00896860's program 0: PS2Sprite2dBridgeCallBack's normal state)
+;
+; Each sprite is a centre, a half size and a rotation: the centre goes through the object-to-screen matrix and the
+; four corners are offset from it on screen by the rotated half size. Input: 4 qwords a sprite (VIF offset 120):
+;   +0  the centre (x, y, z)
+;   +1  r, g, b, a (bytes, scaled by the colour scale)
+;   +2  the half width, half height, sine and cosine of the rotation
+;   +3  u1, v1, u2, v2 (16-bit, 1/4096 units: the texture's corners)
+; Output: 12 qwords a sprite, the two triangles of the quad (ST RGBAQ XYZF2, ST XYZF2, ST XYZF2, XYZF2, ST XYZF2,
+; ST XYZF2: PS2Sprite2dWritePacket's registers); a sprite with a corner outside the clip frame gets ADC set.
+; Registers: vi02/vi03 the input buffers, vi04/vi05 the output buffers, vi06 the input, vi07 the sprites left, vi08
+; the GIF tag (kicked), vi09 the output; vf09 the transformed centre, vf13/vf10/vf07/vf06 the corners.
 	.global vu_005CB3C0
 vu_005CB3C0:
 	DMAret *
 	MPG 0, *
+	; the object-to-screen matrix (vf01-vf04) from VU1_MATRIX and the raster's size, the screen offset and
+	; z shift (vf30), the colour scale (vf28), the clip scales and z terms (vf24, vf26)
 	sub.z vf01z, vf01z, vf01z               	mr32.z vf04z, vf00z
 	sub.z vf02z, vf02z, vf02z               	nop
 	sub.z vf03z, vf03z, vf03z               	nop
 	nop[i]                                  	loi 0.5
-	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, 1008(vi00)
-	nop                                     	lq.xyw vf02xyw, 1009(vi00)
-	nop                                     	lq.xyw vf03xyw, 1010(vi00)
-	nop                                     	lq.xyw vf04xyw, 1011(vi00)
-	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, 1016(vi00)
-	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, 1017(vi00)
-	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, 1019(vi00)
-	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, 1015(vi00)
+	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, VU1_MATRIX(vi00)
+	nop                                     	lq.xyw vf02xyw, VU1_MATRIX+1(vi00)
+	nop                                     	lq.xyw vf03xyw, VU1_MATRIX+2(vi00)
+	nop                                     	lq.xyw vf04xyw, VU1_MATRIX+3(vi00)
+	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, VU1_SCREEN_SHIFT(vi00)
+	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, VU1_SCREEN_OFFSET(vi00)
+	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, VU1_COLOUR_SCALE(vi00)
+	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, VU1_SCREEN_SCALE(vi00)
 	subw.xy vf01xy, vf01xy, vf05w           	nop
 	subw.xy vf02xy, vf02xy, vf06w           	nop
-	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, 1021(vi00)
-	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, 1022(vi00)
+	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, VU1_CLIP_X(vi00)
+	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, VU1_CLIP_Y(vi00)
 	add.xy vf30xy, vf30xy, vf31xy           	nop
 	nop                                     	mr32.x vf26x, vf26x
 	mul.xy vf01xy, vf01xy, vf29xy           	mr32.x vf24x, vf26x
 	mul.xy vf02xy, vf02xy, vf29xy           	nop
 	mul.xy vf03xy, vf03xy, vf29xy           	nop
 	mul.xyz vf04xyz, vf04xyz, vf29xyz       	nop
+	; the input buffers (TOPS, then the one at the VIF offset) and the two output buffers
 	nop                                     	xtop vi02
 	nop                                     	iaddiu vi03, vi00, 0x78
 	nop                                     	iaddiu vi04, vi00, 0xf0
 	nop                                     	iaddiu vi05, vi00, 0x259
-L5CB3C0_001A:
-	addw.z vf13z, vf00z, vf00w              	lq.yzw vf06yzw, 975(vi00)
+	; a batch: the GIF tag, then the first sprite (the loop finishes one while it starts
+	; the next)
+s2d_batch:
+	addw.z vf13z, vf00z, vf00w              	lq.yzw vf06yzw, SPRITE_GIF_TAG(vi00)
 	nop                                     	iadd vi06, vi00, vi02
 	nop                                     	lq.xyzw vf05xyzw, 3(vi06)
 	nop                                     	iadd vi01, vi00, vi04
@@ -120,9 +183,9 @@ L5CB3C0_001A:
 	ftoi4.xyz vf10xyz, vf10xyz              	iaddiu vi06, vi06, 4
 	clipw.xyz vf13xyz, vf10w                	sq.xyz vf07xyz, -10(vi09)
 	ftoi4.xyz vf13xyz, vf11xyz              	sq.xyz vf09xyz, -8(vi09)
-	maddw.z vf06z, vf24z, vf06w             	iblez vi07, L5CB3C0_00A4
+	maddw.z vf06z, vf24z, vf06w             	iblez vi07, s2d_kick
 	clipw.xyz vf08xyz, vf07w                	sq.xyz vf10xyz, -6(vi09)
-L5CB3C0_0062:
+s2d_loop:
 	addz.x vf12x, vf00x, vf05z              	nop
 	addw.y vf12y, vf00y, vf05w              	nop
 	addw.z vf05z, vf00z, vf00w              	lq.xyzw vf08xyzw, 1(vi06)
@@ -187,9 +250,10 @@ L5CB3C0_0062:
 	ftoi4.xyz vf10xyz, vf10xyz              	isubiu vi07, vi07, 1
 	clipw.xyz vf08xyz, vf08w                	sq.xyz vf07xyz, -10(vi09)
 	ftoi4.xyz vf13xyz, vf12xyz              	sq.xyz vf11xyz, -8(vi09)
-	maddw.z vf06z, vf24z, vf06w             	ibgtz vi07, L5CB3C0_0062
+	maddw.z vf06z, vf24z, vf06w             	ibgtz vi07, s2d_loop
 	clipw.xyz vf09xyz, vf07w                	sq.xyz vf10xyz, -6(vi09)
-L5CB3C0_00A4:
+	; the last sprite's stores and its ADC; swap the input and output buffers, kick the packet and end the batch
+s2d_kick:
 	nop                                     	sq.xyz vf10xyz, -5(vi09)
 	nop                                     	sq.xyz vf13xyz, -3(vi09)
 	clipw.xyz vf06xyz, vf06w                	sq.xyz vf07xyz, -1(vi09)
@@ -204,33 +268,43 @@ L5CB3C0_00A4:
 	nop                                     	xgkick vi08
 	nop[e]                                  	iadd vi04, vi00, vi05
 	nop                                     	iadd vi05, vi00, vi01
-	nop                                     	b L5CB3C0_001A
+	nop                                     	b s2d_batch
 	nop                                     	nop
 	.EndMPG
 	.EndDmaData
 
-; vu_005CB970: 123 instruction pairs
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005CB970: screen-space sprites; 123 instruction pairs
+; (func_00896860's program 1: PS2Sprite2dBridgeCallBack's alternate state)
+;
+; As vu_005CB3C0 with the centre already on the screen (no transform, no clipping): x, y from the raster's
+; top-left corner (the screen offset less half the raster's size is added), z as it is. Same input and output.
+; Registers: vi01/vi02 the input buffers, vi03/vi04 the output buffers, vi05 the input, vi06 the sprites left, vi07
+; the GIF tag (kicked), vi08 the output; vf30 the raster's top-left corner and the z shift.
 	.global vu_005CB970
 vu_005CB970:
 	DMAret *
 	MPG 0, *
+	; the raster's top-left corner on the GS plane (vf30) and the colour scale (vf28)
 	nop[i]                                  	loi 0.5
-	nop                                     	lq.xyz vf29xyz, 1015(vi00)
-	nop                                     	lq.xyz vf30xyz, 1016(vi00)
-	nop                                     	lq.xy vf31xy, 1017(vi00)
+	nop                                     	lq.xyz vf29xyz, VU1_SCREEN_SCALE(vi00)
+	nop                                     	lq.xyz vf30xyz, VU1_SCREEN_SHIFT(vi00)
+	nop                                     	lq.xy vf31xy, VU1_SCREEN_OFFSET(vi00)
 	muli.xy vf01xy, vf29xy, i               	nop
 	add.xy vf30xy, vf30xy, vf31xy           	nop
 	sub.xy vf30xy, vf30xy, vf01xy           	nop
-	nop                                     	lq.xyzw vf28xyzw, 1019(vi00)
+	nop                                     	lq.xyzw vf28xyzw, VU1_COLOUR_SCALE(vi00)
 	nop                                     	nop
+	; the input buffers (TOPS, then the one at the VIF offset) and the two output buffers
 	nop                                     	xtop vi01
 	nop                                     	iaddiu vi02, vi00, 0x78
 	nop                                     	iaddiu vi03, vi00, 0xf0
 	nop                                     	iaddiu vi04, vi00, 0x259
-L5CB970_000D:
+	; a batch: the GIF tag, then the first sprite
+s2d_screen_batch:
 	nop                                     	iadd vi05, vi00, vi01
 	nop                                     	lq.xyzw vf01xyzw, 3(vi05)
-	itof0.xyzw vf01xyzw, vf01xyzw           	lq.yzw vf02yzw, 975(vi00)
+	itof0.xyzw vf01xyzw, vf01xyzw           	lq.yzw vf02yzw, SPRITE_GIF_TAG(vi00)
 	nop[i]                                  	loi 0.000244140625
 	muli.xyzw vf01xyzw, vf01xyzw, i         	iadd vi08, vi00, vi03
 	addw.z vf10z, vf00z, vf00w              	xitop vi06
@@ -276,9 +350,9 @@ L5CB970_000D:
 	add.xy vf07xy, vf05xy, vf30xy           	sq.xyz vf03xyz, 8(vi08)
 	ftoi4.xyz vf04xyz, vf04xyz              	isubiu vi06, vi06, 1
 	ftoi4.xyz vf09xyz, vf09xyz              	sq.xyzw vf11xyzw, 1(vi08)
-	ftoi4.xyz vf08xyz, vf08xyz              	iblez vi06, L5CB970_006C
+	ftoi4.xyz vf08xyz, vf08xyz              	iblez vi06, s2d_screen_kick
 	ftoi4.xyz vf07xyz, vf07xyz              	iaddiu vi08, vi08, 12
-L5CB970_003F:
+s2d_screen_loop:
 	addz.x vf10x, vf00x, vf01z              	lq.xyz vf05xyz, 0(vi05)
 	addw.y vf10y, vf00y, vf01w              	lq.xyzw vf03xyzw, 1(vi05)
 	addw.z vf01z, vf00z, vf00w              	lq.xyzw vf06xyzw, 2(vi05)
@@ -322,9 +396,10 @@ L5CB970_003F:
 	add.xy vf05xy, vf08xy, vf30xy           	nop
 	ftoi4.xyz vf04xyz, vf02xyz              	isubiu vi06, vi06, 1
 	ftoi4.xyz vf09xyz, vf03xyz              	nop
-	ftoi4.xyz vf08xyz, vf06xyz              	ibgtz vi06, L5CB970_003F
+	ftoi4.xyz vf08xyz, vf06xyz              	ibgtz vi06, s2d_screen_loop
 	ftoi4.xyz vf07xyz, vf05xyz              	nop
-L5CB970_006C:
+	; the last sprite's stores; swap the input and output buffers, kick the packet and end the batch
+s2d_screen_kick:
 	nop                                     	sq.xyz vf04xyz, -10(vi08)
 	nop                                     	sq.xyz vf09xyz, -8(vi08)
 	nop                                     	sq.xyz vf08xyz, -6(vi08)
@@ -338,43 +413,62 @@ L5CB970_006C:
 	nop                                     	iadd vi02, vi00, vi06
 	nop[e]                                  	iadd vi03, vi00, vi04
 	nop                                     	iadd vi04, vi00, vi05
-	nop                                     	b L5CB970_000D
+	nop                                     	b s2d_screen_batch
 	nop                                     	nop
 	.EndMPG
 	.EndDmaData
 
-; vu_005D31E0: 244 instruction pairs
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005D31E0: quads; 244 instruction pairs
+; (func_008970F0's program 0: PS2SpriteQuadsBridgeCallBack without fog)
+;
+; Each quad is a corner and two axes: its four corners are corner + axis1 * (r.x or r.y) + axis2 * (r.z or r.w), the
+; whole texture on it (fixed ST). Input: 5 qwords a quad (VIF offset 140):
+;   +0  the corner (x, y, z)
+;   +1  r, g, b, a (bytes)
+;   +2  the first axis
+;   +3  the second axis
+;   +4  the rectangle r: where the quad starts and ends along each axis
+; Output: 12 qwords a quad (the GIF tag's ST RGBAQ XYZF2, ST XYZF2 x2, XYZF2, ST XYZF2 x2: two triangles), ADC set
+; when a corner is outside the clip frame.
+; Registers: vi02/vi03 the input buffers, vi04/vi05 the output buffers, vi06 the input, vi07 the quads left, vi08 the
+; GIF tag (kicked), vi09 the output; vf05-vf08 the corners' ST.
 	.global vu_005D31E0
 vu_005D31E0:
 	DMAret *
 	MPG 0, *
+	; the object-to-screen matrix (vf01-vf04) from VU1_MATRIX and the raster's size, the screen offset and
+	; z shift (vf30), the colour scale (vf28), the clip scales and z terms (vf24, vf26)
 	sub.z vf01z, vf01z, vf01z               	mr32.z vf04z, vf00z
 	sub.z vf02z, vf02z, vf02z               	nop
 	sub.z vf03z, vf03z, vf03z               	nop
 	nop[i]                                  	loi 0.5
-	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, 1008(vi00)
-	nop                                     	lq.xyw vf02xyw, 1009(vi00)
-	nop                                     	lq.xyw vf03xyw, 1010(vi00)
-	nop                                     	lq.xyw vf04xyw, 1011(vi00)
-	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, 1016(vi00)
-	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, 1017(vi00)
-	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, 1019(vi00)
-	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, 1015(vi00)
+	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, VU1_MATRIX(vi00)
+	nop                                     	lq.xyw vf02xyw, VU1_MATRIX+1(vi00)
+	nop                                     	lq.xyw vf03xyw, VU1_MATRIX+2(vi00)
+	nop                                     	lq.xyw vf04xyw, VU1_MATRIX+3(vi00)
+	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, VU1_SCREEN_SHIFT(vi00)
+	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, VU1_SCREEN_OFFSET(vi00)
+	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, VU1_COLOUR_SCALE(vi00)
+	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, VU1_SCREEN_SCALE(vi00)
 	subw.xy vf01xy, vf01xy, vf05w           	nop
 	subw.xy vf02xy, vf02xy, vf06w           	nop
-	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, 1021(vi00)
-	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, 1022(vi00)
+	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, VU1_CLIP_X(vi00)
+	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, VU1_CLIP_Y(vi00)
 	add.xy vf30xy, vf30xy, vf31xy           	nop
 	nop                                     	mr32.x vf26x, vf26x
 	mul.xy vf01xy, vf01xy, vf29xy           	mr32.x vf24x, vf26x
 	mul.xy vf02xy, vf02xy, vf29xy           	nop
 	mul.xy vf03xy, vf03xy, vf29xy           	nop
 	mul.xyz vf04xyz, vf04xyz, vf29xyz       	nop
+	; the input buffers (TOPS, then the one at the VIF offset) and the two output buffers
 	nop                                     	xtop vi02
 	nop                                     	iaddiu vi03, vi00, 0x8c
 	nop                                     	iaddiu vi04, vi00, 0x118
 	nop                                     	iaddiu vi05, vi00, 0x269
-L5D31E0_001A:
+	; a batch: the GIF tag (NLOOP the quad count, EOP), the corners' ST, the first two quads
+	; (software pipelined: each pass finishes one quad and starts the next)
+quad_batch:
 	addw.z vf05z, vf00z, vf00w              	xitop vi07
 	addw.xz vf06xz, vf00xz, vf00w           	iaddiu vi08, vi00, 0x4000
 	nop                                     	iadd vi06, vi00, vi07
@@ -382,7 +476,7 @@ L5D31E0_001A:
 	nop                                     	ior vi08, vi08, vi06
 	nop                                     	iadd vi06, vi00, vi02
 	max.xy vf05xy, vf00xy, vf00xy           	lq.xyzw vf16xyzw, 1(vi06)
-	max.y vf06y, vf00y, vf00y               	lq.yzw vf09yzw, 975(vi00)
+	max.y vf06y, vf00y, vf00y               	lq.yzw vf09yzw, SPRITE_GIF_TAG(vi00)
 	itof0.xyzw vf16xyzw, vf16xyzw           	lq.xyz vf10xyz, 2(vi06)
 	addw.xyz vf07xyz, vf00xyz, vf00w        	lq.xyzw vf12xyzw, 4(vi06)
 	max.x vf08x, vf00x, vf00x               	iadd vi09, vi00, vi04
@@ -436,7 +530,7 @@ L5D31E0_001A:
 	clipw.xyz vf09xyz, vf11w                	sq.xyz vf05xyz, 10(vi09)
 	ftoi4.xyz vf10xyz, vf17xyz              	isubiu vi07, vi07, 1
 	clipw.xyz vf15xyz, vf13w                	iaddiu vi06, vi06, 5
-	ftoi4.xyz vf12xyz, vf12xyz              	iblez vi07, L5D31E0_00DE
+	ftoi4.xyz vf12xyz, vf12xyz              	iblez vi07, quad_one
 	addq.z vf01z, vf00z, q                  	iaddiu vi09, vi09, 12
 	clipw.xyz vf16xyz, vf10w                	lq.xyzw vf18xyzw, 1(vi06)
 	muly.xyz vf16xyz, vf11xyz, vf14y        	lq.xyzw vf17xyzw, 4(vi06)
@@ -494,9 +588,10 @@ L5D31E0_001A:
 	clipw.xyz vf15xyz, vf11w                	sq.xyz vf19xyz, -8(vi09)
 	ftoi4.xyz vf10xyz, vf17xyz              	isubiu vi07, vi07, 1
 	clipw.xyz vf12xyz, vf13w                	iaddiu vi09, vi09, 12
-	ftoi4.xyz vf12xyz, vf18xyz              	iblez vi07, L5D31E0_00CE
+	ftoi4.xyz vf12xyz, vf18xyz              	iblez vi07, quad_finish
 	addq.z vf01z, vf00z, q                  	iaddiu vi06, vi06, 5
-L5D31E0_0093:
+	; the quads after the first two
+quad_loop:
 	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	lq.xyzw vf18xyzw, 1(vi06)
 	clipw.xyz vf16xyz, vf10w                	nop
 	muly.xyz vf17xyz, vf11xyz, vf14y        	lq.xyz vf11xyz, 3(vi06)
@@ -554,9 +649,10 @@ L5D31E0_0093:
 	clipw.xyz vf15xyz, vf11w                	nop
 	ftoi4.xyz vf10xyz, vf18xyz              	isubiu vi07, vi07, 1
 	clipw.xyz vf12xyz, vf13w                	nop
-	ftoi4.xyz vf12xyz, vf17xyz              	ibgtz vi07, L5D31E0_0093
+	ftoi4.xyz vf12xyz, vf17xyz              	ibgtz vi07, quad_loop
 	addq.z vf01z, vf00z, q                  	nop
-L5D31E0_00CE:
+	; the last quad's stores
+quad_finish:
 	clipw.xyz vf16xyz, vf10w                	nop
 	muly.xyz vf11xyz, vf11xyz, vf14y        	nop
 	mulz.xyz vf16xyz, vf13xyz, vf01z        	nop
@@ -571,9 +667,10 @@ L5D31E0_00CE:
 	nop                                     	isw.w vi01, -1(vi09)w
 	nop                                     	sq.xyz vf13xyz, -8(vi09)
 	nop                                     	sq.xyz vf09xyz, -6(vi09)
-	nop                                     	b L5D31E0_00EB
+	nop                                     	b quad_kick
 	nop                                     	sq.xyz vf09xyz, -5(vi09)
-L5D31E0_00DE:
+	; a batch of one quad
+quad_one:
 	muly.xyz vf11xyz, vf11xyz, vf14y        	sq.xyz vf10xyz, -1(vi09)
 	mulz.xyz vf13xyz, vf13xyz, vf01z        	sq.xyz vf12xyz, -3(vi09)
 	clipw.xyz vf16xyz, vf10w                	nop
@@ -587,7 +684,8 @@ L5D31E0_00DE:
 	nop                                     	sq.xyz vf11xyz, -8(vi09)
 	nop                                     	sq.xyz vf13xyz, -6(vi09)
 	nop                                     	sq.xyz vf13xyz, -5(vi09)
-L5D31E0_00EB:
+	; swap the input and output buffers, kick the packet and end the batch
+quad_kick:
 	nop                                     	iadd vi06, vi00, vi02
 	nop                                     	iadd vi01, vi00, vi04
 	nop                                     	xgkick vi08
@@ -595,39 +693,49 @@ L5D31E0_00EB:
 	nop                                     	iadd vi03, vi00, vi06
 	nop[e]                                  	iadd vi04, vi00, vi05
 	nop                                     	iadd vi05, vi00, vi01
-	nop                                     	b L5D31E0_001A
+	nop                                     	b quad_batch
 	nop                                     	nop
 	.EndMPG
 	.EndDmaData
 
-; vu_005D3990: 310 instruction pairs
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005D3990: fogged quads; 310 instruction pairs
+; (func_008970F0's program 1: PS2SpriteQuadsBridgeCallBack with fog)
+;
+; As vu_005D31E0, with each corner's fog: F = max((w - fog end) * fog scale, 0), from VU1_FOG (vf05: fog scale, fog
+; end, 255). Same input and output (the GIF tag's PRIM has FGE).
+; Registers: vi02/vi03 the input buffers, vi04/vi05 the output buffers, vi06 0x8000 (ADC), vi07 the input, vi08 the
+; quads left, vi09 the GIF tag (kicked), vi10 the output.
 	.global vu_005D3990
 vu_005D3990:
 	DMAret *
 	MPG 0, *
+	; the object-to-screen matrix (vf01-vf04) from VU1_MATRIX and the raster's size, the screen offset and
+	; z shift (vf30), the colour scale (vf28), the clip scales and z terms (vf24, vf26)
 	sub.z vf01z, vf01z, vf01z               	mr32.z vf04z, vf00z
 	sub.z vf02z, vf02z, vf02z               	nop
 	sub.z vf03z, vf03z, vf03z               	nop
 	nop[i]                                  	loi 0.5
-	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, 1008(vi00)
-	nop                                     	lq.xyw vf02xyw, 1009(vi00)
-	nop                                     	lq.xyw vf03xyw, 1010(vi00)
-	nop                                     	lq.xyw vf04xyw, 1011(vi00)
-	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, 1016(vi00)
-	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, 1017(vi00)
-	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, 1019(vi00)
-	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, 1015(vi00)
+	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, VU1_MATRIX(vi00)
+	nop                                     	lq.xyw vf02xyw, VU1_MATRIX+1(vi00)
+	nop                                     	lq.xyw vf03xyw, VU1_MATRIX+2(vi00)
+	nop                                     	lq.xyw vf04xyw, VU1_MATRIX+3(vi00)
+	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, VU1_SCREEN_SHIFT(vi00)
+	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, VU1_SCREEN_OFFSET(vi00)
+	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, VU1_COLOUR_SCALE(vi00)
+	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, VU1_SCREEN_SCALE(vi00)
 	subw.xy vf01xy, vf01xy, vf05w           	nop
 	subw.xy vf02xy, vf02xy, vf06w           	nop
-	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, 1021(vi00)
-	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, 1022(vi00)
+	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, VU1_CLIP_X(vi00)
+	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, VU1_CLIP_Y(vi00)
 	add.xy vf30xy, vf30xy, vf31xy           	nop
 	nop                                     	mr32.x vf26x, vf26x
 	mul.xy vf01xy, vf01xy, vf29xy           	mr32.x vf24x, vf26x
 	mul.xy vf02xy, vf02xy, vf29xy           	nop
 	mul.xy vf03xy, vf03xy, vf29xy           	nop
 	mul.xyz vf04xyz, vf04xyz, vf29xyz       	nop
-	nop                                     	lq.zw vf05zw, 1014(vi00)
+	; the fog constants (vf05), the input buffers (TOPS, then the one at the VIF offset) and the two output buffers
+	nop                                     	lq.zw vf05zw, VU1_FOG(vi00)
 	nop[i]                                  	loi 255.0
 	addi.y vf05y, vf00y, i                  	xtop vi02
 	nop                                     	iaddiu vi06, vi00, 0x7fff
@@ -637,7 +745,8 @@ vu_005D3990:
 	nop                                     	iaddiu vi05, vi00, 0x269
 	nop                                     	iaddiu vi06, vi06, 1
 	nop                                     	mr32.xyw vf05xyw, vf05xyw
-L5D3990_0020:
+	; a batch: the GIF tag, the corners' ST, the first two quads
+quad_fog_batch:
 	addw.z vf06z, vf00z, vf00w              	xitop vi08
 	addw.xz vf07xz, vf00xz, vf00w           	iaddiu vi09, vi00, 0x4000
 	max.y vf07y, vf00y, vf00y               	iadd vi07, vi00, vi08
@@ -650,7 +759,7 @@ L5D3990_0020:
 	addw.yz vf09yz, vf00yz, vf00w           	lq.xyz vf13xyz, 3(vi07)
 	mul.xyzw vf19xyzw, vf11xyzw, vf28xyzw   	nop
 	mulx.xyz vf11xyz, vf14xyz, vf12x        	nop
-	muly.xyz vf14xyz, vf14xyz, vf12y        	lq.yzw vf10yzw, 975(vi00)
+	muly.xyz vf14xyz, vf14xyz, vf12y        	lq.yzw vf10yzw, SPRITE_GIF_TAG(vi00)
 	mulz.xyz vf12xyz, vf13xyz, vf12z        	iadd vi10, vi00, vi04
 	mulw.xyz vf13xyz, vf13xyz, vf12w        	isw.x vi09, 0(vi10)x
 	ftoi0.xyzw vf19xyzw, vf19xyzw           	iadd vi09, vi00, vi10
@@ -713,7 +822,7 @@ L5D3990_0020:
 	mul.xy vf17xy, vf11xy, vf24xy           	iaddiu vi07, vi07, 5
 	mulz.xyz vf14xyz, vf16xyz, vf01z        	isubiu vi08, vi08, 1
 	mini.w vf19w, vf06w, vf05w              	iaddiu vi10, vi10, 12
-	clipw.xyz vf10xyz, vf14w                	iblez vi08, L5D3990_0119
+	clipw.xyz vf10xyz, vf14w                	iblez vi08, quad_fog_one
 	max.w vf06w, vf07w, vf00w               	sq.xyzw vf15xyzw, -3(vi10)
 	maddw.z vf17z, vf24z, vf11w             	lq.xyzw vf10xyzw, 1(vi07)
 	clipw.xyz vf13xyz, vf16w                	nop
@@ -787,9 +896,10 @@ L5D3990_0020:
 	mul.xy vf17xy, vf11xy, vf24xy           	iaddiu vi10, vi10, 12
 	mulz.xyz vf14xyz, vf16xyz, vf01z        	isubiu vi08, vi08, 1
 	mini.w vf19w, vf06w, vf05w              	iaddiu vi07, vi07, 5
-	clipw.xyz vf15xyz, vf13w                	iblez vi08, L5D3990_0102
+	clipw.xyz vf15xyz, vf13w                	iblez vi08, quad_fog_finish
 	max.w vf06w, vf07w, vf00w               	sq.xyzw vf18xyzw, -3(vi10)
-L5D3990_00B7:
+	; the quads after the first two
+quad_fog_loop:
 	maddw.z vf17z, vf24z, vf11w             	lq.xyzw vf18xyzw, 1(vi07)
 	ftoi4.xyzw vf15xyzw, vf19xyzw           	mtir vi11, vf12w
 	clipw.xyz vf13xyz, vf16w                	lq.xyz vf13xyz, 3(vi07)
@@ -863,9 +973,10 @@ L5D3990_00B7:
 	mul.xy vf17xy, vf11xy, vf24xy           	nop
 	mulz.xyz vf14xyz, vf16xyz, vf01z        	isubiu vi08, vi08, 1
 	mini.w vf19w, vf06w, vf05w              	nop
-	clipw.xyz vf15xyz, vf13w                	ibgtz vi08, L5D3990_00B7
+	clipw.xyz vf15xyz, vf13w                	ibgtz vi08, quad_fog_loop
 	max.w vf06w, vf07w, vf00w               	sq.xyzw vf18xyzw, -3(vi10)
-L5D3990_0102:
+	; the last quad's stores
+quad_fog_finish:
 	maddw.z vf17z, vf24z, vf11w             	nop
 	ftoi4.xyzw vf19xyzw, vf19xyzw           	nop
 	ftoi4.xyzw vf10xyzw, vf10xyzw           	nop
@@ -887,9 +998,10 @@ L5D3990_0102:
 	nop                                     	sq.xyzw vf12xyzw, -10(vi10)
 	nop                                     	sq.xyzw vf12xyzw, -1(vi10)
 	nop                                     	sq.xyzw vf14xyzw, -6(vi10)
-	nop                                     	b L5D3990_012D
+	nop                                     	b quad_fog_kick
 	nop                                     	sq.xyzw vf14xyzw, -5(vi10)
-L5D3990_0119:
+	; a batch of one quad
+quad_fog_one:
 	maddw.z vf17z, vf24z, vf11w             	mtir vi07, vf12w
 	clipw.xyz vf13xyz, vf16w                	nop
 	add.xyz vf14xyz, vf14xyz, vf30xyz       	nop
@@ -910,7 +1022,8 @@ L5D3990_0119:
 	nop                                     	sq.xyzw vf12xyzw, -1(vi10)
 	nop                                     	sq.xyzw vf14xyzw, -6(vi10)
 	nop                                     	sq.xyzw vf14xyzw, -5(vi10)
-L5D3990_012D:
+	; swap the input and output buffers, kick the packet and end the batch
+quad_fog_kick:
 	nop                                     	iadd vi07, vi00, vi02
 	nop                                     	iadd vi01, vi00, vi04
 	nop                                     	xgkick vi09
@@ -918,50 +1031,63 @@ L5D3990_012D:
 	nop                                     	iadd vi03, vi00, vi07
 	nop[e]                                  	iadd vi04, vi00, vi05
 	nop                                     	iadd vi05, vi00, vi01
-	nop                                     	b L5D3990_0020
+	nop                                     	b quad_fog_batch
 	nop                                     	nop
 	.EndMPG
 	.EndDmaData
 
-; vu_005D4360: 272 instruction pairs
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005D4360: textured quads; 272 instruction pairs
+; (func_00897B80's program: PS2SpriteQuadsAlternateBridgeCallBack)
+;
+; As vu_005D31E0 with each quad's own texture coordinates. Input: 7 qwords a quad (VIF offset 175):
+;   +0  the corner, +1 the rectangle, +2 r, g, b, a (bytes), +3 the first axis, +4 the second axis,
+;   +5  the top u, v pair, +6 the bottom pair (16-bit, 1/4096 units)
+; Output: 12 qwords a quad, as vu_005D31E0's.
+; Registers: vi02/vi03 the input buffers, vi04/vi05 the output buffers, vi06 the input, vi07 the quads left, vi08 the
+; GIF tag (kicked), vi09 the output.
 	.global vu_005D4360
 vu_005D4360:
 	DMAret *
 	MPG 0, *
+	; the object-to-screen matrix (vf01-vf04) from VU1_MATRIX and the raster's size, the screen offset and
+	; z shift (vf30), the colour scale (vf28), the clip scales and z terms (vf24, vf26)
 	sub.z vf01z, vf01z, vf01z               	mr32.z vf04z, vf00z
 	sub.z vf02z, vf02z, vf02z               	nop
 	sub.z vf03z, vf03z, vf03z               	nop
 	nop[i]                                  	loi 0.5
-	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, 1008(vi00)
-	nop                                     	lq.xyw vf02xyw, 1009(vi00)
-	nop                                     	lq.xyw vf03xyw, 1010(vi00)
-	nop                                     	lq.xyw vf04xyw, 1011(vi00)
-	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, 1016(vi00)
-	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, 1017(vi00)
-	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, 1019(vi00)
-	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, 1015(vi00)
+	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, VU1_MATRIX(vi00)
+	nop                                     	lq.xyw vf02xyw, VU1_MATRIX+1(vi00)
+	nop                                     	lq.xyw vf03xyw, VU1_MATRIX+2(vi00)
+	nop                                     	lq.xyw vf04xyw, VU1_MATRIX+3(vi00)
+	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, VU1_SCREEN_SHIFT(vi00)
+	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, VU1_SCREEN_OFFSET(vi00)
+	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, VU1_COLOUR_SCALE(vi00)
+	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, VU1_SCREEN_SCALE(vi00)
 	subw.xy vf01xy, vf01xy, vf05w           	nop
 	subw.xy vf02xy, vf02xy, vf06w           	nop
-	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, 1021(vi00)
-	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, 1022(vi00)
+	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, VU1_CLIP_X(vi00)
+	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, VU1_CLIP_Y(vi00)
 	add.xy vf30xy, vf30xy, vf31xy           	nop
 	nop                                     	mr32.x vf26x, vf26x
 	mul.xy vf01xy, vf01xy, vf29xy           	mr32.x vf24x, vf26x
 	mul.xy vf02xy, vf02xy, vf29xy           	nop
 	mul.xy vf03xy, vf03xy, vf29xy           	nop
 	mul.xyz vf04xyz, vf04xyz, vf29xyz       	nop
+	; the input buffers (TOPS, then the one at the VIF offset) and the two output buffers
 	nop                                     	xtop vi02
 	nop                                     	iaddiu vi03, vi00, 0xaf
 	nop                                     	iaddiu vi04, vi00, 0x15e
 	nop                                     	iaddiu vi05, vi00, 0x28b
-L5D4360_001A:
+	; a batch: the GIF tag, the first two quads
+uvquad_batch:
 	nop                                     	iadd vi06, vi00, vi02
 	nop                                     	iadd vi09, vi00, vi04
 	nop                                     	lq.xyzw vf05xyzw, 5(vi06)
 	nop                                     	lq.xyzw vf06xyzw, 6(vi06)
 	nop                                     	iaddiu vi01, vi00, 0x4000
 	nop                                     	xitop vi07
-	itof0.xyzw vf05xyzw, vf05xyzw           	lq.yzw vf07yzw, 975(vi00)
+	itof0.xyzw vf05xyzw, vf05xyzw           	lq.yzw vf07yzw, SPRITE_GIF_TAG(vi00)
 	itof0.xyzw vf06xyzw, vf06xyzw           	iadd vi08, vi00, vi07
 	nop                                     	iadd vi01, vi01, vi01
 	addw[i].z vf09z, vf00z, vf00w           	loi 0.000244140625
@@ -1033,7 +1159,7 @@ L5D4360_001A:
 	mulz.xyz vf10xyz, vf10xyz, vf01z        	sq.xyz vf13xyz, -10(vi09)
 	muli.xyzw vf05xyzw, vf05xyzw, i         	sq.xyz vf13xyz, -1(vi09)
 	muli.xyzw vf06xyzw, vf06xyzw, i         	sq.xyz vf09xyz, -3(vi09)
-	add.xyz vf08xyz, vf08xyz, vf30xyz       	iblez vi07, L5D4360_0100
+	add.xyz vf08xyz, vf08xyz, vf30xyz       	iblez vi07, uvquad_one
 	add.xyz vf07xyz, vf10xyz, vf30xyz       	fcand vi01, 0xffffff
 	addw.z vf10z, vf00z, vf00w              	nop
 	addw.z vf09z, vf00z, vf00w              	nop
@@ -1104,9 +1230,10 @@ L5D4360_001A:
 	ftoi4.xyz vf12xyz, vf07xyz              	sq.xyz vf14xyz, -3(vi09)
 	add.xyz vf08xyz, vf10xyz, vf30xyz       	fcand vi01, 0xffffff
 	muli.xyzw vf05xyzw, vf05xyzw, i         	sq.xyz vf09xyz, -20(vi09)
-	add.xyz vf07xyz, vf11xyz, vf30xyz       	iblez vi07, L5D4360_00F8
+	add.xyz vf07xyz, vf11xyz, vf30xyz       	iblez vi07, uvquad_finish
 	muli.xyzw vf06xyzw, vf06xyzw, i         	sq.xyz vf12xyz, -18(vi09)
-L5D4360_00B1:
+	; the quads after the first two
+uvquad_loop:
 	addw.z vf13z, vf00z, vf00w              	lq.xyzw vf10xyzw, 1(vi06)
 	addw.z vf09z, vf00z, vf00w              	lq.xyzw vf14xyzw, 2(vi06)
 	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	lq.xyz vf15xyz, 3(vi06)
@@ -1176,18 +1303,20 @@ L5D4360_00B1:
 	ftoi4.xyz vf12xyz, vf07xyz              	fcand vi01, 0xffffff
 	add[i].xyz vf08xyz, vf11xyz, vf30xyz    	loi 0.000244140625
 	muli.xyzw vf05xyzw, vf05xyzw, i         	sq.xyz vf09xyz, -20(vi09)
-	add.xyz vf07xyz, vf10xyz, vf30xyz       	ibgtz vi07, L5D4360_00B1
+	add.xyz vf07xyz, vf10xyz, vf30xyz       	ibgtz vi07, uvquad_loop
 	muli.xyzw vf06xyzw, vf06xyzw, i         	sq.xyz vf12xyz, -18(vi09)
-L5D4360_00F8:
+	; the last quad's stores
+uvquad_finish:
 	ftoi4.xyz vf08xyz, vf08xyz              	iaddiu vi01, vi01, 0x7fff
 	ftoi4.xyz vf07xyz, vf07xyz              	isw.w vi01, -6(vi09)w
 	nop                                     	sq.xyz vf12xyz, -17(vi09)
 	nop                                     	isw.w vi01, -1(vi09)w
 	nop                                     	sq.xyz vf08xyz, -8(vi09)
 	nop                                     	sq.xyz vf07xyz, -6(vi09)
-	nop                                     	b L5D4360_0107
+	nop                                     	b uvquad_kick
 	nop                                     	sq.xyz vf07xyz, -5(vi09)
-L5D4360_0100:
+	; a batch of one quad
+uvquad_one:
 	ftoi4.xyz vf08xyz, vf08xyz              	nop
 	ftoi4.xyz vf07xyz, vf07xyz              	iaddiu vi01, vi01, 0x7fff
 	nop                                     	isw.w vi01, -6(vi09)w
@@ -1195,7 +1324,8 @@ L5D4360_0100:
 	nop                                     	sq.xyz vf08xyz, -8(vi09)
 	nop                                     	sq.xyz vf07xyz, -6(vi09)
 	nop                                     	sq.xyz vf07xyz, -5(vi09)
-L5D4360_0107:
+	; swap the input and output buffers, kick the packet and end the batch
+uvquad_kick:
 	nop                                     	iadd vi06, vi00, vi02
 	nop                                     	iadd vi01, vi00, vi04
 	nop                                     	xgkick vi08
@@ -1203,46 +1333,63 @@ L5D4360_0107:
 	nop                                     	iadd vi03, vi00, vi06
 	nop[e]                                  	iadd vi04, vi00, vi05
 	nop                                     	iadd vi05, vi00, vi01
-	nop                                     	b L5D4360_001A
+	nop                                     	b uvquad_batch
 	nop                                     	nop
 	.EndMPG
 	.EndDmaData
 
-; vu_005D4C00: 207 instruction pairs
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005D4C00: textured triangles; 207 instruction pairs
+; (func_00898130's program 0: PS2TexturedTrianglesBridgeCallBack without fog)
+;
+; One input element a triangle (PS2TexturedTrianglesInstance). Input: 7 qwords a triangle (VIF offset 210):
+;   +0  the first vertex (x, y, z)
+;   +1  the second vertex, w: the third vertex's u (float)
+;   +2  the third vertex, w: the third vertex's v
+;   +3  the first vertex's colour (bytes)
+;   +4  u, v of the first two vertices (16-bit, 1/4096 units)
+;   +5  the second vertex's colour, +6 the third's
+; Output: 9 qwords a triangle (ST RGBAQ XYZF2 x3), ADC set when a vertex is outside the clip frame.
+; Registers: vi02/vi03 the input buffers, vi04/vi05 the output buffers, vi06 the input, vi07 the triangles left, vi08
+; the GIF tag (kicked), vi09 the output.
 	.global vu_005D4C00
 vu_005D4C00:
 	DMAret *
 	MPG 0, *
+	; the object-to-screen matrix (vf01-vf04) from VU1_MATRIX and the raster's size, the screen offset and
+	; z shift (vf30), the colour scale (vf28), the clip scales and z terms (vf24, vf26)
 	sub.z vf01z, vf01z, vf01z               	mr32.z vf04z, vf00z
 	sub.z vf02z, vf02z, vf02z               	nop
 	sub.z vf03z, vf03z, vf03z               	nop
 	nop[i]                                  	loi 0.5
-	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, 1008(vi00)
-	nop                                     	lq.xyw vf02xyw, 1009(vi00)
-	nop                                     	lq.xyw vf03xyw, 1010(vi00)
-	nop                                     	lq.xyw vf04xyw, 1011(vi00)
-	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, 1016(vi00)
-	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, 1017(vi00)
-	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, 1019(vi00)
-	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, 1015(vi00)
+	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, VU1_MATRIX(vi00)
+	nop                                     	lq.xyw vf02xyw, VU1_MATRIX+1(vi00)
+	nop                                     	lq.xyw vf03xyw, VU1_MATRIX+2(vi00)
+	nop                                     	lq.xyw vf04xyw, VU1_MATRIX+3(vi00)
+	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, VU1_SCREEN_SHIFT(vi00)
+	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, VU1_SCREEN_OFFSET(vi00)
+	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, VU1_COLOUR_SCALE(vi00)
+	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, VU1_SCREEN_SCALE(vi00)
 	subw.xy vf01xy, vf01xy, vf05w           	nop
 	subw.xy vf02xy, vf02xy, vf06w           	nop
-	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, 1021(vi00)
-	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, 1022(vi00)
+	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, VU1_CLIP_X(vi00)
+	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, VU1_CLIP_Y(vi00)
 	add.xy vf30xy, vf30xy, vf31xy           	nop
 	nop                                     	mr32.x vf26x, vf26x
 	mul.xy vf01xy, vf01xy, vf29xy           	mr32.x vf24x, vf26x
 	mul.xy vf02xy, vf02xy, vf29xy           	nop
 	mul.xy vf03xy, vf03xy, vf29xy           	nop
 	mul.xyz vf04xyz, vf04xyz, vf29xyz       	nop
+	; the input buffers (TOPS, then the one at the VIF offset) and the two output buffers
 	nop                                     	xtop vi02
 	nop                                     	iaddiu vi03, vi00, 0xd2
 	nop                                     	iaddiu vi04, vi00, 0x1a4
 	nop                                     	iaddiu vi05, vi00, 0x2b3
-L5D4C00_001A:
+	; a batch: the GIF tag, the first two triangles
+tri_batch:
 	nop                                     	iadd vi09, vi00, vi04
 	nop                                     	xitop vi07
-	nop                                     	lq.yzw vf05yzw, 975(vi00)
+	nop                                     	lq.yzw vf05yzw, SPRITE_GIF_TAG(vi00)
 	nop                                     	iaddiu vi08, vi00, 0x4000
 	nop                                     	iadd vi06, vi00, vi07
 	nop                                     	iadd vi08, vi08, vi08
@@ -1296,7 +1443,7 @@ L5D4C00_001A:
 	clipw.xyz vf06xyz, vf11w                	nop
 	clipw.xyz vf15xyz, vf09w                	isubiu vi07, vi07, 1
 	mulq.xyz vf15xyz, vf09xyz, q            	nop
-	ftoi4.xyz vf09xyz, vf07xyz              	iblez vi07, L5D4C00_00BF
+	ftoi4.xyz vf09xyz, vf07xyz              	iblez vi07, tri_one
 	add.xyz vf11xyz, vf11xyz, vf30xyz       	iaddiu vi06, vi06, 7
 	nop                                     	lq.xyz vf14xyz, 0(vi06)
 	addw.z vf06z, vf00z, vf00w              	lq.xyzw vf13xyzw, 1(vi06)
@@ -1345,9 +1492,10 @@ L5D4C00_001A:
 	clipw.xyz vf08xyz, vf11w                	iaddiu vi06, vi06, 7
 	clipw.xyz vf12xyz, vf15w                	isubiu vi07, vi07, 1
 	mulq.xyz vf15xyz, vf15xyz, q            	sq.xyz vf07xyz, -6(vi09)
-	ftoi4.xyz vf09xyz, vf09xyz              	iblez vi07, L5D4C00_00B6
+	ftoi4.xyz vf09xyz, vf09xyz              	iblez vi07, tri_finish
 	add.xyz vf11xyz, vf11xyz, vf30xyz       	sq.xyzw vf14xyzw, -5(vi09)
-L5D4C00_0085:
+	; the triangles after the first two
+tri_loop:
 	addw.z vf06z, vf00z, vf00w              	lq.xyz vf14xyz, 0(vi06)
 	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	lq.xyzw vf08xyzw, 1(vi06)
 	ftoi4.xyz vf10xyz, vf05xyz              	lq.xyzw vf07xyzw, 2(vi06)
@@ -1395,9 +1543,10 @@ L5D4C00_0085:
 	clipw.xyz vf10xyz, vf08w                	nop
 	clipw.xyz vf14xyz, vf07w                	isubiu vi07, vi07, 1
 	mulq.xyz vf15xyz, vf07xyz, q            	nop
-	ftoi4.xyz vf09xyz, vf06xyz              	ibgtz vi07, L5D4C00_0085
+	ftoi4.xyz vf09xyz, vf06xyz              	ibgtz vi07, tri_loop
 	add.xyz vf11xyz, vf08xyz, vf30xyz       	nop
-L5D4C00_00B6:
+	; the last triangle's stores
+tri_finish:
 	add.xyz vf15xyz, vf15xyz, vf30xyz       	nop
 	ftoi4.xyz vf05xyz, vf05xyz              	fcand vi01, 0x3ffff
 	ftoi4.xyz vf11xyz, vf11xyz              	iaddiu vi01, vi01, 0x7fff
@@ -1405,9 +1554,10 @@ L5D4C00_00B6:
 	ftoi4.xyz vf15xyz, vf15xyz              	isw.w vi01, -1(vi09)w
 	nop                                     	sq.xyz vf05xyz, -10(vi09)
 	nop                                     	sq.xyz vf11xyz, -4(vi09)
-	nop                                     	b L5D4C00_00C6
+	nop                                     	b tri_kick
 	nop                                     	sq.xyz vf15xyz, -1(vi09)
-L5D4C00_00BF:
+	; a batch of one triangle
+tri_one:
 	add.xyz vf15xyz, vf15xyz, vf30xyz       	nop
 	ftoi4.xyz vf11xyz, vf11xyz              	fcand vi01, 0x3ffff
 	ftoi4.xyz vf15xyz, vf15xyz              	iaddiu vi01, vi01, 0x7fff
@@ -1415,7 +1565,8 @@ L5D4C00_00BF:
 	nop                                     	isw.w vi01, -1(vi09)w
 	nop                                     	sq.xyz vf11xyz, -4(vi09)
 	nop                                     	sq.xyz vf15xyz, -1(vi09)
-L5D4C00_00C6:
+	; swap the input and output buffers, kick the packet and end the batch
+tri_kick:
 	nop                                     	iadd vi06, vi00, vi02
 	nop                                     	iadd vi01, vi00, vi04
 	nop                                     	xgkick vi08
@@ -1423,39 +1574,48 @@ L5D4C00_00C6:
 	nop                                     	iadd vi03, vi00, vi06
 	nop[e]                                  	iadd vi04, vi00, vi05
 	nop                                     	iadd vi05, vi00, vi01
-	nop                                     	b L5D4C00_001A
+	nop                                     	b tri_batch
 	nop                                     	nop
 	.EndMPG
 	.EndDmaData
 
-; vu_005D5290: 256 instruction pairs
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005D5290: fogged textured triangles; 256 instruction pairs
+; (func_00898130's program 1: PS2TexturedTrianglesBridgeCallBack with fog)
+;
+; As vu_005D4C00 with each vertex's fog: F = max((w - fog end) * fog scale, 0) (vf05 from VU1_FOG).
+; Registers: vi02/vi03 the input buffers, vi04/vi05 the output buffers, vi07 the input, vi08 the triangles left, vi09
+; the GIF tag (kicked), vi10 the output.
 	.global vu_005D5290
 vu_005D5290:
 	DMAret *
 	MPG 0, *
+	; the object-to-screen matrix (vf01-vf04) from VU1_MATRIX and the raster's size, the screen offset and
+	; z shift (vf30), the colour scale (vf28), the clip scales and z terms (vf24, vf26)
 	sub.z vf01z, vf01z, vf01z               	mr32.z vf04z, vf00z
 	sub.z vf02z, vf02z, vf02z               	nop
 	sub.z vf03z, vf03z, vf03z               	nop
 	nop[i]                                  	loi 0.5
-	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, 1008(vi00)
-	nop                                     	lq.xyw vf02xyw, 1009(vi00)
-	nop                                     	lq.xyw vf03xyw, 1010(vi00)
-	nop                                     	lq.xyw vf04xyw, 1011(vi00)
-	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, 1016(vi00)
-	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, 1017(vi00)
-	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, 1019(vi00)
-	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, 1015(vi00)
+	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, VU1_MATRIX(vi00)
+	nop                                     	lq.xyw vf02xyw, VU1_MATRIX+1(vi00)
+	nop                                     	lq.xyw vf03xyw, VU1_MATRIX+2(vi00)
+	nop                                     	lq.xyw vf04xyw, VU1_MATRIX+3(vi00)
+	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, VU1_SCREEN_SHIFT(vi00)
+	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, VU1_SCREEN_OFFSET(vi00)
+	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, VU1_COLOUR_SCALE(vi00)
+	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, VU1_SCREEN_SCALE(vi00)
 	subw.xy vf01xy, vf01xy, vf05w           	nop
 	subw.xy vf02xy, vf02xy, vf06w           	nop
-	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, 1021(vi00)
-	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, 1022(vi00)
+	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, VU1_CLIP_X(vi00)
+	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, VU1_CLIP_Y(vi00)
 	add.xy vf30xy, vf30xy, vf31xy           	nop
 	nop                                     	mr32.x vf26x, vf26x
 	mul.xy vf01xy, vf01xy, vf29xy           	mr32.x vf24x, vf26x
 	mul.xy vf02xy, vf02xy, vf29xy           	nop
 	mul.xy vf03xy, vf03xy, vf29xy           	nop
 	mul.xyz vf04xyz, vf04xyz, vf29xyz       	nop
-	nop                                     	lq.zw vf05zw, 1014(vi00)
+	; the fog constants (vf05), the input buffers (TOPS, then the one at the VIF offset) and the two output buffers
+	nop                                     	lq.zw vf05zw, VU1_FOG(vi00)
 	nop[i]                                  	loi 255.0
 	addi.y vf05y, vf00y, i                  	xtop vi02
 	nop                                     	iaddiu vi06, vi00, 0x7fff
@@ -1465,10 +1625,11 @@ vu_005D5290:
 	nop                                     	iaddiu vi05, vi00, 0x2b3
 	nop                                     	iaddiu vi06, vi06, 1
 	nop                                     	mr32.xyw vf05xyw, vf05xyw
-L5D5290_0020:
+	; a batch: the GIF tag, the first two triangles
+tri_fog_batch:
 	nop                                     	iadd vi10, vi00, vi04
 	nop                                     	xitop vi08
-	nop                                     	lq.yzw vf06yzw, 975(vi00)
+	nop                                     	lq.yzw vf06yzw, SPRITE_GIF_TAG(vi00)
 	nop                                     	iaddiu vi09, vi00, 0x4000
 	nop                                     	iadd vi07, vi00, vi08
 	nop                                     	iadd vi09, vi09, vi09
@@ -1533,7 +1694,7 @@ L5D5290_0020:
 	add.xyz vf11xyz, vf11xyz, vf30xyz       	isubiu vi08, vi08, 1
 	clipw.xyz vf09xyz, vf07w                	sq.xyzw vf15xyzw, 1(vi10)
 	mini.w vf11w, vf24w, vf05w              	iaddiu vi10, vi10, 9
-	max.w vf30w, vf30w, vf00w               	iblez vi08, L5D5290_00EE
+	max.w vf30w, vf30w, vf00w               	iblez vi08, tri_fog_one
 	mulq.xyz vf10xyz, vf07xyz, q            	sq.xyzw vf06xyzw, -7(vi10)
 	addw.z vf06z, vf00z, vf00w              	lq.xyz vf13xyz, 0(vi07)
 	ftoi4.xyzw vf09xyzw, vf11xyzw           	lq.xyzw vf11xyzw, 1(vi07)
@@ -1594,9 +1755,10 @@ L5D5290_0020:
 	add.xyz vf11xyz, vf11xyz, vf30xyz       	iand vi01, vi01, vi06
 	clipw.xyz vf12xyz, vf07w                	isubiu vi08, vi08, 1
 	mini.w vf11w, vf24w, vf05w              	sq.xyzw vf15xyzw, -8(vi10)
-	max.w vf30w, vf30w, vf00w               	iblez vi08, L5D5290_00DF
+	max.w vf30w, vf30w, vf00w               	iblez vi08, tri_fog_finish
 	ftoi4.xyzw vf08xyzw, vf08xyzw           	sq.xyzw vf09xyzw, -7(vi10)
-L5D5290_00A2:
+	; the triangles after the first two
+tri_fog_loop:
 	addw.z vf09z, vf00z, vf00w              	lq.xyz vf14xyz, 0(vi07)
 	ftoi4.xyzw vf07xyzw, vf11xyzw           	lq.xyzw vf11xyzw, 1(vi07)
 	mini.w vf06w, vf30w, vf05w              	lq.xyzw vf13xyzw, 2(vi07)
@@ -1656,9 +1818,10 @@ L5D5290_00A2:
 	add.xyz vf11xyz, vf08xyz, vf30xyz       	nop
 	clipw.xyz vf07xyz, vf10w                	isubiu vi08, vi08, 1
 	mini.w vf11w, vf30w, vf05w              	nop
-	max.w vf30w, vf24w, vf00w               	ibgtz vi08, L5D5290_00A2
+	max.w vf30w, vf24w, vf00w               	ibgtz vi08, tri_fog_loop
 	ftoi4.xyzw vf08xyzw, vf06xyzw           	sq.xyzw vf13xyzw, -7(vi10)
-L5D5290_00DF:
+	; the last triangle's stores
+tri_fog_finish:
 	add.xyz vf10xyz, vf10xyz, vf30xyz       	nop
 	mini.w vf10w, vf30w, vf05w              	nop
 	nop                                     	mtir vi07, vf08w
@@ -1672,9 +1835,10 @@ L5D5290_00DF:
 	nop                                     	mfir.w vf10w, vi01
 	nop                                     	sq.xyzw vf11xyzw, -4(vi10)
 	nop                                     	sq.xyzw vf08xyzw, -10(vi10)
-	nop                                     	b L5D5290_00F7
+	nop                                     	b tri_fog_kick
 	nop                                     	sq.xyzw vf10xyzw, -1(vi10)
-L5D5290_00EE:
+	; a batch of one triangle
+tri_fog_one:
 	mini.w vf10w, vf30w, vf05w              	fcand vi01, 0x3ffff
 	add.xyz vf10xyz, vf10xyz, vf30xyz       	iaddiu vi01, vi01, 0x7fff
 	nop                                     	iand vi01, vi01, vi06
@@ -1684,7 +1848,8 @@ L5D5290_00EE:
 	nop                                     	mfir.w vf10w, vi01
 	nop                                     	sq.xyzw vf11xyzw, -4(vi10)
 	nop                                     	sq.xyzw vf10xyzw, -1(vi10)
-L5D5290_00F7:
+	; swap the input and output buffers, kick the packet and end the batch
+tri_fog_kick:
 	nop                                     	iadd vi07, vi00, vi02
 	nop                                     	iadd vi01, vi00, vi04
 	nop                                     	xgkick vi09
@@ -1692,50 +1857,64 @@ L5D5290_00F7:
 	nop                                     	iadd vi03, vi00, vi07
 	nop[e]                                  	iadd vi04, vi00, vi05
 	nop                                     	iadd vi05, vi00, vi01
-	nop                                     	b L5D5290_0020
+	nop                                     	b tri_fog_batch
 	nop                                     	nop
 	.EndMPG
 	.EndDmaData
 
-; vu_005EB040: 466 instruction pairs
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005EB040: clipped quads; 466 instruction pairs
+; (func_008975C0's program 0: PS2SpriteCornersBridgeCallBack's normal state)
+;
+; Quads given by a corner and two axes, as vu_005D31E0's, with the whole texture on them, clipped. Input: 7 qwords a
+; quad (VIF offset 84), PS2SpriteCornersInstance's: +0 the corner, +1 the rectangle, +2 r, g, b, a (bytes), +3 the
+; first axis, +4 the second axis, +5/+6 u, v pairs (not read here). The quads go to the triangle list at 0x2C6 as
+; two triangles (7 qwords each), which the clipper turns into the output: 3 qwords a vertex
+; (ST RGBAQ XYZF2), output buffers at 0xA8 and 0x1B7, with fog (FOG_CONSTS).
+; Registers: vi02/vi03 the input buffers, vi01 the input, vi04 the triangle list, vi05 the quads left (then the
+; list's start), vi06 the list's end.
 	.global vu_005EB040
 vu_005EB040:
 	DMAret *
 	MPG 0, *
+	; the object-to-screen matrix (vf01-vf04) from VU1_MATRIX and the raster's size, the screen offset and
+	; z shift (vf30), the colour scale (vf28), the clip scales and z terms (vf24, vf26)
 	sub.z vf01z, vf01z, vf01z               	mr32.z vf04z, vf00z
 	sub.z vf02z, vf02z, vf02z               	nop
 	sub.z vf03z, vf03z, vf03z               	nop
 	nop[i]                                  	loi 0.5
-	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, 1008(vi00)
-	nop                                     	lq.xyw vf02xyw, 1009(vi00)
-	nop                                     	lq.xyw vf03xyw, 1010(vi00)
-	nop                                     	lq.xyw vf04xyw, 1011(vi00)
-	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, 1016(vi00)
-	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, 1017(vi00)
-	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, 1019(vi00)
-	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, 1015(vi00)
+	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, VU1_MATRIX(vi00)
+	nop                                     	lq.xyw vf02xyw, VU1_MATRIX+1(vi00)
+	nop                                     	lq.xyw vf03xyw, VU1_MATRIX+2(vi00)
+	nop                                     	lq.xyw vf04xyw, VU1_MATRIX+3(vi00)
+	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, VU1_SCREEN_SHIFT(vi00)
+	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, VU1_SCREEN_OFFSET(vi00)
+	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, VU1_COLOUR_SCALE(vi00)
+	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, VU1_SCREEN_SCALE(vi00)
 	subw.xy vf01xy, vf01xy, vf05w           	nop
 	subw.xy vf02xy, vf02xy, vf06w           	nop
-	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, 1021(vi00)
-	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, 1022(vi00)
+	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, VU1_CLIP_X(vi00)
+	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, VU1_CLIP_Y(vi00)
 	add.xy vf30xy, vf30xy, vf31xy           	nop
 	nop                                     	mr32.x vf26x, vf26x
 	mul.xy vf01xy, vf01xy, vf29xy           	mr32.x vf24x, vf26x
 	mul.xy vf02xy, vf02xy, vf29xy           	nop
 	mul.xy vf03xy, vf03xy, vf29xy           	nop
 	mul.xyz vf04xyz, vf04xyz, vf29xyz       	nop
-	nop                                     	lq.zw vf05zw, 1014(vi00)
+	; the fog constants, the output buffers (OUT_BUFFERS) and the input buffers
+	nop                                     	lq.zw vf05zw, VU1_FOG(vi00)
 	max[i].x vf05x, vf00x, vf00x            	loi 255.0
 	addi.y vf05y, vf00y, i                  	iaddiu vi02, vi00, 0xa8
-	nop                                     	isw.x vi02, 998(vi00)x
+	nop                                     	isw.x vi02, OUT_BUFFERS(vi00)x
 	nop                                     	mr32.xyzw vf05xyzw, vf05xyzw
 	nop                                     	iaddiu vi03, vi00, 0x1b7
-	nop                                     	isw.y vi03, 998(vi00)y
+	nop                                     	isw.y vi03, OUT_BUFFERS(vi00)y
 	nop                                     	mr32.xyzw vf05xyzw, vf05xyzw
 	nop                                     	xtop vi02
 	nop                                     	iaddiu vi03, vi00, 0x54
-	nop                                     	sq.xyzw vf05xyzw, 996(vi00)
-L5EB040_0021:
+	nop                                     	sq.xyzw vf05xyzw, FOG_CONSTS(vi00)
+	; a batch: each quad's two triangles to the list at 0x2C6, then clip them
+corners_batch:
 	nop                                     	iadd vi01, vi00, vi02
 	nop                                     	lq.xyzw vf11xyzw, 2(vi01)
 	nop                                     	iaddiu vi04, vi00, 0x2c6
@@ -1758,9 +1937,9 @@ L5EB040_0021:
 	maddw.xyz vf14xyz, vf12xyz, vf00w       	sq.xyzw vf15xyzw, 8(vi04)
 	nop                                     	iaddiu vi04, vi04, 14
 	addax.xyz accxyz, vf10xyz, vf00x        	sq.xyz vf11xyz, -12(vi04)
-	maddaw.xyz accxyz, vf13xyz, vf00w       	iblez vi05, L5EB040_0050
+	maddaw.xyz accxyz, vf13xyz, vf00w       	iblez vi05, corners_instance_done
 	maddw.xyz vf10xyz, vf09xyz, vf00w       	sq.xyz vf14xyz, -10(vi04)
-L5EB040_0039:
+corners_instance_loop:
 	maddw.xyz vf12xyz, vf12xyz, vf00w       	lq.xyz vf09xyz, 0(vi01)
 	nop                                     	lq.xyzw vf15xyzw, 2(vi01)
 	nop                                     	lq.xyz vf14xyz, 3(vi01)
@@ -1782,26 +1961,28 @@ L5EB040_0039:
 	nop                                     	iaddiu vi04, vi04, 14
 	addax.xyz accxyz, vf09xyz, vf00x        	iaddiu vi01, vi01, 7
 	maddaw.xyz accxyz, vf15xyz, vf00w       	sq.xyz vf11xyz, -12(vi04)
-	maddw.xyz vf10xyz, vf14xyz, vf00w       	ibgtz vi05, L5EB040_0039
+	maddw.xyz vf10xyz, vf14xyz, vf00w       	ibgtz vi05, corners_instance_loop
 	nop                                     	sq.xyz vf13xyz, -10(vi04)
-L5EB040_0050:
+corners_instance_done:
 	maddw.xyz vf05xyz, vf12xyz, vf00w       	sq.xyz vf11xyz, -1(vi04)
 	nop                                     	iaddiu vi05, vi00, 0x2c6
 	nop                                     	iadd vi06, vi00, vi04
 	nop                                     	sq.xyz vf10xyz, -3(vi04)
 	nop                                     	sq.xyz vf05xyz, -8(vi04)
-	nop                                     	bal vi07, L5EB040_009A
+	nop                                     	bal vi07, corners_clip
 	nop                                     	sq.xyz vf05xyz, -5(vi04)
 	nop                                     	iadd vi01, vi00, vi02
 	nop[e]                                  	iadd vi02, vi00, vi03
 	nop                                     	iadd vi03, vi00, vi01
-	nop                                     	b L5EB040_0021
+	nop                                     	b corners_batch
 	nop                                     	nop
-L5EB040_005C:
-	nop                                     	ilw.x vi01, 998(vi00)x
-	nop                                     	ibeq vi08, vi00, L5EB040_0098
+	; subroutine: project the output buffer's vertices (x, y, z over w plus the
+	; screen offset, F from the fog constants), ready to kick
+corners_project:
+	nop                                     	ilw.x vi01, OUT_BUFFERS(vi00)x
+	nop                                     	ibeq vi08, vi00, corners_project_done
 	nop                                     	iadd vi04, vi00, vi08
-	nop                                     	lq.xyw vf07xyw, 996(vi00)
+	nop                                     	lq.xyw vf07xyw, FOG_CONSTS(vi00)
 	nop                                     	iaddiu vi10, vi01, 1
 	nop                                     	lq.xyzw vf09xyzw, 2(vi10)
 	nop                                     	lq.xyzw vf13xyzw, 5(vi10)
@@ -1823,9 +2004,9 @@ L5EB040_005C:
 	mulq.xyz vf10xyz, vf10xyz, q            	lq.xyz vf14xyz, -9(vi10)
 	mulq.xyz vf11xyz, vf11xyz, q            	isubiu vi04, vi04, 1
 	mini.w vf13w, vf10w, vf07w              	nop
-	mulx.xyz vf09xyz, vf09xyz, vf05x        	iblez vi04, L5EB040_008F
+	mulx.xyz vf09xyz, vf09xyz, vf05x        	iblez vi04, corners_project_last
 	mulx.xyz vf14xyz, vf14xyz, vf05x        	nop
-L5EB040_0077:
+corners_project_loop:
 	mini.w vf15w, vf24w, vf07w              	lq.xyzw vf08xyzw, 2(vi10)
 	add.xyz vf15xyz, vf10xyz, vf30xyz       	lq.xyzw vf12xyzw, 5(vi10)
 	ftoi4.xyzw vf16xyzw, vf13xyzw           	lq.xyzw vf10xyzw, 8(vi10)
@@ -1848,9 +2029,9 @@ L5EB040_0077:
 	mulq.xyz vf10xyz, vf10xyz, q            	lq.xyz vf12xyz, -9(vi10)
 	mulq.xyz vf11xyz, vf09xyz, q            	isubiu vi04, vi04, 1
 	mini.w vf13w, vf30w, vf07w              	nop
-	mulx.xyz vf09xyz, vf08xyz, vf15x        	ibgtz vi04, L5EB040_0077
+	mulx.xyz vf09xyz, vf08xyz, vf15x        	ibgtz vi04, corners_project_loop
 	mulx.xyz vf14xyz, vf12xyz, vf15x        	nop
-L5EB040_008F:
+corners_project_last:
 	mini.w vf10w, vf24w, vf07w              	nop
 	add.xyz vf10xyz, vf10xyz, vf30xyz       	nop
 	add.xyz vf09xyz, vf09xyz, vf30xyz       	nop
@@ -1860,20 +2041,26 @@ L5EB040_008F:
 	nop                                     	sq.xyzw vf13xyzw, -4(vi10)
 	nop                                     	sq.xyzw vf10xyzw, -1(vi10)
 	nop                                     	sq.xyzw vf09xyzw, -7(vi10)
-L5EB040_0098:
+corners_project_done:
 	nop                                     	jr vi09
 	nop                                     	nop
-L5EB040_009A:
-	addw.y vf06y, vf00y, vf00w              	ilw.x vi10, 998(vi00)x
-	addw.z vf24z, vf00z, vf00w              	lq.yzw vf26yzw, 1021(vi00)
-	sub.xyw vf24xyw, vf00xyw, vf00xyw       	lq.yzw vf05yzw, 1022(vi00)
+	; subroutine: clip the triangle list a triangle at a time: the ones
+	; inside go to the output whole, the ones outside a plane are dropped, the rest are clipped
+	; plane by plane (into a scratch polygon after the list) and emitted as a fan; the output
+	; buffer is projected and kicked when full (the output buffers swapped)
+corners_clip:
+	addw.y vf06y, vf00y, vf00w              	ilw.x vi10, OUT_BUFFERS(vi00)x
+	addw.z vf24z, vf00z, vf00w              	lq.yzw vf26yzw, VU1_CLIP_X(vi00)
+	sub.xyw vf24xyw, vf00xyw, vf00xyw       	lq.yzw vf05yzw, VU1_CLIP_Y(vi00)
 	sub.xzw vf06xzw, vf00xzw, vf00xzw       	iaddiu vi08, vi00, 0x36e
 	nop                                     	sq.xyzw vf00xyzw, 3(vi08)
 	addy.x vf26x, vf00x, vf26y              	iaddiu vi10, vi10, 1
 	max.yz vf24yz, vf05yz, vf05yz           	sq.xyzw vf24xyzw, 1(vi08)
 	addy.x vf06x, vf00x, vf05y              	sq.xyzw vf06xyzw, 5(vi08)
 	addy.x vf24x, vf00x, vf26y              	iaddiu vi08, vi00, 0
-L5EB040_00A3:
+	; a triangle: its vertices to clip space, CLIPW; all inside: emit it whole, all outside one plane:
+	; drop it; else clip it, starting with the near plane
+corners_clip_triangle:
 	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	lq.xyz vf07xyz, 2(vi05)
 	maddax.xyw accxyw, vf01xyw, vf07x       	lq.xyz vf08xyz, 4(vi05)
 	madday.xyw accxyw, vf02xyw, vf07y       	nop
@@ -1901,22 +2088,25 @@ L5EB040_00A3:
 	nop                                     	nop
 	nop                                     	sq.xyzw vf09xyzw, 2(vi01)
 	nop                                     	fcand vi01, 0xffffff
-	addw.y vf20y, vf00y, vf00w              	ibeq vi01, vi00, L5EB040_019B
+	addw.y vf20y, vf00y, vf00w              	ibeq vi01, vi00, corners_clip_emit_whole
 	addw.x vf12x, vf00x, vf10w              	fcor vi01, 0x7df7df
-	addw.y vf12y, vf00y, vf11w              	ibne vi01, vi00, L5EB040_01AA
+	addw.y vf12y, vf00y, vf11w              	ibne vi01, vi00, corners_clip_next_triangle
 	addaw.y accy, vf00y, vf11w              	fcand vi01, 0x820820
-	msubw.y vf20y, vf20y, vf10w             	ibeq vi01, vi00, L5EB040_00DF
+	msubw.y vf20y, vf20y, vf10w             	ibeq vi01, vi00, corners_clip_far
 	nop                                     	lq.xyzw vf17xyzw, -1(vi04)
 	clipw.xyz vf00xyz, vf00w                	iaddiu vi11, vi04, 0
-L5EB040_00C5:
+	; an edge of the polygon a pass: the vertex kept when inside, the edge's crossing of the plane
+	; added when it crosses (the same for each plane below); the polygon's vertices are weights of
+	; the triangle's three (y, z, w)
+corners_clip_near_edge:
 	subw.xy vf13xy, vf12xy, vf05w           	lq.xyzw vf14xyzw, 2(vi09)
 	addy.x vf12x, vf00x, vf12y              	lq.xyzw vf19xyzw, 1(vi09)
 	mul.xy vf23xy, vf11xy, vf24xy           	iaddiu vi09, vi09, 2
 	adda.z accz, vf00z, vf26z               	div q, vf00w, vf20y
 	addw.y vf12y, vf00y, vf14w              	fmand vi01, vi12
-	maddw.z vf23z, vf24z, vf11w             	ibeq vi01, vi12, L5EB040_00DB
+	maddw.z vf23z, vf24z, vf11w             	ibeq vi01, vi12, corners_clip_near_next_edge
 	mulay.xyw accxyw, vf10xyw, vf13y        	move.xyzw vf10xyzw, vf11xyzw
-	msubx.xyw vf22xyw, vf11xyw, vf13x       	ibeq vi01, vi00, L5EB040_00D9
+	msubx.xyw vf22xyw, vf11xyw, vf13x       	ibeq vi01, vi00, corners_clip_near_store
 	mulay.xyzw accxyzw, vf17xyzw, vf13y     	nop
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	nop
 	nop                                     	nop
@@ -1927,195 +2117,199 @@ L5EB040_00C5:
 	mul.xy vf20xy, vf22xy, vf24xy           	sqi.xyw vf22xyw, (vi04++)
 	nop                                     	nop
 	nop                                     	sqi.xyzw vf21xyzw, (vi04++)
-	nop                                     	ibeq vi01, vi12, L5EB040_00DB
+	nop                                     	ibeq vi01, vi12, corners_clip_near_next_edge
 	clipw.xyz vf20xyz, vf22w                	iaddiu vi12, vi00, 0xc0
-L5EB040_00D9:
+corners_clip_near_store:
 	nop                                     	sqi.xyzw vf11xyzw, (vi04++)
 	clipw.xyz vf23xyz, vf11w                	sqi.xyzw vf19xyzw, (vi04++)
-L5EB040_00DB:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5EB040_00C5
+corners_clip_near_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, corners_clip_near_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
-	nop                                     	ibeq vi04, vi11, L5EB040_01AA
+	nop                                     	ibeq vi04, vi11, corners_clip_next_triangle
 	nop                                     	lq.xyzw vf10xyzw, -2(vi04)
-L5EB040_00DF:
+	; each plane: done when the polygon is inside the rest, dropped when it's outside one, skipped
+	; when no vertex is outside it
+corners_clip_far:
 	nop                                     	fcand vi01, 0x7df7df
-	nop                                     	ibeq vi01, vi00, L5EB040_017C
+	nop                                     	ibeq vi01, vi00, corners_clip_emit_polygon
 	subw.y vf12y, vf00y, vf11w              	fcor vi01, 0xbefbef
-	subw.x vf12x, vf00x, vf10w              	ibne vi01, vi00, L5EB040_01AA
+	subw.x vf12x, vf00x, vf10w              	ibne vi01, vi00, corners_clip_next_triangle
 	nop                                     	fcand vi01, 0x410410
-	nop                                     	ibeq vi01, vi00, L5EB040_00FF
+	nop                                     	ibeq vi01, vi00, corners_clip_yneg
 	nop                                     	lq.xyzw vf17xyzw, -1(vi04)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi11, vi04, 0
 	nop                                     	iaddiu vi12, vi00, 0xc0
-L5EB040_00E8:
+corners_clip_far_edge:
 	addw.xy vf13xy, vf12xy, vf26w           	lq.xyzw vf14xyzw, 2(vi09)
 	addx.xyzw vf22xyzw, vf10xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi09)
 	addx.xyzw vf10xyzw, vf11xyzw, vf00x     	iaddiu vi09, vi09, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	subw.y vf12y, vf00y, vf14w              	fmand vi01, vi12
-	mulay.xy accxy, vf22xy, vf13y           	ibeq vi01, vi12, L5EB040_00FA
+	mulay.xy accxy, vf22xy, vf13y           	ibeq vi01, vi12, corners_clip_far_next_edge
 	msubx.xy vf22xy, vf10xy, vf13x          	sq.xyzw vf22xyzw, 0(vi04)
 	mulay.xyzw accxyzw, vf17xyzw, vf13y     	sq.xyzw vf17xyzw, 1(vi04)
-	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	ibeq vi01, vi00, L5EB040_00FA
+	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	ibeq vi01, vi00, corners_clip_far_next_edge
 	mulw.w vf22w, vf00w, vf26w              	iaddiu vi04, vi04, 2
 	mulq.xy vf22xy, vf22xy, q               	nop
 	nop                                     	iaddiu vi12, vi00, 0x40
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi12, L5EB040_00F8
+	nop                                     	ibeq vi01, vi12, corners_clip_far_store
 	nop                                     	iaddiu vi12, vi00, 0xc0
 	nop                                     	isubiu vi04, vi04, 2
-L5EB040_00F8:
+corners_clip_far_store:
 	nop                                     	sqi.xyzw vf22xyzw, (vi04++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi04++)
-L5EB040_00FA:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5EB040_00E8
+corners_clip_far_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, corners_clip_far_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf10xyzw, -2(vi04)
-	nop                                     	ibeq vi04, vi11, L5EB040_01AA
+	nop                                     	ibeq vi04, vi11, corners_clip_next_triangle
 	nop                                     	nop
-L5EB040_00FF:
+corners_clip_yneg:
 	addaw.y accy, vf00y, vf11w              	fcand vi01, 0x3cf3cf
-	maddy.y vf12y, vf05y, vf11y             	ibeq vi01, vi00, L5EB040_017C
+	maddy.y vf12y, vf05y, vf11y             	ibeq vi01, vi00, corners_clip_emit_polygon
 	addaw.x accx, vf00x, vf10w              	fcor vi01, 0xdf7df7
-	maddy.x vf12x, vf06x, vf10y             	ibne vi01, vi00, L5EB040_01AA
+	maddy.x vf12x, vf06x, vf10y             	ibne vi01, vi00, corners_clip_next_triangle
 	nop                                     	fcand vi01, 0x208208
-	nop                                     	ibeq vi01, vi00, L5EB040_011F
+	nop                                     	ibeq vi01, vi00, corners_clip_ypos
 	nop                                     	lq.xyzw vf17xyzw, -1(vi04)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi11, vi04, 0
-L5EB040_0107:
+corners_clip_yneg_edge:
 	add.xy vf13xy, vf12xy, vf00xy           	lq.xyzw vf14xyzw, 2(vi09)
 	addx.xyzw vf22xyzw, vf10xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi09)
 	addx.xyzw vf10xyzw, vf11xyzw, vf00x     	iaddiu vi09, vi09, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf14w              	fmand vi01, vi12
 	maddy.y vf12y, vf05y, vf14y             	sq.xyzw vf22xyzw, 0(vi04)
-	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, L5EB040_011A
+	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, corners_clip_yneg_next_edge
 	msubx.xyzw vf22xyzw, vf10xyzw, vf13x    	sq.xyzw vf17xyzw, 1(vi04)
-	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, L5EB040_011A
+	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, corners_clip_yneg_next_edge
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	iaddiu vi04, vi04, 2
 	nop                                     	iaddiu vi12, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	nop                                     	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi12, L5EB040_0118
+	nop                                     	ibeq vi01, vi12, corners_clip_yneg_store
 	nop                                     	iaddiu vi12, vi00, 0xc0
 	nop                                     	isubiu vi04, vi04, 2
-L5EB040_0118:
+corners_clip_yneg_store:
 	nop                                     	sqi.xyzw vf22xyzw, (vi04++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi04++)
-L5EB040_011A:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5EB040_0107
+corners_clip_yneg_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, corners_clip_yneg_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf10xyzw, -2(vi04)
-	nop                                     	ibeq vi04, vi11, L5EB040_01AA
+	nop                                     	ibeq vi04, vi11, corners_clip_next_triangle
 	nop                                     	nop
-L5EB040_011F:
+corners_clip_ypos:
 	addaw.y accy, vf00y, vf11w              	fcand vi01, 0x1c71c7
-	msuby.y vf12y, vf05y, vf11y             	ibeq vi01, vi00, L5EB040_017C
+	msuby.y vf12y, vf05y, vf11y             	ibeq vi01, vi00, corners_clip_emit_polygon
 	addaw.x accx, vf00x, vf10w              	fcor vi01, 0xefbefb
-	msuby.x vf12x, vf06x, vf10y             	ibne vi01, vi00, L5EB040_01AA
+	msuby.x vf12x, vf06x, vf10y             	ibne vi01, vi00, corners_clip_next_triangle
 	nop                                     	fcand vi01, 0x104104
-	nop                                     	ibeq vi01, vi00, L5EB040_013F
+	nop                                     	ibeq vi01, vi00, corners_clip_xneg
 	nop                                     	lq.xyzw vf17xyzw, -1(vi04)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi11, vi04, 0
-L5EB040_0127:
+corners_clip_ypos_edge:
 	add.xy vf13xy, vf12xy, vf00xy           	lq.xyzw vf14xyzw, 2(vi09)
 	addx.xyzw vf22xyzw, vf10xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi09)
 	addx.xyzw vf10xyzw, vf11xyzw, vf00x     	iaddiu vi09, vi09, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf14w              	fmand vi01, vi12
 	msuby.y vf12y, vf05y, vf14y             	sq.xyzw vf22xyzw, 0(vi04)
-	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, L5EB040_013A
+	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, corners_clip_ypos_next_edge
 	msubx.xyzw vf22xyzw, vf10xyzw, vf13x    	sq.xyzw vf17xyzw, 1(vi04)
-	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, L5EB040_013A
+	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, corners_clip_ypos_next_edge
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	iaddiu vi04, vi04, 2
 	nop                                     	iaddiu vi12, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	nop                                     	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi12, L5EB040_0138
+	nop                                     	ibeq vi01, vi12, corners_clip_ypos_store
 	nop                                     	iaddiu vi12, vi00, 0xc0
 	nop                                     	isubiu vi04, vi04, 2
-L5EB040_0138:
+corners_clip_ypos_store:
 	nop                                     	sqi.xyzw vf22xyzw, (vi04++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi04++)
-L5EB040_013A:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5EB040_0127
+corners_clip_ypos_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, corners_clip_ypos_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf10xyzw, -2(vi04)
-	nop                                     	ibeq vi04, vi11, L5EB040_01AA
+	nop                                     	ibeq vi04, vi11, corners_clip_next_triangle
 	nop                                     	nop
-L5EB040_013F:
+corners_clip_xneg:
 	addaw.y accy, vf00y, vf11w              	fcand vi01, 0xc30c3
-	maddx.y vf12y, vf26y, vf11x             	ibeq vi01, vi00, L5EB040_017C
+	maddx.y vf12y, vf26y, vf11x             	ibeq vi01, vi00, corners_clip_emit_polygon
 	addaw.x accx, vf00x, vf10w              	fcor vi01, 0xf7df7d
-	maddx.x vf12x, vf26x, vf10x             	ibne vi01, vi00, L5EB040_01AA
+	maddx.x vf12x, vf26x, vf10x             	ibne vi01, vi00, corners_clip_next_triangle
 	nop                                     	fcand vi01, 0x82082
-	nop                                     	ibeq vi01, vi00, L5EB040_015F
+	nop                                     	ibeq vi01, vi00, corners_clip_xpos
 	nop                                     	lq.xyzw vf17xyzw, -1(vi04)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi11, vi04, 0
-L5EB040_0147:
+corners_clip_xneg_edge:
 	add.xy vf13xy, vf12xy, vf00xy           	lq.xyzw vf14xyzw, 2(vi09)
 	addx.xyzw vf22xyzw, vf10xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi09)
 	addx.xyzw vf10xyzw, vf11xyzw, vf00x     	iaddiu vi09, vi09, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf14w              	fmand vi01, vi12
 	maddx.y vf12y, vf26y, vf14x             	sq.xyzw vf22xyzw, 0(vi04)
-	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, L5EB040_015A
+	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, corners_clip_xneg_next_edge
 	msubx.xyzw vf22xyzw, vf10xyzw, vf13x    	sq.xyzw vf17xyzw, 1(vi04)
-	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, L5EB040_015A
+	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, corners_clip_xneg_next_edge
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	iaddiu vi04, vi04, 2
 	nop                                     	iaddiu vi12, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	nop                                     	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi12, L5EB040_0158
+	nop                                     	ibeq vi01, vi12, corners_clip_xneg_store
 	nop                                     	iaddiu vi12, vi00, 0xc0
 	nop                                     	isubiu vi04, vi04, 2
-L5EB040_0158:
+corners_clip_xneg_store:
 	nop                                     	sqi.xyzw vf22xyzw, (vi04++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi04++)
-L5EB040_015A:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5EB040_0147
+corners_clip_xneg_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, corners_clip_xneg_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf10xyzw, -2(vi04)
-	nop                                     	ibeq vi04, vi11, L5EB040_01AA
+	nop                                     	ibeq vi04, vi11, corners_clip_next_triangle
 	nop                                     	nop
-L5EB040_015F:
+corners_clip_xpos:
 	addaw.y accy, vf00y, vf11w              	fcand vi01, 0x41041
-	msubx.y vf12y, vf26y, vf11x             	ibeq vi01, vi00, L5EB040_017C
+	msubx.y vf12y, vf26y, vf11x             	ibeq vi01, vi00, corners_clip_emit_polygon
 	addaw.x accx, vf00x, vf10w              	fcor vi01, 0xfbefbe
-	msubx.x vf12x, vf26x, vf10x             	ibne vi01, vi00, L5EB040_01AA
+	msubx.x vf12x, vf26x, vf10x             	ibne vi01, vi00, corners_clip_next_triangle
 	nop                                     	fcand vi01, 0x41041
-	nop                                     	ibeq vi01, vi00, L5EB040_017C
+	nop                                     	ibeq vi01, vi00, corners_clip_emit_polygon
 	nop                                     	lq.xyzw vf17xyzw, -1(vi04)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi11, vi04, 0
-L5EB040_0167:
+corners_clip_xpos_edge:
 	add.xy vf13xy, vf12xy, vf00xy           	lq.xyzw vf14xyzw, 2(vi09)
 	addx.xyzw vf22xyzw, vf10xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi09)
 	addx.xyzw vf10xyzw, vf11xyzw, vf00x     	iaddiu vi09, vi09, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf14w              	fmand vi01, vi12
 	msubx.y vf12y, vf26y, vf14x             	sq.xyzw vf22xyzw, 0(vi04)
-	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, L5EB040_017A
+	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, corners_clip_xpos_next_edge
 	msubx.xyzw vf22xyzw, vf10xyzw, vf13x    	sq.xyzw vf17xyzw, 1(vi04)
-	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, L5EB040_017A
+	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, corners_clip_xpos_next_edge
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	iaddiu vi04, vi04, 2
 	nop                                     	iaddiu vi12, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	nop                                     	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi12, L5EB040_0178
+	nop                                     	ibeq vi01, vi12, corners_clip_xpos_store
 	nop                                     	iaddiu vi12, vi00, 0xc0
 	nop                                     	isubiu vi04, vi04, 2
-L5EB040_0178:
+corners_clip_xpos_store:
 	nop                                     	sqi.xyzw vf22xyzw, (vi04++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi04++)
-L5EB040_017A:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5EB040_0167
+corners_clip_xpos_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, corners_clip_xpos_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
-L5EB040_017C:
-	nop                                     	ibeq vi04, vi11, L5EB040_01AA
+	; emit the clipped polygon as a fan of triangles, each vertex's ST, colour and position
+	; interpolated from the triangle's by its weights
+corners_clip_emit_polygon:
+	nop                                     	ibeq vi04, vi11, corners_clip_next_triangle
 	nop                                     	nop
 	nop                                     	lq.xyz vf07xyz, 0(vi05)
 	nop                                     	lq.xyzw vf12xyzw, 1(vi05)
@@ -2130,7 +2324,7 @@ L5EB040_017C:
 	mulay.xyz accxyz, vf07xyz, vf14y        	nop
 	maddaz.xyz accxyz, vf08xyz, vf14z       	nop
 	maddw.xyz vf14xyz, vf09xyz, vf14w       	lqd.xyw vf13xyw, (--vi04)
-L5EB040_018B:
+corners_clip_emit_fan:
 	nop                                     	lqd.yzw vf06yzw, (--vi04)
 	nop                                     	lqd.xyw vf15xyw, (--vi04)
 	nop                                     	sq.xyz vf11xyz, 0(vi10)
@@ -2143,11 +2337,12 @@ L5EB040_018B:
 	nop                                     	sq.xyzw vf15xyzw, 8(vi10)
 	nop                                     	sq.xyz vf14xyz, 6(vi10)
 	nop                                     	iaddiu vi10, vi10, 9
-	nop                                     	ibne vi11, vi04, L5EB040_018B
+	nop                                     	ibne vi11, vi04, corners_clip_emit_fan
 	max.xyzw vf13xyzw, vf15xyzw, vf15xyzw   	iaddiu vi08, vi08, 1
-	nop                                     	b L5EB040_01AA
+	nop                                     	b corners_clip_next_triangle
 	nop                                     	nop
-L5EB040_019B:
+	; a triangle inside the clip frame: emit it as it is
+corners_clip_emit_whole:
 	nop                                     	lq.xyz vf13xyz, 0(vi05)
 	nop                                     	lq.xyzw vf12xyzw, 1(vi05)
 	nop                                     	lq.xyz vf11xyz, 3(vi05)
@@ -2163,91 +2358,104 @@ L5EB040_019B:
 	nop                                     	sq.xyzw vf09xyzw, 8(vi10)
 	nop                                     	iaddiu vi10, vi10, 9
 	nop                                     	iaddiu vi08, vi08, 1
-L5EB040_01AA:
+	; after each triangle: when the output buffer is full, project it and kick it (the output
+	; buffers swapped)
+corners_clip_next_triangle:
 	nop                                     	isubiu vi01, vi08, 0x17
 	nop                                     	iaddiu vi05, vi05, 7
-	nop                                     	ibltz vi01, L5EB040_01BF
+	nop                                     	ibltz vi01, corners_clip_triangle_test
 	nop                                     	nop
-	nop                                     	bal vi09, L5EB040_005C
+	nop                                     	bal vi09, corners_project
 	nop                                     	nop
-	nop                                     	ibeq vi08, vi00, L5EB040_01BF
+	nop                                     	ibeq vi08, vi00, corners_clip_triangle_test
 	nop                                     	iadd vi01, vi00, vi08
-	nop                                     	ilw.x vi08, 998(vi00)x
-	nop                                     	ilw.y vi10, 998(vi00)y
-	nop                                     	lq.yzw vf06yzw, 975(vi00)
+	nop                                     	ilw.x vi08, OUT_BUFFERS(vi00)x
+	nop                                     	ilw.y vi10, OUT_BUFFERS(vi00)y
+	nop                                     	lq.yzw vf06yzw, SPRITE_GIF_TAG(vi00)
 	nop                                     	iaddiu vi04, vi00, 0x4000
 	nop                                     	iadd vi04, vi04, vi04
 	nop                                     	ior vi01, vi04, vi01
 	nop                                     	sq.yzw vf06yzw, 0(vi08)
 	nop                                     	isw.x vi01, 0(vi08)x
 	nop                                     	xgkick vi08
-	nop                                     	isw.x vi10, 998(vi00)x
-	nop                                     	isw.y vi08, 998(vi00)y
+	nop                                     	isw.x vi10, OUT_BUFFERS(vi00)x
+	nop                                     	isw.y vi08, OUT_BUFFERS(vi00)y
 	nop                                     	iaddiu vi10, vi10, 1
 	nop                                     	iaddiu vi08, vi00, 0
-L5EB040_01BF:
-	nop                                     	ibne vi05, vi06, L5EB040_00A3
+	; the next triangle; after the last, the output left is projected and kicked
+corners_clip_triangle_test:
+	nop                                     	ibne vi05, vi06, corners_clip_triangle
 	nop                                     	nop
-	nop                                     	bal vi09, L5EB040_005C
+	nop                                     	bal vi09, corners_project
 	nop                                     	nop
-	nop                                     	ibeq vi08, vi00, L5EB040_01D0
+	nop                                     	ibeq vi08, vi00, corners_clip_done
 	nop                                     	iadd vi01, vi00, vi08
-	nop                                     	ilw.x vi04, 998(vi00)x
-	nop                                     	ilw.y vi05, 998(vi00)y
-	nop                                     	lq.yzw vf05yzw, 975(vi00)
+	nop                                     	ilw.x vi04, OUT_BUFFERS(vi00)x
+	nop                                     	ilw.y vi05, OUT_BUFFERS(vi00)y
+	nop                                     	lq.yzw vf05yzw, SPRITE_GIF_TAG(vi00)
 	nop                                     	iaddiu vi06, vi00, 0x4000
 	nop                                     	iadd vi06, vi06, vi06
 	nop                                     	ior vi01, vi06, vi01
 	nop                                     	sq.yzw vf05yzw, 0(vi04)
 	nop                                     	isw.x vi01, 0(vi04)x
 	nop                                     	xgkick vi04
-	nop                                     	isw.x vi05, 998(vi00)x
-	nop                                     	isw.y vi04, 998(vi00)y
-L5EB040_01D0:
+	nop                                     	isw.x vi05, OUT_BUFFERS(vi00)x
+	nop                                     	isw.y vi04, OUT_BUFFERS(vi00)y
+corners_clip_done:
 	nop                                     	jr vi07
 	nop                                     	nop
 	.EndMPG
 	.EndDmaData
 
-; vu_005EBEF0: 514 instruction pairs
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005EBEF0: clipped textured quads; 514 instruction pairs
+; (func_008975C0's program 1: PS2SpriteCornersBridgeCallBack's alternate state)
+;
+; As vu_005EB040 with each quad's own texture coordinates (+5 the top u, v pair, +6 the bottom pair, 16-bit, 1/4096
+; units).
 	.global vu_005EBEF0
 vu_005EBEF0:
 	DMAret *
 	MPG 0, *
+	; the object-to-screen matrix (vf01-vf04) from VU1_MATRIX and the raster's size, the screen offset and
+	; z shift (vf30), the colour scale (vf28), the clip scales and z terms (vf24, vf26)
 	sub.z vf01z, vf01z, vf01z               	mr32.z vf04z, vf00z
 	sub.z vf02z, vf02z, vf02z               	nop
 	sub.z vf03z, vf03z, vf03z               	nop
 	nop[i]                                  	loi 0.5
-	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, 1008(vi00)
-	nop                                     	lq.xyw vf02xyw, 1009(vi00)
-	nop                                     	lq.xyw vf03xyw, 1010(vi00)
-	nop                                     	lq.xyw vf04xyw, 1011(vi00)
-	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, 1016(vi00)
-	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, 1017(vi00)
-	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, 1019(vi00)
-	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, 1015(vi00)
+	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, VU1_MATRIX(vi00)
+	nop                                     	lq.xyw vf02xyw, VU1_MATRIX+1(vi00)
+	nop                                     	lq.xyw vf03xyw, VU1_MATRIX+2(vi00)
+	nop                                     	lq.xyw vf04xyw, VU1_MATRIX+3(vi00)
+	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, VU1_SCREEN_SHIFT(vi00)
+	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, VU1_SCREEN_OFFSET(vi00)
+	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, VU1_COLOUR_SCALE(vi00)
+	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, VU1_SCREEN_SCALE(vi00)
 	subw.xy vf01xy, vf01xy, vf05w           	nop
 	subw.xy vf02xy, vf02xy, vf06w           	nop
-	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, 1021(vi00)
-	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, 1022(vi00)
+	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, VU1_CLIP_X(vi00)
+	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, VU1_CLIP_Y(vi00)
 	add.xy vf30xy, vf30xy, vf31xy           	nop
 	nop                                     	mr32.x vf26x, vf26x
 	mul.xy vf01xy, vf01xy, vf29xy           	mr32.x vf24x, vf26x
 	mul.xy vf02xy, vf02xy, vf29xy           	nop
 	mul.xy vf03xy, vf03xy, vf29xy           	nop
 	mul.xyz vf04xyz, vf04xyz, vf29xyz       	nop
-	nop                                     	lq.zw vf05zw, 1014(vi00)
+	; the fog constants, the output buffers (OUT_BUFFERS) and the input buffers
+	nop                                     	lq.zw vf05zw, VU1_FOG(vi00)
 	max[i].x vf05x, vf00x, vf00x            	loi 255.0
 	addi.y vf05y, vf00y, i                  	iaddiu vi02, vi00, 0xa8
-	nop                                     	isw.x vi02, 998(vi00)x
+	nop                                     	isw.x vi02, OUT_BUFFERS(vi00)x
 	nop                                     	mr32.xyzw vf05xyzw, vf05xyzw
 	nop                                     	iaddiu vi03, vi00, 0x1b7
-	nop                                     	isw.y vi03, 998(vi00)y
+	nop                                     	isw.y vi03, OUT_BUFFERS(vi00)y
 	nop                                     	mr32.xyzw vf05xyzw, vf05xyzw
 	nop                                     	xtop vi02
 	nop                                     	iaddiu vi03, vi00, 0x54
-	nop                                     	sq.xyzw vf05xyzw, 996(vi00)
-L5EBEF0_0021:
+	nop                                     	sq.xyzw vf05xyzw, FOG_CONSTS(vi00)
+	; a batch: each quad's two triangles to the list at 0x2C6 (software pipelined), then
+	; clip them
+uvcorners_batch:
 	addw.z vf05z, vf00z, vf00w              	iadd vi01, vi00, vi02
 	nop                                     	lq.xyzw vf11xyzw, 1(vi01)
 	nop                                     	lq.xyz vf10xyz, 3(vi01)
@@ -2271,7 +2479,7 @@ L5EBEF0_0021:
 	mulx.xyzw vf08xyzw, vf08xyzw, vf07x     	iaddiu vi04, vi04, 14
 	addw.z vf06z, vf00z, vf00w              	sq.xyz vf13xyz, -8(vi04)
 	mulx.xyzw vf10xyzw, vf10xyzw, vf07x     	sq.xyz vf13xyz, -5(vi04)
-	mul.xyzw vf11xyzw, vf11xyzw, vf28xyzw   	iblez vi05, L5EBEF0_007A
+	mul.xyzw vf11xyzw, vf11xyzw, vf28xyzw   	iblez vi05, uvcorners_instance_one
 	addz.x vf06x, vf00x, vf08z              	sq.xyz vf09xyz, -3(vi04)
 	addw.y vf06y, vf00y, vf08w              	lq.xyzw vf13xyzw, 1(vi01)
 	addz.x vf05x, vf00x, vf10z              	lq.xyz vf12xyz, 3(vi01)
@@ -2297,9 +2505,9 @@ L5EBEF0_0021:
 	mulx.xyzw vf08xyzw, vf17xyzw, vf07x     	sq.xyz vf14xyz, -8(vi04)
 	nop                                     	sq.xyz vf14xyz, -5(vi04)
 	mulx.xyzw vf10xyzw, vf12xyzw, vf07x     	sq.xyz vf10xyz, -3(vi04)
-	mul.xyzw vf11xyzw, vf11xyzw, vf28xyzw   	iblez vi05, L5EBEF0_006E
+	mul.xyzw vf11xyzw, vf11xyzw, vf28xyzw   	iblez vi05, uvcorners_instance_finish
 	addz.x vf06x, vf00x, vf08z              	sq.xyz vf09xyz, -23(vi04)
-L5EBEF0_0054:
+uvcorners_instance_loop:
 	addw.y vf06y, vf00y, vf08w              	lq.xyzw vf14xyzw, 1(vi01)
 	addz.x vf05x, vf00x, vf10z              	lq.xyz vf13xyz, 3(vi01)
 	addw.y vf05y, vf00y, vf10w              	lq.xyz vf15xyz, 0(vi01)
@@ -2324,9 +2532,9 @@ L5EBEF0_0054:
 	mulx.xyzw vf08xyzw, vf12xyzw, vf07x     	sq.xyz vf10xyz, -3(vi04)
 	mulx.xyzw vf10xyzw, vf13xyzw, vf07x     	iaddiu vi01, vi01, 7
 	mul.xyzw vf11xyzw, vf11xyzw, vf28xyzw   	nop
-	nop                                     	ibgtz vi05, L5EBEF0_0054
+	nop                                     	ibgtz vi05, uvcorners_instance_loop
 	addz.x vf06x, vf00x, vf08z              	sq.xyz vf09xyz, -23(vi04)
-L5EBEF0_006E:
+uvcorners_instance_finish:
 	addw.y vf06y, vf00y, vf08w              	nop
 	addz.x vf05x, vf00x, vf10z              	nop
 	addw.y vf05y, vf00y, vf10w              	sq.xyz vf09xyz, -21(vi04)
@@ -2337,9 +2545,9 @@ L5EBEF0_006E:
 	nop                                     	sq.xyz vf10xyz, -14(vi04)
 	nop                                     	sq.xyz vf10xyz, -2(vi04)
 	nop                                     	sq.xyz vf08xyz, -9(vi04)
-	nop                                     	b L5EBEF0_0084
+	nop                                     	b uvcorners_instance_done
 	nop                                     	sq.xyz vf08xyz, -7(vi04)
-L5EBEF0_007A:
+uvcorners_instance_one:
 	addw.y vf06y, vf00y, vf08w              	nop
 	addz.x vf05x, vf00x, vf10z              	nop
 	addw.y vf05y, vf00y, vf10w              	sq.xyzw vf11xyzw, -6(vi04)
@@ -2350,20 +2558,22 @@ L5EBEF0_007A:
 	nop                                     	sq.xyz vf10xyz, -2(vi04)
 	nop                                     	sq.xyz vf08xyz, -9(vi04)
 	nop                                     	sq.xyz vf08xyz, -7(vi04)
-L5EBEF0_0084:
+uvcorners_instance_done:
 	nop                                     	iaddiu vi05, vi00, 0x2c6
-	nop                                     	bal vi07, L5EBEF0_00CA
+	nop                                     	bal vi07, uvcorners_clip
 	nop                                     	iadd vi06, vi00, vi04
 	nop                                     	iadd vi01, vi00, vi02
 	nop[e]                                  	iadd vi02, vi00, vi03
 	nop                                     	iadd vi03, vi00, vi01
-	nop                                     	b L5EBEF0_0021
+	nop                                     	b uvcorners_batch
 	nop                                     	nop
-L5EBEF0_008C:
-	nop                                     	ilw.x vi01, 998(vi00)x
-	nop                                     	ibeq vi08, vi00, L5EBEF0_00C8
+	; subroutine: project the output buffer's vertices (x, y, z over w plus the
+	; screen offset, F from the fog constants), ready to kick
+uvcorners_project:
+	nop                                     	ilw.x vi01, OUT_BUFFERS(vi00)x
+	nop                                     	ibeq vi08, vi00, uvcorners_project_done
 	nop                                     	iadd vi04, vi00, vi08
-	nop                                     	lq.xyw vf07xyw, 996(vi00)
+	nop                                     	lq.xyw vf07xyw, FOG_CONSTS(vi00)
 	nop                                     	iaddiu vi10, vi01, 1
 	nop                                     	lq.xyzw vf09xyzw, 2(vi10)
 	nop                                     	lq.xyzw vf13xyzw, 5(vi10)
@@ -2385,9 +2595,9 @@ L5EBEF0_008C:
 	mulq.xyz vf10xyz, vf10xyz, q            	lq.xyz vf14xyz, -9(vi10)
 	mulq.xyz vf11xyz, vf11xyz, q            	isubiu vi04, vi04, 1
 	mini.w vf13w, vf10w, vf07w              	nop
-	mulx.xyz vf09xyz, vf09xyz, vf05x        	iblez vi04, L5EBEF0_00BF
+	mulx.xyz vf09xyz, vf09xyz, vf05x        	iblez vi04, uvcorners_project_last
 	mulx.xyz vf14xyz, vf14xyz, vf05x        	nop
-L5EBEF0_00A7:
+uvcorners_project_loop:
 	mini.w vf15w, vf24w, vf07w              	lq.xyzw vf08xyzw, 2(vi10)
 	add.xyz vf15xyz, vf10xyz, vf30xyz       	lq.xyzw vf12xyzw, 5(vi10)
 	ftoi4.xyzw vf16xyzw, vf13xyzw           	lq.xyzw vf10xyzw, 8(vi10)
@@ -2410,9 +2620,9 @@ L5EBEF0_00A7:
 	mulq.xyz vf10xyz, vf10xyz, q            	lq.xyz vf12xyz, -9(vi10)
 	mulq.xyz vf11xyz, vf09xyz, q            	isubiu vi04, vi04, 1
 	mini.w vf13w, vf30w, vf07w              	nop
-	mulx.xyz vf09xyz, vf08xyz, vf15x        	ibgtz vi04, L5EBEF0_00A7
+	mulx.xyz vf09xyz, vf08xyz, vf15x        	ibgtz vi04, uvcorners_project_loop
 	mulx.xyz vf14xyz, vf12xyz, vf15x        	nop
-L5EBEF0_00BF:
+uvcorners_project_last:
 	mini.w vf10w, vf24w, vf07w              	nop
 	add.xyz vf10xyz, vf10xyz, vf30xyz       	nop
 	add.xyz vf09xyz, vf09xyz, vf30xyz       	nop
@@ -2422,20 +2632,26 @@ L5EBEF0_00BF:
 	nop                                     	sq.xyzw vf13xyzw, -4(vi10)
 	nop                                     	sq.xyzw vf10xyzw, -1(vi10)
 	nop                                     	sq.xyzw vf09xyzw, -7(vi10)
-L5EBEF0_00C8:
+uvcorners_project_done:
 	nop                                     	jr vi09
 	nop                                     	nop
-L5EBEF0_00CA:
-	addw.y vf06y, vf00y, vf00w              	ilw.x vi10, 998(vi00)x
-	addw.z vf24z, vf00z, vf00w              	lq.yzw vf26yzw, 1021(vi00)
-	sub.xyw vf24xyw, vf00xyw, vf00xyw       	lq.yzw vf05yzw, 1022(vi00)
+	; subroutine: clip the triangle list a triangle at a time: the ones
+	; inside go to the output whole, the ones outside a plane are dropped, the rest are clipped
+	; plane by plane (into a scratch polygon after the list) and emitted as a fan; the output
+	; buffer is projected and kicked when full (the output buffers swapped)
+uvcorners_clip:
+	addw.y vf06y, vf00y, vf00w              	ilw.x vi10, OUT_BUFFERS(vi00)x
+	addw.z vf24z, vf00z, vf00w              	lq.yzw vf26yzw, VU1_CLIP_X(vi00)
+	sub.xyw vf24xyw, vf00xyw, vf00xyw       	lq.yzw vf05yzw, VU1_CLIP_Y(vi00)
 	sub.xzw vf06xzw, vf00xzw, vf00xzw       	iaddiu vi08, vi00, 0x36e
 	nop                                     	sq.xyzw vf00xyzw, 3(vi08)
 	addy.x vf26x, vf00x, vf26y              	iaddiu vi10, vi10, 1
 	max.yz vf24yz, vf05yz, vf05yz           	sq.xyzw vf24xyzw, 1(vi08)
 	addy.x vf06x, vf00x, vf05y              	sq.xyzw vf06xyzw, 5(vi08)
 	addy.x vf24x, vf00x, vf26y              	iaddiu vi08, vi00, 0
-L5EBEF0_00D3:
+	; a triangle: its vertices to clip space, CLIPW; all inside: emit it whole, all outside one plane:
+	; drop it; else clip it, starting with the near plane
+uvcorners_clip_triangle:
 	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	lq.xyz vf07xyz, 2(vi05)
 	maddax.xyw accxyw, vf01xyw, vf07x       	lq.xyz vf08xyz, 4(vi05)
 	madday.xyw accxyw, vf02xyw, vf07y       	nop
@@ -2463,22 +2679,25 @@ L5EBEF0_00D3:
 	nop                                     	nop
 	nop                                     	sq.xyzw vf09xyzw, 2(vi01)
 	nop                                     	fcand vi01, 0xffffff
-	addw.y vf20y, vf00y, vf00w              	ibeq vi01, vi00, L5EBEF0_01CB
+	addw.y vf20y, vf00y, vf00w              	ibeq vi01, vi00, uvcorners_clip_emit_whole
 	addw.x vf12x, vf00x, vf10w              	fcor vi01, 0x7df7df
-	addw.y vf12y, vf00y, vf11w              	ibne vi01, vi00, L5EBEF0_01DA
+	addw.y vf12y, vf00y, vf11w              	ibne vi01, vi00, uvcorners_clip_next_triangle
 	addaw.y accy, vf00y, vf11w              	fcand vi01, 0x820820
-	msubw.y vf20y, vf20y, vf10w             	ibeq vi01, vi00, L5EBEF0_010F
+	msubw.y vf20y, vf20y, vf10w             	ibeq vi01, vi00, uvcorners_clip_far
 	nop                                     	lq.xyzw vf17xyzw, -1(vi04)
 	clipw.xyz vf00xyz, vf00w                	iaddiu vi11, vi04, 0
-L5EBEF0_00F5:
+	; an edge of the polygon a pass: the vertex kept when inside, the edge's crossing of the plane
+	; added when it crosses (the same for each plane below); the polygon's vertices are weights of
+	; the triangle's three (y, z, w)
+uvcorners_clip_near_edge:
 	subw.xy vf13xy, vf12xy, vf05w           	lq.xyzw vf14xyzw, 2(vi09)
 	addy.x vf12x, vf00x, vf12y              	lq.xyzw vf19xyzw, 1(vi09)
 	mul.xy vf23xy, vf11xy, vf24xy           	iaddiu vi09, vi09, 2
 	adda.z accz, vf00z, vf26z               	div q, vf00w, vf20y
 	addw.y vf12y, vf00y, vf14w              	fmand vi01, vi12
-	maddw.z vf23z, vf24z, vf11w             	ibeq vi01, vi12, L5EBEF0_010B
+	maddw.z vf23z, vf24z, vf11w             	ibeq vi01, vi12, uvcorners_clip_near_next_edge
 	mulay.xyw accxyw, vf10xyw, vf13y        	move.xyzw vf10xyzw, vf11xyzw
-	msubx.xyw vf22xyw, vf11xyw, vf13x       	ibeq vi01, vi00, L5EBEF0_0109
+	msubx.xyw vf22xyw, vf11xyw, vf13x       	ibeq vi01, vi00, uvcorners_clip_near_store
 	mulay.xyzw accxyzw, vf17xyzw, vf13y     	nop
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	nop
 	nop                                     	nop
@@ -2489,195 +2708,199 @@ L5EBEF0_00F5:
 	mul.xy vf20xy, vf22xy, vf24xy           	sqi.xyw vf22xyw, (vi04++)
 	nop                                     	nop
 	nop                                     	sqi.xyzw vf21xyzw, (vi04++)
-	nop                                     	ibeq vi01, vi12, L5EBEF0_010B
+	nop                                     	ibeq vi01, vi12, uvcorners_clip_near_next_edge
 	clipw.xyz vf20xyz, vf22w                	iaddiu vi12, vi00, 0xc0
-L5EBEF0_0109:
+uvcorners_clip_near_store:
 	nop                                     	sqi.xyzw vf11xyzw, (vi04++)
 	clipw.xyz vf23xyz, vf11w                	sqi.xyzw vf19xyzw, (vi04++)
-L5EBEF0_010B:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5EBEF0_00F5
+uvcorners_clip_near_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, uvcorners_clip_near_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
-	nop                                     	ibeq vi04, vi11, L5EBEF0_01DA
+	nop                                     	ibeq vi04, vi11, uvcorners_clip_next_triangle
 	nop                                     	lq.xyzw vf10xyzw, -2(vi04)
-L5EBEF0_010F:
+	; each plane: done when the polygon is inside the rest, dropped when it's outside one, skipped
+	; when no vertex is outside it
+uvcorners_clip_far:
 	nop                                     	fcand vi01, 0x7df7df
-	nop                                     	ibeq vi01, vi00, L5EBEF0_01AC
+	nop                                     	ibeq vi01, vi00, uvcorners_clip_emit_polygon
 	subw.y vf12y, vf00y, vf11w              	fcor vi01, 0xbefbef
-	subw.x vf12x, vf00x, vf10w              	ibne vi01, vi00, L5EBEF0_01DA
+	subw.x vf12x, vf00x, vf10w              	ibne vi01, vi00, uvcorners_clip_next_triangle
 	nop                                     	fcand vi01, 0x410410
-	nop                                     	ibeq vi01, vi00, L5EBEF0_012F
+	nop                                     	ibeq vi01, vi00, uvcorners_clip_yneg
 	nop                                     	lq.xyzw vf17xyzw, -1(vi04)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi11, vi04, 0
 	nop                                     	iaddiu vi12, vi00, 0xc0
-L5EBEF0_0118:
+uvcorners_clip_far_edge:
 	addw.xy vf13xy, vf12xy, vf26w           	lq.xyzw vf14xyzw, 2(vi09)
 	addx.xyzw vf22xyzw, vf10xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi09)
 	addx.xyzw vf10xyzw, vf11xyzw, vf00x     	iaddiu vi09, vi09, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	subw.y vf12y, vf00y, vf14w              	fmand vi01, vi12
-	mulay.xy accxy, vf22xy, vf13y           	ibeq vi01, vi12, L5EBEF0_012A
+	mulay.xy accxy, vf22xy, vf13y           	ibeq vi01, vi12, uvcorners_clip_far_next_edge
 	msubx.xy vf22xy, vf10xy, vf13x          	sq.xyzw vf22xyzw, 0(vi04)
 	mulay.xyzw accxyzw, vf17xyzw, vf13y     	sq.xyzw vf17xyzw, 1(vi04)
-	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	ibeq vi01, vi00, L5EBEF0_012A
+	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	ibeq vi01, vi00, uvcorners_clip_far_next_edge
 	mulw.w vf22w, vf00w, vf26w              	iaddiu vi04, vi04, 2
 	mulq.xy vf22xy, vf22xy, q               	nop
 	nop                                     	iaddiu vi12, vi00, 0x40
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi12, L5EBEF0_0128
+	nop                                     	ibeq vi01, vi12, uvcorners_clip_far_store
 	nop                                     	iaddiu vi12, vi00, 0xc0
 	nop                                     	isubiu vi04, vi04, 2
-L5EBEF0_0128:
+uvcorners_clip_far_store:
 	nop                                     	sqi.xyzw vf22xyzw, (vi04++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi04++)
-L5EBEF0_012A:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5EBEF0_0118
+uvcorners_clip_far_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, uvcorners_clip_far_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf10xyzw, -2(vi04)
-	nop                                     	ibeq vi04, vi11, L5EBEF0_01DA
+	nop                                     	ibeq vi04, vi11, uvcorners_clip_next_triangle
 	nop                                     	nop
-L5EBEF0_012F:
+uvcorners_clip_yneg:
 	addaw.y accy, vf00y, vf11w              	fcand vi01, 0x3cf3cf
-	maddy.y vf12y, vf05y, vf11y             	ibeq vi01, vi00, L5EBEF0_01AC
+	maddy.y vf12y, vf05y, vf11y             	ibeq vi01, vi00, uvcorners_clip_emit_polygon
 	addaw.x accx, vf00x, vf10w              	fcor vi01, 0xdf7df7
-	maddy.x vf12x, vf06x, vf10y             	ibne vi01, vi00, L5EBEF0_01DA
+	maddy.x vf12x, vf06x, vf10y             	ibne vi01, vi00, uvcorners_clip_next_triangle
 	nop                                     	fcand vi01, 0x208208
-	nop                                     	ibeq vi01, vi00, L5EBEF0_014F
+	nop                                     	ibeq vi01, vi00, uvcorners_clip_ypos
 	nop                                     	lq.xyzw vf17xyzw, -1(vi04)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi11, vi04, 0
-L5EBEF0_0137:
+uvcorners_clip_yneg_edge:
 	add.xy vf13xy, vf12xy, vf00xy           	lq.xyzw vf14xyzw, 2(vi09)
 	addx.xyzw vf22xyzw, vf10xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi09)
 	addx.xyzw vf10xyzw, vf11xyzw, vf00x     	iaddiu vi09, vi09, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf14w              	fmand vi01, vi12
 	maddy.y vf12y, vf05y, vf14y             	sq.xyzw vf22xyzw, 0(vi04)
-	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, L5EBEF0_014A
+	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, uvcorners_clip_yneg_next_edge
 	msubx.xyzw vf22xyzw, vf10xyzw, vf13x    	sq.xyzw vf17xyzw, 1(vi04)
-	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, L5EBEF0_014A
+	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, uvcorners_clip_yneg_next_edge
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	iaddiu vi04, vi04, 2
 	nop                                     	iaddiu vi12, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	nop                                     	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi12, L5EBEF0_0148
+	nop                                     	ibeq vi01, vi12, uvcorners_clip_yneg_store
 	nop                                     	iaddiu vi12, vi00, 0xc0
 	nop                                     	isubiu vi04, vi04, 2
-L5EBEF0_0148:
+uvcorners_clip_yneg_store:
 	nop                                     	sqi.xyzw vf22xyzw, (vi04++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi04++)
-L5EBEF0_014A:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5EBEF0_0137
+uvcorners_clip_yneg_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, uvcorners_clip_yneg_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf10xyzw, -2(vi04)
-	nop                                     	ibeq vi04, vi11, L5EBEF0_01DA
+	nop                                     	ibeq vi04, vi11, uvcorners_clip_next_triangle
 	nop                                     	nop
-L5EBEF0_014F:
+uvcorners_clip_ypos:
 	addaw.y accy, vf00y, vf11w              	fcand vi01, 0x1c71c7
-	msuby.y vf12y, vf05y, vf11y             	ibeq vi01, vi00, L5EBEF0_01AC
+	msuby.y vf12y, vf05y, vf11y             	ibeq vi01, vi00, uvcorners_clip_emit_polygon
 	addaw.x accx, vf00x, vf10w              	fcor vi01, 0xefbefb
-	msuby.x vf12x, vf06x, vf10y             	ibne vi01, vi00, L5EBEF0_01DA
+	msuby.x vf12x, vf06x, vf10y             	ibne vi01, vi00, uvcorners_clip_next_triangle
 	nop                                     	fcand vi01, 0x104104
-	nop                                     	ibeq vi01, vi00, L5EBEF0_016F
+	nop                                     	ibeq vi01, vi00, uvcorners_clip_xneg
 	nop                                     	lq.xyzw vf17xyzw, -1(vi04)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi11, vi04, 0
-L5EBEF0_0157:
+uvcorners_clip_ypos_edge:
 	add.xy vf13xy, vf12xy, vf00xy           	lq.xyzw vf14xyzw, 2(vi09)
 	addx.xyzw vf22xyzw, vf10xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi09)
 	addx.xyzw vf10xyzw, vf11xyzw, vf00x     	iaddiu vi09, vi09, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf14w              	fmand vi01, vi12
 	msuby.y vf12y, vf05y, vf14y             	sq.xyzw vf22xyzw, 0(vi04)
-	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, L5EBEF0_016A
+	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, uvcorners_clip_ypos_next_edge
 	msubx.xyzw vf22xyzw, vf10xyzw, vf13x    	sq.xyzw vf17xyzw, 1(vi04)
-	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, L5EBEF0_016A
+	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, uvcorners_clip_ypos_next_edge
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	iaddiu vi04, vi04, 2
 	nop                                     	iaddiu vi12, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	nop                                     	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi12, L5EBEF0_0168
+	nop                                     	ibeq vi01, vi12, uvcorners_clip_ypos_store
 	nop                                     	iaddiu vi12, vi00, 0xc0
 	nop                                     	isubiu vi04, vi04, 2
-L5EBEF0_0168:
+uvcorners_clip_ypos_store:
 	nop                                     	sqi.xyzw vf22xyzw, (vi04++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi04++)
-L5EBEF0_016A:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5EBEF0_0157
+uvcorners_clip_ypos_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, uvcorners_clip_ypos_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf10xyzw, -2(vi04)
-	nop                                     	ibeq vi04, vi11, L5EBEF0_01DA
+	nop                                     	ibeq vi04, vi11, uvcorners_clip_next_triangle
 	nop                                     	nop
-L5EBEF0_016F:
+uvcorners_clip_xneg:
 	addaw.y accy, vf00y, vf11w              	fcand vi01, 0xc30c3
-	maddx.y vf12y, vf26y, vf11x             	ibeq vi01, vi00, L5EBEF0_01AC
+	maddx.y vf12y, vf26y, vf11x             	ibeq vi01, vi00, uvcorners_clip_emit_polygon
 	addaw.x accx, vf00x, vf10w              	fcor vi01, 0xf7df7d
-	maddx.x vf12x, vf26x, vf10x             	ibne vi01, vi00, L5EBEF0_01DA
+	maddx.x vf12x, vf26x, vf10x             	ibne vi01, vi00, uvcorners_clip_next_triangle
 	nop                                     	fcand vi01, 0x82082
-	nop                                     	ibeq vi01, vi00, L5EBEF0_018F
+	nop                                     	ibeq vi01, vi00, uvcorners_clip_xpos
 	nop                                     	lq.xyzw vf17xyzw, -1(vi04)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi11, vi04, 0
-L5EBEF0_0177:
+uvcorners_clip_xneg_edge:
 	add.xy vf13xy, vf12xy, vf00xy           	lq.xyzw vf14xyzw, 2(vi09)
 	addx.xyzw vf22xyzw, vf10xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi09)
 	addx.xyzw vf10xyzw, vf11xyzw, vf00x     	iaddiu vi09, vi09, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf14w              	fmand vi01, vi12
 	maddx.y vf12y, vf26y, vf14x             	sq.xyzw vf22xyzw, 0(vi04)
-	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, L5EBEF0_018A
+	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, uvcorners_clip_xneg_next_edge
 	msubx.xyzw vf22xyzw, vf10xyzw, vf13x    	sq.xyzw vf17xyzw, 1(vi04)
-	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, L5EBEF0_018A
+	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, uvcorners_clip_xneg_next_edge
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	iaddiu vi04, vi04, 2
 	nop                                     	iaddiu vi12, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	nop                                     	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi12, L5EBEF0_0188
+	nop                                     	ibeq vi01, vi12, uvcorners_clip_xneg_store
 	nop                                     	iaddiu vi12, vi00, 0xc0
 	nop                                     	isubiu vi04, vi04, 2
-L5EBEF0_0188:
+uvcorners_clip_xneg_store:
 	nop                                     	sqi.xyzw vf22xyzw, (vi04++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi04++)
-L5EBEF0_018A:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5EBEF0_0177
+uvcorners_clip_xneg_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, uvcorners_clip_xneg_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf10xyzw, -2(vi04)
-	nop                                     	ibeq vi04, vi11, L5EBEF0_01DA
+	nop                                     	ibeq vi04, vi11, uvcorners_clip_next_triangle
 	nop                                     	nop
-L5EBEF0_018F:
+uvcorners_clip_xpos:
 	addaw.y accy, vf00y, vf11w              	fcand vi01, 0x41041
-	msubx.y vf12y, vf26y, vf11x             	ibeq vi01, vi00, L5EBEF0_01AC
+	msubx.y vf12y, vf26y, vf11x             	ibeq vi01, vi00, uvcorners_clip_emit_polygon
 	addaw.x accx, vf00x, vf10w              	fcor vi01, 0xfbefbe
-	msubx.x vf12x, vf26x, vf10x             	ibne vi01, vi00, L5EBEF0_01DA
+	msubx.x vf12x, vf26x, vf10x             	ibne vi01, vi00, uvcorners_clip_next_triangle
 	nop                                     	fcand vi01, 0x41041
-	nop                                     	ibeq vi01, vi00, L5EBEF0_01AC
+	nop                                     	ibeq vi01, vi00, uvcorners_clip_emit_polygon
 	nop                                     	lq.xyzw vf17xyzw, -1(vi04)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi11, vi04, 0
-L5EBEF0_0197:
+uvcorners_clip_xpos_edge:
 	add.xy vf13xy, vf12xy, vf00xy           	lq.xyzw vf14xyzw, 2(vi09)
 	addx.xyzw vf22xyzw, vf10xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi09)
 	addx.xyzw vf10xyzw, vf11xyzw, vf00x     	iaddiu vi09, vi09, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf14w              	fmand vi01, vi12
 	msubx.y vf12y, vf26y, vf14x             	sq.xyzw vf22xyzw, 0(vi04)
-	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, L5EBEF0_01AA
+	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, uvcorners_clip_xpos_next_edge
 	msubx.xyzw vf22xyzw, vf10xyzw, vf13x    	sq.xyzw vf17xyzw, 1(vi04)
-	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, L5EBEF0_01AA
+	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, uvcorners_clip_xpos_next_edge
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	iaddiu vi04, vi04, 2
 	nop                                     	iaddiu vi12, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	nop                                     	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi12, L5EBEF0_01A8
+	nop                                     	ibeq vi01, vi12, uvcorners_clip_xpos_store
 	nop                                     	iaddiu vi12, vi00, 0xc0
 	nop                                     	isubiu vi04, vi04, 2
-L5EBEF0_01A8:
+uvcorners_clip_xpos_store:
 	nop                                     	sqi.xyzw vf22xyzw, (vi04++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi04++)
-L5EBEF0_01AA:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5EBEF0_0197
+uvcorners_clip_xpos_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, uvcorners_clip_xpos_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
-L5EBEF0_01AC:
-	nop                                     	ibeq vi04, vi11, L5EBEF0_01DA
+	; emit the clipped polygon as a fan of triangles, each vertex's ST, colour and position
+	; interpolated from the triangle's by its weights
+uvcorners_clip_emit_polygon:
+	nop                                     	ibeq vi04, vi11, uvcorners_clip_next_triangle
 	nop                                     	nop
 	nop                                     	lq.xyz vf07xyz, 0(vi05)
 	nop                                     	lq.xyzw vf12xyzw, 1(vi05)
@@ -2692,7 +2915,7 @@ L5EBEF0_01AC:
 	mulay.xyz accxyz, vf07xyz, vf14y        	nop
 	maddaz.xyz accxyz, vf08xyz, vf14z       	nop
 	maddw.xyz vf14xyz, vf09xyz, vf14w       	lqd.xyw vf13xyw, (--vi04)
-L5EBEF0_01BB:
+uvcorners_clip_emit_fan:
 	nop                                     	lqd.yzw vf06yzw, (--vi04)
 	nop                                     	lqd.xyw vf15xyw, (--vi04)
 	nop                                     	sq.xyz vf11xyz, 0(vi10)
@@ -2705,11 +2928,12 @@ L5EBEF0_01BB:
 	nop                                     	sq.xyzw vf15xyzw, 8(vi10)
 	nop                                     	sq.xyz vf14xyz, 6(vi10)
 	nop                                     	iaddiu vi10, vi10, 9
-	nop                                     	ibne vi11, vi04, L5EBEF0_01BB
+	nop                                     	ibne vi11, vi04, uvcorners_clip_emit_fan
 	max.xyzw vf13xyzw, vf15xyzw, vf15xyzw   	iaddiu vi08, vi08, 1
-	nop                                     	b L5EBEF0_01DA
+	nop                                     	b uvcorners_clip_next_triangle
 	nop                                     	nop
-L5EBEF0_01CB:
+	; a triangle inside the clip frame: emit it as it is
+uvcorners_clip_emit_whole:
 	nop                                     	lq.xyz vf13xyz, 0(vi05)
 	nop                                     	lq.xyzw vf12xyzw, 1(vi05)
 	nop                                     	lq.xyz vf11xyz, 3(vi05)
@@ -2725,91 +2949,107 @@ L5EBEF0_01CB:
 	nop                                     	sq.xyzw vf09xyzw, 8(vi10)
 	nop                                     	iaddiu vi10, vi10, 9
 	nop                                     	iaddiu vi08, vi08, 1
-L5EBEF0_01DA:
+	; after each triangle: when the output buffer is full, project it and kick it (the output
+	; buffers swapped)
+uvcorners_clip_next_triangle:
 	nop                                     	isubiu vi01, vi08, 0x17
 	nop                                     	iaddiu vi05, vi05, 7
-	nop                                     	ibltz vi01, L5EBEF0_01EF
+	nop                                     	ibltz vi01, uvcorners_clip_triangle_test
 	nop                                     	nop
-	nop                                     	bal vi09, L5EBEF0_008C
+	nop                                     	bal vi09, uvcorners_project
 	nop                                     	nop
-	nop                                     	ibeq vi08, vi00, L5EBEF0_01EF
+	nop                                     	ibeq vi08, vi00, uvcorners_clip_triangle_test
 	nop                                     	iadd vi01, vi00, vi08
-	nop                                     	ilw.x vi08, 998(vi00)x
-	nop                                     	ilw.y vi10, 998(vi00)y
-	nop                                     	lq.yzw vf06yzw, 975(vi00)
+	nop                                     	ilw.x vi08, OUT_BUFFERS(vi00)x
+	nop                                     	ilw.y vi10, OUT_BUFFERS(vi00)y
+	nop                                     	lq.yzw vf06yzw, SPRITE_GIF_TAG(vi00)
 	nop                                     	iaddiu vi04, vi00, 0x4000
 	nop                                     	iadd vi04, vi04, vi04
 	nop                                     	ior vi01, vi04, vi01
 	nop                                     	sq.yzw vf06yzw, 0(vi08)
 	nop                                     	isw.x vi01, 0(vi08)x
 	nop                                     	xgkick vi08
-	nop                                     	isw.x vi10, 998(vi00)x
-	nop                                     	isw.y vi08, 998(vi00)y
+	nop                                     	isw.x vi10, OUT_BUFFERS(vi00)x
+	nop                                     	isw.y vi08, OUT_BUFFERS(vi00)y
 	nop                                     	iaddiu vi10, vi10, 1
 	nop                                     	iaddiu vi08, vi00, 0
-L5EBEF0_01EF:
-	nop                                     	ibne vi05, vi06, L5EBEF0_00D3
+	; the next triangle; after the last, the output left is projected and kicked
+uvcorners_clip_triangle_test:
+	nop                                     	ibne vi05, vi06, uvcorners_clip_triangle
 	nop                                     	nop
-	nop                                     	bal vi09, L5EBEF0_008C
+	nop                                     	bal vi09, uvcorners_project
 	nop                                     	nop
-	nop                                     	ibeq vi08, vi00, L5EBEF0_0200
+	nop                                     	ibeq vi08, vi00, uvcorners_clip_done
 	nop                                     	iadd vi01, vi00, vi08
-	nop                                     	ilw.x vi04, 998(vi00)x
-	nop                                     	ilw.y vi05, 998(vi00)y
-	nop                                     	lq.yzw vf05yzw, 975(vi00)
+	nop                                     	ilw.x vi04, OUT_BUFFERS(vi00)x
+	nop                                     	ilw.y vi05, OUT_BUFFERS(vi00)y
+	nop                                     	lq.yzw vf05yzw, SPRITE_GIF_TAG(vi00)
 	nop                                     	iaddiu vi06, vi00, 0x4000
 	nop                                     	iadd vi06, vi06, vi06
 	nop                                     	ior vi01, vi06, vi01
 	nop                                     	sq.yzw vf05yzw, 0(vi04)
 	nop                                     	isw.x vi01, 0(vi04)x
 	nop                                     	xgkick vi04
-	nop                                     	isw.x vi05, 998(vi00)x
-	nop                                     	isw.y vi04, 998(vi00)y
-L5EBEF0_0200:
+	nop                                     	isw.x vi05, OUT_BUFFERS(vi00)x
+	nop                                     	isw.y vi04, OUT_BUFFERS(vi00)y
+uvcorners_clip_done:
 	nop                                     	jr vi07
 	nop                                     	nop
 	.EndMPG
 	.EndDmaData
 
-; vu_005ECF20: 467 instruction pairs
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005ECF20: clipped sprites; 467 instruction pairs
+; (func_00896CB0's program: PS2SpriteBridgeCallBack)
+;
+; The sprites of vu_005CB3C0 (a centre, a half size and a rotation; 4 qwords a sprite, VIF offset 64), clipped: each
+; sprite's corners are worked out around the transformed centre and its two triangles go to the triangle list at
+; 0x296 (7 qwords each), which the clipper turns into the output (3 qwords a vertex, ST RGBAQ XYZF2), output buffers at
+; 0x80 and 0x18B, with fog (FOG_CONSTS).
+; Registers: vi02/vi03 the input buffers, vi01 the input, vi04 the triangle list, vi05 the sprites left (then the
+; list's start), vi06 the list's end.
 	.global vu_005ECF20
 vu_005ECF20:
 	DMAret *
 	MPG 0, *
+	; the object-to-screen matrix (vf01-vf04) from VU1_MATRIX and the raster's size, the screen offset and
+	; z shift (vf30), the colour scale (vf28), the clip scales and z terms (vf24, vf26)
 	sub.z vf01z, vf01z, vf01z               	mr32.z vf04z, vf00z
 	sub.z vf02z, vf02z, vf02z               	nop
 	sub.z vf03z, vf03z, vf03z               	nop
 	nop[i]                                  	loi 0.5
-	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, 1008(vi00)
-	nop                                     	lq.xyw vf02xyw, 1009(vi00)
-	nop                                     	lq.xyw vf03xyw, 1010(vi00)
-	nop                                     	lq.xyw vf04xyw, 1011(vi00)
-	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, 1016(vi00)
-	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, 1017(vi00)
-	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, 1019(vi00)
-	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, 1015(vi00)
+	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, VU1_MATRIX(vi00)
+	nop                                     	lq.xyw vf02xyw, VU1_MATRIX+1(vi00)
+	nop                                     	lq.xyw vf03xyw, VU1_MATRIX+2(vi00)
+	nop                                     	lq.xyw vf04xyw, VU1_MATRIX+3(vi00)
+	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, VU1_SCREEN_SHIFT(vi00)
+	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, VU1_SCREEN_OFFSET(vi00)
+	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, VU1_COLOUR_SCALE(vi00)
+	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, VU1_SCREEN_SCALE(vi00)
 	subw.xy vf01xy, vf01xy, vf05w           	nop
 	subw.xy vf02xy, vf02xy, vf06w           	nop
-	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, 1021(vi00)
-	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, 1022(vi00)
+	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, VU1_CLIP_X(vi00)
+	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, VU1_CLIP_Y(vi00)
 	add.xy vf30xy, vf30xy, vf31xy           	nop
 	nop                                     	mr32.x vf26x, vf26x
 	mul.xy vf01xy, vf01xy, vf29xy           	mr32.x vf24x, vf26x
 	mul.xy vf02xy, vf02xy, vf29xy           	nop
 	mul.xy vf03xy, vf03xy, vf29xy           	nop
 	mul.xyz vf04xyz, vf04xyz, vf29xyz       	nop
-	nop                                     	lq.zw vf05zw, 1014(vi00)
+	; the fog constants, the output buffers (OUT_BUFFERS) and the input buffers
+	nop                                     	lq.zw vf05zw, VU1_FOG(vi00)
 	max[i].x vf05x, vf00x, vf00x            	loi 255.0
 	addi.y vf05y, vf00y, i                  	iaddiu vi02, vi00, 0x80
-	nop                                     	isw.x vi02, 998(vi00)x
+	nop                                     	isw.x vi02, OUT_BUFFERS(vi00)x
 	nop                                     	mr32.xyzw vf05xyzw, vf05xyzw
 	nop                                     	iaddiu vi03, vi00, 0x18b
-	nop                                     	isw.y vi03, 998(vi00)y
+	nop                                     	isw.y vi03, OUT_BUFFERS(vi00)y
 	nop                                     	mr32.xyzw vf05xyzw, vf05xyzw
 	nop                                     	xtop vi02
 	nop                                     	iaddiu vi03, vi00, 0x40
-	nop                                     	sq.xyzw vf05xyzw, 996(vi00)
-L5ECF20_0021:
+	nop                                     	sq.xyzw vf05xyzw, FOG_CONSTS(vi00)
+	; a batch: each sprite's two triangles to the list at 0x296, then clip them
+sprite_batch:
 	addw.z vf06z, vf00z, vf00w              	iadd vi01, vi00, vi02
 	addw.z vf05z, vf00z, vf00w              	lq.xyzw vf11xyzw, 2(vi01)
 	addw.z vf07z, vf00z, vf00w              	lq.xyz vf09xyz, 0(vi01)
@@ -2843,9 +3083,9 @@ L5ECF20_0021:
 	addx.y vf09y, vf09y, vf05x              	sq.xyz vf08xyz, -10(vi04)
 	addw.y vf13y, vf12y, vf12w              	sq.xyz vf08xyz, -3(vi04)
 	addz.x vf09x, vf09x, vf12z              	sq.xyz vf10xyz, -5(vi04)
-	subz.x vf13x, vf12x, vf12z              	iblez vi05, L5ECF20_0068
+	subz.x vf13x, vf12x, vf12z              	iblez vi05, sprite_instance_done
 	subw.y vf09y, vf09y, vf12w              	sq.xyzw vf14xyzw, -13(vi04)
-L5ECF20_0044:
+sprite_instance_loop:
 	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	lq.xyzw vf12xyzw, 2(vi01)
 	add.x vf05x, vf00x, vf06x               	lq.xyz vf08xyz, 0(vi01)
 	add.y vf07y, vf00y, vf06y               	iaddiu vi04, vi04, 14
@@ -2880,27 +3120,29 @@ L5ECF20_0044:
 	addx.y vf09y, vf09y, vf05x              	sq.xyz vf08xyz, -3(vi04)
 	addw.y vf13y, vf12y, vf12w              	sq.xyz vf10xyz, -5(vi04)
 	addz.x vf09x, vf09x, vf12z              	nop
-	subz.x vf13x, vf12x, vf12z              	ibgtz vi05, L5ECF20_0044
+	subz.x vf13x, vf12x, vf12z              	ibgtz vi05, sprite_instance_loop
 	subw.y vf09y, vf09y, vf12w              	sq.xyzw vf14xyzw, -13(vi04)
-L5ECF20_0068:
+sprite_instance_done:
 	add.x vf05x, vf00x, vf06x               	sq.xyzw vf14xyzw, -6(vi04)
 	add.y vf05y, vf00y, vf11y               	iaddiu vi05, vi00, 0x296
 	add.y vf07y, vf00y, vf06y               	sq.xyz vf13xyz, -1(vi04)
 	add.x vf07x, vf00x, vf11x               	sq.xyz vf09xyz, -12(vi04)
 	nop                                     	iadd vi06, vi00, vi04
 	nop                                     	sq.xyz vf05xyz, -14(vi04)
-	nop                                     	bal vi07, L5ECF20_00AB
+	nop                                     	bal vi07, sprite_clip
 	nop                                     	sq.xyz vf07xyz, -2(vi04)
 	nop                                     	iadd vi01, vi00, vi02
 	nop[e]                                  	iadd vi02, vi00, vi03
 	nop                                     	iadd vi03, vi00, vi01
-	nop                                     	b L5ECF20_0021
+	nop                                     	b sprite_batch
 	nop                                     	nop
-L5ECF20_0075:
-	nop                                     	ilw.x vi01, 998(vi00)x
-	nop                                     	ibeq vi08, vi00, L5ECF20_00A9
+	; subroutine: project the output buffer's vertices (x, y, z over w plus the
+	; screen offset, F from the fog constants), ready to kick
+sprite_project:
+	nop                                     	ilw.x vi01, OUT_BUFFERS(vi00)x
+	nop                                     	ibeq vi08, vi00, sprite_project_done
 	nop                                     	iadd vi04, vi00, vi08
-	nop                                     	lq.xyw vf07xyw, 996(vi00)
+	nop                                     	lq.xyw vf07xyw, FOG_CONSTS(vi00)
 	nop                                     	iaddiu vi10, vi01, 1
 	nop                                     	lq.xyzw vf08xyzw, 2(vi10)
 	nop                                     	lq.xyzw vf09xyzw, 4(vi10)
@@ -2919,9 +3161,9 @@ L5ECF20_0075:
 	add.xyz vf09xyz, vf09xyz, vf30xyz       	mfp.x vf05x, p
 	mini.w vf08w, vf30w, vf07w              	isubiu vi04, vi04, 1
 	mini.w vf09w, vf24w, vf07w              	nop
-	mulq.xyz vf12xyz, vf11xyz, q            	iblez vi04, L5ECF20_00A2
+	mulq.xyz vf12xyz, vf11xyz, q            	iblez vi04, sprite_project_last
 	mulx.xyz vf08xyz, vf08xyz, vf05x        	iaddiu vi10, vi10, 7
-L5ECF20_008D:
+sprite_project_loop:
 	mini.w vf10w, vf11w, vf07w              	lq.xyzw vf11xyzw, 2(vi10)
 	ftoi4.xyzw vf13xyzw, vf09xyzw           	lq.xyzw vf09xyzw, 4(vi10)
 	add.xyz vf10xyz, vf12xyz, vf30xyz       	lq.xyzw vf12xyzw, 6(vi10)
@@ -2941,9 +3183,9 @@ L5ECF20_008D:
 	add.xyz vf09xyz, vf09xyz, vf30xyz       	mfp.x vf05x, p
 	mini.w vf08w, vf30w, vf07w              	isubiu vi04, vi04, 1
 	mini.w vf09w, vf24w, vf07w              	nop
-	mulq.xyz vf12xyz, vf12xyz, q            	ibgtz vi04, L5ECF20_008D
+	mulq.xyz vf12xyz, vf12xyz, q            	ibgtz vi04, sprite_project_loop
 	mulx.xyz vf08xyz, vf11xyz, vf05x        	nop
-L5ECF20_00A2:
+sprite_project_last:
 	mini.w vf10w, vf11w, vf07w              	nop
 	ftoi4.xyzw vf07xyzw, vf09xyzw           	nop
 	add.xyz vf10xyz, vf12xyz, vf30xyz       	nop
@@ -2951,20 +3193,26 @@ L5ECF20_00A2:
 	ftoi4.xyzw vf07xyzw, vf10xyzw           	sq.xyzw vf07xyzw, -3(vi10)
 	ftoi4.xyzw vf07xyzw, vf08xyzw           	sq.xyzw vf07xyzw, -1(vi10)
 	nop                                     	sq.xyzw vf07xyzw, -5(vi10)
-L5ECF20_00A9:
+sprite_project_done:
 	nop                                     	jr vi09
 	nop                                     	nop
-L5ECF20_00AB:
-	addw.y vf06y, vf00y, vf00w              	ilw.x vi10, 998(vi00)x
-	addw.z vf24z, vf00z, vf00w              	lq.yzw vf26yzw, 1021(vi00)
-	sub.xyw vf24xyw, vf00xyw, vf00xyw       	lq.yzw vf05yzw, 1022(vi00)
+	; subroutine: clip the triangle list a triangle at a time: the ones
+	; inside go to the output whole, the ones outside a plane are dropped, the rest are clipped
+	; plane by plane (into a scratch polygon after the list) and emitted as a fan; the output
+	; buffer is projected and kicked when full (the output buffers swapped)
+sprite_clip:
+	addw.y vf06y, vf00y, vf00w              	ilw.x vi10, OUT_BUFFERS(vi00)x
+	addw.z vf24z, vf00z, vf00w              	lq.yzw vf26yzw, VU1_CLIP_X(vi00)
+	sub.xyw vf24xyw, vf00xyw, vf00xyw       	lq.yzw vf05yzw, VU1_CLIP_Y(vi00)
 	sub.xzw vf06xzw, vf00xzw, vf00xzw       	iaddiu vi08, vi00, 0x376
 	nop                                     	sq.xyzw vf00xyzw, 3(vi08)
 	addy.x vf26x, vf00x, vf26y              	iaddiu vi10, vi10, 1
 	max.yz vf24yz, vf05yz, vf05yz           	sq.xyzw vf24xyzw, 1(vi08)
 	addy.x vf06x, vf00x, vf05y              	sq.xyzw vf06xyzw, 5(vi08)
 	addy.x vf24x, vf00x, vf26y              	iaddiu vi08, vi00, 0
-L5ECF20_00B4:
+	; a triangle: its vertices to clip space, CLIPW; all inside: emit it whole, all outside one plane:
+	; drop it; else clip it, starting with the near plane
+sprite_clip_triangle:
 	adda.z accz, vf00z, vf26z               	lq.xyz vf08xyz, 2(vi05)
 	maddw.z vf12z, vf24z, vf08w             	lq.xyz vf09xyz, 4(vi05)
 	maddw.z vf11z, vf24z, vf09w             	lq.xyz vf10xyz, 6(vi05)
@@ -2980,22 +3228,25 @@ L5ECF20_00B4:
 	nop                                     	move.xyzw vf07xyzw, vf08xyzw
 	max.xyzw vf11xyzw, vf09xyzw, vf09xyzw   	iaddiu vi12, vi00, 0xc0
 	nop                                     	fcand vi01, 0xffffff
-	addw.y vf20y, vf00y, vf00w              	ibeq vi01, vi00, L5ECF20_019E
+	addw.y vf20y, vf00y, vf00w              	ibeq vi01, vi00, sprite_clip_emit_whole
 	addw.x vf12x, vf00x, vf07w              	fcor vi01, 0x7df7df
-	addw.y vf12y, vf00y, vf11w              	ibne vi01, vi00, L5ECF20_01AB
+	addw.y vf12y, vf00y, vf11w              	ibne vi01, vi00, sprite_clip_next_triangle
 	addaw.y accy, vf00y, vf11w              	fcand vi01, 0x820820
-	msubw.y vf20y, vf20y, vf07w             	ibeq vi01, vi00, L5ECF20_00E4
+	msubw.y vf20y, vf20y, vf07w             	ibeq vi01, vi00, sprite_clip_far
 	nop                                     	lq.xyzw vf17xyzw, -1(vi04)
 	clipw.xyz vf00xyz, vf00w                	iaddiu vi11, vi04, 0
-L5ECF20_00CA:
+	; an edge of the polygon a pass: the vertex kept when inside, the edge's crossing of the plane
+	; added when it crosses (the same for each plane below); the polygon's vertices are weights of
+	; the triangle's three (y, z, w)
+sprite_clip_near_edge:
 	subw.xy vf13xy, vf12xy, vf05w           	lq.xyzw vf14xyzw, 2(vi09)
 	addy.x vf12x, vf00x, vf12y              	lq.xyzw vf19xyzw, 1(vi09)
 	mul.xy vf23xy, vf11xy, vf24xy           	iaddiu vi09, vi09, 2
 	adda.z accz, vf00z, vf26z               	div q, vf00w, vf20y
 	addw.y vf12y, vf00y, vf14w              	fmand vi01, vi12
-	maddw.z vf23z, vf24z, vf11w             	ibeq vi01, vi12, L5ECF20_00E0
+	maddw.z vf23z, vf24z, vf11w             	ibeq vi01, vi12, sprite_clip_near_next_edge
 	mulay.xyw accxyw, vf07xyw, vf13y        	move.xyzw vf07xyzw, vf11xyzw
-	msubx.xyw vf22xyw, vf11xyw, vf13x       	ibeq vi01, vi00, L5ECF20_00DE
+	msubx.xyw vf22xyw, vf11xyw, vf13x       	ibeq vi01, vi00, sprite_clip_near_store
 	mulay.xyzw accxyzw, vf17xyzw, vf13y     	nop
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	nop
 	nop                                     	nop
@@ -3006,195 +3257,199 @@ L5ECF20_00CA:
 	mul.xy vf20xy, vf22xy, vf24xy           	sqi.xyw vf22xyw, (vi04++)
 	nop                                     	nop
 	nop                                     	sqi.xyzw vf21xyzw, (vi04++)
-	nop                                     	ibeq vi01, vi12, L5ECF20_00E0
+	nop                                     	ibeq vi01, vi12, sprite_clip_near_next_edge
 	clipw.xyz vf20xyz, vf22w                	iaddiu vi12, vi00, 0xc0
-L5ECF20_00DE:
+sprite_clip_near_store:
 	nop                                     	sqi.xyzw vf11xyzw, (vi04++)
 	clipw.xyz vf23xyz, vf11w                	sqi.xyzw vf19xyzw, (vi04++)
-L5ECF20_00E0:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5ECF20_00CA
+sprite_clip_near_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, sprite_clip_near_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
-	nop                                     	ibeq vi04, vi11, L5ECF20_01AB
+	nop                                     	ibeq vi04, vi11, sprite_clip_next_triangle
 	nop                                     	lq.xyzw vf07xyzw, -2(vi04)
-L5ECF20_00E4:
+	; each plane: done when the polygon is inside the rest, dropped when it's outside one, skipped
+	; when no vertex is outside it
+sprite_clip_far:
 	nop                                     	fcand vi01, 0x7df7df
-	nop                                     	ibeq vi01, vi00, L5ECF20_0181
+	nop                                     	ibeq vi01, vi00, sprite_clip_emit_polygon
 	subw.y vf12y, vf00y, vf11w              	fcor vi01, 0xbefbef
-	subw.x vf12x, vf00x, vf07w              	ibne vi01, vi00, L5ECF20_01AB
+	subw.x vf12x, vf00x, vf07w              	ibne vi01, vi00, sprite_clip_next_triangle
 	nop                                     	fcand vi01, 0x410410
-	nop                                     	ibeq vi01, vi00, L5ECF20_0104
+	nop                                     	ibeq vi01, vi00, sprite_clip_yneg
 	nop                                     	lq.xyzw vf17xyzw, -1(vi04)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi11, vi04, 0
 	nop                                     	iaddiu vi12, vi00, 0xc0
-L5ECF20_00ED:
+sprite_clip_far_edge:
 	addw.xy vf13xy, vf12xy, vf26w           	lq.xyzw vf14xyzw, 2(vi09)
 	addx.xyzw vf22xyzw, vf07xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi09)
 	addx.xyzw vf07xyzw, vf11xyzw, vf00x     	iaddiu vi09, vi09, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	subw.y vf12y, vf00y, vf14w              	fmand vi01, vi12
-	mulay.xy accxy, vf22xy, vf13y           	ibeq vi01, vi12, L5ECF20_00FF
+	mulay.xy accxy, vf22xy, vf13y           	ibeq vi01, vi12, sprite_clip_far_next_edge
 	msubx.xy vf22xy, vf07xy, vf13x          	sq.xyzw vf22xyzw, 0(vi04)
 	mulay.xyzw accxyzw, vf17xyzw, vf13y     	sq.xyzw vf17xyzw, 1(vi04)
-	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	ibeq vi01, vi00, L5ECF20_00FF
+	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	ibeq vi01, vi00, sprite_clip_far_next_edge
 	mulw.w vf22w, vf00w, vf26w              	iaddiu vi04, vi04, 2
 	mulq.xy vf22xy, vf22xy, q               	nop
 	nop                                     	iaddiu vi12, vi00, 0x40
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi12, L5ECF20_00FD
+	nop                                     	ibeq vi01, vi12, sprite_clip_far_store
 	nop                                     	iaddiu vi12, vi00, 0xc0
 	nop                                     	isubiu vi04, vi04, 2
-L5ECF20_00FD:
+sprite_clip_far_store:
 	nop                                     	sqi.xyzw vf22xyzw, (vi04++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi04++)
-L5ECF20_00FF:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5ECF20_00ED
+sprite_clip_far_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, sprite_clip_far_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf07xyzw, -2(vi04)
-	nop                                     	ibeq vi04, vi11, L5ECF20_01AB
+	nop                                     	ibeq vi04, vi11, sprite_clip_next_triangle
 	nop                                     	nop
-L5ECF20_0104:
+sprite_clip_yneg:
 	addaw.y accy, vf00y, vf11w              	fcand vi01, 0x3cf3cf
-	maddy.y vf12y, vf05y, vf11y             	ibeq vi01, vi00, L5ECF20_0181
+	maddy.y vf12y, vf05y, vf11y             	ibeq vi01, vi00, sprite_clip_emit_polygon
 	addaw.x accx, vf00x, vf07w              	fcor vi01, 0xdf7df7
-	maddy.x vf12x, vf06x, vf07y             	ibne vi01, vi00, L5ECF20_01AB
+	maddy.x vf12x, vf06x, vf07y             	ibne vi01, vi00, sprite_clip_next_triangle
 	nop                                     	fcand vi01, 0x208208
-	nop                                     	ibeq vi01, vi00, L5ECF20_0124
+	nop                                     	ibeq vi01, vi00, sprite_clip_ypos
 	nop                                     	lq.xyzw vf17xyzw, -1(vi04)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi11, vi04, 0
-L5ECF20_010C:
+sprite_clip_yneg_edge:
 	add.xy vf13xy, vf12xy, vf00xy           	lq.xyzw vf14xyzw, 2(vi09)
 	addx.xyzw vf22xyzw, vf07xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi09)
 	addx.xyzw vf07xyzw, vf11xyzw, vf00x     	iaddiu vi09, vi09, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf14w              	fmand vi01, vi12
 	maddy.y vf12y, vf05y, vf14y             	sq.xyzw vf22xyzw, 0(vi04)
-	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, L5ECF20_011F
+	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, sprite_clip_yneg_next_edge
 	msubx.xyzw vf22xyzw, vf07xyzw, vf13x    	sq.xyzw vf17xyzw, 1(vi04)
-	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, L5ECF20_011F
+	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, sprite_clip_yneg_next_edge
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	iaddiu vi04, vi04, 2
 	nop                                     	iaddiu vi12, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	nop                                     	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi12, L5ECF20_011D
+	nop                                     	ibeq vi01, vi12, sprite_clip_yneg_store
 	nop                                     	iaddiu vi12, vi00, 0xc0
 	nop                                     	isubiu vi04, vi04, 2
-L5ECF20_011D:
+sprite_clip_yneg_store:
 	nop                                     	sqi.xyzw vf22xyzw, (vi04++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi04++)
-L5ECF20_011F:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5ECF20_010C
+sprite_clip_yneg_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, sprite_clip_yneg_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf07xyzw, -2(vi04)
-	nop                                     	ibeq vi04, vi11, L5ECF20_01AB
+	nop                                     	ibeq vi04, vi11, sprite_clip_next_triangle
 	nop                                     	nop
-L5ECF20_0124:
+sprite_clip_ypos:
 	addaw.y accy, vf00y, vf11w              	fcand vi01, 0x1c71c7
-	msuby.y vf12y, vf05y, vf11y             	ibeq vi01, vi00, L5ECF20_0181
+	msuby.y vf12y, vf05y, vf11y             	ibeq vi01, vi00, sprite_clip_emit_polygon
 	addaw.x accx, vf00x, vf07w              	fcor vi01, 0xefbefb
-	msuby.x vf12x, vf06x, vf07y             	ibne vi01, vi00, L5ECF20_01AB
+	msuby.x vf12x, vf06x, vf07y             	ibne vi01, vi00, sprite_clip_next_triangle
 	nop                                     	fcand vi01, 0x104104
-	nop                                     	ibeq vi01, vi00, L5ECF20_0144
+	nop                                     	ibeq vi01, vi00, sprite_clip_xneg
 	nop                                     	lq.xyzw vf17xyzw, -1(vi04)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi11, vi04, 0
-L5ECF20_012C:
+sprite_clip_ypos_edge:
 	add.xy vf13xy, vf12xy, vf00xy           	lq.xyzw vf14xyzw, 2(vi09)
 	addx.xyzw vf22xyzw, vf07xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi09)
 	addx.xyzw vf07xyzw, vf11xyzw, vf00x     	iaddiu vi09, vi09, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf14w              	fmand vi01, vi12
 	msuby.y vf12y, vf05y, vf14y             	sq.xyzw vf22xyzw, 0(vi04)
-	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, L5ECF20_013F
+	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, sprite_clip_ypos_next_edge
 	msubx.xyzw vf22xyzw, vf07xyzw, vf13x    	sq.xyzw vf17xyzw, 1(vi04)
-	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, L5ECF20_013F
+	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, sprite_clip_ypos_next_edge
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	iaddiu vi04, vi04, 2
 	nop                                     	iaddiu vi12, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	nop                                     	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi12, L5ECF20_013D
+	nop                                     	ibeq vi01, vi12, sprite_clip_ypos_store
 	nop                                     	iaddiu vi12, vi00, 0xc0
 	nop                                     	isubiu vi04, vi04, 2
-L5ECF20_013D:
+sprite_clip_ypos_store:
 	nop                                     	sqi.xyzw vf22xyzw, (vi04++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi04++)
-L5ECF20_013F:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5ECF20_012C
+sprite_clip_ypos_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, sprite_clip_ypos_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf07xyzw, -2(vi04)
-	nop                                     	ibeq vi04, vi11, L5ECF20_01AB
+	nop                                     	ibeq vi04, vi11, sprite_clip_next_triangle
 	nop                                     	nop
-L5ECF20_0144:
+sprite_clip_xneg:
 	addaw.y accy, vf00y, vf11w              	fcand vi01, 0xc30c3
-	maddx.y vf12y, vf26y, vf11x             	ibeq vi01, vi00, L5ECF20_0181
+	maddx.y vf12y, vf26y, vf11x             	ibeq vi01, vi00, sprite_clip_emit_polygon
 	addaw.x accx, vf00x, vf07w              	fcor vi01, 0xf7df7d
-	maddx.x vf12x, vf26x, vf07x             	ibne vi01, vi00, L5ECF20_01AB
+	maddx.x vf12x, vf26x, vf07x             	ibne vi01, vi00, sprite_clip_next_triangle
 	nop                                     	fcand vi01, 0x82082
-	nop                                     	ibeq vi01, vi00, L5ECF20_0164
+	nop                                     	ibeq vi01, vi00, sprite_clip_xpos
 	nop                                     	lq.xyzw vf17xyzw, -1(vi04)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi11, vi04, 0
-L5ECF20_014C:
+sprite_clip_xneg_edge:
 	add.xy vf13xy, vf12xy, vf00xy           	lq.xyzw vf14xyzw, 2(vi09)
 	addx.xyzw vf22xyzw, vf07xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi09)
 	addx.xyzw vf07xyzw, vf11xyzw, vf00x     	iaddiu vi09, vi09, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf14w              	fmand vi01, vi12
 	maddx.y vf12y, vf26y, vf14x             	sq.xyzw vf22xyzw, 0(vi04)
-	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, L5ECF20_015F
+	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, sprite_clip_xneg_next_edge
 	msubx.xyzw vf22xyzw, vf07xyzw, vf13x    	sq.xyzw vf17xyzw, 1(vi04)
-	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, L5ECF20_015F
+	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, sprite_clip_xneg_next_edge
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	iaddiu vi04, vi04, 2
 	nop                                     	iaddiu vi12, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	nop                                     	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi12, L5ECF20_015D
+	nop                                     	ibeq vi01, vi12, sprite_clip_xneg_store
 	nop                                     	iaddiu vi12, vi00, 0xc0
 	nop                                     	isubiu vi04, vi04, 2
-L5ECF20_015D:
+sprite_clip_xneg_store:
 	nop                                     	sqi.xyzw vf22xyzw, (vi04++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi04++)
-L5ECF20_015F:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5ECF20_014C
+sprite_clip_xneg_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, sprite_clip_xneg_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf07xyzw, -2(vi04)
-	nop                                     	ibeq vi04, vi11, L5ECF20_01AB
+	nop                                     	ibeq vi04, vi11, sprite_clip_next_triangle
 	nop                                     	nop
-L5ECF20_0164:
+sprite_clip_xpos:
 	addaw.y accy, vf00y, vf11w              	fcand vi01, 0x41041
-	msubx.y vf12y, vf26y, vf11x             	ibeq vi01, vi00, L5ECF20_0181
+	msubx.y vf12y, vf26y, vf11x             	ibeq vi01, vi00, sprite_clip_emit_polygon
 	addaw.x accx, vf00x, vf07w              	fcor vi01, 0xfbefbe
-	msubx.x vf12x, vf26x, vf07x             	ibne vi01, vi00, L5ECF20_01AB
+	msubx.x vf12x, vf26x, vf07x             	ibne vi01, vi00, sprite_clip_next_triangle
 	nop                                     	fcand vi01, 0x41041
-	nop                                     	ibeq vi01, vi00, L5ECF20_0181
+	nop                                     	ibeq vi01, vi00, sprite_clip_emit_polygon
 	nop                                     	lq.xyzw vf17xyzw, -1(vi04)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi11, vi04, 0
-L5ECF20_016C:
+sprite_clip_xpos_edge:
 	add.xy vf13xy, vf12xy, vf00xy           	lq.xyzw vf14xyzw, 2(vi09)
 	addx.xyzw vf22xyzw, vf07xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi09)
 	addx.xyzw vf07xyzw, vf11xyzw, vf00x     	iaddiu vi09, vi09, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf14w              	fmand vi01, vi12
 	msubx.y vf12y, vf26y, vf14x             	sq.xyzw vf22xyzw, 0(vi04)
-	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, L5ECF20_017F
+	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, sprite_clip_xpos_next_edge
 	msubx.xyzw vf22xyzw, vf07xyzw, vf13x    	sq.xyzw vf17xyzw, 1(vi04)
-	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, L5ECF20_017F
+	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, sprite_clip_xpos_next_edge
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	iaddiu vi04, vi04, 2
 	nop                                     	iaddiu vi12, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	nop                                     	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi12, L5ECF20_017D
+	nop                                     	ibeq vi01, vi12, sprite_clip_xpos_store
 	nop                                     	iaddiu vi12, vi00, 0xc0
 	nop                                     	isubiu vi04, vi04, 2
-L5ECF20_017D:
+sprite_clip_xpos_store:
 	nop                                     	sqi.xyzw vf22xyzw, (vi04++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi04++)
-L5ECF20_017F:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5ECF20_016C
+sprite_clip_xpos_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, sprite_clip_xpos_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
-L5ECF20_0181:
-	nop                                     	ibeq vi04, vi11, L5ECF20_01AB
+	; emit the clipped polygon as a fan of triangles, each vertex's ST, colour and position
+	; interpolated from the triangle's by its weights
+sprite_clip_emit_polygon:
+	nop                                     	ibeq vi04, vi11, sprite_clip_next_triangle
 	nop                                     	nop
 	nop                                     	lq.xyz vf07xyz, 0(vi05)
 	nop                                     	lq.xyzw vf12xyzw, 1(vi05)
@@ -3209,7 +3464,7 @@ L5ECF20_0181:
 	mulay.xyz accxyz, vf07xyz, vf14y        	nop
 	maddaz.xyz accxyz, vf08xyz, vf14z       	nop
 	maddw.xyz vf14xyz, vf09xyz, vf14w       	lqd.xyw vf13xyw, (--vi04)
-L5ECF20_0190:
+sprite_clip_emit_fan:
 	nop                                     	lqd.yzw vf06yzw, (--vi04)
 	nop                                     	lqd.xyw vf15xyw, (--vi04)
 	nop                                     	sq.xyz vf10xyz, 0(vi10)
@@ -3220,11 +3475,12 @@ L5ECF20_0190:
 	maddw.xyz vf14xyz, vf09xyz, vf06w       	sq.xyzw vf15xyzw, 6(vi10)
 	nop                                     	iaddiu vi10, vi10, 7
 	nop                                     	iaddiu vi08, vi08, 1
-	nop                                     	ibne vi11, vi04, L5ECF20_0190
+	nop                                     	ibne vi11, vi04, sprite_clip_emit_fan
 	max.xyzw vf13xyzw, vf15xyzw, vf15xyzw   	sq.xyz vf14xyz, -2(vi10)
-	nop                                     	b L5ECF20_01AB
+	nop                                     	b sprite_clip_next_triangle
 	nop                                     	nop
-L5ECF20_019E:
+	; a triangle inside the clip frame: emit it as it is
+sprite_clip_emit_whole:
 	nop                                     	lq.xyz vf13xyz, 0(vi05)
 	nop                                     	lq.xyzw vf11xyzw, 1(vi05)
 	nop                                     	lq.xyz vf12xyz, 3(vi05)
@@ -3238,91 +3494,109 @@ L5ECF20_019E:
 	nop                                     	sq.xyzw vf10xyzw, 6(vi10)
 	nop                                     	iaddiu vi10, vi10, 7
 	nop                                     	iaddiu vi08, vi08, 1
-L5ECF20_01AB:
+	; after each triangle: when the output buffer is full, project it and kick it (the output
+	; buffers swapped)
+sprite_clip_next_triangle:
 	nop                                     	isubiu vi01, vi08, 0x1f
 	nop                                     	iaddiu vi05, vi05, 7
-	nop                                     	ibltz vi01, L5ECF20_01C0
+	nop                                     	ibltz vi01, sprite_clip_triangle_test
 	nop                                     	nop
-	nop                                     	bal vi09, L5ECF20_0075
+	nop                                     	bal vi09, sprite_project
 	nop                                     	nop
-	nop                                     	ibeq vi08, vi00, L5ECF20_01C0
+	nop                                     	ibeq vi08, vi00, sprite_clip_triangle_test
 	nop                                     	iadd vi01, vi00, vi08
-	nop                                     	ilw.x vi08, 998(vi00)x
-	nop                                     	ilw.y vi10, 998(vi00)y
-	nop                                     	lq.yzw vf06yzw, 975(vi00)
+	nop                                     	ilw.x vi08, OUT_BUFFERS(vi00)x
+	nop                                     	ilw.y vi10, OUT_BUFFERS(vi00)y
+	nop                                     	lq.yzw vf06yzw, SPRITE_GIF_TAG(vi00)
 	nop                                     	iaddiu vi04, vi00, 0x4000
 	nop                                     	iadd vi04, vi04, vi04
 	nop                                     	ior vi01, vi04, vi01
 	nop                                     	sq.yzw vf06yzw, 0(vi08)
 	nop                                     	isw.x vi01, 0(vi08)x
 	nop                                     	xgkick vi08
-	nop                                     	isw.x vi10, 998(vi00)x
-	nop                                     	isw.y vi08, 998(vi00)y
+	nop                                     	isw.x vi10, OUT_BUFFERS(vi00)x
+	nop                                     	isw.y vi08, OUT_BUFFERS(vi00)y
 	nop                                     	iaddiu vi10, vi10, 1
 	nop                                     	iaddiu vi08, vi00, 0
-L5ECF20_01C0:
-	nop                                     	ibne vi05, vi06, L5ECF20_00B4
+	; the next triangle; after the last, the output left is projected and kicked
+sprite_clip_triangle_test:
+	nop                                     	ibne vi05, vi06, sprite_clip_triangle
 	nop                                     	nop
-	nop                                     	bal vi09, L5ECF20_0075
+	nop                                     	bal vi09, sprite_project
 	nop                                     	nop
-	nop                                     	ibeq vi08, vi00, L5ECF20_01D1
+	nop                                     	ibeq vi08, vi00, sprite_clip_done
 	nop                                     	iadd vi01, vi00, vi08
-	nop                                     	ilw.x vi04, 998(vi00)x
-	nop                                     	ilw.y vi05, 998(vi00)y
-	nop                                     	lq.yzw vf05yzw, 975(vi00)
+	nop                                     	ilw.x vi04, OUT_BUFFERS(vi00)x
+	nop                                     	ilw.y vi05, OUT_BUFFERS(vi00)y
+	nop                                     	lq.yzw vf05yzw, SPRITE_GIF_TAG(vi00)
 	nop                                     	iaddiu vi06, vi00, 0x4000
 	nop                                     	iadd vi06, vi06, vi06
 	nop                                     	ior vi01, vi06, vi01
 	nop                                     	sq.yzw vf05yzw, 0(vi04)
 	nop                                     	isw.x vi01, 0(vi04)x
 	nop                                     	xgkick vi04
-	nop                                     	isw.x vi05, 998(vi00)x
-	nop                                     	isw.y vi04, 998(vi00)y
-L5ECF20_01D1:
+	nop                                     	isw.x vi05, OUT_BUFFERS(vi00)x
+	nop                                     	isw.y vi04, OUT_BUFFERS(vi00)y
+sprite_clip_done:
 	nop                                     	jr vi07
 	nop                                     	nop
 	.EndMPG
 	.EndDmaData
 
-; vu_005EDDD0: 478 instruction pairs
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005EDDD0: clipped textured triangles; 478 instruction pairs
+; (func_00898700's program: PS2TexturedTrianglesAlternateBridgeCallBack)
+;
+; The triangles of vu_005D4C00, clipped. Input: 9 qwords a triangle (VIF offset 198), the clusters of slots 0-8
+; (PS2TexturedTrianglesAlternateInstance fills seven; +2 and +5 are placeholders): +0 the first vertex, +1 the
+; second (w: the third's u), +3 the third (w: its v), +4 the first colour, +6 u, v of the first two vertices,
+; +7/+8 the second and third colours. Each triangle is rewritten in place as the clipper's 9 qwords (ST, RGBA, xyz a
+; vertex), then the clipper turns the batch into the output (ST RGBAQ XYZF2 a vertex), output buffers at 0x18C
+; and 0x280, with fog (FOG_CONSTS).
+; Registers: vi02/vi03 the input buffers, vi04 the input, vi05 the triangle list (the same buffer), vi01 the
+; triangles left.
 	.global vu_005EDDD0
 vu_005EDDD0:
 	DMAret *
 	MPG 0, *
+	; the object-to-screen matrix (vf01-vf04) from VU1_MATRIX and the raster's size, the screen offset and
+	; z shift (vf30), the colour scale (vf28), the clip scales and z terms (vf24, vf26)
 	sub.z vf01z, vf01z, vf01z               	mr32.z vf04z, vf00z
 	sub.z vf02z, vf02z, vf02z               	nop
 	sub.z vf03z, vf03z, vf03z               	nop
 	nop[i]                                  	loi 0.5
-	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, 1008(vi00)
-	nop                                     	lq.xyw vf02xyw, 1009(vi00)
-	nop                                     	lq.xyw vf03xyw, 1010(vi00)
-	nop                                     	lq.xyw vf04xyw, 1011(vi00)
-	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, 1016(vi00)
-	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, 1017(vi00)
-	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, 1019(vi00)
-	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, 1015(vi00)
+	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, VU1_MATRIX(vi00)
+	nop                                     	lq.xyw vf02xyw, VU1_MATRIX+1(vi00)
+	nop                                     	lq.xyw vf03xyw, VU1_MATRIX+2(vi00)
+	nop                                     	lq.xyw vf04xyw, VU1_MATRIX+3(vi00)
+	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, VU1_SCREEN_SHIFT(vi00)
+	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, VU1_SCREEN_OFFSET(vi00)
+	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, VU1_COLOUR_SCALE(vi00)
+	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, VU1_SCREEN_SCALE(vi00)
 	subw.xy vf01xy, vf01xy, vf05w           	nop
 	subw.xy vf02xy, vf02xy, vf06w           	nop
-	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, 1021(vi00)
-	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, 1022(vi00)
+	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, VU1_CLIP_X(vi00)
+	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, VU1_CLIP_Y(vi00)
 	add.xy vf30xy, vf30xy, vf31xy           	nop
 	nop                                     	mr32.x vf26x, vf26x
 	mul.xy vf01xy, vf01xy, vf29xy           	mr32.x vf24x, vf26x
 	mul.xy vf02xy, vf02xy, vf29xy           	nop
 	mul.xy vf03xy, vf03xy, vf29xy           	nop
 	mul.xyz vf04xyz, vf04xyz, vf29xyz       	nop
-	nop                                     	lq.zw vf05zw, 1014(vi00)
+	; the fog constants, the output buffers (OUT_BUFFERS) and the input buffers
+	nop                                     	lq.zw vf05zw, VU1_FOG(vi00)
 	max[i].x vf05x, vf00x, vf00x            	loi 255.0
 	addi.y vf05y, vf00y, i                  	iaddiu vi02, vi00, 0x18c
-	nop                                     	isw.x vi02, 998(vi00)x
+	nop                                     	isw.x vi02, OUT_BUFFERS(vi00)x
 	nop                                     	mr32.xyzw vf05xyzw, vf05xyzw
 	nop                                     	iaddiu vi03, vi00, 0x280
-	nop                                     	isw.y vi03, 998(vi00)y
+	nop                                     	isw.y vi03, OUT_BUFFERS(vi00)y
 	nop                                     	mr32.xyzw vf05xyzw, vf05xyzw
 	nop                                     	xtop vi02
 	nop                                     	iaddiu vi03, vi00, 0xc6
-	nop                                     	sq.xyzw vf05xyzw, 996(vi00)
-L5EDDD0_0021:
+	nop                                     	sq.xyzw vf05xyzw, FOG_CONSTS(vi00)
+	; a batch: each triangle rewritten in place as ST, RGBA, xyz a vertex, then clip them
+cliptri_batch:
 	nop                                     	iadd vi04, vi00, vi02
 	nop                                     	lq.xyz vf05xyz, 0(vi04)
 	nop                                     	lq.xyzw vf06xyzw, 1(vi04)
@@ -3353,9 +3627,9 @@ L5EDDD0_0021:
 	max.xyzw vf08xyzw, vf09xyzw, vf09xyzw   	sq.xyz vf10xyz, 3(vi05)
 	max.xyzw vf09xyzw, vf11xyzw, vf11xyzw   	iaddiu vi05, vi05, 9
 	max.xyz vf05xyz, vf16xyz, vf16xyz       	sq.xyz vf14xyz, -3(vi05)
-	max.xyzw vf10xyzw, vf15xyzw, vf15xyzw   	iblez vi01, L5EDDD0_0056
+	max.xyzw vf10xyzw, vf15xyzw, vf15xyzw   	iblez vi01, cliptri_instance_done
 	max.xyzw vf11xyzw, vf13xyzw, vf13xyzw   	sq.xyz vf07xyz, -1(vi05)
-L5EDDD0_0041:
+cliptri_instance_loop:
 	itof0.xyzw vf17xyzw, vf09xyzw           	lq.xyzw vf13xyzw, 17(vi04)
 	addw.z vf14z, vf00z, vf00w              	lq.xyzw vf15xyzw, 16(vi04)
 	itof0.xyzw vf10xyzw, vf10xyzw           	move.xyzw vf07xyzw, vf12xyzw
@@ -3375,22 +3649,24 @@ L5EDDD0_0041:
 	max.xyzw vf09xyzw, vf11xyzw, vf11xyzw   	sq.xyz vf10xyz, 3(vi05)
 	max.xyzw vf10xyzw, vf15xyzw, vf15xyzw   	iaddiu vi05, vi05, 9
 	max.xyzw vf11xyzw, vf13xyzw, vf13xyzw   	sq.xyz vf14xyz, -3(vi05)
-	max.xyzw vf06xyzw, vf17xyzw, vf17xyzw   	ibgtz vi01, L5EDDD0_0041
+	max.xyzw vf06xyzw, vf17xyzw, vf17xyzw   	ibgtz vi01, cliptri_instance_loop
 	max.xyz vf05xyz, vf16xyz, vf16xyz       	sq.xyz vf07xyz, -1(vi05)
-L5EDDD0_0056:
+cliptri_instance_done:
 	nop                                     	iadd vi04, vi00, vi02
-	nop                                     	bal vi07, L5EDDD0_009C
+	nop                                     	bal vi07, cliptri_clip
 	nop                                     	iadd vi06, vi00, vi05
 	nop                                     	iadd vi01, vi00, vi02
 	nop[e]                                  	iadd vi02, vi00, vi03
 	nop                                     	iadd vi03, vi00, vi01
-	nop                                     	b L5EDDD0_0021
+	nop                                     	b cliptri_batch
 	nop                                     	nop
-L5EDDD0_005E:
-	nop                                     	ilw.x vi01, 998(vi00)x
-	nop                                     	ibeq vi08, vi00, L5EDDD0_009A
+	; subroutine: project the output buffer's vertices (x, y, z over w plus the
+	; screen offset, F from the fog constants), ready to kick
+cliptri_project:
+	nop                                     	ilw.x vi01, OUT_BUFFERS(vi00)x
+	nop                                     	ibeq vi08, vi00, cliptri_project_done
 	nop                                     	iadd vi05, vi00, vi08
-	nop                                     	lq.xyw vf07xyw, 996(vi00)
+	nop                                     	lq.xyw vf07xyw, FOG_CONSTS(vi00)
 	nop                                     	iaddiu vi10, vi01, 1
 	nop                                     	lq.xyzw vf09xyzw, 2(vi10)
 	nop                                     	lq.xyzw vf13xyzw, 5(vi10)
@@ -3412,9 +3688,9 @@ L5EDDD0_005E:
 	mulq.xyz vf10xyz, vf10xyz, q            	lq.xyz vf14xyz, -9(vi10)
 	mulq.xyz vf11xyz, vf11xyz, q            	isubiu vi05, vi05, 1
 	mini.w vf13w, vf10w, vf07w              	nop
-	mulx.xyz vf09xyz, vf09xyz, vf05x        	iblez vi05, L5EDDD0_0091
+	mulx.xyz vf09xyz, vf09xyz, vf05x        	iblez vi05, cliptri_project_last
 	mulx.xyz vf14xyz, vf14xyz, vf05x        	nop
-L5EDDD0_0079:
+cliptri_project_loop:
 	mini.w vf15w, vf24w, vf07w              	lq.xyzw vf08xyzw, 2(vi10)
 	add.xyz vf15xyz, vf10xyz, vf30xyz       	lq.xyzw vf12xyzw, 5(vi10)
 	ftoi4.xyzw vf16xyzw, vf13xyzw           	lq.xyzw vf10xyzw, 8(vi10)
@@ -3437,9 +3713,9 @@ L5EDDD0_0079:
 	mulq.xyz vf10xyz, vf10xyz, q            	lq.xyz vf12xyz, -9(vi10)
 	mulq.xyz vf11xyz, vf09xyz, q            	isubiu vi05, vi05, 1
 	mini.w vf13w, vf30w, vf07w              	nop
-	mulx.xyz vf09xyz, vf08xyz, vf15x        	ibgtz vi05, L5EDDD0_0079
+	mulx.xyz vf09xyz, vf08xyz, vf15x        	ibgtz vi05, cliptri_project_loop
 	mulx.xyz vf14xyz, vf12xyz, vf15x        	nop
-L5EDDD0_0091:
+cliptri_project_last:
 	mini.w vf10w, vf24w, vf07w              	nop
 	add.xyz vf10xyz, vf10xyz, vf30xyz       	nop
 	add.xyz vf09xyz, vf09xyz, vf30xyz       	nop
@@ -3449,20 +3725,26 @@ L5EDDD0_0091:
 	nop                                     	sq.xyzw vf13xyzw, -4(vi10)
 	nop                                     	sq.xyzw vf10xyzw, -1(vi10)
 	nop                                     	sq.xyzw vf09xyzw, -7(vi10)
-L5EDDD0_009A:
+cliptri_project_done:
 	nop                                     	jr vi09
 	nop                                     	nop
-L5EDDD0_009C:
-	addw.y vf06y, vf00y, vf00w              	ilw.x vi10, 998(vi00)x
-	addw.z vf24z, vf00z, vf00w              	lq.yzw vf26yzw, 1021(vi00)
-	sub.xyw vf24xyw, vf00xyw, vf00xyw       	lq.yzw vf05yzw, 1022(vi00)
+	; subroutine: clip the triangle list a triangle at a time: the ones
+	; inside go to the output whole, the ones outside a plane are dropped, the rest are clipped
+	; plane by plane (into a scratch polygon after the list) and emitted as a fan; the output
+	; buffer is projected and kicked when full (the output buffers swapped)
+cliptri_clip:
+	addw.y vf06y, vf00y, vf00w              	ilw.x vi10, OUT_BUFFERS(vi00)x
+	addw.z vf24z, vf00z, vf00w              	lq.yzw vf26yzw, VU1_CLIP_X(vi00)
+	sub.xyw vf24xyw, vf00xyw, vf00xyw       	lq.yzw vf05yzw, VU1_CLIP_Y(vi00)
 	sub.xzw vf06xzw, vf00xzw, vf00xzw       	iaddiu vi08, vi00, 0x374
 	nop                                     	sq.xyzw vf00xyzw, 3(vi08)
 	addy.x vf26x, vf00x, vf26y              	iaddiu vi10, vi10, 1
 	max.yz vf24yz, vf05yz, vf05yz           	sq.xyzw vf24xyzw, 1(vi08)
 	addy.x vf06x, vf00x, vf05y              	sq.xyzw vf06xyzw, 5(vi08)
 	addy.x vf24x, vf00x, vf26y              	iaddiu vi08, vi00, 0
-L5EDDD0_00A5:
+	; a triangle: its vertices to clip space, CLIPW; all inside: emit it whole, all outside one plane:
+	; drop it; else clip it, starting with the near plane
+cliptri_clip_triangle:
 	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	lq.xyz vf07xyz, 2(vi04)
 	maddax.xyw accxyw, vf01xyw, vf07x       	lq.xyz vf08xyz, 5(vi04)
 	madday.xyw accxyw, vf02xyw, vf07y       	nop
@@ -3490,22 +3772,25 @@ L5EDDD0_00A5:
 	nop                                     	nop
 	nop                                     	sq.xyzw vf09xyzw, 2(vi01)
 	nop                                     	fcand vi01, 0xffffff
-	addw.y vf20y, vf00y, vf00w              	ibeq vi01, vi00, L5EDDD0_01A5
+	addw.y vf20y, vf00y, vf00w              	ibeq vi01, vi00, cliptri_clip_emit_whole
 	addw.x vf12x, vf00x, vf10w              	fcor vi01, 0x7df7df
-	addw.y vf12y, vf00y, vf11w              	ibne vi01, vi00, L5EDDD0_01B6
+	addw.y vf12y, vf00y, vf11w              	ibne vi01, vi00, cliptri_clip_next_triangle
 	addaw.y accy, vf00y, vf11w              	fcand vi01, 0x820820
-	msubw.y vf20y, vf20y, vf10w             	ibeq vi01, vi00, L5EDDD0_00E1
+	msubw.y vf20y, vf20y, vf10w             	ibeq vi01, vi00, cliptri_clip_far
 	nop                                     	lq.xyzw vf17xyzw, -1(vi05)
 	clipw.xyz vf00xyz, vf00w                	iaddiu vi11, vi05, 0
-L5EDDD0_00C7:
+	; an edge of the polygon a pass: the vertex kept when inside, the edge's crossing of the plane
+	; added when it crosses (the same for each plane below); the polygon's vertices are weights of
+	; the triangle's three (y, z, w)
+cliptri_clip_near_edge:
 	subw.xy vf13xy, vf12xy, vf05w           	lq.xyzw vf14xyzw, 2(vi09)
 	addy.x vf12x, vf00x, vf12y              	lq.xyzw vf19xyzw, 1(vi09)
 	mul.xy vf23xy, vf11xy, vf24xy           	iaddiu vi09, vi09, 2
 	adda.z accz, vf00z, vf26z               	div q, vf00w, vf20y
 	addw.y vf12y, vf00y, vf14w              	fmand vi01, vi12
-	maddw.z vf23z, vf24z, vf11w             	ibeq vi01, vi12, L5EDDD0_00DD
+	maddw.z vf23z, vf24z, vf11w             	ibeq vi01, vi12, cliptri_clip_near_next_edge
 	mulay.xyw accxyw, vf10xyw, vf13y        	move.xyzw vf10xyzw, vf11xyzw
-	msubx.xyw vf22xyw, vf11xyw, vf13x       	ibeq vi01, vi00, L5EDDD0_00DB
+	msubx.xyw vf22xyw, vf11xyw, vf13x       	ibeq vi01, vi00, cliptri_clip_near_store
 	mulay.xyzw accxyzw, vf17xyzw, vf13y     	nop
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	nop
 	nop                                     	nop
@@ -3516,195 +3801,199 @@ L5EDDD0_00C7:
 	mul.xy vf20xy, vf22xy, vf24xy           	sqi.xyw vf22xyw, (vi05++)
 	nop                                     	nop
 	nop                                     	sqi.xyzw vf21xyzw, (vi05++)
-	nop                                     	ibeq vi01, vi12, L5EDDD0_00DD
+	nop                                     	ibeq vi01, vi12, cliptri_clip_near_next_edge
 	clipw.xyz vf20xyz, vf22w                	iaddiu vi12, vi00, 0xc0
-L5EDDD0_00DB:
+cliptri_clip_near_store:
 	nop                                     	sqi.xyzw vf11xyzw, (vi05++)
 	clipw.xyz vf23xyz, vf11w                	sqi.xyzw vf19xyzw, (vi05++)
-L5EDDD0_00DD:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5EDDD0_00C7
+cliptri_clip_near_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, cliptri_clip_near_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
-	nop                                     	ibeq vi05, vi11, L5EDDD0_01B6
+	nop                                     	ibeq vi05, vi11, cliptri_clip_next_triangle
 	nop                                     	lq.xyzw vf10xyzw, -2(vi05)
-L5EDDD0_00E1:
+	; each plane: done when the polygon is inside the rest, dropped when it's outside one, skipped
+	; when no vertex is outside it
+cliptri_clip_far:
 	nop                                     	fcand vi01, 0x7df7df
-	nop                                     	ibeq vi01, vi00, L5EDDD0_017E
+	nop                                     	ibeq vi01, vi00, cliptri_clip_emit_polygon
 	subw.y vf12y, vf00y, vf11w              	fcor vi01, 0xbefbef
-	subw.x vf12x, vf00x, vf10w              	ibne vi01, vi00, L5EDDD0_01B6
+	subw.x vf12x, vf00x, vf10w              	ibne vi01, vi00, cliptri_clip_next_triangle
 	nop                                     	fcand vi01, 0x410410
-	nop                                     	ibeq vi01, vi00, L5EDDD0_0101
+	nop                                     	ibeq vi01, vi00, cliptri_clip_yneg
 	nop                                     	lq.xyzw vf17xyzw, -1(vi05)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi11, vi05, 0
 	nop                                     	iaddiu vi12, vi00, 0xc0
-L5EDDD0_00EA:
+cliptri_clip_far_edge:
 	addw.xy vf13xy, vf12xy, vf26w           	lq.xyzw vf14xyzw, 2(vi09)
 	addx.xyzw vf22xyzw, vf10xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi09)
 	addx.xyzw vf10xyzw, vf11xyzw, vf00x     	iaddiu vi09, vi09, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	subw.y vf12y, vf00y, vf14w              	fmand vi01, vi12
-	mulay.xy accxy, vf22xy, vf13y           	ibeq vi01, vi12, L5EDDD0_00FC
+	mulay.xy accxy, vf22xy, vf13y           	ibeq vi01, vi12, cliptri_clip_far_next_edge
 	msubx.xy vf22xy, vf10xy, vf13x          	sq.xyzw vf22xyzw, 0(vi05)
 	mulay.xyzw accxyzw, vf17xyzw, vf13y     	sq.xyzw vf17xyzw, 1(vi05)
-	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	ibeq vi01, vi00, L5EDDD0_00FC
+	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	ibeq vi01, vi00, cliptri_clip_far_next_edge
 	mulw.w vf22w, vf00w, vf26w              	iaddiu vi05, vi05, 2
 	mulq.xy vf22xy, vf22xy, q               	nop
 	nop                                     	iaddiu vi12, vi00, 0x40
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi12, L5EDDD0_00FA
+	nop                                     	ibeq vi01, vi12, cliptri_clip_far_store
 	nop                                     	iaddiu vi12, vi00, 0xc0
 	nop                                     	isubiu vi05, vi05, 2
-L5EDDD0_00FA:
+cliptri_clip_far_store:
 	nop                                     	sqi.xyzw vf22xyzw, (vi05++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi05++)
-L5EDDD0_00FC:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5EDDD0_00EA
+cliptri_clip_far_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, cliptri_clip_far_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf10xyzw, -2(vi05)
-	nop                                     	ibeq vi05, vi11, L5EDDD0_01B6
+	nop                                     	ibeq vi05, vi11, cliptri_clip_next_triangle
 	nop                                     	nop
-L5EDDD0_0101:
+cliptri_clip_yneg:
 	addaw.y accy, vf00y, vf11w              	fcand vi01, 0x3cf3cf
-	maddy.y vf12y, vf05y, vf11y             	ibeq vi01, vi00, L5EDDD0_017E
+	maddy.y vf12y, vf05y, vf11y             	ibeq vi01, vi00, cliptri_clip_emit_polygon
 	addaw.x accx, vf00x, vf10w              	fcor vi01, 0xdf7df7
-	maddy.x vf12x, vf06x, vf10y             	ibne vi01, vi00, L5EDDD0_01B6
+	maddy.x vf12x, vf06x, vf10y             	ibne vi01, vi00, cliptri_clip_next_triangle
 	nop                                     	fcand vi01, 0x208208
-	nop                                     	ibeq vi01, vi00, L5EDDD0_0121
+	nop                                     	ibeq vi01, vi00, cliptri_clip_ypos
 	nop                                     	lq.xyzw vf17xyzw, -1(vi05)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi11, vi05, 0
-L5EDDD0_0109:
+cliptri_clip_yneg_edge:
 	add.xy vf13xy, vf12xy, vf00xy           	lq.xyzw vf14xyzw, 2(vi09)
 	addx.xyzw vf22xyzw, vf10xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi09)
 	addx.xyzw vf10xyzw, vf11xyzw, vf00x     	iaddiu vi09, vi09, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf14w              	fmand vi01, vi12
 	maddy.y vf12y, vf05y, vf14y             	sq.xyzw vf22xyzw, 0(vi05)
-	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, L5EDDD0_011C
+	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, cliptri_clip_yneg_next_edge
 	msubx.xyzw vf22xyzw, vf10xyzw, vf13x    	sq.xyzw vf17xyzw, 1(vi05)
-	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, L5EDDD0_011C
+	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, cliptri_clip_yneg_next_edge
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	iaddiu vi05, vi05, 2
 	nop                                     	iaddiu vi12, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	nop                                     	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi12, L5EDDD0_011A
+	nop                                     	ibeq vi01, vi12, cliptri_clip_yneg_store
 	nop                                     	iaddiu vi12, vi00, 0xc0
 	nop                                     	isubiu vi05, vi05, 2
-L5EDDD0_011A:
+cliptri_clip_yneg_store:
 	nop                                     	sqi.xyzw vf22xyzw, (vi05++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi05++)
-L5EDDD0_011C:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5EDDD0_0109
+cliptri_clip_yneg_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, cliptri_clip_yneg_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf10xyzw, -2(vi05)
-	nop                                     	ibeq vi05, vi11, L5EDDD0_01B6
+	nop                                     	ibeq vi05, vi11, cliptri_clip_next_triangle
 	nop                                     	nop
-L5EDDD0_0121:
+cliptri_clip_ypos:
 	addaw.y accy, vf00y, vf11w              	fcand vi01, 0x1c71c7
-	msuby.y vf12y, vf05y, vf11y             	ibeq vi01, vi00, L5EDDD0_017E
+	msuby.y vf12y, vf05y, vf11y             	ibeq vi01, vi00, cliptri_clip_emit_polygon
 	addaw.x accx, vf00x, vf10w              	fcor vi01, 0xefbefb
-	msuby.x vf12x, vf06x, vf10y             	ibne vi01, vi00, L5EDDD0_01B6
+	msuby.x vf12x, vf06x, vf10y             	ibne vi01, vi00, cliptri_clip_next_triangle
 	nop                                     	fcand vi01, 0x104104
-	nop                                     	ibeq vi01, vi00, L5EDDD0_0141
+	nop                                     	ibeq vi01, vi00, cliptri_clip_xneg
 	nop                                     	lq.xyzw vf17xyzw, -1(vi05)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi11, vi05, 0
-L5EDDD0_0129:
+cliptri_clip_ypos_edge:
 	add.xy vf13xy, vf12xy, vf00xy           	lq.xyzw vf14xyzw, 2(vi09)
 	addx.xyzw vf22xyzw, vf10xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi09)
 	addx.xyzw vf10xyzw, vf11xyzw, vf00x     	iaddiu vi09, vi09, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf14w              	fmand vi01, vi12
 	msuby.y vf12y, vf05y, vf14y             	sq.xyzw vf22xyzw, 0(vi05)
-	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, L5EDDD0_013C
+	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, cliptri_clip_ypos_next_edge
 	msubx.xyzw vf22xyzw, vf10xyzw, vf13x    	sq.xyzw vf17xyzw, 1(vi05)
-	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, L5EDDD0_013C
+	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, cliptri_clip_ypos_next_edge
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	iaddiu vi05, vi05, 2
 	nop                                     	iaddiu vi12, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	nop                                     	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi12, L5EDDD0_013A
+	nop                                     	ibeq vi01, vi12, cliptri_clip_ypos_store
 	nop                                     	iaddiu vi12, vi00, 0xc0
 	nop                                     	isubiu vi05, vi05, 2
-L5EDDD0_013A:
+cliptri_clip_ypos_store:
 	nop                                     	sqi.xyzw vf22xyzw, (vi05++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi05++)
-L5EDDD0_013C:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5EDDD0_0129
+cliptri_clip_ypos_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, cliptri_clip_ypos_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf10xyzw, -2(vi05)
-	nop                                     	ibeq vi05, vi11, L5EDDD0_01B6
+	nop                                     	ibeq vi05, vi11, cliptri_clip_next_triangle
 	nop                                     	nop
-L5EDDD0_0141:
+cliptri_clip_xneg:
 	addaw.y accy, vf00y, vf11w              	fcand vi01, 0xc30c3
-	maddx.y vf12y, vf26y, vf11x             	ibeq vi01, vi00, L5EDDD0_017E
+	maddx.y vf12y, vf26y, vf11x             	ibeq vi01, vi00, cliptri_clip_emit_polygon
 	addaw.x accx, vf00x, vf10w              	fcor vi01, 0xf7df7d
-	maddx.x vf12x, vf26x, vf10x             	ibne vi01, vi00, L5EDDD0_01B6
+	maddx.x vf12x, vf26x, vf10x             	ibne vi01, vi00, cliptri_clip_next_triangle
 	nop                                     	fcand vi01, 0x82082
-	nop                                     	ibeq vi01, vi00, L5EDDD0_0161
+	nop                                     	ibeq vi01, vi00, cliptri_clip_xpos
 	nop                                     	lq.xyzw vf17xyzw, -1(vi05)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi11, vi05, 0
-L5EDDD0_0149:
+cliptri_clip_xneg_edge:
 	add.xy vf13xy, vf12xy, vf00xy           	lq.xyzw vf14xyzw, 2(vi09)
 	addx.xyzw vf22xyzw, vf10xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi09)
 	addx.xyzw vf10xyzw, vf11xyzw, vf00x     	iaddiu vi09, vi09, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf14w              	fmand vi01, vi12
 	maddx.y vf12y, vf26y, vf14x             	sq.xyzw vf22xyzw, 0(vi05)
-	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, L5EDDD0_015C
+	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, cliptri_clip_xneg_next_edge
 	msubx.xyzw vf22xyzw, vf10xyzw, vf13x    	sq.xyzw vf17xyzw, 1(vi05)
-	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, L5EDDD0_015C
+	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, cliptri_clip_xneg_next_edge
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	iaddiu vi05, vi05, 2
 	nop                                     	iaddiu vi12, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	nop                                     	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi12, L5EDDD0_015A
+	nop                                     	ibeq vi01, vi12, cliptri_clip_xneg_store
 	nop                                     	iaddiu vi12, vi00, 0xc0
 	nop                                     	isubiu vi05, vi05, 2
-L5EDDD0_015A:
+cliptri_clip_xneg_store:
 	nop                                     	sqi.xyzw vf22xyzw, (vi05++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi05++)
-L5EDDD0_015C:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5EDDD0_0149
+cliptri_clip_xneg_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, cliptri_clip_xneg_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
 	nop                                     	lq.xyzw vf10xyzw, -2(vi05)
-	nop                                     	ibeq vi05, vi11, L5EDDD0_01B6
+	nop                                     	ibeq vi05, vi11, cliptri_clip_next_triangle
 	nop                                     	nop
-L5EDDD0_0161:
+cliptri_clip_xpos:
 	addaw.y accy, vf00y, vf11w              	fcand vi01, 0x41041
-	msubx.y vf12y, vf26y, vf11x             	ibeq vi01, vi00, L5EDDD0_017E
+	msubx.y vf12y, vf26y, vf11x             	ibeq vi01, vi00, cliptri_clip_emit_polygon
 	addaw.x accx, vf00x, vf10w              	fcor vi01, 0xfbefbe
-	msubx.x vf12x, vf26x, vf10x             	ibne vi01, vi00, L5EDDD0_01B6
+	msubx.x vf12x, vf26x, vf10x             	ibne vi01, vi00, cliptri_clip_next_triangle
 	nop                                     	fcand vi01, 0x41041
-	nop                                     	ibeq vi01, vi00, L5EDDD0_017E
+	nop                                     	ibeq vi01, vi00, cliptri_clip_emit_polygon
 	nop                                     	lq.xyzw vf17xyzw, -1(vi05)
 	subx.y vf20y, vf12y, vf12x              	iaddiu vi11, vi05, 0
-L5EDDD0_0169:
+cliptri_clip_xpos_edge:
 	add.xy vf13xy, vf12xy, vf00xy           	lq.xyzw vf14xyzw, 2(vi09)
 	addx.xyzw vf22xyzw, vf10xyzw, vf00x     	lq.xyzw vf19xyzw, 1(vi09)
 	addx.xyzw vf10xyzw, vf11xyzw, vf00x     	iaddiu vi09, vi09, 2
 	addy.x vf12x, vf00x, vf12y              	div q, vf00w, vf20y
 	addaw.y accy, vf00y, vf14w              	fmand vi01, vi12
 	msubx.y vf12y, vf26y, vf14x             	sq.xyzw vf22xyzw, 0(vi05)
-	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, L5EDDD0_017C
+	mulay.xyzw accxyzw, vf22xyzw, vf13y     	ibeq vi01, vi12, cliptri_clip_xpos_next_edge
 	msubx.xyzw vf22xyzw, vf10xyzw, vf13x    	sq.xyzw vf17xyzw, 1(vi05)
-	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, L5EDDD0_017C
+	mulay.xyzw accxyzw, vf17xyzw, vf13y     	ibeq vi01, vi00, cliptri_clip_xpos_next_edge
 	msubx.xyzw vf21xyzw, vf19xyzw, vf13x    	iaddiu vi05, vi05, 2
 	nop                                     	iaddiu vi12, vi00, 0x40
 	mulq.xyzw vf22xyzw, vf22xyzw, q         	nop
 	nop                                     	nop
 	mulq.xyzw vf21xyzw, vf21xyzw, q         	nop
-	nop                                     	ibeq vi01, vi12, L5EDDD0_017A
+	nop                                     	ibeq vi01, vi12, cliptri_clip_xpos_store
 	nop                                     	iaddiu vi12, vi00, 0xc0
 	nop                                     	isubiu vi05, vi05, 2
-L5EDDD0_017A:
+cliptri_clip_xpos_store:
 	nop                                     	sqi.xyzw vf22xyzw, (vi05++)
 	nop                                     	sqi.xyzw vf21xyzw, (vi05++)
-L5EDDD0_017C:
-	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, L5EDDD0_0169
+cliptri_clip_xpos_next_edge:
+	addx.xyzw vf11xyzw, vf14xyzw, vf00x     	ibne vi09, vi11, cliptri_clip_xpos_edge
 	subx.y vf20y, vf12y, vf12x              	move.xyzw vf17xyzw, vf19xyzw
-L5EDDD0_017E:
-	nop                                     	ibeq vi05, vi11, L5EDDD0_01B6
+	; emit the clipped polygon as a fan of triangles, each vertex's ST, colour and position
+	; interpolated from the triangle's by its weights
+cliptri_clip_emit_polygon:
+	nop                                     	ibeq vi05, vi11, cliptri_clip_next_triangle
 	nop                                     	nop
 	nop                                     	lq.xyzw vf08xyzw, 1(vi04)
 	nop                                     	lqd.yzw vf15yzw, (--vi05)
@@ -3725,7 +4014,7 @@ L5EDDD0_017E:
 	maddaz.xyz accxyz, vf09xyz, vf06z       	nop
 	maddw.xyz vf17xyz, vf11xyz, vf06w       	nop
 	ftoi0.xyzw vf18xyzw, vf18xyzw           	lqd.xyw vf16xyw, (--vi05)
-L5EDDD0_0193:
+cliptri_clip_emit_fan:
 	add.z vf19z, vf00z, vf04z               	lqd.yzw vf06yzw, (--vi05)
 	nop                                     	lqd.xyw vf19xyw, (--vi05)
 	nop                                     	nop
@@ -3740,11 +4029,12 @@ L5EDDD0_0193:
 	ftoi0.xyzw vf18xyzw, vf18xyzw           	iaddiu vi10, vi10, 9
 	nop                                     	iaddiu vi08, vi08, 1
 	nop                                     	sq.xyz vf17xyz, -3(vi10)
-	nop                                     	ibne vi11, vi05, L5EDDD0_0193
+	nop                                     	ibne vi11, vi05, cliptri_clip_emit_fan
 	nop                                     	sq.xyzw vf18xyzw, -2(vi10)
-	nop                                     	b L5EDDD0_01B6
+	nop                                     	b cliptri_clip_next_triangle
 	nop                                     	nop
-L5EDDD0_01A5:
+	; a triangle inside the clip frame: emit it as it is
+cliptri_clip_emit_whole:
 	nop                                     	lq.xyz vf12xyz, 0(vi04)
 	nop                                     	lq.xyzw vf13xyzw, 1(vi04)
 	nop                                     	lq.xyz vf11xyz, 3(vi04)
@@ -3762,47 +4052,50 @@ L5EDDD0_01A5:
 	nop                                     	sq.xyzw vf09xyzw, 8(vi10)
 	nop                                     	iaddiu vi10, vi10, 9
 	nop                                     	iaddiu vi08, vi08, 1
-L5EDDD0_01B6:
+	; after each triangle: when the output buffer is full, project it and kick it (the output
+	; buffers swapped)
+cliptri_clip_next_triangle:
 	nop                                     	isubiu vi01, vi08, 0x14
 	nop                                     	iaddiu vi04, vi04, 9
-	nop                                     	ibltz vi01, L5EDDD0_01CB
+	nop                                     	ibltz vi01, cliptri_clip_triangle_test
 	nop                                     	nop
-	nop                                     	bal vi09, L5EDDD0_005E
+	nop                                     	bal vi09, cliptri_project
 	nop                                     	nop
-	nop                                     	ibeq vi08, vi00, L5EDDD0_01CB
+	nop                                     	ibeq vi08, vi00, cliptri_clip_triangle_test
 	nop                                     	iadd vi01, vi00, vi08
-	nop                                     	ilw.x vi08, 998(vi00)x
-	nop                                     	ilw.y vi10, 998(vi00)y
-	nop                                     	lq.yzw vf06yzw, 975(vi00)
+	nop                                     	ilw.x vi08, OUT_BUFFERS(vi00)x
+	nop                                     	ilw.y vi10, OUT_BUFFERS(vi00)y
+	nop                                     	lq.yzw vf06yzw, SPRITE_GIF_TAG(vi00)
 	nop                                     	iaddiu vi05, vi00, 0x4000
 	nop                                     	iadd vi05, vi05, vi05
 	nop                                     	ior vi01, vi05, vi01
 	nop                                     	sq.yzw vf06yzw, 0(vi08)
 	nop                                     	isw.x vi01, 0(vi08)x
 	nop                                     	xgkick vi08
-	nop                                     	isw.x vi10, 998(vi00)x
-	nop                                     	isw.y vi08, 998(vi00)y
+	nop                                     	isw.x vi10, OUT_BUFFERS(vi00)x
+	nop                                     	isw.y vi08, OUT_BUFFERS(vi00)y
 	nop                                     	iaddiu vi10, vi10, 1
 	nop                                     	iaddiu vi08, vi00, 0
-L5EDDD0_01CB:
-	nop                                     	ibne vi04, vi06, L5EDDD0_00A5
+	; the next triangle; after the last, the output left is projected and kicked
+cliptri_clip_triangle_test:
+	nop                                     	ibne vi04, vi06, cliptri_clip_triangle
 	nop                                     	nop
-	nop                                     	bal vi09, L5EDDD0_005E
+	nop                                     	bal vi09, cliptri_project
 	nop                                     	nop
-	nop                                     	ibeq vi08, vi00, L5EDDD0_01DC
+	nop                                     	ibeq vi08, vi00, cliptri_clip_done
 	nop                                     	iadd vi01, vi00, vi08
-	nop                                     	ilw.x vi04, 998(vi00)x
-	nop                                     	ilw.y vi05, 998(vi00)y
-	nop                                     	lq.yzw vf05yzw, 975(vi00)
+	nop                                     	ilw.x vi04, OUT_BUFFERS(vi00)x
+	nop                                     	ilw.y vi05, OUT_BUFFERS(vi00)y
+	nop                                     	lq.yzw vf05yzw, SPRITE_GIF_TAG(vi00)
 	nop                                     	iaddiu vi06, vi00, 0x4000
 	nop                                     	iadd vi06, vi06, vi06
 	nop                                     	ior vi01, vi06, vi01
 	nop                                     	sq.yzw vf05yzw, 0(vi04)
 	nop                                     	isw.x vi01, 0(vi04)x
 	nop                                     	xgkick vi04
-	nop                                     	isw.x vi05, 998(vi00)x
-	nop                                     	isw.y vi04, 998(vi00)y
-L5EDDD0_01DC:
+	nop                                     	isw.x vi05, OUT_BUFFERS(vi00)x
+	nop                                     	isw.y vi04, OUT_BUFFERS(vi00)y
+cliptri_clip_done:
 	nop                                     	jr vi07
 	nop                                     	nop
 	.EndMPG

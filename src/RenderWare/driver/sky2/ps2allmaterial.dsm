@@ -1,19 +1,26 @@
-; RenderWare's empty VU1 program, in every slot of ps2allmaterial.c's default VIF programs (D_00600EC0).
+; RenderWare's empty VU1 program, in every slot of ps2allmaterial.c's default VIF programs (D_00600EC0): a material
+; pipeline that wasn't given its own code draws nothing.
 ;
-; Disassembled by tools/vu-disasm.py; tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA
-; packet whose VIF codes upload the code that follows (DMA/MPG, .EndMPG, .EndDmaData).
+; Hand-maintained: first disassembled from the game's bytes by tools/vu-disasm.py (don't rerun it over this file),
+; then named and commented; `python3 tools/vu-disasm.py --verify` checks that each chain still assembles to the
+; game's bytes. tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA packet whose VIF codes upload
+; the code that follows (DMA/MPG, .EndMPG, .EndDmaData). Names (symbols, labels, register roles) are ours.
 
 	.data
 
-; vu_005A31B0: 4 instruction pairs
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005A31B0: the empty program; 4 instruction pairs
+;
+; MSCAL 0 ends at once (the E bit); each batch's MSCNT then carries on at the branch, back to the end. So every batch
+; is ignored and nothing is kicked.
 	.global vu_005A31B0
 vu_005A31B0:
 	DMAret *
 	MPG 0, *
-L5A31B0_0000:
+empty_end:
 	nop[e]                                  	nop
 	nop                                     	nop
-	nop                                     	b L5A31B0_0000
+	nop                                     	b empty_end
 	nop                                     	nop
 	.EndMPG
 	.EndDmaData

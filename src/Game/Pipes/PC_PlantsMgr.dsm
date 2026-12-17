@@ -1,82 +1,156 @@
-; VU1 code of the plants' pipeline (PC_PlantsMgr_overlay.cpp).
+; VU1 code of the plants' (grass) pipeline: CreateGrassMaterialPipeline (PC_PlantsMgr_overlay.cpp) puts vu_005D1F80
+; in every slot of its program table, D_00625AF0, whose first 16 hold vu_005D1F50 to begin with.
 ;
-; Disassembled by tools/vu-disasm.py; tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA
-; packet whose VIF codes upload the code that follows (DMA/MPG, .EndMPG, .EndDmaData).
+; Hand-maintained: first disassembled from the game's bytes by tools/vu-disasm.py (don't rerun it over this file),
+; then named and commented; `python3 tools/vu-disasm.py --verify` checks that each chain still assembles to the
+; game's bytes. tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA packet whose VIF codes upload
+; the code that follows (DMA/MPG, .EndMPG, .EndDmaData). Names (symbols, labels, register roles) are ours.
 
 	.data
 
-; vu_005D1F50: 4 instruction pairs
+	; VU1 memory RenderWare's driver fills before a batch (names are ours): the camera block (skyinst.c's
+	; func_00363E38, from func_003666D0's values) and the material's (ps2allbridge.h's RpMeshPS2All*Upload macros)
+	.equ VU1_MATRIX,        1008	; 1008-1011: object to camera (the LTM times the view matrix), a row each, w = z
+	.equ VU1_FOG,           1014	; x, y: the guard band's ratios; z: -255 / (fog end - fog start); w: fog end
+	.equ VU1_SCREEN_SCALE,  1015	; x, y: the raster's width and height; z: the camera's z scale
+	.equ VU1_SCREEN_SHIFT,  1016	; z: the camera's z shift
+	.equ VU1_SCREEN_OFFSET, 1017	; x, y: the raster's centre on the GS's 4096x4096 drawing plane
+	.equ VU1_COLOUR_SCALE,  1019	; rgba: the material's colour times the colour scale
+	.equ VU1_CLIP_X,        1021	; x: the clip frame's half width (2048 - width/2, or width/2 + 5), y: 1/x,
+					;    z: the projection's z term (-2fn/(f-n), parallel -(f+n)/(f-n)), w: far
+	.equ VU1_CLIP_Y,        1022	; likewise for the height; z: (f+n)/(f-n) (parallel 2/(f-n)), w: near
+
+	; the grass's own, which CGrassRenderer::WriteSetupPacket (PC_GrassRenderer.cpp) uploads ahead of a batch when
+	; there are plant models (func_0048BD10, the pipeline's bridge)
+	.equ GRASS_GIF_TAG,     733	; the plants' GIF tag: PRE, PRIM a textured, fogged, blended Gouraud triangle
+					;    strip, 9 registers (ST RGBAQ XYZF2, then ST XYZF2 three times)
+	.equ GRASS_FADE,        734	; x: far / (far - close), y: -1 / (far - close) (the alpha fade over the squared
+					;    distance), z: the wind's bending, w: 1
+	.equ GRASS_CAMERA,      735	; xyz: the camera's position; w: 1 when the plant models were just sent
+	.equ GRASS_MESHES,      736	; the plant models: 192 V4-16 vectors (4096 = 1), converted to floats in place
+	.equ GRASS_MESH_QWORDS, 192
+	; the program's own
+	.equ GRASS_INPUT1,      72	; the second input buffer (the first at 0: the material's VU data size is 72)
+	.equ GRASS_OUTPUT0,     144	; the two output buffers: a GIF tag and 32 loops of 9 qwords (four plants) each
+	.equ GRASS_OUTPUT1,     433
+	.equ GRASS_STAGING,     928	; the staged plants, three qwords each: position, scale, colour
+	.equ GRASS_STAGED_MAX,  16
+	.equ GRASS_PLANT_QWORDS, 72	; a plant's output: 8 loops of 9 qwords
+	.equ GRASS_TAG_NLOOP,   32
+	.equ GRASS_FOG,         992	; VU1_FOG's z and w, 0, 255: fog scale, fog end, 0, the fog's ceiling
+	.equ GRASS_BUFFERS,     993	; x: this batch's input buffer, y: the other; z: the output buffer, w: the other
+	.equ GRASS_COUNTERS,    994	; x: the triangles left, y: the plants staged, z: the input pointer
+	.equ GRASS_TRI_SEED,    995	; the triangle's seed qword (seed, scale variations, packed intensities)
+	.equ GRASS_TRI_PARAMS,  996	; the triangle's values the plant emitter takes (.x, .y, .z)
+	.equ PACKED_MASK,       0x7ff	; an 11-bit field of the packed words
+	.equ GIF_EOP,           0x8000	; a GIF tag's EOP bit
+	.equ GS_ADC,            0x8000	; XYZF2's ADC bit (w): the vertex doesn't draw
+
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005D1F50: the empty program, in the program table's first 16 slots until the pipeline is created; 4 instruction
+; pairs
+;
+; MSCAL 0 ends at once (the E bit); each batch's MSCNT then carries on at the branch, back to the end: nothing drawn.
 	.global vu_005D1F50
 vu_005D1F50:
 	DMAret *
 	MPG 0, *
-L5D1F50_0000:
+empty_end:
 	nop[e]                                  	nop
 	nop                                     	nop
-	nop                                     	b L5D1F50_0000
+	nop                                     	b empty_end
 	nop                                     	nop
 	.EndMPG
 	.EndDmaData
 
-; vu_005D1F80: 584 instruction pairs
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005D1F80: the grass: plants scattered over triangles; 584 instruction pairs
+;
+; CGrassRenderer::DrawTriPlants sends the plant triangles (PPTriPlant) as an Im3D pool through the grass atomic and
+; material pipelines; func_0048BA10, the instance callback, writes six clusters, so a triangle is six qwords of input:
+;   +0  V1 xyz, w: the wind bend variation
+;   +1  V2 xyz, w: (model_id * 48) << 11 | the plant count, as an integer
+;   +2  the colour (rgba, as integers)
+;   +3  V3 xyz, w: the wind bend scale
+;   +4  the scale x, y and two more (PS2Unknown)
+;   +5  the seed, the scale variations xy and z, w: intensity_var << 11 | intensity
+; For each triangle the program seeds the random generator (RINIT) with its seed and places its plants at random
+; points of it (barycentric, from square roots of random numbers), eight at a time, staging each plant's position,
+; scale and colour (GRASS_STAGING); every 16 (and at the triangle's end) grass_flush_plants draws the staged plants,
+; four to a GIF packet: for each the model's 8 groups of four vertices (6 qwords each in GRASS_MESHES) scaled,
+; bent by the wind, transformed to the screen (VU1_MATRIX, premultiplied below), fogged, faded by the distance to the
+; camera and clipped (ADC on the vertices outside the frame), each group as 9 qwords for GRASS_GIF_TAG's registers.
+; The input buffers alternate by GRASS_BUFFERS (xtop is read once), the outputs likewise.
+;
+; Registers: vf01-vf04 the screen matrix's rows; vi01 (the batch) the input pointer, (the plant loop) the staging
+; slots left; vi02 the plants left; vi03 the staging pointer / grass_flush_plants's return; vi04-vi06 the flush's
+; pointers, vi07 grass_emit_plant's return, vi08 the model's vertices, vi05/vi09 the output and its end, vi10/vi11
+; the ADC bits; vf05-vf07 the triangle's vertices, vf11 its colour, vf08 its scale, vf09 its seed qword.
 	.global vu_005D1F80
 vu_005D1F80:
 	DMAret *
 	MPG 0, *
+	; set-up (once): the matrix premultiplied to give screen coordinates (x - w/2, y - w/2 scaled by the raster's
+	; size; the rows' z dropped), the screen offset with the z shift, the clip qwords rearranged, GRASS_FOG and the
+	; buffers
 	sub.z vf01z, vf01z, vf01z               	mr32.z vf04z, vf00z
 	sub.z vf02z, vf02z, vf02z               	nop
 	sub[i].z vf03z, vf03z, vf03z            	loi 0.5
-	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, 1008(vi00)
-	nop                                     	lq.xyw vf02xyw, 1009(vi00)
-	nop                                     	lq.xyw vf03xyw, 1010(vi00)
-	nop                                     	lq.xyw vf04xyw, 1011(vi00)
-	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, 1016(vi00)
-	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, 1017(vi00)
+	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, VU1_MATRIX(vi00)
+	nop                                     	lq.xyw vf02xyw, VU1_MATRIX+1(vi00)
+	nop                                     	lq.xyw vf03xyw, VU1_MATRIX+2(vi00)
+	nop                                     	lq.xyw vf04xyw, VU1_MATRIX+3(vi00)
+	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, VU1_SCREEN_SHIFT(vi00)
+	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, VU1_SCREEN_OFFSET(vi00)
 	mul.w vf07w, vf08w, vf03w               	nop
-	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, 1015(vi00)
+	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, VU1_SCREEN_SCALE(vi00)
 	subw.xy vf01xy, vf01xy, vf05w           	nop
 	subw.xy vf02xy, vf02xy, vf06w           	nop
-	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, 1021(vi00)
-	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, 1022(vi00)
+	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, VU1_CLIP_X(vi00)
+	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, VU1_CLIP_Y(vi00)
 	add.xy vf30xy, vf30xy, vf31xy           	mr32.x vf26x, vf26x
 	mul.xy vf01xy, vf01xy, vf29xy           	mr32.x vf24x, vf26x
 	mul.xy vf02xy, vf02xy, vf29xy           	nop
 	mul.xy vf03xy, vf03xy, vf29xy           	nop
 	mul.xyz vf04xyz, vf04xyz, vf29xyz       	nop
-	nop                                     	sq.xyzw vf26xyzw, 1021(vi00)
-	nop                                     	sq.xyzw vf24xyzw, 1022(vi00)
-	nop                                     	sq.xyzw vf30xyzw, 1017(vi00)
+	nop                                     	sq.xyzw vf26xyzw, VU1_CLIP_X(vi00)
+	nop                                     	sq.xyzw vf24xyzw, VU1_CLIP_Y(vi00)
+	nop                                     	sq.xyzw vf30xyzw, VU1_SCREEN_OFFSET(vi00)
 	nop                                     	xtop vi03
-	nop                                     	iaddiu vi02, vi00, 0x90
-	nop                                     	iaddiu vi01, vi00, 0x1b1
-	nop                                     	sq.xyzw vf04xyzw, 1011(vi00)
-	nop                                     	lq.zw vf04zw, 1014(vi00)
+	nop                                     	iaddiu vi02, vi00, GRASS_OUTPUT0
+	nop                                     	iaddiu vi01, vi00, GRASS_OUTPUT1
+	nop                                     	sq.xyzw vf04xyzw, VU1_MATRIX+3(vi00)
+	nop                                     	lq.zw vf04zw, VU1_FOG(vi00)
 	max[i].x vf04x, vf00x, vf00x            	loi 255.0
-	addi.y vf04y, vf00y, i                  	sq.xyzw vf01xyzw, 1008(vi00)
-	nop                                     	sq.xyzw vf02xyzw, 1009(vi00)
-	nop                                     	sq.xyzw vf03xyzw, 1010(vi00)
-	nop                                     	isw.x vi03, 993(vi00)x
+	addi.y vf04y, vf00y, i                  	sq.xyzw vf01xyzw, VU1_MATRIX(vi00)
+	nop                                     	sq.xyzw vf02xyzw, VU1_MATRIX+1(vi00)
+	nop                                     	sq.xyzw vf03xyzw, VU1_MATRIX+2(vi00)
+	nop                                     	isw.x vi03, GRASS_BUFFERS(vi00)x
 	nop                                     	mr32.xyzw vf04xyzw, vf04xyzw
-	nop                                     	iaddiu vi03, vi00, 0x48
-	nop                                     	isw.w vi01, 993(vi00)w
-	nop                                     	ilw.w vi01, 735(vi00)w
+	nop                                     	iaddiu vi03, vi00, GRASS_INPUT1
+	nop                                     	isw.w vi01, GRASS_BUFFERS(vi00)w
+	; the plant models were just sent: convert them to floats
+	nop                                     	ilw.w vi01, GRASS_CAMERA(vi00)w
 	nop                                     	mr32.xyzw vf04xyzw, vf04xyzw
-	nop                                     	isw.y vi03, 993(vi00)y
-	nop                                     	isw.z vi02, 993(vi00)z
-	nop                                     	ibeq vi01, vi00, L5D1F80_002C
-	nop                                     	sq.xyzw vf04xyzw, 992(vi00)
-	nop                                     	bal vi01, L5D1F80_0224
-	nop                                     	isw.w vi00, 735(vi00)w
-L5D1F80_002C:
-	nop                                     	ilw.x vi01, 993(vi00)x
+	nop                                     	isw.y vi03, GRASS_BUFFERS(vi00)y
+	nop                                     	isw.z vi02, GRASS_BUFFERS(vi00)z
+	nop                                     	ibeq vi01, vi00, grass_batch
+	nop                                     	sq.xyzw vf04xyzw, GRASS_FOG(vi00)
+	nop                                     	bal vi01, grass_unpack_meshes
+	nop                                     	isw.w vi00, GRASS_CAMERA(vi00)w
+	; a batch: its triangles (ITOP) from this input buffer
+grass_batch:
+	nop                                     	ilw.x vi01, GRASS_BUFFERS(vi00)x
 	nop                                     	xitop vi02
-	nop                                     	isw.x vi02, 994(vi00)x
-	nop                                     	isw.z vi01, 994(vi00)z
-L5D1F80_0030:
-	nop                                     	ilw.z vi01, 994(vi00)z
-	nop                                     	lq.z vf10z, 734(vi00)
+	nop                                     	isw.x vi02, GRASS_COUNTERS(vi00)x
+	nop                                     	isw.z vi01, GRASS_COUNTERS(vi00)z
+	; a triangle: its qwords, the generator seeded, the plant count (vi02) and the model's offset (vf13.w), the
+	; colour times the intensity
+grass_triangle_loop:
+	nop                                     	ilw.z vi01, GRASS_COUNTERS(vi00)z
+	nop                                     	lq.z vf10z, GRASS_FADE(vi00)
 	nop[i]                                  	loi 0.00048828125
-	nop                                     	iaddiu vi02, vi00, 0x7ff
+	nop                                     	iaddiu vi02, vi00, PACKED_MASK
 	nop                                     	lq.xyzw vf05xyzw, 0(vi01)
 	nop                                     	lq.xyzw vf06xyzw, 1(vi01)
 	nop                                     	lq.xyzw vf07xyzw, 3(vi01)
@@ -84,18 +158,18 @@ L5D1F80_0030:
 	nop                                     	lq.xyzw vf09xyzw, 5(vi01)
 	nop                                     	iaddiu vi03, vi01, 6
 	nop                                     	lq.xyzw vf08xyzw, 4(vi01)
-	nop                                     	isw.z vi03, 994(vi00)z
+	nop                                     	isw.z vi03, GRASS_COUNTERS(vi00)z
 	addw.x vf10x, vf00x, vf07w              	rinit r, vf09x
 	itof0.w vf06w, vf06w                    	mtir vi01, vf06w
-	nop                                     	sq.xyzw vf09xyzw, 995(vi00)
+	nop                                     	sq.xyzw vf09xyzw, GRASS_TRI_SEED(vi00)
 	itof0.w vf07w, vf09w                    	mtir vi03, vf09w
-	mulz.x vf10x, vf10x, vf10z              	iaddiu vi04, vi00, 0x7ff
+	mulz.x vf10x, vf10x, vf10z              	iaddiu vi04, vi00, PACKED_MASK
 	muli[i].w vf06w, vf06w, i               	loi 0.00048828125
 	addw.y vf09y, vf00y, vf05w              	iand vi03, vi03, vi04
 	muli.w vf05w, vf07w, i                  	mfir.y vf10y, vi03
 	nop[i]                                  	loi 0.00390625
-	ftoi0.w vf06w, vf06w                    	sq.x vf10x, 996(vi00)
-	nop                                     	sq.y vf09y, 996(vi00)
+	ftoi0.w vf06w, vf06w                    	sq.x vf10x, GRASS_TRI_PARAMS(vi00)
+	nop                                     	sq.y vf09y, GRASS_TRI_PARAMS(vi00)
 	ftoi0.w vf05w, vf05w                    	rnext.x vf00x, r
 	nop                                     	rnext.x vf00x, r
 	nop                                     	mtir vi03, vf06w
@@ -115,23 +189,25 @@ L5D1F80_0030:
 	nop                                     	rnext.y vf09y, r
 	nop                                     	iand vi02, vi01, vi02
 	itof0.xyzw vf11xyzw, vf11xyzw           	mfir.w vf09w, vi03
-	muli.xy vf10xy, vf10xy, i               	iaddiu vi01, vi00, 0x10
-	subw.xy vf12xy, vf09xy, vf00w           	iaddiu vi03, vi00, 0x3a0
-L5D1F80_005C:
+	muli.xy vf10xy, vf10xy, i               	iaddiu vi01, vi00, GRASS_STAGED_MAX
+	subw.xy vf12xy, vf09xy, vf00w           	iaddiu vi03, vi00, GRASS_STAGING
+	; eight plants at a time; fewer than eight staging slots left: draw the staged plants first
+grass_plant_loop:
 	nop                                     	iaddi vi04, vi01, -8
 	nop                                     	rnext.xyz vf00xyz, r
-	nop                                     	ibgez vi04, L5D1F80_0069
+	nop                                     	ibgez vi04, grass_place_plants
 	nop                                     	rnext.xyz vf00xyz, r
-	nop                                     	iaddiu vi04, vi00, 0x10
+	nop                                     	iaddiu vi04, vi00, GRASS_STAGED_MAX
 	nop                                     	isub vi04, vi04, vi01
 	nop                                     	rnext.xyz vf00xyz, r
-	nop                                     	ibeq vi04, vi00, L5D1F80_0069
+	nop                                     	ibeq vi04, vi00, grass_place_plants
 	nop                                     	rnext.xyz vf00xyz, r
-	nop                                     	bal vi03, L5D1F80_010D
-	nop                                     	isw.y vi04, 994(vi00)y
-	nop                                     	iaddiu vi01, vi00, 0x10
-	nop                                     	iaddiu vi03, vi00, 0x3a0
-L5D1F80_0069:
+	nop                                     	bal vi03, grass_flush_plants
+	nop                                     	isw.y vi04, GRASS_COUNTERS(vi00)y
+	nop                                     	iaddiu vi01, vi00, GRASS_STAGED_MAX
+	nop                                     	iaddiu vi03, vi00, GRASS_STAGING
+	; eight random points of the triangle, staged with the scale and the colour (three qwords each)
+grass_place_plants:
 	nop                                     	rnext.x vf00x, r
 	nop                                     	rnext.x vf00x, r
 	add.xy vf09xy, vf00xy, vf12xy           	rnext.x vf00x, r
@@ -272,38 +348,43 @@ L5D1F80_0069:
 	mulax.xyz accxyz, vf05xyz, vf04x        	sq.xyzw vf08xyzw, 4(vi03)
 	madday.xyz accxyz, vf06xyz, vf04y       	sq.xyzw vf08xyzw, 1(vi03)
 	maddz.xyz vf01xyz, vf07xyz, vf09z       	iaddiu vi03, vi03, 0x18
-	nop                                     	ibne vi02, vi00, L5D1F80_005C
+	nop                                     	ibne vi02, vi00, grass_plant_loop
+	; the triangle's last plants: draw what's staged
 	subw.xy vf12xy, vf12xy, vf00w           	sq.xyzw vf01xyzw, -3(vi03)
-	nop                                     	iaddiu vi02, vi00, 0x10
+	nop                                     	iaddiu vi02, vi00, GRASS_STAGED_MAX
 	nop                                     	isub vi01, vi02, vi01
 	nop                                     	rnext.xyz vf00xyz, r
-	nop                                     	ibeq vi01, vi00, L5D1F80_00FE
+	nop                                     	ibeq vi01, vi00, grass_next_triangle
 	nop                                     	rnext.xyz vf00xyz, r
-	nop                                     	bal vi03, L5D1F80_010D
-	nop                                     	isw.y vi01, 994(vi00)y
-L5D1F80_00FE:
-	nop                                     	ilw.x vi01, 994(vi00)x
+	nop                                     	bal vi03, grass_flush_plants
+	nop                                     	isw.y vi01, GRASS_COUNTERS(vi00)y
+	; the next triangle
+grass_next_triangle:
+	nop                                     	ilw.x vi01, GRASS_COUNTERS(vi00)x
 	nop                                     	isubiu vi01, vi01, 1
-	nop                                     	isw.x vi01, 994(vi00)x
-	nop                                     	ibne vi01, vi00, L5D1F80_0030
+	nop                                     	isw.x vi01, GRASS_COUNTERS(vi00)x
+	nop                                     	ibne vi01, vi00, grass_triangle_loop
 	nop                                     	nop
-	nop                                     	ilw.x vi02, 993(vi00)x
-	nop                                     	ilw.y vi01, 993(vi00)y
+	; the batch's end: swap the input buffers and stop; the next MSCNT starts at the branch
+	nop                                     	ilw.x vi02, GRASS_BUFFERS(vi00)x
+	nop                                     	ilw.y vi01, GRASS_BUFFERS(vi00)y
 	nop                                     	iadd vi03, vi00, vi02
 	nop                                     	iadd vi02, vi00, vi01
 	nop                                     	iadd vi01, vi00, vi03
-	nop                                     	isw.x vi02, 993(vi00)x
-	nop[e]                                  	isw.y vi01, 993(vi00)y
+	nop                                     	isw.x vi02, GRASS_BUFFERS(vi00)x
+	nop[e]                                  	isw.y vi01, GRASS_BUFFERS(vi00)y
 	nop                                     	nop
-	nop                                     	b L5D1F80_002C
+	nop                                     	b grass_batch
 	nop                                     	nop
-L5D1F80_010D:
-	nop                                     	iaddiu vi04, vi00, 0x3a0
-L5D1F80_010E:
-	nop                                     	ilw.z vi05, 993(vi00)z
-	nop                                     	lq.yzw vf13yzw, 733(vi00)
-	nop                                     	iaddiu vi07, vi00, 0x4000
-	nop                                     	iaddiu vi06, vi00, 0x20
+	; grass_flush_plants (bal vi03): draw the staged plants (GRASS_COUNTERS.y), four to a packet: the GIF tag
+	; (NLOOP 32, EOP), four grass_emit_plant, XGKICK, then the other output buffer
+grass_flush_plants:
+	nop                                     	iaddiu vi04, vi00, GRASS_STAGING
+grass_flush_loop:
+	nop                                     	ilw.z vi05, GRASS_BUFFERS(vi00)z
+	nop                                     	lq.yzw vf13yzw, GRASS_GIF_TAG(vi00)
+	nop                                     	iaddiu vi07, vi00, GIF_EOP/2
+	nop                                     	iaddiu vi06, vi00, GRASS_TAG_NLOOP
 	nop                                     	iadd vi07, vi07, vi07
 	nop                                     	ior vi06, vi07, vi06
 	nop                                     	sq.yzw vf13yzw, 0(vi05)
@@ -312,38 +393,41 @@ L5D1F80_010E:
 	nop                                     	lq.xyzw vf13xyzw, 0(vi04)
 	nop                                     	lq.xyzw vf14xyzw, 2(vi04)
 	nop                                     	lq.xyzw vf08xyzw, 1(vi04)
-	nop                                     	bal vi07, L5D1F80_0136
+	nop                                     	bal vi07, grass_emit_plant
 	nop                                     	iaddiu vi06, vi04, 3
 	nop                                     	lq.xyzw vf13xyzw, 0(vi06)
 	nop                                     	lq.xyzw vf14xyzw, 2(vi06)
 	nop                                     	lq.xyzw vf08xyzw, 1(vi06)
-	nop                                     	bal vi07, L5D1F80_0136
+	nop                                     	bal vi07, grass_emit_plant
 	nop                                     	iaddiu vi04, vi06, 3
 	nop                                     	lq.xyzw vf13xyzw, 0(vi04)
 	nop                                     	lq.xyzw vf14xyzw, 2(vi04)
 	nop                                     	lq.xyzw vf08xyzw, 1(vi04)
-	nop                                     	bal vi07, L5D1F80_0136
+	nop                                     	bal vi07, grass_emit_plant
 	nop                                     	iaddiu vi06, vi04, 3
 	nop                                     	lq.xyzw vf13xyzw, 0(vi06)
 	nop                                     	lq.xyzw vf14xyzw, 2(vi06)
 	nop                                     	lq.xyzw vf08xyzw, 1(vi06)
-	nop                                     	bal vi07, L5D1F80_0136
+	nop                                     	bal vi07, grass_emit_plant
 	nop                                     	iaddiu vi04, vi06, 3
-	nop                                     	ilw.z vi01, 993(vi00)z
-	nop                                     	ilw.w vi06, 993(vi00)w
-	nop                                     	ilw.y vi05, 994(vi00)y
+	nop                                     	ilw.z vi01, GRASS_BUFFERS(vi00)z
+	nop                                     	ilw.w vi06, GRASS_BUFFERS(vi00)w
+	nop                                     	ilw.y vi05, GRASS_COUNTERS(vi00)y
 	nop                                     	xgkick vi01
-	nop                                     	isw.z vi06, 993(vi00)z
+	nop                                     	isw.z vi06, GRASS_BUFFERS(vi00)z
 	nop                                     	isubiu vi05, vi05, 4
-	nop                                     	isw.w vi01, 993(vi00)w
-	nop                                     	ibne vi05, vi00, L5D1F80_010E
-	nop                                     	isw.y vi05, 994(vi00)y
+	nop                                     	isw.w vi01, GRASS_BUFFERS(vi00)w
+	nop                                     	ibne vi05, vi00, grass_flush_loop
+	nop                                     	isw.y vi05, GRASS_COUNTERS(vi00)y
 	nop                                     	jr vi03
 	nop                                     	nop
-L5D1F80_0136:
-	nop                                     	lq.xyz vf04xyz, 735(vi00)
-	nop                                     	lq.xy vf09xy, 734(vi00)
-	nop                                     	lq.xyz vf15xyz, 1019(vi00)
+	; grass_emit_plant (bal vi07): one staged plant (vf13 position, vf08 scale, vf14 colour) into the output
+	; (vi05): the fade by the squared distance to the camera, the random scale and wind bend, then its model's
+	; groups of four vertices
+grass_emit_plant:
+	nop                                     	lq.xyz vf04xyz, GRASS_CAMERA(vi00)
+	nop                                     	lq.xy vf09xy, GRASS_FADE(vi00)
+	nop                                     	lq.xyz vf15xyz, VU1_COLOUR_SCALE(vi00)
 	sub.xyz vf04xyz, vf04xyz, vf13xyz       	rnext.x vf00x, r
 	nop                                     	rnext.x vf00x, r
 	nop                                     	rnext.x vf00x, r
@@ -362,22 +446,22 @@ L5D1F80_0136:
 	mul.xyz vf15xyz, vf14xyz, vf15xyz       	rnext.x vf00x, r
 	muly.x vf14x, vf01x, vf09y              	rnext.x vf00x, r
 	addx.x vf03x, vf00x, vf08x              	rnext.x vf01x, r
-	addx.y vf04y, vf00y, vf04x              	lq.yz vf01yz, 995(vi00)
+	addx.y vf04y, vf00y, vf04x              	lq.yz vf01yz, GRASS_TRI_SEED(vi00)
 	subw[i].z vf09z, vf09z, vf00w           	loi 2.0
-	addx.x vf02x, vf14x, vf09x              	lq.y vf14y, 996(vi00)
+	addx.x vf02x, vf14x, vf09x              	lq.y vf14y, GRASS_TRI_PARAMS(vi00)
 	subw.x vf14x, vf01x, vf00w              	mtir vi08, vf13w
-	muly.xy vf04xy, vf04xy, vf01y           	iaddiu vi08, vi08, 0x2e0
-	mulz.z vf04z, vf09z, vf01z              	lq.xyw vf01xyw, 1008(vi00)
+	muly.xy vf04xy, vf04xy, vf01y           	iaddiu vi08, vi08, GRASS_MESHES
+	mulz.z vf04z, vf09z, vf01z              	lq.xyw vf01xyw, VU1_MATRIX(vi00)
 	max.x vf30x, vf02x, vf00x               	lq.xyz vf28xyz, 1(vi08)
 	muli[i].x vf14x, vf14x, i               	loi 1.0
 	addw.y vf16y, vf00y, vf08w              	lq.xyzw vf21xyzw, 2(vi08)
-	add.xyz vf09xyz, vf03xyz, vf04xyz       	lq.xyzw vf04xyzw, 1011(vi00)
+	add.xyz vf09xyz, vf03xyz, vf04xyz       	lq.xyzw vf04xyzw, VU1_MATRIX+3(vi00)
 	miniw.x vf26x, vf30x, vf00w             	rnext.xyz vf00xyz, r
 	subi.x vf14x, vf14x, i                  	lq.xyzw vf19xyzw, 5(vi08)
 	addz.x vf16x, vf00x, vf08z              	rnext.xyz vf00xyz, r
 	addz.x vf20x, vf00x, vf21z              	rnext.xyz vf00xyz, r
 	mulx.w vf15w, vf14w, vf26x              	rnext.xyz vf00xyz, r
-	muly.x vf26x, vf14x, vf14y              	lq.x vf14x, 996(vi00)
+	muly.x vf26x, vf14x, vf14y              	lq.x vf14x, GRASS_TRI_PARAMS(vi00)
 	add.xy vf25xy, vf21xy, vf16xy           	lq.xyz vf21xyz, 3(vi08)
 	nop                                     	rnext.xyz vf00xyz, r
 	addz.x vf17x, vf00x, vf19z              	rnext.xyz vf00xyz, r
@@ -393,8 +477,8 @@ L5D1F80_0136:
 	addw.z vf17z, vf00z, vf00w              	rnext.xyz vf00xyz, r
 	addw.z vf25z, vf00z, vf00w              	rnext.xyz vf00xyz, r
 	addw.y vf20y, vf00y, vf21w              	rnext.xyz vf00xyz, r
-	addw.y vf17y, vf00y, vf19w              	sq.z vf10z, 996(vi00)
-	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	lq.z vf01z, 996(vi00)
+	addw.y vf17y, vf00y, vf19w              	sq.z vf10z, GRASS_TRI_PARAMS(vi00)
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	lq.z vf01z, GRASS_TRI_PARAMS(vi00)
 	ftoi0.xyzw vf15xyzw, vf15xyzw           	rnext.xyz vf00xyz, r
 	add.xy vf20xy, vf20xy, vf16xy           	rnext.xyz vf00xyz, r
 	add.xy vf17xy, vf17xy, vf16xy           	rnext.xyz vf00xyz, r
@@ -411,15 +495,15 @@ L5D1F80_0136:
 	mul.xyz vf23xyz, vf21xyz, vf09xyz       	rnext.xyz vf00xyz, r
 	mul.xyz vf28xyz, vf19xyz, vf09xyz       	rnext.xyz vf00xyz, r
 	add.xyz vf21xyz, vf22xyz, vf13xyz       	rnext.xyz vf00xyz, r
-	add.xyz vf14xyz, vf14xyz, vf13xyz       	lq.xyw vf02xyw, 1009(vi00)
-	add.xyz vf19xyz, vf23xyz, vf13xyz       	lq.xyzw vf03xyzw, 1010(vi00)
+	add.xyz vf14xyz, vf14xyz, vf13xyz       	lq.xyw vf02xyw, VU1_MATRIX+1(vi00)
+	add.xyz vf19xyz, vf23xyz, vf13xyz       	lq.xyzw vf03xyzw, VU1_MATRIX+2(vi00)
 	add.xyz vf28xyz, vf28xyz, vf13xyz       	nop
 	maddax.xyw accxyw, vf01xyw, vf21x       	nop
 	madday.xyw accxyw, vf02xyw, vf21y       	nop
 	maddz.xyzw vf21xyzw, vf03xyzw, vf21z    	nop
 	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
 	maddax.xyw accxyw, vf01xyw, vf14x       	nop
-	madday.xyw accxyw, vf02xyw, vf14y       	lq.xyw vf26xyw, 992(vi00)
+	madday.xyw accxyw, vf02xyw, vf14y       	lq.xyw vf26xyw, GRASS_FOG(vi00)
 	maddz.xyzw vf14xyzw, vf03xyzw, vf14z    	nop
 	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	div q, vf00w, vf21w
 	addw.z vf18z, vf00z, vf00w              	nop
@@ -435,13 +519,13 @@ L5D1F80_0136:
 	maddax.xyw accxyw, vf01xyw, vf28x       	nop
 	max.w vf06w, vf06w, vf00w               	nop
 	mulx.xyz vf23xyz, vf21xyz, vf23x        	div q, vf00w, vf14w
-	madday.xyw accxyw, vf02xyw, vf28y       	lq.z vf26z, 1021(vi00)
+	madday.xyw accxyw, vf02xyw, vf28y       	lq.z vf26z, VU1_CLIP_X(vi00)
 	suby.w vf07w, vf19w, vf26y              	nop
 	max.w vf05w, vf05w, vf00w               	nop
 	maddz.xyzw vf28xyzw, vf03xyzw, vf28z    	nop
-	adda.z accz, vf00z, vf26z               	lq.xyz vf24xyz, 1022(vi00)
+	adda.z accz, vf00z, vf26z               	lq.xyz vf24xyz, VU1_CLIP_Y(vi00)
 	mini.w vf20w, vf06w, vf26w              	nop
-	addq.y vf22y, vf00y, q                  	lq.xyz vf30xyz, 1017(vi00)
+	addq.y vf22y, vf00y, q                  	lq.xyz vf30xyz, VU1_SCREEN_OFFSET(vi00)
 	mulx.w vf06w, vf07w, vf26x              	nop
 	maddw.z vf25z, vf24z, vf21w             	sq.xyz vf25xyz, 0(vi05)
 	mul.xy vf25xy, vf21xy, vf24xy           	div q, vf00w, vf19w
@@ -450,15 +534,15 @@ L5D1F80_0136:
 	maddw.z vf21z, vf24z, vf14w             	nop
 	max.w vf06w, vf06w, vf00w               	fcset 0x3ffff
 	clipw.xyz vf25xyz, vf21w                	nop
-	mul.xy vf21xy, vf14xy, vf24xy           	iaddiu vi09, vi05, 0x48
+	mul.xy vf21xy, vf14xy, vf24xy           	iaddiu vi09, vi05, GRASS_PLANT_QWORDS
 	addq.z vf01z, vf00z, q                  	iaddiu vi08, vi08, 6
 	mini.w vf17w, vf05w, vf26w              	sq.xyz vf17xyz, 7(vi05)
-	muly.xyz vf17xyz, vf14xyz, vf22y        	iaddiu vi10, vi00, 0x7fff
+	muly.xyz vf17xyz, vf14xyz, vf22y        	iaddiu vi10, vi00, GS_ADC-1
 	ftoi4.xyzw vf25xyzw, vf20xyzw           	iaddiu vi10, vi10, 1
 	mulz.xyz vf18xyz, vf19xyz, vf01z        	sq.xyz vf18xyz, 5(vi05)
 	mulx.w vf05w, vf07w, vf26x              	div q, vf00w, vf28w
 	mul.xy vf14xy, vf19xy, vf24xy           	fcand vi01, 0x3ffff
-	add.xyz vf17xyz, vf17xyz, vf30xyz       	iaddiu vi11, vi01, 0x7fff
+	add.xyz vf17xyz, vf17xyz, vf30xyz       	iaddiu vi11, vi01, GS_ADC-1
 	mini.w vf20w, vf06w, vf26w              	iand vi11, vi10, vi11
 	clipw.xyz vf21xyz, vf14w                	mtir vi01, vf25w
 	maddw.z vf14z, vf24z, vf19w             	ior vi11, vi01, vi11
@@ -467,9 +551,10 @@ L5D1F80_0136:
 	mulq.xyz vf19xyz, vf28xyz, q            	iaddiu vi05, vi05, 9
 	clipw.xyz vf14xyz, vf19w                	fcand vi01, 0x3ffff
 	mul.xy vf25xy, vf28xy, vf24xy           	sq.xyzw vf25xyzw, -7(vi05)
-	mini.w vf18w, vf05w, vf26w              	iaddiu vi11, vi01, 0x7fff
+	mini.w vf18w, vf05w, vf26w              	iaddiu vi11, vi01, GS_ADC-1
 	add.xyz vf18xyz, vf19xyz, vf30xyz       	iand vi11, vi10, vi11
-L5D1F80_01B6:
+	; a group of four vertices: transformed, projected, fogged, clipped (ADC), stored as ST RGBAQ XYZF2 ST XYZF2 ...
+grass_emit_strip_loop:
 	maddw.z vf25z, vf24z, vf28w             	nop
 	ftoi4.xyzw vf17xyzw, vf17xyzw           	nop
 	addw.z vf19z, vf00z, vf00w              	lq.xyz vf28xyz, 1(vi08)
@@ -479,7 +564,7 @@ L5D1F80_01B6:
 	ftoi4.xyzw vf18xyzw, vf18xyzw           	lq.xyzw vf25xyzw, 5(vi08)
 	addz.x vf19x, vf00x, vf27z              	fcand vi01, 0x3ffff
 	addw.y vf19y, vf00y, vf27w              	rnext.xyz vf00xyz, r
-	add.xy vf22xy, vf27xy, vf16xy           	lq.z vf01z, 996(vi00)
+	add.xy vf22xy, vf27xy, vf16xy           	lq.z vf01z, GRASS_TRI_PARAMS(vi00)
 	addz.x vf26x, vf00x, vf25z              	rnext.xyz vf00xyz, r
 	addw.y vf26y, vf00y, vf25w              	rnext.xyz vf00xyz, r
 	add.xy vf21xy, vf25xy, vf16xy           	lq.xyz vf27xyz, 3(vi08)
@@ -506,18 +591,18 @@ L5D1F80_01B6:
 	maddz.xyzw vf27xyzw, vf03xyzw, vf27z    	rnext.xyz vf00xyz, r
 	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	rnext.xyz vf00xyz, r
 	maddax.xyw accxyw, vf01xyw, vf23x       	rnext.xyz vf00xyz, r
-	madday.xyw accxyw, vf02xyw, vf23y       	lq.xyw vf26xyw, 992(vi00)
+	madday.xyw accxyw, vf02xyw, vf23y       	lq.xyw vf26xyw, GRASS_FOG(vi00)
 	maddz.xyzw vf23xyzw, vf03xyzw, vf23z    	rnext.xyz vf00xyz, r
 	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	div q, vf00w, vf27w
 	addw.z vf21z, vf00z, vf00w              	rnext.xyz vf00xyz, r
 	suby.w vf06w, vf27w, vf26y              	mtir vi12, vf17w
 	maddax.xyw accxyw, vf01xyw, vf25x       	ior vi12, vi12, vi11
-	ftoi4.xyzw vf20xyzw, vf20xyzw           	iaddiu vi11, vi01, 0x7fff
+	ftoi4.xyzw vf20xyzw, vf20xyzw           	iaddiu vi11, vi01, GS_ADC-1
 	suby.w vf05w, vf23w, vf26y              	fcand vi01, 0x3ffff
 	madday.xyw accxyw, vf02xyw, vf25y       	mfir.w vf17w, vi12
 	mulx.w vf06w, vf06w, vf26x              	div q, vf00w, vf23w
 	addq.x vf31x, vf00x, q                  	iand vi12, vi10, vi11
-	maddz.xyzw vf25xyzw, vf03xyzw, vf25z    	iaddiu vi11, vi01, 0x7fff
+	maddz.xyzw vf25xyzw, vf03xyzw, vf25z    	iaddiu vi11, vi01, GS_ADC-1
 	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	mtir vi01, vf20w
 	mulx.w vf05w, vf05w, vf26x              	iand vi11, vi10, vi11
 	maddax.xyw accxyw, vf01xyw, vf28x       	ior vi10, vi01, vi12
@@ -542,10 +627,10 @@ L5D1F80_01B6:
 	max.w vf20w, vf07w, vf00w               	nop
 	clipw.xyz vf27xyz, vf27w                	nop
 	mul.xy vf14xy, vf23xy, vf24xy           	div q, vf00w, vf28w
-	mini.w vf17w, vf05w, vf26w              	iaddiu vi10, vi00, 0x7fff
+	mini.w vf17w, vf05w, vf26w              	iaddiu vi10, vi00, GS_ADC-1
 	muly.xyz vf17xyz, vf23xyz, vf29y        	iaddiu vi10, vi10, 1
 	ftoi4.xyzw vf18xyzw, vf19xyzw           	fcand vi01, 0x3ffff
-	mulx.w vf05w, vf06w, vf26x              	iaddiu vi11, vi01, 0x7fff
+	mulx.w vf05w, vf06w, vf26x              	iaddiu vi11, vi01, GS_ADC-1
 	mul.xy vf23xy, vf25xy, vf24xy           	iand vi11, vi10, vi11
 	add.xyz vf17xyz, vf17xyz, vf30xyz       	nop
 	mini.w vf20w, vf20w, vf26w              	mtir vi01, vf18w
@@ -554,21 +639,21 @@ L5D1F80_01B6:
 	add.xyz vf20xyz, vf20xyz, vf30xyz       	mfir.w vf18w, vi11
 	max.w vf05w, vf05w, vf00w               	iaddiu vi05, vi05, 9
 	mulq.xyz vf25xyz, vf28xyz, q            	fcand vi01, 0x3ffff
-	clipw.xyz vf23xyz, vf25w                	iaddiu vi11, vi01, 0x7fff
+	clipw.xyz vf23xyz, vf25w                	iaddiu vi11, vi01, GS_ADC-1
 	nop                                     	sq.xyzw vf18xyzw, -7(vi05)
 	mini.w vf18w, vf05w, vf26w              	iand vi11, vi10, vi11
-	add.xyz vf18xyz, vf25xyz, vf30xyz       	ibne vi05, vi09, L5D1F80_01B6
+	add.xyz vf18xyz, vf25xyz, vf30xyz       	ibne vi05, vi09, grass_emit_strip_loop
 	mul.xy vf25xy, vf28xy, vf24xy           	nop
 	maddw.z vf25z, vf24z, vf28w             	nop
 	ftoi4.xyzw vf17xyzw, vf17xyzw           	nop
 	clipw.xyz vf25xyz, vf28w                	fcand vi01, 0x3ffff
 	nop                                     	mtir vi08, vf17w
 	nop                                     	ior vi08, vi08, vi11
-	nop                                     	iaddiu vi11, vi01, 0x7fff
+	nop                                     	iaddiu vi11, vi01, GS_ADC-1
 	ftoi4.xyzw vf20xyzw, vf20xyzw           	fcand vi01, 0x3ffff
 	nop                                     	mfir.w vf17w, vi08
 	nop                                     	iand vi08, vi10, vi11
-	ftoi4.xyzw vf18xyzw, vf18xyzw           	iaddiu vi11, vi01, 0x7fff
+	ftoi4.xyzw vf18xyzw, vf18xyzw           	iaddiu vi11, vi01, GS_ADC-1
 	nop                                     	mtir vi01, vf20w
 	nop                                     	iand vi11, vi10, vi11
 	nop                                     	ior vi10, vi01, vi08
@@ -580,8 +665,9 @@ L5D1F80_01B6:
 	nop                                     	sq.xyzw vf18xyzw, -1(vi05)
 	nop                                     	jr vi07
 	nop                                     	sq.xyzw vf20xyzw, -3(vi05)
-L5D1F80_0224:
-	nop                                     	iaddiu vi02, vi00, 0x2e0
+	; grass_unpack_meshes (bal vi01): the plant models' integers to floats (1/4096), six qwords at a time
+grass_unpack_meshes:
+	nop                                     	iaddiu vi02, vi00, GRASS_MESHES
 	nop                                     	lq.xyz vf06xyz, 1(vi02)
 	nop[i]                                  	loi 0.000244140625
 	addi.x vf01x, vf00x, i                  	lq.xyzw vf05xyzw, 2(vi02)
@@ -589,10 +675,10 @@ L5D1F80_0224:
 	nop                                     	lq.xyz vf07xyz, 3(vi02)
 	mulx.xyz vf02xyz, vf02xyz, vf01x        	lq.xyzw vf06xyzw, 5(vi02)
 	itof0.xyzw vf05xyzw, vf05xyzw           	lq.xyz vf03xyz, 4(vi02)
-	itof0.xyz vf10xyz, vf10xyz              	iaddiu vi03, vi02, 0xc0
+	itof0.xyz vf10xyz, vf10xyz              	iaddiu vi03, vi02, GRASS_MESH_QWORDS
 	itof0.xyz vf07xyz, vf07xyz              	iaddiu vi02, vi02, 6
 	itof0.xyzw vf06xyzw, vf06xyzw           	sq.xyz vf02xyz, -5(vi02)
-L5D1F80_022F:
+grass_unpack_loop:
 	itof0.xyz vf12xyz, vf03xyz              	lq.xyz vf04xyz, 1(vi02)
 	mulx.xyz vf11xyz, vf10xyz, vf01x        	lq.xyzw vf02xyzw, 2(vi02)
 	mulx.xyzw vf10xyzw, vf05xyzw, vf01x     	lq.xyz vf05xyz, 3(vi02)
@@ -605,7 +691,7 @@ L5D1F80_022F:
 	mulx.xyz vf06xyz, vf08xyz, vf01x        	sq.xyz vf12xyz, -2(vi02)
 	itof0.xyz vf10xyz, vf07xyz              	iaddiu vi02, vi02, 6
 	itof0.xyz vf07xyz, vf05xyz              	sq.xyzw vf11xyzw, -7(vi02)
-	itof0.xyzw vf05xyzw, vf02xyzw           	ibne vi02, vi03, L5D1F80_022F
+	itof0.xyzw vf05xyzw, vf02xyzw           	ibne vi02, vi03, grass_unpack_loop
 	itof0.xyzw vf06xyzw, vf04xyzw           	sq.xyz vf06xyz, -5(vi02)
 	itof0.xyz vf02xyz, vf03xyz              	nop
 	mulx.xyz vf10xyz, vf10xyz, vf01x        	nop

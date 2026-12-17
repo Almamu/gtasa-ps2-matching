@@ -1,33 +1,74 @@
-; RenderWare's 2D immediate mode VU1 code: dispatchModel2DFog's and dispatchModel2DNoFog's (skyinst.c).
+; RenderWare's 2D immediate mode VU1 code: the line and triangle programs of dispatchModel2DFog and
+; dispatchModel2DNoFog (skyinst.c), which RwIm2D's render functions (SkyIm2DRender*) pick by the fog flag.
 ;
-; Disassembled by tools/vu-disasm.py; tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA
-; packet whose VIF codes upload the code that follows (DMA/MPG, .EndMPG, .EndDmaData).
+; Hand-maintained: first disassembled from the game's bytes by tools/vu-disasm.py (don't rerun it over this file),
+; then named and commented; `python3 tools/vu-disasm.py --verify` checks that each chain still assembles to the
+; game's bytes. tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA packet whose VIF codes upload
+; the code that follows (DMA/MPG, .EndMPG, .EndDmaData). Names (symbols, labels, register roles) are ours.
+;
+; A batch (skyinst.c's func_00363900 opens it, addCopyVU1Line/addCopyVU1Triangle and the primitive copiers fill it):
+;   VU1_SCREEN_OFFSET..VU1_COLOUR_SCALE (1017-1019), sent with every batch: the raster's offset, the GIF tag (PRIM
+;   set) and the colour scale (D_006010E0, or D_006010F0 when textures are modulated: skyPrim_State 0x10);
+;   VU1_FAR and VU1_FOG (1013, 1014), left by the camera's set-up (func_003666D0);
+;   the input buffer (VIF TOPS, double buffered by BASE/OFFSET), ITOP primitives of 2 (lines) or 3 (triangles)
+;   RwIm2DVertex of four qwords:
+;     +0  x, y, z (screen), w: the camera depth (for fog)
+;     +1  u, v, q (the texture coordinates are multiplied by q: STQ)
+;     +2  r, g, b, a (floats, scaled by VU1_COLOUR_SCALE)
+;     +3  unused
+; The output, at TOPS + OUT_OFFSET: for each primitive a GIF tag (VU1_GIF_TAG with NLOOP = the vertex count) and
+; three qwords for each vertex, ST(Q), RGBAQ and XYZF2 (12.4 fixed point x, y; F from the fog table), then an empty
+; tag with EOP, and the whole is XGKICKed.
+;
+; Fog: the fog programs work out F = clamp(w - far, fog end) * fog scale and look it up in the fog table that basky.c
+; uploads into the w of the buffers' unused qwords (func_00357E08: even entries at 1, 3, 5, ..., odd ones 0x200
+; further on), hence the two-entry table of offsets (0, 0x200) the programs keep in FOG_ODD_OFFSETS.
 
 	.data
 
-; vu_005A2A50: 62 instruction pairs
+	; VU1 memory RenderWare's driver fills (see the PS2All pipelines' sources for the whole block)
+	.equ VU1_FAR,           1013	; xyzw: the far plane
+	.equ VU1_FOG,           1014	; z: -255 / (fog end - fog start), w: fog end
+	.equ VU1_SCREEN_OFFSET, 1017	; x, y: the raster's centre on the GS's 4096x4096 drawing plane
+	.equ VU1_GIF_TAG,       1018	; the batch's GIF tag, PRIM set
+	.equ VU1_COLOUR_SCALE,  1019	; rgba: the colour scale
+	; the 2D programs' own use of the qwords after it
+	.equ FOG_ODD_OFFSETS,   1021	; 1021.w = 0, 1022.w = 0x200: the fog table's offset by the entry's parity
+	.equ OUTPUT_START,      1023	; .w: where the output (the GIF packet) starts
+	.equ FOG_TABLE,         1	; the fog table's first (even) entry, in .w
+	.equ OUT_OFFSET,        0xc0	; the output's offset from the input buffer
+	.equ GIF_EOP,           0x8000	; a GIF tag's EOP bit (NLOOP 0): the packet's end
+	.equ NO_FOG,            0xff0	; F = 255 (no fog), in XYZF2's w (12.4)
+
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005A2A50: 2D lines with fog (dispatchModel2DFog's lineCode); 62 instruction pairs
+;
+; Registers: vi10 the input vertex, vi11 the output, vi12 the primitives left, vi13 NLOOP / the output's start,
+; vi14 1 (the parity mask), vi01-vi03 the fog lookups; vf05 VU1_FOG, vf07 VU1_FAR, vf28 the colour scale,
+; vf29 the screen offset, vf31 the GIF tag; vf08/vf09 XYZF, vf15/vf16 STQ, vf22/vf23 RGBA of the two vertices.
 	.global vu_005A2A50
 vu_005A2A50:
 	DMAret *
 	MPG 0, *
 	nop                                     	iaddiu vi14, vi00, 1
-	nop                                     	isw.w vi00, 1021(vi00)w
+	nop                                     	isw.w vi00, FOG_ODD_OFFSETS(vi00)w
 	nop                                     	iaddiu vi01, vi00, 0x200
-	nop                                     	isw.w vi01, 1022(vi00)w
-	nop                                     	lq.w vf05w, 1014(vi00)
-	nop                                     	lq.w vf07w, 1013(vi00)
-L5A2A50_0006:
+	nop                                     	isw.w vi01, FOG_ODD_OFFSETS+1(vi00)w
+	nop                                     	lq.w vf05w, VU1_FOG(vi00)
+	nop                                     	lq.w vf07w, VU1_FAR(vi00)
+fog_line_batch:
 	nop                                     	xtop vi10
 	nop                                     	xitop vi12
-	nop                                     	iaddiu vi11, vi10, 0xc0
-	nop                                     	ibeq vi12, vi00, L5A2A50_003A
-	nop                                     	isw.w vi11, 1023(vi00)w
-	nop                                     	lq.xyzw vf28xyzw, 1019(vi00)
-	nop                                     	lq.xy vf29xy, 1017(vi00)
-	nop                                     	lq.yzw vf31yzw, 1018(vi00)
+	nop                                     	iaddiu vi11, vi10, OUT_OFFSET
+	nop                                     	ibeq vi12, vi00, fog_line_done
+	nop                                     	isw.w vi11, OUTPUT_START(vi00)w
+	nop                                     	lq.xyzw vf28xyzw, VU1_COLOUR_SCALE(vi00)
+	nop                                     	lq.xy vf29xy, VU1_SCREEN_OFFSET(vi00)
+	nop                                     	lq.yzw vf31yzw, VU1_GIF_TAG(vi00)
 	nop                                     	iaddiu vi13, vi00, 2
 	nop                                     	mfir.x vf31x, vi13
-L5A2A50_0010:
+	; a line a time: STQ, the fog value and the screen position of both vertices
+fog_line_loop:
 	nop                                     	lq.xyz vf15xyz, 1(vi10)
 	nop                                     	lq.xyz vf16xyz, 5(vi10)
 	nop                                     	lq.xyzw vf08xyzw, 0(vi10)
@@ -50,57 +91,64 @@ L5A2A50_0010:
 	ftoi0.w vf16w, vf16w                    	nop
 	ftoi0.xyzw vf22xyzw, vf22xyzw           	sq.xyz vf16xyz, 4(vi11)
 	ftoi0.xyzw vf23xyzw, vf23xyzw           	iaddiu vi11, vi11, 7
+	; the fog table's entries for the two vertices (FOG_TABLE + index, odd ones 0x200 further on)
 	nop                                     	mtir vi02, vf15w
 	nop                                     	iand vi01, vi02, vi14
-	nop                                     	ilw.w vi01, 1021(vi01)w
+	nop                                     	ilw.w vi01, FOG_ODD_OFFSETS(vi01)w
 	nop                                     	iadd vi02, vi02, vi01
-	nop                                     	lq.w vf08w, 1(vi02)
+	nop                                     	lq.w vf08w, FOG_TABLE(vi02)
 	nop                                     	mtir vi03, vf16w
 	nop                                     	iand vi01, vi03, vi14
-	nop                                     	ilw.w vi01, 1021(vi01)w
+	nop                                     	ilw.w vi01, FOG_ODD_OFFSETS(vi01)w
 	nop                                     	iadd vi03, vi03, vi01
-	nop                                     	lq.w vf09w, 1(vi03)
+	nop                                     	lq.w vf09w, FOG_TABLE(vi03)
 	nop                                     	sq.xyzw vf22xyzw, -5(vi11)
 	nop                                     	sq.xyzw vf23xyzw, -2(vi11)
 	nop                                     	sq.xyzw vf08xyzw, -4(vi11)
-	nop                                     	ibgtz vi12, L5A2A50_0010
+	nop                                     	ibgtz vi12, fog_line_loop
 	nop                                     	sq.xyzw vf09xyzw, -1(vi11)
-	nop                                     	iaddiu vi01, vi00, 0x4000
+	; the end tag (EOP), then kick the packet
+	nop                                     	iaddiu vi01, vi00, GIF_EOP/2
 	nop                                     	iadd vi01, vi01, vi01
 	nop                                     	iswr.x vi01, (vi11)x
-	nop                                     	ilw.w vi13, 1023(vi00)w
+	nop                                     	ilw.w vi13, OUTPUT_START(vi00)w
 	nop                                     	xgkick vi13
-L5A2A50_003A:
+fog_line_done:
 	nop[e]                                  	nop
 	nop                                     	nop
-	nop                                     	b L5A2A50_0006
+	nop                                     	b fog_line_batch
 	nop                                     	nop
 	.EndMPG
 	.EndDmaData
 
-; vu_005A2C50: 76 instruction pairs
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005A2C50: 2D triangles with fog (dispatchModel2DFog's triangleCode); 76 instruction pairs
+;
+; As vu_005A2A50, three vertices a primitive: vf08-vf10 XYZF, vf15-vf17 STQ, vf22-vf24 RGBA, vi02-vi04 the fog
+; lookups.
 	.global vu_005A2C50
 vu_005A2C50:
 	DMAret *
 	MPG 0, *
 	nop                                     	iaddiu vi14, vi00, 1
-	nop                                     	isw.w vi00, 1021(vi00)w
+	nop                                     	isw.w vi00, FOG_ODD_OFFSETS(vi00)w
 	nop                                     	iaddiu vi01, vi00, 0x200
-	nop                                     	isw.w vi01, 1022(vi00)w
-	nop                                     	lq.w vf05w, 1014(vi00)
-	nop                                     	lq.w vf07w, 1013(vi00)
-L5A2C50_0006:
+	nop                                     	isw.w vi01, FOG_ODD_OFFSETS+1(vi00)w
+	nop                                     	lq.w vf05w, VU1_FOG(vi00)
+	nop                                     	lq.w vf07w, VU1_FAR(vi00)
+fog_tri_batch:
 	nop                                     	xtop vi10
 	nop                                     	xitop vi12
-	nop                                     	iaddiu vi11, vi10, 0xc0
-	nop                                     	ibeq vi12, vi00, L5A2C50_0048
-	nop                                     	isw.w vi11, 1023(vi00)w
-	nop                                     	lq.xyzw vf28xyzw, 1019(vi00)
-	nop                                     	lq.xy vf29xy, 1017(vi00)
-	nop                                     	lq.yzw vf31yzw, 1018(vi00)
+	nop                                     	iaddiu vi11, vi10, OUT_OFFSET
+	nop                                     	ibeq vi12, vi00, fog_tri_done
+	nop                                     	isw.w vi11, OUTPUT_START(vi00)w
+	nop                                     	lq.xyzw vf28xyzw, VU1_COLOUR_SCALE(vi00)
+	nop                                     	lq.xy vf29xy, VU1_SCREEN_OFFSET(vi00)
+	nop                                     	lq.yzw vf31yzw, VU1_GIF_TAG(vi00)
 	nop                                     	iaddiu vi13, vi00, 3
 	nop                                     	mfir.x vf31x, vi13
-L5A2C50_0010:
+	; a triangle a time
+fog_tri_loop:
 	nop                                     	lq.xyz vf15xyz, 1(vi10)
 	nop                                     	lq.xyz vf16xyz, 5(vi10)
 	nop                                     	lq.xyz vf17xyz, 9(vi10)
@@ -124,21 +172,22 @@ L5A2C50_0010:
 	ftoi0.w vf16w, vf16w                    	nop
 	ftoi0.w vf17w, vf17w                    	nop
 	mul.xyzw vf22xyzw, vf22xyzw, vf28xyzw   	iaddiu vi10, vi10, 12
+	; the fog table's entries for the three vertices
 	nop                                     	mtir vi02, vf15w
 	nop                                     	iand vi01, vi02, vi14
-	nop                                     	ilw.w vi01, 1021(vi01)w
+	nop                                     	ilw.w vi01, FOG_ODD_OFFSETS(vi01)w
 	nop                                     	iadd vi02, vi02, vi01
 	nop                                     	mtir vi03, vf16w
 	nop                                     	iand vi01, vi03, vi14
-	nop                                     	ilw.w vi01, 1021(vi01)w
+	nop                                     	ilw.w vi01, FOG_ODD_OFFSETS(vi01)w
 	nop                                     	iadd vi03, vi03, vi01
 	nop                                     	mtir vi04, vf17w
 	nop                                     	iand vi01, vi04, vi14
-	nop                                     	ilw.w vi01, 1021(vi01)w
+	nop                                     	ilw.w vi01, FOG_ODD_OFFSETS(vi01)w
 	nop                                     	iadd vi04, vi04, vi01
-	mul.xyzw vf23xyzw, vf23xyzw, vf28xyzw   	lq.w vf08w, 1(vi02)
-	mul.xyzw vf24xyzw, vf24xyzw, vf28xyzw   	lq.w vf09w, 1(vi03)
-	ftoi4.xyz vf08xyz, vf08xyz              	lq.w vf10w, 1(vi04)
+	mul.xyzw vf23xyzw, vf23xyzw, vf28xyzw   	lq.w vf08w, FOG_TABLE(vi02)
+	mul.xyzw vf24xyzw, vf24xyzw, vf28xyzw   	lq.w vf09w, FOG_TABLE(vi03)
+	ftoi4.xyz vf08xyz, vf08xyz              	lq.w vf10w, FOG_TABLE(vi04)
 	ftoi4.xyz vf09xyz, vf09xyz              	sq.xyzw vf31xyzw, 0(vi11)
 	ftoi4.xyz vf10xyz, vf10xyz              	sq.xyz vf15xyz, 1(vi11)
 	ftoi0.xyzw vf22xyzw, vf22xyzw           	sq.xyz vf16xyz, 4(vi11)
@@ -150,39 +199,44 @@ L5A2C50_0010:
 	nop                                     	sq.xyzw vf23xyzw, 5(vi11)
 	nop                                     	sq.xyzw vf24xyzw, 8(vi11)
 	nop                                     	iaddiu vi11, vi11, 10
-	nop                                     	ibgtz vi12, L5A2C50_0010
+	nop                                     	ibgtz vi12, fog_tri_loop
 	nop                                     	nop
-	nop                                     	iaddiu vi01, vi00, 0x4000
+	; the end tag (EOP), then kick the packet
+	nop                                     	iaddiu vi01, vi00, GIF_EOP/2
 	nop                                     	iadd vi01, vi01, vi01
 	nop                                     	iswr.x vi01, (vi11)x
-	nop                                     	ilw.w vi13, 1023(vi00)w
+	nop                                     	ilw.w vi13, OUTPUT_START(vi00)w
 	nop                                     	xgkick vi13
-L5A2C50_0048:
+fog_tri_done:
 	nop[e]                                  	nop
 	nop                                     	nop
-	nop                                     	b L5A2C50_0006
+	nop                                     	b fog_tri_batch
 	nop                                     	nop
 	.EndMPG
 	.EndDmaData
 
-; vu_005A2EC0: 41 instruction pairs
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005A2EC0: 2D lines without fog (dispatchModel2DNoFog's lineCode); 41 instruction pairs
+;
+; As vu_005A2A50 with F = 255 (no fog): vi14 NO_FOG.
 	.global vu_005A2EC0
 vu_005A2EC0:
 	DMAret *
 	MPG 0, *
-	nop                                     	iaddiu vi14, vi00, 0xff0
-L5A2EC0_0001:
+	nop                                     	iaddiu vi14, vi00, NO_FOG
+line_batch:
 	nop                                     	xtop vi10
 	nop                                     	xitop vi12
-	nop                                     	iaddiu vi11, vi10, 0xc0
-	nop                                     	ibeq vi12, vi00, L5A2EC0_0025
-	nop                                     	isw.w vi11, 1023(vi00)w
-	nop                                     	lq.xyzw vf28xyzw, 1019(vi00)
-	nop                                     	lq.xy vf29xy, 1017(vi00)
-	nop                                     	lq.yzw vf31yzw, 1018(vi00)
+	nop                                     	iaddiu vi11, vi10, OUT_OFFSET
+	nop                                     	ibeq vi12, vi00, line_done
+	nop                                     	isw.w vi11, OUTPUT_START(vi00)w
+	nop                                     	lq.xyzw vf28xyzw, VU1_COLOUR_SCALE(vi00)
+	nop                                     	lq.xy vf29xy, VU1_SCREEN_OFFSET(vi00)
+	nop                                     	lq.yzw vf31yzw, VU1_GIF_TAG(vi00)
 	nop                                     	iaddiu vi13, vi00, 2
 	nop                                     	mfir.x vf31x, vi13
-L5A2EC0_000B:
+	; a line a time
+line_loop:
 	nop                                     	lq.xyz vf15xyz, 1(vi10)
 	nop                                     	lq.xyz vf16xyz, 5(vi10)
 	nop                                     	lq.xyzw vf08xyzw, 0(vi10)
@@ -202,39 +256,44 @@ L5A2EC0_000B:
 	nop                                     	sq.xyzw vf22xyzw, 2(vi11)
 	nop                                     	sq.xyzw vf23xyzw, 5(vi11)
 	nop                                     	iaddiu vi11, vi11, 7
-	nop                                     	ibgtz vi12, L5A2EC0_000B
+	nop                                     	ibgtz vi12, line_loop
 	nop                                     	nop
-	nop                                     	iaddiu vi01, vi00, 0x4000
+	; the end tag (EOP), then kick the packet
+	nop                                     	iaddiu vi01, vi00, GIF_EOP/2
 	nop                                     	iadd vi01, vi01, vi01
 	nop                                     	iswr.x vi01, (vi11)x
-	nop                                     	ilw.w vi13, 1023(vi00)w
+	nop                                     	ilw.w vi13, OUTPUT_START(vi00)w
 	nop                                     	xgkick vi13
-L5A2EC0_0025:
+line_done:
 	nop[e]                                  	nop
 	nop                                     	nop
-	nop                                     	b L5A2EC0_0001
+	nop                                     	b line_batch
 	nop                                     	nop
 	.EndMPG
 	.EndDmaData
 
-; vu_005A3020: 47 instruction pairs
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005A3020: 2D triangles without fog (dispatchModel2DNoFog's triangleCode); 47 instruction pairs
+;
+; As vu_005A2C50 with F = 255 (no fog): vi14 NO_FOG.
 	.global vu_005A3020
 vu_005A3020:
 	DMAret *
 	MPG 0, *
-	nop                                     	iaddiu vi14, vi00, 0xff0
-L5A3020_0001:
+	nop                                     	iaddiu vi14, vi00, NO_FOG
+tri_batch:
 	nop                                     	xtop vi10
 	nop                                     	xitop vi12
-	nop                                     	iaddiu vi11, vi10, 0xc0
-	nop                                     	ibeq vi12, vi00, L5A3020_002B
-	nop                                     	isw.w vi11, 1023(vi00)w
-	nop                                     	lq.xyzw vf28xyzw, 1019(vi00)
-	nop                                     	lq.xy vf29xy, 1017(vi00)
-	nop                                     	lq.yzw vf31yzw, 1018(vi00)
+	nop                                     	iaddiu vi11, vi10, OUT_OFFSET
+	nop                                     	ibeq vi12, vi00, tri_done
+	nop                                     	isw.w vi11, OUTPUT_START(vi00)w
+	nop                                     	lq.xyzw vf28xyzw, VU1_COLOUR_SCALE(vi00)
+	nop                                     	lq.xy vf29xy, VU1_SCREEN_OFFSET(vi00)
+	nop                                     	lq.yzw vf31yzw, VU1_GIF_TAG(vi00)
 	nop                                     	iaddiu vi13, vi00, 3
 	nop                                     	mfir.x vf31x, vi13
-L5A3020_000B:
+	; a triangle a time
+tri_loop:
 	nop                                     	lq.xyz vf15xyz, 1(vi10)
 	nop                                     	lq.xyz vf16xyz, 5(vi10)
 	nop                                     	lq.xyz vf17xyz, 9(vi10)
@@ -260,17 +319,18 @@ L5A3020_000B:
 	nop                                     	sq.xyzw vf23xyzw, 5(vi11)
 	nop                                     	sq.xyzw vf24xyzw, 8(vi11)
 	nop                                     	iaddiu vi11, vi11, 10
-	nop                                     	ibgtz vi12, L5A3020_000B
+	nop                                     	ibgtz vi12, tri_loop
 	nop                                     	nop
-	nop                                     	iaddiu vi01, vi00, 0x4000
+	; the end tag (EOP), then kick the packet
+	nop                                     	iaddiu vi01, vi00, GIF_EOP/2
 	nop                                     	iadd vi01, vi01, vi01
 	nop                                     	iswr.x vi01, (vi11)x
-	nop                                     	ilw.w vi13, 1023(vi00)w
+	nop                                     	ilw.w vi13, OUTPUT_START(vi00)w
 	nop                                     	xgkick vi13
-L5A3020_002B:
+tri_done:
 	nop[e]                                  	nop
 	nop                                     	nop
-	nop                                     	b L5A3020_0001
+	nop                                     	b tri_batch
 	nop                                     	nop
 	.EndMPG
 	.EndDmaData

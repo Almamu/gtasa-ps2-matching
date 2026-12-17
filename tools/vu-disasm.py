@@ -11,11 +11,15 @@ The instructions are disassembled by GNU objdump built for ps2dev's `dvp` target
 rewrites objdump's text: labels for branch targets, a space after commas, LOI's value exact (objdump prints it
 rounded). It's a one-time generator: the build (tools/build.py) only needs ee-dvp-as, and CI never runs this.
 
-    python tools/vu-disasm.py --objdump build/vu/ps2dev/objdump.sh            # write every source and unit config
-    python tools/vu-disasm.py --objdump ... --check                          # also assemble each and compare bytes
-    python tools/vu-disasm.py --objdump ... --only src/Game/Pipes/CarFXRenderer.dsm
+    python tools/vu-disasm.py --objdump build/vu/ps2dev/objdump.sh --overwrite  # write every source and unit config
+    python tools/vu-disasm.py --objdump ... --overwrite --check                # also assemble each and compare bytes
+    python tools/vu-disasm.py --objdump ... --overwrite --only src/Game/Pipes/CarFXRenderer.dsm
 
-A source that's been edited by hand is overwritten: don't rerun it on one.
+The sources have since been edited by hand (names, comments): writing them again would lose that, so it takes
+--overwrite as well. --verify only assembles the sources as they are and compares each chain with the game's bytes
+(no objdump needed):
+
+    python tools/vu-disasm.py --verify [--only src/Game/Pipes/CarFXRenderer.dsm ...]
 """
 import argparse
 import re
@@ -232,12 +236,19 @@ def source(path: str, about: str, chains: list[int], img: Image, sizes: dict[int
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--objdump", required=True, help="GNU objdump with ps2dev's dvp target")
+    ap.add_argument("--objdump", help="GNU objdump with ps2dev's dvp target (to write the sources)")
     ap.add_argument("--image", default=str(ROOT / "iso/SLES_525.41"))
     ap.add_argument("--check", action="store_true", help="assemble each source with ee-dvp-as and compare bytes")
     ap.add_argument("--only", nargs="*", help="only these sources")
     ap.add_argument("--no-units", action="store_true", help="don't write the unit configs")
+    ap.add_argument("--verify", action="store_true",
+                    help="don't write anything: assemble the sources as they are and compare each chain's bytes")
+    ap.add_argument("--overwrite", action="store_true",
+                    help="write the sources even so: they're hand-maintained, their names and comments are lost")
     args = ap.parse_args()
+    if not args.verify and not (args.objdump and args.overwrite):
+        ap.error("writing the sources needs --objdump and --overwrite (it loses their names and comments); "
+                 "--verify only checks them")
     img, sizes = Image(Path(args.image)), chain_sizes()
     listed = [a for _, _, chains in LAYOUT for a in chains]
     if sorted(listed) != sorted(sizes) or len(set(listed)) != len(listed):
@@ -251,15 +262,22 @@ def main() -> None:
     for path, about, chains in LAYOUT:
         if args.only and path not in args.only:
             continue
-        text, ends = source(path, about, chains, img, sizes, args.objdump)
-        (ROOT / path).write_text(text)
-        if not args.no_units:
+        if args.verify:
+            ends = {a: parse_chain(img, a, sizes[a])[1] for a in chains}
+        else:
+            text, ends = source(path, about, chains, img, sizes, args.objdump)
+            (ROOT / path).write_text(text)
+        if not args.verify and not args.no_units:
             build.write_unit("main", {"src": path, "compiler": build.VU_ASSEMBLER,
                                       "matched": [f"vu_{a:08X}" for a in chains]})
-        if args.check:
+        if args.check or args.verify:
             out = ROOT / "build/vu/check" / (path + ".o")
             out.parent.mkdir(parents=True, exist_ok=True)
             blobs = build.assemble_vu(ROOT / path, out)
+            extra = sorted(set(blobs) - {f"vu_{a:08X}" for a in chains})
+            if extra:  # a global symbol in .vudata would cut a chain short
+                print(f"{path}: global symbols that aren't chains: {', '.join(extra)}")
+                bad += len(extra)
             for a in chains:
                 name = f"vu_{a:08X}"
                 want = img.bytes(a, ends[a] - a)
@@ -269,7 +287,7 @@ def main() -> None:
                     print(f"{path}: {name} differs (size {len(got or b''):#x} vs {len(want):#x}, first at {first})")
                     bad += 1
         print(f"{path}: {len(chains)} chain(s)")
-    if args.check:
+    if args.check or args.verify:
         print("all chains byte-exact" if not bad else f"{bad} chain(s) differ")
         sys.exit(1 if bad else 0)
 

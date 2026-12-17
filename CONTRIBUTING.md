@@ -395,15 +395,43 @@ target). The sources are `.dsm` files next to the code that uploads them (`src/G
 - A chain is written as ee-dvp-as takes it: a global label, `DMAret *` (`DMAcnt *` ... `DMAend` for VU0's),
   `MPG 0, *`, the instruction pairs (`upper  lower`, `[e]`/`[i]` bits on the upper one), `.EndMPG`, `.EndDmaData`.
   The assembler writes the DMA tag, splits the upload into MPGs of 256 pairs and pads with VIF NOPs, as the game has.
-  Branch targets are labels (`L5DD5B0_001E`: the chain's address and the instruction's index).
 - `tools/build.py` runs `ee-dvp-as` through the 32-bit glibc's loader (`$EE_GCC_GLIBC/ld-linux.so.2`; it needs no
   execute bit), takes the code out of the `.vudata` section it writes, and puts each chain (a global label in it, up
   to the next one) in a section of its own (`.rodata.<name>`), placed at its address like any matched variable.
-- The sources were written by `tools/vu-disasm.py` from the game's bytes, with objdump built for ps2dev's `dvp` target
-  (ps2dev/ps2toolchain-dvp; `--objdump`), not needed by the build. `--check` assembles every source and compares each
-  chain with the game's. It overwrites the sources: don't rerun it once one is edited by hand.
+- The sources were first written by `tools/vu-disasm.py` from the game's bytes, with objdump built for ps2dev's `dvp`
+  target (ps2dev/ps2toolchain-dvp; `--objdump`), not needed by the build. They're hand-maintained since: named and
+  commented, the bytes unchanged. Don't rerun it to write them (it would lose the names; it asks for `--overwrite`);
+  check them with
+
+      python3 tools/vu-disasm.py --verify [--only src/Game/Pipes/CarFXRenderer.dsm ...]
+
+  which assembles each source as it stands with ee-dvp-as, as the build does, and compares each chain with the game's
+  bytes (and fails on a global symbol that isn't a chain: the build would cut the chain there). Run it after every
+  edit; `tools/build.py` then places the chains.
 - ee-dvp-as warns about some of the original code (`cannot be placed in E bit delay slot`); the build ignores warnings.
-  `.word` is only used for pairs that aren't instructions (the zero pair some programs end with).
+  `.word` is only used for pairs that aren't instructions (the zero pair some programs end with), with their comment.
+- What ee-dvp-as takes (and what it doesn't), all assembling to the same bytes:
+  - `;` comments, whole-line or after a pair (`/* */` too); not `//` or `#`.
+  - `.equ NAME, value` (or `.set`) for VU memory addresses and constants, as `lq.xyz vf01xyz, VU1_MATRIX+1(vi00)`,
+    `iaddiu vi01, vi00, GIF_EOP/2`; defined before their first use (a later definition is an error), and not
+    `.global` (only chains are).
+  - Labels anywhere, as plain names, local to the file (one namespace for a file's chains). Numeric labels (`1:`,
+    `1b`) and `.L` ones aren't: a branch to them is a relocation ee-dvp-as can't put in MPG-loaded code.
+  - No register aliases (no `.equr`; a register is always `vf05`, `vi10`): the roles go in each program's comment.
+  - `.include "file"` works (the build passes the source's directory as `-I`), but each source has its own `.equ`s,
+    the ones it uses, so that it reads on its own.
+- Conventions (names are ours, and each file says so):
+  - A file starts with what it holds and who uploads it; then `.data` and the `.equ`s: RenderWare's VU1 memory with
+    the same names everywhere (`VU1_MATRIX` 1008-1011, `VU1_FOG` 1014, `VU1_SCREEN_SCALE`/`_SHIFT`/`_OFFSET`
+    1015-1017, `VU1_GIF_TAG` 1018, `VU1_COLOUR_SCALE` 1019, `VU1_SURF_PROPS` 1020, `VU1_CLIP_X`/`_Y` 1021-1022,
+    `VU1_SWITCH` 1023, the lights' `VU1_LIGHT_MATRIX`/`VU1_LIGHTS` at the atomic pipeline's VIF offset; what fills
+    each: skyinst.c, ps2allbridge.h, ps2allatomic.c), then the file's own (a pipeline's data its C code uploads,
+    the program's work qwords, constants), UPPER_CASE.
+  - Each chain has a header: what the program does, the input buffer's layout (per vertex or primitive), the GIF
+    packet it kicks, the C code that uploads it, and the registers' roles. Short `; ...` comments head its blocks.
+  - Labels are snake_case and say what's there (`fog_tri_loop`, `grass_flush_plants`), prefixed by a short tag of
+    the program where a file has several alike; the chains' own `vu_XXXXXXXX` labels stay (the C code refers to them).
+  - Columns: TAB, the upper instruction padded to 40, TAB, the lower one (padded to 40 when a comment follows).
 
 ## Hand-written config
 
