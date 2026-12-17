@@ -8,6 +8,8 @@ Modules:
     local_alloc   block_alloc: quantities, ties, suggested registers, priority order, fake lifetime
     global_alloc  global-alloc: allocno order, conflicts, preferences, find_reg's two passes, caller-save retry
     dumps         compiles a unit (tools/build.py's units, flags and compiler command) with `-dl -dg`
+    gamemap       maps the game's registers to the pseudos (our code aligned with the game's through `-dp` and an
+                  assembler listing) and searches the --refs changes that give them
 
 Both replays read everything from the dumps: flow's refs and live lengths, REG_DEAD/REG_UNUSED notes, the conflict
 and preference lists global-alloc prints. What they recompute is the allocators' choices, and they compare each one

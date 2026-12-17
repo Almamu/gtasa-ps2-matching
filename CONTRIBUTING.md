@@ -671,12 +671,25 @@ length, size), its register, whether that is the dump's, and why (the registers 
     python tools/gcc-regalloc.py func_00392DF0 --global --refs 138=20 --move 1080:after:1075
     python tools/gcc-regalloc.py func_00392DF0 --file build/try/ps2allatomic.c   # a variant, the unit's flags
     python tools/gcc-regalloc.py --all                     # every ee-gcc unit: how often the replay is exact
+    python tools/gcc-regalloc.py func_00392DF0 --game      # the game's register for each pseudo, and refs for them
 
 Over all the ee-gcc units' dumps (1647 functions) it gives the dump's register to 99.96% of the local pseudos (1640
 functions exactly) and 99.3% of the global ones (1628 functions exactly); `tools/gccsim/__init__.py` lists what it
 doesn't model (the multiply unit's HI/LO classes, reload's retry_global_alloc). So a difference from the game can be
 replayed with a changed priority (`--refs`, `--move`, `--order`) to see what order the game's registers need before
 looking for the source.
+
+`--game` works that out from the game's code: it compiles the unit once more with `-dp` (each assembler line names
+the RTL insn it comes from) and a listing, aligns our instructions with the game's by mnemonic, and gives each pseudo
+the game's register in the places where ours has the pseudo's (the most voted one). It prints the pseudos whose
+register differs, then for each block whose local allocation differs the single `--refs` change that gives the most
+local pseudos the game's register, and for global allocation a greedy search of `--refs` changes (one pseudo at a
+time, only the values that move it within six places of the priority order) as long as more pseudos come out as the
+game has them. A pseudo the search can't fix needs something other than its priority: a conflict, a preference or a
+different instruction order. Worked examples: basky.c's _rwSkyRasterLock (the pixels pointer that loop.c keeps in a
+register needed 10 refs for its `$a2`: two statements for the mip level's size and header, 0x00356FE8) and
+matinstance.c's func_0038E710 (`--refs 225=6`: the morph tag sum's RGBA term needs 10 refs for its quantity to be
+coloured before batchSize * 3's).
 
 **Reload** chooses a register for each reload (a constant that has to be loaded, `por $v0,$zero,$zero` for a zero
 quadword store) in two steps (reload1.c). First the set, per insn (`Spilling for insn N` in the `.greg`, printed for

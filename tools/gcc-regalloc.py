@@ -3,6 +3,7 @@
 
     python tools/gcc-regalloc.py FUNCTION [--src SRC] [--file COPY] [--refs R=N ...] [--move X:before:Y ...]
     python tools/gcc-regalloc.py --all [--compiler ee-gcc2.95.3-136] [-v]
+    python tools/gcc-regalloc.py FUNCTION --game [--file COPY] [--refs R=N ...]
 
 Compiles the unit defining FUNCTION (found by searching the ee-gcc units' sources, or --src) with its flags and
 `-dl -dg` (dumps in build/gccsim/), then replays local-alloc's block_alloc on its .lreg and global-alloc's find_reg
@@ -11,6 +12,10 @@ mentions; live range or length; size), the register chosen, whether it agrees wi
 and preferred registers, conflicts, the fake lifetime, find_reg's first-pass skips). What-ifs: --refs changes a
 pseudo's refs (both allocators' priorities; the global order is then recomputed), --move / --order change the global
 allocation order. --file compiles another file (a variant of the source) with the unit's flags.
+
+--game maps the game's register to each pseudo (our instructions aligned with the game's, each tied to its RTL insn
+through -dp and an assembler listing) and searches --refs changes that give the game's registers: one change per
+block for local-alloc, a greedy series for global-alloc (--refs given with it are kept fixed).
 
 --all replays every function of every ee-gcc unit and prints how many pseudos and functions the replay gets exactly
 as the dumps have them. See tools/gccsim/__init__.py for the model and its known gaps, and CONTRIBUTING.md's
@@ -22,7 +27,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gccsim import rtl, dumps, local_alloc, global_alloc  # noqa: E402
+from gccsim import rtl, dumps, local_alloc, global_alloc, gamemap  # noqa: E402
 from gccsim.rtl import reg_name  # noqa: E402
 
 
@@ -94,6 +99,30 @@ def show_global(func, refs, order, moves, mismatches_only):
     return bad
 
 
+def show_game(unit, func, words, fixed):
+    ours = words.get(func.name) or next((w for k, w in words.items() if k.startswith(func.name + '__')), None)
+    game = gamemap.game_words(unit, func.name, len(ours) + 16) if ours else None
+    if not game:
+        raise SystemExit(f'{func.name}: no listing or no address for the game\'s code')
+    votes, pairs = gamemap.game_registers(func, ours, game)
+    target = gamemap.report(func, votes, pairs, len(ours), len(game) - 16)
+    for block, ok, n, best in gamemap.local_suggestions(func, target):
+        line = f'local block {block}: {ok}/{n} as the game'
+        if best:
+            line += (f'; --refs {best[1]}={best[2]} (was {func.pseudos[best[1]].refs}) gives {best[0]}/{n}')
+        print(line)
+    if not func.greg or 'regs to allocate' not in func.greg:
+        return
+    pseudos, steps = gamemap.search_refs(func, target, fixed=fixed)
+    print(f'global pseudos with a game register: {len(pseudos)}')
+    for refs, score, res in steps:
+        changes = ' '.join(f'--refs {p}={n} (was {func.pseudos[p].refs})' for p, n in refs.items()) or 'as compiled'
+        wrong = [p for p in pseudos if res.get(p) != target[p]]
+        print(f'  {score}/{len(pseudos)} as the game: {changes}')
+        print('      still differ: ' + (' '.join(f'{p}:{reg_name(res.get(p))}/game {reg_name(target[p])}'
+                                            for p in wrong) or '-'))
+
+
 def pick_function(funcs, name):
     found = [f for f in funcs if f.name == name] or [f for f in funcs if name in f.header]
     return found[0] if found else None
@@ -114,14 +143,21 @@ def replay_one(args):
     units = [dumps.find_unit(args.src)] if args.src else dumps.units_defining(args.function)
     if not units:
         raise SystemExit(f'{args.function}: no ee-gcc unit mentions it (give --src)')
+    words = None
     for unit in units:
-        funcs = dumps.unit_functions(unit, source=args.file, compiler=args.compiler, extra=args.cflags or ())
+        if args.game:
+            funcs, words = gamemap.listing(unit, source=args.file, compiler=args.compiler, extra=args.cflags or ())
+        else:
+            funcs = dumps.unit_functions(unit, source=args.file, compiler=args.compiler, extra=args.cflags or ())
         func = pick_function(funcs, args.function)
         if func:
             break
     else:
         raise SystemExit(f'{args.function}: not in the dumps of ' + ', '.join(u.src for u in units))
     print(f'{func.header[3:]}  ({args.file or unit.src}, {args.compiler or unit.compiler} {" ".join(unit.flags)})')
+    if args.game:
+        show_game(unit, func, words, refs)
+        return
     if not args.global_only:
         show_local(func, refs, args.block, args.mismatches)
     if not args.local_only:
@@ -201,6 +237,9 @@ def main():
     ap.add_argument('--move', action='append', default=[], metavar='X:before:Y',
                     help='what-if: allocate pseudo X just before (or after) Y in the global order')
     ap.add_argument('--order', metavar='A,B,...', help='what-if: this global allocation order')
+    ap.add_argument('--game', action='store_true',
+                    help='map the game\'s registers to the pseudos (our code aligned with the game\'s through '
+                         '-dp) and search --refs changes that give them')
     ap.add_argument('--block', type=int, help='only this basic block\'s local allocation')
     ap.add_argument('--local', dest='local_only', action='store_true', help='only local-alloc')
     ap.add_argument('--global', dest='global_only', action='store_true', help='only global-alloc')

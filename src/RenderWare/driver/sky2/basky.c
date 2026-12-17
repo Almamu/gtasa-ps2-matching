@@ -3078,9 +3078,10 @@ extern sceGsStoreImage D_0082A800; /* the read back's GS store image packet */
 
 
 /* Reads a camera raster's pixels back from GS memory into its system memory copy, as many rows at a time as a
- * transfer takes (less than a megabyte, a quadword multiple), and locks it for reading. Name invented. */
+ * transfer takes (less than a megabyte, a quadword multiple), and locks it for reading. Name invented.
+ * Plain braces, as RenderWare's walk macros are: in a do-while(0) every reference counts twice (flow's loop depth),
+ * the read back's numRows outranks the raster in global allocation and the raster loses $s1 to it (0x00356894). */
 #define SkyRasterReadBack(_raster, _sbp, _sbw, _spsm)                                                                  \
-    MACRO_START                                                                                                        \
     {                                                                                                                  \
         RwInt32 rows, y, numRows;                                                                                      \
         RwUInt8 *dst;                                                                                                  \
@@ -3141,18 +3142,22 @@ extern sceGsStoreImage D_0082A800; /* the read back's GS store image packet */
         *pixels = (_raster)->cpPixels;                                                                                 \
         (_raster)->privateFlags |= skyRASTERPIXELLOCKEDREAD;                                                           \
         return TRUE;                                                                                                   \
-    }                                                                                                                  \
-    MACRO_STOP
+    }
 
 /* rwSTANDARDRASTERLOCK (name inferred): a camera raster or camera texture is read back from GS memory; a texture's
  * pixels are those of the mip level asked for, untwiddled from the GS's 8 and 4 bit order unless locked raw.
- * TODO(#1121): near-miss (558 instructions to the original's 556, the same flow; 129/556 in place). The unit's
+ * TODO(#1121): near-miss (558 instructions to the original's 556, the same flow; 175/556 in place). The unit's
  * -fmove-all-movables gives the camera's FRAME_1 masks (0x00356A50: the constants are hoisted and rematerialised
- * by reload, so combine never folds the mask and shift) and the store image's -1 in $fp (0x00356A34). Left: register
- * allocation (the game has the raster in $s1, the mip level and numRows in $s2, the extension in $s3, the raw flag in
- * $s4 and the read flag in $s0; here the first read back's numRows outranks the raster), and the Z buffer case's
- * error, which the game builds from the raster type's register in the switch's branch-likely slot (0x003568E0).
- * Making SkyRasterReadBack a static inline function gives both, but evaluates its arguments before the loop. */
+ * by reload, so combine never folds the mask and shift) and the store image's -1 in $fp (0x00356A34).
+ * The read flag is set ahead of the raw one, so accessMode dies in the raw flag's and the read flag can take its $s0
+ * (0x00356E50). A mip level's size and its 0x50 bytes are added to the pixels in two statements: loop.c keeps the
+ * pixels in a register through the level loop (load_mems), and with both adds on it (10 refs) global allocation
+ * gives it $a2 ahead of the width, height and level counter, which then take $a3, $t0 and $t1 as in the game
+ * (0x00356FE8); one sum leaves it 6 refs. Left: the minimum mip size's psm and width registers swapped ($a2/$a1 in
+ * the game, 0x00356EF4: the width needs one ref more than the inlined SkyRasterMinMipSize gives it), and the Z buffer
+ * case's error, which the game builds from the raster type's register in the switch's branch-likely slot
+ * (0x003568E0). Making SkyRasterReadBack a static inline function gives that, but evaluates its arguments before
+ * the loop. */
 RwBool _rwSkyRasterLock(void *pixelsIn, void *rasterIn, RwInt32 accessMode)
 {
     RwUInt8 **pixels = (RwUInt8 **)pixelsIn;
@@ -3224,8 +3229,8 @@ RwBool _rwSkyRasterLock(void *pixelsIn, void *rasterIn, RwInt32 accessMode)
 
         if (!(ext->flags & 1))
         {
-            rawMode = accessMode & rwRASTERLOCKRAW;
             readMode = accessMode & rwRASTERLOCKREAD;
+            rawMode = accessMode & rwRASTERLOCKRAW;
             for (i = 0; i < mipLevel; i++)
             {
                 raster->stride = (raster->depth * raster->width) >> 3;
@@ -3243,9 +3248,9 @@ RwBool _rwSkyRasterLock(void *pixelsIn, void *rasterIn, RwInt32 accessMode)
             RwInt32 width, height;
 
             SkyRasterMinMipSize(ext, &minWidth, &minHeight);
-            rawMode = accessMode & rwRASTERLOCKRAW;
-            width = raster->width;
             readMode = accessMode & rwRASTERLOCKREAD;
+            width = raster->width;
+            rawMode = accessMode & rwRASTERLOCKRAW;
             height = raster->height;
             for (i = 0; i < mipLevel; i++)
             {
@@ -3253,7 +3258,8 @@ RwBool _rwSkyRasterLock(void *pixelsIn, void *rasterIn, RwInt32 accessMode)
                 RwInt32 levelWidth = (width < minWidth) ? minWidth : width;
                 RwInt32 levelHeight = (height < minHeight) ? minWidth : height;
 
-                raster->cpPixels = raster->cpPixels + ((((levelWidth * levelHeight * raster->depth) >> 3) + 15) & ~15) + 0x50;
+                raster->cpPixels += (((levelWidth * levelHeight * raster->depth) >> 3) + 15) & ~15;
+                raster->cpPixels += 0x50;
                 width >>= 1;
                 height >>= 1;
             }

@@ -95,10 +95,15 @@ class Replay:
         self.func = func
         first = func.first_pseudo
         self.refs = {r: (refs or {}).get(r, p.refs) for r, p in func.pseudos.items()}
-        dump_order, conf, pref, disp = parse_greg(func.greg)
+        # parsed once per function (read only from here on): what-if searches replay one function many times
+        cache = getattr(func, '_greg_parsed', None)
+        if cache is None:
+            parsed = parse_greg(func.greg)
+            cache = func._greg_parsed = (parsed, copy_preferences(func, *parsed[:2], parsed[3]))
+        (dump_order, conf, pref, disp), copies = cache
         self.dump_order, self.conf, self.pref, self.disp = dump_order, conf, pref, disp
         self.notes = []
-        self.copies = copy_preferences(func, dump_order, conf, disp)
+        self.copies = copies
         self.pri = {r: allocno_priority(p, self.refs[r]) for r, p in func.pseudos.items()}
         full = sorted(conf, key=lambda p: (-self.pri.get(p, 0), p))
         base_pri = {r: allocno_priority(p, p.refs) for r, p in func.pseudos.items()}
