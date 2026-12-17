@@ -103,31 +103,43 @@ extern RwUInt128 D_00601080;
 extern RwUInt128 D_00601090;
 extern RwUInt128 D_006010A0;
 
-#define V3D_TO_PKT(_v)                                                                                         \
+/* A matrix row as a quadword, x and y in the low half, z in both words of the high one, through the caller's vec,
+ * tmp, tmp1 and ltmp as the GIF macros use theirs: the row pointer is the function's (assigned per row, so global
+ * allocation gives it a register after the rows' words: y's load reuses the pointer's, 0x00363B80) */
+#define V3D_TO_PKT(_v)                                                                                                 \
     MACRO_START                                                                                                        \
     {                                                                                                                  \
-        const RwV3d *_p = (_v); \
-        tmp = *(const RwUInt32 *)&_p->x | ((u_long)*(const RwUInt32 *)&_p->y << 32); \
-        tmp1 = *(const RwUInt32 *)&_p->z | ((u_long)*(const RwUInt32 *)&_p->z << 32); \
+        vec = (_v);                                                                                                    \
+        tmp = *(const RwUInt32 *)&vec->x | ((u_long)*(const RwUInt32 *)&vec->y << 32);                                 \
+        tmp1 = *(const RwUInt32 *)&vec->z | ((u_long)*(const RwUInt32 *)&vec->z << 32);                                \
         MAKE128(ltmp, tmp1, tmp);                                                                                      \
         ADD_TO_LOCAL_PKT(ltmp);                                                                                        \
     }                                                                                                                  \
     MACRO_STOP
 
+/* The batch's copy of the GIF tag shadow (D_00600FA0) and its send (name invented). TODO(#1514): a statement macro of
+ * its own, as the game's schedule shows: the copy's address is only set up after the PRIM field's store (0x00363CB8),
+ * which only a barrier before it gives */
+#define ADD_GIFTAG_COPY_TO_LOCAL_PKT()                                                                                 \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        D_00600FA0 = D_00600F90;                                                                                       \
+        ADD_TO_LOCAL_PKT(D_00600FA0);                                                                                  \
+    }                                                                                                                  \
+    MACRO_STOP
+
 /* Opens a VU1 batch with a matrix (name invented): as openVU1, with the matrix's rows, the qwords at 0x00601050 and
  * numQwords qwords of data in the batch header; no caller in the game.
- * Near miss (204/226): the size is the + 20 one unless the code was the last one sent or there is none, as the game
- * tests (0x00363AE4: the + 20 set before both branches; a conditional expression gives a movn). Left: the matrix rows'
- * words in other registers (0x00363B7C-0x00363BF8: the game loads y into the row pointer's register; splitting the
- * words' or into statements gives the game's schedule but not its registers) and the GIF tag shadow's address
- * (0x00363CB4). The data's copy is pointer and increment apart: *data++ in ADD_TO_LOCAL_PKT's do-while gives other
- * registers to the unrolled loop */
+ * The size is the + 20 one unless the code was the last one sent or there is none, as the game tests (0x00363AE4: the
+ * + 20 set before both branches; a conditional expression gives a movn). The data's copy is pointer and increment
+ * apart: *data++ in ADD_TO_LOCAL_PKT's do-while gives other registers to the unrolled loop */
 RwBool func_00363AB0(RwInt32 primType, const void *code, const RwMatrix *matrix, const RwUInt128 *data,
                      RwUInt32 numQwords)
 {
     RwUInt128 *pkt;
     RwUInt128 ltmp;
     u_long tmp, tmp1;
+    const RwV3d *vec;
     RwUInt32 size;
 
     size = numQwords + 20;
@@ -156,8 +168,7 @@ RwBool func_00363AB0(RwInt32 primType, const void *code, const RwMatrix *matrix,
     ADD_TO_LOCAL_PKT(D_006010A0);
     ((RwUInt32 *)&D_00600F90)[1] = (((RwUInt32 *)&D_00600F90)[1] & 0xFC007FFF) |
                                    ((RwInt32)((skyPrim_State | (RwUInt32)primType) & 0x7FF) << 15);
-    D_00600FA0 = D_00600F90;
-    ADD_TO_LOCAL_PKT(D_00600FA0);
+    ADD_GIFTAG_COPY_TO_LOCAL_PKT();
     ADD_TO_LOCAL_PKT(D_00601000);
     ADD_TO_LOCAL_PKT(D_00601000);
     ADD_TO_LOCAL_PKT(D_00600F70);
@@ -183,7 +194,7 @@ extern RwUInt128 D_006010C0;
 
 /* Opens a VU1 batch for the PS2All atomic pipeline's lights (name invented; ps2allatomic.c calls it with the lighting
  * packet): the matrix's rows (when there is one), the qwords at 0x00601070 and numQwords qwords of data.
- * Near miss (113/187): the game keeps the header qword count in $s1 and reuses $s0 for the tags' high words
+ * Near miss (122/187): the game keeps the header qword count in $s1 and reuses $s0 for the tags' high words
  * (0x00363E44-0x00363EEC); the saved registers are allocated in another order here. The data's copy as
  * func_00363AB0's */
 RwBool func_00363E38(const RwMatrix *matrix, const RwUInt128 *data, RwUInt32 numQwords)
@@ -191,6 +202,7 @@ RwBool func_00363E38(const RwMatrix *matrix, const RwUInt128 *data, RwUInt32 num
     RwUInt128 *pkt;
     RwUInt128 ltmp;
     u_long tmp, tmp1;
+    const RwV3d *vec;
     RwUInt32 numHeader = 6;
     RwUInt32 addr = 0x3F0;
     RwUInt32 size;

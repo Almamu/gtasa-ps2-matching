@@ -230,7 +230,13 @@ extern RwBool func_003689C8(RwRaster *raster, RwBool context2);
  * (0x003506CC).
  * Not matched yet (#1487): 2 lines of 677 differ: the fog colour's `sll` and first `or` are swapped (the game shifts
  * the low byte first, 0x003506B0); sched1 prefers the `or`, which frees a register, and no grouping or order of the
- * three terms changes that. */
+ * three terms changes that. sched2 only keeps sched1's order there (both tie, the macro's barrier being every insn's
+ * only other successor), so sched1 must issue the `sll` first, and that needs the `or` not to free a register (an
+ * accumulated colour, `c |= g`) and the shift ahead of it in the RTL while the low byte's `andi` stays the last use of
+ * param (else sched1 takes the 0xFF00 mask first): computing the blue and green terms into variables first does give
+ * the game's order, but then local-alloc colours the shift's quantity before the green term's (priority 0.8 to 0.5:
+ * the green one no longer dies right after its birth) and swaps their registers ($v0/$a0). SCE_GS_SET_FOGCOL's
+ * 64-bit terms give dsll/dsrl. */
 RwBool SkyRenderStateSet(RwRenderState state, void *value)
 {
     RwUInt32 param = (RwUInt32)value;
@@ -3891,7 +3897,12 @@ typedef struct SkyDisplayPad
  * sprite scaled from the frame to the display size, per frame and field.
  * Not matched yet (#1487): draft, the same flow (451 instructions to the game's 456, opcodes 352 in sequence). Left:
  * the frame (the game's is 16 bytes larger, 0x130), the register allocation (buffers in $s2, the game's saved
- * registers in another order) and one test's sense (the game's beqz at 0x003586B0). */
+ * registers in another order) and one test's sense (the game's beqz at 0x003586B0). The frame's extra 16 bytes are
+ * caller-save's slot for field: the game keeps it in $t4 across the three __floatdisf calls (sq/lq at 0x60, the
+ * GPRs' save mode being TImode), which global.c's CALLER_SAVE_PROFITABLE only allows above 4 refs per call crossed,
+ * i.e. 13 loop-weighted refs to the 10 here: the game sets field with the shift and again with the mask (sra $t4 then
+ * andi $t4, 0x00358358), which `field = i >> 1; field &= 1;` gives (frame 0x130, field caller-saved at 0x60), but
+ * not yet the rest of the allocation. */
 void func_003581E8(SkyDisplayBuffers *buffers)
 {
     RwInt32 i;

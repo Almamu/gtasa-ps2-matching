@@ -548,7 +548,9 @@ static inline void nVol(_rwPalQuantLeafNode *volume, _rwPalQuantOctNode *root, _
    name is Android's palquant's (invented for this version) */
 /* Draft, near-miss: the channel is chosen by a loop, fully unrolled: its end, &cutvar[4], is the cut array's address
    the game keeps in a1 (0x0034B780). The game knows dir is 0 in the first test (0x0034B76C), where ours still works
-   out cutvar[dir] */
+   out cutvar[dir]. Starting the loop at 1 gives the known index but a pointer to cutvar[1] for the others; the three
+   tests written out (`if (cutvar[1] < cutvar[dir]) dir = 1;` ...) give the game's tests (339/392, cutvar[3] compared
+   from $f20) but not the cut array's address in a1 */
 RwBool nCut(_rwPalQuantOctNode *root, _rwPalQuantLeafNode *whole, _rwPalQuantRGBABox *set1, _rwPalQuantRGBABox *set2)
 {
     RwReal cutvar[4];
