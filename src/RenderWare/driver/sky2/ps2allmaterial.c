@@ -1614,18 +1614,7 @@ RwBool SkyIm3DObjectSetupCallBack(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **t
 
 
 /* eekernel.h maps DI and EI onto the kernel's DIntr and EIntr calls; the bridge disables interrupts inline, with
- * badma.c's loop (0x00394910-0x00394928: the nop between the and and the bnez, and the explicit delay slot nop).
- * Not matched yet in func_00394530 (#1424, #1488): the game reads Status into $v1 and then increments refCnt in $v1
- * too (0x00394918, 0x0039492C); here stat takes $a0. In the .lreg the counter (priority 6) is coloured before stat
- * (3 loop-weighted refs over 2 half-insns: 1) and takes $v1; stat dies at the asm, right before the counter's birth,
- * so the fake lifetime keeps it off $v1. The game's pair needs stat out of local allocation (a global pseudo is
- * allocated afterwards and only conflicts with the mask in $v0). badma.c's form ($3 written into the template, not
- * told to gcc) changes the registers of the upload before it (0x003948B8-0x0039490C); with a "$3" clobber everything
- * else matches but the counter avoids the clobbered $v1 and takes $a0. A C loop round the asm (stat live across
- * the loop's blocks) puts a nop before the di and swaps the registers. local-alloc.c leaves a pseudo to global-alloc
- * when it lives in more than one block, dies (REG_DEAD or REG_UNUSED, flow.c) other than once, or prefers a class
- * CLASS_LIKELY_SPILLED_P: an asm's unused output dies once, at the asm, so stat is local in any single-block form
- * (an inline function with or without a return value, an "=r" output: unchanged). */
+ * badma.c's loop (0x00394910-0x00394928: the nop between the and and the bnez, and the explicit delay slot nop). */
 #undef DI
 #undef EI
 #define EI()                                                                                                           \
@@ -1633,15 +1622,19 @@ RwBool SkyIm3DObjectSetupCallBack(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **t
     {                                                                                                                  \
         __asm__ volatile("ei");                                                                                        \
     } while (0)
+/* TODO(#1424, #1488) DI() as one asm loop that reads Status into $v1 without telling the compiler (badma.c's). The
+ * "memory" clobber makes it a barrier, as DI() is: an asm without outputs or clobbers flushes cse's table (the
+ * header's address would then not be the node pointer's + 24 at 0x0039492C), and a declared output or $v1 clobber
+ * keeps the next value out of $v1 (0x00394918-0x0039492C) */
 #define DI()                                                                                                           \
     do                                                                                                                 \
     {                                                                                                                  \
-        u_int stat;                                                                                                    \
         __asm__ volatile(".set push\n\t.set noreorder\n"                                                               \
-                         "1:\n\tdi\n\tsync.p\n\tmfc0 %0, $12\n\tand %0, %0, %1\n\tnop\n\tbnez %0, 1b\n\tnop\n"          \
+                         "1:\n\tdi\n\tsync.p\n\tmfc0 $3, $12\n\tand $3, $3, %0\n\tnop\n\tbnez $3, 1b\n\tnop\n"          \
                          ".set pop"                                                                                    \
-                         : "=&r"(stat)                                                                                 \
-                         : "r"(0x00010000));                                                                           \
+                         :                                                                                             \
+                         : "r"(0x00010000)                                                                             \
+                         : "memory");                                                                                  \
     } while (0)
 
 /* The bridge's DMA packet: RenderWare's MAKE128 and ADD_TO_PKT (the write position at 0x0066C270). */
@@ -1711,8 +1704,7 @@ extern void func_0034FA68(void *ref);
 /* The Im3D material pipelines' bridge callback: uploads the material and its state, then the instance data. Name
  * invented. Each block is one of RenderWare's bridge statement macros (RpMeshPS2AllStartVIFUploadMacro and on, as
  * DefaultPipelinePS2.cpp's bridge has them), whose MACRO_START/MACRO_STOP keep the scheduler within each.
- * Near-miss (268/271): the interrupt-disable loop's register is $v1 in the game (0x00394918), $a0 here as in badma.c's
- * func_0034F9F0. */
+ */
 RwBool func_00394530(RxPS2AllPipeData *ps2AllPipeData)
 {
     /* start the VIF uploads */

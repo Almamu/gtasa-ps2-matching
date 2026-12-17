@@ -723,7 +723,17 @@ extern "C" void SyncDCache(void *start, void *end);
 // register allocation would explain it (a test around the return gives a movn instead). An `else if (persistent)`
 // arm identical to the else gives that (45/109), but gcc 2.95 only inlines a function of fewer than 8 * (8 + its
 // arguments) insns as expanded (96 here; 3 times that in insn uids): this is 94, that 99, so func_00366BB0 would stop
-// inlining it. -finline-limit-N doesn't move that threshold.
+// inlining it. -finline-limit-N doesn't move that threshold. The use is after the loop: one there (identical
+// SyncDCache arms) gives persistent a priority below the loop's constants, so it lands in $s3 and the 0x50000000 in
+// $a3, and the loop is then the game's register for register; a use inside the loop gets $a3 for persistent instead.
+// The tail's MAKE128s take their low half first in the game (0x00369BF8), as tmp and tmp1 statements give, but each
+// line costs an insn uid, which this function has two of to spare (286 of 288). (A source line's statements share
+// one line note, so a statement macro costs one uid for all of them.) The game's tail is one block for the scheduler
+// (the copy's address is loaded before the first end quadword's store, 0x00369C10), so the use of persistent is gone
+// by then (sched2 runs before jump2's cross-jumping): identical arms around the tail merge only on one source line
+// (an asm's operands carry its line) and with a return in each (loop.c puts a (use (const_int 0)) at the end of a
+// falling-through else), and then are 133 insns, too many to inline; an arm that only flow finds dead (qwc *= 3)
+// gives the one-block tail but persistent in $a3.
 extern "C" void *func_00369AC8(void *buffer, RwUInt32 address, long size, RwUInt8 persistent)
 {
     RwUInt128 *packet = (RwUInt128 *)(((RwUInt32)buffer + 0x3F) & ~0x3F);
@@ -1014,9 +1024,10 @@ typedef union
 // by level through upload chains (kept with the raster when its pixels are, func_00366BB0) or copied row by row
 // (name invented). The copy loops are unrolled (-funroll-loops, 0x00367668); the palette's copies load their
 // quadwords before storing them (0x00367860).
-// TODO(#1121): draft (572 instructions to the original's 580, the same flow; opcodes 493 in sequence). Left: register
-// allocation: the game keeps the raster in $fp and the levels' upload chain pointers on the stack (0x00367AF0), ours
-// spills the raster; the prebuilt chain's loop schedule (the game keeps its pointer increments after the copies).
+// TODO(#1121): draft (579 instructions to the original's 580, the same flow; opcodes 502 in sequence, with the unit's
+// -fmove-all-movables). Left: register allocation: the game keeps the raster in $fp and the levels' upload chain
+// pointers on the stack (0x00367AF0), ours spills the raster; the prebuilt chain's loop schedule (the game keeps its
+// pointer increments and the unrolled loop's counter after the copies, 0x003676B8).
 extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
