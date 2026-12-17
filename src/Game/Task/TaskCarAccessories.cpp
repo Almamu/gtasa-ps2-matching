@@ -498,7 +498,9 @@ bool CTaskSimpleCarAlign::SetPedPosition(CPed *pPed)
 
 // Near-miss (98.7%): the game multiplies the right vector's components by alpha (vCar.x * alpha, as if
 // operator*(const CVector &, float) were v.x * f) and does x before y; Vector.h's f * v gives alpha * vCar.y first.
-// Changing that operator gives the operand order but still schedules y first. The products are computed ahead of the
+// Changing that operator gives the operand order but still schedules y first, and it isn't the game's (Vector.h: its
+// copy jumps to f * v; changed, Collision.cpp loses its matched copy of f * v). The product in a local (`CVector vTemp =
+// vCar * alpha;`, 6 differ), member-wise (`CVector(vCar.x * alpha, ...)`) or `vCar *= alpha` don't give it either. The products are computed ahead of the
 // third GetForward, where the first `vCar * alpha` (a temporary, built z, y, x) is, and numbered from the second
 // occurrences (x, y: x is numbered last and gets $f20, as in the game); the game's x first needs a first occurrence
 // built x, y (CONTRIBUTING.md, common subexpressions). A member-wise CVector (FromMultiply) gives the order but numbers

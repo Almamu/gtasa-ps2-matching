@@ -939,7 +939,10 @@ void CAnimManager::LoadAnimFile(RwStream *pStream, bool bLoadCompressed,
         // (0x109768), this gives the reverse (and two more nops). The game numbers key.time before 60.0f, where the
         // key's load is generated at its use, after CompressKeyframeTimeFloat's constant: the same as fxLoad.cpp's
         // fixed-point loaders. A reference parameter or the conversion written out keep it; the time in a local
-        // ahead of the quaternion moves the whole conversion up
+        // ahead of the quaternion moves the whole conversion up. CompressKeyframeTimeFloat assigning its parameter
+        // (`f = f * COMPRESSED_KEYFRAME_TIME_SCALE + 0.5f; return f;`) numbers the load at the call, as the game does,
+        // and leaves 6 instructions (60.0f and 0.5f in each other's registers), but CAnimBlendSequence::CompressKeyframes
+        // (matched) then differs, so the game's inline isn't that
         if (!bLoadThisAnimCompressed)
         {
             pAnim->RemoveQuaternionFlips();

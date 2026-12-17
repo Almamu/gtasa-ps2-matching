@@ -140,6 +140,9 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
 - A `switch` compiled as a chain of compares tests its labels in reverse source order, the last label first (`case 16:
   case 17: case 39:` tests 39, 17, 16), so the game's compare order gives the order of the labels (AddProjectile's second
   switch, 130ab0).
+- A sweep (2026-12-17) of every unmatched Metrowerks function (main, MC.PM, INIT.PM) for the three patterns above (a
+  constant kept in a saved register across calls, a direct store where ours goes through an address register, a
+  compare chain in another order) found none left: what remains is register numbering, stack layout and scheduling.
 - In a function the IR optimiser skips, an asm volatile (gcc-style or `asm volatile {}`) can take common
   subexpressions and copy propagation away from the code after it well past its own block, through branches and
   calls: Collision.cpp's SphereCastVersusVsPoly, which inlines TestSphereTriangle, got every 1/4096 and 1/128
@@ -354,7 +357,11 @@ and a function with no `IRO pass loop` dump was skipped). The dumps run to tens 
 function: with the two `mov byte [0x5b7f7d], 1` stores in 0x500ba0 made to store 0 (file offsets 0x10021a and
 0x100226, `c6 05 7d 7f 5b 00 01` → `... 00`) an `asm volatile` no longer turns it off, and with the store that clears
 the flag at each function's start made to store 1 (file offset 0xfffd4, `c6 05 7d 7f 5b 00 00` → `... 01`) it never
-runs. Compile the unit with each (`tools/build.py`'s `MWCC` pointed at the copy) and compare with the game: the right
+runs. (The offsets are the stored byte's; each instruction starts 6 bytes earlier.) Of the unmatched functions these
+have it off (2026-12-17): CWeaponEffects::Render, CAutomobile::UpdateWheelMatrix and HydraulicControl, CCollision's
+TestLineOfSight, ProcessLineOfSight, ProcessVerticalLine and ProcessColModels, CShadows::RenderStoredShadows,
+COccluder::ProcessOneOccluder, CPopulation::AddPed, DisplayGs.cpp's func_00511C40, CCarCtrl::GenerateOneRandomCar,
+CTimeCycle::CalcColoursForPoint and CClouds::Render. Compile the unit with each (`tools/build.py`'s `MWCC` pointed at the copy) and compare with the game: the right
 state is the one far closer (flipping it typically changes a few hundred instructions of a large function). Swept
 this way (2026-12-17), every unmatched Metrowerks function with a known address (main, MC.PM, INIT.PM) already has the
 game's state, and `tools/auto-match.py` run over every unit and overlay with either copy matches no function that the
