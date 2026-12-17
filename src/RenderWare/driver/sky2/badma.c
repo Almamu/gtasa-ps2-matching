@@ -815,11 +815,15 @@ void _rwDMAReqFlip(void *buffers, RwUInt8 frame)
 /* Opens a GIF packet of count quadwords in main memory, after a GIF tag in the scratchpad that points at it: an open
  * GIF packet is grown if the space allows, else the open VIF packet with a GIF part gets its GIF part ended and
  * pointed here. The size is counted with the tag's quadword and the retry passes it back without (0x0034E948): a
- * tail call. Not matched yet (#1313): first draft (315 instructions to the game's 320); the flow is the game's, the
- * register allocation isn't (the type stays in $t0, the size is copied to $t2 per block, 0x0034E4B8), nor the order
- * of the new control block's stores (0x0034E8B0). */
+ * tail call. The space found, its aligned top and the packet's start are kept apart as the game's registers are
+ * (0x0034E8D8, as func_0034E968's).
+ * Not matched yet (#1313): first draft (315 instructions to the game's 320); the flow is the game's, the
+ * register allocation isn't (the type stays in $t0, the size is copied to $t2 per block, 0x0034E4B8: gcse's PRE
+ * inserts count << 4 at the end of both arms of the 0x102 test, where the game computes it in each block and copies
+ * it to $t2 for the later use), nor the order of the new control block's stores (0x0034E8B0). */
 RwBool func_0034E468(RwUInt32 count)
 {
+    RwUInt32 free;
     RwUInt32 start;
     RwUInt128 ltmp;
 
@@ -871,7 +875,7 @@ RwBool func_0034E468(RwUInt32 count)
     }
 
     if (rwDMABufCtrlPtr != D_0066C2C8)
-        start = D_0066C2C4;
+        free = D_0066C2C4;
     else
     {
         RwUInt32 block = (D_0066C2C4 + 0x3F) & ~0x3F;
@@ -881,21 +885,21 @@ RwBool func_0034E468(RwUInt32 count)
             RwUInt32 *ctrl = rwDMABufCtrlPtr;
 
             ctrl[1] = block;
-            rwDMABufCtrlPtr = (RwUInt32 *)block;
             D_0066C2C8 = (RwUInt32 *)(block + 0x78);
+            rwDMABufCtrlPtr = (RwUInt32 *)block;
             ctrl[0] = 0x7F;
-            start = block + 0x80;
-            D_0066C2C4 = start;
+            D_0066C2C4 = block + 0x80;
+            free = D_0066C2C4;
         }
         else
-            start = 0;
+            free = 0;
     }
-    if (start)
+    if (free)
     {
-        start = (start + 0x8F) & ~0x7F;
-        if (start + ((count - 1) << 4) <= D_0066C2C0)
+        free = (free + 0x8F) & ~0x7F;
+        if (free + ((count - 1) << 4) <= D_0066C2C0)
         {
-            start -= 0x10;
+            start = free - 0x10;
             D_0066C2C4 = start + (count << 4);
             D_0066C270 = D_0066C28C;
             D_0066C2DC = 0x102;
@@ -918,11 +922,18 @@ RwBool func_0034E468(RwUInt32 count)
  * game ands the flags with the bit (0x0034E98C), the not-yet-open bit first where it ands ~D_0066C2DC with it
  * (0x0034EBAC), the bit before ~flags in the close test (0x0034EB24); the DIRECT part's start is taken with a
  * post-increment, which keeps the packet pointer's step after its store (0x0034ECD8).
- * Not matched yet (#1313): 15 lines of 302 differ (was 86): the new control block's stores (0x0034ED44), where ee-gcc
- * moves the link entry's 0x7F ahead (its store may alias D_0066C2C4's, which puts it on the longest path) and the
- * game keeps the source order; func_0034E468 and func_0034E100 differ there the same way. */
+ * The space found is a variable of its own, aligned into start: the game keeps the two in $a1 and $a0 (0x0034ED78),
+ * and the new control block's arm reads it back from D_0066C2C4, which puts the link pointer in $a3 and the block's
+ * end in $a2 as the game has them (0x0034ED44).
+ * Not matched yet (#1313): 9 lines of 302 differ (was 15): the link entry's 0x7F is still loaded first (the game
+ * loads it after two stores, 0x0034ED4C) and the space found isn't given the block's register. Its store may alias
+ * D_0066C2C4's (both RwUInt32), and a memory output dependence costs 1 in ee-gcc's priorities (the .sched dump's
+ * `prio` column with -fsched-verbose-9): the game's order fits a link store that doesn't alias D_0066C2C4, but an
+ * enum-typed command there loses func_0034DF88 (4 lines to 51); func_0034E468 and func_0034E100 differ there the
+ * same way. */
 RwBool func_0034E968(RwUInt32 flags, RwUInt32 count)
 {
+    RwUInt32 free;
     RwUInt32 start;
 
     count += 4;
@@ -961,7 +972,7 @@ RwBool func_0034E968(RwUInt32 flags, RwUInt32 count)
     }
 
     if (rwDMABufCtrlPtr < D_0066C2C8 - 2)
-        start = D_0066C2C4;
+        free = D_0066C2C4;
     else
     {
         RwUInt32 block = (D_0066C2C4 + 0x3F) & ~0x3F;
@@ -971,20 +982,20 @@ RwBool func_0034E968(RwUInt32 flags, RwUInt32 count)
             RwUInt32 *ctrl = rwDMABufCtrlPtr;
 
             ctrl[1] = block;
-            rwDMABufCtrlPtr = (RwUInt32 *)block;
             D_0066C2C8 = (RwUInt32 *)(block + 0x78);
+            rwDMABufCtrlPtr = (RwUInt32 *)block;
             ctrl[0] = 0x7F;
-            start = block + 0x80;
-            D_0066C2C4 = start;
+            D_0066C2C4 = block + 0x80;
+            free = D_0066C2C4;
         }
         else
-            start = 0;
+            free = 0;
     }
     if (flags)
         count++;
-    if (start)
+    if (free)
     {
-        start = (start + 0x7F) & ~0x7F;
+        start = (free + 0x7F) & ~0x7F;
         if (start + (count << 4) <= D_0066C2C0)
         {
             D_0066C2C4 = start + (count << 4);

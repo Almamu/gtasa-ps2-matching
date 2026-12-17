@@ -3266,10 +3266,12 @@ RwBool _rwSkyRasterLock(void *pixelsIn, void *rasterIn, RwInt32 accessMode)
 /* Twiddles a locked 8 bit texture's pixels back into the GS's PSMT8 order, four rows at a time (name invented).
  * The byte loop writes i + j out in both arms of the odd-row test, as the game adds it in each (0x00356360-0x00356438):
  * with one k = i + j before the test gcc reverses the loop and steps a pointer.
- * Not matched yet (#1487): 183 instructions as the game's, 82 lines differ (was 108). Left: loop.c's invariant motion:
- * the game reloads the raster's stride and pixels for each row copied (0x00356240) and keeps the height and width in
- * registers across the rows of blocks, where gcc hoists the stride and pixels out of both loops and not the height
- * (the `.loop` dump's "not desirable"). */
+ * The rows are copied out with the raster's pixels indexed in the copy loop: the stride and pixels are loaded after
+ * its entry test (0x00356240), where loop.c can't take a load that may trap any further out of the row loop. The
+ * block is written through a pointer set at the top of each row of blocks, which loop.c takes out of the loop
+ * (0x00356224); written as block[i + j], gcse hoists the address to the start of the rows of blocks, after a jump, and
+ * it stays in the loop. The height and width are hoisted as the game's only with -fmove-all-movables (this unit's
+ * flags, as the other sky2 units with loops have them): without it loop.c finds the outer loop too big to move them. */
 void func_003561F0(RwRaster *raster)
 {
     RwUInt8 rows[4][1024];
@@ -3278,13 +3280,12 @@ void func_003561F0(RwRaster *raster)
 
     for (y = 0; y < raster->height; y += 4)
     {
+        RwUInt8 *bytes = block;
+
         for (row = 0; row < 4; row++)
         {
-            RwUInt128 *src = (RwUInt128 *)(raster->cpPixels + (y + row) * raster->stride);
-            RwUInt128 *dst = (RwUInt128 *)rows[row];
-
             for (x = 0; x < raster->width; x += 16)
-                *dst++ = *src++;
+                *(RwUInt128 *)&rows[row][x] = *(RwUInt128 *)(raster->cpPixels + (y + row) * raster->stride + x);
         }
 
         for (x = 0; x < raster->width; x += 16)
@@ -3299,7 +3300,7 @@ void func_003561F0(RwRaster *raster)
                         index = SKYTWIDDLE8ROWS(i + j) ^ ((((i + j) & 1) << 5) | ((~(i + j) & 1) << 2));
                     else
                         index = SKYTWIDDLE8ROWS(i + j) ^ ((((i + j) & 1) << 5) | (((i + j) & 1) << 2));
-                    block[i + j] = rows[index >> 4][x + (index & 0xF)];
+                    bytes[i + j] = rows[index >> 4][x + (index & 0xF)];
                 }
             }
 
@@ -3316,11 +3317,12 @@ void func_003561F0(RwRaster *raster)
      (((i) & 0x40) >> 1))
 /* The byte of the four rows copied out that holds the nibble a block's index picks */
 #define SKYTWIDDLE4PIXEL(rows, x, index) (((RwUInt8 *)(rows))[((x) + ((index) & 0x1F) + (((index) >> 5) << 10)) >> 1])
+/* A byte's high or low nibble, in the low four bits */
+#define SKYNIBBLE(byte, high) ((high) ? (byte) >> 4 : (byte) & 0xF)
 
 /* Twiddles a locked 4 bit texture's pixels back into the GS's PSMT4 order, four rows at a time, a nibble at a time
- * (name invented). Not matched yet (#1487): first draft (231 instructions to the game's 236). Its byte loop counts
- * up as the game's does (unlike func_003561F0's here); left: the game reloads the raster's stride and pixels for each
- * row copied (0x00356520), where gcc hoists them out of the y loop. */
+ * (name invented). The copy and the block pointer as in func_003561F0. Each nibble is picked with one conditional
+ * expression, so the byte's address (and, for the high nibble, its old value) comes before the test (0x00356714). */
 void func_003564D0(RwRaster *raster)
 {
     RwUInt8 rows[4][512];
@@ -3329,13 +3331,12 @@ void func_003564D0(RwRaster *raster)
 
     for (y = 0; y < raster->height; y += 4)
     {
+        RwUInt8 *bytes = block;
+
         for (row = 0; row < 4; row++)
         {
-            RwUInt128 *src = (RwUInt128 *)(raster->cpPixels + (y + row) * raster->stride);
-            RwUInt128 *dst = (RwUInt128 *)rows[row];
-
             for (x = 0; x < raster->width >> 1; x += 16)
-                *dst++ = *src++;
+                *(RwUInt128 *)&rows[row][x] = *(RwUInt128 *)(raster->cpPixels + (y + row) * raster->stride + x);
         }
 
         for (x = 0; x < raster->width; x += 32)
@@ -3345,27 +3346,15 @@ void func_003564D0(RwRaster *raster)
                 for (j = 0; j < 32; j++)
                 {
                     RwInt32 index;
-                    RwUInt8 *dst;
 
                     if (y & 4)
                         index = SKYTWIDDLE4ROWS(i + j) ^ ((((i + j) & 1) << 6) | ((~(i + j) & 1) << 2));
                     else
                         index = SKYTWIDDLE4ROWS(i + j) ^ ((((i + j) & 1) << 6) | (((i + j) & 1) << 2));
-                    dst = &block[(i + j) >> 1];
                     if (j & 1)
-                    {
-                        if (index & 1)
-                            *dst |= SKYTWIDDLE4PIXEL(rows, x, index) & 0xF0;
-                        else
-                            *dst |= (SKYTWIDDLE4PIXEL(rows, x, index) & 0xF) << 4;
-                    }
+                        bytes[(i + j) >> 1] |= SKYNIBBLE(SKYTWIDDLE4PIXEL(rows, x, index), index & 1) << 4;
                     else
-                    {
-                        if (index & 1)
-                            *dst = SKYTWIDDLE4PIXEL(rows, x, index) >> 4;
-                        else
-                            *dst = SKYTWIDDLE4PIXEL(rows, x, index) & 0xF;
-                    }
+                        bytes[(i + j) >> 1] = SKYNIBBLE(SKYTWIDDLE4PIXEL(rows, x, index), index & 1);
                 }
             }
 
@@ -3381,10 +3370,7 @@ void func_003564D0(RwRaster *raster)
 /* Untwiddles a locked 8 bit texture's pixels out of the GS's PSMT8 order, four rows at a time (_rwSkyRasterLock's,
  * 0x003569B4; name invented): func_003561F0's inverse.
  * As in func_003561F0 the byte loop writes i + j out in both arms of the odd-row test (0x00355C5C, 0x00355CAC), which
- * keeps it counting j up as the game's does.
- * Not matched yet (#1487): 180 instructions to the game's 185, the same loops, 91 lines differ (was 116). Left: the
- * invariant motion of func_003561F0: the game keeps the width and height in $s5/$s4 and reloads the width for each
- * row of blocks (0x00355BB0), and the stride and pixels for each row copied back. */
+ * keeps it counting j up as the game's does, and the copy and the block pointer are written as there. */
 void func_00355B50(RwRaster *raster)
 {
     RwUInt8 rows[4][1024];
@@ -3393,6 +3379,8 @@ void func_00355B50(RwRaster *raster)
 
     for (y = 0; y < raster->height; y += 4)
     {
+        RwUInt8 *bytes = block;
+
         for (x = 0; x < raster->width; x += 16)
         {
             ((RwUInt128 *)block)[0] = ((RwUInt128 *)(raster->cpPixels + y * raster->stride + x * 2))[0];
@@ -3410,18 +3398,69 @@ void func_00355B50(RwRaster *raster)
                         index = SKYTWIDDLE8ROWS(i + j) ^ ((((i + j) & 1) << 5) | ((~(i + j) & 1) << 2));
                     else
                         index = SKYTWIDDLE8ROWS(i + j) ^ ((((i + j) & 1) << 5) | (((i + j) & 1) << 2));
-                    rows[index >> 4][x + (index & 0xF)] = block[i + j];
+                    rows[index >> 4][x + (index & 0xF)] = bytes[i + j];
                 }
             }
         }
 
         for (row = 0; row < 4; row++)
         {
-            RwUInt128 *dst = (RwUInt128 *)(raster->cpPixels + (y + row) * raster->stride);
-            RwUInt128 *src = (RwUInt128 *)rows[row];
-
             for (x = 0; x < raster->width; x += 16)
-                *dst++ = *src++;
+                *(RwUInt128 *)(raster->cpPixels + (y + row) * raster->stride + x) = *(RwUInt128 *)&rows[row][x];
+        }
+    }
+}
+
+/* Untwiddles a locked 4 bit texture's pixels out of the GS's PSMT4 order, four rows at a time, a nibble at a time
+ * (_rwSkyRasterLock's; name invented): func_003564D0's inverse. The rows are cleared a block at a time and each nibble
+ * ored in. */
+void func_00355E38(RwRaster *raster)
+{
+    RwUInt8 rows[4][512];
+    RwUInt8 block[64];
+    RwInt32 y, x, row, i, j;
+
+    for (y = 0; y < raster->height; y += 4)
+    {
+        RwUInt8 *bytes = block;
+
+        for (x = 0; x < raster->width; x += 32)
+        {
+            *(u_long *)&rows[0][x >> 1] = 0;
+            *(u_long *)&rows[0][(x >> 1) + 8] = 0;
+            *(u_long *)&rows[1][x >> 1] = 0;
+            *(u_long *)&rows[1][(x >> 1) + 8] = 0;
+            *(u_long *)&rows[2][x >> 1] = 0;
+            *(u_long *)&rows[2][(x >> 1) + 8] = 0;
+            *(u_long *)&rows[3][x >> 1] = 0;
+            *(u_long *)&rows[3][(x >> 1) + 8] = 0;
+            ((RwUInt128 *)block)[0] = ((RwUInt128 *)(raster->cpPixels + y * raster->stride + x))[0];
+            ((RwUInt128 *)block)[1] = ((RwUInt128 *)(raster->cpPixels + y * raster->stride + x))[1];
+            ((RwUInt128 *)block)[2] = ((RwUInt128 *)(raster->cpPixels + (y + 2) * raster->stride + x))[0];
+            ((RwUInt128 *)block)[3] = ((RwUInt128 *)(raster->cpPixels + (y + 2) * raster->stride + x))[1];
+
+            for (i = 0; i < 128; i += 32)
+            {
+                for (j = 0; j < 32; j++)
+                {
+                    RwInt32 index;
+
+                    if (y & 4)
+                        index = SKYTWIDDLE4ROWS(i + j) ^ ((((i + j) & 1) << 6) | ((~(i + j) & 1) << 2));
+                    else
+                        index = SKYTWIDDLE4ROWS(i + j) ^ ((((i + j) & 1) << 6) | (((i + j) & 1) << 2));
+                    if (index & 1)
+                        SKYTWIDDLE4PIXEL(rows, x, index) |= SKYNIBBLE(bytes[(i + j) >> 1], j & 1) << 4;
+                    else
+                        SKYTWIDDLE4PIXEL(rows, x, index) |= SKYNIBBLE(bytes[(i + j) >> 1], j & 1);
+                }
+            }
+        }
+
+        for (row = 0; row < 4; row++)
+        {
+            for (x = 0; x < raster->width >> 1; x += 16)
+                *(RwUInt128 *)(raster->cpPixels + (y + row) * raster->stride + x) = *(RwUInt128 *)&rows[row][x];
         }
     }
 }

@@ -1,6 +1,6 @@
 src: src/RenderWare/driver/sky2/basky.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs
+flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables
 matched:
 - D_00667A58
 - D_00667A78
@@ -18,6 +18,10 @@ matched:
 - _rwSkyV3dTransformVectors
 - func_0034FDF0
 - func_00351D58
+- func_00355B50
+- func_00355E38
+- func_003561F0
+- func_003564D0
 - func_00358908
 - skyTest_1
 constants:
