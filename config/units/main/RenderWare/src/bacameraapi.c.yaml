@@ -5,6 +5,7 @@ matched:
 - CameraBeginUpdate
 - CameraBuildParallelClipPlanes
 - CameraBuildParallelViewMatrix
+- CameraBuildPerspClipPlanes
 - CameraBuildPerspViewMatrix
 - CameraEndUpdate
 - CameraSync

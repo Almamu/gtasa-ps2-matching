@@ -317,6 +317,106 @@ RwCamera *RwCameraSetFarClipPlane(RwCamera *camera, RwReal farClip)
         (p)->closestZ = (RwUInt8)(1 + (*(const RwInt32 *)&(p)->plane.normal.z >> 31));                                 \
     }
 
+/* bacamera.c's (the PC's, which the PS2 never built), as the PS2 has it: the vectors declared in their stack order
+   (vTmp at 0($sp), vCOP at 0x40), the side planes' distances taking the corner first, as the parallel builder's do,
+   and one corner pointer per iteration, set for the near corner and then for the far one: a pointer set twice isn't
+   an induction variable, so the loop keeps the corners' offsets (0x0033C6C8) and reloads vCOP and vTmp, as the game
+   does */
+void CameraBuildPerspClipPlanes(RwCamera *camera)
+{
+    RwV3d vTmp, vTmp2, vRight, vUp, vCOP;
+    RwMatrix *cameraLTM = RwFrameGetLTMMacro(RwCameraGetFrame(camera));
+    RwReal recip;
+    RwReal scale;
+    RwInt32 i;
+    RwV3d *frustumVerts;
+    RwFrustumPlane *frustumPlanes;
+
+    frustumVerts = camera->frustumCorners;
+    frustumPlanes = camera->frustumPlanes;
+
+    scale = -camera->viewOffset.x;
+    RwV3dScale(&vCOP, &cameraLTM->right, scale);
+    RwV3dIncrementScaled(&vCOP, &cameraLTM->up, camera->viewOffset.y);
+
+    RwV3dScale(&vRight, &cameraLTM->right, camera->viewWindow.x);
+    RwV3dAdd(&vTmp, &cameraLTM->at, &vRight);
+    RwV3dScale(&vUp, &cameraLTM->up, camera->viewWindow.y);
+    RwV3dAdd(&vTmp, &vTmp, &vUp);
+
+    RwV3dScale(&vRight, &vRight, 2.0f);
+    RwV3dScale(&vUp, &vUp, 2.0f);
+
+    frustumVerts[0] = vTmp;
+    RwV3dSub(&vTmp, &vTmp, &vRight);
+    frustumVerts[1] = vTmp;
+    RwV3dSub(&vTmp, &vTmp, &vUp);
+    frustumVerts[2] = vTmp;
+    RwV3dAdd(&vTmp, &vTmp, &vRight);
+    frustumVerts[3] = vTmp;
+
+    for (i = 0; i < rwCAMERANUMFRUSTUMPLANECORNERS; i++)
+    {
+        RwV3d *target = &frustumVerts[i];
+
+        RwV3dSub(&vTmp, target, &vCOP);
+        RwV3dAdd(target, &vCOP, &cameraLTM->pos);
+        RwV3dIncrementScaled(target, &vTmp, camera->nearPlane);
+
+        target = &frustumVerts[i + rwCAMERANUMFRUSTUMPLANECORNERS];
+        RwV3dAdd(target, &vCOP, &cameraLTM->pos);
+        RwV3dIncrementScaled(target, &vTmp, camera->farPlane);
+    }
+
+    frustumPlanes[rwCAMERAFRUSTUMFAR].plane.normal = cameraLTM->at;
+    frustumPlanes[rwCAMERAFRUSTUMFAR].plane.distance = RwV3dDotProduct(&frustumVerts[4], &cameraLTM->at);
+    rwFrustumPlaneSetClosest(&frustumPlanes[rwCAMERAFRUSTUMFAR]);
+
+    RwV3dNegate(&frustumPlanes[rwCAMERAFRUSTUMNEAR].plane.normal, &frustumPlanes[rwCAMERAFRUSTUMFAR].plane.normal);
+    frustumPlanes[rwCAMERAFRUSTUMNEAR].plane.distance =
+        RwV3dDotProduct(&frustumVerts[0], &frustumPlanes[rwCAMERAFRUSTUMNEAR].plane.normal);
+    rwFrustumPlaneSetClosest(&frustumPlanes[rwCAMERAFRUSTUMNEAR]);
+
+    RwV3dSub(&vTmp, &frustumVerts[1], &frustumVerts[5]);
+    RwV3dSub(&vTmp2, &frustumVerts[6], &frustumVerts[5]);
+    RwV3dCrossProduct(&frustumPlanes[rwCAMERAFRUSTUMNEGRIGHT].plane.normal, &vTmp, &vTmp2);
+    _rwV3dNormalizeMacro(recip, &frustumPlanes[rwCAMERAFRUSTUMNEGRIGHT].plane.normal,
+                         &frustumPlanes[rwCAMERAFRUSTUMNEGRIGHT].plane.normal);
+    frustumPlanes[rwCAMERAFRUSTUMNEGRIGHT].plane.distance =
+        RwV3dDotProduct(&frustumVerts[1], &frustumPlanes[rwCAMERAFRUSTUMNEGRIGHT].plane.normal);
+    rwFrustumPlaneSetClosest(&frustumPlanes[rwCAMERAFRUSTUMNEGRIGHT]);
+
+    RwV3dSub(&vTmp2, &frustumVerts[4], &frustumVerts[5]);
+    RwV3dCrossProduct(&frustumPlanes[rwCAMERAFRUSTUMPOSUP].plane.normal, &vTmp2, &vTmp);
+    _rwV3dNormalizeMacro(recip, &frustumPlanes[rwCAMERAFRUSTUMPOSUP].plane.normal,
+                         &frustumPlanes[rwCAMERAFRUSTUMPOSUP].plane.normal);
+    frustumPlanes[rwCAMERAFRUSTUMPOSUP].plane.distance =
+        RwV3dDotProduct(&frustumVerts[1], &frustumPlanes[rwCAMERAFRUSTUMPOSUP].plane.normal);
+    rwFrustumPlaneSetClosest(&frustumPlanes[rwCAMERAFRUSTUMPOSUP]);
+
+    RwV3dSub(&vTmp, &frustumVerts[3], &frustumVerts[7]);
+    RwV3dSub(&vTmp2, &frustumVerts[4], &frustumVerts[7]);
+    RwV3dCrossProduct(&frustumPlanes[rwCAMERAFRUSTUMPOSRIGHT].plane.normal, &vTmp, &vTmp2);
+    _rwV3dNormalizeMacro(recip, &frustumPlanes[rwCAMERAFRUSTUMPOSRIGHT].plane.normal,
+                         &frustumPlanes[rwCAMERAFRUSTUMPOSRIGHT].plane.normal);
+    frustumPlanes[rwCAMERAFRUSTUMPOSRIGHT].plane.distance =
+        RwV3dDotProduct(&frustumVerts[3], &frustumPlanes[rwCAMERAFRUSTUMPOSRIGHT].plane.normal);
+    rwFrustumPlaneSetClosest(&frustumPlanes[rwCAMERAFRUSTUMPOSRIGHT]);
+
+    RwV3dSub(&vTmp2, &frustumVerts[6], &frustumVerts[7]);
+    RwV3dCrossProduct(&frustumPlanes[rwCAMERAFRUSTUMNEGUP].plane.normal, &vTmp2, &vTmp);
+    _rwV3dNormalizeMacro(recip, &frustumPlanes[rwCAMERAFRUSTUMNEGUP].plane.normal,
+                         &frustumPlanes[rwCAMERAFRUSTUMNEGUP].plane.normal);
+    frustumPlanes[rwCAMERAFRUSTUMNEGUP].plane.distance =
+        RwV3dDotProduct(&frustumVerts[3], &frustumPlanes[rwCAMERAFRUSTUMNEGUP].plane.normal);
+    rwFrustumPlaneSetClosest(&frustumPlanes[rwCAMERAFRUSTUMNEGUP]);
+}
+
+/* Not in the SDK's object, which has it inlined into CameraSync, as cl now does (early=101 at /d2inlS100).
+ * The text fits libGTASA's line table for its copy (inlined into CameraSync too, bacamera.cpp 368-451; r4f, 2026-11-25,
+ * #2291): each RwV3dScale/RwV3dIncrementScaled call is one row at column 5, so a macro (the SDK's: its DWARF has no
+
+
 /* bacamera.c's (the PC's, which the PS2 never built), with the PS2's arithmetic: the shear is (1 - plane) * offset
    and the negative corners -width + offset (0x0033CFEC), and the side planes' distances take the corner first
    (0x0033D260) */
