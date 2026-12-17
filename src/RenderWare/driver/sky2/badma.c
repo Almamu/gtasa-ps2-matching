@@ -62,7 +62,9 @@ extern RwUInt32 D_0066C2D8;
 extern RwUInt32 D_0066C2DC;
 extern RwUInt8 D_0066C2F1;
 extern RwUInt8 D_0066C27C;
-extern RwUInt8 D_0066C27D;
+/* The field the flip showed: written by the VSYNC handler, so volatile (the handler's odd-field arm keeps its store
+ * out of the branch's delay slot, 0x0034D7F0) */
+extern volatile RwUInt8 D_0066C27D;
 /* The double buffer a flip shows, with the display registers and DMA chains for each frame and field (skygraphics.cpp's
  * D_008299A0; member names its) */
 typedef struct SkyDisplayRegisters
@@ -377,9 +379,8 @@ RwInt32 rwDMAHandler(RwInt32 channel)
 
 /* The VSYNC handler: once the minimum count of VSYNCs is reached, a pending flip shows the new buffer for the
  * coming field and starts its packet on the GIF channel, or the next packet in the queue. Flagged handwritten by
- * spimdisasm for the `ei` of ExitHandler() only; the code is ee-gcc's. Not matched yet (#1313): 8 lines differ: the
- * game keeps the field bit as the 64-bit CSR read gives it (0x0034D710, no sign extension) and puts the frame's
- * reload in the odd-field branch's delay slot (0x0034D7F4). */
+ * spimdisasm for the `ei` of ExitHandler() only; the code is ee-gcc's. The field bit is kept in a byte: the CSR read's
+ * `andi` is the only narrowing (0x0034D710, no sign extension). */
 RwInt32 func_0034D688(RwInt32 cause)
 {
     RwUInt32 savedGP;
@@ -397,13 +398,13 @@ RwInt32 func_0034D688(RwInt32 cause)
     if (cause == INTC_VBLANK_S && _rwDMAFlipPending)
     {
         SkyFlipData *flip;
-        RwUInt32 odd;
+        RwUInt8 odd;
         RwUInt32 *pkt;
 
         _rwDMAFlipPending = FALSE;
         D_0066C2F1 = 1;
         flip = D_0066C2E4;
-        odd = (RwUInt32)((*GS_CSR >> 12) & 2);
+        odd = (*GS_CSR >> 12) & 2;
         if (odd)
             sceGsPutDispEnv(&flip->galleryDisplay[D_0066C280 & 1]);
         else

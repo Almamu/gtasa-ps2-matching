@@ -9,6 +9,7 @@ matched:
 - _rwDMAReqFlip
 - _rwDMAWaitQueue
 - _rwDMAYieldCallbackSet
+- func_0034D688
 - func_0034EE20
 - func_0034EF80
 - func_0034F3E0
