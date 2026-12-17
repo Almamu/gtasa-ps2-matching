@@ -147,7 +147,8 @@ void AddPS2SpriteRotated(const RwV3d &, RwReal, RwReal, RwReal, RwUInt32, RwUInt
 // in CTimeCycle::CalcColoursForPoint (0x00278DFC) but is dropped here (cpp_extensions on), `(int32)(uint32)` fixes
 // both, `(uint16)` leaves an andi. None of those reads like the original, so Clock.h keeps the plain sum. The dead
 // loads aren't unused locals, bare RwRasterGetWidth/Height statements, an empty inline's arguments or an empty `if`'s
-// test (none leave a load).
+// test, unused locals inside an inline or set from an inline's result, a local RwRect's members, values used only under
+// `if (0)` or after a return (none leave a load; a local struct keeps its stores too).
 // The PS2 inlines the shooting star's CoorsOffset * 1000.0f (0x002ED77C), deeper than Metrowerks' default
 #pragma push
 #pragma inline_depth(8)

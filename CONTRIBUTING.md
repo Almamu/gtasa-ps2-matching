@@ -249,6 +249,9 @@ moves a number:
   float *p) { return *p; }`) is likewise numbered inside the inline, before the caller's constant.
 - **A float constant operand of `*` or `+` is put first** when the source is parsed (`x * 256.0f` is `mul.s fd, const,
   x`), but not when it only becomes a constant through an inline's parameter (`Mul(x, 256.0f)` keeps x first).
+  Likewise a plain operand (a variable, a parameter or a load) is put ahead of a computed one: `(a * b) * c` and
+  `c * (a * b)` are both `mul.s fd, c, ab`, and with `float d = p - q;` written before, `ATan2(K * r * d, ...)` gives
+  `d` first whatever the order (CAutomobile::UpdateWheelMatrix, 0x150830, where the game has `K * r` first).
 - **The operand needing more registers is generated first**, so moving part of an expression into a local reorders
   it: in `g = (g & ~0xFFFF) | ((a | b | c) & 0xFFFF);` the right side is worked out first and g's load and the mask
   come after it; with `t = a | b | c;` ahead and `(t & 0xFFFF)` on the right, the left side is (PC_GrassRenderer.cpp's
@@ -277,8 +280,15 @@ moves a number:
 - **An integer sum `a * k + b` (k a constant, b a plain load) loads b first whatever the terms' order**; a cast of
   its own on the product (`(int32)(a * k) + b`) makes it work the product out first, but under `cpp_extensions on` a
   cast to the same type is dropped, and only one that changes it keeps the order (`(int32)(uint32)`, or `(uint16)`,
-  which adds an `andi`). Seen in CClock::GetMinutesSinceMidnight's copies (CClouds::Render, CTimeCycle::
-  CalcColoursForPoint), where the game has the hours' product before the minutes and no plausible source for it yet.
+  which adds an `andi`, or `(int32)(h * 60u)`). Seen in CClock::GetMinutesSinceMidnight's copies (CClouds::Render,
+  CTimeCycle::CalcColoursForPoint), where the game has the hours' product before the minutes and no plausible source
+  for it yet: reading the hours through `GetGameClockHours()` (or a local in the inline) loads them first but still
+  numbers the minutes ahead of the product; a local or an inline for the product splits the sum around the seconds.
+- **A constant passed to an inline is numbered after the other argument's load even as the first argument**:
+  `MultNorm(1.0f / 255.0f, p->x)` generates the load, then the constant (`mul.s` still takes the constant first), where
+  the product written at the call, `NormalizeMultErr(p->x * (1.0f / 255.0f))`, materialises the constant first. So a
+  lowest-bit-cleared product whose constant the game numbers first was written out (CTimeCycle::CalcColoursForPoint's
+  ambient scaling, 27a4bc).
 - **`if (f)` and `if (f != 0.0f)` differ for a float**: the comparison with the literal puts 0.0f first (`c.eq.s
   zero, f`, 0.0f numbered first), the plain test compares f first (CClouds::Render's rainbow test, 0x002ED334).
 

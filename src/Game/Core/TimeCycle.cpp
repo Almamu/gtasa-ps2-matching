@@ -478,10 +478,11 @@ float CTimeCycle::GetAmbientBlue_Obj()
 // declares and never uses: cl folds each product away and keeps the assignment, a member copied onto itself in memory,
 // which is what the original has there (docs/symptoms/2026-11-13-0504-a-member-copied-onto-itself-is-a-product-with-a-constant-one.md)
 // On the PS2 the ambient ones have their lowest bit cleared too (27a208) and the sky ones fold away entirely.
-// Not matched yet: register allocation in two places, the stored value's index and the clock's hours and minutes
-// (278df8: the game has the minutes in v1, this the index; CClouds::Render's comment has the casts that fix it) and
-// the six ambient truncations (27a3ec on: the game converts in f0 with the first MultNorm's 1.0f / 255.0f in f1, this
-// the other way round; the game materialises the constant again for each MultNorm, so it isn't a variable)
+// Not matched yet: register allocation in one place, the stored value's index and the clock's hours and minutes
+// (278df8: the game has the minutes in v1, this the index; CClouds::Render's comment has the casts that fix it).
+// The ambient colours' scaling to 0-1 is a product in this function cleared by NormalizeMultErr (27a4bc): 1.0f / 255.0f
+// is numbered ahead of each colour's load there, as a constant operand written here is, where MultNorm's parameter
+// numbers it after the load (and the six truncations before then take f1 for the first constant)
 void CTimeCycle::CalcColoursForPoint(CVector Coors, CColourSet *pResult)
 {
     // in this order: the PS2's registers for them (TimeInt2 f20 up to WInt2 f23, 2785a8)
@@ -805,12 +806,12 @@ void CTimeCycle::CalcColoursForPoint(CVector Coors, CColourSet *pResult)
     pResult->m_fAmbientRed_Obj = (Int32)pResult->m_fAmbientRed_Obj;
     pResult->m_fAmbientGreen_Obj = (Int32)pResult->m_fAmbientGreen_Obj;
     pResult->m_fAmbientBlue_Obj = (Int32)pResult->m_fAmbientBlue_Obj;
-    pResult->m_fAmbientRed = CMaths::MultNorm(1.0f / 255.0f, pResult->m_fAmbientRed);
-    pResult->m_fAmbientGreen = CMaths::MultNorm(1.0f / 255.0f, pResult->m_fAmbientGreen);
-    pResult->m_fAmbientBlue = CMaths::MultNorm(1.0f / 255.0f, pResult->m_fAmbientBlue);
-    pResult->m_fAmbientRed_Obj = CMaths::MultNorm(1.0f / 255.0f, pResult->m_fAmbientRed_Obj);
-    pResult->m_fAmbientGreen_Obj = CMaths::MultNorm(1.0f / 255.0f, pResult->m_fAmbientGreen_Obj);
-    pResult->m_fAmbientBlue_Obj = CMaths::MultNorm(1.0f / 255.0f, pResult->m_fAmbientBlue_Obj);
+    pResult->m_fAmbientRed = CMaths::NormalizeMultErr(pResult->m_fAmbientRed * (1.0f / 255.0f));
+    pResult->m_fAmbientGreen = CMaths::NormalizeMultErr(pResult->m_fAmbientGreen * (1.0f / 255.0f));
+    pResult->m_fAmbientBlue = CMaths::NormalizeMultErr(pResult->m_fAmbientBlue * (1.0f / 255.0f));
+    pResult->m_fAmbientRed_Obj = CMaths::NormalizeMultErr(pResult->m_fAmbientRed_Obj * (1.0f / 255.0f));
+    pResult->m_fAmbientGreen_Obj = CMaths::NormalizeMultErr(pResult->m_fAmbientGreen_Obj * (1.0f / 255.0f));
+    pResult->m_fAmbientBlue_Obj = CMaths::NormalizeMultErr(pResult->m_fAmbientBlue_Obj * (1.0f / 255.0f));
 
     CShadows::CalcPedShadowValues(m_VectorToSun[m_CurrentStoredValue], &m_fShadowFrontX[m_CurrentStoredValue],
                                   &m_fShadowFrontY[m_CurrentStoredValue], &m_fShadowSideX[m_CurrentStoredValue],

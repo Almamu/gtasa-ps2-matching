@@ -4637,7 +4637,9 @@ void CAutomobile::UpdateWheelMatrix(int32 nWheelIndex, int32 nOptionFlags)
         // the PS2 takes the height difference first and uses PLAYERCAR_WHEELTILT_MULT (0x1507F8)
         // Near miss (794/798): the game multiplies (-1.0f * fRhsWheel) by the height difference after the ATan2's x
         // (0x150830); here the difference is the left operand. The product as a local (before or after
-        // fHeightDiff), the ATan2's arguments as locals and every operand order don't give both
+        // fHeightDiff), the ATan2's arguments as locals and every operand order don't give both: Metrowerks puts a
+        // variable operand ahead of a computed one, and the difference written in the argument is worked out after
+        // the Abs
         float fHeightDiff = m_aWheelSuspensionHeights[nWheelNumber] - m_aWheelSuspensionHeights[nOppositeWheel];
         float fTiltAngle = CMaths::ATan2(fHeightDiff * fRhsWheel * PLAYERCAR_WHEELTILT_MULT, 2.0f * CMaths::Abs(posn.y));
         matrix.RotateY(fTiltAngle);
