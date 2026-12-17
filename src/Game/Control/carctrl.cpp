@@ -604,16 +604,21 @@ void CCarCtrl::GenerateRandomCars()
 //   location lists of Dir, DirF, NewDirX and NewDirY (Android's NewDirX/NewDirY form doesn't).
 // - pPlayer is the DWARF's unused local (749, no location, listed with FromNode/ToNode/Dir's no-location group, so a
 //   plain local, not a static) and Android's. Its TempVec (753, the same group) is the PS2's (below).
-// PS2 near miss (2026-12-15): 3794 of 4305 instructions (difflib, relocations and stack offsets masked), 3373 with
-// the stack offsets compared too. The PS2's frame (0x620) has TempVec, the DWARF's (753, see pPlayer above): the zero
-// move speed is copied through it (sp+0x1a8 to sp+0x488 to the vehicle, 1c3bdc). The CVector line's order gives the
-// PS2's stack places (ResultSpeed at sp+0x4b8, SetCoors at sp+0x4d8), Speed declared first its float registers
-// (Speed $f3, SpeedX $f2, 1c0984) and the zone switch's case order its compares (18, 19, 17 at 1c1198). Still to
-// find: the `bRequiredInside = true` arms (the PS2 copies a 1 from a0), the bools' registers ($s5/$s6, prologue) and
-// scheduling around the link offsets. (The nops around the speed's div.s, 1c09b4 and 1c09d0, are this code's too:
-// objdump -d prints runs of zero words as `...`; -z shows them.)
+// PS2 near miss (2026-12-17): 3865 of 4305 instructions (difflib, relocations masked; 3836 before the PS2's own
+// structure: the collision test's `Num == 0 && ...` with the delete-and-return as its else, the last block (1c4908);
+// Android's bPoliceChaseCreated flag tested before the mad-driver arms (1c4540); the police occupants' arm ahead of
+// the others; the removal range's quotient by 120.0f (div.s, 1c4084)). The calls and branches are now the game's.
+// The PS2's frame (0x620) has TempVec, the DWARF's (753, see pPlayer above): the zero move speed is copied through it
+// (sp+0x1a8 to sp+0x488 to the vehicle, 1c3bdc). The CVector line's order gives the PS2's stack places (ResultSpeed at
+// sp+0x4b8, SetCoors at sp+0x4d8), Speed declared first its float registers (Speed $f3, SpeedX $f2, 1c0984) and the
+// zone switch's case order its compares (18, 19, 17 at 1c1198). Still to find: the `bRequiredInside = true` arms of
+// the two `& 1` switches (the PS2 copies a 1 from a0, 1c0b28), the bools' registers ($s5/$s6, prologue) and the
+// scheduling of the link offsets' block (1c18c4-1c1b00). (The nops around the speed's div.s, 1c09b4 and 1c09d0, are
+// this code's too: objdump -d prints runs of zero words as `...`; -z shows them.)
 #pragma push
-#pragma inline_depth(8)
+// 6, not more: the inlined GetForward calls CMaths::Cos and Sin out of line (0x1c4740), their copies following this
+// function (as CreateConvoy's)
+#pragma inline_depth(6)
 void CCarCtrl::GenerateOneRandomCar()
 {
     float Fraction, Length, Interp, Length2;
@@ -1306,8 +1311,8 @@ void CCarCtrl::GenerateOneRandomCar()
                     else
                     {
                         Dist = (PlayerPos - pNewVehicle->GetPosition()).Magnitude2D();
-                        if (Dist > (CMaths::Max(pNewVehicle->ExtendedRemovalRange, CAR_REMOVAL_DIST) *
-                                    (1.0f / CAR_REMOVAL_DIST)) * CAR_REMOVAL_DIST_SMALL &&
+                        if (Dist > (CMaths::Max(pNewVehicle->ExtendedRemovalRange, CAR_REMOVAL_DIST) /
+                                    CAR_REMOVAL_DIST) * CAR_REMOVAL_DIST_SMALL &&
                             !bTopDown)
                         {
                             delete pNewVehicle;
@@ -1319,137 +1324,153 @@ void CCarCtrl::GenerateOneRandomCar()
                         pNewVehicle->GetPosition(),
                         CModelInfo::GetColModel(pNewVehicle->GetModelIndex()).GetBoundRadius(), true, &Num, 2,
                         NULL, false, true, true, false, false);
-                    if (Num != 0 || !(RelSpeed.x * RelCoors.x + RelSpeed.y * RelCoors.y < 0.0f))
+                    if (Num == 0 && RelSpeed.x * RelCoors.x + RelSpeed.y * RelCoors.y < 0.0f)
+                    {
+                        ((CVehicleModelInfo *)CModelInfo::GetModelInfo(pNewVehicle->GetModelIndex()))
+                            ->ChooseVehicleColour(pNewVehicle->m_colour1, pNewVehicle->m_colour2,
+                                                  pNewVehicle->m_colour3, pNewVehicle->m_colour4, 1);
+                        CWorld::Add(pNewVehicle);
+
+                        if (pNewVehicle->GetModelIndex() == MODEL_TRACTOR ||
+                            pNewVehicle->GetModelIndex() == MODEL_COMBINE ||
+                            pNewVehicle->GetVehicleType() == VEHICLE_TYPE_BMX)  // tractor, combine
+                        {
+                            pNewVehicle->AutoPilot.CruiseSpeed = pNewVehicle->AutoPilot.CruiseSpeed / 3;
+                        }
+                        if (CGameLogic::LaRiotsActiveHere())
+                        {
+                            pNewVehicle->m_nHealth = CGeneral::GetRandomNumber() % 1000;
+                        }
+                        if (CarRating == CARRATING_COPS)
+                        {
+                            LastTimeLawEnforcerCreated = CTimer::GetTimeInMilliseconds();
+                        }
+                        if (pNewVehicle->GetModelIndex() == MODEL_CADDY)
+                        {
+                            pNewVehicle->SetStatus(STATUS_PHYSICS);
+                            pNewVehicle->AutoPilot.DrivingMode = CAutoPilot::DRIVINGMODE_AVOIDCARS;
+                        }
+
+                        if (pNewVehicle->GetBaseVehicleType() == VEHICLE_TYPE_CAR)
+                        {
+                            switch (CarRating)
+                            {
+                            case CARRATING_NORMAL:
+                            case CARRATING_WORKER:
+                            case CARRATING_BIG:
+                            case CARRATING_TAXI:
+                            case CARRATING_COPS:
+                                if (CGeneral::GetRandomNumberInRange(0, CAR_RANDOM_DAMAGE_CHANCE) == 0)
+                                {
+                                    ((CAutomobile *)pNewVehicle)->SetRandomDamage(false);
+                                }
+                                break;
+                            case CARRATING_POORFAMILY:
+                            case CARRATING_GANG1:
+                            case CARRATING_GANG1 + 1:
+                            case CARRATING_GANG1 + 2:
+                            case CARRATING_GANG1 + 3:
+                            case CARRATING_GANG1 + 4:
+                            case CARRATING_GANG1 + 5:
+                            case CARRATING_GANG1 + 6:
+                            case CARRATING_GANG1 + 7:
+                            case CARRATING_GANG1 + 8:
+                            case CARRATING_GANG10:
+                                if (CGeneral::GetRandomNumberInRange(0, GANG_CAR_RANDOM_DAMAGE_CHANCE) == 0)
+                                {
+                                    ((CAutomobile *)pNewVehicle)->SetRandomDamage(true);
+                                }
+                                break;
+                            }
+                        }
+
+                        if (pNewVehicle->GetVehicleType() == VEHICLE_TYPE_BIKE &&
+                            pNewVehicle->AutoPilot.DrivingMode == CAutoPilot::DRIVINGMODE_STOPFORCARS)
+                        {
+                            pNewVehicle->SetStatus(STATUS_PHYSICS);
+                            pNewVehicle->AutoPilot.DrivingMode =
+                                CAutoPilot::DRIVINGMODE_AVOIDCARS_STOPFORPEDS_OBEYLIGHTS;
+                        }
+
+                        // Android's flag, tested before the mad-driver arms (the PS2's, 1c4540; PC chains those
+                        // arms onto the chase test)
+                        bool bPoliceChaseCreated = false;
+                        if (!bIsBoat && CarRating != CARRATING_COPS &&
+                            FindPlayerPed()->GetWantedLevel() == WANTED_CLEAN &&
+                            (CCheat::IsCheatActive(CCheat::MADDRIVERS_CHEAT) ||
+                             TimeNextMadDriverChaseCreated <= 0.0f) &&
+                            !bNoPoliceChasing && CreatePoliceChase(pNewVehicle, CarRating, FromNode))
+                        {
+                            if (CGameLogic::LaRiotsActiveHere())
+                                TimeNextMadDriverChaseCreated = CGeneral::GetRandomNumberInRange(
+                                    MAD_DRIVER_CHASE_RIOT_MIN_TIME, MAD_DRIVER_CHASE_RIOT_MAX_TIME);
+                            else
+                                TimeNextMadDriverChaseCreated = CGeneral::GetRandomNumberInRange(
+                                    MAD_DRIVER_CHASE_MIN_TIME, MAD_DRIVER_CHASE_MAX_TIME);
+                            bPoliceChaseCreated = true;
+                        }
+
+                        if (!bPoliceChaseCreated)
+                        {
+                            if (bMadDriver)
+                            {
+                                if ((pNewVehicle->GetModelIndex() == MODEL_FREEWAY ||
+                                     pNewVehicle->GetModelIndex() == MODEL_PCJ600 ||
+                                     pNewVehicle->GetModelIndex() == MODEL_FCR900 ||
+                                     pNewVehicle->GetModelIndex() == MODEL_NRG500 ||
+                                     pNewVehicle->GetModelIndex() == MODEL_BF400 ||
+                                     pNewVehicle->GetModelIndex() == MODEL_WAYFARER) &&
+                                    !gbLARiots && CGeneral::GetRandomNumberInRange(0, CONVOY_CHANCE) == 0 &&
+                                    CreateConvoy(pNewVehicle, CarRating))
+                                {
+                                    SetUpDriverAndPassengersForVehicle(pNewVehicle, CarRating, 1, true, false,
+                                                                       CAR_PASSENGERS_NO_LIMIT);
+                                }
+                                else
+                                {
+                                    SetUpDriverAndPassengersForVehicle(pNewVehicle, CarRating, 1, true, false,
+                                                                       CAR_PASSENGERS_NO_LIMIT);
+                                    pNewVehicle->SetStatus(STATUS_PHYSICS);
+                                    pNewVehicle->AutoPilot.DrivingMode = CAutoPilot::DRIVINGMODE_AVOIDCARS;
+                                    pNewVehicle->AutoPilot.CruiseSpeed += MAD_DRIVER_EXTRA_CRUISE_SPEED;
+                                    pNewVehicle->SetMoveSpeed(pNewVehicle->GetForward() *
+                                                              pNewVehicle->AutoPilot.CruiseSpeed *
+                                                              CRUISE_SPEED_TO_MOVE_SPEED);
+                                    if (CGameLogic::LaRiotsActiveHere() ||
+                                        CCheat::IsCheatActive(CCheat::MADDRIVERS_CHEAT))
+                                    {
+                                        if (pNewVehicle->pDriver)
+                                            pNewVehicle->pDriver->m_nPedFlags.bWantedByPolice = true;
+                                    }
+                                    pNewVehicle->m_nVehicleFlags.bMadDriver = true;
+                                }
+                            }
+                            else if (CarRating == CARRATING_COPS || CarRating == CARRATING_POLICEBOAT)
+                            {
+                                CCarAI::AddPoliceCarOccupants(pNewVehicle, false);
+                            }
+                            else
+                            {
+                                bCarIsBeingCreated = true;
+                                SetUpDriverAndPassengersForVehicle(pNewVehicle, CarRating, 0, false, false,
+                                                                   CAR_PASSENGERS_NO_LIMIT);
+                                bCarIsBeingCreated = false;
+                            }
+                        }
+
+                        if (CarRating == CARRATING_COPS || CarRating == CARRATING_POLICEBOAT)
+                        {
+                            pNewVehicle->ChangeLawEnforcerState(true);
+                        }
+                        CStreaming::PossiblyStreamCarOutAfterCreation(pNewVehicle->GetModelIndex());
+                        ((CVehicleModelInfo *)CModelInfo::GetModelInfo(pNewVehicle->GetModelIndex()))
+                            ->IncreaseNumTimesUsed();
+                    }
+                    else
                     {
                         delete pNewVehicle;
                         return;
                     }
-
-                    ((CVehicleModelInfo *)CModelInfo::GetModelInfo(pNewVehicle->GetModelIndex()))
-                        ->ChooseVehicleColour(pNewVehicle->m_colour1, pNewVehicle->m_colour2, pNewVehicle->m_colour3,
-                                              pNewVehicle->m_colour4, 1);
-                    CWorld::Add(pNewVehicle);
-
-                    if (pNewVehicle->GetModelIndex() == MODEL_TRACTOR || pNewVehicle->GetModelIndex() == MODEL_COMBINE ||
-                        pNewVehicle->GetVehicleType() == VEHICLE_TYPE_BMX)  // tractor, combine
-                    {
-                        pNewVehicle->AutoPilot.CruiseSpeed = pNewVehicle->AutoPilot.CruiseSpeed / 3;
-                    }
-                    if (CGameLogic::LaRiotsActiveHere())
-                    {
-                        pNewVehicle->m_nHealth = CGeneral::GetRandomNumber() % 1000;
-                    }
-                    if (CarRating == CARRATING_COPS)
-                    {
-                        LastTimeLawEnforcerCreated = CTimer::GetTimeInMilliseconds();
-                    }
-                    if (pNewVehicle->GetModelIndex() == MODEL_CADDY)
-                    {
-                        pNewVehicle->SetStatus(STATUS_PHYSICS);
-                        pNewVehicle->AutoPilot.DrivingMode = CAutoPilot::DRIVINGMODE_AVOIDCARS;
-                    }
-
-                    if (pNewVehicle->GetBaseVehicleType() == VEHICLE_TYPE_CAR)
-                    {
-                        switch (CarRating)
-                        {
-                        case CARRATING_NORMAL:
-                        case CARRATING_WORKER:
-                        case CARRATING_BIG:
-                        case CARRATING_TAXI:
-                        case CARRATING_COPS:
-                            if (CGeneral::GetRandomNumberInRange(0, CAR_RANDOM_DAMAGE_CHANCE) == 0)
-                            {
-                                ((CAutomobile *)pNewVehicle)->SetRandomDamage(false);
-                            }
-                            break;
-                        case CARRATING_POORFAMILY:
-                        case CARRATING_GANG1:
-                        case CARRATING_GANG1 + 1:
-                        case CARRATING_GANG1 + 2:
-                        case CARRATING_GANG1 + 3:
-                        case CARRATING_GANG1 + 4:
-                        case CARRATING_GANG1 + 5:
-                        case CARRATING_GANG1 + 6:
-                        case CARRATING_GANG1 + 7:
-                        case CARRATING_GANG1 + 8:
-                        case CARRATING_GANG10:
-                            if (CGeneral::GetRandomNumberInRange(0, GANG_CAR_RANDOM_DAMAGE_CHANCE) == 0)
-                            {
-                                ((CAutomobile *)pNewVehicle)->SetRandomDamage(true);
-                            }
-                            break;
-                        }
-                    }
-
-                    if (pNewVehicle->GetVehicleType() == VEHICLE_TYPE_BIKE &&
-                        pNewVehicle->AutoPilot.DrivingMode == CAutoPilot::DRIVINGMODE_STOPFORCARS)
-                    {
-                        pNewVehicle->SetStatus(STATUS_PHYSICS);
-                        pNewVehicle->AutoPilot.DrivingMode = CAutoPilot::DRIVINGMODE_AVOIDCARS_STOPFORPEDS_OBEYLIGHTS;
-                    }
-
-                    // RV (#3296): libGTASA's bPoliceChaseCreated (Android's flag, tested before the mad-driver arms)
-                    // gives other bytes here; PC chains those arms onto the chase test (rvn, 2026-11-21)
-                    if (!bIsBoat && CarRating != CARRATING_COPS &&
-                        FindPlayerPed()->GetWantedLevel() == WANTED_CLEAN &&
-                        (CCheat::IsCheatActive(CCheat::MADDRIVERS_CHEAT) || TimeNextMadDriverChaseCreated <= 0.0f) &&
-                        !bNoPoliceChasing && CreatePoliceChase(pNewVehicle, CarRating, FromNode))
-                    {
-                        if (CGameLogic::LaRiotsActiveHere())
-                            TimeNextMadDriverChaseCreated = CGeneral::GetRandomNumberInRange(
-                                MAD_DRIVER_CHASE_RIOT_MIN_TIME, MAD_DRIVER_CHASE_RIOT_MAX_TIME);
-                        else
-                            TimeNextMadDriverChaseCreated =
-                                CGeneral::GetRandomNumberInRange(MAD_DRIVER_CHASE_MIN_TIME, MAD_DRIVER_CHASE_MAX_TIME);
-                    }
-                    else if (bMadDriver)
-                    {
-                        if ((pNewVehicle->GetModelIndex() == MODEL_FREEWAY || pNewVehicle->GetModelIndex() == MODEL_PCJ600 ||
-                             pNewVehicle->GetModelIndex() == MODEL_FCR900 || pNewVehicle->GetModelIndex() == MODEL_NRG500 ||
-                             pNewVehicle->GetModelIndex() == MODEL_BF400 || pNewVehicle->GetModelIndex() == MODEL_WAYFARER) &&
-                            !gbLARiots && CGeneral::GetRandomNumberInRange(0, CONVOY_CHANCE) == 0 &&
-                            CreateConvoy(pNewVehicle, CarRating))
-                        {
-                            SetUpDriverAndPassengersForVehicle(pNewVehicle, CarRating, 1, true, false,
-                                                               CAR_PASSENGERS_NO_LIMIT);
-                        }
-                        else
-                        {
-                            SetUpDriverAndPassengersForVehicle(pNewVehicle, CarRating, 1, true, false,
-                                                               CAR_PASSENGERS_NO_LIMIT);
-                            pNewVehicle->SetStatus(STATUS_PHYSICS);
-                            pNewVehicle->AutoPilot.DrivingMode = CAutoPilot::DRIVINGMODE_AVOIDCARS;
-                            pNewVehicle->AutoPilot.CruiseSpeed += MAD_DRIVER_EXTRA_CRUISE_SPEED;
-                            pNewVehicle->SetMoveSpeed(pNewVehicle->GetForward() * pNewVehicle->AutoPilot.CruiseSpeed *
-                                                      CRUISE_SPEED_TO_MOVE_SPEED);
-                            if (CGameLogic::LaRiotsActiveHere() || CCheat::IsCheatActive(CCheat::MADDRIVERS_CHEAT))
-                            {
-                                if (pNewVehicle->pDriver)
-                                    pNewVehicle->pDriver->m_nPedFlags.bWantedByPolice = true;
-                            }
-                            pNewVehicle->m_nVehicleFlags.bMadDriver = true;
-                        }
-                    }
-                    else if (CarRating != CARRATING_COPS && CarRating != CARRATING_POLICEBOAT)
-                    {
-                        bCarIsBeingCreated = true;
-                        SetUpDriverAndPassengersForVehicle(pNewVehicle, CarRating, 0, false, false,
-                                                           CAR_PASSENGERS_NO_LIMIT);
-                        bCarIsBeingCreated = false;
-                    }
-                    else
-                    {
-                        CCarAI::AddPoliceCarOccupants(pNewVehicle, false);
-                    }
-
-                    if (CarRating == CARRATING_COPS || CarRating == CARRATING_POLICEBOAT)
-                    {
-                        pNewVehicle->ChangeLawEnforcerState(true);
-                    }
-                    CStreaming::PossiblyStreamCarOutAfterCreation(pNewVehicle->GetModelIndex());
-                    ((CVehicleModelInfo *)CModelInfo::GetModelInfo(pNewVehicle->GetModelIndex()))
-                        ->IncreaseNumTimesUsed();
                 }
             }
         }

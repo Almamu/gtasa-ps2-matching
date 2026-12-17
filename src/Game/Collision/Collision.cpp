@@ -1527,6 +1527,15 @@ bool CCollision::ProcessLineTriangle(const CColLine &line, const CollisionVector
         aQuads[3] = q;                                                                                                 \
     }
 
+// LOAD_COL_TRIANGLE_QUADS as a call of its own, TestSphereTriangle's: Metrowerks' auto-inliner counts a function's
+// statements before inlining (an inline call is one, a macro's block all of its own; over 15 and it isn't inlined), and
+// the game inlines TestSphereTriangle into SphereCastVersusVsPoly (128d44, 1299dc). Real name unknown
+inline void LoadColTriangleQuads(RwUInt128 *aQuads, const CollisionVector *aVectors, const CColTriangle &triangle,
+                                 const CColTrianglePlane &plane)
+{
+    LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, triangle, plane);
+}
+
 // Starts VU0's line-triangle microprogram (at 0x20) on the line and a triangle's quadwords: vf12 and vf13 the line,
 // vf14-vf17 the triangle. Real name unknown
 inline void StartLineTriangleTest(const CColLine &line, const RwUInt128 *pQuads)
@@ -1568,7 +1577,7 @@ bool CCollision::TestSphereTriangle(const CColSphere &sphere, const CollisionVec
 
     sphereQuad = CVuVector(sphere.m_vecCentre);
     sphereQuad.w = sphere.m_fRadius;
-    LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, triangle, plane);
+    LoadColTriangleQuads(aQuads, aVectors, triangle, plane);
     StartSphereTriangleTest(sphereQuad, aQuads);
     return LineTriangleTestResult() != 0;
 }
@@ -3630,11 +3639,14 @@ int32 CCollision::GetPrincipleAxis(CVector *pNormal)
 }
 
 // Android has three bools, b1, b0 and b2; the original keeps them in three adjacent bytes in index order (read
-// uninitialised when no case is taken), which an array gives
+// uninitialised when no case is taken), which an array gives. The game calls it out of line from SphereCastVersusVsPoly
+// (12910c, 129b70), so it's over the auto-inliner's 15 statements, which the axis local and the empty default make it
+// (same code). TODO(#1517): the original's exact statements aren't known; these two only give its size
 bool CCollision::PointInPoly(CVector *pP, CColTriangle *pPoly, CVector *pNormal, CVector *pV)
 {
     bool b[3];
-    switch (GetPrincipleAxis(pNormal))
+    int32 axis = GetPrincipleAxis(pNormal);
+    switch (axis)
     {
     case COLTRIANGLE_AXIS_POSY:
         b[0] = (pP->x - pV[0].x) * (pV[1].z - pV[0].z) - (pP->z - pV[0].z) * (pV[1].x - pV[0].x) <= 0.0f;
@@ -3650,6 +3662,8 @@ bool CCollision::PointInPoly(CVector *pP, CColTriangle *pPoly, CVector *pNormal,
         b[0] = (pP->x - pV[0].x) * (pV[1].y - pV[0].y) - (pP->y - pV[0].y) * (pV[1].x - pV[0].x) >= 0.0f;
         b[1] = (pP->x - pV[1].x) * (pV[2].y - pV[1].y) - (pP->y - pV[1].y) * (pV[2].x - pV[1].x) >= 0.0f;
         b[2] = (pP->x - pV[2].x) * (pV[0].y - pV[2].y) - (pP->y - pV[2].y) * (pV[0].x - pV[2].x) >= 0.0f;
+        break;
+    default:
         break;
     }
     return b[0] == b[1] && b[0] == b[2];
@@ -3725,15 +3739,14 @@ inline bool MovePointOntoPlane(CVector &point, const CVector &onPlane, const CVe
 // The PS2's: the triangle is skipped when see-through, and both spheres are tested against it on VU0 before the cast.
 // The sweep's start is then moved onto the plane, and when that misses the triangle the line from its closest point
 // back along the cast is tested against the start sphere. The camera's top cast also casts the start's bottom to the
-// end's top.
-// NONMATCHING (TODO(#169)): the game inlines TestSphereTriangle here (both vcallms 0x3a0) but calls PointInPoly
-// (12910c, 129b70) and, in the inlined ClosestPointOnLine, operator*(float, const CVector &) (129240) out of line
-// (as this file's inline_depth(6) gives). Metrowerks' auto-inliner does the opposite for the other two with this file's
-// settings: TestSphereTriangle's asm makes it too big for the default inline_max_auto_size (it goes in from 50;
-// ProcessColModels shows the same) and PointInPoly is small enough (up to 10 keeps it out). With all three
-// forced the frame and the code are 1037 words to the game's 1012 (88%): GetNormal's and GetNormalOffset's
-// decompression is still the header's (the game's has no sign extension of the shorts and multiplies the offset
-// by 1/128), and the edge tests' stack slots differ
+// end's top. The game inlines TestSphereTriangle here (both vcallms 0x3a0) but calls PointInPoly (12910c, 129b70) and,
+// in the inlined ClosestPointOnLine, operator*(float, const CVector &) (129240) out of line. The rest of the cast is
+// the first PointInPoly's miss arm: the return true after it is the function's last block (129b90).
+// NONMATCHING: 925 of the game's 1011 instructions (difflib, relocations masked; 466 before the structure above). The
+// game decompresses the plane's normal and the vertices with no sign extension of the shorts (lh, then mtc1: ours
+// copies each into DecompressNormalFloat's and DecompressTranslationFloat's parameter, dsll32/dsra32, as the game's
+// CShadows::CastShadowEntityXY does at 1190c4) and loads its two scales once, ahead of them (128d64); the edge tests'
+// stack slots differ
 bool CCollision::SphereCastVersusVsPoly(CColSphere *pA, CColSphere *pB, CColTriangle *pP, CColTrianglePlane *pPlane,
                                         CollisionVector *pVerts)
 {
@@ -3762,27 +3775,28 @@ bool CCollision::SphereCastVersusVsPoly(CColSphere *pA, CColSphere *pB, CColTria
     DecompressTranslationVector(V[1], pVerts[pP->m_nIndex2]);
     DecompressTranslationVector(V[2], pVerts[pP->m_nIndex3]);
 
-    if (PointInPoly(&pip, pP, &n, V))
-        return true;
+    if (!PointInPoly(&pip, pP, &n, V))
+    {
+        ClosestPointOnPoly(pP, V, &pip);
+        CColLine line(pip, pip - vel);
+        if (TestLineSphere(line, *pA))
+            return true;
+        if (TestSphereTriangle(*pB, pVerts, *pP, *pPlane))
+            return true;
 
-    ClosestPointOnPoly(pP, V, &pip);
-    CColLine line(pip, pip - vel);
-    if (TestLineSphere(line, *pA))
-        return true;
-    if (TestSphereTriangle(*pB, pVerts, *pP, *pPlane))
-        return true;
-
-    if (!gTopSphereCastTest)
+        if (gTopSphereCastTest)
+        {
+            CVector a = pA->m_vecCentre;
+            CVector b = pB->m_vecCentre;
+            a.z -= r;
+            b.z += r;
+            CVector v = b - a;
+            if (MovePointOntoPlane(a, V[0], n, v) && PointInPoly(&a, pP, &n, V))
+                return true;
+        }
         return false;
-
-    CVector a = pA->m_vecCentre;
-    CVector b = pB->m_vecCentre;
-    a.z -= r;
-    b.z += r;
-    CVector v = b - a;
-    if (MovePointOntoPlane(a, V[0], n, v) && PointInPoly(&a, pP, &n, V))
-        return true;
-    return false;
+    }
+    return true;
 }
 
 bool CCollision::SphereCastVsEntity(CColSphere *pA, CColSphere *pB, CEntity *pEntity)
