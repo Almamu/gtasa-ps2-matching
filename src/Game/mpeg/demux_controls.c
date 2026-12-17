@@ -104,7 +104,11 @@ static inline unsigned char *ringAddress(const MpegDemuxBits *bits, int bitOffse
 }
 
 /* Not matched yet (0x00898550): the original keeps anyFunction in $fp and rebuilds sceMpegCbStr's 6 for each callback,
- * where this keeps 6 in $s8 and spills anyFunction (a 16-byte bigger frame); the rest lines up. */
+ * where this keeps 6 in $s8 and spills anyFunction (a 16-byte bigger frame). Here loop.c hoists the 6 out of the
+ * packet loop and global-alloc ranks it above anyFunction; the game's 6 looks like the same hoisted value left without
+ * a register (rebuilt at each store), anyFunction having taken $fp first.
+ * The game also rereads bits->start and bits->end after cbData.header's store, which -fno-strict-aliasing gives, but
+ * that also cross-jumps the two callback blocks into one (and costs system_header.c two of its matches). */
 int sceMpegDemuxPssRing(sceMpeg *mp, unsigned char *pss, int pss_size, unsigned char *buf_top, int buf_size)
 {
     MpegDemuxBits bits;

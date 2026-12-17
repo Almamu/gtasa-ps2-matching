@@ -79,7 +79,10 @@ static inline u_long pictureFlags(MpegImage *image)
    the default gap.
    Not matched yet: libmpeg.a's output.o (the same code) rereads lastPts after __muldi3 and, after the counted PTS's
    store, state->mpeg and the field count; it keeps pts in its own register and doesn't fold showCount & 1's mask out
-   of the rounding. This one keeps them all. */
+   of the rounding. This one keeps them all. Compiled with -fno-strict-aliasing (output_frame.c's and raw8_output.c's
+   matched functions, output.o's too, match with it as well) the fieldCount and state->mpeg rereads after the
+   counted PTS's store appear, but the game also keeps state->mpeg in one register through the merge ($s4, reloaded
+   only on the counted path) and rereads lastPts after __muldi3, which that doesn't give. */
 void _dispRefImage(MpegDisplayState *state, MpegImage *image, int frame)
 {
     char message[256];

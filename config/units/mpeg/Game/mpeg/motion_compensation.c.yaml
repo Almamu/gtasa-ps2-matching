@@ -2,6 +2,10 @@ src: src/Game/mpeg/motion_compensation.c
 compiler: ee-gcc2.9-991111-01-dtls13010
 matched:
 - _dualPrimeVector
+- _getAllRefs
 - _motionComp0
 constants:
+  invalidBackwardMotionType: 0x0089D368
+  invalidFieldMotionType: 0x0089D348
+  invalidFrameMotionType: 0x0089D328
   invalidMotionType: 0x0089D388

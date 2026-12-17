@@ -120,9 +120,7 @@ void _dualPrimeVector(MpegMotionState *state, int vectors[2][2], int differentia
     }
 }
 
-/* queues the macroblock's predictions (ISO/IEC 13818-2 7.6): forward, then backward averaged with it
-   Not matched yet: libmpeg.a's mpc.o (the same code) keeps average in $s0 and the constant 1 in $s3, where this swaps
-   the two (and schedules the 1's loads differently); the rest lines up. */
+/* queues the macroblock's predictions (ISO/IEC 13818-2 7.6): forward, then backward averaged with it */
 void _getAllRefs(MpegMotionState *state, int pixelX, int pixelY, int flags, int motionType,
                  int vectors[2][2][2], int fieldSelect[2][2], int differential[2])
 {
@@ -130,6 +128,10 @@ void _getAllRefs(MpegMotionState *state, int pixelX, int pixelY, int flags, int 
     enum { FieldMotion = 1, FrameMotion = 2, Field16x8Motion = 2, DualPrimeMotion = 3 };
     enum { PictureP = 2 };
     int average = 0;
+    /* one variable for two things: _getRef0's field-prediction flag in a frame picture, and in a field picture
+       which frame's fields a prediction comes from (1: the frame being decoded, for a P picture's second field).
+       The game keeps it in one register ($s3), set to 1 on entry and again before the backward frame prediction */
+    int field = 1;
     int dualPrime[2][2];
 
     MpegMotionBuffer *buffer = &state->buffers[state->bufferIndex];
@@ -146,21 +148,21 @@ void _getAllRefs(MpegMotionState *state, int pixelX, int pixelY, int flags, int 
             else if (motionType == FieldMotion)
             {
                 _getRef0(state, state->forwardFrame, fieldSelect[0][0], 0, 0, 8, pixelX, pixelY,
-                         vectors[0][0][0], vectors[0][0][1] >> 1, 1, 0);
+                         vectors[0][0][0], vectors[0][0][1] >> 1, field, 0);
                 _getRef0(state, state->forwardFrame, fieldSelect[1][0], 1, 0, 8, pixelX, pixelY,
-                         vectors[1][0][0], vectors[1][0][1] >> 1, 1, 0);
+                         vectors[1][0][0], vectors[1][0][1] >> 1, field, 0);
             }
             else if (motionType == DualPrimeMotion)
             {
                 _dualPrimeVector(state, dualPrime, differential, vectors[0][0][0], vectors[0][0][1] >> 1);
                 _getRef0(state, state->forwardFrame, 0, 0, 0, 8, pixelX, pixelY,
-                         vectors[0][0][0], vectors[0][0][1] >> 1, 1, 0);
+                         vectors[0][0][0], vectors[0][0][1] >> 1, field, 0);
                 _getRef0(state, state->forwardFrame, 1, 0, 0, 8, pixelX, pixelY,
-                         dualPrime[0][0], dualPrime[0][1], 1, 1);
+                         dualPrime[0][0], dualPrime[0][1], field, 1);
                 _getRef0(state, state->forwardFrame, 1, 1, 0, 8, pixelX, pixelY,
-                         vectors[0][0][0], vectors[0][0][1] >> 1, 1, 0);
+                         vectors[0][0][0], vectors[0][0][1] >> 1, field, 0);
                 _getRef0(state, state->forwardFrame, 0, 1, 0, 8, pixelX, pixelY,
-                         dualPrime[1][0], dualPrime[1][1], 1, 1);
+                         dualPrime[1][0], dualPrime[1][1], field, 1);
             }
             else
             {
@@ -170,7 +172,6 @@ void _getAllRefs(MpegMotionState *state, int pixelX, int pixelY, int flags, int 
         else
         {
             int bottom = state->pictureStructure == SCE_MPEG_BOT_FIELD;
-            int sameFrame;
             MpegMotionImage *fields[2][2];
 
             fields[0][0] = state->forwardTopField;
@@ -179,35 +180,35 @@ void _getAllRefs(MpegMotionState *state, int pixelX, int pixelY, int flags, int 
             fields[1][1] = state->backwardBottomField;
 
             if (state->pictureCodingType == PictureP && state->secondField && bottom != fieldSelect[0][0])
-                sameFrame = 1;
+                field = 1;
             else
-                sameFrame = 0;
+                field = 0;
             if (motionType == FieldMotion || !(flags & MotionForward))
             {
-                _getRef0(state, fields[sameFrame][fieldSelect[0][0]], 0, 0, 0, 16, pixelX, pixelY,
+                _getRef0(state, fields[field][fieldSelect[0][0]], 0, 0, 0, 16, pixelX, pixelY,
                          vectors[0][0][0], vectors[0][0][1], 0, 0);
             }
             else if (motionType == Field16x8Motion)
             {
-                _getRef0(state, fields[sameFrame][fieldSelect[0][0]], 0, 0, 0, 8, pixelX, pixelY,
+                _getRef0(state, fields[field][fieldSelect[0][0]], 0, 0, 0, 8, pixelX, pixelY,
                          vectors[0][0][0], vectors[0][0][1], 0, 0);
                 if (state->pictureCodingType == PictureP && state->secondField && bottom != fieldSelect[1][0])
-                    sameFrame = 1;
+                    field = 1;
                 else
-                    sameFrame = 0;
-                _getRef0(state, fields[sameFrame][fieldSelect[1][0]], 0, 0, 8, 8, pixelX, pixelY,
+                    field = 0;
+                _getRef0(state, fields[field][fieldSelect[1][0]], 0, 0, 8, 8, pixelX, pixelY,
                          vectors[1][0][0], vectors[1][0][1], 0, 0);
             }
             else if (motionType == DualPrimeMotion)
             {
                 if (state->secondField)
-                    sameFrame = 1;
+                    field = 1;
                 else
-                    sameFrame = 0;
+                    field = 0;
                 _dualPrimeVector(state, dualPrime, differential, vectors[0][0][0], vectors[0][0][1]);
                 _getRef0(state, fields[0][bottom], 0, 0, 0, 16, pixelX, pixelY,
                          vectors[0][0][0], vectors[0][0][1], 0, 0);
-                _getRef0(state, fields[sameFrame][!bottom], 0, 0, 0, 16, pixelX, pixelY,
+                _getRef0(state, fields[field][!bottom], 0, 0, 0, 16, pixelX, pixelY,
                          dualPrime[0][0], dualPrime[0][1], 0, 1);
             }
             else
@@ -222,6 +223,7 @@ void _getAllRefs(MpegMotionState *state, int pixelX, int pixelY, int flags, int 
     {
         if (state->pictureStructure == SCE_MPEG_FRAME)
         {
+            field = 1;
             if (motionType == FrameMotion)
             {
                 _getRef0(state, state->backwardFrame, 0, 0, 0, 16, pixelX, pixelY,
@@ -230,9 +232,9 @@ void _getAllRefs(MpegMotionState *state, int pixelX, int pixelY, int flags, int 
             else
             {
                 _getRef0(state, state->backwardFrame, fieldSelect[0][1], 0, 0, 8, pixelX, pixelY,
-                         vectors[0][1][0], vectors[0][1][1] >> 1, 1, average);
+                         vectors[0][1][0], vectors[0][1][1] >> 1, field, average);
                 _getRef0(state, state->backwardFrame, fieldSelect[1][1], 1, 0, 8, pixelX, pixelY,
-                         vectors[1][1][0], vectors[1][1][1] >> 1, 1, average);
+                         vectors[1][1][0], vectors[1][1][1] >> 1, field, average);
             }
         }
         else
@@ -258,8 +260,10 @@ void _getAllRefs(MpegMotionState *state, int pixelX, int pixelY, int flags, int 
 }
 
 /* fills the buffer's next prediction: where its luma and chroma come from in the reference image
-   Not matched yet: the statements and their order line up with libmpeg.a's mpc.o (the same code), but its registers
-   don't (which arguments stay in $s registers, which go to the stack). */
+   Not matched yet: the statements, their order and the branch layout line up with the game's (the wrapping tests
+   written as the game's: the plain case second, so its two copies are cross-jumped into one; the chroma bottom
+   computed before the top in the direct case), but its registers and scheduling don't (which arguments stay in $s
+   registers, which go to the stack). */
 void _getRef0(MpegMotionState *state, MpegMotionImage *image, int fieldSelect, int destField, int offset,
               int rows, int pixelX, int pixelY, int mvx, int mvy, int fieldPicture, int average)
 {
@@ -288,28 +292,28 @@ void _getRef0(MpegMotionState *state, MpegMotionImage *image, int fieldSelect, i
     halfY = mvy & 1;
     if (halfY)
     {
-        if (y + (rows << fieldPicture) < 16)
-        {
-            luma->rows = rows;
-            luma->wrappedRows = 0;
-        }
-        else
+        if (y + (rows << fieldPicture) >= 16)
         {
             luma->rows = (16 >> fieldPicture) - (y >> fieldPicture) - 1;
             luma->wrappedRows = rows - luma->rows;
         }
-    }
-    else
-    {
-        if (y + (rows << fieldPicture) <= 16)
+        else
         {
             luma->rows = rows;
             luma->wrappedRows = 0;
         }
-        else
+    }
+    else
+    {
+        if (y + (rows << fieldPicture) > 16)
         {
             luma->rows = (16 >> fieldPicture) - (y >> fieldPicture);
             luma->wrappedRows = rows - luma->rows;
+        }
+        else
+        {
+            luma->rows = rows;
+            luma->wrappedRows = 0;
         }
     }
     if (!state->directReference)
@@ -344,43 +348,45 @@ void _getRef0(MpegMotionState *state, MpegMotionImage *image, int fieldSelect, i
     halfY = cmvy & 1;
     if (halfY)
     {
-        if (cy + (rows << fieldPicture) < 8)
-        {
-            chroma->rows = rows;
-            chroma->wrappedRows = 0;
-        }
-        else
+        if (cy + (rows << fieldPicture) >= 8)
         {
             chroma->rows = (8 >> fieldPicture) - (cy >> fieldPicture) - 1;
             chroma->wrappedRows = rows - chroma->rows;
         }
-    }
-    else
-    {
-        if (cy + (rows << fieldPicture) <= 8)
+        else
         {
             chroma->rows = rows;
             chroma->wrappedRows = 0;
         }
-        else
+    }
+    else
+    {
+        if (cy + (rows << fieldPicture) > 8)
         {
             chroma->rows = (8 >> fieldPicture) - (cy >> fieldPicture);
             chroma->wrappedRows = rows - chroma->rows;
+        }
+        else
+        {
+            chroma->rows = rows;
+            chroma->wrappedRows = 0;
         }
     }
     position = ((cmbX - mbX) * 2 + (cmbY - mbY)) * 384;
     if (!state->directReference)
     {
-        chroma->top = prediction + position + cy * 8 + 256;
-        chroma->bottom = prediction + position + cy * 8 + 1024;
+        chroma->top = prediction + position + (cy * 8 + 256);
+        chroma->bottom = prediction + position + (cy * 8 + 1024);
     }
     else
     {
-        if (position + cy * 8 + 256 <= 768)
-            chroma->top = left + position + cy * 8 + 256;
+        unsigned char *bottom = right + position + (cy * 8 + 256);
+        /* compared unsigned (sltiu at 0x88F6AC) */
+        if ((unsigned int)(position + (cy * 8 + 256)) <= 768)
+            chroma->top = left + position + (cy * 8 + 256);
         else
-            chroma->top = right + position + cy * 8 + 256 - 768;
-        chroma->bottom = right + position + cy * 8 + 256;
+            chroma->top = bottom - 768;
+        chroma->bottom = bottom;
     }
     chroma->height = 8 << fieldPicture;
 
