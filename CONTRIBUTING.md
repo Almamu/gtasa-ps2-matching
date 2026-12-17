@@ -106,9 +106,11 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   statements into an `inline` helper brings one under the limit (Collision.cpp's LoadColTriangleQuads and
   SphereTriangleTest, for TestSphereTriangle). A sweep (2026-12-17) found no unmatched Metrowerks function (main,
   MC.PM, INIT.PM) whose out-of-line calls differ from the game's any more.
-- For VU0 calls, use the compiler intrinsic `__I_c2(VCALLMS(addr))` as in Collision.cpp. Existing VU0
-  assembly can affect scheduling on either side of the block. When replacing it, verify the surrounding
-  instructions as well as the VU0 operation itself.
+- For VU0 calls, write the `vcallms` at the end of the asm that loads the microprogram's inputs, as Collision.cpp's
+  StartLineTriangleTest does: its block then gets the vcallms's 0x80 (below) but is still scheduled, which is what the
+  game's code shows. `__I_c2` emits the same instruction but sets no flag. Existing VU0 assembly can affect scheduling
+  on either side of the block. When replacing it, verify the surrounding instructions as well as the VU0 operation
+  itself.
 - Read disassembly with `objdump -dz`: without `-z`, runs of zero words (the nops Metrowerks pads after
   `div.s`/`sqrt.s`, which it schedules across blocks) print as `...` and look missing.
 - A gcc-style `asm volatile(...)` and Metrowerks' own `asm(...)`/`asm {}` emit the same instruction but don't
@@ -124,6 +126,9 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   invariant motion, wherever the statement sits. `asm(...)` without `volatile` and `asm {}` leave it on. So a game
   function with all its loops in the `b test` shape and its expressions recomputed may have one of these inlined
   (Population.cpp's AddPed: with the optimiser on it's 505 instructions where the game has 521).
+  Without it nothing carries a constant across blocks either, so a float constant the game keeps in a saved register
+  for later stores (`mtc1` once, then `swc1 $f21` where the source writes `x = 1.0e24f;`) was a variable in the
+  original (Collision.cpp's ProcessColModels, 124e5c).
 - In a function the IR optimiser skips, an asm volatile (gcc-style or `asm volatile {}`) can take common
   subexpressions and copy propagation away from the code after it well past its own block, through branches and
   calls: Collision.cpp's SphereCastVersusVsPoly, which inlines TestSphereTriangle, got every 1/4096 and 1/128
@@ -155,10 +160,15 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   0x4088 *including an asm volatile's 0x80*. Only asm-holding blocks and directive-made blocks take the state, so a
   noreorder stretch costs CSE only in blocks with asm in them, and a `.set reorder` gives the code after a volatile
   asm its CSE back. An asm volatile's new block is only started while the state has no 0x80, so inside a noreorder
-  stretch it starts none. The game's VU0 collision code shows such a stretch from a triangle's first vertex load to
-  the result read (Collision.cpp's LOAD_COL_TRIANGLE_QUADS and LineTriangleTestResult): the plane's `i * 8` worked out
-  again after the triangle's with no `andi` (the triangle's indices sit in the block before the stretch), empty
-  result-branch slots (the old `asm("nop")`s), and SphereCastVersusVsPoly's CSE back after its inlined test. Syntax:
+  stretch it starts none. One placement fits all of the game's VU0 collision code (Collision.cpp, 2026-12-17): each
+  asm that moves VU0's data is a `.set noreorder` ... `.set reorder` pair (a triangle's quadword loads,
+  LOAD_COL_TRIANGLE_QUADS; each result read, `cfc2.i` and the result moves), and the microprogram's start is plain asm
+  ending in its `vcallms`, with no directive. The signs: the plane's `i * 8` worked out again after the triangle's with
+  no `andi` (the loads' block), sp+0 worked out again in the start (the vcallms's 0x80) while that block is still
+  scheduled (an independent copy issued between a constant's `lui` and `mtc1`, ProcessVerticalLineTriangles 122800: a
+  noreorder block would keep them together), a result test's empty delay slot (IsStoredPolyStillValidVerticalLine's
+  old `asm("nop")`), and SphereCastVersusVsPoly's CSE back after its inlined test. Bracketing the start too, or
+  leaving the loads open until the result read, each breaks some of these functions. Syntax:
   in a gcc-style asm string a directive must come first (`".set noreorder\n\tlh ..."`); after a register operand
   Metrowerks reads `.set` as a VU field suffix and fails with "')' expected", so a closing `.set reorder` is an
   `asm(".set reorder");` of its own (or follows a `)`, with a trailing `\n`).
@@ -174,7 +184,7 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   at optimisation level 3 or more (the per-function snapshot 0x5a5c85) and isn't a generated thunk; otherwise only the
   copying one (0x4c73d0), and blocks with 0x4000 (a `.set noreorder` stretch) are left alone in either mode. Empty
   slots confined to VU0 code are the stretch, not this mode (ProcessColModels: 253 nops before the stretch was
-  modelled, 300 after, the game's 299).
+  modelled, 302 now, the game's 299).
 - Outside that mode, a conditional branch's slot (mwccps2.exe 0x4c7690) takes an instruction from the branch's own
   block if one can go; failing that, the branch target's first instruction, moved if the target has no other
   predecessor and otherwise copied (the branch then goes to target+4), except that a `lui` of an address isn't

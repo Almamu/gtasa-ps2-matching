@@ -1470,18 +1470,19 @@ bool CCollision::ProcessLineTriangle(const CColLine &line, const CollisionVector
 // How the VU0 code below is written. Metrowerks 3.0b52 keeps a per-function asm state: an asm volatile's first
 // instruction sets 0x80 in it, `.set noreorder` sets 0x4088 and `.set reorder` clears 0x4088 (0x80 included), each
 // directive starting a new basic block, and every block holding an asm instruction takes the state on. A block with
-// 0x80 gets no CSE, copy propagation or zero-extension elimination (lhu then andi 0xffff), and one with 0x4000 no
-// delay-slot filling; an asm holding vcallms or vcallmsr sets 0x80 on its own block. The game's VU0 code shows a
-// noreorder stretch from a triangle's vertex loads to VU0's result read: the plane's address worked out again after the
-// triangle's (1227b4, 123814), the result branches' delay slots left empty (1216c4, 121fac, 128d50), and the code
-// before the loads and after the read optimised. So the first vertex load opens it and the result reads close it; the
-// loads are otherwise plain asm, the vcallms is the compiler's own COP2 intrinsic __I_c2 (the instruction's low 25
-// bits, emitted as is and not treated as an asm) and only the result reads are volatile: with no volatile asm in a
-// function the loops get strength-reduced and rotated (pointer induction variables, a guard before the loop), which
-// the game's aren't. Metrowerks reads a '.' after a register operand as a VU field suffix, so `.set reorder` can't
-// follow `cfc2.i %0, $vi1` in one string and is an asm of its own.
-// TODO(#1519): the directives are where the game's code shows the stretch, not known to be where the original had them
-#define VCALLMS(addr) ((((addr) >> 3) << 6) | 0x38)
+// 0x80 gets no CSE, copy propagation or zero-extension elimination (lhu then andi 0xffff), one with 0x4000 no
+// delay-slot filling and one with 0x8 no scheduling; an asm holding vcallms or vcallmsr sets 0x80 on its own block.
+// One placement fits every VU0 collision function: each macro below that reads or writes VU0's data for the
+// microprograms is a `.set noreorder` ... `.set reorder` pair, and the microprogram's start is plain asm ending in its
+// vcallms. So a triangle's loads are a noreorder block of their own (the plane's address worked out again after the
+// triangle's, 1227b4, 123814); the start's block has the vcallms's 0x80 (sp+0 worked out again, 1270ac) but is
+// scheduled (ProcessVerticalLineTriangles' pLastTriangle copy between the 1/128's lui and mtc1, 122800, and
+// ProcessColModels' 1.0e24f's ori in the loop jump's delay slot, 1247f8); and a result read keeps its hit test's delay
+// slot empty (1234f0) and gives the code after it its CSE back (SphereCastVersusVsPoly, 128d60). Only the result reads
+// are volatile: with no volatile asm in a function the loops get strength-reduced and rotated (pointer induction
+// variables, a guard before the loop), which the game's aren't. Metrowerks reads a '.' after a register operand as a VU
+// field suffix, so `.set reorder` can't follow an operand in one string and is an asm of its own. The directives are
+// only ever written in asm, so this is the original's VU0 code as asm, not a stand-in for C
 
 // A triangle's three vertices and its plane loaded as VU0's integer quadwords (each 16 bits sign-extended to 32: the
 // vertices' w is the plane's x, unused) for its line-triangle microprogram. The vertices' addresses are worked out
@@ -1510,6 +1511,7 @@ bool CCollision::ProcessLineTriangle(const CColLine &line, const CollisionVector
             "pextlw $11, $11, $9\n\tpextlw %0, $11, $10"                                                               \
             : "=r"(q) : "r"(pPlane) : "$8", "$9", "$10", "$11");                                                       \
         aQuads[3] = q;                                                                                                 \
+        asm(".set reorder");                                                                                           \
     }
 #define LOAD_COL_QUADS(aQuads, aVectors, index1, index2, index3, plane)                                                \
     {                                                                                                                  \
@@ -1533,6 +1535,7 @@ bool CCollision::ProcessLineTriangle(const CColLine &line, const CollisionVector
             "pextlw $11, $11, $9\n\tpextlw %0, $11, $10"                                                               \
             : "=r"(q) : "r"(pPlane) : "$8", "$9", "$10", "$11");                                                       \
         aQuads[3] = q;                                                                                                 \
+        asm(".set reorder");                                                                                           \
     }
 
 // LOAD_COL_TRIANGLE_QUADS as a call of its own, TestSphereTriangle's: Metrowerks' auto-inliner counts a function's
@@ -1551,16 +1554,15 @@ inline void StartLineTriangleTest(const CColLine &line, const RwUInt128 *pQuads)
     const CVector *pStart = &line.m_vecStart;
     const CVector *pEnd = &line.m_vecEnd;
     asm("lqc2 $vf12, 0(%0)\n\tlqc2 $vf13, 0(%1)\n\tlqc2 $vf14, 0(%2)\n\tlqc2 $vf15, 16(%2)\n\t"
-        "lqc2 $vf16, 32(%2)\n\tlqc2 $vf17, 48(%2)"
+        "lqc2 $vf16, 32(%2)\n\tlqc2 $vf17, 48(%2)\n\tvcallms 0x20"
         : : "r"(pStart), "r"(pEnd), "r"(pQuads));
-    __I_c2(VCALLMS(0x20));
 }
 
 // Whether the line hit the last triangle started, once VU0 has finished with it (vi1). Real name unknown
 inline int32 LineTriangleTestResult()
 {
     int32 result;
-    asm volatile("cfc2.i %0, $vi1" : "=r"(result));
+    asm volatile(".set noreorder\n\tcfc2.i %0, $vi1" : "=r"(result));
     asm(".set reorder");
     return result;
 }
@@ -1571,13 +1573,12 @@ inline void StartSphereTriangleTest(const CVuVector &sphere, const RwUInt128 *pQ
 {
     const CVuVector *pSphere = &sphere;
     asm("lqc2 $vf12, 0(%0)\n\tlqc2 $vf14, 0(%1)\n\tlqc2 $vf15, 16(%1)\n\tlqc2 $vf16, 32(%1)\n\t"
-        "lqc2 $vf17, 48(%1)"
+        "lqc2 $vf17, 48(%1)\n\tvcallms 0x3a0"
         : : "r"(pSphere), "r"(pQuads));
-    __I_c2(VCALLMS(0x3a0));
 }
 
 // The PS2's (127090): VU0's sphere-triangle microprogram on the sphere's quadword and the triangle's, loaded as for the
-// line test. The centre's copies (VuVector.h's asm volatile) come before the noreorder stretch's loads, so this block
+// line test. The centre's copies (VuVector.h's asm volatile) come before the loads' noreorder block, so this block
 // has the first volatile asm's 0x80 and keeps the indices' andi (1270d0) and works out sp+0 twice (1270ac); the result
 // read's `.set reorder` gives SphereCastVersusVsPoly, which inlines this, its CSE back after it
 bool CCollision::TestSphereTriangle(const CColSphere &sphere, const CollisionVector *aVectors,
@@ -1595,7 +1596,7 @@ bool CCollision::TestSphereTriangle(const CColSphere &sphere, const CollisionVec
 
 // The PS2's triangle loop (121430), TestLineOfSight's from start up to end: each triangle is loaded while VU0 tests
 // the one before. The first one found starts the second loop on itself, which starts it again. Real name unknown.
-// The result tests leave each conditional branch's delay slot empty (1216c4, 121720): see the noreorder stretch above.
+// The result tests leave each conditional branch's delay slot empty (1216c4, 121720).
 bool CCollision::TestLineTriangles(const CColLine &line, CCollisionData *pColData, int32 start, int32 end,
                                    bool bSeeThroughStuff, bool bShootThroughStuff)
 {
@@ -1768,8 +1769,9 @@ inline bool StoreLineTriangleHit(const CColTriangle &triangle, CColPoint &colPoi
     CVuVector *pPoint = &point;
     CVuVector *pNormal = &normal;
     float *pRatio = &hitRatio;
-    // TODO(#278): Replace these VU0 result moves with C++ or intrinsics.
-    asm volatile("cfc2.i %0, $vi1\n\tsqc2 $vf1, 0(%1)\n\tsqc2 $vf2, 0(%2)\n\tqmfc2.ni $12, $vf3\n\tsw $12, 0(%3)"
+    // asm in the original too: the game's noreorder block opens at these moves (see LOAD_COL_TRIANGLE_QUADS)
+    asm volatile(".set noreorder\n\tcfc2.i %0, $vi1\n\tsqc2 $vf1, 0(%1)\n\tsqc2 $vf2, 0(%2)\n\tqmfc2.ni $12, $vf3\n\t"
+                 "sw $12, 0(%3)"
                  : "=r"(hit) : "r"(pPoint), "r"(pNormal), "r"(pRatio) : "$12", "memory");
     asm(".set reorder");
 
@@ -1915,8 +1917,8 @@ bool CCollision::ProcessLineOfSight(const CColLine &line, const CMatrix &mat, CC
 
 // The PS2's (1226f0): ProcessLineTriangles' loop with no surface checks, each hit also storing the triangle's vertices
 // in the poly for IsStoredPolyStillValidVerticalLine. Real name unknown. The plane's address is worked out again
-// (1227b4, 1228b4) inside the noreorder stretch (see LOAD_COL_TRIANGLE_QUADS). NONMATCHING (397 of 399): after the
-// first vcallms the game issues pLastTriangle's copy between the 1/128 constant's lui and mtc1 (122800), ours after both
+// (1227b4, 1228b4) in the loads' noreorder block, and the first start's block is scheduled (pLastTriangle's copy
+// between the 1/128's lui and mtc1, 122800): see LOAD_COL_TRIANGLE_QUADS
 void CCollision::ProcessVerticalLineTriangles(const CColLine &line, CCollisionData *pColData, int32 start, int32 end,
                                               CColPoint &colPoint, float &fCollisionRatio,
                                               CStoredCollPoly *pStoredPoly)
@@ -2191,7 +2193,8 @@ bool CCollision::ProcessVerticalLine(const CColLine &Line, const CMatrix &mat, C
 
 // The PS2's (123290): the poly's plane worked out as PC's is, its normal normalised and its offset put in the normal's
 // w for VU0's line-triangle microprogram (at 0x68), which also gives the intersection. A miss leaves the poly stored.
-// NONMATCHING: the line-triangle test's start and normal pointers are in a2/a1 the other way round (123470)
+// The result is read as the collision loops read theirs (see LOAD_COL_TRIANGLE_QUADS): its noreorder block leaves the
+// hit test's delay slot empty (1234f0)
 bool CCollision::IsStoredPolyStillValidVerticalLine(const CVector &vecStart, float zEnd, CColPoint &colPoint,
                                                     CStoredCollPoly *pStoredPoly)
 {
@@ -2243,23 +2246,16 @@ bool CCollision::IsStoredPolyStillValidVerticalLine(const CVector &vecStart, flo
             lqc2 vf16, 0(pV3)
             lqc2 vf17, 0(pNormal)
             vcallms 0x68
-            cfc2.i bHit, vi1
         }
     }
     {
         CVuVector *pInter = &vecInter;
         float *pRatio = &fRatio;
-        asm volatile
-        {
-            sqc2 vf1, 0(pInter)
-            sqc2 vf2, 0(pNormal)
-            qmfc2.ni t4, vf3
-            sw t4, 0(pRatio)
-        }
+        asm volatile(".set noreorder\n\tcfc2.i %0, $vi1\n\tsqc2 $vf1, 0(%1)\n\tsqc2 $vf2, 0(%2)\n\t"
+                     "qmfc2.ni $12, $vf3\n\tsw $12, 0(%3)"
+                     : "=r"(bHit) : "r"(pInter), "r"(pNormal), "r"(pRatio) : "$12", "memory");
+        asm(".set reorder");
     }
-    // TODO(#278): Reproduce this branch delay slot without inline assembly (the game's nop at 1234f0; without it the
-    // ratio's sw goes into the hit test's delay slot).
-    asm("nop");
     if (bHit)
     {
         colPoint.SetPosition(CVector(vecInter));
@@ -2271,7 +2267,7 @@ bool CCollision::IsStoredPolyStillValidVerticalLine(const CVector &vecStart, flo
 // The PS2's (123770), ProcessColModels' sphere-triangle loop: VU0's sphere-triangle microprogram (as in
 // TestSphereTriangle) on the triangles from start up to end, each loaded while VU0 tests the one before; each hit
 // writes the triangle's three vertex indices and its own index, up to max words. Returns the words written. Real name
-// unknown. The first plane's address is worked out again from start (123814) inside the noreorder stretch (see
+// unknown. The first plane's address is worked out again from start (123814) in the loads' noreorder block (see
 // LOAD_COL_TRIANGLE_QUADS), and n is cleared ahead of the loads (123798)
 int32 TestSphereTriangles(int32 *pOut, const CVuVector &sphere, const CollisionVector *aVectors,
                           const CColTriangle *aTriangles, const CColTrianglePlane *aPlanes, int32 start, int32 end,
@@ -2344,8 +2340,9 @@ inline bool StoreSphereTriangleHit(const CColSphere &sphere, CColPoint &colPoint
     CVuVector *pPoint = &point;
     CVuVector *pNormal = &normal;
     float *pDepth = &fDepth;
-    // TODO(#278): Replace these VU0 result moves with C++ or intrinsics.
-    asm volatile("cfc2.i %0, $vi1\n\tsqc2 $vf1, 0(%1)\n\tsqc2 $vf2, 0(%2)\n\tqmfc2.ni $12, $vf3\n\tsw $12, 0(%3)"
+    // asm in the original too: the game's noreorder block opens at these moves (see LOAD_COL_TRIANGLE_QUADS)
+    asm volatile(".set noreorder\n\tcfc2.i %0, $vi1\n\tsqc2 $vf1, 0(%1)\n\tsqc2 $vf2, 0(%2)\n\tqmfc2.ni $12, $vf3\n\t"
+                 "sw $12, 0(%3)"
                  : "=r"(hit) : "r"(pPoint), "r"(pNormal), "r"(pDepth) : "$12", "memory");
     asm(".set reorder");
 
@@ -2372,8 +2369,9 @@ inline bool StoreLineTriangleHitPoint(CColPoint &colPoint, float &ratio)
     CVuVector *pPoint = &point;
     CVuVector *pNormal = &normal;
     float *pRatio = &hitRatio;
-    // TODO(#278): Replace these VU0 result moves with C++ or intrinsics.
-    asm volatile("cfc2.i %0, $vi1\n\tsqc2 $vf1, 0(%1)\n\tsqc2 $vf2, 0(%2)\n\tqmfc2.ni $12, $vf3\n\tsw $12, 0(%3)"
+    // asm in the original too: the game's noreorder block opens at these moves (see LOAD_COL_TRIANGLE_QUADS)
+    asm volatile(".set noreorder\n\tcfc2.i %0, $vi1\n\tsqc2 $vf1, 0(%1)\n\tsqc2 $vf2, 0(%2)\n\tqmfc2.ni $12, $vf3\n\t"
+                 "sw $12, 0(%3)"
                  : "=r"(hit) : "r"(pPoint), "r"(pNormal), "r"(pRatio) : "$12", "memory");
     asm(".set reorder");
 
@@ -2429,11 +2427,9 @@ inline void TransformAlignedVector(CVuVector &out, const CMatrix &mat, const CVe
 
 // The PS2's (1239e0): Android's tests, with the spheres and lines transformed by TransformPoints into the scratchpad and
 // the triangles tested by VU0 (B's list made by TestSphereTriangles, A's by the same loop written out; each listed
-// triangle tested while the next one loads), so no ProcessSphereTriangle or ProcessLineTriangle. NONMATCHING: the game
-// compiled it in Metrowerks' no-move delay-slot mode (fall-through slots left empty, 123f20; its frame is 0x590 and it
-// keeps 1.0e24f in f21 for the disks' distance resets), which none of the known triggers gives here: an asm volatile
-// ending an if-arm or right after an early return doesn't change this function's mode. Apart from the delay slots the
-// code is the game's, but for register and stack slot choices
+// triangle tested while the next one loads), so no ProcessSphereTriangle or ProcessLineTriangle. NONMATCHING: register
+// and stack slot choices (ours spills one value more: a frame of 0x5a0 for the game's 0x590), the scheduling that
+// follows from them, and a few delay slots (302 nops for the game's 299)
 int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, const CMatrix &matB, CColModel &colModelB,
                                    CColPoint *aColPoints, CColPoint *aLineColPoints, float *aLineRatios,
                                    bool bReturnAllCollisions)
@@ -2725,8 +2721,10 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
                 bCollided = false;
                 CVuVector *pSphereA = &aSpheresA[i];
                 pSphere = &pColDataA->m_pDiskArray[i];
-                float fDistanceSqr = 1.0e24f;
-                float fCollisionDistSqr = 1.0e24f;
+                // a variable: the game keeps it in f21 for the resets below (124e5c, 125060, 125374). Name unknown
+                float fMaxDistanceSqr = 1.0e24f;
+                float fDistanceSqr = fMaxDistanceSqr;
+                float fCollisionDistSqr = fMaxDistanceSqr;
 
                 for (j = 0; j < nNoOfSphereIndicesB; j++)
                 {
@@ -2750,7 +2748,7 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
                             aLineColPoints[i].SetDepth(aColPoints[nNoOfCollisions].GetDepth());
                             aLineColPoints[i].SetDataA(pSphere->m_data);
                         }
-                        fDistanceSqr = 1.0e24f;
+                        fDistanceSqr = fMaxDistanceSqr;
                     }
                 }
 
@@ -2795,7 +2793,7 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
                             aColPoints[nNoOfCollisions].SetDataA(pSphere->m_data);
                         }
                     }
-                    fDistanceSqr = 1.0e24f;
+                    fDistanceSqr = fMaxDistanceSqr;
                 }
 
                 if (nNoOfTriangleIndicesB)
@@ -3752,7 +3750,7 @@ inline int32 MovePointOntoPlane(CVector &point, const CVector &onPlane, const CV
 // in the inlined ClosestPointOnLine, operator*(float, const CVector &) (129240) out of line. The rest of the cast is
 // the first PointInPoly's miss arm: the return true after it is the function's last block (129b90). Both inlined
 // TestSphereTriangle's result branches leave their delay slots empty and put the `return true` in the jump's (128d4c,
-// 1299e4), and the code after each has its CSE back: the VU0 code's noreorder stretch (see LOAD_COL_TRIANGLE_QUADS)
+// 1299e4), and the code after each has its CSE back: the result read's `.set reorder` (see LOAD_COL_TRIANGLE_QUADS)
 bool CCollision::SphereCastVersusVsPoly(CColSphere *pA, CColSphere *pB, CColTriangle *pP, CColTrianglePlane *pPlane,
                                         CollisionVector *pVerts)
 {
