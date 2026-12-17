@@ -176,6 +176,61 @@ A harness for trying these: compile a test file with the unit's flags (`wibo too
 mwccps2.exe -c -O4,p -pragma 'cpp_extensions on' -lang c++ -nostdinc -gccinc -Iinclude -Isrc -prefix ps2_prefix.h
 -o t.o t.cpp` with `MWCIncludes=.`) and read it with `objdump -dz -M no-aliases,gpr-names=o32`.
 
+## Metrowerks instruction scheduling
+
+When ours has the game's instructions in another order (two `mul.s` swapped, stores in another order), the cause is
+the scheduler's tie-break, and the fix is in the order code generation produces. mwccps2's list scheduler
+(Scheduler.c, with the R5900 model in MIPSSimulation.c) runs twice on every basic block of more than one instruction:
+once before register allocation (virtual registers; `li.s`/`li` still single macros, expanded into `lui`+`mtc1`/`ori`
+later) and once after it (physical registers, so reusing a register adds an ordering edge).
+
+1. **Dependences**, built from the block's last instruction up: a value's producer before its readers and the next
+   write; a register's readers before its next write; loads and stores in order unless they can't alias (two accesses
+   through the same pointer count as aliasing whatever their offsets: `o[1] = ...; o[0] = ...;` keeps that store
+   order); everything before a call and a call before everything after it. An edge's latency is the *earlier*
+   instruction's latency (for the anti and output edges too), 0 into a call or the block's final branch.
+2. **Latencies** (FUN_004c1ff0): `mul.s` 5, `add.s`/`sub.s` 4, `div.s`/`sqrt.s` 31, `rsqrt.s` 61, `cvt.*` 6, `c.*.s`
+   and `mtc1`/`mfc1` 2, `mult`/`mul` 4, `mfhi`/`mflo` 3, the R5900's `mula.s`/`madd.s`/`adda.s`/`msub.s` 1, `abs.s`,
+   `neg.s`, `mov.s`, integer ALU and `li.s` 1. An instruction's **height** is the longest latency path from it to the
+   end of the block (its own latency included).
+3. **Issue**: cycle by cycle, at most two instructions a cycle, each needing its unit free: the two integer pipes, the
+   load/store pipe, branch, and the FPU, which is modelled as unpipelined (an FPU instruction keeps it for its whole
+   latency, so FPU instructions go one at a time and their order is purely the tie-break below). `lwc1`, `swc1`,
+   `mtc1`, `mfc1` and `mov.s` count as FPU instructions too (the unit table maps COP1 loads/moves to the FPU class).
+4. **Choice** among the instructions ready this cycle (all predecessors issued, their latency elapsed, unit free): the
+   first one in the block's current order is the candidate, and a later one replaces it when, in turn,
+   - it is critical (cycle ≥ the block's longest height − its height) and the candidate isn't;
+   - it is the last unissued predecessor of more instructions;
+   - it has a greater height;
+   - (first pass only) it is of an earlier kind: instructions with no register result (stores, branches) before
+     ordinary ones, those with no register operand (constants) last.
+   Otherwise **the earlier instruction in code-generation order wins**: `o[0] = a * b; o[1] = c * d + e;` issues
+   `c * d` first (greater height), then `a * b` before the add (greater height again); written in the other order,
+   the add goes before `a * b` (its store is now the first store, so the add readies it).
+
+So two equal chains (a vector's x and y) come out in the order they were generated. The generation order:
+
+- **An operation's operands**: the one needing more registers first, otherwise left to right (as for colouring);
+  arguments of an out-of-line call left to right.
+- **An inline function's arguments**: those with side effects (a call, an assignment, an `asm volatile` such as
+  `CMaths::Abs`/`Sqrt`) are evaluated at the call, in order, before the body; the others are substituted into the
+  body and generated where it uses them. `CMaths::ATan2(y, 2.0f * CMaths::Abs(v))` generates the x argument (the Abs
+  and its product) before any of y; `inline float F(float a, float b) { return b - a; }` called as `F(x * y, z * w)`
+  generates `z * w` first.
+- **A common subexpression** (the same pure expression used twice, `vCar * alpha` in `B = F - vCar * alpha;
+  C = B - vCar * alpha;`) is computed once, early, and the copies are created in *reverse* order of their second
+  occurrences: `a = g[0] - v[0] * f; b = g[1] - v[1] * f; use(a - v[0] * f, b - v[1] * f);` computes `v[1] * f`
+  first, and `use(b - v[1] * f, a - v[0] * f)` computes `v[0] * f` first; the first occurrences' order doesn't count.
+- **A structure copied from an inline's temporary into memory** (`*o = CVector(...)`) computes its members last to
+  first (z, y, x) before storing them in order; constructing a local in registers (`CVector r(...)`, `CVector r =
+  CVector(...)`) computes them first to last.
+
+`#pragma schedule off` at the top of a test file shows the generation order (registers then differ, since
+allocation sees the unscheduled code). The latency and unit tables were read from mwccps2.exe (MIPSSimulation.c's
+functions at 0x4c1ff0-0x4c2f20, the selection at 0x4c4140); small leaf functions' schedules follow the rules above,
+but load latencies and the second pass's anti-dependences are only partly checked, so treat a prediction involving
+loads as a guide.
+
 ## VU microcode
 
 The VU microcode in main's data (77 DMA chains, `vu_XXXXXXXX` in `config/symbol_addrs.vu.txt`) is built from source
