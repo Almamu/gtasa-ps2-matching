@@ -687,9 +687,13 @@ void func_0034DF88(void *addr, RwUInt32 cmd)
 }
 
 /* Queues a VIF/GIF control entry pair. Draft: near-miss (12 lines): the last packet's entry as in func_0034DF88, the
- * new control block's stores (0x0034E284: both limits before the link entry) and the copy wait's nops, one more on
- * each side of the bc0f in the game (0x0034E164-0x0034E184: ee-as's short-loop padding, which goes by the loop's
- * address). */
+ * new control block's stores (0x0034E284: both limits before the link entry) and the copy wait's loop: six nops
+ * before the bc0f in the game (0x0034E164-0x0034E17C), five in every other copy of the wait. ee-as (2.9-ee-991111b)
+ * pads a backward branch's loop to five words before the branch, counting the bytes between the label and the
+ * branch; it never sees an address, and the whole unit assembled as one .text at any of 2100 offsets still gives
+ * five. Six is what a loop written with six words in it gives (`1: nop x6; bc0f 1b`: then the bytes and the
+ * alignment nop after the loop, 0x0034E184, match), so this function's wait was likely written out with its own
+ * nops rather than with _rwDMAWaitSPR. */
 void func_0034E100(RwUInt32 a, RwUInt32 b)
 {
     if ((RwUInt32)D_0066C270 | (RwUInt32)D_0066C274)
