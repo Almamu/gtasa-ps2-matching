@@ -426,26 +426,28 @@ extern RwMatrix *func_00334080(RwMatrix *dst, const RwMatrix *src);
 #define MatrixInvertGeneric func_00334080
 #endif
 
-static RwMatrix *MatrixInvertOrthoNormalized(RwMatrix *dst, const RwMatrix *src)
-{
-    dst->right.x = src->right.x;
-    dst->right.y = src->up.x;
-    dst->right.z = src->at.x;
-    dst->up.x = src->right.y;
-    dst->up.y = src->up.y;
-    dst->up.z = src->at.y;
-    dst->at.x = src->right.z;
-    dst->at.y = src->up.z;
-    dst->at.z = src->at.z;
-
-    dst->pos.x = -RwV3dDotProduct(&src->pos, &src->right);
-    dst->pos.y = -RwV3dDotProduct(&src->pos, &src->up);
-    dst->pos.z = -RwV3dDotProduct(&src->pos, &src->at);
-
-    rwMatrixSetFlags(dst, rwMATRIXTYPEORTHONORMAL);
-
-    return dst;
-}
+/* Statement-macro form (name reconstructed): its loop-weighted references give the transpose and dot products
+   the original floating registers when expanded inside rwMatrixInvertMacro (0x334C54-0x334CF4). */
+#define MatrixInvertOrthoNormalizedMacro(_dst, _src)                                                   \
+    MACRO_START                                                                                        \
+    {                                                                                                  \
+        (_dst)->right.x = (_src)->right.x;                                                             \
+        (_dst)->right.y = (_src)->up.x;                                                                \
+        (_dst)->right.z = (_src)->at.x;                                                                \
+        (_dst)->up.x = (_src)->right.y;                                                                \
+        (_dst)->up.y = (_src)->up.y;                                                                   \
+        (_dst)->up.z = (_src)->at.y;                                                                   \
+        (_dst)->at.x = (_src)->right.z;                                                                \
+        (_dst)->at.y = (_src)->up.z;                                                                   \
+        (_dst)->at.z = (_src)->at.z;                                                                   \
+                                                                                                       \
+        (_dst)->pos.x = -RwV3dDotProduct(&(_src)->pos, &(_src)->right);                                \
+        (_dst)->pos.y = -RwV3dDotProduct(&(_src)->pos, &(_src)->up);                                   \
+        (_dst)->pos.z = -RwV3dDotProduct(&(_src)->pos, &(_src)->at);                                   \
+                                                                                                       \
+        rwMatrixSetFlags((_dst), rwMATRIXTYPEORTHONORMAL);                                             \
+    }                                                                                                  \
+    MACRO_STOP
 
 static const RwMatrix *MatrixQueryRotateDegenerateUnitAxis(const RwMatrix *matrix, RwV3d *unitAxis)
 {
@@ -660,26 +662,31 @@ RwMatrix *RwMatrixRotateOneMinusCosineSine(RwMatrix *matrix, const RwV3d *unitAx
     return matrix;
 }
 
-/* Near-miss (56 of 93): the identity test masks the optimisations first, so the game's and of the masked flags with
-   them (0x334bd0) and its src kept in $a1 come out; but the game reads the flags ahead of the optimisations' word and
-   copies dst to $s0 first (0x334bb4), and the inlined MatrixInvertOrthoNormalized's floats get other registers
-   (0x334c54) */
+/* Name reconstructed. The statement macro keeps the flags load ahead of the optimisation lookup (0x334BB8)
+   and supplies the outer scope for the orthonormal fast path's nested statement macro. */
+#define rwMatrixInvertMacro(_dst, _src)                                                                \
+    MACRO_START                                                                                        \
+    {                                                                                                  \
+        RwInt32 flags = rwMatrixGetFlags(_src);                                                        \
+                                                                                                       \
+        if (flags & (RWMATRIXGLOBAL(matrixOptimizations) & rwMATRIXOPTIMIZE_IDENTITY))                 \
+        {                                                                                              \
+            RwMatrixCopy((_dst), (_src));                                                              \
+        }                                                                                              \
+        else if ((flags & rwMATRIXTYPEMASK) == rwMATRIXTYPEORTHONORMAL)                                \
+        {                                                                                              \
+            MatrixInvertOrthoNormalizedMacro((_dst), (_src));                                          \
+        }                                                                                              \
+        else                                                                                           \
+        {                                                                                              \
+            MatrixInvertGeneric((_dst), (_src));                                                       \
+        }                                                                                              \
+    }                                                                                                  \
+    MACRO_STOP
+
 RwMatrix *RwMatrixInvert(RwMatrix *dst, const RwMatrix *src)
 {
-    RwInt32 flags = rwMatrixGetFlags(src);
-
-    if ((RWMATRIXGLOBAL(matrixOptimizations) & rwMATRIXOPTIMIZE_IDENTITY) & flags)
-    {
-        RwMatrixCopy(dst, src);
-    }
-    else if ((flags & rwMATRIXTYPEMASK) == rwMATRIXTYPEORTHONORMAL)
-    {
-        MatrixInvertOrthoNormalized(dst, src);
-    }
-    else
-    {
-        MatrixInvertGeneric(dst, src);
-    }
+    rwMatrixInvertMacro(dst, src);
     return dst;
 }
 
