@@ -546,11 +546,8 @@ static inline void nVol(_rwPalQuantLeafNode *volume, _rwPalQuantOctNode *root, _
 /* Cuts set1 in two along the channel whose best cut leaves the least variance, if that's less than the whole box's,
    the other half going to set2. Its own function here (0x0034B250), with FindBestCut inlined into it four times; the
    name is Android's palquant's (invented for this version) */
-/* Draft, near-miss: the channel is chosen by a loop, fully unrolled: its end, &cutvar[4], is the cut array's address
-   the game keeps in a1 (0x0034B780). The game knows dir is 0 in the first test (0x0034B76C), where ours still works
-   out cutvar[dir]. Starting the loop at 1 gives the known index but a pointer to cutvar[1] for the others; the three
-   tests written out (`if (cutvar[1] < cutvar[dir]) dir = 1;` ...) give the game's tests (339/392, cutvar[3] compared
-   from $f20) but not the cut array's address in a1 */
+/* The unit's fast-math flag lets gcc fold the unrolled first iteration's self-comparison early enough to keep
+   dir == 0 for the next test (0x0034B76C). The loop's final address is reused as the cut-array base (0x0034B780). */
 RwBool nCut(_rwPalQuantOctNode *root, _rwPalQuantLeafNode *whole, _rwPalQuantRGBABox *set1, _rwPalQuantRGBABox *set2)
 {
     RwReal cutvar[4];
