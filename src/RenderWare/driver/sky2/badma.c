@@ -53,7 +53,8 @@ extern RwUInt32 D_0066C2B0;
 extern RwUInt32 D_0066C2B8;
 extern RwUInt32 D_0066C2BC;
 extern RwUInt32 D_0066C2C0;
-extern RwUInt32 D_0066C2C4;
+/* Byte cursor; queued integer commands do not alias its update (0x0034E0D0-0x0034E0DC). */
+extern RwUInt8 *D_0066C2C4;
 extern RwUInt32 *D_0066C2C8;
 /* The open packet's start, GIF part, VIF direct tag and type (0x1101 VIF, 0x102 GIF, the top bit a DIRECT open). */
 extern RwUInt128 *D_0066C2D0;
@@ -245,21 +246,20 @@ typedef union DMAControlWord
     }                                                                                                                  \
     MACRO_STOP
 
-/* Writes it once the copy out of the scratchpad is done. */
-#define _rwDMAWriteLastCtrl()                                                                                          \
-    MACRO_START                                                                                                        \
-    {                                                                                                                  \
-        if (D_0066C29C)                                                                                                \
-        {                                                                                                              \
-            _rwDMAWaitSPR();                                                                                           \
-            _rwDMAPutLastCtrl();                                                                                       \
-            D_0066C294 = NULL;                                                                                         \
-            D_0066C298 = NULL;                                                                                         \
-            D_0066C29C = 0;                                                                                            \
-            D_0066C2A0 = NULL;                                                                                         \
-        }                                                                                                              \
-    }                                                                                                                  \
-    MACRO_STOP
+/* Writes the last packet once its scratchpad copy completes. Inline helper, name invented:
+ * a surrounding statement-macro loop changes the control-entry registers at 0x0034F590. */
+static inline void _rwDMAWriteLastCtrl(void)
+{
+    if (D_0066C29C)
+    {
+        _rwDMAWaitSPR();
+        _rwDMAPutLastCtrl();
+        D_0066C294 = NULL;
+        D_0066C298 = NULL;
+        D_0066C29C = 0;
+        D_0066C2A0 = NULL;
+    }
+}
 
 /* The handlers run on the kernel's $gp: they switch to the driver's, saved by func_0034F3E0, and back. Copied with
  * `and`, which ee-gcc never emits for a register copy (it uses daddu), so the original's own inline assembly
@@ -645,7 +645,7 @@ void func_0034DD70(void)
     func_0034D8F8();
     _rwDMAWriteLastCtrl();
 
-    freeSpace = D_0066C2C0 - D_0066C2C4;
+    freeSpace = D_0066C2C0 - (RwUInt32)D_0066C2C4;
     do
     {
         busy = FALSE;
@@ -662,7 +662,7 @@ void func_0034DD70(void)
 
     rwDMACurrentBuf ^= 1;
     rwDMABufCtrlPtr = rwDMADmaBufs[rwDMACurrentBuf];
-    D_0066C2C4 = (RwUInt32)rwDMADmaBufs[rwDMACurrentBuf] + 0x80;
+    D_0066C2C4 = (RwUInt8 *)rwDMADmaBufs[rwDMACurrentBuf] + 0x80;
     D_0066C2C8 = (RwUInt32 *)((RwUInt32)rwDMADmaBufs[rwDMACurrentBuf] + 0x78);
     D_0066C2C0 = D_0066C2B8 = (RwUInt32)rwDMABufCtrlPtr + D_0066C2B0;
     D_0066C270 = NULL;
@@ -674,8 +674,7 @@ void func_0034DD70(void)
     EI();
 }
 
-/* Queues one control entry. Still unmatched (#1313): the last packet's control-entry write
- * (0x0034E02C, see _rwDMAPutLastCtrl) and the queue-pointer update (0x0034E0D0). */
+/* Queues one control entry, allocating a new control block when needed. */
 void func_0034DF88(void *addr, RwUInt32 cmd)
 {
     if ((RwUInt32)D_0066C270 | (RwUInt32)D_0066C274)
@@ -690,7 +689,7 @@ void func_0034DF88(void *addr, RwUInt32 cmd)
     }
     else
     {
-        RwUInt32 block = (D_0066C2C4 + 0x3F) & ~0x3F;
+        RwUInt32 block = ((RwUInt32)D_0066C2C4 + 0x3F) & ~0x3F;
 
         if (D_0066C2C0 < block + 0x80)
         {
@@ -704,7 +703,7 @@ void func_0034DF88(void *addr, RwUInt32 cmd)
             rwDMABufCtrlPtr[0] = 0x7F;
             rwDMABufCtrlPtr[1] = block;
             D_0066C2C8 = (RwUInt32 *)(block + 0x78);
-            D_0066C2C4 = block + 0x80;
+            D_0066C2C4 = (RwUInt8 *)(block + 0x80);
             rwDMABufCtrlPtr = (RwUInt32 *)block;
             rwDMABufCtrlPtr[0] = cmd;
             rwDMABufCtrlPtr[1] = (RwUInt32)addr;
@@ -713,8 +712,8 @@ void func_0034DF88(void *addr, RwUInt32 cmd)
     }
 }
 
-/* Queues a VIF/GIF control entry pair. Draft: near-miss (114 instructions to the game's 116, 22 lines): the last
- * packet's entry as in func_0034DF88, the new control block's stores (0x0034E284: both limits before the link entry,
+/* Queues a VIF/GIF control entry pair. Still unmatched (#1313): the new control block's stores
+ * (0x0034E284: both limits before the link entry,
  * the entries' stores ordered as func_0034E968's note works out) and the copy wait's loop: six nops
  * before the bc0f in the game (0x0034E164-0x0034E17C), five in every other copy of the wait. ee-as (2.9-ee-991111b)
  * pads a backward branch's loop to five words before the branch, counting the bytes between the label and the
@@ -738,7 +737,7 @@ void func_0034E100(RwUInt32 a, RwUInt32 b)
     }
     else
     {
-        RwUInt32 block = (D_0066C2C4 + 0x3F) & ~0x3F;
+        RwUInt32 block = ((RwUInt32)D_0066C2C4 + 0x3F) & ~0x3F;
 
         if (D_0066C2C0 < block + 0x80)
         {
@@ -759,7 +758,7 @@ void func_0034E100(RwUInt32 a, RwUInt32 b)
             D_0066C2C8 = (RwUInt32 *)(block + 0x78);
             rwDMABufCtrlPtr[0] = 0x7F;
             rwDMABufCtrlPtr[1] = block;
-            D_0066C2C4 = block + 0x80;
+            D_0066C2C4 = (RwUInt8 *)(block + 0x80);
             rwDMABufCtrlPtr = (RwUInt32 *)block;
         }
         rwDMABufCtrlPtr[0] = 0x1121;
@@ -858,7 +857,7 @@ RwBool func_0034E468(RwUInt32 count)
             {
                 if (used + (count << 4) > 0x2000)
                     _rwDMAKickSPR();
-                D_0066C2C4 = (RwUInt32)D_0066C290 + (count << 4) + (RwUInt32)D_0066C270 - (RwUInt32)D_0066C28C;
+                D_0066C2C4 = (RwUInt8 *)((RwUInt32)D_0066C290 + (count << 4) + (RwUInt32)D_0066C270 - (RwUInt32)D_0066C28C);
                 return TRUE;
             }
         }
@@ -884,7 +883,7 @@ RwBool func_0034E468(RwUInt32 count)
                 start = (((RwUInt32)D_0066C290 + 0xCF) & ~0x7F) - 0x10;
                 MAKE128(ltmp, 0L, ((u_long)start << 32) | 0x20000000);
                 *D_0066C274 = ltmp;
-                D_0066C2C4 = start + (count << 4);
+                D_0066C2C4 = (RwUInt8 *)(start + (count << 4));
                 D_0066C2DC = 0x102;
                 D_0066C290 = (RwUInt128 *)start;
                 D_0066C270 = D_0066C28C;
@@ -895,10 +894,10 @@ RwBool func_0034E468(RwUInt32 count)
     }
 
     if (rwDMABufCtrlPtr != D_0066C2C8)
-        free = D_0066C2C4;
+        free = (RwUInt32)D_0066C2C4;
     else
     {
-        RwUInt32 block = (D_0066C2C4 + 0x3F) & ~0x3F;
+        RwUInt32 block = ((RwUInt32)D_0066C2C4 + 0x3F) & ~0x3F;
 
         if (block + 0x80 < D_0066C2C0)
         {
@@ -908,8 +907,8 @@ RwBool func_0034E468(RwUInt32 count)
             D_0066C2C8 = (RwUInt32 *)(block + 0x78);
             rwDMABufCtrlPtr = (RwUInt32 *)block;
             ctrl[0] = 0x7F;
-            D_0066C2C4 = block + 0x80;
-            free = D_0066C2C4;
+            D_0066C2C4 = (RwUInt8 *)(block + 0x80);
+            free = (RwUInt32)D_0066C2C4;
         }
         else
             free = 0;
@@ -920,7 +919,7 @@ RwBool func_0034E468(RwUInt32 count)
         if (free + ((count - 1) << 4) <= D_0066C2C0)
         {
             start = free - 0x10;
-            D_0066C2C4 = start + (count << 4);
+            D_0066C2C4 = (RwUInt8 *)(start + (count << 4));
             D_0066C270 = D_0066C28C;
             D_0066C2DC = 0x102;
             D_0066C2D0 = (RwUInt128 *)start;
@@ -969,7 +968,7 @@ RwBool func_0034E968(RwUInt32 flags, RwUInt32 count)
             {
                 if (used + (count << 4) > 0x2000)
                     _rwDMAKickSPR();
-                D_0066C2C4 = (RwUInt32)D_0066C290 + (count << 4) + (RwUInt32)D_0066C270 - (RwUInt32)D_0066C28C;
+                D_0066C2C4 = (RwUInt8 *)((RwUInt32)D_0066C290 + (count << 4) + (RwUInt32)D_0066C270 - (RwUInt32)D_0066C28C);
                 if ((D_0066C2DC & 0x80000000) == flags)
                     return TRUE;
                 if (D_0066C2DC & 0x80000000 & ~flags)
@@ -992,10 +991,10 @@ RwBool func_0034E968(RwUInt32 flags, RwUInt32 count)
     }
 
     if (rwDMABufCtrlPtr < D_0066C2C8 - 2)
-        free = D_0066C2C4;
+        free = (RwUInt32)D_0066C2C4;
     else
     {
-        free = (D_0066C2C4 + 0x3F) & ~0x3F;
+        free = ((RwUInt32)D_0066C2C4 + 0x3F) & ~0x3F;
 
         if (free + 0x80 < D_0066C2C0)
         {
@@ -1005,8 +1004,8 @@ RwBool func_0034E968(RwUInt32 flags, RwUInt32 count)
             rwDMABufCtrlPtr = (RwUInt32 *)free;
             D_0066C2C8 = (RwUInt32 *)(free + 0x78);
             ctrl[0].word = 0x7F;
-            D_0066C2C4 = free + 0x80;
-            free = D_0066C2C4;
+            D_0066C2C4 = (RwUInt8 *)(free + 0x80);
+            free = (RwUInt32)D_0066C2C4;
         }
         else
             free = 0;
@@ -1018,7 +1017,7 @@ RwBool func_0034E968(RwUInt32 flags, RwUInt32 count)
         start = (free + 0x7F) & ~0x7F;
         if (start + (count << 4) <= D_0066C2C0)
         {
-            D_0066C2C4 = start + (count << 4);
+            D_0066C2C4 = (RwUInt8 *)(start + (count << 4));
             D_0066C270 = D_0066C28C;
             D_0066C2DC = 0x1101;
             D_0066C2D0 = (RwUInt128 *)start;
@@ -1070,14 +1069,14 @@ retry:
         align = 0x3F;
     size = (size + align) & ~align;
     top = (D_0066C2C0 & ~align) - size;
-    if (top > D_0066C2C4)
+    if (top > (RwUInt32)D_0066C2C4)
     {
         D_0066C2B8 = D_0066C2C0;
         D_0066C2C0 = top;
         return (void *)top;
     }
 
-    used = (D_0066C2C4 - (RwUInt32)D_0066C290 + 0x9F) & ~0x7F;
+    used = ((RwUInt32)D_0066C2C4 - (RwUInt32)D_0066C290 + 0x9F) & ~0x7F;
     if (D_0066C2B0 < size + 0x80 + used)
         return NULL;
     type = D_0066C2DC;
@@ -1182,7 +1181,7 @@ RwBool func_0034F3E0(void)
     return TRUE;
 }
 
-/* Still unmatched (#1313): the last packet's control-entry write (0x0034F5AC, see _rwDMAPutLastCtrl). */
+/* Closes the current packet and drains pending DMA work before removing the handlers. */
 void _rwDMAUnhook(void)
 {
     func_0034D8F8();
@@ -1243,7 +1242,7 @@ RwBool _rwDMAHook(void)
     rwDMABufCtrlPtr = (RwUInt32 *)buf;
     D_0066C270 = NULL;
     D_0066C2C8 = (RwUInt32 *)buf + 30;
-    D_0066C2C4 = (RwUInt32)(buf + 8);
+    D_0066C2C4 = (RwUInt8 *)(buf + 8);
     D_0066C2B8 = (RwUInt32)rwDMADmaBufs[1];
     D_0066C2C0 = (RwUInt32)rwDMADmaBufs[1];
     D_0066C274 = NULL;
@@ -1439,7 +1438,7 @@ retry:
         align = 0x3F;
     size = (size + align) & ~align;
     top = (D_0066C2C0 & ~align) - size;
-    if (top > D_0066C2C4)
+    if (top > (RwUInt32)D_0066C2C4)
     {
         D_0066C2B8 = D_0066C2C0;
         D_0066C2C0 = top;
