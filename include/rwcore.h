@@ -134,8 +134,8 @@ typedef struct _rwPalQuantRGBABox
 typedef struct RwPalQuant
 {
     _rwPalQuantRGBABox Mcube[RWPALQUANT_MAXCOLOR];
-    _rwPalQuantLeafNode Mvol[RWPALQUANT_MAXCOLOR];
-    RwReal Mvv[RWPALQUANT_MAXCOLOR];
+    RwReal Mvv[RWPALQUANT_MAXCOLOR]; /* 0x2000: variance array (0x0034BD78) */
+    _rwPalQuantLeafNode Mvol[RWPALQUANT_MAXCOLOR]; /* 0x2400: volumes (0x0034BCFC) */
     _rwPalQuantOctNode *root;
     RwFreeList *cubefreelist;
 } RwPalQuant;
