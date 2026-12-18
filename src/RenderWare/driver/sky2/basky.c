@@ -3792,61 +3792,58 @@ extern RwInt32 D_0066C328;
 /* The device's open (rwDEVICESYSTEMOPEN; name unknown): makes COP2 usable, builds the fog tables' packets (linear,
  * exponential and exponential squared, and one with no fog) and selects the default video mode (88) and the linear
  * fog.
- * Draft (131 of 188 instructions in place): the loop and the tail are the game's. Left: the registers of the
- * packets' header stores (the game has the linear table's address in $a0, 0x00357E68) and so the order the loop's
- * six table pointers are hoisted in (0x00357EF4). */
+ * Identical packet headers use chained assignments (inferred from 0x00357E7C-0x00357F3C); the final header's
+ * low half is a direct zero, while the other wide constants share the packet temporaries. */
 RwBool func_00357E08(void)
 {
     RwUInt128 ltmp;
     u_long tmp, tmp1;
-    RwUInt32 status;
+    RwUInt32 status, statusMask;
     RwInt32 i, j;
 
-    /* the Status register's CU2, COP2 (VU0 macro mode) usable: mfc0/mtc0, which gcc never emits and spimdisasm flags as
-     * handwritten (0x00357E48) */
-    __asm__ volatile("mfc0 %0, $12" : "=r"(status));
-    status |= 0x40000000;
-    __asm__ volatile("mtc0 %0, $12" : : "r"(status));
+    /* Enable COP2 (VU0 macro mode) through Status.CU2 (0x00357E4C-0x00357E58).
+     * TODO(#1537): replace this inferred assembly block with a verified SDK helper or intrinsic. ee-gcc 2.95 has
+     * no COP0 builtins; separate read/write blocks with a C OR exchange the status and mask registers. */
+    __asm__ volatile("mfc0 %0, $12\n\t"
+                     "lui %1, 0x4000\n\t"
+                     "or %0, %1, %0\n\t"
+                     "mtc0 %0, $12"
+                     : "=&r"(status), "=&r"(statusMask));
 
     tmp = 0xF000000DL;
     tmp1 = 0x0500000001000102L;
     MAKE128(ltmp, tmp1, tmp);
-    ((RwUInt128 *)&D_0082A450)[0] = ltmp;
-    ((RwUInt128 *)&D_0082A530)[0] = ltmp;
-    ((RwUInt128 *)&D_0082A610)[0] = ltmp;
-    ((RwUInt128 *)&D_0082A6F0)[0] = ltmp;
+    ((RwUInt128 *)&D_0082A450)[0] = ((RwUInt128 *)&D_0082A530)[0] =
+        ((RwUInt128 *)&D_0082A610)[0] = ((RwUInt128 *)&D_0082A6F0)[0] = ltmp;
 
     tmp = 0x3F3F3F3F20000000L;
     tmp1 = 0x71304001L;
     MAKE128(ltmp, tmp1, tmp);
-    ((RwUInt128 *)&D_0082A450)[1] = ltmp;
-    ((RwUInt128 *)&D_0082A530)[1] = ltmp;
-    ((RwUInt128 *)&D_0082A610)[1] = ltmp;
-    ((RwUInt128 *)&D_0082A6F0)[1] = ltmp;
+    ((RwUInt128 *)&D_0082A450)[1] = ((RwUInt128 *)&D_0082A530)[1] =
+        ((RwUInt128 *)&D_0082A610)[1] = ((RwUInt128 *)&D_0082A6F0)[1] = ltmp;
 
-    tmp = 0;
     tmp1 = 0x7130420200000000L;
-    MAKE128(ltmp, tmp1, tmp);
-    ((RwUInt128 *)&D_0082A450)[7] = ltmp;
-    ((RwUInt128 *)&D_0082A530)[7] = ltmp;
-    ((RwUInt128 *)&D_0082A610)[7] = ltmp;
-    ((RwUInt128 *)&D_0082A6F0)[7] = ltmp;
+    MAKE128(ltmp, tmp1, 0);
+    ((RwUInt128 *)&D_0082A450)[7] = ((RwUInt128 *)&D_0082A530)[7] =
+        ((RwUInt128 *)&D_0082A610)[7] = ((RwUInt128 *)&D_0082A6F0)[7] = ltmp;
 
+    /* The linear slope is rounded to four decimals (0x00663250); the squared exponential uses the
+     * product of two single-precision reciprocals (0x00663258). */
     for (i = 0, j = 95; i < 96; i++, j--)
     {
         if (!(j & 1))
         {
-            D_0082A450.even[j >> 1] = (RwInt32)(255.0f - (RwReal)i * (255.0f / 95.0f)) << 4;
+            D_0082A450.even[j >> 1] = (RwInt32)(255.0f - (RwReal)i * 2.6842f) << 4;
             D_0082A530.even[j >> 1] = (RwInt32)(255.0f / powf(256.0f, (RwReal)i * (1.0f / 95.0f))) << 4;
             D_0082A610.even[j >> 1] =
-                (RwInt32)(255.0f / powf(256.0f, (RwReal)i * ((RwReal)i * (1.0f / 9025.0f)))) << 4;
+                (RwInt32)(255.0f / powf(256.0f, (RwReal)i * ((RwReal)i * ((1.0f / 95.0f) * (1.0f / 95.0f))))) << 4;
         }
         else
         {
-            D_0082A450.odd[j >> 1] = (RwInt32)(255.0f - (RwReal)i * (255.0f / 95.0f)) << 4;
+            D_0082A450.odd[j >> 1] = (RwInt32)(255.0f - (RwReal)i * 2.6842f) << 4;
             D_0082A530.odd[j >> 1] = (RwInt32)(255.0f / powf(256.0f, (RwReal)i * (1.0f / 95.0f))) << 4;
             D_0082A610.odd[j >> 1] =
-                (RwInt32)(255.0f / powf(256.0f, (RwReal)i * ((RwReal)i * (1.0f / 9025.0f)))) << 4;
+                (RwInt32)(255.0f / powf(256.0f, (RwReal)i * ((RwReal)i * ((1.0f / 95.0f) * (1.0f / 95.0f))))) << 4;
         }
     }
 
