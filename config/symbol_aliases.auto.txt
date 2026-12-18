@@ -101,6 +101,7 @@ DebugCode__5CBikeFv = 0x0032FE10;
 RwImageMakeMask__FP7RwImage = 0x003405C0;
 RwImageApplyMask__FP7RwImagePC7RwImage = 0x003407E8;
 RwImageFindRasterFormat__FP7RwImageiPiN32 = 0x00342D00;
+DestroyGalleryRasters = 0x0035AB40;
 GetRasterTex0__FP8RwRasterPUiPUi = 0x003697E0;
 psInstallFileSystem__Fv = 0x0039B3D0;
 CreateNextSubTask__23CTaskComplexAvoidEntityFP4CPed = 0x0039B850;

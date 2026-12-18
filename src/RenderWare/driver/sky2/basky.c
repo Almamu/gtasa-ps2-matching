@@ -4549,20 +4549,9 @@ extern RwBool skyTexCacheCloseCache(void);
 extern void _rwSkyRasterInitiateStop(void);
 extern RwBool DestroyGalleryRasters(void);
 
-/* The device's system function (RwDevice's fpSystem, 0x00600E7C; named after the slot). The game's cases all leave
- * their result in $v1 for one move to $v0 at the end: one result variable, returned once.
- * Near-miss (230 of 232 instructions in place): the register request's result is set in the branch's delay slot in
- * the game, after the memory functions' store (0x00359B50), before it here. In sched2 both become ready after the
- * copy (the constant has an output dependence on its $v1 scratch, the store an anti one) and tie on everything
- * haifa-sched.c's rank_for_schedule compares (priority, the class of dependence on the insn just scheduled, the
- * number of insns depending on each), so the earlier in sched1's output goes first: sched1 sets the result before
- * the copy (it depends on nothing there), the store has to wait for it. In detail (the .sched2 dump): both depend
- * on the copy's second half, the constant by an output dependence on $v1, the store by an anti one; those cost 1
- * (insn_cost raises the target's lower cost to 1), so both are class 3, with one dependent each (the jump). In sched1 the constant only waits for the call (sched_analyze_1 makes a set of a pseudo that crosses no call
- * anti-dependent on the last call, "don't let it cross a call"), so it is ready with the copy at t = 2 and issued in
- * that cycle, while the store is only freed by the copy (the copy's BLKmode memory conflicts with every store) and
- * waits for t = 3. Whatever the statements' order, the game's needs the constant to depend on the store (a barrier
- * between them, say); not found yet. */
+/* The device's system function (RwDevice's fpSystem, 0x00600E7C; named after the slot).
+ * Cases share their result in $v1, moved to $v0 at the common return. Registration joins the same success exit
+ * as CLOSE, FOCUS and INITPIPELINE; their jump-table entries retain 0x00359BD8. */
 RwBool SkySystem(RwInt32 request, void *out, void *inOut, RwInt32 in)
 {
     RwBool result;
@@ -4636,9 +4625,11 @@ RwBool SkySystem(RwInt32 request, void *out, void *inOut, RwInt32 in)
 
         case rwDEVICESYSTEMREGISTER:
             *(RwDevice *)out = *_rwDeviceGetHandle();
-            D_0066C304 = inOut;
-            result = TRUE;
-            break;
+            /* TODO(#1561): this matching workaround prevents reorg from moving the publication into the delay
+             * slot. It copies TRUE from the shared success exit instead (0x00359B50). The original qualifier or
+             * publication helper is unproven; this does not establish interrupt or hardware semantics. */
+            *(void * volatile *)&D_0066C304 = inOut;
+            goto success;
 
         case rwDEVICESYSTEMOPEN:
             result = func_00357E08();
@@ -4675,6 +4666,7 @@ RwBool SkySystem(RwInt32 request, void *out, void *inOut, RwInt32 in)
         case rwDEVICESYSTEMCLOSE:
         case rwDEVICESYSTEMFOCUS:
         case rwDEVICESYSTEMINITPIPELINE:
+        success:
             result = TRUE;
             break;
 
