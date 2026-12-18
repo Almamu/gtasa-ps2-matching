@@ -49,7 +49,8 @@ def main() -> None:
     starts = sorted(game.starts)
     previous = {u["src"]: u.get("matched") or [] for u in build.units("main")}
     for obj in sorted((ROOT / "build/automatch").rglob("*.o")):
-        src = str(obj.relative_to(ROOT / "build/automatch")).rsplit(".cpp.", 1)[0] + ".cpp"
+        # auto-match caches <source>.<sanitized flags>.o; the flags tag contains no dots.
+        src = str(obj.relative_to(ROOT / "build/automatch")).rsplit(".", 2)[0]
         if wanted and src not in wanted:
             continue
         funcs, binding = am.functions(obj)
