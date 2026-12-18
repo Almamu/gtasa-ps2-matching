@@ -3149,23 +3149,9 @@ extern sceGsStoreImage D_0082A800; /* the read back's GS store image packet */
 
 /* rwSTANDARDRASTERLOCK (name inferred): a camera raster or camera texture is read back from GS memory; a texture's
  * pixels are those of the mip level asked for, untwiddled from the GS's 8 and 4 bit order unless locked raw.
- * TODO(#1121): near-miss (539/556 in place, the same flow). The unit's -fmove-all-movables gives the camera's
- * FRAME_1 masks (0x00356A50: the constants are hoisted and rematerialised by reload, so combine never folds the mask
- * and shift) and the store image's -1 in $fp (0x00356A34). The camera texture's extension is set where it's declared,
- * ahead of the don't-allocate test: its address goes in that test's delay slot and the return threads to an earlier
- * one (0x00356B48). The read flag is set ahead of the raw one, so accessMode dies in the raw flag's and the read flag
- * can take its $s0 (0x00356E50). SkyRasterMinMipSize takes the flags and format, not the extension: they're loaded
- * before its pointers are set up, so the flags' load comes ahead of &minHeight (0x00356EE4). A mip level's size and
- * its 0x50 bytes are added to the pixels in two statements: loop.c keeps the pixels in a register through the level
- * loop (load_mems), and with both adds on it (10 refs) global allocation gives it $a2 ahead of the width, height and
- * level counter, which then take $a3, $t0 and $t1 as in the game (0x00356FE8); one sum leaves it 6 refs. Left (552/556):
- * the raster's width stored ahead of its height (0x00357004: the height's store frees its register, so sched1 takes
- * it first; computing the stride first gives the game's order but makes the height's life one insn longer, and it
- * then ranks below the level counter i, 9090 to 9130), and the level counter's zero ahead of the read flag
- * (0x00356F00). Both are one difference: sched1 issues the read flag (insn 1358) before i = 0 (1676) by their input
- * order, every other rank being equal; combine puts i = 0 where the loop's entry test was (it folds `0 < mipLevel`
- * into the branch through the test's insn), which is after every statement before the loop, so no statement order
- * gives the game's; there i's life is two insns longer (length 48), which would also put it below the height. */
+ * The inferred mip traversal snapshots both dimensions before the access flags, then guards the do-while loop
+ * with mipLevel. This keeps the level counter's initialization before the width load (0x00356F80-0x00356F90).
+ * Compute the stride before publishing the level's dimensions (0x00356FF8-0x00357014). */
 RwBool _rwSkyRasterLock(void *pixelsIn, void *rasterIn, RwInt32 accessMode)
 {
     RwUInt8 **pixels = (RwUInt8 **)pixelsIn;
@@ -3255,24 +3241,29 @@ RwBool _rwSkyRasterLock(void *pixelsIn, void *rasterIn, RwInt32 accessMode)
             RwInt32 width, height;
 
             SkyRasterMinMipSize(ext->flags, (ext->lsb >> 20) & 0x3F, &minWidth, &minHeight);
-            readMode = accessMode & rwRASTERLOCKREAD;
             width = raster->width;
-            rawMode = accessMode & rwRASTERLOCKRAW;
             height = raster->height;
-            for (i = 0; i < mipLevel; i++)
+            i = 0;
+            readMode = accessMode & rwRASTERLOCKREAD;
+            rawMode = accessMode & rwRASTERLOCKRAW;
+            if (mipLevel)
             {
-                /* sic: a level narrower than the minimum is as high as the minimum width too */
-                RwInt32 levelWidth = (width < minWidth) ? minWidth : width;
-                RwInt32 levelHeight = (height < minHeight) ? minWidth : height;
+                do
+                {
+                    /* sic: a level narrower than the minimum is as high as the minimum width too */
+                    RwInt32 levelWidth = (width < minWidth) ? minWidth : width;
+                    RwInt32 levelHeight = (height < minHeight) ? minWidth : height;
 
-                raster->cpPixels += (((levelWidth * levelHeight * raster->depth) >> 3) + 15) & ~15;
-                raster->cpPixels += 0x50;
-                width >>= 1;
-                height >>= 1;
+                    raster->cpPixels += (((levelWidth * levelHeight * raster->depth) >> 3) + 15) & ~15;
+                    raster->cpPixels += 0x50;
+                    width >>= 1;
+                    height >>= 1;
+                    i++;
+                } while (i < mipLevel);
             }
+            raster->stride = (raster->depth * ((width < minWidth) ? minWidth : width)) >> 3;
             raster->width = width;
             raster->height = height;
-            raster->stride = (raster->depth * ((width < minWidth) ? minWidth : width)) >> 3;
         }
 
         if (readMode)
