@@ -661,9 +661,34 @@ void func_0034D8F8(void)
         rwDMAFlushPURefs();
 }
 
-/* Draft (near-miss): the game keeps DI's mask in $s0 for both loops (0x0034DE84, 0x0034DF54) and reads Status into $v0,
- * where DI() reads it into $v1 and sets the mask up again; the busy loop's start and the last control entry's stores
- * differ too. */
+/* The buffer swap's DI variant declares Status as an early-clobber output; the compiler keeps the mask
+ * across both calls and chooses $v0 for Status (0x0034DE90, 0x0034DF50). The DI()/EI() instructions require
+ * assembly. TODO(#1488): recover the original SDK helper; the other DI() sites still lack a declared clobber.
+ * These private helper names and statement-macro boundaries are inferred. */
+#define _rwDMADisableInterrupts() \
+    MACRO_START \
+    { \
+        RwUInt32 status; \
+        __asm__ volatile(".set push\n\t.set noreorder\n" \
+                         "1:\n\tdi\n\tsync.p\n\tmfc0 %0, $12\n\tand %0, %0, %1\n\tnop\n\tbnez %0, 1b\n\tnop\n" \
+                         ".set pop" : "=&r"(status) : "r"(0x00010000) : "memory"); \
+    } \
+    MACRO_STOP
+
+/* Start allocating in the current DMA buffer again. The statement boundary keeps the cache-invalidation
+ * range calculation after publication of the new cursors (0x0034DF24-0x0034DF38). */
+#define _rwDMAResetCurrentBuffer() \
+    MACRO_START \
+    { \
+        rwDMABufCtrlPtr = rwDMADmaBufs[rwDMACurrentBuf]; \
+        D_0066C2C8 = (RwUInt32 *)((RwUInt32)rwDMADmaBufs[rwDMACurrentBuf] + 0x78); \
+        D_0066C2C4 = (RwUInt8 *)rwDMADmaBufs[rwDMACurrentBuf] + 0x80; \
+        D_0066C2B8 = D_0066C2C0 = (RwUInt32)rwDMABufCtrlPtr + D_0066C2B0; \
+        D_0066C270 = NULL; \
+        D_0066C274 = NULL; \
+    } \
+    MACRO_STOP
+
 void func_0034DD70(void)
 {
     RwUInt32 freeSpace;
@@ -676,27 +701,23 @@ void func_0034DD70(void)
     do
     {
         busy = FALSE;
-        if (rwDMADispatchPtr != rwDMADispatchEnd || rwDMADispatching)
+        /* Poll shared queue bounds through volatile accesses while dispatch may advance. */
+        if (*(RwUInt32 *volatile *)&rwDMADispatchPtr != *(RwUInt32 *volatile *)&rwDMADispatchEnd || rwDMADispatching)
             busy = TRUE;
         if (rwDMAHYieldFunc)
             rwDMAHYieldFunc(busy, freeSpace);
     } while (busy);
 
-    DI();
+    _rwDMADisableInterrupts();
     rwDMADispatchPtr = rwDMADmaBufs[rwDMACurrentBuf];
     rwDMADispatchEnd = rwDMABufCtrlPtr;
     EI();
 
     rwDMACurrentBuf ^= 1;
-    rwDMABufCtrlPtr = rwDMADmaBufs[rwDMACurrentBuf];
-    D_0066C2C4 = (RwUInt8 *)rwDMADmaBufs[rwDMACurrentBuf] + 0x80;
-    D_0066C2C8 = (RwUInt32 *)((RwUInt32)rwDMADmaBufs[rwDMACurrentBuf] + 0x78);
-    D_0066C2C0 = D_0066C2B8 = (RwUInt32)rwDMABufCtrlPtr + D_0066C2B0;
-    D_0066C270 = NULL;
-    D_0066C274 = NULL;
+    _rwDMAResetCurrentBuffer();
     InvalidDCache(rwDMADmaBufs[rwDMACurrentBuf], (RwUInt8 *)rwDMADmaBufs[rwDMACurrentBuf] + D_0066C2B0 - 1);
 
-    DI();
+    _rwDMADisableInterrupts();
     rwDMAHandler(-1);
     EI();
 }
