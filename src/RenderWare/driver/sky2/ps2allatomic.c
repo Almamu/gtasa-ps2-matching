@@ -419,56 +419,69 @@ void func_00392248(const RwMatrix *matrix, RwReal scale, RwReal w)
 extern RwResEntry *RwResourcesAllocateResEntry(void *owner, RwResEntry **ownerRef, RwInt32 size,
                                                RwResEntryDestroyNotify destroyNotify);
 
-/* The default resource entry allocation (RpMeshPS2AllResEntryAlloc?): a world sector's instance data belongs to
- * the sector and an atomic's to the atomic when it morphs, otherwise to its geometry; natively instanced worlds and
- * geometries take theirs from the heap instead of the resource arena. Name invented. Near-miss: the game keeps the
- * entry reference in $s1 and the size in $s2, lays both heap allocations out before the atomic's tests and shares one
- * call of the resource arena's allocation (0x00392658-0x0039274C); the source's shape isn't found yet. The layout is
- * loop.c's exit-block move: the geometry's heap block, inside a do-while(0) and ending in a jump out of it, goes back
- * to the barrier after the world's (both labels aligned, 0x00392660 and 0x00392718), and the world's own resource
- * arena call is cross-jumped into the shared one at its jal (0x00392724). A world arm `if (native) heap else
- * allocate` with the geometry arm as `do { if (!fastMorphing) { geometry; if (native) { heap; return } } allocate }
- * while (0)` and one final `return *repEntry` gets the registers and both ends (38/62), but not the move. */
+/* Native instances use the heap, while ordinary instances use the resource arena. The allocation macros' names
+ * are invented. The separate sector and atomic statement macros are inferred from the callback's saved registers
+ * and exit-block layout (0x00392658-0x0039274C): gcc moves the geometry's native allocation ahead of its tests and
+ * shares the resource-arena calls. Publish the entry after initializing it; the resEntry->ownerRef member store is
+ * scheduled into the exit branch's delay slot (0x003926F0).
+ * The atomic macro updates its owner argument to the geometry when fast morphing is disabled. */
+#define SkyPS2AllSectorResEntryAllocMacro(_owner, _repEntry, _size, _destroyNotify)                               \
+    MACRO_START                                                                                                   \
+    {                                                                                                             \
+        if (((RpWorld *)RWSRCGLOBAL(curWorld))->flags & rpWORLDNATIVEINSTANCE)                                    \
+        {                                                                                                         \
+            RwResEntry *resEntry = RwMalloc(sizeof(RwResEntry) + (_size), 0x3050D);                               \
+                                                                                                                  \
+            resEntry->destroyNotify = (_destroyNotify);                                                           \
+            resEntry->owner = (_owner);                                                                           \
+            resEntry->size = (_size);                                                                             \
+            resEntry->link.next = NULL;                                                                           \
+            resEntry->link.prev = NULL;                                                                           \
+            resEntry->ownerRef = (_repEntry);                                                                     \
+            *(_repEntry) = resEntry;                                                                              \
+        }                                                                                                         \
+        else                                                                                                      \
+            *(_repEntry) = RwResourcesAllocateResEntry((_owner), (_repEntry), (_size), (_destroyNotify));         \
+    }                                                                                                             \
+    MACRO_STOP
+
+#define SkyPS2AllAtomicResEntryAllocMacro(_ps2AllPipeData, _owner, _repEntry, _size, _destroyNotify)              \
+    MACRO_START                                                                                                   \
+    {                                                                                                             \
+        if ((_ps2AllPipeData)->fastMorphing)                                                                      \
+            *(_repEntry) = RwResourcesAllocateResEntry((_owner), (_repEntry), (_size), (_destroyNotify));         \
+        else                                                                                                      \
+        {                                                                                                         \
+            (_owner) = RpAtomicGetGeometry((RpAtomic *)(_owner));                                                 \
+            if (RpGeometryGetFlags((RpGeometry *)(_owner)) & rpGEOMETRYNATIVEINSTANCE)                            \
+            {                                                                                                     \
+                RwResEntry *resEntry = RwMalloc(sizeof(RwResEntry) + (_size), 0x3050D);                           \
+                                                                                                                  \
+                resEntry->destroyNotify = (_destroyNotify);                                                       \
+                resEntry->owner = (_owner);                                                                       \
+                resEntry->size = (_size);                                                                         \
+                resEntry->link.next = NULL;                                                                       \
+                resEntry->link.prev = NULL;                                                                       \
+                resEntry->ownerRef = (_repEntry);                                                                 \
+                *(_repEntry) = resEntry;                                                                          \
+            }                                                                                                     \
+            else                                                                                                  \
+                *(_repEntry) = RwResourcesAllocateResEntry((_owner), (_repEntry), (_size), (_destroyNotify));     \
+        }                                                                                                         \
+    }                                                                                                             \
+    MACRO_STOP
+
+/* Default PS2All resource allocation: sectors own their entries; a non-morphing atomic uses its geometry's. */
 RwResEntry *func_00392658(RxPS2AllPipeData *ps2AllPipeData, RwResEntry **repEntry, RwUInt32 size,
                           RwResEntryDestroyNotify destroyNotify)
 {
     void *owner = ps2AllPipeData->sourceObject;
 
     if (*(const RwUInt8 *)owner == (RwUInt8)-1)
-    {
-        if (((RpWorld *)RWSRCGLOBAL(curWorld))->flags & rpWORLDNATIVEINSTANCE)
-        {
-            RwResEntry *resEntry = RwMalloc(sizeof(RwResEntry) + size, 0x3050D);
+        SkyPS2AllSectorResEntryAllocMacro(owner, repEntry, size, destroyNotify);
+    else
+        SkyPS2AllAtomicResEntryAllocMacro(ps2AllPipeData, owner, repEntry, size, destroyNotify);
 
-            resEntry->destroyNotify = destroyNotify;
-            resEntry->owner = owner;
-            resEntry->size = size;
-            *repEntry = resEntry;
-            resEntry->link.next = NULL;
-            resEntry->link.prev = NULL;
-            resEntry->ownerRef = repEntry;
-            return *repEntry;
-        }
-    }
-    else if (!ps2AllPipeData->fastMorphing)
-    {
-        owner = RpAtomicGetGeometry((RpAtomic *)owner);
-        if (RpGeometryGetFlags((RpGeometry *)owner) & rpGEOMETRYNATIVEINSTANCE)
-        {
-            RwResEntry *resEntry = RwMalloc(sizeof(RwResEntry) + size, 0x3050D);
-
-            resEntry->destroyNotify = destroyNotify;
-            resEntry->owner = owner;
-            resEntry->size = size;
-            *repEntry = resEntry;
-            resEntry->link.next = NULL;
-            resEntry->link.prev = NULL;
-            resEntry->ownerRef = repEntry;
-            return *repEntry;
-        }
-    }
-
-    *repEntry = RwResourcesAllocateResEntry(owner, repEntry, size, destroyNotify);
     return *repEntry;
 }
 
