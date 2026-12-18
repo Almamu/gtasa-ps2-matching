@@ -3747,17 +3747,17 @@ RwBool SkyStart(void)
 }
 
 /* Resets the render state shadows and sends the GS their defaults (ResumeGameGraphics calls it too).
- * Near miss (45/94 words): the code is the game's, but the qwords are built in another order and other saved
- * registers (0x00357CA0-0x00357D38) */
+ * The inferred initialization order builds CLAMP before PABE, reuses one temporary for the wide GIF/TEXA/DIMX
+ * values and sets the dither shadow with DIMX (0x00357C94-0x00357D38). */
 void func_00357C90(void)
 {
     RwUInt128 gifTag, alpha, clamp, pabe, texa, dimx, colclamp;
+    u_long tmp;
 
     D_00667A74 = 3;
     D_00667A50 = 0x60;
-    D_0066C31C = 2;
-    D_0066C334 = 1;
     D_00667A70 = 2;
+    D_0066C31C = 2;
     D_00667A58 = D_00600D58[0];
     skyPrim_State = 8;
     D_0066C318 = FALSE;
@@ -3765,12 +3765,16 @@ void func_00357C90(void)
     D_0066C310 = NULL;
     skyClamp_1 = 0;
 
-    MAKE128(gifTag, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(6, 1, 0, 0, 0, 1));
+    tmp = SCE_GIF_SET_TAG(6, 1, 0, 0, 0, 1);
+    MAKE128(gifTag, SCE_GIF_PACKED_AD, tmp);
     MAKE128(alpha, SCE_GS_ALPHA_1, D_00667A58);
-    MAKE128(pabe, SCE_GS_PABE, 0);
     MAKE128(clamp, SCE_GS_CLAMP_1, skyClamp_1);
-    MAKE128(texa, SCE_GS_TEXA, (u_long)0x80 << 32);
-    MAKE128(dimx, SCE_GS_DIMX, 0x6071243571603524L);
+    MAKE128(pabe, SCE_GS_PABE, 0);
+    tmp = (u_long)0x80 << 32;
+    MAKE128(texa, SCE_GS_TEXA, tmp);
+    tmp = 0x6071243571603524L;
+    MAKE128(dimx, SCE_GS_DIMX, tmp);
+    D_0066C334 = 1;
     MAKE128(colclamp, SCE_GS_COLCLAMP, 1);
 
     func_0034E968(0x80000000, 7);
