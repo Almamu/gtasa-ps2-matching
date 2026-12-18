@@ -1,6 +1,6 @@
 src: src/RenderWare/driver/common/palquant.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables -fno-builtin -fno-common
+flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables -fno-builtin -fno-common -ffast-math
 matched:
 - CalcNodeWeights
 - CountLeafs
@@ -20,6 +20,7 @@ matched:
 - addvolume
 - assignindex
 - func_0034A408
+- nCut
 - splice
 constants:
   DeleteOctTree: 0x0034CFF8
