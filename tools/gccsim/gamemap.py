@@ -50,8 +50,8 @@ def listing(unit, source=None, compiler=None, extra=()):
 
 
 LINE = re.compile(r'^\s*\d+\s+([0-9a-f]{4}) ([0-9A-F]{8,})\s+(.*)$')
-# GNU as continuation rows repeat the source line number but omit the address.
-CONT = re.compile(r'^\s*\d+\s+([0-9A-F]{8,})\s*$')
+# GNU as normally omits the address on continuation rows; accept either format.
+CONT = re.compile(r'^\s*\d*\s+(?:[0-9a-f]{4} )?([0-9A-F]{8,})\s*$')
 LABEL = re.compile(r'^\s*\d+\s+([A-Za-z_][\w.$]*):\s*$')
 END = re.compile(r'^\s*\d+\s+\.end\s+(\S+)')
 
