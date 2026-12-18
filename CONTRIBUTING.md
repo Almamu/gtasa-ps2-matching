@@ -843,6 +843,14 @@ before, `$a0` when the last one took `$v1` (basky.c's SkyCameraBeginUpdate, 0x00
   constant at each use: a reload register (allocate_reload_reg's rotation), and an address as one `la`,
   its `lui` and `addiu` together, where an unhoisted one is two insns sched can separate (ps2allatomic.c's
   func_00391208).
+- `-fmove-all-movables` bypasses that profitability threshold, while still requiring an invariant expression.
+  The texture dictionary reader retains its 0xFFFF sentinel (babintex.c, 0x0033BEF0), and the toolkit dictionary
+  reader retains the globals address, allocation hint and -1 sentinel (rtdictschema.cpp, 0x004FCDC0), with this
+  unit option. Verify every existing match when recovering a unit's flags; these cases preserve all other matches.
+- Strict aliasing also affects stack-slot reuse, not just memory dependencies. function.c's
+  assign_stack_temp_for_type reuses a free slot under `-fstrict-aliasing` only when its alias set is nonzero and
+  matches the new object's. Zero-alias-set temporaries therefore stay separate. In babintex.c the two version
+  errors occupy sp+0x20 and sp+0x30 (0x0033BF3C, 0x0033C07C); without strict aliasing they share one slot.
 - loop.c moves a loop's exit blocks (code ending in a jump out of the loop) back to the nearest earlier barrier (after
   a `return` or an unconditional jump); a `do { ... } while (0)` around a `return` keeps it in place.
 - cse follows a conditional jump into its target only when the target's label has one use and follows a barrier
