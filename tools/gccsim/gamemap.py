@@ -40,7 +40,9 @@ def listing(unit, source=None, compiler=None, extra=()):
         asm.write_text(text, encoding='latin-1')
     command = dumps.build.ee_gcc_command(compiler or unit.compiler, dumps.ROOT)
     lst = out_dir / (src.name + '.lst')
-    proc = subprocess.run([*command, '-c', *unit.flags, str(asm), f'-Wa,-al={lst}', '-o', str(out_dir / 'l.o')],
+    # Six-word 64-bit constants exceed GNU as's default four continuation rows.
+    listing_flags = f'-Wa,-al={lst},--listing-cont-lines=100'
+    proc = subprocess.run([*command, '-c', *unit.flags, str(asm), listing_flags, '-o', str(out_dir / 'l.o')],
                           cwd=out_dir, capture_output=True, text=True)
     if proc.returncode:
         raise RuntimeError(f'{unit.src}: assembling the listing failed\n{proc.stderr}')
@@ -48,7 +50,8 @@ def listing(unit, source=None, compiler=None, extra=()):
 
 
 LINE = re.compile(r'^\s*\d+\s+([0-9a-f]{4}) ([0-9A-F]{8,})\s+(.*)$')
-CONT = re.compile(r'^\s*\d*\s+([0-9a-f]{4}) ([0-9A-F]{8,})\s*$')
+# GNU as continuation rows repeat the source line number but omit the address.
+CONT = re.compile(r'^\s*\d+\s+([0-9A-F]{8,})\s*$')
 LABEL = re.compile(r'^\s*\d+\s+([A-Za-z_][\w.$]*):\s*$')
 END = re.compile(r'^\s*\d+\s+\.end\s+(\S+)')
 
@@ -76,7 +79,7 @@ def parse_listing(text):
             m = CONT.match(line)
             if not m:
                 continue
-            data = m.group(2)
+            data = m.group(1)
         for k in range(0, len(data) - 7, 8):
             words.append((struct.unpack('<I', bytes.fromhex(data[k:k + 8]))[0], uid))
     return funcs
