@@ -8,6 +8,7 @@ matched:
 - SkyCameraEndUpdate
 - SkyRenderStateGet
 - SkyStart
+- SkySystem
 - _rwSkyMatrixMultiply
 - _rwSkyRasterDestroy
 - _rwSkyRasterLock
@@ -34,6 +35,7 @@ constants:
   SkyRenderStateGet+0x26c: 0x0064E570
   SkyRenderStateGet+0x34c: 0x0064E590
   SkyRenderStateGet+0x3d8: 0x0066323C
+  SkySystem+0x20: 0x0064EE50
   _rwSkyRasterLock+0x68c: 0x0064ED60
   func_00351D58+0x30: 0x0064E5F0
   func_00351D58+0xb8: 0x0064E610
