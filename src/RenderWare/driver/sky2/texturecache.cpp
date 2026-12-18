@@ -181,18 +181,16 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 basePointer, RwUInt32 f
 // Locks a raster into the top of the texture cache (uploading it there) or releases it. The cache below the locked
 // entries is flushed first, as FlushTextureCache does (without forgetting the last raster set, D_0066C310).
 // The locked entry's base is worked out in each arm (0x00369120, the subtraction in both, the store shared).
-// Near miss (154/181): the game's flush loop addresses the cache through a copy of its address (daddu $a3, $t1 before
-// the loop, rebuilt from its %hi after it), which also leaves the loop label unpadded; the unlock path's index and
-// entry count sit in $a2/$a3 rather than $v1/$a2. Not matched yet (#1109):
+// The lock and unlock paths share the entry index; the flush uses a separate cache-address copy (0x00369064).
 RwBool SetRasterCacheLock(RwRaster *raster, RwBool lock)
 {
+    RwUInt32 index;
     SkyRasterExt *ext = RWPLUGINOFFSET(SkyRasterExt, raster->parent, skyRasterExt);
 
     if (D_00601180.enabled)
     {
         if (lock)
         {
-            RwUInt32 index;
             SkyTextureCacheEntry *entry;
             RwUInt32 size;
             RwInt32 base;
@@ -228,8 +226,8 @@ RwBool SetRasterCacheLock(RwRaster *raster, RwBool lock)
             D_00601180.oldestEntry = noCacheEntry;
 
             index = D_00601180.lastLockedEntry - 1;
+            D_00601180.entries[index].raster = raster;
             entry = &D_00601180.entries[index];
-            entry->raster = raster;
             size = ext->nTexCacheSize;
             if (D_00601180.lastLockedEntry == static_cast<RwUInt32>(D_00667AF0))
                 base = D_00601180.base + D_00601180.size - size;
@@ -251,8 +249,6 @@ RwBool SetRasterCacheLock(RwRaster *raster, RwBool lock)
         }
         else
         {
-            RwUInt32 index;
-
             if (!ext->cacheLocked)
                 return TRUE;
 

@@ -11,6 +11,7 @@ matched:
 - RpSkyTexCacheGetStartAddress
 - RpSkyTexCacheReleaseRaster
 - RpSkyTexCacheSetReleaseCallBack
+- SetRasterCacheLock__FP8RwRasteri
 - SetRasterCachePresent__FP8RwRasteri
 - SetRasterCacheUploadCallBack__FPFP8RwRasteri_v
 - SetTextureCacheBase__Fi
