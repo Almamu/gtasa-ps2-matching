@@ -674,6 +674,11 @@ last pass left before the branch.
   loops, do-while(0) included: `used 4 times` for a set and a use inside one statement macro), which is how a statement
   macro raises a temporary's priority. Births and deaths count 2 per insn (an input dies at 2n, an output is born at
   2n, so they can share a register); `size` is in 8-byte words (a TImode quadword counts 2).
+- Loop weighting can reverse priorities even when every reference is weighted equally: `floor_log2(refs)` changes
+  in steps. RwMatrixInvert's nested statement macros raise the transpose quantities from 2 refs (priority 10000)
+  to 6 (60000), and the dot-product chains from 10 refs (12500) to 30 (50000). The transpose then allocates first,
+  giving all the game's floating registers (0x00334C54-0x00334CF4); the outer macro also keeps the flags load ahead
+  of the optimisation lookup (0x00334BB8).
 - Each takes the first free register in `$v0 $v1 $a0-$a3 $t0-$t9 ...` order, but first **avoids any register an
   already-coloured quantity holds in the insn just before its birth or just after its death** (local-alloc's
   scheduling-aware fake lifetime; only if that fails does it take one that's merely free). So a temporary loaded right
