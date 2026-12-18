@@ -3813,6 +3813,7 @@ func_003486B0 = 0x003486B0; // type:func
 func_00348B38 = 0x00348B38; // type:func
 func_00348CE8 = 0x00348CE8; // type:func
 func_00348E88 = 0x00348E88; // type:func
+func_003492C0 = 0x003492C0; // type:func
 func_003494F8 = 0x003494F8; // type:func
 func_00349830 = 0x00349830; // type:func
 func_00349B48 = 0x00349B48; // type:func

@@ -309,8 +309,8 @@ RwInt32 func_003488A0(const RwRGBA *palette, const RwRGBA *color, RwInt32 numCol
    scheduler not moving code across its loop notes. The next row's pointer takes its register before the next
    source's ($t8/$t9 at 0x00348B6C and 0x00348D1C, $t7/$t8 at 0x00348EB4), which gcc does when the source stride is a
    local copied from the argument after x and y are declared (func_003473D0 has the same for its destination stride).
-   TODO(#1507): the copies are there only for gcc's register order. func_00349020 and func_003492C0 are drafts, not
-   matched yet (#163). Name invented */
+   TODO(#1507): the copies are there only for gcc's register order. func_00349020 is a draft, not matched yet (#163).
+   Name invented */
 #define IMAGESETPIXEL(_out, _red, _green, _blue, _alpha)                                                               \
     MACRO_START                                                                                                        \
     {                                                                                                                  \
@@ -439,13 +439,15 @@ RwImage *func_00349020(RwImage *image, const RwUInt8 *src, RwInt32 srcStride)
     return image;
 }
 
+/* RGB565 expands from a halfword: its signed integer promotion keeps the blue mask's AND at 0x00349358.
+   The same pixel-store macro as the other converters keeps each pixel together before advancing the pointers. */
 RwImage *func_003492C0(RwImage *image, const RwUInt8 *src, RwInt32 srcStride)
 {
-    const RwInt32 height = image->height;
+    RwInt32 x, y;
     const RwInt32 stride = image->stride;
+    const RwInt32 height = image->height;
     const RwInt32 width = image->width;
     RwUInt8 *row = image->cpPixels;
-    RwInt32 x, y;
 
     for (y = 0; y < height; y++)
     {
@@ -454,14 +456,11 @@ RwImage *func_003492C0(RwImage *image, const RwUInt8 *src, RwInt32 srcStride)
 
         for (x = 0; x < width; x++)
         {
-            const RwUInt32 pixel = *in;
+            const RwUInt16 pixel = *in;
 
-            out->alpha = 0xFF;
-            out->red = (RwUInt8)((pixel >> 8) & 0xF8);
-            out->green = (RwUInt8)((pixel >> 3) & 0xFC);
-            out->blue = (RwUInt8)(pixel << 3);
-            in++;
+            IMAGESETPIXEL(out, (pixel >> 8) & 0xF8, (pixel >> 3) & 0xFC, (pixel << 3) & 0xF8, 0xFF);
             out++;
+            in++;
         }
         row += stride;
         src += srcStride;
