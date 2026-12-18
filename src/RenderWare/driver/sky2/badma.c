@@ -194,6 +194,14 @@ typedef struct DMAControlEntry
     RwUInt32 address;
 } DMAControlEntry;
 
+/* Name and fields invented. Link entries use the same word buffer for commands and next-block
+ * pointers (0x0034ED44, 0x0034ED58); the union view keeps their stores ordered with pointer globals. */
+typedef union DMAControlWord
+{
+    RwUInt32 word;
+    RwUInt32 *next;
+} DMAControlWord;
+
 /* Writes the last closed packet's VIF entry and its following GIF entry, if present. Plain braces:
  * a statement macro's loop note would align the else arm, unlike the game (0x0034F5BC). */
 #define _rwDMAPutLastCtrl()                                                                                            \
@@ -941,17 +949,8 @@ RwBool func_0034E468(RwUInt32 count)
  * The space found is a variable of its own, aligned into start: the game keeps the two in $a1 and $a0 (0x0034ED78),
  * and the new control block's arm reads it back from D_0066C2C4, which puts the link pointer in $a3 and the block's
  * end in $a2 as the game has them (0x0034ED44).
- * Not matched yet (#1313): 9 lines of 302 differ: the link entry's 0x7F is still loaded first (the game loads it
- * after two stores, 0x0034ED4C) and the space found isn't given the block's register. All 120 orders of the arm's
- * five stores (times free = D_0066C2C4 or block + 0x80) were compiled: none gets below 9 lines. The game's order
- * (ctrl[1], rwDMABufCtrlPtr, D_0066C2C8, ctrl[0], D_0066C2C4: the source's natural one) is what sched1 makes when the
- * two entry stores conflict with the two pointer globals' stores as well as with D_0066C2C4's, i.e. when the
- * entries' stores are in alias set 0 or the globals are integers: with the entries written through a union
- * ({RwUInt32; void *}) and the block's end in a variable of its own (computed before rwDMABufCtrlPtr's store, so the
- * block dies there), sched1's output is the game's insn for insn. The allocation then isn't (the block in $v1, not
- * $a1: in the game something in $v1 overlaps it, the 0x7F's load before rwDMABufCtrlPtr's store in sched1, moved
- * after it by sched2), 17 lines; the control entries' real type isn't known (func_0034E468 and func_0034E100 have
- * the same arm and differ there the same way). */
+ * The free-space cursor is reused for the aligned control block so both paths retain it in $a1.
+ * Link words use the integer/pointer union view above, keeping the writes to the link and buffer globals ordered. */
 RwBool func_0034E968(RwUInt32 flags, RwUInt32 count)
 {
     RwUInt32 free;
@@ -996,17 +995,17 @@ RwBool func_0034E968(RwUInt32 flags, RwUInt32 count)
         free = D_0066C2C4;
     else
     {
-        RwUInt32 block = (D_0066C2C4 + 0x3F) & ~0x3F;
+        free = (D_0066C2C4 + 0x3F) & ~0x3F;
 
-        if (block + 0x80 < D_0066C2C0)
+        if (free + 0x80 < D_0066C2C0)
         {
-            RwUInt32 *ctrl = rwDMABufCtrlPtr;
+            DMAControlWord *ctrl = (DMAControlWord *)rwDMABufCtrlPtr;
 
-            ctrl[1] = block;
-            D_0066C2C8 = (RwUInt32 *)(block + 0x78);
-            rwDMABufCtrlPtr = (RwUInt32 *)block;
-            ctrl[0] = 0x7F;
-            D_0066C2C4 = block + 0x80;
+            ctrl[1].next = (RwUInt32 *)free;
+            rwDMABufCtrlPtr = (RwUInt32 *)free;
+            D_0066C2C8 = (RwUInt32 *)(free + 0x78);
+            ctrl[0].word = 0x7F;
+            D_0066C2C4 = free + 0x80;
             free = D_0066C2C4;
         }
         else
