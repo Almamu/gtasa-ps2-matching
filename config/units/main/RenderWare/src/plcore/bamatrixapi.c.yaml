@@ -14,6 +14,7 @@ matched:
 - RwMatrixRotateOneMinusCosineSine
 - RwMatrixScale
 - RwMatrixSetFreeListCreateParams
+- RwMatrixTransform
 - RwMatrixTranslate
 - RwMatrixUpdate
 - _rwMatrixClose
