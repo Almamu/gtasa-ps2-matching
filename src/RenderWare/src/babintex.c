@@ -465,10 +465,9 @@ RwTexture *destroyTexture(RwTexture *texture, void *data)
     return texture;
 }
 
-/* Not matched yet (0x0033BDE8, 744 bytes): the dictionary's header is cleared as one word and the device ID is 16 bits
-   in its own 16-byte slot (0x0033BE24, 0x0033BE30), as here. Left: the game gives the two version errors their own
-   slots (sp+0x20 in the loop, sp+0x30 after it) where these share one, which moves size, version and the texture
-   (sp+0x40-0x48); and it keeps &version in $s8 and 0xFFFF in $s4 across the loop, rebuilding &size each time */
+/* The unit's strict aliasing keeps the two version errors in separate stack slots (0x0033BF3C, 0x0033C07C).
+   Moving all loop invariants retains the 0xFFFF texture-count sentinel across the loop (0x0033BEF0), rather than
+   rebuilding it each iteration. Together these options reproduce the reader and preserve the other functions. */
 RwTexDictionary *RwTexDictionaryStreamRead(RwStream *stream)
 {
     RwUInt32 size, version;
