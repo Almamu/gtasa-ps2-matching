@@ -71,14 +71,14 @@ int _PES_packet(MpegStreamCallbackState *state, MpegDemuxBits *bits, MpegPesPack
 
 static inline void initBits(MpegDemuxBits *bits, unsigned char *data, unsigned char *ring, int ringSize)
 {
-    bits->window = 0;
-    bits->consumed = 0;
     bits->start = data;
     bits->next = data;
-    bits->buffered = 0;
+    bits->consumed = 0;
     bits->ring = ring;
     bits->end = ring + ringSize;
     bits->ringSize = ringSize;
+    bits->window = 0;
+    bits->buffered = 0;
     while (bits->buffered < 57)
     {
         bits->window |= (unsigned long)*bits->next++ << (56 - bits->buffered);
@@ -94,102 +94,139 @@ static inline unsigned int peekBits(const MpegDemuxBits *bits, int count)
     return bits->window >> (64 - count);
 }
 
-static inline unsigned char *ringAddress(const MpegDemuxBits *bits, int bitOffset)
+static inline void ringAddress(const MpegDemuxBits *bits, int bitOffset, unsigned char **out)
 {
     unsigned char *address = bits->start + (bitOffset >> 3);
 
     if (address >= bits->end)
         address -= bits->ringSize;
-    return address;
+    *out = address;
 }
 
-/* Not matched yet (0x00898550): the original keeps anyFunction in $fp and rebuilds sceMpegCbStr's 6 for each callback,
- * where this keeps 6 in $s8 and spills anyFunction (a 16-byte bigger frame). Here loop.c hoists the 6 out of the
- * packet loop and global-alloc ranks it above anyFunction; the game's 6 looks like the same hoisted value left without
- * a register (rebuilt at each store), anyFunction having taken $fp first.
- * The game also rereads bits->start and bits->end after cbData.header's store, which -fno-strict-aliasing gives, but
- * that also cross-jumps the two callback blocks into one (and costs system_header.c two of its matches). */
+/* Private helper names and boundaries are reconstructed. Statement macros retain the compiler's
+ * loop-weighted lifetimes for callback lookup, payload preparation, and fallback delivery. */
+#define findAnyStreamMacro(_state, _entries, _index, _function, _data, _gp) \
+    do \
+    { \
+        for (; (_function) == 0 && (_index) < (_state)->count; (_index)++) \
+        { \
+            if ((_entries)[_index].id == MPEG_ANY_PRIVATE_STREAM) \
+            { \
+                (_function) = (_entries)[_index].function; \
+                (_data) = (_entries)[_index].data; \
+                (_gp) = (_entries)[_index].moduleGp; \
+            } \
+        } \
+    } while (0)
+
+#define prepareStreamDataMacro(_data, _bits, _packet) \
+    do \
+    { \
+        (_data).type = sceMpegCbStr; \
+        ringAddress((_bits), (_packet)->pes.headerOffset, &(_data).header); \
+        ringAddress((_bits), (_packet)->pes.dataOffset, &(_data).data); \
+        (_data).len = (_packet)->pes.dataLength; \
+        (_data).pts = (_packet)->pes.pts; \
+        (_data).dts = (_packet)->pes.dts; \
+    } while (0)
+
+#define deliverFallbackStreamMacro(_mp, _data, _bits, _packet, _function, _argument, _gp, _keepGoing) \
+    do \
+    { \
+        void *callerGp; \
+ \
+        (_data).type = sceMpegCbStr; \
+        ringAddress((_bits), (_packet)->pes.headerOffset, &(_data).header); \
+        ringAddress((_bits), (_packet)->pes.dataOffset, &(_data).data); \
+        (_data).len = (_packet)->pes.dataLength; \
+        (_data).pts = (_packet)->pes.pts; \
+        (_data).dts = (_packet)->pes.dts; \
+        callerGp = SetGp(_gp); /* TODO(#945): Replace the SDK inline-assembly GP swap. */ \
+        (_keepGoing) = (_function)((_mp), (sceMpegCbData *)&(_data), (_argument)); \
+        SetGp(callerGp); /* TODO(#945): Restore the caller GP with the same mechanism. */ \
+    } while (0)
+
+/* TODO(#1557): Recover the original packet-parser helper boundary. This one-use statement macro
+ * preserves the observed loop-weighted lifetimes, but its original name and interface are unknown.
+ * Keep this as an explicit matching workaround until the original helper structure is established. */
+#define parseProgramStreamMacro(_mp, _bits, _packet, _state, _entries, _data, _anyFunction, _anyData, _anyGp, _keepGoing, _index, _limit, _result) \
+    do \
+    { \
+        for (;;) \
+        { \
+            if (peekBits((_bits), 32) == MPEG_PACK_START_CODE) \
+                _pack_header((_bits), &(_packet)->pack); \
+ \
+            while (peekBits((_bits), 24) == 1 && peekBits((_bits), 32) != MPEG_PACK_START_CODE && \
+                   peekBits((_bits), 32) != MPEG_END_CODE && (int)(_bits)->consumed < (_limit)) \
+            { \
+                if (!(_keepGoing)) \
+                    break; \
+                _PES_packet((_state), (_bits), &(_packet)->pes); \
+                if ((int)(_bits)->consumed > (_limit)) \
+                    continue; \
+ \
+                for ((_index) = 0; (_index) < (_state)->count; (_index)++) \
+                { \
+                    if ((_entries)[_index].id == ((_packet)->pes.id & (_entries)[_index].mask)) \
+                    { \
+                        void *callerGp; \
+ \
+                        prepareStreamDataMacro((_data), (_bits), (_packet)); \
+                        callerGp = SetGp((_entries)[_index].moduleGp); /* TODO(#945): Replace the SDK GP swap. */ \
+                        (_keepGoing) = (_entries)[_index].function((_mp), (sceMpegCbData *)&(_data), \
+                                                                 (_entries)[_index].data); \
+                        SetGp(callerGp); /* TODO(#945): Restore the caller GP with the same mechanism. */ \
+                        break; \
+                    } \
+                } \
+ \
+                if ((_index) == (_state)->count && (_anyFunction)) \
+                    deliverFallbackStreamMacro((_mp), (_data), (_bits), (_packet), (_anyFunction), (_anyData), \
+                                               (_anyGp), (_keepGoing)); \
+ \
+                if (_keepGoing) \
+                    (_result) = (_bits)->consumed >> 3; \
+            } \
+            if ((int)(_bits)->consumed > (_limit) || peekBits((_bits), 32) != MPEG_PACK_START_CODE) \
+                break; \
+        } \
+    } while (0)
+
 int sceMpegDemuxPssRing(sceMpeg *mp, unsigned char *pss, int pss_size, unsigned char *buf_top, int buf_size)
 {
     MpegDemuxBits bits;
     MpegDemuxPacket packet;
     sceMpegCbDataStr cbData;
-    MpegDemuxBits *bp = &bits;
-    MpegDemuxPacket *pp = &packet;
-    MpegStreamCallbackState *state = mp->sys;
-    sceMpegCallback anyFunction = 0;
-    void *anyData = 0;
-    MpegStreamCallbackEntry *entries = state->entries;
-    int result = 0;
-    void *anyGp = 0;
-    int keepGoing = 1;
-    int sizeInBits = pss_size * 8;
+    MpegDemuxBits *bp;
+    MpegDemuxPacket *pp;
+    MpegStreamCallbackState *state;
+    sceMpegCallback anyFunction;
+    void *anyData;
+    MpegStreamCallbackEntry *entries;
+    int result;
+    void *anyGp;
+    int keepGoing;
+    int sizeInBits;
     int i;
 
+    pp = &packet;
+    state = mp->sys;
+    entries = state->entries;
+    anyData = 0;
+    keepGoing = 1;
+    sizeInBits = pss_size * 8;
+    result = 0;
+    anyFunction = 0;
+    anyGp = 0;
+
     initBits(&bits, pss, buf_top, buf_size);
+    bp = &bits;
 
-    for (i = 0; anyFunction == 0 && i < state->count; i++)
-    {
-        if (entries[i].id == MPEG_ANY_PRIVATE_STREAM)
-        {
-            anyGp = entries[i].moduleGp;
-            anyFunction = entries[i].function;
-            anyData = entries[i].data;
-        }
-    }
-
-    do
-    {
-        if (peekBits(bp, 32) == MPEG_PACK_START_CODE)
-            _pack_header(bp, &pp->pack);
-
-        while (peekBits(bp, 24) == 1 && peekBits(bp, 32) != MPEG_PACK_START_CODE &&
-               peekBits(bp, 32) != MPEG_END_CODE && (int)bp->consumed < sizeInBits && keepGoing)
-        {
-            _PES_packet(state, bp, &pp->pes);
-            if ((int)bp->consumed > sizeInBits)
-                continue;
-
-            for (i = 0; i < state->count; i++)
-            {
-                MpegStreamCallbackEntry *entry = &entries[i];
-
-                if (entry->id == (pp->pes.id & entry->mask))
-                {
-                    void *callerGp;
-
-                    cbData.type = sceMpegCbStr;
-                    cbData.header = ringAddress(bp, pp->pes.headerOffset);
-                    cbData.data = ringAddress(bp, pp->pes.dataOffset);
-                    cbData.len = pp->pes.dataLength;
-                    cbData.pts = pp->pes.pts;
-                    cbData.dts = pp->pes.dts;
-                    callerGp = SetGp(entry->moduleGp); /* TODO(#945): Replace the SDK inline-assembly GP swap. */
-                    keepGoing = entry->function(mp, (sceMpegCbData *)&cbData, entry->data);
-                    SetGp(callerGp); /* TODO(#945): Restore the caller GP with the same mechanism. */
-                    break;
-                }
-            }
-
-            if (i == state->count && anyFunction)
-            {
-                void *callerGp;
-
-                cbData.type = sceMpegCbStr;
-                cbData.header = ringAddress(bp, pp->pes.headerOffset);
-                cbData.data = ringAddress(bp, pp->pes.dataOffset);
-                cbData.len = pp->pes.dataLength;
-                cbData.pts = pp->pes.pts;
-                cbData.dts = pp->pes.dts;
-                callerGp = SetGp(anyGp); /* TODO(#945): Replace the SDK inline-assembly GP swap. */
-                keepGoing = anyFunction(mp, (sceMpegCbData *)&cbData, anyData);
-                SetGp(callerGp); /* TODO(#945): Restore the caller GP with the same mechanism. */
-            }
-
-            if (keepGoing)
-                result = bp->consumed >> 3;
-        }
-    } while ((int)bp->consumed <= sizeInBits && peekBits(bp, 32) == MPEG_PACK_START_CODE);
+    i = 0;
+    findAnyStreamMacro(state, entries, i, anyFunction, anyData, anyGp);
+    parseProgramStreamMacro(mp, bp, pp, state, entries, cbData, anyFunction, anyData, anyGp, keepGoing, i,
+                           sizeInBits, result);
 
     return result;
 }
