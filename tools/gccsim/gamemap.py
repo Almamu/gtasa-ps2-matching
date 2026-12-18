@@ -22,8 +22,8 @@ from pathlib import Path
 from . import dumps, rtl, global_alloc, local_alloc
 from .rtl import head, reg_name
 
-GPR_NUMBERS = {n: i for i, n in enumerate(rtl.GPR_NAMES)}
-GPR_NUMBERS['s8'] = 30
+REGISTER_NUMBERS = {rtl.reg_name(i): i for i in range(rtl.LAST_FPR + 1)}
+REGISTER_NUMBERS['s8'] = 30
 
 
 def listing(unit, source=None, compiler=None, extra=()):
@@ -105,7 +105,7 @@ def game_words(unit, name, n):
 def disasm(w):
     import rabbitizer
     s = rabbitizer.Instruction(w, 0, rabbitizer.InstrCategory.R5900).disassemble()
-    return s.split()[0] if s.split() else '', [GPR_NUMBERS.get(r) for r in re.findall(r'\$(\w+)', s)]
+    return s.split()[0] if s.split() else '', [REGISTER_NUMBERS.get(r) for r in re.findall(r'\$(\w+)', s)]
 
 
 def game_registers(func, ours, game):
