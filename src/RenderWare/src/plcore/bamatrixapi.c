@@ -40,9 +40,14 @@ extern RwMatrix *RwMatrixRotateOneMinusCosineSine(RwMatrix *matrix, const RwV3d 
 RwBool RwEngineSetMatrixTolerances(const RwMatrixTolerance *tolerance);
 
 /* Handwritten: the body is VU0 macro-mode code (lqc2, vmulax/vmadday/vmaddz, sqc2: 0x335258), which ee-gcc 2.95 never
-   emits from C, and its flags are read with lwu, which it doesn't use for a 32-bit load either; RenderWare's PS2 matrix
-   multiply is an asm block, which RwMatrixTransform has inline too (0x335328, 0x3353C0). The flags of the product are
-   the two inputs' flags ANDed, as on the PC */
+   emits from C; RenderWare's PS2 matrix multiply is an asm block, which RwMatrixTransform has inline too
+   (0x335328, 0x3353C0). The flags of the product are the two inputs' flags ANDed, as on the PC. The lwu instructions
+   alone are not evidence of handwritten code: this compiler emits them for unsigned 32-bit loads widened to 64 bits.
+   TODO(#1501): the original asm boundaries are unknown. The final position and flags stores are separate blocks so
+   _flags1 dies before RwMatrixTransform copies the product (0x335438). In one block gcc's local allocator extends
+   this unused output's lifetime through the first quadword copy and chooses $a1 instead of the game's $a0. Keeping
+   the two final stores together instead swaps the destination and _flags2 registers. Recover the original wrapper
+   rather than treating this allocator workaround as evidence of its source structure. */
 #define RwMatrixMultiplyVU0(_dst, _src1, _src2) \
     do                                          \
     {                                           \
@@ -76,10 +81,15 @@ RwBool RwEngineSetMatrixTolerances(const RwMatrixTolerance *tolerance);
             "sqc2 $vf9, 0x0(%2)\n\t"            \
             "sqc2 $vf10, 0x10(%2)\n\t"          \
             "sqc2 $vf11, 0x20(%2)\n\t"          \
-            "sqc2 $vf12, 0x30(%2)\n\t"          \
-            "sw %1, 0xc(%2)\n\t"                \
             : "=&r"(_flags1), "=&r"(_flags2)    \
             : "r"(_dst), "r"(_src1), "r"(_src2) \
+            : "memory");                        \
+        __asm__ __volatile__(                   \
+            "sqc2 $vf12, 0x30(%0)\n\t"          \
+            : : "r"(_dst) : "memory");           \
+        __asm__ __volatile__(                   \
+            "sw %1, 0xc(%0)\n\t"                \
+            : : "r"(_dst), "r"(_flags2)          \
             : "memory");                        \
     } while (0)
 
@@ -865,14 +875,6 @@ RwMatrix *RwMatrixRotate(RwMatrix *matrix, const RwV3d *axis, RwReal angle, RwOp
     return matrix;
 }
 
-/* Near-miss (110 of 112 instructions): the pre-concatenation's product has RwMatrixRotateOneMinusCosineSine's
-   registers (flags $v0/$v1, 0x335338: TODO(#1501), the second copy of the multiply asm); the game copies the
-   post-concatenation's product back through $a0 (0x335438) where gcc picks $a1. From the .lreg: the copy's first
-   quadword (priority 1) is coloured after the asm's three local quantities (dst in $v0, the flags in $a0 and $v1,
-   priority 2) and, born in the insn after the asm, avoids all three (local-alloc's fake lifetime), so it takes $a1
-   (transform's, a global pseudo not allocated yet). The game's $a0 means _flags1 wasn't a local quantity held at the
-   asm there (a global one is allocated afterwards and still gets $a0); an initialiser doesn't do it (flow deletes
-   it), nor does the asm without its do-while(0) */
 RwMatrix *RwMatrixTransform(RwMatrix *matrix, const RwMatrix *transform, RwOpCombineType combineOp)
 {
     switch (combineOp)
