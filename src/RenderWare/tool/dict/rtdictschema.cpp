@@ -201,7 +201,8 @@ RwBool _rtDictDestruct(RtDict *dict)
     return TRUE;
 }
 
-RwBool RtDictDestroy(RtDict *dict)
+/* Inferred shared destruction implementation (helper name invented); the reader inlines this cleanup. */
+static inline RwBool DestroyDictionary(RtDict *dict)
 {
     if (dict == dict->schema->current)
         dict->schema->current = NULL;
@@ -212,6 +213,11 @@ RwBool RtDictDestroy(RtDict *dict)
     RwFree(dict);
 
     return TRUE;
+}
+
+RwBool RtDictDestroy(RtDict *dict)
+{
+    return DestroyDictionary(dict);
 }
 
 RtDictEntryType RtDictAddEntry(RtDict *dict, RtDictEntryType entry)
@@ -307,9 +313,8 @@ RwUInt32 RtDictStreamGetSize(const RtDict *dict)
     return size;
 }
 
-/* Near miss: the game's (0x4fcdc0) inlines RtDictDestroy with RtDictSchemaRemoveDict and _rtDictDestruct in it, which
-   gcc finds too large to inline here (it calls it); declared inline it does (213 of 217 words, registers differ) but is
-   then no longer emitted for 0x4fd700. The game's out-of-line _rtDictDestruct (0x4fdcd8) is likely the trace of it */
+/* The reader inlines dictionary destruction (0x004FCDC0); the public wrapper also keeps its out-of-line ABI.
+   Moving all loop invariants retains the globals address, allocation hint and -1 sentinel across this loop. */
 RtDict *RtDictSchemaStreamReadDict(RtDictSchema *schema, RwStream *stream)
 {
     RwUInt32 size, version;
@@ -338,7 +343,7 @@ RtDict *RtDictSchemaStreamReadDict(RtDictSchema *schema, RwStream *stream)
         if (!RwStreamFindChunk(stream, schema->entryChunkType, &size, &version) ||
             (entry = schema->streamReadCB(stream)) == NULL)
         {
-            RtDictDestroy(dict);
+            DestroyDictionary(dict);
             return NULL;
         }
 
