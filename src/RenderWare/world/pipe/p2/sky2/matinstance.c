@@ -1085,6 +1085,9 @@ RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
                         *data = ltmp;
                         data += (batchVerts * 3 + 15) >> 4;
                         break;
+                    default:
+                        /* Unhandled clusters skip padding (jtbl_0064F800, 0x0038FC14). */
+                        continue;
                     }
                     *data++ = nullQW;
                 }
