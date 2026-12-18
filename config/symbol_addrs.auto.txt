@@ -10150,6 +10150,7 @@ dispatchModel2DNoFog = 0x0064F420;
 dispatchModel2DFog = 0x0064F430;
 D_0064F488 = 0x0064F488;
 D_0064F4A8 = 0x0064F4A8;
+D_0064F990 = 0x0064F990;
 ms_iMaxSlots__16CPedAtmAttractor = 0x00650238;
 ms_fSpacing__16CPedAtmAttractor = 0x00650240;
 ms_fAchieveQueueTime__16CPedAtmAttractor = 0x00650248;

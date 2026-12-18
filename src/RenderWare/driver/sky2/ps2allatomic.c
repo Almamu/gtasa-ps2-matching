@@ -1284,7 +1284,6 @@ extern const SkyAtomicIndexTable D_0064F990;
 #define SkyAtomicInstanceCluster(_cluster, _morph, _dst, _type, _batch)                                                \
     {                                                                                                                  \
         RwUInt128 *batch;                                                                                              \
-        RwInt32 skip;                                                                                                  \
         _type *_dst;                                                                                                   \
                                                                                                                        \
         batch = header->data + header->fieldRec[_cluster].dataoffset;                                                  \
@@ -1314,10 +1313,15 @@ extern const SkyAtomicIndexTable D_0064F990;
             }                                                                                                          \
             _batch;                                                                                                    \
             vertex -= overlap;                                                                                         \
-            skip = header->fieldRec[_cluster].skip;                                                                    \
-            if ((_morph) || geometry->numMorphTargets > 1)                                                             \
-                skip = header->fieldRec[_cluster].morphSkip;                                                           \
-            batch += skip;                                                                                             \
+            if (_morph)                                                                                               \
+                batch += header->fieldRec[_cluster].morphSkip;                                                         \
+            else                                                                                                       \
+            {                                                                                                          \
+                count = header->fieldRec[_cluster].skip;                                                              \
+                if (geometry->numMorphTargets > 1)                                                                    \
+                    count = header->fieldRec[_cluster].morphSkip;                                                     \
+                batch += count;                                                                                       \
+            }                                                                                                         \
             _dst = (_type *)batch;                                                                                     \
         }                                                                                                              \
     }
@@ -1417,20 +1421,12 @@ extern const SkyAtomicIndexTable D_0064F990;
 /* The atomic material pipelines' instance callback (SkyMaterialInstance's for atomics): expands the mesh's vertices
  * into the batches of each cluster the node uploads, the interpolation's second morph target into the morph clusters.
  * Name invented.
- * Not matched yet (#1493): written as the world sector's (ps2allmaterial.c's func_00396018, matched): the walk's
- * variables and the batch count at function scope, set by a plain-brace cluster macro, one statement macro for the
- * walk's setup, the copies reading each vertex through a pointer to it. The second morph target is a variable of its
- * own: one variable for both has 7 refs over 245 insns, which puts it ahead of the hoisted batch sizes in global
- * allocation and swaps their registers ($s7/$s2, 0x00392F6C). 1034 instructions as the game's, 64 lines differ, 20
- * beyond the registers. Left: the geometry's load ahead of the cache entry's (0x00392E24) and the XYZ test's after
- * the morph target's (0x00392F70: the game reloads doXYZ into $a0, which the morph target's addu reads, so reorg
- * fills the branch's delay slot from its target), and the batch skip, in $a1 in the game (0x003930B4) and in $v1
- * here: replayed, it needs $v1 and $a0 unavailable to it in find_reg's first pass (a conflict, or a lower-priority
- * neighbour's preference: regs_someone_prefers), and here no neighbour holds or prefers either. */
+ * The count is shared with the walk macros. After vertex processing it holds the qword stride;
+ * forced morph clusters advance directly by their morph stride. The geometry is fetched with the walk setup. */
 RwBool func_00392DF0(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpAtomic *atomic = (RpAtomic *)ps2AllPipeData->sourceObject;
-    RpGeometry *geometry = atomic->geometry;
+    RpGeometry *geometry;
     RpInterpolator *interpolator = &atomic->interpolator;
     SkyResEntryHeaderFull *header = (SkyResEntryHeaderFull *)(*ps2AllPipeData->cacheEntryRef + 1);
     RwInt32 numVerts = header->numVerts;
@@ -1446,6 +1442,7 @@ RwBool func_00392DF0(RxPS2AllPipeData *ps2AllPipeData)
     RwInt32 left;
     RwInt32 count;
 
+    geometry = atomic->geometry;
     SkyAtomicWalkSetup(ps2AllPipeData);
 
     doXYZ = (ps2AllPipeData->meshInstance & 0x10) && SkyAtomicClusterFilled(ps2AllPipeData, CL_XYZ);
