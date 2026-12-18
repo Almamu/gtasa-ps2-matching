@@ -6,10 +6,12 @@ matched:
 - SkyRasterSetImageNormal
 - SkyRasterSetImageNormalPalettised
 - _rwSkyImageFindRasterFormat
+- _rwSkyImageGetRaster
 - _rwSkyPixelToRGB
 - _rwSkyRGBToPixel
 - _rwSkyRasterSetImage
 constants:
   SkyRasterConvertPalette+0x24: 0x0064F340
   _rwSkyImageFindRasterFormat+0x54: 0x0064F200
+  _rwSkyImageGetRaster+0xa48: 0x0064F220
   skyClutSwizzle: 0x0064F1E8

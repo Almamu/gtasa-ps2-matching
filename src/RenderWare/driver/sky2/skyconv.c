@@ -474,11 +474,8 @@ static void SkyRGBAFrom8888(RwRGBA *color, RwUInt32 pixel)
 
 // Reads a raster back into an image of its size: palettised images take the raster's palette (and its indices, a 4-bit
 // raster's unpacked to a byte each), 32-bit ones the colours themselves (0x003617C0).
-// TODO(#1283): 942/978 words match; same size and shape. One counter, i, serves the palette loops and the pixel loops
-// alike (a separate x was 630/978). The palette loops walk the image's palette pointer itself: loop.c then ends them
-// on the source pointer (src + 0x20, 0x003618D8), as the original does, where &palette[i] (or a copy of the pointer
-// walked instead) ends them on the palette giv. Left: the 32-bit image's palettised pixel loops, where the original
-// keeps the index and the pixel in $a1 (0x00362268, 0x00362320, 0x0036246C), here $v0 and $v1.
+// Palettised 32-bit image paths reuse a pixel temporary for its packed index and looked-up colour
+// (0x00362268, 0x00362320, 0x0036246C). The 1555 temporary stays a halfword through conversion.
 RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
 {
     RwImage *image = (RwImage *)imageIn;
@@ -667,13 +664,14 @@ RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
 
                 for (i = 0; i < raster->width; i++)
                 {
-                    RwUInt32 index;
+                    RwUInt16 pixel;
 
                     if ((i + raster->nOffsetX) & 1)
-                        index = *src++ >> 4;
+                        pixel = *src++ >> 4;
                     else
-                        index = *src & 0x0F;
-                    SkyRGBAFrom1555(dst, rasterPalette[index]);
+                        pixel = *src & 0x0F;
+                    pixel = rasterPalette[pixel];
+                    SkyRGBAFrom1555(dst, pixel);
                     dst++;
                 }
                 break;
@@ -685,13 +683,14 @@ RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
 
                 for (i = 0; i < raster->width; i++)
                 {
-                    RwUInt32 index;
+                    RwUInt32 pixel;
 
                     if ((i + raster->nOffsetX) & 1)
-                        index = *src++ >> 4;
+                        pixel = *src++ >> 4;
                     else
-                        index = *src & 0x0F;
-                    SkyRGBAFrom8888(dst, rasterPalette[index]);
+                        pixel = *src & 0x0F;
+                    pixel = rasterPalette[pixel];
+                    SkyRGBAFrom8888(dst, pixel);
                     dst++;
                 }
                 break;
@@ -718,9 +717,10 @@ RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
 
                 for (i = 0; i < raster->width; i++)
                 {
-                    const RwUInt32 index = *src++;
+                    RwUInt32 pixel = *src++;
 
-                    SkyRGBAFrom8888(dst, rasterPalette[(index & 0xE7) | skyClutSwizzle[(index >> 3) & 3]]);
+                    pixel = rasterPalette[(pixel & 0xE7) | skyClutSwizzle[(pixel >> 3) & 3]];
+                    SkyRGBAFrom8888(dst, pixel);
                     dst++;
                 }
                 break;
