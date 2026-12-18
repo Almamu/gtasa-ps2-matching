@@ -11,11 +11,9 @@
    skin is split) and an unused weight is cleared. The platform data counts the vertices by their number of weights. */
 #define SKINWEIGHTCOUNTS(skin) ((RwUInt32 *)(skin)->platformData)
 #define SKINWEIGHTINDEXMASK 0x3FF
-#define SKINWEIGHTSETINDEX(bits, index) (((bits) & ~SKINWEIGHTINDEXMASK) | (((index) + 1) << 2))
 
-/* _rpSkinInitialize. Not matched yet: the same code and length as the original (with this file's options), but for
-   the register allocation (the original keeps the first loop's weights pointer in the register it's loaded into, and
-   each weight's bits in one register, v1/a0). */
+/* _rpSkinInitialize. Each loop keeps its own weight bits and bone index; the remapped path needs a
+ * different temporary lifetime while looking up each bone (0x00374FA8 onward). */
 RpGeometry *func_00374E30(RpGeometry *geometry)
 {
     if (!(RpGeometryGetFlags(geometry) & rpGEOMETRYNATIVE))
@@ -24,8 +22,6 @@ RpGeometry *func_00374E30(RpGeometry *geometry)
         RwUInt32 numVertices;
         RwUInt32 *weights;
         RwUInt8 *indices;
-        RwUInt32 bits;
-        RwUInt32 index;
         RwUInt32 i;
 
         skin = RpSkinGeometryGetSkin(geometry);
@@ -43,11 +39,18 @@ RpGeometry *func_00374E30(RpGeometry *geometry)
         {
             for (i = 0; i < numVertices; i++)
             {
+                RwUInt32 bits;
+                RwUInt32 index;
                 RwUInt32 *count = &SKINWEIGHTCOUNTS(skin)[0];
 
-                weights[0] = SKINWEIGHTSETINDEX(weights[0], indices[0]);
+                bits = weights[0];
+                index = indices[0];
+                bits &= ~SKINWEIGHTINDEXMASK;
+                bits |= (index + 1) << 2;
+                weights[0] = bits;
 
-                bits = weights[1] & ~SKINWEIGHTINDEXMASK;
+                bits = weights[1];
+                bits &= ~SKINWEIGHTINDEXMASK;
                 index = indices[1];
                 if (((RwMatrixWeights *)weights)->w1 == 0.0f)
                     bits = 0;
@@ -58,7 +61,8 @@ RpGeometry *func_00374E30(RpGeometry *geometry)
                 }
                 weights[1] = bits;
 
-                bits = weights[2] & ~SKINWEIGHTINDEXMASK;
+                bits = weights[2];
+                bits &= ~SKINWEIGHTINDEXMASK;
                 index = indices[2];
                 if (((RwMatrixWeights *)weights)->w2 == 0.0f)
                     bits = 0;
@@ -69,7 +73,8 @@ RpGeometry *func_00374E30(RpGeometry *geometry)
                 }
                 weights[2] = bits;
 
-                bits = weights[3] & ~SKINWEIGHTINDEXMASK;
+                bits = weights[3];
+                bits &= ~SKINWEIGHTINDEXMASK;
                 index = indices[3];
                 if (((RwMatrixWeights *)weights)->w3 == 0.0f)
                     bits = 0;
@@ -90,39 +95,52 @@ RpGeometry *func_00374E30(RpGeometry *geometry)
         {
             for (i = 0; i < numVertices; i++)
             {
+                RwUInt32 bits;
+                RwUInt32 index;
                 RwUInt32 *count = &SKINWEIGHTCOUNTS(skin)[0];
 
-                weights[0] = SKINWEIGHTSETINDEX(weights[0], skin->skinSplitData.matrixRemapIndices[indices[0]]);
+                bits = weights[0];
+                index = indices[0];
+                bits &= ~SKINWEIGHTINDEXMASK;
+                index = skin->skinSplitData.matrixRemapIndices[index];
+                bits |= (index + 1) << 2;
+                weights[0] = bits;
 
-                bits = weights[1] & ~SKINWEIGHTINDEXMASK;
+                bits = weights[1];
+                bits &= ~SKINWEIGHTINDEXMASK;
                 index = indices[1];
                 if (((RwMatrixWeights *)weights)->w1 == 0.0f)
                     bits = 0;
                 else
                 {
-                    bits |= (skin->skinSplitData.matrixRemapIndices[index] + 1) << 2;
+                    index = skin->skinSplitData.matrixRemapIndices[index];
+                    bits |= (index + 1) << 2;
                     count++;
                 }
                 weights[1] = bits;
 
-                bits = weights[2] & ~SKINWEIGHTINDEXMASK;
+                bits = weights[2];
+                bits &= ~SKINWEIGHTINDEXMASK;
                 index = indices[2];
                 if (((RwMatrixWeights *)weights)->w2 == 0.0f)
                     bits = 0;
                 else
                 {
-                    bits |= (skin->skinSplitData.matrixRemapIndices[index] + 1) << 2;
+                    index = skin->skinSplitData.matrixRemapIndices[index];
+                    bits |= (index + 1) << 2;
                     count++;
                 }
                 weights[2] = bits;
 
-                bits = weights[3] & ~SKINWEIGHTINDEXMASK;
+                bits = weights[3];
+                bits &= ~SKINWEIGHTINDEXMASK;
                 index = indices[3];
                 if (((RwMatrixWeights *)weights)->w3 == 0.0f)
                     bits = 0;
                 else
                 {
-                    bits |= (skin->skinSplitData.matrixRemapIndices[index] + 1) << 2;
+                    index = skin->skinSplitData.matrixRemapIndices[index];
+                    bits |= (index + 1) << 2;
                     count++;
                 }
                 weights[3] = bits;
