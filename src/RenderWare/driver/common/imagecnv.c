@@ -277,8 +277,8 @@ void func_003486B0(RwRGBA *color, const RwUInt8 *src, const RwImage *image, RwIn
     color->alpha = (RwUInt8)(alpha >> shift);
 }
 
-/* The index of the palette entry nearest a colour, weighing the channels 30:59:11 and alpha 50. Draft, not matched
-   yet (#163): the game keeps the weights out of the loop's registers and spills the colour's channels */
+/* The index of the palette entry nearest a colour, weighing the channels 30:59:11 and alpha 50.
+   The channel differences are stored as bytes in an RwRGBA before being squared. */
 RwInt32 func_003488A0(const RwRGBA *palette, const RwRGBA *color, RwInt32 numColors)
 {
     RwInt32 best = 0x7FFFFFFF;
@@ -287,16 +287,20 @@ RwInt32 func_003488A0(const RwRGBA *palette, const RwRGBA *color, RwInt32 numCol
 
     for (i = 0; i < numColors; i++)
     {
-        const RwUInt8 dr = color->red - palette->red;
-        const RwUInt8 dg = color->green - palette->green;
-        const RwUInt8 db = color->blue - palette->blue;
-        const RwUInt8 da = color->alpha - palette->alpha;
-        const RwInt32 distance = dr * dr * 30 + dg * dg * 59 + db * db * 11 + da * da * 50;
+        RwRGBA delta;
+        RwInt32 distance;
+
+        delta.red = color->red - palette->red;
+        delta.green = color->green - palette->green;
+        delta.blue = color->blue - palette->blue;
+        delta.alpha = color->alpha - palette->alpha;
+        distance = delta.red * delta.red * 30 + delta.green * delta.green * 59 + delta.blue * delta.blue * 11 +
+                   delta.alpha * delta.alpha * 50;
 
         if (distance < best)
         {
-            best = distance;
             bestIndex = i;
+            best = distance;
         }
         palette++;
     }
