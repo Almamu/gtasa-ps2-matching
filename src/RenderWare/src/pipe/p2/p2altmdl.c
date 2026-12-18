@@ -3,8 +3,7 @@
 #include "p2nodetypes.h"
 
 /* The PS2 build of RenderWare's p2altmdl.c: the embedded packet's moves between pipelines and nodes (0x36a848-0x36af84,
-   between bapipe.c's and p2core.c's code, as the SDK's file order has it). Only _rxPacketDestroy matches; the others
-   are drafts, the PC version's bodies */
+   between bapipe.c's and p2core.c's code, as the SDK's file order has it). */
 
 enum
 {
@@ -138,47 +137,60 @@ void _rxEmbeddedPacketBetweenPipelines(RxPipeline *fromPipeline, RxPipeline *toP
     }
 }
 
+/* The Android reference's DWARF puts the body at p2altmdl.cpp:212:5, with a result local outside it and no
+   cluster-pointer local inside: evidence for one statement macro (name invented here). The PS2 code agrees: its loop note
+   keeps the output lookup after the frame saves (0x0036AA20), and the extra loop depth makes gcc save the packet
+   around RxHeapFree in a caller-save slot (0x0036AAF4), instead of spilling it for the whole function. */
+#define rxEmbeddedPacketBetweenNodesMacro(_result, _pipeline, _nodeFrom, _whichOutput)                                \
+    MACRO_START                                                                                                       \
+    {                                                                                                                 \
+        RwUInt32 outputIndex = (_nodeFrom)->outputs[(_whichOutput)];                                                  \
+                                                                                                                      \
+        if (outputIndex != (RwUInt32)-1)                                                                              \
+        {                                                                                                             \
+            RxPipelineNode *nodeTo = &(_pipeline)->nodes[outputIndex];                                                \
+                                                                                                                      \
+            if ((_pipeline)->embeddedPacketState > rxPKST_UNUSED)                                                     \
+            {                                                                                                         \
+                RxPacket *packet = (_pipeline)->embeddedPacket;                                                       \
+                RwUInt32 outputMask = 1 << (_whichOutput);                                                            \
+                                                                                                                      \
+                /* slotsContinue[0] combines every slot's mask; slot n uses slotsContinue[n + 1]. */                  \
+                if (!(packet->slotsContinue[0] & outputMask))                                                         \
+                {                                                                                                     \
+                    RwUInt32 n = packet->numClusters;                                                                 \
+                                                                                                                      \
+                    do                                                                                                \
+                    {                                                                                                 \
+                        if (!(packet->slotsContinue[n] & outputMask))                                                 \
+                        {                                                                                             \
+                            rxClusterDestroyMacro(&packet->clusters[n - 1]);                                          \
+                        }                                                                                             \
+                    } while (--n);                                                                                    \
+                }                                                                                                     \
+                                                                                                                      \
+                packet->inputToClusterSlot = nodeTo->inputToClusterSlot;                                              \
+                packet->slotsContinue = nodeTo->slotsContinue;                                                        \
+                packet->slotClusterRefs = nodeTo->slotClusterRefs;                                                    \
+                                                                                                                      \
+                (_pipeline)->embeddedPacketState = rxPKST_PENDING;                                                    \
+            }                                                                                                         \
+                                                                                                                      \
+            (_result) = nodeTo;                                                                                       \
+        }                                                                                                             \
+                                                                                                                      \
+        else                                                                                                          \
+        {                                                                                                             \
+            (_result) = NULL;                                                                                         \
+        }                                                                                                             \
+    }                                                                                                                 \
+    MACRO_STOP
+
 RxPipelineNode *_rxEmbeddedPacketBetweenNodes(RxPipeline *pipeline, RxPipelineNode *nodeFrom, RwUInt32 whichOutput)
 {
-    RwUInt32 outputIndex = nodeFrom->outputs[whichOutput];
-
-    if (outputIndex != (RwUInt32)-1)
-    {
-        RxPipelineNode *nodeTo = &pipeline->nodes[outputIndex];
-
-        if (pipeline->embeddedPacketState > rxPKST_UNUSED)
-        {
-            RxPacket *packet = pipeline->embeddedPacket;
-            RwUInt32 outputMask = 1 << whichOutput;
-
-            /* slotsContinue[0] is every slot's mask ANDed (p2dep), slot n's mask is slotsContinue[n + 1]: unless this
-               output carries every cluster on, reset the ones it doesn't */
-            if (!(packet->slotsContinue[0] & outputMask))
-            {
-                RwUInt32 n = packet->numClusters;
-
-                do
-                {
-                    if (!(packet->slotsContinue[n] & outputMask))
-                    {
-                        RxCluster *cl = &packet->clusters[n - 1];
-
-                        rxClusterDestroyMacro(cl);
-                    }
-                } while (--n);
-            }
-
-            packet->inputToClusterSlot = nodeTo->inputToClusterSlot;
-            packet->slotsContinue = nodeTo->slotsContinue;
-            packet->slotClusterRefs = nodeTo->slotClusterRefs;
-
-            pipeline->embeddedPacketState = rxPKST_PENDING;
-        }
-
-        return nodeTo;
-    }
-
-    return NULL;
+    RxPipelineNode *result;
+    rxEmbeddedPacketBetweenNodesMacro(result, pipeline, nodeFrom, whichOutput);
+    return result;
 }
 
 void _rxPacketDestroy(RxPacket *packet)
