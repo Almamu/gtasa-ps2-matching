@@ -3,6 +3,7 @@ compiler: ee-gcc2.9-991111-01-dtls13010
 matched:
 - _dualPrimeVector
 - _getAllRefs
+- _getRef0
 - _motionComp0
 constants:
   invalidBackwardMotionType: 0x0089D368

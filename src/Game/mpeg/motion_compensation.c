@@ -12,7 +12,7 @@ typedef struct MpegMotionImage
 /* what one reference block function (_rix_*, _ri0_*) is given: the half of a prediction it fetches */
 typedef struct MpegReferenceBlock
 {
-    unsigned char *destination;
+    short *destination; /* _rix_000 (0x008914D8) expands reference bytes to 16-bit prediction samples. */
     int x;
     int rows;
     int wrappedRows;
@@ -69,7 +69,7 @@ typedef struct MpegMotionState
     MpegMotionBuffer buffers[2];
     int bufferIndex;
     unsigned char unknown824[0xC];
-    unsigned char *workBuffer;
+    short *workBuffer;
     unsigned char unknown834[0x48];
     int directReference; /* invented name: the reference image is read in place, not from a copy */
 } MpegMotionState;
@@ -259,35 +259,43 @@ void _getAllRefs(MpegMotionState *state, int pixelX, int pixelY, int flags, int 
     }
 }
 
-/* fills the buffer's next prediction: where its luma and chroma come from in the reference image
-   Not matched yet: the statements, their order and the branch layout line up with the game's (the wrapping tests
-   written as the game's: the plain case second, so its two copies are cross-jumped into one; the chroma bottom
-   computed before the top in the direct case), but its registers and scheduling don't (which arguments stay in $s
-   registers, which go to the stack). */
+/* Select the top chroma row when direct prediction wraps into the adjacent macroblock (name reconstructed). */
+static inline void setDirectChromaTop(MpegReferenceBlock *chroma, unsigned char *left, unsigned char *right,
+                                     int position, int rowOffset)
+{
+    /* compared unsigned (sltiu at 0x0088F6AC) */
+    if ((unsigned int)(position + rowOffset) <= 768)
+        chroma->top = left + position + rowOffset;
+    else
+        chroma->top = right + position + rowOffset - 768;
+}
+
+/* Fill the buffer's next prediction: where its luma and chroma come from in the reference image. */
 void _getRef0(MpegMotionState *state, MpegMotionImage *image, int fieldSelect, int destField, int offset,
               int rows, int pixelX, int pixelY, int mvx, int mvy, int fieldPicture, int average)
 {
+    short *work = state->workBuffer;
     int n = state->buffers[state->bufferIndex].predictionCount;
     MpegReferenceBlock *luma = &state->buffers[state->bufferIndex].luma[n];
     MpegReferenceBlock *chroma = &state->buffers[state->bufferIndex].chroma[n];
-    unsigned char *work = state->workBuffer;
-    unsigned char *left, *right, *prediction;
-    int x, y, mbX, mbY, cmvx, cmvy, cx, cy, cmbX, cmbY, position, halfX, halfY, lumaIndex;
+    unsigned char *left, *right, *prediction, *chromaPrediction;
+    int chromaRows, chromaOffset;
+    int x, y, mbX, mbY, cmvy, cmvx, cmbX, cmbY, position, halfX, halfY, lumaIndex;
 
     x = (mvx >> 1) + pixelX;
     if (fieldPicture)
-        y = pixelY + ((mvy >> 1) << 1) + (offset + fieldSelect);
+        y = ((mvy >> 1) << 1) + offset + (pixelY + fieldSelect);
     else
-        y = pixelY + (mvy >> 1) + (offset + fieldSelect);
+        y = (mvy >> 1) + offset + (pixelY + fieldSelect);
     mbX = x >> 4;
     mbY = y >> 4;
     left = image->pixels + (mbX * image->macroblockHeight + mbY) * 384;
     right = image->pixels + (mbX * image->macroblockHeight + mbY + image->macroblockHeight) * 384;
     state->buffers[state->bufferIndex].left[n] = left;
     state->buffers[state->bufferIndex].right[n] = right;
-    luma->x = x - (mbX << 4);
-    luma->destination = work + (destField + offset) * 32;
     y -= mbY << 4;
+    luma->x = x - (mbX << 4);
+    luma->destination = work + (destField + offset) * 16;
     halfX = mvx & 1;
     halfY = mvy & 1;
     if (halfY)
@@ -331,62 +339,59 @@ void _getRef0(MpegMotionState *state, MpegMotionImage *image, int fieldSelect, i
     luma->height = 16 << fieldPicture;
     lumaIndex = average << 2 | halfX << 1 | halfY;
 
+    chromaRows = rows >> 1;
+    chromaOffset = offset >> 1;
     cmvx = mvx / 2;
     cmvy = mvy / 2;
-    cx = (cmvx >> 1) + (pixelX >> 1);
+    x = (cmvx >> 1) + (pixelX >> 1);
     if (fieldPicture)
-        cy = ((cmvy >> 1) << 1) + (pixelY >> 1) + ((offset >> 1) + fieldSelect);
+        y = ((cmvy >> 1) << 1) + chromaOffset + ((pixelY >> 1) + fieldSelect);
     else
-        cy = (cmvy >> 1) + (pixelY >> 1) + ((offset >> 1) + fieldSelect);
-    cmbX = cx >> 3;
-    cmbY = cy >> 3;
-    chroma->destination = work + (destField + (offset >> 1)) * 16 + 512;
-    chroma->x = cx - (cmbX << 3);
-    cy -= cmbY << 3;
-    rows >>= 1;
+        y = (cmvy >> 1) + chromaOffset + ((pixelY >> 1) + fieldSelect);
+    cmbX = x >> 3;
+    cmbY = y >> 3;
+    y -= cmbY << 3;
     halfX = cmvx & 1;
     halfY = cmvy & 1;
+    chroma->x = x - (cmbX << 3);
+    chroma->destination = work + ((destField + chromaOffset) * 8 + 256);
     if (halfY)
     {
-        if (cy + (rows << fieldPicture) >= 8)
+        if (y + (chromaRows << fieldPicture) >= 8)
         {
-            chroma->rows = (8 >> fieldPicture) - (cy >> fieldPicture) - 1;
-            chroma->wrappedRows = rows - chroma->rows;
+            chroma->rows = (8 >> fieldPicture) - (y >> fieldPicture) - 1;
+            chroma->wrappedRows = chromaRows - chroma->rows;
         }
         else
         {
-            chroma->rows = rows;
+            chroma->rows = chromaRows;
             chroma->wrappedRows = 0;
         }
     }
     else
     {
-        if (cy + (rows << fieldPicture) > 8)
+        if (y + (chromaRows << fieldPicture) > 8)
         {
-            chroma->rows = (8 >> fieldPicture) - (cy >> fieldPicture);
-            chroma->wrappedRows = rows - chroma->rows;
+            chroma->rows = (8 >> fieldPicture) - (y >> fieldPicture);
+            chroma->wrappedRows = chromaRows - chroma->rows;
         }
         else
         {
-            chroma->rows = rows;
+            chroma->rows = chromaRows;
             chroma->wrappedRows = 0;
         }
     }
     position = ((cmbX - mbX) * 2 + (cmbY - mbY)) * 384;
+    chromaPrediction = prediction + position;
     if (!state->directReference)
     {
-        chroma->top = prediction + position + (cy * 8 + 256);
-        chroma->bottom = prediction + position + (cy * 8 + 1024);
+        chroma->top = chromaPrediction + (y * 8 + 256);
+        chroma->bottom = chromaPrediction + (y * 8 + 1024);
     }
     else
     {
-        unsigned char *bottom = right + position + (cy * 8 + 256);
-        /* compared unsigned (sltiu at 0x88F6AC) */
-        if ((unsigned int)(position + (cy * 8 + 256)) <= 768)
-            chroma->top = left + position + (cy * 8 + 256);
-        else
-            chroma->top = bottom - 768;
-        chroma->bottom = bottom;
+        setDirectChromaTop(chroma, left, right, position, y * 8 + 256);
+        chroma->bottom = right + position + (y * 8 + 256);
     }
     chroma->height = 8 << fieldPicture;
 
