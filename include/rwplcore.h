@@ -24,13 +24,16 @@ union RwSplitBits
     volatile RwUInt32 nUInt;
 };
 typedef RwInt32 RwBool;
-typedef long long RwInt64;
-typedef unsigned long long RwUInt64;
 typedef RwUInt8 RwBool8;  /* not RenderWare's: the game's bool8 */
 #if defined(__GNUC__) && !defined(__MWERKS__)
+/* EE GCC has 64-bit long and 128-bit long long; CodeWarrior uses 64-bit long long. */
+typedef long RwInt64;
+typedef unsigned long RwUInt64;
 typedef unsigned int RwUInt128 __attribute__((mode(TI)));
 typedef signed int RwInt128 __attribute__((mode(TI)));
 #else
+typedef long long RwInt64;
+typedef unsigned long long RwUInt64;
 typedef unsigned __int128 RwUInt128;  /* the EE's quadwords (lq/sq) */
 typedef __int128 RwInt128;
 #endif

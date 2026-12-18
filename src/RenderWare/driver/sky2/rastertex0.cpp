@@ -92,7 +92,9 @@ RwRaster *GetRasterMipTbp(RwRaster *raster, RwUInt32 *high1, RwUInt32 *low1, RwU
 
 // Name inferred. Builds the raster's GS TEX1 register: K (bits 32-43) and L (bits 19-20) from the mipmap parameters at
 // 0x14, LCM and MXL from the byte at 0x16, and MMAG/MMIN from the filter mode.
-void GetRasterTex1(RwRaster *raster, RwUInt64 *tex1, RwTextureFilterMode filtering);
+// Keep the existing assembly linkage name with the corrected 64-bit parameter type.
+void GetRasterTex1(RwRaster *raster, RwUInt64 *tex1, RwTextureFilterMode filtering)
+    __asm__("GetRasterTex1__FP8RwRasterPUx19RwTextureFilterMode");
 
 // Handwritten: the filter mode is decoded by repeated `addi $at, ..., -2` (0x00369830, 0x00369844, 0x00369858),
 // an instruction on $at that ee-gcc never emits (spimdisasm flags the function as handwritten), so it stays assembly
