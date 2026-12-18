@@ -261,6 +261,33 @@ static inline void _rwDMAWriteLastCtrl(void)
     }
 }
 
+/* TODO(#1553): the paired queue's polling loop has six NOPs before bc0f (0x0034E164-0x0034E17C).
+ * Automatic short-loop padding produces five; spell out the observed delay until the original wait
+ * variant is recovered. The reason for the extra instruction is unknown. These helper names are invented. */
+#define _rwDMAWaitSPRSixNops()                                                                                                \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        if (*D8_CHCR & D_CHCR_STR_M)                                                                                   \
+        {                                                                                                              \
+            *D_PCR = 0x100;                                                                                            \
+            __asm__ volatile("sync.l\n\tsync.p\n1:\tnop\n\tnop\n\tnop\n\tnop\n\tnop\n\tnop\n\tbc0f 1b");                                                     \
+        }                                                                                                              \
+    }                                                                                                                  \
+    MACRO_STOP
+
+static inline void _rwDMAWriteLastCtrlSixNops(void)
+{
+    if (D_0066C29C)
+    {
+        _rwDMAWaitSPRSixNops();
+        _rwDMAPutLastCtrl();
+        D_0066C294 = NULL;
+        D_0066C298 = NULL;
+        D_0066C29C = 0;
+        D_0066C2A0 = NULL;
+    }
+}
+
 /* The handlers run on the kernel's $gp: they switch to the driver's, saved by func_0034F3E0, and back. Copied with
  * `and`, which ee-gcc never emits for a register copy (it uses daddu), so the original's own inline assembly
  * (0x0034D158, 0x0034D6A0, 0x0034D8CC). Names invented. */
@@ -712,20 +739,13 @@ void func_0034DF88(void *addr, RwUInt32 cmd)
     }
 }
 
-/* Queues a VIF/GIF control entry pair. Still unmatched (#1313): the new control block's stores
- * (0x0034E284: both limits before the link entry,
- * the entries' stores ordered as func_0034E968's note works out) and the copy wait's loop: six nops
- * before the bc0f in the game (0x0034E164-0x0034E17C), five in every other copy of the wait. ee-as (2.9-ee-991111b)
- * pads a backward branch's loop to five words before the branch, counting the bytes between the label and the
- * branch; it never sees an address, and the whole unit assembled as one .text at any of 2100 offsets still gives
- * five. Six is what a loop written with six words in it gives (`1: nop x6; bc0f 1b`: then the bytes and the
- * alignment nop after the loop, 0x0034E184, match), so this function's wait was likely written out with its own
- * nops rather than with _rwDMAWaitSPR. */
+/* Queues a VIF/GIF control entry pair. Its scratchpad wait uses the distinct delay tracked above.
+ * Publish both new block limits before writing the link entry (0x0034E284-0x0034E290). */
 void func_0034E100(RwUInt32 a, RwUInt32 b)
 {
     if ((RwUInt32)D_0066C270 | (RwUInt32)D_0066C274)
         func_0034D8F8();
-    _rwDMAWriteLastCtrl();
+    _rwDMAWriteLastCtrlSixNops();
 
     if (rwDMABufCtrlPtr < D_0066C2C8 - 2)
     {
@@ -756,9 +776,9 @@ void func_0034E100(RwUInt32 a, RwUInt32 b)
         else
         {
             D_0066C2C8 = (RwUInt32 *)(block + 0x78);
+            D_0066C2C4 = (RwUInt8 *)(block + 0x80);
             rwDMABufCtrlPtr[0] = 0x7F;
             rwDMABufCtrlPtr[1] = block;
-            D_0066C2C4 = (RwUInt8 *)(block + 0x80);
             rwDMABufCtrlPtr = (RwUInt32 *)block;
         }
         rwDMABufCtrlPtr[0] = 0x1121;

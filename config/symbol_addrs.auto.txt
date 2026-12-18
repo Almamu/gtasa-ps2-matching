@@ -3838,6 +3838,7 @@ func_0034D688 = 0x0034D688; // type:func
 func_0034D8F8 = 0x0034D8F8; // type:func
 func_0034DD70 = 0x0034DD70; // type:func
 func_0034DF88 = 0x0034DF88; // type:func
+func_0034E100 = 0x0034E100; // type:func
 _rwDMAReqFlip = 0x0034E2D0; // type:func
 func_0034E468 = 0x0034E468; // type:func
 func_0034E968 = 0x0034E968; // type:func
