@@ -12,6 +12,7 @@ matched:
 - RwPalQuantGetMaxDepth
 - RwPalQuantInit
 - RwPalQuantMatchImage
+- RwPalQuantResolvePalette
 - RwPalQuantSetMaxDepth
 - RwPalQuantTerm
 - StatsAdd

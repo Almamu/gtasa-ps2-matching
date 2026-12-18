@@ -674,12 +674,23 @@ RwInt32 ExtractNodes(_rwPalQuantOctNode *root, RwRGBA *palette, RwInt32 nodeInde
     return nodeIndex;
 }
 
-/* Draft, near-miss: the game spills maxcols once more ahead of the leaf count (0x0034BB40) and some saved registers
-   swap */
+/* Assigns a palette index from the tree's zero origin, like nVol's root traversal (name invented).
+   The resolver evaluates the tree, cube and index before initialising the origin (0x0034C148). */
+static inline void nAssignIndex(_rwPalQuantOctNode *root, _rwPalQuantRGBABox *cube, RwInt32 index)
+{
+    RwInt32 origin[4];
+    origin[0] = 0;
+    origin[1] = 0;
+    origin[2] = 0;
+    origin[3] = 0;
+    assignindex(root, origin, QuantDepth, cube, index);
+}
+
 RwInt32 RwPalQuantResolvePalette(RwRGBA *palette, RwInt32 maxcols, RwPalQuant *pq)
 {
     RwRGBA rootOrigin;
     RwInt32 numcols;
+    RwInt32 numleafs;
     RwInt32 i;
 
     /* a call to memset (0x0034B8B0): the unit builds with -fno-builtin */
@@ -694,9 +705,12 @@ RwInt32 RwPalQuantResolvePalette(RwRGBA *palette, RwInt32 maxcols, RwPalQuant *p
         palette[i].alpha = 0;
     }
 
-    numcols = CountLeafs(pq->root, QuantDepth);
-    if (numcols <= maxcols)
+    /* Default to the requested palette size; only the direct leaf palette changes it (0x0034BB30, 0x0034BC0C). */
+    numcols = maxcols;
+    numleafs = CountLeafs(pq->root, QuantDepth);
+    if (numleafs <= maxcols)
     {
+        numcols = numleafs;
         ExtractNodes(pq->root, palette, 0, QuantDepth);
     }
     else
@@ -717,8 +731,8 @@ RwInt32 RwPalQuantResolvePalette(RwRGBA *palette, RwInt32 maxcols, RwPalQuant *p
 
         for (i = 1; i < maxcols; i++)
         {
-            RwReal maxvar = 0.0f;
             RwInt32 which = -1;
+            RwReal maxvar = 0.0f;
 
             for (k = 0; k < i; k++)
             {
@@ -749,18 +763,9 @@ RwInt32 RwPalQuantResolvePalette(RwRGBA *palette, RwInt32 maxcols, RwPalQuant *p
             }
         }
 
-        numcols = maxcols;
-
         for (i = 0; i < maxcols; i++)
         {
-            RwInt32 origin[4];
-
-            origin[0] = 0;
-            origin[1] = 0;
-            origin[2] = 0;
-            origin[3] = 0;
-
-            assignindex(pq->root, origin, QuantDepth, &pq->Mcube[i], i);
+            nAssignIndex(pq->root, &pq->Mcube[i], i);
             RepresentativeColor(&palette[i], &pq->Mvol[i]);
         }
     }
