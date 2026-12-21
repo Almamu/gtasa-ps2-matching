@@ -70,7 +70,7 @@ def compile_dumps(unit, out_dir=None, source=None, compiler=None, extra=()):
 
 def unit_functions(unit, **kw):
     lreg, greg = compile_dumps(unit, **kw)
-    return rtl.load_unit_dumps(lreg, greg)
+    return rtl.load_unit_dumps(lreg, greg, kw.get('compiler') or unit.compiler)
 
 
 def units_defining(name):

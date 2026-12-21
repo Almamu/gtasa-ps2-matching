@@ -19,6 +19,23 @@ FIRST_FPR = 32
 LAST_FPR = 63
 CALL_USED_GPRS = frozenset(range(1, 16)) | {24, 25, 31}  # $at, $v0-$t7, $t8, $t9, $ra
 CALL_USED_FPRS = frozenset(range(32, 52))                 # $f0-$f19
+# the multiply units' registers: HI, LO and the HI/LO pair of the first (64-66) and of the second (76-78, the
+# R5900's mult1/div1 pipeline). 67-75 (the FP condition codes and the like) are never allocated here.
+MULT_UNIT0 = frozenset({64, 65, 66})
+MULT_UNIT1 = frozenset({76, 77, 78})
+CALL_USED_MULT = MULT_UNIT0 | MULT_UNIT1
+HARD_LIMIT = 79  # the hard registers the replays search: 0-78
+
+
+def unavailable_hard(func):
+    """hard registers the allocators never give in this function's compiler: 67-75, and the second multiply
+    unit's in the 2.95 ports (their HI01/LO01/HILO01 classes hold both units' registers, but only the 2.9 ports
+    allocate the second's: a quantity whose first unit's register is taken goes to the second there and to the
+    alternate class, a GPR, in 2.95.3)"""
+    res = set(range(67, 76))
+    if not (getattr(func, 'compiler', None) or '').startswith('ee-gcc2.9-'):
+        res |= MULT_UNIT1
+    return frozenset(res)
 
 
 def reg_name(r):
@@ -188,17 +205,10 @@ class Pseudo:
     bytes: int
     calls: int           # calls crossed
     dies_twice: bool     # `dies in 2 places`: not a candidate for local allocation
-    fp: bool             # preferred class FP_REGS
-    special: bool        # preferred class HI/LO (the multiply/divide unit): not modelled
-    lo: bool             # preferred class LO (the global replay leaves these to last)
     text: str
     mode: str | None = None  # its machine mode in the RTL
-
-    @property
-    def fits_class(self):
-        """whether its preferred class can hold its mode: an FPR only holds SF (DF) values, so an int punned as a
-        float (`(subreg:SF (reg:SI N) 0)`, class FP_REGS) gets no register at all"""
-        return not self.fp or self.mode in (None, 'SF', 'DF')
+    pref_class: str = 'GR_REGS'   # regclass.c's preferred class (reg_preferred_class)
+    alt_class: str = 'ALL_REGS'   # and alternate class (reg_alternate_class): NO_REGS for `X or none`
 
     @property
     def size(self):
@@ -212,6 +222,7 @@ class Block:
     live: list           # registers live at its start
     insns: list          # parsed insns, code_labels, barriers and notes
     loop_depth: int = 1  # flow's loop depth at the block's head
+    live_regs: list = field(default_factory=list)  # every register live at its start, the pseudos too
 
 
 @dataclass
@@ -221,6 +232,7 @@ class Function:
     lreg: str            # this function's part of the .lreg
     greg: str | None     # and of the .greg
     first_pseudo: int    # registers below it are hard ones
+    compiler: str | None = None  # the ee-gcc that wrote the dumps (its register file differs a little)
     pseudos: dict = field(default_factory=dict)
     local_disp: dict = field(default_factory=dict)   # local-alloc's `;; Register N in H`
     blocks: list = field(default_factory=list)
@@ -238,10 +250,95 @@ def parse_pseudos(text):
         cc = re.search(r'crosses (\d+) call', rest)
         regs[r] = Pseudo(n=r, refs=int(m.group(2)), live_length=int(m.group(3)),
                          block=int(b.group(1)) if b else None, bytes=int(by.group(1)) if by else 8,
-                         calls=int(cc.group(1)) if cc else 0, dies_twice='dies in' in rest, fp='FP_REGS' in rest,
-                         special=bool(re.search(r'pref \w*(HI|LO)\w*_REG', rest)),
-                         lo=bool(re.search(r'pref LO', rest)), text=m.group(0))
+                         calls=int(cc.group(1)) if cc else 0, dies_twice='dies in' in rest, text=m.group(0))
+        regs[r].pref_class, regs[r].alt_class = reg_classes(rest)
     return regs
+
+
+def reg_classes(rest):
+    """(preferred, alternate) class from flow.c's dump_flow_info: nothing printed for GR_REGS/ALL_REGS, `pref X`
+    for X/ALL_REGS, `X or none` for X/NO_REGS, `pref X, else Y`"""
+    m = re.search(r'; pref (\w+), else (\w+)', rest)
+    if m:
+        return m.group(1), m.group(2)
+    m = re.search(r'; (\w+) or none', rest)
+    if m:
+        return m.group(1), 'NO_REGS'
+    m = re.search(r'; pref (\w+)', rest)
+    if m:
+        return m.group(1), 'ALL_REGS'
+    return 'GR_REGS', 'ALL_REGS'
+
+
+# the R5900 port's register classes (its REG_CLASS_CONTENTS, as far as the dumps show them): HI01, LO01 and HILO01
+# each hold the register of both multiply units (64/76 HI, 65/77 LO, 66/78 the HI/LO pair); the union classes add
+# the GPRs. TI_REGS (a quadword's) are the GPRs.
+_GPRS = frozenset(range(32))
+_FPRS = frozenset(range(32, 64))
+REG_CLASSES = {
+    'NO_REGS': frozenset(),
+    'GR_REGS': _GPRS,
+    'TI_REGS': _GPRS,
+    'FP_REGS': _FPRS,
+    'HI01_REG': frozenset({64, 76}),
+    'LO01_REG': frozenset({65, 77}),
+    'HILO01_REG': frozenset({66, 78}),
+    'HI01_AND_GR_REGS': _GPRS | {64, 76},
+    'LO01_AND_GR_REGS': _GPRS | {65, 77},
+    'HILO01_AND_GR_REGS': _GPRS | {66, 78},
+    'ALL_REGS': frozenset(range(79)),
+}
+
+
+# mips.c's mips_regno_to_class (REGNO_REG_CLASS) for the registers the allocators give, and the mips16 classes it
+# names (their REG_CLASS_CONTENTS): global.c only takes a preferred register whose class is the first free one's,
+# or a subset or superset of it, so a $t8 (T_REG) preference loses to a first free $v0-$a3/$s0/$s1
+REG_CLASSES.update({
+    'M16_NA_REGS': frozenset({2, 3, 16, 17}),
+    'M16_REGS': frozenset({2, 3, 4, 5, 6, 7, 16, 17}),
+    'T_REG': frozenset({24}),
+    # REGNO_REG_CLASS of each multiply unit register: a class of its own
+    'HI0_REG': frozenset({64}), 'LO0_REG': frozenset({65}), 'HILO0_REG': frozenset({66}),
+    'HI1_REG': frozenset({76}), 'LO1_REG': frozenset({77}), 'HILO1_REG': frozenset({78}),
+})
+
+
+def regno_class(r):
+    if r in (2, 3, 16, 17):
+        return 'M16_NA_REGS'
+    if 4 <= r <= 7:
+        return 'M16_REGS'
+    if r == 24:
+        return 'T_REG'
+    if r < 32:
+        return 'GR_REGS'
+    if r <= LAST_FPR:
+        return 'FP_REGS'
+    return {64: 'HI0_REG', 65: 'LO0_REG', 66: 'HILO0_REG', 76: 'HI1_REG', 77: 'LO1_REG', 78: 'HILO1_REG'}.get(
+        r, 'NO_REGS')
+
+
+def regno_classes_compatible(a, b):
+    ca, cb = regno_class(a), regno_class(b)
+    return ca == cb or class_subset(ca, cb) or class_subset(cb, ca)
+
+
+def class_regs(name):
+    return REG_CLASSES.get(name, _GPRS)
+
+
+def class_subset(a, b):
+    """reg_class_subset_p"""
+    return class_regs(a) <= class_regs(b)
+
+
+def hard_regno_mode_ok(r, m):
+    """an FPR holds a float (an int punned as a float can't go there), the multiply unit's registers an integer"""
+    if FIRST_FPR <= r <= LAST_FPR:
+        return m in (None, 'SF', 'DF')
+    if r >= 64:
+        return m not in ('SF', 'DF')
+    return True
 
 
 def parse_blocks(text):
@@ -258,7 +355,9 @@ def parse_blocks(text):
     for chunk in re.split(r'^(;; (?:Start|End) of basic block .*)$', body, flags=re.M):
         if chunk.startswith(';; Start'):
             live = [int(x) for x in re.findall(r' (\d+)(?= \[\$)', chunk)]
-            cur = dict(n=int(re.search(r'block (\d+)', chunk).group(1)), live=live, text='', depth=depth)
+            live_regs = [int(x) for x in re.findall(r' (\d+)\b', chunk.split('live:', 1)[-1])]
+            cur = dict(n=int(re.search(r'block (\d+)', chunk).group(1)), live=live, text='', depth=depth,
+                       live_regs=live_regs)
             blocks.append(cur)
         elif chunk.startswith(';; End'):
             cur = None
@@ -271,7 +370,7 @@ def parse_blocks(text):
         tree, _ = parse(tokenize(b['text']))
         insns = [x for x in tree if isinstance(x, list)
                  and head(x) in ('insn', 'jump_insn', 'call_insn', 'code_label', 'barrier', 'note')]
-        res.append(Block(n=b['n'], live=b['live'], insns=insns, loop_depth=b['depth']))
+        res.append(Block(n=b['n'], live=b['live'], insns=insns, loop_depth=b['depth'], live_regs=b['live_regs']))
     return res
 
 
@@ -289,7 +388,7 @@ def split_functions(text):
     return {p.splitlines()[0]: p for p in parts}
 
 
-def load_unit_dumps(lreg_text, greg_text):
+def load_unit_dumps(lreg_text, greg_text, compiler=None):
     """every function of a unit's dumps, in the .lreg's order"""
     # the hard registers end below the unit's lowest pseudo (116 for 2.95.3's R5900 port, 84 for the 2.9 ones):
     # pseudo numbers restart at the same value in each function
@@ -298,7 +397,7 @@ def load_unit_dumps(lreg_text, greg_text):
     funcs = []
     for hdr, text in split_functions(lreg_text).items():
         f = Function(name=function_name(hdr), header=hdr, lreg=text, greg=gfuncs.get(hdr),
-                     first_pseudo=first_pseudo if first_pseudo is not None else 1 << 30)
+                     first_pseudo=first_pseudo if first_pseudo is not None else 1 << 30, compiler=compiler)
         f.pseudos = parse_pseudos(text)
         f.local_disp = {int(a): int(b) for a, b in re.findall(r'^;; Register (\d+) in (\d+)\.', text, re.M)}
         f.blocks = parse_blocks(text)
@@ -326,6 +425,18 @@ def ref_depths(func):
                 if r >= func.first_pseudo:
                     d = res.setdefault(r, {})
                     d[b.loop_depth] = d.get(b.loop_depth, 0) + 1
+    return res
+
+
+def hard_regs_mentioned(func):
+    """the hard registers the function's RTL mentions (regs_ever_live before global-alloc)"""
+    res = set()
+    for b in func.blocks:
+        for ins in b.insns:
+            if head(ins) in INSN_CODES:
+                res.update(r for r in reg_mentions(ins[4], []) if r < func.first_pseudo)
+                if head(ins) == 'call_insn':
+                    res.update(r for r in reg_mentions(ins[5:], []) if r < func.first_pseudo)
     return res
 
 

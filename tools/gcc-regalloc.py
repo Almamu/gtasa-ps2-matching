@@ -5,13 +5,13 @@
     python tools/gcc-regalloc.py --all [--compiler ee-gcc2.95.3-136] [-v]
     python tools/gcc-regalloc.py FUNCTION --game [--file COPY] [--refs R=N ...]
 
-Compiles the unit defining FUNCTION (found by searching the ee-gcc units' sources, or --src) with its flags and
-`-dl -dg` (dumps in build/gccsim/), then replays local-alloc's block_alloc on its .lreg and global-alloc's find_reg
-on its .greg, and prints, per quantity / pseudo, the priority's inputs (refs, with the loop depths of the RTL's
-mentions; live range or length; size), the register chosen, whether it agrees with the dump, and why (suggested
-and preferred registers, conflicts, the fake lifetime, find_reg's first-pass skips). What-ifs: --refs changes a
-pseudo's refs (both allocators' priorities; the global order is then recomputed), --move / --order change the global
-allocation order. --file compiles another file (a variant of the source) with the unit's flags.
+Compiles the unit defining FUNCTION (found by searching the ee-gcc units' sources, or --src) with its flags and `-dl
+-dg` (dumps in build/gccsim/), then replays local-alloc's block_alloc on its .lreg and global-alloc's find_reg and
+reload's spilling (retry_global_alloc) on its .greg, and prints, per quantity / pseudo, the priority's inputs (refs,
+with the loop depths of the RTL's mentions; live range or length; size), the register chosen, whether it agrees with the
+dump, and why (suggested and preferred registers, conflicts, the fake lifetime, find_reg's first-pass skips). What-ifs:
+--refs changes a pseudo's refs (both allocators' priorities; the global order is then recomputed), --move / --order
+change the global allocation order. --file compiles another file (a variant of the source) with the unit's flags.
 
 --game maps the game's register to each pseudo (our instructions aligned with the game's, each tied to its RTL insn
 through -dp and an assembler listing) and searches --refs changes that give the game's registers: one change per

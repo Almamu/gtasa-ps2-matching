@@ -46,7 +46,7 @@ def listing(unit, source=None, compiler=None, extra=()):
                           cwd=out_dir, capture_output=True, text=True)
     if proc.returncode:
         raise RuntimeError(f'{unit.src}: assembling the listing failed\n{proc.stderr}')
-    return rtl.load_unit_dumps(lreg, greg), parse_listing(lst.read_text(errors='replace'))
+    return rtl.load_unit_dumps(lreg, greg, compiler or unit.compiler), parse_listing(lst.read_text(errors='replace'))
 
 
 LINE = re.compile(r'^\s*\d+\s+([0-9a-f]{4}) ([0-9A-F]{8,})\s+(.*)$')

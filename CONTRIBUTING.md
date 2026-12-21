@@ -732,8 +732,16 @@ last pass left before the branch.
   condition's register: the `if_then_else` pattern's alternatives each have one value matching the output.
 - A multiply's HI/LO-class result isn't tied to a general register's quantity (reg_meets_class_p), and an `int`
   punned as a `float` (`(subreg:SF (reg:SI N) 0)`, class FP_REGS) gets no register at all: it lives in memory
-  (bacameraapi.c's RwCameraSetNearClipPlane).
-- An `asm` with several outputs numbers them last output first (gcc walks the PARALLEL backwards).
+  (bacameraapi.c's RwCameraSetNearClipPlane). With `pref FP_REGS, else GR_REGS` global-alloc then gives it a GPR.
+- A quantity whose preferred class is taken (a multiply's HI, LO or HI/LO scratch while another multiply holds
+  them) goes to its alternate class (HI01_AND_GR_REGS and the like: the GPRs), and block_alloc searches that one
+  twice, over the fake lifetime and then over the real one, without stopping after the first: the register the
+  first search took stays marked, so the scratch takes the next free GPR and holds both. Two multiplies close
+  together thus take six GPRs from the quantities coloured after them (skyblit.c's _rwSkyRasterRender: the blend
+  loops' colour channels end up in `$t5`-`$s1`).
+- An `asm`'s operands are numbered as recog does: its outputs in order, then its inputs. Operand 0 is tied to an
+  input that must match it (`"0"`) when there is one, else to the first input that dies there (skinsky2.c's
+  func_003C2ED8: the `ppacw` asm's quadword output takes its `"0"` input's `$v1`).
 - With exactly two or three quantities in a block, block_alloc doesn't qsort: it swaps slots by hand but compares
   quantities 0, 1 and 2 by number, not the ones in those slots (`qty_compare (0, 1)`, then `(1, 2)`, then `(0, 1)`
   again). So three quantities come out in an order that isn't by priority: badma.c's func_0034F9F0 colours the
@@ -785,9 +793,13 @@ preferences, then the dispositions):
   `$a3` (0x00394D14).
 - A pseudo crossing calls gets a call-saved register; only when none is free does find_reg retry with the call-used
   ones, and only if CALLER_SAVE_PROFITABLE (regs.h: refs > 4 × calls crossed, loop-weighted; local-alloc.c's
-  find_free_reg has the same test). Then caller-save.c saves it around each call in a stack slot (sq/lq, the GPRs'
-  save mode being TImode: 16 bytes more frame). A variable set twice (`field = i >> 1; field &= 1;`) has the refs for
-  it where one statement doesn't (basky.c's func_003581E8, 0x00358358).
+  find_free_reg has the same test). Then caller-save.c saves it around each call in a stack slot (sq/lq, the GPRs' save
+  mode being TImode: 16 bytes more frame). `$t8` is never caller-saved (mips.c puts it in mips16's one-register T_REG
+  class, so it's in losing_caller_save_reg_set), so the first such pseudo gets `$t9` and the second memory (badma.c's
+  rwDMAHandler, basky.c's func_003522D8). When even that fails, find_reg takes the register local-alloc used least (its
+  pseudos' refs per insn of life below this pseudo's) and sends local-alloc's pseudos there to memory (palquant.c's
+  RwPalQuantResolvePalette, `$s3`). A variable set twice (`field = i >> 1; field &= 1;`) has the refs for it where one
+  statement doesn't (basky.c's func_003581E8, 0x00358358).
 - **Preferences**: a set gets its destination a preference for the hard register of its source, or of its source's
   *first operand* (`x = a | b` prefers a's register, `x = b | a` b's); the preferences of a pseudo that dies in an insn
   setting another are merged into that one. The first preferred register that's free wins. In texturecache.cpp's
@@ -817,11 +829,11 @@ length, size), its register, whether that is the dump's, and why (the registers 
     python tools/gcc-regalloc.py --all                     # every ee-gcc unit: how often the replay is exact
     python tools/gcc-regalloc.py func_00392DF0 --game      # the game's register for each pseudo, and refs for them
 
-Over all the ee-gcc units' dumps (1647 functions) it gives the dump's register to 99.96% of the local pseudos (1640
-functions exactly) and 99.3% of the global ones (1628 functions exactly); `tools/gccsim/__init__.py` lists what it
-doesn't model (the multiply unit's HI/LO classes, reload's retry_global_alloc). So a difference from the game can be
-replayed with a changed priority (`--refs`, `--move`, `--order`) to see what order the game's registers need before
-looking for the source.
+The replay also models the register classes (preferred, then alternate) and reload's spilling, described under
+**Reload** below. Over all the ee-gcc units' dumps (1656 functions) it gives the dump's register to every local and
+every global pseudo; `tools/gccsim/__init__.py` lists what it takes from the dump instead of recomputing (reload's needs
+per insn, a priority order that doesn't recompute). So a difference from the game can be replayed with a changed
+priority (`--refs`, `--move`, `--order`) to see what order the game's registers need before looking for the source.
 
 `--game` works that out from the game's code: it compiles the unit once more with `-dp` (each assembler line names
 the RTL insn it comes from) and a listing, aligns our instructions with the game's by mnemonic, and gives each pseudo
@@ -857,7 +869,14 @@ _rwSkyRasterLock; a loop's copies first in func_003581E8); `--check` and `-v` sh
 quadword store) in two steps (reload1.c). First the set, per insn (`Spilling for insn N` in the `.greg`, printed for
 every insn with a reload, optional ones included): `order_regs_for_reload` ranks the hard registers not live (as hard
 registers) into or out of the insn, those no pseudo live into or out of it is allocated to first, **in allocation
-order** (`$v0` first), then by the refs of the pseudos they would spill; the insn's needs take the first ones. A zero
+order** (`$v0` first), then by the refs of the pseudos they would spill; the insn's needs take the first ones. The
+refs come out multiplied by the number of usable registers from that one up (its counting loop zeroes each entry
+after the earlier steps added to it), so of two registers whose pseudos have equal refs the higher one is spilled
+(skyinst.c's initVu1DispatchStuff spills `$fp`). Every pseudo live at the insn in a spill register is put out of
+it, and retry_global_alloc looks for another register, never its old one or a spill register of an insn where it
+lives: when nothing is left it goes to the stack (initVu1DispatchStuff's tag in `$fp`, ps2allatomic.c's
+func_00392DF0's LO-class variables, which a multiply's LO spill displaces). `gcc-regalloc.py --global` prints this as
+`reload (round N) spilled it from ...`. A zero
 stored twice in a row takes `$v0` both times unless a pseudo in `$v0` is live at the second store (ps2allatomic.c's
 func_00392750, 0x00392C60: the game computes the next write position first). Then the order: `allocate_reload_reg`
 hands each reload the first free register of that set, searching the function's spill registers (all of them, in

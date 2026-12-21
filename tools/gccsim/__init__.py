@@ -13,34 +13,28 @@ Modules:
     sched         haifa-sched's ready list ranking (rank_for_schedule) re-sorted from the -fsched-verbose dumps,
                   with the rule that ordered each insn issued (`python tools/gccsim/sched.py FUNCTION`)
 
-Both replays read everything from the dumps: flow's refs and live lengths, REG_DEAD/REG_UNUSED notes, the conflict
-and preference lists global-alloc prints. What they recompute is the allocators' choices, and they compare each one
-with the register the dump gives the pseudo. Over every ee-gcc unit (`gcc-regalloc.py --all`, 1647 functions, the
-units' own compilers or all with 2.95.3) local-alloc's register is replayed for 99.96% of the pseudos (1640 functions
-exactly) and global-alloc's for 99.3% (1628 functions exactly).
+Both replays read everything from the dumps: flow's refs and live lengths, the register classes regclass chose
+(`pref X, else Y`), REG_DEAD/REG_UNUSED notes, the conflict and preference lists global-alloc prints, and how many
+registers of each class reload's needs took per insn (`Spilling for insn N`). What they recompute is the
+allocators' choices, reload's spill registers and what retry_global_alloc does with the pseudos it spills, and they
+compare each with the register the dump gives the pseudo. Over every ee-gcc unit (`gcc-regalloc.py --all`, 1656
+functions, with the units' own compilers or all with 2.95.3) both are exact: local-alloc's register for all 40893
+local pseudos, global-alloc's and reload's for all 12807 others (also with the 2.9-990721 and 2.9-991111 ports
+forced on every unit, but for one pseudo without .lreg statistics).
 
-Known gaps (what the remaining misses come from):
+The register file (rtl.py): the GPRs, the FPRs, the multiply units' HI, LO and HI/LO pair (64-66; the second
+unit's 76-78, which only the 2.9 ports allocate), regclass's classes over them (HI01_REG is both units' HI,
+HI01_AND_GR_REGS adds the GPRs) and mips.c's REGNO_REG_CLASS, whose one-register classes ($t8's T_REG, each
+multiply register) are never suggested by a tie or caller-saved.
 
-local-alloc
-  - The multiply unit's HI/LO-class pseudos (`pref HI01_REG` and the like: a multiply's result and scratch registers)
-    take the dump's register: their class search (preferred class over the fake and the real lifetime, then the
-    alternate class) isn't modelled, and the GPRs it ends up holding are only marked over their real life. A
-    quantity born across such a multiply can find more registers taken in gcc than in the replay (rtinterp.c's
-    RtAnimInterpolator* functions: an indirect call's address in `$t3`).
-  - A multi-output `asm` with matching ("0", "1") input constraints: recog's operand numbering and must_match_0 are
-    approximated by "the last output is operand 0, tied to its first dying input" (skinsky2.c's func_003C2ED8).
-  - Quantities whose class is a mix of a multiply register and the GPRs (LO01_AND_GR_REGS): update_qty_class isn't
-    modelled (basky.c's func_003522D8).
+Known gaps:
 
-global-alloc
-  - The .greg's dispositions are after reload: a pseudo reload spilled (its register taken as a spill register) and
-    gave another one with retry_global_alloc, often `$fp` once the frame pointer is eliminated, isn't replayed, and
-    the pseudos allocated after it in the replay then differ too (bamemory.c's RwFreeListPurgeAllFreeLists,
-    bameshopapi.c's TriStripBinEntryArrayCreate, motion_compensation.c's _motionComp0).
-  - Between call-saved registers nothing has used yet (the second pass), the dump sometimes has two pseudos the
-    other way round from their order in `;; N regs to allocate` (stdkeystream.c's RpHAnimKeyFrameStreamRead,
-    `$s5`/`$s6`); the order or the caller-save bookkeeping behind it isn't understood yet.
+  - allocno_compare's priority is recomputed from the .lreg's statistics; when the recomputed order differs from
+    the dump's, the dump's is used (and a --refs what-if can't reorder it).
   - The local pseudos' preferences and copy preferences are approximated (regs_someone_prefers and the copy
-    preference merging through dying pseudo-to-pseudo copies), as is allocno_compare's priority (from the .lreg's
-    statistics; when the recomputed order differs from the dump's the dump's is used).
+    preference merging through dying pseudo-to-pseudo copies).
+  - Reload's needs are the dump's (how many registers of each class each insn's reloads took), not recomputed
+    from the insns' constraints: a what-if that changes which pseudos are in memory keeps the compiled needs.
+  - Tying uses the md's operand order only for asms; other insns tie their output to the first dying register
+    operand of the RTL expression, which the R5900 patterns have always matched so far.
 """

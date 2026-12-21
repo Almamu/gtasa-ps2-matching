@@ -8,25 +8,52 @@ The model:
    ones whose first set has a constant equivalence). The same order over every allocno, the locally allocated ones
    too, is recomputed: it decides regs_someone_prefers, and with a --refs what-if it replaces the dump's order.
 2. Registers already used: the call-used ones, and those local-alloc gave (used_so_far starts with them).
-3. Each pseudo, in order (LO-preferring ones last, HI/LO ones keep the dump's register), excludes its hard
-   conflicts, the call-used registers if it crosses a call, the registers of conflicting pseudos already allocated
-   (or placed by local-alloc). find_reg's first pass also skips registers nothing has used yet (a call-saved one
+3. Each pseudo, in order, searches its preferred class, then (if that found nothing) its alternate class: a
+   LO-class variable crossing a call gets a GPR, `$fp` if that's all that's left (bamemory.c's
+   RwFreeListPurgeAllFreeLists), and an int punned as a float (`pref FP_REGS, else GR_REGS`) a GPR. It excludes
+   its hard conflicts, the call-used registers if it crosses a call, the registers conflicting pseudos were given
+   (or placed in by local-alloc). find_reg's first pass also skips registers nothing has used yet (a call-saved one
    before its first allocation) and those a conflicting lower-priority allocno prefers and it doesn't
-   (regs_someone_prefers); a second pass takes any free one. Once one is found, a free preferred register of the
-   same file wins instead: the copy preferences first (a pseudo set from or copied to a hard register, merged through
-   a dying copy between pseudos), then the others, each in register number order.
+   (regs_someone_prefers); a second pass takes any free one. Once one is found, a free preferred register wins
+   instead if its REGNO_REG_CLASS is the found one's, or a subset or superset of it (mips.c's mips16 classes: a $t8
+   preference, T_REG, loses to a first free $v0-$a3/$s0/$s1): the copy preferences first (a pseudo set from or
+   copied to a hard register, merged through a dying copy between pseudos), then the others, in number order.
 4. If nothing is free and the pseudo crosses calls, find_reg retries with the call-used registers when
-   CALLER_SAVE_PROFITABLE (refs > 4 * calls crossed); else the pseudo stays in memory.
+   CALLER_SAVE_PROFITABLE (refs > 4 * calls crossed), never $t8 or HI/LO (losing_caller_save_reg_set: one-register
+   REGNO_REG_CLASSes; $t8 is mips16's T_REG), so the first caller-saved one is $t9 (badma.c's rwDMAHandler).
+5. Else, for a one-word pseudo, the register local-alloc used least (its local pseudos' refs over their live
+   lengths, below this pseudo's) is taken from them and those go to memory (palquant.c's
+   RwPalQuantResolvePalette: `$s3`); else it stays in memory.
+6. Then reload (`_reload`): each round of the .greg's `Spilling for insn N.` lists gives each insn's needs (how many
+   registers of each class its reloads took); find_reload_regs meets them in order_regs_for_reload's ranking over
+   the replayed allocation (the registers no pseudo live at the insn has, in number order, then the least used;
+   `uses` counts the refs of the pseudos in a register times the number of usable registers from it up, a quirk of
+   its loop, so a tie goes to the higher register), and every pseudo live before or after the insn in one of them
+   is spilled. finish_spills gives each a register again (retry_global_alloc: find_reg in its classes, without the
+   kick-out, never its old register or a spill register of an insn where it lives), or the stack: skyinst.c's
+   initVu1DispatchStuff loses its `$fp` quadword, ps2allatomic.c's func_00392DF0 its LO-class variables. Over the
+   dumps this reproduces every spill register reload chose.
 """
 import math
 import re
 
 from . import rtl
-from .rtl import head, regno
+from .rtl import head, regno, reg_name
 
 FIXED = {0, 1, 26, 27, 28, 29, 31}  # $zero, $at, $k0, $k1, $gp, $sp, $ra (find_reg's used1 starts with them)
+CALL_FIXED = FIXED                  # call_fixed_reg_set: find_reg's start when it accepts call-clobbered registers
 GLOBAL_GPRS = [r for r in range(2, 32) if r not in (26, 27, 28, 29, 31)]
-CALL_USED = rtl.CALL_USED_GPRS | rtl.CALL_USED_FPRS
+CALL_USED = rtl.CALL_USED_GPRS | rtl.CALL_USED_FPRS | rtl.CALL_USED_MULT
+HARD_LIMIT = rtl.HARD_LIMIT  # the GPRs, the FPRs, the multiply units' HI, LO and their pair
+# losing_caller_save_reg_set: the registers whose REGNO_REG_CLASS has one register (CLASS_LIKELY_SPILLED_P), which
+# caller-save can't use: mips.c's mips_regno_to_class puts $t8 in T_REG (the mips16 T register), and each multiply
+# unit register is a class of its own
+LOSING_CALLER_SAVE = frozenset({24}) | rtl.CALL_USED_MULT
+ELIMINABLE = frozenset({30})  # the frame pointer (the arg and return address pointers aren't GPRs)
+SPILL_FIXED = frozenset({0, 1, 26, 27, 28, 29, 31})  # fixed_regs: never spill registers
+# the R5900 port's hard registers above the multiply unit's (up to FIRST_PSEUDO_REGISTER, 116) that
+# order_regs_for_reload counts as usable: fitted to the dumps' spill registers
+EXTRA_SPILLABLE = 0
 
 
 def allocno_priority(p, refs):
@@ -86,6 +113,88 @@ def copy_preferences(func, order, conf, disp):
     return copies
 
 
+def spill_rounds(greg):
+    """the `Spilling for insn N.` / `Spilling reg R.` lists of each round of reload's loop (a round ends where
+    finish_spills printed what it moved, ` Register N now ...`): [[(insn uid, {spill registers})]]"""
+    rounds, cur, moved = [], [], False
+    for line in greg.splitlines():
+        m = re.match(r'Spilling for insn (\d+)\.', line)
+        if m:
+            if moved:
+                rounds.append(cur)
+                cur, moved = [], False
+            cur.append((int(m.group(1)), set()))
+            continue
+        m = re.match(r'Spilling reg (\d+)\.', line)
+        if m and cur:
+            cur[-1][1].add(int(m.group(1)))
+            continue
+        if re.match(r' Register \d+ now ', line):
+            moved = True
+        if line.startswith(';; Register dispositions'):
+            break
+    if cur:
+        rounds.append(cur)
+    return rounds
+
+
+def insn_chains(func, hard=False):
+    """{insn uid: the pseudos live before or after it} as global.c's build_insn_chain records them (a block's
+    live-in set, then each insn's deaths, its stores, and the REG_UNUSED outputs after it); with `hard`, also the
+    hard registers live there: {uid: (pseudos, hard registers)}"""
+    first = func.first_pseudo
+    res = {}
+    for b in func.blocks:
+        live = set(b.live_regs) - ELIMINABLE
+        for ins in b.insns:
+            if head(ins) not in rtl.INSN_CODES:
+                continue
+            seen = set(live)
+            for r in rtl.dead_regs(ins, 'REG_DEAD'):
+                live.discard(r)
+            for kind, d, _ in rtl.sets_of(ins[4]):
+                r = rtl.dest_reg(d)
+                if r is not None and regno(r) not in ELIMINABLE:
+                    live.add(regno(r))
+            seen |= live
+            for r in rtl.dead_regs(ins, 'REG_UNUSED'):
+                live.discard(r)
+            ps = {r for r in seen if r >= first}
+            res[int(ins[1])] = (ps, {r for r in seen if r < first}) if hard else ps
+    return res
+
+
+def spill_class(r):
+    """the class a spill register met a need of: 0 the GPRs, 1 the FPRs, then HI, LO and the pair"""
+    return 0 if r < 32 else 1 if r < 64 else r
+
+
+def order_regs_for_reload(pseudos, hard, renumber, refs, extra=None, fixed=SPILL_FIXED):
+    """reload1.c's order_regs_for_reload for one insn: the hard registers no pseudo live there is in (in
+    allocation order), then those that are, the fewest uses first; never a fixed one or one live as a hard
+    register. Its loop over the hard registers zeroes register i's count at step i, after the steps before it
+    have each added the refs of the pseudos in it (pseudos_counted is cleared per step), so a register's uses
+    are its pseudos' refs times the number of usable registers from it to the last hard register: of two
+    registers with equal refs the higher one goes first"""
+    extra = EXTRA_SPILLABLE if extra is None else extra
+    bad = set(fixed) | hard
+    refs_in = {}
+    for x in pseudos:
+        r = renumber.get(x)
+        if r is not None:
+            refs_in[r] = refs_in.get(r, 0) + refs.get(x, 0)
+    ok_above = {}
+    n = extra
+    for r in range(HARD_LIMIT - 1, -1, -1):
+        if r not in bad:
+            n += 1
+        ok_above[r] = n
+    uses = {r: refs_in[r] * ok_above[r] for r in refs_in}
+    free = [r for r in range(HARD_LIMIT) if r not in bad and not uses.get(r)]
+    used = sorted((r for r in range(HARD_LIMIT) if r not in bad and uses.get(r)), key=lambda r: (uses[r], r))
+    return free + used
+
+
 class Replay:
     """one function's global allocation replayed: `result` {pseudo: register or None}, `info` {pseudo: details}"""
 
@@ -123,11 +232,12 @@ class Replay:
             self.order.remove(x)
             i = self.order.index(y)
             self.order.insert(i if where == 'before' else i + 1, x)
-        self.local = {p: r for p, r in disp.items() if p not in in_order}
+        # local-alloc's registers (the .lreg's: the .greg's dispositions are after reload, which may move them)
+        self.local = {p: func.local_disp.get(p, r) for p, r in disp.items() if p not in in_order}
+        self.local.update({p: r for p, r in func.local_disp.items() if p not in in_order and r < HARD_LIMIT})
         self.calls = {r for r, p in func.pseudos.items() if p.calls}
-        self.fpr = {r for r, p in func.pseudos.items() if p.fp}
-        self.lo = {r for r, p in func.pseudos.items() if p.lo}
         self.hard_conf = {p: {x for x in c if x < first} for p, c in conf.items()}
+        self.unavailable = rtl.unavailable_hard(func)
         self.result, self.info = self._run()
 
     def _run(self):
@@ -150,7 +260,10 @@ class Replay:
         full = self.full if self.full and [p for p in self.full if p in set(order)] == order else order
         rank = {p: i for i, p in enumerate(full)}
         someone = {}
-        for p in order:
+        for p in conf:
+            if p not in rank:
+                someone[p] = {}
+                continue
             s = {}
             for q in full[rank[p] + 1:]:
                 if q in conf[p] or p in conf.get(q, ()):
@@ -158,74 +271,197 @@ class Replay:
                         s.setdefault(r, []).append(q)
             someone[p] = s
         res, info = {}, {}
-        order = [p for p in order if p not in self.lo] + [p for p in order if p in self.lo]
+        ever = {}
+        pseudos = func.pseudos
+        # local-alloc's registers as global.c sees them: local_reg_n_refs / local_reg_live_length per hard register,
+        # zero for one the RTL uses itself (regs_ever_live) and once global-alloc gives it to an allocno
+        renumber = dict(self.local)
+        local_refs, local_len = {}, {}
+        for x, r in self.local.items():
+            if x in pseudos and r is not None:
+                local_refs[r] = local_refs.get(r, 0) + self.refs.get(x, 0)
+                local_len[r] = local_len.get(r, 0) + pseudos[x].live_length
+        for r in rtl.hard_regs_mentioned(func):
+            local_refs.pop(r, None)
+
+        def find_reg(p, cls, losers, accept_call_clobbered, retrying, i):
+            """global.c's find_reg: (register or None, how, skipped)"""
+            ps = pseudos.get(p)
+            m = ps.mode if ps else None
+            if accept_call_clobbered:
+                used1 = set(CALL_FIXED) | self.unavailable | set(self.hard_conf[p])
+            elif p in self.calls:
+                used1 = set(FIXED) | self.unavailable | set(CALL_USED)
+            else:
+                used1 = set(FIXED) | self.unavailable
+            used1 |= losers
+            used1 |= set(range(HARD_LIMIT)) - rtl.class_regs(cls)
+            used2 = set(used1)
+            used1 |= hardconf[p] - (set(CALL_USED) - self.hard_conf[p] if accept_call_clobbered else set())
+            by = {}
+            for q in pconf[p]:
+                # hard_reg_conflicts only grows: a conflicting pseudo reload spilled still holds its old register
+                for r in ever.get(q, ()):
+                    used1.add(r)
+                    by.setdefault(r, []).append(q)
+            best = None
+            how = None
+            skipped = []
+            for pas in (0, 1):
+                used = set(used1)
+                if pas == 0:
+                    used |= {r for r in range(HARD_LIMIT) if r not in used_so_far}
+                    used |= set(someone[p])
+                best = next((r for r in range(HARD_LIMIT) if r not in used and rtl.hard_regno_mode_ok(r, m)), None)
+                if best is None:
+                    continue
+                plain = best
+                compatible = lambda r: (r not in used and rtl.hard_regno_mode_ok(r, m)
+                                        and rtl.regno_classes_compatible(r, plain))
+                cp = [r for r in sorted(self.copies.get(p, set()) & pref.get(p, set())) if compatible(r)]
+                pr = [r for r in sorted(pref.get(p, ())) if compatible(r)]
+                how = 'pass %d' % (pas + 1)
+                if cp:
+                    best, how = cp[0], how + ', copy preference'
+                elif pr:
+                    best, how = pr[0], how + ', preference'
+                else:
+                    how += ', first free'
+                for r in range(HARD_LIMIT):
+                    if r >= plain:
+                        break
+                    if r in rtl.class_regs(cls) and r not in FIXED and r not in self.unavailable:
+                        skipped.append((r, self._reason(p, r, pas, hardconf, by, local_conf, someone,
+                                                        used_so_far, losers)))
+                break
+            if best is None and not accept_call_clobbered and p in self.calls:
+                refs, ncalls = self.refs.get(p, 0), ps.calls if ps else 0
+                if refs > 4 * ncalls:  # CALLER_SAVE_PROFITABLE: a call-used register saved around calls
+                    b2, how2, sk2 = find_reg(p, cls, losers | LOSING_CALLER_SAVE, True, retrying, i)
+                    if b2 is not None:
+                        return b2, 'caller-save retry (refs %d > 4 x %d calls), %s' % (refs, ncalls, how2), sk2
+            if best is None and not retrying and (ps.size if ps else 1) == 1:
+                # a register local-alloc used less than this allocno would: kick its local pseudos out
+                for r in range(HARD_LIMIT - 1, -1, -1):
+                    if local_refs.get(r) and r not in used2 and rtl.hard_regno_mode_ok(r, m) \
+                            and local_len.get(r) and self.pri_len(p) \
+                            and local_refs[r] / local_len[r] < self.refs.get(p, 0) / self.pri_len(p):
+                        kicked = [x for x, y in renumber.items() if y == r]
+                        for x in kicked:
+                            renumber[x] = None
+                            res[x] = None
+                        i['kicked'] = kicked
+                        return r, 'local-alloc\'s %s used less (%d refs over %d) than this would: kicked out %s' % (
+                            reg_name(r), local_refs[r], local_len[r], ','.join(map(str, kicked))), []
+            return best, how, skipped
+
         for step, p in enumerate(order):
             i = dict(step=step, rank=rank.get(p))
             info[p] = i
-            if p in self.lo and (disp.get(p) is None or disp[p] >= 32 or disp[p] < 2):
-                res[p] = disp.get(p)
-                i['why'] = 'LO class: not modelled, the dump\'s register'
-                continue
-
-            def find(accept_call_used):
-                used1 = set(hardconf[p]) | FIXED
-                if accept_call_used:
-                    used1 -= set(CALL_USED) - self.hard_conf[p]
-                    used1 |= FIXED - {31}
-                allowed = list(range(32, 64)) if p in self.fpr else GLOBAL_GPRS
-                if p in func.pseudos and not func.pseudos[p].fits_class:
-                    allowed = []
-                by = {}
-                for q in pconf[p]:
-                    if q in res:
-                        used1.add(res[q])
-                        by.setdefault(res[q], []).append(q)
-                for pas in (0, 1):
-                    used = set(used1)
-                    if pas == 0:
-                        used |= {r for r in range(64) if r not in used_so_far}
-                        used |= set(someone[p])
-                    best = next((r for r in range(64) if r not in used and r in allowed), None)
-                    if best is None:
-                        continue
-                    plain = best
-                    cp = [r for r in sorted(self.copies.get(p, set()) & pref.get(p, set()))
-                          if r not in used and (r >= 32) == (best >= 32)]
-                    pr = [r for r in sorted(pref.get(p, ())) if r not in used and (r >= 32) == (best >= 32)]
-                    how = 'pass %d' % (pas + 1)
-                    if cp:
-                        best, how = cp[0], how + ', copy preference'
-                    elif pr:
-                        best, how = pr[0], how + ', preference'
-                    else:
-                        how += ', first free'
-                    skipped = []
-                    for r in allowed:
-                        if r >= plain:
-                            break
-                        skipped.append((r, self._reason(p, r, pas, hardconf, by, local_conf, someone,
-                                                        used_so_far)))
-                    return best, how, skipped
-                return None, None, []
-
-            best, how, skipped = find(False)
-            refs, ncalls = self.refs.get(p, 0), func.pseudos[p].calls if p in func.pseudos else 0
-            if best is None and p in self.calls and refs > 4 * ncalls:
-                best, how, skipped = find(True)  # CALLER_SAVE_PROFITABLE: a call-used register saved around calls
+            ps = pseudos.get(p)
+            pcls = ps.pref_class if ps else 'GR_REGS'
+            acls = ps.alt_class if ps else 'ALL_REGS'
+            best, how, skipped = find_reg(p, pcls, set(), False, False, i)
+            if best is None and acls != 'NO_REGS':
+                best, how, skipped = find_reg(p, acls, set(), False, False, i)
                 if how:
-                    how = 'caller-save retry (refs %d > 4 x %d calls), %s' % (refs, ncalls, how)
+                    how = '%s had nothing free; alternate class %s, %s' % (pcls, acls, how)
             res[p] = best
-            if p in func.pseudos and not func.pseudos[p].fits_class:
-                i['why'] = 'its class (FP_REGS) can\'t hold its mode (%s): memory' % func.pseudos[p].mode
-            elif best is not None:
+            if best is not None:
+                ever.setdefault(p, set()).add(best)
+                renumber[p] = best
                 used_so_far.add(best)
+                local_refs.pop(best, None)
                 i['why'] = how + ('; skipped ' + rtl.skip_text(skipped) if skipped else '')
+            elif ps and not any(rtl.hard_regno_mode_ok(r, ps.mode) for r in rtl.class_regs(pcls)
+                                | rtl.class_regs(acls if acls != 'NO_REGS' else pcls)):
+                i['why'] = 'its class (%s) can\'t hold its mode (%s): memory' % (pcls, ps.mode)
             else:
+                refs, ncalls = self.refs.get(p, 0), ps.calls if ps else 0
                 i['why'] = 'no register free' + (' (crosses calls, refs %d <= 4 x %d: no caller-save)' % (refs, ncalls)
-                                                 if p in self.calls else '')
+                                                 if p in self.calls and refs <= 4 * ncalls else '')
+        for p, r in renumber.items():
+            if r is not None:
+                ever.setdefault(p, set()).add(r)
+        self._reload(res, info, renumber, find_reg)
         return res, info
 
-    def _reason(self, p, r, pas, hardconf, by, local_conf, someone, used_so_far):
+    def _reload(self, res, info, renumber, find_reg):
+        """reload1.c's spilling, one pass per round of the .greg's `Spilling for insn N.` lists (the hard registers
+        each insn's reloads took, `Spilling reg R.`): find_reload_regs marks every pseudo live before or after such an
+        insn (build_insn_chain's sets) in one of its spill registers as spilled, and finish_spills gives each a
+        register again with retry_global_alloc: find_reg in its classes, never one it had or one that is a spill
+        register of an insn needing reloads where it lives (pseudo_forbidden_regs), else the stack"""
+        func = self.func
+        rounds = spill_rounds(func.greg)
+        if not rounds:
+            return
+        hard_chains = insn_chains(func, True)
+        chains = {u: c[0] for u, c in hard_chains.items()}
+        previous = {}
+        notes = []
+        self.spill_differs = []
+        for n, dump_spills in enumerate(rounds):
+            # find_reload_regs: each insn's needs (how many registers of each class its reloads took in the dump)
+            # met from order_regs_for_reload's ranking over the replayed allocation, the classes in order
+            spills = []
+            for uid, regs in dump_spills:
+                if uid not in hard_chains:
+                    spills.append((uid, regs))
+                    continue
+                pot = order_regs_for_reload(*hard_chains[uid], renumber, self.refs,
+                                            fixed=SPILL_FIXED | self.unavailable)
+                got = set()
+                for cls in sorted({spill_class(r) for r in regs}):
+                    k = sum(1 for r in regs if spill_class(r) == cls)
+                    got |= set([r for r in pot if spill_class(r) == cls][:k])
+                if got != regs:
+                    self.spill_differs.append((n + 1, uid, sorted(regs), sorted(got)))
+                spills.append((uid, got))
+            spilled = set()
+            for uid, regs in spills:
+                for x in chains.get(uid, ()):
+                    if renumber.get(x) is not None and renumber[x] in regs:
+                        spilled.add(x)
+            if not spilled:
+                continue
+            forbidden = {}
+            for uid, regs in spills:
+                for x in chains.get(uid, ()):
+                    forbidden.setdefault(x, set()).update(regs)
+            for x in spilled:
+                previous.setdefault(x, set()).add(renumber[x])
+                renumber[x] = None
+            for x in sorted(spilled):
+                old = sorted(previous[x])
+                losers = forbidden.get(x, set()) | previous[x]
+                best = None
+                if x in self.conf:
+                    ps = func.pseudos.get(x)
+                    i = info.setdefault(x, dict(step=None, rank=None, why=''))
+                    pcls = ps.pref_class if ps else 'GR_REGS'
+                    acls = ps.alt_class if ps else 'ALL_REGS'
+                    best, how, _ = find_reg(x, pcls, losers, False, True, i)
+                    if best is None and acls != 'NO_REGS':
+                        best, how, _ = find_reg(x, acls, losers, False, True, i)
+                renumber[x] = best
+                if x in res or best is not None:
+                    res[x] = best
+                text = 'reload (round %d) spilled it from %s (a spill register of an insn where it lives); ' \
+                    'retry_global_alloc: %s' % (n + 1, '/'.join(reg_name(r) for r in old),
+                                                reg_name(best) if best is not None else 'the stack')
+                notes.append('%d: %s' % (x, text))
+                if x in info:
+                    info[x]['why'] = (info[x]['why'] + '; ' if info[x].get('why') else '') + text
+        self.reload_notes = notes
+
+    def pri_len(self, p):
+        ps = self.func.pseudos.get(p)
+        return ps.live_length if ps else 0
+
+    def _reason(self, p, r, pas, hardconf, by, local_conf, someone, used_so_far, losers=()):
+        if r in losers:
+            return 'can\'t be caller-saved (a one-register class)'
         if r in self.hard_conf[p]:
             return 'hard conflict'
         if r in local_conf[p]:
