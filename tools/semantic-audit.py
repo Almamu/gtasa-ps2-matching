@@ -20,7 +20,9 @@ registers. Pairs of tokens that differ only by position (a load order swap) canc
 aligned non-equal regions, where moved code and same-operation swaps show.
 
 FUNC is a link name, its unmangled prefix (`GenerateOneRandomCar`), or the game's address (`0x1c0640`,
-`func_001C0640`): then the function in the object that the symbol files place there. --all audits every function
+`func_001C0640`): then the function in the object that the symbol files place there. A function no symbol file
+names takes its address from the source: its own func_XXXXXXXX name, or the draft's `#define NAME func_XXXXXXXX` for
+the matching build (p2defineapi.c's static _NodeCreate); --addr gives one by hand. --all audits every function
 progress.py counts as unmatched in the target (all targets without --target), each found in the unit that owns the
 matched functions around it, and prints one line each, smallest first (-v adds the differences).
 """
@@ -355,12 +357,29 @@ class Audit:
         self.objects[src] = (funcs, ours)
         return self.objects[src]
 
-    def find(self, funcs: dict, func: str) -> tuple[str, int]:
+    @staticmethod
+    def aliases(src: str) -> dict[str, int]:
+        """Addresses the source gives names that no symbol file has: a function named for its address (func_XXXXXXXX,
+        before it has a symbol_addrs entry) and a draft's `#define NAME func_XXXXXXXX` (the matching build's name for a
+        static the NONMATCHING one defines, p2defineapi.c's _NodeCreate)."""
+        text = (ROOT / src).read_text(errors="replace")
+        out = {f"func_{a.upper()}": int(a, 16) for a in re.findall(r"\bfunc_([0-9A-Fa-f]{8})\b", text)}
+        for name, a in re.findall(r"^\s*#\s*define\s+(\w+)\s+func_([0-9A-Fa-f]{8})\s*$", text, re.M):
+            out.setdefault(name, int(a, 16))
+        return out
+
+    def address(self, src: str, name: str) -> int | None:
+        if name in self.game.known:
+            return self.game.known[name]
+        aliases = self.aliases(src)
+        return aliases.get(name, aliases.get(name.split("__")[0]))
+
+    def find(self, funcs: dict, func: str, src: str, addr: int | None = None) -> tuple[str, int]:
         m = re.fullmatch(r"(?:0x|func_)([0-9A-Fa-f]+)", func)
         if m:
             addr = int(m.group(1), 16)
             for name in funcs:
-                if self.game.known.get(name) == addr:
+                if self.address(src, name) == addr:
                     return name, addr
             raise LookupError(f"no function in the object is placed at {addr:#x}")
         name = next((n for n in funcs if n == func), None) or \
@@ -368,13 +387,15 @@ class Audit:
                   (len(func) > 8 and n.startswith(func))), None)
         if name is None:
             raise LookupError(f"{func}: not in the object")
-        if name not in self.game.known:
-            raise LookupError(f"{name}: no address in the symbol files")
-        return name, self.game.known[name]
+        if addr is None:
+            addr = self.address(src, name)
+        if addr is None:
+            raise LookupError(f"{name}: no address in the symbol files or the source (--addr gives one)")
+        return name, addr
 
-    def run(self, src: str, func: str):
+    def run(self, src: str, func: str, addr: int | None = None):
         funcs, ours = self.compile(src)
-        name, addr = self.find(funcs, func)
+        name, addr = self.find(funcs, func, src, addr)
         words, relocs = funcs[name]
         words = am.trim(words)
         rel = {i: (k, s) for i, k, s in relocs}
@@ -434,12 +455,14 @@ def main() -> None:
     ap.add_argument("-a", "--aligned", action="store_true", help="also print the aligned non-equal regions")
     ap.add_argument("--all", action="store_true", help="audit every unmatched function")
     ap.add_argument("-v", "--verbose", action="store_true", help="with --all: print each function's differences")
+    ap.add_argument("--addr", type=lambda s: int(s, 16),
+                    help="FUNC's address in the game (hex), for a function no symbol file or source name places")
     args = ap.parse_args()
     if not args.all:
         if not args.src or not args.func:
             ap.error("SRC and FUNC, or --all")
         audit = Audit(args.target or "main")
-        report(*audit.run(args.src, args.func), args.aligned)
+        report(*audit.run(args.src, args.func, args.addr), args.aligned)
         return
     rows = []
     for target in [args.target] if args.target else list(B.TARGETS):
