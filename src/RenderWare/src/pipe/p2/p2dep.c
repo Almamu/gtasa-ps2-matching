@@ -170,14 +170,12 @@ static RwReqEntry *_ReqSearch4Cluster(rxReq *req, RxClusterDefinition *clusterDe
         RwReqEntry *reqentry = req->reqentries;
         RwUInt32 n;
 
-        for (n = 0; n < req->numused; n++)
+        for (n = 0; n < req->numused; n++, reqentry++)
         {
             if (reqentry->clusterDef == clusterDef)
             {
                 return reqentry;
             }
-
-            reqentry++;
         }
     }
 
@@ -245,7 +243,11 @@ static RwUInt32 _IoSpecSearch4Cluster(RxIoSpec *iospec, RxClusterDefinition *clu
 
 #ifdef NONMATCHING
 /* Near-miss: the inlined searches keep their counter and pointers in other registers, and the original bumps the
-   counter once per unrolled copy (0x36f8ac) where gcc adds 4 at the loop's end; also in the three passes below */
+   counter once per unrolled copy (0x36f8ac) where gcc adds 4 at the loop's end; also in the three passes below.
+   The per-copy increments are unroll.c's for a biv it can't split (find_splittable_regs): the search loop has an
+   early exit, so its counter is only split when it isn't used after the loop or before its initialisation, which is
+   the case here ("Biv N safe to split" in the .loop dump) and not in the game's. Breaking out and testing the
+   counter after the loop, a while loop, or an unguarded for loop don't give it */
 static void _PropDownElimPath(RxPipeline *pipeline, RxPipelineNode *node, RxClusterDefinition *clusterDef)
 {
     RwUInt32 i;

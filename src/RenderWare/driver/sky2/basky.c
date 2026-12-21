@@ -77,11 +77,18 @@ void func_0034FDF0(void)
     sceDmaReset(1);
 }
 
-/* Near-miss (32/128 words): the game keeps the dither case's return-FALSE block in place after the device test
+/* Near-miss (46/128 words): the game keeps the dither case's return-FALSE block in place after the device test
  * (0x00350D44, a bnez over it with an empty slot) and sends the other failures there; here gcc merges them into the
- * default's block at the end. The register allocation of the GIF tags also differs (tag in $a0, qword in $a2). */
+ * default's block at the end. As in SkyRenderStateSet the quadword and the tag are the function's (the game has them
+ * in $a2 and $a0 in every case) and the register numbers are written into the packets as constants (each in a
+ * register of its own, 0x00350D5C, 0x00350E2C, 0x00350E88); the dither value is set before its shadow (0x00350D84).
+ * The register number of the first quadword still takes $v1 here ($v0 in the game), and the three GIF cases' last
+ * ADD_TO_PKT isn't cross-jumped into one tail (0x00350EA8) as the alpha test's packet pointer is in $v1. */
 RwBool SetSkyRenderState(RwInt32 state, void *value)
 {
+    RwUInt128 ltmp;
+    u_long tmp;
+
     switch (state)
     {
     case skyRENDERSTATEDITHER:
@@ -91,30 +98,25 @@ RwBool SetSkyRenderState(RwInt32 state, void *value)
             return FALSE;
         MACRO_START
         {
-            RwUInt128 ltmp;
-            u_long tmp, tmp1;
-
             tmp = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);
-            tmp1 = SCE_GIF_PACKED_AD;
-            MAKE128(ltmp, tmp1, tmp);
+            MAKE128(ltmp, SCE_GIF_PACKED_AD, tmp);
             ADD_TO_PKT(ltmp);
             if (!value)
             {
-                D_0066C334 = 0;
                 tmp = 0;
+                D_0066C334 = 0;
             }
             else if ((RwUInt32)value == 0x55555555)
             {
-                D_0066C334 = (RwUInt32)value;
                 tmp = 0x1212303012123030L;
+                D_0066C334 = (RwUInt32)value;
             }
             else
             {
-                D_0066C334 = 1;
                 tmp = 0x6071243571603524L;
+                D_0066C334 = 1;
             }
-            tmp1 = SCE_GS_DIMX;
-            MAKE128(ltmp, tmp1, tmp);
+            MAKE128(ltmp, SCE_GS_DIMX, tmp);
             ADD_TO_PKT(ltmp);
         }
         MACRO_STOP;
@@ -124,16 +126,11 @@ RwBool SetSkyRenderState(RwInt32 state, void *value)
             return FALSE;
         MACRO_START
         {
-            RwUInt128 ltmp;
-            u_long tmp, tmp1;
-
             tmp = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);
-            tmp1 = SCE_GIF_PACKED_AD;
-            MAKE128(ltmp, tmp1, tmp);
+            MAKE128(ltmp, SCE_GIF_PACKED_AD, tmp);
             ADD_TO_PKT(ltmp);
             D_00667A58 = ((RwUInt32)value & 0xFF) | ((u_long)((RwUInt32)value & 0xFF000000) << 8);
-            tmp1 = SCE_GS_ALPHA_1;
-            MAKE128(ltmp, tmp1, D_00667A58);
+            MAKE128(ltmp, SCE_GS_ALPHA_1, D_00667A58);
             ADD_TO_PKT(ltmp);
         }
         MACRO_STOP;
@@ -143,16 +140,11 @@ RwBool SetSkyRenderState(RwInt32 state, void *value)
             return FALSE;
         MACRO_START
         {
-            RwUInt128 ltmp;
-            u_long tmp, tmp1;
-
             tmp = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);
-            tmp1 = SCE_GIF_PACKED_AD;
-            MAKE128(ltmp, tmp1, tmp);
+            MAKE128(ltmp, SCE_GIF_PACKED_AD, tmp);
             ADD_TO_PKT(ltmp);
             skyTest_1 = (skyTest_1 & ~0xFFFFL) | ((RwUInt32)value & 0xFFFF);
-            tmp1 = SCE_GS_TEST_1;
-            MAKE128(ltmp, tmp1, skyTest_1);
+            MAKE128(ltmp, SCE_GS_TEST_1, skyTest_1);
             ADD_TO_PKT(ltmp);
         }
         MACRO_STOP;

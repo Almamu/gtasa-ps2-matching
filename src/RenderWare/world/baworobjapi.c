@@ -1152,9 +1152,7 @@ static void WorldAttachAtomicSphere(RpWorld *world, RpAtomic *atomic)
     } while (nStack >= 0);
 }
 
-#ifdef NONMATCHING
-/* WorldSyncCamera isn't inlined into WorldCameraSync here (0x38c9e8). Its code is the original's but for the registers:
-   the original keeps the world in s7 and three counters from zero (s5, s6, fp), gcc the engine's globals in fp */
+/* Inlined into WorldSyncCamera: the reallocation's success is the tested arm, laid out before the error (0x38ac78) */
 static RwBool SectorsInFrustumAddSpace(RpWorldCameraExt *cameraExt, RwInt32 nNum)
 {
     RwInt32 memSize;
@@ -1172,18 +1170,20 @@ static RwBool SectorsInFrustumAddSpace(RpWorldCameraExt *cameraExt, RwInt32 nNum
             (RpWorldSector **)RwMalloc(memSize, rwMEMHINTFLAG_RESIZABLE | rwMEMHINTDUR_EVENT | rwID_WORLDMODULE);
     }
 
-    if (!newFrustumSectors)
+    if (newFrustumSectors)
     {
-        RWERROR((E_RW_NOMEM, memSize));
-        return FALSE;
+        cameraExt->frustumSectors = newFrustumSectors;
+        cameraExt->space += nNum;
+
+        return TRUE;
     }
 
-    cameraExt->frustumSectors = newFrustumSectors;
-    cameraExt->space += nNum;
-
-    return TRUE;
+    RWERROR((E_RW_NOMEM, memSize));
+    return FALSE;
 }
 
+/* Not inlined into WorldCameraSync (0x38c9e8). Running out of memory for the frustum's sectors keeps those found so far
+   and still returns the world (0x38acc0) */
 static RpWorld *WorldSyncCamera(RpWorld *world, RwCamera *camera)
 {
     RpSector *spaStack[rpWORLDMAXBSPDEPTH];
@@ -1245,7 +1245,7 @@ static RpWorld *WorldSyncCamera(RpWorld *world, RwCamera *camera)
                     if (!SectorsInFrustumAddSpace(cameraExt, nNum))
                     {
                         cameraExt->position = position;
-                        return NULL;
+                        return world;
                     }
                 }
 
@@ -1289,14 +1289,9 @@ static RpWorld *WorldSyncCamera(RpWorld *world, RwCamera *camera)
 
     return world;
 }
-#else
-extern RpWorld *func_0038A9F8(RpWorld *world, RwCamera *camera);
-#define WorldSyncCamera func_0038A9F8
-#endif
 
-#ifdef NONMATCHING
-/* 182 of 184 instructions: the original stores RWERROR's plugin ID in the delay slot of the _rwerror call (0x38a9b4),
-   gcc the error code's low half */
+/* The error is the old sync's else arm, joining the shared `return object`: with that copy outside its block, sched2
+   issues the error code's low half before the plugin ID's store, which fills _rwerror's delay slot (0x38a9b4) */
 static RwObjectHasFrame *WorldLightSync(RwObjectHasFrame *object)
 {
     RpLight *light = (RpLight *)object;
@@ -1375,17 +1370,14 @@ static RwObjectHasFrame *WorldLightSync(RwObjectHasFrame *object)
                 } while (nStack >= 0);
             }
         }
-
-        return object;
+    }
+    else
+    {
+        RWERROR((E_RW_NULLP));
     }
 
-    RWERROR((E_RW_NULLP));
     return object;
 }
-#else
-extern RwObjectHasFrame *func_0038A718(RwObjectHasFrame *object);
-#define WorldLightSync func_0038A718
-#endif
 
 /* As RwCameraForAllClumpsInFrustum, for the atomics, which keep the frame count in their renderFrame */
 RwCamera *RwCameraForAllAtomicsInFrustum(RwCamera *camera, RpAtomicCallBack callback, void *data)

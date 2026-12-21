@@ -48,11 +48,13 @@ constants:
   WorldInitCameraExt: 0x0038C1B8
   WorldInitClumpExt: 0x0038C3E8
   WorldInitLightExt: 0x0038C460
+  WorldLightSync: 0x0038A718
   WorldObjectClose: 0x0038C128
   WorldObjectOpen: 0x0038C048
   WorldRemoveClumpAtomic: 0x0038C5A8
   WorldRemoveClumpCamera: 0x0038C698
   WorldRemoveClumpLight: 0x0038C620
+  WorldSyncCamera: 0x0038A9F8
   readGeometryMesh: 0x0038C710
   readGeometryNative: 0x0038C798
   readSectorMesh: 0x0038C8A0

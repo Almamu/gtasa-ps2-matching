@@ -382,22 +382,25 @@ static RwMatrix *MatrixOrthoNormalize(RwMatrix *dst, const RwMatrix *src)
 }
 
 #ifdef NONMATCHING
-/* Near-miss (111 of 140 instructions by longest common run): the cofactors and the determinant are the original's, its
-   zero test is on the determinant's bits (mfc1 and beqz, 0x334100), which only the integer read here gives; gcc copies
-   that word once more than the original and returns dst from both arms of the test where the original sets it at the
-   end (0x334238), and the first cofactor's loads come in another order (0x334080) */
+/* Near-miss (110 of 139 instructions as the game's, 29 lines differ): the cofactors and the determinant are the
+   original's, and its zero test is on the determinant's bits through RwSplitBits (mfc1 and beqz, 0x334100). Two
+   differences remain: the floating registers of block 0 (gcc-regalloc --game: the up.y load of right.z needs the
+   priority of 3 references to be coloured before the right.y cofactor, giving the game's f4/f3/f2, 0x334080), which
+   no operand order changes; and `return dst`'s copy, which sched1 issues in the first cycle of the block after the
+   test (reorg then copies it into the then arm's delay slot, 0x334120) where the game has it in the translation
+   (0x334238), as if it depended on something there */
 static RwMatrix *MatrixInvertGeneric(RwMatrix *dst, const RwMatrix *src)
 {
-    RwReal det;
+    RwSplitBits det;
     RwReal recipDet;
 
     dst->right.x = src->up.y * src->at.z - src->up.z * src->at.y;
     dst->right.y = -(src->right.y * src->at.z - src->right.z * src->at.y);
     dst->right.z = src->right.y * src->up.z - src->right.z * src->up.y;
 
-    det = dst->right.x * src->right.x + dst->right.y * src->up.x + dst->right.z * src->at.x;
-    if (*(RwInt32 *)&det != 0)
-        recipDet = ((RwReal)1) / det;
+    det.nReal = dst->right.x * src->right.x + dst->right.y * src->up.x + dst->right.z * src->at.x;
+    if (det.nInt != 0)
+        recipDet = ((RwReal)1) / det.nReal;
     else
         recipDet = (RwReal)1;
 

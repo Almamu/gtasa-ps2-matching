@@ -523,12 +523,15 @@ RxNodeDefinition *_NodeClone(RxPipelineNode *node, RxClusterDefinition *cluster2
 }
 
 #ifdef NONMATCHING
-/* Near-miss (72 of 118): the original fills the outputs through a copy of their pointer with the -1 loaded ahead
-   (0x36ca0c); gcc steps the pointer it stores */
+/* Near-miss (118 of 120 instructions, 29 lines differ). With the outputs assigned straight to the node, as here, the
+   loop's pointer is a giv of its own (loop.c), but global.c still gives it the outputs' register: the outputs die in the
+   giv's initial copy, which merges their preferences into it, where the game's giv takes $v1 and keeps the -1 in $a0
+   (0x36ca14), as if the outputs lived on after the copy. gcc-regalloc --game also wants the nodes array's load
+   coloured after the node count's (--refs 152=1, 0x36c9d8) and the top sort data one reference more (--refs 119=8);
+   no order or grouping of the address arithmetic changes either */
 static RwBool _NodeCreate(RxPipeline *pipeline, RxPipelineNode *node, RxNodeDefinition *nodespec)
 {
     RxPipelineNodeTopSortData *topSortData;
-    RwUInt32 *outputs;
     RwBool result = TRUE;
     RwUInt32 n;
 
@@ -557,10 +560,8 @@ static RwBool _NodeCreate(RxPipeline *pipeline, RxPipelineNode *node, RxNodeDefi
 
     if (result)
     {
-        outputs = (RwUInt32 *)&pipeline->nodes[RXPIPELINEGLOBAL(maxNodesPerPipe)];
-        outputs += pipeline->numNodes * RXNODEMAXOUTPUTS;
-
-        node->outputs = outputs;
+        node->outputs = (RwUInt32 *)&pipeline->nodes[RXPIPELINEGLOBAL(maxNodesPerPipe)] +
+                        pipeline->numNodes * RXNODEMAXOUTPUTS;
         node->numOutputs = n;
 
         for (n = 0; n < node->numOutputs; n++)
