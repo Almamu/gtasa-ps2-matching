@@ -25,6 +25,7 @@ matched:
 - IsVisionFXActive__12CPostEffectsFv
 - NightVisionSetLights__12CPostEffectsFv
 - NightVision__12CPostEffectsF6RwRGBA
+- Radiosity__12CPostEffectsFiiii
 - RenderPostWorldFilter__Fv
 - RenderPreWorldFilter__Fv
 - Render__12CPostEffectsFv

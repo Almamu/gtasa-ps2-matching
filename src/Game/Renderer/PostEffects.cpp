@@ -1344,12 +1344,13 @@ void CPostEffects::HeatHazeFX(float fIntensity, bool bAlphaMaskMode)
 
 // The PS2's radiosity, drawn as GS sprites: the gallery copied into the depth buffer (scaled down to the radiosity
 // size, or 1:1 in 32-pixel-wide strips), halved filterPasses times there with bilinear filtering, darkened by
-// intensityLimit, then laid back over the gallery renderPasses times, blended in by intensity. Not matched yet
-// (0x00517B80): the original keeps the packet pointer in s5, and the scheduling around it differs
+// intensityLimit, then laid back over the gallery renderPasses times, blended in by intensity. On the PS2 (0x00517B80)
+// the strip loops count with a j of their own and the filter and pass loops with i, declared ahead of the packet
+// pointer: the filter loop's counter is then i's first live range and takes t8 after the packet's s5 (0x518024)
 void CPostEffects::Radiosity(Int32 intensityLimit, Int32 filterPasses, Int32 renderPasses, Int32 intensity)
 {
-    RwUInt128 *packet;
     Int32 i;
+    RwUInt128 *packet;
     Int32 downsampleSizeX = m_RadiosityPixelsX;
     Int32 downsampleSizeY = m_RadiosityPixelsY;
     Int32 downsampleSizeLastX;
@@ -1418,13 +1419,13 @@ void CPostEffects::Radiosity(Int32 intensityLimit, Int32 filterPasses, Int32 ren
     }
     else
     {
-        for (i = 0; i < numStrips; i++)
+        for (Int32 j = 0; j < numStrips; j++)
         {
-            RwInt32 x = i * 32;
+            RwInt32 x = j * 32;
             APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(x * 16 + 8, 8));
             APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(x * 16, 0, 0));
-            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV((i + 1) * 32 * 16 + 8, DEFAULT_SCREEN_HEIGHT * 16 + 8));
-            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ((i + 1) * 32 * 16, DEFAULT_SCREEN_HEIGHT * 16, 0));
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV((j + 1) * 32 * 16 + 8, DEFAULT_SCREEN_HEIGHT * 16 + 8));
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ((j + 1) * 32 * 16, DEFAULT_SCREEN_HEIGHT * 16, 0));
         }
     }
 
