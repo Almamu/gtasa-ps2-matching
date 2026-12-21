@@ -45,7 +45,11 @@ class Function:
     name: str
     rounds: list = field(default_factory=list)
     after: list | None = None      # the code with the final registers (gdb_dump's "after"), if dumped
-    sched: dict = field(default_factory=dict)   # 'before'/'after' the first scheduling pass: the code, if dumped
+    sched: dict = field(default_factory=dict)   # 'before'/'after' the first scheduling pass, 'before2'/'after2' the
+                                                # second: the code, if dumped
+    dags: list = field(default_factory=list)    # each scheduled block's dependence graph as the scheduler built it
+                                                # (gdb_dump's "dag", with "picks": [(instruction, cycle)]), if dumped
+    optab: list | None = None                   # each opcode's unit word (the scheduler's machine model), if dumped
 
     def last_rounds(self):
         """class -> its last round, the one whose colours the code got"""
@@ -111,12 +115,13 @@ def dump_dir(unit):
     return DEFAULT_DUMP_DIR / unit.target / unit.src
 
 
-def compile_dump(unit, func='', out=None, obj=None, source=None, pcode=True, exact=False):
+def compile_dump(unit, func='', out=None, obj=None, source=None, pcode=True, exact=False, sched=False):
     """compile the unit (or `source`, another file, with the unit's flags) under gdb, dumping the allocator for the
     functions whose link name contains `func` (all for ''); returns (dump path, object path)"""
     folder = dump_dir(unit)
     folder.mkdir(parents=True, exist_ok=True)
-    stem = re.sub(r'\W', '_', func or 'all')[:60] + (f'.{Path(source).name}' if source else '')
+    stem = (re.sub(r'\W', '_', func or 'all')[:60] + (f'.{Path(source).name}' if source else '')
+            + (f'.sched{int(sched)}' if sched else ''))
     out = Path(out or folder / f'{stem}.jsonl')
     obj = Path(obj or folder / f'{stem}.o')
     src = source or unit.src
@@ -126,7 +131,7 @@ def compile_dump(unit, func='', out=None, obj=None, source=None, pcode=True, exa
     # a copy elsewhere still finds the unit's own folder's headers first, as -gccinc does for the unit
     extra = [f"-I{Path(unit.src).parent}"] if Path(src).parent != Path(unit.src).parent else []
     env = {**env, 'MWSIM_OUT': str(out), 'MWSIM_FUNC': func, 'MWSIM_PCODE': '1' if pcode else '0',
-           'MWSIM_EXACT': '1' if exact else ''}
+           'MWSIM_EXACT': '1' if exact else '', 'MWSIM_SCHED': str(int(sched)) if sched else ''}
     proc = subprocess.run([gdb_path(), '-nx', '--batch', '-x', str(GDB_SCRIPT), '--args', *command, *extra,
                            '-o', str(obj), src], cwd=ROOT, env=env, capture_output=True, text=True)
     lines = (proc.stdout + proc.stderr).splitlines()
@@ -142,12 +147,16 @@ def load(path):
     """a dump's functions, each with its rounds in the order the allocator ran them"""
     funcs = []
     cur = pending = None
+    optab = None
     with open(path) as f:
         for line in f:
             r = json.loads(line)
             ev = r['ev']
-            if ev == 'func':
+            if ev == 'optab':
+                optab = r['units']
+            elif ev == 'func':
                 cur = Function(r['name'])
+                cur.optab = optab
                 funcs.append(cur)
             elif ev == 'graph':
                 pending = Round(r)
@@ -160,6 +169,11 @@ def load(path):
                 cur.after = r['pcode']
             elif ev == 'sched':
                 cur.sched[r['when']] = r['pcode']
+            elif ev == 'dag':
+                r['picks'] = []
+                cur.dags.append(r)
+            elif ev == 'pick':
+                cur.dags[-1]['picks'].append((r['a'], r['c']))
     return funcs
 
 
@@ -175,7 +189,7 @@ def pick(funcs, name):
     return None
 
 
-def function_dump(name, src=None, target=None, source=None, pcode=True):
+def function_dump(name, src=None, target=None, source=None, pcode=True, sched=False):
     """compile the unit defining `name` (or `src`) with the dump and return (unit, Function, object path)"""
     units = [find_unit(src, target)] if src else units_defining(name, target)
     if not units:
@@ -187,7 +201,7 @@ def function_dump(name, src=None, target=None, source=None, pcode=True):
     failed = None
     for unit in units:
         try:
-            out, obj = compile_dump(unit, link_filter(name), source=source, pcode=pcode)
+            out, obj = compile_dump(unit, link_filter(name), source=source, pcode=pcode, sched=sched)
         except RuntimeError as e:   # another unit's copy (its folder's headers aren't found from this one): next
             if not source or src:
                 raise

@@ -11,6 +11,9 @@ Modules:
     colour    replays simplify and select on a round, checks the push order and colours against the compiler's,
               names values (a local's name, or the instruction that defines it) and explains each colour
     gamemap   aligns our code with the game's and gives each value the game's register
+    sched     replays the list scheduler (Scheduler.c) on each block of both scheduling passes: builds the dependence
+              graph, issues with the R5900 model and the first pass's register-pressure choice or the second pass's
+              critical-path one, and says which rule picked each instruction
 
 The model (colour.py has the details): each register class (integer, then float) is coloured in rounds. A round
 starts from the coalesced interference graph. simplify pushes values with fewer than K neighbours, sweeping from the

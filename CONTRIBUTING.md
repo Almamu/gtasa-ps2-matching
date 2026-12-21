@@ -392,12 +392,17 @@ Metrowerks unit (all 416 units of the nine targets: 18215 colourings, 317 of the
   local holding it is one long-lived value instead (CWeaponEffects::Render's 0.8f as `float fScale`: 32 neighbours,
   a late sweep, `$f0`), and a `const float` local is folded back into the literal. In that function the game's registers need
   0.8f numbered before `triPts[0]`'s `+=` loads that precede its first use, which neither gives (2026-12-17).
-- **The first scheduling pass parks an out-of-line call's argument moves wherever an integer slot is free**: they
-  have no predecessors and a height of 1, so in a block whose length is set by the unpipelined FPU they issue early.
-  HydraulicControl's last two wheel loops generate `dmove $a3, $zero` (GetWheelPosn's `false`) last, `--schedule`
-  shows it issued ahead of the line pointer's `addu`, which then can't have `$a3` as in the game; computing the
-  fNewUpper/fNewLength pair after the line pointer instead moves the pair's `sub.s` but breaks the other loops'
-  operand orders (2026-12-17).
+- **The first scheduling pass issues an out-of-line call's argument moves as soon as nothing earlier in the list
+  ties with them**: they have no predecessors, and in a block whose length is set by the FPU and the loads they are
+  often the only ready instructions. HydraulicControl's wheel loops generate `dmove $a3, $zero` (GetWheelPosn's
+  `false`) last; `--sched-replay` shows why it issues at cycle 6, ahead of the line pointer's `addu` at 7: the
+  `lw` of `pColData->m_pLineArray` issues at cycle 1 (the `zext` of `i`, generated first, wins cycle 0 on the tie,
+  both scoring 17), so the `addu` that needs it isn't ready before cycle 7, and at cycle 6 only the `la` and the
+  `dmove` are. With the `lw` generated before the `zext` (`--sched-order B92:0,15`) it issues at cycle 0, the `addu`
+  wins cycle 6 (score 13: it ends two values) and the `dmove` goes at 7, after it, as in the game. Computing the
+  fNewUpper/fNewLength pair after the line pointer moves the pair's `sub.s` but breaks the other loops' operand
+  orders (2026-12-17), and putting the whole `aWheelColPts` statement first still generates the `zext` first
+  (2026-12-21).
 
 ## Metrowerks instruction scheduling
 
@@ -407,31 +412,56 @@ the scheduler's tie-break, and the fix is in the order code generation produces.
 once before register allocation (virtual registers; `li.s`/`li` still single macros, expanded into `lui`+`mtc1`/`ori`
 later) and once after it (physical registers, so reusing a register adds an ordering edge).
 
-1. **Dependences**, built from the block's last instruction up: a value's producer before its readers and the next
-   write; a register's readers before its next write; loads and stores in order unless they can't alias (two accesses
-   through the same pointer count as aliasing whatever their offsets: `o[1] = ...; o[0] = ...;` keeps that store
-   order); everything before a call and a call before everything after it. An edge's latency is the *earlier*
-   instruction's latency (for the anti and output edges too), 0 into a call or the block's final branch.
-2. **Latencies** (FUN_004c1ff0): `mul.s` 5, `add.s`/`sub.s` 4, `div.s`/`sqrt.s` 31, `rsqrt.s` 61, `cvt.*` 6, `c.*.s`
-   and `mtc1`/`mfc1` 2, `mult`/`mul` 4, `mfhi`/`mflo` 3, the R5900's `mula.s`/`madd.s`/`adda.s`/`msub.s` 1, `abs.s`,
-   `neg.s`, `mov.s`, integer ALU and `li.s` 1. An instruction's **height** is the longest latency path from it to the
-   end of the block (its own latency included).
-3. **Issue**: cycle by cycle, at most two instructions a cycle, each needing its unit free: the two integer pipes, the
-   load/store pipe, branch, and the FPU, which is modelled as unpipelined (an FPU instruction keeps it for its whole
-   latency, so FPU instructions go one at a time and their order is purely the tie-break below). `lwc1`, `swc1`,
-   `mtc1`, `mfc1` and `mov.s` count as FPU instructions too (the unit table maps COP1 loads/moves to the FPU class).
-4. **Choice** among the instructions ready this cycle (all predecessors issued, their latency elapsed, unit free): the
-   first one in the block's current order is the candidate, and a later one replaces it when, in turn,
-   - it is critical (cycle ≥ the block's longest height − its height) and the candidate isn't;
-   - it is the last unissued predecessor of more instructions;
-   - it has a greater height;
-   - (first pass only) it is of an earlier kind: instructions with no register result (stores, branches) before
-     ordinary ones, those with no register operand (constants) last.
-   Otherwise **the earlier instruction in code-generation order wins**: `o[0] = a * b; o[1] = c * d + e;` issues
-   `c * d` first (greater height), then `a * b` before the add (greater height again); written in the other order,
-   the add goes before `a * b` (its store is now the first store, so the add readies it).
+1. **Dependences**, built from the block's last instruction up (0x4c3e20): a register's definition before its later
+   readers (up to its next definition) and before that next definition, a use before the next definition; the
+   special registers (HI/LO, the FP condition, the accumulator) likewise. A load before every later store it may
+   alias, a store before every later load and store it may alias: the IR's alias objects decide (two accesses through
+   the same pointer count as aliasing whatever their offsets, `o[1] = ...; o[0] = ...;` keeps that store order; two
+   different stack locals or globals don't, so their stores are free to move). A call (or anything else with flag
+   0x100108) after everything before it and before everything after it; an instruction with no successor before the
+   block's final branch. An edge's latency is the *earlier* instruction's latency, for the anti and output edges too,
+   0 for the call and branch edges; only the first edge made between two instructions counts.
+2. **Latencies** (FUN_004c1ff0): loads 6, `mul.s` 5, `add.s`/`sub.s` 4, `div.s`/`sqrt.s` 31, `rsqrt.s` 61, `cvt.*`
+   6, `c.*.s` and `mtc1`/`mfc1` 2, `mult`/`mul` 4, `mfhi`/`mflo` 3, the R5900's `mula.s`/`madd.s`/`adda.s`/`msub.s`
+   1, `abs.s`, `neg.s`, `mov.s`, integer ALU and `li.s` 1. An instruction's **height** is the longest latency path
+   from it to the end of the block (its own latency included), its **slack** the block's longest height minus it.
+3. **Issue**: cycle by cycle, at most two instructions a cycle. An instruction is *ready* when its predecessors have
+   issued, each edge's latency has elapsed, and its unit is free: the two integer pipes, the load/store pipe, branch,
+   and the FPU, which keeps the FPU for its occupancy (0x4c20d0, mostly its latency), so FPU instructions go one at a
+   time. `lwc1`, `swc1`, `mtc1`, `mfc1` and `mov.s` count as FPU instructions too (the unit table maps COP1
+   loads/moves to the FPU class), and an FPU instruction also takes the first integer pipe for its cycle.
+4. **Choice among the ready instructions** (0x4c4140), the list being the block's input order:
+   - **First pass: register pressure.** The first pass picks the ready instruction with the lowest *pressure score*,
+     the earliest in the list on a tie. It is meant to apply only once some register class's live count reaches its
+     number of registers, but the two reserved classes have 0 registers and 0 live values, so the test (0x4c3600) is
+     always true: heights, criticality and the kind tie-break play no part in the first pass. The score (0x4c3630)
+     starts at 16; each register operand whose value dies there (its last use in the block, and not live out)
+     subtracts 1 + max(1, live - registers), each value it defines that is used later adds max(1, live - registers).
+     So an instruction that ends a value's life (a store, the last product of a sum) goes first, a plain definition
+     scores 17 and a definition that also kills an operand 15 or so; since most ready instructions tie at 17, the
+     **generation order decides**: two equal chains (a vector's x and y) come out in the order they were generated.
+   - **Second pass: the critical path.** The first ready instruction is the candidate, and a later ready one replaces
+     it when, in turn, it is critical (slack <= the cycle) and the candidate isn't (a non-critical one never replaces
+     a critical one); it is the last unissued predecessor of more instructions; it has a greater height. Otherwise the
+     earlier one in the list wins. (A kind tie-break, stores and branches before ordinary instructions, is coded for
+     the first pass only, where it is never reached.)
 
-So two equal chains (a vector's x and y) come out in the order they were generated. The generation order:
+The second pass sees the first pass's order and the registers the colourer gave, so a register reused for another
+value adds an anti edge and can change heights: a difference in the second pass's order usually starts as a
+different register, i.e. a different first-pass order.
+
+`tools/mwcc-regalloc.py FUNC --sched-replay` replays both passes on every block from the compiler's own input (read
+by gdb at the scheduler's entry, 0x4c42f0, for each block of each pass: the first pass is the call at 0x436e39, the
+second the one at 0x4371ea) and prints each instruction in input order with the cycle the compiler issued it at, ours,
+its height and slack, and the rule that picked it (`pressure score 15 (#9:15)`: the competitors and their scores;
+`critical`, `height 19 (vs 14)`, `first ready (ties: ...)`). `--sched-pass 1`, `--blocks`, `--lines` pick blocks;
+`--sched-order B92:0,15` replays block 92 with input instructions 0 and 15 moved to the front (a what-if on the
+generation order); `--all --sched-replay` checks every block of every Metrowerks unit. Over all 416 units (2026-12-21)
+it gives the compiler's order for 211080/211080 first-pass and 214600/214600 second-pass blocks, and on the functions
+checked with the cycles (the dump with each pick's cycle and the compiler's graph is slower, `--sched-replay` on one
+function) the same cycles and the same graph. tools/mwsim/sched.py has the model and the compiler's addresses.
+
+The generation order:
 
 - **An operation's operands**: the one needing more registers first, otherwise left to right (as for colouring);
   arguments of an out-of-line call left to right.
@@ -459,10 +489,7 @@ So two equal chains (a vector's x and y) come out in the order they were generat
   CVector(...)`) computes them first to last.
 
 `#pragma schedule off` at the top of a test file shows the generation order (registers then differ, since
-allocation sees the unscheduled code). The latency and unit tables were read from mwccps2.exe (MIPSSimulation.c's
-functions at 0x4c1ff0-0x4c2f20, the selection at 0x4c4140); small leaf functions' schedules follow the rules above,
-but load latencies and the second pass's anti-dependences are only partly checked, so treat a prediction involving
-loads as a guide.
+allocation sees the unscheduled code); `--schedule` and `--sched-replay` show it for the unit's own code.
 
 **Loop shapes.** The front end lays every `for`/`while` loop out as a jump to its test at the bottom (`b test`, the
 body, `test: slt; bne body`). The loop optimiser's IRO_RotateLoop (0x538cd0 in mwccps2.exe, under

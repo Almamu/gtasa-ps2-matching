@@ -71,6 +71,8 @@ OUT = open(os.environ.get('MWSIM_OUT', 'mwsim.jsonl'), 'w')
 FUNC = os.environ.get('MWSIM_FUNC', '')
 EXACT = os.environ.get('MWSIM_EXACT', '') == '1'
 PCODE = os.environ.get('MWSIM_PCODE', '1') == '1'
+SCHED = os.environ.get('MWSIM_SCHED', '')      # '1': each block's graph without its edges; '2': with them and
+                                                # each pick's cycle (far slower)
 
 NODE_SIZE = 0x1e
 OPERAND_SIZE = 0x16
@@ -175,13 +177,13 @@ def pcode():
             ib = rd(i, 0x3c)
             op, nops = struct.unpack_from('<Hh', ib, 0x28)
             ops = []
-            if 0 < nops < 16:
+            if 0 < nops < 256:
                 ob = rd(i + 0x3c, OPERAND_SIZE * nops)
                 for k in range(nops):
                     kind, oc, of = struct.unpack_from('<BBH', ob, k * OPERAND_SIZE)
                     val = struct.unpack_from('<h', ob, k * OPERAND_SIZE + 4)[0]
                     ops.append([kind, oc, of, val])
-            ins.append(dict(a=i, op=opname(op), f=struct.unpack_from('<I', ib, 0xc)[0],
+            ins.append(dict(a=i, op=opname(op), o=op, f=struct.unpack_from('<I', ib, 0xc)[0],
                             ln=struct.unpack_from('<I', ib, 0x20)[0], ops=ops))
             i = u32(i)
         blocks.append(dict(a=b, w=u32(b + 0x28), ins=ins))
@@ -210,6 +212,7 @@ class FunctionStart(gdb.Breakpoint):
         name = name_node(u32(obj + 0x30)) or name_node(u32(obj + 8))
         state['on'] = (name == FUNC) if EXACT else (FUNC in (name or ''))
         state['round'] = {}
+        _alias.clear()
         if state['on']:
             emit(dict(ev='func', name=name))
         return False
@@ -271,14 +274,97 @@ class AfterAllocation(gdb.Breakpoint):
 
 
 class Schedule(gdb.Breakpoint):
-    """the code before and after the first scheduling pass (both have virtual registers)"""
+    """the code before and after the first scheduling pass (virtual registers) and the second (0x4371ea, after the
+    allocation and the prologue: physical registers)"""
     def __init__(self, spec, when):
         super().__init__(spec, internal=True)
         self.when = when
 
     def stop(self):
+        state['pass'] = self.when
         if state['on'] and PCODE:
             emit(dict(ev='sched', when=self.when, pcode=pcode()))
+        return False
+
+
+_alias = {}
+
+
+def location_key(loc):
+    """what FUN_004ba840 compares two alias objects' locations by: the same object, or two objects with the same
+    +4/+8 and kind 0 or 3 whose names (FUN_00453650, cached at +0x38/+0x30) are the same"""
+    if not loc:
+        return 0
+    k = u8(loc + 2)
+    if k in (0, 3):
+        name = u32(loc + (0x38 if k == 0 else 0x30))
+        return [u32(loc + 8), u32(loc + 4), k, name or loc]
+    return loc
+
+
+def alias_info(ins):
+    """a load or store's alias object (instruction +0x18), as FUN_004bab70 compares them: [kind (0 one object,
+    1 a range of a location, 2 a set), its location's key, offset, size, its index, the set's members]"""
+    if not u32(ins + 0xc) & 0x60006:
+        return None
+    a = u32(ins + 0x18)
+    if not a:
+        return None
+    if a not in _alias:
+        kind = u8(a + 0x2c)
+        bits = []
+        if kind == 2 and u32(a + 0x24):
+            n = (u32(0x58acb4) + 31) >> 5
+            words = struct.unpack(f'<{n}I', rd(u32(a + 0x24), 4 * n))
+            bits = [32 * i + j for i, w in enumerate(words) for j in range(32) if w >> j & 1]
+        _alias[a] = [kind, location_key(u32(a + 0x10)), struct.unpack('<i', rd(a + 0x14, 4))[0],
+                     struct.unpack('<i', rd(a + 0x18, 4))[0], u32(a + 0x28), bits, a]
+    return _alias[a]
+
+
+class SchedulerGraph(gdb.Breakpoint):
+    """in the per-block scheduler (0x4c42f0) once the dependence graph is built: the nodes in list order, each with
+    its instruction, latency, kind, height, slack and successors, and the register-pressure state"""
+    def stop(self):
+        if state['on'] and SCHED:
+            _alias.clear()   # the second pass rebuilds the sets (0x4baa60) with the frame's slots in them
+            nodes = []
+            p = u32(0x59d24a)
+            while p:
+                b = rd(p, 0x1c)
+                nxt, _, succ, ins = struct.unpack_from('<IIII', b, 0)
+                lat, kind, _, latest, height, npred = struct.unpack_from('<HHHHHH', b, 0x10)
+                ss = []
+                while succ and SCHED == '2':
+                    e = rd(succ, 10)
+                    ss.append([u32(struct.unpack_from('<I', e, 4)[0] + 0xc), struct.unpack_from('<H', e, 8)[0]])
+                    succ = struct.unpack_from('<I', e, 0)[0]
+                nodes.append(dict(a=ins, lat=lat, kind=kind, latest=latest, h=height, np=npred, s=ss,
+                                  m=alias_info(ins)))
+                p = nxt
+            avail = [u32(0x59d1ac + 4 * c) for c in range(7)]
+            live = [u32(0x59d1c8 + 4 * c) for c in range(7)]
+            uses = {}
+            for c in range(7):
+                arr = u32(0x59d190 + 4 * c)
+                n = u32(0x5b6880 + 4 * c)
+                if arr and 0 < n < 100000:
+                    raw = struct.unpack(f'<{n}i', rd(arr, 4 * n))
+                    uses[c] = {r: k for r, k in enumerate(raw) if k}
+            # physical registers marked 2 in the reserved table don't count towards the pressure
+            res2 = {c: [r for r in range(min(u32(0x5b6348 + 4 * c), 32)) if u8(0x5a6a00 + 32 * c + r) == 2]
+                    for c in range(7)}
+            emit(dict(ev='dag', when=state.get('pass'), pre=u8(0x5b4e0c), block=u32(esp() + 0x1c), nodes=nodes,
+                      avail=avail, live=live, uses=uses, res2=res2))
+        return False
+
+
+class SchedulerPick(gdb.Breakpoint):
+    """each instruction the scheduler issues, with its cycle"""
+    def stop(self):
+        if state['on'] and SCHED == '2':
+            node = int(gdb.parse_and_eval('$rsi')) & 0xffffffff
+            emit(dict(ev='pick', a=u32(node + 0xc), c=struct.unpack('<H', rd(esp() + 4, 2))[0]))
         return False
 
 
@@ -295,6 +381,16 @@ class FirstFunction(gdb.Breakpoint):
             AfterAllocation('*0x436eb0', internal=True)
             Schedule('*0x436e39', 'before')
             Schedule('*0x436e3e', 'after')
+            Schedule('*0x4371ea', 'before2')
+            Schedule('*0x4371ef', 'after2')
+            if SCHED:
+                SchedulerGraph('*0x4c4384', internal=True)
+            if SCHED == '2':
+                SchedulerPick('*0x4c43c5', internal=True)
+            if SCHED:   # the opcode table's unit word (+0x26 of each 0x2c-byte entry), filled in at run time
+                raw = rd(0x5a8488, 0x500 * 0x2c)
+                emit(dict(ev='optab', units=[struct.unpack_from('<I', raw, op * 0x2c + 0x26)[0]
+                                             for op in range(0x500)]))
             FunctionStart.stop(self)   # this stop is the first function's
         return False
 

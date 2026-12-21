@@ -7,8 +7,10 @@
     python tools/mwcc-regalloc.py FUNCTION --game [--diff]
     python tools/mwcc-regalloc.py FUNCTION --numbering [--class 0] [--values 32,40]
     python tools/mwcc-regalloc.py FUNCTION --schedule [--blocks 92] [--lines 850-860]
+    python tools/mwcc-regalloc.py FUNCTION --sched-replay [--sched-pass 1] [--blocks 92] [--lines 850-860]
+    python tools/mwcc-regalloc.py FUNCTION --sched-replay --sched-order B92:0,15
     python tools/mwcc-regalloc.py FUNCTION --edge 52,60 --drop-edge 52,61 --cost 60=4 [--values 52,60]
-    python tools/mwcc-regalloc.py --all [--target T] [-v]
+    python tools/mwcc-regalloc.py --all [--sched-replay] [--target T] [-v]
 
 Compiles the unit defining FUNCTION (a link name, `Class::Method`, or a name its source spells; found by searching
 the Metrowerks units' sources, or --src) with its flags under gdb, which reads mwccps2's interference graph, push
@@ -19,20 +21,25 @@ instruction 4 of the code the allocator saw: --listing prints it).
 
 --explain lists the values in the order select coloured them: their register, how they were pushed (the simplify
 sweep and their degree then, or optimistically with their cost per neighbour) and which neighbours held each lower
-register. --numbering lists the values in number order (creation order, the colourer's tie-break) with the source line each
-one's first definition came from (an inlined call's code has the caller's line). --schedule prints blocks in code generation order (the first scheduling
-pass's input, read at its call) with each instruction's position after that pass. --why V=REG says who holds REG among V's neighbours and whether they were coloured first. --game aligns our
-code with the game's and prints, for each value whose register differs, ours and the game's register and what holds
-the game's register in ours. --edge/--drop-edge/--cost replay a changed graph and print the values whose register
-moves. --all compiles every Metrowerks unit under gdb and replays every round.
+register. --numbering lists the values in number order (creation order, the colourer's tie-break) with the source
+line each one's first definition came from (an inlined call's code has the caller's line). --schedule prints blocks
+in code generation order (the first scheduling pass's input, read at its call) with each instruction's position after
+that pass. --sched-replay replays both scheduling passes on each block (tools/mwsim/sched.py) and prints, per
+instruction, the compiler's cycle and ours and the rule that picked it; --sched-order replays a block with some
+instructions moved to the front of its input. --why V=REG says who holds REG among V's neighbours and whether they
+were coloured first. --game aligns our code with the game's and prints, for each value whose register differs, ours
+and the game's register and what holds the game's register in ours. --edge/--drop-edge/--cost replay a changed graph
+and print the values whose register moves. --all compiles every Metrowerks unit under gdb and replays every round
+(with --sched-replay: every scheduled block of both passes).
 """
 import argparse
+import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mwsim import colour, dump, gamemap  # noqa: E402
+from mwsim import colour, dump, gamemap, sched  # noqa: E402
 from mwsim.colour import rname  # noqa: E402
 
 
@@ -119,7 +126,93 @@ def schedule(func, blocks=None, lines=None):
     return out
 
 
+def sched_replay(func, which, blocks=None, lines=None, verbose=True):
+    """replay the scheduler's pass `which` (1 before the allocation, 2 after) on each block: every instruction in
+    input order with the compiler's cycle and ours, its height and slack, and why it was picked when it was"""
+    nphys = {r.cls: r.graph['info']['nphys'] for r in func.rounds} if which == 1 else {}
+    out = []
+    tot = dict(blocks=0, same=0, graph=0, ins=0, ins_same=0)
+    for bi, block, dag in sched.blocks_with_dags(func, which):
+        lns = {i['ln'] for i in block if i.get('ln', 0) < 0x10000000}
+        if (blocks and bi not in blocks) or (lines and not lns & lines):
+            continue
+        nodes, ours, picks, diffs = sched.replay_block(func, block, dag, which)
+        theirs = {a: (k, c) for k, (a, c) in enumerate(picks)}
+        mine = {n.ins['a']: (k, c, why) for k, (n, c, why) in enumerate(ours)}
+        same = [(n.ins['a'], c if picks and picks[0][1] is not None else None) for n, c, _ in ours] == \
+            [tuple(p) for p in picks]
+        tot['blocks'] += 1
+        tot['same'] += same
+        tot['graph'] += not diffs
+        tot['ins'] += len(nodes)
+        tot['ins_same'] += sum(1 for k, (n, c, _) in enumerate(ours) if k < len(picks) and picks[k][0] == n.ins['a'])
+        if not verbose:
+            continue
+        pressure = which == 1 and dag.get('pre')
+        out.append(f'  B{bi} (pass {which}, {len(nodes)} instructions, longest height {max(n.height for n in nodes)}'
+                   f'{", register-pressure choice" if pressure else ""}): '
+                   + ('replayed as compiled' if same else 'DIFFERS'))
+        out += ['    graph: ' + d for d in diffs]
+        out.append('     in -> pos@cycle  ours          h  sl  instruction                               why')
+        for n in nodes:
+            ins = n.ins
+            k, c = theirs.get(ins['a'], ('-', '-'))
+            mk, mc, why = mine.get(ins['a'], ('-', '-', ''))
+            ops = ', '.join(operand_text(o, nphys) for o in ins['ops'] if o[0] != 0 or o[2] & 3)
+            ln = ins.get('ln', 0)
+            mark = ' ' if (k, c) == (mk, mc) else '*'
+            out.append(f"    {n.index:3} -> {k:>3}@{c:<3} {mark}{mk:>3}@{mc:<3}  {n.height:3} {n.slack:3}  "
+                       f"{ins['op']:<8} {ops[:30]:<31}" + (f' L{ln}' if ln and ln < 0x10000000 else '     ')
+                       + f'  {why}')
+    return out, tot
+
+
+def sched_what_if(func, which, spec):
+    """replay block B with its input reordered: `B:i,j,k` issues-list starts with input instructions i, j, k (in that
+    order), the others following in their own order; prints the schedule with the rule behind each pick"""
+    b, _, order = spec.partition(':')
+    want = int(b.lstrip('B'))
+    first = [int(x) for x in order.split(',') if x]
+    for bi, block, dag in sched.blocks_with_dags(func, which):
+        if bi != want:
+            continue
+        pos = {d['a']: k for k, d in enumerate(dag['nodes'])}
+        code = sorted((i for i in block if i['a'] in pos), key=lambda i: pos[i['a']])
+        new = [code[k] for k in first] + [i for k, i in enumerate(code) if k not in first]
+        alias = {d['a']: d.get('m') for d in dag['nodes']}
+        nodes = sched.build_graph(new, alias)
+        out = sched.schedule(nodes, func.optab, which == 1 and bool(dag.get('pre')), dag)
+        nphys = {r.cls: r.graph['info']['nphys'] for r in func.rounds} if which == 1 else {}
+        print(f'  B{bi} (pass {which}) with the input order {",".join(map(str, first))},...: '
+              '#n is the original input position')
+        for k, (n, c, why) in enumerate(out):
+            ops = ', '.join(operand_text(o, nphys) for o in n.ins['ops'] if o[0] != 0 or o[2] & 3)
+            why = re.sub(r'#(\d+)', lambda m: '#' + str(pos[nodes[int(m.group(1))].ins['a']]), why)
+            print(f"    {k:3}@{c:<3} #{pos[n.ins['a']]:<3} {n.ins['op']:<8} {ops[:30]:<31} {why}")
+        return
+    raise SystemExit(f'B{want}: not a block pass {which} scheduled')
+
+
 def show_function(args):
+    if args.sched_replay and args.sched_order:
+        unit, func, obj = dump.function_dump(args.function, args.src, args.target, args.file, sched=1)
+        print(f'{func.name}  ({args.file or unit.src}, {unit.target}, {" ".join(unit.flags)})')
+        sched_what_if(func, args.sched_pass or 1, args.sched_order)
+        return
+    if args.sched_replay:
+        unit, func, obj = dump.function_dump(args.function, args.src, args.target, args.file, sched=2)
+        print(f'{func.name}  ({args.file or unit.src}, {unit.target}, {" ".join(unit.flags)})')
+        blocks = {int(x.lstrip('B')) for x in args.blocks.split(',')} if args.blocks else None
+        lines = None
+        if args.lines:
+            lo, _, hi = args.lines.partition('-')
+            lines = set(range(int(lo), int(hi or lo) + 1))
+        for which in ([args.sched_pass] if args.sched_pass else [1, 2]):
+            out, t = sched_replay(func, which, blocks, lines)
+            print('\n'.join(out))
+            print(f"pass {which}: {t['same']}/{t['blocks']} blocks replayed as compiled, {t['graph']} with the "
+                  f"compiler's graph, {t['ins_same']}/{t['ins']} instructions in place")
+        return
     unit, func, obj = dump.function_dump(args.function, args.src, args.target, args.file)
     print(f'{func.name}  ({args.file or unit.src}, {unit.target}, {" ".join(unit.flags)})')
     values = {int(v.lstrip('v')) for v in args.values.split(',')} if args.values else None
@@ -194,6 +287,52 @@ def check_unit(unit):
     return unit, t, rows
 
 
+def check_unit_sched(unit):
+    """(unit, totals per pass or an error, [(function, pass, block)] that differ)"""
+    try:
+        out, _ = dump.compile_dump(unit, sched=1)
+        funcs = dump.load(out)
+    except RuntimeError as e:
+        return unit, str(e), None
+    tot = {1: dict(blocks=0, same=0, graph=0, ins=0, ins_same=0), 2: dict(blocks=0, same=0, graph=0, ins=0,
+                                                                         ins_same=0)}
+    rows = []
+    for f in funcs:
+        for which in (1, 2):
+            for bi, block, dag in sched.blocks_with_dags(f, which):
+                _, t = sched_replay(f, which, {bi}, verbose=False)
+                for k in t:
+                    tot[which][k] += t[k]
+                if t['blocks'] and not t['same']:
+                    rows.append((f.name, which, bi))
+    out.unlink(missing_ok=True)   # tens of megabytes for a large unit
+    return unit, tot, rows
+
+
+def check_all_sched(args):
+    units = dump.mwcc_units(args.target)
+    tot = {w: dict(blocks=0, same=0, graph=0, ins=0, ins_same=0) for w in (1, 2)}
+    errors = 0
+    with ThreadPoolExecutor(args.jobs) as pool:
+        for unit, t, rows in pool.map(check_unit_sched, units):
+            if rows is None:
+                errors += 1
+                print(f'{unit.target} {unit.src}: {t}', flush=True)
+                continue
+            for w in tot:
+                for k in tot[w]:
+                    tot[w][k] += t[w][k]
+            if args.verbose or rows:
+                print(f"{unit.target} {unit.src}: " + ', '.join(
+                    f"pass {w} {t[w]['same']}/{t[w]['blocks']}" for w in t), flush=True)
+            for name, w, bi in rows:
+                print(f'    {name} pass {w} B{bi}')
+    print(f'{len(units)} units ({errors} failed to compile)')
+    for w, t in tot.items():
+        print(f"pass {w}: {t['same']}/{t['blocks']} blocks ({100 * t['same'] / max(1, t['blocks']):.2f}%) replayed "
+              f"as compiled, {t['ins_same']}/{t['ins']} instructions in place")
+
+
 def check_all(args):
     units = dump.mwcc_units(args.target)
     tot = dict(functions=0, rounds=0, bad=0, spill_rounds=0, values=0)
@@ -235,8 +374,16 @@ def main():
     ap.add_argument('-s', '--schedule', action='store_true',
                     help='the code in generation order, each instruction with its place after the first scheduling '
                     'pass (--blocks, --lines to pick)')
-    ap.add_argument('--blocks', help='--schedule: only these blocks (comma separated)')
-    ap.add_argument('--lines', help='--schedule: only blocks with code from these source lines (850-860)')
+    ap.add_argument('--sched-replay', action='store_true',
+                    help='replay both scheduling passes on each block: the compiler\'s cycle and ours for every '
+                    'instruction and the rule that picked it (--sched-pass, --blocks, --lines to pick; with --all: '
+                    'every block of every Metrowerks unit)')
+    ap.add_argument('--sched-pass', type=int, choices=(1, 2), help='--sched-replay: only this pass')
+    ap.add_argument('--sched-order', metavar='B:i,j,...', help='--sched-replay what-if: block B (of --sched-pass, '
+                    'default 1) with its input instructions i, j, ... moved to the front, in that order')
+    ap.add_argument('--blocks', help='--schedule/--sched-replay: only these blocks (comma separated)')
+    ap.add_argument('--lines', help='--schedule/--sched-replay: only blocks with code from these source lines '
+                    '(850-860)')
     ap.add_argument('-l', '--listing', action='store_true', help='the code the allocator saw, with the registers')
     ap.add_argument('--game', action='store_true', help='compare with the game: per value, ours and the game\'s '
                     'register and what holds the game\'s in ours')
@@ -250,7 +397,9 @@ def main():
     ap.add_argument('-v', '--verbose', action='store_true', help='--all: every unit, not only those that differ')
     args = ap.parse_args()
     dump.environment_ok()
-    if args.all:
+    if args.all and args.sched_replay:
+        check_all_sched(args)
+    elif args.all:
         check_all(args)
     elif args.function:
         show_function(args)
