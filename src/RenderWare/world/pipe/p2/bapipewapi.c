@@ -6,12 +6,6 @@
 #include "../../../src/pipe/p2/pipelineglobals.h"
 
 extern RxPipeline *RwIm3DSetRenderPipeline(RxPipeline *pipeline, RwPrimitiveType primType);
-extern void _rpDestroyPlatformWorldSectorPipelines(void);
-extern void _rpDestroyPlatformAtomicPipelines(void);
-extern void _rpDestroyPlatformMaterialPipelines(void);
-extern RwBool _rpCreatePlatformMaterialPipelines(void);
-extern RwBool _rpCreatePlatformAtomicPipelines(void);
-extern RwBool _rpCreatePlatformWorldSectorPipelines(void);
 extern RwBool func_0038DBC8(void);
 void func_0038DD38(void);
 
@@ -47,87 +41,6 @@ extern RwError *func_003332A0(RwError *error);
         _rwErrorCode.errorCode = _rwerror ecode; \
         RwErrorSet(&_rwErrorCode); \
     } while (0)
-
-RxPipeline *RpWorldSetDefaultSectorPipeline(RxPipeline *pipeline)
-{
-    if (!pipeline)
-    {
-        pipeline = RXPIPELINEGLOBAL(platformWorldSectorPipeline);
-    }
-    RXPIPELINEGLOBAL(currentWorldSectorPipeline) = pipeline;
-    return pipeline;
-}
-
-RxPipeline *RpAtomicSetDefaultPipeline(RxPipeline *pipeline)
-{
-    if (!pipeline)
-    {
-        pipeline = RXPIPELINEGLOBAL(platformAtomicPipeline);
-    }
-    RXPIPELINEGLOBAL(currentAtomicPipeline) = pipeline;
-    return pipeline;
-}
-
-RxPipeline *RpMaterialSetDefaultPipeline(RxPipeline *pipeline)
-{
-    if (!pipeline)
-    {
-        pipeline = RXPIPELINEGLOBAL(platformMaterialPipeline);
-    }
-    RXPIPELINEGLOBAL(currentMaterialPipeline) = pipeline;
-    return pipeline;
-}
-
-inline void _rpWorldPipelineClose(void)
-{
-    func_0038DD38();
-    _rpDestroyPlatformWorldSectorPipelines();
-    _rpDestroyPlatformAtomicPipelines();
-    _rpDestroyPlatformMaterialPipelines();
-}
-
-
-RwBool _rpWorldPipelineOpen(void)
-{
-    RwBool success;
-
-    RXPIPELINEGLOBAL(currentAtomicPipeline) = NULL;
-    RXPIPELINEGLOBAL(currentWorldSectorPipeline) = NULL;
-    RXPIPELINEGLOBAL(currentMaterialPipeline) = NULL;
-    RXPIPELINEGLOBAL(genericAtomicPipeline) = NULL;
-    RXPIPELINEGLOBAL(genericWorldSectorPipeline) = NULL;
-    RXPIPELINEGLOBAL(genericMaterialPipeline) = NULL;
-    RXPIPELINEGLOBAL(platformAtomicPipeline) = NULL;
-    RXPIPELINEGLOBAL(platformWorldSectorPipeline) = NULL;
-    RXPIPELINEGLOBAL(platformMaterialPipeline) = NULL;
-
-    success = _rpCreatePlatformMaterialPipelines();
-    if (success)
-    {
-        success = _rpCreatePlatformAtomicPipelines();
-    }
-    if (success)
-    {
-        success = _rpCreatePlatformWorldSectorPipelines();
-    }
-    if (success)
-    {
-        success = func_0038DBC8();
-    }
-
-    if (success)
-    {
-        return TRUE;
-    }
-
-    _rpWorldPipelineClose();
-    return FALSE;
-}
-
-RwBool _rpWorldPipeAttach(void)
-{
-    return TRUE;
-}
 
 /* Creates the world module's platform Im3D pipelines (0x0038DBC8): the fast transform pipeline, and the game's PS2
    pipelines for rendering */

@@ -2,7 +2,13 @@ src: src/RenderWare/world/pipe/p2/bapipew.c
 compiler: ee-gcc2.95.3-136
 flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
+- RpAtomicSetDefaultPipeline
 - RpGeometryIsCorrectlySorted
 - RpGeometrySortByMaterial
+- RpMaterialSetDefaultPipeline
+- RpWorldSetDefaultSectorPipeline
+- _rpWorldPipeAttach
+- _rpWorldPipelineClose
+- _rpWorldPipelineOpen
 constants:
   func_0038DB78: 0x0038DB78
