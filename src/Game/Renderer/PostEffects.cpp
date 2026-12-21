@@ -2168,14 +2168,16 @@ void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, in
 // into the depth buffer at half size and scaled back over itself, then strips of it, dropping at random speeds and
 // swaying sideways, are blended in from the sides inwards, each fainter than the last, and the screen is faded by
 // shade. Not matched yet
-// (198 of 1008 instructions differ, 2026-12-21, but every operation is the game's (tools/semantic-audit.py: only two
-// alignment nops short, 1006 instructions: the game pads the shift's else arm and the rows' test, 0x0051C03C and
-// 0x0051C174, which have no p2alignl here); 174 with a row counter of its own, 217 before the strips were counted by
-// drop, and 1263 before the copy of shade, numDrops and the columns' count were worked out where the game has them and
-// the first TEX0 read the depth buffer's base pointer, as the game's does at 0x0051B5C4). From the entry block on most
-// values are in other registers. halfWidth takes s1 where the game has t9: with row strength-reduced from y it has
-// fewer neighbours, is simplified (sweep 70) and coloured early, where the row counter left it to be pushed
-// optimistically and coloured late, into t9. In the last colouring sweep the game pops
+// (195 of 1008 instructions differ, 2026-12-21, every operation and alignment nop the game's (tools/semantic-audit.py,
+// 845 instructions exact): 198 with the two nops short (0x0051C03C, padding the shift's else arm, and 0x0051C174, the
+// rows' test it moved to 4 mod 8) before the shift's if/else was kept as statements (below), 174 with a row counter of
+// its own, 217 before the strips were counted by drop, and 1263 before the copy of shade, numDrops and the columns'
+// count were worked out where the game has them and the first TEX0 read the depth buffer's base pointer, as the game's
+// does at 0x0051B5C4). From the entry block on most values are in other registers. halfWidth takes s1 where the game
+// has t9: with row strength-reduced from y it has fewer neighbours, is simplified (sweep 70) and coloured early (#20),
+// when s1 is handed out (to numDrops, which it doesn't meet) and free, and a handed-out saved register (16-23) goes
+// before t8/t9 (24, 25): the game's t9 means it was coloured after its neighbours held s0-s7 and t8, as the row counter
+// did by leaving it to be pushed optimistically. In the last colouring sweep the game pops
 // the drops' counter and offset (s0, s1), packet, fadeShade and shade (s2-s4), with numDrops and the UV(8, 8)
 // constant pushed before them (s5, s6); here fadeShade is pushed optimistically and numDrops stays in the last sweep
 static RwInt32 *gpFogOverrideStripY;  // real name unknown: each strip's drop, counting down from 72
@@ -2330,15 +2332,22 @@ void RenderFogOverride(RwInt32 shade)
                 shift = -gfFogOverrideShift;
             else
                 shift = (row & 1) * gfFogOverrideShift;
+            // TODO(#1569): the game keeps the if/else above as statements, its else arm a padded label (0x0051C040).
+            // Metrowerks' IR optimiser (RebuildCondExpressions) turns it into `shift = cond ? a : b`, which has no
+            // label and so no padding, unless some use of shift is the right side of an op-assignment, as these two
+            // are; the original's form for that isn't known
+            RwInt32 left = x, right = width - x;
+            left -= shift;
+            right -= shift;
             APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(100, 100, 100, shade, 0));
             APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(x * 16 + 8, (y + gpFogOverrideStripY[drop]) * 16 + 8));
             APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2,
-                                        SCE_GS_SET_XYZ((x - shift + 1) * 16, (y + gpFogOverrideStripY[drop]) * 16, 0x1000));
+                                        SCE_GS_SET_XYZ((left + 1) * 16, (y + gpFogOverrideStripY[drop]) * 16, 0x1000));
             APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV,
                                         SCE_GS_SET_UV((width - x - gpFogOverrideStripX[drop]) * 16 + 8,
                                                       (y + gpFogOverrideStripY[drop]) * 16 + 8));
             APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2,
-                                        SCE_GS_SET_XYZ((width - x - shift + 1 - gpFogOverrideStripX[drop]) * 16,
+                                        SCE_GS_SET_XYZ((right + 1 - gpFogOverrideStripX[drop]) * 16,
                                                        (y + gpFogOverrideStripY[drop]) * 16, 0x1000));
         }
         drop++;
