@@ -2164,15 +2164,15 @@ void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, in
 
 
 // The PS2's fog override (0x0051B400, name invented): Render calls it with gPostEffectFogShade while
-// gUsePostEffectFogOverride is set. The gallery is redrawn over itself through 16-bit views, copied into the depth
-// buffer at half size and scaled back over itself, then strips of it, dropping at random speeds and swaying sideways,
-// are blended in from the sides inwards, each fainter than the last, and the screen is faded by shade. Not matched yet
-// (717 of 1008 instructions differ, 2026-12-21; from 1263 with the copy of shade and numDrops worked out ahead of the
-// last two registers, whose divide's branches the game has before TEX0 at 0x0051BCFC): the entry block's register
-// packets are scheduled in another order, and from there on most values are in other registers. The game builds
-// XYOFFSET's and PABE's quadwords on one zero (0x0051B518), probably because both zeros got v1 there and the local
-// CSE after allocation dropped the second; ours has the two in other registers. In the last colouring sweep the game
-// pops packet, fadeShade, shade (s2-s4) and numDrops after them (s5): there fadeShade isn't pushed optimistically
+// gUsePostEffectFogOverride is set. The depth buffer is drawn over the gallery through 16-bit views, the gallery copied
+// into the depth buffer at half size and scaled back over itself, then strips of it, dropping at random speeds and
+// swaying sideways, are blended in from the sides inwards, each fainter than the last, and the screen is faded by
+// shade. Not matched yet
+// (217 of 1008 instructions differ, 2026-12-21; from 1263 with the copy of shade, numDrops and the columns' count worked
+// out where the game has them, and the first TEX0 reading the depth buffer's base pointer, as the game's does at
+// 0x0051B5C4): from the entry block on most values are in other registers. In the last colouring sweep the game pops
+// the drops' counter and offset (s0, s1), packet, fadeShade and shade (s2-s4), with numDrops and the UV(8, 8)
+// constant pushed before them (s5, s6); here fadeShade is pushed optimistically and numDrops stays in the last sweep
 static RwInt32 *gpFogOverrideStripY;  // real name unknown: each strip's drop, counting down from 72
 static RwInt32 *gpFogOverrideStripX;  // real name unknown: each strip's random narrowing
 static RwInt32 gFogOverrideFlicker;  // real name unknown: set here, read nowhere
@@ -2181,9 +2181,7 @@ static float gfFogOverrideShiftSpeed = 0.1f;  // real name unknown
 
 void RenderFogOverride(RwInt32 shade)
 {
-    // one counter for the first loop and the drops' loop: the drops' loop is a later live range of it, so its counter
-    // is numbered after the strength-reduced offset and takes s0 above the offset's s1 (0x0051BEF0)
-    RwInt32 i;
+    RwInt32 drop;  // declared here, not in its loop: that numbers it with the function's locals (0x0051BEF0 on)
     // TODO(#1566): the PS2 copies shade before the first call (0x0051B428) and decrements the copy after the second
     // (0x0051B45C), keeping shade itself for the strips; only a copy declared first and pre-decremented into fade gives
     // that: `fade = shade - 1` has no copy, and a plain `fadeShade--;` is moved down to fade's uses at the end
@@ -2210,17 +2208,18 @@ void RenderFogOverride(RwInt32 shade)
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_SCISSOR_1, SCE_GS_SET_SCISSOR(0, width - 1, 0, DEFAULT_SCREEN_HEIGHT - 1));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_COLCLAMP, 1);
 
-    // the gallery over itself in 16-pixel columns, read as PSMZ16S and written as PSMCT16S (FBMSK 0x3FFF)
+    // the depth buffer, read as PSMZ16S, over the gallery written as PSMCT16S (FBMSK 0x3FFF), in 16-pixel columns
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(basePointer >> 5, width >> 6, 10 /* PSMCT16S */, 0x3FFF));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEXFLUSH, 0);
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_SCISSOR_1, SCE_GS_SET_SCISSOR(0, width - 1, 0, DEFAULT_SCREEN_HEIGHT * 2 - 1));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEXA, SCE_GS_SET_TEXA(0, 0, 0x80));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX1_1, SCE_GS_SET_TEX1(0, 0, 0, 0, 0, 0, 0));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX0_1,
-                                SCE_GS_SET_TEX0(basePointer, width >> 6, 58 /* PSMZ16S */, 10, 10, 1, 1, 0, 0, 0, 0, 0));
+                                SCE_GS_SET_TEX0(depthBasePointer, width >> 6, 58 /* PSMZ16S */, 10, 10, 1, 1, 0, 0, 0, 0, 0));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(0, 2, 2, 2, 0x40));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 1, 0, 1, 0, 1, 0, 0));
-    for (i = 0; i < width >> 4; i++)
+    const RwInt32 numColumns = width >> 4;
+    for (RwInt32 i = 0; i < numColumns; i++)
     {
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(i * 16 * 16 + 8, 8));
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(i * 16 * 16 + 8 * 16, 0, 0));
@@ -2296,14 +2295,14 @@ void RenderFogOverride(RwInt32 shade)
         }
     }
 
-    for (i = 0; i < numDrops; i++)
+    for (drop = 0; drop < numDrops; drop++)
     {
-        gpFogOverrideStripY[i] -= rand() & 11;
-        if (gpFogOverrideStripY[i] < 0)
+        gpFogOverrideStripY[drop] -= rand() & 11;
+        if (gpFogOverrideStripY[drop] < 0)
         {
-            gpFogOverrideStripY[i] = 72;
-            gpFogOverrideStripX[i] = rand() & 10;
-            if (i == 0)
+            gpFogOverrideStripY[drop] = 72;
+            gpFogOverrideStripX[drop] = rand() & 10;
+            if (drop == 0)
                 gFogOverrideFlicker = (gFogOverrideFlicker & 1) + (rand() & 1);
         }
     }
