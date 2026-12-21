@@ -16,6 +16,7 @@ matched:
 - PreviousListWalkThroughFA__10COcclusion
 - ProcessBeforeRendering__10COcclusionFv
 - ProcessLineSegment__9COccluderFiiP15CActiveOccluder
+- ProcessOneOccluder__9COccluderFP15CActiveOccluder
 - __ct__15CActiveOccluderFv
 - __ct__9CVuVectorFv
 - __sinit_occlusion.cpp

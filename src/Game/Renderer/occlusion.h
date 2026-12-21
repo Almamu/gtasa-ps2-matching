@@ -37,15 +37,6 @@ public:
     float GetCenterX() { return (1.0f / OCCLUDER_UNITS_PER_METRE) * iCenterX; }
     float GetCenterY() { return (1.0f / OCCLUDER_UNITS_PER_METRE) * iCenterY; }
     float GetCenterZ() { return (1.0f / OCCLUDER_UNITS_PER_METRE) * iCenterZ; }
-    // ProcessOneOccluder's Pos takes each float through two more copies before its quadword store (0x3B1CF8-0x3B1D60:
-    // built, copied as an RwV3d, made a CVector again), which this inline's RwV3d return conversion gives.
-    // TODO(#1503): the (RwV3d) cast stands in for whatever made the game copy the centre twice; the game's first copy
-    // is also a frame slot of its own (0x1E0, under the matrices) where this one is a 12-byte CVector among the
-    // 8-aligned locals, so the matrices sit 0x10 lower than the game's. Being under the matrices makes it 16 bytes or
-    // more (see CONTRIBUTING's Metrowerks spilling and stack layout), and being above CalcScreenCoors's COccVector
-    // makes it a temporary of this call (a return value, say), not a local of the inline: a CVuVector local filled
-    // z, y, x and returned lands under that COccVector
-    CVector GetCenter() { return (RwV3d)CVector(GetCenterX(), GetCenterY(), GetCenterZ()); }
     void SetCenterX(float Val) { iCenterX = Val * OCCLUDER_UNITS_PER_METRE; }
     void SetCenterY(float Val) { iCenterY = Val * OCCLUDER_UNITS_PER_METRE; }
     void SetCenterZ(float Val) { iCenterZ = Val * OCCLUDER_UNITS_PER_METRE; }

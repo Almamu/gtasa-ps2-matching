@@ -559,8 +559,8 @@ in the order code generation meets it: an out-of-line call's structure return, a
 inline's own locals (`use(&mk(a)); use(&Mk(a));` puts mk's temporary above Mk's return value, and that above Mk's
 local; a local declared after both still sits above all three). So a temporary that the game has *below* the
 16-aligned locals is itself 16 bytes or more: COccluder::ProcessOneOccluder's first copy of the centre is at 0x1E0
-under the four matrices, where our 12-byte `CVector` temporary sits among the 8-aligned locals and moves everything
-from there down by 0x10.
+under the four matrices, a 16-byte `COccVector` temporary (`Pos = COccVector(x, y, z);`); a 12-byte `CVector` one
+sits among the 8-aligned locals and moves everything from there down by 0x10.
 
 **Colouring and spilling** (Coloring.c, 0x4c4480-0x4c4b00; Spill.c, 0x516d50-0x517660), per register class:
 

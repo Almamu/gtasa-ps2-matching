@@ -344,8 +344,9 @@ inline bool CActiveOccluder::IsPointWithinOcclusionArea(float PointX, float Poin
 // Android's `a != b && ProcessLineSegment(...)` on one line each (columns [7 30 56]), but `!=` is cl's cmp, not the
 // original's xor, so the PC text differs from the mobile one there anyway. GetRotX's call without the draft's extra
 // brackets round it, with the tests nested, puts the EH state store after the second product's lea, as the original.
-// Near miss (PS2, 0x3B1CB0): the code lines up the whole way; left are the stack offsets of the centre's first copy and of
-// the four matrices (see COccluder::GetCenter).
+// On the PS2 (0x3B1CB0) the centre is built as a COccVector, a 16-byte temporary under the matrices (0x1E0), and
+// copied into Pos through a CVector; the facing test's dot product takes the offset first (its x product first,
+// 0x3B2C10) and the last face pairs' loads put [2] ahead of [4] and [3] ahead of [5] (0x3B3770, 0x3B3840).
 bool COccluder::ProcessOneOccluder(CActiveOccluder *pActive)
 {
     CVector VecX, VecY, VecZ, Pos;
@@ -355,7 +356,7 @@ bool COccluder::ProcessOneOccluder(CActiveOccluder *pActive)
 
     pActive->LinesUsed = 0;
 
-    Pos = GetCenter();
+    Pos = COccVector(GetCenterX(), GetCenterY(), GetCenterZ());
 
     if (!CalcScreenCoors(Pos, &gCenterOnScreen))
         return false;
@@ -439,7 +440,7 @@ bool COccluder::ProcessOneOccluder(CActiveOccluder *pActive)
 
         for (Face = 0; Face < 6; Face++)
             bFaceFacingCamera[Face] =
-                DotProduct(FaceNormal[Face], Pos + FaceNormal[Face] - TheCamera.GetPosition()) < 0.0f;
+                DotProduct(Pos + FaceNormal[Face] - TheCamera.GetPosition(), FaceNormal[Face]) < 0.0f;
 
         gOccluderCoors[0] = Pos + VecX + VecY + VecZ;
         gOccluderCoors[1] = Pos - VecX + VecY + VecZ;
@@ -480,13 +481,13 @@ bool COccluder::ProcessOneOccluder(CActiveOccluder *pActive)
             if (ProcessLineSegment(5, 7, pActive))
                 return false;
 
-        if (bFaceFacingCamera[4] ^ bFaceFacingCamera[2])
+        if (bFaceFacingCamera[2] ^ bFaceFacingCamera[4])
             if (ProcessLineSegment(0, 1, pActive))
                 return false;
         if (bFaceFacingCamera[4] ^ bFaceFacingCamera[3])
             if (ProcessLineSegment(2, 3, pActive))
                 return false;
-        if (bFaceFacingCamera[5] ^ bFaceFacingCamera[3])
+        if (bFaceFacingCamera[3] ^ bFaceFacingCamera[5])
             if (ProcessLineSegment(6, 7, pActive))
                 return false;
         if (bFaceFacingCamera[5] ^ bFaceFacingCamera[2])
