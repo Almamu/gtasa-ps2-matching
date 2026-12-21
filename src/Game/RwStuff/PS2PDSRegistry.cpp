@@ -134,8 +134,13 @@ extern "C" RxPipeline *func_003C2160(PS2AtomicPipelineDefinition *pDefinition);
     } while (0)
 
 // Add a registration, building its pipeline at once when the registry's are built already (0x003C19E8).
-// Not matched yet: the PS2 keeps the two errors' RwErrors in separate slots (sp+0x00 and sp+0x10, a 0x60 frame) where
-// this shares one, and stores the doubled capacity in the realloc's delay slot rather than before the hook's load.
+// The two errors' RwErrors have slots of their own (sp+0x00 and sp+0x10): the duplicate's is the function's, the
+// default case's the macro's (the C++ front end gives every block-local RwError the same slot).
+// Not matched yet: the game stores the doubled capacity in the realloc's delay slot, after the hook's load, so its
+// value ($a3) lives across the arguments' setup; here the store precedes that load in the RTL (expand_call loads the
+// function pointer after the arguments), which may alias it without -fstrict-aliasing, so sched1 keeps it first and
+// the doubled capacity takes the size's $a1. The default case's pluginID also goes through a register in the game
+// (0x003C1B10).
 extern "C" PS2PipelineRegistry *func_003C19E8(PS2PipelineRegistry *pRegistry, PS2PipelineRegistration *pRegistration)
 {
     PS2PipelineRegistration *pEntry;
@@ -149,7 +154,12 @@ extern "C" PS2PipelineRegistry *func_003C19E8(PS2PipelineRegistry *pRegistry, PS
     }
     if (i < pRegistry->count)
     {
-        PDSERROR(2);
+        do
+        {
+            error.pluginID = rwID_PDSPLUGIN;
+            error.errorCode = func_003331D8(2);
+            func_003332A0(&error);
+        } while (0);
         pRegistry = NULL;
     }
     else

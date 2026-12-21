@@ -84,6 +84,17 @@ struct Iterator
         (iter).cur = (void **)_rwSListGetBegin(list); \
     } while (0)
 
+/* Starts a walk over a dictionary's entries (name invented): a statement macro around IteratorInit, so the two loads
+   of dict->entries in it count three times in the register allocators' priorities. TODO(#1565): the nesting is
+   inferred from RtDictRemoveEntry's registers (global-alloc gives dict $s0 ahead of the entry pointer only with
+   dict's references at 16, one level of loop notes more than IteratorInit alone gives), not from RenderWare's
+   headers; the other dictionary walks come out the same either way. */
+#define DictIteratorInit(iter, dict)         \
+    do                                       \
+    {                                        \
+        IteratorInit(iter, (dict)->entries); \
+    } while (0)
+
 /* the memory hint for a dictionary and its lists; the schema's list of dictionaries is rwMEMHINTDUR_GLOBAL */
 #define rtDICTSLISTHINT rwMEMHINTDUR_EVENT
 
@@ -189,7 +200,7 @@ RwBool _rtDictDestruct(RtDict *dict)
 {
     Iterator iter;
 
-    IteratorInit(iter, dict->entries);
+    DictIteratorInit(iter, dict);
     while (iter.cur != iter.end)
     {
         _rwPtrDictEntry ptrDictEntry;
@@ -235,7 +246,7 @@ RtDictEntryType RtDictFindNamedEntry(RtDict *dict, const RwChar *name)
     {
         RtDictEntryGetNameCallBack *getNameCB = dict->schema->getNameCB;
 
-        IteratorInit(iter, dict->entries);
+        DictIteratorInit(iter, dict);
         while (iter.cur != iter.end)
         {
             _rwPtrDictEntry ptrDictEntry;
@@ -254,7 +265,7 @@ const RtDict *RtDictForAllEntries(const RtDict *dict, RtDictEntryCallBack *callB
 {
     Iterator iter;
 
-    IteratorInit(iter, dict->entries);
+    DictIteratorInit(iter, dict);
     while (iter.cur != iter.end)
     {
         _rwPtrDictEntry ptrDictEntry;
@@ -271,14 +282,15 @@ const RtDict *RtDictForAllEntries(const RtDict *dict, RtDictEntryCallBack *callB
    rotate the entry test and the removal together (its exit test is the last jump to the loop's end within 30 insns),
    jump.c can't copy that exit code in front of the loop (it has calls), and the empty-list test before the loop is
    cross-jumped into the loop's own by jump2.
-   Near miss (21 lines differ): dict and the entry pointer swap $s0 and $s1, and the end test's delay slot takes the
-   entry's load where the game's takes the NULL return (0x4FDB54), whose block the game doesn't keep after the
-   removal's return. TODO(#942) */
+   Near miss (4 lines differ): the end test's delay slot takes the entry's load where the game's takes the NULL
+   return (0x4FDB54), whose block the game doesn't keep after the removal's return, and the entry test's branch back
+   is a bnel here (reorg's choices: mostly_true_jump predicts the end test not taken, its target being rare). The
+   registers are the game's with DictIteratorInit (dict 18823 ahead of the entry pointer's 15000). TODO(#942) */
 RtDict *RtDictRemoveEntry(RtDict *dict, RtDictEntryType entry)
 {
     Iterator iter;
 
-    IteratorInit(iter, dict->entries);
+    DictIteratorInit(iter, dict);
     if (iter.cur != iter.end)
     {
         for (;;)
@@ -308,7 +320,7 @@ RwUInt32 RtDictStreamGetSize(const RtDict *dict)
     RwUInt32 size = sizeof(BinaryDict) + rwCHUNKHEADERSIZE;
     Iterator iter;
 
-    IteratorInit(iter, dict->entries);
+    DictIteratorInit(iter, dict);
     while (iter.cur != iter.end)
     {
         RtDictEntryConstType entry = *iter.cur;
@@ -378,7 +390,7 @@ const RtDict *RtDictStreamWrite(const RtDict *dict, RwStream *stream)
         return NULL;
 
     binDict.size = 0;
-    IteratorInit(iter, dict->entries);
+    DictIteratorInit(iter, dict);
     while (iter.cur != iter.end)
     {
         binDict.size++;
@@ -389,7 +401,7 @@ const RtDict *RtDictStreamWrite(const RtDict *dict, RwStream *stream)
     if (!RwStreamWrite(stream, &binDict, sizeof(BinaryDict)))
         return NULL;
 
-    IteratorInit(iter, dict->entries);
+    DictIteratorInit(iter, dict);
     while (iter.cur != iter.end)
     {
         RtDictEntryConstType entry = *iter.cur;

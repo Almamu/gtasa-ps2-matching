@@ -87,7 +87,10 @@ def parse_listing(text):
 
 def game_words(unit, name, n):
     t = dumps.build.TARGETS[unit.target]
-    addr = dumps.build.symbol_addresses(t).get(name)
+    syms = dumps.build.symbol_addresses(t)
+    addr = syms.get(name)
+    if addr is None:  # a C++ function: its mangled name
+        addr = next((a for k, a in syms.items() if k.startswith(name + '__')), None)
     if addr is None and re.fullmatch(r'func_[0-9A-Fa-f]{8}', name):
         addr = int(name[5:], 16)
     if addr is None:
