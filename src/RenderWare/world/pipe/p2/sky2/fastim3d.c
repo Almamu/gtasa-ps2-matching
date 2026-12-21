@@ -1,9 +1,11 @@
+/* The PS2 Im3D platform pipelines (rwsdk/world/pipe/p2/sky2/fastim3d.c: the exe has its rcsid with the
+   "FastIm3DTransform" node name after it, ahead of matinstance.c's) */
 #include <rwcore.h>
 #include <rpworld.h>
 
-#include "../../../src/pipe/p2/baim3d.h"
-#include "../../../src/pipe/p2/p2nodetypes.h"
-#include "../../../src/pipe/p2/pipelineglobals.h"
+#include "../../../../src/pipe/p2/baim3d.h"
+#include "../../../../src/pipe/p2/p2nodetypes.h"
+#include "../../../../src/pipe/p2/pipelineglobals.h"
 
 extern RxPipeline *RwIm3DSetRenderPipeline(RxPipeline *pipeline, RwPrimitiveType primType);
 extern RwBool func_0038DBC8(void);
