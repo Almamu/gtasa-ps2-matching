@@ -617,7 +617,11 @@ void CCarCtrl::GenerateRandomCars()
 // immediates, stack offsets and symbols compared) took it from 490 to 6 differing instructions: the PS2's removal range
 // and distances (180, 100.0f, 82.5f), the convoy arm's flag, the IsRegionLoaded and bound box reads, the matrix members,
 // the Dir/DirF chain and the operand orders noted below. Still to find: the `& 1` switches' true (set ahead of the
-// switch here, which puts its 1 in the dispatch as the PS2's; the PS2 then copies it from a0 in case 0, 1c0b28) and
+// switch here, which puts its 1 in the dispatch as the PS2's; the PS2 then copies it from a0 in case 0, 1c0b28: a
+// `bool = true` is `addiu t, 1; zext b, t` (tools/mwcc-cse.py, 2026-12-22), so the PS2's case 0 is the local CSE
+// reusing a zext of 1 worked out in the dispatch into another value, where `true` written in case 0 reuses the compare's
+// int 1 instead and gives `andi s0, v0, 0xFF`; `% 2`, `(uint8)`, `(bool)`, `?:` and true both before and in case 0
+// don't give it) and
 // MinDistAwayFromNode's constants' registers (the PS2 makes its 1.0f before its 0.5f: $f2 and $f1, 1c1868). (The nops
 // around the speed's div.s, 1c09b4 and 1c09d0, are this code's too: objdump -d prints runs of zero words as `...`; -z
 // shows them.)

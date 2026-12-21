@@ -2435,7 +2435,11 @@ inline void TransformAlignedVector(CVuVector &out, const CMatrix &mat, const CVe
 // and saved registers (pSphere's $s1 above j's $s2): see CONTRIBUTING's Metrowerks spilling. NONMATCHING: the frame,
 // the spill slots and the blocks are the game's, but from the first triangle loop on (1247b4) the colourer gives the
 // temporaries and the values hoisted out of the loops other registers (ours a2, a3, t5 for StoreSphereTriangleHit's
-// pointers where the game has a0-a2)
+// pointers where the game has a0-a2). The operations are the game's (tools/semantic-audit.py, 2026-12-22) and the line
+// cut's forwarding plays no part. First difference (mwcc-regalloc --game): in the first LOAD_COL_QUADS (1247b4), pV3
+// takes a2 where the game has v1, the register the spilled aVectors' reloads and pV1's address hold in ours; in the
+// second (124800) the two reloads of aVectors (sp+0x150) get a0 and a1, so both stay, where the game gives them t0 and
+// the local CSE after allocation keeps one
 int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, const CMatrix &matB, CColModel &colModelB,
                                    CColPoint *aColPoints, CColPoint *aLineColPoints, float *aLineRatios,
                                    bool bReturnAllCollisions)
