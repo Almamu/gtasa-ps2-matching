@@ -1703,13 +1703,10 @@ bool CCollision::TestLineWithSpecificTris(const CColLine &line, const CMatrix &m
 }
 
 // The PS2's (121770): the line is transformed by VU0 and its triangles tested by TestLineTriangles, a section at a time
-// where the model has them (each section's box tested first). NONMATCHING (1 instruction, 121968): the inlined
-// TestLineSphere's dot product of the centre and the start adds its y product to its x product (`add.s f3, f5, f3`)
-// where the game adds x to y; every register is the game's. The IR optimiser hands the back end the same tree here as
-// in TestLineSphere itself (traced 2026-12-21: EADD x, y with y's product linearised first, the IR passes off in both
-// for CMaths::Sqrt's asm), which keeps x first, so the swap is the back end's: here the start is lineTransform's own
-// slots (sp+0x60), there a load through line. Casts, `*&` or `array + i` in the arguments don't change it, and a
-// reference or pointer to lineTransform loads the start through it, which the game doesn't
+// where the model has them (each section's box tested first). The transformed line is two CVuVectors, passed on as a
+// CColLine through a cast: with a CColLine local the inlined TestLineSphere generates its dot product's x product first
+// and adds y to x (121968 `add.s f3, f5, f3`), through the cast it generates y's first, as the game and the standalone
+// copy do (a reference to the cast loads the start through it instead)
 bool CCollision::TestLineOfSight(const CColLine &line, const CMatrix &mat, CColModel &colModel, bool bSeeThroughStuff,
                                  bool bShootThroughStuff)
 {
@@ -1720,10 +1717,10 @@ bool CCollision::TestLineOfSight(const CColLine &line, const CMatrix &mat, CColM
     CMatrix matTransform;
     Invert(mat, matTransform);
 
-    CColLine lineTransform;
-    TransformPoints((CVuVector *)&lineTransform, 2, matTransform, &line, sizeof(CVuVector));
+    CVuVector aLineTransform[2];
+    TransformPoints(aLineTransform, 2, matTransform, &line, sizeof(CVuVector));
 
-    if (!TestLineBox(lineTransform, colModel.GetBoundBox()))
+    if (!TestLineBox(*(CColLine *)aLineTransform, colModel.GetBoundBox()))
         return false;
 
     for (int32 i = 0; i < pColData->m_nNoOfSpheres; i++)
@@ -1733,7 +1730,7 @@ bool CCollision::TestLineOfSight(const CColLine &line, const CMatrix &mat, CColM
         if (bShootThroughStuff && g_surfaceInfos.IsShootThrough(pColData->m_pSphereArray[i].m_data.m_nSurfaceType))
             continue;
 
-        if (TestLineSphere(lineTransform, pColData->m_pSphereArray[i]))
+        if (TestLineSphere(*(CColLine *)aLineTransform, pColData->m_pSphereArray[i]))
             return true;
     }
 
@@ -1744,7 +1741,7 @@ bool CCollision::TestLineOfSight(const CColLine &line, const CMatrix &mat, CColM
         if (bShootThroughStuff && g_surfaceInfos.IsShootThrough(pColData->m_pBoxArray[i].m_data.m_nSurfaceType))
             continue;
 
-        if (TestLineBox(lineTransform, pColData->m_pBoxArray[i]))
+        if (TestLineBox(*(CColLine *)aLineTransform, pColData->m_pBoxArray[i]))
             return true;
     }
 
@@ -1757,15 +1754,15 @@ bool CCollision::TestLineOfSight(const CColLine &line, const CMatrix &mat, CColM
             for (int32 i = 0; i < pColData->GetNoOfColModelSections(); i++)
             {
                 const CColModelSection &section = pColData->GetColModelSection(i);
-                if (TestLineBox(lineTransform, section.bb) &&
-                    TestLineTriangles(lineTransform, pColData, section.startIndex, section.endIndex + 1,
+                if (TestLineBox(*(CColLine *)aLineTransform, section.bb) &&
+                    TestLineTriangles(*(CColLine *)aLineTransform, pColData, section.startIndex, section.endIndex + 1,
                                       bSeeThroughStuff, bShootThroughStuff))
                     return true;
             }
         }
         else
-            return TestLineTriangles(lineTransform, pColData, 0, pColData->m_nNoOfTriangles, bSeeThroughStuff,
-                                     bShootThroughStuff);
+            return TestLineTriangles(*(CColLine *)aLineTransform, pColData, 0, pColData->m_nNoOfTriangles,
+                                     bSeeThroughStuff, bShootThroughStuff);
     }
     return false;
 }
@@ -1844,10 +1841,9 @@ void ProcessLineTriangles(const CColLine &line, CCollisionData *pColData, int32 
         CCollision::ms_iProcessLineNumCrossings++;
 }
 
-// The PS2's (1221d0), ProcessVerticalLine's shape: the crossings count is cleared, the line transformed by VU0 and cut
-// at the ratio so far, and the triangles processed by ProcessLineTriangles a section at a time where the model has
-// them. NONMATCHING: the line's cut (12226c-122354) is scheduled as in ProcessVerticalLine, and here the game has no
-// nop after it: our shorter cut puts the if's join (a padded label) at 4 mod 8, the game's at 0 mod 8
+// The PS2's (1221d0), ProcessVerticalLine's shape: the crossings count is cleared, the line (two CVuVectors) transformed
+// by VU0 and cut at the ratio so far, and the triangles processed by ProcessLineTriangles a section at a time where the
+// model has them
 bool CCollision::ProcessLineOfSight(const CColLine &line, const CMatrix &mat, CColModel &colModel, CColPoint &colPoint,
                                     float &fCollisionRatio, bool bSeeThroughStuff, bool bShootThroughStuff)
 {
@@ -1862,17 +1858,14 @@ bool CCollision::ProcessLineOfSight(const CColLine &line, const CMatrix &mat, CC
     CMatrix matTransform;
     Invert(mat, matTransform);
 
-    CColLine lineTransform;
-    TransformPoints((CVuVector *)&lineTransform, 2, matTransform, &line, sizeof(CVuVector));
+    CVuVector aLineTransform[2];
+    TransformPoints(aLineTransform, 2, matTransform, &line, sizeof(CVuVector));
     if (fCollisionRatio < 1.0f)
     {
-        CVector vecEnd = CVector((RwV3d &)lineTransform.m_vecStart) +
-                         (CVector((RwV3d &)lineTransform.m_vecEnd) - CVector((RwV3d &)lineTransform.m_vecStart)) *
-                             fCollisionRatio;
-        *(CVuVector *)&lineTransform.m_vecEnd = CVuVector(vecEnd);
+        aLineTransform[1] = aLineTransform[0] + (aLineTransform[1] - aLineTransform[0]) * fCollisionRatio;
     }
 
-    if (!TestLineBox(lineTransform, colModel.GetBoundBox()))
+    if (!TestLineBox(*(CColLine *)aLineTransform, colModel.GetBoundBox()))
         return false;
 
     float fRatio = 1.0f;
@@ -1884,7 +1877,7 @@ bool CCollision::ProcessLineOfSight(const CColLine &line, const CMatrix &mat, CC
         if (bShootThroughStuff && g_surfaceInfos.IsShootThrough(pColData->m_pSphereArray[i].m_data.m_nSurfaceType))
             continue;
 
-        ProcessLineSphere(lineTransform, pColData->m_pSphereArray[i], colPoint, fRatio);
+        ProcessLineSphere(*(CColLine *)aLineTransform, pColData->m_pSphereArray[i], colPoint, fRatio);
     }
 
     for (i = 0; i < pColData->m_nNoOfBoxes; i++)
@@ -1894,7 +1887,7 @@ bool CCollision::ProcessLineOfSight(const CColLine &line, const CMatrix &mat, CC
         if (bShootThroughStuff && g_surfaceInfos.IsShootThrough(pColData->m_pBoxArray[i].m_data.m_nSurfaceType))
             continue;
 
-        ProcessLineBox(lineTransform, pColData->m_pBoxArray[i], colPoint, fRatio);
+        ProcessLineBox(*(CColLine *)aLineTransform, pColData->m_pBoxArray[i], colPoint, fRatio);
     }
 
     CalculateTrianglePlanes(&colModel);
@@ -1906,14 +1899,14 @@ bool CCollision::ProcessLineOfSight(const CColLine &line, const CMatrix &mat, CC
             for (i = 0; i < pColData->GetNoOfColModelSections(); i++)
             {
                 const CColModelSection &section = pColData->GetColModelSection(i);
-                if (TestLineBox(lineTransform, section.bb))
-                    ProcessLineTriangles(lineTransform, pColData, section.startIndex, section.endIndex + 1, colPoint,
-                                         fRatio, bSeeThroughStuff, bShootThroughStuff);
+                if (TestLineBox(*(CColLine *)aLineTransform, section.bb))
+                    ProcessLineTriangles(*(CColLine *)aLineTransform, pColData, section.startIndex,
+                                         section.endIndex + 1, colPoint, fRatio, bSeeThroughStuff, bShootThroughStuff);
             }
         }
         else
-            ProcessLineTriangles(lineTransform, pColData, 0, pColData->m_nNoOfTriangles, colPoint, fRatio,
-                                 bSeeThroughStuff, bShootThroughStuff);
+            ProcessLineTriangles(*(CColLine *)aLineTransform, pColData, 0, pColData->m_nNoOfTriangles, colPoint,
+                                 fRatio, bSeeThroughStuff, bShootThroughStuff);
     }
 
     if (fRatio < 1.0f)
@@ -2127,16 +2120,11 @@ bool CCollision::ProcessVerticalLineTriangle(const CColLine &line, const Collisi
 
 // The PS2's (122d30): the line is transformed by VU0 and cut at the ratio so far, the spheres and boxes tested with no
 // surface checks, and the triangles by ProcessVerticalLineTriangles a section at a time where the model has them.
-// The cut end is a CVector of its own before its quadword copy: written as one expression, under the file's
-// inline_depth(6) the subtraction's RwV3d copies stay calls. NONMATCHING: the cut (122dc8-122eb4) is scheduled
-// differently (the game subtracts z first and reads the second start copy's z back from memory, 122e50). The IR is
-// already the game's order (tools/mwcc-irodump.py, 2026-12-21: the three copies, then z, y, x of the difference, the
-// product and the sum, the same stack slots): what differs is that the back end here forwards the z of the end copy
-// (sp+0x1f8) and of the second start copy (0x228) from their stores to the arithmetic, so those stores sink below it,
-// where the game reads every component back from memory. A named difference, the sum's operands swapped, the ratio
-// first or one start copy don't give that (the last drops a copy). The game's
-// nop after the cut (122eb4) is the if's end label's p2alignl: its cut, three instructions longer, puts the join at 4
-// mod 8, where ours is at 0 mod 8 and needs none
+// The line is two CVuVectors (TestLineOfSight's): the cut converts each into a CVector temporary for the operators,
+// and the reference bindings' addresses, generated between each copy and the operator reading it, keep the back end's
+// peephole from forwarding the copies' last stores (CONTRIBUTING.md, Forwarding a store to a load), so every
+// component is read back from memory as in the game (122e08); a CColLine with `(RwV3d &)` casts forwards the end's and
+// the second start copy's z
 bool CCollision::ProcessVerticalLine(const CColLine &Line, const CMatrix &mat, CColModel &colModel, CColPoint &colPoint,
                                      float &fCollisionRatio, bool bSeeThroughStuff, bool bShootThroughStuff,
                                      CStoredCollPoly *pStoredPoly)
@@ -2148,28 +2136,26 @@ bool CCollision::ProcessVerticalLine(const CColLine &Line, const CMatrix &mat, C
     float fRatio;
     CMatrix matTransform;
     CStoredCollPoly TempStoredPoly;
-    CColLine TempLine;
+    CVuVector aTempLine[2];
     int32 i;
 
     Invert(mat, matTransform);
-    TransformPoints((CVuVector *)&TempLine, 2, matTransform, &Line, sizeof(CVuVector));
+    TransformPoints(aTempLine, 2, matTransform, &Line, sizeof(CVuVector));
     if (fCollisionRatio < 1.0f)
     {
-        CVector vecEnd = CVector((RwV3d &)TempLine.m_vecStart) +
-                         (CVector((RwV3d &)TempLine.m_vecEnd) - CVector((RwV3d &)TempLine.m_vecStart)) * fCollisionRatio;
-        *(CVuVector *)&TempLine.m_vecEnd = CVuVector(vecEnd);
+        aTempLine[1] = aTempLine[0] + (aTempLine[1] - aTempLine[0]) * fCollisionRatio;
     }
 
-    if (!TestLineBox(TempLine, colModel.GetBoundBox()))
+    if (!TestLineBox(*(CColLine *)aTempLine, colModel.GetBoundBox()))
         return false;
 
     fRatio = 1.0f;
 
     for (i = 0; i < pColData->m_nNoOfSpheres; i++)
-        ProcessLineSphere(TempLine, pColData->m_pSphereArray[i], colPoint, fRatio);
+        ProcessLineSphere(*(CColLine *)aTempLine, pColData->m_pSphereArray[i], colPoint, fRatio);
 
     for (i = 0; i < pColData->m_nNoOfBoxes; i++)
-        ProcessLineBox(TempLine, pColData->m_pBoxArray[i], colPoint, fRatio);
+        ProcessLineBox(*(CColLine *)aTempLine, pColData->m_pBoxArray[i], colPoint, fRatio);
 
     CalculateTrianglePlanes(pColData);
     TempStoredPoly.bValidPolyStored = false;
@@ -2181,14 +2167,14 @@ bool CCollision::ProcessVerticalLine(const CColLine &Line, const CMatrix &mat, C
             for (i = 0; i < pColData->GetNoOfColModelSections(); i++)
             {
                 const CColModelSection &section = pColData->GetColModelSection(i);
-                if (TestLineBox(TempLine, section.bb))
-                    ProcessVerticalLineTriangles(TempLine, pColData, section.startIndex, section.endIndex + 1, colPoint,
-                                                 fRatio, &TempStoredPoly);
+                if (TestLineBox(*(CColLine *)aTempLine, section.bb))
+                    ProcessVerticalLineTriangles(*(CColLine *)aTempLine, pColData, section.startIndex,
+                                                 section.endIndex + 1, colPoint, fRatio, &TempStoredPoly);
             }
         }
         else
-            ProcessVerticalLineTriangles(TempLine, pColData, 0, pColData->m_nNoOfTriangles, colPoint, fRatio,
-                                         &TempStoredPoly);
+            ProcessVerticalLineTriangles(*(CColLine *)aTempLine, pColData, 0, pColData->m_nNoOfTriangles, colPoint,
+                                         fRatio, &TempStoredPoly);
     }
 
     if (fRatio < 1.0f)
