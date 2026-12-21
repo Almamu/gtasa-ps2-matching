@@ -300,39 +300,33 @@ static inline void _rwDMAWriteLastCtrlSixNops(void)
 
 /* Which of VIF1's DMA (1), the GIF's DMA (2), VIF1 (4) and VU1 (8) are busy. VU1's status is read with cfc2, which
  * ee-gcc has no way to emit (0x0034D31C). Name invented. */
-#define rwDMAGetPathsBusy(_busy)                                                                                       \
-    MACRO_START                                                                                                        \
-    {                                                                                                                  \
-        RwUInt32 _vif1Dma = ((RwInt32)*D1_CHCR >> 8) & 1;                                                              \
-        RwUInt32 _gifDma = (*D2_CHCR & D_CHCR_STR_M) ? _vif1Dma | 2 : _vif1Dma;                                        \
-        RwUInt32 _vif1 = (*VIF1_STAT & 0x1F000003) ? _gifDma | 4 : _gifDma;                                            \
-        RwUInt32 _vu1Stat;                                                                                             \
-                                                                                                                       \
-        __asm__ volatile("cfc2.ni %0, $vi29" : "=r"(_vu1Stat));                                                        \
-        (_busy) = (_vu1Stat & 0x100) ? _vif1 | 8 : _vif1;                                                              \
-    }                                                                                                                  \
-    MACRO_STOP
+static inline RwUInt32 rwDMAGetPathsBusy(void)
+{
+    RwUInt32 vif1Dma = ((RwInt32)*D1_CHCR >> 8) & 1;
+    RwUInt32 gifDma = (*D2_CHCR & D_CHCR_STR_M) ? vif1Dma | 2 : vif1Dma;
+    RwUInt32 vif1 = (*VIF1_STAT & 0x1F000003) ? gifDma | 4 : gifDma;
+    RwUInt32 vu1Stat;
+
+    __asm__ volatile("cfc2.ni %0, $vi29" : "=r"(vu1Stat));
+    return (vu1Stat & 0x100) ? vif1 | 8 : vif1;
+}
 
 /* The DMA end handler for VIF1 and the GIF (and called with -1 to start the queue): unless a transfer is still running
  * or a flip waits for its VSYNC, it dispatches the queued control entries in turn. A VIF/GIF pair (0x1121, 0x122)
  * waits for both paths to be idle and starts the two together with PATH3 masked; a VIF (0x1101) or GIF (0x102) entry
  * starts its transfer; 0x40/0x41 queue a flip, 0x42 releases packet references, 0x4F calls back and 0x7F links to
- * the next block of entries. Not matched yet (#1313): 346 instructions to the game's 348. The flow,
- * the cases' order, the gate's MSKPATH3 qword, VIF1_FIFO, GIF_STAT and the DMA addresses hoisted out of the loop and
- * ~channel kept on the stack for the callback (0x0034D1C0-0x0034D200, with the unit's -fmove-all-movables) are the
- * game's, and so are the PATH3 waits written as `for (;;) { if (...) break; }`: they test once before the loop
- * (0x0034D34C, 0x0034D3B4), as a `while (...);` doesn't. Left: the paths-busy waits, which the game enters with a
- * jump into the body and whose busy test it places above it (0x0034D2E8), the register allocation (the frame is the
- * game's, 0x120) and the caller-saved registers saved around the callback (0x0034D5D4). The waits' CFG is the game's
- * with GIF_STAT's APATH polled in an inner loop (APATH set goes straight back to the body, 0x0034D338; a flat
- * `while (busy || apath)` or `(apath || busy)` is 11 and 50 lines further); tried for the layout, all further: for (;;)
- * with continue/break, `busy = 1; while (busy)`, `for (busy = 1; busy;)`, gotos, `busy |= apath`, `?:` tests. The flip
- * cases store D_0066C2E4 before the flag (its load leads the flag's store, 0x0034D590): with all four plain
- * stores but the volatile flag and D_0066C27E their code is the game's, while volatile D_0066C2E4/D_0066C280 (on
- * the declarations or by casts in the handler) order the stores otherwise. 0x42 tests the masked count before the
- * shift (0x0034D560); 0x21 reads the two tags after setting GIF_MODE (0x0034D384). Spimdisasm flags
- * the function as handwritten for the `ei` alone: the rest is ee-gcc's (the caller-saves, the movz if-conversions),
- * so it's C with inline asm. */
+ * the next block of entries. The PATH3 waits are `for (;;) { if (...) break; }`: they test once before the loop
+ * (0x0034D34C, 0x0034D3B4), as a `while (...);` doesn't. The paths-busy waits are an inline function, not a
+ * do { } while (0) statement macro: the macro's loop note stops expand_end_loop from moving a loop's exit test, and the
+ * game's waits are a while loop whose test (the paths read, then APATH) was moved behind its body and, holding an
+ * asm with operands, never copied ahead of it by jump.c (the entry jump into the test, 0x0034D2DC, and the body's busy
+ * test above it, 0x0034D2E8). The flip cases store D_0066C2E4 before the flag (its load leads the flag's store,
+ * 0x0034D590): plain stores, but for the volatile flag and D_0066C27E. 0x21 reads the queue's tag addresses as
+ * pointers: with the u_int the DMA registers are, each load would wait for the GIF_MODE store (0x0034D37C). Spimdisasm
+ * flags the function as handwritten for the `ei` alone: the rest is ee-gcc's (the caller-saves, the movz
+ * if-conversions), so it's C with inline asm.
+ * TODO(#1570): the waits' `while (busy = ..., !apath) if (!busy) goto ...;` inside for (;;) and 0x21's void * reads give
+ * the game's code exactly; the original's own form of either (a queue entry type, a wait macro) isn't known. */
 RwInt32 rwDMAHandler(RwInt32 channel)
 {
     RwUInt32 savedGP = 0;
@@ -352,15 +346,16 @@ RwInt32 rwDMAHandler(RwInt32 channel)
             case 0x21:
             {
                 RwUInt32 busy;
-                RwUInt32 gifTag, vifTag;
 
-                do
+                for (;;)
                 {
-                    do
-                        rwDMAGetPathsBusy(busy);
-                    while (*GIF_STAT & GIF_STAT_APATH_M);
-                } while (busy);
-
+                    while (busy = rwDMAGetPathsBusy(), !(*GIF_STAT & GIF_STAT_APATH_M))
+                    {
+                        if (!busy)
+                            goto pathsIdle;
+                    }
+                }
+            pathsIdle:
                 MAKE128(ltmp, 0L, 0x06008000L);
                 *VIF1_FIFO = ltmp;
                 rwDMASyncL();
@@ -370,12 +365,10 @@ RwInt32 rwDMAHandler(RwInt32 channel)
                         break;
                 }
                 *GIF_MODE = GIF_MODE_IMT_M;
-                gifTag = rwDMADispatchPtr[3];
-                vifTag = rwDMADispatchPtr[1];
-                *D2_TADR = gifTag;
+                *D2_TADR = (u_int)((void **)rwDMADispatchPtr)[3];
                 *D2_QWC = 0;
                 *D2_CHCR = 0x104;
-                *D1_TADR = vifTag;
+                *D1_TADR = (u_int)((void **)rwDMADispatchPtr)[1];
                 *D1_QWC = 0;
                 rwDMASyncL();
                 for (;;)
@@ -392,13 +385,15 @@ RwInt32 rwDMAHandler(RwInt32 channel)
             {
                 RwUInt32 busy;
 
-                do
+                for (;;)
                 {
-                    do
-                        rwDMAGetPathsBusy(busy);
-                    while (*GIF_STAT & GIF_STAT_APATH_M);
-                } while (busy);
-
+                    while (busy = rwDMAGetPathsBusy(), !(*GIF_STAT & GIF_STAT_APATH_M))
+                    {
+                        if (!busy)
+                            goto gifIdle;
+                    }
+                }
+            gifIdle:
                 *GIF_MODE = 0;
                 if (rwDMADispatchPtr[0] & 0x300)
                 {
@@ -1252,17 +1247,24 @@ void _rwDMAUnhook(void)
     SkyDMARemoveHandlers();
 }
 
+/* Starts the control entries at the start of a DMA buffer, its packets after the first control block, with the
+ * space up to the end given (name and statement boundaries inferred: the statement macro's loop notes keep gcc's
+ * scheduler from moving its stores among the hook's others, as the game has them, 0x0034F7C8-0x0034F7EC). */
+#define _rwDMAOpenBuffer(_buf, _end)                                                                                       MACRO_START                                                                                                            {                                                                                                                          rwDMABufCtrlPtr = (RwUInt32 *)(_buf);                                                                                  D_0066C270 = NULL;                                                                                                     D_0066C2C8 = (RwUInt32 *)(_buf) + 30;                                                                                  D_0066C2C4 = (RwUInt8 *)((_buf) + 8);                                                                                  D_0066C2B8 = (RwUInt32)(_end);                                                                                         D_0066C2C0 = (RwUInt32)(_end);                                                                                         D_0066C274 = NULL;                                                                                                     D_0066C2D0 = NULL;                                                                                                 }                                                                                                                      MACRO_STOP
+
 /* Sets the DMA buffers up in rwDMAbuf (the driver's own 1MB, unless _rwDMAPreAlloc gave a size or a buffer): the VIF
    gate's 0x800 bytes, then the two packet buffers sharing what the PU references leave (0x0034F6F0, named as
-   _rwDMAUnhook's counterpart). Not matched yet (133 of 188 instructions in place): the allocation, the handlers'
-   test and the gate's packets are the game's; between them the game keeps the stores in this order with the gate's
-   clearing value and address made just ahead of the first loop (0x0034F7F0), where gcc moves them up among the
-   stores here */
+   _rwDMAUnhook's counterpart). Not matched yet (#1313): 186 of 188 instructions in place. The buffer's cursors are
+   set by a statement macro (its loop notes are scheduling barriers: without them gcc moves the cursors' sums and the
+   gate's address up among the stores, 0x0034F7C8-0x0034F7F0), and the gate's address is read into a local ahead of
+   the two zeroed counters (0x0034F7F0). Left: the clearing value's pcpyld, which the game issues between the
+   counters' stores (0x0034F7FC) and gcc after both. */
 RwBool _rwDMAHook(void)
 {
     RwUInt32 bufSize;
     RwUInt128 *buf;
     RwUInt32 half;
+    RwUInt128 *gate;
     RwInt32 i;
     RwUInt128 ltmp;
 
@@ -1286,8 +1288,7 @@ RwBool _rwDMAHook(void)
     }
 
     rwDMAVIFGate = buf;
-    bufSize -= 0x800;
-    bufSize -= rwDMAPURefSize * 4;
+    bufSize -= 0x800 + rwDMAPURefSize * 4;
     buf += 0x80;
     rwDMADmaBufs[0] = (RwUInt32 *)buf;
     rwDMACurrentBuf = 0;
@@ -1297,21 +1298,15 @@ RwBool _rwDMAHook(void)
     rwDMADmaBufs[1] = (RwUInt32 *)((RwUInt32)buf + half);
     D_0066C2F4 = (void **)((RwUInt32)rwDMADmaBufs[1] + half);
     D_0066C2FA = 0;
-    rwDMABufCtrlPtr = (RwUInt32 *)buf;
-    D_0066C270 = NULL;
-    D_0066C2C8 = (RwUInt32 *)buf + 30;
-    D_0066C2C4 = (RwUInt8 *)(buf + 8);
-    D_0066C2B8 = (RwUInt32)rwDMADmaBufs[1];
-    D_0066C2C0 = (RwUInt32)rwDMADmaBufs[1];
-    D_0066C274 = NULL;
-    D_0066C2D0 = NULL;
+    _rwDMAOpenBuffer(buf, rwDMADmaBufs[1]);
+    gate = rwDMAVIFGate;
     D_0066C2D8 = 0;
     D_0066C2DC = 0;
 
     for (i = 127; i >= 0; i--)
     {
         MAKE128(ltmp, 0L, 0L);
-        rwDMAVIFGate[i] = ltmp;
+        gate[i] = ltmp;
     }
 
     /* FLUSH, then MSKPATH3 (VIF code 0x06, 0x0034F860) */
@@ -1336,7 +1331,7 @@ RwBool _rwDMAHook(void)
     MAKE128(ltmp, 0L, 0x10000000L);
     D_00829DA0 = ltmp;
 
-    SyncDCache(rwDMAVIFGate, (void *)((RwUInt32)rwDMAVIFGate + D_0066C2B0 * 2 + 0x800 - 1));
+    SyncDCache(rwDMAVIFGate, (void *)(D_0066C2B0 * 2 + (RwUInt32)rwDMAVIFGate + 0x800 - 1));
 
     rwDMADispatching = FALSE;
     D_0066C28C = (RwUInt128 *)0x70000000;
