@@ -970,7 +970,12 @@ extern RwReal D_00663248;
  * the batch sizes that fit VU1's memory (name from _rwSkyOverloadPipelines' call, 0x00366A08). The tags here are
  * per the VIF codes they hold (0x11 FLUSH, 0x15 MSCALF, 0x17 MSCNT, 0x6C UNPACK V4-32). Not matched yet (#1321):
  * first draft (198 instructions to the game's 230): the game makes all the tags first, spilling six to the stack
- * (0x003641D0-0x0036428C), and stores them after. */
+ * (0x003641D0-0x0036428C), and stores them after. Writing each tag straight into its global (MAKE128(D_00601110, ...),
+ * the asm's output a pseudo of its own) and the nonzero high halves through a tmp1 gives that shape (228
+ * instructions, the opcode sequence 131 off instead of 174), but not yet the game's registers ($s3 for tmp, $a2 for
+ * the high halves, a sixth spilled tag), so it scores worse and isn't used.
+ * The batch sizes count up past the last one that fits and step back (the restore store after each loop,
+ * 0x00364430), with the 32 on the GIF tags' term (0x0036441C). */
 void initVu1DispatchStuff(void)
 {
     RwUInt128 ltmp;
@@ -1025,10 +1030,16 @@ void initVu1DispatchStuff(void)
     QWFLOATS(D_006010E0)[3] = D_00663244;
 
     /* the most vertices a batch takes: 12 qwords each, a GIF tag's 3 for each 16, and 32 more within 511 */
-    for (D_00667ADC = 0; (D_00667ADC + 1) * 12 + ((D_00667ADC + 16) >> 4) * 3 + 32 < 0x1FF; D_00667ADC++)
-        ;
-    for (D_00667AD8 = 0; (D_00667AD8 + 1) * 12 + ((D_00667AD8 + 16) >> 4) * 3 + 32 < 0x1FF; D_00667AD8++)
-        ;
+    D_00667ADC = 0;
+    do
+        D_00667ADC++;
+    while (D_00667ADC * 12 + 32 + ((D_00667ADC + 15) >> 4) * 3 < 0x1FF);
+    D_00667ADC--;
+    D_00667AD8 = 0;
+    do
+        D_00667AD8++;
+    while (D_00667AD8 * 12 + 32 + ((D_00667AD8 + 15) >> 4) * 3 < 0x1FF);
+    D_00667AD8--;
 
     tmp = ((u_long)0x11000000 << 32) | 0x11000000;
     MAKE128(ltmp, 0x11000000L, tmp);
