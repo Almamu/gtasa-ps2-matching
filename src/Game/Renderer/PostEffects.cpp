@@ -2167,9 +2167,12 @@ void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, in
 // gUsePostEffectFogOverride is set. The gallery is redrawn over itself through 16-bit views, copied into the depth
 // buffer at half size and scaled back over itself, then strips of it, dropping at random speeds and swaying sideways,
 // are blended in from the sides inwards, each fainter than the last, and the screen is faded by shade. Not matched yet
-// (995 of 1008 instructions differ, 2026-12-21; the copy of shade below took it from 1263): the entry block's register
-// packets are scheduled in another order (the game builds XYOFFSET's and PABE's quadwords on one zero ahead of
-// ZBUF's, 0x0051B518), and from there on most values are in other registers
+// (717 of 1008 instructions differ, 2026-12-21; from 1263 with the copy of shade and numDrops worked out ahead of the
+// last two registers, whose divide's branches the game has before TEX0 at 0x0051BCFC): the entry block's register
+// packets are scheduled in another order, and from there on most values are in other registers. The game builds
+// XYOFFSET's and PABE's quadwords on one zero (0x0051B518), probably because both zeros got v1 there and the local
+// CSE after allocation dropped the second; ours has the two in other registers. In the last colouring sweep the game
+// pops packet, fadeShade, shade (s2-s4) and numDrops after them (s5): there fadeShade isn't pushed optimistically
 static RwInt32 *gpFogOverrideStripY;  // real name unknown: each strip's drop, counting down from 72
 static RwInt32 *gpFogOverrideStripX;  // real name unknown: each strip's random narrowing
 static RwInt32 gFogOverrideFlicker;  // real name unknown: set here, read nowhere
@@ -2273,11 +2276,11 @@ void RenderFogOverride(RwInt32 shade)
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, 0, 0));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(width * 16 + 8, DEFAULT_SCREEN_HEIGHT * 16 + 8));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(width * 16, DEFAULT_SCREEN_HEIGHT * 16, 0));
+    const RwInt32 numDrops = width / 32 / 2 + 1;
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX0_1,
                                 SCE_GS_SET_TEX0(basePointer, width >> 6, format, 10, 10, 1, 0, 0, 0, 0, 0, 1));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEX1_1, SCE_GS_SET_TEX1(0, 0, 0, 0, 0, 0, 0));
 
-    const RwInt32 numDrops = width / 32 / 2 + 1;
     gfFogOverrideShift += gfFogOverrideShiftSpeed;
     if (gfFogOverrideShift > 4.0f || gfFogOverrideShift < -3.0f)
         gfFogOverrideShiftSpeed = -gfFogOverrideShiftSpeed;

@@ -984,7 +984,10 @@ bool8 CMemoryCard::CheckSaveDirectory(int8 cardID)
 // as its own pointer from ms_SlotSaveDate + 1 (fp, 0x892964) where this shares the row's (sp+0xC0). With found and
 // i declared once per entry (as here) the entry and slot loops' registers are the game's. The first loop's date
 // stores ahead of the others give the rest of its block the game's order (24 differ, from 46 the other way round);
-// `ms_SlotSaveDate[slot][1]` written out in the slot loop drops both pointers' setup instead (416 instructions)
+// `ms_SlotSaveDate[slot][1]` written out in the slot loop drops both pointers' setup instead (416 instructions).
+// The row-0 store isn't the optimiser's: the IR trace removes no store here, and the slot loop's own [1] store is
+// conditional and after calls. The [1] stores in a loop of their own from slot 1 give the game's 418 instructions of
+// the first block's stores, but without the row pointers it keeps in registers for both stores (0x89270C)
 int8 CMemoryCard::PopulateSlotInfo(int8 cardID)
 {
     for (int32 i = 0; i < NUM_SAVE_SLOTS; i++)
