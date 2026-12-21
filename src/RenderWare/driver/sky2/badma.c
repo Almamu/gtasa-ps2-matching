@@ -317,13 +317,20 @@ static inline void _rwDMAWriteLastCtrlSixNops(void)
  * or a flip waits for its VSYNC, it dispatches the queued control entries in turn. A VIF/GIF pair (0x1121, 0x122)
  * waits for both paths to be idle and starts the two together with PATH3 masked; a VIF (0x1101) or GIF (0x102) entry
  * starts its transfer; 0x40/0x41 queue a flip, 0x42 releases packet references, 0x4F calls back and 0x7F links to
- * the next block of entries. Not matched yet (#1313): first draft (345 instructions to the game's 348). The flow,
+ * the next block of entries. Not matched yet (#1313): 346 instructions to the game's 348. The flow,
  * the cases' order, the gate's MSKPATH3 qword, VIF1_FIFO, GIF_STAT and the DMA addresses hoisted out of the loop and
  * ~channel kept on the stack for the callback (0x0034D1C0-0x0034D200, with the unit's -fmove-all-movables) are the
  * game's, and so are the PATH3 waits written as `for (;;) { if (...) break; }`: they test once before the loop
  * (0x0034D34C, 0x0034D3B4), as a `while (...);` doesn't. Left: the paths-busy waits, which the game enters with a
  * jump into the body and whose busy test it places above it (0x0034D2E8), the register allocation (the frame is the
- * game's, 0x120) and the caller-saved registers saved around the callback (0x0034D5D4). Spimdisasm flags
+ * game's, 0x120) and the caller-saved registers saved around the callback (0x0034D5D4). The waits' CFG is the game's
+ * with GIF_STAT's APATH polled in an inner loop (APATH set goes straight back to the body, 0x0034D338; a flat
+ * `while (busy || apath)` or `(apath || busy)` is 11 and 50 lines further); tried for the layout, all further: for (;;)
+ * with continue/break, `busy = 1; while (busy)`, `for (busy = 1; busy;)`, gotos, `busy |= apath`, `?:` tests. The flip
+ * cases store D_0066C2E4 before the flag (its load leads the flag's store, 0x0034D590): with all four plain
+ * stores but the volatile flag and D_0066C27E their code is the game's, while volatile D_0066C2E4/D_0066C280 (on
+ * the declarations or by casts in the handler) order the stores otherwise. 0x42 tests the masked count before the
+ * shift (0x0034D560); 0x21 reads the two tags after setting GIF_MODE (0x0034D384). Spimdisasm flags
  * the function as handwritten for the `ei` alone: the rest is ee-gcc's (the caller-saves, the movz if-conversions),
  * so it's C with inline asm. */
 RwInt32 rwDMAHandler(RwInt32 channel)
@@ -345,10 +352,14 @@ RwInt32 rwDMAHandler(RwInt32 channel)
             case 0x21:
             {
                 RwUInt32 busy;
+                RwUInt32 gifTag, vifTag;
 
                 do
-                    rwDMAGetPathsBusy(busy);
-                while (busy || (*GIF_STAT & GIF_STAT_APATH_M));
+                {
+                    do
+                        rwDMAGetPathsBusy(busy);
+                    while (*GIF_STAT & GIF_STAT_APATH_M);
+                } while (busy);
 
                 MAKE128(ltmp, 0L, 0x06008000L);
                 *VIF1_FIFO = ltmp;
@@ -359,10 +370,12 @@ RwInt32 rwDMAHandler(RwInt32 channel)
                         break;
                 }
                 *GIF_MODE = GIF_MODE_IMT_M;
-                *D2_TADR = rwDMADispatchPtr[3];
+                gifTag = rwDMADispatchPtr[3];
+                vifTag = rwDMADispatchPtr[1];
+                *D2_TADR = gifTag;
                 *D2_QWC = 0;
                 *D2_CHCR = 0x104;
-                *D1_TADR = rwDMADispatchPtr[1];
+                *D1_TADR = vifTag;
                 *D1_QWC = 0;
                 rwDMASyncL();
                 for (;;)
@@ -380,8 +393,11 @@ RwInt32 rwDMAHandler(RwInt32 channel)
                 RwUInt32 busy;
 
                 do
-                    rwDMAGetPathsBusy(busy);
-                while (busy || (*GIF_STAT & GIF_STAT_APATH_M));
+                {
+                    do
+                        rwDMAGetPathsBusy(busy);
+                    while (*GIF_STAT & GIF_STAT_APATH_M);
+                } while (busy);
 
                 *GIF_MODE = 0;
                 if (rwDMADispatchPtr[0] & 0x300)
@@ -421,23 +437,21 @@ RwInt32 rwDMAHandler(RwInt32 channel)
                 continue;
             case 0x42:
             {
-                RwUInt32 count = (cmd & 0x0FFFF000) >> 12;
-
-                if (count)
-                    *(RwInt32 *)rwDMADispatchPtr[1] -= count;
+                if (cmd & 0x0FFFF000)
+                    *(RwInt32 *)rwDMADispatchPtr[1] -= (cmd & 0x0FFFF000) >> 12;
                 else
                     (*(RwInt32 *)rwDMADispatchPtr[1])--;
                 break;
             }
             case 0x40:
-                _rwDMAFlipPending = TRUE;
                 D_0066C2E4 = (SkyFlipData *)rwDMADispatchPtr[1];
+                _rwDMAFlipPending = TRUE;
                 D_0066C280 = 0;
                 D_0066C27E--;
                 break;
             case 0x41:
-                _rwDMAFlipPending = TRUE;
                 D_0066C2E4 = (SkyFlipData *)rwDMADispatchPtr[1];
+                _rwDMAFlipPending = TRUE;
                 D_0066C280 = 1;
                 D_0066C27E--;
                 break;
