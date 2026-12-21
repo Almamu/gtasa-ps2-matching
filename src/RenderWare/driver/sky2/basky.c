@@ -58,25 +58,6 @@ u_long D_00667A58 = 0;
 u_long skyTest_1 = 0;
 RwInt32 D_00667A78 = 7;
 
-/* Resets the VIFs, the GIF and VU0 and VU1, then the GS path and the DMA controller. Name invented. The VU resets are
- * written to VU0's FBRST control register with ctc2, which ee-gcc never emits (0x0034FE1C-0x0034FE34). */
-void func_0034FDF0(void)
-{
-    u_int vu1;
-    u_int vu0;
-
-    *VIF1_FBRST = 1;
-    *VIF0_FBRST = 1;
-    *GIF_CTRL = 1;
-    /* reset VU1, then VU0 */
-    __asm__("cfc2.ni %0, $vi28" : "=r"(vu1));
-    __asm__ volatile("ctc2.ni %0, $vi28" : : "r"(vu1 | 0x200));
-    __asm__("cfc2.ni %0, $vi28" : "=r"(vu0));
-    __asm__ volatile("ctc2.ni %0, $vi28" : : "r"(vu0 | 0x2));
-    sceGsResetPath();
-    sceDmaReset(1);
-}
-
 /* Near-miss (46/128 words): the game keeps the dither case's return-FALSE block in place after the device test
  * (0x00350D44, a bnez over it with an empty slot) and sends the other failures there; here gcc merges them into the
  * default's block at the end. As in SkyRenderStateSet the quadword and the tag are the function's (the game has them
@@ -2040,11 +2021,14 @@ extern void func_00366E28(RwRaster *raster);
 /* rwSTANDARDRASTERCREATE (name inferred): lays a texture out in GS memory (TEX0, MIPTBP1/2, the palette's block) and
  * builds its upload's DMA packets in front of the pixels (or allocates plain memory for a version 0/1 stream's or a
  * too large texture); camera, Z buffer and normal rasters only get their sizes.
- * TODO(#1121): draft, the same flow (opcodes 1636 of 1743 in sequence; 1736 instructions). Left: register allocation
- * (the mip loop's height and row size in $a3/$a2, the level in $t6), the mip arrays' zeroing order (0x00353A80), the
- * MIPTBP words built one after the other (0x00353DA0), the packet loop keeping a second tag pointer in $t3 and
- * 0xFFFEFFFE hoisted instead of the PSMT8/PSMT4 numbers, clutPos read back from the stack (0x00354CA4), the palette's
- * qwc + 5 worked out in each branch (0x00354C80) and the camera case's video mode copy in $a1 (0x00355038). */
+ * The mip arrays are zeroed three entries to a statement (the stores go last entry first, 0x00353A98), the system
+ * memory size is five quadwords a group shifted to bytes (sll/addu/sll, 0x003542D8) and the pixels' start is a pointer
+ * sum before the rounding (0x003547B4).
+ * TODO(#1121): draft, the same flow (1740 instructions to the game's 1743). Left: register allocation (the mip loop's
+ * height and row size in $a3/$a2, the level in $t6), the MIPTBP words built one after the other (0x00353DA0), the
+ * packet loop keeping a second tag pointer in $t3 and 0xFFFEFFFE hoisted instead of the PSMT8/PSMT4 numbers, clutPos
+ * read back from the stack (0x00354CA4), the palette's qwc + 5 worked out in each branch (0x00354C80) and the camera
+ * case's video mode copy in $a1 (0x00355038). */
 RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -2204,21 +2188,13 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                 RwUInt32 levelStart = 0;
                 u_long lastTbw;
 
-                tbp[0] = 0;
-                tbp[1] = 0;
-                tbp[2] = 0;
-                tbp[3] = 0;
-                tbp[4] = 0;
-                tbp[5] = 0;
-                tbp[6] = 0;
-                tbw[0] = 1;
-                tbw[1] = 1;
-                tbw[2] = 1;
-                tbw[3] = 1;
-                tbw[4] = 1;
-                tbw[5] = 1;
-                tbw[6] = 1;
                 texSize = 0;
+                tbp[0] = tbp[1] = tbp[2] = 0;
+                tbp[3] = tbp[4] = tbp[5] = 0;
+                tbp[6] = 0;
+                tbw[0] = tbw[1] = tbw[2] = 1;
+                tbw[3] = tbw[4] = tbw[5] = 1;
+                tbw[6] = 1;
                 lastTbw = (pageWidth < width) ? width >> 6 : pageWidth >> 6;
 
                 while (width && height && level < (RwUInt32)D_00667A78 &&
@@ -2406,7 +2382,7 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                 }
 
                 /* each level's pixels behind a five quadword header */
-                ext->sysMemSize = ((ext->maxMipLevel >> 2) + 1) * 0x50;
+                ext->sysMemSize = (((ext->maxMipLevel >> 2) + 1) * 5) << 4;
                 SkyRasterMinMipSize(ext->flags, (ext->lsb >> 20) & 0x3F, &minWidth, &minHeight);
                 width = raster->width;
                 height = raster->height;
@@ -2458,7 +2434,7 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
 
                 ((SkyRasterPacket *)raster->cpPixels)->numLevels = numPackets;
                 ((SkyRasterPacket *)raster->cpPixels)->pixels =
-                    (RwUInt8 *)(((RwUInt32)raster->cpPixels + (numPackets * 64 + 16) + 127) & ~127);
+                    (RwUInt8 *)(((RwUInt32)(raster->cpPixels + (numPackets * 64 + 16)) + 127) & ~127);
                 ((SkyRasterPacket *)raster->cpPixels)->numPackets = numPackets;
                 if (ext->sysMemPalSize && !clutPos)
                     raster->palette = (RwUInt8 *)((((RwInt32)raster->cpPixels + packetSize + 0x70) & ~127) +
@@ -4209,7 +4185,9 @@ extern void func_003581E8(SkyDisplayBuffers *buffers);
 
 /* The device's start (rwDEVICESYSTEMSTART, 0x00359B68): clears the GS, sets the video mode up, lays the frame,
  * display and Z buffers out in the GS's memory, gives the rest to the texture cache and starts the DMA.
- * Not matched yet (#1487): first draft, the structure only: 854 instructions to the game's 836, few in place yet */
+ * It calls func_0034FDF0 (badma.c's) where gcc would inline a definition from this file (0x00358F48).
+ * Not matched yet (#1487): draft, 834 instructions to the game's 836. Left: register allocation and the addresses
+ * in D_008299A0 that the game works out from one base register at each use (0x0035918C) and gcc keeps here */
 RwBool func_00358C60(void)
 {
     SkyDisplayBuffers *buffers = &D_008299A0;
@@ -4277,8 +4255,8 @@ RwBool func_00358C60(void)
         {
             /* interlaced: one field's lines, one buffer of each */
             D_0082A3D0.displayHeight >>= 1;
-            D_0082A3D0.fieldData[1] = 1;
             D_0082A3D0.fieldData[0] = 1;
+            D_0082A3D0.fieldData[1] = 1;
             if (D_00667A98)
             {
                 D_0082A3D0.displayWidth = D_00667A98;
@@ -4291,9 +4269,9 @@ RwBool func_00358C60(void)
         }
         else
         {
-            D_0082A3D0.sharedDisplay = TRUE;
-            D_0082A3D0.fieldData[1] = 2;
             D_0082A3D0.fieldData[0] = 2;
+            D_0082A3D0.fieldData[1] = 2;
+            D_0082A3D0.sharedDisplay = TRUE;
         }
         D_0082A3D0.gsMode = 0;
     }

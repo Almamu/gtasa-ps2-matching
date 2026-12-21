@@ -1493,3 +1493,24 @@ retry:
     func_0034DD70();
     goto retry;
 }
+
+/* Resets the VIFs, the GIF and VU0 and VU1, then the GS path and the DMA controller. Name invented. It follows the DMA
+ * code (0x0034FDF0, after _rwDMAPreAlloc), and the device start (basky.c's func_00358C60) calls it where an earlier
+ * definition in its own file would be inlined (0x00358F48). The VU resets are written to VU0's FBRST control register
+ * with ctc2, which ee-gcc never emits (0x0034FE1C-0x0034FE34). */
+void func_0034FDF0(void)
+{
+    u_int vu1;
+    u_int vu0;
+
+    *VIF1_FBRST = 1;
+    *VIF0_FBRST = 1;
+    *GIF_CTRL = 1;
+    /* reset VU1, then VU0 */
+    __asm__("cfc2.ni %0, $vi28" : "=r"(vu1));
+    __asm__ volatile("ctc2.ni %0, $vi28" : : "r"(vu1 | 0x200));
+    __asm__("cfc2.ni %0, $vi28" : "=r"(vu0));
+    __asm__ volatile("ctc2.ni %0, $vi28" : : "r"(vu0 | 0x2));
+    sceGsResetPath();
+    sceDmaReset(1);
+}

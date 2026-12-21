@@ -338,60 +338,81 @@ extern int func_005459B0(void); // EIntr (0x005459B0), unnamed in the SDK symbol
 
 // A GS 8888 pixel as a 1555 one: opaque from half alpha.
 #define SKY8888TO1555(p) \
-    ((((p) & 0xF80000) >> 9) | (((p) & 0xF800) >> 6) | ((p) > 0x3FFFFFFF ? 0x8000 : 0) | (((p) & 0xF8) >> 3))
+    ((((p) & 0xF80000) >> 9) | ((p) > 0x3FFFFFFF ? 0x8000 : 0) | (((p) & 0xF800) >> 6) | (((p) & 0xF8) >> 3))
+
+// One pixel converted from *src to *dst. These are statement macros: their loop notes keep each pixel's code
+// together in the loops gcc unrolls (RwRasterRenderFast's, 0x0035FF7C), where stores and loads of different types
+// would otherwise be interleaved.
+#define SKYCONVERT1555TO8888(dst, pixel) MACRO_START { *(dst) = SKY1555TO8888(pixel); } MACRO_STOP
+#define SKYCONVERT8888TO1555(dst, pixel) MACRO_START { *(dst) = SKY8888TO1555(pixel); } MACRO_STOP
 
 // The GS's 8-bit CLUT order: index bits 3 and 4 swapped.
 #define SKYCLUTINDEX(i) (((i) & 0xE7) | (((i) & 0x10) >> 1) | (((i) & 0x08) << 1))
 
-// One 8-bit channel of a blend: GS alpha runs to 0x80.
-#define SKYMIX(s, d, a, ia) (((s) * (a) + (d) * (ia)) >> 7)
+// One 8-bit channel of a blend, times 0x80 (GS alpha runs to 0x80). The blends mask the channel's bits out of it in
+// place and shift them once (andi 0x7F80, then sll 17 for alpha: 0x0035CD40), with no shift down first.
+#define SKYMIX(s, d, a, ia) ((s) * (a) + (d) * (ia))
 
+// The blends are statement macros (their loop notes order the game's scheduling and weight the register allocation).
 // Blends a GS 8888 source pixel over a destination one (GS alpha, 0x80 opaque): from alpha 0x7F the source is copied.
 #define SKYBLEND8888(dst, p)                                                                                          \
-    if ((p) > 0x7F000000)                                                                                             \
-        *(dst) = (p);                                                                                                 \
-    else                                                                                                              \
+    MACRO_START                                                                                                       \
     {                                                                                                                 \
-        const RwUInt32 d = *(dst);                                                                                    \
-        const RwUInt32 alpha = ((p) & 0xFF000000) >> 24;                                                              \
-        const RwUInt32 invAlpha = 0x80 - alpha;                                                                       \
+        if ((p) > 0x7F000000)                                                                                         \
+            *(dst) = (p);                                                                                             \
+        else                                                                                                          \
+        {                                                                                                             \
+            const RwUInt32 d = *(dst);                                                                                \
+            const RwUInt32 alpha = ((p) & 0xFF000000) >> 24;                                                          \
+            const RwUInt32 invAlpha = 0x80 - alpha;                                                                   \
                                                                                                                       \
-        *(dst) = ((SKYMIX(alpha, (d & 0xFF000000) >> 24, alpha, invAlpha) & 0xFF) << 24) +                            \
-                 ((SKYMIX(((p) & 0xFF0000) >> 16, (d & 0xFF0000) >> 16, alpha, invAlpha) & 0xFF) << 16) +             \
-                 ((SKYMIX(((p) & 0xFF00) >> 8, (d & 0xFF00) >> 8, alpha, invAlpha) & 0xFF) << 8) +                     \
-                 (SKYMIX((p) & 0xFF, d & 0xFF, alpha, invAlpha) & 0xFF);                                              \
-    }
+            *(dst) = ((SKYMIX(alpha, (d & 0xFF000000) >> 24, alpha, invAlpha) & 0x7F80) << 17) +                      \
+                     ((SKYMIX(((p) & 0xFF0000) >> 16, (d & 0xFF0000) >> 16, alpha, invAlpha) & 0x7F80) << 9) +        \
+                     ((SKYMIX(((p) & 0xFF00) >> 8, (d & 0xFF00) >> 8, alpha, invAlpha) & 0x7F80) << 1) +              \
+                     ((SKYMIX((p) & 0xFF, d & 0xFF, alpha, invAlpha) & 0x7F80) >> 7);                                 \
+        }                                                                                                             \
+    }                                                                                                                 \
+    MACRO_STOP
 
 // A 1555 source pixel over a GS 8888 destination: only opaque ones are drawn.
 #define SKYBLEND1555TO8888(dst, p)                                                                                    \
-    if ((p) & 0x8000)                                                                                                 \
-        *(dst) = (((p) & 0x7C00) << 9) | (((p) & 0x3E0) << 6) | 0x80000000 | (((p) & 0x1F) << 3)
+    MACRO_START                                                                                                       \
+    {                                                                                                                 \
+        if ((p) & 0x8000)                                                                                             \
+            *(dst) = 0x80000000 | (((p) & 0x7C00) << 9) | (((p) & 0x3E0) << 6) | (((p) & 0x1F) << 3);                 \
+    }                                                                                                                 \
+    MACRO_STOP
 
 // Blends a GS 8888 source pixel over a 1555 destination one.
 #define SKYBLEND8888TO1555(dst, p)                                                                                    \
+    MACRO_START                                                                                                       \
     {                                                                                                                 \
         const RwUInt32 alpha = (p) & 0xFF000000;                                                                      \
                                                                                                                       \
         if (alpha > 0x7F000000)                                                                                       \
-            *(dst) = (((p) & 0xF80000) >> 9) | (((p) & 0xF800) >> 6) | 0x8000 | (((p) & 0xF8) >> 3);                 \
+            *(dst) = 0x8000 | (((p) & 0xF80000) >> 9) | (((p) & 0xF800) >> 6) | (((p) & 0xF8) >> 3);                  \
         else                                                                                                          \
         {                                                                                                             \
             const RwUInt32 d = *(dst);                                                                                \
             const RwUInt32 a = alpha >> 24;                                                                           \
             const RwUInt32 invAlpha = 0x80 - a;                                                                       \
                                                                                                                       \
-            *(dst) = (((SKYMIX(a, (d & 0x8000) >> 8, a, invAlpha) + 0x40) & 0x80) << 8) +                             \
-                     ((SKYMIX(((p) & 0xFF0000) >> 16, (d & 0x7C00) >> 7, a, invAlpha) & 0xF8) << 7) +                 \
-                     ((SKYMIX(((p) & 0xFF00) >> 8, (d & 0x3E0) >> 2, a, invAlpha) & 0xF8) << 2) +                     \
-                     ((SKYMIX((p) & 0xFF, (d & 0x1F) << 3, a, invAlpha) & 0xF8) >> 3);                                \
+            *(dst) = (((a * a + 0x2000 + ((d & 0x8000) >> 8) * invAlpha) & 0x4000) << 1) +                            \
+                     (SKYMIX(((p) & 0xFF0000) >> 16, (d & 0x7C00) >> 7, a, invAlpha) & 0x7C00) +                      \
+                     ((SKYMIX(((p) & 0xFF00) >> 8, (d & 0x3E0) >> 2, a, invAlpha) & 0x7C00) >> 5) +                   \
+                     ((SKYMIX((p) & 0xFF, (d & 0x1F) << 3, a, invAlpha) & 0x7C00) >> 10);                             \
         }                                                                                                             \
-    }
+    }                                                                                                                 \
+    MACRO_STOP
 
 // RwRasterRender: draws a raster at a position, alpha blended. A camera destination draws it on the GS as 64-row
 // texture strips through the two blit rasters; a system-memory one is blended pixel by pixel.
-// TODO(#1269): near-miss (same size within 10 instructions and the same control flow). Left: register allocation
-// (the original keeps the raster in $fp and spills the row pads; here the raster is spilled), the shared `return
-// FALSE` block that gcc's cross-jumping keeps (the original keeps the one after the raster type test) and scheduling.
+// The destination test before the switch is only the source's type (sltiu on cType - 1, 0x0035C97C); a ZBUFFER
+// destination is the switch's case.
+// TODO(#1269): near-miss (1758 of the original's 1773 instructions, the same blocks and macros). Left: register
+// allocation (the original keeps the raster in $fp, here $s7, and spills the 32-bit source pad), the shared `return
+// FALSE` block that gcc's cross-jumping keeps (the original keeps the one after the raster type test), the tails it
+// cross-jumps between the blend arms and scheduling.
 RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -415,8 +436,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
     if (!unScaledSpriteClip(&srcRect, &dstRect))
         return TRUE;
 
-    if (raster->cType == rwRASTERTYPEZBUFFER || raster->cType == rwRASTERTYPECAMERA ||
-        skyCurRas->cType == rwRASTERTYPEZBUFFER)
+    if (raster->cType == rwRASTERTYPEZBUFFER || raster->cType == rwRASTERTYPECAMERA)
         return FALSE;
 
     switch (skyCurRas->cType)
@@ -481,7 +501,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
         dstBpp = (skyCurRas->depth + 7) >> 3;
         srcBpp = (raster->depth + 7) >> 3;
         if (raster->depth == 4)
-            srcPad = raster->stride - dstRect.w / 2 - (srcRect.x & dstRect.w & 1);
+            srcPad = raster->stride - dstRect.w / 2 - ((srcRect.x & 1) & (dstRect.w & 1));
         else
             srcPad = raster->stride / srcBpp - dstRect.w;
         dstPad = skyCurRas->stride / dstBpp - dstRect.w;
@@ -876,9 +896,10 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 
 // RwRasterRenderScaled: draws a raster stretched to a rectangle, alpha blended; system-memory destinations step
 // through the source with Bresenham-style error terms.
-// TODO(#1269): near-miss (1380 of the original's 1432 instructions, the same cases and loops). Left: register
-// allocation (the original spills the raster to the stack, here $fp holds it), the shared `return FALSE` block as in
-// _rwSkyRasterRender, and some 52 instructions of loop code still to account for.
+// A 4-bit source's column is unsigned (srl, 0x0035EE58), the even pixel's index tested first.
+// TODO(#1269): near-miss (1410 of the original's 1432 instructions, the same cases, loops and blends). Left: register
+// allocation (the original spills the raster to the stack, here $fp holds it, so the blends' stores aren't
+// cross-jumped into one tail), the shared `return FALSE` block as in _rwSkyRasterRender.
 RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -902,8 +923,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
     if (!scaledSpriteClip(&srcRect, &dstRect))
         return TRUE;
 
-    if (raster->cType == rwRASTERTYPEZBUFFER || raster->cType == rwRASTERTYPECAMERA ||
-        skyCurRas->cType == rwRASTERTYPEZBUFFER)
+    if (raster->cType == rwRASTERTYPEZBUFFER || raster->cType == rwRASTERTYPECAMERA)
         return FALSE;
 
     switch (skyCurRas->cType)
@@ -1137,7 +1157,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                     while (dstRect.h--)
                     {
                         RwUInt32 *dst = (RwUInt32 *)dstRow;
-                        RwInt32 srcX = srcRect.x;
+                        RwUInt32 srcX = srcRect.x;
                         RwInt32 x = dstRect.w;
                         RwInt32 colError = -dstW;
 
@@ -1145,7 +1165,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                         while (x--)
                         {
                             const RwUInt8 index =
-                                (srcX & 1) ? (srcRow[srcX >> 1] >> 4) : (srcRow[srcX >> 1] & 0xF);
+                                !(srcX & 1) ? (srcRow[srcX >> 1] & 0xF) : (srcRow[srcX >> 1] >> 4);
                             const RwUInt16 pixel = palette[index];
 
                             SKYBLEND1555TO8888(dst, pixel);
@@ -1173,7 +1193,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                     while (dstRect.h--)
                     {
                         RwUInt32 *dst = (RwUInt32 *)dstRow;
-                        RwInt32 srcX = srcRect.x;
+                        RwUInt32 srcX = srcRect.x;
                         RwInt32 x = dstRect.w;
                         RwInt32 colError = -dstW;
 
@@ -1181,7 +1201,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                         while (x--)
                         {
                             const RwUInt8 index =
-                                (srcX & 1) ? (srcRow[srcX >> 1] >> 4) : (srcRow[srcX >> 1] & 0xF);
+                                !(srcX & 1) ? (srcRow[srcX >> 1] & 0xF) : (srcRow[srcX >> 1] >> 4);
                             const RwUInt32 pixel = palette[index];
 
                             SKYBLEND8888(dst, pixel);
@@ -1361,7 +1381,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                     while (dstRect.h--)
                     {
                         RwUInt16 *dst = (RwUInt16 *)dstRow;
-                        RwInt32 srcX = srcRect.x;
+                        RwUInt32 srcX = srcRect.x;
                         RwInt32 x = dstRect.w;
                         RwInt32 colError = -dstW;
 
@@ -1369,7 +1389,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                         while (x--)
                         {
                             const RwUInt8 index =
-                                (srcX & 1) ? (srcRow[srcX >> 1] >> 4) : (srcRow[srcX >> 1] & 0xF);
+                                !(srcX & 1) ? (srcRow[srcX >> 1] & 0xF) : (srcRow[srcX >> 1] >> 4);
                             const RwUInt16 pixel = palette[index];
 
                             if (pixel & 0x8000)
@@ -1398,7 +1418,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                     while (dstRect.h--)
                     {
                         RwUInt16 *dst = (RwUInt16 *)dstRow;
-                        RwInt32 srcX = srcRect.x;
+                        RwUInt32 srcX = srcRect.x;
                         RwInt32 x = dstRect.w;
                         RwInt32 colError = -dstW;
 
@@ -1406,7 +1426,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                         while (x--)
                         {
                             const RwUInt8 index =
-                                (srcX & 1) ? (srcRow[srcX >> 1] >> 4) : (srcRow[srcX >> 1] & 0xF);
+                                !(srcX & 1) ? (srcRow[srcX >> 1] & 0xF) : (srcRow[srcX >> 1] >> 4);
                             const RwUInt32 pixel = palette[index];
 
                             SKYBLEND8888TO1555(dst, pixel);
@@ -1441,10 +1461,11 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
 
 // RwRasterRenderFast: draws a raster at a position without blending (system-memory blits copy or convert rows).
 // The column counters are unsigned: as signed ones gcc 2.95 doesn't unroll the inner loops the way the original does.
-// TODO(#1269): near-miss (1659 of the original's 1669 instructions, same control flow). Left: register allocation
-// (the original keeps the row pads in $s2/$s3 and the pixel pointers in temporaries), the shared `return FALSE` block
-// as in _rwSkyRasterRender, and the 32-to-16-bit conversion, which the original builds as a branch around ORing in
-// 0x8000 into the green bits while still unrolling that loop four times.
+// The conversions are SKYCONVERT* statements with the pointers stepped after them: the loops unroll as the game's
+// (four times for 32 to 16 bits, 0x00360A1C) and each pixel's code stays in one piece (0x0035FF7C).
+// TODO(#1269): near-miss (1673 of the original's 1669 instructions, the same blocks). Left: register allocation (the
+// original keeps the row pads in $s2/$s3), the shared `return FALSE` block as in _rwSkyRasterRender, and the order
+// of the depth loads before the pads (0x0035FD54).
 RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -1534,7 +1555,7 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
         dstBpp = (skyCurRas->depth + 7) >> 3;
         srcBpp = (raster->depth + 7) >> 3;
         if (raster->depth == 4)
-            srcPad = raster->stride - dstRect.w / 2 - (srcRect.x & dstRect.w & 1);
+            srcPad = raster->stride - dstRect.w / 2 - ((srcRect.x & 1) & (dstRect.w & 1));
         else
             srcPad = raster->stride / srcBpp - dstRect.w;
         dstPad = skyCurRas->stride / dstBpp - dstRect.w;
@@ -1567,9 +1588,9 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
 
                 while (x--)
                 {
-                    const RwUInt16 pixel = *src++;
-
-                    *dst++ = SKY1555TO8888(pixel);
+                    SKYCONVERT1555TO8888(dst, *src);
+                    dst++;
+                    src++;
                 }
                 src += srcPad;
                 dst += dstPad;
@@ -1599,10 +1620,9 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
 
                         while (x--)
                         {
-                            const RwUInt16 pixel = palette[SKYCLUTINDEX(*src)];
-
+                            SKYCONVERT1555TO8888(dst, palette[SKYCLUTINDEX(*src)]);
+                            dst++;
                             src++;
-                            *dst++ = SKY1555TO8888(pixel);
                         }
                         src += srcPad;
                         dst += dstPad;
@@ -1639,26 +1659,24 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
 
                         if (srcRect.x & 1)
                         {
-                            const RwUInt16 pixel = palette[*src++ >> 4];
-
-                            *dst++ = SKY1555TO8888(pixel);
+                            SKYCONVERT1555TO8888(dst, palette[*src >> 4]);
+                            dst++;
+                            src++;
                             x--;
                         }
                         while (x >= 2)
                         {
-                            RwUInt16 pixel = palette[*src & 0xF];
-
-                            *dst++ = SKY1555TO8888(pixel);
-                            pixel = palette[*src >> 4];
-                            *dst++ = SKY1555TO8888(pixel);
+                            SKYCONVERT1555TO8888(dst, palette[*src & 0xF]);
+                            dst++;
+                            SKYCONVERT1555TO8888(dst, palette[*src >> 4]);
+                            dst++;
                             src++;
                             x -= 2;
                         }
                         if (x)
                         {
-                            const RwUInt16 pixel = palette[*src & 0xF];
-
-                            *dst++ = SKY1555TO8888(pixel);
+                            SKYCONVERT1555TO8888(dst, palette[*src & 0xF]);
+                            dst++;
                         }
                         src += srcPad;
                         dst += dstPad;
@@ -1707,9 +1725,9 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
 
                 while (x--)
                 {
-                    const RwUInt32 pixel = *src++;
-
-                    *dst++ = SKY8888TO1555(pixel);
+                    SKYCONVERT8888TO1555(dst, *src);
+                    dst++;
+                    src++;
                 }
                 src += srcPad;
                 dst += dstPad;
@@ -1756,10 +1774,9 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
 
                         while (x--)
                         {
-                            const RwUInt32 pixel = palette[SKYCLUTINDEX(*src)];
-
+                            SKYCONVERT8888TO1555(dst, palette[SKYCLUTINDEX(*src)]);
+                            dst++;
                             src++;
-                            *dst++ = SKY8888TO1555(pixel);
                         }
                         src += srcPad;
                         dst += dstPad;
@@ -1805,26 +1822,24 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
 
                         if (srcRect.x & 1)
                         {
-                            const RwUInt32 pixel = palette[*src++ >> 4];
-
-                            *dst++ = SKY8888TO1555(pixel);
+                            SKYCONVERT8888TO1555(dst, palette[*src >> 4]);
+                            dst++;
+                            src++;
                             x--;
                         }
                         while (x >= 2)
                         {
-                            RwUInt32 pixel = palette[*src & 0xF];
-
-                            *dst++ = SKY8888TO1555(pixel);
-                            pixel = palette[*src >> 4];
-                            *dst++ = SKY8888TO1555(pixel);
+                            SKYCONVERT8888TO1555(dst, palette[*src & 0xF]);
+                            dst++;
+                            SKYCONVERT8888TO1555(dst, palette[*src >> 4]);
+                            dst++;
                             src++;
                             x -= 2;
                         }
                         if (x)
                         {
-                            const RwUInt32 pixel = palette[*src & 0xF];
-
-                            *dst++ = SKY8888TO1555(pixel);
+                            SKYCONVERT8888TO1555(dst, palette[*src & 0xF]);
+                            dst++;
                         }
                         src += srcPad;
                         dst += dstPad;
