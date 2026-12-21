@@ -2168,9 +2168,9 @@ void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, in
 // into the depth buffer at half size and scaled back over itself, then strips of it, dropping at random speeds and
 // swaying sideways, are blended in from the sides inwards, each fainter than the last, and the screen is faded by
 // shade. Not matched yet
-// (217 of 1008 instructions differ, 2026-12-21; from 1263 with the copy of shade, numDrops and the columns' count worked
-// out where the game has them, and the first TEX0 reading the depth buffer's base pointer, as the game's does at
-// 0x0051B5C4): from the entry block on most values are in other registers. In the last colouring sweep the game pops
+// (174 of 1008 instructions differ, 2026-12-21; from 217 with the strips counted by drop, and from 1263 with the copy
+// of shade, numDrops and the columns' count worked out where the game has them, and the first TEX0 reading the depth
+// buffer's base pointer, as the game's does at 0x0051B5C4): from the entry block on most values are in other registers. In the last colouring sweep the game pops
 // the drops' counter and offset (s0, s1), packet, fadeShade and shade (s2-s4), with numDrops and the UV(8, 8)
 // constant pushed before them (s5, s6); here fadeShade is pushed optimistically and numDrops stays in the last sweep
 static RwInt32 *gpFogOverrideStripY;  // real name unknown: each strip's drop, counting down from 72
@@ -2307,8 +2307,9 @@ void RenderFogOverride(RwInt32 shade)
         }
     }
 
-    // the strips, from the sides in, each darker than the last
-    RwInt32 strip = 0;
+    // the strips, from the sides in, each darker than the last, counted by drop again: the game keeps a counter going
+    // next to the strips' pointers (0x0051BF7C, 0x0051C18C), which a strip index of its own doesn't leave
+    drop = 0;
     RwInt32 halfWidth = width / 2;
     for (RwInt32 x = 32; x < halfWidth; x += 128)
     {
@@ -2325,17 +2326,17 @@ void RenderFogOverride(RwInt32 shade)
                 shift = (row & 1) * gfFogOverrideShift;
             row++;
             APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(100, 100, 100, shade, 0));
-            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(x * 16 + 8, (y + gpFogOverrideStripY[strip]) * 16 + 8));
+            APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(x * 16 + 8, (y + gpFogOverrideStripY[drop]) * 16 + 8));
             APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2,
-                                        SCE_GS_SET_XYZ((x - shift + 1) * 16, (y + gpFogOverrideStripY[strip]) * 16, 0x1000));
+                                        SCE_GS_SET_XYZ((x - shift + 1) * 16, (y + gpFogOverrideStripY[drop]) * 16, 0x1000));
             APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV,
-                                        SCE_GS_SET_UV((width - x - gpFogOverrideStripX[strip]) * 16 + 8,
-                                                      (y + gpFogOverrideStripY[strip]) * 16 + 8));
+                                        SCE_GS_SET_UV((width - x - gpFogOverrideStripX[drop]) * 16 + 8,
+                                                      (y + gpFogOverrideStripY[drop]) * 16 + 8));
             APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2,
-                                        SCE_GS_SET_XYZ((width - x - shift + 1 - gpFogOverrideStripX[strip]) * 16,
-                                                       (y + gpFogOverrideStripY[strip]) * 16, 0x1000));
+                                        SCE_GS_SET_XYZ((width - x - shift + 1 - gpFogOverrideStripX[drop]) * 16,
+                                                       (y + gpFogOverrideStripY[drop]) * 16, 0x1000));
         }
-        strip++;
+        drop++;
     }
 
     // and the screen faded by shade
