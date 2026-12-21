@@ -611,10 +611,11 @@ void CCarCtrl::GenerateRandomCars()
 // The PS2's frame (0x620) has TempVec, the DWARF's (753, see pPlayer above): the zero move speed is copied through it
 // (sp+0x1a8 to sp+0x488 to the vehicle, 1c3bdc). The CVector line's order gives the PS2's stack places (ResultSpeed at
 // sp+0x4b8, SetCoors at sp+0x4d8), Speed declared first its float registers (Speed $f3, SpeedX $f2, 1c0984) and the
-// zone switch's case order its compares (18, 19, 17 at 1c1198). Still to find: the `bRequiredInside = true` arms of
-// the two `& 1` switches (the PS2 copies a 1 from a0, 1c0b28), the bools' registers ($s5/$s6, prologue) and the
-// scheduling of the link offsets' block (1c18c4-1c1b00). (The nops around the speed's div.s, 1c09b4 and 1c09d0, are
-// this code's too: objdump -d prints runs of zero words as `...`; -z shows them.)
+// zone switch's case order its compares (18, 19, 17 at 1c1198). Still to find: the `& 1` switches' true (set ahead of
+// the switch here, which puts its 1 in the dispatch as the PS2's; the PS2 then copies it from a0 in case 0, 1c0b28),
+// the bools' registers ($s5/$s6, prologue) and the scheduling of the link offsets' block (1c18c4-1c1b00). (The nops
+// around the speed's div.s, 1c09b4 and 1c09d0, are this code's too: objdump -d prints runs of zero words as `...`; -z
+// shows them.)
 #pragma push
 // 6, not more: the inlined GetForward calls CMaths::Cos and Sin out of line (0x1c4740), their copies following this
 // function (as CreateConvoy's)
@@ -764,11 +765,11 @@ void CCarCtrl::GenerateOneRandomCar()
             {
                 DirX = TheCamera.CamFrontXNorm;
                 DirY = TheCamera.CamFrontYNorm;
+                bRequiredInside = true;
                 switch (CTimer::m_FrameCounter & 1)
                 {
                 case 0:
                     RequiredDotProduct = CAR_GEN_WIDE_DOT;
-                    bRequiredInside = true;
                     break;
                 case 1:
                     RequiredDotProduct = CAR_GEN_WIDE_DOT;
@@ -781,11 +782,11 @@ void CCarCtrl::GenerateOneRandomCar()
         {
             DirX = TheCamera.CamFrontXNorm;
             DirY = TheCamera.CamFrontYNorm;
+            bRequiredInside = true;
             switch (CTimer::m_FrameCounter & 1)
             {
             case 0:
                 RequiredDotProduct = CAR_GEN_WIDE_DOT;
-                bRequiredInside = true;
                 break;
             case 1:
                 RequiredDotProduct = CAR_GEN_WIDE_DOT;
