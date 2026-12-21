@@ -14,7 +14,7 @@ glabel fptodp
     /* 4313B4 00531234 1000A427 */  addiu      $a0, $sp, 0x10
     /* 4313B8 00531238 2D28A003 */  daddu      $a1, $sp, $zero
     /* 4313BC 0053123C 2000BFFF */  sd         $ra, 0x20($sp)
-    /* 4313C0 00531240 68C4140C */  jal        func_005311A0
+    /* 4313C0 00531240 68C4140C */  jal        __unpack_f
     /* 4313C4 00531244 1000ACE7 */   swc1      $f12, 0x10($sp)
     /* 4313C8 00531248 0C00A79F */  lwu        $a3, 0xC($sp)
     /* 4313CC 0053124C 0000A48F */  lw         $a0, 0x0($sp)

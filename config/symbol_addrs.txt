@@ -441,7 +441,7 @@ D_0064FEF0 = 0x0064FEF0;
 D_0064FA10 = 0x0064FA10;
 D_0064FDF0 = 0x0064FDF0;
 
-// matinstance.c's "@@@@(#)$Id:", data of its own after bapipewapi.c's .rodata ("FastIm3DTransform", 0x64F6D8), which
+// matinstance.c's "@@@@(#)$Id:", data of its own after fastim3d.c's .rodata ("FastIm3DTransform", 0x64F6D8), which
 // then fills its asm file
 D_0064F684 = 0x0064F684;
 D_0064F6F0 = 0x0064F6F0;
@@ -2133,3 +2133,9 @@ D_0064B5C0 = 0x0064B5C0;
 D_006685D0 = 0x006685D0;
 // DefaultPipelines_overlay.cpp's skinned atomic pipeline (DefaultPipelinePS2.cpp has it, after gDefaultAtomicPipeline)
 gDefaultSkinAtomicPipeline = 0x0066C42C; // (invented name)
+
+// libgcc's soft-float helpers (fp-bit.c as the SDK builds it: libgcc_common.ilb exports them by these names, next to
+// fptodp): a float's unpacking into class, sign, exponent and fraction (zero is class 2, a number class 3), and the
+// float to unsigned conversion that uses it (fp-bit's float_to_usi: 0 for zero or a negative value, -1 past 2^32)
+__unpack_f = 0x005311A0; // type:func
+fptoui = 0x00531270; // type:func
