@@ -1842,7 +1842,7 @@ void ProcessLineTriangles(const CColLine &line, CCollisionData *pColData, int32 
 // The PS2's (1221d0), ProcessVerticalLine's shape: the crossings count is cleared, the line transformed by VU0 and cut
 // at the ratio so far, and the triangles processed by ProcessLineTriangles a section at a time where the model has
 // them. NONMATCHING: the line's cut (12226c-122354) is scheduled as in ProcessVerticalLine, and here the game has no
-// nop after it
+// nop after it: our shorter cut puts the if's join (a padded label) at 4 mod 8, the game's at 0 mod 8
 bool CCollision::ProcessLineOfSight(const CColLine &line, const CMatrix &mat, CColModel &colModel, CColPoint &colPoint,
                                     float &fCollisionRatio, bool bSeeThroughStuff, bool bShootThroughStuff)
 {
@@ -2124,8 +2124,9 @@ bool CCollision::ProcessVerticalLineTriangle(const CColLine &line, const Collisi
 // surface checks, and the triangles by ProcessVerticalLineTriangles a section at a time where the model has them.
 // The cut end is a CVector of its own before its quadword copy: written as one expression, under the file's
 // inline_depth(6) the subtraction's RwV3d copies stay calls. NONMATCHING: the cut (122dc8-122eb4) is scheduled
-// differently (the game subtracts z first and reads the second start copy's z back from memory, 122e50), and the game
-// has a nop after the cut (122eb4)
+// differently (the game subtracts z first and reads the second start copy's z back from memory, 122e50). The game's
+// nop after the cut (122eb4) is the if's end label's p2alignl: its cut, three instructions longer, puts the join at 4
+// mod 8, where ours is at 0 mod 8 and needs none
 bool CCollision::ProcessVerticalLine(const CColLine &Line, const CMatrix &mat, CColModel &colModel, CColPoint &colPoint,
                                      float &fCollisionRatio, bool bSeeThroughStuff, bool bShootThroughStuff,
                                      CStoredCollPoly *pStoredPoly)

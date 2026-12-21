@@ -219,6 +219,23 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   `p2alignl` and is passed over that way. Stats.cpp's BuildStatLine, a size-optimised unit, still differs this way:
   traced under gdb (2026-12-21), both of its slots meet the join's `lui a0`, with `$a0` in neither set, while the
   game's join has the same `lui` and no padding (0x2D6414).
+- **Which branch targets are padded** (traced under gdb, 2026-12-21): `p2alignl` (opcode 0x460, emitted by 0x4b0510)
+  goes in only where code generation meets a label *statement* (statement kind 2, 0x43832f -> 0x436230), and a
+  switch's jump table (0x51140c); never in a unit optimised for size (0x5a5d32 set: `-O4` with no `,p`, so none in
+  Stats.cpp). Every label left after the IR optimiser gets one, whatever its predecessors or position: an else arm, an
+  if's join, a loop's test or body, a `goto` target, an inlined function's return label. Targets the back end makes
+  for an expression (`?:`, `&&`/`||`, MIN/MAX) get none. The assembler pads only a label at 4 mod 8, so such a nop comes
+  and goes with the length of the code before it: ProcessVerticalLine's nop at 122eb4 is its if's join, which our
+  shorter cut puts at 0 mod 8 (and ProcessLineOfSight's, the other way round).
+- **The IR optimiser turns `if (c) v = a; else v = b;` into `v = c ? a : b`** (RebuildCondExpressions, 0x5358f0 ->
+  0x5348b0, in IRO_RegenerateExpressions; from `-O1` on and with an asm volatile in the function too), and with it its
+  else and join labels go, so the else arm loses its padding (RenderFogOverride, 0x0051C040). The same happens to the
+  `goto` form and to an inline's `if (c) return a; return b;`, and with braces, an empty statement or a local copy in
+  an arm. It's left alone when an arm is anything but one assignment to the same local (another statement, a member
+  or global, an address-taken local), when a use of v can also see another definition of it (v carried round a loop,
+  or used after it with an earlier value: the arms must be the only definitions reaching each use), or when a use is
+  the operand of an op-assignment or `++`/`--` (`x -= v`, `x = x - v`; the table at 0x5b46c8). So a game else arm that
+  is padded where ours isn't was statements in the original.
 
 ## Metrowerks register allocation
 
