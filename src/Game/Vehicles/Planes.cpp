@@ -124,7 +124,7 @@ CPlane::CPlane(int nModelIndex, UInt8 CreatedBy) : CAutomobile(nModelIndex, Crea
     if (GetModelIndex() != MODEL_VORTEX)
         m_nPhysicalFlags.bFlyer = true;
 
-    ExtendedRemovalRange = 180;  // 180 on the PS2, not CAR_MAX_EXTENDED_REMOVAL_RANGE (0x319930)
+    ExtendedRemovalRange = CAR_MAX_EXTENDED_REMOVAL_RANGE;  // 180 on the PS2 (0x319930)
     m_nVehicleFlags.bNeverUseSmallerRemovalRange = true;
     m_nVehicleFlags.bIsBig = true;
 

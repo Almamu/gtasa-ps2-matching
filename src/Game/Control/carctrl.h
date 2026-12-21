@@ -79,11 +79,11 @@
 #define CAR_GEN_BOAT_CLEAR_RADIUS 40.0f  // real name unknown
 #define CAR_GEN_CLEAR_RADIUS 8.0f  // real name unknown
 #define CAR_GEN_MAX_GROUND_Z_DIFF 7.0f  // real name unknown
-#define CAR_GEN_MIN_ONSCREEN_DIST 150.0f  // real name unknown: times GenerationDistMultiplier
-#define CAR_GEN_MIN_CAMERA_DIST 120.0f  // real name unknown: times GenerationDistMultiplier
+#define CAR_GEN_MIN_ONSCREEN_DIST 100.0f  // real name unknown: times GenerationDistMultiplier; 100 on the PS2 (0x1c3e84)
+#define CAR_GEN_MIN_CAMERA_DIST 82.5f  // real name unknown: times GenerationDistMultiplier; 82.5 on the PS2 (0x1c3f10)
 #define CAR_GROUND_PROBE_HEIGHT 1000.0f  // real name unknown: the vertical lines up and down for the road's height
 #define CAR_NO_GROUND_Z 1.0e9f  // real name unknown: ClosestZ before either line finds ground
-#define CAR_MAX_EXTENDED_REMOVAL_RANGE 255  // real name unknown
+#define CAR_MAX_EXTENDED_REMOVAL_RANGE 180  // real name unknown; 180 on the PS2 (0x1c3b54)
 #define CAR_GROUP_DEALERS 28  // real name unknown: the car group after the type groups and the ten gangs'
 #define GANG_CAR_PICK_TRIES 10  // real name unknown
 #define CAR_MODEL_TO_LOAD_TRIES 16  // real name unknown
