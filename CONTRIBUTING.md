@@ -201,13 +201,18 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   modelled, 302 now, the game's 299).
 - Outside that mode, a conditional branch's slot (mwccps2.exe 0x4c7690) takes an instruction from the branch's own
   block if one can go; failing that, the branch target's first instruction, moved if the target has no other
-  predecessor and otherwise copied (the branch then goes to target+4), except that a `lui` of an address isn't
-  copied (the slot stays a nop); only when the target's first instruction is ruled out (it writes a register live
-  at the branch, 0x4c7320, it's already in or copied into a slot, or it's a branch itself) is the fall-through
-  block's first instruction moved up, and only if that block has no other predecessor. So a slot the game fills
-  from the fall-through where ours has a nop means the game's target began differently at that point. In a test a
-  `lui` target left the nop at `-O4` and was passed over at `-O4,p` (Stats.cpp's BuildStatLine, a size-optimised
-  unit, still differs this way).
+  predecessor and otherwise copied (the branch then goes to target+4). The fall-through block's first instruction
+  is moved up only if the target's first instruction is ruled out, and only if the fall-through has no other
+  predecessor. The target is ruled out when its block is empty, when its first instruction's flags & 0x48000106 are
+  set (0x40000000/0x08000000: already in or copied into a slot, which branches carry too; 0x2: a load; 0x100: a
+  pseudo-op such as `p2alignl`), or when that instruction's destination is in the branch block's live-in or live-out
+  set (0x4c7320; the sets are at block+0x8 and +0xc of the record u32[0x5b67a4 + 12 * class] + 16 * block number).
+  A target whose first instruction is a plain address `lui` (operand type 5 at +0x34) passes all of these, but it is
+  never copied (0x4c7923), so the slot stays a nop. So a slot the game fills from the fall-through where ours has a
+  nop means the game's target began differently at that point. Under `-O4,p` a padded target begins with
+  `p2alignl` and is passed over that way. Stats.cpp's BuildStatLine, a size-optimised unit, still differs this way:
+  traced under gdb (2026-12-21), both of its slots meet the join's `lui a0`, with `$a0` in neither set, while the
+  game's join has the same `lui` and no padding (0x2D6414).
 
 ## Metrowerks register allocation
 
