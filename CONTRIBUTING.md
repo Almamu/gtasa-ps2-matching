@@ -33,7 +33,13 @@ A fresh clone needs `--split` once. `build/` holds everything built and is never
 1. **Pick a source file** (`src/Game/...`) from an issue you've claimed (see *Claiming work*): `python tools/near-misses.py` lists functions whose address is known but
    whose code doesn't match yet, closest first; `python tools/auto-match.py -v <file>` says why each of a file's
    functions isn't matched.
-2. **Edit the source** for the PS2 (see the conventions below).
+2. **Edit the source** for the PS2 (see the conventions below). On a draft that doesn't match, run
+   `python tools/semantic-audit.py <file> <function>` first (`--target <overlay>`; `--all` for every unmatched
+   function). It compares the draft's operations with the game's with the registers left out (every constant, stack
+   and member offset, shift kind, symbol and call target) and lists the ones only one side has. Each is a candidate
+   slip in the source: a wrong constant or member, an extra copy, a variable reused or not (GenerateOneRandomCar went
+   from 490 differing instructions to 6 on what it listed). Check those before chasing scheduling or register
+   numbering, which is all that's left once it says "no differences".
 3. **Match it**: `python tools/auto-match.py <file>` (`--target <overlay> <file>` for an overlay's code). It
    compiles only that file and rewrites only that file's unit config, `config/units/<target>/<path under src/>.yaml`,
    and the names its matches give (added to `config/symbol_addrs*.auto.txt`).
