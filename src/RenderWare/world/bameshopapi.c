@@ -1599,11 +1599,16 @@ static Edge *TriStripGetTriEdge(TriBinEntry *binEntry, RwUInt16 v1, RwUInt16 v2)
 }
 
 /* TriStripFollow (bameshop.c's): follows a strip from an edge, using its triangles; how many it added. The edge tests
- * set turnResult, one variable for both (the game's code after the call lines up only so). Draft, near-miss: the game
- * keeps the count in $t4, saved around the call, as every callee-saved register is taken: it computes currentAttempt <
- * TRISTRIPNUMTRIALS twice, once before the loop for the triangle's choice (kept on the stack) and once in it for the
- * edge tests ($s6); here the three are one, in $s7. The third vertex's edge is indexed three times, each % 3 with its
- * own divide-by-zero check (0x3808d4-0x380910) */
+ * set turnResult, one variable for both (the game's code after the call lines up only so). The third vertex's edge is
+ * indexed three times, each % 3 with its own divide-by-zero check (0x3808d4-0x380910). The early return and the
+ * do-while give the game's count and currentAttempt registers ($t4 saved around the call, $fp): with a plain while
+ * loop.c hoists currentAttempt < TRISTRIPNUMTRIALS and merges gcse's copy of it for the edge tests into it (`done
+ * matches` in the .loop dump), and the hoisted compare's 7 refs then outrank the count; here gcse's PRE hoists it
+ * into the block after the early return instead (`PRE/HOIST: end of bb 2`).
+ * Draft, near-miss (17 lines): the game computes the compare twice, before the loop for the triangle's choice (kept
+ * on the stack, 0x003807F8) and at the loop's top for the edge tests ($s6, 0x0038081C), where both are one here, in
+ * $s7 (the 3 then takes $s6); and the game's empty-edge test branches to the common return (0x003807F0), as a plain
+ * while loop's does, where the early return keeps a block of its own. */
 RwUInt32 TriStripFollow(TriStripListEntry *strip, Edge *nextEdge, TriBinList *binListArray,
                                RpBuildMeshTriangle *triList, RwInt32 currentAttempt)
 {
@@ -1615,7 +1620,9 @@ RwUInt32 TriStripFollow(TriStripListEntry *strip, Edge *nextEdge, TriBinList *bi
     addedTris = 0;
     otherEdge = NULL;
 
-    while (nextEdge)
+    if (!nextEdge)
+        return addedTris;
+    do
     {
         TriBinEntry *bestTri;
         RwInt32 edgeIndex;
@@ -1737,7 +1744,7 @@ RwUInt32 TriStripFollow(TriStripListEntry *strip, Edge *nextEdge, TriBinList *bi
             strip->strip[strip->stripLen] = v3;
             strip->stripLen++;
         }
-    }
+    } while (nextEdge);
 
     return addedTris;
 }

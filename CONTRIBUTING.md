@@ -900,6 +900,12 @@ before, `$a0` when the last one took `$v1` (basky.c's SkyCameraBeginUpdate, 0x00
   constant at each use: a reload register (allocate_reload_reg's rotation), and an address as one `la`,
   its `lui` and `addiu` together, where an unhoisted one is two insns sched can separate (ps2allatomic.c's
   func_00391208).
+- Which sets loop.c can move at all (scan_loop): it scans the loop from its entry, and once it has passed any
+  CODE_LABEL or conditional jump (`maybe_never`), a set whose register is used in other blocks is not a movable and
+  stays where it is. gcse's PRE copies (`r367 = fp<4` right after the first compare, for the later redundant ones)
+  are movables like the rest, and combine_movables merges one with an equal hoisted set (`Insn 970: ... done
+  matches 41` in the `.loop` dump): bameshopapi.c's TriStripFollow then has one hoisted `currentAttempt < 4` where
+  the game keeps the choice's hoisted (and spilled) and the edge tests' in the loop (`slti $s6`, 0x0038081C).
 - `-fmove-all-movables` bypasses that profitability threshold, while still requiring an invariant expression.
   The texture dictionary reader retains its 0xFFFF sentinel (babintex.c, 0x0033BEF0), and the toolkit dictionary
   reader retains the globals address, allocation hint and -1 sentinel (rtdictschema.cpp, 0x004FCDC0), with this
@@ -938,6 +944,16 @@ before, `$a0` when the last one took `$v1` (basky.c's SkyCameraBeginUpdate, 0x00
   (0x0035C868).
 - sched2 runs before jump2, so cross-jumped tails are compared in sched2's order; reorg then fills a delay slot with
   the insn before the branch, or with a copy of the target's first insn (the branch going to target+4).
+- reorg's delay slots (reorg.c): fill_simple_delay_slots only takes insns before the branch; then
+  fill_eager_delay_slots asks mostly_true_jump, which says -1 for a label_ref loop.c marked as leaving a loop (`/s`
+  in the `.jump2` dump; rare_destination always says 0 for a label), else 2 for a target after a LOOP_BEG note, then
+  NE likely and EQ unlikely. An unlikely branch takes its fallthrough's first insn if it owns that thread (no
+  CODE_LABEL before it), else the target's. Taking the only insn of a target whose label has one use retargets the
+  branch past it and deletes the emptied block (the game's RtDictRemoveEntry, 0x004FDB54: `v0 = 0` in the end
+  test's slot, no NULL-return block; ours takes the entry's load). An insn from the other thread is annulled
+  (`beql`/`bnel`) when mark_target_live_regs finds what it sets live there; that starts from the block found by
+  scanning back to the last BARRIER, which can be an earlier block than the fallthrough's own (ours `bnel`, the
+  game's `bne`, 0x004FDB60).
 - Which `return` survives cross-jumping (jump.c's jump_optimize_1, jump2): in a function without a frame each
   `return <value>`'s jump becomes a RETURN as jump2's scan reaches it (pushed on `jump_chain[0]`), then merges into
   the first RETURN on that stack with the same value before it. It can only merge if the insn before its value is a
