@@ -875,12 +875,14 @@ void _rwDMAReqFlip(void *buffers, RwUInt8 frame)
 /* Opens a GIF packet of count quadwords in main memory, after a GIF tag in the scratchpad that points at it: an open
  * GIF packet is grown if the space allows, else the open VIF packet with a GIF part gets its GIF part ended and
  * pointed here. The size is counted with the tag's quadword and the retry passes it back without (0x0034E948): a
- * tail call. The space found, its aligned top and the packet's start are kept apart as the game's registers are
- * (0x0034E8D8, as func_0034E968's).
- * Not matched yet (#1313): 320 instructions as the game's, 258 in place. The arms compute count << 4 themselves and
- * copy it to the PRE register ($t2) for their later uses as the game does (see the final test). Left: the D_0066C274
- * arm's start in $t2 (the game reuses $v1, 0x0034E834) and the new control block's stores, as in func_0034E968, and
- * the final test's form. */
+ * tail call. The new control block is func_0034E968's: the free-space cursor aligned in place, the link words through
+ * the union view and the cursor read back from D_0066C2C4 (0x0034E89C-0x0034E8CC); the space found is then aligned
+ * into start, and the packet's start is the cursor again, as the game's registers have them ($a0 and $a2,
+ * 0x0034E8D8-0x0034E904).
+ * Not matched yet (#1313): 320 instructions as the game's, 261 in place. The arms compute count << 4 themselves and
+ * copy it to the PRE register for their later uses as the game does (see the final test). Left: the D_0066C274 arm's
+ * start, a variable of its own in the game ($v1, 0x0034E834; one of its own here moves that arm's other temporaries
+ * up a register), and with it the PRE register ($t3 here, $t2 in the game), and the final test's form. */
 RwBool func_0034E468(RwUInt32 count)
 {
     RwUInt32 free;
@@ -938,17 +940,17 @@ RwBool func_0034E468(RwUInt32 count)
         free = (RwUInt32)D_0066C2C4;
     else
     {
-        RwUInt32 block = ((RwUInt32)D_0066C2C4 + 0x3F) & ~0x3F;
+        free = ((RwUInt32)D_0066C2C4 + 0x3F) & ~0x3F;
 
-        if (block + 0x80 < D_0066C2C0)
+        if (free + 0x80 < D_0066C2C0)
         {
-            RwUInt32 *ctrl = rwDMABufCtrlPtr;
+            DMAControlWord *ctrl = (DMAControlWord *)rwDMABufCtrlPtr;
 
-            ctrl[1] = block;
-            D_0066C2C8 = (RwUInt32 *)(block + 0x78);
-            rwDMABufCtrlPtr = (RwUInt32 *)block;
-            ctrl[0] = 0x7F;
-            D_0066C2C4 = (RwUInt8 *)(block + 0x80);
+            ctrl[1].next = (RwUInt32 *)free;
+            rwDMABufCtrlPtr = (RwUInt32 *)free;
+            D_0066C2C8 = (RwUInt32 *)(free + 0x78);
+            ctrl[0].word = 0x7F;
+            D_0066C2C4 = (RwUInt8 *)(free + 0x80);
             free = (RwUInt32)D_0066C2C4;
         }
         else
@@ -956,15 +958,15 @@ RwBool func_0034E468(RwUInt32 count)
     }
     if (free)
     {
-        free = (free + 0x8F) & ~0x7F;
-        if (free + ((count - 1) << 4) <= D_0066C2C0)
+        start = (free + 0x8F) & ~0x7F;
+        if (start + ((count - 1) << 4) <= D_0066C2C0)
         {
-            start = free - 0x10;
-            D_0066C2C4 = (RwUInt8 *)(start + (count << 4));
+            free = start - 0x10;
+            D_0066C2C4 = (RwUInt8 *)(free + (count << 4));
             D_0066C270 = D_0066C28C;
             D_0066C2DC = 0x102;
-            D_0066C2D0 = (RwUInt128 *)start;
-            D_0066C290 = (RwUInt128 *)start;
+            D_0066C2D0 = (RwUInt128 *)free;
+            D_0066C290 = (RwUInt128 *)free;
             return TRUE;
         }
     }
@@ -1297,7 +1299,8 @@ RwBool _rwDMAHook(void)
         rwDMAVIFGate[i] = ltmp;
     }
 
-    MAKE128(ltmp, 0x6000000000000000L, 0x11000000L);
+    /* FLUSH, then MSKPATH3 (VIF code 0x06, 0x0034F860) */
+    MAKE128(ltmp, 0x0600000000000000L, 0x11000000L);
     rwDMAVIFGate[7] = ltmp;
     MAKE128(ltmp, 0L, 0x06008000L);
     rwDMAVIFGate[32] = ltmp;

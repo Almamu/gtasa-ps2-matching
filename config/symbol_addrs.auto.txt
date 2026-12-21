@@ -3950,6 +3950,7 @@ func_003689C8 = 0x003689C8; // type:func
 RpSkyTexCacheReleaseRaster = 0x00368DD8; // type:func
 SetRasterCacheLock__FP8RwRasteri = 0x00368FD8; // type:func
 FlushTextureCache__Fv = 0x003692B0; // type:func
+func_00369368 = 0x00369368; // type:func
 func_003695B0 = 0x003695B0; // type:func
 ClearTextureCacheLocks__Fv = 0x00369680; // type:func
 SetTextureCacheDisabled__Fi = 0x00369720; // type:func

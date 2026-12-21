@@ -266,36 +266,40 @@ const RtDict *RtDictForAllEntries(const RtDict *dict, RtDictEntryCallBack *callB
     return dict;
 }
 
-/* Near miss: the game's loop isn't rotated: the entry test comes first with the increment just before it (0x4fdb48),
-   the start jumps over the increment, both share one beq (0x4fdb50), and the removal follows the loop, falling into the
-   return; this rotates the loop (test at the bottom, removal in the middle). while/for/for (;;)/break/goto shapes don't
-   give it. for (;;) with `if (iter.cur == iter.end) return NULL;` at the top and a break after the removal gets the
-   game's block order, but its test reloads iter.cur where the game compares the value just stored (v0) and only the
-   body reloads it. The game's two end tests are cross-jumped copies (jump2 merges the beq): an end test before the
-   loop and `while (*cur != entry) { cur++; if (cur == end) return NULL; }` gives that loop (16 lines differ, the
-   removal after it), but jump.c's duplicate_loop_exit_test copies its `*cur != entry` test in front of the loop where
-   the game jumps to it. TODO(#942) */
+/* The game enters the loop at its end test with a jump (0x4FDB3C) and keeps the increment and that test in one block
+   ahead of the entry test (0x4FDB48-0x4FDB64): the loop ends in a break after the removal, which makes expand_end_loop
+   rotate the entry test and the removal together (its exit test is the last jump to the loop's end within 30 insns),
+   jump.c can't copy that exit code in front of the loop (it has calls), and the empty-list test before the loop is
+   cross-jumped into the loop's own by jump2.
+   Near miss (21 lines differ): dict and the entry pointer swap $s0 and $s1, and the end test's delay slot takes the
+   entry's load where the game's takes the NULL return (0x4FDB54), whose block the game doesn't keep after the
+   removal's return. TODO(#942) */
 RtDict *RtDictRemoveEntry(RtDict *dict, RtDictEntryType entry)
 {
     Iterator iter;
 
     IteratorInit(iter, dict->entries);
-    while (iter.cur != iter.end)
+    if (iter.cur != iter.end)
     {
-        RtDictEntryType *dictEntry = (RtDictEntryType *)iter.cur;
-        if (*dictEntry == entry)
+        for (;;)
         {
-            dict->schema->destroyCB(*dictEntry);
+            RtDictEntryType *dictEntry = (RtDictEntryType *)iter.cur;
+            if (*dictEntry == entry)
+            {
+                dict->schema->destroyCB(*dictEntry);
 
-            /* original bug: meant to move the last entry into the removed one's place (as RtDictSchemaRemoveDict
-               does), this stores the address of the slot one past the last instead */
-            *dictEntry = _rwSListGetEntry(dict->entries, _rwSListGetNumEntries(dict->entries));
-            _rwSListDestroyEndEntries(dict->entries, 1);
-            return dict;
+                /* original bug: meant to move the last entry into the removed one's place (as RtDictSchemaRemoveDict
+                   does), this stores the address of the slot one past the last instead */
+                *dictEntry = _rwSListGetEntry(dict->entries, _rwSListGetNumEntries(dict->entries));
+                _rwSListDestroyEndEntries(dict->entries, 1);
+                break;
+            }
+            iter.cur++;
+            if (iter.cur == iter.end)
+                return NULL;
         }
-        iter.cur++;
+        return dict;
     }
-
     return NULL;
 }
 

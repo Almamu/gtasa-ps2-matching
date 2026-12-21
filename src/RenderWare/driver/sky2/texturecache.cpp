@@ -472,24 +472,14 @@ extern sceGsDBuffDc D_008299A0; // the double buffer at the start of skygraphics
 
 // Sends the last uploaded raster's TEX0, TEX1 and MIPTBP registers again (when skyTexCacheRestoreRequired is set,
 // 0x00351020). A camera raster's TEX0 points at the frame buffer being drawn.
-// Each quadword is a block with its own ltmp, and the MIPTBP base offset one with its own variable: the registers of
-// the TEX1 value and the MIPTBP base are the game's then (0x003694A0, 0x003694BC).
+// Each quadword up to TEX1 is a block with its own ltmp: the registers of the TEX1 value and the MIPTBP base are the
+// game's then (0x003694A0, 0x003694BC).
 // The GIF tag's NREG and TEX0's register number go through tmp1, as the bridges' macros do: the game makes them in
 // $a0 (0x003693B8, 0x00369434), apart from the quadword's register.
-// The cache-enabled MIPTBP values are one variable, set and offset in two statements, and the two quadwords share an
-// ltmp, as the else arm's do: the game keeps the values apart from the quadwords' temporaries, in the register after
-// theirs (0x003694E0). The first is written MSB first: the game loads that one's MSB into the register after the
-// 0x34/0x35 choice's (0x003694D8), the second's into the one before (0x00369514); the source's actual difference
-// between the two isn't known.
-// Near miss (144/145 words): the first sum's or takes the LSB as its first operand in the game (0x003694F0).
-// Written LSB first, the or matches but the shared ltmp moves from $v1 to $a1 (four lines): global.c's
-// set_preference gives a set's destination the register of its source's first operand only (an asm's operands and
-// a load from offset(reg) give none), expand_preferences merges mipTbp's preferences into ltmp at the pcpyld where it
-// dies, and find_reg takes the lowest-numbered free preferred register. MSB first, mipTbp prefers $v1 (the first or's
-// shifted MSB) and $a1 (the second's LSB), so ltmp takes $v1; LSB first, only $a1. The game's ltmp has $v1 from
-// somewhere else: the compound forms (`mipTbp = lsb; mipTbp |= msb << 32;`, the sum in one statement, tmp first)
-// don't give it.
-// Not matched yet (#1109):
+// The MIPTBP quadwords share one ltmp across both arms and the base is a variable of its own, so that ltmp conflicts
+// with nothing of tmp's: global.c's expand_preferences then merges tmp's preferences into it where tmp dies (the else
+// arm's pcpyld) and it takes $v1 as the game has it in both arms (0x003694F8); the cache-enabled values are one
+// variable, LSB first and offset in a statement of their own, in their LSB's $a1 (0x003694F0).
 extern "C" void func_00369368()
 {
     RwRaster *raster = D_00601180.lastUploadedRaster;
@@ -535,27 +525,27 @@ extern "C" void func_00369368()
         }
 
         // the MIPTBP registers hold offsets from the level 0 base while the cache manages the GS memory
+        u_long base;
         {
             u_long tbp = ext->lsb & 0x3FFF;
-            tmp = tbp | (tbp << 20) | (tbp << 40);
+            base = tbp | (tbp << 20) | (tbp << 40);
         }
+        RwUInt128 ltmp;
         if (D_00601180.enabled)
         {
-            RwUInt128 ltmp;
             u_long mipTbp;
 
-            mipTbp = ((u_long)ext->miptbp1Msb << 32) | (u_long)ext->miptbp1Lsb;
-            mipTbp += tmp;
+            mipTbp = (u_long)ext->miptbp1Lsb | ((u_long)ext->miptbp1Msb << 32);
+            mipTbp += base;
             MAKE128(ltmp, context2 ? 0x35 : 0x34, mipTbp);
             ADD_TO_PKT(ltmp);
             mipTbp = (u_long)ext->miptbp2Lsb | ((u_long)ext->miptbp2Msb << 32);
-            mipTbp += tmp;
+            mipTbp += base;
             MAKE128(ltmp, context2 ? 0x37 : 0x36, mipTbp);
             ADD_TO_PKT(ltmp);
         }
         else
         {
-            RwUInt128 ltmp;
             tmp = (u_long)ext->miptbp1Lsb | ((u_long)ext->miptbp1Msb << 32);
             MAKE128(ltmp, context2 ? 0x35 : 0x34, tmp);
             ADD_TO_PKT(ltmp);
