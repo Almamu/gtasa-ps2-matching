@@ -381,40 +381,50 @@ static RwMatrix *MatrixOrthoNormalize(RwMatrix *dst, const RwMatrix *src)
     return dst;
 }
 
-#ifdef NONMATCHING
-/* Near-miss (110 of 139 instructions as the game's, 29 lines differ): the cofactors and the determinant are the
-   original's, and its zero test is on the determinant's bits through RwSplitBits (mfc1 and beqz, 0x334100). Two
-   differences remain: the floating registers of block 0 (gcc-regalloc --game: the up.y load of right.z needs the
-   priority of 3 references to be coloured before the right.y cofactor, giving the game's f4/f3/f2, 0x334080), which
-   no operand order changes; and `return dst`'s copy, which sched1 issues in the first cycle of the block after the
-   test (reorg then copies it into the then arm's delay slot, 0x334120) where the game has it in the translation
-   (0x334238), as if it depended on something there */
+/* The 3x3 inverse by cofactors, as a statement macro: rwplcore.h's rwMat03Inv, which the PC bamatrix.c's
+   MatrixInvertGeneric uses too (defined here, the one file of this build that uses it). Its zero test is on the
+   determinant's bits (mfc1 and beqz, 0x334100). Inside the macro's do/while every reference counts twice, which
+   colours the up.y load of right.x before the right.y cofactor (f4/f3/f2, 0x334080), and the loop notes keep
+   `return dst`'s copy in the translation (0x334238) */
+#define rwMat03Inv(_d00, _d01, _d02, _d10, _d11, _d12, _d20, _d21, _d22,                                  \
+                   _s00, _s01, _s02, _s10, _s11, _s12, _s20, _s21, _s22)                                  \
+    MACRO_START                                                                                         \
+    {                                                                                                   \
+        RwSplitBits _det;                                                                               \
+        RwReal _recip;                                                                                  \
+                                                                                                        \
+        (_d00) = (_s11) * (_s22) - (_s12) * (_s21);                                                     \
+        (_d01) = -((_s01) * (_s22) - (_s02) * (_s21));                                                  \
+        (_d02) = (_s01) * (_s12) - (_s02) * (_s11);                                                     \
+                                                                                                        \
+        _det.nReal = (_d00) * (_s00) + (_d01) * (_s10) + (_d02) * (_s20);                               \
+        if (_det.nInt != 0)                                                                             \
+            _recip = ((RwReal)1) / _det.nReal;                                                          \
+        else                                                                                            \
+            _recip = (RwReal)1;                                                                         \
+                                                                                                        \
+        (_d00) *= _recip;                                                                               \
+        (_d01) *= _recip;                                                                               \
+        (_d02) *= _recip;                                                                               \
+                                                                                                        \
+        (_d10) = (-((_s10) * (_s22) - (_s12) * (_s20))) * _recip;                                       \
+        (_d11) = ((_s00) * (_s22) - (_s02) * (_s20)) * _recip;                                          \
+        (_d12) = (-((_s00) * (_s12) - (_s02) * (_s10))) * _recip;                                       \
+                                                                                                        \
+        (_d20) = ((_s10) * (_s21) - (_s11) * (_s20)) * _recip;                                          \
+        (_d21) = (-((_s00) * (_s21) - (_s01) * (_s20))) * _recip;                                       \
+        (_d22) = ((_s00) * (_s11) - (_s01) * (_s10)) * _recip;                                          \
+    }                                                                                                   \
+    MACRO_STOP
+
 static RwMatrix *MatrixInvertGeneric(RwMatrix *dst, const RwMatrix *src)
 {
-    RwSplitBits det;
-    RwReal recipDet;
-
-    dst->right.x = src->up.y * src->at.z - src->up.z * src->at.y;
-    dst->right.y = -(src->right.y * src->at.z - src->right.z * src->at.y);
-    dst->right.z = src->right.y * src->up.z - src->right.z * src->up.y;
-
-    det.nReal = dst->right.x * src->right.x + dst->right.y * src->up.x + dst->right.z * src->at.x;
-    if (det.nInt != 0)
-        recipDet = ((RwReal)1) / det.nReal;
-    else
-        recipDet = (RwReal)1;
-
-    dst->right.x *= recipDet;
-    dst->right.y *= recipDet;
-    dst->right.z *= recipDet;
-
-    dst->up.x = (-(src->up.x * src->at.z - src->up.z * src->at.x)) * recipDet;
-    dst->up.y = (src->right.x * src->at.z - src->right.z * src->at.x) * recipDet;
-    dst->up.z = (-(src->right.x * src->up.z - src->right.z * src->up.x)) * recipDet;
-
-    dst->at.x = (src->up.x * src->at.y - src->up.y * src->at.x) * recipDet;
-    dst->at.y = (-(src->right.x * src->at.y - src->right.y * src->at.x)) * recipDet;
-    dst->at.z = (src->right.x * src->up.y - src->right.y * src->up.x) * recipDet;
+    rwMat03Inv(dst->right.x, dst->right.y, dst->right.z,
+               dst->up.x, dst->up.y, dst->up.z,
+               dst->at.x, dst->at.y, dst->at.z,
+               src->right.x, src->right.y, src->right.z,
+               src->up.x, src->up.y, src->up.z,
+               src->at.x, src->at.y, src->at.z);
 
     dst->pos.x = -(src->pos.x * dst->right.x + src->pos.y * dst->up.x + src->pos.z * dst->at.x);
     dst->pos.y = -(src->pos.x * dst->right.y + src->pos.y * dst->up.y + src->pos.z * dst->at.y);
@@ -424,10 +434,6 @@ static RwMatrix *MatrixInvertGeneric(RwMatrix *dst, const RwMatrix *src)
 
     return dst;
 }
-#else
-extern RwMatrix *func_00334080(RwMatrix *dst, const RwMatrix *src);
-#define MatrixInvertGeneric func_00334080
-#endif
 
 /* Statement-macro form (name reconstructed): its loop-weighted references give the transpose and dot products
    the original floating registers when expanded inside rwMatrixInvertMacro (0x334C54-0x334CF4). */
