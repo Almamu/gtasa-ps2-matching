@@ -994,6 +994,24 @@ before, `$a0` when the last one took `$v1` (basky.c's SkyCameraBeginUpdate, 0x00
   `if (changed) continue;`); in the second pass the first one left merges into the last one left. So the first
   `return FALSE` keeps the code only if every later one can merge and isn't skipped: basky.c's func_00358908 writes
   its raster format and memory checks as one `||` condition each, so their returns follow a label.
+- With a frame, each `return <value>` is `$v0 = value; goto epilogue`, and jump2 merges these copies on
+  `jump_chain[epilogue label]`. That list starts with the last jump to the label, so the copy being scanned merges into
+  the last match still there. A copy can be merged away only when the insn before its value is a label, or a
+  conditional jump around it. A copy whose value comes right after a conditional jump can only merge into a copy
+  that also has a jump just before it (labels skipped): the insn kinds must match (find_cross_jump's `minimum` of 2).
+  A copy after a barrier can't take that jump-around merge. So when every later return comes after a barrier, the
+  first jump-around `return FALSE` is the one kept. Write `if (ok) { ...; break; } return FALSE;`, not
+  `if (!ok) return FALSE; ...`. basky.c's SetSkyRenderState keeps the device test's return in place that way
+  (0x00350D44).
+- A statement macro's loop notes also stop stmt.c's expand_end_loop from moving a loop's exit test to the bottom
+  (it won't scan into a nested LOOP_BEG). A `do { } while (0)` macro in a `while` test leaves the loop unrotated. The
+  game's rotated waits whose test isn't copied ahead of the loop (an entry jump into the test, because
+  duplicate_loop_exit_test refuses an asm with operands) need the test written as an expression: an inline function,
+  not a statement macro (badma.c's rwDMAHandler, rwDMAGetPathsBusy, 0x0034D2DC).
+- The same barriers keep a run of stores in source order: badma.c's _rwDMAHook sets its buffer cursors in a
+  statement macro (_rwDMAOpenBuffer); without it gcc moves the cursors' sums and the gate's address up among the
+  stores (0x0034F7C8-0x0034F7F0). A sweep inserting one empty `MACRO_START { } MACRO_STOP;` between each pair of
+  statements found the macro's boundaries.
 - ee-as pads a short loop (the EE's short-loop erratum) with nops, counting words, not instructions.
 
 ## VU microcode
