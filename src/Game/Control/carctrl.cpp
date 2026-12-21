@@ -1335,7 +1335,7 @@ void CCarCtrl::GenerateOneRandomCar()
                             pNewVehicle->GetModelIndex() == MODEL_COMBINE ||
                             pNewVehicle->GetVehicleType() == VEHICLE_TYPE_BMX)  // tractor, combine
                         {
-                            pNewVehicle->AutoPilot.CruiseSpeed = pNewVehicle->AutoPilot.CruiseSpeed / 3;
+                            pNewVehicle->AutoPilot.CruiseSpeed /= 3;
                         }
                         if (CGameLogic::LaRiotsActiveHere())
                         {
