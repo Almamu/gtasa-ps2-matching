@@ -851,12 +851,30 @@ extern long D_00667A28; /* the GS FRAME_1 register shadow (skyblit.c) */
 
 extern void _rwDMAWaitQueue(void);
 extern RwInt32 D_00667A7C;
+/* What follows the double buffer (0x003596DC, 0x0035975C; names invented): the display registers the second
+ * field shows, the display environments as the start left them, and a copy of the first. A member, not a cast on
+ * raw bytes: the device start addresses it from D_008299A0's base like the rest (0x003595B8). */
+typedef struct SkyFieldDisplay
+{
+    tGS_DISPFB2 dispfb0;
+    tGS_DISPLAY2 display0;
+    tGS_DISPFB2 dispfb1;
+    tGS_DISPLAY2 display1;
+} SkyFieldDisplay;
+
+typedef struct SkyDisplayPad
+{
+    SkyFieldDisplay field;
+    sceGsDispEnv disp[2];
+    SkyFieldDisplay fieldCopy; /* copied whole (0x003597F8) */
+} SkyDisplayPad;
+
 /* The double buffer and, after it, the DMA chains each flip sends (DisplayGs.cpp's GsDisplayState); type and member
  * names invented */
 typedef struct SkyDisplayBuffers
 {
     sceGsDBuffDc dBuff;
-    RwUInt8 pad[0x90];
+    SkyDisplayPad pad;
     void *chain[4];
 } SkyDisplayBuffers;
 
@@ -3838,28 +3856,13 @@ RwBool func_00357E08(void)
 /* The four DMA chains the device's flip sends (SkyDisplayBuffers' chain), one per frame buffer and field: each sets
  * the frame buffer up as a texture and draws it as one sprite onto the display buffer, scaled to the display's size,
  * then puts the draw environment back (device START, 0x0035992C; name invented).
- * Not matched yet (#1487): first draft, the structure only: 432 instructions to the game's 456, 36 in place; the packet's
- * index, which the game keeps in a dozen registers, and the second field's display environment (a cast on the pad
- * here) are what's furthest off */
+ * Not matched yet (#1487): first draft, the structure only: 446 instructions to the game's 456; the packet's index,
+ * which the game keeps in a dozen registers, and the second field's display environment are what's furthest off */
 extern u_long128 D_00829DC0[20];
 extern u_long128 D_00829F00[20];
 extern u_long128 D_0082A040[20];
 extern u_long128 D_0082A180[20];
 
-/* What SkyDisplayBuffers' pad holds (0x003596DC, 0x0035975C; names invented): the display registers the second
- * field shows, the display environments as the start left them, and a copy of the first */
-typedef struct SkyDisplayPad
-{
-    tGS_DISPFB2 dispfb0;
-    tGS_DISPLAY2 display0;
-    tGS_DISPFB2 dispfb1;
-    tGS_DISPLAY2 display1;
-    sceGsDispEnv disp[2];
-    tGS_DISPFB2 dispfb0Copy;
-    tGS_DISPLAY2 display0Copy;
-    tGS_DISPFB2 dispfb1Copy;
-    tGS_DISPLAY2 display1Copy;
-} SkyDisplayPad;
 
 /* FRAME_1 for a display buffer (name invented) */
 #define SKYDISPLAYFRAME(_dispfb) \
@@ -3934,7 +3937,7 @@ void func_003581E8(SkyDisplayBuffers *buffers)
 
         if (field)
         {
-            tmp = SKYDISPLAYFRAME(((SkyDisplayPad *)buffers->pad)->disp[0].dispfb);
+            tmp = SKYDISPLAYFRAME(buffers->pad.disp[0].dispfb);
         }
         else
         {
@@ -4174,26 +4177,28 @@ extern void func_003581E8(SkyDisplayBuffers *buffers);
 
 /* The pages (2048 words) a buffer of this size and depth takes (name invented) */
 #define SKYBUFFERPAGES(_pages, _width, _height, _depth)                                                               \
-    MACRO_START                                                                                                       \
     {                                                                                                                 \
         _pages = (((_width) + 63) & ~63) * (((_depth) == 16) ? (((_height) + 63) & ~63) : (((_height) + 31) & ~31)); \
         if ((_depth) == 16)                                                                                           \
             _pages >>= 1;                                                                                             \
         _pages >>= 11;                                                                                                \
-    }                                                                                                                 \
-    MACRO_STOP
+    }
 
 /* The device's start (rwDEVICESYSTEMSTART, 0x00359B68): clears the GS, sets the video mode up, lays the frame,
  * display and Z buffers out in the GS's memory, gives the rest to the texture cache and starts the DMA.
- * It calls func_0034FDF0 (badma.c's) where gcc would inline a definition from this file (0x00358F48).
- * Not matched yet (#1487): draft, 834 instructions to the game's 836. Left: register allocation and the addresses
- * in D_008299A0 that the game works out from one base register at each use (0x0035918C) and gcc keeps here */
+ * It calls func_0034FDF0 (badma.c's) where gcc would inline a definition from this file (0x00358F48). D_008299A0 is
+ * used directly, not through a pointer (each block works its addresses out from the symbol again, 0x00359344), the
+ * page counts are a plain-braces macro (scheduled into the stores around them, 0x00359350), the XYOFFSET split is
+ * signed (dsra, 0x003598D4) and the failed hook falls through to the one `return result`.
+ * Not matched yet (#1487): draft, 836 instructions as the game's. Left: register allocation (the interlaced second
+ * field's display fields, 0x003595C0), the base gcc picks for the test and XYOFFSET copies (0x00359718) and the
+ * order of the register shadows' loads (0x003598C0) */
 RwBool func_00358C60(void)
 {
-    SkyDisplayBuffers *buffers = &D_008299A0;
     RwUInt32 base, pages;
     RwBool result;
-    u_long xyOffset;
+    long xyOffset;
+    u_long128 ltmp;
 
     D_0082A300.tag.NLOOP = 1;
     D_0082A300.tag.EOP = 1;
@@ -4310,44 +4315,45 @@ RwBool func_00358C60(void)
     }
     DPUT_D_STAT(1 << SCE_DMA_GIF);
 
-    sceGsSetDefDispEnv(&buffers->dBuff.disp[0],
+    sceGsSetDefDispEnv(&D_008299A0.dBuff.disp[0],
                        (D_0082A3D0.displayDepth == 16) ? SCE_GS_PSMCT16S : SCE_GS_PSMCT32,
                        D_0082A3D0.displayWidth, D_0082A3D0.displayHeight, 0, 0);
-    sceGsSetDefDispEnv(&buffers->dBuff.disp[1],
+    sceGsSetDefDispEnv(&D_008299A0.dBuff.disp[1],
                        (D_0082A3D0.displayDepth == 16) ? SCE_GS_PSMCT16S : SCE_GS_PSMCT32,
                        D_0082A3D0.displayWidth, D_0082A3D0.displayHeight, 0, 0);
-    sceGsSetDefDrawEnv(&buffers->dBuff.draw01, (D_0082A3D0.frameDepth == 16) ? SCE_GS_PSMCT16S : SCE_GS_PSMCT32,
+    sceGsSetDefDrawEnv(&D_008299A0.dBuff.draw01, (D_0082A3D0.frameDepth == 16) ? SCE_GS_PSMCT16S : SCE_GS_PSMCT32,
                        D_0082A3D0.frameWidth, D_0082A3D0.frameHeight, SCE_GS_ZGEQUAL,
                        (D_00667A94 == 16) ? SCE_GS_PSMZ16S : SCE_GS_PSMZ24);
-    sceGsSetDefDrawEnv2(&buffers->dBuff.draw02, (D_0082A3D0.frameDepth == 16) ? SCE_GS_PSMCT16S : SCE_GS_PSMCT32,
+    sceGsSetDefDrawEnv2(&D_008299A0.dBuff.draw02, (D_0082A3D0.frameDepth == 16) ? SCE_GS_PSMCT16S : SCE_GS_PSMCT32,
                         D_0082A3D0.frameWidth, D_0082A3D0.frameHeight, SCE_GS_ZGEQUAL,
                         (D_00667A94 == 16) ? SCE_GS_PSMZ16S : SCE_GS_PSMZ24);
-    sceGsSetDefDrawEnv(&buffers->dBuff.draw11, (D_0082A3D0.frameDepth == 16) ? SCE_GS_PSMCT16S : SCE_GS_PSMCT32,
+    sceGsSetDefDrawEnv(&D_008299A0.dBuff.draw11, (D_0082A3D0.frameDepth == 16) ? SCE_GS_PSMCT16S : SCE_GS_PSMCT32,
                        D_0082A3D0.frameWidth, D_0082A3D0.frameHeight, SCE_GS_ZGEQUAL,
                        (D_00667A94 == 16) ? SCE_GS_PSMZ16S : SCE_GS_PSMZ24);
-    sceGsSetDefDrawEnv2(&buffers->dBuff.draw12, (D_0082A3D0.frameDepth == 16) ? SCE_GS_PSMCT16S : SCE_GS_PSMCT32,
+    sceGsSetDefDrawEnv2(&D_008299A0.dBuff.draw12, (D_0082A3D0.frameDepth == 16) ? SCE_GS_PSMCT16S : SCE_GS_PSMCT32,
                         D_0082A3D0.frameWidth, D_0082A3D0.frameHeight, SCE_GS_ZGEQUAL,
                         (D_00667A94 == 16) ? SCE_GS_PSMZ16S : SCE_GS_PSMZ24);
 
     /* as sceGsSetDefDBuffDc has them */
-    SCE_GIF_CLEAR_TAG(&buffers->dBuff.giftag0);
-    SCE_GIF_CLEAR_TAG(&buffers->dBuff.giftag1);
-    buffers->dBuff.giftag0.NLOOP = 16;
-    buffers->dBuff.giftag0.EOP = 1;
-    buffers->dBuff.giftag0.NREG = 1;
-    buffers->dBuff.giftag0.REGS0 = SCE_GIF_PACKED_AD;
-    buffers->dBuff.giftag1.NLOOP = 16;
-    buffers->dBuff.giftag1.EOP = 1;
-    buffers->dBuff.giftag1.NREG = 1;
-    buffers->dBuff.giftag1.REGS0 = SCE_GIF_PACKED_AD;
+    MAKE128(ltmp, 0, 0);
+    *(u_long128 *)&D_008299A0.dBuff.giftag0 = ltmp;
+    *(u_long128 *)&D_008299A0.dBuff.giftag1 = ltmp;
+    D_008299A0.dBuff.giftag0.NLOOP = 16;
+    D_008299A0.dBuff.giftag0.EOP = 1;
+    D_008299A0.dBuff.giftag0.NREG = 1;
+    D_008299A0.dBuff.giftag0.REGS0 = SCE_GIF_PACKED_AD;
+    D_008299A0.dBuff.giftag1.NLOOP = 16;
+    D_008299A0.dBuff.giftag1.EOP = 1;
+    D_008299A0.dBuff.giftag1.NREG = 1;
+    D_008299A0.dBuff.giftag1.REGS0 = SCE_GIF_PACKED_AD;
 
     /* the buffers in the GS's memory: the display buffers, then the frame buffers, then the Z buffer */
     if (D_0082A3D0.sharedDisplay)
     {
         SKYBUFFERPAGES(base, D_0082A3D0.frameWidth, D_0082A3D0.frameHeight, D_0082A3D0.frameDepth);
-        buffers->dBuff.disp[1].dispfb.FBP = base;
-        buffers->dBuff.draw01.frame1.FBP = base;
-        buffers->dBuff.draw02.frame2.FBP = base;
+        D_008299A0.dBuff.disp[1].dispfb.FBP = base;
+        D_008299A0.dBuff.draw01.frame1.FBP = base;
+        D_008299A0.dBuff.draw02.frame2.FBP = base;
         base <<= 1;
     }
     else
@@ -4355,26 +4361,26 @@ RwBool func_00358C60(void)
         SKYBUFFERPAGES(base, D_0082A3D0.displayWidth, D_0082A3D0.displayHeight, D_0082A3D0.displayDepth);
         if (D_0082A3D0.fieldData[1] == 2)
         {
-            buffers->dBuff.disp[1].dispfb.FBP = base;
+            D_008299A0.dBuff.disp[1].dispfb.FBP = base;
             base <<= 1;
         }
-        buffers->dBuff.draw11.frame1.FBP = base;
-        buffers->dBuff.draw12.frame2.FBP = base;
+        D_008299A0.dBuff.draw11.frame1.FBP = base;
+        D_008299A0.dBuff.draw12.frame2.FBP = base;
 
         SKYBUFFERPAGES(pages, D_0082A3D0.frameWidth, D_0082A3D0.frameHeight, D_0082A3D0.frameDepth);
         if (D_0082A3D0.fieldData[0] == 2)
         {
             base += pages;
         }
-        buffers->dBuff.draw01.frame1.FBP = base;
-        buffers->dBuff.draw02.frame2.FBP = base;
+        D_008299A0.dBuff.draw01.frame1.FBP = base;
+        D_008299A0.dBuff.draw02.frame2.FBP = base;
         base += pages;
     }
 
-    buffers->dBuff.draw01.zbuf1.ZBP = base;
-    buffers->dBuff.draw02.zbuf2.ZBP = base;
-    buffers->dBuff.draw11.zbuf1.ZBP = base;
-    buffers->dBuff.draw12.zbuf2.ZBP = base;
+    D_008299A0.dBuff.draw01.zbuf1.ZBP = base;
+    D_008299A0.dBuff.draw02.zbuf2.ZBP = base;
+    D_008299A0.dBuff.draw11.zbuf1.ZBP = base;
+    D_008299A0.dBuff.draw12.zbuf2.ZBP = base;
     SKYBUFFERPAGES(pages, D_0082A3D0.frameWidth, D_0082A3D0.frameHeight, D_00667A94);
     D_0066C33C = (base + pages) << 11;
 
@@ -4382,25 +4388,23 @@ RwBool func_00358C60(void)
     {
         if (D_0082A3D0.flags & 0x200)
         {
-            SkyDisplayPad *pad = (SkyDisplayPad *)buffers->pad;
-
             /* the second field's: a line down, blended over the first */
-            pad->display0 = buffers->dBuff.disp[0].display;
-            pad->dispfb0 = buffers->dBuff.disp[0].dispfb;
-            pad->display1 = buffers->dBuff.disp[1].display;
-            pad->dispfb1 = buffers->dBuff.disp[1].dispfb;
-            buffers->dBuff.disp[1].pmode.ALP = 0x80;
-            buffers->dBuff.disp[0].pmode.ALP = 0x80;
-            buffers->dBuff.disp[0].display.DH = buffers->dBuff.disp[0].display.DH - 1;
-            buffers->dBuff.disp[1].display.DH = buffers->dBuff.disp[1].display.DH - 1;
-            buffers->dBuff.disp[0].dispfb.DBY = 1;
-            buffers->dBuff.disp[1].dispfb.DBY = 1;
-            buffers->dBuff.disp[1].pmode.EN1 = 1;
-            buffers->dBuff.disp[1].pmode.EN2 = 1;
-            buffers->dBuff.disp[0].pmode.EN1 = 1;
-            buffers->dBuff.disp[0].pmode.EN2 = 1;
+            D_008299A0.pad.field.display0 = D_008299A0.dBuff.disp[0].display;
+            D_008299A0.pad.field.dispfb0 = D_008299A0.dBuff.disp[0].dispfb;
+            D_008299A0.pad.field.display1 = D_008299A0.dBuff.disp[1].display;
+            D_008299A0.pad.field.dispfb1 = D_008299A0.dBuff.disp[1].dispfb;
+            D_008299A0.dBuff.disp[1].pmode.ALP = 0x80;
+            D_008299A0.dBuff.disp[0].pmode.ALP = 0x80;
+            D_008299A0.dBuff.disp[0].display.DH = D_008299A0.dBuff.disp[0].display.DH - 1;
+            D_008299A0.dBuff.disp[1].display.DH = D_008299A0.dBuff.disp[1].display.DH - 1;
+            D_008299A0.dBuff.disp[0].dispfb.DBY = 1;
+            D_008299A0.dBuff.disp[1].dispfb.DBY = 1;
+            D_008299A0.dBuff.disp[1].pmode.EN1 = 1;
+            D_008299A0.dBuff.disp[1].pmode.EN2 = 1;
+            D_008299A0.dBuff.disp[0].pmode.EN1 = 1;
+            D_008299A0.dBuff.disp[0].pmode.EN2 = 1;
         }
-        SyncDCache(buffers, (RwUInt8 *)buffers + 0x44F);
+        SyncDCache(&D_008299A0, (RwUInt8 *)&D_008299A0 + 0x44F);
     }
 
     skyTexCacheOpenCache(D_0066C33C, 0x100000 - D_0066C33C);
@@ -4412,55 +4416,56 @@ RwBool func_00358C60(void)
     {
     }
 
-    *(u_long *)&buffers->dBuff.draw01.test1 |= 0x140B;
-    *(u_long *)&buffers->dBuff.draw11.test1 |= 0x140B;
-    buffers->dBuff.draw11.xyoffset1 = buffers->dBuff.draw01.xyoffset1;
+    *(u_long *)&D_008299A0.dBuff.draw01.test1 |= 0x140B;
+    *(u_long *)&D_008299A0.dBuff.draw11.test1 |= 0x140B;
+    D_008299A0.dBuff.draw11.xyoffset1 = D_008299A0.dBuff.draw01.xyoffset1;
     DPUT_D_STAT(1 << SCE_DMA_VIF1);
-    ((SkyDisplayPad *)buffers->pad)->disp[0] = buffers->dBuff.disp[0];
-    ((SkyDisplayPad *)buffers->pad)->disp[1] = buffers->dBuff.disp[1];
-    ((SkyDisplayPad *)buffers->pad)->dispfb0Copy = ((SkyDisplayPad *)buffers->pad)->dispfb0;
-    ((SkyDisplayPad *)buffers->pad)->display0Copy = ((SkyDisplayPad *)buffers->pad)->display0;
-    ((SkyDisplayPad *)buffers->pad)->dispfb1Copy = ((SkyDisplayPad *)buffers->pad)->dispfb1;
-    ((SkyDisplayPad *)buffers->pad)->display1Copy = ((SkyDisplayPad *)buffers->pad)->display1;
-    SyncDCache(buffers, (RwUInt8 *)buffers + 0x44F);
+    D_008299A0.pad.disp[0] = D_008299A0.dBuff.disp[0];
+    D_008299A0.pad.disp[1] = D_008299A0.dBuff.disp[1];
+    D_008299A0.pad.fieldCopy = D_008299A0.pad.field;
+    SyncDCache(&D_008299A0, (RwUInt8 *)&D_008299A0 + 0x44F);
 
     D_00667A7C = TRUE;
-    sceGsSwapDBuffDc(&buffers->dBuff, 0);
+    sceGsSwapDBuffDc(&D_008299A0.dBuff, 0);
     while (sceGsSyncPath(1, 0))
     {
     }
     DPUT_D_STAT(1 << SCE_DMA_GIF);
 
-    buffers->chain[3] = NULL;
-    buffers->chain[2] = NULL;
-    buffers->chain[1] = NULL;
-    buffers->chain[0] = NULL;
+    D_008299A0.chain[3] = NULL;
+    D_008299A0.chain[2] = NULL;
+    D_008299A0.chain[1] = NULL;
+    D_008299A0.chain[0] = NULL;
 
     result = _rwDMAHook();
     if (!result)
     {
         skyTexCacheCloseCache();
-        return result;
     }
-
-    xyOffset = *(u_long *)&buffers->dBuff.draw01.xyoffset1 & ~((u_long)1 << 35);
-    D_00667A88 = (xyOffset >> 36) & 0xFFF;
-    D_00667A80 = (xyOffset >> 4) & 0xFFF;
-    D_00667A28 = *(u_long *)&buffers->dBuff.draw01.frame1;
-    D_00667A20 = *(u_long *)&buffers->dBuff.draw01.zbuf1;
-    skyTest_1 = *(u_long *)&buffers->dBuff.draw01.test1;
-    D_00667A38 = xyOffset;
-    D_0066C360 = TRUE;
-    func_00357C90();
-
-    D_0066C27C = (((RwVideoMode *)&D_0082A3D0)->flags & 4) ? TRUE : FALSE;
-
-    if (D_0082A3D0.flags & 0x100)
+    else
     {
-        func_003581E8(buffers);
-    }
+        xyOffset = *(long *)&D_008299A0.dBuff.draw01.xyoffset1 & ~((long)1 << 35);
+        D_00667A88 = (xyOffset >> 36) & 0xFFF;
+        D_00667A80 = (xyOffset >> 4) & 0xFFF;
+        D_00667A28 = *(u_long *)&D_008299A0.dBuff.draw01.frame1;
+        D_00667A20 = *(u_long *)&D_008299A0.dBuff.draw01.zbuf1;
+        skyTest_1 = *(u_long *)&D_008299A0.dBuff.draw01.test1;
+        D_00667A38 = xyOffset;
+        D_0066C360 = TRUE;
+        func_00357C90();
 
-    D_0066C330 = TRUE;
+        if (((RwVideoMode *)&D_0082A3D0)->flags & 4)
+            D_0066C27C = TRUE;
+        else
+            D_0066C27C = FALSE;
+
+        if (D_0082A3D0.flags & 0x100)
+        {
+            func_003581E8(&D_008299A0);
+        }
+
+        D_0066C330 = TRUE;
+    }
     return result;
 }
 

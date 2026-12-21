@@ -409,10 +409,11 @@ extern int func_005459B0(void); // EIntr (0x005459B0), unnamed in the SDK symbol
 // texture strips through the two blit rasters; a system-memory one is blended pixel by pixel.
 // The destination test before the switch is only the source's type (sltiu on cType - 1, 0x0035C97C); a ZBUFFER
 // destination is the switch's case.
-// TODO(#1269): near-miss (1758 of the original's 1773 instructions, the same blocks and macros). Left: register
-// allocation (the original keeps the raster in $fp, here $s7, and spills the 32-bit source pad), the shared `return
-// FALSE` block that gcc's cross-jumping keeps (the original keeps the one after the raster type test), the tails it
-// cross-jumps between the blend arms and scheduling.
+// TODO(#1269): near-miss (1756 of the original's 1773 instructions, the same blocks and macros). Left: register
+// allocation (the original keeps the raster in $fp, here $s7: in gcc-regalloc's replay a pointer ahead of it in the
+// priority order takes $s7 in its first pass where the game's has it taken already), the shared `return FALSE` block
+// that gcc's cross-jumping keeps (the original keeps the one after the raster type test), the tails it cross-jumps
+// between the blend arms and scheduling.
 RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -490,6 +491,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
     {
         RwUInt32 dstBpp, srcBpp;
         RwInt32 srcPad, dstPad;
+        RwInt32 x; // one column counter for every case's loops: the game has it in $t9 in all of them (0x0035CC90)
 
         if (!skyCurRas->cpPixels)
             return FALSE;
@@ -515,7 +517,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 
             while (dstRect.h--)
             {
-                RwInt32 x = dstRect.w;
+                x = dstRect.w;
 
                 while (x--)
                 {
@@ -537,7 +539,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 
             while (dstRect.h--)
             {
-                RwInt32 x = dstRect.w;
+                x = dstRect.w;
 
                 while (x--)
                 {
@@ -571,7 +573,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 
                     while (dstRect.h--)
                     {
-                        RwInt32 x = dstRect.w;
+                        x = dstRect.w;
 
                         while (x--)
                         {
@@ -591,7 +593,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 
                     while (dstRect.h--)
                     {
-                        RwInt32 x = dstRect.w;
+                        x = dstRect.w;
 
                         while (x--)
                         {
@@ -615,7 +617,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 
                     while (dstRect.h--)
                     {
-                        RwInt32 x = dstRect.w;
+                        x = dstRect.w;
 
                         if (srcRect.x & 1)
                         {
@@ -655,7 +657,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 
                     while (dstRect.h--)
                     {
-                        RwInt32 x = dstRect.w;
+                        x = dstRect.w;
 
                         if (srcRect.x & 1)
                         {
@@ -702,7 +704,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 
             while (dstRect.h--)
             {
-                RwInt32 x = dstRect.w;
+                x = dstRect.w;
 
                 while (x--)
                 {
@@ -724,7 +726,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 
             while (dstRect.h--)
             {
-                RwInt32 x = dstRect.w;
+                x = dstRect.w;
 
                 while (x--)
                 {
@@ -759,7 +761,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 
                     while (dstRect.h--)
                     {
-                        RwInt32 x = dstRect.w;
+                        x = dstRect.w;
 
                         while (x--)
                         {
@@ -780,7 +782,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 
                     while (dstRect.h--)
                     {
-                        RwInt32 x = dstRect.w;
+                        x = dstRect.w;
 
                         while (x--)
                         {
@@ -804,7 +806,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 
                     while (dstRect.h--)
                     {
-                        RwInt32 x = dstRect.w;
+                        x = dstRect.w;
 
                         if (srcRect.x & 1)
                         {
@@ -848,7 +850,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 
                     while (dstRect.h--)
                     {
-                        RwInt32 x = dstRect.w;
+                        x = dstRect.w;
 
                         if (srcRect.x & 1)
                         {
@@ -983,6 +985,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
         RwUInt8 *dstRow, *srcRow;
         RwInt32 dstW, dstH, srcW, srcH;
         RwInt32 rowError;
+        RwInt32 colError; // one for every case's loops
 
         if (!skyCurRas->cpPixels)
             return FALSE;
@@ -1013,7 +1016,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                 RwUInt32 *dst = (RwUInt32 *)dstRow;
                 RwUInt32 *src = (RwUInt32 *)srcRow;
                 RwInt32 x = dstRect.w;
-                RwInt32 colError = -dstW;
+                colError = -dstW;
 
                 rowError += srcH;
                 while (x--)
@@ -1045,7 +1048,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                 RwUInt32 *dst = (RwUInt32 *)dstRow;
                 RwUInt16 *src = (RwUInt16 *)srcRow;
                 RwInt32 x = dstRect.w;
-                RwInt32 colError = -dstW;
+                colError = -dstW;
 
                 rowError += srcH;
                 while (x--)
@@ -1088,7 +1091,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                         RwUInt32 *dst = (RwUInt32 *)dstRow;
                         RwUInt8 *src = (RwUInt8 *)srcRow;
                         RwInt32 x = dstRect.w;
-                        RwInt32 colError = -dstW;
+                        colError = -dstW;
 
                         rowError += srcH;
                         while (x--)
@@ -1122,7 +1125,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                         RwUInt32 *dst = (RwUInt32 *)dstRow;
                         RwUInt8 *src = (RwUInt8 *)srcRow;
                         RwInt32 x = dstRect.w;
-                        RwInt32 colError = -dstW;
+                        colError = -dstW;
 
                         rowError += srcH;
                         while (x--)
@@ -1159,7 +1162,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                         RwUInt32 *dst = (RwUInt32 *)dstRow;
                         RwUInt32 srcX = srcRect.x;
                         RwInt32 x = dstRect.w;
-                        RwInt32 colError = -dstW;
+                        colError = -dstW;
 
                         rowError += srcH;
                         while (x--)
@@ -1195,7 +1198,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                         RwUInt32 *dst = (RwUInt32 *)dstRow;
                         RwUInt32 srcX = srcRect.x;
                         RwInt32 x = dstRect.w;
-                        RwInt32 colError = -dstW;
+                        colError = -dstW;
 
                         rowError += srcH;
                         while (x--)
@@ -1235,7 +1238,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                 RwUInt16 *dst = (RwUInt16 *)dstRow;
                 RwUInt32 *src = (RwUInt32 *)srcRow;
                 RwInt32 x = dstRect.w;
-                RwInt32 colError = -dstW;
+                colError = -dstW;
 
                 rowError += srcH;
                 while (x--)
@@ -1267,7 +1270,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                 RwUInt16 *dst = (RwUInt16 *)dstRow;
                 RwUInt16 *src = (RwUInt16 *)srcRow;
                 RwInt32 x = dstRect.w;
-                RwInt32 colError = -dstW;
+                colError = -dstW;
 
                 rowError += srcH;
                 while (x--)
@@ -1311,7 +1314,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                         RwUInt16 *dst = (RwUInt16 *)dstRow;
                         RwUInt8 *src = (RwUInt8 *)srcRow;
                         RwInt32 x = dstRect.w;
-                        RwInt32 colError = -dstW;
+                        colError = -dstW;
 
                         rowError += srcH;
                         while (x--)
@@ -1346,7 +1349,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                         RwUInt16 *dst = (RwUInt16 *)dstRow;
                         RwUInt8 *src = (RwUInt8 *)srcRow;
                         RwInt32 x = dstRect.w;
-                        RwInt32 colError = -dstW;
+                        colError = -dstW;
 
                         rowError += srcH;
                         while (x--)
@@ -1383,7 +1386,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                         RwUInt16 *dst = (RwUInt16 *)dstRow;
                         RwUInt32 srcX = srcRect.x;
                         RwInt32 x = dstRect.w;
-                        RwInt32 colError = -dstW;
+                        colError = -dstW;
 
                         rowError += srcH;
                         while (x--)
@@ -1420,7 +1423,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                         RwUInt16 *dst = (RwUInt16 *)dstRow;
                         RwUInt32 srcX = srcRect.x;
                         RwInt32 x = dstRect.w;
-                        RwInt32 colError = -dstW;
+                        colError = -dstW;
 
                         rowError += srcH;
                         while (x--)
@@ -1463,9 +1466,8 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
 // The column counters are unsigned: as signed ones gcc 2.95 doesn't unroll the inner loops the way the original does.
 // The conversions are SKYCONVERT* statements with the pointers stepped after them: the loops unroll as the game's
 // (four times for 32 to 16 bits, 0x00360A1C) and each pixel's code stays in one piece (0x0035FF7C).
-// TODO(#1269): near-miss (1673 of the original's 1669 instructions, the same blocks). Left: register allocation (the
-// original keeps the row pads in $s2/$s3), the shared `return FALSE` block as in _rwSkyRasterRender, and the order
-// of the depth loads before the pads (0x0035FD54).
+// TODO(#1269): near-miss (1673 of the original's 1669 instructions, the same blocks). Left: register allocation, the
+// shared `return FALSE` block as in _rwSkyRasterRender, and the order of the depth loads before the pads (0x0035FD54).
 RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -1544,6 +1546,7 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
     {
         RwUInt32 dstBpp, srcBpp;
         RwInt32 srcPad, dstPad;
+        RwUInt32 x; // one column counter for every case's loops, as in _rwSkyRasterRender
 
         if (!skyCurRas->cpPixels)
             return FALSE;
@@ -1584,7 +1587,7 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
 
             while (dstRect.h--)
             {
-                RwUInt32 x = dstRect.w;
+                x = dstRect.w;
 
                 while (x--)
                 {
@@ -1616,7 +1619,7 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
 
                     while (dstRect.h--)
                     {
-                        RwUInt32 x = dstRect.w;
+                        x = dstRect.w;
 
                         while (x--)
                         {
@@ -1634,7 +1637,7 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
 
                     while (dstRect.h--)
                     {
-                        RwUInt32 x = dstRect.w;
+                        x = dstRect.w;
 
                         while (x--)
                         {
@@ -1655,7 +1658,7 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
 
                     while (dstRect.h--)
                     {
-                        RwUInt32 x = dstRect.w;
+                        x = dstRect.w;
 
                         if (srcRect.x & 1)
                         {
@@ -1688,7 +1691,7 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
 
                     while (dstRect.h--)
                     {
-                        RwUInt32 x = dstRect.w;
+                        x = dstRect.w;
 
                         if (srcRect.x & 1)
                         {
@@ -1721,7 +1724,7 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
 
             while (dstRect.h--)
             {
-                RwUInt32 x = dstRect.w;
+                x = dstRect.w;
 
                 while (x--)
                 {
@@ -1753,7 +1756,7 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
 
                     while (dstRect.h--)
                     {
-                        RwUInt32 x = dstRect.w;
+                        x = dstRect.w;
 
                         while (x--)
                         {
@@ -1770,7 +1773,7 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
 
                     while (dstRect.h--)
                     {
-                        RwUInt32 x = dstRect.w;
+                        x = dstRect.w;
 
                         while (x--)
                         {
@@ -1792,7 +1795,7 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
 
                     while (dstRect.h--)
                     {
-                        RwUInt32 x = dstRect.w;
+                        x = dstRect.w;
 
                         if (srcRect.x & 1)
                         {
@@ -1818,7 +1821,7 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
 
                     while (dstRect.h--)
                     {
-                        RwUInt32 x = dstRect.w;
+                        x = dstRect.w;
 
                         if (srcRect.x & 1)
                         {
