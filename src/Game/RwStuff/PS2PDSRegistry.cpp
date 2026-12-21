@@ -133,19 +133,58 @@ extern "C" RxPipeline *func_003C2160(PS2AtomicPipelineDefinition *pDefinition);
         func_003332A0(&error); \
     } while (0)
 
+// Build a registration's pipeline (name invented). An inline function: the default case's RwError lives in the
+// inlined frame, whose address integrate.c keeps in a pseudo set where the inlined body starts, so the game stores the
+// pluginID through $a2 = sp+0x10, set in the switch's first test's delay slot (0x003C1B10), as _rwStreamInitialize
+// does for its inlined StreamMemoryInitialize's error (0x00337A28)
+static inline void BuildPipeline(PS2PipelineRegistry *pRegistry, PS2PipelineRegistration *pEntry)
+{
+    switch (pEntry->definitionType)
+    {
+    case 1:
+        pEntry->pPipeline = func_003C1F30((PS2DefaultMaterialPipelineDefinition *)pEntry->pDefinition);
+        pEntry->pPipeline->pluginData = pEntry->pipelineId;
+        break;
+    case 2:
+    {
+        PS2AtomicPipelineDefinition *pDefinition = (PS2AtomicPipelineDefinition *)pEntry->pDefinition;
+        if (pEntry->materialPipelineId)
+        {
+            for (RwUInt32 j = 0; j < pRegistry->count; ++j)
+            {
+                if (pEntry->materialPipelineId == pRegistry->entries[j].pipelineId)
+                {
+                    pDefinition->pMaterialPipeline = pRegistry->entries[j].pPipeline;
+                    break;
+                }
+            }
+        }
+        else
+            pDefinition->pMaterialPipeline = NULL;
+        pEntry->pPipeline = func_003C2160(pDefinition);
+        pEntry->pPipeline->pluginData = pEntry->pipelineId;
+        break;
+    }
+    default:
+        PDSERROR(1);
+        break;
+    }
+}
+
 // Add a registration, building its pipeline at once when the registry's are built already (0x003C19E8).
-// The two errors' RwErrors have slots of their own (sp+0x00 and sp+0x10): the duplicate's is the function's, the
-// default case's the macro's (the C++ front end gives every block-local RwError the same slot).
-// Not matched yet: the game stores the doubled capacity in the realloc's delay slot, after the hook's load, so its
-// value ($a3) lives across the arguments' setup; here the store precedes that load in the RTL (expand_call loads the
-// function pointer after the arguments), which may alias it without -fstrict-aliasing, so sched1 keeps it first and
-// the doubled capacity takes the size's $a1. The default case's pluginID also goes through a register in the game
-// (0x003C1B10).
+// The duplicate's RwError takes sp+0x00, the default case's BuildPipeline's frame (sp+0x10).
+// Not matched yet (129 instructions, 21 differ): the game stores the doubled capacity in the realloc's delay slot,
+// after the hook's load, so its value ($a3) lives across the arguments' setup; here the store precedes that load in the
+// RTL (expand_call loads the function pointer after the arguments), which may alias it without -fstrict-aliasing, so
+// sched1 keeps it first and the doubled capacity takes the size's $a1. The new entry's fields are copied with each load
+// before the previous field's store in the game (lw 0xC before sw 0x8, 0x003C1AD8): its loads don't depend on the
+// entry's stores there, as they do here (sched1 keeps all nine in source order). -fstrict-aliasing gives the
+// realloc's order but not the copy's, and changes the duplicate search's registers; a const pRegistration, a struct
+// copy and the doubled capacity inside the size argument change neither.
 extern "C" PS2PipelineRegistry *func_003C19E8(PS2PipelineRegistry *pRegistry, PS2PipelineRegistration *pRegistration)
 {
     PS2PipelineRegistration *pEntry;
     RwUInt32 i;
-    RwError error;
 
     for (i = 0; i < pRegistry->count; ++i)
     {
@@ -154,12 +193,7 @@ extern "C" PS2PipelineRegistry *func_003C19E8(PS2PipelineRegistry *pRegistry, PS
     }
     if (i < pRegistry->count)
     {
-        do
-        {
-            error.pluginID = rwID_PDSPLUGIN;
-            error.errorCode = func_003331D8(2);
-            func_003332A0(&error);
-        } while (0);
+        PDSERROR(2);
         pRegistry = NULL;
     }
     else
@@ -180,38 +214,7 @@ extern "C" PS2PipelineRegistry *func_003C19E8(PS2PipelineRegistry *pRegistry, PS
         pEntry->materialPipelineId = pRegistration->materialPipelineId;
 
         if (pRegistry->pipelinesBuilt)
-        {
-            switch (pEntry->definitionType)
-            {
-            case 1:
-                pEntry->pPipeline = func_003C1F30((PS2DefaultMaterialPipelineDefinition *)pEntry->pDefinition);
-                pEntry->pPipeline->pluginData = pEntry->pipelineId;
-                break;
-            case 2:
-            {
-                PS2AtomicPipelineDefinition *pDefinition = (PS2AtomicPipelineDefinition *)pEntry->pDefinition;
-                if (pEntry->materialPipelineId)
-                {
-                    for (RwUInt32 j = 0; j < pRegistry->count; ++j)
-                    {
-                        if (pEntry->materialPipelineId == pRegistry->entries[j].pipelineId)
-                        {
-                            pDefinition->pMaterialPipeline = pRegistry->entries[j].pPipeline;
-                            break;
-                        }
-                    }
-                }
-                else
-                    pDefinition->pMaterialPipeline = NULL;
-                pEntry->pPipeline = func_003C2160(pDefinition);
-                pEntry->pPipeline->pluginData = pEntry->pipelineId;
-                break;
-            }
-            default:
-                PDSERROR(1);
-                break;
-            }
-        }
+            BuildPipeline(pRegistry, pEntry);
     }
     return pRegistry;
 }
