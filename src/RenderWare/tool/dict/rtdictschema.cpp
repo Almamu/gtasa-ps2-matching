@@ -271,7 +271,10 @@ const RtDict *RtDictForAllEntries(const RtDict *dict, RtDictEntryCallBack *callB
    return; this rotates the loop (test at the bottom, removal in the middle). while/for/for (;;)/break/goto shapes don't
    give it. for (;;) with `if (iter.cur == iter.end) return NULL;` at the top and a break after the removal gets the
    game's block order, but its test reloads iter.cur where the game compares the value just stored (v0) and only the
-   body reloads it. TODO(#942) */
+   body reloads it. The game's two end tests are cross-jumped copies (jump2 merges the beq): an end test before the
+   loop and `while (*cur != entry) { cur++; if (cur == end) return NULL; }` gives that loop (16 lines differ, the
+   removal after it), but jump.c's duplicate_loop_exit_test copies its `*cur != entry` test in front of the loop where
+   the game jumps to it. TODO(#942) */
 RtDict *RtDictRemoveEntry(RtDict *dict, RtDictEntryType entry)
 {
     Iterator iter;

@@ -163,19 +163,25 @@ static rxReq *_ReqCreate(RxPipelineNode *node, RwUInt32 numClusters)
     return NULL;
 }
 
+/* n starts out as the entry count, which the loop then resets: set before its initialisation, the counter isn't one
+   unroll.c can split (find_splittable_regs), so each unrolled copy of the inlined search bumps it, as the original's
+   do (0x0036F874, and in the three passes below). The entry pointer steps at the end of the body, as PC's has it.
+   TODO(#1564): the dead initial value is there only for unroll.c */
 static RwReqEntry *_ReqSearch4Cluster(rxReq *req, RxClusterDefinition *clusterDef)
 {
     if (req->numused)
     {
         RwReqEntry *reqentry = req->reqentries;
-        RwUInt32 n;
+        RwUInt32 n = req->numused;
 
-        for (n = 0; n < req->numused; n++, reqentry++)
+        for (n = 0; n < req->numused; n++)
         {
             if (reqentry->clusterDef == clusterDef)
             {
                 return reqentry;
             }
+
+            reqentry++;
         }
     }
 
@@ -241,13 +247,6 @@ static RwUInt32 _IoSpecSearch4Cluster(RxIoSpec *iospec, RxClusterDefinition *clu
     return (RwUInt32)-1;
 }
 
-#ifdef NONMATCHING
-/* Near-miss: the inlined searches keep their counter and pointers in other registers, and the original bumps the
-   counter once per unrolled copy (0x36f8ac) where gcc adds 4 at the loop's end; also in the three passes below.
-   The per-copy increments are unroll.c's for a biv it can't split (find_splittable_regs): the search loop has an
-   early exit, so its counter is only split when it isn't used after the loop or before its initialisation, which is
-   the case here ("Biv N safe to split" in the .loop dump) and not in the game's. Breaking out and testing the
-   counter after the loop, a while loop, or an unguarded for loop don't give it */
 static void _PropDownElimPath(RxPipeline *pipeline, RxPipelineNode *node, RxClusterDefinition *clusterDef)
 {
     RwUInt32 i;
@@ -351,10 +350,6 @@ static void _ScopeTraceMerge(RwScopeTrace **headref, RwScopeTrace *p, RwScopeTra
     }
 }
 
-#endif
-
-#ifdef NONMATCHING
-/* Near-misses, as _PropDownElimPath */
 static RwUInt32 _PropagateDependenciesAndKillDeadPaths(RxPipeline *pipeline)
 {
     RwUInt32 numUniqueClusters;
@@ -578,7 +573,7 @@ static RwUInt32 _TraceClusterScopes(RxPipeline *pipeline, RwScopeTrace **stheadr
                     {
                         RwReqEntry *drivingreqe = _ReqSearch4Cluster(node->topSortData->req, reqentry->clusterDef);
 
-                        if (drivingreqe && ((1 << j) & drivingreqe->outbf))
+                        if (drivingreqe && (drivingreqe->outbf & (1 << j)))
                         {
                             if (reqentry->st == NULL)
                             {
@@ -598,14 +593,6 @@ static RwUInt32 _TraceClusterScopes(RxPipeline *pipeline, RwScopeTrace **stheadr
 
     return 0;
 }
-#else
-extern RwUInt32 func_0036FB30(RxPipeline *pipeline);
-extern RwUInt32 func_003702D0(RxPipeline *pipeline);
-extern RwUInt32 func_00370938(RxPipeline *pipeline, RwScopeTrace **stheadref);
-#define _PropagateDependenciesAndKillDeadPaths func_0036FB30
-#define _ForAllNodeReqsAddOutputClustersAndBuildContinuityBitfields func_003702D0
-#define _TraceClusterScopes func_00370938
-#endif
 
 static RwUInt32 _AssignClusterSlots(RxPipeline *pipeline, RwScopeTrace **stheadref)
 {

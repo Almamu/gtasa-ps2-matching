@@ -523,15 +523,16 @@ RxNodeDefinition *_NodeClone(RxPipelineNode *node, RxClusterDefinition *cluster2
 }
 
 #ifdef NONMATCHING
-/* Near-miss (118 of 120 instructions, 29 lines differ). With the outputs assigned straight to the node, as here, the
-   loop's pointer is a giv of its own (loop.c), but global.c still gives it the outputs' register: the outputs die in the
-   giv's initial copy, which merges their preferences into it, where the game's giv takes $v1 and keeps the -1 in $a0
-   (0x36ca14), as if the outputs lived on after the copy. gcc-regalloc --game also wants the nodes array's load
-   coloured after the node count's (--refs 152=1, 0x36c9d8) and the top sort data one reference more (--refs 119=8);
-   no order or grouping of the address arithmetic changes either */
+/* Near-miss (118 of 120 instructions, 21 lines differ), in PC's form: the outputs built in two steps, as PC's
+   p2define.c has them, give the game's registers for their arithmetic (0x0036C9D8-0x0036CA0C). The loop's pointer still
+   shares the outputs' register: the game copies them to $v1 and keeps the -1 in $a0 (0x0036CA14), which global.c only
+   does when the outputs conflict with the pointer, i.e. live on after the copy (none of the stores' orders, a local
+   pointer or node->outputs[n] gives that). The top sort data wants one reference more (gcc-regalloc --game: --refs
+   119=8, 0x0036CA44-0x0036CA74); no order or grouping of its address arithmetic changes it */
 static RwBool _NodeCreate(RxPipeline *pipeline, RxPipelineNode *node, RxNodeDefinition *nodespec)
 {
     RxPipelineNodeTopSortData *topSortData;
+    RwUInt32 *outputs;
     RwBool result = TRUE;
     RwUInt32 n;
 
@@ -560,13 +561,15 @@ static RwBool _NodeCreate(RxPipeline *pipeline, RxPipelineNode *node, RxNodeDefi
 
     if (result)
     {
-        node->outputs = (RwUInt32 *)&pipeline->nodes[RXPIPELINEGLOBAL(maxNodesPerPipe)] +
-                        pipeline->numNodes * RXNODEMAXOUTPUTS;
+        outputs = (RwUInt32 *)&pipeline->nodes[RXPIPELINEGLOBAL(maxNodesPerPipe)];
+        outputs += pipeline->numNodes * RXNODEMAXOUTPUTS;
+
+        node->outputs = outputs;
         node->numOutputs = n;
 
         for (n = 0; n < node->numOutputs; n++)
         {
-            node->outputs[n] = (RwUInt32)-1;
+            *outputs++ = (RwUInt32)-1;
         }
 
         topSortData = (RxPipelineNodeTopSortData *)((RwUInt32 *)&pipeline->nodes[RXPIPELINEGLOBAL(maxNodesPerPipe)] +

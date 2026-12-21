@@ -4,5 +4,9 @@ flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movable
 matched:
 - _rxChaseDependencies
 constants:
+  _ForAllNodeReqsAddOutputClustersAndBuildContinuityBitfields: 0x003702D0
   _ForAllNodesWriteClusterAllocations: 0x00370D30
   _MyEnumPipelineClustersCallBack: 0x00371410
+  _PropDownElimPath: 0x0036F7C0
+  _PropagateDependenciesAndKillDeadPaths: 0x0036FB30
+  _TraceClusterScopes: 0x00370938
