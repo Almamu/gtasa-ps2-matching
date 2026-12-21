@@ -1466,6 +1466,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
 // The column counters are unsigned: as signed ones gcc 2.95 doesn't unroll the inner loops the way the original does.
 // The conversions are SKYCONVERT* statements with the pointers stepped after them: the loops unroll as the game's
 // (four times for 32 to 16 bits, 0x00360A1C) and each pixel's code stays in one piece (0x0035FF7C).
+// The 8-bit source's 1555 tests mask the format to its low bits as the others do (andi, 0x00360CF4).
 // TODO(#1269): near-miss (1673 of the original's 1669 instructions, the same blocks). Left: register allocation, the
 // shared `return FALSE` block as in _rwSkyRasterRender, and the order of the depth loads before the pads (0x0035FD54).
 RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
@@ -1750,7 +1751,7 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
             if (raster->depth == 8)
             {
                 src = raster->cpPixels + raster->stride * srcRect.y + srcBpp * srcRect.x;
-                if (raster->cFormat == (rwRASTERFORMAT1555 >> 8))
+                if ((raster->cFormat & 0xF) == (rwRASTERFORMAT1555 >> 8))
                 {
                     const RwUInt16 *palette = (const RwUInt16 *)raster->palette;
 
@@ -1789,7 +1790,7 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
             else
             {
                 src = raster->cpPixels + raster->stride * srcRect.y + (srcRect.x >> 1);
-                if (raster->cFormat == (rwRASTERFORMAT1555 >> 8))
+                if ((raster->cFormat & 0xF) == (rwRASTERFORMAT1555 >> 8))
                 {
                     const RwUInt16 *palette = (const RwUInt16 *)raster->palette;
 

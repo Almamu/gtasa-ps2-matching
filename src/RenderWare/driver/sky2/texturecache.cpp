@@ -1264,9 +1264,11 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
 // unlocked (SkyRasterUnlockPalette, 0x0035B4B8), and sends TEX0 again if the raster is the one set (name invented).
 // One source pointer walks the chain, the palette's header and the palette (the game's $s0 throughout), and each copy
 // is an ADD_TO_LOCAL_PKT with the source stepped after it (0x003686B4).
-// Not matched yet (#1109): draft (237 instructions to the game's 235). Left: the early returns' layout (the game's
-// first failure is a block of its own the flags test branches back to, 0x00368648), the packet pointer's load after
-// the offset (0x003686B0) and register allocation (%hi(D_00601180) in $s3, 0x00368774).
+// The TEX0 test reads the entries pointer once (the game's mtlo ahead of both arms' madd, 0x003688E4).
+// Not matched yet (#1109): draft (235 instructions, as the game's). Left: the early returns' layout (the game's
+// first failure is a block of its own the flags test branches back to, 0x00368648: a positive flags test, as an
+// if around the body gives, though that loses the madd), the packet pointer's load after the offset (0x003686B0)
+// and register allocation (%hi(D_00601180) in $s3, 0x00368774).
 extern "C" RwBool func_00368618(RwRaster *raster)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
@@ -1277,6 +1279,7 @@ extern "C" RwBool func_00368618(RwRaster *raster)
     u_long offset;
     u_long tmp, tmp1;
     RwUInt128 ltmp;
+    SkyTextureCacheEntry *entries;
 
     if (!ext->cacheEntry || !(raster->cFlags & 0x40) || !(ext->flags & 1))
         return FALSE;
@@ -1352,12 +1355,13 @@ extern "C" RwBool func_00368618(RwRaster *raster)
 
     if (D_00601180.lastUploadedRaster != raster)
         return TRUE;
+    entries = D_00601180.entries;
     if (D_00601180.useContext2)
     {
-        if (ext->cacheEntry != &D_00601180.entries[D_00601180.context2Entry])
+        if (ext->cacheEntry != &entries[D_00601180.context2Entry])
             return TRUE;
     }
-    else if (ext->cacheEntry != &D_00601180.entries[D_00601180.context1Entry])
+    else if (ext->cacheEntry != &entries[D_00601180.context1Entry])
         return TRUE;
 
     func_0034E968(0x80000000, 3);

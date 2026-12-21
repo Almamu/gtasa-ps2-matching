@@ -339,8 +339,12 @@ extern u_long skyClamp_1;
  * its place in the GS's block arrangement. Name invented. Here and not in basky.c: it lies between this file's
  * SkyCreateFrameBufferRasters and skydisplay.cpp's first function, and its strip loop isn't unrolled, as basky.c's
  * -funroll-loops would. The sizes add the levels' quadwords to the constant and extra sprites' (extra + 9, 0x0035A4B0).
- * Not matched yet (#1487): first draft (456 instructions to the game's 452); the jump tables
- * (0x0064EEB0, 0x0064EED0) are the two switches'. */
+ * The sprite count's loop tests the level count first (the outer test makes the first one go, 0x0035A4A0), the
+ * extra sprites are signed (no zero extension in the GIF tag, 0x0035A4D0), the first switch has a case 0 (its jump
+ * table starts at 0, 0x0035A5B8) and the block's place is a switch on the PSM (0x0035A84C).
+ * Not matched yet (#1487): draft (454 instructions to the game's 452); the jump tables (0x0064EEB0, 0x0064EED0) are
+ * the two switches'. Left: register allocation (tex0 straight in $t0, so the first switch's tails cross-jump,
+ * 0x0035A6A0; the level counter copied at the loop's end, 0x0035AA78). */
 extern "C" void func_0035A420(RwRaster *raster)
 {
     SkyFrameBufferRasterState *ext = RWPLUGINOFFSET(SkyFrameBufferRasterState, raster, skyRasterExt);
@@ -352,7 +356,7 @@ extern "C" void func_0035A420(RwRaster *raster)
         RwUInt32 levels = ext->mipmapSettings >> 2;
         RwUInt32 width = raster->width;
         RwUInt32 height;
-        RwUInt32 extra = 0;
+        RwInt32 extra = 0;
         RwInt32 level;
         u_long base = ext->tex0Low & 0x3FFF;
 
@@ -360,13 +364,11 @@ extern "C" void func_0035A420(RwRaster *raster)
         base = base | (base << 20) | (base << 40);
 
         /* the sprites past the first of each level */
-        while (width > 64)
+        while (levels && width > 64)
         {
             levels--;
             extra += ((width >> 6) - 1) * 4;
             width >>= 1;
-            if (!levels)
-                break;
         }
 
         func_0034E968(0x80000000, (ext->mipmapSettings >> 2) * 9 + 9 + extra);
@@ -392,6 +394,8 @@ extern "C" void func_0035A420(RwRaster *raster)
             /* the level drawn from: its base pointer and width from MIPTBP, its size halved level times */
             switch (level)
             {
+                case 0:
+                    break;
                 case 1:
                     tex0 = ((tex0 & ~0xFFFFFL) | (((u_long)ext->miptbp1Low + base) & 0xFFFFF)) - 0x44000000L;
                     break;
@@ -475,22 +479,25 @@ extern "C" void func_0035A420(RwRaster *raster)
 
             /* the block's place in its page: 8x8 pixel blocks in a 64x32 page for PSMCT32/24, 16x8 ones in a 64x64
              * page for PSMCT16S */
-            if (((frame >> 24) & 0x3F) < SCE_GS_PSMCT16)
+            switch ((frame >> 24) & 0x3F)
             {
-                n = (block & 1) | ((block & 4) >> 1) | ((block & 0x10) >> 2) | ((block & 2) << 2) | ((block & 8) << 1);
-                y = (n / 8) * 8;
-                x = (n - y) << 3;
-            }
-            else if (((frame >> 24) & 0x3F) == SCE_GS_PSMCT16S)
-            {
-                n = ((block & 1) << 2) | ((block & 2) >> 1) | ((block & 4) << 2) | (block & 8) | ((block & 0x10) >> 3);
-                y = (n / 4) * 8;
-                x = (n - (n / 4) * 4) << 4;
-            }
-            else
-            {
-                y = 0;
-                x = 0;
+                case SCE_GS_PSMCT32:
+                case SCE_GS_PSMCT24:
+                    n = (block & 1) | ((block & 2) << 2) | ((block & 4) >> 1) | ((block & 8) << 1) |
+                        ((block & 0x10) >> 2);
+                    y = (n / 8) * 8;
+                    x = (n - y) << 3;
+                    break;
+                case SCE_GS_PSMCT16S:
+                    n = ((block & 1) << 2) | ((block & 2) >> 1) | ((block & 4) << 2) | (block & 8) |
+                        ((block & 0x10) >> 3);
+                    y = (n / 4) * 8;
+                    x = (n - (n / 4) * 4) << 4;
+                    break;
+                default:
+                    y = 0;
+                    x = 0;
+                    break;
             }
 
             SKYADDREGISTER(SCE_GS_SCISSOR_1,
@@ -501,7 +508,7 @@ extern "C" void func_0035A420(RwRaster *raster)
                 SKYADDREGISTER(SCE_GS_UV, (RwUInt32)(((strip + 1) << 4) | (16 << 16)));
                 SKYADDREGISTER(SCE_GS_XYZ2, (RwUInt32)(((x + (strip >> 1)) << 4) | (y << 20)));
                 SKYADDREGISTER(SCE_GS_UV,
-                               (RwUInt32)(((strip + (width <= 64 ? width : 64) + 1) << 4) | ((height + 1) << 20)));
+                               (RwUInt32)((((strip + (width <= 64 ? width : 64)) << 4) + 16) | ((height + 1) << 20)));
                 SKYADDREGISTER(SCE_GS_XYZ2, (RwUInt32)(((x + (strip >> 1) + ((width >> 1) < 64 ? (width >> 1) : 32))
                                                         << 4) |
                                                        ((y + (height >> 1)) << 20)));

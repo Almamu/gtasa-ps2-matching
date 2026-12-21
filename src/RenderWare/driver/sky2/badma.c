@@ -879,10 +879,10 @@ void _rwDMAReqFlip(void *buffers, RwUInt8 frame)
  * the union view and the cursor read back from D_0066C2C4 (0x0034E89C-0x0034E8CC); the space found is then aligned
  * into start, and the packet's start is the cursor again, as the game's registers have them ($a0 and $a2,
  * 0x0034E8D8-0x0034E904).
- * Not matched yet (#1313): 320 instructions as the game's, 261 in place. The arms compute count << 4 themselves and
- * copy it to the PRE register for their later uses as the game does (see the final test). Left: the D_0066C274 arm's
- * start, a variable of its own in the game ($v1, 0x0034E834; one of its own here moves that arm's other temporaries
- * up a register), and with it the PRE register ($t3 here, $t2 in the game), and the final test's form. */
+ * The D_0066C274 arm stores its start into D_0066C270 before resetting it to the scratchpad base (0x0034E848).
+ * Not matched yet (#1313): 321 instructions to the game's 320, 274 in place. The arms compute count << 4 themselves
+ * and copy it to the PRE register for their later uses as the game does (see the final test). Left: the PRE register
+ * ($t3 here, $t2 in the game) and with it the D_0066C274 arm's temporaries, and the final test's form. */
 RwBool func_0034E468(RwUInt32 count)
 {
     RwUInt32 free;
@@ -924,6 +924,7 @@ RwBool func_0034E468(RwUInt32 count)
                 _rwDMAKickSPR();
 
                 start = (((RwUInt32)D_0066C290 + 0xCF) & ~0x7F) - 0x10;
+                D_0066C270 = (RwUInt128 *)start;
                 MAKE128(ltmp, 0L, ((u_long)start << 32) | 0x20000000);
                 *D_0066C274 = ltmp;
                 D_0066C2C4 = (RwUInt8 *)(start + (count << 4));

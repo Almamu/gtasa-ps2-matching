@@ -2050,7 +2050,9 @@ extern void func_00366E28(RwRaster *raster);
  * The mip arrays are zeroed three entries to a statement (the stores go last entry first, 0x00353A98), the system
  * memory size is five quadwords a group shifted to bytes (sll/addu/sll, 0x003542D8) and the pixels' start is a pointer
  * sum before the rounding (0x003547B4).
- * TODO(#1121): draft, the same flow (1740 instructions to the game's 1743). Left: register allocation (the mip loop's
+ * The plain texture's system memory size is rounded with an unsigned mask (lui/ori, 0x00353EB8) and the BITBLTBUF's
+ * PSM is shifted as a u_long (dsll, 0x00354CF8).
+ * TODO(#1121): draft, the same flow (1744 instructions, as the game's). Left: register allocation (the mip loop's
  * height and row size in $a3/$a2, the level in $t6), the MIPTBP words built one after the other (0x00353DA0), the
  * packet loop keeping a second tag pointer in $t3 and 0xFFFEFFFE hoisted instead of the PSMT8/PSMT4 numbers, clutPos
  * read back from the stack (0x00354CA4), the palette's qwc + 5 worked out in each branch (0x00354C80) and the camera
@@ -2302,7 +2304,7 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                 RwUInt32 pagesWide, pagesHigh;
                 RwUInt32 size;
 
-                ext->sysMemSize = (raster->height * raster->stride + 15) & ~15;
+                ext->sysMemSize = (raster->height * raster->stride + 15) & ~15U;
                 ext->miptbp1Lsb = 0x4000;
                 ext->miptbp1Msb = 0x400004;
                 ext->miptbp2Lsb = 0x4000;
@@ -2314,7 +2316,11 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                 tbw[0] = pagesWide * (pageWidth >> 6);
                 ext->sysMemPalSize = palWidth * palHeight * palBytes;
                 pagesHigh = (raster->height + (pageHeight - 1)) / pageHeight;
-                size = (pagesWide * pagesHigh) << 11;
+                // TODO(#1567): the game keeps the palette arm's & ~0x7FF (0x00353FE4), which gcc drops when size is
+                // one shift of 11 (its low bits known zero); assigned twice, the shift is a separate set and the AND
+                // stays. The game's mask is signed (addiu -0x800), this unsigned expression's isn't (lui/ori).
+                size = pagesWide * pagesHigh;
+                size <<= 11;
                 ext->nTexCacheSize = size;
                 if (ext->sysMemPalSize)
                 {
@@ -2592,7 +2598,7 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                     }
                     else
                     {
-                        tmp = (((ext->msb >> 19) & 0xF) << 24) | 0x10000 | ((u_long)ext->palOffset << 32) |
+                        tmp = ((u_long)((ext->msb >> 19) & 0xF) << 24) | 0x10000 | ((u_long)ext->palOffset << 32) |
                               ((u_long)1 << 48) | ((u_long)((ext->msb >> 19) & 0xF) << 56);
                         MAKE128(ltmp, SCE_GS_BITBLTBUF, tmp);
                         *tags++ = ltmp;
