@@ -39,6 +39,8 @@ matched:
 - frameFreeList
 - frameModule
 - frameTKList
+- func_0033EEE0
+- func_0033F030
 constants:
   rwFrameDestroyRecurse: 0x0033FF98
   rwSetHierarchyRoot: 0x0033FF40

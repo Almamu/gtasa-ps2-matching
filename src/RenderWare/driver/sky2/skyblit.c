@@ -208,13 +208,11 @@ RwBool scaledSpriteClip(RwRect *source, RwRect *destination)
 
 // 0x0035C490: name invented. Rebuilds a blit raster's TEX0, MIPTBP and texture cache sizes once the raster
 // render functions have made it a sub raster of their source, freeing the palette and mip level copies it had.
-// TODO(#1269): near-miss (271/273 words). The 32-bit case takes the page rows first (the multiply's operands are
-// the columns then the rows, and the width's load, the raster's last use, is the one sched1 issues first); the
-// palettised depths are two complete arms (jump2 cross-jumps their common tail, so hasPalette's `li` is in the arm's
-// block, ready before the shift: 0x0035C868). Left: the original has the mip loop pointer's addiu first and the
-// MIPTBP low word's `li $fp, 0x4000` in the first test's delay slot (0x0035C520), here the other way round. The two
-// tie in sched1 and sched2, so the earlier in sched1's input goes first: here the li, a statement before the loop,
-// where loop.c emits the pointer (the unrolled loop's giv) after those statements.
+// The 32-bit case takes the page rows first (the multiply's operands are the columns then the rows, and the width's
+// load, the raster's last use, is the one sched1 issues first); the palettised depths are two complete arms (jump2
+// cross-jumps their common tail, so hasPalette's `li` is in the arm's block, ready before the shift: 0x0035C868).
+// The mip level array is walked through a pointer taken before the buffer width and the MIPTBP low word: sched1
+// then issues the pointer first and the `li $fp, 0x4000` lands in the first test's delay slot (0x0035C520).
 void skyBlitRasterSetTexRegs(RwRaster *raster)
 {
     SkyBlitRasterExt *ext = RWPLUGINOFFSET(SkyBlitRasterExt, raster, skyRasterExt);
@@ -225,20 +223,22 @@ void skyBlitRasterSetTexRegs(RwRaster *raster)
     RwUInt32 tbw;
     RwUInt32 size;
     RwUInt32 mipTbp;
+    void **mipPixels;
 
     if (ext->palette)
     {
         D_008251E4.rwfree(ext->palette);
         ext->palette = NULL;
     }
-    mipTbp = 1 << 14; // MIPTBP1/2's low word: no mip levels, buffer width 1
+    mipPixels = ext->mipPixels;
     tbw = width >> 6;
+    mipTbp = 1 << 14; // MIPTBP1/2's low word: no mip levels, buffer width 1
     for (i = 0; i < 7; i++)
     {
-        if (ext->mipPixels[i])
+        if (mipPixels[i])
         {
-            RwFree(ext->mipPixels[i]);
-            ext->mipPixels[i] = NULL;
+            RwFree(mipPixels[i]);
+            mipPixels[i] = NULL;
         }
     }
 

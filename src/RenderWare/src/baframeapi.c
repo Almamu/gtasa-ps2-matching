@@ -22,6 +22,17 @@ extern RwBool _rwPluginRegistrySetStaticPluginsSize(RwPluginRegistry *registry, 
 
 #define RWFRAMEFREELIST (*RWPLUGINOFFSET(RwFreeList *, RwEngineInstance, frameModule.globalsOffset))
 #define rwObjectTestPrivateFlags(object, flags) (rwObjectGetPrivateFlags(object) & (flags))
+/* RenderWare's rwObjectCopy, which the header here doesn't have: the type, subtype and flag bytes. Unlike
+ * baclumpapi.c's, the frame clone clears the parent after the object list's initialisation (0x0033EF74), outside the
+ * statement macro's barrier. */
+#define rwObjectCopy(d, s) \
+    do \
+    { \
+        ((RwUInt8 *)(d))[0] = ((RwUInt8 *)(s))[0]; \
+        ((RwUInt8 *)(d))[1] = ((RwUInt8 *)(s))[1]; \
+        ((RwUInt8 *)(d))[2] = ((RwUInt8 *)(s))[2]; \
+        ((RwUInt8 *)(d))[3] = ((RwUInt8 *)(s))[3]; \
+    } while (0)
 
 void *_rwFrameOpen(void *instance, RwInt32 offset, RwInt32 size)
 {
@@ -155,6 +166,66 @@ RwBool RwFrameDeInit(RwFrame *frame)
     _rwFrameInternalDeInit(frame);
 
     return TRUE;
+}
+
+/* RenderWare's hierarchy clone (rwFrameCloneRecurse, name invented): defined before RwFrameDestroyHierarchy, which it
+ * calls rather than inlines (0x0033EF38). The old frame's root points at its clone while the hierarchy is cloned
+ * (_rwFramePurgeClone restores it). */
+RwFrame *func_0033EEE0(RwFrame *oldFrame, RwFrame *newRoot)
+{
+    RwFrame *newFrame;
+
+    newFrame = (RwFrame *)RWSRCGLOBAL(memoryAlloc)(RWFRAMEFREELIST, rwMEMHINTDUR_EVENT | rwID_FRAMELIST);
+    if (!newFrame)
+    {
+        return NULL;
+    }
+
+    if (!newRoot)
+    {
+        newRoot = newFrame;
+    }
+
+    rwObjectCopy(newFrame, oldFrame);
+
+    rwLinkListInitialize(&newFrame->objectList);
+    rwObjectSetParent(newFrame, NULL);
+
+    newFrame->modelling = oldFrame->modelling;
+
+    newFrame->child = NULL;
+    newFrame->next = NULL;
+
+    newFrame->root = newRoot;
+
+    oldFrame->root = newFrame;
+
+    {
+        RwFrame *child;
+
+        child = oldFrame->child;
+        while (child)
+        {
+            RwFrame *newChild = func_0033EEE0(child, newRoot);
+
+            if (!newChild)
+            {
+                RwFrameDestroyHierarchy(newFrame);
+                return NULL;
+            }
+
+            newChild->next = newFrame->child;
+            newFrame->child = newChild;
+            rwObjectSetParent(newChild, newFrame);
+
+            child = child->next;
+        }
+    }
+
+    _rwPluginRegistryInitObject(&frameTKList, newFrame);
+    _rwPluginRegistryCopyObject(&frameTKList, newFrame, oldFrame);
+
+    return newFrame;
 }
 
 static inline void rwFrameDestroyRecurse(RwFrame *frame)
@@ -466,4 +537,21 @@ RwFrame *RwFrameSetIdentity(RwFrame *frame)
     FrameUpdateObjects(frame);
 
     return frame;
+}
+
+/* RenderWare's frame initialiser (rwFrameInternalInit, name invented): defined after its callers, which call it
+ * rather than inline it (RwFrameCreate, RwFrameInit). */
+void func_0033F030(RwFrame *frame)
+{
+    rwObjectInitialize(frame, rwFRAME, 0);
+    rwLinkListInitialize(&frame->objectList);
+
+    rwMatrixInitializeIdentity(&frame->modelling, rwMATRIXTYPEORTHONORMAL);
+    rwMatrixInitializeIdentity(&frame->ltm, rwMATRIXTYPEORTHONORMAL);
+
+    frame->child = NULL;
+    frame->next = NULL;
+    frame->root = frame;
+
+    _rwPluginRegistryInitObject(&frameTKList, frame);
 }

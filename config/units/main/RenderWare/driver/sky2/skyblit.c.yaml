@@ -11,4 +11,7 @@ matched:
 - func_0035BA88
 - func_0035BC00
 - scaledSpriteClip
+- skyBlitRasterSetTexRegs
 - unScaledSpriteClip
+constants:
+  skyBlitRasterSetTexRegs+0x1c8: 0x0064EF60
