@@ -41,17 +41,18 @@ extern "C" Ps2VideoMode *func_0035AB98();
 
 // Called by RsRwInitialize once the engine has started (0x0039B770): turns both read circuits on with half alpha,
 // offsets the second field's buffer by a line, widens the display for the 640 and 832 wide modes and keeps copies of
-// it all. Not matched yet: the code is the original's but the first block's scheduling differs (374 of 446
-// instructions). Name unknown
+// it all. Not matched yet: the code is the original's but the first block's scheduling differs (137 differ,
+// 2026-12-21). The game loads the first field's DISPLAY and DISPFB before the ALP stores to the same buffer
+// (0x00511C84), so those copies come first here (155 differ the other way round). Name unknown
 extern "C" void func_00511C40()
 {
     BuildGalleryDisplayPacket(&D_0086A240, 21);
 
-    D_0066C868 = &D_0086A240;
-    D_008299A0.disp[0].pmode.ALP = 0x80;
-    D_008299A0.disp[1].pmode.ALP = 0x80;
     D_00829CD0.field[0].display = D_008299A0.disp[0].display;
     D_00829CD0.field[0].dispfb = D_008299A0.disp[0].dispfb;
+    D_008299A0.disp[0].pmode.ALP = 0x80;
+    D_008299A0.disp[1].pmode.ALP = 0x80;
+    D_0066C868 = &D_0086A240;
     D_00829CD0.chain[0] = D_00829CD0.chain[1] = D_00829CD0.chain[2] = D_00829CD0.chain[3] = D_0066C868;
     D_00829CD0.field[1].display = D_008299A0.disp[1].display;
     D_00829CD0.field[1].dispfb = D_008299A0.disp[1].dispfb;
