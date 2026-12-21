@@ -653,6 +653,14 @@ after its store goes too, as a `mov.s` once the second schedule has moved them a
 not yet explained: the same statement as the first thing in a function keeps every load, after a call or inside an `if`
 it loses one per temporary.
 
+`tools/mwcc-cse.py SRC FUNC --lines A-B` shows these passes on a function's own code: the given source lines'
+instructions at code generation (`gen`), after the first local CSE (`cse1`), after the first peephole (`peep1`), at
+the first schedule's input and output (`sched`, `sched1`), after allocation (`alloc`) and after the second peephole
+(`peep2`), memory operands named by their object (`@11913-72(sp)`, a temporary's slot before the frame is laid out).
+`--changes` prints only what each stage removed, added or rewrote, `--events` the local CSE's verdict on each load
+(a common load, or a store's value, forwarded only for `sd`/`sq`). In GenerateOneRandomCar's `& 1` switch it shows a
+bool `true` as `addiu t, 1; zext b, t` (a `li` after the peephole) and the case's compare constant CSE'd into `t`.
+
 **Blocks the local CSE skips.** FUN_004bdab0 does nothing to a block whose flags have 0x80 or 0x100: no forwarding, no
 common loads, no merged reloads, and the zero-extension `andi` after an `lhu` stays. The 0x80 is the asm state's
 (see Collision.cpp's notes on its VU0 code): the first instruction of a volatile asm starts a new block and sets 0x80
