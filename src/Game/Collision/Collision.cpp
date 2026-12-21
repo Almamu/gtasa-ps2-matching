@@ -1703,8 +1703,13 @@ bool CCollision::TestLineWithSpecificTris(const CColLine &line, const CMatrix &m
 }
 
 // The PS2's (121770): the line is transformed by VU0 and its triangles tested by TestLineTriangles, a section at a time
-// where the model has them (each section's box tested first). NONMATCHING: in the inlined TestLineSphere the dot product of
-// the centre and the start loads its x pair ahead of its y pair (5 words)
+// where the model has them (each section's box tested first). NONMATCHING (1 instruction, 121968): the inlined
+// TestLineSphere's dot product of the centre and the start adds its y product to its x product (`add.s f3, f5, f3`)
+// where the game adds x to y; every register is the game's. The IR optimiser hands the back end the same tree here as
+// in TestLineSphere itself (traced 2026-12-21: EADD x, y with y's product linearised first, the IR passes off in both
+// for CMaths::Sqrt's asm), which keeps x first, so the swap is the back end's: here the start is lineTransform's own
+// slots (sp+0x60), there a load through line. Casts, `*&` or `array + i` in the arguments don't change it, and a
+// reference or pointer to lineTransform loads the start through it, which the game doesn't
 bool CCollision::TestLineOfSight(const CColLine &line, const CMatrix &mat, CColModel &colModel, bool bSeeThroughStuff,
                                  bool bShootThroughStuff)
 {
@@ -2124,7 +2129,12 @@ bool CCollision::ProcessVerticalLineTriangle(const CColLine &line, const Collisi
 // surface checks, and the triangles by ProcessVerticalLineTriangles a section at a time where the model has them.
 // The cut end is a CVector of its own before its quadword copy: written as one expression, under the file's
 // inline_depth(6) the subtraction's RwV3d copies stay calls. NONMATCHING: the cut (122dc8-122eb4) is scheduled
-// differently (the game subtracts z first and reads the second start copy's z back from memory, 122e50). The game's
+// differently (the game subtracts z first and reads the second start copy's z back from memory, 122e50). The IR is
+// already the game's order (tools/mwcc-irodump.py, 2026-12-21: the three copies, then z, y, x of the difference, the
+// product and the sum, the same stack slots): what differs is that the back end here forwards the z of the end copy
+// (sp+0x1f8) and of the second start copy (0x228) from their stores to the arithmetic, so those stores sink below it,
+// where the game reads every component back from memory. A named difference, the sum's operands swapped, the ratio
+// first or one start copy don't give that (the last drops a copy). The game's
 // nop after the cut (122eb4) is the if's end label's p2alignl: its cut, three instructions longer, puts the join at 4
 // mod 8, where ours is at 0 mod 8 and needs none
 bool CCollision::ProcessVerticalLine(const CColLine &Line, const CMatrix &mat, CColModel &colModel, CColPoint &colPoint,

@@ -2177,7 +2177,11 @@ void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, in
 // has t9: with row strength-reduced from y it has fewer neighbours, is simplified (sweep 70) and coloured early (#20),
 // when s1 is handed out (to numDrops, which it doesn't meet) and free, and a handed-out saved register (16-23) goes
 // before t8/t9 (24, 25): the game's t9 means it was coloured after its neighbours held s0-s7 and t8, as the row counter
-// did by leaving it to be pushed optimistically. In the last colouring sweep the game pops
+// did by leaving it to be pushed optimistically. There (6a599a77c's source, last round) simplify sticks with halfWidth
+// at 58 neighbours left, the cheapest per neighbour (cost 27 / 58 = 0.466), and pushing it frees fadeShade, which then
+// simplifies; here at that point halfWidth has fewer neighbours left, so fadeShade (36 / 72 = 0.5) is pushed instead
+// and halfWidth simplifies after it: it would need more than 54 neighbours left then (27 / 54 = 0.5) to go first.
+// In the last colouring sweep the game pops
 // the drops' counter and offset (s0, s1), packet, fadeShade and shade (s2-s4), with numDrops and the UV(8, 8)
 // constant pushed before them (s5, s6); here fadeShade is pushed optimistically and numDrops stays in the last sweep
 static RwInt32 *gpFogOverrideStripY;  // real name unknown: each strip's drop, counting down from 72
