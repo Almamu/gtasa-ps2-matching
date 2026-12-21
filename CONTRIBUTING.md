@@ -236,6 +236,11 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   or used after it with an earlier value: the arms must be the only definitions reaching each use), or when a use is
   the operand of an op-assignment or `++`/`--` (`x -= v`, `x = x - v`; the table at 0x5b46c8). So a game else arm that
   is padded where ours isn't was statements in the original.
+- **The IR optimiser's own dump** is built into mwccps2.exe, switched off: `tools/mwcc-irodump.py SRC [FUNC] [--last]`
+  switches it on under gdb and prints the flowgraph after each pass (copy propagation, CSE, RebuildCondExpressions,
+  ...), `--last` the tree the back end gets (`before IRO_Delinearize`). Use it to see what a source form turns into
+  before register allocation and scheduling: whether an if/else survived, which temporaries exist, the order of an
+  expression's operands.
 
 ## Metrowerks register allocation
 
