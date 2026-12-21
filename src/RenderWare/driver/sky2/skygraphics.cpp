@@ -338,7 +338,8 @@ extern u_long skyClamp_1;
  * as sprites at most 64 texels wide, sampled bilinearly, with the next level's MIPTBP address as the frame buffer at
  * its place in the GS's block arrangement. Name invented. Here and not in basky.c: it lies between this file's
  * SkyCreateFrameBufferRasters and skydisplay.cpp's first function, and its strip loop isn't unrolled, as basky.c's
- * -funroll-loops would. Not matched yet (#1487): first draft (456 instructions to the game's 452); the jump tables
+ * -funroll-loops would. The sizes add the levels' quadwords to the constant and extra sprites' (extra + 9, 0x0035A4B0).
+ * Not matched yet (#1487): first draft (456 instructions to the game's 452); the jump tables
  * (0x0064EEB0, 0x0064EED0) are the two switches'. */
 extern "C" void func_0035A420(RwRaster *raster)
 {
@@ -368,9 +369,9 @@ extern "C" void func_0035A420(RwRaster *raster)
                 break;
         }
 
-        func_0034E968(0x80000000, (ext->mipmapSettings >> 2) * 9 + extra + 9);
+        func_0034E968(0x80000000, (ext->mipmapSettings >> 2) * 9 + 9 + extra);
         SKYADDREGISTER(SCE_GIF_PACKED_AD,
-                       SCE_GIF_SET_TAG((ext->mipmapSettings >> 2) * 9 + extra + 8, 1, 1,
+                       SCE_GIF_SET_TAG((ext->mipmapSettings >> 2) * 9 + 8 + extra, 1, 1,
                                        SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, 1, 0, 0, 0, 1, 0, 0), 0, 1));
         SKYADDREGISTER(SCE_GS_TEX1_1, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
         SKYADDREGISTER(SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));

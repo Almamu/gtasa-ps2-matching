@@ -1006,14 +1006,18 @@ typedef union
     u_int ui32[4];
 } QWdata;
 
+// One quadword added to a packet built through a local pointer (name invented): a statement macro, as ADD_TO_PKT, so
+// each copy's load, store and steps stay in order (0x003686B4, 0x00367668).
+#define ADD_TO_LOCAL_PKT(_pkt, _q) MACRO_START { *(_pkt)++ = (_q); } MACRO_STOP
+
 // Uploads a raster to the GS memory at address: through the DMA chain the raster brings (a native texture's), or level
 // by level through upload chains (kept with the raster when its pixels are, func_00366BB0) or copied row by row
 // (name invented). The copy loops are unrolled (-funroll-loops, 0x00367668); the palette's copies load their
 // quadwords before storing them (0x00367860).
-// TODO(#1121): draft (579 instructions to the original's 580, the same flow; opcodes 501 in sequence, with the unit's
-// -fmove-all-movables). Left: register allocation: the game keeps the raster in $fp and the levels' upload chain
-// pointers on the stack (0x00367AF0), ours spills the raster; the prebuilt chain's loop schedule (the game keeps its
-// pointer increments and the unrolled loop's counter after the copies, 0x003676B8).
+// TODO(#1121): draft (581 instructions to the original's 580, the same flow; the prebuilt chain's copies are
+// ADD_TO_LOCAL_PKT statements, 0x00367668). Left: register allocation: the game keeps the raster in $fp and the levels'
+// upload chain pointers on the stack (0x00367AF0), ours spills the raster; the prebuilt chain's loop schedule (the
+// game keeps its pointer increments and the unrolled loop's counter after the copies, 0x003676B8).
 extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
@@ -1041,12 +1045,16 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
         {
             RwUInt128 ltmp;
 
-            *pkt++ = *src++;
-            *pkt++ = *src++;
-            MAKE128(ltmp, ((QWdata *)src)->ul64[1], ((QWdata *)src)->ul64[0] + offset);
-            *pkt++ = ltmp;
+            ADD_TO_LOCAL_PKT(pkt, *src);
+
             src++;
-            *pkt++ = *src++;
+            ADD_TO_LOCAL_PKT(pkt, *src);
+            src++;
+            MAKE128(ltmp, ((QWdata *)src)->ul64[1], ((QWdata *)src)->ul64[0] + offset);
+            ADD_TO_LOCAL_PKT(pkt, ltmp);
+            src++;
+            ADD_TO_LOCAL_PKT(pkt, *src);
+            src++;
         }
 
         if (raster->cFlags & 0x40)
@@ -1054,11 +1062,11 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
             RwInt32 palSize = ext->sysMemPalSize;
             RwUInt128 *palette = (RwUInt128 *)((RwUInt32 *)src)[-3];
 
-            *pkt++ = *palette++;
-            *pkt++ = *palette++;
-            *pkt++ = *palette++;
-            *pkt++ = *palette;
-            *pkt++ = palette[1];
+            ADD_TO_LOCAL_PKT(pkt, *palette++);
+            ADD_TO_LOCAL_PKT(pkt, *palette++);
+            ADD_TO_LOCAL_PKT(pkt, *palette++);
+            ADD_TO_LOCAL_PKT(pkt, *palette);
+            ADD_TO_LOCAL_PKT(pkt, palette[1]);
             palSize -= 0x50;
 
             palette = (RwUInt128 *)raster->palette;
@@ -1071,10 +1079,10 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
                     RwUInt128 q2 = *palette++;
                     RwUInt128 q3 = *palette++;
 
-                    *pkt++ = q0;
-                    *pkt++ = q1;
-                    *pkt++ = q2;
-                    *pkt++ = q3;
+                    ADD_TO_LOCAL_PKT(pkt, q0);
+                    ADD_TO_LOCAL_PKT(pkt, q1);
+                    ADD_TO_LOCAL_PKT(pkt, q2);
+                    ADD_TO_LOCAL_PKT(pkt, q3);
                     palSize -= 0x40;
                 }
             }
@@ -1083,8 +1091,8 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
                 RwUInt128 q0 = palette[0];
                 RwUInt128 q1 = palette[1];
 
-                *pkt++ = q0;
-                *pkt++ = q1;
+                ADD_TO_LOCAL_PKT(pkt, q0);
+                ADD_TO_LOCAL_PKT(pkt, q1);
             }
         }
 
@@ -1095,15 +1103,15 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
             tmp = 0x10000002;
             tmp1 = (u_long)0x50000002 << 32;
             MAKE128(ltmp, tmp1, tmp);
-            *pkt++ = ltmp;
+            ADD_TO_LOCAL_PKT(pkt, ltmp);
             tmp = ((u_long)0x10000000 << 32) | 0x8001;
             tmp1 = 0xE;
             MAKE128(ltmp, tmp1, tmp);
-            *pkt++ = ltmp;
+            ADD_TO_LOCAL_PKT(pkt, ltmp);
             tmp = 0;
             tmp1 = 0x7F;
             MAKE128(ltmp, tmp1, tmp);
-            *pkt++ = ltmp;
+            ADD_TO_LOCAL_PKT(pkt, ltmp);
         }
         D_0066C274 = pkt;
     }
@@ -1254,16 +1262,16 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
 
 // Uploads a cached raster's palette again, through the end of the DMA chain the raster brings, after it was
 // unlocked (SkyRasterUnlockPalette, 0x0035B4B8), and sends TEX0 again if the raster is the one set (name invented).
-// Not matched yet (#1109): first draft, the flow only (229 instructions to the game's 235). Left: the early returns'
-// layout (the game's first failure is a block of its own the flags test branches back to, 0x00368648); the game keeps
-// the copies strictly in order, its loads of the palette size and pointer after the fourth quadword's store
-// (0x003686F4), and keeps %hi(D_00601180) in $s3 (0x00368774).
+// One source pointer walks the chain, the palette's header and the palette (the game's $s0 throughout), and each copy
+// is an ADD_TO_LOCAL_PKT with the source stepped after it (0x003686B4).
+// Not matched yet (#1109): draft (237 instructions to the game's 235). Left: the early returns' layout (the game's
+// first failure is a block of its own the flags test branches back to, 0x00368648), the packet pointer's load after
+// the offset (0x003686B0) and register allocation (%hi(D_00601180) in $s3, 0x00368774).
 extern "C" RwBool func_00368618(RwRaster *raster)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
     RwUInt128 *chain;
     RwUInt128 *src;
-    RwUInt128 *palette;
     RwUInt128 *pkt;
     RwInt32 palSize;
     u_long offset;
@@ -1281,60 +1289,65 @@ extern "C" RwBool func_00368618(RwRaster *raster)
 
     offset = (u_long)((RwUInt32)ext->cacheEntry->base & ~0x3F) << 32 >> 6;
     pkt = D_0066C274;
-    *pkt++ = *src++;
-    *pkt++ = *src++;
-    MAKE128(ltmp, ((QWdata *)src)->ul64[1], ((QWdata *)src)->ul64[0] + offset);
-    *pkt++ = ltmp;
+    ADD_TO_LOCAL_PKT(pkt, *src);
     src++;
-    *pkt++ = *src;
+    ADD_TO_LOCAL_PKT(pkt, *src);
+    src++;
+    MAKE128(ltmp, ((QWdata *)src)->ul64[1], ((QWdata *)src)->ul64[0] + offset);
+    ADD_TO_LOCAL_PKT(pkt, ltmp);
+    src++;
+    ADD_TO_LOCAL_PKT(pkt, *src);
 
     palSize = ext->sysMemPalSize;
-    palette = (RwUInt128 *)((RwUInt32 *)src)[1];
-    *pkt++ = *palette++;
-    *pkt++ = *palette++;
-    *pkt++ = *palette++;
-    *pkt++ = *palette;
-    *pkt++ = palette[1];
+    src = (RwUInt128 *)((RwUInt32 *)src)[1];
+    ADD_TO_LOCAL_PKT(pkt, *src);
+    src++;
+    ADD_TO_LOCAL_PKT(pkt, *src);
+    src++;
+    ADD_TO_LOCAL_PKT(pkt, *src);
+    src++;
+    ADD_TO_LOCAL_PKT(pkt, *src);
+    ADD_TO_LOCAL_PKT(pkt, src[1]);
     palSize -= 0x50;
 
-    palette = (RwUInt128 *)raster->palette;
+    src = (RwUInt128 *)raster->palette;
     if ((RwUInt32)palSize >= 0x40)
     {
         while (palSize)
         {
-            RwUInt128 q0 = *palette++;
-            RwUInt128 q1 = *palette++;
-            RwUInt128 q2 = *palette++;
-            RwUInt128 q3 = *palette++;
+            RwUInt128 q0 = *src++;
+            RwUInt128 q1 = *src++;
+            RwUInt128 q2 = *src++;
+            RwUInt128 q3 = *src++;
 
-            *pkt++ = q0;
-            *pkt++ = q1;
-            *pkt++ = q2;
-            *pkt++ = q3;
+            ADD_TO_LOCAL_PKT(pkt, q0);
+            ADD_TO_LOCAL_PKT(pkt, q1);
+            ADD_TO_LOCAL_PKT(pkt, q2);
+            ADD_TO_LOCAL_PKT(pkt, q3);
             palSize -= 0x40;
         }
     }
     else
     {
-        RwUInt128 q0 = palette[0];
-        RwUInt128 q1 = palette[1];
+        RwUInt128 q0 = src[0];
+        RwUInt128 q1 = src[1];
 
-        *pkt++ = q0;
-        *pkt++ = q1;
+        ADD_TO_LOCAL_PKT(pkt, q0);
+        ADD_TO_LOCAL_PKT(pkt, q1);
     }
 
     tmp = 0x10000002;
     tmp1 = (u_long)0x50000002 << 32;
     MAKE128(ltmp, tmp1, tmp);
-    *pkt++ = ltmp;
+    ADD_TO_LOCAL_PKT(pkt, ltmp);
     tmp = ((u_long)0x10000000 << 32) | 0x8001;
     tmp1 = 0xE;
     MAKE128(ltmp, tmp1, tmp);
-    *pkt++ = ltmp;
+    ADD_TO_LOCAL_PKT(pkt, ltmp);
     tmp = 0;
     tmp1 = 0x7F;
     MAKE128(ltmp, tmp1, tmp);
-    *pkt++ = ltmp;
+    ADD_TO_LOCAL_PKT(pkt, ltmp);
     D_0066C274 = pkt;
 
     if (D_00601180.lastUploadedRaster != raster)
