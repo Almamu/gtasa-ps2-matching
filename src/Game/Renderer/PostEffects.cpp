@@ -2166,8 +2166,10 @@ void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, in
 // The PS2's fog override (0x0051B400, name invented): Render calls it with gPostEffectFogShade while
 // gUsePostEffectFogOverride is set. The gallery is redrawn over itself through 16-bit views, copied into the depth
 // buffer at half size and scaled back over itself, then strips of it, dropping at random speeds and swaying sideways,
-// are blended in from the sides inwards, each fainter than the last, and the screen is faded by shade. Not matched yet:
-// the scheduling of the constant register writes after the first loop differs, and the original keeps a copy of shade
+// are blended in from the sides inwards, each fainter than the last, and the screen is faded by shade. Not matched yet
+// (995 of 1008 instructions differ, 2026-12-21; the copy of shade below took it from 1263): the entry block's register
+// packets are scheduled in another order (the game builds XYOFFSET's and PABE's quadwords on one zero ahead of
+// ZBUF's, 0x0051B518), and from there on most values are in other registers
 static RwInt32 *gpFogOverrideStripY;  // real name unknown: each strip's drop, counting down from 72
 static RwInt32 *gpFogOverrideStripX;  // real name unknown: each strip's random narrowing
 static RwInt32 gFogOverrideFlicker;  // real name unknown: set here, read nowhere
@@ -2176,10 +2178,17 @@ static float gfFogOverrideShiftSpeed = 0.1f;  // real name unknown
 
 void RenderFogOverride(RwInt32 shade)
 {
+    // one counter for the first loop and the drops' loop: the drops' loop is a later live range of it, so its counter
+    // is numbered after the strength-reduced offset and takes s0 above the offset's s1 (0x0051BEF0)
+    RwInt32 i;
+    // TODO(#1566): the PS2 copies shade before the first call (0x0051B428) and decrements the copy after the second
+    // (0x0051B45C), keeping shade itself for the strips; only a copy declared first and pre-decremented into fade gives
+    // that: `fade = shade - 1` has no copy, and a plain `fadeShade--;` is moved down to fade's uses at the end
+    RwInt32 fadeShade = shade;
     RwInt32 width, format, depthFormat;
     const RwInt32 basePointer = func_0051C3C0(GetGalleryRaster(), &width, &format);
     const RwUInt32 depthBasePointer = func_0051C420(&depthFormat);
-    const RwInt32 fade = shade - 1;
+    const RwInt32 fade = --fadeShade;
     const RwInt32 numStrips = (width / 2 - 32) / 128 + 1;
     const RwUInt32 registerCount = (width >> 4) * 4 + 62 + numStrips * 37;
     if (!func_0034E968(0x80000000u, registerCount + 1))
@@ -2208,7 +2217,7 @@ void RenderFogOverride(RwInt32 shade)
                                 SCE_GS_SET_TEX0(basePointer, width >> 6, 58 /* PSMZ16S */, 10, 10, 1, 1, 0, 0, 0, 0, 0));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(0, 2, 2, 2, 0x40));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 1, 0, 1, 0, 1, 0, 0));
-    for (RwInt32 i = 0; i < width >> 4; i++)
+    for (i = 0; i < width >> 4; i++)
     {
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(i * 16 * 16 + 8, 8));
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(i * 16 * 16 + 8 * 16, 0, 0));
@@ -2284,7 +2293,7 @@ void RenderFogOverride(RwInt32 shade)
         }
     }
 
-    for (RwInt32 i = 0; i < numDrops; i++)
+    for (i = 0; i < numDrops; i++)
     {
         gpFogOverrideStripY[i] -= rand() & 11;
         if (gpFogOverrideStripY[i] < 0)

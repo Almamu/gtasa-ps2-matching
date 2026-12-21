@@ -982,15 +982,17 @@ bool8 CMemoryCard::CheckSaveDirectory(int8 cardID)
 // 0x892700: the save slots' states, file names and dates, from the card's save directory
 // NONMATCHING: the game's slot 0 has no ms_SlotSaveDate[0][1] = 0 (0x892788), and it keeps the date's [1] store
 // as its own pointer from ms_SlotSaveDate + 1 (fp, 0x892964) where this shares the row's (sp+0xC0). With found and
-// i declared once per entry (as here) the entry and slot loops' registers are the game's
+// i declared once per entry (as here) the entry and slot loops' registers are the game's. The first loop's date
+// stores ahead of the others give the rest of its block the game's order (24 differ, from 46 the other way round);
+// `ms_SlotSaveDate[slot][1]` written out in the slot loop drops both pointers' setup instead (416 instructions)
 int8 CMemoryCard::PopulateSlotInfo(int8 cardID)
 {
     for (int32 i = 0; i < NUM_SAVE_SLOTS; i++)
     {
-        *CGenericGameStorage::GetSlotPC(i) = SLOT_FREE;
-        CGenericGameStorage::GetSlotFileNamePC(i)[0] = '\0';
         CGenericGameStorage::GetSlotSaveDatePC(i)[1] = '\0';
         CGenericGameStorage::GetSlotSaveDatePC(i)[0] = 1;
+        *CGenericGameStorage::GetSlotPC(i) = SLOT_FREE;
+        CGenericGameStorage::GetSlotFileNamePC(i)[0] = '\0';
     }
 
     PopulateCardFlags(cardID, false, false, true, true);
