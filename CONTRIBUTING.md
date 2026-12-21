@@ -505,7 +505,8 @@ optimize_for_size on`) only loops with a constant count are rotated. So a game l
 `-O4,p` function either sits in a size-optimised stretch (its branch targets then aren't padded either), sits in a
 function the IR optimiser skipped (an inlined `asm volatile`, see the PS2 conventions; then no loop in it is rotated),
 or failed one of those conditions; `#pragma opt_rotateloops off` reproduces it but is a steering pragma, not an
-explanation (InteriorShop.cpp's Shop_FurnishAisles). The conditions exactly, as the loops are processed (last header
+explanation. (Shop_FurnishAisles is not this case: traced under gdb, IRO_RotateLoop is never called for it, though
+its loops come out guarded; the pass that rotates them there is still unknown.) The conditions exactly, as the loops are processed (last header
 in the layout first, so an outer loop before its inner ones): the test's block must be the header and end in a
 conditional branch, with the block after it in the layout outside the loop (0x506bd0); the header must have exactly
 one predecessor outside the loop (0x504b90), that predecessor must end in a `goto`, and the block laid out after it
