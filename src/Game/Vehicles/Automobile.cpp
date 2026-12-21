@@ -907,9 +907,7 @@ void CAutomobile::HydraulicControl()
                 fNewUpper = fStdUpper + fControlArray[i] * (fJackedUpper - fStdUpper);
                 fNewLength = fStdLength + fControlArray[i] * (fJackedLength - fStdLength);
 
-                // the bracketed product is one more paren node, which renumbers C2's pointer temporaries: the four
-                // loops' products order their two member reads by those numbers mod 4 (the commute log)
-                aWheelColPts[i] = pColData->m_pLineArray[i].m_vecStart.z - (m_aWheelRatios[i] * m_fLineLength[i]);
+                aWheelColPts[i] = pColData->m_pLineArray[i].m_vecStart.z - m_aWheelRatios[i] * m_fLineLength[i];
 
                 pModelInfo->GetWheelPosn(i, posn, false);
 

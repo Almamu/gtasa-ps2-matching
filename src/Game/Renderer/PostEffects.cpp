@@ -1509,17 +1509,17 @@ void CPostEffects::Radiosity(Int32 intensityLimit, Int32 filterPasses, Int32 ren
         *stripPacket++ = word;
         D_0066C8A0 = 0;
 
-        for (Int32 pass = 0; pass < renderPasses; pass++)
+        for (i = 0; i < renderPasses; i++)
         {
-            for (i = 0; i < numStrips; i++)
+            for (Int32 j = 0; j < numStrips; j++)
             {
-                RwInt32 x = i * 32;
-                APPEND_POST_EFFECT_REGISTER(stripPacket, SCE_GS_UV, SCE_GS_SET_UV(i * (finalSizeX / numStrips) * 16 + 8, 8));
+                RwInt32 x = j * 32;
+                APPEND_POST_EFFECT_REGISTER(stripPacket, SCE_GS_UV, SCE_GS_SET_UV(j * (finalSizeX / numStrips) * 16 + 8, 8));
                 APPEND_POST_EFFECT_REGISTER(stripPacket, SCE_GS_XYZ2, SCE_GS_SET_XYZ(x * 16, 0, 0));
                 APPEND_POST_EFFECT_REGISTER(stripPacket, SCE_GS_UV,
-                                            SCE_GS_SET_UV((i + 1) * (finalSizeX / numStrips) * 16 + 8, finalSizeY * 16 + 8));
+                                            SCE_GS_SET_UV((j + 1) * (finalSizeX / numStrips) * 16 + 8, finalSizeY * 16 + 8));
                 APPEND_POST_EFFECT_REGISTER(stripPacket, SCE_GS_XYZ2,
-                                            SCE_GS_SET_XYZ((i + 1) * 32 * 16, DEFAULT_SCREEN_HEIGHT * 16, 0));
+                                            SCE_GS_SET_XYZ((j + 1) * 32 * 16, DEFAULT_SCREEN_HEIGHT * 16, 0));
             }
         }
         D_0066C270 = stripPacket;
