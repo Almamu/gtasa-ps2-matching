@@ -586,8 +586,10 @@ void CCarCtrl::GenerateRandomCars()
 // them: ClosestZ = CAR_NO_GROUND_Z stored before `if (bIsBoat)`, the water test's delete-and-return arm first, the
 // bound radius from GetBoundRadius(), the three bools in that order, `DirX = DirY = CAR_GEN_DIAGONAL_DIR;` as one chain
 // and the FractionBetweenLinks clamp in each arm of the `Fraction < FractionOfLinkBetweenNodes` test (that gives the
-// 0x12c frame). The ClosestZ lines read `TestColPoint.m_vecPosition.z` (Android's text). The Dist test is bracketed
-// with the cast, the Density test is `MIN(From, To)` and SetCoors.z's last product `To.z * Fraction`, as libGTASA's
+// 0x12c frame). The ClosestZ lines read `TestColPoint.GetPosition().z` on the PS2 (as
+// GenerateOneEmergencyServicesCar's): with Android's member the compare's right side is worked out first, where the
+// game starts with the found height's (1c3a5c). The Dist test is bracketed with the cast, the Density test is
+// `MIN(From, To)` and SetCoors.z's last product `To.z * Fraction`, as libGTASA's
 // columns show. The pull-back length is named (`DiffLength`): libGTASA has Magnitude() on a line of its own (1454),
 // though its DWARF names no local there, and Android's `PullBackDistance / Diff.Magnitude()` compiles to an fdivr.
 // (simsched, 2026-11-14) The last two differences, both found with libGTASA's columns:
@@ -611,9 +613,12 @@ void CCarCtrl::GenerateRandomCars()
 // The PS2's frame (0x620) has TempVec, the DWARF's (753, see pPlayer above): the zero move speed is copied through it
 // (sp+0x1a8 to sp+0x488 to the vehicle, 1c3bdc). The CVector line's order gives the PS2's stack places (ResultSpeed at
 // sp+0x4b8, SetCoors at sp+0x4d8), Speed declared first its float registers (Speed $f3, SpeedX $f2, 1c0984) and the
-// zone switch's case order its compares (18, 19, 17 at 1c1198). Still to find: the `& 1` switches' true (set ahead of
-// the switch here, which puts its 1 in the dispatch as the PS2's; the PS2 then copies it from a0 in case 0, 1c0b28),
-// the bools' registers ($s5/$s6, prologue) and the scheduling of the link offsets' block (1c18c4-1c1b00). (The nops
+// zone switch's case order its compares (18, 19, 17 at 1c1198). An operand audit (2026-12-21: register-blind, the
+// immediates, stack offsets and symbols compared) took it from 490 to 6 differing instructions: the PS2's removal range
+// and distances (180, 100.0f, 82.5f), the convoy arm's flag, the IsRegionLoaded and bound box reads, the matrix members,
+// the Dir/DirF chain and the operand orders noted below. Still to find: the `& 1` switches' true (set ahead of the
+// switch here, which puts its 1 in the dispatch as the PS2's; the PS2 then copies it from a0 in case 0, 1c0b28) and
+// MinDistAwayFromNode's constants' registers (the PS2 makes its 1.0f before its 0.5f: $f2 and $f1, 1c1868). (The nops
 // around the speed's div.s, 1c09b4 and 1c09d0, are this code's too: objdump -d prints runs of zero words as `...`; -z
 // shows them.)
 #pragma push
@@ -933,9 +938,11 @@ void CCarCtrl::GenerateOneRandomCar()
                         else if (CarRating == CARRATING_POORFAMILY)
                             pNewVehicle->AutoPilot.CruiseSpeed = CGeneral::GetRandomNumberInRange(
                                 POORFAMILY_CRUISE_SPEED_MIN, POORFAMILY_CRUISE_SPEED_MAX);
-                        Length = CModelInfo::GetColModel(pNewVehicle->GetModelIndex()).GetBoundBox().m_vecMax.y -
-                                 CModelInfo::GetColModel(pNewVehicle->GetModelIndex()).GetBoundBox().m_vecMin.y;
-                        if (Length > LONG_CAR_LENGTH || CarRating == CARRATING_BIG)
+                        // the length tested as it is, not kept in Length (its own register, 1c15b4)
+                        if (CModelInfo::GetColModel(pNewVehicle->GetModelIndex()).GetBoundBox().m_vecMax.y -
+                                    CModelInfo::GetColModel(pNewVehicle->GetModelIndex()).GetBoundBox().m_vecMin.y >
+                                LONG_CAR_LENGTH ||
+                            CarRating == CARRATING_BIG)
                         {
                             pNewVehicle->AutoPilot.CruiseSpeed = pNewVehicle->AutoPilot.CruiseSpeed * 3 / 4;
                         }
@@ -997,9 +1004,10 @@ void CCarCtrl::GenerateOneRandomCar()
                         }
                     }
 
+                    // the box's corners through their accessors: the maximum's address taken (1c1918)
                     float MinDistAwayFromNode =
-                        (CModelInfo::GetColModel(pNewVehicle->GetModelIndex()).GetBoundBox().m_vecMax.y -
-                         CModelInfo::GetColModel(pNewVehicle->GetModelIndex()).GetBoundBox().m_vecMin.y) *
+                        (CModelInfo::GetColModel(pNewVehicle->GetModelIndex()).GetBoundBoxMax().y -
+                         CModelInfo::GetColModel(pNewVehicle->GetModelIndex()).GetBoundBoxMin().y) *
                             0.5f +
                         1.0f;
                     float NodesDist = CMaths::Sqrt((ThePaths.FindNodePointer(FromNode)->GetCoors().x -
@@ -1046,7 +1054,7 @@ void CCarCtrl::GenerateOneRandomCar()
                     }
                     pNewVehicle->AutoPilot.OldLink = RandomLink;
 
-                    if (!ThePaths.IsRegionLoaded(RandomLink))
+                    if (!ThePaths.IsRegionLoaded(pNewVehicle->AutoPilot.OldLink))  // the member (0x1c2014)
                     {
                         delete pNewVehicle;
                         return;
@@ -1064,9 +1072,9 @@ void CCarCtrl::GenerateOneRandomCar()
                         pNewVehicle->AutoPilot.InvertDirOldLink = 1;
                     }
 
-                    DirF =
+                    // one chain: Dir is copied from the assignment's result, through DirF's address (1c22bc)
+                    Dir = DirF =
                         ThePaths.FindNodePointer(ToNode)->GetCoors() - ThePaths.FindNodePointer(FromNode)->GetCoors();
-                    Dir = DirF;
                     Length = CMaths::Sqrt(Dir.x * Dir.x + Dir.y * Dir.y);
                     if (Length == 0.0f)
                     {
@@ -1078,15 +1086,16 @@ void CCarCtrl::GenerateOneRandomCar()
                         Dir.y /= Length;
                     }
                     DirF.Normalise();
-                    pNewVehicle->GetMatrix().GetForward().x = DirF.x;
-                    pNewVehicle->GetMatrix().GetForward().y = DirF.y;
-                    pNewVehicle->GetMatrix().GetForward().z = DirF.z;
-                    pNewVehicle->GetMatrix().GetRight().x = Dir.y;
-                    pNewVehicle->GetMatrix().GetRight().y = -Dir.x;
-                    pNewVehicle->GetMatrix().GetRight().z = 0.0f;
-                    pNewVehicle->GetMatrix().GetUp().x = 0.0f;
-                    pNewVehicle->GetMatrix().GetUp().y = 0.0f;
-                    pNewVehicle->GetMatrix().GetUp().z = 1.0f;
+                    // the matrix's members themselves: stored at their offsets, no axis's address (1c2358)
+                    pNewVehicle->GetMatrix().xy = DirF.x;
+                    pNewVehicle->GetMatrix().yy = DirF.y;
+                    pNewVehicle->GetMatrix().zy = DirF.z;
+                    pNewVehicle->GetMatrix().xx = Dir.y;
+                    pNewVehicle->GetMatrix().yx = -Dir.x;
+                    pNewVehicle->GetMatrix().zx = 0.0f;
+                    pNewVehicle->GetMatrix().xz = 0.0f;
+                    pNewVehicle->GetMatrix().yz = 0.0f;
+                    pNewVehicle->GetMatrix().zz = 1.0f;
 
                     float DistNewLinkToOldNode, DistNewLinkToNewNode, FractionOfLinkBetweenNodes;
                     float OurDistToOldNode, DistOldLinkToOldNode, FractionBetweenLinks;
@@ -1174,22 +1183,23 @@ void CCarCtrl::GenerateOneRandomCar()
                             DIRB_TO_FLT(ThePaths.FindLinkPointer(pNewVehicle->AutoPilot.NewLink)->DirYb) *
                                 pNewVehicle->AutoPilot.InvertDirNewLink) *
                         (1000.0f / pNewVehicle->AutoPilot.ActualSpeed);
+                    // the time first in the product, as the curve point's direction first in its own (1c33ec, 1c3528)
                     pNewVehicle->AutoPilot.TimeToLeaveLink =
                         CTimer::GetTimeInMilliseconds() -
-                        FractionBetweenLinks * pNewVehicle->AutoPilot.TimeToGetToNextLink;
+                        pNewVehicle->AutoPilot.TimeToGetToNextLink * FractionBetweenLinks;
 
                     Interp = ((float)(CTimer::GetTimeInMilliseconds() - pNewVehicle->AutoPilot.TimeToLeaveLink)) /
                              (float)pNewVehicle->AutoPilot.TimeToGetToNextLink;
                     CCurves::CalcCurvePoint(
                         CVector(ThePaths.FindLinkPointer(pNewVehicle->AutoPilot.OldLink)->GetCoorsX() +
-                                    OldLaneOffset * OldDirY,
+                                    OldDirY * OldLaneOffset,
                                 ThePaths.FindLinkPointer(pNewVehicle->AutoPilot.OldLink)->GetCoorsY() -
-                                    OldLaneOffset * OldDirX,
+                                    OldDirX * OldLaneOffset,
                                 0.0f),
                         CVector(ThePaths.FindLinkPointer(pNewVehicle->AutoPilot.NewLink)->GetCoorsX() +
-                                    NewLaneOffset * NewDirY,
+                                    NewDirY * NewLaneOffset,
                                 ThePaths.FindLinkPointer(pNewVehicle->AutoPilot.NewLink)->GetCoorsY() -
-                                    NewLaneOffset * NewDirX,
+                                    NewDirX * NewLaneOffset,
                                 0.0f),
                         CVector(OldDirX, OldDirY, 0.0f), CVector(NewDirX, NewDirY, 0.0f), Interp,
                         pNewVehicle->AutoPilot.TimeToGetToNextLink, Result, ResultSpeed);
@@ -1221,14 +1231,14 @@ void CCarCtrl::GenerateOneRandomCar()
                         if (CWorld::ProcessVerticalLine(SetCoors, CAR_GROUND_PROBE_HEIGHT, TestColPoint, TestEntity,
                                                         true, false, false, false, true, false, NULL))
                         {
-                            ClosestZ = TestColPoint.m_vecPosition.z;
+                            ClosestZ = TestColPoint.GetPosition().z;
                         }
                         if (CWorld::ProcessVerticalLine(SetCoors, -CAR_GROUND_PROBE_HEIGHT, TestColPoint, TestEntity,
                                                         true, false, false, false, true, false, NULL))
                         {
-                            if (ABS(TestColPoint.m_vecPosition.z - SetCoors.z) < ABS(ClosestZ - SetCoors.z))
+                            if (ABS(TestColPoint.GetPosition().z - SetCoors.z) < ABS(ClosestZ - SetCoors.z))
                             {
-                                ClosestZ = TestColPoint.m_vecPosition.z;
+                                ClosestZ = TestColPoint.GetPosition().z;
                             }
                         }
                     }
@@ -1311,9 +1321,10 @@ void CCarCtrl::GenerateOneRandomCar()
                     }
                     else
                     {
-                        Dist = (PlayerPos - pNewVehicle->GetPosition()).Magnitude2D();
-                        if (Dist > (CMaths::Max(pNewVehicle->ExtendedRemovalRange, CAR_REMOVAL_DIST) /
-                                    CAR_REMOVAL_DIST) * CAR_REMOVAL_DIST_SMALL &&
+                        // no Dist here: this distance has a register of its own ($f3, 1c4064), not the on-screen one's
+                        if ((PlayerPos - pNewVehicle->GetPosition()).Magnitude2D() >
+                                (CMaths::Max(pNewVehicle->ExtendedRemovalRange, CAR_REMOVAL_DIST) / CAR_REMOVAL_DIST) *
+                                    CAR_REMOVAL_DIST_SMALL &&
                             !bTopDown)
                         {
                             delete pNewVehicle;
@@ -1424,10 +1435,13 @@ void CCarCtrl::GenerateOneRandomCar()
                                     !gbLARiots && CGeneral::GetRandomNumberInRange(0, CONVOY_CHANCE) == 0 &&
                                     CreateConvoy(pNewVehicle, CarRating))
                                 {
+                                    // a convoy's leader is no mad driver: the flag is cleared (in the call's delay
+                                    // slot, 1c4614) and tested again (1c4618)
+                                    bMadDriver = false;
                                     SetUpDriverAndPassengersForVehicle(pNewVehicle, CarRating, 1, true, false,
                                                                        CAR_PASSENGERS_NO_LIMIT);
                                 }
-                                else
+                                if (bMadDriver)
                                 {
                                     SetUpDriverAndPassengersForVehicle(pNewVehicle, CarRating, 1, true, false,
                                                                        CAR_PASSENGERS_NO_LIMIT);
