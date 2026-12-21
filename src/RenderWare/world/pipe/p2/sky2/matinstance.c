@@ -571,12 +571,15 @@ RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
  * goes onto the second. The offset's two words per batch are a shift (0x0038F1D0): fold would move a `* 2` onto the
  * breakouts. A cluster the instance callback fills sets its reverse last, so the store whose address dies goes first
  * in sched1 and the three stores keep the game's order (0x0038F3D0).
- * Not matched yet (#1494): near-miss, the same flow (opcodes 388 of 400 in sequence; 403 instructions). Left: register
- * allocation: the game keeps ps2AllPipeData in $t9 and batchesPerTag in $t1 and has a copy of numBatches in $s2
- * (0x0038EF70) for the totally opaque layout, where this needs one callee-saved register more; in the opaque cases the
- * game's skip, batchQW and dataoffset take $a0-$a2, where here a lower-priority neighbour's merged preference for
- * $a0/$a1 (`tools/gcc-regalloc.py`) sends skip to $t2, and the game's XYZ and normal cases keep skip * (numBatches - 1)
- * in $s2 (0x0038F25C), as if it were a global pseudo. */
+ * The fast-morph tail takes the last batch's sizes into lastQW (declared for it), and its first batchQW is built in two
+ * steps: with the one-line form, the batchSize * 3 + 3 temporaries of the CL_XYZ case and of this tail prefer $a0/$a1
+ * (global.c's set_preference through the products' first operands), which sends skip (a sign-extended halfword) off $a0
+ * and the caller-saved registers run out: ps2AllPipeData took $s0 in place of the game's $t9 and the frame was 0x70 to
+ * the game's 0x60. TODO(#1568): the two-step batchQW is steering, not from RenderWare's source.
+ * Not matched yet (#1494): near-miss, the same flow and the game's frame (400 instructions, 179 lines differ;
+ * gcc-regalloc --game: 31 of 45 global pseudos). Left: register allocation: the game's CL_XYZ case keeps skip, batchQW
+ * and dataoffset in $a0-$a2 (0x0038F240) where a lower-priority temporary's $a1 preference still moves skip to $a2,
+ * fieldRec and format swap $t2/$t3, and skip * (numBatches - 1) is in $s2 (0x0038F25C), as if it were a global pseudo. */
 RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyFieldRec *fieldRec,
                        RwInt32 *batchSizeOut, RwInt32 *batchesPerTagOut, RwInt32 *numBatchesOut)
 {
@@ -796,16 +799,19 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
 
         if (ps2AllPipeData->fastMorphing)
         {
-            batchQW = (batchSize * 3 + 3) >> 2;
+            batchQW = batchSize * 3;
+            batchQW = (batchQW + 3) >> 2;
             fieldRec[CL_MAXCL].reverse = reverse;
             offset = fieldRec[CL_MAXCL].morphDataoffset + fieldRec[CL_MAXCL].morphSkip * (numBatches - 1) + batchQW + 1;
-            reverse += batchQW - ((lastBatchVerts * 3 + 3) >> 2);
+            lastQW = (lastBatchVerts * 3 + 3) >> 2;
+            reverse += batchQW - lastQW;
 
             batchQW = (batchSize * 3 + 15) >> 4;
             fieldRec[CL_MAXCL + 1].reverse = reverse;
             offset = fieldRec[CL_MAXCL + 1].morphDataoffset + fieldRec[CL_MAXCL + 1].morphSkip * (numBatches - 1) +
                      batchQW + 1;
-            reverse += batchQW - ((lastBatchVerts * 3 + 15) >> 4);
+            lastQW = (lastBatchVerts * 3 + 15) >> 4;
+            reverse += batchQW - lastQW;
         }
 
         size += offset - reverse;
