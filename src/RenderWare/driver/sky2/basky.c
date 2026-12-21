@@ -1563,8 +1563,10 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * level's base block and buffer width (MIPTBP), the texel offset of the levels that share a buffer with the one before,
  * the palette's block and the texture's size in words. Levels too small for a page are packed beside or below the
  * last one, or in the space left beside earlier ones.
- * TODO(#1121): draft, the same flow (368/1215 in place, opcodes 1152 in sequence; 1223 instructions, with the unit's
- * -fmove-all-movables, which gives the frame's size and its first 368 instructions). Left: register allocation
+ * The palette's block goes through block, as each level's does (the game's clut cases end in their own xori into
+ * $v0, the default copies clutBlock, 0x00353518).
+ * TODO(#1121): draft, the same flow (338/1215 in place; 1230 instructions, with the unit's
+ * -fmove-all-movables, which gives the frame's size). Left: register allocation
  * (the level count in $t4, the level index's byte offset in $fp, the first loop's free-slot count in $fp and the
  * free-space column pointer and (u_long)(pageWidth >> 6) on the stack, other spill slots), so the narrow
  * level's "beside" block (0x003526CC) is merged whole with the small level's instead of sharing its tail, and the
@@ -1903,34 +1905,35 @@ void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u
     case SCE_GS_PSMT8H:
     case SCE_GS_PSMT4HL:
     case SCE_GS_PSMT4HH:
-        clutBlock = SKYBLOCKPSMCT32(clutBlock);
+        block = SKYBLOCKPSMCT32(clutBlock);
         break;
     case SCE_GS_PSMCT16:
-        clutBlock = SKYBLOCKPSMCT16(clutBlock);
+        block = SKYBLOCKPSMCT16(clutBlock);
         break;
     case SCE_GS_PSMCT16S:
-        clutBlock = SKYBLOCKPSMCT16S(clutBlock);
+        block = SKYBLOCKPSMCT16S(clutBlock);
         break;
     case SCE_GS_PSMT8:
-        clutBlock = SKYBLOCKPSMCT32(clutBlock);
+        block = SKYBLOCKPSMCT32(clutBlock);
         break;
     case SCE_GS_PSMT4:
-        clutBlock = SKYBLOCKPSMCT16(clutBlock);
+        block = SKYBLOCKPSMCT16(clutBlock);
         break;
     case SCE_GS_PSMZ32:
     case SCE_GS_PSMZ24:
-        clutBlock = SKYBLOCKPSMCT32(clutBlock) ^ 0x18;
+        block = SKYBLOCKPSMCT32(clutBlock) ^ 0x18;
         break;
     case SCE_GS_PSMZ16:
-        clutBlock = SKYBLOCKPSMCT16(clutBlock) ^ 0x18;
+        block = SKYBLOCKPSMCT16(clutBlock) ^ 0x18;
         break;
     case SCE_GS_PSMZ16S:
-        clutBlock = SKYBLOCKPSMCT16S(clutBlock) ^ 0x18;
+        block = SKYBLOCKPSMCT16S(clutBlock) ^ 0x18;
         break;
     default:
+        block = clutBlock;
         break;
     }
-    *clut = clutBlock;
+    *clut = block;
 
     /* The texture's size in words */
     *size = (levelBase[numLevels - 1] + (tbw[numLevels - 1] << 6) / blockWidth *
