@@ -2168,9 +2168,14 @@ void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, in
 // into the depth buffer at half size and scaled back over itself, then strips of it, dropping at random speeds and
 // swaying sideways, are blended in from the sides inwards, each fainter than the last, and the screen is faded by
 // shade. Not matched yet
-// (174 of 1008 instructions differ, 2026-12-21; from 217 with the strips counted by drop, and from 1263 with the copy
-// of shade, numDrops and the columns' count worked out where the game has them, and the first TEX0 reading the depth
-// buffer's base pointer, as the game's does at 0x0051B5C4): from the entry block on most values are in other registers. In the last colouring sweep the game pops
+// (198 of 1008 instructions differ, 2026-12-21, but every operation is the game's (tools/semantic-audit.py: only two
+// alignment nops short, 1006 instructions: the game pads the shift's else arm and the rows' test, 0x0051C03C and
+// 0x0051C174, which have no p2alignl here); 174 with a row counter of its own, 217 before the strips were counted by
+// drop, and 1263 before the copy of shade, numDrops and the columns' count were worked out where the game has them and
+// the first TEX0 read the depth buffer's base pointer, as the game's does at 0x0051B5C4). From the entry block on most
+// values are in other registers. halfWidth takes s1 where the game has t9: with row strength-reduced from y it has
+// fewer neighbours, is simplified (sweep 70) and coloured early, where the row counter left it to be pushed
+// optimistically and coloured late, into t9. In the last colouring sweep the game pops
 // the drops' counter and offset (s0, s1), packet, fadeShade and shade (s2-s4), with numDrops and the UV(8, 8)
 // constant pushed before them (s5, s6); here fadeShade is pushed optimistically and numDrops stays in the last sweep
 static RwInt32 *gpFogOverrideStripY;  // real name unknown: each strip's drop, counting down from 72
@@ -2316,15 +2321,15 @@ void RenderFogOverride(RwInt32 shade)
         shade = MIN(MAX(64, shade - 48), 255);
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(4, 0, 1, 0, 1, 0, 1, 0, 0));
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(0, 2, 2, 0, shade >> 1));
-        RwInt32 row = 0;
         for (RwInt32 y = 0; y < DEFAULT_SCREEN_HEIGHT; y += 72)
         {
+            // the strip's row: y / 72, strength-reduced into the counter the game starts in the preheader (0x0051C338)
+            RwInt32 row = y / 72;
             RwInt32 shift;
             if ((row & 1) == 0)
                 shift = -gfFogOverrideShift;
             else
                 shift = (row & 1) * gfFogOverrideShift;
-            row++;
             APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(100, 100, 100, shade, 0));
             APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(x * 16 + 8, (y + gpFogOverrideStripY[drop]) * 16 + 8));
             APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2,
