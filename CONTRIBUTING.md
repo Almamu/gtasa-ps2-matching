@@ -225,8 +225,8 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   Stats.cpp). Every label left after the IR optimiser gets one, whatever its predecessors or position: an else arm, an
   if's join, a loop's test or body, a `goto` target, an inlined function's return label. Targets the back end makes
   for an expression (`?:`, `&&`/`||`, MIN/MAX) get none. The assembler pads only a label at 4 mod 8, so such a nop comes
-  and goes with the length of the code before it: ProcessVerticalLine's nop at 122eb4 is its if's join, which our
-  shorter cut puts at 0 mod 8 (and ProcessLineOfSight's, the other way round).
+  and goes with the length of the code before it: ProcessVerticalLine's nop at 122eb4 is its if's join, which a cut
+  three instructions shorter put at 0 mod 8 (and ProcessLineOfSight's, the other way round).
 - **The IR optimiser turns `if (c) v = a; else v = b;` into `v = c ? a : b`** (RebuildCondExpressions, 0x5358f0 ->
   0x5348b0, in IRO_RegenerateExpressions; from `-O1` on and with an asm volatile in the function too), and with it its
   else and join labels go, so the else arm loses its padding (RenderFogOverride, 0x0051C040). The same happens to the
@@ -633,18 +633,25 @@ references took 16-byte homes, its `bool` one byte). So:
 - **Which saved register a value gets** follows the same numbering (rule 2 of *Metrowerks register allocation*): in
   ProcessColModels pSphere is declared after `int32 i, j;` because the game gives it `$s1` above j's `$s2`.
 
-**Forwarding a store to a load** (LocalCSE.c, FUN_004bdab0 per block; loads in FUN_004bd630, the forwarding test in
-FUN_004bd5e0 and FUN_004b0710): within a basic block, a load from memory is replaced by the register a store put
-there only if that store is **the most recent store of all**: any store in between ends it, to another member (a
-store to `t.z` ends the forwarding of `t.x`), to another local or a global (`a.z = p[2]; G = 1.0f; ... a.z` reloads
-a.z, as does `b[0] = q[0];` in between), and so does a call. So of a temporary written x, y, z and read back, only
-z's load goes, and of an inline's structure copied out z, y, x (see the scheduling section) only x's: `out =
-Neg(V(p[0], p[1], p[2]));` reloads the temporaries' other members from the stack; of two temporaries written one
-after the other only the second's last member goes. The pass runs before allocation, in the generation order, and
-again after it (FUN_00436b50), in the first schedule's order, where a load it forwards becomes a `mov.s` (in ours'
-cut of CCollision::ProcessVerticalLine the difference's y, loaded in the generation order, ends up a `mov.s`). **The
-function's first block isn't processed at all** (a block with no predecessors): the same statement as the first thing
-in a function keeps every load, after a call or inside an `if` it loses one per temporary.
+**Forwarding a store to a load** is two passes (traced under gdb, 2026-12-22). The local CSE (LocalCSE.c, FUN_004bdab0
+per block, continued into each successor that has a single predecessor; loads in FUN_004bd630) merges loads of the same
+location and forwards a store's register to a later load only for doublewords and quadwords (FUN_004b0710: `sd` -> `ld`,
+and `sq` -> `lq`), never a `swc1` or a `sw`. Floats go through the **peephole pass** (FUN_004be0d0, run on the code
+generation order after the first local CSE, at 0x436d2d, and again after allocation, at 0x436efa, on the first
+schedule's order; per-opcode handlers registered by FUN_00515ff0, walked from each block's last instruction up, repeated
+while anything changes; blocks flagged 0x80/0x100 are skipped): FUN_005153c0 turns a load into a copy (`fcopy`, later
+coalesced or a `mov.s`) only when **the instruction just before it** is a store of the same width (`swc1`/`lwc1`,
+`sdc1`/`ldc1`, `sd`/`ld`, `sq`/`lq`, FUN_005152f0) to the same base register and offset. So anything in between, a store
+to another member (of a temporary written x, y, z only z's load goes, of an inline's structure copied out z, y, x only
+x's) or to another variable, a call, a load or a leftover address computation, keeps the load; and since an inline's
+arguments are generated right to left, the operand an operator reads first (the left one, `v1.z` of `CVector(v1.x -
+v2.x, ...)`) is usually the temporary built just before, whose last store it then forwards.
+CCollision::ProcessLineOfSight/ProcessVerticalLine read every component back because their line is two CVuVectors:
+converting an array element to `const CVector &` puts the binding's `la` between the copy and the operator (a CColLine
+member cast to `RwV3d &` doesn't, and its z is forwarded). In the second peephole a load the first schedule left right
+after its store goes too, as a `mov.s` once the second schedule has moved them apart. Seen before this was traced and
+not yet explained: the same statement as the first thing in a function keeps every load, after a call or inside an `if`
+it loses one per temporary.
 
 **Blocks the local CSE skips.** FUN_004bdab0 does nothing to a block whose flags have 0x80 or 0x100: no forwarding, no
 common loads, no merged reloads, and the zero-extension `andi` after an `lhu` stays. The 0x80 is the asm state's
@@ -657,12 +664,8 @@ has its first vertex's asm ahead of its `.set noreorder`, and after TransformPoi
 reloads the spilled aTriangleIndicesB for each index (1246f4) and A's triangles keep their `andi`s (126408), where
 after a `.set reorder` the same macro's block keeps its CSE (124800).
 
-So where the game reloads a member ours takes from a register, look for a store or a call between the two in the
-game's source, for the code being in the entry block there, or for an asm in its block. The line cuts of
-CCollision::ProcessLineOfSight and ProcessVerticalLine (0x12226c, 0x122dc8) aren't a skipped block: the game's has
-CSE (the start's members loaded once for both its copies) but reloads the last-written member of the end's copy and of
-the second start copy, so in its generation order another store follows each copy before the subtraction and the sum
-read them. Not found yet: named copies, `+=`, `*=`, the sum reversed and the constructor form don't give it.
+So where the game reloads a member ours takes from a register, look at what the game generates just before the load:
+another store, a call, an address (an array element or a pointer where ours has a named object), or an asm in its block.
 
 ## ee-gcc 2.95 register allocation and scheduling
 
