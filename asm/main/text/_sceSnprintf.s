@@ -382,7 +382,7 @@ glabel _sceSnprintf
   .L0053DB70:
     /* 43DCF0 0053DB70 2D200002 */  daddu      $a0, $s0, $zero
     /* 43DCF4 0053DB74 0A000524 */  addiu      $a1, $zero, 0xA
-    /* 43DCF8 0053DB78 CEC1140C */  jal        func_00530738
+    /* 43DCF8 0053DB78 CEC1140C */  jal        __umoddi3
     /* 43DCFC 0053DB7C 7000A87F */   sq        $t0, 0x70($sp)
     /* 43DD00 0053DB80 30004264 */  daddiu     $v0, $v0, 0x30
     /* 43DD04 0053DB84 2D200002 */  daddu      $a0, $s0, $zero

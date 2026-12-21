@@ -22,11 +22,11 @@ glabel dpmul
     /* 43194C 005317CC 9800B5FF */  sd         $s5, 0x98($sp)
     /* 431950 005317D0 A000B6FF */  sd         $s6, 0xA0($sp)
     /* 431954 005317D4 A800BFFF */  sd         $ra, 0xA8($sp)
-    /* 431958 005317D8 F2C4140C */  jal        func_005313C8
+    /* 431958 005317D8 F2C4140C */  jal        __unpack_d
     /* 43195C 005317DC 2D28A003 */   daddu     $a1, $sp, $zero
     /* 431960 005317E0 2000B027 */  addiu      $s0, $sp, 0x20
     /* 431964 005317E4 6800A427 */  addiu      $a0, $sp, 0x68
-    /* 431968 005317E8 F2C4140C */  jal        func_005313C8
+    /* 431968 005317E8 F2C4140C */  jal        __unpack_d
     /* 43196C 005317EC 2D280002 */   daddu     $a1, $s0, $zero
     /* 431970 005317F0 0000A48F */  lw         $a0, 0x0($sp)
     /* 431974 005317F4 0200822C */  sltiu      $v0, $a0, 0x2
@@ -172,7 +172,7 @@ glabel dpmul
     /* 431B74 005319F4 4000A2AF */  sw         $v0, 0x40($sp)
     /* 431B78 005319F8 4000A427 */  addiu      $a0, $sp, 0x40
   .L005319FC:
-    /* 431B7C 005319FC BCC4140C */  jal        func_005312F0
+    /* 431B7C 005319FC BCC4140C */  jal        __pack_d
     /* 431B80 00531A00 00000000 */   nop
     /* 431B84 00531A04 7000B0DF */  ld         $s0, 0x70($sp)
     /* 431B88 00531A08 7800B1DF */  ld         $s1, 0x78($sp)

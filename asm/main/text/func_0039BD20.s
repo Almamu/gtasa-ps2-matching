@@ -15,7 +15,7 @@ glabel _d_utod
     /* 29BEA8 0039BD28 3E200400 */  dsrl32     $a0, $a0, 0
     /* 29BEAC 0039BD2C 06008018 */  blez       $a0, .L0039BD48
     /* 29BEB0 0039BD30 0000BFFF */   sd        $ra, 0x0($sp)
-    /* 29BEB4 0039BD34 28C3140C */  jal        func_00530CA0
+    /* 29BEB4 0039BD34 28C3140C */  jal        __floatdidf
     /* 29BEB8 0039BD38 00000000 */   nop
     /* 29BEBC 0039BD3C 0A000010 */  b          .L0039BD68
     /* 29BEC0 0039BD40 00000000 */   nop
@@ -23,10 +23,10 @@ glabel _d_utod
   .L0039BD48:
     /* 29BEC8 0039BD48 7A180400 */  dsrl       $v1, $a0, 1
     /* 29BECC 0039BD4C 01008230 */  andi       $v0, $a0, 0x1
-    /* 29BED0 0039BD50 28C3140C */  jal        func_00530CA0
+    /* 29BED0 0039BD50 28C3140C */  jal        __floatdidf
     /* 29BED4 0039BD54 25206200 */   or        $a0, $v1, $v0
     /* 29BED8 0039BD58 2D204000 */  daddu      $a0, $v0, $zero
-    /* 29BEDC 0039BD5C BAC5140C */  jal        func_005316E8
+    /* 29BEDC 0039BD5C BAC5140C */  jal        dpadd
     /* 29BEE0 0039BD60 2D284000 */   daddu     $a1, $v0, $zero
     /* 29BEE4 0039BD64 00000000 */  nop
   .L0039BD68:

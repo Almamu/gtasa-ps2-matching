@@ -2139,3 +2139,30 @@ gDefaultSkinAtomicPipeline = 0x0066C42C; // (invented name)
 // float to unsigned conversion that uses it (fp-bit's float_to_usi: 0 for zero or a negative value, -1 past 2^32)
 __unpack_f = 0x005311A0; // type:func
 fptoui = 0x00531270; // type:func
+
+// The rest of libgcc's helpers between __udivdi3 and scePadInit, by libgcc_common.ilb's export names (fp-bit.c's
+// double ops are dp*, its conversions *to*). __umoddi3 is __udivdi3's twin (__udivmoddi4 inlined). The float side:
+// __pack_f and __make_fp (a class, sign, exponent and fraction packed). The double side: __pack_d, __unpack_d, the
+// static _fpadd_parts (both operands unpacked, aligned and added) behind dpadd and dpsub (the second sign flipped),
+// __fpcmp_parts_d behind dpcmp, litodp (int to double), dptoli (to int: the int limits past 2^31, negated for a
+// negative sign), dptoul (to unsigned: 0 for a negative value, -1 past 2^32) and __make_dp. libgcc2.c's long long
+// conversions built on them: __floatdidf (the high word's litodp times 2^16 twice, plus the low word's),
+// __fixunsdfdi (0 below 0, the high word from a / 2^32 by dptoul, the rest from the remainder) and __fixdfdi (its
+// signed wrapper, through dpcmp and dpsub).
+__umoddi3 = 0x00530738; // type:func
+__floatdidf = 0x00530CA0; // type:func
+__fixunsdfdi = 0x00530E30; // type:func
+__fixdfdi = 0x00530F48; // type:func
+__pack_f = 0x005310E8; // type:func
+__make_fp = 0x00531200; // type:func
+__pack_d = 0x005312F0; // type:func
+__unpack_d = 0x005313C8; // type:func
+_fpadd_parts = 0x00531488; // type:func
+dpadd = 0x005316E8; // type:func
+dpsub = 0x00531740; // type:func
+__fpcmp_parts_d = 0x00531B70; // type:func
+dpcmp = 0x00531C90; // type:func
+litodp = 0x00531CE0; // type:func
+dptoli = 0x00531D98; // type:func
+__make_dp = 0x00531E38; // type:func
+dptoul = 0x00531EC0; // type:func

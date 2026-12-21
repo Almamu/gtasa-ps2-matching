@@ -34,7 +34,7 @@ glabel sin
     /* 43AC28 0053AAA8 2A104600 */  slt        $v0, $v0, $a2
     /* 43AC2C 0053AAAC 06004010 */  beqz       $v0, .L0053AAC8
     /* 43AC30 0053AAB0 00000000 */   nop
-    /* 43AC34 0053AAB4 D0C5140C */  jal        func_00531740
+    /* 43AC34 0053AAB4 D0C5140C */  jal        dpsub
     /* 43AC38 0053AAB8 00000000 */   nop
     /* 43AC3C 0053AABC 31000010 */  b          .L0053AB84
     /* 43AC40 0053AAC0 1000BFDF */   ld        $ra, 0x10($sp)
@@ -78,7 +78,7 @@ glabel sin
     /* 43ACC4 0053AB44 01000624 */   addiu     $a2, $zero, 0x1
     /* 43ACC8 0053AB48 2D200000 */  daddu      $a0, $zero, $zero
     /* 43ACCC 0053AB4C 2D284000 */  daddu      $a1, $v0, $zero
-    /* 43ACD0 0053AB50 D0C5140C */  jal        func_00531740
+    /* 43ACD0 0053AB50 D0C5140C */  jal        dpsub
     /* 43ACD4 0053AB54 00000000 */   nop
     /* 43ACD8 0053AB58 0A000010 */  b          .L0053AB84
     /* 43ACDC 0053AB5C 1000BFDF */   ld        $ra, 0x10($sp)
@@ -89,7 +89,7 @@ glabel sin
     /* 43ACEC 0053AB6C 00000000 */   nop
     /* 43ACF0 0053AB70 2D200000 */  daddu      $a0, $zero, $zero
     /* 43ACF4 0053AB74 2D284000 */  daddu      $a1, $v0, $zero
-    /* 43ACF8 0053AB78 D0C5140C */  jal        func_00531740
+    /* 43ACF8 0053AB78 D0C5140C */  jal        dpsub
     /* 43ACFC 0053AB7C 00000000 */   nop
     /* 43AD00 0053AB80 1000BFDF */  ld         $ra, 0x10($sp)
   .L0053AB84:

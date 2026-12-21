@@ -835,7 +835,7 @@ glabel func_003522D8
     /* 253064 00352EE4 06BD140C */  jal        __muldi3
     /* 253068 00352EE8 8001AF7F */   sq        $t7, 0x180($sp)
     /* 25306C 00352EEC 2D204000 */  daddu      $a0, $v0, $zero
-    /* 253070 00352EF0 CEC1140C */  jal        func_00530738
+    /* 253070 00352EF0 CEC1140C */  jal        __umoddi3
     /* 253074 00352EF4 2D282002 */   daddu     $a1, $s1, $zero
     /* 253078 00352EF8 3C800200 */  dsll32     $s0, $v0, 0
     /* 25307C 00352EFC 3F801000 */  dsra32     $s0, $s0, 0

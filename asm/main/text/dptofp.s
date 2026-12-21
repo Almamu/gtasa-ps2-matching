@@ -14,7 +14,7 @@ glabel dptofp
     /* 431FEC 00531E6C 2000A4FF */  sd         $a0, 0x20($sp)
     /* 431FF0 00531E70 2000A427 */  addiu      $a0, $sp, 0x20
     /* 431FF4 00531E74 3000BFFF */  sd         $ra, 0x30($sp)
-    /* 431FF8 00531E78 F2C4140C */  jal        func_005313C8
+    /* 431FF8 00531E78 F2C4140C */  jal        __unpack_d
     /* 431FFC 00531E7C 2D28A003 */   daddu     $a1, $sp, $zero
     /* 432000 00531E80 FF3F053C */  lui        $a1, (0x3FFFFFFF >> 16)
     /* 432004 00531E84 FFFFA534 */  ori        $a1, $a1, (0x3FFFFFFF & 0xFFFF)
@@ -26,7 +26,7 @@ glabel dptofp
     /* 43201C 00531E9C 01006734 */  ori        $a3, $v1, 0x1
     /* 432020 00531EA0 0800A68F */  lw         $a2, 0x8($sp)
     /* 432024 00531EA4 0400A58F */  lw         $a1, 0x4($sp)
-    /* 432028 00531EA8 80C4140C */  jal        func_00531200
+    /* 432028 00531EA8 80C4140C */  jal        __make_fp
     /* 43202C 00531EAC 0A386200 */   movz      $a3, $v1, $v0
     /* 432030 00531EB0 3000BFDF */  ld         $ra, 0x30($sp)
     /* 432034 00531EB4 0800E003 */  jr         $ra

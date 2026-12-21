@@ -16,11 +16,11 @@ glabel dpdiv
     /* 431BBC 00531A3C 4800A5FF */  sd         $a1, 0x48($sp)
     /* 431BC0 00531A40 5000B0FF */  sd         $s0, 0x50($sp)
     /* 431BC4 00531A44 5800BFFF */  sd         $ra, 0x58($sp)
-    /* 431BC8 00531A48 F2C4140C */  jal        func_005313C8
+    /* 431BC8 00531A48 F2C4140C */  jal        __unpack_d
     /* 431BCC 00531A4C 2D28A003 */   daddu     $a1, $sp, $zero
     /* 431BD0 00531A50 2000B027 */  addiu      $s0, $sp, 0x20
     /* 431BD4 00531A54 4800A427 */  addiu      $a0, $sp, 0x48
-    /* 431BD8 00531A58 F2C4140C */  jal        func_005313C8
+    /* 431BD8 00531A58 F2C4140C */  jal        __unpack_d
     /* 431BDC 00531A5C 2D280002 */   daddu     $a1, $s0, $zero
     /* 431BE0 00531A60 0000A68F */  lw         $a2, 0x0($sp)
     /* 431BE4 00531A64 2D40A003 */  daddu      $t0, $sp, $zero
@@ -92,7 +92,7 @@ glabel dpdiv
     /* 431CD0 00531B50 100007FD */  sd         $a3, 0x10($t0)
     /* 431CD4 00531B54 2D200001 */  daddu      $a0, $t0, $zero
   .L00531B58:
-    /* 431CD8 00531B58 BCC4140C */  jal        func_005312F0
+    /* 431CD8 00531B58 BCC4140C */  jal        __pack_d
     /* 431CDC 00531B5C 00000000 */   nop
     /* 431CE0 00531B60 5000B0DF */  ld         $s0, 0x50($sp)
     /* 431CE4 00531B64 5800BFDF */  ld         $ra, 0x58($sp)

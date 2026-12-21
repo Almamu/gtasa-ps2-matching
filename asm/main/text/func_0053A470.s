@@ -34,7 +34,7 @@ glabel cos
     /* 43A640 0053A4C0 2A104600 */  slt        $v0, $v0, $a2
     /* 43A644 0053A4C4 06004010 */  beqz       $v0, .L0053A4E0
     /* 43A648 0053A4C8 00000000 */   nop
-    /* 43A64C 0053A4CC D0C5140C */  jal        func_00531740
+    /* 43A64C 0053A4CC D0C5140C */  jal        dpsub
     /* 43A650 0053A4D0 00000000 */   nop
     /* 43A654 0053A4D4 2D000010 */  b          .L0053A58C
     /* 43A658 0053A4D8 1000BFDF */   ld        $ra, 0x10($sp)
@@ -79,7 +79,7 @@ glabel cos
   .L0053A560:
     /* 43A6E0 0053A560 2D200000 */  daddu      $a0, $zero, $zero
     /* 43A6E4 0053A564 2D284000 */  daddu      $a1, $v0, $zero
-    /* 43A6E8 0053A568 D0C5140C */  jal        func_00531740
+    /* 43A6E8 0053A568 D0C5140C */  jal        dpsub
     /* 43A6EC 0053A56C 00000000 */   nop
     /* 43A6F0 0053A570 06000010 */  b          .L0053A58C
     /* 43A6F4 0053A574 1000BFDF */   ld        $ra, 0x10($sp)

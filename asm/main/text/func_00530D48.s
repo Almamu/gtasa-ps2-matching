@@ -32,7 +32,7 @@ glabel __floatdisf
     /* 430F10 00530D90 E0811034 */  ori        $s0, $zero, 0x81E0
     /* 430F14 00530D94 FC831000 */  dsll32     $s0, $s0, 15
     /* 430F18 00530D98 3F201100 */  dsra32     $a0, $s1, 0
-    /* 430F1C 00530D9C 38C7140C */  jal        func_00531CE0
+    /* 430F1C 00530D9C 38C7140C */  jal        litodp
     /* 430F20 00530DA0 00000000 */   nop
     /* 430F24 00530DA4 2D204000 */  daddu      $a0, $v0, $zero
     /* 430F28 00530DA8 2D280002 */  daddu      $a1, $s0, $zero
@@ -47,19 +47,19 @@ glabel __floatdisf
     /* 430F4C 00530DCC 3C801000 */  dsll32     $s0, $s0, 0
     /* 430F50 00530DD0 3F801000 */  dsra32     $s0, $s0, 0
     /* 430F54 00530DD4 2D904000 */  daddu      $s2, $v0, $zero
-    /* 430F58 00530DD8 38C7140C */  jal        func_00531CE0
+    /* 430F58 00530DD8 38C7140C */  jal        litodp
     /* 430F5C 00530DDC 2D200002 */   daddu     $a0, $s0, $zero
     /* 430F60 00530DE0 E0830534 */  ori        $a1, $zero, 0x83E0
     /* 430F64 00530DE4 FC2B0500 */  dsll32     $a1, $a1, 15
     /* 430F68 00530DE8 04000106 */  bgez       $s0, .L00530DFC
     /* 430F6C 00530DEC 00000000 */   nop
     /* 430F70 00530DF0 2D204000 */  daddu      $a0, $v0, $zero
-    /* 430F74 00530DF4 BAC5140C */  jal        func_005316E8
+    /* 430F74 00530DF4 BAC5140C */  jal        dpadd
     /* 430F78 00530DF8 00000000 */   nop
   .L00530DFC:
     /* 430F7C 00530DFC 2D284000 */  daddu      $a1, $v0, $zero
     /* 430F80 00530E00 2D204002 */  daddu      $a0, $s2, $zero
-    /* 430F84 00530E04 BAC5140C */  jal        func_005316E8
+    /* 430F84 00530E04 BAC5140C */  jal        dpadd
     /* 430F88 00530E08 00000000 */   nop
     /* 430F8C 00530E0C 2D204000 */  daddu      $a0, $v0, $zero
     /* 430F90 00530E10 9AC7140C */  jal        dptofp

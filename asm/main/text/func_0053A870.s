@@ -58,7 +58,7 @@ glabel func_0053A870
     /* 43AAA0 0053A920 21187000 */   addu      $v1, $v1, $s0
     /* 43AAA4 0053A924 2D20C000 */  daddu      $a0, $a2, $zero
     /* 43AAA8 0053A928 2D288000 */  daddu      $a1, $a0, $zero
-    /* 43AAAC 0053A92C BAC5140C */  jal        func_005316E8
+    /* 43AAAC 0053A92C BAC5140C */  jal        dpadd
     /* 43AAB0 0053A930 00000000 */   nop
     /* 43AAB4 0053A934 43000010 */  b          .L0053AA44
     /* 43AAB8 0053A938 0000B0DF */   ld        $s0, 0x0($sp)
