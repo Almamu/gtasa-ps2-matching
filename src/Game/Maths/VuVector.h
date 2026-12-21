@@ -14,6 +14,13 @@ public:
     float w;
 
     CVuVector() {}
+    // re3's has it too; COccluder::ProcessOneOccluder builds its centre with it (0x3B1CF8)
+    CVuVector(float x, float y, float z)
+    {
+        this->x = x;
+        this->y = y;
+        this->z = z;
+    }
     explicit CVuVector(const CVector &v);
     CVuVector(const RwV3d &v);
     CVuVector &operator=(const CVuVector &v);
