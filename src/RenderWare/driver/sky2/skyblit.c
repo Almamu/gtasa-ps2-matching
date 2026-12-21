@@ -898,8 +898,10 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 
 // RwRasterRenderScaled: draws a raster stretched to a rectangle, alpha blended; system-memory destinations step
 // through the source with Bresenham-style error terms.
-// A 4-bit source's column is unsigned (srl, 0x0035EE58), the even pixel's index tested first.
-// TODO(#1269): near-miss (1410 of the original's 1432 instructions, the same cases, loops and blends). Left: register
+// A 4-bit source's column is unsigned (srl, 0x0035EE58), the even pixel's index tested first. The 4-bit 8888-palette
+// blend onto a 1555 destination is written once per nibble: the game has the opaque arm twice and the blend once,
+// cross-jumped (0x0035F8B4-0x0035F970).
+// TODO(#1269): near-miss (1430 of the original's 1432 instructions, the same cases, loops and blends). Left: register
 // allocation (the original spills the raster to the stack, here $fp holds it, so the blends' stores aren't
 // cross-jumped into one tail), the shared `return FALSE` block as in _rwSkyRasterRender.
 RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
@@ -1428,11 +1430,18 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                         rowError += srcH;
                         while (x--)
                         {
-                            const RwUInt8 index =
-                                !(srcX & 1) ? (srcRow[srcX >> 1] & 0xF) : (srcRow[srcX >> 1] >> 4);
-                            const RwUInt32 pixel = palette[index];
+                            if (!(srcX & 1))
+                            {
+                                const RwUInt32 pixel = palette[srcRow[srcX >> 1] & 0xF];
 
-                            SKYBLEND8888TO1555(dst, pixel);
+                                SKYBLEND8888TO1555(dst, pixel);
+                            }
+                            else
+                            {
+                                const RwUInt32 pixel = palette[srcRow[srcX >> 1] >> 4];
+
+                                SKYBLEND8888TO1555(dst, pixel);
+                            }
                             dst++;
                             colError += srcW;
                             while (colError > 0)
