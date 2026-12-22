@@ -1583,7 +1583,11 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * free-space column pointer and (u_long)(pageWidth >> 6) on the stack, other spill slots), so the narrow
  * level's "beside" block (0x003526CC) is merged whole with the small level's instead of sharing its tail, and the
  * swizzle cases cross-jump differently; the level placed below the last adds its height under a movn on blockHeight
- * (0x00352AC8). */
+ * (0x00352AC8).
+ * The buffer width and base are a block's own around the offsets loop: the game's spill slots (pseudo order) put
+ * them after the first loop's hoisted array addresses and pageWidth >> 6 (0xEC-0xF8, then 0x100 and 0x110), which
+ * function-scope variables, numbered before any code, can't give. Left in the slots: the hoisted &levelBase (the
+ * game's 0x120, right after them; ours 0x150) and one more spill here (0x140, stored at 0x003529C4). */
 void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u_long *tbw, RwUInt32 *offsets,
                    RwUInt32 *size, RwUInt32 *clut)
 {
@@ -1596,7 +1600,6 @@ void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u
     RwUInt32 freeBase[8];
     RwInt32 numLevels, numFree, i;
     RwUInt32 xOffset, yOffset, below;
-    RwUInt32 bufWidth, bufBase;
     RwInt32 clutBlock, block;
 
     switch (psm)
@@ -1837,30 +1840,79 @@ void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u
     }
 
     /* Each level's base block in the GS's page and block order, and its texel offset in the buffer it shares */
-    bufWidth = tbw[0];
-    bufBase = levelBase[0];
-    for (i = 0; i < numLevels; i++)
     {
-        if (tbw[i] != bufWidth ||
-            (tbp[i] - bufBase) * blockWidth / (bufWidth << 6) * blockHeight >= 2048)
+        RwUInt32 bufWidth = tbw[0];
+        RwUInt32 bufBase = levelBase[0];
+
+        for (i = 0; i < numLevels; i++)
         {
-            bufWidth = tbw[i];
-            bufBase = levelBase[i];
-            offsets[i] = 0;
-        }
-        else
-        {
-            offsets[i] = (RwUInt32)((tbp[i] - bufBase) * blockWidth % (bufWidth << 6)) |
-                         ((RwUInt32)((tbp[i] - bufBase) * blockWidth / (bufWidth << 6) * blockHeight) << 16);
+            if (tbw[i] != bufWidth ||
+                (tbp[i] - bufBase) * blockWidth / (bufWidth << 6) * blockHeight >= 2048)
+            {
+                bufWidth = tbw[i];
+                bufBase = levelBase[i];
+                offsets[i] = 0;
+            }
+            else
+            {
+                offsets[i] = (RwUInt32)((tbp[i] - bufBase) * blockWidth % (bufWidth << 6)) |
+                             ((RwUInt32)((tbp[i] - bufBase) * blockWidth / (bufWidth << 6) * blockHeight) << 16);
+            }
+
+            if ((bufWidth << 6) / pageWidth > 1)
+            {
+                tbp[i] = (tbp[i] & ~(((bufWidth << 11) / pageWidth) - (pageWidth / blockWidth))) |
+                         ((tbp[i] & (((bufWidth << 6) / blockWidth) - (pageWidth / blockWidth))) *
+                          (((bufWidth << 11) / pageWidth) / ((bufWidth << 6) / blockWidth))) |
+                         ((tbp[i] & (((bufWidth << 11) / pageWidth) - ((bufWidth << 6) / blockWidth))) /
+                          (((bufWidth << 6) / blockWidth) / (pageWidth / blockWidth)));
+            }
+
+            switch (psm)
+            {
+            case SCE_GS_PSMCT32:
+            case SCE_GS_PSMCT24:
+            case SCE_GS_PSMT8H:
+            case SCE_GS_PSMT4HL:
+            case SCE_GS_PSMT4HH:
+                block = SKYBLOCKPSMCT32(tbp[i]);
+                break;
+            case SCE_GS_PSMCT16:
+                block = SKYBLOCKPSMCT16(tbp[i]);
+                break;
+            case SCE_GS_PSMCT16S:
+                block = SKYBLOCKPSMCT16S(tbp[i]);
+                break;
+            case SCE_GS_PSMT8:
+                block = SKYBLOCKPSMCT32(tbp[i]);
+                break;
+            case SCE_GS_PSMT4:
+                block = SKYBLOCKPSMCT16(tbp[i]);
+                break;
+            case SCE_GS_PSMZ32:
+            case SCE_GS_PSMZ24:
+                block = SKYBLOCKPSMCT32(tbp[i]) ^ 0x18;
+                break;
+            case SCE_GS_PSMZ16:
+                block = SKYBLOCKPSMCT16(tbp[i]) ^ 0x18;
+                break;
+            case SCE_GS_PSMZ16S:
+                block = SKYBLOCKPSMCT16S(tbp[i]) ^ 0x18;
+                break;
+            default:
+                block = tbp[i];
+                break;
+            }
+            tbp[i] = block;
         }
 
         if ((bufWidth << 6) / pageWidth > 1)
         {
-            tbp[i] = (tbp[i] & ~(((bufWidth << 11) / pageWidth) - (pageWidth / blockWidth))) |
-                     ((tbp[i] & (((bufWidth << 6) / blockWidth) - (pageWidth / blockWidth))) *
-                      (((bufWidth << 11) / pageWidth) / ((bufWidth << 6) / blockWidth))) |
-                     ((tbp[i] & (((bufWidth << 11) / pageWidth) - ((bufWidth << 6) / blockWidth))) /
-                      (((bufWidth << 6) / blockWidth) / (pageWidth / blockWidth)));
+            clutBlock = (clutBlock & ~(((bufWidth << 11) / pageWidth) - (pageWidth / blockWidth))) |
+                        ((clutBlock & (((bufWidth << 6) / blockWidth) - (pageWidth / blockWidth))) *
+                         (((bufWidth << 11) / pageWidth) / ((bufWidth << 6) / blockWidth))) |
+                        ((clutBlock & (((bufWidth << 11) / pageWidth) - ((bufWidth << 6) / blockWidth))) /
+                         (((bufWidth << 6) / blockWidth) / (pageWidth / blockWidth)));
         }
 
         switch (psm)
@@ -1870,82 +1922,36 @@ void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u
         case SCE_GS_PSMT8H:
         case SCE_GS_PSMT4HL:
         case SCE_GS_PSMT4HH:
-            block = SKYBLOCKPSMCT32(tbp[i]);
+            block = SKYBLOCKPSMCT32(clutBlock);
             break;
         case SCE_GS_PSMCT16:
-            block = SKYBLOCKPSMCT16(tbp[i]);
+            block = SKYBLOCKPSMCT16(clutBlock);
             break;
         case SCE_GS_PSMCT16S:
-            block = SKYBLOCKPSMCT16S(tbp[i]);
+            block = SKYBLOCKPSMCT16S(clutBlock);
             break;
         case SCE_GS_PSMT8:
-            block = SKYBLOCKPSMCT32(tbp[i]);
+            block = SKYBLOCKPSMCT32(clutBlock);
             break;
         case SCE_GS_PSMT4:
-            block = SKYBLOCKPSMCT16(tbp[i]);
+            block = SKYBLOCKPSMCT16(clutBlock);
             break;
         case SCE_GS_PSMZ32:
         case SCE_GS_PSMZ24:
-            block = SKYBLOCKPSMCT32(tbp[i]) ^ 0x18;
+            block = SKYBLOCKPSMCT32(clutBlock) ^ 0x18;
             break;
         case SCE_GS_PSMZ16:
-            block = SKYBLOCKPSMCT16(tbp[i]) ^ 0x18;
+            block = SKYBLOCKPSMCT16(clutBlock) ^ 0x18;
             break;
         case SCE_GS_PSMZ16S:
-            block = SKYBLOCKPSMCT16S(tbp[i]) ^ 0x18;
+            block = SKYBLOCKPSMCT16S(clutBlock) ^ 0x18;
             break;
         default:
-            block = tbp[i];
+            block = clutBlock;
             break;
         }
-        tbp[i] = block;
+        *clut = block;
     }
-
-    if ((bufWidth << 6) / pageWidth > 1)
-    {
-        clutBlock = (clutBlock & ~(((bufWidth << 11) / pageWidth) - (pageWidth / blockWidth))) |
-                    ((clutBlock & (((bufWidth << 6) / blockWidth) - (pageWidth / blockWidth))) *
-                     (((bufWidth << 11) / pageWidth) / ((bufWidth << 6) / blockWidth))) |
-                    ((clutBlock & (((bufWidth << 11) / pageWidth) - ((bufWidth << 6) / blockWidth))) /
-                     (((bufWidth << 6) / blockWidth) / (pageWidth / blockWidth)));
-    }
-
-    switch (psm)
-    {
-    case SCE_GS_PSMCT32:
-    case SCE_GS_PSMCT24:
-    case SCE_GS_PSMT8H:
-    case SCE_GS_PSMT4HL:
-    case SCE_GS_PSMT4HH:
-        block = SKYBLOCKPSMCT32(clutBlock);
-        break;
-    case SCE_GS_PSMCT16:
-        block = SKYBLOCKPSMCT16(clutBlock);
-        break;
-    case SCE_GS_PSMCT16S:
-        block = SKYBLOCKPSMCT16S(clutBlock);
-        break;
-    case SCE_GS_PSMT8:
-        block = SKYBLOCKPSMCT32(clutBlock);
-        break;
-    case SCE_GS_PSMT4:
-        block = SKYBLOCKPSMCT16(clutBlock);
-        break;
-    case SCE_GS_PSMZ32:
-    case SCE_GS_PSMZ24:
-        block = SKYBLOCKPSMCT32(clutBlock) ^ 0x18;
-        break;
-    case SCE_GS_PSMZ16:
-        block = SKYBLOCKPSMCT16(clutBlock) ^ 0x18;
-        break;
-    case SCE_GS_PSMZ16S:
-        block = SKYBLOCKPSMCT16S(clutBlock) ^ 0x18;
-        break;
-    default:
-        block = clutBlock;
-        break;
-    }
-    *clut = block;
 
     /* The texture's size in words */
     *size = (levelBase[numLevels - 1] + (tbw[numLevels - 1] << 6) / blockWidth *
