@@ -843,7 +843,12 @@ extern void AddPS2SpriteTriangleWithVertexColors(const RwV3d *positions, const R
 // corners' loads; where nextX/nextY are declared, the locals' scope and the dot products' term order don't change it.
 // The cause is one interference edge per corner (2026-12-22): nextY's `addiu`, issued mid-block by the first schedule,
 // meets corner 1's &Coors.z, whose 27 neighbours keep it from simplifying in sweep 1. `tools/mwcc-regalloc.py
-// RenderStoredShadows --drop-edge 674,50` gives corner 1 the game's registers.
+// RenderStoredShadows --drop-edge 674,50` gives corner 1 the game's registers. In the first schedule nextY's `addiu`
+// (generated last but for the call's argument moves) issues at cycle 16, the first cycle with nothing earlier in the
+// list ready, and corner 1's second dot product reads &Coors.z until cycle 56: only a dependence could hold it back.
+// Passing `Y + 2` to the corner 2 call with nextY declared after it gives corner 1 exactly the game's code (125
+// differ), but the game copies nextY's $s0 into $a1 there (0x117060), so nextY is computed in corner 1's block
+// (2026-12-22). Corners 0 and 1 have the same neighbours but for nextY, which corner 2 has live throughout too.
 void CShadows::RenderStoredShadows()
 {
     CVector ShadowPos;
