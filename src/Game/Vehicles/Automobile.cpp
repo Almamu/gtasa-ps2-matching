@@ -899,26 +899,20 @@ void CAutomobile::HydraulicControl()
                 fStdLength = fStdUpper - fStdLower;
             }
 
-            // Near miss (4 differ, 0x143494): the game's loop here loads pColData->m_pLineArray ahead of i's zext
-            // after the clamp, which the loop above doesn't (`--sched-order B113:15` gives the game's $a3; neither
-            // aWheelColPts first nor the pair after it does). A pointer set to the array and then moved on by i does
-            // that, and its second live range is numbered above the block's temporaries (CONTRIBUTING.md), so the
-            // line's address gets the game's register; only the sum's operand order is left (the game's `addu a3,
-            // a3, t0` adds the array to i * 32). A reference or pointer to the line set once is one live range,
-            // numbered with the locals ($v0, 7 differ); a float local for the start's z gives the integers but
-            // numbers the z early (10); an unused load or a bare expression statement leaves nothing (21)
-            // TODO(#1572): the pointer only steers the line array's load ahead of i's zext
+            // The game's loop here loads pColData->m_pLineArray ahead of i's zext (0x143470) and adds i * 32 to it
+            // (`addu a3, a3, t0`): a read of the old line end into fOldLowerPos, dead (it's set again below), whose
+            // load the back end drops while the line's address stays for aWheelColPts' load to reuse
+            // TODO(#1572): the dead read is a guess at the original's statement; it may have been a real use
             for (i = 0; i < MAX_WHEELS; i++)
             {
                 if (fControlArray[i] > 1.0f)
                     fControlArray[i] = 1.0f;
 
-                CColLine *pLine = pColData->m_pLineArray;
-                pLine += i;
+                fOldLowerPos = pColData->m_pLineArray[i].m_vecEnd.z;
                 fNewUpper = fStdUpper + fControlArray[i] * (fJackedUpper - fStdUpper);
                 fNewLength = fStdLength + fControlArray[i] * (fJackedLength - fStdLength);
 
-                aWheelColPts[i] = pLine->m_vecStart.z - m_aWheelRatios[i] * m_fLineLength[i];
+                aWheelColPts[i] = pColData->m_pLineArray[i].m_vecStart.z - m_aWheelRatios[i] * m_fLineLength[i];
 
                 pModelInfo->GetWheelPosn(i, posn, false);
 

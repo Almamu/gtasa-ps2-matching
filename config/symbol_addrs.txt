@@ -2107,7 +2107,6 @@ LowCloudsZ = 0x005FFC10;
 StarCoorsX = 0x005FFC40;
 StarCoorsY = 0x005FFC70;
 StarSizes = 0x005FFCA0;
-FullLight = 0x005F7CA0;
 
 // Literals the analysis merged into the variable before them: ms_grp_DM_Names' "MISSION.grp" (after ms_ped_DM_Names),
 // CColAccel::mp_cCacheName's "MODELS\CINFO.BIN" (after gfExplosionFrequencyVariations), and what follows

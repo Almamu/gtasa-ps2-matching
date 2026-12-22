@@ -25,6 +25,8 @@ RwBool Lighting;
 RwRGBAReal AmbientLightColourForFrame;
 RwRGBAReal AmbientLightColourForFrame_PedsCarsAndObjects;
 RwRGBAReal DirectionalLightColourForFrame;
+// not placed: 0x5F7CA0, once taken for it, is HydraulicControl's {1, 1, 1, 1} (Automobile.cpp's rodata, read only
+// at 0x142FF8)
 RwRGBAReal FullLight = {1.0f, 1.0f, 1.0f, 1.0f};
 
 static RwRGBAReal AmbientLightColour;

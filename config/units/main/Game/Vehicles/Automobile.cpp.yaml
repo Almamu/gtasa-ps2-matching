@@ -42,6 +42,7 @@ matched:
 - GetTowBarPos__11CAutomobileFR7CVectorbP8CVehicle
 - GetTowHitchPos__11CAutomobileFR7CVectorbP8CVehicle
 - HideAllComps__11CAutomobileFv
+- HydraulicControl__11CAutomobileFv
 - IsComponentPresent__11CAutomobileCFi
 - IsDoorClosed__11CAutomobileCF6eDoors
 - IsDoorClosed__11CAutomobileCFUi
@@ -133,6 +134,11 @@ constants:
   DoHeliDustEffect__11CAutomobileFff+0x32c: 0x005F7D00
   DoNitroEffect__11CAutomobileFf+0x198: 0x00664E78
   DoNitroEffect__11CAutomobileFf+0x290: 0x00664E80
+  HydraulicControl__11CAutomobileFv+0x798: 0x005F7CA0
+  HydraulicControl__11CAutomobileFv+0x8e0: 0x00664DEC
+  HydraulicControl__11CAutomobileFv+0xe58: 0x00664DF0
+  HydraulicControl__11CAutomobileFv+0xe90: 0x00664DF4
+  HydraulicControl__11CAutomobileFv+0xec0: 0x00664DF8
   PreRender__11CAutomobileFv+0x27f8: 0x005F7CD0
   PreRender__11CAutomobileFv+0x30d0: 0x00664E50
   PreRender__11CAutomobileFv+0x3100: 0x00664E54
