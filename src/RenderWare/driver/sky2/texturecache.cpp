@@ -713,7 +713,8 @@ extern "C" void SyncDCache(void *start, void *end);
 // register allocation would explain it (a test around the return gives a movn instead). An `else if (persistent)`
 // arm identical to the else gives that (45/109), but gcc 2.95 only inlines a function of fewer than 8 * (8 + its
 // arguments) insns as expanded (96 here; 3 times that in insn uids): this is 94, that 99, so func_00366BB0 would stop
-// inlining it. -finline-limit-N doesn't move that threshold. The use is after the loop: one there (identical
+// inlining it. -finline-limit-N doesn't move that threshold; a fifth (unused) parameter would (104 insns, 312 uids:
+// the arm then inlines, func_00366BB0 49 differ, its persistent in $s3 where the game has $s5), but nothing reads one. The use is after the loop: one there (identical
 // SyncDCache arms) gives persistent a priority below the loop's constants, so it lands in $s3 and the 0x50000000 in
 // $a3, and the loop is then the game's register for register; a use inside the loop gets $a3 for persistent instead.
 // The tail's MAKE128s take their low half first in the game (0x00369BF8), as tmp and tmp1 statements give, but each
@@ -1289,12 +1290,14 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
 // is an ADD_TO_LOCAL_PKT with the source stepped after it (0x003686B4).
 // The TEX0 test reads the entries pointer and the extension's entry once (the game's mtlo ahead of both arms' madd and
 // the entry's load in the branch's slot, 0x003688E4).
-// Not matched yet (#1109): 16 of 235 instructions differ (92 before 2026-12-22). The packet is opened and closed
-// through statement macros (OPEN_LOCAL_PKT, CLOSE_LOCAL_PKT): the pointer's load then follows the offset (0x003686B0)
-// and its 122 loop-weighted refs outrank the palette loop's source (pseudo 121 over 258), which gives the game's
-// $a3/$t0. Left: the early returns' layout (the game's first failure is a block of its own the flags test branches
-// back to, 0x00368648: jump2 folds this one return block's copies into the last one; every `||`/separate-if split
-// tried gives the same) and the trailer's first two high halves (the game's $a0, ours $v1, 0x00368880).
+// Not matched yet (#1109): 12 of 235 instructions differ (92 before 2026-12-22, then 16). The packet is opened and
+// closed through statement macros (OPEN_LOCAL_PKT, CLOSE_LOCAL_PKT): the pointer's load then follows the offset
+// (0x003686B0) and its 122 loop-weighted refs outrank the palette loop's source (pseudo 121 over 258), which gives the
+// game's $a3/$t0. The relocated quadword's halves go through tmp and tmp1 as the trailer's do: tmp1's longer life
+// puts the trailer's first two high halves in the game's $a0 (0x00368880). Left: the early returns' layout (the
+// game's first failure is a block of its own the flags test branches back to, 0x00368648: jump2 folds this one return
+// block's copies into the last one; every `||`/separate-if/nested-if split tried gives the same) and the trailer's
+// 0x7F, now in tmp1's $a0 where the game has $v1 (0x003688B4).
 extern "C" RwBool func_00368618(RwRaster *raster)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
@@ -1322,7 +1325,9 @@ extern "C" RwBool func_00368618(RwRaster *raster)
     src++;
     ADD_TO_LOCAL_PKT(pkt, *src);
     src++;
-    MAKE128(ltmp, ((QWdata *)src)->ul64[1], ((QWdata *)src)->ul64[0] + offset);
+    tmp = ((QWdata *)src)->ul64[0] + offset;
+    tmp1 = ((QWdata *)src)->ul64[1];
+    MAKE128(ltmp, tmp1, tmp);
     ADD_TO_LOCAL_PKT(pkt, ltmp);
     src++;
     ADD_TO_LOCAL_PKT(pkt, *src);
@@ -1373,8 +1378,10 @@ extern "C" RwBool func_00368618(RwRaster *raster)
     tmp1 = 0xE;
     MAKE128(ltmp, tmp1, tmp);
     ADD_TO_LOCAL_PKT(pkt, ltmp);
-    // TODO(#1577): the low half as a constant and the high through tmp1 gives the game's registers here (0x003688B4,
-    // found by trying each half as a constant, tmp or tmp1), not a known original form
+    // TODO(#1577): the game's 0x7F is a pseudo of its own in $v1, its 0 in $v0 (0x003688B4); every form tried misses
+    // (a constant or block-local high half: local-alloc's hand-sorted three quantities give the 0x7F $v0, 13 differ;
+    // tmp = 0 with tmp1 = 0x7F in a block of their own gets the registers but issues the 0 first). This one (12) was
+    // found by trying each half as a constant, tmp or tmp1, not a known original form
     tmp1 = 0x7F;
     MAKE128(ltmp, tmp1, 0);
     ADD_TO_LOCAL_PKT(pkt, ltmp);
