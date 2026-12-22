@@ -871,7 +871,17 @@ typedef struct SkyMaterialNodeData
  * (haifa-sched.c's sched_analyze: everything after it depends on it), and the increment can only follow it. A plain
  * statement for the second quadword still issues its store first (the third ADD_TO_PKT's barrier follows) and moves
  * the shared tmp1 from $v1 to $a1 in both arms (global allocation); a plain statement for both unsettles more, and so
- * do a pointer of the macro's own (`p = D_0066C270++; *p = q`, 41 lines) and the increment first (6). */
+ * do a pointer of the macro's own (`p = D_0066C270++; *p = q`, 41 lines) and the increment first (6).
+ * The store needs one spill register (`Spilling reg 2` in the .greg), so $v1 takes the zero only with $v0 live there:
+ * either the next write position (a0 + 0x20) set before the store in $v0, or the first write position's store
+ * (a0 + 0x10, $v0) after it in sched1's order, which sched2 would then move back ahead, as the game has it. Measured
+ * (this function / func_0038E1F8, which shares the macro): both zeros as two plain `*D_0066C270++ = ltmp` in one
+ * statement macro, 7/4 (sched1 then makes a0 + 0x20 first, but local-alloc gives it $v1 and the zero stays in $v0;
+ * func_0038E1F8 keeps its zero in a register, $a0); an unrolled `for (_i = 0; _i < 2; _i++) ADD_TO_PKT(ltmp)`, an
+ * uninitialised ltmp set to 0 in the arm and (RwUInt128)0 for either or both zeros, 2/0; the second macro stepping
+ * the pointer first (`D_0066C270++; D_0066C270[-1] = q`, `+= 1` or a comma form), 6/6 (its pointer write-back goes);
+ * `RwUInt128 *_p = D_0066C270++; *_p = q` for the second, 41/17; the second zero plain, 25 (tmp1 moves to $a1);
+ * both plain, 54/28; the first plain and the second a macro, 2/0; tmp1 set before or between the zeros, 25/23. */
 RwBool func_00392750(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpMeshPS2AllAsyncTextureUploadMacro(ps2AllPipeData);
