@@ -980,7 +980,11 @@ extern RwReal _rwV3dNormalize(RwV3d *out, const RwV3d *in);
  * local to their block with registers free (the halves in variables of their own give the same code). The 2048
  * in a variable of its own, as a long constant or the halves' differences as u_long (20, 20, 24 lines) leave the
  * copies the only insns that spill (reg 2-5, .greg): it is a local pseudo with $v1 free. No packet write here has an
- * address reload can't take (all gp or small offsets) or a TImode/DImode constant store. */
+ * address reload can't take (all gp or small offsets) or a TImode/DImode constant store. Fields written highest
+ * first (XYOFFSET 22, SCISSOR 67, FRAME 25) and statement macros (MACRO_START/STOP) around the plane copies (together
+ * or each), func_003666D0's call, the tag, the XYOFFSET, FRAME or SCISSOR writes (20, 20, 20, 20, 20, 20, 67), all
+ * the writes after the tag (27) or the scales (140) don't add a reload either: the copies stay the only insns that
+ * spill. */
 RwBool SkyCameraBeginUpdate(void *out, void *cameraIn, RwInt32 flags)
 {
     RwCamera *camera = (RwCamera *)cameraIn;
