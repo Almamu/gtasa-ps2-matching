@@ -1138,6 +1138,12 @@ the 8-bit arm's palette, that loop's hoisted skyCurRas, the 4-bit arm's palette,
   `(n - r + (size - r - 1)) / (size - r)` subtracts the one from the vertices (matinstance.c's func_0038EED8,
   0x0038EF4C). A multiplication's literal moves the same way (`a * (b * 2)` is `(a * 2) * b`); a shift doesn't
   (`a * (b << 1)`, 0x0038F1D0).
+- The same association makes the field order of an OR-built register word visible in the code: the SCE_GS_SET_*
+  macros write the lowest field first, and where the game's operand order differs the word was written by hand,
+  highest field first (basky.c's func_003581E8: ZBUF, CLAMP, TEX0, ST and XYZ2 that way, 0x00358570). fold also
+  pushes a `?:`'s surrounding `+`, `<<` and `|` into its arms, wrapping operands that aren't variables in
+  SAVE_EXPRs, and those make the COND go into a temporary; with the operands in variables it goes straight into the
+  target (skygraphics.cpp's func_0035A420, 0x0035AA38).
 - A function is inlined only below 8 × (8 + its argument count) insns as expanded (`-finline-limit` doesn't move it).
 - Line notes are per source line: two statements written on one line share one note.
 - Two arms ending in the same statements are cross-jumped by jump2 after sched2, so the shared code was scheduled in
