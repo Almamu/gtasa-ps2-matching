@@ -870,7 +870,8 @@ typedef struct SkyMaterialNodeData
  * store first: `*p++ = q` expands the store before the increment, so the loop note is attached to the store
  * (haifa-sched.c's sched_analyze: everything after it depends on it), and the increment can only follow it. A plain
  * statement for the second quadword still issues its store first (the third ADD_TO_PKT's barrier follows) and moves
- * the shared tmp1 from $v1 to $a1 in both arms (global allocation); a plain statement for both unsettles more. */
+ * the shared tmp1 from $v1 to $a1 in both arms (global allocation); a plain statement for both unsettles more, and so
+ * do a pointer of the macro's own (`p = D_0066C270++; *p = q`, 41 lines) and the increment first (6). */
 RwBool func_00392750(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpMeshPS2AllAsyncTextureUploadMacro(ps2AllPipeData);
