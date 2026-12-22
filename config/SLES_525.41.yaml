@@ -14032,9 +14032,9 @@ segments:
       - [0x51F030, rodata, data/vu_0061EEB0]
       - [0x521D60, rodata, data/vu_00621BE0]
       - [0x524B20, rodata, data/D_006249A0]
-      - [0x524BA0, rodata, data/D_00624A20]
+      - [0x524BA0, rodata, data/gPS2Sprite2dMeshMaterial]
       - [0x524BC0, rodata, data/D_00624A40]
-      - [0x524C40, rodata, data/D_00624AC0]
+      - [0x524C40, rodata, data/gImmediateMode3DMeshMaterial]
       - [0x524C60, rodata, data/D_00624AE0]
       - [0x524C70, rodata, data/D_00624AF0]
       - [0x524C80, rodata, data/D_00624B00]
@@ -14197,7 +14197,7 @@ segments:
       - [0x525C50, rodata, data/D_00625AD0]
       - [0x525C60, rodata, data/D_00625AE0]
       - [0x525C70, rodata, data/D_00625AF0]
-      - [0x525CF0, rodata, data/D_00625B70]
+      - [0x525CF0, rodata, data/gGrassMeshMaterial]
       - [0x525D10, rodata, data/D_00625B90]
       - [0x525D20, rodata, data/D_00625BA0]
       - [0x525D30, rodata, data/D_00625BB0]
@@ -14222,11 +14222,11 @@ segments:
       - [0x525EA0, rodata, data/D_00625D20]
       - [0x525EB0, rodata, data/D_00625D30]
       - [0x525EC0, rodata, data/D_00625D40]
-      - [0x525F40, rodata, data/D_00625DC0]
+      - [0x525F40, rodata, data/gPS2SpriteQuadsAlternateMeshMaterial]
       - [0x525F60, rodata, data/D_00625DE0]
-      - [0x525FE0, rodata, data/D_00625E60]
+      - [0x525FE0, rodata, data/gPS2SpriteQuadsMeshMaterial]
       - [0x526000, rodata, data/D_00625E80]
-      - [0x526080, rodata, data/D_00625F00]
+      - [0x526080, rodata, data/gPS2TexturedTrianglesMeshMaterial]
       - [0x5260A0, rodata, data/D_00625F20]
       - [0x5260B0, rodata, data/D_00625F30]
       - [0x5260C0, rodata, data/D_00625F40]
@@ -14703,9 +14703,9 @@ segments:
       - [0x54A568, rodata, data/gfExplosionFrequencyVariations]
       - [0x54A580, rodata, data/D_0064A400]
       - [0x54A5A0, rodata, data/D_0064A420]
-      - [0x54A620, rodata, data/D_0064A4A0]
+      - [0x54A620, rodata, data/gPS2SpriteCornersMeshMaterial]
       - [0x54A640, rodata, data/D_0064A4C0]
-      - [0x54A6C0, rodata, data/D_0064A540]
+      - [0x54A6C0, rodata, data/gPS2SpriteMeshMaterial]
       - [0x54A6E0, rodata, data/D_0064A560]
       - [0x54A6F0, rodata, data/D_0064A570]
       - [0x54A700, rodata, data/D_0064A580]
@@ -14749,7 +14749,7 @@ segments:
       - [0x54B660, rodata, data/D_0064B4E0]
       - [0x54B680, rodata, data/D_0064B500]
       - [0x54B6A0, rodata, data/D_0064B520]
-      - [0x54B720, rodata, data/D_0064B5A0]
+      - [0x54B720, rodata, data/gPS2TexturedTrianglesAlternateMeshMaterial]
       - [0x54B740, rodata, data/D_0064B5C0]
       - [0x54B780, rodata, data/D_0064B600]
       - [0x54B880, rodata, data/jtbl_0064B700]
@@ -19946,17 +19946,17 @@ segments:
       - [0x567EB0, sdata, sdata/D_00667D30]
       - [0x567EB8, sdata, sdata/D_00667D38]
       - [0x567EBC, sdata, sdata/TempBufferRenderIndexList]
-      - [0x567EC0, sdata, sdata/D_00667D40]
-      - [0x567EC4, sdata, sdata/D_00667D44]
-      - [0x567EC8, sdata, sdata/D_00667D48]
-      - [0x567ECC, sdata, sdata/D_00667D4C]
-      - [0x567ED0, sdata, sdata/D_00667D50]
-      - [0x567ED4, sdata, sdata/D_00667D54]
-      - [0x567ED8, sdata, sdata/D_00667D58]
-      - [0x567EDC, sdata, sdata/D_00667D5C]
-      - [0x567EE0, sdata, sdata/D_00667D60]
-      - [0x567EE4, sdata, sdata/D_00667D64]
-      - [0x567EE8, sdata, sdata/D_00667D68]
+      - [0x567EC0, sdata, sdata/gWaterBigWavesFreq]
+      - [0x567EC4, sdata, sdata/gWaterBigWavesPhase]
+      - [0x567EC8, sdata, sdata/gWaterSmallWaves1Freq]
+      - [0x567ECC, sdata, sdata/gWaterSmallWaves1Phase]
+      - [0x567ED0, sdata, sdata/gWaterSmallWaves2Freq]
+      - [0x567ED4, sdata, sdata/gWaterSmallWaves2Phase]
+      - [0x567ED8, sdata, sdata/gWaterBigWavesAmpl]
+      - [0x567EDC, sdata, sdata/gWaterSmallWaves1Ampl]
+      - [0x567EE0, sdata, sdata/gWaterSmallWaves2Ampl]
+      - [0x567EE4, sdata, sdata/gWaterWavesFadeEndSq]
+      - [0x567EE8, sdata, sdata/gPS2WaterProgram]
       - [0x567EF0, sdata, sdata/D_00667D70]
       - [0x567EF8, sdata, sdata/D_00667D78]
       - [0x567F00, sdata, sdata/D_00667D80]
@@ -20110,7 +20110,7 @@ segments:
       - [0x568230, sdata, sdata/D_006680B0]
       - [0x568234, sdata, sdata/D_006680B4]
       - [0x568238, sdata, sdata/D_006680B8]
-      - [0x56823C, sdata, sdata/D_006680BC]
+      - [0x56823C, sdata, sdata/gbPS2TexturedTrianglesTextured]
       - [0x568240, sdata, sdata/D_006680C0]
       - [0x568244, sdata, sdata/D_006680C4]
       - [0x568248, sdata, sdata/D_006680C8]
@@ -20800,7 +20800,7 @@ segments:
       - [0x568FF8, sdata, sdata/AE_PS_NOISE_VOL]
       - [0x568FFC, sdata, sdata/AE_PS_ON_FOOT_VOLUME]
       - [0x569000, sdata, sdata/D_00668E80]
-      - [0x569008, sdata, sdata/D_00668E88]
+      - [0x569008, sdata, sdata/gbPS2TexturedTrianglesAlternateTextured]
       - [0x56900C, sdata, sdata/D_00668E8C]
       - [0x569010, sdata, sdata/D_00668E90]
       - [0x569014, sdata, sdata/D_00668E94]
@@ -23121,14 +23121,14 @@ segments:
       - { start: 0x56b400, type: sbss, vram: 0x0066C460, name: sbss/D_0066C460 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C464, name: sbss/D_0066C464 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C468, name: sbss/D_0066C468 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C46C, name: sbss/D_0066C46C }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C470, name: sbss/D_0066C470 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C474, name: sbss/D_0066C474 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C478, name: sbss/D_0066C478 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C47C, name: sbss/D_0066C47C }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C480, name: sbss/D_0066C480 }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C46C, name: sbss/gPS2Sprite2dMaterialPipeline }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C470, name: sbss/gPS2Sprite2dAtomicPipeline }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C474, name: sbss/gPS2Sprite2dVertices }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C478, name: sbss/gbPS2Sprite2dAlternateCode }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C47C, name: sbss/gPS2SpriteFarScreenZ }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C480, name: sbss/gPS2SpriteNearScreenZ }
       - { start: 0x56b400, type: sbss, vram: 0x0066C484, name: sbss/TempVertexBuffer }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C488, name: sbss/D_0066C488 }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C488, name: sbss/gWaterWavesFadeStartSq }
       - { start: 0x56b400, type: sbss, vram: 0x0066C490, name: sbss/D_0066C490 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C494, name: sbss/D_0066C494 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C498, name: sbss/D_0066C498 }
@@ -23203,18 +23203,18 @@ segments:
       - { start: 0x56b400, type: sbss, vram: 0x0066C5B0, name: sbss/D_0066C5B0 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C5B4, name: sbss/g_currSubGroupId }
       - { start: 0x56b400, type: sbss, vram: 0x0066C5B8, name: sbss/D_0066C5B8 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C5BC, name: sbss/D_0066C5BC }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C5C0, name: sbss/D_0066C5C0 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C5C4, name: sbss/D_0066C5C4 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C5C8, name: sbss/D_0066C5C8 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C5CC, name: sbss/D_0066C5CC }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C5D0, name: sbss/D_0066C5D0 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C5D4, name: sbss/D_0066C5D4 }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C5BC, name: sbss/gPS2SpriteQuadsAlternateMaterialPipeline }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C5C0, name: sbss/gPS2SpriteQuadsAlternateAtomicPipeline }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C5C4, name: sbss/gPS2SpriteQuadsAlternateVertices }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C5C8, name: sbss/gPS2SpriteQuadsMaterialPipeline }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C5CC, name: sbss/gPS2SpriteQuadsAtomicPipeline }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C5D0, name: sbss/gPS2SpriteQuadsVertices }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C5D4, name: sbss/gbPS2SpriteQuadsFog }
       - { start: 0x56b400, type: sbss, vram: 0x0066C5D8, name: sbss/D_0066C5D8 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C5DC, name: sbss/D_0066C5DC }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C5E0, name: sbss/D_0066C5E0 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C5E4, name: sbss/D_0066C5E4 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C5E8, name: sbss/D_0066C5E8 }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C5DC, name: sbss/gPS2TexturedTrianglesMaterialPipeline }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C5E0, name: sbss/gPS2TexturedTrianglesAtomicPipeline }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C5E4, name: sbss/gPS2TexturedTrianglesTriangles }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C5E8, name: sbss/gbPS2TexturedTrianglesFog }
       - { start: 0x56b400, type: sbss, vram: 0x0066C5EC, name: sbss/D_0066C5EC }
       - { start: 0x56b400, type: sbss, vram: 0x0066C5F0, name: sbss/NumberOfBirds__6CBirds }
       - { start: 0x56b400, type: sbss, vram: 0x0066C5F4, name: sbss/bHasBirdBeenShot__6CBirds }
@@ -23554,14 +23554,14 @@ segments:
       - { start: 0x56b400, type: sbss, vram: 0x0066CB70, name: sbss/m_iplDefs__9CColAccel }
       - { start: 0x56b400, type: sbss, vram: 0x0066CB74, name: sbss/m_colBounds__9CColAccel }
       - { start: 0x56b400, type: sbss, vram: 0x0066CB78, name: sbss/m_iNumColBounds__9CColAccel }
-      - { start: 0x56b400, type: sbss, vram: 0x0066CB7C, name: sbss/D_0066CB7C }
-      - { start: 0x56b400, type: sbss, vram: 0x0066CB80, name: sbss/D_0066CB80 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066CB84, name: sbss/D_0066CB84 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066CB88, name: sbss/D_0066CB88 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066CB8C, name: sbss/D_0066CB8C }
-      - { start: 0x56b400, type: sbss, vram: 0x0066CB90, name: sbss/D_0066CB90 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066CB94, name: sbss/D_0066CB94 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066CB98, name: sbss/D_0066CB98 }
+      - { start: 0x56b400, type: sbss, vram: 0x0066CB7C, name: sbss/gPS2SpriteCornersMaterialPipeline }
+      - { start: 0x56b400, type: sbss, vram: 0x0066CB80, name: sbss/gPS2SpriteCornersAtomicPipeline }
+      - { start: 0x56b400, type: sbss, vram: 0x0066CB84, name: sbss/gPS2SpriteCornersVertices }
+      - { start: 0x56b400, type: sbss, vram: 0x0066CB88, name: sbss/gbPS2SpriteCornersFog }
+      - { start: 0x56b400, type: sbss, vram: 0x0066CB8C, name: sbss/gbPS2SpriteCornersAlternateCode }
+      - { start: 0x56b400, type: sbss, vram: 0x0066CB90, name: sbss/gPS2SpriteMaterialPipeline }
+      - { start: 0x56b400, type: sbss, vram: 0x0066CB94, name: sbss/gPS2SpriteAtomicPipeline }
+      - { start: 0x56b400, type: sbss, vram: 0x0066CB98, name: sbss/gPS2SpriteVertices }
       - { start: 0x56b400, type: sbss, vram: 0x0066CB9C, name: sbss/D_0066CB9C }
       - { start: 0x56b400, type: sbss, vram: 0x0066CBA0, name: sbss/D_0066CBA0 }
       - { start: 0x56b400, type: sbss, vram: 0x0066CBA4, name: sbss/D_0066CBA4 }
@@ -23604,10 +23604,10 @@ segments:
       - { start: 0x56b400, type: sbss, vram: 0x0066CC38, name: sbss/s_pSound__27CAEPoliceScannerAudioEntity }
       - { start: 0x56b400, type: sbss, vram: 0x0066CC3C, name: sbss/s_bStoppingScanner__27CAEPoliceScannerAudioEntity }
       - { start: 0x56b400, type: sbss, vram: 0x0066CC40, name: sbss/s_fVolumeOffset__27CAEPoliceScannerAudioEntity }
-      - { start: 0x56b400, type: sbss, vram: 0x0066CC44, name: sbss/D_0066CC44 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066CC48, name: sbss/D_0066CC48 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066CC4C, name: sbss/D_0066CC4C }
-      - { start: 0x56b400, type: sbss, vram: 0x0066CC50, name: sbss/D_0066CC50 }
+      - { start: 0x56b400, type: sbss, vram: 0x0066CC44, name: sbss/gPS2TexturedTrianglesAlternateMaterialPipeline }
+      - { start: 0x56b400, type: sbss, vram: 0x0066CC48, name: sbss/gPS2TexturedTrianglesAlternateAtomicPipeline }
+      - { start: 0x56b400, type: sbss, vram: 0x0066CC4C, name: sbss/gPS2TexturedTrianglesAlternateTriangles }
+      - { start: 0x56b400, type: sbss, vram: 0x0066CC50, name: sbss/gbPS2TexturedTrianglesAlternateFog }
       - { start: 0x56b400, type: sbss, vram: 0x0066CC54, name: sbss/D_0066CC54 }
       - { start: 0x56b400, type: sbss, vram: 0x0066CC58, name: sbss/D_0066CC58 }
       - { start: 0x56b400, type: sbss, vram: 0x0066CC5C, name: sbss/D_0066CC5C }
@@ -24390,7 +24390,7 @@ segments:
       - { start: 0x56b400, type: bss, vram: 0x00836260, name: bss/D_00836260 }
       - { start: 0x56b400, type: bss, vram: 0x00836270, name: bss/D_00836270 }
       - { start: 0x56b400, type: bss, vram: 0x0083CA90, name: bss/D_0083CA90 }
-      - { start: 0x56b400, type: bss, vram: 0x0083D3B0, name: bss/D_0083D3B0 }
+      - { start: 0x56b400, type: bss, vram: 0x0083D3B0, name: bss/gWaterCameraPos }
       - { start: 0x56b400, type: bss, vram: 0x0083D3C0, name: bss/D_0083D3C0 }
       - { start: 0x56b400, type: bss, vram: 0x0083D3D0, name: bss/D_0083D3D0 }
       - { start: 0x56b400, type: bss, vram: 0x0083D3E0, name: bss/D_0083D3E0 }
@@ -24668,7 +24668,7 @@ segments:
       - { start: 0x56b400, type: bss, vram: 0x0086A21C, name: bss/D_0086A21C }
       - { start: 0x56b400, type: bss, vram: 0x0086A220, name: bss/D_0086A220 }
       - { start: 0x56b400, type: bss, vram: 0x0086A224, name: bss/D_0086A224 }
-      - { start: 0x56b400, type: bss, vram: 0x0086A240, name: bss/D_0086A240 }
+      - { start: 0x56b400, type: bss, vram: 0x0086A240, name: bss/gGallerySpritePacket }
       - { start: 0x56b400, type: bss, vram: 0x0086A390, name: bss/D_0086A390 }
       - { start: 0x56b400, type: bss, vram: 0x0086A570, name: bss/D_0086A570 }
       - { start: 0x56b400, type: bss, vram: 0x0086A750, name: bss/D_0086A750 }

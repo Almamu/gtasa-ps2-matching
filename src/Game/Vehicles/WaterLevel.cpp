@@ -1367,10 +1367,10 @@ void FlushPS2SpriteBuffer();
 void FlushPS2WaterPackets();
 void RenderQueuedWater();
 
-extern RwReal D_0066C488;
-extern RwReal D_00667D40, D_00667D44, D_00667D48, D_00667D4C;
-extern RwReal D_00667D50, D_00667D54, D_00667D58, D_00667D5C, D_00667D60, D_00667D64;
-extern CVector D_0083D3B0;
+extern RwReal gWaterWavesFadeStartSq;
+extern RwReal gWaterBigWavesFreq, gWaterBigWavesPhase, gWaterSmallWaves1Freq, gWaterSmallWaves1Phase;
+extern RwReal gWaterSmallWaves2Freq, gWaterSmallWaves2Phase, gWaterBigWavesAmpl, gWaterSmallWaves1Ampl, gWaterSmallWaves2Ampl, gWaterWavesFadeEndSq;
+extern CVector gWaterCameraPos;
 
 #pragma push
 #pragma inline_depth(6)
@@ -1539,21 +1539,21 @@ void CWaterLevel::RenderWater()
                                            ((CTimer::GetTimeInMilliseconds() - m_nWaterTimeOffset) % WATER_SMALL_WAVES1_PERIOD);
     const float SmallWavePhase2 = 0.5f + (1.0f / WATER_SMALL_WAVES2_PERIOD_F) *
                                            ((CTimer::GetTimeInMilliseconds() - m_nWaterTimeOffset) % WATER_SMALL_WAVES2_PERIOD);
-    D_00667D40 = 1.0f / WATER_BIG_WAVES_LENGTH;
-    D_00667D44 = BigWavePhase;
-    D_00667D48 = 1.0f / WATER_SMALL_WAVES1_LENGTH_X;
-    D_00667D4C = SmallWavePhase1;
-    D_00667D50 = 1.0f / WATER_SMALL_WAVES2_LENGTH;
-    D_00667D54 = SmallWavePhase2;
-    D_0066C488 = 0.0f;
-    D_00667D58 = 2.0f * CWeather::Wavyness;
-    D_00667D5C = CWeather::Wavyness;
-    D_00667D60 = 0.5f * CWeather::Wavyness;
-    D_00667D64 = static_cast<float>(DETAILEDWATERDIST) * static_cast<float>(DETAILEDWATERDIST);
+    gWaterBigWavesFreq = 1.0f / WATER_BIG_WAVES_LENGTH;
+    gWaterBigWavesPhase = BigWavePhase;
+    gWaterSmallWaves1Freq = 1.0f / WATER_SMALL_WAVES1_LENGTH_X;
+    gWaterSmallWaves1Phase = SmallWavePhase1;
+    gWaterSmallWaves2Freq = 1.0f / WATER_SMALL_WAVES2_LENGTH;
+    gWaterSmallWaves2Phase = SmallWavePhase2;
+    gWaterWavesFadeStartSq = 0.0f;
+    gWaterBigWavesAmpl = 2.0f * CWeather::Wavyness;
+    gWaterSmallWaves1Ampl = CWeather::Wavyness;
+    gWaterSmallWaves2Ampl = 0.5f * CWeather::Wavyness;
+    gWaterWavesFadeEndSq = static_cast<float>(DETAILEDWATERDIST) * static_cast<float>(DETAILEDWATERDIST);
     const CVector &CameraPos = TheCamera.GetPosition();
-    D_0083D3B0.x = CameraPos.x;
-    D_0083D3B0.y = CameraPos.y;
-    D_0083D3B0.z = CameraPos.z;
+    gWaterCameraPos.x = CameraPos.x;
+    gWaterCameraPos.y = CameraPos.y;
+    gWaterCameraPos.z = CameraPos.z;
 
     for (Int32 Quad = 0; Quad < m_nNumOfWaterQuads; Quad++)
     {

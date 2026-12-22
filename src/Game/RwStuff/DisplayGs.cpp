@@ -27,7 +27,7 @@ extern "C" GsDisplayState D_00829CD0;
 
 struct GallerySpritePacket;
 void BuildGalleryDisplayPacket(GallerySpritePacket *packet, RwInt32);
-extern "C" GallerySpritePacket D_0086A240;
+extern "C" GallerySpritePacket gGallerySpritePacket;
 extern "C" void SyncDCache(void *start, void *end);
 
 struct Ps2VideoMode
@@ -46,9 +46,9 @@ extern "C" Ps2VideoMode *func_0035AB98();
 // the two fields' copies 109 instructions differ; with only the ALP stores moved, 4 (2026-12-22). Name unknown
 extern "C" void func_00511C40()
 {
-    BuildGalleryDisplayPacket(&D_0086A240, 21);
+    BuildGalleryDisplayPacket(&gGallerySpritePacket, 21);
 
-    CPostEffects::m_pDmaPkt = reinterpret_cast<RwUInt128 *>(&D_0086A240);
+    CPostEffects::m_pDmaPkt = reinterpret_cast<RwUInt128 *>(&gGallerySpritePacket);
     D_00829CD0.chain[3] = CPostEffects::m_pDmaPkt;
     D_00829CD0.chain[2] = CPostEffects::m_pDmaPkt;
     D_00829CD0.chain[1] = CPostEffects::m_pDmaPkt;

@@ -21,7 +21,9 @@ struct PS2SpriteVertex
     RwReal sine, cosine;
 };
 
-const PS2SpriteVertex *D_0066CB98;
+// Each pipeline's variables (names invented): the vertices its instance callback reads next, its material and atomic
+// pipelines, and the render function's fog, texture and alternate-code state for its bridge callback
+const PS2SpriteVertex *gPS2SpriteVertices;
 
 // The init overlay assigns the sprite instance callbacks at 0x896FA8 and 0x897A30.
 // The two instance and two render function names are invented.
@@ -32,7 +34,7 @@ RwBool PS2SpriteInstance(PS2SpriteMeshData *pData, void **clusters)
     RwUInt8 *pColour = (RwUInt8 *)clusters[1];
     RwReal *pShape = (RwReal *)clusters[2];
     RwInt16 *pTexCoords = (RwInt16 *)clusters[3];
-    const PS2SpriteVertex *pVertex = D_0066CB98;
+    const PS2SpriteVertex *pVertex = gPS2SpriteVertices;
 
     for (RwUInt32 i = 0; i < pMesh->numIndices; i++, pVertex++)
     {
@@ -52,7 +54,7 @@ RwBool PS2SpriteInstance(PS2SpriteMeshData *pData, void **clusters)
         *pTexCoords++ = pVertex->u2;
         *pTexCoords++ = pVertex->v2;
     }
-    D_0066CB98 = pVertex;
+    gPS2SpriteVertices = pVertex;
     return TRUE;
 }
 
@@ -68,7 +70,7 @@ struct PS2SpriteCorners
     RwUInt8 pad54[12];
 };
 
-const PS2SpriteCorners *D_0066CB84;
+const PS2SpriteCorners *gPS2SpriteCornersVertices;
 
 RwBool PS2SpriteCornersInstance(PS2SpriteMeshData *pData, void **clusters)
 {
@@ -79,7 +81,7 @@ RwBool PS2SpriteCornersInstance(PS2SpriteMeshData *pData, void **clusters)
     RwReal *pThirdPosition = (RwReal *)clusters[4];
     RwInt16 *pTopUV = (RwInt16 *)clusters[5];
     RwInt16 *pBottomUV = (RwInt16 *)clusters[6];
-    const PS2SpriteCorners *pVertex = D_0066CB84;
+    const PS2SpriteCorners *pVertex = gPS2SpriteCornersVertices;
     RwInt32 count = pData->mesh->numIndices;
 
     for (RwInt32 i = 0; i < count; i++, pVertex++)
@@ -110,34 +112,34 @@ RwBool PS2SpriteCornersInstance(PS2SpriteMeshData *pData, void **clusters)
         *pBottomUV++ = pVertex->bottomUV[2];
         *pBottomUV++ = pVertex->bottomUV[3];
     }
-    D_0066CB84 = pVertex;
+    gPS2SpriteCornersVertices = pVertex;
     return TRUE;
 }
 
-RxPipeline *D_0066CB94;
-RxPipeline *D_0066CB80;
-RwUInt8 D_0066CB88;
-RwUInt8 D_0066CB8C;
+RxPipeline *gPS2SpriteAtomicPipeline;
+RxPipeline *gPS2SpriteCornersAtomicPipeline;
+RwUInt8 gbPS2SpriteCornersFog;
+RwUInt8 gbPS2SpriteCornersAlternateCode;
 
 RwBool PS2SpriteRender(PS2SpriteVertex *pVerts, RwUInt32 count, RwMatrix *matrix)
 {
     if (pVerts)
     {
         RwBool clip = func_0035AF60();
-        D_0066CB98 = pVerts;
+        gPS2SpriteVertices = pVerts;
         PS2Im3DPool *pPool = _rwIm3DGetPool();
-        pPool->elements = (void *)D_0066CB98;
+        pPool->elements = (void *)gPS2SpriteVertices;
         pPool->stride = sizeof(PS2SpriteVertex);
         pPool->stash.ltm = matrix;
         pPool->stash.flags = 0;
-        pPool->stash.pipeline = D_0066CB94;
+        pPool->stash.pipeline = gPS2SpriteAtomicPipeline;
         pPool->stash.primType = rwPRIMTYPETRILIST;
         pPool->stash.indices = NULL;
         pPool->numElements = count;
         pPool->stash.numIndices = count;
         pPool->stash.numVerts = count;
         SetPipelineClippingEnabled(TRUE);
-        RxPipelineExecute(D_0066CB94, &pPool->stash, TRUE);
+        RxPipelineExecute(gPS2SpriteAtomicPipeline, &pPool->stash, TRUE);
         SetPipelineClippingEnabled(clip);
         return TRUE;
     }
@@ -149,26 +151,26 @@ RwBool PS2SpriteCornersRender(PS2SpriteCorners *pVerts, RwUInt32 count, RwMatrix
     if (pVerts)
     {
         RwBool clip = func_0035AF60();
-        D_0066CB84 = pVerts;
-        D_0066CB88 = (skyPrim_State & 0x20) != 0;
+        gPS2SpriteCornersVertices = pVerts;
+        gbPS2SpriteCornersFog = (skyPrim_State & 0x20) != 0;
         PS2Im3DPool *pPool = _rwIm3DGetPool();
-        pPool->elements = (void *)D_0066CB84;
+        pPool->elements = (void *)gPS2SpriteCornersVertices;
         // The RenderWare pool uses an 80-byte stride (0x58D874).
         pPool->stride = 0x50;
         pPool->stash.ltm = matrix;
         pPool->stash.flags = 0;
-        pPool->stash.pipeline = D_0066CB80;
+        pPool->stash.pipeline = gPS2SpriteCornersAtomicPipeline;
         pPool->stash.primType = rwPRIMTYPETRILIST;
         pPool->stash.indices = NULL;
         pPool->numElements = count;
         pPool->stash.numIndices = count;
         pPool->stash.numVerts = count;
         if (alternateState)
-            D_0066CB8C = TRUE;
+            gbPS2SpriteCornersAlternateCode = TRUE;
         else
-            D_0066CB8C = FALSE;
+            gbPS2SpriteCornersAlternateCode = FALSE;
         SetPipelineClippingEnabled(TRUE);
-        RxPipelineExecute(D_0066CB80, &pPool->stash, TRUE);
+        RxPipelineExecute(gPS2SpriteCornersAtomicPipeline, &pPool->stash, TRUE);
         SetPipelineClippingEnabled(clip);
         return TRUE;
     }
@@ -182,10 +184,10 @@ struct PS2TexturedTriangle
     RwRGBA colors[3];
 };
 
-const PS2TexturedTriangle *D_0066CC4C;
-RxPipeline *D_0066CC48;
-RwBool8 D_0066CC50;
-bool D_00668E88 = true;
+const PS2TexturedTriangle *gPS2TexturedTrianglesAlternateTriangles;
+RxPipeline *gPS2TexturedTrianglesAlternateAtomicPipeline;
+RwBool8 gbPS2TexturedTrianglesAlternateFog;
+bool gbPS2TexturedTrianglesAlternateTextured = true;
 
 // The init overlay assigns the alternate triangle callbacks at 0x898CA4 and 0x898CB8.
 // The instance and packet writer names are invented.
@@ -199,7 +201,7 @@ RwBool PS2TexturedTrianglesAlternateInstance(PS2SpriteMeshData *pData, void **cl
     RwUInt32 *pSecondColour = (RwUInt32 *)clusters[5];
     RwUInt32 *pThirdColour = (RwUInt32 *)clusters[6];
     const RwInt32 count = pData->mesh->numIndices;
-    const PS2TexturedTriangle *pTriangle = D_0066CC4C;
+    const PS2TexturedTriangle *pTriangle = gPS2TexturedTrianglesAlternateTriangles;
     const RwReal uvScale = 1.0f / 4096.0f;
 
     for (RwInt32 i = 0; i < count; i++, pTriangle++)
@@ -223,7 +225,7 @@ RwBool PS2TexturedTrianglesAlternateInstance(PS2SpriteMeshData *pData, void **cl
         *pSecondColour++ = *(const RwUInt32 *)&pTriangle->colors[1];
         *pThirdColour++ = *(const RwUInt32 *)&pTriangle->colors[2];
     }
-    D_0066CC4C = pTriangle;
+    gPS2TexturedTrianglesAlternateTriangles = pTriangle;
     return TRUE;
 }
 
@@ -232,25 +234,25 @@ RwBool PS2TexturedTrianglesAlternateRender(PS2TexturedTriangle *triangles, RwInt
     if (triangles)
     {
         RwBool clip = func_0035AF60();
-        D_0066CC4C = triangles;
+        gPS2TexturedTrianglesAlternateTriangles = triangles;
         const RwUInt64 primitive = skyPrim_State;
-        D_0066CC50 = (primitive & 0x20) != 0;
+        gbPS2TexturedTrianglesAlternateFog = (primitive & 0x20) != 0;
         const RwBool textured = (primitive & 0x10) != 0;
-        D_00668E88 = textured;
+        gbPS2TexturedTrianglesAlternateTextured = textured;
 
         PS2Im3DPool *pPool = _rwIm3DGetPool();
-        pPool->elements = (void *)D_0066CC4C;
+        pPool->elements = (void *)gPS2TexturedTrianglesAlternateTriangles;
         pPool->stride = sizeof(PS2TexturedTriangle);
         pPool->stash.ltm = matrix;
         pPool->stash.flags = 0;
-        pPool->stash.pipeline = D_0066CC48;
+        pPool->stash.pipeline = gPS2TexturedTrianglesAlternateAtomicPipeline;
         pPool->stash.primType = rwPRIMTYPETRILIST;
         pPool->stash.indices = NULL;
         pPool->numElements = count;
         pPool->stash.numIndices = count;
         pPool->stash.numVerts = count;
         SetPipelineClippingEnabled(TRUE);
-        RxPipelineExecute(D_0066CC48, &pPool->stash, TRUE);
+        RxPipelineExecute(gPS2TexturedTrianglesAlternateAtomicPipeline, &pPool->stash, TRUE);
         SetPipelineClippingEnabled(clip);
         return TRUE;
     }
@@ -346,7 +348,7 @@ RwBool8 PS2SpriteCornersWritePacket()
         *D_0066C270 = packet.qword;
         D_0066C270++;
 
-        if (D_0066CB88)
+        if (gbPS2SpriteCornersFog)
             primitive |= 1 << PRIM_FOG_SHIFT;
         packet.dword[1] = GIF_ST_RGBAQ_XYZF2 | ((RwUInt64)GIF_ST_RGBAQ_XYZF2 << 12) |
                           ((RwUInt64)GIF_ST_RGBAQ_XYZF2 << 24);
@@ -372,7 +374,7 @@ RwBool PS2SpriteCornersBridgeCallBack(RxPS2AllPipeData *pData)
     BuildingBridgeMaterial(pData);
     BuildingBridgeClipping(pData);
     // the second VU1 code for the render function's alternate state
-    pData->vu1CodeIndex = D_0066CB8C;
+    pData->vu1CodeIndex = gbPS2SpriteCornersAlternateCode;
     BuildingBridgeCode(pData);
     RwResEntry *pEntry = *pData->cacheEntryRef;
     ((PS2AllResEntryHeader *)(pEntry + 1))->clrCnt = 1;
@@ -395,8 +397,8 @@ RwBool8 PS2TexturedTrianglesAlternateWritePacket()
         // Repeat ST, RGBAQ, XYZF2 for the triangle's three vertices.
         packet.dword[1] = GIF_ST_RGBAQ_XYZF2 | ((RwUInt64)GIF_ST_RGBAQ_XYZF2 << 12) |
                           ((RwUInt64)GIF_ST_RGBAQ_XYZF2 << 24);
-        const RwUInt64 fog = (RwUInt32)(D_0066CC50 << PRIM_FOG_SHIFT);
-        const RwUInt64 texture = (RwUInt32)(D_00668E88 << PRIM_TEXTURE_SHIFT);
+        const RwUInt64 fog = (RwUInt32)(gbPS2TexturedTrianglesAlternateFog << PRIM_FOG_SHIFT);
+        const RwUInt64 texture = (RwUInt32)(gbPS2TexturedTrianglesAlternateTextured << PRIM_TEXTURE_SHIFT);
         const RwUInt64 primitive =
             (fog | PRIM_ALPHA_BLEND) | texture | PRIM_TRIANGLE_LIST | PRIM_GOURAUD_SHADING;
         packet.dword[0] = GifPackedTag(primitive, 9);
@@ -423,7 +425,7 @@ RwBool PS2TexturedTrianglesAlternateBridgeCallBack(RxPS2AllPipeData *pData)
     ((PS2AllResEntryHeader *)(pEntry + 1))->clrCnt = 1;
     BuildingBridgeEnd(pData);
     // the texture bit back as the render function found it
-    if (D_00668E88)
+    if (gbPS2TexturedTrianglesAlternateTextured)
         skyPrim_State |= 0x10;
     else
         skyPrim_State &= ~0x10;
@@ -471,35 +473,35 @@ RwBool PS2SpriteBridgeCallBack(RxPS2AllPipeData *pData)
     return BuildingBridgeEnd(pData);
 }
 
-const PS2TexturedTriangle *D_0066C5E4;
-RxPipeline *D_0066C5E0;
-RwBool8 D_0066C5E8;
-bool D_006680BC = true;
+const PS2TexturedTriangle *gPS2TexturedTrianglesTriangles;
+RxPipeline *gPS2TexturedTrianglesAtomicPipeline;
+RwBool8 gbPS2TexturedTrianglesFog;
+bool gbPS2TexturedTrianglesTextured = true;
 
 RwBool PS2TexturedTrianglesRender(PS2TexturedTriangle *triangles, RwInt32 count, RwMatrix *matrix)
 {
     if (triangles)
     {
         RwBool clip = func_0035AF60();
-        D_0066C5E4 = triangles;
+        gPS2TexturedTrianglesTriangles = triangles;
         const RwUInt64 primitive = skyPrim_State;
-        D_0066C5E8 = (primitive & 0x20) != 0;
+        gbPS2TexturedTrianglesFog = (primitive & 0x20) != 0;
         RwBool textured = (primitive & 0x10) != 0;
-        D_006680BC = textured;
+        gbPS2TexturedTrianglesTextured = textured;
 
         PS2Im3DPool *pPool = _rwIm3DGetPool();
-        pPool->elements = (void *)D_0066C5E4;
+        pPool->elements = (void *)gPS2TexturedTrianglesTriangles;
         pPool->stride = sizeof(PS2TexturedTriangle);
         pPool->stash.ltm = matrix;
         pPool->stash.flags = 0;
-        pPool->stash.pipeline = D_0066C5E0;
+        pPool->stash.pipeline = gPS2TexturedTrianglesAtomicPipeline;
         pPool->stash.primType = rwPRIMTYPETRILIST;
         pPool->stash.indices = NULL;
         pPool->numElements = count;
         pPool->stash.numIndices = count;
         pPool->stash.numVerts = count;
         SetPipelineClippingEnabled(FALSE);
-        RxPipelineExecute(D_0066C5E0, &pPool->stash, TRUE);
+        RxPipelineExecute(gPS2TexturedTrianglesAtomicPipeline, &pPool->stash, TRUE);
         SetPipelineClippingEnabled(clip);
         return TRUE;
     }
@@ -516,44 +518,44 @@ struct PS2SpriteQuad
     RwUInt8 pad44[12];
 };
 
-const PS2SpriteQuad *D_0066C5D0;
-RxPipeline *D_0066C5CC;
-RwBool8 D_0066C5D4;
-const PS2SpriteCorners *D_0066C5C4;
-RxPipeline *D_0066C5C0;
-const PS2SpriteVertex *D_0066C474;
-RxPipeline *D_0066C470;
-RwBool D_0066C478;
+const PS2SpriteQuad *gPS2SpriteQuadsVertices;
+RxPipeline *gPS2SpriteQuadsAtomicPipeline;
+RwBool8 gbPS2SpriteQuadsFog;
+const PS2SpriteCorners *gPS2SpriteQuadsAlternateVertices;
+RxPipeline *gPS2SpriteQuadsAlternateAtomicPipeline;
+const PS2SpriteVertex *gPS2Sprite2dVertices;
+RxPipeline *gPS2Sprite2dAtomicPipeline;
+RwBool gbPS2Sprite2dAlternateCode;
 
 // the material pipelines AtomicMaterialPipelines_overlay.cpp creates (each with the atomic pipeline after it)
-RxPipeline *D_0066C46C;
-RxPipeline *D_0066C5BC;
-RxPipeline *D_0066C5C8;
-RxPipeline *D_0066C5DC;
-RxPipeline *D_0066CB7C;
-RxPipeline *D_0066CB90;
-RxPipeline *D_0066CC44;
+RxPipeline *gPS2Sprite2dMaterialPipeline;
+RxPipeline *gPS2SpriteQuadsAlternateMaterialPipeline;
+RxPipeline *gPS2SpriteQuadsMaterialPipeline;
+RxPipeline *gPS2TexturedTrianglesMaterialPipeline;
+RxPipeline *gPS2SpriteCornersMaterialPipeline;
+RxPipeline *gPS2SpriteMaterialPipeline;
+RxPipeline *gPS2TexturedTrianglesAlternateMaterialPipeline;
 
 RwBool PS2SpriteQuadsRender(PS2SpriteQuad *vertices, RwInt32 count, RwMatrix *matrix, RwBool fog)
 {
     if (vertices)
     {
         RwBool clip = func_0035AF60();
-        D_0066C5D0 = vertices;
-        D_0066C5D4 = fog;
+        gPS2SpriteQuadsVertices = vertices;
+        gbPS2SpriteQuadsFog = fog;
         PS2Im3DPool *pPool = _rwIm3DGetPool();
-        pPool->elements = (void *)D_0066C5D0;
+        pPool->elements = (void *)gPS2SpriteQuadsVertices;
         pPool->stride = sizeof(PS2SpriteQuad);
         pPool->stash.ltm = matrix;
         pPool->stash.flags = 0;
-        pPool->stash.pipeline = D_0066C5CC;
+        pPool->stash.pipeline = gPS2SpriteQuadsAtomicPipeline;
         pPool->stash.primType = rwPRIMTYPETRILIST;
         pPool->stash.indices = NULL;
         pPool->numElements = count;
         pPool->stash.numIndices = count;
         pPool->stash.numVerts = count;
         SetPipelineClippingEnabled(FALSE);
-        RxPipelineExecute(D_0066C5CC, &pPool->stash, TRUE);
+        RxPipelineExecute(gPS2SpriteQuadsAtomicPipeline, &pPool->stash, TRUE);
         SetPipelineClippingEnabled(clip);
         return TRUE;
     }
@@ -565,20 +567,20 @@ RwBool PS2SpriteQuadsAlternateRender(PS2SpriteCorners *vertices, RwInt32 count, 
     if (vertices)
     {
         RwBool clip = func_0035AF60();
-        D_0066C5C4 = vertices;
+        gPS2SpriteQuadsAlternateVertices = vertices;
         PS2Im3DPool *pPool = _rwIm3DGetPool();
-        pPool->elements = (void *)D_0066C5C4;
+        pPool->elements = (void *)gPS2SpriteQuadsAlternateVertices;
         pPool->stride = sizeof(PS2SpriteCorners);
         pPool->stash.ltm = matrix;
         pPool->stash.flags = 0;
-        pPool->stash.pipeline = D_0066C5C0;
+        pPool->stash.pipeline = gPS2SpriteQuadsAlternateAtomicPipeline;
         pPool->stash.primType = rwPRIMTYPETRILIST;
         pPool->stash.indices = NULL;
         pPool->numElements = count;
         pPool->stash.numIndices = count;
         pPool->stash.numVerts = count;
         SetPipelineClippingEnabled(FALSE);
-        RxPipelineExecute(D_0066C5C0, &pPool->stash, TRUE);
+        RxPipelineExecute(gPS2SpriteQuadsAlternateAtomicPipeline, &pPool->stash, TRUE);
         SetPipelineClippingEnabled(clip);
         return TRUE;
     }
@@ -590,24 +592,24 @@ RwBool PS2Sprite2dRender(PS2SpriteVertex *vertices, RwInt32 count, RwMatrix *mat
     if (vertices)
     {
         RwBool clip = func_0035AF60();
-        D_0066C474 = vertices;
+        gPS2Sprite2dVertices = vertices;
         PS2Im3DPool *pPool = _rwIm3DGetPool();
-        pPool->elements = (void *)D_0066C474;
+        pPool->elements = (void *)gPS2Sprite2dVertices;
         pPool->stride = sizeof(PS2SpriteVertex);
         pPool->stash.ltm = matrix;
         pPool->stash.flags = 0;
-        pPool->stash.pipeline = D_0066C470;
+        pPool->stash.pipeline = gPS2Sprite2dAtomicPipeline;
         pPool->stash.primType = rwPRIMTYPETRILIST;
         pPool->stash.indices = NULL;
         pPool->numElements = count;
         pPool->stash.numIndices = count;
         pPool->stash.numVerts = count;
         if (alternate)
-            D_0066C478 = TRUE;
+            gbPS2Sprite2dAlternateCode = TRUE;
         else
-            D_0066C478 = FALSE;
+            gbPS2Sprite2dAlternateCode = FALSE;
         SetPipelineClippingEnabled(FALSE);
-        RxPipelineExecute(D_0066C470, &pPool->stash, TRUE);
+        RxPipelineExecute(gPS2Sprite2dAtomicPipeline, &pPool->stash, TRUE);
         SetPipelineClippingEnabled(clip);
         return TRUE;
     }
@@ -625,7 +627,7 @@ RwBool PS2SpriteQuadsAlternateInstance(PS2SpriteMeshData *pData, void **clusters
     RwReal *pThirdPosition = (RwReal *)clusters[4];
     RwInt16 *pTopUV = (RwInt16 *)clusters[5];
     RwInt16 *pBottomUV = (RwInt16 *)clusters[6];
-    const PS2SpriteCorners *pVertex = D_0066C5C4;
+    const PS2SpriteCorners *pVertex = gPS2SpriteQuadsAlternateVertices;
     RwInt32 count = pMesh->numIndices;
 
     for (RwInt32 i = 0; i < count; i++, pVertex++)
@@ -656,7 +658,7 @@ RwBool PS2SpriteQuadsAlternateInstance(PS2SpriteMeshData *pData, void **clusters
         *pBottomUV++ = pVertex->bottomUV[2];
         *pBottomUV++ = pVertex->bottomUV[3];
     }
-    D_0066C5C4 = pVertex;
+    gPS2SpriteQuadsAlternateVertices = pVertex;
     return TRUE;
 }
 
@@ -672,7 +674,7 @@ RwBool PS2TexturedTrianglesInstance(PS2SpriteMeshData *pData, void **clusters)
     RwUInt32 *pSecondColour = (RwUInt32 *)clusters[5];
     RwUInt32 *pThirdColour = (RwUInt32 *)clusters[6];
     const RwInt32 count = pMesh->numIndices;
-    const PS2TexturedTriangle *pTriangle = D_0066C5E4;
+    const PS2TexturedTriangle *pTriangle = gPS2TexturedTrianglesTriangles;
     const RwReal uvScale = 1.0f / 4096.0f;
 
     for (RwInt32 i = 0; i < count; i++, pTriangle++)
@@ -696,7 +698,7 @@ RwBool PS2TexturedTrianglesInstance(PS2SpriteMeshData *pData, void **clusters)
         *pSecondColour++ = *(const RwUInt32 *)&pTriangle->colors[1];
         *pThirdColour++ = *(const RwUInt32 *)&pTriangle->colors[2];
     }
-    D_0066C5E4 = pTriangle;
+    gPS2TexturedTrianglesTriangles = pTriangle;
     return TRUE;
 }
 
@@ -707,7 +709,7 @@ RwBool PS2Sprite2dInstance(PS2SpriteMeshData *pData, void **clusters)
     RwUInt8 *pColour = (RwUInt8 *)clusters[1];
     RwReal *pShape = (RwReal *)clusters[2];
     RwInt16 *pTexCoords = (RwInt16 *)clusters[3];
-    const PS2SpriteVertex *pVertex = D_0066C474;
+    const PS2SpriteVertex *pVertex = gPS2Sprite2dVertices;
 
     for (RwUInt32 i = 0; i < pMesh->numIndices; i++, pVertex++)
     {
@@ -727,7 +729,7 @@ RwBool PS2Sprite2dInstance(PS2SpriteMeshData *pData, void **clusters)
         *pTexCoords++ = pVertex->u2;
         *pTexCoords++ = pVertex->v2;
     }
-    D_0066C474 = pVertex;
+    gPS2Sprite2dVertices = pVertex;
     return TRUE;
 }
 
@@ -739,7 +741,7 @@ RwBool PS2SpriteQuadsInstance(PS2SpriteMeshData *pData, void **clusters)
     RwReal *pSecondPosition = (RwReal *)clusters[2];
     RwReal *pThirdPosition = (RwReal *)clusters[3];
     RwReal *pRectangle = (RwReal *)clusters[4];
-    const PS2SpriteQuad *pVertex = D_0066C5D0;
+    const PS2SpriteQuad *pVertex = gPS2SpriteQuadsVertices;
     const RwInt32 count = pMesh->numIndices;
 
     for (RwInt32 i = 0; i < count; i++, pVertex++)
@@ -762,7 +764,7 @@ RwBool PS2SpriteQuadsInstance(PS2SpriteMeshData *pData, void **clusters)
         *pRectangle++ = pVertex->rectangle[2];
         *pRectangle++ = pVertex->rectangle[3];
     }
-    D_0066C5D0 = pVertex;
+    gPS2SpriteQuadsVertices = pVertex;
     return TRUE;
 }
 
@@ -782,8 +784,8 @@ RwBool8 PS2TexturedTrianglesWritePacket()
         // Repeat ST, RGBAQ, XYZF2 for the triangle's three vertices.
         packet.dword[1] = GIF_ST_RGBAQ_XYZF2 | ((RwUInt64)GIF_ST_RGBAQ_XYZF2 << 12) |
                           ((RwUInt64)GIF_ST_RGBAQ_XYZF2 << 24);
-        const RwUInt64 fog = (RwUInt32)(D_0066C5E8 << PRIM_FOG_SHIFT);
-        const RwUInt64 texture = (RwUInt32)(D_006680BC << PRIM_TEXTURE_SHIFT);
+        const RwUInt64 fog = (RwUInt32)(gbPS2TexturedTrianglesFog << PRIM_FOG_SHIFT);
+        const RwUInt64 texture = (RwUInt32)(gbPS2TexturedTrianglesTextured << PRIM_TEXTURE_SHIFT);
         const RwUInt64 primitive =
             (fog | PRIM_ALPHA_BLEND) | texture | PRIM_TRIANGLE_LIST | PRIM_GOURAUD_SHADING;
         packet.dword[0] = GifPackedTag(primitive, 9);
@@ -805,7 +807,7 @@ RwBool PS2TexturedTrianglesBridgeCallBack(RxPS2AllPipeData *pData)
     BuildingBridgeMaterial(pData);
     BuildingBridgeClipping(pData);
     // the second VU1 code: the fogging one
-    if (D_0066C5E8)
+    if (gbPS2TexturedTrianglesFog)
         pData->vu1CodeIndex = 1;
     else
         pData->vu1CodeIndex = 0;
@@ -814,7 +816,7 @@ RwBool PS2TexturedTrianglesBridgeCallBack(RxPS2AllPipeData *pData)
     ((PS2AllResEntryHeader *)(pEntry + 1))->clrCnt = 1;
     BuildingBridgeEnd(pData);
     // the texture bit back as the render function found it
-    if (D_006680BC)
+    if (gbPS2TexturedTrianglesTextured)
         skyPrim_State |= 0x10;
     else
         skyPrim_State &= ~0x10;
@@ -854,7 +856,7 @@ RwBool PS2Sprite2dBridgeCallBack(RxPS2AllPipeData *pData)
     BuildingBridgeMaterial(pData);
     BuildingBridgeClipping(pData);
     // the second VU1 code for the render function's alternate state
-    pData->vu1CodeIndex = D_0066C478;
+    pData->vu1CodeIndex = gbPS2Sprite2dAlternateCode;
     BuildingBridgeCode(pData);
     RwResEntry *pEntry = *pData->cacheEntryRef;
     ((PS2AllResEntryHeader *)(pEntry + 1))->clrCnt = 1;
@@ -914,7 +916,7 @@ RwBool8 PS2SpriteQuadsWritePacket()
         *D_0066C270 = packet.qword;
         D_0066C270++;
 
-        if (D_0066C5D4)
+        if (gbPS2SpriteQuadsFog)
             prim |= 1 << PRIM_FOG_SHIFT;
         const RwUInt64 primitiveField = (RwUInt32)(prim << 15);
         packet.dword[1] = GIF_ST_RGBAQ_XYZF2 | (GIF_ST_XYZF2 << 12) | (GIF_ST_XYZF2 << 20) |
@@ -937,7 +939,7 @@ RwBool PS2SpriteQuadsBridgeCallBack(RxPS2AllPipeData *pData)
     BuildingBridgeMaterial(pData);
     BuildingBridgeClipping(pData);
     // the second VU1 code: the fogging one
-    if (D_0066C5D4)
+    if (gbPS2SpriteQuadsFog)
         pData->vu1CodeIndex = 1;
     else
         pData->vu1CodeIndex = 0;
@@ -982,7 +984,7 @@ extern RwInt32 D_0066C3C0;
 extern RwUInt8 skyTransType;
 // the immediate-mode pipelines' meshes' materials (untextured white, alpha 254), in .data after each material
 // pipeline's VU program table
-RpMaterial D_0064B5A0 = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
+RpMaterial gPS2TexturedTrianglesAlternateMeshMaterial = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
 
 enum
 {
@@ -1065,58 +1067,58 @@ static inline RwBool SetupPS2ImmediateModeAtomic(rwPS2AllPipeData *pObject, RwMa
 
 RwBool PS2TexturedTrianglesAlternateAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
 {
-    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &D_0064B5A0);
+    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &gPS2TexturedTrianglesAlternateMeshMaterial);
 }
 
-RpMaterial D_0064A540 = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
-RpMaterial D_0064A4A0 = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
-RpMaterial D_00624A20 = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
-RpMaterial D_00624AC0 = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
+RpMaterial gPS2SpriteMeshMaterial = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
+RpMaterial gPS2SpriteCornersMeshMaterial = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
+RpMaterial gPS2Sprite2dMeshMaterial = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
+RpMaterial gImmediateMode3DMeshMaterial = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
 
 RwBool PS2SpriteAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
 {
-    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &D_0064A540);
+    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &gPS2SpriteMeshMaterial);
 }
 
 RwBool PS2SpriteCornersAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
 {
-    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &D_0064A4A0);
+    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &gPS2SpriteCornersMeshMaterial);
 }
 
 RwBool PS2Sprite2dAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
 {
-    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &D_00624A20);
+    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &gPS2Sprite2dMeshMaterial);
 }
 
 RwBool ImmediateMode3DAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
 {
-    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &D_00624AC0);
+    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &gImmediateMode3DMeshMaterial);
 }
 
-RpMaterial D_00625B70 = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
+RpMaterial gGrassMeshMaterial = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
 
 RwBool GrassAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
 {
-    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &D_00625B70);
+    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &gGrassMeshMaterial);
 }
 
-RpMaterial D_00625DC0 = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
+RpMaterial gPS2SpriteQuadsAlternateMeshMaterial = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
 
 RwBool PS2SpriteQuadsAlternateAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
 {
-    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &D_00625DC0);
+    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &gPS2SpriteQuadsAlternateMeshMaterial);
 }
 
-RpMaterial D_00625E60 = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
+RpMaterial gPS2SpriteQuadsMeshMaterial = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
 
 RwBool PS2SpriteQuadsAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
 {
-    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &D_00625E60);
+    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &gPS2SpriteQuadsMeshMaterial);
 }
 
-RpMaterial D_00625F00 = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
+RpMaterial gPS2TexturedTrianglesMeshMaterial = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
 
 RwBool PS2TexturedTrianglesAtomicSetup(rwPS2AllPipeData *pObject, RwMatrix **pMatrix)
 {
-    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &D_00625F00);
+    return SetupPS2ImmediateModeAtomic(pObject, pMatrix, &gPS2TexturedTrianglesMeshMaterial);
 }

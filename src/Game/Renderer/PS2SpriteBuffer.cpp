@@ -55,8 +55,8 @@ PS2SpriteBuffer gPS2SpriteBuffer;
 RwImVertexIndex *TempBufferRenderIndexList = gPS2SpriteBuffer.immediateMode.indices;
 
 // The PS2 sprite buffer caches the near and far screen depths at 0x003C4EB0.
-RwReal D_0066C480;
-RwReal D_0066C47C;
+RwReal gPS2SpriteNearScreenZ;
+RwReal gPS2SpriteFarScreenZ;
 extern "C" float sinf(float angle);
 extern "C" float cosf(float angle);
 
@@ -169,8 +169,8 @@ void FlushPS2SpriteBuffer()
 
 void InitPS2SpriteBuffer()
 {
-    D_0066C480 = RwIm2DGetNearScreenZ();
-    D_0066C47C = RwIm2DGetFarScreenZ();
+    gPS2SpriteNearScreenZ = RwIm2DGetNearScreenZ();
+    gPS2SpriteFarScreenZ = RwIm2DGetFarScreenZ();
 }
 
 // These five submitter names are inferred from the data written to the sprite buffer.
@@ -233,7 +233,7 @@ void AddPS2ScreenSprite(RwReal x, RwReal y, RwReal halfWidth, RwReal halfHeight,
     const int mode = 0;
     gPS2SpriteBuffer.SetMode(mode);
     PS2SpriteVertex *pVertex = gPS2SpriteBuffer.ReserveSprites(1);
-    const RwReal depth = D_0066C480;
+    const RwReal depth = gPS2SpriteNearScreenZ;
     pVertex->position.x = x;
     pVertex->position.y = y;
     pVertex->position.z = depth;
@@ -262,7 +262,7 @@ void AddPS2ScreenSpriteUV(RwReal x, RwReal y, RwReal halfWidth, RwReal halfHeigh
     const int mode = 0;
     gPS2SpriteBuffer.SetMode(mode);
     PS2SpriteVertex *pVertex = gPS2SpriteBuffer.ReserveSprites(1);
-    const RwReal depth = D_0066C480;
+    const RwReal depth = gPS2SpriteNearScreenZ;
     pVertex->position.x = x;
     pVertex->position.y = y;
     pVertex->position.z = depth;

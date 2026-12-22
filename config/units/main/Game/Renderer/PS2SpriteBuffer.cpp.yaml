@@ -8,8 +8,6 @@ matched:
 - AddPS2SpriteTriangle__FP5RwV3dP11RwTexCoordsP6RwRGBAUcUc
 - AddPS2Sprite__FRC5RwV3dffUcUcUcUsUci
 - Commit__15PS2SpriteBufferFii
-- D_0066C47C
-- D_0066C480
 - FlushPS2SpriteBuffer__Fv
 - Flush__15PS2SpriteBufferFv
 - InitPS2SpriteBuffer__Fv
@@ -23,5 +21,7 @@ matched:
 - TempVertexBuffer
 - __sinit_PS2SpriteBuffer.cpp
 - gPS2SpriteBuffer
+- gPS2SpriteFarScreenZ
+- gPS2SpriteNearScreenZ
 constants:
   Flush__15PS2SpriteBufferFv+0x28: 0x00650AE0

@@ -3,7 +3,6 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - CCTV__12CPostEffectsFv
 - ColourFilter__12CPostEffectsF6RwRGBA6RwRGBA
-- D_0086A240
 - DarknessFilter__12CPostEffectsFi
 - DrawQuadSetDefaultUVs__12CPostEffectsFv
 - DrawQuad__12CPostEffectsFffffUcUcUcUcP8RwRaster
@@ -45,6 +44,7 @@ matched:
 - UnderWaterRipple__12CPostEffectsF6RwRGBAffiff
 - Update__12CPostEffectsFv
 - __sinit_PostEffects.cpp
+- gGallerySpritePacket
 - gPostEffectFarClip
 - gPostEffectFogShade
 - gPostWorldFilterGreenMask

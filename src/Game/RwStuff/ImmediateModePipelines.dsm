@@ -35,11 +35,11 @@
 					;    z: the projection's z term (-2fn/(f-n), parallel -(f+n)/(f-n)), w: far
 	.equ VU1_CLIP_Y,        1022	; likewise for the height; z: (f+n)/(f-n) (parallel 2/(f-n)), w: near
 	; the water's constants (PS2WaterWriteSetupPacket uploads 965-969 with every batch)
-	.equ WATER_WAVES,       965	; D_00667D40-D_00667D4C: the waves' parameters
+	.equ WATER_WAVES,       965	; gWaterBigWavesFreq, gWaterBigWavesPhase, gWaterSmallWaves1Freq, gWaterSmallWaves1Phase: the waves' parameters
 	.equ WATER_FADE,        966	; x: fade end / (fade end - fade start), y: -1 / (fade end - fade start) (squared
-					;    distances: the waves fade out away from the camera), z, w: D_00667D50/54
-	.equ WATER_WAVES2,      967	; x, y, z: D_00667D58-D_00667D60
-	.equ WATER_CAMERA,      968	; the camera's position (CWaterLevel::RenderWater's, D_0083D3B0)
+					;    distances: the waves fade out away from the camera), z, w: gWaterSmallWaves2Freq/Phase
+	.equ WATER_WAVES2,      967	; x, y, z: gWaterBigWavesAmpl, gWaterSmallWaves1Ampl, gWaterSmallWaves2Ampl
+	.equ WATER_CAMERA,      968	; the camera's position (CWaterLevel::RenderWater's, gWaterCameraPos)
 	.equ WATER_GIF_TAG,     969	; the triangles' GIF tag: PRIM, ST RGBAQ XYZF2 for three vertices
 	; the programs' own
 	.equ DETAIL_PRIM,       970	; 970-975: the primitive's grid set-up, a table the grid walk indexes (detailed)

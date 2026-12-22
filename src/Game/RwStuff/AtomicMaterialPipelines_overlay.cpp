@@ -8,8 +8,8 @@ RwBool PS2Sprite2dAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 extern "C" RxPipeline *func_00896BA0(RxPipeline *pMaterialPipeline);
 DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00896BA0, PS2Sprite2dAtomicSetup)
 
-extern RxPipeline *D_0066C46C;
-extern RxPipeline *D_0066C470;
+extern RxPipeline *gPS2Sprite2dMaterialPipeline;
+extern RxPipeline *gPS2Sprite2dAtomicPipeline;
 
 extern "C" RxPipeline *func_00896CB0();
 RwBool PS2SpriteAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
@@ -17,8 +17,8 @@ RwBool PS2SpriteAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 extern "C" RxPipeline *func_00896FE0(RxPipeline *pMaterialPipeline);
 DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00896FE0, PS2SpriteAtomicSetup)
 
-extern RxPipeline *D_0066CB90;
-extern RxPipeline *D_0066CB94;
+extern RxPipeline *gPS2SpriteMaterialPipeline;
+extern RxPipeline *gPS2SpriteAtomicPipeline;
 
 extern "C" RxPipeline *func_008970F0();
 RwBool PS2SpriteQuadsAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
@@ -26,8 +26,8 @@ RwBool PS2SpriteQuadsAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatri
 extern "C" RxPipeline *func_008974B0(RxPipeline *pMaterialPipeline);
 DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_008974B0, PS2SpriteQuadsAtomicSetup)
 
-extern RxPipeline *D_0066C5C8;
-extern RxPipeline *D_0066C5CC;
+extern RxPipeline *gPS2SpriteQuadsMaterialPipeline;
+extern RxPipeline *gPS2SpriteQuadsAtomicPipeline;
 
 extern "C" RxPipeline *func_008975C0();
 RwBool PS2SpriteCornersAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
@@ -35,8 +35,8 @@ RwBool PS2SpriteCornersAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMat
 extern "C" RxPipeline *func_00897A70(RxPipeline *pMaterialPipeline);
 DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00897A70, PS2SpriteCornersAtomicSetup)
 
-extern RxPipeline *D_0066CB7C;
-extern RxPipeline *D_0066CB80;
+extern RxPipeline *gPS2SpriteCornersMaterialPipeline;
+extern RxPipeline *gPS2SpriteCornersAtomicPipeline;
 
 extern "C" RxPipeline *func_00897B80();
 RwBool PS2SpriteQuadsAlternateAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
@@ -44,8 +44,8 @@ RwBool PS2SpriteQuadsAlternateAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **pp
 extern "C" RxPipeline *func_00898020(RxPipeline *pMaterialPipeline);
 DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00898020, PS2SpriteQuadsAlternateAtomicSetup)
 
-extern RxPipeline *D_0066C5BC;
-extern RxPipeline *D_0066C5C0;
+extern RxPipeline *gPS2SpriteQuadsAlternateMaterialPipeline;
+extern RxPipeline *gPS2SpriteQuadsAlternateAtomicPipeline;
 
 extern "C" RxPipeline *func_00898130();
 RwBool PS2TexturedTrianglesAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
@@ -53,8 +53,8 @@ RwBool PS2TexturedTrianglesAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppVie
 extern "C" RxPipeline *func_008985F0(RxPipeline *pMaterialPipeline);
 DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_008985F0, PS2TexturedTrianglesAtomicSetup)
 
-extern RxPipeline *D_0066C5DC;
-extern RxPipeline *D_0066C5E0;
+extern RxPipeline *gPS2TexturedTrianglesMaterialPipeline;
+extern RxPipeline *gPS2TexturedTrianglesAtomicPipeline;
 
 extern "C" RxPipeline *func_00898700();
 RwBool PS2TexturedTrianglesAlternateAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
@@ -62,11 +62,11 @@ RwBool PS2TexturedTrianglesAlternateAtomicSetup(rwPS2AllPipeData *pData, RwMatri
 extern "C" RxPipeline *func_00898CE0(RxPipeline *pMaterialPipeline);
 DEFINE_PS2_ATOMIC_NODE_PIPELINE(func_00898CE0, PS2TexturedTrianglesAlternateAtomicSetup)
 
-extern RxPipeline *D_0066CC44;
-extern RxPipeline *D_0066CC48;
+extern RxPipeline *gPS2TexturedTrianglesAlternateMaterialPipeline;
+extern RxPipeline *gPS2TexturedTrianglesAlternateAtomicPipeline;
 
-extern RwUInt32 D_0066C47C;
-extern RwUInt32 D_0066C480;
+extern RwUInt32 gPS2SpriteFarScreenZ;
+extern RwUInt32 gPS2SpriteNearScreenZ;
 
 static inline RwBool CreateAtomicMaterialPair(RxPipeline *&pMaterialPipeline, RxPipeline *&pAtomicPipeline,
     RxPipeline *(*CreateMaterialPipeline)(), RxPipeline *(*CreateAtomicPipeline)(RxPipeline *))
@@ -84,29 +84,29 @@ static inline RwBool CreateAtomicMaterialPair(RxPipeline *&pMaterialPipeline, Rx
 
 bool InitialiseAtomicMaterialPipelines()
 {
-    if (!CreateAtomicMaterialPair(D_0066C46C, D_0066C470, func_00896860, func_00896BA0))
+    if (!CreateAtomicMaterialPair(gPS2Sprite2dMaterialPipeline, gPS2Sprite2dAtomicPipeline, func_00896860, func_00896BA0))
         return false;
 
-    if (!CreateAtomicMaterialPair(D_0066CB90, D_0066CB94, func_00896CB0, func_00896FE0))
+    if (!CreateAtomicMaterialPair(gPS2SpriteMaterialPipeline, gPS2SpriteAtomicPipeline, func_00896CB0, func_00896FE0))
         return false;
 
-    if (!CreateAtomicMaterialPair(D_0066C5C8, D_0066C5CC, func_008970F0, func_008974B0))
+    if (!CreateAtomicMaterialPair(gPS2SpriteQuadsMaterialPipeline, gPS2SpriteQuadsAtomicPipeline, func_008970F0, func_008974B0))
         return false;
 
-    if (!CreateAtomicMaterialPair(D_0066CB7C, D_0066CB80, func_008975C0, func_00897A70))
+    if (!CreateAtomicMaterialPair(gPS2SpriteCornersMaterialPipeline, gPS2SpriteCornersAtomicPipeline, func_008975C0, func_00897A70))
         return false;
 
-    if (!CreateAtomicMaterialPair(D_0066C5BC, D_0066C5C0, func_00897B80, func_00898020))
+    if (!CreateAtomicMaterialPair(gPS2SpriteQuadsAlternateMaterialPipeline, gPS2SpriteQuadsAlternateAtomicPipeline, func_00897B80, func_00898020))
         return false;
 
-    if (!CreateAtomicMaterialPair(D_0066C5DC, D_0066C5E0, func_00898130, func_008985F0))
+    if (!CreateAtomicMaterialPair(gPS2TexturedTrianglesMaterialPipeline, gPS2TexturedTrianglesAtomicPipeline, func_00898130, func_008985F0))
         return false;
 
-    if (!CreateAtomicMaterialPair(D_0066CC44, D_0066CC48, func_00898700, func_00898CE0))
+    if (!CreateAtomicMaterialPair(gPS2TexturedTrianglesAlternateMaterialPipeline, gPS2TexturedTrianglesAlternateAtomicPipeline, func_00898700, func_00898CE0))
         return false;
 
-    D_0066C480 = 0;
-    D_0066C47C = 0;
+    gPS2SpriteNearScreenZ = 0;
+    gPS2SpriteFarScreenZ = 0;
     return true;
 }
 

@@ -13,12 +13,12 @@ union PS2WaterDmaPacket
 
 extern RwUInt128 *D_0066C270;
 extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
-RwReal D_0066C488;  // (CWaterLevel::RenderWater sets it)
+RwReal gWaterWavesFadeStartSq;  // (CWaterLevel::RenderWater sets it)
 // the setup packet's wave parameters (CWaterLevel::RenderWater sets them), 1.0 to begin with (0x667D40-0x667D64)
-RwReal D_00667D40 = 1.0f, D_00667D44 = 1.0f, D_00667D48 = 1.0f, D_00667D4C = 1.0f;
-RwReal D_00667D50 = 1.0f, D_00667D54 = 1.0f, D_00667D58 = 1.0f, D_00667D5C = 1.0f, D_00667D60 = 1.0f, D_00667D64 = 1.0f;
+RwReal gWaterBigWavesFreq = 1.0f, gWaterBigWavesPhase = 1.0f, gWaterSmallWaves1Freq = 1.0f, gWaterSmallWaves1Phase = 1.0f;
+RwReal gWaterSmallWaves2Freq = 1.0f, gWaterSmallWaves2Phase = 1.0f, gWaterBigWavesAmpl = 1.0f, gWaterSmallWaves1Ampl = 1.0f, gWaterSmallWaves2Ampl = 1.0f, gWaterWavesFadeEndSq = 1.0f;
 // The setup packet reads the camera position saved by CWaterLevel::RenderWater.
-CVector D_0083D3B0(0.0f, 0.0f, 0.0f);
+CVector gWaterCameraPos(0.0f, 0.0f, 0.0f);
 
 // 0x003C5D70, name invented
 RwBool8 PS2WaterWriteSetupPacket()
@@ -38,31 +38,31 @@ RwBool8 PS2WaterWriteSetupPacket()
         *D_0066C270 = packet.qword;
         D_0066C270++;
 
-        packet.real[0] = D_00667D40;
-        packet.real[1] = D_00667D44;
-        packet.real[2] = D_00667D48;
-        packet.real[3] = D_00667D4C;
+        packet.real[0] = gWaterBigWavesFreq;
+        packet.real[1] = gWaterBigWavesPhase;
+        packet.real[2] = gWaterSmallWaves1Freq;
+        packet.real[3] = gWaterSmallWaves1Phase;
         *D_0066C270 = packet.qword;
         D_0066C270++;
 
-        const RwReal blendEndSq = D_00667D64;
-        const RwReal blendRangeSq = blendEndSq - D_0066C488;
+        const RwReal blendEndSq = gWaterWavesFadeEndSq;
+        const RwReal blendRangeSq = blendEndSq - gWaterWavesFadeStartSq;
         packet.real[0] = blendEndSq / blendRangeSq;
         packet.real[1] = -1.0f / blendRangeSq;
-        packet.real[2] = D_00667D50;
-        packet.real[3] = D_00667D54;
+        packet.real[2] = gWaterSmallWaves2Freq;
+        packet.real[3] = gWaterSmallWaves2Phase;
         *D_0066C270 = packet.qword;
         D_0066C270++;
 
-        packet.real[0] = D_00667D58;
-        packet.real[1] = D_00667D5C;
-        packet.real[2] = D_00667D60;
+        packet.real[0] = gWaterBigWavesAmpl;
+        packet.real[1] = gWaterSmallWaves1Ampl;
+        packet.real[2] = gWaterSmallWaves2Ampl;
         *D_0066C270 = packet.qword;
         D_0066C270++;
 
-        packet.real[0] = D_0083D3B0.x;
-        packet.real[1] = D_0083D3B0.y;
-        packet.real[2] = D_0083D3B0.z;
+        packet.real[0] = gWaterCameraPos.x;
+        packet.real[1] = gWaterCameraPos.y;
+        packet.real[2] = gWaterCameraPos.z;
         *D_0066C270 = packet.qword;
         D_0066C270++;
 
@@ -85,7 +85,7 @@ RwBool8 PS2WaterWriteSetupPacket()
     return available;
 }
 
-extern RwInt32 D_00667D68; // the VU1 program, PS2WaterPacketBuffer.cpp's PS2WaterProgram
+extern RwInt32 gPS2WaterProgram; // the VU1 program, PS2WaterPacketBuffer.cpp's PS2WaterProgram
 
 // 0x003C5F20, name invented: the water material pipeline's bridge (ImmediateModePipelines_overlay.cpp's), the sprite
 // bridges' (SpritePipelinePS2.cpp) without a texture of its own
@@ -108,7 +108,7 @@ RwBool PS2WaterBridgeCallBack(RxPS2AllPipeData *pData)
     }
     BuildingBridgeMaterial(pData);
     BuildingBridgeClipping(pData);
-    pData->vu1CodeIndex = D_00667D68;
+    pData->vu1CodeIndex = gPS2WaterProgram;
     BuildingBridgeCode(pData);
     RwResEntry *pEntry = *pData->cacheEntryRef;
     ((PS2AllResEntryHeader *)(pEntry + 1))->clrCnt = 1;

@@ -290,7 +290,7 @@ enum PS2WaterProgram
     WATER_FLAT_RECTANGLE_PROGRAM,
     WATER_DETAILED_RECTANGLE_PROGRAM
 };
-PS2WaterProgram D_00667D68 = WATER_FLAT_RECTANGLE_PROGRAM;  // (0x667D68)
+PS2WaterProgram gPS2WaterProgram = WATER_FLAT_RECTANGLE_PROGRAM;  // (0x667D68)
 
 // 0x003C6720, name invented
 RwBool PS2WaterRender(const PS2WaterInstancePacket *packets, RwUInt32 count,
@@ -323,16 +323,16 @@ RwBool PS2WaterRender(const PS2WaterInstancePacket *packets, RwUInt32 count,
         switch (shape)
         {
         case WATER_SHAPE_DETAILED_TRIANGLE:
-            D_00667D68 = WATER_DETAILED_TRIANGLE_PROGRAM;
+            gPS2WaterProgram = WATER_DETAILED_TRIANGLE_PROGRAM;
             break;
         case WATER_SHAPE_FLAT_TRIANGLE:
-            D_00667D68 = WATER_FLAT_TRIANGLE_PROGRAM;
+            gPS2WaterProgram = WATER_FLAT_TRIANGLE_PROGRAM;
             break;
         case WATER_SHAPE_DETAILED_RECTANGLE:
-            D_00667D68 = WATER_DETAILED_RECTANGLE_PROGRAM;
+            gPS2WaterProgram = WATER_DETAILED_RECTANGLE_PROGRAM;
             break;
         case WATER_SHAPE_FLAT_RECTANGLE:
-            D_00667D68 = WATER_FLAT_RECTANGLE_PROGRAM;
+            gPS2WaterProgram = WATER_FLAT_RECTANGLE_PROGRAM;
             break;
         }
         SetPipelineClippingEnabled(FALSE);

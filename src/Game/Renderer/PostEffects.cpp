@@ -167,8 +167,8 @@ int32 CPostEffects::m_defScreenXPosn;
 int32 CPostEffects::m_defScreenYPosn;
 RwRaster *CPostEffects::pRasterFrontBuffer = NULL;
 // the gallery's sprite packet, which DisplayGs.cpp builds (its GallerySpritePacket: 21 qwords) and m_pDmaPkt points to.
-// Name unknown
-RwUInt128 D_0086A240[21];
+// Name invented
+RwUInt128 gGallerySpritePacket[21];
 
 // the filters' screen quad: two triangles. Real names unknown: Android has the literals
 #define PE_QUAD_NUM_VERTICES 4  // real name unknown
