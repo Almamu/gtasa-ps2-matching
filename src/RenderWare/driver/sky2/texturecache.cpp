@@ -1040,7 +1040,9 @@ typedef union
 // (name invented). The copy loops are unrolled (-funroll-loops, 0x00367668); the palette's copies load their
 // quadwords before storing them (0x00367860). The relocated quadword's halves and the trailer's go through the same tmp
 // and tmp1 (as func_00368618's), the low half relocated once both are read (0x00367690), and the last quadword is
-// made from its constants: with that the trailer's halves take the game's $v0/$v1 (0x003678F0-0x00367934).
+// made from its constants: with that the trailer's halves take the game's $v0/$v1 (0x003678F0-0x00367934). One
+// counter serves as the chain's quadword count, the transfer loop's index and the palette's remaining size (the
+// game's $t2 for all three, 0x00367624, 0x0036765C, 0x00367780; an unsigned size, hence the >= 0x40 test).
 // The level's upload chain is tested, allocated and handed to the first swizzled upload through a pointer to its slot
 // (the game's 0x64($sp) and 0x60($sp), 0x00367B44 and 0x00367B9C); with ext->mipPixels[level] in all of them the
 // slot's reduced address takes $fp, which the game gives the raster, and the raster is spilled. The other two uploads
@@ -1060,7 +1062,6 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
         RwUInt128 *chain = (RwUInt128 *)raster->originalPixels;
         RwUInt32 numTransfers = *(RwUInt32 *)chain;
         RwUInt128 *src = chain + 1;
-        RwUInt32 qwc;
         u_long offset;
         RwUInt128 *pkt;
         RwUInt32 i;
@@ -1068,10 +1069,10 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
         RwUInt128 ltmp;
 
         D_00667AF4 = flags;
-        qwc = numTransfers * 4 + 4;
+        i = numTransfers * 4 + 4;
         if (raster->cFlags & 0x40)
-            qwc += ext->sysMemPalSize >> 4;
-        func_0034F1E8(flags, qwc);
+            i += ext->sysMemPalSize >> 4;
+        func_0034F1E8(flags, i);
 
         // the chain's addresses are relative to the raster's base pointer
         offset = (u_long)(address & ~0x3F) << 32 >> 6;
@@ -1095,20 +1096,21 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
 
         if (raster->cFlags & 0x40)
         {
-            RwInt32 palSize = ext->sysMemPalSize;
             RwUInt128 *palette = (RwUInt128 *)((RwUInt32 *)src)[-3];
+
+            i = ext->sysMemPalSize;
 
             ADD_TO_LOCAL_PKT(pkt, *palette++);
             ADD_TO_LOCAL_PKT(pkt, *palette++);
             ADD_TO_LOCAL_PKT(pkt, *palette++);
             ADD_TO_LOCAL_PKT(pkt, *palette);
             ADD_TO_LOCAL_PKT(pkt, palette[1]);
-            palSize -= 0x50;
+            i -= 0x50;
 
             palette = (RwUInt128 *)raster->palette;
-            if ((RwUInt32)palSize >= 0x40)
+            if (i >= 0x40)
             {
-                while (palSize)
+                while (i)
                 {
                     RwUInt128 q0 = *palette++;
                     RwUInt128 q1 = *palette++;
@@ -1119,7 +1121,7 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
                     ADD_TO_LOCAL_PKT(pkt, q1);
                     ADD_TO_LOCAL_PKT(pkt, q2);
                     ADD_TO_LOCAL_PKT(pkt, q3);
-                    palSize -= 0x40;
+                    i -= 0x40;
                 }
             }
             else
