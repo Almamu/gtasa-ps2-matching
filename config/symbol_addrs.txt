@@ -2554,7 +2554,6 @@ SysEntry = 0x0062AB90; // (GTA III's name)
 gp = 0x0062AC10; // (GTA III's name)
 init_vif_regs = 0x0062AC20; // (GTA III's name)
 dch = 0x0062AC60; // (GTA III's name)
-__malloc_top_pad = 0x0062AFA8; // (GTA III's name)
 __malloc_trim_threshold = 0x0062B3A0; // (GTA III's name)
 __clz_tab_divdi3 = 0x00652DA0; // (GTA III's name)
 __clz_tab_moddi3 = 0x00652EA0; // (GTA III's name)
@@ -2562,3 +2561,8 @@ __clz_tab_udivdi3 = 0x00652FA0; // (GTA III's name)
 __clz_tab_umoddi3 = 0x006530A0; // (GTA III's name)
 isclr = 0x00654BE8; // (GTA III's name)
 db = 0x00829B70; // (GTA III's name) the Sky driver's display buffers, SkyCameraClear's
+// where a library object linked from its archive (config/libraries/) starts inside what the analysis
+// took for one variable
+D_006531B8 = 0x006531B8;
+D_00653FA8 = 0x00653FA8;
+D_00654DF8 = 0x00654DF8;

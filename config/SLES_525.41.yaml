@@ -20,6 +20,7 @@ options:
     - config/symbol_addrs.funcs.txt
     - config/symbol_addrs.vu.txt
     - config/symbol_addrs.overlay-refs.txt
+    - config/symbol_addrs.libraries.txt
     - config/symbol_addrs.sdk.txt
     - config/symbol_addrs.auto.txt
   undefined_funcs_auto_path: linker/main/undefined_funcs_auto.txt
@@ -15352,6 +15353,7 @@ segments:
       - [0x553120, rodata, data/__clz_tab_udivdi3]
       - [0x553220, rodata, data/__clz_tab_umoddi3]
       - [0x553320, rodata, data/D_006531A0]
+      - [0x553338, rodata, data/D_006531B8]
       - [0x55333C, rodata, data/D_006531BC]
       - [0x553360, rodata, data/D_006531E0]
       - [0x553388, rodata, data/D_00653208]
@@ -15477,6 +15479,7 @@ segments:
       - [0x554108, rodata, data/D_00653F88]
       - [0x554118, rodata, data/D_00653F98]
       - [0x554120, rodata, data/D_00653FA0]
+      - [0x554128, rodata, data/D_00653FA8]
       - [0x554148, rodata, data/D_00653FC8]
       - [0x554150, rodata, data/D_00653FD0]
       - [0x554158, rodata, data/D_00653FD8]
@@ -15587,6 +15590,7 @@ segments:
       - [0x554F68, rodata, data/D_00654DE8]
       - [0x554F70, rodata, data/D_00654DF0]
       - [0x554F74, rodata, data/D_00654DF4]
+      - [0x554F78, rodata, data/D_00654DF8]
       - [0x554F80, rodata, data/D_00654E00]
       - [0x554F88, rodata, data/D_00654E08]
       - [0x555050, rodata, data/D_00654ED0]

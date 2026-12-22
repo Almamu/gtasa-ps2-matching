@@ -237,18 +237,20 @@ to `main` (it only needs the configs, not the game), with the project's API key 
 repository secret.
 
 The libraries linked as shipped aren't counted: Sony's SDK (libcdvd and the block from libgcc to libc, all
-gcc-built), crt0 and Metrowerks' runtime. Their code is `LIBRARIES` in `tools/progress.py`, and their data is
+gcc-built, linked from their archives), crt0 and Metrowerks' runtime. Their code is `LIBRARIES` in `tools/progress.py`, and their data is
 listed in `config/library_data.txt`: `python tools/gen-library-data.py` regenerates it, taking the asm files in the
 libraries' data blocks that library code references (or that lie unreferenced between two that are).
 
 ### Sony's SDK
 
-The game links SDK 3.0 libraries as they shipped. With the SDK 3.0.3 CD (July 2005), extracted to
-`deps/sdk-3.0.3/rtlibs/` (gitignored; its installers are Wise archives), `python tools/match-sdk.py
-deps/sdk-3.0.3/rtlibs > config/symbol_addrs.sdk.txt` finds each library function in the game byte for byte and
-names it: 332 functions of libkernl, libcdvd, libmc, libgraph, libscf, libpad, libdma and libc. Most of the game's
-libraries carry the same version strings as 3.0.3's (`PsIIlibgraph 3000`...); 3.0.3's libpad (3020) and libmc
-(3030) are newer than the game's (3000), so fewer of their functions are found.
+The game links SDK Release 3.0's libraries (`PsIIlibpad 3000`...), newlib's libc and libm and libgcc as they
+shipped, and so does the build: `config/libraries/` lists the objects it takes from their archives in
+`deps/sdk-3.0/` (gitignored; the build tools' zip has them), found by `python tools/match-libraries.py`
+(CONTRIBUTING.md's *Libraries linked as shipped*). `python tools/match-sdk.py deps/sdk-3.0 >
+config/symbol_addrs.sdk.txt` names the library functions found in the game byte for byte one by one; the
+objects' other names are in `config/symbol_addrs.libraries.txt`. The SDK 3.0.3 CD (July 2005), extracted to
+`deps/sdk-3.0.3/rtlibs/`, gives the headers and `ee-dvp-as`; its libpad (3020) and libmc (3030) are newer than
+the game's.
 
 ### Symbol files (`config/`)
 
@@ -260,6 +262,7 @@ libraries carry the same version strings as 3.0.3's (`PsIIlibgraph 3000`...); 3.
 | `symbol_addrs.vu.txt` | VU1 microcode chains, whose words must never become symbols (`tools/gen-vu-blobs.py`) |
 | `symbol_addrs.overlay-refs.txt` | main's addresses only overlays reference (`tools/gen-overlay-refs.py`) |
 | `symbol_addrs.sdk.txt` | Sony SDK and libc functions found in the game (`tools/match-sdk.py`) |
+| `symbol_addrs.libraries.txt` | the other names of the library objects linked from their archives (`tools/match-libraries.py`) |
 | `symbol_addrs.<overlay>.txt` | per-overlay names |
 | `symbol_addrs.auto.txt`, `symbol_addrs.<overlay>.auto.txt` | names `tools/auto-match.py` derived (`symbol_aliases*.auto.txt`: folded functions' other names) |
 | `SLES_525.41.syms.ld` | linker symbols derived from the layout (`_overlay_load`, `_end`) |

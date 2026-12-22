@@ -18,6 +18,8 @@ OUTPUT = ROOT / "build/gtasa-ps2-buildtools.zip"
 SHA256 = ROOT / "tools/deps-zip.sha256"
 SDK = "deps/sdk-3.0.3/rtlibs"
 GCC_LIB = f"{SDK}/ee/gcc/lib/gcc-lib/ee/3.2-ee-040921"
+# Release 3.0 (2003), whose libraries are the game's: tools/build.py links their objects (config/libraries/)
+SDK30 = "deps/sdk-3.0/ee"
 PATHS = [
     # the game's compiler (docs/compiler.md) and RenderWare's, from decomp.me's archives (tools/fetch-compilers.py)
     "tools/compilers/mwcps2-3.0b52-030722",
@@ -42,6 +44,11 @@ PATHS = [
     f"{GCC_LIB}/crtn.o",
     f"{GCC_LIB}/crtbegin.o",
     f"{GCC_LIB}/crtend.o",
+    # the PS2 SDK 3.0's EE libraries, newlib's and libgcc's (and its soft-float one, which tools/match-libraries.py
+    # also looks in), whose objects the game links as they shipped (config/libraries/)
+    f"{SDK30}/lib",
+    f"{SDK30}/gcc/ee/lib",
+    f"{SDK30}/gcc/lib/gcc-lib/ee/2.96-ee-001003-1",
     # Metrowerks' Standard Library and C++ runtime from CodeWarrior for PS2 R3.04 (archive.org's ps2_sdks,
     # CodeWarrior_for_PS2_3.04_MPTP1.zip: its installer's PS2_Support), which the game's std::vector comes from
     "deps/codewarrior-ps2-r3.04/PS2_Support",

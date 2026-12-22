@@ -19,6 +19,7 @@ options:
     - config/symbol_addrs.funcs.txt
     - config/symbol_addrs.vu.txt
     - config/symbol_addrs.overlay-refs.txt
+    - config/symbol_addrs.libraries.txt
     - config/symbol_addrs.sdk.txt
     - config/symbol_addrs.auto.txt
   undefined_funcs_auto_path: build/analysis/main/undefined_funcs_auto.txt

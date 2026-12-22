@@ -13,15 +13,15 @@ glabel sceCdMmode
     /* 41DEF0 0051DD70 B0FFBD27 */  addiu      $sp, $sp, -0x50
     /* 41DEF4 0051DD74 2000B1FF */  sd         $s1, 0x20($sp)
     /* 41DEF8 0051DD78 1000B0FF */  sd         $s0, 0x10($sp)
-    /* 41DEFC 0051DD7C 6300113C */  lui        $s1, %hi(D_00628DC0)
+    /* 41DEFC 0051DD7C 6300113C */  lui        $s1, %hi(_sceCd_scmdsdata)
     /* 41DF00 0051DD80 3000B2FF */  sd         $s2, 0x30($sp)
     /* 41DF04 0051DD84 2D808000 */  daddu      $s0, $a0, $zero
     /* 41DF08 0051DD88 4000BFFF */  sd         $ra, 0x40($sp)
-    /* 41DF0C 0051DD8C C08D3226 */  addiu      $s2, $s1, %lo(D_00628DC0)
+    /* 41DF0C 0051DD8C C08D3226 */  addiu      $s2, $s1, %lo(_sceCd_scmdsdata)
     /* 41DF10 0051DD90 2074140C */  jal        _sceCd_scmd_prechk
     /* 41DF14 0051DD94 22000424 */   addiu     $a0, $zero, 0x22
     /* 41DF18 0051DD98 03004054 */  bnel       $v0, $zero, .L0051DDA8
-    /* 41DF1C 0051DD9C C08D30AE */   sw        $s0, %lo(D_00628DC0)($s1)
+    /* 41DF1C 0051DD9C C08D30AE */   sw        $s0, %lo(_sceCd_scmdsdata)($s1)
     /* 41DF20 0051DDA0 21000010 */  b          .L0051DE28
     /* 41DF24 0051DDA4 2D100000 */   daddu     $v0, $zero, $zero
   .L0051DDA8:
@@ -31,9 +31,9 @@ glabel sceCdMmode
     /* 41DF34 0051DDB4 6300043C */  lui        $a0, %hi(D_0062932C)
     /* 41DF38 0051DDB8 6300063C */  lui        $a2, %hi(D_00629330)
     /* 41DF3C 0051DDBC 6300033C */  lui        $v1, %hi(D_00629328)
-    /* 41DF40 0051DDC0 6300023C */  lui        $v0, %hi(D_00628980)
+    /* 41DF40 0051DDC0 6300023C */  lui        $v0, %hi(_sceCd_scmdrdata)
     /* 41DF44 0051DDC4 2C93888C */  lw         $t0, %lo(D_0062932C)($a0)
-    /* 41DF48 0051DDC8 80895024 */  addiu      $s0, $v0, %lo(D_00628980)
+    /* 41DF48 0051DDC8 80895024 */  addiu      $s0, $v0, %lo(_sceCd_scmdrdata)
     /* 41DF4C 0051DDCC 6300043C */  lui        $a0, %hi(_sceCd_cd_scmd)
     /* 41DF50 0051DDD0 3093CA8C */  lw         $t2, %lo(D_00629330)($a2)
     /* 41DF54 0051DDD4 2893658C */  lw         $a1, %lo(D_00629328)($v1)

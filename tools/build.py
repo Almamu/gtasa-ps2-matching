@@ -17,6 +17,7 @@ import json
 import os
 import re
 import shlex
+import struct
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -656,6 +657,216 @@ def prune_matched(t: dict, target: str) -> int:
     return n
 
 
+LIBRARIES_DIR = ROOT / "config/libraries"
+
+
+def archive_members(path: Path):
+    """(name, bytes) of every object in an ar archive (GNU's long names included)"""
+    data = path.read_bytes()
+    if data[:8] != b"!<arch>\n":
+        raise SystemExit(f"{path}: not an ar archive")
+    pos, names = 8, b""
+    while pos + 60 <= len(data):
+        header = data[pos:pos + 60]
+        name, size = header[:16].decode().strip(), int(header[48:58].decode())
+        body = data[pos + 60:pos + 60 + size]
+        pos += 60 + size + (size & 1)
+        if name == "//":
+            names = body
+        elif name not in ("/", "/SYM64/", "__.SYMDEF"):
+            if name.startswith("/") and name[1:].isdigit():
+                start = int(name[1:])
+                name = names[start:names.index(b"\n", start)].decode()
+            yield name.rstrip("/"), body
+
+
+def library_objects(target: str) -> list[tuple[str, str, Path, dict[str, int]]]:
+    """the library objects linked from their archives (config/libraries/<target>/, tools/match-libraries.py):
+    (archive, member, where the build extracts it, section -> address)"""
+    folder = LIBRARIES_DIR / target
+    out = []
+    for path in sorted(folder.glob("*.yaml")) if folder.exists() else []:
+        cfg = load_yaml(path)
+        for member, sections in cfg["members"].items():
+            obj = ROOT / "build" / target / "libraries" / path.stem / member
+            out.append((cfg["archive"], member, obj, sections))
+    return out
+
+
+def library_alignment(addr: int, section: str, align: int) -> int:
+    """a library section's alignment: at least what its address implies, as an asm file's (the game's link padded
+    libkernl's klib.o's .data to 8, which asks for 1), and its object's where its address keeps that (gcc's 64 of
+    tlbtrap.o's .text, past the 16 the asm's rule stops at; others at less are where the link put them)"""
+    implied = lowest_bit_alignment(addr, section != ".text")
+    return max(implied, align) if align and addr % align == 0 else implied
+
+
+SHT_RELA = 4
+
+
+def locals_first(o: mwobj.Object) -> None:
+    """Put the symbol table's local symbols before its global ones and count them in its sh_info, as ELF wants and
+    today's ld insists: the SDK's old gas counts its own short (cdvd011.o's gcc2_compiled.) and puts a static
+    function among the globals (libc's mallocr.o's malloc_extend_top). Relocations follow their symbols."""
+    for t, sh in enumerate(o.sections):
+        if sh[1] != mwobj.SHT_SYMTAB:
+            continue
+        n = sh[5] // mwobj.SYM.size
+        entries = [bytes(o.data[sh[4] + i * mwobj.SYM.size:sh[4] + (i + 1) * mwobj.SYM.size]) for i in range(n)]
+        order = sorted(range(n), key=lambda i: (entries[i][12] >> 4 != 0, i))
+        new = {old: i for i, old in enumerate(order)}
+        for i, old in enumerate(order):
+            o.data[sh[4] + i * mwobj.SYM.size:sh[4] + (i + 1) * mwobj.SYM.size] = entries[old]
+        sh[7] = sum(e[12] >> 4 == 0 for e in entries)
+        for rel in o.sections:
+            if rel[1] in (mwobj.SHT_REL, SHT_RELA) and rel[6] == t:
+                size = 8 if rel[1] == mwobj.SHT_REL else 12
+                for k in range(rel[5] // size):
+                    at = rel[4] + k * size + 4
+                    info, = struct.unpack_from("<I", o.data, at)
+                    struct.pack_into("<I", o.data, at, new[info >> 8] << 8 | info & 0xFF)
+
+
+def extract_libraries(target: str) -> list[tuple[Path, dict[str, tuple[int, int, int]]]]:
+    """Extract the target's library objects from their archives, each section aligned for its address
+    (library_alignment), with the asm's names (prepare_library). Returns (object, section -> (address, size,
+    alignment))."""
+    t = TARGETS[target]
+    members: dict[str, dict[str, bytes]] = {}
+
+    def extract(obj: Path, data: bytes, sections: dict[str, int]) -> tuple[Path, dict[str, tuple[int, int, int]]]:
+        obj.parent.mkdir(parents=True, exist_ok=True)
+        obj.write_bytes(data)
+        o = mwobj.Object(obj)
+        locals_first(o)
+        placed = {}
+        for i, sh in enumerate(o.sections):
+            if i and (name := o.section_name(i)) in sections:
+                sh[8] = library_alignment(sections[name], name, sh[8])
+                placed[name] = (sections[name], sh[5], sh[8])
+        o.save()
+        prepare_library(obj, placed, t)
+        return obj, placed
+
+    jobs = []
+    for archive, member, obj, sections in library_objects(target):
+        if archive not in members:
+            members[archive] = dict(archive_members(ROOT / archive))
+        if member not in members[archive]:
+            raise SystemExit(f"{archive} has no {member} (config/libraries/{target}/)")
+        jobs.append((obj, members[archive][member], sections))
+    with ThreadPoolExecutor(os.cpu_count()) as pool:
+        return list(pool.map(lambda j: extract(*j), jobs))
+
+
+def library_runs(t: dict, placed: list[tuple[int, int, int, object]]) -> tuple[list, list]:
+    """Group placed library sections, (address, size, alignment, tag), into runs: sections back to back (up to
+    the next one's alignment), which take the place of the asm files they cover together (a file can straddle two
+    objects' sections: a library's __ps2_libinfo__ after the one before's data). A run starts where an asm file does
+    and ends where one does, up to its alignment. Returns ([(start, [tags], covered asm addresses)], [(tag, why)])."""
+    objects = asm_objects(t)
+    starts = sorted(objects)
+    runs, problems = [], []
+    for p in sorted(placed, key=lambda p: p[0]):
+        if runs and runs[-1][1] > p[0]:
+            problems.append((p[3], f"0x{p[0]:08X} overlaps the section before"))
+            continue
+        if runs:
+            end = runs[-1][1]
+            gap = bisect.bisect_left(starts, end) == bisect.bisect_left(starts, p[0])  # no asm file in between
+            if (end + p[2] - 1) & -p[2] == p[0] and gap:
+                runs[-1][1] = p[0] + p[1]
+                runs[-1][2].append(p)
+                continue
+        runs.append([p[0], p[0] + p[1], [p]])
+    out = []
+    for start, end, members in runs:
+        i, j = bisect.bisect_left(starts, start), bisect.bisect_left(starts, end)
+        data = objects.get(start, (None, ".text"))[1] != ".text"
+        if start not in objects:
+            problems.append((members[0][3], f"0x{start:08X}: no asm file starts there"))
+            continue
+        if any((objects[a][1] == ".text") != (not data) for a in starts[i:j]):
+            problems.append((members[0][3], f"0x{start:08X}: covers asm of another kind"))
+            continue
+        if j < len(starts):
+            align = lowest_bit_alignment(starts[j], data)
+            if (end + align - 1) & -align != starts[j]:
+                problems.append((members[-1][3], f"0x{end:08X}: ends inside 0x{starts[j - 1]:08X}'s asm file"))
+                continue
+        out.append((start, [p[3] for p in members], starts[i:j]))
+    return out, problems
+
+
+def placed_libraries(t: dict, libs: list[tuple[Path, dict[str, tuple[int, int, int]]]]) -> list:
+    """library_runs of the extracted objects' sections, tagged (object, section); a problem stops the build"""
+    placed = [(a, size, align, (obj, s)) for obj, sections in libs for s, (a, size, align) in sections.items()]
+    runs, problems = library_runs(t, placed)
+    if problems:
+        (obj, s), why = problems[0]
+        raise SystemExit(f"{obj.relative_to(ROOT)}({s}): {why} (tools/match-libraries.py)")
+    return runs
+
+
+def prepare_library(obj: Path, sections: dict[str, tuple[int, int, int]], t: dict) -> None:
+    """Give the object the names the asm files it replaces have (code still in asm refers to them): a global at each
+    covered file's address that the object doesn't define there under that name (a static of its, or our own
+    name for it)."""
+    addrs = symbol_addresses(t)
+    by_addr = {a: n for n, a in addrs.items()}
+    objects = asm_objects(t)
+    starts = sorted(objects)
+    o = mwobj.Object(obj)
+    exported = set()
+    index = {o.section_name(i): i for i in range(1, o.shnum)}
+    for _, name, info, shndx, off in o.symbols():
+        if info >> 4 in (mwobj.STB_GLOBAL, mwobj.STB_WEAK) and shndx:
+            exported.add(name)
+    aliases = []
+    for s, (a, size, _) in sections.items():
+        if s not in index:
+            continue
+        for b in starts[bisect.bisect_left(starts, a):bisect.bisect_left(starts, a + size)]:
+            code = objects[b][1] == ".text"
+            label = by_addr.get(b, f"func_{b:08X}" if code else f"D_{b:08X}")
+            if label not in exported:
+                aliases.append(f"{label}={s}:{b - a},global,{'function' if code else 'object'}")
+    if aliases:
+        run([PREFIX + "objcopy", *[f for x in aliases for f in ("--add-symbol", x)], str(obj)])
+
+
+def link_libraries(script: str, t: dict, runs: list) -> str:
+    """Put each run of library sections (placed_libraries) in place of the asm files it covers."""
+    objects = asm_objects(t)
+    lines = script.splitlines(keepends=True)
+    where: dict[str, list[int]] = {}
+    for n, line in enumerate(lines):
+        if m := re.match(r"^\s*build/([^\n]+?)\.o\(\.\w+\);\n", line):
+            where.setdefault(m.group(1), []).append(n)
+    for start, tags, covered in runs:
+        found = [n for a in covered for n in where.pop(objects[a][0], [])]
+        if not found:
+            raise SystemExit(f"0x{start:08X}: its asm isn't in the linker script")
+        lines[found[0]] = "".join(f"        {obj.relative_to(ROOT)}({s});\n" for obj, s in tags)
+        for n in found[1:]:
+            lines[n] = ""
+    return "".join(lines)
+
+
+def prune_libraries(t: dict, runs: list) -> int:
+    """delete the asm splat writes for what the library objects take the place of (link_libraries)"""
+    objects = asm_objects(t)
+    n = 0
+    for _, _, covered in runs:
+        for a in covered:
+            asm = objects[a][0]
+            for f in (ROOT / asm, ROOT / "build" / (asm + ".o")):
+                if f.exists():
+                    f.unlink()
+                    n += f.suffix == ".s"
+    return n
+
+
 def header_sources(t: dict) -> list[Path]:
     """the generated headers (tools/gen-headers.py) that take the place of the config's databin segments"""
     return sorted((t["asm"] / "headers").glob("*.s"))
@@ -927,6 +1138,8 @@ def build(name: str, t: dict, split: bool, analyze: bool, nonmatching: bool = Fa
         run(["splat", "split", str(t["yaml"])])
         if n := prune_matched(t, name):
             print(f"[{name}] removed the asm of {n} matched symbol(s)")
+        if n := prune_libraries(t, placed_libraries(t, extract_libraries(name))):
+            print(f"[{name}] removed the asm of {n} symbol(s) linked from library archives")
         prune_header_wrappers(t)
 
     sources = sorted(t["asm"].rglob("*.s"))
@@ -1000,6 +1213,9 @@ def build(name: str, t: dict, split: bool, analyze: bool, nonmatching: bool = Fa
                                     f"        . = ALIGN({align});\n        {name}_RODATA_END = .;")
     covering: set[str] = set()
     script = link_units(script, t, unit_objs, nonmatching, covering)
+    if libraries := extract_libraries(name):
+        script = link_libraries(script, t, placed_libraries(t, libraries))
+        print(f"[{name}] linked {len(libraries)} object(s) from library archives")
     if (split or analyze) and not nonmatching:
         # the asm a placed variable covers after its own file is never linked either (tools/progress.py counts a
         # missing file after a placed one as part of it)

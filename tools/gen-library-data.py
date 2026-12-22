@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import build  # noqa: E402
+import mwobj  # noqa: E402
 
 spec = importlib.util.spec_from_file_location("progress", ROOT / "tools/progress.py")
 progress = importlib.util.module_from_spec(spec)
@@ -71,6 +72,17 @@ def library_data(target: str) -> list[int]:
                 by_code.setdefault(o, set()).add("lib" if progress.is_library(target, a) else "game")
             else:
                 by_data.setdefault(o, set()).add(a)
+    # the library objects linked from their archives (config/libraries/): what they take the place of is theirs, and
+    # what they refer to is referred to by library code
+    linked = set()
+    libraries = build.extract_libraries(target)
+    for _, _, covered in build.placed_libraries(t, libraries):
+        linked.update(covered)
+    for obj, _ in libraries:
+        o = mwobj.Object(obj)
+        for name in {n for _, n, info, shndx, _ in o.symbols() if shndx == 0 and n}:
+            if (owner_ := owner(name)) is not None:
+                by_code.setdefault(owner_, set()).add("lib")
     # what code built from source references is named in config/symbol_addrs.auto.txt
     for line in (ROOT / "config/symbol_addrs.auto.txt").read_text().splitlines():
         if (m := re.search(r"^(\S+) = ", line)) and (o := owner(m.group(1))) is not None:
@@ -84,7 +96,7 @@ def library_data(target: str) -> list[int]:
         return out
 
     candidates = [o for o in data if in_blocks(o)]
-    kind = {o: users(o) for o in candidates}
+    kind = {o: users(o) | ({"lib"} if o in linked else set()) for o in candidates}
     # what the units place is the game's, whoever refers to it (a matched function's jump table has no asm left to
     # refer to it)
     for o in progress.matched_addresses(target, addrs):

@@ -63,8 +63,8 @@ def symbol_sizes(t: dict) -> list[tuple[int, int, str]]:
 
 # The libraries linked as shipped (their .a and .o files) aren't decompilation work: their code is left out of the
 # counts, and their data too (config/library_data.txt, from tools/gen-library-data.py). Sony's are gcc-built (the
-# game is Metrowerks); config/symbol_addrs.sdk.txt names what tools/match-sdk.py identified in them, the rest is
-# other SDK versions and libgcc.
+# game is Metrowerks); the build links most of their objects from the SDK 3.0's archives (config/libraries/), the
+# rest (crt0, a few objects tools/match-libraries.py can't place) is asm.
 LIBRARIES = {
     "main": [
         (0x00100000, 0x00100250),  # crt0 (_start, _exit, _root), two syscall stubs
