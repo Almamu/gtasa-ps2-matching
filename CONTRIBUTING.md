@@ -1150,11 +1150,13 @@ the 8-bit arm's palette, that loop's hoisted skyCurRas, the 4-bit arm's palette,
   in the `.jump2` dump; rare_destination always says 0 for a label), else 2 for a target after a LOOP_BEG note, then
   NE likely and EQ unlikely. An unlikely branch takes its fallthrough's first insn if it owns that thread (no
   CODE_LABEL before it), else the target's. Taking the only insn of a target whose label has one use retargets the
-  branch past it and deletes the emptied block (the game's RtDictRemoveEntry, 0x004FDB54: `v0 = 0` in the end
-  test's slot, no NULL-return block; ours takes the entry's load). An insn from the other thread is annulled
+  branch past it and deletes the emptied block. A statement macro's loop note makes a branch out of it `/s`:
+  RtDictRemoveEntry's advance and end test in one MACRO_START/MACRO_STOP keep its `bne` around `v0 = 0; b epilogue`
+  unlikely, so it takes `v0 = 0` and relax_delay_slots inverts it around the emptied jump (0x004FDB50: `beq` with
+  `v0 = 0` in its slot, no NULL-return block). An insn from the other thread is annulled
   (`beql`/`bnel`) when mark_target_live_regs finds what it sets live there; that starts from the block found by
-  scanning back to the last BARRIER, which can be an earlier block than the fallthrough's own (ours `bnel`, the
-  game's `bne`, 0x004FDB60).
+  scanning back to the last BARRIER, which can be an earlier block than the fallthrough's own (RtDictRemoveEntry's
+  entry test came out a `bnel` for the game's `bne`, 0x004FDB60, until the end test took `v0 = 0`).
 - Which `return` survives cross-jumping (jump.c's jump_optimize_1, jump2): in a function without a frame each
   `return <value>`'s jump becomes a RETURN as jump2's scan reaches it (pushed on `jump_chain[0]`), then merges into
   the first RETURN on that stack with the same value before it. It can only merge if the insn before its value is a

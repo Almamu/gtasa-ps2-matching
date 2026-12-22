@@ -277,55 +277,51 @@ const RtDict *RtDictForAllEntries(const RtDict *dict, RtDictEntryCallBack *callB
     return dict;
 }
 
+/* Steps a walk on to its next entry and leaves the function with RESULT at the end of the list (name invented): a
+   MACRO_START/MACRO_STOP statement macro. TODO(#1591): inferred from RtDictRemoveEntry's end test (see there), not
+   from RenderWare's source. */
+#define IteratorNextOrReturn(iter, result)     \
+    MACRO_START                                \
+    {                                          \
+        (iter).cur++;                          \
+        if ((iter).cur == (iter).end)          \
+            return (result);                   \
+    }                                          \
+    MACRO_STOP
+
 /* The game enters the loop at its end test with a jump (0x4FDB3C) and keeps the increment and that test in one block
    ahead of the entry test (0x4FDB48-0x4FDB64): the loop ends in a break after the removal, which makes expand_end_loop
    rotate the entry test and the removal together (its exit test is the last jump to the loop's end within 30 insns),
-   jump.c can't copy that exit code in front of the loop (it has calls), and the empty-list test before the loop is
-   cross-jumped into the loop's own by jump2.
-   Near miss (4 lines differ): the end test's delay slot takes the entry's load where the game's takes the NULL
-   return (0x4FDB54), whose block the game doesn't keep after the removal's return, and the entry test's branch back
-   is a bnel here. mostly_true_jump predicts the end test not taken (its target is outside the loop), so
-   fill_eager_delay_slots tries the fallthrough first, and only if own_thread_p finds no CODE_LABEL (used or not)
-   before the body. The body's label has two uses in the first jump pass (the entry jump and the inc block's bne
-   around the NULL return); jump.c inverts the bne into the beq to a NULL block of its own, and the cross-jumping
-   pass after sched2 merges the pre-loop end test into the loop's (the identical beq before the entry jump and
-   before the label), points the entry jump at a new label ahead of the beq and deletes the body's label with its
-   last use. With a label still there at reorg (a continue form whose back branch targets the body, converted and
-   10 lines off), the slot and the tail are the game's. Forms with no pre-loop test (the end test first in a
-   for (;;), or the advance at the top) differ by 10 to 12. The
-   registers are the game's with DictIteratorInit (dict 18823 ahead of the entry pointer's 15000).
-   Also tried: the empty-list test as an early return and both NULL returns as a MACRO_START/MACRO_STOP RWRETURN (4
-   lines, other ones): the inner loop note stops loop.c moving the in-loop return out, and with return dict last
-   jump2 can't merge it into another return NULL, so the body label survives to reorg as the end test's bne target.
-   The bne then takes the body's load from its target (predicted taken) and the jump to the epilogue takes v0 = 0
-   from before it, where the game has the beq with v0 = 0 and no jump. TODO(#942) */
+   and the empty-list test before the loop, an early return like the loop's own, is cross-jumped into it by jump2.
+   The advance and the end test are one statement macro (IteratorNextOrReturn): its loop note keeps loop.c from moving
+   the return NULL out of the loop and inverting the test, so the end test's bne still targets the body at reorg,
+   predicted not taken (its target is outside the macro's loop); its slot takes the return's v0 = 0 (0x4FDB54) and
+   relax_delay_slots turns it around the jump to the epilogue into the game's beq. With the test outside a macro the
+   bne is predicted taken and fills from the body (4 lines differ, 9 with only the advance in one); with the
+   empty-list test as an if around the loop, loop.c's move and jump2 delete the body's label (4). */
 RtDict *RtDictRemoveEntry(RtDict *dict, RtDictEntryType entry)
 {
     Iterator iter;
 
     DictIteratorInit(iter, dict);
-    if (iter.cur != iter.end)
+    if (iter.cur == iter.end)
+        return NULL;
+    for (;;)
     {
-        for (;;)
+        RtDictEntryType *dictEntry = (RtDictEntryType *)iter.cur;
+        if (*dictEntry == entry)
         {
-            RtDictEntryType *dictEntry = (RtDictEntryType *)iter.cur;
-            if (*dictEntry == entry)
-            {
-                dict->schema->destroyCB(*dictEntry);
+            dict->schema->destroyCB(*dictEntry);
 
-                /* original bug: meant to move the last entry into the removed one's place (as RtDictSchemaRemoveDict
-                   does), this stores the address of the slot one past the last instead */
-                *dictEntry = _rwSListGetEntry(dict->entries, _rwSListGetNumEntries(dict->entries));
-                _rwSListDestroyEndEntries(dict->entries, 1);
-                break;
-            }
-            iter.cur++;
-            if (iter.cur == iter.end)
-                return NULL;
+            /* original bug: meant to move the last entry into the removed one's place (as RtDictSchemaRemoveDict
+               does), this stores the address of the slot one past the last instead */
+            *dictEntry = _rwSListGetEntry(dict->entries, _rwSListGetNumEntries(dict->entries));
+            _rwSListDestroyEndEntries(dict->entries, 1);
+            break;
         }
-        return dict;
+        IteratorNextOrReturn(iter, NULL);
     }
-    return NULL;
+    return dict;
 }
 
 RwUInt32 RtDictStreamGetSize(const RtDict *dict)

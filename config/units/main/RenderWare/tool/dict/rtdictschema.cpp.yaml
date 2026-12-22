@@ -6,6 +6,7 @@ matched:
 - RtDictDestroy__FP6RtDict
 - RtDictFindNamedEntry__FP6RtDictPCc
 - RtDictForAllEntries__FPC6RtDictPFPvPv_PvPv
+- RtDictRemoveEntry__FP6RtDictPv
 - RtDictSchemaAddDict__FP12RtDictSchemaP6RtDict
 - RtDictSchemaCreateDict__FP12RtDictSchema
 - RtDictSchemaDestruct__FP12RtDictSchema
