@@ -1033,6 +1033,19 @@ before, `$a0` when the last one took `$v1` (basky.c's SkyCameraBeginUpdate, 0x00
   first jump-around `return FALSE` is the one kept. Write `if (ok) { ...; break; } return FALSE;`, not
   `if (!ok) return FALSE; ...`. basky.c's SetSkyRenderState keeps the device test's return in place that way
   (0x00350D44).
+- Before the chain, each copy is tried against the code ahead of the epilogue label (minimum 1): a `return FALSE`
+  that falls into the epilogue (a switch's last case, or the statement after it) absorbs every other copy. When the
+  game keeps an earlier one, write the switch's `default: return FALSE;` first (skyblit.c's
+  _rwSkyRasterRenderFast, 0x0035FBA8).
+- The jump-around skip above also holds with a frame: jump.c's `if (...) { x = a; goto l; } x = b;` test ends in
+  `if (changed) continue;` (`changed` being the whole pass's flag), so a jump-around `return FALSE` whose following
+  code's first insn sets `$v0` isn't cross-jumped in a pass where anything changed before it, and later copies merge
+  into it. _rwSkyRasterRenderFast's raster type test keeps its copy that way, its target test a statement of its own.
+- loop.c's load_mems hoists a read-only memory reference (a stack struct's field read each row) out of a loop only
+  if no store in the loop may alias it (with -fstrict-aliasing, a 16-bit store doesn't alias an int) and the loop has
+  a single exit target: a label right after its LOOP_END note. A `break` out of a switch case right after the loop
+  threads the loop's entry test to the break's target, the label goes and nothing is hoisted (skyblit.c's
+  _rwSkyRasterRenderFast reloads dstRect.w per row in its 32 to 16-bit case, 0x00360A00).
 - A statement macro's loop notes also stop stmt.c's expand_end_loop from moving a loop's exit test to the bottom
   (it won't scan into a nested LOOP_BEG). A `do { } while (0)` macro in a `while` test leaves the loop unrotated. The
   game's rotated waits whose test isn't copied ahead of the loop (an entry jump into the test, because
