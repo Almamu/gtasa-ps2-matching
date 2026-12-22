@@ -18,6 +18,7 @@ matched:
 - func_0038E6C0
 - func_0038E710
 - func_0038EED8
+- func_0038F518
 - func_0038FCD8
 - func_0038FD30
 constants:
@@ -28,6 +29,7 @@ constants:
   func_0038E710+0x5a8: 0x0064F780
   func_0038E710+0x6d8: 0x0064F7B0
   func_0038EED8+0x340: 0x0064F7E0
+  func_0038F518+0x36c: 0x0064F800
   rcsid: 0x0064F6F0
 shared:
   func_0038E388+0x38: 0x0066320C

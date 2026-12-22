@@ -881,23 +881,16 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
  * 128 less 3 a move, is 113 against the loop's 115 insns there), so the j * 24 giv is reduced in that pass and the
  * dataoffset pointer, re-reduced in the second, is initialised after it (0x0038F6B0): $t8 for the pointer, $t9 for
  * the zero quadword (0x0038FC0C).
- * The REF loop's bound is a variable set before the loop (numClusters, $s6, 0x0038F680): with the sum in the for's
- * test, cse2 turned the bound loop.c hoists into a copy of the pre-test's sum, which sched1 issued ahead of the
- * hoisted sizeOnVU | 0x01000100 (the sum dies there), so the constant took $s6 and the bound memory.
- * Not matched yet (#1494): near-miss, 484 of 496 instructions in place. Left: the game computes the sum into $v1 for
- * the pre-test and copies it to $s6 in the preheader (0x0038F6A4), two pseudos where this has one (a copy of the
- * pre-test's sum gives the old tie; the sum assigned in the for's init, an unsigned variable or the sum built in two
- * statements give the same code; the opaque loop's bound as numClusters too, or tested on both, change more). The
- * copy comes after sizeOnVU | 0x01000100's ior in sched1's input, but it issues at t=2, ahead of it: its source dies
- * there (weight 0, a set less a death), where the hoisted constants weigh 1 and the ior (also 0) waits for the
- * constant's ori until t=3. So the bound lives one insn longer (97 against 96) and the ior's value takes $s6. Issued
- * after the ior it would live as long and win the tie by pseudo number. That needs the copy's source to live on (the
- * game overwrites $v1 at 0x0038F6B8), another priority-2 chain at t=1 or t=2 (each constant the game rematerialises
- * in the loop is a single insn, 0x0038F6D0-0x0038F7D0, and a constant set in a variable before the loop goes into the
- * pre-test's block, not the preheader) or one more ref for the bound (refs 7; the game reads $s6 only in the exit
- * test, 0x0038F83C). A guard in the test (`j < numClusters && j < CL_MAXCL + 2`) gives 45 lines, numClusters in the
- * body and as the opaque loop's bound 78, numClusters set with the sum kept in the test 25, and
- * `numClusters = CL_MAXCL + fastMorphing` from a block-local fastMorphing or built with += the same 8. The
+ * The REF loop's bound is the sum in the for's test: loop.c hoists it and cse2 makes it a copy of the pre-test's sum
+ * ($v1 to $s6, 0x0038F6A4). The REF tag's STCYCL word ORs the constant into the shifted upper half before sizeOnVU
+ * (0x0038F80C: the 64-bit OR keeps 0x01000100 a DImode constant, one insn in sched1, split into its lui/ori only
+ * afterwards), so the hoisted sizeOnVU | 0x01000100 is ready at t=2 and issues ahead of the bound's copy (both free
+ * as many registers as they set; the OR is the earlier insn). The bound then lives as long as it (96 insns) and takes
+ * $s6 on the lower pseudo number, the OR's value going to memory (0x0038F6A0). With sizeOnVU | 0x01000100 grouped the
+ * constant is an SImode lui/ori, the OR waits for the ori until t=3, the copy (its source dying there) issues first
+ * and the two swap; a bound variable set before the loop gives one pseudo for the pre-test and the bound.
+ * TODO(#1593): the STCYCL word's operand order is inferred from the preheader's registers, not from RenderWare's
+ * source. The
  * opaque loop reads its attrib through clinfo + j, which adds the index first (0x0038F864: clinfo[j] gave the base
  * first). */
 RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
@@ -914,7 +907,6 @@ RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
     u_long128 ltmp;
     u_long128 nullQW;
     RwInt32 batchVerts;
-    RwInt32 numClusters;
     RwInt32 j;
     RwInt32 i;
 
@@ -958,8 +950,7 @@ RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
             }
         }
 
-        numClusters = ps2AllPipeData->fastMorphing + CL_MAXCL;
-        for (j = 0; j < numClusters; j++)
+        for (j = 0; j < (RwInt32)ps2AllPipeData->fastMorphing + CL_MAXCL; j++)
         {
             RwUInt32 attrib = matPvtData->clinfo[j].attrib;
 
@@ -1007,7 +998,7 @@ RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
                            << 32);
                     tmp1 = (u_long)((batchVerts + (((numWords + 3) & ~3) - numWords + (stride - 1)) / stride) << 16) |
                            tmp1;
-                    tmp1 = (tmp1 << 32) | (sizeOnVU | 0x01000100l);
+                    tmp1 = (tmp1 << 32) | 0x01000100l | sizeOnVU;
                     MAKE128(ltmp, tmp1, tmp);
                     *lastTag = ltmp;
                     tmp = 0x10000000l; /* CNT, no quadwords */
