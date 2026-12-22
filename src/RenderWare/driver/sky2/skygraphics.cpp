@@ -342,9 +342,12 @@ extern u_long skyClamp_1;
  * The sprite count's loop tests the level count first (the outer test makes the first one go, 0x0035A4A0), the
  * extra sprites are signed (no zero extension in the GIF tag, 0x0035A4D0), the first switch has a case 0 (its jump
  * table starts at 0, 0x0035A5B8) and the block's place is a switch on the PSM (0x0035A84C).
+ * The GIF tag's count adds the extra sprites and 8 first, then the levels' (addiu $a0, $s2, 8, 0x0035A4CC).
  * Not matched yet (#1487): draft (454 instructions to the game's 452); the jump tables (0x0064EEB0, 0x0064EED0) are
  * the two switches'. Left: register allocation (tex0 straight in $t0, so the first switch's tails cross-jump,
- * 0x0035A6A0; the level counter copied at the loop's end, 0x0035AA78). */
+ * 0x0035A6A0; the level counter copied at the loop's end, 0x0035AA78), and base and extra's saved registers
+ * swapped (base in $s1, extra in $s2 in the game, 0x0035A464): global-alloc takes extra first (refs 8 over 62
+ * insns, priority 3870, to base's 2577); one ref fewer (7) would put it after base. */
 extern "C" void func_0035A420(RwRaster *raster)
 {
     SkyFrameBufferRasterState *ext = RWPLUGINOFFSET(SkyFrameBufferRasterState, raster, skyRasterExt);
@@ -373,7 +376,7 @@ extern "C" void func_0035A420(RwRaster *raster)
 
         func_0034E968(0x80000000, (ext->mipmapSettings >> 2) * 9 + 9 + extra);
         SKYADDREGISTER(SCE_GIF_PACKED_AD,
-                       SCE_GIF_SET_TAG((ext->mipmapSettings >> 2) * 9 + 8 + extra, 1, 1,
+                       SCE_GIF_SET_TAG((ext->mipmapSettings >> 2) * 9 + (extra + 8), 1, 1,
                                        SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, 1, 0, 0, 0, 1, 0, 0), 0, 1));
         SKYADDREGISTER(SCE_GS_TEX1_1, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
         SKYADDREGISTER(SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));

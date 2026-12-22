@@ -4218,7 +4218,9 @@ extern void func_003581E8(SkyDisplayBuffers *buffers);
  * page counts are a plain-braces macro (scheduled into the stores around them, 0x00359350), the XYOFFSET split is
  * signed (dsra, 0x003598D4) and the failed hook falls through to the one `return result`.
  * Not matched yet (#1487): draft, 836 instructions as the game's. Left: register allocation (the interlaced second
- * field's display fields, 0x003595C0), the base gcc picks for the test and XYOFFSET copies (0x00359718) and the
+ * field's display fields, 0x003595C0: DBY's mask is made before DH's, $t3, as with DBY set first; the 1 and 2 of
+ * EN1/EN2 are $t4/$t5 in the game, after DH's mask here), the base gcc picks for the test and XYOFFSET copies
+ * (0x00359718: the game's is draw11.xyoffset1, 0x00829B90) and the
  * order of the register shadows' loads (0x003598C0) */
 RwBool func_00358C60(void)
 {
@@ -4422,10 +4424,10 @@ RwBool func_00358C60(void)
             D_008299A0.pad.field.dispfb1 = D_008299A0.dBuff.disp[1].dispfb;
             D_008299A0.dBuff.disp[1].pmode.ALP = 0x80;
             D_008299A0.dBuff.disp[0].pmode.ALP = 0x80;
-            D_008299A0.dBuff.disp[0].display.DH = D_008299A0.dBuff.disp[0].display.DH - 1;
-            D_008299A0.dBuff.disp[1].display.DH = D_008299A0.dBuff.disp[1].display.DH - 1;
             D_008299A0.dBuff.disp[0].dispfb.DBY = 1;
             D_008299A0.dBuff.disp[1].dispfb.DBY = 1;
+            D_008299A0.dBuff.disp[0].display.DH = D_008299A0.dBuff.disp[0].display.DH - 1;
+            D_008299A0.dBuff.disp[1].display.DH = D_008299A0.dBuff.disp[1].display.DH - 1;
             D_008299A0.dBuff.disp[1].pmode.EN1 = 1;
             D_008299A0.dBuff.disp[1].pmode.EN2 = 1;
             D_008299A0.dBuff.disp[0].pmode.EN1 = 1;
