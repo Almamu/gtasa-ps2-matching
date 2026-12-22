@@ -885,10 +885,12 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
  * The REF loop's bound is a variable set before the loop (numClusters, $s6, 0x0038F680): with the sum in the for's
  * test, cse2 turned the bound loop.c hoists into a copy of the pre-test's sum, which sched1 issued ahead of the
  * hoisted sizeOnVU | 0x01000100 (the sum dies there), so the constant took $s6 and the bound memory.
- * Not matched yet (#1494): near-miss, 483 of 496 instructions in place. Left: the game computes the sum into $v1 for
+ * Not matched yet (#1494): near-miss, 484 of 496 instructions in place. Left: the game computes the sum into $v1 for
  * the pre-test and copies it to $s6 in the preheader (0x0038F6A4), two pseudos where this has one (a copy of the
  * pre-test's sum gives the old tie; the sum assigned in the for's init, an unsigned variable or the sum built in two
- * statements give the same code), and the opaque loop's clinfo address adds the base second (0x0038F864). */
+ * statements give the same code; the opaque loop's bound as numClusters too, or tested on both, change more). The
+ * opaque loop reads its attrib through clinfo + j, which adds the index first (0x0038F864: clinfo[j] gave the base
+ * first). */
 RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
 {
     SkyMaterialNodeData *matPvtData = (SkyMaterialNodeData *)ps2AllPipeData->matPvtData;
@@ -1009,7 +1011,7 @@ RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
 
         for (j = 0; j < (RwInt32)ps2AllPipeData->fastMorphing + CL_MAXCL; j++)
         {
-            RwUInt32 attrib = matPvtData->clinfo[j].attrib;
+            RwUInt32 attrib = (matPvtData->clinfo + j)->attrib;
 
             if (attrib & CL_ATTRIB_REQUIRED)
             {
