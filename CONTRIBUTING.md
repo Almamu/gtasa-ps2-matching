@@ -848,6 +848,11 @@ last pass left before the branch.
   its store first (ps2allbridge.h's ADD_TO_PKT). A macro that starts with a load puts all that follows behind it:
   skyinst.c's func_00363E38 loads the packet pointer before the DMA tag's constants (0x00363E94) because the load is
   the first insn of the macro that writes the tag (OPEN_LOCAL_PKT_CNT).
+- A division's divide-by-zero check (`beql $x,$zero; break 7`) is left out when sched1 made its trap anti-dependent on
+  an earlier trap in the block (mips.md's div_trap output looks for that LOG_LINK). A loop note between two divisions
+  makes the note's insn the last flush point instead, and the second check gets printed. So where the game checks only
+  the first of two divisions in a block, no statement macro sits between them (matinstance.c's func_0038E710: a
+  `do { } while (0)` around the morph sum's last term gives the game's registers but adds the check at 0x0038E9B4).
 - alias.c sees through a pseudo only by its reg_known_value, the REG_EQUAL or REG_EQUIV note of its one set
   (canon_rtx): `q = p + 2` has none, so stores through `q` and through `p` always conflict, however the offsets
   compare.
