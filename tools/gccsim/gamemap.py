@@ -54,15 +54,26 @@ LINE = re.compile(r'^\s*\d+\s+([0-9a-f]{4}) ([0-9A-F]{8,})\s+(.*)$')
 CONT = re.compile(r'^\s*\d*\s+(?:[0-9a-f]{4} )?([0-9A-F]{8,})\s*$')
 LABEL = re.compile(r'^\s*\d+\s+([A-Za-z_][\w.$]*):\s*$')
 END = re.compile(r'^\s*\d+\s+\.end\s+(\S+)')
+SECTION = re.compile(r'^\s*\d+\s+\.(?:section\s+([^,\s]+)|(text|rdata|rodata|data|sdata|bss|sbss))\b')
 
 
 def parse_listing(text):
     funcs, cur, words, uid = {}, None, None, None
+    in_text = True
     for line in text.splitlines():
+        m = SECTION.match(line)
+        if m:
+            section = m.group(1) or '.' + m.group(2)
+            in_text = section == '.text' or section.startswith('.text.')
+            continue
         m = END.match(line)
         if m and cur:
             funcs[cur] = words
             cur = None
+            continue
+        # Switch tables are emitted between a function's label and .end, with
+        # a temporary move to .rdata. Keep the function, but not those words.
+        if not in_text:
             continue
         m = LABEL.match(line)
         if m and not m.group(1).startswith('$'):
