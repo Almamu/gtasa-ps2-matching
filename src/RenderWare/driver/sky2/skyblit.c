@@ -374,14 +374,12 @@ extern int func_005459B0(void); // EIntr (0x005459B0), unnamed in the SDK symbol
     }                                                                                                                 \
     MACRO_STOP
 
-// A 1555 source pixel over a GS 8888 destination: only opaque ones are drawn.
+// A 1555 source pixel over a GS 8888 destination: only opaque ones are drawn. The alpha test is outside the
+// statement macro, the store inside: the test's value then counts a loop level less in local-alloc's priorities and
+// leaves $v0 to the 8-bit sources' CLUT index (0x0035CF78).
 #define SKYBLEND1555TO8888(dst, p)                                                                                    \
-    MACRO_START                                                                                                       \
-    {                                                                                                                 \
-        if ((p) & 0x8000)                                                                                             \
-            *(dst) = 0x80000000 | (((p) & 0x7C00) << 9) | (((p) & 0x3E0) << 6) | (((p) & 0x1F) << 3);                 \
-    }                                                                                                                 \
-    MACRO_STOP
+    if ((p) & 0x8000)                                                                                                 \
+        MACRO_START { *(dst) = 0x80000000 | (((p) & 0x7C00) << 9) | (((p) & 0x3E0) << 6) | (((p) & 0x1F) << 3); } MACRO_STOP
 
 // Blends a GS 8888 source pixel over a 1555 destination one.
 #define SKYBLEND8888TO1555(dst, p)                                                                                    \
@@ -414,10 +412,12 @@ extern int func_005459B0(void); // EIntr (0x005459B0), unnamed in the SDK symbol
 // 4-bit pad is taken in two steps.
 // TODO(#1269): near-miss (1756 of the original's 1773 instructions, the same blocks and macros). Left: register
 // allocation (the original keeps the raster in $fp, here $s7: in gcc-regalloc's replay a pointer ahead of it in the
-// priority order takes $s7 in its first pass where the game's has it taken already; in the 8-bit 1555 blends the
-// alpha test's `& 0x8000` needs one of its two mentions a loop level out, refs 7 for 8, to leave $v0 to the CLUT
-// index, 0x0035CF78), the tails it cross-jumps between the blend arms (the game tests one 8-bit arm's `locked` before
-// jumping to the shared unlock, 0x0035D7A0) and scheduling.
+// priority order takes $s7 in its first pass where the game's has it taken already; the 8-bit 8888 to 1555 blend's
+// alpha test wants refs 7 for its 8, as SKYBLEND1555TO8888's got by moving the test out of the macro,
+// and the 4-bit loops' dstPad << 1 refs 23 for 20), the tails it cross-jumps between the blend arms (the game tests
+// one 8-bit arm's `locked` before jumping to the shared unlock, 0x0035D7A0) and scheduling.
+// The 8-bit sources pass their CLUT lookup to the blend as its pixel: as a variable of its own the blend's alpha
+// test outranks the index in local-alloc.
 RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -586,9 +586,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 
                         while (x--)
                         {
-                            const RwUInt16 pixel = palette[SKYCLUTINDEX(*src)];
-
-                            SKYBLEND1555TO8888(dst, pixel);
+                            SKYBLEND1555TO8888(dst, palette[SKYCLUTINDEX(*src)]);
                             dst++;
                             src++;
                         }
@@ -606,9 +604,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 
                         while (x--)
                         {
-                            const RwUInt32 pixel = palette[SKYCLUTINDEX(*src)];
-
-                            SKYBLEND8888(dst, pixel);
+                            SKYBLEND8888(dst, palette[SKYCLUTINDEX(*src)]);
                             dst++;
                             src++;
                         }
@@ -910,8 +906,15 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 // blend onto a 1555 destination is written once per nibble: the game has the opaque arm twice and the blend once,
 // cross-jumped (0x0035F8B4-0x0035F970).
 // The pixel switch's default comes first and the bytes per pixel before the offsets, as in _rwSkyRasterRenderFast.
-// TODO(#1269): near-miss (1430 of the original's 1432 instructions, the same cases, loops and blends). Left: register
-// allocation (the original spills the raster to the stack, here $fp holds it, so the blends' stores aren't
+// The strips' height is a 16.16 step added to dstY after the corners use it (0x0035E620); one column counter
+// serves every case (the game has it in $s2 in all of them) and the row error takes the source rows after the row's
+// pixels, before the source row is stepped (the copy to $s0, 0x0035E94C); the 8-bit sources pass their CLUT lookup
+// to the blend directly, as in _rwSkyRasterRender. srcH is declared and read before srcW (their spill slots,
+// 0x0035E778).
+// TODO(#1269): near-miss (1442 instructions to the original's 1432, the same cases, loops and blends). Left: register
+// allocation (srcRow takes $s4 where the game has the blends' 0xFF00 mask there and srcRow in $s5; the 8-bit 8888
+// palette case spills the palette and hoists the blend's 0x80, where the game keeps the palette in $t8 and doesn't,
+// 0x0035EF50-0x0035EFF4; the original spills the raster to the stack, here $fp holds it, so the blends' stores aren't
 // cross-jumped into one tail).
 RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
 {
@@ -959,7 +962,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
         while ((remaining = srcEnd - srcY))
         {
             RwUInt32 rows = remaining;
-            RwUInt32 dstEnd;
+            RwUInt32 dstRows;
 
             if (rows > maxRows)
                 rows = maxRows;
@@ -968,15 +971,15 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
             // all but the last strip overlap the next by a row
             if (remaining > maxRows)
                 rows--;
-            dstEnd = dstY + ((rows << 16) * dstH) / srcH;
+            dstRows = ((rows << 16) * dstH) / srcH;
             srcY += rows;
             RpSkyTexCacheReleaseRaster(blitRaster[rasterNum]);
             RwRasterSubRaster(blitRaster[rasterNum], raster, &srcRect);
             skyBlitRasterSetTexRegs(blitRaster[rasterNum]);
             func_003689C8(blitRaster[rasterNum], FALSE);
-            func_0035BA88(dstRect.x, dstY >> 16, dstRect.x + dstRect.w, dstEnd >> 16, 8, 8, (srcRect.w << 4) - 8,
-                          (srcRect.h << 4) - 8, TRUE);
-            dstY = dstEnd;
+            func_0035BA88(dstRect.x, dstY >> 16, dstRect.x + dstRect.w, (dstY + dstRows) >> 16, 8, 8,
+                          (srcRect.w << 4) - 8, (srcRect.h << 4) - 8, TRUE);
+            dstY += dstRows;
             rasterNum ^= 1;
         }
         func_0035BC00();
@@ -994,9 +997,10 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
     {
         RwUInt32 dstBpp, srcBpp;
         RwUInt8 *dstRow, *srcRow;
-        RwInt32 dstW, dstH, srcW, srcH;
+        RwInt32 dstW, dstH, srcH, srcW;
         RwInt32 rowError;
         RwInt32 colError; // one for every case's loops
+        RwInt32 x;
 
         if (!skyCurRas->cpPixels)
             return FALSE;
@@ -1009,8 +1013,8 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
         dstRect.y -= skyCurRas->nOffsetY;
         dstW = dstRect.w;
         dstH = dstRect.h;
-        srcW = srcRect.w;
         srcH = srcRect.h;
+        srcW = srcRect.w;
         rowError = -dstH;
         dstRow = skyCurRas->cpPixels + skyCurRas->stride * dstRect.y + dstBpp * dstRect.x;
         if (raster->depth == 4)
@@ -1028,10 +1032,9 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
             {
                 RwUInt32 *dst = (RwUInt32 *)dstRow;
                 RwUInt32 *src = (RwUInt32 *)srcRow;
-                RwInt32 x = dstRect.w;
+                x = dstRect.w;
                 colError = -dstW;
 
-                rowError += srcH;
                 while (x--)
                 {
                     const RwUInt32 pixel = *src;
@@ -1046,6 +1049,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                     }
                 }
                 dstRow += skyCurRas->stride;
+                rowError += srcH;
                 while (rowError > 0)
                 {
                     rowError -= dstH;
@@ -1060,10 +1064,9 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
             {
                 RwUInt32 *dst = (RwUInt32 *)dstRow;
                 RwUInt16 *src = (RwUInt16 *)srcRow;
-                RwInt32 x = dstRect.w;
+                x = dstRect.w;
                 colError = -dstW;
 
-                rowError += srcH;
                 while (x--)
                 {
                     const RwUInt16 pixel = *src;
@@ -1078,6 +1081,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                     }
                 }
                 dstRow += skyCurRas->stride;
+                rowError += srcH;
                 while (rowError > 0)
                 {
                     rowError -= dstH;
@@ -1103,15 +1107,12 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                     {
                         RwUInt32 *dst = (RwUInt32 *)dstRow;
                         RwUInt8 *src = (RwUInt8 *)srcRow;
-                        RwInt32 x = dstRect.w;
+                        x = dstRect.w;
                         colError = -dstW;
 
-                        rowError += srcH;
                         while (x--)
                         {
-                            const RwUInt16 pixel = palette[SKYCLUTINDEX(*src)];
-
-                            SKYBLEND1555TO8888(dst, pixel);
+                            SKYBLEND1555TO8888(dst, palette[SKYCLUTINDEX(*src)]);
                             dst++;
                             colError += srcW;
                             while (colError > 0)
@@ -1121,6 +1122,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                             }
                         }
                         dstRow += skyCurRas->stride;
+                        rowError += srcH;
                         while (rowError > 0)
                         {
                             rowError -= dstH;
@@ -1137,15 +1139,12 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                     {
                         RwUInt32 *dst = (RwUInt32 *)dstRow;
                         RwUInt8 *src = (RwUInt8 *)srcRow;
-                        RwInt32 x = dstRect.w;
+                        x = dstRect.w;
                         colError = -dstW;
 
-                        rowError += srcH;
                         while (x--)
                         {
-                            const RwUInt32 pixel = palette[SKYCLUTINDEX(*src)];
-
-                            SKYBLEND8888(dst, pixel);
+                            SKYBLEND8888(dst, palette[SKYCLUTINDEX(*src)]);
                             dst++;
                             colError += srcW;
                             while (colError > 0)
@@ -1155,6 +1154,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                             }
                         }
                         dstRow += skyCurRas->stride;
+                        rowError += srcH;
                         while (rowError > 0)
                         {
                             rowError -= dstH;
@@ -1174,10 +1174,9 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                     {
                         RwUInt32 *dst = (RwUInt32 *)dstRow;
                         RwUInt32 srcX = srcRect.x;
-                        RwInt32 x = dstRect.w;
+                        x = dstRect.w;
                         colError = -dstW;
 
-                        rowError += srcH;
                         while (x--)
                         {
                             const RwUInt8 index =
@@ -1194,6 +1193,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                             }
                         }
                         dstRow += skyCurRas->stride;
+                        rowError += srcH;
                         while (rowError > 0)
                         {
                             rowError -= dstH;
@@ -1210,10 +1210,9 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                     {
                         RwUInt32 *dst = (RwUInt32 *)dstRow;
                         RwUInt32 srcX = srcRect.x;
-                        RwInt32 x = dstRect.w;
+                        x = dstRect.w;
                         colError = -dstW;
 
-                        rowError += srcH;
                         while (x--)
                         {
                             const RwUInt8 index =
@@ -1230,6 +1229,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                             }
                         }
                         dstRow += skyCurRas->stride;
+                        rowError += srcH;
                         while (rowError > 0)
                         {
                             rowError -= dstH;
@@ -1250,10 +1250,9 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
             {
                 RwUInt16 *dst = (RwUInt16 *)dstRow;
                 RwUInt32 *src = (RwUInt32 *)srcRow;
-                RwInt32 x = dstRect.w;
+                x = dstRect.w;
                 colError = -dstW;
 
-                rowError += srcH;
                 while (x--)
                 {
                     const RwUInt32 pixel = *src;
@@ -1268,6 +1267,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                     }
                 }
                 dstRow += skyCurRas->stride;
+                rowError += srcH;
                 while (rowError > 0)
                 {
                     rowError -= dstH;
@@ -1282,10 +1282,9 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
             {
                 RwUInt16 *dst = (RwUInt16 *)dstRow;
                 RwUInt16 *src = (RwUInt16 *)srcRow;
-                RwInt32 x = dstRect.w;
+                x = dstRect.w;
                 colError = -dstW;
 
-                rowError += srcH;
                 while (x--)
                 {
                     const RwUInt16 pixel = *src;
@@ -1301,6 +1300,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                     }
                 }
                 dstRow += skyCurRas->stride;
+                rowError += srcH;
                 while (rowError > 0)
                 {
                     rowError -= dstH;
@@ -1326,10 +1326,9 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                     {
                         RwUInt16 *dst = (RwUInt16 *)dstRow;
                         RwUInt8 *src = (RwUInt8 *)srcRow;
-                        RwInt32 x = dstRect.w;
+                        x = dstRect.w;
                         colError = -dstW;
 
-                        rowError += srcH;
                         while (x--)
                         {
                             const RwUInt16 pixel = palette[SKYCLUTINDEX(*src)];
@@ -1345,6 +1344,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                             }
                         }
                         dstRow += skyCurRas->stride;
+                        rowError += srcH;
                         while (rowError > 0)
                         {
                             rowError -= dstH;
@@ -1361,10 +1361,9 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                     {
                         RwUInt16 *dst = (RwUInt16 *)dstRow;
                         RwUInt8 *src = (RwUInt8 *)srcRow;
-                        RwInt32 x = dstRect.w;
+                        x = dstRect.w;
                         colError = -dstW;
 
-                        rowError += srcH;
                         while (x--)
                         {
                             const RwUInt32 pixel = palette[SKYCLUTINDEX(*src)];
@@ -1379,6 +1378,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                             }
                         }
                         dstRow += skyCurRas->stride;
+                        rowError += srcH;
                         while (rowError > 0)
                         {
                             rowError -= dstH;
@@ -1398,10 +1398,9 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                     {
                         RwUInt16 *dst = (RwUInt16 *)dstRow;
                         RwUInt32 srcX = srcRect.x;
-                        RwInt32 x = dstRect.w;
+                        x = dstRect.w;
                         colError = -dstW;
 
-                        rowError += srcH;
                         while (x--)
                         {
                             const RwUInt8 index =
@@ -1419,6 +1418,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                             }
                         }
                         dstRow += skyCurRas->stride;
+                        rowError += srcH;
                         while (rowError > 0)
                         {
                             rowError -= dstH;
@@ -1435,10 +1435,9 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                     {
                         RwUInt16 *dst = (RwUInt16 *)dstRow;
                         RwUInt32 srcX = srcRect.x;
-                        RwInt32 x = dstRect.w;
+                        x = dstRect.w;
                         colError = -dstW;
 
-                        rowError += srcH;
                         while (x--)
                         {
                             if (!(srcX & 1))
@@ -1462,6 +1461,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                             }
                         }
                         dstRow += skyCurRas->stride;
+                        rowError += srcH;
                         while (rowError > 0)
                         {
                             rowError -= dstH;
