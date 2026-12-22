@@ -579,10 +579,13 @@ RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
  * (global.c's set_preference through the products' first operands), which sends skip (a sign-extended halfword) off $a0
  * and the caller-saved registers run out: ps2AllPipeData took $s0 in place of the game's $t9 and the frame was 0x70 to
  * the game's 0x60. TODO(#1568): the two-step batchQW is steering, not from RenderWare's source.
- * Not matched yet (#1494): near-miss, the same flow and the game's frame (400 instructions, 179 lines differ;
- * gcc-regalloc --game: 31 of 45 global pseudos). Left: register allocation: the game's CL_XYZ case keeps skip, batchQW
- * and dataoffset in $a0-$a2 (0x0038F240) where a lower-priority temporary's $a1 preference still moves skip to $a2,
- * fieldRec and format swap $t2/$t3, and skip * (numBatches - 1) is in $s2 (0x0038F25C), as if it were a global pseudo. */
+ * The opaque cases read a cluster's dataoffset before its skip: skip (sign-extended) then lives the shorter and outranks
+ * dataoffset in global allocation, so skip takes $a0 and dataoffset $a2 as in the game (0x0038F240).
+ * Not matched yet (#1494): near-miss, the same flow and the game's frame (400 instructions, 168 lines differ;
+ * gcc-regalloc --game: 33 of 45 global pseudos). Left: register allocation: batchQW takes $t2 where the game has $a1
+ * (local-alloc's temporaries hold $a1 across its life), fieldRec and format swap $t2/$t3, the else branch's offset and
+ * lastBatchVerts take $t2/$a1 for the game's $a2/$t3 (0x0038F1DC), and skip * (numBatches - 1) is in $s2 (0x0038F25C),
+ * as if it were a global pseudo. */
 RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyFieldRec *fieldRec,
                        RwInt32 *batchSizeOut, RwInt32 *batchesPerTagOut, RwInt32 *numBatchesOut)
 {
@@ -712,8 +715,8 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
                     {
                     case CL_XYZ:
                         batchQW = (batchSize * 3 + 3) >> 2;
-                        skip = fieldRec[CL_XYZ].skip;
                         dataoffset = fieldRec[CL_XYZ].dataoffset;
+                        skip = fieldRec[CL_XYZ].skip;
                         if (ps2AllPipeData->fastMorphing)
                         {
                             skip = fieldRec[CL_XYZ].morphSkip;
@@ -725,8 +728,8 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
                         break;
                     case CL_XYZUV:
                         batchQW = batchSize;
-                        skip = fieldRec[CL_XYZUV].skip;
                         dataoffset = fieldRec[CL_XYZUV].dataoffset;
+                        skip = fieldRec[CL_XYZUV].skip;
                         if (ps2AllPipeData->fastMorphing)
                         {
                             skip = fieldRec[CL_XYZUV].morphSkip;
@@ -738,8 +741,8 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
                         break;
                     case CL_UV:
                         batchQW = (batchSize + 1) >> 1;
-                        skip = fieldRec[CL_UV].skip;
                         dataoffset = fieldRec[CL_UV].dataoffset;
+                        skip = fieldRec[CL_UV].skip;
                         if (ps2AllPipeData->fastMorphing)
                         {
                             skip = fieldRec[CL_UV].morphSkip;
@@ -751,8 +754,8 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
                         break;
                     case CL_UV2:
                         batchQW = batchSize;
-                        skip = fieldRec[CL_UV2].skip;
                         dataoffset = fieldRec[CL_UV2].dataoffset;
+                        skip = fieldRec[CL_UV2].skip;
                         if (ps2AllPipeData->fastMorphing)
                         {
                             skip = fieldRec[CL_UV2].morphSkip;
@@ -764,8 +767,8 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
                         break;
                     case CL_RGBA:
                         batchQW = (batchSize + 3) >> 2;
-                        skip = fieldRec[CL_RGBA].skip;
                         dataoffset = fieldRec[CL_RGBA].dataoffset;
+                        skip = fieldRec[CL_RGBA].skip;
                         if (ps2AllPipeData->fastMorphing)
                         {
                             skip = fieldRec[CL_RGBA].morphSkip;
@@ -777,8 +780,8 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
                         break;
                     case CL_NORMAL:
                         batchQW = (batchSize * 3 + 15) >> 4;
-                        skip = fieldRec[CL_NORMAL].skip;
                         dataoffset = fieldRec[CL_NORMAL].dataoffset;
+                        skip = fieldRec[CL_NORMAL].skip;
                         if (ps2AllPipeData->fastMorphing)
                         {
                             skip = fieldRec[CL_NORMAL].morphSkip;

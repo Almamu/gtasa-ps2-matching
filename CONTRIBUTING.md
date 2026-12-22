@@ -803,6 +803,13 @@ last pass left before the branch.
   addresses (use_related_value), and an assignment expands its **destination before its source**. A game base that
   isn't the first statement's address names the statement that came first: basky.c's func_00358C60 copies XYOFFSET
   first, as a `*(u_long *)` copy (0x00359718; a struct copy takes the symbol's own address).
+- After a copy `a = b`, cse rewrites later uses of either register as the class's canonical one, and make_regs_eqv
+  makes the new register `a` canonical only if its last use (REGNO_LAST_UID, in insn order over the whole function)
+  comes strictly after `b`'s. So reusing a variable for a later value (a set after the loop moves its last use) decides
+  how `a + c` is written, and with it what gcse's PRE can merge: p2coreapi.c's PipelineNodeDestroy sets `output` again
+  for the sort data's address, so after `output = nextOutput` the new `nextOutput` stays `output + 0x80` and isn't
+  merged with the block copy's end pointer `nextOutput + 0x80` (0x0036B244); p2defineapi.c's _NodeCreate reuses
+  `outputs` the same way, which gives its loop pointer a register of its own (0x0036CA14).
 
 **Local allocation** (`.lreg`: `Register N used R times across L insns in block B` then `;; Register N in H`):
 
