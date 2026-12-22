@@ -877,19 +877,18 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
  * that held $t2). Every opaque case builds its UNPACK word in a block variable and the quadword's upper half in the
  * shared tmp1 (0x0038F8FC); the fast-morph cases OR the VU1 offset of the second target, the first operand, into the
  * format word (0x0038FB80), so their sizes take $v1 and ltmp the game's $a1.
- * Not matched yet (#1494): near-miss, 458 of 496 instructions in place. Left, two ties in global-alloc's order: the
- * REF loop's bound and the hoisted sizeOnVU | 0x01000100 (5 refs, 97 insns to 96): sched1 issues the bound's copy a
- * cycle before the OR (its input dies there), so the constant gets $s6 and the bound memory, the game the other way
- * round (0x0038F6A0, and the reload's registers after it); and the zero quadword (25 refs over 409 insns) and the
- * cluster loop's dataoffset pointer (14 over 86), which swap $t8 and $t9: the game emits the pointer's
- * initialisation after the j * 24 offset's (0x0038F6B0), loop.c reducing the j * 24 giv first, as if it were found
- * after the dataoffset loads. That order is the one loop.c's first pass gives when it already hoists the 24 and the
- * header + 152 and + 156 addends (insns 325, 329, 345): -fmove-all-movables gives the game's $t8/$t9 (31 to 24 lines,
- * the bound's tie left). Here they're "not desirable": move_movables' threshold starts at 128 and drops 3 a move, and
- * after the clinfo base and the four switch constants it is 113 against the loop's 115 insns; 345 moves only with 7
- * insns fewer, 3 moves fewer or a matching movable (savings 2, as the PRE copy of the clinfo base gives 210). Fewer
- * insns at that stage or another occurrence of the fieldRec address that gcse turns into a PRE copy is the lead;
- * hoisting only the 24 (113 insns: a bound variable, or no stride - 1) splits the two offset pointers. */
+ * The unit is built with -fmove-all-movables, as the sky2 driver units are: loop.c's first pass then hoists the 24 and
+ * the header + 152 and + 156 addends of the REF loop (insns 325, 329, 345; without the flag move_movables' threshold,
+ * 128 less 3 a move, is 113 against the loop's 115 insns there), so the j * 24 giv is reduced in that pass and the
+ * dataoffset pointer, re-reduced in the second, is initialised after it (0x0038F6B0): $t8 for the pointer, $t9 for
+ * the zero quadword (0x0038FC0C).
+ * Not matched yet (#1494): near-miss, 462 of 496 instructions in place. Left, a tie in global-alloc's order: the REF
+ * loop's bound and the hoisted sizeOnVU | 0x01000100 (5 refs, 97 insns to 96). In sched1's block 13 (the REF loop's
+ * preheader) the two lui go first (the OR's constant and 0xFF004000, priority 3 and 2), then the ori (priority 2) and
+ * the bound's copy from the pre-test's sum (it frees a register: the sum dies there), a cycle before the OR, so the
+ * constant gets $s6 and the bound memory, the game the other way round (0x0038F6A0, and the reload's registers after
+ * it). The copy would lose to the constants (input order) if the sum lived on after it, or wait if it weren't ready
+ * at t = 1; the game's copy is from the same register as its blez (0x0038F680). */
 RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
 {
     SkyMaterialNodeData *matPvtData = (SkyMaterialNodeData *)ps2AllPipeData->matPvtData;
