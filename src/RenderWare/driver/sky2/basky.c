@@ -4087,8 +4087,10 @@ u_long128 D_0082A180[20];
  * TEX0 is built from 32-bit pieces in the game: TBW as (fw >> 6) << 14 in 32 bits then zero-extended, the PSM as an
  * int shifted 64-bit, the constant fields in one (0xAA80 << 20) and FBP an int or'd in after the arms, the tail they
  * share (0x00358570-0x00358600). With the arms so, each allocates its own (the constant in $a1 and $a3) and only the
- * tail merges, as the game's; that gave 276 lines, 230. Left there: FBP's << 5 is still a dsll after its truncation
- * (the game's sll, 0x003585FC), and the PSM's shift is scheduled a little early. The ZBUF's PSM as an int too gives
+ * tail merges, as the game's; that gave 276 lines, 230. FBP is shifted as a statement of its own: or'd straight in,
+ * combine knows its nine bits and widens the int shift to a dsll (the game's sll, 0x003585FC; 229). Left there: the
+ * PSM's shift is scheduled a little early, and the tail's ors go into tmp's register, not $v1 then tmp's
+ * (0x003585F8; the arms in tmp1, 226; in a u_long of their own, 230). The ZBUF's PSM as an int too gives
  * the game's dsll 24 (0x003584E0) but 268 lines, the schedule around it moving; a fields-wide SCE_GS_SET_TEX0 with
  * an int FBP << 5 inside it, 276. TEX1's MMAG and MMIN are one register holding 1 (li $v0, 1, then sll 5 and sll 6,
  * 0x00358604): a value the compiler can't fold there; a function-scope 1 is folded (0x20 | 0x41), and so is a
@@ -4206,7 +4208,8 @@ void func_003581E8(SkyDisplayBuffers *buffers)
             tmp = (RwUInt32)((RwUInt32)D_0082A3D0.frameWidth >> 6 << 14) |
                   SCE_GS_SET_TEX0(0, 0, (RwInt32)buffers->dBuff.draw01.frame1.PSM, 10, 10, 0, 1, 0, 0, 0, 0, 0);
         }
-        tmp |= fbp << 5;
+        fbp <<= 5;
+        tmp |= fbp;
         tmp1 = SCE_GS_TEX0_1;
         MAKE128(ltmp, tmp1, tmp);
         buf[n++] = ltmp;
