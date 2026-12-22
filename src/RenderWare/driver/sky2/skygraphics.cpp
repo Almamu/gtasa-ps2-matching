@@ -338,18 +338,19 @@ extern u_long skyClamp_1;
  * as sprites at most 64 texels wide, sampled bilinearly, with the next level's MIPTBP address as the frame buffer at
  * its place in the GS's block arrangement. Name invented. Here and not in basky.c: it lies between this file's
  * SkyCreateFrameBufferRasters and skydisplay.cpp's first function, and its strip loop isn't unrolled, as basky.c's
- * -funroll-loops would. The sizes add the levels' quadwords to the constant and extra sprites' (extra + 9, 0x0035A4B0).
+ * -funroll-loops would. The sizes add the levels' quadwords to the constant and extra sprites' (i + 9, 0x0035A4B0).
  * The sprite count's loop tests the level count first (the outer test makes the first one go, 0x0035A4A0), the
  * extra sprites are signed (no zero extension in the GIF tag, 0x0035A4D0), the first switch has a case 0 (its jump
  * table starts at 0, 0x0035A5B8) and the block's place is a switch on the PSM (0x0035A84C).
  * The GIF tag's count adds the extra sprites and 8 first, then the levels' (addiu $a0, $s2, 8, 0x0035A4CC).
  * Both switches work the level's MIPTBP base pointer out in one tbp, the loop's (the game's sum in $a3 in each of the
- * first switch's cases, 0x0035A5FC; block-local ones in each case gave 187 lines, this 142).
+ * first switch's cases, 0x0035A5FC; block-local ones in each case gave 187 lines, this 142), and one counter, i, for the
+ * extra sprites and then the level (both the game's $s2, 0x0035A468 and 0x0035A590): a variable of its own for the
+ * sprites is coloured before base, swapping their saved registers (0x0035A464).
  * Not matched yet (#1487): draft (454 instructions to the game's 452); the jump tables (0x0064EEB0, 0x0064EED0) are
  * the two switches'. Left: register allocation (tex0 straight in $t0, so the first switch's tails cross-jump,
- * 0x0035A6A0; the level counter copied at the loop's end, 0x0035AA78), and base and extra's saved registers
- * swapped (base in $s1, extra in $s2 in the game, 0x0035A464): global-alloc takes extra first (refs 8 over 62
- * insns, priority 3870, to base's 2577); one ref fewer (7) would put it after base. */
+ * 0x0035A6A0; the level counter copied at the loop's end, 0x0035AA78) and the sprite loop's level count (the game's
+ * $t3, ours $a1, with the settings' byte in $a1 there, 0x0035A454). */
 extern "C" void func_0035A420(RwRaster *raster)
 {
     SkyFrameBufferRasterState *ext = RWPLUGINOFFSET(SkyFrameBufferRasterState, raster, skyRasterExt);
@@ -361,8 +362,7 @@ extern "C" void func_0035A420(RwRaster *raster)
         RwUInt32 levels = ext->mipmapSettings >> 2;
         RwUInt32 width = raster->width;
         RwUInt32 height;
-        RwInt32 extra = 0;
-        RwInt32 level;
+        RwInt32 i = 0; /* the extra sprites, then the level */
         u_long base = ext->tex0Low & 0x3FFF;
 
         /* TBP0 added to each of a MIPTBP register's three base pointers */
@@ -372,13 +372,13 @@ extern "C" void func_0035A420(RwRaster *raster)
         while (levels && width > 64)
         {
             levels--;
-            extra += ((width >> 6) - 1) * 4;
+            i += ((width >> 6) - 1) * 4;
             width >>= 1;
         }
 
-        func_0034E968(0x80000000, (ext->mipmapSettings >> 2) * 9 + 9 + extra);
+        func_0034E968(0x80000000, (ext->mipmapSettings >> 2) * 9 + 9 + i);
         SKYADDREGISTER(SCE_GIF_PACKED_AD,
-                       SCE_GIF_SET_TAG((ext->mipmapSettings >> 2) * 9 + (extra + 8), 1, 1,
+                       SCE_GIF_SET_TAG((ext->mipmapSettings >> 2) * 9 + (i + 8), 1, 1,
                                        SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, 1, 0, 0, 0, 1, 0, 0), 0, 1));
         SKYADDREGISTER(SCE_GS_TEX1_1, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
         SKYADDREGISTER(SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
@@ -388,7 +388,7 @@ extern "C" void func_0035A420(RwRaster *raster)
 
         width = raster->width;
         height = raster->height;
-        for (level = 0; level < ext->mipmapSettings >> 2; level++)
+        for (i = 0; i < ext->mipmapSettings >> 2; i++)
         {
             u_long tex0 = (u_long)ext->tex0Low | ((u_long)((ext->tex0High & ~0x18) | 8) << 32);
             u_long frame;
@@ -398,7 +398,7 @@ extern "C" void func_0035A420(RwRaster *raster)
             u_long tbp;
 
             /* the level drawn from: its base pointer and width from MIPTBP, its size halved level times */
-            switch (level)
+            switch (i)
             {
                 case 0:
                     break;
@@ -427,7 +427,7 @@ extern "C" void func_0035A420(RwRaster *raster)
 
             /* the level drawn into: FBP and FBW from its TBP and TBW, and where in its page its block starts */
             frame = (tex0 & 0x3F00000) << 4;
-            switch (level)
+            switch (i)
             {
                 case 0:
                 {
