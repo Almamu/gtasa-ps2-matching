@@ -1581,6 +1581,59 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
 #define SKYBLOCKPSMCT16S(_b) \
     (((_b) & ~0x1F) | (((_b) & 1) << 1) | (((_b) & 2) << 3) | (((_b) & 4) >> 2) | ((_b) & 8) | (((_b) & 0x10) >> 2))
 
+/* A block's number with the buffer's pages taken across its rows, for a buffer wider than a page: the bits of the page
+ * column move up past the page row's (the blocks of a row of the buffer's pages, of the buffer's width and of a page's
+ * width, in blocks) */
+#define SKYBLOCKPAGES(_b, _bufWidth, _pageWidth, _blockWidth)                                                          \
+    (((_b) & ~((((_bufWidth) << 11) / (_pageWidth)) - ((_pageWidth) / (_blockWidth)))) |                               \
+     (((_b) & ((((_bufWidth) << 6) / (_blockWidth)) - ((_pageWidth) / (_blockWidth)))) *                               \
+      ((((_bufWidth) << 11) / (_pageWidth)) / (((_bufWidth) << 6) / (_blockWidth)))) |                                 \
+     (((_b) & ((((_bufWidth) << 11) / (_pageWidth)) - (((_bufWidth) << 6) / (_blockWidth)))) /                         \
+      ((((_bufWidth) << 6) / (_blockWidth)) / ((_pageWidth) / (_blockWidth)))))
+
+/* A block number in the GS's block order for a pixel format (name invented): a statement macro, as its loop note
+ * shows (the offsets loop's cases count one loop deeper for global-alloc's priorities, 0x0035306C) */
+#define SKYGSBLOCK(_block, _b, _psm)                                                                                   \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        switch (_psm)                                                                                                  \
+        {                                                                                                              \
+        case SCE_GS_PSMCT32:                                                                                           \
+        case SCE_GS_PSMCT24:                                                                                           \
+        case SCE_GS_PSMT8H:                                                                                            \
+        case SCE_GS_PSMT4HL:                                                                                           \
+        case SCE_GS_PSMT4HH:                                                                                           \
+            (_block) = SKYBLOCKPSMCT32(_b);                                                                            \
+            break;                                                                                                     \
+        case SCE_GS_PSMCT16:                                                                                           \
+            (_block) = SKYBLOCKPSMCT16(_b);                                                                            \
+            break;                                                                                                     \
+        case SCE_GS_PSMCT16S:                                                                                          \
+            (_block) = SKYBLOCKPSMCT16S(_b);                                                                           \
+            break;                                                                                                     \
+        case SCE_GS_PSMT8:                                                                                             \
+            (_block) = SKYBLOCKPSMCT32(_b);                                                                            \
+            break;                                                                                                     \
+        case SCE_GS_PSMT4:                                                                                             \
+            (_block) = SKYBLOCKPSMCT16(_b);                                                                            \
+            break;                                                                                                     \
+        case SCE_GS_PSMZ32:                                                                                            \
+        case SCE_GS_PSMZ24:                                                                                            \
+            (_block) = SKYBLOCKPSMCT32(_b) ^ 0x18;                                                                     \
+            break;                                                                                                     \
+        case SCE_GS_PSMZ16:                                                                                            \
+            (_block) = SKYBLOCKPSMCT16(_b) ^ 0x18;                                                                     \
+            break;                                                                                                     \
+        case SCE_GS_PSMZ16S:                                                                                           \
+            (_block) = SKYBLOCKPSMCT16S(_b) ^ 0x18;                                                                    \
+            break;                                                                                                     \
+        default:                                                                                                       \
+            (_block) = (_b);                                                                                           \
+            break;                                                                                                     \
+        }                                                                                                              \
+    }                                                                                                                  \
+    MACRO_STOP
+
 /* Lays a texture's mip levels out in GS memory (name invented; _rwSkyRasterCreate's only call, 0x00353D94): each
  * level's base block and buffer width (MIPTBP), the texel offset of the levels that share a buffer with the one before,
  * the palette's block and the texture's size in words. Levels too small for a page are packed beside or below the
@@ -1600,18 +1653,21 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * keeps the slot arm's tbp[i] address (bb 39, its label has two uses) instead of deleting it through the copy in
  * tbw[i]'s, and its one PRE pseudo covers only the offsets loop, as the game's ($fp, while numFree keeps $fp across
  * the first loop; with i, it spans both loops and is spilled: gcc-regalloc --game then gets 52 of 53 at best).
- * TODO(#1121): draft, the same flow (1227 instructions, with the unit's -fmove-all-movables, which gives the frame's
- * size). The offsets loop's swizzle takes its block counts from variables but for the divisors: each division keeps
- * its trap_if past cse, so the seven divisions by blockWidth gave it 163 refs; with four it has the game's 157 and
- * comes after clutBlock ($s7, $s6). Left: global allocation (gcc-regalloc --game gets all 53 with the PRE pseudo at 29
- * refs or more, from 26, ahead of i; i at 54 gives 50; separate CT32/CT24, T8H/T4H and Z32/Z24 cases that jump2 could
- * merge give it 30 but lengthen clutBlock and blockWidth past each other. Its live length, 268, can't come down to the
- * 241 its 26 refs would need: it is set third in the loop's 265 insns at sched1 and last used by the common store,
- * fourth from the end, both as in the game, and the loop's only insns without code are its 13 trap_ifs. Each case
- * storing tbp[i] itself shortens it (22 refs, 289) but drops the common store and the default's (RwInt32) one; the
- * inverted offsets test reloads tbw[i] in the reset arm (28 refs, a load the game hasn't); a second store to tbp[i]
- * in a block shares its address, so adds none. loop.c skips this loop: the jump table's address (REG_LABEL) makes it
- * invalid, so its traps keep their zero registers until combine); the narrow level's "beside" block
+ * Both block conversions go through one statement macro (SKYGSBLOCK) and one swizzle expression (SKYBLOCKPAGES), as
+ * the two copies of the same code: the macro's loop note puts the offsets loop's nine cases one loop deeper for flow,
+ * so gcse's PRE copy of i << 3 ($fp) has 35 refs (from 26: 13 mentions, 9 of them in the cases) and the clut's
+ * switch gives clutBlock 101, with no instructions of their own (the jump table's label, in .rdata, is the first
+ * after the note, so no case label is aligned as a loop's: a note in each case aligns the next case's label, which
+ * the game's T8, T4, Z32 and Z16 cases aren't). The swizzle written out whole (no block count variables) keeps
+ * blockWidth's divisions, 163 refs, ahead of the PRE copy; the global order is then the game's (clutBlock $s6,
+ * blockWidth $s7, the PRE copy $fp, i $t4; gcc-regalloc --game: 54/54), and the offsets loop, the palette and the
+ * size match whole. A macro around the format switch at the top also gives blockWidth its refs, but its note keeps
+ * the argument stores ahead of the range check (0x00352314).
+ * TODO(#1121): draft, the same flow and the game's 1215 instructions. Left (loop.c skips the offsets loop: the jump
+ * table's address (REG_LABEL) makes it invalid, so its traps keep their zero registers until combine): the first
+ * loop's spill slots (0x120-0x148, in another order); a hoisted stack address plus 4, an ori where the game adds
+ * (0x0035259C); the givs' increments ($s5 before $s6, 0x00352BF8); the offsets loop's first test's operands
+ * (0x00352E24); the narrow level's "beside" block
  * (0x003526CC) merged whole with the small level's instead of sharing its tail; and the level placed below the last
  * (0x00352AB4): the game adds its height under a movn on blockHeight (0x00352AC8), as if-conversion of `if
  * (blockHeight) yOffset += height` after cse would leave (jump1 converts it first: 371). (Its tbp[i] now goes through
@@ -1899,102 +1955,17 @@ void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u
 
             if ((bufWidth << 6) / pageWidth > 1)
             {
-                /* The blocks of a row of the buffer's pages, and the buffer's and a page's width in blocks */
-                RwUInt32 rowBlocks = (bufWidth << 11) / pageWidth;
-                RwUInt32 bufBlocks = (bufWidth << 6) / blockWidth;
-                RwUInt32 pageBlocks = pageWidth / blockWidth;
-
-                /* TODO(#1590): the two divisors and the last term's row are written out, not taken from the
-                 * variables: each keeps its own division's trap (the game's dead divu at 0x00352FB4 and 0x00353018,
-                 * and the page width check at 0x00353000) */
-                tbp[i] = (tbp[i] & ~(rowBlocks - pageBlocks)) |
-                         ((tbp[i] & (bufBlocks - pageBlocks)) * (rowBlocks / ((bufWidth << 6) / blockWidth))) |
-                         ((tbp[i] & (((bufWidth << 11) / pageWidth) - bufBlocks)) /
-                          (bufBlocks / (pageWidth / blockWidth)));
+                tbp[i] = SKYBLOCKPAGES(tbp[i], bufWidth, pageWidth, blockWidth);
             }
-
-            switch (psm)
-            {
-            case SCE_GS_PSMCT32:
-            case SCE_GS_PSMCT24:
-            case SCE_GS_PSMT8H:
-            case SCE_GS_PSMT4HL:
-            case SCE_GS_PSMT4HH:
-                block = SKYBLOCKPSMCT32(tbp[i]);
-                break;
-            case SCE_GS_PSMCT16:
-                block = SKYBLOCKPSMCT16(tbp[i]);
-                break;
-            case SCE_GS_PSMCT16S:
-                block = SKYBLOCKPSMCT16S(tbp[i]);
-                break;
-            case SCE_GS_PSMT8:
-                block = SKYBLOCKPSMCT32(tbp[i]);
-                break;
-            case SCE_GS_PSMT4:
-                block = SKYBLOCKPSMCT16(tbp[i]);
-                break;
-            case SCE_GS_PSMZ32:
-            case SCE_GS_PSMZ24:
-                block = SKYBLOCKPSMCT32(tbp[i]) ^ 0x18;
-                break;
-            case SCE_GS_PSMZ16:
-                block = SKYBLOCKPSMCT16(tbp[i]) ^ 0x18;
-                break;
-            case SCE_GS_PSMZ16S:
-                block = SKYBLOCKPSMCT16S(tbp[i]) ^ 0x18;
-                break;
-            default:
-                block = tbp[i];
-                break;
-            }
+            SKYGSBLOCK(block, tbp[i], psm);
             tbp[i] = block;
         }
 
         if ((bufWidth << 6) / pageWidth > 1)
         {
-            clutBlock = (clutBlock & ~(((bufWidth << 11) / pageWidth) - (pageWidth / blockWidth))) |
-                        ((clutBlock & (((bufWidth << 6) / blockWidth) - (pageWidth / blockWidth))) *
-                         (((bufWidth << 11) / pageWidth) / ((bufWidth << 6) / blockWidth))) |
-                        ((clutBlock & (((bufWidth << 11) / pageWidth) - ((bufWidth << 6) / blockWidth))) /
-                         (((bufWidth << 6) / blockWidth) / (pageWidth / blockWidth)));
+            clutBlock = SKYBLOCKPAGES(clutBlock, bufWidth, pageWidth, blockWidth);
         }
-
-        switch (psm)
-        {
-        case SCE_GS_PSMCT32:
-        case SCE_GS_PSMCT24:
-        case SCE_GS_PSMT8H:
-        case SCE_GS_PSMT4HL:
-        case SCE_GS_PSMT4HH:
-            block = SKYBLOCKPSMCT32(clutBlock);
-            break;
-        case SCE_GS_PSMCT16:
-            block = SKYBLOCKPSMCT16(clutBlock);
-            break;
-        case SCE_GS_PSMCT16S:
-            block = SKYBLOCKPSMCT16S(clutBlock);
-            break;
-        case SCE_GS_PSMT8:
-            block = SKYBLOCKPSMCT32(clutBlock);
-            break;
-        case SCE_GS_PSMT4:
-            block = SKYBLOCKPSMCT16(clutBlock);
-            break;
-        case SCE_GS_PSMZ32:
-        case SCE_GS_PSMZ24:
-            block = SKYBLOCKPSMCT32(clutBlock) ^ 0x18;
-            break;
-        case SCE_GS_PSMZ16:
-            block = SKYBLOCKPSMCT16(clutBlock) ^ 0x18;
-            break;
-        case SCE_GS_PSMZ16S:
-            block = SKYBLOCKPSMCT16S(clutBlock) ^ 0x18;
-            break;
-        default:
-            block = clutBlock;
-            break;
-        }
+        SKYGSBLOCK(block, clutBlock, psm);
         *clut = block;
     }
 
