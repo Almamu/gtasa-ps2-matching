@@ -984,7 +984,9 @@ extern RwReal _rwV3dNormalize(RwV3d *out, const RwV3d *in);
  * first (XYOFFSET 22, SCISSOR 67, FRAME 25) and statement macros (MACRO_START/STOP) around the plane copies (together
  * or each), func_003666D0's call, the tag, the XYOFFSET, FRAME or SCISSOR writes (20, 20, 20, 20, 20, 20, 67), all
  * the writes after the tag (27) or the scales (140) don't add a reload either: the copies stay the only insns that
- * spill. */
+ * spill. The copies themselves are the game's: each one 20-byte RwFrustumPlane (ldl/ldr, ldl/ldr, lw: three of the
+ * pattern's four scratches, the game's $a0 $a1 $v0 and ours $v0 $v1 $a0), the second through frustumPlanes. A memcpy
+ * of each gives 24 lines; one 40-byte memcpy of both (19) copies 8, 8, 8, 8, 8 from one base, not the game's two. */
 RwBool SkyCameraBeginUpdate(void *out, void *cameraIn, RwInt32 flags)
 {
     RwCamera *camera = (RwCamera *)cameraIn;
