@@ -980,40 +980,39 @@ bool8 CMemoryCard::CheckSaveDirectory(int8 cardID)
 }
 
 // 0x892700: the save slots' states, file names and dates, from the card's save directory
-// NONMATCHING (22 differ): the game's slot 0 has no ms_SlotSaveDate[0][1] = 0 in the first loop (0x892788); rows 1-7
-// keep one pointer for both of their stores, row 0 stores [0] at its address alone. The slot loop's [1] store goes
-// through a pointer of its own the game steps per slot (fp from ms_SlotSaveDate[0] + 1, 0x892978) beside the row's
-// (sp+0xC0): pDate, stepped with slot, gives that loop the game's code but for the preheader's order (fp's lui ahead
-// of $s5's and $s6's; declared with the other locals or at the top, 24 and 32). With found and i declared once per
-// entry (as here) the entry and slot loops' registers are the game's. The first loop's date stores ahead of the
-// others give the rest of its block the game's order. The row-0 store isn't the optimiser's: the IR trace removes no
-// store here. The [1] stores in a loop of their own from slot 1 give the game's 418 instructions of the first block's
-// stores, but without the row pointers it keeps in registers for both stores (0x89270C); `if (i != 0)` in the loop
-// stops its unrolling (105). The accessor form counts: the arrays indexed directly give 86, the row in a local pointer
-// 67, `*(GetSlotSaveDatePC(i) + 1)` 22. The same loop in a file of its own keeps all 24 stores, and the code
-// generator's input (tools/mwcc-cse.py, gen) has row 0's [1] store, so the game's source likely had none there
-// (2026-12-22). The row pointers come only from the unroller: it writes copy k's address as (array + i*30 + 30k) and
-// IRO_CommonSubs (run with i already 0) shares that tree between the [1] and [0] stores; copy 0's is the bare symbol.
-// An index depending on i (`[i != 0]`) gets folded into one offset (array + i*30 + 31), so CSE shares nothing (79), and
-// rows written out by hand give constants with no pointers (79), so the [1] store sits in a plain unrolled body from
-// row 0, with copy 0 at array + 1. Nothing removes it: the dead-store and same-value passes are exact and stay within
-// one block (a later store in the same block kills it; one past a call, a branch, or in a following loop even
-// unrolled and unconditional, doesn't), out-of-bounds copies are kept, and a pointer carried between iterations
-// gives 81. The three arrays aren't one record per slot: ms_Slots (0x83D470, 8 ints), ms_SlotFileName (0x83D490) and
-// ms_SlotSaveDate (0x83D660) are separate blocks with the two load file names between them. Statement macros
-// (do { } while (0)) and inline helpers for the [1] store or the whole body give the same code (22). The unit's -O4,p
-// is right (31 flag sets, 2026-12-22): -O4 or -O4,s 353, -O3,p 32, -O2,p 443, -inline off 147; the pragmas
-// opt_unroll_loops off 102, opt_dead_assignments off 159, opt_common_subs off 178, opt_propagation off 175,
-// opt_lifetimes off 78, opt_strength_reduction off 104, opt_loop_invariants off 99; cpp_extensions on, -inline
-// level=4/8, auto or bottomup, opt_unroll_count 4 and opt_findoptimalunrollfactor off change nothing
+// NONMATCHING (7 differ): the slot loop's preheader order alone (0x892954): the game sets fp (pDate, from
+// ms_SlotSaveDate[0] + 1, 0x892978) after the strength-reduced row pointers for ms_Slots ($s5), ms_SlotFileName ($s6)
+// and ms_SlotSaveDate (sp+0xC0); ours sets it ahead of them. pDate, stepped with slot, is needed: a [1] store through
+// the row (GetSlotSaveDatePC(slot)[1], ms_SlotSaveDate[slot][1], a local row pointer) shares that loop's row pointer
+// (418, or 414). Declared with the other locals or at the top it gives 6 (its lui moves ahead of date's constructor
+// call), in the for's init or with the loop's increments reordered 7 to 10, stepped at the end of the body 10.
+// The first loop: the game's slot 0 has no ms_SlotSaveDate[0][1] = 0 (0x892788) while rows 1-7 keep one register
+// for both of their date stores (0x89270C). Those registers come only from the unroller: it writes copy k's row as
+// (array + i*30 + 30k) and IRO_CommonSubs shares that tree between the row's two stores, while copy 0's addresses fold
+// to constants. IRO_DeadStore removes a store only when a later store in the same block writes the same constant
+// address (tools/mwcc-cse.py; a tree address is never removed), so slot 0's [1] store can only vanish if copy 0's
+// index differs and its store lands on [0], which the [0] = 1 after it overwrites. An index of 0 for slot 0 and 1
+// for the others does that and gives the game's first block exactly (2026-12-22). Written in the subscript
+// (`[i != 0]` 79; `[!!i]`, `[i > 0]`, `+ (i != 0)` likewise) it is folded into one offset before the CSE, so no row
+// registers; held in a local (as here, `char *p = GetSlotSaveDatePC(i); p[i != 0]`, or a carried `len = 0` set to 1
+// at the end of the body) it isn't. A local row pointer for the [0] store too (p[0] = 1) breaks the sharing (73).
+// Ruled out before this: plain, split, shifted and conditional loops (`if (i != 0)` stops the unrolling), rows by hand,
+// a carried pointer, a second loop for the [1] stores (its trees differ from the first's: no row registers), a later
+// store or self-assignment to [0][1], string and halfword stores (strcpy and memcpy are calls; a uint16 store is sh),
+// struct-per-slot (the arrays are separate blocks: ms_Slots 0x83D470, ms_SlotFileName 0x83D490, ms_SlotSaveDate
+// 0x83D660), the 31 flag sets and pragmas (-O4,p is right: -O4 or -O4,s 353, -O3,p 32, -O2,p 443, -inline off 147) and
+// the other compiler builds (3.0b50 gives b52's code; 3.0b22/b38 86; the 3.0.1 builds schedule differently, 278-329)
 int8 CMemoryCard::PopulateSlotInfo(int8 cardID)
 {
     for (int32 i = 0; i < NUM_SAVE_SLOTS; i++)
     {
-        CGenericGameStorage::GetSlotSaveDatePC(i)[1] = '\0';
-        CGenericGameStorage::GetSlotSaveDatePC(i)[0] = 1;
         *CGenericGameStorage::GetSlotPC(i) = SLOT_FREE;
         CGenericGameStorage::GetSlotFileNamePC(i)[0] = '\0';
+        // TODO(#1595): the game's original statement is unknown; this index (0 for slot 0, whose store the [0] = 1
+        // below then overwrites) gives its code, leaving ms_SlotSaveDate[0][1] unwritten as the game does
+        int32 len = i != 0;
+        CGenericGameStorage::GetSlotSaveDatePC(i)[len] = '\0';
+        CGenericGameStorage::GetSlotSaveDatePC(i)[0] = 1;
     }
 
     PopulateCardFlags(cardID, false, false, true, true);
