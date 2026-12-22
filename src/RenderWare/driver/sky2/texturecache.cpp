@@ -1038,23 +1038,26 @@ typedef union
 // Uploads a raster to the GS memory at address: through the DMA chain the raster brings (a native texture's), or level
 // by level through upload chains (kept with the raster when its pixels are, func_00366BB0) or copied row by row
 // (name invented). The copy loops are unrolled (-funroll-loops, 0x00367668); the palette's copies load their
-// quadwords before storing them (0x00367860). The relocated quadword's halves and the trailer's go through the same tmp
+// quadwords before storing them (0x00367860), and its first five step the source after each copy (the packet's
+// increment first, 0x00367790). The relocated quadword's halves and the trailer's go through the same tmp
 // and tmp1 (as func_00368618's), the low half relocated once both are read (0x00367690), and the last quadword is
 // made from its constants: with that the trailer's halves take the game's $v0/$v1 (0x003678F0-0x00367934). One
 // counter serves as the chain's quadword count, the transfer loop's index and the palette's remaining size (the
 // game's $t2 for all three, 0x00367624, 0x0036765C, 0x00367780; an unsigned size, hence the >= 0x40 test).
 // The level's upload chain is tested, allocated and handed to the first swizzled upload through a pointer to its slot
-// (the game's 0x64($sp) and 0x60($sp), 0x00367B44 and 0x00367B9C); with ext->mipPixels[level] in all of them the
-// slot's reduced address takes $fp, which the game gives the raster, and the raster is spilled. The other two uploads
-// and the NULL store keep ext->mipPixels[level] (through *mip as well, their call tails cross-jump into one).
-// TODO(#1121): draft (570 instructions to the original's 580, the same flow; the prebuilt chain's copies are
-// ADD_TO_LOCAL_PKT statements, 0x00367668). Left: the game reaches the other two uploads' and the NULL store's chain
-// as ext + 0x3C made in the loop ($s5, 0x00367B50) plus level * 4 kept on the stack (0x5C($sp)), its frame 0x110 to
-// our 0x100; a mipPixels local for those gives that shape but spills the raster again. The unaligned block's
-// stand-in (TODO(#1502)); the prebuilt chain's loop schedule (the game keeps its pointer increments and the unrolled
-// loop's counter after the copies, 0x003676B8). func_0034F1E8 returns its RwBool: the call's unused $v0 keeps the
-// mask out of $v0 (0x00367640), but the game reloads the address ahead of the mask's lui, as if the mask were a reload
-// of its own (0x0036763C).
+// (the game's 0x64($sp) and 0x60($sp), 0x00367B44 and 0x00367B9C); the other two uploads and the NULL store reach it
+// through a mipPixels local, ext + 0x3C made in the loop ($s5, 0x00367B50) plus level * 4 kept on the stack
+// (0x5C($sp)). With that layout the raster gets $fp only by a narrow margin over the slot pointer's reduced address
+// (global-alloc priorities 1865 to 1928 without the unaligned block's raster->depth load, TODO(#1502)). The palette
+// upload's CLUT mode and pointer come before the palette's size (with them reload's registers rotate through the
+// game's $t0 in the level loop and the palette block, 0x00367B44-0x00367DBC).
+// TODO(#1121): draft (584 instructions to the original's 580, the same flow; the prebuilt chain's copies are
+// ADD_TO_LOCAL_PKT statements, 0x00367668). Left: the unaligned block's stand-in (TODO(#1502)); the prebuilt chain's
+// copy loop has its source pointer and loop test in each other's registers ($a3/$a2, 0x00367674-0x00367764); the game
+// adds the slot offsets to the base ($s5 first, 0x00367BFC, 0x00367C30, 0x00367C58). func_0034F1E8 returns its
+// RwBool: the call's unused $v0 keeps the mask out of $v0 (0x00367640), but the game reloads the address ahead of the
+// mask's lui, as if the mask were a reload of its own (0x0036763C), and loads the packet pointer after the offset's
+// shifts (0x00367654).
 extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
@@ -1102,11 +1105,15 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
 
             i = ext->sysMemPalSize;
 
-            ADD_TO_LOCAL_PKT(pkt, *palette++);
-            ADD_TO_LOCAL_PKT(pkt, *palette++);
-            ADD_TO_LOCAL_PKT(pkt, *palette++);
             ADD_TO_LOCAL_PKT(pkt, *palette);
-            ADD_TO_LOCAL_PKT(pkt, palette[1]);
+            palette++;
+            ADD_TO_LOCAL_PKT(pkt, *palette);
+            palette++;
+            ADD_TO_LOCAL_PKT(pkt, *palette);
+            palette++;
+            ADD_TO_LOCAL_PKT(pkt, *palette);
+            palette++;
+            ADD_TO_LOCAL_PKT(pkt, *palette);
             i -= 0x50;
 
             palette = (RwUInt128 *)raster->palette;
@@ -1209,6 +1216,7 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
             {
                 if (packed)
                 {
+                    void **mipPixels = ext->mipPixels;
                     void **mip = &ext->mipPixels[level];
 
                     if (!*mip)
@@ -1220,13 +1228,13 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
                                       *mip, ext->cpPixelsLocked);
                     else if ((ext->flags & 4) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT4)
                         func_00367020(width >> 1, height >> 1, basePointer, bufferWidths[level] >> 1, SCE_GS_PSMCT16,
-                                      ext->mipPixels[level], ext->cpPixelsLocked);
+                                      mipPixels[level], ext->cpPixelsLocked);
                     else
                         func_00367020(width, height, basePointer, bufferWidths[level], pixelStorageMode,
-                                      ext->mipPixels[level], ext->cpPixelsLocked);
+                                      mipPixels[level], ext->cpPixelsLocked);
 
                     if (!ext->cpPixelsLocked)
-                        ext->mipPixels[level] = NULL;
+                        mipPixels[level] = NULL;
                 }
                 else
                 {
@@ -1245,18 +1253,20 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
             {
                 // An unaligned level isn't uploaded: the game still tests for a swizzled PSMT8 level (0x00367D1C).
                 // TODO(#1502): the game keeps the flags test's branch and the PSM's computation, with 0x13 loaded
-                // into $a0, but not the compare's branch: the body must still hold something at flow2 and sched2 and
-                // be gone by jump2, which then deletes the branch alone (delete_computation after reload and sched2),
-                // e.g. a move that only becomes a no-op after allocation. Not found: a body that dies in flow1 goes
-                // with its PSM before sched2, an empty one in cse2's jump pass. This stand-in (the mode it already
-                // holds, if-converted to a movn and a store) keeps the block, so the three func_00367258 calls end in
-                // jumps and cross-jump into the game's one call (0x00367D0C). A lead from MakeUploadChain (#1109):
-                // there the same kind of dead test is identical u_long arms, which the conditional-move conversion
-                // leaves and jump2 cross-jumps; an int or pointer set in the arm (this one, `packed = FALSE`, a PSM)
-                // is if-converted, a load (`depth = raster->depth`) stays as a load and a spill store, and a no-op
-                // goes in cse or flow.
+                // into $a0, but not the compare's branch: the body must still hold something at flow2 (whose block
+                // tidying would take an empty arm's branch, and its PSM with it) and be gone by jump2, which then
+                // deletes the branch alone. An arm that ends in `continue` after a copy of the level's pixel step
+                // gives exactly the game's block (jump2 cross-jumps it into the step), but the copy's refs promote
+                // pixels over the other saved registers. Not found: a body that dies in flow1 goes with its PSM
+                // before sched2, an empty one in cse2's jump pass; an int or pointer set in the arm (`packed = FALSE`,
+                // the PSM it holds) is if-converted to a movn and a store. The original's body likely reads the
+                // raster: this stand-in (the depth it already holds, a load and a spill store that stay) gives the
+                // raster the two loop-weighted refs that win it $fp (see above), and the three func_00367258 calls
+                // end in jumps and cross-jump into the game's one call (0x00367D0C). A lead from MakeUploadChain
+                // (#1109): there the same kind of dead test is identical u_long arms, which the conditional-move
+                // conversion leaves and jump2 cross-jumps.
                 if ((ext->flags & 2) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT8)
-                    pixelStorageMode = SCE_GS_PSMT8;
+                    depth = raster->depth;
             }
 
             pixels += stride * height;
@@ -1266,10 +1276,10 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
 
         if (ext->sysMemPalSize && raster->depth <= 8)
         {
+            RwUInt32 clutStorageMode = (ext->msb >> 19) & 0xF;
+            RwUInt32 clutPointer = (address >> 6) + ext->palOffset;
             RwInt32 palWidth = D_0064F4C8[raster->depth - 1];
             RwInt32 palHeight = D_0064F4E8[raster->depth - 1];
-            RwUInt32 clutPointer = (address >> 6) + ext->palOffset;
-            RwUInt32 clutStorageMode = (ext->msb >> 19) & 0xF;
             RwInt32 palDepth;
 
             switch (clutStorageMode)
