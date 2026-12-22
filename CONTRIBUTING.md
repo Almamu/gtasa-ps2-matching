@@ -423,6 +423,14 @@ Metrowerks unit (all 416 units of the nine targets: 18215 colourings, 317 of the
   becomes a new temporary (0x533d10; the trace prints `Splitting range for variable` with the web's def and use
   sets). One pLocTri for both blocks splits off the second block's web, not the first's; the game's numbering
   needs the first block's pointer to be a later web of its variable, which no plausible shape found gives.
+- **A value the IR optimiser hoists out of a loop numbers above the loop's named locals and the back end's
+  temporaries come above it**, so in a sweep where they all wait it pops before the macros' pointers and after the
+  block's loads' temporaries. CCollision::ProcessColModels' triangle loops have the game's registers only with named
+  pointers for what the loops' starts use (`const RwUInt128 *pQuads = aQuads;`, the line's end, the bound sphere),
+  declared after the first start: a named local is numbered at its declaration, below the loop's, and one long-lived
+  enough waits for a later sweep and pops first (the line's end then takes v1 after pQuads' v0, 125e50; 129 to 8
+  instructions, 2026-12-22). Which of the hoisted values gets a pointer, and in which order, matters (A's list loop:
+  the sphere's pointer before pQuads; either alone is further off), and the original's form isn't known (TODO(#1571)).
 - **`@` temporaries are numbered in `@` order, the front end's before the IR optimiser's**: an inline's local (or
   parameter) becomes one of the front end's, so moving a value into an inline can't number it above an optimiser
   temporary (RemoveLocTris with the first block in an inline taking the pointer: the pointer `@4029`, the offset
@@ -499,6 +507,14 @@ later) and once after it (physical registers, so reusing a register adds an orde
 The second pass sees the first pass's order and the registers the colourer gave, so a register reused for another
 value adds an anti edge and can change heights: a difference in the second pass's order usually starts as a
 different register, i.e. a different first-pass order.
+
+A spilled value's reload is inserted just before its use, and the second pass, seeing it as the head of the critical
+path, issues it ahead of the block's other ready instructions. So a game whose reload comes after instructions it
+could have passed has a block boundary between them, or the reload's block isn't scheduled: in
+CCollision::ProcessColModels each VU0 start's `addiu` of aQuads came before the sphere's or line's reload (`lw
+$v0, 0x200($sp)`, 1247bc), which a start written as a `.set noreorder` asm (then `.set reorder`) gives: its operands'
+addresses are worked out in the block before it, the reload lands in the unscheduled start block (eight instructions,
+2026-12-22).
 
 `tools/mwcc-regalloc.py FUNC --sched-replay` replays both passes on every block from the compiler's own input (read
 by gdb at the scheduler's entry, 0x4c42f0, for each block of each pass: the first pass is the call at 0x436e39, the
