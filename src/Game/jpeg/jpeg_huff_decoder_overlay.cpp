@@ -85,17 +85,6 @@ extern "C" void start_pass_huff_decoder(j_decompress_ptr cinfo)
     entropy->restarts_to_go = cinfo->restart_interval;
 }
 
-extern "C" void jinit_huff_decoder(j_decompress_ptr cinfo)
-{
-    jpeg_huff_entropy_decoder *entropy = static_cast<jpeg_huff_entropy_decoder *>(
-        cinfo->mem->alloc_small(reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, sizeof(jpeg_huff_entropy_decoder)));
-    cinfo->entropy = &entropy->pub;
-    entropy->pub.start_pass = start_pass_huff_decoder;
-    entropy->pub.decode_mcu = decode_mcu;
-    for (int i = 0; i < NUM_HUFF_TBLS; ++i)
-        entropy->dc_derived_tbls[i] = entropy->ac_derived_tbls[i] = NULL;
-}
-
 struct jpeg_huffman_derived_table
 {
     int maxcode[18];
@@ -511,6 +500,17 @@ extern "C" boolean decode_mcu(j_decompress_ptr cinfo, JBLOCK **data)
 
     --entropy->restarts_to_go;
     return TRUE;
+}
+
+extern "C" void jinit_huff_decoder(j_decompress_ptr cinfo)
+{
+    jpeg_huff_entropy_decoder *entropy = static_cast<jpeg_huff_entropy_decoder *>(
+        cinfo->mem->alloc_small(reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, sizeof(jpeg_huff_entropy_decoder)));
+    cinfo->entropy = &entropy->pub;
+    entropy->pub.start_pass = start_pass_huff_decoder;
+    entropy->pub.decode_mcu = decode_mcu;
+    for (int i = 0; i < NUM_HUFF_TBLS; ++i)
+        entropy->dc_derived_tbls[i] = entropy->ac_derived_tbls[i] = NULL;
 }
 
 #undef HUFF_DECODE

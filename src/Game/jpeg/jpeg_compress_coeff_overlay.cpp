@@ -69,34 +69,6 @@ extern "C" void start_pass_compress_coef(j_compress_ptr cinfo, J_BUF_MODE mode)
     }
 }
 
-extern "C" void jinit_c_coef_controller(j_compress_ptr cinfo, boolean need_full_buffer)
-{
-    jpeg_compress_coef_controller *coef;
-    int ci;
-    jpeg_component_info *component;
-
-    coef = static_cast<jpeg_compress_coef_controller *>(cinfo->mem->alloc_small(
-        reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, sizeof(jpeg_compress_coef_controller)));
-    cinfo->coef = &coef->pub;
-    coef->pub.start_pass = start_pass_compress_coef;
-    if (need_full_buffer)
-    {
-        for (ci = 0, component = cinfo->comp_info; ci < cinfo->num_components; ++ci, ++component)
-            coef->whole_image[ci] = cinfo->mem->request_virt_barray(reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, FALSE,
-                static_cast<JDIMENSION>(jround_up(component->width_in_blocks, component->h_samp_factor)),
-                static_cast<JDIMENSION>(jround_up(component->height_in_blocks, component->v_samp_factor)),
-                component->v_samp_factor);
-    }
-    else
-    {
-        JBLOCK *buffer = static_cast<JBLOCK *>(cinfo->mem->alloc_large(
-            reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, MAX_BLOCKS_IN_MCU * sizeof(JBLOCK)));
-        for (int i = 0; i < MAX_BLOCKS_IN_MCU; ++i)
-            coef->MCU_buffer[i] = buffer + i;
-        coef->whole_image[0] = NULL;
-    }
-}
-
 extern "C" void jzero_far(void *, size_t);
 
 extern "C" boolean compress_data(j_compress_ptr cinfo, JSAMPIMAGE input)
@@ -268,4 +240,32 @@ extern "C" boolean compress_output(j_compress_ptr cinfo, JSAMPIMAGE)
     ++coef->iMCU_row_num;
     start_iMCU_row(cinfo);
     return TRUE;
+}
+
+extern "C" void jinit_c_coef_controller(j_compress_ptr cinfo, boolean need_full_buffer)
+{
+    jpeg_compress_coef_controller *coef;
+    int ci;
+    jpeg_component_info *component;
+
+    coef = static_cast<jpeg_compress_coef_controller *>(cinfo->mem->alloc_small(
+        reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, sizeof(jpeg_compress_coef_controller)));
+    cinfo->coef = &coef->pub;
+    coef->pub.start_pass = start_pass_compress_coef;
+    if (need_full_buffer)
+    {
+        for (ci = 0, component = cinfo->comp_info; ci < cinfo->num_components; ++ci, ++component)
+            coef->whole_image[ci] = cinfo->mem->request_virt_barray(reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, FALSE,
+                static_cast<JDIMENSION>(jround_up(component->width_in_blocks, component->h_samp_factor)),
+                static_cast<JDIMENSION>(jround_up(component->height_in_blocks, component->v_samp_factor)),
+                component->v_samp_factor);
+    }
+    else
+    {
+        JBLOCK *buffer = static_cast<JBLOCK *>(cinfo->mem->alloc_large(
+            reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, MAX_BLOCKS_IN_MCU * sizeof(JBLOCK)));
+        for (int i = 0; i < MAX_BLOCKS_IN_MCU; ++i)
+            coef->MCU_buffer[i] = buffer + i;
+        coef->whole_image[0] = NULL;
+    }
 }

@@ -29,20 +29,27 @@ enum
     SCE_DMA_GIF = 2,
     D_CHCR_STR_O = 8
 };
+char **g_tmp_buffer;
+
+unsigned int g_tmp_buffer_size;
 
 extern "C" void SyncDCache(void *start, void *end);
+
 extern "C" int sceGsSyncPath(int mode, unsigned short timeout);
+
 extern "C" sceDmaChan *sceDmaGetChan(int id);
+
 extern "C" int sceGsSetDefLoadImage(sceGsLoadImage *pPacket, short basePointer, short bufferWidth, short pixelFormat,
                                      short x, short y, short width, short height);
+
 extern "C" int sceGsExecLoadImage(sceGsLoadImage *pPacket, RwUInt128 *pPixels);
+
 extern "C" void _rwDMAForceBufferSwap();
+
 extern "C" int32 GetRasterGsBufferInfo(RwRaster *pRaster, int32 *pBufferWidth, int32 *pPixelFormat);
 
 // defined last to first of the original's .bss (bd0160-c02b84): the precompiled header lays out the last defined first
 unsigned int g_tmp_buffer_offset;
-unsigned int g_tmp_buffer_size;
-char **g_tmp_buffer;
 static unsigned char jpegBuffer[JPEG_BUFFER_SIZE];
 static s_native gFileId;
 static int32 gBufferId;
@@ -66,40 +73,6 @@ void InitSource(j_decompress_ptr cinfo)
 
 void TermSource(j_decompress_ptr cinfo)
 {
-}
-
-void BufferInitDestination(j_compress_ptr cinfo)
-{
-    cinfo->dest->next_output_byte = jpegBuffer;
-    cinfo->dest->free_in_buffer = sizeof(jpegBuffer);
-}
-
-// The buffer destination appends each full jpegBuffer to *g_tmp_buffer; once the caller's buffer would overflow,
-// the data is dropped (the JPEG comes out truncated) rather than failing
-boolean BufferEmptyOutputBuffer(j_compress_ptr cinfo)
-{
-    if (g_tmp_buffer_offset + sizeof(jpegBuffer) < g_tmp_buffer_size)
-    {
-        memcpy(*g_tmp_buffer + g_tmp_buffer_offset, jpegBuffer, sizeof(jpegBuffer));
-        g_tmp_buffer_offset += sizeof(jpegBuffer);
-    }
-
-    cinfo->dest->next_output_byte = jpegBuffer;
-    cinfo->dest->free_in_buffer = sizeof(jpegBuffer);
-    return TRUE;
-}
-
-void BufferTermDestination(j_compress_ptr cinfo)
-{
-    int32 size = (int32)(cinfo->dest->next_output_byte - jpegBuffer);
-
-    if (g_tmp_buffer_offset + size < g_tmp_buffer_size)
-    {
-        memcpy(*g_tmp_buffer + g_tmp_buffer_offset, jpegBuffer, size);
-        // original bug: advances by the whole buffer, not the size bytes copied, so the size the caller gets back
-        // is rounded up to a multiple of sizeof(jpegBuffer)
-        g_tmp_buffer_offset += sizeof(jpegBuffer);
-    }
 }
 
 boolean BufferFillInputBuffer(j_decompress_ptr cinfo)
@@ -136,6 +109,40 @@ boolean HDFillInputBuffer(j_decompress_ptr cinfo)
 void HDSkipInputData(j_decompress_ptr cinfo, long int numBytes)
 {
     McSeek(gFileId, numBytes, SEEK_CUR);
+}
+
+void BufferInitDestination(j_compress_ptr cinfo)
+{
+    cinfo->dest->next_output_byte = jpegBuffer;
+    cinfo->dest->free_in_buffer = sizeof(jpegBuffer);
+}
+
+// The buffer destination appends each full jpegBuffer to *g_tmp_buffer; once the caller's buffer would overflow,
+// the data is dropped (the JPEG comes out truncated) rather than failing
+boolean BufferEmptyOutputBuffer(j_compress_ptr cinfo)
+{
+    if (g_tmp_buffer_offset + sizeof(jpegBuffer) < g_tmp_buffer_size)
+    {
+        memcpy(*g_tmp_buffer + g_tmp_buffer_offset, jpegBuffer, sizeof(jpegBuffer));
+        g_tmp_buffer_offset += sizeof(jpegBuffer);
+    }
+
+    cinfo->dest->next_output_byte = jpegBuffer;
+    cinfo->dest->free_in_buffer = sizeof(jpegBuffer);
+    return TRUE;
+}
+
+void BufferTermDestination(j_compress_ptr cinfo)
+{
+    int32 size = (int32)(cinfo->dest->next_output_byte - jpegBuffer);
+
+    if (g_tmp_buffer_offset + size < g_tmp_buffer_size)
+    {
+        memcpy(*g_tmp_buffer + g_tmp_buffer_offset, jpegBuffer, size);
+        // original bug: advances by the whole buffer, not the size bytes copied, so the size the caller gets back
+        // is rounded up to a multiple of sizeof(jpegBuffer)
+        g_tmp_buffer_offset += sizeof(jpegBuffer);
+    }
 }
 
 void InitDestination(j_compress_ptr cinfo)
@@ -251,6 +258,23 @@ bool CopyCameraRasterScanlineToTexture(RwRaster *pRaster, int32 scanline, uint32
     return true;
 }
 
+void JPegCompressScreenToBuffer(RwCamera *pCamera, char **buffer, unsigned int *size)
+{
+    g_tmp_buffer = buffer;
+    g_tmp_buffer_size = *size;
+    g_tmp_buffer_offset = 0;
+
+    jpeg_destination_mgr dest_mgr;
+
+    dest_mgr.init_destination = BufferInitDestination;
+    dest_mgr.empty_output_buffer = BufferEmptyOutputBuffer;
+    dest_mgr.term_destination = BufferTermDestination;
+
+    JPegCompressScreen(pCamera, dest_mgr);
+
+    *size = g_tmp_buffer_offset;
+}
+
 bool8 JPegDecompressToRaster(RwRaster *pRaster, jpeg_source_mgr &src_mgr)
 {
     jpeg_decompress_struct cinfo;
@@ -326,43 +350,6 @@ bool8 JPegDecompressToRaster(RwRaster *pRaster, jpeg_source_mgr &src_mgr)
     return success;
 }
 
-void JPegCompressScreenToBuffer(RwCamera *pCamera, char **buffer, unsigned int *size)
-{
-    g_tmp_buffer = buffer;
-    g_tmp_buffer_size = *size;
-    g_tmp_buffer_offset = 0;
-
-    jpeg_destination_mgr dest_mgr;
-
-    dest_mgr.init_destination = BufferInitDestination;
-    dest_mgr.empty_output_buffer = BufferEmptyOutputBuffer;
-    dest_mgr.term_destination = BufferTermDestination;
-
-    JPegCompressScreen(pCamera, dest_mgr);
-
-    *size = g_tmp_buffer_offset;
-}
-
-bool8 JPegDecompressToVramFromBuffer(RwRaster *pRaster, char **buffer)
-{
-    jpeg_source_mgr src_mgr;
-
-    if (buffer == NULL)
-        return false;
-
-    gBufferId = 0;
-
-    src_mgr.init_source = InitSource;
-    src_mgr.fill_input_buffer = BufferFillInputBuffer;
-    src_mgr.skip_input_data = BufferSkipInputData;
-    src_mgr.resync_to_restart = jpeg_resync_to_restart;
-    src_mgr.term_source = TermSource;
-
-    JPegDecompressToRaster(pRaster, src_mgr);
-
-    return true;
-}
-
 // The PS2's (JPEG.PM, 0x8A2210; our name): picture Index of the gallery's memory card file pFilename, each in a
 // slot of JPEG_CARD_SLOT_SIZE bytes
 // the directory, in 0x70 bytes: the game's string runs on in zeros up to the next constant (0x8A2410-0x8A2480; our name)
@@ -399,6 +386,26 @@ bool8 JPegDecompressToVramFromMemoryCard(RwRaster *pRaster, const char *pFilenam
     }
 
     McCloseFile(gFileId);
+    return true;
+}
+
+bool8 JPegDecompressToVramFromBuffer(RwRaster *pRaster, char **buffer)
+{
+    jpeg_source_mgr src_mgr;
+
+    if (buffer == NULL)
+        return false;
+
+    gBufferId = 0;
+
+    src_mgr.init_source = InitSource;
+    src_mgr.fill_input_buffer = BufferFillInputBuffer;
+    src_mgr.skip_input_data = BufferSkipInputData;
+    src_mgr.resync_to_restart = jpeg_resync_to_restart;
+    src_mgr.term_source = TermSource;
+
+    JPegDecompressToRaster(pRaster, src_mgr);
+
     return true;
 }
 

@@ -38,6 +38,35 @@ CAEAmbienceTrackManager AEAmbienceTrackManager;
 
 #define AE_AMBIENCE_STEP(step) (step)
 
+Int8 CAEAmbienceTrackManager::GetAmbienceTrackStatus()
+{
+    Int8 TrackStatus;
+
+    switch (m_nAmbienceStatus)
+    {
+    case AMBIENCE_STARTING:
+    case AMBIENCE_WAITING_TO_PLAY:
+        TrackStatus = AMBIENCE_TRACK_LOADING;
+        break;
+    case AMBIENCE_READY_TO_PLAY:
+        TrackStatus = AMBIENCE_TRACK_LOADED;
+        break;
+    case AMBIENCE_PLAYING:
+        TrackStatus = AMBIENCE_TRACK_PLAYING;
+        break;
+    case AMBIENCE_STOPPING:
+    case AMBIENCE_STOPPING_SILENCED:
+    case AMBIENCE_STOPPING_CHANNELS_STOPPED:
+    case AMBIENCE_WAITING_TO_STOP:
+        TrackStatus = AMBIENCE_TRACK_STOPPING;
+        break;
+    default:
+        TrackStatus = AMBIENCE_TRACK_STOPPED;
+        break;
+    }
+
+    return TrackStatus;
+}
 void CAEAmbienceTrackManager::Service(int TrackPlayTime)
 {
     int PlayTime, StreamIndex;
@@ -143,36 +172,6 @@ Bool8 CAEAmbienceTrackManager::IsAmbienceTrackActive()
     if (m_nAmbienceStatus == AMBIENCE_STOPPED)
         return false;
     return true;
-}
-
-Int8 CAEAmbienceTrackManager::GetAmbienceTrackStatus()
-{
-    Int8 TrackStatus;
-
-    switch (m_nAmbienceStatus)
-    {
-    case AMBIENCE_STARTING:
-    case AMBIENCE_WAITING_TO_PLAY:
-        TrackStatus = AMBIENCE_TRACK_LOADING;
-        break;
-    case AMBIENCE_READY_TO_PLAY:
-        TrackStatus = AMBIENCE_TRACK_LOADED;
-        break;
-    case AMBIENCE_PLAYING:
-        TrackStatus = AMBIENCE_TRACK_PLAYING;
-        break;
-    case AMBIENCE_STOPPING:
-    case AMBIENCE_STOPPING_SILENCED:
-    case AMBIENCE_STOPPING_CHANNELS_STOPPED:
-    case AMBIENCE_WAITING_TO_STOP:
-        TrackStatus = AMBIENCE_TRACK_STOPPING;
-        break;
-    default:
-        TrackStatus = AMBIENCE_TRACK_STOPPED;
-        break;
-    }
-
-    return TrackStatus;
 }
 
 Bool8 CAEAmbienceTrackManager::IsAmbienceRadioActive()

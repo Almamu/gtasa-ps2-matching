@@ -18,18 +18,26 @@
 #include "../Vehicles/handlingMgr.h"
 
 static bool bEverythingRemoved;
-int32 CCutsceneMgr::ms_numAppendObjectNames;
-bool CCutsceneMgr::ms_hasFileInfo;
-bool CCutsceneMgr::ms_wasCutsceneSkipped;
+int32 CCutsceneMgr::ms_cutsceneLoadStatus;
+
+bool CCutsceneMgr::ms_animLoaded;
+
+bool CCutsceneMgr::ms_running;
+
+bool CCutsceneMgr::ms_cutsceneProcessing;
+
+bool CCutsceneMgr::ms_useLodMultiplier;
+
 // PC's is .data (8ac158, true at first); the PS2's is small data after ms_wasCutsceneSkipped (0x66C184), false until
 // a script turns it on: the cutscene overlay clears it in DeleteCutsceneData_overlay (0x88F038)
 bool CCutsceneMgr::ms_useCutsceneShadows;
-bool CCutsceneMgr::ms_useLodMultiplier;
-bool CCutsceneMgr::ms_cutsceneProcessing;
-bool CCutsceneMgr::ms_running;
-bool CCutsceneMgr::ms_animLoaded;
-int32 CCutsceneMgr::ms_cutsceneLoadStatus;
+
+bool CCutsceneMgr::ms_wasCutsceneSkipped;
+
+bool CCutsceneMgr::ms_hasFileInfo;
 CDirectory *CCutsceneMgr::ms_pCutsceneDir;
+
+int32 CCutsceneMgr::ms_numAppendObjectNames;
 char CCutsceneMgr::ms_cAppendObjectName[MAX_CUTSCENE_OBJECTS][CUTSCENE_ITEM_NAME_LENGTH];
 char CCutsceneMgr::ms_cAppendAnimName[MAX_CUTSCENE_OBJECTS][CUTSCENE_ITEM_NAME_LENGTH];
 // the player's weapons and ammo, one per weapon slot, kept while a cutscene runs

@@ -49,14 +49,16 @@
 
 #include "../Weapons/Weapon.h"
 
+CHeli *CHeli::pHelis[NUM_RANDOM_HELIS];
+
+UInt32 CHeli::NumberOfSearchLights;
+UInt32 CHeli::TestForNewRandomHelisTimer;
+
 // the plain ones the other way round from the original's .bss (c1c960-c1c974): the precompiled header lays out the
 // last defined first. bHeliControlsCheat (c1c970) follows NumberOfSearchLights (c1c96c), which Heli.h's inline
 // GetNumberOfHeliSearchLights touches first, with its zero initialiser. Android defines it with none: class K, a zero
 // initialiser the original's .bss layout requires (maintainer, 2026-11-20 on PC #3296)
 bool CHeli::bHeliControlsCheat = false;
-UInt32 CHeli::NumberOfSearchLights;
-CHeli *CHeli::pHelis[NUM_RANDOM_HELIS];
-UInt32 CHeli::TestForNewRandomHelisTimer;
 HeliSearchLight CHeli::HeliSearchLights[MAX_HELI_SEARCHLIGHTS];
 // Android's, here (its Heli.cpp:59). cl folds its constructor into a value, and a file's folded objects come after
 // its plain .data: bPoliceHelisAllowed, fRotRamp, then this (8d3394)

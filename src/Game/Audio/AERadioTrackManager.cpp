@@ -154,8 +154,6 @@ Int32 gnRadioStationSpecificNewsLookup[12][22] = {
     {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1},
 };
 
-CAERadioTrackManager AERadioTrackManager;
-
 // Android's definitions, in its order: the original's .bss (b61d78-b62c74) has them reversed, as the precompiled
 // header lays them out
 Int8 CAERadioTrackManager::m_nSpecialDJBanterPending;
@@ -190,6 +188,8 @@ Int8 CAERadioTrackManager::m_nMusicTrackIndexHistory[NUM_RADIO_STATIONS][RADIO_M
 Int32 CAERadioTrackManager::m_nIdentIndexHistory[NUM_RADIO_STATIONS][RADIO_IDENT_HISTORY_SIZE];
 Int32 CAERadioTrackManager::m_nAdvertIndexHistory[NUM_RADIO_STATIONS][RADIO_ADVERT_HISTORY_SIZE];
 Int32 CAERadioTrackManager::m_nDJBanterIndexHistory[NUM_RADIO_STATIONS][RADIO_DJ_BANTER_HISTORY_SIZE];
+
+CAERadioTrackManager AERadioTrackManager;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's AERadioTrackManager.cpp has 23 of their 25 values as literals too, and

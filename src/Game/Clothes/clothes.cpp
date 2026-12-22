@@ -39,6 +39,10 @@ int32 CClothes::ms_clothesImageId;
 // libGTASA DWARF: clothes.cpp:35, a file static there (was PlayerClothes, the label's name)
 CPedClothesDesc gOldClothesState;
 
+CPedClothesDesc::CPedClothesDesc()
+{
+    Initialise();
+}
 void CPedClothesDesc::Initialise()
 {
     int32 i;
@@ -49,6 +53,26 @@ void CPedClothesDesc::Initialise()
         texturesKeyArray[i] = 0;
     m_fatStat = 0.0f;
     m_strengthStat = 0.0f;
+}
+
+void CPedClothesDesc::SetTextureAndModel(uint32 tex, uint32 model, int32 texType)
+{
+    int32 modelType = CClothes::GetTextureDependency(texType);
+    texturesKeyArray[texType] = tex;
+    if (modelType != CLOTHES_MAX_MODELS)
+        modelsKeyArray[modelType] = model;
+}
+
+void CPedClothesDesc::SetTextureAndModel(const char *pTex, const char *pModel, int32 texType)
+{
+    uint32 tex = 0;
+    uint32 model = 0;
+
+    if (pTex)
+        tex = CKeyGen::GetUppercaseKey(pTex);
+    if (pModel)
+        model = CKeyGen::GetUppercaseKey(pModel);
+    SetTextureAndModel(tex, model, texType);
 }
 
 void CPedClothesDesc::SetModel(uint32 model, int32 modelType)
@@ -131,6 +155,28 @@ int32 GetClothesModelFromName(const char *pName)
     if (!strcmp(pName, "extra1"))
         return CLOTHES_EXTRA1;
     return CLOTHES_SHIRT;
+}
+
+#pragma auto_inline off
+#pragma auto_inline on
+
+
+#pragma auto_inline off
+#pragma auto_inline on
+
+// Keep the standalone constructor's call to Initialise while the startup can inline both.
+#pragma push
+#pragma inline_depth(0)
+#pragma pop
+
+
+void CClothes::Init()
+{
+    for (int32 i = 0; i < CLOTHES_MAX_TEXTURES; i++)
+        gOldClothesState.SetTextureAndModel(0xffffffff, 0xffffffff, i);
+    ms_numRuleTags = 0;
+    ms_clothesImageId = CStreaming::AddImageToList("MODELS\\PLAYER.IMG", false);
+    LoadClothesFile();
 }
 
 void CClothes::LoadClothesFile()
@@ -239,188 +285,14 @@ void CClothes::LoadClothesFile()
     CFileMgr::CloseFile(fd);
 }
 
-#pragma auto_inline off
-ePlayerClothesModels CClothes::GetTextureDependency(int32 tex)
-{
-    switch (tex)
-    {
-    case CLOTHES_TEX_SHIRT:
-        return CLOTHES_SHIRT;
-    case CLOTHES_TEX_HEAD:
-        return CLOTHES_HEAD;
-    case CLOTHES_TEX_EXTRA1:
-        return CLOTHES_EXTRA1;
-    case CLOTHES_TEX_TROUSERS:
-        return CLOTHES_TROUSERS;
-    case CLOTHES_TEX_SHOES:
-        return CLOTHES_SHOES;
-    case CLOTHES_TEX_NECKLACE:
-        return CLOTHES_NECKLACE;
-    case CLOTHES_TEX_WATCH:
-        return CLOTHES_WATCH;
-    case CLOTHES_TEX_GLASSES:
-        return CLOTHES_GLASSES;
-    case CLOTHES_TEX_HAT:
-        return CLOTHES_HAT;
-    case CLOTHES_TEX_TATTOOS1:
-    case CLOTHES_TEX_TATTOOS2:
-    case CLOTHES_TEX_TATTOOS3:
-    case CLOTHES_TEX_TATTOOS4:
-    case CLOTHES_TEX_TATTOOS5:
-    case CLOTHES_TEX_TATTOOS6:
-    case CLOTHES_TEX_TATTOOS7:
-    case CLOTHES_TEX_TATTOOS8:
-    case CLOTHES_TEX_TATTOOS9:
-        return CLOTHES_MAX_MODELS;
-    default:
-        return CLOTHES_MAX_MODELS;
-    }
-}
-#pragma auto_inline on
-
-ePlayerClothesTextures CClothes::GetDependentTexture(int32 model)
-{
-    switch (model)
-    {
-    case CLOTHES_SHIRT:
-        return CLOTHES_TEX_SHIRT;
-    case CLOTHES_HEAD:
-        return CLOTHES_TEX_HEAD;
-    case CLOTHES_TROUSERS:
-        return CLOTHES_TEX_TROUSERS;
-    case CLOTHES_SHOES:
-        return CLOTHES_TEX_SHOES;
-    case CLOTHES_NECKLACE:
-        return CLOTHES_TEX_NECKLACE;
-    case CLOTHES_WATCH:
-        return CLOTHES_TEX_WATCH;
-    case CLOTHES_GLASSES:
-        return CLOTHES_TEX_GLASSES;
-    case CLOTHES_HAT:
-        return CLOTHES_TEX_HAT;
-    case CLOTHES_EXTRA1:
-        return CLOTHES_TEX_EXTRA1;
-    case CLOTHES_HANDS:  // a case of its own on the PS2 (0x4C1490)
-        return CLOTHES_MAX_TEXTURES;
-    default:
-        return CLOTHES_MAX_TEXTURES;
-    }
-}
-
-#pragma auto_inline off
-AssocGroupId CClothes::GetPlayerMotionGroupToLoad()
-{
-    if (CStats::GetStatValue(STAT_FAT) > CLOTHES_MOTION_STAT_THRESHOLD && CStats::GetStatValue(STAT_MUSCLE) < CStats::GetStatValue(STAT_FAT))
-        return ANIM_PLAYER_FAT_PED;
-    if (CStats::GetStatValue(STAT_MUSCLE) > CLOTHES_MOTION_STAT_THRESHOLD)
-        return ANIM_PLAYER_MUSCLE_PED;
-    return ANIM_PLAYER_PED;
-}
-#pragma auto_inline on
-
-// Keep the standalone constructor's call to Initialise while the startup can inline both.
-#pragma push
-#pragma inline_depth(0)
-CPedClothesDesc::CPedClothesDesc()
-{
-    Initialise();
-}
-#pragma pop
-
-void CPedClothesDesc::SetTextureAndModel(uint32 tex, uint32 model, int32 texType)
-{
-    int32 modelType = CClothes::GetTextureDependency(texType);
-    texturesKeyArray[texType] = tex;
-    if (modelType != CLOTHES_MAX_MODELS)
-        modelsKeyArray[modelType] = model;
-}
-
-void CPedClothesDesc::SetTextureAndModel(const char *pTex, const char *pModel, int32 texType)
-{
-    uint32 tex = 0;
-    uint32 model = 0;
-
-    if (pTex)
-        tex = CKeyGen::GetUppercaseKey(pTex);
-    if (pModel)
-        model = CKeyGen::GetUppercaseKey(pModel);
-    SetTextureAndModel(tex, model, texType);
-}
-
-void CClothes::Init()
-{
-    for (int32 i = 0; i < CLOTHES_MAX_TEXTURES; i++)
-        gOldClothesState.SetTextureAndModel(0xffffffff, 0xffffffff, i);
-    ms_numRuleTags = 0;
-    ms_clothesImageId = CStreaming::AddImageToList("MODELS\\PLAYER.IMG", false);
-    LoadClothesFile();
-}
-
 // An if chain where libGTASA has a switch (505:5): PC compares 0x37 and then 0x38 with the first arm between them, where
 // any switch on the two groups is `sub eax, 0x37; je; dec eax; je` under cl 13 (docs/symptoms 2026-11-21-0448)
 #pragma auto_inline off
-void CClothes::RequestMotionGroupAnims()
-{
-    AssocGroupId grpId = GetPlayerMotionGroupToLoad();
-    int32 fatAnimBlockId = CAnimManager::GetAnimationBlockIndex("fat");
-    int32 muscleAnimBlockId = CAnimManager::GetAnimationBlockIndex("muscular");
-
-    if (grpId == ANIM_PLAYER_FAT_PED)
-    {
-        CStreaming::RequestAnimations(fatAnimBlockId, STRFLAG_DONTDELETE | STRFLAG_PRIORITY_LOAD);
-        CStreaming::SetAnimationsAreDeletable(muscleAnimBlockId);
-    }
-    else if (grpId == ANIM_PLAYER_MUSCLE_PED)
-    {
-        CStreaming::RequestAnimations(muscleAnimBlockId, STRFLAG_DONTDELETE | STRFLAG_PRIORITY_LOAD);
-        CStreaming::SetAnimationsAreDeletable(fatAnimBlockId);
-    }
-    else
-    {
-        CStreaming::SetAnimationsAreDeletable(muscleAnimBlockId);
-        CStreaming::SetAnimationsAreDeletable(fatAnimBlockId);
-    }
-}
 #pragma auto_inline on
 
-AssocGroupId CClothes::GetDefaultPlayerMotionGroup()
-{
-    AssocGroupId groupId = GetPlayerMotionGroupToLoad();
-    // returns of its own for each case on the PS2 (0x4C14CC, 0x4C1504)
-    if (groupId == ANIM_PLAYER_PED)
-        return groupId;
-    if (CAnimManager::GetAnimBlendAssoc(groupId)->GetAnimBlock() != NULL &&
-        CAnimManager::GetAnimBlendAssoc(groupId)->GetAnimBlock()->m_loaded)
-        return groupId;
-    return ANIM_PLAYER_PED;
-}
 
 // called, not inlined, by the PS2's rebuilds (0x4C0F5C, 0x4C1058)
 #pragma auto_inline off
-void CClothes::ConstructPedModel(uint32 modelId, CPedClothesDesc &clothesDesc, const CPedClothesDesc *pOldClothesDesc,
-                                 bool bCutsceneVersion)
-{
-    CTimer::Suspend();
-
-    CPedModelInfo *pPedModelInfo = (CPedModelInfo *)CModelInfo::GetModelInfo(modelId);
-    CClumpModelInfo *pBonesModelInfo = pPedModelInfo;
-    RpClump *pBonesClump = pBonesModelInfo->GetClump();
-    RwTexDictionary *pTxd = CTxdStore::GetTxd(pBonesModelInfo->GetTexDictionary());
-
-    RpClump *pPedClump =
-        CClothesBuilder::CreateSkinnedClump(pBonesClump, pTxd, clothesDesc, pOldClothesDesc, bCutsceneVersion);
-    if (pPedClump)
-    {
-        RequestMotionGroupAnims();
-        pPedModelInfo->AddTexDictionaryRef();
-        pPedModelInfo->DeleteRwObject();
-        pPedModelInfo->SetClump(pPedClump);
-        pPedModelInfo->RemoveTexDictionaryRef();
-        CStreaming::LoadAllRequestedModels(true);
-    }
-
-    CTimer::Resume();
-}
 
 // The PS2's rebuilds load the clothes code as an overlay and build in memory id 7 (0x4C0F08, 0x4C1000)
 void CClothes::RebuildCutscenePlayer(CPlayerPed *pPlayer, int32 modelId)
@@ -465,6 +337,141 @@ void CClothes::RebuildPlayerIfNeeded(CPlayerPed *pPlayer)
     if (pPlayer->GetPlayerData()->m_pClothes->GetFatStat() != CStats::GetStatValue(STAT_FAT) ||
         pPlayer->GetPlayerData()->m_pClothes->GetStrengthStat() != CStats::GetStatValue(STAT_MUSCLE))
         RebuildPlayer(pPlayer);
+}
+
+void CClothes::ConstructPedModel(uint32 modelId, CPedClothesDesc &clothesDesc, const CPedClothesDesc *pOldClothesDesc,
+                                 bool bCutsceneVersion)
+{
+    CTimer::Suspend();
+
+    CPedModelInfo *pPedModelInfo = (CPedModelInfo *)CModelInfo::GetModelInfo(modelId);
+    CClumpModelInfo *pBonesModelInfo = pPedModelInfo;
+    RpClump *pBonesClump = pBonesModelInfo->GetClump();
+    RwTexDictionary *pTxd = CTxdStore::GetTxd(pBonesModelInfo->GetTexDictionary());
+
+    RpClump *pPedClump =
+        CClothesBuilder::CreateSkinnedClump(pBonesClump, pTxd, clothesDesc, pOldClothesDesc, bCutsceneVersion);
+    if (pPedClump)
+    {
+        RequestMotionGroupAnims();
+        pPedModelInfo->AddTexDictionaryRef();
+        pPedModelInfo->DeleteRwObject();
+        pPedModelInfo->SetClump(pPedClump);
+        pPedModelInfo->RemoveTexDictionaryRef();
+        CStreaming::LoadAllRequestedModels(true);
+    }
+
+    CTimer::Resume();
+}
+
+void CClothes::RequestMotionGroupAnims()
+{
+    AssocGroupId grpId = GetPlayerMotionGroupToLoad();
+    int32 fatAnimBlockId = CAnimManager::GetAnimationBlockIndex("fat");
+    int32 muscleAnimBlockId = CAnimManager::GetAnimationBlockIndex("muscular");
+
+    if (grpId == ANIM_PLAYER_FAT_PED)
+    {
+        CStreaming::RequestAnimations(fatAnimBlockId, STRFLAG_DONTDELETE | STRFLAG_PRIORITY_LOAD);
+        CStreaming::SetAnimationsAreDeletable(muscleAnimBlockId);
+    }
+    else if (grpId == ANIM_PLAYER_MUSCLE_PED)
+    {
+        CStreaming::RequestAnimations(muscleAnimBlockId, STRFLAG_DONTDELETE | STRFLAG_PRIORITY_LOAD);
+        CStreaming::SetAnimationsAreDeletable(fatAnimBlockId);
+    }
+    else
+    {
+        CStreaming::SetAnimationsAreDeletable(muscleAnimBlockId);
+        CStreaming::SetAnimationsAreDeletable(fatAnimBlockId);
+    }
+}
+
+ePlayerClothesModels CClothes::GetTextureDependency(int32 tex)
+{
+    switch (tex)
+    {
+    case CLOTHES_TEX_SHIRT:
+        return CLOTHES_SHIRT;
+    case CLOTHES_TEX_HEAD:
+        return CLOTHES_HEAD;
+    case CLOTHES_TEX_EXTRA1:
+        return CLOTHES_EXTRA1;
+    case CLOTHES_TEX_TROUSERS:
+        return CLOTHES_TROUSERS;
+    case CLOTHES_TEX_SHOES:
+        return CLOTHES_SHOES;
+    case CLOTHES_TEX_NECKLACE:
+        return CLOTHES_NECKLACE;
+    case CLOTHES_TEX_WATCH:
+        return CLOTHES_WATCH;
+    case CLOTHES_TEX_GLASSES:
+        return CLOTHES_GLASSES;
+    case CLOTHES_TEX_HAT:
+        return CLOTHES_HAT;
+    case CLOTHES_TEX_TATTOOS1:
+    case CLOTHES_TEX_TATTOOS2:
+    case CLOTHES_TEX_TATTOOS3:
+    case CLOTHES_TEX_TATTOOS4:
+    case CLOTHES_TEX_TATTOOS5:
+    case CLOTHES_TEX_TATTOOS6:
+    case CLOTHES_TEX_TATTOOS7:
+    case CLOTHES_TEX_TATTOOS8:
+    case CLOTHES_TEX_TATTOOS9:
+        return CLOTHES_MAX_MODELS;
+    default:
+        return CLOTHES_MAX_MODELS;
+    }
+}
+
+ePlayerClothesTextures CClothes::GetDependentTexture(int32 model)
+{
+    switch (model)
+    {
+    case CLOTHES_SHIRT:
+        return CLOTHES_TEX_SHIRT;
+    case CLOTHES_HEAD:
+        return CLOTHES_TEX_HEAD;
+    case CLOTHES_TROUSERS:
+        return CLOTHES_TEX_TROUSERS;
+    case CLOTHES_SHOES:
+        return CLOTHES_TEX_SHOES;
+    case CLOTHES_NECKLACE:
+        return CLOTHES_TEX_NECKLACE;
+    case CLOTHES_WATCH:
+        return CLOTHES_TEX_WATCH;
+    case CLOTHES_GLASSES:
+        return CLOTHES_TEX_GLASSES;
+    case CLOTHES_HAT:
+        return CLOTHES_TEX_HAT;
+    case CLOTHES_EXTRA1:
+        return CLOTHES_TEX_EXTRA1;
+    case CLOTHES_HANDS:  // a case of its own on the PS2 (0x4C1490)
+        return CLOTHES_MAX_TEXTURES;
+    default:
+        return CLOTHES_MAX_TEXTURES;
+    }
+}
+
+AssocGroupId CClothes::GetDefaultPlayerMotionGroup()
+{
+    AssocGroupId groupId = GetPlayerMotionGroupToLoad();
+    // returns of its own for each case on the PS2 (0x4C14CC, 0x4C1504)
+    if (groupId == ANIM_PLAYER_PED)
+        return groupId;
+    if (CAnimManager::GetAnimBlendAssoc(groupId)->GetAnimBlock() != NULL &&
+        CAnimManager::GetAnimBlendAssoc(groupId)->GetAnimBlock()->m_loaded)
+        return groupId;
+    return ANIM_PLAYER_PED;
+}
+
+AssocGroupId CClothes::GetPlayerMotionGroupToLoad()
+{
+    if (CStats::GetStatValue(STAT_FAT) > CLOTHES_MOTION_STAT_THRESHOLD && CStats::GetStatValue(STAT_MUSCLE) < CStats::GetStatValue(STAT_FAT))
+        return ANIM_PLAYER_FAT_PED;
+    if (CStats::GetStatValue(STAT_MUSCLE) > CLOTHES_MOTION_STAT_THRESHOLD)
+        return ANIM_PLAYER_MUSCLE_PED;
+    return ANIM_PLAYER_PED;
 }
 
 void SetFatStat(float fat)

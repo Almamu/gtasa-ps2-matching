@@ -75,6 +75,7 @@
 // Android's strcasecmp calls, by the CRT's own name: General.h's strcasecmp is the old name, which only the
 // original's files before AnimManager.cpp, its first direct reference, call (PC #3752)
 
+Int32 CPopulation::ms_nNumGang[NUM_GANGS];
 // The file's .bss (c0e998-c0fd00): the plain globals defined last to first, from m_LoadedBoats to m_PedGroups, then
 // the flags and counts with an initialiser in the order they're defined (m_bDontCreateRandomGangMembers to
 // CurrentWorldZone, c0fcb2-c0fcc0), the way cl lays out globals with an initialiser after the others
@@ -89,7 +90,6 @@ Int32 CPopulation::ms_nNumCivMale;
 Int32 CPopulation::ms_nNumCivFemale;
 Int32 CPopulation::ms_nNumCop;
 Int32 CPopulation::ms_nNumEmergency;
-Int32 CPopulation::ms_nNumGang[NUM_GANGS];
 Int32 CPopulation::ms_nNumDealers;
 Int32 CPopulation::ms_nTotalCarPassengerPeds;
 Int32 CPopulation::ms_nTotalCivPeds;
@@ -97,7 +97,6 @@ Int32 CPopulation::ms_nTotalGangPeds;
 Int32 CPopulation::ms_nTotalPeds;
 Int32 CPopulation::ms_nTotalMissionPeds;
 UInt8 CPopulation::m_CountDownToPedsAtStart;
-bool CPopulation::m_bIsHospital;
 CLoadedCarGroup CPopulation::m_LoadedGangCars[NUM_LOADED_GANG_CAR_GROUPS];
 CLoadedCarGroup CPopulation::m_AppropriateLoadedCars;
 CLoadedCarGroup CPopulation::m_InAppropriateLoadedCars;
@@ -106,6 +105,8 @@ bool CPopulation::m_bDontCreateRandomGangMembers = false;
 bool CPopulation::m_bOnlyCreateRandomGangMembers = false;
 bool CPopulation::m_bDontCreateRandomCops = false;
 bool CPopulation::m_bMoreCarsAndFewerPeds = false;
+
+bool CPopulation::m_bIsHospital;
 bool CPopulation::bInPoliceStation = false;
 Int32 CPopulation::NumMiamiViceCops = 0;
 Int32 CPopulation::CurrentWorldZone = 0;
@@ -132,6 +133,11 @@ UInt32 CPopulation::m_TranslationArray[NUM_POP_PED_GROUPS][POP_WORLD_ZONES] = {
 // The bare ints are of the same kind: random chances and ranges, frame staggers, the hours sunbathers and day peds
 // keep, retry counts, usage limits, cop counts by wanted level and delayed weapons' times, each used once and written
 // as literals by Android too.
+
+
+void CPopulation::Shutdown()
+{
+}
 
 void CPopulation::Initialise()
 {
@@ -166,11 +172,6 @@ void CPopulation::Initialise()
     LoadPedGroups();
     LoadCarGroups();
 }
-
-void CPopulation::Shutdown()
-{
-}
-
 void CPopulation::Update(bool bAddPeds)
 {
     switch (CWeather::WeatherRegion)

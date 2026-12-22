@@ -13,6 +13,10 @@ CEmergencyPed::CEmergencyPed(uint32 pedType, uint32 pedModelId) : CPed(pedType)
     m_PedSpeechAudioEntity.Initialise(this);
 }
 
+CEmergencyPed::~CEmergencyPed()
+{
+}
+
 // Android's place (EmergencyPed.cpp:11), right after the constructor: its calls of MedicAI and FiremanAI, defined
 // later, hold it to the second pass, after CEmergencyPed's scalar deleting destructor, as the original's 5de3e0 and
 // 5de400 (PC #3750, std)
@@ -36,10 +40,6 @@ void CEmergencyPed::ProcessControl()
             FiremanAI();
         break;
     }
-}
-
-CEmergencyPed::~CEmergencyPed()
-{
 }
 
 // empty here, as on Android

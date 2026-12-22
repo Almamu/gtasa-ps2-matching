@@ -137,6 +137,92 @@ struct jpeg_pool_header
 static const size_t firstPoolSlack[2] = {1600, 16000};
 static const size_t laterPoolSlack[2] = {0, 5000};
 
+extern "C" void jpeg_abort(j_common_ptr cinfo)
+{
+    enum
+    {
+        CSTATE_START = 100,
+        DSTATE_START = 200,
+        JPOOL_IMAGE = 1,
+    };
+
+    if (!cinfo->mem)
+        return;
+
+    cinfo->mem->free_pool(cinfo, JPOOL_IMAGE);
+    if (cinfo->is_decompressor)
+    {
+        cinfo->global_state = DSTATE_START;
+        reinterpret_cast<j_decompress_ptr>(cinfo)->marker_list = NULL;
+    }
+    else
+    {
+        cinfo->global_state = CSTATE_START;
+    }
+}
+
+extern "C" void jpeg_destroy(j_common_ptr cinfo)
+{
+    if (cinfo->mem)
+        cinfo->mem->self_destruct(cinfo);
+    cinfo->mem = NULL;
+    cinfo->global_state = 0;
+}
+
+extern "C" JQUANT_TBL *jpeg_alloc_quant_table(j_common_ptr cinfo)
+{
+    JQUANT_TBL *table = static_cast<JQUANT_TBL *>(cinfo->mem->alloc_small(cinfo, 0, sizeof(JQUANT_TBL)));
+    table->sent_table = FALSE;
+    return table;
+}
+
+extern "C" JHUFF_TBL *jpeg_alloc_huff_table(j_common_ptr cinfo)
+{
+    JHUFF_TBL *table = static_cast<JHUFF_TBL *>(cinfo->mem->alloc_small(cinfo, 0, sizeof(JHUFF_TBL)));
+    table->sent_table = FALSE;
+    return table;
+}
+
+extern "C" void jpeg_add_quant_table(j_compress_ptr cinfo, int tableIndex, const unsigned int *basicTable,
+                                     int scale, boolean forceBaseline)
+{
+    enum
+    {
+        CSTATE_START = 100,
+        JERR_BAD_STATE = 20,
+        JERR_DQT_INDEX = 31,
+    };
+
+    if (cinfo->global_state != CSTATE_START)
+    {
+        cinfo->err->msg_code = JERR_BAD_STATE;
+        cinfo->err->msg_parm.i[0] = cinfo->global_state;
+        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
+    }
+    if (tableIndex < 0 || tableIndex >= NUM_QUANT_TBLS)
+    {
+        cinfo->err->msg_code = JERR_DQT_INDEX;
+        cinfo->err->msg_parm.i[0] = tableIndex;
+        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
+    }
+
+    JQUANT_TBL *&table = cinfo->quant_tbl_ptrs[tableIndex];
+    if (!table)
+        table = jpeg_alloc_quant_table(reinterpret_cast<j_common_ptr>(cinfo));
+
+    for (int i = 0; i < 64; ++i)
+    {
+        long value = ((long)basicTable[i] * scale + 50L) / 100L;
+        if (value <= 0)
+            value = 1;
+        if (value > 32767)
+            value = 32767;
+        if (forceBaseline && value > 255)
+            value = 255;
+        table->quantval[i] = (unsigned short)value;
+    }
+    table->sent_table = FALSE;
+}
 extern "C" void *jpeg_alloc_small(j_common_ptr cinfo, int pool, size_t bytes)
 {
     jpeg_memory_manager *mem = reinterpret_cast<jpeg_memory_manager *>(cinfo->mem);
@@ -360,68 +446,6 @@ extern "C" jvirt_barray_ptr jpeg_request_virt_barray(j_common_ptr cinfo, int poo
     return result;
 }
 
-extern "C" void jpeg_sarray_io(j_common_ptr cinfo, jvirt_sarray_ptr array, boolean writing)
-{
-    const long bytesPerRow = (long)array->samplesperrow * sizeof(JSAMPLE);
-    long offset = (long)array->cur_start_row * bytesPerRow;
-    long bytes;
-    long row = 0;
-    long rowsInMemory = array->rows_in_mem;
-    while (row < rowsInMemory)
-    {
-        const long available = rowsInMemory - row;
-        const long chunk = array->rowsperchunk;
-        long rows = chunk < available ? chunk : available;
-        const long first = array->cur_start_row + row;
-        const long initialized = array->first_undef_row - first;
-        rows = rows < initialized ? rows : initialized;
-        const long remaining = array->rows_in_array - first;
-        rows = rows < remaining ? rows : remaining;
-        if (rows <= 0)
-            break;
-
-        bytes = rows * bytesPerRow;
-        if (writing)
-            array->backing_store.write_backing_store(cinfo, &array->backing_store, array->mem_buffer[(int)row], offset, bytes);
-        else
-            array->backing_store.read_backing_store(cinfo, &array->backing_store, array->mem_buffer[(int)row], offset, bytes);
-        offset += bytes;
-        row += array->rowsperchunk;
-        rowsInMemory = array->rows_in_mem;
-    }
-}
-
-extern "C" void jpeg_barray_io(j_common_ptr cinfo, jvirt_barray_ptr array, boolean writing)
-{
-    const long bytesPerRow = (long)array->blocksperrow * sizeof(JBLOCK);
-    long offset = (long)array->cur_start_row * bytesPerRow;
-    long bytes;
-    long row = 0;
-    long rowsInMemory = array->rows_in_mem;
-    while (row < rowsInMemory)
-    {
-        const long available = rowsInMemory - row;
-        const long chunk = array->rowsperchunk;
-        long rows = chunk < available ? chunk : available;
-        const long first = array->cur_start_row + row;
-        const long initialized = array->first_undef_row - first;
-        rows = rows < initialized ? rows : initialized;
-        const long remaining = array->rows_in_array - first;
-        rows = rows < remaining ? rows : remaining;
-        if (rows <= 0)
-            break;
-
-        bytes = rows * bytesPerRow;
-        if (writing)
-            array->backing_store.write_backing_store(cinfo, &array->backing_store, array->mem_buffer[(int)row], offset, bytes);
-        else
-            array->backing_store.read_backing_store(cinfo, &array->backing_store, array->mem_buffer[(int)row], offset, bytes);
-        offset += bytes;
-        row += array->rowsperchunk;
-        rowsInMemory = array->rows_in_mem;
-    }
-}
-
 extern "C" void realize_virt_arrays(j_common_ptr cinfo)
 {
     jpeg_memory_manager *mem = reinterpret_cast<jpeg_memory_manager *>(cinfo->mem);
@@ -503,6 +527,68 @@ extern "C" void realize_virt_arrays(j_common_ptr cinfo)
             blockArray->first_undef_row = 0;
             blockArray->dirty = FALSE;
         }
+    }
+}
+
+extern "C" void jpeg_sarray_io(j_common_ptr cinfo, jvirt_sarray_ptr array, boolean writing)
+{
+    const long bytesPerRow = (long)array->samplesperrow * sizeof(JSAMPLE);
+    long offset = (long)array->cur_start_row * bytesPerRow;
+    long bytes;
+    long row = 0;
+    long rowsInMemory = array->rows_in_mem;
+    while (row < rowsInMemory)
+    {
+        const long available = rowsInMemory - row;
+        const long chunk = array->rowsperchunk;
+        long rows = chunk < available ? chunk : available;
+        const long first = array->cur_start_row + row;
+        const long initialized = array->first_undef_row - first;
+        rows = rows < initialized ? rows : initialized;
+        const long remaining = array->rows_in_array - first;
+        rows = rows < remaining ? rows : remaining;
+        if (rows <= 0)
+            break;
+
+        bytes = rows * bytesPerRow;
+        if (writing)
+            array->backing_store.write_backing_store(cinfo, &array->backing_store, array->mem_buffer[(int)row], offset, bytes);
+        else
+            array->backing_store.read_backing_store(cinfo, &array->backing_store, array->mem_buffer[(int)row], offset, bytes);
+        offset += bytes;
+        row += array->rowsperchunk;
+        rowsInMemory = array->rows_in_mem;
+    }
+}
+
+extern "C" void jpeg_barray_io(j_common_ptr cinfo, jvirt_barray_ptr array, boolean writing)
+{
+    const long bytesPerRow = (long)array->blocksperrow * sizeof(JBLOCK);
+    long offset = (long)array->cur_start_row * bytesPerRow;
+    long bytes;
+    long row = 0;
+    long rowsInMemory = array->rows_in_mem;
+    while (row < rowsInMemory)
+    {
+        const long available = rowsInMemory - row;
+        const long chunk = array->rowsperchunk;
+        long rows = chunk < available ? chunk : available;
+        const long first = array->cur_start_row + row;
+        const long initialized = array->first_undef_row - first;
+        rows = rows < initialized ? rows : initialized;
+        const long remaining = array->rows_in_array - first;
+        rows = rows < remaining ? rows : remaining;
+        if (rows <= 0)
+            break;
+
+        bytes = rows * bytesPerRow;
+        if (writing)
+            array->backing_store.write_backing_store(cinfo, &array->backing_store, array->mem_buffer[(int)row], offset, bytes);
+        else
+            array->backing_store.read_backing_store(cinfo, &array->backing_store, array->mem_buffer[(int)row], offset, bytes);
+        offset += bytes;
+        row += array->rowsperchunk;
+        rowsInMemory = array->rows_in_mem;
     }
 }
 
@@ -772,92 +858,5 @@ extern "C" void jinit_memory_mgr(j_common_ptr cinfo)
                 memoryLimit *= 1000;
             mem->pub.max_memory_to_use = memoryLimit * 1000;
         }
-    }
-}
-
-extern "C" void jpeg_destroy(j_common_ptr cinfo)
-{
-    if (cinfo->mem)
-        cinfo->mem->self_destruct(cinfo);
-    cinfo->mem = NULL;
-    cinfo->global_state = 0;
-}
-
-extern "C" JQUANT_TBL *jpeg_alloc_quant_table(j_common_ptr cinfo)
-{
-    JQUANT_TBL *table = static_cast<JQUANT_TBL *>(cinfo->mem->alloc_small(cinfo, 0, sizeof(JQUANT_TBL)));
-    table->sent_table = FALSE;
-    return table;
-}
-
-extern "C" JHUFF_TBL *jpeg_alloc_huff_table(j_common_ptr cinfo)
-{
-    JHUFF_TBL *table = static_cast<JHUFF_TBL *>(cinfo->mem->alloc_small(cinfo, 0, sizeof(JHUFF_TBL)));
-    table->sent_table = FALSE;
-    return table;
-}
-
-extern "C" void jpeg_add_quant_table(j_compress_ptr cinfo, int tableIndex, const unsigned int *basicTable,
-                                     int scale, boolean forceBaseline)
-{
-    enum
-    {
-        CSTATE_START = 100,
-        JERR_BAD_STATE = 20,
-        JERR_DQT_INDEX = 31,
-    };
-
-    if (cinfo->global_state != CSTATE_START)
-    {
-        cinfo->err->msg_code = JERR_BAD_STATE;
-        cinfo->err->msg_parm.i[0] = cinfo->global_state;
-        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
-    }
-    if (tableIndex < 0 || tableIndex >= NUM_QUANT_TBLS)
-    {
-        cinfo->err->msg_code = JERR_DQT_INDEX;
-        cinfo->err->msg_parm.i[0] = tableIndex;
-        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
-    }
-
-    JQUANT_TBL *&table = cinfo->quant_tbl_ptrs[tableIndex];
-    if (!table)
-        table = jpeg_alloc_quant_table(reinterpret_cast<j_common_ptr>(cinfo));
-
-    for (int i = 0; i < 64; ++i)
-    {
-        long value = ((long)basicTable[i] * scale + 50L) / 100L;
-        if (value <= 0)
-            value = 1;
-        if (value > 32767)
-            value = 32767;
-        if (forceBaseline && value > 255)
-            value = 255;
-        table->quantval[i] = (unsigned short)value;
-    }
-    table->sent_table = FALSE;
-}
-
-extern "C" void jpeg_abort(j_common_ptr cinfo)
-{
-    enum
-    {
-        CSTATE_START = 100,
-        DSTATE_START = 200,
-        JPOOL_IMAGE = 1,
-    };
-
-    if (!cinfo->mem)
-        return;
-
-    cinfo->mem->free_pool(cinfo, JPOOL_IMAGE);
-    if (cinfo->is_decompressor)
-    {
-        cinfo->global_state = DSTATE_START;
-        reinterpret_cast<j_decompress_ptr>(cinfo)->marker_list = NULL;
-    }
-    else
-    {
-        cinfo->global_state = CSTATE_START;
     }
 }

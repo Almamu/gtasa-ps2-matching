@@ -64,17 +64,17 @@ typedef struct
     const char *pName;
     int32 id;
 } AudioTrackNameIdAssoc;
+char CCutsceneMgr::ms_cutsceneName[CUTSCENE_NAME_LENGTH];
+CAnimBlendAssocGroup CCutsceneMgr::ms_cutsceneAssociations;
+int32 CCutsceneMgr::ms_cutscenePlayStatus = 0;
+float CCutsceneMgr::ms_cutsceneTimer;
+CVector CCutsceneMgr::ms_cutsceneOffset;
 
 // The original's .bss (bc1cf8-bc4040) is the plain globals defined last to first, then the counters and flags with
 // an initialiser, in the order they're defined (docs/decompiling.md, "The order of a file's .bss"), then the header
 // constants and the two dynamically initialised members. Android has no initialisers on them; the `= 0`s stand for
 // what the PC binary shows and neither binary can spell out.
 CObject *CCutsceneMgr::ms_pCutsceneObjects[MAX_CUTSCENE_OBJECTS];
-char CCutsceneMgr::ms_cutsceneName[CUTSCENE_NAME_LENGTH];
-CAnimBlendAssocGroup CCutsceneMgr::ms_cutsceneAssociations;
-int32 CCutsceneMgr::ms_cutscenePlayStatus = 0;
-float CCutsceneMgr::ms_cutsceneTimer;
-CVector CCutsceneMgr::ms_cutsceneOffset;
 int32 CCutsceneMgr::ms_numCutsceneObjs = 0;
 int32 CCutsceneMgr::ms_numLoadObjectNames = 0;
 char CCutsceneMgr::ms_cLoadObjectName[MAX_CUTSCENE_OBJECTS][CUTSCENE_ITEM_NAME_LENGTH];

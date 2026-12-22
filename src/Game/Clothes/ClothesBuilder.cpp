@@ -111,167 +111,6 @@ int32 CClothesBuilder::RequestTexture(uint32 key)
 
 #pragma pop
 
-RwTexture *CClothesBuilder::PutOnClothes(RwTexture *pDest, int32 txd, uint32 nextKey, int32 *pNextTxd)
-{
-    if (txd != -1)
-    {
-        CStreaming::LoadAllRequestedModels(true);
-        if (nextKey)
-        {
-            *pNextTxd = RequestTexture(nextKey);
-            CStreaming::LoadRequestedModels();
-        }
-        else
-            *pNextTxd = -1;
-
-        RwTexture *pTexture = GetFirstTexture(CTxdStore::GetTxd(txd));
-        if (pDest)
-            PlaceTextureOnTopOfTexture(pDest, pTexture);
-        else
-            pDest = CopyTexture(pTexture);
-        CStreaming::RemoveModel(txd + RESOURCE_ID_TXD);
-    }
-    else if (nextKey)
-    {
-        *pNextTxd = RequestTexture(nextKey);
-        CStreaming::LoadRequestedModels();
-    }
-    else
-        *pNextTxd = -1;
-    return pDest;
-}
-
-void CClothesBuilder::ConstructTextures(RwTexDictionary *pTargetTxd, uint32 *pTextureKeys, float normal, float fatness,
-                                        float strength)
-{
-    RwTexture *pTattoos = NULL;
-    RwTexture *pTexture;
-    RwTexDictionary *pTxd;
-    int32 torsoTxdIndex;
-    int32 txd;
-    int32 nextTxd;
-    int32 legsTxdIndex;
-    int32 faceTxdIndex;
-    int32 feetTxdIndex;
-    int32 i;
-
-    txd = RequestTexture(pTextureKeys[CLOTHES_TEX_TATTOOS1]);
-    CStreaming::LoadRequestedModels();
-    for (i = CLOTHES_TEX_TATTOOS1; i <= CLOTHES_TEX_TATTOOS9; i++)
-    {
-        if (i < CLOTHES_TEX_TATTOOS9)
-            pTattoos = PutOnClothes(pTattoos, txd, pTextureKeys[i + 1], &nextTxd);
-        else
-            pTattoos = PutOnClothes(pTattoos, txd, CKeyGen::GetUppercaseKey(torsoTxdName), &torsoTxdIndex);
-        txd = nextTxd;
-    }
-
-    if (fatness < 0.0f)
-    {
-        normal += fatness;
-        fatness = 0.0f;
-    }
-
-    // torso
-    CStreaming::LoadAllRequestedModels(true);
-    txd = RequestTexture(pTextureKeys[CLOTHES_TEX_SHIRT]);
-    CStreaming::LoadRequestedModels();
-    pTxd = CTxdStore::GetTxd(torsoTxdIndex);
-    RwTexture *pNormal = RwTexDictionaryFindNamedTexture(pTxd, torsoTex);
-    RwTexture *pFat = RwTexDictionaryFindNamedTexture(pTxd, fatTorsoTex);
-    RwTexture *pRipped = RwTexDictionaryFindNamedTexture(pTxd, rippedTorsoTex);
-    pTexture = CopyTexture(pNormal);
-    if (pTattoos)
-    {
-        BlendTextures(pTexture, pFat, pRipped, normal, fatness, strength, CLOTHES_BLEND_NUM_COLOURS, pTattoos);
-        RwTextureDestroy(pTattoos);
-    }
-    else
-        BlendTextures(pTexture, pFat, pRipped, normal, fatness, strength, CLOTHES_BLEND_NUM_COLOURS);
-    CStreaming::RemoveModel(torsoTxdIndex + RESOURCE_ID_TXD);
-    PutOnClothes(pTexture, txd, CKeyGen::GetUppercaseKey(legsTxdName), &legsTxdIndex);
-    RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_SHIRT]);
-    RwTexDictionaryAddTexture(pTargetTxd, pTexture);
-
-    // legs
-    CStreaming::LoadAllRequestedModels(true);
-    txd = RequestTexture(pTextureKeys[CLOTHES_TEX_TROUSERS]);
-    CStreaming::LoadRequestedModels();
-    pTxd = CTxdStore::GetTxd(legsTxdIndex);
-    pNormal = RwTexDictionaryFindNamedTexture(pTxd, legsTex);
-    pFat = RwTexDictionaryFindNamedTexture(pTxd, fatLegsTex);
-    pRipped = RwTexDictionaryFindNamedTexture(pTxd, rippedLegsTex);
-    pTexture = CopyTexture(pNormal);
-    BlendTextures(pTexture, pFat, pRipped, normal, fatness, strength, CLOTHES_BLEND_NUM_COLOURS);
-    CStreaming::RemoveModel(legsTxdIndex + RESOURCE_ID_TXD);
-    if (pTextureKeys[CLOTHES_TEX_HEAD])
-        PutOnClothes(pTexture, txd, pTextureKeys[CLOTHES_TEX_HEAD], &faceTxdIndex);
-    else
-        PutOnClothes(pTexture, txd, CKeyGen::GetUppercaseKey(faceTxdName), &faceTxdIndex);
-    RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_TROUSERS]);
-    RwTexDictionaryAddTexture(pTargetTxd, pTexture);
-
-    // ME (PC #3296): libGTASA's faceKey is mobile's texture lookup by key (GetClothesTexture, Android's text); PC
-    // streams each part's txd slot ahead and finds the textures by name (rvn2, 2026-11-21)
-    // face
-    CStreaming::LoadAllRequestedModels(true);
-    feetTxdIndex = pTextureKeys[CLOTHES_TEX_SHOES] ? RequestTexture(pTextureKeys[CLOTHES_TEX_SHOES])
-                                                   : RequestTexture(CKeyGen::GetUppercaseKey(feetTxdName));
-    CStreaming::LoadRequestedModels();
-    pTxd = CTxdStore::GetTxd(faceTxdIndex);
-    pNormal = RwTexDictionaryFindNamedTexture(pTxd, faceTex);
-    pFat = RwTexDictionaryFindNamedTexture(pTxd, fatFaceTex);
-    if (pNormal)
-    {
-        pTexture = CopyTexture(pNormal);
-        // The PS2 sums the two face-blend denominators in different orders (0x890E6C–0x890E90).
-        if (pFat)
-            BlendTextures(pTexture, pFat, (strength + normal) / (normal + (strength + fatness)),
-                          fatness / (fatness + (strength + normal)), CLOTHES_BLEND_NUM_COLOURS);
-    }
-    else
-        pTexture = CopyTexture(GetFirstTexture(pTxd));
-    CStreaming::RemoveModel(faceTxdIndex + RESOURCE_ID_TXD);
-    RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_HEAD]);
-    RwTexDictionaryAddTexture(pTargetTxd, pTexture);
-
-    // feet
-    pTexture = PutOnClothes(NULL, feetTxdIndex, pTextureKeys[CLOTHES_TEX_NECKLACE], &txd);
-    RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_SHOES]);
-    RwTexDictionaryAddTexture(pTargetTxd, pTexture);
-
-    // accessories
-    pTexture = PutOnClothes(NULL, txd, pTextureKeys[CLOTHES_TEX_WATCH], &nextTxd);
-    if (pTexture)
-    {
-        RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_NECKLACE]);
-        RwTexDictionaryAddTexture(pTargetTxd, pTexture);
-    }
-    pTexture = PutOnClothes(NULL, nextTxd, pTextureKeys[CLOTHES_TEX_GLASSES], &txd);
-    if (pTexture)
-    {
-        RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_WATCH]);
-        RwTexDictionaryAddTexture(pTargetTxd, pTexture);
-    }
-    pTexture = PutOnClothes(NULL, txd, pTextureKeys[CLOTHES_TEX_HAT], &nextTxd);
-    if (pTexture)
-    {
-        RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_GLASSES]);
-        RwTexDictionaryAddTexture(pTargetTxd, pTexture);
-    }
-    pTexture = PutOnClothes(NULL, nextTxd, pTextureKeys[CLOTHES_TEX_EXTRA1], &txd);
-    if (pTexture)
-    {
-        RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_HAT]);
-        RwTexDictionaryAddTexture(pTargetTxd, pTexture);
-    }
-    pTexture = PutOnClothes(NULL, txd, 0, &nextTxd);
-    if (pTexture)
-    {
-        RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_EXTRA1]);
-        RwTexDictionaryAddTexture(pTargetTxd, pTexture);
-    }
-}
 
 void WriteRaster(RwRaster *pRaster, const char *pFilename)
 {
@@ -695,6 +534,168 @@ RpClump *CClothesBuilder::CreateSkinnedClump(RpClump *pBones, RwTexDictionary *p
             RpMaterialDestroy(materialArray[i]);
     }
     return pClump;
+}
+
+RwTexture *CClothesBuilder::PutOnClothes(RwTexture *pDest, int32 txd, uint32 nextKey, int32 *pNextTxd)
+{
+    if (txd != -1)
+    {
+        CStreaming::LoadAllRequestedModels(true);
+        if (nextKey)
+        {
+            *pNextTxd = RequestTexture(nextKey);
+            CStreaming::LoadRequestedModels();
+        }
+        else
+            *pNextTxd = -1;
+
+        RwTexture *pTexture = GetFirstTexture(CTxdStore::GetTxd(txd));
+        if (pDest)
+            PlaceTextureOnTopOfTexture(pDest, pTexture);
+        else
+            pDest = CopyTexture(pTexture);
+        CStreaming::RemoveModel(txd + RESOURCE_ID_TXD);
+    }
+    else if (nextKey)
+    {
+        *pNextTxd = RequestTexture(nextKey);
+        CStreaming::LoadRequestedModels();
+    }
+    else
+        *pNextTxd = -1;
+    return pDest;
+}
+
+void CClothesBuilder::ConstructTextures(RwTexDictionary *pTargetTxd, uint32 *pTextureKeys, float normal, float fatness,
+                                        float strength)
+{
+    RwTexture *pTattoos = NULL;
+    RwTexture *pTexture;
+    RwTexDictionary *pTxd;
+    int32 torsoTxdIndex;
+    int32 txd;
+    int32 nextTxd;
+    int32 legsTxdIndex;
+    int32 faceTxdIndex;
+    int32 feetTxdIndex;
+    int32 i;
+
+    txd = RequestTexture(pTextureKeys[CLOTHES_TEX_TATTOOS1]);
+    CStreaming::LoadRequestedModels();
+    for (i = CLOTHES_TEX_TATTOOS1; i <= CLOTHES_TEX_TATTOOS9; i++)
+    {
+        if (i < CLOTHES_TEX_TATTOOS9)
+            pTattoos = PutOnClothes(pTattoos, txd, pTextureKeys[i + 1], &nextTxd);
+        else
+            pTattoos = PutOnClothes(pTattoos, txd, CKeyGen::GetUppercaseKey(torsoTxdName), &torsoTxdIndex);
+        txd = nextTxd;
+    }
+
+    if (fatness < 0.0f)
+    {
+        normal += fatness;
+        fatness = 0.0f;
+    }
+
+    // torso
+    CStreaming::LoadAllRequestedModels(true);
+    txd = RequestTexture(pTextureKeys[CLOTHES_TEX_SHIRT]);
+    CStreaming::LoadRequestedModels();
+    pTxd = CTxdStore::GetTxd(torsoTxdIndex);
+    RwTexture *pNormal = RwTexDictionaryFindNamedTexture(pTxd, torsoTex);
+    RwTexture *pFat = RwTexDictionaryFindNamedTexture(pTxd, fatTorsoTex);
+    RwTexture *pRipped = RwTexDictionaryFindNamedTexture(pTxd, rippedTorsoTex);
+    pTexture = CopyTexture(pNormal);
+    if (pTattoos)
+    {
+        BlendTextures(pTexture, pFat, pRipped, normal, fatness, strength, CLOTHES_BLEND_NUM_COLOURS, pTattoos);
+        RwTextureDestroy(pTattoos);
+    }
+    else
+        BlendTextures(pTexture, pFat, pRipped, normal, fatness, strength, CLOTHES_BLEND_NUM_COLOURS);
+    CStreaming::RemoveModel(torsoTxdIndex + RESOURCE_ID_TXD);
+    PutOnClothes(pTexture, txd, CKeyGen::GetUppercaseKey(legsTxdName), &legsTxdIndex);
+    RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_SHIRT]);
+    RwTexDictionaryAddTexture(pTargetTxd, pTexture);
+
+    // legs
+    CStreaming::LoadAllRequestedModels(true);
+    txd = RequestTexture(pTextureKeys[CLOTHES_TEX_TROUSERS]);
+    CStreaming::LoadRequestedModels();
+    pTxd = CTxdStore::GetTxd(legsTxdIndex);
+    pNormal = RwTexDictionaryFindNamedTexture(pTxd, legsTex);
+    pFat = RwTexDictionaryFindNamedTexture(pTxd, fatLegsTex);
+    pRipped = RwTexDictionaryFindNamedTexture(pTxd, rippedLegsTex);
+    pTexture = CopyTexture(pNormal);
+    BlendTextures(pTexture, pFat, pRipped, normal, fatness, strength, CLOTHES_BLEND_NUM_COLOURS);
+    CStreaming::RemoveModel(legsTxdIndex + RESOURCE_ID_TXD);
+    if (pTextureKeys[CLOTHES_TEX_HEAD])
+        PutOnClothes(pTexture, txd, pTextureKeys[CLOTHES_TEX_HEAD], &faceTxdIndex);
+    else
+        PutOnClothes(pTexture, txd, CKeyGen::GetUppercaseKey(faceTxdName), &faceTxdIndex);
+    RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_TROUSERS]);
+    RwTexDictionaryAddTexture(pTargetTxd, pTexture);
+
+    // ME (PC #3296): libGTASA's faceKey is mobile's texture lookup by key (GetClothesTexture, Android's text); PC
+    // streams each part's txd slot ahead and finds the textures by name (rvn2, 2026-11-21)
+    // face
+    CStreaming::LoadAllRequestedModels(true);
+    feetTxdIndex = pTextureKeys[CLOTHES_TEX_SHOES] ? RequestTexture(pTextureKeys[CLOTHES_TEX_SHOES])
+                                                   : RequestTexture(CKeyGen::GetUppercaseKey(feetTxdName));
+    CStreaming::LoadRequestedModels();
+    pTxd = CTxdStore::GetTxd(faceTxdIndex);
+    pNormal = RwTexDictionaryFindNamedTexture(pTxd, faceTex);
+    pFat = RwTexDictionaryFindNamedTexture(pTxd, fatFaceTex);
+    if (pNormal)
+    {
+        pTexture = CopyTexture(pNormal);
+        // The PS2 sums the two face-blend denominators in different orders (0x890E6C–0x890E90).
+        if (pFat)
+            BlendTextures(pTexture, pFat, (strength + normal) / (normal + (strength + fatness)),
+                          fatness / (fatness + (strength + normal)), CLOTHES_BLEND_NUM_COLOURS);
+    }
+    else
+        pTexture = CopyTexture(GetFirstTexture(pTxd));
+    CStreaming::RemoveModel(faceTxdIndex + RESOURCE_ID_TXD);
+    RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_HEAD]);
+    RwTexDictionaryAddTexture(pTargetTxd, pTexture);
+
+    // feet
+    pTexture = PutOnClothes(NULL, feetTxdIndex, pTextureKeys[CLOTHES_TEX_NECKLACE], &txd);
+    RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_SHOES]);
+    RwTexDictionaryAddTexture(pTargetTxd, pTexture);
+
+    // accessories
+    pTexture = PutOnClothes(NULL, txd, pTextureKeys[CLOTHES_TEX_WATCH], &nextTxd);
+    if (pTexture)
+    {
+        RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_NECKLACE]);
+        RwTexDictionaryAddTexture(pTargetTxd, pTexture);
+    }
+    pTexture = PutOnClothes(NULL, nextTxd, pTextureKeys[CLOTHES_TEX_GLASSES], &txd);
+    if (pTexture)
+    {
+        RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_WATCH]);
+        RwTexDictionaryAddTexture(pTargetTxd, pTexture);
+    }
+    pTexture = PutOnClothes(NULL, txd, pTextureKeys[CLOTHES_TEX_HAT], &nextTxd);
+    if (pTexture)
+    {
+        RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_GLASSES]);
+        RwTexDictionaryAddTexture(pTargetTxd, pTexture);
+    }
+    pTexture = PutOnClothes(NULL, nextTxd, pTextureKeys[CLOTHES_TEX_EXTRA1], &txd);
+    if (pTexture)
+    {
+        RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_HAT]);
+        RwTexDictionaryAddTexture(pTargetTxd, pTexture);
+    }
+    pTexture = PutOnClothes(NULL, txd, 0, &nextTxd);
+    if (pTexture)
+    {
+        RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_EXTRA1]);
+        RwTexDictionaryAddTexture(pTargetTxd, pTexture);
+    }
 }
 
 void CClothesBuilder::ReleaseGeometry(int32 num)

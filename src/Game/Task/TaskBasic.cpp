@@ -1446,13 +1446,6 @@ void CTaskSimpleTurn180::StartAnim(CPed *pPed)
     m_pAnim->SetFinishCallback(FinishAnimTurn180CB, this);
 }
 
-void CTaskSimpleTurn180::FinishAnimTurn180CB(CAnimBlendAssociation *pAnim, void *pData)
-{
-    CTaskSimpleTurn180 *p = (CTaskSimpleTurn180 *)pData;
-    p->m_bIsFinished = true;
-    p->m_pAnim = NULL;
-}
-
 CTaskComplexHitResponse::CTaskComplexHitResponse(const int iHitSide)
     : CTaskComplex(),
       m_iHitSide(iHitSide)
@@ -4240,4 +4233,11 @@ CTask *CTaskComplexUseScriptedBrain::ControlSubTask(CPed *pPed)
         return m_pSubTask;
     }
     return m_pSubTask;
+}
+
+void CTaskSimpleTurn180::FinishAnimTurn180CB(CAnimBlendAssociation *pAnim, void *pData)
+{
+    CTaskSimpleTurn180 *p = (CTaskSimpleTurn180 *)pData;
+    p->m_bIsFinished = true;
+    p->m_pAnim = NULL;
 }

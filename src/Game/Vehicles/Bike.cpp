@@ -502,125 +502,6 @@ void CBike::SetupSuspensionLines()
     }
 }
 
-// Android calls CVehicle::ReduceVehicleDamage and passes the arguments on to DamageKnockOffRider: PC halves the damage
-// to the player's bike once the game is complete, and passes the collision's own entity and position. The first
-// test compares with a double 0 (unk_859ef8), and the speeds read the player's vehicle through GetMoveSpeed, as with
-// the member directly cl evaluates the calls in another order
-// the PS2 compares with a float 0 and divides by 4.0f where PC multiplies by 0.25f (0x324620, 0x324a60)
-void CBike::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDamageEntity, CVector *pVecDamagePos,
-                          CVector *pVecDamageNormal, eWeaponType weaponType)
-{
-    if (fImpulse > 0.0f || GetDamageImpulseMagnitude() < 1.0f)
-        return;
-
-    if (!m_nVehicleFlags.bCanBeDamaged)
-        return;
-
-    fImpulse = GetDamageImpulseMagnitude();
-
-    if (GetStatus() == STATUS_PLAYER && CStats::GetPercentageProgress() >= 100.0f)
-        fImpulse *= 0.5f;
-
-    if (m_nBikeFlags.bOnSideStand && fImpulse > 20.0f)
-        m_nBikeFlags.bOnSideStand = false;
-
-    DamageKnockOffRider(this, GetDamageImpulseMagnitude(), GetDamagedPieceType(), GetDamageEntity(), m_vecDamagePos,
-                        m_vecDamageNormal);
-
-    if (GetDamageEntity())
-    {
-        if (GetDamageEntity()->GetIsTypeVehicle())
-        {
-            LastDamagedWeaponType = WEAPONTYPE_RAMMEDBYCAR;
-            pLastDamageEntity = GetDamageEntity();
-
-            REGREF(pLastDamageEntity, &pLastDamageEntity);
-        }
-    }
-
-    if (m_nPhysicalFlags.bNotDamagedByCollisions)
-        return;
-
-    if (GetDamageEntity() && GetDamageEntity()->GetIsTypeBuilding() &&
-        DotProduct(m_vecDamageNormal, GetMatrix().GetUp()) > 0.6f)
-        return;
-
-    if (fImpulse > 25.0f && GetStatus() != STATUS_WRECKED)
-    {
-        if (GetIsLawEnforcer() && FindPlayerVehicle() && GetDamageEntity() == FindPlayerVehicle() &&
-            GetStatus() != STATUS_ABANDONED &&
-            m_vecMoveSpeed.Magnitude() <= FindPlayerVehicle()->GetMoveSpeed().Magnitude() &&
-            FindPlayerVehicle()->GetMoveSpeed().Magnitude() > 0.1f)
-        {
-            FindPlayerPed()->SetWantedLevelNoDrop(WANTED_LEVEL1);
-        }
-
-        fImpulse -= 25.0f;
-        fImpulse *= pHandling->fCollisionDamageMultiplier;
-
-        if (fImpulse > 0.0f)
-        {
-            if (fImpulse > 5.0f)
-            {
-                if (pDriver)
-                {
-                    CEntity *pEnt;
-                    pEnt = GetDamageEntity();
-                    if (pEnt)
-                    {
-                        if (pEnt->GetIsTypeVehicle())
-                        {
-                            if (!(FindPlayerVehicle() == this &&
-                                  ((CVehicle *)pEnt)->GetVehicleCreatedBy() == MISSION_VEHICLE))
-                            {
-                                if (((CVehicle *)pEnt)->pDriver)
-                                {
-                                    pDriver->Say(CONTEXT_GLOBAL_CRASH_BIKE, 0, 1.0f, false, false, false);
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            float fOldHealth = m_nHealth;
-            if (this == FindPlayerVehicle())
-            {
-                if (!m_nVehicleFlags.bTakeLessDamage)
-                    m_nHealth -= fImpulse / 2.0f;
-                else
-                    m_nHealth -= fImpulse / 6.0f;
-            }
-            else
-            {
-                if (!m_nVehicleFlags.bTakeLessDamage)
-                {
-                    if (GetDamageEntity() && GetDamageEntity() == FindPlayerVehicle())
-                        m_nHealth -= fImpulse / 1.5f;
-                    else
-                        m_nHealth -= fImpulse / 4.0f;
-                }
-                else
-                {
-                    m_nHealth -= fImpulse / 12.0f;
-                }
-            }
-
-            if (m_nHealth <= 1.0f && fOldHealth > 1.0f)
-                m_nHealth = 1.0f;
-        }
-    }
-
-    if (m_nHealth < VEHICLE_HEALTH_ON_FIRE && !m_nBikeFlags.bEngineOnFire)
-    {
-        m_nBikeFlags.bEngineOnFire = true;
-        m_BlowUpTimer = 0.0f;
-        pEntityThatSetUsOnFire = GetDamageEntity();
-        if (pEntityThatSetUsOnFire)
-            REGREF(pEntityThatSetUsOnFire, &pEntityThatSetUsOnFire);
-    }
-}
-
 
 void CBike::GetComponentWorldPosition(int32 component, CVector &posn)
 {
@@ -749,6 +630,125 @@ bool CBike::DamageKnockOffRider(CVehicle *pVehicle, float fImpulse, uint16 nPiec
     }
 
     return false;
+}
+
+// Android calls CVehicle::ReduceVehicleDamage and passes the arguments on to DamageKnockOffRider: PC halves the damage
+// to the player's bike once the game is complete, and passes the collision's own entity and position. The first
+// test compares with a double 0 (unk_859ef8), and the speeds read the player's vehicle through GetMoveSpeed, as with
+// the member directly cl evaluates the calls in another order
+// the PS2 compares with a float 0 and divides by 4.0f where PC multiplies by 0.25f (0x324620, 0x324a60)
+void CBike::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDamageEntity, CVector *pVecDamagePos,
+                          CVector *pVecDamageNormal, eWeaponType weaponType)
+{
+    if (fImpulse > 0.0f || GetDamageImpulseMagnitude() < 1.0f)
+        return;
+
+    if (!m_nVehicleFlags.bCanBeDamaged)
+        return;
+
+    fImpulse = GetDamageImpulseMagnitude();
+
+    if (GetStatus() == STATUS_PLAYER && CStats::GetPercentageProgress() >= 100.0f)
+        fImpulse *= 0.5f;
+
+    if (m_nBikeFlags.bOnSideStand && fImpulse > 20.0f)
+        m_nBikeFlags.bOnSideStand = false;
+
+    DamageKnockOffRider(this, GetDamageImpulseMagnitude(), GetDamagedPieceType(), GetDamageEntity(), m_vecDamagePos,
+                        m_vecDamageNormal);
+
+    if (GetDamageEntity())
+    {
+        if (GetDamageEntity()->GetIsTypeVehicle())
+        {
+            LastDamagedWeaponType = WEAPONTYPE_RAMMEDBYCAR;
+            pLastDamageEntity = GetDamageEntity();
+
+            REGREF(pLastDamageEntity, &pLastDamageEntity);
+        }
+    }
+
+    if (m_nPhysicalFlags.bNotDamagedByCollisions)
+        return;
+
+    if (GetDamageEntity() && GetDamageEntity()->GetIsTypeBuilding() &&
+        DotProduct(m_vecDamageNormal, GetMatrix().GetUp()) > 0.6f)
+        return;
+
+    if (fImpulse > 25.0f && GetStatus() != STATUS_WRECKED)
+    {
+        if (GetIsLawEnforcer() && FindPlayerVehicle() && GetDamageEntity() == FindPlayerVehicle() &&
+            GetStatus() != STATUS_ABANDONED &&
+            m_vecMoveSpeed.Magnitude() <= FindPlayerVehicle()->GetMoveSpeed().Magnitude() &&
+            FindPlayerVehicle()->GetMoveSpeed().Magnitude() > 0.1f)
+        {
+            FindPlayerPed()->SetWantedLevelNoDrop(WANTED_LEVEL1);
+        }
+
+        fImpulse -= 25.0f;
+        fImpulse *= pHandling->fCollisionDamageMultiplier;
+
+        if (fImpulse > 0.0f)
+        {
+            if (fImpulse > 5.0f)
+            {
+                if (pDriver)
+                {
+                    CEntity *pEnt;
+                    pEnt = GetDamageEntity();
+                    if (pEnt)
+                    {
+                        if (pEnt->GetIsTypeVehicle())
+                        {
+                            if (!(FindPlayerVehicle() == this &&
+                                  ((CVehicle *)pEnt)->GetVehicleCreatedBy() == MISSION_VEHICLE))
+                            {
+                                if (((CVehicle *)pEnt)->pDriver)
+                                {
+                                    pDriver->Say(CONTEXT_GLOBAL_CRASH_BIKE, 0, 1.0f, false, false, false);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            float fOldHealth = m_nHealth;
+            if (this == FindPlayerVehicle())
+            {
+                if (!m_nVehicleFlags.bTakeLessDamage)
+                    m_nHealth -= fImpulse / 2.0f;
+                else
+                    m_nHealth -= fImpulse / 6.0f;
+            }
+            else
+            {
+                if (!m_nVehicleFlags.bTakeLessDamage)
+                {
+                    if (GetDamageEntity() && GetDamageEntity() == FindPlayerVehicle())
+                        m_nHealth -= fImpulse / 1.5f;
+                    else
+                        m_nHealth -= fImpulse / 4.0f;
+                }
+                else
+                {
+                    m_nHealth -= fImpulse / 12.0f;
+                }
+            }
+
+            if (m_nHealth <= 1.0f && fOldHealth > 1.0f)
+                m_nHealth = 1.0f;
+        }
+    }
+
+    if (m_nHealth < VEHICLE_HEALTH_ON_FIRE && !m_nBikeFlags.bEngineOnFire)
+    {
+        m_nBikeFlags.bEngineOnFire = true;
+        m_BlowUpTimer = 0.0f;
+        pEntityThatSetUsOnFire = GetDamageEntity();
+        if (pEntityThatSetUsOnFire)
+            REGREF(pEntityThatSetUsOnFire, &pEntityThatSetUsOnFire);
+    }
 }
 
 CPed *CBike::KnockOffRider(eWeaponType nHitType, uint8 nLocalDirn, CPed *pPed, bool bBeingJacked)

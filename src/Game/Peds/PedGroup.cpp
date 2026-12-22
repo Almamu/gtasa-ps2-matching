@@ -1251,18 +1251,18 @@ void CPedGroupIntelligence::Process()
     }
 }
 
+void CPedGroupIntelligence::ComputeDefaultTasks(CPed *pPed)
+{
+    FlushTasks(m_defaultPedTaskPairs, pPed);
+    m_pDefaultTaskAllocator->AllocateDefaultTasks(m_pPedGroup, pPed);
+}
+
 CTaskAllocator *CPedGroupIntelligence::ComputeEventResponseTasks()
 {
     FlushTasks(m_pedTaskPairs, NULL);
     FlushTasks(m_secondaryPedTaskPairs, NULL);
 
     return CGroupEventHandler::ComputeEventResponseTasks(*m_pCurrentEvent, m_pPedGroup);
-}
-
-void CPedGroupIntelligence::ComputeDefaultTasks(CPed *pPed)
-{
-    FlushTasks(m_defaultPedTaskPairs, pPed);
-    m_pDefaultTaskAllocator->AllocateDefaultTasks(m_pPedGroup, pPed);
 }
 
 void CPedGroupIntelligence::FlushTasks(CPedTaskPair *a, CPed *pPed)

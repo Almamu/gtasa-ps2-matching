@@ -10,31 +10,6 @@
 // The numbers left bare in this file (PC #4452), Android's literals too: the sounds' random start percentages (0 to 99)
 
 
-void CAETwinLoopSoundEntity::Initialise(Int16 BankSlotID, Int16 FirstSoundID, Int16 SecondSoundID,
-                                        CAEAudioEntity *pAudioEntity, UInt16 MinSwapTime, UInt16 MaxSwapTime,
-                                        Int16 StartPercentFirst, Int16 StartPercentSecond)
-{
-    m_BankSlotID = BankSlotID;
-    m_FirstSoundID = FirstSoundID;
-    m_SecondSoundID = SecondSoundID;
-    m_pAudioEntity = pAudioEntity;
-
-    m_MinSwapTime = MinSwapTime;
-    m_MaxSwapTime = MaxSwapTime;
-    m_bPlayingFirst = true;
-
-    m_nFirstLength = -1;
-    m_nSecondLength = -1;
-    m_pFirstSoundPtr = NULL;
-    m_pSecondSoundPtr = NULL;
-    m_nPS2FirstSoundChannel = -1;  // the PS2's clears its two halves too (0x56CF14)
-    m_nPS2SecondSoundChannel = -1;
-
-    m_StartPercentFirst = StartPercentFirst;
-    m_StartPercentSecond = StartPercentSecond;
-
-    m_bCurrentlyInUse = true;
-}
 
 void CAETwinLoopSoundEntity::StopSound()
 {
@@ -43,53 +18,6 @@ void CAETwinLoopSoundEntity::StopSound()
 
     if (m_pSecondSoundPtr)
         m_pSecondSoundPtr->StopSound();
-}
-
-void CAETwinLoopSoundEntity::StopSoundAndForget()
-{
-    // the PS2's frees the halves' virtual channels when there's no sound (0x56D0E0)
-    if (m_pFirstSoundPtr)
-    {
-        m_pFirstSoundPtr->StopSoundAndForget();
-        m_pFirstSoundPtr = NULL;
-    }
-    else if (m_nPS2FirstSoundChannel != -1)
-    {
-        AESoundManager.CancelVirtualChannelSound(m_nPS2FirstSoundChannel);
-        m_nPS2FirstSoundChannel = -1;
-    }
-
-    if (m_pSecondSoundPtr)
-    {
-        m_pSecondSoundPtr->StopSoundAndForget();
-        m_pSecondSoundPtr = NULL;
-    }
-    else if (m_nPS2SecondSoundChannel != -1)
-    {
-        AESoundManager.CancelVirtualChannelSound(m_nPS2SecondSoundChannel);
-        m_nPS2SecondSoundChannel = -1;
-    }
-
-    m_bCurrentlyInUse = false;
-}
-
-void CAETwinLoopSoundEntity::UpdateTwinLoopSound(CVector Position, float Volume, float RelativeFrequency)
-{
-    if (m_pFirstSoundPtr)
-    {
-        m_pFirstSoundPtr->SetPosition(Position);
-        if (m_bPlayingFirst)
-            m_pFirstSoundPtr->SetEmittedVolume(Volume);
-        m_pFirstSoundPtr->SetRelativeFrequency(RelativeFrequency);
-    }
-
-    if (m_pSecondSoundPtr)
-    {
-        m_pSecondSoundPtr->SetPosition(Position);
-        if (!m_bPlayingFirst)
-            m_pSecondSoundPtr->SetEmittedVolume(Volume);
-        m_pSecondSoundPtr->SetRelativeFrequency(RelativeFrequency);
-    }
 }
 
 void CAETwinLoopSoundEntity::SetEmittedVolume(float ev)
@@ -159,6 +87,49 @@ CAETwinLoopSoundEntity::~CAETwinLoopSoundEntity()
         StopSoundAndForget();
 }
 
+void CAETwinLoopSoundEntity::Initialise(Int16 BankSlotID, Int16 FirstSoundID, Int16 SecondSoundID,
+                                        CAEAudioEntity *pAudioEntity, UInt16 MinSwapTime, UInt16 MaxSwapTime,
+                                        Int16 StartPercentFirst, Int16 StartPercentSecond)
+{
+    m_BankSlotID = BankSlotID;
+    m_FirstSoundID = FirstSoundID;
+    m_SecondSoundID = SecondSoundID;
+    m_pAudioEntity = pAudioEntity;
+
+    m_MinSwapTime = MinSwapTime;
+    m_MaxSwapTime = MaxSwapTime;
+    m_bPlayingFirst = true;
+
+    m_nFirstLength = -1;
+    m_nSecondLength = -1;
+    m_pFirstSoundPtr = NULL;
+    m_pSecondSoundPtr = NULL;
+    m_nPS2FirstSoundChannel = -1;  // the PS2's clears its two halves too (0x56CF14)
+    m_nPS2SecondSoundChannel = -1;
+
+    m_StartPercentFirst = StartPercentFirst;
+    m_StartPercentSecond = StartPercentSecond;
+
+    m_bCurrentlyInUse = true;
+}
+
+void CAETwinLoopSoundEntity::UpdateParameters(CAESound *pSound, Int16 PlayPosition)
+{
+    if (PlayPosition == -1)
+    {
+        if (pSound == m_pFirstSoundPtr)
+            m_pFirstSoundPtr = NULL;
+        if (pSound == m_pSecondSoundPtr)
+            m_pSecondSoundPtr = NULL;
+    }
+
+    if (pSound == m_pFirstSoundPtr)
+    {
+        if (CTimer::GetCurrentTimeInPauseMode() > m_SwapTime)
+            SwapSounds();
+    }
+}
+
 void CAETwinLoopSoundEntity::SwapSounds()
 {
     // the PS2's returns early (0x56CFC8)
@@ -182,6 +153,13 @@ void CAETwinLoopSoundEntity::SwapSounds()
         CTimer::GetCurrentTimeInPauseMode() + CAEAudioUtility::GetRandomNumberInRange(m_MinSwapTime, m_MaxSwapTime);
 }
 
+Bool8 CAETwinLoopSoundEntity::DoSoundsSwitchThisFrame()
+{
+    if (CTimer::GetCurrentTimeInPauseMode() > m_SwapTime)
+        return true;
+    return false;
+}
+
 void CAETwinLoopSoundEntity::VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound)
 {
     if (m_nPS2FirstSoundChannel == VirtualChannel)
@@ -196,11 +174,32 @@ void CAETwinLoopSoundEntity::VirtualChannelSoundAllocated(Int16 VirtualChannel, 
     }
 }
 
-Bool8 CAETwinLoopSoundEntity::DoSoundsSwitchThisFrame()
+void CAETwinLoopSoundEntity::StopSoundAndForget()
 {
-    if (CTimer::GetCurrentTimeInPauseMode() > m_SwapTime)
-        return true;
-    return false;
+    // the PS2's frees the halves' virtual channels when there's no sound (0x56D0E0)
+    if (m_pFirstSoundPtr)
+    {
+        m_pFirstSoundPtr->StopSoundAndForget();
+        m_pFirstSoundPtr = NULL;
+    }
+    else if (m_nPS2FirstSoundChannel != -1)
+    {
+        AESoundManager.CancelVirtualChannelSound(m_nPS2FirstSoundChannel);
+        m_nPS2FirstSoundChannel = -1;
+    }
+
+    if (m_pSecondSoundPtr)
+    {
+        m_pSecondSoundPtr->StopSoundAndForget();
+        m_pSecondSoundPtr = NULL;
+    }
+    else if (m_nPS2SecondSoundChannel != -1)
+    {
+        AESoundManager.CancelVirtualChannelSound(m_nPS2SecondSoundChannel);
+        m_nPS2SecondSoundChannel = -1;
+    }
+
+    m_bCurrentlyInUse = false;
 }
 
 // Android's assign-then-test keeps StartPercent in a register: the original's frame and registers come from an if/else
@@ -252,19 +251,21 @@ void CAETwinLoopSoundEntity::PlayTwinLoopSound(CVector Position, float Volume, f
     m_bPlayingFirst = true;
 }
 
-void CAETwinLoopSoundEntity::UpdateParameters(CAESound *pSound, Int16 PlayPosition)
+void CAETwinLoopSoundEntity::UpdateTwinLoopSound(CVector Position, float Volume, float RelativeFrequency)
 {
-    if (PlayPosition == -1)
+    if (m_pFirstSoundPtr)
     {
-        if (pSound == m_pFirstSoundPtr)
-            m_pFirstSoundPtr = NULL;
-        if (pSound == m_pSecondSoundPtr)
-            m_pSecondSoundPtr = NULL;
+        m_pFirstSoundPtr->SetPosition(Position);
+        if (m_bPlayingFirst)
+            m_pFirstSoundPtr->SetEmittedVolume(Volume);
+        m_pFirstSoundPtr->SetRelativeFrequency(RelativeFrequency);
     }
 
-    if (pSound == m_pFirstSoundPtr)
+    if (m_pSecondSoundPtr)
     {
-        if (CTimer::GetCurrentTimeInPauseMode() > m_SwapTime)
-            SwapSounds();
+        m_pSecondSoundPtr->SetPosition(Position);
+        if (!m_bPlayingFirst)
+            m_pSecondSoundPtr->SetEmittedVolume(Volume);
+        m_pSecondSoundPtr->SetRelativeFrequency(RelativeFrequency);
     }
 }

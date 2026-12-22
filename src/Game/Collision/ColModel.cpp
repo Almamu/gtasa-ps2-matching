@@ -246,6 +246,14 @@ CLink<CCollisionData *> *CCollisionData::GetLinkPtr()
     return *(CLink<CCollisionData *> **)ptr;
 }
 
+CColModel::CColModel()
+    : m_pColData(NULL),
+      m_level(0),
+      m_hasCollisionVolumes(false),
+      m_useSingleAlloc(false)
+{
+}
+
 // the PS2's frees a single allocation without removing its triangle planes first (12bec0)
 CColModel::~CColModel()
 {
@@ -261,6 +269,18 @@ CColModel::~CColModel()
             delete m_pColData;
         }
     }
+}
+
+void *CColModel::operator new(size_t nSize)
+{
+    return CPools::GetColModelPool().New();
+}
+
+// A draft, and out of the #ifdef for the CPool::Delete it brings, which matches and is at 40fbf0.
+// One byte: lea eax, [ecx + edx] for the original's [edx + ecx] (symptoms/*pool-delete-lea-operands*)
+void CColModel::operator delete(void *pVoid)
+{
+    CPools::GetColModelPool().Delete((CColModel *)pVoid);
 }
 
 // without Android's freeing of the uncompressed data
@@ -407,24 +427,4 @@ void CColModel::RemoveTrianglePlanes()
 {
     if (m_pColData)
         m_pColData->RemoveTrianglePlanes();
-}
-
-CColModel::CColModel()
-    : m_pColData(NULL),
-      m_level(0),
-      m_hasCollisionVolumes(false),
-      m_useSingleAlloc(false)
-{
-}
-
-void *CColModel::operator new(size_t nSize)
-{
-    return CPools::GetColModelPool().New();
-}
-
-// A draft, and out of the #ifdef for the CPool::Delete it brings, which matches and is at 40fbf0.
-// One byte: lea eax, [ecx + edx] for the original's [edx + ecx] (symptoms/*pool-delete-lea-operands*)
-void CColModel::operator delete(void *pVoid)
-{
-    CPools::GetColModelPool().Delete((CColModel *)pVoid);
 }

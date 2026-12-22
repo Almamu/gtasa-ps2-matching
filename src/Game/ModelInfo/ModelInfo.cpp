@@ -235,47 +235,6 @@ CBaseModelInfo *GetAcceleratedModelInfo(CModelInfoAccelerator *accelerator, cons
     return NULL;
 }
 
-CStore<C2dEffect, NUM_2DEFFECTS> &CModelInfo::Get2dEffectStore()
-{
-    return ms_2dEffectStore;
-}
-
-Bool8 CModelInfo::IsBoatModel(int32 index)
-{
-    CVehicleModelInfo *pVehicleInfo;
-    CBaseModelInfo *pBaseInfo = GetModelInfo(index);
-
-    if (pBaseInfo == NULL)
-        return false;
-
-    if (pBaseInfo->GetModelType() == MI_TYPE_VEHICLE)
-    {
-        pVehicleInfo = (CVehicleModelInfo *)GetModelInfo(index);
-        if (pVehicleInfo->GetVehicleClass() == VEHICLE_TYPE_BOAT)
-            return true;
-    }
-
-    return false;
-}
-
-Bool8 CModelInfo::IsCarModel(int32 index)
-{
-    CVehicleModelInfo *pVehicleInfo;
-    CBaseModelInfo *pBaseInfo = GetModelInfo(index);
-
-    if (pBaseInfo == NULL)
-        return false;
-
-    if (pBaseInfo->GetModelType() == MI_TYPE_VEHICLE)
-    {
-        pVehicleInfo = (CVehicleModelInfo *)GetModelInfo(index);
-        if (pVehicleInfo->GetVehicleClass() == VEHICLE_TYPE_CAR)
-            return true;
-    }
-
-    return false;
-}
-
 Bool8 CModelInfo::IsTrainModel(int32 index)
 {
     CVehicleModelInfo *pVehicleInfo;
@@ -288,42 +247,6 @@ Bool8 CModelInfo::IsTrainModel(int32 index)
     {
         pVehicleInfo = (CVehicleModelInfo *)GetModelInfo(index);
         if (pVehicleInfo->GetVehicleClass() == VEHICLE_TYPE_TRAIN)
-            return true;
-    }
-
-    return false;
-}
-
-Bool8 CModelInfo::IsHeliModel(int32 index)
-{
-    CVehicleModelInfo *pVehicleInfo;
-    CBaseModelInfo *pBaseInfo = GetModelInfo(index);
-
-    if (pBaseInfo == NULL)
-        return false;
-
-    if (pBaseInfo->GetModelType() == MI_TYPE_VEHICLE)
-    {
-        pVehicleInfo = (CVehicleModelInfo *)GetModelInfo(index);
-        if (pVehicleInfo->GetVehicleClass() == VEHICLE_TYPE_HELI)
-            return true;
-    }
-
-    return false;
-}
-
-Bool8 CModelInfo::IsPlaneModel(int32 index)
-{
-    CVehicleModelInfo *pVehicleInfo;
-    CBaseModelInfo *pBaseInfo = GetModelInfo(index);
-
-    if (pBaseInfo == NULL)
-        return false;
-
-    if (pBaseInfo->GetModelType() == MI_TYPE_VEHICLE)
-    {
-        pVehicleInfo = (CVehicleModelInfo *)GetModelInfo(index);
-        if (pVehicleInfo->GetVehicleClass() == VEHICLE_TYPE_PLANE)
             return true;
     }
 
@@ -543,4 +466,81 @@ CPedModelInfo *CModelInfo::AddPedModel(int32 index)
     SetModelInfo(index, pModel);
 
     return pModel;
+}
+
+CStore<C2dEffect, NUM_2DEFFECTS> &CModelInfo::Get2dEffectStore()
+{
+    return ms_2dEffectStore;
+}
+
+Bool8 CModelInfo::IsBoatModel(int32 index)
+{
+    CVehicleModelInfo *pVehicleInfo;
+    CBaseModelInfo *pBaseInfo = GetModelInfo(index);
+
+    if (pBaseInfo == NULL)
+        return false;
+
+    if (pBaseInfo->GetModelType() == MI_TYPE_VEHICLE)
+    {
+        pVehicleInfo = (CVehicleModelInfo *)GetModelInfo(index);
+        if (pVehicleInfo->GetVehicleClass() == VEHICLE_TYPE_BOAT)
+            return true;
+    }
+
+    return false;
+}
+
+Bool8 CModelInfo::IsCarModel(int32 index)
+{
+    CVehicleModelInfo *pVehicleInfo;
+    CBaseModelInfo *pBaseInfo = GetModelInfo(index);
+
+    if (pBaseInfo == NULL)
+        return false;
+
+    if (pBaseInfo->GetModelType() == MI_TYPE_VEHICLE)
+    {
+        pVehicleInfo = (CVehicleModelInfo *)GetModelInfo(index);
+        if (pVehicleInfo->GetVehicleClass() == VEHICLE_TYPE_CAR)
+            return true;
+    }
+
+    return false;
+}
+
+Bool8 CModelInfo::IsHeliModel(int32 index)
+{
+    CVehicleModelInfo *pVehicleInfo;
+    CBaseModelInfo *pBaseInfo = GetModelInfo(index);
+
+    if (pBaseInfo == NULL)
+        return false;
+
+    if (pBaseInfo->GetModelType() == MI_TYPE_VEHICLE)
+    {
+        pVehicleInfo = (CVehicleModelInfo *)GetModelInfo(index);
+        if (pVehicleInfo->GetVehicleClass() == VEHICLE_TYPE_HELI)
+            return true;
+    }
+
+    return false;
+}
+
+Bool8 CModelInfo::IsPlaneModel(int32 index)
+{
+    CVehicleModelInfo *pVehicleInfo;
+    CBaseModelInfo *pBaseInfo = GetModelInfo(index);
+
+    if (pBaseInfo == NULL)
+        return false;
+
+    if (pBaseInfo->GetModelType() == MI_TYPE_VEHICLE)
+    {
+        pVehicleInfo = (CVehicleModelInfo *)GetModelInfo(index);
+        if (pVehicleInfo->GetVehicleClass() == VEHICLE_TYPE_PLANE)
+            return true;
+    }
+
+    return false;
 }

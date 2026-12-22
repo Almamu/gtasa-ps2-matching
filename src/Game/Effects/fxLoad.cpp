@@ -13,6 +13,74 @@
 
 #include "fxUtils.h"
 
+bool8 FxManager_c::LoadFxProject(char *filename)
+{
+    char txdFilename[128];
+
+    strcpy(txdFilename, filename);
+    int32 len = (int32)strlen(txdFilename);
+
+    // Keep the extension's dot and replace "fxp" with "txd".
+    txdFilename[len - 3] = 't';
+    txdFilename[len - 2] = 'x';
+    txdFilename[len - 1] = 'd';
+
+    m_txdIndex = CTxdStore::AddTxdSlot("fx");
+    CTxdStore::LoadTxd(m_txdIndex, txdFilename);
+    CTxdStore::AddRef(m_txdIndex);
+
+    CTxdStore::PushCurrentTxd();
+    CTxdStore::SetCurrentTxd(m_txdIndex);
+
+    // the file is opened in the `if` test, as libGTASA has it: fileId's declaration line (DWARF 85) has no code, and
+    // row 86 holds OpenFile's call (:16) on the test's own row, `(fileId = ` after the test's column (:6)
+    s_native fileId;
+    if ((fileId = OpenFile(filename, "r")) <= 0)
+        return false;
+
+    char lineBuff[FX_LINE_LENGTH];
+    char charBuff[128];
+
+    ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
+    sscanf(lineBuff, "%s", charBuff);
+
+    while (true)
+    {
+        ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
+        ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
+        sscanf(lineBuff, "%s", charBuff);
+
+        if (strcmp(charBuff, "FX_SYSTEM_DATA:") == 0)
+            LoadFxSystemBP(filename, fileId);
+        else
+            break;
+    }
+
+    CloseFile(fileId);
+
+    CTxdStore::PopCurrentTxd();
+
+    m_fxMemPool.Optimise();
+
+    return true;
+}
+
+FxSystemBP_c *FxManager_c::LoadFxSystemBP(char *filename, s_native fileId)
+{
+    FxSystemBP_c *fxSysBPPtr;
+    int32 version;
+    char lineBuff[FX_LINE_LENGTH];
+
+    ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
+    sscanf(lineBuff, "%d", &version);
+
+    fxSysBPPtr = new FxSystemBP_c;
+    fxSysBPPtr->Load(filename, fileId, version);
+
+    m_fxSystemBPList.AddItem(fxSysBPPtr);
+
+    return fxSysBPPtr;
+}
 // effects.fxp's version numbers: each `version >` or `>=` test below is the file version a line was added in (100 to
 // 109), and FxInfoManager_c::Load's `version >= 0.7f` the version of the info blocks' own layout; they're the format's
 // numbers and stay as they are. The text buffers are sized for a line's label (32) and a name or path (128, 64 for a
@@ -161,6 +229,91 @@ bool8 FxEmitterBP_c::LoadTextures(FxName32_t *textureInfo, int32 version)
                 m_texturePtr4 = RwTextureRead(textureInfo[3].txt, NULL);
         }
     }
+
+    return true;
+}
+
+bool8 FxEmitterBP_c::Load(s_native fileId, int32 version, FxName32_t *textureInfo)
+{
+    char lineBuff[FX_LINE_LENGTH];
+    char charBuff[128];
+    float floatVar;
+
+    FxPrimBP_c::Load(fileId, version, textureInfo);
+
+    ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
+    sscanf(lineBuff, "%s %f", charBuff, &floatVar);
+    // The PS2 converts both scaled distances to signed integers before storing the low 16 bits (0x0089986C).
+    m_lodStart_ui16 = static_cast<int32>(FX_LOD_SCALE * floatVar);
+
+    ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
+    sscanf(lineBuff, "%s %f", charBuff, &floatVar);
+    m_lodEnd_ui16 = static_cast<int32>(FX_LOD_SCALE * floatVar);
+
+    return true;
+}
+
+// fxLoad.cpp's in Android, and the original's is among this file's code (5c2010) and its .rdata (86b2c0)
+bool8 FxPrimBP_c::Load(s_native fileId, int32 version, FxName32_t *textureInfo)
+{
+    char lineBuff[FX_LINE_LENGTH];
+    char charBuff[128];
+    int32 intVar;
+    float matTemp[FX_NUM_MATRIX_VALUES];
+
+    ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
+    sscanf(lineBuff, "%s", charBuff);
+
+    ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
+    sscanf(lineBuff, "%s %s", charBuff, charBuff);
+
+    ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
+    sscanf(lineBuff, "%s %f %f %f %f %f %f %f %f %f %f %f %f", charBuff, &matTemp[0], &matTemp[1], &matTemp[2],
+           &matTemp[3], &matTemp[4], &matTemp[5], &matTemp[6], &matTemp[7], &matTemp[8], &matTemp[9], &matTemp[10],
+           &matTemp[11]);
+
+    if (matTemp[0] == 1.0f && matTemp[1] == 0.0f && matTemp[2] == 0.0f && matTemp[3] == 0.0f && matTemp[4] == 1.0f &&
+        matTemp[5] == 0.0f && matTemp[6] == 0.0f && matTemp[7] == 0.0f && matTemp[8] == 1.0f && matTemp[9] == 0.0f &&
+        matTemp[10] == 0.0f && matTemp[11] == 0.0f)
+    {
+        m_matVals_i16 = NULL;
+    }
+    else
+    {
+        m_matVals_i16 = (int16 *)g_fxMan.m_fxMemPool.GetMem(FX_NUM_MATRIX_VALUES * sizeof(int16), 2);
+
+        for (int32 i = 0; i < FX_NUM_MATRIX_VALUES; i++)
+            m_matVals_i16[i] = matTemp[i] * FX_MATRIX_SCALE;
+    }
+
+    ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
+    sscanf(lineBuff, "%s %s", charBuff, textureInfo[0].txt);
+
+    if (version > 101)
+    {
+        ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
+        sscanf(lineBuff, "%s %s", charBuff, textureInfo[1].txt);
+
+        ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
+        sscanf(lineBuff, "%s %s", charBuff, textureInfo[2].txt);
+
+        ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
+        sscanf(lineBuff, "%s %s", charBuff, textureInfo[3].txt);
+    }
+
+    ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
+    sscanf(lineBuff, "%s %d", charBuff, &intVar);
+    m_alphaOn = intVar;
+
+    ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
+    sscanf(lineBuff, "%s %d", charBuff, &intVar);
+    m_srcBlendId = intVar;
+
+    ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
+    sscanf(lineBuff, "%s %d", charBuff, &intVar);
+    m_dstBlendId = intVar;
+
+    m_fxInfoMan.Load(fileId, version);
 
     return true;
 }
@@ -728,158 +881,4 @@ void FxInterpInfo255_c::Load(s_native fileId)
             m_keys[i][j] = FxKeyToFixed(floatVar, FX_KEY255_SCALE);
         }
     }
-}
-
-FxSystemBP_c *FxManager_c::LoadFxSystemBP(char *filename, s_native fileId)
-{
-    FxSystemBP_c *fxSysBPPtr;
-    int32 version;
-    char lineBuff[FX_LINE_LENGTH];
-
-    ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
-    sscanf(lineBuff, "%d", &version);
-
-    fxSysBPPtr = new FxSystemBP_c;
-    fxSysBPPtr->Load(filename, fileId, version);
-
-    m_fxSystemBPList.AddItem(fxSysBPPtr);
-
-    return fxSysBPPtr;
-}
-
-// fxLoad.cpp's in Android, and the original's is among this file's code (5c2010) and its .rdata (86b2c0)
-bool8 FxPrimBP_c::Load(s_native fileId, int32 version, FxName32_t *textureInfo)
-{
-    char lineBuff[FX_LINE_LENGTH];
-    char charBuff[128];
-    int32 intVar;
-    float matTemp[FX_NUM_MATRIX_VALUES];
-
-    ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
-    sscanf(lineBuff, "%s", charBuff);
-
-    ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
-    sscanf(lineBuff, "%s %s", charBuff, charBuff);
-
-    ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
-    sscanf(lineBuff, "%s %f %f %f %f %f %f %f %f %f %f %f %f", charBuff, &matTemp[0], &matTemp[1], &matTemp[2],
-           &matTemp[3], &matTemp[4], &matTemp[5], &matTemp[6], &matTemp[7], &matTemp[8], &matTemp[9], &matTemp[10],
-           &matTemp[11]);
-
-    if (matTemp[0] == 1.0f && matTemp[1] == 0.0f && matTemp[2] == 0.0f && matTemp[3] == 0.0f && matTemp[4] == 1.0f &&
-        matTemp[5] == 0.0f && matTemp[6] == 0.0f && matTemp[7] == 0.0f && matTemp[8] == 1.0f && matTemp[9] == 0.0f &&
-        matTemp[10] == 0.0f && matTemp[11] == 0.0f)
-    {
-        m_matVals_i16 = NULL;
-    }
-    else
-    {
-        m_matVals_i16 = (int16 *)g_fxMan.m_fxMemPool.GetMem(FX_NUM_MATRIX_VALUES * sizeof(int16), 2);
-
-        for (int32 i = 0; i < FX_NUM_MATRIX_VALUES; i++)
-            m_matVals_i16[i] = matTemp[i] * FX_MATRIX_SCALE;
-    }
-
-    ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
-    sscanf(lineBuff, "%s %s", charBuff, textureInfo[0].txt);
-
-    if (version > 101)
-    {
-        ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
-        sscanf(lineBuff, "%s %s", charBuff, textureInfo[1].txt);
-
-        ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
-        sscanf(lineBuff, "%s %s", charBuff, textureInfo[2].txt);
-
-        ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
-        sscanf(lineBuff, "%s %s", charBuff, textureInfo[3].txt);
-    }
-
-    ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
-    sscanf(lineBuff, "%s %d", charBuff, &intVar);
-    m_alphaOn = intVar;
-
-    ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
-    sscanf(lineBuff, "%s %d", charBuff, &intVar);
-    m_srcBlendId = intVar;
-
-    ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
-    sscanf(lineBuff, "%s %d", charBuff, &intVar);
-    m_dstBlendId = intVar;
-
-    m_fxInfoMan.Load(fileId, version);
-
-    return true;
-}
-
-bool8 FxManager_c::LoadFxProject(char *filename)
-{
-    char txdFilename[128];
-
-    strcpy(txdFilename, filename);
-    int32 len = (int32)strlen(txdFilename);
-
-    // Keep the extension's dot and replace "fxp" with "txd".
-    txdFilename[len - 3] = 't';
-    txdFilename[len - 2] = 'x';
-    txdFilename[len - 1] = 'd';
-
-    m_txdIndex = CTxdStore::AddTxdSlot("fx");
-    CTxdStore::LoadTxd(m_txdIndex, txdFilename);
-    CTxdStore::AddRef(m_txdIndex);
-
-    CTxdStore::PushCurrentTxd();
-    CTxdStore::SetCurrentTxd(m_txdIndex);
-
-    // the file is opened in the `if` test, as libGTASA has it: fileId's declaration line (DWARF 85) has no code, and
-    // row 86 holds OpenFile's call (:16) on the test's own row, `(fileId = ` after the test's column (:6)
-    s_native fileId;
-    if ((fileId = OpenFile(filename, "r")) <= 0)
-        return false;
-
-    char lineBuff[FX_LINE_LENGTH];
-    char charBuff[128];
-
-    ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
-    sscanf(lineBuff, "%s", charBuff);
-
-    while (true)
-    {
-        ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
-        ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
-        sscanf(lineBuff, "%s", charBuff);
-
-        if (strcmp(charBuff, "FX_SYSTEM_DATA:") == 0)
-            LoadFxSystemBP(filename, fileId);
-        else
-            break;
-    }
-
-    CloseFile(fileId);
-
-    CTxdStore::PopCurrentTxd();
-
-    m_fxMemPool.Optimise();
-
-    return true;
-}
-
-bool8 FxEmitterBP_c::Load(s_native fileId, int32 version, FxName32_t *textureInfo)
-{
-    char lineBuff[FX_LINE_LENGTH];
-    char charBuff[128];
-    float floatVar;
-
-    FxPrimBP_c::Load(fileId, version, textureInfo);
-
-    ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
-    sscanf(lineBuff, "%s %f", charBuff, &floatVar);
-    // The PS2 converts both scaled distances to signed integers before storing the low 16 bits (0x0089986C).
-    m_lodStart_ui16 = static_cast<int32>(FX_LOD_SCALE * floatVar);
-
-    ReadLine(fileId, lineBuff, FX_LINE_LENGTH);
-    sscanf(lineBuff, "%s %f", charBuff, &floatVar);
-    m_lodEnd_ui16 = static_cast<int32>(FX_LOD_SCALE * floatVar);
-
-    return true;
 }

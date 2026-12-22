@@ -170,11 +170,6 @@ float CEvent::GetSoundLevel(const CEntity *pSourceEnt, const CVector &vecMicPos)
     return GetLocalSoundLevel() - 10.0f * CMaths::Log10(fRange * fRange) - fRange / 100.0f;
 }
 
-CInformFriendsEvent::~CInformFriendsEvent()
-{
-    Flush();
-}
-
 float CEvent::CalcSoundLevelIncrement(float fOrig, float fAdd)
 {
     if (fAdd == 0.0f)
@@ -191,6 +186,11 @@ CInformFriendsEvent::CInformFriendsEvent()
       m_pEvent(NULL),
       m_informTime(-1)
 {
+}
+
+CInformFriendsEvent::~CInformFriendsEvent()
+{
+    Flush();
 }
 
 void CInformFriendsEvent::Flush()
@@ -241,11 +241,6 @@ void CInformFriendsEventQueue::Init()
     Flush();
 }
 
-CInformGroupEvent::~CInformGroupEvent()
-{
-    Flush();
-}
-
 bool CInformFriendsEventQueue::Add(CPed *pPedToInform, CEvent *pEvent)
 {
     int iEmptySlot = -1;
@@ -290,6 +285,11 @@ CInformGroupEvent::CInformGroupEvent()
       m_pEvent(NULL),
       m_informTime(-1)
 {
+}
+
+CInformGroupEvent::~CInformGroupEvent()
+{
+    Flush();
 }
 
 void CInformGroupEvent::Flush()
@@ -408,6 +408,13 @@ void CInformGroupEventQueue::Flush()
         ms_informGroupEvents[i].Flush();
 }
 
+void CInformGroupEventQueue::Process()
+{
+    int i;
+    for (i = 0; i < MAX_QUEUE_SIZE; i++)
+        ms_informGroupEvents[i].Process();
+}
+
 CEventEditableResponse::CEventEditableResponse()
     : CEvent(),
       m_bWitnessedFirstHand(true),
@@ -418,13 +425,6 @@ CEventEditableResponse::CEventEditableResponse()
 
 CEventEditableResponse::~CEventEditableResponse()
 {
-}
-
-void CInformGroupEventQueue::Process()
-{
-    int i;
-    for (i = 0; i < MAX_QUEUE_SIZE; i++)
-        ms_informGroupEvents[i].Process();
 }
 
 void CEventEditableResponse::ComputeResponseTaskType(CPed *pPed, const bool bUseInGroupDecisionMaker)
@@ -747,33 +747,6 @@ CEventVehicleCollision::~CEventVehicleCollision()
         m_pVehicle->CleanUpOldReference((CEntity **)&m_pVehicle);
 }
 
-bool CEventVehicleCollision::TakesPriorityOver(const CEvent &otherEvent) const
-{
-    return true;
-}
-
-CEventPedCollisionWithPed::CEventPedCollisionWithPed(const uint16 nPieceType, const float fImpulseMagnitude,
-                                                     const CPed *pPed, const CVector &vNormal, const CVector &vPos,
-                                                     const int iPedMoveState, const int iOtherPedMoveState)
-    : CEvent(),
-      m_iPieceType(nPieceType),
-      m_fImpulseMagnitude(fImpulseMagnitude),
-      m_pOtherPed((CPed *)pPed),
-      m_vNormal(vNormal),
-      m_vPos(vPos),
-      m_iPedMoveState(iPedMoveState),
-      m_iOtherPedMoveState(iOtherPedMoveState)
-{
-    if (m_pOtherPed)
-        REGREF(m_pOtherPed, (CEntity **)&m_pOtherPed);
-}
-
-CEventPedCollisionWithPed::~CEventPedCollisionWithPed()
-{
-    if (m_pOtherPed)
-        m_pOtherPed->CleanUpOldReference((CEntity **)&m_pOtherPed);
-}
-
 bool CEventVehicleCollision::AffectsPed(CPed *pPed) const
 {
     if (!pPed->IsAlive())
@@ -846,6 +819,33 @@ bool CEventVehicleCollision::AffectsPed(CPed *pPed) const
             return false;
     }
     return true;
+}
+
+bool CEventVehicleCollision::TakesPriorityOver(const CEvent &otherEvent) const
+{
+    return true;
+}
+
+CEventPedCollisionWithPed::CEventPedCollisionWithPed(const uint16 nPieceType, const float fImpulseMagnitude,
+                                                     const CPed *pPed, const CVector &vNormal, const CVector &vPos,
+                                                     const int iPedMoveState, const int iOtherPedMoveState)
+    : CEvent(),
+      m_iPieceType(nPieceType),
+      m_fImpulseMagnitude(fImpulseMagnitude),
+      m_pOtherPed((CPed *)pPed),
+      m_vNormal(vNormal),
+      m_vPos(vPos),
+      m_iPedMoveState(iPedMoveState),
+      m_iOtherPedMoveState(iOtherPedMoveState)
+{
+    if (m_pOtherPed)
+        REGREF(m_pOtherPed, (CEntity **)&m_pOtherPed);
+}
+
+CEventPedCollisionWithPed::~CEventPedCollisionWithPed()
+{
+    if (m_pOtherPed)
+        m_pOtherPed->CleanUpOldReference((CEntity **)&m_pOtherPed);
 }
 
 bool CEventPedCollisionWithPed::TakesPriorityOver(const CEvent &otherEvent) const
@@ -1257,12 +1257,6 @@ void CPedDamageResponseCalculator::ComputeWillKillPed(CPed *pVictim, CPedDamageR
     }
 }
 
-CEventDamage::CEventDamage(const CEventDamage &src)
-    : CEventEditableResponse()
-{
-    From(src);
-}
-
 bool CPedDamageResponseCalculator::ComputeWillForceDeath(CPed *pVictim, CPedDamageResponse &damageResponse)
 {
     bool bWillForceDeath = false;
@@ -1396,6 +1390,12 @@ CEventDamage::~CEventDamage()
 {
     if (m_pInflictor)
         m_pInflictor->CleanUpOldReference(&m_pInflictor);
+}
+
+CEventDamage::CEventDamage(const CEventDamage &src)
+    : CEventEditableResponse()
+{
+    From(src);
 }
 
 CEvent *CEventDamage::CloneEditable() const
@@ -1788,20 +1788,6 @@ void CEventDamage::ComputeHeadShot(bool &bHeadShot) const
     default:
         break;
     }
-}
-
-CEventDeath::CEventDeath(const bool bHasDrowned)
-    : CEvent(),
-      m_bHasDrowned(bHasDrowned)
-{
-    m_iTimeOfDeath = CTimer::GetTimeInMilliseconds();
-}
-
-CEventDeath::CEventDeath(const bool bHasDrowned, const int iTimeOfDeath)
-    : CEvent(),
-      m_bHasDrowned(bHasDrowned),
-      m_iTimeOfDeath(iTimeOfDeath)
-{
 }
 
 void CEventDamage::ComputeDeathAnim(CPed *pPed, bool bAtGenerateEventStage)
@@ -2296,6 +2282,20 @@ void CEventDamage::ComputeDamageAnim(CPed *pPed, bool bAtGenerateEventStage)
     }
 }
 
+CEventDeath::CEventDeath(const bool bHasDrowned)
+    : CEvent(),
+      m_bHasDrowned(bHasDrowned)
+{
+    m_iTimeOfDeath = CTimer::GetTimeInMilliseconds();
+}
+
+CEventDeath::CEventDeath(const bool bHasDrowned, const int iTimeOfDeath)
+    : CEvent(),
+      m_bHasDrowned(bHasDrowned),
+      m_iTimeOfDeath(iTimeOfDeath)
+{
+}
+
 // defined after their use: the PS2 reads them from memory, each an 8-byte .rodata word (0x650C40, 0x650C48)
 const float PLAYERPED_HITBREAK_SHORT = 1500.0f;
 const float PLAYERPED_HITBREAK_LONG = 2500.0f;
@@ -2325,23 +2325,6 @@ CEventDeadPed::~CEventDeadPed()
         m_pDeadPed->CleanUpOldReference((CEntity **)&m_pDeadPed);
 }
 
-CEventGroupEvent::CEventGroupEvent(CPed *pDistressedPed, CEvent *pEvent)
-    : CEvent(),
-      m_pDistressedPed(pDistressedPed),
-      m_pEvent(pEvent)
-{
-    if (m_pDistressedPed)
-        REGREF(m_pDistressedPed, (CEntity **)&m_pDistressedPed);
-}
-
-CEventGroupEvent::~CEventGroupEvent()
-{
-    TIDYREF(m_pDistressedPed, (CEntity **)&m_pDistressedPed);
-    // PS2: tested twice (3e5540)
-    if (m_pEvent)
-        delete m_pEvent;
-}
-
 bool CEventDeadPed::AffectsPed(CPed *pPed) const
 {
     if (!m_pDeadPed)
@@ -2365,6 +2348,23 @@ bool CEventDeadPed::AffectsPed(CPed *pPed) const
             return false;
     }
     return f2 < ms_fNoticeDeadPedRange * ms_fNoticeDeadPedRange;
+}
+
+CEventGroupEvent::CEventGroupEvent(CPed *pDistressedPed, CEvent *pEvent)
+    : CEvent(),
+      m_pDistressedPed(pDistressedPed),
+      m_pEvent(pEvent)
+{
+    if (m_pDistressedPed)
+        REGREF(m_pDistressedPed, (CEntity **)&m_pDistressedPed);
+}
+
+CEventGroupEvent::~CEventGroupEvent()
+{
+    TIDYREF(m_pDistressedPed, (CEntity **)&m_pDistressedPed);
+    // PS2: tested twice (3e5540)
+    if (m_pEvent)
+        delete m_pEvent;
 }
 
 bool CEventGroupEvent::AffectsPed(CPed *pPed) const
@@ -3374,6 +3374,12 @@ bool CEventKnockOffBike::SetPedSafePosition(CPed *pPed)
     return bFoundSafePos;
 }
 
+void CEventKnockOffBike::ReportCriminalEvent(CPed *pPed) const
+{
+    if (IsCriminalEvent() && pPed->GetPedType() == PEDTYPE_COP && m_pDraggingPed && m_pDraggingPed->IsPlayer())
+        FindPlayerWanted()->RegisterCrime(CRIME_SHOOT_COP, pPed->GetPosition(), (u_native)pPed, false);
+}
+
 bool CEventKnockOffBike::IsCriminalEvent() const
 {
     return true;
@@ -3391,12 +3397,6 @@ CEventGunAimedAt::~CEventGunAimedAt()
 {
     if (m_pAggressorPed)
         m_pAggressorPed->CleanUpOldReference((CEntity **)&m_pAggressorPed);
-}
-
-void CEventKnockOffBike::ReportCriminalEvent(CPed *pPed) const
-{
-    if (IsCriminalEvent() && pPed->GetPedType() == PEDTYPE_COP && m_pDraggingPed && m_pDraggingPed->IsPlayer())
-        FindPlayerWanted()->RegisterCrime(CRIME_SHOOT_COP, pPed->GetPosition(), (u_native)pPed, false);
 }
 
 bool CEventGunAimedAt::TakesPriorityOver(const CEvent &otherEvent) const
@@ -4134,35 +4134,6 @@ CEventGunShotWhizzedBy::~CEventGunShotWhizzedBy()
 {
 }
 
-CEventSeenPanickedPed::CEventSeenPanickedPed(CPed *pPanickedPed)
-    : CEventEditableResponse(),
-      m_pPanickedPed(pPanickedPed)
-{
-    if (m_pPanickedPed)
-        REGREF(m_pPanickedPed, (CEntity **)&m_pPanickedPed);
-}
-
-CEventSeenPanickedPed::~CEventSeenPanickedPed()
-{
-    if (m_pPanickedPed)
-        TIDYREF(m_pPanickedPed, (CEntity **)&m_pPanickedPed);
-}
-
-CEventAreaCodes::CEventAreaCodes(CPed *pTargetPed)
-    : CEvent(),
-      m_pTargetPed(pTargetPed)
-{
-    if (m_pTargetPed)
-        REGREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
-}
-
-CEventAreaCodes::~CEventAreaCodes()
-{
-    // tested twice on the PS2: the if, then TIDYREF's own test
-    if (m_pTargetPed)
-        TIDYREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
-}
-
 bool CEventGunShotWhizzedBy::AffectsPed(CPed *pPed) const
 {
     // 0x3EAEC0: a return each
@@ -4220,17 +4191,18 @@ bool CEventSoundQuiet::AffectsPed(CPed *pPed) const
     return true;
 }
 
-bool CEventSoundLoud::AffectsPed(CPed *pPed) const
+CEventSeenPanickedPed::CEventSeenPanickedPed(CPed *pPanickedPed)
+    : CEventEditableResponse(),
+      m_pPanickedPed(pPanickedPed)
 {
-    if (pPed->IsPlayer())
-        return false;
-    if (!pPed->IsAlive())
-        return false;
-    if (!GetSourceEntity())
-        return false;
-    if (GetSoundLevel(NULL, pPed->GetPosition()) < SOUND_LOUD_MIN_LEVEL)
-        return false;
-    return true;
+    if (m_pPanickedPed)
+        REGREF(m_pPanickedPed, (CEntity **)&m_pPanickedPed);
+}
+
+CEventSeenPanickedPed::~CEventSeenPanickedPed()
+{
+    if (m_pPanickedPed)
+        TIDYREF(m_pPanickedPed, (CEntity **)&m_pPanickedPed);
 }
 
 bool CEventSeenPanickedPed::AffectsPed(CPed *pPed) const
@@ -4250,6 +4222,34 @@ bool CEventSeenPanickedPed::AffectsPed(CPed *pPed) const
     vDiff.FromSubtract(pPed->GetPosition(), m_pPanickedPed->GetPosition());
     const float f2 = vDiff.MagnitudeSqr();
     return f2 < PANICKED_PED_RANGE_SQR;
+}
+
+CEventAreaCodes::CEventAreaCodes(CPed *pTargetPed)
+    : CEvent(),
+      m_pTargetPed(pTargetPed)
+{
+    if (m_pTargetPed)
+        REGREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
+}
+
+CEventAreaCodes::~CEventAreaCodes()
+{
+    // tested twice on the PS2: the if, then TIDYREF's own test
+    if (m_pTargetPed)
+        TIDYREF(m_pTargetPed, (CEntity **)&m_pTargetPed);
+}
+
+bool CEventSoundLoud::AffectsPed(CPed *pPed) const
+{
+    if (pPed->IsPlayer())
+        return false;
+    if (!pPed->IsAlive())
+        return false;
+    if (!GetSourceEntity())
+        return false;
+    if (GetSoundLevel(NULL, pPed->GetPosition()) < SOUND_LOUD_MIN_LEVEL)
+        return false;
+    return true;
 }
 
 bool CEventAreaCodes::AffectsPed(CPed *pPed) const

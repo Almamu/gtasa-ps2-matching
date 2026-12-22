@@ -58,7 +58,6 @@
 // vtables name) for speed: those match -O4,p, the file's code -O4
 #pragma optimize_for_size on
 
-bool CPlayerPed::bHasDisplayedPlayerQuitEnterCarHelpText;
 // nothing in the original refers to c0bc14, between playerIdlesAnimBlock and bHasDisplayedPlayerQuitEnterCarHelpText in .bss:
 // a placeholder for what's there. These three are in the reverse of the original's order, as the precompiled
 // header lays out the last defined first
@@ -66,6 +65,8 @@ bool CPlayerPed::bHasDisplayedPlayerQuitEnterCarHelpText;
 bool bUnusedC0BC14;
 // only written, in the constructor
 int playerIdlesAnimBlock;
+
+bool CPlayerPed::bHasDisplayedPlayerQuitEnterCarHelpText;
 
 float TargetAngleCone = 90.0f;
 float WiderTargetAngleCone = 140.0f;

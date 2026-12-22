@@ -89,16 +89,6 @@ CProjectileInfo *CProjectileInfo::GetProjectileInfo(int32 i)
     return &gaProjectileInfo[i];
 }
 
-void CProjectileInfo::RemoveNotAdd(CEntity *pProjOwner, eWeaponType ProjType, CVector vecPosn)
-{
-    if (ProjType == WEAPONTYPE_GRENADE || ProjType == WEAPONTYPE_REMOTE_SATCHEL_CHARGE)
-        CExplosion::AddExplosion(NULL, pProjOwner, EXP_TYPE_GRENADE, vecPosn, 0, true, -1.0f, false);
-    else if (ProjType == WEAPONTYPE_MOLOTOV)
-        CExplosion::AddExplosion(NULL, pProjOwner, EXP_TYPE_MOLOTOV, vecPosn, 0, true, -1.0f, false);
-    else if (ProjType == WEAPONTYPE_ROCKET || ProjType == WEAPONTYPE_ROCKET_HS)
-        CExplosion::AddExplosion(NULL, pProjOwner, EXP_TYPE_ROCKET, vecPosn, 0, true, -1.0f, false);
-}
-
 // The IR optimiser is off here (Magnitude's CMaths::Sqrt), so the throw cases' 0.0f kept in $f22 from the case's start
 // through the heading's atan2f call (the ThrowForce test, fSpeed's 0 and SetTranslate's y and z: 0x130310, 0x1305cc)
 // was a variable (CONTRIBUTING.md, PS2 conventions), the test's left operand (`c.eq.s $f22,$f24`)
@@ -461,6 +451,16 @@ void CProjectileInfo::RemoveProjectile(CProjectileInfo *pProjInfo, CProjectile *
     CWorld::Remove(pProj);
 
     delete pProj;
+}
+
+void CProjectileInfo::RemoveNotAdd(CEntity *pProjOwner, eWeaponType ProjType, CVector vecPosn)
+{
+    if (ProjType == WEAPONTYPE_GRENADE || ProjType == WEAPONTYPE_REMOTE_SATCHEL_CHARGE)
+        CExplosion::AddExplosion(NULL, pProjOwner, EXP_TYPE_GRENADE, vecPosn, 0, true, -1.0f, false);
+    else if (ProjType == WEAPONTYPE_MOLOTOV)
+        CExplosion::AddExplosion(NULL, pProjOwner, EXP_TYPE_MOLOTOV, vecPosn, 0, true, -1.0f, false);
+    else if (ProjType == WEAPONTYPE_ROCKET || ProjType == WEAPONTYPE_ROCKET_HS)
+        CExplosion::AddExplosion(NULL, pProjOwner, EXP_TYPE_ROCKET, vecPosn, 0, true, -1.0f, false);
 }
 
 

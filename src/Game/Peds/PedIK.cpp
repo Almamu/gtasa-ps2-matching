@@ -170,6 +170,27 @@ MoveLimbResult CPedIK::MoveLimb(LimbOrientation &limb, float yaw, float pitch, L
     return rt;
 }
 
+bool CPedIK::PointGunAtPosition(const CVector &pos, float fBlendAmount)
+{
+    float desiredYaw, desiredPitch;
+    float xyMag, xD, yD;
+    CWeaponInfo *pWeaponInfo =
+        CWeaponInfo::GetWeaponInfo(m_pPed->GetWeapon()->GetWeaponType(), m_pPed->GetWeaponSkill());
+
+    CVector vecAimFrom = m_pPed->GetPosition();
+    vecAimFrom += pWeaponInfo->GetAimOffsetX(m_pPed->m_nPedFlags.bIsDucking) * m_pPed->GetMatrix().GetRight();
+    vecAimFrom += pWeaponInfo->GetAimOffsetZ(m_pPed->m_nPedFlags.bIsDucking) * m_pPed->GetMatrix().GetUp();
+
+    desiredYaw = CGeneral::GetRadianAngleBetweenPoints(pos.x, pos.y, vecAimFrom.x, vecAimFrom.y);
+
+    xD = vecAimFrom.x - pos.x;
+    yD = vecAimFrom.y - pos.y;
+    xyMag = CMaths::Sqrt(xD * xD + yD * yD);
+    desiredPitch = CGeneral::GetRadianAngleBetweenPoints(pos.z, xyMag, vecAimFrom.z, 0.0f);
+
+    return PointGunInDirection(desiredYaw, desiredPitch, false, fBlendAmount);
+}
+
 bool CPedIK::PointGunInDirection(float yaw, float pitch, bool bRollPitch, float fBlendAmount)
 {
     bool rt = true;
@@ -253,27 +274,6 @@ void CPedIK::RotateTorso(AnimBlendFrameData *pFrameData, LimbOrientation &torso,
         RtQuatRotate(&iFrame->q, &XaxisIK, RADTODEG(torso.yaw), rwCOMBINEREPLACE);
     RtQuatRotate(&iFrame->q, &ZaxisIK, RADTODEG(torso.pitch), rwCOMBINEPRECONCAT);
     m_pPed->m_nPedFlags.bUpdateMatricesRequired = true;
-}
-
-bool CPedIK::PointGunAtPosition(const CVector &pos, float fBlendAmount)
-{
-    float desiredYaw, desiredPitch;
-    float xyMag, xD, yD;
-    CWeaponInfo *pWeaponInfo =
-        CWeaponInfo::GetWeaponInfo(m_pPed->GetWeapon()->GetWeaponType(), m_pPed->GetWeaponSkill());
-
-    CVector vecAimFrom = m_pPed->GetPosition();
-    vecAimFrom += pWeaponInfo->GetAimOffsetX(m_pPed->m_nPedFlags.bIsDucking) * m_pPed->GetMatrix().GetRight();
-    vecAimFrom += pWeaponInfo->GetAimOffsetZ(m_pPed->m_nPedFlags.bIsDucking) * m_pPed->GetMatrix().GetUp();
-
-    desiredYaw = CGeneral::GetRadianAngleBetweenPoints(pos.x, pos.y, vecAimFrom.x, vecAimFrom.y);
-
-    xD = vecAimFrom.x - pos.x;
-    yD = vecAimFrom.y - pos.y;
-    xyMag = CMaths::Sqrt(xD * xD + yD * yD);
-    desiredPitch = CGeneral::GetRadianAngleBetweenPoints(pos.z, xyMag, vecAimFrom.z, 0.0f);
-
-    return PointGunInDirection(desiredYaw, desiredPitch, false, fBlendAmount);
 }
 
 // libGTASA's DWARF has these as the file's TweakFloat constants (PedIK.cpp:361-364), the same values in the same order.

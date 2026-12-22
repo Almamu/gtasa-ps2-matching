@@ -42,14 +42,6 @@ colModelNodeInfo CPedModelInfo::m_pColNodeInfos[] = {
     {NULL, BONETAG_R_FOOT, PED_SPHERE_LEG_R, -0.18f, 0.0f, 0.0f, 0.16f},
 };
 
-void CPedModelInfo::DeleteRwObject()
-{
-    CClumpModelInfo::DeleteRwObject();
-    if (m_pHitColModel)  // tested on the PS2 (28c834)
-        delete m_pHitColModel;
-    m_pHitColModel = NULL;
-}
-
 RpAtomic *GetAtomicListCB(RpAtomic *pAtomic, void *pData)
 {
     **(RpAtomic ***)pData = pAtomic;
@@ -111,6 +103,25 @@ RwObject *FindHeadRadiusCB(RwObject *object, void *data)
     return NULL;
 }
 
+void CPedModelInfo::SetClump(RpClump *pClump)
+{
+    CClumpModelInfo::SetClump(pClump);
+    SetFrameIds(m_pPedIds);
+    if (m_pHitColModel == NULL)
+        CreateHitColModelSkinned(pClump);
+
+    RpClumpForAllAtomics((RpClump *)m_pRwObject, SetAtomicRendererCB, (void *)CVisibilityPlugins::RenderPedCB);
+
+    RpHAnimHierarchy *pHierarchy = GETANIMHIERARCHYFROMCLUMP(pClump);
+}
+
+void CPedModelInfo::DeleteRwObject()
+{
+    CClumpModelInfo::DeleteRwObject();
+    if (m_pHitColModel)  // tested on the PS2 (28c834)
+        delete m_pHitColModel;
+    m_pHitColModel = NULL;
+}
 void CPedModelInfo::CreateHitColModelSkinned(RpClump *pClump)
 {
     RpHAnimHierarchy *pHierarchy = GetAnimHierarchyFromSkinClump(pClump);
@@ -271,16 +282,4 @@ void CPedModelInfo::IncrementVoice()
     m_NextVoice++;
     if (m_NextVoice > m_LastVoice || m_NextVoice < m_FirstVoice)
         m_NextVoice = m_FirstVoice;
-}
-
-void CPedModelInfo::SetClump(RpClump *pClump)
-{
-    CClumpModelInfo::SetClump(pClump);
-    SetFrameIds(m_pPedIds);
-    if (m_pHitColModel == NULL)
-        CreateHitColModelSkinned(pClump);
-
-    RpClumpForAllAtomics((RpClump *)m_pRwObject, SetAtomicRendererCB, (void *)CVisibilityPlugins::RenderPedCB);
-
-    RpHAnimHierarchy *pHierarchy = GETANIMHIERARCHYFROMCLUMP(pClump);
 }

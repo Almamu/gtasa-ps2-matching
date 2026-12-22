@@ -74,211 +74,6 @@ void CExplosion::ClearAllExplosions()
     }
 }
 
-void CExplosion::Shutdown()
-{
-}
-
-uint8 CExplosion::GetExplosionActiveCounter(UInt8 i)
-{
-    return gaExplosion[i].m_nTriggerExplosionSfx;
-}
-
-void CExplosion::ResetExplosionActiveCounter(UInt8 i)
-{
-    gaExplosion[i].m_nTriggerExplosionSfx = 0;
-}
-
-bool8 CExplosion::DoesExplosionMakeSound(UInt8 i)
-{
-    return gaExplosion[i].m_bMakeSound;
-}
-
-eExplosionType CExplosion::GetExplosionType(UInt8 i)
-{
-    return gaExplosion[i].m_eExplosionType;
-}
-
-CVector &CExplosion::GetExplosionPosition(UInt8 i)
-{
-    return gaExplosion[i].m_vecExplosionPosition;
-}
-
-bool CExplosion::TestForExplosionInArea(Int32 TestExplosionType, float MinX, float MaxX, float MinY, float MaxY,
-                                        float MinZ, float MaxZ)
-{
-    for (int32 i = 0; i < MAX_EXPLOSIONS; i++)
-    {
-        if (gaExplosion[i].m_cExplosionActive)
-        {
-            if (gaExplosion[i].m_eExplosionType == TestExplosionType || TestExplosionType == -1)
-            {
-                if (gaExplosion[i].m_vecExplosionPosition.x >= MinX && gaExplosion[i].m_vecExplosionPosition.x <= MaxX)
-                {
-                    if (gaExplosion[i].m_vecExplosionPosition.y >= MinY &&
-                        gaExplosion[i].m_vecExplosionPosition.y <= MaxY)
-                    {
-                        if (gaExplosion[i].m_vecExplosionPosition.z >= MinZ &&
-                            gaExplosion[i].m_vecExplosionPosition.z <= MaxZ)
-                            return true;
-                    }
-                }
-            }
-        }
-    }
-    return false;
-}
-
-void CExplosion::RemoveAllExplosionsInArea(CVector Centre, float Radius)
-{
-    int32 i;
-    float DistSqr;
-
-    for (i = 0; i < MAX_EXPLOSIONS; i++)
-    {
-        if (gaExplosion[i].m_cExplosionActive)
-        {
-            DistSqr = (Centre.x - gaExplosion[i].m_vecExplosionPosition.x) *
-                          (Centre.x - gaExplosion[i].m_vecExplosionPosition.x) +
-                      (Centre.y - gaExplosion[i].m_vecExplosionPosition.y) *
-                          (Centre.y - gaExplosion[i].m_vecExplosionPosition.y) +
-                      (Centre.z - gaExplosion[i].m_vecExplosionPosition.z) *
-                          (Centre.z - gaExplosion[i].m_vecExplosionPosition.z);
-
-            if (DistSqr < Radius * Radius)
-                gaExplosion[i].m_cExplosionActive = false;
-        }
-    }
-}
-
-
-void CExplosion::Update()
-{
-    // RV: libGTASA declares unused CRGBA dummyColor (DWARF line 1024); declared, it calls PC's out-of-line
-    // CRGBA::CRGBA(r, g, b, a) (7170c0), and PC's code here makes no such call, so PC's source didn't have it. The PS2's
-    // (12f950) clears an unused 4-byte aggregate first, as Metrowerks does an aggregate initialiser, byte by byte
-    RwRGBA dummyColor = {0, 0, 0, 0};
-    for (int32 I = 0; I < MAX_EXPLOSIONS; I++)
-    {
-        CExplosion *pExplosion = &gaExplosion[I];
-
-        if (!pExplosion->m_cExplosionActive)
-            continue;
-
-        if (pExplosion->m_ActivationTime)
-        {
-            if (CTimer::GetTimeInMilliseconds() > pExplosion->m_ActivationTime)
-            {
-                pExplosion->m_ActivationTime = 0;
-                if (pExplosion->m_fExplosionForce)
-                    CWorld::TriggerExplosion(pExplosion->m_vecExplosionPosition, pExplosion->m_fExplosionRadius,
-                                             pExplosion->m_fExplosionForce, pExplosion->m_pExplodingEntity,
-                                             pExplosion->m_pEntExplosionOwner,
-                                             pExplosion->m_eExplosionType == EXP_TYPE_ROCKET ||
-                                                 pExplosion->m_eExplosionType == EXP_TYPE_CAR_QUICK ||
-                                                 pExplosion->m_eExplosionType == EXP_TYPE_MINE ||
-                                                 pExplosion->m_eExplosionType == EXP_TYPE_OBJECT ||
-                                                 pExplosion->m_eExplosionType == EXP_TYPE_TANK_GRENADE,
-                                             pExplosion->m_DamagePercentage);
-            }
-            continue;
-        }
-
-        float fRad = pExplosion->m_fExplosionPropagationRate * CTimer::GetTimeStep();
-        pExplosion->m_fExplosionRadius += fRad;
-        CVector Temp = pExplosion->m_vecExplosionPosition;
-        int32 nTimeLeft = pExplosion->m_TimeExpires - CTimer::GetTimeInMilliseconds();
-
-        switch (pExplosion->m_eExplosionType)
-        {
-        case EXP_TYPE_CAR:
-        case EXP_TYPE_CAR_QUICK:
-        case EXP_TYPE_BOAT:
-            if (pExplosion->m_pExplodingEntity && (CGeneral::GetRandomNumber() & 31) == 0)
-            {
-                CVector RandomOffset(CGeneral::GetRandomNumberInRange(-0.5f, 0.5f),
-                                     CGeneral::GetRandomNumberInRange(-0.5f, 0.5f), 0.0f);
-                RandomOffset.Normalise();
-                RandomOffset *= CGeneral::GetRandomNumberInRange(1.0f, 2.0f);
-                RandomOffset += pExplosion->m_pExplodingEntity->GetPosition();
-                RandomOffset.z += 2.0f;
-                CCreepingFire::TryToStartFireAtCoors(RandomOffset, 0, true, false, FIRE_SPREAD_MAX_DOWN_DIST);
-            }
-            if (CTimer::m_FrameCounter & 1)
-                CPointLights::AddLight(CPointLights::PLTYPE_POINTLIGHT, Temp, CVector(0.0f, 0.0f, 0.0f), 15.0f, 1.0f,
-                                       0.7f, 0.5f, CPointLights::FOGEFF_OFF, true, NULL);
-            break;
-        case EXP_TYPE_GRENADE:
-        case EXP_TYPE_ROCKET:
-        case EXP_TYPE_ROCKET_WEAK:
-        case EXP_TYPE_HELI:
-        case EXP_TYPE_MINE:
-        case EXP_TYPE_OBJECT:
-            if (CTimer::m_FrameCounter & 1)
-                CPointLights::AddLight(CPointLights::PLTYPE_POINTLIGHT, Temp, CVector(0.0f, 0.0f, 0.0f), 20.0f, 1.0f,
-                                       1.0f, 0.5f, CPointLights::FOGEFF_OFF, true, NULL);
-            if (pExplosion->m_eExplosionType == EXP_TYPE_HELI && CGeneral::GetRandomNumberInRange(0, 100) < 5 &&
-                pExplosion->m_pExplodingEntity)
-                AddExplosion(pExplosion->m_pExplodingEntity, pExplosion->m_pEntExplosionOwner, EXP_TYPE_ROCKET,
-                             pExplosion->m_pExplodingEntity->GetPosition(), 0, true, -1.0f, false);
-            break;
-        case EXP_TYPE_MOLOTOV:
-        {
-            const CVector center;
-            CVector pos = pExplosion->m_vecExplosionPosition;
-            CWorld::SetPedsOnFire(pos.x, pos.y, pos.z, 6.0f, pExplosion->m_pEntExplosionOwner);
-            CWorld::SetCarsOnFire(pos.x, pos.y, pos.z, 6.0f, pExplosion->m_pEntExplosionOwner);
-            CWorld::SetWorldOnFire(pos.x, pos.y, pos.z, 0.1f, pExplosion->m_pEntExplosionOwner);
-
-            // m_cExplosionActive counts the explosion's updates: 1 is its first
-            if (pExplosion->m_cExplosionActive < 10 && pExplosion->m_cExplosionActive == 1)
-            {
-                CColPoint TestColPoint;
-                CEntity *TestEntity;
-                CVector PartCoors = pExplosion->m_vecExplosionPosition;
-                PartCoors.z += 5.0f;
-                if (CWorld::ProcessVerticalLine(PartCoors, -1000.0f, TestColPoint, TestEntity, true, false, false,
-                                                false, true, false, NULL))
-                    pExplosion->m_fGroundZ = TestColPoint.GetPosition().z;
-                else
-                    pExplosion->m_fGroundZ = pExplosion->m_vecExplosionPosition.z;
-            }
-            break;
-        }
-        case EXP_TYPE_TANK_GRENADE:  // listed on the PS2 (its table has 13 entries)
-        case EXP_TYPE_SMALL:
-        case EXP_TYPE_TINY:
-            break;
-        }
-
-        if (nTimeLeft > 0)
-            pExplosion->m_cExplosionActive++;
-        else
-            pExplosion->m_cExplosionActive = 0;
-
-        // the PS2's counts frames (a byte) and moves the jets on by 1.8 of their speed a frame (0x12FF00)
-        pExplosion->m_fuelTime++;
-
-        // vehicle explosions throw up to three jets of burning fuel for their first 6 frames (AddExplosion picks them)
-        if ((pExplosion->m_eExplosionType == EXP_TYPE_CAR || pExplosion->m_eExplosionType == EXP_TYPE_CAR_QUICK ||
-             pExplosion->m_eExplosionType == EXP_TYPE_BOAT || pExplosion->m_eExplosionType == EXP_TYPE_HELI) &&
-            pExplosion->m_fuelTime < 6)
-        {
-            for (int32 i = 0; i < NUM_EXPLOSION_FUEL_JETS; i++)
-            {
-                if (pExplosion->m_fuelOffsetDist[i] > 0.0f)
-                {
-                    pExplosion->m_fuelOffsetDist[i] += 1.8f * pExplosion->m_fuelSpeed[i];
-                    CVector pos = pExplosion->m_vecExplosionPosition;
-                    pos += pExplosion->m_fuelDir[i] * pExplosion->m_fuelOffsetDist[i];
-                    FxSystem_c *pFxSys = g_fxMan.CreateFxSystem("explosion_fuel_car", &pos, NULL, false);
-                    if (pFxSys)
-                        pFxSys->PlayAndKill();
-                }
-            }
-        }
-    }
-}
-
 bool CExplosion::AddExplosion(CEntity *pExplodingEntity, CEntity *pEntExplosionOwner, eExplosionType ExplosionType,
                               CVector vecExplosionPosition, uint32 ActivationDelay, bool8 bMakeSound, float fCamShake,
                               bool8 noDamage)
@@ -802,4 +597,208 @@ bool CExplosion::AddExplosion(CEntity *pExplodingEntity, CEntity *pEntExplosionO
 
     pExplosion->m_cExplosionActive = 0;
     return false;
+}
+
+void CExplosion::Update()
+{
+    // RV: libGTASA declares unused CRGBA dummyColor (DWARF line 1024); declared, it calls PC's out-of-line
+    // CRGBA::CRGBA(r, g, b, a) (7170c0), and PC's code here makes no such call, so PC's source didn't have it. The PS2's
+    // (12f950) clears an unused 4-byte aggregate first, as Metrowerks does an aggregate initialiser, byte by byte
+    RwRGBA dummyColor = {0, 0, 0, 0};
+    for (int32 I = 0; I < MAX_EXPLOSIONS; I++)
+    {
+        CExplosion *pExplosion = &gaExplosion[I];
+
+        if (!pExplosion->m_cExplosionActive)
+            continue;
+
+        if (pExplosion->m_ActivationTime)
+        {
+            if (CTimer::GetTimeInMilliseconds() > pExplosion->m_ActivationTime)
+            {
+                pExplosion->m_ActivationTime = 0;
+                if (pExplosion->m_fExplosionForce)
+                    CWorld::TriggerExplosion(pExplosion->m_vecExplosionPosition, pExplosion->m_fExplosionRadius,
+                                             pExplosion->m_fExplosionForce, pExplosion->m_pExplodingEntity,
+                                             pExplosion->m_pEntExplosionOwner,
+                                             pExplosion->m_eExplosionType == EXP_TYPE_ROCKET ||
+                                                 pExplosion->m_eExplosionType == EXP_TYPE_CAR_QUICK ||
+                                                 pExplosion->m_eExplosionType == EXP_TYPE_MINE ||
+                                                 pExplosion->m_eExplosionType == EXP_TYPE_OBJECT ||
+                                                 pExplosion->m_eExplosionType == EXP_TYPE_TANK_GRENADE,
+                                             pExplosion->m_DamagePercentage);
+            }
+            continue;
+        }
+
+        float fRad = pExplosion->m_fExplosionPropagationRate * CTimer::GetTimeStep();
+        pExplosion->m_fExplosionRadius += fRad;
+        CVector Temp = pExplosion->m_vecExplosionPosition;
+        int32 nTimeLeft = pExplosion->m_TimeExpires - CTimer::GetTimeInMilliseconds();
+
+        switch (pExplosion->m_eExplosionType)
+        {
+        case EXP_TYPE_CAR:
+        case EXP_TYPE_CAR_QUICK:
+        case EXP_TYPE_BOAT:
+            if (pExplosion->m_pExplodingEntity && (CGeneral::GetRandomNumber() & 31) == 0)
+            {
+                CVector RandomOffset(CGeneral::GetRandomNumberInRange(-0.5f, 0.5f),
+                                     CGeneral::GetRandomNumberInRange(-0.5f, 0.5f), 0.0f);
+                RandomOffset.Normalise();
+                RandomOffset *= CGeneral::GetRandomNumberInRange(1.0f, 2.0f);
+                RandomOffset += pExplosion->m_pExplodingEntity->GetPosition();
+                RandomOffset.z += 2.0f;
+                CCreepingFire::TryToStartFireAtCoors(RandomOffset, 0, true, false, FIRE_SPREAD_MAX_DOWN_DIST);
+            }
+            if (CTimer::m_FrameCounter & 1)
+                CPointLights::AddLight(CPointLights::PLTYPE_POINTLIGHT, Temp, CVector(0.0f, 0.0f, 0.0f), 15.0f, 1.0f,
+                                       0.7f, 0.5f, CPointLights::FOGEFF_OFF, true, NULL);
+            break;
+        case EXP_TYPE_GRENADE:
+        case EXP_TYPE_ROCKET:
+        case EXP_TYPE_ROCKET_WEAK:
+        case EXP_TYPE_HELI:
+        case EXP_TYPE_MINE:
+        case EXP_TYPE_OBJECT:
+            if (CTimer::m_FrameCounter & 1)
+                CPointLights::AddLight(CPointLights::PLTYPE_POINTLIGHT, Temp, CVector(0.0f, 0.0f, 0.0f), 20.0f, 1.0f,
+                                       1.0f, 0.5f, CPointLights::FOGEFF_OFF, true, NULL);
+            if (pExplosion->m_eExplosionType == EXP_TYPE_HELI && CGeneral::GetRandomNumberInRange(0, 100) < 5 &&
+                pExplosion->m_pExplodingEntity)
+                AddExplosion(pExplosion->m_pExplodingEntity, pExplosion->m_pEntExplosionOwner, EXP_TYPE_ROCKET,
+                             pExplosion->m_pExplodingEntity->GetPosition(), 0, true, -1.0f, false);
+            break;
+        case EXP_TYPE_MOLOTOV:
+        {
+            const CVector center;
+            CVector pos = pExplosion->m_vecExplosionPosition;
+            CWorld::SetPedsOnFire(pos.x, pos.y, pos.z, 6.0f, pExplosion->m_pEntExplosionOwner);
+            CWorld::SetCarsOnFire(pos.x, pos.y, pos.z, 6.0f, pExplosion->m_pEntExplosionOwner);
+            CWorld::SetWorldOnFire(pos.x, pos.y, pos.z, 0.1f, pExplosion->m_pEntExplosionOwner);
+
+            // m_cExplosionActive counts the explosion's updates: 1 is its first
+            if (pExplosion->m_cExplosionActive < 10 && pExplosion->m_cExplosionActive == 1)
+            {
+                CColPoint TestColPoint;
+                CEntity *TestEntity;
+                CVector PartCoors = pExplosion->m_vecExplosionPosition;
+                PartCoors.z += 5.0f;
+                if (CWorld::ProcessVerticalLine(PartCoors, -1000.0f, TestColPoint, TestEntity, true, false, false,
+                                                false, true, false, NULL))
+                    pExplosion->m_fGroundZ = TestColPoint.GetPosition().z;
+                else
+                    pExplosion->m_fGroundZ = pExplosion->m_vecExplosionPosition.z;
+            }
+            break;
+        }
+        case EXP_TYPE_TANK_GRENADE:  // listed on the PS2 (its table has 13 entries)
+        case EXP_TYPE_SMALL:
+        case EXP_TYPE_TINY:
+            break;
+        }
+
+        if (nTimeLeft > 0)
+            pExplosion->m_cExplosionActive++;
+        else
+            pExplosion->m_cExplosionActive = 0;
+
+        // the PS2's counts frames (a byte) and moves the jets on by 1.8 of their speed a frame (0x12FF00)
+        pExplosion->m_fuelTime++;
+
+        // vehicle explosions throw up to three jets of burning fuel for their first 6 frames (AddExplosion picks them)
+        if ((pExplosion->m_eExplosionType == EXP_TYPE_CAR || pExplosion->m_eExplosionType == EXP_TYPE_CAR_QUICK ||
+             pExplosion->m_eExplosionType == EXP_TYPE_BOAT || pExplosion->m_eExplosionType == EXP_TYPE_HELI) &&
+            pExplosion->m_fuelTime < 6)
+        {
+            for (int32 i = 0; i < NUM_EXPLOSION_FUEL_JETS; i++)
+            {
+                if (pExplosion->m_fuelOffsetDist[i] > 0.0f)
+                {
+                    pExplosion->m_fuelOffsetDist[i] += 1.8f * pExplosion->m_fuelSpeed[i];
+                    CVector pos = pExplosion->m_vecExplosionPosition;
+                    pos += pExplosion->m_fuelDir[i] * pExplosion->m_fuelOffsetDist[i];
+                    FxSystem_c *pFxSys = g_fxMan.CreateFxSystem("explosion_fuel_car", &pos, NULL, false);
+                    if (pFxSys)
+                        pFxSys->PlayAndKill();
+                }
+            }
+        }
+    }
+}
+
+void CExplosion::Shutdown()
+{
+}
+
+uint8 CExplosion::GetExplosionActiveCounter(UInt8 i)
+{
+    return gaExplosion[i].m_nTriggerExplosionSfx;
+}
+
+void CExplosion::ResetExplosionActiveCounter(UInt8 i)
+{
+    gaExplosion[i].m_nTriggerExplosionSfx = 0;
+}
+
+bool8 CExplosion::DoesExplosionMakeSound(UInt8 i)
+{
+    return gaExplosion[i].m_bMakeSound;
+}
+
+eExplosionType CExplosion::GetExplosionType(UInt8 i)
+{
+    return gaExplosion[i].m_eExplosionType;
+}
+
+CVector &CExplosion::GetExplosionPosition(UInt8 i)
+{
+    return gaExplosion[i].m_vecExplosionPosition;
+}
+
+bool CExplosion::TestForExplosionInArea(Int32 TestExplosionType, float MinX, float MaxX, float MinY, float MaxY,
+                                        float MinZ, float MaxZ)
+{
+    for (int32 i = 0; i < MAX_EXPLOSIONS; i++)
+    {
+        if (gaExplosion[i].m_cExplosionActive)
+        {
+            if (gaExplosion[i].m_eExplosionType == TestExplosionType || TestExplosionType == -1)
+            {
+                if (gaExplosion[i].m_vecExplosionPosition.x >= MinX && gaExplosion[i].m_vecExplosionPosition.x <= MaxX)
+                {
+                    if (gaExplosion[i].m_vecExplosionPosition.y >= MinY &&
+                        gaExplosion[i].m_vecExplosionPosition.y <= MaxY)
+                    {
+                        if (gaExplosion[i].m_vecExplosionPosition.z >= MinZ &&
+                            gaExplosion[i].m_vecExplosionPosition.z <= MaxZ)
+                            return true;
+                    }
+                }
+            }
+        }
+    }
+    return false;
+}
+
+void CExplosion::RemoveAllExplosionsInArea(CVector Centre, float Radius)
+{
+    int32 i;
+    float DistSqr;
+
+    for (i = 0; i < MAX_EXPLOSIONS; i++)
+    {
+        if (gaExplosion[i].m_cExplosionActive)
+        {
+            DistSqr = (Centre.x - gaExplosion[i].m_vecExplosionPosition.x) *
+                          (Centre.x - gaExplosion[i].m_vecExplosionPosition.x) +
+                      (Centre.y - gaExplosion[i].m_vecExplosionPosition.y) *
+                          (Centre.y - gaExplosion[i].m_vecExplosionPosition.y) +
+                      (Centre.z - gaExplosion[i].m_vecExplosionPosition.z) *
+                          (Centre.z - gaExplosion[i].m_vecExplosionPosition.z);
+
+            if (DistSqr < Radius * Radius)
+                gaExplosion[i].m_cExplosionActive = false;
+        }
+    }
 }

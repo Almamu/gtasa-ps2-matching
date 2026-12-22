@@ -1557,24 +1557,6 @@ CTask *CTaskGangHassleVehicle::CreateNextSubTask(CPed *pPed)
                                            GANG_HASSLE_VEHICLE_GIVE_UP_DIST, true);
 }
 
-float CTaskGangHassleVehicle::GetTargetHeading(CPed *pPed)
-{
-    CVector forward = m_pVehicle->GetMatrix().GetForward();
-    CVector right = m_pVehicle->GetMatrix().GetRight();
-    CVector dir;
-    if (m_posId == HASSLE_POS_LEFT_FRONT || m_posId == HASSLE_POS_LEFT_REAR)
-        dir = right;
-    else if (m_posId == HASSLE_POS_RIGHT_FRONT || m_posId == HASSLE_POS_RIGHT_REAR)
-        dir = -right;
-    else if (m_posId == HASSLE_POS_BEHIND)
-        dir = forward;
-    else if (m_posId == HASSLE_POS_IN_FRONT)
-        dir = -forward;
-    float heading = CGeneral::GetRadianAngleBetweenPoints(dir.x, dir.y, 0.0f, 0.0f);
-    heading = CGeneral::LimitRadianAngle(heading);
-    return heading;
-}
-
 CTask *CTaskGangHassleVehicle::CreateFirstSubTask(CPed *pPed)
 {
     if (!m_pVehicle)
@@ -1846,6 +1828,24 @@ CTask *CTaskGangHassleVehicle::ControlSubTask(CPed *pPed)
     }
 
     return m_pSubTask;
+}
+
+float CTaskGangHassleVehicle::GetTargetHeading(CPed *pPed)
+{
+    CVector forward = m_pVehicle->GetMatrix().GetForward();
+    CVector right = m_pVehicle->GetMatrix().GetRight();
+    CVector dir;
+    if (m_posId == HASSLE_POS_LEFT_FRONT || m_posId == HASSLE_POS_LEFT_REAR)
+        dir = right;
+    else if (m_posId == HASSLE_POS_RIGHT_FRONT || m_posId == HASSLE_POS_RIGHT_REAR)
+        dir = -right;
+    else if (m_posId == HASSLE_POS_BEHIND)
+        dir = forward;
+    else if (m_posId == HASSLE_POS_IN_FRONT)
+        dir = -forward;
+    float heading = CGeneral::GetRadianAngleBetweenPoints(dir.x, dir.y, 0.0f, 0.0f);
+    heading = CGeneral::LimitRadianAngle(heading);
+    return heading;
 }
 
 // The hassle slots round the vehicle (m_posId): 0 left front, 1 right front, 2 left rear, 3 right rear, 4 behind,
@@ -2950,61 +2950,6 @@ void CTaskComplexProstituteSolicit::GetRidOfPlayerProstitute()
     }
 }
 
-CTask *CTaskComplexProstituteSolicit::CreateSubTask(const int iSubTaskType, CPed *pPed)
-{
-    CTask *pNewSubTask = NULL;
-    switch (iSubTaskType)
-    {
-    case CTaskTypes::TASK_COMPLEX_LEAVE_CAR:
-        pNewSubTask = new CTaskComplexLeaveCar(m_pPunterPed->m_pMyVehicle, 0, 0, true, false);
-        break;
-    case CTaskTypes::TASK_COMPLEX_SEEK_ENTITY:
-    {
-        CMatrix mInvVehicleMat;
-        Invert(m_pPunterPed->m_pMyVehicle->GetMatrix(), mInvVehicleMat);
-        CVector vWorldPosLF = CCarEnterExit::GetPositionToOpenCarDoor(*m_pPunterPed->m_pMyVehicle, CAR_DOOR_LF);
-        CVector vWorldPosRF = CCarEnterExit::GetPositionToOpenCarDoor(*m_pPunterPed->m_pMyVehicle, CAR_DOOR_RF);
-        CVector vDiffLF = pPed->GetPosition() - vWorldPosLF;
-        CVector vDiffRF = pPed->GetPosition() - vWorldPosRF;
-        CVector vOffsetVec;
-        if (vDiffLF.MagnitudeSqr() < vDiffRF.MagnitudeSqr())
-            vOffsetVec = mInvVehicleMat * vWorldPosLF;
-        else
-            vOffsetVec = mInvVehicleMat * vWorldPosRF;
-        // the template's own time and period on the PS2 (0x4E8410)
-        pNewSubTask = new TTaskComplexSeekEntityXYOffset(
-            m_pPunterPed->m_pMyVehicle, TTaskComplexSeekEntityXYOffset::ms_iMaxSeekTime,
-            TTaskComplexSeekEntityXYOffset::ms_iPeriod, TTaskComplexSeekEntityXYOffset::ms_fTargetRadius,
-            TTaskComplexSeekEntityXYOffset::ms_fSlowDownDistance,
-            TTaskComplexSeekEntityXYOffset::ms_fFollowNodeThresholdHeightChange, false, false);
-        CEntitySeekPosCalculatorXYOffset seekPosCalculator(vOffsetVec);
-        ((TTaskComplexSeekEntityXYOffset *)pNewSubTask)->SetEntitySeekPosCalculator(seekPosCalculator);
-        break;
-    }
-    case CTaskTypes::TASK_COMPLEX_TURN_TO_FACE_ENTITY:
-        pNewSubTask =
-            new CTaskComplexTurnToFaceEntityOrCoord(m_pPunterPed, CTaskSimpleAchieveHeading::ms_fHeadingChangeRateFrac,
-                                                    CTaskSimpleAchieveHeading::ms_fHeadingTolerance);
-        break;
-    case CTaskTypes::TASK_SIMPLE_STAND_STILL:
-        pNewSubTask = new CTaskSimpleStandStill(PROSTITUTE_ANSWER_WAIT_TIME, false, false, 8.0f);
-        break;
-    case CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_PASSENGER:
-        pNewSubTask = new CTaskComplexEnterCarAsPassenger(m_pPunterPed->m_pMyVehicle, CAR_DOOR_RF, false);
-        break;
-    case CTaskTypes::TASK_COMPLEX_CAR_DRIVE:
-        m_bWaitingToStopInSecludedSpot = true;
-        m_bHavingSex = false;
-        pNewSubTask = new CTaskComplexCarDrive(m_pPunterPed->m_pMyVehicle);
-        break;
-    // the PS2 has a finished case, compared first (0x4E81D4)
-    case CTaskTypes::TASK_FINISHED:
-        pNewSubTask = NULL;
-        break;
-    }
-    return pNewSubTask;
-}
-
 CTask *CTaskComplexProstituteSolicit::CreateFirstSubTask(CPed *pPed)
 {
     if (!IsTaskValid(pPed, m_pPunterPed))
@@ -3391,4 +3336,59 @@ CTask *CTaskComplexProstituteSolicit::ControlSubTask(CPed *pPed)
     }
 
     return m_pSubTask;
+}
+
+CTask *CTaskComplexProstituteSolicit::CreateSubTask(const int iSubTaskType, CPed *pPed)
+{
+    CTask *pNewSubTask = NULL;
+    switch (iSubTaskType)
+    {
+    case CTaskTypes::TASK_COMPLEX_LEAVE_CAR:
+        pNewSubTask = new CTaskComplexLeaveCar(m_pPunterPed->m_pMyVehicle, 0, 0, true, false);
+        break;
+    case CTaskTypes::TASK_COMPLEX_SEEK_ENTITY:
+    {
+        CMatrix mInvVehicleMat;
+        Invert(m_pPunterPed->m_pMyVehicle->GetMatrix(), mInvVehicleMat);
+        CVector vWorldPosLF = CCarEnterExit::GetPositionToOpenCarDoor(*m_pPunterPed->m_pMyVehicle, CAR_DOOR_LF);
+        CVector vWorldPosRF = CCarEnterExit::GetPositionToOpenCarDoor(*m_pPunterPed->m_pMyVehicle, CAR_DOOR_RF);
+        CVector vDiffLF = pPed->GetPosition() - vWorldPosLF;
+        CVector vDiffRF = pPed->GetPosition() - vWorldPosRF;
+        CVector vOffsetVec;
+        if (vDiffLF.MagnitudeSqr() < vDiffRF.MagnitudeSqr())
+            vOffsetVec = mInvVehicleMat * vWorldPosLF;
+        else
+            vOffsetVec = mInvVehicleMat * vWorldPosRF;
+        // the template's own time and period on the PS2 (0x4E8410)
+        pNewSubTask = new TTaskComplexSeekEntityXYOffset(
+            m_pPunterPed->m_pMyVehicle, TTaskComplexSeekEntityXYOffset::ms_iMaxSeekTime,
+            TTaskComplexSeekEntityXYOffset::ms_iPeriod, TTaskComplexSeekEntityXYOffset::ms_fTargetRadius,
+            TTaskComplexSeekEntityXYOffset::ms_fSlowDownDistance,
+            TTaskComplexSeekEntityXYOffset::ms_fFollowNodeThresholdHeightChange, false, false);
+        CEntitySeekPosCalculatorXYOffset seekPosCalculator(vOffsetVec);
+        ((TTaskComplexSeekEntityXYOffset *)pNewSubTask)->SetEntitySeekPosCalculator(seekPosCalculator);
+        break;
+    }
+    case CTaskTypes::TASK_COMPLEX_TURN_TO_FACE_ENTITY:
+        pNewSubTask =
+            new CTaskComplexTurnToFaceEntityOrCoord(m_pPunterPed, CTaskSimpleAchieveHeading::ms_fHeadingChangeRateFrac,
+                                                    CTaskSimpleAchieveHeading::ms_fHeadingTolerance);
+        break;
+    case CTaskTypes::TASK_SIMPLE_STAND_STILL:
+        pNewSubTask = new CTaskSimpleStandStill(PROSTITUTE_ANSWER_WAIT_TIME, false, false, 8.0f);
+        break;
+    case CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_PASSENGER:
+        pNewSubTask = new CTaskComplexEnterCarAsPassenger(m_pPunterPed->m_pMyVehicle, CAR_DOOR_RF, false);
+        break;
+    case CTaskTypes::TASK_COMPLEX_CAR_DRIVE:
+        m_bWaitingToStopInSecludedSpot = true;
+        m_bHavingSex = false;
+        pNewSubTask = new CTaskComplexCarDrive(m_pPunterPed->m_pMyVehicle);
+        break;
+    // the PS2 has a finished case, compared first (0x4E81D4)
+    case CTaskTypes::TASK_FINISHED:
+        pNewSubTask = NULL;
+        break;
+    }
+    return pNewSubTask;
 }

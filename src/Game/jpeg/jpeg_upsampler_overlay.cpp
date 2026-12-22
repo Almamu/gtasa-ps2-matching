@@ -59,27 +59,6 @@ extern "C" void noop_upsample(j_decompress_ptr, jpeg_component_info *, JSAMPARRA
     *output = NULL;
 }
 
-extern "C" void h2v1_upsample(j_decompress_ptr cinfo, jpeg_component_info *, JSAMPARRAY input, JSAMPARRAY *output)
-{
-    JSAMPARRAY buffer = *output;
-    JSAMPROW in;
-    JSAMPROW out;
-    JSAMPROW end;
-    int row;
-    for (row = 0; row < cinfo->max_v_samp_factor; ++row)
-    {
-        in = input[row];
-        out = buffer[row];
-        end = out + cinfo->output_width;
-        while (out < end)
-        {
-            JSAMPLE value = *in++;
-            *out++ = value;
-            *out++ = value;
-        }
-    }
-}
-
 extern "C" void jcopy_sample_rows(JSAMPARRAY, int, JSAMPARRAY, int, int, JDIMENSION);
 extern "C" long long jround_up(long long, long long);
 
@@ -112,6 +91,27 @@ extern "C" void int_upsample(j_decompress_ptr cinfo, jpeg_component_info *compon
             jcopy_sample_rows(buffer, out_row, buffer, out_row + 1, v - 1, cinfo->output_width);
         ++in_row;
         out_row += v;
+    }
+}
+
+extern "C" void h2v1_upsample(j_decompress_ptr cinfo, jpeg_component_info *, JSAMPARRAY input, JSAMPARRAY *output)
+{
+    JSAMPARRAY buffer = *output;
+    JSAMPROW in;
+    JSAMPROW out;
+    JSAMPROW end;
+    int row;
+    for (row = 0; row < cinfo->max_v_samp_factor; ++row)
+    {
+        in = input[row];
+        out = buffer[row];
+        end = out + cinfo->output_width;
+        while (out < end)
+        {
+            JSAMPLE value = *in++;
+            *out++ = value;
+            *out++ = value;
+        }
     }
 }
 

@@ -66,24 +66,27 @@ static CLoopTimer loopTimer;
 // in the order they're met, and the original has it ahead of ms_colModelCache (965600)
 CLinkList<CCollisionData *> CCollision::ms_colModelCache;
 static bool gbTryDoubleSidedCollision;
-// libGTASA's (Collision.cpp:7620; Android's :2851), which Camera.cpp's CCam::Process_FollowCar_SA sets. Its zero
-// initialiser puts it after the plain globals and gbTryDoubleSidedCollision, at 9655e5, where the original's .bss has
-// it (class K, PC #3296)
-bool gTopSphereCastTest = false;
 // real name unknown: nothing in the original refers to 9655e0-9655e3, between gNumEntitiesSetInvisible and
 // gbTryDoubleSidedCollision (was the end of unk_9655dc)
 int32 collisionUnreferencedWord;
-int32 gNumEntitiesSetInvisible;
-int32 gNumColCacheEntries;
 eLevelName CCollision::ms_collisionInMemory;
 uint32 CCollision::ms_iProcessLineNumCrossings;
 CColCacheEntry *gpColCache;
 CColCacheEntry *gpColCache2;
+
+int32 gNumColCacheEntries;
+
+int32 gNumEntitiesSetInvisible;
 CEntity *gpMadeInvisibleEntities[MAX_MADE_INVISIBLE_ENTITIES];
 int32 gnLeft;
 int32 gnBottom;
 int32 gnRight;
 int32 gnTop;
+
+// libGTASA's (Collision.cpp:7620; Android's :2851), which Camera.cpp's CCam::Process_FollowCar_SA sets. Its zero
+// initialiser puts it after the plain globals and gbTryDoubleSidedCollision, at 9655e5, where the original's .bss has
+// it (class K, PC #3296)
+bool gTopSphereCastTest = false;
 
 // libGTASA's (Collision.cpp:368-370; Android's :68-70): nothing on PC reads them, and the original's .data has them
 // ahead of gLimitPrecisionOfBinarySearch (8a5b0c)
@@ -1151,79 +1154,6 @@ bool CCollision::Test2DLineAgainst2DLine(float Start1X, float Start1Y, float Del
     return true;
 }
 
-// The PS2's (123550): the colpoint's position and normal transformed by VU0, the wheel offset worked out on the
-// transformed position's own x and y
-bool ProcessDiscCollision(CColPoint &tempTriCol, const CMatrix &matBA, const CColDisk &disk, CColPoint &colPoint,
-                          bool &lineCollision, float &lineRatio, CColPoint &lineColPoint)
-{
-    CVuVector vecTempColPt, vecTempColNorm;
-    bool bCollided = false;
-    float fWheelOffsetCalc;
-
-    // VU0 transforms of the colpoint's quadwords (123568)
-    {
-        CVuVector *pOut = &vecTempColPt;
-        const CVector *pIn = &tempTriCol.GetPosition();
-        const CMatrix *pM = &matBA;
-        asm volatile
-        {
-            lqc2 vf1, 0(pIn)
-            lqc2 vf2, 0(pM)
-            lqc2 vf3, 0x10(pM)
-            lqc2 vf4, 0x20(pM)
-            lqc2 vf5, 0x30(pM)
-            vmulax.xyz ACC, vf2, vf1x
-            vmadday.xyz ACC, vf3, vf1y
-            vmaddaz.xyz ACC, vf4, vf1z
-            vmaddw.xyz vf6, vf5, vf0w
-            sqc2 vf6, 0(pOut)
-        }
-    }
-    {
-        const CVector *pIn = &tempTriCol.GetNormal();
-        CVuVector *pOut = &vecTempColNorm;
-        const CMatrix *pM = &matBA;
-        asm volatile
-        {
-            lqc2 vf1, 0(pIn)
-            lqc2 vf2, 0(pM)
-            lqc2 vf3, 0x10(pM)
-            lqc2 vf4, 0x20(pM)
-            vmulax.xyz ACC, vf2, vf1x
-            vmadday.xyz ACC, vf3, vf1y
-            vmaddz.xyz vf6, vf4, vf1z
-            sqc2 vf6, 0(pOut)
-        }
-    }
-
-    if (CMaths::Abs(DotProduct((CVector &)vecTempColNorm, disk.m_vecThickness)) < DISK_NORM_DOTPROD_LIM &&
-        CMaths::Abs(DotProduct((CVector &)vecTempColPt - disk.m_vecCentre, disk.m_vecThickness)) < disk.m_fThickness)
-    {
-        vecTempColPt.y -= disk.m_vecCentre.y;
-        vecTempColPt.x -= disk.m_vecCentre.x;
-        fWheelOffsetCalc = disk.m_fRadius * disk.m_fRadius - vecTempColPt.y * vecTempColPt.y -
-                           vecTempColPt.x * vecTempColPt.x;
-        fWheelOffsetCalc = vecTempColPt.z + CMaths::Sqrt(fWheelOffsetCalc);
-
-        if (fWheelOffsetCalc >= lineRatio)
-        {
-            lineCollision = true;
-            lineRatio = fWheelOffsetCalc;
-            lineColPoint = tempTriCol;
-            lineColPoint.SetDepth(tempTriCol.GetDepth());
-        }
-    }
-    else if (disk.m_data.m_nPieceType < COLPOINT_PIECETYPE_FRONTBIKEWHEEL &&
-             tempTriCol.GetDepth() > colPoint.GetDepth())
-    {
-        colPoint = tempTriCol;
-        colPoint.SetDepth(tempTriCol.GetDepth());
-        bCollided = true;
-        colPoint.SetSurfaceTypeB(SURFACE_TYPE_WHEELBASE);
-    }
-    return bCollided;
-}
-
 // The PS2's planes keep no principal axis (ColTriangle.h): worked out here from the normal as PC's
 // CColTrianglePlane::Set does, for the triangle tests below (not the PS2's code: it tests with PointInPoly)
 static ePrincipalAxis GetPrincipalAxis(const CVector &normal)
@@ -1593,27 +1523,6 @@ inline void StartSphereTriangleTest(const CVuVector &sphere, const RwUInt128 *pQ
     asm(".set reorder");
 }
 
-// The PS2's (127090): VU0's sphere-triangle microprogram on the sphere's quadword and the triangle's, loaded as for the
-// line test. The centre's copies (VuVector.h's asm volatile) come before the loads' noreorder block, so this block
-// has the first volatile asm's 0x80 and keeps the indices' andi (1270d0) and works out sp+0 twice (1270ac); the result
-// read's `.set reorder` gives SphereCastVersusVsPoly, which inlines this, its CSE back after it. The start is the plain
-// asm, not StartSphereTriangleTest's noreorder block: that one's `.set reorder` straight before the read leaves the two
-// one scheduled block, the cfc2 ahead of the vcallms (46 instructions differ, 94 in SphereCastVersusVsPoly)
-bool CCollision::TestSphereTriangle(const CColSphere &sphere, const CollisionVector *aVectors,
-                                    const CColTriangle &triangle, const CColTrianglePlane &plane)
-{
-    RwUInt128 aQuads[4];
-    CVuVector sphereQuad;
-
-    sphereQuad = CVuVector(sphere.m_vecCentre);
-    sphereQuad.w = sphere.m_fRadius;
-    LoadColTriangleQuads(aQuads, aVectors, triangle, plane);
-    const CVuVector *pSphere = &sphereQuad;
-    const RwUInt128 *pQuads = aQuads;
-    asm(SPHERE_TRIANGLE_TEST_START : : "r"(pSphere), "r"(pQuads));
-    return LineTriangleTestResult() != 0;
-}
-
 // The PS2's triangle loop (121430), TestLineOfSight's from start up to end: each triangle is loaded while VU0 tests
 // the one before. The first one found starts the second loop on itself, which starts it again. Real name unknown.
 // The result tests leave each conditional branch's delay slot empty (1216c4, 121720).
@@ -1655,62 +1564,6 @@ bool CCollision::TestLineTriangles(const CColLine &line, CCollisionData *pColDat
     if (pLastTriangle)
     {
         if (LineTriangleTestResult())
-            return true;
-    }
-    return false;
-}
-
-// The PS2's (1271b0): TestLineOfSight's triangle test (TestLineTriangles) on only the triangles of one surface type,
-// with no spheres, boxes or sections
-bool CCollision::TestLineWithSpecificTris(const CColLine &line, const CMatrix &mat, CColModel &colModel,
-                                          uint8 nSurfaceType)
-{
-    CCollisionData *pColData = colModel.GetCollisionData();
-    if (pColData == NULL)
-        return false;
-
-    CMatrix matTransform;
-    Invert(mat, matTransform);
-
-    CColLine lineTransform;
-    TransformPoints((CVuVector *)&lineTransform, 2, matTransform, &line, sizeof(CVuVector));
-
-    if (!TestLineBox(lineTransform, colModel.GetBoundBox()))
-        return false;
-
-    CalculateTrianglePlanes(&colModel);
-
-    if (pColData->m_nNoOfTriangles)
-    {
-        int32 nLast = -1;
-        int32 i;
-        CollisionVector *aVectors = pColData->m_pTriCompressedVectorArray;
-        CColTrianglePlane *aPlanes = pColData->m_pTrianglePlaneArray;
-        CColTriangle *aTriangles = pColData->m_pTriangleArray;
-        RwUInt128 aQuads[4];
-
-        for (i = 0; i < pColData->m_nNoOfTriangles; i++)
-        {
-            CColTriangle *pTriangle = &aTriangles[i];
-            if (pTriangle->m_nSurfaceType != nSurfaceType)
-                continue;
-            LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, *pTriangle, aPlanes[i]);
-            StartLineTriangleTest(lineTransform, aQuads);
-            nLast = i;
-            break;
-        }
-        for (; i < pColData->m_nNoOfTriangles; i++)
-        {
-            CColTriangle *pTriangle = &aTriangles[i];
-            if (pTriangle->m_nSurfaceType != nSurfaceType)
-                continue;
-            LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, *pTriangle, aPlanes[i]);
-            if (LineTriangleTestResult())
-                return true;
-            StartLineTriangleTest(lineTransform, aQuads);
-            nLast = i;
-        }
-        if (nLast != -1 && LineTriangleTestResult())
             return true;
     }
     return false;
@@ -2279,6 +2132,79 @@ bool CCollision::IsStoredPolyStillValidVerticalLine(const CVector &vecStart, flo
         return true;
     }
     return false;
+}
+
+// The PS2's (123550): the colpoint's position and normal transformed by VU0, the wheel offset worked out on the
+// transformed position's own x and y
+bool ProcessDiscCollision(CColPoint &tempTriCol, const CMatrix &matBA, const CColDisk &disk, CColPoint &colPoint,
+                          bool &lineCollision, float &lineRatio, CColPoint &lineColPoint)
+{
+    CVuVector vecTempColPt, vecTempColNorm;
+    bool bCollided = false;
+    float fWheelOffsetCalc;
+
+    // VU0 transforms of the colpoint's quadwords (123568)
+    {
+        CVuVector *pOut = &vecTempColPt;
+        const CVector *pIn = &tempTriCol.GetPosition();
+        const CMatrix *pM = &matBA;
+        asm volatile
+        {
+            lqc2 vf1, 0(pIn)
+            lqc2 vf2, 0(pM)
+            lqc2 vf3, 0x10(pM)
+            lqc2 vf4, 0x20(pM)
+            lqc2 vf5, 0x30(pM)
+            vmulax.xyz ACC, vf2, vf1x
+            vmadday.xyz ACC, vf3, vf1y
+            vmaddaz.xyz ACC, vf4, vf1z
+            vmaddw.xyz vf6, vf5, vf0w
+            sqc2 vf6, 0(pOut)
+        }
+    }
+    {
+        const CVector *pIn = &tempTriCol.GetNormal();
+        CVuVector *pOut = &vecTempColNorm;
+        const CMatrix *pM = &matBA;
+        asm volatile
+        {
+            lqc2 vf1, 0(pIn)
+            lqc2 vf2, 0(pM)
+            lqc2 vf3, 0x10(pM)
+            lqc2 vf4, 0x20(pM)
+            vmulax.xyz ACC, vf2, vf1x
+            vmadday.xyz ACC, vf3, vf1y
+            vmaddz.xyz vf6, vf4, vf1z
+            sqc2 vf6, 0(pOut)
+        }
+    }
+
+    if (CMaths::Abs(DotProduct((CVector &)vecTempColNorm, disk.m_vecThickness)) < DISK_NORM_DOTPROD_LIM &&
+        CMaths::Abs(DotProduct((CVector &)vecTempColPt - disk.m_vecCentre, disk.m_vecThickness)) < disk.m_fThickness)
+    {
+        vecTempColPt.y -= disk.m_vecCentre.y;
+        vecTempColPt.x -= disk.m_vecCentre.x;
+        fWheelOffsetCalc = disk.m_fRadius * disk.m_fRadius - vecTempColPt.y * vecTempColPt.y -
+                           vecTempColPt.x * vecTempColPt.x;
+        fWheelOffsetCalc = vecTempColPt.z + CMaths::Sqrt(fWheelOffsetCalc);
+
+        if (fWheelOffsetCalc >= lineRatio)
+        {
+            lineCollision = true;
+            lineRatio = fWheelOffsetCalc;
+            lineColPoint = tempTriCol;
+            lineColPoint.SetDepth(tempTriCol.GetDepth());
+        }
+    }
+    else if (disk.m_data.m_nPieceType < COLPOINT_PIECETYPE_FRONTBIKEWHEEL &&
+             tempTriCol.GetDepth() > colPoint.GetDepth())
+    {
+        colPoint = tempTriCol;
+        colPoint.SetDepth(tempTriCol.GetDepth());
+        bCollided = true;
+        colPoint.SetSurfaceTypeB(SURFACE_TYPE_WHEELBASE);
+    }
+    return bCollided;
 }
 
 // The PS2's (123770), ProcessColModels' sphere-triangle loop: VU0's sphere-triangle microprogram (as in
@@ -3165,6 +3091,83 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
     }
 
     return nNoOfCollisions;
+}
+
+// The PS2's (127090): VU0's sphere-triangle microprogram on the sphere's quadword and the triangle's, loaded as for the
+// line test. The centre's copies (VuVector.h's asm volatile) come before the loads' noreorder block, so this block
+// has the first volatile asm's 0x80 and keeps the indices' andi (1270d0) and works out sp+0 twice (1270ac); the result
+// read's `.set reorder` gives SphereCastVersusVsPoly, which inlines this, its CSE back after it. The start is the plain
+// asm, not StartSphereTriangleTest's noreorder block: that one's `.set reorder` straight before the read leaves the two
+// one scheduled block, the cfc2 ahead of the vcallms (46 instructions differ, 94 in SphereCastVersusVsPoly)
+bool CCollision::TestSphereTriangle(const CColSphere &sphere, const CollisionVector *aVectors,
+                                    const CColTriangle &triangle, const CColTrianglePlane &plane)
+{
+    RwUInt128 aQuads[4];
+    CVuVector sphereQuad;
+
+    sphereQuad = CVuVector(sphere.m_vecCentre);
+    sphereQuad.w = sphere.m_fRadius;
+    LoadColTriangleQuads(aQuads, aVectors, triangle, plane);
+    const CVuVector *pSphere = &sphereQuad;
+    const RwUInt128 *pQuads = aQuads;
+    asm(SPHERE_TRIANGLE_TEST_START : : "r"(pSphere), "r"(pQuads));
+    return LineTriangleTestResult() != 0;
+}
+
+// The PS2's (1271b0): TestLineOfSight's triangle test (TestLineTriangles) on only the triangles of one surface type,
+// with no spheres, boxes or sections
+bool CCollision::TestLineWithSpecificTris(const CColLine &line, const CMatrix &mat, CColModel &colModel,
+                                          uint8 nSurfaceType)
+{
+    CCollisionData *pColData = colModel.GetCollisionData();
+    if (pColData == NULL)
+        return false;
+
+    CMatrix matTransform;
+    Invert(mat, matTransform);
+
+    CColLine lineTransform;
+    TransformPoints((CVuVector *)&lineTransform, 2, matTransform, &line, sizeof(CVuVector));
+
+    if (!TestLineBox(lineTransform, colModel.GetBoundBox()))
+        return false;
+
+    CalculateTrianglePlanes(&colModel);
+
+    if (pColData->m_nNoOfTriangles)
+    {
+        int32 nLast = -1;
+        int32 i;
+        CollisionVector *aVectors = pColData->m_pTriCompressedVectorArray;
+        CColTrianglePlane *aPlanes = pColData->m_pTrianglePlaneArray;
+        CColTriangle *aTriangles = pColData->m_pTriangleArray;
+        RwUInt128 aQuads[4];
+
+        for (i = 0; i < pColData->m_nNoOfTriangles; i++)
+        {
+            CColTriangle *pTriangle = &aTriangles[i];
+            if (pTriangle->m_nSurfaceType != nSurfaceType)
+                continue;
+            LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, *pTriangle, aPlanes[i]);
+            StartLineTriangleTest(lineTransform, aQuads);
+            nLast = i;
+            break;
+        }
+        for (; i < pColData->m_nNoOfTriangles; i++)
+        {
+            CColTriangle *pTriangle = &aTriangles[i];
+            if (pTriangle->m_nSurfaceType != nSurfaceType)
+                continue;
+            LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, *pTriangle, aPlanes[i]);
+            if (LineTriangleTestResult())
+                return true;
+            StartLineTriangleTest(lineTransform, aQuads);
+            nLast = i;
+        }
+        if (nLast != -1 && LineTriangleTestResult())
+            return true;
+    }
+    return false;
 }
 
 void CCollision::GetBoundingBoxFromTwoSpheres(CColBox *pBox, CColSphere *pA, CColSphere *pB)

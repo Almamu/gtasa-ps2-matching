@@ -59,12 +59,12 @@ static TweakFloat BOMB_TAIL_DAMPMULT = 0.2f;
 static TweakFloat OBJECT_AUTO_ATTACH_SPEED = 0.0001f;
 static TweakFloat OBJECT_AUTO_ATTACH_ROTSPEED = 0.0001f;
 static TweakFloat DOOR_MIN_OPEN_ANGLE = 0.5235988f;  // PI / 6
-
-// in the reverse of the original's .bss order, as the precompiled header lays out the last defined first
-bool CObject::bArea51SamSiteDisabled;
 int16 CObject::nBodyCastHealth = 1000;
 float CObject::fDistToNearestTree = 999999.9f;
 uint16 CObject::nNoTempObjects;
+
+// in the reverse of the original's .bss order, as the precompiled header lays out the last defined first
+bool CObject::bArea51SamSiteDisabled;
 bool CObject::bAircraftCarrierSamSiteDisabled = true;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
@@ -125,10 +125,6 @@ CObject::CObject(CDummyObject *pDummy)
             m_nFlags.bLightObject = true;
     }
 }
-void *CObject::operator new(size_t nSize)
-{
-    return CPools::GetObjectPool().New();
-}
 
 CObject::~CObject()
 {
@@ -169,6 +165,11 @@ CObject::~CObject()
 
     if (m_pFire)
         m_pFire->Extinguish();
+}
+
+void *CObject::operator new(size_t nSize)
+{
+    return CPools::GetObjectPool().New();
 }
 
 void *CObject::operator new(size_t nSize, int32 index)

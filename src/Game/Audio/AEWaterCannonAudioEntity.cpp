@@ -48,22 +48,6 @@ void CAEWaterCannonAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, CVector &v
 {
 }
 
-void CAEWaterCannonAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
-{
-    Int16 i;
-    if (PlayTime == -1)
-    {
-        for (i = 0; i < AE_WATER_CANNON_MAX; i++)
-        {
-            if (m_WaterCannonSounds[i].SoundPtr == pSound)
-            {
-                m_WaterCannonSounds[i].SoundPtr = NULL;
-                m_WaterCannonSounds[i].nPS2VirtualChannel = -1;  // PS2 only (0x5A00B8)
-            }
-        }
-    }
-}
-
 // PS2 only (0x5A0010)
 void CAEWaterCannonAudioEntity::VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound)
 {
@@ -80,6 +64,22 @@ void CAEWaterCannonAudioEntity::VirtualChannelSoundAllocated(Int16 VirtualChanne
             else
                 m_WaterCannonSounds[i].nPS2VirtualChannel = -1;
             break;
+        }
+    }
+}
+
+void CAEWaterCannonAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
+{
+    Int16 i;
+    if (PlayTime == -1)
+    {
+        for (i = 0; i < AE_WATER_CANNON_MAX; i++)
+        {
+            if (m_WaterCannonSounds[i].SoundPtr == pSound)
+            {
+                m_WaterCannonSounds[i].SoundPtr = NULL;
+                m_WaterCannonSounds[i].nPS2VirtualChannel = -1;  // PS2 only (0x5A00B8)
+            }
         }
     }
 }

@@ -16,81 +16,6 @@ struct jpeg_compress_master
     int scan_number;
 };
 
-extern "C" void pass_startup(j_compress_ptr cinfo)
-{
-    cinfo->master->call_pass_startup = FALSE;
-    cinfo->marker->write_frame_header(cinfo);
-    cinfo->marker->write_scan_header(cinfo);
-}
-
-extern "C" void finish_pass_master(j_compress_ptr cinfo)
-{
-    jpeg_compress_master *master = reinterpret_cast<jpeg_compress_master *>(cinfo->master);
-    cinfo->entropy->finish_pass(cinfo);
-    switch (master->pass_type)
-    {
-    case MAIN_PASS:
-        master->pass_type = OUTPUT_PASS;
-        if (!cinfo->optimize_coding)
-            ++master->scan_number;
-        break;
-    case HUFF_OPT_PASS:
-        master->pass_type = OUTPUT_PASS;
-        break;
-    case OUTPUT_PASS:
-        if (cinfo->optimize_coding)
-            master->pass_type = HUFF_OPT_PASS;
-        ++master->scan_number;
-        break;
-    }
-    ++master->pass_number;
-}
-
-extern "C" void prepare_for_pass(j_compress_ptr);
-extern "C" void initial_compress_setup(j_compress_ptr);
-
-extern "C" void jinit_c_master_control(j_compress_ptr cinfo, boolean transcode_only)
-{
-    enum { JPOOL_IMAGE = 1, JERR_NOT_COMPILED = 48 };
-    jpeg_compress_master *master = static_cast<jpeg_compress_master *>(cinfo->mem->alloc_small(
-        reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, sizeof(jpeg_compress_master)));
-    cinfo->master = &master->pub;
-    master->pub.prepare_for_pass = prepare_for_pass;
-    master->pub.pass_startup = pass_startup;
-    master->pub.finish_pass = finish_pass_master;
-    master->pub.is_last_pass = FALSE;
-    initial_compress_setup(cinfo);
-
-    if (cinfo->scan_info != NULL)
-    {
-        cinfo->err->msg_code = JERR_NOT_COMPILED;
-        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
-    }
-    else
-    {
-        cinfo->progressive_mode = FALSE;
-        cinfo->num_scans = 1;
-    }
-    if (cinfo->progressive_mode)
-        cinfo->optimize_coding = TRUE;
-
-    if (transcode_only)
-    {
-        if (cinfo->optimize_coding)
-            master->pass_type = HUFF_OPT_PASS;
-        else
-            master->pass_type = OUTPUT_PASS;
-    }
-    else
-        master->pass_type = MAIN_PASS;
-    master->scan_number = 0;
-    master->pass_number = 0;
-    if (cinfo->optimize_coding)
-        master->total_passes = cinfo->num_scans * 2;
-    else
-        master->total_passes = cinfo->num_scans;
-}
-
 extern "C" long long jdiv_round_up(long long, long long);
 
 extern "C" void initial_compress_setup(j_compress_ptr cinfo)
@@ -327,4 +252,80 @@ extern "C" void prepare_for_pass(j_compress_ptr cinfo)
         cinfo->progress->completed_passes = master->pass_number;
         cinfo->progress->total_passes = master->total_passes;
     }
+}
+
+extern "C" void pass_startup(j_compress_ptr cinfo)
+{
+    cinfo->master->call_pass_startup = FALSE;
+    cinfo->marker->write_frame_header(cinfo);
+    cinfo->marker->write_scan_header(cinfo);
+}
+
+extern "C" void finish_pass_master(j_compress_ptr cinfo)
+{
+    jpeg_compress_master *master = reinterpret_cast<jpeg_compress_master *>(cinfo->master);
+    cinfo->entropy->finish_pass(cinfo);
+    switch (master->pass_type)
+    {
+    case MAIN_PASS:
+        master->pass_type = OUTPUT_PASS;
+        if (!cinfo->optimize_coding)
+            ++master->scan_number;
+        break;
+    case HUFF_OPT_PASS:
+        master->pass_type = OUTPUT_PASS;
+        break;
+    case OUTPUT_PASS:
+        if (cinfo->optimize_coding)
+            master->pass_type = HUFF_OPT_PASS;
+        ++master->scan_number;
+        break;
+    }
+    ++master->pass_number;
+}
+
+extern "C" void prepare_for_pass(j_compress_ptr);
+
+extern "C" void initial_compress_setup(j_compress_ptr);
+
+extern "C" void jinit_c_master_control(j_compress_ptr cinfo, boolean transcode_only)
+{
+    enum { JPOOL_IMAGE = 1, JERR_NOT_COMPILED = 48 };
+    jpeg_compress_master *master = static_cast<jpeg_compress_master *>(cinfo->mem->alloc_small(
+        reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, sizeof(jpeg_compress_master)));
+    cinfo->master = &master->pub;
+    master->pub.prepare_for_pass = prepare_for_pass;
+    master->pub.pass_startup = pass_startup;
+    master->pub.finish_pass = finish_pass_master;
+    master->pub.is_last_pass = FALSE;
+    initial_compress_setup(cinfo);
+
+    if (cinfo->scan_info != NULL)
+    {
+        cinfo->err->msg_code = JERR_NOT_COMPILED;
+        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
+    }
+    else
+    {
+        cinfo->progressive_mode = FALSE;
+        cinfo->num_scans = 1;
+    }
+    if (cinfo->progressive_mode)
+        cinfo->optimize_coding = TRUE;
+
+    if (transcode_only)
+    {
+        if (cinfo->optimize_coding)
+            master->pass_type = HUFF_OPT_PASS;
+        else
+            master->pass_type = OUTPUT_PASS;
+    }
+    else
+        master->pass_type = MAIN_PASS;
+    master->scan_number = 0;
+    master->pass_number = 0;
+    if (cinfo->optimize_coding)
+        master->total_passes = cinfo->num_scans * 2;
+    else
+        master->total_passes = cinfo->num_scans;
 }

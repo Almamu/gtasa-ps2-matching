@@ -116,75 +116,95 @@ static float AE_MAX_PED_SPEED = 0.7f;
 
 #define AE_PED_SOUND_STEP(step) (step)
 
-void CAEPedAudioEntity::Initialise(CEntity *pPed)
-{
-    m_pParentPed = (CPed *)pPed;
-    m_nLastSwimSplashSoundID = 0;
-    m_nLastSwimWakeTriggerTimeMs = 0;
-    m_bJetPackOn = false;
-    m_pJetPackThrustSound = NULL;
-    m_nPS2JetPackThrustChannel = -1;
-    m_fCurrentJetPackThrustVolume = AE_VOLUME_SILENT;
-    m_pJetPackGasSound = NULL;
-    m_nPS2JetPackGasChannel = -1;
-    m_fCurrentJetPackGasVolume = AE_VOLUME_SILENT;
-    m_pWindRushSound = NULL;
-    m_nPS2WindRushChannel = -1;
-    m_fCurrentWindRushVolume = AE_VOLUME_SILENT;
-    m_fCurrentShirtFlapVolume = AE_VOLUME_SILENT;
-    m_bInitialised = true;
-}
 
-void CAEPedAudioEntity::UpdateJetPack(float fThrust, float fAngle)
+void CAEPedAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, float fVolumeOffsetdB, float fRelativeFrequency,
+                                      CPhysical *pTargetPhysical, UInt8 TargetSurfaceType,
+                                      tAudioEvent SecondaryAudioEvent, UInt32 PlayDelayMs)
 {
-    float fThrustFrequency;
-    float fGasFrequency;
-    float fRoarFrequency;
+    float fEventVolume;
+    CAESound LocalSound;
+    Int16 SoundID;
 
-    if (m_bJetPackOn)
+    if (!m_bInitialised)
+        return;
+
+    if (!m_pParentPed)
+        return;
+
+    switch (AudioEvent)
     {
-        // a return for the sounds (0x55F0D0)
-        if (!m_pJetPackGasSound || !m_pJetPackThrustSound || !m_pJetPackRoarSound)
+    case AUDIO_EVENT_PED_FOOTSTEP_LEFT:
+    case AUDIO_EVENT_PED_FOOTSTEP_RIGHT:
+        HandleFootstepEvent(AudioEvent, fVolumeOffsetdB, fRelativeFrequency, TargetSurfaceType);
+        break;
+    case AUDIO_EVENT_PED_SKATE_LEFT:
+    case AUDIO_EVENT_PED_SKATE_RIGHT:
+        HandleSkateEvent(AudioEvent, fVolumeOffsetdB, fRelativeFrequency);
+        break;
+    case AUDIO_EVENT_PED_LAND_ON_FEET_AFTER_FALL:
+    case AUDIO_EVENT_PED_COLLAPSE_AFTER_FALL:
+        HandleLandingEvent(AudioEvent);
+        break;
+    case AUDIO_EVENT_PED_SWING:
+        HandlePedSwing(AudioEvent, SecondaryAudioEvent, PlayDelayMs);
+        break;
+    case AUDIO_EVENT_PED_HIT_HIGH:
+    case AUDIO_EVENT_PED_HIT_LOW:
+    case AUDIO_EVENT_PED_HIT_GROUND:
+    case AUDIO_EVENT_PED_HIT_GROUND_KICK:
+    case AUDIO_EVENT_PED_HIT_HIGH_UNARMED:
+    case AUDIO_EVENT_PED_HIT_LOW_UNARMED:
+    case AUDIO_EVENT_PED_HIT_MARTIAL_PUNCH:
+    case AUDIO_EVENT_PED_HIT_MARTIAL_KICK:
+        HandlePedHit(AudioEvent, pTargetPhysical, TargetSurfaceType, fVolumeOffsetdB, PlayDelayMs);
+        break;
+    case AUDIO_EVENT_PED_JACKED_CAR_PUNCH:
+    case AUDIO_EVENT_PED_JACKED_CAR_HEAD_BANG:
+    case AUDIO_EVENT_PED_JACKED_CAR_KICK:
+    case AUDIO_EVENT_PED_JACKED_BIKE:
+    case AUDIO_EVENT_PED_JACKED_DOZER:
+        HandlePedJacked(AudioEvent);
+        break;
+    case AUDIO_EVENT_PED_SWIM_STROKE_SPLASH:
+    case AUDIO_EVENT_PED_SWIM_DIVE_SPLASH:
+        HandleSwimSplash(AudioEvent);
+        break;
+    case AUDIO_EVENT_PED_SWIM_WAKE:
+        HandleSwimWake(AudioEvent);
+        break;
+    case AUDIO_EVENT_PED_CRUNCH:
+        // returns on the PS2, each destroying LocalSound (0x55C3A4, 0x55C3D4, 0x55C48C)
+        fEventVolume = m_pAudioEventVolumes[AUDIO_EVENT_PED_CRUNCH] + fVolumeOffsetdB;
+        if (!AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_COLLISIONS, SND_BANK_SLOT_COLLISIONS))
+            return;
+        if (AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_PED_CRUNCH, this))
             return;
 
-        if (fThrust > 0.5f)
-        {
-            m_fCurrentJetPackThrustVolume =
-                MIN(m_fCurrentJetPackThrustVolume + AE_PED_SOUND_STEP(AE_THRUST_INC), AE_JETPACK_THRUST_MAX_VOLUME);
-            m_fCurrentJetPackGasVolume =
-                MAX(m_fCurrentJetPackGasVolume - AE_PED_SOUND_STEP(AE_GAS_DEC), AE_JETPACK_GAS_MIN_VOLUME);
-            m_fCurrentJetPackRoarVolume =
-                MIN(m_fCurrentJetPackRoarVolume + AE_PED_SOUND_STEP(AE_ROAR_INC), AE_JETPACK_ROAR_MAX_VOLUME);
-            m_fCurrentJetPackRoarFrequency =
-                MIN(m_fCurrentJetPackRoarFrequency + AE_PED_SOUND_STEP(AE_ROAR_FREQ_INC), AE_JETPACK_ROAR_MAX_FREQ);
-        }
-        else
-        {
-            m_fCurrentJetPackThrustVolume =
-                MAX(m_fCurrentJetPackThrustVolume - AE_PED_SOUND_STEP(AE_THRUST_DEC), AE_JETPACK_THRUST_MIN_VOLUME);
-            m_fCurrentJetPackGasVolume =
-                MIN(m_fCurrentJetPackGasVolume + AE_PED_SOUND_STEP(AE_GAS_INC), AE_JETPACK_GAS_MAX_VOLUME);
-            m_fCurrentJetPackRoarVolume =
-                MAX(m_fCurrentJetPackRoarVolume - AE_PED_SOUND_STEP(AE_ROAR_DEC), AE_JETPACK_ROAR_MIN_VOLUME);
-            m_fCurrentJetPackRoarFrequency =
-                MAX(m_fCurrentJetPackRoarFrequency - AE_PED_SOUND_STEP(AE_ROAR_FREQ_DEC), AE_JETPACK_ROAR_MIN_FREQ);
-        }
+        LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SND_GENRL_COLLISIONS_COLCARPED, this,
+                              pTargetPhysical->GetPosition(),
+                              fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
+        LocalSound.SetRelativeFrequency(fRelativeFrequency);
+        LocalSound.SetFrequencyVariance(0.060000002f);
+        LocalSound.SetRollOffFactor(1.5f);
+        LocalSound.SetAudioEvent(AUDIO_EVENT_PED_CRUNCH);
+        AESoundManager.RequestNewSound(&LocalSound);
 
-        fThrustFrequency = ABS(CMaths::Sin(fAngle)) * AE_JETPACK_THRUST_FREQ_RANGE + AE_JETPACK_THRUST_MIN_FREQ;
-        fGasFrequency = AE_JETPACK_GAS_MIN_FREQ;  // before the roar's (0x55F28C)
-        fRoarFrequency = ABS(CMaths::Sin(fAngle)) * AE_JETPACK_ROAR_FREQ_RANGE_ANGLE;  // 1 added at the use
+        if (AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_PED_KNOCK_DOWN, this))
+            return;
 
-        m_pJetPackThrustSound->SetEmittedVolume(m_fCurrentJetPackThrustVolume + AE_JETPACK_MASTER_VOLUME);
-        m_pJetPackThrustSound->SetRelativeFrequency(fThrustFrequency);
-
-        m_pJetPackGasSound->SetEmittedVolume(m_fCurrentJetPackGasVolume + AE_JETPACK_MASTER_VOLUME);
-        m_pJetPackGasSound->SetRelativeFrequency(fGasFrequency);
-
-        m_pJetPackRoarSound->SetEmittedVolume(m_fCurrentJetPackRoarVolume + AE_JETPACK_MASTER_VOLUME);
-        m_pJetPackRoarSound->SetRelativeFrequency(m_fCurrentJetPackRoarFrequency * (1.0f + fRoarFrequency));
+        SoundID = CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_COLLISIONS_GORE_SPLAT1,
+                                                          SND_GENRL_COLLISIONS_GORE_SPLAT3);
+        LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SoundID, this,
+                              pTargetPhysical->GetPosition(),
+                              fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
+        LocalSound.SetRelativeFrequency(fRelativeFrequency);
+        LocalSound.SetFrequencyVariance(0.060000002f);
+        LocalSound.SetRollOffFactor(1.5f);
+        LocalSound.SetAudioEvent(AUDIO_EVENT_PED_KNOCK_DOWN);
+        AESoundManager.RequestNewSound(&LocalSound);
+        break;
     }
 }
-
 void CAEPedAudioEntity::UpdateParameters(CAESound *pSound, Int16 PlayTime)
 {
     float fEventVolume, fOldEmittedVolume;
@@ -309,6 +329,25 @@ void CAEPedAudioEntity::VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESo
     }
 }
 
+void CAEPedAudioEntity::Initialise(CEntity *pPed)
+{
+    m_pParentPed = (CPed *)pPed;
+    m_nLastSwimSplashSoundID = 0;
+    m_nLastSwimWakeTriggerTimeMs = 0;
+    m_bJetPackOn = false;
+    m_pJetPackThrustSound = NULL;
+    m_nPS2JetPackThrustChannel = -1;
+    m_fCurrentJetPackThrustVolume = AE_VOLUME_SILENT;
+    m_pJetPackGasSound = NULL;
+    m_nPS2JetPackGasChannel = -1;
+    m_fCurrentJetPackGasVolume = AE_VOLUME_SILENT;
+    m_pWindRushSound = NULL;
+    m_nPS2WindRushChannel = -1;
+    m_fCurrentWindRushVolume = AE_VOLUME_SILENT;
+    m_fCurrentShirtFlapVolume = AE_VOLUME_SILENT;
+    m_bInitialised = true;
+}
+
 void CAEPedAudioEntity::Terminate()
 {
     m_bInitialised = false;
@@ -317,6 +356,115 @@ void CAEPedAudioEntity::Terminate()
     AESoundManager.CancelSoundsOwnedByAudioEntity(this, true);
     if (m_ShirtFlapTwinLoopSound.GetCurrentlyInUse())
         m_ShirtFlapTwinLoopSound.StopSoundAndForget();
+}
+
+// The PS2's (0x55ca40): the ratios clamped after their ifs, with CLAMP, and the frequencies' multiplies the other way
+// round
+void CAEPedAudioEntity::Service()
+{
+    float fRatio = 0.0f;
+    float fLogRatio = 0.0f;
+    float fShirtFlapVolume = AE_VOLUME_SILENT;
+    float fShirtFlapFrequency = 1.0f;
+    Bool8 bOnBike = false;
+    Bool8 bAllowAirNoise = true;
+    Bool8 bIsParachuting = false;
+    float fShirtFlapMaxVol;
+    float fSkydiveRatio = 0.0f;
+    float fParaDecelRatio = 0.0f;
+
+    if (!m_pParentPed->IsPlayer())
+        return;
+
+    if ((m_pParentPed->m_pAttachToEntity && m_pParentPed->m_pAttachToEntity->GetIsTypeVehicle()) ||
+        m_pParentPed->m_nPedFlags.bInVehicle)
+        bAllowAirNoise = false;
+
+    if (m_pParentPed->GetPedState() == PED_DRIVING && m_pParentPed->m_pMyVehicle &&
+        (m_pParentPed->m_pMyVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE ||
+         (m_pParentPed->m_pMyVehicle->GetBaseVehicleType() == VEHICLE_TYPE_CAR &&
+          m_pParentPed->m_pMyVehicle->IsOpenTopCar())))
+        bOnBike = true;
+
+    // the PS2 tests bOnBike for the shirt flap (0x55cb48)
+    if (bOnBike)
+    {
+        float fForwardSpeed = 0.0f;
+
+        fForwardSpeed = m_pParentPed->m_pMyVehicle->m_vecMoveSpeed.Magnitude();
+        fForwardSpeed = ABS(fForwardSpeed);
+
+        if (fForwardSpeed > 0.0f)
+        {
+            if (m_pParentPed->m_pMyVehicle->m_VehicleAudioEntity.m_VehicleAudioSetting.VehicleAudioType == AE_BMX)
+                fShirtFlapMaxVol = AE_SHIRT_FLAP_BMX_MAX_VOL;
+            else
+                fShirtFlapMaxVol = AE_SHIRT_FLAP_BIKE_MAX_VOL;
+
+            fRatio = (fForwardSpeed - 0.0f) / (1.0f - 0.0f);
+            fRatio = CLAMP(fRatio, 0.0f, 1.0f);
+            fLogRatio = CAEAudioUtility::AudioLog10(fRatio);
+
+            fShirtFlapVolume = fShirtFlapMaxVol + fLogRatio * 20.0f;
+            fShirtFlapFrequency = fRatio * AE_SHIRT_FLAP_BIKE_FREQ_RANGE + AE_SHIRT_FLAP_BIKE_MIN_FREQ;
+        }
+    }
+
+    if (m_pParentPed->GetPedIntelligence())
+        bIsParachuting = m_pParentPed->GetPedIntelligence()->GetUsingParachute();
+
+    if (bAllowAirNoise)
+    {
+        fRatio = m_pParentPed->m_vecMoveSpeed.Magnitude() / AE_MAX_PED_SPEED;
+        if (!bIsParachuting)
+        {
+            fShirtFlapMaxVol = AE_SHIRT_FLAP_ON_FOOT_MAX_VOL;
+            if (fRatio < MIN_AUDIO_FLAP_SPEED_ON_FOOT)
+                fRatio = 0.0f;
+            else
+                fRatio = (fRatio - MIN_AUDIO_FLAP_SPEED_ON_FOOT) / AUDIO_FLAP_SPEED_RANGE_ON_FOOT;
+        }
+        else
+        {
+            fShirtFlapMaxVol = AE_SHIRT_FLAP_PARACHUTE_MAX_VOL;
+
+            CAnimBlendAssociation *pAnim =
+                RpAnimBlendClumpGetAssociation((RpClump *)m_pParentPed->m_pRwObject, "FALL_SkyDive_accel");
+            if (pAnim)
+                fSkydiveRatio = pAnim->GetBlendAmount();
+            fSkydiveRatio = CLAMP(fSkydiveRatio, 0.0f, 1.0f);
+
+            pAnim = RpAnimBlendClumpGetAssociation((RpClump *)m_pParentPed->m_pRwObject, "Para_decel");
+            if (pAnim)
+                fParaDecelRatio = pAnim->GetBlendAmount();
+            fParaDecelRatio = CLAMP(fParaDecelRatio, 0.0f, 1.0f);
+        }
+        fRatio = CLAMP(fRatio, 0.0f, 1.0f);
+
+        fLogRatio = CAEAudioUtility::AudioLog10(fRatio);
+
+        fShirtFlapVolume = fShirtFlapMaxVol + fLogRatio * 20.0f;
+        fShirtFlapFrequency = fRatio * AE_SHIRT_FLAP_PARACHUTE_FREQ_RANGE + AE_SHIRT_FLAP_PARACHUTE_MIN_FREQ;
+    }
+
+    fShirtFlapFrequency *= AE_SHIRT_FLAP_SKYDIVE_FREQ * fSkydiveRatio + 1.0f;
+    fShirtFlapVolume += AE_SHIRT_FLAP_SKYDIVE_VOLUME * fSkydiveRatio;
+    fShirtFlapVolume += AE_SHIRT_FLAP_PARA_DECEL_VOLUME * fParaDecelRatio;
+
+    if (fShirtFlapVolume > m_fCurrentShirtFlapVolume)
+        m_fCurrentShirtFlapVolume =
+            MIN(m_fCurrentShirtFlapVolume + AE_PED_SOUND_STEP(AE_SHIRT_FLAP_INC), fShirtFlapVolume);
+    else if (fShirtFlapVolume <= m_fCurrentShirtFlapVolume)
+        m_fCurrentShirtFlapVolume =
+            MAX(m_fCurrentShirtFlapVolume - AE_PED_SOUND_STEP(AE_SHIRT_FLAP_DEC), fShirtFlapVolume);
+
+    if (fShirtFlapVolume < AE_WIND_SHIRT_MIN_SMOOTHED_VOLUME && m_fCurrentShirtFlapVolume < AE_WIND_SHIRT_MIN_SMOOTHED_VOLUME)
+        m_fCurrentShirtFlapVolume = fShirtFlapVolume;
+
+    if (m_fCurrentShirtFlapVolume <= AE_VOLUME_SILENT)
+        m_ShirtFlapTwinLoopSound.StopSoundAndForget();
+    else
+        PlayShirtFlap(m_fCurrentShirtFlapVolume, fShirtFlapFrequency);
 }
 
 // Each bank switch's VIRTUALLY_PLAYING case is an empty statement that falls into PHYSICALLY_PLAYING's call. Two
@@ -1272,6 +1420,56 @@ void CAEPedAudioEntity::TurnOffJetPack()
     m_bJetPackOn = false;
 }
 
+void CAEPedAudioEntity::UpdateJetPack(float fThrust, float fAngle)
+{
+    float fThrustFrequency;
+    float fGasFrequency;
+    float fRoarFrequency;
+
+    if (m_bJetPackOn)
+    {
+        // a return for the sounds (0x55F0D0)
+        if (!m_pJetPackGasSound || !m_pJetPackThrustSound || !m_pJetPackRoarSound)
+            return;
+
+        if (fThrust > 0.5f)
+        {
+            m_fCurrentJetPackThrustVolume =
+                MIN(m_fCurrentJetPackThrustVolume + AE_PED_SOUND_STEP(AE_THRUST_INC), AE_JETPACK_THRUST_MAX_VOLUME);
+            m_fCurrentJetPackGasVolume =
+                MAX(m_fCurrentJetPackGasVolume - AE_PED_SOUND_STEP(AE_GAS_DEC), AE_JETPACK_GAS_MIN_VOLUME);
+            m_fCurrentJetPackRoarVolume =
+                MIN(m_fCurrentJetPackRoarVolume + AE_PED_SOUND_STEP(AE_ROAR_INC), AE_JETPACK_ROAR_MAX_VOLUME);
+            m_fCurrentJetPackRoarFrequency =
+                MIN(m_fCurrentJetPackRoarFrequency + AE_PED_SOUND_STEP(AE_ROAR_FREQ_INC), AE_JETPACK_ROAR_MAX_FREQ);
+        }
+        else
+        {
+            m_fCurrentJetPackThrustVolume =
+                MAX(m_fCurrentJetPackThrustVolume - AE_PED_SOUND_STEP(AE_THRUST_DEC), AE_JETPACK_THRUST_MIN_VOLUME);
+            m_fCurrentJetPackGasVolume =
+                MIN(m_fCurrentJetPackGasVolume + AE_PED_SOUND_STEP(AE_GAS_INC), AE_JETPACK_GAS_MAX_VOLUME);
+            m_fCurrentJetPackRoarVolume =
+                MAX(m_fCurrentJetPackRoarVolume - AE_PED_SOUND_STEP(AE_ROAR_DEC), AE_JETPACK_ROAR_MIN_VOLUME);
+            m_fCurrentJetPackRoarFrequency =
+                MAX(m_fCurrentJetPackRoarFrequency - AE_PED_SOUND_STEP(AE_ROAR_FREQ_DEC), AE_JETPACK_ROAR_MIN_FREQ);
+        }
+
+        fThrustFrequency = ABS(CMaths::Sin(fAngle)) * AE_JETPACK_THRUST_FREQ_RANGE + AE_JETPACK_THRUST_MIN_FREQ;
+        fGasFrequency = AE_JETPACK_GAS_MIN_FREQ;  // before the roar's (0x55F28C)
+        fRoarFrequency = ABS(CMaths::Sin(fAngle)) * AE_JETPACK_ROAR_FREQ_RANGE_ANGLE;  // 1 added at the use
+
+        m_pJetPackThrustSound->SetEmittedVolume(m_fCurrentJetPackThrustVolume + AE_JETPACK_MASTER_VOLUME);
+        m_pJetPackThrustSound->SetRelativeFrequency(fThrustFrequency);
+
+        m_pJetPackGasSound->SetEmittedVolume(m_fCurrentJetPackGasVolume + AE_JETPACK_MASTER_VOLUME);
+        m_pJetPackGasSound->SetRelativeFrequency(fGasFrequency);
+
+        m_pJetPackRoarSound->SetEmittedVolume(m_fCurrentJetPackRoarVolume + AE_JETPACK_MASTER_VOLUME);
+        m_pJetPackRoarSound->SetRelativeFrequency(m_fCurrentJetPackRoarFrequency * (1.0f + fRoarFrequency));
+    }
+}
+
 void CAEPedAudioEntity::StopJetPackSound()
 {
     // the PS2's frees each sound's virtual channel first (0x55F370)
@@ -1329,96 +1527,6 @@ void CAEPedAudioEntity::PlayShirtFlap(float fVolume, float fFrequency)
         m_ShirtFlapTwinLoopSound.UpdateTwinLoopSound(m_pParentPed->GetPosition(), fVolume, fFrequency);
 }
 
-
-void CAEPedAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, float fVolumeOffsetdB, float fRelativeFrequency,
-                                      CPhysical *pTargetPhysical, UInt8 TargetSurfaceType,
-                                      tAudioEvent SecondaryAudioEvent, UInt32 PlayDelayMs)
-{
-    float fEventVolume;
-    CAESound LocalSound;
-    Int16 SoundID;
-
-    if (!m_bInitialised)
-        return;
-
-    if (!m_pParentPed)
-        return;
-
-    switch (AudioEvent)
-    {
-    case AUDIO_EVENT_PED_FOOTSTEP_LEFT:
-    case AUDIO_EVENT_PED_FOOTSTEP_RIGHT:
-        HandleFootstepEvent(AudioEvent, fVolumeOffsetdB, fRelativeFrequency, TargetSurfaceType);
-        break;
-    case AUDIO_EVENT_PED_SKATE_LEFT:
-    case AUDIO_EVENT_PED_SKATE_RIGHT:
-        HandleSkateEvent(AudioEvent, fVolumeOffsetdB, fRelativeFrequency);
-        break;
-    case AUDIO_EVENT_PED_LAND_ON_FEET_AFTER_FALL:
-    case AUDIO_EVENT_PED_COLLAPSE_AFTER_FALL:
-        HandleLandingEvent(AudioEvent);
-        break;
-    case AUDIO_EVENT_PED_SWING:
-        HandlePedSwing(AudioEvent, SecondaryAudioEvent, PlayDelayMs);
-        break;
-    case AUDIO_EVENT_PED_HIT_HIGH:
-    case AUDIO_EVENT_PED_HIT_LOW:
-    case AUDIO_EVENT_PED_HIT_GROUND:
-    case AUDIO_EVENT_PED_HIT_GROUND_KICK:
-    case AUDIO_EVENT_PED_HIT_HIGH_UNARMED:
-    case AUDIO_EVENT_PED_HIT_LOW_UNARMED:
-    case AUDIO_EVENT_PED_HIT_MARTIAL_PUNCH:
-    case AUDIO_EVENT_PED_HIT_MARTIAL_KICK:
-        HandlePedHit(AudioEvent, pTargetPhysical, TargetSurfaceType, fVolumeOffsetdB, PlayDelayMs);
-        break;
-    case AUDIO_EVENT_PED_JACKED_CAR_PUNCH:
-    case AUDIO_EVENT_PED_JACKED_CAR_HEAD_BANG:
-    case AUDIO_EVENT_PED_JACKED_CAR_KICK:
-    case AUDIO_EVENT_PED_JACKED_BIKE:
-    case AUDIO_EVENT_PED_JACKED_DOZER:
-        HandlePedJacked(AudioEvent);
-        break;
-    case AUDIO_EVENT_PED_SWIM_STROKE_SPLASH:
-    case AUDIO_EVENT_PED_SWIM_DIVE_SPLASH:
-        HandleSwimSplash(AudioEvent);
-        break;
-    case AUDIO_EVENT_PED_SWIM_WAKE:
-        HandleSwimWake(AudioEvent);
-        break;
-    case AUDIO_EVENT_PED_CRUNCH:
-        // returns on the PS2, each destroying LocalSound (0x55C3A4, 0x55C3D4, 0x55C48C)
-        fEventVolume = m_pAudioEventVolumes[AUDIO_EVENT_PED_CRUNCH] + fVolumeOffsetdB;
-        if (!AEAudioHardware.IsSoundBankLoaded(SND_BANK_GENRL_COLLISIONS, SND_BANK_SLOT_COLLISIONS))
-            return;
-        if (AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_PED_CRUNCH, this))
-            return;
-
-        LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SND_GENRL_COLLISIONS_COLCARPED, this,
-                              pTargetPhysical->GetPosition(),
-                              fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
-        LocalSound.SetRelativeFrequency(fRelativeFrequency);
-        LocalSound.SetFrequencyVariance(0.060000002f);
-        LocalSound.SetRollOffFactor(1.5f);
-        LocalSound.SetAudioEvent(AUDIO_EVENT_PED_CRUNCH);
-        AESoundManager.RequestNewSound(&LocalSound);
-
-        if (AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_PED_KNOCK_DOWN, this))
-            return;
-
-        SoundID = CAEAudioUtility::GetRandomNumberInRange(SND_GENRL_COLLISIONS_GORE_SPLAT1,
-                                                          SND_GENRL_COLLISIONS_GORE_SPLAT3);
-        LocalSound.Initialise(SND_BANK_SLOT_COLLISIONS, SoundID, this,
-                              pTargetPhysical->GetPosition(),
-                              fEventVolume, 1.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0);
-        LocalSound.SetRelativeFrequency(fRelativeFrequency);
-        LocalSound.SetFrequencyVariance(0.060000002f);
-        LocalSound.SetRollOffFactor(1.5f);
-        LocalSound.SetAudioEvent(AUDIO_EVENT_PED_KNOCK_DOWN);
-        AESoundManager.RequestNewSound(&LocalSound);
-        break;
-    }
-}
-
 // The four clamps after the bike's go through CLAMP_TO_UNIT, a one-column macro (maintainer, ruling 9 on PC #3296
 // covers its body too, 2026-11-20; was FAKEMATCH PC #2678). libGTASA's rows put each clamp at one column, so the
 // original used a macro; its name isn't known, and its body is spelled so that cl 13 threads it as the original does.
@@ -1439,111 +1547,3 @@ void CAEPedAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, float fVolumeOffse
 // real name unknown: named from what it does, clamping a ratio to [0, 1]. Its argument isn't bracketed, so each use
 // expands to the tokens the bytes need (a bracket is a scheduler node of its own)
 #define CLAMP_TO_UNIT(x) 0.0f > (!(1.0f < x) ? x : 1.0f) ? 0.0f : (!(1.0f < x) == 0 ? 1.0f : x)
-// The PS2's (0x55ca40): the ratios clamped after their ifs, with CLAMP, and the frequencies' multiplies the other way
-// round
-void CAEPedAudioEntity::Service()
-{
-    float fRatio = 0.0f;
-    float fLogRatio = 0.0f;
-    float fShirtFlapVolume = AE_VOLUME_SILENT;
-    float fShirtFlapFrequency = 1.0f;
-    Bool8 bOnBike = false;
-    Bool8 bAllowAirNoise = true;
-    Bool8 bIsParachuting = false;
-    float fShirtFlapMaxVol;
-    float fSkydiveRatio = 0.0f;
-    float fParaDecelRatio = 0.0f;
-
-    if (!m_pParentPed->IsPlayer())
-        return;
-
-    if ((m_pParentPed->m_pAttachToEntity && m_pParentPed->m_pAttachToEntity->GetIsTypeVehicle()) ||
-        m_pParentPed->m_nPedFlags.bInVehicle)
-        bAllowAirNoise = false;
-
-    if (m_pParentPed->GetPedState() == PED_DRIVING && m_pParentPed->m_pMyVehicle &&
-        (m_pParentPed->m_pMyVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE ||
-         (m_pParentPed->m_pMyVehicle->GetBaseVehicleType() == VEHICLE_TYPE_CAR &&
-          m_pParentPed->m_pMyVehicle->IsOpenTopCar())))
-        bOnBike = true;
-
-    // the PS2 tests bOnBike for the shirt flap (0x55cb48)
-    if (bOnBike)
-    {
-        float fForwardSpeed = 0.0f;
-
-        fForwardSpeed = m_pParentPed->m_pMyVehicle->m_vecMoveSpeed.Magnitude();
-        fForwardSpeed = ABS(fForwardSpeed);
-
-        if (fForwardSpeed > 0.0f)
-        {
-            if (m_pParentPed->m_pMyVehicle->m_VehicleAudioEntity.m_VehicleAudioSetting.VehicleAudioType == AE_BMX)
-                fShirtFlapMaxVol = AE_SHIRT_FLAP_BMX_MAX_VOL;
-            else
-                fShirtFlapMaxVol = AE_SHIRT_FLAP_BIKE_MAX_VOL;
-
-            fRatio = (fForwardSpeed - 0.0f) / (1.0f - 0.0f);
-            fRatio = CLAMP(fRatio, 0.0f, 1.0f);
-            fLogRatio = CAEAudioUtility::AudioLog10(fRatio);
-
-            fShirtFlapVolume = fShirtFlapMaxVol + fLogRatio * 20.0f;
-            fShirtFlapFrequency = fRatio * AE_SHIRT_FLAP_BIKE_FREQ_RANGE + AE_SHIRT_FLAP_BIKE_MIN_FREQ;
-        }
-    }
-
-    if (m_pParentPed->GetPedIntelligence())
-        bIsParachuting = m_pParentPed->GetPedIntelligence()->GetUsingParachute();
-
-    if (bAllowAirNoise)
-    {
-        fRatio = m_pParentPed->m_vecMoveSpeed.Magnitude() / AE_MAX_PED_SPEED;
-        if (!bIsParachuting)
-        {
-            fShirtFlapMaxVol = AE_SHIRT_FLAP_ON_FOOT_MAX_VOL;
-            if (fRatio < MIN_AUDIO_FLAP_SPEED_ON_FOOT)
-                fRatio = 0.0f;
-            else
-                fRatio = (fRatio - MIN_AUDIO_FLAP_SPEED_ON_FOOT) / AUDIO_FLAP_SPEED_RANGE_ON_FOOT;
-        }
-        else
-        {
-            fShirtFlapMaxVol = AE_SHIRT_FLAP_PARACHUTE_MAX_VOL;
-
-            CAnimBlendAssociation *pAnim =
-                RpAnimBlendClumpGetAssociation((RpClump *)m_pParentPed->m_pRwObject, "FALL_SkyDive_accel");
-            if (pAnim)
-                fSkydiveRatio = pAnim->GetBlendAmount();
-            fSkydiveRatio = CLAMP(fSkydiveRatio, 0.0f, 1.0f);
-
-            pAnim = RpAnimBlendClumpGetAssociation((RpClump *)m_pParentPed->m_pRwObject, "Para_decel");
-            if (pAnim)
-                fParaDecelRatio = pAnim->GetBlendAmount();
-            fParaDecelRatio = CLAMP(fParaDecelRatio, 0.0f, 1.0f);
-        }
-        fRatio = CLAMP(fRatio, 0.0f, 1.0f);
-
-        fLogRatio = CAEAudioUtility::AudioLog10(fRatio);
-
-        fShirtFlapVolume = fShirtFlapMaxVol + fLogRatio * 20.0f;
-        fShirtFlapFrequency = fRatio * AE_SHIRT_FLAP_PARACHUTE_FREQ_RANGE + AE_SHIRT_FLAP_PARACHUTE_MIN_FREQ;
-    }
-
-    fShirtFlapFrequency *= AE_SHIRT_FLAP_SKYDIVE_FREQ * fSkydiveRatio + 1.0f;
-    fShirtFlapVolume += AE_SHIRT_FLAP_SKYDIVE_VOLUME * fSkydiveRatio;
-    fShirtFlapVolume += AE_SHIRT_FLAP_PARA_DECEL_VOLUME * fParaDecelRatio;
-
-    if (fShirtFlapVolume > m_fCurrentShirtFlapVolume)
-        m_fCurrentShirtFlapVolume =
-            MIN(m_fCurrentShirtFlapVolume + AE_PED_SOUND_STEP(AE_SHIRT_FLAP_INC), fShirtFlapVolume);
-    else if (fShirtFlapVolume <= m_fCurrentShirtFlapVolume)
-        m_fCurrentShirtFlapVolume =
-            MAX(m_fCurrentShirtFlapVolume - AE_PED_SOUND_STEP(AE_SHIRT_FLAP_DEC), fShirtFlapVolume);
-
-    if (fShirtFlapVolume < AE_WIND_SHIRT_MIN_SMOOTHED_VOLUME && m_fCurrentShirtFlapVolume < AE_WIND_SHIRT_MIN_SMOOTHED_VOLUME)
-        m_fCurrentShirtFlapVolume = fShirtFlapVolume;
-
-    if (m_fCurrentShirtFlapVolume <= AE_VOLUME_SILENT)
-        m_ShirtFlapTwinLoopSound.StopSoundAndForget();
-    else
-        PlayShirtFlap(m_fCurrentShirtFlapVolume, fShirtFlapFrequency);
-}

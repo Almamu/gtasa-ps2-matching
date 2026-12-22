@@ -64,8 +64,9 @@
 #include "../Vehicles/Vehicle.h"
 #include "../Core/ModelIds.h"
 
-bool CWeapon::ms_bTakePhoto;
 bool CWeapon::ms_bPhotographHasBeenTaken;
+
+bool CWeapon::ms_bTakePhoto;
 CColModel CWeapon::ms_PelletTestCol;
 float CWeapon::ms_fExtinguisherAimAngle = -0.34906587f;
 float fPlayerAimScale = 0.75f;

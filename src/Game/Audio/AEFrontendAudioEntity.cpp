@@ -38,13 +38,6 @@ Bool8 CAEFrontendAudioEntity::IsLoadingTuneActive()
     return AESoundManager.AreSoundsOfThisEventPlayingForThisEntity(AUDIO_EVENT_FRONTEND_LOADING_TUNE_START, this);
 }
 
-Bool8 CAEFrontendAudioEntity::IsRadioTuneSoundActive()
-{
-    if (TIMER_PAUSED)
-        return m_RadioTuneSoundInPause.GetCurrentlyInUse();
-    return m_RadioTuneSound.GetCurrentlyInUse();
-}
-
 // The original keeps 0 in ebx for the whole function (`push ebx` for each 0 argument), except in the RESPRAY,
 // TIMER_COUNT and LOADING_TUNE_START cases, where ebx holds the case's event constant (10h, 21h, 32h) and the zeros are
 // immediates. Steam's VC10 build (4e8030) is this text's VC10 code but for the radio clicks' SetEnvironment constant
@@ -733,4 +726,11 @@ void CAEFrontendAudioEntity::VirtualChannelSoundAllocated(Int16 VirtualChannel, 
             m_bWakeupAmplifierEventTriggered = FALSE;
         }
     }
+}
+
+Bool8 CAEFrontendAudioEntity::IsRadioTuneSoundActive()
+{
+    if (TIMER_PAUSED)
+        return m_RadioTuneSoundInPause.GetCurrentlyInUse();
+    return m_RadioTuneSound.GetCurrentlyInUse();
 }

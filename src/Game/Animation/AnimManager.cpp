@@ -20,9 +20,11 @@
 
 CAnimBlendHierarchy CAnimManager::ms_aAnimations[NUM_ANIMATIONS];
 CAnimBlock CAnimManager::ms_aAnimBlocks[NUM_ANIM_BLOCKS];
-CAnimBlendAssocGroup *CAnimManager::ms_aAnimAssocGroups;
-int32 CAnimManager::ms_numAnimBlocks;
 int32 CAnimManager::ms_numAnimations;
+
+int32 CAnimManager::ms_numAnimBlocks;
+
+CAnimBlendAssocGroup *CAnimManager::ms_aAnimAssocGroups;
 CLinkList<CAnimBlendHierarchy *> CAnimManager::ms_animCache;
 int32 CAnimManager::ms_numAnimAssocDefinitions;
 
@@ -553,6 +555,18 @@ int32 CAnimManager::RegisterAnimBlock(const char *pName)
     return (int32)(pAnimBlock - ms_aAnimBlocks);
 }
 
+void CAnimManager::LoadAnimFile(const char *pShortName)
+{
+    RwStream *pStream;
+
+    // the name opened as it is on the PS2 (108a40): no copy through sprintf
+    pStream = RwStreamOpen(rwSTREAMFILENAME, rwSTREAMREAD, pShortName);
+
+    LoadAnimFile(pStream, true, NULL);
+
+    RwStreamClose(pStream, NULL);
+}
+
 // The ANP2/ANP3 path comes first in the source (the two `new`s' EH states) and ends in its own copy of the tail and a
 // `return`; libGTASA's DWARF has its own pAnimBlock (line 1040) apart from the function-scope one (line 1263). The old
 // format's KRT0 keys have no clamps here, and the ANP3 flag is an if/else (below).
@@ -944,18 +958,6 @@ void CAnimManager::LoadAnimFile(RwStream *pStream, bool bLoadCompressed,
 
     if (animIndex > ms_numAnimations)
         ms_numAnimations = animIndex;
-}
-
-void CAnimManager::LoadAnimFile(const char *pShortName)
-{
-    RwStream *pStream;
-
-    // the name opened as it is on the PS2 (108a40): no copy through sprintf
-    pStream = RwStreamOpen(rwSTREAMFILENAME, rwSTREAMREAD, pShortName);
-
-    LoadAnimFile(pStream, true, NULL);
-
-    RwStreamClose(pStream, NULL);
 }
 
 void CAnimManager::RemoveLastAnimFile()

@@ -168,14 +168,17 @@ static const CVector s_RCBaronOrdnancePos(0.0f, 0.0f, 0.0f);
 // (was the end of unk_c1cc1c)
 int32 vehicleUnreferencedWords[3];
 static uint32 ROTOR_LAST_COL_TIME;
-bool CVehicle::s_bPlaneGunsEjectShellCasings;
-bool8 CVehicle::ms_forceVehicleLightsOff;
 CVehicle *CVehicle::m_aSpecialColVehicle[NUM_SPECIAL_COL_MODELS];
 int CVehicle::m_nLastControlInput;
 bool CVehicle::m_bEnableMouseFlying;
 bool CVehicle::m_bEnableMouseSteering;
-bool CVehicle::bDisableRemoteDetonationOnContact;
 bool CVehicle::bDisableRemoteDetonation;
+
+bool CVehicle::bDisableRemoteDetonationOnContact;
+
+bool8 CVehicle::ms_forceVehicleLightsOff;
+
+bool CVehicle::s_bPlaneGunsEjectShellCasings;
 tHydraulicData CVehicle::m_aSpecialHydraulicData[NUM_SPECIAL_COL_MODELS];
 // real name unknown: nothing in the original refers to c1cb5c-c1cb5f, between gpClumpToAddTo and
 // m_aSpecialHydraulicData (was the end of unk_c1cb58)

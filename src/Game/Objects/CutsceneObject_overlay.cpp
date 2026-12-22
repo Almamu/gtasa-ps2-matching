@@ -41,16 +41,6 @@ CCutsceneObject::~CCutsceneObject()
     }
 }
 
-void CCutsceneObject::CreateShadow()
-{
-    if (m_nModelIndex >= 0 && m_nModelIndex < MODEL_CUTOBJ01)
-    {
-        m_pShadow = new CCutsceneShadow;
-        if (!m_pShadow->IsCreated())
-            m_pShadow->Create(GetRwObject(), 5, false, 2, false);
-    }
-}
-
 void CCutsceneObject::SetModelIndex(uint32 index)
 {
     CEntity::SetModelIndex(index);
@@ -64,6 +54,16 @@ void CCutsceneObject::SetModelIndex(uint32 index)
     }
 
     CModelInfo::GetModelInfo(index)->SetAlpha(255);
+}
+
+void CCutsceneObject::CreateShadow()
+{
+    if (m_nModelIndex >= 0 && m_nModelIndex < MODEL_CUTOBJ01)
+    {
+        m_pShadow = new CCutsceneShadow;
+        if (!m_pShadow->IsCreated())
+            m_pShadow->Create(GetRwObject(), 5, false, 2, false);
+    }
 }
 
 // Inferred name for the main executable's cutscene shadow submission routine.
