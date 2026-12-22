@@ -8,7 +8,7 @@ matched:
 - encode_one_block
 - finish_pass_gather
 - finish_pass_huff
-- func_00891610
+- jinit_huff_encoder
 - jpeg_gen_optimal_table
 - jpeg_make_c_derived_tbl
 - start_pass_huff_encoder

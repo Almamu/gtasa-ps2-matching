@@ -20,11 +20,11 @@ struct MovieStreamFile
 extern "C" int sceCdLayerSearchFile(sceCdlFILE *file, const char *path, int layer);
 extern "C" int printf(const char *, ...);
 extern "C" int DelayThread(int usec);
-int D_0066CC5C;  // (in main's .sbss)
+int gMovieStreamSectorOffset;  // (in main's .sbss)
 
 extern "C" int strFileOpen(MovieStreamFile *file, const char *filename)
 {
-    D_0066CC5C = 0;
+    gMovieStreamSectorOffset = 0;
     printf("file: %s\n", filename);
 
     if (CFileMgr::IsDVDDualLayer())
@@ -52,13 +52,13 @@ extern "C" int strFileRead(MovieStreamFile *file, void *buffer, int size)
     const int retryDelay = 1000000;
     int sectors = (size + CDSTREAM_SECTOR_SIZE - 1) / CDSTREAM_SECTOR_SIZE;
     int queued;
-    int firstSector = file->record.lsn + D_0066CC5C;
+    int firstSector = file->record.lsn + gMovieStreamSectorOffset;
     queued = CdStreamRead(movieChannel, buffer, firstSector, sectors);
     while (CdStreamSync(movieChannel) || !queued)
     {
         DelayThread(retryDelay);
         queued = CdStreamRead(movieChannel, buffer, firstSector, sectors);
     }
-    D_0066CC5C += sectors;
+    gMovieStreamSectorOffset += sectors;
     return sectors * CDSTREAM_SECTOR_SIZE;
 }

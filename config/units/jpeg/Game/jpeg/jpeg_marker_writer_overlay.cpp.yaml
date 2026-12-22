@@ -5,7 +5,7 @@ matched:
 - emit_dqt
 - emit_sof
 - emit_sos
-- func_00894360
+- jinit_marker_writer
 - write_file_header
 - write_file_trailer
 - write_frame_header

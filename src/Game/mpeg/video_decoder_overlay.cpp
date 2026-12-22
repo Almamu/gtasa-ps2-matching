@@ -89,7 +89,7 @@ struct MoviePlaybackWork
     VideoOutputBuffer output;
 };
 
-extern MoviePlaybackWork *D_0066CC54;
+extern MoviePlaybackWork *gMoviePlaybackWork;
 extern "C" int viBufPutTs(VideoInputBuffer *, VideoTimestamp *);
 extern "C" void viBufFlush(VideoInputBuffer *);
 static int cpy2area(unsigned char *, int, unsigned char *, int,
@@ -103,7 +103,7 @@ extern "C" int videoDecPutTs(VideoDecoder *decoder, long long pts, long long dts
     timestamp.dts = dts;
     timestamp.position = start - decoder->input.data;
     timestamp.length = length;
-    return viBufPutTs(&D_0066CC54->decoder.input, &timestamp);
+    return viBufPutTs(&gMoviePlaybackWork->decoder.input, &timestamp);
 }
 
 static inline unsigned char *uncachedVideoBuffer(unsigned char *buffer)
@@ -126,7 +126,7 @@ extern "C" int videoDecFlush(VideoDecoder *decoder)
 
     int copied = cpy2area(uncachedVideoBuffer(first), firstLength,
         uncachedVideoBuffer(second), secondLength, sequenceEnd, sizeof(sequenceEnd), 0, 0);
-    viBufEndPut(&D_0066CC54->decoder.input, copied);
+    viBufEndPut(&gMoviePlaybackWork->decoder.input, copied);
     viBufFlush(&decoder->input);
     if (decoder->state == VIDEO_DECODER_NORMAL)
         decoder->state = VIDEO_DECODER_FLUSH;
@@ -197,19 +197,19 @@ extern "C" int mpegError(MpegDecoder *, void *data, void *)
 extern "C" int mpegNodata(MpegDecoder *, void *, void *)
 {
     switchThread();
-    viBufAddDMA(&D_0066CC54->decoder.input);
+    viBufAddDMA(&gMoviePlaybackWork->decoder.input);
     return 1;
 }
 
 extern "C" int mpegStopDMA(MpegDecoder *, void *, void *)
 {
-    viBufStopDMA(&D_0066CC54->decoder.input);
+    viBufStopDMA(&gMoviePlaybackWork->decoder.input);
     return 1;
 }
 
 extern "C" int mpegRestartDMA(MpegDecoder *, void *, void *)
 {
-    viBufRestartDMA(&D_0066CC54->decoder.input);
+    viBufRestartDMA(&gMoviePlaybackWork->decoder.input);
     return 1;
 }
 
@@ -217,7 +217,7 @@ extern "C" int mpegTS(MpegDecoder *, void *data, void *)
 {
     MpegTimestampCallbackData *callback = static_cast<MpegTimestampCallbackData *>(data);
     VideoTimestamp timestamp;
-    viBufGetTs(&D_0066CC54->decoder.input, &timestamp);
+    viBufGetTs(&gMoviePlaybackWork->decoder.input, &timestamp);
     callback->pts = timestamp.pts;
     callback->dts = timestamp.dts;
     return 1;
@@ -251,10 +251,10 @@ extern "C" void videoDecMain(void *data)
 {
     VideoDecoder *decoder = static_cast<VideoDecoder *>(data);
     viBufReset(&decoder->input);
-    voBufReset(&D_0066CC54->output);
+    voBufReset(&gMoviePlaybackWork->output);
     decBs0(decoder);
 
-    const volatile int &queuedFrames = D_0066CC54->output.count;
+    const volatile int &queuedFrames = gMoviePlaybackWork->output.count;
     while (queuedFrames)
     {
     }
@@ -284,7 +284,7 @@ extern "C" int decBs0(VideoDecoder *decoder)
         }
 
         VideoOutputFrame *frame;
-        while (!(frame = voBufGetData(&D_0066CC54->output)))
+        while (!(frame = voBufGetData(&gMoviePlaybackWork->output)))
             switchThread();
 
         if (sceMpegGetPicture(mpeg, frame->pixels, maximumMacroblocks) < 0)
@@ -295,16 +295,16 @@ extern "C" int decBs0(VideoDecoder *decoder)
             int i;
             int width = mpeg->width;
             int height = mpeg->height;
-            for (i = 0; i < D_0066CC54->output.size; ++i)
+            for (i = 0; i < gMoviePlaybackWork->output.size; ++i)
             {
-                setImageTag(D_0066CC54->output.tags[i].tags[0], D_0066CC54->output.data[i].pixels, 0,
+                setImageTag(gMoviePlaybackWork->output.tags[i].tags[0], gMoviePlaybackWork->output.data[i].pixels, 0,
                     width, height);
-                setImageTag(D_0066CC54->output.tags[i].tags[1], D_0066CC54->output.data[i].pixels, 1,
+                setImageTag(gMoviePlaybackWork->output.tags[i].tags[1], gMoviePlaybackWork->output.data[i].pixels, 1,
                     width, height);
             }
         }
 
-        voBufIncCount(&D_0066CC54->output);
+        voBufIncCount(&gMoviePlaybackWork->output);
         switchThread();
     }
 

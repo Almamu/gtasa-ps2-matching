@@ -162,6 +162,7 @@ _sceSnprintf_pf = 0x0053E448; // type:func
 sceVsnprintf = 0x0053E498; // type:func
 sceSnprintf = 0x0053E4D0; // type:func
 sceVprintf = 0x0053E518; // type:func
+scePrintf = 0x0053E588; // type:func
 
 // libkernl.a: sifcmd.o
 sceSifInitCmd = 0x0053E700; // type:func

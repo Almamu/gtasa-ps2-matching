@@ -19,24 +19,24 @@ typedef struct MpegImage
     int progressiveFrame;
     int topFieldFirst;
     int repeatFirstField;
-    int unknown44[6];
-    int unknown5C;
-    int unknown60;
+    int displayCenterOffsets[6];
+    int displayWidth;
+    int displayHeight;
     int unknown64;
 } MpegImage;
 
 typedef struct MpegUpdateState
 {
     char decoder[0xB4];
-    int unknownB4;
-    int unknownB8;
+    int countI;
+    int countP;
     char unknownBC[0x40];
-    int unknownFC;
+    int brokenLinkSet;
     char unknown100[0x4C];
     int progressiveSequence;
     char unknown150[0x8];
-    int unknown158;
-    int unknown15C;
+    int sequenceDisplayWidth;
+    int sequenceDisplayHeight;
     int pictureCodingType;
     char unknown164[0x20];
     int pictureStructure;
@@ -44,9 +44,9 @@ typedef struct MpegUpdateState
     char unknown18C[0x8];
     int repeatFirstField;
     int progressiveFrame;
-    int unknown19C[6];
-    int unknown1B4;
-    int unknown1B8;
+    int frameCenterOffsets[6];
+    int closedGop;
+    int brokenLink;
     char unknown1BC[0xC];
     MpegImage *images[3][4]; /* per frame, top and bottom field: forward, backward, current, the third buffer */
     char unknown1F8[0x640];
@@ -67,29 +67,29 @@ int _updateRefImage(MpegUpdateState *state, int secondField)
         state->images[0][2] = state->images[0][3];
         state->images[1][2] = state->images[1][3];
         state->images[2][2] = state->images[2][3];
-        if (state->unknownB4 + state->unknownB8 >= needed)
+        if (state->countI + state->countP >= needed)
         {
-            state->unknownFC = 0;
-            state->unknown1B8 = 0;
-            state->unknown1B4 = 0;
+            state->brokenLinkSet = 0;
+            state->brokenLink = 0;
+            state->closedGop = 0;
         }
-        if ((state->unknownFC || state->unknown1B8) && !state->unknown1B4)
+        if ((state->brokenLinkSet || state->brokenLink) && !state->closedGop)
         {
             state->images[0][0]->complete = 0;
             state->images[1][0]->complete = 0;
             state->images[2][0]->complete = 0;
         }
-        state->unknownFC = 0;
-        state->unknown1B8 = 0;
+        state->brokenLinkSet = 0;
+        state->brokenLink = 0;
         if (state->pictureStructure == SCE_MPEG_FRAME)
         {
-            if ((state->images[0][0]->complete == 1 || state->unknown1B4)
+            if ((state->images[0][0]->complete == 1 || state->closedGop)
                 && state->images[0][1]->complete == 1)
                 ready = 1;
         }
         else
         {
-            if (((state->images[1][0]->complete == 1 && state->images[2][0]->complete == 1) || state->unknown1B4)
+            if (((state->images[1][0]->complete == 1 && state->images[2][0]->complete == 1) || state->closedGop)
                 && state->images[1][1]->complete == 1 && state->images[2][1]->complete == 1)
                 ready = 1;
         }
@@ -148,13 +148,13 @@ int _updateRefImage(MpegUpdateState *state, int secondField)
     image->progressiveFrame = state->progressiveFrame;
     image->topFieldFirst = state->topFieldFirst;
     image->repeatFirstField = state->repeatFirstField;
-    image->unknown44[0] = state->unknown19C[0];
-    image->unknown44[1] = state->unknown19C[1];
-    image->unknown44[2] = state->unknown19C[2];
-    image->unknown44[3] = state->unknown19C[3];
-    image->unknown44[4] = state->unknown19C[4];
-    image->unknown44[5] = state->unknown19C[5];
-    image->unknown5C = state->unknown158;
-    image->unknown60 = state->unknown15C;
+    image->displayCenterOffsets[0] = state->frameCenterOffsets[0];
+    image->displayCenterOffsets[1] = state->frameCenterOffsets[1];
+    image->displayCenterOffsets[2] = state->frameCenterOffsets[2];
+    image->displayCenterOffsets[3] = state->frameCenterOffsets[3];
+    image->displayCenterOffsets[4] = state->frameCenterOffsets[4];
+    image->displayCenterOffsets[5] = state->frameCenterOffsets[5];
+    image->displayWidth = state->sequenceDisplayWidth;
+    image->displayHeight = state->sequenceDisplayHeight;
     return ready;
 }

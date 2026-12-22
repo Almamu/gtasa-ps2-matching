@@ -131,6 +131,6 @@ _sce_sdr_transIntr0Gp = 0x0089CCB0;
 _sce_sdr_transIntr1Gp = 0x0089CCB4;
 _sce_sdr_spu2IntrGp = 0x0089CCB8;
 D_0089CC88 = 0x0089CC88;
-D_0089CCBC = 0x0089CCBC;
+_sce_sdr_unusedWord = 0x0089CCBC;
 D_0089CCC0 = 0x0089CCC0;
 D_0089D284 = 0x0089D284;

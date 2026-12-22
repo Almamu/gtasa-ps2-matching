@@ -150,7 +150,7 @@ int _decodeOrSkipField(sceMpeg *mpeg, int decodeIndex, int decodeLimit)
     return result;
 }
 
-int func_005459B0(void);
+int EIntr(void);
 
 /* stops the IPU's two DMA channels (with DMA suspended around it) and resets the IPU */
 int sceMpegInit(void)
@@ -164,7 +164,7 @@ int sceMpegInit(void)
     *D4_CHCR &= ~D_CHCR_STR_M;
     *D_ENABLEW = *D_ENABLER & ~dmaSuspend;
     if (interruptsWereEnabled)
-        func_005459B0(); /* EIntr */
+        EIntr();
     *D3_QWC = 0;
     *D4_QWC = 0;
     sceIpuInit();

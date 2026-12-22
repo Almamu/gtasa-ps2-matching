@@ -19,7 +19,7 @@ glabel sceCdSync
     /* 41D108 0051CF88 9077438C */  lw         $v1, %lo(D_00627790)($v0)
     /* 41D10C 0051CF8C 03006018 */  blez       $v1, .L0051CF9C
     /* 41D110 0051CF90 6500043C */   lui       $a0, %hi(D_006525D8)
-    /* 41D114 0051CF94 62F9140C */  jal        func_0053E588
+    /* 41D114 0051CF94 62F9140C */  jal        scePrintf
     /* 41D118 0051CF98 D8258424 */   addiu     $a0, $a0, %lo(D_006525D8)
   .L0051CF9C:
     /* 41D11C 0051CF9C 6200113C */  lui        $s1, %hi(D_006277B4)

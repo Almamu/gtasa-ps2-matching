@@ -77,13 +77,13 @@ extern "C"
 
 void *jpeg_alloc_small(j_common_ptr, int, size_t);
 void *jpeg_alloc_large(j_common_ptr, int, size_t);
-JSAMPARRAY func_008A0280(j_common_ptr, int, JDIMENSION, JDIMENSION);
-JBLOCKARRAY func_008A03D0(j_common_ptr, int, JDIMENSION, JDIMENSION);
+JSAMPARRAY alloc_sarray(j_common_ptr, int, JDIMENSION, JDIMENSION);
+JBLOCKARRAY alloc_barray(j_common_ptr, int, JDIMENSION, JDIMENSION);
 jvirt_sarray_ptr jpeg_request_virt_sarray(j_common_ptr, int, boolean, JDIMENSION, JDIMENSION, JDIMENSION);
 jvirt_barray_ptr jpeg_request_virt_barray(j_common_ptr, int, boolean, JDIMENSION, JDIMENSION, JDIMENSION);
-void func_008A06D0(j_common_ptr);
-JSAMPARRAY func_008A0C90(j_common_ptr, jvirt_sarray_ptr, JDIMENSION, JDIMENSION, boolean);
-JBLOCKARRAY func_008A0F00(j_common_ptr, jvirt_barray_ptr, JDIMENSION, JDIMENSION, boolean);
+void realize_virt_arrays(j_common_ptr);
+JSAMPARRAY access_virt_sarray(j_common_ptr, jvirt_sarray_ptr, JDIMENSION, JDIMENSION, boolean);
+JBLOCKARRAY access_virt_barray(j_common_ptr, jvirt_barray_ptr, JDIMENSION, JDIMENSION, boolean);
 }
 
 struct jpeg_memory_manager
@@ -250,8 +250,7 @@ extern "C" void *jpeg_alloc_large(j_common_ptr cinfo, int pool, size_t bytes)
     return header + 1;
 }
 
-// libjpeg alloc_sarray. The overlay still references this symbol by address.
-extern "C" JSAMPARRAY func_008A0280(j_common_ptr cinfo, int pool, JDIMENSION columns, JDIMENSION rows)
+extern "C" JSAMPARRAY alloc_sarray(j_common_ptr cinfo, int pool, JDIMENSION columns, JDIMENSION rows)
 {
     jpeg_memory_manager *mem = reinterpret_cast<jpeg_memory_manager *>(cinfo->mem);
     long maxRows = (1000000000L - sizeof(jpeg_pool_header)) / ((long)columns * sizeof(JSAMPLE));
@@ -283,8 +282,7 @@ extern "C" JSAMPARRAY func_008A0280(j_common_ptr cinfo, int pool, JDIMENSION col
     return result;
 }
 
-// libjpeg alloc_barray. The overlay still references this symbol by address.
-extern "C" JBLOCKARRAY func_008A03D0(j_common_ptr cinfo, int pool, JDIMENSION columns, JDIMENSION rows)
+extern "C" JBLOCKARRAY alloc_barray(j_common_ptr cinfo, int pool, JDIMENSION columns, JDIMENSION rows)
 {
     jpeg_memory_manager *mem = reinterpret_cast<jpeg_memory_manager *>(cinfo->mem);
     long maxRows = (1000000000L - sizeof(jpeg_pool_header)) / ((long)columns * sizeof(JBLOCK));
@@ -424,8 +422,7 @@ extern "C" void jpeg_barray_io(j_common_ptr cinfo, jvirt_barray_ptr array, boole
     }
 }
 
-// libjpeg realize_virt_arrays. The existing overlay symbol is used by callers.
-extern "C" void func_008A06D0(j_common_ptr cinfo)
+extern "C" void realize_virt_arrays(j_common_ptr cinfo)
 {
     jpeg_memory_manager *mem = reinterpret_cast<jpeg_memory_manager *>(cinfo->mem);
     long minimum = 0;
@@ -479,7 +476,7 @@ extern "C" void func_008A06D0(j_common_ptr cinfo)
                                         (long)sampleArray->rows_in_array * (long)sampleArray->samplesperrow * sizeof(JSAMPLE));
                 sampleArray->b_s_open = TRUE;
             }
-            sampleArray->mem_buffer = func_008A0280(cinfo, 1, sampleArray->samplesperrow, sampleArray->rows_in_mem);
+            sampleArray->mem_buffer = alloc_sarray(cinfo, 1, sampleArray->samplesperrow, sampleArray->rows_in_mem);
             sampleArray->rowsperchunk = mem->last_rowsperchunk;
             sampleArray->cur_start_row = 0;
             sampleArray->first_undef_row = 0;
@@ -500,7 +497,7 @@ extern "C" void func_008A06D0(j_common_ptr cinfo)
                                         (long)blockArray->rows_in_array * (long)blockArray->blocksperrow * sizeof(JBLOCK));
                 blockArray->b_s_open = TRUE;
             }
-            blockArray->mem_buffer = func_008A03D0(cinfo, 1, blockArray->blocksperrow, blockArray->rows_in_mem);
+            blockArray->mem_buffer = alloc_barray(cinfo, 1, blockArray->blocksperrow, blockArray->rows_in_mem);
             blockArray->rowsperchunk = mem->last_rowsperchunk;
             blockArray->cur_start_row = 0;
             blockArray->first_undef_row = 0;
@@ -511,8 +508,7 @@ extern "C" void func_008A06D0(j_common_ptr cinfo)
 
 extern "C" void jzero_far(void *, size_t);
 
-// libjpeg access_virt_sarray. The existing overlay symbol is used by callers.
-extern "C" JSAMPARRAY func_008A0C90(j_common_ptr cinfo, jvirt_sarray_ptr array,
+extern "C" JSAMPARRAY access_virt_sarray(j_common_ptr cinfo, jvirt_sarray_ptr array,
                                                   JDIMENSION start, JDIMENSION count, boolean writable)
 {
     JDIMENSION end = start + count;
@@ -588,8 +584,7 @@ extern "C" JSAMPARRAY func_008A0C90(j_common_ptr cinfo, jvirt_sarray_ptr array,
     return array->mem_buffer + (start - array->cur_start_row);
 }
 
-// libjpeg access_virt_barray. The existing overlay symbol is used by callers.
-extern "C" JBLOCKARRAY func_008A0F00(j_common_ptr cinfo, jvirt_barray_ptr array,
+extern "C" JBLOCKARRAY access_virt_barray(j_common_ptr cinfo, jvirt_barray_ptr array,
                                                   JDIMENSION start, JDIMENSION count, boolean writable)
 {
     JDIMENSION end = start + count;
@@ -729,8 +724,7 @@ extern "C" void jpeg_self_destruct(j_common_ptr cinfo)
     jpeg_mem_term(cinfo);
 }
 
-// libjpeg jinit_memory_mgr. Keep the existing overlay symbol used by the decompressor.
-extern "C" void func_008A13B0(j_common_ptr cinfo)
+extern "C" void jinit_memory_mgr(j_common_ptr cinfo)
 {
     cinfo->mem = NULL;
     long memoryLimit = jpeg_mem_init(cinfo);
@@ -746,13 +740,13 @@ extern "C" void func_008A13B0(j_common_ptr cinfo)
 
     mem->pub.alloc_small = jpeg_alloc_small;
     mem->pub.alloc_large = jpeg_alloc_large;
-    mem->pub.alloc_sarray = func_008A0280;
-    mem->pub.alloc_barray = func_008A03D0;
+    mem->pub.alloc_sarray = alloc_sarray;
+    mem->pub.alloc_barray = alloc_barray;
     mem->pub.request_virt_sarray = jpeg_request_virt_sarray;
     mem->pub.request_virt_barray = jpeg_request_virt_barray;
-    mem->pub.realize_virt_arrays = func_008A06D0;
-    mem->pub.access_virt_sarray = func_008A0C90;
-    mem->pub.access_virt_barray = func_008A0F00;
+    mem->pub.realize_virt_arrays = realize_virt_arrays;
+    mem->pub.access_virt_sarray = access_virt_sarray;
+    mem->pub.access_virt_barray = access_virt_barray;
     mem->pub.free_pool = jpeg_free_pool;
     mem->pub.self_destruct = jpeg_self_destruct;
     mem->pub.max_alloc_chunk = 1000000000;
@@ -781,8 +775,7 @@ extern "C" void func_008A13B0(j_common_ptr cinfo)
     }
 }
 
-// libjpeg jpeg_destroy. Existing overlay callers use this symbol directly.
-extern "C" void func_00895160(j_common_ptr cinfo)
+extern "C" void jpeg_destroy(j_common_ptr cinfo)
 {
     if (cinfo->mem)
         cinfo->mem->self_destruct(cinfo);
@@ -845,8 +838,7 @@ extern "C" void jpeg_add_quant_table(j_compress_ptr cinfo, int tableIndex, const
     table->sent_table = FALSE;
 }
 
-// libjpeg jpeg_abort. Existing overlay callers use this symbol directly.
-extern "C" void func_00895100(j_common_ptr cinfo)
+extern "C" void jpeg_abort(j_common_ptr cinfo)
 {
     enum
     {

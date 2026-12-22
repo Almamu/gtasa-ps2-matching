@@ -137,7 +137,7 @@ struct MovieDisplayWork
     MovieDoubleBuffer buffers;
 };
 
-extern MoviePlaybackWork *D_0066CC54;
+extern MoviePlaybackWork *gMoviePlaybackWork;
 
 struct sceDmaChan;
 extern "C" sceDmaChan *sceDmaGetChan(int);
@@ -147,7 +147,7 @@ extern "C" int sceGsPutDrawEnv(sceGifTag *);
 extern "C" int sceGsSyncPath(int, int);
 extern "C" void FlushCache(int);
 
-#define MOVIE_DISPLAY_WORK (reinterpret_cast<MovieDisplayWork *>(D_0066CC54))
+#define MOVIE_DISPLAY_WORK (reinterpret_cast<MovieDisplayWork *>(gMoviePlaybackWork))
 
 extern "C" void clearGsMem(int red, int green, int blue, int width, int height)
 {

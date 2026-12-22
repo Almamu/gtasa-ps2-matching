@@ -202,7 +202,7 @@ inline void alloc_context_pointers(j_decompress_ptr cinfo)
     }
 }
 
-extern "C" void func_0089B8D0(j_decompress_ptr cinfo, boolean need_full_buffer)
+extern "C" void jinit_d_main_controller(j_decompress_ptr cinfo, boolean need_full_buffer)
 {
     jpeg_main_controller *main;
     int ci, rgroup, groups;

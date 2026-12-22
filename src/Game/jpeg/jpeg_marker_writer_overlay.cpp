@@ -157,7 +157,7 @@ extern "C" void write_tables_only(j_compress_ptr cinfo)
     emit_marker(cinfo, M_EOI);
 }
 
-extern "C" void func_00894360(j_compress_ptr cinfo)
+extern "C" void jinit_marker_writer(j_compress_ptr cinfo)
 {
     jpeg_marker_writer_impl *marker = static_cast<jpeg_marker_writer_impl *>(cinfo->mem->alloc_small(
         reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, sizeof(jpeg_marker_writer_impl)));

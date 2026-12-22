@@ -206,7 +206,7 @@ extern "C" void h2v2_fancy_upsample(j_decompress_ptr cinfo, jpeg_component_info 
     }
 }
 
-extern "C" void func_0089F2C0(j_decompress_ptr cinfo)
+extern "C" void jinit_upsampler(j_decompress_ptr cinfo)
 {
     enum { JPOOL_IMAGE = 1, JERR_CCIR601_NOTIMPL = 25, JERR_FRACT_SAMPLE_NOTIMPL = 38 };
     jpeg_separate_upsampler *upsample;

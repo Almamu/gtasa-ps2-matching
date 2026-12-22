@@ -1,7 +1,7 @@
 #include <libmpeg.h>
 
 extern int DIntr(void);
-extern int func_005459B0(void);
+extern int EIntr(void);
 
 void receiveDataFromIPU(void *destination, int bytes)
 {
@@ -23,5 +23,5 @@ void receiveDataFromIPU(void *destination, int bytes)
     *D3_QWC = bytes >> 4;
     *D3_CHCR = 0x100;
     if (interruptsEnabled)
-        func_005459B0();
+        EIntr();
 }

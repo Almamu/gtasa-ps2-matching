@@ -6,7 +6,7 @@
 
 // Android's AEBankLoader.h (its name, unconfirmed): the most sounds a bank holds
 #define SFX_BANK_MAX_SOUNDS 400
-// the bank and sound load requests queued at once, a ring (field_24). Real name unknown: Android has the literal
+// the bank and sound load requests queued at once, a ring (m_aRequests). Real name unknown: Android has the literal
 #define BANK_MAX_REQUESTS 50  // real name unknown
 // a request's Status: free, waiting for the stream channel, reading the bank (or the sound's header) and reading a lone
 // sound's data. Real names unknown: Android's loader reads its banks another way
@@ -14,7 +14,7 @@
 #define BANK_REQUEST_WAITING 1  // real name unknown
 #define BANK_REQUEST_READING 2  // real name unknown
 #define BANK_REQUEST_READING_SOUND 3  // real name unknown
-// the CdStream channel the bank loader reads on (field_66a). Real name unknown: Android's
+// the CdStream channel the bank loader reads on (m_nStreamingChannel). Real name unknown: Android's
 // loader reads its banks another way
 #define BANK_CDSTREAM_CHANNEL 4  // real name unknown
 
@@ -83,15 +83,15 @@ protected:
     Int16 m_nSfxPakCount;
     Int16 m_lastBankSlotLoaded;
     Bool8 m_bInitialised;
-    UInt32 field_18;
-    char *field_1c;
-    int32 *field_20;
-    tBankRequest field_24[BANK_MAX_REQUESTS];
-    Int16 field_664;
-    Int16 field_666;
-    Int16 field_668;
-    Int16 field_66a;
-    Int16 field_66c[60];  // a bank slot's: 60 from the 0x6e4 bytes CAEAudioHardware::Initialise allocates
+    UInt32 m_nSoundBufferSize;
+    char *m_pSoundBuffer;
+    int32 *m_pSfxPakStreamHandles;
+    tBankRequest m_aRequests[BANK_MAX_REQUESTS];
+    Int16 m_nRequestHead;
+    Int16 m_nRequestCount;
+    Int16 m_nRequestTail;
+    Int16 m_nStreamingChannel;
+    Int16 m_aBankSlotSound[60];  // a bank slot's: 60 from the 0x6e4 bytes CAEAudioHardware::Initialise allocates
 
 public:
     Bool8 Initialise();

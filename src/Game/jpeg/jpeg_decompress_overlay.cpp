@@ -2,10 +2,10 @@
 
 #include <string.h>
 
-extern "C" void func_008A13B0(j_common_ptr cinfo);
-extern "C" void func_00895160(j_common_ptr cinfo);
-extern "C" void func_0089E120(j_decompress_ptr cinfo);
-extern "C" void func_0089AC00(j_decompress_ptr cinfo);
+extern "C" void jinit_memory_mgr(j_common_ptr cinfo);
+extern "C" void jpeg_destroy(j_common_ptr cinfo);
+extern "C" void jinit_marker_reader(j_decompress_ptr cinfo);
+extern "C" void jinit_input_controller(j_decompress_ptr cinfo);
 
 void jpeg_CreateDecompress(j_decompress_ptr cinfo, int version, size_t structSize)
 {
@@ -37,7 +37,7 @@ void jpeg_CreateDecompress(j_decompress_ptr cinfo, int version, size_t structSiz
     cinfo->err = error;
     cinfo->client_data = clientData;
     cinfo->is_decompressor = TRUE;
-    func_008A13B0(reinterpret_cast<j_common_ptr>(cinfo));
+    jinit_memory_mgr(reinterpret_cast<j_common_ptr>(cinfo));
 
     cinfo->progress = NULL;
     cinfo->src = NULL;
@@ -50,14 +50,14 @@ void jpeg_CreateDecompress(j_decompress_ptr cinfo, int version, size_t structSiz
         cinfo->ac_huff_tbl_ptrs[i] = NULL;
     }
     cinfo->marker_list = NULL;
-    func_0089E120(cinfo);
-    func_0089AC00(cinfo);
+    jinit_marker_reader(cinfo);
+    jinit_input_controller(cinfo);
     cinfo->global_state = DSTATE_START;
 }
 
 void jpeg_destroy_decompress(j_decompress_ptr cinfo)
 {
-    func_00895160(reinterpret_cast<j_common_ptr>(cinfo));
+    jpeg_destroy(reinterpret_cast<j_common_ptr>(cinfo));
 }
 
 extern "C" void default_decompress_parms(j_decompress_ptr cinfo)
@@ -186,7 +186,7 @@ enum
 };
 
 extern "C" int jpeg_consume_input(j_decompress_ptr cinfo);
-extern "C" void func_00895100(j_common_ptr cinfo);
+extern "C" void jpeg_abort(j_common_ptr cinfo);
 
 int jpeg_read_header(j_decompress_ptr cinfo, boolean requireImage)
 {
@@ -209,7 +209,7 @@ int jpeg_read_header(j_decompress_ptr cinfo, boolean requireImage)
             cinfo->err->msg_code = JERR_NO_IMAGE;
             cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
         }
-        func_00895100(reinterpret_cast<j_common_ptr>(cinfo));
+        jpeg_abort(reinterpret_cast<j_common_ptr>(cinfo));
         result = JPEG_HEADER_TABLES_ONLY;
         break;
     case JPEG_SUSPENDED:
@@ -284,11 +284,11 @@ boolean jpeg_finish_decompress(j_decompress_ptr cinfo)
             return FALSE;
     }
     cinfo->src->term_source(cinfo);
-    func_00895100(reinterpret_cast<j_common_ptr>(cinfo));
+    jpeg_abort(reinterpret_cast<j_common_ptr>(cinfo));
     return TRUE;
 }
 
-extern "C" void func_0089E980(j_decompress_ptr cinfo);
+extern "C" void jinit_master_decompress(j_decompress_ptr cinfo);
 extern "C" int output_pass_setup(j_decompress_ptr cinfo);
 
 int jpeg_start_decompress(j_decompress_ptr cinfo)
@@ -297,7 +297,7 @@ int jpeg_start_decompress(j_decompress_ptr cinfo)
 
     if (cinfo->global_state == DSTATE_READY)
     {
-        func_0089E980(cinfo);
+        jinit_master_decompress(cinfo);
         if (cinfo->buffered_image)
         {
             cinfo->global_state = DSTATE_BUFIMAGE;

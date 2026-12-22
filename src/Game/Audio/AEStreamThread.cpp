@@ -35,7 +35,7 @@ bool CAEStreamThread::Initialise(CAEStreamingChannel *pStreamingChannel)
     m_activeTrackID = pStreamingChannel->GetActiveTrackID();
     m_trackLengthMs = pStreamingChannel->GetLength();
 
-    m_thread = CreateThread(NULL, 0, MainLoop, this, CREATE_SUSPENDED, &field_4);
+    m_thread = CreateThread(NULL, 0, MainLoop, this, CREATE_SUSPENDED, &m_threadId);
     SetThreadPriority(m_thread, THREAD_PRIORITY_NORMAL);
     InitializeCriticalSection(&m_mutex);
 

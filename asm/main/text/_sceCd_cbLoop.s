@@ -48,7 +48,7 @@ glabel _sceCd_cbLoop
     /* 41C764 0051C5E4 04004018 */  blez       $v0, .L0051C5F8
     /* 41C768 0051C5E8 A024C426 */   addiu     $a0, $s6, %lo(D_006524A0)
     /* 41C76C 0051C5EC 40A9458E */  lw         $a1, %lo(D_0086A940)($s2)
-    /* 41C770 0051C5F0 62F9140C */  jal        func_0053E588
+    /* 41C770 0051C5F0 62F9140C */  jal        scePrintf
     /* 41C774 0051C5F4 E477268E */   lw        $a2, %lo(D_006277E4)($s1)
   .L0051C5F8:
     /* 41C778 0051C5F8 40A9438E */  lw         $v1, %lo(D_0086A940)($s2)

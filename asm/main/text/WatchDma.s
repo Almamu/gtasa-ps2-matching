@@ -29,7 +29,7 @@ glabel WatchDma
   .L00549C78:
     /* 449DF8 00549C78 05000106 */  bgez       $s0, .L00549C90
     /* 449DFC 00549C7C 00000000 */   nop
-    /* 449E00 00549C80 62F9140C */  jal        func_0053E588
+    /* 449E00 00549C80 62F9140C */  jal        scePrintf
     /* 449E04 00549C84 D04B6426 */   addiu     $a0, $s3, %lo(D_00654BD0)
     /* 449E08 00549C88 D828150C */  jal        sceDmaPause
     /* 449E0C 00549C8C 2D202002 */   daddu     $a0, $s1, $zero

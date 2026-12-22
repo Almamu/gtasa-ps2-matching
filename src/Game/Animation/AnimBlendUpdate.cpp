@@ -147,7 +147,7 @@ void RpAnimBlendNodeUpdateKeyframes(AnimBlendFrameData *pFrameData, AnimBlendUpd
 // The DMA channels' register blocks, VIF0's first (main's rodata at 0x005F7790): toSPR's (9) and fromSPR's (8) for the
 // waits
 struct DmaChannelRegisters;
-extern DmaChannelRegisters *const D_005F7790[];
+extern DmaChannelRegisters *const gDmaChannelRegisters[];
 
 // Waits for a DMA channel's transfer: CPCOND0 polled with bc0t/bc0f, then the channel's start bit, as CGame::Init1
 // (Init_overlay.cpp) does. Metrowerks has no way to emit the COP0 condition branches (spimdisasm flags them as
@@ -255,7 +255,7 @@ void RpAnimBlendClumpUpdateAnimations(RpClump *pClump, float fTimeStep, bool bOn
 
     animBlendUpdateData.apAnimBlendNodeArrays[index] = NULL;
 
-    WAIT_FOR_DMA(D_005F7790[9]);
+    WAIT_FOR_DMA(gDmaChannelRegisters[9]);
 
     // the node arrays' tags become cnt tags, for fromSPR's destination chain to write them back
     for (index = 0; (nodeAddr = (uint32)animBlendUpdateData.apAnimBlendNodeArrays[index]) != 0; index++)
@@ -312,7 +312,7 @@ void RpAnimBlendClumpUpdateAnimations(RpClump *pClump, float fTimeStep, bool bOn
 
     RwFrameUpdateObjects(RpClumpGetFrame(pClump));
 
-    WAIT_FOR_DMA(D_005F7790[8]);
+    WAIT_FOR_DMA(gDmaChannelRegisters[8]);
 }
 
 void RpAnimBlendNodeUpdateKeyframes(AnimBlendFrameData *pFrameData, AnimBlendUpdateData *pAnimBlendUpdateData,

@@ -11,7 +11,7 @@ class CAEStreamingChannel;
 class CAEStreamThread
 {
     HANDLE m_thread;  // 0x0
-    DWORD field_4;  // 0x4: CreateThread's thread ID
+    DWORD m_threadId;  // 0x4: CreateThread's thread ID
     CAEStreamingChannel *m_pStreamingChannel;  // 0x8
     CAETrackLoader *m_pTrackLoader;  // 0xc
     bool m_bInitialised;  // 0x10

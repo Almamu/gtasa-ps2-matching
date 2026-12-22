@@ -70,7 +70,7 @@ glabel sceCdInit
     /* 41D4E8 0051D368 9077E28E */  lw         $v0, %lo(D_00627790)($s7)
     /* 41D4EC 0051D36C 03004018 */  blez       $v0, .L0051D37C
     /* 41D4F0 0051D370 DC77A68E */   lw        $a2, %lo(D_006277DC)($s5)
-    /* 41D4F4 0051D374 62F9140C */  jal        func_0053E588
+    /* 41D4F4 0051D374 62F9140C */  jal        scePrintf
     /* 41D4F8 0051D378 3826C426 */   addiu     $a0, $s6, %lo(D_00652638)
   .L0051D37C:
     /* 41D4FC 0051D37C 1000023C */  lui        $v0, %hi(D_FFFFF)
@@ -172,7 +172,7 @@ glabel sceCdInit
     /* 41D65C 0051D4DC 9077438C */  lw         $v1, %lo(D_00627790)($v0)
     /* 41D660 0051D4E0 03006018 */  blez       $v1, .L0051D4F0
     /* 41D664 0051D4E4 6500043C */   lui       $a0, %hi(D_00652658)
-    /* 41D668 0051D4E8 62F9140C */  jal        func_0053E588
+    /* 41D668 0051D4E8 62F9140C */  jal        scePrintf
     /* 41D66C 0051D4EC 58268424 */   addiu     $a0, $a0, %lo(D_00652658)
   .L0051D4F0:
     /* 41D670 0051D4F0 1C72140C */  jal        cdvd_exit

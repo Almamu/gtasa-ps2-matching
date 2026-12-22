@@ -73,7 +73,7 @@ glabel sceCdLayerSearchFile
     /* 41CCC0 0051CB40 05004018 */  blez       $v0, .L0051CB58
     /* 41CCC4 0051CB44 1000023C */   lui       $v0, %hi(D_FFFFF)
     /* 41CCC8 0051CB48 6500043C */  lui        $a0, %hi(D_00652528)
-    /* 41CCCC 0051CB4C 62F9140C */  jal        func_0053E588
+    /* 41CCCC 0051CB4C 62F9140C */  jal        scePrintf
     /* 41CCD0 0051CB50 28258424 */   addiu     $a0, $a0, %lo(D_00652528)
     /* 41CCD4 0051CB54 1000023C */  lui        $v0, (0x100000 >> 16)
   .L0051CB58:
@@ -129,7 +129,7 @@ glabel sceCdLayerSearchFile
     /* 41CD80 0051CC00 6500043C */   lui       $a0, %hi(D_00652548)
     /* 41CD84 0051CC04 8700053C */  lui        $a1, %hi(D_0086A9E4)
     /* 41CD88 0051CC08 48258424 */  addiu      $a0, $a0, %lo(D_00652548)
-    /* 41CD8C 0051CC0C 62F9140C */  jal        func_0053E588
+    /* 41CD8C 0051CC0C 62F9140C */  jal        scePrintf
     /* 41CD90 0051CC10 E4A9A524 */   addiu     $a1, $a1, %lo(D_0086A9E4)
   .L0051CC14:
     /* 41CD94 0051CC14 1000A28F */  lw         $v0, 0x10($sp)
@@ -183,19 +183,19 @@ glabel sceCdLayerSearchFile
     /* 41CE4C 0051CCCC 10006018 */  blez       $v1, .L0051CD10
     /* 41CE50 0051CCD0 6500043C */   lui       $a0, %hi(D_00652560)
     /* 41CE54 0051CCD4 08006526 */  addiu      $a1, $s3, 0x8
-    /* 41CE58 0051CCD8 62F9140C */  jal        func_0053E588
+    /* 41CE58 0051CCD8 62F9140C */  jal        scePrintf
     /* 41CE5C 0051CCDC 60258424 */   addiu     $a0, $a0, %lo(D_00652560)
     /* 41CE60 0051CCE0 9077828E */  lw         $v0, %lo(D_00627790)($s4)
     /* 41CE64 0051CCE4 0A004018 */  blez       $v0, .L0051CD10
     /* 41CE68 0051CCE8 6500043C */   lui       $a0, %hi(D_00652570)
     /* 41CE6C 0051CCEC 0400658E */  lw         $a1, 0x4($s3)
-    /* 41CE70 0051CCF0 62F9140C */  jal        func_0053E588
+    /* 41CE70 0051CCF0 62F9140C */  jal        scePrintf
     /* 41CE74 0051CCF4 70258424 */   addiu     $a0, $a0, %lo(D_00652570)
     /* 41CE78 0051CCF8 9077828E */  lw         $v0, %lo(D_00627790)($s4)
     /* 41CE7C 0051CCFC 04004018 */  blez       $v0, .L0051CD10
     /* 41CE80 0051CD00 6500043C */   lui       $a0, %hi(D_00652580)
     /* 41CE84 0051CD04 0000658E */  lw         $a1, 0x0($s3)
-    /* 41CE88 0051CD08 62F9140C */  jal        func_0053E588
+    /* 41CE88 0051CD08 62F9140C */  jal        scePrintf
     /* 41CE8C 0051CD0C 80258424 */   addiu     $a0, $a0, %lo(D_00652580)
   .L0051CD10:
     /* 41CE90 0051CD10 0020033C */  lui        $v1, (0x20000000 >> 16)

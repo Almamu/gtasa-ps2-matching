@@ -92,7 +92,7 @@ struct MpegStreamPacket
     long long dts;
 };
 
-extern MoviePlaybackWork *D_0066CC54;
+extern MoviePlaybackWork *gMoviePlaybackWork;
 
 extern "C" int audioDecSendToIOP(AudioDecoder *);
 extern "C" void audioDecBeginPut(AudioDecoder *, unsigned char **, int *, unsigned char **, int *);
@@ -104,7 +104,7 @@ static inline AudioDecoder *movieAudioDecoder()
 {
     // The movie work area stores its audio decoder at this offset (0x0089A950).
     const unsigned int audioDecoderOffset = 0x673038;
-    return reinterpret_cast<AudioDecoder *>(reinterpret_cast<unsigned char *>(D_0066CC54) + audioDecoderOffset);
+    return reinterpret_cast<AudioDecoder *>(reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + audioDecoderOffset);
 }
 
 extern "C" void proceedAudio()
@@ -145,7 +145,7 @@ extern "C" void ErrMessage(const char *);
 static inline VideoDecoder *movieVideoDecoder()
 {
     const unsigned int videoDecoderOffset = 0x672F80;
-    return reinterpret_cast<VideoDecoder *>(reinterpret_cast<unsigned char *>(D_0066CC54) + videoDecoderOffset);
+    return reinterpret_cast<VideoDecoder *>(reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + videoDecoderOffset);
 }
 
 static inline unsigned char *uncached(unsigned char *address)

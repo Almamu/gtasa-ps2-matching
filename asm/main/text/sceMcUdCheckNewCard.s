@@ -29,7 +29,7 @@ glabel sceMcUdCheckNewCard
     /* 434B18 00534998 04000A24 */   addiu     $t2, $zero, 0x4
     /* 434B1C 0053499C 05004010 */  beqz       $v0, .L005349B4
     /* 434B20 005349A0 6500043C */   lui       $a0, %hi(D_006533C0)
-    /* 434B24 005349A4 62F9140C */  jal        func_0053E588
+    /* 434B24 005349A4 62F9140C */  jal        scePrintf
     /* 434B28 005349A8 C0338424 */   addiu     $a0, $a0, %lo(D_006533C0)
     /* 434B2C 005349AC 02000010 */  b          .L005349B8
     /* 434B30 005349B0 A5FF0224 */   addiu     $v0, $zero, -0x5B

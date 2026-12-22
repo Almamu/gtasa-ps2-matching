@@ -1,7 +1,7 @@
 #include "video_output_buffer.h"
 
 extern "C" int DIntr();
-extern "C" int func_005459B0();
+extern "C" int EIntr();
 
 extern "C" void voBufCreate(VideoOutputBuffer *buffer, VideoOutputFrame *frames, VideoOutputTag *tags, int count)
 {
@@ -40,7 +40,7 @@ extern "C" void voBufIncCount(VideoOutputBuffer *buffer)
     buffer->tags[buffer->write].status = VIDEO_OUTPUT_FULL;
     ++buffer->count;
     buffer->write = (buffer->write + 1) % buffer->size;
-    func_005459B0();
+    EIntr();
 }
 
 extern "C" VideoOutputFrame *voBufGetData(VideoOutputBuffer *buffer)

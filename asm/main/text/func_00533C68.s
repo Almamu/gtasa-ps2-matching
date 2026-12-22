@@ -88,7 +88,7 @@ glabel sceMcInit
     /* 433F00 00533D80 0C004104 */  bgez       $v0, .L00533DB4
     /* 433F04 00533D84 C0C11226 */   addiu     $s2, $s0, %lo(D_0086C1C0)
     /* 433F08 00533D88 6500043C */  lui        $a0, %hi(D_00653358)
-    /* 433F0C 00533D8C 62F9140C */  jal        func_0053E588
+    /* 433F0C 00533D8C 62F9140C */  jal        scePrintf
     /* 433F10 00533D90 58338424 */   addiu     $a0, $a0, %lo(D_00653358)
     /* 433F14 00533D94 00000000 */  nop
   .L00533D98:
@@ -128,7 +128,7 @@ glabel sceMcInit
     /* 433F94 00533E14 0A024228 */  slti       $v0, $v0, 0x20A
     /* 433F98 00533E18 06004010 */  beqz       $v0, .L00533E34
     /* 433F9C 00533E1C 6500043C */   lui       $a0, %hi(D_00653370)
-    /* 433FA0 00533E20 62F9140C */  jal        func_0053E588
+    /* 433FA0 00533E20 62F9140C */  jal        scePrintf
     /* 433FA4 00533E24 70338424 */   addiu     $a0, $a0, %lo(D_00653370)
     /* 433FA8 00533E28 240060AE */  sw         $zero, 0x24($s3)
     /* 433FAC 00533E2C 0F000010 */  b          .L00533E6C
@@ -138,13 +138,13 @@ glabel sceMcInit
     /* 433FB8 00533E38 0E024228 */  slti       $v0, $v0, 0x20E
     /* 433FBC 00533E3C 0A004010 */  beqz       $v0, .L00533E68
     /* 433FC0 00533E40 6500043C */   lui       $a0, %hi(D_00653398)
-    /* 433FC4 00533E44 62F9140C */  jal        func_0053E588
+    /* 433FC4 00533E44 62F9140C */  jal        scePrintf
     /* 433FC8 00533E48 98338424 */   addiu     $a0, $a0, %lo(D_00653398)
     /* 433FCC 00533E4C 240040AE */  sw         $zero, 0x24($s2)
     /* 433FD0 00533E50 06000010 */  b          .L00533E6C
     /* 433FD4 00533E54 87FF0224 */   addiu     $v0, $zero, -0x79
   .L00533E58:
-    /* 433FD8 00533E58 62F9140C */  jal        func_0053E588
+    /* 433FD8 00533E58 62F9140C */  jal        scePrintf
     /* 433FDC 00533E5C 58338424 */   addiu     $a0, $a0, %lo(D_00653358)
     /* 433FE0 00533E60 02000010 */  b          .L00533E6C
     /* 433FE4 00533E64 A5FF0224 */   addiu     $v0, $zero, -0x5B

@@ -63,7 +63,7 @@ glabel sceGsSetDefLoadImage
     /* 448FF8 00548E78 2A104600 */  slt        $v0, $v0, $a2
     /* 448FFC 00548E7C 05004010 */  beqz       $v0, .L00548E94
     /* 449000 00548E80 6500043C */   lui       $a0, %hi(D_006548A0)
-    /* 449004 00548E84 62F9140C */  jal        func_0053E588
+    /* 449004 00548E84 62F9140C */  jal        scePrintf
     /* 449008 00548E88 A0488424 */   addiu     $a0, $a0, %lo(D_006548A0)
     /* 44900C 00548E8C 44000010 */  b          .L00548FA0
     /* 449010 00548E90 2D100000 */   daddu     $v0, $zero, $zero

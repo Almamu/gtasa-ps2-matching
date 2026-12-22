@@ -39,8 +39,7 @@ typedef struct MpegCscState
 } MpegCscState;
 
 int DIntr(void);
-int func_005459B0(void);
-int func_0053B5C0(int channel, int (*handler)(int, void *, void *), int next, void *data); /* AddDmacHandler2 */
+int EIntr(void);
 int _sceMpegDispatchMpegCallback(sceMpeg *mpeg, sceMpegCbData *payload);
 void _sceMpegError(MpegCscState *state, const char *message);
 
@@ -68,7 +67,7 @@ void _doCSC2(MpegCscState *state, unsigned int output, int macroblocks)
     {
     }
 
-    handler = func_0053B5C0(3, _ch3dmaCSC, 0, &transfer);
+    handler = AddDmacHandler2(3, _ch3dmaCSC, 0, &transfer);
     *D_STAT = D_STAT_CIS3_M;
     EnableDmac(3);
 
@@ -77,7 +76,7 @@ void _doCSC2(MpegCscState *state, unsigned int output, int macroblocks)
     *D3_QWC = qwc;
     *D3_CHCR = D_CHCR_STR_M;
     if (interruptsWereEnabled)
-        func_005459B0();
+        EIntr();
     *IPU_CMD = SCE_IPU_CSC | 1023;
 
     payload.type = sceMpegCbBackground;
@@ -123,7 +122,7 @@ static inline void _doCSC(MpegCscState *state, unsigned int output, int macroblo
     *D3_QWC = qwc;
     *D3_CHCR = D_CHCR_STR_M;
     if (interruptsWereEnabled)
-        func_005459B0();
+        EIntr();
     startIpuCommand(state, SCE_IPU_CSC | macroblocks);
 
     payload.type = sceMpegCbBackground;
@@ -163,7 +162,7 @@ void _sceMpegCscStoreRefImage(MpegCscState *state, MpegCscImage *image)
     input.quadwords = macroblocks * 24;
     if (input.quadwords > 0xFFFF)
     {
-        handler = func_0053B5C0(4, _ch4dma, 0, &input);
+        handler = AddDmacHandler2(4, _ch4dma, 0, &input);
         *D_STAT = D_STAT_CIS4_M;
         EnableDmac(4);
         interruptsWereEnabled = DIntr();
@@ -171,7 +170,7 @@ void _sceMpegCscStoreRefImage(MpegCscState *state, MpegCscImage *image)
         *D4_QWC = 0xFFFF;
         *D4_CHCR = D_CHCR_STR_M | 1;
         if (interruptsWereEnabled)
-            func_005459B0();
+            EIntr();
         input.input = (input.input + 0xFFFF0) & 0x0FFFFFFF;
         input.quadwords -= 0xFFFF;
         if (macroblocks < 1024)
@@ -188,7 +187,7 @@ void _sceMpegCscStoreRefImage(MpegCscState *state, MpegCscImage *image)
         *D4_QWC = input.quadwords;
         *D4_CHCR = D_CHCR_STR_M | 1;
         if (interruptsWereEnabled)
-            func_005459B0();
+            EIntr();
         input.quadwords = 0;
         if (macroblocks < 1024)
             _doCSC(state, state->imageBuffer, macroblocks);

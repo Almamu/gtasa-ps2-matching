@@ -10,13 +10,13 @@ typedef struct MpegErrorState
 
 void _ErrMessage(const char *message);
 
-int func_0053E588(const char *format, ...);
+void scePrintf(const char *fmt, ...);
 
 static const char mpegErrorFormat[] = "[MPEG ERROR]%s\n";
 
 void _ErrMessage(const char *message)
 {
-    func_0053E588(mpegErrorFormat, message);
+    scePrintf(mpegErrorFormat, message);
 }
 
 void _sceMpegError(MpegErrorState *state, const char *message)
@@ -42,7 +42,7 @@ void _sceMpegError1(MpegErrorState *state, const char *format, int detail)
     _sceMpegError(state, message);
 }
 
-int func_005459B0(void);
+int EIntr(void);
 
 void _sceMpegStopIpuDma(void)
 {
@@ -53,7 +53,7 @@ void _sceMpegStopIpuDma(void)
     *D4_CHCR = 0;
     *D_ENABLEW = *D_ENABLER & ~dmaSuspend;
     if (interruptsWereEnabled)
-        func_005459B0();
+        EIntr();
 
     *D3_QWC = 0;
     *D4_QWC = 0;
@@ -80,7 +80,7 @@ void _sceMpegErrorBdec(MpegErrorState *state)
     *D3_CHCR = 0;
     *D_ENABLEW = *D_ENABLER & ~dmaSuspend;
     if (interruptsWereEnabled)
-        func_005459B0();
+        EIntr();
 
     *D3_QWC = 0;
 }

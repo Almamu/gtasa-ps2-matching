@@ -4,18 +4,19 @@
 #include <rwcore.h>
 
 // RsGlobal.ps on PC. Android's has fullScreen and lastMousePos only: PC's has two more members before them, the first
-// the window CMenuManager::CentreMousePointer hands to ClientToScreen
+// the window CMenuManager::CentreMousePointer hands to ClientToScreen. The other names are re3's psGlobalType's (GTA
+// III and Vice City PC)
 typedef struct
 {
-    void *m_field0;  // 0x0: the window (HWND)
-    void *m_field4;  // 0x4
+    void *window;  // 0x0: the window (HWND)
+    void *instance;  // 0x4
     RwBool fullScreen;  // 0x8
     RwV2d lastMousePos;  // 0xc
-    void *m_field14;  // 0x14
-    void *m_field18;  // 0x18: the IDirectInput8
-    void *m_field1c;  // 0x1c: the mouse's IDirectInputDevice8
-    void *m_field20;  // 0x20: the first pad's
-    void *m_field24;  // 0x24: the second pad's
+    void *lastRenderTime;  // 0x14: nothing here uses it
+    void *diInterface;  // 0x18: the IDirectInput8
+    void *diMouse;  // 0x1c: the mouse's IDirectInputDevice8
+    void *diDevice1;  // 0x20: the first pad's
+    void *diDevice2;  // 0x24: the second pad's
 } psGlobalType;
 
 #define PSGLOBAL(var) (((psGlobalType *)(RsGlobal.ps))->var)

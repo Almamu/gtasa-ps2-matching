@@ -225,7 +225,7 @@ extern "C" void finish_pass_huff(j_compress_ptr cinfo)
     entropy->saved = state.cur;
 }
 
-extern "C" void func_00891610(j_compress_ptr cinfo)
+extern "C" void jinit_huff_encoder(j_compress_ptr cinfo)
 {
     HuffmanEncoder *entropy = static_cast<HuffmanEncoder *>(cinfo->mem->alloc_small(
         reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, sizeof(HuffmanEncoder)));

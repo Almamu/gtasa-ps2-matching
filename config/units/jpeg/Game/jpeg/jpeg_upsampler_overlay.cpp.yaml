@@ -1,7 +1,7 @@
 src: src/Game/jpeg/jpeg_upsampler_overlay.cpp
 matched:
 - fullsize_upsample
-- func_0089F2C0
+- jinit_upsampler
 - h2v1_fancy_upsample
 - h2v1_upsample
 - h2v2_fancy_upsample

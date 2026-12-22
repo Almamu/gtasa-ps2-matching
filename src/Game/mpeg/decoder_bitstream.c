@@ -18,9 +18,9 @@ typedef struct MpegDecoderState
     char unknownFC[0x2C];
     int sequenceReady;
     char unknown12C[0x94];
-    int unknown1C0;
+    int macroblockAddressIncrement;
     char unknown1C4[0x664];
-    int unknown828;
+    int refreshBits;
     char unknown82C[0x2C];
     int pendingPicture;
     char unknown85C[0x1C];
@@ -34,7 +34,7 @@ enum { MPEG_OUTPUT_RAW8 = 0 };
 int _getpic(sceMpeg *mpeg);
 
 int DIntr(void);
-int func_005459B0(void);
+int EIntr(void);
 void FlushCache(int);
 
 /* a source chain tag for qwc quadwords at the physical address (id 3: REF, 0: REFE) (invented name) */
@@ -67,7 +67,7 @@ void _sendDataToIPU(MpegDecoderState *state, unsigned char *data, int bytes)
     *D4_QWC = 0;
     *D4_CHCR = 0x105;
     if (interruptsWereEnabled)
-        func_005459B0();
+        EIntr();
 }
 
 int sceMpegAddBs(sceMpeg *mpeg, u_long128 *data, int size)
@@ -116,15 +116,15 @@ int sceMpegReset(sceMpeg *mpeg)
     return 1;
 }
 
-int func_005459B0(void);
+int EIntr(void);
 
 void _clearEach(MpegDecoderState *state)
 {
     const unsigned int dmaSuspend = 1U << 16;
     int interruptsWereEnabled;
 
-    state->unknown828 = 1;
-    state->unknown1C0 = 0;
+    state->refreshBits = 1;
+    state->macroblockAddressIncrement = 0;
     interruptsWereEnabled = DIntr();
     *D_ENABLEW = *D_ENABLER | dmaSuspend;
     *D3_CHCR = 0;
@@ -132,7 +132,7 @@ void _clearEach(MpegDecoderState *state)
     *D9_CHCR = 0;
     *D_ENABLEW = *D_ENABLER & ~dmaSuspend;
     if (interruptsWereEnabled)
-        func_005459B0();
+        EIntr();
 
     *D3_QWC = 0;
     *D4_QWC = 0;

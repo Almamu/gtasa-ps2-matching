@@ -24,7 +24,7 @@ glabel sceCdDiskReady
     /* 41D934 0051D7B4 04004018 */  blez       $v0, .L0051D7C8
     /* 41D938 0051D7B8 1000B0FF */   sd        $s0, 0x10($sp)
     /* 41D93C 0051D7BC 6500043C */  lui        $a0, %hi(D_006526B8)
-    /* 41D940 0051D7C0 62F9140C */  jal        func_0053E588
+    /* 41D940 0051D7C0 62F9140C */  jal        scePrintf
     /* 41D944 0051D7C4 B8268424 */   addiu     $a0, $a0, %lo(D_006526B8)
   .L0051D7C8:
     /* 41D948 0051D7C8 E271140C */  jal        cmd_sem_init
@@ -71,7 +71,7 @@ glabel sceCdDiskReady
     /* 41D9DC 0051D85C 05004018 */  blez       $v0, .L0051D874
     /* 41D9E0 0051D860 1000033C */   lui       $v1, %hi(D_FFFFF)
     /* 41D9E4 0051D864 6500043C */  lui        $a0, %hi(D_00652680)
-    /* 41D9E8 0051D868 62F9140C */  jal        func_0053E588
+    /* 41D9E8 0051D868 62F9140C */  jal        scePrintf
     /* 41D9EC 0051D86C 80268424 */   addiu     $a0, $a0, %lo(D_00652680)
     /* 41D9F0 0051D870 1000033C */  lui        $v1, (0x100000 >> 16)
   .L0051D874:
@@ -142,7 +142,7 @@ glabel sceCdDiskReady
   .L0051D958:
     /* 41DAD8 0051D958 03004018 */  blez       $v0, .L0051D968
     /* 41DADC 0051D95C 6500043C */   lui       $a0, %hi(D_006526A0)
-    /* 41DAE0 0051D960 62F9140C */  jal        func_0053E588
+    /* 41DAE0 0051D960 62F9140C */  jal        scePrintf
     /* 41DAE4 0051D964 A0268424 */   addiu     $a0, $a0, %lo(D_006526A0)
   .L0051D968:
     /* 41DAE8 0051D968 0020023C */  lui        $v0, (0x20000000 >> 16)

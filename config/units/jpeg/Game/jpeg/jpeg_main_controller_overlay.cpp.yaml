@@ -1,6 +1,6 @@
 src: src/Game/jpeg/jpeg_main_controller_overlay.cpp
 matched:
-- func_0089B8D0
+- jinit_d_main_controller
 - make_funny_pointers
 - process_data_context_main
 - process_data_simple_main

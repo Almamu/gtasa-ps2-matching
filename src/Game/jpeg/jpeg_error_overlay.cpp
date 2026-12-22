@@ -13,14 +13,14 @@ struct jpeg_common_struct
     int global_state;
 };
 
-extern "C" void func_00895160(j_common_ptr cinfo);
+extern "C" void jpeg_destroy(j_common_ptr cinfo);
 
 const int JpegErrorMessageCapacity = 200;
 
 extern "C" void jpeg_error_exit(j_common_ptr cinfo)
 {
     cinfo->err->output_message(cinfo);
-    func_00895160(cinfo);
+    jpeg_destroy(cinfo);
     exit(EXIT_FAILURE);
 }
 

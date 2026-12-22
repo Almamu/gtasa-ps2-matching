@@ -257,7 +257,7 @@ extern "C" inline void reset_marker_reader(j_decompress_ptr cinfo)
 extern "C" int read_markers(j_decompress_ptr);
 extern "C" boolean get_interesting_appn(j_decompress_ptr);
 
-extern "C" void func_0089E120(j_decompress_ptr cinfo)
+extern "C" void jinit_marker_reader(j_decompress_ptr cinfo)
 {
     jpeg_marker_reader_impl *marker = static_cast<jpeg_marker_reader_impl *>(
         cinfo->mem->alloc_small(reinterpret_cast<j_common_ptr>(cinfo), JPOOL_PERMANENT, sizeof(jpeg_marker_reader_impl)));

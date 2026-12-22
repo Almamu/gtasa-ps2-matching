@@ -20,9 +20,9 @@ typedef struct MpegImage
     int progressiveFrame;
     int topFieldFirst;
     int repeatFirstField;
-    int unknown44[6];
-    int unknown5C;
-    int unknown60;
+    int displayCenterOffsets[6];
+    int displayWidth;
+    int displayHeight;
     int unknown64;
 } MpegImage;
 
@@ -39,9 +39,9 @@ typedef struct MpegDisplayState
     char unknownA8[0x18];
     int outputFlags;
     int outputRgb;
-    int unknownC8[6];
-    int unknownE0;
-    int unknownE4;
+    int displayCenterOffsets[6];
+    int displayWidth;
+    int displayHeight;
     char unknownE8[0x8];
     int outputWidth;
     int outputHeight;
@@ -50,7 +50,7 @@ typedef struct MpegDisplayState
     long nextPts;
     int nextPtsState;
     char unknown10C[0x1C];
-    int unknown128;
+    int frame; /* the decoded frame count (decode_or_skip_frame.c's), copied into outputFlags */
     char unknown12C[0x58];
     int pictureStructure;
     char unknown188[0x6AC];
@@ -98,14 +98,14 @@ static inline void setPictureState(MpegDisplayState *state, MpegImage *image)
 {
     state->lastPts = state->mpeg->pts;
     state->showCount = _showCount[((int)(state->mpeg->flags >> 5)) & 15];
-    state->unknownE0 = image->unknown5C;
-    state->unknownE4 = image->unknown60;
-    state->unknownC8[0] = image->unknown44[0];
-    state->unknownC8[1] = image->unknown44[1];
-    state->unknownC8[2] = image->unknown44[2];
-    state->unknownC8[3] = image->unknown44[3];
-    state->unknownC8[4] = image->unknown44[4];
-    state->unknownC8[5] = image->unknown44[5];
+    state->displayWidth = image->displayWidth;
+    state->displayHeight = image->displayHeight;
+    state->displayCenterOffsets[0] = image->displayCenterOffsets[0];
+    state->displayCenterOffsets[1] = image->displayCenterOffsets[1];
+    state->displayCenterOffsets[2] = image->displayCenterOffsets[2];
+    state->displayCenterOffsets[3] = image->displayCenterOffsets[3];
+    state->displayCenterOffsets[4] = image->displayCenterOffsets[4];
+    state->displayCenterOffsets[5] = image->displayCenterOffsets[5];
 }
 
 static inline int validateBuffer(MpegDisplayState *state, MpegImage *image)
@@ -155,7 +155,7 @@ void _dispRefImage(MpegDisplayState *state, MpegImage *image, int frame)
         if (state->outputState != 2)
         {
             state->outputState = 2;
-            state->outputFlags = state->unknown128;
+            state->outputFlags = state->frame;
         }
         state->pictureOutput = 1;
     }
@@ -211,12 +211,12 @@ void _dispRefImageField(MpegDisplayState *state, MpegImage *image, MpegImage *ot
 
     state->mpeg->flags |= topFirst;
     state->mpeg->flags2nd |= topFirst;
-    state->unknownE0 = first->unknown5C;
-    state->unknownE4 = first->unknown60;
-    state->unknownC8[0] = first->unknown44[0];
-    state->unknownC8[1] = second->unknown44[1];
-    state->unknownC8[3] = first->unknown44[3];
-    state->unknownC8[4] = second->unknown44[4];
+    state->displayWidth = first->displayWidth;
+    state->displayHeight = first->displayHeight;
+    state->displayCenterOffsets[0] = first->displayCenterOffsets[0];
+    state->displayCenterOffsets[1] = second->displayCenterOffsets[1];
+    state->displayCenterOffsets[3] = first->displayCenterOffsets[3];
+    state->displayCenterOffsets[4] = second->displayCenterOffsets[4];
 
     fits = validateBuffer(state, image);
     if (fits && image->complete == 1 && other->complete == 1)
@@ -231,7 +231,7 @@ void _dispRefImageField(MpegDisplayState *state, MpegImage *image, MpegImage *ot
         if (state->outputState != 2)
         {
             state->outputState = 2;
-            state->outputFlags = state->unknown128;
+            state->outputFlags = state->frame;
         }
         state->pictureOutput = 1;
     }

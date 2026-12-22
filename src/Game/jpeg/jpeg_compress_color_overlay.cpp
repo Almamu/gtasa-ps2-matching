@@ -170,7 +170,7 @@ extern "C" void start_pass_compress_color(j_compress_ptr)
 {
 }
 
-extern "C" void func_0088F1D0(j_compress_ptr cinfo)
+extern "C" void jinit_color_converter(j_compress_ptr cinfo)
 {
     jpeg_color_converter_impl *converter = static_cast<jpeg_color_converter_impl *>(cinfo->mem->alloc_small(
         reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, sizeof(jpeg_color_converter_impl)));

@@ -36,7 +36,7 @@ typedef struct MpegSequenceHeaderState
     int vbvBufferSize;
     int progressiveSequence;
     int chromaFormat;
-    int unknown154; /* 5 for MPEG-1 */
+    int videoFormat; /* sequence_display_extension's: 5 (unspecified) for MPEG-1 */
     char unknown158[0x2C];
     int pictureStructure;
     int topFieldFirst;
@@ -66,7 +66,7 @@ void waitIpuIdleForExtension(MpegSequenceHeaderState *state);
 void _extensionAndUserData(MpegSequenceHeaderState *state);
 int _sceMpegDispatchMpegCallback(sceMpeg *mpeg, sceMpegCbData *payload);
 int DIntr(void);
-int func_005459B0(void);
+int EIntr(void);
 void _sceMpegAlalcFree(MpegWorkArea *area);
 void *_sceMpegAlalcAlloc(MpegSequenceHeaderState *state, MpegWorkArea *area, unsigned int size, unsigned int alignment);
 
@@ -117,7 +117,7 @@ void _initSeq(sceMpeg *mpeg)
         state->chromaFormat = 1;
         state->progressiveFrame = 1;
         state->framePredFrameDct = 1;
-        state->unknown154 = 5;
+        state->videoFormat = 5;
     }
     state->macroblockWidth = (state->horizontalSize + 15) >> 4;
     state->macroblockHeight = state->mpeg2 && !state->progressiveSequence
@@ -193,7 +193,7 @@ static inline void loadDefaultMatrix(MpegSequenceHeaderState *state, u_char *mat
     *D4_QWC = sizeof(_defIQM) / 16;
     *D4_CHCR = D_CHCR_STR_M | 1;
     if (interruptsWereEnabled)
-        func_005459B0();
+        EIntr();
     *IPU_CMD = command;
     state->ipuCommand = SCE_IPU_SETIQ;
     state->refreshBits = 1;

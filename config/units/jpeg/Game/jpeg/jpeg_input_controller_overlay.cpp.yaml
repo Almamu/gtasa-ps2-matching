@@ -1,7 +1,7 @@
 src: src/Game/jpeg/jpeg_input_controller_overlay.cpp
 matched:
 - consume_markers
-- func_0089AC00
+- jinit_input_controller
 - jpeg_input_finish_pass
 - jpeg_input_initial_setup
 - jpeg_input_per_scan_setup

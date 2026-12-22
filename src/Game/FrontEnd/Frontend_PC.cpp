@@ -158,7 +158,7 @@ void CMenuManager::CentreMousePointer()
 
         Point.x = RsGlobal.screenWidth / 2;
         Point.y = RsGlobal.screenHeight / 2;
-        ClientToScreen((HWND)PSGLOBAL(m_field0), &Point);
+        ClientToScreen((HWND)PSGLOBAL(window), &Point);
         SetCursorPos(Point.x, Point.y);
 
         // the original's own second POINT: it converts the halves from slots of their own (written straight into

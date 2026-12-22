@@ -497,7 +497,7 @@ struct DmaChannelRegisters
 };
 
 // The DMA channels' register blocks, VIF0's first (main's rodata at 0x005F7790)
-extern DmaChannelRegisters *const D_005F7790[];
+extern DmaChannelRegisters *const gDmaChannelRegisters[];
 // VU0's microcode, as a DMA chain
 extern const RwUInt32 vu_005A2280[];
 
@@ -512,7 +512,7 @@ bool CGame::Init1(const char *pDatFile)
 
     // Sends VU0 its microcode over VIF0 (source chain, tag transfer, started), with VIF0's completion as CPCOND0 for
     // the wait below
-    DmaChannelRegisters *pVif0 = D_005F7790[0];
+    DmaChannelRegisters *pVif0 = gDmaChannelRegisters[0];
     pVif0->qwc = 0;
     pVif0->tadr = (uint32)vu_005A2280 & 0x0FFFFFFF;
     *DMA_STAT = 1;
@@ -545,7 +545,7 @@ bool CGame::Init1(const char *pDatFile)
     // Waits for the microcode's transfer: CPCOND0 polled with bc0t/bc0f, then the channel's start bit. Metrowerks has
     // no way to emit the COP0 condition branches (spimdisasm flags them as handwritten), so this is the original's
     // inline assembly; it hardcodes $t1, which the compiler wouldn't pick
-    DmaChannelRegisters *pChannel = D_005F7790[0];
+    DmaChannelRegisters *pChannel = gDmaChannelRegisters[0];
     asm volatile(".set noreorder\n"
                  "1:\n\tbc0t 2f\n\tnop\n\tbc0t 2f\n\tnop\n\tbc0t 2f\n\tnop\n\tbc0f 1b\n\tnop\n\tnop\n\tnop\n"
                  "2:\n\tlw $t1, 0(%0)\n\tandi $t1, $t1, 0x100\n\tbnez $t1, 1b\n\tnop\n"

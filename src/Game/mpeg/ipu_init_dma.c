@@ -1,7 +1,7 @@
 #include <libipu.h>
 #include <eeregs.h>
 
-int func_005459B0(void);
+int EIntr(void);
 
 /* ipuinit.o has a private copy of setD4_CHCR. */
 void setD4ControlForIpuInit(unsigned int control)
@@ -12,5 +12,5 @@ void setD4ControlForIpuInit(unsigned int control)
     *D4_CHCR = control;
     *D_ENABLEW = *D_ENABLER & ~dmaSuspend;
     if (interruptsWereEnabled)
-        func_005459B0();
+        EIntr();
 }

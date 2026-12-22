@@ -96,8 +96,7 @@ extern "C" void reset_input_controller(j_decompress_ptr cinfo)
     cinfo->coef_bits = NULL;
 }
 
-// libjpeg jinit_input_controller. Existing overlay callers use this symbol.
-extern "C" void func_0089AC00(j_decompress_ptr cinfo)
+extern "C" void jinit_input_controller(j_decompress_ptr cinfo)
 {
     jpeg_decoder_input_controller *input = static_cast<jpeg_decoder_input_controller *>(
         cinfo->mem->alloc_small(reinterpret_cast<j_common_ptr>(cinfo), JPOOL_PERMANENT, sizeof(jpeg_decoder_input_controller)));

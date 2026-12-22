@@ -93,7 +93,7 @@ void CAEAudioHardware::InitialiseEAX()
     WaveFormat.nAvgBytesPerSec = 88200;
     WaveFormat.nBlockAlign = 2;
 
-    if (field_DA0->CreateSoundBuffer(&BufferDesc, &pDirectSoundBuffer, NULL) < 0)
+    if (m_pDSDevice->CreateSoundBuffer(&BufferDesc, &pDirectSoundBuffer, NULL) < 0)
         return;
 
     if (pDirectSoundBuffer->QueryInterface(IID_IDirectSound3DBuffer, (void **)&pDirectSound3DBuffer) < 0)
@@ -163,20 +163,20 @@ void CAEAudioHardware::Terminate()
         m_pTrackLoader = NULL;
     }
 
-    if (field_E0C)
-        field_E0C->Release();
-    field_E0C = NULL;
+    if (m_pDSListener)
+        m_pDSListener->Release();
+    m_pDSListener = NULL;
 
-    if (field_DA0)
-        field_DA0->Release();
-    field_DA0 = NULL;
+    if (m_pDSDevice)
+        m_pDSDevice->Release();
+    m_pDSDevice = NULL;
 }
 
 void CAEAudioHardware::Service()
 {
     IsForeground();
 
-    field_E0C->CommitDeferredSettings();
+    m_pDSListener->CommitDeferredSettings();
 
     RescaleChannelVolumes();
 
@@ -779,32 +779,32 @@ Bool8 CAEAudioHardware::Initialise()
 
     CoInitialize(NULL);
 
-    HRESULT hr = EAXDirectSoundCreate8(NULL, &field_DA0, NULL);
+    HRESULT hr = EAXDirectSoundCreate8(NULL, &m_pDSDevice, NULL);
     if (FAILED(hr))
         return false;
 
-    field_DAC.dwSize = sizeof(DSCAPS);
-    field_DA0->GetCaps(&field_DAC);
+    m_dsCaps.dwSize = sizeof(DSCAPS);
+    m_pDSDevice->GetCaps(&m_dsCaps);
 
-    hr = field_DA0->SetCooperativeLevel((HWND)PSGLOBAL(m_field0), DSSCL_PRIORITY);
+    hr = m_pDSDevice->SetCooperativeLevel((HWND)PSGLOBAL(window), DSSCL_PRIORITY);
     if (FAILED(hr))
         return false;
 
     if (!InitialisePrimaryBuffer(2, 48000, 16))
         return false;
 
-    field_DA0->GetSpeakerConfig(&field_DA4);
+    m_pDSDevice->GetSpeakerConfig(&m_nSpeakerConfig);
 
-    m_pStreamingChannel = new CAEStreamingChannel(field_DA0, 0);
+    m_pStreamingChannel = new CAEStreamingChannel(m_pDSDevice, 0);
     m_pStreamingChannel->Initialise();
 
-    if (field_DAC.dwFreeHw3DAllBuffers >= 24)
+    if (m_dsCaps.dwFreeHw3DAllBuffers >= 24)
     {
         // Accepted as the original's: RV, PC's own code excludes mobile's form
         // (maintainer, 2026-11-20, PC #3296; was FAKEMATCH PC #3324).
         // libGTASA's DWARF declares actualNumHardwareChannels an int (line 310; weak, as mobile's is
         // OpenAL's constant 32); an int is 1 byte off (the 64 clamp's jump)
-        UInt32 actualNumHardwareChannels = field_DAC.dwFreeHw3DAllBuffers;
+        UInt32 actualNumHardwareChannels = m_dsCaps.dwFreeHw3DAllBuffers;
         if (actualNumHardwareChannels >= AE_NUM_PHYSICAL_CHANNELS)
             actualNumHardwareChannels = AE_NUM_PHYSICAL_CHANNELS;
 
@@ -820,7 +820,7 @@ Bool8 CAEAudioHardware::Initialise()
     }
 
     for (int i = 1; i < m_nNumAudioChannels; i++)
-        m_pPhysicalAudioChannels[i] = new CAEStaticChannel(field_DA0, i, m_bHardwareMixing, 44100, 16);
+        m_pPhysicalAudioChannels[i] = new CAEStaticChannel(m_pDSDevice, i, m_bHardwareMixing, 44100, 16);
 
     m_pPhysicalAudioChannels[0] = m_pStreamingChannel;
     m_pPhysicalAudioChannels[0]->SetVolume(AE_VOLUME_SILENT);
@@ -863,7 +863,7 @@ Bool8 CAEAudioHardware::InitialisePrimaryBuffer(UInt16 nChannels, UInt32 nSample
     DSBUFFERDESC desc;
     WAVEFORMATEX format;
 
-    if (!field_DA0)
+    if (!m_pDSDevice)
         return false;
 
     memset(&desc, 0, sizeof(desc));
@@ -872,7 +872,7 @@ Bool8 CAEAudioHardware::InitialisePrimaryBuffer(UInt16 nChannels, UInt32 nSample
     desc.dwBufferBytes = 0;
     desc.lpwfxFormat = NULL;
 
-    if (FAILED(field_DA0->CreateSoundBuffer(&desc, &pPrimaryBuffer, NULL)))
+    if (FAILED(m_pDSDevice->CreateSoundBuffer(&desc, &pPrimaryBuffer, NULL)))
         return false;
 
     memset(&format, 0, sizeof(format));
@@ -886,18 +886,18 @@ Bool8 CAEAudioHardware::InitialisePrimaryBuffer(UInt16 nChannels, UInt32 nSample
     if (FAILED(pPrimaryBuffer->SetFormat(&format)))
         return false;
 
-    if (FAILED(pPrimaryBuffer->QueryInterface(IID_IDirectSound3DListener, (void **)&field_E0C)))
+    if (FAILED(pPrimaryBuffer->QueryInterface(IID_IDirectSound3DListener, (void **)&m_pDSListener)))
     {
         if (pPrimaryBuffer)
             pPrimaryBuffer->Release();
         return false;
     }
 
-    field_E0C->SetPosition(0.0f, 0.0f, 0.0f, DS3D_DEFERRED);
-    field_E0C->SetOrientation(0.0f, 1.0f, 0.0f, 0.0f, 0.0f, -1.0f, DS3D_DEFERRED);
-    field_E0C->SetRolloffFactor(0.0f, DS3D_DEFERRED);
-    field_E0C->SetDopplerFactor(0.0f, DS3D_DEFERRED);
-    field_E0C->CommitDeferredSettings();
+    m_pDSListener->SetPosition(0.0f, 0.0f, 0.0f, DS3D_DEFERRED);
+    m_pDSListener->SetOrientation(0.0f, 1.0f, 0.0f, 0.0f, 0.0f, -1.0f, DS3D_DEFERRED);
+    m_pDSListener->SetRolloffFactor(0.0f, DS3D_DEFERRED);
+    m_pDSListener->SetDopplerFactor(0.0f, DS3D_DEFERRED);
+    m_pDSListener->CommitDeferredSettings();
 
     if (pPrimaryBuffer)
         pPrimaryBuffer->Release();

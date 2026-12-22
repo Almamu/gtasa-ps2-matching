@@ -160,7 +160,7 @@ typedef struct MpegReferenceState
 } MpegReferenceState;
 
 int DIntr(void);
-int func_005459B0(void);
+int EIntr(void);
 
 /* TODO(#1464): libmpeg's is dmaRefImage's own static (_sprtagdata.51). gcc gives a static (the function's or the
    file's) no symbol of its own in .bss, only a relocation against the section, which the build can't place by
@@ -200,7 +200,7 @@ void dmaRefImage(MpegReferenceState *state)
         *D9_QWC = 0;
         *D9_CHCR = 0x105;
         if (interruptsWereEnabled)
-            func_005459B0();
+            EIntr();
     }
 }
 

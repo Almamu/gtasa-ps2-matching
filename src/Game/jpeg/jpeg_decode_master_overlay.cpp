@@ -69,12 +69,12 @@ extern "C" void prepare_range_limit_table(j_decompress_ptr cinfo)
 }
 
 extern "C" void jinit_color_deconverter(j_decompress_ptr);
-extern "C" void func_0089F2C0(j_decompress_ptr);
+extern "C" void jinit_upsampler(j_decompress_ptr);
 extern "C" void jinit_d_post_controller(j_decompress_ptr, boolean);
 extern "C" void jinit_inverse_dct(j_decompress_ptr);
 extern "C" void jinit_huff_decoder(j_decompress_ptr);
 extern "C" void jinit_d_coef_controller(j_decompress_ptr, boolean);
-extern "C" void func_0089B8D0(j_decompress_ptr, boolean);
+extern "C" void jinit_d_main_controller(j_decompress_ptr, boolean);
 
 extern "C" void master_selection(j_decompress_ptr cinfo)
 {
@@ -140,7 +140,7 @@ extern "C" void master_selection(j_decompress_ptr cinfo)
         else
         {
             jinit_color_deconverter(cinfo);
-            func_0089F2C0(cinfo);
+            jinit_upsampler(cinfo);
         }
         jinit_d_post_controller(cinfo, cinfo->enable_2pass_quant);
     }
@@ -160,7 +160,7 @@ extern "C" void master_selection(j_decompress_ptr cinfo)
         jinit_huff_decoder(cinfo);
     jinit_d_coef_controller(cinfo, cinfo->inputctl->has_multiple_scans || cinfo->buffered_image);
     if (!cinfo->raw_data_out)
-        func_0089B8D0(cinfo, FALSE);
+        jinit_d_main_controller(cinfo, FALSE);
     cinfo->mem->realize_virt_arrays(reinterpret_cast<j_common_ptr>(cinfo));
     cinfo->inputctl->start_input_pass(cinfo);
 }
@@ -220,7 +220,7 @@ extern "C" void finish_output_pass(j_decompress_ptr cinfo)
     ++master->pass_number;
 }
 
-extern "C" void func_0089E980(j_decompress_ptr cinfo)
+extern "C" void jinit_master_decompress(j_decompress_ptr cinfo)
 {
     jpeg_master *master = static_cast<jpeg_master *>(cinfo->mem->alloc_small(
         reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, sizeof(jpeg_master)));

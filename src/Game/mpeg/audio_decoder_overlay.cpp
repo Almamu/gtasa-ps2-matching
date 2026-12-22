@@ -56,14 +56,14 @@ enum
 };
 
 extern "C" int sceSdRemote(int, int, ...);
-extern "C" int func_00543D40(void *);
+extern "C" int sceSifFreeIopHeap(void *);
 extern "C" void audioDecReset(AudioDecoder *);
 extern "C" void changeInputVolume(unsigned int);
 
 extern "C" int audioDecDelete(AudioDecoder *decoder)
 {
-    func_00543D40(reinterpret_cast<void *>(decoder->iopBuffer));
-    func_00543D40(reinterpret_cast<void *>(decoder->iopSilence));
+    sceSifFreeIopHeap(reinterpret_cast<void *>(decoder->iopBuffer));
+    sceSifFreeIopHeap(reinterpret_cast<void *>(decoder->iopSilence));
     audioDecReset(decoder);
     return 1;
 }
@@ -331,7 +331,7 @@ extern "C" void audioDecEndPut(AudioDecoder *decoder, int size)
 
 extern "C" int sceSifAllocIopHeap(int);
 extern "C" void *memset(void *, int, unsigned int);
-extern "C" unsigned char *D_0066CC54;
+extern "C" unsigned char *gMoviePlaybackWork;
 
 extern "C" int audioDecCreate(AudioDecoder *decoder, unsigned char *buffer, int bufferSize, int iopBufferSize)
 {
@@ -366,8 +366,8 @@ extern "C" int audioDecCreate(AudioDecoder *decoder, unsigned char *buffer, int 
     }
     printf("IOP memory 0x%08x(size:%d) is allocated\n", decoder->iopSilence, silenceSize);
 
-    memset(D_0066CC54, 0, silenceSize);
-    sendToIOP(decoder->iopSilence, D_0066CC54, silenceSize);
+    memset(gMoviePlaybackWork, 0, silenceSize);
+    sendToIOP(decoder->iopSilence, gMoviePlaybackWork, silenceSize);
     changeMasterVolume(masterVolume);
     return 1;
 }

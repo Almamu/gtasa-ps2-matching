@@ -901,7 +901,7 @@ McInit__Fv = 0x003D7940; // type:func
 GetSavedLevel__11CMemoryCardFv = 0x008917F0; // type:func
 __sinit_MemoryCard.cpp = 0x0065A1E0; // type:func (table 0x0065B61C)
 // skyfs's DMA words after "Cannot find %s on CD\n" (SkyInstallFileSystem/SkyFSOpen read them)
-D_005F7790 = 0x005F7790;
+gDmaChannelRegisters = 0x005F7790;
 // empty on the PS2 (src/Game/IOP/cdstream/eecdstream_osw.cpp): too short to find unnamed
 CdStreamShutdown__Fv = 0x00300130; // type:func
 // The World.cpp initializer referenced by the main constructor table at 0x0065B584.
@@ -1870,6 +1870,7 @@ TerminateThread = 0x0053B6F0; // type:func
 DisableIntc = 0x0053C380; // type:func
 DisableDmac = 0x0053C450; // type:func
 AddDmacHandler = 0x0053B5B0; // type:func
+AddDmacHandler2 = 0x0053B5C0; // type:func
 EnableIntc = 0x0053C3E8; // type:func
 EnableDmac = 0x0053C4B8; // type:func
 

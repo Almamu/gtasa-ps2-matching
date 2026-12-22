@@ -1,7 +1,7 @@
 #include <libipu.h>
 #include <eeregs.h>
 
-int func_005459B0(void);
+int EIntr(void);
 
 void setD3_CHCR(unsigned int control)
 {
@@ -11,7 +11,7 @@ void setD3_CHCR(unsigned int control)
     *D3_CHCR = control;
     *D_ENABLEW = *D_ENABLER & ~dmaSuspend;
     if (interruptsWereEnabled)
-        func_005459B0();
+        EIntr();
 }
 
 void setD4_CHCR(unsigned int control)
@@ -22,7 +22,7 @@ void setD4_CHCR(unsigned int control)
     *D4_CHCR = control;
     *D_ENABLEW = *D_ENABLER & ~dmaSuspend;
     if (interruptsWereEnabled)
-        func_005459B0();
+        EIntr();
 }
 
 int sceIpuSync(int mode, unsigned short timeout)

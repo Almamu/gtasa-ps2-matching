@@ -3,7 +3,7 @@ matched:
 - examine_app0
 - examine_app14
 - first_marker
-- func_0089E120
+- jinit_marker_reader
 - get_dht
 - get_dqt
 - get_dri

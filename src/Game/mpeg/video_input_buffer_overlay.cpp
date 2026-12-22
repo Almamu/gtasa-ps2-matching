@@ -218,7 +218,7 @@ extern "C" int viBufGetTs(VideoInputBuffer *buffer, VideoTimestamp *timestamp)
 }
 
 extern "C" int DIntr();
-extern "C" int func_005459B0();
+extern "C" int EIntr();
 extern "C" int DeleteSema(int);
 
 static inline volatile unsigned int &register32(unsigned int address)
@@ -233,7 +233,7 @@ static inline void setDmaControl(unsigned int channel, unsigned int value)
     register32(DMA_ENABLE_WRITE) = register32(DMA_ENABLE_READ) | dmaPauseMask;
     register32(channel) = value;
     register32(DMA_ENABLE_WRITE) = register32(DMA_ENABLE_READ) & ~dmaPauseMask;
-    func_005459B0();
+    EIntr();
 }
 
 extern "C" int viBufDelete(VideoInputBuffer *buffer)

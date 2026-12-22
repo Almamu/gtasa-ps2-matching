@@ -13,7 +13,7 @@ glabel sceCdChgSys
     /* 41DFC0 0051DE40 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 41DFC4 0051DE44 6500043C */  lui        $a0, %hi(D_006526D0)
     /* 41DFC8 0051DE48 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 41DFCC 0051DE4C 62F9140C */  jal        func_0053E588
+    /* 41DFCC 0051DE4C 62F9140C */  jal        scePrintf
     /* 41DFD0 0051DE50 D0268424 */   addiu     $a0, $a0, %lo(D_006526D0)
     /* 41DFD4 0051DE54 0000BFDF */  ld         $ra, 0x0($sp)
     /* 41DFD8 0051DE58 02000224 */  addiu      $v0, $zero, 0x2

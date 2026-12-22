@@ -39,7 +39,7 @@ typedef struct
 class CAESmoothFadeThread
 {
     HANDLE m_Thread;
-    DWORD unk_4;  // the thread's id, from CreateThread; not in Android
+    DWORD m_ThreadId;  // the thread's id, from CreateThread; not in Android
     FadeRequest m_fadeRequests[MAX_SMOOTH_FADE_REQUESTS];
     bool m_bInitialised;
     bool m_bActive;

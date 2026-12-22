@@ -19,7 +19,7 @@ typedef struct {
 } MpegPictureState;
 
 extern void _sceMpegError1(MpegPictureState *, const char *, int);
-extern int func_0053E588(const char *, ...);
+extern void scePrintf(const char *fmt, ...);
 extern int _sceMpegNextHeader(MpegPictureState *);
 extern int _sceMpegFlush(sceMpeg *);
 extern int _decodeOrSkip(sceMpeg *, int, int);
@@ -38,7 +38,7 @@ int _getpic(sceMpeg *mpeg)
     }
     if (state->abortPicture)
     {
-        func_0053E588("Need to re-setup libipu since sceMpegGetPicture was aborted\n");
+        scePrintf("Need to re-setup libipu since sceMpegGetPicture was aborted\n");
         return -1;
     }
     state->pictureReady = 0;
@@ -75,7 +75,7 @@ int _getpic(sceMpeg *mpeg)
         }
         if (state->abortPicture)
         {
-            func_0053E588("sceMpegGetPicture is aborted\n");
+            scePrintf("sceMpegGetPicture is aborted\n");
             return -1;
         }
         if (state->pictureReady)

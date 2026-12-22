@@ -24,7 +24,7 @@ struct MoviePlayerMemory
     unsigned char drawState[0x673300 - 0x6730B8];
 };
 
-MoviePlaybackWork *D_0066CC54;  // (in main's .sbss)
+MoviePlaybackWork *gMoviePlaybackWork;  // (in main's .sbss)
 
 extern "C" char *strcpy(char *, const char *);
 extern "C" void sceSifInitRpc(unsigned int);
@@ -41,7 +41,7 @@ extern "C" int sceSdRemote(int, int, ...);
 
 static inline MoviePlayerMemory *moviePlayerMemory()
 {
-    return reinterpret_cast<MoviePlayerMemory *>(D_0066CC54);
+    return reinterpret_cast<MoviePlayerMemory *>(gMoviePlaybackWork);
 }
 
 // Descriptive names for the game-specific player entry points and allocation helpers.
@@ -49,7 +49,7 @@ static inline MoviePlayerMemory *moviePlayerMemory()
 extern "C" void allocateMoviePlayerWork()
 {
     const unsigned int dmaAlignment = 64;
-    D_0066CC54 = static_cast<MoviePlaybackWork *>(
+    gMoviePlaybackWork = static_cast<MoviePlaybackWork *>(
         CMemoryMgr::MallocAlign(sizeof(MoviePlayerMemory), dmaAlignment, 0));
     moviePlayerMemory()->countVblanks = 0;
     moviePlayerMemory()->vblankCount = 0;
@@ -64,7 +64,7 @@ extern "C" void allocateMoviePlayerWork()
 // 0x89A000: name invented.
 extern "C" void freeMoviePlayerWork()
 {
-    CMemoryMgr::FreeAlign(D_0066CC54);
+    CMemoryMgr::FreeAlign(gMoviePlaybackWork);
 }
 
 // 0x89A010: name invented.
@@ -81,7 +81,7 @@ extern "C" void initializeMoviePlayer()
     sceDmaReset(1);
     sceGsResetGraph(0, 1, 3, 1);
     clearGsMem(0, 0, 0, displayWidth, displayHeight);
-    sceGsSetDefDBuff(reinterpret_cast<unsigned char *>(D_0066CC54) + movieDrawBufferOffset,
+    sceGsSetDefDBuff(reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + movieDrawBufferOffset,
         0, displayWidth, displayHeight / 2, 0, 0, 1);
     FlushCache(0);
     sceMpegInit();
@@ -104,16 +104,16 @@ extern "C" int printf(const char *, ...);
 extern "C" void initAll(const char *);
 extern "C" int readMpeg(VideoDecoder *, MovieReadRing *, MovieStreamFile *, bool, int);
 extern "C" void termAll();
-int D_0066CC58;  // (in main's .sbss)
+int gMovieDecodeCount;  // (in main's .sbss)
 
 // 0x89A0E0: name invented.
 extern "C" void playMovie(const char *filename, bool canSkip, int skipAfterBytes)
 {
     char path[128];
     MakeCdFileName(path, filename);
-    printf("========================== decode MPEG2 ============= %d ===========\n", D_0066CC58++);
+    printf("========================== decode MPEG2 ============= %d ===========\n", gMovieDecodeCount++);
     initAll(path);
-    unsigned char *work = reinterpret_cast<unsigned char *>(D_0066CC54);
+    unsigned char *work = reinterpret_cast<unsigned char *>(gMoviePlaybackWork);
     readMpeg(reinterpret_cast<VideoDecoder *>(work + 0x672F80),
         reinterpret_cast<MovieReadRing *>(work + 0x58FF00),
         reinterpret_cast<MovieStreamFile *>(work + 0x672F48), canSkip, skipAfterBytes);
@@ -143,7 +143,7 @@ extern "C" int isAudioOK()
     {
         const unsigned int audioDecoderOffset = 0x673038;
         return audioDecIsPreset(reinterpret_cast<AudioDecoder *>(
-            reinterpret_cast<unsigned char *>(D_0066CC54) + audioDecoderOffset));
+            reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + audioDecoderOffset));
     }
     return 1;
 }
@@ -152,8 +152,8 @@ extern "C" void termAll()
 {
     const int gifDmaChannel = 2;
     const int vblankInterrupt = 2;
-    readBufDelete(reinterpret_cast<MovieReadRing *>(reinterpret_cast<unsigned char *>(D_0066CC54) + 0x58FF00));
-    voBufDelete(reinterpret_cast<VideoOutputBuffer *>(reinterpret_cast<unsigned char *>(D_0066CC54) + 0x673094));
+    readBufDelete(reinterpret_cast<MovieReadRing *>(reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + 0x58FF00));
+    voBufDelete(reinterpret_cast<VideoOutputBuffer *>(reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + 0x673094));
     TerminateThread(moviePlayerMemory()->videoThread);
     DeleteThread(moviePlayerMemory()->videoThread);
     TerminateThread(moviePlayerMemory()->defaultThread);
@@ -163,9 +163,9 @@ extern "C" void termAll()
     DisableIntc(vblankInterrupt);
     RemoveIntcHandler(vblankInterrupt, moviePlayerMemory()->vblankHandler);
 
-    videoDecDelete(reinterpret_cast<VideoDecoder *>(reinterpret_cast<unsigned char *>(D_0066CC54) + 0x672F80));
-    audioDecDelete(reinterpret_cast<AudioDecoder *>(reinterpret_cast<unsigned char *>(D_0066CC54) + 0x673038));
-    strFileClose(reinterpret_cast<MovieStreamFile *>(reinterpret_cast<unsigned char *>(D_0066CC54) + 0x672F48));
+    videoDecDelete(reinterpret_cast<VideoDecoder *>(reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + 0x672F80));
+    audioDecDelete(reinterpret_cast<AudioDecoder *>(reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + 0x673038));
+    strFileClose(reinterpret_cast<MovieStreamFile *>(reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + 0x672F48));
 }
 
 struct MovieReadRing
@@ -260,11 +260,11 @@ extern "C" int readMpeg(VideoDecoder *video, MovieReadRing *ring, MovieStreamFil
 
         proceedAudio();
         if (!displayStarted && voBufIsFull(reinterpret_cast<VideoOutputBuffer *>(
-            reinterpret_cast<unsigned char *>(D_0066CC54) + 0x673094)) && isAudioOK())
+            reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + 0x673094)) && isAudioOK())
         {
             startDisplay(1);
             if (moviePlayerMemory()->useAudio)
-                audioDecResume(reinterpret_cast<AudioDecoder *>(reinterpret_cast<unsigned char *>(D_0066CC54) + 0x673038));
+                audioDecResume(reinterpret_cast<AudioDecoder *>(reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + 0x673038));
             displayStarted = 1;
         }
     }
@@ -276,7 +276,7 @@ extern "C" int readMpeg(VideoDecoder *video, MovieReadRing *ring, MovieStreamFil
 
     endDisplay();
     if (moviePlayerMemory()->useAudio)
-        audioDecReset(reinterpret_cast<AudioDecoder *>(reinterpret_cast<unsigned char *>(D_0066CC54) + 0x673038));
+        audioDecReset(reinterpret_cast<AudioDecoder *>(reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + 0x673038));
     return 1;
 }
 
@@ -325,7 +325,7 @@ extern "C" int onMovieImageComplete(int);
 
 static inline unsigned char *movieWorkBytes()
 {
-    return reinterpret_cast<unsigned char *>(D_0066CC54);
+    return reinterpret_cast<unsigned char *>(gMoviePlaybackWork);
 }
 
 extern "C" void initAll(const char *filename)

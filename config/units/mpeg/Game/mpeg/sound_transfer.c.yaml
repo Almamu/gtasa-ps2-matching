@@ -2,10 +2,10 @@ src: src/Game/mpeg/sound_transfer.c
 compiler: ee-gcc2.9-991111-01-dtls13010
 flags: -O2 -G0 -Ideps/sdk-3.0.3/rtlibs/common/include -fno-common
 matched:
-- D_0089CCBC
-- D_0089D900
-- D_0089D940
-- D_0089D980
+- _sce_sdr_unusedWord
+- transData
+- sbuff
+- sceSd_gCd
 - _sce_sdr_spu2IntrArg
 - _sce_sdr_spu2IntrGp
 - _sce_sdr_spu2IntrHdr

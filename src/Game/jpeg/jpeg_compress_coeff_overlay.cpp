@@ -69,7 +69,7 @@ extern "C" void start_pass_compress_coef(j_compress_ptr cinfo, J_BUF_MODE mode)
     }
 }
 
-extern "C" void func_0088E770(j_compress_ptr cinfo, boolean need_full_buffer)
+extern "C" void jinit_c_coef_controller(j_compress_ptr cinfo, boolean need_full_buffer)
 {
     jpeg_compress_coef_controller *coef;
     int ci;

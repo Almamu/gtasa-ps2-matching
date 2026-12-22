@@ -25,7 +25,7 @@ glabel WaitDma
   .L00549BF8:
     /* 449D78 00549BF8 05002106 */  bgez       $s1, .L00549C10
     /* 449D7C 00549BFC 00000000 */   nop
-    /* 449D80 00549C00 62F9140C */  jal        func_0053E588
+    /* 449D80 00549C00 62F9140C */  jal        scePrintf
     /* 449D84 00549C04 D04B4426 */   addiu     $a0, $s2, %lo(D_00654BD0)
     /* 449D88 00549C08 D828150C */  jal        sceDmaPause
     /* 449D8C 00549C0C 2D200002 */   daddu     $a0, $s0, $zero

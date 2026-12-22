@@ -20,7 +20,7 @@ typedef struct MpegRaw8State
     int pictureStructure;
 } MpegRaw8State;
 
-int func_005459B0(void);
+int EIntr(void);
 
 void _cpr8(MpegRaw8State *state, MpegRaw8Image *image)
 {
@@ -66,7 +66,7 @@ void _cpr8(MpegRaw8State *state, MpegRaw8Image *image)
             *D9_QWC = quadwords;
             *D9_CHCR = DMA_START | DMA_TO_SPR;
             if (interruptsWereEnabled)
-                func_005459B0();
+                EIntr();
 
             nextSource = source + rowsPerTransfer;
             nextDestination = destination + outputStride;
@@ -79,7 +79,7 @@ void _cpr8(MpegRaw8State *state, MpegRaw8Image *image)
             *D8_QWC = quadwords;
             *D8_CHCR = DMA_START;
             if (interruptsWereEnabled)
-                func_005459B0();
+                EIntr();
 
             while (*D8_CHCR & DMA_START)
                 ;

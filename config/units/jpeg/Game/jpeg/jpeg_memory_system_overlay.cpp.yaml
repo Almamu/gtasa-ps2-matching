@@ -1,13 +1,13 @@
 src: src/Game/jpeg/jpeg_memory_system_overlay.cpp
 matched:
-- func_00895100
-- func_00895160
-- func_008A0280
-- func_008A03D0
-- func_008A06D0
-- func_008A0C90
-- func_008A0F00
-- func_008A13B0
+- jpeg_abort
+- jpeg_destroy
+- alloc_sarray
+- alloc_barray
+- realize_virt_arrays
+- access_virt_sarray
+- access_virt_barray
+- jinit_memory_mgr
 - jpeg_add_quant_table
 - jpeg_alloc_huff_table
 - jpeg_alloc_large
@@ -31,5 +31,5 @@ constants:
   firstPoolSlack: 0x008A29F8
   laterPoolSlack: 0x008A2A00
 shared:
-  func_008A13B0+0x70: 0x0066A8B0
-  func_008A13B0+0x138: 0x0066A8B8
+  jinit_memory_mgr+0x70: 0x0066A8B0
+  jinit_memory_mgr+0x138: 0x0066A8B8

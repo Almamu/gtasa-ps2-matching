@@ -95,7 +95,7 @@ extern "C" void forward_DCT_float(j_compress_ptr cinfo, jpeg_component_info *com
 
 extern "C" void jpeg_fdct_float(float *);
 
-extern "C" void func_0088FE60(j_compress_ptr cinfo)
+extern "C" void jinit_forward_dct(j_compress_ptr cinfo)
 {
     jpeg_forward_dct_controller *fdct = static_cast<jpeg_forward_dct_controller *>(cinfo->mem->alloc_small(
         reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, sizeof(jpeg_forward_dct_controller)));

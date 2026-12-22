@@ -2,5 +2,5 @@ src: src/Game/jpeg/jpeg_forward_dct_overlay.cpp
 matched:
 - forward_DCT_float
 - forward_dct_scales
-- func_0088FE60
+- jinit_forward_dct
 - start_pass_fdct

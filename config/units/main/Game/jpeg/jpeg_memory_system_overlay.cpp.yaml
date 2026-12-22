@@ -1,4 +1,4 @@
 src: src/Game/jpeg/jpeg_memory_system_overlay.cpp
 constants:
-  func_008A13B0+0x70: 0x0066A8B0
-  func_008A13B0+0x138: 0x0066A8B8
+  jinit_memory_mgr+0x70: 0x0066A8B0
+  jinit_memory_mgr+0x138: 0x0066A8B8
