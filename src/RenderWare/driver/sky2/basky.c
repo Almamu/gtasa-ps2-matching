@@ -1667,7 +1667,10 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * insns); &tbw[i] as tbw + i, a byte offset, an unsigned or long index (305), a cursor stepped beside i (110,
  * 1197 insns; in the narrow level's arm too: 300), and the three arms' copies in any mix of the plain, [last + 1]
  * and pointer forms (7-326) don't give it either. The arm's code itself is the game's: each copy reloads the
- * previous level's array entry through the loop's pointers.
+ * previous level's array entry through the loop's pointers, and the arms' order and tests are the game's: it
+ * tests width first and lays the arms out whole page, narrow, wide short, small, which the else-if chain gives
+ * (the levels' height tested first, nested, gives 22 lines with both left as they are; the wide short arm's
+ * test without its width check keeps the code).
  * The small level's buffer width is copied through a pointer to it, set after the levelBase copy: the DEST_REG
  * &tbw[i] is then tbw's representative for combine_givs (the most combined benefit, 142 from 104, the latest on a
  * tie) and comes between the levelBase and pageRows copies, so loop's second pass numbers the givs' registers in the
