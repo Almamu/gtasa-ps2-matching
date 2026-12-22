@@ -980,28 +980,20 @@ bool8 CMemoryCard::CheckSaveDirectory(int8 cardID)
 }
 
 // 0x892700: the save slots' states, file names and dates, from the card's save directory
-// NONMATCHING (7 differ): the slot loop's preheader order alone (0x892954): the game sets fp (pDate, from
-// ms_SlotSaveDate[0] + 1, 0x892978) after the strength-reduced row pointers for ms_Slots ($s5), ms_SlotFileName ($s6)
-// and ms_SlotSaveDate (sp+0xC0); ours sets it ahead of them. pDate, stepped with slot, is needed: a [1] store through
-// the row (GetSlotSaveDatePC(slot)[1], ms_SlotSaveDate[slot][1], a local row pointer) shares that loop's row pointer
-// (418, or 414). Declared with the other locals or at the top it gives 6 (its lui moves ahead of date's constructor
-// call), in the for's init or with the loop's increments reordered 7 to 10, stepped at the end of the body 10.
-// The first loop: the game's slot 0 has no ms_SlotSaveDate[0][1] = 0 (0x892788) while rows 1-7 keep one register
-// for both of their date stores (0x89270C). Those registers come only from the unroller: it writes copy k's row as
+// The first loop: the game's slot 0 has no ms_SlotSaveDate[0][1] = 0 (0x892788) while rows 1-7 keep one register for
+// both of their date stores (0x89270C). Those registers come only from the unroller: it writes copy k's row as
 // (array + i*30 + 30k) and IRO_CommonSubs shares that tree between the row's two stores, while copy 0's addresses fold
 // to constants. IRO_DeadStore removes a store only when a later store in the same block writes the same constant
-// address (tools/mwcc-cse.py; a tree address is never removed), so slot 0's [1] store can only vanish if copy 0's
-// index differs and its store lands on [0], which the [0] = 1 after it overwrites. An index of 0 for slot 0 and 1
-// for the others does that and gives the game's first block exactly (2026-12-22). Written in the subscript
-// (`[i != 0]` 79; `[!!i]`, `[i > 0]`, `+ (i != 0)` likewise) it is folded into one offset before the CSE, so no row
-// registers; held in a local (as here, `char *p = GetSlotSaveDatePC(i); p[i != 0]`, or a carried `len = 0` set to 1
-// at the end of the body) it isn't. A local row pointer for the [0] store too (p[0] = 1) breaks the sharing (73).
-// Ruled out before this: plain, split, shifted and conditional loops (`if (i != 0)` stops the unrolling), rows by hand,
-// a carried pointer, a second loop for the [1] stores (its trees differ from the first's: no row registers), a later
-// store or self-assignment to [0][1], string and halfword stores (strcpy and memcpy are calls; a uint16 store is sh),
-// struct-per-slot (the arrays are separate blocks: ms_Slots 0x83D470, ms_SlotFileName 0x83D490, ms_SlotSaveDate
-// 0x83D660), the 31 flag sets and pragmas (-O4,p is right: -O4 or -O4,s 353, -O3,p 32, -O2,p 443, -inline off 147) and
-// the other compiler builds (3.0b50 gives b52's code; 3.0b22/b38 86; the 3.0.1 builds schedule differently, 278-329)
+// address (a tree address is never removed), so slot 0's [1] store vanishes only if copy 0's index differs and the
+// store lands on [0], which the [0] = 1 after it overwrites. The index must be held in a local: in the subscript
+// (`[i != 0]`, `[!!i]`, `[i > 0]`) it is folded into one offset before the CSE and the row registers go (79).
+// The slot loop's [1] store: the game steps a pointer of its own for it (fp, from ms_SlotSaveDate[0] + 1, 0x892978)
+// beside the row pointer CopyString gets (sp+0xC0), and sets it up after the other row pointers. Strength reduction
+// (IRO_DoStrengthReduction) makes one pointer per distinct (base + slot*scale) address and gives later ones with the
+// same tree the existing one; IRO_MoveInvariantsInAddressExpr first moves a constant offset out of the base, so
+// ms_SlotSaveDate[slot][1], (&ms_SlotSaveDate[0][1])[slot * 30] and the like share CopyString's pointer (418, 414). A
+// cast around &ms_SlotSaveDate[0][1] keeps the offset in the base, giving a pointer of its own made after the others
+// (2026-12-22); a stepped pDate set before the loop gives the right pointer but sets it up first (7)
 int8 CMemoryCard::PopulateSlotInfo(int8 cardID)
 {
     for (int32 i = 0; i < NUM_SAVE_SLOTS; i++)
@@ -1030,8 +1022,7 @@ int8 CMemoryCard::PopulateSlotInfo(int8 cardID)
     char SlotName[40];
     CDate date;
     char DateString[32];
-    char *pDate = &CGenericGameStorage::ms_SlotSaveDate[0][1];
-    for (int8 slot = 0; slot < NUM_SAVE_SLOTS; slot++, pDate += SAVE_SLOT_DATE_LENGTH)
+    for (int8 slot = 0; slot < NUM_SAVE_SLOTS; slot++)
     {
         for (int32 entry = 0; entry < MC_MAX_DIRENTRIES; entry++)
         {
@@ -1059,7 +1050,8 @@ int8 CMemoryCard::PopulateSlotInfo(int8 cardID)
                                                 FileDate.Year);
 
                         char *pMonth;
-                        *pDate = '\0';
+                        // TODO(#1596): the cast stands in for the game's unknown spelling of this address (see above)
+                        ((char *)&CGenericGameStorage::ms_SlotSaveDate[0][1])[slot * SAVE_SLOT_DATE_LENGTH] = '\0';
                         DateString[1] = '\0';
                         switch (date.Month)
                         {

@@ -32,6 +32,7 @@ matched:
 - OpenMemCardFile__11CMemoryCardFScPCci
 - PopulateCardFlags__11CMemoryCardFScbbbb
 - PopulateFileTable__11CMemoryCardFScPCc
+- PopulateSlotInfo__11CMemoryCardFSc
 - ReadDirectory__11CMemoryCardFScPCc
 - ReadFromMemCard__11CMemoryCardFiPvi
 - SaveSlot__11CMemoryCardFSc
@@ -96,6 +97,9 @@ constants:
   LoadIconFiles__11CMemoryCardFSc+0xc8: 0x00899130
   LoadIconFiles__11CMemoryCardFSc+0xe0: 0x00899140
   LoadIconFiles__11CMemoryCardFSc+0xf8: 0x00899150
+  PopulateSlotInfo__11CMemoryCardFSc+0x160: 0x00899460
+  PopulateSlotInfo__11CMemoryCardFSc+0x39c: 0x00899850
+  PopulateSlotInfo__11CMemoryCardFSc+0x540: 0x00899480
   SaveSlot__11CMemoryCardFSc+0x88: 0x00899540
   SaveSlot__11CMemoryCardFSc+0x18c: 0x00899560
   SaveSlot__11CMemoryCardFSc+0x2f0: 0x00899580
@@ -122,6 +126,21 @@ shared:
   FindMostRecentFileName__11CMemoryCardFScPc+0x68: 0x0066ABD0
   GetNumberOfGalleryPictures__11CMemoryCardFUc+0x84: 0x0066ABC8
   LoadIconFiles__11CMemoryCardFSc+0x114: 0x0066ABA8
+  PopulateSlotInfo__11CMemoryCardFSc+0x21c: 0x0066AC00
+  PopulateSlotInfo__11CMemoryCardFSc+0x2e4: 0x0066AC04
+  PopulateSlotInfo__11CMemoryCardFSc+0x3c4: 0x0066AC08
+  PopulateSlotInfo__11CMemoryCardFSc+0x3e4: 0x0066AC10
+  PopulateSlotInfo__11CMemoryCardFSc+0x404: 0x0066AC18
+  PopulateSlotInfo__11CMemoryCardFSc+0x424: 0x0066AC20
+  PopulateSlotInfo__11CMemoryCardFSc+0x444: 0x0066AC28
+  PopulateSlotInfo__11CMemoryCardFSc+0x464: 0x0066AC30
+  PopulateSlotInfo__11CMemoryCardFSc+0x484: 0x0066AC38
+  PopulateSlotInfo__11CMemoryCardFSc+0x4a4: 0x0066AC40
+  PopulateSlotInfo__11CMemoryCardFSc+0x4c4: 0x0066AC48
+  PopulateSlotInfo__11CMemoryCardFSc+0x4e4: 0x0066AC50
+  PopulateSlotInfo__11CMemoryCardFSc+0x504: 0x0066AC58
+  PopulateSlotInfo__11CMemoryCardFSc+0x524: 0x0066AC60
+  PopulateSlotInfo__11CMemoryCardFSc+0x5c4: 0x0066AC68
   SaveSlot__11CMemoryCardFSc+0x228: 0x0066AC74
   SaveSlot__11CMemoryCardFSc+0x290: 0x0066AC78
   SetErrorMessage__11CMemoryCardFv+0x38: 0x0066ABB0
