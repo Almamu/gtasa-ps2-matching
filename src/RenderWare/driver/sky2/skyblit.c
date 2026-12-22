@@ -384,27 +384,29 @@ extern int func_005459B0(void); // EIntr (0x005459B0), unnamed in the SDK symbol
     if ((p) & 0x8000)                                                                                                 \
         MACRO_START { *(dst) = 0x80000000 | (((p) & 0x7C00) << 9) | (((p) & 0x3E0) << 6) | (((p) & 0x1F) << 3); } MACRO_STOP
 
-// Blends a GS 8888 source pixel over a 1555 destination one.
+// Blends a GS 8888 source pixel over a 1555 destination one. The alpha is taken before the statement macro: its mask
+// is then set up ahead of the macro's loop note, where the game has its `lui 0xFF00` (0x0035DC04, 0x0035E0EC).
 #define SKYBLEND8888TO1555(dst, p)                                                                                    \
-    MACRO_START                                                                                                       \
     {                                                                                                                 \
         const RwUInt32 alpha = (p) & 0xFF000000;                                                                      \
-                                                                                                                      \
-        if (alpha > 0x7F000000)                                                                                       \
-            *(dst) = 0x8000 | (((p) & 0xF80000) >> 9) | (((p) & 0xF800) >> 6) | (((p) & 0xF8) >> 3);                  \
-        else                                                                                                          \
+        MACRO_START                                                                                                   \
         {                                                                                                             \
-            const RwUInt32 d = *(dst);                                                                                \
-            const RwUInt32 a = alpha >> 24;                                                                           \
-            const RwUInt32 invAlpha = 0x80 - a;                                                                       \
+            if (alpha > 0x7F000000)                                                                                   \
+                *(dst) = 0x8000 | (((p) & 0xF80000) >> 9) | (((p) & 0xF800) >> 6) | (((p) & 0xF8) >> 3);              \
+            else                                                                                                      \
+            {                                                                                                         \
+                const RwUInt32 d = *(dst);                                                                            \
+                const RwUInt32 a = alpha >> 24;                                                                       \
+                const RwUInt32 invAlpha = 0x80 - a;                                                                   \
                                                                                                                       \
-            *(dst) = (((a * a + 0x2000 + ((d & 0x8000) >> 8) * invAlpha) & 0x4000) << 1) +                            \
-                     (SKYMIX(((p) & 0xFF0000) >> 16, (d & 0x7C00) >> 7, a, invAlpha) & 0x7C00) +                      \
-                     ((SKYMIX(((p) & 0xFF00) >> 8, (d & 0x3E0) >> 2, a, invAlpha) & 0x7C00) >> 5) +                   \
-                     ((SKYMIX((p) & 0xFF, (d & 0x1F) << 3, a, invAlpha) & 0x7C00) >> 10);                             \
+                *(dst) = (((a * a + 0x2000 + ((d & 0x8000) >> 8) * invAlpha) & 0x4000) << 1) +                        \
+                         (SKYMIX(((p) & 0xFF0000) >> 16, (d & 0x7C00) >> 7, a, invAlpha) & 0x7C00) +                  \
+                         ((SKYMIX(((p) & 0xFF00) >> 8, (d & 0x3E0) >> 2, a, invAlpha) & 0x7C00) >> 5) +               \
+                         ((SKYMIX((p) & 0xFF, (d & 0x1F) << 3, a, invAlpha) & 0x7C00) >> 10);                         \
+            }                                                                                                         \
         }                                                                                                             \
-    }                                                                                                                 \
-    MACRO_STOP
+        MACRO_STOP;                                                                                                   \
+    }
 
 // RwRasterRender: draws a raster at a position, alpha blended. A camera destination draws it on the GS as 64-row
 // texture strips through the two blit rasters; a system-memory one is blended pixel by pixel.
