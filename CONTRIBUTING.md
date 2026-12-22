@@ -470,7 +470,20 @@ Metrowerks unit (all 416 units of the nine targets: 18215 colourings, 317 of the
   `if (pEntry->m_LocTriArray[i]) { CPlantLocTri *pLocTri = pEntry->m_LocTriArray[i]; ... }`. The second read is a
   common subexpression of the test's, and the second pass's CSE (after strength reduction) makes it a temporary
   numbered above the offset. So a pointer that the game numbers above an optimiser temporary may be a re-read of
-  something the code just tested.
+  something the code just tested. The other way to get there: **a loop counter shared with an earlier loop**. In
+  RenderFogOverride the drops' loop counter `drop` was numbered with the locals, below its strength-reduced offset,
+  until the zeroing loop before it (`for (i = 0; i < numDrops; i++)`) used `drop` too: that loop's web keeps the
+  variable, and the drops' loop's web becomes a temporary numbered above the offset, so it pops first (`s0`, offset
+  `s1`, as the game has it; matched 2026-12-22). So a counter the game numbers above its loop's optimiser temporaries
+  may be a variable that an earlier loop counted with.
+- **An op-assignment can change who is pushed optimistically**, because it changes the references and so the cost.
+  RenderFogOverride's `RwInt32 grey = fade * 0.1f;` written `RwInt32 grey = fade; grey *= 0.1f;` (the form the
+  game's `mul.s fd, shade, 0.1f` operand order wants, see above) gives fadeShade two more references in a block of
+  weight 8, so when simplify sticks at the strips loop fadeShade's cost per neighbour is no longer the lowest:
+  halfWidth (27 / 54) is pushed instead and gets the game's `$t9`, and fadeShade stays for the last sweep (`$s3`). That
+  one change took the function from 314 to 14 differing instructions. When `--explain` shows the game's registers
+  need another value pushed at a stuck point, `--cost V=N` shows what follows, and an extra use or a different form
+  of the statements that use V is the source change to look for.
 - **A value the IR optimiser hoists out of a loop numbers above the loop's named locals and the back end's
   temporaries come above it**, so in a sweep where they all wait it pops before the macros' pointers and after the
   block's loads' temporaries. CCollision::ProcessColModels' triangle loops have the game's registers only with named
