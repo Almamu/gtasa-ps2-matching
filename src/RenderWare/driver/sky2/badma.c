@@ -889,9 +889,12 @@ void _rwDMAReqFlip(void *buffers, RwUInt8 frame)
  * into start, and the packet's start is the cursor again, as the game's registers have them ($a0 and $a2,
  * 0x0034E8D8-0x0034E904).
  * The D_0066C274 arm stores its start into D_0066C270 before resetting it to the scratchpad base (0x0034E848).
- * Not matched yet (#1313): 321 instructions to the game's 320, 274 in place. The arms compute count << 4 themselves
- * and copy it to the PRE register for their later uses as the game does (see the final test). Left: the PRE register
- * ($t3 here, $t2 in the game) and with it the D_0066C274 arm's temporaries, and the final test's form. */
+ * The D_0066C274 arm's start is a variable of its own: local to the arm's block, local-alloc ties it to the aligned
+ * cursor it's taken from and keeps it in $v1 (0x0034E824-0x0034E864), where the function's start, a global pseudo,
+ * conflicted with the 0x102 type's constant there and took $t2 from the PRE register.
+ * Not matched yet (#1313): 321 instructions to the game's 320, 291 in place. The arms compute count << 4 themselves
+ * and copy it to the PRE register for their later uses as the game does (see the final test). Left: the final test's
+ * form (the game's `sll` in the free arm's delay slot, 0x0034E900, is the final test's). */
 RwBool func_0034E468(RwUInt32 count)
 {
     RwUInt32 free;
@@ -916,6 +919,7 @@ RwBool func_0034E468(RwUInt32 count)
         if (D_0066C274)
         {
             RwUInt32 used = (RwUInt32)D_0066C270 - (RwUInt32)D_0066C28C;
+            RwUInt32 start;
 
             if ((((RwUInt32)D_0066C290 + used + 0xFF) & ~0x7F) + (count << 4) <= D_0066C2C0)
             {
