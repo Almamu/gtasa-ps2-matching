@@ -1,6 +1,6 @@
 #include "uvanimprivate.h"
 
-extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *values, RwUInt32 numBytes);
+extern RwStream *RwStreamWriteInt32(RwStream *stream, const RwInt32 *values, RwUInt32 numBytes);
 
 enum { rwMEMHINTDUR_EVENT = 0x30000 };
 
@@ -27,7 +27,7 @@ const _rpUVAnimCustomData *_rpUVAnimCustomDataStreamWrite(const _rpUVAnimCustomD
     if (!RwStreamWrite(stream, customData->name, sizeof(customData->name)))
         return NULL;
 
-    if (!func_00332F40(stream, (const RwInt32 *)customData->nodeToUVChannelMap,
+    if (!RwStreamWriteInt32(stream, (const RwInt32 *)customData->nodeToUVChannelMap,
                        sizeof(customData->nodeToUVChannelMap)))
         return NULL;
 

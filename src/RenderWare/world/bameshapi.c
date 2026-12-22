@@ -20,7 +20,7 @@ enum
 };
 
 /* RenderWare mesh module state at 0x0066C3C0. */
-RwModuleInfo D_0066C3C0;
+RwModuleInfo meshModule;
 
 /* The Sky primitive lookup uses the reverse table at offset 0x27 (0x003943F0). */
 typedef struct rpMeshGlobals
@@ -31,7 +31,7 @@ typedef struct rpMeshGlobals
     RwUInt8 primTypeToMeshFlags[rwPRIMTYPEPOINTLIST + 1];
 } rpMeshGlobals;
 
-#define RPMESHGLOBAL(var) (RWPLUGINOFFSET(rpMeshGlobals, RwEngineInstance, D_0066C3C0.globalsOffset)->var)
+#define RPMESHGLOBAL(var) (RWPLUGINOFFSET(rpMeshGlobals, RwEngineInstance, meshModule.globalsOffset)->var)
 #define RpWorldGetFlags(world) ((world)->flags)
 
 typedef struct binMeshHeader binMeshHeader;
@@ -100,29 +100,29 @@ typedef struct RpBuildMesh
 } RpBuildMesh;
 
 /* The build-mesh free list is managed by the mesh module. */
-RwFreeList *D_00667B88 = NULL;
+RwFreeList *buildMeshFreeList = NULL;
 
 static inline void MeshFreeListsDestroy(void)
 {
-    if (D_00667B88)
+    if (buildMeshFreeList)
     {
-        RwFreeListDestroy(D_00667B88);
-        D_00667B88 = NULL;
+        RwFreeListDestroy(buildMeshFreeList);
+        buildMeshFreeList = NULL;
     }
 }
 
 static inline RwBool MeshFreeListsCreate(void)
 {
-    D_00667B88 = RwFreeListCreate(sizeof(RpBuildMesh), rpBUILDMESHFREELISTBLOCKSIZE, sizeof(RwUInt32),
+    buildMeshFreeList = RwFreeListCreate(sizeof(RpBuildMesh), rpBUILDMESHFREELISTBLOCKSIZE, sizeof(RwUInt32),
                                  rwMEMHINTDUR_GLOBAL | rwID_MESHMODULE);
-    return D_00667B88 != NULL;
+    return buildMeshFreeList != NULL;
 }
 
 void *_rpMeshOpen(void *instance, RwInt32 offset, RwInt32 size)
 {
-    D_0066C3C0.globalsOffset = offset;
+    meshModule.globalsOffset = offset;
 
-    if (D_0066C3C0.numInstances == 0)
+    if (meshModule.numInstances == 0)
     {
         if (!MeshFreeListsCreate())
         {
@@ -132,7 +132,7 @@ void *_rpMeshOpen(void *instance, RwInt32 offset, RwInt32 size)
     }
 
     RPMESHGLOBAL(nextSerialNum) = 1;
-    D_0066C3C0.numInstances++;
+    meshModule.numInstances++;
 
     RPMESHGLOBAL(meshFlagsToPrimType)[0] = rwPRIMTYPETRILIST;
     RPMESHGLOBAL(meshFlagsToPrimType)[rpMESHHEADERTRISTRIP] = rwPRIMTYPETRISTRIP;
@@ -156,8 +156,8 @@ void *_rpMeshOpen(void *instance, RwInt32 offset, RwInt32 size)
 
 typedef RwUInt32 RpIndexBuffer[rpINDEXBUFFERLENGTH];
 
-/* babinary.c's RwStreamWriteInt32 (0x332F40), still referenced by its original address */
-extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *ints, RwUInt32 numBytes);
+/* babinary.c's RwStreamWriteInt32 (0x332F40) */
+extern RwStream *RwStreamWriteInt32(RwStream *stream, const RwInt32 *ints, RwUInt32 numBytes);
 
 RwStream *_rpMeshWrite(const RpMeshHeader *meshHeader, const void *object, RwStream *stream,
                        const RpMaterialList *matList)
@@ -169,7 +169,7 @@ RwStream *_rpMeshWrite(const RpMeshHeader *meshHeader, const void *object, RwStr
     bmh.flags = meshHeader->flags;
     bmh.numMeshes = meshHeader->numMeshes;
     bmh.totalIndicesInMesh = meshHeader->totalIndicesInMesh;
-    if (!func_00332F40(stream, (RwInt32 *)&bmh, sizeof(bmh)))
+    if (!RwStreamWriteInt32(stream, (RwInt32 *)&bmh, sizeof(bmh)))
         return NULL;
 
     numMeshes = meshHeader->numMeshes;
@@ -182,7 +182,7 @@ RwStream *_rpMeshWrite(const RpMeshHeader *meshHeader, const void *object, RwStr
         bm.matIndex = _rpMaterialListFindMaterialIndex(matList, mesh->material);
         if (bm.matIndex < 0)
             bm.matIndex = 0;
-        if (!func_00332F40(stream, (RwInt32 *)&bm, sizeof(bm)))
+        if (!RwStreamWriteInt32(stream, (RwInt32 *)&bm, sizeof(bm)))
             return NULL;
 
         if ((RwObjectGetType(object) == rpGEOMETRY &&
@@ -201,7 +201,7 @@ RwStream *_rpMeshWrite(const RpMeshHeader *meshHeader, const void *object, RwStr
                 for (i = 0; i < writeIndices; i++)
                     IndexBuffer[i] = *meshIndices++;
 
-                if (!func_00332F40(stream, (RwInt32 *)IndexBuffer, writeIndices * sizeof(RwUInt32)))
+                if (!RwStreamWriteInt32(stream, (RwInt32 *)IndexBuffer, writeIndices * sizeof(RwUInt32)))
                     return NULL;
 
                 numIndices -= writeIndices;
@@ -290,8 +290,8 @@ RpMeshHeader *_rpMeshRead(RwStream *stream, const void *object, const RpMaterial
 
 void *_rpMeshClose(void *instance, RwInt32 offset, RwInt32 size)
 {
-    D_0066C3C0.numInstances--;
-    if (D_0066C3C0.numInstances == 0)
+    meshModule.numInstances--;
+    if (meshModule.numInstances == 0)
     {
         MeshFreeListsDestroy();
     }
@@ -307,7 +307,7 @@ RwBool _rpBuildMeshDestroy(RpBuildMesh *mesh)
         mesh->meshTriangles = NULL;
     }
 
-    RWSRCGLOBAL(memoryFree)(D_00667B88, mesh);
+    RWSRCGLOBAL(memoryFree)(buildMeshFreeList, mesh);
 
     return TRUE;
 }
@@ -321,23 +321,23 @@ RwBool _rpMeshDestroy(RpMeshHeader *mesh)
     return TRUE;
 }
 
-extern RwInt32 func_003331D8(RwInt32 code, ...);
-extern RwError *func_003332A0(RwError *error);
+extern RwInt32 _rwerror(RwInt32 code, ...);
+extern RwError *RwErrorSet(RwError *error);
 
 #define MeshOutOfMemory(size) \
     do \
     { \
         RwError error; \
         error.pluginID = rwID_WORLDPLUGIN; \
-        error.errorCode = func_003331D8(E_RW_NOMEM, size); \
-        func_003332A0(&error); \
+        error.errorCode = _rwerror(E_RW_NOMEM, size); \
+        RwErrorSet(&error); \
     } while (0)
 
 RpBuildMesh *_rpBuildMeshCreate(RwUInt32 bufferSize)
 {
     RpBuildMesh *mesh;
 
-    mesh = (RpBuildMesh *)RWSRCGLOBAL(memoryAlloc)(D_00667B88, rwMEMHINTDUR_EVENT | rwID_MESHMODULE);
+    mesh = (RpBuildMesh *)RWSRCGLOBAL(memoryAlloc)(buildMeshFreeList, rwMEMHINTDUR_EVENT | rwID_MESHMODULE);
     if (mesh)
     {
         mesh->numTriangles = 0;
@@ -350,7 +350,7 @@ RpBuildMesh *_rpBuildMeshCreate(RwUInt32 bufferSize)
                 size, rwMEMHINTDUR_EVENT | rwMEMHINTFLAG_RESIZABLE | rwID_MESHMODULE);
             if (!mesh->meshTriangles)
             {
-                RWSRCGLOBAL(memoryFree)(D_00667B88, mesh);
+                RWSRCGLOBAL(memoryFree)(buildMeshFreeList, mesh);
                 MeshOutOfMemory(size);
                 return NULL;
             }

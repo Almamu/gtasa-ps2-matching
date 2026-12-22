@@ -7,8 +7,8 @@
 
 extern RtAnimInterpolatorInfo RtAnimInterpolatorInfoBlock[];
 extern RwInt32 RtAnimInterpolatorInfoBlockNumEntries;
-extern RwInt32 func_003331D8(RwInt32 code, ...);
-extern RwError *func_003332A0(RwError *error);
+extern RwInt32 _rwerror(RwInt32 code, ...);
+extern RwError *RwErrorSet(RwError *error);
 
 RwBool RtAnimInterpolatorSetCurrentAnim(RtAnimInterpolator *animI, RtAnimAnimation *anim);
 RwBool RtAnimInterpolatorAddAnimTime(RtAnimInterpolator *interp, RwReal time);
@@ -26,8 +26,8 @@ enum
     { \
         RwError error; \
         error.pluginID = rwID_ANIMTOOLKIT; \
-        error.errorCode = func_003331D8(code); \
-        func_003332A0(&error); \
+        error.errorCode = _rwerror(code); \
+        RwErrorSet(&error); \
     } while (0)
 
 /* RtAnimGetInterpolatorInfo and RtAnimAnimationCreate (rtanimplugin.c, 0x003C0BE8 and 0x003C0CF8) are inlined into

@@ -51,9 +51,9 @@ typedef void (*RpGeometrySortByMaterialCallBack)(const RpGeometry *oldGeom, RpGe
 extern RwInt32 RpGeometryAddMorphTarget(RpGeometry *geometry);
 extern RpMaterialList *_rpMaterialListCopy(RpMaterialList *matListOut, const RpMaterialList *matListIn);
 
-/* SortVertsByMaterialCB: inlined into RpGeometrySortByMaterial's loops, and kept out of line (0x38db78) for qsort. It
- * retains its address-based linker name. */
-static int func_0038DB78(const void *data1, const void *data2)
+/* SortVertsByMaterialCB: inlined into RpGeometrySortByMaterial's loops, and kept out of line (0x38db78) for qsort (Android's
+ * name). */
+static int SortVertsByMaterialCB(const void *data1, const void *data2)
 {
     const SortVert *vert1 = (const SortVert *)data1;
     const SortVert *vert2 = (const SortVert *)data2;
@@ -205,14 +205,14 @@ RpGeometry *RpGeometrySortByMaterial(const RpGeometry *source, RpGeometrySortByM
         }
     }
 
-    qsort(sortVerts, source->numTriangles * 3, sizeof(SortVert), func_0038DB78);
+    qsort(sortVerts, source->numTriangles * 3, sizeof(SortVert), SortVertsByMaterialCB);
 
     currentIndex = -1;
     for (i = 0; i < source->numTriangles * 3; i++)
     {
         curSortVert = &sortVerts[i];
 
-        if (i == 0 || func_0038DB78(curSortVert - 1, curSortVert) != 0)
+        if (i == 0 || SortVertsByMaterialCB(curSortVert - 1, curSortVert) != 0)
         {
             currentIndex++;
         }
@@ -252,7 +252,7 @@ RpGeometry *RpGeometrySortByMaterial(const RpGeometry *source, RpGeometrySortByM
         faceIndex = faceIndex & ~triVert;
         triVert >>= SORTVERTCORNERSHIFT;
 
-        if (i == 0 || func_0038DB78(curSortVert - 1, curSortVert) != 0)
+        if (i == 0 || SortVertsByMaterialCB(curSortVert - 1, curSortVert) != 0)
         {
             currentIndex++;
         }
@@ -395,8 +395,8 @@ extern RwBool _rpCreatePlatformMaterialPipelines(void);
 extern RwBool _rpCreatePlatformAtomicPipelines(void);
 extern RwBool _rpCreatePlatformWorldSectorPipelines(void);
 /* the platform Im3D pipelines' creation and destruction (the next file's, fastim3d.c in the SDK's sky2 folder) */
-extern RwBool func_0038DBC8(void);
-extern void func_0038DD38(void);
+extern RwBool _rpCreatePlatformIm3DPipelines(void);
+extern void _rpDestroyPlatformIm3DPipelines(void);
 
 /* The world pipelines' setup and defaults (bapipew.h declares them as this file's): in the game they lie between
  * RpGeometrySortByMaterial and the sort callback's deferred copy (0x0038DA00-0x0038DB78), so they are this file's and
@@ -434,7 +434,7 @@ RxPipeline *RpMaterialSetDefaultPipeline(RxPipeline *pipeline)
 
 inline void _rpWorldPipelineClose(void)
 {
-    func_0038DD38();
+    _rpDestroyPlatformIm3DPipelines();
     _rpDestroyPlatformWorldSectorPipelines();
     _rpDestroyPlatformAtomicPipelines();
     _rpDestroyPlatformMaterialPipelines();
@@ -466,7 +466,7 @@ RwBool _rpWorldPipelineOpen(void)
     }
     if (success)
     {
-        success = func_0038DBC8();
+        success = _rpCreatePlatformIm3DPipelines();
     }
 
     if (success)

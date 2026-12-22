@@ -4,8 +4,8 @@
 /* The file's RCS id, which the exe holds with these bytes */
 static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/plcore/babinary.c#1 $";
 
-extern RwInt32 func_003331D8(RwInt32 code, ...);
-extern RwError *func_003332A0(RwError *error);
+extern RwInt32 _rwerror(RwInt32 code, ...);
+extern RwError *RwErrorSet(RwError *error);
 
 enum
 {
@@ -66,8 +66,8 @@ RwBool ChunkIsComplex(RwChunkHeaderInfo *chunkHeaderInfo)
     { \
         RwError error; \
         error.pluginID = rwID_COREPLUGIN; \
-        error.errorCode = func_003331D8(code); \
-        func_003332A0(&error); \
+        error.errorCode = _rwerror(code); \
+        RwErrorSet(&error); \
     } while (0)
 
 #define RWLIBRARYIDPACK(_version, _buildNum) \
@@ -143,15 +143,15 @@ static inline RwBool ReadChunkHeader(RwStream *stream, RwUInt32 *type, RwUInt32 
     return TRUE;
 }
 
-/* _rwStreamReadChunkHeader retains its address-based linker name. */
-RwBool func_00333080(RwStream *stream, RwUInt32 *type, RwUInt32 *length, RwUInt32 *version,
+/* _rwStreamReadChunkHeader (rwplcore.h) */
+RwBool _rwStreamReadChunkHeader(RwStream *stream, RwUInt32 *type, RwUInt32 *length, RwUInt32 *version,
                                 RwUInt32 *buildNum)
 {
     return ReadChunkHeader(stream, type, length, version, buildNum);
 }
 
-/* _rwStreamWriteVersionedChunkHeader is still referenced by its original address. */
-RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 size, RwUInt32 version, RwUInt32 buildNum)
+/* _rwStreamWriteVersionedChunkHeader (RenderWare's name; RwStreamWriteChunkHeader calls it) */
+RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 type, RwUInt32 size, RwUInt32 version, RwUInt32 buildNum)
 {
     _rwMark mark;
     RwStream *streamRet;
@@ -230,8 +230,8 @@ RwStream *RwStreamWriteReal(RwStream *stream, const RwReal *reals, RwUInt32 numB
     return stream;
 }
 
-/* RwStreamWriteInt32 is still referenced by its original address. */
-RwStream *func_00332F40(RwStream *stream, const RwInt32 *ints, RwUInt32 numBytes)
+/* RwStreamWriteInt32 (rwplcore.h) */
+RwStream *RwStreamWriteInt32(RwStream *stream, const RwInt32 *ints, RwUInt32 numBytes)
 {
     RwStreamWrite(stream, ints, numBytes);
 

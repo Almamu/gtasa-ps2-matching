@@ -29,16 +29,16 @@ RwInt32 _rwStreamFreeListPreallocBlocks = 1;
 /* (0x825010) */
 RwFreeList _rwStreamFreeList;
 
-extern RwInt32 func_003331D8(RwInt32 code, ...);
-extern RwError *func_003332A0(RwError *error);
+extern RwInt32 _rwerror(RwInt32 code, ...);
+extern RwError *RwErrorSet(RwError *error);
 
 #define SetStreamError(args) \
     do \
     { \
         RwError error; \
         error.pluginID = rwID_COREPLUGIN; \
-        error.errorCode = func_003331D8 args; \
-        func_003332A0(&error); \
+        error.errorCode = _rwerror args; \
+        RwErrorSet(&error); \
     } while (0)
 
 #define RwFopen(_name, _mode) (RWSRCGLOBAL(fileFuncs).rwfopen(_name, _mode))

@@ -15,10 +15,10 @@ enum
     E_RW_NOMEM = 0x80000013
 };
 
-extern RwInt32 func_003331D8(RwInt32 code, ...);
-extern RwError *func_003332A0(RwError *error);
-extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
-extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *data, RwUInt32 size);
+extern RwInt32 _rwerror(RwInt32 code, ...);
+extern RwError *RwErrorSet(RwError *error);
+extern RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+extern RwStream *RwStreamWriteInt32(RwStream *stream, const RwInt32 *data, RwUInt32 size);
 extern RwUInt32 RpMaterialStreamGetSize(const RpMaterial *material);
 extern RpMaterial *RpMaterialStreamRead(RwStream *stream);
 extern const RpMaterial *RpMaterialStreamWrite(const RpMaterial *material, RwStream *stream);
@@ -28,12 +28,12 @@ extern const RpMaterial *RpMaterialStreamWrite(const RpMaterial *material, RwStr
     { \
         RwError error; \
         error.pluginID = rwID_WORLDPLUGIN; \
-        error.errorCode = func_003331D8 args; \
-        func_003332A0(&error); \
+        error.errorCode = _rwerror args; \
+        RwErrorSet(&error); \
     } while (0)
 
 #define RwStreamWriteChunkHeader(stream, type, size) \
-    func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
+    _rwStreamWriteVersionedChunkHeader(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
 
 /* how many entries a full material list grows by: name ours, not the original's (unconfirmed) */
 #define rpMATERIALLISTGRANULARITY 20
@@ -236,7 +236,7 @@ const RpMaterialList *_rpMaterialListStreamWrite(const RpMaterialList *matList, 
     if (!RwStreamWriteChunkHeader(stream, rwID_STRUCT, MaterialListStreamGetSizeActual(matList)))
         return NULL;
 
-    if (!func_00332F40(stream, &matList->numMaterials, sizeof(RwInt32)))
+    if (!RwStreamWriteInt32(stream, &matList->numMaterials, sizeof(RwInt32)))
         return NULL;
 
     for (i = 0; i < matList->numMaterials; i++)
@@ -248,7 +248,7 @@ const RpMaterialList *_rpMaterialListStreamWrite(const RpMaterialList *matList, 
                 break;
         }
 
-        if (!func_00332F40(stream, &j, sizeof(RwInt32)))
+        if (!RwStreamWriteInt32(stream, &j, sizeof(RwInt32)))
             return NULL;
     }
 

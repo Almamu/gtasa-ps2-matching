@@ -15,8 +15,8 @@ RwInt32 _rwFrameFreeListBlockSize = 50;
 RwInt32 _rwFrameFreeListPreallocBlocks = 1;
 /* (0x8290B0) */
 RwFreeList frameFreeList;
-extern void func_0033F030(RwFrame *frame);
-extern RwFrame *func_0033EEE0(RwFrame *frame, RwFrame *root);
+extern void rwFrameInternalInit(RwFrame *frame);
+extern RwFrame *rwFrameCloneRecurse(RwFrame *frame, RwFrame *root);
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID);
 extern RwBool _rwPluginRegistrySetStaticPluginsSize(RwPluginRegistry *registry, RwInt32 size);
 
@@ -105,14 +105,14 @@ RwFrame *RwFrameCreate(void)
         return NULL;
     }
 
-    func_0033F030(frame);
+    rwFrameInternalInit(frame);
 
     return frame;
 }
 
 RwBool RwFrameInit(RwFrame *frame)
 {
-    func_0033F030(frame);
+    rwFrameInternalInit(frame);
     rwObjectSetPrivateFlags(frame, rwObjectGetPrivateFlags(frame) | rwFRAMEPRIVATESTATIC);
 
     return TRUE;
@@ -168,10 +168,10 @@ RwBool RwFrameDeInit(RwFrame *frame)
     return TRUE;
 }
 
-/* RenderWare's hierarchy clone (rwFrameCloneRecurse, name invented): defined before RwFrameDestroyHierarchy, which it
+/* RenderWare's hierarchy clone (rwFrameCloneRecurse, Android's name): defined before RwFrameDestroyHierarchy, which it
  * calls rather than inlines (0x0033EF38). The old frame's root points at its clone while the hierarchy is cloned
  * (_rwFramePurgeClone restores it). */
-RwFrame *func_0033EEE0(RwFrame *oldFrame, RwFrame *newRoot)
+RwFrame *rwFrameCloneRecurse(RwFrame *oldFrame, RwFrame *newRoot)
 {
     RwFrame *newFrame;
 
@@ -206,7 +206,7 @@ RwFrame *func_0033EEE0(RwFrame *oldFrame, RwFrame *newRoot)
         child = oldFrame->child;
         while (child)
         {
-            RwFrame *newChild = func_0033EEE0(child, newRoot);
+            RwFrame *newChild = rwFrameCloneRecurse(child, newRoot);
 
             if (!newChild)
             {
@@ -350,7 +350,7 @@ inline RwFrame *_rwFrameCloneAndLinkClones(RwFrame *root)
 {
     RwFrame *newFrame;
 
-    newFrame = func_0033EEE0(root, NULL);
+    newFrame = rwFrameCloneRecurse(root, NULL);
 
     if (newFrame)
     {
@@ -541,7 +541,7 @@ RwFrame *RwFrameSetIdentity(RwFrame *frame)
 
 /* RenderWare's frame initialiser (rwFrameInternalInit, name invented): defined after its callers, which call it
  * rather than inline it (RwFrameCreate, RwFrameInit). */
-void func_0033F030(RwFrame *frame)
+void rwFrameInternalInit(RwFrame *frame)
 {
     rwObjectInitialize(frame, rwFRAME, 0);
     rwLinkListInitialize(&frame->objectList);

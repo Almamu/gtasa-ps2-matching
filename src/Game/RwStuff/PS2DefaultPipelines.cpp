@@ -57,16 +57,16 @@ extern "C" RxPipelineNode *func_00395AE0(RxPipelineNode *node, RwUInt32 vuDataSi
 extern "C" RxPipelineNode *func_00395B10(RxPipelineNode *node, const RwUInt32 *const *programs, RwUInt32 slots);
 extern "C" RxPipelineNode *func_00395B90(RxPipelineNode *node, RwUInt32 callbackType, void (*callback)());
 
-extern "C" RwInt32 func_003331D8(RwInt32 code, ...);
-extern "C" RwError *func_003332A0(RwError *error);
+extern "C" RwInt32 _rwerror(RwInt32 code, ...);
+extern "C" RwError *RwErrorSet(RwError *error);
 
 #define SetPDSError(code) \
     do \
     { \
         RwError error; \
         error.pluginID = rwID_PDSPLUGIN; \
-        error.errorCode = func_003331D8(code); \
-        func_003332A0(&error); \
+        error.errorCode = _rwerror(code); \
+        RwErrorSet(&error); \
     } while (0)
 
 // RpPDSSkyMatPipeCreate in the Sky SDK (0x003C1F30).

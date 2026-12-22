@@ -1,10 +1,10 @@
 #include "matfxdata.h"
 
-extern "C" RwStream *func_00332F40(RwStream *stream, const RwInt32 *data, RwUInt32 numBytes);
+extern "C" RwStream *RwStreamWriteInt32(RwStream *stream, const RwInt32 *data, RwUInt32 numBytes);
 extern "C" const RwTexture *RwTextureStreamWrite(const RwTexture *texture, RwStream *stream);
 extern "C" RwUInt32 RwTextureStreamGetSize(const RwTexture *texture);
 extern "C" RwTexture *RwTextureStreamRead(RwStream *stream);
-extern "C" RwError *func_003332A0(RwError *error);
+extern "C" RwError *RwErrorSet(RwError *error);
 
 enum { rwCHUNKHEADERSIZE = 12 };
 const RwInt32 E_RW_NOERROR = 0x80000000;
@@ -16,7 +16,7 @@ RwStream *_rpMatFXStreamWriteTexture(RwStream *stream, const RwTexture *texture)
 
     present = (texture != NULL);
 
-    if (!func_00332F40(stream, &present, sizeof(RwBool)))
+    if (!RwStreamWriteInt32(stream, &present, sizeof(RwBool)))
         return NULL;
 
     if (present)
@@ -53,7 +53,7 @@ RwStream *_rpMatFXStreamReadTexture(RwStream *stream, RwTexture **texture)
 
             if (err.errorCode != E_RW_NOERROR && err.errorCode != E_RW_READTEXMASK)
             {
-                func_003332A0(&err);
+                RwErrorSet(&err);
                 return NULL;
             }
         }
@@ -94,7 +94,7 @@ RwStream *MatFXMaterialStreamWrite(RwStream *stream, RwInt32 binaryLength, const
     materialData = *MATFXMATERIALGETCONSTDATA(material);
 
     temp = materialData->flags;
-    if (!func_00332F40(stream, &temp, sizeof(RwInt32)))
+    if (!RwStreamWriteInt32(stream, &temp, sizeof(RwInt32)))
         return NULL;
 
     for (pass = rpSECONDPASS; pass < rpMAXPASS; pass++)
@@ -103,7 +103,7 @@ RwStream *MatFXMaterialStreamWrite(RwStream *stream, RwInt32 binaryLength, const
 
         effect = materialData->data[pass].flag;
 
-        if (!func_00332F40(stream, (RwInt32 *)&effect, sizeof(RwInt32)))
+        if (!RwStreamWriteInt32(stream, (RwInt32 *)&effect, sizeof(RwInt32)))
             return NULL;
 
         switch (effect)
@@ -136,7 +136,7 @@ RwStream *MatFXMaterialStreamWrite(RwStream *stream, RwInt32 binaryLength, const
                 return NULL;
 
             temp = envData->useFrameBufferAlpha;
-            if (!func_00332F40(stream, &temp, sizeof(RwInt32)))
+            if (!RwStreamWriteInt32(stream, &temp, sizeof(RwInt32)))
                 return NULL;
 
             if (!_rpMatFXStreamWriteTexture(stream, envData->texture))
@@ -150,11 +150,11 @@ RwStream *MatFXMaterialStreamWrite(RwStream *stream, RwInt32 binaryLength, const
             dualData = &materialData->data[pass].data.dual;
 
             temp = dualData->srcBlendMode;
-            if (!func_00332F40(stream, &temp, sizeof(RwInt32)))
+            if (!RwStreamWriteInt32(stream, &temp, sizeof(RwInt32)))
                 return NULL;
 
             temp = dualData->dstBlendMode;
-            if (!func_00332F40(stream, &temp, sizeof(RwInt32)))
+            if (!RwStreamWriteInt32(stream, &temp, sizeof(RwInt32)))
                 return NULL;
 
             if (!_rpMatFXStreamWriteTexture(stream, dualData->texture))

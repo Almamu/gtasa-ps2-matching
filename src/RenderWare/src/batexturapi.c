@@ -33,8 +33,8 @@ RwTexture *TextureDefaultMipmapRead(const RwChar *name, const RwChar *maskName);
     { \
         RegistryError error; \
         error.pluginID = rwID_COREPLUGIN; \
-        error.errorCode = func_003331D8 args; \
-        func_003332A0(&error); \
+        error.errorCode = _rwerror args; \
+        RwErrorSet(&error); \
     } while (0)
 
 /* plcore's error codes carry the top bit (the code _rwerror is given at 0x003462A4) */

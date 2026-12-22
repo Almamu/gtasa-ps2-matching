@@ -11,7 +11,7 @@ matched:
 - _rwStringStreamFindAndRead
 - _rwStringStreamGetSize
 - _rwStringStreamWrite
-- func_0033AA70
+- _rwStringOSStub
 - nullString
 constants:
   StrICmp: 0x0033A8B8

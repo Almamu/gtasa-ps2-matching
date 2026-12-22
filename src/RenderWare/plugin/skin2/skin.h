@@ -69,7 +69,7 @@ typedef struct SkinGlobals
 } SkinGlobals;
 
 /* _rpSkinGlobals */
-extern SkinGlobals D_006011C0;
+extern SkinGlobals _rpSkinGlobals;
 
 enum
 {
@@ -93,12 +93,12 @@ enum
     E_RW_BADVERSION = 0x80000004u
 };
 
-#define RPSKINATOMICGETDATA(atomic) RWPLUGINOFFSET(SkinAtomicData, (atomic), D_006011C0.atomicOffset)
-#define RPSKINATOMICGETCONSTDATA(atomic) RWPLUGINOFFSET(const SkinAtomicData, (atomic), D_006011C0.atomicOffset)
-#define RPSKINGEOMETRYGETDATA(geometry) RWPLUGINOFFSET(RpSkin *, (geometry), D_006011C0.geometryOffset)
+#define RPSKINATOMICGETDATA(atomic) RWPLUGINOFFSET(SkinAtomicData, (atomic), _rpSkinGlobals.atomicOffset)
+#define RPSKINATOMICGETCONSTDATA(atomic) RWPLUGINOFFSET(const SkinAtomicData, (atomic), _rpSkinGlobals.atomicOffset)
+#define RPSKINGEOMETRYGETDATA(geometry) RWPLUGINOFFSET(RpSkin *, (geometry), _rpSkinGlobals.geometryOffset)
 
 /* RwStreamWriteInt32 */
-extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *data, RwUInt32 size);
+extern RwStream *RwStreamWriteInt32(RwStream *stream, const RwInt32 *data, RwUInt32 size);
 
 /* rpskin.c */
 extern RwMatrix *_rpSkinGetAlignedMatrixCache(void);
@@ -108,9 +108,9 @@ extern RpGeometry *_rpSkinDeinitialize(RpGeometry *geometry);
 extern RwStream *_rpSkinGeometryNativeRead(RwStream *stream, RpGeometry *geometry);
 extern RwBool _rpSkinPipelinesCreate(RwUInt32 pipelines);
 extern RwBool _rpSkinPipelinesDestroy(void);
-extern RpGeometry *func_00374E30(RpGeometry *geometry); /* _rpSkinInitialize */
-extern RwStream *func_003750C0(RwStream *stream, const RpGeometry *geometry); /* _rpSkinGeometryNativeWrite */
-extern RwInt32 func_003753F8(const RpGeometry *geometry); /* _rpSkinGeometryNativeSize */
+extern RpGeometry *_rpSkinInitialize(RpGeometry *geometry); /* _rpSkinInitialize */
+extern RwStream *_rpSkinGeometryNativeWrite(RwStream *stream, const RpGeometry *geometry); /* _rpSkinGeometryNativeWrite */
+extern RwInt32 _rpSkinGeometryNativeSize(const RpGeometry *geometry); /* _rpSkinGeometryNativeSize */
 extern RpAtomic *_rpSkinPipelinesAttach(RpAtomic *atomic, RpSkinType type);
 
 #endif /* SKIN_H */

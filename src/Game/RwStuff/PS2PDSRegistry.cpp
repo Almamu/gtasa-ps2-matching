@@ -131,8 +131,8 @@ extern "C" RxPipeline *func_003C2160(PS2AtomicPipelineDefinition *pDefinition);
     { \
         RwError error; \
         error.pluginID = rwID_PDSPLUGIN; \
-        error.errorCode = func_003331D8(code); \
-        func_003332A0(&error); \
+        error.errorCode = _rwerror(code); \
+        RwErrorSet(&error); \
     } while (0)
 
 // Build a registration's pipeline (name invented). An inline function: the default case's RwError lives in the
@@ -316,7 +316,7 @@ extern "C" RwBool RpPDS_G3_Skin_PS2AllInstanceCallBack();
 extern "C" RwBool RxPS2AllDefaultAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 extern "C" RwBool RpWorldSectorPS2AllObjectSetupCallBack(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 extern "C" RwBool SkyIm3DObjectSetupCallBack(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
-extern "C" RwBool func_003C2ED8(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+extern "C" RwBool _rpSkinPS2AllObjectSetupCallBack(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
 // the generic material pipelines' VU programs, by transform type (D_00667D20 gives them)
 const RwUInt32 *gPDSGenericVU1Transforms[8] = {
@@ -388,5 +388,5 @@ PS2DefaultMaterialPipelineDefinition gPDSSkinMatPipeDefinition = {
 };
 
 PS2AtomicPipelineDefinition gPDSSkinAtomicPipeDefinition = {
-    rwID_PDSPLUGIN, 0x10002, func_003C2ED8, NULL, NULL
+    rwID_PDSPLUGIN, 0x10002, _rpSkinPS2AllObjectSetupCallBack, NULL, NULL
 };

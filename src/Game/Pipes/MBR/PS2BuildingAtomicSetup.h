@@ -33,7 +33,7 @@ extern RwInt32 D_0066C30C;
 extern RwInt32 D_0066C3EC;
 extern RwInt32 meshCacheGeometryOffset;
 extern RwUInt8 skyTransType;
-extern "C" RwMeshCache **func_0038FD98(RwMeshCache **cache, RwInt32 numMeshes);
+extern "C" RwMeshCache **_rwMeshCacheReset(RwMeshCache **cache, RwInt32 numMeshes);
 extern "C" const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic);
 
 static inline RwMeshCache **GetBuildingMeshCache(RwMeshCache **cache, RpGeometry *geometry)
@@ -43,7 +43,7 @@ static inline RwMeshCache **GetBuildingMeshCache(RwMeshCache **cache, RpGeometry
         valid = TRUE;
     if (valid)
         return cache;
-    return func_0038FD98(cache, geometry->mesh->numMeshes);
+    return _rwMeshCacheReset(cache, geometry->mesh->numMeshes);
 }
 
 static inline void SetBuildingAtomicClipMode(RpAtomic *atomic, RwInt32 *clipMode)

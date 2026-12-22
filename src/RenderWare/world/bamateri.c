@@ -53,8 +53,7 @@ RwModuleInfo materialModule;
 RwUInt32 materialRightsPlugin;
 RwUInt32 materialRightsValue;
 
-extern RwStream *func_00332F40(RwStream *stream, const void *data, RwUInt32 size);
-extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+extern RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 extern RwBool RwTextureDestroy(RwTexture *texture);
 extern RwTexture *RwTextureStreamRead(RwStream *stream);
 extern RwUInt32 RwTextureStreamGetSize(const RwTexture *texture);
@@ -65,13 +64,13 @@ extern const RwTexture *RwTextureStreamWrite(const RwTexture *texture, RwStream 
     { \
         RegistryError error; \
         error.pluginID = rwID_WORLDPLUGIN; \
-        error.errorCode = func_003331D8(code); \
-        func_003332A0(&error); \
+        error.errorCode = _rwerror(code); \
+        RwErrorSet(&error); \
     } while (0)
 
 #define RWMATERIALGLOBAL(var) (RWPLUGINOFFSET(rpMaterialGlobals, RwEngineInstance, materialModule.globalsOffset)->var)
 #define RwStreamWriteChunkHeader(stream, type, size) \
-    func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
+    _rwStreamWriteVersionedChunkHeader(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
 
 RwStream *_rpReadMaterialRights(RwStream *s, RwInt32 len, void *obj, RwInt32 off, RwInt32 size)
 {
@@ -95,12 +94,12 @@ RwStream *_rpWriteMaterialRights(RwStream *s, RwInt32 len, const void *obj, RwIn
 {
     const RpMaterial *material = (const RpMaterial *)obj;
 
-    if (!func_00332F40(s, &material->pipeline->pluginId, sizeof(RwInt32)))
+    if (!RwStreamWriteInt32(s, &material->pipeline->pluginId, sizeof(RwInt32)))
     {
         return NULL;
     }
 
-    if (!func_00332F40(s, &material->pipeline->pluginData, sizeof(RwInt32)))
+    if (!RwStreamWriteInt32(s, &material->pipeline->pluginData, sizeof(RwInt32)))
     {
         return NULL;
     }

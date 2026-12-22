@@ -352,11 +352,11 @@ RpAtomic *CCustomBuildingDNPipeline::CustomPipeAtomicSetup(RpAtomic *pAtomic)
         if (!(RpGeometryGetFlags(pGeometry) & rpGEOMETRYNATIVE) &&
             (RpGeometryGetFlags(pGeometry) & rpGEOMETRYTRISTRIP))
         {
-            if (func_0048D6A0(pGeometry) == NULL)
+            if (ADCGeometryGetFlags(pGeometry) == NULL)
             {
-                if (!func_0048D520(pGeometry))
+                if (!ADCGeometryConvertStrips(pGeometry))
                     return NULL;
-                func_0048D6A0(pGeometry);
+                ADCGeometryGetFlags(pGeometry);
             }
         }
 
@@ -519,7 +519,7 @@ RwBool BuildingDayNightInstanceCallBack(RxPS2AllPipeData *pData, void **clusterD
         }
     }
 
-    const RwInt8 *pADC = (const RwInt8 *)func_0048D6A0(pGeometry);
+    const RwInt8 *pADC = (const RwInt8 *)ADCGeometryGetFlags(pGeometry);
     if (pADC)
         SetBuildingDayNightVertexADC(pData, pADC, pGeometry->mesh, pPositions);
     return TRUE;

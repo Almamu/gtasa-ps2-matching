@@ -1,7 +1,7 @@
 #include <rwcore.h>
 
 /* Transforms an array of points by a matrix (the vector module's multPoints) */
-RwV3d *func_00339318(RwV3d *pointsOut, const RwV3d *pointsIn, RwInt32 numPoints, const RwMatrix *matrix)
+RwV3d *VectorMultPoints(RwV3d *pointsOut, const RwV3d *pointsIn, RwInt32 numPoints, const RwMatrix *matrix)
 {
     RwV3d *pointOut = pointsOut;
 
@@ -68,7 +68,7 @@ RwV3d *VectorMultPoint(RwV3d *pointOut, const RwV3d *pointIn, const RwMatrix *ma
 }
 
 /* Transforms an array of vectors by a matrix, ignoring its translation (the vector module's multVectors) */
-RwV3d *func_003395C8(RwV3d *pointsOut, const RwV3d *pointsIn, RwInt32 numPoints, const RwMatrix *matrix)
+RwV3d *VectorMultVectors(RwV3d *pointsOut, const RwV3d *pointsIn, RwInt32 numPoints, const RwMatrix *matrix)
 {
     RwV3d *pointOut = pointsOut;
 

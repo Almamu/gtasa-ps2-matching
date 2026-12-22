@@ -2,10 +2,10 @@ src: src/RenderWare/plugin/skin2/rpskin.c
 compiler: ee-gcc2.95.3-136
 flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fno-common
 matched:
-- D_006011C0
-- D_00667B34
-- D_00667B38
-- D_0082A900
+- _rpSkinGlobals
+- _rpSkinFreeListBlockSize
+- _rpSkinFreeListPreallocBlocks
+- _rpSkinFreeList
 - RpSkinAtomicGetHAnimHierarchy
 - RpSkinAtomicGetType
 - RpSkinAtomicSetHAnimHierarchy
@@ -32,10 +32,10 @@ matched:
 - SkinGeometrySize
 - SkinOpen
 - _rpSkinGetAlignedMatrixCache
-- func_00373708
-- func_00373D00
-- func_00373E30
-- func_003742A0
-- func_00374AC8
-- func_00374C20
-- func_00374CF0
+- SkinCreate
+- SkinGeometryWrite
+- SkinGeometryRead
+- SkinAtomicRead
+- SkinClose
+- SkinAtomicAlways
+- SkinAtomicRights

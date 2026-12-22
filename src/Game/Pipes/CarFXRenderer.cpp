@@ -394,7 +394,7 @@ RwBool8 UploadCarFxBoneMatrices(const RwMatrix *pMatrices, RwInt32 numMatrices, 
 
 void SetSkinnedAtomicClipMode(RpAtomic *atomic, RwInt32 *clipMode);
 RwBool SetupSkinnedAtomicLighting(rwPS2AllPipeData *pData);
-extern "C" const RwMatrix *func_003C2228(RpAtomic *atomic, RpSkin *skin);
+extern "C" const RwMatrix *_rpSkinPrepareAtomicMatrix(RpAtomic *atomic, RpSkin *skin);
 
 // RenderWare's skin plugin globals (_rpSkinGlobals, 0x006011C0) and the bone data its RpSkin starts with: the car
 // callback reads the geometry's skin and its bone count straight from the plugin data (0x0050FE60), where the
@@ -411,9 +411,9 @@ struct CarFxSkinBoneData
     RwUInt32 numBones;
 };
 
-extern CarFxSkinGlobals D_006011C0;
+extern CarFxSkinGlobals _rpSkinGlobals;
 
-#define CARFXSKINGEOMETRYGETDATA(geometry) ((RpSkin **)(((RwUInt8 *)(geometry)) + D_006011C0.geometryOffset))
+#define CARFXSKINGEOMETRYGETDATA(geometry) ((RpSkin **)(((RwUInt8 *)(geometry)) + _rpSkinGlobals.geometryOffset))
 
 extern "C" void _rpSkinWeightsInstancing(RpMesh *pMesh, const RpSkin *pSkin, void *pWeightCluster);
 
@@ -505,7 +505,7 @@ RwBool CarFxInstanceCallBack(RxPS2AllPipeData *pData, void **clusterData, RwUInt
 
     _rpSkinWeightsInstancing(pData->mesh, *CARFXSKINGEOMETRYGETDATA(pGeometry), pWeights);
 
-    const RwInt8 *pADC = (const RwInt8 *)func_0048D6A0(pGeometry);
+    const RwInt8 *pADC = (const RwInt8 *)ADCGeometryGetFlags(pGeometry);
     if (pADC)
         SetCarFxVertexADC(pData, pADC, pGeometry->mesh, pPositions);
     return TRUE;
@@ -621,7 +621,7 @@ RwBool CarEnvMapAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix)
     pData->modulateMaterialColour = (RpGeometryGetFlags(RpAtomicGetGeometry(atomic)) &
         rpGEOMETRYMODULATEMATERIALCOLOR) != 0;
     SetupSkinnedAtomicLighting(pData);
-    UploadCarFxBoneMatrices(func_003C2228(atomic, skin), numBones, CAR_ENVMAP_BONE_MATRICES_VU_ADDR);
+    UploadCarFxBoneMatrices(_rpSkinPrepareAtomicMatrix(atomic, skin), numBones, CAR_ENVMAP_BONE_MATRICES_VU_ADDR);
     return TRUE;
 }
 
@@ -669,11 +669,11 @@ RpAtomic *CCustomCarEnvMapPipeline::CustomPipeAtomicSetup(RpAtomic *pAtomic)
         if (!(RpGeometryGetFlags(pGeometry) & rpGEOMETRYNATIVE) &&
             (RpGeometryGetFlags(pGeometry) & rpGEOMETRYTRISTRIP))
         {
-            if (func_0048D6A0(pGeometry) == NULL)
+            if (ADCGeometryGetFlags(pGeometry) == NULL)
             {
-                if (!func_0048D520(pGeometry))
+                if (!ADCGeometryConvertStrips(pGeometry))
                     return NULL;
-                func_0048D6A0(pGeometry);
+                ADCGeometryGetFlags(pGeometry);
             }
         }
 

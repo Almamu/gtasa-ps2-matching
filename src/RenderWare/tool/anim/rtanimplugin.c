@@ -52,8 +52,8 @@ RwBool RtAnimInitialize(void)
     return result;
 }
 
-extern RwInt32 func_003331D8(RwInt32 code, ...);
-extern RwError *func_003332A0(RwError *error);
+extern RwInt32 _rwerror(RwInt32 code, ...);
+extern RwError *RwErrorSet(RwError *error);
 
 enum
 {
@@ -71,8 +71,8 @@ RtAnimInterpolatorInfo RtAnimInterpolatorInfoBlock[rtANIMMAXINTERPOLATORS];
     { \
         RwError error; \
         error.pluginID = rwID_ANIMTOOLKIT; \
-        error.errorCode = func_003331D8(code); \
-        func_003332A0(&error); \
+        error.errorCode = _rwerror(code); \
+        RwErrorSet(&error); \
     } while (0)
 
 RwBool RtAnimRegisterInterpolationScheme(RtAnimInterpolatorInfo *interpInfo)

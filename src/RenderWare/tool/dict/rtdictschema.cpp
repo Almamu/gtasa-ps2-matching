@@ -10,20 +10,18 @@ extern "C" void _rwSListDestroyEndEntries(RwSList *sList, RwInt32 amount);
 extern "C" void *_rwSListGetBegin(RwSList *sList);
 extern "C" void *_rwSListGetEnd(RwSList *sList);
 
-extern "C" RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+extern "C" RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 
 #define RwStreamWriteChunkHeader(stream, type, size) \
-    func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
+    _rwStreamWriteVersionedChunkHeader(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
 
 /* rwplcore.h's byte-order macros, which do nothing on a little-endian machine */
 #define RwMemNative32(_mem, _size) (_mem)
 #define RwMemLittleEndian32(_mem, _size) (_mem)
 
 /* RWERROR, release build: _rwerror and RwErrorSet are still unnamed in the game */
-#define _rwerror func_003331D8
-#define RwErrorSet func_003332A0
-extern "C" RwInt32 func_003331D8(RwInt32 code, ...);
-extern "C" RwError *func_003332A0(RwError *error);
+extern "C" RwInt32 _rwerror(RwInt32 code, ...);
+extern "C" RwError *RwErrorSet(RwError *error);
 
 enum
 {

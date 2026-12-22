@@ -98,8 +98,8 @@ enum
     { \
         RegistryError error; \
         error.pluginID = rwID_COREPLUGIN; \
-        error.errorCode = func_003331D8(E_RW_SYSTEMREQUEST, (request)); \
-        func_003332A0(&error); \
+        error.errorCode = _rwerror(E_RW_SYSTEMREQUEST, (request)); \
+        RwErrorSet(&error); \
     } while (0)
 
 #define SetEngineError(code) \
@@ -107,8 +107,8 @@ enum
     { \
         RegistryError error; \
         error.pluginID = rwID_COREPLUGIN; \
-        error.errorCode = func_003331D8 code; \
-        func_003332A0(&error); \
+        error.errorCode = _rwerror code; \
+        RwErrorSet(&error); \
     } while (0)
 
 static const RwChar singleSubSystemName[] = "Only rendering sub system";
@@ -179,8 +179,8 @@ static inline RwBool EngineOpen(RwDevice *device, RwEngineOpenParams *initParams
         RegistryError error;
 
         error.pluginID = rwID_COREPLUGIN;
-        error.errorCode = func_003331D8(E_RW_NOMEM, engineTKList.sizeOfStruct);
-        func_003332A0(&error);
+        error.errorCode = _rwerror(E_RW_NOMEM, engineTKList.sizeOfStruct);
+        RwErrorSet(&error);
 
         return FALSE;
     }

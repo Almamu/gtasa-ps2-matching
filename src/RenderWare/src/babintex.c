@@ -36,10 +36,10 @@ extern const RwPluginRegistry *_rwPluginRegistryReadDataChunks(const RwPluginReg
                                                               void *object);
 extern RwUInt32 _rwStringStreamGetSize(const RwChar *string);
 extern const RwChar *_rwStringStreamWrite(const RwChar *string, RwStream *stream);
-extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+extern RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 
 #define RwStreamWriteChunkHeader(stream, type, size) \
-    func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
+    _rwStreamWriteVersionedChunkHeader(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
 
 /* rwStreamTexture's word: the U and V addressing modes' places, under rwTEXTUREADDRESSINGUMASK and
    rwTEXTUREADDRESSINGVMASK (rwcore.h, whose RwTextureSetAddressing macros shift by the same), and the

@@ -2,8 +2,6 @@
 #include "plcore/batkreg.h"
 #include "plcore/baerr.h"
 
-#define _rwerror func_003331D8
-#define RwErrorSet func_003332A0
 
 enum
 {
@@ -19,7 +17,7 @@ enum
 };
 
 extern RwInt32 _rwPluginRegistryGetSize(const RwPluginRegistry *registry, const void *object);
-extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+extern RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 extern const RwPluginRegistry *_rwPluginRegistryWriteDataChunks(const RwPluginRegistry *registry, RwStream *stream,
                                                                const void *object);
 
@@ -33,7 +31,7 @@ extern const RwPluginRegistry *_rwPluginRegistryReadDataChunks(const RwPluginReg
 #define rwFRAMESTREAMORTHONORMALTOLERANCE 0.01f
 
 #define RwStreamWriteChunkHeader(stream, type, size) \
-    func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
+    _rwStreamWriteVersionedChunkHeader(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
 
 typedef struct _rwStreamFrame rwStreamFrame;
 

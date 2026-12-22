@@ -47,7 +47,7 @@ extern "C" RwBool _rwDeviceRegisterPlugin()
     return success;
 }
 
-extern "C" RwStream *func_00332F40(RwStream *stream, const RwInt32 *data, RwUInt32 numBytes);
+extern "C" RwStream *RwStreamWriteInt32(RwStream *stream, const RwInt32 *data, RwUInt32 numBytes);
 
 struct SkyTextureCacheEntry;
 
@@ -86,7 +86,7 @@ static RwStream *SkyMipmapStreamWrite(RwStream *stream, RwInt32, const void *obj
     {
         const SkyRasterStreamState *ext = RWPLUGINOFFSETCONST(SkyRasterStreamState, texture->raster, skyRasterExt);
         RwInt32 mipmapParameters = ext->mipmapParameters;
-        if (!func_00332F40(stream, &mipmapParameters, sizeof(mipmapParameters)))
+        if (!RwStreamWriteInt32(stream, &mipmapParameters, sizeof(mipmapParameters)))
             stream = NULL;
 
         return stream;
@@ -231,10 +231,8 @@ extern "C" RwBool SkyRasterLockPalette(void *paletteOut, void *rasterIn, RwInt32
     return FALSE;
 }
 
-#define _rwerror func_003331D8
-#define RwErrorSet func_003332A0
-extern "C" RwInt32 func_003331D8(RwInt32 code, ...);
-extern "C" RwError *func_003332A0(RwError *error);
+extern "C" RwInt32 _rwerror(RwInt32 code, ...);
+extern "C" RwError *RwErrorSet(RwError *error);
 extern "C" RwBool skyTexCacheReuploadPalette(RwRaster *raster);
 extern "C" void SyncDCache(void *start, void *end);
 
@@ -354,7 +352,7 @@ extern "C" RwBool SkyNativeTextureGetSize(void *sizeOut, void *textureIn, RwInt3
     return TRUE;
 }
 
-extern "C" RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+extern "C" RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 extern "C" const RwChar *_rwStringStreamWrite(const RwChar *string, RwStream *stream);
 extern "C" RwRaster *writeTEXToStream(RwStream *stream, RwRaster *raster, RwUInt32 size);
 
@@ -372,7 +370,7 @@ extern "C" RwBool SkyNativeTextureWrite(void *streamIn, void *textureIn, RwInt32
     RwStream *stream = static_cast<RwStream *>(streamIn);
     RwTexture *texture = static_cast<RwTexture *>(textureIn);
     RwRaster *raster = texture->raster;
-    if (!func_00332E50(stream, rwID_STRUCT, sizeof(SkyNativeTextureHeader), rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD))
+    if (!_rwStreamWriteVersionedChunkHeader(stream, rwID_STRUCT, sizeof(SkyNativeTextureHeader), rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD))
         return FALSE;
 
     SkyNativeTextureHeader header;
@@ -387,7 +385,7 @@ extern "C" RwBool SkyNativeTextureWrite(void *streamIn, void *textureIn, RwInt32
 
     const SkyRasterStreamState *ext = RWPLUGINOFFSETCONST(SkyRasterStreamState, raster, skyRasterExt);
     const RwUInt32 rasterSize = ext->pixelDataSize + ext->paletteDataSize + 2 * rwCHUNKHEADERSIZE + skyNATIVE_RASTER_HEADER_SIZE;
-    if (!func_00332E50(stream, rwID_STRUCT, rasterSize, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD))
+    if (!_rwStreamWriteVersionedChunkHeader(stream, rwID_STRUCT, rasterSize, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD))
         return FALSE;
 
     return writeTEXToStream(stream, raster, rasterSize) != NULL;

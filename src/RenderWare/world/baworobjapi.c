@@ -30,13 +30,13 @@ struct RpWorldAtomicExt
 };
 
 /* PC's has a second member Android's hasn't (RpClumpRegisterPlugin's size is 8): the frame count of the last
- * RwCameraForAllClumpsInFrustum that called the clump back (name unknown) */
+ * RwCameraForAllClumpsInFrustum that called the clump back (name invented) */
 typedef struct RpWorldClumpExt RpWorldClumpExt;
 
 struct RpWorldClumpExt
 {
     RpWorld *world;
-    RwInt32 unk4;
+    RwInt32 frustumFrame;
 };
 
 typedef struct RpWorldLightExt RpWorldLightExt;
@@ -48,14 +48,14 @@ struct RpWorldLightExt
 };
 
 /* PC's has a third member Android's hasn't (RwEngineRegisterPlugin's size is 12): the frame count that
- * RwCameraForAllClumpsInFrustum and RwCameraForAllAtomicsInFrustum step (name unknown) */
+ * RwCameraForAllClumpsInFrustum and RwCameraForAllAtomicsInFrustum step (name invented) */
 typedef struct rpWorldObjGlobals rpWorldObjGlobals;
 
 struct rpWorldObjGlobals
 {
     RwFreeList *tieFreeList;
     RwFreeList *lightTieFreeList;
-    RwInt32 unk8;
+    RwInt32 frustumFrame;
 };
 
 static void *WorldInitCameraExt(void *object, RwInt32 offsetInObject, RwInt32 sizeInObject);
@@ -87,20 +87,20 @@ extern RwInt32 RpWorldSectorRegisterPluginStream(RwUInt32, RwPluginDataChunkRead
 extern RwInt32 RpWorldRegisterPluginStream(RwUInt32, RwPluginDataChunkReadCallBack, RwPluginDataChunkWriteCallBack, RwPluginDataChunkGetSizeCallBack);
 
 /* Camera, atomic, clump and light plugin offsets, respectively. */
-RwInt32 D_00667BA0 = 0;
-RwInt32 D_00667BA4 = 0;
-RwInt32 D_00667BA8 = 0;
-RwInt32 D_00667BAC = 0;
+RwInt32 cameraExtOffset = 0;
+RwInt32 atomicExtOffset = 0;
+RwInt32 clumpExtOffset = 0;
+RwInt32 lightExtOffset = 0;
 
 extern RwStream *_rpMeshWrite(const RpMeshHeader *mesh, const void *object, RwStream *stream, const RpMaterialList *materials);
 extern RpMeshHeader *_rpMeshRead(RwStream *stream, const void *object, const RpMaterialList *materials);
 extern RwInt32 _rpMeshSize(const RpMeshHeader *mesh, const void *object);
-extern RwStream *func_0038FF78(RwStream *stream, const RpGeometry *geometry);
-extern RpGeometry *func_00390330(RwStream *stream, RpGeometry *geometry);
-extern RwInt32 func_00390C98(const RpGeometry *geometry);
-extern RwStream *func_00390600(RwStream *stream, const RpWorldSector *sector);
-extern RpWorldSector *func_003909C0(RwStream *stream, RpWorldSector *sector);
-extern RwInt32 func_00390F58(const RpWorldSector *sector);
+extern RwStream *_rpGeometryNativeWrite(RwStream *stream, const RpGeometry *geometry);
+extern RpGeometry *_rpGeometryNativeRead(RwStream *stream, RpGeometry *geometry);
+extern RwInt32 _rpGeometryNativeSize(const RpGeometry *geometry);
+extern RwStream *_rpWorldSectorNativeWrite(RwStream *stream, const RpWorldSector *sector);
+extern RpWorldSector *_rpWorldSectorNativeRead(RwStream *stream, RpWorldSector *sector);
+extern RwInt32 _rpWorldSectorNativeSize(const RpWorldSector *sector);
 extern RpWorld *RpWorldSectorGetWorld(const RpWorldSector *sector);
 
 static RwStream *writeGeometryMesh(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offsetInObject,
@@ -137,7 +137,7 @@ static RwStream *writeGeometryNative(RwStream *stream, RwInt32 binaryLength, con
 {
     const RpGeometry *geometry = (const RpGeometry *)object;
 
-    return func_0038FF78(stream, geometry);
+    return _rpGeometryNativeWrite(stream, geometry);
 }
 
 static RwStream *readGeometryNative(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
@@ -145,7 +145,7 @@ static RwStream *readGeometryNative(RwStream *stream, RwInt32 binaryLength, void
 {
     RpGeometry *geometry = (RpGeometry *)object;
 
-    if (!func_00390330(stream, geometry))
+    if (!_rpGeometryNativeRead(stream, geometry))
     {
         return NULL;
     }
@@ -157,7 +157,7 @@ static RwInt32 sizeGeometryNative(const void *object, RwInt32 offsetInObject, Rw
 {
     const RpGeometry *geometry = (const RpGeometry *)object;
 
-    return func_00390C98(geometry);
+    return _rpGeometryNativeSize(geometry);
 }
 
 static RwStream *writeWorldSectorNative(RwStream *stream, RwInt32 binaryLength, const void *object,
@@ -165,7 +165,7 @@ static RwStream *writeWorldSectorNative(RwStream *stream, RwInt32 binaryLength, 
 {
     const RpWorldSector *sector = (const RpWorldSector *)object;
 
-    return func_00390600(stream, sector);
+    return _rpWorldSectorNativeWrite(stream, sector);
 }
 
 static RwStream *readWorldSectorNative(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
@@ -173,7 +173,7 @@ static RwStream *readWorldSectorNative(RwStream *stream, RwInt32 binaryLength, v
 {
     RpWorldSector *sector = (RpWorldSector *)object;
 
-    if (!func_003909C0(stream, sector))
+    if (!_rpWorldSectorNativeRead(stream, sector))
     {
         return NULL;
     }
@@ -185,7 +185,7 @@ static RwInt32 sizeWorldSectorNative(const void *object, RwInt32 offsetInObject,
 {
     const RpWorldSector *sector = (const RpWorldSector *)object;
 
-    return func_00390F58(sector);
+    return _rpWorldSectorNativeSize(sector);
 }
 
 static RwStream *writeSectorMesh(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offsetInObject,
@@ -222,16 +222,16 @@ static RwInt32 sizeSectorMesh(const void *object, RwInt32 offsetInObject, RwInt3
 static RwModuleInfo worldObjModule;
 
 #define RWWORLDOBJGLOBAL(var) (RWPLUGINOFFSET(rpWorldObjGlobals, RwEngineInstance, worldObjModule.globalsOffset)->var)
-#define WORLDCAMERAEXTFROMCAMERA(camera) ((RpWorldCameraExt *)(((RwUInt8 *)(camera)) + D_00667BA0))
-#define WORLDATOMICEXTFROMATOMIC(atomic) ((RpWorldAtomicExt *)(((RwUInt8 *)(atomic)) + D_00667BA4))
-#define WORLDCLUMPEXTFROMCLUMP(clump) ((RpWorldClumpExt *)(((RwUInt8 *)(clump)) + D_00667BA8))
+#define WORLDCAMERAEXTFROMCAMERA(camera) ((RpWorldCameraExt *)(((RwUInt8 *)(camera)) + cameraExtOffset))
+#define WORLDATOMICEXTFROMATOMIC(atomic) ((RpWorldAtomicExt *)(((RwUInt8 *)(atomic)) + atomicExtOffset))
+#define WORLDCLUMPEXTFROMCLUMP(clump) ((RpWorldClumpExt *)(((RwUInt8 *)(clump)) + clumpExtOffset))
 #define WORLDCAMERAEXTFROMCONSTCAMERA(camera) \
-    ((const RpWorldCameraExt *)(((const RwUInt8 *)(camera)) + D_00667BA0))
+    ((const RpWorldCameraExt *)(((const RwUInt8 *)(camera)) + cameraExtOffset))
 #define WORLDATOMICEXTFROMCONSTATOMIC(atomic) \
-    ((const RpWorldAtomicExt *)(((const RwUInt8 *)(atomic)) + D_00667BA4))
-#define WORLDCLUMPEXTFROMCONSTCLUMP(clump) ((const RpWorldClumpExt *)(((const RwUInt8 *)(clump)) + D_00667BA8))
-#define WORLDLIGHTEXTFROMLIGHT(light) ((RpWorldLightExt *)(((RwUInt8 *)(light)) + D_00667BAC))
-#define WORLDLIGHTEXTFROMCONSTLIGHT(light) ((const RpWorldLightExt *)(((const RwUInt8 *)(light)) + D_00667BAC))
+    ((const RpWorldAtomicExt *)(((const RwUInt8 *)(atomic)) + atomicExtOffset))
+#define WORLDCLUMPEXTFROMCONSTCLUMP(clump) ((const RpWorldClumpExt *)(((const RwUInt8 *)(clump)) + clumpExtOffset))
+#define WORLDLIGHTEXTFROMLIGHT(light) ((RpWorldLightExt *)(((RwUInt8 *)(light)) + lightExtOffset))
+#define WORLDLIGHTEXTFROMCONSTLIGHT(light) ((const RpWorldLightExt *)(((const RwUInt8 *)(light)) + lightExtOffset))
 
 static void *WorldCopyCameraExt(void *dstObject, const void *srcObject, RwInt32 offsetInObject, RwInt32 sizeInObject)
 {
@@ -261,10 +261,10 @@ static void *WorldInitClumpExt(void *object, RwInt32 offset, RwInt32 size)
 {
     RpWorldClumpExt *clumpExt = WORLDCLUMPEXTFROMCLUMP(object);
 
-    const RwInt32 frame = RWWORLDOBJGLOBAL(unk8);
+    const RwInt32 frame = RWWORLDOBJGLOBAL(frustumFrame);
 
     clumpExt->world = NULL;
-    clumpExt->unk4 = frame;
+    clumpExt->frustumFrame = frame;
 
     return object;
 }
@@ -460,19 +460,19 @@ RpWorld *RpLightGetWorld(const RpLight *light)
 
 /* the tie and light tie free lists' creation parameters (RpTieSetFreeListCreateParams,
    RpLightTieSetFreeListCreateParams) and the free lists */
-RwInt32 D_00667BB0 = 256, D_00667BB4 = 1, D_00667BB8 = 32, D_00667BBC = 1;
-RwFreeList D_0082A9F0, D_0082AA18;
+RwInt32 _rpTieFreeListBlockSize = 256, _rpTieFreeListPreallocBlocks = 1, _rpLightTieFreeListBlockSize = 32, _rpLightTieFreeListPreallocBlocks = 1;
+RwFreeList _rpTieFreeList, _rpLightTieFreeList;
 
 void RpTieSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
 {
-    D_00667BB0 = blockSize;
-    D_00667BB4 = numBlocksToPrealloc;
+    _rpTieFreeListBlockSize = blockSize;
+    _rpTieFreeListPreallocBlocks = numBlocksToPrealloc;
 }
 
 void RpLightTieSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
 {
-    D_00667BB8 = blockSize;
-    D_00667BBC = numBlocksToPrealloc;
+    _rpLightTieFreeListBlockSize = blockSize;
+    _rpLightTieFreeListPreallocBlocks = numBlocksToPrealloc;
 }
 
 enum
@@ -488,8 +488,8 @@ static void *WorldObjectOpen(void *instance, RwInt32 offset, RwInt32 size)
     worldObjModule.globalsOffset = offset;
 
     RWWORLDOBJGLOBAL(tieFreeList) =
-        RwFreeListCreateAndPreallocateSpace(rpTIEFREELISTENTRYSIZE, D_00667BB0, sizeof(RwUInt32),
-                                            D_00667BB4, &D_0082A9F0,
+        RwFreeListCreateAndPreallocateSpace(rpTIEFREELISTENTRYSIZE, _rpTieFreeListBlockSize, sizeof(RwUInt32),
+                                            _rpTieFreeListPreallocBlocks, &_rpTieFreeList,
                                             rwMEMHINTDUR_GLOBAL | rwID_WORLDMODULE);
     if (!RWWORLDOBJGLOBAL(tieFreeList))
     {
@@ -497,8 +497,8 @@ static void *WorldObjectOpen(void *instance, RwInt32 offset, RwInt32 size)
     }
 
     RWWORLDOBJGLOBAL(lightTieFreeList) =
-        RwFreeListCreateAndPreallocateSpace(rpLIGHTTIEFREELISTENTRYSIZE, D_00667BB8, sizeof(RwUInt32),
-                                            D_00667BBC, &D_0082AA18,
+        RwFreeListCreateAndPreallocateSpace(rpLIGHTTIEFREELISTENTRYSIZE, _rpLightTieFreeListBlockSize, sizeof(RwUInt32),
+                                            _rpLightTieFreeListPreallocBlocks, &_rpLightTieFreeList,
                                             rwMEMHINTDUR_GLOBAL | rwID_WORLDMODULE);
     if (!RWWORLDOBJGLOBAL(lightTieFreeList))
     {
@@ -508,7 +508,7 @@ static void *WorldObjectOpen(void *instance, RwInt32 offset, RwInt32 size)
     }
 
     RWSRCGLOBAL(renderFrame) = 1;
-    RWWORLDOBJGLOBAL(unk8) = 0;
+    RWWORLDOBJGLOBAL(frustumFrame) = 0;
 
     worldObjModule.numInstances++;
 
@@ -540,21 +540,21 @@ RwBool _rpWorldObjRegisterExtensions(void)
 
     status = RwEngineRegisterPlugin(sizeof(rpWorldObjGlobals), rwID_WORLDOBJMODULE, WorldObjectOpen, WorldObjectClose);
 
-    D_00667BA0 = RwCameraRegisterPlugin(sizeof(RpWorldCameraExt), rwID_WORLDOBJMODULE, WorldInitCameraExt,
+    cameraExtOffset = RwCameraRegisterPlugin(sizeof(RpWorldCameraExt), rwID_WORLDOBJMODULE, WorldInitCameraExt,
                                              WorldDeInitCameraExt, WorldCopyCameraExt);
-    status |= D_00667BA0;
+    status |= cameraExtOffset;
 
-    D_00667BA4 = RpAtomicRegisterPlugin(sizeof(RpWorldAtomicExt), rwID_WORLDOBJMODULE, WorldInitAtomicExt,
+    atomicExtOffset = RpAtomicRegisterPlugin(sizeof(RpWorldAtomicExt), rwID_WORLDOBJMODULE, WorldInitAtomicExt,
                                              WorldDeInitAtomicExt, WorldCopyAtomicExt);
-    status |= D_00667BA4;
+    status |= atomicExtOffset;
 
-    D_00667BA8 = RpClumpRegisterPlugin(sizeof(RpWorldClumpExt), rwID_WORLDOBJMODULE, WorldInitClumpExt,
+    clumpExtOffset = RpClumpRegisterPlugin(sizeof(RpWorldClumpExt), rwID_WORLDOBJMODULE, WorldInitClumpExt,
                                            WorldDeInitClumpExt, WorldCopyClumpExt);
-    status |= D_00667BA8;
+    status |= clumpExtOffset;
 
-    D_00667BAC = RpLightRegisterPlugin(sizeof(RpWorldLightExt), rwID_WORLDOBJMODULE, WorldInitLightExt,
+    lightExtOffset = RpLightRegisterPlugin(sizeof(RpWorldLightExt), rwID_WORLDOBJMODULE, WorldInitLightExt,
                                            WorldDeInitLightExt, WorldCopyLightExt);
-    status |= D_00667BAC;
+    status |= lightExtOffset;
 
     status |= RpGeometryRegisterPlugin(0, rwID_BINMESHPLUGIN, NULL, NULL, NULL);
     status |= RpWorldSectorRegisterPlugin(0, rwID_BINMESHPLUGIN, NULL, NULL, NULL);
@@ -720,13 +720,13 @@ RpWorld *RpWorldAddClump(RpWorld *world, RpClump *clump)
         RwFrameUpdateObjects(clumpFrame);
     }
 
-    clumpExt->unk4 = RWWORLDOBJGLOBAL(unk8);
+    clumpExt->frustumFrame = RWWORLDOBJGLOBAL(frustumFrame);
 
     return world;
 }
 
-extern RwInt32 func_003331D8(RwInt32, ...);
-extern RwError *func_003332A0(RwError *);
+extern RwInt32 _rwerror(RwInt32, ...);
+extern RwError *RwErrorSet(RwError *);
 
 enum { rwID_WORLDPLUGIN = 2, E_RP_WORLD_CLUMPNOTINWORLD = 4 };
 
@@ -735,8 +735,8 @@ enum { rwID_WORLDPLUGIN = 2, E_RP_WORLD_CLUMPNOTINWORLD = 4 };
     { \
         RwError error; \
         error.pluginID = rwID_WORLDPLUGIN; \
-        error.errorCode = func_003331D8(code); \
-        func_003332A0(&error); \
+        error.errorCode = _rwerror(code); \
+        RwErrorSet(&error); \
     } while (0)
 
 RpWorld *RpWorldRemoveClump(RpWorld *world, RpClump *clump)
@@ -778,8 +778,8 @@ RwCamera *RwCameraForAllClumpsInFrustum(RwCamera *camera, void *data)
     RwInt32 sectorsRemaining, sectorIndex;
     RwInt32 renderFrame;
 
-    RWWORLDOBJGLOBAL(unk8)++;
-    renderFrame = RWWORLDOBJGLOBAL(unk8);
+    RWWORLDOBJGLOBAL(frustumFrame)++;
+    renderFrame = RWWORLDOBJGLOBAL(frustumFrame);
 
     cameraExt = WORLDCAMERAEXTFROMCAMERA(camera);
     frustumSectors = cameraExt->frustumSectors;
@@ -811,13 +811,13 @@ RwCamera *RwCameraForAllClumpsInFrustum(RwCamera *camera, void *data)
             {
                 RpWorldClumpExt *clumpExt = WORLDCLUMPEXTFROMCLUMP(clump);
 
-                if (clumpExt->unk4 != renderFrame)
+                if (clumpExt->frustumFrame != renderFrame)
                 {
                     const RwSphere *sphere = RpAtomicGetWorldBoundingSphere(tie->apAtom);
 
                     if (RwCameraFrustumTestSphere(camera, sphere) != rwSPHEREOUTSIDE)
                     {
-                        clumpExt->unk4 = renderFrame;
+                        clumpExt->frustumFrame = renderFrame;
                         if (!clump->callback(clump, data))
                         {
                             rwLinkListRemoveLLLink(&dummyTie.lAtomicInWorldSector);
@@ -1090,8 +1090,8 @@ enum
     { \
         RwError _rwErrorCode; \
         _rwErrorCode.pluginID = rwID_WORLDPLUGIN; \
-        _rwErrorCode.errorCode = func_003331D8 ecode; \
-        func_003332A0(&_rwErrorCode); \
+        _rwErrorCode.errorCode = _rwerror ecode; \
+        RwErrorSet(&_rwErrorCode); \
     } while (0)
 
 /* Ties the atomic to every world sector its bounding sphere's box reaches */
@@ -1390,8 +1390,8 @@ RwCamera *RwCameraForAllAtomicsInFrustum(RwCamera *camera, RpAtomicCallBack call
     RwInt32 i;
     RwInt32 renderFrame;
 
-    RWWORLDOBJGLOBAL(unk8)++;
-    renderFrame = RWWORLDOBJGLOBAL(unk8);
+    RWWORLDOBJGLOBAL(frustumFrame)++;
+    renderFrame = RWWORLDOBJGLOBAL(frustumFrame);
 
     cameraExt = WORLDCAMERAEXTFROMCAMERA(camera);
     frustumSectors = cameraExt->frustumSectors;

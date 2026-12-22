@@ -13,7 +13,7 @@ void SkyMeshEntryDestroyNotify(RwResEntry *entry)
     }
 }
 
-extern void func_0038FEB8(RwMeshCache *cache);
+extern void _rwMeshCacheDestroy(RwMeshCache *cache);
 
 /* The registrar at 0x00396E78 installs both callbacks for geometry, atomic and sector caches. Names inferred. */
 void *SkyMeshCachePluginConstruct(void *object, RwInt32 offset, RwInt32 size)
@@ -26,7 +26,7 @@ void *SkyMeshCachePluginDestruct(void *object, RwInt32 offset, RwInt32 size)
 {
     RwMeshCache *cache = *RWPLUGINOFFSET(RwMeshCache *, object, offset);
     if (cache)
-        func_0038FEB8(cache);
+        _rwMeshCacheDestroy(cache);
     return object;
 }
 
@@ -38,13 +38,13 @@ RwInt32 D_0066C3EC; /* (an atomic's: name unknown) */
 RwInt32 D_0066C3F0; /* (a world sector's: name unknown) */
 
 /* Resizes an object's mesh cache to this many meshes, freeing the entries it had (0x0038FD98) */
-extern RwMeshCache **func_0038FD98(RwMeshCache **cacheRef, RwUInt32 numMeshes);
+extern RwMeshCache **_rwMeshCacheReset(RwMeshCache **cacheRef, RwUInt32 numMeshes);
 
 /* An object's mesh cache, sized for its mesh header's meshes (the header is read again for the resize, 0x397218) */
 #define SkyMeshCacheGet(_cacheRef, _mesh) \
     (((NULL != *(_cacheRef)) && ((*(_cacheRef))->lengthOfMeshesArray == (_mesh)->numMeshes)) \
          ? (_cacheRef) \
-         : func_0038FD98((_cacheRef), (_mesh)->numMeshes))
+         : _rwMeshCacheReset((_cacheRef), (_mesh)->numMeshes))
 
 /* 0x3971d0-0x397448: name invented. A copied geometry gets a cache for its meshes, or none without a mesh header. */
 static void *SkyGeometryMeshCacheCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size)

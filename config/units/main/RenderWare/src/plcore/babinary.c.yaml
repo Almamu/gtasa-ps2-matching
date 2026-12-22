@@ -10,9 +10,9 @@ matched:
 - RwStreamReadReal
 - RwStreamWriteInt16
 - RwStreamWriteReal
-- func_00332E50
-- func_00332F40
-- func_00333080
+- _rwStreamWriteVersionedChunkHeader
+- RwStreamWriteInt32
+- _rwStreamReadChunkHeader
 constants:
   ChunkIsComplex+0x10: 0x0064E140
   rcsid: 0x0064E0F0

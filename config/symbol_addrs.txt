@@ -1350,11 +1350,11 @@ frameTKList = 0x006003B8; // size:0x18
 _rwFrameListDirtyListUpdate = 0x0066795C; // type:s32
 
 // RenderWare error module.
-func_003331D8 = 0x003331D8; // type:func
+_rwerror = 0x003331D8; // type:func
 _rwErrorOpen = 0x00333218; // type:func
 _rwErrorClose = 0x00333248; // type:func
 RwErrorGet = 0x00333260; // type:func
-func_003332A0 = 0x003332A0; // type:func
+RwErrorSet = 0x003332A0; // type:func
 errorModule = 0x0066C208; // size:0x8
 
 // RenderWare raster API.
@@ -1594,9 +1594,9 @@ WriteSetupPacket__14CGrassRendererFPC12PS2GrassMesh = 0x0048BBA0; // type:func (
 RpADCPluginAttach = 0x0048D2D8; // type:func
 ADCGeometryConvert = 0x0048D3A0; // type:func (invented name)
 ADCWorldSectorConvert = 0x0048D460; // type:func (invented name)
-func_0048D520 = 0x0048D520; // type:func
+ADCGeometryConvertStrips = 0x0048D520; // type:func
 ADCWorldSectorConvertStrips = 0x0048D5E0; // type:func (invented name)
-func_0048D6A0 = 0x0048D6A0; // type:func
+ADCGeometryGetFlags = 0x0048D6A0; // type:func
 ADCWorldSectorGetFlags = 0x0048D6C8; // type:func (invented name)
 
 // RenderWare MatFX effect setup.

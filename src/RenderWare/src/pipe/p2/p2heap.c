@@ -20,12 +20,8 @@ enum
 };
 #define rwID_COREPLUGIN rwCOREPLUGINID
 #define E_RW_NOMEM 0x80000013u
-
-/* These two error entry points retain address-based linker names. */
-#define _rwerror func_003331D8
-#define RwErrorSet func_003332A0
-extern RwInt32 func_003331D8(RwInt32 error, ...);
-extern RwError *func_003332A0(RwError *error);
+extern RwInt32 _rwerror(RwInt32 error, ...);
+extern RwError *RwErrorSet(RwError *error);
 
 /* The heap's sizes (all real names unknown):
    - its free block list grows by this many entries;

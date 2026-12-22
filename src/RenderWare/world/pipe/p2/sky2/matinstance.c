@@ -145,90 +145,90 @@ typedef struct SkyResEntryHeader
 
 #include "ps2allbridge.h"
 
-void func_0038E5F0(RwTextureFilterMode filtering);
-void func_0038E648(const RwRGBA *colour, RwReal scale);
-void func_0038E6C0(const RwSurfaceProperties *surfProps, RwReal extra);
+void _rpMeshPS2AllTex1FilterSetup(RwTextureFilterMode filtering);
+void _rpMeshPS2AllMatColourUpload(const RwRGBA *colour, RwReal scale);
+void _rpMeshPS2AllSurfacePropertiesUpload(const RwSurfaceProperties *surfProps, RwReal extra);
 
-/* The texture filter mode's TEX1_1 bits, the bridges' function */
-void func_0038E5F0(RwTextureFilterMode filtering)
+/* The texture filter mode's TEX1_1 bits, the bridges' function (name invented) */
+void _rpMeshPS2AllTex1FilterSetup(RwTextureFilterMode filtering)
 {
     SkyTex1FilterSetup(filtering);
 }
 
 /* RpMeshPS2AllSyncTextureUpload. Name from the macro the game's bridges use. */
-void func_0038DEB8(RxPS2AllPipeData *ps2AllPipeData)
+void RpMeshPS2AllSyncTextureUpload(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpMeshPS2AllSyncTextureUploadMacro(ps2AllPipeData);
 }
 
 /* RpMeshPS2AllGIFTagUpload */
-void func_0038E018(RxPS2AllPipeData *ps2AllPipeData)
+void RpMeshPS2AllGIFTagUpload(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpMeshPS2AllGIFTagUploadMacro(ps2AllPipeData);
 }
 
 /* RpMeshPS2AllClipInfoUpload */
-void func_0038E0E8(RxPS2AllPipeData *ps2AllPipeData)
+void RpMeshPS2AllClipInfoUpload(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpMeshPS2AllClipInfoUploadMacro(ps2AllPipeData);
 }
 
 /* RpMeshPS2AllTextureStateUpload */
-void func_0038E1F8(RxPS2AllPipeData *ps2AllPipeData)
+void RpMeshPS2AllTextureStateUpload(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpMeshPS2AllTextureStateUploadMacro(ps2AllPipeData);
 }
 
 /* RpMeshPS2AllAsyncTextureUpload */
-void func_0038E300(RxPS2AllPipeData *ps2AllPipeData)
+void RpMeshPS2AllAsyncTextureUpload(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpMeshPS2AllAsyncTextureUploadMacro(ps2AllPipeData);
 }
 
 /* RpMeshPS2AllStartVIFUploads */
-void func_0038E328(RwUInt32 numInitialQW, RwUInt32 numExtraQW)
+void RpMeshPS2AllStartVIFUploads(RwUInt32 numInitialQW, RwUInt32 numExtraQW)
 {
     RpMeshPS2AllStartVIFUploadsMacro(numInitialQW, numExtraQW);
 }
 
 /* RpMeshPS2AllMatColUpload */
-void func_0038E388(RxPS2AllPipeData *ps2AllPipeData)
+void RpMeshPS2AllMatColUpload(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpMeshPS2AllMatColUploadMacro(ps2AllPipeData);
 }
 
 /* RpMeshPS2AllSurfPropsUpload */
-void func_0038E448(RxPS2AllPipeData *ps2AllPipeData)
+void RpMeshPS2AllSurfPropsUpload(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpMeshPS2AllSurfPropsUploadMacro(ps2AllPipeData);
 }
 
-/* The material colour upload (RenderWare's own function for the bridges, the game's call it) */
-void func_0038E648(const RwRGBA *colour, RwReal scale)
+/* The material colour upload (RenderWare's own function for the bridges, the game's call it; name invented) */
+void _rpMeshPS2AllMatColourUpload(const RwRGBA *colour, RwReal scale)
 {
     SkyUploadMatColour(colour, scale);
 }
 
-/* The surface properties upload */
-void func_0038E6C0(const RwSurfaceProperties *surfProps, RwReal extra)
+/* The surface properties upload (name invented) */
+void _rpMeshPS2AllSurfacePropertiesUpload(const RwSurfaceProperties *surfProps, RwReal extra)
 {
     SkyUploadSurfaceProperties(surfProps, extra);
 }
 
 /* RpMeshPS2AllVU1CodeIndexSetup */
-void func_0038E4C8(RxPS2AllPipeData *ps2AllPipeData)
+void RpMeshPS2AllVU1CodeIndexSetup(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpMeshPS2AllVU1CodeIndexSetupMacro(ps2AllPipeData);
 }
 
 /* RpMeshPS2AllVU1CodeUpload */
-void func_0038E4F0(RxPS2AllPipeData *ps2AllPipeData)
+void RpMeshPS2AllVU1CodeUpload(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpMeshPS2AllVU1CodeUploadMacro(ps2AllPipeData);
 }
 
 /* RpMeshPS2AllEndVIFUploads */
-void func_0038E540(RxPS2AllPipeData *ps2AllPipeData)
+void RpMeshPS2AllEndVIFUploads(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpMeshPS2AllEndVIFUploadsMacro(ps2AllPipeData);
 }
@@ -251,7 +251,7 @@ void func_0038E540(RxPS2AllPipeData *ps2AllPipeData)
  * two; 3 * batchSize, batchSize + batchSize * 2, 3 + batchSize, unsigned terms, format->morphBatchSize for batchSize,
  * one statement or the terms swapped or grouped don't give it, and one variable for both fixed parts makes it global.
  * TODO(#1592): the fixed parts' variables are inferred from the morph sum's registers, not from RenderWare's source. */
-RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
+RwBool _rxPS2AllMatSetupVULayout(SkyMaterialNodeData *matPvtData)
 {
     SkyResEntryFormat *format;
     RwUInt8 numClusters;
@@ -586,7 +586,7 @@ RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
  * the tail's $a0 temporary as a preference, which reached the cases' batchSize * 3 + 3 temporaries (they die into
  * batchQW and conflict with skip) and moved skip off $a0. The size's shift is a statement of its own (0x0038F4E8, in
  * size's $a3). */
-RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyFieldRec *fieldRec,
+RwUInt32 _rpMeshPS2AllInstanceLayout(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyFieldRec *fieldRec,
                        RwInt32 *batchSizeOut, RwInt32 *batchesPerTagOut, RwInt32 *numBatchesOut)
 {
     SkyMaterialNodeData *matPvtData = (SkyMaterialNodeData *)ps2AllPipeData->matPvtData;
@@ -893,7 +893,7 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
  * source. The
  * opaque loop reads its attrib through clinfo + j, which adds the index first (0x0038F864: clinfo[j] gave the base
  * first). */
-RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
+RwBool _rpMeshPS2AllBuildInstanceDMA(RxPS2AllPipeData *ps2AllPipeData)
 {
     SkyMaterialNodeData *matPvtData = (SkyMaterialNodeData *)ps2AllPipeData->matPvtData;
     SkyResEntryHeader *header = (SkyResEntryHeader *)(*ps2AllPipeData->cacheEntryRef + 1);
@@ -1206,7 +1206,7 @@ RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
     MACRO_STOP
 
 /* RpMeshPS2AllTestNumVerts: a mesh whose vertex count isn't its instance data's is reinstanced */
-void func_0038FCD8(RxPS2AllPipeData *ps2AllPipeData)
+void RpMeshPS2AllTestNumVerts(RxPS2AllPipeData *ps2AllPipeData)
 {
     MACRO_START
     {
@@ -1221,7 +1221,7 @@ void func_0038FCD8(RxPS2AllPipeData *ps2AllPipeData)
 }
 
 /* RpMeshPS2AllTestMeshID: so is one whose mesh header flags changed since it was instanced */
-void func_0038FD30(RxPS2AllPipeData *ps2AllPipeData)
+void RpMeshPS2AllTestMeshID(RxPS2AllPipeData *ps2AllPipeData)
 {
     MACRO_START
     {

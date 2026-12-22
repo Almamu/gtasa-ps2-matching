@@ -980,7 +980,7 @@ struct PS2ImmediateModeGlobals
 
 extern PS2ImmediateModeMeshState D_00601370;
 extern RwMeshCache D_00667BE8;
-extern RwInt32 D_0066C3C0;
+extern RwInt32 meshModule;
 extern RwUInt8 skyTransType;
 // the immediate-mode pipelines' meshes' materials (untextured white, alpha 254), in .data after each material
 // pipeline's VU program table
@@ -1010,7 +1010,7 @@ static inline RwBool SetupPS2ImmediateModeAtomic(rwPS2AllPipeData *pObject, RwMa
     pObject->meshState->reservedC = 0;
     pObject->meshState->flags = 0;
     const PS2ImmediateModeGlobals *pGlobals =
-        (const PS2ImmediateModeGlobals *)((const RwUInt8 *)RwEngineInstance + D_0066C3C0);
+        (const PS2ImmediateModeGlobals *)((const RwUInt8 *)RwEngineInstance + meshModule);
     RwUInt8 primType = stash.primType;
     pObject->meshState->flags = (pObject->meshState->flags & ~0xFF) | pGlobals->primitiveFlags[primType];
     if (!stash.indices)

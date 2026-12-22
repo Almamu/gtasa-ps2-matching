@@ -3,5 +3,5 @@ compiler: ee-gcc2.95.3-136
 flags: -O3 -ffast-math -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
 - _rpSkinWeightsInstancing
-- func_003C2228
-- func_003C2ED8
+- _rpSkinPrepareAtomicMatrix
+- _rpSkinPS2AllObjectSetupCallBack

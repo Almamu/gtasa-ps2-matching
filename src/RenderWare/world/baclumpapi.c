@@ -7,7 +7,7 @@
 #include <math.h>
 
 #define RwStreamWriteChunkHeader(stream, type, size) \
-    func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
+    _rwStreamWriteVersionedChunkHeader(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
 
 #undef RpClumpSetCallBack
 #undef RpClumpGetCallBack
@@ -26,8 +26,7 @@ extern RwInt32 _rwPluginRegistryGetSize(const RwPluginRegistry *registry, const 
 extern RpGeometry *RpGeometryCreateSpace(RwReal radius);
 extern const RpLight *RpLightStreamWrite(const RpLight *light, RwStream *stream);
 extern const RwCamera *RwCameraStreamWrite(const RwCamera *camera, RwStream *stream);
-extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
-extern RwStream *func_00332F40(RwStream *stream, const void *data, RwUInt32 bytes);
+extern RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 RwUInt32 lastSeenRightsPluginId;
 RwUInt32 lastSeenExtraData;
 
@@ -38,7 +37,7 @@ extern const RwPluginRegistry *_rwPluginRegistryDeInitObject(const RwPluginRegis
 RwFreeList _rpAtomicFreeList, _rpClumpFreeList;
 extern RwFreeList *RwFreeListForAllUsed(RwFreeList *list, void (*callback)(void *, void *), void *data);
 extern void _rwObjectHasFrameReleaseFrame(void *object);
-extern void func_00390DF0(RpGeometry *geometry);
+extern void _rpGeometryFreeInstanceData(RpGeometry *geometry);
 RwPluginRegistry atomicTKList = { sizeof(RpAtomic), sizeof(RpAtomic), 0, 0, NULL, NULL };
 RwPluginRegistry clumpTKList = { sizeof(RpClump), sizeof(RpClump), 0, 0, NULL, NULL };
 RwInt32 _rpClumpCameraExtOffset = 0, _rpClumpLightExtOffset = 0;
@@ -142,8 +141,8 @@ extern RwBool _rwFrameListInitialize(rwFrameList *frameList, RwFrame *frame);
 extern RwUInt32 _rwFrameListStreamGetSize(const rwFrameList *frameList);
 extern rwFrameList *_rwFrameListStreamWrite(const rwFrameList *frameList, RwStream *stream);
 extern const RpGeometry *RpGeometryStreamWrite(const RpGeometry *geometry, RwStream *stream);
-extern RwInt32 func_003331D8(RwInt32 code, ...);
-extern RwError *func_003332A0(RwError *error);
+extern RwInt32 _rwerror(RwInt32 code, ...);
+extern RwError *RwErrorSet(RwError *error);
 
 /* Defined below: the geometry list's statics come first, so they call it out of line (0x377E24) */
 RwInt32 RpClumpGetNumAtomics(RpClump *clump);
@@ -153,8 +152,8 @@ RwInt32 RpClumpGetNumAtomics(RpClump *clump);
     { \
         RwError _rwErrorCode; \
         _rwErrorCode.pluginID = rwID_WORLDPLUGIN; \
-        _rwErrorCode.errorCode = func_003331D8 ecode; \
-        func_003332A0(&_rwErrorCode); \
+        _rwErrorCode.errorCode = _rwerror ecode; \
+        RwErrorSet(&_rwErrorCode); \
     } while (0)
 
 static inline rpGeometryList *GeometryListDeinitialize(rpGeometryList *geomList)
@@ -1002,7 +1001,7 @@ RwBool RpAtomicInstance(RpAtomic *atomic)
     }
 
     /* Drop cached Sky mesh resources before generating the native instance. */
-    func_00390DF0(geometry);
+    _rpGeometryFreeInstanceData(geometry);
 
     geometry->flags |= rpGEOMETRYNATIVEINSTANCE;
     RpAtomicRender(atomic);
@@ -1139,12 +1138,12 @@ RwStream *_rpWriteAtomicRights(RwStream *s, RwInt32 len, const void *obj, RwInt3
 {
     const RpAtomic *at = (const RpAtomic *)obj;
 
-    if (!func_00332F40(s, &at->pipeline->pluginId, sizeof(RwInt32)))
+    if (!RwStreamWriteInt32(s, &at->pipeline->pluginId, sizeof(RwInt32)))
     {
         return NULL;
     }
 
-    if (!func_00332F40(s, &at->pipeline->pluginData, sizeof(RwInt32)))
+    if (!RwStreamWriteInt32(s, &at->pipeline->pluginData, sizeof(RwInt32)))
     {
         return NULL;
     }
@@ -1204,8 +1203,8 @@ enum { rpERROR_ATOMICNOFRAME = 5 };
     { \
         RwError error; \
         error.pluginID = rwID_WORLDPLUGIN; \
-        error.errorCode = func_003331D8(code); \
-        func_003332A0(&error); \
+        error.errorCode = _rwerror(code); \
+        RwErrorSet(&error); \
     } while (0)
 
 typedef struct RpClumpCloneStatus RpClumpCloneStatus;
@@ -1427,7 +1426,7 @@ RpLight *ClumpLightStreamWrite(RpLight *light, void *pData)
 
     if (_rwFrameListFindFrame(&status->fl, (RwFrame *)rwObjectGetParent(light), &frameIndex) &&
         RwStreamWriteChunkHeader(status->stream, rwID_STRUCT, sizeof(RwInt32)) &&
-        func_00332F40(status->stream, &frameIndex, sizeof(RwInt32)) && RpLightStreamWrite(light, status->stream))
+        RwStreamWriteInt32(status->stream, &frameIndex, sizeof(RwInt32)) && RpLightStreamWrite(light, status->stream))
     {
         return light;
     }
@@ -1443,7 +1442,7 @@ RwCamera *ClumpCameraStreamWrite(RwCamera *camera, void *pData)
 
     if (_rwFrameListFindFrame(&status->fl, (RwFrame *)rwObjectGetParent(camera), &frameIndex) &&
         RwStreamWriteChunkHeader(status->stream, rwID_STRUCT, sizeof(RwInt32)) &&
-        func_00332F40(status->stream, &frameIndex, sizeof(RwInt32)) && RwCameraStreamWrite(camera, status->stream))
+        RwStreamWriteInt32(status->stream, &frameIndex, sizeof(RwInt32)) && RwCameraStreamWrite(camera, status->stream))
     {
         return camera;
     }

@@ -6,13 +6,13 @@ matched:
 - ADCWorldSectorConvert
 - ADCWorldSectorConvertStrips
 - ADCWorldSectorGetFlags
-- D_00668060
-- D_00668064
+- ADCGeometryOffset
+- ADCWorldSectorOffset
 - RpADCPluginAttach
-- func_0048CC40
-- func_0048CD48
-- func_0048D520
-- func_0048D6A0
+- ADCMeshCountFlags
+- ADCMeshConvert
+- ADCGeometryConvertStrips
+- ADCGeometryGetFlags
 constants:
   ADCEngineClose: 0x0048D6F8
   ADCEngineOpen: 0x0048D6F0

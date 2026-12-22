@@ -5,7 +5,6 @@
 
 #include "../src/plcore/batkreg.h"
 
-extern RwStream *func_00332F40(RwStream *stream, const void *data, RwUInt32 bytes);
 
 RwUInt32 lastSeenWorldRightsPluginId;
 RwUInt32 lastSeenWorldExtraData;
@@ -50,12 +49,12 @@ RwStream *_rpWriteWorldRights(RwStream *s, RwInt32 len, const void *obj, RwInt32
 {
     const RpWorld *world = (const RpWorld *)obj;
 
-    if (!func_00332F40(s, &world->pipeline->pluginId, sizeof(RwInt32)))
+    if (!RwStreamWriteInt32(s, &world->pipeline->pluginId, sizeof(RwInt32)))
     {
         return NULL;
     }
 
-    if (!func_00332F40(s, &world->pipeline->pluginData, sizeof(RwInt32)))
+    if (!RwStreamWriteInt32(s, &world->pipeline->pluginData, sizeof(RwInt32)))
     {
         return NULL;
     }
@@ -97,12 +96,12 @@ RwStream *_rpWriteSectRights(RwStream *s, RwInt32 len, const void *obj, RwInt32 
 {
     const RpWorldSector *sector = (const RpWorldSector *)obj;
 
-    if (!func_00332F40(s, &sector->pipeline->pluginId, sizeof(RwInt32)))
+    if (!RwStreamWriteInt32(s, &sector->pipeline->pluginId, sizeof(RwInt32)))
     {
         return NULL;
     }
 
-    if (!func_00332F40(s, &sector->pipeline->pluginData, sizeof(RwInt32)))
+    if (!RwStreamWriteInt32(s, &sector->pipeline->pluginData, sizeof(RwInt32)))
     {
         return NULL;
     }
@@ -137,8 +136,8 @@ enum
     { \
         RegistryError error; \
         error.pluginID = rwID_WORLDPLUGIN; \
-        error.errorCode = func_003331D8(code); \
-        func_003332A0(&error); \
+        error.errorCode = _rwerror(code); \
+        RwErrorSet(&error); \
     } while (0)
 
 typedef struct _rpWorldSector
@@ -325,10 +324,10 @@ extern const RwPluginRegistry *_rwPluginRegistryWriteDataChunks(const RwPluginRe
 extern RwUInt32 _rpMaterialListStreamGetSize(const RpMaterialList *matList);
 extern const RpMaterialList *_rpMaterialListStreamWrite(const RpMaterialList *matList, RwStream *stream);
 /* _rwStreamWriteVersionedChunkHeader */
-extern RwStream *func_00332E50(RwStream *stream, RwInt32 type, RwInt32 size, RwUInt32 version, RwUInt32 buildNum);
+extern RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwInt32 type, RwInt32 size, RwUInt32 version, RwUInt32 buildNum);
 
 #define RwStreamWriteChunkHeader(stream, type, size) \
-    func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
+    _rwStreamWriteVersionedChunkHeader(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
 
 static RwUInt32 WorldSectorStreamGetSizeActual(const RpWorldSector *worldSector, const RpWorld *world, RwUInt32 flags)
 {
@@ -702,8 +701,8 @@ enum
     { \
         RwError _rwErrorCode; \
         _rwErrorCode.pluginID = rwID_WORLDPLUGIN; \
-        _rwErrorCode.errorCode = func_003331D8 ecode; \
-        func_003332A0(&_rwErrorCode); \
+        _rwErrorCode.errorCode = _rwerror ecode; \
+        RwErrorSet(&_rwErrorCode); \
     } \
     MACRO_STOP
 

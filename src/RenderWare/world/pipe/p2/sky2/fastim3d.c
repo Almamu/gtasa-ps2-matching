@@ -11,8 +11,8 @@
 static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/world/pipe/p2/sky2/fastim3d.c#1 $";
 
 extern RxPipeline *RwIm3DSetRenderPipeline(RxPipeline *pipeline, RwPrimitiveType primType);
-extern RwBool func_0038DBC8(void);
-void func_0038DD38(void);
+extern RwBool _rpCreatePlatformIm3DPipelines(void);
+void _rpDestroyPlatformIm3DPipelines(void);
 
 extern RxPipeline *RxPipelineCreate(void);
 extern RxPipeline *RxPipelineLock(RxPipeline *pipeline);
@@ -22,8 +22,8 @@ extern RxPipeline *RxLockedPipeUnlock(RxPipeline *pipeline);
 /* the game's own PS2 pipelines, by ID */
 extern RxPipeline *GetPS2Pipeline(RwUInt32 pipelineId);
 
-/* the PS2Im3DFastTransform node definition (its body is func_0038DE60) */
-extern RxNodeDefinition D_006012E0;
+/* the PS2Im3DFastTransform node definition (its body is PS2Im3DFastTransformNodeBody) */
+extern RxNodeDefinition nodePS2Im3DFastTransformCSL;
 
 enum
 {
@@ -32,11 +32,9 @@ enum
     E_RW_DEFAULTPIPELINECREATION = 0x80000006
 };
 
-extern RwInt32 func_003331D8(RwInt32 code, ...);
-extern RwError *func_003332A0(RwError *error);
+extern RwInt32 _rwerror(RwInt32 code, ...);
+extern RwError *RwErrorSet(RwError *error);
 
-#define _rwerror func_003331D8
-#define RwErrorSet func_003332A0
 
 #define RWERROR(ecode) \
     do \
@@ -47,8 +45,8 @@ extern RwError *func_003332A0(RwError *error);
         RwErrorSet(&_rwErrorCode); \
     } while (0)
 
-/* Creates the world module's platform Im3D pipelines (0x0038DBC8): the fast transform pipeline, and the game's PS2
-   pipelines for rendering */
+/* Creates the world module's platform Im3D pipelines (0x0038DBC8, name invented after
+   _rpCreatePlatformWorldSectorPipelines): the fast transform pipeline, and the game's PS2 pipelines for rendering */
 static inline RxPipeline *CreateIm3DFastTransformPipeline(void)
 {
     RxPipeline *pipe;
@@ -63,7 +61,7 @@ static inline RxPipeline *CreateIm3DFastTransformPipeline(void)
         lpipe = RxPipelineLock(pipe);
         if (lpipe)
         {
-            lpipe = RxLockedPipeAddFragment(lpipe, NULL, &D_006012E0, NULL);
+            lpipe = RxLockedPipeAddFragment(lpipe, NULL, &nodePS2Im3DFastTransformCSL, NULL);
             if (lpipe && RxLockedPipeUnlock(lpipe))
             {
                 return pipe;
@@ -77,7 +75,7 @@ static inline RxPipeline *CreateIm3DFastTransformPipeline(void)
     return NULL;
 }
 
-RwBool func_0038DBC8(void)
+RwBool _rpCreatePlatformIm3DPipelines(void)
 {
     RxPipeline *transform;
     RxPipeline *triPipe;
@@ -110,8 +108,8 @@ RwBool func_0038DBC8(void)
     return TRUE;
 }
 
-/* Release the world module's platform Im3D pipelines (0x0038DD38). */
-void func_0038DD38(void)
+/* Release the world module's platform Im3D pipelines (0x0038DD38, name invented). */
+void _rpDestroyPlatformIm3DPipelines(void)
 {
     RwIm3DSetRenderPipeline(NULL, rwPRIMTYPEPOLYLINE);
     RwIm3DSetRenderPipeline(NULL, rwPRIMTYPELINELIST);
@@ -133,8 +131,8 @@ void func_0038DD38(void)
     RWIM3DGLOBAL(platformIm3DTransformPipeline) = NULL;
 }
 
-/* Platform pipeline getters retain their address-based linker names. */
-RxPipeline *func_0038DDD8(RwPrimitiveType primType)
+/* The platform Im3D pipeline getters (names invented) */
+RxPipeline *_rpIm3DGetPlatformRenderPipeline(RwPrimitiveType primType)
 {
     if (primType == rwPRIMTYPEPOINTLIST)
     {
@@ -145,7 +143,7 @@ RxPipeline *func_0038DDD8(RwPrimitiveType primType)
 }
 
 /* the extra platform pipeline for a primitive type (0x0038DE00) */
-RxPipeline *func_0038DE00(RwPrimitiveType primType)
+RxPipeline *_rpIm3DGetPlatformExtraPipeline(RwPrimitiveType primType)
 {
     if (primType == rwPRIMTYPEPOINTLIST)
     {
@@ -160,7 +158,7 @@ RxPipeline *func_0038DE00(RwPrimitiveType primType)
     return (RxPipeline *)RWIM3DGLOBAL(reserved)[0];
 }
 
-RxPipeline *func_0038DE48(void)
+RxPipeline *_rpIm3DGetPlatformTransformPipeline(void)
 {
     return RWIM3DGLOBAL(platformIm3DTransformPipeline);
 }
@@ -171,8 +169,8 @@ struct RxPipelineNodeParam
     struct RxHeap *heap;
 };
 
-/* The PS2Im3DFastTransform node definition at 0x006012E0 uses this callback. */
-RwBool func_0038DE60(RxPipelineNode *node, const RxPipelineNodeParam *params)
+/* The PS2Im3DFastTransform node's body (name invented), the callback of nodePS2Im3DFastTransformCSL */
+RwBool PS2Im3DFastTransformNodeBody(RxPipelineNode *node, const RxPipelineNodeParam *params)
 {
     PS2Im3DPool *pool = (PS2Im3DPool *)params->dataParam;
 
@@ -192,10 +190,10 @@ RwBool func_0038DE60(RxPipelineNode *node, const RxPipelineNodeParam *params)
 
 static RwChar _PS2Im3DFastTransform_csl[] = "PS2Im3DFastTransform.csl";
 
-/* the PS2Im3DFastTransform node definition (name unknown) */
-RxNodeDefinition D_006012E0 = {
+/* the PS2Im3DFastTransform node definition (RenderWare's nodeXxxCSL naming; name invented) */
+RxNodeDefinition nodePS2Im3DFastTransformCSL = {
     _PS2Im3DFastTransform_csl,
-    { func_0038DE60, NULL, NULL, NULL, NULL, NULL, NULL },
+    { PS2Im3DFastTransformNodeBody, NULL, NULL, NULL, NULL, NULL, NULL },
     { 0, NULL, NULL, 0, NULL },
     0,
     rxNODEDEFCONST,

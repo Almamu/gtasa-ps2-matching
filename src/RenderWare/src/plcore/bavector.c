@@ -6,9 +6,9 @@ RwModuleInfo vectorModule;
 #define RWVECTORGLOBAL(var) (RWPLUGINOFFSET(rwVectorGlobals, RwEngineInstance, vectorModule.globalsOffset)->var)
 
 extern RwV3d *VectorMultPoint(RwV3d *, const RwV3d *, const RwMatrix *);
-extern RwV3d *func_00339318(RwV3d *, const RwV3d *, RwInt32, const RwMatrix *);
+extern RwV3d *VectorMultPoints(RwV3d *, const RwV3d *, RwInt32, const RwMatrix *);
 extern RwV3d *VectorMultVector(RwV3d *, const RwV3d *, const RwMatrix *);
-extern RwV3d *func_003395C8(RwV3d *, const RwV3d *, RwInt32, const RwMatrix *);
+extern RwV3d *VectorMultVectors(RwV3d *, const RwV3d *, RwInt32, const RwMatrix *);
 
 RwBool _rwVectorSetMultFn(rwVectorMultFn multPoint, rwVectorsMultFn multPoints, rwVectorMultFn multVector,
                           rwVectorsMultFn multVectors)
@@ -21,7 +21,7 @@ RwBool _rwVectorSetMultFn(rwVectorMultFn multPoint, rwVectorsMultFn multPoints, 
 
     if (!multPoints)
     {
-        multPoints = func_00339318;
+        multPoints = VectorMultPoints;
     }
     RWVECTORGLOBAL(multPoints) = multPoints;
 
@@ -33,7 +33,7 @@ RwBool _rwVectorSetMultFn(rwVectorMultFn multPoint, rwVectorsMultFn multPoints, 
 
     if (!multVectors)
     {
-        multVectors = func_003395C8;
+        multVectors = VectorMultVectors;
     }
     RWVECTORGLOBAL(multVectors) = multVectors;
 
@@ -84,8 +84,8 @@ RwV3d *RwV3dTransformVectors(RwV3d *vectorsOut, const RwV3d *vectorsIn, RwInt32 
     return vectorsOut;
 }
 
-extern RwInt32 func_003331D8(RwInt32 value, ...);
-extern RwError *func_003332A0(RwError *error);
+extern RwInt32 _rwerror(RwInt32 value, ...);
+extern RwError *RwErrorSet(RwError *error);
 
 enum { rwID_COREPLUGIN = 1, E_RW_ZEROLENGTH = 0x19 };
 
@@ -93,8 +93,8 @@ static inline void SetZeroLengthError(void)
 {
     RwError error;
     error.pluginID = rwID_COREPLUGIN;
-    error.errorCode = func_003331D8(E_RW_ZEROLENGTH);
-    func_003332A0(&error);
+    error.errorCode = _rwerror(E_RW_ZEROLENGTH);
+    RwErrorSet(&error);
 }
 
 static inline RwReal VectorLength3D(const RwV3d *in)

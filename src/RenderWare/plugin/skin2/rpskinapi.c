@@ -14,7 +14,7 @@
 
 /* _rpSkinInitialize. Each loop keeps its own weight bits and bone index; the remapped path needs a
  * different temporary lifetime while looking up each bone (0x00374FA8 onward). */
-RpGeometry *func_00374E30(RpGeometry *geometry)
+RpGeometry *_rpSkinInitialize(RpGeometry *geometry)
 {
     if (!(RpGeometryGetFlags(geometry) & rpGEOMETRYNATIVE))
     {
@@ -161,10 +161,10 @@ RpGeometry *_rpSkinDeinitialize(RpGeometry *geometry)
     return geometry;
 }
 
-/* _rpSkinGeometryNativeSize retains its address-based linker name. */
-RwInt32 func_003753F8(const RpGeometry *geometry)
+/* _rpSkinGeometryNativeSize (Android's skinmbr.h name) */
+RwInt32 _rpSkinGeometryNativeSize(const RpGeometry *geometry)
 {
-    const RpSkin *skin = *RWPLUGINOFFSETCONST(RpSkin *, geometry, D_006011C0.geometryOffset);
+    const RpSkin *skin = *RWPLUGINOFFSETCONST(RpSkin *, geometry, _rpSkinGlobals.geometryOffset);
     RwInt32 size;
     RwInt32 splitSize;
 
@@ -180,11 +180,11 @@ RwInt32 func_003753F8(const RpGeometry *geometry)
 }
 
 /* _rwStreamWriteVersionedChunkHeader */
-extern RwStream *func_00332E50(RwStream *stream, RwInt32 type, RwInt32 size, RwUInt32 version, RwUInt32 buildNum);
+extern RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwInt32 type, RwInt32 size, RwUInt32 version, RwUInt32 buildNum);
 
-/* _rpSkinGeometryNativeWrite (named after _rpSkinGeometryNativeRead), with func_003753F8 inlined: its size, summed
+/* _rpSkinGeometryNativeWrite (named after _rpSkinGeometryNativeRead), with _rpSkinGeometryNativeSize inlined: its size, summed
    into the variable it returns, stays apart from the chunk header's - 12 (0x003750C0's + 16, then - 12) */
-RwStream *func_003750C0(RwStream *stream, const RpGeometry *geometry)
+RwStream *_rpSkinGeometryNativeWrite(RwStream *stream, const RpGeometry *geometry)
 {
     RwUInt32 platformID;
     RwUInt32 skinInfo;
@@ -193,20 +193,20 @@ RwStream *func_003750C0(RwStream *stream, const RpGeometry *geometry)
 
     platformID = rwPLATFORM_PS2;
 
-    size = func_003753F8(geometry);
+    size = _rpSkinGeometryNativeSize(geometry);
 
-    if (!func_00332E50(stream, rwID_STRUCT, size - rwCHUNKHEADERSIZE, rwLIBRARYCURRENTVERSION, 0xFFFF))
+    if (!_rwStreamWriteVersionedChunkHeader(stream, rwID_STRUCT, size - rwCHUNKHEADERSIZE, rwLIBRARYCURRENTVERSION, 0xFFFF))
         return NULL;
 
-    if (!func_00332F40(stream, (const RwInt32 *)&platformID, sizeof(platformID)))
+    if (!RwStreamWriteInt32(stream, (const RwInt32 *)&platformID, sizeof(platformID)))
         return NULL;
 
-    skin = *RWPLUGINOFFSETCONST(RpSkin *, geometry, D_006011C0.geometryOffset);
+    skin = *RWPLUGINOFFSETCONST(RpSkin *, geometry, _rpSkinGlobals.geometryOffset);
 
     skinInfo = ((skin->vertexMaps.maxWeights << 16) & 0xFF0000) | ((skin->boneData.numUsedBones << 8) & 0xFF00) |
                (RwUInt8)skin->boneData.numBones;
 
-    if (!func_00332F40(stream, (const RwInt32 *)&skinInfo, sizeof(skinInfo)))
+    if (!RwStreamWriteInt32(stream, (const RwInt32 *)&skinInfo, sizeof(skinInfo)))
         return NULL;
 
     if (!RwStreamWrite(stream, skin->boneData.usedBoneList, skin->boneData.numUsedBones))
@@ -215,7 +215,7 @@ RwStream *func_003750C0(RwStream *stream, const RpGeometry *geometry)
     if (!RwStreamWrite(stream, skin->boneData.invBoneToSkinMat, sizeof(RwMatrix) * skin->boneData.numBones))
         return NULL;
 
-    if (!func_00332F40(stream, (const RwInt32 *)skin->platformData, sizeof(skin->platformData)))
+    if (!RwStreamWriteInt32(stream, (const RwInt32 *)skin->platformData, sizeof(skin->platformData)))
         return NULL;
 
     if (!_rpSkinSplitDataStreamWrite(stream, skin))
@@ -224,16 +224,16 @@ RwStream *func_003750C0(RwStream *stream, const RpGeometry *geometry)
     return stream;
 }
 
-extern RwInt32 func_003331D8(RwInt32 code, ...);
-extern RwError *func_003332A0(RwError *error);
+extern RwInt32 _rwerror(RwInt32 code, ...);
+extern RwError *RwErrorSet(RwError *error);
 
 #define SetSkinError(code) \
     do \
     { \
         RwError error; \
         error.pluginID = rwID_SKINPLUGIN; \
-        error.errorCode = func_003331D8(code); \
-        func_003332A0(&error); \
+        error.errorCode = _rwerror(code); \
+        RwErrorSet(&error); \
     } while (0)
 
 RwStream *_rpSkinGeometryNativeRead(RwStream *stream, RpGeometry *geometry)
@@ -266,7 +266,7 @@ RwStream *_rpSkinGeometryNativeRead(RwStream *stream, RpGeometry *geometry)
         return NULL;
     }
 
-    skin = (RpSkin *)RWSRCGLOBAL(memoryAlloc)(D_006011C0.freeList, rwMEMHINTDUR_EVENT | rwID_SKINPLUGIN);
+    skin = (RpSkin *)RWSRCGLOBAL(memoryAlloc)(_rpSkinGlobals.freeList, rwMEMHINTDUR_EVENT | rwID_SKINPLUGIN);
     memset(skin, 0, sizeof(RpSkin));
 
     if (!RwStreamReadInt32(stream, &skinInfo, sizeof(skinInfo)))

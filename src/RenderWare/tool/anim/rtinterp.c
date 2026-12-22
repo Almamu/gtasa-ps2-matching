@@ -11,8 +11,8 @@ extern RwBool RtAnimInterpolatorSetCurrentAnim(RtAnimInterpolator *animI, RtAnim
 /* The interpolation schemes live in the toolkit's static table at 0x00835F28. */
 extern RtAnimInterpolatorInfo RtAnimInterpolatorInfoBlock[];
 extern RwInt32 RtAnimInterpolatorInfoBlockNumEntries;
-extern RwInt32 func_003331D8(RwInt32 code, ...);
-extern RwError *func_003332A0(RwError *error);
+extern RwInt32 _rwerror(RwInt32 code, ...);
+extern RwError *RwErrorSet(RwError *error);
 
 enum { rwID_ANIMTOOLKIT = 0x1B7, E_RT_ANIM_INTERP_IDUNKNOWN = 2 };
 
@@ -35,8 +35,8 @@ static RtAnimInterpolatorInfo *GetInterpolatorInfo(RwInt32 typeID)
         RwError error;
 
         error.pluginID = rwID_ANIMTOOLKIT;
-        error.errorCode = func_003331D8(E_RT_ANIM_INTERP_IDUNKNOWN);
-        func_003332A0(&error);
+        error.errorCode = _rwerror(E_RT_ANIM_INTERP_IDUNKNOWN);
+        RwErrorSet(&error);
     } while (0);
 
     return NULL;

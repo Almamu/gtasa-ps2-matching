@@ -26,8 +26,8 @@ void *_rwErrorClose(void *instance, RwInt32 offset, RwInt32 size)
     return instance;
 }
 
-/* RwErrorSet is still referenced by its original address. */
-RwError *func_003332A0(RwError *code)
+/* RwErrorSet (rwplcore.h) */
+RwError *RwErrorSet(RwError *code)
 {
     /* Keep the first error until RwErrorGet clears it. Core errors set the high bit and use plugin ID 0. */
     if (RWERRORGLOBAL(errorCode.pluginID) == 0)
@@ -61,8 +61,8 @@ RwError *RwErrorGet(RwError *code)
 }
 
 /* this build keeps only the code, not its arguments */
-/* _rwerror is still referenced by its original address. */
-RwInt32 func_003331D8(RwInt32 code, ...)
+/* _rwerror (RenderWare's RWERROR helper) */
+RwInt32 _rwerror(RwInt32 code, ...)
 {
     return code;
 }

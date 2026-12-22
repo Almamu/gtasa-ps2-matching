@@ -184,7 +184,7 @@
  * in the aligned matrix cache, each bone's skin-to-bone matrix times its hierarchy matrix (in the atomic's space), or
  * identities when the atomic has no hierarchy (DefaultPipelinePS2.cpp and CarFXRenderer.cpp call it). The hierarchy
  * case returns by itself: the matrix cache's extra use puts it in $s7 ahead of the unrolled loop's counter ($fp) */
-const RwMatrix *func_003C2228(RpAtomic *atomic, RpSkin *skin)
+const RwMatrix *_rpSkinPrepareAtomicMatrix(RpAtomic *atomic, RpSkin *skin)
 {
     RpHAnimHierarchy *hierarchy;
     RwMatrix *matrixArray;
@@ -192,7 +192,7 @@ const RwMatrix *func_003C2228(RpAtomic *atomic, RpSkin *skin)
     RwUInt32 i;
 
     hierarchy = RPSKINATOMICGETDATA(atomic)->hierarchy;
-    matrixArray = D_006011C0.alignedMatrixCache;
+    matrixArray = _rpSkinGlobals.alignedMatrixCache;
 
     if (hierarchy)
     {
@@ -350,7 +350,7 @@ extern RwInt32 meshCacheGeometryOffset;
 extern RwInt32 D_0066C3EC;
 extern RwInt32 D_0066C30C;
 extern RwUInt8 skyTransType;
-extern RwMeshCache **func_0038FD98(RwMeshCache **meshCache, RwUInt32 numMeshes);
+extern RwMeshCache **_rwMeshCacheReset(RwMeshCache **meshCache, RwUInt32 numMeshes);
 extern const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic);
 extern RpLight *SkyAddAtomicLight(RpLight *light, void *data);
 extern RwBool _rpWorldForAllGlobalLights(RpLightCallBack callBack, void *data);
@@ -361,7 +361,7 @@ extern RwUInt128 *D_0066C270;
     ((*RWPLUGINOFFSET(RwMeshCache *, _object, _offset) &&                                          \
       (*RWPLUGINOFFSET(RwMeshCache *, _object, _offset))->lengthOfMeshesArray == (_numMeshes))     \
          ? RWPLUGINOFFSET(RwMeshCache *, _object, _offset)                                         \
-         : func_0038FD98(RWPLUGINOFFSET(RwMeshCache *, _object, _offset), (_numMeshes)))
+         : _rwMeshCacheReset(RWPLUGINOFFSET(RwMeshCache *, _object, _offset), (_numMeshes)))
 
 #define RpAtomicPS2AllGetMeshHeaderMeshCacheMacro(_atomic, _p2apd)                                 \
     do                                                                                             \
@@ -669,7 +669,7 @@ static void SkinAtomicPS2AllFrustumTest(RpAtomic *atomic, SkyFrustumTestResult *
 }
 
 /* The skin pipelines' PS2All object setup callback (name unknown): the default atomic setup (nodePS2All.h's helpers in
- * order), lit by D_006011C0.lightingCallBack when one is set, then the bones' matrices (_rpSkinPrepareAtomicMatrix)
+ * order), lit by _rpSkinGlobals.lightingCallBack when one is set, then the bones' matrices (_rpSkinPrepareAtomicMatrix)
  * sent to VU1 memory 0x2BC with STCYCL 1/1 and an UNPACK V4-32. DefaultPipelinePS2.cpp's DefaultSkinAtomicPipelineSetup
  * is the game's copy of it.
  * The upload is statement macros nested in statement macros (SkinAddUnpackTag, SkinAddMatrices, SkinAddQW): their
@@ -683,7 +683,7 @@ static void SkinAtomicPS2AllFrustumTest(RpAtomic *atomic, SkyFrustumTestResult *
  * The matrix loop's unrolled copies load the first quadword last (0x003C3590): each store is a statement macro of its
  * own (SkinAddQW), so the store chain through the moving packet pointer is cut by loop notes and the first load no
  * longer heads it, and SkinAddMatrix is a plain block, so its first load is no barrier. */
-RwBool func_003C2ED8(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **transform)
+RwBool _rpSkinPS2AllObjectSetupCallBack(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **transform)
 {
     RpAtomic *atomic;
     RpSkin *skin;
@@ -708,12 +708,12 @@ RwBool func_003C2ED8(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **transform)
     RpAtomicPS2AllPrimTypeTransTypeSetupMacro(ps2AllPipeData, inFrustum);
     RpAtomicPS2AllMatModulateSetupMacro(atomic, ps2AllPipeData);
 
-    if (D_006011C0.lightingCallBack)
-        D_006011C0.lightingCallBack(rpATOMIC, ps2AllPipeData->sourceObject);
+    if (_rpSkinGlobals.lightingCallBack)
+        _rpSkinGlobals.lightingCallBack(rpATOMIC, ps2AllPipeData->sourceObject);
     else
         RpAtomicPS2AllLightingSetupMacro(ps2AllPipeData);
 
-    matrixArray = func_003C2228(atomic, skin);
+    matrixArray = _rpSkinPrepareAtomicMatrix(atomic, skin);
 
     numQW = numBones * 4;
     func_0034E968(0, numQW + 2);

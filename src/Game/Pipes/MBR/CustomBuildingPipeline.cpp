@@ -311,7 +311,7 @@ RwBool BuildingInstanceCallBack(RxPS2AllPipeData *pData, void **clusterData, RwU
             *pColours++ = 0xFFFFFFFF;
     }
 
-    const RwInt8 *pADC = (const RwInt8 *)func_0048D6A0(pGeometry);
+    const RwInt8 *pADC = (const RwInt8 *)ADCGeometryGetFlags(pGeometry);
     if (pADC)
         SetBuildingVertexADC(pData, pADC, pGeometry->mesh, pPositions);
     return TRUE;

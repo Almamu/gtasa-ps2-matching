@@ -17,20 +17,20 @@ enum
 extern int sprintf(char *buffer, const char *format, ...);
 extern int func_00556128(char *buffer, const char *format, void *argptr);
 extern int sscanf(const char *buffer, const char *format, ...);
-extern RwBool func_00333080(RwStream *stream, RwUInt32 *type, RwUInt32 *length, RwUInt32 *version, RwUInt32 *build);
-extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+extern RwBool _rwStreamReadChunkHeader(RwStream *stream, RwUInt32 *type, RwUInt32 *length, RwUInt32 *version, RwUInt32 *build);
+extern RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 
 #define SetStringError(args) \
     do \
     { \
         RegistryError error; \
         error.pluginID = 1; \
-        error.errorCode = func_003331D8 args; \
-        func_003332A0(&error); \
+        error.errorCode = _rwerror args; \
+        RwErrorSet(&error); \
     } while (0)
 
 #define RwStreamWriteChunkHeader(stream, type, size) \
-    func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
+    _rwStreamWriteVersionedChunkHeader(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
 
 /* the string readers' buffers: a streamed string is read and converted this many characters at a time */
 #define rwSTRINGSTREAMBUFFERLENGTH 64  /* real name unknown */
@@ -340,7 +340,7 @@ RwChar *_rwStringStreamFindAndRead(RwChar *string, RwStream *stream)
 {
     RwUInt32 type, length, version;
 
-    while (func_00333080(stream, &type, &length, &version, NULL))
+    while (_rwStreamReadChunkHeader(stream, &type, &length, &version, NULL))
     {
         const RwBool valid = (version >= rwLIBRARYBASEVERSION) && (version <= rwLIBRARYCURRENTVERSION);
 
@@ -384,8 +384,8 @@ RwBool IsAbsolutePath(const RwChar *path)
     return absolute;
 }
 
-/* 0x33aa70: nothing in the game calls it; an OS stub that always fails (name unknown) */
-RwBool func_0033AA70(void)
+/* 0x33aa70: nothing in the game calls it; an OS stub that always fails (name invented) */
+RwBool _rwStringOSStub(void)
 {
     return FALSE;
 }

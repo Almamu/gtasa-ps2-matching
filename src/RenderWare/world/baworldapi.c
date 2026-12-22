@@ -116,7 +116,7 @@ static RwModuleInfo worldModule;
 extern void _rpWorldPipelineClose(void);
 extern RwBool _rpWorldPipelineOpen(void);
 /* the listed worlds' free list (the world module's worldListFreeList) */
-RwFreeList D_0082A9C8;
+RwFreeList _rpWorldListFreeList;
 
 #define RWWORLDGLOBAL(var) (RWPLUGINOFFSET(rpWorldGlobals, RwEngineInstance, worldModule.globalsOffset)->var)
 
@@ -444,16 +444,16 @@ enum
     E_RW_NOMEM = 0x80000013
 };
 
-extern RwInt32 func_003331D8(RwInt32 code, ...);
-extern RwError *func_003332A0(RwError *error);
+extern RwInt32 _rwerror(RwInt32 code, ...);
+extern RwError *RwErrorSet(RwError *error);
 
 #define RWERROR(ecode)                                                                                                 \
     do                                                                                                                 \
     {                                                                                                                  \
         RwError _rwErrorCode;                                                                                          \
         _rwErrorCode.pluginID = rwID_WORLDPLUGIN;                                                                      \
-        _rwErrorCode.errorCode = func_003331D8 ecode;                                                                  \
-        func_003332A0(&_rwErrorCode);                                                                                  \
+        _rwErrorCode.errorCode = _rwerror ecode;                                                                  \
+        RwErrorSet(&_rwErrorCode);                                                                                  \
     } while (0)
 
 /* builds an atomic sector's meshes from its triangles; unlike RenderWare's it destroys the build mesh when that fails
@@ -826,13 +826,13 @@ RpWorldSectorCallBackRender RpWorldGetSectorRenderCallBack(const RpWorld *world)
 
 enum { rpWORLDNATIVE = 0x01000000, rpWORLDNATIVEINSTANCE = 0x02000000 };
 
-extern void func_003910D8(RpWorldSector *sector);
+extern void _rpWorldSectorFreeInstanceData(RpWorldSector *sector);
 extern RpWorldSector *RpWorldSectorRender(RpWorldSector *sector);
 
 /* Inferred name for the sector instancing callback at 0x0038A4D8. */
 static RpWorldSector *WorldSectorInstance(RpWorldSector *sector, void *data)
 {
-    func_003910D8(sector);
+    _rpWorldSectorFreeInstanceData(sector);
     RpWorldSectorRender(sector);
 
     return sector;
@@ -1217,7 +1217,7 @@ static void *WorldOpen(void *instance, RwInt32 offset, RwInt32 size)
 
     RWWORLDGLOBAL(worldListFreeList) = RwFreeListCreateAndPreallocateSpace(
         sizeof(RpListedWorld), rpWORLDLISTFREELISTBLOCKSIZE, rpWORLDLISTFREELISTALIGNMENT,
-        rpWORLDLISTFREELISTPREALLOCBLOCKS, &D_0082A9C8, rwMEMHINTDUR_GLOBAL | rwID_WORLD);
+        rpWORLDLISTFREELISTPREALLOCBLOCKS, &_rpWorldListFreeList, rwMEMHINTDUR_GLOBAL | rwID_WORLD);
     if (!RWWORLDGLOBAL(worldListFreeList))
     {
         return NULL;

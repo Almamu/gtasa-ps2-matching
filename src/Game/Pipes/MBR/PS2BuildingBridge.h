@@ -67,9 +67,9 @@ extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
 extern "C" void func_0034FA68(PS2AllResEntryHeader *header);
 extern "C" void skyTexCachePrefetchRaster(RwRaster *raster);
 extern "C" RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
-extern "C" void func_0038E5F0(RwTextureFilterMode mode);
-extern "C" void func_0038E648(const RwRGBA *colour, RwReal scale);
-extern "C" void func_0038E6C0(const RwSurfaceProperties *surfProps, RwReal extra);
+extern "C" void _rpMeshPS2AllTex1FilterSetup(RwTextureFilterMode mode);
+extern "C" void _rpMeshPS2AllMatColourUpload(const RwRGBA *colour, RwReal scale);
+extern "C" void _rpMeshPS2AllSurfacePropertiesUpload(const RwSurfaceProperties *surfProps, RwReal extra);
 extern RwUInt128 *D_0066C270;
 extern RwRaster *D_0066C310;
 extern RwBool D_0066C318;
@@ -118,7 +118,7 @@ static inline void BuildingBridgeTexture(RxPS2AllPipeData *pData)
         D_0066C310 = pRaster;
         if (pTexture)
         {
-            func_0038E5F0(RwTextureGetFilterMode(pTexture));
+            _rpMeshPS2AllTex1FilterSetup(RwTextureGetFilterMode(pTexture));
             skyClamp_1 = 0;
             if (RwTextureGetAddressingU(pTexture) == rwTEXTUREADDRESSCLAMP)
                 skyClamp_1 |= 1;
@@ -168,7 +168,7 @@ static inline void BuildingBridgeMaterial(RxPS2AllPipeData *pData)
         colScale = 128.1f / (255.0f * 255.0f);
     else
         colScale = 1.0f / 255.0f;
-    func_0038E648(&pData->matCol, colScale);
+    _rpMeshPS2AllMatColourUpload(&pData->matCol, colScale);
 
     // the surface properties
     {
@@ -177,7 +177,7 @@ static inline void BuildingBridgeMaterial(RxPS2AllPipeData *pData)
         MAKE128(ltmp, tmp, 0L);
         ADD_TO_PKT(ltmp);
     }
-    func_0038E6C0(pData->surfProps, pData->spExtra);
+    _rpMeshPS2AllSurfacePropertiesUpload(pData->surfProps, pData->spExtra);
 }
 
 // the camera's switch for VU1, which the building bridges set ahead of the clipping information (the car pipelines'

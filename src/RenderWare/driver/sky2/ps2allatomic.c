@@ -365,7 +365,7 @@ typedef struct SkyResEntryHeader
 
 /* The default mesh instance test (RpMeshPS2AllMeshInstanceTestCallBack): the game's pipelines call it too. A mesh
  * whose vertex count isn't its instance data's is reinstanced, and so is one whose mesh header flags changed since it
- * was instanced. The vertex count test is a statement of its own, as matinstance.c's func_0038FCD8 has it: its loop
+ * was instanced. The vertex count test is a statement of its own, as matinstance.c's RpMeshPS2AllTestNumVerts has it: its loop
  * notes weigh the fan's count minus 2 so that local allocation gives it a register of its own, $v0 (0x00393E40).
  * TODO(#1516): the resource entry reference is read ahead of that statement: local allocation then counts the
  * reference's load at the function's loop depth and the entry's inside the statement, so the entry is coloured first
@@ -565,7 +565,7 @@ extern RwInt32 meshCacheGeometryOffset;
 extern RwInt32 D_0066C3EC;
 extern RwInt32 D_0066C30C;
 extern RwUInt8 skyTransType;
-extern RwMeshCache **func_0038FD98(RwMeshCache **meshCache, RwUInt32 numMeshes);
+extern RwMeshCache **_rwMeshCacheReset(RwMeshCache **meshCache, RwUInt32 numMeshes);
 extern const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic);
 extern RpLight *SkyAddAtomicLight(RpLight *light, void *data);
 extern RwBool _rpWorldForAllGlobalLights(RpLightCallBack callBack, void *data);
@@ -607,7 +607,7 @@ typedef struct RpLightTie
     ((*RWPLUGINOFFSET(RwMeshCache *, _object, _offset) &&                                          \
       (*RWPLUGINOFFSET(RwMeshCache *, _object, _offset))->lengthOfMeshesArray == (_numMeshes))     \
          ? RWPLUGINOFFSET(RwMeshCache *, _object, _offset)                                         \
-         : func_0038FD98(RWPLUGINOFFSET(RwMeshCache *, _object, _offset), (_numMeshes)))
+         : _rwMeshCacheReset(RWPLUGINOFFSET(RwMeshCache *, _object, _offset), (_numMeshes)))
 
 #define RpAtomicPS2AllGetMeshHeaderMeshCacheMacro(_atomic, _p2apd)                                 \
     do                                                                                             \
@@ -1140,9 +1140,9 @@ typedef struct SkyMatPvtData
     RwUInt8 numBreakOuts;
 } SkyMatPvtData;
 
-extern RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyFieldRec *fieldRec,
+extern RwUInt32 _rpMeshPS2AllInstanceLayout(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyFieldRec *fieldRec,
                               RwInt32 *batchSize, RwInt32 *batchesPerTag, RwInt32 *numBatches);
-extern RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData);
+extern RwBool _rpMeshPS2AllBuildInstanceDMA(RxPS2AllPipeData *ps2AllPipeData);
 extern void SkyMeshEntryDestroyNotify(RwResEntry *entry);
 extern void SyncDCache(void *start, void *end);
 
@@ -1172,7 +1172,7 @@ RwBool func_003915B8(RxPS2AllPipeData *ps2AllPipeData)
 
         ps2AllPipeData->meshInstance |= 0x7FFF0;
         SkyMeshGetNumVertsMacro(numVerts, ps2AllPipeData);
-        size = func_0038EED8(ps2AllPipeData, numVerts, fieldRec, &batchSize, &batchesPerTag, &numBatches);
+        size = _rpMeshPS2AllInstanceLayout(ps2AllPipeData, numVerts, fieldRec, &batchSize, &batchesPerTag, &numBatches);
         if (*cacheEntryRef)
         {
             (*cacheEntryRef)->ownerRef = NULL;
@@ -1221,7 +1221,7 @@ RwBool func_003915B8(RxPS2AllPipeData *ps2AllPipeData)
             }
         }
 
-        func_0038F518(ps2AllPipeData);
+        _rpMeshPS2AllBuildInstanceDMA(ps2AllPipeData);
     }
 
     numBreakOuts = matPvtData->numBreakOuts;

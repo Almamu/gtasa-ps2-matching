@@ -26,11 +26,9 @@ enum
 
 #define E_RW_BADPARAM 0x80000003
 
-extern RwInt32 func_003331D8(RwInt32 code, ...);
-extern RwError *func_003332A0(RwError *error);
+extern RwInt32 _rwerror(RwInt32 code, ...);
+extern RwError *RwErrorSet(RwError *error);
 
-#define _rwerror func_003331D8
-#define RwErrorSet func_003332A0
 
 RwModuleInfo matrixModule;
 RwInt32 _rwMatrixFreeListBlockSize = 256;

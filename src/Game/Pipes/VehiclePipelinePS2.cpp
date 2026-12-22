@@ -301,11 +301,11 @@ RpAtomic *CVehiclePipelinePS2::CustomPipeAtomicSetup(RpAtomic *pAtomic)
         if (!(RpGeometryGetFlags(pGeometry) & rpGEOMETRYNATIVE) &&
             (RpGeometryGetFlags(pGeometry) & rpGEOMETRYTRISTRIP))
         {
-            if (func_0048D6A0(pGeometry) == NULL)
+            if (ADCGeometryGetFlags(pGeometry) == NULL)
             {
-                if (!func_0048D520(pGeometry))
+                if (!ADCGeometryConvertStrips(pGeometry))
                     return NULL;
-                func_0048D6A0(pGeometry);
+                ADCGeometryGetFlags(pGeometry);
             }
         }
 
@@ -385,8 +385,8 @@ extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
 extern "C" void func_0034FA68(PS2AllResEntryHeader *header);
 extern "C" void skyTexCachePrefetchRaster(RwRaster *raster);
 extern "C" RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
-extern "C" void func_0038E648(const RwRGBA *colour, RwReal scale);
-extern "C" void func_0038E6C0(const RwSurfaceProperties *surfProps, RwReal extra);
+extern "C" void _rpMeshPS2AllMatColourUpload(const RwRGBA *colour, RwReal scale);
+extern "C" void _rpMeshPS2AllSurfacePropertiesUpload(const RwSurfaceProperties *surfProps, RwReal extra);
 extern RwRaster *GetRasterTex0(RwRaster *raster, uint32 *high, uint32 *low);
 void SetVehiclePipelineTextureState(RwTexture *texture);
 extern RwFrame *GetEnvMapMatrix(const RxPS2AllPipeData *pipeData, RwFrame *envMapFrame,
@@ -906,7 +906,7 @@ colourDone:
         colScale = 128.1f / (255.0f * 255.0f);
     else
         colScale = 1.0f / 255.0f;
-    func_0038E648(&pData->matCol, colScale);
+    _rpMeshPS2AllMatColourUpload(&pData->matCol, colScale);
 
     // the surface properties
     {
@@ -915,7 +915,7 @@ colourDone:
         MAKE128(ltmp, tmp, 0L);
         ADD_TO_PKT(ltmp);
     }
-    func_0038E6C0(pData->surfProps, pData->spExtra);
+    _rpMeshPS2AllSurfacePropertiesUpload(pData->surfProps, pData->spExtra);
 
     // the clipping information
     {
@@ -1106,7 +1106,7 @@ extern "C" RwBool func_005090C0(rwPS2AllPipeData *, const char *)
     return FALSE;
 }
 
-extern "C" void func_0038E5F0(RwTextureFilterMode mode); // Updates the Sky TEX1 filter bits.
+extern "C" void _rpMeshPS2AllTex1FilterSetup(RwTextureFilterMode mode); // Updates the Sky TEX1 filter bits.
 
 static const RwUInt32 SKY_RASTER_PIXEL_FORMAT_MASK = 0x0F00;
 static const long GS_PRIM_TEXTURE_ENABLE = 0x10;
@@ -1126,7 +1126,7 @@ static inline void SetVehicleTextureSampling(RwTexture *texture)
 {
     if (texture)
     {
-        func_0038E5F0(RwTextureGetFilterMode(texture));
+        _rpMeshPS2AllTex1FilterSetup(RwTextureGetFilterMode(texture));
         skyClamp_1 = 0;
         if (RwTextureGetAddressingU(texture) == rwTEXTUREADDRESSCLAMP)
             skyClamp_1 |= GS_CLAMP_U;

@@ -22,8 +22,8 @@ enum
     { \
         RegistryError error; \
         error.pluginID = rwID_COREPLUGIN; \
-        error.errorCode = func_003331D8(code, size); \
-        func_003332A0(&error); \
+        error.errorCode = _rwerror(code, size); \
+        RwErrorSet(&error); \
     } while (0)
 
 static inline rwResources *ResourcesInit(rwResources *res, RwUInt32 size)

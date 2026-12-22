@@ -36,11 +36,11 @@ RpAtomic *CCustomBuildingPipeline::CustomPipeAtomicSetup(RpAtomic *pAtomic)
         if (!(RpGeometryGetFlags(pGeometry) & rpGEOMETRYNATIVE) &&
             (RpGeometryGetFlags(pGeometry) & rpGEOMETRYTRISTRIP))
         {
-            if (func_0048D6A0(pGeometry) == NULL)
+            if (ADCGeometryGetFlags(pGeometry) == NULL)
             {
-                if (!func_0048D520(pGeometry))
+                if (!ADCGeometryConvertStrips(pGeometry))
                     return NULL;
-                func_0048D6A0(pGeometry);
+                ADCGeometryGetFlags(pGeometry);
             }
         }
 

@@ -22,12 +22,12 @@
     MACRO_STOP
 
 /* the skin free list's creation parameters (RpSkinSetFreeListCreateParams) and the free list */
-RwInt32 D_00667B34 = 20;
-RwInt32 D_00667B38 = 1;
-RwFreeList D_0082A900;
+RwInt32 _rpSkinFreeListBlockSize = 20;
+RwInt32 _rpSkinFreeListPreallocBlocks = 1;
+RwFreeList _rpSkinFreeList;
 
 /* _rpSkinGlobals, in .data */
-SkinGlobals D_006011C0 = {0};
+SkinGlobals _rpSkinGlobals = {0};
 
 extern RwInt32 RpAtomicGetPluginOffset(RwUInt32 pluginID);
 extern RwInt32 RpAtomicSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack callback);
@@ -154,13 +154,13 @@ static RwBool SkinCreateSkinData(RpSkin *skin, RwUInt32 numBones, RwUInt32 numUs
 
 /* SkinCreate (name from the PC build's rpskin.c): too big to inline, so RpSkinCreate, SkinGeometryRead and
    SkinAtomicRead call it */
-RpSkin *func_00373708(RwUInt32 numVertices, RwUInt32 numBones, RwUInt32 numBonesUsed, RwUInt32 maxWeights,
+RpSkin *SkinCreate(RwUInt32 numVertices, RwUInt32 numBones, RwUInt32 numBonesUsed, RwUInt32 maxWeights,
                       RwMatrixWeights *vertexWeights, RwUInt32 *vertexIndices, RwMatrix *inverseMatrices)
 {
     RwUInt8 usedBoneList[rpSKINMAXBONES];
     RpSkin *skin;
 
-    skin = (RpSkin *)RWSRCGLOBAL(memoryAlloc)(D_006011C0.freeList, rwID_SKINPLUGIN | rwMEMHINTDUR_EVENT);
+    skin = (RpSkin *)RWSRCGLOBAL(memoryAlloc)(_rpSkinGlobals.freeList, rwID_SKINPLUGIN | rwMEMHINTDUR_EVENT);
     memset(skin, 0, sizeof(RpSkin));
 
     if (!maxWeights)
@@ -172,7 +172,7 @@ RpSkin *func_00373708(RwUInt32 numVertices, RwUInt32 numBones, RwUInt32 numBones
     if (!SkinCreateSkinData(skin, numBones, numBonesUsed, numVertices, usedBoneList, vertexWeights, vertexIndices,
                             inverseMatrices))
     {
-        RWSRCGLOBAL(memoryFree)(D_006011C0.freeList, skin);
+        RWSRCGLOBAL(memoryFree)(_rpSkinGlobals.freeList, skin);
         return NULL;
     }
 
@@ -181,7 +181,7 @@ RpSkin *func_00373708(RwUInt32 numVertices, RwUInt32 numBones, RwUInt32 numBones
 
 void *SkinOpen(void *instance, RwInt32 offset, RwInt32 pluginSize)
 {
-    if (D_006011C0.module.numInstances == 0)
+    if (_rpSkinGlobals.module.numInstances == 0)
     {
         RwUInt32 pipes;
         RwUInt32 size;
@@ -200,25 +200,25 @@ void *SkinOpen(void *instance, RwInt32 offset, RwInt32 pluginSize)
 
         _rpSkinPipelinesCreate(pipes);
 
-        D_006011C0.freeList =
-            RwFreeListCreateAndPreallocateSpace(sizeof(RpSkin), D_00667B34, sizeof(RwUInt32), D_00667B38, &D_0082A900,
+        _rpSkinGlobals.freeList =
+            RwFreeListCreateAndPreallocateSpace(sizeof(RpSkin), _rpSkinFreeListBlockSize, sizeof(RwUInt32), _rpSkinFreeListPreallocBlocks, &_rpSkinFreeList,
                           rwID_SKINPLUGIN | rwMEMHINTDUR_GLOBAL);
 
         size = sizeof(RwMatrix) * rpSKINMAXBONES + 15;
-        D_006011C0.unalignedMatrixCache = RwMalloc(size, rwID_SKINPLUGIN | rwMEMHINTDUR_GLOBAL);
-        memset(D_006011C0.unalignedMatrixCache, 0, size);
-        D_006011C0.alignedMatrixCache = (RwMatrix *)(((RwUInt32)D_006011C0.unalignedMatrixCache + 15) & ~15);
+        _rpSkinGlobals.unalignedMatrixCache = RwMalloc(size, rwID_SKINPLUGIN | rwMEMHINTDUR_GLOBAL);
+        memset(_rpSkinGlobals.unalignedMatrixCache, 0, size);
+        _rpSkinGlobals.alignedMatrixCache = (RwMatrix *)(((RwUInt32)_rpSkinGlobals.unalignedMatrixCache + 15) & ~15);
     }
 
-    D_006011C0.module.numInstances++;
+    _rpSkinGlobals.module.numInstances++;
 
     return instance;
 }
 
-/* SkinClose retains its address-based linker name. */
-void *func_00374AC8(void *instance, RwInt32 offset, RwInt32 size)
+/* SkinClose (Android's name) */
+void *SkinClose(void *instance, RwInt32 offset, RwInt32 size)
 {
-    SkinGlobals *globals = &D_006011C0;
+    SkinGlobals *globals = &_rpSkinGlobals;
 
     if (--globals->module.numInstances == 0)
     {
@@ -323,8 +323,8 @@ static RpAtomic *SkinAtomicSetup(RpAtomic *atomic, RpSkinType type)
     return atomic;
 }
 
-/* SkinAtomicAlways (name invented, from the PC build's rpskin.c) */
-RwBool func_00374C20(void *object, RwInt32 offset, RwInt32 size)
+/* SkinAtomicAlways (Android's rpskin.cpp name) */
+RwBool SkinAtomicAlways(void *object, RwInt32 offset, RwInt32 size)
 {
     RpSkinType type;
     RpAtomic *atomic;
@@ -344,8 +344,8 @@ RwBool func_00374C20(void *object, RwInt32 offset, RwInt32 size)
     return TRUE;
 }
 
-/* SkinAtomicRights (name invented, from the PC build's rpskin.c) */
-RwBool func_00374CF0(void *object, RwInt32 offset, RwInt32 size, RwUInt32 extraData)
+/* SkinAtomicRights (Android's rpskin.cpp name) */
+RwBool SkinAtomicRights(void *object, RwInt32 offset, RwInt32 size, RwUInt32 extraData)
 {
     RpAtomic *atomic;
     RpSkinType type;
@@ -358,15 +358,15 @@ RwBool func_00374CF0(void *object, RwInt32 offset, RwInt32 size, RwUInt32 extraD
     return TRUE;
 }
 
-/* SkinGeometryWrite (name invented, from the PC build's rpskin.c) */
-RwStream *func_00373D00(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offsetInObject,
+/* SkinGeometryWrite (Android's rpskin.cpp name) */
+RwStream *SkinGeometryWrite(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offsetInObject,
                         RwInt32 sizeInObject)
 {
     const RpGeometry *geometry;
     const RpSkin *skin;
 
     geometry = (const RpGeometry *)object;
-    skin = *RWPLUGINOFFSETCONST(RpSkin *, geometry, D_006011C0.geometryOffset);
+    skin = *RWPLUGINOFFSETCONST(RpSkin *, geometry, _rpSkinGlobals.geometryOffset);
 
     if (skin != NULL)
     {
@@ -380,13 +380,13 @@ RwStream *func_00373D00(RwStream *stream, RwInt32 binaryLength, const void *obje
             skinInfo = ((skin->vertexMaps.maxWeights << 16) & 0xFF0000) | ((skin->boneData.numUsedBones << 8) & 0xFF00) |
                        (RwUInt8)skin->boneData.numBones;
 
-            if (!func_00332F40(stream, (RwInt32 *)&skinInfo, sizeof(RwUInt32)))
+            if (!RwStreamWriteInt32(stream, (RwInt32 *)&skinInfo, sizeof(RwUInt32)))
                 return NULL;
 
             if (!RwStreamWrite(stream, skin->boneData.usedBoneList, skin->boneData.numUsedBones))
                 return NULL;
 
-            if (!func_00332F40(stream, (const RwInt32 *)skin->vertexMaps.matrixIndices, sizeof(RwUInt32) * numVertices))
+            if (!RwStreamWriteInt32(stream, (const RwInt32 *)skin->vertexMaps.matrixIndices, sizeof(RwUInt32) * numVertices))
                 return NULL;
 
             if (!RwStreamWriteReal(stream, (const RwReal *)skin->vertexMaps.matrixWeights,
@@ -402,7 +402,7 @@ RwStream *func_00373D00(RwStream *stream, RwInt32 binaryLength, const void *obje
         }
         else
         {
-            if (!func_003750C0(stream, geometry))
+            if (!_rpSkinGeometryNativeWrite(stream, geometry))
                 return NULL;
         }
     }
@@ -410,8 +410,8 @@ RwStream *func_00373D00(RwStream *stream, RwInt32 binaryLength, const void *obje
     return stream;
 }
 
-/* SkinGeometryRead (name invented, from the PC build's rpskin.c) */
-RwStream *func_00373E30(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
+/* SkinGeometryRead (Android's rpskin.cpp name) */
+RwStream *SkinGeometryRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
                         RwInt32 sizeInObject)
 {
     RpGeometry *geometry;
@@ -441,13 +441,13 @@ RwStream *func_00373E30(RwStream *stream, RwInt32 binaryLength, void *object, Rw
            weight and used-bone counts worked out after reading */
         if (!maxWeights)
         {
-            skin = func_00373708(numVertices, numBones, numBones, rpSKINMAXWEIGHTS, NULL, NULL, NULL);
+            skin = SkinCreate(numVertices, numBones, numBones, rpSKINMAXWEIGHTS, NULL, NULL, NULL);
             if (!skin)
                 return NULL;
         }
         else
         {
-            skin = func_00373708(numVertices, numBones, numUsedBones, maxWeights, NULL, NULL, NULL);
+            skin = SkinCreate(numVertices, numBones, numUsedBones, maxWeights, NULL, NULL, NULL);
             if (!skin)
                 RWRETURN(NULL);
 
@@ -515,7 +515,7 @@ RwInt32 SkinGeometrySize(const void *object, RwInt32 offset, RwInt32 bytes)
     RwInt32 size = 0;
 
     geometry = (const RpGeometry *)object;
-    skin = *RWPLUGINOFFSETCONST(RpSkin *, geometry, D_006011C0.geometryOffset);
+    skin = *RWPLUGINOFFSETCONST(RpSkin *, geometry, _rpSkinGlobals.geometryOffset);
 
     if (skin != NULL)
     {
@@ -534,15 +534,15 @@ RwInt32 SkinGeometrySize(const void *object, RwInt32 offset, RwInt32 bytes)
         }
         else
         {
-            size = func_003753F8(geometry);
+            size = _rpSkinGeometryNativeSize(geometry);
         }
     }
 
     return size;
 }
 
-/* SkinAtomicRead (name invented, from the PC build's rpskin.c) */
-RwStream *func_003742A0(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
+/* SkinAtomicRead (Android's rpskin.cpp name) */
+RwStream *SkinAtomicRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offsetInObject,
                         RwInt32 sizeInObject)
 {
     RpAtomic *atomic;
@@ -566,7 +566,7 @@ RwStream *func_003742A0(RwStream *stream, RwInt32 binaryLength, void *object, Rw
 
         numVertices = RpGeometryGetNumVertices(geometry);
 
-        skin = func_00373708(numVertices, numBones, numBones, rpSKINMAXWEIGHTS, NULL, NULL, NULL);
+        skin = SkinCreate(numVertices, numBones, numBones, rpSKINMAXWEIGHTS, NULL, NULL, NULL);
 
         if (!RwStreamSkip(stream, sizeof(RwInt32)))
             RWRETURN(NULL);
@@ -616,29 +616,29 @@ RwInt32 SkinAtomicGetSize(const void *object, RwInt32 offsetInObject, RwInt32 si
 
 RwBool RpSkinPluginAttach(void)
 {
-    D_006011C0.engineOffset = RwEngineRegisterPlugin(0, rwID_SKINPLUGIN, SkinOpen, func_00374AC8);
+    _rpSkinGlobals.engineOffset = RwEngineRegisterPlugin(0, rwID_SKINPLUGIN, SkinOpen, SkinClose);
 
-    D_006011C0.atomicOffset = RpAtomicRegisterPlugin(sizeof(SkinAtomicData), rwID_SKINPLUGIN, SkinAtomicConstructor,
+    _rpSkinGlobals.atomicOffset = RpAtomicRegisterPlugin(sizeof(SkinAtomicData), rwID_SKINPLUGIN, SkinAtomicConstructor,
                                                          SkinAtomicDestructor, SkinAtomicCopy);
 
-    RpAtomicRegisterPluginStream(rwID_SKINPLUGIN, func_003742A0, SkinAtomicWrite, SkinAtomicGetSize);
+    RpAtomicRegisterPluginStream(rwID_SKINPLUGIN, SkinAtomicRead, SkinAtomicWrite, SkinAtomicGetSize);
 
-    RpAtomicSetStreamAlwaysCallBack(rwID_SKINPLUGIN, func_00374C20);
+    RpAtomicSetStreamAlwaysCallBack(rwID_SKINPLUGIN, SkinAtomicAlways);
 
-    RpAtomicSetStreamRightsCallBack(rwID_SKINPLUGIN, func_00374CF0);
+    RpAtomicSetStreamRightsCallBack(rwID_SKINPLUGIN, SkinAtomicRights);
 
-    D_006011C0.geometryOffset = RpGeometryRegisterPlugin(sizeof(RpSkin *), rwID_SKINPLUGIN, SkinGeometryConstructor,
+    _rpSkinGlobals.geometryOffset = RpGeometryRegisterPlugin(sizeof(RpSkin *), rwID_SKINPLUGIN, SkinGeometryConstructor,
                                                              SkinGeometryDestructor, SkinGeometryCopy);
 
-    RpGeometryRegisterPluginStream(rwID_SKINPLUGIN, func_00373E30, func_00373D00, SkinGeometrySize);
+    RpGeometryRegisterPluginStream(rwID_SKINPLUGIN, SkinGeometryRead, SkinGeometryWrite, SkinGeometrySize);
 
     return TRUE;
 }
 
 void RpSkinSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
 {
-    D_00667B34 = blockSize;
-    D_00667B38 = numBlocksToPrealloc;
+    _rpSkinFreeListBlockSize = blockSize;
+    _rpSkinFreeListPreallocBlocks = numBlocksToPrealloc;
 }
 
 RpAtomic *RpSkinAtomicSetHAnimHierarchy(RpAtomic *atomic, RpHAnimHierarchy *hierarchy)
@@ -664,7 +664,7 @@ RpGeometry *RpSkinGeometrySetSkin(RpGeometry *geometry, RpSkin *skin)
         }
 
         *RPSKINGEOMETRYGETDATA(geometry) = skin;
-        if (skin && !func_00374E30(geometry))
+        if (skin && !_rpSkinInitialize(geometry))
         {
             return NULL;
         }
@@ -681,7 +681,7 @@ RpSkin *RpSkinGeometryGetSkin(RpGeometry *geometry)
 RpSkin *RpSkinCreate(RwUInt32 numVertices, RwUInt32 numBones, RwMatrixWeights *vertexWeights,
                      RwUInt32 *vertexIndices, RwMatrix *inverseMatrices)
 {
-    return func_00373708(numVertices, numBones, 0, 0, vertexWeights, vertexIndices, inverseMatrices);
+    return SkinCreate(numVertices, numBones, 0, 0, vertexWeights, vertexIndices, inverseMatrices);
 }
 
 RpSkin *RpSkinDestroy(RpSkin *skin)
@@ -692,7 +692,7 @@ RpSkin *RpSkinDestroy(RpSkin *skin)
     }
 
     _rpSkinSplitDataDestroy(skin);
-    RWSRCGLOBAL(memoryFree)(D_006011C0.freeList, skin);
+    RWSRCGLOBAL(memoryFree)(_rpSkinGlobals.freeList, skin);
     return NULL;
 }
 
@@ -742,5 +742,5 @@ RpSkinType RpSkinAtomicGetType(RpAtomic *atomic)
 
 RwMatrix *_rpSkinGetAlignedMatrixCache(void)
 {
-    return D_006011C0.alignedMatrixCache;
+    return _rpSkinGlobals.alignedMatrixCache;
 }

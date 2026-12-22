@@ -19,15 +19,14 @@ typedef struct RwChunkGroup
     RwChar name[rwCHUNKGROUPMAXNAME + 1];
 } RwChunkGroup;
 
-extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
-extern RwStream *func_00332F40(RwStream *stream, const void *data, RwUInt32 size);
+extern RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 extern RwChar *_rwStringStreamFindAndRead(RwChar *string, RwStream *stream);
 extern RwUInt32 _rwStringStreamGetSize(const RwChar *string);
 extern const RwChar *_rwStringStreamWrite(const RwChar *string, RwStream *stream);
 extern RwUInt32 RwChunkGroupStreamGetSize(const RwChunkGroup *grp);
 
 #define RwStreamWriteChunkHeader(stream, type, size) \
-    func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
+    _rwStreamWriteVersionedChunkHeader(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
 
 /* the module's globals are just its free list */
 #define RWCHUNKGROUPFREELIST (*RWPLUGINOFFSET(RwFreeList *, RwEngineInstance, chunkGroupModule.globalsOffset))
@@ -144,7 +143,7 @@ const RwChunkGroup *RwChunkGroupBeginStreamWrite(const RwChunkGroup *grp, RwStre
     }
 
     version = rwCHUNKGROUPVERSION;
-    if (func_00332F40(stream, &version, sizeof(RwInt32)) != stream)
+    if (RwStreamWriteInt32(stream, &version, sizeof(RwInt32)) != stream)
     {
         return NULL;
     }

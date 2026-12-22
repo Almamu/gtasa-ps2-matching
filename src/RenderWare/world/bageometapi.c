@@ -36,7 +36,7 @@ extern RwInt32 RpGeometryAddMorphTargets(RpGeometry *geometry, RwInt32 count);
 
 /* the stream functions' declarations, not in the SDK's public headers */
 #define RwStreamWriteChunkHeader(stream, type, size) \
-    func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
+    _rwStreamWriteVersionedChunkHeader(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
 
 enum
 {
@@ -68,8 +68,8 @@ enum
     {                                                                                                                  \
         RwError _rwErrorCode;                                                                                          \
         _rwErrorCode.pluginID = rwID_WORLDPLUGIN;                                                                      \
-        _rwErrorCode.errorCode = func_003331D8 ecode;                                                                  \
-        func_003332A0(&_rwErrorCode);                                                                                  \
+        _rwErrorCode.errorCode = _rwerror ecode;                                                                  \
+        RwErrorSet(&_rwErrorCode);                                                                                  \
     } while (0)
 
 /* the stream is little-endian, as the PS2 is */
@@ -95,9 +95,9 @@ extern const RwPluginRegistry *_rwPluginRegistryWriteDataChunks(const RwPluginRe
                                                                 const void *object);
 extern const RwPluginRegistry *_rwPluginRegistryReadDataChunks(const RwPluginRegistry *registry, RwStream *stream,
                                                                void *object);
-extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
-extern RwInt32 func_003331D8(RwInt32 code, ...);
-extern RwError *func_003332A0(RwError *error);
+extern RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+extern RwInt32 _rwerror(RwInt32 code, ...);
+extern RwError *RwErrorSet(RwError *error);
 
 /* Defined at the end of the file, after their callers here, which call them rather than inline them */
 RpGeometry *RpGeometryCreate(RwInt32 numVerts, RwInt32 numTriangles, RwUInt32 format);
@@ -260,8 +260,8 @@ RpGeometry *RpGeometryForAllMaterials(RpGeometry *geometry, RpMaterialCallBack f
     return geometry;
 }
 
-/* RpGeometryForAllMeshes retains the symbol already used by the ADC plugin. */
-RpGeometry *func_0037C9A8(RpGeometry *geometry, RpMeshCallBack callback, void *data)
+/* RpGeometryForAllMeshes (the ADC plugin calls it) */
+RpGeometry *RpGeometryForAllMeshes(RpGeometry *geometry, RpMeshCallBack callback, void *data)
 {
     if (geometry->mesh && _rpMeshHeaderForAllMeshes(geometry->mesh, callback, data))
         return geometry;

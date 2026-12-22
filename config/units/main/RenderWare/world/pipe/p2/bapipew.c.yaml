@@ -11,4 +11,4 @@ matched:
 - _rpWorldPipelineClose
 - _rpWorldPipelineOpen
 constants:
-  func_0038DB78: 0x0038DB78
+  SortVertsByMaterialCB: 0x0038DB78

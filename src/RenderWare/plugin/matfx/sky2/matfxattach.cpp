@@ -7,7 +7,7 @@ RwInt32 MatFXMaterialDataOffset = 0;
 RwInt32 MatFXAtomicDataOffset = 0;
 RwInt32 MatFXWorldSectorDataOffset = 0;
 extern RpWorldSector *RpMatFXWorldSectorEnableEffects(RpWorldSector *);
-extern "C" RwStream *func_00332F40(RwStream *stream,const RwInt32 *data,RwUInt32 numBytes);
+extern "C" RwStream *RwStreamWriteInt32(RwStream *stream,const RwInt32 *data,RwUInt32 numBytes);
 extern "C" RwInt32 RpWorldSectorRegisterPlugin(RwInt32 size,RwUInt32 pluginID,RwPluginObjectConstructor ctor,
     RwPluginObjectDestructor dtor,RwPluginObjectCopy copy);
 extern "C" RwInt32 RpWorldSectorRegisterPluginStream(RwUInt32 pluginID,RwPluginDataChunkReadCallBack read,
@@ -118,7 +118,7 @@ static RwStream *MatFXAtomicStreamWrite(RwStream *stream, RwInt32 binaryLength, 
     RwInt32 temp;
 
     temp = atomicData->enabled;
-    streamOut = func_00332F40(stream, &temp, sizeof(RwInt32));
+    streamOut = RwStreamWriteInt32(stream, &temp, sizeof(RwInt32));
 
     return streamOut;
 }
@@ -188,7 +188,7 @@ static RwStream *MatFXWorldSectorStreamWrite(RwStream *stream, RwInt32 binaryLen
     const MatFXWorldSectorData *sectorData = MATFXWORLDSECTORGETCONSTDATA(object);
 
     temp = sectorData->enabled;
-    streamOut = func_00332F40(stream, &temp, sizeof(RwInt32));
+    streamOut = RwStreamWriteInt32(stream, &temp, sizeof(RwInt32));
 
     return streamOut;
 }

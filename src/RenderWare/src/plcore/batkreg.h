@@ -44,8 +44,8 @@ RwBool _rwPluginRegistryClose(void);
 
 typedef RwError RegistryError;
 
-extern RwInt32 func_003331D8(RwInt32 code, ...);
-extern RwError *func_003332A0(RwError *error);
+extern RwInt32 _rwerror(RwInt32 code, ...);
+extern RwError *RwErrorSet(RwError *error);
 
 #ifdef __cplusplus
 }
@@ -56,8 +56,8 @@ extern RwError *func_003332A0(RwError *error);
     { \
         RegistryError error; \
         error.pluginID = 1; \
-        error.errorCode = func_003331D8(code); \
-        func_003332A0(&error); \
+        error.errorCode = _rwerror(code); \
+        RwErrorSet(&error); \
     } while (0)
 
 #endif

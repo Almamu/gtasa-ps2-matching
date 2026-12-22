@@ -22,9 +22,9 @@ extern RwBool RwResourcesFreeResEntry(RwResEntry *entry);
 extern void SkyMeshEntryDestroyNotify(RwResEntry *entry);
 
 /* Frees a mesh cache and the entries it holds, last to first: an entry still in the resource arena only loses its owner
-   (the arena frees it later), any other is freed here (0x38feb8; real name unknown). The unit's
+   (the arena frees it later), any other is freed here (0x38feb8; name invented). The unit's
    -funroll-loops -freduce-all-givs give the count its own register, copied into the loop's (0x38fee4) */
-void func_0038FEB8(RwMeshCache *meshCache)
+void _rwMeshCacheDestroy(RwMeshCache *meshCache)
 {
     RwInt32 n = meshCache->lengthOfMeshesArray;
 
@@ -56,13 +56,13 @@ extern RwInt32 D_0066C3F0;
 extern RpWorld *RpWorldSectorGetWorld(const RpWorldSector *sector);
 
 /* Defined last: the game calls it rather than inlining it (0x390e44) */
-RwMeshCache **func_0038FD98(RwMeshCache **meshCacheRef, RwUInt32 numMeshes);
+RwMeshCache **_rwMeshCacheReset(RwMeshCache **meshCacheRef, RwUInt32 numMeshes);
 
 /* An object's mesh cache, sized for its mesh header's meshes (as ps2meshcache.c's) */
 #define SkyMeshCacheGet(_cacheRef, _mesh)                                                                              \
     (((NULL != *(_cacheRef)) && ((*(_cacheRef))->lengthOfMeshesArray == (_mesh)->numMeshes))                           \
          ? (_cacheRef)                                                                                                 \
-         : func_0038FD98((_cacheRef), (_mesh)->numMeshes))
+         : _rwMeshCacheReset((_cacheRef), (_mesh)->numMeshes))
 
 /* A mesh cache's entry for a mesh (rwcore.h's rwMeshCacheGetEntryRefMacro) */
 #define rwMeshCacheGetEntryRefMacro(_meshCache, _meshIndex) (&((_meshCache)->meshes[(_meshIndex)]))
@@ -71,7 +71,7 @@ RwMeshCache **func_0038FD98(RwMeshCache **meshCacheRef, RwUInt32 numMeshes);
 #define SkyMeshCacheGetN(_cacheRef, _numMeshes)                                                                        \
     (((NULL != *(_cacheRef)) && ((*(_cacheRef))->lengthOfMeshesArray == (RwUInt32)(_numMeshes)))                      \
          ? (_cacheRef)                                                                                                 \
-         : func_0038FD98((_cacheRef), (_numMeshes)))
+         : _rwMeshCacheReset((_cacheRef), (_numMeshes)))
 
 /* The bytes of a mesh's instance data in the stream: from its DMA chain to the end of its resource entry */
 #define SkyResEntryDataSize(_entry)                                                                                    \
@@ -86,11 +86,9 @@ enum
     rwPS2PLATFORMID = 4 /* the native data's platform word (rwID_PS2) */
 };
 
-extern RwInt32 func_003331D8(RwInt32 code, ...);
-extern RwError *func_003332A0(RwError *error);
+extern RwInt32 _rwerror(RwInt32 code, ...);
+extern RwError *RwErrorSet(RwError *error);
 
-#define _rwerror func_003331D8
-#define RwErrorSet func_003332A0
 
 #define RWERROR(ecode)                                                                                                 \
     do                                                                                                                 \
@@ -118,16 +116,16 @@ enum
     skyDMAIdEnd = 7
 };
 
-extern RwStream *func_00332E50(RwStream *stream, RwInt32 type, RwInt32 size, RwUInt32 version, RwUInt32 buildNum);
+extern RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwInt32 type, RwInt32 size, RwUInt32 version, RwUInt32 buildNum);
 
 /* The platform words the native data start with (rwID_PS2 (4), the geometry's and the sector's) */
-static RwUInt32 D_00667BC8 = 4;
-static RwUInt32 D_00667BCC = 4;
+static RwUInt32 geometryNativePlatformID = 4;
+static RwUInt32 worldSectorNativePlatformID = 4;
 
 /* _rpGeometryNativeWrite: a geometry's instanced meshes to the stream, each mesh's size, whether its data needs no
    fixing up and its DMA chain with the ref tags made relative to the data (then made absolute again). The chunk's
    size counts each mesh's header as well, which isn't written (0x38ff78) */
-RwStream *func_0038FF78(RwStream *stream, const RpGeometry *geometry)
+RwStream *_rpGeometryNativeWrite(RwStream *stream, const RpGeometry *geometry)
 {
     if (geometry->flags & rpGEOMETRYNATIVE)
     {
@@ -144,11 +142,11 @@ RwStream *func_0038FF78(RwStream *stream, const RpGeometry *geometry)
             size += sizeof(RwUInt32) * 3 + rwPS2ALLRESENTRYHEADERSIZE + SkyResEntryDataSize(entry);
         }
 
-        if (!func_00332E50(stream, rwID_STRUCT, size, rwLIBRARYCURRENTVERSION, 0xFFFF))
+        if (!_rwStreamWriteVersionedChunkHeader(stream, rwID_STRUCT, size, rwLIBRARYCURRENTVERSION, 0xFFFF))
         {
             return NULL;
         }
-        if (!RwStreamWrite(stream, &D_00667BC8, sizeof(D_00667BC8)))
+        if (!RwStreamWrite(stream, &geometryNativePlatformID, sizeof(geometryNativePlatformID)))
         {
             return NULL;
         }
@@ -241,7 +239,7 @@ RwStream *func_0038FF78(RwStream *stream, const RpGeometry *geometry)
 
 /* _rpWorldSectorNativeWrite: as the geometry's, for a sector of a native world, with a platform word of its own
    (0x390600) */
-RwStream *func_00390600(RwStream *stream, const RpWorldSector *sector)
+RwStream *_rpWorldSectorNativeWrite(RwStream *stream, const RpWorldSector *sector)
 {
     if (RpWorldSectorGetWorld(sector)->flags & rpGEOMETRYNATIVE)
     {
@@ -258,11 +256,11 @@ RwStream *func_00390600(RwStream *stream, const RpWorldSector *sector)
             size += sizeof(RwUInt32) * 3 + rwPS2ALLRESENTRYHEADERSIZE + SkyResEntryDataSize(entry);
         }
 
-        if (!func_00332E50(stream, rwID_STRUCT, size, rwLIBRARYCURRENTVERSION, 0xFFFF))
+        if (!_rwStreamWriteVersionedChunkHeader(stream, rwID_STRUCT, size, rwLIBRARYCURRENTVERSION, 0xFFFF))
         {
             return NULL;
         }
-        if (!RwStreamWrite(stream, &D_00667BCC, sizeof(D_00667BCC)))
+        if (!RwStreamWrite(stream, &worldSectorNativePlatformID, sizeof(worldSectorNativePlatformID)))
         {
             return NULL;
         }
@@ -355,7 +353,7 @@ RwStream *func_00390600(RwStream *stream, const RpWorldSector *sector)
 
 /* _rpGeometryNativeRead: a geometry's instanced meshes from the stream, one heap resource entry each, their DMA
    chains' ref tags made to point into the data again (0x390330) */
-RpGeometry *func_00390330(RwStream *stream, RpGeometry *geometry)
+RpGeometry *_rpGeometryNativeRead(RwStream *stream, RpGeometry *geometry)
 {
     RwUInt32 version;
     RwUInt32 platform;
@@ -471,7 +469,7 @@ RpGeometry *func_00390330(RwStream *stream, RpGeometry *geometry)
 
 /* _rpWorldSectorNativeRead: as the geometry's, for a world sector (0x3909c0). It looks up the sector's world first
    and doesn't use it */
-RpWorldSector *func_003909C0(RwStream *stream, RpWorldSector *sector)
+RpWorldSector *_rpWorldSectorNativeRead(RwStream *stream, RpWorldSector *sector)
 {
     RwUInt32 version;
     RwUInt32 platform;
@@ -588,7 +586,7 @@ RpWorldSector *func_003909C0(RwStream *stream, RpWorldSector *sector)
 
 /* _rpGeometryNativeSize: the native data chunk's size, a 16-byte header and each mesh's data after its size and
    alignment words (0x390c98) */
-RwInt32 func_00390C98(const RpGeometry *geometry)
+RwInt32 _rpGeometryNativeSize(const RpGeometry *geometry)
 {
     RwInt32 size = 0;
 
@@ -609,9 +607,9 @@ RwInt32 func_00390C98(const RpGeometry *geometry)
     return size;
 }
 
-/* Frees a geometry's instanced meshes, its mesh cache resized for its mesh header first (0x390df0; real name
-   unknown) */
-RwBool func_00390DF0(RpGeometry *geometry)
+/* Frees a geometry's instanced meshes, its mesh cache resized for its mesh header first (0x390df0; name
+   invented) */
+RwBool _rpGeometryFreeInstanceData(RpGeometry *geometry)
 {
     RwMeshCache *meshCache;
     RwUInt32 numMeshes;
@@ -631,7 +629,7 @@ RwBool func_00390DF0(RpGeometry *geometry)
 }
 
 /* _rpWorldSectorNativeSize: as the geometry's, for a sector of a native world (0x390f58) */
-RwInt32 func_00390F58(const RpWorldSector *sector)
+RwInt32 _rpWorldSectorNativeSize(const RpWorldSector *sector)
 {
     RwInt32 size = 0;
 
@@ -652,8 +650,8 @@ RwInt32 func_00390F58(const RpWorldSector *sector)
     return size;
 }
 
-/* Frees a world sector's instanced meshes (0x3910d8; real name unknown) */
-RwBool func_003910D8(RpWorldSector *sector)
+/* Frees a world sector's instanced meshes (0x3910d8; name invented) */
+RwBool _rpWorldSectorFreeInstanceData(RpWorldSector *sector)
 {
     RwMeshCache *meshCache;
     RwUInt32 numMeshes;
@@ -672,13 +670,13 @@ RwBool func_003910D8(RpWorldSector *sector)
     return TRUE;
 }
 
-/* Gives an object a new, empty mesh cache for this many meshes, freeing the one it had (0x38fd98; real name unknown).
+/* Gives an object a new, empty mesh cache for this many meshes, freeing the one it had (0x38fd98; name invented).
    Its callers in this file call it (0x390e44), so it's defined after them */
-RwMeshCache **func_0038FD98(RwMeshCache **meshCacheRef, RwUInt32 numMeshes)
+RwMeshCache **_rwMeshCacheReset(RwMeshCache **meshCacheRef, RwUInt32 numMeshes)
 {
     if (*meshCacheRef != NULL)
     {
-        func_0038FEB8(*meshCacheRef);
+        _rwMeshCacheDestroy(*meshCacheRef);
         *meshCacheRef = NULL;
     }
 

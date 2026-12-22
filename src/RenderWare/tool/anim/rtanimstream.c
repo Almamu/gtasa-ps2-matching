@@ -4,8 +4,8 @@ extern RtAnimAnimation *RtAnimAnimationStreamRead(RwStream *stream);
 RwBool RtAnimAnimationStreamWrite(const RtAnimAnimation *animation, RwStream *stream);
 RwInt32 RtAnimAnimationStreamGetSize(const RtAnimAnimation *animation);
 
-extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 size, RwUInt32 version, RwUInt32 build);
-extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *values, RwUInt32 size);
+extern RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 type, RwUInt32 size, RwUInt32 version, RwUInt32 build);
+extern RwStream *RwStreamWriteInt32(RwStream *stream, const RwInt32 *values, RwUInt32 size);
 
 enum
 {
@@ -58,25 +58,25 @@ RwBool RtAnimAnimationStreamWrite(const RtAnimAnimation *animation, RwStream *st
 {
     RwInt32 streamVersion = rtANIMSTREAMCURRENTVERSION;
 
-    func_00332E50(stream, rwID_ANIMANIMATION, RtAnimAnimationStreamGetSize(animation),
+    _rwStreamWriteVersionedChunkHeader(stream, rwID_ANIMANIMATION, RtAnimAnimationStreamGetSize(animation),
                  rwLIBRARYCURRENTVERSION, rwLIBRARYCURRENTBUILD);
 
-    if (!func_00332F40(stream, &streamVersion, sizeof(RwInt32)))
+    if (!RwStreamWriteInt32(stream, &streamVersion, sizeof(RwInt32)))
     {
         return FALSE;
     }
 
-    if (!func_00332F40(stream, &animation->interpInfo->typeID, sizeof(RwInt32)))
+    if (!RwStreamWriteInt32(stream, &animation->interpInfo->typeID, sizeof(RwInt32)))
     {
         return FALSE;
     }
 
-    if (!func_00332F40(stream, &animation->numFrames, sizeof(RwInt32)))
+    if (!RwStreamWriteInt32(stream, &animation->numFrames, sizeof(RwInt32)))
     {
         return FALSE;
     }
 
-    if (!func_00332F40(stream, &animation->flags, sizeof(RwInt32)))
+    if (!RwStreamWriteInt32(stream, &animation->flags, sizeof(RwInt32)))
     {
         return FALSE;
     }

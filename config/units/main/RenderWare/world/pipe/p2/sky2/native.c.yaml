@@ -2,23 +2,23 @@ src: src/RenderWare/world/pipe/p2/sky2/native.c
 compiler: ee-gcc2.95.3-136
 flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
-- func_0038FD98
-- func_0038FEB8
-- func_0038FF78
-- func_00390330
-- func_00390600
-- func_003909C0
-- func_00390C98
-- func_00390DF0
-- func_00390F58
-- func_003910D8
+- _rwMeshCacheReset
+- _rwMeshCacheDestroy
+- _rpGeometryNativeWrite
+- _rpGeometryNativeRead
+- _rpWorldSectorNativeWrite
+- _rpWorldSectorNativeRead
+- _rpGeometryNativeSize
+- _rpGeometryFreeInstanceData
+- _rpWorldSectorNativeSize
+- _rpWorldSectorFreeInstanceData
 constants:
-  D_00667BC8: 0x00667BC8
-  D_00667BCC: 0x00667BCC
-  func_0038FF78+0x25c: 0x0064F880
-  func_0038FF78+0x304: 0x0064F8A0
-  func_00390330+0x21c: 0x0064F8C0
-  func_00390600+0x264: 0x0064F8E0
-  func_00390600+0x30c: 0x0064F900
-  func_003909C0+0x224: 0x0064F920
+  geometryNativePlatformID: 0x00667BC8
+  worldSectorNativePlatformID: 0x00667BCC
+  _rpGeometryNativeWrite+0x25c: 0x0064F880
+  _rpGeometryNativeWrite+0x304: 0x0064F8A0
+  _rpGeometryNativeRead+0x21c: 0x0064F8C0
+  _rpWorldSectorNativeWrite+0x264: 0x0064F8E0
+  _rpWorldSectorNativeWrite+0x30c: 0x0064F900
+  _rpWorldSectorNativeRead+0x224: 0x0064F920
   rcsid: 0x0064F830

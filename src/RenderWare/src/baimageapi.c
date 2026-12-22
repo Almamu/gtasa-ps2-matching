@@ -51,14 +51,14 @@ extern RwImage *RwImageFreePixels(RwImage *image);
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID);
 extern const RwPluginRegistry *_rwPluginRegistryInitObject(const RwPluginRegistry *registry, void *object);
 extern const RwPluginRegistry *_rwPluginRegistryDeInitObject(const RwPluginRegistry *registry, void *object);
-extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+extern RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 
 #define RWIMAGEGLOBAL(var) (RWPLUGINOFFSET(rwImageGlobals, RwEngineInstance, imageModule.globalsOffset)->var)
 #define rwstrncpy(dst, src, count) RWSRCGLOBAL(stringFuncs).vecStrncpy(dst, src, count)
 #define rwstrlwr(str) RWSRCGLOBAL(stringFuncs).vecStrLwr(str)
 #define rwstrupr(str) RWSRCGLOBAL(stringFuncs).vecStrUpr(str)
 #define RwStreamWriteChunkHeader(stream, type, size) \
-    func_00332E50(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
+    _rwStreamWriteVersionedChunkHeader(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
 RwBool RwImageRegisterImageFormat(const RwChar *extension, RwImageCallBackRead imageRead,
                                   RwImageCallBackWrite imageWrite)
 {
@@ -440,8 +440,8 @@ enum
     { \
         RegistryError error; \
         error.pluginID = rwID_COREPLUGIN; \
-        error.errorCode = func_003331D8 args; \
-        func_003332A0(&error); \
+        error.errorCode = _rwerror args; \
+        RwErrorSet(&error); \
     } while (0)
 
 RwImage *RwImageWrite(RwImage *image, const RwChar *imageName)

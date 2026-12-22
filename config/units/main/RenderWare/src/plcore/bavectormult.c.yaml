@@ -4,5 +4,5 @@ flags: -O3 -funroll-loops -freduce-all-givs
 matched:
 - VectorMultPoint
 - VectorMultVector
-- func_00339318
-- func_003395C8
+- VectorMultPoints
+- VectorMultVectors

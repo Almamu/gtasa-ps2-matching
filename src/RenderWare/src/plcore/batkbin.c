@@ -52,8 +52,8 @@ enum
     rwPLUGINCHUNKBUILD = 0xFFFF
 };
 
-extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
-extern RwBool func_00333080(RwStream *stream, RwUInt32 *type, RwUInt32 *length, RwUInt32 *version, RwUInt32 *build);
+extern RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+extern RwBool _rwStreamReadChunkHeader(RwStream *stream, RwUInt32 *type, RwUInt32 *length, RwUInt32 *version, RwUInt32 *build);
 
 static inline RwInt32 GetPluginDataSize(const RwPluginRegistry *registry, const void *object)
 {
@@ -81,7 +81,7 @@ const RwPluginRegistry *_rwPluginRegistryWriteDataChunks(const RwPluginRegistry 
 {
     RwInt32 total = GetPluginDataSize(registry, object);
     RwPluginRegEntry *entry;
-    if (!func_00332E50(stream, rwID_EXTENSION, total, rwPLUGINCHUNKVERSION, rwPLUGINCHUNKBUILD))
+    if (!_rwStreamWriteVersionedChunkHeader(stream, rwID_EXTENSION, total, rwPLUGINCHUNKVERSION, rwPLUGINCHUNKBUILD))
         return NULL;
 
     for (entry = registry->firstRegEntry; entry; entry = entry->nextRegEntry)
@@ -91,7 +91,7 @@ const RwPluginRegistry *_rwPluginRegistryWriteDataChunks(const RwPluginRegistry 
             RwInt32 length = entry->getSizeCB(object, entry->offset, entry->size);
             if (length > 0)
             {
-                if (!func_00332E50(stream, entry->pluginID, length, rwPLUGINCHUNKVERSION, rwPLUGINCHUNKBUILD))
+                if (!_rwStreamWriteVersionedChunkHeader(stream, entry->pluginID, length, rwPLUGINCHUNKVERSION, rwPLUGINCHUNKBUILD))
                     return NULL;
                 if (!entry->writeCB(stream, length, object, entry->offset, entry->size))
                     return NULL;
@@ -110,7 +110,7 @@ const RwPluginRegistry *_rwPluginRegistrySkipDataChunks(const RwPluginRegistry *
 
     while (remaining)
     {
-        if (!func_00333080(stream, NULL, &length, NULL, NULL))
+        if (!_rwStreamReadChunkHeader(stream, NULL, &length, NULL, NULL))
             return NULL;
         if (!RwStreamSkip(stream, length))
             return NULL;
@@ -152,7 +152,7 @@ const RwPluginRegistry *_rwPluginRegistryReadDataChunks(const RwPluginRegistry *
             {
                 RwUInt32 readType, readLength;
 
-                if (!func_00333080(stream, &readType, &readLength, NULL, NULL))
+                if (!_rwStreamReadChunkHeader(stream, &readType, &readLength, NULL, NULL))
                 {
                     return NULL;
                 }

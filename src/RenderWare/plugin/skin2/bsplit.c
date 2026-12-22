@@ -75,13 +75,13 @@ RwStream *_rpSkinSplitDataStreamWrite(RwStream *stream, const RpSkin *skin)
 
     skinSplitData = &skin->skinSplitData;
 
-    if (!func_00332F40(stream, (const RwInt32 *)&skinSplitData->boneLimit, sizeof(RwInt32)))
+    if (!RwStreamWriteInt32(stream, (const RwInt32 *)&skinSplitData->boneLimit, sizeof(RwInt32)))
         return NULL;
 
-    if (!func_00332F40(stream, (const RwInt32 *)&skinSplitData->numMeshes, sizeof(RwInt32)))
+    if (!RwStreamWriteInt32(stream, (const RwInt32 *)&skinSplitData->numMeshes, sizeof(RwInt32)))
         return NULL;
 
-    if (!func_00332F40(stream, (const RwInt32 *)&skinSplitData->numRLE, sizeof(RwInt32)))
+    if (!RwStreamWriteInt32(stream, (const RwInt32 *)&skinSplitData->numRLE, sizeof(RwInt32)))
         return NULL;
 
     if (skin->skinSplitData.numMeshes != 0)

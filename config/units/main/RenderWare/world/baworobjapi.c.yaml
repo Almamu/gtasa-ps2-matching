@@ -2,16 +2,16 @@ src: src/RenderWare/world/baworobjapi.c
 compiler: ee-gcc2.95.3-136
 flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables -fno-common
 matched:
-- D_00667BA0
-- D_00667BA4
-- D_00667BA8
-- D_00667BAC
-- D_00667BB0
-- D_00667BB4
-- D_00667BB8
-- D_00667BBC
-- D_0082A9F0
-- D_0082AA18
+- cameraExtOffset
+- atomicExtOffset
+- clumpExtOffset
+- lightExtOffset
+- _rpTieFreeListBlockSize
+- _rpTieFreeListPreallocBlocks
+- _rpLightTieFreeListBlockSize
+- _rpLightTieFreeListPreallocBlocks
+- _rpTieFreeList
+- _rpLightTieFreeList
 - RpAtomicForAllWorldSectors
 - RpAtomicGetWorld
 - RpClumpGetWorld

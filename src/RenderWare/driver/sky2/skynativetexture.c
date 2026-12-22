@@ -6,11 +6,9 @@
 // The SDK Sky reader calls _rwStringStreamFindAndRead here (0x00357B08).
 extern RwChar *_rwStringStreamFindAndRead(RwChar *string, RwStream *stream);
 extern RwRaster *readTEXFromStream(RwStream *stream, RwUInt32 length);
-extern RwInt32 func_003331D8(RwInt32 code, ...);
-extern RwError *func_003332A0(RwError *error);
+extern RwInt32 _rwerror(RwInt32 code, ...);
+extern RwError *RwErrorSet(RwError *error);
 
-#define _rwerror func_003331D8
-#define RwErrorSet func_003332A0
 
 struct SkyNativeTextureReadHeader
 {
@@ -71,8 +69,8 @@ RwBool SkyNativeTextureRead(void *streamIn, void *textureOut, RwInt32 unused)
         {
             RwError error;
             error.pluginID = rwID_COREPLUGIN;
-            error.errorCode = func_003331D8(E_RW_BADVERSION);
-            func_003332A0(&error);
+            error.errorCode = _rwerror(E_RW_BADVERSION);
+            RwErrorSet(&error);
             return FALSE;
         }
 
@@ -279,8 +277,8 @@ RwRaster *readTEXFromStream(RwStream *stream, RwUInt32 unused)
     }
 }
 
-extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
-extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *data, RwUInt32 numBytes);
+extern RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+extern RwStream *RwStreamWriteInt32(RwStream *stream, const RwInt32 *data, RwUInt32 numBytes);
 
 /* The DMA packets a raster's originalPixels points to: the first word is the mip level count; each level's packet holds
  * its pixels' address in its second word */
@@ -328,11 +326,11 @@ RwRaster *writeTEXToStream(RwStream *stream, RwRaster *raster, RwUInt32 size)
     header.nTexCacheSize = ext->nTexCacheSize;
     header.mipmapKL = ext->mipmapKL;
 
-    if (!func_00332E50(stream, rwID_STRUCT, sizeof(header), rwLIBRARYCURRENTVERSION, 0xFFFF))
+    if (!_rwStreamWriteVersionedChunkHeader(stream, rwID_STRUCT, sizeof(header), rwLIBRARYCURRENTVERSION, 0xFFFF))
         return NULL;
-    if (!func_00332F40(stream, (RwInt32 *)&header, sizeof(header)))
+    if (!RwStreamWriteInt32(stream, (RwInt32 *)&header, sizeof(header)))
         return NULL;
-    if (!func_00332E50(stream, rwID_STRUCT, dataSize, rwLIBRARYCURRENTVERSION, 0xFFFF))
+    if (!_rwStreamWriteVersionedChunkHeader(stream, rwID_STRUCT, dataSize, rwLIBRARYCURRENTVERSION, 0xFFFF))
         return NULL;
 
     if (header.version < 2)

@@ -2,14 +2,14 @@ src: src/RenderWare/world/pipe/p2/sky2/fastim3d.c
 compiler: ee-gcc2.95.3-136
 flags: -O3
 matched:
-- D_006012E0
-- func_0038DBC8
-- func_0038DD38
-- func_0038DDD8
-- func_0038DE00
-- func_0038DE48
-- func_0038DE60
+- nodePS2Im3DFastTransformCSL
+- _rpCreatePlatformIm3DPipelines
+- _rpDestroyPlatformIm3DPipelines
+- _rpIm3DGetPlatformRenderPipeline
+- _rpIm3DGetPlatformExtraPipeline
+- _rpIm3DGetPlatformTransformPipeline
+- PS2Im3DFastTransformNodeBody
 constants:
   _PS2Im3DFastTransform_csl: 0x006012C0
-  func_0038DBC8+0x7c: 0x0064F6D8
+  _rpCreatePlatformIm3DPipelines+0x7c: 0x0064F6D8
   rcsid: 0x0064F688

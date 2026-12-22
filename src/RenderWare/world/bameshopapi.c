@@ -136,7 +136,7 @@ enum
 };
 
 /* The mesh module's globals (bameshapi.c's): the tristrippers' strip free list at 0x4 */
-extern RwModuleInfo D_0066C3C0;
+extern RwModuleInfo meshModule;
 
 typedef struct rpMeshGlobals
 {
@@ -144,14 +144,14 @@ typedef struct rpMeshGlobals
     RwFreeList *triStripListEntryFreeList;
 } rpMeshGlobals;
 
-#define RPMESHGLOBAL(var) (RWPLUGINOFFSET(rpMeshGlobals, RwEngineInstance, D_0066C3C0.globalsOffset)->var)
+#define RPMESHGLOBAL(var) (RWPLUGINOFFSET(rpMeshGlobals, RwEngineInstance, meshModule.globalsOffset)->var)
 
 /* RenderWare's release free list macros: the engine's free list allocator */
 #define RwFreeListAlloc(_f, _h) (RWSRCGLOBAL(memoryAlloc)((_f), (_h)))
 #define RwFreeListFree(_f, _p) (RWSRCGLOBAL(memoryFree)((_f), (_p)))
 
-extern RwInt32 func_003331D8(RwInt32 code, ...);
-extern RwError *func_003332A0(RwError *error);
+extern RwInt32 _rwerror(RwInt32 code, ...);
+extern RwError *RwErrorSet(RwError *error);
 
 /* rpdbgerr.h's release RWERROR, with the world plugin's ID */
 #define RWERROR(ecode)                                                                                                 \
@@ -159,8 +159,8 @@ extern RwError *func_003332A0(RwError *error);
     {                                                                                                                  \
         RwError _rwErrorCode;                                                                                          \
         _rwErrorCode.pluginID = rwID_WORLDPLUGIN;                                                                      \
-        _rwErrorCode.errorCode = func_003331D8 ecode;                                                                  \
-        func_003332A0(&_rwErrorCode);                                                                                  \
+        _rwErrorCode.errorCode = _rwerror ecode;                                                                  \
+        RwErrorSet(&_rwErrorCode);                                                                                  \
     } while (0)
 
 /* Reorders a trilist mesh's triangles so that each run shares no vertex (0x37ff40; bameshop.c's

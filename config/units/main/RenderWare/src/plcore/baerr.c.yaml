@@ -6,5 +6,5 @@ matched:
 - _rwErrorClose
 - _rwErrorOpen
 - errorModule
-- func_003331D8
-- func_003332A0
+- _rwerror
+- RwErrorSet

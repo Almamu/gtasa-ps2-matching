@@ -20,8 +20,6 @@ extern RwInt32 _rwFrameFreeListPreallocBlocks;
 
 extern RwModuleInfo frameModule;
 
-extern void func_0033FF40(RwFrame *frame, RwFrame *root);
-
 static RwFrame *rwFrameCloneRecurse(RwFrame *oldFrame, RwFrame *newRoot)
 {
     RwFrame *newFrame;

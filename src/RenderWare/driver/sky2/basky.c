@@ -813,8 +813,8 @@ RwBool SkyRenderStateGet(RwRenderState state, void *value)
     return TRUE;
 }
 
-extern RwInt32 func_003331D8(RwInt32 code, ...); /* _rwerror */
-extern RwError *func_003332A0(RwError *error); /* RwErrorSet */
+extern RwInt32 _rwerror(RwInt32 code, ...); /* _rwerror */
+extern RwError *RwErrorSet(RwError *error); /* RwErrorSet */
 
 /* RWERROR with the core plugin's ID (name invented) */
 #define SKYRWERROR(ecode)                                                                                              \
@@ -823,8 +823,8 @@ extern RwError *func_003332A0(RwError *error); /* RwErrorSet */
         RwError error;                                                                                                 \
                                                                                                                        \
         error.pluginID = 1;                                                                                            \
-        error.errorCode = func_003331D8(ecode);                                                                        \
-        func_003332A0(&error);                                                                                         \
+        error.errorCode = _rwerror(ecode);                                                                        \
+        RwErrorSet(&error);                                                                                         \
     }                                                                                                                  \
     MACRO_STOP
 
@@ -2080,8 +2080,8 @@ extern void skyCreateRasterUploadChains(RwRaster *raster);
         RwError error;                                                                                                 \
                                                                                                                        \
         error.pluginID = 1;                                                                                            \
-        error.errorCode = func_003331D8(ecode, arg);                                                                   \
-        func_003332A0(&error);                                                                                         \
+        error.errorCode = _rwerror(ecode, arg);                                                                   \
+        RwErrorSet(&error);                                                                                         \
     }                                                                                                                  \
     MACRO_STOP
 

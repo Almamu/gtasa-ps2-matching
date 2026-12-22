@@ -30,7 +30,7 @@ matched:
 - _rpGeometryClose
 - _rpGeometryGetTKListFirstRegEntry
 - _rpGeometryOpen
-- func_0037C9A8
+- RpGeometryForAllMeshes
 - geometryTKList
 constants:
   RpMorphTargetCalcBoundingSphere+0x108: 0x006632B4

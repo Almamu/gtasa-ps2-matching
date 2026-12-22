@@ -2,37 +2,37 @@ src: src/RenderWare/world/pipe/p2/sky2/matinstance.c
 compiler: ee-gcc2.95.3-136
 flags: -O3 -funroll-loops -fstrict-aliasing -freduce-all-givs -fmove-all-movables
 matched:
-- func_0038DEB8
-- func_0038E018
-- func_0038E0E8
-- func_0038E1F8
-- func_0038E300
-- func_0038E328
-- func_0038E388
-- func_0038E448
-- func_0038E4C8
-- func_0038E4F0
-- func_0038E540
-- func_0038E5F0
-- func_0038E648
-- func_0038E6C0
-- func_0038E710
-- func_0038EED8
-- func_0038F518
-- func_0038FCD8
-- func_0038FD30
+- RpMeshPS2AllSyncTextureUpload
+- RpMeshPS2AllGIFTagUpload
+- RpMeshPS2AllClipInfoUpload
+- RpMeshPS2AllTextureStateUpload
+- RpMeshPS2AllAsyncTextureUpload
+- RpMeshPS2AllStartVIFUploads
+- RpMeshPS2AllMatColUpload
+- RpMeshPS2AllSurfPropsUpload
+- RpMeshPS2AllVU1CodeIndexSetup
+- RpMeshPS2AllVU1CodeUpload
+- RpMeshPS2AllEndVIFUploads
+- _rpMeshPS2AllTex1FilterSetup
+- _rpMeshPS2AllMatColourUpload
+- _rpMeshPS2AllSurfacePropertiesUpload
+- _rxPS2AllMatSetupVULayout
+- _rpMeshPS2AllInstanceLayout
+- _rpMeshPS2AllBuildInstanceDMA
+- RpMeshPS2AllTestNumVerts
+- RpMeshPS2AllTestMeshID
 constants:
-  func_0038E648+0x4: 0x006632FC
-  func_0038E6C0+0x4: 0x00663300
-  func_0038E710+0x388: 0x0064F740
-  func_0038E710+0x4a0: 0x0064F760
-  func_0038E710+0x5a8: 0x0064F780
-  func_0038E710+0x6d8: 0x0064F7B0
-  func_0038EED8+0x340: 0x0064F7E0
-  func_0038F518+0x36c: 0x0064F800
+  _rpMeshPS2AllMatColourUpload+0x4: 0x006632FC
+  _rpMeshPS2AllSurfacePropertiesUpload+0x4: 0x00663300
+  _rxPS2AllMatSetupVULayout+0x388: 0x0064F740
+  _rxPS2AllMatSetupVULayout+0x4a0: 0x0064F760
+  _rxPS2AllMatSetupVULayout+0x5a8: 0x0064F780
+  _rxPS2AllMatSetupVULayout+0x6d8: 0x0064F7B0
+  _rpMeshPS2AllInstanceLayout+0x340: 0x0064F7E0
+  _rpMeshPS2AllBuildInstanceDMA+0x36c: 0x0064F800
   rcsid: 0x0064F6F0
 shared:
-  func_0038E388+0x38: 0x0066320C
-  func_0038E388+0x48: 0x006632FC
-  func_0038E388+0x74: 0x006632FC
-  func_0038E448+0x34: 0x00663300
+  RpMeshPS2AllMatColUpload+0x38: 0x0066320C
+  RpMeshPS2AllMatColUpload+0x48: 0x006632FC
+  RpMeshPS2AllMatColUpload+0x74: 0x006632FC
+  RpMeshPS2AllSurfPropsUpload+0x34: 0x00663300

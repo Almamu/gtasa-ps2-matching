@@ -17,10 +17,8 @@ enum
 
 #define E_RW_NOMEM 0x80000013
 
-extern RwInt32 func_003331D8(RwInt32 code, ...);
-extern RwError *func_003332A0(RwError *error);
-#define _rwerror func_003331D8
-#define RwErrorSet func_003332A0
+extern RwInt32 _rwerror(RwInt32 code, ...);
+extern RwError *RwErrorSet(RwError *error);
 
 /* RenderWare's release RWERROR, with this toolkit's plugin ID */
 #define RWERROR(ecode) \

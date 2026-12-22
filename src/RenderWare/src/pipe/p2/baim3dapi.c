@@ -101,8 +101,8 @@ RxPipeline *RwIm3DGetRenderPipeline(RwPrimitiveType primType)
     {
         RegistryError error;
         error.pluginID = rwID_COREPLUGIN;
-        error.errorCode = func_003331D8(E_RX_INVALIDPRIMTYPE, primType);
-        func_003332A0(&error);
+        error.errorCode = _rwerror(E_RX_INVALIDPRIMTYPE, primType);
+        RwErrorSet(&error);
         break;
     }
     }
@@ -154,8 +154,8 @@ void *RwIm3DTransform(RwIm3DVertex *pVerts, RwUInt32 numVerts, RwMatrix *ltm, Rw
     {
         RegistryError error;
         error.pluginID = rwID_COREPLUGIN;
-        error.errorCode = func_003331D8(E_RX_TOOMANYVERTS);
-        func_003332A0(&error);
+        error.errorCode = _rwerror(E_RX_TOOMANYVERTS);
+        RwErrorSet(&error);
     }
     else
     {

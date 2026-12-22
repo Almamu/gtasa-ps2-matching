@@ -816,10 +816,10 @@ last pass left before the branch.
 - Ties go, in order, to: (sched1 only) the insn that **frees more registers**, counting the registers it sets (a
   store counts one too: its pattern is a SET) minus those that die in it (`p + 8` whose p dies there beats `p + 0x78`
   whose p lives on, and a store whose value dies beats both: badma.c's func_0034DF88, 0x0034E0C8; of three stores
-  through one address the last in the source, where the address dies, goes first: matinstance.c's func_0038EED8
+  through one address the last in the source, where the address dies, goes first: matinstance.c's _rpMeshPS2AllInstanceLayout
   writes the reverse after the vertex counts to get the game's reverse, count, morph count, 0x0038F3D0; an add into a
   new variable, `sum = base + term`, frees both its inputs where `sum += term` frees one, which is how
-  matinstance.c's func_0038E710 issues its RGBA term's add ahead of a shift, 0x0038E998); the insn independent of the last one scheduled or dependent on it at a
+  matinstance.c's _rxPS2AllMatSetupVULayout issues its RGBA term's add ahead of a shift, 0x0038E998); the insn independent of the last one scheduled or dependent on it at a
   cost of 1 (an ALU op's result, any anti or output dependence), before one data dependent on a slower one (a load's
   result); the insn **more later insns depend on**;
   then the **earlier insn in the pass's input order** (its luid; haifa-sched.c's rank_for_schedule). For sched1 that
@@ -853,7 +853,7 @@ last pass left before the branch.
 - A division's divide-by-zero check (`beql $x,$zero; break 7`) is left out when sched1 made its trap anti-dependent on
   an earlier trap in the block (mips.md's div_trap output looks for that LOG_LINK). A loop note between two divisions
   makes the note's insn the last flush point instead, and the second check gets printed. So where the game checks only
-  the first of two divisions in a block, no statement macro sits between them (matinstance.c's func_0038E710: a
+  the first of two divisions in a block, no statement macro sits between them (matinstance.c's _rxPS2AllMatSetupVULayout: a
   `do { } while (0)` around the morph sum's last term gives the game's registers but adds the check at 0x0038E9B4).
 - Each division's trap_if survives cse even when cse merges the division itself, and sched1 treats a trap_if as a
   memory barrier: it waits for every earlier store, and every later load or store waits for it. So a division the
@@ -932,7 +932,7 @@ last pass left before the branch.
   loops' colour channels end up in `$t5`-`$s1`).
 - An `asm`'s operands are numbered as recog does: its outputs in order, then its inputs. Operand 0 is tied to an
   input that must match it (`"0"`) when there is one, else to the first input that dies there (skinsky2.c's
-  func_003C2ED8: the `ppacw` asm's quadword output takes its `"0"` input's `$v1`).
+  _rpSkinPS2AllObjectSetupCallBack: the `ppacw` asm's quadword output takes its `"0"` input's `$v1`).
 - With exactly two or three quantities in a block, block_alloc doesn't qsort: it swaps slots by hand but compares
   quantities 0, 1 and 2 by number, not the ones in those slots (`qty_compare (0, 1)`, then `(1, 2)`, then `(0, 1)`
   again). So three quantities come out in an order that isn't by priority: badma.c's func_0034F9F0 colours the
@@ -974,7 +974,7 @@ preferences, then the dispositions):
 - The allocation order (allocno_compare) covers every pseudo, the ones local-alloc already placed too: their
   priorities come from the `.lreg`'s refs and lengths like the others', and regs_someone_prefers counts their
   preferences, so a register a local lower-priority neighbour prefers is skipped in the first pass (matinstance.c's
-  func_0038E710: two of its variables take `$a2`, not the `$a1` the plain search gives, because a local neighbour
+  _rxPS2AllMatSetupVULayout: two of its variables take `$a2`, not the `$a1` the plain search gives, because a local neighbour
   prefers `$a1`).
 - One variable reused for two values is one pseudo with both values' refs and both lives: ps2allatomic.c's
   func_00392DF0 has the interpolation's end morph target in a variable of its own, as one variable for both targets
@@ -1035,7 +1035,7 @@ time, only the values that move it within six places of the priority order) as l
 game has them. A pseudo the search can't fix needs something other than its priority: a conflict, a preference or a
 different instruction order. Worked examples: basky.c's _rwSkyRasterLock (the pixels pointer that loop.c keeps in a
 register needed 10 refs for its `$a2`: two statements for the mip level's size and header, 0x00356FE8) and
-matinstance.c's func_0038E710 (`--refs 225=6`: the morph tag sum's RGBA term needs 10 refs for its quantity to be
+matinstance.c's _rxPS2AllMatSetupVULayout (`--refs 225=6`: the morph tag sum's RGBA term needs 10 refs for its quantity to be
 coloured before batchSize * 3's).
 
 **Replaying the scheduler.** `tools/gccsim/sched.py` compiles a function's unit with `-dN -dS -dR -dg
@@ -1141,7 +1141,7 @@ the 8-bit arm's palette, that loop's hoisted skyCurRas, the 4-bit arm's palette,
   (so is an int's negative constant stored in an unsigned variable: ps2allatomic.c's func_00392248). The other way
   round, a literal on the second term goes onto the first (fold-const.c's `associate:`, split_tree on the second
   operand): `a - 1 + b` is computed as `a + (b - 1)` and `a + (b - 1)` as `(a - 1) + b`, so the round-up division
-  `(n - r + (size - r - 1)) / (size - r)` subtracts the one from the vertices (matinstance.c's func_0038EED8,
+  `(n - r + (size - r - 1)) / (size - r)` subtracts the one from the vertices (matinstance.c's _rpMeshPS2AllInstanceLayout,
   0x0038EF4C). A multiplication's literal moves the same way (`a * (b * 2)` is `(a * 2) * b`); a shift doesn't
   (`a * (b << 1)`, 0x0038F1D0).
 - The same association makes the field order of an OR-built register word visible in the code: the SCE_GS_SET_*

@@ -306,7 +306,7 @@ RwBool DefaultAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix)
 }
 
 void SetSkinnedAtomicClipMode(RpAtomic *atomic, RwInt32 *clipMode);
-extern "C" const RwMatrix *func_003C2228(RpAtomic *atomic, RpSkin *skin);
+extern "C" const RwMatrix *_rpSkinPrepareAtomicMatrix(RpAtomic *atomic, RpSkin *skin);
 extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
 extern RwUInt128 *D_0066C270;
 
@@ -408,7 +408,7 @@ RwBool DefaultSkinAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix
     SetupSkinnedAtomicLighting(pData);
 
     // the bones' matrices: STCYCL 4/4 and an UNPACK V4-32 of them to VU1 memory (0x2BC)
-    const RwMatrix *matrices = func_003C2228(atomic, skin);
+    const RwMatrix *matrices = _rpSkinPrepareAtomicMatrix(atomic, skin);
     RwUInt32 numQW = numBones * 4;
     func_0034E968(0, numQW + 2);
     RwUInt128 *pDma = D_0066C270;
@@ -483,9 +483,9 @@ struct PS2AllResEntryHeader
 extern "C" void func_0034FA68(PS2AllResEntryHeader *header);
 extern "C" void skyTexCachePrefetchRaster(RwRaster *raster);
 extern "C" RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
-extern "C" void func_0038E5F0(RwTextureFilterMode mode);
-extern "C" void func_0038E648(const RwRGBA *colour, RwReal scale);
-extern "C" void func_0038E6C0(const RwSurfaceProperties *surfProps, RwReal extra);
+extern "C" void _rpMeshPS2AllTex1FilterSetup(RwTextureFilterMode mode);
+extern "C" void _rpMeshPS2AllMatColourUpload(const RwRGBA *colour, RwReal scale);
+extern "C" void _rpMeshPS2AllSurfacePropertiesUpload(const RwSurfaceProperties *surfProps, RwReal extra);
 extern RwRaster *D_0066C310;
 extern RwBool D_0066C318;
 extern RwInt32 D_0066C31C;
@@ -579,7 +579,7 @@ colourDone:
         D_0066C310 = pRaster;
         if (pTexture)
         {
-            func_0038E5F0(RwTextureGetFilterMode(pTexture));
+            _rpMeshPS2AllTex1FilterSetup(RwTextureGetFilterMode(pTexture));
             skyClamp_1 = 0;
             if (RwTextureGetAddressingU(pTexture) == rwTEXTUREADDRESSCLAMP)
                 skyClamp_1 |= 1;
@@ -639,7 +639,7 @@ colourDone:
         colScale = 128.1f / (255.0f * 255.0f);
     else
         colScale = 1.0f / 255.0f;
-    func_0038E648(&pData->matCol, colScale);
+    _rpMeshPS2AllMatColourUpload(&pData->matCol, colScale);
 
     // the surface properties
     {
@@ -648,7 +648,7 @@ colourDone:
         MAKE128(ltmp, tmp, 0L);
         ADD_TO_PKT(ltmp);
     }
-    func_0038E6C0(pData->surfProps, pData->spExtra);
+    _rpMeshPS2AllSurfacePropertiesUpload(pData->surfProps, pData->spExtra);
 
     // the clipping information
     {

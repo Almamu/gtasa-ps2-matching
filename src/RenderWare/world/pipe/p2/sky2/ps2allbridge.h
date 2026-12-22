@@ -125,7 +125,7 @@ extern RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
     }                                                                                                                   \
     MACRO_STOP
 
-/* The texture filter mode's TEX1_1 bits (matinstance.c's func_0038E5F0, the game's bridges call it), static here so
+/* The texture filter mode's TEX1_1 bits (matinstance.c's _rpMeshPS2AllTex1FilterSetup, the game's bridges call it), static here so
  * the units that use RpMeshPS2AllSyncTextureUploadMacro inline it */
 static void SkyTex1FilterSetup(RwTextureFilterMode filtering)
 {

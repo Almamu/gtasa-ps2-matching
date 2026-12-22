@@ -505,7 +505,7 @@ enum RxPS2ClusterType
 #define CL_V2_16 0x65000000
 #define CL_V4_16 0x6D000000
 
-extern RwBool func_0038E710(SkyMaterialNodeData *data);
+extern RwBool _rxPS2AllMatSetupVULayout(SkyMaterialNodeData *data);
 
 /* PS2AllMatProcessInitData (its error messages name it): takes the clusters, batch sizes and primitive types the
  * node's init data (RxPipelineNodePS2AllMatGenerateCluster and the batch size setters) asked for. The errors are
@@ -697,7 +697,7 @@ RwBool PS2AllMatProcessInitData(RxPipelineNode *self)
     if (!initData || !numClusters)
         return FALSE;
 
-    return func_0038E710(data);
+    return _rxPS2AllMatSetupVULayout(data);
 }
 
 /* RxPipelineNodePS2AllMatGenerateCluster: has the node instance a cluster of the given type. */
@@ -804,7 +804,7 @@ extern RwInt32 meshCacheGeometryOffset;
 extern RwInt32 D_0066C3EC;
 extern RwInt32 D_0066C30C;
 extern RwUInt8 skyTransType;
-extern RwMeshCache **func_0038FD98(RwMeshCache **meshCache, RwUInt32 numMeshes);
+extern RwMeshCache **_rwMeshCacheReset(RwMeshCache **meshCache, RwUInt32 numMeshes);
 extern const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic);
 extern RwResEntry *RwResourcesAllocateResEntry(void *owner, RwResEntry **ownerRef, RwInt32 size,
                                                RwResEntryDestroyNotify destroyNotify);
@@ -824,7 +824,7 @@ typedef enum SkyFrustumTestResult
     ((*RWPLUGINOFFSET(RwMeshCache *, _object, _offset) &&                                          \
       (*RWPLUGINOFFSET(RwMeshCache *, _object, _offset))->lengthOfMeshesArray == (_numMeshes))     \
          ? RWPLUGINOFFSET(RwMeshCache *, _object, _offset)                                         \
-         : func_0038FD98(RWPLUGINOFFSET(RwMeshCache *, _object, _offset), (_numMeshes)))
+         : _rwMeshCacheReset(RWPLUGINOFFSET(RwMeshCache *, _object, _offset), (_numMeshes)))
 
 /* The atomic helpers are macros in RenderWare's header, each a do { } while (0) block; these are their function
  * forms. */
@@ -1531,7 +1531,7 @@ RpMaterial D_00601390 = {NULL, {255, 255, 255, 254}, NULL, {1.0f, 1.0f, 1.0f}, 1
 RwMeshCache D_00667BE8 = {1, {NULL}};
 RwUInt32 D_00667BF0 = 0;
 RwUInt32 D_00667BF4 = 0;
-extern RwInt32 D_0066C3C0;
+extern RwInt32 meshModule;
 
 #define SkyIm3DPS2AllGetMeshHeaderMeshCacheMacro(_stash, _p2apd)                                   \
     do                                                                                             \
@@ -1542,7 +1542,7 @@ extern RwInt32 D_0066C3C0;
         (_p2apd)->meshHeader = &D_00601370.header;                                                 \
         D_00601370.header.totalIndicesInMesh = (_stash)->numIndices;                               \
         D_00601370.header.firstMeshOffset = 0;                                                     \
-        D_00601370.header.flags = RWPLUGINOFFSET(SkyIm3DGlobals, RwEngineInstance, D_0066C3C0)     \
+        D_00601370.header.flags = RWPLUGINOFFSET(SkyIm3DGlobals, RwEngineInstance, meshModule)     \
                                       ->primTypeToMeshFlags[(RwUInt8)(_stash)->primType];          \
         if (!(_stash)->indices)                                                                    \
             D_00601370.header.flags |= rpMESHHEADERUNINDEXED;                                      \

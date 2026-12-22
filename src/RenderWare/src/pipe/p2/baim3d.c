@@ -19,8 +19,8 @@ enum
     { \
         RegistryError error; \
         error.pluginID = rwID_COREPLUGIN; \
-        error.errorCode = func_003331D8 args; \
-        func_003332A0(&error); \
+        error.errorCode = _rwerror args; \
+        RwErrorSet(&error); \
     } while (0)
 
 /* The file's RCS id, which the exe holds with these bytes */

@@ -29,8 +29,8 @@ extern RwBool RtAnimInterpolatorSetCurrentTime(RtAnimInterpolator *animI, RwReal
 extern RwBool RtAnimInterpolatorAddAnimTime(RtAnimInterpolator *animI, RwReal time);
 extern RwBool RtAnimInterpolatorSubAnimTime(RtAnimInterpolator *animI, RwReal time);
 extern RwInt32 RtAnimAnimationGetNumNodes(const RtAnimAnimation *animation);
-extern RwStream *func_00332E50(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
-extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *values, RwUInt32 numBytes);
+extern RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+extern RwStream *RwStreamWriteInt32(RwStream *stream, const RwInt32 *values, RwUInt32 numBytes);
 extern RpUVAnimKeyFrame *RpUVAnimKeyFrameInit(const RtAnimAnimation *animation, RpUVAnimKeyFrame *keyFrame,
                                               RpUVAnimKeyFrame *prevFrame, RwReal time, const RwMatrix *matrix);
 extern void RpUVAnimLinearKeyFrameApply(void *pMatrix, void *pVoidIFrame);
@@ -43,17 +43,16 @@ extern RpUVAnim *RpUVAnimCreate(const RwChar *name, RwUInt32 numNodes, RwUInt32 
 extern RpMaterial *RpMatFXMaterialSetUVTransformMatrices(RpMaterial *material, RwMatrix *baseTransform,
                                                          RwMatrix *dualTransform);
 
-extern "C" const RwV3d D_00652150; /* the z axis the rotation is about (name unknown) */
+extern "C" const RwV3d _rpUVAnimZAxis; /* the z axis the rotation is about (name invented; Android's rpuvanim.cpp has it as a local zAxis) */
 extern "C" const RwV3d rpUVAnimZAxis;
 
 /* (param.c's copies of the axis and the pivots, as the exe has them ahead of this file's) */
 const RwV3d rpUVAnimZAxis = { 0.0f, 0.0f, 1.0f };
 const RwV3d rpUVAnimPivot = { -0.5f, -0.5f, 0.0f };
 const RwV3d rpUVAnimInvPivot = { 0.5f, 0.5f, 0.0f };
-const RwV3d D_00652150 = { 0.0f, 0.0f, 1.0f };
+const RwV3d _rpUVAnimZAxis = { 0.0f, 0.0f, 1.0f };
 
-#define RwStreamWriteInt32 func_00332F40
-#define RwStreamWriteChunkHeader(stream, type, size) func_00332E50(stream, type, size, 0x36003, 0xFFFF)
+#define RwStreamWriteChunkHeader(stream, type, size) _rwStreamWriteVersionedChunkHeader(stream, type, size, 0x36003, 0xFFFF)
 
 enum
 {
@@ -407,7 +406,7 @@ RpMaterial *RpMaterialUVAnimApplyUpdate(RpMaterial *material)
                                 }
                                 else if (keyFrameApplyCB == RpUVAnimParamKeyFrameApply)
                                 {
-                                    RpUVAnimParamKeyFrameToMatrixMacro(&interpMatrix, nodeInterpFrame, D_00652150,
+                                    RpUVAnimParamKeyFrameToMatrixMacro(&interpMatrix, nodeInterpFrame, _rpUVAnimZAxis,
                                                                        &rpUVAnimPivot, &rpUVAnimInvPivot);
                                 }
                                 else

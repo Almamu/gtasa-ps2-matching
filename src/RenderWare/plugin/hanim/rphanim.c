@@ -53,7 +53,7 @@ extern RtAnimInterpolator *RtAnimInterpolatorCreateSubInterpolator(RtAnimInterpo
     RwInt32 startNode, RwInt32 numNodes, RwInt32 maxInterpKeyFrameSize);
 extern void RtAnimInterpolatorDestroy(RtAnimInterpolator *anim);
 /* RwStreamWriteInt32, which the native stream module provides at 0x00332F40 (as stdkeystream.c calls it) */
-extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *data, RwUInt32 size);
+extern RwStream *RwStreamWriteInt32(RwStream *stream, const RwInt32 *data, RwUInt32 size);
 
 #define rpHANIMMAXSTACKDEPTH 32
 
@@ -214,38 +214,38 @@ static RwStream *HAnimWrite(RwStream *stream, RwInt32 binaryLength, const void *
     RpHAnimHierarchy *animHierarchy;
     RwInt32 streamVersion = rpHANIMSTREAMCURRENTVERSION;
 
-    if (!func_00332F40(stream, &streamVersion, sizeof(RwInt32)))
+    if (!RwStreamWriteInt32(stream, &streamVersion, sizeof(RwInt32)))
         return NULL;
 
     frameExt = FRAMEEXTCONST(object);
 
-    if (!func_00332F40(stream, &frameExt->id, sizeof(RwInt32)))
+    if (!RwStreamWriteInt32(stream, &frameExt->id, sizeof(RwInt32)))
         return NULL;
 
     animHierarchy = frameExt->hierarchy;
 
     if (animHierarchy && !(animHierarchy->flags & rpHANIMHIERARCHYSUBHIERARCHY))
     {
-        if (!func_00332F40(stream, &animHierarchy->numNodes, sizeof(RwInt32)))
+        if (!RwStreamWriteInt32(stream, &animHierarchy->numNodes, sizeof(RwInt32)))
             return NULL;
 
-        if (!func_00332F40(stream, &animHierarchy->flags, sizeof(RwInt32)))
+        if (!RwStreamWriteInt32(stream, &animHierarchy->flags, sizeof(RwInt32)))
             return NULL;
 
-        if (!func_00332F40(stream, &animHierarchy->currentAnim->maxInterpKeyFrameSize, sizeof(RwInt32)))
+        if (!RwStreamWriteInt32(stream, &animHierarchy->currentAnim->maxInterpKeyFrameSize, sizeof(RwInt32)))
             return NULL;
 
         pNodeInfo = animHierarchy->pNodeInfo;
 
         for (i = 0; i < animHierarchy->numNodes; i++)
         {
-            if (!func_00332F40(stream, &pNodeInfo->nodeID, sizeof(RwInt32)))
+            if (!RwStreamWriteInt32(stream, &pNodeInfo->nodeID, sizeof(RwInt32)))
                 return NULL;
 
-            if (!func_00332F40(stream, &pNodeInfo->nodeIndex, sizeof(RwInt32)))
+            if (!RwStreamWriteInt32(stream, &pNodeInfo->nodeIndex, sizeof(RwInt32)))
                 return NULL;
 
-            if (!func_00332F40(stream, &pNodeInfo->flags, sizeof(RwInt32)))
+            if (!RwStreamWriteInt32(stream, &pNodeInfo->flags, sizeof(RwInt32)))
                 return NULL;
 
             pNodeInfo++;
@@ -255,7 +255,7 @@ static RwStream *HAnimWrite(RwStream *stream, RwInt32 binaryLength, const void *
     {
         RwInt32 numNodes = 0;
 
-        if (!func_00332F40(stream, &numNodes, sizeof(RwInt32)))
+        if (!RwStreamWriteInt32(stream, &numNodes, sizeof(RwInt32)))
             return NULL;
     }
 

@@ -17,16 +17,16 @@ enum
     E_RW_NOMEM = 0x80000013
 };
 
-extern RwInt32 func_003331D8(RwInt32 code, ...);
-extern RwError *func_003332A0(RwError *error);
+extern RwInt32 _rwerror(RwInt32 code, ...);
+extern RwError *RwErrorSet(RwError *error);
 
 #define SetListError(args) \
     do \
     { \
         RwError error; \
         error.pluginID = rwID_COREPLUGIN; \
-        error.errorCode = func_003331D8 args; \
-        func_003332A0(&error); \
+        error.errorCode = _rwerror args; \
+        RwErrorSet(&error); \
     } while (0)
 
 /* a new list's room, in entries, and its growth when full: by its size over this */

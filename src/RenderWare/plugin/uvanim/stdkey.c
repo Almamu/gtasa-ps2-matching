@@ -1,7 +1,7 @@
 #include "uvanimkey.h"
 #include "uvanimprivate.h"
 
-extern RwStream *func_00332F40(RwStream *stream, const RwInt32 *values, RwUInt32 numBytes);
+extern RwStream *RwStreamWriteInt32(RwStream *stream, const RwInt32 *values, RwUInt32 numBytes);
 
 /* The file's RCS id, which the exe holds with these bytes: hanim's stdkey.c's, which the uvanim files were made from */
 static const char rcsid[] = "@@@@(#)$Id: //RenderWare/dev/rwsdk/plugin/hanim/stdkey.c#27 $";
@@ -65,7 +65,7 @@ RwBool RpUVAnimKeyFrameStreamWrite(const RtAnimAnimation *pAnimation, RwStream *
     RwInt32 temp;
     RpUVAnimKeyFrame *pFrames;
 
-    if (!func_00332F40(stream, (RwInt32 *)&version, sizeof(RwInt32)))
+    if (!RwStreamWriteInt32(stream, (RwInt32 *)&version, sizeof(RwInt32)))
         return FALSE;
 
     if (!_rpUVAnimCustomDataStreamWrite((const _rpUVAnimCustomData *)pAnimation->customData, stream))
@@ -78,7 +78,7 @@ RwBool RpUVAnimKeyFrameStreamWrite(const RtAnimAnimation *pAnimation, RwStream *
             return FALSE;
 
         temp = (RwInt32)(pFrames[i].prevFrame - pFrames);
-        if (!func_00332F40(stream, &temp, sizeof(RwInt32)))
+        if (!RwStreamWriteInt32(stream, &temp, sizeof(RwInt32)))
             return FALSE;
     }
 
