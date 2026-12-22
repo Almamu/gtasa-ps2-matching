@@ -309,6 +309,24 @@ def gcc_jump_table_references(obj: Object, rel: list[int], symbol: int) -> dict[
     return references if high is None or high[1] else None
 
 
+def gcc_data_references(obj: Object, rel: list[int], symbol: int) -> dict[int, tuple[int, int]] | None:
+    """Map the addends of a data section's words that point into a pool to their file offsets (a cluster
+    definition's pointer to the "PS2" its file's code compares with: the literal is the same one)."""
+    section = obj.sections[rel[7]]
+    references = {}
+    for offset in range(rel[4], rel[4] + rel[5], 8):
+        place, info = struct.unpack_from("<II", obj.data, offset)
+        if info >> 8 != symbol:
+            continue
+        if info & 0xFF != R_MIPS_32 or place % 4 or place + 4 > section[5]:
+            return None
+        addend, = struct.unpack_from("<I", obj.data, section[4] + place)
+        if addend > 0xFFFF:
+            return None
+        references[offset] = (addend, section[4] + place)  # (the word's high half is zero: the low one is cleared)
+    return references
+
+
 def gcc_data_end(obj: Object, pool: list[int], start: int, limit: int) -> int:
     """Where the data a reference starts ends: its bytes up to the next reference, less the zeros after its
     terminating one (the next literal's alignment, which the game's link may give something else)."""
@@ -425,7 +443,9 @@ def gcc_split_small_data(obj: Object, symtab_index: int, section_symbols: dict[i
         if (section in owners or section in relocated or obj.section_name(section) != ".sdata"
                 or pool[1] != SHT_PROGBITS or not pool[2] & SHF_ALLOC or pool[5] in (0, 4)):
             continue
-        refs_by_code = [gcc_jump_table_references(obj, code_rel, symbol) for code_rel in reloc_sections]
+        refs_by_code = [gcc_jump_table_references(obj, code_rel, symbol)
+                        if obj.sections[code_rel[7]][2] & SHF_EXECINSTR else gcc_data_references(obj, code_rel, symbol)
+                        for code_rel in reloc_sections]
         if any(refs is None for refs in refs_by_code):
             continue
         refs_by_start = {}

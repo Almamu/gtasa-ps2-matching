@@ -28,6 +28,7 @@ BLOCKS = {
         (0x00627790, 0x0062B400),  # .rodata: libcdvd, libgcc ... libc
         (0x006524A0, 0x00655670),  # .rodata: libpad ... libc (ctype, locale)
         (0x00663180, 0x00663200),  # .data: Metrowerks' runtime
+        (0x0066CEC0, 0x0066D040),  # .bss: crt0's _args (the link put crt0.o's .bss after the first game file's)
         (0x0086A940, 0x008754C0),  # .bss
     ],
 }
