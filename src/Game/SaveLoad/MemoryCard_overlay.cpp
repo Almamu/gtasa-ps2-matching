@@ -992,7 +992,15 @@ bool8 CMemoryCard::CheckSaveDirectory(int8 cardID)
 // stops its unrolling (105). The accessor form counts: the arrays indexed directly give 86, the row in a local pointer
 // 67, `*(GetSlotSaveDatePC(i) + 1)` 22. The same loop in a file of its own keeps all 24 stores, and the code
 // generator's input (tools/mwcc-cse.py, gen) has row 0's [1] store, so the game's source likely had none there
-// (2026-12-22)
+// (2026-12-22). The row pointers come only from the unroller: it writes copy k's address as (array + i*30 + 30k) and
+// IRO_CommonSubs (run with i already 0) shares that tree between the [1] and [0] stores; copy 0's is the bare symbol.
+// An index depending on i (`[i != 0]`) gets folded into one offset (array + i*30 + 31), so CSE shares nothing (79), and
+// rows written out by hand give constants with no pointers (79), so the [1] store sits in a plain unrolled body from
+// row 0, with copy 0 at array + 1. Nothing removes it: the dead-store and same-value passes are exact and stay within
+// one block (a later store in the same block kills it; one past a call, a branch, or in a following loop even
+// unrolled and unconditional, doesn't), out-of-bounds copies are kept, and a pointer carried between iterations
+// gives 81. The three arrays aren't one record per slot: ms_Slots (0x83D470, 8 ints), ms_SlotFileName (0x83D490) and
+// ms_SlotSaveDate (0x83D660) are separate blocks with the two load file names between them
 int8 CMemoryCard::PopulateSlotInfo(int8 cardID)
 {
     for (int32 i = 0; i < NUM_SAVE_SLOTS; i++)
