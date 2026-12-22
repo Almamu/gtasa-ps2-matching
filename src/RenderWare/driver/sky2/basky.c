@@ -2154,13 +2154,21 @@ extern void func_00366E28(RwRaster *raster);
  * The palette's upload tag is either the last level's, moved, or its own BITBLTBUF, one store for both: the arm that
  * folds the palette into the last level's upload is apart, so gcse's PRE puts the next test's numPackets + 5 at that
  * store's join (0x00354D10), where a store in each arm leaves one in each of them.
+ * The palette's SyncDCache end is integer arithmetic, the size first, as the other arm's end is (0x00354D84: the
+ * game adds the palette to the size; `palette + size` as pointers, cast or not, keeps the palette first).
  * TODO(#1121): draft, the same flow and the game's 1743 instructions, 52 lines differing. Left: register allocation
  * (the mip loop's height and row size in $a3/$a2, 0x00353A8C, which the game multiplies after the level's tbw
  * address, 0x00353B30: gcc-regalloc --game gets them, and the tbw address's $a2, with the row size at 8 refs or more,
  * from 4, or the height at 7 or less, from 15 (a row size variable reused for the level's size, or multiplied by the
  * height in place, gets there but leaves the game's separate temporaries); the CLUT page divisions' palette width
- * reload and palOffset in $v0, 0x00353FA0; the PSMCT16 palette position's &offsets[last] in $t3, 0x003541F4), a
- * multiply one slot early in sched2 (0x00353E38) and the SyncDCache end's operand order (0x00354D84). */
+ * reload and palOffset in $v0, 0x00353FA0; the PSMCT16 palette position's &offsets[last] in $t3, 0x003541F4) and
+ * a multiply one slot early in sched2 (0x00353E38). The CLUT pages: the game's product doesn't take the width
+ * quotient's register (`mult $v0, $a0, $v1`, 0x00353FD8), so it is a pseudo local-alloc can't tie, one live outside
+ * the block. Held in pagesHigh or pagesWide (mentioned before, so cse keeps the copy) the block is the game's but for
+ * the product's register (ours $a0; 46 and 45 lines) and the texture's pages swap or get a copy; a new variable,
+ * tw/th, `size +=` or a separate width or height quotient don't get it. Our &offsets[last] lives 32-42 in the
+ * sched1 order (v1), the PSMT8 arm's 12-32 (t1). Wrapping the loop, or the level's size, in MACRO_START/STOP raises
+ * the line count to 395 and 102. */
 RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -2723,7 +2731,7 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                 }
 
                 if (raster->palette)
-                    SyncDCache(raster->cpPixels, raster->palette + ext->sysMemPalSize + 0x2F);
+                    SyncDCache(raster->cpPixels, (RwUInt8 *)(ext->sysMemPalSize + (RwInt32)raster->palette + 0x2F));
                 else
                     SyncDCache(raster->cpPixels, (RwUInt8 *)((((RwInt32)raster->cpPixels + packetSize + 0x70) & ~127) +
                                                              ((ext->sysMemSize + 127) & ~127)));
