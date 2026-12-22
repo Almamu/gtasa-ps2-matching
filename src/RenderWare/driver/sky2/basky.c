@@ -1581,11 +1581,21 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * buffer width and page rows through it (tbw[i - 1], pageRows[i - 1]): the extra mention of gcse's PRE copy of
  * i << 3 gives the psm switch's constants the game's registers ($s7, $t7 and $t6, 0x0035234C) and most of the
  * function's call-saved ones.
- * TODO(#1121): draft, the same flow (486/1215 in place; 1235 instructions, with the unit's -fmove-all-movables, which
- * gives the frame's size). Left: the offsets loop's swizzle terms one call-saved register up (the game's $s1-$s4,
- * where ours meet a local in $s1), the PRE copy and pageHeight's $fp and $s6 swapped, the narrow level's "beside"
- * block (0x003526CC) merged whole with the small level's instead of sharing its tail, and the level placed below
- * the last adding its height under a movn on blockHeight (0x00352AC8).
+ * A shared level's texel offset is built in two block-local variables and stored after both: an assignment expands
+ * its destination first, so `offsets[i] = x | y` keeps &offsets[i] in a call-saved register across the division
+ * calls, where the game computes it after them (0x00352F38) and keeps the swizzle terms in $s1-$s4; `(y << 16) | x`
+ * gives the or's operand order (0x00352F3C).
+ * TODO(#1121): draft, the same flow (1235 instructions, with the unit's -fmove-all-movables, which gives the frame's
+ * size). Left: clutBlock and gcse's PRE copy of i << 3 in $fp and $s6 swapped (the game needs clutBlock ahead of
+ * both blockWidth and the copy in global-alloc's order), the narrow level's "beside" block (0x003526CC) merged
+ * whole with the small level's instead of sharing its tail, the levels' block store (0x003532B0) recomputing i << 3
+ * where the game's goes through the PRE copy (PRE leaves the latch block's occurrence alone in ours), and the level
+ * placed below the last (0x00352AB4): the game adds its height under a movn on blockHeight (0x00352AC8) and reads
+ * tbp through the loop's &tbp[i] giv ($s3), where cse hands ours the i << 3 of tbw[i]'s copy across the "beside"
+ * test's label (cse follows the jump), which stops loop.c deriving a giv from it, so the address is the spilled
+ * i * 8 giv plus tbp and the reload registers rotate differently after it (0x00352BF4). Without cse's path following
+ * the arm takes $s3 as the game's, so the game's arm is not on that path: a label between, as if-conversion of
+ * `if (blockHeight) yOffset += height` after cse would leave (jump1 converts it first: 371).
  * The buffer width and base are a block's own around the offsets loop: the game's spill slots (pseudo order) put
  * them after the first loop's hoisted array addresses and pageWidth >> 6 (0xEC-0xF8, then 0x100 and 0x110), which
  * function-scope variables, numbered before any code, can't give. &levelBase's hoisted copy is gcse's PRE copy,
@@ -1858,8 +1868,10 @@ void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u
             }
             else
             {
-                offsets[i] = (RwUInt32)((tbp[i] - bufBase) * blockWidth % (bufWidth << 6)) |
-                             ((RwUInt32)((tbp[i] - bufBase) * blockWidth / (bufWidth << 6) * blockHeight) << 16);
+                RwUInt32 offsetX = (RwUInt32)((tbp[i] - bufBase) * blockWidth % (bufWidth << 6));
+                RwUInt32 offsetY = (RwUInt32)((tbp[i] - bufBase) * blockWidth / (bufWidth << 6) * blockHeight);
+
+                offsets[i] = (offsetY << 16) | offsetX;
             }
 
             if ((bufWidth << 6) / pageWidth > 1)
