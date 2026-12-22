@@ -1014,10 +1014,16 @@ typedef union
 // by level through upload chains (kept with the raster when its pixels are, func_00366BB0) or copied row by row
 // (name invented). The copy loops are unrolled (-funroll-loops, 0x00367668); the palette's copies load their
 // quadwords before storing them (0x00367860).
-// TODO(#1121): draft (581 instructions to the original's 580, the same flow; the prebuilt chain's copies are
-// ADD_TO_LOCAL_PKT statements, 0x00367668). Left: register allocation: the game keeps the raster in $fp and the levels'
-// upload chain pointers on the stack (0x00367AF0), ours spills the raster; the prebuilt chain's loop schedule (the
-// game keeps its pointer increments and the unrolled loop's counter after the copies, 0x003676B8).
+// The level's upload chain is tested, allocated and handed to the first swizzled upload through a pointer to its slot
+// (the game's 0x64($sp) and 0x60($sp), 0x00367B44 and 0x00367B9C); with ext->mipPixels[level] in all of them the
+// slot's reduced address takes $fp, which the game gives the raster, and the raster is spilled. The other two uploads
+// and the NULL store keep ext->mipPixels[level] (through *mip as well, their call tails cross-jump into one).
+// TODO(#1121): draft (558 instructions to the original's 580, the same flow; the prebuilt chain's copies are
+// ADD_TO_LOCAL_PKT statements, 0x00367668). Left: the game reaches the other two uploads' and the NULL store's chain
+// as ext + 0x3C made in the loop ($s5, 0x00367B50) plus level * 4 kept on the stack (0x5C($sp)), its frame 0x110 to
+// our 0x100; a mipPixels local for those gives that shape but spills the raster again. The three unswizzled
+// func_00367258 calls share one call in the game (0x00367D0C), two here; the prebuilt chain's loop schedule (the game
+// keeps its pointer increments and the unrolled loop's counter after the copies, 0x003676B8).
 extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
@@ -1176,14 +1182,15 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
             {
                 if (packed)
                 {
-                    if (!ext->mipPixels[level])
-                        ext->mipPixels[level] =
-                            func_00366BB0(width, height, (RwUInt32)pixels, depth, ext->cpPixelsLocked);
+                    void **mip = &ext->mipPixels[level];
+
+                    if (!*mip)
+                        *mip = func_00366BB0(width, height, (RwUInt32)pixels, depth, ext->cpPixelsLocked);
 
                     // PSMT8 and PSMT4 textures swizzled to PSMCT32 and PSMCT16
                     if ((ext->flags & 2) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT8)
                         func_00367020(width >> 1, height >> 1, basePointer, bufferWidths[level] >> 1, SCE_GS_PSMCT32,
-                                      ext->mipPixels[level], ext->cpPixelsLocked);
+                                      *mip, ext->cpPixelsLocked);
                     else if ((ext->flags & 4) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT4)
                         func_00367020(width >> 1, height >> 1, basePointer, bufferWidths[level] >> 1, SCE_GS_PSMCT16,
                                       ext->mipPixels[level], ext->cpPixelsLocked);
@@ -1212,9 +1219,10 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
                 // An unaligned level isn't uploaded: the game still tests for a swizzled PSMT8 level (0x00367D1C).
                 // TODO(#1502): the game keeps the flags test's branch and the PSM's computation, with 0x13 loaded
                 // into $a0, but not the compare's branch: a body that only went dead in flow (after cse2's jump
-                // pass), the branch then deleted by jump2 without its computation. An empty if loses all of it
-                // (cse2's jump pass), dead assignments here (width >>= 1; basePointer >>= 1;) keep the flags test
-                // only (jump2's delete_computation takes the PSM too) and one alone is if-converted away.
+                // pass), the branch then deleted by jump2 without its computation. Not reproduced: the empty if
+                // below only marks the place, cse2's jump pass removes all of it (the function compiles the same
+                // without it); dead assignments here (width >>= 1; basePointer >>= 1;) keep the flags test only
+                // (jump2's delete_computation takes the PSM too) and one alone is if-converted away.
                 if ((ext->flags & 2) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT8)
                 {
                 }
