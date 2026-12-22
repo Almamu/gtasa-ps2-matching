@@ -841,6 +841,9 @@ extern void AddPS2SpriteTriangleWithVertexColors(const RwV3d *positions, const R
 // the triangle copies (each position copied next to its uv, as in CCoronas::RenderSunReflection). In corners 1 and 2
 // the shadow's member addresses are worked out in another order (SideX before SideY), which reorders those two
 // corners' loads; where nextX/nextY are declared, the locals' scope and the dot products' term order don't change it.
+// The cause is one interference edge per corner (2026-12-22): nextY's `addiu`, issued mid-block by the first schedule,
+// meets corner 1's &Coors.z, whose 27 neighbours keep it from simplifying in sweep 1. `tools/mwcc-regalloc.py
+// RenderStoredShadows --drop-edge 674,50` gives corner 1 the game's registers.
 void CShadows::RenderStoredShadows()
 {
     CVector ShadowPos;

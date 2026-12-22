@@ -899,6 +899,9 @@ void CAutomobile::HydraulicControl()
                 fStdLength = fStdUpper - fStdLower;
             }
 
+            // Near miss (21 differ, 0x143468): the game's loop here loads pColData->m_pLineArray ahead of i's zext
+            // after the clamp, which the loop above doesn't (`--sched-order B113:15` gives the game's $a3; neither
+            // aWheelColPts first nor the pair after it does)
             for (i = 0; i < MAX_WHEELS; i++)
             {
                 if (fControlArray[i] > 1.0f)

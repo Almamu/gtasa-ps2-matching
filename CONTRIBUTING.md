@@ -384,6 +384,14 @@ Metrowerks unit (all 416 units of the nine targets: 18215 colourings, 317 of the
   `t0`, which in ProcessColModels is most of the function (about 600 values have `$t0` as a neighbour), the two
   temporaries above included: with a plain load in its place (a test, not a fix) the addresses move one register
   towards the game's.
+- **One neighbour can decide a block.** CShadows::RenderStoredShadows' water corners 1 and 2 differ from corners 0
+  and 3 only because each has one more interference edge. In corner 1 it's the `addiu` of `nextY = Y + 2`, which the
+  first schedule issues at position 33, while the shadow's `&Coors.z` (used by both dot products) is live. That gives
+  the address 27 neighbours, where corner 0's has 26. With only two lower-numbered neighbours pushed before it, it
+  doesn't get below 25 in sweep 1, so it's coloured early (`$v0`), and the block's other addresses and temporaries each
+  move one register. `--drop-edge 674,50` gives corner 1 exactly the game's registers (2026-12-22). Declaring nextY
+  elsewhere (with nextX after corner 0, both at the top, or after the second call) is worse: with nextX, corner 0's
+  address gets the extra edge instead.
 - **Values of equal degree come off in one sweep.** In CPopulation::AddPed the values live across the calls
   (PedType, PedOcc, vecPosition, weaponType, pPed) all reach 25 neighbours; pushing bGiveDefaultTask (lowest cost per
   neighbour) frees them in one sweep, so they're pushed in number order and the highest number gets `$s0`. The game's
@@ -435,7 +443,11 @@ Metrowerks unit (all 416 units of the nine targets: 18215 colourings, 317 of the
   wins cycle 6 (score 13: it ends two values) and the `dmove` goes at 7, after it, as in the game. Computing the
   fNewUpper/fNewLength pair after the line pointer moves the pair's `sub.s` but breaks the other loops' operand
   orders (2026-12-17), and putting the whole `aWheelColPts` statement first still generates the `zext` first
-  (2026-12-21).
+  (2026-12-21). Only the second wheel loop (the standard limits, B113, 0x143468) differs now: the game's first loop has
+  this one's order, `zext` first, and its second has the line pointer in `$a3`, which needs the `dmove` after the
+  pointer's last use. `--sched-order B113:15` (the `lw` first) gives that. So the two loops' sources differ in the
+  original, and the first thing the second one generates after its clamp reads `pColData->m_pLineArray` before `i`
+  (2026-12-22).
 
 ## Metrowerks instruction scheduling
 
@@ -533,14 +545,19 @@ optimize_for_size on`) only loops with a constant count are rotated. So a game l
 `-O4,p` function either sits in a size-optimised stretch (its branch targets then aren't padded either), sits in a
 function the IR optimiser skipped (an inlined `asm volatile`, see the PS2 conventions; then no loop in it is rotated),
 or failed one of those conditions; `#pragma opt_rotateloops off` reproduces it but is a steering pragma, not an
-explanation. (Shop_FurnishAisles is not this case: traced under gdb, IRO_RotateLoop is never called for it, though
-its loops come out guarded; the pass that rotates them there is still unknown.) The conditions exactly, as the loops are processed (last header
+explanation. (`tools/mwcc-irodump.py` shows IRO_RotateLoop rotating all four of Shop_FurnishAisles' loops, its outer
+one included: count the `after IRO_RotateLoop` dumps, one per rotated loop.) The conditions exactly, as the loops are processed (last header
 in the layout first, so an outer loop before its inner ones): the test's block must be the header and end in a
 conditional branch, with the block after it in the layout outside the loop (0x506bd0); the header must have exactly
 one predecessor outside the loop (0x504b90), that predecessor must end in a `goto`, and the block laid out after it
 must be the test's one successor inside the loop (0x5077e0), i.e. the body. A second way in fails it: `int i = 0;
 if (c) f(); for (; i < n; i++)` leaves the loop unrotated, because jump chaining sends the `if`'s branch straight to
-the test (a preheader is then made at the end of the function, 0x504630, and the check fails on it).
+the test (a preheader is then made at the end of the function, 0x504630, and the check fails on it). In
+Shop_FurnishAisles that shape gives the game's `b test` before the outer loop with its inner loops still rotated
+(three RotateLoop dumps instead of four), but it costs the `if`'s code; the game has nothing between the second
+AddGotoPt and the `b`, so whatever made the second way in left no code (2026-12-22). Its other difference, top and
+width in each other's saved registers, isn't the rotation: top is pushed optimistically (cost 23 against width's
+37), and an unrotated loop only takes the guard's one use off width.
 
 **Watching the IR optimiser.** mwccps2.exe keeps its optimiser's trace, switched off. In a scratch copy (never the one
 in `tools/compilers`), setting the byte at file offset 0xd46a8 to 1 makes each compile write `<source>.log` beside the

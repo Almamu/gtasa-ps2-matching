@@ -313,7 +313,10 @@ void Interior_c::Shop_FurnishEdges()
 // declaration orders don't change it. The optimiser's trace shows this loop meeting every rotation condition (its
 // test is reached only from the jump after the AddGotoPt calls, with the body laid out next), so the original's
 // failed one, most likely with a second way into the test; none found yet (two separate returns, `i <= right - left`,
-// `i` set ahead of the loop, a plain `else` for the fourth aisle and a `switch` all still rotate it)
+// `i` set ahead of the loop, a plain `else` for the fourth aisle and a `switch` all still rotate it). An `if` between
+// `int32 i = 0;` and `for (; ...)` does leave it unrotated with the inner loops rotated (2026-12-22), but its code
+// stays and the game has none there. The register swap is separate: top is pushed optimistically (cost 23 per 26
+// neighbours against width's 37), unrotated or not (CONTRIBUTING.md)
 void Interior_c::Shop_FurnishAisles()
 {
     int32 left = 3;
