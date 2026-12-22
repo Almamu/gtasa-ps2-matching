@@ -4079,17 +4079,20 @@ u_long128 D_0082A180[20];
  * (the game's ld straight into $t2, 0x0035883C; daddu $t2, $zero, $zero, 0x00358440), the clamp's maxima are long
  * arithmetic (daddiu, 0x003584B0) and the loop's bound is unsigned (sltiu, 0x00358890) while i stays signed for
  * field's shift (sra, 0x00358358); with i's increment ahead of the cache sync (0x00358884) that gave 391 lines, 276.
- * Not matched yet (#1487): draft, the same flow and size (456 instructions). Left: the register allocation. ltmp,
- * tmp1 and tmp are one register up ($t2/$t3 for the game's $t1/$t2) because sched1 computes the register block's
+ * Not matched yet (#1487): draft, the same flow (453 instructions to the game's 456). Left: the register allocation.
+ * ltmp, tmp1 and tmp are one register up ($t2/$t3 for the game's $t1/$t2) because sched1 computes the register block's
  * store addresses (index copy + buf) early and one of those locals reaches $t1 (bb 13, pseudo 263), where the game
  * adds each just before its store (0x00358430); then the index copies and field (one more ref) differ. A statement
  * macro around each store (with or without its MAKE128) drops the index copies altogether (417 instructions).
- * TEX0 is built from 32-bit pieces in the game, not SCE_GS_SET_TEX0's u_long fields: TBW as (fw >> 6) << 14 in
- * 32 bits then zero-extended, FBP truncated to an int and shifted with sll, PSM sign-extended and shifted 64-bit,
- * or'd as (TBW | the TW/TH/TFX constant) per arm and | PSM | FBP in the cross-jumped tail (0x00358570-0x00358600).
- * Written out so, the arms come out identical but for the frame's load and merge whole, and FBP's shift stays a dsll
- * (257 lines, 441 instructions). TEX1's MMAG and MMIN are one register holding 1 (li $v0, 1, then sll 5 and sll 6,
- * 0x00358604): a value the compiler can't fold there; a function-scope 1 is folded (0x20 | 0x41). */
+ * TEX0 is built from 32-bit pieces in the game: TBW as (fw >> 6) << 14 in 32 bits then zero-extended, the PSM as an
+ * int shifted 64-bit, the constant fields in one (0xAA80 << 20) and FBP an int or'd in after the arms, the tail they
+ * share (0x00358570-0x00358600). With the arms so, each allocates its own (the constant in $a1 and $a3) and only the
+ * tail merges, as the game's; that gave 276 lines, 230. Left there: FBP's << 5 is still a dsll after its truncation
+ * (the game's sll, 0x003585FC), and the PSM's shift is scheduled a little early. The ZBUF's PSM as an int too gives
+ * the game's dsll 24 (0x003584E0) but 268 lines, the schedule around it moving; a fields-wide SCE_GS_SET_TEX0 with
+ * an int FBP << 5 inside it, 276. TEX1's MMAG and MMIN are one register holding 1 (li $v0, 1, then sll 5 and sll 6,
+ * 0x00358604): a value the compiler can't fold there; a function-scope 1 is folded (0x20 | 0x41), and so is a
+ * loop-scope one (244 lines). */
 void func_003581E8(SkyDisplayBuffers *buffers)
 {
     RwInt32 i;
@@ -4113,6 +4116,7 @@ void func_003581E8(SkyDisplayBuffers *buffers)
         RwInt32 field;
         RwReal s, t;
         u_long sBits;
+        RwInt32 fbp;
 
         if (i == 0)
         {
@@ -4192,14 +4196,17 @@ void func_003581E8(SkyDisplayBuffers *buffers)
         /* the frame buffer as the texture */
         if (i & 1)
         {
-            tmp = SCE_GS_SET_TEX0(buffers->dBuff.draw11.frame1.FBP << 5, (RwUInt32)D_0082A3D0.frameWidth >> 6,
-                                  buffers->dBuff.draw11.frame1.PSM, 10, 10, 0, 1, 0, 0, 0, 0, 0);
+            fbp = buffers->dBuff.draw11.frame1.FBP;
+            tmp = (RwUInt32)((RwUInt32)D_0082A3D0.frameWidth >> 6 << 14) |
+                  SCE_GS_SET_TEX0(0, 0, (RwInt32)buffers->dBuff.draw11.frame1.PSM, 10, 10, 0, 1, 0, 0, 0, 0, 0);
         }
         else
         {
-            tmp = SCE_GS_SET_TEX0(buffers->dBuff.draw01.frame1.FBP << 5, (RwUInt32)D_0082A3D0.frameWidth >> 6,
-                                  buffers->dBuff.draw01.frame1.PSM, 10, 10, 0, 1, 0, 0, 0, 0, 0);
+            fbp = buffers->dBuff.draw01.frame1.FBP;
+            tmp = (RwUInt32)((RwUInt32)D_0082A3D0.frameWidth >> 6 << 14) |
+                  SCE_GS_SET_TEX0(0, 0, (RwInt32)buffers->dBuff.draw01.frame1.PSM, 10, 10, 0, 1, 0, 0, 0, 0, 0);
         }
+        tmp |= fbp << 5;
         tmp1 = SCE_GS_TEX0_1;
         MAKE128(ltmp, tmp1, tmp);
         buf[n++] = ltmp;
