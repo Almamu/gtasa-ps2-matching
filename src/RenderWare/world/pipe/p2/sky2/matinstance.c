@@ -861,54 +861,67 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
  * switch left it in memory.
  * The unpack formats' switch has V4_32 as a case of its own (0x0038F6D8: the game's compare tree splits at V3_32, which
  * takes seven case values; V4_32 jumps to the default, so its test goes).
- * The VIF words are built in temporaries, not in a variable the cases share: the CNT tag's FLUSH word is a conditional
- * in $v1 (movn, 0x0038F630), the REF tag's DMA word one expression ending in tmp's $a3 (0x0038F7F0), and each opaque
- * case's UNPACK word a block variable of its own whose final OR, the sizeOnVU term first, is tied to that term's $a0
- * (0x0038F8FC). The REF tag's VIF word ORs the VU offset into the format bits before the count (0x0038F7EC, then
- * 0x0038F804), and its round-up division adds stride - 1 (fold computes it as the game's - 1 then + stride,
- * 0x0038F7A0; - 1 + stride gave a stride - 1 temporary that held $t2).
- * Not matched yet (#1494): draft, the same flow (495 instructions, 193 lines differ). Left: ltmp takes $v1 (the FLUSH
- * conditional's register, its first preference) where the game has $a1, which puts tmp1 in $a1 and the REF block's
- * temporaries a0/a1 swapped (block 33: the offset * 16 coloured before the format bits); the REF loop's bound and
- * the hoisted sizeOnVU | 0x01000100 tie in the global order (5 refs, 97 insns to 96): sched1 issues the bound's copy
- * a cycle before the OR (its input dies there), so the constant gets $s6 and the bound memory, the game the other
- * way round (0x0038F6A0); and the RGBA case's sizeOnVU term is scheduled after the address (0x0038FA88). */
+ * The vertex count is read before the primitive test and the strips' total is its own assignment (numVerts in $a0,
+ * totalVerts stored in each arm, 0x0038F5A8 and 0x0038F5B4), and the batch count the strips' sum takes is read once
+ * there too (0x0038F578); the loops read the header's. The batches per tag are assigned after the declarations: the
+ * variable is declared ahead of the vertex counts, which orders the spilled ones' stack slots (0x0038F57C), and is
+ * read after them (0x0038F56C). batchVerts and j are function-scope variables declared ahead of i: i's pseudo number
+ * orders gcse's two PRE copies, i + 1 at 0x10 and fastMorphing at 0x14 (0x0038F67C). TODO(#1589): the declaration
+ * order and the late assignment are inferred from the stack slots and the PRE copies' order, not from RenderWare's
+ * source.
+ * The CNT tag's FLUSH word is a conditional in $v1 (movn, 0x0038F630) and the REF tag's DMA word one expression ending
+ * in tmp's $a3 (0x0038F7F0), its address a pointer of its own computed after the format bits and the VU offset
+ * (0x0038F7B4: that orders the block's temporaries so the format bits keep tmp1's $a0). The REF tag's VIF word ORs
+ * the VU offset into the format bits before the count (0x0038F7EC, then 0x0038F804), and its round-up division adds
+ * stride - 1 (fold computes it as the game's - 1 then + stride, 0x0038F7A0; - 1 + stride gave a stride - 1 temporary
+ * that held $t2). Every opaque case builds its UNPACK word in a block variable and the quadword's upper half in the
+ * shared tmp1 (0x0038F8FC); the fast-morph cases OR the VU1 offset of the second target, the first operand, into the
+ * format word (0x0038FB80), so their sizes take $v1 and ltmp the game's $a1.
+ * Not matched yet (#1494): near-miss, 458 of 496 instructions in place. Left, two ties in global-alloc's order: the
+ * REF loop's bound and the hoisted sizeOnVU | 0x01000100 (5 refs, 97 insns to 96): sched1 issues the bound's copy a
+ * cycle before the OR (its input dies there), so the constant gets $s6 and the bound memory, the game the other way
+ * round (0x0038F6A0, and the reload's registers after it); and the zero quadword (25 refs over 409 insns) and the
+ * cluster loop's dataoffset pointer (14 over 86), which swap $t8 and $t9: the game emits the pointer's
+ * initialisation after the j * 24 offset's (0x0038F6B0), loop.c reducing the j * 24 giv first, as if it were found
+ * after the dataoffset loads. */
 RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
 {
     SkyMaterialNodeData *matPvtData = (SkyMaterialNodeData *)ps2AllPipeData->matPvtData;
     SkyResEntryHeader *header = (SkyResEntryHeader *)(*ps2AllPipeData->cacheEntryRef + 1);
     RwUInt32 sizeOnVU = matPvtData->sizeOnVU;
-    RwUInt32 batchesPerTag = header->batchesPerTag;
-    RwInt32 totalVerts = header->numVerts, stripReverse;
+    RwUInt32 batchesPerTag;
+    RwInt32 numVerts = header->numVerts, totalVerts, stripReverse;
+    RwInt32 numBatches = header->numBatches;
     RwUInt128 *data = header->data, *lastTag;
     RwBool tagOpen;
-    RwInt32 i;
     u_long tmp, tmp1;
     u_long128 ltmp;
     u_long128 nullQW;
+    RwInt32 batchVerts;
+    RwInt32 j;
+    RwInt32 i;
 
+    batchesPerTag = header->batchesPerTag;
     MAKE128(nullQW, 0, 0);
     if (ps2AllPipeData->meshHeader->flags & (rpMESHHEADERTRISTRIP | rpMESHHEADERPOLYLINE))
     {
         stripReverse = matPvtData->strip.stripReverse;
-        totalVerts += stripReverse * (header->numBatches - 1);
+        totalVerts = numVerts + stripReverse * (numBatches - 1);
     }
     else
     {
         stripReverse = matPvtData->list.stripReverse;
+        totalVerts = numVerts;
     }
 
     lastTag = data;
     tagOpen = FALSE;
     for (i = 0; i < header->numBatches; i++)
     {
-        RwInt32 batchVerts;
-        RwInt32 j;
-
         if (i < header->numBatches - 1)
             batchVerts = header->batchSize;
         else
-            batchVerts = totalVerts - header->batchSize * (header->numBatches - 1);
+            batchVerts = totalVerts - (header->numBatches - 1) * header->batchSize;
 
         if (!(i % batchesPerTag))
         {
@@ -939,6 +952,7 @@ RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
                     RwInt32 stride;
                     RwInt32 offset;
                     RwInt32 numWords;
+                    RwUInt128 *src;
 
                     switch (attrib & 0xFF000000)
                     {
@@ -967,12 +981,12 @@ RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
                     numWords = batchVerts * stride;
 
                     /* REF, the cluster's part of the batch */
-                    tmp = (((numWords + 3) >> 2) | 0x30000000l) |
-                          (((u_long)(RwUInt32)(i * (stride << 2) * (header->batchSize - stripReverse)) +
-                            (u_long)(header->data + offset))
-                           << 32);
                     tmp1 = (u_long)((matPvtData->clinfo[j].attrib & 0xFF004000) | 0x8000);
                     tmp1 |= header->fieldRec[j].vuoffset;
+                    src = header->data + offset;
+                    tmp = (((numWords + 3) >> 2) | 0x30000000l) |
+                          (((u_long)(RwUInt32)(i * (stride << 2) * (header->batchSize - stripReverse)) + (u_long)src)
+                           << 32);
                     tmp1 = (u_long)((batchVerts + (((numWords + 3) & ~3) - numWords + (stride - 1)) / stride) << 16) |
                            tmp1;
                     tmp1 = (tmp1 << 32) | (sizeOnVU | 0x01000100l);
@@ -1008,7 +1022,8 @@ RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
                             u_long vif = (batchVerts << 16) | 0x68008000;
 
                             vif |= header->fieldRec[j].vuoffset;
-                            MAKE128(ltmp, (sizeOnVU | 0x01000100l) | (vif << 32), tmp);
+                            tmp1 = (sizeOnVU | 0x01000100l) | (vif << 32);
+                            MAKE128(ltmp, tmp1, tmp);
                         }
                         *data = ltmp;
                         data += (batchVerts * 3 + 3) >> 2;
@@ -1026,7 +1041,8 @@ RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
                             u_long vif = (batchVerts << 16) | 0x6C008000;
 
                             vif |= header->fieldRec[j].vuoffset;
-                            MAKE128(ltmp, (sizeOnVU | 0x01000100l) | (vif << 32), tmp);
+                            tmp1 = (sizeOnVU | 0x01000100l) | (vif << 32);
+                            MAKE128(ltmp, tmp1, tmp);
                         }
                         *data = ltmp;
                         data += batchVerts;
@@ -1044,7 +1060,8 @@ RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
                             u_long vif = (batchVerts << 16) | 0x64008000;
 
                             vif |= header->fieldRec[j].vuoffset;
-                            MAKE128(ltmp, (sizeOnVU | 0x01000100l) | (vif << 32), tmp);
+                            tmp1 = (sizeOnVU | 0x01000100l) | (vif << 32);
+                            MAKE128(ltmp, tmp1, tmp);
                         }
                         *data = ltmp;
                         data += (batchVerts * 2 + 3) >> 2;
@@ -1062,7 +1079,8 @@ RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
                             u_long vif = (batchVerts << 16) | 0x6C008000;
 
                             vif |= header->fieldRec[j].vuoffset;
-                            MAKE128(ltmp, (sizeOnVU | 0x01000100l) | (vif << 32), tmp);
+                            tmp1 = (sizeOnVU | 0x01000100l) | (vif << 32);
+                            MAKE128(ltmp, tmp1, tmp);
                         }
                         *data = ltmp;
                         data += batchVerts;
@@ -1080,7 +1098,8 @@ RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
                             u_long vif = (batchVerts << 16) | 0x6E00C000;
 
                             vif |= header->fieldRec[j].vuoffset;
-                            MAKE128(ltmp, (sizeOnVU | 0x01000100l) | (vif << 32), tmp);
+                            tmp1 = (sizeOnVU | 0x01000100l) | (vif << 32);
+                            MAKE128(ltmp, tmp1, tmp);
                         }
                         *data = ltmp;
                         data += (batchVerts + 3) >> 2;
@@ -1098,7 +1117,8 @@ RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
                             u_long vif = (batchVerts << 16) | 0x6A008000;
 
                             vif |= header->fieldRec[j].vuoffset;
-                            MAKE128(ltmp, (sizeOnVU | 0x01000100l) | (vif << 32), tmp);
+                            tmp1 = (sizeOnVU | 0x01000100l) | (vif << 32);
+                            MAKE128(ltmp, tmp1, tmp);
                         }
                         *data = ltmp;
                         data += (batchVerts * 3 + 15) >> 4;
@@ -1112,7 +1132,11 @@ RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
                         }
                         else
                             tmp = 0x0500000000000000l;
-                        tmp1 = (u_long)((batchVerts * sizeOnVU) | (batchVerts << 16) | 0x68008000) << 32 | 0x01000404l;
+                        {
+                            u_long vif = (batchVerts << 16) | 0x68008000;
+
+                            tmp1 = (((batchVerts * sizeOnVU) | vif) << 32) | 0x01000404l;
+                        }
                         MAKE128(ltmp, tmp1, tmp);
                         *data = ltmp;
                         data += (batchVerts * 3 + 3) >> 2;
@@ -1126,8 +1150,11 @@ RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
                         }
                         else
                             tmp = 0x0500000000000000l;
-                        tmp1 = (u_long)((batchVerts * sizeOnVU + batchVerts) | (batchVerts << 16) | 0x6A008000) << 32 |
-                               0x01000404l;
+                        {
+                            u_long vif = (batchVerts << 16) | 0x6A008000;
+
+                            tmp1 = (((sizeOnVU * batchVerts + batchVerts) | vif) << 32) | 0x01000404l;
+                        }
                         MAKE128(ltmp, tmp1, tmp);
                         *data = ltmp;
                         data += (batchVerts * 3 + 15) >> 4;
