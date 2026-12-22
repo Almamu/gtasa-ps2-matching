@@ -928,9 +928,11 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 // (0x0035F8E0). The 4-bit loops' source column is the case's variable in the 1555-destination case and each row's in
 // the 8888-destination one (one variable for the case keeps it in $s3 where the game has the blend's 0xFF0000,
 // 0x0035EF8C).
+// The 16-bit copy breaks to a `return TRUE` after the switch: its row loop then has no single exit label and load_mems
+// leaves dstRect.w to be reloaded each row (0x0035F308), as in _rwSkyRasterRenderFast.
 // TODO(#1269): near-miss (1430 instructions to the original's 1432, the same cases, loops and blends). Left: register
-// allocation (the 8888-destination 1555 4-bit arm's source column takes $a1 where the game has $t3, 0x0035EE38, and
-// the row counter copy at 0x0035F308 is in $a2 where the game has $s2).
+// allocation (the 8888-destination 1555 4-bit arm's source column takes $a1 where the game has $t3, and its pixel and
+// index take $v0 where the game has $a1 and $v1, 0x0035EE38-0x0035EEA8).
 RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -1324,7 +1326,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                     srcRow += raster->stride;
                 }
             }
-            return TRUE;
+            break;
         }
         case 21:
         {
@@ -1501,6 +1503,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
             return TRUE;
         }
         }
+        return TRUE;
     }
     }
 }

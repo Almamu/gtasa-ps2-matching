@@ -1100,7 +1100,8 @@ the 8-bit arm's palette, that loop's hoisted skyCurRas, the 4-bit arm's palette,
   if no store in the loop may alias it (with -fstrict-aliasing, a 16-bit store doesn't alias an int) and the loop has
   a single exit target: a label right after its LOOP_END note. A `break` out of a switch case right after the loop
   threads the loop's entry test to the break's target, the label goes and nothing is hoisted (skyblit.c's
-  _rwSkyRasterRenderFast reloads dstRect.w per row in its 32 to 16-bit case, 0x00360A00).
+  _rwSkyRasterRenderFast reloads dstRect.w per row in its 32 to 16-bit case, 0x00360A00; _rwSkyRasterRenderScaled's
+  16-bit copy, 0x0035F308).
 - A statement macro's loop notes also stop stmt.c's expand_end_loop from moving a loop's exit test to the bottom
   (it won't scan into a nested LOOP_BEG). A `do { } while (0)` macro in a `while` test leaves the loop unrotated. The
   game's rotated waits whose test isn't copied ahead of the loop (an entry jump into the test, because
