@@ -970,7 +970,9 @@ extern RwReal _rwV3dNormalize(RwV3d *out, const RwV3d *in);
  * equivalent to the two fields (REG_EQUIV memory: reload1.c loads them into the first spill registers, width $v0,
  * height $v1) would leave last_spill_reg at $v1 and give the game's rotation. A single reload into $v1 (the raster
  * type tests' 5 or the XYOFFSET's 0x800, $v0 being live there) wouldn't: spill_regs would start with $v1 and the
- * copies, spilling $v0, $a0 and $a1 after it, would start at $v0 again. */
+ * copies, spilling $v0, $a0 and $a1 after it, would start at $v0 again. Reload only loads a REG_EQUIV memory
+ * pseudo from its memory when the pseudo has no hard register (reg_renumber < 0), and the two loads' pseudos here are
+ * local to their block with registers free (the halves in variables of their own give the same code). */
 RwBool SkyCameraBeginUpdate(void *out, void *cameraIn, RwInt32 flags)
 {
     RwCamera *camera = (RwCamera *)cameraIn;
@@ -2116,9 +2118,11 @@ extern void func_00366E28(RwRaster *raster);
  * that store (0x00353F40), which may alias it; the offset's zero goes after the buffer width.
  * TODO(#1121): draft, the same flow and the game's 1743 instructions, 202 lines differing. Left: register
  * allocation (the mip loop's height and row size in $a3/$a2; the plain texture's CLUT page sizes and the page mask,
- * $t1/$t3/$t0 in the game: here $t1 is taken in that block by local-alloc, for the HI/LO scratch of a multiply
- * issued while another's are live (the palette size's next to the system memory size's), and sched1 issues the page
- * rows' divide right after the page columns' where the game divides after the buffer width's store, 0x00353F50), the palette positions' level ($a3 and $a2 in the game, so not the loops'
+ * $t1/$t3/$t0 in the game: here $t1 is taken in that block by local-alloc, for the HI/LO scratch of the palette
+ * size's multiply, which sched1 issues in the same cycle as the system memory size's (the game has them six insns
+ * apart, 0x00353EC4 and 0x00353EDC), so the scratches' fake lifetimes overlap and the second falls back to GPRs; and
+ * sched1 issues the page rows' divide right after the page columns' where the game divides after the buffer width's
+ * store, 0x00353F50; reordering the arm's statements moves neither), the palette positions' level ($a3 and $a2 in the game, so not the loops'
  * $t6; a level of their own costs the loops theirs) and their palOffset load ahead of the offset's address
  * (0x003540BC), the packet loop keeping a second tag pointer in $t3 and 0xFFFEFFFE hoisted instead of the PSMT8/PSMT4
  * numbers and the palette header's stores (gifTag3's second, 0x00354BF4). */
