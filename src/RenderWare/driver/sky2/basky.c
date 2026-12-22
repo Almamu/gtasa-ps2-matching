@@ -1577,22 +1577,20 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * last one, or in the space left beside earlier ones.
  * The palette's block goes through block, as each level's does (the game's clut cases end in their own xori into
  * $v0, the default copies clutBlock, 0x00353518).
- * TODO(#1121): draft, the same flow (338/1215 in place; 1230 instructions, with the unit's
- * -fmove-all-movables, which gives the frame's size). Left: register allocation
- * (the level count in $t4, the level index's byte offset in $fp, the first loop's free-slot count in $fp and the
- * free-space column pointer and (u_long)(pageWidth >> 6) on the stack, other spill slots), so the narrow
- * level's "beside" block (0x003526CC) is merged whole with the small level's instead of sharing its tail, and the
- * swizzle cases cross-jump differently; the level placed below the last adds its height under a movn on blockHeight
- * (0x00352AC8).
+ * One i counts all three loops (the game keeps it in caller-saved $t4), and the size at the end reads the last level's
+ * buffer width and page rows through it (tbw[i - 1], pageRows[i - 1]): the extra mention of gcse's PRE copy of
+ * i << 3 gives the psm switch's constants the game's registers ($s7, $t7 and $t6, 0x0035234C) and most of the
+ * function's call-saved ones.
+ * TODO(#1121): draft, the same flow (486/1215 in place; 1235 instructions, with the unit's -fmove-all-movables, which
+ * gives the frame's size). Left: the offsets loop's swizzle terms one call-saved register up (the game's $s1-$s4,
+ * where ours meet a local in $s1), the PRE copy and pageHeight's $fp and $s6 swapped, the narrow level's "beside"
+ * block (0x003526CC) merged whole with the small level's instead of sharing its tail, and the level placed below
+ * the last adding its height under a movn on blockHeight (0x00352AC8).
  * The buffer width and base are a block's own around the offsets loop: the game's spill slots (pseudo order) put
  * them after the first loop's hoisted array addresses and pageWidth >> 6 (0xEC-0xF8, then 0x100 and 0x110), which
- * function-scope variables, numbered before any code, can't give. That loop has its own counter, j: with the first
- * loop's i for both, one more value lived across the loops (a copy of the first loop's tbp offset, the extra spill
- * at 0x140 that was stored at 0x003529C4; 443 lines differing to 403). Left in the slots: the hoisted &levelBase
- * (the game's 0x120, ours 0x150) is gcse's PRE copy, and PRE numbers its copies in the order of their expressions'
- * hash buckets: (plus fp 32) falls in bucket 509 of 581 here, after numLevels - 1's 22 (603 mod 581), so it comes
- * first only in a bigger table (the bucket count is half the function's insns, which differ). And j takes a slot
- * (0x120) where the game keeps its counter in a register (its i in $t4 as well, ours $s3). */
+ * function-scope variables, numbered before any code, can't give. &levelBase's hoisted copy is gcse's PRE copy,
+ * and PRE numbers its copies in the order of their expressions' hash buckets (the bucket count is half the
+ * function's insns), so its slot follows the function's size, not the source. */
 void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u_long *tbw, RwUInt32 *offsets,
                    RwUInt32 *size, RwUInt32 *clut)
 {
@@ -1848,29 +1846,28 @@ void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u
     {
         RwUInt32 bufWidth = tbw[0];
         RwUInt32 bufBase = levelBase[0];
-        RwInt32 j;
 
-        for (j = 0; j < numLevels; j++)
+        for (i = 0; i < numLevels; i++)
         {
-            if (tbw[j] != bufWidth ||
-                (tbp[j] - bufBase) * blockWidth / (bufWidth << 6) * blockHeight >= 2048)
+            if (tbw[i] != bufWidth ||
+                (tbp[i] - bufBase) * blockWidth / (bufWidth << 6) * blockHeight >= 2048)
             {
-                bufWidth = tbw[j];
-                bufBase = levelBase[j];
-                offsets[j] = 0;
+                bufWidth = tbw[i];
+                bufBase = levelBase[i];
+                offsets[i] = 0;
             }
             else
             {
-                offsets[j] = (RwUInt32)((tbp[j] - bufBase) * blockWidth % (bufWidth << 6)) |
-                             ((RwUInt32)((tbp[j] - bufBase) * blockWidth / (bufWidth << 6) * blockHeight) << 16);
+                offsets[i] = (RwUInt32)((tbp[i] - bufBase) * blockWidth % (bufWidth << 6)) |
+                             ((RwUInt32)((tbp[i] - bufBase) * blockWidth / (bufWidth << 6) * blockHeight) << 16);
             }
 
             if ((bufWidth << 6) / pageWidth > 1)
             {
-                tbp[j] = (tbp[j] & ~(((bufWidth << 11) / pageWidth) - (pageWidth / blockWidth))) |
-                         ((tbp[j] & (((bufWidth << 6) / blockWidth) - (pageWidth / blockWidth))) *
+                tbp[i] = (tbp[i] & ~(((bufWidth << 11) / pageWidth) - (pageWidth / blockWidth))) |
+                         ((tbp[i] & (((bufWidth << 6) / blockWidth) - (pageWidth / blockWidth))) *
                           (((bufWidth << 11) / pageWidth) / ((bufWidth << 6) / blockWidth))) |
-                         ((tbp[j] & (((bufWidth << 11) / pageWidth) - ((bufWidth << 6) / blockWidth))) /
+                         ((tbp[i] & (((bufWidth << 11) / pageWidth) - ((bufWidth << 6) / blockWidth))) /
                           (((bufWidth << 6) / blockWidth) / (pageWidth / blockWidth)));
             }
 
@@ -1881,35 +1878,35 @@ void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u
             case SCE_GS_PSMT8H:
             case SCE_GS_PSMT4HL:
             case SCE_GS_PSMT4HH:
-                block = SKYBLOCKPSMCT32(tbp[j]);
+                block = SKYBLOCKPSMCT32(tbp[i]);
                 break;
             case SCE_GS_PSMCT16:
-                block = SKYBLOCKPSMCT16(tbp[j]);
+                block = SKYBLOCKPSMCT16(tbp[i]);
                 break;
             case SCE_GS_PSMCT16S:
-                block = SKYBLOCKPSMCT16S(tbp[j]);
+                block = SKYBLOCKPSMCT16S(tbp[i]);
                 break;
             case SCE_GS_PSMT8:
-                block = SKYBLOCKPSMCT32(tbp[j]);
+                block = SKYBLOCKPSMCT32(tbp[i]);
                 break;
             case SCE_GS_PSMT4:
-                block = SKYBLOCKPSMCT16(tbp[j]);
+                block = SKYBLOCKPSMCT16(tbp[i]);
                 break;
             case SCE_GS_PSMZ32:
             case SCE_GS_PSMZ24:
-                block = SKYBLOCKPSMCT32(tbp[j]) ^ 0x18;
+                block = SKYBLOCKPSMCT32(tbp[i]) ^ 0x18;
                 break;
             case SCE_GS_PSMZ16:
-                block = SKYBLOCKPSMCT16(tbp[j]) ^ 0x18;
+                block = SKYBLOCKPSMCT16(tbp[i]) ^ 0x18;
                 break;
             case SCE_GS_PSMZ16S:
-                block = SKYBLOCKPSMCT16S(tbp[j]) ^ 0x18;
+                block = SKYBLOCKPSMCT16S(tbp[i]) ^ 0x18;
                 break;
             default:
-                block = tbp[j];
+                block = tbp[i];
                 break;
             }
-            tbp[j] = block;
+            tbp[i] = block;
         }
 
         if ((bufWidth << 6) / pageWidth > 1)
@@ -1959,9 +1956,11 @@ void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u
         *clut = block;
     }
 
-    /* The texture's size in words */
-    *size = (levelBase[numLevels - 1] + (tbw[numLevels - 1] << 6) / blockWidth *
-                                            ((pageRows[numLevels - 1] * pageHeight) / blockHeight)) * 64;
+    /* The texture's size in words. TODO(#1582): the level's base by numLevels and its buffer's width and rows by
+     * the loop's i mixes two indices for the same level: the form that gives the game's allocation, not yet one
+     * reason for it */
+    *size = (levelBase[numLevels - 1] + (tbw[i - 1] << 6) / blockWidth *
+                                            ((pageRows[i - 1] * pageHeight) / blockHeight)) * 64;
 }
 
 /* The DMA packets a raster's originalPixels points to (skynativetexture.c's): one for each mip level's upload and the
