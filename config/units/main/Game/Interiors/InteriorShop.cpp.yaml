@@ -2,6 +2,7 @@ src: src/Game/Interiors/InteriorShop.cpp
 matched:
 - FurnishShop__10Interior_cFi
 - Shop_AddShelfInfo__10Interior_cFiii
+- Shop_FurnishAisles__10Interior_cFv
 - Shop_FurnishCeiling__10Interior_cFv
 - Shop_FurnishEdges__10Interior_cFv
 - Shop_Place3PieceUnit__10Interior_cFiiiii

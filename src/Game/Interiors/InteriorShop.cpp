@@ -306,23 +306,15 @@ void Interior_c::Shop_FurnishEdges()
     SetTilesStatus(3, 3, right - 3, 1, TILE_ROUTE, false);
 }
 
-// Not matched (0x004A9C80, 7 differ): the game's aisle loop starts with a jump to its test (not rotated:
-// CONTRIBUTING.md, loop shapes) while its inner loops are rotated. That takes a second way into the test that leaves no
-// code: here an `if` between `i = 0` and the loop whose body is a dead store. Jump chaining sends its branch straight
-// to the test before the dead-store pass empties it (with `for (i = 0; ...)` the init block is the loop's one way in
-// and it rotates). numAisles is a guess at what the original computed there and never used.
-// TODO(#1574): numAisles only stands for whatever made that second way in
-// What's left is top and width in each other's saved registers (the game's top in $s4, width in $s7): top is pushed
-// optimistically (cost 23 per 26 neighbours); `tools/mwcc-regalloc.py Shop_FurnishAisles --cost` with top dearer or
-// width cheaper gives the game's pair. The declaration order (width after right, height after top) gives 7, from 9.
 void Interior_c::Shop_FurnishAisles()
 {
     int32 left = 3;
     int32 right = m_box->m_width - 4;
-    int32 width = right - left + 1;
 
     int32 bottom = 4;
     int32 top = m_box->m_depth - 4;
+
+    int32 width = right - left + 1;
     int32 height = top - bottom + 1;
 
     if (width <= 0 || height <= 0)
@@ -335,11 +327,8 @@ void Interior_c::Shop_FurnishAisles()
     AddGotoPt(left - 1, bottom - 1, -0.5f, -0.5f);
     AddGotoPt(left - 1, top + 1, -0.5f, 0.5f);
 
-    int32 i = 0;
-    int32 numAisles = 0;
-    if (width > aisleSize)
-        numAisles = width / aisleSize;
-    for (; i < width; i++)
+    int32 i;
+    for (i = 0; i < width; i++)
     {
         int32 currY = bottom;
 
@@ -347,7 +336,17 @@ void Interior_c::Shop_FurnishAisles()
 
         if (i % aisleSize == 0)
         {
-            if (i != width - 1)
+            if (i == width - 1)
+            {
+                // an empty loop, as libGTASA's (its lines here have no code). To mwcc's IR optimiser its body is a
+                // block with no predecessor (the loop's jump to its test skips it), which dominates only itself, so
+                // nothing after it is dominated by the aisle loop's test and that loop isn't found as one: it stays
+                // unrotated (the game's jump to its test) and weighs 1 for the colourer (CONTRIBUTING.md)
+                for (int32 j = 0; j < height; j++)
+                {
+                }
+            }
+            else
             {
                 for (int32 j = 0; j < height; j++)
                 {
