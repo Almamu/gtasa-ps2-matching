@@ -2131,8 +2131,9 @@ extern void func_00366E28(RwRaster *raster);
  * them first, 0x0035370C). The camera case reads the video mode through the global each time, the raster's sizes on
  * the left: gcse keeps the first load in $v0 for the width test and copies it to $a1 for the rest (0x00355034), and the
  * height test loads the raster's height first (0x00355038).
- * The palette position's mip level is the function's i, as the packet loops' counter (the loops after it then take
- * the game's registers, 0x00354370-0x003545A4), and each upload's quadword count goes in numPackets, done with once
+ * The palette position's mip level is a variable of its own, last, in each PSMT8/PSMT4 arm (the game keeps it in
+ * $a3/$a2, 0x00354088, not in the loops' $t6), and the base's block offsets are taken off in its initializer, before
+ * the palette's block is worked out (0x0035410C). Each upload's quadword count goes in numPackets, done with once
  * the count is stored ($s0 for both, 0x003547C0, 0x00354D10).
  * The plain texture's page rows are counted before its palette's size is stored: the game reads the height ahead of
  * that store (0x00353F40), which may alias it; the offset's zero goes after the buffer width.
@@ -2153,12 +2154,13 @@ extern void func_00366E28(RwRaster *raster);
  * The palette's upload tag is either the last level's, moved, or its own BITBLTBUF, one store for both: the arm that
  * folds the palette into the last level's upload is apart, so gcse's PRE puts the next test's numPackets + 5 at that
  * store's join (0x00354D10), where a store in each arm leaves one in each of them.
- * TODO(#1121): draft, the same flow and the game's 1743 instructions, 80 lines differing. Left: register allocation
+ * TODO(#1121): draft, the same flow and the game's 1743 instructions, 52 lines differing. Left: register allocation
  * (the mip loop's height and row size in $a3/$a2, 0x00353A8C, which the game multiplies after the level's tbw
- * address, 0x00353B30; the CLUT page divisions' palette width reload and palOffset in $v0, 0x00353FA0; the palette
- * positions' level, $a3 and $a2 in the game, so not the loops' $t6 (a level of their own costs the loops theirs),
- * and their palOffset load ahead of the offset's address, 0x003540BC), a multiply one slot early (0x00353E38) and
- * the SyncDCache end's operand order (0x00354D84). */
+ * address, 0x00353B30: gcc-regalloc --game gets them, and the tbw address's $a2, with the row size at 8 refs or more,
+ * from 4, or the height at 7 or less, from 15 (a row size variable reused for the level's size, or multiplied by the
+ * height in place, gets there but leaves the game's separate temporaries); the CLUT page divisions' palette width
+ * reload and palOffset in $v0, 0x00353FA0; the PSMCT16 palette position's &offsets[last] in $t3, 0x003541F4), a
+ * multiply one slot early in sched2 (0x00353E38) and the SyncDCache end's operand order (0x00354D84). */
 RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -2463,20 +2465,20 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                     ext->flags |= 2;
                     if (((ext->msb >> 19) & 0xF) == SCE_GS_PSMCT32)
                     {
-                        i = ext->maxMipLevel >> 2;
-                        if (tbw[i] == 2)
+                        RwInt32 last = ext->maxMipLevel >> 2;
+
+                        if (tbw[last] == 2)
                         {
                             /* the palette's place in the texture's buffer seen as PSMCT32 */
-                            RwInt32 base = (RwInt32)((tbp[i] & ~0x1E) | ((tbp[i] & 2) << 2) |
-                                                     ((tbp[i] & 4) >> 1) | ((tbp[i] & 8) << 1) |
-                                                     ((tbp[i] & 0x10) >> 2));
+                            RwInt32 base = (RwInt32)((tbp[last] & ~0x1E) | ((tbp[last] & 2) << 2) |
+                                                     ((tbp[last] & 4) >> 1) | ((tbp[last] & 8) << 1) |
+                                                     ((tbp[last] & 0x10) >> 2)) -
+                                         ((offsets[last] & 0x7FF) >> 4) - ((offsets[last] >> 17) & 0x3F8);
                             RwUInt32 cbp = (ext->palOffset & ~0x1E) | ((ext->palOffset & 2) << 2) |
                                            ((ext->palOffset & 4) >> 1) | ((ext->palOffset & 8) << 1) |
                                            ((ext->palOffset & 0x10) >> 2);
                             RwUInt32 offset, cx, cy; /* the TRXPOS's DSAX, and its DSAY in rows of 8 */
 
-                            base -= (offsets[i] & 0x7FF) >> 4;
-                            base -= (offsets[i] >> 17) & 0x3F8;
                             offset = cbp - base;
                             cy = offset >> 3;
                             cx = (offset << 3) & 0x3F;
@@ -2490,20 +2492,20 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                     ext->flags |= 4;
                     if (((ext->msb >> 19) & 0xF) == SCE_GS_PSMCT16)
                     {
-                        i = ext->maxMipLevel >> 2;
-                        if (tbw[i] == 2)
+                        RwInt32 last = ext->maxMipLevel >> 2;
+
+                        if (tbw[last] == 2)
                         {
                             /* the palette's place in the texture's buffer seen as PSMCT16 */
-                            RwInt32 base = (RwInt32)((tbp[i] & ~0x1F) | ((tbp[i] & 1) << 2) |
-                                                     ((tbp[i] & 2) >> 1) | ((tbp[i] & 4) << 1) |
-                                                     ((tbp[i] & 8) >> 2) | (tbp[i] & 0x10));
+                            RwInt32 base = (RwInt32)((tbp[last] & ~0x1F) | ((tbp[last] & 1) << 2) |
+                                                     ((tbp[last] & 2) >> 1) | ((tbp[last] & 4) << 1) |
+                                                     ((tbp[last] & 8) >> 2) | (tbp[last] & 0x10)) -
+                                         ((offsets[last] & 0x7FF) >> 5) - ((offsets[last] >> 18) & 0x1FC);
                             RwUInt32 cbp = (ext->palOffset & ~0x1F) | ((ext->palOffset & 1) << 2) |
                                            ((ext->palOffset & 2) >> 1) | ((ext->palOffset & 4) << 1) |
                                            ((ext->palOffset & 8) >> 2) | (ext->palOffset & 0x10);
                             RwUInt32 offset, cx, cy; /* the TRXPOS's DSAX, and its DSAY in rows of 8 */
 
-                            base -= (offsets[i] & 0x7FF) >> 5;
-                            base -= (offsets[i] >> 18) & 0x1FC;
                             offset = cbp - base;
                             cy = offset >> 2;
                             cx = (offset << 4) & 0x3F;
