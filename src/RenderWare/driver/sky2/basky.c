@@ -1685,16 +1685,18 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * table's address (REG_LABEL) makes it invalid, so its traps keep their zero registers until combine): a hoisted
  * stack address plus 4, an ori where the game adds (0x0035259C, whatever the PRE numbering: loop.c sets
  * levelBase's giv from &levelBase's hoisted copy plus 4 in its own insn, and combine folds that into its use,
- * simplifying the plus to an ior as &levelBase is aligned; the game's plus must have kept a second use); the givs' increments ($s5 before $s6, 0x00352BF8: loop's second pass
- * gives each first-pass giv register a new one in the first pass's order, which is that of its representatives
- * from the latest insn back; combine_givs picks the representative with the most combined benefit, the latest on
- * a tie: tbw's is the short level's arm's &tbw[i] in a register (insn 911, 104, tying the narrow level's), the
- * copied levelBase's is in the small level's arm (1129), so tbw's register comes second; the game's order needs tbw's
- * representative after levelBase's, as a DEST_REG &tbw[i] in the small level's arm would be, which brings i << 3
- * back there; the forms of its levelBase copy all fold to the same giv); and the level placed below the last
- * (0x00352AB4): the game adds its height under a movn on blockHeight (0x00352AC8), as if-conversion of `if
- * (blockHeight) yOffset += height` after cse would leave (jump1 converts it first: 371). (Its tbp[i] now goes through
- * the loop's &tbp[i] giv, $s3, as the game's: no i << 3 for cse to carry into it across the "beside" test's label.)
+ * simplifying the plus to an ior as &levelBase is aligned: the PRE pseudo's two sets are both the frame register
+ * plus 32, so combine knows its low bits, and the game's must have had a set (or a path from the entry) that hid
+ * them; and the 8 * i giv's spill store at the loop's end (0x00352BF4, after the other givs' increments in ours):
+ * its biv can't be eliminated in loop's second pass (a copy into the whole-page level's i << 3 uses it), so its
+ * increment is the first pass's, behind the second pass's, where the game's sits between tbp's and pageRows'.
+ * The small level's buffer width is copied through a pointer to it, set after the levelBase copy: the DEST_REG
+ * &tbw[i] is then tbw's representative for combine_givs (the most combined benefit, 142 from 104, the latest on a
+ * tie) and comes between the levelBase and pageRows copies, so loop's second pass numbers the givs' registers in the
+ * game's order ($s5 before $s6, 0x00352BF8; with the copy through tbw[last], the short level's arm's &tbw[i], insn
+ * 956, stays the representative; a pointer set at the arm's top gives levelBase's first). The level placed below
+ * the last adds its height when blockHeight is nonzero, the game's movn (0x00352AC8). Its tbp[i] goes through
+ * the loop's &tbp[i] giv, $s3, as the game's: no i << 3 for cse to carry into it across the "beside" test's label.
  * The buffer width and base are a block's own around the offsets loop: the game's spill slots (pseudo order) put
  * them after the first loop's hoisted array addresses and pageWidth >> 6 (0xEC-0xF8, then 0x100 and 0x110), which
  * function-scope variables, numbered before any code, can't give. */
@@ -1884,11 +1886,13 @@ void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u
             /* TODO(#1585): indexing tbw through last keeps i << 3 out of this
              * prologue for gcse's PRE, as in the game; [last + 1] is a stand-in. */
             RwInt32 last = i - 1;
+            u_long *levelTbw;
 
             levelBase[i] = levelBase[i - 1];
-            tbw[last + 1] = tbw[last];
+            levelTbw = &tbw[last + 1];
+            *levelTbw = levelTbw[-1];
             pageRows[i] = pageRows[i - 1];
-            if (xOffset + levelWidth < (tbw[last] << 6))
+            if (xOffset + levelWidth < (*levelTbw << 6))
             {
                 freeX[numFree] = xOffset;
                 freeHeight[numFree] = (height > blockHeight) ? height : blockHeight;
@@ -1903,7 +1907,8 @@ void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u
                      !below)
             {
                 below = i;
-                yOffset += height;
+                if (blockHeight)
+                    yOffset += height;
                 tbp[i] = tbp[i - 1] + ((height + blockHeight - 1) / blockHeight) * (pageWidth / blockWidth);
             }
             else
