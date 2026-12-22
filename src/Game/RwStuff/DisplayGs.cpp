@@ -62,7 +62,13 @@ extern "C" Ps2VideoMode *func_0035AB98();
 // orders of its four groups, 109 at best), nor memcpy, which stays a call (2026-12-22). A pointer stepped over the
 // chain (`for (void **p = chain; p != chain + 4; p++)`, `*p++` in the loop) or a byte offset from the structure is a
 // set too and keeps its base register (54-55); a do-while isn't unrolled (93); with both buffers in one structure
-// every access is still an exact range of it (2026-12-22). Name unknown
+// every access is still an exact range of it (2026-12-22). The scheduler's alias objects (build/mwk/aliasdump.py in
+// the mw-b worktree prints them from the MWSIM_SCHED dump) show the game's chain as stores with a set alias (every
+// object) and absolute addresses, from one read of m_pDmaPkt: `((void **)0x00829D60)[3] = ... [0] = m_pDmaPkt;` (a
+// literal address is a set and stays `lui $at`) gives everything from the chain on the game's code, 415 of 446 words
+// in place, 31 left in the first block's ALP stores and one register. Every symbolic form that is a set (a pointer, an
+// inline's pointer parameter, an integer cast, a strength-reduced `[i + 36]`) works out its `la` once into a base
+// register, and every direct or copy-propagated form is an exact range (2026-12-22). Name unknown
 extern "C" void func_00511C40()
 {
     BuildGalleryDisplayPacket(&D_0086A240, 21);
