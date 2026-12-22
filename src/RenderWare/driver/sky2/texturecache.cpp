@@ -1054,10 +1054,17 @@ typedef union
 // rotate through the game's $t0 in the level loop and the palette block, 0x00367B44-0x00367DBC).
 // TODO(#1121): draft (580 instructions, the same flow; the prebuilt chain's copies are ADD_TO_LOCAL_PKT statements,
 // 0x00367668). Left: the unaligned block's stand-in (TODO(#1502)); the prebuilt chain's copy loop has its source
-// pointer and loop test in each other's registers ($a3/$a2, 0x00367674-0x00367764). func_0034F1E8 returns its RwBool:
-// the call's unused $v0 keeps the mask out of $v0 (0x00367640), but the game reloads the address ahead of the mask's
-// lui, as if the mask were a reload of its own (0x0036763C), and loads the packet pointer after the offset's shifts
-// (0x00367654).
+// pointer and loop test in each other's registers ($a3/$a2, 0x00367674-0x00367764): the loop test's pseudo (shared by
+// cse with the chain's address and the loop entry test) needs one more mention in the unrolled loop to outrank the
+// source pointer (30000 to 50000; with 2 more refs it takes $a2 first, the pointer $a3), and indexed copies stepping
+// src by four, a count-down loop or `i != numTransfers` only lose more. func_0034F1E8 returns its RwBool: the call's
+// unused $v0 keeps the mask out of $v0 (0x00367640), but the game reloads the address ahead of the mask's lui and loads
+// the packet pointer after the offset's shifts (0x0036763C-0x00367654). Here sched2 finds the lui and the address
+// reload both ready after the call and takes the lui on priority; the game's order wants the mask to be a reload of its
+// own, emitted after the address's, which the source doesn't give: 0xFFFFFFC0 is the function's only such mask (no
+// shared constant to spill with a REG_EQUIV, like the level loop's 0x13), a mask variable at the function's or the
+// branch's top takes a saved register, a 64-bit and is reassociated by combine past the shift, and the offset split
+// over statements, built at its declaration, shifted by 26 or made in the loop changes nothing or moves it.
 extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
