@@ -236,6 +236,16 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   or used after it with an earlier value: the arms must be the only definitions reaching each use), or when a use is
   the operand of an op-assignment or `++`/`--` (`x -= v`, `x = x - v`; the table at 0x5b46c8). So a game else arm that
   is padded where ours isn't was statements in the original.
+- **Block weights come from the IR optimiser's loops**: the colourer's weight for a block (8 per loop level) is
+  8^LoopDepth of the IR node its statement came from (0x501180, at IRO_Delinearize), and LoopDepth is set by
+  IRO_FindLoops (0x505220): a node is a loop header when it dominates one of its predecessors. A node with no
+  predecessor dominates only itself (IRO_RemoveUnreachable leaves some, such as an empty loop's body, which the loop's
+  jump to its test skips), so every node it reaches loses the dominators above it: an empty `for (j = 0; j < n;
+  j++) {}` inside a loop's body (deleted later, by IRO_RemoveAllEmptyLoops) makes the enclosing loop no loop to the
+  optimiser, unrotated (a jump to its test) and weighted 1, while sibling loops keep their own level (InteriorShop.cpp's
+  Shop_FurnishAisles, matched 2026-12-22 with libGTASA's empty loop). A game loop left in the `b test` shape among
+  rotated ones, or saved registers that fit only with its blocks unweighted, points at this. The dump below prints each
+  node's `LoopDepth` and `Dom`.
 - **The IR optimiser's own dump** is built into mwccps2.exe, switched off: `tools/mwcc-irodump.py SRC [FUNC] [--last]`
   switches it on under gdb and prints the flowgraph after each pass (copy propagation, CSE, RebuildCondExpressions,
   ...), `--last` the tree the back end gets (`before IRO_Delinearize`). Use it to see what a source form turns into
