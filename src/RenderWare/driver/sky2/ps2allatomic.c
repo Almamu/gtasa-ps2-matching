@@ -922,18 +922,13 @@ extern RwBool func_003915B8(RxPS2AllPipeData *ps2AllPipeData);
  * game's prologue schedule and registers (the 1 in $a3, the parameter in $t0 and the matrix's address in $v1,
  * 0x00391208-0x003912B8; the stack stores don't depend on the globals' or the parameters' loads and stores, so only
  * the scheduler's ties order them).
- * Near-miss (229/236): the registers of the instance test's compare (0x0039147C: the instance flags in $v1, the
- * constant in $v0) and of the resource list's globals (0x003914FC). Here loop.c's move_movables hoists four
- * constants out of the mesh loop (the .loop dump: the colour's lui, the 1, 0x7FFF8 and &ourGlobals, each "life 1,
- * savings 1" and moved while threshold * savings * lifetime >= the loop's 93 insns, the threshold, (1 +
- * n_non_fixed_regs) in a loop with calls, dropping by 3 per move). Only 0x7FFF8 gets a register across the calls
- * ($s6, as in the game); the others are spilled to their REG_EQUIV constants and reload remakes them at each use: the
- * 1 as the compare's only reload, after local-alloc gave the flags $v0, and &ourGlobals as one `la` (lui and addiu
- * together, where the game schedules them apart, i.e. two insns of the loop body). So in the game the 1 and
- * &ourGlobals stay in the loop, unhoisted (the 1 is then a local pseudo with the shorter life: $v0 first, the flags
- * $v1), while 0x7FFF8, later in the loop, is hoisted. With equal savings and lifetimes move_movables can't decline an
- * earlier movable and take a later one, so the game's loop differs in what loop.c sees (the 1 not a movable: set
- * more than once, or with a longer-lived 0x7FFF8); not found yet. */
+ * The mesh's instance flags start from "don't instance" and take the object's on top, through a copy: that store of
+ * the constant 1 is dead (overwritten in its block before any read; cse turns the read into the 1's register), and
+ * flow's block-local dead-store removal (mem_set_list) deletes it, but when loop.c runs it is still there, so the
+ * instance test's 1 is used outside its block and isn't a movable (scan_loop: used in other blocks, after a label).
+ * With the 1 and &ourGlobals kept in the loop, the flags take $v1 and the 1 $v0 (0x0039147C), and the resource
+ * list's &ourGlobals is a lui and an addiu scheduled apart (0x003914FC), as in the game. A plain `|=` lets
+ * move_movables hoist both (with -fmove-all-movables every movable moves), and they are spilled and remade. */
 RwBool func_00391208(RxPipelineNode *self, const RxPipelineNodeParam *params)
 {
     SkyAtomicNodeData *objPvtData;
@@ -1042,8 +1037,12 @@ RwBool func_00391208(RxPipelineNode *self, const RxPipelineNodeParam *params)
             if (ps2AllPipeData.objInstance != rxINSTANCEDONTINSTANCE)
             {
                 SkyMatNodeData *matData = ps2AllPipeData.matPvtData;
+                RxInstanceFlags flags = ps2AllPipeData.meshInstance;
 
-                ps2AllPipeData.meshInstance |= rxINSTANCEDONTINSTANCE;
+                /* TODO(#1587) the original's exact statements are unknown: the game needs the constant 1 stored
+                 * here and overwritten in the same block (see the comment above) */
+                ps2AllPipeData.meshInstance = rxINSTANCEDONTINSTANCE;
+                ps2AllPipeData.meshInstance |= flags;
                 if (*ps2AllPipeData.cacheEntryRef)
                 {
                     if (matData->meshInstanceTest)
