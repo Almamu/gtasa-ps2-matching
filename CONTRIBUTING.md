@@ -318,7 +318,13 @@ moves a number:
   the form here: the variable's location list starts at the difference's vsub, has a hole over the product and
   resumes after the sum, which a single initialiser can't give, so where a near miss's constants or operands are
   numbered in an unexplained order, read the location lists of the locals involved (Android's
-  `tools/locals.py`, `llvm-dwarfdump --name=`) for values a variable held mid-expression.
+  `tools/locals.py`, `llvm-dwarfdump --name=`) for values a variable held mid-expression. The DWARF's other parts
+  help as much (four more matches, 2026-12-22): a scope that starts after a test's branch means the test was outside
+  the block (RemoveLocTris, below); the decl lines of a block's locals and of its inlined calls give its statements one
+  per line (FixHeading: `CVector APrime;`, `APrime = vCar;`, `APrime *= alpha;` on three lines, where Android's
+  initialiser copies vCar through memory here); a block with no locals of its own rules out helper locals
+  (CWeaponEffects::Render's inset arrow); and `[no location]` locals are dead code the original had (CClouds::Render,
+  next point but one). The line table (`llvm-dwarfdump --debug-line`) maps each ARM instruction to its line.
 - **A named local's load stays where it's used, inlines included**: for a local `x` (address taken, say by sscanf),
   `Get(&x) * 256.0f`, `Id(x) * 256.0f` and an inline taking `const float &` all load x after the constant. Only a load
   the compiler doesn't tie to the variable (a member function through a cast pointer, `((Box *)&x)->Get()`) is
@@ -352,6 +358,9 @@ moves a number:
   body of `if (w != h) a = ...;` (a dead), then the branch (now to the next block), but not the loads it read; `<` or
   `>` leave their `slt` too. The join stays a padded branch target, though, so it costs an alignment nop where the
   next instruction is at 4 mod 8 (CClouds::Render's dead raster loads, 0x002EC404, aren't this for that reason).
+  Dead locals that take a load and are then halved leave the loads too, with no branch or label: CClouds::Render's are
+  libGTASA's location-less `frameBuffer`, `ScreenWidth`, `ScreenHeight`, `HalfScreenWidth = ScreenWidth / 2` and
+  `HalfScreenHeight` (matched 2026-12-22); without the halves, or with `>> 1` for them, the loads go as well.
 - **A constant passed to an inline is numbered after the other argument's load even as the first argument**:
   `MultNorm(1.0f / 255.0f, p->x)` generates the load, then the constant (`mul.s` still takes the constant first), where
   the product written at the call, `NormalizeMultErr(p->x * (1.0f / 255.0f))`, materialises the constant first. So a
@@ -447,8 +456,12 @@ Metrowerks unit (all 416 units of the nine targets: 18215 colourings, 317 of the
   value a number that late is IRO_SplitLifetimes (0x533e30, the optimiser's last pass, after strength reduction and
   the CSE): for each variable the web of its first definition in code order keeps the variable, and every other web
   becomes a new temporary (0x533d10; the trace prints `Splitting range for variable` with the web's def and use
-  sets). One pLocTri for both blocks splits off the second block's web, not the first's; the game's numbering
-  needs the first block's pointer to be a later web of its variable, which no plausible shape found gives.
+  sets). One pLocTri for both blocks splits off the second block's web, not the first's. What the game has is
+  neither (matched 2026-12-22, from libGTASA's DWARF, where each pLocTri scope starts after the null test's branch):
+  `if (pEntry->m_LocTriArray[i]) { CPlantLocTri *pLocTri = pEntry->m_LocTriArray[i]; ... }`. The second read is a
+  common subexpression of the test's, and the second pass's CSE (after strength reduction) makes it a temporary
+  numbered above the offset. So a pointer that the game numbers above an optimiser temporary may be a re-read of
+  something the code just tested.
 - **A value the IR optimiser hoists out of a loop numbers above the loop's named locals and the back end's
   temporaries come above it**, so in a sweep where they all wait it pops before the macros' pointers and after the
   block's loads' temporaries. CCollision::ProcessColModels' triangle loops have the game's registers only with named
