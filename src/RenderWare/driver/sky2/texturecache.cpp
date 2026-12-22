@@ -705,31 +705,26 @@ extern "C" void func_003695B0(RwRaster *raster)
 extern "C" void SyncDCache(void *start, void *end);
 
 // Builds the DMA chain that uploads size bytes from address to the GS in IMAGE transfers of at most 0x7FEE quadwords,
-// in the 64-byte aligned buffer. The CNT quadword's halves are set up beforehand, its tag first (0x00369AF8).
-// TODO(#1109): near-miss (the same loop, 106 instructions to the original's 109). EOP and the REF id are shifted at run
-// time (0x00369B80-0x00369B8C), so they are set per chunk (the identical arms, as func_00367258's, TODO(#1502)). Left:
-// the game keeps persistent in $s3 across the loop (0x00369B2C) though nothing reads it, and with it the cnt tag in
-// $s0 and the 0x50000000 in $a3 (ours $t9 and $s1); an unused use of persistent that the jump pass removes after
-// register allocation would explain it (a test around the return gives a movn instead). An `else if (persistent)`
-// arm identical to the else gives that (45/109), but gcc 2.95 only inlines a function of fewer than 8 * (8 + its
-// arguments) insns as expanded (96 here; 3 times that in insn uids): this is 94, that 99, so func_00366BB0 would stop
-// inlining it. -finline-limit-N doesn't move that threshold; a fifth (unused) parameter does (8 * 13 = 104 insns,
-// 312 uids), and nothing of one would show (the copy never reads $t0, the caller's argument is dead once inlined).
-// The use is after the loop: one there (identical SyncDCache arms) gives persistent a priority below the loop's
-// constants, so it lands in $s3 and the 0x50000000 in $a3, and the loop is then the game's register for register; a
-// use inside the loop gets $a3 for persistent instead. The tail's MAKE128s take their low half first in the game
-// (0x00369BF8), as tmp and tmp1 statements give, but each line costs an insn uid. (A source line's statements share
-// one line note, so a statement macro costs one uid for all of them.) The game's tail is one block for the scheduler
-// (the copy's address is loaded before the first end quadword's store, 0x00369C10), so the use of persistent is gone
-// by then (sched2 runs before jump2's cross-jumping): identical arms around the tail merge only on one source line
-// (an asm's operands carry its line) and with a return in each (flow.c puts a (use (const_int 0)) after a call that
-// ends a block falling into a label, which stops the SyncDCache arms' cross-jump), and then are 133 insns, too many
-// to inline. An arm that only flow finds dead after the call (`if (persistent) qwc *= 2;`, five parameters) gives
-// func_00366BB0 15 differ (its persistent the game's $s5 to the end: 2 refs, the lowest priority), but here the
-// branch, left around nothing, goes before sched2 and takes the zero extension with it (the game keeps it,
-// 0x00369B2C: its arm still held something until jump2, e.g. a move that only becomes a no-op after allocation), and
-// the loop's temporaries move (59 differ).
-extern "C" void *func_00369AC8(void *buffer, RwUInt32 address, long size, RwUInt8 persistent)
+// in the 64-byte aligned buffer (name invented). The CNT quadword's halves are set up beforehand, its tag first
+// (0x00369AF8). An inline helper that func_00366BB0 and func_00369AC8 share: the file's functions are in address order
+// elsewhere (as every driver unit's are), and func_00369AC8 comes after skyTexCacheEndFrame (0x00369AC0), near the end,
+// while func_00366BB0 (0x00366BB0, the file's first) has its code inlined; gcc 2.95 inlines only what it has already
+// compiled, so the code was defined before both. As an `inline` function it is also past the -O3 size limit
+// (8 * (8 + arguments) insns, 3 times that in insn uids) that a plain func_00369AC8 only just fits under (286 of 288
+// uids), which left no room for the persistent test below.
+// EOP and the REF id are shifted at run time (0x00369B80-0x00369B8C), so they are set per chunk (the identical arms,
+// as func_00367258's, TODO(#1502)). The tail's MAKE128s take their low half first (0x00369BF8), as tmp and tmp1
+// statements give.
+// TODO(#1109): near-miss (func_00369AC8 19 of 109 differ, func_00366BB0 65 of 158). The game keeps persistent in $s3
+// across the loop (0x00369B2C, func_00366BB0's $s5) though nothing reads it: a use after the loop that goes away after
+// register allocation. This stand-in (`if (persistent) result = buffer; else result = buffer;` before the flush) gives
+// the game's loop register for register, but jump's conditional-move conversion keeps it as a movz of a copy
+// (0x00369C5C). Not it: the same test around the return or the flush, with or without a return in each arm (movn, or
+// the flush's arguments split from the tail's block), the whole tail in each arm (the D_0082A880 address hoisted).
+// A lead: before reload a USE or CLOBBER insn counts as active (jump.c's active_insn_p), after it not, so an arm left
+// holding only one (a return value's set that reload_cse finds already in $v0 leaves a USE) keeps its branch until
+// jump2, which then deletes it as a jump to the next insn.
+static inline void *MakeUploadChain(void *buffer, RwUInt32 address, long size, RwUInt8 persistent)
 {
     RwUInt128 *packet = (RwUInt128 *)(((RwUInt32)buffer + 0x3F) & ~0x3F);
     RwInt32 qwc = (RwInt32)((size + 15) >> 4);
@@ -737,6 +732,7 @@ extern "C" void *func_00369AC8(void *buffer, RwUInt32 address, long size, RwUInt
     u_long tmp, tmp1;
     RwUInt128 cnt;
     RwInt32 i;
+    void *result;
 
     tmp = 0x10000001;
     tmp1 = (u_long)0x50000001 << 32;
@@ -775,15 +771,29 @@ extern "C" void *func_00369AC8(void *buffer, RwUInt32 address, long size, RwUInt
     {
         RwUInt128 qword;
 
-        MAKE128(qword, (u_long)0x50000002 << 32, 0x60000002);
+        tmp = 0x60000002;
+        tmp1 = (u_long)0x50000002 << 32;
+        MAKE128(qword, tmp1, tmp);
         *packet++ = qword;
-        MAKE128(qword, 0xE, ((u_long)1 << 60) | 0x8001);
+        tmp = ((u_long)1 << 60) | 0x8001;
+        tmp1 = 0xE;
+        MAKE128(qword, tmp1, tmp);
         *packet++ = qword;
         *packet++ = D_0082A880[0];
     }
 
+    if (persistent)
+        result = buffer;
+    else
+        result = buffer;
     SyncDCache((void *)(((RwUInt32)buffer + 0x3F) & ~0x3F), (RwUInt8 *)packet + 127);
-    return buffer;
+    return result;
+}
+
+// The chain builder on its own (name unknown; nothing in the game calls it).
+extern "C" void *func_00369AC8(void *buffer, RwUInt32 address, long size, RwUInt8 persistent)
+{
+    return MakeUploadChain(buffer, address, size, persistent);
 }
 
 extern "C" void func_0034E468(RwUInt32 count);
@@ -791,10 +801,9 @@ extern "C" void *func_0034EF80(RwUInt32 size, RwUInt32 flags);
 
 // Builds the DMA chain that uploads a width by height image of the given depth from address (name invented): the
 // buffer is RenderWare's memory when it is kept (persistent), or the DMA's own for this frame, sized for the transfers
-// of at most 0x7FEE quadwords the image takes; the chain is func_00369AC8's.
-// TODO(#1109): draft (158 instructions, this 155): the allocation, then func_00369AC8 inlined (-O3), which brings
-// that function's differences (the game keeps persistent in $s5 to the end, 0x00366BD4, and the aligned buffer in
-// $s4).
+// of at most 0x7FEE quadwords the image takes; the chain is MakeUploadChain's.
+// TODO(#1109): draft (158 instructions, this 157): MakeUploadChain's differences (its stand-in's movz, 0x00366CB0) and
+// the registers they move (the aligned buffer's $s4 kept to the flush, 0x00366CBC).
 extern "C" void *func_00366BB0(RwUInt32 width, RwUInt32 height, RwUInt32 address, RwUInt32 depth, RwUInt8 persistent)
 {
     u_long size = (width * height * depth) >> 3;
@@ -808,7 +817,7 @@ extern "C" void *func_00366BB0(RwUInt32 width, RwUInt32 height, RwUInt32 address
         buffer = func_0034EF80((RwInt32)(((size + 15) / (0x7FEE * 16) + 1) * 3 * sizeof(RwUInt128) + 0xB0), 0);
     }
 
-    return func_00369AC8(buffer, address, size, persistent);
+    return MakeUploadChain(buffer, address, size, persistent);
 }
 
 extern const RwInt32 D_0064F488[8] = {8, 8, 8, 8, 16, 16, 16, 16}; // a palette's width in the upload by depth - 1
