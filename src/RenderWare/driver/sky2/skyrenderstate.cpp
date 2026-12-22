@@ -1,31 +1,31 @@
 #include "Game/RwStuff/PS2GSState.h"
 
-extern RwBool D_00667AD0;
-extern RwBool D_00667AD4;
+extern RwBool skyTSClipperMode;
+extern RwBool skyTLClipperMode;
 extern RwRaster *D_00667A60;
 extern RwRaster *D_00667A64;
 
 extern "C" RwBool RpSkySelectTrueTSClipper(RwBool enabled)
 {
-    D_00667AD0 = enabled;
+    skyTSClipperMode = enabled;
     return TRUE;
 }
 
 extern "C" RwBool RpSkyGetTrueTSClipper()
 {
-    return D_00667AD0;
+    return skyTSClipperMode;
 }
 
 extern "C" RwBool SetPipelineClippingEnabled(RwBool enabled)
 {
-    D_00667AD4 = enabled;
+    skyTLClipperMode = enabled;
     return TRUE;
 }
 
 // Returns the flag set by SetPipelineClippingEnabled.
 extern "C" RwBool func_0035AF60()
 {
-    return D_00667AD4;
+    return skyTLClipperMode;
 }
 
 // The Sky SDK's display-buffer getter is just before the draw-buffer getter at 0x0035B020.
@@ -43,8 +43,8 @@ extern const RwVideoMode *D_006679F8;
 extern RwBool D_0066C330;
 extern RwUInt32 D_0066C334;
 extern long D_00667A58;
-extern RwBool D_0066C360;
-extern RwReal D_0066C364;
+extern RwBool skyFogDistanceIsFarPlane;
+extern RwReal skyFogDistance;
 extern RwInt32 D_00667A78;
 
 // The names of these Sky state selectors are inferred.
@@ -73,10 +73,10 @@ extern "C" RwBool GetSkyRenderState(RwInt32 state, void *value)
         *static_cast<RwInt32 *>(value) = skyTest_1;
         break;
     case skyRENDERSTATEFOGDISTANCE:
-        if (D_0066C360)
+        if (skyFogDistanceIsFarPlane)
             *static_cast<RwReal *>(value) = 0.0f;
         else
-            *static_cast<RwReal *>(value) = D_0066C364;
+            *static_cast<RwReal *>(value) = skyFogDistance;
         break;
     case skyRENDERSTATEMIPMAPLEVELS:
         *static_cast<RwInt32 *>(value) = D_00667A78;

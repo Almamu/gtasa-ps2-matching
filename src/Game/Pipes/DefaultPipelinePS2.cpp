@@ -274,27 +274,27 @@ RwBool DefaultAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix)
     if ((flags & 1) == 1)
     {
         pData->primitiveGroupSize = 4;
-        pData->vifFlags = D_00667AC0;
+        pData->vifFlags = skyTransType;
     }
     else if ((flags & 0xFF) == 0 || (flags & 2) == 2)
     {
         pData->primitiveGroupSize = 3;
-        pData->vifFlags = D_00667AC0 | 4;
+        pData->vifFlags = skyTransType | 4;
     }
     else if ((flags & 0x10) == 0x10)
     {
         pData->primitiveGroupSize = 4;
-        pData->vifFlags = D_00667AC0;
+        pData->vifFlags = skyTransType;
     }
     else if ((flags & 8) == 8)
     {
         pData->primitiveGroupSize = 2;
-        pData->vifFlags = D_00667AC0 | 0x10;
+        pData->vifFlags = skyTransType | 0x10;
     }
     else
     {
         pData->primitiveGroupSize = 1;
-        pData->vifFlags = D_00667AC0 | 0x14;
+        pData->vifFlags = skyTransType | 0x14;
     }
     if (mode != 2)
         pData->vifFlags |= 2;
@@ -378,27 +378,27 @@ RwBool DefaultSkinAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix
     if ((flags & 1) == 1)
     {
         pData->primitiveGroupSize = 4;
-        pData->vifFlags = D_00667AC0;
+        pData->vifFlags = skyTransType;
     }
     else if ((flags & 0xFF) == 0 || (flags & 2) == 2)
     {
         pData->primitiveGroupSize = 3;
-        pData->vifFlags = D_00667AC0 | 4;
+        pData->vifFlags = skyTransType | 4;
     }
     else if ((flags & 0x10) == 0x10)
     {
         pData->primitiveGroupSize = 4;
-        pData->vifFlags = D_00667AC0;
+        pData->vifFlags = skyTransType;
     }
     else if ((flags & 8) == 8)
     {
         pData->primitiveGroupSize = 2;
-        pData->vifFlags = D_00667AC0 | 0x10;
+        pData->vifFlags = skyTransType | 0x10;
     }
     else
     {
         pData->primitiveGroupSize = 1;
-        pData->vifFlags = D_00667AC0 | 0x14;
+        pData->vifFlags = skyTransType | 0x14;
     }
     if (mode != 2)
         pData->vifFlags |= 2;
@@ -481,25 +481,25 @@ struct PS2AllResEntryHeader
 };
 
 extern "C" void func_0034FA68(PS2AllResEntryHeader *header);
-extern "C" void func_003695B0(RwRaster *raster);
-extern "C" RwBool func_003689C8(RwRaster *raster, RwBool wait);
+extern "C" void skyTexCachePrefetchRaster(RwRaster *raster);
+extern "C" RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
 extern "C" void func_0038E5F0(RwTextureFilterMode mode);
 extern "C" void func_0038E648(const RwRGBA *colour, RwReal scale);
 extern "C" void func_0038E6C0(const RwSurfaceProperties *surfProps, RwReal extra);
 extern RwRaster *D_0066C310;
 extern RwBool D_0066C318;
 extern RwInt32 D_0066C31C;
-extern RwBool D_00667AD0;
-extern RwBool D_00667AD4;
-extern RwUInt32 D_00667AC8;
-extern RwUInt32 D_00667ACC;
-extern void *D_00667AC4;
+extern RwBool skyTSClipperMode;
+extern RwBool skyTLClipperMode;
+extern RwUInt32 skyUserSwitch1;
+extern RwUInt32 skyUserSwitch2;
+extern void *skyUploadedCode;
 extern long D_00667A50;
-extern RwUInt128 D_00600F90;
-extern RwUInt128 D_00601010;
-extern RwUInt128 D_00601020;
-extern RwUInt128 D_00601030;
-extern RwUInt128 D_00601040;
+extern RwUInt128 gifTag128;
+extern RwUInt128 skyClipVect1;
+extern RwUInt128 skyClipVect2;
+extern RwUInt128 skyCClipVect1;
+extern RwUInt128 skyCClipVect2;
 extern RwSurfaceProperties gLightSurfProps;  // VehicleModelInfo.cpp's: a light's surface when it's on, 16, 0, 0
 
 #define ADD_TO_PKT(q) (*D_0066C270 = (q), D_0066C270++)
@@ -554,7 +554,7 @@ colourDone:
 
     // asynchronous texture upload
     if (pData->texture)
-        func_003695B0(pData->texture->raster);
+        skyTexCachePrefetchRaster(pData->texture->raster);
 
     // synchronous texture upload
     RwTexture *pTexture = pData->texture;
@@ -572,7 +572,7 @@ colourDone:
         if (pRaster)
         {
             skyPrim_State |= 0x10;
-            func_003689C8(pRaster, FALSE);
+            skyTexCacheAccessRaster(pRaster, FALSE);
         }
         else
             skyPrim_State &= ~0x10;
@@ -620,10 +620,10 @@ colourDone:
         else
             skyPrim_State &= ~0x40;
         prim = skyPrim_State | pData->primType;
-        tmp = ((RwUInt64 *)&D_00600F90)[0] & ~((RwUInt64)0x7FF << 47);
+        tmp = ((RwUInt64 *)&gifTag128)[0] & ~((RwUInt64)0x7FF << 47);
         tmp |= ((RwUInt64)prim & 0x7FF) << 47;
-        MAKE128(ltmp, ((RwUInt64 *)&D_00600F90)[1], tmp);
-        D_00600F90 = ltmp;
+        MAKE128(ltmp, ((RwUInt64 *)&gifTag128)[1], tmp);
+        gifTag128 = ltmp;
         ADD_TO_PKT(ltmp);
     }
 
@@ -658,21 +658,21 @@ colourDone:
         tmp = ((RwUInt64)0x6C0303FD << 32) | 0x01000404;
         MAKE128(ltmp, tmp, 0L);
         ADD_TO_PKT(ltmp);
-        if ((D_00667AD0 && !(transType & 4)) || (D_00667AD4 && (transType & 4)))
+        if ((skyTSClipperMode && !(transType & 4)) || (skyTLClipperMode && (transType & 4)))
         {
             transType |= 8;
-            ADD_TO_PKT(D_00601030);
-            ADD_TO_PKT(D_00601040);
+            ADD_TO_PKT(skyCClipVect1);
+            ADD_TO_PKT(skyCClipVect2);
         }
         else
         {
-            ADD_TO_PKT(D_00601010);
-            ADD_TO_PKT(D_00601020);
+            ADD_TO_PKT(skyClipVect1);
+            ADD_TO_PKT(skyClipVect2);
         }
-        D_00667AC8 = 0;
+        skyUserSwitch1 = 0;
         if (D_0066C31C == 3)
-            D_00667AC8 = 0x20;
-        tmp = ((RwUInt64)D_00667ACC << 32) | D_00667AC8;
+            skyUserSwitch1 = 0x20;
+        tmp = ((RwUInt64)skyUserSwitch2 << 32) | skyUserSwitch1;
         tmp1 = transType;
         MAKE128(ltmp, tmp, tmp1);
         ADD_TO_PKT(ltmp);
@@ -726,13 +726,13 @@ colourDone:
     pData->vu1CodeIndex = ((pData->transType & 0x20) >> 5) | ((pData->transType & 0x18) >> 2);
     {
         void *code = pData->matPvtData->vu1CodeArray[pData->vu1CodeIndex];
-        if (D_00667AC4 != code)
+        if (skyUploadedCode != code)
         {
             RwUInt128 ltmp;
             RwUInt64 tmp = ((RwUInt64)(RwUInt32)code << 32) | 0x50000000;
             MAKE128(ltmp, 0L, tmp);
             ADD_TO_PKT(ltmp);
-            D_00667AC4 = code;
+            skyUploadedCode = code;
         }
     }
 

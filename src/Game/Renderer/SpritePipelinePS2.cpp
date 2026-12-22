@@ -979,7 +979,7 @@ struct PS2ImmediateModeGlobals
 extern PS2ImmediateModeMeshState D_00601370;
 extern RwMeshCache D_00667BE8;
 extern RwInt32 D_0066C3C0;
-extern RwUInt8 D_00667AC0;
+extern RwUInt8 skyTransType;
 // the immediate-mode pipelines' meshes' materials (untextured white, alpha 254), in .data after each material
 // pipeline's VU program table
 RpMaterial D_0064B5A0 = { NULL, { 255, 255, 255, 254 }, NULL, { 1.0f, 1.0f, 1.0f }, 1, 0 };
@@ -1035,27 +1035,27 @@ static inline RwBool SetupPS2ImmediateModeAtomic(rwPS2AllPipeData *pObject, RwMa
     if ((flags & 1) == 1)
     {
         pObject->primitiveGroupSize = 4;
-        pObject->vifFlags = D_00667AC0;
+        pObject->vifFlags = skyTransType;
     }
     else if ((flags & 0xFF) == 0 || (flags & 2) == 2)
     {
         pObject->primitiveGroupSize = 3;
-        pObject->vifFlags = D_00667AC0 | 4;
+        pObject->vifFlags = skyTransType | 4;
     }
     else if ((flags & 0x10) == 0x10)
     {
         pObject->primitiveGroupSize = 4;
-        pObject->vifFlags = D_00667AC0;
+        pObject->vifFlags = skyTransType;
     }
     else if ((flags & 8) == 8)
     {
         pObject->primitiveGroupSize = 2;
-        pObject->vifFlags = D_00667AC0 | 0x10;
+        pObject->vifFlags = skyTransType | 0x10;
     }
     else
     {
         pObject->primitiveGroupSize = 1;
-        pObject->vifFlags = D_00667AC0 | 0x14;
+        pObject->vifFlags = skyTransType | 0x14;
     }
     if (mode != PS2_IMMEDIATE_NO_CLIP)
         pObject->vifFlags |= 2;

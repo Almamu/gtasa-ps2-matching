@@ -10,8 +10,8 @@
 	.data
 
 	; VU1 memory RenderWare's driver fills before a batch (names are ours): the lights (ps2allatomic.c, at the
-	; atomic pipeline's VIF offset, 0x3D0 by default), the camera block (skyinst.c's func_00363E38, from
-	; func_003666D0's values) and the material's (ps2allbridge.h's RpMeshPS2All*Upload macros)
+	; atomic pipeline's VIF offset, 0x3D0 by default), the camera block (skyinst.c's openVU1LightingBatch, from
+	; skyVU1CameraSetup's values) and the material's (ps2allbridge.h's RpMeshPS2All*Upload macros)
 	.equ VU1_LIGHT_MATRIX,  976	; 976-979: the lights' space (the object's inverse matrix, scaled)
 	.equ VU1_LIGHTS,        980	; the lights: colour + type, then direction / position, ...; an empty one ends them
 	.equ VU1_MATRIX,        1008	; 1008-1011: object to camera (the LTM times the view matrix), a row each, w = z
@@ -26,7 +26,7 @@
 					;    z: the projection's z term (-2fn/(f-n), parallel -(f+n)/(f-n)), w: far
 	.equ VU1_CLIP_Y,        1022	; likewise for the height; z: (f+n)/(f-n) (parallel 2/(f-n)), w: near
 	.equ VU1_SWITCH,        1023	; x: the transform flags (1 fog, 2 clip, 4 list, 8 the tight clip frame),
-					;    z: 0x20 when culling front faces, w: D_00667ACC
+					;    z: 0x20 when culling front faces, w: skyUserSwitch2
 	; uploaded by CarEnvMapAtomicPipelineSetup (UploadCarFxBoneMatrices)
 	.equ BONE_MATRICES,     0x2d0	; the bone matrices, four qwords each (CAR_ENVMAP_BONE_MATRICES_VU_ADDR)
 	; the program's own

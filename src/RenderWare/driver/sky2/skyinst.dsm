@@ -6,10 +6,10 @@
 ; game's bytes. tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA packet whose VIF codes upload
 ; the code that follows (DMA/MPG, .EndMPG, .EndDmaData). Names (symbols, labels, register roles) are ours.
 ;
-; A batch (skyinst.c's func_00363900 opens it, addCopyVU1Line/addCopyVU1Triangle and the primitive copiers fill it):
+; A batch (skyinst.c's openVU1Batch2D opens it, addCopyVU1Line/addCopyVU1Triangle and the primitive copiers fill it):
 ;   VU1_SCREEN_OFFSET..VU1_COLOUR_SCALE (1017-1019), sent with every batch: the raster's offset, the GIF tag (PRIM
-;   set) and the colour scale (D_006010E0, or D_006010F0 when textures are modulated: skyPrim_State 0x10);
-;   VU1_FAR and VU1_FOG (1013, 1014), left by the camera's set-up (func_003666D0);
+;   set) and the colour scale (skyColScale, or skyColScaleModulated when textures are modulated: skyPrim_State 0x10);
+;   VU1_FAR and VU1_FOG (1013, 1014), left by the camera's set-up (skyVU1CameraSetup);
 ;   the input buffer (VIF TOPS, double buffered by BASE/OFFSET), ITOP primitives of 2 (lines) or 3 (triangles)
 ;   RwIm2DVertex of four qwords:
 ;     +0  x, y, z (screen), w: the camera depth (for fog)

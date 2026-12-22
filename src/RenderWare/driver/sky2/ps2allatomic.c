@@ -564,7 +564,7 @@ void func_00391EE0(RpAtomic *atomic, RxPS2AllPipeData *ps2AllPipeData)
 extern RwInt32 meshCacheGeometryOffset;
 extern RwInt32 D_0066C3EC;
 extern RwInt32 D_0066C30C;
-extern RwUInt8 D_00667AC0;
+extern RwUInt8 skyTransType;
 extern RwMeshCache **func_0038FD98(RwMeshCache **meshCache, RwUInt32 numMeshes);
 extern const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic);
 extern RpLight *SkyAddAtomicLight(RpLight *light, void *data);
@@ -682,27 +682,27 @@ typedef struct RpLightTie
         if ((_flags & 1) == 1)                                                                     \
         {                                                                                          \
             (_p2apd)->primType = 4;                                                                \
-            (_p2apd)->transType = D_00667AC0;                                                      \
+            (_p2apd)->transType = skyTransType;                                                                        \
         }                                                                                          \
         else if ((_flags & 0xFF) == 0 || (_flags & 2) == 2)                                        \
         {                                                                                          \
             (_p2apd)->primType = 3;                                                                \
-            (_p2apd)->transType = D_00667AC0 | 4;                                                  \
+            (_p2apd)->transType = skyTransType | 4;                                                                    \
         }                                                                                          \
         else if ((_flags & 0x10) == 0x10)                                                          \
         {                                                                                          \
             (_p2apd)->primType = 4;                                                                \
-            (_p2apd)->transType = D_00667AC0;                                                      \
+            (_p2apd)->transType = skyTransType;                                                                        \
         }                                                                                          \
         else if ((_flags & 8) == 8)                                                                \
         {                                                                                          \
             (_p2apd)->primType = 2;                                                                \
-            (_p2apd)->transType = D_00667AC0 | 0x10;                                               \
+            (_p2apd)->transType = skyTransType | 0x10;                                                                 \
         }                                                                                          \
         else                                                                                       \
         {                                                                                          \
             (_p2apd)->primType = 1;                                                                \
-            (_p2apd)->transType = D_00667AC0 | 0x14;                                               \
+            (_p2apd)->transType = skyTransType | 0x14;                                                                 \
         }                                                                                          \
                                                                                                    \
         if ((_inFrustum) != SKYFRUSTUMINSIDE)                                                      \
@@ -903,7 +903,7 @@ RwUInt128 D_0082AA40[129];
 extern RwRGBA D_00667BD8[];
 extern RwInt32 _rxPipelineGlobalsOffset;
 extern RwModuleInfo resourcesModule;
-extern void func_00363E38(RwMatrix *transform, RwReal *lights, RwUInt32 numQW);
+extern void openVU1LightingBatch(RwMatrix *transform, RwReal *lights, RwUInt32 numQW);
 extern RwBool func_003915B8(RxPS2AllPipeData *ps2AllPipeData);
 
 #define RXPIPELINEGLOBAL(var) (RWPLUGINOFFSET(struct { RwUInt8 pad[0x44]; RxPipeline *currentMaterialPipeline; }, RwEngineInstance, _rxPipelineGlobalsOffset)->var)
@@ -987,7 +987,7 @@ RwBool func_00391208(RxPipelineNode *self, const RxPipelineNodeParam *params)
         *(RwUInt128 *)gLightingPacketCursor = ltmp;
     }
 
-    func_00363E38(transform, gLightingPacketCursor, gLightingPacketQuadwordCount);
+    openVU1LightingBatch(transform, gLightingPacketCursor, gLightingPacketQuadwordCount);
 
     {
         RpMeshHeader *meshHeader = ps2AllPipeData.meshHeader;

@@ -55,8 +55,8 @@ enum SkyRenderState
 
 RwBool D_0066C330;
 RwUInt32 D_0066C334;
-extern RwBool D_0066C360;
-extern RwReal D_0066C364;
+extern RwBool skyFogDistanceIsFarPlane;
+extern RwReal skyFogDistance;
 /* The GS ALPHA_1 and TEST_1 shadows (the game's pipelines read them too) and the mipmap level count */
 u_long D_00667A58 = 0;
 u_long skyTest_1 = 0;
@@ -140,8 +140,8 @@ RwBool SetSkyRenderState(RwInt32 state, void *value)
         }
         return FALSE;
     case skyRENDERSTATEFOGDISTANCE:
-        D_0066C360 = FALSE;
-        D_0066C364 = *(RwReal *)value;
+        skyFogDistanceIsFarPlane = FALSE;
+        skyFogDistance = *(RwReal *)value;
         break;
     case skyRENDERSTATEMIPMAPLEVELS:
     {
@@ -191,9 +191,9 @@ SkyFogPacket D_0082A530; /* exponential */
 SkyFogPacket D_0082A610; /* exponential squared */
 SkyFogPacket D_0082A6F0; /* no fog */
 
-extern RwUInt8 D_00667AC0; /* the VU1 code's flags: 1 fog, 0x20 back face culling */
-extern void func_003695B0(RwRaster *raster);
-extern RwBool func_003689C8(RwRaster *raster, RwBool context2);
+extern RwUInt8 skyTransType; /* the VU1 code's flags: 1 fog, 0x20 back face culling */
+extern void skyTexCachePrefetchRaster(RwRaster *raster);
+extern RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool context2);
 
 /* One A+D register write: the GIF tag and the register, into the packet the caller opened with func_0034E968 (name
  * invented), through the caller's tmp, tmp1 and ltmp as skygraphics.cpp's SKYADDREGISTER is: the value and the
@@ -240,8 +240,8 @@ RwBool SkyRenderStateSet(RwRenderState state, void *value)
         D_0066C310 = raster;
         if (raster)
         {
-            func_003695B0(raster);
-            if (func_003689C8(D_0066C310, FALSE))
+            skyTexCachePrefetchRaster(raster);
+            if (skyTexCacheAccessRaster(D_0066C310, FALSE))
             {
                 skyPrim_State |= 0x10;
                 if ((D_0066C310->cFormat & 0xF) == (rwRASTERFORMAT888 >> 8))
@@ -500,12 +500,12 @@ RwBool SkyRenderStateSet(RwRenderState state, void *value)
         if (param)
         {
             skyPrim_State |= 0x20;
-            D_00667AC0 |= 1;
+            skyTransType |= 1;
         }
         else
         {
             skyPrim_State &= ~0x20;
-            D_00667AC0 &= ~1;
+            skyTransType &= ~1;
         }
         break;
 
@@ -543,9 +543,9 @@ RwBool SkyRenderStateSet(RwRenderState state, void *value)
 
     case rwRENDERSTATECULLMODE:
         if (param == rwCULLMODECULLNONE)
-            D_00667AC0 &= ~0x20;
+            skyTransType &= ~0x20;
         else
-            D_00667AC0 |= 0x20;
+            skyTransType |= 0x20;
         D_0066C31C = param;
         break;
 
@@ -935,8 +935,8 @@ struct SkyCameraExt
 RwInt32 D_0066C30C; /* the camera plugin's offset */
 const RwVideoMode *D_006679F8 = NULL;
 RwBool skyTexCacheRestoreRequired = FALSE;
-extern void func_00369368(void);
-extern void func_003666D0(RwCamera *camera);
+extern void skyTexCacheRestoreRaster(void);
+extern void skyVU1CameraSetup(RwCamera *camera);
 extern RwReal D_00663240; /* the guard band's half size */
 u_long D_00667A80 = 0; /* the display's XYOFFSET x and y */
 u_long D_00667A88 = 0;
@@ -995,7 +995,7 @@ RwBool SkyCameraBeginUpdate(void *out, void *cameraIn, RwInt32 flags)
 
     if (skyTexCacheRestoreRequired)
     {
-        func_00369368();
+        skyTexCacheRestoreRaster();
         skyTexCacheRestoreRequired = FALSE;
     }
 
@@ -1066,7 +1066,7 @@ RwBool SkyCameraBeginUpdate(void *out, void *cameraIn, RwInt32 flags)
     MAKE128(ltmp, tmp1, tmp);
     ADD_TO_PKT(ltmp);
 
-    func_003666D0(camera);
+    skyVU1CameraSetup(camera);
 
     /* The frustum widened to the guard band: the corners pushed out along the view window's sides by the share of the
      * guard band outside the raster, then the side planes through them */
@@ -2069,7 +2069,7 @@ const RwUInt32 D_0064E9E0[32] = {128, 128, 128, 128, 64, 64, 64, 64, 64, 64, 64,
 RwUInt32 D_00667A90 = 0xFC0; /* the mipmap K and L (skydevice.cpp) */
 RwInt32 D_00667A08 = 0; /* set while creating the raster of a version 0 or 1 stream (skynativetexture.c) */
 RwBool8 D_00667A04 = FALSE; /* camera rasters may be larger than the display (skygraphics.cpp) */
-extern void func_00366E28(RwRaster *raster);
+extern void skyCreateRasterUploadChains(RwRaster *raster);
 
 #define E_RW_NOMEM 0x80000013
 
@@ -2729,7 +2729,7 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                         raster->palette = raster->cpPixels + ext->sysMemSize;
                     if (raster->depth == 8)
                         ext->flags |= 2;
-                    func_00366E28(raster);
+                    skyCreateRasterUploadChains(raster);
                 }
                 else
                 {
@@ -4695,7 +4695,7 @@ RwBool func_00358C60(void)
         D_00667A38 = xyOffset;
         D_00667A80 = (xyOffset >> 4) & 0xFFF;
         D_00667A88 = (xyOffset >> 36) & 0xFFF;
-        D_0066C360 = TRUE;
+        skyFogDistanceIsFarPlane = TRUE;
         func_00357C90();
 
         if (((RwVideoMode *)&D_0082A3D0)->flags & 4)

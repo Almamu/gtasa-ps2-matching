@@ -235,7 +235,7 @@ extern "C" RwBool SkyRasterLockPalette(void *paletteOut, void *rasterIn, RwInt32
 #define RwErrorSet func_003332A0
 extern "C" RwInt32 func_003331D8(RwInt32 code, ...);
 extern "C" RwError *func_003332A0(RwError *error);
-extern "C" RwBool func_00368618(RwRaster *raster);
+extern "C" RwBool skyTexCacheReuploadPalette(RwRaster *raster);
 extern "C" void SyncDCache(void *start, void *end);
 
 enum
@@ -280,7 +280,7 @@ extern "C" RwBool SkyRasterUnlockPalette(void *, void *rasterIn, RwInt32)
             {
                 if ((raster->privateFlags & rwRASTERGAMMACORRECTED) != 0 &&
                     RWPLUGINOFFSET(SkyRasterStreamState, raster, skyRasterExt)->cacheEntry)
-                    func_00368618(raster);
+                    skyTexCacheReuploadPalette(raster);
             }
             else
                 SyncDCache(palette, palette + bytes + skyCACHE_LINE_SIZE - 1);

@@ -1,7 +1,7 @@
 #include <rwcore.h>
 
 extern RwInt32 skyRasterExt;
-extern "C" void func_003675B8(RwRaster *raster, RwUInt32 basePointer, RwUInt32 flags);
+extern "C" void skyUploadRaster(RwRaster *raster, RwUInt32 basePointer, RwUInt32 flags);
 
 struct SkyRasterRegisters
 {
@@ -43,7 +43,7 @@ RwUInt32 GetRasterTex0BasePointer(RwRaster *raster)
 
 RwRaster *SetRasterTex0BasePointer(RwRaster *raster, RwUInt32 basePointer)
 {
-    func_003675B8(raster, basePointer, 0);
+    skyUploadRaster(raster, basePointer, 0);
     SkyRasterRegisters *ext = RWPLUGINOFFSET(SkyRasterRegisters, raster, skyRasterExt);
     const RwUInt32 clutBasePointer = (basePointer + ext->clutOffset) & 0x3FFF;
     const RwUInt32 rasterBasePointer = basePointer & 0x3FFF;
@@ -144,7 +144,7 @@ __asm__(
     ".size GetRasterTex1__FP8RwRasterPUx19RwTextureFilterMode, . - GetRasterTex1__FP8RwRasterPUx19RwTextureFilterMode\n"
     ".previous\n");
 
-extern "C" void func_00367258(RwInt32 width, RwInt32 height, const void *pixels, RwUInt32 basePointer,
+extern "C" void skyUploadImageRows(RwInt32 width, RwInt32 height, const void *pixels, RwUInt32 basePointer,
                               RwUInt32 bufferWidth, RwUInt32 bitsPerPixel, RwUInt32 pixelStorageMode, RwInt32 stride);
 
 // The DMA upload at 0x00369940 requires a 16-byte source address. Name inferred.
@@ -152,6 +152,6 @@ RwBool SkyRasterUploadAlignedPixels(RwInt32 width, RwInt32 height, const void *p
                                    RwUInt32 bufferWidth, RwUInt32 bitsPerPixel, RwUInt32 pixelStorageMode, RwInt32 stride)
 {
     if ((reinterpret_cast<RwUInt32>(pixels) & 0xF) == 0)
-        func_00367258(width, height, pixels, basePointer, bufferWidth, bitsPerPixel, pixelStorageMode, stride);
+        skyUploadImageRows(width, height, pixels, basePointer, bufferWidth, bitsPerPixel, pixelStorageMode, stride);
     return TRUE;
 }

@@ -349,7 +349,7 @@ typedef struct RpLightTie
 extern RwInt32 meshCacheGeometryOffset;
 extern RwInt32 D_0066C3EC;
 extern RwInt32 D_0066C30C;
-extern RwUInt8 D_00667AC0;
+extern RwUInt8 skyTransType;
 extern RwMeshCache **func_0038FD98(RwMeshCache **meshCache, RwUInt32 numMeshes);
 extern const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic);
 extern RpLight *SkyAddAtomicLight(RpLight *light, void *data);
@@ -481,27 +481,27 @@ extern RwUInt128 *D_0066C270;
         if ((_flags & 1) == 1)                                                                     \
         {                                                                                          \
             (_p2apd)->primType = 4;                                                                \
-            (_p2apd)->transType = D_00667AC0;                                                      \
+            (_p2apd)->transType = skyTransType;                                                                        \
         }                                                                                          \
         else if ((_flags & 0xFF) == 0 || (_flags & 2) == 2)                                        \
         {                                                                                          \
             (_p2apd)->primType = 3;                                                                \
-            (_p2apd)->transType = D_00667AC0 | 4;                                                  \
+            (_p2apd)->transType = skyTransType | 4;                                                                    \
         }                                                                                          \
         else if ((_flags & 0x10) == 0x10)                                                          \
         {                                                                                          \
             (_p2apd)->primType = 4;                                                                \
-            (_p2apd)->transType = D_00667AC0;                                                      \
+            (_p2apd)->transType = skyTransType;                                                                        \
         }                                                                                          \
         else if ((_flags & 8) == 8)                                                                \
         {                                                                                          \
             (_p2apd)->primType = 2;                                                                \
-            (_p2apd)->transType = D_00667AC0 | 0x10;                                               \
+            (_p2apd)->transType = skyTransType | 0x10;                                                                 \
         }                                                                                          \
         else                                                                                       \
         {                                                                                          \
             (_p2apd)->primType = 1;                                                                \
-            (_p2apd)->transType = D_00667AC0 | 0x14;                                               \
+            (_p2apd)->transType = skyTransType | 0x14;                                                                 \
         }                                                                                          \
                                                                                                    \
         if (_inF != SKYFRUSTUMINSIDE)                                                              \

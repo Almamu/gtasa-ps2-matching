@@ -21,22 +21,22 @@ extern u_long skyPrim_State;
 extern u_long skyTest_1;
 extern u_long D_00667A50; /* TEX1_1 */
 extern u_long skyClamp_1;
-extern RwUInt128 D_00600F90; /* the GIF tag's shadow, PRIM in bits 47-57 */
-extern RwBool D_00667AD0;
-extern RwBool D_00667AD4;
-extern RwUInt128 D_00601010;
-extern RwUInt128 D_00601020;
-extern RwUInt128 D_00601030;
-extern RwUInt128 D_00601040;
+extern RwUInt128 gifTag128; /* the GIF tag's shadow, PRIM in bits 47-57 */
+extern RwBool skyTSClipperMode;
+extern RwBool skyTLClipperMode;
+extern RwUInt128 skyClipVect1;
+extern RwUInt128 skyClipVect2;
+extern RwUInt128 skyCClipVect1;
+extern RwUInt128 skyCClipVect2;
 extern RwInt32 D_0066C31C;
-extern RwUInt32 D_00667AC8;
-extern RwUInt32 D_00667ACC;
-extern const void *D_00667AC4;
+extern RwUInt32 skyUserSwitch1;
+extern RwUInt32 skyUserSwitch2;
+extern const void *skyUploadedCode;
 
 extern RwBool func_0034E968(RwUInt32 flags, RwUInt32 count);
 extern void func_0034FA68(void *ref);
-extern void func_003695B0(RwRaster *raster);
-extern RwBool func_003689C8(RwRaster *raster, RwBool wait);
+extern void skyTexCachePrefetchRaster(RwRaster *raster);
+extern RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
 
 /* eekernel.h maps DI and EI onto the kernel's DIntr and EIntr calls; the driver inlines DI's loop and EI */
 #undef DI
@@ -209,7 +209,7 @@ static void SkyTex1FilterSetup(RwTextureFilterMode filtering)
             if (raster)                                                                                                \
             {                                                                                                          \
                 skyPrim_State |= 0x10;                                                                                 \
-                func_003689C8(raster, FALSE);                                                                          \
+                skyTexCacheAccessRaster(raster, FALSE);                                                                \
             }                                                                                                          \
             else                                                                                                       \
             {                                                                                                          \
@@ -254,10 +254,10 @@ static void SkyTex1FilterSetup(RwTextureFilterMode filtering)
             skyPrim_State &= ~0x40;                                                                                    \
                                                                                                                        \
         prim = (RwUInt32)skyPrim_State | (_p2apd)->primType;                                                           \
-        tmp = ((u_long *)&D_00600F90)[0] & ~((u_long)0x7FF << 47);                                                     \
+        tmp = ((u_long *)&gifTag128)[0] & ~((u_long)0x7FF << 47);                                                      \
         tmp |= (u_long)(prim & 0x7FF) << 47;                                                                           \
-        MAKE128(ltmp, ((u_long *)&D_00600F90)[1], tmp);                                                                \
-        D_00600F90 = ltmp;                                                                                             \
+        MAKE128(ltmp, ((u_long *)&gifTag128)[1], tmp);                                                                 \
+        gifTag128 = ltmp;                                                                                              \
         ADD_TO_PKT(ltmp);                                                                                              \
     }                                                                                                                  \
     MACRO_STOP
@@ -273,21 +273,21 @@ static void SkyTex1FilterSetup(RwTextureFilterMode filtering)
         tmp = ((u_long)0x6C0303FD << 32) | 0x01000404;                                                                 \
         MAKE128(ltmp, tmp, 0L);                                                                                        \
         ADD_TO_PKT(ltmp);                                                                                              \
-        if ((D_00667AD0 && !(transType & 4)) || (D_00667AD4 && (transType & 4)))                                       \
+        if ((skyTSClipperMode && !(transType & 4)) || (skyTLClipperMode && (transType & 4)))                           \
         {                                                                                                              \
             transType |= 8;                                                                                            \
-            ADD_TO_PKT(D_00601030);                                                                                    \
-            ADD_TO_PKT(D_00601040);                                                                                    \
+            ADD_TO_PKT(skyCClipVect1);                                                                                 \
+            ADD_TO_PKT(skyCClipVect2);                                                                                 \
         }                                                                                                              \
         else                                                                                                           \
         {                                                                                                              \
-            ADD_TO_PKT(D_00601010);                                                                                    \
-            ADD_TO_PKT(D_00601020);                                                                                    \
+            ADD_TO_PKT(skyClipVect1);                                                                                  \
+            ADD_TO_PKT(skyClipVect2);                                                                                  \
         }                                                                                                              \
-        D_00667AC8 = 0;                                                                                                \
+        skyUserSwitch1 = 0;                                                                                            \
         if (D_0066C31C == 3)                                                                                           \
-            D_00667AC8 = 0x20;                                                                                         \
-        tmp = ((u_long)D_00667ACC << 32) | D_00667AC8;                                                                 \
+            skyUserSwitch1 = 0x20;                                                                                     \
+        tmp = ((u_long)skyUserSwitch2 << 32) | skyUserSwitch1;                                                         \
         tmp1 = transType;                                                                                              \
         MAKE128(ltmp, tmp, tmp1);                                                                                      \
         ADD_TO_PKT(ltmp);                                                                                              \
@@ -299,7 +299,7 @@ static void SkyTex1FilterSetup(RwTextureFilterMode filtering)
     MACRO_START                                                                                                        \
     {                                                                                                                  \
         if ((_p2apd)->texture)                                                                                         \
-            func_003695B0((_p2apd)->texture->raster);                                                                  \
+            skyTexCachePrefetchRaster((_p2apd)->texture->raster);                                                      \
     }                                                                                                                  \
     MACRO_STOP
 
@@ -355,14 +355,14 @@ static void SkyTex1FilterSetup(RwTextureFilterMode filtering)
     {                                                                                                                  \
         const void *code = ((SkyMaterialNodeData *)(_p2apd)->matPvtData)->vifPrograms[(_p2apd)->vu1CodeIndex];         \
                                                                                                                        \
-        if (D_00667AC4 != code)                                                                                        \
+        if (skyUploadedCode != code)                                                                                   \
         {                                                                                                              \
             RwUInt128 ltmp;                                                                                            \
             u_long tmp = ((u_long)(RwUInt32)code << 32) | 0x50000000;                                                  \
                                                                                                                        \
             MAKE128(ltmp, 0L, tmp);                                                                                    \
             ADD_TO_PKT(ltmp);                                                                                          \
-            D_00667AC4 = code;                                                                                         \
+            skyUploadedCode = code;                                                                                    \
         }                                                                                                              \
     }                                                                                                                  \
     MACRO_STOP

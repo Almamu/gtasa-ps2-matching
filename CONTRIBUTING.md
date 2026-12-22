@@ -848,7 +848,7 @@ last pass left before the branch.
   RwCameraCreate sets the view matrix's flags with `rwMatrixInitialize` (0x0033D7C0). The note goes on the macro's
   first insn, and `*p++ = q` expands the store before the increment, so a statement macro's `*p++ = q` always issues
   its store first (ps2allbridge.h's ADD_TO_PKT). A macro that starts with a load puts all that follows behind it:
-  skyinst.c's func_00363E38 loads the packet pointer before the DMA tag's constants (0x00363E94) because the load is
+  skyinst.c's openVU1LightingBatch loads the packet pointer before the DMA tag's constants (0x00363E94) because the load is
   the first insn of the macro that writes the tag (OPEN_LOCAL_PKT_CNT).
 - A division's divide-by-zero check (`beql $x,$zero; break 7`) is left out when sched1 made its trap anti-dependent on
   an earlier trap in the block (mips.md's div_trap output looks for that LOG_LINK). A loop note between two divisions
@@ -867,7 +867,7 @@ last pass left before the branch.
 - With `-fstrict-aliasing`, float stores to **distinct symbols** don't alias each other (base_alias_check), but a float
   read through a pointer (`camera->farPlane`) may alias any float store, and a `char`/`RwUInt8` store aliases
   everything. So such a load can't rise above the float stores before it, nor a flags byte's store above the loads
-  before it: the game's interleaving of loads and stores gives the statement order. skyinst.c's func_003666D0 sets
+  before it: the game's interleaving of loads and stores gives the statement order. skyinst.c's skyVU1CameraSetup sets
   its clip planes a qword at a time (0x00366908) and updates the flags byte last in each projection arm (0x00366978).
 - Under `-fstrict-aliasing` the alias sets are c_get_alias_set's: signed and unsigned variants share one (`RwBool`
   and `RwUInt32` conflict), every pointer type has its own, a C++ `bool` (4 bytes in ee-g++, an `lw`) has its own,
@@ -912,7 +912,7 @@ last pass left before the branch.
   can't be tied, so the next dying input is tried: bacameraapi.c's CameraUpdateZShiftScale keeps the screen z range in
   a variable assigned twice (so global), and the fudge, `range * 0.0001f`, takes the constant's register as the
   game's does (0x0033DBA8). The other way round, a count set once (`numHeader = numMatrix + 4;`, not `numHeader += 4`)
-  is local and its shifts stay in its register (skyinst.c's func_00363E38, the UNPACK code built in `$s1`).
+  is local and its shifts stay in its register (skyinst.c's openVU1LightingBatch, the UNPACK code built in `$s1`).
 - block_alloc first gives a register to the quantities with a suggested hard register (qty_phys_sugg: tied by a copy
   to or from a hard register), in qty_sugg_compare's order, and only then colours the rest by priority.
   qty_sugg_compare puts every quantity suggested by a plain copy (`x = $a0`, `$a1 = x`) before those suggested by
@@ -994,12 +994,12 @@ preferences, then the dispositions):
 - **Preferences**: a set gets its destination a preference for the hard register of its source, or of its source's
   *first operand* (`x = a | b` prefers a's register, `x = b | a` b's); the preferences of a pseudo that dies in an insn
   setting another are merged into that one. The first preferred register that's free wins. In texturecache.cpp's
-  func_00369368 the shared quadword `ltmp` takes `$v1` because the MIPTBP value it's built from is first set by an `or`
+  skyTexCacheRestoreRaster the shared quadword `ltmp` takes `$v1` because the MIPTBP value it's built from is first set by an `or`
   whose first operand is in `$v1`. Only the source itself or its first operand counts (set_preference looks at
   `XEXP (src, 0)` when the source's format starts with an expression): a constant, an `asm`'s operands or a load from
   `offset(reg)` give none. Each set adds its own, and find_reg tries the plain copies' preferences first, then the
   others, each in hard register number order, so a value set twice prefers the lower of its two sources' registers
-  (func_00369368: `$v1` from the first `or` beats `$a1` from the second).
+  (skyTexCacheRestoreRaster: `$v1` from the first `or` beats `$a1` from the second).
 
 - A quantity coloured later also avoids the registers of those held where it dies, so an `asm`'s unused output
   that dies right before a higher-priority temporary is born can't share its register (ps2allmaterial.c's

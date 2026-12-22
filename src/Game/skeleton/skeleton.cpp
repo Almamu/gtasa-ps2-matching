@@ -586,7 +586,7 @@ RwBool psNativeTextureSupport()
     return TRUE;
 }
 
-extern "C" int D_00667AF0;
+extern "C" int gTextureCacheNumEntries;
 extern "C" RwBool _rwDMAPreAlloc(RwUInt32 bufferSize, RwUInt16 entryCount, RwUInt128 *memory);
 extern "C" void _rwDMAMinVsyncCntSet(RwUInt8 value);
 extern "C" RwBool func_0035ACE0(RwBool enabled);
@@ -598,7 +598,7 @@ RwBool RsRwInitialize(void *displayID)
     RwEngineOpenParams openParams;
 
 #ifdef GTA_PS2
-    D_00667AF0 = 240;
+    gTextureCacheNumEntries = 240;
     _rwDMAPreAlloc(0x180000, 0x1000, NULL);
     _rwDMAMinVsyncCntSet(2);
 

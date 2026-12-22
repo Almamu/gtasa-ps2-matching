@@ -32,7 +32,7 @@ struct BuildingMeshInstance
 extern RwInt32 D_0066C30C;
 extern RwInt32 D_0066C3EC;
 extern RwInt32 meshCacheGeometryOffset;
-extern RwUInt8 D_00667AC0;
+extern RwUInt8 skyTransType;
 extern "C" RwMeshCache **func_0038FD98(RwMeshCache **cache, RwInt32 numMeshes);
 extern "C" const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic);
 
@@ -138,27 +138,27 @@ static inline RwBool SetupBuildingAtomic(rwPS2AllPipeData *pData, RwMatrix **mat
     if ((flags & 1) == 1)
     {
         pData->primitiveGroupSize = 4;
-        pData->vifFlags = D_00667AC0;
+        pData->vifFlags = skyTransType;
     }
     else if ((flags & 0xFF) == 0 || (flags & 2) == 2)
     {
         pData->primitiveGroupSize = 3;
-        pData->vifFlags = D_00667AC0 | 4;
+        pData->vifFlags = skyTransType | 4;
     }
     else if ((flags & 0x10) == 0x10)
     {
         pData->primitiveGroupSize = 4;
-        pData->vifFlags = D_00667AC0;
+        pData->vifFlags = skyTransType;
     }
     else if ((flags & 8) == 8)
     {
         pData->primitiveGroupSize = 2;
-        pData->vifFlags = D_00667AC0 | 0x10;
+        pData->vifFlags = skyTransType | 0x10;
     }
     else
     {
         pData->primitiveGroupSize = 1;
-        pData->vifFlags = D_00667AC0 | 0x14;
+        pData->vifFlags = skyTransType | 0x14;
     }
     if (mode != 2)
         pData->vifFlags |= 2;

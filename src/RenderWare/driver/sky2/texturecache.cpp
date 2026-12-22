@@ -35,15 +35,15 @@ struct SkyTextureCache
     SkyCacheReleaseCallBack releaseRaster;
 };
 
-// The texture cache (name unknown): off until the device starts it
-SkyTextureCache D_00601180 = {TRUE, 0, 0, 0, 0, NULL, -1, -1, NULL, NULL, FALSE, (RwUInt32)-1, (RwUInt32)-1, -1, NULL};
+// The texture cache (name invented): off until the device starts it
+SkyTextureCache gTextureCache = {TRUE, 0, 0, 0, 0, NULL, -1, -1, NULL, NULL, FALSE, (RwUInt32)-1, (RwUInt32)-1, -1, NULL};
 
 // Sky texture cache names are inferred.
 RwBool SetTextureCacheDisabled(RwBool disabled)
 {
-    if (D_00601180.base == -1)
+    if (gTextureCache.base == -1)
     {
-        D_00601180.enabled = !disabled;
+        gTextureCache.enabled = !disabled;
         return TRUE;
     }
     return FALSE;
@@ -51,23 +51,23 @@ RwBool SetTextureCacheDisabled(RwBool disabled)
 
 RwInt32 GetTextureCacheBase()
 {
-    return D_00601180.base;
+    return gTextureCache.base;
 }
 
 RwInt32 GetTextureCacheSize()
 {
-    return D_00601180.size;
+    return gTextureCache.size;
 }
 
 RwBool SetRasterCacheUploadCallBack(SkyRasterCacheUploadCallBack callback)
 {
-    D_00601180.uploadRaster = callback;
+    gTextureCache.uploadRaster = callback;
     return TRUE;
 }
 
 SkyRasterCacheUploadCallBack GetRasterCacheUploadCallBack()
 {
-    return D_00601180.uploadRaster;
+    return gTextureCache.uploadRaster;
 }
 
 extern RwInt32 skyRasterExt;
@@ -106,78 +106,78 @@ struct SkyRasterExt
 
 void FlushTextureCache()
 {
-    if (!D_00601180.enabled)
+    if (!gTextureCache.enabled)
         return;
 
-    if (D_00601180.newestEntry != noCacheEntry)
+    if (gTextureCache.newestEntry != noCacheEntry)
     {
-        RwUInt32 index = D_00601180.oldestEntry - 1;
+        RwUInt32 index = gTextureCache.oldestEntry - 1;
         do
         {
             ++index;
-            if (index == D_00601180.lastLockedEntry)
+            if (index == gTextureCache.lastLockedEntry)
                 index = 0;
 
-            RwRaster *raster = D_00601180.entries[index].raster;
+            RwRaster *raster = gTextureCache.entries[index].raster;
             if (raster)
             {
                 SkyRasterExt *ext = RWPLUGINOFFSET(SkyRasterExt, raster, skyRasterExt);
                 ext->cacheEntry = NULL;
-                if (D_00601180.entries[index].raster == D_00601180.lastUploadedRaster)
-                    D_00601180.lastUploadedRaster = NULL;
-                D_00601180.entries[index].raster = NULL;
+                if (gTextureCache.entries[index].raster == gTextureCache.lastUploadedRaster)
+                    gTextureCache.lastUploadedRaster = NULL;
+                gTextureCache.entries[index].raster = NULL;
             }
-        } while (index != D_00601180.newestEntry);
+        } while (index != gTextureCache.newestEntry);
     }
 
     D_0066C310 = NULL;
-    D_00601180.newestEntry = noCacheEntry;
-    D_00601180.oldestEntry = noCacheEntry;
+    gTextureCache.newestEntry = noCacheEntry;
+    gTextureCache.oldestEntry = noCacheEntry;
 }
 
 RwBool SetTextureCacheBase(RwInt32 base)
 {
-    if (D_00601180.base == -1 || !D_00601180.enabled)
+    if (gTextureCache.base == -1 || !gTextureCache.enabled)
         return FALSE;
 
     // Round up to the texture cache allocation boundary.
     base = (base + 0x7FF) & ~0x7FF;
-    const RwInt32 end = D_00601180.lastLockedEntry != D_00601180.entryCapacity
-                          ? D_00601180.entries[D_00601180.lastLockedEntry].base
-                          : D_00601180.base + D_00601180.size;
-    if (base < D_00601180.initialBase || base >= end)
+    const RwInt32 end = gTextureCache.lastLockedEntry != gTextureCache.entryCapacity
+                          ? gTextureCache.entries[gTextureCache.lastLockedEntry].base
+                          : gTextureCache.base + gTextureCache.size;
+    if (base < gTextureCache.initialBase || base >= end)
         return FALSE;
 
     FlushTextureCache();
-    D_00601180.size -= base - D_00601180.base;
-    D_00601180.base = base;
+    gTextureCache.size -= base - gTextureCache.base;
+    gTextureCache.base = base;
     return TRUE;
 }
 
 void ClearTextureCacheLocks()
 {
-    if (!D_00601180.enabled)
+    if (!gTextureCache.enabled)
         return;
 
-    for (RwUInt32 index = D_00601180.lastLockedEntry; index < D_00601180.entryCapacity; ++index)
+    for (RwUInt32 index = gTextureCache.lastLockedEntry; index < gTextureCache.entryCapacity; ++index)
     {
-        RwRaster *raster = D_00601180.entries[index].raster;
+        RwRaster *raster = gTextureCache.entries[index].raster;
         if (raster)
         {
             SkyRasterExt *ext = RWPLUGINOFFSET(SkyRasterExt, raster, skyRasterExt);
             ext->cacheLocked = FALSE;
             ext->cacheEntry = NULL;
-            if (D_00601180.entries[index].raster == D_00601180.lastUploadedRaster)
-                D_00601180.lastUploadedRaster = NULL;
-            D_00601180.entries[index].raster = NULL;
+            if (gTextureCache.entries[index].raster == gTextureCache.lastUploadedRaster)
+                gTextureCache.lastUploadedRaster = NULL;
+            gTextureCache.entries[index].raster = NULL;
         }
     }
 
-    D_00601180.lastLockedEntry = D_00601180.entryCapacity;
+    gTextureCache.lastLockedEntry = gTextureCache.entryCapacity;
 }
 
-extern "C" int D_00667AF0 = 196; // the texture cache's entry count (skeleton.cpp)
-extern "C" void func_003675B8(RwRaster *raster, RwUInt32 basePointer, RwUInt32 flags);
+extern "C" int gTextureCacheNumEntries = 196; // the texture cache's entry count (skeleton.cpp)
+extern "C" void skyUploadRaster(RwRaster *raster, RwUInt32 basePointer, RwUInt32 flags);
 
 // Locks a raster into the top of the texture cache (uploading it there) or releases it. The cache below the locked
 // entries is flushed first, as FlushTextureCache does (without forgetting the last raster set, D_0066C310).
@@ -188,7 +188,7 @@ RwBool SetRasterCacheLock(RwRaster *raster, RwBool lock)
     RwUInt32 index;
     SkyRasterExt *ext = RWPLUGINOFFSET(SkyRasterExt, raster->parent, skyRasterExt);
 
-    if (D_00601180.enabled)
+    if (gTextureCache.enabled)
     {
         if (lock)
         {
@@ -198,50 +198,50 @@ RwBool SetRasterCacheLock(RwRaster *raster, RwBool lock)
 
             if (ext->cacheLocked)
                 return TRUE;
-            if (D_00601180.lastLockedEntry < 7)
+            if (gTextureCache.lastLockedEntry < 7)
                 return FALSE;
-            if (static_cast<RwUInt32>(D_00601180.entries[D_00601180.lastLockedEntry].base - D_00601180.base) <
+            if (static_cast<RwUInt32>(gTextureCache.entries[gTextureCache.lastLockedEntry].base - gTextureCache.base) <
                 ext->nTexCacheSize)
                 return FALSE;
 
-            if (D_00601180.newestEntry != noCacheEntry)
+            if (gTextureCache.newestEntry != noCacheEntry)
             {
-                index = D_00601180.oldestEntry - 1;
+                index = gTextureCache.oldestEntry - 1;
                 do
                 {
                     ++index;
-                    if (index == D_00601180.lastLockedEntry)
+                    if (index == gTextureCache.lastLockedEntry)
                         index = 0;
 
-                    RwRaster *cached = D_00601180.entries[index].raster;
+                    RwRaster *cached = gTextureCache.entries[index].raster;
                     if (cached)
                     {
                         RWPLUGINOFFSET(SkyRasterExt, cached, skyRasterExt)->cacheEntry = NULL;
-                        if (D_00601180.entries[index].raster == D_00601180.lastUploadedRaster)
-                            D_00601180.lastUploadedRaster = NULL;
-                        D_00601180.entries[index].raster = NULL;
+                        if (gTextureCache.entries[index].raster == gTextureCache.lastUploadedRaster)
+                            gTextureCache.lastUploadedRaster = NULL;
+                        gTextureCache.entries[index].raster = NULL;
                     }
-                } while (index != D_00601180.newestEntry);
+                } while (index != gTextureCache.newestEntry);
             }
-            D_00601180.newestEntry = noCacheEntry;
-            D_00601180.oldestEntry = noCacheEntry;
+            gTextureCache.newestEntry = noCacheEntry;
+            gTextureCache.oldestEntry = noCacheEntry;
 
-            index = D_00601180.lastLockedEntry - 1;
-            D_00601180.entries[index].raster = raster;
-            entry = &D_00601180.entries[index];
+            index = gTextureCache.lastLockedEntry - 1;
+            gTextureCache.entries[index].raster = raster;
+            entry = &gTextureCache.entries[index];
             size = ext->nTexCacheSize;
-            if (D_00601180.lastLockedEntry == static_cast<RwUInt32>(D_00667AF0))
-                base = D_00601180.base + D_00601180.size - size;
+            if (gTextureCache.lastLockedEntry == static_cast<RwUInt32>(gTextureCacheNumEntries))
+                base = gTextureCache.base + gTextureCache.size - size;
             else
-                base = D_00601180.entries[D_00601180.lastLockedEntry].base - size;
+                base = gTextureCache.entries[gTextureCache.lastLockedEntry].base - size;
             entry->base = base;
-            D_00601180.entries[index].size = ext->nTexCacheSize;
-            D_00601180.lastLockedEntry = index;
-            ext->cacheEntry = &D_00601180.entries[index];
+            gTextureCache.entries[index].size = ext->nTexCacheSize;
+            gTextureCache.lastLockedEntry = index;
+            ext->cacheEntry = &gTextureCache.entries[index];
             ext->cacheLocked = TRUE;
 
             if (!(raster->cType & rwRASTERDONTALLOCATE) && raster->cpPixels)
-                func_003675B8(raster, D_00601180.entries[index].base, 0);
+                skyUploadRaster(raster, gTextureCache.entries[index].base, 0);
 
             RwUInt32 basePointer = static_cast<RwUInt32>(ext->cacheEntry->base) >> 6;
             ext->lsb = (ext->lsb & ~0x3FFFu) | (basePointer & 0x3FFF);
@@ -255,17 +255,17 @@ RwBool SetRasterCacheLock(RwRaster *raster, RwBool lock)
 
             ext->cacheLocked = FALSE;
             ext->cacheEntry->raster = NULL;
-            index = ext->cacheEntry - D_00601180.entries;
+            index = ext->cacheEntry - gTextureCache.entries;
             ext->cacheEntry = NULL;
-            if (D_00601180.lastUploadedRaster == raster)
-                D_00601180.lastUploadedRaster = NULL;
+            if (gTextureCache.lastUploadedRaster == raster)
+                gTextureCache.lastUploadedRaster = NULL;
 
             // Unlocking the lowest locked entry gives back the free entries above it
-            if (index == D_00601180.lastLockedEntry)
+            if (index == gTextureCache.lastLockedEntry)
             {
-                while (D_00601180.lastLockedEntry < static_cast<RwUInt32>(D_00667AF0) &&
-                       !D_00601180.entries[D_00601180.lastLockedEntry].raster)
-                    ++D_00601180.lastLockedEntry;
+                while (gTextureCache.lastLockedEntry < static_cast<RwUInt32>(gTextureCacheNumEntries) &&
+                       !gTextureCache.entries[gTextureCache.lastLockedEntry].raster)
+                    ++gTextureCache.lastLockedEntry;
             }
         }
         return TRUE;
@@ -277,7 +277,7 @@ RwBool SetRasterCacheLock(RwRaster *raster, RwBool lock)
 // Name inferred from the cache-disabled guard and the raster presence flag at 0x00369900.
 RwRaster *SetRasterCachePresent(RwRaster *raster, RwBool present)
 {
-    if (!D_00601180.enabled)
+    if (!gTextureCache.enabled)
     {
         SkyRasterExt *ext = RWPLUGINOFFSET(SkyRasterExt, raster, skyRasterExt);
         // With cache management disabled, the link slot holds a presence sentinel (0x0036992C).
@@ -294,31 +294,31 @@ extern "C" void skyTexCacheEndFrame()
 
 extern "C" RwBool RpSkyTexCacheSetReleaseCallBack(SkyCacheReleaseCallBack callback)
 {
-    D_00601180.releaseRaster = callback;
+    gTextureCache.releaseRaster = callback;
     return TRUE;
 }
 
 extern "C" SkyCacheReleaseCallBack RpSkyTexCacheGetReleaseCallBack()
 {
-    return D_00601180.releaseRaster;
+    return gTextureCache.releaseRaster;
 }
 
 extern "C" RwBool skyTexCacheCloseCache()
 {
-    if (D_00601180.enabled)
+    if (gTextureCache.enabled)
     {
-        RwUInt32 index = D_00601180.oldestEntry;
-        while (index != D_00601180.newestEntry)
+        RwUInt32 index = gTextureCache.oldestEntry;
+        while (index != gTextureCache.newestEntry)
         {
-            RwRaster *raster = D_00601180.entries[index].raster;
+            RwRaster *raster = gTextureCache.entries[index].raster;
             if (raster)
                 RWPLUGINOFFSET(SkyRasterExt, raster, skyRasterExt)->cacheEntry = NULL;
-            index = (index + 1) % D_00601180.lastLockedEntry;
+            index = (index + 1) % gTextureCache.lastLockedEntry;
         }
         // The locked entries also clear the raster lock flag (0x00368598).
-        for (index = D_00601180.lastLockedEntry; index < D_00601180.entryCapacity; ++index)
+        for (index = gTextureCache.lastLockedEntry; index < gTextureCache.entryCapacity; ++index)
         {
-            RwRaster *raster = D_00601180.entries[index].raster;
+            RwRaster *raster = gTextureCache.entries[index].raster;
             if (raster)
             {
                 SkyRasterExt *ext = RWPLUGINOFFSET(SkyRasterExt, raster, skyRasterExt);
@@ -326,62 +326,62 @@ extern "C" RwBool skyTexCacheCloseCache()
                 ext->cacheEntry = NULL;
             }
         }
-        RwFree(D_00601180.entries);
+        RwFree(gTextureCache.entries);
     }
 
-    D_00601180.enabled = TRUE;
-    D_00601180.releaseRaster = NULL;
-    D_00601180.newestEntry = 0;
-    D_00601180.oldestEntry = 0;
-    D_00601180.entryCapacity = 0;
-    D_00601180.lastLockedEntry = 0;
-    D_00601180.entries = NULL;
-    D_00601180.base = -1;
-    D_00601180.initialBase = -1;
-    D_00601180.uploadRaster = NULL;
-    D_00601180.lastUploadedRaster = NULL;
-    D_00601180.size = -1;
+    gTextureCache.enabled = TRUE;
+    gTextureCache.releaseRaster = NULL;
+    gTextureCache.newestEntry = 0;
+    gTextureCache.oldestEntry = 0;
+    gTextureCache.entryCapacity = 0;
+    gTextureCache.lastLockedEntry = 0;
+    gTextureCache.entries = NULL;
+    gTextureCache.base = -1;
+    gTextureCache.initialBase = -1;
+    gTextureCache.uploadRaster = NULL;
+    gTextureCache.lastUploadedRaster = NULL;
+    gTextureCache.size = -1;
     return TRUE;
 }
 
 extern "C" void _skyTexCacheNullUploadRaster(RwRaster *, RwBool);
-extern "C" void func_00367EC8(RwRaster *raster, RwBool lock);
-RwInt32 D_00667AF4 = 0;
-// two words after it that nothing refers to, both 1 (names unknown)
-RwInt32 D_00667AF8 = 1;
-RwInt32 D_00667AFC = 1;
+extern "C" void _skyTexCacheUploadRaster(RwRaster *raster, RwBool lock);
+RwInt32 gTextureCacheUploadFlags = 0;
+// two words after it that nothing refers to, both 1 (names invented)
+RwInt32 gTextureCacheUnused1 = 1;
+RwInt32 gTextureCacheUnused2 = 1;
 
 // The upload packet's fixed qwords: TEXFLUSH, TRXPOS, TRXDIR and its GIF tag (A+D, five registers).
-RwUInt128 D_0082A880[4];
+RwUInt128 gTextureUploadQWs[4];
 
 // Name inferred, as skyTexCacheCloseCache's counterpart: the cache takes the GS memory from base to base + size.
 // The upload packet's fixed qwords are stored as each is made, the GIF tag first, its halves set up beforehand
 // (0x00368490).
 extern "C" RwBool skyTexCacheOpenCache(RwInt32 base, RwInt32 size)
 {
-    D_00601180.base = base;
-    D_00601180.initialBase = base;
-    D_00601180.size = size;
-    D_00667AF4 = 0;
+    gTextureCache.base = base;
+    gTextureCache.initialBase = base;
+    gTextureCache.size = size;
+    gTextureCacheUploadFlags = 0;
 
-    if (D_00601180.enabled)
+    if (gTextureCache.enabled)
     {
-        D_00601180.entries =
-            static_cast<SkyTextureCacheEntry *>(RwMalloc(D_00667AF0 * sizeof(SkyTextureCacheEntry), 0x40411));
-        if (!D_00601180.entries)
+        gTextureCache.entries =
+            static_cast<SkyTextureCacheEntry *>(RwMalloc(gTextureCacheNumEntries * sizeof(SkyTextureCacheEntry), 0x40411));
+        if (!gTextureCache.entries)
             return FALSE;
 
-        D_00601180.newestEntry = noCacheEntry;
-        D_00601180.oldestEntry = noCacheEntry;
-        D_00601180.entryCapacity = D_00667AF0;
-        D_00601180.lastLockedEntry = D_00667AF0;
-        D_00601180.uploadRaster = func_00367EC8;
-        D_00601180.lastUploadedRaster = NULL;
-        D_00601180.context1Entry = noCacheEntry;
-        D_00601180.context2Entry = noCacheEntry;
+        gTextureCache.newestEntry = noCacheEntry;
+        gTextureCache.oldestEntry = noCacheEntry;
+        gTextureCache.entryCapacity = gTextureCacheNumEntries;
+        gTextureCache.lastLockedEntry = gTextureCacheNumEntries;
+        gTextureCache.uploadRaster = _skyTexCacheUploadRaster;
+        gTextureCache.lastUploadedRaster = NULL;
+        gTextureCache.context1Entry = noCacheEntry;
+        gTextureCache.context2Entry = noCacheEntry;
     }
     else
-        D_00601180.uploadRaster = _skyTexCacheNullUploadRaster;
+        gTextureCache.uploadRaster = _skyTexCacheNullUploadRaster;
 
     {
         RwUInt128 texflush, trxpos, trxdir, giftag;
@@ -390,13 +390,13 @@ extern "C" RwBool skyTexCacheOpenCache(RwInt32 base, RwInt32 size)
         tmp = SCE_GIF_SET_TAG(5, 1, 0, 0, 0, 1);
         tmp1 = SCE_GIF_PACKED_AD;
         MAKE128(giftag, tmp1, tmp);
-        D_0082A880[3] = giftag;
+        gTextureUploadQWs[3] = giftag;
         MAKE128(texflush, SCE_GS_TEXFLUSH, 0);
-        D_0082A880[0] = texflush;
+        gTextureUploadQWs[0] = texflush;
         MAKE128(trxpos, SCE_GS_TRXPOS, 0);
-        D_0082A880[1] = trxpos;
+        gTextureUploadQWs[1] = trxpos;
         MAKE128(trxdir, SCE_GS_TRXDIR, 0);
-        D_0082A880[2] = trxdir;
+        gTextureUploadQWs[2] = trxdir;
     }
 
     return TRUE;
@@ -404,7 +404,7 @@ extern "C" RwBool skyTexCacheOpenCache(RwInt32 base, RwInt32 size)
 
 extern "C" RwInt32 RpSkyTexCacheGetStartAddress()
 {
-    return D_00601180.base;
+    return gTextureCache.base;
 }
 
 // The SDK installs this callback when the texture cache is disabled (0x00368480).
@@ -415,55 +415,55 @@ extern "C" void _skyTexCacheNullUploadRaster(RwRaster *, RwBool)
 extern "C" void RpSkyTexCacheReleaseRaster(RwRaster *raster)
 {
     SkyRasterExt *ext = RWPLUGINOFFSET(SkyRasterExt, raster, skyRasterExt);
-    if (D_00601180.enabled)
+    if (gTextureCache.enabled)
     {
         if (ext->cacheEntry)
         {
             RwUInt32 index;
             ext->cacheEntry->raster = NULL;
-            index = ext->cacheEntry - D_00601180.entries;
+            index = ext->cacheEntry - gTextureCache.entries;
 
             // Raster access records the entry for each GS context (0x00368B44 and 0x00368B5C).
-            if (index == D_00601180.context1Entry)
-                D_00601180.context1Entry = noCacheEntry;
-            if (index == D_00601180.context2Entry)
-                D_00601180.context2Entry = noCacheEntry;
+            if (index == gTextureCache.context1Entry)
+                gTextureCache.context1Entry = noCacheEntry;
+            if (index == gTextureCache.context2Entry)
+                gTextureCache.context2Entry = noCacheEntry;
 
-            if (index == D_00601180.newestEntry)
+            if (index == gTextureCache.newestEntry)
             {
                 for (;;)
                 {
-                    if (D_00601180.newestEntry == D_00601180.oldestEntry ||
-                        D_00601180.entries[D_00601180.newestEntry].raster)
+                    if (gTextureCache.newestEntry == gTextureCache.oldestEntry ||
+                        gTextureCache.entries[gTextureCache.newestEntry].raster)
                         break;
-                    if (D_00601180.newestEntry == 0)
-                        D_00601180.newestEntry = D_00601180.lastLockedEntry;
-                    --D_00601180.newestEntry;
+                    if (gTextureCache.newestEntry == 0)
+                        gTextureCache.newestEntry = gTextureCache.lastLockedEntry;
+                    --gTextureCache.newestEntry;
                 }
             }
-            else if (index == D_00601180.oldestEntry)
+            else if (index == gTextureCache.oldestEntry)
             {
-                while (D_00601180.newestEntry != D_00601180.oldestEntry &&
-                       !D_00601180.entries[D_00601180.oldestEntry].raster)
+                while (gTextureCache.newestEntry != gTextureCache.oldestEntry &&
+                       !gTextureCache.entries[gTextureCache.oldestEntry].raster)
                 {
-                    if (++D_00601180.oldestEntry == D_00601180.lastLockedEntry)
-                        D_00601180.oldestEntry = 0;
+                    if (++gTextureCache.oldestEntry == gTextureCache.lastLockedEntry)
+                        gTextureCache.oldestEntry = 0;
                 }
             }
 
-            if (!D_00601180.entries[D_00601180.newestEntry].raster)
+            if (!gTextureCache.entries[gTextureCache.newestEntry].raster)
             {
-                D_00601180.newestEntry = noCacheEntry;
-                D_00601180.oldestEntry = noCacheEntry;
+                gTextureCache.newestEntry = noCacheEntry;
+                gTextureCache.oldestEntry = noCacheEntry;
             }
         }
     }
-    else if (D_00601180.releaseRaster && ext->cacheEntry)
-        D_00601180.releaseRaster(raster);
+    else if (gTextureCache.releaseRaster && ext->cacheEntry)
+        gTextureCache.releaseRaster(raster);
 
     ext->cacheEntry = NULL;
-    if (raster == D_00601180.lastUploadedRaster)
-        D_00601180.lastUploadedRaster = NULL;
+    if (raster == gTextureCache.lastUploadedRaster)
+        gTextureCache.lastUploadedRaster = NULL;
 }
 
 extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
@@ -484,14 +484,14 @@ extern sceGsDBuffDc D_008299A0; // the double buffer at the start of skygraphics
 // with nothing of tmp's: global.c's expand_preferences then merges tmp's preferences into it where tmp dies (the else
 // arm's pcpyld) and it takes $v1 as the game has it in both arms (0x003694F8); the cache-enabled values are one
 // variable, LSB first and offset in a statement of their own, in their LSB's $a1 (0x003694F0).
-extern "C" void func_00369368()
+extern "C" void skyTexCacheRestoreRaster()
 {
-    RwRaster *raster = D_00601180.lastUploadedRaster;
+    RwRaster *raster = gTextureCache.lastUploadedRaster;
 
     if (raster)
     {
         SkyRasterExt *ext = RWPLUGINOFFSET(SkyRasterExt, raster, skyRasterExt);
-        RwBool context2 = D_00601180.useContext2;
+        RwBool context2 = gTextureCache.useContext2;
         u_long tmp, tmp1;
 
         func_0034E968(0x80000000, 0x20);
@@ -535,7 +535,7 @@ extern "C" void func_00369368()
             base = tbp | (tbp << 20) | (tbp << 40);
         }
         RwUInt128 ltmp;
-        if (D_00601180.enabled)
+        if (gTextureCache.enabled)
         {
             u_long mipTbp;
 
@@ -565,17 +565,17 @@ extern RwUInt128 *D_0066C278; // the last DMA tag written (badma.c)
 // Makes a raster the texture of the next primitives (context 2's if asked to): uploads it into the cache if it isn't
 // there yet and sends its TEX0, MIPTBP1 and MIPTBP2 registers (and TEX1, in context 1) unless they're set already
 // (name invented).
-extern "C" RwBool func_003689C8(RwRaster *raster, RwBool context2)
+extern "C" RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool context2)
 {
     SkyRasterExt *ext = RWPLUGINOFFSET(SkyRasterExt, raster, skyRasterExt);
     u_long tmp, tmp1;
     RwUInt128 ltmp;
 
-    if (raster != D_00601180.lastUploadedRaster && !(raster->cType & rwRASTERDONTALLOCATE) && raster->cpPixels &&
+    if (raster != gTextureCache.lastUploadedRaster && !(raster->cType & rwRASTERDONTALLOCATE) && raster->cpPixels &&
         !ext->cacheEntry)
-        D_00601180.uploadRaster(raster, FALSE);
+        gTextureCache.uploadRaster(raster, FALSE);
 
-    if (ext->cacheEntry && D_00601180.enabled)
+    if (ext->cacheEntry && gTextureCache.enabled)
     {
         RwUInt32 basePointer = static_cast<RwUInt32>(ext->cacheEntry->base) >> 6;
         ext->lsb = (ext->lsb & ~0x3FFFu) | (basePointer & 0x3FFF);
@@ -586,8 +586,8 @@ extern "C" RwBool func_003689C8(RwRaster *raster, RwBool context2)
     if ((raster->cType & rwRASTERTYPEMASK) != rwRASTERTYPECAMERA && !ext->cacheEntry)
         return FALSE;
 
-    if (D_00601180.lastUploadedRaster == raster && D_0066C310 != (RwRaster *)noCacheEntry &&
-        D_00601180.useContext2 == context2)
+    if (gTextureCache.lastUploadedRaster == raster && D_0066C310 != (RwRaster *)noCacheEntry &&
+        gTextureCache.useContext2 == context2)
     {
         if ((raster->cType & rwRASTERTYPEMASK) != rwRASTERTYPECAMERA)
             return TRUE;
@@ -595,17 +595,17 @@ extern "C" RwBool func_003689C8(RwRaster *raster, RwBool context2)
             return TRUE;
     }
 
-    D_00601180.lastUploadedRaster = raster;
-    D_00601180.useContext2 = context2;
-    if (ext->cacheEntry && D_00601180.enabled)
+    gTextureCache.lastUploadedRaster = raster;
+    gTextureCache.useContext2 = context2;
+    if (ext->cacheEntry && gTextureCache.enabled)
     {
         if (!context2)
-            D_00601180.context1Entry = ext->cacheEntry - D_00601180.entries;
+            gTextureCache.context1Entry = ext->cacheEntry - gTextureCache.entries;
         else
-            D_00601180.context2Entry = ext->cacheEntry - D_00601180.entries;
+            gTextureCache.context2Entry = ext->cacheEntry - gTextureCache.entries;
     }
 
-    if (!ext->cacheLocked && !D_00667AF4 && D_00601180.enabled)
+    if (!ext->cacheLocked && !gTextureCacheUploadFlags && gTextureCache.enabled)
         D_0066C278 = NULL;
 
     func_0034E968(0x80000000, context2 ? 0x1F : 0x20);
@@ -650,7 +650,7 @@ extern "C" RwBool func_003689C8(RwRaster *raster, RwBool context2)
         u_long tbp = ext->lsb & 0x3FFF;
         u_long base = tbp | (tbp << 20) | (tbp << 40);
 
-        if (D_00601180.enabled)
+        if (gTextureCache.enabled)
         {
     
             tmp = (u_long)ext->miptbp1Lsb | ((u_long)ext->miptbp1Msb << 32);
@@ -674,16 +674,16 @@ extern "C" RwBool func_003689C8(RwRaster *raster, RwBool context2)
         }
     }
 
-    D_00667AF4 = 0;
+    gTextureCacheUploadFlags = 0;
     return TRUE;
 }
 
 // Uploads a raster that isn't in the cache yet and points its TEX0 base and CLUT pointers at its cache entry
-extern "C" void func_003695B0(RwRaster *raster)
+extern "C" void skyTexCachePrefetchRaster(RwRaster *raster)
 {
     SkyRasterExt *ext = RWPLUGINOFFSET(SkyRasterExt, raster, skyRasterExt);
 
-    if (raster == D_00601180.lastUploadedRaster)
+    if (raster == gTextureCache.lastUploadedRaster)
         return;
     if (raster->cType & rwRASTERDONTALLOCATE)
         return;
@@ -692,8 +692,8 @@ extern "C" void func_003695B0(RwRaster *raster)
     if (ext->cacheEntry)
         return;
 
-    D_00601180.uploadRaster(raster, TRUE);
-    if (ext->cacheEntry && D_00601180.enabled)
+    gTextureCache.uploadRaster(raster, TRUE);
+    if (ext->cacheEntry && gTextureCache.enabled)
     {
         RwUInt32 basePointer = static_cast<RwUInt32>(ext->cacheEntry->base) >> 6;
         ext->lsb = (ext->lsb & ~0x3FFFu) | (basePointer & 0x3FFF);
@@ -706,16 +706,16 @@ extern "C" void SyncDCache(void *start, void *end);
 
 // Builds the DMA chain that uploads size bytes from address to the GS in IMAGE transfers of at most 0x7FEE quadwords,
 // in the 64-byte aligned buffer (name invented). The CNT quadword's halves are set up beforehand, its tag first
-// (0x00369AF8). An inline helper that func_00366BB0 and func_00369AC8 share: the file's functions are in address order
-// elsewhere (as every driver unit's are), and func_00369AC8 comes after skyTexCacheEndFrame (0x00369AC0), near the end,
-// while func_00366BB0 (0x00366BB0, the file's first) has its code inlined; gcc 2.95 inlines only what it has already
+// (0x00369AF8). An inline helper that skyCreateUploadChain and skyBuildUploadChain share: the file's functions are in address order
+// elsewhere (as every driver unit's are), and skyBuildUploadChain comes after skyTexCacheEndFrame (0x00369AC0), near the end,
+// while skyCreateUploadChain (0x00366BB0, the file's first) has its code inlined; gcc 2.95 inlines only what it has already
 // compiled, so the code was defined before both. As an `inline` function it is also past the -O3 size limit
-// (8 * (8 + arguments) insns, 3 times that in insn uids) that a plain func_00369AC8 only just fits under (286 of 288
+// (8 * (8 + arguments) insns, 3 times that in insn uids) that a plain skyBuildUploadChain only just fits under (286 of 288
 // uids), which left no room for the persistent test below.
 // EOP and the REF id are shifted at run time (0x00369B80-0x00369B8C), so they are set per chunk (the identical arms,
-// as func_00367258's, TODO(#1502)). The tail's MAKE128s take their low half first (0x00369BF8), as tmp and tmp1
+// as skyUploadImageRows's, TODO(#1502)). The tail's MAKE128s take their low half first (0x00369BF8), as tmp and tmp1
 // statements give.
-// The game keeps persistent in $s3 across the loop (0x00369B2C, func_00366BB0's $s5) though nothing reads it: a test
+// The game keeps persistent in $s3 across the loop (0x00369B2C, skyCreateUploadChain's $s5) though nothing reads it: a test
 // of it whose two arms are identical until jump2 cross-jumps them and deletes the branch. Here it is the tail's DMA tag
 // set in both arms (presumably the RET tag of a kept chain and of this frame's, under two names): a u_long set escapes
 // jump's conditional-move conversion, which turns the same test on a pointer or an int into a movn/movz that stays
@@ -724,7 +724,7 @@ extern "C" void SyncDCache(void *start, void *end);
 // The quadwords are kept in a variable per kind, GIF tags in giftag and the REF tags in dmatag (one pseudo each across
 // the loop and the tail, so global-alloc gives the tail's GIF tag the loop's register, 0x00369C2C), the end's RET tag
 // in one of its own (local to the tail: with it the tail's block has four local-alloc quantities, not three, whose
-// hand sort gives func_00366BB0's TEXFLUSH address $v0, 0x00366DB8); the packet pointer is set just before the loop
+// hand sort gives skyCreateUploadChain's TEXFLUSH address $v0, 0x00366DB8); the packet pointer is set just before the loop
 // (the prologue's constants come before the mask, 0x00369B08-0x00369B20).
 // TODO(#1109): the persistent test's identical arms are a stand-in for what the original's two arms set.
 static inline void *MakeUploadChain(void *buffer, RwUInt32 address, long size, RwUInt8 persistent)
@@ -782,14 +782,14 @@ static inline void *MakeUploadChain(void *buffer, RwUInt32 address, long size, R
     tmp1 = 0xE;
     MAKE128(giftag, tmp1, tmp);
     *packet++ = giftag;
-    *packet++ = D_0082A880[0];
+    *packet++ = gTextureUploadQWs[0];
 
     SyncDCache((void *)(((RwUInt32)buffer + 0x3F) & ~0x3F), (RwUInt8 *)packet + 127);
     return buffer;
 }
 
-// The chain builder on its own (name unknown; nothing in the game calls it).
-extern "C" void *func_00369AC8(void *buffer, RwUInt32 address, long size, RwUInt8 persistent)
+// The chain builder on its own (name invented; nothing in the game calls it).
+extern "C" void *skyBuildUploadChain(void *buffer, RwUInt32 address, long size, RwUInt8 persistent)
 {
     return MakeUploadChain(buffer, address, size, persistent);
 }
@@ -800,7 +800,7 @@ extern "C" void *func_0034EF80(RwUInt32 size, RwUInt32 flags);
 // Builds the DMA chain that uploads a width by height image of the given depth from address (name invented): the
 // buffer is RenderWare's memory when it is kept (persistent), or the DMA's own for this frame, sized for the transfers
 // of at most 0x7FEE quadwords the image takes; the chain is MakeUploadChain's.
-extern "C" void *func_00366BB0(RwUInt32 width, RwUInt32 height, RwUInt32 address, RwUInt32 depth, RwUInt8 persistent)
+extern "C" void *skyCreateUploadChain(RwUInt32 width, RwUInt32 height, RwUInt32 address, RwUInt32 depth, RwUInt8 persistent)
 {
     u_long size = (width * height * depth) >> 3;
     void *buffer;
@@ -816,12 +816,12 @@ extern "C" void *func_00366BB0(RwUInt32 width, RwUInt32 height, RwUInt32 address
     return MakeUploadChain(buffer, address, size, persistent);
 }
 
-extern const RwInt32 D_0064F488[8] = {8, 8, 8, 8, 16, 16, 16, 16}; // a palette's width in the upload by depth - 1
-extern const RwInt32 D_0064F4A8[8] = {2, 2, 2, 2, 16, 16, 16, 16}; // and its height
+extern const RwInt32 gPaletteChainWidths[8] = {8, 8, 8, 8, 16, 16, 16, 16}; // a palette's width in the upload by depth - 1
+extern const RwInt32 gPaletteChainHeights[8] = {2, 2, 2, 2, 16, 16, 16, 16}; // and its height
 
 // Builds the upload chains of a raster's pixels, one per mip level, and of its palette, which a persistent raster
 // keeps; a level whose pixels aren't 16-byte aligned or not packed is left without one (name invented).
-extern "C" void func_00366E28(RwRaster *raster)
+extern "C" void skyCreateRasterUploadChains(RwRaster *raster)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
     RwInt32 depth = raster->depth;
@@ -838,7 +838,7 @@ extern "C" void func_00366E28(RwRaster *raster)
         if (!((RwUInt32)pixels & 0xF) && packed)
         {
             if (!ext->mipPixels[level] && ext->cpPixelsLocked)
-                ext->mipPixels[level] = func_00366BB0(width, height, (RwUInt32)pixels, depth, ext->cpPixelsLocked);
+                ext->mipPixels[level] = skyCreateUploadChain(width, height, (RwUInt32)pixels, depth, ext->cpPixelsLocked);
             if (!ext->cpPixelsLocked)
                 ext->mipPixels[level] = NULL;
         }
@@ -850,8 +850,8 @@ extern "C" void func_00366E28(RwRaster *raster)
     if (ext->sysMemPalSize && raster->depth <= 8)
     {
         RwUInt32 psm = (ext->msb >> 19) & 0xF;
-        RwInt32 palWidth = D_0064F488[raster->depth - 1];
-        RwInt32 palHeight = D_0064F4A8[raster->depth - 1];
+        RwInt32 palWidth = gPaletteChainWidths[raster->depth - 1];
+        RwInt32 palHeight = gPaletteChainHeights[raster->depth - 1];
         RwInt32 palDepth;
 
         switch (psm)
@@ -866,18 +866,18 @@ extern "C" void func_00366E28(RwRaster *raster)
                 break;
         }
         if (!ext->palette && ext->cpPixelsLocked)
-            ext->palette = func_00366BB0(palWidth, palHeight,
+            ext->palette = skyCreateUploadChain(palWidth, palHeight,
                                          (RwUInt32)raster->palette, palDepth, ext->cpPixelsLocked);
         if (!ext->cpPixelsLocked)
             ext->palette = NULL;
     }
 }
 
-// Sends a width by height block to the GS at basePointer through an upload chain (func_00366BB0's) (name invented).
+// Sends a width by height block to the GS at basePointer through an upload chain (skyCreateUploadChain's) (name invented).
 // The game has the same code in both arms (0x00367060 and 0x00367140), with only the trailing TRXDIR qword merged.
 // TODO(#1502): the two identical arms reproduce that; the original's arms must have differed in something that
 // compiled away (the cross-jump stops at the last MAKE128, whose asm carries its source line).
-extern "C" void func_00367020(RwUInt32 width, RwUInt32 height, RwUInt32 basePointer, RwUInt32 bufferWidth,
+extern "C" void skySendUploadChain(RwUInt32 width, RwUInt32 height, RwUInt32 basePointer, RwUInt32 bufferWidth,
                               RwUInt32 pixelStorageMode, void *chain, RwUInt8 persistent)
 {
     u_long tmp;
@@ -888,34 +888,34 @@ extern "C" void func_00367020(RwUInt32 width, RwUInt32 height, RwUInt32 basePoin
         func_0034E468(10);
         MAKE128(ltmp, 0, ((u_long)(((RwUInt32)chain + 0x3F) & ~0x3F) << 32) | 0x50000006);
         ADD_TO_PKT(ltmp);
-        ADD_TO_PKT(D_0082A880[3]);
-        ADD_TO_PKT(D_0082A880[0]);
+        ADD_TO_PKT(gTextureUploadQWs[3]);
+        ADD_TO_PKT(gTextureUploadQWs[0]);
         tmp = ((u_long)pixelStorageMode << 56) | ((u_long)bufferWidth << 48) |
               ((u_long)(basePointer & 0x3FFF) << 32) | ((u_long)pixelStorageMode << 24) | (10 << 16);
         MAKE128(ltmp, SCE_GS_BITBLTBUF, tmp);
         ADD_TO_PKT(ltmp);
-        ADD_TO_PKT(D_0082A880[1]);
+        ADD_TO_PKT(gTextureUploadQWs[1]);
         tmp = ((u_long)height << 32) | width;
         MAKE128(ltmp, SCE_GS_TRXREG, tmp);
         ADD_TO_PKT(ltmp);
-        ADD_TO_PKT(D_0082A880[2]);
+        ADD_TO_PKT(gTextureUploadQWs[2]);
     }
     else
     {
         func_0034E468(10);
         MAKE128(ltmp, 0, ((u_long)(((RwUInt32)chain + 0x3F) & ~0x3F) << 32) | 0x50000006);
         ADD_TO_PKT(ltmp);
-        ADD_TO_PKT(D_0082A880[3]);
-        ADD_TO_PKT(D_0082A880[0]);
+        ADD_TO_PKT(gTextureUploadQWs[3]);
+        ADD_TO_PKT(gTextureUploadQWs[0]);
         tmp = ((u_long)pixelStorageMode << 56) | ((u_long)bufferWidth << 48) |
               ((u_long)(basePointer & 0x3FFF) << 32) | ((u_long)pixelStorageMode << 24) | (10 << 16);
         MAKE128(ltmp, SCE_GS_BITBLTBUF, tmp);
         ADD_TO_PKT(ltmp);
-        ADD_TO_PKT(D_0082A880[1]);
+        ADD_TO_PKT(gTextureUploadQWs[1]);
         tmp = ((u_long)height << 32) | width;
         MAKE128(ltmp, SCE_GS_TRXREG, tmp);
         ADD_TO_PKT(ltmp);
-        ADD_TO_PKT(D_0082A880[2]);
+        ADD_TO_PKT(gTextureUploadQWs[2]);
     }
 }
 
@@ -925,7 +925,7 @@ extern "C" void func_00367020(RwUInt32 width, RwUInt32 height, RwUInt32 basePoin
 // The BITBLTBUF and TRXREG quadwords have their own variables: built in the shared ltmp (live across the loop, so
 // given its register by the global allocator) the BITBLTBUF word lands in $v0 and the 0x50 in $a1, not the game's
 // $v1 and $v0 (0x00367368).
-extern "C" void func_00367258(RwInt32 width, RwInt32 height, const void *pixels, RwUInt32 basePointer,
+extern "C" void skyUploadImageRows(RwInt32 width, RwInt32 height, const void *pixels, RwUInt32 basePointer,
                               RwUInt32 bufferWidth, RwUInt32 bitsPerPixel, RwUInt32 pixelStorageMode, RwInt32 stride)
 {
     u_long qwc = ((((RwUInt32)(width * bitsPerPixel)) >> 3) + 15) >> 4;
@@ -950,17 +950,17 @@ extern "C" void func_00367258(RwInt32 width, RwInt32 height, const void *pixels,
     tmp = ((u_long)(RwUInt32)chain << 32) | 0x50000006;
     MAKE128(ltmp, 0, tmp);
     ADD_TO_PKT(ltmp);
-    ADD_TO_PKT(D_0082A880[3]);
-    ADD_TO_PKT(D_0082A880[0]);
+    ADD_TO_PKT(gTextureUploadQWs[3]);
+    ADD_TO_PKT(gTextureUploadQWs[0]);
     tmp = ((u_long)pixelStorageMode << 56) | ((u_long)bufferWidth << 48) | ((u_long)(basePointer & 0x3FFF) << 32) |
           ((u_long)pixelStorageMode << 24) | (10 << 16);
     MAKE128(bitbltbuf, SCE_GS_BITBLTBUF, tmp);
     ADD_TO_PKT(bitbltbuf);
-    ADD_TO_PKT(D_0082A880[1]);
+    ADD_TO_PKT(gTextureUploadQWs[1]);
     tmp = ((u_long)height << 32) | rowWidth;
     MAKE128(trxreg, SCE_GS_TRXREG, tmp);
     ADD_TO_PKT(trxreg);
-    ADD_TO_PKT(D_0082A880[2]);
+    ADD_TO_PKT(gTextureUploadQWs[2]);
 
     packet = chain;
     for (i = 0; i < (RwUInt32)height; i++)
@@ -1000,7 +1000,7 @@ extern "C" void func_00367258(RwInt32 width, RwInt32 height, const void *pixels,
     tmp1 = 0xE;
     MAKE128(ltmp, tmp1, tmp);
     *packet++ = ltmp;
-    *packet++ = D_0082A880[0];
+    *packet++ = gTextureUploadQWs[0];
 
     SyncDCache(chain, (RwUInt8 *)packet + 127);
 }
@@ -1008,8 +1008,8 @@ extern "C" void func_00367258(RwInt32 width, RwInt32 height, const void *pixels,
 extern "C" void func_0034FA68(void *header);
 extern "C" RwBool func_0034F1E8(RwUInt32 flags, RwUInt32 qwc);
 extern RwUInt128 *D_0066C274;
-extern const RwInt32 D_0064F4C8[8] = {8, 8, 8, 8, 16, 16, 16, 16}; // a palette's width in the CLUT by depth - 1
-extern const RwInt32 D_0064F4E8[8] = {2, 2, 2, 2, 16, 16, 16, 16}; // and its height
+extern const RwInt32 gPaletteUploadWidths[8] = {8, 8, 8, 8, 16, 16, 16, 16}; // a palette's width in the CLUT by depth - 1
+extern const RwInt32 gPaletteUploadHeights[8] = {2, 2, 2, 2, 16, 16, 16, 16}; // and its height
 
 // A quadword's parts (the SDK samples' QWdata): the prebuilt chain's address fixes read the quadword's halves through
 // it, which (an access through a union aliasing anything) keeps them behind the copies before them (0x003676E8).
@@ -1025,7 +1025,7 @@ typedef union
 #define ADD_TO_LOCAL_PKT(_pkt, _q) MACRO_START { *(_pkt)++ = (_q); } MACRO_STOP
 // The packet opened with its first quadword and closed again, as skyinst.c's OPEN_LOCAL_PKT_CNT and CLOSE_LOCAL_PKT
 // (names invented): statement macros, so the pointer's load waits for the code before it (0x003686B0) and the loop
-// depth weights the pointer's references (func_00368618's pointer then gets $a3, the palette loop's source $t0)
+// depth weights the pointer's references (skyTexCacheReuploadPalette's pointer then gets $a3, the palette loop's source $t0)
 #define OPEN_LOCAL_PKT(_pkt, _q)                                                                                       \
     MACRO_START                                                                                                        \
     {                                                                                                                  \
@@ -1062,11 +1062,11 @@ typedef union
     MACRO_STOP
 
 // Uploads a raster to the GS memory at address: through the DMA chain the raster brings (a native texture's), or level
-// by level through upload chains (kept with the raster when its pixels are, func_00366BB0) or copied row by row
+// by level through upload chains (kept with the raster when its pixels are, skyCreateUploadChain) or copied row by row
 // (name invented). The copy loops are unrolled (-funroll-loops, 0x00367668); the palette's copies load their
 // quadwords before storing them (0x00367860), and its first five step the source after each copy (the packet's
 // increment first, 0x00367790). The relocated quadword's halves and the trailer's go through the same tmp
-// and tmp1 (as func_00368618's), the low half relocated once both are read (0x00367690), and the last quadword is
+// and tmp1 (as skyTexCacheReuploadPalette's), the low half relocated once both are read (0x00367690), and the last quadword is
 // made from its constants: with that the trailer's halves take the game's $v0/$v1 (0x003678F0-0x00367934). One
 // counter serves as the chain's quadword count, the transfer loop's index and the palette's remaining size (the
 // game's $t2 for all three, 0x00367624, 0x0036765C, 0x00367780; an unsigned size, hence the >= 0x40 test).
@@ -1083,7 +1083,7 @@ typedef union
 // lui, which sched2 then issues after it (0x0036763C-0x00367654); and the copy loop one loop level deeper gives its
 // exit test's pseudo the refs to take $a2 ahead of the source pointer ($a3, 0x00367674-0x00367764).
 // func_0034F1E8 returns its RwBool: the call's unused $v0 keeps the mask out of $v0 (0x00367640).
-extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags)
+extern "C" void skyUploadRaster(RwRaster *raster, RwUInt32 address, RwUInt32 flags)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
 
@@ -1098,7 +1098,7 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
         u_long tmp, tmp1;
         RwUInt128 ltmp;
 
-        D_00667AF4 = flags;
+        gTextureCacheUploadFlags = flags;
         i = numTransfers * 4 + 4;
         if (raster->cFlags & 0x40)
             i += ext->sysMemPalSize >> 4;
@@ -1174,7 +1174,7 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
         RwUInt32 bufferWidths[7];
         RwInt32 level;
 
-        D_00667AF4 = 0;
+        gTextureCacheUploadFlags = 0;
         pixelStorageMode = (ext->lsb >> 20) & 0x3F;
         packed = raster->stride == (raster->width * depth) >> 3;
         pixels = raster->cpPixels;
@@ -1229,17 +1229,17 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
                     void **mip = &ext->mipPixels[level];
 
                     if (!*mip)
-                        *mip = func_00366BB0(width, height, (RwUInt32)pixels, depth, ext->cpPixelsLocked);
+                        *mip = skyCreateUploadChain(width, height, (RwUInt32)pixels, depth, ext->cpPixelsLocked);
 
                     // PSMT8 and PSMT4 textures swizzled to PSMCT32 and PSMCT16
                     if ((ext->flags & 2) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT8)
-                        func_00367020(width >> 1, height >> 1, basePointer, bufferWidths[level] >> 1, SCE_GS_PSMCT32,
+                        skySendUploadChain(width >> 1, height >> 1, basePointer, bufferWidths[level] >> 1, SCE_GS_PSMCT32,
                                       *mip, ext->cpPixelsLocked);
                     else if ((ext->flags & 4) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT4)
-                        func_00367020(width >> 1, height >> 1, basePointer, bufferWidths[level] >> 1, SCE_GS_PSMCT16,
+                        skySendUploadChain(width >> 1, height >> 1, basePointer, bufferWidths[level] >> 1, SCE_GS_PSMCT16,
                                       *(void **)(mipBase + (level << 2)), ext->cpPixelsLocked);
                     else
-                        func_00367020(width, height, basePointer, bufferWidths[level], pixelStorageMode,
+                        skySendUploadChain(width, height, basePointer, bufferWidths[level], pixelStorageMode,
                                       *(void **)(mipBase + (level << 2)), ext->cpPixelsLocked);
 
                     if (!ext->cpPixelsLocked)
@@ -1248,13 +1248,13 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
                 else
                 {
                     if ((ext->flags & 2) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT8)
-                        func_00367258(width >> 1, height >> 1, pixels, basePointer, bufferWidths[level] >> 1, 32,
+                        skyUploadImageRows(width >> 1, height >> 1, pixels, basePointer, bufferWidths[level] >> 1, 32,
                                       SCE_GS_PSMCT32, stride);
                     else if ((ext->flags & 4) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT4)
-                        func_00367258(width >> 1, height >> 1, pixels, basePointer, bufferWidths[level] >> 1, 16,
+                        skyUploadImageRows(width >> 1, height >> 1, pixels, basePointer, bufferWidths[level] >> 1, 16,
                                       SCE_GS_PSMCT16, stride);
                     else
-                        func_00367258(width, height, pixels, basePointer, bufferWidths[level], depth,
+                        skyUploadImageRows(width, height, pixels, basePointer, bufferWidths[level], depth,
                                       pixelStorageMode, stride);
                 }
             }
@@ -1266,7 +1266,7 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
                 // register it knows holds that memory, flow2 (after building its blocks, so the branch stays) deletes
                 // the read, then dead, and jump2 deletes the branch to the next insn alone. That
                 // leaves the game's block, and the read's two loop-weighted refs give the raster $fp (see above); the
-                // three func_00367258 calls end in jumps and cross-jump into the game's one call (0x00367D0C). The
+                // three skyUploadImageRows calls end in jumps and cross-jump into the game's one call (0x00367D0C). The
                 // compare's 0x13 is reloaded into the first register free across the branch, $a0 in the game
                 // (0x00367D28), so something lives in $v1 there: here the upload flags, read before the test and
                 // written back in the arm (a global, so no pseudo's refs change; a value read from the raster or ext
@@ -1277,14 +1277,14 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
                 // test leaves the arm empty at flow2, whose block tidying then takes the branch and the PSM; a copy
                 // of the level's pixel step ending in `continue` cross-jumps away in jump2 but promotes pixels over
                 // the other saved registers; a use that combine folds away (nonzero bits) still leaves the arm's set.
-                RwUInt32 g = D_00667AF4;
+                RwUInt32 uploadFlags = gTextureCacheUploadFlags;
 
                 if ((ext->flags & 2) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT8)
                 {
-                    RwInt32 d = raster->depth;
+                    RwInt32 rasterDepth = raster->depth;
 
-                    raster->depth = d;
-                    D_00667AF4 = g;
+                    raster->depth = rasterDepth;
+                    gTextureCacheUploadFlags = uploadFlags;
                 }
             }
 
@@ -1297,8 +1297,8 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
         {
             RwUInt32 clutStorageMode = (ext->msb >> 19) & 0xF;
             RwUInt32 clutPointer = (address >> 6) + ext->palOffset;
-            RwInt32 palWidth = D_0064F4C8[raster->depth - 1];
-            RwInt32 palHeight = D_0064F4E8[raster->depth - 1];
+            RwInt32 palWidth = gPaletteUploadWidths[raster->depth - 1];
+            RwInt32 palHeight = gPaletteUploadHeights[raster->depth - 1];
             RwInt32 palDepth;
 
             switch (clutStorageMode)
@@ -1313,9 +1313,9 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
                     break;
             }
             if (!ext->palette)
-                ext->palette = func_00366BB0(palWidth, palHeight, (RwUInt32)raster->palette, palDepth,
+                ext->palette = skyCreateUploadChain(palWidth, palHeight, (RwUInt32)raster->palette, palDepth,
                                              ext->cpPixelsLocked);
-            func_00367020(palWidth, palHeight, clutPointer, 1, clutStorageMode, ext->palette, ext->cpPixelsLocked);
+            skySendUploadChain(palWidth, palHeight, clutPointer, 1, clutStorageMode, ext->palette, ext->cpPixelsLocked);
             if (!ext->cpPixelsLocked)
                 ext->palette = NULL;
         }
@@ -1341,7 +1341,7 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
 // arm of an if whose else returns FALSE: that copy of the return follows the arm's jump to the TEX0 test (a barrier),
 // so jump2 can't cross-jump the first return into it and keeps the first one's block, which the tests after it
 // branch back to (0x00368648).
-extern "C" RwBool func_00368618(RwRaster *raster)
+extern "C" RwBool skyTexCacheReuploadPalette(RwRaster *raster)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
     RwUInt128 *chain;
@@ -1430,16 +1430,16 @@ extern "C" RwBool func_00368618(RwRaster *raster)
     else
         return FALSE;
 
-    if (D_00601180.lastUploadedRaster != raster)
+    if (gTextureCache.lastUploadedRaster != raster)
         return TRUE;
-    entries = D_00601180.entries;
+    entries = gTextureCache.entries;
     cacheEntry = ext->cacheEntry;
-    if (D_00601180.useContext2)
+    if (gTextureCache.useContext2)
     {
-        if (cacheEntry != &entries[D_00601180.context2Entry])
+        if (cacheEntry != &entries[gTextureCache.context2Entry])
             return TRUE;
     }
-    else if (cacheEntry != &entries[D_00601180.context1Entry])
+    else if (cacheEntry != &entries[gTextureCache.context1Entry])
         return TRUE;
 
     // TODO(#1577): TEX0 is sent with variables of its own (the game's $a2/$t0 quadwords where the packet's are in $v0,
@@ -1456,7 +1456,7 @@ extern "C" RwBool func_00368618(RwRaster *raster)
         MAKE128(ltmp, 0x3F, 0);
         ADD_TO_PKT(ltmp);
         tmp = (u_long)ext->lsb | ((u_long)ext->msb << 32);
-        tmp1 = D_00601180.useContext2 ? 7 : 6;
+        tmp1 = gTextureCache.useContext2 ? 7 : 6;
         MAKE128(ltmp, tmp1, tmp);
         ADD_TO_PKT(ltmp);
     }
@@ -1484,7 +1484,7 @@ extern "C" RwBool func_00368618(RwRaster *raster)
 // than 30 insns from the loop's start; a label in the test (the raster test in two ifs) keeps the first jump pass from
 // copying it ahead of the loop, which would make the loop one of several entries and lose loop.c's hoisting ($t3-$t8,
 // 0x0036826C-0x003682E0), and the jump pass after loop.c copies it instead (0x003682DC).
-extern "C" void func_00367EC8(RwRaster *raster, RwBool lock)
+extern "C" void _skyTexCacheUploadRaster(RwRaster *raster, RwBool lock)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
     RwUInt32 top, size, address, index;
@@ -1494,7 +1494,7 @@ extern "C" void func_00367EC8(RwRaster *raster, RwBool lock)
 
     if (ext->cacheEntry)
     {
-        if (D_00601180.newestEntry == (RwUInt32)(ext->cacheEntry - D_00601180.entries))
+        if (gTextureCache.newestEntry == (RwUInt32)(ext->cacheEntry - gTextureCache.entries))
         {
             if (lock)
                 return;
@@ -1504,7 +1504,7 @@ extern "C" void func_00367EC8(RwRaster *raster, RwBool lock)
             EI();
             if (++ext->dmaClrCount == 1)
                 func_0034FA68(ext);
-            D_00601180.lastUploadedRaster = raster;
+            gTextureCache.lastUploadedRaster = raster;
             return;
         }
     }
@@ -1512,64 +1512,64 @@ extern "C" void func_00367EC8(RwRaster *raster, RwBool lock)
     if (ext->cacheLocked)
         return;
 
-    if (D_00601180.lastLockedEntry != D_00601180.entryCapacity)
-        top = D_00601180.entries[D_00601180.lastLockedEntry].base;
+    if (gTextureCache.lastLockedEntry != gTextureCache.entryCapacity)
+        top = gTextureCache.entries[gTextureCache.lastLockedEntry].base;
     else
-        top = D_00601180.base + D_00601180.size;
+        top = gTextureCache.base + gTextureCache.size;
 
     size = ext->nTexCacheSize;
-    if (D_00601180.newestEntry != noCacheEntry &&
-        top - (D_00601180.entries[D_00601180.newestEntry].base + D_00601180.entries[D_00601180.newestEntry].size) >=
+    if (gTextureCache.newestEntry != noCacheEntry &&
+        top - (gTextureCache.entries[gTextureCache.newestEntry].base + gTextureCache.entries[gTextureCache.newestEntry].size) >=
             size)
-        address = D_00601180.entries[D_00601180.newestEntry].base + D_00601180.entries[D_00601180.newestEntry].size;
+        address = gTextureCache.entries[gTextureCache.newestEntry].base + gTextureCache.entries[gTextureCache.newestEntry].size;
     else
     {
-        if (top - D_00601180.base < size)
+        if (top - gTextureCache.base < size)
             return;
-        address = D_00601180.base;
+        address = gTextureCache.base;
     }
 
     if (lock)
     {
-        if (D_00601180.newestEntry != noCacheEntry)
+        if (gTextureCache.newestEntry != noCacheEntry)
         {
-            index = D_00601180.oldestEntry;
-            if (D_00601180.context1Entry != noCacheEntry && !D_00601180.entries[D_00601180.context1Entry].raster)
-                D_00601180.context1Entry = noCacheEntry;
-            if (D_00601180.context2Entry != noCacheEntry && !D_00601180.entries[D_00601180.context2Entry].raster)
-                D_00601180.context2Entry = noCacheEntry;
+            index = gTextureCache.oldestEntry;
+            if (gTextureCache.context1Entry != noCacheEntry && !gTextureCache.entries[gTextureCache.context1Entry].raster)
+                gTextureCache.context1Entry = noCacheEntry;
+            if (gTextureCache.context2Entry != noCacheEntry && !gTextureCache.entries[gTextureCache.context2Entry].raster)
+                gTextureCache.context2Entry = noCacheEntry;
         }
 
         // Nothing another context draws from may be overwritten
-        if (D_00601180.newestEntry != noCacheEntry)
+        if (gTextureCache.newestEntry != noCacheEntry)
         {
             RwUInt32 next, end, newestBase, newestEnd;
             SkyTextureCacheEntry *entry;
 
-            next = D_00601180.newestEntry + 1;
-            if (next == D_00601180.lastLockedEntry)
+            next = gTextureCache.newestEntry + 1;
+            if (next == gTextureCache.lastLockedEntry)
                 next = 0;
             if (next == index)
             {
-                if (next == D_00601180.context1Entry || next == D_00601180.context2Entry)
+                if (next == gTextureCache.context1Entry || next == gTextureCache.context2Entry)
                     return;
-                if (++index == D_00601180.lastLockedEntry)
+                if (++index == gTextureCache.lastLockedEntry)
                     index = 0;
             }
 
             end = address + ((ext->nTexCacheSize + 0x7FF) & ~0x7FF);
-            newestBase = D_00601180.entries[D_00601180.newestEntry].base;
-            newestEnd = newestBase + D_00601180.entries[D_00601180.newestEntry].size;
-            entry = &D_00601180.entries[index];
+            newestBase = gTextureCache.entries[gTextureCache.newestEntry].base;
+            newestEnd = newestBase + gTextureCache.entries[gTextureCache.newestEntry].size;
+            entry = &gTextureCache.entries[index];
             while (next != index &&
                    (!entry->raster ||
                     CACHEENTRYOVERLAPS((RwUInt32)entry->base, address, end, newestBase, newestEnd)))
             {
-                if (entry->raster && (index == D_00601180.context1Entry || index == D_00601180.context2Entry))
+                if (entry->raster && (index == gTextureCache.context1Entry || index == gTextureCache.context2Entry))
                     return;
-                if (++index == D_00601180.lastLockedEntry)
+                if (++index == gTextureCache.lastLockedEntry)
                     index = 0;
-                entry = &D_00601180.entries[index];
+                entry = &gTextureCache.entries[index];
             }
         }
     }
@@ -1580,43 +1580,43 @@ extern "C" void func_00367EC8(RwRaster *raster, RwBool lock)
         ext->cacheEntry = NULL;
     }
 
-    func_003675B8(raster, address, lock);
+    skyUploadRaster(raster, address, lock);
 
-    if (D_00601180.newestEntry != noCacheEntry)
+    if (gTextureCache.newestEntry != noCacheEntry)
     {
         RwUInt32 next, end, newestBase, newestEnd;
         SkyTextureCacheEntry *entry;
         SkyRasterExt *oldExt;
 
-        next = D_00601180.newestEntry + 1;
-        if (next == D_00601180.lastLockedEntry)
+        next = gTextureCache.newestEntry + 1;
+        if (next == gTextureCache.lastLockedEntry)
             next = 0;
-        if (next == D_00601180.oldestEntry)
+        if (next == gTextureCache.oldestEntry)
         {
             // The cache is full: the oldest entry goes
-            if (D_00601180.entries[next].raster)
+            if (gTextureCache.entries[next].raster)
             {
-                oldExt = EXTFROMRASTER(D_00601180.entries[next].raster);
+                oldExt = EXTFROMRASTER(gTextureCache.entries[next].raster);
                 oldExt->cacheEntry->raster = NULL;
                 oldExt->cacheEntry = NULL;
             }
-            if (++D_00601180.oldestEntry == D_00601180.lastLockedEntry)
-                D_00601180.oldestEntry = 0;
+            if (++gTextureCache.oldestEntry == gTextureCache.lastLockedEntry)
+                gTextureCache.oldestEntry = 0;
         }
 
-        D_00601180.entries[next].raster = raster;
-        ext->cacheEntry = &D_00601180.entries[next];
-        D_00601180.entries[next].base = address;
-        D_00601180.entries[next].size = (ext->nTexCacheSize + 0x7FF) & ~0x7FF;
-        end = address + D_00601180.entries[next].size;
+        gTextureCache.entries[next].raster = raster;
+        ext->cacheEntry = &gTextureCache.entries[next];
+        gTextureCache.entries[next].base = address;
+        gTextureCache.entries[next].size = (ext->nTexCacheSize + 0x7FF) & ~0x7FF;
+        end = address + gTextureCache.entries[next].size;
 
         // and so do the older entries the raster overlaps
-        newestBase = D_00601180.entries[D_00601180.newestEntry].base;
-        newestEnd = newestBase + D_00601180.entries[D_00601180.newestEntry].size;
-        entry = &D_00601180.entries[D_00601180.oldestEntry];
+        newestBase = gTextureCache.entries[gTextureCache.newestEntry].base;
+        newestEnd = newestBase + gTextureCache.entries[gTextureCache.newestEntry].size;
+        entry = &gTextureCache.entries[gTextureCache.oldestEntry];
         for (;;)
         {
-            if (entry->raster && next == D_00601180.oldestEntry)
+            if (entry->raster && next == gTextureCache.oldestEntry)
                 break;
             if (entry->raster)
             {
@@ -1637,19 +1637,19 @@ extern "C" void func_00367EC8(RwRaster *raster, RwBool lock)
                     oldExt->cacheEntry = NULL;
                 }
             }
-            if (++D_00601180.oldestEntry == D_00601180.lastLockedEntry)
-                D_00601180.oldestEntry = 0;
-            entry = &D_00601180.entries[D_00601180.oldestEntry];
+            if (++gTextureCache.oldestEntry == gTextureCache.lastLockedEntry)
+                gTextureCache.oldestEntry = 0;
+            entry = &gTextureCache.entries[gTextureCache.oldestEntry];
         }
-        D_00601180.newestEntry = next;
+        gTextureCache.newestEntry = next;
     }
     else
     {
-        D_00601180.newestEntry = 0;
-        ext->cacheEntry = D_00601180.entries;
-        D_00601180.oldestEntry = 0;
+        gTextureCache.newestEntry = 0;
+        ext->cacheEntry = gTextureCache.entries;
+        gTextureCache.oldestEntry = 0;
         ext->cacheEntry->raster = raster;
-        D_00601180.entries[0].base = address;
-        D_00601180.entries[0].size = (ext->nTexCacheSize + 0x7FF) & ~0x7FF;
+        gTextureCache.entries[0].base = address;
+        gTextureCache.entries[0].size = (ext->nTexCacheSize + 0x7FF) & ~0x7FF;
     }
 }

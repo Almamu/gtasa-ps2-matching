@@ -803,7 +803,7 @@ RwInt32 SkyMaterialGetVerticesPerBatch(const RxPipelineNode *node, RwUInt32 flag
 extern RwInt32 meshCacheGeometryOffset;
 extern RwInt32 D_0066C3EC;
 extern RwInt32 D_0066C30C;
-extern RwUInt8 D_00667AC0;
+extern RwUInt8 skyTransType;
 extern RwMeshCache **func_0038FD98(RwMeshCache **meshCache, RwUInt32 numMeshes);
 extern const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic);
 extern RwResEntry *RwResourcesAllocateResEntry(void *owner, RwResEntry **ownerRef, RwInt32 size,
@@ -902,28 +902,28 @@ typedef enum SkyFrustumTestResult
         if ((_flags & rpMESHHEADERTRISTRIP) == rpMESHHEADERTRISTRIP)                               \
         {                                                                                          \
             (_p2apd)->primType = 4;                                                                \
-            (_p2apd)->transType = D_00667AC0;                                                      \
+            (_p2apd)->transType = skyTransType;                                                                        \
         }                                                                                          \
         else if ((_flags & rpMESHHEADERPRIMMASK) == 0 ||                                           \
                  (_flags & rpMESHHEADERTRIFAN) == rpMESHHEADERTRIFAN)                              \
         {                                                                                          \
             (_p2apd)->primType = 3;                                                                \
-            (_p2apd)->transType = D_00667AC0 | 4;                                                  \
+            (_p2apd)->transType = skyTransType | 4;                                                                    \
         }                                                                                          \
         else if ((_flags & rpMESHHEADERPOINTLIST) == rpMESHHEADERPOINTLIST)                        \
         {                                                                                          \
             (_p2apd)->primType = 4;                                                                \
-            (_p2apd)->transType = D_00667AC0;                                                      \
+            (_p2apd)->transType = skyTransType;                                                                        \
         }                                                                                          \
         else if ((_flags & rpMESHHEADERPOLYLINE) == rpMESHHEADERPOLYLINE)                          \
         {                                                                                          \
             (_p2apd)->primType = 2;                                                                \
-            (_p2apd)->transType = D_00667AC0 | 0x10;                                               \
+            (_p2apd)->transType = skyTransType | 0x10;                                                                 \
         }                                                                                          \
         else                                                                                       \
         {                                                                                          \
             (_p2apd)->primType = 1;                                                                \
-            (_p2apd)->transType = D_00667AC0 | 0x14;                                               \
+            (_p2apd)->transType = skyTransType | 0x14;                                                                 \
         }                                                                                          \
                                                                                                    \
         if (_inF != SKYFRUSTUMINSIDE)                                                              \
@@ -1775,17 +1775,17 @@ extern RwUInt128 *D_0066C270;
 extern RwBool skyAlphaTex;
 extern RwBool D_0066C318;
 extern u_long skyPrim_State;
-extern RwUInt128 D_00600F90; /* the GIF tag's shadow, PRIM in bits 47-57 */
-extern RwBool D_00667AD0;
-extern RwBool D_00667AD4;
-extern RwUInt128 D_00601010;
-extern RwUInt128 D_00601020;
-extern RwUInt128 D_00601030;
-extern RwUInt128 D_00601040;
+extern RwUInt128 gifTag128; /* the GIF tag's shadow, PRIM in bits 47-57 */
+extern RwBool skyTSClipperMode;
+extern RwBool skyTLClipperMode;
+extern RwUInt128 skyClipVect1;
+extern RwUInt128 skyClipVect2;
+extern RwUInt128 skyCClipVect1;
+extern RwUInt128 skyCClipVect2;
 extern RwInt32 D_0066C31C;
-extern RwUInt32 D_00667AC8;
-extern RwUInt32 D_00667ACC;
-extern void *D_00667AC4;
+extern RwUInt32 skyUserSwitch1;
+extern RwUInt32 skyUserSwitch2;
+extern void *skyUploadedCode;
 extern void func_0034FA68(void *ref);
 
 /* The Im3D material pipelines' bridge callback: uploads the material and its state, then the instance data. Name
@@ -1829,10 +1829,10 @@ RwBool func_00394530(RxPS2AllPipeData *ps2AllPipeData)
             skyPrim_State &= ~0x40;
 
         prim = (RwUInt32)skyPrim_State | ps2AllPipeData->primType;
-        tmp = ((u_long *)&D_00600F90)[0] & ~((u_long)0x7FF << 47);
+        tmp = ((u_long *)&gifTag128)[0] & ~((u_long)0x7FF << 47);
         tmp |= (u_long)(prim & 0x7FF) << 47;
-        MAKE128(ltmp, ((u_long *)&D_00600F90)[1], tmp);
-        D_00600F90 = ltmp;
+        MAKE128(ltmp, ((u_long *)&gifTag128)[1], tmp);
+        gifTag128 = ltmp;
         ADD_TO_PKT(ltmp);
     }
     MACRO_STOP;
@@ -1877,21 +1877,21 @@ RwBool func_00394530(RxPS2AllPipeData *ps2AllPipeData)
         tmp = ((u_long)0x6C0303FD << 32) | 0x01000404;
         MAKE128(ltmp, tmp, 0L);
         ADD_TO_PKT(ltmp);
-        if ((D_00667AD0 && !(transType & 4)) || (D_00667AD4 && (transType & 4)))
+        if ((skyTSClipperMode && !(transType & 4)) || (skyTLClipperMode && (transType & 4)))
         {
             transType |= 8;
-            ADD_TO_PKT(D_00601030);
-            ADD_TO_PKT(D_00601040);
+            ADD_TO_PKT(skyCClipVect1);
+            ADD_TO_PKT(skyCClipVect2);
         }
         else
         {
-            ADD_TO_PKT(D_00601010);
-            ADD_TO_PKT(D_00601020);
+            ADD_TO_PKT(skyClipVect1);
+            ADD_TO_PKT(skyClipVect2);
         }
-        D_00667AC8 = 0;
+        skyUserSwitch1 = 0;
         if (D_0066C31C == 3)
-            D_00667AC8 = 0x20;
-        tmp = ((u_long)D_00667ACC << 32) | D_00667AC8;
+            skyUserSwitch1 = 0x20;
+        tmp = ((u_long)skyUserSwitch2 << 32) | skyUserSwitch1;
         tmp1 = transType;
         MAKE128(ltmp, tmp, tmp1);
         ADD_TO_PKT(ltmp);
@@ -1911,14 +1911,14 @@ RwBool func_00394530(RxPS2AllPipeData *ps2AllPipeData)
         const void *code =
             ((SkyMaterialNodeData *)ps2AllPipeData->matPvtData)->vifPrograms[ps2AllPipeData->vu1CodeIndex];
 
-        if (D_00667AC4 != code)
+        if (skyUploadedCode != code)
         {
             RwUInt128 ltmp;
             u_long tmp = ((u_long)(RwUInt32)code << 32) | 0x50000000;
 
             MAKE128(ltmp, 0L, tmp);
             ADD_TO_PKT(ltmp);
-            D_00667AC4 = (void *)code;
+            skyUploadedCode = (void *)code;
         }
     }
     MACRO_STOP;

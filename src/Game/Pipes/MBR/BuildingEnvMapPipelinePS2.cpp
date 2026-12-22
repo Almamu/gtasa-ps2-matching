@@ -299,8 +299,8 @@ union BuildingEnvMapDmaPacket
 
 extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
 extern "C" void func_0034FA68(PS2AllResEntryHeader *header);
-extern "C" void func_003695B0(RwRaster *raster);
-extern "C" RwBool func_003689C8(RwRaster *raster, RwBool wait);
+extern "C" void skyTexCachePrefetchRaster(RwRaster *raster);
+extern "C" RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
 extern "C" void func_0038E648(const RwRGBA *colour, RwReal scale);
 extern "C" void func_0038E6C0(const RwSurfaceProperties *surfProps, RwReal extra);
 extern RwRaster *GetRasterTex0(RwRaster *raster, uint32 *high, uint32 *low);
@@ -309,22 +309,22 @@ extern RwUInt128 *D_0066C270;
 extern RwRaster *D_0066C310;
 extern RwBool D_0066C318;
 extern RwInt32 D_0066C31C;
-extern RwBool D_00667AD0;
-extern RwBool D_00667AD4;
-extern RwUInt32 D_00667AC8;
-extern RwUInt32 D_00667ACC;
-extern void *D_00667AC4;
+extern RwBool skyTSClipperMode;
+extern RwBool skyTLClipperMode;
+extern RwUInt32 skyUserSwitch1;
+extern RwUInt32 skyUserSwitch2;
+extern void *skyUploadedCode;
 extern long D_00667A40;
 extern long D_00667A50;
 extern long D_00667A58;
 extern long D_0066C7B0;
 extern long D_0066C7B8;
 extern long D_0066C7C0;
-extern RwUInt128 D_00600F90;
-extern RwUInt128 D_00601010;
-extern RwUInt128 D_00601020;
-extern RwUInt128 D_00601030;
-extern RwUInt128 D_00601040;
+extern RwUInt128 gifTag128;
+extern RwUInt128 skyClipVect1;
+extern RwUInt128 skyClipVect2;
+extern RwUInt128 skyCClipVect1;
+extern RwUInt128 skyCClipVect2;
 // the environment map's intensity, the day/night pipeline's and the other's (0x668830, 0x668834)
 RwReal D_00668830 = 1.0f;
 RwReal D_00668834 = 1.0f;
@@ -362,16 +362,16 @@ static inline RwBool BuildingEnvMapBridge(RxPS2AllPipeData *pData, RwBool dayNig
     RwTexture *pTexture = pData->texture;
     if (pTexture)
     {
-        func_003695B0(pTexture->raster);
-        func_003689C8(pTexture->raster, FALSE);
+        skyTexCachePrefetchRaster(pTexture->raster);
+        skyTexCacheAccessRaster(pTexture->raster, FALSE);
         GetRasterTex0(pTexture->raster, &tex0High, &tex0Low);
         tex0 = ((RwUInt64)tex0High << 32) | tex0Low;
     }
     RwTexture *pEnvTexture = dayNight ? GetBuildingDNEnvMapTexture(pMaterial) : GetBuildingEnvMapTexture(pMaterial);
     if (pEnvTexture)
     {
-        func_003695B0(pEnvTexture->raster);
-        func_003689C8(pEnvTexture->raster, TRUE);
+        skyTexCachePrefetchRaster(pEnvTexture->raster);
+        skyTexCacheAccessRaster(pEnvTexture->raster, TRUE);
         GetRasterTex0(pEnvTexture->raster, &tex0High, &tex0Low);
         envTex0 = ((RwUInt64)tex0High << 32) | tex0Low;
     }
@@ -512,10 +512,10 @@ static inline RwBool BuildingEnvMapBridge(RxPS2AllPipeData *pData, RwBool dayNig
         else
             skyPrim_State &= ~0x40;
         prim = skyPrim_State | pData->primType;
-        tmp = ((RwUInt64 *)&D_00600F90)[0] & ~((RwUInt64)0x7FF << 47);
+        tmp = ((RwUInt64 *)&gifTag128)[0] & ~((RwUInt64)0x7FF << 47);
         tmp |= ((RwUInt64)prim & 0x7FF) << 47;
-        MAKE128(ltmp, ((RwUInt64 *)&D_00600F90)[1], tmp);
-        D_00600F90 = ltmp;
+        MAKE128(ltmp, ((RwUInt64 *)&gifTag128)[1], tmp);
+        gifTag128 = ltmp;
         ADD_TO_PKT(ltmp);
     }
 
@@ -543,9 +543,9 @@ static inline RwBool BuildingEnvMapBridge(RxPS2AllPipeData *pData, RwBool dayNig
     func_0038E6C0(pData->surfProps, pData->spExtra);
 
     if (D_0066C31C == 1)
-        D_00667ACC = 0;
+        skyUserSwitch2 = 0;
     else
-        D_00667ACC = 1;
+        skyUserSwitch2 = 1;
 
     // the clipping information
     {
@@ -555,21 +555,21 @@ static inline RwBool BuildingEnvMapBridge(RxPS2AllPipeData *pData, RwBool dayNig
         tmp = ((RwUInt64)0x6C0303FD << 32) | 0x01000404;
         MAKE128(ltmp, tmp, 0L);
         ADD_TO_PKT(ltmp);
-        if ((D_00667AD0 && !(transType & 4)) || (D_00667AD4 && (transType & 4)))
+        if ((skyTSClipperMode && !(transType & 4)) || (skyTLClipperMode && (transType & 4)))
         {
             transType |= 8;
-            ADD_TO_PKT(D_00601030);
-            ADD_TO_PKT(D_00601040);
+            ADD_TO_PKT(skyCClipVect1);
+            ADD_TO_PKT(skyCClipVect2);
         }
         else
         {
-            ADD_TO_PKT(D_00601010);
-            ADD_TO_PKT(D_00601020);
+            ADD_TO_PKT(skyClipVect1);
+            ADD_TO_PKT(skyClipVect2);
         }
-        D_00667AC8 = 0;
+        skyUserSwitch1 = 0;
         if (D_0066C31C == 3)
-            D_00667AC8 = 0x20;
-        tmp = ((RwUInt64)D_00667ACC << 32) | D_00667AC8;
+            skyUserSwitch1 = 0x20;
+        tmp = ((RwUInt64)skyUserSwitch2 << 32) | skyUserSwitch1;
         tmp1 = transType;
         MAKE128(ltmp, tmp, tmp1);
         ADD_TO_PKT(ltmp);
@@ -623,13 +623,13 @@ static inline RwBool BuildingEnvMapBridge(RxPS2AllPipeData *pData, RwBool dayNig
     pData->vu1CodeIndex = 0;
     {
         void *code = pData->matPvtData->vu1CodeArray[pData->vu1CodeIndex];
-        if (D_00667AC4 != code)
+        if (skyUploadedCode != code)
         {
             RwUInt128 ltmp;
             RwUInt64 tmp = ((RwUInt64)(RwUInt32)code << 32) | 0x50000000;
             MAKE128(ltmp, 0L, tmp);
             ADD_TO_PKT(ltmp);
-            D_00667AC4 = code;
+            skyUploadedCode = code;
         }
     }
 

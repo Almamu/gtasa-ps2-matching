@@ -3,16 +3,6 @@ compiler: ee-gcc2.95.3-136
 flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables
 matched:
 - ClearTextureCacheLocks__Fv
-- D_00601180
-- D_0064F488
-- D_0064F4A8
-- D_0064F4C8
-- D_0064F4E8
-- D_00667AF0
-- D_00667AF4
-- D_00667AF8
-- D_00667AFC
-- D_0082A880
 - FlushTextureCache__Fv
 - GetRasterCacheUploadCallBack__Fv
 - GetTextureCacheBase__Fv
@@ -27,19 +17,29 @@ matched:
 - SetTextureCacheBase__Fi
 - SetTextureCacheDisabled__Fi
 - _skyTexCacheNullUploadRaster
-- func_00366BB0
-- func_00366E28
-- func_00367020
-- func_00367258
-- func_003675B8
-- func_00367EC8
-- func_00368618
-- func_003689C8
-- func_00369368
-- func_003695B0
-- func_00369AC8
+- _skyTexCacheUploadRaster
+- gPaletteChainHeights
+- gPaletteChainWidths
+- gPaletteUploadHeights
+- gPaletteUploadWidths
+- gTextureCache
+- gTextureCacheNumEntries
+- gTextureCacheUnused1
+- gTextureCacheUnused2
+- gTextureCacheUploadFlags
+- gTextureUploadQWs
+- skyBuildUploadChain
+- skyCreateRasterUploadChains
+- skyCreateUploadChain
+- skySendUploadChain
+- skyTexCacheAccessRaster
 - skyTexCacheCloseCache
 - skyTexCacheEndFrame
 - skyTexCacheOpenCache
+- skyTexCachePrefetchRaster
+- skyTexCacheRestoreRaster
+- skyTexCacheReuploadPalette
+- skyUploadImageRows
+- skyUploadRaster
 constants:
-  func_003675B8+0x3e0: 0x0064F510
+  skyUploadRaster+0x3e0: 0x0064F510

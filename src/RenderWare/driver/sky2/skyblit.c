@@ -330,7 +330,7 @@ extern /* One sprite of a blit: the corners on screen and the texel coordinates 
 void func_0035BA88(RwInt32 x0, RwInt32 y0, RwInt32 x1, RwInt32 y1, RwInt32 u0, RwInt32 v0, RwInt32 u1,
                           RwInt32 v1, RwBool blend);
 extern void func_0035BC00(void);
-extern RwBool func_003689C8(RwRaster *raster, RwBool wait);
+extern RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
 extern void func_0034FA68(void *header);
 extern int DIntr(void);
 extern int func_005459B0(void); // EIntr (0x005459B0), unnamed in the SDK symbols
@@ -511,7 +511,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
             RpSkyTexCacheReleaseRaster(blitRaster[rasterNum]);
             RwRasterSubRaster(blitRaster[rasterNum], raster, &srcRect);
             skyBlitRasterSetTexRegs(blitRaster[rasterNum]);
-            func_003689C8(blitRaster[rasterNum], FALSE);
+            skyTexCacheAccessRaster(blitRaster[rasterNum], FALSE);
             func_0035BA88(dstRect.x, dstY, dstRect.x + dstRect.w, dstY + rows, 8, 8, (srcRect.w << 4) - 8,
                           (srcRect.h << 4) - 8, TRUE);
             dstY += rows;
@@ -997,7 +997,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
             RpSkyTexCacheReleaseRaster(blitRaster[rasterNum]);
             RwRasterSubRaster(blitRaster[rasterNum], raster, &srcRect);
             skyBlitRasterSetTexRegs(blitRaster[rasterNum]);
-            func_003689C8(blitRaster[rasterNum], FALSE);
+            skyTexCacheAccessRaster(blitRaster[rasterNum], FALSE);
             func_0035BA88(dstRect.x, dstY >> 16, dstRect.x + dstRect.w, (dstY + dstRows) >> 16, 8, 8,
                           (srcRect.w << 4) - 8, (srcRect.h << 4) - 8, TRUE);
             dstY += dstRows;
@@ -1576,7 +1576,7 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
             RpSkyTexCacheReleaseRaster(blitRaster[rasterNum]);
             RwRasterSubRaster(blitRaster[rasterNum], raster, &srcRect);
             skyBlitRasterSetTexRegs(blitRaster[rasterNum]);
-            func_003689C8(blitRaster[rasterNum], FALSE);
+            skyTexCacheAccessRaster(blitRaster[rasterNum], FALSE);
             func_0035BA88(dstRect.x, dstY, dstRect.x + dstRect.w, dstY + rows, 8, 8, (srcRect.w << 4) - 8,
                           (srcRect.h << 4) - 8, FALSE);
             dstY += rows;

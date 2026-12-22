@@ -9,7 +9,7 @@
 	.data
 
 	; VU1 memory RenderWare's driver fills before a batch (names are ours): the camera block (skyinst.c's
-	; func_00363E38, from func_003666D0's values) and the material's (ps2allbridge.h's RpMeshPS2All*Upload macros)
+	; openVU1LightingBatch, from skyVU1CameraSetup's values) and the material's (ps2allbridge.h's RpMeshPS2All*Upload macros)
 	.equ VU1_MATRIX,        1008	; 1008-1011: object to camera (the LTM times the view matrix), a row each, w = z
 	.equ VU1_FOG,           1014	; x, y: the guard band's ratios; z: -255 / (fog end - fog start); w: fog end
 	.equ VU1_SCREEN_SCALE,  1015	; x, y: the raster's width and height; z: the camera's z scale
