@@ -2098,7 +2098,9 @@ extern void func_00366E28(RwRaster *raster);
  * The plain texture's system memory size is rounded with an unsigned mask (lui/ori, 0x00353EB8) and the BITBLTBUF's
  * PSM is shifted as a u_long (dsll, 0x00354CF8).
  * The MIPTBP words go through one variable, each stored before the next is built (0x00353DA0), and the plain
- * texture's are chained, high words first (their stores, 0x00353ED4). The tags a level or the palette joins are read
+ * texture's are chained, high words first, MIPTBP2's word before MIPTBP1's (their stores, 0x00353ED4).
+ * The palette position's TRXPOS x and y are worked out before the test of its row (0x00354150), so the position dies
+ * in the test's block and the x's shift takes its register. The tags a level or the palette joins are read
  * as words masked to their count, as func_00355118's: the int reads may alias the level count's store, so they follow
  * it (0x00354C98), where halfword reads would move ahead.
  * The camera texture's and Z buffer's size checks put the raster's pages on the left (the game shifts and multiplies
@@ -2108,10 +2110,13 @@ extern void func_00366E28(RwRaster *raster);
  * The palette position's mip level is the function's i, as the packet loops' counter (the loops after it then take
  * the game's registers, 0x00354370-0x003545A4), and each upload's quadword count goes in numPackets, done with once
  * the count is stored ($s0 for both, 0x003547C0, 0x00354D10).
- * TODO(#1121): draft, the same flow (1745 instructions to the game's 1743, 297 lines differing). Left: register
- * allocation (the mip loop's height and row size in $a3/$a2, the level in $t6, the tag pointer in $t7), the PSMT8
- * palette position's schedule (0x003540A0), the packet loop keeping a second tag pointer in $t3 and 0xFFFEFFFE hoisted
- * instead of the PSMT8/PSMT4 numbers and the palette header's stores (gifTag3's second, 0x00354BF4). */
+ * TODO(#1121): draft, the same flow and the game's 1743 instructions, 235 lines differing. Left: register
+ * allocation (the mip loop's height and row size in $a3/$a2, the level in $t6, the tag pointer in $t7; the plain
+ * texture's CLUT page sizes and the page mask, $t1/$t3/$t0 in the game: the mask's -0x800 needs a register coloured
+ * before the CLUT page height's, 0x00353ED8), the palette positions' level ($a3 and $a2 in the game, so not the loops'
+ * $t6; a level of their own costs the loops theirs) and their palOffset load ahead of the offset's address
+ * (0x003540BC), the packet loop keeping a second tag pointer in $t3 and 0xFFFEFFFE hoisted instead of the PSMT8/PSMT4
+ * numbers and the palette header's stores (gifTag3's second, 0x00354BF4). */
 RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -2361,8 +2366,8 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                 RwUInt32 size;
 
                 ext->sysMemSize = (raster->height * raster->stride + 15) & ~15U;
-                ext->miptbp1Msb = ext->miptbp2Msb = 0x400004;
-                ext->miptbp1Lsb = ext->miptbp2Lsb = 0x4000;
+                ext->miptbp2Msb = ext->miptbp1Msb = 0x400004;
+                ext->miptbp2Lsb = ext->miptbp1Lsb = 0x4000;
                 ext->maxMipLevel = 0;
                 tbp[0] = 0;
                 offsets[0] = 0;
@@ -2370,11 +2375,10 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                 tbw[0] = pagesWide * (pageWidth >> 6);
                 ext->sysMemPalSize = palWidth * palHeight * palBytes;
                 pagesHigh = (raster->height + (pageHeight - 1)) / pageHeight;
-                // TODO(#1567): the game keeps the palette arm's & ~0x7FF (0x00353FE4), which gcc drops when size is
-                // one shift of 11 (its low bits known zero); assigned twice, the shift is a separate set and the AND
-                // stays. The game's mask is signed (addiu -0x800), this unsigned expression's isn't (lui/ori).
-                size = pagesWide * pagesHigh;
-                size <<= 11;
+                /* rounded to pages as the palette arm's size is: combine drops this mask (the low bits are known
+                 * zero), but cse has given its constant a register by then, which the palette arm's mask reuses
+                 * (0x00353ED8) */
+                size = (pagesWide * pagesHigh << 11) & ~0x7FF;
                 ext->nTexCacheSize = size;
                 if (ext->sysMemPalSize)
                 {
@@ -2424,13 +2428,15 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                             RwUInt32 cbp = (ext->palOffset & ~0x1E) | ((ext->palOffset & 2) << 2) |
                                            ((ext->palOffset & 4) >> 1) | ((ext->palOffset & 8) << 1) |
                                            ((ext->palOffset & 0x10) >> 2);
-                            RwUInt32 offset;
+                            RwUInt32 offset, cx, cy; /* the TRXPOS's DSAX, and its DSAY in rows of 8 */
 
                             base -= (offsets[i] & 0x7FF) >> 4;
                             base -= (offsets[i] >> 17) & 0x3F8;
                             offset = cbp - base;
-                            if (((offset >> 3) << 3) < 0x800)
-                                clutPos = (u_long)(((offset >> 3) << 19) | ((offset << 3) & 0x3F)) << 32;
+                            cy = offset >> 3;
+                            cx = (offset << 3) & 0x3F;
+                            if ((cy << 3) < 0x800)
+                                clutPos = (u_long)((cy << 19) | cx) << 32;
                         }
                     }
                 }
@@ -2449,13 +2455,15 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                             RwUInt32 cbp = (ext->palOffset & ~0x1F) | ((ext->palOffset & 1) << 2) |
                                            ((ext->palOffset & 2) >> 1) | ((ext->palOffset & 4) << 1) |
                                            ((ext->palOffset & 8) >> 2) | (ext->palOffset & 0x10);
-                            RwUInt32 offset;
+                            RwUInt32 offset, cx, cy; /* the TRXPOS's DSAX, and its DSAY in rows of 8 */
 
                             base -= (offsets[i] & 0x7FF) >> 5;
                             base -= (offsets[i] >> 18) & 0x1FC;
                             offset = cbp - base;
-                            if (((offset >> 2) << 3) < 0x800)
-                                clutPos = (u_long)(((offset >> 2) << 19) | ((offset << 4) & 0x3F)) << 32;
+                            cy = offset >> 2;
+                            cx = (offset << 4) & 0x3F;
+                            if ((cy << 3) < 0x800)
+                                clutPos = (u_long)((cy << 19) | cx) << 32;
                             else
                                 clutPos = 0;
                         }
@@ -2785,11 +2793,13 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
  * (0x00355170, 0x00355384, 0x003554CC); one quadword count, size, each level's pixels and then the palette's (both
  * $a2, 0x00355320, 0x003554A4), so combine can't bound the palette's and the restoring arm keeps its zero extension
  * (0x00355514); and height, done with after the first loop, the BITBLTBUF loop's count ($a3, 0x00355338).
- * TODO(#1121): near-miss (281 instructions to the original's 285, the same flow). Left: register allocation: the
- * inlined minimum size's width and format ($a1 and $a2 in the game, swapped here; the width needs one more
- * reference), and the first palette arm's packet pointer and added count ($a0 and $a1 in the game): here the count's
- * quantity (5 references with its sign extension) outranks the pointer's in local-alloc and takes $a0, so the arm's
- * last stores match the restoring arm's and jump2 cross-jumps four more instructions into it (0x003554D0-0x003554DC).
+ * The first palette arm adds the tags' five quadwords to size itself: a temporary count (5 references with its sign
+ * extension) would outrank the packet pointer in local-alloc and take its $a0, and the arm's last stores would then
+ * match the restoring arm's, which jump2 cross-jumps four more instructions into (0x003554D0-0x003554DC).
+ * TODO(#1121): near-miss (285 instructions, 13 lines differing). Left: the inlined minimum size's width and format ($a1
+ * and $a2 in the game, swapped here): the width's live range is 68 insns here, 64 in _rwSkyRasterLock, as sched1
+ * issues the packet pointer's load and the loop's zero before the width's store (prio 4 to 3, 0x0035525C); 66 or fewer
+ * (or one more reference) would put it ahead of the format.
  * The tags are read as words masked to their count (the game reads them after storing the level count, 0x003554BC,
  * which a halfword type would let move ahead). */
 void func_00355118(RwRaster *raster)
@@ -2883,9 +2893,10 @@ void func_00355118(RwRaster *raster)
         {
             ((SkyRasterPacket *)raster->originalPixels)->numLevels =
                 ((SkyRasterPacket *)raster->originalPixels)->numPackets;
-            tmp = ((u_long)(*((RwUInt32 *)qw - 4) & 0xFFFF) - (size + 5)) | (3L << 28);
+            size += 5;
+            tmp = ((u_long)(*((RwUInt32 *)qw - 4) & 0xFFFF) - size) | (3L << 28);
             *((RwUInt32 *)qw - 4) = tmp;
-            tmp = ((u_long)(*((RwUInt32 *)qw - 1) & 0xFFFF) - (size + 5)) | (5L << 28);
+            tmp = ((u_long)(*((RwUInt32 *)qw - 1) & 0xFFFF) - size) | (5L << 28);
             *((RwUInt32 *)qw - 1) = tmp;
         }
         else if (((ext->flags & 2) && cpsm == SCE_GS_PSMCT32) || ((ext->flags & 4) && cpsm == SCE_GS_PSMCT16))
