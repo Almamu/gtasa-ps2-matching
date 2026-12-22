@@ -1048,10 +1048,10 @@ typedef union
 // (the game's 0x64($sp) and 0x60($sp), 0x00367B44 and 0x00367B9C); the other two uploads and the NULL store reach it
 // through a mipPixels local, ext + 0x3C made in the loop ($s5, 0x00367B50) plus level * 4 kept on the stack
 // (0x5C($sp)). With that layout the raster gets $fp only by a narrow margin over the slot pointer's reduced address
-// (global-alloc priorities 1865 to 1928 without the unaligned block's raster->depth load, TODO(#1502)). The palette
+// (global-alloc priorities 1865 to 1928 without the unaligned block's raster->depth read, TODO(#1502)). The palette
 // upload's CLUT mode and pointer come before the palette's size (with them reload's registers rotate through the
 // game's $t0 in the level loop and the palette block, 0x00367B44-0x00367DBC).
-// TODO(#1121): draft (584 instructions to the original's 580, the same flow; the prebuilt chain's copies are
+// TODO(#1121): draft (580 instructions, the same flow; the prebuilt chain's copies are
 // ADD_TO_LOCAL_PKT statements, 0x00367668). Left: the unaligned block's stand-in (TODO(#1502)); the prebuilt chain's
 // copy loop has its source pointer and loop test in each other's registers ($a3/$a2, 0x00367674-0x00367764); the game
 // adds the slot offsets to the base ($s5 first, 0x00367BFC, 0x00367C30, 0x00367C58). func_0034F1E8 returns its
@@ -1251,22 +1251,27 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
             }
             else
             {
-                // An unaligned level isn't uploaded: the game still tests for a swizzled PSMT8 level (0x00367D1C).
-                // TODO(#1502): the game keeps the flags test's branch and the PSM's computation, with 0x13 loaded
-                // into $a0, but not the compare's branch: the body must still hold something at flow2 (whose block
-                // tidying would take an empty arm's branch, and its PSM with it) and be gone by jump2, which then
-                // deletes the branch alone. An arm that ends in `continue` after a copy of the level's pixel step
-                // gives exactly the game's block (jump2 cross-jumps it into the step), but the copy's refs promote
-                // pixels over the other saved registers. Not found: a body that dies in flow1 goes with its PSM
-                // before sched2, an empty one in cse2's jump pass; an int or pointer set in the arm (`packed = FALSE`,
-                // the PSM it holds) is if-converted to a movn and a store. The original's body likely reads the
-                // raster: this stand-in (the depth it already holds, a load and a spill store that stay) gives the
-                // raster the two loop-weighted refs that win it $fp (see above), and the three func_00367258 calls
-                // end in jumps and cross-jump into the game's one call (0x00367D0C). A lead from MakeUploadChain
-                // (#1109): there the same kind of dead test is identical u_long arms, which the conditional-move
-                // conversion leaves and jump2 cross-jumps.
+                // An unaligned level isn't uploaded: the game still tests for a swizzled PSMT8 level (0x00367D1C)
+                // and keeps the flags test's branch and the PSM's computation, but not the compare's branch.
+                // TODO(#1502): a stand-in that writes the raster's depth back: reload_cse deletes the store of the
+                // register it knows holds that memory, flow2 (after building its blocks, so the branch stays) deletes
+                // the read, then dead, and jump2 deletes the branch to the next insn alone. That
+                // leaves the game's block, and the read's two loop-weighted refs give the raster $fp (see above); the
+                // three func_00367258 calls end in jumps and cross-jump into the game's one call (0x00367D0C). Left:
+                // the compare's 0x13 is reloaded into $v1 where the game has $a0 (0x00367D28): reload takes the first
+                // register free across the branch, so in the game something lives in $v1 there. Tried: a body that
+                // dies in flow1 goes with its PSM before sched2, an empty one in cse2's jump pass; an int or pointer
+                // set in the arm (`packed = FALSE`, the PSM it holds) is if-converted to a movn and a store; a load
+                // into a variable (`depth = raster->depth`) stays as a load and a spill store; the read before the
+                // test leaves the arm empty at flow2, whose block tidying then takes the branch and the PSM; a copy
+                // of the level's pixel step ending in `continue` cross-jumps away in jump2 but promotes pixels over
+                // the other saved registers; a use that combine folds away (nonzero bits) still leaves the arm's set.
                 if ((ext->flags & 2) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT8)
-                    depth = raster->depth;
+                {
+                    RwInt32 d = raster->depth;
+
+                    raster->depth = d;
+                }
             }
 
             pixels += stride * height;
