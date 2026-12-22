@@ -1655,10 +1655,19 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * stack address plus 4, an ori where the game adds (0x0035259C, whatever the PRE numbering: loop.c sets
  * levelBase's giv from &levelBase's hoisted copy plus 4 in its own insn, and combine folds that into its use,
  * simplifying the plus to an ior as &levelBase is aligned: the PRE pseudo's two sets are both the frame register
- * plus 32, so combine knows its low bits, and the game's must have had a set (or a path from the entry) that hid
- * them; and the 8 * i giv's spill store at the loop's end (0x00352BF4, after the other givs' increments in ours):
- * its biv can't be eliminated in loop's second pass (a copy into the whole-page level's i << 3 uses it), so its
- * increment is the first pass's, behind the second pass's, where the game's sits between tbp's and pageRows'.
+ * plus 32, so combine knows its low bits (it reads them before combining, when only a copy's would be unknown);
+ * the game's entry block takes no array's address but this hoist (0x003523EC), and no path reaches the pseudo's
+ * uses unset (not live at the start; a while loop or `numLevels > i` keep the code, an `if (numLevels > 1)`
+ * guard gives 24 lines); and the 8 * i giv's spill store at the loop's end (0x00352BF4, after the other givs'
+ * increments in ours): the increments keep the first pass's giv register order (each second-pass one replaces
+ * its biv's), so the game's 8 * i representative lies between tbp's and pageRows' (in the small level's arm,
+ * after its pageRows copy), where only a multi-use i << 3 could be one (combine_givs skips single-use DEST_REG
+ * givs; ours is the wide short level's, 954). The arm's plain tbw[i] = tbw[i - 1], in any order of the three
+ * copies and with either test, has that i << 3 at gcse and moves the global allocation (305-318 lines, 1219-1227
+ * insns); &tbw[i] as tbw + i, a byte offset, an unsigned or long index (305), a cursor stepped beside i (110,
+ * 1197 insns; in the narrow level's arm too: 300), and the three arms' copies in any mix of the plain, [last + 1]
+ * and pointer forms (7-326) don't give it either. The arm's code itself is the game's: each copy reloads the
+ * previous level's array entry through the loop's pointers.
  * The small level's buffer width is copied through a pointer to it, set after the levelBase copy: the DEST_REG
  * &tbw[i] is then tbw's representative for combine_givs (the most combined benefit, 142 from 104, the latest on a
  * tie) and comes between the levelBase and pageRows copies, so loop's second pass numbers the givs' registers in the
