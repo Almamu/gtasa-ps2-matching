@@ -1105,7 +1105,9 @@ extern RwReal D_00663240;
  * drawing plane, the fog range, the guard band clip planes and the projection, perspective or parallel.
  * Not matched yet (93/190 words): the code is the game's, the order its stores and loads are scheduled in isn't. The
  * game subtracts the parent's half size less 2048 as it stands (0x003667AC, an addiu of -2048), where gcc folds the
- * 2048 into the offset here; a statement of its own for it gives that but schedules the rest worse (62/190). */
+ * 2048 into the offset here; a statement of its own for it gives that but schedules the rest worse (62/190,
+ * 151-153 lines). The x offset is stored before its sum with the half width (the y pair's order doesn't matter);
+ * the game still converts the sum into $f0 and the offset into $f1 (0x003667C0), ours the other way round. */
 void func_003666D0(RwCamera *camera)
 {
     RwRaster *raster = camera->frameBuffer;
@@ -1130,8 +1132,8 @@ void func_003666D0(RwCamera *camera)
     halfWidth = raster->width / 2;
     halfHeight = raster->height / 2;
     offset = raster->nOffsetX - (parent->width / 2 - 2048);
-    QWFLOATS(D_006010A0)[0] = (RwReal)(offset + halfWidth);
     QWFLOATS(D_00601120)[0] = (RwReal)offset;
+    QWFLOATS(D_006010A0)[0] = (RwReal)(offset + halfWidth);
     offset = raster->nOffsetY - (parent->height / 2 - 2048);
     QWFLOATS(D_006010A0)[3] = 0.0f;
     QWFLOATS(D_006010A0)[1] = (RwReal)(offset + halfHeight);
