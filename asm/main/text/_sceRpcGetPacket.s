@@ -39,7 +39,7 @@ glabel _sceRpcGetPacket
     /* 43F20C 0053F08C 000022AE */  sw         $v0, 0x0($s1)
   .L0053F090:
     /* 43F210 0053F090 140010AE */  sw         $s0, 0x14($s0)
-    /* 43F214 0053F094 6C16150C */  jal        func_005459B0
+    /* 43F214 0053F094 6C16150C */  jal        EIntr
     /* 43F218 0053F098 180003AE */   sw        $v1, 0x18($s0)
     /* 43F21C 0053F09C 07000010 */  b          .L0053F0BC
     /* 43F220 0053F0A0 2D100002 */   daddu     $v0, $s0, $zero
@@ -48,7 +48,7 @@ glabel _sceRpcGetPacket
     /* 43F228 0053F0A8 EBFF4014 */  bnez       $v0, .L0053F058
     /* 43F22C 0053F0AC 40001026 */   addiu     $s0, $s0, 0x40
   .L0053F0B0:
-    /* 43F230 0053F0B0 6C16150C */  jal        func_005459B0
+    /* 43F230 0053F0B0 6C16150C */  jal        EIntr
     /* 43F234 0053F0B4 00000000 */   nop
     /* 43F238 0053F0B8 2D100000 */  daddu      $v0, $zero, $zero
   .L0053F0BC:

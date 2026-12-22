@@ -10,3 +10,7 @@ _end = _overlay_load + 0x17880;
 /* Metrowerks callers use the expanded spelling of the GCC TEX0 getter. */
 GetRasterTex0__FP8RwRasterPUiPUi = GetRasterTex0__FP8RwRasterPUiT1;
 
+
+/* EIntr (0x005459B0): eekernel.h's EI() calls it by name (texturecache.cpp); the code written before it was named
+   calls it func_005459B0. */
+func_005459B0 = EIntr;

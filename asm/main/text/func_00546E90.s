@@ -21,7 +21,7 @@ glabel func_00546E90
     /* 447030 00546EB0 2D884000 */   daddu     $s1, $v0, $zero
     /* 447034 00546EB4 03002012 */  beqz       $s1, .L00546EC4
     /* 447038 00546EB8 2D804000 */   daddu     $s0, $v0, $zero
-    /* 44703C 00546EBC 6C16150C */  jal        func_005459B0
+    /* 44703C 00546EBC 6C16150C */  jal        EIntr
     /* 447040 00546EC0 00000000 */   nop
   .L00546EC4:
     /* 447044 00546EC4 2D100002 */  daddu      $v0, $s0, $zero

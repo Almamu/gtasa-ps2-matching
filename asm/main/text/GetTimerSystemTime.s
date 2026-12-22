@@ -35,7 +35,7 @@ glabel GetTimerSystemTime
     /* 446CDC 00546B5C 14803001 */  dsllv      $s0, $s0, $t1
     /* 446CE0 00546B60 04004010 */  beqz       $v0, .L00546B74
     /* 446CE4 00546B64 2D100002 */   daddu     $v0, $s0, $zero
-    /* 446CE8 00546B68 6C16150C */  jal        func_005459B0
+    /* 446CE8 00546B68 6C16150C */  jal        EIntr
     /* 446CEC 00546B6C 00000000 */   nop
     /* 446CF0 00546B70 2D100002 */  daddu      $v0, $s0, $zero
   .L00546B74:

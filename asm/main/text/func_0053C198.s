@@ -36,7 +36,7 @@ glabel SyncDCache
     /* 43C36C 0053C1EC 2000B2DF */  ld         $s2, 0x20($sp)
     /* 43C370 0053C1F0 1000B1DF */  ld         $s1, 0x10($sp)
     /* 43C374 0053C1F4 0000B0DF */  ld         $s0, 0x0($sp)
-    /* 43C378 0053C1F8 6C161508 */  j          func_005459B0
+    /* 43C378 0053C1F8 6C161508 */  j          EIntr
     /* 43C37C 0053C1FC 4000BD27 */   addiu     $sp, $sp, 0x40
   .L0053C200:
     /* 43C380 0053C200 2000B2DF */  ld         $s2, 0x20($sp)

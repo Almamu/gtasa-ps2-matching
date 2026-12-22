@@ -99,7 +99,7 @@ glabel sceCdDiskReady
     /* 41DA38 0051D8B8 6200033C */  lui        $v1, %hi(D_006277C0)
     /* 41DA3C 0051D8BC 03004010 */  beqz       $v0, .L0051D8CC
     /* 41DA40 0051D8C0 C07760AC */   sw        $zero, %lo(D_006277C0)($v1)
-    /* 41DA44 0051D8C4 6C16150C */  jal        func_005459B0
+    /* 41DA44 0051D8C4 6C16150C */  jal        EIntr
     /* 41DA48 0051D8C8 00000000 */   nop
   .L0051D8CC:
     /* 41DA4C 0051D8CC 8700023C */  lui        $v0, %hi(D_0086ABD0)

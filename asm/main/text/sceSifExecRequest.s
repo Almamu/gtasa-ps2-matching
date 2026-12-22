@@ -56,7 +56,7 @@ glabel sceSifExecRequest
     /* 43FF2C 0053FDAC 40FF8424 */   addiu     $a0, $a0, %lo(D_0086FF40)
     /* 43FF30 0053FDB0 2D804000 */  daddu      $s0, $v0, $zero
   .L0053FDB4:
-    /* 43FF34 0053FDB4 6C16150C */  jal        func_005459B0
+    /* 43FF34 0053FDB4 6C16150C */  jal        EIntr
     /* 43FF38 0053FDB8 00000000 */   nop
     /* 43FF3C 0053FDBC 0080033C */  lui        $v1, (0x8000000A >> 16)
     /* 43FF40 0053FDC0 1C00248E */  lw         $a0, 0x1C($s1)

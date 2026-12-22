@@ -47,7 +47,7 @@ glabel cdvd_exit
     /* 41CA70 0051C8F0 04000012 */  beqz       $s0, .L0051C904
     /* 41CA74 0051C8F4 1000BFDF */   ld        $ra, 0x10($sp)
     /* 41CA78 0051C8F8 0000B0DF */  ld         $s0, 0x0($sp)
-    /* 41CA7C 0051C8FC 6C161508 */  j          func_005459B0
+    /* 41CA7C 0051C8FC 6C161508 */  j          EIntr
     /* 41CA80 0051C900 2000BD27 */   addiu     $sp, $sp, 0x20
   .L0051C904:
     /* 41CA84 0051C904 0000B0DF */  ld         $s0, 0x0($sp)

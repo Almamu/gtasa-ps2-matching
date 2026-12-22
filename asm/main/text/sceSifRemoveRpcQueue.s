@@ -42,7 +42,7 @@ glabel sceSifRemoveRpcQueue
   .L0053FC94:
     /* 43FE14 0053FC94 140002AE */  sw         $v0, 0x14($s0)
   .L0053FC98:
-    /* 43FE18 0053FC98 6C16150C */  jal        func_005459B0
+    /* 43FE18 0053FC98 6C16150C */  jal        EIntr
     /* 43FE1C 0053FC9C 00000000 */   nop
     /* 43FE20 0053FCA0 2D100002 */  daddu      $v0, $s0, $zero
     /* 43FE24 0053FCA4 2000BFDF */  ld         $ra, 0x20($sp)

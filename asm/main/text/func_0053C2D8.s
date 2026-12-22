@@ -36,7 +36,7 @@ glabel InvalidDCache
     /* 43C4AC 0053C32C 2000B2DF */  ld         $s2, 0x20($sp)
     /* 43C4B0 0053C330 1000B1DF */  ld         $s1, 0x10($sp)
     /* 43C4B4 0053C334 0000B0DF */  ld         $s0, 0x0($sp)
-    /* 43C4B8 0053C338 6C161508 */  j          func_005459B0
+    /* 43C4B8 0053C338 6C161508 */  j          EIntr
     /* 43C4BC 0053C33C 4000BD27 */   addiu     $sp, $sp, 0x40
   .L0053C340:
     /* 43C4C0 0053C340 2000B2DF */  ld         $s2, 0x20($sp)

@@ -78,7 +78,7 @@ glabel sceTtyWrite
     /* 43D26C 0053D0EC 0C0000AE */  sw         $zero, 0xC($s0)
     /* 43D270 0053D0F0 1400C012 */  beqz       $s6, .L0053D144
     /* 43D274 0053D0F4 FFFF0224 */   addiu     $v0, $zero, -0x1
-    /* 43D278 0053D0F8 6C16150C */  jal        func_005459B0
+    /* 43D278 0053D0F8 6C16150C */  jal        EIntr
     /* 43D27C 0053D0FC 00000000 */   nop
     /* 43D280 0053D100 10000010 */  b          .L0053D144
     /* 43D284 0053D104 FFFF0224 */   addiu     $v0, $zero, -0x1
@@ -97,7 +97,7 @@ glabel sceTtyWrite
   .L0053D130:
     /* 43D2B0 0053D130 0400C012 */  beqz       $s6, .L0053D144
     /* 43D2B4 0053D134 2D108002 */   daddu     $v0, $s4, $zero
-    /* 43D2B8 0053D138 6C16150C */  jal        func_005459B0
+    /* 43D2B8 0053D138 6C16150C */  jal        EIntr
     /* 43D2BC 0053D13C 00000000 */   nop
     /* 43D2C0 0053D140 2D108002 */  daddu      $v0, $s4, $zero
   .L0053D144:

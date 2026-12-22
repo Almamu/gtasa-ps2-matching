@@ -21,7 +21,7 @@ glabel VSync
     /* 43BED0 0053BD50 0F000000 */  sync
     /* 43BED4 0053BD54 04004010 */  beqz       $v0, .L0053BD68
     /* 43BED8 0053BD58 0010033C */   lui       $v1, (0x1000F000 >> 16)
-    /* 43BEDC 0053BD5C 6C16150C */  jal        func_005459B0
+    /* 43BEDC 0053BD5C 6C16150C */  jal        EIntr
     /* 43BEE0 0053BD60 00000000 */   nop
     /* 43BEE4 0053BD64 0010033C */  lui        $v1, (0x1000F000 >> 16)
   .L0053BD68:
@@ -44,7 +44,7 @@ glabel VSync
     /* 43BF24 0053BDA4 0F000000 */  sync
     /* 43BF28 0053BDA8 03004010 */  beqz       $v0, .L0053BDB8
     /* 43BF2C 0053BDAC 0000BFDF */   ld        $ra, 0x0($sp)
-    /* 43BF30 0053BDB0 6C161508 */  j          func_005459B0
+    /* 43BF30 0053BDB0 6C161508 */  j          EIntr
     /* 43BF34 0053BDB4 1000BD27 */   addiu     $sp, $sp, 0x10
   .L0053BDB8:
     /* 43BF38 0053BDB8 0800E003 */  jr         $ra

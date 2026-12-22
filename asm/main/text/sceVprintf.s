@@ -30,7 +30,7 @@ glabel sceVprintf
     /* 43E6DC 0053E55C FFFFC634 */   ori       $a2, $a2, (0xFFFFFFFF & 0xFFFF)
     /* 43E6E0 0053E560 04000012 */  beqz       $s0, .L0053E574
     /* 43E6E4 0053E564 4000BFDF */   ld        $ra, 0x40($sp)
-    /* 43E6E8 0053E568 6C16150C */  jal        func_005459B0
+    /* 43E6E8 0053E568 6C16150C */  jal        EIntr
     /* 43E6EC 0053E56C 00000000 */   nop
     /* 43E6F0 0053E570 4000BFDF */  ld         $ra, 0x40($sp)
   .L0053E574:

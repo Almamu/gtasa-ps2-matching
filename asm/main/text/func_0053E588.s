@@ -35,7 +35,7 @@ glabel func_0053E588
     /* 43E760 0053E5E0 8800A827 */   addiu     $t0, $sp, 0x88
     /* 43E764 0053E5E4 04002012 */  beqz       $s1, .L0053E5F8
     /* 43E768 0053E5E8 3000BFDF */   ld        $ra, 0x30($sp)
-    /* 43E76C 0053E5EC 6C16150C */  jal        func_005459B0
+    /* 43E76C 0053E5EC 6C16150C */  jal        EIntr
     /* 43E770 0053E5F0 00000000 */   nop
     /* 43E774 0053E5F4 3000BFDF */  ld         $ra, 0x30($sp)
   .L0053E5F8:

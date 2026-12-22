@@ -42,7 +42,7 @@ glabel sceSifRemoveRpc
   .L0053FBFC:
     /* 43FD7C 0053FBFC 380002AE */  sw         $v0, 0x38($s0)
   .L0053FC00:
-    /* 43FD80 0053FC00 6C16150C */  jal        func_005459B0
+    /* 43FD80 0053FC00 6C16150C */  jal        EIntr
     /* 43FD84 0053FC04 00000000 */   nop
     /* 43FD88 0053FC08 2D100002 */  daddu      $v0, $s0, $zero
     /* 43FD8C 0053FC0C 3000BFDF */  ld         $ra, 0x30($sp)

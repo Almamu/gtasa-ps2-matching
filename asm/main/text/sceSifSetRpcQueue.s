@@ -48,7 +48,7 @@ glabel sceSifSetRpcQueue
     /* 43FC28 0053FAA8 2000BFDF */  ld         $ra, 0x20($sp)
     /* 43FC2C 0053FAAC 1000B1DF */  ld         $s1, 0x10($sp)
     /* 43FC30 0053FAB0 0000B0DF */  ld         $s0, 0x0($sp)
-    /* 43FC34 0053FAB4 6C161508 */  j          func_005459B0
+    /* 43FC34 0053FAB4 6C161508 */  j          EIntr
     /* 43FC38 0053FAB8 3000BD27 */   addiu     $sp, $sp, 0x30
 endlabel sceSifSetRpcQueue
     /* 43FC3C 0053FABC 00000000 */  nop

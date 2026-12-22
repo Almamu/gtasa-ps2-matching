@@ -31,7 +31,7 @@ glabel sceSifSetRebootNotifyBuffer
     /* 447B20 005479A0 2D280000 */   daddu     $a1, $zero, $zero
     /* 447B24 005479A4 04004012 */  beqz       $s2, .L005479B8
     /* 447B28 005479A8 2D106002 */   daddu     $v0, $s3, $zero
-    /* 447B2C 005479AC 6C16150C */  jal        func_005459B0
+    /* 447B2C 005479AC 6C16150C */  jal        EIntr
     /* 447B30 005479B0 00000000 */   nop
     /* 447B34 005479B4 2D106002 */  daddu      $v0, $s3, $zero
   .L005479B8:

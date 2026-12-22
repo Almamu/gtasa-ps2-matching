@@ -63,6 +63,6 @@ glabel sceSifRegisterRpc
     /* 43FCFC 0053FB7C 2000B2DF */  ld         $s2, 0x20($sp)
     /* 43FD00 0053FB80 1000B1DF */  ld         $s1, 0x10($sp)
     /* 43FD04 0053FB84 0000B0DF */  ld         $s0, 0x0($sp)
-    /* 43FD08 0053FB88 6C161508 */  j          func_005459B0
+    /* 43FD08 0053FB88 6C161508 */  j          EIntr
     /* 43FD0C 0053FB8C 8000BD27 */   addiu     $sp, $sp, 0x80
 endlabel sceSifRegisterRpc

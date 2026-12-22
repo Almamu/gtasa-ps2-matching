@@ -26,7 +26,7 @@ glabel sceSifGetNextRequest
     /* 43FE68 0053FCE8 040002AE */  sw         $v0, 0x4($s0)
     /* 43FE6C 0053FCEC 0C0003AE */  sw         $v1, 0xC($s0)
   .L0053FCF0:
-    /* 43FE70 0053FCF0 6C16150C */  jal        func_005459B0
+    /* 43FE70 0053FCF0 6C16150C */  jal        EIntr
     /* 43FE74 0053FCF4 00000000 */   nop
     /* 43FE78 0053FCF8 2D102002 */  daddu      $v0, $s1, $zero
     /* 43FE7C 0053FCFC 2000BFDF */  ld         $ra, 0x20($sp)

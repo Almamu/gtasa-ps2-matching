@@ -41,7 +41,7 @@ glabel sceDmaPause
     /* 44A54C 0054A3CC 000066AC */  sw         $a2, 0x0($v1)
     /* 44A550 0054A3D0 0400E010 */  beqz       $a3, .L0054A3E4
     /* 44A554 0054A3D4 2D100002 */   daddu     $v0, $s0, $zero
-    /* 44A558 0054A3D8 6C16150C */  jal        func_005459B0
+    /* 44A558 0054A3D8 6C16150C */  jal        EIntr
     /* 44A55C 0054A3DC 00000000 */   nop
     /* 44A560 0054A3E0 2D100002 */  daddu      $v0, $s0, $zero
   .L0054A3E4:

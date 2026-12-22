@@ -30,7 +30,7 @@ glabel EnableDmac
     /* 43C674 0053C4F4 0F000000 */  sync
     /* 43C678 0053C4F8 04000012 */  beqz       $s0, .L0053C50C
     /* 43C67C 0053C4FC 2D102002 */   daddu     $v0, $s1, $zero
-    /* 43C680 0053C500 6C16150C */  jal        func_005459B0
+    /* 43C680 0053C500 6C16150C */  jal        EIntr
     /* 43C684 0053C504 00000000 */   nop
     /* 43C688 0053C508 2D102002 */  daddu      $v0, $s1, $zero
   .L0053C50C:

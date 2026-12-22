@@ -28,7 +28,7 @@ glabel PowerOffCB
     /* 41CBA4 0051CA24 2D300000 */   daddu     $a2, $zero, $zero
     /* 41CBA8 0051CA28 04000012 */  beqz       $s0, .L0051CA3C
     /* 41CBAC 0051CA2C 6200023C */   lui       $v0, %hi(D_006277C8)
-    /* 41CBB0 0051CA30 6C16150C */  jal        func_005459B0
+    /* 41CBB0 0051CA30 6C16150C */  jal        EIntr
     /* 41CBB4 0051CA34 00000000 */   nop
     /* 41CBB8 0051CA38 6200023C */  lui        $v0, %hi(D_006277C8)
   .L0051CA3C:

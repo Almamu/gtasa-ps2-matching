@@ -30,7 +30,7 @@ glabel DisableIntc
     /* 43C53C 0053C3BC 0F000000 */  sync
     /* 43C540 0053C3C0 04000012 */  beqz       $s0, .L0053C3D4
     /* 43C544 0053C3C4 2D102002 */   daddu     $v0, $s1, $zero
-    /* 43C548 0053C3C8 6C16150C */  jal        func_005459B0
+    /* 43C548 0053C3C8 6C16150C */  jal        EIntr
     /* 43C54C 0053C3CC 00000000 */   nop
     /* 43C550 0053C3D0 2D102002 */  daddu      $v0, $s1, $zero
   .L0053C3D4:

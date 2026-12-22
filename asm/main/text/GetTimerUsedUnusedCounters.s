@@ -24,7 +24,7 @@ glabel GetTimerUsedUnusedCounters
     /* 446F2C 00546DAC 2D282002 */   daddu     $a1, $s1, $zero
     /* 446F30 00546DB0 03004012 */  beqz       $s2, .L00546DC0
     /* 446F34 00546DB4 2D804000 */   daddu     $s0, $v0, $zero
-    /* 446F38 00546DB8 6C16150C */  jal        func_005459B0
+    /* 446F38 00546DB8 6C16150C */  jal        EIntr
     /* 446F3C 00546DBC 00000000 */   nop
   .L00546DC0:
     /* 446F40 00546DC0 2D100002 */  daddu      $v0, $s0, $zero

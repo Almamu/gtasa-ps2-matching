@@ -29,7 +29,7 @@ glabel StartThread
     /* 43CBA0 0053CA20 2D804000 */  daddu      $s0, $v0, $zero
     /* 43CBA4 0053CA24 05000106 */  bgez       $s0, .L0053CA3C
     /* 43CBA8 0053CA28 0000A38F */   lw        $v1, 0x0($sp)
-    /* 43CBAC 0053CA2C 6C16150C */  jal        func_005459B0
+    /* 43CBAC 0053CA2C 6C16150C */  jal        EIntr
     /* 43CBB0 0053CA30 00000000 */   nop
     /* 43CBB4 0053CA34 42000010 */  b          .L0053CB40
     /* 43CBB8 0053CA38 2D100002 */   daddu     $v0, $s0, $zero
@@ -37,7 +37,7 @@ glabel StartThread
     /* 43CBBC 0053CA3C 10000224 */  addiu      $v0, $zero, 0x10
     /* 43CBC0 0053CA40 05006210 */  beq        $v1, $v0, .L0053CA58
     /* 43CBC4 0053CA44 0800A28F */   lw        $v0, 0x8($sp)
-    /* 43CBC8 0053CA48 6C16150C */  jal        func_005459B0
+    /* 43CBC8 0053CA48 6C16150C */  jal        EIntr
     /* 43CBCC 0053CA4C 00000000 */   nop
   .L0053CA50:
     /* 43CBD0 0053CA50 3B000010 */  b          .L0053CB40
@@ -96,7 +96,7 @@ glabel StartThread
     /* 43CCA0 0053CB20 F001488C */  lw         $t0, 0x1F0($v0)
     /* 43CCA4 0053CB24 F00148FC */  sd         $t0, 0x1F0($v0)
     /* 43CCA8 0053CB28 F80140FC */  sd         $zero, 0x1F8($v0)
-    /* 43CCAC 0053CB2C 6C16150C */  jal        func_005459B0
+    /* 43CCAC 0053CB2C 6C16150C */  jal        EIntr
     /* 43CCB0 0053CB30 00000000 */   nop
     /* 43CCB4 0053CB34 2D202002 */  daddu      $a0, $s1, $zero
     /* 43CCB8 0053CB38 B0ED140C */  jal        func_0053B6C0

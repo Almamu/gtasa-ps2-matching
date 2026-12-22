@@ -34,7 +34,7 @@ glabel sceCdDiskReady_old
     /* 41D740 0051D5C0 01000324 */  addiu      $v1, $zero, 0x1
     /* 41D744 0051D5C4 03004010 */  beqz       $v0, .L0051D5D4
     /* 41D748 0051D5C8 C07783AC */   sw        $v1, %lo(D_006277C0)($a0)
-    /* 41D74C 0051D5CC 6C16150C */  jal        func_005459B0
+    /* 41D74C 0051D5CC 6C16150C */  jal        EIntr
     /* 41D750 0051D5D0 00000000 */   nop
   .L0051D5D4:
     /* 41D754 0051D5D4 E271140C */  jal        cmd_sem_init

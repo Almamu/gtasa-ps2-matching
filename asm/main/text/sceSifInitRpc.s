@@ -24,10 +24,10 @@ glabel sceSifInitRpc
     /* 43F00C 0053EE8C 2000B2DF */  ld         $s2, 0x20($sp)
     /* 43F010 0053EE90 1000B1DF */  ld         $s1, 0x10($sp)
     /* 43F014 0053EE94 0000B0DF */  ld         $s0, 0x0($sp)
-    /* 43F018 0053EE98 6C161508 */  j          func_005459B0
+    /* 43F018 0053EE98 6C161508 */  j          EIntr
     /* 43F01C 0053EE9C 4000BD27 */   addiu     $sp, $sp, 0x40
   .L0053EEA0:
-    /* 43F020 0053EEA0 6C16150C */  jal        func_005459B0
+    /* 43F020 0053EEA0 6C16150C */  jal        EIntr
     /* 43F024 0053EEA4 389571AC */   sw        $s1, %lo(D_00629538)($v1)
     /* 43F028 0053EEA8 C0F9140C */  jal        sceSifInitCmd
     /* 43F02C 0053EEAC 00000000 */   nop
@@ -80,7 +80,7 @@ glabel sceSifInitRpc
     /* 43F0E8 0053EF68 2D300002 */  daddu      $a2, $s0, $zero
     /* 43F0EC 0053EF6C 7AFA140C */  jal        sceSifAddCmdHandler
     /* 43F0F0 0053EF70 0C008434 */   ori       $a0, $a0, (0x8000000C & 0xFFFF)
-    /* 43F0F4 0053EF74 6C16150C */  jal        func_005459B0
+    /* 43F0F4 0053EF74 6C16150C */  jal        EIntr
     /* 43F0F8 0053EF78 00000000 */   nop
     /* 43F0FC 0053EF7C 0080043C */  lui        $a0, (0x80000002 >> 16)
     /* 43F100 0053EF80 2CEF140C */  jal        func_0053BCB0

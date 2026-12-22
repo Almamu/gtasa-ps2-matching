@@ -20,7 +20,7 @@ glabel AllocTimerCounter
     /* 446D94 00546C14 2D804000 */   daddu     $s0, $v0, $zero
     /* 446D98 00546C18 03000012 */  beqz       $s0, .L00546C28
     /* 446D9C 00546C1C 2D884000 */   daddu     $s1, $v0, $zero
-    /* 446DA0 00546C20 6C16150C */  jal        func_005459B0
+    /* 446DA0 00546C20 6C16150C */  jal        EIntr
     /* 446DA4 00546C24 00000000 */   nop
   .L00546C28:
     /* 446DA8 00546C28 2D102002 */  daddu      $v0, $s1, $zero

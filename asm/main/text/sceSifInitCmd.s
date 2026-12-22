@@ -28,7 +28,7 @@ glabel sceSifInitCmd
     /* 43E8BC 0053E73C 2000B2DF */  ld         $s2, 0x20($sp)
     /* 43E8C0 0053E740 1000B1DF */  ld         $s1, 0x10($sp)
     /* 43E8C4 0053E744 0000B0DF */  ld         $s0, 0x0($sp)
-    /* 43E8C8 0053E748 6C161508 */  j          func_005459B0
+    /* 43E8C8 0053E748 6C161508 */  j          EIntr
     /* 43E8CC 0053E74C 6000BD27 */   addiu     $sp, $sp, 0x60
   .L0053E750:
     /* 43E8D0 0053E750 8700053C */  lui        $a1, %hi(D_0086E4C0)
@@ -88,7 +88,7 @@ glabel sceSifInitCmd
     /* 43E9A0 0053E820 20001024 */  addiu      $s0, $zero, 0x20
     /* 43E9A4 0053E824 0C0083AC */  sw         $v1, 0xC($a0)
     /* 43E9A8 0053E828 100091AC */  sw         $s1, 0x10($a0)
-    /* 43E9AC 0053E82C 6C16150C */  jal        func_005459B0
+    /* 43E9AC 0053E82C 6C16150C */  jal        EIntr
     /* 43E9B0 0053E830 040091AC */   sw        $s1, 0x4($a0)
     /* 43E9B4 0053E834 C8EE140C */  jal        FlushCache
     /* 43E9B8 0053E838 2D200000 */   daddu     $a0, $zero, $zero

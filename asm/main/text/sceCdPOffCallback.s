@@ -34,7 +34,7 @@ glabel sceCdPOffCallback
     /* 41CAE0 0051C960 4CA97CAC */  sw         $gp, %lo(D_0086A94C)($v1)
     /* 41CAE4 0051C964 04004010 */  beqz       $v0, .L0051C978
     /* 41CAE8 0051C968 2D102002 */   daddu     $v0, $s1, $zero
-    /* 41CAEC 0051C96C 6C16150C */  jal        func_005459B0
+    /* 41CAEC 0051C96C 6C16150C */  jal        EIntr
     /* 41CAF0 0051C970 00000000 */   nop
     /* 41CAF4 0051C974 2D102002 */  daddu      $v0, $s1, $zero
   .L0051C978:

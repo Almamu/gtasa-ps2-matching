@@ -49,7 +49,7 @@ glabel sceSifAddRebootNotifyHandler
     /* 447BDC 00547A5C 2D208003 */  daddu      $a0, $gp, $zero
     /* 447BE0 00547A60 03004010 */  beqz       $v0, .L00547A70
     /* 447BE4 00547A64 080064AC */   sw        $a0, 0x8($v1)
-    /* 447BE8 00547A68 6C16150C */  jal        func_005459B0
+    /* 447BE8 00547A68 6C16150C */  jal        EIntr
     /* 447BEC 00547A6C 00000000 */   nop
   .L00547A70:
     /* 447BF0 00547A70 2D100000 */  daddu      $v0, $zero, $zero

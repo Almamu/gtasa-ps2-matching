@@ -1294,14 +1294,13 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
 // is an ADD_TO_LOCAL_PKT with the source stepped after it (0x003686B4).
 // The TEX0 test reads the entries pointer and the extension's entry once (the game's mtlo ahead of both arms' madd and
 // the entry's load in the branch's slot, 0x003688E4).
-// Not matched yet (#1109): 12 of 235 instructions differ (92 before 2026-12-22, then 16). The packet is opened and
-// closed through statement macros (OPEN_LOCAL_PKT, CLOSE_LOCAL_PKT): the pointer's load then follows the offset
-// (0x003686B0) and its 122 loop-weighted refs outrank the palette loop's source (pseudo 121 over 258), which gives the
-// game's $a3/$t0. The relocated quadword's halves go through tmp and tmp1 as the trailer's do: tmp1's longer life
-// puts the trailer's first two high halves in the game's $a0 (0x00368880). Left: the early returns' layout (the
-// game's first failure is a block of its own the flags test branches back to, 0x00368648: jump2 folds this one return
-// block's copies into the last one; every `||`/separate-if/nested-if split tried gives the same) and the trailer's
-// 0x7F, now in tmp1's $a0 where the game has $v1 (0x003688B4).
+// The packet is opened and closed through statement macros (OPEN_LOCAL_PKT, CLOSE_LOCAL_PKT): the pointer's load then
+// follows the offset (0x003686B0) and its 122 loop-weighted refs outrank the palette loop's source (pseudo 121 over
+// 258), which gives the game's $a3/$t0. The relocated quadword's halves go through tmp and tmp1 as the trailer's do:
+// tmp1's longer life puts the trailer's first two high halves in the game's $a0 (0x00368880). The upload is the then
+// arm of an if whose else returns FALSE: that copy of the return follows the arm's jump to the TEX0 test (a barrier),
+// so jump2 can't cross-jump the first return into it and keeps the first one's block, which the tests after it
+// branch back to (0x00368648).
 extern "C" RwBool func_00368618(RwRaster *raster)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
@@ -1315,81 +1314,81 @@ extern "C" RwBool func_00368618(RwRaster *raster)
     SkyTextureCacheEntry *entries;
     SkyTextureCacheEntry *cacheEntry;
 
-    if (!ext->cacheEntry || !(raster->cFlags & 0x40) || (ext->flags & 1) == 0)
+    if (!ext->cacheEntry)
         return FALSE;
 
-    // the palette's transfer is the chain's last
-    chain = (RwUInt128 *)raster->originalPixels;
-    src = chain + 1;
-    src += (*(RwUInt32 *)chain - 1) * 4;
-    func_0034F1E8(0, (ext->sysMemPalSize >> 4) + 8);
-
-    offset = (u_long)((RwUInt32)ext->cacheEntry->base & ~0x3F) << 32 >> 6;
-    OPEN_LOCAL_PKT(pkt, *src);
-    src++;
-    ADD_TO_LOCAL_PKT(pkt, *src);
-    src++;
-    tmp = ((QWdata *)src)->ul64[0] + offset;
-    tmp1 = ((QWdata *)src)->ul64[1];
-    MAKE128(ltmp, tmp1, tmp);
-    ADD_TO_LOCAL_PKT(pkt, ltmp);
-    src++;
-    ADD_TO_LOCAL_PKT(pkt, *src);
-
-    palSize = ext->sysMemPalSize;
-    src = (RwUInt128 *)((RwUInt32 *)src)[1];
-    ADD_TO_LOCAL_PKT(pkt, *src);
-    src++;
-    ADD_TO_LOCAL_PKT(pkt, *src);
-    src++;
-    ADD_TO_LOCAL_PKT(pkt, *src);
-    src++;
-    ADD_TO_LOCAL_PKT(pkt, *src);
-    ADD_TO_LOCAL_PKT(pkt, src[1]);
-    palSize -= 0x50;
-
-    src = (RwUInt128 *)raster->palette;
-    if ((RwUInt32)palSize >= 0x40)
+    if ((raster->cFlags & 0x40) && (ext->flags & 1))
     {
-        while (palSize)
+        // the palette's transfer is the chain's last
+        chain = (RwUInt128 *)raster->originalPixels;
+        src = chain + 1;
+        src += (*(RwUInt32 *)chain - 1) * 4;
+        func_0034F1E8(0, (ext->sysMemPalSize >> 4) + 8);
+
+        offset = (u_long)((RwUInt32)ext->cacheEntry->base & ~0x3F) << 32 >> 6;
+        OPEN_LOCAL_PKT(pkt, *src);
+        src++;
+        ADD_TO_LOCAL_PKT(pkt, *src);
+        src++;
+        tmp = ((QWdata *)src)->ul64[0] + offset;
+        tmp1 = ((QWdata *)src)->ul64[1];
+        MAKE128(ltmp, tmp1, tmp);
+        ADD_TO_LOCAL_PKT(pkt, ltmp);
+        src++;
+        ADD_TO_LOCAL_PKT(pkt, *src);
+
+        palSize = ext->sysMemPalSize;
+        src = (RwUInt128 *)((RwUInt32 *)src)[1];
+        ADD_TO_LOCAL_PKT(pkt, *src);
+        src++;
+        ADD_TO_LOCAL_PKT(pkt, *src);
+        src++;
+        ADD_TO_LOCAL_PKT(pkt, *src);
+        src++;
+        ADD_TO_LOCAL_PKT(pkt, *src);
+        ADD_TO_LOCAL_PKT(pkt, src[1]);
+        palSize -= 0x50;
+
+        src = (RwUInt128 *)raster->palette;
+        if ((RwUInt32)palSize >= 0x40)
         {
-            RwUInt128 q0 = *src++;
-            RwUInt128 q1 = *src++;
-            RwUInt128 q2 = *src++;
-            RwUInt128 q3 = *src++;
+            while (palSize)
+            {
+                RwUInt128 q0 = *src++;
+                RwUInt128 q1 = *src++;
+                RwUInt128 q2 = *src++;
+                RwUInt128 q3 = *src++;
+
+                ADD_TO_LOCAL_PKT(pkt, q0);
+                ADD_TO_LOCAL_PKT(pkt, q1);
+                ADD_TO_LOCAL_PKT(pkt, q2);
+                ADD_TO_LOCAL_PKT(pkt, q3);
+                palSize -= 0x40;
+            }
+        }
+        else
+        {
+            RwUInt128 q0 = src[0];
+            RwUInt128 q1 = src[1];
 
             ADD_TO_LOCAL_PKT(pkt, q0);
             ADD_TO_LOCAL_PKT(pkt, q1);
-            ADD_TO_LOCAL_PKT(pkt, q2);
-            ADD_TO_LOCAL_PKT(pkt, q3);
-            palSize -= 0x40;
         }
+
+        tmp = 0x10000002;
+        tmp1 = (u_long)0x50000002 << 32;
+        MAKE128(ltmp, tmp1, tmp);
+        ADD_TO_LOCAL_PKT(pkt, ltmp);
+        tmp = ((u_long)0x10000000 << 32) | 0x8001;
+        tmp1 = 0xE;
+        MAKE128(ltmp, tmp1, tmp);
+        ADD_TO_LOCAL_PKT(pkt, ltmp);
+        MAKE128(ltmp, 0x7F, 0);
+        ADD_TO_LOCAL_PKT(pkt, ltmp);
+        CLOSE_LOCAL_PKT(pkt);
     }
     else
-    {
-        RwUInt128 q0 = src[0];
-        RwUInt128 q1 = src[1];
-
-        ADD_TO_LOCAL_PKT(pkt, q0);
-        ADD_TO_LOCAL_PKT(pkt, q1);
-    }
-
-    tmp = 0x10000002;
-    tmp1 = (u_long)0x50000002 << 32;
-    MAKE128(ltmp, tmp1, tmp);
-    ADD_TO_LOCAL_PKT(pkt, ltmp);
-    tmp = ((u_long)0x10000000 << 32) | 0x8001;
-    tmp1 = 0xE;
-    MAKE128(ltmp, tmp1, tmp);
-    ADD_TO_LOCAL_PKT(pkt, ltmp);
-    // TODO(#1577): the game's 0x7F is a pseudo of its own in $v1, its 0 in $v0 (0x003688B4); every form tried misses
-    // (a constant or block-local high half: local-alloc's hand-sorted three quantities give the 0x7F $v0, 13 differ;
-    // tmp = 0 with tmp1 = 0x7F in a block of their own gets the registers but issues the 0 first). This one (12) was
-    // found by trying each half as a constant, tmp or tmp1, not a known original form
-    tmp1 = 0x7F;
-    MAKE128(ltmp, tmp1, 0);
-    ADD_TO_LOCAL_PKT(pkt, ltmp);
-    CLOSE_LOCAL_PKT(pkt);
+        return FALSE;
 
     if (D_00601180.lastUploadedRaster != raster)
         return TRUE;
@@ -1433,23 +1432,22 @@ extern "C" RwBool func_00368618(RwRaster *raster)
 // The cache's upload callback (installed by skyTexCacheOpenCache): finds the raster GS memory after the newest entry
 // (or at the cache's base), evicting the oldest entries it overlaps, and uploads it there. With lock set, a raster
 // another GS context still draws from isn't overwritten: the upload is left for later (name invented).
-// TODO(#1121): draft (84 of 328 instructions differ, 328 to the original's 328). The two locked-cache blocks have
-// variables of their own (the game's newest base is $a2 in the first loop, $a3 in the second). The eviction loop
-// works out its next entry at the bottom, after the step (the step's cache address is the entry's, 0x00368328, and the
-// newest entry test reads the index again, 0x00368360) and is the game's block for block: the loop's exit test
-// (expand_end_loop's, 0x00368354-0x0036838C) holds the raster and newest entry tests and the first arm of the overlap
-// test only, so the second arm's break has to come more than 30 insns from the loop's start; a label in the test
-// (the raster test in two ifs) keeps the first jump pass from copying it ahead of the loop, which would make the loop
-// one of several entries and lose loop.c's hoisting ($t3-$t8, 0x0036826C-0x003682E0), and the jump pass after loop.c
-// copies it instead (0x003682DC). Left: the game keeps the extension in $s0 and the address in $s1, ours the other way
-// round: the game works the address out in a register of its own and copies it to $s1 where both ways meet
-// (0x00368020), which gives the address 2 references less (gcc-regalloc.py --game: --refs 122=16 then gives the
-// game's registers). A variable for it isn't enough: gcse's copy propagation replaces the address by it, so the
-// game's has to be set again later on some path (a stand-in set after the copy gives 64 differ).
+// The address is set in each arm from the value its test worked out (cse's copies of the newest entry's end and of the
+// cache's base, the game's $a1, which jump2 cross-jumps into one copy to $s1, 0x00368020): neither copy reaches the
+// join on both ways, so gcse's copy propagation leaves the address a register of its own. The locked-cache tests sit
+// in one `if (lock)` (no second test of lock, 0x00368034), the oldest entry is read in the first (the game's $a3 in
+// the context test's slot, 0x00368044), and the two blocks after the upload share oldExt (a pseudo across blocks,
+// so local-alloc doesn't tie it to the plugin offset: $a0, 0x00368234 and 0x00368318). The eviction loop works out its
+// next entry at the bottom, after the step (the step's cache address is the entry's, 0x00368328, and the newest entry
+// test reads the index again, 0x00368360): the loop's exit test (expand_end_loop's, 0x00368354-0x0036838C) holds the
+// raster and newest entry tests and the first arm of the overlap test only, so the second arm's break has to come more
+// than 30 insns from the loop's start; a label in the test (the raster test in two ifs) keeps the first jump pass from
+// copying it ahead of the loop, which would make the loop one of several entries and lose loop.c's hoisting ($t3-$t8,
+// 0x0036826C-0x003682E0), and the jump pass after loop.c copies it instead (0x003682DC).
 extern "C" void func_00367EC8(RwRaster *raster, RwBool lock)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
-    RwUInt32 top, size, address;
+    RwUInt32 top, size, address, index;
 
     if ((ext->flags & 1) == 0 && lock != FALSE)
         return;
@@ -1480,54 +1478,59 @@ extern "C" void func_00367EC8(RwRaster *raster, RwBool lock)
         top = D_00601180.base + D_00601180.size;
 
     size = ext->nTexCacheSize;
-    if (D_00601180.newestEntry == noCacheEntry ||
-        top - (address = D_00601180.entries[D_00601180.newestEntry].base +
-                         D_00601180.entries[D_00601180.newestEntry].size) < size)
+    if (D_00601180.newestEntry != noCacheEntry &&
+        top - (D_00601180.entries[D_00601180.newestEntry].base + D_00601180.entries[D_00601180.newestEntry].size) >=
+            size)
+        address = D_00601180.entries[D_00601180.newestEntry].base + D_00601180.entries[D_00601180.newestEntry].size;
+    else
     {
-        address = D_00601180.base;
-        if (top - address < size)
+        if (top - D_00601180.base < size)
             return;
+        address = D_00601180.base;
     }
 
-    if (lock && D_00601180.newestEntry != noCacheEntry)
+    if (lock)
     {
-        if (D_00601180.context1Entry != noCacheEntry && !D_00601180.entries[D_00601180.context1Entry].raster)
-            D_00601180.context1Entry = noCacheEntry;
-        if (D_00601180.context2Entry != noCacheEntry && !D_00601180.entries[D_00601180.context2Entry].raster)
-            D_00601180.context2Entry = noCacheEntry;
-    }
-
-    // Nothing another context draws from may be overwritten
-    if (lock && D_00601180.newestEntry != noCacheEntry)
-    {
-        RwUInt32 next, index, end, newestBase, newestEnd;
-        SkyTextureCacheEntry *entry;
-
-        next = D_00601180.newestEntry + 1;
-        if (next == D_00601180.lastLockedEntry)
-            next = 0;
-        index = D_00601180.oldestEntry;
-        if (next == index)
+        if (D_00601180.newestEntry != noCacheEntry)
         {
-            if (next == D_00601180.context1Entry || next == D_00601180.context2Entry)
-                return;
-            if (++index == D_00601180.lastLockedEntry)
-                index = 0;
+            index = D_00601180.oldestEntry;
+            if (D_00601180.context1Entry != noCacheEntry && !D_00601180.entries[D_00601180.context1Entry].raster)
+                D_00601180.context1Entry = noCacheEntry;
+            if (D_00601180.context2Entry != noCacheEntry && !D_00601180.entries[D_00601180.context2Entry].raster)
+                D_00601180.context2Entry = noCacheEntry;
         }
 
-        end = address + ((ext->nTexCacheSize + 0x7FF) & ~0x7FF);
-        newestBase = D_00601180.entries[D_00601180.newestEntry].base;
-        newestEnd = newestBase + D_00601180.entries[D_00601180.newestEntry].size;
-        entry = &D_00601180.entries[index];
-        while (index != next &&
-               (!entry->raster ||
-                CACHEENTRYOVERLAPS((RwUInt32)entry->base, address, end, newestBase, newestEnd)))
+        // Nothing another context draws from may be overwritten
+        if (D_00601180.newestEntry != noCacheEntry)
         {
-            if (entry->raster && (index == D_00601180.context1Entry || index == D_00601180.context2Entry))
-                return;
-            if (++index == D_00601180.lastLockedEntry)
-                index = 0;
+            RwUInt32 next, end, newestBase, newestEnd;
+            SkyTextureCacheEntry *entry;
+
+            next = D_00601180.newestEntry + 1;
+            if (next == D_00601180.lastLockedEntry)
+                next = 0;
+            if (next == index)
+            {
+                if (next == D_00601180.context1Entry || next == D_00601180.context2Entry)
+                    return;
+                if (++index == D_00601180.lastLockedEntry)
+                    index = 0;
+            }
+
+            end = address + ((ext->nTexCacheSize + 0x7FF) & ~0x7FF);
+            newestBase = D_00601180.entries[D_00601180.newestEntry].base;
+            newestEnd = newestBase + D_00601180.entries[D_00601180.newestEntry].size;
             entry = &D_00601180.entries[index];
+            while (next != index &&
+                   (!entry->raster ||
+                    CACHEENTRYOVERLAPS((RwUInt32)entry->base, address, end, newestBase, newestEnd)))
+            {
+                if (entry->raster && (index == D_00601180.context1Entry || index == D_00601180.context2Entry))
+                    return;
+                if (++index == D_00601180.lastLockedEntry)
+                    index = 0;
+                entry = &D_00601180.entries[index];
+            }
         }
     }
 
@@ -1543,6 +1546,7 @@ extern "C" void func_00367EC8(RwRaster *raster, RwBool lock)
     {
         RwUInt32 next, end, newestBase, newestEnd;
         SkyTextureCacheEntry *entry;
+        SkyRasterExt *oldExt;
 
         next = D_00601180.newestEntry + 1;
         if (next == D_00601180.lastLockedEntry)
@@ -1550,10 +1554,9 @@ extern "C" void func_00367EC8(RwRaster *raster, RwBool lock)
         if (next == D_00601180.oldestEntry)
         {
             // The cache is full: the oldest entry goes
-            entry = &D_00601180.entries[next];
-            if (entry->raster)
+            if (D_00601180.entries[next].raster)
             {
-                SkyRasterExt *oldExt = EXTFROMRASTER(entry->raster);
+                oldExt = EXTFROMRASTER(D_00601180.entries[next].raster);
                 oldExt->cacheEntry->raster = NULL;
                 oldExt->cacheEntry = NULL;
             }
@@ -1561,8 +1564,8 @@ extern "C" void func_00367EC8(RwRaster *raster, RwBool lock)
                 D_00601180.oldestEntry = 0;
         }
 
+        D_00601180.entries[next].raster = raster;
         ext->cacheEntry = &D_00601180.entries[next];
-        ext->cacheEntry->raster = raster;
         D_00601180.entries[next].base = address;
         D_00601180.entries[next].size = (ext->nTexCacheSize + 0x7FF) & ~0x7FF;
         end = address + D_00601180.entries[next].size;
@@ -1589,7 +1592,7 @@ extern "C" void func_00367EC8(RwRaster *raster, RwBool lock)
                     break;
                 if (entry->raster)
                 {
-                    SkyRasterExt *oldExt = EXTFROMRASTER(entry->raster);
+                    oldExt = EXTFROMRASTER(entry->raster);
                     oldExt->cacheEntry->raster = NULL;
                     oldExt->cacheEntry = NULL;
                 }
