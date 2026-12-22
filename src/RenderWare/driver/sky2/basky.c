@@ -1652,11 +1652,13 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * its destination first, so `offsets[i] = x | y` keeps &offsets[i] in a call-saved register across the division
  * calls, where the game computes it after them (0x00352F38) and keeps the swizzle terms in $s1-$s4; `(y << 16) | x`
  * gives the or's operand order (0x00352F3C).
- * The small level's copies of the last level's entries index it by the last level (last + 1 for this one): its block
- * then has no i << 3 when gcse runs (tbw[i - 1] is tbw - 8 + (i << 3) to the front end, pointer_int_sum), so PRE
+ * The small level's copy of the last level's buffer width indexes it by the last level (last + 1 for this one): its
+ * block then has no i << 3 when gcse runs (tbw[i - 1] is tbw - 8 + (i << 3) to the front end, pointer_int_sum), so PRE
  * keeps the slot arm's tbp[i] address (bb 39, its label has two uses) instead of deleting it through the copy in
  * tbw[i]'s, and its one PRE pseudo covers only the offsets loop, as the game's ($fp, while numFree keeps $fp across
  * the first loop; with i, it spans both loops and is spilled: gcc-regalloc --game then gets 52 of 53 at best).
+ * levelBase and pageRows (4-byte entries, i << 2) take i there as elsewhere; tbw[i] = tbw[i - 1] or tbw[last] in
+ * the test, a variable or a pointer for the last width each bring i << 3 back (133-156 lines, 1217-1219 insns).
  * Both block conversions go through one statement macro (SKYGSBLOCK) and one swizzle expression (SKYBLOCKPAGES), as
  * the two copies of the same code: the macro's loop note puts the offsets loop's nine cases one loop deeper for flow,
  * so gcse's PRE copy of i << 3 ($fp) has 35 refs (from 26: 13 mentions, 9 of them in the cases) and the clut's
@@ -1669,10 +1671,13 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * the argument stores ahead of the range check (0x00352314).
  * TODO(#1121): draft, the same flow and the game's 1215 instructions. Left (loop.c skips the offsets loop: the jump
  * table's address (REG_LABEL) makes it invalid, so its traps keep their zero registers until combine): the first
- * loop's spill slots (0x120-0x148, in another order); a hoisted stack address plus 4, an ori where the game adds
- * (0x0035259C); the givs' increments ($s5 before $s6, 0x00352BF8); the offsets loop's first test's operands
- * (0x00352E24); the narrow level's "beside" block
- * (0x003526CC) merged whole with the small level's instead of sharing its tail; and the level placed below the last
+ * loop's spill slots (0x120-0x148: the game has &levelBase, numLevels - 1, numLevels << 3, pageWidth >> 6, the
+ * switch's psm < 0x3B and the 64-bit blockWidth, ours the last two first; all gcse PRE copies, numbered in hash
+ * bucket order); a hoisted stack address plus 4, an ori where the game adds
+ * (0x0035259C: combine's nonzero_bits sees &levelBase's PRE copy, reg+32, as aligned and makes the giv's start an
+ * ior); the givs' increments ($s5 before $s6, 0x00352BF8: sched1 issues the latch's increments in reverse RTL order,
+ * which is loop.c's giv list, newest giv first, so the game found the tbw[i] giv before levelBase[i - 1]'s copy;
+ * reordering the arms' three copies doesn't move it); and the level placed below the last
  * (0x00352AB4): the game adds its height under a movn on blockHeight (0x00352AC8), as if-conversion of `if
  * (blockHeight) yOffset += height` after cse would leave (jump1 converts it first: 371). (Its tbp[i] now goes through
  * the loop's &tbp[i] giv, $s3, as the game's: no i << 3 for cse to carry into it across the "beside" test's label.)
@@ -1849,13 +1854,13 @@ void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u
         else
         {
             RwUInt32 levelWidth = (width > blockWidth) ? width : blockWidth;
-            /* TODO(#1585): indexing through last keeps i << 3 out of this
+            /* TODO(#1585): indexing tbw through last keeps i << 3 out of this
              * prologue for gcse's PRE, as in the game; [last + 1] is a stand-in. */
             RwInt32 last = i - 1;
 
-            levelBase[last + 1] = levelBase[last];
+            levelBase[i] = levelBase[i - 1];
             tbw[last + 1] = tbw[last];
-            pageRows[last + 1] = pageRows[last];
+            pageRows[i] = pageRows[i - 1];
             if (xOffset + levelWidth < (tbw[last] << 6))
             {
                 freeX[numFree] = xOffset;
@@ -1942,7 +1947,7 @@ void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u
 
         for (i = 0; i < numLevels; i++)
         {
-            if (tbw[i] != bufWidth ||
+            if (bufWidth != tbw[i] ||
                 (tbp[i] - bufBase) * blockWidth / (bufWidth << 6) * blockHeight >= 2048)
             {
                 bufWidth = tbw[i];
