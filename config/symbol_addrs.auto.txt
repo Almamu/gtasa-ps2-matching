@@ -3857,6 +3857,7 @@ _rwDMAPreAlloc = 0x0034FDB0; // type:func
 func_0034FDF0 = 0x0034FDF0; // type:func
 SetSkyRenderState = 0x00350D00; // type:func
 func_00351D58 = 0x00351D58; // type:func
+func_00355118 = 0x00355118; // type:func
 func_00355B50 = 0x00355B50; // type:func
 func_00355E38 = 0x00355E38; // type:func
 func_003561F0 = 0x003561F0; // type:func

@@ -220,15 +220,9 @@ extern RwBool func_003689C8(RwRaster *raster, RwBool context2);
  * register's value $a1, and the register number and the quadword $a0 (0x0034FF78-0x0034FF88), as they conflict with
  * the packet pointer and the fog colour, held in $v0 and $v1 where they live. The fog colour is worked out in a
  * variable of its own before the packet's statement macro and its shadow stored inside it, after the tag's constants
- * (0x003506CC).
- * Not matched yet (#1487): 2 lines of 677 differ: the fog colour's `sll` and first `or` are swapped (the game shifts
- * the low byte first, 0x003506B0); sched1 prefers the `or`, which frees a register, and no grouping or order of the
- * three terms changes that. sched2 only keeps sched1's order there (both tie, the macro's barrier being every insn's
- * only other successor), so sched1 must issue the `sll` first, and that needs the `or` not to free a register (an
- * accumulated colour, `c |= g`) and the shift ahead of it in the RTL while the low byte's `andi` stays the last use of
- * param (else sched1 takes the 0xFF00 mask first): computing the blue and green terms into variables first does give
- * the game's order, but then local-alloc colours the shift's quantity before the green term's (priority 0.8 to 0.5:
- * the green one no longer dies right after its birth) and swaps their registers ($v0/$a0). SCE_GS_SET_FOGCOL's
+ * (0x003506CC). The red term is shifted into tmp1, the register number's temporary (both $a0, 0x003506B0 and
+ * 0x003506C8), and the green one has its own: with all three in the colour's statement sched1 issues the green `or`
+ * ahead of the shift, and a local red term outranks the green one in local-alloc and takes its $v0. SCE_GS_SET_FOGCOL's
  * 64-bit terms give dsll/dsrl. */
 RwBool SkyRenderStateSet(RwRenderState state, void *value)
 {
@@ -517,11 +511,15 @@ RwBool SkyRenderStateSet(RwRenderState state, void *value)
 
     case rwRENDERSTATEFOGCOLOR:
     {
-        u_long col;
+        u_long col, green;
 
         func_0034E968(0x80000000, 2);
         /* RwRGBA's red and blue swapped for the GS */
-        col = ((param >> 16) & 0xFF) | (param & 0xFF00) | ((param & 0xFF) << 16);
+        col = (param >> 16) & 0xFF;
+        green = param & 0xFF00;
+        tmp1 = (param & 0xFF) << 16;
+        col |= green;
+        col |= tmp1;
         MACRO_START
         {
             tmp = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);
@@ -970,7 +968,9 @@ extern RwReal _rwV3dNormalize(RwV3d *out, const RwV3d *in);
  * scales: `lw $v0, 0xC($a0)` / `lw $v1, 0x10($a0)`, each shifted and moved to the FPU (0x00351294-0x003512B4). Here
  * they are local pseudos (floatsisf2 takes a GPR, no reload); the same code as reloads of unallocated pseudos
  * equivalent to the two fields (REG_EQUIV memory: reload1.c loads them into the first spill registers, width $v0,
- * height $v1) would leave last_spill_reg at $v1 and give the game's rotation. */
+ * height $v1) would leave last_spill_reg at $v1 and give the game's rotation. A single reload into $v1 (the raster
+ * type tests' 5 or the XYOFFSET's 0x800, $v0 being live there) wouldn't: spill_regs would start with $v1 and the
+ * copies, spilling $v0, $a0 and $a1 after it, would start at $v0 again. */
 RwBool SkyCameraBeginUpdate(void *out, void *cameraIn, RwInt32 flags)
 {
     RwCamera *camera = (RwCamera *)cameraIn;
@@ -1994,10 +1994,10 @@ struct SkyRasterPacket
     u_long bitBltBuf[2];
 };
 
-/* The smallest width and height a texture's mip level keeps for its pixel format (name invented). The 24 bit and the
- * palettised formats are two cases of their own, both 8 wide: jump2 cross-jumps them into the game's one arm, but the
- * width counts 8 references in global allocation, not 7, and outranks the format, so the two take the game's $a1 and
- * $a2 in _rwSkyRasterLock (0x00356EF4) */
+/* The smallest width and height a texture's mip level keeps for its pixel format (name invented). The 24 bit, 8 bit
+ * and 4 bit formats are three cases of their own, all 8 wide: jump2 cross-jumps them into the game's one arm, but the
+ * width counts 9 references in global allocation, not 7, and outranks the format, so the two take the game's $a1 and
+ * $a2 in _rwSkyRasterLock (0x00356EF4) and func_00355118 (0x003551D8), where the width lives 2 insns longer */
 static void SkyRasterMinMipSize(RwUInt8 flags, u_long psm, RwInt32 *minWidth, RwInt32 *minHeight)
 {
     RwInt32 width = 0;
@@ -2021,6 +2021,8 @@ static void SkyRasterMinMipSize(RwUInt8 flags, u_long psm, RwInt32 *minWidth, Rw
         break;
     case SCE_GS_PSMT8:
     case SCE_GS_PSMT8H:
+        width = 8;
+        break;
     case SCE_GS_PSMT4:
     case SCE_GS_PSMT4HL:
     case SCE_GS_PSMT4HH:
@@ -2110,10 +2112,13 @@ extern void func_00366E28(RwRaster *raster);
  * The palette position's mip level is the function's i, as the packet loops' counter (the loops after it then take
  * the game's registers, 0x00354370-0x003545A4), and each upload's quadword count goes in numPackets, done with once
  * the count is stored ($s0 for both, 0x003547C0, 0x00354D10).
- * TODO(#1121): draft, the same flow and the game's 1743 instructions, 235 lines differing. Left: register
- * allocation (the mip loop's height and row size in $a3/$a2, the level in $t6, the tag pointer in $t7; the plain
- * texture's CLUT page sizes and the page mask, $t1/$t3/$t0 in the game: the mask's -0x800 needs a register coloured
- * before the CLUT page height's, 0x00353ED8), the palette positions' level ($a3 and $a2 in the game, so not the loops'
+ * The plain texture's page rows are counted before its palette's size is stored: the game reads the height ahead of
+ * that store (0x00353F40), which may alias it; the offset's zero goes after the buffer width.
+ * TODO(#1121): draft, the same flow and the game's 1743 instructions, 202 lines differing. Left: register
+ * allocation (the mip loop's height and row size in $a3/$a2; the plain texture's CLUT page sizes and the page mask,
+ * $t1/$t3/$t0 in the game: here $t1 is taken in that block by local-alloc, for the HI/LO scratch of a multiply
+ * issued while another's are live (the palette size's next to the system memory size's), and sched1 issues the page
+ * rows' divide right after the page columns' where the game divides after the buffer width's store, 0x00353F50), the palette positions' level ($a3 and $a2 in the game, so not the loops'
  * $t6; a level of their own costs the loops theirs) and their palOffset load ahead of the offset's address
  * (0x003540BC), the packet loop keeping a second tag pointer in $t3 and 0xFFFEFFFE hoisted instead of the PSMT8/PSMT4
  * numbers and the palette header's stores (gifTag3's second, 0x00354BF4). */
@@ -2370,11 +2375,11 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                 ext->miptbp2Lsb = ext->miptbp1Lsb = 0x4000;
                 ext->maxMipLevel = 0;
                 tbp[0] = 0;
-                offsets[0] = 0;
                 pagesWide = (raster->width + pageWidth - 1) / pageWidth;
                 tbw[0] = pagesWide * (pageWidth >> 6);
-                ext->sysMemPalSize = palWidth * palHeight * palBytes;
+                offsets[0] = 0;
                 pagesHigh = (raster->height + (pageHeight - 1)) / pageHeight;
+                ext->sysMemPalSize = palWidth * palHeight * palBytes;
                 /* rounded to pages as the palette arm's size is: combine drops this mask (the low bits are known
                  * zero), but cse has given its constant a register by then, which the palette arm's mask reuses
                  * (0x00353ED8) */
@@ -2796,10 +2801,6 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
  * The first palette arm adds the tags' five quadwords to size itself: a temporary count (5 references with its sign
  * extension) would outrank the packet pointer in local-alloc and take its $a0, and the arm's last stores would then
  * match the restoring arm's, which jump2 cross-jumps four more instructions into (0x003554D0-0x003554DC).
- * TODO(#1121): near-miss (285 instructions, 13 lines differing). Left: the inlined minimum size's width and format ($a1
- * and $a2 in the game, swapped here): the width's live range is 68 insns here, 64 in _rwSkyRasterLock, as sched1
- * issues the packet pointer's load and the loop's zero before the width's store (prio 4 to 3, 0x0035525C); 66 or fewer
- * (or one more reference) would put it ahead of the format.
  * The tags are read as words masked to their count (the game reads them after storing the level count, 0x003554BC,
  * which a halfword type would let move ahead). */
 void func_00355118(RwRaster *raster)

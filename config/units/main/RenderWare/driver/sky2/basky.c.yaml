@@ -69,6 +69,7 @@ matched:
 - SkyCameraClear
 - SkyCameraEndUpdate
 - SkyRenderStateGet
+- SkyRenderStateSet
 - SkyStart
 - SkySystem
 - _rwSkyMatrixMultiply
@@ -81,6 +82,7 @@ matched:
 - _rwSkyV3dTransformVector
 - _rwSkyV3dTransformVectors
 - func_00351D58
+- func_00355118
 - func_00355B50
 - func_00355E38
 - func_003561F0
@@ -105,10 +107,17 @@ constants:
   SkyRenderStateGet+0x26c: 0x0064E570
   SkyRenderStateGet+0x34c: 0x0064E590
   SkyRenderStateGet+0x3d8: 0x0066323C
+  SkyRenderStateSet+0x20: 0x0064E3D0
+  SkyRenderStateSet+0x50c: 0x0064E450
+  SkyRenderStateSet+0x5e4: 0x0064E470
+  SkyRenderStateSet+0x6dc: 0x0064E490
+  SkyRenderStateSet+0x8ec: 0x0064E4B0
+  SkyRenderStateSet+0xa00: 0x00663238
   SkySystem+0x20: 0x0064EE50
   _rwSkyRasterLock+0x68c: 0x0064ED60
   func_00351D58+0x30: 0x0064E5F0
   func_00351D58+0xb8: 0x0064E610
+  func_00355118+0xdc: 0x0064EC70
   func_00357E08+0xcc: 0x00663250
   func_00357E08+0x128: 0x00663254
   func_00357E08+0x130: 0x00663258
