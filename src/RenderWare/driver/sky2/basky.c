@@ -4087,6 +4087,13 @@ u_long128 D_0082A180[20];
  * store addresses (index copy + buf) early and one of those locals reaches $t1 (bb 13, pseudo 263), where the game
  * adds each just before its store (0x00358430); then the index copies and field (one more ref) differ. A statement
  * macro around each store (with or without its MAKE128) drops the index copies altogether (417 instructions).
+ * The game's block holds the same 81 instructions (but the ZBUF PSM's dsll), so it isn't more ready work: replaying
+ * sched1 (tools/gccsim/sched.py), the stores are a chain (priorities 23 down to 2) and each address add, at its
+ * store's priority plus one, issues as soon as an ALU is free (the ZBUF's at t=11, DTHE's at t=15 over the clamp's
+ * shift by luid, CLAMP's at t=20). The display mode's loads (int fields, alias set 1) don't wait for the quadword
+ * stores and fill the early cycles; the game's come after the SCISSOR and TEST stores (0x0035848C-0x003584A4), as if
+ * they depended on them, which would hold the clamp and DTHE work, and so the adds, back. No division or other
+ * barrier sits between the stores (no trap in the game), and the add reads registers only (buf in $s1 throughout).
  * TEX0 is built from 32-bit pieces in the game: TBW as (fw >> 6) << 14 in 32 bits then zero-extended, the PSM as an
  * int shifted 64-bit, the constant fields in one (0xAA80 << 20) and FBP an int or'd in after the arms, the tail they
  * share (0x00358570-0x00358600). With the arms so, each allocates its own (the constant in $a1 and $a3) and only the
