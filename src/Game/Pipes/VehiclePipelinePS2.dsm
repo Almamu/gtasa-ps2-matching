@@ -80,7 +80,8 @@
 
 ; ---------------------------------------------------------------------------------------------------------------------
 ; vu_005CE630: the vehicle environment-map program (CVCarEnvMapPipe and CVCarEnvMapUV2Pipe, the material pipelines
-; of CreateVehicleEnvMapMaterialPipelines, every slot of their program table D_006273F0); 1818 instruction pairs
+; of CreateVehicleEnvMapMaterialPipelines, every slot of their program table gVehicleEnvMapVUPrograms); 1818 instruction
+; pairs
 ;
 ; Per batch: unpack the vertices, light them, transform them by the back end for the transform type into an output
 ; buffer and kick it (the base texture), then the effect passes the bridge asked for (ENV_SPEC_MATRIX+1.w), each a
@@ -2116,7 +2117,7 @@ env_specular_done:
 
 ; ---------------------------------------------------------------------------------------------------------------------
 ; vu_005DA950: an empty program (stops at once): the starting value of every slot of the environment-map pipelines'
-; program table (D_006273F0); 4 instruction pairs
+; program table (gVehicleEnvMapVUPrograms); 4 instruction pairs
 	.global vu_005DA950
 vu_005DA950:
 	DMAret *
@@ -2130,7 +2131,8 @@ empty_stop:
 	.EndDmaData
 
 ; ---------------------------------------------------------------------------------------------------------------------
-; vu_005DA980: the vehicle program (CVCarPipe, CreateVehicleMaterialPipeline's table D_00627320); 1401 instruction pairs
+; vu_005DA980: the vehicle program (CVCarPipe, CreateVehicleMaterialPipeline's table gVehicleVUPrograms); 1401
+; instruction pairs
 ;
 ; vu_005CE630 without the effect passes: unpack, light, transform by the back end for the transform type and kick
 ; VEH_GS_REGS then the vertices; two output buffers in turn. Labels as vu_005CE630's (veh_ for env_).

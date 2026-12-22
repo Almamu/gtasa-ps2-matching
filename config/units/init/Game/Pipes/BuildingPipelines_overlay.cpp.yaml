@@ -3,16 +3,16 @@ matched:
 - CreatePipe__23CCustomBuildingPipelineFv
 - CreatePipe__25CCustomBuildingDNPipelineFv
 - RegisterBuildingPipelines__Fv
-- func_0089E550
-- func_0089E7A0
-- func_0089E9F0
-- func_0089EC50
-- func_0089ED10
-- func_0089EF70
-- func_0089F030
-- func_0089F1C0
-- func_0089F280
-- func_0089F410
+- CreateBuildingMaterialPipeline
+- CreateBuildingDNMaterialPipeline
+- CreateBuildingEnvMapMaterialPipeline
+- CreateBuildingEnvMapPipeline
+- CreateBuildingDNEnvMapMaterialPipeline
+- CreateBuildingDNEnvMapPipeline
+- CreateBuildingUVAMaterialPipeline
+- CreateBuildingUVAPipeline
+- CreateBuildingDNUVAMaterialPipeline
+- CreateBuildingDNUVAPipeline
 constants:
   CreatePipe__23CCustomBuildingPipelineFv+0x40: 0x008A3000
   CreatePipe__25CCustomBuildingDNPipelineFv+0x40: 0x008A30B0
@@ -22,14 +22,14 @@ constants:
   buildingEnvMapMaterialDefinition: 0x008A30D0
   buildingMaterialDefinition: 0x008A2F70
   buildingUVAMaterialDefinition: 0x008A3230
-  func_0089EC50+0x40: 0x008A3160
-  func_0089EF70+0x40: 0x008A3210
-  func_0089F1C0+0x40: 0x008A32C0
-  func_0089F410+0x40: 0x008A3370
+  CreateBuildingEnvMapPipeline+0x40: 0x008A3160
+  CreateBuildingDNEnvMapPipeline+0x40: 0x008A3210
+  CreateBuildingUVAPipeline+0x40: 0x008A32C0
+  CreateBuildingDNUVAPipeline+0x40: 0x008A3370
 shared:
   CreatePipe__23CCustomBuildingPipelineFv+0x38: 0x0066CC64
   CreatePipe__25CCustomBuildingDNPipelineFv+0x38: 0x0066CC68
-  func_0089EC50+0x38: 0x0066CC6C
-  func_0089EF70+0x38: 0x0066CC70
-  func_0089F1C0+0x38: 0x0066CC74
-  func_0089F410+0x38: 0x0066CC78
+  CreateBuildingEnvMapPipeline+0x38: 0x0066CC6C
+  CreateBuildingDNEnvMapPipeline+0x38: 0x0066CC70
+  CreateBuildingUVAPipeline+0x38: 0x0066CC74
+  CreateBuildingDNUVAPipeline+0x38: 0x0066CC78

@@ -64,8 +64,9 @@
 	.equ ADC_BIT,           0x8000	; the ADC bit of XYZF2's w (and of the instanced positions' w): don't draw
 
 ; -------------------------------------------------------------------------------------------------------------------
-; vu_005D5AA0: the building transform (the building material pipeline, 0x53F20081: func_0089E550 puts it in slot 0
-; of its program table D_00626130; BuildingBridgeCallBack uploads BLD_AMBIENT); 1225 instruction pairs
+; vu_005D5AA0: the building transform (the building material pipeline, 0x53F20081: CreateBuildingMaterialPipeline puts
+; it in slot 0 of its program table gBuildingVUPrograms; BuildingBridgeCallBack uploads BLD_AMBIENT); 1225 instruction
+; pairs
 ;
 ; Input (TOPS, ITOP vertices, three qwords each; BuildingInstanceCallBack):
 ;   +0  position: V4-16, x, y, z in 1/128 fixed point, w the ADC flag (the geometry's ADC data)
@@ -1463,8 +1464,9 @@ bld_output_done:
 	.EndDmaData
 
 ; -------------------------------------------------------------------------------------------------------------------
-; vu_005D8120: the empty program: every other slot of the building pipelines' program tables (D_00626130,
-; D_00626390, D_0064A350, D_0064A2B0, gBuildingDNEnvMapVUPrograms); ends at once; 4 instruction pairs
+; vu_005D8120: the empty program: every other slot of the building pipelines' program tables (gBuildingVUPrograms,
+; gBuildingDNVUPrograms, gBuildingUVAVUPrograms, gBuildingDNUVAVUPrograms, gBuildingEnvMapVUPrograms); ends at once; 4
+; instruction pairs
 	.global vu_005D8120
 vu_005D8120:
 	DMAret *
@@ -1479,8 +1481,8 @@ empty_loop:
 
 ; -------------------------------------------------------------------------------------------------------------------
 ; vu_005D8150: the day/night building transform (the day/night building material pipeline, 0x53F20083:
-; func_0089E7A0 puts it in slot 0 of D_00626390; BuildingDayNightBridgeCallBack uploads BDN_BALANCE and BDN_AMBIENT);
-; 1273 instruction pairs
+; CreateBuildingDNMaterialPipeline puts it in slot 0 of gBuildingDNVUPrograms; BuildingDayNightBridgeCallBack uploads
+; BDN_BALANCE and BDN_AMBIENT); 1273 instruction pairs
 ;
 ; As vu_005D5AA0 but for the colour (BuildingDayNightInstanceCallBack): V4-16 unsigned, each component the night
 ; colour's << 8 | the day colour's; decoded as day + (night - day) x BDN_BALANCE.x (alpha: x BDN_BALANCE.y, the roads'
@@ -2923,8 +2925,8 @@ bdn_output_done:
 
 ; -------------------------------------------------------------------------------------------------------------------
 ; vu_005E0710: the environment-mapped building transform (the building environment map material pipeline,
-; 0x53F2008D: func_0089E9F0 puts it in every slot of gBuildingDNEnvMapVUPrograms; BuildingEnvMapPipelinePS2.cpp's
-; bridge uploads ENV_AMBIENT to ENV_SCALE); 786 instruction pairs
+; 0x53F2008D: CreateBuildingEnvMapMaterialPipeline puts it in every slot of gBuildingEnvMapVUPrograms;
+; BuildingEnvMapPipelinePS2.cpp's bridge uploads ENV_AMBIENT to ENV_SCALE); 786 instruction pairs
 ;
 ; Input (four qwords a vertex): as vu_005D5AA0's, then +3 V4-8 /128, presumably the normal (the environment map's
 ; coordinates come from it).
@@ -3835,8 +3837,8 @@ benv_envmap_kick:
 
 ; -------------------------------------------------------------------------------------------------------------------
 ; vu_005E1FD0: the day/night environment-mapped building transform (the day/night environment map material
-; pipeline, 0x53F2008F: func_0089ED10 puts it in every slot of D_00629340; the bridge uploads ENV_BALANCE to
-; ENV_SCALE); 802 instruction pairs
+; pipeline, 0x53F2008F: CreateBuildingDNEnvMapMaterialPipeline puts it in every slot of gBuildingDNEnvMapVUPrograms; the
+; bridge uploads ENV_BALANCE to ENV_SCALE); 802 instruction pairs
 ;
 ; As vu_005E0710, with vu_005D8150's day/night colours (ENV_BALANCE).
 ; Output: three GIF buffers at 0x1C0, 0x236, 0x2AC (clipping; 0x1C0, 0x26B, 0x316 otherwise), the staging buffer at
@@ -4758,9 +4760,9 @@ bdnenv_envmap_kick:
 	.EndDmaData
 
 ; -------------------------------------------------------------------------------------------------------------------
-; vu_005E62D0: the UV-animated building transform (the UV animation material pipeline, 0x53F20091: func_0089F030
-; puts it in slot 0 of D_0064A350; BuildingUVABridgeCallBack uploads UVA_AMBIENT, UVA_MATRIX and UVA_OFFSET);
-; 1241 instruction pairs
+; vu_005E62D0: the UV-animated building transform (the UV animation material pipeline, 0x53F20091:
+; CreateBuildingUVAMaterialPipeline puts it in slot 0 of gBuildingUVAVUPrograms; BuildingUVABridgeCallBack uploads
+; UVA_AMBIENT, UVA_MATRIX and UVA_OFFSET); 1241 instruction pairs
 ;
 ; As vu_005D5AA0, the texture coordinates transformed: UVA_OFFSET + u x UVA_MATRIX.xy + v x UVA_MATRIX.zw.
 ; Output: GIF packets at 0x1E0 and 0x283 (clipping; 0x2D6 otherwise), the staging buffer at 0x326.
@@ -6169,8 +6171,8 @@ buva_output_done:
 
 ; -------------------------------------------------------------------------------------------------------------------
 ; vu_005E89D0: the day/night UV-animated building transform (the day/night UV animation material pipeline,
-; 0x53F20093: func_0089F280 puts it in slot 0 of D_0064A2B0; BuildingUVABridgeCallBack uploads DNUVA_BALANCE,
-; DNUVA_AMBIENT and DNUVA_MATRIX); 1223 instruction pairs
+; 0x53F20093: CreateBuildingDNUVAMaterialPipeline puts it in slot 0 of gBuildingDNUVAVUPrograms;
+; BuildingUVABridgeCallBack uploads DNUVA_BALANCE, DNUVA_AMBIENT and DNUVA_MATRIX); 1223 instruction pairs
 ;
 ; As vu_005E62D0 with vu_005D8150's day/night colours; the UV translation is DNUVA_BALANCE.zw.
 ; Output: GIF packets at 0x1E0 and 0x283 (clipping; 0x2D6 otherwise), the staging buffer at 0x326.

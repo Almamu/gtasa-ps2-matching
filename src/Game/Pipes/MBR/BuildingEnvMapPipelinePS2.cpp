@@ -62,7 +62,7 @@ struct RxPS2AllPipeData
 };
 
 extern "C" RwBool func_00393E18(RxPS2AllPipeData *pData);
-extern "C" void func_005090C0(RxPS2AllPipeData *pData, const RwChar *pPipelineName);
+extern "C" void DebugPipelineMeshInstance(RxPS2AllPipeData *pData, const RwChar *pPipelineName);
 void RestoreEnvMapGSState();
 
 // The day/night environment-map material pipeline registers these callbacks at 0x008A31F0, 0x008A31F8 and 0x008A3200.
@@ -74,7 +74,7 @@ RwBool BuildingDNEnvMapInstanceTest(RxPS2AllPipeData *pData)
 
 RwBool BuildingDNEnvMapInstance(RxPS2AllPipeData *pData)
 {
-    func_005090C0(pData, "CVBuildingDNEnvMapPipe");
+    DebugPipelineMeshInstance(pData, "CVBuildingDNEnvMapPipe");
     return FALSE;
 }
 
@@ -86,10 +86,10 @@ RwBool BuildingDNEnvMapPostMesh(RxPS2AllPipeData *)
 
 extern const RwUInt32 vu_005D8120[];
 
-// The day/night environment-map material pipeline's VU programs, one a sky transform (0x006293E0, the program table
-// its VU code block at 0x0066A608 gives with 32 slots): BuildingPipelines_overlay.cpp sets the ones it draws with.
-// Name invented
-const RwUInt32 *gBuildingDNEnvMapVUPrograms[32] = {
+// The environment-map material pipeline's VU programs (the one that isn't day/night's, 0x53F2008D), one a sky
+// transform (0x006293E0, the program table its VU code block at 0x0066A608 gives with 32 slots):
+// BuildingPipelines_overlay.cpp sets the ones it draws with. Name invented
+const RwUInt32 *gBuildingEnvMapVUPrograms[32] = {
     vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120,
     vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120
 };
@@ -180,7 +180,7 @@ RwBool BuildingEnvMapInstanceTest(RxPS2AllPipeData *pData)
 
 RwBool BuildingEnvMapInstance(RxPS2AllPipeData *pData)
 {
-    func_005090C0(pData, "CVBuildingEnvMapPipe");
+    DebugPipelineMeshInstance(pData, "CVBuildingEnvMapPipe");
     return FALSE;
 }
 
@@ -192,16 +192,16 @@ RwBool BuildingEnvMapPostMesh(RxPS2AllPipeData *)
 
 // the environment-map pipelines BuildingPipelines_overlay.cpp creates: the day/night material and atomic ones, and
 // the other material and atomic ones (CustomBuildingRenderer.cpp sets that material pipeline)
-RxPipeline *D_0066C900;
-RxPipeline *D_0066C904;
-RxPipeline *D_0066C91C;
-RxPipeline *D_0066C920;
+RxPipeline *gBuildingDNEnvMapMatPipeline;
+RxPipeline *gBuildingDNEnvMapObjPipeline;
+RxPipeline *gBuildingEnvMapMatPipeline;
+RxPipeline *gBuildingEnvMapObjPipeline;
 
 RpMaterial *BuildingDNEnvMapMaterialSetPipeline(RpMaterial *pMaterial)
 {
-    if (pMaterial && D_0066C900)
+    if (pMaterial && gBuildingDNEnvMapMatPipeline)
     {
-        pMaterial->pipeline = D_0066C900;
+        pMaterial->pipeline = gBuildingDNEnvMapMatPipeline;
         return pMaterial;
     }
     return NULL;
@@ -317,17 +317,17 @@ extern void *skyUploadedCode;
 extern long skyFogcol;
 extern long skyTex1_1;
 extern long skyAlpha_1;
-extern long D_0066C7B0;
-extern long D_0066C7B8;
-extern long D_0066C7C0;
+extern long gEnvMapSavedTest1;
+extern long gEnvMapSavedAlpha1;
+extern long gEnvMapSavedFogCol;
 extern RwUInt128 gifTag128;
 extern RwUInt128 skyClipVect1;
 extern RwUInt128 skyClipVect2;
 extern RwUInt128 skyCClipVect1;
 extern RwUInt128 skyCClipVect2;
 // the environment map's intensity, the day/night pipeline's and the other's (0x668830, 0x668834)
-RwReal D_00668830 = 1.0f;
-RwReal D_00668834 = 1.0f;
+RwReal gBuildingDNEnvMapIntensity = 1.0f;
+RwReal gBuildingEnvMapIntensity = 1.0f;
 extern "C" RwRGBA gBuildingAmbientColour;
 extern "C" RwRGBA gBuildingDNAmbientColour;
 
@@ -354,9 +354,9 @@ static inline RwBool BuildingEnvMapBridge(RxPS2AllPipeData *pData, RwBool dayNig
     RwReal shininess, intensity;
 
     // the GS state the post-mesh callback puts back
-    D_0066C7B0 = skyTest_1;
-    D_0066C7B8 = skyAlpha_1;
-    D_0066C7C0 = skyFogcol;
+    gEnvMapSavedTest1 = skyTest_1;
+    gEnvMapSavedAlpha1 = skyAlpha_1;
+    gEnvMapSavedFogCol = skyFogcol;
 
     // the base texture in context 1, the environment map in context 2
     RwTexture *pTexture = pData->texture;
@@ -403,7 +403,7 @@ static inline RwBool BuildingEnvMapBridge(RxPS2AllPipeData *pData, RwBool dayNig
         BuildingEnvMapDmaPacket packet;
 
         shininess = pEnvData->GetfShininess();
-        intensity = dayNight ? D_00668830 : D_00668834;
+        intensity = dayNight ? gBuildingDNEnvMapIntensity : gBuildingEnvMapIntensity;
         if (dayNight)
             GetBuildingDNEnvMapViewMatrix((const BuildingPipelineObjectData *)pData, NULL, &matrix);
         else

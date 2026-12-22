@@ -50,7 +50,7 @@ struct PPTriPlant
     uint16 model_id;
     uint16 num_plants;
     RwV2d scale;
-    RwV2d PS2Unknown;  // PS2 only, real name unknown
+    RwV2d texture_offset;  // PS2 only (the plant texture's offset in its atlas): name invented
     RwRGBA color;
     uint8 intensity;
     uint8 intensity_var;

@@ -175,9 +175,9 @@ RwBool8 CGrassRenderer::WriteSetupPacket(const PS2GrassMesh *pMesh)
 
 // The grass material pipeline's instance callback (CreateGrassMaterialPipeline sets it): each triangle DrawTriPlants
 // handed over as the Im3D pool's vertices goes into the six clusters, gGrassTriangles moving past them. The model and
-// plant count, and the two intensities, are packed in 11 bits each into the float slot after a vector. Real name
-// unknown; the 0x2C pointer is RW's mesh, whose index count is the number of triangles
-extern "C" RwBool func_0048BA10(void *pData, void **ppClusters)
+// plant count, and the two intensities, are packed in 11 bits each into the float slot after a vector. Name
+// invented; the 0x2C pointer is RW's mesh, whose index count is the number of triangles
+extern "C" RwBool GrassInstanceCallBack(void *pData, void **ppClusters)
 {
     const RpMesh *pMesh = *reinterpret_cast<RpMesh **>(reinterpret_cast<RwUInt8 *>(pData) + 0x2C);
     RwReal *pV1 = static_cast<RwReal *>(ppClusters[0]);
@@ -222,8 +222,8 @@ extern "C" RwBool func_0048BA10(void *pData, void **ppClusters)
 
         *pScale++ = pTri->scale.x;
         *pScale++ = pTri->scale.y;
-        *pScale++ = pTri->PS2Unknown.x;
-        *pScale++ = pTri->PS2Unknown.y;
+        *pScale++ = pTri->texture_offset.x;
+        *pScale++ = pTri->texture_offset.y;
 
         *pSeed++ = pTri->seed;
         *pSeed++ = pTri->scale_var_xy;
@@ -240,8 +240,8 @@ extern "C" RwBool func_0048BA10(void *pData, void **ppClusters)
 
 // The grass material pipeline's bridge callback (the overlay's plant pipeline setup sets it as callback 4): the
 // grass's own constants when there are plant models, then RenderWare's default bridge (PS2BuildingBridge.h) with an
-// alpha test of its own and the VU1 code gGrassTextureIndex picks. Real name unknown
-extern "C" RwBool func_0048BD10(RxPS2AllPipeData *pData)
+// alpha test of its own and the VU1 code gGrassTextureIndex picks. Name invented
+extern "C" RwBool GrassBridgeCallBack(RxPS2AllPipeData *pData)
 {
     if (gGrassPlantModels)
         CGrassRenderer::WriteSetupPacket((const PS2GrassMesh *)gGrassPlantModels);

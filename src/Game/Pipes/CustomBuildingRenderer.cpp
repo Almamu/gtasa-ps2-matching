@@ -117,14 +117,14 @@ RwTexture *GetBuildingDNEnvMapTexture(RpMaterial *pMaterial);
 RpMaterial *BuildingDNEnvMapMaterialSetPipeline(RpMaterial *pMaterial);
 void SetBuildingEnvMapTexture(RpMaterial *pMaterial, RwTexture *pTexture);
 RwTexture *GetBuildingEnvMapTexture(RpMaterial *pMaterial);
-extern RxPipeline *D_0066C91C;
+extern RxPipeline *gBuildingEnvMapMatPipeline;
 
 // The environment-map material pipeline is used when the geometry supplies normals.
 RpMaterial *BuildingEnvMapMaterialSetPipeline(RpMaterial *pMaterial)
 {
-    if (pMaterial && D_0066C91C)
+    if (pMaterial && gBuildingEnvMapMatPipeline)
     {
-        pMaterial->pipeline = D_0066C91C;
+        pMaterial->pipeline = gBuildingEnvMapMatPipeline;
         return pMaterial;
     }
 

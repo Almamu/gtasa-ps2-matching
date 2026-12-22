@@ -252,10 +252,10 @@ RwBool CarFxBridgeCallBack(RxPS2AllPipeData *pData)
 RxPipeline *CCustomCarEnvMapPipeline::MatPipeline;
 
 
-PS2MaterialCluster D_00865330;
-PS2MaterialCluster D_00865340;
-PS2MaterialCluster D_00865350;
-PS2MaterialCluster D_00865360;
+PS2MaterialCluster gCarEnvMapPositionCluster;
+PS2MaterialCluster gCarEnvMapTexCoordCluster;
+PS2MaterialCluster gCarEnvMapNormalCluster;
+PS2MaterialCluster gCarEnvMapWeightCluster;
 extern const RwUInt32 vu_005DD5B0[];
 extern const RwUInt32 vu_005DD580[];
 
@@ -274,7 +274,7 @@ struct PS2VU1CodeArray
     const RwUInt32 **programs;
     RwUInt32 numPrograms;
 };
-PS2VU1CodeArray D_006685D0 = { gCarEnvMapVUPrograms, 32 };
+PS2VU1CodeArray gCarEnvMapVU1CodeArray = { gCarEnvMapVUPrograms, 32 };
 
 extern "C" RwBool func_00392658();
 RwBool CarFxInstanceCallBack(RxPS2AllPipeData *pData, void **clusterData, RwUInt32);
@@ -283,10 +283,11 @@ RwBool CarFxInstanceCallBack(RxPS2AllPipeData *pData, void **clusterData, RwUInt
 // invented
 static const PS2DefaultMaterialPipelineDefinition carEnvMapMaterialDefinition = {
     rwID_PDSPLUGIN, 0x53F20089,
-    {{&D_00865330, 6}, {&D_00865340, 7}, {&D_00865350, 8}, {&D_00865360, 9}, {NULL, 10}, {NULL, 10}, {NULL, 10},
+    {{&gCarEnvMapPositionCluster, 6}, {&gCarEnvMapTexCoordCluster, 7}, {&gCarEnvMapNormalCluster, 8},
+     {&gCarEnvMapWeightCluster, 9}, {NULL, 10}, {NULL, 10}, {NULL, 10},
      {NULL, 10}},  // (the last two slots unused: zero)
     {4, 4, 0x30, 0x10, 0xC0},
-    (const RwUInt32 *)&D_006685D0,
+    (const RwUInt32 *)&gCarEnvMapVU1CodeArray,
     {(void (*)())CarFxMeshInstanceTest, (void (*)())func_00392658, (void (*)())CarFxInstanceCallBack,
      (void (*)())CarFxBridgeCallBack, (void (*)())CarFxPostMesh}
 };
@@ -328,17 +329,17 @@ RxPipeline *CreateCarEnvMapMaterialPipeline()
     // The default perspective strip has neither clipping nor fog enabled.
     gCarEnvMapVUPrograms[SKY_TRANSFORM_STRIP] = vu_005DD5B0;
 
-    memcpy(&D_00865330, &D_00601590, sizeof(PS2MaterialCluster));
-    SetPS2MaterialClusterUnpack(D_00865330, VifUnpackCommand(VIF_UNPACK_V4_16), 1);
+    memcpy(&gCarEnvMapPositionCluster, &D_00601590, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(gCarEnvMapPositionCluster, VifUnpackCommand(VIF_UNPACK_V4_16), 1);
 
-    memcpy(&D_00865340, &D_006015A0, sizeof(PS2MaterialCluster));
-    SetPS2MaterialClusterUnpack(D_00865340, VifUnpackCommand(VIF_UNPACK_V2_16), 1);
+    memcpy(&gCarEnvMapTexCoordCluster, &D_006015A0, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(gCarEnvMapTexCoordCluster, VifUnpackCommand(VIF_UNPACK_V2_16), 1);
 
-    memcpy(&D_00865350, &D_006015B0, sizeof(PS2MaterialCluster));
-    SetPS2MaterialClusterUnpack(D_00865350, VifUnpackCommand(VIF_UNPACK_V4_8), 1);
+    memcpy(&gCarEnvMapNormalCluster, &D_006015B0, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(gCarEnvMapNormalCluster, VifUnpackCommand(VIF_UNPACK_V4_8), 1);
 
-    memcpy(&D_00865360, &D_006015C0, sizeof(PS2MaterialCluster));
-    SetPS2MaterialClusterUnpack(D_00865360, VifUnpackCommand(VIF_UNPACK_V4_32), 1);
+    memcpy(&gCarEnvMapWeightCluster, &D_006015C0, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(gCarEnvMapWeightCluster, VifUnpackCommand(VIF_UNPACK_V4_32), 1);
 
     PS2PipelineRegistration registration;
     registration.pDefinition = &carEnvMapMaterialDefinition;

@@ -1,5 +1,5 @@
 ; VU1 code of the plants' (grass) pipeline: CreateGrassMaterialPipeline (PC_PlantsMgr_overlay.cpp) puts vu_005D1F80
-; in every slot of its program table, D_00625AF0, whose first 16 hold vu_005D1F50 to begin with.
+; in every slot of its program table, gGrassVUPrograms, whose first 16 hold vu_005D1F50 to begin with.
 ;
 ; Hand-maintained: first disassembled from the game's bytes by tools/vu-disasm.py (don't rerun it over this file),
 ; then named and commented; `python3 tools/vu-disasm.py --verify` checks that each chain still assembles to the
@@ -21,7 +21,7 @@
 	.equ VU1_CLIP_Y,        1022	; likewise for the height; z: (f+n)/(f-n) (parallel 2/(f-n)), w: near
 
 	; the grass's own, which CGrassRenderer::WriteSetupPacket (PC_GrassRenderer.cpp) uploads ahead of a batch when
-	; there are plant models (func_0048BD10, the pipeline's bridge)
+	; there are plant models (GrassBridgeCallBack, the pipeline's bridge)
 	.equ GRASS_GIF_TAG,     733	; the plants' GIF tag: PRE, PRIM a textured, fogged, blended Gouraud triangle
 					;    strip, 9 registers (ST RGBAQ XYZF2, then ST XYZF2 three times)
 	.equ GRASS_FADE,        734	; x: far / (far - close), y: -1 / (far - close) (the alpha fade over the squared
@@ -67,12 +67,13 @@ empty_end:
 ; vu_005D1F80: the grass: plants scattered over triangles; 584 instruction pairs
 ;
 ; CGrassRenderer::DrawTriPlants sends the plant triangles (PPTriPlant) as an Im3D pool through the grass atomic and
-; material pipelines; func_0048BA10, the instance callback, writes six clusters, so a triangle is six qwords of input:
+; material pipelines; GrassInstanceCallBack, the instance callback, writes six clusters, so a triangle is six qwords of
+; input:
 ;   +0  V1 xyz, w: the wind bend variation
 ;   +1  V2 xyz, w: (model_id * 48) << 11 | the plant count, as an integer
 ;   +2  the colour (rgba, as integers)
 ;   +3  V3 xyz, w: the wind bend scale
-;   +4  the scale x, y and two more (PS2Unknown)
+;   +4  the scale x, y and two more (texture_offset)
 ;   +5  the seed, the scale variations xy and z, w: intensity_var << 11 | intensity
 ; For each triangle the program seeds the random generator (RINIT) with its seed and places its plants at random
 ; points of it (barycentric, from square roots of random numbers), eight at a time, staging each plant's position,

@@ -13,9 +13,9 @@ dlabel D_00629330
     /* 5294BC 0062933C 00000000 */ .word 0x00000000
 enddlabel D_00629330
 
-nonmatching D_00629340
+nonmatching gBuildingDNEnvMapVUPrograms
 
-dlabel D_00629340
+dlabel gBuildingDNEnvMapVUPrograms
     /* 5294C0 00629340 20815D00 */ .word vu_005D8120
     /* 5294C4 00629344 20815D00 */ .word vu_005D8120
     /* 5294C8 00629348 20815D00 */ .word vu_005D8120
@@ -48,4 +48,4 @@ dlabel D_00629340
     /* 529534 006293B4 00000000 */ .word 0x00000000
     /* 529538 006293B8 00000000 */ .word 0x00000000
     /* 52953C 006293BC 00000000 */ .word 0x00000000
-enddlabel D_00629340
+enddlabel gBuildingDNEnvMapVUPrograms

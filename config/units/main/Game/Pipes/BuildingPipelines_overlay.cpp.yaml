@@ -1,39 +1,39 @@
 src: src/Game/Pipes/BuildingPipelines_overlay.cpp
 matched:
-- D_00626130
-- D_00626390
-- D_0064A2B0
-- D_0064A350
-- D_0066A5F8
-- D_0066A600
-- D_0066A608
-- D_0066A610
-- D_0066A618
-- D_0066A620
-- D_008566B0
-- D_008566C0
-- D_008566D0
-- D_00857C80
-- D_00857C90
-- D_00857CA0
-- D_0086BDC0
-- D_0086BDD0
-- D_0086BDE0
-- D_0086BDF0
-- D_0086BE40
-- D_0086BE50
-- D_0086BE60
-- D_0086BE70
-- D_0088D070
-- D_0088D080
-- D_0088D090
-- D_0088D0A0
-- D_0088D0B0
-- D_0088D0C0
+- gBuildingVUPrograms
+- gBuildingDNVUPrograms
+- gBuildingDNUVAVUPrograms
+- gBuildingUVAVUPrograms
+- gBuildingVU1CodeArray
+- gBuildingDNVU1CodeArray
+- gBuildingEnvMapVU1CodeArray
+- gBuildingDNEnvMapVU1CodeArray
+- gBuildingUVAVU1CodeArray
+- gBuildingDNUVAVU1CodeArray
+- gBuildingPositionCluster
+- gBuildingTexCoordCluster
+- gBuildingColourCluster
+- gBuildingDNPositionCluster
+- gBuildingDNTexCoordCluster
+- gBuildingDNColourCluster
+- gBuildingDNEnvMapPositionCluster
+- gBuildingDNEnvMapTexCoordCluster
+- gBuildingDNEnvMapColourCluster
+- gBuildingDNEnvMapNormalCluster
+- gBuildingEnvMapPositionCluster
+- gBuildingEnvMapTexCoordCluster
+- gBuildingEnvMapColourCluster
+- gBuildingEnvMapNormalCluster
+- gBuildingDNUVAPositionCluster
+- gBuildingDNUVATexCoordCluster
+- gBuildingDNUVAColourCluster
+- gBuildingUVAPositionCluster
+- gBuildingUVATexCoordCluster
+- gBuildingUVAColourCluster
 constants:
   CreatePipe__23CCustomBuildingPipelineFv+0x38: 0x0066CC64
   CreatePipe__25CCustomBuildingDNPipelineFv+0x38: 0x0066CC68
-  func_0089EC50+0x38: 0x0066CC6C
-  func_0089EF70+0x38: 0x0066CC70
-  func_0089F1C0+0x38: 0x0066CC74
-  func_0089F410+0x38: 0x0066CC78
+  CreateBuildingEnvMapPipeline+0x38: 0x0066CC6C
+  CreateBuildingDNEnvMapPipeline+0x38: 0x0066CC70
+  CreateBuildingUVAPipeline+0x38: 0x0066CC74
+  CreateBuildingDNUVAPipeline+0x38: 0x0066CC78

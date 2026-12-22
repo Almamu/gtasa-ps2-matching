@@ -509,7 +509,7 @@ RotateVecAboutVec__FP5RwV3dP5RwV3dP5RwV3df = 0x003CA4D0; // type:func
 
 // a table of vu_005D8120 pointers after CPopulation::RequestAmbientPeds' TRICAS model IDs (0x626110, 8 words), which
 // then fill their asm file
-D_00626130 = 0x00626130;
+gBuildingVUPrograms = 0x00626130;
 
 // The per-frame update calls the skidmark state and fade timer update at 0x002434DC.
 Update__10CSkidmarksFv = 0x002D0050; // type:func
@@ -854,7 +854,7 @@ InSector__13CQuadTreeNodeFRC5CRecti = 0x004DAA70; // type:func
 D_0062638C = 0x0062638C;
 // the vu_ table itself (BuildingPipelines_overlay.cpp's day/night material pipeline's: its VU code block at 0x66A600
 // points here)
-D_00626390 = 0x00626390;
+gBuildingDNVUPrograms = 0x00626390;
 // byte-identical to ours, but too short (4 instructions) or too plain to find at an unnamed address
 Shutdown__8CPedTypeFv = 0x0019FD30;
 // The radar trace element constructor and the renderer initialization stub.
@@ -2182,9 +2182,9 @@ D_0064A400 = 0x0064A400;
 D_006276F0 = 0x006276F0;
 // CarFXRenderer.cpp's car environment-map VU program table
 gCarEnvMapVUPrograms = 0x006275C0; // size:0x80 (invented name)
-// BuildingEnvMapPipelinePS2.cpp's day/night VU program table, and the libpad version string after its
-// "CVBuildingEnvMapPipe"
-gBuildingDNEnvMapVUPrograms = 0x006293E0; // size:0x80 (invented name)
+// BuildingEnvMapPipelinePS2.cpp's environment-map VU program table (the pipeline that isn't day/night's), and the
+// libpad version string after its "CVBuildingEnvMapPipe"
+gBuildingEnvMapVUPrograms = 0x006293E0; // size:0x80 (invented name)
 D_00629478 = 0x00629478;
 // what follows PostEffects.cpp's FX_SPEED_VARS (it ends at 0x627760): the libcdvd version string, after the padding to
 // its alignment
@@ -2212,7 +2212,7 @@ gPDSSkinAtomicPipeDefinition = 0x00604D58; // size:0x14 (invented name)
 // what follows the alternate textured triangles' material (SpritePipelinePS2.cpp's, 0x64B5A0): zeros no code reaches
 D_0064B5C0 = 0x0064B5C0;
 // CarFXRenderer.cpp's VU code block for gCarEnvMapVUPrograms (its material pipeline definition gives it)
-D_006685D0 = 0x006685D0;
+gCarEnvMapVU1CodeArray = 0x006685D0;
 // DefaultPipelines_overlay.cpp's skinned atomic pipeline (DefaultPipelinePS2.cpp has it, after gDefaultAtomicPipeline)
 gDefaultSkinAtomicPipeline = 0x0066C42C; // (invented name)
 

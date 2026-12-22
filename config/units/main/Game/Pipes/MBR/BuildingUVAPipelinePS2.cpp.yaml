@@ -12,10 +12,10 @@ matched:
 - BuildingUVAMaterialSetPipeline__FP10RpMaterial
 - BuildingUVAPostMesh__FP16RxPS2AllPipeData
 - BuildingUVAtomicPipelineSetup__FP16rwPS2AllPipeDataPP11RwMatrixTag
-- D_0066CB40
-- D_0066CB44
-- D_0066CB48
-- D_0066CB4C
+- gBuildingDNUVAMatPipeline
+- gBuildingDNUVAObjPipeline
+- gBuildingUVAMatPipeline
+- gBuildingUVAObjPipeline
 constants:
   BuildingDNUVAInstance__FP16RxPS2AllPipeData+0x4: 0x0064A330
   BuildingUVAInstance__FP16RxPS2AllPipeData+0x4: 0x0064A3D0

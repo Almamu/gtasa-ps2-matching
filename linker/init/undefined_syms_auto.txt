@@ -1,9 +1,9 @@
-D_00626390 = 0x626390;
-D_006273F0 = 0x6273F0;
-D_00629340 = 0x629340;
-gBuildingDNEnvMapVUPrograms = 0x6293E0;
-D_0064A2B0 = 0x64A2B0;
-D_0064A350 = 0x64A350;
+gBuildingDNVUPrograms = 0x626390;
+gVehicleEnvMapVUPrograms = 0x6273F0;
+gBuildingDNEnvMapVUPrograms = 0x629340;
+gBuildingEnvMapVUPrograms = 0x6293E0;
+gBuildingDNUVAVUPrograms = 0x64A2B0;
+gBuildingUVAVUPrograms = 0x64A350;
 m_colourLeftUOffset__12CPostEffects = 0x6686A8;
 m_colourRightUOffset__12CPostEffects = 0x6686AC;
 m_colourTopVOffset__12CPostEffects = 0x6686B0;

@@ -57,13 +57,13 @@ struct RxPS2AllPipeData
 };
 
 extern "C" RwBool func_00393E18(RxPS2AllPipeData *pData);
-extern "C" void func_005090C0(RxPS2AllPipeData *pData, const RwChar *pPipelineName);
+extern "C" void DebugPipelineMeshInstance(RxPS2AllPipeData *pData, const RwChar *pPipelineName);
 
 // the UV-animated pipelines BuildingPipelines_overlay.cpp creates: each material pipeline with its atomic one after it
-RxPipeline *D_0066CB40;
-RxPipeline *D_0066CB44;
-RxPipeline *D_0066CB48;
-RxPipeline *D_0066CB4C;
+RxPipeline *gBuildingDNUVAMatPipeline;
+RxPipeline *gBuildingDNUVAObjPipeline;
+RxPipeline *gBuildingUVAMatPipeline;
+RxPipeline *gBuildingUVAObjPipeline;
 
 // The callback and material setup names in this file are invented.
 // The day/night UV pipeline registers these callbacks at 0x8A3350, 0x8A3358 and 0x8A3360.
@@ -74,7 +74,7 @@ RwBool BuildingDNUVAInstanceTest(RxPS2AllPipeData *pData)
 
 RwBool BuildingDNUVAInstance(RxPS2AllPipeData *pData)
 {
-    func_005090C0(pData, "CVBuildingDNUVAPipe");
+    DebugPipelineMeshInstance(pData, "CVBuildingDNUVAPipe");
     return FALSE;
 }
 
@@ -87,9 +87,9 @@ RwBool BuildingDNUVAPostMesh(RxPS2AllPipeData *)
 // (0x4BFDF8). The pipeline identifies itself as CVBuildingUVAPipe (0x58AEC0).
 RpMaterial *BuildingUVAMaterialSetPipeline(RpMaterial *pMaterial)
 {
-    if (pMaterial && D_0066CB48)
+    if (pMaterial && gBuildingUVAMatPipeline)
     {
-        pMaterial->pipeline = D_0066CB48;
+        pMaterial->pipeline = gBuildingUVAMatPipeline;
         return pMaterial;
     }
 
@@ -104,7 +104,7 @@ RwBool BuildingUVAInstanceTest(RxPS2AllPipeData *pData)
 
 RwBool BuildingUVAInstance(RxPS2AllPipeData *pData)
 {
-    func_005090C0(pData, "CVBuildingUVAPipe");
+    DebugPipelineMeshInstance(pData, "CVBuildingUVAPipe");
     return FALSE;
 }
 
@@ -116,9 +116,9 @@ RwBool BuildingUVAPostMesh(RxPS2AllPipeData *)
 // This material setup is used for UV animation with extra vertex colours (0x4BFDE4).
 RpMaterial *BuildingDNUVAMaterialSetPipeline(RpMaterial *pMaterial)
 {
-    if (pMaterial && D_0066CB40)
+    if (pMaterial && gBuildingDNUVAMatPipeline)
     {
-        pMaterial->pipeline = D_0066CB40;
+        pMaterial->pipeline = gBuildingDNUVAMatPipeline;
         return pMaterial;
     }
 

@@ -12,9 +12,9 @@ dlabel D_0064A344
     /* 54A4CC 0064A34C 00000000 */ .word 0x00000000
 enddlabel D_0064A344
 
-nonmatching D_0064A350
+nonmatching gBuildingUVAVUPrograms
 
-dlabel D_0064A350
+dlabel gBuildingUVAVUPrograms
     /* 54A4D0 0064A350 20815D00 */ .word vu_005D8120
     /* 54A4D4 0064A354 20815D00 */ .word vu_005D8120
     /* 54A4D8 0064A358 20815D00 */ .word vu_005D8120
@@ -47,4 +47,4 @@ dlabel D_0064A350
     /* 54A544 0064A3C4 00000000 */ .word 0x00000000
     /* 54A548 0064A3C8 00000000 */ .word 0x00000000
     /* 54A54C 0064A3CC 00000000 */ .word 0x00000000
-enddlabel D_0064A350
+enddlabel gBuildingUVAVUPrograms

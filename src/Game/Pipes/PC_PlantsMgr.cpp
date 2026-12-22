@@ -285,7 +285,7 @@ void CPlantMgr::Render()
                         plant.num_plants = (pLocTri->m_nMaxNumPlants[n] + 8) & ~7;
                         plant.scale.x = pSurfProp->m_PlantData[n].m_fScaleXY;
                         plant.scale.y = pSurfProp->m_PlantData[n].m_fScaleZ;
-                        plant.PS2Unknown = pSurfProp->m_PlantData[n].m_textureOffset;
+                        plant.texture_offset = pSurfProp->m_PlantData[n].m_textureOffset;
                         plant.color = pSurfProp->m_PlantData[n].m_rgbaColor;
 
                         uint8 light = 255.0f * CColTriangle::CalculateLighting(pLocTri->m_nLighting, 0.5f);

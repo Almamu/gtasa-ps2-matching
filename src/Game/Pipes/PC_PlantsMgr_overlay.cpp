@@ -195,25 +195,25 @@ extern "C" void func_00395AE0(RxPipelineNode *, RwUInt32);
 extern "C" void func_00395B10(RxPipelineNode *, const RwUInt32 **, RwUInt32);
 extern "C" void func_00395B90(RxPipelineNode *, RwUInt32, void *);
 extern "C" RwBool func_00394E38(void *);
-extern "C" RwBool func_0048BA10(void *, void **);
-extern "C" RwBool func_0048BD10(void *);
+extern "C" RwBool GrassInstanceCallBack(void *, void **);
+extern "C" RwBool GrassBridgeCallBack(void *);
 
 extern const PS2MaterialCluster D_00601540;
 extern const PS2MaterialCluster D_00601560;
 extern const PS2MaterialCluster D_00601570;
-PS2MaterialCluster D_00846B20;
-PS2MaterialCluster D_00846B30;
-PS2MaterialCluster D_00846B40;
-PS2MaterialCluster D_00846B50;
-PS2MaterialCluster D_00846B60;
-PS2MaterialCluster D_00846B70;
+PS2MaterialCluster gGrassVertex1Cluster;
+PS2MaterialCluster gGrassVertex2Cluster;
+PS2MaterialCluster gGrassVertex3Cluster;
+PS2MaterialCluster gGrassColourCluster;
+PS2MaterialCluster gGrassScaleCluster;
+PS2MaterialCluster gGrassSeedCluster;
 
 extern const RwUInt32 vu_005D1F80[];
 extern const RwUInt32 vu_005D1F50[];
 
 // the material pipeline's VU program table (32 slots, the first 16 the default program to begin with), in main's
 // .data: the function below sets the programs it draws with
-const RwUInt32 *D_00625AF0[32] = {
+const RwUInt32 *gGrassVUPrograms[32] = {
     vu_005D1F50, vu_005D1F50, vu_005D1F50, vu_005D1F50, vu_005D1F50, vu_005D1F50, vu_005D1F50, vu_005D1F50,
     vu_005D1F50, vu_005D1F50, vu_005D1F50, vu_005D1F50, vu_005D1F50, vu_005D1F50, vu_005D1F50, vu_005D1F50
 };
@@ -242,37 +242,37 @@ RxPipeline *CreateGrassMaterialPipeline()  // 0x0089CB00, name invented
 
         RxLockedPipeAddFragment(pLocked, NULL, pDefinition, NULL);
         pNode = RxPipelineFindNodeByName(pLocked, pDefinition->name, NULL, NULL);
-        memcpy(&D_00846B20, &D_00601540, sizeof(PS2MaterialCluster));
-        SetGrassVertexClusterFlags(D_00846B20);
-        memcpy(&D_00846B30, &D_00601560, sizeof(PS2MaterialCluster));
-        SetGrassVertexClusterFlags(D_00846B30);
-        memcpy(&D_00846B50, &D_00601570, sizeof(PS2MaterialCluster));
-        SetGrassVertexClusterFlags(D_00846B50);
-        memcpy(&D_00846B40, &D_00601590, sizeof(PS2MaterialCluster));
-        SetPS2MaterialClusterUnpack(D_00846B40, VifUnpackCommand(VIF_UNPACK_V4_32));
-        memcpy(&D_00846B60, &D_006015A0, sizeof(PS2MaterialCluster));
-        SetPS2MaterialClusterUnpack(D_00846B60, VifUnpackCommand(VIF_UNPACK_V4_32));
-        memcpy(&D_00846B70, &D_006015B0, sizeof(PS2MaterialCluster));
-        SetPS2MaterialClusterUnpack(D_00846B70, VifUnpackCommand(VIF_UNPACK_V4_32));
+        memcpy(&gGrassVertex1Cluster, &D_00601540, sizeof(PS2MaterialCluster));
+        SetGrassVertexClusterFlags(gGrassVertex1Cluster);
+        memcpy(&gGrassVertex2Cluster, &D_00601560, sizeof(PS2MaterialCluster));
+        SetGrassVertexClusterFlags(gGrassVertex2Cluster);
+        memcpy(&gGrassColourCluster, &D_00601570, sizeof(PS2MaterialCluster));
+        SetGrassVertexClusterFlags(gGrassColourCluster);
+        memcpy(&gGrassVertex3Cluster, &D_00601590, sizeof(PS2MaterialCluster));
+        SetPS2MaterialClusterUnpack(gGrassVertex3Cluster, VifUnpackCommand(VIF_UNPACK_V4_32));
+        memcpy(&gGrassScaleCluster, &D_006015A0, sizeof(PS2MaterialCluster));
+        SetPS2MaterialClusterUnpack(gGrassScaleCluster, VifUnpackCommand(VIF_UNPACK_V4_32));
+        memcpy(&gGrassSeedCluster, &D_006015B0, sizeof(PS2MaterialCluster));
+        SetPS2MaterialClusterUnpack(gGrassSeedCluster, VifUnpackCommand(VIF_UNPACK_V4_32));
 
-        func_003954D8(pNode, &D_00846B20, 1);
-        func_003954D8(pNode, &D_00846B30, 3);
-        func_003954D8(pNode, &D_00846B50, 4);
-        func_003954D8(pNode, &D_00846B40, 6);
-        func_003954D8(pNode, &D_00846B60, 7);
-        func_003954D8(pNode, &D_00846B70, 8);
+        func_003954D8(pNode, &gGrassVertex1Cluster, 1);
+        func_003954D8(pNode, &gGrassVertex2Cluster, 3);
+        func_003954D8(pNode, &gGrassColourCluster, 4);
+        func_003954D8(pNode, &gGrassVertex3Cluster, 6);
+        func_003954D8(pNode, &gGrassScaleCluster, 7);
+        func_003954D8(pNode, &gGrassSeedCluster, 8);
         func_00395768(pNode, 6, 12, 4);
 
         pPipeline = RxLockedPipeUnlock(pLocked);
         pNode = RxPipelineFindNodeByName(pPipeline, pDefinition->name, NULL, NULL);
         func_00395AE0(pNode, 72);
         for (int32 i = 0; i < 32; i++)
-            D_00625AF0[i] = vu_005D1F80;
-        func_00395B10(pNode, D_00625AF0, 32);
+            gGrassVUPrograms[i] = vu_005D1F80;
+        func_00395B10(pNode, gGrassVUPrograms, 32);
         func_00395B90(pNode, 1, NULL);
         func_00395B90(pNode, 2, reinterpret_cast<void *>(func_00394E38));
-        func_00395B90(pNode, 3, reinterpret_cast<void *>(func_0048BA10));
-        func_00395B90(pNode, 4, reinterpret_cast<void *>(func_0048BD10));
+        func_00395B90(pNode, 3, reinterpret_cast<void *>(GrassInstanceCallBack));
+        func_00395B90(pNode, 4, reinterpret_cast<void *>(GrassBridgeCallBack));
     }
     return pPipeline;
 }

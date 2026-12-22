@@ -48,10 +48,10 @@ struct EnvMapCameraData
 static EnvMapCameraData envMapCamera;  // 0x008646E0, inferred name
 static RwMatrix invEnvMapMatrix1;  // 0x864730: the two frames' LTMs, inverted
 static RwMatrix invEnvMapMatrix2;  // 0x864770
-// the frames CCustomBuildingPipeline::CreatePipe (init overlay) makes: one turned by 33, -33 and 66 degrees, one
-// identity (0x66C760, 0x66C770; real names unknown)
-extern RwFrame *D_0066C760;
-extern RwFrame *D_0066C770;
+// the frames CreateVehicleEnvMapPipeline (init overlay) makes: one turned by 33, -33 and 66 degrees, one identity
+// (0x66C760, 0x66C770; names invented)
+extern RwFrame *gEnvMapFrame1;
+extern RwFrame *gEnvMapFrame2;
 
 void CCustomCarEnvMapPipeline::PreRenderUpdate()
 {
@@ -62,8 +62,8 @@ void CCustomCarEnvMapPipeline::PreRenderUpdate()
     RwV3dTransformVector(direction, &at, &envMapCamera.inverseMatrix);
     RwV3dNormalize(direction, direction);
 
-    RwMatrixInvert(&invEnvMapMatrix1, RwFrameGetLTM(D_0066C760));
-    RwMatrixInvert(&invEnvMapMatrix2, RwFrameGetLTM(D_0066C770));
+    RwMatrixInvert(&invEnvMapMatrix1, RwFrameGetLTM(gEnvMapFrame1));
+    RwMatrixInvert(&invEnvMapMatrix2, RwFrameGetLTM(gEnvMapFrame2));
 }
 
 static RwFrame *cachedEnvMapFrame;
@@ -475,8 +475,8 @@ float CCustomCarEnvMapPipeline::GetFxSpecSpecularity(RpMaterial *pMaterial)
     return pData->fSpecularity;
 }
 
-extern RxPipeline *D_0066C74C;
-extern RxPipeline *D_0066C750;
+extern RxPipeline *gVehicleEnvMapMatPipeline;
+extern RxPipeline *gVehicleEnvMapUV2MatPipeline;
 
 static inline RwTexture *GetEnvironmentTexture(CustomEnvMapPipeMaterialData *envData)
 {
@@ -519,16 +519,16 @@ RpMaterial *SetVehicleEnvMapMaterialPipeline(RpMaterial *material)
     if (!passes)
         return NULL;
 
-    if (material && D_0066C74C && D_0066C750)
+    if (material && gVehicleEnvMapMatPipeline && gVehicleEnvMapUV2MatPipeline)
     {
         if (passes & CARFX_ENVMAP2_PASS_BIT)
         {
-            material->pipeline = D_0066C750;
+            material->pipeline = gVehicleEnvMapUV2MatPipeline;
             return material;
         }
         else
         {
-            material->pipeline = D_0066C74C;
+            material->pipeline = gVehicleEnvMapMatPipeline;
             return material;
         }
     }

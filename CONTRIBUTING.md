@@ -318,7 +318,7 @@ moves a number:
 - **The operand needing more registers is generated first**, so moving part of an expression into a local reorders
   it: in `g = (g & ~0xFFFF) | ((a | b | c) & 0xFFFF);` the right side is worked out first and g's load and the mask
   come after it; with `t = a | b | c;` ahead and `(t & 0xFFFF)` on the right, the left side is (PC_GrassRenderer.cpp's
-  func_0048BD10, as PS2WaterSetup.cpp's alphaTest).
+  GrassBridgeCallBack, as PS2WaterSetup.cpp's alphaTest).
   The same goes for constants: in `x = (a - b) * 0.5f + 1.0f;` (parsed `1.0f + 0.5f * (a - b)`) the product needs
   more registers than 1.0f, so 0.5f is materialised (numbered) first; with the difference in a variable (`x = a - b;
   x = x * 0.5f + 1.0f;`) the product needs no more than the constant, the sum's operands go left to right and 1.0f

@@ -9,8 +9,8 @@ matched:
 - SetPlantWindBending__Ff
 - WriteSetupPacket__14CGrassRendererFPC12PS2GrassMesh
 - __sinit_PC_GrassRenderer.cpp
-- func_0048BA10
-- func_0048BD10
+- GrassInstanceCallBack
+- GrassBridgeCallBack
 - gGrassAtomicPipeline
 - gGrassIdentityMatrix
 - gGrassMaterialPipeline

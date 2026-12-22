@@ -786,9 +786,9 @@ dlabel D_0064968C
     /* 54A42C 0064A2AC 28000000 */ .float 5.605193857e-44
 enddlabel D_0064968C
 
-nonmatching D_0064A2B0
+nonmatching gBuildingDNUVAVUPrograms
 
-dlabel D_0064A2B0
+dlabel gBuildingDNUVAVUPrograms
     /* 54A430 0064A2B0 20815D00 */ .word vu_005D8120
     /* 54A434 0064A2B4 20815D00 */ .word vu_005D8120
     /* 54A438 0064A2B8 20815D00 */ .word vu_005D8120
@@ -821,4 +821,4 @@ dlabel D_0064A2B0
     /* 54A4A4 0064A324 00000000 */ .word 0x00000000
     /* 54A4A8 0064A328 00000000 */ .word 0x00000000
     /* 54A4AC 0064A32C 00000000 */ .word 0x00000000
-enddlabel D_0064A2B0
+enddlabel gBuildingDNUVAVUPrograms

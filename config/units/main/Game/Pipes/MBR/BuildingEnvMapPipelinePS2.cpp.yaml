@@ -11,19 +11,19 @@ matched:
 - BuildingEnvMapInstanceTest__FP16RxPS2AllPipeData
 - BuildingEnvMapInstance__FP16RxPS2AllPipeData
 - BuildingEnvMapPostMesh__FP16RxPS2AllPipeData
-- D_00668830
-- D_00668834
-- D_0066C900
-- D_0066C904
-- D_0066C91C
-- D_0066C920
+- gBuildingDNEnvMapIntensity
+- gBuildingEnvMapIntensity
+- gBuildingDNEnvMapMatPipeline
+- gBuildingDNEnvMapObjPipeline
+- gBuildingEnvMapMatPipeline
+- gBuildingEnvMapObjPipeline
 - GetBuildingDNEnvMapTexture__FP10RpMaterial
 - GetBuildingDNEnvMapViewMatrix__FPC26BuildingPipelineObjectDataP7RwFrameP11RwMatrixTag
 - GetBuildingEnvMapTexture__FP10RpMaterial
 - GetBuildingEnvMapViewMatrix__FPC26BuildingPipelineObjectDataP7RwFrameP11RwMatrixTag
 - SetBuildingDNEnvMapTexture__FP10RpMaterialP9RwTexture
 - SetBuildingEnvMapTexture__FP10RpMaterialP9RwTexture
-- gBuildingDNEnvMapVUPrograms
+- gBuildingEnvMapVUPrograms
 constants:
   BuildingDNEnvMapInstance__FP16RxPS2AllPipeData+0x4: 0x006293C0
   BuildingEnvMapInstance__FP16RxPS2AllPipeData+0x4: 0x00629460

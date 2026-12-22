@@ -22,21 +22,21 @@ RxPipeline *CVehiclePipelinePS2::MatPipeline;
 static const RwUInt32 VEHICLE_PDS_PIPELINE_ID = 0x53F20084;
 static const RwUInt32 PS2_ATOMIC_PIPELINE_DEFINITION = 2;
 
-PS2MaterialCluster D_00864640;
-PS2MaterialCluster D_00864650;
-PS2MaterialCluster D_00864660;
-PS2MaterialCluster D_00864670;
+PS2MaterialCluster gVehiclePositionCluster;
+PS2MaterialCluster gVehicleTexCoordCluster;
+PS2MaterialCluster gVehicleColourCluster;
+PS2MaterialCluster gVehicleNormalCluster;
 extern const RwUInt32 vu_005DA980[];
 extern const RwUInt32 vu_005DA950[];
 // the material pipeline's VU program table (32 slots, the first 16 the default program to begin with), in main's
 // .data: CreateVehicleMaterialPipeline sets the programs it draws with
-const RwUInt32 *D_00627320[32] = {
+const RwUInt32 *gVehicleVUPrograms[32] = {
     vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950,
     vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950
 };
 // the VU programs' tables and their counts, in main's small data (0x66A5F0, 0x66A5E8)
-extern RwUInt32 D_0066A5F0[];
-extern RwUInt32 D_0066A5E8[];
+extern RwUInt32 gVehicleVU1CodeArray[];
+extern RwUInt32 gVehicleEnvMapVU1CodeArray[];
 
 static const RwUInt32 VEHICLE_MATERIAL_PIPELINE_ID = 0x53F20085;
 static const RwUInt32 PS2_MATERIAL_PIPELINE_DEFINITION = 1;
@@ -56,29 +56,29 @@ typedef void (*PS2MaterialPipelineCallBack)();
 
 RxPipeline *CreateVehicleMaterialPipeline()
 {
-    D_00627320[0] = vu_005DA980;
-    D_00627320[1] = vu_005DA980;
-    D_00627320[2] = vu_005DA980;
+    gVehicleVUPrograms[0] = vu_005DA980;
+    gVehicleVUPrograms[1] = vu_005DA980;
+    gVehicleVUPrograms[2] = vu_005DA980;
 
-    memcpy(&D_00864640, &D_00601590, sizeof(PS2MaterialCluster));
-    SetPS2MaterialClusterUnpack(D_00864640, VifUnpackCommand(VIF_UNPACK_V4_16), 1);
+    memcpy(&gVehiclePositionCluster, &D_00601590, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(gVehiclePositionCluster, VifUnpackCommand(VIF_UNPACK_V4_16), 1);
 
-    memcpy(&D_00864650, &D_006015A0, sizeof(PS2MaterialCluster));
-    SetPS2MaterialClusterUnpack(D_00864650, VifUnpackCommand(VIF_UNPACK_V2_16), 1);
+    memcpy(&gVehicleTexCoordCluster, &D_006015A0, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(gVehicleTexCoordCluster, VifUnpackCommand(VIF_UNPACK_V2_16), 1);
 
-    memcpy(&D_00864660, &D_006015B0, sizeof(PS2MaterialCluster));
-    SetPS2MaterialClusterUnpack(D_00864660, VifUnpackCommand(VIF_UNPACK_V4_8, VIF_UNPACK_UNSIGNED), 16);
+    memcpy(&gVehicleColourCluster, &D_006015B0, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(gVehicleColourCluster, VifUnpackCommand(VIF_UNPACK_V4_8, VIF_UNPACK_UNSIGNED), 16);
 
-    memcpy(&D_00864670, &D_006015C0, sizeof(PS2MaterialCluster));
-    SetPS2MaterialClusterUnpack(D_00864670, VifUnpackCommand(VIF_UNPACK_V4_8), 1);
+    memcpy(&gVehicleNormalCluster, &D_006015C0, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(gVehicleNormalCluster, VifUnpackCommand(VIF_UNPACK_V4_8), 1);
 
     // (0x8A2EC0)
     static const PS2DefaultMaterialPipelineDefinition definition = {
         rwID_PDSPLUGIN, VEHICLE_MATERIAL_PIPELINE_ID,
-        {{&D_00864640, 6}, {&D_00864650, 7}, {&D_00864660, 8}, {&D_00864670, 9}, {NULL, 10}, {NULL, 10}, {NULL, 10},
-         {NULL, 10}, {NULL, 0}, {NULL, 0}},
+        {{&gVehiclePositionCluster, 6}, {&gVehicleTexCoordCluster, 7}, {&gVehicleColourCluster, 8},
+         {&gVehicleNormalCluster, 9}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 0}, {NULL, 0}},
         {4, 4, 0x45, 0x17, 0x114},
-        D_0066A5F0,
+        gVehicleVU1CodeArray,
         {(PS2MaterialPipelineCallBack)VehicleMeshInstanceTest, (PS2MaterialPipelineCallBack)func_00392658,
          (PS2MaterialPipelineCallBack)VehicleMeshInstance, (PS2MaterialPipelineCallBack)CVehiclePipelinePS2::BridgeCallBack,
          (PS2MaterialPipelineCallBack)VehiclePostMesh}
@@ -126,29 +126,31 @@ RwBool CVehiclePipelinePS2::CreatePipe()
     return TRUE;
 }
 
-extern RxPipeline *D_0066C74C;
-extern RxPipeline *D_0066C750;
-extern RxPipeline *D_0066C754;
-extern RwFrame *D_0066C760;
-extern RwFrame *D_0066C770;
-PS2MaterialCluster D_00864680;
-PS2MaterialCluster D_00864690;
-PS2MaterialCluster D_008646A0;
-PS2MaterialCluster D_008646B0;
-PS2MaterialCluster D_008646C0;
+// the environment-map pipelines CreateVehicleEnvMapPipeline makes (CustomCarEnvMapPipeline.cpp's material setup sets
+// the material ones), and the two frames whose inverted LTMs CCustomCarEnvMapPipeline::PreRenderUpdate keeps
+RxPipeline *gVehicleEnvMapMatPipeline;
+RxPipeline *gVehicleEnvMapUV2MatPipeline;
+RxPipeline *gVehicleEnvMapObjPipeline;
+RwFrame *gEnvMapFrame1;
+RwFrame *gEnvMapFrame2;
+PS2MaterialCluster gVehicleEnvMapPositionCluster;
+PS2MaterialCluster gVehicleEnvMapTexCoordCluster;
+PS2MaterialCluster gVehicleEnvMapTexCoord2Cluster;
+PS2MaterialCluster gVehicleEnvMapColourCluster;
+PS2MaterialCluster gVehicleEnvMapNormalCluster;
 extern const RwUInt32 vu_005CE630[];
 extern const RwUInt32 vu_005DA950[];
 
 // the material pipeline's VU program table (32 slots, the first 16 the default program to begin with), in main's
 // .data: the function below sets the programs it draws with
-const RwUInt32 *D_006273F0[32] = {
+const RwUInt32 *gVehicleEnvMapVUPrograms[32] = {
     vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950,
     vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950
 };
 
 // each table and its number of slots, as the pipeline definitions take them (main's small data)
-RwUInt32 D_0066A5E8[2] = { (RwUInt32)D_006273F0, 32 };
-RwUInt32 D_0066A5F0[2] = { (RwUInt32)D_00627320, 32 };
+RwUInt32 gVehicleEnvMapVU1CodeArray[2] = { (RwUInt32)gVehicleEnvMapVUPrograms, 32 };
+RwUInt32 gVehicleVU1CodeArray[2] = { (RwUInt32)gVehicleVUPrograms, 32 };
 
 static const RwUInt32 VEHICLE_ENV_MAP_MATERIAL_ID = 0x53F20087;
 static const RwUInt32 VEHICLE_SPECULAR_MATERIAL_ID = 0x53F2008B;
@@ -156,45 +158,46 @@ static const RwUInt32 VEHICLE_SPECULAR_MATERIAL_ID = 0x53F2008B;
 RxPipeline *CreateVehicleEnvMapMaterialPipelines(RxPipeline **pMaterial, RxPipeline **pSpecularMaterial)
 {
     // TODO(#672) Recover the original VU program table initializer.
-    D_006273F0[4] = vu_005CE630;
-    D_006273F0[5] = vu_005CE630;
-    D_006273F0[0] = vu_005CE630;
-    D_006273F0[1] = vu_005CE630;
-    D_006273F0[6] = vu_005CE630;
-    D_006273F0[7] = vu_005CE630;
-    D_006273F0[2] = vu_005CE630;
-    D_006273F0[3] = vu_005CE630;
-    D_006273F0[12] = vu_005CE630;
-    D_006273F0[13] = vu_005CE630;
-    D_006273F0[8] = vu_005CE630;
-    D_006273F0[9] = vu_005CE630;
-    D_006273F0[14] = vu_005CE630;
-    D_006273F0[15] = vu_005CE630;
-    D_006273F0[10] = vu_005CE630;
-    D_006273F0[11] = vu_005CE630;
+    gVehicleEnvMapVUPrograms[4] = vu_005CE630;
+    gVehicleEnvMapVUPrograms[5] = vu_005CE630;
+    gVehicleEnvMapVUPrograms[0] = vu_005CE630;
+    gVehicleEnvMapVUPrograms[1] = vu_005CE630;
+    gVehicleEnvMapVUPrograms[6] = vu_005CE630;
+    gVehicleEnvMapVUPrograms[7] = vu_005CE630;
+    gVehicleEnvMapVUPrograms[2] = vu_005CE630;
+    gVehicleEnvMapVUPrograms[3] = vu_005CE630;
+    gVehicleEnvMapVUPrograms[12] = vu_005CE630;
+    gVehicleEnvMapVUPrograms[13] = vu_005CE630;
+    gVehicleEnvMapVUPrograms[8] = vu_005CE630;
+    gVehicleEnvMapVUPrograms[9] = vu_005CE630;
+    gVehicleEnvMapVUPrograms[14] = vu_005CE630;
+    gVehicleEnvMapVUPrograms[15] = vu_005CE630;
+    gVehicleEnvMapVUPrograms[10] = vu_005CE630;
+    gVehicleEnvMapVUPrograms[11] = vu_005CE630;
 
-    memcpy(&D_00864680, &D_00601590, sizeof(PS2MaterialCluster));
-    SetPS2MaterialClusterUnpack(D_00864680, VifUnpackCommand(VIF_UNPACK_V4_16));
+    memcpy(&gVehicleEnvMapPositionCluster, &D_00601590, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(gVehicleEnvMapPositionCluster, VifUnpackCommand(VIF_UNPACK_V4_16));
 
-    memcpy(&D_00864690, &D_006015A0, sizeof(PS2MaterialCluster));
-    SetPS2MaterialClusterUnpack(D_00864690, VifUnpackCommand(VIF_UNPACK_V2_16));
+    memcpy(&gVehicleEnvMapTexCoordCluster, &D_006015A0, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(gVehicleEnvMapTexCoordCluster, VifUnpackCommand(VIF_UNPACK_V2_16));
 
-    memcpy(&D_008646A0, &D_006015A0, sizeof(PS2MaterialCluster));
-    SetPS2MaterialClusterUnpack(D_008646A0, VifUnpackCommand(VIF_UNPACK_V4_16));
+    memcpy(&gVehicleEnvMapTexCoord2Cluster, &D_006015A0, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(gVehicleEnvMapTexCoord2Cluster, VifUnpackCommand(VIF_UNPACK_V4_16));
 
-    memcpy(&D_008646B0, &D_006015B0, sizeof(PS2MaterialCluster));
-    SetPS2MaterialClusterUnpack(D_008646B0, VifUnpackCommand(VIF_UNPACK_V4_8, VIF_UNPACK_UNSIGNED), 16);
+    memcpy(&gVehicleEnvMapColourCluster, &D_006015B0, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(gVehicleEnvMapColourCluster, VifUnpackCommand(VIF_UNPACK_V4_8, VIF_UNPACK_UNSIGNED),
+        16);
 
-    memcpy(&D_008646C0, &D_006015C0, sizeof(PS2MaterialCluster));
-    SetPS2MaterialClusterUnpack(D_008646C0, VifUnpackCommand(VIF_UNPACK_V4_8));
+    memcpy(&gVehicleEnvMapNormalCluster, &D_006015C0, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(gVehicleEnvMapNormalCluster, VifUnpackCommand(VIF_UNPACK_V4_8));
 
     // (0x8A2CE0, 0x8A2D70)
     static const PS2DefaultMaterialPipelineDefinition materialDefinition = {
         rwID_PDSPLUGIN, VEHICLE_ENV_MAP_MATERIAL_ID,
-        {{&D_00864680, 6}, {&D_00864690, 7}, {&D_008646B0, 8}, {&D_008646C0, 9}, {NULL, 10}, {NULL, 10}, {NULL, 10},
-         {NULL, 10}, {NULL, 0}, {NULL, 0}},
+        {{&gVehicleEnvMapPositionCluster, 6}, {&gVehicleEnvMapTexCoordCluster, 7}, {&gVehicleEnvMapColourCluster, 8},
+         {&gVehicleEnvMapNormalCluster, 9}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 0}, {NULL, 0}},
         {4, 4, 0x38, 0x12, 0xE0},
-        D_0066A5E8,
+        gVehicleEnvMapVU1CodeArray,
         {(PS2MaterialPipelineCallBack)VehicleEnvMapMeshInstanceTest, (PS2MaterialPipelineCallBack)func_00392658,
          (PS2MaterialPipelineCallBack)VehicleEnvMapMeshInstance,
          (PS2MaterialPipelineCallBack)CVehiclePipelinePS2::EnvMapBridgeCallBack,
@@ -202,10 +205,11 @@ RxPipeline *CreateVehicleEnvMapMaterialPipelines(RxPipeline **pMaterial, RxPipel
     };
     static const PS2DefaultMaterialPipelineDefinition specularDefinition = {
         rwID_PDSPLUGIN, VEHICLE_SPECULAR_MATERIAL_ID,
-        {{&D_00864680, 6}, {&D_008646A0, 7}, {&D_008646B0, 8}, {&D_008646C0, 9}, {NULL, 10}, {NULL, 10}, {NULL, 10},
+        {{&gVehicleEnvMapPositionCluster, 6}, {&gVehicleEnvMapTexCoord2Cluster, 7},
+         {&gVehicleEnvMapColourCluster, 8}, {&gVehicleEnvMapNormalCluster, 9}, {NULL, 10}, {NULL, 10}, {NULL, 10},
          {NULL, 10}, {NULL, 0}, {NULL, 0}},
         {4, 4, 0x38, 0x12, 0xE0},
-        D_0066A5E8,
+        gVehicleEnvMapVU1CodeArray,
         {(PS2MaterialPipelineCallBack)VehicleEnvMapMeshInstanceTest, (PS2MaterialPipelineCallBack)func_00392658,
          (PS2MaterialPipelineCallBack)VehicleEnvMapUV2MeshInstance,
          (PS2MaterialPipelineCallBack)CVehiclePipelinePS2::EnvMapBridgeCallBack,
@@ -254,33 +258,33 @@ static inline RxPipeline *CreateEnvMapAtomicPipeline(RxPipeline *pMaterialPipeli
 
 RwBool CreateVehicleEnvMapPipeline()
 {
-    CreateVehicleEnvMapMaterialPipelines(&D_0066C74C, &D_0066C750);
-    if (!D_0066C74C || !D_0066C750)
+    CreateVehicleEnvMapMaterialPipelines(&gVehicleEnvMapMatPipeline, &gVehicleEnvMapUV2MatPipeline);
+    if (!gVehicleEnvMapMatPipeline || !gVehicleEnvMapUV2MatPipeline)
         return FALSE;
 
-    D_0066C754 = CreateEnvMapAtomicPipeline(D_0066C74C);
-    if (D_0066C754 == NULL)
+    gVehicleEnvMapObjPipeline = CreateEnvMapAtomicPipeline(gVehicleEnvMapMatPipeline);
+    if (gVehicleEnvMapObjPipeline == NULL)
         return FALSE;
 
-    if (D_0066C760 == NULL)
+    if (gEnvMapFrame1 == NULL)
     {
-        D_0066C760 = RwFrameCreate();
+        gEnvMapFrame1 = RwFrameCreate();
         RwV3d xAxis = {1.0f, 0.0f, 0.0f};
         RwV3d yAxis = {0.0f, 1.0f, 0.0f};
         RwV3d zAxis = {0.0f, 0.0f, 1.0f};
-        RwMatrix *pMatrix = RwFrameGetMatrix(D_0066C760);
+        RwMatrix *pMatrix = RwFrameGetMatrix(gEnvMapFrame1);
         RwMatrixRotate(pMatrix, &xAxis, 33.0f, rwCOMBINEREPLACE);
         RwMatrixRotate(pMatrix, &yAxis, -33.0f, rwCOMBINEPOSTCONCAT);
         RwMatrixRotate(pMatrix, &zAxis, 66.0f, rwCOMBINEPOSTCONCAT);
-        RwFrameUpdateObjects(D_0066C760);
-        RwFrameGetLTM(D_0066C760);
+        RwFrameUpdateObjects(gEnvMapFrame1);
+        RwFrameGetLTM(gEnvMapFrame1);
     }
 
-    if (D_0066C770 == NULL)
+    if (gEnvMapFrame2 == NULL)
     {
-        D_0066C770 = RwFrameCreate();
-        RwFrameSetIdentity(D_0066C770);
-        RwFrameUpdateObjects(D_0066C770);
+        gEnvMapFrame2 = RwFrameCreate();
+        RwFrameSetIdentity(gEnvMapFrame2);
+        RwFrameUpdateObjects(gEnvMapFrame2);
     }
 
     CCustomCarEnvMapPipeline::m_gEnvMapPipeMatDataPool =
@@ -330,7 +334,7 @@ RpMaterial *CVehiclePipelinePS2::CustomPipeMaterialSetup(RpMaterial *pMaterial)
 
 extern "C" RwBool func_00393E18(rwPS2AllPipeData *pData);
 void RestoreEnvMapGSState();
-extern "C" RwBool func_005090C0(rwPS2AllPipeData *pData, const char *pName);
+extern "C" RwBool DebugPipelineMeshInstance(rwPS2AllPipeData *pData, const char *pName);
 
 // Names invented. Callbacks for the vehicle material templates at 0x008A2EC0, 0x008A2CE0 and 0x008A2D70.
 RwBool VehicleMeshInstanceTest(rwPS2AllPipeData *pData)
@@ -345,7 +349,7 @@ RwBool VehiclePostMesh(rwPS2AllPipeData *)
 
 RwBool VehicleMeshInstance(rwPS2AllPipeData *pData, void *)
 {
-    func_005090C0(pData, "CVCarPipe");
+    DebugPipelineMeshInstance(pData, "CVCarPipe");
     return FALSE;
 }
 
@@ -362,13 +366,13 @@ RwBool VehicleEnvMapPostMesh(rwPS2AllPipeData *)
 
 RwBool VehicleEnvMapMeshInstance(rwPS2AllPipeData *pData, void *)
 {
-    func_005090C0(pData, "CVCarEnvMapPipe");
+    DebugPipelineMeshInstance(pData, "CVCarEnvMapPipe");
     return FALSE;
 }
 
 RwBool VehicleEnvMapUV2MeshInstance(rwPS2AllPipeData *pData, void *)
 {
-    func_005090C0(pData, "CVCarEnvMapUV2Pipe");
+    DebugPipelineMeshInstance(pData, "CVCarEnvMapUV2Pipe");
     return FALSE;
 }
 
@@ -407,18 +411,18 @@ extern void *skyUploadedCode;
 extern long skyFogcol;
 extern long skyTex1_1;
 extern long skyAlpha_1;
-extern long D_0066C7B0;
-extern long D_0066C7B8;
-extern long D_0066C7C0;
+extern long gEnvMapSavedTest1;
+extern long gEnvMapSavedAlpha1;
+extern long gEnvMapSavedFogCol;
 extern RwUInt128 gifTag128;
 extern RwUInt128 skyClipVect1;
 extern RwUInt128 skyClipVect2;
 extern RwUInt128 skyCClipVect1;
 extern RwUInt128 skyCClipVect2;
-extern RwFrame *D_0066C760;
-extern RwFrame *D_0066C770;
-extern RwMatrix D_00864730;  // CustomCarEnvMapPipeline.cpp's invEnvMapMatrix1
-extern RwMatrix D_00864770;  // and invEnvMapMatrix2
+extern RwFrame *gEnvMapFrame1;
+extern RwFrame *gEnvMapFrame2;
+extern RwMatrix gInvEnvMapMatrix1;  // CustomCarEnvMapPipeline.cpp's invEnvMapMatrix1
+extern RwMatrix gInvEnvMapMatrix2;  // and invEnvMapMatrix2
 extern RwSurfaceProperties gLightSurfProps;  // VehicleModelInfo.cpp's: a light's surface when it's on, 16, 0, 0
 extern RwTexture *gDirtTexture;
 
@@ -627,9 +631,9 @@ RwBool CVehiclePipelinePS2::EnvMapBridgeCallBack(RxPS2AllPipeData *pData)
 colourDone:
 
     // the GS state the post-mesh callback puts back
-    D_0066C7B0 = skyTest_1;
-    D_0066C7B8 = skyAlpha_1;
-    D_0066C7C0 = skyFogcol;
+    gEnvMapSavedTest1 = skyTest_1;
+    gEnvMapSavedAlpha1 = skyAlpha_1;
+    gEnvMapSavedFogCol = skyFogcol;
 
     RwUInt32 fxFlags = *(RwUInt32 *)&pMaterial->surfaceProps.specular & 7;
     RwBool bNoEnvMap = (CVisibilityPlugins::GetAtomicId(pAtomic) & VEHICLE_ATOMIC_NO_ENVMAP) != 0;
@@ -749,7 +753,7 @@ colourDone:
         {
             if (bEnvMap)
             {
-                GetEnvMapMatrix(pData, D_0066C760, &D_00864730, &envMatrix);
+                GetEnvMapMatrix(pData, gEnvMapFrame1, &gInvEnvMapMatrix1, &envMatrix);
                 const RwReal spacingX = 50.0f * pEnvData->GetfEnvTransSclX();
                 const RwReal spacingY = 50.0f * pEnvData->GetfEnvTransSclY();
                 envTransform[0].x = -((envMatrix.pos.x - spacingX * (RwInt32)(envMatrix.pos.x / spacingX)) / spacingX);
@@ -762,7 +766,7 @@ colourDone:
                     fxFlags &= ~VEHICLE_FX_ENVMAP2;
                 else
                 {
-                    GetEnvMapMatrix(pData, D_0066C770, &D_00864770, &envMatrix);
+                    GetEnvMapMatrix(pData, gEnvMapFrame2, &gInvEnvMapMatrix2, &envMatrix);
                     GetEnvMapTranslation(pData, &envMatrix, pEnvData, pAtomicData, &envTransform[0]);
                 }
             }
@@ -1079,9 +1083,9 @@ void SetSkinnedAtomicClipMode(RpAtomic *atomic, RwInt32 *clipMode)
 // Name invented.
 void RestoreEnvMapGSState()
 {
-    skyTest_1 = D_0066C7B0;
-    skyAlpha_1 = D_0066C7B8;
-    skyFogcol = D_0066C7C0;
+    skyTest_1 = gEnvMapSavedTest1;
+    skyAlpha_1 = gEnvMapSavedAlpha1;
+    skyFogcol = gEnvMapSavedFogCol;
 
     const RwInt32 numRegs = 3;
     if (func_0034E968(0x80000000u, numRegs + 1))
@@ -1101,7 +1105,7 @@ void RestoreEnvMapGSState()
 }
 
 // The retail callback for named mesh instancing returns FALSE at 0x005090C0.
-extern "C" RwBool func_005090C0(rwPS2AllPipeData *, const char *)
+extern "C" RwBool DebugPipelineMeshInstance(rwPS2AllPipeData *, const char *)
 {
     return FALSE;
 }
