@@ -11018,7 +11018,7 @@ segments:
       - [0x453520, asm, text/func_005533A0]
       - [0x453550, asm, text/func_005533D0]
       - [0x453780, asm, text/func_00553600]
-      - [0x4537B0, asm, text/func_00553630]
+      - [0x4537B0, asm, text/strupr]
       - [0x453800, asm, text/toupper]
       - [0x453820, asm, text/func_005536A0]
       - [0x453908, asm, text/func_00553788]
@@ -23133,7 +23133,7 @@ segments:
       - { start: 0x56b400, type: sbss, vram: 0x0066C494, name: sbss/D_0066C494 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C498, name: sbss/D_0066C498 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C49C, name: sbss/D_0066C49C }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C4A0, name: sbss/D_0066C4A0 }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C4A0, name: sbss/gbCodeOverlayLoaded }
       - { start: 0x56b400, type: sbss, vram: 0x0066C4A4, name: sbss/JustLoadedDontFadeInYet }
       - { start: 0x56b400, type: sbss, vram: 0x0066C4A8, name: sbss/StillToFadeOut }
       - { start: 0x56b400, type: sbss, vram: 0x0066C4AC, name: sbss/D_0066C4AC }
@@ -24396,7 +24396,7 @@ segments:
       - { start: 0x56b400, type: bss, vram: 0x0083D3E0, name: bss/D_0083D3E0 }
       - { start: 0x56b400, type: bss, vram: 0x0083D3F0, name: bss/D_0083D3F0 }
       - { start: 0x56b400, type: bss, vram: 0x0083D400, name: bss/D_0083D400 }
-      - { start: 0x56b400, type: bss, vram: 0x0083D410, name: bss/D_0083D410 }
+      - { start: 0x56b400, type: bss, vram: 0x0083D410, name: bss/gLoadedCodeOverlayName }
       - { start: 0x56b400, type: bss, vram: 0x0083D430, name: bss/D_0083D430 }
       - { start: 0x56b400, type: bss, vram: 0x0083D450, name: bss/D_0083D450 }
       - { start: 0x56b400, type: bss, vram: 0x0083D470, name: bss/D_0083D470 }
@@ -24413,8 +24413,8 @@ segments:
       - { start: 0x56b400, type: bss, vram: 0x0083D732, name: bss/D_0083D732 }
       - { start: 0x56b400, type: bss, vram: 0x0083D780, name: bss/D_0083D780 }
       - { start: 0x56b400, type: bss, vram: 0x0083E440, name: bss/D_0083E440 }
-      - { start: 0x56b400, type: bss, vram: 0x0083E640, name: bss/D_0083E640 }
-      - { start: 0x56b400, type: bss, vram: 0x0083E650, name: bss/D_0083E650 }
+      - { start: 0x56b400, type: bss, vram: 0x0083E640, name: bss/gFileLoaderUpVector }
+      - { start: 0x56b400, type: bss, vram: 0x0083E650, name: bss/gFileLoaderUpVector2 }
       - { start: 0x56b400, type: bss, vram: 0x0083E660, name: bss/g_fxMan }
       - { start: 0x56b400, type: bss, vram: 0x0083E6F8, name: bss/D_0083E6F8 }
       - { start: 0x56b400, type: bss, vram: 0x0083E710, name: bss/ms_informFriendsEvents__24CInformFriendsEventQueue }

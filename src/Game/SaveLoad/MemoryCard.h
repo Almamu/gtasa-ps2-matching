@@ -106,7 +106,7 @@ class CMemoryCardInfo
 public:
     CMemoryCardInfo();
 
-    int8 field_0;  // 0x00
+    int8 bReadyAtStartUp;  // 0x00: CheckCardStateAtGameStartUp sets it when the card can take a save (name ours, was field_0)
     bool8 bHasValidSave;  // 0x01: the card's save checked out (0x88F698)
     int32 port;  // 0x04
     int32 slot;  // 0x08

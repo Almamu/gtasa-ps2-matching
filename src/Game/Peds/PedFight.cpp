@@ -30,8 +30,8 @@
 #include "../RwStuff/handy.h"
 
 // nothing in the original refers to c09898-c0989b, after pNastyClump in .bss: a placeholder for what's there, defined
-// first so that it comes last
-int32 unk_c09898;
+// first so that it comes last (name ours, was unk_c09898)
+int32 gUnusedFightWord;
 RpClump *pNastyClump;
 // The file's .data (8d21f8, 8-aligned as cl aligns an array), ahead of KillPedWithCar's statics. LINK lays out an
 // object's .data in one run, and the original has these between Ped.cpp's and PedGeometryAnalyser.cpp's, around

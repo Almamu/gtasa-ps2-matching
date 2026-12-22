@@ -204,8 +204,8 @@ void CRadar::SetMapCentreToPlayerCoords()
     x = DEFAULT_HUD_WIDTH / 2.0f - radarPt.x * FrontEndMenuManager.NEW_MAP_SCALE;
     y = radarPt.y * FrontEndMenuManager.NEW_MAP_SCALE + DEFAULT_HUD_HEIGHT / 2.0f;
 
-    FrontEndMenuManager.m_field70 = playerPosn.x;
-    FrontEndMenuManager.m_field74 = playerPosn.y;
+    FrontEndMenuManager.m_MapCursorX = playerPosn.x;
+    FrontEndMenuManager.m_MapCursorY = playerPosn.y;
     FrontEndMenuManager.MAP_OFFSET_X = x;
     FrontEndMenuManager.MAP_OFFSET_Y = y;
     FrontEndMenuManager.DisplayingMap = false;
@@ -270,7 +270,7 @@ void CRadar::DrawBlips()
     else if (FrontEndMenuManager.InOptionsMenu)
     {
         TransformRealWorldPointToRadarSpace(
-            radarPt, CVector2D(CVector(FrontEndMenuManager.m_field70, FrontEndMenuManager.m_field74, 0.0f)));
+            radarPt, CVector2D(CVector(FrontEndMenuManager.m_MapCursorX, FrontEndMenuManager.m_MapCursorY, 0.0f)));
         LimitRadarPoint(radarPt);
         TransformRadarPointToScreenSpace(screenPt, radarPt);
         LimitToMap(&screenPt.x, &screenPt.y);
@@ -466,7 +466,7 @@ void CRadar::DrawCoordBlip(int32 BlipIndex, bool8 bDrawSpriteBlip)
             else
                 newBlipHeight = BLIP_LEVEL_TO_PLAYER;
 
-            if (!FrontEndMenuManager.DisplayingMap || FrontEndMenuManager.m_field45[MAP_LEGEND_GROUP_ARROWS])
+            if (!FrontEndMenuManager.DisplayingMap || FrontEndMenuManager.m_PrefsMapLegend[MAP_LEGEND_GROUP_ARROWS])
             {
                 ShowRadarTraceWithHeight(screenPt.x, screenPt.y, p_RadarTrace->nBlipScale, BlipColour >> 24,
                                          BlipColour >> 16, BlipColour >> 8, BlipAlpha, newBlipHeight);
@@ -482,7 +482,7 @@ void CRadar::DrawCoordBlip(int32 BlipIndex, bool8 bDrawSpriteBlip)
 // (movsx / mov) before the multiply, as the original does; written out as `direction * PI / 180.0f` (Android's
 // Radar.cpp) the fmul issued with the movsx and the function was 15 bytes off. The macro is the one Android's other
 // files define.
-// PC's: the legend's group m_field45[2] hides the arrows on the map, the sprites' sizes are HUD-scaled where Android's
+// PC's: the legend's group m_PrefsMapLegend[2] hides the arrows on the map, the sprites' sizes are HUD-scaled where Android's
 // come from the radar widget, and the airstrip transforms its point once more before moving it along the runway.
 // The PS2's (0x268AB0): CalculateBlipAlpha after each LimitRadarPoint, its result unused, and a ped blip's entity
 // cleared again when the pool has no ped.
@@ -661,7 +661,7 @@ void CRadar::DrawEntityBlip(int32 BlipIndex, bool8 bDrawSpriteBlip)
                 if (pEntity)
                     entity_dir = pEntity->GetHeading();
 
-                if (!FrontEndMenuManager.DisplayingMap || FrontEndMenuManager.m_field45[MAP_LEGEND_GROUP_ARROWS])
+                if (!FrontEndMenuManager.DisplayingMap || FrontEndMenuManager.m_PrefsMapLegend[MAP_LEGEND_GROUP_ARROWS])
                 {
                     CVector vbh = WorldPosition;
                     float bh = vbh.z;
@@ -701,7 +701,7 @@ void CRadar::DrawEntityBlip(int32 BlipIndex, bool8 bDrawSpriteBlip)
         {
             if (!ms_RadarTrace[BlipIndex].nBlipSprite)
             {
-                if (!FrontEndMenuManager.DisplayingMap || FrontEndMenuManager.m_field45[MAP_LEGEND_GROUP_ARROWS])
+                if (!FrontEndMenuManager.DisplayingMap || FrontEndMenuManager.m_PrefsMapLegend[MAP_LEGEND_GROUP_ARROWS])
                 {
                     if (pSearchLight)
                     {
@@ -1509,7 +1509,7 @@ bool8 CRadar::DisplayThisBlip(int32 nIndex, int8 force)
         case RADAR_SPRITE_GYM:
         case RADAR_SPRITE_IMPOUND:
         case RADAR_SPRITE_SPRAY:
-            if ((FrontEndMenuManager.m_field45[MAP_LEGEND_GROUP_PLACES] && force < 0) || force == BLIP_DISPLAY_PLACES)
+            if ((FrontEndMenuManager.m_PrefsMapLegend[MAP_LEGEND_GROUP_PLACES] && force < 0) || force == BLIP_DISPLAY_PLACES)
                 return true;
             return false;
         case RADAR_SPRITE_BIG_SMOKE:
@@ -1538,11 +1538,11 @@ bool8 CRadar::DisplayThisBlip(int32 nIndex, int8 force)
         case RADAR_SPRITE_GANG_Y:
         case RADAR_SPRITE_GANG_N:
         case RADAR_SPRITE_GANG_G:
-            if ((FrontEndMenuManager.m_field45[MAP_LEGEND_GROUP_PEOPLE] && force < 0) || force == BLIP_DISPLAY_PEOPLE)
+            if ((FrontEndMenuManager.m_PrefsMapLegend[MAP_LEGEND_GROUP_PEOPLE] && force < 0) || force == BLIP_DISPLAY_PEOPLE)
                 return true;
             return false;
         default:
-            if ((FrontEndMenuManager.m_field45[MAP_LEGEND_GROUP_OTHERS] && force < 0) || force == BLIP_DISPLAY_OTHERS)
+            if ((FrontEndMenuManager.m_PrefsMapLegend[MAP_LEGEND_GROUP_OTHERS] && force < 0) || force == BLIP_DISPLAY_OTHERS)
                 return true;
             return false;
         }
@@ -2448,7 +2448,7 @@ void CRadar::DrawRadarGangOverlay(bool bFullMap)
 {
     static CRect rect;
 
-    if (!CGangWars::bGangWarsActive || !FrontEndMenuManager.m_field45[MAP_LEGEND_GROUP_GANG_AREAS])
+    if (!CGangWars::bGangWarsActive || !FrontEndMenuManager.m_PrefsMapLegend[MAP_LEGEND_GROUP_GANG_AREAS])
         return;
 
     for (Int32 C = 0; C < CTheZones::TotalNumberOfNavigationZones; C++)
@@ -2634,7 +2634,7 @@ void CRadar::DrawMap()
         }
     }
 
-    if (CGame::currArea == AREA_MAIN_MAP && FindPlayerPed()->GetAreaCode() == AREA_MAIN_MAP && FrontEndMenuManager.m_field24 != 1)
+    if (CGame::currArea == AREA_MAIN_MAP && FindPlayerPed()->GetAreaCode() == AREA_MAIN_MAP && FrontEndMenuManager.m_PrefsRadarMode != 1)
         DrawRadarMap();
 }
 

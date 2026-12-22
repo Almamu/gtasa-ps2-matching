@@ -6,7 +6,7 @@
 
 CMemoryCardInfo::CMemoryCardInfo()
 {
-    field_0 = false;
+    bReadyAtStartUp = false;
     bHasValidSave = false;
     type = 0;
     free = 0;

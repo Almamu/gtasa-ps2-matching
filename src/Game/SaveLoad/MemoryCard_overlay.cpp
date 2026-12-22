@@ -1116,11 +1116,11 @@ int8 CMemoryCard::CheckCardStateAtGameStartUp(int8 cardID)
 {
     char FileName[MC_FILENAME_LENGTH];
 
-    Cards[cardID].field_0 = false;
+    Cards[cardID].bReadyAtStartUp = false;
     CheckCardInserted(cardID);
     if (nError == MC_ERR_NOFORMAT)
     {
-        Cards[cardID].field_0 = true;
+        Cards[cardID].bReadyAtStartUp = true;
         return 0;
     }
     if (nError == MC_ERR_NONE)
@@ -1150,7 +1150,7 @@ int8 CMemoryCard::CheckCardStateAtGameStartUp(int8 cardID)
         if (CheckCardInserted(cardID) != MC_ERR_SUCCESS)
             return 3;
     }
-    Cards[cardID].field_0 = true;
+    Cards[cardID].bReadyAtStartUp = true;
     return 0;
 }
 

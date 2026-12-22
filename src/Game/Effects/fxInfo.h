@@ -103,7 +103,7 @@ typedef struct
     RwV2d size;
     RwV2d sizeBias;
     // 16 bytes on: at 0x20 on the PS2 (FxInfoSpriteRect_c::GetValue's stores, 0x3D13B8), after a word PC hasn't
-    int32 ps2Unknown;
+    int32 _pad1c;  // nothing reads it: spriteRect's alignment (was ps2Unknown)
     RwV4d spriteRect;
     int32 trailId;
     float trailTime;

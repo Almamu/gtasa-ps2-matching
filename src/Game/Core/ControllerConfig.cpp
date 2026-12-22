@@ -1319,7 +1319,7 @@ void CControllerConfigManager::AffectControllerStateOn_ButtonUp(RwInt32 ButtonPr
 
         if (pPad0)
         {
-            if (!FrontEndMenuManager.IsField5cSet())
+            if (!FrontEndMenuManager.IsMenuActive())
                 AffectControllerStateOn_ButtonUp_All_Player_States(ButtonPress, ControllerType, *ControllerToUpdate);
         }
     }
@@ -1352,7 +1352,7 @@ void CControllerConfigManager::AffectPadFromKeyBoard()
 
     if (!CPad::GetMapPadOneToPadTwo())
     {
-        if (!FrontEndMenuManager.IsField5cSet())
+        if (!FrontEndMenuManager.IsMenuActive())
             ProcessKeyDown = true;
     }
 
@@ -1381,7 +1381,7 @@ void CControllerConfigManager::AffectPadFromMouse()
 
     if (!CPad::GetMapPadOneToPadTwo())
     {
-        if (!FrontEndMenuManager.IsField5cSet())
+        if (!FrontEndMenuManager.IsMenuActive())
             ProcessMouseDown = true;
     }
 

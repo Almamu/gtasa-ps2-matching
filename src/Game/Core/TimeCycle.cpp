@@ -854,17 +854,17 @@ void CTimeCycle::CalcColoursForPoint(CVector Coors, CColourSet *pResult)
 
     // the PS2 adjusts the current colours' ambient here (m_CurrentColours at 7068c0, 27aa2c), not pResult's
     float AmbientMult = 1.0f;
-    if (FrontEndMenuManager.m_field3c < 256.0f)
+    if (FrontEndMenuManager.m_PrefsBrightness < 256.0f)
     {
         // one expression: with a Fraction local the 0.2f is loaded first and the product waits a cycle (27aa1c)
-        AmbientMult = 0.2f + 0.8f * (FrontEndMenuManager.m_field3c / 256.0f);
+        AmbientMult = 0.2f + 0.8f * (FrontEndMenuManager.m_PrefsBrightness / 256.0f);
         m_CurrentColours.m_fAmbientRed *= AmbientMult;
         m_CurrentColours.m_fAmbientGreen *= AmbientMult;
         m_CurrentColours.m_fAmbientBlue *= AmbientMult;
     }
     else
     {
-        AmbientMult = 1.0f + 2.0f * (FrontEndMenuManager.m_field3c - 256.0f) / 256.0f;
+        AmbientMult = 1.0f + 2.0f * (FrontEndMenuManager.m_PrefsBrightness - 256.0f) / 256.0f;
         float HighestColour =
             CMaths::Max(CMaths::Max(m_CurrentColours.m_fAmbientRed, m_CurrentColours.m_fAmbientGreen),
                         m_CurrentColours.m_fAmbientBlue);

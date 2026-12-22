@@ -1714,7 +1714,7 @@ void CPed::ProcessBuoyancy()
     }
 }
 
-// PC returns at once for its own flag (bUnknown117), tests the move speed against a double, has no haptics, and its
+// PC returns at once for its own flag (bUsedForReplay), tests the move speed against a double, has no haptics, and its
 // Pow and gun flash timers are the PC ones. Its !bIsStanding block clears only bHeadStuckInCollision, through
 // GetIsStanding(): the bit field read straight gives other registers all through. bIsInWater's clear after
 // bFiringWeapon is the only place that gives the original's register for each flag word.

@@ -1061,7 +1061,7 @@ void Render2dStuff()
 
 void drawMenu()
 {
-    if (FrontEndMenuManager.m_field5c)
+    if (FrontEndMenuManager.m_bMenuActive)
         FrontEndMenuManager.DrawFrontEnd();
 }
 
@@ -1169,8 +1169,8 @@ void FrontendIdle()
     CFont::InitPerFrame();
     CPad::UpdatePads();
 
-    if (FrontEndMenuManager.m_field33)
-        FrontEndMenuManager.m_field5c = true;
+    if (FrontEndMenuManager.m_bActivateMenuNextFrame)
+        FrontEndMenuManager.m_bMenuActive = true;
 
     FrontEndMenuManager.Process();
 
@@ -1223,7 +1223,7 @@ void Idle(void *param)
     if (param == NULL)
         return;
 
-    if (!FrontEndMenuManager.m_field5c && TheCamera.GetScreenFadeStatus() != DARK_SCREEN)
+    if (!FrontEndMenuManager.m_bMenuActive && TheCamera.GetScreenFadeStatus() != DARK_SCREEN)
     {
         RwV2d pos;
         pos.x = RsGlobal.screenWidth * 0.5f;
@@ -1344,7 +1344,7 @@ void RunGame()
         FrontEndMenuManager.WantsToLoad = false;
         CTimer::Update();
         CLoadingScreen::Shutdown(false);
-        FrontEndMenuManager.m_field33 = false;
+        FrontEndMenuManager.m_bActivateMenuNextFrame = false;
 
         while (FrontEndMenuManager.m_WantsToRestartGame != true && !loadSavedGame)
         {
@@ -1367,7 +1367,7 @@ void RunGame()
             CMemoryMgr::PushMemId(21);
             CRenderer::ConstructRenderList();
 
-            if (!FrontEndMenuManager.m_field5c && TheCamera.GetScreenFadeStatus() != DARK_SCREEN)
+            if (!FrontEndMenuManager.m_bMenuActive && TheCamera.GetScreenFadeStatus() != DARK_SCREEN)
             {
                 CRenderer::PreRender();
                 CWorld::ProcessPedsAfterPreRender();

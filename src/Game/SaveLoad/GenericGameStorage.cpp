@@ -251,8 +251,8 @@ void CGenericGameStorage::RestoreSavedScreenPosition()
 {
 #ifdef GTA_PS2
     const int noSavedScreenPosition = -9999;
-    if (FrontEndMenuManager.m_fieldps2_fc != noSavedScreenPosition ||
-        FrontEndMenuManager.m_fieldps2_100 != noSavedScreenPosition)
+    if (FrontEndMenuManager.ScreenXOffset != noSavedScreenPosition ||
+        FrontEndMenuManager.ScreenYOffset != noSavedScreenPosition)
     {
         if (!CLoadingScreen::IsActive() && DoRWStuffStartOfFrame(0, 0, 0, 0, 0, 0, 255))
         {
@@ -263,7 +263,7 @@ void CGenericGameStorage::RestoreSavedScreenPosition()
             CSprite2d::DrawRect(CRect(0.0f, 0.0f, SCREEN_WIDTH, SCREEN_HEIGHT), CRGBA(0, 0, 0, 255));
             DoRWStuffEndOfFrame();
         }
-        FrontEndMenuManager.SetScreenPosition(FrontEndMenuManager.m_fieldps2_fc, FrontEndMenuManager.m_fieldps2_100);
+        FrontEndMenuManager.SetScreenPosition(FrontEndMenuManager.ScreenXOffset, FrontEndMenuManager.ScreenYOffset);
     }
 #endif
 }

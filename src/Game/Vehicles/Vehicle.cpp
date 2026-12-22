@@ -255,12 +255,12 @@ float ROT_DAMP_MULT_Z = -0.03f;
 
 bool IsVehiclePointerValid_NotInWorld(CVehicle *pVehicle);
 
-// a random value from lo to hi in steps of 1/10000, lo added last (placeholder name). libGTASA's rows put all of
+// a random value from lo to hi in steps of 1/10000, lo added last (name ours, was UNK_MACRO_6DE880). libGTASA's rows put all of
 // vel.z's right-hand side (Vehicle.cpp:6994, the rand, the modulo, both multiplies and the add of 0) at its first
 // column, 15, a macro's (docs/decompiling.md, macros in the columns); Android has it expanded, `(rand() % 10000) *
 // 0.0001f * 0.8f + 0.0f`. Its own brackets are the two pairs the WS_SPINNING case's stores need (below), as fx.cpp's
 // FxRandomRange's are there
-#define UNK_MACRO_6DE880(lo, hi) (((rand() % 10000) * 0.0001f) * ((hi) - (lo)) + (lo))
+#define RANDOM_FLOAT_IN_RANGE(lo, hi) (((rand() % 10000) * 0.0001f) * ((hi) - (lo)) + (lo))
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's Vehicle.cpp has 422 of their 422 values as literals too, and no name
@@ -361,7 +361,7 @@ CVehicle::CVehicle(UInt8 CreatedBy)
     m_nVehicleFlags.bHasBeenResprayed = false;
     m_nVehicleFlags.bUseCarCheats = false;
     m_nVehicleFlags.bDontSetColourWhenRemapping = false;
-    // the PS2 leaves bUnknown59 alone
+    // the PS2 leaves bUsedForReplay alone
 
     CCarCtrl::UpdateCarCount(this, false);
 
@@ -4496,7 +4496,7 @@ uint32 CVehicle::AddSingleWheelParticles(tWheelState nWheelState, uint32 nWheelS
             RwV3d vel;
             vel.x = CGeneral::GetRandomNumberInRange(0.0f, m_vecMoveSpeed.x * absGasPedal * -30.0f);
             vel.y = CGeneral::GetRandomNumberInRange(0.0f, m_vecMoveSpeed.y * absGasPedal * -30.0f);
-            vel.z = UNK_MACRO_6DE880(0.0f, 0.8f);
+            vel.z = RANDOM_FLOAT_IN_RANGE(0.0f, 0.8f);
             fxMults.m_blue = CGeneral::GetRandomNumberInRange(0.5f, 1.0f);
             fxMults.m_red = fxMults.m_green = fxMults.m_blue * 0.9f;
             g_fx.m_fxSysSmoke2->AddParticle(pVecPos, &vel, 0.0f, &fxMults, FX_NO_ZROT, m_lightingFromCollision,
@@ -6484,8 +6484,8 @@ void CVehicle::ReactToVehicleDamage(CPed *pInflictor)
     }
 }
 
-// PC's siren toggles on a tap of the horn, read from the pad's horn history (field_111, the frame's slot in
-// field_116): released this frame, held the frame before and not five frames ago. Held for three frames, it's the horn.
+// PC's siren toggles on a tap of the horn, read from the pad's horn history (bHornHistory, the frame's slot in
+// iCurrHornHistory): released this frame, held the frame before and not five frames ago. Held for three frames, it's the horn.
 // Android reads the touch interface's horn widget instead
 void CVehicle::ProcessSirenAndHorn(bool bHornAvailable)
 {
@@ -6493,10 +6493,10 @@ void CVehicle::ProcessSirenAndHorn(bool bHornAvailable)
     {
         // ME (PC #3296): libGTASA's pWidgetHorn is mobile's horn widget, whose tap-hold time switches the siren
         // (Android's text); PC reads pad 0's horn history (rvn2, 2026-11-21)
-        if (!Pads[0].field_111[Pads[0].field_116])
+        if (!Pads[0].bHornHistory[Pads[0].iCurrHornHistory])
         {
-            if (Pads[0].field_111[(Pads[0].field_116 + PAD_HORN_HISTORY_SIZE - 1) % PAD_HORN_HISTORY_SIZE] &&
-                !Pads[0].field_111[(Pads[0].field_116 + 1) % PAD_HORN_HISTORY_SIZE])
+            if (Pads[0].bHornHistory[(Pads[0].iCurrHornHistory + PAD_HORN_HISTORY_SIZE - 1) % PAD_HORN_HISTORY_SIZE] &&
+                !Pads[0].bHornHistory[(Pads[0].iCurrHornHistory + 1) % PAD_HORN_HISTORY_SIZE])
             {
                 m_cHorn = 0;
                 if (m_nVehicleFlags.bSirenOrAlarm)
@@ -6507,8 +6507,8 @@ void CVehicle::ProcessSirenAndHorn(bool bHornAvailable)
             else
                 m_cHorn = 0;
         }
-        else if (Pads[0].field_111[(Pads[0].field_116 + PAD_HORN_HISTORY_SIZE - 1) % PAD_HORN_HISTORY_SIZE] &&
-                 Pads[0].field_111[(Pads[0].field_116 + PAD_HORN_HISTORY_SIZE - 2) % PAD_HORN_HISTORY_SIZE])
+        else if (Pads[0].bHornHistory[(Pads[0].iCurrHornHistory + PAD_HORN_HISTORY_SIZE - 1) % PAD_HORN_HISTORY_SIZE] &&
+                 Pads[0].bHornHistory[(Pads[0].iCurrHornHistory + PAD_HORN_HISTORY_SIZE - 2) % PAD_HORN_HISTORY_SIZE])
             m_cHorn = 1;
         else
             m_cHorn = 0;

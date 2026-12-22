@@ -231,18 +231,18 @@ public:
     int8 m_PrefsSfxVolume;  // 0x11b
     bool8 m_PrefsUseVibration;  // 0x11c
     Int8 m_PrefsRadioStation;  // 0x11d
-    int32 m_PrefsBrightness;  // 0x120: CMenuManager's m_field3c
+    int32 m_PrefsBrightness;  // 0x120: CMenuManager's m_PrefsBrightness
     bool8 m_PrefsShowSubtitles;  // 0x124
     int8 m_PrefsLanguage;  // 0x125
     bool8 m_PrefsUseWideScreen;  // 0x126
-    int32 m_fieldps2_fc;  // 0x128: CMenuManager's m_fieldps2_fc
-    int32 m_fieldps2_100;  // 0x12c: CMenuManager's m_fieldps2_100
+    int32 m_ScreenXOffset;  // 0x128: CMenuManager's ScreenXOffset
+    int32 m_ScreenYOffset;  // 0x12c: CMenuManager's ScreenYOffset
     bool8 m_PrefsDisplayHud;  // 0x130
-    int32 m_PrefsRadarMode;  // 0x134: CMenuManager's m_field24
+    int32 m_PrefsRadarMode;  // 0x134: CMenuManager's m_PrefsRadarMode
     bool8 m_PrefsUseBass;  // 0x138
     bool8 m_PrefsAutoRetune;  // 0x139
     Int8 m_PrefsAudioOutputMode;  // 0x13a
-    bool8 m_MapLegend[5];  // 0x13b: CMenuManager's m_field45 (NUM_MAP_LEGEND_GROUPS)
+    bool8 m_MapLegend[5];  // 0x13b: CMenuManager's m_PrefsMapLegend (NUM_MAP_LEGEND_GROUPS)
     int32 m_waypoint_blip;  // 0x140
     bool m_bHasDisplayedPlayerQuitEnterCarHelpText;  // 0x144
     bool m_bTaxiNitroCheat;  // 0x145

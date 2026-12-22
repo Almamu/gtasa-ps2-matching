@@ -2453,7 +2453,7 @@ void CStreaming::ReadIniFile()
         }
         else if (!strcasecmp(pToken1, "def_brightness_pal"))
         {
-            FrontEndMenuManager.m_field3c = atoi(pToken2);
+            FrontEndMenuManager.m_PrefsBrightness = atoi(pToken2);
         }
     }
 

@@ -221,33 +221,34 @@ public:
     int m_iFrameNumWereAt;  // 0x1c
     uint8 _pad20[0x28 - 0x20];  // 0x20: not declared yet (two more than Android's)
     Int32 DirectionWasLooking;  // 0x28
-    // PC's floats up to m_fTimeElapsedFloat aren't Android's: eight more, and only those placed by Init are named.
-    // The others are numbered by offset until a function shows which they are.
-    float field_2c;  // 0x2c: Init sets it to 2 degrees
-    float field_30;  // 0x30
-    float field_34;  // 0x34
+    // PC's floats up to m_fTimeElapsedFloat aren't Android's: eight more. The ones Init sets that Android hasn't take
+    // the earlier games' names (re3's CCam has the same run of members, in this order, and its Init sets them as
+    // here; were field_2c-field_8c)
+    float f_max_role_angle;  // 0x2c: Init sets it to 2 degrees
+    float f_Roll;  // 0x30
+    float f_rollSpeed;  // 0x34
     float m_fSyphonModeTargetZOffSet;  // 0x38
     uint8 _pad3c[0x40 - 0x3c];  // 0x3c: not declared yet
     float m_fAlphaSpeedOverOneFrame;  // 0x40: KeepTrackOfTheSpeed
     float m_fBetaSpeedOverOneFrame;  // 0x44
-    float field_48;  // 0x48
-    float field_4c;  // 0x4c
-    float field_50;  // 0x50
+    float m_fBufferedTargetBeta;  // 0x48
+    float m_fBufferedTargetOrientation;  // 0x4c
+    float m_fBufferedTargetOrientationSpeed;  // 0x50
     float m_fCamBufferedHeight;  // 0x54: CCamera::Init
     float m_fCamBufferedHeightSpeed;  // 0x58
     float m_fCloseInPedHeightOffset;  // 0x5c
     float m_fCloseInPedHeightOffsetSpeed;  // 0x60
     float m_fCloseInCarHeightOffset;  // 0x64
     float m_fCloseInCarHeightOffsetSpeed;  // 0x68
-    float field_6c;  // 0x6c
+    float m_fDimensionOfHighestNearCar;  // 0x6c
     float m_fDistanceBeforeChanges;  // 0x70: Process_Cam_TwoPlayer_InCarAndShooting
     float m_fFovSpeedOverOneFrame;  // 0x74: KeepTrackOfTheSpeed
     uint8 _pad78[0x7c - 0x78];  // 0x78: not declared yet
-    float field_7c;  // 0x7c
+    float m_fPedBetweenCameraHeightOffset;  // 0x7c
     float m_fPlayerInFrontSyphonAngleOffSet;  // 0x80
     float m_fRadiusForDead;  // 0x84
     float m_fRealGroundDist;  // 0x88
-    float field_8c;  // 0x8c
+    float m_fTargetBeta;  // 0x8c
     float m_fTimeElapsedFloat;  // 0x90
     // from here on, Android's members at Android's places
     float m_fTilt;  // 0x94
@@ -496,18 +497,21 @@ public:
     // members only the CamControl draft uses: two more declarations here would move every file's numbers.
     // PC-only, no Android counterparts: CamControl's first-person-on-foot flags (0x1f keeps the ped in MODE_1STPERSON
     // until he moves or the input times out; 0x20 is set when he leaves it by targeting). TaskPlayer.cpp reads 0x20 as
-    // _pad1f[1], so the pad stays as the other side of a union
+    // m_FirstPersonFlags[1], so the array stays as the other side of a union. Their names are the earlier games' (re3's
+    // CCamera; were field_1f, field_20)
     union
     {
-        uint8 _pad1f[0x21 - 0x1f];
+        uint8 m_FirstPersonFlags[0x21 - 0x1f];
         struct
         {
-            bool field_1f;  // 0x1f
-            bool field_20;  // 0x20
+            bool m_bFirstPersonBeingUsed;  // 0x1f
+            bool m_bJustJumpedOutOf1stPersonBecauseOfTarget;  // 0x20
         };
     };
 #else
-    uint8 _pad1f[0x21 - 0x1f];  // 0x1f: not declared yet
+    // 0x1f, 0x20: m_bFirstPersonBeingUsed and m_bJustJumpedOutOf1stPersonBecauseOfTarget, as the NONMATCHING union
+    // above (was _pad1f)
+    uint8 m_FirstPersonFlags[0x21 - 0x1f];
 #endif
     bool m_bIdleOn;  // 0x21
     bool m_bInATunnelAndABigVehicle;  // 0x22

@@ -10985,7 +10985,7 @@ SECTIONS
         build/asm/main/text/func_005533A0.s.o(.text);
         build/asm/main/text/func_005533D0.s.o(.text);
         build/asm/main/text/func_00553600.s.o(.text);
-        build/asm/main/text/func_00553630.s.o(.text);
+        build/asm/main/text/strupr.s.o(.text);
         build/asm/main/text/toupper.s.o(.text);
         build/asm/main/text/func_005536A0.s.o(.text);
         build/asm/main/text/func_00553788.s.o(.text);
@@ -22720,7 +22720,7 @@ SECTIONS
         build/asm/main/text/func_005533A0.s.o(.data);
         build/asm/main/text/func_005533D0.s.o(.data);
         build/asm/main/text/func_00553600.s.o(.data);
-        build/asm/main/text/func_00553630.s.o(.data);
+        build/asm/main/text/strupr.s.o(.data);
         build/asm/main/text/toupper.s.o(.data);
         build/asm/main/text/func_005536A0.s.o(.data);
         build/asm/main/text/func_00553788.s.o(.data);
@@ -34455,7 +34455,7 @@ SECTIONS
         build/asm/main/text/func_005533A0.s.o(.rodata);
         build/asm/main/text/func_005533D0.s.o(.rodata);
         build/asm/main/text/func_00553600.s.o(.rodata);
-        build/asm/main/text/func_00553630.s.o(.rodata);
+        build/asm/main/text/strupr.s.o(.rodata);
         build/asm/main/text/toupper.s.o(.rodata);
         build/asm/main/text/func_005536A0.s.o(.rodata);
         build/asm/main/text/func_00553788.s.o(.rodata);
@@ -46195,7 +46195,7 @@ SECTIONS
         build/asm/main/text/func_005533A0.s.o(.bss);
         build/asm/main/text/func_005533D0.s.o(.bss);
         build/asm/main/text/func_00553600.s.o(.bss);
-        build/asm/main/text/func_00553630.s.o(.bss);
+        build/asm/main/text/strupr.s.o(.bss);
         build/asm/main/text/toupper.s.o(.bss);
         build/asm/main/text/func_005536A0.s.o(.bss);
         build/asm/main/text/func_00553788.s.o(.bss);
@@ -58727,7 +58727,7 @@ SECTIONS
         build/asm/main/data/sbss/D_0066C494.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C498.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C49C.sbss.s.o(.sbss);
-        build/asm/main/data/sbss/D_0066C4A0.sbss.s.o(.sbss);
+        build/asm/main/data/sbss/gbCodeOverlayLoaded.sbss.s.o(.sbss);
         build/asm/main/data/sbss/JustLoadedDontFadeInYet.sbss.s.o(.sbss);
         build/asm/main/data/sbss/StillToFadeOut.sbss.s.o(.sbss);
         build/asm/main/data/sbss/D_0066C4AC.sbss.s.o(.sbss);
@@ -59993,7 +59993,7 @@ SECTIONS
         build/asm/main/data/bss/D_0083D3E0.bss.s.o(.bss);
         build/asm/main/data/bss/D_0083D3F0.bss.s.o(.bss);
         build/asm/main/data/bss/D_0083D400.bss.s.o(.bss);
-        build/asm/main/data/bss/D_0083D410.bss.s.o(.bss);
+        build/asm/main/data/bss/gLoadedCodeOverlayName.bss.s.o(.bss);
         build/asm/main/data/bss/D_0083D430.bss.s.o(.bss);
         build/asm/main/data/bss/D_0083D450.bss.s.o(.bss);
         build/asm/main/data/bss/D_0083D470.bss.s.o(.bss);
@@ -60010,8 +60010,8 @@ SECTIONS
         build/asm/main/data/bss/D_0083D732.bss.s.o(.bss);
         build/asm/main/data/bss/D_0083D780.bss.s.o(.bss);
         build/asm/main/data/bss/D_0083E440.bss.s.o(.bss);
-        build/asm/main/data/bss/D_0083E640.bss.s.o(.bss);
-        build/asm/main/data/bss/D_0083E650.bss.s.o(.bss);
+        build/asm/main/data/bss/gFileLoaderUpVector.bss.s.o(.bss);
+        build/asm/main/data/bss/gFileLoaderUpVector2.bss.s.o(.bss);
         build/asm/main/data/bss/g_fxMan.bss.s.o(.bss);
         build/asm/main/data/bss/D_0083E6F8.bss.s.o(.bss);
         build/asm/main/data/bss/ms_informFriendsEvents__24CInformFriendsEventQueue.bss.s.o(.bss);

@@ -123,24 +123,24 @@ char *FrontEndFilenames[SPRITEI_MOUSE_POINTER][2] = {
 
 CMenuManager::CMenuManager()
 {
-    m_fieldps2_fc = 0;
-    m_fieldps2_100 = 0;
-    m_fieldps2_f8 = false;
-    m_field2c = 0;
+    ScreenXOffset = 0;
+    ScreenYOffset = 0;
+    m_bActivateMenuForPadLoss = false;
+    waypoint_blip = 0;
     bPauseWhenInWidescreen = false;
-    m_field4 = STATS_SCROLL_SPEED_NORMAL;
-    m_field0 = true;
+    m_StatsScrollSpeed = STATS_SCROLL_SPEED_NORMAL;
+    m_StatsScrollDirection = true;
     m_PrefsAudioOutputMode = AE_OUTPUT_MODE_STEREO;
     m_PrefsSfxVolume = VOLUME_MAX;
     m_PrefsMusicVolume = VOLUME_MAX;
     m_PrefsUseBass = true;
     m_PrefsAutoRetune = true;
-    m_field5a = false;
-    m_field5b = false;
+    m_bWaitingForMapStreaming = false;
+    m_bAllStreamingStuffLoaded = false;
     m_PrefsRadioStation = CAEAudioUtility::GetRandomNumberInRange(RS_CLASSIC_HIP_HOP, RS_OFF);
-    m_fieldps2_5c = true;
-    m_fieldps2_5d = -1;
-    m_field3c = BRIGHTNESS_DEFAULT;
+    m_bUnusedSetFlag = true;
+    m_UnusedIndex = -1;
+    m_PrefsBrightness = BRIGHTNESS_DEFAULT;
     m_PrefsLOD = CRenderer::GetLodDistanceScale();
     m_KeyPressedCode = -1;
     bFrontEnd_ReloadObrTxtGxt = false;
@@ -148,25 +148,25 @@ CMenuManager::CMenuManager()
     m_PrefsShowLegend = false;
     m_PrefsUseWideScreen = false;
     m_PrefsFrameLimiter = false;
-    m_fieldps2_51 = true;
-    m_fieldps2_52 = true;
+    m_PrefsOnOffOption9 = true;
+    m_PrefsOnOffOption10 = true;
     m_PrefsLanguage = LANGUAGE_ENGLISH;
     m_previousLanguage = LANGUAGE_ENGLISH;
     m_SystemLanguage = LANGUAGE_ENGLISH;
-    m_fieldps2_54 = false;
+    m_bUnusedClearedFlag = false;
     m_PrefsUseVibration = true;
     m_PrefsDisplayHud = true;
-    m_field24 = 0;
+    m_PrefsRadarMode = 0;
     for (UInt8 i = 0; i < NUM_MAP_LEGEND_GROUPS; i++)
-        m_field45[i] = true;
+        m_PrefsMapLegend[i] = true;
     m_DisplayControllerOnFoot = false;
-    m_field32 = false;
-    m_field33 = false;
+    m_bDontDrawFrontEnd = false;
+    m_bActivateMenuNextFrame = false;
     m_PrefsKeyboardLanguage = 1;
-    m_field5c = false;
-    m_field5f = false;
+    m_bMenuActive = false;
+    m_bIsSaveDone = false;
     WantsToLoad = false;
-    m_fieldf4 = false;
+    m_bStartUpFrontEndRequested = false;
     // The PS2 initializes the map scale to 500.0 at 0x0023359C.
     NEW_MAP_SCALE = 500.0f;
     MAP_OFFSET_X = MAP_CENTRE_X;
@@ -174,12 +174,12 @@ CMenuManager::CMenuManager()
 }
 
 // The PS2's (0x2335C0) clears the gallery's state and unlocks the zone the player's in, opens the map (or, with
-// m_field35, screen 38) and reads the memory card's slots
+// m_bEnteredViaGallery, screen 38) and reads the memory card's slots
 void CMenuManager::Initialise()
 {
     TimeToStopPadShaking = 0;
-    m_fieldps2_5e = true;
-    m_fieldps2_174 = 0;
+    recheckNumPhotos = true;
+    m_bSlotInfoPopulated = 0;
     CurrentSelectedRealPhoto = 0;
     CurrentMaxRealPhotos = 0;
     CurrentMaxGalleryImages = 0;
@@ -188,7 +188,7 @@ void CMenuManager::Initialise()
     TimeToStopPadShaking = 0;
     CCamera::m_bUseMouse3rdPerson = false;
     CurrentOption = 0;
-    m_field15f = 0;
+    SelectedSlot = 0;
     BriefDisplay = NUM_BRIEFS_SHOWN - 1;
     NEW_MAP_SCALE = MAP_MAX_SCALE;
 
@@ -205,23 +205,23 @@ void CMenuManager::Initialise()
     CRadar::SetMapCentreToPlayerCoords();
 
     CPad::StopPadsShaking();
-    if (!m_fieldf4)
+    if (!m_bStartUpFrontEndRequested)
     {
-        if (!m_field35)
+        if (!m_bEnteredViaGallery)
         {
             SwitchToNewScreen(SCR_MAP);
             InOptionsMenu = false;
-            m_fieldps2_178 = 3;
+            m_StartScreenTab = 3;
         }
         else
         {
             SwitchToNewScreen(38);  // the PS2's screen 38, unnamed yet
             InOptionsMenu = true;
-            m_fieldps2_178 = 7;
+            m_StartScreenTab = 7;
         }
     }
     m_PrefsRadioStation = AudioEngine.GetCurrentRadioStationID();
-    m_field30 = MENU_NONE;
+    m_SysMenu = MENU_NONE;
     CFileMgr::SetDir("");
     TheMemoryCard.PopulateSlotInfo(0);
     CTimer::StartUserPause();
@@ -275,7 +275,7 @@ void CMenuManager::LoadAllTextures()
     CTimer::Update();
 }
 
-// The PS2's (0x233960) has two TXDs to let go, and clears m_fieldps2_176 either way
+// The PS2's (0x233960) has two TXDs to let go, and clears m_bAdjustingScreenPosition either way
 void CMenuManager::UnloadTextures()
 {
     int32 FrontEndTxdId;
@@ -295,7 +295,7 @@ void CMenuManager::UnloadTextures()
 
         TexturesLoaded = false;
     }
-    m_fieldps2_176 = false;
+    m_bAdjustingScreenPosition = false;
 }
 
 void CMenuManager::SwapTexturesRound(bool8 loadMap)
@@ -398,10 +398,10 @@ void CMenuManager::InitialiseChangedLanguageSettings()
     }
 }
 
-// The PS2's (0x233d90): no quitting test or main screen to resolve, and the screen m_fieldps2_178 picks
+// The PS2's (0x233d90): no quitting test or main screen to resolve, and the screen m_StartScreenTab picks
 void CMenuManager::DrawFrontEnd()
 {
-    if (m_field32)
+    if (m_bDontDrawFrontEnd)
         return;
 
     CFont::SetAlphaFade(255.0f);
@@ -411,9 +411,9 @@ void CMenuManager::DrawFrontEnd()
     SetFrontEndRenderStates();
     if (CurrentOption == 0 && aScreens[CurrentScreen].m_aEntries[0].m_nAction == MENU_PS2_SUBTITLE)
         CurrentOption = 1;
-    if (!InOptionsMenu && !m_fieldf4)
+    if (!InOptionsMenu && !m_bStartUpFrontEndRequested)
     {
-        switch (m_fieldps2_178)
+        switch (m_StartScreenTab)
         {
         case 1:
             CurrentScreen = SCR_GAME;
@@ -453,7 +453,7 @@ void CMenuManager::DrawBackground()
 
     if (CheckControllerDisconnected(true))
     {
-        m_fieldps2_174 = 0;
+        m_bSlotInfoPopulated = 0;
         return;
     }
 
@@ -595,9 +595,9 @@ void CMenuManager::SkipEmptyGallerySlots(int8 direction)
             }
             if (CurrentGallerySelected > CurrentMaxGalleryImages - 1)
             {
-                if (m_field35)
+                if (m_bEnteredViaGallery)
                     return;
-                if (m_fieldps2_3a)
+                if (m_bFakeEnteredViaGallery)
                     return;
                 direction = -1;
                 CurrentSelectedRealPhoto = CurrentMaxRealPhotos - 1;
@@ -612,10 +612,10 @@ void CMenuManager::RenderHeadingOptionsMenu(bool8)
 {
     if (!(CurrentScreen == SCR_MAP || CurrentScreen == SCR_GALLERY || CurrentScreen == 38) || !InOptionsMenu)
     {
-        if (!m_field35)
+        if (!m_bEnteredViaGallery)
         {
 
-            if (!m_fieldf4)
+            if (!m_bStartUpFrontEndRequested)
             {
                 CFont::SetFontStyle(FO_FONT_STYLE_HEADING);
                 CFont::SetEdge(2);
@@ -646,7 +646,7 @@ void CMenuManager::RenderHeadingOptionsMenu(bool8)
                 CFont::GetStringWidth(TheText.Get("FEH_DIS"), false, false);
 
                 // These lookups are present in retail even though their returned title is unused.
-                switch (m_fieldps2_178)
+                switch (m_StartScreenTab)
                 {
                 case 2:
                     TheText.Get("FEH_BRI");
@@ -680,49 +680,49 @@ void CMenuManager::RenderHeadingOptionsMenu(bool8)
                 int firstRowY = DEFAULT_SCREEN_HEIGHT - 65;
                 int secondRowY = firstRowY + 20;
 
-                if (m_fieldps2_178 == 1)
+                if (m_StartScreenTab == 1)
                     CFont::SetColor(CRGBA(225, 225, 225, 255));
                 else
                     CFont::SetColor(CRGBA(144, 98, 16, 255));
                 CFont::PrintString(loadX, static_cast<float>(firstRowY), TheText.Get("FEH_LOA"));
 
-                if (m_fieldps2_178 == 2)
+                if (m_StartScreenTab == 2)
                     CFont::SetColor(CRGBA(225, 225, 225, 255));
                 else
                     CFont::SetColor(CRGBA(144, 98, 16, 255));
                 CFont::PrintString(briefX, static_cast<float>(firstRowY), TheText.Get("FEH_BRI"));
 
-                if (m_fieldps2_178 == 3)
+                if (m_StartScreenTab == 3)
                     CFont::SetColor(CRGBA(225, 225, 225, 255));
                 else
                     CFont::SetColor(CRGBA(144, 98, 16, 255));
                 CFont::PrintString(mapX, static_cast<float>(firstRowY), TheText.Get("FEH_MAP"));
 
-                if (m_fieldps2_178 == 4)
+                if (m_StartScreenTab == 4)
                     CFont::SetColor(CRGBA(225, 225, 225, 255));
                 else
                     CFont::SetColor(CRGBA(144, 98, 16, 255));
                 CFont::PrintString(statsX, static_cast<float>(firstRowY), TheText.Get("FEH_STA"));
 
-                if (m_fieldps2_178 == 5)
+                if (m_StartScreenTab == 5)
                     CFont::SetColor(CRGBA(225, 225, 225, 255));
                 else
                     CFont::SetColor(CRGBA(144, 98, 16, 255));
                 CFont::PrintString(controllerX, static_cast<float>(secondRowY), TheText.Get("FEH_CON"));
 
-                if (m_fieldps2_178 == 6)
+                if (m_StartScreenTab == 6)
                     CFont::SetColor(CRGBA(225, 225, 225, 255));
                 else
                     CFont::SetColor(CRGBA(144, 98, 16, 255));
                 CFont::PrintString(audioX, static_cast<float>(secondRowY), TheText.Get("FEH_AUD"));
 
-                if (m_fieldps2_178 == 7)
+                if (m_StartScreenTab == 7)
                     CFont::SetColor(CRGBA(225, 225, 225, 255));
                 else
                     CFont::SetColor(CRGBA(144, 98, 16, 255));
                 CFont::PrintString(galleryX, static_cast<float>(secondRowY), TheText.Get("FEH_GAL"));
 
-                if (m_fieldps2_178 == 8)
+                if (m_StartScreenTab == 8)
                     CFont::SetColor(CRGBA(225, 225, 225, 255));
                 else
                     CFont::SetColor(CRGBA(144, 98, 16, 255));
@@ -731,7 +731,7 @@ void CMenuManager::RenderHeadingOptionsMenu(bool8)
                 CFont::SetEdge(0);
             }
 
-            if (m_fieldps2_176)
+            if (m_bAdjustingScreenPosition)
             {
                 CSprite2d::DrawRect(CRect(DEFAULT_SCREEN_WIDTH - 4.0f, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT),
                                    CRGBA(225, 225, 225, 255));
@@ -764,7 +764,7 @@ void CMenuManager::DrawStandardMenus(bool8 DrawingCurrentScreen)
     CFont::SetCentreSize(DEFAULT_SCREEN_WIDTH);
 
     if (CurrentScreen != 38)
-        m_fieldps2_174 = false;
+        m_bSlotInfoPopulated = false;
     switch (CurrentScreen)
     {
     case SCR_STATS:
@@ -781,10 +781,10 @@ void CMenuManager::DrawStandardMenus(bool8 DrawingCurrentScreen)
         PrintGallery();
         break;
     case 38:  // the gallery's picture, drawn once the card's there
-        if (!m_fieldps2_174 && TheMemoryCard.PopulateSlotInfo(0) != 0)
+        if (!m_bSlotInfoPopulated && TheMemoryCard.PopulateSlotInfo(0) != 0)
         {
             PrintGalleryPicture();
-            m_fieldps2_174 = true;
+            m_bSlotInfoPopulated = true;
         }
         break;
     }
@@ -815,7 +815,7 @@ void CMenuManager::DrawStandardMenus(bool8 DrawingCurrentScreen)
         switch (CurrentScreen)
         {
         case SCR_SAVEGAMEPROCEED:
-            switch (CGenericGameStorage::GetSlot(m_field15f))
+            switch (CGenericGameStorage::GetSlot(SelectedSlot))
             {
             case SLOT_FILLED:
                 pMainString = TheText.Get("FESZ_QO");
@@ -875,7 +875,7 @@ void CMenuManager::DrawStandardMenus(bool8 DrawingCurrentScreen)
         else
             CFont::SetColor(CRGBA(74, 90, 107, 255));
 
-        switch (aScreens[CurrentScreen].m_aEntries[OptionLoop].m_Unknown10[0])
+        switch (aScreens[CurrentScreen].m_aEntries[OptionLoop].m_nAlign[0])
         {
         case MENU_ALIGN_LEFT:
             CFont::SetOrientation(FO_LEFT);
@@ -1040,7 +1040,7 @@ void CMenuManager::DrawStandardMenus(bool8 DrawingCurrentScreen)
                 }
                 break;
             case 29:  // the radar's mode
-                switch (m_field24)
+                switch (m_PrefsRadarMode)
                 {
                 case RADAR_MODE_MAP_AND_BLIPS:
                     pExtraString = TheText.Get("FED_RDM");
@@ -1077,14 +1077,14 @@ void CMenuManager::DrawStandardMenus(bool8 DrawingCurrentScreen)
                 else
                     pExtraString = TheText.Get("FEM_OFF");
                 break;
-            case 9:  // m_fieldps2_51's
-                if (m_fieldps2_51)
+            case 9:  // m_PrefsOnOffOption9's
+                if (m_PrefsOnOffOption9)
                     pExtraString = TheText.Get("FEM_ON");
                 else
                     pExtraString = TheText.Get("FEM_OFF");
                 break;
-            case 10:  // m_fieldps2_52's
-                if (m_fieldps2_52)
+            case 10:  // m_PrefsOnOffOption10's
+                if (m_PrefsOnOffOption10)
                     pExtraString = TheText.Get("FEM_ON");
                 else
                     pExtraString = TheText.Get("FEM_OFF");
@@ -1117,7 +1117,7 @@ void CMenuManager::DrawStandardMenus(bool8 DrawingCurrentScreen)
                 {
                     if (!ArrowPosition)
                     {
-                        switch (aScreens[CurrentScreen].m_aEntries[OptionLoop].m_Unknown10[0])
+                        switch (aScreens[CurrentScreen].m_aEntries[OptionLoop].m_nAlign[0])
                         {
                         case MENU_ALIGN_LEFT:
                             ArrowPosition =
@@ -1149,7 +1149,7 @@ void CMenuManager::DrawStandardMenus(bool8 DrawingCurrentScreen)
             {
             case MENUOPT_PS2_SLIDER_BRIGHTNESS:
                 DisplaySlider(StretchX(SLIDER_X), StretchY(130.0f), StretchY(SLIDER_START_HEIGHT), StretchY(SLIDER_END_HEIGHT),
-                              StretchX(SLIDER_LENGTH), m_field3c / BRIGHTNESS_MAX, StretchX(SLIDER_SEGMENT_WIDTH));
+                              StretchX(SLIDER_LENGTH), m_PrefsBrightness / BRIGHTNESS_MAX, StretchX(SLIDER_SEGMENT_WIDTH));
                 break;
             case MENUOPT_PS2_SLIDER_MUSICVOLUME:
                 DisplaySlider(StretchX(SLIDER_X), StretchY(125.0f), StretchY(SLIDER_START_HEIGHT), StretchY(SLIDER_END_HEIGHT),
@@ -1211,7 +1211,7 @@ void CMenuManager::PrintRadioStationList()
                                                   StretchX(65.0f), StretchY(65.0f), CRGBA(255, 255, 255, 255));
 }
 
-// PC only: Android's is empty. The current category's stats scroll up the screen (m_field0 picks the way, m_field4
+// PC only: Android's is empty. The current category's stats scroll up the screen (m_StatsScrollDirection picks the way, m_StatsScrollSpeed
 // the speed) and fade in and out at the edges, with the criminal rating above them
 void CMenuManager::PrintStats()
 {
@@ -1235,12 +1235,12 @@ void CMenuManager::PrintStats()
 
     if (CTimer::m_snTimeInMillisecondsPauseMode - LastScrollTime > STATS_SCROLL_TIME)
     {
-        if (m_field4 > 0.0f)
+        if (m_StatsScrollSpeed > 0.0f)
         {
-            if (m_field0)
-                StatScroll += StretchY(STATS_SCROLL_STEP) / m_field4;
+            if (m_StatsScrollDirection)
+                StatScroll += StretchY(STATS_SCROLL_STEP) / m_StatsScrollSpeed;
             else
-                StatScroll -= StretchY(STATS_SCROLL_STEP) / m_field4;
+                StatScroll -= StretchY(STATS_SCROLL_STEP) / m_StatsScrollSpeed;
         }
         LastScrollTime = CTimer::m_snTimeInMillisecondsPauseMode;
     }
@@ -1352,9 +1352,9 @@ void CMenuManager::PrintGallery()
                 CFont::PrintString(StretchX(320.0f), StretchY(150.0f), TheText.Get("FES_NOC"));
             else
                 CFont::PrintString(StretchX(320.0f), StretchY(150.0f), TheText.Get("FES_NOF"));
-            m_fieldps2_5e = true;
+            recheckNumPhotos = true;
         }
-        else if (!bPleaseWaitShown && m_fieldps2_5e)
+        else if (!bPleaseWaitShown && recheckNumPhotos)
         {
             // counting the photos takes a while
             if ((uint32)TheMemoryCard.GetNumberOfGalleryPictures(0) > 20)
@@ -1369,13 +1369,13 @@ void CMenuManager::PrintGallery()
         else
         {
             bPleaseWaitShown = false;
-            if (m_fieldps2_5e)
+            if (recheckNumPhotos)
             {
                 CurrentMaxGalleryImages = TheMemoryCard.GetNumberOfGalleryPictures(0);
                 CurrentMaxRealPhotos = CountGalleryPhotos();
                 CurrentGallerySelected = CurrentMaxGalleryImages;
                 CurrentSelectedRealPhoto = CurrentMaxRealPhotos;
-                m_fieldps2_5e = false;
+                recheckNumPhotos = false;
             }
             CFont::SetFontStyle(FO_FONT_STYLE_HEADING);
             sprintf(gString, "%d", CurrentMaxRealPhotos);
@@ -1414,12 +1414,12 @@ void CMenuManager::PrintGallery()
     bool bNewPhoto = false;  // invented name: the slot past the last photo, for a new one (GAL_SES)
     if (!bPhotoRead)
     {
-        if (m_fieldps2_5e)
+        if (recheckNumPhotos)
         {
             CurrentMaxRealPhotos = CountGalleryPhotos();
             CurrentMaxGalleryImages = TheMemoryCard.GetNumberOfGalleryPictures(0);
         }
-        if (m_field35 || m_fieldps2_3a)
+        if (m_bEnteredViaGallery || m_bFakeEnteredViaGallery)
         {
             CurrentMaxRealPhotos++;
             CurrentMaxGalleryImages++;
@@ -1429,7 +1429,7 @@ void CMenuManager::PrintGallery()
 
         if (CurrentMaxGalleryImages == 0 || PollMemoryCardSlotInfo(0) == false)
         {
-            m_fieldps2_5e = true;
+            recheckNumPhotos = true;
             CurrentGallerySelected = 0;
             CurrentMaxGalleryImages = 0;
             SwapTexturesRound(false);
@@ -1437,7 +1437,7 @@ void CMenuManager::PrintGallery()
             FrontEndSprites[SPRITEI_MENU_BACKGROUND8].Draw(
                 CRect(DEFAULT_SCREEN_WIDTH - StretchX(440.0f), 0.0f, DEFAULT_SCREEN_WIDTH, StretchY(128.0f)),
                 CRGBA(255, 255, 255, 255));
-            if (m_field35)
+            if (m_bEnteredViaGallery)
             {
                 SwitchToNewScreen(50);
                 InOptionsMenu = true;
@@ -1447,7 +1447,7 @@ void CMenuManager::PrintGallery()
             return;
         }
 
-        if (!(m_field35 || m_fieldps2_3a) || CurrentSelectedRealPhoto < CurrentMaxRealPhotos - 1)
+        if (!(m_bEnteredViaGallery || m_bFakeEnteredViaGallery) || CurrentSelectedRealPhoto < CurrentMaxRealPhotos - 1)
         {
             if (CurrentGallerySelected > LoadedPhoto)
                 SkipEmptyGallerySlots(1);
@@ -1456,7 +1456,7 @@ void CMenuManager::PrintGallery()
 
             if (CurrentMaxGalleryImages == 0 || TheMemoryCard.PopulateSlotInfo(0) == 0)
             {
-                m_fieldps2_5e = true;
+                recheckNumPhotos = true;
                 CurrentGallerySelected = 0;
                 CurrentMaxGalleryImages = 0;
                 SwapTexturesRound(false);
@@ -1472,7 +1472,7 @@ void CMenuManager::PrintGallery()
                     JumpToGenericMessageScreen(37, "FEH_GAL", "FES_LCE");
                     InOptionsMenu = true;
                 }
-                else if (m_field35 || m_fieldps2_3a)
+                else if (m_bEnteredViaGallery || m_bFakeEnteredViaGallery)
                 {
                     SwitchToNewScreen(44);
                     InOptionsMenu = true;
@@ -1500,7 +1500,7 @@ void CMenuManager::PrintGallery()
                     JumpToGenericMessageScreen(37, "FEH_GAL", "FES_LCE");
                     InOptionsMenu = true;
                 }
-                else if (m_field35 || m_fieldps2_3a)
+                else if (m_bEnteredViaGallery || m_bFakeEnteredViaGallery)
                 {
                     SwitchToNewScreen(44);
                     InOptionsMenu = true;
@@ -1549,7 +1549,7 @@ void CMenuManager::PrintGallery()
         CFont::SetColor(CRGBA(225, 225, 225, 255));
         CFont::SetEdge(2);
         CFont::SetOrientation(FO_RIGHT);
-        if (m_field35 || m_fieldps2_3a)
+        if (m_bEnteredViaGallery || m_bFakeEnteredViaGallery)
             sprintf(gString, "%d/%d", MIN(CurrentSelectedRealPhoto + 1, CurrentMaxRealPhotos), CurrentMaxRealPhotos);
         else
             sprintf(gString, "%d/%d (%d)", MIN(CurrentSelectedRealPhoto + 1, CurrentMaxRealPhotos), CurrentMaxRealPhotos,
@@ -1582,9 +1582,9 @@ void CMenuManager::PrintGallery()
                     bPhotoRead = false;
                     bReadOK = false;
                     InOptionsMenu = false;
-                    m_fieldps2_5e = true;
+                    recheckNumPhotos = true;
                     ScrollRepeat = 0;
-                    m_field32 = true;
+                    m_bDontDrawFrontEnd = true;
                 }
                 // triangle, or the pad or the card gone: out of the photo
                 if (CPad::GetPad(0)->ButtonTriangleJustDown() || CPad::bPadNotConnected[0] || CPad::bPadNotConnected[1] ||
@@ -1598,7 +1598,7 @@ void CMenuManager::PrintGallery()
                         CRect(DEFAULT_SCREEN_WIDTH - StretchX(440.0f), 0.0f, DEFAULT_SCREEN_WIDTH, StretchY(128.0f)),
                         CRGBA(255, 255, 255, 255));
                     bPhotoShown = false;
-                    m_fieldps2_5e = true;
+                    recheckNumPhotos = true;
                     LoadedPhoto = FRONTEND_NONE;
                     bPhotoRead = false;
                     if (!bReadOK)
@@ -1606,14 +1606,14 @@ void CMenuManager::PrintGallery()
                         JumpToGenericMessageScreen(37, "FEH_GAL", "FES_LCE");
                         InOptionsMenu = true;
                     }
-                    else if (m_field35 || m_fieldps2_3a)
+                    else if (m_bEnteredViaGallery || m_bFakeEnteredViaGallery)
                     {
                         SwitchToNewScreen(44);
                         InOptionsMenu = true;
                     }
                     else
                     {
-                        m_fieldps2_5e = true;
+                        recheckNumPhotos = true;
                         InOptionsMenu = false;
                     }
                     bReadOK = false;
@@ -1634,7 +1634,7 @@ void CMenuManager::PrintGallery()
                     bPhotoRead = false;
                     bReadOK = false;
                     ScrollRepeat = 0;
-                    if (!m_field35 && !m_fieldps2_3a)
+                    if (!m_bEnteredViaGallery && !m_bFakeEnteredViaGallery)
                         SwitchToNewScreen(45);
                     else if (CurrentSelectedRealPhoto < CurrentMaxRealPhotos - 1 && !bNewPhoto)
                         SwitchToNewScreen(54);
@@ -1647,7 +1647,7 @@ void CMenuManager::PrintGallery()
                     InOptionsMenu = true;
                 }
                 // circle: delete the photo
-                if (!bNewPhoto && !ScrollRepeat && !m_field35 && !m_fieldps2_3a && CPad::GetPad(0)->ButtonCircleJustDown())
+                if (!bNewPhoto && !ScrollRepeat && !m_bEnteredViaGallery && !m_bFakeEnteredViaGallery && CPad::GetPad(0)->ButtonCircleJustDown())
                 {
                     AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_SELECT, 0.0f, 1.0f);
                     SwapTexturesRound(false);
@@ -1673,7 +1673,7 @@ void CMenuManager::PrintGallery()
                     CRect(DEFAULT_SCREEN_WIDTH - StretchX(440.0f), 0.0f, DEFAULT_SCREEN_WIDTH, StretchY(128.0f)),
                     CRGBA(255, 255, 255, 255));
                 bPhotoShown = false;
-                m_fieldps2_5e = true;
+                recheckNumPhotos = true;
                 LoadedPhoto = FRONTEND_NONE;
                 bPhotoRead = false;
                 ScrollRepeat = 0;
@@ -1682,14 +1682,14 @@ void CMenuManager::PrintGallery()
                     JumpToGenericMessageScreen(37, "FEH_GAL", "FES_LCE");
                     InOptionsMenu = true;
                 }
-                else if (m_field35 || m_fieldps2_3a)
+                else if (m_bEnteredViaGallery || m_bFakeEnteredViaGallery)
                 {
                     SwitchToNewScreen(44);
                     InOptionsMenu = true;
                 }
                 else
                 {
-                    m_fieldps2_5e = true;
+                    recheckNumPhotos = true;
                     InOptionsMenu = false;
                 }
                 bReadOK = false;
@@ -1750,7 +1750,7 @@ void CMenuManager::PrintGallery()
                     LoadedPhoto += 2;
                 if (CurrentGallerySelected > LoadedPhoto)
                     LoadedPhoto -= 2;
-                if (!m_field35 && !m_fieldps2_3a)
+                if (!m_bEnteredViaGallery && !m_bFakeEnteredViaGallery)
                 {
                     if (CurrentGallerySelected > LoadedPhoto)
                         SkipEmptyGallerySlots(1);
@@ -1766,7 +1766,7 @@ void CMenuManager::PrintGallery()
                             CRect(DEFAULT_SCREEN_WIDTH - StretchX(440.0f), 0.0f, DEFAULT_SCREEN_WIDTH, StretchY(128.0f)),
                             CRGBA(255, 255, 255, 255));
                         bPhotoShown = false;
-                        m_fieldps2_5e = true;
+                        recheckNumPhotos = true;
                         LoadedPhoto = FRONTEND_NONE;
                         bPhotoRead = false;
                         if (!bReadOK)
@@ -1774,14 +1774,14 @@ void CMenuManager::PrintGallery()
                             JumpToGenericMessageScreen(37, "FEH_GAL", "FES_LCE");
                             InOptionsMenu = true;
                         }
-                        else if (m_field35 || m_fieldps2_3a)
+                        else if (m_bEnteredViaGallery || m_bFakeEnteredViaGallery)
                         {
                             SwitchToNewScreen(44);
                             InOptionsMenu = true;
                         }
                         else
                         {
-                            m_fieldps2_5e = true;
+                            recheckNumPhotos = true;
                             InOptionsMenu = false;
                         }
                         bReadOK = false;
@@ -2026,10 +2026,10 @@ void CMenuManager::PrintMap()
 
     if (!InOptionsMenu)
     {
-        if (m_field30 >= 0)
+        if (m_SysMenu >= 0)
         {
-            CMenuSystem::SwitchOffMenu(m_field30);
-            m_field30 = MENU_NONE;
+            CMenuSystem::SwitchOffMenu(m_SysMenu);
+            m_SysMenu = MENU_NONE;
         }
         MAP_OFFSET_X = MAP_CENTRE_X;
         MAP_OFFSET_Y = MAP_SMALL_CENTRE_Y;
@@ -2070,7 +2070,7 @@ void CMenuManager::PrintMap()
     // the full map waits 400ms after the menu opens, with a message
     if (InOptionsMenu)
     {
-        if (m_field5a && !m_field5b)
+        if (m_bWaitingForMapStreaming && !m_bAllStreamingStuffLoaded)
         {
             MapTimeUpdater = CTimer::m_snTimeInMillisecondsPauseMode;
             status = false;
@@ -2087,13 +2087,13 @@ void CMenuManager::PrintMap()
     Int32 i, j;
     if (InOptionsMenu)
     {
-        if (m_field5b)
-            m_field5a = false;
+        if (m_bAllStreamingStuffLoaded)
+            m_bWaitingForMapStreaming = false;
         if (!status)
         {
             CSprite2d::DrawRect(CRect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT), CRGBA(0, 0, 0, 255));
             SmallMessageScreen("FEM_PWT");
-            m_field5b = true;
+            m_bAllStreamingStuffLoaded = true;
         }
         else
         {
@@ -2158,7 +2158,7 @@ void CMenuManager::PrintMap()
 
     if (InOptionsMenu)
     {
-        char *AreaName = (char *)CUserDisplay::PlaceName.GetForMap(m_field70, m_field74);
+        char *AreaName = (char *)CUserDisplay::PlaceName.GetForMap(m_MapCursorX, m_MapCursorY);
 
         // black round the map, in a grey frame (as the gallery's picture)
         CSprite2d::DrawRect(CRect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, max_n), CRGBA(0, 0, 0, 255));
@@ -2174,7 +2174,7 @@ void CMenuManager::PrintMap()
         {
             DisplayHelperTextPS2(0, false);
             if (CTheZones::ZonesRevealed >= MAP_ZONES_REVEALED_FOR_ALL_BLIPS ||
-                CTheZones::GetCurrentZoneLockedOrUnlocked(m_field70, m_field74))
+                CTheZones::GetCurrentZoneLockedOrUnlocked(m_MapCursorX, m_MapCursorY))
             {
                 CFont::SetFontStyle(FO_FONT_STYLE_HEADING);
                 CFont::SetWrapx(DEFAULT_HUD_WIDTH);
@@ -2222,8 +2222,8 @@ void CMenuManager::PrintMap()
         }
     }
 
-    if (status && m_field30 >= 0)
-        CMenuSystem::Process(m_field30);
+    if (status && m_SysMenu >= 0)
+        CMenuSystem::Process(m_SysMenu);
     DisplayingMap = false;
     CFont::SetWrapx(DEFAULT_SCREEN_WIDTH - 10);
     CFont::SetRightJustifyWrap(10.0f);
@@ -2334,7 +2334,7 @@ void CMenuManager::JumpToGenericMessageScreen(int8 NewScreen, const char *Headin
         aScreens[CurrentScreen].m_aEntries[1].m_nTargetMenu = SCR_GAME;
         break;
     case 37:
-        if (m_field35 || m_fieldps2_3a)
+        if (m_bEnteredViaGallery || m_bFakeEnteredViaGallery)
         {
             aScreens[CurrentScreen].m_aEntries[1].m_nAction = 6;
             aScreens[CurrentScreen].m_aEntries[1].m_nTargetMenu = 44;
@@ -2353,11 +2353,11 @@ void CMenuManager::JumpToGenericMessageScreen(int8 NewScreen, const char *Headin
 // The PS2's (0x239FD0): the pad stops shaking half a second after the vibration option started it
 void CMenuManager::Process()
 {
-    if (m_field5c)
+    if (m_bMenuActive)
     {
         if (TimeToStopPadShaking && CTimer::m_snTimeInMillisecondsPauseMode - TimeToStopPadShaking > 500)
             CPad::StopPadsShaking();
-        ProcessStreaming(m_field5b);
+        ProcessStreaming(m_bAllStreamingStuffLoaded);
         UserInput();
         ProcessFileActions();
     }
@@ -2415,13 +2415,13 @@ void CMenuManager::ProcessUserInput(bool8 GoDownMenu, bool8 GoUpMenu, bool8 Ente
         switch (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction)
         {
         case 55:  // the gallery, from the start: the photos on the card
-            m_fieldps2_3a = true;
+            m_bFakeEnteredViaGallery = true;
             if (CountGalleryPhotos())
             {
                 SwitchToNewScreen(SCR_GALLERY);
                 SwapTexturesRound(true);
                 InOptionsMenu = true;
-                m_fieldps2_5e = true;
+                recheckNumPhotos = true;
                 CurrentGallerySelected = CurrentSelectedRealPhoto = TheMemoryCard.GetNumberOfGalleryPictures(0) + 1;
             }
             else
@@ -2434,12 +2434,12 @@ void CMenuManager::ProcessUserInput(bool8 GoDownMenu, bool8 GoUpMenu, bool8 Ente
             }
             break;
         case 56:  // the gallery
-            if (!m_fieldps2_3a)
+            if (!m_bFakeEnteredViaGallery)
             {
                 SwitchToNewScreen(SCR_GALLERY);
                 SwapTexturesRound(true);
                 InOptionsMenu = true;
-                m_fieldps2_5e = true;
+                recheckNumPhotos = true;
                 CurrentGallerySelected = CurrentSelectedRealPhoto = TheMemoryCard.GetNumberOfGalleryPictures(0);
                 break;
             }
@@ -2449,17 +2449,17 @@ void CMenuManager::ProcessUserInput(bool8 GoDownMenu, bool8 GoUpMenu, bool8 Ente
                 CMemoryMgr::Free(gallery_image_buffer);
                 gallery_image_buffer = NULL;
             }
-            if (m_field35)
-                m_field32 = true;
+            if (m_bEnteredViaGallery)
+                m_bDontDrawFrontEnd = true;
         case 39:
-            m_field4 = STATS_SCROLL_SPEED_NORMAL;
-            m_field35 = false;
-            m_fieldps2_3a = false;
+            m_StatsScrollSpeed = STATS_SCROLL_SPEED_NORMAL;
+            m_bEnteredViaGallery = false;
+            m_bFakeEnteredViaGallery = false;
             InOptionsMenu = false;
             break;
         case 57:
             InOptionsMenu = false;
-            m_fieldps2_178 = 7;
+            m_StartScreenTab = 7;
         case 4:
         case 6:
         case 5:
@@ -2536,27 +2536,27 @@ void CMenuManager::ProcessUserInput(bool8 GoDownMenu, bool8 GoUpMenu, bool8 Ente
             SwitchToNewScreen(SCR_AUDIO);
             break;
         case 37:
-            m_fieldps2_176 = !m_fieldps2_176;
+            m_bAdjustingScreenPosition = !m_bAdjustingScreenPosition;
             break;
         case 38:
             SwitchToNewScreen(29);
-            if (!m_fieldf4)
+            if (!m_bStartUpFrontEndRequested)
                 strncpy(aScreens[CurrentScreen].m_szTitle, "FEH_GAL", MENU_TEXT_KEY_LENGTH);
             break;
         case 21:  // a save slot to load or delete
             if (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nTextType >= 2 &&
                 aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nTextType <= 9)
             {
-                m_field15f = CurrentOption - 1;
+                SelectedSlot = CurrentOption - 1;
                 switch (CurrentScreen)
                 {
                 case SCR_LOADGAME:
-                    if (!(CGenericGameStorage::GetSlot(m_field15f) == SLOT_FREE ||
-                          CGenericGameStorage::GetSlot(m_field15f) == SLOT_CORRUPTED))
+                    if (!(CGenericGameStorage::GetSlot(SelectedSlot) == SLOT_FREE ||
+                          CGenericGameStorage::GetSlot(SelectedSlot) == SLOT_CORRUPTED))
                         SwitchToNewScreen(SCR_SURETOLOAD);
                     break;
                 case SCR_DELETEGAME:
-                    if (CGenericGameStorage::GetSlot(m_field15f) != SLOT_FREE)
+                    if (CGenericGameStorage::GetSlot(SelectedSlot) != SLOT_FREE)
                         SwitchToNewScreen(SCR_SURETODELETE);
                     break;
                 }
@@ -2566,7 +2566,7 @@ void CMenuManager::ProcessUserInput(bool8 GoDownMenu, bool8 GoUpMenu, bool8 Ente
             if (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nTextType >= 2 &&
                 aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nTextType <= 9)
             {
-                m_field15f = CurrentOption - 1;
+                SelectedSlot = CurrentOption - 1;
                 SwitchToNewScreen(SCR_SAVEGAMEPROCEED);
             }
             break;
@@ -2583,17 +2583,17 @@ void CMenuManager::ProcessUserInput(bool8 GoDownMenu, bool8 GoUpMenu, bool8 Ente
             DoRWStuffStartOfFrame(0, 0, 0, 0, 0, 0, 0);
             DoRWStuffEndOfFrame();
             DoSettingsBeforeStartingAGame();
-            m_field32 = true;
+            m_bDontDrawFrontEnd = true;
             break;
         case 23:  // resume
-            m_field32 = true;
+            m_bDontDrawFrontEnd = true;
             break;
         }
         ProcessOnOffMenuOptions();
 
         if (!GoBackOneMenu)
         {
-            if (!m_fieldf4 && aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nTextType >= 2 &&
+            if (!m_bStartUpFrontEndRequested && aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nTextType >= 2 &&
                 aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nTextType <= 9 &&
                 CGenericGameStorage::GetSlot(CurrentOption - 1) != SLOT_FILLED)
                 AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_ERROR, 0.0f, 1.0f);
@@ -2609,27 +2609,27 @@ void CMenuManager::ProcessUserInput(bool8 GoDownMenu, bool8 GoUpMenu, bool8 Ente
         case 2:  // the stats' scroll: its way, then its speed (normal, fast, stopped)
             if (LeftRight == 1)
             {
-                if (!m_field0 && m_field4 == 0.0f)
-                    m_field4 = STATS_SCROLL_SPEED_NORMAL;
-                else if (!m_field0)
-                    m_field4 = 0.0f;
-                else if (m_field4 == 0.0f)
-                    m_field4 = STATS_SCROLL_SPEED_NORMAL;
-                else if (m_field4 == STATS_SCROLL_SPEED_NORMAL)
-                    m_field4 = STATS_SCROLL_SPEED_FAST;
-                m_field0 = true;
+                if (!m_StatsScrollDirection && m_StatsScrollSpeed == 0.0f)
+                    m_StatsScrollSpeed = STATS_SCROLL_SPEED_NORMAL;
+                else if (!m_StatsScrollDirection)
+                    m_StatsScrollSpeed = 0.0f;
+                else if (m_StatsScrollSpeed == 0.0f)
+                    m_StatsScrollSpeed = STATS_SCROLL_SPEED_NORMAL;
+                else if (m_StatsScrollSpeed == STATS_SCROLL_SPEED_NORMAL)
+                    m_StatsScrollSpeed = STATS_SCROLL_SPEED_FAST;
+                m_StatsScrollDirection = true;
             }
             else
             {
-                if (m_field0 && m_field4 == 0.0f)
-                    m_field4 = STATS_SCROLL_SPEED_NORMAL;
-                else if (m_field0)
-                    m_field4 = 0.0f;
-                else if (m_field4 == 0.0f)
-                    m_field4 = STATS_SCROLL_SPEED_NORMAL;
-                else if (m_field4 == STATS_SCROLL_SPEED_NORMAL)
-                    m_field4 = STATS_SCROLL_SPEED_FAST;
-                m_field0 = false;
+                if (m_StatsScrollDirection && m_StatsScrollSpeed == 0.0f)
+                    m_StatsScrollSpeed = STATS_SCROLL_SPEED_NORMAL;
+                else if (m_StatsScrollDirection)
+                    m_StatsScrollSpeed = 0.0f;
+                else if (m_StatsScrollSpeed == 0.0f)
+                    m_StatsScrollSpeed = STATS_SCROLL_SPEED_NORMAL;
+                else if (m_StatsScrollSpeed == STATS_SCROLL_SPEED_NORMAL)
+                    m_StatsScrollSpeed = STATS_SCROLL_SPEED_FAST;
+                m_StatsScrollDirection = false;
             }
             break;
         case 19:  // the radio station
@@ -2657,11 +2657,11 @@ void CMenuManager::ProcessUserInput(bool8 GoDownMenu, bool8 GoUpMenu, bool8 Ente
             SaveSettings();
             break;
         case 29:  // the radar's mode
-            m_field24 += LeftRight;
-            if (m_field24 < RADAR_MODE_MAP_AND_BLIPS)
-                m_field24 = RADAR_MODE_OFF;
-            if (m_field24 > RADAR_MODE_OFF)
-                m_field24 = RADAR_MODE_MAP_AND_BLIPS;
+            m_PrefsRadarMode += LeftRight;
+            if (m_PrefsRadarMode < RADAR_MODE_MAP_AND_BLIPS)
+                m_PrefsRadarMode = RADAR_MODE_OFF;
+            if (m_PrefsRadarMode > RADAR_MODE_OFF)
+                m_PrefsRadarMode = RADAR_MODE_MAP_AND_BLIPS;
             SaveSettings();
             break;
         case 35:  // the audio output
@@ -2681,88 +2681,88 @@ void CMenuManager::ProcessUserInput(bool8 GoDownMenu, bool8 GoUpMenu, bool8 Ente
 
 // PC only: Android's is empty
 // The PS2's (0x23ADA0): the start button opens the menu (not from the gallery's options), and so does a pad going
-// missing (m_fieldps2_f8); not on the memory card's busy screens. The menus' code is the mc.pm overlay's
+// missing (m_bActivateMenuForPadLoss); not on the memory card's busy screens. The menus' code is the mc.pm overlay's
 void CMenuManager::SwitchMenuOnAndOff()
 {
     if ((!TheCamera.m_WideScreenOn || bPauseWhenInWidescreen) && !CCredits::bCreditsGoing &&
         !AudioEngine.IsRadioRetuneInProgress())
     {
-        if ((CPad::GetPad(0)->StartJustDown() && (CurrentScreen != SCR_GALLERY || !InOptionsMenu)) || m_field32 ||
-            m_field33 || m_fieldps2_f8)
+        if ((CPad::GetPad(0)->StartJustDown() && (CurrentScreen != SCR_GALLERY || !InOptionsMenu)) || m_bDontDrawFrontEnd ||
+            m_bActivateMenuNextFrame || m_bActivateMenuForPadLoss)
         {
             if (CurrentScreen == SCR_SAVE_WARNING_SCR || CurrentScreen == SCR_DELETE_WARNING || CurrentScreen == 29 ||
                 CurrentScreen == 40 || CurrentScreen == 42 || CurrentScreen == 43 || CurrentScreen == 41)
             {
-                m_field32 = false;
+                m_bDontDrawFrontEnd = false;
                 return;
             }
-            if (m_fieldps2_f8)
+            if (m_bActivateMenuForPadLoss)
             {
                 if (!CPad::bPadNotConnected[0] && !CPad::bPadLost[0] && !CPad::bPadNotConnected[1] &&
                     !CPad::bPadLost[1])
                 {
-                    m_fieldps2_f8 = false;
+                    m_bActivateMenuForPadLoss = false;
                     return;
                 }
-                m_fieldps2_f8 = false;
-                m_field33 = true;
+                m_bActivateMenuForPadLoss = false;
+                m_bActivateMenuNextFrame = true;
             }
-            if (!m_field5c && !m_field33 && !m_field32)
+            if (!m_bMenuActive && !m_bActivateMenuNextFrame && !m_bDontDrawFrontEnd)
                 CUserDisplay::PlaceName.ProcessAfterFrontEndShutDown();
-            if ((!m_field35 || !m_field33) && !WantsToLoad)
+            if ((!m_bEnteredViaGallery || !m_bActivateMenuNextFrame) && !WantsToLoad)
             {
                 AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_START, 0.0f, 1.0f);
                 AudioEngine.Service();
             }
 
-            m_field5c = !m_field5c;
-            if (m_field32)
-                m_field5c = false;
-            if (m_field33)
-                m_field5c = true;
+            m_bMenuActive = !m_bMenuActive;
+            if (m_bDontDrawFrontEnd)
+                m_bMenuActive = false;
+            if (m_bActivateMenuNextFrame)
+                m_bMenuActive = true;
 
-            if (!m_field5c)
+            if (!m_bMenuActive)
             {
                 AudioEngine.StopRadio(NULL, false);
-                if (m_field30 >= 0)
+                if (m_SysMenu >= 0)
                 {
-                    CMenuSystem::SwitchOffMenu(m_field30);
-                    m_field30 = MENU_NONE;
+                    CMenuSystem::SwitchOffMenu(m_SysMenu);
+                    m_SysMenu = MENU_NONE;
                 }
-                m_field35 = false;
-                m_fieldps2_3a = false;
+                m_bEnteredViaGallery = false;
+                m_bFakeEnteredViaGallery = false;
                 if (CMBlur::BlurOn)
                     CMBlur::MotionBlurOpen(Scene.camera);
                 else
                     CMBlur::MotionBlurClose();
-                if (!m_fieldf4)
+                if (!m_bStartUpFrontEndRequested)
                 {
                     AudioEngine.Service();
                     CVector pos = FindPlayerCentreOfWorld_NoSniperShift(0);
                     CRadar::StreamRadarSections(pos);
                     CStreaming::LoadAllRequestedModels(false);
                 }
-                m_field4 = STATS_SCROLL_SPEED_NORMAL;
+                m_StatsScrollSpeed = STATS_SCROLL_SPEED_NORMAL;
                 SaveSettings();
-                m_fieldps2_10c = 0;
-                m_fieldps2_108 = 0;
+                m_UnusedResetOnClose2 = 0;
+                m_UnusedResetOnClose1 = 0;
                 UnloadTextures();
                 CTimer::EndUserPause();
                 CTimer::Update();
                 CPad::GetPad(0)->JustOutOfFrontEnd = 25;
                 CPad::GetPad(0)->LastTimeTouched = 0;
                 CPad::GetPad(1)->LastTimeTouched = 0;
-                if (m_fieldf4)
+                if (m_bStartUpFrontEndRequested)
                 {
                     TheCamera.SetFadeColour(0, 0, 0);
                     TheCamera.Fade(0.0f, CCamera::FADE_OUT);
                     TheCamera.ProcessFade();
                     TheCamera.Fade(0.2f, CCamera::FADE_IN);
                 }
-                m_fieldf4 = false;
+                m_bStartUpFrontEndRequested = false;
                 ForgetCodeOverlay();
             }
-            else if (!m_fieldf4)
+            else if (!m_bStartUpFrontEndRequested)
             {
                 DoRWStuffStartOfFrame(0, 0, 0, 0, 0, 0, 255);
                 DoRWStuffEndOfFrame();
@@ -2771,16 +2771,16 @@ void CMenuManager::SwitchMenuOnAndOff()
                 LoadCodeOverlay("mc.pm", _overlay_load);
                 Initialise();
                 LoadAllTextures();
-                if (m_field35)
+                if (m_bEnteredViaGallery)
                 {
-                    m_fieldps2_5e = 1;
+                    recheckNumPhotos = 1;
                     SwapTexturesRound(true);
                 }
             }
         }
     }
 
-    if (m_field5f)
+    if (m_bIsSaveDone)
     {
         DoRWStuffStartOfFrame(0, 0, 0, 0, 0, 0, 255);
         DoRWStuffEndOfFrame();
@@ -2789,9 +2789,9 @@ void CMenuManager::SwitchMenuOnAndOff()
         AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_START, 0.0f, 1.0f);
         AudioEngine.Service();
         LoadCodeOverlay("mc.pm", _overlay_load);
-        m_field5f = false;
-        m_field5c = true;
-        m_fieldf4 = true;
+        m_bIsSaveDone = false;
+        m_bMenuActive = true;
+        m_bStartUpFrontEndRequested = true;
         InOptionsMenu = true;
         Initialise();
         LoadAllTextures();
@@ -2806,23 +2806,23 @@ void CMenuManager::SwitchMenuOnAndOff()
             CurrentScreen = 32;
         }
     }
-    m_field32 = false;
-    m_field33 = false;
+    m_bDontDrawFrontEnd = false;
+    m_bActivateMenuNextFrame = false;
 }
 
 void CMenuManager::DoSettingsBeforeStartingAGame()
 {
     for (int32 i = 0; i < NUM_RADIO_STATIONS; i++)
         CStats::FavoriteRadioStationList[i] = 0;
-    if (m_field5c)
+    if (m_bMenuActive)
         AudioEngine.Reset();
     m_PrefsRadioStation = CAEAudioUtility::GetRandomNumberInRange(RS_CLASSIC_HIP_HOP, RS_OFF);
-    m_field32 = true;
+    m_bDontDrawFrontEnd = true;
     m_WantsToRestartGame = true;
-    if (m_field2c)
+    if (waypoint_blip)
     {
-        CRadar::ClearBlip(m_field2c);
-        m_field2c = 0;
+        CRadar::ClearBlip(waypoint_blip);
+        waypoint_blip = 0;
     }
     CStats::UpdateRespectStat(true);
     CCheat::m_bHasPlayerCheated = false;
@@ -2898,43 +2898,43 @@ void CMenuManager::ProcessMenuOptions(int8 LeftRight, bool8 *GoBackOneMenu, bool
         SaveSettings();
         break;
     case MENUOPT_SCROLL_STATS:
-        // PC only: the stats scroll (m_field4 its speed, m_field0 its direction): the way it's going speeds it up,
+        // PC only: the stats scroll (m_StatsScrollSpeed its speed, m_StatsScrollDirection its direction): the way it's going speeds it up,
         // the other way stops it or starts it
         if (LeftRight == 1)
         {
-            if (!m_field0)
+            if (!m_StatsScrollDirection)
             {
-                if (m_field4 == 0.0f)
-                    m_field4 = STATS_SCROLL_SPEED_NORMAL;
+                if (m_StatsScrollSpeed == 0.0f)
+                    m_StatsScrollSpeed = STATS_SCROLL_SPEED_NORMAL;
                 else
-                    m_field4 = 0.0f;
+                    m_StatsScrollSpeed = 0.0f;
             }
             else
             {
-                if (m_field4 == 0.0f)
-                    m_field4 = STATS_SCROLL_SPEED_NORMAL;
-                else if (m_field4 == STATS_SCROLL_SPEED_NORMAL)
-                    m_field4 = STATS_SCROLL_SPEED_FAST;
+                if (m_StatsScrollSpeed == 0.0f)
+                    m_StatsScrollSpeed = STATS_SCROLL_SPEED_NORMAL;
+                else if (m_StatsScrollSpeed == STATS_SCROLL_SPEED_NORMAL)
+                    m_StatsScrollSpeed = STATS_SCROLL_SPEED_FAST;
             }
-            m_field0 = true;
+            m_StatsScrollDirection = true;
         }
         else
         {
-            if (m_field0)
+            if (m_StatsScrollDirection)
             {
-                if (m_field4 == 0.0f)
-                    m_field4 = STATS_SCROLL_SPEED_NORMAL;
+                if (m_StatsScrollSpeed == 0.0f)
+                    m_StatsScrollSpeed = STATS_SCROLL_SPEED_NORMAL;
                 else
-                    m_field4 = 0.0f;
+                    m_StatsScrollSpeed = 0.0f;
             }
             else
             {
-                if (m_field4 == 0.0f)
-                    m_field4 = STATS_SCROLL_SPEED_NORMAL;
-                else if (m_field4 == STATS_SCROLL_SPEED_NORMAL)
-                    m_field4 = STATS_SCROLL_SPEED_FAST;
+                if (m_StatsScrollSpeed == 0.0f)
+                    m_StatsScrollSpeed = STATS_SCROLL_SPEED_NORMAL;
+                else if (m_StatsScrollSpeed == STATS_SCROLL_SPEED_NORMAL)
+                    m_StatsScrollSpeed = STATS_SCROLL_SPEED_FAST;
             }
-            m_field0 = false;
+            m_StatsScrollDirection = false;
         }
         break;
     case MENUOPT_CHANNEL:
@@ -2962,11 +2962,11 @@ void CMenuManager::ProcessMenuOptions(int8 LeftRight, bool8 *GoBackOneMenu, bool
         SaveSettings();
         break;
     case MENUOPT_RADAR_MODE:
-        m_field24 += LeftRight;
-        if (m_field24 < 0)
-            m_field24 = RADAR_MODE_OFF;
-        if (m_field24 > RADAR_MODE_OFF)
-            m_field24 = RADAR_MODE_MAP_AND_BLIPS;
+        m_PrefsRadarMode += LeftRight;
+        if (m_PrefsRadarMode < 0)
+            m_PrefsRadarMode = RADAR_MODE_OFF;
+        if (m_PrefsRadarMode > RADAR_MODE_OFF)
+            m_PrefsRadarMode = RADAR_MODE_MAP_AND_BLIPS;
         SaveSettings();
         break;
     case MENUOPT_YES:
@@ -2985,16 +2985,16 @@ void CMenuManager::ProcessMenuOptions(int8 LeftRight, bool8 *GoBackOneMenu, bool
         if (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nTextType >= TI_SLOT1 &&
             aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nTextType <= TI_SLOT8)
         {
-            m_field15f = CurrentOption - 1;
+            SelectedSlot = CurrentOption - 1;
             switch (CurrentScreen)
             {
             case SCR_LOADGAME:
-                if (CGenericGameStorage::GetSlot(m_field15f) != SLOT_FREE &&
-                    CGenericGameStorage::GetSlot(m_field15f) != SLOT_CORRUPTED)
+                if (CGenericGameStorage::GetSlot(SelectedSlot) != SLOT_FREE &&
+                    CGenericGameStorage::GetSlot(SelectedSlot) != SLOT_CORRUPTED)
                     SwitchToNewScreen(SCR_SURETOLOAD);
                 break;
             case SCR_DELETEGAME:
-                if (CGenericGameStorage::GetSlot(m_field15f) != SLOT_FREE)
+                if (CGenericGameStorage::GetSlot(SelectedSlot) != SLOT_FREE)
                     SwitchToNewScreen(SCR_SURETODELETE);
                 break;
             }
@@ -3004,7 +3004,7 @@ void CMenuManager::ProcessMenuOptions(int8 LeftRight, bool8 *GoBackOneMenu, bool
         if (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nTextType >= TI_SLOT1 &&
             aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nTextType <= TI_SLOT8)
         {
-            m_field15f = CurrentOption - 1;
+            SelectedSlot = CurrentOption - 1;
             SwitchToNewScreen(SCR_SAVEGAMEPROCEED);
         }
         break;
@@ -3015,10 +3015,10 @@ void CMenuManager::ProcessMenuOptions(int8 LeftRight, bool8 *GoBackOneMenu, bool
     case MENUOPT_NEWGAME:
         CGame::bMissionPackGame = 0;
         DoSettingsBeforeStartingAGame();
-        m_field32 = true;
+        m_bDontDrawFrontEnd = true;
         break;
     case MENUOPT_LEAVESAFEHOUSE:
-        m_field32 = true;
+        m_bDontDrawFrontEnd = true;
         break;
     }
 }
@@ -3078,16 +3078,16 @@ void CMenuManager::ProcessOnOffMenuOptions()
 
 // Android's handles only the brief. PC's also saves the stats (S) and has the map's controls, which Android's
 // Menu_MapUpdate (MobileMenuMap.cpp) took over, hence its names: zooming, moving the map and the cursor (MAP_AREA,
-// m_field70) with the keys, the pad or the mouse, the waypoint and the legend's blip menu
+// m_MapCursorX) with the keys, the pad or the mouse, the waypoint and the legend's blip menu
 void CMenuManager::CheckSliderMovement(int8 LeftRight)
 {
     switch (aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction)
     {
     case MENUOPT_PS2_SLIDER_BRIGHTNESS:
         // no gamma here on the PS2
-        m_field3c += LeftRight * BRIGHTNESS_STEP;
-        m_field3c = MAX(0, m_field3c);
-        m_field3c = MIN(m_field3c, BRIGHTNESS_MAX);
+        m_PrefsBrightness += LeftRight * BRIGHTNESS_STEP;
+        m_PrefsBrightness = MAX(0, m_PrefsBrightness);
+        m_PrefsBrightness = MIN(m_PrefsBrightness, BRIGHTNESS_MAX);
         SaveSettings();
         break;
     case MENUOPT_PS2_SLIDER_MUSICVOLUME:
@@ -3127,7 +3127,7 @@ void CMenuManager::SwitchToNewScreen(int8 newCurrentScreen)
 
     if (CurrentScreen == 44)
     {
-        if (m_field35)
+        if (m_bEnteredViaGallery)
         {
             SwapTexturesRound(true);
             CurrentScreen = 38;
@@ -3188,7 +3188,7 @@ void CMenuManager::ScrollRadioStations(Int8 direction)
 
 // The PS2's (0x23B9F0): the options' own input while they're open (InOptionsMenu): the brief's scrolling, the gallery's
 // message (screen 38: cross shows the photos, triangle goes back to the game), the map and the display's position
-// (m_fieldps2_176). The map has the pad only: circle sets the waypoint, L2 and R2 zoom about the cursor, the stick and
+// (m_bAdjustingScreenPosition). The map has the pad only: circle sets the waypoint, L2 and R2 zoom about the cursor, the stick and
 // the d-pad move the cursor (and the map, at its edges), cross shows the legend, and R1 held the legend's groups as a
 // menu of their own
 void CMenuManager::AdditionalOptionInput(bool8 *pGoUpMenu, bool8 *pGoDownMenu)
@@ -3218,12 +3218,12 @@ void CMenuManager::AdditionalOptionInput(bool8 *pGoUpMenu, bool8 *pGoDownMenu)
         case 38:  // the gallery's message
             if (CPad::GetPad(0)->ButtonCrossJustDown())
             {
-                m_fieldps2_3a = true;
+                m_bFakeEnteredViaGallery = true;
                 if (CountGalleryPhotos())
                 {
                     SwitchToNewScreen(SCR_GALLERY);
                     InOptionsMenu = true;
-                    m_fieldps2_5e = true;
+                    recheckNumPhotos = true;
                     CurrentGallerySelected = CurrentSelectedRealPhoto = TheMemoryCard.GetNumberOfGalleryPictures(0) + 1;
                 }
                 else
@@ -3244,11 +3244,11 @@ void CMenuManager::AdditionalOptionInput(bool8 *pGoUpMenu, bool8 *pGoDownMenu)
                     gallery_image_buffer = NULL;
                 }
                 SwapTexturesRound(false);
-                m_field32 = true;
+                m_bDontDrawFrontEnd = true;
             }
             break;
         case SCR_MAP:
-            if (!m_field5b)
+            if (!m_bAllStreamingStuffLoaded)
             {
                 static UInt32 LastMapPress;
                 CVector2D radarPt;
@@ -3268,25 +3268,25 @@ void CMenuManager::AdditionalOptionInput(bool8 *pGoUpMenu, bool8 *pGoDownMenu)
                 float percentage_x = centre_pos_x / NEW_MAP_SCALE;
                 float percentage_y = centre_pos_y / NEW_MAP_SCALE;
 
-                if (m_field30 < 0)
+                if (m_SysMenu < 0)
                 {
                     // the waypoint
                     if (CPad::GetPad(0)->ButtonCircleJustDown())
                     {
                         if (!CTheScripts::HideAllFrontEndMapBlips && !CTheScripts::bPlayerIsOffTheMap)
                         {
-                            if (m_field2c)
+                            if (waypoint_blip)
                             {
                                 AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_BACK, 0.0f, 1.0f);
-                                CRadar::ClearBlip(m_field2c);
-                                m_field2c = 0;
+                                CRadar::ClearBlip(waypoint_blip);
+                                waypoint_blip = 0;
                             }
                             else
                             {
                                 AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_SELECT, 0.0f, 1.0f);
-                                m_field2c = CRadar::SetCoordBlip(BLIPTYPE_COORDS, CVector(m_field70, m_field74, 0.0f), 0,
+                                waypoint_blip = CRadar::SetCoordBlip(BLIPTYPE_COORDS, CVector(m_MapCursorX, m_MapCursorY, 0.0f), 0,
                                                                  BLIPDISPLAY_BLIPONLY, "CODEWAY");
-                                CRadar::SetBlipSprite(m_field2c, RADAR_SPRITE_WAYPOINT);
+                                CRadar::SetBlipSprite(waypoint_blip, RADAR_SPRITE_WAYPOINT);
                             }
                         }
                     }
@@ -3295,7 +3295,7 @@ void CMenuManager::AdditionalOptionInput(bool8 *pGoUpMenu, bool8 *pGoDownMenu)
                     if (CPad::GetPad(0)->NewState.LeftShoulder2 && !CPad::GetPad(0)->NewState.RightShoulder2 &&
                         MAP_PRESS_DUE(LastMapPress))
                     {
-                        CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_field70, m_field74));
+                        CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_MapCursorX, m_MapCursorY));
                         CRadar::LimitRadarPoint(radarPt);
                         CRadar::TransformRadarPointToScreenSpace(screenPt, radarPt);
                         centre_pos_x -= screenPt.x - MAP_CENTRE_X;
@@ -3311,34 +3311,34 @@ void CMenuManager::AdditionalOptionInput(bool8 *pGoUpMenu, bool8 *pGoDownMenu)
                         else
                             NEW_MAP_SCALE = 1100;
 
-                        CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_field70, m_field74));
+                        CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_MapCursorX, m_MapCursorY));
                         CRadar::LimitRadarPoint(radarPt);
                         CRadar::TransformRadarPointToScreenSpace(screenPt, radarPt);
                         while (screenPt.x > max_e - MAP_CURSOR_MARGIN)
                         {
-                            m_field70 -= 1.0f;
-                            CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_field70, m_field74));
+                            m_MapCursorX -= 1.0f;
+                            CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_MapCursorX, m_MapCursorY));
                             CRadar::LimitRadarPoint(radarPt);
                             CRadar::TransformRadarPointToScreenSpace(screenPt, radarPt);
                         }
                         while (screenPt.x < max_w + MAP_CURSOR_MARGIN)
                         {
-                            m_field70 += 1.0f;
-                            CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_field70, m_field74));
+                            m_MapCursorX += 1.0f;
+                            CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_MapCursorX, m_MapCursorY));
                             CRadar::LimitRadarPoint(radarPt);
                             CRadar::TransformRadarPointToScreenSpace(screenPt, radarPt);
                         }
                         while (screenPt.y < max_n + MAP_CURSOR_MARGIN)
                         {
-                            m_field74 -= 1.0f;
-                            CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_field70, m_field74));
+                            m_MapCursorY -= 1.0f;
+                            CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_MapCursorX, m_MapCursorY));
                             CRadar::LimitRadarPoint(radarPt);
                             CRadar::TransformRadarPointToScreenSpace(screenPt, radarPt);
                         }
                         while (screenPt.y > max_s - MAP_CURSOR_MARGIN)
                         {
-                            m_field74 += 1.0f;
-                            CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_field70, m_field74));
+                            m_MapCursorY += 1.0f;
+                            CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_MapCursorX, m_MapCursorY));
                             CRadar::LimitRadarPoint(radarPt);
                             CRadar::TransformRadarPointToScreenSpace(screenPt, radarPt);
                         }
@@ -3360,7 +3360,7 @@ void CMenuManager::AdditionalOptionInput(bool8 *pGoUpMenu, bool8 *pGoDownMenu)
                             NEW_MAP_SCALE = 500.0f;
                     }
 
-                    CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_field70, m_field74));
+                    CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_MapCursorX, m_MapCursorY));
                     CRadar::LimitRadarPoint(radarPt);
                     CRadar::TransformRadarPointToScreenSpace(screenPt, radarPt);
 
@@ -3390,19 +3390,19 @@ void CMenuManager::AdditionalOptionInput(bool8 *pGoUpMenu, bool8 *pGoDownMenu)
                         if (map_limit_right <= max_e || screenPt.x < MAP_CENTRE_X)
                         {
                             if (MAP_PRESS_DUE(LastMapPress) && screenPt.x < max_e - MAP_CURSOR_MARGIN)
-                                m_field70 -= (-XAxis / MAP_AXIS_MAX) * (MAP_SCROLL_SPEED_KEYS * MAP_SCROLL_STEP);
+                                m_MapCursorX -= (-XAxis / MAP_AXIS_MAX) * (MAP_SCROLL_SPEED_KEYS * MAP_SCROLL_STEP);
                         }
                         else
                         {
                             if (MAP_PRESS_DUE(LastMapPress))
                                 MAP_OFFSET_X -= (XAxis / MAP_AXIS_MAX) * MAP_SCROLL_STEP;
-                            CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_field70, m_field74));
+                            CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_MapCursorX, m_MapCursorY));
                             CRadar::LimitRadarPoint(radarPt);
                             CRadar::TransformRadarPointToScreenSpace(screenPt, radarPt);
                             while (map_limit_right > max_e && screenPt.x < MAP_CENTRE_X)
                             {
-                                m_field70 += 1.0f;
-                                CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_field70, m_field74));
+                                m_MapCursorX += 1.0f;
+                                CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_MapCursorX, m_MapCursorY));
                                 CRadar::LimitRadarPoint(radarPt);
                                 CRadar::TransformRadarPointToScreenSpace(screenPt, radarPt);
                             }
@@ -3413,19 +3413,19 @@ void CMenuManager::AdditionalOptionInput(bool8 *pGoUpMenu, bool8 *pGoDownMenu)
                         if (map_limit_left >= max_w || screenPt.x > MAP_CENTRE_X)
                         {
                             if (MAP_PRESS_DUE(LastMapPress) && screenPt.x > max_w + MAP_CURSOR_MARGIN)
-                                m_field70 += MAP_SCROLL_SPEED_KEYS * MAP_SCROLL_STEP * (XAxis / MAP_AXIS_MAX);
+                                m_MapCursorX += MAP_SCROLL_SPEED_KEYS * MAP_SCROLL_STEP * (XAxis / MAP_AXIS_MAX);
                         }
                         else
                         {
                             if (MAP_PRESS_DUE(LastMapPress))
                                 MAP_OFFSET_X += (-XAxis / MAP_AXIS_MAX) * MAP_SCROLL_STEP;
-                            CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_field70, m_field74));
+                            CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_MapCursorX, m_MapCursorY));
                             CRadar::LimitRadarPoint(radarPt);
                             CRadar::TransformRadarPointToScreenSpace(screenPt, radarPt);
                             while (map_limit_left < max_w && screenPt.x > MAP_CENTRE_X)
                             {
-                                m_field70 -= 1.0f;
-                                CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_field70, m_field74));
+                                m_MapCursorX -= 1.0f;
+                                CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_MapCursorX, m_MapCursorY));
                                 CRadar::LimitRadarPoint(radarPt);
                                 CRadar::TransformRadarPointToScreenSpace(screenPt, radarPt);
                             }
@@ -3436,19 +3436,19 @@ void CMenuManager::AdditionalOptionInput(bool8 *pGoUpMenu, bool8 *pGoDownMenu)
                         if (map_limit_bottom <= max_s || screenPt.y < MAP_CENTRE_Y)
                         {
                             if (MAP_PRESS_DUE(LastMapPress) && screenPt.y < max_s - MAP_CURSOR_MARGIN)
-                                m_field74 -= MAP_SCROLL_SPEED_KEYS * MAP_SCROLL_STEP * (YAxis / MAP_AXIS_MAX);
+                                m_MapCursorY -= MAP_SCROLL_SPEED_KEYS * MAP_SCROLL_STEP * (YAxis / MAP_AXIS_MAX);
                         }
                         else
                         {
                             if (MAP_PRESS_DUE(LastMapPress))
                                 MAP_OFFSET_Y -= (YAxis / MAP_AXIS_MAX) * MAP_SCROLL_STEP;
-                            CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_field70, m_field74));
+                            CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_MapCursorX, m_MapCursorY));
                             CRadar::LimitRadarPoint(radarPt);
                             CRadar::TransformRadarPointToScreenSpace(screenPt, radarPt);
                             while (map_limit_bottom > max_s && screenPt.y < MAP_CENTRE_Y)
                             {
-                                m_field74 -= 1.0f;
-                                CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_field70, m_field74));
+                                m_MapCursorY -= 1.0f;
+                                CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_MapCursorX, m_MapCursorY));
                                 CRadar::LimitRadarPoint(radarPt);
                                 CRadar::TransformRadarPointToScreenSpace(screenPt, radarPt);
                             }
@@ -3459,19 +3459,19 @@ void CMenuManager::AdditionalOptionInput(bool8 *pGoUpMenu, bool8 *pGoDownMenu)
                         if (map_limit_top >= max_n || screenPt.y > MAP_CENTRE_Y)
                         {
                             if (MAP_PRESS_DUE(LastMapPress) && screenPt.y > max_n + MAP_CURSOR_MARGIN)
-                                m_field74 += (-YAxis / MAP_AXIS_MAX) * (MAP_SCROLL_SPEED_KEYS * MAP_SCROLL_STEP);
+                                m_MapCursorY += (-YAxis / MAP_AXIS_MAX) * (MAP_SCROLL_SPEED_KEYS * MAP_SCROLL_STEP);
                         }
                         else
                         {
                             if (MAP_PRESS_DUE(LastMapPress))
                                 MAP_OFFSET_Y += (-YAxis / MAP_AXIS_MAX) * MAP_SCROLL_STEP;
-                            CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_field70, m_field74));
+                            CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_MapCursorX, m_MapCursorY));
                             CRadar::LimitRadarPoint(radarPt);
                             CRadar::TransformRadarPointToScreenSpace(screenPt, radarPt);
                             while (map_limit_top < max_n && screenPt.y > MAP_CENTRE_Y)
                             {
-                                m_field74 += 1.0f;
-                                CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_field70, m_field74));
+                                m_MapCursorY += 1.0f;
+                                CRadar::TransformRealWorldPointToRadarSpace(radarPt, CVector2D(m_MapCursorX, m_MapCursorY));
                                 CRadar::LimitRadarPoint(radarPt);
                                 CRadar::TransformRadarPointToScreenSpace(screenPt, radarPt);
                             }
@@ -3488,85 +3488,85 @@ void CMenuManager::AdditionalOptionInput(bool8 *pGoUpMenu, bool8 *pGoDownMenu)
                     if (map_limit_bottom < max_s)
                         MAP_OFFSET_Y += max_s - map_limit_bottom;
 
-                    if (m_field70 > 3000)
-                        m_field70 = 3000;
-                    if (m_field70 < -3000)
-                        m_field70 = -3000;
-                    if (m_field74 > 3000)
-                        m_field74 = 3000;
-                    if (m_field74 < -3000)
-                        m_field74 = -3000;
+                    if (m_MapCursorX > 3000)
+                        m_MapCursorX = 3000;
+                    if (m_MapCursorX < -3000)
+                        m_MapCursorX = -3000;
+                    if (m_MapCursorY > 3000)
+                        m_MapCursorY = 3000;
+                    if (m_MapCursorY < -3000)
+                        m_MapCursorY = -3000;
 
                     // cross shows and hides the legend
                     if (CPad::GetPad(0)->ButtonCrossJustDown())
                         m_PrefsShowLegend = !m_PrefsShowLegend;
                 }
 
-                // R1 held shows the legend's groups (m_field45) as a menu of their own, to switch on and off
-                if (CPad::GetPad(0)->RightShoulder1JustDown() && m_field30 == MENU_NONE)
+                // R1 held shows the legend's groups (m_PrefsMapLegend) as a menu of their own, to switch on and off
+                if (CPad::GetPad(0)->RightShoulder1JustDown() && m_SysMenu == MENU_NONE)
                 {
                     char BlipText[NUM_MAP_LEGEND_GROUPS][10];
                     AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_SELECT, 0.0f, 1.0f);
-                    m_field30 = CMenuSystem::CreateNewMenu(MENU_TYPE_STANDARD, "FEP_OPT", 77.0f, 250.0f, 100.0f, 2, true,
+                    m_SysMenu = CMenuSystem::CreateNewMenu(MENU_TYPE_STANDARD, "FEP_OPT", 77.0f, 250.0f, 100.0f, 2, true,
                                                            true, true);
-                    CMenuSystem::InsertMenu(m_field30, 0, NULL, "FED_BL1", "FED_BL2", "FED_BL3", "FED_BL4", "FED_BL5",
+                    CMenuSystem::InsertMenu(m_SysMenu, 0, NULL, "FED_BL1", "FED_BL2", "FED_BL3", "FED_BL4", "FED_BL5",
                                             NULL, NULL, NULL, NULL, NULL, NULL, NULL);
-                    if (m_field45[0])
+                    if (m_PrefsMapLegend[0])
                         strcpy(BlipText[0], "FEM_ON");
                     else
                         strcpy(BlipText[0], "FEM_OFF");
-                    if (m_field45[1])
+                    if (m_PrefsMapLegend[1])
                         strcpy(BlipText[1], "FEM_ON");
                     else
                         strcpy(BlipText[1], "FEM_OFF");
-                    if (m_field45[2])
+                    if (m_PrefsMapLegend[2])
                         strcpy(BlipText[2], "FEM_ON");
                     else
                         strcpy(BlipText[2], "FEM_OFF");
-                    if (m_field45[3])
+                    if (m_PrefsMapLegend[3])
                         strcpy(BlipText[3], "FEM_ON");
                     else
                         strcpy(BlipText[3], "FEM_OFF");
-                    if (m_field45[4])
+                    if (m_PrefsMapLegend[4])
                         strcpy(BlipText[4], "FEM_ON");
                     else
                         strcpy(BlipText[4], "FEM_OFF");
-                    CMenuSystem::InsertMenu(m_field30, 1, NULL, BlipText[0], BlipText[1], BlipText[2], BlipText[3],
+                    CMenuSystem::InsertMenu(m_SysMenu, 1, NULL, BlipText[0], BlipText[1], BlipText[2], BlipText[3],
                                             BlipText[4], NULL, NULL, NULL, NULL, NULL, NULL, NULL);
                 }
-                if (m_field30 >= 0)
+                if (m_SysMenu >= 0)
                 {
-                    Int8 Accepted = CMenuSystem::CheckForAccept(m_field30);
+                    Int8 Accepted = CMenuSystem::CheckForAccept(m_SysMenu);
                     if (Accepted >= 0)
                     {
                         char BlipText[NUM_MAP_LEGEND_GROUPS][10];
-                        m_field45[Accepted] = !m_field45[Accepted];
-                        if (m_field45[0])
+                        m_PrefsMapLegend[Accepted] = !m_PrefsMapLegend[Accepted];
+                        if (m_PrefsMapLegend[0])
                             strcpy(BlipText[0], "FEM_ON");
                         else
                             strcpy(BlipText[0], "FEM_OFF");
-                        if (m_field45[1])
+                        if (m_PrefsMapLegend[1])
                             strcpy(BlipText[1], "FEM_ON");
                         else
                             strcpy(BlipText[1], "FEM_OFF");
-                        if (m_field45[2])
+                        if (m_PrefsMapLegend[2])
                             strcpy(BlipText[2], "FEM_ON");
                         else
                             strcpy(BlipText[2], "FEM_OFF");
-                        if (m_field45[3])
+                        if (m_PrefsMapLegend[3])
                             strcpy(BlipText[3], "FEM_ON");
                         else
                             strcpy(BlipText[3], "FEM_OFF");
-                        if (m_field45[4])
+                        if (m_PrefsMapLegend[4])
                             strcpy(BlipText[4], "FEM_ON");
                         else
                             strcpy(BlipText[4], "FEM_OFF");
-                        CMenuSystem::InsertMenu(m_field30, 1, NULL, BlipText[0], BlipText[1], BlipText[2],
+                        CMenuSystem::InsertMenu(m_SysMenu, 1, NULL, BlipText[0], BlipText[1], BlipText[2],
                                                 BlipText[3], BlipText[4], NULL, NULL, NULL, NULL, NULL, NULL, NULL);
-                        if (CMenuSystem::CheckForSelected(m_field30) == NUM_MAP_LEGEND_GROUPS - 1)
-                            CMenuSystem::SetActiveMenuItem(m_field30, 0);
+                        if (CMenuSystem::CheckForSelected(m_SysMenu) == NUM_MAP_LEGEND_GROUPS - 1)
+                            CMenuSystem::SetActiveMenuItem(m_SysMenu, 0);
                         else
-                            CMenuSystem::SetActiveMenuItem(m_field30, CMenuSystem::CheckForSelected(m_field30) + 1);
+                            CMenuSystem::SetActiveMenuItem(m_SysMenu, CMenuSystem::CheckForSelected(m_SysMenu) + 1);
                     }
                     // R1 let go
                     CPad *pPad = CPad::GetPad(0);
@@ -3574,8 +3574,8 @@ void CMenuManager::AdditionalOptionInput(bool8 *pGoUpMenu, bool8 *pGoDownMenu)
                     if (bReleased)
                     {
                         AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_BACK, 0.0f, 1.0f);
-                        CMenuSystem::SwitchOffMenu(m_field30);
-                        m_field30 = MENU_NONE;
+                        CMenuSystem::SwitchOffMenu(m_SysMenu);
+                        m_SysMenu = MENU_NONE;
                     }
                 }
 
@@ -3585,37 +3585,37 @@ void CMenuManager::AdditionalOptionInput(bool8 *pGoUpMenu, bool8 *pGoDownMenu)
                 FrontEndMenuManager.DisplayingMap = false;
             }
             break;
-        case SCR_DISPLAY:  // the screen's position, with m_fieldps2_176
-            if (m_fieldps2_176)
+        case SCR_DISPLAY:  // the screen's position, with m_bAdjustingScreenPosition
+            if (m_bAdjustingScreenPosition)
             {
                 if (CPad::GetPad(0)->NewState.DPadRight || CPad::GetPad(0)->GetAnalogueLeftRight() > 0)
                 {
-                    if (m_fieldps2_fc < 256)
-                        m_fieldps2_fc += 4;
+                    if (ScreenXOffset < 256)
+                        ScreenXOffset += 4;
                 }
                 if (CPad::GetPad(0)->NewState.DPadLeft || CPad::GetPad(0)->GetAnalogueLeftRight() < 0)
                 {
-                    if (m_fieldps2_fc > -256)
-                        m_fieldps2_fc -= 4;
+                    if (ScreenXOffset > -256)
+                        ScreenXOffset -= 4;
                 }
                 if (CPad::GetPad(0)->NewState.DPadDown || CPad::GetPad(0)->GetAnalogueUpDown() > 0)
                 {
-                    if (m_fieldps2_100 < 50)
-                        m_fieldps2_100++;
+                    if (ScreenYOffset < 50)
+                        ScreenYOffset++;
                 }
                 if (CPad::GetPad(0)->NewState.DPadUp || CPad::GetPad(0)->GetAnalogueUpDown() < 0)
                 {
-                    if (m_fieldps2_100 > -50)
-                        m_fieldps2_100--;
+                    if (ScreenYOffset > -50)
+                        ScreenYOffset--;
                 }
                 if (CPad::GetPad(0)->ButtonCrossJustDown())
                     InOptionsMenu = false;
                 if (CPad::GetPad(0)->ButtonTriangleJustDown())
                 {
-                    m_fieldps2_176 = false;
+                    m_bAdjustingScreenPosition = false;
                     InOptionsMenu = false;
                 }
-                SetScreenPosition(m_fieldps2_fc, m_fieldps2_100);
+                SetScreenPosition(ScreenXOffset, ScreenYOffset);
             }
             break;
         }
@@ -3634,7 +3634,7 @@ void CMenuManager::ProcessFileActions()
             ProcessMemoryCardStatus();
             SwapTexturesRound(true);
             SwitchToNewScreen(SCR_GALLERY);
-            m_fieldps2_5e = true;
+            recheckNumPhotos = true;
             InOptionsMenu = true;
         }
         break;
@@ -3642,7 +3642,7 @@ void CMenuManager::ProcessFileActions()
         if (PollMemoryCardSlotInfo(0) != false)
         {
             ProcessMemoryCardStatus();
-            m_fieldps2_5e = true;
+            recheckNumPhotos = true;
             SwitchToNewScreen(44);
         }
         break;
@@ -3654,7 +3654,7 @@ void CMenuManager::ProcessFileActions()
             {
                 SwapTexturesRound(true);
                 SwitchToNewScreen(SCR_GALLERY);
-                m_fieldps2_5e = true;
+                recheckNumPhotos = true;
                 InOptionsMenu = true;
             }
             else
@@ -3696,13 +3696,13 @@ void CMenuManager::ProcessFileActions()
         // the card's gone: the gallery empties
         if (InOptionsMenu && PollMemoryCardSlotInfo(0) == false)
         {
-            m_fieldps2_5e = true;
+            recheckNumPhotos = true;
             CurrentSelectedRealPhoto = 0;
             CurrentMaxRealPhotos = 0;
             CurrentGallerySelected = 0;
             CurrentMaxGalleryImages = 0;
             SwapTexturesRound(false);
-            if (m_field35)
+            if (m_bEnteredViaGallery)
             {
                 SwitchToNewScreen(50);
                 InOptionsMenu = true;
@@ -3771,7 +3771,7 @@ void CMenuManager::ProcessFileActions()
                 break;
             }
             InOptionsMenu = true;
-            m_fieldps2_178 = 7;
+            m_StartScreenTab = 7;
         }
         bReadPhoto = false;
         break;
@@ -3793,7 +3793,7 @@ void CMenuManager::ProcessFileActions()
         }
         if (TheMemoryCard.PopulateSlotInfo(0) == 0)
         {
-            m_fieldps2_5e = true;
+            recheckNumPhotos = true;
             SwitchToNewScreen(SCR_GALLERY);
         }
         else if (!TheMemoryCard.ValidateSaveDirectory(0))
@@ -3846,8 +3846,8 @@ void CMenuManager::ProcessFileActions()
             break;
         }
         InOptionsMenu = true;
-        m_fieldps2_178 = 7;
-        m_fieldps2_5e = true;
+        m_StartScreenTab = 7;
+        recheckNumPhotos = true;
         bDeletePhoto = false;
         break;
     }
@@ -3862,7 +3862,7 @@ void CMenuManager::ProcessFileActions()
         }
         if (TheMemoryCard.PopulateSlotInfo(0) == 0)
         {
-            m_fieldps2_5e = true;
+            recheckNumPhotos = true;
             SwitchToNewScreen(SCR_GALLERY);
         }
         else if (McChangeDirectory(0, SAVE_CARD_DIRECTORY) != 0)
@@ -3889,8 +3889,8 @@ void CMenuManager::ProcessFileActions()
             break;
         }
         InOptionsMenu = true;
-        m_fieldps2_178 = 7;
-        m_fieldps2_5e = true;
+        m_StartScreenTab = 7;
+        recheckNumPhotos = true;
         bDeleteGallery = false;
         break;
     }
@@ -3906,7 +3906,7 @@ void CMenuManager::ProcessFileActions()
         }
         if (TheMemoryCard.PopulateSlotInfo(0) == 0)
         {
-            m_fieldps2_5e = true;
+            recheckNumPhotos = true;
             result = 3;
         }
         else if (TheMemoryCard.PopulateSlotInfo(0) == 1)
@@ -3986,8 +3986,8 @@ void CMenuManager::ProcessFileActions()
             break;
         }
         InOptionsMenu = true;
-        m_fieldps2_178 = 7;
-        m_fieldps2_5e = true;
+        m_StartScreenTab = 7;
+        recheckNumPhotos = true;
         bSavePhoto = false;
         break;
     }
@@ -3999,15 +3999,15 @@ void CMenuManager::ProcessFileActions()
             bFormat = true;
             break;
         }
-        m_field15f = 0;
+        SelectedSlot = 0;
         if (TheMemoryCard.FormatCard(0) == MC_ERR_SUCCESS)
         {
-            if (m_fieldf4)
+            if (m_bStartUpFrontEndRequested)
                 SwitchToNewScreen(SCR_SAVE_WARNING_SCR);
             else
                 SwitchToNewScreen(40);
         }
-        else if (m_fieldf4)
+        else if (m_bStartUpFrontEndRequested)
             JumpToGenericMessageScreen(SCR_SAVE_INFO, "FET_SG", "FESZ_FF");
         else
             JumpToGenericMessageScreen(37, "FEH_GAL", "FESZ_FF");
@@ -4023,7 +4023,7 @@ void CMenuManager::ProcessFileActions()
             break;
         }
         uint8 bDeleted = false;
-        TheMemoryCard.DeleteSlot(m_field15f, false);
+        TheMemoryCard.DeleteSlot(SelectedSlot, false);
         if (TheMemoryCard.GetError() == MC_ERR_SUCCESS)
         {
             TheMemoryCard.PopulateSlotInfo(0);
@@ -4062,7 +4062,7 @@ void CMenuManager::ProcessFileActions()
         }
         if (bScriptFound || !CGame::bMissionPackGame)
         {
-            TheMemoryCard.SaveSlot(m_field15f);
+            TheMemoryCard.SaveSlot(SelectedSlot);
             error = TheMemoryCard.GetError();
         }
         if (error == MC_ERR_SUCCESS && (bScriptFound || !CGame::bMissionPackGame))
@@ -4102,11 +4102,11 @@ void CMenuManager::ProcessFileActions()
             break;
         }
         TheMemoryCard.PopulateSlotInfo(0);
-        if (CGenericGameStorage::CheckSlotDataValid(m_field15f))
+        if (CGenericGameStorage::CheckSlotDataValid(SelectedSlot))
         {
             FrontEndMenuManager.MessageScreen("FELD_WR", true, false);
             DoSettingsBeforeStartingAGame();
-            m_field32 = true;
+            m_bDontDrawFrontEnd = true;
             CGame::bMissionPackGame = 0;
             WantsToLoad = true;
         }
@@ -4119,7 +4119,7 @@ void CMenuManager::ProcessFileActions()
 }
 
 // The PS2's (0x23ED40): the pad's buttons. Outside the options (InOptionsMenu) the shoulders' and the d-pad's
-// directions move between the eight pages (m_fieldps2_178, as DrawFrontEnd lays them out) and cross opens a page's
+// directions move between the eight pages (m_StartScreenTab, as DrawFrontEnd lays them out) and cross opens a page's
 // options; inside them triangle goes back out, and the d-pad works the options
 void CMenuManager::UserInput()
 {
@@ -4129,12 +4129,12 @@ void CMenuManager::UserInput()
     GoDownMenu = false;
     bool8 EnterMenuOption = false;
 
-    if (!InOptionsMenu || (m_fieldf4 && CurrentScreen == 32))
+    if (!InOptionsMenu || (m_bStartUpFrontEndRequested && CurrentScreen == 32))
     {
         if (CPad::GetPad(0)->ButtonTriangleJustDown())
-            m_field32 = true;
+            m_bDontDrawFrontEnd = true;
     }
-    else if (m_fieldf4 && CPad::GetPad(0)->ButtonTriangleJustDown() && CurrentScreen != SCR_SAVE_WARNING_SCR &&
+    else if (m_bStartUpFrontEndRequested && CPad::GetPad(0)->ButtonTriangleJustDown() && CurrentScreen != SCR_SAVE_WARNING_SCR &&
              CurrentScreen != 29 && GetNumberOfMenuOptions() > 1)
     {
         if (CurrentScreen != 32)
@@ -4144,18 +4144,18 @@ void CMenuManager::UserInput()
 
     if (!InOptionsMenu)
     {
-        if (m_field35)
+        if (m_bEnteredViaGallery)
         {
-            m_field32 = true;
+            m_bDontDrawFrontEnd = true;
             return;
         }
-        m_fieldps2_3a = false;
+        m_bFakeEnteredViaGallery = false;
         if (CPad::GetPad(0)->ButtonCrossJustDown())
         {
             bool8 bEnter = false;
             if (CurrentScreen == SCR_GALLERY)
             {
-                if (TheMemoryCard.PopulateSlotInfo(0) != 0 && CountGalleryPhotos() && !m_fieldps2_5e)
+                if (TheMemoryCard.PopulateSlotInfo(0) != 0 && CountGalleryPhotos() && !recheckNumPhotos)
                     bEnter = true;
             }
             else if (CurrentScreen == SCR_MAP)
@@ -4163,8 +4163,8 @@ void CMenuManager::UserInput()
                 if (!CTheScripts::HideAllFrontEndMapBlips && !CTheScripts::bPlayerIsOffTheMap)
                 {
                     bEnter = true;
-                    m_field5a = true;
-                    m_field5b = false;
+                    m_bWaitingForMapStreaming = true;
+                    m_bAllStreamingStuffLoaded = false;
                 }
             }
             else if (CurrentScreen != SCR_BRIEF ||
@@ -4193,31 +4193,31 @@ void CMenuManager::UserInput()
             if (!CPad::GetPad(0)->NewState.ButtonCross)
             {
                 AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_HIGHLIGHT, 0.0f, 1.0f);
-                switch (m_fieldps2_178)
+                switch (m_StartScreenTab)
                 {
                 case 1:
-                    m_fieldps2_178 = 4;
+                    m_StartScreenTab = 4;
                     break;
                 case 2:
-                    m_fieldps2_178 = 1;
+                    m_StartScreenTab = 1;
                     break;
                 case 3:
-                    m_fieldps2_178 = 2;
+                    m_StartScreenTab = 2;
                     break;
                 case 4:
-                    m_fieldps2_178 = 3;
+                    m_StartScreenTab = 3;
                     break;
                 case 5:
-                    m_fieldps2_178 = 8;
+                    m_StartScreenTab = 8;
                     break;
                 case 6:
-                    m_fieldps2_178 = 5;
+                    m_StartScreenTab = 5;
                     break;
                 case 7:
-                    m_fieldps2_178 = 6;
+                    m_StartScreenTab = 6;
                     break;
                 case 8:
-                    m_fieldps2_178 = 7;
+                    m_StartScreenTab = 7;
                     break;
                 }
                 bChanged = true;
@@ -4228,31 +4228,31 @@ void CMenuManager::UserInput()
             if (!CPad::GetPad(0)->NewState.ButtonCross)
             {
                 AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_HIGHLIGHT, 0.0f, 1.0f);
-                switch (m_fieldps2_178)
+                switch (m_StartScreenTab)
                 {
                 case 1:
-                    m_fieldps2_178 = 2;
+                    m_StartScreenTab = 2;
                     break;
                 case 2:
-                    m_fieldps2_178 = 3;
+                    m_StartScreenTab = 3;
                     break;
                 case 3:
-                    m_fieldps2_178 = 4;
+                    m_StartScreenTab = 4;
                     break;
                 case 4:
-                    m_fieldps2_178 = 1;
+                    m_StartScreenTab = 1;
                     break;
                 case 5:
-                    m_fieldps2_178 = 6;
+                    m_StartScreenTab = 6;
                     break;
                 case 6:
-                    m_fieldps2_178 = 7;
+                    m_StartScreenTab = 7;
                     break;
                 case 7:
-                    m_fieldps2_178 = 8;
+                    m_StartScreenTab = 8;
                     break;
                 case 8:
-                    m_fieldps2_178 = 5;
+                    m_StartScreenTab = 5;
                     break;
                 }
                 bChanged = true;
@@ -4263,40 +4263,40 @@ void CMenuManager::UserInput()
             if (!CPad::GetPad(0)->NewState.ButtonCross)
             {
                 AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_HIGHLIGHT, 0.0f, 1.0f);
-                switch (m_fieldps2_178)
+                switch (m_StartScreenTab)
                 {
                 case 1:
-                    m_fieldps2_178 = 5;
+                    m_StartScreenTab = 5;
                     break;
                 case 2:
-                    m_fieldps2_178 = 6;
+                    m_StartScreenTab = 6;
                     break;
                 case 3:
-                    m_fieldps2_178 = 7;
+                    m_StartScreenTab = 7;
                     break;
                 case 4:
-                    m_fieldps2_178 = 8;
+                    m_StartScreenTab = 8;
                     break;
                 case 5:
-                    m_fieldps2_178 = 1;
+                    m_StartScreenTab = 1;
                     break;
                 case 6:
-                    m_fieldps2_178 = 2;
+                    m_StartScreenTab = 2;
                     break;
                 case 7:
-                    m_fieldps2_178 = 3;
+                    m_StartScreenTab = 3;
                     break;
                 case 8:
-                    m_fieldps2_178 = 4;
+                    m_StartScreenTab = 4;
                     break;
                 }
                 bChanged = true;
             }
         }
-        if (bChanged && !m_fieldf4)
+        if (bChanged && !m_bStartUpFrontEndRequested)
         {
             SwitchToNewScreen(SCR_STATS);
-            switch (m_fieldps2_178)
+            switch (m_StartScreenTab)
             {
             case 1:
                 CurrentScreen = SCR_GAME;
@@ -4318,7 +4318,7 @@ void CMenuManager::UserInput()
                 break;
             case 7:
                 CurrentScreen = SCR_GALLERY;
-                m_fieldps2_5e = true;
+                recheckNumPhotos = true;
                 break;
             case 8:
                 CurrentScreen = SCR_DISPLAY;
@@ -4411,7 +4411,7 @@ void CMenuManager::UserInput()
             }
         }
 
-        if (!m_fieldps2_176)
+        if (!m_bAdjustingScreenPosition)
         {
             if (CheckFrontEndDownInput())
                 GoDownMenu = true;
@@ -4421,16 +4421,16 @@ void CMenuManager::UserInput()
 
         if (CPad::GetPad(0)->ButtonTriangleJustDown())
         {
-            if (!m_fieldf4 && !(CurrentScreen == SCR_GALLERY && InOptionsMenu) &&
+            if (!m_bStartUpFrontEndRequested && !(CurrentScreen == SCR_GALLERY && InOptionsMenu) &&
                 CurrentScreen != SCR_SAVE_WARNING_SCR && CurrentScreen != SCR_DELETE_WARNING &&
                 CurrentScreen != SCR_LOAD_WARNING && CurrentScreen != 29 && CurrentScreen != 40 &&
                 CurrentScreen != 42 && CurrentScreen != 43 && CurrentScreen != 41 && GetNumberOfMenuOptions() > 1 &&
                 !AudioEngine.IsRadioRetuneInProgress())
             {
                 InOptionsMenu = false;
-                if (m_field35)
-                    m_field32 = true;
-                m_field4 = STATS_SCROLL_SPEED_NORMAL;
+                if (m_bEnteredViaGallery)
+                    m_bDontDrawFrontEnd = true;
+                m_StatsScrollSpeed = STATS_SCROLL_SPEED_NORMAL;
                 AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_BACK, 0.0f, 1.0f);
                 switch (CurrentScreen)
                 {
@@ -4512,9 +4512,9 @@ void CMenuManager::UserInput()
                     break;
                 case 2:
                     // the stats' scroll: no sound once it's as fast as it goes
-                    if (LeftRight > 0 && (m_field4 != STATS_SCROLL_SPEED_FAST || !m_field0))
+                    if (LeftRight > 0 && (m_StatsScrollSpeed != STATS_SCROLL_SPEED_FAST || !m_StatsScrollDirection))
                         AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_HIGHLIGHT, 0.0f, 1.0f);
-                    else if (LeftRight < 0 && (m_field4 != STATS_SCROLL_SPEED_FAST || m_field0))
+                    else if (LeftRight < 0 && (m_StatsScrollSpeed != STATS_SCROLL_SPEED_FAST || m_StatsScrollDirection))
                         AudioEngine.ReportFrontendAudioEvent(AUDIO_EVENT_FRONTEND_HIGHLIGHT, 0.0f, 1.0f);
                     break;
                 default:
@@ -4561,7 +4561,7 @@ void CMenuManager::SetDefaultPreferences(int8 ScreenToDefault)
     case SCR_DISPLAY:
     case SCR_DISPLAY_ADVANCED:
         g_fx.SetFxQuality(FX_QUALITY_HIGH);
-        m_field3c = BRIGHTNESS_DEFAULT;
+        m_PrefsBrightness = BRIGHTNESS_DEFAULT;
         gamma.setGamma(GAMMA_DEFAULT, true);
         m_PrefsLOD = LOD_DEFAULT;
         CRenderer::SetLodDistanceScale(m_PrefsLOD);
@@ -4569,9 +4569,9 @@ void CMenuManager::SetDefaultPreferences(int8 ScreenToDefault)
         m_PrefsDisplayHud = true;
         m_PrefsUseWideScreen = false;
         m_PrefsShowLegend = false;
-        m_field24 = 0;
+        m_PrefsRadarMode = 0;
         for (int32 i = 0; i < NUM_MAP_LEGEND_GROUPS; i++)
-            m_field45[i] = true;
+            m_PrefsMapLegend[i] = true;
         m_PrefsShowSubtitles = false;
         break;
     case SCR_CONTROLLER_CONFIG_PC:
@@ -4606,7 +4606,7 @@ bool8 CMenuManager::HasLanguageChanged()
 
 void CMenuManager::ProcessStreaming(bool8 bLoadAllModels)
 {
-    if (m_field5c && CurrentScreen == SCR_MAP && InOptionsMenu && !m_field5a)
+    if (m_bMenuActive && CurrentScreen == SCR_MAP && InOptionsMenu && !m_bWaitingForMapStreaming)
     {
         float SECTION_SCALE = NEW_MAP_SCALE / (RADAR_NUM_TILES / 2);
 
@@ -4634,7 +4634,7 @@ void CMenuManager::ProcessStreaming(bool8 bLoadAllModels)
         else
         {
             CStreaming::LoadAllRequestedModels(false);
-            m_field5b = false;
+            m_bAllStreamingStuffLoaded = false;
         }
     }
 }
@@ -4774,13 +4774,13 @@ CMenuManager::~CMenuManager()
     UnloadTextures();
 }
 
-// The PS2's (0x23ead0): it renders the font buffer and clears the screen itself when m_field5c is set, and draws the window before setting up the
+// The PS2's (0x23ead0): it renders the font buffer and clears the screen itself when m_bMenuActive is set, and draws the window before setting up the
 // font; the window's far corner in whole pixels
 void CMenuManager::SmallMessageScreen(const char *pMsg, bool bFlag2, bool bRenderFontBuffer)
 {
     CFont::SetBackground(false, false);
     CFont::SetProportional(true);
-    if (m_field5c)
+    if (m_bMenuActive)
     {
         if (bRenderFontBuffer)
         {
@@ -4840,7 +4840,7 @@ uint8 CMenuManager::PollMemoryCardSlotInfo(uint32 interval)
 }
 
 // The PS2's (0x23FE40, invented name): the screen the memory card's state calls for: with no card, the card screens'
-// own (the pause menu's when m_fieldf4 is set), and a message screen when the state changes
+// own (the pause menu's when m_bStartUpFrontEndRequested is set), and a message screen when the state changes
 void CMenuManager::ProcessMemoryCardStatus()
 {
     static int32 PreviousCardScreen = FRONTEND_NONE;
@@ -4848,8 +4848,8 @@ void CMenuManager::ProcessMemoryCardStatus()
     switch (PollMemoryCardSlotInfo(0))
     {
     case MC_ERR_NONE:
-        m_fieldps2_5e = 1;
-        if (m_fieldf4)
+        recheckNumPhotos = 1;
+        if (m_bStartUpFrontEndRequested)
         {
             SwitchToNewScreen(33);
             break;
@@ -4888,15 +4888,15 @@ void CMenuManager::ProcessMemoryCardStatus()
         }
     case MC_ERR_SPACE:
     case MC_ERR_WRITE_FULL:
-        if (m_fieldf4 && PreviousCardScreen != CurrentScreen)
+        if (m_bStartUpFrontEndRequested && PreviousCardScreen != CurrentScreen)
             SwitchToNewScreen(30);
         break;
     case MC_ERR_DELETE:
-        if (m_fieldf4 && PreviousCardScreen != CurrentScreen)
+        if (m_bStartUpFrontEndRequested && PreviousCardScreen != CurrentScreen)
             SwitchToNewScreen(31);
         break;
     case MC_ERR_NOFORMAT:
-        if (m_fieldf4 && CurrentScreen == SCR_SAVEGAMELIST)
+        if (m_bStartUpFrontEndRequested && CurrentScreen == SCR_SAVEGAMELIST)
             SwitchToNewScreen(25);
         break;
     }
@@ -5010,7 +5010,7 @@ void CMenuManager::CheckMemoryCardAtStartUp()
     CTimer::Stop();
     CMenuSystem::SwitchOffMenu(menu);
     CPad::GetPad(0)->JustOutOfFrontEnd = 0;
-    m_field33 = false;
+    m_bActivateMenuNextFrame = false;
 }
 
 // The PS2's (0x240DB0): the mission pack's script (SCR<n>.SCM) has to be on the memory card. Without it a menu asks
@@ -5088,14 +5088,14 @@ bool8 CMenuManager::CheckMissionPackValidMenu()
         DoRWStuffStartOfFrame(0, 0, 0, 0, 0, 0, 0);
         DoRWStuffEndOfFrame();
         FrontEndMenuManager.DoSettingsBeforeStartingAGame();
-        m_field33 = false;
+        m_bActivateMenuNextFrame = false;
         return false;
     }
 
     FrontEndMenuManager.MessageScreen("FELM_WR", true, false);
     DoRWStuffStartOfFrame(0, 0, 0, 0, 0, 0, 0);
     DoRWStuffEndOfFrame();
-    m_field33 = false;
+    m_bActivateMenuNextFrame = false;
     return true;
 }
 
@@ -5199,7 +5199,7 @@ void CMenuManager::DisplayHelperTextPS2(bool8 bShowSelect, bool8 bFlag)
 
         if (CurrentScreen == SCR_MAP)
         {
-            if (m_field30 >= 0)
+            if (m_SysMenu >= 0)
             {
                 y = 393.0f;
                 x = 40.0f;
@@ -5212,7 +5212,7 @@ void CMenuManager::DisplayHelperTextPS2(bool8 bShowSelect, bool8 bFlag)
                 CFont::PrintString(x, y, TheText.Get("FE_HLPA"));
             }
         }
-        else if (m_field35 || m_fieldps2_3a)
+        else if (m_bEnteredViaGallery || m_bFakeEnteredViaGallery)
         {
             if (CurrentGallerySelected < CurrentMaxGalleryImages - 1)
             {
@@ -5234,7 +5234,7 @@ void CMenuManager::DisplayHelperTextPS2(bool8 bShowSelect, bool8 bFlag)
             CFont::PrintString(x, y, TheText.Get("FE_HLPM"));
         }
 
-        if (CurrentScreen == SCR_GALLERY && (m_field35 || m_fieldps2_3a))
+        if (CurrentScreen == SCR_GALLERY && (m_bEnteredViaGallery || m_bFakeEnteredViaGallery))
         {
             y2 = 408.0f;
             CFont::PrintString(x, y2, TheText.Get("FE_HLPV"));
@@ -5248,7 +5248,7 @@ void CMenuManager::DisplayHelperTextPS2(bool8 bShowSelect, bool8 bFlag)
         CFont::SetOrientation(FO_RIGHT);
         if (CurrentScreen == SCR_GALLERY)
         {
-            if (!m_field35 && !m_fieldps2_3a)
+            if (!m_bEnteredViaGallery && !m_bFakeEnteredViaGallery)
             {
                 if (bShowSelect)
                     CFont::PrintString(600.0f, y, TheText.Get("FE_HLPS"));
@@ -5260,7 +5260,7 @@ void CMenuManager::DisplayHelperTextPS2(bool8 bShowSelect, bool8 bFlag)
         }
         if (CurrentScreen == SCR_MAP)
         {
-            if (m_field30 >= 0)
+            if (m_SysMenu >= 0)
             {
                 x = 600.0f;
                 CFont::PrintString(x, y, TheText.Get("FE_HLPI"));
@@ -5276,7 +5276,7 @@ void CMenuManager::DisplayHelperTextPS2(bool8 bShowSelect, bool8 bFlag)
         CFont::SetOrientation(FO_LEFT);
         if (CurrentScreen == SCR_MAP)
         {
-            if (m_field30 < 0)
+            if (m_SysMenu < 0)
             {
                 CFont::PrintString(275.0f, y, TheText.Get("FE_HLPB"));
                 if (!CTheScripts::HideAllFrontEndMapBlips && !CTheScripts::bPlayerIsOffTheMap)
@@ -5298,7 +5298,7 @@ void CMenuManager::DisplayHelperTextPS2(bool8 bShowSelect, bool8 bFlag)
         switch (CurrentScreen)
         {
         case SCR_GALLERY:
-            if (CurrentMaxGalleryImages > 0 && !m_fieldps2_5e)
+            if (CurrentMaxGalleryImages > 0 && !recheckNumPhotos)
                 CFont::PrintString(40.0f, 378.0f, TheText.Get("FE_HLPH"));
             break;
         case SCR_MAP:
@@ -5336,7 +5336,7 @@ void CMenuManager::DisplayHelperTextPS2(bool8 bShowSelect, bool8 bFlag)
         CFont::SetOrientation(FO_RIGHT);
         if (InOptionsMenu && (CurrentScreen == 24 || CurrentScreen == SCR_AUDIO || CurrentScreen == SCR_DISPLAY))
         {
-            if (CurrentScreen == SCR_DISPLAY && m_fieldps2_176 &&
+            if (CurrentScreen == SCR_DISPLAY && m_bAdjustingScreenPosition &&
                 aScreens[CurrentScreen].m_aEntries[CurrentOption].m_nAction == 37)
             {
                 CFont::PrintString(600.0f, 378.0f, TheText.Get("FE_HLPR"));

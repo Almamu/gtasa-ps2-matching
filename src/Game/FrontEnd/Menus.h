@@ -62,7 +62,7 @@ enum
 #define NUM_MENU_ENTRIES 12  // real name unknown
 #define MENU_TEXT_KEY_LENGTH 8  // real name unknown
 
-// an entry's alignment (sMenuEntry's m_Unknown10[0]): DrawStandardMenus draws it left-aligned, right-aligned or, for
+// an entry's alignment (sMenuEntry's m_nAlign[0]): DrawStandardMenus draws it left-aligned, right-aligned or, for
 // anything else, centred (the table's centred entries have 3). Real names unknown: Android has the literals
 #define MENU_ALIGN_LEFT 1  // real name unknown
 #define MENU_ALIGN_RIGHT 2  // real name unknown
@@ -74,10 +74,10 @@ struct sMenuEntry
     char m_szName[MENU_TEXT_KEY_LENGTH];  // GXT key of its text
     int8 m_nTextType;  // signed on PC: ProcessUserInput's slot test is a signed compare
     int8 m_nTargetMenu;  // the screen it leads to
-    uint8 m_Unknown11;
+    uint8 _pad0b;  // 0 in every entry: the alignment of m_nX (was m_Unknown11)
     int16 m_nX;
     int16 m_nY;
-    int8 m_Unknown10[2];
+    int8 m_nAlign[2];  // [0] the MENU_ALIGN_*, [1] 0 in every entry (was m_Unknown10; name ours)
 };
 
 // The PS2's screen is 0xe0 bytes: its title, then the entries at +8 (GetNumberOfMenuOptions, 0x23e440). It has none of

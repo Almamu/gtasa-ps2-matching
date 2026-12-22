@@ -45,9 +45,10 @@ typedef struct
 char CFileLoader::ms_line[FILELOADER_LINE_LEN];
 
 // Retail startup initializes these vectors immediately after the PS2 line buffer in BSS.
-// Source-file ownership is inferred from that layout. The original names are unknown.
-CVector D_0083E640(0.0f, 0.0f, 1.0f);
-CVector D_0083E650(0.0f, 0.0f, 1.0f);
+// Source-file ownership is inferred from that layout. The original names are unknown: ours, from their value (were
+// D_0083E640, D_0083E650); nothing reads them.
+CVector gFileLoaderUpVector(0.0f, 0.0f, 1.0f);
+CVector gFileLoaderUpVector2(0.0f, 0.0f, 1.0f);
 
 static int32 gpRelatedModelInfoIndex;
 

@@ -179,19 +179,19 @@ void CSimpleVariablesSaveStructure::Construct()
     m_PrefsSfxVolume = FrontEndMenuManager.m_PrefsSfxVolume;
     m_PrefsUseVibration = FrontEndMenuManager.m_PrefsUseVibration;
     m_PrefsRadioStation = FrontEndMenuManager.m_PrefsRadioStation;
-    m_PrefsBrightness = FrontEndMenuManager.m_field3c;
+    m_PrefsBrightness = FrontEndMenuManager.m_PrefsBrightness;
     m_PrefsShowSubtitles = FrontEndMenuManager.m_PrefsShowSubtitles;
     m_PrefsLanguage = FrontEndMenuManager.m_PrefsLanguage;
     m_PrefsUseWideScreen = FrontEndMenuManager.m_PrefsUseWideScreen;
-    m_fieldps2_fc = FrontEndMenuManager.m_fieldps2_fc;
-    m_fieldps2_100 = FrontEndMenuManager.m_fieldps2_100;
+    m_ScreenXOffset = FrontEndMenuManager.ScreenXOffset;
+    m_ScreenYOffset = FrontEndMenuManager.ScreenYOffset;
     m_PrefsDisplayHud = FrontEndMenuManager.m_PrefsDisplayHud;
-    m_PrefsRadarMode = FrontEndMenuManager.m_field24;
+    m_PrefsRadarMode = FrontEndMenuManager.m_PrefsRadarMode;
     m_PrefsUseBass = FrontEndMenuManager.m_PrefsUseBass;
     m_PrefsAutoRetune = FrontEndMenuManager.m_PrefsAutoRetune;
     m_PrefsAudioOutputMode = FrontEndMenuManager.m_PrefsAudioOutputMode;
-    *(CSavedLegend *)m_MapLegend = *(CSavedLegend *)FrontEndMenuManager.m_field45;
-    m_waypoint_blip = FrontEndMenuManager.m_field2c;
+    *(CSavedLegend *)m_MapLegend = *(CSavedLegend *)FrontEndMenuManager.m_PrefsMapLegend;
+    m_waypoint_blip = FrontEndMenuManager.waypoint_blip;
 
     m_bHasDisplayedPlayerQuitEnterCarHelpText = CPlayerPed::bHasDisplayedPlayerQuitEnterCarHelpText;
     m_bTaxiNitroCheat = CCheat::IsCheatActive(CCheat::TAXINITRO_CHEAT);
@@ -262,19 +262,19 @@ void CSimpleVariablesSaveStructure::Extract(uint32 &versionNum)
     FrontEndMenuManager.m_PrefsSfxVolume = m_PrefsSfxVolume;
     FrontEndMenuManager.m_PrefsUseVibration = m_PrefsUseVibration;
     FrontEndMenuManager.m_PrefsRadioStation = m_PrefsRadioStation;
-    FrontEndMenuManager.m_field3c = m_PrefsBrightness;
+    FrontEndMenuManager.m_PrefsBrightness = m_PrefsBrightness;
     FrontEndMenuManager.m_PrefsShowSubtitles = m_PrefsShowSubtitles;
     FrontEndMenuManager.m_PrefsLanguage = m_PrefsLanguage;
     FrontEndMenuManager.m_PrefsUseWideScreen = m_PrefsUseWideScreen;
-    FrontEndMenuManager.m_fieldps2_fc = m_fieldps2_fc;
-    FrontEndMenuManager.m_fieldps2_100 = m_fieldps2_100;
+    FrontEndMenuManager.ScreenXOffset = m_ScreenXOffset;
+    FrontEndMenuManager.ScreenYOffset = m_ScreenYOffset;
     FrontEndMenuManager.m_PrefsDisplayHud = m_PrefsDisplayHud;
-    FrontEndMenuManager.m_field24 = m_PrefsRadarMode;
+    FrontEndMenuManager.m_PrefsRadarMode = m_PrefsRadarMode;
     FrontEndMenuManager.m_PrefsUseBass = m_PrefsUseBass;
     FrontEndMenuManager.m_PrefsAutoRetune = m_PrefsAutoRetune;
     FrontEndMenuManager.m_PrefsAudioOutputMode = m_PrefsAudioOutputMode;
-    *(CSavedLegend *)FrontEndMenuManager.m_field45 = *(CSavedLegend *)m_MapLegend;
-    FrontEndMenuManager.m_field2c = m_waypoint_blip;
+    *(CSavedLegend *)FrontEndMenuManager.m_PrefsMapLegend = *(CSavedLegend *)m_MapLegend;
+    FrontEndMenuManager.waypoint_blip = m_waypoint_blip;
 
     CPlayerPed::bHasDisplayedPlayerQuitEnterCarHelpText = m_bHasDisplayedPlayerQuitEnterCarHelpText;
 

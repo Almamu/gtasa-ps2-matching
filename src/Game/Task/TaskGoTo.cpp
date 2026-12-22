@@ -73,9 +73,9 @@ const float g_PedIkDiffDot = CMaths::Cos(PI / 8.0f);
 // original's .rdata (86fc74) has it first, and cl writes a file's constants in definition order
 const float g_VehicleAtRestSqr = 0.015625f;
 
-// a cosine ease from 1 down to 0 over s in [0, 1] (placeholder name), as both CalcBlendRatio functions write it.
+// a cosine ease from 1 down to 0 over s in [0, 1] (name ours, was UNK_MACRO_66E710), as both CalcBlendRatio functions write it.
 // Its own parentheses are what they need, as written out once cl factors it into (Cos(s * PI) + 1.0f) * 0.5f (PC #998)
-#define UNK_MACRO_66E710(s) ((CMaths::Cos((s) * PI) * 0.5f) + 0.5f)
+#define COS_EASE(s) ((CMaths::Cos((s) * PI) * 0.5f) + 0.5f)
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's TaskGoTo.cpp has 23 of their 23 values as literals too, and no name is
@@ -1260,7 +1260,7 @@ float CTaskComplexFollowPointRoute::CalcBlendRatio(CPed *ped, bool slowing)
             s = 0.0f;
         else if (s > 1.0f)
             s = 1.0f;
-        s = UNK_MACRO_66E710(s);
+        s = COS_EASE(s);
         if (slowing)
             s *= m_SpeedDecreaseAmt;
         else
@@ -1788,7 +1788,7 @@ float CTaskComplexFollowNodeRoute::CalcBlendRatio(CPed *ped, bool slowing)
             s = 0.0f;
         else if (s > 1.0f)
             s = 1.0f;
-        s = UNK_MACRO_66E710(s);
+        s = COS_EASE(s);
         if (slowing)
             s *= m_SpeedDecreaseAmt;
         else

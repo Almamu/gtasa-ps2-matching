@@ -33,7 +33,7 @@ enum
 // CKeyboardState's F1-F12 and its ascii keys
 #define PAD_NUM_FUNCTION_KEYS 12  // real name unknown
 #define PAD_NUM_ASCII_KEYS 256  // real name unknown
-// CPad's SteeringLeftRightBuffer (the drunk driving delay's frames) and its horn history (field_111)
+// CPad's SteeringLeftRightBuffer (the drunk driving delay's frames) and its horn history (bHornHistory)
 #define PAD_DRUNK_BUFFER_SIZE 10  // real name unknown
 #define PAD_HORN_HISTORY_SIZE 5  // real name unknown
 // the shakes' range from the camera, and the train's shake: its duration and the frequency it adds at the range's edge
@@ -233,8 +233,9 @@ public:
     Int16 ShakeDur;  // 0x6c
     UInt16 DisablePlayerControls;  // 0x6e
     UInt8 ShakeFreq;  // 0x70
-    UInt8 field_111[PAD_HORN_HISTORY_SIZE];  // 0x71: whether the horn was on, a frame each
-    UInt8 field_116;  // 0x76: where in it this frame goes
+    // the earlier games' names (re3's CPad; were field_111, field_116)
+    UInt8 bHornHistory[PAD_HORN_HISTORY_SIZE];  // 0x71: whether the horn was on, a frame each
+    UInt8 iCurrHornHistory;  // 0x76: where in it this frame goes
     UInt8 JustOutOfFrontEnd;  // 0x77
     Bool8 bApplyBrakes;  // 0x78
     Bool8 bDisablePlayerEnterCar;  // 0x79

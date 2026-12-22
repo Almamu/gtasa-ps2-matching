@@ -181,7 +181,7 @@ enum
 #define UNBOUND_WARNING_MIN_TIME 1000  // real name unknown
 #define USER_TRACK_SCAN_MIN_TIME 3000  // real name unknown
 
-// the front end's "none" (as menusystem.h's MENU_NONE, which m_field30 holds with no CMenuSystem menu open): no language
+// the front end's "none" (as menusystem.h's MENU_NONE, which m_SysMenu holds with no CMenuSystem menu open): no language
 // yet (m_previousLanguage, so that HasLanguageChanged reports a change), and no screen or option seen yet (the statics
 // that remember the last one)
 #define FRONTEND_NONE (-99)  // real name unknown
@@ -194,12 +194,12 @@ enum
 #define CONTROL_METHOD_MOUSE_KEYBOARD 0  // real name unknown
 #define CONTROL_METHOD_JOYPAD 1  // real name unknown
 
-// m_field24's values, the radar's mode (MENUOPT_RADAR_MODE cycles through them): the map and blips, the blips only, off
+// m_PrefsRadarMode's values, the radar's mode (MENUOPT_RADAR_MODE cycles through them): the map and blips, the blips only, off
 #define RADAR_MODE_MAP_AND_BLIPS 0  // real name unknown
 #define RADAR_MODE_BLIPS_ONLY 1  // real name unknown
 #define RADAR_MODE_OFF 2  // real name unknown
 
-// the settings' ranges. The brightness (m_field3c) runs from 0 to BRIGHTNESS_MAX in steps of BRIGHTNESS_STEP, and the
+// the settings' ranges. The brightness (m_PrefsBrightness) runs from 0 to BRIGHTNESS_MAX in steps of BRIGHTNESS_STEP, and the
 // gamma is it / BRIGHTNESS_GAMMA_SCALE; the volumes from 0 to VOLUME_MAX in steps of VOLUME_STEP; the draw distance
 // (m_PrefsLOD) from LOD_MIN to LOD_MAX in LOD_NUM_STEPS steps; the mouse's speed in MOUSE_ACCEL_NUM_STEPS steps of
 // MAX_HORIZ_MOUSE_ACCEL
@@ -222,7 +222,7 @@ enum
 #define MOUSE_ACCEL_DEFAULT 0.0025f  // real name unknown
 
 // the stats screen (PrintStats): its categories (CStats::ConstructStatLine's; with STATS_COUNT_LINES for its line it
-// returns the category's number of lines), and the scroll: StretchY(STATS_SCROLL_STEP) / the speed (m_field4: the
+// returns the category's number of lines), and the scroll: StretchY(STATS_SCROLL_STEP) / the speed (m_StatsScrollSpeed: the
 // normal speed, the fast one, or 0 stopped) every STATS_SCROLL_TIME ms, from STATS_SCROLL_START
 #define NUM_STATS_CATEGORIES 8  // real name unknown
 #define STATS_COUNT_LINES 99999  // real name unknown
@@ -252,7 +252,7 @@ enum
 // the brief screen's arrows blink on and off every this many ms
 #define BRIEF_ARROW_FLASH_TIME 700  // real name unknown
 
-// the map's legend groups (m_field45), which the legend's menu on the map switches on and off
+// the map's legend groups (m_PrefsMapLegend), which the legend's menu on the map switches on and off
 #define NUM_MAP_LEGEND_GROUPS 5  // real name unknown
 // the groups, by what Radar.cpp reads them for: the places' sprite blips (shops, services), the people's and gangs'
 // sprite blips, the arrow blips, the other sprite blips, and the gang areas. Real names unknown: Android has the
@@ -373,8 +373,9 @@ public:
     // 0x00 on the PS2: JPEG.PM's BufferFillInputBuffer (0x8A1A80) reads it at FrontEndMenuManager+0 (0x6FFA40);
     // the constructor leaves it
     char *gallery_image_buffer;
-    bool8 m_field0;  // 0x04: the stats' scroll direction (ProcessMenuOptions)
-    float m_field4;  // 0x08: the stats' scroll speed: 150, 20 faster, 0 stopped
+    // names ours, from their use (were m_field0, m_field4)
+    bool8 m_StatsScrollDirection;  // 0x04: the stats' scroll direction (ProcessMenuOptions)
+    float m_StatsScrollSpeed;  // 0x08: the stats' scroll speed: 150, 20 faster, 0 stopped
     uint8 BriefDisplay;  // 0x0c: Android's name: PrintBrief and AdditionalOptionInput use it as Android's does
     // libGTASA's DWARF members between BriefDisplay and m_PrefsUseVibration, as Android's (Frontend.h; was _pad09).
     // The PS2 has as many bytes here, unverified
@@ -387,24 +388,31 @@ public:
     // libGTASA's DWARF name (0x19 there), the member after m_PrefsUseVibration as here: MENUOPT_HUD_MODE
     // toggles it and CHud::Draw tests it with CTheScripts::bDisplayHud, as Android's do (was m_field21)
     bool8 m_PrefsDisplayHud;  // 0x25: saved with the settings
-    int32 m_field24;  // 0x28: saved with the settings; MENUOPT_RADAR_MODE cycles it through 0-2
+    // name ours, as the save's copy (was m_field24)
+    int32 m_PrefsRadarMode;  // 0x28: saved with the settings; MENUOPT_RADAR_MODE cycles it through 0-2
     uint8 _pad2c[0x30 - 0x2c];  // 0x2c: not declared yet
-    int32 m_field2c;  // 0x30: a blip, which DoSettingsBeforeStartingAGame clears (Android's gMobileMenu.waypoint_blip)
-    Int8 m_field30;  // 0x34: a CMenuSystem menu, MENU_NONE for none (SwitchMenuOnAndOff)
+    // libGTASA's DWARF name, its member between m_PrefsDisplayHud and m_DisplayControllerOnFoot as here (was m_field2c)
+    int32 waypoint_blip;  // 0x30: a blip, which DoSettingsBeforeStartingAGame clears
+    Int8 m_SysMenu;  // 0x34: a CMenuSystem menu, MENU_NONE for none (SwitchMenuOnAndOff); name ours (was m_field30)
     // libGTASA's DWARF name; MENUOPT_ONOFF_CONTDISPLAY toggles it and the constructor clears it, as Android's (was
     // m_field31)
     bool8 m_DisplayControllerOnFoot;  // 0x35
-    bool8 m_field32;  // 0x36: MENUOPT_RESUME sets it
-    bool8 m_field33;  // 0x37: PC's CGame::InitAfterLostFocus sets it (the PS2 has none)
+    // names ours (were m_field32, m_field33): SwitchMenuOnAndOff switches the menu off for the first, on for the second
+    bool8 m_bDontDrawFrontEnd;  // 0x36: MENUOPT_RESUME sets it
+    bool8 m_bActivateMenuNextFrame;  // 0x37: PC's CGame::InitAfterLostFocus sets it (the PS2 has none)
     bool8 bPauseWhenInWidescreen;  // 0x38: lets the pause menu open while the camera is in widescreen (SwitchMenuOnAndOff)
-    bool8 m_field35;  // 0x39: with m_field33, SwitchMenuOnAndOff opens the menu without its start sound
-    // PS2 only, unknown: with m_field35, JumpToGenericMessageScreen's gallery message goes on to screen 44 (0x239eb8)
-    bool8 m_fieldps2_3a;  // 0x3a
+    // libGTASA's DWARF names, the two members after bPauseWhenInWidescreen as here (were m_field35, m_fieldps2_3a):
+    // CPostEffects sets the first as a photo is taken, and the gallery's code tests the two together.
+    // With m_bActivateMenuNextFrame, SwitchMenuOnAndOff opens the menu without its start sound
+    bool8 m_bEnteredViaGallery;  // 0x39
+    // with m_bEnteredViaGallery, JumpToGenericMessageScreen's gallery message goes on to screen 44 (0x239eb8)
+    bool8 m_bFakeEnteredViaGallery;  // 0x3a
     RwInt32 m_KeyPressedCode;  // 0x3c
-    int32 m_field3c;  // 0x40: the brightness; LoadSettings sets the gamma to it / 512
+    int32 m_PrefsBrightness;  // 0x40: LoadSettings sets the gamma to it / 512; name ours, as the save's copy (was m_field3c)
     float m_PrefsLOD;  // 0x44
     bool8 m_PrefsShowSubtitles;  // 0x48: the PS2's constructor sets it
-    bool8 m_field45[NUM_MAP_LEGEND_GROUPS];  // 0x49: the legend's groups, which SetDefaultPreferences sets in a loop:
+    // name ours, as the save's copy m_MapLegend (was m_field45)
+    bool8 m_PrefsMapLegend[NUM_MAP_LEGEND_GROUPS];  // 0x49: the legend's groups, which SetDefaultPreferences sets in a loop:
                          // CRadar::DisplayThisBlip reads 0, 1 and 3, CRadar::DrawCoordBlip 2 (normal blips on the
                          // frontend map) and CRadar::DrawRadarGangOverlay 4
     // libGTASA's DWARF name (0x2d there, between m_PrefsShowSubtitles and m_PrefsUseWideScreen as here, after PC's
@@ -413,38 +421,42 @@ public:
     bool8 m_PrefsShowLegend;  // 0x4e: saved with the settings
     bool8 m_PrefsUseWideScreen;  // 0x4f
     bool8 m_PrefsFrameLimiter;  // 0x50: by its place; the PS2's constructor clears it
-    // PS2 only, unknown: the constructor sets 0x51 and 0x52 and clears 0x54
-    uint8 m_fieldps2_51;  // 0x51
-    uint8 m_fieldps2_52;  // 0x52
-    uint8 m_fieldps2_53;  // 0x53
-    uint8 m_fieldps2_54;  // 0x54
+    // PS2 only, names ours: the constructor sets 0x51 and 0x52, which DrawStandardMenus shows for its on/off options 9
+    // and 10 (no menu has them), and clears 0x54, which nothing reads (were m_fieldps2_51-54)
+    uint8 m_PrefsOnOffOption9;  // 0x51
+    uint8 m_PrefsOnOffOption10;  // 0x52
+    uint8 _padps2_53;  // 0x53
+    uint8 m_bUnusedClearedFlag;  // 0x54
     bool8 m_PrefsAutoRetune;  // 0x55
-    uint8 m_fieldps2_56;  // 0x56: PS2 only, unknown
+    uint8 _padps2_56;  // 0x56: PS2 only, unknown
     Int8 m_PrefsAudioOutputMode;  // 0x57
     int8 m_PrefsSfxVolume;  // 0x58
     int8 m_PrefsMusicVolume;  // 0x59
     bool8 m_PrefsUseBass;  // 0x5a
     Int8 m_PrefsRadioStation;  // 0x5b
-    // PS2 only, unknown: the constructor sets them to 1 and -1
-    uint8 m_fieldps2_5c;  // 0x5c
-    int8 m_fieldps2_5d;  // 0x5d
-    // PS2 only, unknown: set when the card's slot info finds no card (0x23FEDC)
-    uint8 m_fieldps2_5e;  // 0x5e
+    // PS2 only, names ours: the constructor sets them to 1 and -1, and nothing reads them (were m_fieldps2_5c, 5d)
+    uint8 m_bUnusedSetFlag;  // 0x5c
+    int8 m_UnusedIndex;  // 0x5d
+    // libGTASA's DWARF name, its member after m_PrefsRadioStation (was m_fieldps2_5e): set when the card's slot info finds
+    // no card (0x23FEDC), and the gallery counts the card's photos again while it's set
+    uint8 recheckNumPhotos;  // 0x5e
     Int32 CurrentOption;  // 0x60
     bool8 ExitToOS;  // 0x64
     bool8 DisplayingMap;  // 0x65: Android's name
-    bool8 m_field5a;  // 0x66
-    bool8 m_field5b;  // 0x67: what Process passes ProcessStreaming
-    bool8 m_field5c;  // 0x68: PC's CGame::InitAfterLostFocus reads it
+    // names ours (were m_field5a-5c)
+    bool8 m_bWaitingForMapStreaming;  // 0x66: set as the map opens, cleared once the map's models are in
+    bool8 m_bAllStreamingStuffLoaded;  // 0x67: what Process passes ProcessStreaming
+    bool8 m_bMenuActive;  // 0x68: PC's CGame::InitAfterLostFocus reads it
     bool8 m_WantsToRestartGame;  // 0x69
-    int8 m_field5e;  // 0x6a: WinMain's game state after a restart, 1 for the menu
-    bool8 m_field5f;  // 0x6b
+    int8 m_GameStateAfterRestart;  // 0x6a: WinMain's game state after a restart, 1 for the menu (name ours, was m_field5e)
+    bool8 m_bIsSaveDone;  // 0x6b: the save script command sets it (name ours, was m_field5f)
     bool8 WantsToLoad;  // 0x6c
     float NEW_MAP_SCALE;  // 0x70: Android's name, as the next two
     float MAP_OFFSET_X;  // 0x74
     float MAP_OFFSET_Y;  // 0x78
-    float m_field70;  // 0x7c: the player's position, set with MAP_OFFSET_X by CRadar::SetMapCentreToPlayerCoords
-    float m_field74;  // 0x80
+    // names ours (were m_field70, m_field74): the map's cursor in the world, which the waypoint goes to
+    float m_MapCursorX;  // 0x7c: set to the player's position with MAP_OFFSET_X by CRadar::SetMapCentreToPlayerCoords
+    float m_MapCursorY;  // 0x80
     // libGTASA's DWARF name, the member ahead of the languages as here. InOptionsMenu: Initialise sets it between
     // CurrentScreen and oldMousePosX, and DrawStandardMenus tests it with SCR_MAP, the current option and the warning
     // screens, as Android's does (was m_field78). No OS_Language on the PS2 (PC's osw.cpp sets it from Windows)
@@ -457,19 +469,24 @@ public:
     // constructor doesn't set, are kept past the PS2's members, for the PC code that names them)
     uint8 _pad94[0xf8 - 0x94];
 public:
-    bool8 m_fieldps2_f8;  // 0xf8: PS2 only, unknown: the constructor clears it and 0x247A70 sets it
-    // 0xfc, 0x100: PS2 only, unknown: the constructor clears them; 0x3C7000 calls a menu function (0x241280) with them
-    // unless both are -9999. MC.PM's CSimpleVariablesSaveStructure saves them (0x893E30)
-    int32 m_fieldps2_fc;
-    int32 m_fieldps2_100;
+    // 0xf8: PS2 only, name ours (was m_fieldps2_f8): CPad::Update sets it when a pad goes missing (0x247A70), and
+    // SwitchMenuOnAndOff then opens the menu
+    bool8 m_bActivateMenuForPadLoss;
+    // 0xfc, 0x100: libGTASA's DWARF names (were m_fieldps2_fc, m_fieldps2_100): the screen's position, which
+    // SetScreenPosition (0x241280) takes; 0x3C7000 calls it with them unless both are -9999. MC.PM's
+    // CSimpleVariablesSaveStructure saves them (0x893E30)
+    int32 ScreenXOffset;
+    int32 ScreenYOffset;
     // 0x104 on the PS2: the language option sets it, InitialiseChangedLanguageSettings tests it (0x233C7C)
     bool8 bFrontEnd_ReloadObrTxtGxt;
     uint8 _pad105[0x108 - 0x105];
-    // 0x108, 0x10c: PS2 only, unknown: SwitchMenuOnAndOff clears them as the menu closes (0x23B054)
-    int32 m_fieldps2_108;
-    int32 m_fieldps2_10c;
-    // 0x110: the PS2's constructor clears it between WantsToLoad and the map's scale, as PC's does m_fieldf4
-    bool8 m_fieldf4;  // Initialise only goes back to the first screen when it's clear
+    // 0x108, 0x10c: PS2 only, names ours (were m_fieldps2_108, 10c): SwitchMenuOnAndOff clears them as the menu closes
+    // (0x23B054), and nothing reads them
+    int32 m_UnusedResetOnClose1;
+    int32 m_UnusedResetOnClose2;
+    // 0x110: the PS2's constructor clears it between WantsToLoad and the map's scale, as PC's does its 0xf4. Name ours,
+    // after libGTASA's m_bStartUpFrontEndRequestedForPads (was m_fieldf4)
+    bool8 m_bStartUpFrontEndRequested;  // Initialise only goes back to the first screen when it's clear
 private:
     // 23 on the PS2: the constructor's __construct_array at 0x114, and TexturesLoaded at 0x170 (CurrentScreen is 0x171:
     // ProcessStreaming, 0x23E24C)
@@ -478,19 +495,22 @@ private:
     Int8 CurrentScreen;  // 0x171
     Int8 PreviousScreen;  // 0x172 (this and the members after it: by their place, unverified)
 public:
-    int8 m_field15f;  // the save slot chosen (Android's gMobileMenu.SelectedSlot)
-    // 0x174: PS2 only, unknown: Initialise and DrawBackground clear it, DrawStandardMenus reads and sets it
-    uint8 m_fieldps2_174;
+    int8 SelectedSlot;  // the save slot chosen: Android's gMobileMenu.SelectedSlot (was m_field15f)
+    // 0x174: PS2 only, name ours (was m_fieldps2_174): Initialise and DrawBackground clear it, DrawStandardMenus sets it
+    // once the memory card's slot info is read
+    uint8 m_bSlotInfoPopulated;
 private:
     // 0x175 on the PS2: ProcessUserInput sets it from the pack list and starts the game with it (0x23A584, 0x23A914)
     uint8 CurrentSelectedMissionPack;
 
 public:
-    // PS2 only, unknown: UnloadTextures clears it (0x233A04), the options' input and the helper text test it
-    bool8 m_fieldps2_176;
+    // PS2 only, name ours (was m_fieldps2_176): the display screen's position option (FED_POS) toggles it, the pad then
+    // moves the screen; UnloadTextures clears it (0x233A04), the options' input and the helper text test it
+    bool8 m_bAdjustingScreenPosition;
     uint8 _padps2_177;
-    // PS2 only, unknown: DrawFrontEnd opens the screen it picks (1-8, 0x233e2c) when no options menu is up
-    Int8 m_fieldps2_178;
+    // PS2 only, name ours (was m_fieldps2_178): DrawFrontEnd opens the screen it picks (1-8, 0x233e2c) when no options
+    // menu is up
+    Int8 m_StartScreenTab;
 
     // 0x179 on the PS2, 0x101 bytes each: ProcessUserInput reads them from MPACK.DAT (0x23A5B0)
     struct MissionPackStruct
@@ -523,7 +543,7 @@ public:
     void ChangeLanguage(int8 newLang);
     void ProcessStreaming(bool8 bLoadAllModels);
     // the PS2's takes two more flags (MessageScreen passes false, false: 0x23EB2C); the second renders the font buffer
-    // first when m_field5c is set (0x23EB10)
+    // first when m_bMenuActive is set (0x23EB10)
     void SmallMessageScreen(const char *pMsg, bool bFlag2 = false, bool bRenderFontBuffer = false);
     // libGTASA DWARF: Frontend.cpp:1711 (was PrintRadioIcons, the label's name)
     void PrintRadioStationList();
@@ -584,7 +604,7 @@ public:
     void InitialiseChangedLanguageSettings();  // the PS2's has no ReInitControls (0x233C70)
     uint8 GetNumberOfMenuOptions();
     void SaveSettings();
-    // the PS2's (0x241280, invented name): the display option's screen position (m_fieldps2_fc, m_fieldps2_100), passed
+    // the PS2's (0x241280, invented name): the display option's screen position (ScreenXOffset, ScreenYOffset), passed
     // on to SetDisplayOffset (0x512340)
     void SetScreenPosition(int32 x, int32 y);
     // libGTASA's DWARF declares this (Frontend.h:458); no libGTASA unit defines it: a payment (PC #3499)
@@ -619,10 +639,10 @@ public:
     bool8 CheckHover(Int32 bleft, Int32 bright, Int32 btop, Int32 bbottom);
     void SaveStatsToFile();
     void DrawQuitGameScreen();
-    // the copy at 52d1b0, which ControllerConfig.cpp's tests of m_field5c call; Android's menu is another and nothing
+    // the copy at 52d1b0, which ControllerConfig.cpp's tests of m_bMenuActive call; Android's menu is another and nothing
     // names it, so the name follows PC #3299's rule and needs no tag (PC #2977)
-    // real name unknown: named from what it does: m_field5c is unnamed too (was sub_52D1B0)
-    bool IsField5cSet() { return m_field5c ? true : false; }
+    // real name unknown: named from what it does, after its member (was sub_52D1B0, then IsField5cSet)
+    bool IsMenuActive() { return m_bMenuActive ? true : false; }
 };
 
 extern CMenuManager FrontEndMenuManager;

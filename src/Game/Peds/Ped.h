@@ -261,7 +261,9 @@ public:
     unsigned int bJustGotOffTrain : 1;
     unsigned int bDeathPickupsPersist : 1;
     unsigned int bTestForShotInVehicle : 1;
-    unsigned int bUnknown117 : 1;  // PC only: ~CPlayerPed keeps the group when it's set
+    // PC only: CReplay sets it on the peds it makes for the playback, and ~CPlayerPed keeps the group when it's set.
+    // Name ours, from that use (was bUnknown117)
+    unsigned int bUsedForReplay : 1;
 };
 
 // CantBeKnockedOffBike values: the DWARF's anonymous enum of Ped.h
@@ -345,7 +347,9 @@ public:
     eMoveState m_eMoveStateAnim;  // 0x538
     // libGTASA's DWARF member between m_eMoveStateAnim and m_nHealth, as here (Android's Ped.h too; was _pad53c)
     eMoveState m_eStoredMoveState;  // 0x53c
-    Int32 m_nPS2Unknown2;
+    // name ours (was m_nPS2Unknown2): CTaskSimpleGoToPointFine::SetBlendedMoveAnim sets it, as it starts the idle
+    // animation, to a time 2.5-4 s on
+    Int32 m_nNextIdleAnimTime;
     float m_nHealth;  // 0x540
     float m_nMaxHealth;  // 0x544
     float m_nArmour;  // 0x548

@@ -917,11 +917,11 @@ void CPostEffects::Render()
             FrontEndMenuManager.gallery_image_buffer = (char *)CMemoryMgr::Malloc(MC_GALLERY_PICTURE_SIZE, 0);
             JPegCompressScreenToBuffer(TheCamera.m_pRwCamera, &FrontEndMenuManager.gallery_image_buffer, &size);
             ForgetCodeOverlay();
-            FrontEndMenuManager.m_field35 = true;
-            FrontEndMenuManager.m_field33 = true;
+            FrontEndMenuManager.m_bEnteredViaGallery = true;
+            FrontEndMenuManager.m_bActivateMenuNextFrame = true;
         }
         CTimer::Resume();
-        if (!FrontEndMenuManager.m_field33)
+        if (!FrontEndMenuManager.m_bActivateMenuNextFrame)
             CSpecialFX::TriggerCameraFlash();
         m_SavePhotoInGallery = false;
         CWeapon::ms_bTakePhoto = false;

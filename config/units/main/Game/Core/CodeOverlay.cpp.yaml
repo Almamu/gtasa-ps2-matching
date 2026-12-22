@@ -1,10 +1,10 @@
 src: src/Game/Core/CodeOverlay.cpp
 matched:
-- D_0066C4A0
-- D_0083D410
 - ForgetCodeOverlay__Fv
 - LoadCodeOverlay__FPCcPv
 - ReadCodeOverlay__FPCcPv
+- gLoadedCodeOverlayName
+- gbCodeOverlayLoaded
 constants:
   LoadCodeOverlay__FPCcPv+0x58: 0x00624B00
   ReadCodeOverlay__FPCcPv+0x2c: 0x00624AE0

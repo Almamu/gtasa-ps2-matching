@@ -773,9 +773,9 @@ void CPad::Update(Int16 PadNum)
         else
         {
             // a bad read: the frame's horn and nothing pressed
-            if (++field_116 >= PAD_HORN_HISTORY_SIZE)
-                field_116 = 0;
-            field_111[field_116] = GetHorn();
+            if (++iCurrHornHistory >= PAD_HORN_HISTORY_SIZE)
+                iCurrHornHistory = 0;
+            bHornHistory[iCurrHornHistory] = GetHorn();
             NewState.Clear();
             return;
         }
@@ -804,13 +804,13 @@ void CPad::Update(Int16 PadNum)
             bPadNotConnected[PadNum] = false;
     }
 
-    if (!FrontEndMenuManager.m_field5c && (bPadNotConnected[PadNum] || bPadLost[PadNum]))
-        FrontEndMenuManager.m_fieldps2_f8 = true;
+    if (!FrontEndMenuManager.m_bMenuActive && (bPadNotConnected[PadNum] || bPadLost[PadNum]))
+        FrontEndMenuManager.m_bActivateMenuForPadLoss = true;
 
-    if (++field_116 >= PAD_HORN_HISTORY_SIZE)
-        field_116 = 0;
+    if (++iCurrHornHistory >= PAD_HORN_HISTORY_SIZE)
+        iCurrHornHistory = 0;
 
-    field_111[field_116] = GetHorn();
+    bHornHistory[iCurrHornHistory] = GetHorn();
 
     for (Int32 C = PAD_DRUNK_BUFFER_SIZE - 2; C >= 0; C--)
         SteeringLeftRightBuffer[C + 1] = SteeringLeftRightBuffer[C];
@@ -2247,8 +2247,8 @@ void CPad::Clear(bool bOkToClearTheDisableFlag, bool bReinit)
     bDisablePlayerDisplayVitalStats = false;
 
     for (Int32 C = 0; C < PAD_HORN_HISTORY_SIZE; C++)
-        field_111[C] = 0;
-    field_116 = 0;
+        bHornHistory[C] = 0;
+    iCurrHornHistory = 0;
 
     // the PS2's calls SetInputOccured here (2477a0) and clears LastTimeTouched after it
     SetInputOccured();

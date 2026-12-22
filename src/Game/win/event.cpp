@@ -647,7 +647,7 @@ static RsEventStatus HandlePadButtonDown(RwInt32 *pPadID)
         if (ControlsManager.m_arrJoyButtonState[ButtonNum] == true)
             JoyButtonPressed = (eJOY_BUTTONS)(ButtonNum + 1);
 
-        if (!FrontEndMenuManager.m_field5c && !UsingDebugPad)
+        if (!FrontEndMenuManager.m_bMenuActive && !UsingDebugPad)
             ControlsManager.AffectControllerStateOn_ButtonDown(JoyButtonPressed, JOY_STICK);
         else
             ControlsManager.UpdateJoyInConfigMenus_ButtonDown(JoyButtonPressed, PadID);
@@ -689,7 +689,7 @@ static RsEventStatus HandlePadButtonUp(RwInt32 *pPadID)
         if (ControlsManager.m_arrJoyButtonState[ButtonNum] == false)
             JoyButtonReleased = (eJOY_BUTTONS)(ButtonNum + 1);
 
-        if (!FrontEndMenuManager.m_field5c && !UsingDebugPad && !InCutScene)
+        if (!FrontEndMenuManager.m_bMenuActive && !UsingDebugPad && !InCutScene)
             ControlsManager.AffectControllerStateOn_ButtonUp(JoyButtonReleased, JOY_STICK);
         else
             ControlsManager.UpdateJoyInConfigMenus_ButtonUp(JoyButtonReleased, PadID);

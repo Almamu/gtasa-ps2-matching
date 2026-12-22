@@ -814,7 +814,7 @@ CPed *CReplay::DealWithNewPedPacket(CPacketNewPed *pPacket, bool bPlayer, CPacke
                 pPed = new (PedRef) CCivilianPed((ePedType)pPacket->m_nPedType, pPacket->m_nModelIndex);
             }
             pPed->SetStatus(STATUS_PLAYER_PLAYBACKFROMBUFFER);
-            pPed->m_nPedFlags.bUnknown117 = true;
+            pPed->m_nPedFlags.bUsedForReplay = true;
             pPed->m_pMat->SetUnity();
             pPed->SetCharCreatedBy(REPLAY_CHAR);
             CWorld::Remove(pPed);
@@ -1934,7 +1934,7 @@ void CReplay::RestoreStuffFromMem()
         CPed *pPed = CPools::GetPedPool().GetSlot(i);
         if (pPed)
         {
-            if (pPed->m_nPedFlags.bUnknown117)
+            if (pPed->m_nPedFlags.bUsedForReplay)
             {
                 if (pPed->GetPlayerData())
                     pPed->GetPlayerData()->DeAllocateData();
@@ -1950,7 +1950,7 @@ void CReplay::RestoreStuffFromMem()
         CVehicle *pVehicle = CPools::GetVehiclePool().GetSlot(i);
         if (pVehicle)
         {
-            if (pVehicle->m_nVehicleFlags.bUnknown59)
+            if (pVehicle->m_nVehicleFlags.bUsedForReplay)
             {
                 CWorld::Remove(pVehicle);
                 delete pVehicle;
@@ -2101,7 +2101,7 @@ void CReplay::PlayBackThisFrame()
 void CReplay::Update()
 {
     if (CCutsceneMgr::IsCutsceneProcessing() || CPad::GetPad(0)->DisablePlayerControls ||
-        FrontEndMenuManager.m_field5c || CEntryExitManager::GetEnterState())
+        FrontEndMenuManager.m_bMenuActive || CEntryExitManager::GetEnterState())
     {
         Init();
         return;
@@ -2231,7 +2231,7 @@ bool CReplay::PlayBackThisFrameInterpolation(CAddressInReplayBuffer *pAddress, f
                         break;
                     }
                     pVehicle->SetStatus(STATUS_PLAYER_PLAYBACKFROMBUFFER);
-                    pVehicle->m_nVehicleFlags.bUnknown59 = true;
+                    pVehicle->m_nVehicleFlags.bUsedForReplay = true;
                     pVehicle->m_nFlags.bUsesCollision = false;
                     pUpdate->m_Matrix.DecompressIntoFullMatrix(*pVehicle->m_pMat);
                     pVehicle->m_colour1 = pUpdate->m_nColour1;
@@ -2260,7 +2260,7 @@ bool CReplay::PlayBackThisFrameInterpolation(CAddressInReplayBuffer *pAddress, f
                     pVehicle = new (VehicleRef)
                         CHeli(pUpdate->m_nModelIndex, MISSION_VEHICLE);
                     pVehicle->SetStatus(STATUS_PLAYER_PLAYBACKFROMBUFFER);
-                    pVehicle->m_nVehicleFlags.bUnknown59 = true;
+                    pVehicle->m_nVehicleFlags.bUsedForReplay = true;
                     pVehicle->m_nFlags.bUsesCollision = false;
                     pUpdate->m_Matrix.DecompressIntoFullMatrix(*pVehicle->m_pMat);
                     pVehicle->m_colour1 = pUpdate->m_nColour1;
@@ -2287,7 +2287,7 @@ bool CReplay::PlayBackThisFrameInterpolation(CAddressInReplayBuffer *pAddress, f
                     pVehicle = new (VehicleRef)
                         CBike(pUpdate->m_nModelIndex, MISSION_VEHICLE);
                     pVehicle->SetStatus(STATUS_PLAYER_PLAYBACKFROMBUFFER);
-                    pVehicle->m_nVehicleFlags.bUnknown59 = true;
+                    pVehicle->m_nVehicleFlags.bUsedForReplay = true;
                     pVehicle->m_nFlags.bUsesCollision = false;
                     pUpdate->m_Matrix.DecompressIntoFullMatrix(*pVehicle->m_pMat);
                     pVehicle->m_colour1 = pUpdate->m_nColour1;
@@ -2314,7 +2314,7 @@ bool CReplay::PlayBackThisFrameInterpolation(CAddressInReplayBuffer *pAddress, f
                     pVehicle = new (VehicleRef)
                         CBmx(pUpdate->m_nModelIndex, MISSION_VEHICLE);
                     pVehicle->SetStatus(STATUS_PLAYER_PLAYBACKFROMBUFFER);
-                    pVehicle->m_nVehicleFlags.bUnknown59 = true;
+                    pVehicle->m_nVehicleFlags.bUsedForReplay = true;
                     pVehicle->m_nFlags.bUsesCollision = false;
                     pUpdate->m_Matrix.DecompressIntoFullMatrix(*pVehicle->m_pMat);
                     pVehicle->m_colour1 = pUpdate->m_nColour1;
@@ -2341,7 +2341,7 @@ bool CReplay::PlayBackThisFrameInterpolation(CAddressInReplayBuffer *pAddress, f
                     pVehicle = new (VehicleRef)
                         CPlane(pUpdate->m_nModelIndex, MISSION_VEHICLE);
                     pVehicle->SetStatus(STATUS_PLAYER_PLAYBACKFROMBUFFER);
-                    pVehicle->m_nVehicleFlags.bUnknown59 = true;
+                    pVehicle->m_nVehicleFlags.bUsedForReplay = true;
                     pVehicle->m_nFlags.bUsesCollision = false;
                     pUpdate->m_Matrix.DecompressIntoFullMatrix(*pVehicle->m_pMat);
                     pVehicle->m_colour1 = pUpdate->m_nColour1;
@@ -2368,7 +2368,7 @@ bool CReplay::PlayBackThisFrameInterpolation(CAddressInReplayBuffer *pAddress, f
                     pVehicle = new (VehicleRef)
                         CTrain(pUpdate->m_nModelIndex, MISSION_VEHICLE);
                     pVehicle->SetStatus(STATUS_PLAYER_PLAYBACKFROMBUFFER);
-                    pVehicle->m_nVehicleFlags.bUnknown59 = true;
+                    pVehicle->m_nVehicleFlags.bUsedForReplay = true;
                     pVehicle->m_nFlags.bUsesCollision = false;
                     pUpdate->m_Matrix.DecompressIntoFullMatrix(*pVehicle->m_pMat);
                     pVehicle->m_colour1 = pUpdate->m_nColour1;

@@ -197,7 +197,7 @@ bool CTaskSimplePlayerOnFoot::MakeAbortable(CPed *pPed, const int iPriority, con
     return bReturn;
 }
 
-// TheCamera's byte at 0x20 (_pad1f[1]) is unnamed: a new declaration in the headers moves Stats.cpp's PC #1259 pad and
+// TheCamera's byte at 0x20 (m_FirstPersonFlags[1]) is unnamed: a new declaration in the headers moves Stats.cpp's PC #1259 pad and
 // Init_overlay.cpp's PC #1600 pad
 // ProcessSwimAnims' dive-angle conversion is Maths.h's DEGTORAD: libGTASA's row 2475:22 puts the multiply and the
 // divide in one column (was `SWIM_DIVE_UNDER_ANGLE * PI / 180.0f`)
@@ -234,7 +234,7 @@ void CTaskSimplePlayerOnFoot::ProcessPlayerWeapon(CPlayerPed *pPlayerPed)
 
     if (!pPlayerPed->m_pFire && pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_FIRSTPERSON))
     {
-        if (pPad->TargetJustDown() || TheCamera._pad1f[1] ||
+        if (pPad->TargetJustDown() || TheCamera.m_FirstPersonFlags[1] ||
             (pPad->GetTarget() && m_nLastFrameProcessed < CTimer::m_FrameCounter - 1))
         {
             if (pPlayerPed->GetWeapon()->GetWeaponType() == WEAPONTYPE_ROCKETLAUNCHER)
@@ -554,7 +554,7 @@ void CTaskSimplePlayerOnFoot::ProcessPlayerWeapon(CPlayerPed *pPlayerPed)
                 {
                     // ME (PC #3296): libGTASA's nTargeting holds mobile's CPad::GetEnterTargeting() (touch and joypad
                     // lock-on widgets); PC tests the target press and the camera's byte here (lds9, 2026-11-21)
-                    if (pPad->TargetJustDown() || TheCamera._pad1f[1] ||
+                    if (pPad->TargetJustDown() || TheCamera.m_FirstPersonFlags[1] ||
                         m_nLastFrameProcessed < CTimer::m_FrameCounter - 1)
                         pPlayerPed->FindWeaponLockOnTarget();
                 }

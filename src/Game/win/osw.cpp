@@ -3869,7 +3869,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE prevInstance, LPSTR cmdLine, in
                     break;
 
                 case GS_INIT_FRONTEND:
-                    FrontEndMenuManager.m_field33 = true;
+                    FrontEndMenuManager.m_bActivateMenuNextFrame = true;
                     FrontEndMenuManager.m_MainMenu = true;
 
                     if (videoModeNotSelected)
@@ -3892,7 +3892,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE prevInstance, LPSTR cmdLine, in
                         RsEventHandler(rsFRONTENDIDLE, NULL);
                     }
 
-                    if (FrontEndMenuManager.m_field5c && !FrontEndMenuManager.WantsToLoad)
+                    if (FrontEndMenuManager.m_bMenuActive && !FrontEndMenuManager.WantsToLoad)
                     {
                         break;
                     }
@@ -3969,7 +3969,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE prevInstance, LPSTR cmdLine, in
         else if (firstRun)
         {
             CTimer::Stop();
-            gGameState = FrontEndMenuManager.m_field5e == 1 ? GS_INIT_FRONTEND : GS_INIT_PLAYING_GAME;
+            gGameState = FrontEndMenuManager.m_GameStateAfterRestart == 1 ? GS_INIT_FRONTEND : GS_INIT_PLAYING_GAME;
         }
         else
         {
@@ -3980,7 +3980,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE prevInstance, LPSTR cmdLine, in
         }
 
         firstRun = false;
-        FrontEndMenuManager.m_field5e = false;
+        FrontEndMenuManager.m_GameStateAfterRestart = false;
         FrontEndMenuManager.m_WantsToRestartGame = false;
     }
 

@@ -1176,7 +1176,7 @@ void CTaskSimpleGoToPointFine::SetBlendedMoveAnim(CPed *pPed)
         {
             CAnimManager::BlendAnimation((RpClump *)pPed->m_pRwObject, pPed->m_motionAnimGroup, ANIM_STD_IDLE, 4.0f);
             // The PS2 sets the idle animation timer when it starts the blend (0x004E167C).
-            pPed->m_nPS2Unknown2 = CTimer::GetTimeInMilliseconds() + CGeneral::GetRandomNumberInRange(2500, 4000);
+            pPed->m_nNextIdleAnimTime = CTimer::GetTimeInMilliseconds() + CGeneral::GetRandomNumberInRange(2500, 4000);
         }
         if (pWalk)
             delete pWalk;
