@@ -248,16 +248,13 @@ private:
     static bool m_hilightMblur;
 public:
     static bool m_smokeyEnable;
-private:
     static int32 m_defScreenXPosn;
     // Android's, unread on PC: PostEffects.cpp defines them for the original's .bss. When they came in (#3593) they
     // took the place of four payments (#3499): RainDropFilter, GetZBufferRasterInfo, InitDMAPkt and
     // SetUpVideoModeForEngine, as two static data members cost Camera.cpp's 51a740 four. #3685 declared those four
     // again above, as #2103's payment
     static int32 m_defScreenYPosn;
-public:
     // libGTASA's DWARF declares this (PostEffects.h:689); no libGTASA unit defines it: a payment (#2103)
     static void SetDMAPkt(RwUInt128 *);
-private:
     static RwUInt128 *m_pDmaPkt;
 };
