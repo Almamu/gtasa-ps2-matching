@@ -925,10 +925,12 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 // 1555-destination case declares each palette in its own arm: the spilled palettes' stack slots then come after the
 // locked flag's and interleave with the hoisted skyCurRas loads as the game's do (0x0035F540-0x0035F878), and the
 // 4-bit 8888 arm's two blends get the same registers, so the even pixel's blend is cross-jumped into the odd one's
-// (0x0035F8E0). The 4-bit loops' source column is one variable of the block, as the column counter and error are.
+// (0x0035F8E0). The 4-bit loops' source column is the case's variable in the 1555-destination case and each row's in
+// the 8888-destination one (one variable for the case keeps it in $s3 where the game has the blend's 0xFF0000,
+// 0x0035EF8C).
 // TODO(#1269): near-miss (1430 instructions to the original's 1432, the same cases, loops and blends). Left: register
-// allocation (the 8888-destination 4-bit arms' source column and the blends' 0xFF0000 swap $t3/$s3, 0x0035EE50 and
-// 0x0035EF8C, and the row counter copy at 0x0035F308 is in $a2 where the game has $s2).
+// allocation (the 8888-destination 1555 4-bit arm's source column takes $a1 where the game has $t3, 0x0035EE38, and
+// the row counter copy at 0x0035F308 is in $a2 where the game has $s2).
 RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -1014,7 +1016,6 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
         RwInt32 rowError;
         RwInt32 colError; // one for every case's loops
         RwInt32 x;
-        RwUInt32 srcX;
 
         if (!skyCurRas->cpPixels)
             return FALSE;
@@ -1189,7 +1190,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                     while (dstRect.h--)
                     {
                         RwUInt32 *dst = (RwUInt32 *)dstRow;
-                        srcX = srcRect.x;
+                        RwUInt32 srcX = srcRect.x;
                         x = dstRect.w;
                         colError = -dstW;
 
@@ -1225,7 +1226,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                     while (dstRect.h--)
                     {
                         RwUInt32 *dst = (RwUInt32 *)dstRow;
-                        srcX = srcRect.x;
+                        RwUInt32 srcX = srcRect.x;
                         x = dstRect.w;
                         colError = -dstW;
 
@@ -1327,6 +1328,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
         }
         case 21:
         {
+            RwUInt32 srcX;
             RwBool locked = (raster->privateFlags & 2) != 0;
 
             if (!locked)
