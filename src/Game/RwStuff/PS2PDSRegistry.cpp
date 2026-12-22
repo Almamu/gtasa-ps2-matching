@@ -175,14 +175,16 @@ static inline void BuildPipeline(PS2PipelineRegistry *pRegistry, PS2PipelineRegi
 
 // Add a registration, building its pipeline at once when the registry's are built already (0x003C19E8).
 // The duplicate's RwError takes sp+0x00, the default case's BuildPipeline's frame (sp+0x10).
-// Not matched yet (129 instructions, 21 differ): the game stores the doubled capacity in the realloc's delay slot,
-// after the hook's load, so its value ($a3) lives across the arguments' setup; here the store precedes that load in the
-// RTL (expand_call loads the function pointer after the arguments), which may alias it without -fstrict-aliasing, so
-// sched1 keeps it first and the doubled capacity takes the size's $a1. The new entry's fields are copied with each load
-// before the previous field's store in the game (lw 0xC before sw 0x8, 0x003C1AD8): its loads don't depend on the
-// entry's stores there, as they do here (sched1 keeps all nine in source order). -fstrict-aliasing gives the
-// realloc's order but not the copy's, and changes the duplicate search's registers; a const pRegistration, a struct
-// copy and the doubled capacity inside the size argument change neither.
+// The new entry takes the registration's ID and type first (both loads before either store, 0x003C1ADC: without
+// -fstrict-aliasing a load can't pass a store through another pointer), then its definition, no pipeline yet and the
+// material pipeline's ID.
+// Not matched yet (129 instructions, 12 lines differ): the game stores the doubled capacity in the realloc's delay
+// slot, after the hook's load, so its value ($a3) lives across the arguments' setup; here the store precedes that load
+// in the RTL and may alias it (the hook's load depends on it in the .sched), so sched1 keeps it first and the doubled
+// capacity takes the size's $a1. The material pipeline ID's store is likewise in the pipelinesBuilt test's delay slot in
+// the game (0x003C1B04), after that load. -fstrict-aliasing gives the realloc's order but changes the duplicate
+// search's registers (48 lines); the doubled capacity inside the size argument, a scalar (non-struct) load of the hook
+// and a pipelineId local for the search change nothing or more.
 extern "C" PS2PipelineRegistry *func_003C19E8(PS2PipelineRegistry *pRegistry, PS2PipelineRegistration *pRegistration)
 {
     PS2PipelineRegistration *pEntry;
@@ -209,10 +211,12 @@ extern "C" PS2PipelineRegistry *func_003C19E8(PS2PipelineRegistry *pRegistry, PS
         }
 
         pEntry = &pRegistry->entries[pRegistry->count++];
-        pEntry->pipelineId = pRegistration->pipelineId;
-        pEntry->definitionType = pRegistration->definitionType;
-        pEntry->pPipeline = NULL;
+        RwUInt32 pipelineId = pRegistration->pipelineId;
+        RwUInt32 definitionType = pRegistration->definitionType;
+        pEntry->pipelineId = pipelineId;
+        pEntry->definitionType = definitionType;
         pEntry->pDefinition = pRegistration->pDefinition;
+        pEntry->pPipeline = NULL;
         pEntry->materialPipelineId = pRegistration->materialPipelineId;
 
         if (pRegistry->pipelinesBuilt)
