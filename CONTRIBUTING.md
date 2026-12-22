@@ -781,6 +781,15 @@ last pass left before the branch.
 - alias.c sees through a pseudo only by its reg_known_value, the REG_EQUAL or REG_EQUIV note of its one set
   (canon_rtx): `q = p + 2` has none, so stores through `q` and through `p` always conflict, however the offsets
   compare.
+- With `-fstrict-aliasing`, float stores to **distinct symbols** don't alias each other (base_alias_check), but a float
+  read through a pointer (`camera->farPlane`) may alias any float store, and a `char`/`RwUInt8` store aliases
+  everything. So such a load can't rise above the float stores before it, nor a flags byte's store above the loads
+  before it: the game's interleaving of loads and stores gives the statement order. skyinst.c's func_003666D0 sets
+  its clip planes a qword at a time (0x00366908) and updates the flags byte last in each projection arm (0x00366978).
+- cse makes the **first constant address it expands** in a block the base for the block's other `symbol + offset`
+  addresses (use_related_value), and an assignment expands its **destination before its source**. A game base that
+  isn't the first statement's address names the statement that came first: basky.c's func_00358C60 copies XYOFFSET
+  first, as a `*(u_long *)` copy (0x00359718; a struct copy takes the symbol's own address).
 
 **Local allocation** (`.lreg`: `Register N used R times across L insns in block B` then `;; Register N in H`):
 
