@@ -1108,6 +1108,10 @@ target). The sources are `.dsm` files next to the code that uploads them (`src/G
   it in the game (its neighbours' units say which: a file's data is in one piece). Uninitialised globals of the
   RenderWare (gcc) units need `-fno-common` in the unit's `flags` (without it they're common symbols, which can't be
   placed); each of a gcc unit's `.bss`/`.sbss` variables gets a section of its own, so each is listed.
+- A file's id string, which no code refers to, is placed by tools/auto-match.py where the game has its bytes (once,
+  fitting the asm file there): RenderWare's `static const char rcsid[] = "@@(#)$Id: ...";` and the PS2 SDK
+  libraries' `static char __ps2_libinfo__[16] = "PsIIlibsdr  3000";` (no NUL), in a gcc-built C file (g++ drops an
+  unused static).
 - An overlay's file can have data in main: the overlays share main's `$gp`, and the game's link put their files'
   small data (short strings, floats, small variables: OctTree.cpp's `ms_level`, the credits' names) in main's
   `.sdata`/`.sbss`. Main's unit of the same source file (`config/units/main/<path>.yaml`, compiled for main too; its

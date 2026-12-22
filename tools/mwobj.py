@@ -804,13 +804,30 @@ def prepare_gcc_object(path: Path, small_data: dict | None = None) -> None:
     literal_loads = gcc_float_literals(obj, symtab_index, section_symbols, owners, gp)
     # Some EE GCC constants are a single word in .sdata with only a section symbol.
     # An object at offset zero gives absolute relocations a placeable target.
+    # So is a short string only data points to (a dictionary schema's name, uvanimattach.cpp's "UVAnim"): the
+    # code's references would have split the section above.
+    def data_referenced_only(section: int) -> bool:
+        symbol = section_symbols[section]
+        found = False
+        for rel in obj.sections:
+            if rel[1] != SHT_REL or rel[6] != symtab_index or not 0 < rel[7] < obj.shnum:
+                continue
+            for offset in range(rel[4], rel[4] + rel[5], 8):
+                _, info = struct.unpack_from("<II", obj.data, offset)
+                if info >> 8 != symbol:
+                    continue
+                if obj.sections[rel[7]][2] & SHF_EXECINSTR or info & 0xFF != R_MIPS_32:
+                    return False
+                found = True
+        return found
+
     small_data_words = [
         section for section in section_symbols
         if section not in owners
         and obj.section_name(section) == ".sdata"
         and obj.sections[section][1] == SHT_PROGBITS
         and obj.sections[section][2] & SHF_ALLOC
-        and obj.sections[section][5] == 4
+        and (obj.sections[section][5] == 4 or 0 < obj.sections[section][5] <= 8 and data_referenced_only(section))
     ]
     # EE GCC puts a file's string literals together in its plain .rodata, which only its section symbol names
     # (Metrowerks gives each one a @N of its own). The game's link keeps that section as it is, so an object over

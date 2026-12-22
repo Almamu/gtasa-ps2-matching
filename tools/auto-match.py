@@ -1385,6 +1385,35 @@ def check_listed_data(game: "Game", obj: Path, src: str, listed: set[str], rejec
                   f"({section}, {size} bytes: bytes, size or section differ)")
 
 
+# the file-local strings that name a file and that no code refers to: RenderWare's RCS ids (`static const char
+# rcsid[]`, "@@(#)$Id: ...") and the PS2 SDK libraries' version (`__ps2_libinfo__`, "PsIIlibsdr  3000")
+FILE_IDS = {"rcsid": b"@@", "__ps2_libinfo__": b"PsII"}
+
+
+def file_ids(game: "Game", obj: Path, constants: dict[str, int], blocked: frozenset[int]) -> dict[str, int]:
+    """The file's RCS id or library version (FILE_IDS), which no code refers to: placed where the game has its
+    bytes, once they are there just once and fit the asm file starting there"""
+    data = mwobj.data_symbols(obj)
+    placed = {}
+    for name, prefix in FILE_IDS.items():
+        if name not in data or name in constants:
+            continue
+        binding, section, body, size = data[name]
+        if binding != STB_LOCAL or not body.startswith(prefix):
+            continue
+        image = game.image
+        found = []
+        start = image.data.find(body)
+        while start >= 0:
+            found.append(image.vram + start)
+            start = image.data.find(body, start + 1)
+        if len(found) != 1 or found[0] in blocked or found[0] in constants.values():
+            continue
+        if game.constant_fits(found[0], section, body, size):
+            placed[name] = found[0]
+    return placed
+
+
 def local_table_functions(game, obj, constants, shared, blocked, gp0):
     """Place named file-local code referenced by verified data tables."""
     data = mwobj.data_symbols(obj)
@@ -1557,6 +1586,10 @@ def write_units(unit_matches: dict, game: "Game", target: str, storage_owners: d
         elif startup:
             print(f"{src}: {len(startup) // 2} overlay initializer(s) and table entries matched")
         named_data = set(kept)
+        ids = file_ids(game, obj, constants, blocked)
+        constants.update(ids)
+        if target == "main":
+            storage_owners.update({a: src for a in ids.values()})
         # (main's run too, for its string tables listed by hand. An overlay's table whose strings don't fit is
         # dropped; main's are kept: a vtable or a table of named pointers can fail this check and still link right,
         # and the build's comparison decides)
