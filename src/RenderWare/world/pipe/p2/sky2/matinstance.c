@@ -236,23 +236,21 @@ void func_0038E540(RxPS2AllPipeData *ps2AllPipeData)
 /* The VU layout of the node's clusters (name invented), from the clusters and buffer sizes the node was set up with
  * (PS2AllMatProcessInitData's last step): how many vertices a batch holds and how many batches a DMA tag takes for
  * strips and lists, and where each cluster goes in a batch on VU1 and in the instance data.
- * Not matched yet (#1494): near-miss, 489 of 498 instructions in place (498 instructions). The game unrolls the cluster
- * count's loop five times and ends it on a pointer compare (0x0038E7B8-0x0038E8B8): the unit is built with
- * -funroll-loops -freduce-all-givs. The line setup's stripReverse of 1 is totallyOpaque's TRUE (0x0038E72C: the flag is
- * set before the primitive tests) and the game sets it again with the count before the loop (0x0038E7A4). The count
- * loop skips an unused cluster with a continue and counts the others in one place (the required arm's movz before its
- * increment, 0x0038E7DC, and matPvtData in $t6). The opaque batch sizes' tag sums are built up a term at a time (the
- * game adds the constant to the first term, 0x0038E934), and the layout loops keep a cluster's vertex count for its
- * size (0x0038EB80). Left: two scratch registers swapped in the morph tag sum (0x0038E974: the game has batchSize * 3
- * in $a0 and batchSize + 3 in $v1). The instruction order is the game's; in the .lreg batchSize << 1, batchSize * 3
- * and batchSize * 3 + 3 are one quantity (18 refs over 13 insns, priority 27692) and it is coloured, taking $v1, ahead
- * of batchSize + 3 and its shift (8 refs over 5 insns, 24000). The RGBA term's quantity needs one insn less of life
- * (8 refs over 4, 30000) to go first: sched1 issues the shift of the normals' term (insn 377) and then the RGBA add
- * (366) in the same cycle, a tie broken by dependents (377 feeds both normal adds, the CL_MAXCL + 1 term being cse'd
- * into it: 3 to 2); with the add first, or the + 3 issued after the + 7 (insn 359), it would. Writing 3 * batchSize,
- * batchSize + batchSize * 2, 3 + batchSize, unsigned terms, format->morphBatchSize for batchSize, a block variable for
- * the morph size or for batchSize * 3 changes nothing; one statement, the terms swapped or grouped, or batchSize * 2
- * for the halved product change more. */
+ * The game unrolls the cluster count's loop five times and ends it on a pointer compare (0x0038E7B8-0x0038E8B8): the
+ * unit is built with -funroll-loops -freduce-all-givs. The line setup's stripReverse of 1 is totallyOpaque's TRUE
+ * (0x0038E72C: the flag is set before the primitive tests) and the game sets it again with the count before the loop
+ * (0x0038E7A4). The count loop skips an unused cluster with a continue and counts the others in one place (the
+ * required arm's movz before its increment, 0x0038E7DC, and matPvtData in $t6). The opaque batch sizes' tag sums are
+ * built up a term at a time (the game adds the constant to the first term, 0x0038E934), and the layout loops keep a
+ * cluster's vertex count for its size (0x0038EB80).
+ * The sums' fixed part (the first term and the tags' constant) is a variable of its own, added to the RGBA term into
+ * the sum (baseQw, morphBaseQw): that add then frees two registers, so sched1 issues it ahead of the normals' shift
+ * (which feeds both normal adds, the CL_MAXCL + 1 term being cse'd into it), the RGBA term's quantity is one insn
+ * shorter (8 refs over 4, 30000) and it is coloured ahead of batchSize * 3's (27692): batchSize + 3 in $v1 and
+ * batchSize * 3 in $a0 (0x0038E974). Building the sum in one variable (`morphQw += (batchSize + 3) >> 2`) swapped the
+ * two; 3 * batchSize, batchSize + batchSize * 2, 3 + batchSize, unsigned terms, format->morphBatchSize for batchSize,
+ * one statement or the terms swapped or grouped don't give it, and one variable for both fixed parts makes it global.
+ * TODO(#1592): the fixed parts' variables are inferred from the morph sum's registers, not from RenderWare's source. */
 RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
 {
     SkyResEntryFormat *format;
@@ -321,21 +319,22 @@ RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
             RwInt32 batchSize;
             RwInt32 qw;
             RwInt32 morphQw;
+            RwInt32 baseQw, morphBaseQw;
 
             format->batchSize = format->batchRound * (format->maxInputSize / numClusters / format->batchRound);
             if (format->batchSize < format->batchRound)
                 return FALSE;
             batchSize = format->batchSize;
-            qw = (batchSize * 4 >> 1) + 5;
-            qw += (batchSize + 3) >> 2;
+            baseQw = (batchSize * 4 >> 1) + 5;
+            qw = baseQw + ((batchSize + 3) >> 2);
             qw += (batchSize * 3 + 15) >> 4;
             format->batchesPerTag = 0xFFFF / qw;
 
             format->morphBatchSize =
                 format->batchRound * (format->maxInputSize / (numClusters + 2) / format->batchRound);
             batchSize = format->morphBatchSize;
-            morphQw = (batchSize * 4 >> 1) + 7;
-            morphQw += (batchSize + 3) >> 2;
+            morphBaseQw = (batchSize * 4 >> 1) + 7;
+            morphQw = morphBaseQw + ((batchSize + 3) >> 2);
             morphQw += (batchSize * 3 + 15) >> 4;
             morphQw += (batchSize * 3 + 3) >> 2;
             morphQw += (batchSize * 3 + 15) >> 4;
@@ -889,6 +888,8 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
  * the pre-test and copies it to $s6 in the preheader (0x0038F6A4), two pseudos where this has one (a copy of the
  * pre-test's sum gives the old tie; the sum assigned in the for's init, an unsigned variable or the sum built in two
  * statements give the same code; the opaque loop's bound as numClusters too, or tested on both, change more). The
+ * copy comes after sizeOnVU | 0x01000100's ior in sched1's input, so if it freed no register, or a second two-insn
+ * constant took the slot, it would issue after the ior, live as long (96 insns) and win the tie by pseudo number. The
  * opaque loop reads its attrib through clinfo + j, which adds the index first (0x0038F864: clinfo[j] gave the base
  * first). */
 RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)

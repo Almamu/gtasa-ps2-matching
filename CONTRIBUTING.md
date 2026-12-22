@@ -817,7 +817,9 @@ last pass left before the branch.
   store counts one too: its pattern is a SET) minus those that die in it (`p + 8` whose p dies there beats `p + 0x78`
   whose p lives on, and a store whose value dies beats both: badma.c's func_0034DF88, 0x0034E0C8; of three stores
   through one address the last in the source, where the address dies, goes first: matinstance.c's func_0038EED8
-  writes the reverse after the vertex counts to get the game's reverse, count, morph count, 0x0038F3D0); the insn independent of the last one scheduled or dependent on it at a
+  writes the reverse after the vertex counts to get the game's reverse, count, morph count, 0x0038F3D0; an add into a
+  new variable, `sum = base + term`, frees both its inputs where `sum += term` frees one, which is how
+  matinstance.c's func_0038E710 issues its RGBA term's add ahead of a shift, 0x0038E998); the insn independent of the last one scheduled or dependent on it at a
   cost of 1 (an ALU op's result, any anti or output dependence), before one data dependent on a slower one (a load's
   result); the insn **more later insns depend on**;
   then the **earlier insn in the pass's input order** (its luid; haifa-sched.c's rank_for_schedule). For sched1 that
