@@ -715,15 +715,16 @@ extern "C" void SyncDCache(void *start, void *end);
 // EOP and the REF id are shifted at run time (0x00369B80-0x00369B8C), so they are set per chunk (the identical arms,
 // as func_00367258's, TODO(#1502)). The tail's MAKE128s take their low half first (0x00369BF8), as tmp and tmp1
 // statements give.
-// TODO(#1109): near-miss (func_00369AC8 19 of 109 differ, func_00366BB0 65 of 158). The game keeps persistent in $s3
-// across the loop (0x00369B2C, func_00366BB0's $s5) though nothing reads it: a use after the loop that goes away after
-// register allocation. This stand-in (`if (persistent) result = buffer; else result = buffer;` before the flush) gives
-// the game's loop register for register, but jump's conditional-move conversion keeps it as a movz of a copy
-// (0x00369C5C). Not it: the same test around the return or the flush, with or without a return in each arm (movn, or
-// the flush's arguments split from the tail's block), the whole tail in each arm (the D_0082A880 address hoisted).
-// A lead: before reload a USE or CLOBBER insn counts as active (jump.c's active_insn_p), after it not, so an arm left
-// holding only one (a return value's set that reload_cse finds already in $v0 leaves a USE) keeps its branch until
-// jump2, which then deletes it as a jump to the next insn.
+// The game keeps persistent in $s3 across the loop (0x00369B2C, func_00366BB0's $s5) though nothing reads it: a test
+// of it whose two arms are identical until jump2 cross-jumps them and deletes the branch. Here it is the tail's DMA tag
+// set in both arms (presumably the RET tag of a kept chain and of this frame's, under two names): a u_long set escapes
+// jump's conditional-move conversion, which turns the same test on a pointer or an int into a movn/movz that stays
+// (`if (persistent) result = buffer; else result = buffer;`, `return` in each arm), and an arm that is a no-op in the
+// source (`cnt = cnt`, a store of what is there) goes in cse or flow before the register allocators see persistent.
+// TODO(#1109): near-miss (func_00369AC8 14 of 109 differ, func_00366BB0 15 of 158, both the game's length): the
+// prologue's stores against the aligned buffer's mask (0x00369B00-0x00369B20), and which of the pcpyld's registers
+// takes its result in the loop's last quadword (the game's $v0, 0x00369BC4) and the tail's second (its tmp1's $a2,
+// 0x00369C2C); a tmp1-free MAKE128 there loses the persistent test.
 static inline void *MakeUploadChain(void *buffer, RwUInt32 address, long size, RwUInt8 persistent)
 {
     RwUInt128 *packet = (RwUInt128 *)(((RwUInt32)buffer + 0x3F) & ~0x3F);
@@ -732,7 +733,6 @@ static inline void *MakeUploadChain(void *buffer, RwUInt32 address, long size, R
     u_long tmp, tmp1;
     RwUInt128 cnt;
     RwInt32 i;
-    void *result;
 
     tmp = 0x10000001;
     tmp1 = (u_long)0x50000001 << 32;
@@ -771,7 +771,11 @@ static inline void *MakeUploadChain(void *buffer, RwUInt32 address, long size, R
     {
         RwUInt128 qword;
 
-        tmp = 0x60000002;
+        // TODO(#1109): the end tag of a kept chain and of this frame's, the same RET (see above)
+        if (persistent)
+            tmp = 0x60000002;
+        else
+            tmp = 0x60000002;
         tmp1 = (u_long)0x50000002 << 32;
         MAKE128(qword, tmp1, tmp);
         *packet++ = qword;
@@ -782,12 +786,8 @@ static inline void *MakeUploadChain(void *buffer, RwUInt32 address, long size, R
         *packet++ = D_0082A880[0];
     }
 
-    if (persistent)
-        result = buffer;
-    else
-        result = buffer;
     SyncDCache((void *)(((RwUInt32)buffer + 0x3F) & ~0x3F), (RwUInt8 *)packet + 127);
-    return result;
+    return buffer;
 }
 
 // The chain builder on its own (name unknown; nothing in the game calls it).
@@ -802,8 +802,8 @@ extern "C" void *func_0034EF80(RwUInt32 size, RwUInt32 flags);
 // Builds the DMA chain that uploads a width by height image of the given depth from address (name invented): the
 // buffer is RenderWare's memory when it is kept (persistent), or the DMA's own for this frame, sized for the transfers
 // of at most 0x7FEE quadwords the image takes; the chain is MakeUploadChain's.
-// TODO(#1109): draft (158 instructions, this 157): MakeUploadChain's differences (its stand-in's movz, 0x00366CB0) and
-// the registers they move (the aligned buffer's $s4 kept to the flush, 0x00366CBC).
+// TODO(#1109): near-miss (15 of 158 differ): MakeUploadChain's (the pcpyld results, 0x00366D6C and 0x00366DD4) and the
+// tail's temporaries, $v0/$v1 swapped (0x00366DB4-0x00366DFC).
 extern "C" void *func_00366BB0(RwUInt32 width, RwUInt32 height, RwUInt32 address, RwUInt32 depth, RwUInt8 persistent)
 {
     u_long size = (width * height * depth) >> 3;
@@ -1252,7 +1252,11 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
                 // e.g. a move that only becomes a no-op after allocation. Not found: a body that dies in flow1 goes
                 // with its PSM before sched2, an empty one in cse2's jump pass. This stand-in (the mode it already
                 // holds, if-converted to a movn and a store) keeps the block, so the three func_00367258 calls end in
-                // jumps and cross-jump into the game's one call (0x00367D0C)
+                // jumps and cross-jump into the game's one call (0x00367D0C). A lead from MakeUploadChain (#1109):
+                // there the same kind of dead test is identical u_long arms, which the conditional-move conversion
+                // leaves and jump2 cross-jumps; an int or pointer set in the arm (this one, `packed = FALSE`, a PSM)
+                // is if-converted, a load (`depth = raster->depth`) stays as a load and a spill store, and a no-op
+                // goes in cse or flow.
                 if ((ext->flags & 2) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT8)
                     pixelStorageMode = SCE_GS_PSMT8;
             }
