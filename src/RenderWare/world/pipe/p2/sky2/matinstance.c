@@ -576,25 +576,26 @@ RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
  * goes onto the second. The offset's two words per batch are a shift (0x0038F1D0): fold would move a `* 2` onto the
  * breakouts. A cluster the instance callback fills sets its reverse last, so the store whose address dies goes first
  * in sched1 and the three stores keep the game's order (0x0038F3D0).
- * The fast-morph tail takes the last batch's sizes into lastQW (declared for it), and its first batchQW is built in two
- * steps: with the one-line form, the batchSize * 3 + 3 temporaries of the CL_XYZ case and of this tail prefer $a0/$a1
- * (global.c's set_preference through the products' first operands), which sends skip (a sign-extended halfword) off $a0
- * and the caller-saved registers run out: ps2AllPipeData took $s0 in place of the game's $t9 and the frame was 0x70 to
- * the game's 0x60. TODO(#1568): the two-step batchQW is steering, not from RenderWare's source.
+ * The fast-morph tail keeps batchSize * 3 in batchQW (0x0038F408, $a1 for both its sums, 0x0038F42C) and the two
+ * clusters' quadwords in a variable of its own (morphQW, $t3, 0x0038F41C and 0x0038F440): with the quadwords in
+ * batchQW, its tail stretch overlapped local-alloc's $a1 temporaries and took $t2 from fieldRec (which then swapped
+ * $t2/$t3 with format), and the final loop's pointer and offset lost the game's $t2/$a2. batchQW is unsigned (the
+ * tail's shifts are srl, 0x0038F41C).
+ * The last batch's sizes go into lastQW (declared for it): with the terms inline the batchSize * 3 + 3 temporaries of
+ * the CL_XYZ case prefer $a0 (through batchQW) and skip goes off $a0 to $t2, which spreads to most of the function
+ * (248 lines). TODO(#1568): lastQW is steering, not from RenderWare's source; the game's last-batch terms are in two
+ * registers ($v1 then $v0, 0x0038F420 and 0x0038F444), so they were temporaries.
  * The opaque cases read a cluster's dataoffset before its skip: skip (sign-extended) then lives the shorter and outranks
  * dataoffset in global allocation, so skip takes $a0 and dataoffset $a2 as in the game (0x0038F240).
  * The non-opaque clusters' data follows the opaque clusters' less the last batches' reverse: the offset itself is
  * reduced (0x0038F460, the final loop stores the reduced value, 0x0038F4A4), not only the size.
- * Not matched yet (#1494): near-miss, the same flow and the game's frame (400 instructions, 168 lines differ;
- * gcc-regalloc --game: 33 of 45 global pseudos). Left: register allocation: batchQW takes $t2 where the game has $a1
- * (local-alloc's temporaries hold $a1 across its life), fieldRec and format swap $t2/$t3, the else branch's offset and
- * lastBatchVerts take $t2/$a1 for the game's $a2/$t3 (0x0038F1DC), and skip * (numBatches - 1) is in $s2 (0x0038F25C),
- * as if it were a global pseudo. Leads: the game keeps a cluster's dataoffset in offset's $a2 (0x0038F248, then
- * 0x0038F3B0), so the original loads it into offset itself (offset is live around the loop, a variable of its own
- * would conflict with it); written so (253 lines), offset is one pseudo but pass 1 skips $a2 for three lower-priority
- * pseudos that prefer it (the final loop's fieldRec pointer, which inherits fieldRec's copy from $a2, a tail
- * temporary and batchSize * (numBatches - 1)). The fast-morph tail's batchQW is in $t3 (0x0038F41C), a variable of its
- * own and the lastQW terms temporaries (251 exact words, 221 lines). */
+ * Not matched yet (#1494): near-miss, the same flow and the game's frame (398 instructions to 400, 108 lines differ;
+ * gcc-regalloc --game: 43 of 46 global pseudos). Left: dataoffset and batchQW swap $a1/$a2 in the opaque cases
+ * (0x0038F248, 0x0038F250): dataoffset comes first in the global order and takes $a1, which in the game a lower-priority
+ * pseudo must prefer: batchQW does if the tail's batchQW + 15 temporary is $a1 as in the game (0x0038F42C), ours $a2
+ * (local-alloc, block of the tail: the game's skip and its product are untied, $a0/$a2, ours both $a1). The RGBA case
+ * keeps its own copy of the shared case tail in the game (0x0038F34C, two more instructions), and the opaque
+ * branch's fast-morph sizes take other temporaries (0x0038F138). */
 RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyFieldRec *fieldRec,
                        RwInt32 *batchSizeOut, RwInt32 *batchesPerTagOut, RwInt32 *numBatchesOut)
 {
@@ -708,7 +709,8 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
         RwInt32 lastBatchVerts = totalVerts - batchSize * (numBatches - 1);
         RwInt32 reverse = 0;
         RwUInt32 offset = (matPvtData->numBreakOuts + 1) * (numBatches << 1);
-        RwInt32 batchQW, lastQW;
+        RwUInt32 batchQW;
+        RwInt32 lastQW;
         RwInt32 skip, dataoffset;
 
         size = 0;
@@ -814,19 +816,21 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
 
         if (ps2AllPipeData->fastMorphing)
         {
-            batchQW = batchSize * 3;
-            batchQW = (batchQW + 3) >> 2;
-            fieldRec[CL_MAXCL].reverse = reverse;
-            offset = fieldRec[CL_MAXCL].morphDataoffset + fieldRec[CL_MAXCL].morphSkip * (numBatches - 1) + batchQW + 1;
-            lastQW = (lastBatchVerts * 3 + 3) >> 2;
-            reverse += batchQW - lastQW;
+            RwInt32 morphQW;
 
-            batchQW = (batchSize * 3 + 15) >> 4;
+            batchQW = batchSize * 3;
+            morphQW = (batchQW + 3) >> 2;
+            fieldRec[CL_MAXCL].reverse = reverse;
+            offset = fieldRec[CL_MAXCL].morphDataoffset + fieldRec[CL_MAXCL].morphSkip * (numBatches - 1) + morphQW + 1;
+            lastQW = (lastBatchVerts * 3 + 3) >> 2;
+            reverse += morphQW - lastQW;
+
+            morphQW = (batchQW + 15) >> 4;
             fieldRec[CL_MAXCL + 1].reverse = reverse;
             offset = fieldRec[CL_MAXCL + 1].morphDataoffset + fieldRec[CL_MAXCL + 1].morphSkip * (numBatches - 1) +
-                     batchQW + 1;
+                     morphQW + 1;
             lastQW = (lastBatchVerts * 3 + 15) >> 4;
-            reverse += batchQW - lastQW;
+            reverse += morphQW - lastQW;
         }
 
         offset -= reverse;
