@@ -2781,23 +2781,27 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
  * otherwise, and the palette's upload follows.
  * The PSMT4 BITBLTBUF's fields go in register order, its PSMCT16 source format after the source width, as the
  * restoring arm's do (the constant is or'd with the destination's base and width first, 0x003553F0).
- * TODO(#1121): near-miss (283 instructions to the original's 285, the same flow). Left: register allocation (the
- * game has the upload format in $t0, 0x00355170, the inlined minimum size's width and format in $a1 and $a2, and the
- * first loop's width and pointer in $t0 and $t1), the BITBLTBUF loop's count kept in $a3 before it is copied to $t4
- * (0x00355338), and the palette tags: the game zero-extends the added count (0x00355514), which it does when the
- * count's variable is assigned more than once (reusing width for it gives the zero extension but changes the
- * allocation), and keeps the tag in $t0. The tags are read as words masked to their count (the game reads them
- * after storing the level count, 0x003554BC, which a halfword type would let move ahead). */
+ * One u_long, tmp, holds the upload format, each BITBLTBUF and the palette's tags, as the game keeps all three in $t0
+ * (0x00355170, 0x00355384, 0x003554CC); one quadword count, size, each level's pixels and then the palette's (both
+ * $a2, 0x00355320, 0x003554A4), so combine can't bound the palette's and the restoring arm keeps its zero extension
+ * (0x00355514); and height, done with after the first loop, the BITBLTBUF loop's count ($a3, 0x00355338).
+ * TODO(#1121): near-miss (281 instructions to the original's 285, the same flow). Left: register allocation: the
+ * inlined minimum size's width and format ($a1 and $a2 in the game, swapped here; the width needs one more
+ * reference), and the first palette arm's packet pointer and added count ($a0 and $a1 in the game): here the count's
+ * quantity (5 references with its sign extension) outranks the pointer's in local-alloc and takes $a0, so the arm's
+ * last stores match the restoring arm's and jump2 cross-jumps four more instructions into it (0x003554D0-0x003554DC).
+ * The tags are read as words masked to their count (the game reads them after storing the level count, 0x003554BC,
+ * which a halfword type would let move ahead). */
 void func_00355118(RwRaster *raster)
 {
     SkyRasterExt *ext = RASTEREXTFROMRASTER(raster);
-    SkyRasterPacket *packets;
     RwUInt32 psm;
-    u_long uploadPsm;
     RwInt32 minWidth, minHeight;
     RwInt32 width, height;
     RwUInt128 *qw;
     RwInt32 i;
+    u_long tmp;
+    RwInt32 size;
 
     if (!(ext->flags & 1))
         return;
@@ -2805,12 +2809,12 @@ void func_00355118(RwRaster *raster)
     if (psm != SCE_GS_PSMT8 && psm != SCE_GS_PSMT4)
         return;
 
-    uploadPsm = (((SkyRasterPacket *)raster->originalPixels)->bitBltBuf[0] >> 24) & 0x3F;
-    if ((ext->flags & 2) && uploadPsm == SCE_GS_PSMCT32)
+    tmp = (((SkyRasterPacket *)raster->originalPixels)->bitBltBuf[0] >> 24) & 0x3F;
+    if ((ext->flags & 2) && tmp == SCE_GS_PSMCT32)
         return;
-    if ((ext->flags & 4) && uploadPsm == SCE_GS_PSMCT16)
+    if ((ext->flags & 4) && tmp == SCE_GS_PSMCT16)
         return;
-    if (!(ext->flags & 6) && psm == uploadPsm)
+    if (!(ext->flags & 6) && psm == tmp)
         return;
 
     if (ext->dmaRefCount > 0)
@@ -2841,30 +2845,28 @@ void func_00355118(RwRaster *raster)
         else
             *(u_long *)qw <<= 1;
         qw += 3;
-        qw += (((levelWidth * levelHeight * raster->depth) >> 3) + 15) >> 4;
+        size = (((levelWidth * levelHeight * raster->depth) >> 3) + 15) >> 4;
+        qw += size;
         width >>= 1;
         height >>= 1;
     }
 
     /* each level's BITBLTBUF */
     qw = (RwUInt128 *)raster->originalPixels + 1;
-    for (i = 0; i < (RwInt32)((SkyRasterPacket *)raster->originalPixels)->numPackets - 1; i++)
+    height = (RwInt32)((SkyRasterPacket *)raster->originalPixels)->numPackets - 1;
+    for (i = 0; i < height; i++)
     {
-        u_long bitBltBuf;
-
         qw += 2;
-        bitBltBuf = *(u_long *)qw;
+        tmp = *(u_long *)qw;
         if ((ext->flags & 2) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT8)
-            bitBltBuf = ((bitBltBuf & 0x3F0000) >> 1) | (bitBltBuf & 0x3FFF00000000L) |
-                        ((bitBltBuf & 0x3F000000000000L) >> 1);
+            tmp = ((tmp & 0x3F0000) >> 1) | (tmp & 0x3FFF00000000L) | ((tmp & 0x3F000000000000L) >> 1);
         else if ((ext->flags & 4) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT4)
-            bitBltBuf = ((bitBltBuf & 0x3F0000) >> 1) | 0x2000000 | (bitBltBuf & 0x3FFF00000000L) |
-                        ((bitBltBuf & 0x3F000000000000L) >> 1) | 0x200000000000000L;
+            tmp = ((tmp & 0x3F0000) >> 1) | 0x2000000 | (tmp & 0x3FFF00000000L) |
+                  ((tmp & 0x3F000000000000L) >> 1) | 0x200000000000000L;
         else
-            bitBltBuf = ((bitBltBuf & 0x3F0000) << 1) | (((ext->lsb >> 20) & 0x3F) << 24) |
-                        (bitBltBuf & 0x3FFF00000000L) | ((bitBltBuf & 0x3F000000000000L) << 1) |
-                        ((u_long)((ext->lsb >> 20) & 0x3F) << 56);
-        *(u_long *)qw = bitBltBuf;
+            tmp = ((tmp & 0x3F0000) << 1) | (((ext->lsb >> 20) & 0x3F) << 24) | (tmp & 0x3FFF00000000L) |
+                  ((tmp & 0x3F000000000000L) << 1) | ((u_long)((ext->lsb >> 20) & 0x3F) << 56);
+        *(u_long *)qw = tmp;
         qw += 2;
     }
 
@@ -2875,27 +2877,25 @@ void func_00355118(RwRaster *raster)
         RwUInt32 palHeight = (raster->depth == 8) ? 16 : 2;
         RwUInt32 cpsm = (ext->msb >> 19) & 0xF;
         RwUInt32 palBytes = cpsm ? 2 : 4;
-        RwInt32 palQW = (palWidth * palHeight * palBytes) >> 4;
-
-        u_long tag;
+        size = (palWidth * palHeight * palBytes) >> 4;
 
         if (!(ext->flags & 6))
         {
-            packets = (SkyRasterPacket *)raster->originalPixels;
-            packets->numLevels = packets->numPackets;
-            tag = ((u_long)(*((RwUInt32 *)qw - 4) & 0xFFFF) - (palQW + 5)) | (3L << 28);
-            *((RwUInt32 *)qw - 4) = tag;
-            tag = ((u_long)(*((RwUInt32 *)qw - 1) & 0xFFFF) - (palQW + 5)) | (5L << 28);
-            *((RwUInt32 *)qw - 1) = tag;
+            ((SkyRasterPacket *)raster->originalPixels)->numLevels =
+                ((SkyRasterPacket *)raster->originalPixels)->numPackets;
+            tmp = ((u_long)(*((RwUInt32 *)qw - 4) & 0xFFFF) - (size + 5)) | (3L << 28);
+            *((RwUInt32 *)qw - 4) = tmp;
+            tmp = ((u_long)(*((RwUInt32 *)qw - 1) & 0xFFFF) - (size + 5)) | (5L << 28);
+            *((RwUInt32 *)qw - 1) = tmp;
         }
         else if (((ext->flags & 2) && cpsm == SCE_GS_PSMCT32) || ((ext->flags & 4) && cpsm == SCE_GS_PSMCT16))
         {
-            packets = (SkyRasterPacket *)raster->originalPixels;
-            packets->numLevels = packets->numPackets - 1;
-            tag = ((u_long)(*((RwUInt32 *)qw - 4) & 0xFFFF) + (RwUInt32)(palQW + 5)) | (3L << 28);
-            *((RwUInt32 *)qw - 4) = tag;
-            tag = ((u_long)(*((RwUInt32 *)qw - 1) & 0xFFFF) + (RwUInt32)(palQW + 5)) | (5L << 28);
-            *((RwUInt32 *)qw - 1) = tag;
+            ((SkyRasterPacket *)raster->originalPixels)->numLevels =
+                ((SkyRasterPacket *)raster->originalPixels)->numPackets - 1;
+            tmp = ((u_long)(*((RwUInt32 *)qw - 4) & 0xFFFF) + (RwUInt32)(size + 5)) | (3L << 28);
+            *((RwUInt32 *)qw - 4) = tmp;
+            tmp = ((u_long)(*((RwUInt32 *)qw - 1) & 0xFFFF) + (RwUInt32)(size + 5)) | (5L << 28);
+            *((RwUInt32 *)qw - 1) = tmp;
         }
     }
 
