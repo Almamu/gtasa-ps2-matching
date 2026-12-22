@@ -882,13 +882,13 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
  * 128 less 3 a move, is 113 against the loop's 115 insns there), so the j * 24 giv is reduced in that pass and the
  * dataoffset pointer, re-reduced in the second, is initialised after it (0x0038F6B0): $t8 for the pointer, $t9 for
  * the zero quadword (0x0038FC0C).
- * Not matched yet (#1494): near-miss, 462 of 496 instructions in place. Left, a tie in global-alloc's order: the REF
- * loop's bound and the hoisted sizeOnVU | 0x01000100 (5 refs, 97 insns to 96). In sched1's block 13 (the REF loop's
- * preheader) the two lui go first (the OR's constant and 0xFF004000, priority 3 and 2), then the ori (priority 2) and
- * the bound's copy from the pre-test's sum (it frees a register: the sum dies there), a cycle before the OR, so the
- * constant gets $s6 and the bound memory, the game the other way round (0x0038F6A0, and the reload's registers after
- * it). The copy would lose to the constants (input order) if the sum lived on after it, or wait if it weren't ready
- * at t = 1; the game's copy is from the same register as its blez (0x0038F680). */
+ * The REF loop's bound is a variable set before the loop (numClusters, $s6, 0x0038F680): with the sum in the for's
+ * test, cse2 turned the bound loop.c hoists into a copy of the pre-test's sum, which sched1 issued ahead of the
+ * hoisted sizeOnVU | 0x01000100 (the sum dies there), so the constant took $s6 and the bound memory.
+ * Not matched yet (#1494): near-miss, 483 of 496 instructions in place. Left: the game computes the sum into $v1 for
+ * the pre-test and copies it to $s6 in the preheader (0x0038F6A4), two pseudos where this has one (a copy of the
+ * pre-test's sum gives the old tie; the sum assigned in the for's init, an unsigned variable or the sum built in two
+ * statements give the same code), and the opaque loop's clinfo address adds the base second (0x0038F864). */
 RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
 {
     SkyMaterialNodeData *matPvtData = (SkyMaterialNodeData *)ps2AllPipeData->matPvtData;
@@ -903,6 +903,7 @@ RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
     u_long128 ltmp;
     u_long128 nullQW;
     RwInt32 batchVerts;
+    RwInt32 numClusters;
     RwInt32 j;
     RwInt32 i;
 
@@ -946,7 +947,8 @@ RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
             }
         }
 
-        for (j = 0; j < (RwInt32)ps2AllPipeData->fastMorphing + CL_MAXCL; j++)
+        numClusters = ps2AllPipeData->fastMorphing + CL_MAXCL;
+        for (j = 0; j < numClusters; j++)
         {
             RwUInt32 attrib = matPvtData->clinfo[j].attrib;
 
