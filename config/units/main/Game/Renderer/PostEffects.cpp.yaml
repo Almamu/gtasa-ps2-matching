@@ -42,6 +42,7 @@ matched:
 - ScriptResetForEffects__12CPostEffectsFv
 - SetFilterMainColour__12CPostEffectsFP8RwRaster6RwRGBA
 - SpeedFX__12CPostEffectsFf
+- UnderWaterRipple__12CPostEffectsF6RwRGBAffiff
 - Update__12CPostEffectsFv
 - __sinit_PostEffects.cpp
 - gPostEffectFarClip

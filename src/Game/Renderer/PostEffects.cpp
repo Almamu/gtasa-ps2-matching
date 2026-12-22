@@ -2092,14 +2092,7 @@ void CPostEffects::Grain(int32 strengthMask, bool update)
 
 
 // The PS2's ripple: the gallery copied into the depth buffer at half brightness in 32-pixel-wide sprites, then drawn
-// back as a triangle strip of rows yoffset apart, each row's U shifted by a sine wave, blended in by strength. Not
-// matched yet (0x0051AC90, 470/476): the last row's V and Y take each other's registers. Both are first-sweep values
-// (tools/mwcc-regalloc.py --explain: V @10810 popped #316, Y @10846 #306), so the game's V was numbered after its Y:
-// a back-end value or a later optimiser temporary, where here the first CSE makes V and the second Y (y << 4, `8 +`,
-// `| 8`, a local for y * 16 or for the V, and x written `0 * 16` change nothing, 2026-12-22). Nor does PC's form, one
-// v assigned in the loop and again for the last row (so IRO_SplitLifetimes gives the last row's web a late number):
-// the value coloured is the CSE temporary of `(u_long)v << 16`, not v; the last row's XYZ value as a local first or
-// `y *= 16` ahead of the row are no better (6, 10)
+// back as a triangle strip of rows yoffset apart, each row's U shifted by a sine wave, blended in by strength.
 void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, int32 strength, float speed, float freq)
 {
     RwInt32 width, format, depthFormat;
@@ -2167,7 +2160,13 @@ void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, in
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV((RwInt32)(xoffset + xofs) * 16 + 8, y * 16 + 8));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, y * 16, 0));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV((RwInt32)(width + xofs - xoffset) * 16 + 8, y * 16 + 8));
-    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(width * 16, y * 16, 0));
+    // TODO(#1586): the `(long)` steers the register numbering: the last row's V and Y shifts take each other's
+    // registers without it. Both are first-sweep values, so the game's V shift was numbered after its Y shift. Written
+    // the same in both XYZ2s, the Y shift becomes an optimiser temporary, made after the V shift's (IRO_CommonSubs
+    // remakes it on its second pass). With the cast the two trees differ, so the optimiser doesn't share them. The
+    // first XYZ2's shift then goes straight into its pcpyld operand temporary, which is numbered ahead of the V shift,
+    // and the back end's local CSE merges the second one into it. The original's form isn't known
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(width * 16, (long)(y * 16), 0));
     D_0066C270 = packet;
 }
 
