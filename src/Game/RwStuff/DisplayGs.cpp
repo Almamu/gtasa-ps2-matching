@@ -80,8 +80,11 @@ extern "C" Ps2VideoMode *func_0035AB98();
 // chain[4]`), volatile casts of the object or a member, const_cast or an inline's volatile pointer parameter leave
 // stores unflagged (109), and a cast flags only plain reads, not a bitfield's read-modify-write. The SDK's sceGsDispEnv
 // has no volatile in it. The game's DH updates read the DISPLAY word once for both the value and the merge
-// (0x00511D54), where a volatile object reads it twice, so the double buffer wasn't volatile there (2026-12-22). Name
-// unknown
+// (0x00511D54), where a volatile object reads it twice, so the double buffer wasn't volatile there (2026-12-22). Nor is
+// it a flag: -O3,p, -strict on, -relax_pointers, -ansi strict, -opt nointrinsics and the cpp_extensions pragma give the
+// same code, -O4 without p loses SetDisplayOffset, and each opt_* pragma the compiler knows (opt_pointer_analysis, its
+// modes, opt_decomposeaggregates, opt_scalarize*, opt_serializeassignments, ...) on or off leaves it at 109 or worse;
+// 3.0b22 to 3.0b52 compile it the same, the 3.0.1 and 3.0.3 builds lose the matched ones (2026-12-22). Name unknown
 extern "C" void func_00511C40()
 {
     BuildGalleryDisplayPacket(&D_0086A240, 21);
