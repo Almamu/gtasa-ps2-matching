@@ -3970,6 +3970,7 @@ SkyRasterUploadAlignedPixels__FiiPCvUiUiUiUii = 0x00369930; // type:func
 SetRasterTex0BasePointer__FP8RwRasterUi = 0x00369958; // type:func
 SetTextureCacheBase__Fi = 0x003699F0; // type:func
 skyTexCacheEndFrame = 0x00369AC0; // type:func
+func_00369AC8 = 0x00369AC8; // type:func
 RwIm3DRenderIndexedPrimitive = 0x00369C88; // type:func
 RwIm3DRenderPrimitive = 0x00369E18; // type:func
 RwIm3DSetRenderPipeline = 0x00369FA0; // type:func

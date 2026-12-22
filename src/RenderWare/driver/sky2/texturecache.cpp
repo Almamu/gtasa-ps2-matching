@@ -721,26 +721,28 @@ extern "C" void SyncDCache(void *start, void *end);
 // jump's conditional-move conversion, which turns the same test on a pointer or an int into a movn/movz that stays
 // (`if (persistent) result = buffer; else result = buffer;`, `return` in each arm), and an arm that is a no-op in the
 // source (`cnt = cnt`, a store of what is there) goes in cse or flow before the register allocators see persistent.
-// TODO(#1109): near-miss (func_00369AC8 14 of 109 differ, func_00366BB0 15 of 158, both the game's length): the
-// prologue's stores against the aligned buffer's mask (0x00369B00-0x00369B20), and which of the pcpyld's registers
-// takes its result in the loop's last quadword (the game's $v0, 0x00369BC4) and the tail's second (its tmp1's $a2,
-// 0x00369C2C); a tmp1-free MAKE128 there loses the persistent test.
+// The quadwords are kept in a variable per kind, GIF tags in giftag and the REF tags in dmatag (one pseudo each across
+// the loop and the tail, so global-alloc gives the tail's GIF tag the loop's register, 0x00369C2C), the end's RET tag
+// in one of its own (local to the tail: with it the tail's block has four local-alloc quantities, not three, whose
+// hand sort gives func_00366BB0's TEXFLUSH address $v0, 0x00366DB8); the packet pointer is set just before the loop
+// (the prologue's constants come before the mask, 0x00369B08-0x00369B20).
+// TODO(#1109): the persistent test's identical arms are a stand-in for what the original's two arms set.
 static inline void *MakeUploadChain(void *buffer, RwUInt32 address, long size, RwUInt8 persistent)
 {
-    RwUInt128 *packet = (RwUInt128 *)(((RwUInt32)buffer + 0x3F) & ~0x3F);
+    RwUInt128 *packet;
     RwInt32 qwc = (RwInt32)((size + 15) >> 4);
     const RwInt32 total = qwc;
     u_long tmp, tmp1;
-    RwUInt128 cnt;
+    RwUInt128 cnt, giftag, dmatag, ret;
     RwInt32 i;
 
     tmp = 0x10000001;
     tmp1 = (u_long)0x50000001 << 32;
     MAKE128(cnt, tmp1, tmp);
 
+    packet = (RwUInt128 *)(((RwUInt32)buffer + 0x3F) & ~0x3F);
     for (i = 0; i < (total + 0x7FED) / 0x7FEE; i++)
     {
-        RwUInt128 qword;
         RwUInt32 n, eop, id;
 
         *packet++ = cnt;
@@ -757,34 +759,30 @@ static inline void *MakeUploadChain(void *buffer, RwUInt32 address, long size, R
             id = 3;
         }
         tmp = n | (RwUInt32)(eop << 15) | ((u_long)2 << 58);
-        MAKE128(qword, 0, tmp);
-        *packet++ = qword;
+        MAKE128(giftag, 0, tmp);
+        *packet++ = giftag;
         tmp = (n | (id << 28)) | ((u_long)address << 32);
         tmp1 = (u_long)(n | 0x50000000) << 32;
-        MAKE128(qword, tmp1, tmp);
-        *packet++ = qword;
+        MAKE128(dmatag, tmp1, tmp);
+        *packet++ = dmatag;
 
         address += 0x7FEE * 16;
         qwc -= 0x7FEE;
     }
 
-    {
-        RwUInt128 qword;
-
-        // TODO(#1109): the end tag of a kept chain and of this frame's, the same RET (see above)
-        if (persistent)
-            tmp = 0x60000002;
-        else
-            tmp = 0x60000002;
-        tmp1 = (u_long)0x50000002 << 32;
-        MAKE128(qword, tmp1, tmp);
-        *packet++ = qword;
-        tmp = ((u_long)1 << 60) | 0x8001;
-        tmp1 = 0xE;
-        MAKE128(qword, tmp1, tmp);
-        *packet++ = qword;
-        *packet++ = D_0082A880[0];
-    }
+    // TODO(#1109): the end tag of a kept chain and of this frame's, the same RET (see above)
+    if (persistent)
+        tmp = 0x60000002;
+    else
+        tmp = 0x60000002;
+    tmp1 = (u_long)0x50000002 << 32;
+    MAKE128(ret, tmp1, tmp);
+    *packet++ = ret;
+    tmp = ((u_long)1 << 60) | 0x8001;
+    tmp1 = 0xE;
+    MAKE128(giftag, tmp1, tmp);
+    *packet++ = giftag;
+    *packet++ = D_0082A880[0];
 
     SyncDCache((void *)(((RwUInt32)buffer + 0x3F) & ~0x3F), (RwUInt8 *)packet + 127);
     return buffer;
@@ -802,8 +800,6 @@ extern "C" void *func_0034EF80(RwUInt32 size, RwUInt32 flags);
 // Builds the DMA chain that uploads a width by height image of the given depth from address (name invented): the
 // buffer is RenderWare's memory when it is kept (persistent), or the DMA's own for this frame, sized for the transfers
 // of at most 0x7FEE quadwords the image takes; the chain is MakeUploadChain's.
-// TODO(#1109): near-miss (15 of 158 differ): MakeUploadChain's (the pcpyld results, 0x00366D6C and 0x00366DD4) and the
-// tail's temporaries, $v0/$v1 swapped (0x00366DB4-0x00366DFC).
 extern "C" void *func_00366BB0(RwUInt32 width, RwUInt32 height, RwUInt32 address, RwUInt32 depth, RwUInt8 persistent)
 {
     u_long size = (width * height * depth) >> 3;
@@ -1042,7 +1038,9 @@ typedef union
 // Uploads a raster to the GS memory at address: through the DMA chain the raster brings (a native texture's), or level
 // by level through upload chains (kept with the raster when its pixels are, func_00366BB0) or copied row by row
 // (name invented). The copy loops are unrolled (-funroll-loops, 0x00367668); the palette's copies load their
-// quadwords before storing them (0x00367860).
+// quadwords before storing them (0x00367860). The relocated quadword's halves and the trailer's go through the same tmp
+// and tmp1 (as func_00368618's), the low half relocated once both are read (0x00367690), and the last quadword is
+// made from its constants: with that the trailer's halves take the game's $v0/$v1 (0x003678F0-0x00367934).
 // The level's upload chain is tested, allocated and handed to the first swizzled upload through a pointer to its slot
 // (the game's 0x64($sp) and 0x60($sp), 0x00367B44 and 0x00367B9C); with ext->mipPixels[level] in all of them the
 // slot's reduced address takes $fp, which the game gives the raster, and the raster is spilled. The other two uploads
@@ -1066,6 +1064,8 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
         u_long offset;
         RwUInt128 *pkt;
         RwUInt32 i;
+        u_long tmp, tmp1;
+        RwUInt128 ltmp;
 
         D_00667AF4 = flags;
         qwc = numTransfers * 4 + 4;
@@ -1078,14 +1078,15 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
         pkt = D_0066C274;
         for (i = 0; i < numTransfers; i++)
         {
-            RwUInt128 ltmp;
-
             ADD_TO_LOCAL_PKT(pkt, *src);
 
             src++;
             ADD_TO_LOCAL_PKT(pkt, *src);
             src++;
-            MAKE128(ltmp, ((QWdata *)src)->ul64[1], ((QWdata *)src)->ul64[0] + offset);
+            tmp = ((QWdata *)src)->ul64[0];
+            tmp1 = ((QWdata *)src)->ul64[1];
+            tmp += offset;
+            MAKE128(ltmp, tmp1, tmp);
             ADD_TO_LOCAL_PKT(pkt, ltmp);
             src++;
             ADD_TO_LOCAL_PKT(pkt, *src);
@@ -1131,23 +1132,16 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
             }
         }
 
-        {
-            RwUInt128 ltmp;
-            u_long tmp, tmp1;
-
-            tmp = 0x10000002;
-            tmp1 = (u_long)0x50000002 << 32;
-            MAKE128(ltmp, tmp1, tmp);
-            ADD_TO_LOCAL_PKT(pkt, ltmp);
-            tmp = ((u_long)0x10000000 << 32) | 0x8001;
-            tmp1 = 0xE;
-            MAKE128(ltmp, tmp1, tmp);
-            ADD_TO_LOCAL_PKT(pkt, ltmp);
-            tmp = 0;
-            tmp1 = 0x7F;
-            MAKE128(ltmp, tmp1, tmp);
-            ADD_TO_LOCAL_PKT(pkt, ltmp);
-        }
+        tmp = 0x10000002;
+        tmp1 = (u_long)0x50000002 << 32;
+        MAKE128(ltmp, tmp1, tmp);
+        ADD_TO_LOCAL_PKT(pkt, ltmp);
+        tmp = ((u_long)0x10000000 << 32) | 0x8001;
+        tmp1 = 0xE;
+        MAKE128(ltmp, tmp1, tmp);
+        ADD_TO_LOCAL_PKT(pkt, ltmp);
+        MAKE128(ltmp, 0x7F, 0);
+        ADD_TO_LOCAL_PKT(pkt, ltmp);
         D_0066C274 = pkt;
     }
     else
