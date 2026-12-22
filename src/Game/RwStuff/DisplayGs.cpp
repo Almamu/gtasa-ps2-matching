@@ -39,9 +39,13 @@ extern "C" Ps2VideoMode *func_0035AB98();
 
 // Called by RsRwInitialize once the engine has started (0x0039B770): turns both read circuits on with half alpha,
 // offsets the second field's buffer by a line, widens the display for the 640 and 832 wide modes and keeps copies of
-// it all. Not matched yet: the code is the original's but the first block's scheduling differs (137 differ,
-// 2026-12-21). The game loads the first field's DISPLAY and DISPFB before the ALP stores to the same buffer
-// (0x00511C84), so those copies come first here (155 differ the other way round). Name unknown
+// it all. Not matched yet: the code is the original's but the first block's scheduling differs (109 differ,
+// 2026-12-22; the chain pointers set in a loop, 137 as one chained assignment). The game keeps the ALP stores after
+// the first field's loads and the second field's loads after them, as if the stores' alias object covered the whole
+// double buffer; a byte pointer, a tGS_PMODE cast, an inline taking the environment or a loop over the two ALP stores
+// don't change that (MWSIM_SCHED: every access an exact range). The game loads the first field's DISPLAY and DISPFB
+// before the ALP stores to the same buffer (0x00511C84), so those copies come first here (155 differ the other way
+// round). Name unknown
 extern "C" void func_00511C40()
 {
     BuildGalleryDisplayPacket(&D_0086A240, 21);
@@ -51,7 +55,8 @@ extern "C" void func_00511C40()
     D_008299A0.disp[0].pmode.ALP = 0x80;
     D_008299A0.disp[1].pmode.ALP = 0x80;
     CPostEffects::m_pDmaPkt = reinterpret_cast<RwUInt128 *>(&D_0086A240);
-    D_00829CD0.chain[0] = D_00829CD0.chain[1] = D_00829CD0.chain[2] = D_00829CD0.chain[3] = CPostEffects::m_pDmaPkt;
+    for (RwInt32 i = 0; i < 4; i++)
+        D_00829CD0.chain[i] = CPostEffects::m_pDmaPkt;
     D_00829CD0.field[1].display = D_008299A0.disp[1].display;
     D_00829CD0.field[1].dispfb = D_008299A0.disp[1].dispfb;
 
