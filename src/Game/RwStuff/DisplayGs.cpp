@@ -68,7 +68,14 @@ extern "C" Ps2VideoMode *func_0035AB98();
 // literal address is a set and stays `lui $at`) gives everything from the chain on the game's code, 415 of 446 words
 // in place, 31 left in the first block's ALP stores and one register. Every symbolic form that is a set (a pointer, an
 // inline's pointer parameter, an integer cast, a strength-reduced `[i + 36]`) works out its `la` once into a base
-// register, and every direct or copy-propagated form is an exact range (2026-12-22). Name unknown
+// register, and every direct or copy-propagated form is an exact range (2026-12-22). The alias test (0x4bab70) knows
+// three kinds only: one object, a range of a location, and a set, and a set always holds every object (a pointer, a
+// variable index, a strength-reduced copy, a structure copy, a literal address), so no symbolic access is both
+// untracked and absolute; the replay's graph is the compiler's for this block (--sched-replay). The other ordering
+// source is volatile: an access to an object declared volatile gets flag 0x80 (kept in order with the other 0x80
+// ones), loads and stores alike, while a volatile cast only flags loads. With the double buffer declared volatile
+// (its copies through const_cast) the first block takes the game's ALP-after-loads order, but every later
+// read-modify-write is reloaded and kept in order too (333 differ), where the game's aren't (2026-12-22). Name unknown
 extern "C" void func_00511C40()
 {
     BuildGalleryDisplayPacket(&D_0086A240, 21);
