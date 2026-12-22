@@ -585,7 +585,10 @@ if (c) f(); for (; i < n; i++)` leaves the loop unrotated, because jump chaining
 the test (a preheader is then made at the end of the function, 0x504630, and the check fails on it). In
 Shop_FurnishAisles that shape gives the game's `b test` before the outer loop with its inner loops still rotated
 (three RotateLoop dumps instead of four), but it costs the `if`'s code; the game has nothing between the second
-AddGotoPt and the `b`, so whatever made the second way in left no code (2026-12-22). Its other difference, top and
+AddGotoPt and the `b`, so whatever made the second way in left no code (2026-12-22). An `if` whose body is a dead
+store does that: jump chaining sends its branch to the test before IRO_DeadStore empties the body, and the
+emptied `if` then goes without code, but the test keeps its two ways in (InteriorShop.cpp's numAisles, a TODO; only
+with `i = 0` ahead of the `if`, since `for (i = 0; ...)` makes the init block the one way in). Its other difference, top and
 width in each other's saved registers, isn't the rotation: top is pushed optimistically (cost 23 against width's
 37), and an unrotated loop only takes the guard's one use off width.
 
