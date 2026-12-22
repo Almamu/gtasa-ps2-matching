@@ -1260,19 +1260,17 @@ void CWaterLevel::PreRenderWater()
 void AddPS2SpriteTriangleWithVertexColors(const RwV3d *, const RwTexCoords *, const RwRGBA *, bool);
 
 // PS2: two triangles through the sprite buffer, where PC fills a TempVertexBuffer quad.
-// Near-miss (37 of 139 instructions differ, 2026-12-22): the first corner's texture coordinates are locals declared
-// after the colours (V before U: 44 the other way round) and the rest is written out at each use, as in
-// RenderDetailedSeaBedSegment. 73 with all eight coordinates as locals ahead of the colours, 81 with all of them
-// written out: the IR optimiser's CSE then numbers them in the order of their second uses (X0 U0 Y0 V0 X1 Y1 U1 V1),
-// the game's order for the X, U and V ones, but the written-out V0 generates the 6.0f late enough to cost a nop.
-// Found by trying every subset of the eight as locals, before or after the colours, in four declaration orders (V0
-// alone gives 36 here but 89 in the detailed function, where these two give 43). What's left: the game's V0 is
-// coloured between U0 and X1 (f23, as an optimiser temporary of that position would be; here a local, numbered
-// first, so X0 and V0 swap f23/f25), and it adds BlockY to MaxY before MinY (0x00182348). The game's eight saved
-// registers (Y0 f27, Y1 f26, X0 f25, U0 f24, V0 f23, X1 f22, U1 f21, V1 f20) fit one sweep popped from the highest
-// number down with Y0 and Y1 numbered below everything and the other six in second-use order; locals for the Y
-// sums (BlockY + MinY) or for (float)BlockY are copy-propagated or worse (37, 102), and Y0/Y1 as locals compute
-// the Y's too early (78-95, 2026-12-22).
+// Near-miss (10 of 139 instructions differ, 2026-12-22): the first corner's X, U and V are locals, declared in that
+// order and assigned where V and U were, then X at its first use; the rest is written out at each use, as in
+// RenderDetailedSeaBedSegment. The game's eight saved registers (Y0 f27, Y1 f26, X0 f25, U0 f24, V0 f23, X1 f22,
+// U1 f21, V1 f20) fit one sweep popped from the highest number down, i.e. Y0 and Y1 numbered below everything and
+// the other six numbered X0 U0 V0 X1 U1 V1. Named locals are numbered at their declaration and ahead of every
+// optimiser temporary, wherever they're assigned (tools/mwcc-regalloc.py --numbering), so U0/V0 alone (37 differ)
+// put V0 below X0's CSE temporary; declaring X0 first gives every float register the game's. Assigning X0 before
+// U0/V0, or U0/V0 after the first position, generates them out of order (78-95). What's left is the Y sums: the
+// game adds BlockY to MaxY before MinY (0x00182348), where this generates each Y at its first use, Y0 first, and the
+// 500.0f/6.0f constants' integer registers that follow from it; X1/U1 as further locals change nothing, V1 or the
+// Y's as locals are worse or the same (16, 32), and every subset of the eight as initialised locals was tried earlier.
 void CWaterLevel::RenderSeaBedSegment(Int32 BlockX, Int32 BlockY, float MinX, float MaxX, float MinY, float MaxY)
 {
     RwV3d positions[3];
@@ -1284,16 +1282,18 @@ void CWaterLevel::RenderSeaBedSegment(Int32 BlockX, Int32 BlockY, float MinX, fl
     colors[0].blue = colors[1].blue = colors[2].blue = WATER_SEABED_GREY;
     colors[0].alpha = colors[1].alpha = colors[2].alpha = 255;
 
-    // TODO(#1575): U0/V0 as locals came from a subset search, not a known original form
-    const float V0 = WATER_SEABED_TEXTURE_SCALE * MinY;
-    const float U0 = WATER_SEABED_TEXTURE_SCALE * MinX;
+    // TODO(#1575): X0/U0/V0 as locals came from the registers' numbering, not a known original form
+    float X0, U0, V0;
+    V0 = WATER_SEABED_TEXTURE_SCALE * MinY;
+    U0 = WATER_SEABED_TEXTURE_SCALE * MinX;
 
-    positions[0].x = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + MinX);
+    X0 = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + MinX);
+    positions[0].x = X0;
     positions[0].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + MinY);
     positions[0].z = -WATER_SEABED_DEPTH;
     texCoords[0].u = U0;
     texCoords[0].v = V0;
-    positions[1].x = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + MinX);
+    positions[1].x = X0;
     positions[1].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + MaxY);
     positions[1].z = -WATER_SEABED_DEPTH;
     texCoords[1].u = U0;
@@ -1310,7 +1310,7 @@ void CWaterLevel::RenderSeaBedSegment(Int32 BlockX, Int32 BlockY, float MinX, fl
     positions[0].z = -WATER_SEABED_DEPTH;
     texCoords[0].u = WATER_SEABED_TEXTURE_SCALE * MaxX;
     texCoords[0].v = WATER_SEABED_TEXTURE_SCALE * MaxY;
-    positions[1].x = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + MinX);
+    positions[1].x = X0;
     positions[1].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + MaxY);
     positions[1].z = -WATER_SEABED_DEPTH;
     texCoords[1].u = U0;
