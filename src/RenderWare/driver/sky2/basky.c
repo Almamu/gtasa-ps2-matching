@@ -2065,11 +2065,15 @@ extern void func_00366E28(RwRaster *raster);
  * sum before the rounding (0x003547B4).
  * The plain texture's system memory size is rounded with an unsigned mask (lui/ori, 0x00353EB8) and the BITBLTBUF's
  * PSM is shifted as a u_long (dsll, 0x00354CF8).
- * TODO(#1121): draft, the same flow (1744 instructions, as the game's). Left: register allocation (the mip loop's
- * height and row size in $a3/$a2, the level in $t6), the MIPTBP words built one after the other (0x00353DA0), the
- * packet loop keeping a second tag pointer in $t3 and 0xFFFEFFFE hoisted instead of the PSMT8/PSMT4 numbers, clutPos
- * read back from the stack (0x00354CA4), the palette's qwc + 5 worked out in each branch (0x00354C80) and the camera
- * case's video mode copy in $a1 (0x00355038). */
+ * The MIPTBP words go through one variable, each stored before the next is built (0x00353DA0), and the plain
+ * texture's are chained, high words first (their stores, 0x00353ED4). The tags a level or the palette joins are read
+ * as words masked to their count, as func_00355118's: the int reads may alias the level count's store, so they follow
+ * it (0x00354C98), where halfword reads would move ahead.
+ * TODO(#1121): draft, the same flow (1744 instructions, as the game's; 937 in place). Left: register allocation (the
+ * mip loop's height and row size in $a3/$a2, the level in $t6, the tag pointer in $t7), the PSMT8 palette position's
+ * schedule (0x003540A0), the packet loop keeping a second tag pointer in $t3 and 0xFFFEFFFE hoisted instead of the
+ * PSMT8/PSMT4 numbers, the palette header's stores (gifTag3's second, 0x00354BF4) and the camera case's video mode
+ * copy in $a1 (0x00355038). */
 RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -2289,17 +2293,18 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
 
                 ext->sysMemPalSize = palWidth * palHeight * palBytes;
                 {
-                    u_long miptbp1 = (tbp[1] & 0x3FFF) | (tbw[1] << 14) | ((tbp[2] & 0x3FFF) << 20) |
-                                     (tbw[2] << 34) | ((tbp[3] & 0x3FFF) << 40) | (tbw[3] << 54);
-                    u_long miptbp2 = (tbp[4] & 0x3FFF) | (tbw[4] << 14) | ((tbp[5] & 0x3FFF) << 20) |
-                                     (tbw[5] << 34) | ((tbp[6] & 0x3FFF) << 40) | (tbw[6] << 54);
+                    u_long miptbp;
 
                     ext->sysMemSize = sysMemSize;
                     ext->maxMipLevel = (level - 1) << 2;
-                    ext->miptbp1Lsb = (RwUInt32)miptbp1;
-                    ext->miptbp1Msb = (RwUInt32)(miptbp1 >> 32);
-                    ext->miptbp2Lsb = (RwUInt32)miptbp2;
-                    ext->miptbp2Msb = (RwUInt32)(miptbp2 >> 32);
+                    miptbp = (tbp[1] & 0x3FFF) | (tbw[1] << 14) | ((tbp[2] & 0x3FFF) << 20) |
+                             (tbw[2] << 34) | ((tbp[3] & 0x3FFF) << 40) | (tbw[3] << 54);
+                    ext->miptbp1Lsb = (RwUInt32)miptbp;
+                    ext->miptbp1Msb = (RwUInt32)(miptbp >> 32);
+                    miptbp = (tbp[4] & 0x3FFF) | (tbw[4] << 14) | ((tbp[5] & 0x3FFF) << 20) |
+                             (tbw[5] << 34) | ((tbp[6] & 0x3FFF) << 40) | (tbw[6] << 54);
+                    ext->miptbp2Lsb = (RwUInt32)miptbp;
+                    ext->miptbp2Msb = (RwUInt32)(miptbp >> 32);
                 }
                 ext->nTexCacheSize = texSize;
                 if (ext->sysMemPalSize)
@@ -2318,10 +2323,8 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                 RwUInt32 size;
 
                 ext->sysMemSize = (raster->height * raster->stride + 15) & ~15U;
-                ext->miptbp1Lsb = 0x4000;
-                ext->miptbp1Msb = 0x400004;
-                ext->miptbp2Lsb = 0x4000;
-                ext->miptbp2Msb = 0x400004;
+                ext->miptbp1Msb = ext->miptbp2Msb = 0x400004;
+                ext->miptbp1Lsb = ext->miptbp2Lsb = 0x4000;
                 ext->maxMipLevel = 0;
                 tbp[0] = 0;
                 offsets[0] = 0;
@@ -2551,9 +2554,9 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                     else
                     {
                         /* the level goes in the previous upload */
-                        tmp = ((u_long) * (RwUInt16 *)((RwUInt32 *)tags - 4) + (qwc + 5)) | (3L << 28);
+                        tmp = ((u_long)(*((RwUInt32 *)tags - 4) & 0xFFFF) + (qwc + 5)) | (3L << 28);
                         *((RwUInt32 *)tags - 4) = tmp;
-                        tmp = ((u_long) * (RwUInt16 *)((RwUInt32 *)tags - 1) + (qwc + 5)) | (5L << 28);
+                        tmp = ((u_long)(*((RwUInt32 *)tags - 1) & 0xFFFF) + (qwc + 5)) | (5L << 28);
                         *((RwUInt32 *)tags - 1) = tmp;
                     }
                     data += qwc;
@@ -2598,9 +2601,9 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                             ((SkyRasterPacket *)raster->cpPixels)->numLevels--;
                             *tags = tags[-4];
                             tags++;
-                            tmp = ((u_long) * (RwUInt16 *)((RwUInt32 *)tags - 16) + (qwc + 5)) | (3L << 28);
+                            tmp = ((u_long)(*((RwUInt32 *)tags - 16) & 0xFFFF) + (qwc + 5)) | (3L << 28);
                             *((RwUInt32 *)tags - 16) = tmp;
-                            tmp = ((u_long) * (RwUInt16 *)((RwUInt32 *)tags - 13) + (qwc + 5)) | (5L << 28);
+                            tmp = ((u_long)(*((RwUInt32 *)tags - 13) & 0xFFFF) + (qwc + 5)) | (5L << 28);
                             *((RwUInt32 *)tags - 13) = tmp;
                         }
                         else
