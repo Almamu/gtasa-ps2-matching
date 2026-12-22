@@ -4106,6 +4106,10 @@ u_long128 D_0082A180[20];
  * after its value: the DTHE's address in $a1 once the CLAMP's frameWidth chain has died there (0x003584F8), the
  * CLAMP's in $v0 after the ZBUF's PSM chain (0x00358510), the ZBUF's in $t0, so ltmp's $t1 is free (pseudos 274,
  * 290 and 264; ours $t0, $a3 and $t1).
+ * Statement macros (do-while(0)) don't fit either: any loop note inside the body (the register block FRAME to
+ * CLAMP, XYOFFSET to CLAMP or SCISSOR to CLAMP as one; each register's value and store as one; the tags and the
+ * registers through RGBAQ; the whole body) drops the index copies (414 instructions, 404-444 lines), and one around
+ * the loop, with or without the scales before it, moves the prologue (459 instructions, 323-491).
  * TEX0 is built from 32-bit pieces in the game: TBW as (fw >> 6) << 14 in 32 bits then zero-extended, the PSM as an
  * int shifted 64-bit, the constant fields in one (0xAA80 << 20) and FBP an int or'd in after the arms, the tail they
  * share (0x00358570-0x00358600). With the arms so, each allocates its own (the constant in $a1 and $a3) and only the
