@@ -713,18 +713,22 @@ extern "C" void SyncDCache(void *start, void *end);
 // register allocation would explain it (a test around the return gives a movn instead). An `else if (persistent)`
 // arm identical to the else gives that (45/109), but gcc 2.95 only inlines a function of fewer than 8 * (8 + its
 // arguments) insns as expanded (96 here; 3 times that in insn uids): this is 94, that 99, so func_00366BB0 would stop
-// inlining it. -finline-limit-N doesn't move that threshold; a fifth (unused) parameter would (104 insns, 312 uids:
-// the arm then inlines, func_00366BB0 49 differ, its persistent in $s3 where the game has $s5), but nothing reads one. The use is after the loop: one there (identical
-// SyncDCache arms) gives persistent a priority below the loop's constants, so it lands in $s3 and the 0x50000000 in
-// $a3, and the loop is then the game's register for register; a use inside the loop gets $a3 for persistent instead.
-// The tail's MAKE128s take their low half first in the game (0x00369BF8), as tmp and tmp1 statements give, but each
-// line costs an insn uid, which this function has two of to spare (286 of 288). (A source line's statements share
+// inlining it. -finline-limit-N doesn't move that threshold; a fifth (unused) parameter does (8 * 13 = 104 insns,
+// 312 uids), and nothing of one would show (the copy never reads $t0, the caller's argument is dead once inlined).
+// The use is after the loop: one there (identical SyncDCache arms) gives persistent a priority below the loop's
+// constants, so it lands in $s3 and the 0x50000000 in $a3, and the loop is then the game's register for register; a
+// use inside the loop gets $a3 for persistent instead. The tail's MAKE128s take their low half first in the game
+// (0x00369BF8), as tmp and tmp1 statements give, but each line costs an insn uid. (A source line's statements share
 // one line note, so a statement macro costs one uid for all of them.) The game's tail is one block for the scheduler
 // (the copy's address is loaded before the first end quadword's store, 0x00369C10), so the use of persistent is gone
 // by then (sched2 runs before jump2's cross-jumping): identical arms around the tail merge only on one source line
-// (an asm's operands carry its line) and with a return in each (loop.c puts a (use (const_int 0)) at the end of a
-// falling-through else), and then are 133 insns, too many to inline; an arm that only flow finds dead (qwc *= 3)
-// gives the one-block tail but persistent in $a3.
+// (an asm's operands carry its line) and with a return in each (flow.c puts a (use (const_int 0)) after a call that
+// ends a block falling into a label, which stops the SyncDCache arms' cross-jump), and then are 133 insns, too many
+// to inline. An arm that only flow finds dead after the call (`if (persistent) qwc *= 2;`, five parameters) gives
+// func_00366BB0 15 differ (its persistent the game's $s5 to the end: 2 refs, the lowest priority), but here the
+// branch, left around nothing, goes before sched2 and takes the zero extension with it (the game keeps it,
+// 0x00369B2C: its arm still held something until jump2, e.g. a move that only becomes a no-op after allocation), and
+// the loop's temporaries move (59 differ).
 extern "C" void *func_00369AC8(void *buffer, RwUInt32 address, long size, RwUInt8 persistent)
 {
     RwUInt128 *packet = (RwUInt128 *)(((RwUInt32)buffer + 0x3F) & ~0x3F);
