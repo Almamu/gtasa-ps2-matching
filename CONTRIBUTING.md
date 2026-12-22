@@ -1097,6 +1097,10 @@ the 8-bit arm's palette, that loop's hoisted skyCurRas, the 4-bit arm's palette,
   are movables like the rest, and combine_movables merges one with an equal hoisted set (`Insn 970: ... done
   matches 41` in the `.loop` dump): bameshopapi.c's TriStripFollow then has one hoisted `currentAttempt < 4` where
   the game keeps the choice's hoisted (and spilled) and the edge tests' in the loop (`slti $s6`, 0x0038081C).
+  The labels can come from dead code: TriStripFollow's loop starts with the original's unused odd/even
+  `if (strip->stripLen & 1) { v1 = ...; v2 = ...; } else { ... }` (libGTASA's form). flow deletes the loads
+  later, but the if/else labels are there when loop.c scans, so the PRE copy stays in the loop. A function
+  whose final code shows no trace of a branch can still owe its hoisting (or reorg's delay slots) to one.
 - `-fmove-all-movables` bypasses that profitability threshold, while still requiring an invariant expression.
   The texture dictionary reader retains its 0xFFFF sentinel (babintex.c, 0x0033BEF0), and the toolkit dictionary
   reader retains the globals address, allocation hint and -1 sentinel (rtdictschema.cpp, 0x004FCDC0), with this
