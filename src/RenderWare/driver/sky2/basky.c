@@ -2122,10 +2122,14 @@ extern void func_00366E28(RwRaster *raster);
  * size's multiply, which sched1 issues in the same cycle as the system memory size's (the game has them six insns
  * apart, 0x00353EC4 and 0x00353EDC), so the scratches' fake lifetimes overlap and the second falls back to GPRs; and
  * sched1 issues the page rows' divide right after the page columns' where the game divides after the buffer width's
- * store, 0x00353F50; reordering the arm's statements moves neither. That block's other quantities follow: the
- * MIPTBP 0x400004 takes $v1 and pageWidth >> 6 $a0 where the game has $a0 and $v1 (0x00353EC0, 0x00353EF8), which
- * pushes the page column count, the stride and the width off the game's $a0, $a2 and $a0, 0x00353F2C, 0x00353A68), the palette positions' level ($a3 and $a2 in the game, so not the loops'
- * $t6; a level of their own costs the loops theirs) and their palOffset load ahead of the offset's address
+ * store, 0x00353F50; reordering the arm's statements moves neither. Not a memory dependence: a stack store can't
+ * alias an argument-based load (alias.c's base_alias_check), whatever the types; nor a register one: the game's
+ * divisor is pageHeight from the function's start ($t5, 0x00353774) and the dividend the height read there; and both
+ * divides share one block, the second's zero check being dropped as anti-dependent on the first's (one beql,
+ * 0x00353F10). That block's other quantities follow: the MIPTBP 0x400004 takes $v1 and pageWidth >> 6 $a0 where the
+ * game has $a0 and $v1 (0x00353EC0, 0x00353EF8), which pushes the page column count, the stride and the width off the
+ * game's $a0, $a2 and $a0, 0x00353F2C, 0x00353A68), the palette positions' level ($a3 and $a2 in the game, so not the
+ * loops' $t6; a level of their own costs the loops theirs) and their palOffset load ahead of the offset's address
  * (0x003540BC), the packet loop keeping a second tag pointer in $t3 and 0xFFFEFFFE hoisted instead of the PSMT8/PSMT4
  * numbers and the palette header's stores (gifTag3's second, 0x00354BF4). */
 RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
