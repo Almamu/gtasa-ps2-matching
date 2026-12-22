@@ -1659,7 +1659,14 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * the game's entry block takes no array's address but this hoist (0x003523EC), and no path reaches the pseudo's
  * uses unset (not live at the start; a while loop or `numLevels > i` keep the code, an `if (numLevels > 1)`
  * guard gives 24 lines); and the 8 * i giv's spill store at the loop's end (0x00352BF4, after the other givs'
- * increments in ours): the increments keep the first pass's giv register order (each second-pass one replaces
+ * increments in ours). Both are the 8 * i giv's place: its start (= 8) is emitted between the two levelBase givs'
+ * starts (loop emits them in its processing order), so cse_insn's (set REG0 REG1) swap, which would put the plus in
+ * the whole page arm's giv (the canonical register, living longer) and leave it both second-pass copies (an addiu),
+ * finds no plus right before the copy; with 8 * i's representative after the small level's pageRows copy, both
+ * come out as the game's (its test reading tbw[i]: 303 lines, as the test's i << 3 makes the slot arm's tbp[i]
+ * address redundant for PRE, whose pseudo is then the offsets loop's too; a &tbp[i] pointer set before the test
+ * for the slot arm: 279, a pseudo of its own, gcc-regalloc --game 50/54). The increments keep the first pass's
+ * giv register order (each second-pass one replaces
  * its biv's), so the game's 8 * i representative lies between tbp's and pageRows' (in the small level's arm,
  * after its pageRows copy), where only a multi-use i << 3 could be one (combine_givs skips single-use DEST_REG
  * givs; ours is the wide short level's, 954). The arm's plain tbw[i] = tbw[i - 1], in any order of the three
