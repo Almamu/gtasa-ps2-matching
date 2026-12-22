@@ -828,6 +828,12 @@ last pass left before the branch.
   everything. So such a load can't rise above the float stores before it, nor a flags byte's store above the loads
   before it: the game's interleaving of loads and stores gives the statement order. skyinst.c's func_003666D0 sets
   its clip planes a qword at a time (0x00366908) and updates the flags byte last in each projection arm (0x00366978).
+- Under `-fstrict-aliasing` the alias sets are c_get_alias_set's: signed and unsigned variants share one (`RwBool`
+  and `RwUInt32` conflict), every pointer type has its own, a C++ `bool` (4 bytes in ee-g++, an `lw`) has its own,
+  and an access straight through a union member is set 0, conflicting with everything. PS2PDSRegistry.cpp's
+  func_003C19E8 needs all three: the realloc hook's load passes the capacity's store (0x003C1AB8), the material ID's
+  store passes the `bool` flag's load (0x003C1B04), and the definition's union store makes the entries reload
+  (0x003C1B4C).
 - cse makes the **first constant address it expands** in a block the base for the block's other `symbol + offset`
   addresses (use_related_value), and an assignment expands its **destination before its source**. A game base that
   isn't the first statement's address names the statement that came first: basky.c's func_00358C60 copies XYOFFSET
