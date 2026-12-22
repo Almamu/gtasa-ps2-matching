@@ -2,3 +2,4 @@ src: src/Game/RwStuff/DisplayGs.cpp
 matched:
 - BuildGalleryDisplayPacket__FP19GallerySpritePacketi
 - SetDisplayOffset__Fii
+- func_00511C40

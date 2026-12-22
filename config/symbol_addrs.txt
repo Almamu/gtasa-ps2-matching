@@ -46,7 +46,7 @@ D_00667B98 = 0x00667B98;
 D_00667BD0 = 0x00667BD0;
 
 // PostEffects.cpp's gallery sprite packet, which only DisplayGs.cpp refers to, and its pointer to it (which only
-// DisplayGs.cpp's unmatched func_00511C40 sets)
+// DisplayGs.cpp's func_00511C40 sets)
 D_0086A240 = 0x0086A240;
 m_pDmaPkt__12CPostEffects = 0x0066C868;
 

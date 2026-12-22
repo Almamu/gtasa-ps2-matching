@@ -37,74 +37,35 @@ struct Ps2VideoMode
 };
 extern "C" Ps2VideoMode *func_0035AB98();
 
-// Called by RsRwInitialize once the engine has started (0x0039B770): turns both read circuits on with half alpha,
-// offsets the second field's buffer by a line, widens the display for the 640 and 832 wide modes and keeps copies of
-// it all. Not matched yet: the code is the original's but the first block's scheduling differs (109 differ,
-// 2026-12-22; the chain pointers set in a loop, 137 as one chained assignment). The game keeps the ALP stores after
-// the first field's loads and the second field's loads after them, as if the stores' alias object covered the whole
-// double buffer; a byte pointer, a tGS_PMODE cast, an inline taking the environment or a loop over the two ALP stores
-// don't change that (MWSIM_SCHED: every access an exact range). The game loads the first field's DISPLAY and DISPFB
-// before the ALP stores to the same buffer (0x00511C84), so those copies come first here (155 differ the other way
-// round). The game's chain stores go last to first from one reload of m_pDmaPkt (0x00511D08), as this loop's unrolled
-// stores and a chained assignment both give. Every way of reaching the ALP bytes gives them an exact one-byte alias
-// range (CONTRIBUTING.md); only a structure copy through a cast pointer is wider, and it copies through the FPU. The
-// optimiser forced off (a scratch compiler) gives 93, but that leaves the loop a loop (450 instructions) and the
-// chained assignment at 137, and the game shows no asm to turn it off (2026-12-22). The second field's loads do stay
-// after the chain stores when those go through a local pointer (`void **chain = D_00829CD0.chain;` then a loop or a
-// chained assignment: 54-55, everything after the first block the game's), but that pointer then stays in a register
-// where the game's stores are absolute; through an inline accessor, a cast or one struct holding both buffers (as
-// skygraphics.cpp's SkyFlipData) the stores are absolute and exact again (109) (2026-12-22). The scheduler's alias test
-// (tools/mwsim/sched.py may_alias) has only the pointer's set as a wide object for these: a chain of its own
-// (`extern void *D_00829D60[4]`), the chain written as an out-of-range index of the double buffer (an exact range at
-// +0x3C0) and the copies through u_int or u_long casts stay exact; a store through `(GsDisplayState *)(&D_008299A0 +
-// 1)` is a set and keeps a base register, like the local pointer; with the pointer and m_pDmaPkt read once into a
-// local first it's 45, the reloads gone. The order of the first block's statements doesn't give it either (all 192
-// orders of its four groups, 109 at best), nor memcpy, which stays a call (2026-12-22). A pointer stepped over the
-// chain (`for (void **p = chain; p != chain + 4; p++)`, `*p++` in the loop) or a byte offset from the structure is a
-// set too and keeps its base register (54-55); a do-while isn't unrolled (93); with both buffers in one structure
-// every access is still an exact range of it (2026-12-22). The scheduler's alias objects (build/mwk/aliasdump.py in
-// the mw-b worktree prints them from the MWSIM_SCHED dump) show the game's chain as stores with a set alias (every
-// object) and absolute addresses, from one read of m_pDmaPkt: `((void **)0x00829D60)[3] = ... [0] = m_pDmaPkt;` (a
-// literal address is a set and stays `lui $at`) gives everything from the chain on the game's code, 415 of 446 words
-// in place, 31 left in the first block's ALP stores and one register. Every symbolic form that is a set (a pointer, an
-// inline's pointer parameter, an integer cast, a strength-reduced `[i + 36]`) works out its `la` once into a base
-// register, and every direct or copy-propagated form is an exact range (2026-12-22). The alias test (0x4bab70) knows
-// three kinds only: one object, a range of a location, and a set, and a set always holds every object (a pointer, a
-// variable index, a strength-reduced copy, a structure copy, a literal address), so no symbolic access is both
-// untracked and absolute; the replay's graph is the compiler's for this block (--sched-replay). The other ordering
-// source is volatile: an access to an object declared volatile gets flag 0x80 (kept in order with the other 0x80
-// ones), loads and stores alike, while a volatile cast only flags loads. With the double buffer declared volatile
-// (its copies through const_cast) the first block takes the game's ALP-after-loads order, but every later
-// read-modify-write is reloaded and kept in order too (333 differ), where the game's aren't (2026-12-22). Only an
-// object declared volatile flags its stores: volatile members (`volatile tGS_PMODE pmode`, `void *volatile
-// chain[4]`), volatile casts of the object or a member, const_cast or an inline's volatile pointer parameter leave
-// stores unflagged (109), and a cast flags only plain reads, not a bitfield's read-modify-write. The SDK's sceGsDispEnv
-// has no volatile in it. The game's DH updates read the DISPLAY word once for both the value and the merge
-// (0x00511D54), where a volatile object reads it twice, so the double buffer wasn't volatile there (2026-12-22). Nor is
-// it a flag: -O3,p, -strict on, -relax_pointers, -ansi strict, -opt nointrinsics and the cpp_extensions pragma give the
-// same code, -O4 without p loses SetDisplayOffset, and each opt_* pragma the compiler knows (opt_pointer_analysis, its
-// modes, opt_decomposeaggregates, opt_scalarize*, opt_serializeassignments, ...) on or off leaves it at 109 or worse;
-// 3.0b22 to 3.0b52 compile it the same, the 3.0.1 and 3.0.3 builds lose the matched ones (2026-12-22). Name unknown
+// Called by RsRwInitialize once the engine has started (0x0039B770): points the flip's four DMA chains at the gallery
+// packet, keeps each field's DISPFB and DISPLAY, then sets each read circuit up (the second field's buffer a line
+// down, half alpha, both circuits on), widens the display for the 640 and 832 wide modes and keeps copies of it all.
+// The chains are set last to first, as basky.c's device start clears them (0x00511D08), and before the copies; each
+// circuit's ALP is set with its other PMODE bits: the game reloads m_pDmaPkt before the copies' second loads and
+// stores the ALP bytes after the first copies (0x00511CA8, 0x00511CD8). With the ALP stores and the chains between
+// the two fields' copies 109 instructions differ; with only the ALP stores moved, 4 (2026-12-22). Name unknown
 extern "C" void func_00511C40()
 {
     BuildGalleryDisplayPacket(&D_0086A240, 21);
 
+    CPostEffects::m_pDmaPkt = reinterpret_cast<RwUInt128 *>(&D_0086A240);
+    D_00829CD0.chain[3] = CPostEffects::m_pDmaPkt;
+    D_00829CD0.chain[2] = CPostEffects::m_pDmaPkt;
+    D_00829CD0.chain[1] = CPostEffects::m_pDmaPkt;
+    D_00829CD0.chain[0] = CPostEffects::m_pDmaPkt;
     D_00829CD0.field[0].display = D_008299A0.disp[0].display;
     D_00829CD0.field[0].dispfb = D_008299A0.disp[0].dispfb;
-    D_008299A0.disp[0].pmode.ALP = 0x80;
-    D_008299A0.disp[1].pmode.ALP = 0x80;
-    CPostEffects::m_pDmaPkt = reinterpret_cast<RwUInt128 *>(&D_0086A240);
-    for (RwInt32 i = 0; i < 4; i++)
-        D_00829CD0.chain[i] = CPostEffects::m_pDmaPkt;
     D_00829CD0.field[1].display = D_008299A0.disp[1].display;
     D_00829CD0.field[1].dispfb = D_008299A0.disp[1].dispfb;
 
     D_008299A0.disp[0].dispfb.DBY = 1;
     D_008299A0.disp[0].display.DH = D_008299A0.disp[0].display.DH - 1;
+    D_008299A0.disp[0].pmode.ALP = 0x80;
     D_008299A0.disp[0].pmode.EN1 = 1;
     D_008299A0.disp[0].pmode.EN2 = 1;
     D_008299A0.disp[1].dispfb.DBY = 1;
     D_008299A0.disp[1].display.DH = D_008299A0.disp[1].display.DH - 1;
+    D_008299A0.disp[1].pmode.ALP = 0x80;
     D_008299A0.disp[1].pmode.EN1 = 1;
     D_008299A0.disp[1].pmode.EN2 = 1;
 
