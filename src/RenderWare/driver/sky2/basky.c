@@ -968,9 +968,14 @@ extern RwReal _rwV3dNormalize(RwV3d *out, const RwV3d *in);
  * scales: `lw $v0, 0xC($a0)` / `lw $v1, 0x10($a0)`, each shifted and moved to the FPU (0x00351294-0x003512B4). Here
  * they are local pseudos (floatsisf2 takes a GPR, no reload); the same code as reloads of unallocated pseudos
  * equivalent to the two fields (REG_EQUIV memory: reload1.c loads them into the first spill registers, width $v0,
- * height $v1) would leave last_spill_reg at $v1 and give the game's rotation. A single reload into $v1 (the raster
- * type tests' 5 or the XYOFFSET's 0x800, $v0 being live there) wouldn't: spill_regs would start with $v1 and the
- * copies, spilling $v0, $a0 and $a1 after it, would start at $v0 again. Reload only loads a REG_EQUIV memory
+ * height $v1) would leave last_spill_reg at $v1 and give the game's rotation. So would a single reload into $v1
+ * where $v0 is live, anywhere before the copies with no reload after it: spill_regs is the function's spill
+ * registers in register order (finish_spills), $v0-$a1 here, whichever insn spilled them, and a reload's search
+ * skips the registers live at its insn. Checked: a quadword zero pushed after func_003666D0 (its `por $v1` reload,
+ * the packet pointer in $v0) gives the game's copies, 6 lines for the 5 instructions added. So the raster type
+ * tests' 5 and the XYOFFSET's 0x800 ($v1, with $v0 live, 0x00350F98, 0x00351068, 0x00351080) fit as well as the
+ * halves, if the game reloads one of them; the DI mask (0x003510C8, $v0 with $v1 free) can't be one after any of
+ * them. A pseudo for 5 shared by both tests (a local) takes $s0 instead. Reload only loads a REG_EQUIV memory
  * pseudo from its memory when the pseudo has no hard register (reg_renumber < 0), and the two loads' pseudos here are
  * local to their block with registers free (the halves in variables of their own give the same code). */
 RwBool SkyCameraBeginUpdate(void *out, void *cameraIn, RwInt32 flags)
@@ -2131,25 +2136,23 @@ extern void func_00366E28(RwRaster *raster);
  * the count is stored ($s0 for both, 0x003547C0, 0x00354D10).
  * The plain texture's page rows are counted before its palette's size is stored: the game reads the height ahead of
  * that store (0x00353F40), which may alias it; the offset's zero goes after the buffer width.
- * TODO(#1121): draft, the same flow and the game's 1743 instructions, 202 lines differing. Left: register
+ * The plain texture's buffer width is worked out whole, as func_003522D8's tbw[0], and its page columns again after
+ * it: cse drops the second division but not its trap_if, and sched (haifa-sched.c) makes a trap_if wait for every
+ * store before it and every memory reference after it wait for the trap. So the height's load and the page rows'
+ * divide follow the buffer width's store (0x00353F40-0x00353F50), and that trap and the page rows' one, each
+ * anti-dependent on the trap before it, print nothing (div_trap_normal), leaving the one zero check (0x00353F10).
+ * TODO(#1121): draft, the same flow and the game's 1743 instructions, 192 lines differing. Left: register
  * allocation (the mip loop's height and row size in $a3/$a2; the plain texture's CLUT page sizes and the page mask,
  * $t1/$t3/$t0 in the game: here $t1 is taken in that block by local-alloc, for the HI/LO scratch of the palette
  * size's multiply, which sched1 issues in the same cycle as the system memory size's (the game has them six insns
- * apart, 0x00353EC4 and 0x00353EDC), so the scratches' fake lifetimes overlap and the second falls back to GPRs; and
- * sched1 issues the page rows' divide right after the page columns' where the game divides after the buffer width's
- * store, 0x00353F50; reordering the arm's statements moves neither. Not a memory dependence: a stack store can't
- * alias an argument-based load (alias.c's base_alias_check), whatever the types; nor a register one: the game's
- * divisor is pageHeight from the function's start ($t5, 0x00353774) and the dividend the height read there; and both
- * divides share one block, the second's zero check being dropped as anti-dependent on the first's (one beql,
- * 0x00353F10). Nor a priority: sched1 issues the second divide at cycle 17 as the only ready insn, so it can only be
- * held back by a dependence or the unit, and the dump shows the unit taking both; moving the buffer width, offset,
- * palette size or page rows statements around the arm gives 202 to 237. That block's other quantities follow: the
- * MIPTBP 0x400004 takes $v1 and pageWidth >> 6 $a0 where the game has $a0 and $v1 (0x00353EC0, 0x00353EF8), which
- * pushes the page column count, the stride and the width off the game's $a0, $a2 and $a0, 0x00353F2C, 0x00353A68),
- * the palette positions' level ($a3 and $a2 in the game, so not the loops' $t6; a level of their own costs the loops
- * theirs) and their palOffset load ahead of the offset's address
- * (0x003540BC), the packet loop keeping a second tag pointer in $t3 and 0xFFFEFFFE hoisted instead of the PSMT8/PSMT4
- * numbers and the palette header's stores (gifTag3's second, 0x00354BF4). */
+ * apart, 0x00353EC4 and 0x00353EDC), so the scratches' fake lifetimes overlap and the second falls back to GPRs,
+ * and the t registers after them (pageHeight, $t5 in the game) come one lower; the game also copies the page rows'
+ * quotient from $v0 to $a2 (`daddu`, 0x00353F58), so they are two pseudos there: one division as a temporary and
+ * the variable a copy of it, not found (a temporary or a second division of its own coalesces here). Also the palette
+ * positions' level ($a3 and $a2 in the game, so not the loops' $t6; a level of their own costs the loops theirs) and
+ * their palOffset load ahead of the offset's address (0x003540BC), the packet loop keeping a second tag pointer in
+ * $t3 and 0xFFFEFFFE hoisted instead of the PSMT8/PSMT4 numbers and the palette header's stores (gifTag3's second,
+ * 0x00354BF4). */
 RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -2403,9 +2406,9 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                 ext->miptbp2Lsb = ext->miptbp1Lsb = 0x4000;
                 ext->maxMipLevel = 0;
                 tbp[0] = 0;
-                pagesWide = (raster->width + pageWidth - 1) / pageWidth;
-                tbw[0] = pagesWide * (pageWidth >> 6);
+                tbw[0] = ((raster->width + pageWidth - 1) / pageWidth) * (pageWidth >> 6);
                 offsets[0] = 0;
+                pagesWide = (raster->width + pageWidth - 1) / pageWidth;
                 pagesHigh = (raster->height + (pageHeight - 1)) / pageHeight;
                 ext->sysMemPalSize = palWidth * palHeight * palBytes;
                 /* rounded to pages as the palette arm's size is: combine drops this mask (the low bits are known

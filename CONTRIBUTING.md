@@ -853,6 +853,12 @@ last pass left before the branch.
   makes the note's insn the last flush point instead, and the second check gets printed. So where the game checks only
   the first of two divisions in a block, no statement macro sits between them (matinstance.c's func_0038E710: a
   `do { } while (0)` around the morph sum's last term gives the game's registers but adds the check at 0x0038E9B4).
+- Each division's trap_if survives cse even when cse merges the division itself, and sched1 treats a trap_if as a
+  memory barrier: it waits for every earlier store, and every later load or store waits for it. So a division the
+  original repeats (a value recomputed rather than reused) leaves a trap that holds the following loads back without
+  any trace beyond the single printed check (basky.c's _rwSkyRasterCreate: pagesWide recomputed after the tbw[0]
+  store keeps the height load and the page-rows divide after it, 0x00353F40; func_003522D8's swizzle keeps dead divu
+  from written-out divisors, 0x00352FB4).
 - alias.c sees through a pseudo only by its reg_known_value, the REG_EQUAL or REG_EQUIV note of its one set
   (canon_rtx): `q = p + 2` has none, so stores through `q` and through `p` always conflict, however the offsets
   compare.
