@@ -4337,6 +4337,7 @@ func_00391EE0 = 0x00391EE0; // type:func
 func_00391FF8 = 0x00391FF8; // type:func
 func_00392248 = 0x00392248; // type:func
 func_00392658 = 0x00392658; // type:func
+func_00392750 = 0x00392750; // type:func
 func_00392DF0 = 0x00392DF0; // type:func
 func_00393E18 = 0x00393E18; // type:func
 SkyMaterialInstance = 0x00393EA8; // type:func

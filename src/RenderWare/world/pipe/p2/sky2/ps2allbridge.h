@@ -42,16 +42,21 @@ extern RwBool func_003689C8(RwRaster *raster, RwBool wait);
 #undef DI
 #undef EI
 #define EI() __asm__ volatile("ei")
-/* TODO(#1424, #1488) DI() as one asm loop that reads Status into $v1 without telling the compiler (badma.c's): the
- * end of the VIF uploads has it as badma.c's func_0034F9F0 does (0x0038E598-0x0038E5B0) */
+/* DI() is the SDK sample _DIntr's loop (rtlibs/ee/sample/.../misc_inl.c) without its Status pre-test, using one
+ * variable for the mask and then for Status. The mask and the asm's unused output are then a single pseudo with two
+ * sets and two deaths, so global-alloc allocates it, and it takes the dying input's $v0 for the output as well. The
+ * earlyclobber clash makes reload put Status in a spill register, $v1 (0x00392D90, 0x0038E5A0). That also makes $v1 one of the
+ * function's spill registers, and the default bridge's second zero quadword takes it (0x00392C60). ee-as adds the
+ * short loop's nop and the delay slot's. TODO(#1488): the form is inferred from the registers; the SDK's own text
+ * keeps the mask in a const of its own and tests `bne $0, %0`. */
 #define DI()                                                                                                           \
     do                                                                                                                 \
     {                                                                                                                  \
-        __asm__ volatile(".set push\n\t.set noreorder\n"                                                               \
-                         "1:\n\tdi\n\tsync.p\n\tmfc0 $3, $12\n\tand $3, $3, %0\n\tnop\n\tbnez $3, 1b\n\tnop\n"          \
-                         ".set pop"                                                                                    \
-                         :                                                                                             \
-                         : "r"(0x00010000));                                                                           \
+        u_int _stat = 0x00010000;                                                                                      \
+                                                                                                                       \
+        __asm__ volatile(".p2align 3\n0:\n\tdi\n\tsync.p\n\tmfc0 %0, $12\n\tand %0, %0, %1\n\tbnez %0, 0b"               \
+                         : "=&r"(_stat)                                                                                \
+                         : "r"(_stat));                                                                                \
     } while (0)
 
 #define ADD_TO_PKT(_q) MACRO_START { *D_0066C270++ = (_q); } MACRO_STOP

@@ -862,42 +862,8 @@ typedef struct SkyMaterialNodeData
 #include "../../world/pipe/p2/sky2/ps2allbridge.h"
 
 /* The default material bridge (RenderWare's, name invented): nodePS2All.h's statements in order, a fifteen quadword
- * header and one extra. Near-miss: the second zero quadword of an untextured mesh goes through $v1 in the game
- * (0x00392C60), $v0 here; the rest is the game's. Both zeros are reloads (`Spilling reg 2` in the .greg), and
- * reload1.c widens each insn's spill set to all the function's spill registers no pseudo live at it holds, then
- * allocate_reload_reg rotates through them from the one the previous reload took (last_spill_reg). Here the function's
- * spill registers are $v0 and $f7 (SkyUploadMatColour's asm, insn 467), so the second zero wraps back to $v0; with
- * $v1 a spill register anywhere in the function it takes $v1, as the game's does (a throwaway zero store with $v0
- * held live gives the second zero that store's register). So the game has a general reload we don't, in $v1 at an
- * insn where $v0 is busy, with the same instructions as ours. Not found: the flag updates' constants as literals, the
- * DIRECT tags' tmp1 and the VIF tags written straight into MAKE128, the clip quadwords through &D_00601030,
- * `++header->clrCnt == 1` add no spill register (they are pseudos from expand either way; only a zero quadword's store
- * and asm operand clashes reload here). Reordering the zeros doesn't do it either: ADD_TO_PKT's MACRO_START (a loop
- * note, a scheduling barrier on the store) keeps each store ahead of its increment, and without it (both zeros in one
- * statement macro) sched1 puts a0 + 0x20 right after the first write-back, so local-alloc's fake lifetime gives it
- * $v1. Measured (this function / func_0038E1F8, which shares the macro): both zeros as two plain
- * `*D_0066C270++ = ltmp` in one statement macro, or in a for loop in one, 7/4; an unrolled
- * `for (_i = 0; _i < 2; _i++) ADD_TO_PKT(ltmp)`, an uninitialised ltmp set to 0 in the arm and (RwUInt128)0 for either
- * or both zeros, 2/0; the second macro stepping the pointer first (`D_0066C270++; D_0066C270[-1] = q`, `+= 1` or a
- * comma form), 6/6; `RwUInt128 *_p = D_0066C270++; *_p = q` for the second, 41/17; the second zero plain, 25 (tmp1
- * moves to $a1); both plain, 54/28; the first plain and the second a macro, 2/0; tmp1 set before or between the
- * zeros, 25/23.
- * Nor do the asm operands. The only general reload that leaves no trace is an asm output nothing reads afterwards
- * (as _t1's earlyclobber clash with an input goes to $f7 here), but SkyUploadMatColour's and
- * SkyUploadSurfaceProperties' general outputs (_colour, _rg; _props, _as) have only "f" inputs to clash with.
- * Measured (this function / func_0038E1F8; func_0038E648, func_0038E6C0 and func_0038E5F0 stay matched): _rg or _as
- * as "=r", every output without '&', _rg as u_long or RwReal, _as as RwReal, 2/0 with no new spill register; the
- * scratches as "=f", 6/0 ($f7 goes); the filter bits' "+r" as "=r" with a "0" input, 2/0. DI: eekernel.h's C loop
- * ("mfc0 %0, $12" : "=r"(stat), while (stat & 0x10000)) gives the game's loop and nops with Status in $v0 and the
- * hoisted mask in $v1, 23/0 (also with the mask in a local, one asm, a for (;;) with break, stat &= mask); the SDK
- * libpfont sample's _DIntr asm (`0: di; sync.p; mfc0 %0, $12; and %0, %0, %1; bne $0, %0, 0b`, which ee-as
- * assembles to the game's instructions) with "=&r"(stat) : "r"(mask), .p2align 3 or not, a const or plain mask or the
- * literal, and badma.c's "=&r" form, 5/0: Status in $a0. That form could still be the original: local-alloc only uses
- * '&' to refuse a tie and global's conflicts drop dying inputs first, so with the mask a global pseudo that dies at
- * the asm, Status would take $v0 with it and reload would move Status to $v1 (no copy printed, the output being
- * unused), adding $v1 to the spill set. But the mask's set is in the asm's block (0x00392D84), so it is a local
- * quantity, and Status's fake lifetime then skips $v0 (the mask) and $v1 (the refCnt load after it); a C loop around
- * the asm keeps the mask live across it, and _DIntr's own pre-test (which makes the mask global) isn't in the game. */
+ * header and one extra. The second zero quadword of an untextured mesh is a reload into $v1 (0x00392C60): DI()'s
+ * Status reload makes $v1 a spill register of the function, and reload rotates through those (ps2allbridge.h). */
 RwBool func_00392750(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpMeshPS2AllAsyncTextureUploadMacro(ps2AllPipeData);
