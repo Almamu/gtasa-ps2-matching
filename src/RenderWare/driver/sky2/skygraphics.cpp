@@ -357,12 +357,17 @@ extern u_long skyClamp_1;
  * and then the strip (the game's $t3 for both, 0x0035A460 and 0x0035A964): the strip's refs then colour it before
  * y + height / 2 (0x0035A924), and the level count leaves $a1 to the settings' byte (0x0035A454). The level's width
  * and height are halved before the texture flush (their copies ahead of its store, 0x0035AA74).
- * Not matched yet (#1487): draft (452 instructions, 4 lines differ); the jump tables (0x0064EEB0, 0x0064EED0) are
- * the two switches'. Left: the strip loop's two UV givs step in the other order (addiu $t4, $t4, 0x400 first,
- * 0x0035AA50): loop.c reduces the first UV's in its first pass and the second UV's in its rerun, as its sprite width
- * (the cmove) only becomes invariant there; a sprite width worked out before the loop reduces both in the first pass,
- * in the game's order, but lands before the loop's entry test (17 lines). And the second XYZ2's register number is
- * loaded a cycle early (addiu $a3, $zero, 5, 0x0035AA38). */
+ * The strip loop is a do-while behind its own width test, its strip width (the cmove) worked out between the two:
+ * loop.c then reduces both UVs' givs in its first pass, the second's increment first (addiu $t4, $t4, 0x400,
+ * 0x0035AA50), and the cmove stays after the entry test (0x0035A974). In the for loop with the width inline the
+ * cmove only becomes invariant in loop.c's rerun, which reduces the second UV's giv after the first's (4 lines); the
+ * width worked out ahead of a for loop lands before its entry test (17), and inside an `if (width)` around a for
+ * loop the for's own test stays (9); j cleared inside the if, 12.
+ * Not matched yet (#1487): draft (452 instructions, 2 lines differ); the jump tables (0x0064EEB0, 0x0064EED0) are
+ * the two switches'. Left: the second XYZ2's register number is loaded a cycle early (addiu $a3, $zero, 5,
+ * 0x0035AA38): its block (after the half-width arms, whose shift and or cross-jumping merges) starts with the
+ * zero-extension's dsll32, and the li issues beside it; the game's issues after the dsrl32, as if the dsll32 were
+ * in the arms. A (u_long) cast on the value, with or without the (RwUInt32), changes nothing. */
 extern "C" void func_0035A420(RwRaster *raster)
 {
     SkyFrameBufferRasterState *ext = RWPLUGINOFFSET(SkyFrameBufferRasterState, raster, skyRasterExt);
@@ -536,14 +541,22 @@ extern "C" void func_0035A420(RwRaster *raster)
             SKYADDREGISTER(SCE_GS_SCISSOR_1,
                            SCE_GS_SET_SCISSOR(x, x + (width >> 1) - 1, y, y + (height >> 1) - 1));
 
-            for (j = 0; j < width; j += 64)
+            /* the strips, at most 64 texels wide */
+            j = 0;
+            if (width)
             {
-                SKYADDREGISTER(SCE_GS_UV, (RwUInt32)(((j + 1) << 4) | (16 << 16)));
-                SKYADDREGISTER(SCE_GS_XYZ2, (RwUInt32)(((x + (j >> 1)) << 4) | (y << 20)));
-                SKYADDREGISTER(SCE_GS_UV,
-                               (RwUInt32)((((j + (width <= 64 ? width : 64)) << 4) + 16) | ((height + 1) << 20)));
-                SKYADDREGISTER(SCE_GS_XYZ2, (RwUInt32)(((x + (j >> 1) + ((width >> 1) < 64 ? (width >> 1) : 32)) << 4) |
-                                                       ((y + (height >> 1)) << 20)));
+                RwUInt32 stripWidth = (width <= 64) ? width : 64;
+
+                do
+                {
+                    SKYADDREGISTER(SCE_GS_UV, (RwUInt32)(((j + 1) << 4) | (16 << 16)));
+                    SKYADDREGISTER(SCE_GS_XYZ2, (RwUInt32)(((x + (j >> 1)) << 4) | (y << 20)));
+                    SKYADDREGISTER(SCE_GS_UV, (RwUInt32)((((j + stripWidth) << 4) + 16) | ((height + 1) << 20)));
+                    SKYADDREGISTER(SCE_GS_XYZ2,
+                                   (RwUInt32)(((x + (j >> 1) + ((width >> 1) < 64 ? (width >> 1) : 32)) << 4) |
+                                              ((y + (height >> 1)) << 20)));
+                    j += 64;
+                } while (j < width);
             }
 
             width >>= 1;

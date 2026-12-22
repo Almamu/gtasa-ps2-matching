@@ -4094,6 +4094,12 @@ u_long128 D_0082A180[20];
  * stores and fill the early cycles; the game's come after the SCISSOR and TEST stores (0x0035848C-0x003584A4), as if
  * they depended on them, which would hold the clamp and DTHE work, and so the adds, back. No division or other
  * barrier sits between the stores (no trap in the game), and the add reads registers only (buf in $s1 throughout).
+ * Making them depend doesn't hold the adds back, though: read through a union (alias set 0), the DTHE's depth load
+ * waits for the ZBUF store and its slots go to the adds (the ZBUF's at t=7, not 11; 369 lines; all three loads, 334,
+ * all the stores through a union, 338, the -fno-strict-aliasing result). The game's registers say each add comes
+ * after its value: the DTHE's address in $a1 once the CLAMP's frameWidth chain has died there (0x003584F8), the
+ * CLAMP's in $v0 after the ZBUF's PSM chain (0x00358510), the ZBUF's in $t0, so ltmp's $t1 is free (pseudos 274,
+ * 290 and 264; ours $t0, $a3 and $t1).
  * TEX0 is built from 32-bit pieces in the game: TBW as (fw >> 6) << 14 in 32 bits then zero-extended, the PSM as an
  * int shifted 64-bit, the constant fields in one (0xAA80 << 20) and FBP an int or'd in after the arms, the tail they
  * share (0x00358570-0x00358600). With the arms so, each allocates its own (the constant in $a1 and $a3) and only the
