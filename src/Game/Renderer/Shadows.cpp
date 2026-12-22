@@ -849,6 +849,14 @@ extern void AddPS2SpriteTriangleWithVertexColors(const RwV3d *positions, const R
 // Passing `Y + 2` to the corner 2 call with nextY declared after it gives corner 1 exactly the game's code (125
 // differ), but the game copies nextY's $s0 into $a1 there (0x117060), so nextY is computed in corner 1's block
 // (2026-12-22). Corners 0 and 1 have the same neighbours but for nextY, which corner 2 has live throughout too.
+// Corner 2 needs one edge fewer as well: `--drop-edge 674,50 --drop-edge 741,50` gives both corners exactly the game's
+// registers (741 is corner 2's ShadowNum * 52, 25 neighbours where corner 1's has 24, so it waits for sweep 2; the
+// game's corner 2 has &Coors.z alone in $v0). Any long-lived value's edge does it, since those all take saved
+// registers, but all eight (s0-s7) are live in both blocks in the game too, so the game's graph differs in a
+// temporary: the only one of corner 2's that can miss its ShadowNum * 52 is the 0.5f's `lui` (issued at cycle 9, the
+// offset dies at 12). In corner 1 none can miss &Coors.z (cycles 6-56) without a dependence. Every same-text change
+// to the macro tried (U and V's statement order, positions first, the dots into locals, named differences, `+=`,
+// the products' order) moves corner 0 too (2026-12-22).
 void CShadows::RenderStoredShadows()
 {
     CVector ShadowPos;

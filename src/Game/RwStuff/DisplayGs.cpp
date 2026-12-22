@@ -53,7 +53,13 @@ extern "C" Ps2VideoMode *func_0035AB98();
 // after the chain stores when those go through a local pointer (`void **chain = D_00829CD0.chain;` then a loop or a
 // chained assignment: 54-55, everything after the first block the game's), but that pointer then stays in a register
 // where the game's stores are absolute; through an inline accessor, a cast or one struct holding both buffers (as
-// skygraphics.cpp's SkyFlipData) the stores are absolute and exact again (109) (2026-12-22). Name unknown
+// skygraphics.cpp's SkyFlipData) the stores are absolute and exact again (109) (2026-12-22). The scheduler's alias test
+// (tools/mwsim/sched.py may_alias) has only the pointer's set as a wide object for these: a chain of its own
+// (`extern void *D_00829D60[4]`), the chain written as an out-of-range index of the double buffer (an exact range at
+// +0x3C0) and the copies through u_int or u_long casts stay exact; a store through `(GsDisplayState *)(&D_008299A0 +
+// 1)` is a set and keeps a base register, like the local pointer; with the pointer and m_pDmaPkt read once into a
+// local first it's 45, the reloads gone. The order of the first block's statements doesn't give it either (all 192
+// orders of its four groups, 109 at best), nor memcpy, which stays a call (2026-12-22). Name unknown
 extern "C" void func_00511C40()
 {
     BuildGalleryDisplayPacket(&D_0086A240, 21);
