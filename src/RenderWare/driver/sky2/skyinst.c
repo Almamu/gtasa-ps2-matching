@@ -1103,11 +1103,15 @@ extern RwReal D_00663240;
 /* Sets up the VU1 batch header's camera qwords (name invented; the camera begin update calls it, 0x00351234): the
  * near and far planes, the frame buffer's size, the z scale and shift, the raster's offset on the GS's 4096x4096
  * drawing plane, the fog range, the guard band clip planes and the projection, perspective or parallel.
- * Not matched yet (93/190 words): the code is the game's, the order its stores and loads are scheduled in isn't. The
- * game subtracts the parent's half size less 2048 as it stands (0x003667AC, an addiu of -2048), where gcc folds the
- * 2048 into the offset here; a statement of its own for it gives that but schedules the rest worse (62/190,
- * 151-153 lines). The x offset is stored before its sum with the half width (the y pair's order doesn't matter);
- * the game still converts the sum into $f0 and the offset into $f1 (0x003667C0), ours the other way round. */
+ * The clip planes are set a qword at a time and the projection's pairs as chained assignments: the camera's floats
+ * may alias the qwords (the loads of the planes for the [3]s wait for the stores before them, 0x00366908), the flags
+ * byte everything (its store follows the arm's loads, 0x00366978); the qwords' symbols don't alias each other.
+ * Not matched yet (170/190 words in place). Left: the raster's offset. The game subtracts the parent's half size less
+ * 2048 as it stands (0x003667AC, an addiu of -2048), where gcc folds the 2048 into the offset here; any form that
+ * keeps it apart (a statement of its own, nOffsetX + 2048 - half, which fold turns into the game's) gets the game's
+ * arithmetic but schedules the offsets' block differently (the parent's height loaded after the x chain, where the
+ * game loads both halves together, 0x00366780) and with it block 0's local-alloc (56 lines). Ours also converts the
+ * offset into $f0 and the sum into $f1, the game the other way round (0x003667C0). */
 void func_003666D0(RwCamera *camera)
 {
     RwRaster *raster = camera->frameBuffer;
@@ -1132,15 +1136,15 @@ void func_003666D0(RwCamera *camera)
     halfWidth = raster->width / 2;
     halfHeight = raster->height / 2;
     offset = raster->nOffsetX - (parent->width / 2 - 2048);
-    QWFLOATS(D_00601120)[0] = (RwReal)offset;
     QWFLOATS(D_006010A0)[0] = (RwReal)(offset + halfWidth);
+    QWFLOATS(D_00601120)[0] = (RwReal)offset;
     offset = raster->nOffsetY - (parent->height / 2 - 2048);
-    QWFLOATS(D_006010A0)[3] = 0.0f;
     QWFLOATS(D_006010A0)[1] = (RwReal)(offset + halfHeight);
-    QWFLOATS(D_00601120)[1] = (RwReal)offset;
-    QWFLOATS(D_00601120)[3] = 0.0f;
-    QWFLOATS(D_00601120)[2] = 0.0f;
     QWFLOATS(D_006010A0)[2] = 0.0f;
+    QWFLOATS(D_006010A0)[3] = 0.0f;
+    QWFLOATS(D_00601120)[1] = (RwReal)offset;
+    QWFLOATS(D_00601120)[2] = 0.0f;
+    QWFLOATS(D_00601120)[3] = 0.0f;
 
     if (D_0066C360)
     {
@@ -1155,33 +1159,30 @@ void func_003666D0(RwCamera *camera)
 
     recipDepth = 1.0f / (camera->farPlane - camera->nearPlane);
     QWFLOATS(D_00601010)[0] = D_00663240 - (RwReal)(D_006679F8->width >> 1);
-    QWFLOATS(D_00601020)[0] = D_00663240 - (RwReal)(D_006679F8->height >> 1);
-    QWFLOATS(D_00601030)[0] = (RwReal)((D_006679F8->width >> 1) + 5);
-    QWFLOATS(D_00601040)[0] = (RwReal)((D_006679F8->height >> 1) + 5);
     QWFLOATS(D_00601010)[1] = 1.0f / QWFLOATS(D_00601010)[0];
-    QWFLOATS(D_00601020)[1] = 1.0f / QWFLOATS(D_00601020)[0];
-    QWFLOATS(D_00601030)[1] = 1.0f / QWFLOATS(D_00601030)[0];
-    QWFLOATS(D_00601040)[1] = 1.0f / QWFLOATS(D_00601040)[0];
     QWFLOATS(D_00601010)[3] = camera->farPlane;
+    QWFLOATS(D_00601020)[0] = D_00663240 - (RwReal)(D_006679F8->height >> 1);
+    QWFLOATS(D_00601020)[1] = 1.0f / QWFLOATS(D_00601020)[0];
     QWFLOATS(D_00601020)[3] = camera->nearPlane;
+    QWFLOATS(D_00601030)[0] = (RwReal)((D_006679F8->width >> 1) + 5);
+    QWFLOATS(D_00601030)[1] = 1.0f / QWFLOATS(D_00601030)[0];
     QWFLOATS(D_00601030)[3] = camera->farPlane;
+    QWFLOATS(D_00601040)[0] = (RwReal)((D_006679F8->height >> 1) + 5);
+    QWFLOATS(D_00601040)[1] = 1.0f / QWFLOATS(D_00601040)[0];
     QWFLOATS(D_00601040)[3] = camera->nearPlane;
 
     if (camera->projectionType == rwPERSPECTIVE)
     {
-        QWFLOATS(D_00601010)[2] = camera->farPlane * (camera->nearPlane * -2.0f) * recipDepth;
-        QWFLOATS(D_00601030)[2] = QWFLOATS(D_00601010)[2];
+        QWFLOATS(D_00601010)[2] = QWFLOATS(D_00601030)[2] =
+            camera->farPlane * (camera->nearPlane * -2.0f) * recipDepth;
+        QWFLOATS(D_00601020)[2] = QWFLOATS(D_00601040)[2] = (camera->farPlane + camera->nearPlane) * recipDepth;
         D_00667AC0 &= ~rxSKYTRANSTYPEISO;
-        QWFLOATS(D_00601020)[2] = (camera->farPlane + camera->nearPlane) * recipDepth;
-        QWFLOATS(D_00601040)[2] = QWFLOATS(D_00601020)[2];
     }
     else
     {
-        QWFLOATS(D_00601020)[2] = recipDepth + recipDepth;
-        QWFLOATS(D_00601040)[2] = recipDepth + recipDepth;
+        QWFLOATS(D_00601010)[2] = QWFLOATS(D_00601030)[2] = (camera->farPlane + camera->nearPlane) * -recipDepth;
+        QWFLOATS(D_00601020)[2] = QWFLOATS(D_00601040)[2] = recipDepth + recipDepth;
         D_00667AC0 |= rxSKYTRANSTYPEISO;
-        QWFLOATS(D_00601010)[2] = (camera->farPlane + camera->nearPlane) * -recipDepth;
-        QWFLOATS(D_00601030)[2] = QWFLOATS(D_00601010)[2];
     }
 }
 

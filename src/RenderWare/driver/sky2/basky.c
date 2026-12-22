@@ -4217,11 +4217,13 @@ extern void func_003581E8(SkyDisplayBuffers *buffers);
  * used directly, not through a pointer (each block works its addresses out from the symbol again, 0x00359344), the
  * page counts are a plain-braces macro (scheduled into the stores around them, 0x00359350), the XYOFFSET split is
  * signed (dsra, 0x003598D4) and the failed hook falls through to the one `return result`.
- * Not matched yet (#1487): draft, 836 instructions as the game's. Left: register allocation (the interlaced second
- * field's display fields, 0x003595C0: DBY's mask is made before DH's, $t3, as with DBY set first; the 1 and 2 of
- * EN1/EN2 are $t4/$t5 in the game, after DH's mask here), the base gcc picks for the test and XYOFFSET copies
- * (0x00359718: the game's is draw11.xyoffset1, 0x00829B90) and the
- * order of the register shadows' loads (0x003598C0) */
+ * The second field's display settings are made a display at a time (its masks' registers, 0x003595C0), and the
+ * XYOFFSET copy comes first, as a u_long: its destination is the base cse makes for the block's addresses
+ * (draw11.xyoffset1, 0x00359718; a struct copy takes the symbol's own address).
+ * Not matched yet (#1487): draft (808/836 words in place). Left: that block's local-alloc (the game's TEST bits in
+ * $a1 and the D_STAT address in $a0, 0x0035971C; gcc-regalloc gives the game's with one more ref of the 0x140B,
+ * which only two ORs use), the sync loop's bnel before it (0x00359710) and the register shadows' loads and shifts
+ * (0x003598C0: the game loads FRAME, ZBUF then TEST and shifts the y offset first into $v1). */
 RwBool func_00358C60(void)
 {
     RwUInt32 base, pages;
@@ -4422,16 +4424,16 @@ RwBool func_00358C60(void)
             D_008299A0.pad.field.dispfb0 = D_008299A0.dBuff.disp[0].dispfb;
             D_008299A0.pad.field.display1 = D_008299A0.dBuff.disp[1].display;
             D_008299A0.pad.field.dispfb1 = D_008299A0.dBuff.disp[1].dispfb;
-            D_008299A0.dBuff.disp[1].pmode.ALP = 0x80;
             D_008299A0.dBuff.disp[0].pmode.ALP = 0x80;
             D_008299A0.dBuff.disp[0].dispfb.DBY = 1;
-            D_008299A0.dBuff.disp[1].dispfb.DBY = 1;
             D_008299A0.dBuff.disp[0].display.DH = D_008299A0.dBuff.disp[0].display.DH - 1;
+            D_008299A0.dBuff.disp[0].pmode.EN1 = 1;
+            D_008299A0.dBuff.disp[0].pmode.EN2 = 1;
+            D_008299A0.dBuff.disp[1].pmode.ALP = 0x80;
+            D_008299A0.dBuff.disp[1].dispfb.DBY = 1;
             D_008299A0.dBuff.disp[1].display.DH = D_008299A0.dBuff.disp[1].display.DH - 1;
             D_008299A0.dBuff.disp[1].pmode.EN1 = 1;
             D_008299A0.dBuff.disp[1].pmode.EN2 = 1;
-            D_008299A0.dBuff.disp[0].pmode.EN1 = 1;
-            D_008299A0.dBuff.disp[0].pmode.EN2 = 1;
         }
         SyncDCache(&D_008299A0, (RwUInt8 *)&D_008299A0 + 0x44F);
     }
@@ -4445,9 +4447,9 @@ RwBool func_00358C60(void)
     {
     }
 
+    *(u_long *)&D_008299A0.dBuff.draw11.xyoffset1 = *(u_long *)&D_008299A0.dBuff.draw01.xyoffset1;
     *(u_long *)&D_008299A0.dBuff.draw01.test1 |= 0x140B;
     *(u_long *)&D_008299A0.dBuff.draw11.test1 |= 0x140B;
-    D_008299A0.dBuff.draw11.xyoffset1 = D_008299A0.dBuff.draw01.xyoffset1;
     DPUT_D_STAT(1 << SCE_DMA_VIF1);
     D_008299A0.pad.disp[0] = D_008299A0.dBuff.disp[0];
     D_008299A0.pad.disp[1] = D_008299A0.dBuff.disp[1];
