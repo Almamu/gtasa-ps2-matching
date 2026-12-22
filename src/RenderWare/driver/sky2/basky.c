@@ -4354,11 +4354,8 @@ extern void func_003581E8(SkyDisplayBuffers *buffers);
  * (draw11.xyoffset1, 0x00359718; a struct copy takes the symbol's own address).
  * The D_STAT clear after the first sync comes before the XYOFFSET copy and the TEST bits: that gives the block's
  * schedule and registers (the TEST bits in $a1, the D_STAT address in $a0, 0x0035971C) and the sync loop's bnel.
- * Not matched yet (#1487): draft (824/836 words in place). Left: the register shadows' loads and shifts (0x003598C0:
- * the game loads FRAME, ZBUF then TEST and shifts the y offset first into $v1, the x offset in $v0). gcc-regalloc
- * gives the game's with one more ref of the x offset's shift (local block 48: `--refs 1026=3`), which ties with
- * the y offset's at 8000 and loses on qty order; storing the x offset first gives the registers but the game's
- * order is y first, and a shared `xyOffset >> 4` lengthens its life instead. */
+ * The register shadows are copied before the XYOFFSET split, and the offset is stored before its x and y parts: that
+ * gives the shifts' registers (the x offset's in $v0, 0x003598D4) and the loads' (FRAME, ZBUF then TEST). */
 RwBool func_00358C60(void)
 {
     RwUInt32 base, pages;
@@ -4610,13 +4607,13 @@ RwBool func_00358C60(void)
     }
     else
     {
-        xyOffset = *(long *)&D_008299A0.dBuff.draw01.xyoffset1 & ~((long)1 << 35);
-        D_00667A88 = (xyOffset >> 36) & 0xFFF;
-        D_00667A80 = (xyOffset >> 4) & 0xFFF;
         D_00667A28 = *(u_long *)&D_008299A0.dBuff.draw01.frame1;
         D_00667A20 = *(u_long *)&D_008299A0.dBuff.draw01.zbuf1;
         skyTest_1 = *(u_long *)&D_008299A0.dBuff.draw01.test1;
+        xyOffset = *(long *)&D_008299A0.dBuff.draw01.xyoffset1 & ~((long)1 << 35);
         D_00667A38 = xyOffset;
+        D_00667A80 = (xyOffset >> 4) & 0xFFF;
+        D_00667A88 = (xyOffset >> 36) & 0xFFF;
         D_0066C360 = TRUE;
         func_00357C90();
 

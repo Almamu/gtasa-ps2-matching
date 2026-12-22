@@ -3866,6 +3866,7 @@ SkyNativeTextureWrite = 0x00357970; // type:func
 SkyNativeTextureRead = 0x00357A60; // type:func
 func_00357C90 = 0x00357C90; // type:func
 func_00357E08 = 0x00357E08; // type:func
+func_003581E8 = 0x003581E8; // type:func
 func_00358908 = 0x00358908; // type:func
 func_00358C60 = 0x00358C60; // type:func
 ResumeGameGraphics__Fv = 0x00359D10; // type:func
