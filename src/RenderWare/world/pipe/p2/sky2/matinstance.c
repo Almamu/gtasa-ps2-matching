@@ -595,7 +595,20 @@ RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
  * pseudo must prefer: batchQW does if the tail's batchQW + 15 temporary is $a1 as in the game (0x0038F42C), ours $a2
  * (local-alloc, block of the tail: the game's skip and its product are untied, $a0/$a2, ours both $a1). The RGBA case
  * keeps its own copy of the shared case tail in the game (0x0038F34C, two more instructions), and the opaque
- * branch's fast-morph sizes take other temporaries (0x0038F138). */
+ * branch's fast-morph sizes take other temporaries (0x0038F138).
+ * Leads: the game's tail uses the cases' skip (a global pseudo, $a0 as in the cases: its load and product are untied,
+ * $a0 and $a2, 0x0038F400-0x0038F40C) with the last-batch terms inline. Written so (skip = morphSkip in the tail, no
+ * lastQW), the tail's locals are the game's but for batchSize << 1 ($v1 for $a1), and global-alloc gets 43 of 45; only
+ * skip and dataoffset swap $a2/$a0. That needs the cases' skip loads out of the batchSize * 3 + 3 and + 15
+ * temporaries' lives: in the .lreg (sched1's order) each case loads skip between the temporary's birth and its shift
+ * into batchQW, so it conflicts with them, they inherit batchQW's $a0 (the tail's batchQW + 3), and skip leaves $a0
+ * for $t2 (182 lines). Reading skip after the fastMorphing test (`skip = fastMorphing ? morphSkip : skip`, the
+ * dataoffset if kept) removes those conflicts and gives 82 lines, but each case gets a second branch (406
+ * instructions), so the game's cases read both fields ahead of one test and its sched1 put skip's load after the
+ * shift. Ordering the three statements of a case differently changes nothing (sched1 reorders them); two ifs, or an
+ * if/else with both fields, are 88 and 222. Either the game's case block has some other insn that holds skip's load
+ * back in sched1, or the tail's batchSize * 3 isn't batchQW there (but then dataoffset has nothing lower-priority
+ * preferring $a1 to keep it off $a1). */
 RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyFieldRec *fieldRec,
                        RwInt32 *batchSizeOut, RwInt32 *batchesPerTagOut, RwInt32 *numBatchesOut)
 {
