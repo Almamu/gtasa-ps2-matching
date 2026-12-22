@@ -1320,17 +1320,32 @@ void CWaterLevel::RenderSeaBedSegment(Int32 BlockX, Int32 BlockY, float MinX, fl
     AddPS2SpriteTriangleWithVertexColors(positions, texCoords, colors, true);
 }
 
-// PS2: each piece goes to the sprite buffer as two triangles, as in RenderSeaBedSegment.
-// Near-miss (36 of 230 instructions differ, 2026-12-22): the loops, the stack layout and the X edges' values are the
-// game's. Read from the game's registers, the hoisted values are numbered SpanY < SpanX < U0 < X0 < U1 < X1 < V0 < Y1
-// < V1 (Y0 coloured in the first sweep): the X edges' U and X as locals in that order give the outer loop's code (43
-// with U0/V0 as locals, 122 with nothing as a local). What's left is the inner loop: the game adds BlockY to LMaxY
-// before LMinY (0x0018263C) and numbers Y0 after V1, where here Y0 comes first; none of V0, Y1, V1, Y0 as locals, in
-// any order or subset ahead of or after the X ones, helps (43-114), nor LMinY/LMaxY declared the other way round (47).
-// The IR's common subexpressions are worked out at their first use (tools/mwcc-cse.py, gen), so Y0's chain comes first
-// in the list; the five stores of a vertex in any of their 120 orders give 36, the triangles' vertices in other
-// orders 49-72, and RenderSeaBedSegment's own form (U0, V0, X0, Y1, Y0 locals) inside the loop 43. Only splitting the
-// first vertex's Y from the others (a cast, or a local used there alone) gives 30 (2026-12-22)
+// One corner of a piece of the sea bed
+#define WATER_SEABED_VERTEX(N, PX, PY) \
+    { \
+        U = WATER_SEABED_TEXTURE_SCALE * (PX); \
+        V = WATER_SEABED_TEXTURE_SCALE * (PY); \
+        positions[N].x = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + (PX)); \
+        positions[N].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + (PY)); \
+        positions[N].z = -WATER_SEABED_DEPTH; \
+        texCoords[N].u = U; \
+        texCoords[N].v = V; \
+    }
+
+// PS2: each piece goes to the sprite buffer as two triangles, as in RenderSeaBedSegment. Each corner's U and V are
+// worked out into variables ahead of its stores, as CShadows::RenderStoredShadows's water corners (WATER_SHADOW_VERTEX)
+// do:
+// that numbers the X edges' hoisted values U0 < X0 < U1 < X1 with nothing else as a local (122 written out at each
+// store, 36 with U0, X0, U1, X1 as locals in that order; U and V declared at the top, in the loop or per corner, and V
+// before U, all give the same code).
+// Near-miss (14 of 230 instructions differ, 2026-12-22): only the two Y edges' order. The game works out the far edge
+// (BlockY + LMaxY, 0x0018263C) before the near one and gives it the first of the two registers (f21, Y0 f31); here Y0
+// is first, so the two swap registers and Y1's last add stays after the first vertex's stores. Both chains take the
+// first one in the scheduler's input, so the game's Y1 is worked out before the first vertex's y is stored, which
+// nothing used there needs. Ruled out on this form: Y0/Y1/X0/X1 as locals in any order or subset (const in the loop,
+// or declared at the top and assigned in the loop: 41-114), the corners' statements in any of the 36 vertex orders
+// (29-72), a cast or (float)BlockY on any subset of the six Y stores (14-111), vertexX/vertexY variables ahead of or
+// after U and V (14; 122 as plain variables set first), an unused far-edge local (deleted, 14)
 void CWaterLevel::RenderDetailedSeaBedSegment(Int32 BlockX, Int32 BlockY, float MinX, float MaxX, float MinY,
                                               float MaxY)
 {
@@ -1354,44 +1369,15 @@ void CWaterLevel::RenderDetailedSeaBedSegment(Int32 BlockX, Int32 BlockY, float 
             const float LMaxX = MinX + (MaxX - MinX) * (X + 1) / DivideX;
             const float LMinY = MinY + (MaxY - MinY) * Y / DivideY;
             const float LMaxY = MinY + (MaxY - MinY) * (Y + 1) / DivideY;
-            // TODO(#1575): the X edges' values as locals, U before X, came from the registers' numbering, not a
-            // known original form
-            const float U0 = WATER_SEABED_TEXTURE_SCALE * LMinX;
-            const float X0 = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + LMinX);
-            const float U1 = WATER_SEABED_TEXTURE_SCALE * LMaxX;
-            const float X1 = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + LMaxX);
-
-            positions[0].x = X0;
-            positions[0].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + LMinY);
-            positions[0].z = -WATER_SEABED_DEPTH;
-            texCoords[0].u = U0;
-            texCoords[0].v = WATER_SEABED_TEXTURE_SCALE * LMinY;
-            positions[1].x = X0;
-            positions[1].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + LMaxY);
-            positions[1].z = -WATER_SEABED_DEPTH;
-            texCoords[1].u = U0;
-            texCoords[1].v = WATER_SEABED_TEXTURE_SCALE * LMaxY;
-            positions[2].x = X1;
-            positions[2].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + LMinY);
-            positions[2].z = -WATER_SEABED_DEPTH;
-            texCoords[2].u = U1;
-            texCoords[2].v = WATER_SEABED_TEXTURE_SCALE * LMinY;
+            float U, V;
+            WATER_SEABED_VERTEX(0, LMinX, LMinY);
+            WATER_SEABED_VERTEX(1, LMinX, LMaxY);
+            WATER_SEABED_VERTEX(2, LMaxX, LMinY);
             AddPS2SpriteTriangleWithVertexColors(positions, texCoords, colors, true);
-            positions[0].x = X1;
-            positions[0].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + LMaxY);
-            positions[0].z = -WATER_SEABED_DEPTH;
-            texCoords[0].u = U1;
-            texCoords[0].v = WATER_SEABED_TEXTURE_SCALE * LMaxY;
-            positions[1].x = X0;
-            positions[1].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + LMaxY);
-            positions[1].z = -WATER_SEABED_DEPTH;
-            texCoords[1].u = U0;
-            texCoords[1].v = WATER_SEABED_TEXTURE_SCALE * LMaxY;
-            positions[2].x = X1;
-            positions[2].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + LMinY);
-            positions[2].z = -WATER_SEABED_DEPTH;
-            texCoords[2].u = U1;
-            texCoords[2].v = WATER_SEABED_TEXTURE_SCALE * LMinY;
+
+            WATER_SEABED_VERTEX(0, LMaxX, LMaxY);
+            WATER_SEABED_VERTEX(1, LMinX, LMaxY);
+            WATER_SEABED_VERTEX(2, LMaxX, LMinY);
             AddPS2SpriteTriangleWithVertexColors(positions, texCoords, colors, true);
         }
     }
