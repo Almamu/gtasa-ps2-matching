@@ -4060,7 +4060,14 @@ u_long128 D_0082A180[20];
  * Not matched yet (#1487): draft, the same flow and size (456 instructions). Left: the register allocation. ltmp,
  * tmp1 and tmp are one register up ($t2/$t3 for the game's $t1/$t2) because sched1 computes the register block's
  * store addresses (index copy + buf) early and one of those locals reaches $t1 (bb 13, pseudo 263), where the game
- * adds each just before its store (0x00358430); then the index copies and field (one more ref) differ. */
+ * adds each just before its store (0x00358430); then the index copies and field (one more ref) differ. A statement
+ * macro around each store (with or without its MAKE128) drops the index copies altogether (417 instructions).
+ * TEX0 is built from 32-bit pieces in the game, not SCE_GS_SET_TEX0's u_long fields: TBW as (fw >> 6) << 14 in
+ * 32 bits then zero-extended, FBP truncated to an int and shifted with sll, PSM sign-extended and shifted 64-bit,
+ * or'd as (TBW | the TW/TH/TFX constant) per arm and | PSM | FBP in the cross-jumped tail (0x00358570-0x00358600).
+ * Written out so, the arms come out identical but for the frame's load and merge whole, and FBP's shift stays a dsll
+ * (257 lines, 441 instructions). TEX1's MMAG and MMIN are one register holding 1 (li $v0, 1, then sll 5 and sll 6,
+ * 0x00358604): a value the compiler can't fold there; a function-scope 1 is folded (0x20 | 0x41). */
 void func_003581E8(SkyDisplayBuffers *buffers)
 {
     RwInt32 i;
