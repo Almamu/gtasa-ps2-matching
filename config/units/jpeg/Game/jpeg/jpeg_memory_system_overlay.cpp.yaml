@@ -30,3 +30,6 @@ matched:
 constants:
   firstPoolSlack: 0x008A29F8
   laterPoolSlack: 0x008A2A00
+shared:
+  func_008A13B0+0x70: 0x0066A8B0
+  func_008A13B0+0x138: 0x0066A8B8

@@ -4,6 +4,9 @@
 
 #include <math.h>
 
+/* The file's RCS id, which the exe holds with these bytes */
+static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/plcore/bamatrix.c#1 $";
+
 #define RWMATRIXGLOBAL(var) (RWPLUGINOFFSET(rwMatrixGlobals, RwEngineInstance, matrixModule.globalsOffset)->var)
 #define RWMATRIXTOLERANCE (*RWPLUGINOFFSET(RwMatrixTolerance, &((rwMatrixGlobals *)RwEngineInstance)->tolerance, \
                                            matrixModule.globalsOffset))

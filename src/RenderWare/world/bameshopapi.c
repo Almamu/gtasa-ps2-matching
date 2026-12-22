@@ -39,7 +39,9 @@ typedef struct RpMeshopStatic
     void *data;
 } RpMeshopStatic;
 
-extern RpMeshopStatic D_00601278;
+RpMeshHeader *RpBuildMeshGenerateDefaultTriStrip(RpBuildMesh *buildMesh, void *data);
+
+static RpMeshopStatic MeshopStatic = { { 0 }, RpBuildMeshGenerateDefaultTriStrip, NULL };
 extern RpMeshHeader *TriStripMeshGenerate(RpBuildMesh *buildMesh, RwBool preprocess, RwBool maintainWinding);
 extern RpMeshHeader *BuildMeshGenerateExhaustiveTriStrip(RpBuildMesh *buildMesh, void *data, RwBool maintainWinding);
 
@@ -325,13 +327,13 @@ RwBool RpMeshSetTriStripMethod(RpTriStripMeshCallBack callback, void *data)
 {
     if (callback)
     {
-        D_00601278.meshTristripMethod = callback;
-        D_00601278.data = data;
+        MeshopStatic.meshTristripMethod = callback;
+        MeshopStatic.data = data;
     }
     else
     {
-        D_00601278.meshTristripMethod = RpBuildMeshGenerateDefaultTriStrip;
-        D_00601278.data = NULL;
+        MeshopStatic.meshTristripMethod = RpBuildMeshGenerateDefaultTriStrip;
+        MeshopStatic.data = NULL;
     }
 
     return TRUE;
@@ -341,11 +343,11 @@ RwBool RpMeshGetTriStripMethod(RpTriStripMeshCallBack *callback, void **data)
 {
     if (callback)
     {
-        *callback = D_00601278.meshTristripMethod;
+        *callback = MeshopStatic.meshTristripMethod;
     }
     if (data)
     {
-        *data = D_00601278.data;
+        *data = MeshopStatic.data;
     }
 
     return TRUE;
@@ -368,13 +370,13 @@ RpMeshHeader *_rpMeshOptimise(RpBuildMesh *mesh, RwUInt32 flags)
         if (!mesh->numTriangles)
         {
             _rpBuildMeshDestroy(mesh);
-            return &D_00601278.nullMeshHeader;
+            return &MeshopStatic.nullMeshHeader;
         }
 
         if (flags & rpMESHHEADERTRISTRIP)
         {
-            func = D_00601278.meshTristripMethod;
-            data = D_00601278.data;
+            func = MeshopStatic.meshTristripMethod;
+            data = MeshopStatic.data;
         }
         else
         {

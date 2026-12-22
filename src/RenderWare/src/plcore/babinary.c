@@ -1,6 +1,9 @@
 #include <rwplcore.h>
 #include <string.h>
 
+/* The file's RCS id, which the exe holds with these bytes */
+static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/plcore/babinary.c#1 $";
+
 extern RwInt32 func_003331D8(RwInt32 code, ...);
 extern RwError *func_003332A0(RwError *error);
 

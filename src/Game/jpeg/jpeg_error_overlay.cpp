@@ -17,9 +17,6 @@ extern "C" void func_00895160(j_common_ptr cinfo);
 
 const int JpegErrorMessageCapacity = 200;
 
-// The output format string lives in main small data at 0x0066A8A8.
-extern char jpegErrorOutputFormat[4];
-
 extern "C" void jpeg_error_exit(j_common_ptr cinfo)
 {
     cinfo->err->output_message(cinfo);
@@ -31,7 +28,7 @@ extern "C" void jpeg_output_message(j_common_ptr cinfo)
 {
     char message[JpegErrorMessageCapacity];
     cinfo->err->format_message(cinfo, message);
-    fprintf(stderr, jpegErrorOutputFormat, message);
+    fprintf(stderr, "%s\n", message);
 }
 
 extern "C" void jpeg_emit_message(j_common_ptr cinfo, int level)

@@ -2,6 +2,9 @@
 #include <eetypes.h>
 #include <eekernel.h>
 
+/* The file's RCS id, which the exe holds with these bytes */
+static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/world/pipe/p2/sky2/matinstance.c#1 $";
+
 /* world/pipe/p2/sky2/matinstance.c by its RCS id (0x0054F870), the code from 0x0038DEB8 to 0x0038FD68: the PS2All
  * material pipelines' bridge functions, the function versions of the RpMeshPS2All*Macro statements (ps2allmaterial.c's
  * func_00394530 and the game's bridges, DefaultPipelinePS2.cpp, use the macros: each a MACRO_START/MACRO_STOP block,

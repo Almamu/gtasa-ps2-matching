@@ -34,4 +34,5 @@ constants:
   FreeWrapper: 0x0033EEA8
   MallocWrapper: 0x0033EE80
   _rwDeviceSystemRequest+0x54: 0x0064E320
+  rcsid: 0x0064E290
   singleSubSystemName: 0x0064E2F8

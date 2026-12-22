@@ -39,12 +39,12 @@ RwBool BuildingDNUVAInstanceTest(RxPS2AllPipeData *pData);
 RwBool BuildingDNUVAInstance(RxPS2AllPipeData *pData);
 RwBool BuildingDNUVABridgeCallBack(RxPS2AllPipeData *pData);
 RwBool BuildingDNUVAPostMesh(RxPS2AllPipeData *);
-extern const RwUInt32 D_0066A5F8[];
-extern const RwUInt32 D_0066A600[];
-extern const RwUInt32 D_0066A608[];
-extern const RwUInt32 D_0066A610[];
-extern const RwUInt32 D_0066A618[];
-extern const RwUInt32 D_0066A620[];
+extern RwUInt32 D_0066A5F8[];
+extern RwUInt32 D_0066A600[];
+extern RwUInt32 D_0066A608[];
+extern RwUInt32 D_0066A610[];
+extern RwUInt32 D_0066A618[];
+extern RwUInt32 D_0066A620[];
 
 RwBool BuildingAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 PS2MaterialCluster D_008566B0;
@@ -444,3 +444,12 @@ bool RegisterBuildingPipelines()
 
     return true;
 }
+
+// each material pipeline's VU program table and its number of slots, as the definitions above take them (main's
+// small data)
+RwUInt32 D_0066A5F8[2] = { (RwUInt32)D_00626130, 32 };
+RwUInt32 D_0066A600[2] = { (RwUInt32)D_00626390, 32 };
+RwUInt32 D_0066A608[2] = { (RwUInt32)gBuildingDNEnvMapVUPrograms, 32 };
+RwUInt32 D_0066A610[2] = { (RwUInt32)D_00629340, 32 };
+RwUInt32 D_0066A618[2] = { (RwUInt32)D_0064A350, 32 };
+RwUInt32 D_0066A620[2] = { (RwUInt32)D_0064A2B0, 32 };

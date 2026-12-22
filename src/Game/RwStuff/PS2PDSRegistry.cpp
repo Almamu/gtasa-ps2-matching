@@ -300,8 +300,8 @@ extern const PS2MaterialCluster D_00601550;
 extern const PS2MaterialCluster D_00601570;
 extern const PS2MaterialCluster D_00601580;
 extern const PS2MaterialCluster D_00601590;
-extern "C" const RwUInt32 D_00667D20[];
-extern "C" const RwUInt32 D_00667D30[];
+extern "C" RwUInt32 D_00667D20[];
+extern "C" RwUInt32 D_00667D30[];
 extern "C" RwBool func_00393E18();
 extern "C" RwBool func_00392658();
 extern "C" RwBool SkyMaterialInstance();
@@ -320,6 +320,8 @@ extern "C" RwBool func_003C2ED8(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix
 const RwUInt32 *gPDSGenericVU1Transforms[8] = {
     vu_00611820, vu_00607C20, vu_0060EDC0, vu_00604D70, vu_0060D070, vu_0060D070, vu_0060B5E0, vu_0060B5E0
 };
+// the table and its number of entries, as the pipeline definitions take them (main's small data)
+RwUInt32 D_00667D20[2] = { (RwUInt32)gPDSGenericVU1Transforms, 8 };
 
 PS2DefaultMaterialPipelineDefinition gPDSGenericMatPipeDefinition = {
     rwID_PDSPLUGIN, 1,
@@ -371,6 +373,7 @@ PS2AtomicPipelineDefinition gPDSIm3DObjPipe2Definition = {
 const RwUInt32 *gPDSSkinVU1Transforms[8] = {
     vu_00621BE0, vu_006174A0, vu_0061EEB0, vu_00614310, vu_0061CE90, vu_0061CE90, vu_0061B130, vu_0061B130
 };
+RwUInt32 D_00667D30[2] = { (RwUInt32)gPDSSkinVU1Transforms, 8 };
 
 PS2DefaultMaterialPipelineDefinition gPDSSkinMatPipeDefinition = {
     rwID_PDSPLUGIN, 0x10001,

@@ -74,9 +74,31 @@ typedef struct MpegMotionState
     int directReference; /* invented name: the reference image is read in place, not from a copy */
 } MpegMotionState;
 
-/* the reference block functions, by average << 2 | half-pel x << 1 | half-pel y */
-extern MpegReferenceFunc D_0089CD40[8];
-extern MpegReferenceFunc D_0089CD60[8];
+/* the reference block functions (reference_image.c), by average << 2 | half-pel x << 1 | half-pel y: the
+   luminance halves' and the chrominance ones' (libmpeg's mpc.o) */
+void _rix_000(MpegReferenceBlock *block);
+void _rix_001(MpegReferenceBlock *block);
+void _rix_010(MpegReferenceBlock *block);
+void _rix_011(MpegReferenceBlock *block);
+void _rix_100(MpegReferenceBlock *block);
+void _rix_101(MpegReferenceBlock *block);
+void _rix_110(MpegReferenceBlock *block);
+void _rix_111(MpegReferenceBlock *block);
+void _ri0_000(MpegReferenceBlock *block);
+void _ri0_001(MpegReferenceBlock *block);
+void _ri0_010(MpegReferenceBlock *block);
+void _ri0_011(MpegReferenceBlock *block);
+void _ri0_100(MpegReferenceBlock *block);
+void _ri0_101(MpegReferenceBlock *block);
+void _ri0_110(MpegReferenceBlock *block);
+void _ri0_111(MpegReferenceBlock *block);
+
+static MpegReferenceFunc _rix[8] = {
+    _rix_000, _rix_001, _rix_010, _rix_011, _rix_100, _rix_101, _rix_110, _rix_111
+};
+static MpegReferenceFunc _ri0[8] = {
+    _ri0_000, _ri0_001, _ri0_010, _ri0_011, _ri0_100, _ri0_101, _ri0_110, _ri0_111
+};
 
 void _getRef0(MpegMotionState *state, MpegMotionImage *image, int fieldSelect, int destField, int offset,
               int rows, int pixelX, int pixelY, int mvx, int mvy, int fieldPicture, int average);
@@ -395,8 +417,8 @@ void _getRef0(MpegMotionState *state, MpegMotionImage *image, int fieldSelect, i
     }
     chroma->height = 8 << fieldPicture;
 
-    state->buffers[state->bufferIndex].lumaFunc[n] = D_0089CD40[lumaIndex];
-    state->buffers[state->bufferIndex].chromaFunc[n] = D_0089CD60[average << 2 | halfX << 1 | halfY];
+    state->buffers[state->bufferIndex].lumaFunc[n] = _rix[lumaIndex];
+    state->buffers[state->bufferIndex].chromaFunc[n] = _ri0[average << 2 | halfX << 1 | halfY];
     state->buffers[state->bufferIndex].predictionCount++;
 }
 

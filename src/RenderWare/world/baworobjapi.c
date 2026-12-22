@@ -1,6 +1,7 @@
 #include <rwcore.h>
 #include <rpworld.h>
 
+#include "../src/plcore/bamemory.h"
 #include "../src/plcore/baresour.h"
 
 enum { rwID_WORLDOBJMODULE = 0x509, rwID_BINMESHPLUGIN = 0x50E, rwID_NATIVEDATAPLUGIN = 0x510 };
@@ -86,10 +87,10 @@ extern RwInt32 RpWorldSectorRegisterPluginStream(RwUInt32, RwPluginDataChunkRead
 extern RwInt32 RpWorldRegisterPluginStream(RwUInt32, RwPluginDataChunkReadCallBack, RwPluginDataChunkWriteCallBack, RwPluginDataChunkGetSizeCallBack);
 
 /* Camera, atomic, clump and light plugin offsets, respectively. */
-extern RwInt32 D_00667BA0;
-extern RwInt32 D_00667BA4;
-extern RwInt32 D_00667BA8;
-extern RwInt32 D_00667BAC;
+RwInt32 D_00667BA0 = 0;
+RwInt32 D_00667BA4 = 0;
+RwInt32 D_00667BA8 = 0;
+RwInt32 D_00667BAC = 0;
 
 extern RwStream *_rpMeshWrite(const RpMeshHeader *mesh, const void *object, RwStream *stream, const RpMaterialList *materials);
 extern RpMeshHeader *_rpMeshRead(RwStream *stream, const void *object, const RpMaterialList *materials);
@@ -218,9 +219,9 @@ static RwInt32 sizeSectorMesh(const void *object, RwInt32 offsetInObject, RwInt3
     return _rpMeshSize(sector->mesh, RpWorldSectorGetWorld(sector));
 }
 
-extern RwModuleInfo D_0066C3D8;
+static RwModuleInfo worldObjModule;
 
-#define RWWORLDOBJGLOBAL(var) (RWPLUGINOFFSET(rpWorldObjGlobals, RwEngineInstance, D_0066C3D8.globalsOffset)->var)
+#define RWWORLDOBJGLOBAL(var) (RWPLUGINOFFSET(rpWorldObjGlobals, RwEngineInstance, worldObjModule.globalsOffset)->var)
 #define WORLDCAMERAEXTFROMCAMERA(camera) ((RpWorldCameraExt *)(((RwUInt8 *)(camera)) + D_00667BA0))
 #define WORLDATOMICEXTFROMATOMIC(atomic) ((RpWorldAtomicExt *)(((RwUInt8 *)(atomic)) + D_00667BA4))
 #define WORLDCLUMPEXTFROMCLUMP(clump) ((RpWorldClumpExt *)(((RwUInt8 *)(clump)) + D_00667BA8))
@@ -457,8 +458,10 @@ RpWorld *RpLightGetWorld(const RpLight *light)
     return lightExt->world;
 }
 
-extern RwFreeList D_0082A9F0, D_0082AA18;
-extern RwInt32 D_00667BB0, D_00667BB4, D_00667BB8, D_00667BBC;
+/* the tie and light tie free lists' creation parameters (RpTieSetFreeListCreateParams,
+   RpLightTieSetFreeListCreateParams) and the free lists */
+RwInt32 D_00667BB0 = 256, D_00667BB4 = 1, D_00667BB8 = 32, D_00667BBC = 1;
+RwFreeList D_0082A9F0, D_0082AA18;
 
 void RpTieSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
 {
@@ -482,7 +485,7 @@ enum
 
 static void *WorldObjectOpen(void *instance, RwInt32 offset, RwInt32 size)
 {
-    D_0066C3D8.globalsOffset = offset;
+    worldObjModule.globalsOffset = offset;
 
     RWWORLDOBJGLOBAL(tieFreeList) =
         RwFreeListCreateAndPreallocateSpace(rpTIEFREELISTENTRYSIZE, D_00667BB0, sizeof(RwUInt32),
@@ -507,7 +510,7 @@ static void *WorldObjectOpen(void *instance, RwInt32 offset, RwInt32 size)
     RWSRCGLOBAL(renderFrame) = 1;
     RWWORLDOBJGLOBAL(unk8) = 0;
 
-    D_0066C3D8.numInstances++;
+    worldObjModule.numInstances++;
 
     return instance;
 }
@@ -526,7 +529,7 @@ static void *WorldObjectClose(void *instance, RwInt32 offset, RwInt32 size)
         RWWORLDOBJGLOBAL(tieFreeList) = NULL;
     }
 
-    D_0066C3D8.numInstances--;
+    worldObjModule.numInstances--;
 
     return instance;
 }

@@ -1831,6 +1831,23 @@ RwIm3DRenderTriangle = 0x0036A560; // type:func
 _rwPipeAttach = 0x0036A838; // type:func
 
 D_00667B2C = 0x00667B2C; // type:u8 size:0x8
+// data splits: each where a variable a unit places ends (the 8 bytes at the start of a RenderWare file's small
+// data, an RCS id after a file's constant, a table after its padding)
+D_00667D38 = 0x00667D38;
+D_0064E390 = 0x0064E390;
+D_00667D20 = 0x00667D20;
+D_00667D30 = 0x00667D30;
+D_0064F688 = 0x0064F688;
+D_006520E8 = 0x006520E8;
+D_0064E290 = 0x0064E290;
+D_0064E2D0 = 0x0064E2D0;
+D_00667944 = 0x00667944;
+D_00667B3C = 0x00667B3C;
+D_00667B5C = 0x00667B5C;
+D_00667B6C = 0x00667B6C;
+D_00667B7C = 0x00667B7C;
+D_00667B8C = 0x00667B8C;
+D_00667BC0 = 0x00667BC0;
 
 // Palette quantizer depth accessors identified in the SDK palquant object.
 RwPalQuantSetMaxDepth = 0x0034C930; // type:func

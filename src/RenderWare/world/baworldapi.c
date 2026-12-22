@@ -2,6 +2,7 @@
 #include <rpworld.h>
 
 #include "baclump.h"
+#include "../src/plcore/bamemory.h"
 #include "../src/plcore/batkreg.h"
 #include "../src/pipe/p2/pipelineglobals.h"
 
@@ -111,12 +112,13 @@ extern const RwPluginRegistry *_rwPluginRegistryDeInitObject(const RwPluginRegis
 #define GETCOORD(vect, type) (*(RwReal *)(((RwUInt8 *)(&(vect))) + (type)))
 #define SETCOORD(vect, type, value) (GETCOORD(vect, type) = (value))
 
-extern RwModuleInfo D_0066C3D0;
+static RwModuleInfo worldModule;
 extern void _rpWorldPipelineClose(void);
 extern RwBool _rpWorldPipelineOpen(void);
-extern RwFreeList D_0082A9C8;
+/* the listed worlds' free list (the world module's worldListFreeList) */
+RwFreeList D_0082A9C8;
 
-#define RWWORLDGLOBAL(var) (RWPLUGINOFFSET(rpWorldGlobals, RwEngineInstance, D_0066C3D0.globalsOffset)->var)
+#define RWWORLDGLOBAL(var) (RWPLUGINOFFSET(rpWorldGlobals, RwEngineInstance, worldModule.globalsOffset)->var)
 
 static void *WorldClose(void *instance, RwInt32 offset, RwInt32 size)
 {
@@ -128,7 +130,7 @@ static void *WorldClose(void *instance, RwInt32 offset, RwInt32 size)
 
     _rpWorldPipelineClose();
 
-    D_0066C3D0.numInstances--;
+    worldModule.numInstances--;
 
     return instance;
 }
@@ -1206,7 +1208,7 @@ void _rpWorldSectorDestroyRecurse(RpSector *sector)
 
 static void *WorldOpen(void *instance, RwInt32 offset, RwInt32 size)
 {
-    D_0066C3D0.globalsOffset = offset;
+    worldModule.globalsOffset = offset;
 
     if (!_rpWorldPipelineOpen())
     {
@@ -1223,7 +1225,7 @@ static void *WorldOpen(void *instance, RwInt32 offset, RwInt32 size)
 
     rwLinkListInitialize(&RWWORLDGLOBAL(worldListHead));
 
-    D_0066C3D0.numInstances++;
+    worldModule.numInstances++;
 
     return instance;
 }

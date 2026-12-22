@@ -30,7 +30,7 @@ struct CodeOverlayHeader
     OverlayInitializer *initializersEnd;
 };
 
-extern char D_0083D410[32];
+char D_0083D410[32];  // the name of the overlay loaded (name unknown)
 bool D_0066C4A0;
 
 extern "C" char *func_00553630(char *pText);

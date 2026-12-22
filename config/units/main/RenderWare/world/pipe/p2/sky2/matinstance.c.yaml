@@ -21,6 +21,7 @@ matched:
 constants:
   func_0038E648+0x4: 0x006632FC
   func_0038E6C0+0x4: 0x00663300
+  rcsid: 0x0064F6F0
 shared:
   func_0038E388+0x38: 0x0066320C
   func_0038E388+0x48: 0x006632FC

@@ -6,3 +6,5 @@ matched:
 - RpUVAnimKeyFrameStreamGetSize
 - RpUVAnimKeyFrameStreamRead
 - RpUVAnimKeyFrameStreamWrite
+constants:
+  rcsid: 0x00652098

@@ -17,6 +17,9 @@
 #include "plcore/bavector.h"
 #include "plcore/rwgrp.h"
 
+/* The file's RCS id, which the exe holds with these bytes */
+static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/badevice.c#2 $";
+
 /* the engine instance of RenderWare's RWGLOBALSIZE build (rwplcore.h): RwGlobals and the plugins' globals after it,
    16 KB (0x8250B0, up to frameFreeList at 0x8290B0) */
 RwUInt32 ourGlobals[16384 / sizeof(RwUInt32)];

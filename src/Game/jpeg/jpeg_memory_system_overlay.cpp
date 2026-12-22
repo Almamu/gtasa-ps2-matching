@@ -729,10 +729,6 @@ extern "C" void jpeg_self_destruct(j_common_ptr cinfo)
     jpeg_mem_term(cinfo);
 }
 
-// The two strings are in main's small-data segment (0x0066A8B0 and 0x0066A8B8).
-extern char jpegMemoryEnvName[8];
-extern char jpegMemoryEnvFormat[6];
-
 // libjpeg jinit_memory_mgr. Keep the existing overlay symbol used by the decompressor.
 extern "C" void func_008A13B0(j_common_ptr cinfo)
 {
@@ -773,10 +769,10 @@ extern "C" void func_008A13B0(j_common_ptr cinfo)
     cinfo->mem = &mem->pub;
 
     const char *limit;
-    if ((limit = getenv(jpegMemoryEnvName)) != NULL)
+    if ((limit = getenv("JPEGMEM")) != NULL)
     {
         char suffix = 'x';
-        if (sscanf(limit, jpegMemoryEnvFormat, &memoryLimit, &suffix) > 0)
+        if (sscanf(limit, "%ld%c", &memoryLimit, &suffix) > 0)
         {
             if (suffix == 'm' || suffix == 'M')
                 memoryLimit *= 1000;

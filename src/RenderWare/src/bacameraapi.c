@@ -3,6 +3,9 @@
 #include "plcore/baerr.h"
 #include "plcore/bamemory.h"
 
+/* The file's RCS id, which the exe holds with these bytes */
+static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/bacamera.c#2 $";
+
 #undef RwCameraBeginUpdate
 #undef RwCameraEndUpdate
 enum

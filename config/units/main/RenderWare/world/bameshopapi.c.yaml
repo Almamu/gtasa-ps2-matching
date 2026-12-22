@@ -34,5 +34,6 @@ matched:
 - _rpTriStripTunnelFind
 - _rpTriStripTunnelValid
 constants:
+  MeshopStatic: 0x00601278
   RpTriStripMeshTunnel+0xcc: 0x006632B8
   testFrame.87: 0x00667B94

@@ -1,7 +1,8 @@
 src: src/RenderWare/world/baworldapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs
+flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fno-common
 matched:
+- D_0082A9C8
 - RpWorldCreate
 - RpWorldDestroy
 - RpWorldForAllClumps
@@ -39,3 +40,4 @@ constants:
   WorldOpen: 0x0038A448
   WorldSectorInstance: 0x0038A4D8
   WorldSectorRender: 0x0038A310
+  worldModule: 0x0066C3D0

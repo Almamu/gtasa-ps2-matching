@@ -49504,6 +49504,7 @@ SECTIONS
         build/asm/main/data/data/D_00627280.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006272B8.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006272E8.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_00627320.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006273A0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006273B0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006273D0.rodata.s.o(.rodata);
@@ -50116,10 +50117,13 @@ SECTIONS
         build/asm/main/data/data/D_0064E220.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064E260.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064E284.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_0064E290.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_0064E2D0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064E2F8.rodata.s.o(.rodata);
         build/asm/main/data/data/jtbl_0064E320.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064E338.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064E378.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_0064E390.rodata.s.o(.rodata);
         build/asm/main/data/data/jtbl_0064E3D0.rodata.s.o(.rodata);
         build/asm/main/data/data/jtbl_0064E450.rodata.s.o(.rodata);
         build/asm/main/data/data/jtbl_0064E470.rodata.s.o(.rodata);
@@ -50178,6 +50182,7 @@ SECTIONS
         build/asm/main/data/data/D_0064F618.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064F660.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064F684.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_0064F688.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064F6D8.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0064F6F0.rodata.s.o(.rodata);
         build/asm/main/data/data/jtbl_0064F740.rodata.s.o(.rodata);
@@ -50479,6 +50484,7 @@ SECTIONS
         build/asm/main/data/data/jtbl_00651F20.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00652098.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006520D8.rodata.s.o(.rodata);
+        build/asm/main/data/data/D_006520E8.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00652130.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00652140.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00652150.rodata.s.o(.rodata);
@@ -55334,6 +55340,7 @@ SECTIONS
         build/asm/main/data/sdata/D_00667938.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_0066793C.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667940.sdata.s.o(.sdata);
+        build/asm/main/data/sdata/D_00667944.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_0066794C.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667950.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667958.sdata.s.o(.sdata);
@@ -55421,17 +55428,22 @@ SECTIONS
         build/asm/main/data/sdata/D_00667B2C.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667B34.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667B38.sdata.s.o(.sdata);
+        build/asm/main/data/sdata/D_00667B3C.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667B44.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667B48.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667B4C.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667B50.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667B54.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667B58.sdata.s.o(.sdata);
+        build/asm/main/data/sdata/D_00667B5C.sdata.s.o(.sdata);
         build/asm/main/data/sdata/_rpLightFreeListBlockSize.sdata.s.o(.sdata);
         build/asm/main/data/sdata/_rpLightFreeListPreallocBlocks.sdata.s.o(.sdata);
+        build/asm/main/data/sdata/D_00667B6C.sdata.s.o(.sdata);
         build/asm/main/data/sdata/_rpMaterialFreeListBlockSize.sdata.s.o(.sdata);
         build/asm/main/data/sdata/_rpMaterialFreeListPreallocBlocks.sdata.s.o(.sdata);
+        build/asm/main/data/sdata/D_00667B7C.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667B88.sdata.s.o(.sdata);
+        build/asm/main/data/sdata/D_00667B8C.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667B94.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667B98.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667BA0.sdata.s.o(.sdata);
@@ -55442,6 +55454,7 @@ SECTIONS
         build/asm/main/data/sdata/D_00667BB4.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667BB8.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667BBC.sdata.s.o(.sdata);
+        build/asm/main/data/sdata/D_00667BC0.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667BC8.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667BCC.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667BD0.sdata.s.o(.sdata);
@@ -55493,6 +55506,7 @@ SECTIONS
         build/asm/main/data/sdata/D_00667D10.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667D20.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667D30.sdata.s.o(.sdata);
+        build/asm/main/data/sdata/D_00667D38.sdata.s.o(.sdata);
         build/asm/main/data/sdata/TempBufferRenderIndexList.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667D40.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667D44.sdata.s.o(.sdata);

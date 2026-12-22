@@ -7,6 +7,9 @@
 #include "../../../../src/pipe/p2/p2nodetypes.h"
 #include "../../../../src/pipe/p2/pipelineglobals.h"
 
+/* The file's RCS id, which the exe holds with these bytes */
+static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/world/pipe/p2/sky2/fastim3d.c#1 $";
+
 extern RxPipeline *RwIm3DSetRenderPipeline(RxPipeline *pipeline, RwPrimitiveType primType);
 extern RwBool func_0038DBC8(void);
 void func_0038DD38(void);
@@ -186,3 +189,15 @@ RwBool func_0038DE60(RxPipelineNode *node, const RxPipelineNodeParam *params)
 
     return TRUE;
 }
+
+static RwChar _PS2Im3DFastTransform_csl[] = "PS2Im3DFastTransform.csl";
+
+/* the PS2Im3DFastTransform node definition (name unknown) */
+RxNodeDefinition D_006012E0 = {
+    _PS2Im3DFastTransform_csl,
+    { func_0038DE60, NULL, NULL, NULL, NULL, NULL, NULL },
+    { 0, NULL, NULL, 0, NULL },
+    0,
+    rxNODEDEFCONST,
+    0
+};

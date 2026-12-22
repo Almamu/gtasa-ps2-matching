@@ -15,3 +15,4 @@ matched:
 - func_00333080
 constants:
   ChunkIsComplex+0x10: 0x0064E140
+  rcsid: 0x0064E0F0

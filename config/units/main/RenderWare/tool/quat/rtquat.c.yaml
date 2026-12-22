@@ -14,6 +14,7 @@ constants:
   RtQuatQueryRotate+0xc8: 0x0066340C
   RtQuatRotate+0x48: 0x0064FEC8
   RtQuatRotate+0x4c: 0x00663408
+  rcsid: 0x0064FE88
 shared:
   RtQuatQueryRotate+0x8c: 0x006632C4
   RtQuatQueryRotate+0xc4: 0x006632C0

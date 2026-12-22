@@ -11,8 +11,9 @@ typedef struct ADCPluginData
     RwUInt32 count;
 } ADCPluginData;
 
-extern RwInt32 D_00668060;
-extern RwInt32 D_00668064;
+/* the geometry and world sector plugin offsets */
+RwInt32 D_00668060 = 0;
+RwInt32 D_00668064 = 0;
 
 static inline ADCPluginData *GetADCPluginData(void *object, RwInt32 offset)
 {

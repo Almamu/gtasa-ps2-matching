@@ -7,3 +7,4 @@ matched:
 - _rwFileSystemOpen
 constants:
   rwfexist: 0x003333B8
+  rwfexist+0xc: 0x00667900

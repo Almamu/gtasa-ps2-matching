@@ -1,7 +1,5 @@
 #include <rwplcore.h>
 
-extern const char fileReadMode[];
-
 extern void *fopen(const char *name, const char *mode);
 extern int fclose(void *file);
 extern size_t fread(void *buffer, size_t size, size_t count, void *file);
@@ -20,7 +18,7 @@ RwFileFunctions *RwOsGetFileInterface(void)
 
 static RwBool rwfexist(const char *name)
 {
-    void *handle = RWSRCGLOBAL(fileFuncs).rwfopen(name, fileReadMode);
+    void *handle = RWSRCGLOBAL(fileFuncs).rwfopen(name, "rb");
     RwBool fileExists = handle != NULL;
 
     if (handle)

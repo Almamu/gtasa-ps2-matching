@@ -6,6 +6,8 @@ matched:
 - _getRef0
 - _motionComp0
 constants:
+  _ri0: 0x0089CD60
+  _rix: 0x0089CD40
   invalidBackwardMotionType: 0x0089D368
   invalidFieldMotionType: 0x0089D348
   invalidFrameMotionType: 0x0089D328

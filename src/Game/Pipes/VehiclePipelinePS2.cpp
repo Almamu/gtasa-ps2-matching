@@ -27,10 +27,16 @@ PS2MaterialCluster D_00864650;
 PS2MaterialCluster D_00864660;
 PS2MaterialCluster D_00864670;
 extern const RwUInt32 vu_005DA980[];
-extern const RwUInt32 *D_00627320[];
+extern const RwUInt32 vu_005DA950[];
+// the material pipeline's VU program table (32 slots, the first 16 the default program to begin with), in main's
+// .data: CreateVehicleMaterialPipeline sets the programs it draws with
+const RwUInt32 *D_00627320[32] = {
+    vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950,
+    vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950
+};
 // the VU programs' tables and their counts, in main's small data (0x66A5F0, 0x66A5E8)
-extern const RwUInt32 D_0066A5F0[];
-extern const RwUInt32 D_0066A5E8[];
+extern RwUInt32 D_0066A5F0[];
+extern RwUInt32 D_0066A5E8[];
 
 static const RwUInt32 VEHICLE_MATERIAL_PIPELINE_ID = 0x53F20085;
 static const RwUInt32 PS2_MATERIAL_PIPELINE_DEFINITION = 1;
@@ -139,6 +145,10 @@ const RwUInt32 *D_006273F0[32] = {
     vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950,
     vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950
 };
+
+// each table and its number of slots, as the pipeline definitions take them (main's small data)
+RwUInt32 D_0066A5E8[2] = { (RwUInt32)D_006273F0, 32 };
+RwUInt32 D_0066A5F0[2] = { (RwUInt32)D_00627320, 32 };
 
 static const RwUInt32 VEHICLE_ENV_MAP_MATERIAL_ID = 0x53F20087;
 static const RwUInt32 VEHICLE_SPECULAR_MATERIAL_ID = 0x53F2008B;

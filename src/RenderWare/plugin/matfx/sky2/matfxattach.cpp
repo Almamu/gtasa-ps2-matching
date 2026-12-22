@@ -1,7 +1,11 @@
 #include "matfxdata.h"
+#include "../../../src/plcore/bamemory.h"
 
-extern RwInt32 MatFXAtomicDataOffset;
-extern RwInt32 MatFXWorldSectorDataOffset;
+RwMatFXInfo MatFXInfo = { { 0, 0 }, NULL };
+
+RwInt32 MatFXMaterialDataOffset = 0;
+RwInt32 MatFXAtomicDataOffset = 0;
+RwInt32 MatFXWorldSectorDataOffset = 0;
 extern RpWorldSector *RpMatFXWorldSectorEnableEffects(RpWorldSector *);
 extern "C" RwStream *func_00332F40(RwStream *stream,const RwInt32 *data,RwUInt32 numBytes);
 extern "C" RwInt32 RpWorldSectorRegisterPlugin(RwInt32 size,RwUInt32 pluginID,RwPluginObjectConstructor ctor,
@@ -9,9 +13,9 @@ extern "C" RwInt32 RpWorldSectorRegisterPlugin(RwInt32 size,RwUInt32 pluginID,Rw
 extern "C" RwInt32 RpWorldSectorRegisterPluginStream(RwUInt32 pluginID,RwPluginDataChunkReadCallBack read,
     RwPluginDataChunkWriteCallBack write,RwPluginDataChunkGetSizeCallBack size);
 
-extern RwFreeList _rpMatFXMaterialDataFreeList;
-extern RwInt32 _rpMatFXMaterialDataFreeListBlockSize;
-extern RwInt32 _rpMatFXMaterialDataFreeListPreallocBlocks;
+RwInt32 _rpMatFXMaterialDataFreeListBlockSize = 128;
+RwInt32 _rpMatFXMaterialDataFreeListPreallocBlocks = 1;
+RwFreeList _rpMatFXMaterialDataFreeList;
 extern "C" RwBool _rpMatFXPipelinesCreate(void);
 extern "C" RwBool _rpMatFXPipelinesDestroy(void);
 

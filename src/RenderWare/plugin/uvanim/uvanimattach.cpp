@@ -7,7 +7,11 @@
 #include "uvanimkey.h"
 #include "uvanimprivate.h"
 
-extern RwModuleInfo rpUVAnimModule;
+RwModuleInfo rpUVAnimModule = { 0, 0 };
+RwInt32 _rpUVAnimCustomDataFreeListBlockSize = 128;
+RwInt32 _rpUVAnimCustomDataFreeListPreallocBlocks = 1;
+RwFreeList *_rpUVAnimCustomDataFreeList;
+RpUVAnimMaterialGlobalVars RpUVAnimMaterialGlobals;
 
 typedef enum RpUVAnimKeyFrameType
 {
@@ -40,6 +44,13 @@ extern RpMaterial *RpMatFXMaterialSetUVTransformMatrices(RpMaterial *material, R
                                                          RwMatrix *dualTransform);
 
 extern "C" const RwV3d D_00652150; /* the z axis the rotation is about (name unknown) */
+extern "C" const RwV3d rpUVAnimZAxis;
+
+/* (param.c's copies of the axis and the pivots, as the exe has them ahead of this file's) */
+const RwV3d rpUVAnimZAxis = { 0.0f, 0.0f, 1.0f };
+const RwV3d rpUVAnimPivot = { -0.5f, -0.5f, 0.0f };
+const RwV3d rpUVAnimInvPivot = { 0.5f, 0.5f, 0.0f };
+const RwV3d D_00652150 = { 0.0f, 0.0f, 1.0f };
 
 #define RwStreamWriteInt32 func_00332F40
 #define RwStreamWriteChunkHeader(stream, type, size) func_00332E50(stream, type, size, 0x36003, 0xFFFF)
@@ -565,3 +576,70 @@ RwBool RpUVAnimPluginAttach(void)
 
     return success >= 0 && RpUVAnimMaterialGlobals.engineOffset >= 0;
 }
+
+extern "C" {
+extern RtAnimAnimation *RtAnimAnimationStreamRead(RwStream *stream);
+extern RwBool RtAnimAnimationStreamWrite(const RtAnimAnimation *animation, RwStream *stream);
+extern RwUInt32 RtAnimAnimationStreamGetSize(const RtAnimAnimation *animation);
+extern void RpUVAnimLinearKeyFrameBlend(void *pVoidOut, void *pVoidIn1, void *pVoidIn2, RwReal fAlpha);
+extern void RpUVAnimLinearKeyFrameInterpolate(void *pVoidOut, void *pVoidIn1, void *pVoidIn2, RwReal time,
+                                              void *customData);
+extern void RpUVAnimLinearKeyFrameAdd(void *pVoidOut, void *pVoidIn1, void *pVoidIn2);
+extern void RpUVAnimLinearKeyFrameMulRecip(void *pVoidFrame, void *pVoidStart);
+extern void RpUVAnimParamKeyFrameBlend(void *pVoidOut, void *pVoidIn1, void *pVoidIn2, RwReal fAlpha);
+extern void RpUVAnimParamKeyFrameInterpolate(void *pVoidOut, void *pVoidIn1, void *pVoidIn2, RwReal time,
+                                             void *customData);
+extern void RpUVAnimParamKeyFrameAdd(void *pVoidOut, void *pVoidIn1, void *pVoidIn2);
+extern void RpUVAnimParamKeyFrameMulRecip(void *pVoidFrame, void *pVoidStart);
+extern RwInt32 RpUVAnimKeyFrameStreamGetSize(const RtAnimAnimation *animation);
+extern RwBool RpUVAnimKeyFrameStreamWrite(const RtAnimAnimation *animation, RwStream *stream);
+extern RtAnimAnimation *RpUVAnimKeyFrameStreamRead(RwStream *stream, RtAnimAnimation *animation);
+}
+
+/* the UV animation dictionaries' schema: their entries are the animations */
+RtDictSchema _rpUVAnimDictSchema = {
+    "UVAnim",
+    0x2B, /* rwID_UVANIMDICT */
+    0x1B, /* rwID_ANIMANIMATION */
+    0x36000, /* the compatibility version: RenderWare 3.6's */
+    NULL,
+    NULL,
+    (RtDictEntryAddRefCallBack *)RpUVAnimAddRef,
+    (RtDictEntryDestroyCallBack *)RpUVAnimDestroy,
+    (RtDictEntryGetNameCallBack *)RpUVAnimGetName,
+    (RtDictEntryStreamGetSizeCallBack *)RtAnimAnimationStreamGetSize,
+    (RtDictEntryStreamReadCallBack *)RtAnimAnimationStreamRead,
+    NULL,
+    (RtDictEntryStreamWriteCallBack *)RtAnimAnimationStreamWrite
+};
+
+/* the two keyframe schemes, by their IDs (rpUVANIMLINEARKEYFRAMES, rpUVANIMPARAMKEYFRAMES) */
+RtAnimInterpolatorInfo _rpUVAnimLinearInterpolatorInfo = {
+    0x1C0, /* rpUVANIMLINEARKEYFRAMES's type ID */
+    32, /* the interpolated keyframe's size */
+    32, /* the animation keyframe's size */
+    RpUVAnimLinearKeyFrameApply,
+    RpUVAnimLinearKeyFrameBlend,
+    RpUVAnimLinearKeyFrameInterpolate,
+    RpUVAnimLinearKeyFrameAdd,
+    RpUVAnimLinearKeyFrameMulRecip,
+    RpUVAnimKeyFrameStreamRead,
+    RpUVAnimKeyFrameStreamWrite,
+    RpUVAnimKeyFrameStreamGetSize,
+    sizeof(_rpUVAnimCustomData)
+};
+
+RtAnimInterpolatorInfo _rpUVAnimParamInterpolatorInfo = {
+    0x1C1, /* rpUVANIMPARAMKEYFRAMES's type ID */
+    32, /* the interpolated keyframe's size */
+    32, /* the animation keyframe's size */
+    RpUVAnimParamKeyFrameApply,
+    RpUVAnimParamKeyFrameBlend,
+    RpUVAnimParamKeyFrameInterpolate,
+    RpUVAnimParamKeyFrameAdd,
+    RpUVAnimParamKeyFrameMulRecip,
+    RpUVAnimKeyFrameStreamRead,
+    RpUVAnimKeyFrameStreamWrite,
+    RpUVAnimKeyFrameStreamGetSize,
+    sizeof(_rpUVAnimCustomData)
+};

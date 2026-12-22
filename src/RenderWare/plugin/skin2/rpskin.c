@@ -3,6 +3,7 @@
 #include "skin.h"
 #include "bsplit.h"
 
+#include "../../src/plcore/bamemory.h"
 #include "../../src/plcore/batkreg.h"
 
 /* The PS2 build of rpskin.c, at -O3 -funroll-loops (as bsplit.c and the PS2 code are): the static helpers are
@@ -20,9 +21,10 @@
     }                    \
     MACRO_STOP
 
-extern RwInt32 D_00667B34;
-extern RwInt32 D_00667B38;
-extern RwFreeList D_0082A900;
+/* the skin free list's creation parameters (RpSkinSetFreeListCreateParams) and the free list */
+RwInt32 D_00667B34 = 20;
+RwInt32 D_00667B38 = 1;
+RwFreeList D_0082A900;
 
 extern RwInt32 RpAtomicGetPluginOffset(RwUInt32 pluginID);
 extern RwInt32 RpAtomicSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack callback);

@@ -6,6 +6,8 @@ matched:
 - ADCWorldSectorConvert
 - ADCWorldSectorConvertStrips
 - ADCWorldSectorGetFlags
+- D_00668060
+- D_00668064
 - RpADCPluginAttach
 - func_0048CC40
 - func_0048CD48

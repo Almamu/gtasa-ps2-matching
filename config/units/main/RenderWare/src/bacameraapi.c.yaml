@@ -37,6 +37,7 @@ constants:
   RwCameraCreate+0xcc: 0x00663230
   RwCameraCreate+0xd4: 0x00663234
   RwCameraSetProjection+0xd8: 0x0064E260
+  rcsid: 0x0064E220
 shared:
   RwCameraClone+0xec: 0x0066322C
   RwCameraCreate+0x80: 0x00663228

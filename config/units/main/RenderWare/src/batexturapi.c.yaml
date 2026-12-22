@@ -64,3 +64,5 @@ constants:
   RwTextureRead+0xa4: 0x006679A0
   TextureDefaultMipmapRead+0x688: 0x00667998
   TextureImageReadAndSize: 0x00344818
+  rcsid: 0x0064E338
+  textureMipmapSuffixDigits: 0x0064E378

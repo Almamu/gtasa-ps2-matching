@@ -4,6 +4,9 @@
 
 #include "../../plcore/baerr.h"
 
+/* The file's RCS id, which the exe holds with these bytes */
+static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/pipe/p2/p2heap.c#1 $";
+
 /* The PS2 build of RenderWare's p2heap.c: the heap's internals, built with -funroll-loops (RxHeapCreate and the other
    API functions are in p2heapapi.c) */
 

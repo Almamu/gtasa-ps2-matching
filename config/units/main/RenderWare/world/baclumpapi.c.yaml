@@ -66,6 +66,7 @@ matched:
 - _rpClumpClose
 - _rpClumpFreeList
 - _rpClumpFreeListBlockSize
+- _rpClumpFreeListPreallocBlocks
 - _rpClumpLightExtOffset
 - _rpClumpOpen
 - _rpClumpRegisterExtensions
@@ -93,3 +94,4 @@ constants:
   DestroyClumpCamera: 0x0037A148
   DestroyClumpLight: 0x0037A108
   GeometryListStreamRead: 0x00377148
+  clumpModule: 0x0066C390

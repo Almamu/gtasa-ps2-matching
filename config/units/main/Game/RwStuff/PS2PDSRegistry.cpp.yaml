@@ -2,6 +2,8 @@ src: src/Game/RwStuff/PS2PDSRegistry.cpp
 compiler: ee-gcc2.95.3-136
 flags: -O2 -funroll-loops -freduce-all-givs
 matched:
+- D_00667D20
+- D_00667D30
 - FindPS2PipelineRegistration
 - GetPS2Pipeline
 - RegisterPS2Pipeline

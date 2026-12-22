@@ -1,7 +1,17 @@
 src: src/RenderWare/world/baworobjapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables
+flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables -fno-common
 matched:
+- D_00667BA0
+- D_00667BA4
+- D_00667BA8
+- D_00667BAC
+- D_00667BB0
+- D_00667BB4
+- D_00667BB8
+- D_00667BBC
+- D_0082A9F0
+- D_0082AA18
 - RpAtomicForAllWorldSectors
 - RpAtomicGetWorld
 - RpClumpGetWorld
@@ -63,6 +73,7 @@ constants:
   sizeGeometryNative: 0x0038C7C8
   sizeSectorMesh: 0x0038C8F8
   sizeWorldSectorNative: 0x0038C838
+  worldObjModule: 0x0066C3D8
   writeGeometryMesh: 0x0038C6E0
   writeGeometryNative: 0x0038C778
   writeSectorMesh: 0x0038C858

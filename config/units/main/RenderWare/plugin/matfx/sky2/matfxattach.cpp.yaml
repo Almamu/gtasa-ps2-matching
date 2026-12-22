@@ -1,10 +1,17 @@
 src: src/RenderWare/plugin/matfx/sky2/matfxattach.cpp
 compiler: ee-gcc2.95.3-136
-flags: -O3
+flags: -O3 -fno-common
 matched:
+- MatFXAtomicDataOffset
+- MatFXInfo
 - MatFXMaterialCopy__FPvPCvii
+- MatFXMaterialDataOffset
+- MatFXWorldSectorDataOffset
 - RpMatFXMaterialSetEffects__FP10RpMaterial20RpMatFXMaterialFlags
 - RpMatFXPluginAttach__Fv
+- _rpMatFXMaterialDataFreeList
+- _rpMatFXMaterialDataFreeListBlockSize
+- _rpMatFXMaterialDataFreeListPreallocBlocks
 constants:
   MatFXAtomicConstructor__FPvii: 0x0039ACB8
   MatFXAtomicCopy__FPvPCvii: 0x0039ACE8

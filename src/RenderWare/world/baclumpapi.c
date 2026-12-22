@@ -32,7 +32,7 @@ RwUInt32 lastSeenRightsPluginId;
 RwUInt32 lastSeenExtraData;
 
 extern RxPipeline *RxPipelineExecute(RxPipeline *pipeline, void *data, RwBool heapReset);
-extern RwModuleInfo D_0066C390;
+static RwModuleInfo clumpModule;
 extern RpWorld *RpAtomicGetWorld(const RpAtomic *atomic);
 extern const RwPluginRegistry *_rwPluginRegistryDeInitObject(const RwPluginRegistry *registry, void *object);
 RwFreeList _rpAtomicFreeList, _rpClumpFreeList;
@@ -65,7 +65,7 @@ struct RpClumpLightExt
     RwLLLink inClumpLink;
 };
 
-#define RWCLUMPGLOBAL(var) (RWPLUGINOFFSET(rpClumpGlobals, RwEngineInstance, D_0066C390.globalsOffset)->var)
+#define RWCLUMPGLOBAL(var) (RWPLUGINOFFSET(rpClumpGlobals, RwEngineInstance, clumpModule.globalsOffset)->var)
 
 #define RPCLUMPLIGHTEXTFROMLIGHT(light) ((RpClumpLightExt *)((RwUInt8 *)(light) + _rpClumpLightExtOffset))
 #define RPLIGHTFROMCLUMPLIGHTEXT(ext) ((RpLight *)((RwUInt8 *)(ext) - _rpClumpLightExtOffset))
@@ -1084,14 +1084,14 @@ void *_rpClumpClose(void *instance, RwInt32 offset, RwInt32 size)
     RWCLUMPGLOBAL(atomicFreeList) = NULL;
     RWCLUMPGLOBAL(clumpFreeList) = NULL;
 
-    D_0066C390.numInstances--;
+    clumpModule.numInstances--;
 
     return instance;
 }
 
 void *_rpClumpOpen(void *instance, RwInt32 offset, RwInt32 size)
 {
-    D_0066C390.globalsOffset = offset;
+    clumpModule.globalsOffset = offset;
 
     RWCLUMPGLOBAL(atomicFreeList) =
         RwFreeListCreateAndPreallocateSpace(atomicTKList.sizeOfStruct, _rpAtomicFreeListBlockSize, 16,
@@ -1105,7 +1105,7 @@ void *_rpClumpOpen(void *instance, RwInt32 offset, RwInt32 size)
                           rwMEMHINTDUR_GLOBAL | rwID_ATOMIC);
         if (RWCLUMPGLOBAL(clumpFreeList))
         {
-            D_0066C390.numInstances++;
+            clumpModule.numInstances++;
 
             return instance;
         }

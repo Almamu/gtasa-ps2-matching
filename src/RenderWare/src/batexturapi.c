@@ -5,10 +5,13 @@
 #include "plcore/batkreg.h"
 #include "plcore/bamemory.h"
 
+/* The file's RCS id, which the exe holds with these bytes */
+static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/batextur.c#2 $";
+
 enum { rwID_COREPLUGIN = 1, E_RW_READTEXMASK = 0x16, rwMEMHINTDUR_EVENT = 0x30000, rwMEMHINTDUR_GLOBAL = 0x40000,
        rwTEXTUREMAXMIPLEVELS = 16, rwID_TEXTUREMODULE = 0x408 };
 
-extern const RwChar textureMipmapSuffixDigits[];
+static const RwChar textureMipmapSuffixDigits[] = "0123456789abcdef";
 RwPluginRegistry textureTKList = { sizeof(RwTexture), sizeof(RwTexture), 0, 0, NULL, NULL };
 RwPluginRegistry texDictTKList = { sizeof(RwTexDictionary), sizeof(RwTexDictionary), 0, 0, NULL, NULL };
 RwTexDictionary *dummyTexDict = NULL;

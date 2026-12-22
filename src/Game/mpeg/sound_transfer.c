@@ -11,7 +11,9 @@ typedef struct SoundSifDma
     unsigned int mode;
 } SoundSifDma;
 
-extern SoundSifDma D_0089D900;
+/* TODO(#1464): libsdr's sdr_main.o has these as statics (sceSdTransToIOP's transData, sbuff and sceSd_gCd), which
+   gcc gives no symbol of their own in .bss: globals here, as reference_image.c's _sprtagdata */
+SoundSifDma D_0089D900 __attribute__((aligned(64)));
 
 unsigned int sceSifSetDma(SoundSifDma *transfer, int count);
 int sceSifDmaStat(unsigned int transfer);
@@ -41,9 +43,10 @@ int sceSdTransToIOP(void *source, unsigned int address, unsigned int size, unsig
     return 0;
 }
 
-extern sceSifClientData D_0089D980;
-extern sceSifEndFunc D_0089CC80;
-extern void *D_0089CC84;
+sceSifClientData D_0089D980 __attribute__((aligned(64)));
+static sceSifEndFunc sceSdEndFunc = 0;
+static void *sceSdEndGp = 0;
+static char __ps2_libinfo__[16] = "PsIIlibsdr  3000";
 int func_0053E588(const char *format, ...);
 
 static const char soundBindError[] = "sceSdRemoteInit() RPC bind error!\n";
@@ -71,18 +74,18 @@ int sceSdRemoteInit(void)
             break;
     }
 
-    D_0089CC80 = 0;
-    D_0089CC84 = 0;
+    sceSdEndFunc = 0;
+    sceSdEndGp = 0;
     FlushCache(0);
     return 0;
 }
 
 sceSifEndFunc sceSdCallBack(sceSifEndFunc callback)
 {
-    sceSifEndFunc previous = D_0089CC80;
+    sceSifEndFunc previous = sceSdEndFunc;
 
-    D_0089CC80 = callback;
-    D_0089CC84 = GetGp(); /* TODO(#945): Replace the SDK inline-assembly GP read. */
+    sceSdEndFunc = callback;
+    sceSdEndGp = GetGp(); /* TODO(#945): Replace the SDK inline-assembly GP read. */
     return previous;
 }
 
@@ -93,11 +96,12 @@ typedef struct SoundBatchEntry
     unsigned int value;
 } SoundBatchEntry;
 
-extern unsigned int D_0089D940[16];
+unsigned int D_0089D940[16] __attribute__((aligned(64)));
 
-extern unsigned int D_0089CC98, D_0089CC9C, D_0089CCA0;
-extern unsigned int D_0089CCA4, D_0089CCA8, D_0089CCAC;
-extern void *D_0089CCB0, *D_0089CCB4, *D_0089CCB8;
+/* the IOP's interrupt callbacks (libsdr's sdr_cb.o) */
+unsigned int _sce_sdr_transIntr0Hdr = 0, _sce_sdr_transIntr1Hdr = 0, _sce_sdr_spu2IntrHdr = 0;
+unsigned int _sce_sdr_transIntr0Arg = 0, _sce_sdr_transIntr1Arg = 0, _sce_sdr_spu2IntrArg = 0;
+void *_sce_sdr_transIntr0Gp = 0, *_sce_sdr_transIntr1Gp = 0, *_sce_sdr_spu2IntrGp = 0;
 
 /* TODO(#945): Replace the SDK inline-assembly GP reads and switches used by the RPC callbacks. */
 int sceSdRemote(int blocking, ...)
@@ -121,7 +125,7 @@ int sceSdRemote(int blocking, ...)
     if (!blocking)
     {
         mode = SIF_RPCM_NOWAIT;
-        completion = D_0089CC80;
+        completion = sceSdEndFunc;
     }
 
     previous = 0;
@@ -129,32 +133,32 @@ int sceSdRemote(int blocking, ...)
     {
         if (D_0089D940[1] == 0)
         {
-            previous = D_0089CC98;
-            D_0089CC98 = D_0089D940[2];
-            D_0089CCA4 = D_0089D940[3];
-            D_0089CCB0 = GetGp();
+            previous = _sce_sdr_transIntr0Hdr;
+            _sce_sdr_transIntr0Hdr = D_0089D940[2];
+            _sce_sdr_transIntr0Arg = D_0089D940[3];
+            _sce_sdr_transIntr0Gp = GetGp();
         }
         else
         {
-            previous = D_0089CC9C;
-            D_0089CC9C = D_0089D940[2];
-            D_0089CCA8 = D_0089D940[3];
-            D_0089CCB4 = GetGp();
+            previous = _sce_sdr_transIntr1Hdr;
+            _sce_sdr_transIntr1Hdr = D_0089D940[2];
+            _sce_sdr_transIntr1Arg = D_0089D940[3];
+            _sce_sdr_transIntr1Gp = GetGp();
         }
     }
     else if (command == rSdSetSpu2IntrHandler)
     {
-        previous = D_0089CCA0;
-        D_0089CCA0 = D_0089D940[1];
-        D_0089CCAC = D_0089D940[2];
-        D_0089CCB8 = GetGp();
+        previous = _sce_sdr_spu2IntrHdr;
+        _sce_sdr_spu2IntrHdr = D_0089D940[1];
+        _sce_sdr_spu2IntrArg = D_0089D940[2];
+        _sce_sdr_spu2IntrGp = GetGp();
     }
 
     result = 0;
     if (command == rSdSetEffectAttr || command == rSdSetEffectMode || command == rSdSetEffectModeParams)
     {
         if (completion)
-            callerGp = SetGp(D_0089CC84);
+            callerGp = SetGp(sceSdEndGp);
         sceSifCallRpc(&D_0089D980, command | D_0089D940[1], mode,
                       (void *)D_0089D940[2], 64, D_0089D940, 64, completion, (void *)D_0089D940[0]);
         if (completion)
@@ -164,7 +168,7 @@ int sceSdRemote(int blocking, ...)
     else if (command == rSdGetEffectAttr)
     {
         if (completion)
-            callerGp = SetGp(D_0089CC84);
+            callerGp = SetGp(sceSdEndGp);
         sceSifCallRpc(&D_0089D980, command | D_0089D940[1], mode,
                       D_0089D940, 64, (void *)D_0089D940[2], 64, completion, (void *)D_0089D940[2]);
         if (completion)
@@ -188,7 +192,7 @@ int sceSdRemote(int blocking, ...)
             replySize = sizeof(result);
         }
         if (completion)
-            callerGp = SetGp(D_0089CC84);
+            callerGp = SetGp(sceSdEndGp);
         sceSifCallRpc(&D_0089D980, command, mode, (void *)D_0089D940[1],
                       sizeof(*batch) * (D_0089D940[2] + 1), reply, replySize, completion, D_0089D940);
         if (completion)
@@ -199,7 +203,7 @@ int sceSdRemote(int blocking, ...)
     else if (command >= rSdUserCommandMin && command <= rSdUserCommandMax)
     {
         if (completion)
-            callerGp = SetGp(D_0089CC84);
+            callerGp = SetGp(sceSdEndGp);
         sceSifCallRpc(&D_0089D980, command, mode, (void *)D_0089D940[1], D_0089D940[2],
                       D_0089D940, 16, completion, D_0089D940);
         if (completion)
@@ -209,7 +213,7 @@ int sceSdRemote(int blocking, ...)
     else
     {
         if (completion)
-            callerGp = SetGp(D_0089CC84);
+            callerGp = SetGp(sceSdEndGp);
         sceSifCallRpc(&D_0089D980, command, mode, D_0089D940, 64,
                       D_0089D940, 16, completion, D_0089D940);
         if (completion)

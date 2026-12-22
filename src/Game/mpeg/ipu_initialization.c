@@ -1,6 +1,7 @@
 #include <libipu.h>
 
 void setD4ControlForIpuInit(int enabled);
+static char __ps2_libinfo__[16] = "PsIIlibipu  3000";
 static const union
 {
     unsigned char bytes[80];

@@ -266,7 +266,6 @@ extern "C" int sceMpegIsEnd(MpegDecoder *);
 extern "C" int sceMpegGetPicture(MpegDecoder *, void *, int);
 extern "C" int sceMpegReset(MpegDecoder *);
 extern "C" void ErrMessage(const char *);
-extern const char D_0089D260[];
 extern "C" void setImageTag(unsigned int *, unsigned char *, int, int, int);
 
 extern "C" int decBs0(VideoDecoder *decoder)
@@ -289,7 +288,7 @@ extern "C" int decBs0(VideoDecoder *decoder)
             switchThread();
 
         if (sceMpegGetPicture(mpeg, frame->pixels, maximumMacroblocks) < 0)
-            ErrMessage(D_0089D260);
+            ErrMessage("sceMpegGetPicture() decode error");
 
         if (mpeg->frameCount == 0)
         {

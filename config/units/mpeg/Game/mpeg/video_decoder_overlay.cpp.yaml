@@ -22,6 +22,7 @@ matched:
 constants:
   cpy2area__FPUciPUciPCUciPCUci: 0x0089C820
   decBs0+0x4c: 0x0089D240
+  decBs0+0xa4: 0x0089D260
 shared:
   mpegError+0x10: 0x00668E94
   videoDecFlush+0x14: 0x00668E90

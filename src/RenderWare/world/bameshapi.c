@@ -20,7 +20,7 @@ enum
 };
 
 /* RenderWare mesh module state at 0x0066C3C0. */
-extern RwModuleInfo D_0066C3C0;
+RwModuleInfo D_0066C3C0;
 
 /* The Sky primitive lookup uses the reverse table at offset 0x27 (0x003943F0). */
 typedef struct rpMeshGlobals
@@ -100,7 +100,7 @@ typedef struct RpBuildMesh
 } RpBuildMesh;
 
 /* The build-mesh free list is managed by the mesh module. */
-extern RwFreeList *D_00667B88;
+RwFreeList *D_00667B88 = NULL;
 
 static inline void MeshFreeListsDestroy(void)
 {

@@ -491,6 +491,7 @@ SECTIONS
         build/asm/mpeg/text/func_0089CC40.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089CC80.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089CC84.rodata.s.o(.rodata);
+        build/asm/mpeg/data/data/D_0089CC88.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089CC98.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089CC9C.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089CCA0.rodata.s.o(.rodata);
@@ -500,6 +501,8 @@ SECTIONS
         build/asm/mpeg/data/data/D_0089CCB0.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089CCB4.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089CCB8.rodata.s.o(.rodata);
+        build/asm/mpeg/data/data/D_0089CCBC.rodata.s.o(.rodata);
+        build/asm/mpeg/data/data/D_0089CCC0.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089CCD0.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089CD20.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089CD40.rodata.s.o(.rodata);
@@ -526,6 +529,7 @@ SECTIONS
         build/asm/mpeg/data/data/D_0089D220.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089D240.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089D260.rodata.s.o(.rodata);
+        build/asm/mpeg/data/data/D_0089D284.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089D300.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089D328.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089D348.rodata.s.o(.rodata);

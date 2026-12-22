@@ -22,6 +22,7 @@ matched:
 - _rpLightClose
 - _rpLightFreeList
 - _rpLightFreeListBlockSize
+- _rpLightFreeListPreallocBlocks
 - _rpLightOpen
 - lightModule
 - lightTKList
