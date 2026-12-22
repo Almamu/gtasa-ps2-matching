@@ -36,6 +36,7 @@ matched:
 - D_00829DA0
 - SkyDMARemoveHandlers
 - _rwDMADmaClose
+- _rwDMAHook
 - _rwDMAMinVsyncCntSet
 - _rwDMAPreAlloc
 - _rwDMAReqFlip
@@ -47,6 +48,7 @@ matched:
 - func_0034DD70
 - func_0034DF88
 - func_0034E100
+- func_0034E468
 - func_0034E968
 - func_0034EE20
 - func_0034EF80

@@ -897,9 +897,9 @@ void _rwDMAReqFlip(void *buffers, RwUInt8 frame)
  * The D_0066C274 arm's start is a variable of its own: local to the arm's block, local-alloc ties it to the aligned
  * cursor it's taken from and keeps it in $v1 (0x0034E824-0x0034E864), where the function's start, a global pseudo,
  * conflicted with the 0x102 type's constant there and took $t2 from the PRE register.
- * Not matched yet (#1313): 321 instructions to the game's 320, 291 in place. The arms compute count << 4 themselves
- * and copy it to the PRE register for their later uses as the game does (see the final test). Left: the final test's
- * form (the game's `sll` in the free arm's delay slot, 0x0034E900, is the final test's). */
+ * The arms compute count << 4 themselves and copy it to the PRE register for their later uses as the game does (see
+ * the final test). The free arm sets D_0066C290 before D_0066C2D0: of two stores of one value the last, where it
+ * dies, issues first (0x0034E924). */
 RwBool func_0034E468(RwUInt32 count)
 {
     RwUInt32 free;
@@ -984,16 +984,17 @@ RwBool func_0034E468(RwUInt32 count)
             D_0066C2C4 = (RwUInt8 *)(free + (count << 4));
             D_0066C270 = D_0066C28C;
             D_0066C2DC = 0x102;
-            D_0066C2D0 = (RwUInt128 *)free;
             D_0066C290 = (RwUInt128 *)free;
+            D_0066C2D0 = (RwUInt128 *)free;
             return TRUE;
         }
     }
-    // TODO(#1520): the game computes (count << 4) + 0x130 here (0x0034E930). Written so, count << 4 is anticipated on
-    // every path from the 0x102 test, and gcse's PRE inserts it at the end of the test's block and of the arm's
-    // compare (`PRE/HOIST: end of bb 2` in the -dG dump), so the D_0066C274 arm reuses it instead of computing it
-    // itself and copying it to $t2 as the game does (0x0034E604); this form keeps the expression off that path.
-    if (D_0066C2B0 < ((count + 0x13) << 4))
+    /* The game computes (count << 4) + 0x130 here (0x0034E930), but not as the arms' count << 4: written so, the
+     * expression is anticipated on every path from the 0x102 test and gcse's PRE inserts it at the end of the test's
+     * block, so the D_0066C274 arm reuses it instead of computing it itself and copying it to $t2 as the game does
+     * (0x0034E604). A sum of its own keeps it from gcse, and combine folds its three insns into the shift and one
+     * add (simplify_shift_const's (ashift (plus x c) n), split back into two). The exact constants are inferred. */
+    if (D_0066C2B0 < ((count + 0x14) << 4) - 0x10)
         return FALSE;
     func_0034DD70();
     return func_0034E468(count - 1);
@@ -1259,15 +1260,17 @@ void _rwDMAUnhook(void)
 /* Starts the control entries at the start of a DMA buffer, its packets after the first control block, with the
  * space up to the end given (name and statement boundaries inferred: the statement macro's loop notes keep gcc's
  * scheduler from moving its stores among the hook's others, as the game has them, 0x0034F7C8-0x0034F7EC). */
-#define _rwDMAOpenBuffer(_buf, _end)                                                                                       MACRO_START                                                                                                            {                                                                                                                          rwDMABufCtrlPtr = (RwUInt32 *)(_buf);                                                                                  D_0066C270 = NULL;                                                                                                     D_0066C2C8 = (RwUInt32 *)(_buf) + 30;                                                                                  D_0066C2C4 = (RwUInt8 *)((_buf) + 8);                                                                                  D_0066C2B8 = (RwUInt32)(_end);                                                                                         D_0066C2C0 = (RwUInt32)(_end);                                                                                         D_0066C274 = NULL;                                                                                                     D_0066C2D0 = NULL;                                                                                                 }                                                                                                                      MACRO_STOP
+#define _rwDMAOpenBuffer(_buf, _end)                                                                                       MACRO_START                                                                                                            {                                                                                                                          rwDMABufCtrlPtr = (RwUInt32 *)(_buf);                                                                                  D_0066C270 = NULL;                                                                                                     D_0066C2C8 = (RwUInt32 *)(_buf) + 30;                                                                                  D_0066C2C4 = (RwUInt8 *)((_buf) + 8);                                                                                  D_0066C2C0 = (RwUInt32)(_end);                                                                                         D_0066C2B8 = (RwUInt32)(_end);                                                                                         D_0066C274 = NULL;                                                                                                 }                                                                                                                      MACRO_STOP
 
 /* Sets the DMA buffers up in rwDMAbuf (the driver's own 1MB, unless _rwDMAPreAlloc gave a size or a buffer): the VIF
    gate's 0x800 bytes, then the two packet buffers sharing what the PU references leave (0x0034F6F0, named as
-   _rwDMAUnhook's counterpart). Not matched yet (#1313): 186 of 188 instructions in place. The buffer's cursors are
-   set by a statement macro (its loop notes are scheduling barriers: without them gcc moves the cursors' sums and the
-   gate's address up among the stores, 0x0034F7C8-0x0034F7F0), and the gate's address is read into a local ahead of
-   the two zeroed counters (0x0034F7F0). Left: the clearing value's pcpyld, which the game issues between the
-   counters' stores (0x0034F7FC) and gcc after both. */
+   _rwDMAUnhook's counterpart). The buffer's cursors are set by a statement macro (its loop notes are scheduling
+   barriers: without them gcc moves the cursors' sums and the gate's address up among the stores,
+   0x0034F7C8-0x0034F7F0), and the gate's address is read into a local ahead of the two zeroed counters (0x0034F7F0).
+   The open packet's start is cleared after the macro, with the other packet state, not inside it: the macro's end
+   note then makes that store the barrier, so the gate's load and the clearing value's zero issue together after it
+   and the pcpyld falls between the counters' stores (0x0034F7FC). The macro sets the end's D_0066C2C0 before its
+   D_0066C2B8: of two stores of one value the last, where it dies, issues first (0x0034F7E0). */
 RwBool _rwDMAHook(void)
 {
     RwUInt32 bufSize;
@@ -1308,6 +1311,7 @@ RwBool _rwDMAHook(void)
     D_0066C2F4 = (void **)((RwUInt32)rwDMADmaBufs[1] + half);
     D_0066C2FA = 0;
     _rwDMAOpenBuffer(buf, rwDMADmaBufs[1]);
+    D_0066C2D0 = NULL;
     gate = rwDMAVIFGate;
     D_0066C2D8 = 0;
     D_0066C2DC = 0;

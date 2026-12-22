@@ -62,19 +62,20 @@ u_long D_00667A58 = 0;
 u_long skyTest_1 = 0;
 RwInt32 D_00667A78 = 7;
 
-/* Near-miss (30 lines differ). The packet cases and the mipmap count return FALSE after their `if (ok) { ... break; }`,
- * so each of those return blocks follows a barrier: jump2's cross-jumping (jump.c's find_cross_jump, minimum 2) can
- * then fold them into another copy but never fold another copy into them, and the device test's return, after its
- * conditional jump, is the one kept in place (0x00350D44, a bnez over it with an empty slot) with the others sent
- * there. With `if (!ok) return FALSE;` everywhere every copy is a jump-around and gcc keeps the last. As in SkyRenderStateSet the quadword and the tag are the function's (the game has them
- * in $a2 and $a0 in every case) and the register numbers are written into the packets as constants (each in a
- * register of its own, 0x00350D5C, 0x00350E2C, 0x00350E88); the dither value is set before its shadow (0x00350D84).
+/* The packet cases and the mipmap count return FALSE after their `if (ok) { ... break; }`, so each of those return
+ * blocks follows a barrier: jump2's cross-jumping (jump.c's find_cross_jump, minimum 2) can then fold them into
+ * another copy but never fold another copy into them, and the device test's return, after its conditional jump, is the
+ * one kept in place (0x00350D44, a bnez over it with an empty slot) with the others sent there. With
+ * `if (!ok) return FALSE;` everywhere every copy is a jump-around and gcc keeps the last. As in SkyRenderStateSet the
+ * quadword and the tag are the function's (the game has them in $a2 and $a0 in every case) and the register numbers
+ * are written into the packets as constants (each in a register of its own, 0x00350D5C, 0x00350E2C, 0x00350E88); the
+ * dither value is set before its shadow (0x00350D84).
  * The GIF tag's register number (A+D) goes through tmp1, as SKYSENDREGISTER's does: assigned in three places it is
  * a global pseudo, so the packet pointer, coloured first by local-alloc, doesn't avoid its register and both take
- * $v0 (0x00350D5C-0x00350D70). Left: in the alpha cases the packet pointer (36000) is still coloured after the shadow
- * value's chain (64000) and takes $v1 ($v0 in the game, 0x00350E14), so the three GIF cases' last ADD_TO_PKT isn't
- * cross-jumped into one tail (0x00350EA8); writing the shadow between two statement macros orders it right but puts
- * its store ahead of the register number. */
+ * $v0 (0x00350D5C-0x00350D70). The cases' packets are written in plain code, not in a statement macro: the macro's
+ * loop depth raises the weight of the shadow values' references, and in the alpha cases local-alloc then coloured
+ * them before the packet pointer (ALPHA_1's chain 64000 to the pointer's 36000), which lost its $v0 (0x00350E14,
+ * 0x00350E74), so the three GIF cases' last ADD_TO_PKT wasn't cross-jumped into one tail (0x00350EA8). */
 RwBool SetSkyRenderState(RwInt32 state, void *value)
 {
     RwUInt128 ltmp;
@@ -88,65 +89,53 @@ RwBool SetSkyRenderState(RwInt32 state, void *value)
             return FALSE;
         if (func_0034E968(0x80000000, 2))
         {
-            MACRO_START
+            tmp = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);
+            tmp1 = SCE_GIF_PACKED_AD;
+            MAKE128(ltmp, tmp1, tmp);
+            ADD_TO_PKT(ltmp);
+            if (!value)
             {
-                tmp = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);
-                tmp1 = SCE_GIF_PACKED_AD;
-                MAKE128(ltmp, tmp1, tmp);
-                ADD_TO_PKT(ltmp);
-                if (!value)
-                {
-                    tmp = 0;
-                    D_0066C334 = 0;
-                }
-                else if ((RwUInt32)value == 0x55555555)
-                {
-                    tmp = 0x1212303012123030L;
-                    D_0066C334 = (RwUInt32)value;
-                }
-                else
-                {
-                    tmp = 0x6071243571603524L;
-                    D_0066C334 = 1;
-                }
-                MAKE128(ltmp, SCE_GS_DIMX, tmp);
-                ADD_TO_PKT(ltmp);
+                tmp = 0;
+                D_0066C334 = 0;
             }
-            MACRO_STOP;
+            else if ((RwUInt32)value == 0x55555555)
+            {
+                tmp = 0x1212303012123030L;
+                D_0066C334 = (RwUInt32)value;
+            }
+            else
+            {
+                tmp = 0x6071243571603524L;
+                D_0066C334 = 1;
+            }
+            MAKE128(ltmp, SCE_GS_DIMX, tmp);
+            ADD_TO_PKT(ltmp);
             break;
         }
         return FALSE;
     case skyRENDERSTATEALPHABLEND:
         if (func_0034E968(0x80000000, 2))
         {
-            MACRO_START
-            {
-                tmp = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);
-                tmp1 = SCE_GIF_PACKED_AD;
-                MAKE128(ltmp, tmp1, tmp);
-                ADD_TO_PKT(ltmp);
-                D_00667A58 = ((RwUInt32)value & 0xFF) | ((u_long)((RwUInt32)value & 0xFF000000) << 8);
-                MAKE128(ltmp, SCE_GS_ALPHA_1, D_00667A58);
-                ADD_TO_PKT(ltmp);
-            }
-            MACRO_STOP;
+            tmp = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);
+            tmp1 = SCE_GIF_PACKED_AD;
+            MAKE128(ltmp, tmp1, tmp);
+            ADD_TO_PKT(ltmp);
+            D_00667A58 = ((RwUInt32)value & 0xFF) | ((u_long)((RwUInt32)value & 0xFF000000) << 8);
+            MAKE128(ltmp, SCE_GS_ALPHA_1, D_00667A58);
+            ADD_TO_PKT(ltmp);
             break;
         }
         return FALSE;
     case skyRENDERSTATEALPHATEST:
         if (func_0034E968(0x80000000, 2))
         {
-            MACRO_START
-            {
-                tmp = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);
-                tmp1 = SCE_GIF_PACKED_AD;
-                MAKE128(ltmp, tmp1, tmp);
-                ADD_TO_PKT(ltmp);
-                skyTest_1 = (skyTest_1 & ~0xFFFFL) | ((RwUInt32)value & 0xFFFF);
-                MAKE128(ltmp, SCE_GS_TEST_1, skyTest_1);
-                ADD_TO_PKT(ltmp);
-            }
-            MACRO_STOP;
+            tmp = SCE_GIF_SET_TAG(1, 1, 0, 0, 0, 1);
+            tmp1 = SCE_GIF_PACKED_AD;
+            MAKE128(ltmp, tmp1, tmp);
+            ADD_TO_PKT(ltmp);
+            skyTest_1 = (skyTest_1 & ~0xFFFFL) | ((RwUInt32)value & 0xFFFF);
+            MAKE128(ltmp, SCE_GS_TEST_1, skyTest_1);
+            ADD_TO_PKT(ltmp);
             break;
         }
         return FALSE;

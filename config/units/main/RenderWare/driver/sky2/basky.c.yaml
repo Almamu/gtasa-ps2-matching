@@ -61,6 +61,7 @@ matched:
 - D_0082A610
 - D_0082A6F0
 - D_0082A800
+- SetSkyRenderState
 - SkyCameraClear
 - SkyCameraEndUpdate
 - SkyRenderStateGet
@@ -92,6 +93,7 @@ matched:
 - skyTest_1
 - skyTexCacheRestoreRequired
 constants:
+  SetSkyRenderState+0x1c: 0x0064E5D0
   SkyCameraClear+0x26c: 0x0066324C
   SkyRenderStateGet+0x1c: 0x0064E4D0
   SkyRenderStateGet+0x1e0: 0x0064E550
