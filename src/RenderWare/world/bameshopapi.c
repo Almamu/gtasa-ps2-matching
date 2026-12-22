@@ -1602,19 +1602,17 @@ static Edge *TriStripGetTriEdge(TriBinEntry *binEntry, RwUInt16 v1, RwUInt16 v2)
 
 /* TriStripFollow (bameshop.c's): follows a strip from an edge, using its triangles; how many it added. The edge tests
  * set turnResult, one variable for both (the game's code after the call lines up only so). The third vertex's edge is
- * indexed three times, each % 3 with its own divide-by-zero check (0x3808d4-0x380910). The early return and the
- * do-while give the game's count and currentAttempt registers ($t4 saved around the call, $fp): with a plain while
- * loop.c hoists currentAttempt < TRISTRIPNUMTRIALS and merges gcse's copy of it for the edge tests into it (`done
- * matches` in the .loop dump), and the hoisted compare's 7 refs then outrank the count; here gcse's PRE hoists it
- * into the block after the early return instead (`PRE/HOIST: end of bb 2`).
+ * indexed three times, each % 3 with its own divide-by-zero check (0x3808d4-0x380910). A plain while whose missing
+ * triangle breaks out of the loop: the empty-edge test (the exit test jump.c copies ahead of the loop) and the
+ * missing triangle both go to the common return (0x003807F0, 0x00380880), and the count and currentAttempt get the
+ * game's registers ($t4 saved around the call, $fp); returning from the loop instead keeps a return block of its own.
  * Draft, near-miss (17 lines): the game computes the compare twice, before the loop for the triangle's choice (kept
  * on the stack, 0x003807F8) and at the loop's top for the edge tests ($s6, 0x0038081C), where both are one here, in
- * $s7 (the 3 then takes $s6); and the game's empty-edge test branches to the common return (0x003807F0), as a plain
- * while loop's does, where the early return keeps a block of its own. The game's loop is a converted while (the exit
- * test copied ahead of the hoisted compare, 0x003807F0, and a bnez at the bottom, 0x00380B84, to the top at
- * 0x00380810), so scan_loop starts at the top label and no jump or label comes before the PRE copy, which sits right
- * after the first compare: a register set once there and used in other blocks is movable (loop.c's scan_loop), so
- * what kept it in the game's loop is still open. */
+ * $s7 (the 3 then takes $s6): loop.c hoists the choice's compare and merges gcse's PRE copy of it for the edge tests
+ * (insn `done matches` in the .loop dump). The game's loop is a converted while (a bnez at the bottom, 0x00380B84, to
+ * the top at 0x00380810), so scan_loop starts at the top label and no jump or label comes before the copy, which sits
+ * right after the first compare: a register set once there and used in other blocks is movable, so what kept it in
+ * the game's loop is still open (a second PRE insertion into its register would, being two sets). */
 RwUInt32 TriStripFollow(TriStripListEntry *strip, Edge *nextEdge, TriBinList *binListArray,
                                RpBuildMeshTriangle *triList, RwInt32 currentAttempt)
 {
@@ -1626,9 +1624,7 @@ RwUInt32 TriStripFollow(TriStripListEntry *strip, Edge *nextEdge, TriBinList *bi
     addedTris = 0;
     otherEdge = NULL;
 
-    if (!nextEdge)
-        return addedTris;
-    do
+    while (nextEdge)
     {
         TriBinEntry *bestTri;
         RwInt32 edgeIndex;
@@ -1662,7 +1658,7 @@ RwUInt32 TriStripFollow(TriStripListEntry *strip, Edge *nextEdge, TriBinList *bi
 
         if (!bestTri)
         {
-            return addedTris;
+            break;
         }
 
         addedTris++;
@@ -1750,7 +1746,7 @@ RwUInt32 TriStripFollow(TriStripListEntry *strip, Edge *nextEdge, TriBinList *bi
             strip->strip[strip->stripLen] = v3;
             strip->stripLen++;
         }
-    } while (nextEdge);
+    }
 
     return addedTris;
 }
