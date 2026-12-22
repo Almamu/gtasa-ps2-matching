@@ -2437,8 +2437,10 @@ inline void TransformAlignedVector(CVuVector &out, const CMatrix &mat, const CVe
 // different registers and both stay, where the game gives them t0 and the local CSE after allocation keeps one
 // (12483c). The address is pushed in the second sweep with 84 neighbours, ahead of pPlane (sweep 2, 41), so pPlane
 // would need 5 more neighbours left in sweep 2 to be coloured first. The line loop's hoisted aQuads and line end
-// (125e50) are the same story: the game's v0/v1, ours t5/t6. In the hit blocks the game's `addu` of
-// &aTriangleIndicesB[i] has the index first (124808, 1255a0), which `aTriangleIndicesB + i` doesn't give either
+// (125e50) are the same story: the game's v0/v1, ours t5/t6. A hit's indices are read as aTriangleIndicesB[i + 0] to
+// [i + 3], as TestSphereTriangles writes them: the IR optimiser's sum then has the index first (124808, 1255a0), which a
+// pointer to the hit (`&aTriangleIndicesB[i]`, `aTriangleIndicesB + i`) doesn't give. The hoisted aQuads address is
+// the same in other forms: `&aQuads[0]` at the starts changes nothing and a pointer local is far off (469)
 int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, const CMatrix &matB, CColModel &colModelB,
                                    CColPoint *aColPoints, CColPoint *aLineColPoints, float *aLineRatios,
                                    bool bReturnAllCollisions)
@@ -2652,8 +2654,8 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
 
             for (i = 4; i < nNoOfTriangleIndicesB; i += 4)
             {
-                const int32 *pHit = &aTriangleIndicesB[i];
-                LOAD_COL_QUADS(aQuads, aVectorsB, pHit[0], pHit[1], pHit[2], aPlanesB[pHit[3]]);
+                LOAD_COL_QUADS(aQuads, aVectorsB, aTriangleIndicesB[i + 0], aTriangleIndicesB[i + 1],
+                               aTriangleIndicesB[i + 2], aPlanesB[aTriangleIndicesB[i + 3]]);
                 if (StoreSphereTriangleHit(*pSphere, aColPoints[nNoOfCollisions]))
                 {
                     const CColTriangle &triangle = aTrianglesB[aTriangleIndicesB[i - 1]];
@@ -2821,8 +2823,8 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
                     for (j = 4; j < nNoOfTriangleIndicesB; j += 4)
                     {
                         tempTriCol.SetDepth(-1.0f);
-                        const int32 *pHit = &aTriangleIndicesB[j];
-                        LOAD_COL_QUADS(aQuads, aVectorsB, pHit[0], pHit[1], pHit[2], aPlanesB[pHit[3]]);
+                        LOAD_COL_QUADS(aQuads, aVectorsB, aTriangleIndicesB[j + 0], aTriangleIndicesB[j + 1],
+                                       aTriangleIndicesB[j + 2], aPlanesB[aTriangleIndicesB[j + 3]]);
                         if (StoreSphereTriangleHit(*pSphere, tempTriCol))
                         {
                             const CColTriangle &triangle = aTrianglesB[aTriangleIndicesB[j - 1]];
@@ -2917,8 +2919,8 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
 
                 for (i = 4; i < nNoOfTriangleIndicesB; i += 4)
                 {
-                    const int32 *pHit = &aTriangleIndicesB[i];
-                    LOAD_COL_QUADS(aQuads, aVectorsB, pHit[0], pHit[1], pHit[2], aPlanesB[pHit[3]]);
+                    LOAD_COL_QUADS(aQuads, aVectorsB, aTriangleIndicesB[i + 0], aTriangleIndicesB[i + 1],
+                                   aTriangleIndicesB[i + 2], aPlanesB[aTriangleIndicesB[i + 3]]);
                     if (StoreLineTriangleHitPoint(aLineColPoints[j], aLineRatios[j]))
                     {
                         const CColTriangle &triangle = aTrianglesB[aTriangleIndicesB[i - 1]];
@@ -3041,8 +3043,8 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
 
                 for (i = 4; i < nNoOfTriangleIndicesA; i += 4)
                 {
-                    const int32 *pHit = &aTriangleIndicesA[i];
-                    LOAD_COL_QUADS(aQuads, aVectorsA, pHit[0], pHit[1], pHit[2], aPlanesA[pHit[3]]);
+                    LOAD_COL_QUADS(aQuads, aVectorsA, aTriangleIndicesA[i + 0], aTriangleIndicesA[i + 1],
+                                   aTriangleIndicesA[i + 2], aPlanesA[aTriangleIndicesA[i + 3]]);
                     if (StoreSphereTriangleHit(*pSphere, aColPoints[nNoOfCollisions]))
                     {
                         const CColTriangle &triangle = aTrianglesA[aTriangleIndicesA[i - 1]];
