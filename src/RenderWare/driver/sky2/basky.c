@@ -4112,6 +4112,12 @@ u_long128 D_0082A180[20];
  * CLAMP, XYOFFSET to CLAMP or SCISSOR to CLAMP as one; each register's value and store as one; the tags and the
  * registers through RGBAQ; the whole body) drops the index copies (414 instructions, 404-444 lines), and one around
  * the loop, with or without the scales before it, moves the prologue (459 instructions, 323-491).
+ * The index copies' inputs are ready from the block's start in both: the copies the block's adds read are set once
+ * at the top (0x00358388-0x003583DC) and die in the adds; the +0x70 steps (0x00358518-0x00358568) are the later
+ * registers' copies, after the CLAMP store in ours as in the game. Stepping n otherwise changes nothing (`buf[n] =
+ * ltmp; n++`, `n += 1`, `*(buf + n++)`, an unsigned n, n cleared before the buffer's choice: 229); n cleared after
+ * it, at field's test or before the tags, 383 (430 instructions); constant indices or a write pointer drop the
+ * copies (352 and 370 instructions).
  * TEX0 is built from 32-bit pieces in the game: TBW as (fw >> 6) << 14 in 32 bits then zero-extended, the PSM as an
  * int shifted 64-bit, the constant fields in one (0xAA80 << 20) and FBP an int or'd in after the arms, the tail they
  * share (0x00358570-0x00358600). With the arms so, each allocates its own (the constant in $a1 and $a3) and only the
