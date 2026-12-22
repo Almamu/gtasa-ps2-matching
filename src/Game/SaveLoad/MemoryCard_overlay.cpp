@@ -1000,7 +1000,12 @@ bool8 CMemoryCard::CheckSaveDirectory(int8 cardID)
 // one block (a later store in the same block kills it; one past a call, a branch, or in a following loop even
 // unrolled and unconditional, doesn't), out-of-bounds copies are kept, and a pointer carried between iterations
 // gives 81. The three arrays aren't one record per slot: ms_Slots (0x83D470, 8 ints), ms_SlotFileName (0x83D490) and
-// ms_SlotSaveDate (0x83D660) are separate blocks with the two load file names between them
+// ms_SlotSaveDate (0x83D660) are separate blocks with the two load file names between them. Statement macros
+// (do { } while (0)) and inline helpers for the [1] store or the whole body give the same code (22). The unit's -O4,p
+// is right (31 flag sets, 2026-12-22): -O4 or -O4,s 353, -O3,p 32, -O2,p 443, -inline off 147; the pragmas
+// opt_unroll_loops off 102, opt_dead_assignments off 159, opt_common_subs off 178, opt_propagation off 175,
+// opt_lifetimes off 78, opt_strength_reduction off 104, opt_loop_invariants off 99; cpp_extensions on, -inline
+// level=4/8, auto or bottomup, opt_unroll_count 4 and opt_findoptimalunrollfactor off change nothing
 int8 CMemoryCard::PopulateSlotInfo(int8 cardID)
 {
     for (int32 i = 0; i < NUM_SAVE_SLOTS; i++)
