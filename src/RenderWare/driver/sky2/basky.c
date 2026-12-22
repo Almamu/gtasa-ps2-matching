@@ -1577,20 +1577,20 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * last one, or in the space left beside earlier ones.
  * The palette's block goes through block, as each level's does (the game's clut cases end in their own xori into
  * $v0, the default copies clutBlock, 0x00353518).
- * One i counts all three loops (the game keeps it in caller-saved $t4), and the size at the end reads the last level's
- * buffer width and page rows through it (tbw[i - 1], pageRows[i - 1]): the extra mention of gcse's PRE copy of
- * i << 3 gives the psm switch's constants the game's registers ($s7, $t7 and $t6, 0x0035234C) and most of the
- * function's call-saved ones.
+ * One i counts all three loops (the game keeps it in caller-saved $t4). The size at the end indexes the last level
+ * by numLevels - 1, as the palette's checks do (the game's hoisted numLevels << 3 and numLevels - 1, 0x00353520):
+ * with no i << 3 after the offsets loop, the latch's block store is no longer "isolated" for gcse's PRE (lcm.c), so
+ * it goes through the PRE copy as the game's does (0x003532B0).
  * A shared level's texel offset is built in two block-local variables and stored after both: an assignment expands
  * its destination first, so `offsets[i] = x | y` keeps &offsets[i] in a call-saved register across the division
  * calls, where the game computes it after them (0x00352F38) and keeps the swizzle terms in $s1-$s4; `(y << 16) | x`
  * gives the or's operand order (0x00352F3C).
- * TODO(#1121): draft, the same flow (1235 instructions, with the unit's -fmove-all-movables, which gives the frame's
- * size). Left: clutBlock and gcse's PRE copy of i << 3 in $fp and $s6 swapped (the game needs clutBlock ahead of
- * both blockWidth and the copy in global-alloc's order), the narrow level's "beside" block (0x003526CC) merged
- * whole with the small level's instead of sharing its tail, the levels' block store (0x003532B0) recomputing i << 3
- * where the game's goes through the PRE copy (PRE leaves the latch block's occurrence alone in ours), and the level
- * placed below the last (0x00352AB4): the game adds its height under a movn on blockHeight (0x00352AC8) and reads
+ * TODO(#1121): draft, the same flow (1230 instructions, with the unit's -fmove-all-movables, which gives the frame's
+ * size). Left: PRE also deletes the first loop's i << 3 in the small level's slot arm (bb 38, from the copy in
+ * tbw[i]'s), so its one PRE pseudo covers both loops and is spilled, where the game's covers only the offsets loop
+ * ($fp, while numFree keeps $fp across the first loop); with that, global allocation (gcc-regalloc --game needs the
+ * copy at one more ref, blockWidth five fewer, 275 six more); the narrow level's "beside" block (0x003526CC) merged
+ * whole with the small level's instead of sharing its tail; and the level placed below the last (0x00352AB4): the game adds its height under a movn on blockHeight (0x00352AC8) and reads
  * tbp through the loop's &tbp[i] giv ($s3), where cse hands ours the i << 3 of tbw[i]'s copy across the "beside"
  * test's label (cse follows the jump), which stops loop.c deriving a giv from it, so the address is the spilled
  * i * 8 giv plus tbp and the reload registers rotate differently after it (0x00352BF4). Without cse's path following
@@ -1968,11 +1968,9 @@ void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u
         *clut = block;
     }
 
-    /* The texture's size in words. TODO(#1582): the level's base by numLevels and its buffer's width and rows by
-     * the loop's i mixes two indices for the same level: the form that gives the game's allocation, not yet one
-     * reason for it */
-    *size = (levelBase[numLevels - 1] + (tbw[i - 1] << 6) / blockWidth *
-                                            ((pageRows[i - 1] * pageHeight) / blockHeight)) * 64;
+    /* The texture's size in words */
+    *size = (levelBase[numLevels - 1] + (tbw[numLevels - 1] << 6) / blockWidth *
+                                            ((pageRows[numLevels - 1] * pageHeight) / blockHeight)) * 64;
 }
 
 /* The DMA packets a raster's originalPixels points to (skynativetexture.c's): one for each mip level's upload and the
