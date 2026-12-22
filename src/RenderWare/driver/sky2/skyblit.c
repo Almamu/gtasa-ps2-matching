@@ -919,7 +919,8 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 // to the blend directly, as in _rwSkyRasterRender. srcH is declared and read before srcW (their spill slots,
 // 0x0035E778).
 // Each of the 8-bit and 4-bit case's two palette variables (one per entry size) serves both source depths, as in
-// _rwSkyRasterRender but declared in the case (the system-memory block's pair gives 564 lines differing here).
+// _rwSkyRasterRender but declared in the case (the system-memory block's pair gives 564 lines differing here); the
+// 4-bit loops' source column is one variable of the block, as the column counter and error are.
 // TODO(#1269): near-miss (1440 instructions to the original's 1432, the same cases, loops and blends). Left: register
 // allocation (srcRow takes $s4 where the game has the blends' 0xFF00 mask there and srcRow in $s5; the 8-bit 8888
 // palette case spills the palette and hoists the blend's 0x80, where the game keeps the palette in $t8 and doesn't,
@@ -1010,6 +1011,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
         RwInt32 rowError;
         RwInt32 colError; // one for every case's loops
         RwInt32 x;
+        RwUInt32 srcX;
 
         if (!skyCurRas->cpPixels)
             return FALSE;
@@ -1184,7 +1186,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                     while (dstRect.h--)
                     {
                         RwUInt32 *dst = (RwUInt32 *)dstRow;
-                        RwUInt32 srcX = srcRect.x;
+                        srcX = srcRect.x;
                         x = dstRect.w;
                         colError = -dstW;
 
@@ -1220,7 +1222,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                     while (dstRect.h--)
                     {
                         RwUInt32 *dst = (RwUInt32 *)dstRow;
-                        RwUInt32 srcX = srcRect.x;
+                        srcX = srcRect.x;
                         x = dstRect.w;
                         colError = -dstW;
 
@@ -1410,7 +1412,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                     while (dstRect.h--)
                     {
                         RwUInt16 *dst = (RwUInt16 *)dstRow;
-                        RwUInt32 srcX = srcRect.x;
+                        srcX = srcRect.x;
                         x = dstRect.w;
                         colError = -dstW;
 
@@ -1420,8 +1422,8 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                                 !(srcX & 1) ? (srcRow[srcX >> 1] & 0xF) : (srcRow[srcX >> 1] >> 4);
                             const RwUInt16 pixel = palette16[index];
 
-                            // TODO(#1573): as in the 8888 destination's 4-bit loop, a statement macro to weigh the
-                            // alpha test a loop level more (refs 8 to 6)
+                            // TODO(#1573): a statement macro to weigh the alpha test a loop level more (refs 8 to 6,
+                            // as the game's local-alloc has it)
                             MACRO_START
                             {
                                 if (pixel & 0x8000)
@@ -1453,7 +1455,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                     while (dstRect.h--)
                     {
                         RwUInt16 *dst = (RwUInt16 *)dstRow;
-                        RwUInt32 srcX = srcRect.x;
+                        srcX = srcRect.x;
                         x = dstRect.w;
                         colError = -dstW;
 
