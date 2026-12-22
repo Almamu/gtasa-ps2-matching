@@ -66,6 +66,7 @@ matched:
 - D_0082A6F0
 - D_0082A800
 - SetSkyRenderState
+- SkyCameraBeginUpdate
 - SkyCameraClear
 - SkyCameraEndUpdate
 - SkyRenderStateGet

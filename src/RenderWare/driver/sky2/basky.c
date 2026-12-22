@@ -909,16 +909,18 @@ extern volatile RwUInt8 _rwDMAFlipPending;
 #undef DI
 #undef EI
 #define EI() __asm__ volatile("ei" : : : "memory")
-/* TODO(#1424, #1488) DI() as one asm loop that reads Status into $v1 without telling the compiler (as badma.c's): the
- * mask is set up outside it (0x00351CBC) */
+/* DI() as the SDK sample _DIntr's asm loop without its pre-test, one variable holding the mask and then Status: with two
+ * sets and two deaths it goes to global-alloc, where the dying input and the earlyclobber output share $v0, and reload
+ * moves the unused output to a spill register, $v1 (0x003510D4), with no copy. That reload is what rotates
+ * SkyCameraBeginUpdate's block copies to $a0 (0x003514C0). The mask is set up outside the loop (0x00351CBC) */
 #define DI()                                                                                                           \
     do                                                                                                                 \
     {                                                                                                                  \
-        __asm__ volatile(".set push\n\t.set noreorder\n"                                                               \
-                         "1:\n\tdi\n\tsync.p\n\tmfc0 $3, $12\n\tand $3, $3, %0\n\tnop\n\tbnez $3, 1b\n\tnop\n"         \
-                         ".set pop"                                                                                    \
-                         :                                                                                             \
-                         : "r"(0x00010000));                                                                           \
+        u_int _stat = 0x00010000;                                                                                      \
+                                                                                                                       \
+        __asm__ volatile("0:\n\tdi\n\tsync.p\n\tmfc0 %0, $12\n\tand %0, %0, %1\n\tbnez %0, 0b"                         \
+                         : "=&r"(_stat)                                                                                \
+                         : "r"(_stat));                                                                                \
     } while (0)
 
 /* The camera's plugin data (name invented): its frustum widened to the GS guard band, which the pipelines cull and clip
@@ -954,41 +956,8 @@ extern RwReal _rwV3dNormalize(RwV3d *out, const RwV3d *in);
 
 /* rwSTANDARDCAMERABEGINUPDATE (the standards table's slot 1, 0x00600D98; named after it as SkyCameraEndUpdate): sets the GS up for the camera's raster (FRAME, XYOFFSET, SCISSOR,
  * TEST and DTHE for both contexts), then works out the camera's frustum widened to the guard band.
- * The near and far planes are copied through cameraIn, which the game keeps next to camera (in $s3, 0x003514C0).
- * TODO(#1121): near-miss (639 instructions, 619 in place). Left: the registers of the near and far planes' copy
- * (0x003514C0-0x0035150C): the game's block moves go through $a0, $a1 and $v0, ours through $v0, $v1 and $a0. Each
- * copy is one movstrsi_internal with four scratch reloads, its spill registers $v0-$a1 for both. reload1.c's
- * allocate_reload_reg hands an insn's reloads out from the function's spill registers (in register order) starting
- * after the last one any reload of the function took (last_spill_reg, reset per function). Here no reload before the
- * copies takes a register (the stores before them only have optional reloads, which never allocate), so the first
- * starts at $v0 and the second, after $a1, at $v0 again. The game's rotation ($a0 $a1 $v0 $v1, both copies) needs the
- * last reload before the first copy to have taken $v1: some earlier statement the game reloads (a constant or a
- * spilled value going through $v0 then $v1, say) that ours gives a register; not found yet. The last GPR scratch
- * use before the copies (after func_003666D0, the rest is FPU code) is the raster's halved width and height for the
- * scales: `lw $v0, 0xC($a0)` / `lw $v1, 0x10($a0)`, each shifted and moved to the FPU (0x00351294-0x003512B4). Here
- * they are local pseudos (floatsisf2 takes a GPR, no reload); the same code as reloads of unallocated pseudos
- * equivalent to the two fields (REG_EQUIV memory: reload1.c loads them into the first spill registers, width $v0,
- * height $v1) would leave last_spill_reg at $v1 and give the game's rotation. So would a single reload into $v1
- * where $v0 is live, anywhere before the copies with no reload after it: spill_regs is the function's spill
- * registers in register order (finish_spills), $v0-$a1 here, whichever insn spilled them, and a reload's search
- * skips the registers live at its insn. Checked: a quadword zero pushed after func_003666D0 (its `por $v1` reload,
- * the packet pointer in $v0) gives the game's copies, 6 lines for the 5 instructions added. So the raster type
- * tests' 5 and the XYOFFSET's 0x800 ($v1, with $v0 live, 0x00350F98, 0x00351068, 0x00351080) fit as well as the
- * halves, if the game reloads one of them; the DI mask (0x003510C8, $v0 with $v1 free) can't be one after any of
- * them. A pseudo for 5 shared by both tests (a local) takes $s0 instead. Reload only loads a REG_EQUIV memory
- * pseudo from its memory when the pseudo has no hard register (reg_renumber < 0), and the two loads' pseudos here are
- * local to their block with registers free (the halves in variables of their own give the same code). The 2048
- * in a variable of its own, as a long constant or the halves' differences as u_long (20, 20, 24 lines) leave the
- * copies the only insns that spill (reg 2-5, .greg): it is a local pseudo with $v1 free. No packet write here has an
- * address reload can't take (all gp or small offsets) or a TImode/DImode constant store. Fields written highest
- * first (XYOFFSET 22, SCISSOR 67, FRAME 25) and statement macros (MACRO_START/STOP) around the plane copies (together
- * or each), func_003666D0's call, the tag, the XYOFFSET, FRAME or SCISSOR writes (20, 20, 20, 20, 20, 20, 67), all
- * the writes after the tag (27) or the scales (140) don't add a reload either: the copies stay the only insns that
- * spill. The copies themselves are the game's: each one 20-byte RwFrustumPlane (ldl/ldr, ldl/ldr, lw: three of the
- * pattern's four scratches, the game's $a0 $a1 $v0 and ours $v0 $v1 $a0), the second through frustumPlanes. A memcpy
- * of each gives 24 lines; one 40-byte memcpy of both (19) copies 8, 8, 8, 8, 8 from one base, not the game's two.
- * A wider spill set alone can't do it: spill_regs is in register order (finish_spills), so with last_spill_reg still
- * -1 the first copy starts at $v0 whatever else is in it; the 118 other insns' reloads are all optional. */
+ * The near and far planes are copied through cameraIn, which the game keeps next to camera (in $s3, 0x003514C0); their
+ * block moves start at $a0 because DI()'s reload took $v1 last (0x003510D4). */
 RwBool SkyCameraBeginUpdate(void *out, void *cameraIn, RwInt32 flags)
 {
     RwCamera *camera = (RwCamera *)cameraIn;
