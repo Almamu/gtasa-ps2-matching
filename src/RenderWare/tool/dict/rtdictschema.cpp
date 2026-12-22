@@ -284,10 +284,15 @@ const RtDict *RtDictForAllEntries(const RtDict *dict, RtDictEntryCallBack *callB
    cross-jumped into the loop's own by jump2.
    Near miss (4 lines differ): the end test's delay slot takes the entry's load where the game's takes the NULL
    return (0x4FDB54), whose block the game doesn't keep after the removal's return, and the entry test's branch back
-   is a bnel here (reorg's choices: mostly_true_jump predicts the end test not taken, its target being outside the
-   loop, so fill_eager_delay_slots tries the fallthrough first and steals the load, the fallthrough being owned:
-   own_thread_p finds no CODE_LABEL between the branch and the body; the game's slot from the target needs a label
-   there at reorg time, or the fallthrough fill failing). The
+   is a bnel here. mostly_true_jump predicts the end test not taken (its target is outside the loop), so
+   fill_eager_delay_slots tries the fallthrough first, and only if own_thread_p finds no CODE_LABEL (used or not)
+   before the body. The body's label has two uses in the first jump pass (the entry jump and the inc block's bne
+   around the NULL return); jump.c inverts the bne into the beq to a NULL block of its own, and the cross-jumping
+   pass after sched2 merges the pre-loop end test into the loop's (the identical beq before the entry jump and
+   before the label), points the entry jump at a new label ahead of the beq and deletes the body's label with its
+   last use. With a label still there at reorg (a continue form whose back branch targets the body, converted and
+   10 lines off), the slot and the tail are the game's. Forms with no pre-loop test (the end test first in a
+   for (;;), or the advance at the top) differ by 10 to 12. The
    registers are the game's with DictIteratorInit (dict 18823 ahead of the entry pointer's 15000). TODO(#942) */
 RtDict *RtDictRemoveEntry(RtDict *dict, RtDictEntryType entry)
 {
