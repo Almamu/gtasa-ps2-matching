@@ -343,6 +343,8 @@ extern u_long skyClamp_1;
  * extra sprites are signed (no zero extension in the GIF tag, 0x0035A4D0), the first switch has a case 0 (its jump
  * table starts at 0, 0x0035A5B8) and the block's place is a switch on the PSM (0x0035A84C).
  * The GIF tag's count adds the extra sprites and 8 first, then the levels' (addiu $a0, $s2, 8, 0x0035A4CC).
+ * Both switches work the level's MIPTBP base pointer out in one tbp, the loop's (the game's sum in $a3 in each of the
+ * first switch's cases, 0x0035A5FC; block-local ones in each case gave 187 lines, this 142).
  * Not matched yet (#1487): draft (454 instructions to the game's 452); the jump tables (0x0064EEB0, 0x0064EED0) are
  * the two switches'. Left: register allocation (tex0 straight in $t0, so the first switch's tails cross-jump,
  * 0x0035A6A0; the level counter copied at the loop's end, 0x0035AA78), and base and extra's saved registers
@@ -393,6 +395,7 @@ extern "C" void func_0035A420(RwRaster *raster)
             RwInt32 block;
             RwInt32 x, y, n;
             RwUInt32 strip;
+            u_long tbp;
 
             /* the level drawn from: its base pointer and width from MIPTBP, its size halved level times */
             switch (level)
@@ -400,24 +403,24 @@ extern "C" void func_0035A420(RwRaster *raster)
                 case 0:
                     break;
                 case 1:
-                    tex0 = ((tex0 & ~0xFFFFFL) | (((u_long)ext->miptbp1Low + base) & 0xFFFFF)) - 0x44000000L;
+                    tbp = (u_long)ext->miptbp1Low + base;
+                    tex0 = ((tex0 & ~0xFFFFFL) | (tbp & 0xFFFFF)) - 0x44000000L;
                     break;
                 case 2:
-                    tex0 = ((tex0 & ~0xFFFFFL) |
-                            (((((u_long)ext->miptbp1High << 32) | ext->miptbp1Low) + base) >> 20 & 0xFFFFF)) -
-                           0x88000000L;
+                    tbp = (((u_long)ext->miptbp1High << 32) | ext->miptbp1Low) + base;
+                    tex0 = ((tex0 & ~0xFFFFFL) | (tbp >> 20 & 0xFFFFF)) - 0x88000000L;
                     break;
                 case 3:
-                    tex0 = ((tex0 & ~0xFFFFFL) | ((((u_long)ext->miptbp1High << 32) + base) >> 40 & 0xFFFFF)) -
-                           0xCC000000L;
+                    tbp = ((u_long)ext->miptbp1High << 32) + base;
+                    tex0 = ((tex0 & ~0xFFFFFL) | (tbp >> 40 & 0xFFFFF)) - 0xCC000000L;
                     break;
                 case 4:
-                    tex0 = ((tex0 & ~0xFFFFFL) | (((u_long)ext->miptbp2Low + base) & 0xFFFFF)) - 0x110000000L;
+                    tbp = (u_long)ext->miptbp2Low + base;
+                    tex0 = ((tex0 & ~0xFFFFFL) | (tbp & 0xFFFFF)) - 0x110000000L;
                     break;
                 case 5:
-                    tex0 = ((tex0 & ~0xFFFFFL) |
-                            (((((u_long)ext->miptbp2High << 32) | ext->miptbp2Low) + base) >> 20 & 0xFFFFF)) -
-                           0x154000000L;
+                    tbp = (((u_long)ext->miptbp2High << 32) | ext->miptbp2Low) + base;
+                    tex0 = ((tex0 & ~0xFFFFFL) | (tbp >> 20 & 0xFFFFF)) - 0x154000000L;
                     break;
             }
             SKYADDREGISTER(SCE_GS_TEX0_1, tex0);
@@ -428,7 +431,7 @@ extern "C" void func_0035A420(RwRaster *raster)
             {
                 case 0:
                 {
-                    u_long tbp = (u_long)ext->miptbp1Low + base;
+                    tbp = (u_long)ext->miptbp1Low + base;
 
                     frame |= ((tbp << 2) & 0x3F000) | ((tbp >> 5) & 0x1FF);
                     block = tbp & 0x1F;
@@ -436,7 +439,7 @@ extern "C" void func_0035A420(RwRaster *raster)
                 }
                 case 1:
                 {
-                    u_long tbp = (((u_long)ext->miptbp1High << 32) | ext->miptbp1Low) + base;
+                    tbp = (((u_long)ext->miptbp1High << 32) | ext->miptbp1Low) + base;
 
                     frame |= ((tbp >> 18) & 0x3F000) | ((tbp >> 25) & 0x1FF);
                     block = (tbp >> 20) & 0x1F;
@@ -444,7 +447,7 @@ extern "C" void func_0035A420(RwRaster *raster)
                 }
                 case 2:
                 {
-                    u_long tbp = ((u_long)ext->miptbp1High << 32) + base;
+                    tbp = ((u_long)ext->miptbp1High << 32) + base;
 
                     frame |= ((tbp >> 38) & 0x3F000) | ((tbp >> 45) & 0x1FF);
                     block = (tbp >> 40) & 0x1F;
@@ -452,7 +455,7 @@ extern "C" void func_0035A420(RwRaster *raster)
                 }
                 case 3:
                 {
-                    u_long tbp = (u_long)ext->miptbp2Low + base;
+                    tbp = (u_long)ext->miptbp2Low + base;
 
                     frame |= ((tbp << 2) & 0x3F000) | ((tbp >> 5) & 0x1FF);
                     block = tbp & 0x1F;
@@ -460,7 +463,7 @@ extern "C" void func_0035A420(RwRaster *raster)
                 }
                 case 4:
                 {
-                    u_long tbp = (((u_long)ext->miptbp2High << 32) | ext->miptbp2Low) + base;
+                    tbp = (((u_long)ext->miptbp2High << 32) | ext->miptbp2Low) + base;
 
                     frame |= ((tbp >> 18) & 0x3F000) | ((tbp >> 25) & 0x1FF);
                     block = (tbp >> 20) & 0x1F;
@@ -468,7 +471,7 @@ extern "C" void func_0035A420(RwRaster *raster)
                 }
                 case 5:
                 {
-                    u_long tbp = ((u_long)ext->miptbp2High << 32) + base;
+                    tbp = ((u_long)ext->miptbp2High << 32) + base;
 
                     frame |= ((tbp >> 38) & 0x3F000) | ((tbp >> 45) & 0x1FF);
                     block = (tbp >> 40) & 0x1F;
