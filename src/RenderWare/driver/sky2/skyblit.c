@@ -384,6 +384,21 @@ extern int func_005459B0(void); // EIntr (0x005459B0), unnamed in the SDK symbol
     if ((p) & 0x8000)                                                                                                 \
         MACRO_START { *(dst) = 0x80000000 | (((p) & 0x7C00) << 9) | (((p) & 0x3E0) << 6) | (((p) & 0x1F) << 3); } MACRO_STOP
 
+// The same conversion as a statement macro holding the pixel and its test, as SKYCOPY1555 is: the 4-bit sources'
+// pixel loads then start the nibble's arm inside the macro, which aligns the arm's label and its join as the game's are
+// (8-byte padding at 0x0035EE6C and 0x0035EE7C), and the 1555 palettes' uses count a loop level more.
+// TODO(#1583): presumably one macro in the original, with SKYBLEND1555TO8888's test outside the statement only for
+// _rwSkyRasterRender's local-alloc (0x0035CF78).
+#define SKYCOPY1555TO8888(dst, p)                                                                                     \
+    MACRO_START                                                                                                       \
+    {                                                                                                                 \
+        const RwUInt16 pixel = (p);                                                                                   \
+                                                                                                                      \
+        if (pixel & 0x8000)                                                                                           \
+            *(dst) = 0x80000000 | ((pixel & 0x7C00) << 9) | ((pixel & 0x3E0) << 6) | ((pixel & 0x1F) << 3);           \
+    }                                                                                                                 \
+    MACRO_STOP
+
 // A 1555 source pixel onto a 1555 destination: only opaque ones are drawn. A CLUT lookup passed as the pixel is then
 // inside the statement macro and counts a loop level more: the 4-bit 1555 to 1555 palette then outranks the source
 // pointer and takes $a2 (0x0035DD70).
@@ -904,31 +919,24 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 
 // RwRasterRenderScaled: draws a raster stretched to a rectangle, alpha blended; system-memory destinations step
 // through the source with Bresenham-style error terms.
-// A 4-bit source's column is unsigned (srl, 0x0035EE58), the even pixel's index tested first. The 4-bit 8888-palette
-// blend onto a 1555 destination is written once per nibble: the game has the opaque arm twice and the blend once,
-// cross-jumped (0x0035F8B4-0x0035F970).
+// A 4-bit source's column is unsigned (srl, 0x0035EE58), the even pixel's arm first. Every 4-bit loop draws each
+// nibble in its own arm, the pixel's load passed to the arm's macro: the game cross-jumps the arms' identical tails
+// (the 8888-palette ones onto a 1555 destination, 0x0035F8B4-0x0035F970; the 8888 destination's, 0x0035EFD0), and the
+// macro's statement ahead of each arm's load gives the arm's label and the join the loop alignment the game's have
+// (the padding at 0x0035EE6C, 0x0035EE7C, 0x0035F79C, 0x0035F7AC).
 // The pixel switch's default comes first and the bytes per pixel before the offsets, as in _rwSkyRasterRenderFast.
 // The strips' height is a 16.16 step added to dstY after the corners use it (0x0035E620); one column counter
 // serves every case (the game has it in $s2 in all of them) and the row error takes the source rows after the row's
 // pixels, before the source row is stepped (the copy to $s0, 0x0035E94C); the 8-bit sources pass their CLUT lookup
-// to the blend directly, as in _rwSkyRasterRender. srcH is declared and read before srcW (their spill slots,
-// 0x0035E778).
-// The 8888-destination case's two palette variables (one per entry size) serve both source depths, as in
-// _rwSkyRasterRender but declared in the case (the system-memory block's pair gives 564 lines differing here). The
-// 1555-destination case declares each palette in its own arm: the spilled palettes' stack slots then come after the
-// locked flag's and interleave with the hoisted skyCurRas loads as the game's do (0x0035F540-0x0035F878), and the
-// 4-bit 8888 arm's two blends get the same registers, so the even pixel's blend is cross-jumped into the odd one's
-// (0x0035F8E0). The 4-bit loops' source column is the case's variable in the 1555-destination case and each row's in
-// the 8888-destination one (one variable for the case keeps it in $s3 where the game has the blend's 0xFF0000,
-// 0x0035EF8C).
+// to the blend directly, as in _rwSkyRasterRender. The heights are read before the widths, srcH before dstW: sched1
+// then copies srcH to its spill slot before skyCurRas's stride is loaded, through $v0 (0x0035E774), and srcH's slot
+// comes before srcW's.
+// Each palette is declared in its own arm. The 4-bit loops' source column is the case's variable (one for both arms,
+// so the 8888-destination one conflicts with the 8888 arm's destination and takes $t3, 0x0035EE38).
 // The 16-bit copy breaks to a `return TRUE` after the switch: its row loop then has no single exit label and load_mems
 // leaves dstRect.w to be reloaded each row (0x0035F308), as in _rwSkyRasterRenderFast.
 // The 8888 to 1555 blends are passed their pixel's load (the source pixel, the CLUT lookups), as in
 // _rwSkyRasterRender.
-// TODO(#1269): near-miss (1430 instructions to the original's 1432, the same cases, loops and blends). Left: register
-// allocation (the 8888-destination 1555 4-bit arm's source column takes $a1 where the game has $t3, and its pixel and
-// index take $v0 where the game has $a1 and $v1, 0x0035EE38-0x0035EEA8: the alpha test there wants refs 8 for its 6,
-// a statement macro around SKYBLEND1555TO8888 gives that and the pixel and index, but the column then takes $a2).
 RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -1024,9 +1032,9 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
         srcBpp = (raster->depth + 7) >> 3;
         dstRect.x -= skyCurRas->nOffsetX;
         dstRect.y -= skyCurRas->nOffsetY;
-        dstW = dstRect.w;
         dstH = dstRect.h;
         srcH = srcRect.h;
+        dstW = dstRect.w;
         srcW = srcRect.w;
         rowError = -dstH;
         dstRow = skyCurRas->cpPixels + skyCurRas->stride * dstRect.y + dstBpp * dstRect.x;
@@ -1105,8 +1113,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
         }
         case 41:
         {
-            const RwUInt16 *palette16;
-            const RwUInt32 *palette32;
+            RwUInt32 srcX;
             RwBool locked = (raster->privateFlags & 2) != 0;
 
             if (!locked)
@@ -1116,7 +1123,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
             {
                 if ((raster->cFormat & 0xF) == (rwRASTERFORMAT1555 >> 8))
                 {
-                    palette16 = (const RwUInt16 *)raster->palette;
+                    const RwUInt16 *palette16 = (const RwUInt16 *)raster->palette;
 
                     while (dstRect.h--)
                     {
@@ -1127,7 +1134,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
 
                         while (x--)
                         {
-                            SKYBLEND1555TO8888(dst, palette16[SKYCLUTINDEX(*src)]);
+                            SKYCOPY1555TO8888(dst, palette16[SKYCLUTINDEX(*src)]);
                             dst++;
                             colError += srcW;
                             while (colError > 0)
@@ -1148,7 +1155,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                 }
                 else
                 {
-                    palette32 = (const RwUInt32 *)raster->palette;
+                    const RwUInt32 *palette32 = (const RwUInt32 *)raster->palette;
 
                     while (dstRect.h--)
                     {
@@ -1183,22 +1190,25 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
             {
                 if ((raster->cFormat & 0xF) == (rwRASTERFORMAT1555 >> 8))
                 {
-                    palette16 = (const RwUInt16 *)raster->palette;
+                    const RwUInt16 *palette16 = (const RwUInt16 *)raster->palette;
 
                     while (dstRect.h--)
                     {
                         RwUInt32 *dst = (RwUInt32 *)dstRow;
-                        RwUInt32 srcX = srcRect.x;
+                        srcX = srcRect.x;
                         x = dstRect.w;
                         colError = -dstW;
 
                         while (x--)
                         {
-                            const RwUInt8 index =
-                                !(srcX & 1) ? (srcRow[srcX >> 1] & 0xF) : (srcRow[srcX >> 1] >> 4);
-                            const RwUInt16 pixel = palette16[index];
-
-                            SKYBLEND1555TO8888(dst, pixel);
+                            if (!(srcX & 1))
+                            {
+                                SKYCOPY1555TO8888(dst, palette16[srcRow[srcX >> 1] & 0xF]);
+                            }
+                            else
+                            {
+                                SKYCOPY1555TO8888(dst, palette16[srcRow[srcX >> 1] >> 4]);
+                            }
                             dst++;
                             colError += srcW;
                             while (colError > 0)
@@ -1219,24 +1229,33 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                 }
                 else
                 {
-                    palette32 = (const RwUInt32 *)raster->palette;
+                    const RwUInt32 *palette32 = (const RwUInt32 *)raster->palette;
 
                     while (dstRect.h--)
                     {
                         RwUInt32 *dst = (RwUInt32 *)dstRow;
-                        RwUInt32 srcX = srcRect.x;
+                        srcX = srcRect.x;
                         x = dstRect.w;
                         colError = -dstW;
 
                         while (x--)
                         {
-                            const RwUInt8 index =
-                                !(srcX & 1) ? (srcRow[srcX >> 1] & 0xF) : (srcRow[srcX >> 1] >> 4);
-                            const RwUInt32 pixel = palette32[index];
-
-                            SKYBLEND8888(dst, pixel);
-                            dst++;
-                            colError += srcW;
+                            // TODO(#1584): the destination and column error stepped in each nibble's arm:
+                            // the destination's two more steps rank it ahead of the source column in
+                            // global-alloc ($t1, 0x0035EF90), and its step then follows the arms'
+                            // cross-jumped store after the srcW reload, as the game's (0x0035F090)
+                            if (!(srcX & 1))
+                            {
+                                SKYBLEND8888(dst, palette32[srcRow[srcX >> 1] & 0xF]);
+                                dst++;
+                                colError += srcW;
+                            }
+                            else
+                            {
+                                SKYBLEND8888(dst, palette32[srcRow[srcX >> 1] >> 4]);
+                                dst++;
+                                colError += srcW;
+                            }
                             while (colError > 0)
                             {
                                 colError -= dstW;
@@ -1409,18 +1428,14 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
 
                         while (x--)
                         {
-                            const RwUInt8 index =
-                                !(srcX & 1) ? (srcRow[srcX >> 1] & 0xF) : (srcRow[srcX >> 1] >> 4);
-                            const RwUInt16 pixel = palette16[index];
-
-                            // TODO(#1573): a statement macro to weigh the alpha test a loop level more (refs 8 to 6,
-                            // as the game's local-alloc has it)
-                            MACRO_START
+                            if (!(srcX & 1))
                             {
-                                if (pixel & 0x8000)
-                                    *dst = pixel;
+                                SKYCOPY1555(dst, palette16[srcRow[srcX >> 1] & 0xF]);
                             }
-                            MACRO_STOP;
+                            else
+                            {
+                                SKYCOPY1555(dst, palette16[srcRow[srcX >> 1] >> 4]);
+                            }
                             dst++;
                             colError += srcW;
                             while (colError > 0)

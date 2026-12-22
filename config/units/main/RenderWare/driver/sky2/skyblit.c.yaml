@@ -9,6 +9,7 @@ matched:
 - _rwSkyRasterInitiateStop
 - _rwSkyRasterRender
 - _rwSkyRasterRenderFast
+- _rwSkyRasterRenderScaled
 - _rwSkyRasterSetContext
 - blitRaster
 - destClipRect
@@ -23,5 +24,6 @@ matched:
 constants:
   _rwSkyRasterRender+0x334: 0x0064F080
   _rwSkyRasterRenderFast+0x330: 0x0064F140
+  _rwSkyRasterRenderScaled+0x358: 0x0064F0E0
   rcsid: 0x0064EF10
   skyBlitRasterSetTexRegs+0x1c8: 0x0064EF60
