@@ -489,3 +489,14 @@ RwBool SkyInstallFileSystem()
 {
     return RwEngineRegisterPlugin(sizeof(SkyFSGlobals), skyFSPluginID, SkyFSOpen, SkyFSClose) >= 0;
 }
+
+// The DMA channels' register blocks, VIF0's (D0) to toSPR's (D9), which AnimBlendUpdate.cpp and the init overlay wait
+// on: in .data right after this file's strings and before Shadows.cpp's, so not const here (name unknown, owner
+// uncertain: CDraw's file is linked between the two)
+struct DmaChannelRegisters;
+DmaChannelRegisters *D_005F7790[10] = {
+    (DmaChannelRegisters *)0x10008000, (DmaChannelRegisters *)0x10009000, (DmaChannelRegisters *)0x1000A000,
+    (DmaChannelRegisters *)0x1000B000, (DmaChannelRegisters *)0x1000B400, (DmaChannelRegisters *)0x1000C000,
+    (DmaChannelRegisters *)0x1000C400, (DmaChannelRegisters *)0x1000C800, (DmaChannelRegisters *)0x1000D000,
+    (DmaChannelRegisters *)0x1000D400,
+};

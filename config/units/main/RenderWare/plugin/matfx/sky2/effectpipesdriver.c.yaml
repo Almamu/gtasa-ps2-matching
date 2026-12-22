@@ -1,0 +1,5 @@
+src: src/RenderWare/plugin/matfx/sky2/effectpipesdriver.c
+compiler: ee-gcc2.95.3-136
+flags: -O3
+constants:
+  rcsid: 0x00650000

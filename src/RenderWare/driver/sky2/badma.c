@@ -17,16 +17,21 @@ RwUInt16 rwDMAPURefSize = 1024;
 RwUInt128 *rwDMAbuf = NULL;
 RwUInt32 rwDMAbufSize = 0;
 
-extern RwUInt8 rwDMAOwnVSYNC;
-extern RwUInt8 rwDMAOwnVIF1;
-extern RwUInt8 rwDMAOwnGIF;
 RwInt32 rwVSYNCHandlerHid = -1;
 RwInt32 rwDMAHandlerVIF1Hid = -1;
 RwInt32 rwDMAHandlerGIFHid = -1;
+RwUInt8 rwDMAOwnVSYNC = FALSE;
+RwUInt8 rwDMAOwnVIF1 = FALSE;
+RwUInt8 rwDMAOwnGIF = FALSE;
+/* Four words after them that nothing refers to, the first 1 (names unknown) */
+RwUInt32 D_006679E8 = 1;
+RwUInt32 D_006679EC = 0;
+RwUInt32 D_006679F0 = 0;
+RwUInt32 D_006679F4 = 0;
 
 RwUInt8 rwDMAWaited;
 volatile RwUInt8 rwDMADispatching;
-extern volatile RwUInt8 _rwDMAFlipPending;
+volatile RwUInt8 _rwDMAFlipPending;
 RwUInt32 *rwDMADispatchPtr;
 RwUInt32 *rwDMADispatchEnd;
 RwUInt8 rwDMACurrentBuf;
@@ -90,12 +95,18 @@ SkyFlipData D_008299A0;
 #define SKYXYOFFSETY(_reg) (((RwUInt32 *)&(_reg))[1])
 
 /* The flip's frame (0x0066C280) and the buffers it shows (0x0066C2E4), set by the flip's control entry. */
-extern RwUInt8 D_0066C280;
+RwUInt8 D_0066C280;
+/* Two words after it that nothing refers to (names unknown) */
+RwUInt32 D_0066C284;
+RwUInt32 D_0066C288;
 SkyFlipData *D_0066C2E4;
 void **D_0066C2F4;
 RwUInt16 D_0066C2F8;
 RwUInt16 D_0066C2FA;
-extern RwUInt32 D_0066C2FC;
+/* the driver's $gp, for the handlers (func_0034F3E0 saves it), and a word after it that nothing refers to (names
+ * unknown) */
+RwUInt32 D_0066C2FC;
+RwUInt32 D_0066C300;
 /* the DMA tags a closed packet is chained with, built when the DMA opens: the calls into the VIF gate and the tags
  * after them (names unknown) */
 RwUInt128 D_00829D70;

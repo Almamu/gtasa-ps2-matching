@@ -58,6 +58,7 @@ matched:
 - __dt__15UpgradePosnDescFv
 - __sinit_VehicleModelInfo.cpp
 - __vt__17CVehicleModelInfo
+- gLightSurfProps
 - gpWhiteTexture
 - m_pInfoPool__Q217CVehicleModelInfo17CVehicleStructure
 - ms_compsToUse__17CVehicleModelInfo

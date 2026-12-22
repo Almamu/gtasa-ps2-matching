@@ -344,7 +344,8 @@ segments:
       - [0xA060, rodata, data/D_008979E0]
       - [0xA0A0, rodata, data/D_00897A20]
       - [0xA110, rodata, data/D_00897A90]
-      - [0xA124, rodata, data/D_00897AA4]
+      # Zero fill from the end of the data to the read-only data's 0x100 boundary at 0x00897B00.
+      - [0xA124, rodata, data/readonly_alignment_padding]
       - [0xA180, rodata, data/jtbl_00897B00]
       - [0xA1B0, rodata, data/jtbl_00897B30]
       - [0xA1E0, rodata, data/jtbl_00897B60]

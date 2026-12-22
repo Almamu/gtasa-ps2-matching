@@ -4291,9 +4291,29 @@ typedef struct SkyStartPacket
 
 SkyStartPacket D_0082A300;
 
-extern RwInt32 D_00667A98; /* the display width an interlaced mode keeps (name unknown) */
+RwInt32 D_00667A98 = 0; /* the display width an interlaced mode keeps (name unknown) */
+/* two words after it that nothing refers to (names unknown) */
+RwInt32 D_00667A9C = 0;
+RwInt32 D_00667AA0 = 0;
 RwInt32 D_00667A1C = 0;
-extern u_long128 D_0064B600[]; /* a DMA chain the start sends on the GIF channel */
+/* The DMA chain the start sends on VIF1 (name unknown): STCYCL 4/4, STMASK 0 and STMOD 0, then DIRECT to the GS with
+ * TEST_1, TEXA and ALPHA_1, and an end tag; after it, at 0x0064B680, a second chain that only puts a NOP through
+ * A+D. At the end of the game's .data, after SpritePipelinePS2.cpp's (what's before it there is its 128-byte
+ * alignment), up to the read-only data at 0x0064B700. Words, as ee-gcc has no 128-bit constants. */
+RwUInt32 D_0064B600[64] __attribute__((aligned(128))) = {
+    0x10000001, 0x00000000, 0x01000404, 0x20000000, /* DMA cnt 1: STCYCL, STMASK */
+    0x00000000, 0x05000000, 0x00000000, 0x00000000, /* the mask, STMOD */
+    0x10000004, 0x00000000, 0x00000000, 0x50000004, /* DMA cnt 4: DIRECT 4 */
+    0x00008003, 0x10000000, 0x0000000E, 0x00000000, /* GIF tag: 3 A+D, EOP */
+    0x0005140B, 0x00000000, 0x00000047, 0x00000000, /* TEST_1 */
+    0x00000000, 0x00000080, 0x0000003B, 0x00000000, /* TEXA */
+    0x00000044, 0x00000000, 0x00000042, 0x00000000, /* ALPHA_1 */
+    0x70000000, 0x00000000, 0x00000000, 0x00000000, /* DMA end */
+    0x10000002, 0x00000000, 0x00000000, 0x50000002, /* DMA cnt 2: DIRECT 2 */
+    0x00008001, 0x10000000, 0x0000000E, 0x00000000, /* GIF tag: 1 A+D, EOP */
+    0x00000000, 0x00000000, 0x0000007F, 0x00000000, /* NOP */
+    0x70000000, 0x00000000, 0x00000000, 0x00000000, /* DMA end */
+};
 RwUInt32 D_0066C33C;
 RwInt32 D_006679FC = 0;
 extern void func_0034FDF0(void);

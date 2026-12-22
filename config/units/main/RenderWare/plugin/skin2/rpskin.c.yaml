@@ -2,6 +2,7 @@ src: src/RenderWare/plugin/skin2/rpskin.c
 compiler: ee-gcc2.95.3-136
 flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fno-common
 matched:
+- D_006011C0
 - D_00667B34
 - D_00667B38
 - D_0082A900

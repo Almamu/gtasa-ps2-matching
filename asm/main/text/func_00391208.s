@@ -34,7 +34,7 @@ glabel func_00391208
     /* 2913DC 0039125C 2D20A003 */  daddu      $a0, $sp, $zero
     /* 2913E0 00391260 2900A3A3 */  sb         $v1, 0x29($sp)
     /* 2913E4 00391264 A000A527 */  addiu      $a1, $sp, 0xA0
-    /* 2913E8 00391268 8011838F */  lw         $v1, %gp_rel(D_0066C370)($gp)
+    /* 2913E8 00391268 8011838F */  lw         $v1, %gp_rel(_rxPipelineGlobalsOffset)($gp)
     /* 2913EC 0039126C 2800A0A3 */  sb         $zero, 0x28($sp)
     /* 2913F0 00391270 2A00A0A3 */  sb         $zero, 0x2A($sp)
     /* 2913F4 00391274 21186200 */  addu       $v1, $v1, $v0

@@ -15657,7 +15657,8 @@ segments:
       - [0x557DE0, rodata, data/jtbl_00657C60]
       - [0x557F70, rodata, data/jtbl_00657DF0]
       - [0x558000, rodata, data/jtbl_00657E80]
-      - [0x558030, rodata, data/D_00657EB0]
+      # Zero fill from the end of the read-only data to .sinit's 0x100 boundary at 0x00657F00.
+      - [0x558030, rodata, data/readonly_alignment_padding]
 
   - name: sinit
     type: code
@@ -19795,6 +19796,12 @@ segments:
       - [0x567B5C, sdata, sdata/D_006679DC]
       - [0x567B60, sdata, sdata/D_006679E0]
       - [0x567B64, sdata, sdata/D_006679E4]
+      - [0x567B65, sdata, sdata/D_006679E5]
+      - [0x567B66, sdata, sdata/D_006679E6]
+      - [0x567B68, sdata, sdata/D_006679E8]
+      - [0x567B6C, sdata, sdata/D_006679EC]
+      - [0x567B70, sdata, sdata/D_006679F0]
+      - [0x567B74, sdata, sdata/D_006679F4]
       - [0x567B78, sdata, sdata/D_006679F8]
       - [0x567B7C, sdata, sdata/D_006679FC]
       - [0x567B80, sdata, sdata/D_00667A00]
@@ -19823,6 +19830,8 @@ segments:
       - [0x567C10, sdata, sdata/D_00667A90]
       - [0x567C14, sdata, sdata/D_00667A94]
       - [0x567C18, sdata, sdata/D_00667A98]
+      - [0x567C1C, sdata, sdata/D_00667A9C]
+      - [0x567C20, sdata, sdata/D_00667AA0]
       - [0x567C24, sdata, sdata/D_00667AA4]
       - [0x567C28, sdata, sdata/D_00667AA8]
       - [0x567C2C, sdata, sdata/D_00667AAC]
@@ -19834,8 +19843,14 @@ segments:
       - [0x567C54, sdata, sdata/D_00667AD4]
       - [0x567C58, sdata, sdata/D_00667AD8]
       - [0x567C5C, sdata, sdata/D_00667ADC]
+      - [0x567C60, sdata, sdata/D_00667AE0]
+      - [0x567C64, sdata, sdata/D_00667AE4]
+      - [0x567C68, sdata, sdata/D_00667AE8]
+      - [0x567C6C, sdata, sdata/D_00667AEC]
       - [0x567C70, sdata, sdata/D_00667AF0]
       - [0x567C74, sdata, sdata/D_00667AF4]
+      - [0x567C78, sdata, sdata/D_00667AF8]
+      - [0x567C7C, sdata, sdata/D_00667AFC]
       - [0x567C80, sdata, sdata/D_00667B00]
       - [0x567C84, sdata, sdata/D_00667B04]
       - [0x567C88, sdata, sdata/D_00667B08]
@@ -19881,6 +19896,8 @@ segments:
       - [0x567D50, sdata, sdata/D_00667BD0]
       - [0x567D58, sdata, sdata/D_00667BD8]
       - [0x567D68, sdata, sdata/D_00667BE8]
+      - [0x567D70, sdata, sdata/D_00667BF0]
+      - [0x567D74, sdata, sdata/D_00667BF4]
       - [0x567D78, sdata, sdata/D_00667BF8]
       - [0x567D80, sdata, sdata/D_00667C00]
       - [0x567D88, sdata, sdata/D_00667C08]
@@ -22993,6 +23010,9 @@ segments:
       - { start: 0x56b400, type: sbss, vram: 0x0066C27D, name: sbss/D_0066C27D }
       - { start: 0x56b400, type: sbss, vram: 0x0066C27E, name: sbss/D_0066C27E }
       - { start: 0x56b400, type: sbss, vram: 0x0066C27F, name: sbss/D_0066C27F }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C280, name: sbss/D_0066C280 }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C284, name: sbss/D_0066C284 }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C288, name: sbss/D_0066C288 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C28C, name: sbss/D_0066C28C }
       - { start: 0x56b400, type: sbss, vram: 0x0066C290, name: sbss/D_0066C290 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C294, name: sbss/D_0066C294 }
@@ -23023,6 +23043,7 @@ segments:
       - { start: 0x56b400, type: sbss, vram: 0x0066C2F8, name: sbss/D_0066C2F8 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C2FA, name: sbss/D_0066C2FA }
       - { start: 0x56b400, type: sbss, vram: 0x0066C2FC, name: sbss/D_0066C2FC }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C300, name: sbss/D_0066C300 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C304, name: sbss/D_0066C304 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C308, name: sbss/D_0066C308 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C30C, name: sbss/D_0066C30C }

@@ -20,6 +20,10 @@
 /* The file's RCS id, which the exe holds with these bytes */
 static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/badevice.c#2 $";
 
+/* The core's build stamp, after rcsid with these bytes: the SDK built it from __DATE__ and __TIME__ (the PC SDK's
+   badevice.c has its own), whose values the exe has here */
+static const RwChar _rwBuildDateTime[] = "\nCore built at Sep  4 2003 06:47:49\n";
+
 /* the engine instance of RenderWare's RWGLOBALSIZE build (rwplcore.h): RwGlobals and the plugins' globals after it,
    16 KB (0x8250B0, up to frameFreeList at 0x8290B0) */
 RwUInt32 ourGlobals[16384 / sizeof(RwUInt32)];

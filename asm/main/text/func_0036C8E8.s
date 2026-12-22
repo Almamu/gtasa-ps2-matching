@@ -54,7 +54,7 @@ glabel func_0036C8E8
     /* 26CB08 0036C988 2D900000 */  daddu      $s2, $zero, $zero
     /* 26CB0C 0036C98C 8200023C */  lui        $v0, %hi(ourGlobals)
   .L0036C990:
-    /* 26CB10 0036C990 8011838F */  lw         $v1, %gp_rel(D_0066C370)($gp)
+    /* 26CB10 0036C990 8011838F */  lw         $v1, %gp_rel(_rxPipelineGlobalsOffset)($gp)
     /* 26CB14 0036C994 B0505524 */  addiu      $s5, $v0, %lo(ourGlobals)
     /* 26CB18 0036C998 2DB04000 */  daddu      $s6, $v0, $zero
     /* 26CB1C 0036C99C 21187500 */  addu       $v1, $v1, $s5
@@ -72,7 +72,7 @@ glabel func_0036C8E8
     /* 26CB4C 0036C9CC 00000000 */  nop
   .L0036C9D0:
     /* 26CB50 0036C9D0 32004012 */  beqz       $s2, .L0036CA9C
-    /* 26CB54 0036C9D4 8011828F */   lw        $v0, %gp_rel(D_0066C370)($gp)
+    /* 26CB54 0036C9D4 8011828F */   lw        $v0, %gp_rel(_rxPipelineGlobalsOffset)($gp)
     /* 26CB58 0036C9D8 0400648E */  lw         $a0, 0x4($s3)
     /* 26CB5C 0036C9DC 21105500 */  addu       $v0, $v0, $s5
     /* 26CB60 0036C9E0 0800658E */  lw         $a1, 0x8($s3)
@@ -100,7 +100,7 @@ glabel func_0036C8E8
     /* 26CBB4 0036CA34 FAFF4014 */  bnez       $v0, .L0036CA20
     /* 26CBB8 0036CA38 04006324 */   addiu     $v1, $v1, 0x4
   .L0036CA3C:
-    /* 26CBBC 0036CA3C 8011828F */  lw         $v0, %gp_rel(D_0066C370)($gp)
+    /* 26CBBC 0036CA3C 8011828F */  lw         $v0, %gp_rel(_rxPipelineGlobalsOffset)($gp)
     /* 26CBC0 0036CA40 B050C326 */  addiu      $v1, $s6, %lo(ourGlobals)
     /* 26CBC4 0036CA44 28000524 */  addiu      $a1, $zero, 0x28
     /* 26CBC8 0036CA48 0400668E */  lw         $a2, 0x4($s3)

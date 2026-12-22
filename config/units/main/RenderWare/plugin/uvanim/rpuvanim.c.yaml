@@ -1,0 +1,5 @@
+src: src/RenderWare/plugin/uvanim/rpuvanim.c
+compiler: ee-gcc2.95.3-136
+flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables -fno-common
+constants:
+  rcsid: 0x006520E8

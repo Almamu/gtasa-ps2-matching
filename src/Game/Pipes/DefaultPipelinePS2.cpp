@@ -500,7 +500,7 @@ extern RwUInt128 D_00601010;
 extern RwUInt128 D_00601020;
 extern RwUInt128 D_00601030;
 extern RwUInt128 D_00601040;
-extern const RwSurfaceProperties D_005FBCF0;  // a light's surface when it's on: 16, 0, 0 (PC's gLightSurfProps)
+extern RwSurfaceProperties gLightSurfProps;  // VehicleModelInfo.cpp's: a light's surface when it's on, 16, 0, 0
 
 #define ADD_TO_PKT(q) (*D_0066C270 = (q), D_0066C270++)
 
@@ -531,7 +531,7 @@ RwBool DefaultMaterialBridgeCallBack(RxPS2AllPipeData *pData)
         if (index != -1 && CVehicleModelInfo::ms_lightsOn[index])
         {
             pData->texture = CVehicleModelInfo::ms_pLightsOnTexture;
-            pData->surfProps = &D_005FBCF0;
+            pData->surfProps = &gLightSurfProps;
         }
     }
     else

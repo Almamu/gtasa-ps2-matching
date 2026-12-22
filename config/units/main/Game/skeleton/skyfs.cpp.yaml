@@ -2,6 +2,7 @@ src: src/Game/skeleton/skyfs.cpp
 matched:
 - CdAddFileToTable__FPCcUiUi
 - CdSearchFileTable__FP10sceCdlFILEPCc
+- D_005F7790
 - MakeCdFileName__FPcPCc
 - SkyInstallFileSystem__Fv
 - chdir

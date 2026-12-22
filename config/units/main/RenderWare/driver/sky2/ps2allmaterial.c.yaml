@@ -19,6 +19,9 @@ matched:
 - D_006015A0
 - D_006015B0
 - D_006015C0
+- D_00667BE8
+- D_00667BF0
+- D_00667BF4
 - GetSkyMaterialVifPrograms
 - PS2AllMatProcessInitData
 - RpAtomicPS2AllClear

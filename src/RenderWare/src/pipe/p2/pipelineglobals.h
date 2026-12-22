@@ -35,7 +35,7 @@ typedef struct RxPipelineGlobals
     RxPipeline *platformMaterialPipeline;
 } RxPipelineGlobals;
 
-extern RwInt32 D_0066C370;
-#define RXPIPELINEGLOBAL(var) (RWPLUGINOFFSET(RxPipelineGlobals, RwEngineInstance, D_0066C370)->var)
+extern RwInt32 _rxPipelineGlobalsOffset;
+#define RXPIPELINEGLOBAL(var) (RWPLUGINOFFSET(RxPipelineGlobals, RwEngineInstance, _rxPipelineGlobalsOffset)->var)
 
 #endif

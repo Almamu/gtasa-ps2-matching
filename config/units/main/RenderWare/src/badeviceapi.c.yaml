@@ -23,6 +23,7 @@ matched:
 - RwEngineStart
 - RwEngineStop
 - RwEngineTerm
+- _rwBuildDateTime
 - _rwDeviceSystemRequest
 - _rwGetNumEngineInstances
 - _rwMsbBit

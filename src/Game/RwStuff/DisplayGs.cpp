@@ -1,4 +1,5 @@
 #include "PS2GSState.h"
+#include "../Renderer/PostEffects.h"
 
 #include <sys/types.h>
 #include <eestruct.h>
@@ -23,13 +24,10 @@ struct GsDisplayState
 
 extern "C" sceGsDBuffDc D_008299A0;
 extern "C" GsDisplayState D_00829CD0;
-extern "C" RwInt32 D_0066C86C;
-extern "C" RwInt32 D_0066C870;
 
 struct GallerySpritePacket;
 void BuildGalleryDisplayPacket(GallerySpritePacket *packet, RwInt32);
 extern "C" GallerySpritePacket D_0086A240;
-extern "C" GallerySpritePacket *D_0066C868;
 extern "C" void SyncDCache(void *start, void *end);
 
 struct Ps2VideoMode
@@ -52,8 +50,8 @@ extern "C" void func_00511C40()
     D_00829CD0.field[0].dispfb = D_008299A0.disp[0].dispfb;
     D_008299A0.disp[0].pmode.ALP = 0x80;
     D_008299A0.disp[1].pmode.ALP = 0x80;
-    D_0066C868 = &D_0086A240;
-    D_00829CD0.chain[0] = D_00829CD0.chain[1] = D_00829CD0.chain[2] = D_00829CD0.chain[3] = D_0066C868;
+    CPostEffects::m_pDmaPkt = reinterpret_cast<RwUInt128 *>(&D_0086A240);
+    D_00829CD0.chain[0] = D_00829CD0.chain[1] = D_00829CD0.chain[2] = D_00829CD0.chain[3] = CPostEffects::m_pDmaPkt;
     D_00829CD0.field[1].display = D_008299A0.disp[1].display;
     D_00829CD0.field[1].dispfb = D_008299A0.disp[1].dispfb;
 
@@ -110,15 +108,15 @@ extern "C" void func_00511C40()
     const RwUInt32 endAddress = reinterpret_cast<RwUInt32>(&D_00829CD0 + 1);
     SyncDCache(&D_008299A0, reinterpret_cast<void *>(endAddress + 127));
 
-    D_0066C86C = D_008299A0.disp[0].display.DX;
-    D_0066C870 = D_008299A0.disp[0].display.DY;
+    CPostEffects::m_defScreenXPosn = D_008299A0.disp[0].display.DX;
+    CPostEffects::m_defScreenYPosn = D_008299A0.disp[0].display.DY;
 }
 
 void SetDisplayOffset(RwInt32 x, RwInt32 y)
 {
-    const RwInt32 adjustedX = x + D_0066C86C;
+    const RwInt32 adjustedX = x + CPostEffects::m_defScreenXPosn;
     RwInt32 adjustedY;
-    if (adjustedX < 0 || (adjustedY = y + D_0066C870) < 0)
+    if (adjustedX < 0 || (adjustedY = y + CPostEffects::m_defScreenYPosn) < 0)
         return;
 
     D_008299A0.disp[1].display.DX = adjustedX;

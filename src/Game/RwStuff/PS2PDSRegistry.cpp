@@ -57,7 +57,9 @@ struct PS2PDSPluginGlobals
     PS2PipelineRegistry registry;
 };
 
-extern PS2PDSPluginGlobals D_00604A70;
+// the plug-in's globals, in .data (name unknown); the code reaches the registry in them as D_00604A7C as well, a
+// symbol of its own (RpPDSPluginAttach loads both addresses, 0x003C1758)
+PS2PDSPluginGlobals D_00604A70 = {0};
 extern "C" PS2PipelineRegistry *func_003C1BF0(PS2PipelineRegistry *pRegistry);
 extern "C" void func_003C1DB0(PS2PipelineRegistry *pRegistry);
 

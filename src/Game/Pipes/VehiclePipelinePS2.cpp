@@ -419,7 +419,7 @@ extern RwFrame *D_0066C760;
 extern RwFrame *D_0066C770;
 extern RwMatrix D_00864730;  // CustomCarEnvMapPipeline.cpp's invEnvMapMatrix1
 extern RwMatrix D_00864770;  // and invEnvMapMatrix2
-extern const RwSurfaceProperties D_005FBCF0;  // a light's surface when it's on: 16, 0, 0 (PC's gLightSurfProps)
+extern RwSurfaceProperties gLightSurfProps;  // VehicleModelInfo.cpp's: a light's surface when it's on, 16, 0, 0
 extern RwTexture *gDirtTexture;
 
 // the atomic's id bits (CVisibilityPlugins::GetAtomicId) the bridge tests. Names invented
@@ -465,7 +465,7 @@ RwBool CVehiclePipelinePS2::BridgeCallBack(RxPS2AllPipeData *pData)
         if (index != -1 && CVehicleModelInfo::ms_lightsOn[index])
         {
             pData->texture = CVehicleModelInfo::ms_pLightsOnTexture;
-            pData->surfProps = &D_005FBCF0;
+            pData->surfProps = &gLightSurfProps;
         }
     }
     else
@@ -605,7 +605,7 @@ RwBool CVehiclePipelinePS2::EnvMapBridgeCallBack(RxPS2AllPipeData *pData)
         if (index != -1 && CVehicleModelInfo::ms_lightsOn[index])
         {
             pData->texture = CVehicleModelInfo::ms_pLightsOnTexture;
-            pData->surfProps = &D_005FBCF0;
+            pData->surfProps = &gLightSurfProps;
         }
     }
     else

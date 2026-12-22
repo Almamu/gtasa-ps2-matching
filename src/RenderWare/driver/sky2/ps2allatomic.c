@@ -908,12 +908,12 @@ typedef struct SkyMatNodeData
 /* the lights' upload packet: its VIF tag and up to 128 qwords of lights (name unknown) */
 RwUInt128 D_0082AA40[129];
 extern RwRGBA D_00667BD8[];
-extern RwInt32 D_0066C370;
+extern RwInt32 _rxPipelineGlobalsOffset;
 extern RwModuleInfo resourcesModule;
 extern void func_00363E38(RwMatrix *transform, RwReal *lights, RwUInt32 numQW);
 extern RwBool func_003915B8(RxPS2AllPipeData *ps2AllPipeData);
 
-#define RXPIPELINEGLOBAL(var) (RWPLUGINOFFSET(struct { RwUInt8 pad[0x44]; RxPipeline *currentMaterialPipeline; }, RwEngineInstance, D_0066C370)->var)
+#define RXPIPELINEGLOBAL(var) (RWPLUGINOFFSET(struct { RwUInt8 pad[0x44]; RxPipeline *currentMaterialPipeline; }, RwEngineInstance, _rxPipelineGlobalsOffset)->var)
 #define RWRESOURCESGLOBAL(var) (RWPLUGINOFFSET(struct { RwUInt8 pad[0x24]; RwLinkList *usedEntries; }, RwEngineInstance, resourcesModule.globalsOffset)->var)
 
 /* The PS2All.csl node body (RenderWare's PS2AllNodeBody, name invented): the object setup callback, the lights' packet

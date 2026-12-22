@@ -1527,7 +1527,10 @@ typedef struct SkyIm3DGlobals
 /* The mesh header Im3D renders from (one mesh) and its material (names unknown) */
 SkyIm3DMeshHeader D_00601370 = {{0, 1, 0, 0, 0}, {NULL, 0, NULL}};
 RpMaterial D_00601390 = {NULL, {255, 255, 255, 254}, NULL, {1.0f, 1.0f, 1.0f}, 1, 0};
-extern RwMeshCache D_00667BE8;
+/* Im3D's mesh cache: a single entry (name unknown), and two words after it that nothing refers to (names unknown) */
+RwMeshCache D_00667BE8 = {1, {NULL}};
+RwUInt32 D_00667BF0 = 0;
+RwUInt32 D_00667BF4 = 0;
 extern RwInt32 D_0066C3C0;
 
 #define SkyIm3DPS2AllGetMeshHeaderMeshCacheMacro(_stash, _p2apd)                                   \

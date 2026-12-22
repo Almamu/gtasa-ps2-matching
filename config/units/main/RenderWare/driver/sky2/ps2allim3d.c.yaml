@@ -1,0 +1,5 @@
+src: src/RenderWare/driver/sky2/ps2allim3d.c
+compiler: ee-gcc2.95.3-136
+flags: -O3 -ffast-math -fstrict-aliasing -fmove-all-movables -funroll-loops -freduce-all-givs -fno-common
+constants:
+  rcsid: 0x0064F9A8

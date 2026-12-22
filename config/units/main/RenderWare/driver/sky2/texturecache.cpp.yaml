@@ -9,6 +9,9 @@ matched:
 - D_0064F4C8
 - D_0064F4E8
 - D_00667AF0
+- D_00667AF4
+- D_00667AF8
+- D_00667AFC
 - D_0082A880
 - FlushTextureCache__Fv
 - GetRasterCacheUploadCallBack__Fv

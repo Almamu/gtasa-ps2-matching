@@ -63,6 +63,9 @@ typedef struct SkinGlobals
     /* the PS2 setup callback's lighting, when set (0x003C32A8): RenderWare's RxWorldLightingCallBack, called with
        rpATOMIC and the atomic in place of the default lighting. Name invented */
     void (*lightingCallBack)(RwInt32 objectType, void *object);
+    /* two words after it that nothing refers to: _rpSkinGlobals is 0x30 bytes, up to baclumpapi.c's .data (0x006011F0).
+       Name invented */
+    RwUInt32 unused[2];
 } SkinGlobals;
 
 /* _rpSkinGlobals */

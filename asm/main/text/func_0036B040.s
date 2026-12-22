@@ -94,7 +94,7 @@ glabel PipelineNodeDestroy
     /* 26B2E4 0036B164 2B204401 */  sltu       $a0, $t2, $a0
     /* 26B2E8 0036B168 B2008010 */  beqz       $a0, .L0036B434
     /* 26B2EC 0036B16C 8200023C */   lui       $v0, %hi(ourGlobals)
-    /* 26B2F0 0036B170 8011838F */  lw         $v1, %gp_rel(D_0066C370)($gp)
+    /* 26B2F0 0036B170 8011838F */  lw         $v1, %gp_rel(_rxPipelineGlobalsOffset)($gp)
     /* 26B2F4 0036B174 2D404000 */  daddu      $t0, $v0, $zero
     /* 26B2F8 0036B178 28000524 */  addiu      $a1, $zero, 0x28
     /* 26B2FC 0036B17C B0504224 */  addiu      $v0, $v0, %lo(ourGlobals)
@@ -158,7 +158,7 @@ glabel PipelineNodeDestroy
     /* 26B3D0 0036B250 2B10E500 */  sltu       $v0, $a3, $a1
     /* 26B3D4 0036B254 D2FF4014 */  bnez       $v0, .L0036B1A0
     /* 26B3D8 0036B258 8000C424 */   addiu     $a0, $a2, 0x80
-    /* 26B3DC 0036B25C 8011838F */  lw         $v1, %gp_rel(D_0066C370)($gp)
+    /* 26B3DC 0036B25C 8011838F */  lw         $v1, %gp_rel(_rxPipelineGlobalsOffset)($gp)
     /* 26B3E0 0036B260 B0500225 */  addiu      $v0, $t0, %lo(ourGlobals)
     /* 26B3E4 0036B264 28000424 */  addiu      $a0, $zero, 0x28
     /* 26B3E8 0036B268 0800068E */  lw         $a2, 0x8($s0)

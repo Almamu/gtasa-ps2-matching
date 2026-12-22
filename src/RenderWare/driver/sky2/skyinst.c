@@ -38,7 +38,12 @@ RwUInt128 D_00600F70 = 0;
 extern RwUInt128 D_00600FF0;
 extern RwUInt128 D_00600FE0;
 RwUInt32 D_00667AD8 = 0; /* unsigned: the batch size search compares unsigned (0x00364424) */
-extern RwUInt32 D_00667ADC;
+RwUInt32 D_00667ADC = 0;
+/* four words after it that nothing refers to, the first two 1 (names unknown) */
+RwUInt32 D_00667AE0 = 1;
+RwUInt32 D_00667AE4 = 1;
+RwUInt32 D_00667AE8 = 0;
+RwUInt32 D_00667AEC = 0;
 
 #define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
 #define ADD_TO_LOCAL_PKT(_q) MACRO_START { *pkt++ = (_q); } MACRO_STOP

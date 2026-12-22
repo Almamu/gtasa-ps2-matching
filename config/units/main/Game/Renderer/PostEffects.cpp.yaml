@@ -110,6 +110,8 @@ matched:
 - m_colourLeftUOffset__12CPostEffects
 - m_colourRightUOffset__12CPostEffects
 - m_colourTopVOffset__12CPostEffects
+- m_defScreenXPosn__12CPostEffects
+- m_defScreenYPosn__12CPostEffects
 - m_fHeatHazeFXFadeSpeed__12CPostEffects
 - m_fHeatHazeFXInsideBuildingFadeSpeed__12CPostEffects
 - m_fInfraredVisionFilterRadius__12CPostEffects
@@ -120,6 +122,7 @@ matched:
 - m_fWaterFXStartUnderWaterness__12CPostEffects
 - m_fWaterFullDarknessDepth__12CPostEffects
 - m_grainStrength__12CPostEffects
+- m_pDmaPkt__12CPostEffects
 - m_pGrainRaster__12CPostEffects
 - m_waterCol__12CPostEffects
 - m_waterEnable__12CPostEffects

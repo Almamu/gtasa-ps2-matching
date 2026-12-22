@@ -529,7 +529,7 @@ SECTIONS
         build/asm/mpeg/data/data/D_0089D220.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089D240.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089D260.rodata.s.o(.rodata);
-        build/asm/mpeg/data/data/D_0089D284.rodata.s.o(.rodata);
+        build/asm/mpeg/data/data/readonly_alignment_padding.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089D300.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089D328.rodata.s.o(.rodata);
         build/asm/mpeg/data/data/D_0089D348.rodata.s.o(.rodata);

@@ -2,12 +2,19 @@ src: src/RenderWare/driver/sky2/badma.c
 compiler: ee-gcc2.95.3-136
 flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables -fno-common
 matched:
+- D_006679E8
+- D_006679EC
+- D_006679F0
+- D_006679F4
 - D_0066C270
 - D_0066C274
 - D_0066C278
 - D_0066C27C
 - D_0066C27D
 - D_0066C27E
+- D_0066C280
+- D_0066C284
+- D_0066C288
 - D_0066C28C
 - D_0066C290
 - D_0066C294
@@ -29,6 +36,8 @@ matched:
 - D_0066C2F4
 - D_0066C2F8
 - D_0066C2FA
+- D_0066C2FC
+- D_0066C300
 - D_008299A0
 - D_00829D70
 - D_00829D80
@@ -36,6 +45,7 @@ matched:
 - D_00829DA0
 - SkyDMARemoveHandlers
 - _rwDMADmaClose
+- _rwDMAFlipPending
 - _rwDMAHook
 - _rwDMAMinVsyncCntSet
 - _rwDMAPreAlloc
@@ -69,6 +79,9 @@ matched:
 - rwDMAHandlerGIFHid
 - rwDMAHandlerVIF1Hid
 - rwDMAMinVsyncCnt
+- rwDMAOwnGIF
+- rwDMAOwnVIF1
+- rwDMAOwnVSYNC
 - rwDMAPURefSize
 - rwDMAVIFGate
 - rwDMAWaited

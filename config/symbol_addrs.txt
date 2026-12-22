@@ -45,10 +45,38 @@ D_006679BC = 0x006679BC;
 D_00667B98 = 0x00667B98;
 D_00667BD0 = 0x00667BD0;
 
-// PostEffects.cpp's gallery sprite packet, which only DisplayGs.cpp refers to
+// PostEffects.cpp's gallery sprite packet, which only DisplayGs.cpp refers to, and its pointer to it (which only
+// DisplayGs.cpp's unmatched func_00511C40 sets)
 D_0086A240 = 0x0086A240;
+m_pDmaPkt__12CPostEffects = 0x0066C868;
+
+// badma.c's variables that nothing refers to: four .sdata words after rwDMAOwnGIF (the first 1) and three .sbss
+// words, after D_0066C280 and the $gp the handlers switch to (D_0066C2FC)
+D_006679E8 = 0x006679E8;
+D_006679EC = 0x006679EC;
+D_006679F0 = 0x006679F0;
+D_006679F4 = 0x006679F4;
+D_0066C284 = 0x0066C284;
+D_0066C288 = 0x0066C288;
+D_0066C300 = 0x0066C300;
+
+// basky.c's, skyinst.c's and texturecache.cpp's .sdata words that nothing refers to, after D_00667A98, D_00667ADC
+// and D_00667AF4
+D_00667A9C = 0x00667A9C;
+D_00667AA0 = 0x00667AA0;
+D_00667AE0 = 0x00667AE0;
+D_00667AE4 = 0x00667AE4;
+D_00667AE8 = 0x00667AE8;
+D_00667AEC = 0x00667AEC;
+D_00667AF8 = 0x00667AF8;
+D_00667AFC = 0x00667AFC;
+
+// ps2allmaterial.c's .sdata words that nothing refers to, after Im3D's mesh cache (D_00667BE8)
+D_00667BF0 = 0x00667BF0;
+D_00667BF4 = 0x00667BF4;
 
 // The Sky driver's variables only C code (or nothing) refers to, which the units place under these names
+D_0064B600 = 0x0064B600;
 D_00600F50 = 0x00600F50;
 D_00600F80 = 0x00600F80;
 D_00600FB0 = 0x00600FB0;
@@ -1870,7 +1898,7 @@ D_00667D30 = 0x00667D30;
 D_0064F688 = 0x0064F688;
 D_006520E8 = 0x006520E8;
 D_0064E290 = 0x0064E290;
-D_0064E2D0 = 0x0064E2D0;
+_rwBuildDateTime = 0x0064E2D0; // badeviceapi.c's build stamp
 D_00667944 = 0x00667944;
 D_00667B3C = 0x00667B3C;
 D_00667B5C = 0x00667B5C;

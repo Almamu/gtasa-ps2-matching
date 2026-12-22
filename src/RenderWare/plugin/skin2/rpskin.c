@@ -26,6 +26,9 @@ RwInt32 D_00667B34 = 20;
 RwInt32 D_00667B38 = 1;
 RwFreeList D_0082A900;
 
+/* _rpSkinGlobals, in .data */
+SkinGlobals D_006011C0 = {0};
+
 extern RwInt32 RpAtomicGetPluginOffset(RwUInt32 pluginID);
 extern RwInt32 RpAtomicSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack callback);
 extern RwInt32 RpAtomicSetStreamRightsCallBack(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack callback);

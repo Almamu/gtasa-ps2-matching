@@ -346,7 +346,10 @@ extern "C" RwBool skyTexCacheCloseCache()
 
 extern "C" void _skyTexCacheNullUploadRaster(RwRaster *, RwBool);
 extern "C" void func_00367EC8(RwRaster *raster, RwBool lock);
-extern RwInt32 D_00667AF4;
+RwInt32 D_00667AF4 = 0;
+// two words after it that nothing refers to, both 1 (names unknown)
+RwInt32 D_00667AF8 = 1;
+RwInt32 D_00667AFC = 1;
 
 // The upload packet's fixed qwords: TEXFLUSH, TRXPOS, TRXDIR and its GIF tag (A+D, five registers).
 RwUInt128 D_0082A880[4];

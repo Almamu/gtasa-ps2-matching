@@ -102,6 +102,8 @@ unsigned int D_0089D940[16] __attribute__((aligned(64)));
 unsigned int _sce_sdr_transIntr0Hdr = 0, _sce_sdr_transIntr1Hdr = 0, _sce_sdr_spu2IntrHdr = 0;
 unsigned int _sce_sdr_transIntr0Arg = 0, _sce_sdr_transIntr1Arg = 0, _sce_sdr_spu2IntrArg = 0;
 void *_sce_sdr_transIntr0Gp = 0, *_sce_sdr_transIntr1Gp = 0, *_sce_sdr_spu2IntrGp = 0;
+/* a word after them that nothing refers to, -1 (name unknown) */
+int D_0089CCBC = -1;
 
 /* TODO(#945): Replace the SDK inline-assembly GP reads and switches used by the RPC callbacks. */
 int sceSdRemote(int blocking, ...)

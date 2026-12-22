@@ -6,7 +6,9 @@ out of the counts like the libraries' code (progress.LIBRARIES).
 The libraries are linked after the game, so their data is in a few blocks of each section (BLOCKS), with some of
 the game's interleaved (the game code linked between libcdvd and libpad brings its own). Inside the blocks, an asm
 file is the libraries' when library code references it (libc's ctype table, say, which the game uses too), or
-when nothing does and it lies between two that are (strings, padding). Outside them, references from library
+when nothing does and it lies between two that are (strings, padding), or is a library's version string
+(`__ps2_libinfo__`, "PsIIlibcdvd 3000": no code refers to it, and the game code linked before libpad's
+brings its own data). Outside them, references from library
 code to data are constants splat took for addresses.
 """
 import bisect
@@ -25,7 +27,7 @@ spec.loader.exec_module(progress)
 
 BLOCKS = {
     "main": [
-        (0x00627790, 0x0062B400),  # .rodata: libcdvd, libgcc ... libc
+        (0x00627780, 0x0062B400),  # .rodata: libcdvd (from its __ps2_libinfo__), libgcc ... libc
         (0x006524A0, 0x00655670),  # .rodata: libpad ... libc (ctype, locale)
         (0x00663180, 0x00663200),  # .data: Metrowerks' runtime
         (0x0066CEC0, 0x0066D040),  # .bss: crt0's _args (the link put crt0.o's .bss after the first game file's)
@@ -83,9 +85,18 @@ def library_data(target: str) -> list[int]:
 
     candidates = [o for o in data if in_blocks(o)]
     kind = {o: users(o) for o in candidates}
+    # what the units place is the game's, whoever refers to it (a matched function's jump table has no asm left to
+    # refer to it)
+    for o in progress.matched_addresses(target, addrs):
+        if o in kind:
+            kind[o] = kind[o] | {"game"}
+    from elfinfo import load_image
+    image = load_image(str(t["original"]))
     result = []
     for i, o in enumerate(candidates):
         if "lib" in kind[o]:
+            result.append(o)
+        elif not kind[o] and image.data[o - image.vram:o - image.vram + 4] == b"PsII":
             result.append(o)
         elif not kind[o]:
             before = next((kind[c] for c in reversed(candidates[:i]) if kind[c]), set())
