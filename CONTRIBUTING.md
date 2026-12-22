@@ -550,7 +550,7 @@ later) and once after it (physical registers, so reusing a register adds an orde
    bitfield (`disp[0].pmode.ALP` is one byte at +1), a pointer local, an inline returning the address, a `u_char *`
    cast, a loop it unrolls; only a variable index (`disp[gi]`: the element's access a set, kind 2) or a structure copied
    through a cast pointer (`a = *(T *)&g.m;`, a set of every address-taken object, lwc1/swc1 pairs) is wider
-   (DisplayGs.cpp's func_00511C40, 2026-12-22: a harness file read through `tools/mwsim/dump.py`'s compile_dump with
+   (DisplayGs.cpp's InitialiseDisplayBuffers, 2026-12-22: a harness file read through `tools/mwsim/dump.py`'s compile_dump with
    `sched=1`, which prints each instruction's alias object). A call (or anything else with flag
    0x100108) after everything before it and before everything after it; an instruction with no successor before the
    block's final branch. An edge's latency is the *earlier* instruction's latency, for the anti and output edges too,
@@ -673,9 +673,9 @@ the flag at each function's start made to store 1 (file offset 0xfffd4, `c6 05 7
 runs. (The offsets are the stored byte's; each instruction starts 6 bytes earlier.) Of the unmatched functions these
 have it off (2026-12-17): CWeaponEffects::Render, CAutomobile::UpdateWheelMatrix (matched since) and
 HydraulicControl, CCollision's TestLineOfSight, ProcessLineOfSight, ProcessVerticalLine and ProcessColModels,
-CShadows::RenderStoredShadows, COccluder::ProcessOneOccluder, CPopulation::AddPed, DisplayGs.cpp's func_00511C40,
-CCarCtrl::GenerateOneRandomCar, CTimeCycle::CalcColoursForPoint and CClouds::Render. Compile the unit with each
-(`tools/build.py`'s `MWCC` pointed at the copy) and compare with the game: the right
+CShadows::RenderStoredShadows, COccluder::ProcessOneOccluder, CPopulation::AddPed, DisplayGs.cpp's
+InitialiseDisplayBuffers, CCarCtrl::GenerateOneRandomCar, CTimeCycle::CalcColoursForPoint and CClouds::Render.
+Compile the unit with each (`tools/build.py`'s `MWCC` pointed at the copy) and compare with the game: the right
 state is the one far closer (flipping it typically changes a few hundred instructions of a large function). Swept
 this way (2026-12-17), every unmatched Metrowerks function with a known address (main, MC.PM, INIT.PM) already has the
 game's state, and `tools/auto-match.py` run over every unit and overlay with either copy matches no function that the
@@ -872,7 +872,7 @@ last pass left before the branch.
 - Under `-fstrict-aliasing` the alias sets are c_get_alias_set's: signed and unsigned variants share one (`RwBool`
   and `RwUInt32` conflict), every pointer type has its own, a C++ `bool` (4 bytes in ee-g++, an `lw`) has its own,
   and an access straight through a union member is set 0, conflicting with everything. PS2PDSRegistry.cpp's
-  func_003C19E8 needs all three: the realloc hook's load passes the capacity's store (0x003C1AB8), the material ID's
+  PS2PipelineRegistryAdd needs all three: the realloc hook's load passes the capacity's store (0x003C1AB8), the material ID's
   store passes the `bool` flag's load (0x003C1B04), and the definition's union store makes the entries reload
   (0x003C1B4C).
 - cse makes the **first constant address it expands** in a block the base for the block's other `symbol + offset`

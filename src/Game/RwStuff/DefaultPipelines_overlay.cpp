@@ -8,7 +8,7 @@ extern const PS2MaterialCluster D_00601530;
 extern const PS2MaterialCluster D_00601550;
 extern const PS2MaterialCluster D_00601570;
 extern const PS2MaterialCluster D_00601580;
-extern const RwUInt32 D_00667D20[];
+extern const RwUInt32 gPDSGenericVU1Code[];
 extern "C" RwBool func_00393E18(RxPS2AllPipeData *pData);
 extern "C" RwBool func_00392658();
 extern "C" RwBool SkyMaterialInstance();
@@ -17,7 +17,7 @@ typedef void (*PS2MaterialPipelineCallBack)();
 // DefaultPipelinePS2.cpp's atomic setup callbacks: the default pipeline's and the skinned one's
 RwBool DefaultAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 RwBool DefaultSkinAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
-extern "C" RxPipeline *func_003C2160(PS2AtomicPipelineDefinition *pDefinition);
+extern "C" RxPipeline *RpPDSSkyObjPipeCreate(PS2AtomicPipelineDefinition *pDefinition);
 
 extern RxPipeline *gDefaultAtomicPipeline;
 extern RxPipeline *gDefaultSkinAtomicPipeline;
@@ -32,15 +32,15 @@ RwBool InitialiseDefaultAtomicPipelines()
         {{&D_00601530, 0}, {&D_00601550, 2}, {&D_00601570, 4}, {&D_00601580, 5}, {NULL, 10}, {NULL, 10}, {NULL, 10},
          {NULL, 10}, {NULL, 10}, {NULL, 10}},
         {4, 4, 0x45, 0x17, 0x114},
-        D_00667D20,
+        gPDSGenericVU1Code,
         {(PS2MaterialPipelineCallBack)func_00393E18, (PS2MaterialPipelineCallBack)func_00392658,
          (PS2MaterialPipelineCallBack)SkyMaterialInstance, (PS2MaterialPipelineCallBack)DefaultMaterialBridgeCallBack,
          NULL}
     };
 
-    gDefaultAtomicPipeline = func_003C2160(&atomicDefinition);
-    gDefaultSkinAtomicPipeline = func_003C2160(&skinAtomicDefinition);
-    gDefaultMaterialPipeline = func_003C1F30(&materialDefinition);
+    gDefaultAtomicPipeline = RpPDSSkyObjPipeCreate(&atomicDefinition);
+    gDefaultSkinAtomicPipeline = RpPDSSkyObjPipeCreate(&skinAtomicDefinition);
+    gDefaultMaterialPipeline = RpPDSSkyMatPipeCreate(&materialDefinition);
 
     RxPipeline *pPipeline = GetPS2Pipeline(0x11002);
     RxNodeDefinition *pNodeDefinition = RxNodeDefinitionGetPS2Atomic();

@@ -615,8 +615,8 @@ def span_end(objects: dict, starts: list[int], by_addr: dict[int, str], addr: in
     if i == len(starts):
         # nothing after them: the padding at the end of an overlay's .bss, which the link script's ALIGN(0x80) makes
         # (jpeg.cpp's gJpegLoadImage, JPEG.PM's last variable); main's .bss ends with no such alignment
-        # (`padded_end`): its last file (0x88D950, after AtomicMaterialPipelines_overlay.cpp's D_0088D940) keeps its
-        # bytes, which _overlay_load follows
+        # (`padded_end`): its last file (0x88D950, after AtomicMaterialPipelines_overlay.cpp's
+        # gTexturedTrianglesAlternateNormalCluster) keeps its bytes, which _overlay_load follows
         return gap if padded_end else end
     align = lowest_bit_alignment(starts[i], True)
     return gap if (end + align - 1) & ~(align - 1) == starts[i] else end
@@ -633,8 +633,8 @@ def span_names(t: dict) -> dict[int, str]:
             if UNNAMED.match(by_addr.get(a, "D_00000000")):
                 by_addr[a] = name
         # nor is a variable a unit lists, whatever name the address goes by here (AtomicMaterialPipelines_overlay.cpp's
-        # D_00856350, right after its D_00856340; DefaultPipelinePS2.cpp's gDefaultSkinAtomicPipeline, which
-        # symbol_addrs.overlay-refs.txt can call D_0066C42C)
+        # gSpriteQuadsAlternateUser3Cluster, right after its gSpriteQuadsAlternateXyzCluster; DefaultPipelinePS2.cpp's
+        # gDefaultSkinAtomicPipeline, which symbol_addrs.overlay-refs.txt can call D_0066C42C)
         for name in unit.get("matched") or []:
             if name in addrs and UNNAMED.match(by_addr.get(addrs[name], "D_00000000")):
                 by_addr[addrs[name]] = f"{name} (placed)"

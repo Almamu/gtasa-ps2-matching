@@ -1,5 +1,5 @@
 src: src/Game/RwStuff/DisplayGs.cpp
 matched:
 - BuildGalleryDisplayPacket__FP19GallerySpritePacketi
+- InitialiseDisplayBuffers
 - SetDisplayOffset__Fii
-- func_00511C40

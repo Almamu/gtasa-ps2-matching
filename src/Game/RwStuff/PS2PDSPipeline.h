@@ -12,9 +12,9 @@ struct PS2AtomicPipelineDefinition
 };
 
 // The definition is a union member: an access straight through a union is in alias set 0 under -fstrict-aliasing,
-// so the registry's store of it orders the loads after it (func_003C19E8 reloads the entries and the pipelinesBuilt
-// flag after it, 0x003C1AFC, 0x003C1B4C). TODO(#1578): the union's other members (the definitions' own pointer types,
-// presumably) are not known.
+// so the registry's store of it orders the loads after it (PS2PipelineRegistryAdd reloads the entries and the
+// pipelinesBuilt flag after it, 0x003C1AFC, 0x003C1B4C). TODO(#1578): the union's other members (the definitions' own
+// pointer types, presumably) are not known.
 struct PS2PipelineRegistration
 {
     union

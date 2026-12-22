@@ -932,10 +932,10 @@ void CPostEffects::Render()
 }
 
 extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
-extern "C" RwInt32 func_0051C3C0(RwRaster *pRaster, RwInt32 *pBufferWidth, RwInt32 *pPixelFormat);
+extern "C" RwInt32 GetRasterGsBufferInfo(RwRaster *pRaster, RwInt32 *pBufferWidth, RwInt32 *pPixelFormat);
 extern RwUInt128 *D_0066C270;
 extern RwInt16 D_0066C8A0;
-extern "C" RwInt32 func_0051C420(RwInt32 *pPixelFormat);
+extern "C" RwInt32 GetZBufferGsBufferInfo(RwInt32 *pPixelFormat);
 extern "C" RwInt64 D_00667A20;
 extern long D_00667A40;
 extern long D_00667A58;
@@ -1208,9 +1208,9 @@ void CPostEffects::HeatHazeFX(float fIntensity, bool bAlphaMaskMode)
 
     RwRaster *raster = GetGalleryRaster();
     RwInt32 width, format, depthFormat;
-    const RwInt32 basePointer = func_0051C3C0(raster, &width, &format);
-    const RwInt32 depthBasePointer = func_0051C420(&depthFormat);
-    const RwInt32 galleryBasePointer = func_0051C3C0(raster, &width, &format);
+    const RwInt32 basePointer = GetRasterGsBufferInfo(raster, &width, &format);
+    const RwInt32 depthBasePointer = GetZBufferGsBufferInfo(&depthFormat);
+    const RwInt32 galleryBasePointer = GetRasterGsBufferInfo(raster, &width, &format);
     RwUInt32 numSpriteRegisters = 1 + NUM_HEAT_HAZE_PARTICLES * 4;
     if (m_bHeatHazeMaskModeTest)
         numSpriteRegisters = 3;
@@ -1362,9 +1362,9 @@ void CPostEffects::Radiosity(Int32 intensityLimit, Int32 filterPasses, Int32 ren
     Int32 finalSizeY = downsampleSizeY;
     RwRaster *pRaster = GetGalleryRaster();
     RwInt32 width, format, depthFormat;
-    const RwInt32 frameBasePointer = func_0051C3C0(pRaster, &width, &format);
-    const RwInt32 depthBasePointer = func_0051C420(&depthFormat);
-    const RwInt32 basePointer = func_0051C3C0(pRaster, &width, &format);
+    const RwInt32 frameBasePointer = GetRasterGsBufferInfo(pRaster, &width, &format);
+    const RwInt32 depthBasePointer = GetZBufferGsBufferInfo(&depthFormat);
+    const RwInt32 basePointer = GetRasterGsBufferInfo(pRaster, &width, &format);
     const RwInt32 numStrips = DEFAULT_SCREEN_WIDTH / 32;
 
     RwInt32 setupRegisters, filterRegisters, renderRegisters;
@@ -1547,9 +1547,9 @@ void CPostEffects::CCTV()
     RwRaster *raster = GetGalleryRaster();
     RwInt32 width, colorFormat, depthFormat;
     // The retail setup queries the gallery and depth raster formats before reserving the scanline packet (0x0051896C).
-    func_0051C3C0(raster, &width, &colorFormat);
-    func_0051C420(&depthFormat);
-    func_0051C3C0(raster, &width, &colorFormat);
+    GetRasterGsBufferInfo(raster, &width, &colorFormat);
+    GetZBufferGsBufferInfo(&depthFormat);
+    GetRasterGsBufferInfo(raster, &width, &colorFormat);
 
     const RwInt32 lineHeight = 2;
     const RwInt32 numLines = DEFAULT_SCREEN_HEIGHT / (lineHeight * 2);
@@ -1696,9 +1696,9 @@ void CPostEffects::SpeedFX(float speed)
 
     RwInt32 width, format, depthFormat;
     RwRaster *pRaster = GetGalleryRaster();
-    const RwInt32 basePointer = func_0051C3C0(pRaster, &width, &format);
-    const RwInt32 depthBasePointer = func_0051C420(&depthFormat);
-    const RwInt32 basePointer2 = func_0051C3C0(pRaster, &width, &format);
+    const RwInt32 basePointer = GetRasterGsBufferInfo(pRaster, &width, &format);
+    const RwInt32 depthBasePointer = GetZBufferGsBufferInfo(&depthFormat);
+    const RwInt32 basePointer2 = GetRasterGsBufferInfo(pRaster, &width, &format);
     const RwUInt32 registerCount = numStrips * (fxLoop * 4) + 20;
     if (!func_0034E968(0x80000000u, registerCount + 1))
         return;
@@ -1873,7 +1873,7 @@ bool CPostEffects::IsVisionFXActive()
 void CPostEffects::SetFilterMainColour(RwRaster *pRaster, RwRGBA colour)
 {
     RwInt32 width, format;
-    const RwUInt32 basePointer = func_0051C3C0(pRaster, &width, &format);
+    const RwUInt32 basePointer = GetRasterGsBufferInfo(pRaster, &width, &format);
     const RwInt32 registerCount = 12;
     if (func_0034E968(0x80000000u, registerCount + 1))
     {
@@ -1932,8 +1932,8 @@ extern RwInt32 GetRasterTex0BasePointer(RwRaster *pRaster);
 void CPostEffects::ColourFilter(RwRGBA col1, RwRGBA col2)
 {
     RwInt32 width, format, depthFormat;
-    const RwUInt32 basePointer = func_0051C3C0(GetGalleryRaster(), &width, &format);
-    const RwUInt32 depthBasePointer = func_0051C420(&depthFormat);
+    const RwUInt32 basePointer = GetRasterGsBufferInfo(GetGalleryRaster(), &width, &format);
+    const RwUInt32 depthBasePointer = GetZBufferGsBufferInfo(&depthFormat);
     const RwInt32 numStrips = DEFAULT_SCREEN_WIDTH / 32;
     const RwUInt32 registerCount = 186 + (width >> 5) * 4;
     if (!func_0034E968(0x80000000u, registerCount + 1))
@@ -2023,7 +2023,7 @@ void CPostEffects::ColourFilter(RwRGBA col1, RwRGBA col2)
 void CPostEffects::Grain(int32 strengthMask, bool update)
 {
     RwInt32 width, format;
-    const RwUInt32 basePointer = func_0051C3C0(GetGalleryRaster(), &width, &format);
+    const RwUInt32 basePointer = GetRasterGsBufferInfo(GetGalleryRaster(), &width, &format);
 
     if (update)
     {
@@ -2096,8 +2096,8 @@ void CPostEffects::Grain(int32 strengthMask, bool update)
 void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, int32 strength, float speed, float freq)
 {
     RwInt32 width, format, depthFormat;
-    const RwInt32 basePointer = func_0051C3C0(GetGalleryRaster(), &width, &format);
-    const RwUInt32 depthBasePointer = func_0051C420(&depthFormat);
+    const RwInt32 basePointer = GetRasterGsBufferInfo(GetGalleryRaster(), &width, &format);
+    const RwUInt32 depthBasePointer = GetZBufferGsBufferInfo(&depthFormat);
     const RwInt32 rowHeight = yoffset;
     const RwUInt32 registerCount = (width >> 5) * 4 + 20 + (DEFAULT_SCREEN_HEIGHT / rowHeight + 1) * 4;
 
@@ -2197,8 +2197,8 @@ void RenderFogOverride(RwInt32 shade)
     // that: `fade = shade - 1` has no copy, and a plain `fadeShade--;` is moved down to fade's uses at the end
     RwInt32 fadeShade = shade;
     RwInt32 width, format, depthFormat;
-    const RwInt32 basePointer = func_0051C3C0(GetGalleryRaster(), &width, &format);
-    const RwUInt32 depthBasePointer = func_0051C420(&depthFormat);
+    const RwInt32 basePointer = GetRasterGsBufferInfo(GetGalleryRaster(), &width, &format);
+    const RwUInt32 depthBasePointer = GetZBufferGsBufferInfo(&depthFormat);
     const RwInt32 fade = --fadeShade;
     const RwInt32 numStrips = (width / 2 - 32) / 128 + 1;
     const RwUInt32 registerCount = (width >> 4) * 4 + 62 + numStrips * 37;

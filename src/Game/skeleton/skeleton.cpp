@@ -155,13 +155,13 @@ void RsMouseSetPos(RwV2d *pos)
 }
 
 #ifdef GTA_PS2
-extern "C" void func_00511BC0();
+extern "C" void SelectDefaultVideoMode();
 #endif
 
 RwBool RsSelectDevice()
 {
 #ifdef GTA_PS2
-    func_00511BC0();
+    SelectDefaultVideoMode();
     return TRUE;
 #else
     return psSelectDevice();
@@ -590,7 +590,7 @@ extern "C" int gTextureCacheNumEntries;
 extern "C" RwBool _rwDMAPreAlloc(RwUInt32 bufferSize, RwUInt16 entryCount, RwUInt128 *memory);
 extern "C" void _rwDMAMinVsyncCntSet(RwUInt8 value);
 extern "C" RwBool func_0035ACE0(RwBool enabled);
-extern "C" void func_00511C40();
+extern "C" void InitialiseDisplayBuffers();
 #endif
 
 RwBool RsRwInitialize(void *displayID)
@@ -658,7 +658,7 @@ RwBool RsRwInitialize(void *displayID)
     }
 
 #ifdef GTA_PS2
-    func_00511C40();
+    InitialiseDisplayBuffers();
 #endif
     RsEventHandler(rsREGISTERIMAGELOADER, NULL);
 

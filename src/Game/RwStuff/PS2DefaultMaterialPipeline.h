@@ -20,4 +20,4 @@ struct PS2DefaultMaterialPipelineDefinition
     void (*callbacks[5])();
 };
 
-extern "C" RxPipeline *func_003C1F30(PS2DefaultMaterialPipelineDefinition *pDefinition);
+extern "C" RxPipeline *RpPDSSkyMatPipeCreate(PS2DefaultMaterialPipelineDefinition *pDefinition);

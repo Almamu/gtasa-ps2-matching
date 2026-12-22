@@ -37,7 +37,7 @@ extern "C" int sceGsSetDefLoadImage(sceGsLoadImage *pPacket, short basePointer, 
                                      short x, short y, short width, short height);
 extern "C" int sceGsExecLoadImage(sceGsLoadImage *pPacket, RwUInt128 *pPixels);
 extern "C" void func_0034DD70();
-extern "C" int32 func_0051C3C0(RwRaster *pRaster, int32 *pBufferWidth, int32 *pPixelFormat);
+extern "C" int32 GetRasterGsBufferInfo(RwRaster *pRaster, int32 *pBufferWidth, int32 *pPixelFormat);
 
 // defined last to first of the original's .bss (bd0160-c02b84): the precompiled header lays out the last defined first
 unsigned int g_tmp_buffer_offset;
@@ -207,7 +207,7 @@ void JPegCompressScreen(RwCamera *pCamera, jpeg_destination_mgr &dest_mgr)
             int32 rasterWidth;
             int32 pixelFormat;
             y = scanline++;
-            basePointer = func_0051C3C0(pGalleryRaster, &rasterWidth, &pixelFormat);
+            basePointer = GetRasterGsBufferInfo(pGalleryRaster, &rasterWidth, &pixelFormat);
 
             sceGsSyncPath(0, 0xFFFF);
             SyncDCache(gJPegScanline, gJPegScanline + sizeof(gJPegScanline));
@@ -295,7 +295,7 @@ bool8 JPegDecompressToRaster(RwRaster *pRaster, jpeg_source_mgr &src_mgr)
             {
                 int32 width = RwRasterGetWidth(pRaster);
                 int32 bufferWidth, pixelFormat;
-                int32 basePointer = func_0051C3C0(pRaster, &bufferWidth, &pixelFormat);
+                int32 basePointer = GetRasterGsBufferInfo(pRaster, &bufferWidth, &pixelFormat);
 
                 sceGsSyncPath(0, 0xFFFF);
                 SyncDCache(gJPegScanline, gJPegScanline + sizeof(gJPegScanline));

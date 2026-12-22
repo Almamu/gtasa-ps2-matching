@@ -5,7 +5,7 @@ static const RwUInt32 PS2_ATOMIC_FINALIZE_CALLBACK = 2;
 
 // Build a PS2 atomic pipeline from its registration definition (0x003C2160).
 
-extern "C" RxPipeline *func_003C2160(PS2AtomicPipelineDefinition *pDefinition)
+extern "C" RxPipeline *RpPDSSkyObjPipeCreate(PS2AtomicPipelineDefinition *pDefinition)
 {
     RxPipeline *pPipeline = RxPipelineCreate();
     pPipeline->pluginId = pDefinition->pluginId;
@@ -70,7 +70,7 @@ extern "C" RwError *RwErrorSet(RwError *error);
     } while (0)
 
 // RpPDSSkyMatPipeCreate in the Sky SDK (0x003C1F30).
-extern "C" RxPipeline *func_003C1F30(PS2DefaultMaterialPipelineDefinition *definition)
+extern "C" RxPipeline *RpPDSSkyMatPipeCreate(PS2DefaultMaterialPipelineDefinition *definition)
 {
     RwUInt32 i;
     RxPipeline *pipeline = RxPipelineCreate();

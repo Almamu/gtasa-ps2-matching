@@ -10,17 +10,17 @@ struct Ps2VideoMode
     RwInt32 displayHeight;
     RwInt32 displayDepth;
     RwInt32 displayFlags;
-    RwUInt32 unknown28;
-    RwUInt32 unknown2C;
+    RwUInt32 displayModeData;  // (SkyDisplayMode names these two in skygraphics.cpp)
+    RwUInt32 displayRasterFormat;
     RwUInt8 drawBuffers;
     RwUInt8 displayBuffers;
     RwUInt8 displayMode;
-    RwUInt8 unknown33;
+    RwUInt8 reserved;
 };
 
 extern "C" Ps2VideoMode *func_0035AB98();
 
-extern "C" void func_00511BC0()
+extern "C" void SelectDefaultVideoMode()
 {
     Ps2VideoMode *mode = func_0035AB98();
     mode->raster.width = DEFAULT_SCREEN_WIDTH;
@@ -32,10 +32,10 @@ extern "C" void func_00511BC0()
     mode->displayHeight = 512;
     mode->displayDepth = 16;
     mode->displayFlags = rwVIDEOMODEINTERLACE;
-    mode->unknown2C = 0;
+    mode->displayRasterFormat = 0;
     mode->drawBuffers = 1;
     mode->displayBuffers = 1;
     mode->displayMode = 0;
-    mode->unknown33 = 0;
+    mode->reserved = 0;
     RwEngineSetVideoMode(-1);
 }

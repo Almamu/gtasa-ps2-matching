@@ -1,6 +1,7 @@
 ; VU1 code of the sprite and textured-triangle material pipelines that AtomicMaterialPipelines_overlay.cpp creates
-; (func_00896860 and on); their bridges are SpritePipelinePS2.cpp's. They draw camera-facing sprites, quads given by
-; a corner and two axes, and loose textured triangles, from the instance data the sprite render functions make.
+; (CreateSprite2dMaterialPipeline and on); their bridges are SpritePipelinePS2.cpp's. They draw camera-facing sprites,
+; quads given by a corner and two axes, and loose textured triangles, from the instance data the sprite render functions
+; make.
 ;
 ; Hand-maintained: first disassembled from the game's bytes by tools/vu-disasm.py (don't rerun it over this file),
 ; then named and commented; `python3 tools/vu-disasm.py --verify` checks that each chain still assembles to the
@@ -65,7 +66,7 @@ empty_program:
 
 ; ---------------------------------------------------------------------------------------------------------------------
 ; vu_005CB3C0: screen-facing sprites; 180 instruction pairs
-; (func_00896860's program 0: PS2Sprite2dBridgeCallBack's normal state)
+; (CreateSprite2dMaterialPipeline's program 0: PS2Sprite2dBridgeCallBack's normal state)
 ;
 ; Each sprite is a centre, a half size and a rotation: the centre goes through the object-to-screen matrix and the
 ; four corners are offset from it on screen by the rotated half size. Input: 4 qwords a sprite (VIF offset 120):
@@ -275,7 +276,7 @@ s2d_kick:
 
 ; ---------------------------------------------------------------------------------------------------------------------
 ; vu_005CB970: screen-space sprites; 123 instruction pairs
-; (func_00896860's program 1: PS2Sprite2dBridgeCallBack's alternate state)
+; (CreateSprite2dMaterialPipeline's program 1: PS2Sprite2dBridgeCallBack's alternate state)
 ;
 ; As vu_005CB3C0 with the centre already on the screen (no transform, no clipping): x, y from the raster's
 ; top-left corner (the screen offset less half the raster's size is added), z as it is. Same input and output.
@@ -420,7 +421,7 @@ s2d_screen_kick:
 
 ; ---------------------------------------------------------------------------------------------------------------------
 ; vu_005D31E0: quads; 244 instruction pairs
-; (func_008970F0's program 0: PS2SpriteQuadsBridgeCallBack without fog)
+; (CreateSpriteQuadsMaterialPipeline's program 0: PS2SpriteQuadsBridgeCallBack without fog)
 ;
 ; Each quad is a corner and two axes: its four corners are corner + axis1 * (r.x or r.y) + axis2 * (r.z or r.w), the
 ; whole texture on it (fixed ST). Input: 5 qwords a quad (VIF offset 140):
@@ -700,7 +701,7 @@ quad_kick:
 
 ; ---------------------------------------------------------------------------------------------------------------------
 ; vu_005D3990: fogged quads; 310 instruction pairs
-; (func_008970F0's program 1: PS2SpriteQuadsBridgeCallBack with fog)
+; (CreateSpriteQuadsMaterialPipeline's program 1: PS2SpriteQuadsBridgeCallBack with fog)
 ;
 ; As vu_005D31E0, with each corner's fog: F = max((w - fog end) * fog scale, 0), from VU1_FOG (vf05: fog scale, fog
 ; end, 255). Same input and output (the GIF tag's PRIM has FGE).
@@ -1038,7 +1039,7 @@ quad_fog_kick:
 
 ; ---------------------------------------------------------------------------------------------------------------------
 ; vu_005D4360: textured quads; 272 instruction pairs
-; (func_00897B80's program: PS2SpriteQuadsAlternateBridgeCallBack)
+; (CreateSpriteQuadsAlternateMaterialPipeline's program: PS2SpriteQuadsAlternateBridgeCallBack)
 ;
 ; As vu_005D31E0 with each quad's own texture coordinates. Input: 7 qwords a quad (VIF offset 175):
 ;   +0  the corner, +1 the rectangle, +2 r, g, b, a (bytes), +3 the first axis, +4 the second axis,
@@ -1340,7 +1341,7 @@ uvquad_kick:
 
 ; ---------------------------------------------------------------------------------------------------------------------
 ; vu_005D4C00: textured triangles; 207 instruction pairs
-; (func_00898130's program 0: PS2TexturedTrianglesBridgeCallBack without fog)
+; (CreateTexturedTrianglesMaterialPipeline's program 0: PS2TexturedTrianglesBridgeCallBack without fog)
 ;
 ; One input element a triangle (PS2TexturedTrianglesInstance). Input: 7 qwords a triangle (VIF offset 210):
 ;   +0  the first vertex (x, y, z)
@@ -1581,7 +1582,7 @@ tri_kick:
 
 ; ---------------------------------------------------------------------------------------------------------------------
 ; vu_005D5290: fogged textured triangles; 256 instruction pairs
-; (func_00898130's program 1: PS2TexturedTrianglesBridgeCallBack with fog)
+; (CreateTexturedTrianglesMaterialPipeline's program 1: PS2TexturedTrianglesBridgeCallBack with fog)
 ;
 ; As vu_005D4C00 with each vertex's fog: F = max((w - fog end) * fog scale, 0) (vf05 from VU1_FOG).
 ; Registers: vi02/vi03 the input buffers, vi04/vi05 the output buffers, vi07 the input, vi08 the triangles left, vi09
@@ -1864,7 +1865,7 @@ tri_fog_kick:
 
 ; ---------------------------------------------------------------------------------------------------------------------
 ; vu_005EB040: clipped quads; 466 instruction pairs
-; (func_008975C0's program 0: PS2SpriteCornersBridgeCallBack's normal state)
+; (CreateSpriteCornersMaterialPipeline's program 0: PS2SpriteCornersBridgeCallBack's normal state)
 ;
 ; Quads given by a corner and two axes, as vu_005D31E0's, with the whole texture on them, clipped. Input: 7 qwords a
 ; quad (VIF offset 84), PS2SpriteCornersInstance's: +0 the corner, +1 the rectangle, +2 r, g, b, a (bytes), +3 the
@@ -2409,7 +2410,7 @@ corners_clip_done:
 
 ; ---------------------------------------------------------------------------------------------------------------------
 ; vu_005EBEF0: clipped textured quads; 514 instruction pairs
-; (func_008975C0's program 1: PS2SpriteCornersBridgeCallBack's alternate state)
+; (CreateSpriteCornersMaterialPipeline's program 1: PS2SpriteCornersBridgeCallBack's alternate state)
 ;
 ; As vu_005EB040 with each quad's own texture coordinates (+5 the top u, v pair, +6 the bottom pair, 16-bit, 1/4096
 ; units).
@@ -3000,7 +3001,7 @@ uvcorners_clip_done:
 
 ; ---------------------------------------------------------------------------------------------------------------------
 ; vu_005ECF20: clipped sprites; 467 instruction pairs
-; (func_00896CB0's program: PS2SpriteBridgeCallBack)
+; (CreateSpriteMaterialPipeline's program: PS2SpriteBridgeCallBack)
 ;
 ; The sprites of vu_005CB3C0 (a centre, a half size and a rotation; 4 qwords a sprite, VIF offset 64), clipped: each
 ; sprite's corners are worked out around the transformed centre and its two triangles go to the triangle list at
@@ -3545,7 +3546,7 @@ sprite_clip_done:
 
 ; ---------------------------------------------------------------------------------------------------------------------
 ; vu_005EDDD0: clipped textured triangles; 478 instruction pairs
-; (func_00898700's program: PS2TexturedTrianglesAlternateBridgeCallBack)
+; (CreateTexturedTrianglesAlternateMaterialPipeline's program: PS2TexturedTrianglesAlternateBridgeCallBack)
 ;
 ; The triangles of vu_005D4C00, clipped. Input: 9 qwords a triangle (VIF offset 198), the clusters of slots 0-8
 ; (PS2TexturedTrianglesAlternateInstance fills seven; +2 and +5 are placeholders): +0 the first vertex, +1 the

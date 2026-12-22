@@ -238,7 +238,7 @@ extern const PS2MaterialCluster D_00601530;
 extern const PS2MaterialCluster D_00601550;
 extern const PS2MaterialCluster D_00601570;
 extern const PS2MaterialCluster D_00601580;
-extern const RwUInt32 D_00667D20[];
+extern const RwUInt32 gPDSGenericVU1Code[];
 extern "C" RwBool func_00393E18(RxPS2AllPipeData *pData);
 extern "C" RwBool func_00392658();
 extern "C" RwBool SkyMaterialInstance();
@@ -268,11 +268,11 @@ void CreateTagMaterialPipe()
         {{&D_00601530, 0}, {&D_00601550, 2}, {&D_00601570, 4}, {&D_00601580, 5}, {NULL, 10}, {NULL, 10}, {NULL, 10},
          {NULL, 10}, {NULL, 10}, {NULL, 10}},
         {4, 4, 0x45, 0x17, 0x114},
-        D_00667D20,
+        gPDSGenericVU1Code,
         {(void (*)())func_00393E18, (void (*)())func_00392658, (void (*)())SkyMaterialInstance,
          (void (*)())TagBridgeCallBack, NULL}
     };
-    gpTagMaterialPipe = func_003C1F30(&materialDefinition);
+    gpTagMaterialPipe = RpPDSSkyMatPipeCreate(&materialDefinition);
 }
 
 // RenderWare's PS2 all-in-one material pipeline data (RxPS2AllPipeData), as the bridge callbacks read it

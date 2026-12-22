@@ -12,29 +12,30 @@ struct PS2PipelineRegistry
     RwUInt32 initialCapacity;
 };
 
-extern PS2PipelineRegistry D_00604A7C;
-extern "C" PS2PipelineRegistry *func_003C1D48(PS2PipelineRegistry *pRegistry, RwUInt32 capacity);
-extern "C" PS2PipelineRegistry *func_003C19E8(PS2PipelineRegistry *pRegistry, PS2PipelineRegistration *pRegistration);
+extern PS2PipelineRegistry gPDSPipelineRegistry;
+extern "C" PS2PipelineRegistry *PS2PipelineRegistryCreate(PS2PipelineRegistry *pRegistry, RwUInt32 capacity);
+extern "C" PS2PipelineRegistry *PS2PipelineRegistryAdd(PS2PipelineRegistry *pRegistry,
+    PS2PipelineRegistration *pRegistration);
 extern "C" PS2PipelineRegistration *FindPS2PipelineRegistration(PS2PipelineRegistry *pRegistry, RwUInt32 pipelineId);
 
 extern "C" PS2PipelineRegistration *RegisterPS2Pipeline(PS2PipelineRegistration *pRegistration)
 {
-    PS2PipelineRegistry *pRegistry = &D_00604A7C;
+    PS2PipelineRegistry *pRegistry = &gPDSPipelineRegistry;
     if (!pRegistry->entries)
-        pRegistry = func_003C1D48(pRegistry, pRegistry->initialCapacity);
+        pRegistry = PS2PipelineRegistryCreate(pRegistry, pRegistry->initialCapacity);
 
-    func_003C19E8(pRegistry, pRegistration);
+    PS2PipelineRegistryAdd(pRegistry, pRegistration);
     return pRegistration;
 }
 
 extern "C" RxPipeline *GetPS2Pipeline(RwUInt32 pipelineId)
 {
-    PS2PipelineRegistration *pRegistration = FindPS2PipelineRegistration(&D_00604A7C, pipelineId);
+    PS2PipelineRegistration *pRegistration = FindPS2PipelineRegistration(&gPDSPipelineRegistry, pipelineId);
     return pRegistration ? pRegistration->pPipeline : NULL;
 }
 
 // The plugin assigns the registered material pipeline when streaming material rights (0x003C17F8).
-extern "C" RwBool func_003C1958(void *object, RwInt32 offset, RwInt32 size, RwUInt32 pipelineId)
+extern "C" RwBool PDSMaterialRightsCallBack(void *object, RwInt32 offset, RwInt32 size, RwUInt32 pipelineId)
 {
     RpMaterial *pMaterial = static_cast<RpMaterial *>(object);
     pMaterial->pipeline = GetPS2Pipeline(pipelineId);
@@ -42,7 +43,7 @@ extern "C" RwBool func_003C1958(void *object, RwInt32 offset, RwInt32 size, RwUI
 }
 
 // Atomic stream rights use the pipeline ID as well (0x003C1808).
-extern "C" RwBool func_003C1988(void *object, RwInt32 offset, RwInt32 size, RwUInt32 pipelineId)
+extern "C" RwBool PDSAtomicRightsCallBack(void *object, RwInt32 offset, RwInt32 size, RwUInt32 pipelineId)
 {
     RpAtomic *pAtomic = static_cast<RpAtomic *>(object);
     pAtomic->pipeline = GetPS2Pipeline(pipelineId);
@@ -57,26 +58,26 @@ struct PS2PDSPluginGlobals
     PS2PipelineRegistry registry;
 };
 
-// the plug-in's globals, in .data (name unknown); the code reaches the registry in them as D_00604A7C as well, a
-// symbol of its own (RpPDSPluginAttach loads both addresses, 0x003C1758)
-PS2PDSPluginGlobals D_00604A70 = {0};
-extern "C" PS2PipelineRegistry *func_003C1BF0(PS2PipelineRegistry *pRegistry);
-extern "C" void func_003C1DB0(PS2PipelineRegistry *pRegistry);
+// the plug-in's globals, in .data (name invented); the code reaches the registry in them as gPDSPipelineRegistry as
+// well, a symbol of its own (RpPDSPluginAttach loads both addresses, 0x003C1758)
+PS2PDSPluginGlobals gPDSPluginGlobals = {0};
+extern "C" PS2PipelineRegistry *PS2PipelineRegistryBuildPipelines(PS2PipelineRegistry *pRegistry);
+extern "C" void PS2PipelineRegistryDestroy(PS2PipelineRegistry *pRegistry);
 
 // Construct the registered pipelines when the first engine instance opens (0x003C18C0).
-extern "C" void *func_003C18C0(void *instance, RwInt32 offset, RwInt32 size)
+extern "C" void *PDSEngineOpen(void *instance, RwInt32 offset, RwInt32 size)
 {
-    if (!D_00604A70.numInstances)
-        func_003C1BF0(&D_00604A70.registry);
-    ++D_00604A70.numInstances;
+    if (!gPDSPluginGlobals.numInstances)
+        PS2PipelineRegistryBuildPipelines(&gPDSPluginGlobals.registry);
+    ++gPDSPluginGlobals.numInstances;
     return instance;
 }
 
 // Tear down the registry after the last engine instance closes (0x003C1910).
-extern "C" void *func_003C1910(void *instance, RwInt32 offset, RwInt32 size)
+extern "C" void *PDSEngineClose(void *instance, RwInt32 offset, RwInt32 size)
 {
-    if (!--D_00604A70.numInstances)
-        func_003C1DB0(&D_00604A70.registry);
+    if (!--gPDSPluginGlobals.numInstances)
+        PS2PipelineRegistryDestroy(&gPDSPluginGlobals.registry);
     return instance;
 }
 
@@ -84,7 +85,7 @@ static const RwUInt32 PDS_DEFAULT_CAPACITY = 9;
 static const RwUInt32 rwMEMHINTDUR_GLOBAL = 0x40000;
 static const RwUInt32 rwMEMHINTFLAG_RESIZABLE = 0x1000000;
 
-extern "C" PS2PipelineRegistry *func_003C1D48(PS2PipelineRegistry *pRegistry, RwUInt32 capacity)
+extern "C" PS2PipelineRegistry *PS2PipelineRegistryCreate(PS2PipelineRegistry *pRegistry, RwUInt32 capacity)
 {
     if (!capacity)
         capacity = PDS_DEFAULT_CAPACITY;
@@ -97,7 +98,7 @@ extern "C" PS2PipelineRegistry *func_003C1D48(PS2PipelineRegistry *pRegistry, Rw
     return pRegistry;
 }
 
-extern "C" void func_003C1DB0(PS2PipelineRegistry *pRegistry)
+extern "C" void PS2PipelineRegistryDestroy(PS2PipelineRegistry *pRegistry)
 {
     for (RwUInt32 i = 0; i < pRegistry->count; ++i)
     {
@@ -117,14 +118,14 @@ extern "C" RwInt32 RpAtomicSetStreamRightsCallBack(RwUInt32 pluginID, RwPluginDa
 extern "C" RwInt32 RpWorldSectorSetStreamRightsCallBack(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack rightsCB);
 
 // World sector stream rights resolve the pipeline from the stored ID (0x003C19B8).
-extern "C" RwBool func_003C19B8(void *object, RwInt32 offset, RwInt32 size, RwUInt32 pipelineId)
+extern "C" RwBool PDSWorldSectorRightsCallBack(void *object, RwInt32 offset, RwInt32 size, RwUInt32 pipelineId)
 {
     RpWorldSector *pSector = static_cast<RpWorldSector *>(object);
     pSector->pipeline = GetPS2Pipeline(pipelineId);
     return TRUE;
 }
 
-extern "C" RxPipeline *func_003C2160(PS2AtomicPipelineDefinition *pDefinition);
+extern "C" RxPipeline *RpPDSSkyObjPipeCreate(PS2AtomicPipelineDefinition *pDefinition);
 
 #define PDSERROR(code) \
     do \
@@ -144,7 +145,7 @@ static inline void BuildPipeline(PS2PipelineRegistry *pRegistry, PS2PipelineRegi
     switch (pEntry->definitionType)
     {
     case 1:
-        pEntry->pPipeline = func_003C1F30((PS2DefaultMaterialPipelineDefinition *)pEntry->pDefinition);
+        pEntry->pPipeline = RpPDSSkyMatPipeCreate((PS2DefaultMaterialPipelineDefinition *)pEntry->pDefinition);
         pEntry->pPipeline->pluginData = pEntry->pipelineId;
         break;
     case 2:
@@ -163,7 +164,7 @@ static inline void BuildPipeline(PS2PipelineRegistry *pRegistry, PS2PipelineRegi
         }
         else
             pDefinition->pMaterialPipeline = NULL;
-        pEntry->pPipeline = func_003C2160(pDefinition);
+        pEntry->pPipeline = RpPDSSkyObjPipeCreate(pDefinition);
         pEntry->pPipeline->pluginData = pEntry->pipelineId;
         break;
     }
@@ -181,7 +182,8 @@ static inline void BuildPipeline(PS2PipelineRegistry *pRegistry, PS2PipelineRegi
 // its definition, no pipeline yet and the material pipeline's ID, whose store passes the pipelinesBuilt flag's load
 // (a bool, 0x003C1B04). The definition's store is a union member's (alias set 0), which keeps the entries' and the
 // flag's loads after it.
-extern "C" PS2PipelineRegistry *func_003C19E8(PS2PipelineRegistry *pRegistry, PS2PipelineRegistration *pRegistration)
+extern "C" PS2PipelineRegistry *PS2PipelineRegistryAdd(PS2PipelineRegistry *pRegistry,
+    PS2PipelineRegistration *pRegistration)
 {
     PS2PipelineRegistration *pEntry;
     RwUInt32 i;
@@ -224,7 +226,7 @@ extern "C" PS2PipelineRegistry *func_003C19E8(PS2PipelineRegistry *pRegistry, PS
 // Build every registered pipeline, the material ones first, as the first engine instance opens (0x003C1BF0).
 // Each loop tests the entry in place before taking its address: indexed in a load, the entry's offset comes first in
 // the add (addu s0, s3, v0 at 0x003C1C2C), where an address taken up front adds it to the entries.
-extern "C" PS2PipelineRegistry *func_003C1BF0(PS2PipelineRegistry *pRegistry)
+extern "C" PS2PipelineRegistry *PS2PipelineRegistryBuildPipelines(PS2PipelineRegistry *pRegistry)
 {
     PS2PipelineRegistration *pEntry;
     RwUInt32 i, j;
@@ -234,7 +236,7 @@ extern "C" PS2PipelineRegistry *func_003C1BF0(PS2PipelineRegistry *pRegistry)
         if (pRegistry->entries[i].definitionType == 1)
         {
             pEntry = &pRegistry->entries[i];
-            pEntry->pPipeline = func_003C1F30((PS2DefaultMaterialPipelineDefinition *)pEntry->pDefinition);
+            pEntry->pPipeline = RpPDSSkyMatPipeCreate((PS2DefaultMaterialPipelineDefinition *)pEntry->pDefinition);
             pEntry->pPipeline->pluginData = pEntry->pipelineId;
         }
     }
@@ -259,7 +261,7 @@ extern "C" PS2PipelineRegistry *func_003C1BF0(PS2PipelineRegistry *pRegistry)
             }
             else
                 pDefinition->pMaterialPipeline = NULL;
-            pEntry->pPipeline = func_003C2160(pDefinition);
+            pEntry->pPipeline = RpPDSSkyObjPipeCreate(pDefinition);
             pEntry->pPipeline->pluginData = pEntry->pipelineId;
         }
     }
@@ -270,15 +272,15 @@ extern "C" PS2PipelineRegistry *func_003C1BF0(PS2PipelineRegistry *pRegistry)
 
 extern "C" RwBool RpPDSPluginAttach(RwInt32 initialCapacity)
 {
-    func_003C1D48(&D_00604A7C, initialCapacity);
-    D_00604A70.registry.initialCapacity = initialCapacity;
-    D_00604A70.pluginOffset = RwEngineRegisterPlugin(0, rwID_PDSPLUGIN, func_003C18C0, func_003C1910);
+    PS2PipelineRegistryCreate(&gPDSPipelineRegistry, initialCapacity);
+    gPDSPluginGlobals.registry.initialCapacity = initialCapacity;
+    gPDSPluginGlobals.pluginOffset = RwEngineRegisterPlugin(0, rwID_PDSPLUGIN, PDSEngineOpen, PDSEngineClose);
     RpMaterialRegisterPlugin(0, rwID_PDSPLUGIN, NULL, NULL, NULL);
     RpAtomicRegisterPlugin(0, rwID_PDSPLUGIN, NULL, NULL, NULL);
     RpWorldSectorRegisterPlugin(0, rwID_PDSPLUGIN, NULL, NULL, NULL);
-    RpMaterialSetStreamRightsCallBack(rwID_PDSPLUGIN, func_003C1958);
-    RpAtomicSetStreamRightsCallBack(rwID_PDSPLUGIN, func_003C1988);
-    RpWorldSectorSetStreamRightsCallBack(rwID_PDSPLUGIN, func_003C19B8);
+    RpMaterialSetStreamRightsCallBack(rwID_PDSPLUGIN, PDSMaterialRightsCallBack);
+    RpAtomicSetStreamRightsCallBack(rwID_PDSPLUGIN, PDSAtomicRightsCallBack);
+    RpWorldSectorSetStreamRightsCallBack(rwID_PDSPLUGIN, PDSWorldSectorRightsCallBack);
     return TRUE;
 }
 
@@ -302,8 +304,8 @@ extern const PS2MaterialCluster D_00601550;
 extern const PS2MaterialCluster D_00601570;
 extern const PS2MaterialCluster D_00601580;
 extern const PS2MaterialCluster D_00601590;
-extern "C" RwUInt32 D_00667D20[];
-extern "C" RwUInt32 D_00667D30[];
+extern "C" RwUInt32 gPDSGenericVU1Code[];
+extern "C" RwUInt32 gPDSSkinVU1Code[];
 extern "C" RwBool func_00393E18();
 extern "C" RwBool func_00392658();
 extern "C" RwBool SkyMaterialInstance();
@@ -318,19 +320,19 @@ extern "C" RwBool RpWorldSectorPS2AllObjectSetupCallBack(rwPS2AllPipeData *pData
 extern "C" RwBool SkyIm3DObjectSetupCallBack(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 extern "C" RwBool _rpSkinPS2AllObjectSetupCallBack(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
-// the generic material pipelines' VU programs, by transform type (D_00667D20 gives them)
+// the generic material pipelines' VU programs, by transform type (gPDSGenericVU1Code gives them)
 const RwUInt32 *gPDSGenericVU1Transforms[8] = {
     vu_00611820, vu_00607C20, vu_0060EDC0, vu_00604D70, vu_0060D070, vu_0060D070, vu_0060B5E0, vu_0060B5E0
 };
 // the table and its number of entries, as the pipeline definitions take them (main's small data)
-RwUInt32 D_00667D20[2] = { (RwUInt32)gPDSGenericVU1Transforms, 8 };
+RwUInt32 gPDSGenericVU1Code[2] = { (RwUInt32)gPDSGenericVU1Transforms, 8 };
 
 PS2DefaultMaterialPipelineDefinition gPDSGenericMatPipeDefinition = {
     rwID_PDSPLUGIN, 1,
     {{&D_00601530, 0}, {&D_00601550, 2}, {&D_00601570, 4}, {&D_00601580, 5}, {NULL, 10}, {NULL, 10}, {NULL, 10},
      {NULL, 10}, {NULL, 10}, {NULL, 10}},
     {4, 4, 0x45, 0x17, 0x114},
-    D_00667D20,
+    gPDSGenericVU1Code,
     {(void (*)())func_00393E18, (void (*)())func_00392658, (void (*)())SkyMaterialInstance,
      (void (*)())func_00392750, NULL}
 };
@@ -348,7 +350,7 @@ PS2DefaultMaterialPipelineDefinition gPDSIm3DMatPipeDefinition = {
     {{&D_00601530, 0}, {&D_00601550, 2}, {&D_00601570, 4}, {&D_00601580, 5}, {NULL, 10}, {NULL, 10}, {NULL, 10},
      {NULL, 10}, {NULL, 10}, {NULL, 10}},
     {4, 4, 0x45, 0x17, 0x114},
-    D_00667D20,
+    gPDSGenericVU1Code,
     {NULL, (void (*)())func_00394E38, (void (*)())SkyIm3DMaterialInstance,
      (void (*)())func_00394530, (void (*)())SkyIm3DMaterialPostMesh}
 };
@@ -358,7 +360,7 @@ PS2DefaultMaterialPipelineDefinition gPDSIm3DMatPipe2Definition = {
     {{&D_00601530, 0}, {&D_00601550, 2}, {&D_00601570, 4}, {&D_00601580, 5}, {NULL, 10}, {NULL, 10}, {NULL, 10},
      {NULL, 10}, {NULL, 10}, {NULL, 10}},
     {1, 4, 0x45, 0x22, 0x114},
-    D_00667D20,
+    gPDSGenericVU1Code,
     {NULL, (void (*)())func_00394E38, (void (*)())SkyIm3DMaterialInstance,
      (void (*)())func_00394530, (void (*)())SkyIm3DMaterialPostMesh}
 };
@@ -371,18 +373,18 @@ PS2AtomicPipelineDefinition gPDSIm3DObjPipe2Definition = {
     rwID_PDSPLUGIN, 7, SkyIm3DObjectSetupCallBack, NULL, NULL
 };
 
-// the skin material pipeline's VU programs (D_00667D30 gives them)
+// the skin material pipeline's VU programs (gPDSSkinVU1Code gives them)
 const RwUInt32 *gPDSSkinVU1Transforms[8] = {
     vu_00621BE0, vu_006174A0, vu_0061EEB0, vu_00614310, vu_0061CE90, vu_0061CE90, vu_0061B130, vu_0061B130
 };
-RwUInt32 D_00667D30[2] = { (RwUInt32)gPDSSkinVU1Transforms, 8 };
+RwUInt32 gPDSSkinVU1Code[2] = { (RwUInt32)gPDSSkinVU1Transforms, 8 };
 
 PS2DefaultMaterialPipelineDefinition gPDSSkinMatPipeDefinition = {
     rwID_PDSPLUGIN, 0x10001,
     {{&D_00601530, 0}, {&D_00601550, 2}, {&D_00601570, 4}, {&D_00601580, 5}, {&D_00601590, 6}, {NULL, 10},
      {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 10}},
     {4, 5, 0x2B, 0x0E, 0xD7},
-    D_00667D30,
+    gPDSSkinVU1Code,
     {(void (*)())func_00393E18, (void (*)())func_00392658, (void (*)())RpPDS_G3_Skin_PS2AllInstanceCallBack,
      (void (*)())func_00392750, NULL}
 };

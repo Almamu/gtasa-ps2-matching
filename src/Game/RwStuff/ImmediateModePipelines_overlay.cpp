@@ -20,11 +20,11 @@ RwBool PS2WaterBridgeCallBack(RxPS2AllPipeData *pData);  // 0x003C5F20, name inv
 
 extern const PS2MaterialCluster D_00601540;
 extern const PS2MaterialCluster D_00601570;
-PS2MaterialCluster D_0083D3C0;
-PS2MaterialCluster D_0083D3D0;
-PS2MaterialCluster D_0083D3E0;
-PS2MaterialCluster D_0083D3F0;
-PS2MaterialCluster D_0083D400;
+PS2MaterialCluster gImmediateMode3DXyzwCluster;
+PS2MaterialCluster gImmediateMode3DRgbaCluster;
+PS2MaterialCluster gImmediateMode3DUser1Cluster;
+PS2MaterialCluster gImmediateMode3DUser2Cluster;
+PS2MaterialCluster gImmediateMode3DUser3Cluster;
 
 extern const RwUInt32 vu_005CBD90[];
 extern const RwUInt32 vu_005CCC40[];
@@ -34,7 +34,7 @@ extern const RwUInt32 vu_005CBD60[];
 
 // the material pipeline's VU program table (32 slots, the first 16 the default program to begin with), in main's
 // .data: the function below sets the programs it draws with
-const RwUInt32 *D_00624A40[32] = {
+const RwUInt32 *gImmediateMode3DVU1Programs[32] = {
     vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60,
     vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60
 };
@@ -65,33 +65,33 @@ RxPipeline *CreateImmediateMode3DMaterialPipeline()
         RxLockedPipeAddFragment(pLocked, NULL, pDefinition, NULL);
         pNode = RxPipelineFindNodeByName(pLocked, pDefinition->name, NULL, NULL);
 
-        memcpy(&D_0083D3C0, &D_00601540, sizeof(PS2MaterialCluster));
-        SetMaterialVertexClusterFlags(D_0083D3C0);
-        memcpy(&D_0083D3D0, &D_00601570, sizeof(PS2MaterialCluster));
-        SetMaterialVertexClusterFlags(D_0083D3D0);
-        memcpy(&D_0083D3E0, &D_00601590, sizeof(PS2MaterialCluster));
-        SetPS2MaterialClusterUnpack(D_0083D3E0, VifUnpackCommand(VIF_UNPACK_V4_32));
-        memcpy(&D_0083D3F0, &D_006015A0, sizeof(PS2MaterialCluster));
-        SetPS2MaterialClusterUnpack(D_0083D3F0, VifUnpackCommand(VIF_UNPACK_V4_32));
-        memcpy(&D_0083D400, &D_006015B0, sizeof(PS2MaterialCluster));
-        SetPS2MaterialClusterUnpack(D_0083D400, VifUnpackCommand(VIF_UNPACK_V4_32));
+        memcpy(&gImmediateMode3DXyzwCluster, &D_00601540, sizeof(PS2MaterialCluster));
+        SetMaterialVertexClusterFlags(gImmediateMode3DXyzwCluster);
+        memcpy(&gImmediateMode3DRgbaCluster, &D_00601570, sizeof(PS2MaterialCluster));
+        SetMaterialVertexClusterFlags(gImmediateMode3DRgbaCluster);
+        memcpy(&gImmediateMode3DUser1Cluster, &D_00601590, sizeof(PS2MaterialCluster));
+        SetPS2MaterialClusterUnpack(gImmediateMode3DUser1Cluster, VifUnpackCommand(VIF_UNPACK_V4_32));
+        memcpy(&gImmediateMode3DUser2Cluster, &D_006015A0, sizeof(PS2MaterialCluster));
+        SetPS2MaterialClusterUnpack(gImmediateMode3DUser2Cluster, VifUnpackCommand(VIF_UNPACK_V4_32));
+        memcpy(&gImmediateMode3DUser3Cluster, &D_006015B0, sizeof(PS2MaterialCluster));
+        SetPS2MaterialClusterUnpack(gImmediateMode3DUser3Cluster, VifUnpackCommand(VIF_UNPACK_V4_32));
 
-        func_003954D8(pNode, &D_0083D3C0, 1);
-        func_003954D8(pNode, &D_0083D3D0, 4);
-        func_003954D8(pNode, &D_0083D3E0, 6);
-        func_003954D8(pNode, &D_0083D3F0, 7);
-        func_003954D8(pNode, &D_0083D400, 8);
+        func_003954D8(pNode, &gImmediateMode3DXyzwCluster, 1);
+        func_003954D8(pNode, &gImmediateMode3DRgbaCluster, 4);
+        func_003954D8(pNode, &gImmediateMode3DUser1Cluster, 6);
+        func_003954D8(pNode, &gImmediateMode3DUser2Cluster, 7);
+        func_003954D8(pNode, &gImmediateMode3DUser3Cluster, 8);
         func_00395768(pNode, 5, 12, 4);
 
         pPipeline = RxLockedPipeUnlock(pLocked);
         pNode = RxPipelineFindNodeByName(pPipeline, pDefinition->name, NULL, NULL);
         func_00395AE0(pNode, 60);
 
-        D_00624A40[0] = vu_005CBD90;
-        D_00624A40[1] = vu_005CCC40;
-        D_00624A40[2] = vu_005E5390;
-        D_00624A40[3] = vu_005E3910;
-        func_00395B10(pNode, D_00624A40, 32);
+        gImmediateMode3DVU1Programs[0] = vu_005CBD90;
+        gImmediateMode3DVU1Programs[1] = vu_005CCC40;
+        gImmediateMode3DVU1Programs[2] = vu_005E5390;
+        gImmediateMode3DVU1Programs[3] = vu_005E3910;
+        func_00395B10(pNode, gImmediateMode3DVU1Programs, 32);
 
         func_00395B90(pNode, 1, NULL);
         func_00395B90(pNode, 2, reinterpret_cast<void *>(func_00394E38));

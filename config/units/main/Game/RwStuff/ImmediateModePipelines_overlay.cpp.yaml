@@ -1,8 +1,8 @@
 src: src/Game/RwStuff/ImmediateModePipelines_overlay.cpp
 matched:
-- D_00624A40
-- D_0083D3C0
-- D_0083D3D0
-- D_0083D3E0
-- D_0083D3F0
-- D_0083D400
+- gImmediateMode3DRgbaCluster
+- gImmediateMode3DUser1Cluster
+- gImmediateMode3DUser2Cluster
+- gImmediateMode3DUser3Cluster
+- gImmediateMode3DVU1Programs
+- gImmediateMode3DXyzwCluster
