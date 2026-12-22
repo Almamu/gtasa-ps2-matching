@@ -1679,7 +1679,10 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * switch's psm < 0x3B and the 64-bit blockWidth, ours the last two first. They are gcse's PRE copies, numbered in
  * the order of their expressions' buckets, hash % (insns / 2 | 1): ours has 1166 insns at gcse (583 buckets); 1174 to
  * 1207, or 1155 and fewer, give the game's order, and with 587 buckets every slot is the game's. No source change
- * tried keeps the code and moves the count); a hoisted stack address plus 4, an ori where the game adds
+ * tried keeps the code and moves the count: SKYGSBLOCK's grouped cases split (CT32/CT24 apart from T8H/T4HL/T4HH:
+ * 599 buckets, Z32 apart from Z24: 601) cross-jump back but put more cases one loop deeper (137-158 lines); the
+ * shifts written in each arm, a shared `clutBlock = 0`, the offsets' or the palette test's operands swapped, a
+ * repeated division in a level's arm either keep 583 or change the code); a hoisted stack address plus 4, an ori where the game adds
  * (0x0035259C, whatever the PRE numbering: loop.c sets levelBase's giv from &levelBase's hoisted copy plus 4 in its
  * own insn, and combine folds that into its one use, simplifying the plus to an ior as &levelBase is aligned; the
  * game's plus must have kept a second use); the givs' increments ($s5 before $s6, 0x00352BF8: loop's second pass
