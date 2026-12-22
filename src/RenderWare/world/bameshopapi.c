@@ -1610,7 +1610,11 @@ static Edge *TriStripGetTriEdge(TriBinEntry *binEntry, RwUInt16 v1, RwUInt16 v2)
  * Draft, near-miss (17 lines): the game computes the compare twice, before the loop for the triangle's choice (kept
  * on the stack, 0x003807F8) and at the loop's top for the edge tests ($s6, 0x0038081C), where both are one here, in
  * $s7 (the 3 then takes $s6); and the game's empty-edge test branches to the common return (0x003807F0), as a plain
- * while loop's does, where the early return keeps a block of its own. */
+ * while loop's does, where the early return keeps a block of its own. The game's loop is a converted while (the exit
+ * test copied ahead of the hoisted compare, 0x003807F0, and a bnez at the bottom, 0x00380B84, to the top at
+ * 0x00380810), so scan_loop starts at the top label and no jump or label comes before the PRE copy, which sits right
+ * after the first compare: a register set once there and used in other blocks is movable (loop.c's scan_loop), so
+ * what kept it in the game's loop is still open. */
 RwUInt32 TriStripFollow(TriStripListEntry *strip, Edge *nextEdge, TriBinList *binListArray,
                                RpBuildMeshTriangle *triList, RwInt32 currentAttempt)
 {
