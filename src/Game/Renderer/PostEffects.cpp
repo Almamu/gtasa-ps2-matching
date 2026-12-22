@@ -2176,25 +2176,14 @@ void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, in
 // gUsePostEffectFogOverride is set. The depth buffer is drawn over the gallery through 16-bit views, the gallery copied
 // into the depth buffer at half size and scaled back over itself, then strips of it, dropping at random speeds and
 // swaying sideways, are blended in from the sides inwards, each fainter than the last, and the screen is faded by
-// shade. Not matched yet
-// (195 of 1008 instructions differ, 2026-12-21, every operation and alignment nop the game's (tools/semantic-audit.py,
-// 845 instructions exact): 198 with the two nops short (0x0051C03C, padding the shift's else arm, and 0x0051C174, the
-// rows' test it moved to 4 mod 8) before the shift's if/else was kept as statements (below), 174 with a row counter of
-// its own, 217 before the strips were counted by drop, and 1263 before the copy of shade, numDrops and the columns'
-// count were worked out where the game has them and the first TEX0 read the depth buffer's base pointer, as the game's
-// does at 0x0051B5C4). From the entry block on most values are in other registers. halfWidth takes s1 where the game
-// has t9: with row strength-reduced from y it has fewer neighbours, is simplified (sweep 70) and coloured early (#20),
-// when s1 is handed out (to numDrops, which it doesn't meet) and free, and a handed-out saved register (16-23) goes
-// before t8/t9 (24, 25): the game's t9 means it was coloured after its neighbours held s0-s7 and t8, as the row counter
-// did by leaving it to be pushed optimistically. There (6a599a77c's source, last round) simplify sticks with halfWidth
-// at 58 neighbours left, the cheapest per neighbour (cost 27 / 58 = 0.466), and pushing it frees fadeShade, which then
-// simplifies; here at that point halfWidth has fewer neighbours left, so fadeShade (36 / 72 = 0.5) is pushed instead
-// and halfWidth simplifies after it: it would need more than 54 neighbours left then (27 / 54 = 0.5) to go first.
-// In the last colouring sweep the game pops
-// the drops' counter and offset (s0, s1), packet, fadeShade and shade (s2-s4), with numDrops and the UV(8, 8)
-// constant pushed before them (s5, s6); here fadeShade is pushed optimistically and numDrops stays in the last sweep.
-// halfWidth worked out before the drops' loop (216), next to numDrops (613) or ahead of `drop = 0` (237), or `x < width
-// / 2` with no local (235), are all further off (2026-12-22)
+// shade. Matched 2026-12-22 by three things the game's registers showed: drop is the counter of every loop over the
+// drops, the zeroing one included (IRO_SplitLifetimes keeps that first web as drop and gives the later two webs
+// numbers above the strength-reduced offset, so the drops' loop pops the counter first: s0, s1), the grey is worked
+// out by `grey *= 0.1f` (the game's `mul.s` takes the shade first, which the op-assignment keeps; it also gives
+// fadeShade two more references, 7, so when simplify sticks at the strips halfWidth is the cheapest per neighbour
+// (27 / 54) and fadeShade stays for the last sweep: halfWidth t9, fadeShade s3, numDrops s5, tools/mwcc-regalloc.py
+// --explain), and the strip's right edge is written out in its XYZ2 (`width - x` then hoisted after
+// the first UV's x * 16 + 8, as in the game's preheader at 0x0051C34C)
 static RwInt32 *gpFogOverrideStripY;  // real name unknown: each strip's drop, counting down from 72
 static RwInt32 *gpFogOverrideStripX;  // real name unknown: each strip's random narrowing
 static RwInt32 gFogOverrideFlicker;  // real name unknown: set here, read nowhere
@@ -2310,10 +2299,10 @@ void RenderFogOverride(RwInt32 shade)
     {
         gpFogOverrideStripY = new RwInt32[numDrops];
         gpFogOverrideStripX = new RwInt32[numDrops];
-        for (RwInt32 i = 0; i < numDrops; i++)
+        for (drop = 0; drop < numDrops; drop++)
         {
-            gpFogOverrideStripY[i] = 0;
-            gpFogOverrideStripX[i] = 0;
+            gpFogOverrideStripY[drop] = 0;
+            gpFogOverrideStripX[drop] = 0;
         }
     }
 
@@ -2349,11 +2338,10 @@ void RenderFogOverride(RwInt32 shade)
                 shift = (row & 1) * gfFogOverrideShift;
             // TODO(#1569): the game keeps the if/else above as statements, its else arm a padded label (0x0051C040).
             // Metrowerks' IR optimiser (RebuildCondExpressions) turns it into `shift = cond ? a : b`, which has no
-            // label and so no padding, unless some use of shift is the right side of an op-assignment, as these two
-            // are; the original's form for that isn't known
-            RwInt32 left = x, right = width - x;
+            // label and so no padding, unless some use of shift is the right side of an op-assignment, as left's is;
+            // the original's form for that isn't known
+            RwInt32 left = x;
             left -= shift;
-            right -= shift;
             APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(100, 100, 100, shade, 0));
             APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(x * 16 + 8, (y + gpFogOverrideStripY[drop]) * 16 + 8));
             APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2,
@@ -2362,7 +2350,7 @@ void RenderFogOverride(RwInt32 shade)
                                         SCE_GS_SET_UV((width - x - gpFogOverrideStripX[drop]) * 16 + 8,
                                                       (y + gpFogOverrideStripY[drop]) * 16 + 8));
             APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2,
-                                        SCE_GS_SET_XYZ((right + 1 - gpFogOverrideStripX[drop]) * 16,
+                                        SCE_GS_SET_XYZ((width - x - shift + 1 - gpFogOverrideStripX[drop]) * 16,
                                                        (y + gpFogOverrideStripY[drop]) * 16, 0x1000));
         }
         drop++;
@@ -2371,7 +2359,8 @@ void RenderFogOverride(RwInt32 shade)
     // and the screen faded by shade
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 0, 0, 1, 0, 0, 0, 0));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(0, 2, 2, 1, fade));
-    RwInt32 grey = fade * 0.1f;
+    RwInt32 grey = fade;
+    grey *= 0.1f;
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(grey, grey, grey, 0, 0));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(8, 8));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, 0, 0));

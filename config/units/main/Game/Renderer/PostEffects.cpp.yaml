@@ -27,6 +27,7 @@ matched:
 - NightVisionSetLights__12CPostEffectsFv
 - NightVision__12CPostEffectsF6RwRGBA
 - Radiosity__12CPostEffectsFiiii
+- RenderFogOverride__Fi
 - RenderPostWorldFilter__Fv
 - RenderPreWorldFilter__Fv
 - Render__12CPostEffectsFv
@@ -141,8 +142,13 @@ constants:
   Render__12CPostEffectsFv+0x223c: 0x0066C884
   Render__12CPostEffectsFv+0x2290: 0x006686D0
   fDayNightBalanceParamOld: 0x0066C890
+  gFogOverrideFlicker: 0x0066C89C
   gfFogAngle: 0x0066C888
+  gfFogOverrideShift: 0x006686D8
+  gfFogOverrideShiftSpeed: 0x006686DC
   gfFogRadius: 0x0066C88C
+  gpFogOverrideStripX: 0x0066C898
+  gpFogOverrideStripY: 0x0066C894
   hpS: 0x0086A750
   hpX: 0x0086A390
   hpY: 0x0086A570
