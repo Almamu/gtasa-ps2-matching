@@ -1013,6 +1013,17 @@ typedef union
 // One quadword added to a packet built through a local pointer (name invented): a statement macro, as ADD_TO_PKT, so
 // each copy's load, store and steps stay in order (0x003686B4, 0x00367668).
 #define ADD_TO_LOCAL_PKT(_pkt, _q) MACRO_START { *(_pkt)++ = (_q); } MACRO_STOP
+// The packet opened with its first quadword and closed again, as skyinst.c's OPEN_LOCAL_PKT_CNT and CLOSE_LOCAL_PKT
+// (names invented): statement macros, so the pointer's load waits for the code before it (0x003686B0) and the loop
+// depth weights the pointer's references (func_00368618's pointer then gets $a3, the palette loop's source $t0)
+#define OPEN_LOCAL_PKT(_pkt, _q)                                                                                       \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        (_pkt) = D_0066C274;                                                                                           \
+        ADD_TO_LOCAL_PKT(_pkt, _q);                                                                                    \
+    }                                                                                                                  \
+    MACRO_STOP
+#define CLOSE_LOCAL_PKT(_pkt) MACRO_START { D_0066C274 = (_pkt); } MACRO_STOP
 
 // Uploads a raster to the GS memory at address: through the DMA chain the raster brings (a native texture's), or level
 // by level through upload chains (kept with the raster when its pixels are, func_00366BB0) or copied row by row
@@ -1276,11 +1287,14 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
 // unlocked (SkyRasterUnlockPalette, 0x0035B4B8), and sends TEX0 again if the raster is the one set (name invented).
 // One source pointer walks the chain, the palette's header and the palette (the game's $s0 throughout), and each copy
 // is an ADD_TO_LOCAL_PKT with the source stepped after it (0x003686B4).
-// The TEX0 test reads the entries pointer once (the game's mtlo ahead of both arms' madd, 0x003688E4).
-// Not matched yet (#1109): draft (235 instructions, as the game's). Left: the early returns' layout (the game's
-// first failure is a block of its own the flags test branches back to, 0x00368648: a positive flags test, as an
-// if around the body gives, though that loses the madd), the packet pointer's load after the offset (0x003686B0)
-// and register allocation (%hi(D_00601180) in $s3, 0x00368774).
+// The TEX0 test reads the entries pointer and the extension's entry once (the game's mtlo ahead of both arms' madd and
+// the entry's load in the branch's slot, 0x003688E4).
+// Not matched yet (#1109): 16 of 235 instructions differ (92 before 2026-12-22). The packet is opened and closed
+// through statement macros (OPEN_LOCAL_PKT, CLOSE_LOCAL_PKT): the pointer's load then follows the offset (0x003686B0)
+// and its 122 loop-weighted refs outrank the palette loop's source (pseudo 121 over 258), which gives the game's
+// $a3/$t0. Left: the early returns' layout (the game's first failure is a block of its own the flags test branches
+// back to, 0x00368648: jump2 folds this one return block's copies into the last one; every `||`/separate-if split
+// tried gives the same) and the trailer's first two high halves (the game's $a0, ours $v1, 0x00368880).
 extern "C" RwBool func_00368618(RwRaster *raster)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
@@ -1292,8 +1306,9 @@ extern "C" RwBool func_00368618(RwRaster *raster)
     u_long tmp, tmp1;
     RwUInt128 ltmp;
     SkyTextureCacheEntry *entries;
+    SkyTextureCacheEntry *cacheEntry;
 
-    if (!ext->cacheEntry || !(raster->cFlags & 0x40) || !(ext->flags & 1))
+    if (!ext->cacheEntry || !(raster->cFlags & 0x40) || (ext->flags & 1) == 0)
         return FALSE;
 
     // the palette's transfer is the chain's last
@@ -1303,8 +1318,7 @@ extern "C" RwBool func_00368618(RwRaster *raster)
     func_0034F1E8(0, (ext->sysMemPalSize >> 4) + 8);
 
     offset = (u_long)((RwUInt32)ext->cacheEntry->base & ~0x3F) << 32 >> 6;
-    pkt = D_0066C274;
-    ADD_TO_LOCAL_PKT(pkt, *src);
+    OPEN_LOCAL_PKT(pkt, *src);
     src++;
     ADD_TO_LOCAL_PKT(pkt, *src);
     src++;
@@ -1359,34 +1373,43 @@ extern "C" RwBool func_00368618(RwRaster *raster)
     tmp1 = 0xE;
     MAKE128(ltmp, tmp1, tmp);
     ADD_TO_LOCAL_PKT(pkt, ltmp);
-    tmp = 0;
+    // TODO(#1577): the low half as a constant and the high through tmp1 gives the game's registers here (0x003688B4,
+    // found by trying each half as a constant, tmp or tmp1), not a known original form
     tmp1 = 0x7F;
-    MAKE128(ltmp, tmp1, tmp);
+    MAKE128(ltmp, tmp1, 0);
     ADD_TO_LOCAL_PKT(pkt, ltmp);
-    D_0066C274 = pkt;
+    CLOSE_LOCAL_PKT(pkt);
 
     if (D_00601180.lastUploadedRaster != raster)
         return TRUE;
     entries = D_00601180.entries;
+    cacheEntry = ext->cacheEntry;
     if (D_00601180.useContext2)
     {
-        if (ext->cacheEntry != &entries[D_00601180.context2Entry])
+        if (cacheEntry != &entries[D_00601180.context2Entry])
             return TRUE;
     }
-    else if (ext->cacheEntry != &entries[D_00601180.context1Entry])
+    else if (cacheEntry != &entries[D_00601180.context1Entry])
         return TRUE;
 
-    func_0034E968(0x80000000, 3);
-    tmp = ((u_long)0x10000000 << 32) | 0x8002;
-    tmp1 = 0xE;
-    MAKE128(ltmp, tmp1, tmp);
-    ADD_TO_PKT(ltmp);
-    MAKE128(ltmp, 0x3F, 0);
-    ADD_TO_PKT(ltmp);
-    tmp = (u_long)ext->lsb | ((u_long)ext->msb << 32);
-    tmp1 = D_00601180.useContext2 ? 7 : 6;
-    MAKE128(ltmp, tmp1, tmp);
-    ADD_TO_PKT(ltmp);
+    // TODO(#1577): TEX0 is sent with variables of its own (the game's $a2/$t0 quadwords where the packet's are in $v0,
+    // 0x00368930): maybe an inlined helper's, not a known original form
+    {
+        u_long tmp, tmp1;
+        RwUInt128 ltmp;
+
+        func_0034E968(0x80000000, 3);
+        tmp = ((u_long)0x10000000 << 32) | 0x8002;
+        tmp1 = 0xE;
+        MAKE128(ltmp, tmp1, tmp);
+        ADD_TO_PKT(ltmp);
+        MAKE128(ltmp, 0x3F, 0);
+        ADD_TO_PKT(ltmp);
+        tmp = (u_long)ext->lsb | ((u_long)ext->msb << 32);
+        tmp1 = D_00601180.useContext2 ? 7 : 6;
+        MAKE128(ltmp, tmp1, tmp);
+        ADD_TO_PKT(ltmp);
+    }
     return TRUE;
 }
 
