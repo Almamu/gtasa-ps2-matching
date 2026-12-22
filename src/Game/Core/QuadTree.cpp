@@ -2,7 +2,7 @@
 #pragma inline_depth(6)  // Retail traversal routines inline six levels of recursion.
 
 #include "QuadTree.h"
-// FAKEMATCH (#4415): the original's unit parsed more IL of its own ahead of its functions than QuadTree.h gives
+// FAKEMATCH (PC #4415): the original's unit parsed more IL of its own ahead of its functions than QuadTree.h gives
 // ours, so CRect::DoesIntersect's precompiled copy came first (5524e0) and InSector wasn't held on it. Route.h is the
 // smallest of the headers that give it without adding data to the object (Physical.h and the others bring Camera.h's
 // constants)
@@ -79,7 +79,7 @@ void CQuadTreeNode::GetAllMatching(const CRect &bb, CPtrListSingleLink &Matches)
 
 // The list walk is a while, where Android has a for: the original's DWARF declares p_LinkNode with GetHeadPtr inlined
 // on its line (144), and its line table has the while on a line of its own (146) and GetNextPtr two lines below the
-// body's (150), #1803. With a for, cl inlines FindSector (weighted 66 against inlT 74) where the original calls it.
+// body's (150), PC #1803. With a for, cl inlines FindSector (weighted 66 against inlT 74) where the original calls it.
 // The recursion into the child is a loop either way
 void CQuadTreeNode::GetAllMatching(const CVector2D &position, CPtrListSingleLink &matches)
 {
@@ -114,7 +114,7 @@ void CQuadTreeNode::ForAllMatching(const CRect &bb, void (*fn)(const CRect &, vo
 }
 
 // The list walk is a while, as GetAllMatching's: the original's DWARF declares p_LinkNode with GetHeadPtr inlined on
-// its line (220), with the while at 222 and GetNextPtr at 225 (#1803)
+// its line (220), with the while at 222 and GetNextPtr at 225 (PC #1803)
 void CQuadTreeNode::ForAllMatching(const CVector2D &posn, void (*fn)(const CVector2D &, void *))
 {
     CPtrNode *p_LinkNode = m_DataItems.GetHeadPtr();
@@ -184,8 +184,8 @@ Int32 CQuadTreeNode::FindSector(const CVector2D &Position)
     bool bTop;
     Int32 ChildIndex = -1;  // the DWARF's const -1 (QuadTree.cpp:311, after bTop)
 
-    // `return ChildIndex` is Android's text (from its #2012; its first import had `return -1`): libGTASA's rows can't
-    // tell the two apart, as the -1's move sits on the test's row (314:5) and the return has no row of its own
+    // `return ChildIndex` is Android's text (from Android #2012; its first import had `return -1`): libGTASA's rows
+    // can't tell the two apart, as the -1's move sits on the test's row (314:5) and the return has no row of its own
     if (m_Depth == 0)
         return ChildIndex;
 

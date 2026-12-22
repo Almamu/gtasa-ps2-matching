@@ -6,12 +6,12 @@
 #include "../Peds/PedType.h"
 #include "../Peds/PlayerPed.h"
 #include "../Text/text.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (84d930-84d9d0, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (84d930-84d9d0, PC #383)
 #include "../Vehicles/handlingMgr.h"
 
 #include "../Text/messages.h"
 
-// The numbers left bare in this file (#4452), Android's literals too: the immediate detection ranges (60, 30 and 14
+// The numbers left bare in this file (PC #4452), Android's literals too: the immediate detection ranges (60, 30 and 14
 // m by crime), and a good citizen's 5000 ms message and 50 points
 
 float CCrime::FindImmediateDetectionRange(eCrimeType CrimeType)

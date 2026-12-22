@@ -96,7 +96,7 @@ class CAttractorScanner
     CTaskTimer m_timer;  // 0x04
     C2dEffect *m_pPreviousEffect;  // 0x10
     CEntity *m_pPreviousEntity;  // 0x14
-    // [10] is 2DEffect.h's MAX_NUM_QUEUE_TYPES, one per attractor type (#4452; this header doesn't include it, and
+    // [10] is 2DEffect.h's MAX_NUM_QUEUE_TYPES, one per attractor type (PC #4452; this header doesn't include it, and
     // Clear loops to it)
     CEntity *m_entities[10];  // 0x18
     C2dEffect *m_effects[10];  // 0x40
@@ -257,7 +257,7 @@ public:
 
 class CVehicleThreats
 {
-    int m_threats[4];  // the four threats it keeps, Android's literal (#4452)
+    int m_threats[4];  // the four threats it keeps, Android's literal (PC #4452)
 public:
     CVehicleThreats();
     ~CVehicleThreats() {}
@@ -522,7 +522,7 @@ public:
         return *this;
     }
     // the [4]s are the event sources (EventSources.h's EVENT_SOURCE_*, not included here), [2] on foot and in a vehicle,
-    // and [6] the facial expressions' chances, as Android writes them (#4452)
+    // and [6] the facial expressions' chances, as Android writes them (PC #4452)
     void Set(int *pTasks, float (*probs)[4], int (*bools)[2], float (*facialProbs)[6]);
     void Add(const int iTaskType, float *pProbs, int *pBools);
     void SetDefault();
@@ -630,7 +630,7 @@ public:
     static UInt16 ScriptReferenceIndex[MAX_NUM_DECISION_MAKER_TYPES];
     static uint8 m_types[MAX_NUM_DECISION_MAKER_TYPES];
 private:
-    // [96] is EventTypes.h's MAX_NUM_EVENT_TYPES, one per event type from PedEvent.txt (#4452; not included here)
+    // [96] is EventTypes.h's MAX_NUM_EVENT_TYPES, one per event type from PedEvent.txt (PC #4452; not included here)
     int m_eventIndices[96];  // 0xc034
     CDecisionMaker m_defaultRandomPedDecisionMaker;  // 0xc1b4
     CDecisionMaker m_defaultMissionPedDecisionMaker;  // 0xcb50
@@ -864,7 +864,7 @@ public:
     void SetFollowNodeThresholdDistance(const float f) { m_fFollowNodeThresholdDistance = f; }
     void FlushIntelligence();
     // libGTASA's DWARF declares these two (PedIntelligence.h:1474, 1475), as Android's PedIntelligence.h does, and no
-    // unit of libGTASA defines them; they pay for the count-fragile units' header moves (#3499)
+    // unit of libGTASA defines them; they pay for the count-fragile units' header moves (PC #3499)
     int CountTasks(SArray<CTask *> &) const;
     int CountEvents() const;
     class CEntity **GetNearbyPeds() { return m_pedScanner.GetEntitiesInRange(); }
@@ -1025,7 +1025,7 @@ public:
     void ClearTaskDuckSecondary();
     // libGTASA's DWARF declares these two (:1434-1435), as Android's PedIntelligence.h does, and no libGTASA unit
     // defines them; PC has no function for either and nothing calls one. They're the count payment (+2) for
-    // CPedStuckChecker's constructor in PedIntelligence.cpp (#3750)
+    // CPedStuckChecker's constructor in PedIntelligence.cpp (PC #3750)
     void ActivateEffectScanner();
     void DeActivateEffectScanner();
     // PC has none of libGTASA's IsAttractorScannerActivated, PauseEffectScanner, ResetStaticCounter,

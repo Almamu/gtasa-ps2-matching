@@ -36,7 +36,7 @@
 #include <string.h>
 #include "ModelIds.h"
 
-// The numbers left bare in this file (#4452) are tuning, written as literals by Android's Fire.cpp too: chances as
+// The numbers left bare in this file (PC #4452) are tuning, written as literals by Android's Fire.cpp too: chances as
 // random masks (`& 31) == 0` is 1 in 32, `& 255) - 128` a signed jitter), the effect's offsets and FxPrtMult_c
 // colours, the spread's 0.7/0.3 blend, the glow's shadow and corona sizes and offsets, and full alpha. Each fire's
 // four glow coronas take its address plus 0 to 3 as their ids. Fire.h names the shared ones (FIRE_*)
@@ -48,8 +48,8 @@ CFire::CFire()
     Initialise();
 }
 
-// PC-only stub with no name or use in any source (was FAKEMATCH #2910; closed as unimprovable, maintainer 2026-11-19)
-// ReturnFloatMax is written as a free function with an invented name: nothing in the exe
+// PC-only stub with no name or use in any source (was FAKEMATCH PC #2910; closed as unimprovable, maintainer
+// 2026-11-19) ReturnFloatMax is written as a free function with an invented name: nothing in the exe
 // refers to it, so its class, name and parameters are unknown, and only its address puts it here.
 float ReturnFloatMax() // real name unknown: named from what it does; nothing calls it (was sub_538B20)
 {

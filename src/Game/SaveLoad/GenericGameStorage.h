@@ -95,8 +95,8 @@ public:
     static bool SaveDataToWorkBuffer(void *pData, int32 SizeOfData);
     // the same: Android's is a template (T *) wrapping _LoadDataFromWorkBuffer, and PC's callers call 5d1300 itself.
     // Not a template, whose instances cl compiles at the unit's end, holding every caller for them, where the original
-    // has savegame_overlay.cpp's Loads in place among the Saves (#3750); and not an inline wrapper either, which cl
-    // writes out in every unit calling it, where the original has no copy of one (#3901)
+    // has savegame_overlay.cpp's Loads in place among the Saves (PC #3750); and not an inline wrapper either, which cl
+    // writes out in every unit calling it, where the original has no copy of one (PC #3901)
     static bool LoadDataFromWorkBuffer(void *pData, int32 SizeOfData);
     static bool CheckDataNotCorrupt(int SlotNumber, char *FileName);
     static char *GetNameOfSavedGame(int SlotNumber);

@@ -71,7 +71,7 @@ static RwImVertexIndex ShadowIndexList[SHADOW_INDEX_LIST_SIZE];
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's Shadows.cpp has 79 of their 87 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 // Its ints are Android's literals too: shadow intensities (128, two thirds of the strength), the render buffers' 6
 // indices and 4 vertices a quad (and 3 indices a triangle of a fan), the four corners of a shadow's quad, a permanent
 // shadow's fade over the last quarter of its duration, and the mission marker's 2048 ms pulse
@@ -1244,10 +1244,10 @@ void CShadows::CastRealTimeShadowSectorList(CPtrList &list, float XMin, float YM
     }
 }
 
-// (last2, 2026-11-15) MATCHED, with ten redundant brackets that only set C2's late-temporary numbers (#2735: accepted
-// as readable 2026-11-24; the plane-z loop's nest of four is single pairs since sch, 2026-11-26, see the loop;
-// rank arithmetic of #2727, tvhook): ForwardTX's and SideTX's right-hand sides (+1 each to the function walk ahead of the
-// plane read, so the plane's array pointer [tv+0] ranks above Tri*10's temp), the first product of the first two
+// (last2, 2026-11-15) MATCHED, with ten redundant brackets that only set C2's late-temporary numbers (PC #2735:
+// accepted as readable 2026-11-24; the plane-z loop's nest of four is single pairs since sch, 2026-11-26, see the loop;
+// rank arithmetic of PC #2727, tvhook): ForwardTX's and SideTX's right-hand sides (+1 each to the function walk ahead
+// of the plane read, so the plane's array pointer [tv+0] ranks above Tri*10's temp), the first product of the first two
 // closing cuts' Distance (+1 each after it, so the edges' net shift stays 0 mod 4), four in the plane-z loop (52
 // unroller temps each before the bunch loop, so C*12's temp passes pOurBunch's rank), and two in the second closing cut.
 // That cut now stores x before y, as Android's does: the y-first order (orret) gave the same bytes with the members
@@ -2378,7 +2378,7 @@ void CShadows::RenderIndicatorShadow(u_native ID, UInt8 Type, RwTexture *pTextur
     float DistX, DistY, Dist, ColourMult;
     UInt8 Red, Green, Blue;
 
-    // FAKEMATCH (#4216): a dead block that holds the function in cl's emission order (the bytes are the same without
+    // FAKEMATCH (PC #4216): a dead block that holds the function in cl's emission order (the bytes are the same without
     // it), whose text is partly inferred. Backed: the StoreStaticShadow call (the original's copy, 70ccb0, comes out
     // last, after UpdatePermanentShadows, in StoreStaticShadow's pass; with no call it comes out first, after
     // RenderStuffInBuffer, and a GeneratePolysForStaticShadow call puts it a pass short), whose first nine arguments

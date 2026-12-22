@@ -22,7 +22,7 @@ class CSprite2d
 {
 public:
     RwTexture *mpTexture;
-    static RwIm2DVertex maVertices[8];  // #4452: the corners SetVertices takes at most (Android has the 8)
+    static RwIm2DVertex maVertices[8];  // PC #4452: the corners SetVertices takes at most (Android has the 8)
     static float RecipNearClip;
     static float NearScreenZ;
     static int32 nextBufferVertex;
@@ -31,7 +31,7 @@ public:
     ~CSprite2d();
     static void SetRecipNearClip();
     static void InitPerFrame();
-    // #4452: a quad's two triangles (0 1 2, 3 0 2) from its four corners
+    // PC #4452: a quad's two triangles (0 1 2, 3 0 2) from its four corners
     static void AddTrilistIndices(RwImVertexIndex *pIndices, RwImVertexIndex baseIndex)
     {
         pIndices[0] = baseIndex;

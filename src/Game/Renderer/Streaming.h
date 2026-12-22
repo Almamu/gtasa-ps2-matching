@@ -103,7 +103,7 @@ public:
     CStreamingInfo *GetNext();
     CStreamingInfo *GetPrev();
     // Android's and libGTASA's SetNext and SetPrev declarations are left out: PC has neither (streaming.cpp's note), a
-    // count payment for Timer.h's GetDebugTimer (#3751, pch7)
+    // count payment for Timer.h's GetDebugTimer (PC #3751, pch7)
     bool InList();
     uint32 GetCdPosn();
     uint32 GetCdSize();
@@ -117,7 +117,7 @@ public:
 
 struct CStreamingFile
 {
-    // #4452: a streaming file's name. The PS2's entry is 0x24 bytes: m_bRegister at 0x1F, m_lsn at 0x20
+    // PC #4452: a streaming file's name. The PS2's entry is 0x24 bytes: m_bRegister at 0x1F, m_lsn at 0x20
     // (InitImageList, AddImageToList at 0x2BFC10); Android's name is 40 bytes
     char m_name[31];
     bool m_bRegister;
@@ -242,7 +242,7 @@ public:
     // RequestCollisionModels (:372), just where the groups' resource-id order (COL, IPL, DAT, IFP, SCM below) puts
     // the txds' group, which mobile, streaming no txds, has no use for. PC has both copies (407100, 40c180), each
     // ahead of its IFP sibling's (407120, 40c1a0). RequestTxd's body is streaming.cpp's: cl inlines a precompiled body
-    // into RequestModel, which calls the copy, and streaming.cpp's .bss needs Streaming.h precompiled (pch2, #3258)
+    // into RequestModel, which calls the copy, and streaming.cpp's .bss needs Streaming.h precompiled (pch2, PC #3258)
     static void RequestTxd(int32 index, int32 flags); // real name unknown: named as the groups below (was 407100)
     static void RemoveTxd(int32 index) { RemoveModel(index + RESOURCE_ID_TXD); } // real name unknown: as RequestTxd
     static void RequestCollisionModels(int32 index, int32 flags) { RequestModel(index + RESOURCE_ID_COL, flags); }
@@ -252,12 +252,12 @@ public:
     static void RemoveIpl(int32 index) { RemoveModel(index + RESOURCE_ID_IPL); }
     static uint32 GetIplFlags(int32 index) { return GetModelFlags(index + RESOURCE_ID_IPL); }
     static void RequestPathRegion(int32 index, int32 flags) { RequestModel(index + RESOURCE_ID_DAT, flags); }
-    // FAKEMATCH (#4382): the `0 ?` arm is an invented reference that only holds the wrapper in cl's emission order (the
-    // bytes are the same without it, and it adds no symbol). The original's pathfind.obj writes this copy a round late
-    // (44e4c0, after CVector2D::Normalise), and CPathFind::Shutdown, which inlines it, in that round (450950). cl holds a
-    // precompiled wrapper only by its own IL, and libGTASA's and Android's body is the plain RemoveModel call.
+    // FAKEMATCH (PC #4382): the `0 ?` arm is an invented reference that only holds the wrapper in cl's emission order
+    // (the bytes are the same without it, and it adds no symbol). The original's pathfind.obj writes this copy a round
+    // late (44e4c0, after CVector2D::Normalise), and CPathFind::Shutdown, which inlines it, in that round (450950). cl
+    // holds a precompiled wrapper only by its own IL, and libGTASA's and Android's body is the plain RemoveModel call.
     // RemoveScript is a later body whose copy streaming.obj keeps (40c1c0), and pathfind is the wrapper's only user. It
-    // replaces #4216's dead block in Shutdown
+    // replaces PC #4216's dead block in Shutdown
     static void RemovePathRegion(int32 index) { 0 ? RemoveScript(index) : RemoveModel(index + RESOURCE_ID_DAT); }
     static void RequestAnimations(int32 index, int32 flags) { RequestModel(index + RESOURCE_ID_IFP, flags); }
     static void RemoveAnimations(int32 index) { RemoveModel(index + RESOURCE_ID_IFP); }
@@ -359,7 +359,8 @@ private:
     static bool m_bBoatsNeeded;
 public:
     static int32 ms_numPedsLoaded;
-    static Int32 ms_NextPedToLoadFromGroup[18];  // one per POPCYCLE_TYPEGROUPS (PopCycle.h isn't included here, #4452)
+    static Int32 ms_NextPedToLoadFromGroup[18];  // one per POPCYCLE_TYPEGROUPS (PopCycle.h isn't included here,
+                                                 // PC #4452)
     static Int32 ms_pedsLoaded[MAX_PEDS_LOADED];
     static bool m_bStreamHarvesterModelsThisFrame;
     static CLoadedCarGroup ms_vehiclesLoaded;

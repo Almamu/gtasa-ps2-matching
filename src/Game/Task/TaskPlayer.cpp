@@ -118,7 +118,7 @@ static const float SWIM_SURFACE_UWATER_HEIGHT = 0.65f;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's TaskPlayer.cpp has 33 of their 33 values as literals too, and no name
-// is known for them, so they stay numbers (#4452).
+// is known for them, so they stay numbers (PC #4452).
 
 // inlined into Clone on the PS2 (0x46ACD0)
 #pragma auto_inline on
@@ -197,8 +197,8 @@ bool CTaskSimplePlayerOnFoot::MakeAbortable(CPed *pPed, const int iPriority, con
     return bReturn;
 }
 
-// TheCamera's byte at 0x20 (_pad1f[1]) is unnamed: a new declaration in the headers moves Stats.cpp's #1259 pad and
-// Init_overlay.cpp's #1600 pad
+// TheCamera's byte at 0x20 (_pad1f[1]) is unnamed: a new declaration in the headers moves Stats.cpp's PC #1259 pad and
+// Init_overlay.cpp's PC #1600 pad
 // ProcessSwimAnims' dive-angle conversion is Maths.h's DEGTORAD: libGTASA's row 2475:22 puts the multiply and the
 // divide in one column (was `SWIM_DIVE_UNDER_ANGLE * PI / 180.0f`)
 
@@ -215,7 +215,7 @@ void CTaskSimplePlayerOnFoot::ProcessPlayerWeapon(CPlayerPed *pPlayerPed)
     CPad *pPad = pPlayerPed->GetPadFromPlayer();
     CWeaponInfo *pWeaponInfo =
         CWeaponInfo::GetWeaponInfo(pPlayerPed->GetWeapon()->GetWeaponType(), pPlayerPed->GetWeaponSkill());
-    // RV (#3296): PC reads the weapon type again at each test, and libGTASA's WeaponType local (Android's, read once
+    // RV (PC #3296): PC reads the weapon type again at each test, and libGTASA's WeaponType local (Android's, read once
     // after pWeaponInfo) gives other bytes here (rvn2, 2026-11-21)
 
     if (pPlayerPed->GetPlayerData()->m_bHaveTargetSelected && !pPlayerPed->m_pEntLockOnTarget)
@@ -341,7 +341,7 @@ void CTaskSimplePlayerOnFoot::ProcessPlayerWeapon(CPlayerPed *pPlayerPed)
         }
         else
         {
-            // ME (#3296): libGTASA's bCarryingItem is mobile's guard on this melee press (held entity, crane, first
+            // ME (PC #3296): libGTASA's bCarryingItem is mobile's guard on this melee press (held entity, crane, first
             // person; Android's text, with a HID choice of attack); PC takes the press alone (rvn2, 2026-11-21)
             if (pPad->MeleeAttackJustDown())
                 nAttackCombo = MCOMMAND_ATTACK_1;
@@ -552,7 +552,7 @@ void CTaskSimplePlayerOnFoot::ProcessPlayerWeapon(CPlayerPed *pPlayerPed)
             {
                 if (!CCamera::m_bUseMouse3rdPerson)
                 {
-                    // ME (#3296): libGTASA's nTargeting holds mobile's CPad::GetEnterTargeting() (touch and joypad
+                    // ME (PC #3296): libGTASA's nTargeting holds mobile's CPad::GetEnterTargeting() (touch and joypad
                     // lock-on widgets); PC tests the target press and the camera's byte here (lds9, 2026-11-21)
                     if (pPad->TargetJustDown() || TheCamera._pad1f[1] ||
                         m_nLastFrameProcessed < CTimer::m_FrameCounter - 1)
@@ -791,7 +791,7 @@ void CTaskSimplePlayerOnFoot::PlayIdleAnimations(CPlayerPed *pPlayerPed)
          pPlayerPed->m_motionAnimGroup != ANIM_PLAYER_MUSCLE_PED))
         pPad->SetInputOccured();
 
-    // RV (#3296): libGTASA's aIdleAnims is a function-local static (DW_OP_addr, 933), but PC builds it on the stack,
+    // RV (PC #3296): libGTASA's aIdleAnims is a function-local static (DW_OP_addr, 933), but PC builds it on the stack,
     // and `static const` gives other bytes (sta, rvn, 2026-11-21)
     const int32 aIdleAnims[PLAYER_NUM_IDLE_ANIMS][2] = {{ANIM_PLAYER_IDLE1, ANIM_PLAYER_IDLES_PED},
                               {ANIM_PLAYER_IDLE2, ANIM_PLAYER_IDLES_PED},
@@ -861,7 +861,7 @@ void CTaskSimplePlayerOnFoot::PlayIdleAnimations(CPlayerPed *pPlayerPed)
 }
 
 // This file's copy of CTaskSimpleFight::GetCurrentCommand (685740) is emitted for this function.
-// Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2193).
+// Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2193).
 // public members read directly (m_pPedIntelligence, m_pEntLockOnTarget) where Android has
 // GetPedIntelligence() and GetWeaponLockOnTarget(): each inline getter's result is one more symbol in C2's tables, and
 // those numbers order the terms of the three-term sums here (the dot products and the break-fight distance's
@@ -879,7 +879,7 @@ void CTaskSimplePlayerOnFoot::PlayIdleAnimations(CPlayerPed *pPlayerPed)
 // Android's ternary steps, its LimitRadianAngle(fStickAngle - Orientation), MIN and idle-test order don't help.
 void CTaskSimplePlayerOnFoot::PlayerControlFighter(CPlayerPed *pPlayerPed)
 {
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3818).
+    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3818).
     // libGTASA reads this through GetPedIntelligence() (inlined record at 1022; its only row is
     // GetTaskFighting's, 1022:67, where an r15c splice of the member adds the load at 45; its DWARF declares
     // CPed::m_pPedIntelligence protected, Ped.h:670); with the getter cl 13 is 1131 bytes off from +20
@@ -926,7 +926,7 @@ void CTaskSimplePlayerOnFoot::PlayerControlFighter(CPlayerPed *pPlayerPed)
         }
     }
     // PC's mouse aiming where Android tests for a keyboard: neither on the PS2 (466398), nor the clamp to 1
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3818).
+    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3818).
     // libGTASA calls GetWeaponLockOnTarget() here (inlined record at 1072, no main-file row at the
     // member's column; an r15c splice of the member adds one); with the getter cl 13 is 1151 bytes off from +20
     else if (pPlayerPed->m_pEntLockOnTarget)
@@ -945,7 +945,7 @@ void CTaskSimplePlayerOnFoot::PlayerControlFighter(CPlayerPed *pPlayerPed)
         }
     }
 
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3818).
+    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3818).
     // libGTASA calls GetWeaponLockOnTarget() here (inlined record at 1093, no main-file row at the
     // member's column; an r15c splice of the member adds one); with the getter here, or at any one, any pair or all
     // of the three tagged reads below, cl 13 is 6 bytes off at +56c: the break-fight MagnitudeSqr sum loads its
@@ -974,7 +974,7 @@ void CTaskSimplePlayerOnFoot::PlayerControlFighter(CPlayerPed *pPlayerPed)
         else
             pPlayerPed->GetPlayerData()->m_vecFightMovement.x = vec2dStickVector.x;
 
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3818).
+        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3818).
         // libGTASA calls GetWeaponLockOnTarget() for the first test (inlined record at 1118; our
         // text's r15c compile has none, as clang folds the second call into this read; no row at the member's
         // column); see the tag on the first lock-on test
@@ -1018,7 +1018,7 @@ void CTaskSimplePlayerOnFoot::PlayerControlFighter(CPlayerPed *pPlayerPed)
             pPlayerPed->m_fDesiredHeading = CGeneral::LimitRadianAngle(fStickAngle);
         }
 
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3818).
+        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3818).
         // libGTASA calls GetWeaponLockOnTarget() here (inlined record at 1203, rows 1203:6/43 as a
         // splice of the getter gives them; the member adds a row at its column); see the tag on the first lock-on test
         if (!pPlayerPed->m_pEntLockOnTarget && vec2dStickVector.y <= 0.0f &&
@@ -1033,7 +1033,7 @@ void CTaskSimplePlayerOnFoot::PlayerControlFighter(CPlayerPed *pPlayerPed)
             // libGTASA's rows: an `if(` calls GetSprint (1210:13) and the select sits on the next if's condition (1212:7).
             // A splice gives that only with a store in the first if (an empty one moves the select to the arm), which the
             // second overwrites.
-            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3759).
+            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3759).
             // the stored value is in neither binary (both compilers drop the dead store, and any value
             // gives the same rows and bytes); SPRINTAWAY is invented, from the lock-on block's sprint test
             if (pPad->GetSprint())
@@ -1044,7 +1044,7 @@ void CTaskSimplePlayerOnFoot::PlayerControlFighter(CPlayerPed *pPlayerPed)
                 nBreakOutCommand = MCOMMAND_END_QUICK;
             if (pPad->DuckJustDown() && CTaskSimpleDuck::CanPedDuck(pPlayerPed))
             {
-                // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3818).
+                // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3818).
                 // libGTASA reads this through GetPedIntelligence() (inlined record at 1219, only
                 // SetTaskDuckSecondary's row 1219:39; the member adds a load row at 17); see the tag on the first
                 // lock-on test
@@ -1176,8 +1176,8 @@ void CTaskSimplePlayerOnFoot::PlayerControlDucked(CPlayerPed *pPlayerPed)
     {
         CAnimBlendAssociation *pAnim;
         pPlayerPed->GetPedIntelligence()->ClearTaskDuckSecondary();
-        // RV (#3296): libGTASA's TEST_PLAYER_BLEND_RUN_FROM_DUCK_SPEED is a function-local static (DIE order), but PC
-        // stores the 1.5f as an immediate, and `static float` gives other bytes (nol5, rvn2, 2026-11-21)
+        // RV (PC #3296): libGTASA's TEST_PLAYER_BLEND_RUN_FROM_DUCK_SPEED is a function-local static (DIE order), but
+        // PC stores the 1.5f as an immediate, and `static float` gives other bytes (nol5, rvn2, 2026-11-21)
         const float TEST_PLAYER_BLEND_RUN_FROM_DUCK_SPEED = 1.5f;
         if (pPlayerPed->GetPedIntelligence()->GetTaskUseGun() &&
             !pPlayerPed->GetPedIntelligence()->GetTaskUseGun()->GetWeaponInfo()->IsWeaponFlagSet(WEAPONINFO_AIMWITHARM))
@@ -1262,7 +1262,7 @@ void CTaskSimplePlayerOnFoot::PlayerControlZelda(CPlayerPed *pPlayerPed, const b
 {
     // PC reads the camera's orientation before anything else.
     // Accepted as the original's: ME, mobile edited the function here
-    // (maintainer, 2026-11-20, #3296; was FAKEMATCH #3489).
+    // (maintainer, 2026-11-20, PC #3296; was FAKEMATCH PC #3489).
     // libGTASA's DWARF has no fCamOrientation (Android subtracts TheCamera.Orientation in place, as
     // libGTASA's code does); read there, cl's code differs from +1f7. libGTASA's version of this function was edited
     // for mobile (its phone test, bUsingPhone and pTaskPrimary), so PC's text may differ here
@@ -1274,10 +1274,10 @@ void CTaskSimplePlayerOnFoot::PlayerControlZelda(CPlayerPed *pPlayerPed, const b
     float fStickX = pPad->GetPedWalkLeftRight();
     float fStickY = pPad->GetPedWalkUpDown();
     float moveBlendRatio;
-    // Accepted as the original's, one of equal forms: class T, maintainer 2026-11-20 on #3296 (was FAKEMATCH #2933).
-    // The bare braces give vec2DStickVector libGTASA's block scope (DWARF 1450); there the block is the attach test's
-    // else arm (rows 1446-1451, two tabs in), but PC reads the stick and its magnitude before it tests the
-    // attachment, so no arm can hold it. The alternative, vec2DStickVector at function level, gives the same bytes.
+    // Accepted as the original's, one of equal forms: class T, maintainer 2026-11-20 on PC #3296 (was FAKEMATCH
+    // PC #2933). The bare braces give vec2DStickVector libGTASA's block scope (DWARF 1450); there the block is the
+    // attach test's else arm (rows 1446-1451, two tabs in), but PC reads the stick and its magnitude before it tests
+    // the attachment, so no arm can hold it. The alternative, vec2DStickVector at function level, gives the same bytes.
     {
         CVector2D vec2DStickVector(fStickX, fStickY);
         moveBlendRatio = vec2DStickVector.Magnitude() / PLAYER_STICK_PER_MOVE_BLEND;
@@ -1596,7 +1596,7 @@ bool CTaskSimpleSwim::ProcessPed(CPed *pPed)
 // The stick is scaled with Android's `CVector2D(...) / 128.0f` on its declaration line (libGTASA inlines operator/ at
 // 1944, the declaration's line, where `/= 128.0f` on a line of its own had stood in for it). With it, all fourteen
 // player-data reads are Android's GetPlayerData() (libGTASA inlines it at 1938, 1954, 2060, 2124, 2166, 2173 and 2202;
-// the other reads' loads are CSE'd), where `/=` needed the first four as direct m_pPlayerData reads (#2193).
+// the other reads' loads are CSE'd), where `/=` needed the first four as direct m_pPlayerData reads (PC #2193).
 void CTaskSimpleSwim::ProcessControlInput(CPlayerPed *pPlayerPed)
 {
     if (!m_bAddedIdleAnim || !m_bAnimsReferenced)

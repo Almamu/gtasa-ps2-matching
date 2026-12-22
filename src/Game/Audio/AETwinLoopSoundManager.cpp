@@ -1,13 +1,13 @@
-// FAKEMATCH (#4918): AEUserRadioTrackManager.h is read here only for its IL. The original's unit parsed more IL of its
-// own ahead of its functions than ours, so the one precompiled header's inlines its functions use were ready for
-// them (their copies and the functions come out in the original's order); which header gave it isn't known (#4885)
+// FAKEMATCH (PC #4918): AEUserRadioTrackManager.h is read here only for its IL. The original's unit parsed more IL of
+// its own ahead of its functions than ours, so the one precompiled header's inlines its functions use were ready for
+// them (their copies and the functions come out in the original's order); which header gave it isn't known (PC #4885)
 #include "../../Game/Audio/AEUserRadioTrackManager.h"
 #include "AETwinLoopSoundManager.h"
 #include "AEAudioUtility.h"
 #include "AESoundManager.h"
 #include "../Core/Timer.h"
 
-// The numbers left bare in this file (#4452), Android's literals too: the sounds' random start percentages (0 to 99)
+// The numbers left bare in this file (PC #4452), Android's literals too: the sounds' random start percentages (0 to 99)
 
 
 void CAETwinLoopSoundEntity::Initialise(Int16 BankSlotID, Int16 FirstSoundID, Int16 SecondSoundID,

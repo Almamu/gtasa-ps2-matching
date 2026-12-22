@@ -12,7 +12,7 @@
 
 float gfExplosionFrequencyVariations[AE_EXPLOSION_NUM_FREQUENCY_VARIATIONS] = {1.12f, 1.0f, 0.88f};
 
-// The numbers left bare in this file (#4452) are Android's literals too: the layers' roll-offs (2, 4 and 7.5, the
+// The numbers left bare in this file (PC #4452) are Android's literals too: the layers' roll-offs (2, 4 and 7.5, the
 // distant one's 12, which is also the distance its volume falls off over), the distant layer's 3 dB less, the 0.06
 // frequency variance, and the 1.18921f pitch up of one side's distant layer (three semitones near enough, but not the
 // same float as AE_SEMITONES_UP_3)

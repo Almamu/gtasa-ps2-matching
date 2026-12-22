@@ -54,13 +54,13 @@
 #include <new>
 #include <stdio.h>
 #include <string.h>
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (850200-8502a0, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (850200-8502a0, PC #383)
 #include "../Vehicles/handlingMgr.h"
 
 // The data files' constants are FileLoader.h's IDE_FLAG_* and PATH_FILE_*, ColModel.h's COL_FILE_*, ModelIds.h's model
-// ids. Left bare on purpose (#4452): sscanf's results, tested against the number of fields in their own format strings;
-// the four letters of a section's or a tag's name, read one by one; the local buffers a line's names are read into,
-// sized for these files' names (each function's own, as Android writes them); and LoadOcclusionVolume's test for
+// ids. Left bare on purpose (PC #4452): sscanf's results, tested against the number of fields in their own format
+// strings; the four letters of a section's or a tag's name, read one by one; the local buffers a line's names are read
+// into, sized for these files' names (each function's own, as Android writes them); and LoadOcclusionVolume's test for
 // "int" seven characters from the file name's end
 typedef struct
 {
@@ -1518,9 +1518,10 @@ int32 CFileLoader::LoadVehicleObject(const char *pLine)
     char animFileName[ANIM_BLOCK_NAME_LENGTH];
     char gameName[32];
     CVehicleModelInfo *pModel;
-    // RV (#3296): libGTASA's location lists start wheelId at a constant 0 (+0x12) and wheelScale/wheelScaleRear at 1.0f
-    // (+0x2a/+0x2e), which Android's `int32 wheelId = 0; float wheelScale = 1.0f, wheelScaleRear = 1.0f;` reproduces under
-    // r15c. Their addresses go to sscanf, so cl 13 keeps those stores (1064 bytes off from +0x15), and PC has none (cro)
+    // RV (PC #3296): libGTASA's location lists start wheelId at a constant 0 (+0x12) and wheelScale/wheelScaleRear at
+    // 1.0f (+0x2a/+0x2e), which Android's `int32 wheelId = 0; float wheelScale = 1.0f, wheelScaleRear = 1.0f;`
+    // reproduces under r15c. Their addresses go to sscanf, so cl 13 keeps those stores (1064 bytes off from +0x15), and
+    // PC has none (cro)
     int32 wheelId;
     float wheelScale, wheelScaleRear;
     int32 wheelClass = -1;

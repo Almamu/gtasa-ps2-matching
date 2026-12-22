@@ -70,7 +70,7 @@
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's script9.cpp has 20 of their 20 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 
 // inline on the PS2: the CREATE_FX_SYSTEM commands have it in place (49ae90) and there's no copy of its own
 int32 CTheScripts::AddScriptEffectSystem(FxSystem_c *pNewFXSystem)
@@ -586,7 +586,7 @@ int32 CTheScripts::AddScriptCheckpoint(float NewX, float NewY, float NewZ, float
     case CHECKPOINT_EMPTYTUBE:
         // Android's reads (its script9.cpp:652-665): the PS2 reads the tube's red, green and blue from COLMISSIONTUBE,
         // a copy of its own (AddScriptCheckpoint, 0x49A8A0, reads two). PC's FAKEMATCH read COLMISSIONTORUS's
-        // here, to order cl's .rdata copies (#4010)
+        // here, to order cl's .rdata copies (PC #4010)
         red = COLMISSIONTUBE.red;
         green = COLMISSIONTUBE.green;
         blue = COLMISSIONTUBE.blue;
@@ -737,7 +737,7 @@ Int8 CRunningScript::ProcessCommands1600To1699(Int32 CurrCommand)
         const int iPedID = ScriptParams[0];
         pPed = CPools::GetPedPool().GetAt(iPedID);
 
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3818).
+        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3818).
         // libGTASA's location list starts iProgress at a constant -1 right after its declaration
         // (1634, +0x16b6), which Android's `int iProgress = -1;` with a single `iStage !=` test reproduces under r15c;
         // this if/else gives no constant range there. That form (without mobile's null test) is 4848 bytes off from

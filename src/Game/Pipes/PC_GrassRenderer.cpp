@@ -1,7 +1,7 @@
 #include "PC_GrassRenderer.h"
 
 #include "../Renderer/PS2Im3D.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (850800-8508a0, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (850800-8508a0, PC #383)
 #include "../Core/Camera.h"
 #include "../Vehicles/handlingMgr.h"
 #include "MBR/PS2BuildingBridge.h"

@@ -1,7 +1,8 @@
 // PS2: the file inlines deeper than the default (inline_depth 8 matches the most of its functions)
 #pragma inline_depth(8)
-// FAKEMATCH (#4979): AEUserRadioTrackManager.h is read here only for its IL: with Timer.h after tag.h in the one
-// precompiled header (#4885) this unit's callers of CTimer's inlines would otherwise wait on them to the end of the unit
+// FAKEMATCH (PC #4979): AEUserRadioTrackManager.h is read here only for its IL: with Timer.h after tag.h in the one
+// precompiled header (PC #4885) this unit's callers of CTimer's inlines would otherwise wait on them to the end of the
+// unit
 #include "../Audio/AEUserRadioTrackManager.h"
 #include "../Vehicles/VehicleAnimGroupData.h"
 #include <float.h>
@@ -79,10 +80,10 @@ enum eMovementChoices
     GETIN_ROT_STILL,
 };
 
-// The numbers left bare in this file (#4452) are Android's literals too: the 4.0f, 8.0f and 16.0f blend deltas (tuning,
-// as in every task), the look at's 350 ms blend, random rolls (`& 1023) > 512` an even chance, percentages out of 100,
-// the smoke's pick of 15 and the bops' out of 1000), a beat's length from beats a minute (60 s, 1000 ms) and the tuning
-// floats of each task
+// The numbers left bare in this file (PC #4452) are Android's literals too: the 4.0f, 8.0f and 16.0f blend deltas
+// (tuning, as in every task), the look at's 350 ms blend, random rolls (`& 1023) > 512` an even chance, percentages out
+// of 100, the smoke's pick of 15 and the bops' out of 1000), a beat's length from beats a minute (60 s, 1000 ms) and
+// the tuning floats of each task
 
 CTaskComplexEnterCar::CTaskComplexEnterCar(CVehicle *pTargetVehicle, const bool bAsDriver,
                                            const bool bQuitAfterOpeningDoor, const bool bQuitAfterDraggingPedOut,
@@ -239,7 +240,7 @@ void CTaskComplexEnterCar::GetCameraStickModifier(CPed *pPed, float fCamDist, fl
 // libGTASA's rows: an early `return NULL` for each of m_pTargetVehicle and GetSubTask() (1981:5, 1984:5), nSubTaskType
 // declared at function scope (1987:21), and one condition a line. PC compares the types one by one in this order,
 // which cl 13 never gives a switch (it sorts the cases into a tree), so PC's is the `||` chain (fmt, 2026-11-23; was
-// FAKEMATCH #3818, an invented bAvoid flag). (rvs) libGTASA's jump table sits at 1990:2: clang puts a chain it folds
+// FAKEMATCH PC #3818, an invented bAvoid flag). (rvs) libGTASA's jump table sits at 1990:2: clang puts a chain it folds
 // into a switch at its first `||`, here leading the second line at the if's column. The braced return (2006:10) and
 // the closing brace (2010:1) place the rest; an r15c splice of this text gives every row. Was an RV note (fmt): with
 // the `||` at the line ends, the row was at the first one's column on the if's line
@@ -543,9 +544,9 @@ CTask *CTaskComplexEnterCar::CreateSubTask(const int iSubTaskType, CPed *pPed)
 }
 
 // SecuROM patched one instruction here, `push 516h` at 63f8a8 (a `jmp` to its stub in the cracked exe,
-// tools/securom/rewritten.csv 63f8a8-63f8ad); this gives our base's restored bytes for it, and the rest is cl's (#2526).
-// (dC, 2026-11-16) Matched with two invented parts (was FAKEMATCH #2862, accepted as class U by the maintainer on
-// #3296, 2026-11-20; one since (cols) below untagged the if/else, so
+// tools/securom/rewritten.csv 63f8a8-63f8ad); this gives our base's restored bytes for it, and the rest is cl's
+// (PC #2526). (dC, 2026-11-16) Matched with two invented parts (was FAKEMATCH PC #2862, accepted as class U by the
+// maintainer on PC #3296, 2026-11-20; one since (cols) below untagged the if/else, so
 // only the eight cases' tag is left, at the switch), both scratch-register (round-robin) turns whose
 // code the cross-jumper deletes afterwards: the !HasAchievedDoor FINISHED as the else of an if round the rest of the
 // GO_TO_CAR_DOOR case (its pick then comes after the door-not-ready FINISHED arm's, so the ALIGN case's vtable load at
@@ -2315,7 +2316,7 @@ CTask *CTaskComplexLeaveCar::CreateSubTask(const int iSubTaskType, CPed *pPed)
     case CTaskTypes::TASK_SIMPLE_PAUSE:
         pSubTask = new CTaskSimplePause(-1);
         break;
-    // Accepted as the original's: class U, maintainer 2026-11-20 on #3296 (was FAKEMATCH #3418). Android has
+    // Accepted as the original's: class U, maintainer 2026-11-20 on PC #3296 (was FAKEMATCH PC #3418). Android has
     // no default, but spliced into Android's file under r15c it gives libGTASA's code, location lists and rows (its
     // store has no row of its own), so libGTASA can't tell; without it cl lowers the switch to a sub chain
     default:
@@ -2366,7 +2367,7 @@ CTask *CTaskComplexLeaveCar::CreateNextSubTask(CPed *pPed)
                 // Each case tests the seat and the flag in an `if`, where Android computes the bool: the original's
                 // line table has the seat's load, the flag's and the branch on one line (TaskCar.cpp:5072:39, :73 and
                 // :20), and the condition starts too far left to be an assignment's right-hand side.
-                // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #983).
+                // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #983).
                 // Android sets the door unconditionally; only the door in an else lets cl jump from
                 // each case straight to the force-out block, as the original does. The PS2 lays the door out first
                 // (42d4d8)

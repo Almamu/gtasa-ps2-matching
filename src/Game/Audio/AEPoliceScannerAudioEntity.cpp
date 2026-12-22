@@ -1,8 +1,8 @@
 // FinishedPlayingScannerDialogue's (4e6c30) eax and ecx follow AudioEngine's symbol number mod 64 against its timer's
-// and AE_PS_GAP_BETWEEN_SCANNER_DIALOGUE's (#802): with AudioEngine.h at its place in this list it matches (m65, on
-// 6557b10d2: top-of-file shifts of 0-5, 34-45 and 61-63 kept it; by crU's cwprobe on main 85dc4753c after #3777, with
-// AudioEngine at 22 mod 64, 0-26 and 42-63 keep it, a room of -22..+26), so a header change ahead of it can swap them
-// again
+// and AE_PS_GAP_BETWEEN_SCANNER_DIALOGUE's (PC #802): with AudioEngine.h at its place in this list it matches (m65, on
+// 6557b10d2: top-of-file shifts of 0-5, 34-45 and 61-63 kept it; by crU's cwprobe on main 85dc4753c after PC #3777,
+// with AudioEngine at 22 mod 64, 0-26 and 42-63 keep it, a room of -22..+26), so a header change ahead of it can swap
+// them again
 #include "AEPoliceScannerAudioEntity.h"
 #include "PC/GameAudioEvents.h"
 #include "PC/SoundBankSlots.h"
@@ -25,7 +25,7 @@
 #include "../Vehicles/Vehicle.h"
 #include "AEVehicleAudioEntity.h"
 
-// The numbers left bare in this file (#4452) are Android's literals too: a zone's quarters (0.25f) that pick the
+// The numbers left bare in this file (PC #4452) are Android's literals too: a zone's quarters (0.25f) that pick the
 // direction said with its name, the zones' 8-character text labels and the two players
 
 // the delays and volumes, from this binary: Android has them as constants

@@ -28,7 +28,7 @@ float FogSizes[8] = {1.3f, 2.0f, 1.7f, 2.0f, 1.4f, 2.1f, 1.5f, 2.3f};
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's PointLights.cpp has 27 of their 27 values as literals too, and no name
-// is known for them, so they stay numbers (#4452).
+// is known for them, so they stay numbers (PC #4452).
 
 void CPointLights::Init()
 {
@@ -124,7 +124,7 @@ float CPointLights::GenerateLightsAffectingObject(const CVector *pCoors, float *
                             if (aLights[Light].Type == PLTYPE_ANTILIGHT)
                             {
                                 // The division is in both arms, where Android works DistScaled out once ahead of the
-                                // test (#2164): the original's line table (libGTASA.so) has its one vdiv at line 0,
+                                // test (PC #2164): the original's line table (libGTASA.so) has its one vdiv at line 0,
                                 // between the distance test (PointLights.cpp:179) and the type test (181), which r15c
                                 // clang gives two divisions hoisted out of the arms and not one of its own statement.
                                 // Here the frame wants the extra reference to Range and Distance (Range below

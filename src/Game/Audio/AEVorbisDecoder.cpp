@@ -12,7 +12,7 @@ int vorbisSeekCB(void *datasource, ogg_int64_t offset, int whence);
 int vorbisCloseCB(void *datasource);
 long vorbisTellCB(void *datasource);
 
-// The numbers left bare in this file (#4452): the 1000 ms a second of vorbisfile's times
+// The numbers left bare in this file (PC #4452): the 1000 ms a second of vorbisfile's times
 
 CAEVorbisDecoder::CAEVorbisDecoder(CAEDataStream *dataStream, bool bStream)
     : CAEStreamingDecoder(dataStream), m_bInitialised(false), m_bCheckLength(bStream), m_pDataStream(dataStream),

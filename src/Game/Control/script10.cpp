@@ -55,7 +55,7 @@
 // the original's copy run has CStreaming::RequestScript and HasScriptLoaded (46a570, 46a590), then
 // CShopping::GetNumItemsInShop and GetItemInShop (46a5b0, 46a5c0), after
 // CTaskSimpleCarSetPedInAsPassenger::SetIsWarpingPedIntoCar (46a560) and ahead of TaskSeekEntity.h's (46a5d0)
-// (includes fitted to the original's layout, #3751 fpa)
+// (includes fitted to the original's layout, PC #3751 fpa)
 #include "../Renderer/Streaming.h"
 #include "shopping.h"
 #include "../Task/TaskCarUtils.h"
@@ -93,7 +93,7 @@ const float default_object_activation_range = 5.0f;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's script10.cpp has 7 of their 7 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 // Its ints left are Android's literals too: the local text buffers' sizes, a brain's percentage chance (0-100), a
 // heli's cruise speed of 100 and a seek task's 1000 ms.
 

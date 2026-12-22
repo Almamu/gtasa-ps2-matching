@@ -1,6 +1,6 @@
-// FAKEMATCH (#4918): Route.h is read here only for its IL. The original's unit parsed more IL of its
+// FAKEMATCH (PC #4918): Route.h is read here only for its IL. The original's unit parsed more IL of its
 // own ahead of its functions than ours, so the one precompiled header's inlines its functions use were ready for
-// them (their copies and the functions come out in the original's order); which header gave it isn't known (#4885)
+// them (their copies and the functions come out in the original's order); which header gave it isn't known (PC #4885)
 #include "../../Game/Control/Route.h"
 // the PS2's file was compiled with auto-inlining: CColModel's constructor (12be60) has CBoundingBox's inline, and
 // AllocateData (12bff0) CCollisionData's, though both are out of line too (12b3d0, 12b400) for FileLoader.cpp
@@ -12,12 +12,12 @@
 #include "../Core/Pools.h"
 #include "../RwStuff/MemoryMgr.h"
 // the original's file works out Camera.h and handlingMgr.h's constants at startup (849150-8491f0, between streaming.cpp's
-// and ColStore.cpp's, into 96553c-965550, #383), so PC's Pools.h or Collision.h reached both headers
+// and ColStore.cpp's, into 96553c-965550, PC #383), so PC's Pools.h or Collision.h reached both headers
 #include "../Core/Camera.h"
 #include "../Vehicles/handlingMgr.h"
 
 // Android's place (ColModel.cpp:10): CBox's and CSphere's implicit constructors come out here, at their first user,
-// as the original's two at 40f010 and 40f020 do, and the constructor waits (#3750, std)
+// as the original's two at 40f010 and 40f020 do, and the constructor waits (PC #3750, std)
 // Matches but for the encoding: cl addresses the temporaries as [esp + 0] with a zero byte, and the original as
 // [esp]; a named local, one local reused and the setters' form leave it as it is
 CBoundingBox::CBoundingBox()
@@ -235,7 +235,7 @@ void CCollisionData::RemoveTrianglePlanes()
 void CCollisionData::SetLinkPtr(CLink<CCollisionData *> *pLink)
 {
     u_native ptr = (u_native)&m_pTrianglePlaneArray[m_nNoOfTriangles];
-    ptr = (ptr + 3) & ~3;  // #4452: rounded up to 4 bytes
+    ptr = (ptr + 3) & ~3;  // PC #4452: rounded up to 4 bytes
     *(CLink<CCollisionData *> **)ptr = pLink;
 }
 

@@ -34,7 +34,7 @@ CAEAmbienceTrackManager AEAmbienceTrackManager;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's AEAmbienceTrackManager.cpp has 34 of their 34 values as literals too,
-// and no name is known for them, so they stay numbers (#4452).
+// and no name is known for them, so they stay numbers (PC #4452).
 
 #define AE_AMBIENCE_STEP(step) (step)
 
@@ -227,7 +227,7 @@ void CAEAmbienceTrackManager::UpdateAmbienceTrackAndVolume()
             NewAmbienceTrackID = AUDIO_TRACK_AMBIENCE_SANDSTORM;
             fMaxAudioZoneVolume = -6.0f + (20.0f * CMaths::Log10(CWeather::Sandstorm));
         }
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3489).
+        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3489).
         // libGTASA's location list has bFadeOut =0 then =1 (Android's text in an r15c compile
         // gives that, with the store ahead of the area test; ours gives const 0); Android's order is 1448 bytes off
         // with cl

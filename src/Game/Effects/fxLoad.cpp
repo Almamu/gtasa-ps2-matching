@@ -8,7 +8,7 @@
 #include "fxUtils.h"
 #include "../Core/KeyGen.h"
 #include "../RwStuff/TxdStore.h"
-// the original's file works out Camera.h's constants at startup (850540, #383)
+// the original's file works out Camera.h's constants at startup (850540, PC #383)
 #include "../Core/Camera.h"
 
 #include "fxUtils.h"
@@ -18,7 +18,7 @@
 // numbers and stay as they are. The text buffers are sized for a line's label (32) and a name or path (128, 64 for a
 // texture's mask name). A primitive's textures are textureInfo[0] to [3] (m_texturePtr to m_texturePtr4, the last three
 // from version 102), and its matrix the FX_NUM_MATRIX_VALUES values read in order into matTemp; both are written by
-// position, as Android's fxLoad.cpp writes them (#4452)
+// position, as Android's fxLoad.cpp writes them (PC #4452)
 bool8 FxSystemBP_c::Load(char *filename, s_native fileId, int32 version)
 {
     char lineBuff[FX_LINE_LENGTH];

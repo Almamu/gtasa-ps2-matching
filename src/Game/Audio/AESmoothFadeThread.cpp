@@ -5,7 +5,7 @@
 
 #include "AEAudioChannel.h"
 
-// The numbers left bare in this file (#4452), PC's own (Android's fades are OpenAL's): DirectSound's volumes in
+// The numbers left bare in this file (PC #4452), PC's own (Android's fades are OpenAL's): DirectSound's volumes in
 // hundredths of a dB (* 0.01f, * 100.0f), the 0.01 dB that counts as there, and the decibel conversions (10 to the dB
 // / 20, 20 log10)
 

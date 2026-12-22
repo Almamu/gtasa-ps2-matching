@@ -58,7 +58,7 @@ enum eChainsawState
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's AEWeaponAudioEntity.cpp has 71 of their 71 values as literals too, and
-// no name is known for them, so they stay numbers (#4452).
+// no name is known for them, so they stay numbers (PC #4452).
 
 #define AE_WEAPON_SOUND_STEP(step) (step)
 

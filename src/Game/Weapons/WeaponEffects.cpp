@@ -3,7 +3,7 @@
 
 #include "../Core/Timer.h"
 #include "../RwStuff/TxdStore.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (855c60-855d00, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (855c60-855d00, PC #383)
 #include "../Core/Camera.h"
 #include "../Vehicles/handlingMgr.h"
 #include "../Core/World.h"
@@ -23,12 +23,12 @@ RwTexture *gpCrossHairTexFlight[2];
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's WeaponEffects.cpp has 60 of their 64 values as literals too, and no
-// name is known for them, so they stay numbers (#4452).
+// name is known for them, so they stay numbers (PC #4452).
 // Its ints are Android's literals too: the crosshair's colour and alpha, its triangle's 3 points, the 1024 ms spin,
 // the trigger's alpha and size growth (70 plus a quarter of the ms, 512 ms a unit), and the 100 ms clear delay
 
-// PC-only stub with no name or use in any source (was FAKEMATCH #2928; closed as unimprovable, maintainer 2026-11-19)
-// nullsub_479 is written as a free function with its placeholder name:
+// PC-only stub with no name or use in any source (was FAKEMATCH PC #2928; closed as unimprovable, maintainer
+// 2026-11-19) nullsub_479 is written as a free function with its placeholder name:
 // nothing in the exe refers to it, so its class, name and parameters are unknown, and only its address puts it here.
 void nullsub_479()
 {
@@ -207,7 +207,7 @@ void CWeaponEffects::Render()
             }
             else
             {
-                // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3818).
+                // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3818).
                 // libGTASA's DWARF declares an unused float m_fSpread here (385, the block's
                 // start, before the render-state rows from 387; its location list holds 1.0f), as Android's text
                 // has it. Declared here or after any of the next five statements, it makes 10 bytes differ from

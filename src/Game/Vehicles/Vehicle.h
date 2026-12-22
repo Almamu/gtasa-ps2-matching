@@ -232,7 +232,7 @@ typedef struct
     float fJackedLower;
     float fStoppedUpper;
     float fStoppedLower;
-    float aScriptControl[4];  // #4452: one a wheel, as Android has it
+    float aScriptControl[4];  // PC #4452: one a wheel, as Android has it
 } tHydraulicData;
 
 // Each run of member functions is in libGTASA's DWARF declaration order, the order of the original's copies of the
@@ -701,7 +701,7 @@ public:
     void SetRopeHeightForHeli(float RopeHeight);
     int GetPlaneNumGuns();
     static void SetComponentAtomicAlpha(RpAtomic *pAtomic, int32 nAlpha);
-    // libGTASA's DWARF declares this (Vehicle.h:671); no libGTASA unit defines it: a payment (#3499)
+    // libGTASA's DWARF declares this (Vehicle.h:671); no libGTASA unit defines it: a payment (PC #3499)
     static void HeliDustGenerate(CEntity *, float, float, int32);
     void ChangeLawEnforcerState(Bool8 NewState);
     Bool8 IsLawEnforcementVehicle() const;
@@ -727,14 +727,14 @@ public:
 
 // PC's: no test of the strap3 script, and the damage halved once the game is all done. libGTASA defines it inline in
 // Vehicle.cpp (line 2034). No unit calls it: the original has no copy of it, so Automobile.cpp and Vehicle.cpp write
-// the halving out as boat.cpp and Bike.cpp do (#3901). Taking the body away moves LoadHandlingData (5bd830) and
+// the halving out as boat.cpp and Bike.cpp do (PC #3901). Taking the body away moves LoadHandlingData (5bd830) and
 // 5f8180 out of their count windows (4 and 9 bytes), so it stays until a backed change pays for it
 inline void CVehicle::ReduceVehicleDamage(float &fDamage)
 {
     if (GetStatus() != STATUS_PLAYER)
         return;
 
-    if (CStats::GetPercentageProgress() >= 100.0f)  // #4452: the game finished, at 100 percent
+    if (CStats::GetPercentageProgress() >= 100.0f)  // PC #4452: the game finished, at 100 percent
         fDamage *= 0.5f;
 }
 

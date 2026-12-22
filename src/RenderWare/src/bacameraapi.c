@@ -420,7 +420,7 @@ void CameraBuildPerspClipPlanes(RwCamera *camera)
 
 /* Not in the SDK's object, which has it inlined into CameraSync, as cl now does (early=101 at /d2inlS100).
  * The text fits libGTASA's line table for its copy (inlined into CameraSync too, bacamera.cpp 368-451; r4f, 2026-11-25,
- * #2291): each RwV3dScale/RwV3dIncrementScaled call is one row at column 5, so a macro (the SDK's: its DWARF has no
+ * PC #2291): each RwV3dScale/RwV3dIncrementScaled call is one row at column 5, so a macro (the SDK's: its DWARF has no
 
 
 /* bacamera.c's (the PC's, which the PS2 never built), with the PS2's arithmetic: the shear is (1 - plane) * offset

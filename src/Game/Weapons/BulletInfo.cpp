@@ -1,6 +1,6 @@
 #include "BulletInfo.h"
 #include "../Core/Timer.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (855860-855900, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (855860-855900, PC #383)
 #include "../Core/Camera.h"
 #include "../Vehicles/handlingMgr.h"
 #include "Weapon.h"
@@ -27,7 +27,7 @@
 #include "../Vehicles/Vehicle.h"
 #pragma inline_depth(8)  // the PS2 inlines CVector's constructor inside the headers' inlines too
 
-// The numbers left bare in this file (#4452) are Android's literals too: the blood's and impacts' 8 particles, the
+// The numbers left bare in this file (PC #4452) are Android's literals too: the blood's and impacts' 8 particles, the
 // hit anims' 8.0f blend delta, the 99.9f collision damage multiplier from which an object doesn't move when shot, and
 // the shot's 7.5f push
 

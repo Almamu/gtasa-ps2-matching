@@ -30,7 +30,7 @@ static float BirdOffsetInFlockZ[MAX_NUM_BIRDS] = {0.0f, 0.5f, 1.0f, 0.7f, 2.0f, 
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's birds.cpp has 30 of their 30 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 // Its ints are Android's literals too: each bird kind's colours and wing colours with their random part (& 63, & 127),
 // its flap time in ms less 12 (or 6) for each step of its random speed (0 to 30), the creation frame and the 100 ms
 // each bird's flap is offset by

@@ -18,7 +18,7 @@ float TRANSMISSION_NITROS_INERTIA_MULT = 0.5f;
 const float CHANGE_DOWN_RATIO = 0.42f;
 const float CHANGE_UP_RATIO = 0.6667f;
 
-// The numbers left bare in this file (#4452) are Android's literals too: the reverse and first gears' -0.01f change
+// The numbers left bare in this file (PC #4452) are Android's literals too: the reverse and first gears' -0.01f change
 // speeds (just below standing still), the simple car's gear boosts (4.5f in reverse, 5, 4 or 3 times the gear's share
 // squared with HF_1GEAR_BOOST, HF_2GEAR_BOOST or neither), the 0.4f acceleration scale, the 0.1f engine force with no
 // drive wheel down and the inertia's 0.1f floor. Named since: nFasterCheat's values (Transmission.h)
@@ -91,14 +91,14 @@ void cTransmission::DisplayGearRatios()
     }
 }
 
-// (x87ks, 2026-11-15) The x87 stack allocator's verdict (#2481) decides the gear chain. A float def weighs +2, a read
-// 0, a death on an edge -1 (C2 107a43c3). fScale's last web gets a def in every arm that writes its final value: Android's
-// `fScale = 1.0f + k * fMult * fMult;` in each flag arm (its line table's merged rows) gives five, weight 10, so it is
-// tried before fMult (four defs less the nitros arm's edge, 7). fMult = 1.0f written ahead of fScale's constant in the
-// first two arms is then refused by the "above" rule (fScale is defined while it's live): its def is stored with mov imm
-// where it stands and reloaded at the arm's end, while the third arm's 1.0f, after fScale's, is the kept piece's fld.
-// With a single `fScale += 1.0f` after the flag arms (weight 6) fMult was tried first and fScale spilled instead.
-// fMult holds the gear fraction in the third arm, as the DWARF has it (#2521).
+// (x87ks, 2026-11-15) The x87 stack allocator's verdict (PC #2481) decides the gear chain. A float def weighs +2, a
+// read 0, a death on an edge -1 (C2 107a43c3). fScale's last web gets a def in every arm that writes its final value:
+// Android's `fScale = 1.0f + k * fMult * fMult;` in each flag arm (its line table's merged rows) gives five, weight 10,
+// so it is tried before fMult (four defs less the nitros arm's edge, 7). fMult = 1.0f written ahead of fScale's
+// constant in the first two arms is then refused by the "above" rule (fScale is defined while it's live): its def is
+// stored with mov imm where it stands and reloaded at the arm's end, while the third arm's 1.0f, after fScale's, is the
+// kept piece's fld. With a single `fScale += 1.0f` after the flag arms (weight 6) fMult was tried first and fScale
+// spilled instead. fMult holds the gear fraction in the third arm, as the DWARF has it (PC #2521).
 // The product keeps the original's order of factors only as one statement per factor (or fully parenthesised): cl
 // reorders a plain chain. Android clamps fVal with a CLAMP of its own; Maths.h's CLAMP, a MAX of a MIN with the
 // comparisons constant first, gives the original's clamp.

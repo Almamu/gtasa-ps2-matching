@@ -2,11 +2,11 @@
 #include "../ModelInfo/ModelInfo.h"
 #include "../ModelInfo/BaseModelInfo.h"
 #include "../Renderer/Streaming.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (848f10-848fb0, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (848f10-848fb0, PC #383)
 #include "../Vehicles/handlingMgr.h"
 // the PC's windows.h, <initguid.h>, WinIoCtl.h, dplay.h and <ios> (for the PC .rdata's GUIDs) are gone: the PS2 has none
 // Pools.h after <ios>, as the original's layout has it: Building.obj's CPools::GetBuildingPool copy (403df0) comes after
-// LOCALE.H's ___dummy (403de0), so the unit read Pools.h after the C++ header (#4885)
+// LOCALE.H's ___dummy (403de0), so the unit read Pools.h after the C++ header (PC #4885)
 #include "../Core/Pools.h"
 
 CBuilding::CBuilding()

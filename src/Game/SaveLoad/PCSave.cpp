@@ -6,7 +6,7 @@
 #include "../Text/text.h"
 #include <stdio.h>
 #include <string.h>
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (851c30-851cd0, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (851c30-851cd0, PC #383)
 #include "../Core/Camera.h"
 #include "../Vehicles/handlingMgr.h"
 
@@ -18,7 +18,7 @@ C_PcSave PcSaveHelper;
 char DefaultPCSaveFileName[MAX_PATH];
 char TopLineEmptyFile[27] = "THIS FILE IS NOT VALID YET";
 
-// The numbers left bare in this file (#4452) are Android's literals too: TopLineEmptyFile's size (its text and NUL),
+// The numbers left bare in this file (PC #4452) are Android's literals too: TopLineEmptyFile's size (its text and NUL),
 // DeleteSlot's unused 300000 (the DWARF's constant) and the months 1 to 12 of the save's date, each with its MONTHn key
 
 void C_PcSave::SetSaveDirectory(const char *pDirName)

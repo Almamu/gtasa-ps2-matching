@@ -61,7 +61,7 @@ extern "C" int _gp;
 extern "C" void _rwDMAYieldCallbackSet(void (*)(RwBool, RwUInt32));
 extern "C" RpWorld *RwCameraGetWorld(const RwCamera *camera);
 
-// The numbers left bare in this file (#4452) are Android's literals too: percentages out of 100.0f, alpha out of 255
+// The numbers left bare in this file (PC #4452) are Android's literals too: percentages out of 100.0f, alpha out of 255
 // (the fades and the loading tune's volume follow it), seconds as RsTimer's milliseconds / 1000.0f, the white
 // rectangle's 5 pixels past each screen edge, and the message and texture name buffers' sizes; loadingscreen.h names
 // the screen's own values (LOADING_*, NUM_*_SPLASHES)

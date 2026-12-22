@@ -199,7 +199,7 @@ static TweakFloat JETPACK_LIMIT_Z_VEC = 0.75f;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's TaskJumpFall.cpp has 187 of their 187 values as literals too, and no
-// name is known for them, so they stay numbers (#4452).
+// name is known for them, so they stay numbers (PC #4452).
 
 CTaskSimpleGetUp::CTaskSimpleGetUp()
     : CTaskSimple(),
@@ -3141,7 +3141,7 @@ void CTaskSimpleJetPack::ProcessControlInput(CPlayerPed *pPlayerPed)
     CWeaponInfo *pWeaponInfo =
         CWeaponInfo::GetWeaponInfo(pPlayerPed->GetWeapon()->GetWeaponType(), pPlayerPed->GetWeaponSkill());
 
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2625).
+    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2625).
     // Android tests `m_nFlags & WEAPONINFO_AIMWITHARM` here, and libGTASA's rows agree (no WeaponInfo.h
     // row), but PC's shr/test needs a bool, and that form tests the dword
     if (pWeaponInfo->GetWeaponFireType() == FIRETYPE_INSTANT_HIT && pWeaponInfo->IsWeaponFlagSet(WEAPONINFO_AIMWITHARM) &&

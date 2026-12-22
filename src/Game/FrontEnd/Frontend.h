@@ -6,12 +6,12 @@
 #include "../Core/Timer.h"
 
 // ahead of controllerconfig.h, which brings in windows.h's IsEqualGUID, CControllerConfig's constructor and its `??_H`
-// (definition order fitted to the original's layout, untagged: maintainer's ruling 2026-11-28 12:43Z, #3750). The
+// (definition order fitted to the original's layout, untagged: maintainer's ruling 2026-11-28 12:43Z, PC #3750). The
 // original's copy (574340) comes out among Frontend.obj's held functions, after SmallMessageScreen, so in Frontend.cpp
 // its body sat below the precompiled CTimer::GetCurrentTimeInPauseMode (`.pch` 0xc02,
 // docs/symptoms/2026-11-25-1428-*). After controllerconfig.h it was at 0x1214, in place. Frontend_PC.cpp, whose
-// GETTIMEINMILLISECONDS callers the original has in place, reads Pad.h, a header it uses, first for that (#3751 fea);
-// Radar.cpp is built under the empty .pch (EMPTY_PCH_UNITS, rdx), where nothing holds them
+// GETTIMEINMILLISECONDS callers the original has in place, reads Pad.h, a header it uses, first for that (PC #3751
+// fea); Radar.cpp is built under the empty .pch (EMPTY_PCH_UNITS, rdx), where nothing holds them
 inline UInt32 GETTIMEINMILLISECONDS()
 {
     return CTimer::GetCurrentTimeInPauseMode();
@@ -587,7 +587,7 @@ public:
     // the PS2's (0x241280, invented name): the display option's screen position (m_fieldps2_fc, m_fieldps2_100), passed
     // on to SetDisplayOffset (0x512340)
     void SetScreenPosition(int32 x, int32 y);
-    // libGTASA's DWARF declares this (Frontend.h:458); no libGTASA unit defines it: a payment (#3499)
+    // libGTASA's DWARF declares this (Frontend.h:458); no libGTASA unit defines it: a payment (PC #3499)
     void DoGameResume();
     void LoadSettings();
     // libGTASA's DWARF declares this (Frontend.h:322); no libGTASA unit defines it
@@ -620,7 +620,7 @@ public:
     void SaveStatsToFile();
     void DrawQuitGameScreen();
     // the copy at 52d1b0, which ControllerConfig.cpp's tests of m_field5c call; Android's menu is another and nothing
-    // names it, so the name follows #3299's rule and needs no tag (#2977)
+    // names it, so the name follows PC #3299's rule and needs no tag (PC #2977)
     // real name unknown: named from what it does: m_field5c is unnamed too (was sub_52D1B0)
     bool IsField5cSet() { return m_field5c ? true : false; }
 };

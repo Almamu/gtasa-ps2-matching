@@ -7,7 +7,7 @@
 #include <math.h>
 
 /* The numbers left in this file: a matrix's four rows (right, up, at, pos; row 3 the position), the degrees in a
-   half turn (180), and the free list's 256 is its block size (#4452) */
+   half turn (180), and the free list's 256 is its block size (PC #4452) */
 
 /* The file's RCS id, which the exe holds with these bytes */
 static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/plcore/bamatrix.c#1 $";
@@ -409,7 +409,7 @@ RwMatrix *RwMatrixMultiply(RwMatrix *dst, const RwMatrix *src1, const RwMatrix *
     return dst;
 }
 
-/* Written as libGTASA's rows have it (#2287, r15c-checked): the SDK header's RwV3dScale, vLeading's rows with the
+/* Written as libGTASA's rows have it (PC #2287, r15c-checked): the SDK header's RwV3dScale, vLeading's rows with the
  * product bracketed twice more, and the axes' rows as ((vCrossed.c) +/- (vScaled.c)). Each concatenation returns after
  * its copy (the original gives each its own epilogue), and vLeading's and vCrossed's products have each operand
  * bracketed, as an SDK macro expands them, which the x87 instructions' order needs (rw3a). */

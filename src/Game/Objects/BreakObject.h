@@ -7,7 +7,7 @@
 class BreakObject_c;
 class CObject;
 
-// #4452: a name's 32 bytes and a triangle's 3 corners, as Android has them
+// PC #4452: a name's 32 bytes and a triangle's 3 corners, as Android has them
 typedef struct
 {
     char name[32];

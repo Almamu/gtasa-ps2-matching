@@ -10,12 +10,12 @@
 #include "../Maths/VuVector.h"
 #include "../ModelInfo/ModelInfo.h"
 #include "../skeleton/skeleton.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (855010-8550b0, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (855010-8550b0, PC #383)
 #include "../Vehicles/handlingMgr.h"
 
-// The numbers left bare in this file (#4452) are a box occluder's geometry: its 8 corners and 6 faces, the corners and
-// faces each edge joins as ProcessLineSegment's and bFaceFacingCamera's subscripts, a flat occluder's 4 corners, and
-// the angles' degrees (360, 180), as Android has them.
+// The numbers left bare in this file (PC #4452) are a box occluder's geometry: its 8 corners and 6 faces, the corners
+// and faces each edge joins as ProcessLineSegment's and bFaceFacingCamera's subscripts, a flat occluder's 4 corners,
+// and the angles' degrees (360, 180), as Android has them.
 
 // Retail's occluder corner arrays use 16-byte entries (0x003B3B68, 0x003B3B8C).
 typedef CVuVector COccVector;
@@ -545,12 +545,12 @@ inline bool CActiveOccluder::IsPointBehindOccluder(CVector Pos, float Radius)
 // Matched (ch20, 2026-11-13) from a draft 1055 bytes off, all of them registers and the frame's size: the original
 // keeps the occluder in ebp and the col model in edi and spills the model info (a frame of 0xac), where the draft had
 // the occluder in edi, the col model in ebx and the model info in ebp (0xa8). Two things:
-// - Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2244): the first corner's test is three arms setting
-//   bVisible, where Android has one `||` and one store. In the allocator's log one store puts bVisible at 48, behind
-//   the occluder's address (tv998, 50), and three at 64: registers are allocated before cross-jumping merges the three
-//   `mov bl, 1` into the original's one (docs/symptoms/2026-11-13-1204-a-register-priority-*). The bytes decide three
-//   (1+2 and 2+1 leave the 1055 bytes) but not where: three arms in the fifth corner's test instead, or four in the
-//   second's or the third's, match too.
+// - Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2244): the first corner's test is three arms
+//   setting bVisible, where Android has one `||` and one store. In the allocator's log one store puts bVisible at 48,
+//   behind the occluder's address (tv998, 50), and three at 64: registers are allocated before cross-jumping merges the
+//   three `mov bl, 1` into the original's one (docs/symptoms/2026-11-13-1204-a-register-priority-*). The bytes decide
+//   three (1+2 and 2+1 leave the 1055 bytes) but not where: three arms in the fifth corner's test instead, or four in
+//   the second's or the third's, match too.
 // - The second, third, fourth and sixth corners test bVisible in the same `||` as the three calls: the original's
 //   `test bl, bl / jne` goes to the `mov bl, 1` there (71fd41, 71fe03), where Android's `if (!bVisible) { if (...) }`
 //   jumps past it (2 bytes). The fourth and sixth give the same bytes either way, and libGTASA's columns decide them

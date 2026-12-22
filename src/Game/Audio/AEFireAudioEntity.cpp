@@ -11,8 +11,8 @@
 
 float gfFireFrequencyVariations[AE_FIRE_NUM_FREQUENCY_VARIATIONS] = {1.16f, 1.08f, 1.0f, 0.92f, 0.84f};
 
-// The numbers left bare in this file (#4452) are Android's literals too: the sounds' volumes in dB (the whoosh's fade
-// down to -30, the thrust 17 below the event's volume and rising to 3 above it, the city noise 20 above), their
+// The numbers left bare in this file (PC #4452) are Android's literals too: the sounds' volumes in dB (the whoosh's
+// fade down to -30, the thrust 17 below the event's volume and rising to 3 above it, the city noise 20 above), their
 // roll-offs and pitches, and the water's 0.06 frequency variance
 
 Int8 CAEFireAudioEntity::m_snLastFireFrequencyIndex;

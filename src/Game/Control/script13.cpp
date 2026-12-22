@@ -73,7 +73,7 @@ extern "C" bool gAllowScriptedFixedCameraCollision;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's script13.cpp has 3 of their 3 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 // Its ints left are the local text buffers' sizes and the custom plate's 8 characters (commented where they're read).
 
 Int8 CRunningScript::ProcessCommands2600To2699(Int32 CurrCommand)
@@ -654,7 +654,7 @@ Int8 CRunningScript::ProcessCommands2500To2599(Int32 CurrCommand)
         return 0;
     case COMMAND_CREATE_CAR_GENERATOR_WITH_PLATE:
     {
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3818).
+        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3818).
         // libGTASA's DWARF declares CustomPlateString (606) in the inner block, after the
         // CreateCarGenerator call, as Android's text has it; declared there, cl 13's frame is 36 bytes off from +17
         Char CustomPlateString[9];  // a plate's 8 characters (CustomCarPlateMgr.h's CARPLATE_NUM_CHARS) and a terminator

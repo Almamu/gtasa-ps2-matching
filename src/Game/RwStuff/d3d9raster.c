@@ -16,7 +16,7 @@
 
 #define MAX_PIXEL_FORMATS 128 /* _rwD3D9PixelFormatInfo's entries, one per D3DFORMAT below the FOURCC ones */
 
-/* The bare numbers left (#4452) are what they say: bit depths (8, 16, 24, 32, 64, 128 bits a pixel, a Z buffer's 16
+/* The bare numbers left (PC #4452) are what they say: bit depths (8, 16, 24, 32, 64, 128 bits a pixel, a Z buffer's 16
    or 32), as the SDK writes them; a palette's 256 entries; the 2D quad's 4 vertices (its corners are the subscripts);
    and the free lists' block sizes and alignments */
 
@@ -24,8 +24,8 @@
    has _rwD3D9PixelFormatInfo and _RwD3D9RasterExtOffset as commons, which the game's copy has in its own .bss after
    _RwD3D9QuadVerts, so they have a value here, and so does every global after them (cl 13 puts zero-initialised ones
    after the plain ones, in definition order). The zero initialisers are notes, not tags: class K, maintainer
-   2026-11-20 on #3296, a zero initialiser the original's .bss layout requires. _RwD3D9CurrentRasterTarget, a static in
-   the SDK object (right after _RwD3D9QuadVerts there), isn't one in the game's copy: as `static ... = NULL;`
+   2026-11-20 on PC #3296, a zero initialiser the original's .bss layout requires. _RwD3D9CurrentRasterTarget, a static
+   in the SDK object (right after _RwD3D9QuadVerts there), isn't one in the game's copy: as `static ... = NULL;`
    D3D9RasterClearGeneric's list walk comes out with ecx where the original has ebp (4 bytes at 4cb129), and as the
    SDK's plain static it also moves next to _RwD3D9QuadVerts, where the original has the former commons. The palette
    counters are the SDK object's too, but in the game's copy MaxPaletteIndexFree comes first (b4e9e8; the SDK object
@@ -1003,14 +1003,14 @@ rwD3D9RasterCopyQuad(RwRaster *raster, const RwRect *rect, RwBool scale)
         srcSurface = _RwD3D9RenderSurface;
     }
 
-    /* The target's surface. FAKEMATCH (#2892), a probe in place of an invented inline helper (cl 13 writes out every
+    /* The target's surface. FAKEMATCH (PC #2892), a probe in place of an invented inline helper (cl 13 writes out every
        inline a unit calls, and the original has no copy of one): the `if` repeats the loop's test and the arm stores
        dstTopRaster again. The original reads the target's parent through the global's register ahead of the copy to
        ebp (`mov ecx, [ebx]; cmp ecx, ebx; mov ebp, ebx`): a CSE'd parent read that seeds the loop's first step, so the
        global carries all three references (colouring priority 33, ahead of the cube/face byte's 32 that takes ecx)
        and dstTopRaster only its stores (36, ebp), as an inlined parameter would. cl 13 folds a local copy of G away
        unless it's used outside its block; the one later use (dstRect's offsets) spills it over the surface calls, 141.
-       Closest readable: the plain walk, 25; `dst = G; if (G->parent != G) do`, 24 (rgx, #2892 comment 7207970920) */
+       Closest readable: the plain walk, 25; `dst = G; if (G->parent != G) do`, 24 (rgx, PC #2892 comment 7207970920) */
     {
         /* real name unknown: a name for the global's value in the walk */
         RwRaster *targetRaster;
@@ -1218,7 +1218,7 @@ _rwD3D9RasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags __RWUNUSED
    exit as the original does (rwv, 2026-11-24: with the early `return FALSE` on a failed lock, cl folds the same test
    into a setne; that took a goto). Two plain statements that were tagged too, minDistance and index set after the
    parent walk and raster read again after the palette search, are accepted as the original's under class P1 (maintainer
-   2026-11-20 on #3296): PC-only plain C, and every other form measured differs (rtg, 2026-11-20: both at their
+   2026-11-20 on PC #3296): PC-only plain C, and every other form measured differs (rtg, 2026-11-20: both at their
    declarations or before the walk, 1105 bytes; without the re-read, 87 sequence lines). The original keeps the target
    in ebp from the lock to the unlock and reloads it from the global once, after the palette search; a local with its
    own range (weight 2 per reference) is coloured through the 32/16 loops where the global's own constant-like range
@@ -1320,7 +1320,7 @@ D3D9RasterClearGeneric(const RwRect *rect, RwInt32 packedColor)
                from the global with nothing in between). Through the global, raster's colour priority is 33, below the
                8-bit row counter's 36, so the counter takes edi and raster ebp, as in 1.0. Through raster, the tests
                lift raster to 41: it takes edi, and a zero is held in ebx from the case start, 353 bytes off (rgc,
-               2026-11-26; this replaced a volatile read of pixels at the unlock, was FAKEMATCH #2726) */
+               2026-11-26; this replaced a volatile read of pixels at the unlock, was FAKEMATCH PC #2726) */
             if (_RwD3D9CurrentRasterTarget->depth == 32)
             {
                 RwInt32 x, y;
@@ -1378,7 +1378,7 @@ D3D9RasterClearGeneric(const RwRect *rect, RwInt32 packedColor)
 
                 palette = (const RwRGBA *)RASTEREXTFROMRASTER(topRaster)->palette->entries;
 
-                /* Set after the walk, where the original sets them: class P1 (was FAKEMATCH #2726), see above */
+                /* Set after the walk, where the original sets them: class P1 (was FAKEMATCH PC #2726), see above */
                 minDistance = 0xFFFFFFFF;
                 index = 0;
 
@@ -1404,7 +1404,7 @@ D3D9RasterClearGeneric(const RwRect *rect, RwInt32 packedColor)
                     }
                 }
 
-                /* Read again, so raster isn't kept across the palette search: class P1 (was FAKEMATCH #2726) */
+                /* Read again, so raster isn't kept across the palette search: class P1 (was FAKEMATCH PC #2726) */
                 raster = _RwD3D9CurrentRasterTarget;
 
                 for (y = 0; y < rect->h; y++)
@@ -2804,7 +2804,7 @@ rwD3D9SetRasterFormat(RwRaster *raster, RwInt32 flags)
    returning the format, RwInt32/RwInt8/RwUInt16/RwInt16 casts, `>> 8` on both sides, == 0, two single-bit tests.
    (asm2, 2026-11-15) Matches with the palette test's format in a local and an invented debug flag's join between the
    shift and the test, so the demanded-bits pass (symptoms/2026-11-15-1257) never sees the test with the shift and
-   keeps `xor eax, eax; mov ah` (a volatile byte read still folds). Tagged with the RwInt16 cast under #2670.
+   keeps `xor eax, eax; mov ah` (a volatile byte read still folds). Tagged with the RwInt16 cast under PC #2670.
    (r6, 2026-11-18) The SDK's rwcore.lib d3d9raster.obj numbers its case labels $L52749, 52758, 52781: by the
    front end's counter (each declaration, cast and `if` costs one, symptom 2026-11-18-1436) the palette case's text
    costs 9, ours 12, and the camera texture case's 23, ours 23. The mip test without the RwInt16 conversion counts 22
@@ -2812,7 +2812,7 @@ rwD3D9SetRasterFormat(RwRaster *raster, RwInt32 flags)
    gives the SDK's `xor edx, edx; mov dh; not edi; shr edi, 0Fh`; RwUInt16, RwInt32 and RwUInt32 casts the former.
    (rt2670, 2026-11-18) These are hints, not evidence: that object is a different revision of this file built with
    VC6 (it calls RWERROR twice where the game's copy never calls RwErrorSet, has a 0x48 frame and a rectClear per
-   case; r6b), while the game's copy is cl 13. Its counts and code describe that revision's text, so both #2670
+   case; r6b), while the game's copy is cl 13. Its counts and code describe that revision's text, so both PC #2670
    parts below stayed tagged. (fmb, 2026-11-24) With the format in a local, the two palette flags tested one at a time
    (`!(format & rwRASTERFORMATPAL4) && !(format & rwRASTERFORMATPAL8)`) give the same bytes as the debug-flag join. */
 /* Gives every raster in video memory back what _rxD3D9VideoMemoryRasterListRelease took, after a device reset */
@@ -2838,7 +2838,7 @@ _rxD3D9VideoMemoryRasterListRestore(void)
             case rwRASTERTYPETEXTURE:
             {
                 /* The format in a local, and the palette flags tested one at a time, keep the shifted format in a
-                   register (fmb, 2026-11-24; was FAKEMATCH #2670's invented debug-flag join) */
+                   register (fmb, 2026-11-24; was FAKEMATCH PC #2670's invented debug-flag join) */
                 RwInt32 format = RwRasterGetFormat(raster);
                 if (!(format & rwRASTERFORMATPAL4) && !(format & rwRASTERFORMATPAL8))
                 {
@@ -2862,7 +2862,7 @@ _rxD3D9VideoMemoryRasterListRestore(void)
             case rwRASTERTYPECAMERATEXTURE:
                 if (rasExt->texture == NULL)
                 {
-                    /* Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2670). */
+                    /* Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2670). */
                     /* the RwInt16 cast keeps the mipmap flag as the shifted format's sign bit
                        (the SDK revision's count and VC6 code fit it: a hint, not evidence, see above) */
                     const RwUInt32 levels = ((RwInt16)RwRasterGetFormat(raster) & rwRASTERFORMATMIPMAP) ? 0 : 1;

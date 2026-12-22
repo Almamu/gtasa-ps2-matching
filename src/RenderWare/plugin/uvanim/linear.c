@@ -4,7 +4,7 @@
 static const char rcsid[] = "@@@@(#)$Id: //RenderWare/dev/rwsdk/plugin/hanim/stdkey.c#27 $";
 
 /* A linear key frame's uv[6] is a 2D affine transform: uv[0] and uv[1] the right vector's x and y, uv[2] and uv[3]
-   the up vector's, uv[4] and uv[5] the position's. The subscripts stay bare (#4452): rpuvanim.h's own comment on uv
+   the up vector's, uv[4] and uv[5] the position's. The subscripts stay bare (PC #4452): rpuvanim.h's own comment on uv
    gives the layout by them (`| uv[0] uv[1] - | (right)`), so a name would be invented over the SDK's, and the 2x2
    products in MulRecip and Add read as the matrix entries they are; uvInv[4] and uvOrig[4] are that 2x2 part */
 void RpUVAnimLinearKeyFrameApply(void *pMatrix, void *pVoidIFrame)

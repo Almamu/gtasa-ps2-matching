@@ -78,7 +78,7 @@ public:
     // SetFirstPersonWeaponMode(false) in the body, as libGTASA's DWARF has it (inlined in this constructor on its line,
     // Weapon.h:84), where Android's text puts the member in the initialiser list: the original has
     // SetFirstPersonWeaponMode's copy (4411b0) among gamelogic.cpp's, whose SavedWeaponSlots are default-constructed,
-    // and nothing else there sets the mode (#3751). The other two stores follow it in the body: with them in the
+    // and nothing else there sets the mode (PC #3751). The other two stores follow it in the body: with them in the
     // initialiser list, cl stores 0x15 and 0x18 ahead of 0x14, where the original's copy (441e00) goes in member order.
     // With the setter below, as the DWARF has it (Weapon.h:110), savegame_overlay.cpp's CPed::Load and CPlayerPed::Load
     // wait for it and come out last (2 more out of place under LINK); declared above the constructor, they don't
@@ -130,7 +130,7 @@ public:
               CVector *pAltPosn);
     eWeaponType GetWeaponType() const { return m_eWeaponType; }
     eWeaponState GetWeaponState() { return m_eState; }
-    // libGTASA's DWARF declares these (Weapon.h:95, 173); no libGTASA unit defines them: a payment (#3499)
+    // libGTASA's DWARF declares these (Weapon.h:95, 173); no libGTASA unit defines them: a payment (PC #3499)
     void SetWeaponType(eWeaponType);
     static bool WeaponGroupDontCreatePickUpsWithoutAmmo(Int32);
     void SetWeaponAmmoInClip(int32 nAmmoInClip) { m_nAmmoInClip = nAmmoInClip; }

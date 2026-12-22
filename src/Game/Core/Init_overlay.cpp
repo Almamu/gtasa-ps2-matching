@@ -2,9 +2,9 @@
 // follow the symbol numbers mod 64 of string literals it uses ("DATA" first), and in this order it matches with no pad,
 // with room for 48 more symbols ahead of it and none fewer (crX's cwprobe on main c6611453b; pay14 replaced blk2's
 // unbacked forward declarations here with the same count of libGTASA's DWARF-only declarations in Coronas.h,
-// CustomCarPlateMgr.h and glass.h; 29 more and 19 fewer with #3812's RW includes; 5 more and 31 fewer on main 85dc4753c; 19 more
-// and 26 fewer when this was first written; docs/symptoms/2026-11-12-1349-*). The PC-only D3DDeviceRestoreCallback sits before InitialiseRenderWare, which
-// installs it.
+// CustomCarPlateMgr.h and glass.h; 29 more and 19 fewer with PC #3812's RW includes; 5 more and 31 fewer on main
+// 85dc4753c; 19 more and 26 fewer when this was first written; docs/symptoms/2026-11-12-1349-*). The PC-only
+// D3DDeviceRestoreCallback sits before InitialiseRenderWare, which installs it.
 
 // VehicleAnimGroupData.h and population.h first: the original's Init_overlay.obj starts with CVehicleAnimGroup's copies
 // (5b9e30-5b9eb0), then CPopulation's setters (5b9f30-5b9fd0), and only then Camera.h's
@@ -176,7 +176,7 @@ extern bool gPlayerPedVisible;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's Init_overlay.cpp has 238 of their 251 values as literals too, and no
-// name is known for them, so they stay numbers (#4452).
+// name is known for them, so they stay numbers (PC #4452).
 
 RwBool Initialise3D(void *param)
 {
@@ -1142,7 +1142,7 @@ void cHandlingDataMgr::Initialise()
 // that the number of declarations the file sees decides: two more externs in ModelIndices.h flipped both blocks, and
 // Android's dead `veh = 0` initialiser flipped them back (docs/symptoms/*a-header-flips-two-reloads*).
 // Each section's `case`s are the columns of its handling.cfg lines, counted from the line's tag, and stay numbers as
-// Android writes them (#4452): the field each one fills says what it is
+// Android writes them (PC #4452): the field each one fills says what it is
 void cHandlingDataMgr::LoadHandlingData()
 {
     s_native fid;
@@ -2184,7 +2184,7 @@ void CCamera::Init()
     m_uiTimeWeEnteredIdle = 0;
 
     LODDistMultiplier = 1.0f;
-    // written out, where Android's calls SetCamDirectlyBehind: the original has no copy of that inline (#3901)
+    // written out, where Android's calls SetCamDirectlyBehind: the original has no copy of that inline (PC #3901)
     m_bCamDirectlyBehind = false;
     m_bCamDirectlyInFront = false;
 

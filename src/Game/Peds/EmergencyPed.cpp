@@ -15,7 +15,7 @@ CEmergencyPed::CEmergencyPed(uint32 pedType, uint32 pedModelId) : CPed(pedType)
 
 // Android's place (EmergencyPed.cpp:11), right after the constructor: its calls of MedicAI and FiremanAI, defined
 // later, hold it to the second pass, after CEmergencyPed's scalar deleting destructor, as the original's 5de3e0 and
-// 5de400 (#3750, std)
+// 5de400 (PC #3750, std)
 void CEmergencyPed::ProcessControl()
 {
     CPed::ProcessControl();
@@ -58,7 +58,7 @@ bool CEmergencyPed::InRange(CPed *pInjuredPed)
     if (m_pMyVehicle)
     {
         vecToAmbulance = m_pMyVehicle->GetPosition() - pInjuredPed->GetPosition();
-        if (vecToAmbulance.Magnitude() > 30.0f)  // #4452: Android's range
+        if (vecToAmbulance.Magnitude() > 30.0f)  // PC #4452: Android's range
             return false;
     }
     return true;

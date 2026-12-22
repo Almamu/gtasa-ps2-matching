@@ -12,7 +12,7 @@
 #include <new>
 #include <stdio.h>
 #include <string.h>
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (8533a0-853440, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (8533a0-853440, PC #383)
 #include "../Core/Camera.h"
 #include "../Vehicles/handlingMgr.h"
 
@@ -22,9 +22,10 @@ char gGxtString[GXT_STRING_LENGTH];
 char gGxtString2[GXT_STRING_LENGTH];
 char GxtErrorString[GXT_ERROR_STRING_LENGTH];
 
-// The numbers left bare in this file (#4452): the upper-case tables cover the characters 128 to 255 (hence `C - 128`),
-// GxtCharToAscii's runs map the GXT font's accented letters back to Latin-1, and the Filename and CheckName buffers
-// are sized for the GXT file names and a mission's 8-character table name; Android's text.cpp has the same literals
+// The numbers left bare in this file (PC #4452): the upper-case tables cover the characters 128 to 255 (hence `C -
+// 128`), GxtCharToAscii's runs map the GXT font's accented letters back to Latin-1, and the Filename and CheckName
+// buffers are sized for the GXT file names and a mission's 8-character table name; Android's text.cpp has the same
+// literals
 
 // libGTASA's order (DWARF: UpperCaseTable 521, FrenchUpperCaseTable 531), which the original's .data has too (8d3038,
 // 8d30b8); Android's text has them the other way round

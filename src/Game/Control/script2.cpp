@@ -40,7 +40,7 @@
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's script2.cpp has 26 of their 26 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 
 // Compiled unlike the other handlers: one register per variable (s0-s4, f20-f23, `this` in s3), no branch delay slot
 // filled from the fall-through (the comparison chain from 0x317180 leaves every one empty) and if/else assignments

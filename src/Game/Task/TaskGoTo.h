@@ -170,9 +170,9 @@ public:
     virtual bool MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent);
     virtual bool ProcessPed(CPed *pPed);
     bool WasTaskSuccessful() { return m_bSuccessful; }
-    // libGTASA's DWARF declares this (TaskGoTo.h:147); no libGTASA unit defines it: a payment (#3499)
+    // libGTASA's DWARF declares this (TaskGoTo.h:147); no libGTASA unit defines it: a payment (PC #3499)
     void SetMustOverShootTarget(const bool);
-    // libGTASA's DWARF declares this (TaskGoTo.h:148); no libGTASA unit defines it: a payment (#3499)
+    // libGTASA's DWARF declares this (TaskGoTo.h:148); no libGTASA unit defines it: a payment (PC #3499)
     bool GetMustOverShootTarget();
     void SetDontCompleteThisFrame() { m_bDontCompleteThisFrame = true; }
 };
@@ -317,9 +317,9 @@ public:
     }
     void SetMoveState(const int iMoveState) { m_iMoveState = iMoveState; }
     int GetMoveState() const { return m_iMoveState; }
-    // libGTASA's DWARF declares this (TaskGoTo.h:438); no libGTASA unit defines it: a payment (#3499)
+    // libGTASA's DWARF declares this (TaskGoTo.h:438); no libGTASA unit defines it: a payment (PC #3499)
     void SetMustOverShootTarget(const bool);
-    // libGTASA's DWARF declares this (TaskGoTo.h:439); no libGTASA unit defines it: a payment (#3499)
+    // libGTASA's DWARF declares this (TaskGoTo.h:439); no libGTASA unit defines it: a payment (PC #3499)
     bool GetMustOverShootTarget();
     void SelectMoveState(CTaskSimpleGoToPoint *pGoToPoint, CPed *pPed, float fRunDistance, float fSprintDistance) const;
     void SetTrackingEntity(bool b) { m_bTrackingEntity = b; }
@@ -523,7 +523,7 @@ public:
     virtual CTask *CreateFirstSubTask(CPed *pPed);
     virtual CTask *ControlSubTask(CPed *pPed);
     virtual void StopTimer(const CEvent *pEvent);
-    // libGTASA's DWARF declares this (TaskGoTo.h:799); no libGTASA unit defines it: a payment (#3499)
+    // libGTASA's DWARF declares this (TaskGoTo.h:799); no libGTASA unit defines it: a payment (PC #3499)
     int GetProgress();
     int GetRouteSize();
     void SetTarget(const CPed *pPed, const CVector &vTarget, const float fTargetRadius, const float fSlowDownDistance,

@@ -126,7 +126,8 @@ class CAERadioTrackManager
     static Int8 m_nStatsStartedBadlands;
     static Int8 m_nStatsStartedCat2;
     static Int8 m_nStatsStartedCrash1;
-    // each [13] is NUM_RADIO_STATIONS (the PS2's: no user tracks) (RadioStations.h, which this header doesn't include) (#4452)
+    // each [13] is NUM_RADIO_STATIONS (the PS2's: no user tracks) (RadioStations.h, which this header doesn't include)
+    // (PC #4452)
     static Int8 m_nMusicTrackIndexHistory[13][RADIO_MUSIC_TRACK_HISTORY_SIZE];
     Int8 m_nTracksSinceLastAdvertOrDJList[13];
     Int8 m_nLastVehicleExitGameClockDays;

@@ -3,7 +3,7 @@
 #include "commands.h"
 #include "../Peds/PedType.h"
 #include "../Core/ModelIds.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (84ade0-84ae80, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (84ade0-84ae80, PC #383)
 #include "../Core/Camera.h"
 #include "../Vehicles/handlingMgr.h"
 #include "cheat.h"
@@ -37,7 +37,7 @@
 #include "../Peds/PlayerPed.h"
 // CutsceneMgr.h ahead of credits.h: the unit parses it itself (build.SHORT_PCH_UNITS), and the original's copy run has
 // CCutsceneMgr::SetProcessingCutscene (489400) after PedIntelligence.h's GetMaxNumPedsInRange (4893f0) and ahead of
-// CCredits::AreCreditsDone (489410) (an include fitted to the original's layout, #3751 fpa)
+// CCredits::AreCreditsDone (489410) (an include fitted to the original's layout, PC #3751 fpa)
 #include "../Animation/CutsceneMgr.h"
 #include "../Renderer/credits.h"
 #include "../Renderer/specialfx.h"
@@ -120,7 +120,7 @@ bool CRunningScript::ThisIsAValidRandomPed(uint32 PedType, Int32 CivilianFlag, I
     return false;
 }
 
-// The numbers left bare in this file (#4452), Android's literals too: the local text buffers' sizes, the 4000 m
+// The numbers left bare in this file (PC #4452), Android's literals too: the local text buffers' sizes, the 4000 m
 // round the player where SET_ALL_CARS_CAN_BE_DAMAGED puts the fires out, the mission pack's missions numbered down
 // from 65535 (an index past 65532), the camera interpolation's 100 percent, and a bike's two wheels
 

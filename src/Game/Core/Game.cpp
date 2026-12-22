@@ -142,7 +142,7 @@ class CBoat;
 uint8 CGame::bMissionPackGame;
 eLevelName CGame::currLevel;
 int32 CGame::currArea = 0;
-char CGame::aDatFile[32];  // #4452: the level's .dat file name, as Android has it
+char CGame::aDatFile[32];  // PC #4452: the level's .dat file name, as Android has it
 extern "C" CAutomobile *gpCar;
 CAutomobile *gpCar = NULL;
 extern "C" CBoat *gpBoat;
@@ -337,10 +337,10 @@ void CGame::ReloadIPLs()
 {
 }
 
-// FAKEMATCH (#4398): from here to CanSeeWaterFromCurrArea the definitions are in Android's order (Game.cpp:461-1057),
-// with three invented dead references (in TidyUpMemory, EmptyGameFunction and DrasticTidyUpMemory) that hold them the
-// rounds the original's Game.obj shows (53c500..53c830, around the std::vector<const CTask *> instances; tpl, #3750
-// 7258887293). PC's bodies have nothing of their own that could hold them.
+// FAKEMATCH (PC #4398): from here to CanSeeWaterFromCurrArea the definitions are in Android's order
+// (Game.cpp:461-1057), with three invented dead references (in TidyUpMemory, EmptyGameFunction and DrasticTidyUpMemory)
+// that hold them the rounds the original's Game.obj shows (53c500..53c830, around the std::vector<const CTask *>
+// instances; tpl, PC #3750 7258887293). PC's bodies have nothing of their own that could hold them.
 void CGame::ShutDownForRestart()
 {
     CVehicleRecording::ShutDown();
@@ -406,7 +406,7 @@ void CGame::ShutDownForRestart()
 
 void CGame::InitialiseWhenRestarting()
 {
-    CRGBA ScreenColor(255, 255, 255, 255);  // #4452: white, as an RGBA literal
+    CRGBA ScreenColor(255, 255, 255, 255);  // PC #4452: white, as an RGBA literal
     bool bWrongVersion;
 
     CTimer::Initialise();
@@ -572,9 +572,9 @@ void CGame::Process()
 
         CWorld::Process();
 
-        // ME (#3296): libGTASA's eOldMode, eMode, TotalCarsOnMap, bCpraceActive and bHeist4Active are mobile's traffic
-        // setting (MobileSettings MS_Traffic) and cprace/heist4 car density here (Android's text), which PC doesn't
-        // have (rvn2, 2026-11-21)
+        // ME (PC #3296): libGTASA's eOldMode, eMode, TotalCarsOnMap, bCpraceActive and bHeist4Active are mobile's
+        // traffic setting (MobileSettings MS_Traffic) and cprace/heist4 car density here (Android's text), which PC
+        // doesn't have (rvn2, 2026-11-21)
         g_LoadMonitor.EndFrame();
 
         if (!CTimer::bSkipProcessThisFrame)
@@ -1241,13 +1241,13 @@ void TidyUpMemoryPerFrame()
     pHierarchy->MoveMemory();
 }
 
-// PC-only stub with no name or use in any source (was FAKEMATCH #2911; closed as unimprovable, maintainer 2026-11-19)
-// EmptyGameFunction is written as a free function with an invented name: nothing in the exe
+// PC-only stub with no name or use in any source (was FAKEMATCH PC #2911; closed as unimprovable, maintainer
+// 2026-11-19) EmptyGameFunction is written as a free function with an invented name: nothing in the exe
 // refers to it, so its class, name and parameters are unknown, and only its address puts it here.
 void EmptyGameFunction() // real name unknown: an empty function nothing calls (was sub_53C530)
 {
     if (0)
-        CGame::CanSeeOutSideFromCurrArea();  // FAKEMATCH (#4398)
+        CGame::CanSeeOutSideFromCurrArea();  // FAKEMATCH (PC #4398)
 }
 
 bool CGame::CanSeeOutSideFromCurrArea()

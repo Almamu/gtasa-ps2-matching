@@ -25,7 +25,7 @@
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's Bmx.cpp has 42 of their 44 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 
 CBmx::CBmx(int nModelIndex, UInt8 CreatedBy)
     : CBike(nModelIndex, CreatedBy)
@@ -802,9 +802,9 @@ void CBmx::GetFrameOffset(float &fZOffset, float &fAngleOffset)
 #pragma inline_depth(4)  // The wheel contact calculation inlines the vector constructors.
 void CBmx::PreRender()
 {
-    // libGTASA's bMoveWheels (Bmx.cpp:1138): a static of this function, as its DIE comes ahead of `this` (#3549), where
-    // Android's text has a local. Nothing here writes it. PC has it after the file's header constants, in a section of
-    // its own (c1c83c)
+    // libGTASA's bMoveWheels (Bmx.cpp:1138): a static of this function, as its DIE comes ahead of `this` (PC #3549),
+    // where Android's text has a local. Nothing here writes it. PC has it after the file's header constants, in a
+    // section of its own (c1c83c)
     static bool bMoveWheels;
 
     CVehicle::PreRender();
@@ -1072,10 +1072,10 @@ void CBmx::PreRender()
     }
 }
 
-// FAKEMATCH (#4396): libGTASA's DWARF has these two bodies in class (Bmx.h:42 and :45, decl_line and rows alike).
+// FAKEMATCH (PC #4396): libGTASA's DWARF has these two bodies in class (Bmx.h:42 and :45, decl_line and rows alike).
 // Defined here, out of class and after GetFrameOffset (the unit's last first-pass function), cl writes them where the
 // original has them (6c0550/6c0560, ahead of the waiting `??_G`); in class, nothing in their bodies can hold them, and
-// they go with the constructor's vtable group (nof, #3750 7253436349).
+// they go with the constructor's vtable group (nof, PC #3750 7253436349).
 float CBmx::FindWheelWidth(bool bRear)
 {
     return 0.07f;

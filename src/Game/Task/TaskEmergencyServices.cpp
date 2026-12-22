@@ -27,7 +27,7 @@
 #include "../Vehicles/Automobile.h"
 #include "../Vehicles/Heli.h"
 
-// The numbers left bare in this file (#4452), Android's literals too: the blend deltas (the CPR anim's 4, the stand
+// The numbers left bare in this file (PC #4452), Android's literals too: the blend deltas (the CPR anim's 4, the stand
 // still's 8)
 
 // CTaskSimpleGiveCPR

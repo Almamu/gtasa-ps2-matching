@@ -7,7 +7,7 @@
 // The PS2 calls newlib's strcasecmp, as Android does: ps2_prefix.h maps the CRT's names the PC code uses (stricmp,
 // _stricmp) onto it
 
-// The numbers left bare in this file (#4452): align4bytes' rounding up to 4, GetRandomNumber16's 0xffff and the
+// The numbers left bare in this file (PC #4452): align4bytes' rounding up to 4, GetRandomNumber16's 0xffff and the
 // random ints' 65536.0f (Android: 1/32768)
 inline int32 align4bytes(int32 value)
 {
@@ -22,7 +22,7 @@ public:
     static int32 GetRandomNumber() { return rand(); }
     // PC's test (Android's is `& 1`), as an if and else: a stored result then goes through al as the original's
     // (setl al; mov), which Process_DW_PlaneSpotterCam and Process_DW_HeliChaseCam need, where a ternary sets the byte in
-    // memory or in cl (#2103). As a bare comparison CFireManager::Update calls an out-of-line copy (#1261)
+    // memory or in cl (PC #2103). As a bare comparison CFireManager::Update calls an out-of-line copy (PC #1261)
     static bool GetRandomTrueFalse()
     {
         if (GetRandomNumber() < RAND_MAX / 2)
@@ -36,7 +36,7 @@ public:
         float num = GetRandomNumber() / (float)RAND_MAX;
         return (num * (max - min)) + min;
     }
-    // Android's form, with PC's multiply. CPostEffects::HeatHazeFXInit's hpS needs it (#40): this used to subtract
+    // Android's form, with PC's multiply. CPostEffects::HeatHazeFXInit's hpS needs it (PC #40): this used to subtract
     // num * (min - max) from min, which every caller accepted before also matches with
     // The return's order is libGTASA's general.h:145: the conversion at :16, the multiply at :21 and (max - min) at
     // :23/:28 put the cast first and `+ min` after it, as in the float overload. An exact r15c splice gives every

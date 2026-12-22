@@ -1,6 +1,6 @@
-// FAKEMATCH (#4918): AEUserRadioTrackManager.h is read here only for its IL. The original's unit parsed more IL of its
-// own ahead of its functions than ours, so the one precompiled header's inlines its functions use were ready for
-// them (their copies and the functions come out in the original's order); which header gave it isn't known (#4885)
+// FAKEMATCH (PC #4918): AEUserRadioTrackManager.h is read here only for its IL. The original's unit parsed more IL of
+// its own ahead of its functions than ours, so the one precompiled header's inlines its functions use were ready for
+// them (their copies and the functions come out in the original's order); which header gave it isn't known (PC #4885)
 #include "../../../Game/Audio/AEUserRadioTrackManager.h"
 #include "CustomBuildingPipeline.h"
 #include "../PS2VertexADC.h"
@@ -13,9 +13,9 @@
 
 // (the PC's d3d9.h and RenderWare's D3D9 driver header are gone: Direct3D only)
 
-// The numbers left bare in this file (#4452) are Android's literals too: the vertex declaration's 5 elements (four and
-// D3DDECL_END), the environment map's 4 x 4 matrix and its diagonal, the specular level's byte (255) and the texture
-// factor's full alpha (0xFF000000).
+// The numbers left bare in this file (PC #4452) are Android's literals too: the vertex declaration's 5 elements (four
+// and D3DDECL_END), the environment map's 4 x 4 matrix and its diagonal, the specular level's byte (255) and the
+// texture factor's full alpha (0xFF000000).
 
 RxPipeline *CCustomBuildingPipeline::ObjPipeline;
 

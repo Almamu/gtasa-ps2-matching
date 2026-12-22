@@ -41,11 +41,11 @@ struct rwResHeapBlockHeader
 
 /* The tests for a free block are `~flags & rwRESHEAP_BLOCKUSED`, where Android has `!(flags & rwRESHEAP_BLOCKUSED)`.
  * The original's `mov; not; test dl, 1` is a complement the asm executes, and VC6 adds no `not` the source lacks:
- * `!(x & 1)`, `(x & 1) == 0` and the cast forms all give `test byte ptr [x], 1` (rw14, #1839), in _rwResHeapAlloc,
+ * `!(x & 1)`, `(x & 1) == 0` and the cast forms all give `test byte ptr [x], 1` (rw14, PC #1839), in _rwResHeapAlloc,
  * _rwResHeapRealloc, splitBlock and _rwResHeapFree alike (of the other forms, only an xor, also a complement,
  * matches). Android's `!` is no evidence against it: Android's r15c
  * gives libGTASA's code and rows (482:9, 503:9) for all three spellings, so its decompiler picked one (zsrv's triage
- * on #821). */
+ * on PC #821). */
 static inline void splitBlock(rwResHeapBlockHeader *block, RwUInt32 size)
 {
     rwResHeapBlockHeader *newBlock = (rwResHeapBlockHeader *)((RwUInt8 *)block + size + sizeof(rwResHeapBlockHeader));

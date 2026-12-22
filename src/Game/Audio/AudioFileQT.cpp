@@ -4,15 +4,15 @@
 #include <stddef.h>
 #include "AEDataStream.h"
 #include "AEStreamingDecoder.h"
-// the original's file works out Camera.h's MIN_HORIZONTAL_ACCEL at startup (84cb50, #383): its 0.005 at 85f36c comes
+// the original's file works out Camera.h's MIN_HORIZONTAL_ACCEL at startup (84cb50, PC #383): its 0.005 at 85f36c comes
 // right before CAudioFileQT's vtable, and its store, b61d74, right after g_quickTimeLoaded
 #include "../Core/Camera.h"
 #include "AudioFileQT.h"
 
-// The numbers left bare in this file (#4452), PC's own (Android has no QuickTime decoder): the sound converter's output
-// format (16-bit samples at 44100 Hz, as a 16.16 fixed point rate, and 44.1 samples a millisecond), the 64 KB source
-// buffer (0x10000), FSSpec's 256-byte Pascal string name (the SDK's Str255), and the padding up to the sound track
-// description's fields by their offsets
+// The numbers left bare in this file (PC #4452), PC's own (Android has no QuickTime decoder): the sound converter's
+// output format (16-bit samples at 44100 Hz, as a 16.16 fixed point rate, and 44.1 samples a millisecond), the 64 KB
+// source buffer (0x10000), FSSpec's 256-byte Pascal string name (the SDK's Str255), and the padding up to the sound
+// track description's fields by their offsets
 
 // the rest of QuickTime 6's, as far as the decoder goes: QTML's functions are C ones
 enum
@@ -314,14 +314,14 @@ OSErr StartQuickTime()
 
 // the movie in the file at the path, and its first sound track's media
 // Every error leaves through one `bail:` return, the error idiom of Apple's QuickTime sample code, so most likely the
-// original's (maintainer, #3296, closing #2827). QuickTime is PC only, so libGTASA has nothing for this function. The
-// original's `mov eax, 0FFFFF827h` is a variable's 32-bit def, not
-// a returned constant (`mov ax`, #2568), so invalidTrack shares its return with other defs; with all four failures on
-// that return, cl splits it per def before colouring, so FSpGetFInfo's and OpenMovieFile's results stay in eax,
-// NewMovieFromFile's leaves through the 16-bit `mov ax, si`, and esi's save stays after the early tests (#2597). The
+// original's (maintainer, PC #3296, closing PC #2827). QuickTime is PC only, so libGTASA has nothing for this function.
+// The original's `mov eax, 0FFFFF827h` is a variable's 32-bit def, not
+// a returned constant (`mov ax`, PC #2568), so invalidTrack shares its return with other defs; with all four failures
+// on that return, cl splits it per def before colouring, so FSpGetFInfo's and OpenMovieFile's results stay in eax,
+// NewMovieFromFile's leaves through the 16-bit `mov ax, si`, and esi's save stays after the early tests (PC #2597). The
 // direct `return err;`/`return invalidTrack;` text gives `mov ax`, and the forms with only some failures on `bail` put
 // esi's save at the entry or make the last copy `mov eax, esi`. VC10 compiles this text to Steam's copy (4f2c60) byte
-// for byte, as it did the direct returns, so Steam doesn't choose between them. Forms tried are on #127.
+// for byte, as it did the direct returns, so Steam doesn't choose between them. Forms tried are on PC #127.
 // (fm-2827, 2026-11-18) Flat `if (err == noErr) { ... }` blocks in sequence, one per call, with the track test inside
 // the last one or in a block of its own, are the nested form's 66 bytes (esi saved at the entry). The body in a
 // `do { ... break; } while (0);` with each `goto bail;` a `break;` matches, but it is the same jump spelled otherwise.

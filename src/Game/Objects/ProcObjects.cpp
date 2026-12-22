@@ -18,11 +18,11 @@
 #include "../Buildings/Building.h"
 #include "../Collision/ColModel.h"
 #include "../Pipes/PC_PlantsMgr.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (84fd00-84fda0, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (84fd00-84fda0, PC #383)
 #include "../Vehicles/handlingMgr.h"
 
-// The numbers left bare in this file (#4452) are Android's literals too: the rotations' degrees to radians (/ 180.0f *
-// PI, where Maths.h's DEGTORAD multiplies first), the 0.95f ground normal below which an object is aligned to the
+// The numbers left bare in this file (PC #4452) are Android's literals too: the rotations' degrees to radians (/ 180.0f
+// * PI, where Maths.h's DEGTORAD multiplies first), the 0.95f ground normal below which an object is aligned to the
 // slope, a triangle's centre as 0.3333f of its corners, and procobj.dat's name buffers (64)
 
 

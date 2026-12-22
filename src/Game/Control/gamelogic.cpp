@@ -59,7 +59,7 @@
 #include "../Renderer/PostEffects.h"
 // entryexits.h after PostEffects.h: the unit parses it itself (build.SHORT_PCH_UNITS), and the original's copy run
 // has CEntryExitManager::ClearEntryExitStack (441200) after CPostEffects::EffectsOff (4411f0), last ahead of the
-// file's own functions (an include fitted to the original's layout, #3751 fpa)
+// file's own functions (an include fitted to the original's layout, PC #3751 fpa)
 #include "entryexits.h"
 #include "../Peds/PlayerPed.h"
 #include "../Renderer/Streaming.h"
@@ -76,7 +76,7 @@
 // Android's definitions (its 63-90), in its order, which the original's .bss (96a840-96ab24) follows. Under the
 // precompiled header the plain ones come out last defined first (f2PlayerStartHeading at 96a840 to ActivePlayers at
 // 96a8b1), then those with a zero initialiser in definition order (bPlayersCannotTargetEachother at 96a8b2 to
-// nPrintFocusHelpCounter at 96a8b8: class K, #3296), then the header constants and the constructed ones
+// nPrintFocusHelpCounter at 96a8b8: class K, PC #3296), then the header constants and the constructed ones
 // (SkipDestination at 96a8d4 to SavedWeaponSlots at 96a9b8). Nothing on PC reads ShortCutDropOffForMission (96a9a0),
 // ShortCutDropOffOrientationForMission (96a848) or MissionDropOffReadyToBeUsed (96a844), but the original has them
 UInt8 CGameLogic::ActivePlayers;
@@ -110,7 +110,7 @@ CWeapon CGameLogic::SavedWeaponSlots[NUM_WEAPON_SLOTS];
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's gamelogic.cpp has 17 of their 17 values as literals too, and no name
-// is known for them, so they stay numbers (#4452).
+// is known for them, so they stay numbers (PC #4452).
 
 // The functions are in libGTASA's definition order (its decl_lines, which Android's file follows). Those that call a
 // function defined further down wait for it: IsPlayerAllowedToGoInThisDirection and IsPlayerUse2PlayerControls on

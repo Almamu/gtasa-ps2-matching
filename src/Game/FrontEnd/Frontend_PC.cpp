@@ -1,18 +1,19 @@
-// FAKEMATCH (#4979): PedIntelligence.h is read here only for its IL: with Timer.h after tag.h in the one
-// precompiled header (#4885) this unit's callers of CTimer's inlines would otherwise wait on them to the end of the unit
+// FAKEMATCH (PC #4979): PedIntelligence.h is read here only for its IL: with Timer.h after tag.h in the one
+// precompiled header (PC #4885) this unit's callers of CTimer's inlines would otherwise wait on them to the end of the
+// unit
 #include "../Peds/PedIntelligence.h"
 // Pad.h ahead of Frontend.h, against Android's order: with Frontend.h first, GETTIMEINMILLISECONDS's body (Frontend.h)
 // sits below the precompiled CTimer::GetCurrentTimeInPauseMode in the file's own IL, so it waits to the end of the unit
 // (docs/symptoms/2026-11-25-1428-*), and so do DrawContollerScreenExtraText and DisplayHelperText, which inline it. The
 // original has both in place (57d8d0, 57e240). Pad.h, which the file uses (CPad), is read there for its IL: its CPad
-// bodies ahead of Frontend.h are enough (#3751 fea). Which header gave the original's unit that IL isn't known
+// bodies ahead of Frontend.h are enough (PC #3751 fea). Which header gave the original's unit that IL isn't known
 #include "../Core/Pad.h"
 #include "Frontend.h"
 #include "Menus.h"
 // the settings file's version (6), a const with no name. Defined before Camera.h, as the original's .rdata has it right
 // before Camera.h's MAX_HORIZ_MOUSE_ACCEL, which comes before handlingMgr.h's constants (AudioEngine.h brings that): any
 // other order leaves padding after the last of them before ControllerActionsAvailableOnFoot, and the data check of
-// 84ee60 or 84eea0 (#383) fails
+// 84ee60 or 84eea0 (PC #383) fails
 // real name unknown: named from its use: the first thing CMenuManager::SaveSettings writes (was unk_865588)
 const int32 SETTINGS_FILE_VERSION = 6;
 #include "../Core/Camera.h"
@@ -46,7 +47,7 @@ const int32 SETTINGS_FILE_VERSION = 6;
 
 #include "../Core/Main.h"
 
-// The numbers left bare in this file (#4452) are the PC menus' layout: places and sizes on the DEFAULT_HUD_WIDTH x
+// The numbers left bare in this file (PC #4452) are the PC menus' layout: places and sizes on the DEFAULT_HUD_WIDTH x
 // DEFAULT_HUD_HEIGHT screen that StretchX/StretchY scale (the redefine screen's box, titles and back button, its mouse
 // areas), font scales, CRGBA components and full alpha, each used once or twice; Android's Frontend_PC.cpp writes
 // them as literals too, so no name is known for them. Frontend.h names the ones the screens share (REDEFINE_*,
@@ -848,7 +849,7 @@ void CMenuManager::DrawContollerScreenExtraText(int StartingYPos)
             // a named colour, as the asm shows: the original copies it from its stack slot after the constructor,
             // where the two SetColor(CRGBA(...)) temporaries above read theirs through the constructor's eax (with
             // SetColor(CRGBA(200, 50, 50, 255)) it's 58 bytes off). Nothing contradicts it: mobile compiles this
-            // PC-only block out, so its DWARF can't list the block's locals (#2387)
+            // PC-only block out, so its DWARF can't list the block's locals (PC #2387)
             CRGBA ComboColour(200, 50, 50, 255);
 
             CFont::SetColor(ComboColour);
@@ -2313,7 +2314,7 @@ void CMenuManager::UserInput()
 
     // the original calls GetPad(0) twice for the walk input, as calling the static GetPad through a pad does.
     // Android calls LIB_KeyboardIsDown for the arrow keys here. Both arrows are read through GetPad(0), as
-    // ControllerConfig.cpp reads the keys: the original has no copy of an inline CPad::GetLeftArrow (#3901, #811)
+    // ControllerConfig.cpp reads the keys: the original has no copy of an inline CPad::GetLeftArrow (PC #3901, PC #811)
     if (CPad::GetPad(0)->NewKeyState.kLEFT || CPad::GetPad(0)->GetPad(0)->GetPedWalkLeftRight() < 0 ||
         CPad::GetPad(0)->DPadLeftDown())
     {

@@ -78,7 +78,7 @@
 // original's is Android's order of these definitions (Automobile.cpp:87-88, 500-513, 861-868, 2418, 2815-2819,
 // 3645-3648, 4328-4330, 4587-4588, 5655, 6863-6869, 7167-7168, 7246-7249, 7308-7312, 7751-7757, 8315), with PC's
 // mouse steering after CAR_STEER_SMOOTH_RATE, one block from when this file kept the exe's function order (libGTASA's
-// order since #4266; docs/symptoms/2026-11-21-0118). Android's TweakFloats: PC keeps and reads them in its .rdata
+// order since PC #4266; docs/symptoms/2026-11-21-0118). Android's TweakFloats: PC keeps and reads them in its .rdata
 static const float BRAKE_TO_REVERSE_DURATION = 20.0f;
 static const float DAMAGED_DOOR_MAX_ANGLE = 0.15f;
 static const float MAX_RESTING_SPEED = 0.02f;
@@ -198,7 +198,7 @@ static const uint8 nNumWheels = 4;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's Automobile.cpp has 458 of their 460 values as literals too, and no
-// name is known for them, so they stay numbers (#4452).
+// name is known for them, so they stay numbers (PC #4452).
 
 RwObject *GetCurrentAtomicObjectCB(RwObject *pObject, void *data)
 {
@@ -598,7 +598,7 @@ void CAutomobile::SetupSuspensionLines()
                 // Android has fMinMult first and fMaxMult = 1.0f - fMinMult. The original's fxch after the fsub needs a
                 // third value on the x87 stack besides the two multipliers: the product's common-subexpression
                 // temporary, which only the product written twice makes (`x87 node ... tv -> stack` ahead of both)
-                // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3818).
+                // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3818).
                 // libGTASA's DWARF declares fMinMult (737, its initialiser's row) before fMaxMult
                 // (738); in that order cl 13 is 256 bytes off from +3cd
                 float fMaxMult = 1.0f - (nLine + 1) * 0.2f;
@@ -1259,7 +1259,7 @@ CVector CAutomobile::AddMovingCollisionSpeed(CVector &vecOffset)
     return vecResult;
 }
 
-// CVehicle__GetExtraPartsAngle (6a2150): filed under Vehicle.cpp (#22), but it's CAutomobile's and sits among its
+// CVehicle__GetExtraPartsAngle (6a2150): filed under Vehicle.cpp (PC #22), but it's CAutomobile's and sits among its
 // moving-collision functions
 float CAutomobile::GetMovingCollisionOffset()
 {
@@ -1734,7 +1734,7 @@ void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDam
     }
 
     // the player's damage halved once the game is all done, as boat.cpp and Bike.cpp write it, where Android's calls
-    // ReduceVehicleDamage: the original has no copy of an inline of that name (#3901)
+    // ReduceVehicleDamage: the original has no copy of an inline of that name (PC #3901)
     if (GetStatus() == STATUS_PLAYER && CStats::GetPercentageProgress() >= 100.0f)
         fImpulse *= 0.5f;
 
@@ -1820,7 +1820,7 @@ void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDam
 
                 if (Damage.GetPanelStatus(FRONT_BUMPER) >= DT_PANEL_BASHED &&
                     (fImpulse > FRONT_DAMAGE_MAG_MIN_BONNET * m_fMass ||
-                     // Accepted as the original's: class U, maintainer 2026-11-20 on #3296 (was FAKEMATCH #1689).
+                     // Accepted as the original's: class U, maintainer 2026-11-20 on PC #3296 (was FAKEMATCH PC #1689).
                      // Constant-first, where Android has `(... & 3) == 0`: libGTASA's compare has no column of its own
                      // (the `tst r0, #3` is at 2943:9, the condition's start), so its rows can't tell the two orders
                      // apart. Android's order folds the mask into `test al, 3` (1570 bytes off), and the original masks
@@ -2623,7 +2623,7 @@ CPhysical *CAutomobile::SpawnFlyingComponent(int32 index, uint32 type)
         // zz rather than GetUp().z (both are CMatrix members in the DWARF): through another address, EarlyCSE doesn't
         // merge this load with the Translate's up.z, so Reassociate ranks that one after fTemp and puts fTemp first in
         // its product (vmul s0, s6, s0). arm64 agrees: GetUp().z swaps that product's operands there too (fmadd), zz
-        // gives the original's (#811)
+        // gives the original's (PC #811)
         if (GetMatrix().zz > 0.0f)
         {
             float fTemp = CMaths::Sqrt(m_vecMoveSpeed.x * m_vecMoveSpeed.x + m_vecMoveSpeed.y * m_vecMoveSpeed.y);
@@ -3384,7 +3384,7 @@ void CAutomobile::ProcessControl()
             // Columns: the call at 5573:42 and the vdiv at 5574:16 (`/=`) with the mass at 19 fit these two
             // statements at three tabs. The static fThrust is only declared (the DWARF lists it, with no location):
             // storing the call's result in it keeps a store to its global in the early passes (until the first
-            // GlobalOpt), which changes arm64's wheel loop registers (#2066).
+            // GlobalOpt), which changes arm64's wheel loop registers (PC #2066).
             fDriveForce = pHandling->Transmission.CalculateDriveAcceleration(
                 m_fGasPedal, m_nCurrentGear, m_fGearChangeCount, fSpeed, &m_fEngineRevs, &m_fEngineForce,
                 m_nDriveWheelsOnGround, nDriveForceCheat);
@@ -4183,7 +4183,7 @@ void CAutomobile::ProcessHarvester()
     CStreaming::m_bStreamHarvesterModelsThisFrame = true;
 
     // not const, as libGTASA's DWARF has it (6618): the original has no copy of CMatrix's const GetRight, so PC's
-    // unit didn't call it (#3901); a const mat with GetMatrix().GetRight() or m_pMat->GetRight() moves the frame
+    // unit didn't call it (PC #3901); a const mat with GetMatrix().GetRight() or m_pMat->GetRight() moves the frame
     CMatrix &mat = GetMatrix();
     if (GetMoveSpeed().Magnitude2D() > 0.01f)  // the accessor on the PS2 (0x14F040)
     {
@@ -4989,7 +4989,7 @@ void CAutomobile::PreRender()
                     Blue *= TimeVal / 100.0f;
                 }
                 // the `else` is for cl's bytes (Android's separate `if` is 4828 bytes off) and gives libGTASA's code
-                // too; its line of its own is only layout, which isn't tagged (maintainer, #3296, #3437)
+                // too; its line of its own is only layout, which isn't tagged (maintainer, PC #3296, PC #3437)
                 else
                 if (TimeVal > 412)
                 {
@@ -5615,7 +5615,7 @@ int32 CAutomobile::ProcessEntityCollision(CEntity *pEntity, CColPoint *aColPoint
         // folded into the flags test's branch and the compare becomes "(flags & 0x9000) == 0", whose zero-compare
         // heuristic lays the pEntity type tests out of line (8 bytes over on armv7, 4 on arm64: both builds pick this
         // order). The line table agrees: the original's type-and-model compare sequence is all at 8178:39, a single
-        // location as this order gives (the "&&"), where the other order spreads it over the model "==" (#811)
+        // location as this order gives (the "&&"), where the other order spreads it over the model "==" (PC #811)
         if (m_nPhysicalFlags.bHalfSpeedCollision || m_nPhysicalFlags.bSkipLineCol || pEntity->GetIsTypePed() ||
             (m_nModelIndex == -2 && pEntity->GetIsTypeVehicle()))
         {
@@ -6803,7 +6803,7 @@ void CPed::DeadPedMakesTyresBloody()
      ahead of the head's read the allocator numbers pBike's second live range (id 39) below `this`'s (43 to 46) and
      reloads pBike first; with the head read first that range is numbered 84 (docs/symptoms/2026-11-13-1338);
    - the wheel ratios are compared with a literal 1.0f, not Automobile.h's BILLS_EXTENSION_LIMIT, a static const with
-     its own copy: the original reads the shared 1.0f eight times (ch17's count on #273);
+     its own copy: the original reads the shared 1.0f eight times (ch17's count on PC #273);
    - MIN(1.0f, x) for both forces, the original's `fld 1.0; fcomp st(1)` (Android: MIN(x, 1.0f));
    - the bike arm sets pCar = NULL ahead of pBike (`xor ebx, ebx` then the store). */
 void CPed::MakeTyresMuddySectorList(CPtrList &list)
@@ -7634,7 +7634,8 @@ bool CAutomobile::BreakTowLink()
 // bHeightFound set after the if/else rather than in the else: the two bodies are then the same and both compilers
 // merge them, the else's copy loading the new height itself where the Abs test's keeps it on the x87 stack. Steam's
 // VC10 build showed it (steamw, 2026-11-14): with one `!bHeightFound || ...` body VC10 hoisted that load above the
-// bHeightFound test, where Steam loads it on each path. Earlier drafts' notes (#2386, #2420 and before) are obsolete.
+// bHeightFound test, where Steam loads it on each path. Earlier drafts' notes (PC #2386, PC #2420 and before) are
+// obsolete.
 void CAutomobile::PlaceOnRoadProperly()
 {
     CVector FrontPoint, RearPoint;

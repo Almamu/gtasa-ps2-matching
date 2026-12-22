@@ -4,7 +4,7 @@
 // watercannon.h after Camera.h, by the original's layout: its copies lead watercannon.obj's run, ahead of
 // CWaterCannon::Init (728b40): CAEWaterCannonAudioEntity() 728a90, ~CAEWaterCannonAudioEntity() 728ab0, CWaterCannon()
 // 728b10 and ~CWaterCannon() 728b30. Ahead of Camera.h, CAEWaterCannonAudioEntity() waits on CVector()'s .pch body and
-// cl writes it and CWaterCannon(), which calls it, after CWaterCannons::UpdateOne (#3750)
+// cl writes it and CWaterCannon(), which calls it, after CWaterCannons::UpdateOne (PC #3750)
 #include "watercannon.h"
 #include "../Core/Fire.h"
 #include "../Core/General.h"
@@ -33,7 +33,7 @@ static RwIm3DVertex WaterCannonVertices[NUM_WATERCANNON_QUADS * 4];
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's watercannon.cpp has 40 of their 40 values as literals too, and no name
-// is known for them, so they stay numbers (#4452).
+// is known for them, so they stay numbers (PC #4452).
 
 void CWaterCannon::Init()
 {
@@ -255,11 +255,11 @@ static TweakFloat WATER_CANNON_SPEED_FRACTION = 0.1f;
 static TweakFloat WATER_CANNON_PUSH_FRACTION = 0.1f;
 
 // The hit block declares Android's vWaterSpeed and vWaterPos references (the DWARF's, 373/374, no location) and passes
-// them to the event, which keeps the squared distance's x term the original's: they replace #2518's unused local (tagm,
-// 2026-11-16). The pushes are written as libGTASA's columns order them (385/390: outer `*` 48, inner `*` 77, `.x` 92,
-// `-` 94; 387: `fPush` 11, `*` 17), each line spelled alike (390 is 385 less `float `, column for column). Reading
-// vWaterSpeed in the pushes or their tests doesn't match (332 and 405 bytes); the columns don't choose that spelling,
-// since the constants' names are unknown. Android's chained Min/Max assignments change the code.
+// them to the event, which keeps the squared distance's x term the original's: they replace PC #2518's unused local
+// (tagm, 2026-11-16). The pushes are written as libGTASA's columns order them (385/390: outer `*` 48, inner `*` 77,
+// `.x` 92, `-` 94; 387: `fPush` 11, `*` 17), each line spelled alike (390 is 385 less `float `, column for column).
+// Reading vWaterSpeed in the pushes or their tests doesn't match (332 and 405 bytes); the columns don't choose that
+// spelling, since the constants' names are unknown. Android's chained Min/Max assignments change the code.
 void CWaterCannon::PushPeds()
 {
     Int32 i, Point;

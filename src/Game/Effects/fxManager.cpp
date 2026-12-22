@@ -11,7 +11,7 @@
 #include "../Pipes/CustomBuildingRenderer.h"
 #include "../RwStuff/TxdStore.h"
 
-// The numbers left bare in this file (#4452), Android's literals too: a triangle's 180 degrees, the brightness' 0.6f
+// The numbers left bare in this file (PC #4452), Android's literals too: a triangle's 180 degrees, the brightness' 0.6f
 // and 0.4f over the day and night balance, and the debug text's 128 bytes
 
 inline FxManager_c::FxManager_c()

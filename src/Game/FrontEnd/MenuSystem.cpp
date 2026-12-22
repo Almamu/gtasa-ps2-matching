@@ -17,7 +17,7 @@
 
 #include <string.h>
 
-// The numbers left bare in this file (#4452): the item and column subscripts go with their own parameters (Item4,
+// The numbers left bare in this file (PC #4452): the item and column subscripts go with their own parameters (Item4,
 // active5...), and the colours are CRGBA components (the menus' 225 grey, the windows' black at 190 alpha, full alpha),
 // as Android writes them.
 

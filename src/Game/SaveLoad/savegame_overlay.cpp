@@ -67,7 +67,7 @@
 #include "../Peds/PlayerPed.h"
 #include <string.h>
 
-// The numbers left bare in this file (#4452) are Android's literals too, each with a line where it's used: the dots
+// The numbers left bare in this file (PC #4452) are Android's literals too, each with a line where it's used: the dots
 // that end a long mission name and where they go, the clock's restart short of the 32-bit wrap, main.scm's jump over
 // the globals, CIplStore's pool of 256 (ColAccel.h's MAX_IPLDEFS, not included here), and a new ped's full accuracy;
 // CTheScripts::Load's TempBuffer is Android's unused local
@@ -1456,7 +1456,7 @@ void CTheScripts::Save()
             CGenericGameStorage::SaveDataToWorkBuffer(pCurrActiveScript, sizeof(CRunningScript));
 
             // offsets into ScriptSpace, which PC saves as 32 bits: the casts are to the difference's own type on PC
-            // (ptrdiff_t is int there), so a 64-bit port narrows it on purpose (#4468)
+            // (ptrdiff_t is int there), so a 64-bit port narrows it on purpose (PC #4468)
             StackPointer = (Int32)(pCurrActiveScript->PCPointer - ScriptSpace);
             CGenericGameStorage::SaveDataToWorkBuffer(&StackPointer, sizeof(StackPointer));
             for (loop = 0; loop < MAX_STACK_DEPTH; loop++)

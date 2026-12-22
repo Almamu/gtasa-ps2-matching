@@ -6,7 +6,7 @@
 
 /* Android's baclump.cpp's includes, in its order, those of them this tree has (babincam.h, babinfrm.h, batypehf.h,
    balibtyp.h and batype.h it doesn't yet). What they declare ahead of the TKLists is what lets DestroyClumpLight and
-   DestroyClumpCamera sit at Android's place with RpClumpClone matching (fmc2, #3856, swept it at 21 to 44 mod 64).
+   DestroyClumpCamera sit at Android's place with RpClumpClone matching (fmc2, PC #3856, swept it at 21 to 44 mod 64).
    With bageomet.h and p2core.h here and the module's open and close functions in baclump.h and bamatrix.h,
    RpClumpClone's room is -10..+13; baresour.h, which this file doesn't use, is left out, as with it RpClumpClone
    differs (rwm) */
@@ -123,7 +123,7 @@ static RwUInt32 lastSeenExtraData;
    then the rest. VC6 emits a static only after the first function that needs it out of line, so this gives the RW 3.6
    SDK's baclump.obj its function order (AtomicDefaultRenderCallBack 4th), which the original has from 749120, and the
    order its undefined names are asked for in, which sets the order LINK 7.0 pulls rwcore's members in (bapipe,
-   baresour, batkreg, baerr, batkbin, babincam; #3752). The types are declared ahead of the TKLists, at libGTASA's
+   baresour, batkreg, baerr, batkbin, babincam; PC #3752). The types are declared ahead of the TKLists, at libGTASA's
    decl_lines (110-140). */
 /* Reversed from this binary, with names of statics from the SDK's baclump.obj */
 
@@ -309,7 +309,7 @@ void _rpAtomicResyncInterpolatedSphere(RpAtomic *atomic)
             startMorphTarget = &geom->morphTarget[interpolator->startMorphTarget];
             endMorphTarget = &geom->morphTarget[interpolator->endMorphTarget];
 
-            /* the scale and radius bracketed as libGTASA's rows have them (#1877) */
+            /* the scale and radius bracketed as libGTASA's rows have them (PC #1877) */
             atomic->boundingSphere.radius =
                 ( ( (endMorphTarget->boundingSphere.radius)
                      -

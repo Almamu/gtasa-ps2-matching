@@ -91,7 +91,7 @@ static const float NEVADA_UNDERCARRIGE_ANGLE = 75.0f * PI / 180.0f;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's Planes.cpp has 97 of their 97 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 
 CPlane::CPlane(int nModelIndex, UInt8 CreatedBy) : CAutomobile(nModelIndex, CreatedBy, true)
 {
@@ -890,7 +890,7 @@ void CPlane::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDamageEn
 // sites, the propeller as `fRotationDirn * 2.0f * m_fPropellerAngle`) is 2285 bytes off with any count of 0-20 unused
 // ints: the first difference is the frame (a call result at [esp+18h] for 10h), so the fAngle splits are a
 // frame-packing question before they're a temporary count.
-// (near8, 2026-11-14) MATCHES with FAKEMATCH #2371. The hydraulics test's load order isn't a scheduler tie at heart:
+// (near8, 2026-11-14) MATCHES with FAKEMATCH PC #2371. The hydraulics test's load order isn't a scheduler tie at heart:
 // the two loads tie (prio 40960) and the first in the block wins, but the block order comes from the compare's
 // operand ranks. m_nSuspensionHydraulics is read for fNozzleAngle first, so cl keeps its address in a CSE temporary
 // (tv2168) and the compare reads `(cvt [tv2168+0])`, rank (n mod 4)*4000h+0x24 = 0x24, below the global limit's
@@ -964,9 +964,9 @@ void CPlane::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDamageEn
 // (batch3, 2026-11-18) The propeller step and the second aileron's flap offset have Android's operand orders, as
 // libGTASA's columns give them (1001: m_fEngineSpeed first; 1095: PLANE_FLAPS_MOVE_FLAP_DIST first); same bytes. With
 // them the pad is still exactly 10 (0-9 and 11-14 leave 19-1161 bytes) and the bracket still 8 bytes at +aea.
-// (unr, 2026-11-24) The pad's ten unused locals (FAKEMATCH #2371) are gone: ten values are held in used locals instead
-// (wheelRatio, fPitch, fPropStep, nModelIndex, fGearDownLiftMult, fThrottle, fUpSpeed, fAbsDotProd, fStreakAlpha,
-// nStreakId), which number the skirt DotProducts' argument temporaries as the pad did. Same bytes.
+// (unr, 2026-11-24) The pad's ten unused locals (FAKEMATCH PC #2371) are gone: ten values are held in used locals
+// instead (wheelRatio, fPitch, fPropStep, nModelIndex, fGearDownLiftMult, fThrottle, fUpSpeed, fAbsDotProd,
+// fStreakAlpha, nStreakId), which number the skirt DotProducts' argument temporaries as the pad did. Same bytes.
 void CPlane::PreRender()
 {
     int32 alpha;
@@ -1054,7 +1054,7 @@ void CPlane::PreRender()
                 vecDirn.Normalise();
             }
 
-            // the angle is the argument itself, not fAngle (#2371): see the note above PreRender
+            // the angle is the argument itself, not fAngle (PC #2371): see the note above PreRender
             quat.Set((RwV3d *)&vecDirn, m_fYawControl * (PLANE_RUDDER_ANGLE * PI / 180.0f));
             quat.Get(matrix.GetRwMatrix());
 
@@ -1091,7 +1091,7 @@ void CPlane::PreRender()
                 vecDirn.Normalise();
             }
 
-            // the angle is the argument itself, not fAngle (#2371): see the note above PreRender
+            // the angle is the argument itself, not fAngle (PC #2371): see the note above PreRender
             quat.Set((RwV3d *)&vecDirn, fExtendFlapAngle + m_fRollControl * (PLANE_AILERON_ANGLE * PI / 180.0f));
             quat.Get(matrix.GetRwMatrix());
             if (fExtendFlapsMult > 1.0f)
@@ -1115,7 +1115,7 @@ void CPlane::PreRender()
 
                 vecDirn.x *= -1.0f;
 
-                // the angle is the argument itself, not fAngle (#2371): see the note above PreRender
+                // the angle is the argument itself, not fAngle (PC #2371): see the note above PreRender
                 quat.Set((RwV3d *)&vecDirn, m_fRollControl * (PLANE_AILERON_ANGLE * PI / 180.0f) - fExtendFlapAngle);
                 quat.Get(matrix.GetRwMatrix());
                 if (fExtendFlapsMult > 1.0f)
@@ -1174,7 +1174,7 @@ void CPlane::PreRender()
     {
         if (m_aCarNodes[nCompStatic])
         {
-            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2371).
+            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2371).
             // the bracket adds the C2 temporary that orders the hydraulics test's loads
             SetComponentRotation(m_aCarNodes[nCompStatic], ROT_AXIS_Y, 2.0f * fRotationDirn * m_fPropellerAngle,
                                  true);
@@ -1578,7 +1578,7 @@ void CPlane::OpenDoor(CPed *pPed, int32 index, eDoors DoorID, float timeRatio, b
 
 // GetATanOfXY's y difference is in parentheses: without them the `add esp, 8` after FindPlayerCoors comes right after
 // the `fild`, where the original has it just before the arguments to GetATanOfXY (with the x difference in parentheses
-// too, 10 bytes). DoPlaneGenerationAndRemoval below only matches with this body ahead of it in the file (#1668)
+// too, 10 bytes). DoPlaneGenerationAndRemoval below only matches with this body ahead of it in the file (PC #1668)
 void CPlane::FindPlaneCreationCoors(CVector *pCoors, CVector *pTargetCoors, float *pPlaneOrientation,
                                     float *pFlightHeight, bool bBigPlane)
 {
@@ -1668,7 +1668,7 @@ bool CPlane::AreWeInNoBigPlaneZone()
 {
     CVector TestCoors = TheCamera.GetPosition();
 
-    // Android's form, which matches with its literals (#3464 had it 103 bytes off with named constants)
+    // Android's form, which matches with its literals (PC #3464 had it 103 bytes off with named constants)
     if ((TestCoors - CVector(1522.0f, -1237.0f, 0.0f)).Magnitude2D() < 800.0f)
         return true;
 

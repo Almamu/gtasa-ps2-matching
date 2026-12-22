@@ -1,8 +1,9 @@
 #pragma auto_inline on
 // inline_depth(8): CTaskComplexBeInCouple::ControlSubTask (4ecf00) has the CVector constructor in pedToTarget * 0.5f inlined
 #pragma inline_depth(8)
-// FAKEMATCH (#4979): AEUserRadioTrackManager.h is read here only for its IL: with Timer.h after tag.h in the one
-// precompiled header (#4885) this unit's callers of CTimer's inlines would otherwise wait on them to the end of the unit
+// FAKEMATCH (PC #4979): AEUserRadioTrackManager.h is read here only for its IL: with Timer.h after tag.h in the one
+// precompiled header (PC #4885) this unit's callers of CTimer's inlines would otherwise wait on them to the end of the
+// unit
 #include "../Audio/AEUserRadioTrackManager.h"
 #include "TaskPartner.h"
 #include "../Animation/AnimBlendAssociation.h"
@@ -38,7 +39,7 @@ const float CTaskComplexWalkAlongsidePed::ms_fTargetSlowDownDist = 5.0f;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's TaskPartner.cpp has 39 of their 39 values as literals too, and no name
-// is known for them, so they stay numbers (#4452).
+// is known for them, so they stay numbers (PC #4452).
 
 CTaskComplexPartner::CTaskComplexPartner(char *idString, CPed *pPartner, bool8 isLeader, float meetDist, bool8 fineTune,
                                          int32 numLoops, CVector targetPos)
@@ -437,7 +438,7 @@ CTaskComplexPartnerDeal::CTaskComplexPartnerDeal(char *idString, CPed *pPartner,
     // the two apart. The qualified CTaskComplexPartnerDeal::GetTaskType() would put libGTASA's GetTaskType copies
     // first in its object, which they aren't. cl 13 makes this call direct, which puts this class's GetTaskType copy
     // at TaskPartner.h's place, first in the object, where the original has it; the constant leaves it at the vtable
-    // anchor (U, #4269)
+    // anchor (U, PC #4269)
     m_taskType = GetTaskType();
     strcpy(m_animString, "gangs");
 }
@@ -506,7 +507,7 @@ CTaskComplexPartnerGreet::CTaskComplexPartnerGreet(char *idString, CPed *pPartne
     : CTaskComplexPartner(idString, pPartner, isLeader, meetDist, true, 1, targetPos)
 {
     m_subType = subType;
-    // The call, not the constant, as in CTaskComplexPartnerDeal's constructor (U, #4269)
+    // The call, not the constant, as in CTaskComplexPartnerDeal's constructor (U, PC #4269)
     m_taskType = GetTaskType();
     strcpy(m_animString, "gangs");
 }
@@ -628,7 +629,7 @@ CTaskComplexPartnerChat::CTaskComplexPartnerChat(char *idString, CPed *pPartner,
                                                  CVector targetPos)
     : CTaskComplexPartner(idString, pPartner, isLeader, meetDist, false, numLoops, targetPos)
 {
-    // The call, not the constant, as in CTaskComplexPartnerDeal's constructor (U, #4269)
+    // The call, not the constant, as in CTaskComplexPartnerDeal's constructor (U, PC #4269)
     m_taskType = GetTaskType();
     m_chatStarted = false;
     m_useAudio = useAudio;
@@ -868,7 +869,7 @@ CTaskComplexPartnerShove::CTaskComplexPartnerShove(char *idString, CPed *pPartne
     : CTaskComplexPartner(idString, pPartner, isLeader, meetDist, false, numLoops, targetPos)
 {
     m_numLoops = numLoops;
-    // The call, not the constant, as in CTaskComplexPartnerDeal's constructor (U, #4269)
+    // The call, not the constant, as in CTaskComplexPartnerDeal's constructor (U, PC #4269)
     m_taskType = GetTaskType();
 }
 

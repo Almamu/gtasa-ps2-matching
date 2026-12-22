@@ -7,7 +7,7 @@
 #include "../../../../deps/dx90bsdk/sdk/Include/d3dx9math.h"
 
 /* The numbers left in this file: D3DX matrices are 16-byte aligned, and 0.577350259 is 1 / sqrt(3), each component
-   of a unit vector along the diagonal (#4452) */
+   of a unit vector along the diagonal (PC #4452) */
 
 /* The file's RCS id, which the exe holds with these bytes */
 static const char rcsid[] = "@@@@(#)$Id: //RenderWare/dev/rwsdk/world/pipe/p2/d3d9/d3d9vertexshaderutils.c#1 $";

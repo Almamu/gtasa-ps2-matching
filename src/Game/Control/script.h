@@ -875,7 +875,7 @@ public:
     static char *CurrentMissionName();
 };
 
-// #4452: the copies' and ReadInt32FromScript's 4 and 2 are the values' sizes in bytes
+// PC #4452: the copies' and ReadInt32FromScript's 4 and 2 are the values' sizes in bytes
 // The PS2's copies are inline asm (#1068): every one alternates signed byte loads through the same two fixed registers,
 // t0 and t1, whatever the code around them holds (CollectParameters at 0x1F7838, ReadArrayInformation at 0x1F711C),
 // which Metrowerks' register allocator never does for a struct copy, memcpy or __memcpy (those give lbu into allocated

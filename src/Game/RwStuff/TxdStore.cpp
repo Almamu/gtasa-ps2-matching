@@ -3,7 +3,7 @@
 
 #include "../Core/KeyGen.h"
 #include "../Renderer/Streaming.h"
-// the original's file works out Camera.h's constants at startup (8556c0, #383)
+// the original's file works out Camera.h's constants at startup (8556c0, PC #383)
 #include "../Core/Camera.h"
 
 #define rwID_TXDPARENTPLUGIN 0x0253F2F5

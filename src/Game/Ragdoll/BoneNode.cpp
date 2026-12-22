@@ -7,7 +7,7 @@
 #include <rtslerp.h>
 #include <math.h>
 
-// The numbers left bare in this file (#4452) are Android's literals too: the angle conversions (180 / PI), the
+// The numbers left bare in this file (PC #4452) are Android's literals too: the angle conversions (180 / PI), the
 // 45 degrees over which Limit's range narrows, the 3 by 3 rotation matrix and the bones' limits in ms_boneInfos
 
 BoneNode_c::BoneNode_c()
@@ -294,7 +294,7 @@ void BoneNode_c::QuatToEuler(RtQuat *quat, RwV3d *euler)
     float matrix[3][3];
     float cx, sx;
     float cy, sy, yr;
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3489).
+    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3489).
     // xr and zr aren't in libGTASA's DWARF; Android scales atan2 in place (70 bytes differ: their
     // float stores)
     float xr, zr;

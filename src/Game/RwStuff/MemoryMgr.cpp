@@ -7,7 +7,7 @@
 #include "../Maths/Maths.h"
 #include <stdlib.h>
 #include <string.h>
-// the original's file works out Camera.h's constants at startup (855650, #383)
+// the original's file works out Camera.h's constants at startup (855650, PC #383)
 #include "../Core/Camera.h"
 #include "../Renderer/Streaming.h"
 #include "../Core/Game.h"
@@ -19,7 +19,7 @@
 // the largest block the small heap takes (Android's name, which its text marks as its own and not confirmed)
 #define SMALL_HEAP_MAX_ALLOC 2048
 
-// The number left bare in this file (#4452): the memory ids' stack's 16 levels, as Android and MemoryMgr.h have it
+// The number left bare in this file (PC #4452): the memory ids' stack's 16 levels, as Android and MemoryMgr.h have it
 
 static CMemoryHeap gMainHeap;
 static CMemoryHeap gSmallHeap;

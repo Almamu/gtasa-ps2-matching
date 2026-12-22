@@ -6,7 +6,7 @@
 
 /* The numbers left in this file: MXCSR's flush-to-zero bit (0x8000), the matrix free list's 15 entries a block and
    16-byte alignment, the depth buffer's 16 or 32 bits a pixel, a D3DMATRIX's row 3 (the position), the vertex
-   declaration cache's growth by 16 and a frustum's 6 planes (#4452) */
+   declaration cache's growth by 16 and a frustum's 6 planes (PC #4452) */
 
 /* The file's RCS id, which the exe holds with these bytes */
 static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/driver/d3d9/d3d9device.c#3 $";
@@ -573,7 +573,7 @@ D3D9System(RwInt32 request, void *out, void *inOut, RwInt32 in)
             RwUInt32 mxcsr;
 
             /* Flush to zero, in inline asm as in D3D9DeviceSystemStop: VC6 narrows any C or of 8000h to `or ah, 80h`,
-               so the original's dword `or eax, 8000h` can only be the assembler's (#993) */
+               so the original's dword `or eax, 8000h` can only be the assembler's (PC #993) */
             __asm
             {
                 stmxcsr mxcsr
@@ -930,7 +930,7 @@ D3D9DeviceSystemStop(void *out __RWUNUSED__, void *inOut __RWUNUSED__, RwInt32 i
     {
         RwUInt32 mxcsr;
 
-        /* Flush to zero off, in inline asm (#993). VC6 narrows every C and of this mask to a byte one: `and ah, 7Fh`
+        /* Flush to zero off, in inline asm (PC #993). VC6 narrows every C and of this mask to a byte one: `and ah, 7Fh`
            on a local between two __asm statements, written `&= ~0x8000` or `& 0xFFFF7FFF`, through a copy, on a
            parameter or on a global alike (and ch, 7Fh with the mask signed; a volatile local doesn't help), so the
            original's dword `and eax, 0FFFF7FFFh` is the assembler's, not the code generator's */
@@ -2868,7 +2868,7 @@ RwD3D9SetTransformWorld(const RwMatrix *matrix)
     return TRUE;
 }
 
-/* The cache test's result goes in a flag, tested once after the growing (#1915, VC6 blocks log): VC6 threads the
+/* The cache test's result goes in a flag, tested once after the growing (PC #1915, VC6 blocks log): VC6 threads the
    growing's path past that test straight into the copy (`retarget known`), so the compare's block, laid out after the
    growing, falls into the copy, with `return TRUE` last, as in the original. `else if (_rwD3D9LightsEqual(...)) return
    TRUE;` leaves a jump between the compare and the copy, so the layout `pull`s the copy up after the growing and the

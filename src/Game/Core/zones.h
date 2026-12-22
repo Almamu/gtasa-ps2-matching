@@ -48,7 +48,8 @@ enum
 class CZoneInfo
 {
 public:
-    // #4452: the 10 is PedType.h's NUM_GANGS, which this header doesn't include; the bit-field widths are the layout's
+    // PC #4452: the 10 is PedType.h's NUM_GANGS, which this header doesn't include; the bit-field widths are the
+    // layout's
     UInt8 aGangStrengths[10];
     UInt8 DealerStrength;
     UInt8 RadarRed;

@@ -49,7 +49,7 @@ static RwCamera *CameraUpdateZShiftScale(RwCamera *camera)
     zOutInf = RwIm2DGetNearScreenZ();
     zOutSup = RwIm2DGetFarScreenZ();
 
-    /* libGTASA's rows have both planes loaded in each arm and the divisors bracketed (#459) */
+    /* libGTASA's rows have both planes loaded in each arm and the divisors bracketed (PC #459) */
     switch (camera->projectionType)
     {
         case rwPARALLEL:
@@ -99,7 +99,7 @@ static RwCamera *CameraUpdateZShiftScale(RwCamera *camera)
    The corners and planes through locals and the far corner through a pointer give the original's size and loop.
    The rank measurements behind the earlier probes (rwcom, rwsdk3, rwsched, rwnum, rwop, rw6a, rw3b) are in git
    history. Compiled in the matching build too (see the declarations above).
-   The corners' and planes' indices (#4452): frustumCorners 0-3 are the near plane's corners and 4-7 the far plane's,
+   The corners' and planes' indices (PC #4452): frustumCorners 0-3 are the near plane's corners and 4-7 the far plane's,
    in the same order (0 +right +up, 1 -right +up, 2 -right -up, 3 +right -up, by the view window's signs), so far
    corner i + rwCAMERANUMFRUSTUMPLANECORNERS is behind near corner i; the corners stay bare subscripts, as the order
    here names them. frustumPlanes are bacamera.h's rwCAMERAFRUSTUM* (far, near, then the sides through the corners:
@@ -145,7 +145,7 @@ void CameraBuildPerspClipPlanes(RwCamera *camera)
         RwV3dSub(&vTmp, &frustumVerts[i], &vCOP);
         RwV3dAdd(&frustumVerts[i], &vCOP, &cameraLTM->pos);
         /* Accepted as the original's: RW, libGTASA's RenderWare build isn't PC's SDK objects
-           (maintainer, 2026-11-20, #3296; was FAKEMATCH #2486).
+           (maintainer, 2026-11-20, PC #3296; was FAKEMATCH PC #2486).
            The near plane through the SDK's getter and the far one read directly. The getter's
            bracket is one more VC6 float temporary, which the corners' operand order needs (camera->nearPlane: 9
            instructions off); nothing in the bytes or libGTASA's rows says which the original wrote. (batch3) The mirror,
@@ -202,7 +202,7 @@ void CameraBuildPerspClipPlanes(RwCamera *camera)
 
 /* Not in the SDK's object, which has it inlined into CameraSync, as cl now does (early=101 at /d2inlS100).
  * The text fits libGTASA's line table for its copy (inlined into CameraSync too, bacamera.cpp 368-451; r4f, 2026-11-25,
- * #2291): each RwV3dScale/RwV3dIncrementScaled call is one row at column 5, so a macro (the SDK's: its DWARF has no
+ * PC #2291): each RwV3dScale/RwV3dIncrementScaled call is one row at column 5, so a macro (the SDK's: its DWARF has no
  * temporaries for one), and pos.z is `-` at 447:9 with the macro at 447:10, -RwV3dDotProduct on a continuation line.
  * The y half's columns place characters: `scale = -(camera->recipViewWindow.y) * 0.5f` has y at 429:39 and `*` at
  * 429:42; the next scale line has `+` at 432:33, `*` at 432:45 and viewOffset's y at 432:67, so four characters
@@ -350,7 +350,7 @@ void CameraBuildParallelClipPlanes(RwCamera *camera)
 }
 
 /* Written as CameraBuildPerspViewMatrix, whose layout libGTASA shows for this one too (bacamera.cpp 608-691, inlined
- * into CameraSync; r4f, 2026-11-25, #2291): the SDK's RwV3dScale/RwV3dIncrementScaled (one row each at column 5),
+ * into CameraSync; r4f, 2026-11-25, PC #2291): the SDK's RwV3dScale/RwV3dIncrementScaled (one row each at column 5),
  * -RwV3dDotProduct for pos.z (687:9, 687:10), y at 669:39 and `*` at 669:42, the second scale line's `*` at 672:22 with
  * viewOffset's y at 672:44, and the pos lines' `-` at 665:29 and 679:29 with `+` at 666:20 and 680:20 ahead of the
  * macro at 666:23 and 680:23 (`scale + (RwV3dDotProduct(...))`). The first half's scale lines are hoisted out of their

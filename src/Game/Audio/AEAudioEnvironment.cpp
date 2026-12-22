@@ -8,7 +8,7 @@
 #include "../Peds/PlayerPed.h"
 #include "../Maths/Vector.h"
 #include "../Renderer/weather.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (84c1b0-84c250, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (84c1b0-84c250, PC #383)
 #include "../Vehicles/handlingMgr.h"
 #pragma inline_depth(8)  // the PS2 inlines CVector's constructor inside the headers' inlines too
 
@@ -25,7 +25,7 @@ static float AE_BOOM_MIKE_LENGTH = 0.5f;
 static float AE_MIN_MIKE_DIST_TO_PLAYER = 0.5f;
 static float AE_1ST_PERSON_PULLBACK_DIST = 2.0f;
 
-// The numbers left bare in this file (#4452) are Android's literals too: the doppler's 1000.0 turns its distance a
+// The numbers left bare in this file (PC #4452) are Android's literals too: the doppler's 1000.0 turns its distance a
 // millisecond into metres a second; gAudioFreeSpacePathLoss's dB values (and its size, AE_PATH_LOSS_MAX_DISTANCE times
 // AE_PATH_LOSS_STEPS_PER_METRE); gAudioZoneToReverbEnvironmentMap's depths by zone (-12, -20, -30 and -100 for none),
 // which GetReverbEnvironmentAndDepth also gives under water (-12) and outside any zone on the main map (-100). Named

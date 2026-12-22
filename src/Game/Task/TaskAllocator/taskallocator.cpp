@@ -1,8 +1,9 @@
 // PS2: the file inlines deeper than the default (inline_depth 8 matches the most of its functions)
 #pragma inline_depth(8)
 #pragma auto_inline on
-// FAKEMATCH (#4979): AEUserRadioTrackManager.h is read here only for its IL: with Timer.h after tag.h in the one
-// precompiled header (#4885) this unit's callers of CTimer's inlines would otherwise wait on them to the end of the unit
+// FAKEMATCH (PC #4979): AEUserRadioTrackManager.h is read here only for its IL: with Timer.h after tag.h in the one
+// precompiled header (PC #4885) this unit's callers of CTimer's inlines would otherwise wait on them to the end of the
+// unit
 #include "../../Audio/AEUserRadioTrackManager.h"
 #include "../TaskBasic.h"
 #include <stdio.h>
@@ -271,7 +272,7 @@ void CTaskAllocatorPlayerCommandAttack::AllocateTasks(CPedGroupIntelligence *pGr
             CTaskComplexKillPedOnFoot *pNewTask = new CTaskComplexKillPedOnFoot(pTargetPed, -1, 0, 0, 0, 2);
             SequenceTask.AddTask(pNewTask);
 
-            // #4452: a stand still that never runs out (script.h's SCRIPT_STAND_STILL_FOREVER, which isn't included
+            // PC #4452: a stand still that never runs out (script.h's SCRIPT_STAND_STILL_FOREVER, which isn't included
             // here) and its blend delta, as Android has them
             CTaskSimpleStandStill *pNewWaitTask = new CTaskSimpleStandStill(999999, true, false, 8.0f);
             SequenceTask.AddTask(pNewWaitTask);

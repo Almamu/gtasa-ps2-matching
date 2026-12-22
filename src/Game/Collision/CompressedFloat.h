@@ -77,7 +77,7 @@ inline CompressedFloat CompressNormalFloat(const float f)
 }
 
 // The parentheses (this header's style) give CCollision::SphereCastVersusVsPoly and CGlass::CarWindscreenShatters
-// the original's scheduling through CColTrianglePlane::GetNormal (#2213, #2214)
+// the original's scheduling through CColTrianglePlane::GetNormal (PC #2213, PC #2214)
 inline float DecompressNormalFloat(const CompressedFloat i)
 {
     // a multiplication by the reciprocal on the PS2 (CAnimBlendSequence::Uncompress, 10bcf0: 1/4096)

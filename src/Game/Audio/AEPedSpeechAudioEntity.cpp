@@ -1,6 +1,6 @@
 // the PS2's file inlines the functions it has already defined; those it calls instead have auto_inline off
 #pragma auto_inline on
-// PedGroup.h first: its header bodies ahead of the rest free a function waiting for a precompiled inline (#3750)
+// PedGroup.h first: its header bodies ahead of the rest free a function waiting for a precompiled inline (PC #3750)
 #include "../Peds/PedGroup.h"
 #include "../Peds/Ped.h"
 #include <string.h>
@@ -44,7 +44,7 @@
 #include "AEPedSpeechAudioEntityData.inl"
 
 
-// The numbers left bare in this file (#4452) are Android's literals too, with no name known: random ranges (the
+// The numbers left bare in this file (PC #4452) are Android's literals too, with no name known: random ranges (the
 // conversation types 1-10, of which 1-4 have three exchanges, 5-8 two and 9-10 one; the first next-play times, 3 to
 // 7 s), the busy tests (every 64th frame for chat, more than 15 models requested), the moods' wanted level and the
 // 3 minutes after a mission pass, the talking face's 2800 ms, 255 as a lookup's "no sound" and the pedless entity's
@@ -111,9 +111,9 @@ float STOMACH_RUMBLE_VOLUME_OFFSET = -6.0f;  // real name unknown
 float PAIN_CJ_DROWNING_VOLUME_OFFSET = 3.0f;  // real name unknown
 float BREATHING_VOLUME_OFFSET = -12.0f;  // real name unknown
 
-// The probability and event tests are two ifs, as libGTASA's rows have them (#2598): r15c merges the two returns' tests
-// onto the first if's line, so line 235's event compare (`cmp r6, #0x34`) sits at the condition's start, column 6,
-// as two ifs put it; Android's one || puts it on the || (column 59 in its text). The || would also lose the match:
+// The probability and event tests are two ifs, as libGTASA's rows have them (PC #2598): r15c merges the two returns'
+// tests onto the first if's line, so line 235's event compare (`cmp r6, #0x34`) sits at the condition's start, column
+// 6, as two ifs put it; Android's one || puts it on the || (column 59 in its text). The || would also lose the match:
 // its return's block is laid out last, just before the exit, and as it falls into the exit outside ebx's region, the
 // save placement pulls ebx's restore into the exit and its save up to the entry (ebp follows). As two ifs, the last
 // block before the exit is a return inside the region, and ebx, ebp and edi are all saved after the first three
@@ -1492,7 +1492,7 @@ Bool8 CAEPedSpeechAudioEntity::RequestPedConversation(CPed *pPed1, CPed *pPed2)
     if (!pPed1 || !pPed2)
         return false;
 
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2335).
+    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2335).
     // a reference to pPed1's speech entity makes cl call its GetAllocatedVoice before pPed2's, as
     // the original does (written straight into the ==, either side round, cl calls pPed2's first). A pointer local
     // declared after one to pPed2's also matches; both declared pPed1's first, or one at the top of the function, don't.

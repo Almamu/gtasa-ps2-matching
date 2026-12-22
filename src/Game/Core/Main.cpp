@@ -106,9 +106,9 @@ class CWorldPeds { public: };
 #define LOAD_FADE_IN_TIME 3.0f  // real name unknown
 // Idle: the least time (ms) between two frames
 #define MIN_FRAME_TIME 14  // real name unknown
-// The numbers left bare here (#4452) are Android's literals too: PI / 360.0f takes half the field of view in radians,
-// 1.0f / 16777216.0f is the 24-bit z buffer's unit, the 255s are full alpha and white fog, the horizon band is 4.0f
-// wide, the shadows' 0.25f, the motion blur's 150, version 78 and the buffers' sizes
+// The numbers left bare here (PC #4452) are Android's literals too: PI / 360.0f takes half the field of view in
+// radians, 1.0f / 16777216.0f is the 24-bit z buffer's unit, the 255s are full alpha and white fog, the horizon band is
+// 4.0f wide, the shadows' 0.25f, the motion blur's 150, version 78 and the buffers' sizes
 
 // Android's order (Main.cpp:112-125); under the precompiled header cl writes them last defined first, which is where
 // the original has them (b72c28-b72c88)
@@ -135,8 +135,8 @@ uint8 MainUnusedData[2] = {1, 1};
 bool DoRWStuffStartOfFrame_Horizon(Int16 TopRed, Int16 TopGreen, Int16 TopBlue, Int16 BottomRed, Int16 BottomGreen,
                                    Int16 BottomBlue, Int16 alpha);
 
-// PC-only stubs with no name or use in any source (was FAKEMATCH #2912; closed as unimprovable, maintainer 2026-11-19)
-// EmptyMainFunction2 and EmptyMainFunction3 are written as free functions with
+// PC-only stubs with no name or use in any source (was FAKEMATCH PC #2912; closed as unimprovable, maintainer
+// 2026-11-19) EmptyMainFunction2 and EmptyMainFunction3 are written as free functions with
 // invented names:
 // nothing in the exe refers to any of them, so their class, names and parameters are unknown, and only their addresses
 // put them here. The first, 53d480, is Draw.h's CDraw::InitialiseFog (called from somewhere in Main.cpp)
@@ -468,13 +468,13 @@ bool DoRWStuffStartOfFrame(Int16 TopRed, Int16 TopGreen, Int16 TopBlue, Int16 Bo
 
 // ViewWindow's product is bracketed whole: without, cl loads the aspect ratio ahead of the fld and pushes it before the
 // fptan (7 bytes). With it, Android's and the DWARF's form (the tangent in ViewWindow's initialiser, inlined at 1169)
-// matches: cl folds the one-use float into CameraSize's argument past CalculateAspectRatio (fm-b5, #2808). libGTASA has
-// one column on the line (1169:51, the multiply), which a bracket shifts like any other character
+// matches: cl folds the one-use float into CameraSize's argument past CalculateAspectRatio (fm-b5, PC #2808). libGTASA
+// has one column on the line (1169:51, the multiply), which a bracket shifts like any other character
 bool DoRWStuffStartOfFrame_Horizon(Int16 TopRed, Int16 TopGreen, Int16 TopBlue, Int16 BottomRed, Int16 BottomGreen,
                                    Int16 BottomBlue, Int16 alpha)
 {
     // Accepted as the original's: UB, a bracket libGTASA's columns can't see
-    // (maintainer, 2026-11-20, #3296; was FAKEMATCH #2808).
+    // (maintainer, 2026-11-20, PC #3296; was FAKEMATCH PC #2808).
     // The whole-product bracket. libGTASA's one column on 1169 is the multiply at 51; with the
     // original's tab, Android's unbracketed text puts it at 49 and this bracket at 50, so nothing backs it. Without it
     // (or with `(CDraw::GetFOV()) *`, which would put the multiply at 51) it's 7 bytes off at +18
@@ -1075,7 +1075,7 @@ void Render2dStuffAfterFade()
 }
 
 // libGTASA's DWARF declares MultiPlayerMapDatFiles (4739, no location), as Android's text does. With no parameters
-// its DIE's place can't tell a removed static from a local (#3549). This exe has no table of map .dat names that an
+// its DIE's place can't tell a removed static from a local (PC #3549). This exe has no table of map .dat names that an
 // initialised static would leave (an uninitialised one cl drops too), so it's written as Android's unused local
 void InitialiseGame()
 {

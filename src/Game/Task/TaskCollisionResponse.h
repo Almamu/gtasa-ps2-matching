@@ -316,7 +316,7 @@ private:
     int8 m_iMoveState;
     uint8 m_bGoingForDoor : 1;
     uint8 m_bNewVehicle : 1;
-    int8 m_iDirectionGoingRoundCar : 4;  // #4452: a direction's 4 bits each, as Android has them
+    int8 m_iDirectionGoingRoundCar : 4;  // PC #4452: a direction's 4 bits each, as Android has them
     int8 m_iForceThisDirectionRoundCar : 4;
     CVector m_vTargetPos;
     CVehicle *m_pVehicle;

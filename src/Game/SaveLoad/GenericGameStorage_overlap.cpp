@@ -1,4 +1,4 @@
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (850620-8506c0, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (850620-8506c0, PC #383)
 #include "../Core/Camera.h"
 #include <new>
 #include "../Audio/AERadioTrackManager.h"
@@ -357,7 +357,7 @@ bool CGenericGameStorage::GenericLoad(bool &bWrongVersion)
     return true;
 }
 
-// The numbers left bare in this file (#4452) are Android's literals too: ReportError's and GetCurrentVersionNumber's
+// The numbers left bare in this file (PC #4452) are Android's literals too: ReportError's and GetCurrentVersionNumber's
 // text buffers (40, 100), the test that a block read is a whole number of 4 bytes (Android's align4bytes) and
 // MakeValidSaveName's room for ".b" and its NUL (MAX_PATH - 3)
 void CGenericGameStorage::ReportError(eBlocks block, eSaveLoadError error)

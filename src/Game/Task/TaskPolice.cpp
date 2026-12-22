@@ -44,9 +44,9 @@
 // vtables name) for speed: those match -O4,p, the file's code -O4
 #pragma optimize_for_size on
 
-// The numbers left bare in this file (#4452) are Android's literals too: the 4.0f and 8.0f blend deltas (tuning, as in
-// every task), the arrest speech's 0.6 s, the handling's top speed scaled by 60 into a drive speed, an even chance as
-// `& 3) < 2`, the move test's 50.0f scale and the tuning floats
+// The numbers left bare in this file (PC #4452) are Android's literals too: the 4.0f and 8.0f blend deltas (tuning, as
+// in every task), the arrest speech's 0.6 s, the handling's top speed scaled by 60 into a drive speed, an even chance
+// as `& 3) < 2`, the move test's 50.0f scale and the tuning floats
 
 CTaskSimpleArrestPed::CTaskSimpleArrestPed(CPed *pArrestedPed)
     : CTaskSimple(),
@@ -394,7 +394,7 @@ CTask *CTaskComplexArrestPed::CreateFirstSubTask(CPed *pPed)
 CTask *CTaskComplexArrestPed::CreateSubTask(int iSubTaskType, CPed *pPed)
 {
     // libGTASA has one return (its epilogue on 629's return row) and pSubTask (573), NULL from the switch's line.
-    // The FINISHED and default arms are #3418's form (class U): an r15c splice of Android's text with them gives
+    // The FINISHED and default arms are PC #3418's form (class U): an r15c splice of Android's text with them gives
     // libGTASA's code, location lists and scopes, and their stores have no row; cl needs both
     CTask *pSubTask = NULL;
     switch (iSubTaskType)
@@ -1964,8 +1964,8 @@ CTask *CTaskComplexCopInCar::ControlSubTask(CPed *pPed)
     return pSubTask;
 }
 
-// At libGTASA's place (TaskPolice.cpp:2910, after ControlSubTask). At the top of the file (#4113's place) it waited for
-// a later pass and came out after the Clone copies; here it comes out right after MakeAbortable, as at 68c9e0.
+// At libGTASA's place (TaskPolice.cpp:2910, after ControlSubTask). At the top of the file (PC #4113's place) it waited
+// for a later pass and came out after the Clone copies; here it comes out right after MakeAbortable, as at 68c9e0.
 CTask *CTaskComplexCopInCar::CreateSubTask(const int iSubTaskType, CPed *pPed) const
 {
     switch (iSubTaskType)

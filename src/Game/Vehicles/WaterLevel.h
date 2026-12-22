@@ -66,7 +66,7 @@ public:
         m_BigWaves = Big;
         m_SmallWaves = Small;
         // no casts: libGTASA's WaterLevel.h:112/113 (:20/:22/:28) are this text's columns exactly. The flows are kept
-        // in 64ths, so the 64.0f stays written out (#4452)
+        // in 64ths, so the 64.0f stays written out (PC #4452)
         m_FlowX = FlowX * 64.0f;
         m_FlowY = FlowY * 64.0f;
     }
@@ -269,7 +269,7 @@ public:
     };
     static CWaterLevel::waterFog ms_WaterFog;
     static void WaterLevelInitialise();
-    // libGTASA's DWARF declares this (WaterLevel.h:285); no libGTASA unit defines it: a payment (#3499)
+    // libGTASA's DWARF declares this (WaterLevel.h:285); no libGTASA unit defines it: a payment (PC #3499)
     static void FixBadVertexSeams();
     static void FixVertexOnToLine(CWaterVertex *pVertex, CWaterVertex *pLineVertex1, CWaterVertex *pLineVertex2,
                                   float *pTotalChange);

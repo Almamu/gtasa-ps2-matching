@@ -29,7 +29,7 @@
 #include <sys/types.h>
 #include <eestruct.h>
 #include "../Core/General.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (854750-8547f0, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (854750-8547f0, PC #383)
 #include "../Vehicles/handlingMgr.h"
 #include "zonecull.h"
 #include "../Animation/CutsceneMgr.h"
@@ -214,7 +214,7 @@ static float gfFogRadius = 0.0f;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's PostEffects.cpp has 64 of their 64 values as literals too, and no name
-// is known for them, so they stay numbers (#4452).
+// is known for them, so they stay numbers (PC #4452).
 // Its ints are Android's literals too: the members' starting strengths, alphas, hours and offsets (named where they're
 // defined), colour channels with full alpha and the colour lifts clamped to 255 (night and infrared vision's 64 grey,
 // the water's 184, the night vision's 8 a pass), the heat haze types' settings, the grain's reseed every 100 pixels,

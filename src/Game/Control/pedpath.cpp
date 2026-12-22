@@ -7,17 +7,17 @@
 #include "../Maths/Maths.h"
 #include "../Maths/Vector.h"
 #include "../ModelInfo/ModelInfo.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (84a0a0-84a140, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (84a0a0-84a140, PC #383)
 #include "../Vehicles/handlingMgr.h"
 
-// The numbers left bare in this file (#4452) are Android's literals too: the grid's neighbours a row away (- 1 and + 1).
-// Named since: the diagonal neighbours, a row and a column away, as PEDPATH_GRID_SIZE - 1 and + 1 (pedpath.h)
+// The numbers left bare in this file (PC #4452) are Android's literals too: the grid's neighbours a row away (- 1 and +
+// 1). Named since: the diagonal neighbours, a row and a column away, as PEDPATH_GRID_SIZE - 1 and + 1 (pedpath.h)
 
-// PC-only stub with no name or use in any source (was FAKEMATCH #2902; closed as unimprovable, maintainer 2026-11-19).
-// It's written as a free function with an invented name: nothing in the exe refers to it, so its class, name and
-// parameters are unknown. Its address (452f90) is between pathfind.cpp's run and this file's; it's this file's first
-// definition because cl emits it in place here, where in pathfind.cpp the original would have had to hold it behind
-// LoadPathFindData(int), the end of that unit's deepest chain (#3750).
+// PC-only stub with no name or use in any source (was FAKEMATCH PC #2902; closed as unimprovable, maintainer
+// 2026-11-19). It's written as a free function with an invented name: nothing in the exe refers to it, so its class,
+// name and parameters are unknown. Its address (452f90) is between pathfind.cpp's run and this file's; it's this file's
+// first definition because cl emits it in place here, where in pathfind.cpp the original would have had to hold it
+// behind LoadPathFindData(int), the end of that unit's deepest chain (PC #3750).
 void EmptyPedPathFunction() // real name unknown: an empty function nothing calls (was sub_452F90)
 {
 }
@@ -260,7 +260,7 @@ UInt8 CPedPath::CalcPedRoute(UInt8 Flag, CVector StartCoors, CVector TargetCoors
     nRight = MIN((Int32)SECTOR_FROM_COORD(BottomRightPoint.x), NUM_SECTORS_X - 1);
     nBottom = MIN((Int32)SECTOR_FROM_COORD(BottomRightPoint.y), NUM_SECTORS_Y - 1);
 
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2181).
+    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2181).
     // `while` loops here and for aDistList below, where Android has `for`s: C2 takes a `for` with an
     // increment for an irreducible loop, so code after it gets 5x the flow ahead of it, and the eight calls' blocks go
     // from 1.46 (weighted 74) to 22 (56). Android's line table says the original has Android's three `for`s (each
@@ -348,7 +348,7 @@ UInt8 CPedPath::CalcPedRoute(UInt8 Flag, CVector StartCoors, CVector TargetCoors
     {
         pCurrentNode = pStartNode;
         *pNumNodesGiven = 0;
-        // Accepted as the original's: class U, maintainer 2026-11-20 on #3296 (was FAKEMATCH #2182).
+        // Accepted as the original's: class U, maintainer 2026-11-20 on PC #3296 (was FAKEMATCH PC #2182).
         // A store nothing reads, to Android's unused NodeCoors. The original adds the two
         // z coordinates as Target + Start, which needs StartCoors.z referred to by name somewhere in the function
         NodeCoors.z = StartCoors.z;

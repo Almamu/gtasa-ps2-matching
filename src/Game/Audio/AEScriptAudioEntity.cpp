@@ -23,7 +23,7 @@
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's AEScriptAudioEntity.cpp has 48 of their 49 values as literals too, and
-// no name is known for them, so they stay numbers (#4452).
+// no name is known for them, so they stay numbers (PC #4452).
 
 #define AE_MINI_GAME_SOUND_STEP(step) (step)
 
@@ -111,7 +111,7 @@ void CAEScriptAudioEntity::Reset()
 
 void CAEScriptAudioEntity::PreloadMissionAudio(UInt8 Slot, tAudioEvent ScriptSlotAudioEvent)
 {
-    // A range check where Android tests Slot >= 4 alone (#646): the Slot < 0 half folds away (Slot is unsigned), but
+    // A range check where Android tests Slot >= 4 alone (PC #646): the Slot < 0 half folds away (Slot is unsigned), but
     // the test's second level lowers the logging compiler's guess of how often the code below runs, and
     // IsMissionAudioSampleFinished's call scores weighted=84 against inlT=74 and stays a call, as in the original
     // (67 without it, which inlines)

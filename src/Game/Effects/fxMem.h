@@ -18,7 +18,8 @@ public:
     ~FxMemoryPool_c();
     bool8 Init();
     void Exit();
-    // s_native, where Android has int32: the effects' operator news give it a size_t, a 64-bit one in the port (#4471)
+    // s_native, where Android has int32: the effects' operator news give it a size_t, a 64-bit one in the port
+    // (PC #4471)
     uint8 *GetMem(s_native numBytes, int32 alignment);
     void Optimise();
     void Reset();

@@ -75,7 +75,7 @@ extern bool gPlayerPedVisible;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's script4.cpp has 5 of their 5 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 // Its ints left are Android's literals too: the local text buffers' sizes, LOAD_SPRITE's 15-character file names and
 // the txd path's 11 characters ("models\\txd\\"), CREATE_RANDOM_CHAR's 5 tries and a car park car's cruise speed of
 // 9, a pickup blip's scale of 3 (as script2.cpp's ADD_BLIP_FOR_* commands), and the two commented in place.
@@ -2012,7 +2012,7 @@ Int8 CRunningScript::ProcessCommands900To999(Int32 CurrCommand)
         CTheScripts::bAddNextMessageToPreviousBriefs = TRUE;
         return 0;
     case COMMAND_CLEAR_HELP:
-        // ME (#3296): libGTASA's pHelpText is mobile's help-widget hook here (strap3 and heist9, Android's text); PC
+        // ME (PC #3296): libGTASA's pHelpText is mobile's help-widget hook here (strap3 and heist9, Android's text); PC
         // clears the help message at once (rvn2, 2026-11-21)
         CHud::SetHelpMessage(NULL, true, false, false);
         return 0;

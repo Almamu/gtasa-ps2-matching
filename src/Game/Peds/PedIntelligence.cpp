@@ -6,7 +6,8 @@
 // (Ped.h's, 5fe9c0), EventHandler.h's (5fe9e0/f0), Task.h's GetParent (TaskBasic.h's, 5fea00), TaskSecondary.h's
 // GetControlType (5fea10) and TaskGoTo.h's GetMoveState (5fea20), and only then PedIntelligence.h's bodies (5fea30 on).
 // TaskGoTo.h comes right after TaskSecondary.h since CPedStuckChecker's constructor (5ff980) is defined in this file
-// (#4335): with the constructor still in PedIntelligence.h, the line couldn't move up without moving the later copies.
+// (PC #4335): with the constructor still in PedIntelligence.h, the line couldn't move up without moving the later
+// copies.
 #include "../Task/TaskTimer.h"
 #include "../Renderer/2DEffect.h"
 #include "Ped.h"
@@ -73,13 +74,13 @@
 // of their first touch, which is the same order by these definitions or by PedIntelligence.h's inlines
 // (GetDecisionMakerTypes m_pPedDecisionTypes, then the constructor m_bIsActive, ScriptReferenceIndex and m_types).
 // Android defines the two with no initialiser: class K, a zero initialiser the original's .bss layout requires
-// (maintainer, 2026-11-20 on #3296)
+// (maintainer, 2026-11-20 on PC #3296)
 float CPedAcquaintanceScanner::ms_fThresholdDotProduct = 0.0f;
 uint32 CEventScanner::m_sDeadPedWalkingTimer = 0;
 CDecisionMakerTypes *CDecisionMakerTypes::m_pPedDecisionTypes;
 
 // Android's strcasecmp calls, by the CRT's own name: General.h's strcasecmp is the old name, which only the
-// original's files before AnimManager.cpp, its first direct reference, call (#3752)
+// original's files before AnimManager.cpp, its first direct reference, call (PC #3752)
 
 // The file's .rdata (86c8a8-86c948), after the headers' constants: the scanners' constants in the exe's order, which is
 // libGTASA's (its .rodata and DIE order) and Android's PedIntelligence.cpp:57-76 and 1014-1019. The original defined
@@ -133,7 +134,7 @@ float STEALTH_KILL_RANGE = 2.5f;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's PedIntelligence.cpp has 54 of their 55 values as literals too, and no
-// name is known for them, so they stay numbers (#4452).
+// name is known for them, so they stay numbers (PC #4452).
 // Named since: the sector conversions (World.h's WORLD_TO_SECTOR), the speeds per second and the stuck test's one
 // second (Timer.h's TIMER_STEPS_PER_SECOND), the stuck test's no-ground heights and the near entities' arrays
 // (PedIntelligence.h).
@@ -1235,7 +1236,7 @@ int CPedAcquaintanceScanner::ScanAcquaintanceTypes(const CPed &ped, const int iA
 }
 
 // (asm3, 2026-11-15) Matches with the BadlyLit arm in two do-while(0) loops (the estimator's x10 each: 0.021 -> 2.1),
-// tagged FAKEMATCH #2672; one loop (0.21) still calls the constructor.
+// tagged FAKEMATCH PC #2672; one loop (0.21) still calls the constructor.
 // (inl606, 2026-11-15) The two verdicts in numbers (logging cl, `site freq=`): CloneEditable's site has f = 0.5 and
 // early 99 = cost 108 - 1 - 8 (four copied values, 2 each), weighted 113; this one f = 1/48 and early 50 = 108 - 1 - 17
 // (this and the temporary's address and the -1, 5 each; pPed 2) - 40, the 40 being C2's constant-argument bonus
@@ -1254,7 +1255,7 @@ int CPedAcquaintanceScanner::ScanAcquaintanceTypes(const CPed &ped, const int iA
 // (inlflag, 2026-11-15) That flag is set only on a compiler-generated dynamic initialiser (`$E<n>`) of a global cl is
 // turning into static data (C2 107b863e), never on an ordinary function, so nothing in this function can set it, and
 // it can't cause the split. Symptom 2026-11-15-0253.
-// (gz1, 2026-11-15) Z1a (#2531's __forceinline) doesn't carry over: CloneEditable (5ff2e0, matching) calls this
+// (gz1, 2026-11-15) Z1a (PC #2531's __forceinline) doesn't carry over: CloneEditable (5ff2e0, matching) calls this
 // constructor out of line in the original, and with it __forceinline cl expands it there too (124 bytes), whether it's
 // defined in the class, in this file ahead of AddAcquaintanceEvent or after it. With it __forceinline as an experiment,
 // the 18 bytes of push placement go with `default: bAdded = false; break;` (0 masked; the store gives the out-of-range
@@ -1267,11 +1268,11 @@ int CPedAcquaintanceScanner::ScanAcquaintanceTypes(const CPed &ped, const int iA
 // for c = 50, as logged. Inlining needs under 74: f over 0.229 with c = 50, more than any block under a test in a
 // switch's case gets (1/2 * 1/2 * 1/2 at most, with two targets), or c of 9 or less at 0.021.
 // (free1, 2026-11-13) Read only. With ch14's numbers (frequency 0.047 at BadlyLit's site, early 50 for any form of its
-// constructor, and a weight that only falls as a site gets hotter, #2258), cl's scoring can't inline this constructor
-// here, so the original's site was either written out by hand or the constructor skipped the scoring (__forceinline;
-// the experiment below leaves 18 bytes, the pushes' place). The 18 bytes are the next thing to read, with it in place.
-// Draft, but outside #ifdef NONMATCHING: the matching build has to compile it for CEventAcquaintancePedLike's inline
-// copies (5ff0d0-5ff170), which only it uses. Its own asm stays linked.
+// constructor, and a weight that only falls as a site gets hotter, PC #2258), cl's scoring can't inline this
+// constructor here, so the original's site was either written out by hand or the constructor skipped the scoring
+// (__forceinline; the experiment below leaves 18 bytes, the pushes' place). The 18 bytes are the next thing to read,
+// with it in place. Draft, but outside #ifdef NONMATCHING: the matching build has to compile it for
+// CEventAcquaintancePedLike's inline copies (5ff0d0-5ff170), which only it uses. Its own asm stays linked.
 // The original inlines CEventAcquaintancePedHateBadlyLit's constructor, which cl calls (the logging compiler gives it
 // early=50, weighted=385 against inlT=74). With it __forceinline'd as an experiment, all that's left is 18 bytes: cl
 // pushes esi and edi after the switch's range test, giving the out-of-range case an epilogue of its own, where the
@@ -1351,7 +1352,7 @@ bool CPedAcquaintanceScanner::AddAcquaintanceEvent(const CPed &ped, const int iA
         }
         else if (fLightLevel < 0.0f)
         {
-            // FAKEMATCH (#2672): two run-once loops (x10 each) lift C2's inliner frequency of the site from 0.021
+            // FAKEMATCH (PC #2672): two run-once loops (x10 each) lift C2's inliner frequency of the site from 0.021
             // past the 0.229 that inlines BadlyLit's constructor, as the original does; one loop (0.21) still calls it
             do
             {
@@ -2154,7 +2155,7 @@ int CDecisionMakerTypesFileLoader::LoadDecisionMaker(const char *pFileName, cons
 // PC's tests the file for being positive, and returns early when it isn't
 bool CDecisionMakerTypesFileLoader::LoadDecisionMaker(const char *pFileName, CDecisionMaker &decisionMaker)
 {
-    // FAKEMATCH (#4255): no source says which code called ClearDecisions. PC has its copy (5fec80) at its place
+    // FAKEMATCH (PC #4255): no source says which code called ClearDecisions. PC has its copy (5fec80) at its place
     // among PedIntelligence.obj's, so this unit referred to it; an empty inline's call leaves no code
     decisionMaker.ClearDecisions();
     char line[512];

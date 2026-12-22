@@ -54,8 +54,9 @@ CVector CCarEnterExit::ms_vecPedBedRAnimOffset;
 CVector CCarEnterExit::ms_vecPedDeskAnimOffset;
 CVector CCarEnterExit::ms_vecPedChairAnimOffset;
 
-// The numbers left bare in this file (#4452) are Android's literals too: the angle tolerances as fractions of PI, the
-// quick drag-out's animation offset (its first key frame's, written out), the 600 ms line-up blend and the tuning floats
+// The numbers left bare in this file (PC #4452) are Android's literals too: the angle tolerances as fractions of PI,
+// the quick drag-out's animation offset (its first key frame's, written out), the 600 ms line-up blend and the tuning
+// floats
 
 // The door flags are CVehicle's m_nGettingInFlags/m_nGettingOutFlags bits, one per door: LF 1, LR 2, RF 4, RR 8. With
 // bSettingFlags, a bike's or tandem-seated vehicle's seat takes both its sides' bits (front 5, rear 10).
@@ -477,8 +478,8 @@ bool CCarEnterExit::IsCarQuickJackPossible(const CVehicle &vehicle, const int iD
     if (iDoor == CAR_DOOR_LF && vehicle.GetBaseVehicleType() == VEHICLE_TYPE_CAR &&
         // the door tests take iDoor on the PS2 (0x441670)
         !vehicle.IsDoorMissing(iDoor) && vehicle.IsDoorClosed(iDoor) && vehicle.CanPedOpenLocks(&ped) &&
-        // A stand-in for text neither binary can recover (was FAKEMATCH #1038), accepted as class K by the
-        // maintainer (#3296, 2026-11-20).
+        // A stand-in for text neither binary can recover (was FAKEMATCH PC #1038), accepted as class K by the
+        // maintainer (PC #3296, 2026-11-20).
         // The original only loads the byte of m_nVehicleFlags at 0x429 here, the test of whichever
         // bit it was being optimised away with the branch; bIsVan is a guess that gives the same load
         vehicle.pDriver && vehicle.pDriver->GetCharCreatedBy() != MISSION_CHAR && !vehicle.m_nVehicleFlags.bIsVan)
@@ -761,7 +762,7 @@ bool CCarEnterExit::IsPlayerToQuitCarEnter(const CPed &ped, const CVehicle &vehi
         case CTaskTypes::TASK_COMPLEX_FALL_AND_GET_UP:
         case CTaskTypes::TASK_SIMPLE_WAIT_UNTIL_PED_OUT_CAR:
             // through GetMatrix() here: the PS2 loads m_pMat again for the right vector, in the position's
-            // branch delay slot (0x441F0C); GetNearestCarDoor reads it through m_pMat (#3901)
+            // branch delay slot (0x441F0C); GetNearestCarDoor reads it through m_pMat (PC #3901)
             if (DotProduct(ped.GetPosition() - vehicle.GetPosition(), vehicle.GetMatrix().GetRight()) > 0.0f)
                 fTaskHeading = (PI / 2.0f) + vehicle.GetHeading();
             else
@@ -950,7 +951,7 @@ void CCarEnterExit::SetAnimOffsetForEnterOrExitVehicle()
     CAnimManager::AddAnimBlockRef(intHouseIndex);
 
     // each offset is how far the animation moves the ped: its last key frame's translation less its first's
-    // RV (#3296): libGTASA inlines GetAnimSequence(int) at all five reads (1796, 2006, 2022, 2038, 2054). PC calls
+    // RV (PC #3296): libGTASA inlines GetAnimSequence(int) at all five reads (1796, 2006, 2022, 2038, 2054). PC calls
     // GetAnimSequences(): with GetAnimSequence(0) this function's bytes stay the same, but the unit no longer emits
     // its copy of GetAnimSequences (4d1350), which the exe places from it (set, rvn3, 2026-11-21)
     CAnimBlendStaticAssociation *pAnim = CAnimManager::GetAnimAssociation(ANIM_STD_PED, ANIM_STD_GET_UP);

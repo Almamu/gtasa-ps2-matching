@@ -1,20 +1,20 @@
 // PC's stream track loader file, named after libGTASA's PC-only, code-less AEPCTrackLoader.cpp. Its code (4e0930-4e0e80)
 // and .rdata (85f178-85f1cc) come right after AEPCBankLoader.cpp's, where that unit sorts among the folder's objects
-// (#3751, docs/symptoms/2026-11-22-0700-*). The class keeps this tree's name, as PC's isn't known: Android's build has
-// CAEMP3TrackLoader in its place.
+// (PC #3751, docs/symptoms/2026-11-22-0700-*). The class keeps this tree's name, as PC's isn't known: Android's build
+// has CAEMP3TrackLoader in its place.
 #include "AETrackLoader.h"
 #include "../Core/FileMgr.h"
 #include "../RwStuff/MemoryMgr.h"
 #include "AEDataStream.h"
 // not in Android's, but the original's file works out Camera.h's and handlingMgr.h's constants at startup (84c600-84c6a0,
-// #383): their 0.005, 3.6 and 50 at 85f178 come right before this file's strings, after AEPCBankLoader.cpp's
+// PC #383): their 0.005, 3.6 and 50 at 85f178 come right before this file's strings, after AEPCBankLoader.cpp's
 #include "../Core/Camera.h"
 #include "../Vehicles/handlingMgr.h"
 
 // getDvdGamePath
 #include "../win/osw.h"
 
-// The numbers left bare in this file (#4452): the file names' room past the pack's base name (47 and 21 characters,
+// The numbers left bare in this file (PC #4452): the file names' room past the pack's base name (47 and 21 characters,
 // for the folders, the extension and the terminator)
 
 CAETrackLoader::CAETrackLoader()
@@ -38,7 +38,7 @@ CAETrackLoader::~CAETrackLoader()
 // Android's order from here (its AEMP3TrackLoader.cpp: Initialise, LoadStreamPackTable, LoadTrackLookupTable,
 // GetDataStream), then PC's own two. cl emits them in the original's order (4e0930-4e0d20), as Initialise and
 // GetDataStream wait to the end: GetDataStream's `delete stream`, the unit's first, holds it for
-// CAEDataStream's scalar deleting destructor, and ReadTrackHeader's then doesn't (#3751). In address order,
+// CAEDataStream's scalar deleting destructor, and ReadTrackHeader's then doesn't (PC #3751). In address order,
 // ReadTrackHeader was the one held, and the object asked for lstrcatA before lstrcpyA (the IAT's last 2 slots)
 bool CAETrackLoader::Initialise()
 {

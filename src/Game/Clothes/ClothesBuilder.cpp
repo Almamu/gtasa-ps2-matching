@@ -12,11 +12,11 @@
 #include "../RwStuff/MemoryMgr.h"
 #include "../RwStuff/TxdStore.h"
 #include "../RwStuff/handy.h"
-// OctTree.h after the model info and handy.h headers (#3751, uil2): the original's ClothesBuilder.obj has
+// OctTree.h after the model info and handy.h headers (PC #3751, uil2): the original's ClothesBuilder.obj has
 // COctTreeBase::IncludeAlpha's copy (5a4130) after the precompiled Streaming.h's GetStreamingBuffer and
 // GetStreamingBufferSize (5a4110, 5a4120), so the unit had parsed more of its own IL ahead of OctTree.h than its
 // second place gives. Android's include list is sorted by path, so its order isn't evidence
-// FAKEMATCH (#4331): the original's unit parsed about 0x5100 more IL of its own ahead of OctTree.h (its
+// FAKEMATCH (PC #4331): the original's unit parsed about 0x5100 more IL of its own ahead of OctTree.h (its
 // GetStreamingBuffer copies lead the object); Ped.h is one of several headers that give it
 #include "../Peds/Ped.h"
 #include "OctTree.h"
@@ -30,10 +30,10 @@
 #include "../win/osw.h"
 #include "../RwStuff/NodeNamePlugin.h"
 
-// The numbers left bare in this file (#4452) are Android's literals too: the three shapes BlendGeometry blends (normal,
-// fat, muscular: the arrays of 3), a vertex's 4 bone weights (the arrays of 9 hold the 8 AddBoneWeight may collect
-// and the 0 after them; a fifth one means the four kept are renormalised), RGBA's 4 bytes a pixel and alpha at [3], the
-// fat and muscle stats' scales (200.0f, 800.0f, 1000.0f) and 255.0f for an alpha blend
+// The numbers left bare in this file (PC #4452) are Android's literals too: the three shapes BlendGeometry blends
+// (normal, fat, muscular: the arrays of 3), a vertex's 4 bone weights (the arrays of 9 hold the 8 AddBoneWeight may
+// collect and the 0 after them; a fifth one means the four kept are renormalised), RGBA's 4 bytes a pixel and alpha at
+// [3], the fat and muscle stats' scales (200.0f, 800.0f, 1000.0f) and 255.0f for an alpha blend
 
 // MODEL_CLOTHES01, the first of the slots the player's clothes models are built in
 #include "../Core/ModelIds.h"
@@ -79,8 +79,8 @@ bool CClothesBuilder::ms_ratiosHaveChanged = true;
 bool CClothesBuilder::ms_geometryHasChanged = true;
 bool CClothesBuilder::ms_textureHasChanged = true;
 
-// Accepted as the original's: ME, mobile edited the function here (maintainer, 2026-11-20, #3296; was FAKEMATCH #795).
-// The original clamps with x evaluated more than once, but this mix of forms and casts is a guess.
+// Accepted as the original's: ME, mobile edited the function here (maintainer, 2026-11-20, PC #3296; was FAKEMATCH
+// PC #795). The original clamps with x evaluated more than once, but this mix of forms and casts is a guess.
 // (spl3, 2026-11-19) Mobile's text can't back it: in libGTASA's 5-argument BlendTextures, Android's unclamped
 // `destColour.red = destColour.red * r1 + srcColour.red * r2;` gives its code and DWARF exactly under r15c. The
 // redValue/greenValue/blueValue locals aren't in its DWARF, and CLAMP8 on the float expression is other code
@@ -211,8 +211,8 @@ void CClothesBuilder::ConstructTextures(RwTexDictionary *pTargetTxd, uint32 *pTe
     RwTextureSetName(pTexture, clothesTextureNames[CLOTHES_TROUSERS]);
     RwTexDictionaryAddTexture(pTargetTxd, pTexture);
 
-    // ME (#3296): libGTASA's faceKey is mobile's texture lookup by key (GetClothesTexture, Android's text); PC streams
-    // each part's txd slot ahead and finds the textures by name (rvn2, 2026-11-21)
+    // ME (PC #3296): libGTASA's faceKey is mobile's texture lookup by key (GetClothesTexture, Android's text); PC
+    // streams each part's txd slot ahead and finds the textures by name (rvn2, 2026-11-21)
     // face
     CStreaming::LoadAllRequestedModels(true);
     feetTxdIndex = pTextureKeys[CLOTHES_TEX_SHOES] ? RequestTexture(pTextureKeys[CLOTHES_TEX_SHOES])
@@ -625,7 +625,7 @@ RpClump *CClothesBuilder::CreateSkinnedClump(RpClump *pBones, RwTexDictionary *p
         if (pTexture)
         {
             // Accepted as the original's: RV, PC's own code excludes mobile's form
-            // (maintainer, 2026-11-20, #3296; was FAKEMATCH #3489).
+            // (maintainer, 2026-11-20, PC #3296; was FAKEMATCH PC #3489).
             // libGTASA's DWARF declares white as a CRGBA (685, as Android's `CRGBA white(...)`
             // with `(RwRGBA *)&white`); with that form cl calls PC's out-of-line CRGBA::CRGBA and differs (442 bytes)
             RwRGBA white = {255, 255, 255, 255};

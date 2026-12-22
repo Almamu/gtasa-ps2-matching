@@ -1,8 +1,8 @@
 // the PS2's file inlines the functions it has already defined (found by trying it: more of its functions match)
 #pragma auto_inline on
 #pragma inline_depth(8)  // the PS2 inlined deeper than the default: Magnitude in SetRecordingToPointClosestToCoors in ChangeCarPlaybackToUseAI (0x1F0860)
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (84a300-84a3a0, #383); Camera.h first
-// for MIN_HORIZONTAL_ACCEL's place among them
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (84a300-84a3a0, PC #383); Camera.h
+// first for MIN_HORIZONTAL_ACCEL's place among them
 #include "../Core/Camera.h"
 #include <stdio.h>
 #include <string.h>
@@ -127,7 +127,7 @@ void CVehicleRecording::SetRecordingToPointClosestToCoors(Int32 C, CVector Coors
 {
     Int32 IndexInRecording;
     IndexInRecording = 0;
-    float NearestDist = 999999.9f;  // #4452: further than any point, Android's literal
+    float NearestDist = 999999.9f;  // PC #4452: further than any point, Android's literal
     while (IndexInRecording < PlaybackBufferSize[C])
     {
         CVehicleStateEachFrame *pVehState = (CVehicleStateEachFrame *)&pPlaybackBuffer[C][IndexInRecording];

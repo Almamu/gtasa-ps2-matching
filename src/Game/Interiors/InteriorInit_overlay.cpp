@@ -7,10 +7,10 @@
 #include "../Renderer/2DEffect.h"
 #include <stdio.h>
 #include <string.h>
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (850480-850520, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (850480-850520, PC #383)
 #include "../Vehicles/handlingMgr.h"
 
-// The numbers left bare in this file (#4452) are Android's literals too: furniture.dat's line buffers (32, 64, 128)
+// The numbers left bare in this file (PC #4452) are Android's literals too: furniture.dat's line buffers (32, 64, 128)
 // and the 0.02f a model's bounding box may be over a whole unit and still count as that many tiles. Named since: the
 // groups' pool (MAX_INTERIOR_GROUPS) and the pickups' interval (InteriorManager.h)
 

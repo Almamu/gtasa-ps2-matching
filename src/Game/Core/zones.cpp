@@ -15,7 +15,7 @@
 #include "../Text/text.h"
 #include "../Peds/Gangs.h"
 
-// The numbers left bare in this file (#4452) are Android's literals too: the whole map's zone (-3000 to 3000, its
+// The numbers left bare in this file (PC #4452) are Android's literals too: the whole map's zone (-3000 to 3000, its
 // floor 1000 above the bottom), the gang radar's alpha (3 a unit of strength, between 55 and 120), a zone label's 7
 // characters and terminator (`- 32` makes a lower-case letter upper case) and the 5000 ms between counts
 

@@ -132,23 +132,23 @@ struct _rpTriStripEdge
 #define TRISTRIPTAKENINDEX 0xFFFF  /* real name unknown */
 #define TRISTRIPMESHFILL 0xCD  /* real name unknown */
 
-/* RpTriStripDefaultCost's weights: a strip's base cost and what each fan in it adds (#4452) */
+/* RpTriStripDefaultCost's weights: a strip's base cost and what each fan in it adds (PC #4452) */
 #define TRISTRIPCOSTBASE 40000  /* real name unknown */
 #define TRISTRIPCOSTFAN 10000  /* real name unknown */
 
-/* TriStripJoin's room for the stitching, a strip: the repeated vertices it writes between two strips (#4452) */
+/* TriStripJoin's room for the stitching, a strip: the repeated vertices it writes between two strips (PC #4452) */
 #define TRISTRIPJOINEXTRA 6  /* real name unknown */
 
-/* The bare numbers left (#4452) are a triangle's: its 3 vertices, indices and edges (`% 3`, `numIndices / 3`, `* 3`),
-   the three trial offsets (cases 0-2), and RpTriStripMeshQuick's 6 directions, each edge both ways (j < 3 the first
-   vertex, else the second), with its adjList by neighbour count as the bins are (TRISTRIPNUMBINS); the bins' and
+/* The bare numbers left (PC #4452) are a triangle's: its 3 vertices, indices and edges (`% 3`, `numIndices / 3`, `*
+   3`), the three trial offsets (cases 0-2), and RpTriStripMeshQuick's 6 directions, each edge both ways (j < 3 the
+   first vertex, else the second), with its adjList by neighbour count as the bins are (TRISTRIPNUMBINS); the bins' and
    adjList's heads are cleared one subscript a line; TriStripMeshGenerate's vertex tags are a bitset of 32-bit words
    (`>> 5`, `& 31`, `+ 31) / 8` bytes); the free lists' sizes are tuning (a tenth of the triangles plus 5, blocks of 4);
    and the tunneller's 0.001f is its quality's base (minCoeff = 0.001 to the quality) */
 
 /* Everything else of the PC file, the tristrippers, the tunneller and the mesh optimiser, is in bameshopapi.c, the
  * PS2 build's unit (#1086). What's left is only here: _rpTriStripPolygonNumStripEdges, static as in Android and in
- * the SDK's bameshop.obj (#850), which the game has inlined into _rpTriStripMeshComplementTunnel, and the meshop
+ * the SDK's bameshop.obj (PC #850), which the game has inlined into _rpTriStripMeshComplementTunnel, and the meshop
  * statics bameshopapi.c refers to by address. */
 
 /* in bameshopapi.c */

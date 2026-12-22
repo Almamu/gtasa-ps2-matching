@@ -80,7 +80,7 @@ CFlareDefinition HeadLightsFlareDef[MAX_NUM_FLARE_DEFINITIONS] = {
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's Coronas.cpp has 65 of their 65 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 
 void CCoronas::RenderOutGeometryBufferForReflections()
 {

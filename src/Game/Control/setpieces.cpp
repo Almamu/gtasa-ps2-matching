@@ -15,7 +15,7 @@
 #include "../Vehicles/Automobile.h"
 #pragma inline_depth(8)  // the PS2 inlines CVector's constructor inside the headers' inlines too
 
-// The number left bare in this file (#4452): the set pieces' cars start off at 2/3 of a unit a time step, as Android
+// The number left bare in this file (PC #4452): the set pieces' cars start off at 2/3 of a unit a time step, as Android
 // has it
 
 Int32 CSetPieces::NumSetPieces;
@@ -49,7 +49,7 @@ void CSetPieces::AddOne(UInt8 Type, CVector2D ActivationAreaMin, CVector2D Activ
 
 // libGTASA's definition order (its setpieces.cpp:103, 171, 488, 547): each Update waits for the later function it calls,
 // and TryToGenerateCopPed comes out first, ahead of setpieces.h's GetGenerationCoors1 to GetHelperPoint2 copies, as the
-// original's do (499690, 4997a0-499860) (#3751)
+// original's do (499690, 4997a0-499860) (PC #3751)
 void CSetPieces::Update()
 {
     Int32 Batch;

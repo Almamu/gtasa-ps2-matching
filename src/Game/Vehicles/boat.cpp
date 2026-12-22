@@ -61,7 +61,7 @@ static RxObjSpace3DVertex KeepWaterOutVertices[KEEP_WATER_OUT_NUM_VERTICES];
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's boat.cpp has 161 of their 163 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 // Its ints are Android's literals too: the police chatter's 4.5 s plus a random 4 s, the keep-water-out quad's 6
 // indices and 4 white vertices, the rotor alpha's 150, the gun's 20 rounds, a part's 20 s life, the 3 s at a smaller
 // removal range and the wake's skip count
@@ -969,7 +969,7 @@ void CBoat::PruneWakeTrail()
 bool CBoat::IsSectorAffectedByWake(CVector2D CentreCoords, float SemiSize, CBoat **apBoatList)
 {
     // Accepted as the original's: RV, PC's own code excludes mobile's form
-    // (maintainer, 2026-11-20, #3296; was FAKEMATCH #3324).
+    // (maintainer, 2026-11-20, PC #3296; was FAKEMATCH PC #3324).
     // libGTASA's DWARF declares nFoundBoats an int (line 1609); the original keeps it in bl, and an
     // int is 11 bytes off
     UInt8 nFoundBoats = 0;

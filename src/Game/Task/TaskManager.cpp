@@ -2,7 +2,7 @@
 #pragma auto_inline on
 #include "TaskManager.h"
 #include "Task.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (852a90-852b30, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (852a90-852b30, PC #383)
 #include "../Core/Camera.h"
 #include "../Vehicles/handlingMgr.h"
 

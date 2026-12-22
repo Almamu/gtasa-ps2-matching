@@ -30,7 +30,7 @@ const float TRAILER_TOWBAR_OFFSET_Y = -0.05f;
 float CTrailer::m_fTrailerSuspensionForce = 1.5f;
 float CTrailer::m_fTrailerDampingForce = 0.1f;
 
-// The numbers left bare in this file (#4452) are Android's literals too: the ride height's 4.0f (Automobile.cpp's
+// The numbers left bare in this file (PC #4452) are Android's literals too: the ride height's 4.0f (Automobile.cpp's
 // form), the supports' 0.1f (extended past it they go on at full rate, and they only push once the shortest support
 // ratio is above it), the 0.35f ground normal, the quarter of the traction the supports get, ProcessCarWheelPair's
 // 1000.0f friction and the prop's 0.1f top speed

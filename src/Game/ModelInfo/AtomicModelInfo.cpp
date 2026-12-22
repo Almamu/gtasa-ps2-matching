@@ -12,7 +12,7 @@
 #include "VehicleModelInfo.h"
 #include "../Renderer/HierarchyIds.h"
 
-// The numbers left bare in this file (#4452): FindOtherTimeModel's 24-byte name and the 4 bytes of "_dy" and "_nt"
+// The numbers left bare in this file (PC #4452): FindOtherTimeModel's 24-byte name and the 4 bytes of "_dy" and "_nt"
 // with their terminator
 
 bool CDamageAtomicModelInfo::m_bCreateDamagedVersion;

@@ -22,7 +22,7 @@ static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/driver/comm
 #define CPUIDFEATURESSE2 0x04000000 /* real name unknown: cpuid 1's edx bit 26 */
 #define CPUIDEXTFEATURE3DNOW (1 << 31) /* real name unknown: cpuid 0x80000001's edx bit 31, signed (see below) */
 
-/* cpuid's leaves (#4452): the vendor, the family and model with the feature bits, AMD's extended signature and
+/* cpuid's leaves (PC #4452): the vendor, the family and model with the feature bits, AMD's extended signature and
    features, and the first of the brand string's three. The asm keeps the original's immediates (0x80000000 too, the
    highest extended leaf, which only the asm asks for) */
 #define CPUIDLEAFVENDOR 0 /* real name unknown */
@@ -48,8 +48,8 @@ static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/driver/comm
 #define CPUIDFAMILY686 6 /* real name unknown */
 #define CPUIDFAMILYPENTIUM4 15 /* real name unknown */
 
-/* The bare numbers left (#4452): the model cases, which the names printed beside them say; the signature's family and
-   model nibbles (`>> 8`, `>> 4`, `& 0x0f`); the Windows versions, whose names are printed beside them too; and the
+/* The bare numbers left (PC #4452): the model cases, which the names printed beside them say; the signature's family
+   and model nibbles (`>> 8`, `>> 4`, `& 0x0f`); the Windows versions, whose names are printed beside them too; and the
    asm's immediates and offsets, as the original has them */
 
 /* The processor's name, as text: the brand string where cpuid has one, or else a name from the vendor, family and

@@ -9,7 +9,7 @@
 // for MIN_HORIZONTAL_ACCEL: the original's file works it out at startup, before AudioEngine.h's handlingMgr.h constants (84d510)
 #include "../Core/Camera.h"
 // Android's includes too, though its file has them after AudioEngine.h (AEStreamingChannel.h after AESoundManager.h):
-// only both of them, ahead of AudioEngine.h, let the destructor come out in the original's place (#3750)
+// only both of them, ahead of AudioEngine.h, let the destructor come out in the original's place (PC #3750)
 #include "AEStreamingChannel.h"
 #include "../Core/Physical.h"
 // placed by the original's layout, not Android's list (its file gets AEScriptAudioEntity.h and AECollisionAudioEntity.h
@@ -41,7 +41,7 @@ extern "C" int DelayThread(int usec);  // the PS2 waits 1 ms a round in each of 
 
 #include "AEUserRadioTrackManager.h"
 
-// The numbers left bare in this file (#4452): the effects fader's 0.005f step a frame, and the menu volumes' 64
+// The numbers left bare in this file (PC #4452): the effects fader's 0.005f step a frame, and the menu volumes' 64
 // (Frontend.h's VOLUME_MAX, which this file doesn't include)
 
 // The PS2 startup routine (0x0065B220) inlines the nested audio entity constructors.

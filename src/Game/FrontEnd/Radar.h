@@ -273,7 +273,7 @@ typedef struct
     UInt8 bBlipFade : 1;
     UInt8 nCoordBlipAppearance : 2;
     UInt8 nBlipDisplayFlag : 2;  // 0x26
-    UInt8 BlipType : 4;  // #4452: eBlipType's values, in 4 bits as Android has them
+    UInt8 BlipType : 4;  // PC #4452: eBlipType's values, in 4 bits as Android has them
 } sRadarTrace;
 
 class CRadar

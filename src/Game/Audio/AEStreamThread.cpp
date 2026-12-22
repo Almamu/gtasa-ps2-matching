@@ -10,7 +10,7 @@
 // IsForeground (Android's has IsForegroundApp in its place)
 #include "../win/osw.h"
 
-// The numbers left bare in this file (#4452): the thread's 5 ms service period and its 100 ms sleep a loop
+// The numbers left bare in this file (PC #4452): the thread's 5 ms service period and its 100 ms sleep a loop
 
 CAEStreamThread::CAEStreamThread()
 {

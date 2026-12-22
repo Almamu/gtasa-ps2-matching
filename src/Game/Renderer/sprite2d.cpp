@@ -11,10 +11,10 @@
 #include "../RwStuff/handy.h"
 #include "../RwStuff/setup.h"
 #include "../skeleton/skeleton.h"
-// the original's file works out Camera.h's constants at startup (855340, #383)
+// the original's file works out Camera.h's constants at startup (855340, PC #383)
 #include "../Core/Camera.h"
 
-// The numbers left bare in this file (#4452) are the immediate-mode quads' and triangles' geometry: 4 vertices (6
+// The numbers left bare in this file (PC #4452) are the immediate-mode quads' and triangles' geometry: 4 vertices (6
 // indices) a quad, the corners as subscripts, 0.0009765625f and 1.0009765625f texture coordinates (1/1024 past the
 // edges, Android's too), full alpha, and the bar chart's text buffers.
 

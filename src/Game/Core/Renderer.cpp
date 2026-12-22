@@ -111,7 +111,7 @@ static const float TEST_BASE_LIGHTING_VAL = 0.05f;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's Renderer.cpp has 45 of their 48 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 
 // Called by the PS2 initialization overlay at 0x0088EA28.
 void CRenderer::Init()
@@ -577,8 +577,8 @@ void LimitFrustumVector(CVector &vec, const CVector &origin, float minZ)
 }
 
 // (tagacc, 2026-11-15) MATCHES with the gbCameraStill dot product written out as `(x + z) + y` (cl evaluates the
-// bracketed pair first, z ahead of x by rank, then y), cast to float. Was FAKEMATCH #2661 (accepted, class B on
-// #3296): PC-only code, and Steam goes
+// bracketed pair first, z ahead of x by rank, then y), cast to float. Was FAKEMATCH PC #2661 (accepted, class B on
+// PC #3296): PC-only code, and Steam goes
 // against it: VC10 gives Steam's bytes from DotProduct's x, y, z text, and from this one only with the cast (the inline's
 // float store and reload) and then still in this term order. Every other order or bracket placement differs.
 // (cl2661, 2026-11-18) The logging compiler on DotProduct's text: oldCameraView's .y and .z are $62 and $61, the

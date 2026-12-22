@@ -15,7 +15,7 @@
 #include <rpdbgerr.h>
 
 /* The numbers left in this file: the skin shader's 128 constant registers, and the weight sort's swaps of the
-   packed bone indices by their byte (indices[2] and [3]) (#4452) */
+   packed bone indices by their byte (indices[2] and [3]) (PC #4452) */
 
 /* The file's RCS id and two constants nothing reads, as the SDK's skind3d9.obj has them (its rcsid is one zero byte):
    the file's .rdata at 882cd4, right after rpskin.c's, where LINK puts the member it pulls after rpskin.obj */
@@ -86,7 +86,7 @@ SkinGlobals _rpSkinGlobals = {0};
    time left the four stores of a row unordered. Stepping a float pointer one constant at a time chains all twelve
    stores in address order, which is the original's order in all three loops and puts each call's `add esp` where the
    original has it: 0 against rpskin.lib's skind3d9.obj.
-   (fmc, 2026-11-24) This used to be an inlined helper with a placeholder name (sub_7c78a0_inline, FAKEMATCH #2547).
+   (fmc, 2026-11-24) This used to be an inlined helper with a placeholder name (sub_7c78a0_inline, FAKEMATCH PC #2547).
    What it gave VC6 is the pointer's own scope (zsrv's rwt, 2026-11-22), so the stores are written out in a block at
    each site: the same bytes. The pointer declared with the function's other locals, or at the top of each loop body,
    differs */

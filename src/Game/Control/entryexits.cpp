@@ -6,7 +6,7 @@
 #include "entryexits.h"
 // copies-only: the original's run has CPlaceable::SetHeading's copy (43e0c0) right after entryexits.h's (CEntryExit::
 // GetCentre, 43e090) and ahead of Vector2D.h's precompiled ones (CVector2D(), 43e0e0), so this unit read Placeable.h
-// here, not later through Camera.h (#4475, op)
+// here, not later through Camera.h (PC #4475, op)
 #include "../Core/Placeable.h"
 #include "gamelogic.h"
 #include "garages.h"
@@ -47,7 +47,7 @@
 #include "../Task/TaskBasic.h"
 #include "../Task/TaskGoTo.h"
 
-// Maths.h's DEGTORAD: its parentheses are what GenerateAmbientPeds needs (#1735). AddOne's prot conversion goes
+// Maths.h's DEGTORAD: its parentheses are what GenerateAmbientPeds needs (PC #1735). AddOne's prot conversion goes
 // through it too: libGTASA's rows 548:25, 1355:24, 1363:29 and 1509:44 put the multiply and the divide in one column
 // (was written out, `x * PI / 180.0f`)
 #include "../Task/TaskSecondary.h"
@@ -65,15 +65,15 @@
 
 
 
-// The numbers left bare in this file (#4452): the marker cone's yellow, as RGBA literals, and the static camera
+// The numbers left bare in this file (PC #4452): the marker cone's yellow, as RGBA literals, and the static camera
 // offsets' first values (named in place); PC_Scratch's 64 has its comment
 
 // libGTASA's definition order (its .bss), with gpEntryExitCycle at its place there, ahead of GotoNextEntryExit (:780).
-// The original's .bss follows from it (rule BSS-Z, real cl 13 boxes, #4475): under /Yu a unit lays out its uninitialised
-// statics in reverse order of first use, then the ones defined with an initialiser, in definition order. This unit
-// parses entryexits.h itself (build.ENTRYEXITS_PCH_UNITS), and the accessors in its class use ms_exitEnterState,
-// ms_bDisabled and ms_entryExitStackPosn first. The five initialised definitions are fitted: they're the one set that
-// gives the original's .bss with this order (96a720-96a7dc, then gpEntryExitCycle at 96a7e0)
+// The original's .bss follows from it (rule BSS-Z, real cl 13 boxes, PC #4475): under /Yu a unit lays out its
+// uninitialised statics in reverse order of first use, then the ones defined with an initialiser, in definition order.
+// This unit parses entryexits.h itself (build.ENTRYEXITS_PCH_UNITS), and the accessors in its class use
+// ms_exitEnterState, ms_bDisabled and ms_entryExitStackPosn first. The five initialised definitions are fitted: they're
+// the one set that gives the original's .bss with this order (96a720-96a7dc, then gpEntryExitCycle at 96a7e0)
 CEntryExit *CEntryExit::ms_spawnPoint;
 CEntity *CEntryExit::ms_pDoor;
 bool CEntryExit::ms_bWarping;
@@ -284,7 +284,7 @@ void CEntryExitManager::SetEnabled(int32 index, bool enabled)
 // Equivalent: the original has this one read of the flags as [base + index] the other way round, in the SIB byte only.
 void CEntryExitManager::SetEntryExitFlagWithIndex(const int32 index, uint32 flag, bool bSet)
 {
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3464).
+    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3464).
     // contradicted: libGTASA's DWARF inlines CPool::GetSlot straight into this function (call_line
     // 473, Android's mp_poolEntryExits->GetSlot(index)) with no GetEntryExit frame. The call is here because it is
     // what makes cl emit GetEntryExit's out-of-line copy (43ef00, called from script11) in this object
@@ -1102,7 +1102,7 @@ void CEntryExit::GetPositionRelativeToOutsideWorld(CVector &posn)
 }
 
 // the i-th of eight angles round a circle, as all four of FindValidTeleportPoint's Cos and Sin calls take it. Its own
-// parentheses keep cl from folding the constants into PI / 4 (#746)
+// parentheses keep cl from folding the constants into PI / 4 (PC #746)
 // real name unknown: named from its use in CEntryExit::FindValidTeleportPoint (was UNK_MACRO_43EAF0)
 #define EIGHTH_TURN_ANGLE(i) (((i) * PI * 2.0f) / 8.0f)
 

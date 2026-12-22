@@ -25,7 +25,7 @@
 #include "../Vehicles/Vehicle.h"
 #include "../ModelInfo/VehicleModelInfo.h"
 #include "../Core/ModelIds.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (84c370-84c410, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (84c370-84c410, PC #383)
 
 enum
 {
@@ -238,7 +238,7 @@ int gCollisionLookup[195][4] = {
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's AECollisionAudioEntity.cpp has 52 of their 52 values as literals too,
-// and no name is known for them, so they stay numbers (#4452).
+// and no name is known for them, so they stay numbers (PC #4452).
 
 void CAECollisionAudioEntity::InitialisePostLoading()
 {

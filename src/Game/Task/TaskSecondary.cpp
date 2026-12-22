@@ -57,7 +57,7 @@ const uint16 CTaskSimpleDuck::ms_nLengthOfDuck = 20000;
 static const float DUCK_MIN_MOVE_SPEED = 0.6f;
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's TaskSecondary.cpp has 30 of their 30 values as literals too, and no
-// name is known for them, so they stay numbers (#4452).
+// name is known for them, so they stay numbers (PC #4452).
 
 // not inlined into Clone on the PS2 (0x4763D0 calls it), as for the constructors below
 #pragma auto_inline off
@@ -384,8 +384,9 @@ bool CTaskSimpleAffectSecondaryBehaviour::ProcessPed(CPed *pPed)
     }
     else
     {
-        // the PS2 tests for no task first (4726f4); PC's redundant `bReturn = false` after the abort (FAKEMATCH #1751,
-        // accepted on #3296) isn't the PS2's. The single return is the original's: libGTASA's return row is 702:2
+        // the PS2 tests for no task first (4726f4); PC's redundant `bReturn = false` after the abort (FAKEMATCH
+        // PC #1751, accepted on PC #3296) isn't the PS2's. The single return is the original's: libGTASA's return row
+        // is 702:2
         if (!pTask)
             bReturn = true;
         else

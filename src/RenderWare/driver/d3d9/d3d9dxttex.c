@@ -38,7 +38,7 @@ static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/driver/d3
 
 /* The D3D9 driver's DXT textures (the SDK's driver/d3d9/d3d9dxttex.obj in rwcore.lib, stamped 48 build 9044, which has
    the game's bytes but for RwD3D9RasterStreamReadDDS, which Rockstar changed). RwD3D9RasterStreamReadDDS matches with
-   invented parts, all plain (#3039). Names are the SDK object's symbols. The decompressors are the usual DXT
+   invented parts, all plain (PC #3039). Names are the SDK object's symbols. The decompressors are the usual DXT
    decoding: per 4x4 block, two 565 end colours and 2-bit indices, with DXT3's explicit and DXT5's interpolated alpha
    blocks before them */
 
@@ -51,7 +51,7 @@ static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/driver/d3
    The decoding's bare numbers are DXT's own arithmetic: the 565 end colours widen to bytes by shifting red and blue up
    3 and green up 2; a four-colour block's two others sit at a third and two thirds between the ends (the `* 2 ... / 3`),
    a three-colour block's at the midpoint, with index 3 transparent black; DXT5's alphas step by sevenths, or by fifths
-   with 0 and 255 last. A decoded texel is 4 bytes (the `* 4` in the destination addresses) (#4452) */
+   with 0 and 255 last. A decoded texel is 4 bytes (the `* 4` in the destination addresses) (PC #4452) */
 #define DXTBLOCKWIDTH 4 /* real name unknown */
 #define DXTBLOCKHEIGHT 4 /* real name unknown */
 #define DXTBLOCKWIDTHSHIFT 2 /* real name unknown */
@@ -180,8 +180,8 @@ GetColorBlockColors(const DXTColBlock *pBlock, Color8888 *col_0, Color8888 *col_
    to an inlined call's arguments right to left, so col_3 is referred to before col_2 and wins their tie for ebx
    (docs/symptoms/2026-11-24-1430); written out in the caller with a flag set in each arm, the two swap registers and
    10 lines are off (solo97, fmc, fmd). Real name unknown: named after GetColorBlockColors, as DXT1's own copy (was
-   sub_81e720_inline, then `static __inline`, FAKEMATCH #2547). A plain static is enough: a static referred to once is
-   always offered to VC6's inliner, whatever its size, and DXT1's budget expands it (vch, 2026-11-25) */
+   sub_81e720_inline, then `static __inline`, FAKEMATCH PC #2547). A plain static is enough: a static referred to once
+   is always offered to VC6's inliner, whatever its size, and DXT1's budget expands it (vch, 2026-11-25) */
 static RwBool
 GetColorBlockColorsDXT1(const DXTColBlock *pBlock, Color8888 *col_0, Color8888 *col_1, Color8888 *col_2,
                         Color8888 *col_3, RwUInt16 *wrd)
@@ -257,7 +257,7 @@ GetColorBlockColorsDXT1(const DXTColBlock *pBlock, Color8888 *col_0, Color8888 *
    in DXT1, 974 below. Walking its own parameter, it also gives the registers that a copy of the texel pointer in
    DXT1 had to (rwsdk, 2026-11-18). Real name unknown: an inlined helper leaves no symbol, and libGTASA has no CU for
    this file, so it's named after DecodeColorBlock, as DXT1's three-colour copy (was sub_81e720_inline2, then
-   `static __inline`, FAKEMATCH #2547). Referred to once, it's expanded as a plain static too (vch, 2026-11-25) */
+   `static __inline`, FAKEMATCH PC #2547). Referred to once, it's expanded as a plain static too (vch, 2026-11-25) */
 static RwBool
 DecodeColorBlockDXT1(RwUInt32 *pImPos, const DXTColBlock *pColorBlock, RwInt32 width, const RwUInt32 *col_0,
                      const RwUInt32 *col_1, const RwUInt32 *col_2, const RwUInt32 *col_3)
@@ -694,7 +694,7 @@ struct DDS_HEADER
    in a `goto join888`). Wrapped in MACRO_START/MACRO_STOP, the SDK's own idiom for a statement macro (rwplcore.h);
    VC6 then cross-jumps the R8G8B8 arm into the X8R8G8B8 arm's copy of the check, as the exe has it. As plain
    statements, or this macro with bare braces, VC6 keeps the R8G8B8 arm's copy instead (34 bytes; d3d, 2026-11-26).
-   Accepted as readable, untagged (maintainer, 2026-11-26, #3296 round 4 question 2, comment 7189181318) */
+   Accepted as readable, untagged (maintainer, 2026-11-26, PC #3296 round 4 question 2, comment 7189181318) */
 #define D3D9CUBEFORMATSET(_format, _pixelFormat)                                                                       \
     MACRO_START                                                                                                        \
     {                                                                                                                  \
@@ -707,7 +707,7 @@ struct DDS_HEADER
     }                                                                                                                  \
     MACRO_STOP
 
-/* The DDS reader's bare numbers (#4452) are the formats' own, as the DXT decoding's above: a pixel's bits
+/* The DDS reader's bare numbers (PC #4452) are the formats' own, as the DXT decoding's above: a pixel's bits
    (dwRGBBitCount's 8, 16, 24, 32 and 64) and bytes (a row's stride is the width times 1, 2, 3, 4 or 8), the 32-bit RGBA
    image the formats that can't be used are converted through (4 bytes a texel, alpha 0xff where the file has none), a
    compressed raster's 16 bits a texel, and the conversions' masks and shifts, which d3d9convrt.c's comment spells out
@@ -722,30 +722,30 @@ void _rwD3D9DecompressDXT5(RwInt32 width, RwInt32 height, RwUInt32 *destPixels, 
 /* Rockstar's version of the SDK's function: the SDK object's (a later revision) has palettised (P8) textures, more
    luminance formats and _rwD3D9ImageFindFormat for the converted raster's format, where this one has A2R10G10B10,
    A2B10G10R10 and A16B16G16R16 and picks the converted raster's format itself. What it shares with the SDK's is the
-   same code, hunk by hunk (#2897).
+   same code, hunk by hunk (PC #2897).
 
    Matches (r81b, 2026-11-17) with seven invented parts. The maintainer accepted the plain ones (the Unlock in both
-   loops, ext, the w copy, src before dst) as class O on #3296 (2026-11-20); the goto to the join, w's dead initialiser,
-   the skip path's copied test and the DXT1 scan's copied test are gone. The DXT1 scan is the plain width and height
-   tests: VC6 colours raster into esi only if its priority beats the read path's two size webs (160 each), and the plain
-   scan gives it 128. Each final alpha and format arm returns the raster (dx2, 2026-11-27): VC6 copies the epilogue into
-   each arm either way (rets at 81ff05-81ffcf), so a return per arm is what it runs; the returns only add uses, raising
-   raster's priority to 174. Until then the scan's `raster->height < 4` test was copied into the width arm, with its
-   bodies reached through labels (tagged #3039; #3023's rlab, #3012's label form; raster 202). From #3023 (rlab):
-   RwRasterUnlock written at the end of both block loops, which VC6 cross-jumps back into one; an `ext` pointer for the
-   skip path; and the 24-bit loop's src declared before dst. Added here: the cube map arms' format checks as one
-   MACRO_START/MACRO_STOP statement macro, D3D9CUBEFORMATSET, so cross-jumping keeps the X8R8G8B8 arm's copy (the R8G8B8
-   arm pushes, then jumps into the other arm's call; until d3d, 2026-11-26, a goto to a join label did that); in the
-   skip path, a copy `w` of levelWidth for the block sizes, referenced first (VC6 orders a commutative product's
-   operands by symbol number, so both products multiply by levelHeight first): a dead initialiser did that, and since
-   fmc (2026-11-24) w holds the level's width before levelWidth is set from it, with the same bytes; and a copy `h` of
-   levelHeight beside w, so the block count halves h, not levelHeight (until v6d, 2026-11-26, the `levelHeight == 0`
-   test was copied into the `levelWidth == 0` arm through labels instead: both leave rasExt edi as in the exe). One
-   `RwStreamSkip(stream, size)` after both size computations is natural: VC6 copies it into both arms, and the shared
-   size web gives the compressed path's `mov ecx, edx` before the push.
+   loops, ext, the w copy, src before dst) as class O on PC #3296 (2026-11-20); the goto to the join, w's dead
+   initialiser, the skip path's copied test and the DXT1 scan's copied test are gone. The DXT1 scan is the plain width
+   and height tests: VC6 colours raster into esi only if its priority beats the read path's two size webs (160 each),
+   and the plain scan gives it 128. Each final alpha and format arm returns the raster (dx2, 2026-11-27): VC6 copies the
+   epilogue into each arm either way (rets at 81ff05-81ffcf), so a return per arm is what it runs; the returns only add
+   uses, raising raster's priority to 174. Until then the scan's `raster->height < 4` test was copied into the width
+   arm, with its bodies reached through labels (tagged PC #3039; PC #3023's rlab, PC #3012's label form; raster 202).
+   From PC #3023 (rlab): RwRasterUnlock written at the end of both block loops, which VC6 cross-jumps back into one; an
+   `ext` pointer for the skip path; and the 24-bit loop's src declared before dst. Added here: the cube map arms' format
+   checks as one MACRO_START/MACRO_STOP statement macro, D3D9CUBEFORMATSET, so cross-jumping keeps the X8R8G8B8 arm's
+   copy (the R8G8B8 arm pushes, then jumps into the other arm's call; until d3d, 2026-11-26, a goto to a join label did
+   that); in the skip path, a copy `w` of levelWidth for the block sizes, referenced first (VC6 orders a commutative
+   product's operands by symbol number, so both products multiply by levelHeight first): a dead initialiser did that,
+   and since fmc (2026-11-24) w holds the level's width before levelWidth is set from it, with the same bytes; and a
+   copy `h` of levelHeight beside w, so the block count halves h, not levelHeight (until v6d, 2026-11-26, the
+   `levelHeight == 0` test was copied into the `levelWidth == 0` arm through labels instead: both leave rasExt edi as in
+   the exe). One `RwStreamSkip(stream, size)` after both size computations is natural: VC6 copies it into both arms, and
+   the shared size web gives the compressed path's `mov ecx, edx` before the push.
 
    Where it differs from the SDK's text: the SDK object is a later revision with a different body, so only shared
-   hunks could guide the forms (#2897: no byte cast in the three-colour tests, size before stride on the pitch path).
+   hunks could guide the forms (PC #2897: no byte cast in the three-colour tests, size before stride on the pitch path).
    The seven parts above and the six returns have no backing in it.
 
    Its bare numbers are the formats' own: dwRGBBitCount's 8, 16, 24, 32 and 64 bits a pixel (a row is that many bytes a
@@ -1313,10 +1313,10 @@ RwD3D9RasterStreamReadDDS(RwStream *stream)
                     /* Levels the raster doesn't have are skipped */
                     RwUInt32 levelHeight, levelWidth;
                     /* the level's width first: w is referenced ahead of levelWidth (it was a dead `w = 0` for that,
-                       tagged #3039, until fmc, 2026-11-24) */
+                       tagged PC #3039, until fmc, 2026-11-24) */
                     RwUInt32 w = raster->width >> (RwUInt8)i;
                     RwUInt32 h;
-                    _rwD3D9RasterExt *ext = RASTEREXTFROMRASTER(raster); /* a pointer of its own (class O, #3296) */
+                    _rwD3D9RasterExt *ext = RASTEREXTFROMRASTER(raster); /* a pointer of its own (class O, PC #3296) */
 
                     levelWidth = w;
                     levelHeight = raster->height >> (RwUInt8)i;
@@ -1331,9 +1331,9 @@ RwD3D9RasterStreamReadDDS(RwStream *stream)
                         levelHeight = 1;
                     }
 
-                    /* copies for the compressed path's block sizes: w (class O, #3296) and h. With levelHeight
+                    /* copies for the compressed path's block sizes: w (class O, PC #3296) and h. With levelHeight
                        halved in place instead of h, VC6 colours the skip path's registers differently unless the
-                       height clamp is copied into the width arm (#3039's tagged labels until v6d, 2026-11-26) */
+                       height clamp is copied into the width arm (PC #3039's tagged labels until v6d, 2026-11-26) */
                     w = levelWidth;
                     h = levelHeight;
 
@@ -1475,7 +1475,7 @@ RwD3D9RasterStreamReadDDS(RwStream *stream)
                             block++;
                         }
                         while (--numBlocks);
-                        RwRasterUnlock(raster); /* in both loops, cross-jumped into one (class O, #3296) */
+                        RwRasterUnlock(raster); /* in both loops, cross-jumped into one (class O, PC #3296) */
                     }
                     else
                     {
@@ -1757,7 +1757,7 @@ RwD3D9RasterStreamReadDDS(RwStream *stream)
 
             for (y = 0; y < ddsh.dwHeight; y++)
             {
-                const RwUInt8 *src = pixels + stride * y; /* src before dst (class O, #3296) */
+                const RwUInt8 *src = pixels + stride * y; /* src before dst (class O, PC #3296) */
                 RwUInt8 *dst = image->cpPixels + image->stride * y;
 
                 for (x = 0; x < ddsh.dwWidth; x++)

@@ -21,7 +21,7 @@ enum eCutsceneStreams
     CUTSCENE_STREAM_PS2_RIGHT,
 };
 
-// The numbers left bare in this file (#4452), Android's literals too: the 14 beat tracks a cutscene picks by number,
+// The numbers left bare in this file (PC #4452), Android's literals too: the 14 beat tracks a cutscene picks by number,
 // and the cutscene track's volume of -3 dB
 
 // PC's fifth entry is AUDIO_TRACK_BEATS_FPRESIDENT (177), where Android's is AUDIO_TRACK_BEATS_GTHANG (178)

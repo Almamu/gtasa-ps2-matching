@@ -2,8 +2,9 @@
 #pragma inline_depth(8)
 // the PS2's file inlines the functions it has already defined; those it calls instead have auto_inline off
 #pragma auto_inline on
-// FAKEMATCH (#4979): AEUserRadioTrackManager.h is read here only for its IL: with Timer.h after tag.h in the one
-// precompiled header (#4885) this unit's callers of CTimer's inlines would otherwise wait on them to the end of the unit
+// FAKEMATCH (PC #4979): AEUserRadioTrackManager.h is read here only for its IL: with Timer.h after tag.h in the one
+// precompiled header (PC #4885) this unit's callers of CTimer's inlines would otherwise wait on them to the end of the
+// unit
 #include "../Audio/AEUserRadioTrackManager.h"
 #include "TaskAnims.h"
 #include "TaskFlee.h"
@@ -24,7 +25,7 @@
 #include "../Vehicles/Vehicle.h"
 #include "../Weapons/WeaponInfo.h"
 
-// The numbers left bare in this file (#4452) are Android's literals too: the anims' and stand stills' 8.0f and 4.0f
+// The numbers left bare in this file (PC #4452) are Android's literals too: the anims' and stand stills' 8.0f and 4.0f
 // blend deltas, the scream's 0.1f volume, the look back's roll out of 100 (FLEE_LOOK_BACK_CHANCE in it) and the stand
 // still's random 0-50 ms
 
@@ -433,7 +434,7 @@ CTask *CTaskComplexSmartFleePoint::CreateFirstSubTask(CPed *pPed)
 // of line (420e30), which the IsSet() && gives (Android has IsOutOfTime alone, inlined), and both differences are
 // FromSubtract (Android has `CVector vDiff = a - b` and `vDiff = a - b`): with the second as an assignment the first
 // one's squares add z, x, y where the original has z, y, x.
-// Accepted as the original's: class U, maintainer 2026-11-20 on #3296 (was FAKEMATCH #2237).
+// Accepted as the original's: class U, maintainer 2026-11-20 on PC #3296 (was FAKEMATCH PC #2237).
 // pReturnTask = m_pSubTask is in both arms of the direction test, where Android has it once after
 // the if. With one the allocator's log has the wander block's pPed at 21 and pReturnTask at 16, so pPed takes edi and
 // its load is hoisted above the task type's test; the original has pReturnTask in edi, the wander block's pPed in ebx

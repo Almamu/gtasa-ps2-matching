@@ -1,6 +1,6 @@
-// FAKEMATCH (#4918): TaskAnims.h is read here only for its IL. The original's unit parsed more IL of its
+// FAKEMATCH (PC #4918): TaskAnims.h is read here only for its IL. The original's unit parsed more IL of its
 // own ahead of its functions than ours, so the one precompiled header's inlines its functions use were ready for
-// them (their copies and the functions come out in the original's order); which header gave it isn't known (#4885)
+// them (their copies and the functions come out in the original's order); which header gave it isn't known (PC #4885)
 #include "../../../Game/Task/TaskAnims.h"
 #include "CustomBuildingDNPipeline.h"
 #include "../PS2VertexADC.h"
@@ -16,15 +16,15 @@
 #include <math.h>
 #include <string.h>
 // (the PC's d3d9.h and d3dx9.h, under <initguid.h> for its GUIDs, are gone: Direct3D only)
-// the original's file works out Camera.h's constants at startup (8507c0, #383). Camera.h comes in after d3dx9.h: cl 13
-// writes a unit's data in reverse definition order, so MAX_HORIZ_MOUSE_ACCEL (86bb3c) is ahead of the GUIDs only when
-// it's defined after them (LINK 7 lays the object's .rdata out in that order)
+// the original's file works out Camera.h's constants at startup (8507c0, PC #383). Camera.h comes in after d3dx9.h: cl
+// 13 writes a unit's data in reverse definition order, so MAX_HORIZ_MOUSE_ACCEL (86bb3c) is ahead of the GUIDs only
+// when it's defined after them (LINK 7 lays the object's .rdata out in that order)
 #include "../../Core/Camera.h"
 
 
-// The numbers left bare in this file (#4452) are Android's literals too: the vertex declaration's 5 elements (four and
-// D3DDECL_END), the environment map's 4 x 4 matrix and its diagonal, the specular level's byte (255) and the texture
-// factor's full alpha (0xFF000000). The day and night prelit colours are
+// The numbers left bare in this file (PC #4452) are Android's literals too: the vertex declaration's 5 elements (four
+// and D3DDECL_END), the environment map's 4 x 4 matrix and its diagonal, the specular level's byte (255) and the
+// texture factor's full alpha (0xFF000000). The day and night prelit colours are
 // worked out again once the balance has moved 0.01f, for an atomic's turn of the sixteen (the address's low bits) or
 // at once past 0.3f.
 
@@ -33,12 +33,12 @@
     ((CDNGeomExtension *)((uint8 *)(_geometry) + CCustomBuildingDNPipeline::ms_extraVertColourPluginOffset))
 // the geometry's night colour table. libGTASA's rows put all of GetExtraVertColourPtr's and
 // pluginExtraVertColourStreamWriteCB's read of it (the slot's address and the load) at one column, after an 8-character
-// cast: a macro (#2777), as are pluginExtraVertColourDestructorCB's load (its row's whole read at the macro's column) and
-// its NULL store (the address at the lvalue's first column, the store at the `=`). real name unknown: named from what it
-// reads
+// cast: a macro (PC #2777), as are pluginExtraVertColourDestructorCB's load (its row's whole read at the macro's
+// column) and its NULL store (the address at the lvalue's first column, the store at the `=`). real name unknown: named
+// from what it reads
 #define DNGEOMNIGHTCOLTABLE(_geometry) (DNGEOMEXTENSION(_geometry)->m_pNightColTable)
-// the geometry's day colour table: pluginExtraVertColourDestructorCB's load and NULL store, as the night table's (#2777).
-// real name unknown: named from what it reads (was DNGEOMEXTENSION(pGeom)->m_pDayColTable)
+// the geometry's day colour table: pluginExtraVertColourDestructorCB's load and NULL store, as the night table's
+// (PC #2777). real name unknown: named from what it reads (was DNGEOMEXTENSION(pGeom)->m_pDayColTable)
 #define DNGEOMDAYCOLTABLE(_geometry) (DNGEOMEXTENSION(_geometry)->m_pDayColTable)
 
 int32 CCustomBuildingDNPipeline::ms_extraVertColourPluginOffset = -1;
@@ -386,7 +386,7 @@ void nvc(RpAtomic *pAtomic, RwBool bForce)
         return;
 
     // a named single-use float is a paren node (#615 in the scheduler's log), which puts the fsub a cycle later and
-    // bForce's load ahead of it, as the original has them (#800)
+    // bForce's load ahead of it, as the original has them (PC #800)
     float fCurrent = DNGEOMEXTENSION(RpAtomicGetGeometry(pAtomic))->m_fCurrentDNValue;
     float fDifference = fabs(fCurrent - CCustomBuildingDNPipeline::m_fDNBalanceParam);
 

@@ -88,8 +88,8 @@ public:
 // than the one before (more go to gLargeIndexBufferPool); each pool starts with room for D3D_POOL_INITIAL_CAPACITY.
 // Real names unknown. Left bare: 4.0f / 3.0f, a full mip chain's size over its top level's, and 0x7FFFFFFF as a size
 // larger than any
-// The numbers left bare in this file (#4452): a full mip chain's 4/3 of the top level's size, D3DIndexBufferPool::Find's
-// largest-size start (0x7FFFFFFF) and the uncalled D3DPoolsReturn5000's 5000
+// The numbers left bare in this file (PC #4452): a full mip chain's 4/3 of the top level's size,
+// D3DIndexBufferPool::Find's largest-size start (0x7FFFFFFF) and the uncalled D3DPoolsReturn5000's 5000
 #define MAX_TEXTURE_POOLS 17  // real name unknown
 #define TEXTURE_POOL_MIN_SIZE 32  // real name unknown
 #define TEXTURE_POOL_MAX_SIZE 256  // real name unknown
@@ -107,7 +107,7 @@ RwUInt8 gbD3DPoolsFlag2 = TRUE;
 
 // Each pool's members in declaration order after the classes, the small ones inline: the original's copies of Init,
 // Clear, Destroy, Pop and Add sit among Find, Resize and GetMemoryUsed (72fe80-7300a0, 730190-7303b0), after both
-// classes' in-class copies (72fe10-72fe70) (#3751)
+// classes' in-class copies (72fe10-72fe70) (PC #3751)
 inline void D3DTexturePool::Init(D3DFORMAT format, RwInt32 size, RwInt32 levels, RwInt32 capacity)
 {
     m_format = format;
@@ -459,8 +459,8 @@ void D3DPoolsReleaseTextures(RwInt32 count)
 // once, straight into the register of the local initialised from it last, so the counter gets ebx and total edi as in
 // the original. Read once into i (`if (i != 0) { pPool = &gTexturePools[i]; ...`), or with the counter first, the
 // registers swap (11 bytes); the for and while loops tried (gc8, n4b, gp3e, fm1, fm9) copy the count through eax.
-// (fmb, 2026-11-20) Was FAKEMATCH #2035, now a note: PC-only code with no row or DWARF anywhere, this text is plain C,
-// and every other plain form measured differs, so it's taken as PC's own source.
+// (fmb, 2026-11-20) Was FAKEMATCH PC #2035, now a note: PC-only code with no row or DWARF anywhere, this text is plain
+// C, and every other plain form measured differs, so it's taken as PC's own source.
 RwInt32 GetTexturePoolsMemoryUsed()
 {
     RwInt32 total = 0;

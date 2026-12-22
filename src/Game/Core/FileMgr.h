@@ -20,7 +20,7 @@ public:
     static void SetDir(const char *pDirName);
     static void SetDirMyDocuments();
     // Android's ids are u_native; here they're s_native, ints as the labels have them (the port's are pointer-wide: a
-    // FILE *, #4421)
+    // FILE *, PC #4421)
     static int32 LoadFile(const char *pFilename, uint8 *pBuffer, int32 bufferSize, const char *pReadString);
     static s_native OpenFile(const char *pFilename, const char *pReadString);
     static s_native OpenFileForWriting(const char *pFilename);

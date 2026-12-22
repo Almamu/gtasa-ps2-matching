@@ -74,7 +74,7 @@ public:
     UInt8 bNoAmmo : 1;
     UInt8 bHelpMessageDisplayed : 1;
     UInt8 bIsPickupNearby : 1;
-    UInt8 TextIndex : 3;  // a bit-field's width (#4452), as Android's pickups.h has it
+    UInt8 TextIndex : 3;  // a bit-field's width (PC #4452), as Android's pickups.h has it
 
     bool Update(CPlayerPed *pPlayerPed, CVehicle *pPlayerVehicle, Int32 PlayerNum);
     void Remove();

@@ -5,7 +5,7 @@
 #include <string.h>
 
 /* The numbers left in this file: the colour bytes' 1/255 to a unit float and the border colour's opaque black
-   (0xff000000) (#4452) */
+   (0xff000000) (PC #4452) */
 
 /* The file's RCS id, which the exe holds with these bytes */
 static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/driver/d3d9/d3d9rendst.c#1 $";
@@ -453,7 +453,7 @@ RwD3D9SetSurfaceProperties(const RwSurfaceProperties *surfaceProps, const RwRGBA
    which take Open's budget from 1548 to 1290, inside the 1287 to 1291 the original's verdicts need (each
    RwD3D9SetRenderState is 76). The same split returning nothing is 1295 (1292 with a closing `return;`), one expansion
    too many (vch, 2026-11-25; docs/journal/2026-11-18-2151).
-   Accepted as readable (maintainer, 2026-11-26, #3296 round 4; was FAKEMATCH #2167): how many functions the start
+   Accepted as readable (maintainer, 2026-11-26, PC #3296 round 4; was FAKEMATCH PC #2167): how many functions the start
    was and what they return are chosen by that budget, not read from
    the original. The bytes show no boundary between the four (Open schedules them together, sharing ebx = -1 and
    edx = 0), and libGTASA has no D3D9 driver. The `return TRUE;`s are there only for their 3 nodes each: no caller
@@ -619,11 +619,11 @@ _rwD3D9RenderStateOpen(void)
         _RwD3D9StateCache.stage[stage].maxAnisotropy = 1;
         RwD3D9SetSamplerState(stage, D3DSAMP_MAXANISOTROPY, 1);
 
-        /* Accepted as the original's: classes O and T, maintainer 2026-11-20 on #3296 (was FAKEMATCH #2167): a plain
-           part of the D3D9 driver read off the SDK object, with no SDK text or libGTASA rows for it. `!= 0` for the two
-           units of inline budget it costs, one of several forms that do: with the bare test, Open's budget after the
-           caches' clearing is 1286, one short of expanding the first sampler set (71) after its sixteen render state
-           sets (vch). Reset's own test is bare: it keeps its 19 expansions at 865 (crH) */
+        /* Accepted as the original's: classes O and T, maintainer 2026-11-20 on PC #3296 (was FAKEMATCH PC #2167): a
+           plain part of the D3D9 driver read off the SDK object, with no SDK text or libGTASA rows for it. `!= 0` for
+           the two units of inline budget it costs, one of several forms that do: with the bare test, Open's budget
+           after the caches' clearing is 1286, one short of expanding the first sampler set (71) after its sixteen
+           render state sets (vch). Reset's own test is bare: it keeps its 19 expansions at 865 (crH) */
         if (stage != 0)
         {
             RwD3D9SetTextureStageState(stage, D3DTSS_COLOROP, D3DTOP_DISABLE);
@@ -1464,7 +1464,7 @@ rwD3D9RenderStateCullMode(RwCullMode cullMode)
      takes one more, an if inside a case at least one more, and `default: break;` a late number of its own. So every case
      is a call taking `value` (or `param`) as it is, with no default: the fog enable, colour, type and density cases too,
      as statics of their own that VC6 inlines and doesn't emit. The `xor eax, eax` ahead of the switch is `result`.
-   - The inliner (VC6's C2 read in IDA, an exact replay, #2450): this function is 492, so its
+   - The inliner (VC6's C2 read in IDA, an exact replay, PC #2450): this function is 492, so its
      budget is 1000. Fog enable 136, colour 72, type 206, density 79, TextureAddress 147, U and V 81 leave 178 (ZWrite and
      ZTest, 221, called); SrcBlend and DestBlend (77) are expanded and leave 24, under ShadeMode's 77, so it and every
      setter after it are called, as in the SDK object. But the fog type setter's four compare-and-set stores are expanded
@@ -1476,9 +1476,10 @@ rwD3D9RenderStateCullMode(RwCullMode cullMode)
    (a do/while takes three), the sizes above fit; this function is then the SDK object's, instruction for instruction.
    Two numbers still differ: from GetRenderState's first case to this function's switch, ours 322 against the SDK's 313,
    and between the two functions' jump tables (numbered when the back end compiles each) 209 against 177. */
-/* FAKEMATCH (#2462): an invented __forceinline copy of RwD3D9SetRenderState's body, used only by the fog type setter,
-   whose callees get 178 / 23 of VC6's budget: only one of 40 nodes or less is free (the smallest split is 47/48),
-   and as a static or static __inline it's 872 bytes off from +4 (pfv, #2462 comment 7206564598). The name is ours */
+/* FAKEMATCH (PC #2462): an invented __forceinline copy of RwD3D9SetRenderState's body, used only by the fog type
+   setter, whose callees get 178 / 23 of VC6's budget: only one of 40 nodes or less is free (the smallest split is
+   47/48), and as a static or static __inline it's 872 bytes off from +4 (pfv, PC #2462 comment 7206564598). The name is
+   ours */
 static __forceinline void
 rwD3D9SetRenderStateInline(RwUInt32 state, RwUInt32 value)
 {

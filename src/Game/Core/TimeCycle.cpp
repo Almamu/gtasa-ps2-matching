@@ -1,12 +1,12 @@
 #pragma auto_inline on
 #include "TimeCycle.h"
-// PC-only stub with no name or use in any source (was FAKEMATCH #2914; closed as unimprovable, maintainer 2026-11-19)
-// ReturnFloat is written as a free function with an invented name: nothing in the
+// PC-only stub with no name or use in any source (was FAKEMATCH PC #2914; closed as unimprovable, maintainer
+// 2026-11-19) ReturnFloat is written as a free function with an invented name: nothing in the
 // exe refers to it, so its class, name and parameters are unknown, and only its address puts it here. libGTASA's DWARF
-// declares no float(float) at its place (#3751, wpi). 55f450: the original's run has it after TimeCycle.h's
+// declares no float(float) at its place (PC #3751, wpi). 55f450: the original's run has it after TimeCycle.h's
 // CColourSet() (55f440) and ahead of Clock.h's GetGameClockSeconds (55f460) and GetMinutesSinceMidnight (55f470).
 // cl writes a function where its body is parsed, so right after TimeCycle.h is where a definition takes that place
-// (definition order fitted to the original's layout, untagged: maintainer's ruling 2026-11-28 12:43Z, #3750), with
+// (definition order fitted to the original's layout, untagged: maintainer's ruling 2026-11-28 12:43Z, PC #3750), with
 // Clock.h parsed by this unit under the maths .pch (build.py's MATHS_PCH_UNITS)
 float ReturnFloat(float f) // real name unknown: named from what it does; nothing calls it (was sub_55F450)
 {
@@ -112,7 +112,7 @@ static uint8 aTimeSamples[NUM_TIMECYCLE_HOURS + 1] = {0, 5, 6, 7, 12, 19, 20, 22
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's TimeCycle.cpp has 49 of their 53 values as literals too, and no name
-// is known for them, so they stay numbers (#4452).
+// is known for them, so they stay numbers (PC #4452).
 
 CColourSet::CColourSet(Int32 Time, Int32 Weather)
 {
@@ -186,7 +186,7 @@ CColourSet::CColourSet(Int32 Time, Int32 Weather)
 
 // The three helpers' named results (color, f) are the original's: its DWARF lists them in every inlined copy. They're
 // one more named symbol per copy in CalcColoursForPoint, which gives the bottom red channel's table read the original's
-// stack slot (the #2132 local isn't needed with them, dconst 2026-11-14). On the PS2 each product is a MultNorm (its
+// stack slot (the PC #2132 local isn't needed with them, dconst 2026-11-14). On the PS2 each product is a MultNorm (its
 // lowest bit cleared: CColourSet::Interpolate, 2772a0), and the helpers are inline: the original has no copy of them
 inline float InterpColorFloat(float val1, float mult1, float val2, float mult2)
 {

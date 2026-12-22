@@ -1,11 +1,11 @@
 // The functions are defined in the order of their decl_lines in Android's DWARF, the original's (the exe's order is the
 // compiler's, callees first). GetControllerSettingTextKeyBoard (52fe10) keeps its symbol numbers mod 64 in this order
 // (its literals move by 256): it matched while they moved between 8 fewer and 10 more
-// (docs/symptoms/2026-11-14-1955-*); its room is -7..+11 with AnimBlendAssociation.h read first (#4405, #4885, count-windows; its
-// TheText key and its literals move apart only with text.h's place or this file's own text)
-// FAKEMATCH (#4405): AnimBlendAssociation.h is read here only for its symbols. Ped.h stopped including it, as Android's and
-// libGTASA's DWARF Ped.h don't, which took 299 symbols from ahead of GetControllerSettingTextKeyBoard's (52fe10) keys;
-// read first, its symbols come where the precompiled header's end would put them
+// (docs/symptoms/2026-11-14-1955-*); its room is -7..+11 with AnimBlendAssociation.h read first (PC #4405, PC #4885,
+// count-windows; its TheText key and its literals move apart only with text.h's place or this file's own text)
+// FAKEMATCH (PC #4405): AnimBlendAssociation.h is read here only for its symbols. Ped.h stopped including it, as
+// Android's and libGTASA's DWARF Ped.h don't, which took 299 symbols from ahead of GetControllerSettingTextKeyBoard's
+// (52fe10) keys; read first, its symbols come where the precompiled header's end would put them
 #include "../Animation/AnimBlendAssociation.h"
 #include "controllerconfig.h"
 #include "Pad.h"
@@ -16,7 +16,7 @@
 #include "../win/win.h"
 #include "../Renderer/font.h"
 #include "Camera.h"
-// text.h after Camera.h, where Android's file has it before: with Camera.h's GetViewMatrix body (#3962) that keeps
+// text.h after Camera.h, where Android's file has it before: with Camera.h's GetViewMatrix body (PC #3962) that keeps
 // GetControllerSettingTextKeyBoard's (52fe10) symbol numbers in its window
 #include "../Text/text.h"
 #include "player.h"
@@ -35,7 +35,7 @@
 int32 nUnusedB70178;
 CControllerConfigManager ControlsManager;
 
-// The numbers left bare in this file (#4452) are Android's literals too, or PC's own as Frontend_PC.cpp has them:
+// The numbers left bare in this file (PC #4452) are Android's literals too, or PC's own as Frontend_PC.cpp has them:
 // LoadSettings' 29 bytes of the file's first line into a 50-byte buffer and the settings version 6
 // (Frontend_PC.cpp's SETTINGS_FILE_VERSION, a variable of that unit), the French keyboard's keys by their Latin-1
 // codes (233, e acute, and 0xb2, superscript two), the keys below 255 that are characters, the numpad keys' digits,
@@ -622,7 +622,7 @@ void CControllerConfigManager::InitialiseControllerActionNameArray()
 
     AsciiToGxtChar("TAKE_SCREEN_SHOT", TempGxtString);
     CMessages::GxtStringCopy(m_arrControllerActionName[TAKE_SCREEN_SHOT], TempGxtString, CONTROLLER_ACTION_NAME_LEN);
-    // ME (#3296): libGTASA's pszNames and ndx are mobile's loop naming its touch-widget actions (widget_camera on,
+    // ME (PC #3296): libGTASA's pszNames and ndx are mobile's loop naming its touch-widget actions (widget_camera on,
     // Android's text); PC's action list has no widget actions (rvn2, 2026-11-21)
 
 }

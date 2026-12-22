@@ -75,7 +75,7 @@
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's script11.cpp has 7 of their 7 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 // Its ints left are Android's literals too: the local text buffers' sizes, a char blip's scale of 3 (as script2.cpp's ADD_BLIP_FOR_* commands), the special hydraulics' four script controls, and
 // GIVE_MELEE_ATTACK_TO_CHAR's attacks: 1 none, 2-5 one bit each (0x1-0x8), 6 all four (0xf, the player's default).
 
@@ -1580,7 +1580,7 @@ Int8 CRunningScript::ProcessCommands2000To2099(Int32 CurrCommand)
         CollectParameters(4);
         pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[0]);
         // GetTurnSpeed() where Android reads the member: the original has CPhysical::GetTurnSpeed's copy (470030)
-        // among this file's, after SetTurnSpeed's, and this is the file's one read of a turn speed (#3751)
+        // among this file's, after SetTurnSpeed's, and this is the file's one read of a turn speed (PC #3751)
         TempVec = pVehicle->GetTurnSpeed();
         XComponent = *(float *)&ScriptParams[1];
         YComponent = *(float *)&ScriptParams[2];

@@ -34,7 +34,7 @@
 #include "../Core/ModelIds.h"
 #pragma inline_depth(8)  // the PS2 inlines CVector's constructor inside the headers' inlines too
 
-// The numbers left bare in this file (#4452) are Android's literals too: random turns of a byte centred on 0
+// The numbers left bare in this file (PC #4452) are Android's literals too: random turns of a byte centred on 0
 // (`(GetRandomNumber() & 255) - 128.0f` times a scale), the barrier's random nudges in 16 steps of 0.05f and its
 // own turn scale 0.003f, a weapon roll out of GetRandomNumberInRange(0, 100), the stand-still task's blend delta and
 // the cops' places round a car or van (a data table)
@@ -42,7 +42,7 @@
 // Android's definitions in Android's order. The original's .bss is InOrOut (a43438), then NumRoadBlocks and
 // bGenerateDynamicRoadBlocks in definition order, then the header constants and the constructed arrays. Their zero
 // initialisers stand for that: under /Yu, a zero-initialised global comes after the plain ones, in definition
-// order (docs/symptoms/2026-11-20-1342-*). Android's have none (K, #3296).
+// order (docs/symptoms/2026-11-20-1342-*). Android's have none (K, PC #3296).
 int32 CRoadBlocks::NumRoadBlocks = 0;
 CNodeAddress CRoadBlocks::RoadBlockNodes[MAXNUMROADBLOCKS];
 bool8 CRoadBlocks::InOrOut[MAXNUMROADBLOCKS];
@@ -839,7 +839,7 @@ void CRoadBlocks::CreateRoadBlockBetween2Points(CVector Point1, CVector Point2, 
 }
 
 // The outer test only sets bGenerateDynamicRoadBlocks, and the batch and the node loop run under a test of that flag
-// (#3175). cl knows the flag's value on both paths, so the test leaves no code, but its edge lays the else store and
+// (PC #3175). cl knows the flag's value on both paths, so the test leaves no code, but its edge lays the else store and
 // the script road block right after the Width arm, as the original has them. libGTASA backs the form: it has both of
 // the flag's stores on line-0 rows. An r15c compile of Android's file with this form gives that, because clang sinks
 // the two stores into the flag's test and threads it, and all its other rows and code are unchanged. Android's own

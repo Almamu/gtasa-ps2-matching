@@ -71,7 +71,7 @@
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's EventHandler.cpp has 57 of their 57 values as literals too, and no
-// name is known for them, so they stay numbers (#4452).
+// name is known for them, so they stay numbers (PC #4452).
 // The bare ints are the responses' task arguments: durations and look-at times in milliseconds (ducks, pauses, hands
 // up, kills, chases), random chances out of 1000 or 1024, blood counts and the havoc caused, each used once and
 // written as literals by Android too. The ducks' 0xe0ff and 0x967f are PC's, where Android has 0xffff (see
@@ -3572,11 +3572,11 @@ void CEventHandler::ComputeVehicleToStealResponse(CEvent *pEvent, CTask *pTaskAc
 // Its two task pointer loads follow the symbol number of the "CompPotPedCollResp" literal (first seen here) mod 64: 9
 // buckets out of 64 (55-63) swap them. At /J, with GlobalSpeechContexts.h included as Android's file has it, 5 more
 // symbols ahead of it (any header this file reads) or 49 fewer still matched (docs/symptoms/2026-11-12-1349-*,
-// docs/symptoms/2026-11-12-2326-*). By crU's cwprobe on main 85dc4753c after #3777 the literal is at 20 mod 64: 34 more
-// or 20 fewer still match (cwprobe prints -20..+32, its cap)
-// Count-fragile (#1157): the two loads flip when this unit's count of new symbols changes. The total of every header's
-// additions decides it, mod 64 (all shifts but 27-35 kept it on 2026-11-19, all but 35-43 by crU's cwprobe on main
-// 85dc4753c after #3777), so count what a header change costs this file before making it:
+// docs/symptoms/2026-11-12-2326-*). By crU's cwprobe on main 85dc4753c after PC #3777 the literal is at 20 mod 64: 34
+// more or 20 fewer still match (cwprobe prints -20..+32, its cap)
+// Count-fragile (PC #1157): the two loads flip when this unit's count of new symbols changes. The total of every
+// header's additions decides it, mod 64 (all shifts but 27-35 kept it on 2026-11-19, all but 35-43 by crU's cwprobe on
+// main 85dc4753c after PC #3777), so count what a header change costs this file before making it:
 // docs/symptoms/2026-11-19-1136-count-fragile-functions-follow-a-units-total-new-symbols-mod-64.md
 void CEventHandler::ComputePotentialPedCollideResponse(CEvent *pEvent, CTask *pTaskActive, CTask *pTaskActiveSimplest)
 {

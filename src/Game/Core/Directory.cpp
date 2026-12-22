@@ -50,7 +50,7 @@ void CDirectory::ReadDirFile(const char *pFilename)
 
     fid = CFileMgr::OpenFile(pFilename, "r");  // "r" on the PS2 (D_006677FC)
 
-    char tag[5] = "";  // #4452: the 4-byte tag and a terminator
+    char tag[5] = "";  // PC #4452: the 4-byte tag and a terminator
     int32 numEntries;
     CFileMgr::Read(fid, tag, 4);
     CFileMgr::Read(fid, (char *)&numEntries, sizeof(numEntries));

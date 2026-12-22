@@ -132,7 +132,7 @@ enum AssocGroupId
 };
 
 // libGTASA's DWARF (AnimManagerData.h:204), all 391 names in its order. Each enumerator is one more front-end symbol
-// in every unit including this, and the count-fragile functions (the full list is crU's, #3697:
+// in every unit including this, and the count-fragile functions (the full list is crU's, PC #3697:
 // docs/symptoms/2026-11-21-1049-*) follow each unit's total, mod 64: the last 52 came
 // with Pad.h's PAD_PHASE_* (13), Radar.h's blip shapes and RADAR_AIRSTRIP_* (10) and TaskAnims.h's six names in place
 // of casts (-6), which keep every byte together

@@ -12,10 +12,10 @@
 // streaming.cpp's own headers and its four stubs are placed by the original's layout: its head run of copies (406c90-407410)
 // has each header's copies, and each stub, in the order below, and cl writes a function, a header's inline copies included,
 // where its body is parsed (definition and include order fitted to the original's layout, untagged: maintainer's
-// ruling 2026-11-28 12:43Z, #3750). The original's address of each line's first copy is beside it. ColModel.h's line is
-// new (Entity.h and ClumpModelInfo.h include it too): it puts GetBoundRadius's copy ahead of Camera.h's. The headers with no copy in
-// the run follow, in their old order.
-// The stubs are PC-only, with no name or use in any source (was FAKEMATCH #2901; closed as unimprovable, maintainer
+// ruling 2026-11-28 12:43Z, PC #3750). The original's address of each line's first copy is beside it. ColModel.h's line
+// is new (Entity.h and ClumpModelInfo.h include it too): it puts GetBoundRadius's copy ahead of Camera.h's. The headers
+// with no copy in the run follow, in their old order.
+// The stubs are PC-only, with no name or use in any source (was FAKEMATCH PC #2901; closed as unimprovable, maintainer
 // 2026-11-19): EmptyStreamingFunction0 to EmptyStreamingFunction3 are written as free functions with invented names.
 // Nothing in the exe refers to any of them, so their class, names and parameters are unknown, and only their addresses
 // put them here.
@@ -25,11 +25,11 @@
 // and Streaming.h's, among the ones of the headers below; with it, any place ahead of
 // Camera.h's line puts CMaths', CVector's, CCamera::GetMatrix's and CBaseModelInfo's copies (406ce0-406e30) in the
 // original's order. math.h's three (406c90-406cc0) come ahead of the stub only once the unit has parsed enough IL of
-// its own first (its key about 6,080-8,196, where the lines above give 199). No backed text gives it (sh2, #4475).
-// FAKEMATCH (#4825): Placeable.h is read here only for its IL. It's ~6.9 KB with no copy in the run, and it doesn't
+// its own first (its key about 6,080-8,196, where the lines above give 199). No backed text gives it (sh2, PC #4475).
+// FAKEMATCH (PC #4825): Placeable.h is read here only for its IL. It's ~6.9 KB with no copy in the run, and it doesn't
 // reach Camera.h, which this unit parses itself (rule E1). Camera.h reads it a few lines later anyway. With it, the
 // stub's key is about 7,115. CBoundingBox::GetBoundRadius's copy (406d40) comes after CVector's (406d20) because
-// ColModel.h defines it after CColModel (FAKEMATCH #4863)
+// ColModel.h defines it after CColModel (FAKEMATCH PC #4863)
 // Android's own lines ahead of Camera.h with no copy in the run (IplStore.h, ColStore.h, pathfind.h, record.h, in its
 // order), here instead, still leave the stub ahead of math.h's copies, and libGTASA's streaming.cpp has nothing with a
 // body ahead of its first function, so the tag stays: readable, accepted (fm1, 2026-12-03)
@@ -45,25 +45,25 @@ void EmptyStreamingFunction0() // real name unknown: an empty function nothing c
 // carctrl.h ahead of Entity.h, as Android's streaming.cpp has it (:40, :44): its IL takes the unit past
 // CAnimManager::GetAnimationBlock's offset in the .pch (precompiled_streaming.h has AnimManager.h right after Timer.h),
 // so that copy (406f90) comes after CPopulation's and ahead of CEntity's, as the original's run has it (include order
-// fitted to the original's layout, cen13, #4475)
+// fitted to the original's layout, cen13, PC #4475)
 #include "../Control/carctrl.h"
 #include "../Core/Entity.h"  // 406fa0-407020 CEntity's
 #include "../Control/script.h"  // 407060 CStreamedScripts::GetNumUsersOfStreamedScript
-// Streaming.h declares it (see there). Its body is the unit's own text, here: an (RV) form (was FAKEMATCH #4199;
-// maintainer's ruling 2026-11-27, #3403). Mobile can't tell where the body was: libGTASA (armv7 and arm64) and Android's
-// text have no RequestTxd at all, as mobile streams no txds. PC's bytes accept only a body streaming.cpp parses itself:
-// with Streaming.h precompiled, cl inlines a body in the class or after it into RequestModel (4087e0, 119 bytes off),
-// where the original calls the copy (407100), and streaming.cpp's .bss needs Streaming.h precompiled (pch2, #3258). A
-// plain definition without `inline` gives the same bytes (mbo, rtx). Its place is the original's layout: its copy
-// (407100) comes after script.h's (407060), ahead of RequestAnimations' (407120) and EmptyStreamingFunction1 (407140).
-// Under the unit's own precompiled header (build.STREAMING_PCH_UNITS) Streaming.h's CStreamingInfo copies come ahead of
-// it, as the original's (407070-4070f0), and RequestAnimations' after it once Pools.h's line below is passed. After
-// the include lines RequestTxd's copy would come after RequestAnimations' and leave VehicleModelInfo.h's to cheat.h's
-// copies (4073a0-407410) 0x20 bytes short of the original's addresses
+// Streaming.h declares it (see there). Its body is the unit's own text, here: an (RV) form (was FAKEMATCH PC #4199;
+// maintainer's ruling 2026-11-27, PC #3403). Mobile can't tell where the body was: libGTASA (armv7 and arm64) and
+// Android's text have no RequestTxd at all, as mobile streams no txds. PC's bytes accept only a body streaming.cpp
+// parses itself: with Streaming.h precompiled, cl inlines a body in the class or after it into RequestModel (4087e0,
+// 119 bytes off), where the original calls the copy (407100), and streaming.cpp's .bss needs Streaming.h precompiled
+// (pch2, PC #3258). A plain definition without `inline` gives the same bytes (mbo, rtx). Its place is the original's
+// layout: its copy (407100) comes after script.h's (407060), ahead of RequestAnimations' (407120) and
+// EmptyStreamingFunction1 (407140). Under the unit's own precompiled header (build.STREAMING_PCH_UNITS) Streaming.h's
+// CStreamingInfo copies come ahead of it, as the original's (407070-4070f0), and RequestAnimations' after it once
+// Pools.h's line below is passed. After the include lines RequestTxd's copy would come after RequestAnimations' and
+// leave VehicleModelInfo.h's to cheat.h's copies (4073a0-407410) 0x20 bytes short of the original's addresses
 inline void CStreaming::RequestTxd(int32 index, int32 flags) { RequestModel(index + RESOURCE_ID_TXD, flags); }
 // Pools.h here, not with the headers that have no copy in the run: its IL between RequestTxd and the stub takes the
 // unit past Streaming.h's precompiled RequestAnimations, whose copy then comes ahead of the stub, as the original's
-// (407120, 407140), instead of after CGeneral's (include order fitted to the original's layout, lc3, #4475)
+// (407120, 407140), instead of after CGeneral's (include order fitted to the original's layout, lc3, PC #4475)
 #include "../Core/Pools.h"
 // 407140: after Streaming.h's RequestAnimations copy (407120), ahead of zones.h's
 void EmptyStreamingFunction1() // real name unknown: an empty function nothing calls (was sub_407140)
@@ -73,7 +73,7 @@ void EmptyStreamingFunction1() // real name unknown: an empty function nothing c
 // (407150) comes once the unit's own IL passes its offset in the .pch, and these two lines move it there. They are
 // Android's relative order (zones.h, Radar.h, CutsceneObject.h, Object.h, ..., General.h): their IL puts it after
 // EmptyStreamingFunction1 and ahead of CGeneral's copies, as the original's run has it. This include order is
-// fitted to the original's layout (cen13, #4475)
+// fitted to the original's layout (cen13, PC #4475)
 #include "../Core/zones.h"  // 407150 CTheZones::GetLevelPlayerIsIn
 #include "../Objects/CutsceneObject.h"
 #include "../Objects/Object.h"
@@ -135,12 +135,12 @@ void EmptyStreamingFunction3() // real name unknown: an empty function nothing c
 #include "../RwStuff/ClumpLoad.h"
 #include "../Pipes/PC_PlantsMgr.h"
 
-// The numbers left bare in this file (#4452) are Android's literals too: model ids in the tables below, one-off timings
-// (the channels' load times, the next ped, gang and vehicle loads), frame staggers (& 127 == 106, & 63) and random
-// chances, the boats' 500 height and 80 reach, IsVeryBusy's 5 requests, LoadAllRequestedModels' 10 passes, a sector's
-// 50 units (World.h's macros where the code allows), the death's 3 sectors kept, the loops' model ranges (the first
-// 1000 ids, 50 vehicles), the gangs' first 5 members, LoadScene's 5 zone vehicles, the dealers' and spouses' picks, the
-// moving heli's 0.1f and the boot defaults of ms_memoryAvailable and desiredNumVehiclesLoaded (Streaming.h's
+// The numbers left bare in this file (PC #4452) are Android's literals too: model ids in the tables below, one-off
+// timings (the channels' load times, the next ped, gang and vehicle loads), frame staggers (& 127 == 106, & 63) and
+// random chances, the boats' 500 height and 80 reach, IsVeryBusy's 5 requests, LoadAllRequestedModels' 10 passes, a
+// sector's 50 units (World.h's macros where the code allows), the death's 3 sectors kept, the loops' model ranges (the
+// first 1000 ids, 50 vehicles), the gangs' first 5 members, LoadScene's 5 zone vehicles, the dealers' and spouses'
+// picks, the moving heli's 0.1f and the boot defaults of ms_memoryAvailable and desiredNumVehiclesLoaded (Streaming.h's
 // STREAMING_DEFAULT_* are Init's, other values)
 
 
@@ -270,7 +270,7 @@ CStreamingInfo *CStreamingInfo::GetPrev()
 }
 
 // Android defines CStreamingInfo::SetNext and SetPrev here for SortRequests (its streaming.cpp:1594), which
-// PC hasn't: the original has neither, and LINK 7.0's /OPT:NOREF keeps every function an object emits (#3736)
+// PC hasn't: the original has neither, and LINK 7.0's /OPT:NOREF keeps every function an object emits (PC #3736)
 
 bool CStreamingInfo::InList()
 {
@@ -812,7 +812,7 @@ bool CStreaming::IsObjectInCdImage(int32 index)
 
 void CStreaming::RequestModel(int32 index, int32 flags)
 {
-    // FAKEMATCH (#4349): an invented dead call (rqa's), which only steers RequestAnimations' copy to its place. cl
+    // FAKEMATCH (PC #4349): an invented dead call (rqa's), which only steers RequestAnimations' copy to its place. cl
     // holds the first precompiled partner of RequestModel's call cycle that it references: this makes that RequestIpl,
     // so RequestAnimations' copy comes out in the head run, as the original's (407120). C2 deletes it: the same bytes
     if (0)
@@ -2285,7 +2285,7 @@ void CStreaming::DeleteRwObjectsBehindCamera(int32 memory)
 
     // the forward vector's members read in place, not through CMatrix::GetForward: libGTASA's DWARF has no GetForward
     // inlined here (GetPosition, two lines up, is), and the original has GetForward's copy (41bd10) among carai.cpp's,
-    // a later object (#3751)
+    // a later object (PC #3751)
     dirX = TheCamera.GetMatrix().xy;
     dirY = TheCamera.GetMatrix().yy;
 
@@ -2468,7 +2468,7 @@ void CStreaming::DeleteRwObjectsBehindCamera(int32 memory)
 // IsTxdUsedByRequestedModels) where Android doesn't, and steps the index down in place for each kind, so each removal
 // is RemoveModel of the index stepped back up: RemoveTxd's, RemoveAnimations' and RemoveScript's bodies. The original
 // has the three copies together among this file's (40c180, 40c1a0, 40c1c0), and nothing else here calls
-// RemoveAnimations, so they're written as the calls (#3751)
+// RemoveAnimations, so they're written as the calls (PC #3751)
 bool CStreaming::RemoveLeastUsedModel(uint32 ignoreFlags)
 {
     CStreamingInfo *pToDelete;
@@ -2713,7 +2713,7 @@ bool CStreaming::RemoveLeastUsedTxds(int32 memory)
             if (CTxdStore::GetNumRefs(index) == 0)
             {
                 // RemoveTxd: the same call, and the original waits on its late copy (40c180), coming out after
-                // RemoveUnusedTxds as this does (#3750)
+                // RemoveUnusedTxds as this does (PC #3750)
                 RemoveTxd(index);
                 if (ms_memoryUsed < memory)
                     return true;

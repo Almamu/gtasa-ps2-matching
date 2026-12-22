@@ -6,7 +6,7 @@
 #include "../../../RenderWare/plugin/matfx/effectPipes.h"
 #include <math.h>
 #include <string.h>
-// the original's file works out Camera.h's constants at startup (8507e0, #383)
+// the original's file works out Camera.h's constants at startup (8507e0, PC #383)
 #include "../../Core/Camera.h"
 #include "../../Effects/fx.h"
 #include "../../ModelInfo/VehicleModelInfo.h"
@@ -16,7 +16,7 @@
 
 #include "../../RwStuff/VisibilityPlugins.h"
 
-// The numbers left bare in this file (#4452) are Android's literals too, or PC's own Direct3D values: the specular
+// The numbers left bare in this file (PC #4452) are Android's literals too, or PC's own Direct3D values: the specular
 // light's colours and range, the lighting and shininess scales (1.85f, 24.0f, 100.0f, clamped to 255), the texture
 // matrices' 4 x 4 identity, the vertex declaration's 5 elements and the texture factor's full alpha
 
@@ -286,7 +286,7 @@ void CCustomCarEnvMapPipeline::SetFxEnvTexture(RpMaterial *pMaterial, RwTexture 
     // it (810-820) and `pData->pEnvTexture = fxTexture;` on 825. (spl3, 2026-11-19) r15c gives the same code and DWARF
     // for either arm order, with or without the `== true`, so only that line order tells (Android's `if (fxTexture)`
     // first came from its own text, before wave 23 copied ours).
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #1691).
+    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #1691).
     // The PS2 inlines GetFXMatEnvTexture (507cb8) and tests pData again before the Delete, the test's false arm going
     // on to the texture's setup (507d48)
     if (!fxTexture)

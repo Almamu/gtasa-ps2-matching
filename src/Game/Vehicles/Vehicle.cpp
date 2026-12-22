@@ -264,7 +264,7 @@ bool IsVehiclePointerValid_NotInWorld(CVehicle *pVehicle);
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's Vehicle.cpp has 422 of their 422 values as literals too, and no name
-// is known for them, so they stay numbers (#4452).
+// is known for them, so they stay numbers (PC #4452).
 
 CRideAnimData::CRideAnimData()
 {
@@ -467,8 +467,8 @@ CVehicle::CVehicle(UInt8 CreatedBy)
 }
 
 // libGTASA's order (its Vehicle.cpp:185, 414, 516, 529): the constructor, the destructor, Shutdown, then operator new.
-// The destructor calls functions defined later, so it waits for them and inlines them as the original does (#22), and
-// it comes out after CPool's New, Delete and IsValidPtr copies, as the original's 6e2b40 does (#3751)
+// The destructor calls functions defined later, so it waits for them and inlines them as the original does (PC #22),
+// and it comes out after CPool's New, Delete and IsValidPtr copies, as the original's 6e2b40 does (PC #3751)
 CVehicle::~CVehicle()
 {
     UInt16 passenger_loop;
@@ -851,7 +851,7 @@ uint8 CVehicle::SpecialEntityCalcCollisionSteps(bool &bDoPreCheckAtFullSpeed, bo
 
         {
             CColModel &CarCol = GetColModel();
-            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #1162).
+            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #1162).
             // m_pMat, not GetMatrix(): with GetMatrix() cl loads two of the x products the other way round. The PS2
             // multiplies by the time step after the Abs (0x1689b0)
             float fDivisor = CMaths::Abs(DotProduct(m_vecMoveSpeed, m_pMat->GetForward())) * CTimer::GetTimeStep() /
@@ -1471,7 +1471,7 @@ void CVehicle::InflictDamage(CEntity *pInflictor, eWeaponType WeaponUsed, float 
         return;
 
     // the player's damage halved once the game is all done, as boat.cpp and Bike.cpp write it, where Android's calls
-    // ReduceVehicleDamage: the original has no copy of an inline of that name (#3901)
+    // ReduceVehicleDamage: the original has no copy of an inline of that name (PC #3901)
     if (GetStatus() == STATUS_PLAYER && CStats::GetPercentageProgress() >= 100.0f)
         damage *= 0.5f;
 
@@ -2063,7 +2063,8 @@ Bool8 CVehicle::IsOnItsSide() const
     CVector vCarUp;
     CVector vCarRight;
 
-    // through m_pMat: the original has no copy of CMatrix's const GetRight, which GetMatrix() would call here (#3901)
+    // through m_pMat: the original has no copy of CMatrix's const GetRight, which GetMatrix() would call here
+    // (PC #3901)
     vCarRight = m_pMat->GetRight();
     if (vCarRight.z >= 0.8f || vCarRight.z <= -0.8f)
         return true;
@@ -3436,7 +3437,7 @@ void CVehicle::ProcessBoatControl(tBoatHandlingData *pBoatHandling, float &fPrev
             else
                 fAquaplaneForce = 0.0f;
 
-            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3489).
+            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3489).
             // libGTASA's DWARF has no fAquaplaneLimit; Android's
             // `fAquaplaneForce = MIN(fAquaplaneForce, ...)` turns the forward-speed DotProduct's x product round above
             // (10 bytes at +458), with either operand order there
@@ -3640,7 +3641,7 @@ void CVehicle::ProcessBoatControl(tBoatHandlingData *pBoatHandling, float &fPrev
 
             m_vecTurnSpeed = Multiply3x3(m_vecTurnSpeed, GetMatrix());
 
-            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #1766).
+            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #1766).
             // the brackets round the product, and round the next line's, are pseudo-instructions
             // that end the scheduler's first 80-instruction region where the original's ends
             TurnResistance.x *= 1 / (1 + (1000 * m_vecTurnSpeed.x * m_vecTurnSpeed.x));
@@ -3995,7 +3996,7 @@ void CVehicle::DoSunGlare()
 
                 if (PointsNotShared == 1)
                 {
-                    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2933).
+                    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2933).
                     // declared here; libGTASA's DWARF has CenterCoors with Coors (5570), and
                     // declared there it's 242 bytes off
                     CVector CenterCoors =
@@ -4004,7 +4005,7 @@ void CVehicle::DoSunGlare()
                         1.4f * MIN(ABS(CenterCoors.x - TriangleCoors[0].x), ABS(CenterCoors.y - TriangleCoors[0].y));
                     if (Length > 0.6f)
                     {
-                        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2524).
+                        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2524).
                         // the DWARF inlines operator*(float, CVector) here (5696), Android's
                         // CenterCoors + Length * ToSunVector, which is 1736 bytes off
                         Coors = GetMatrix() * (CenterCoors + CVector(Length * ToSunVector.x, Length * ToSunVector.y,
@@ -6268,7 +6269,7 @@ void CVehicle::FireUnguidedMissile(eOrdnanceType iType, bool bUseFiringRate)
         // bDualCannons doesn't start false: libGTASA's DWARF has it const 1, which r15c gives without the initialiser
         // (the switch's store is then its one value) and not with `= false` (a 0-then-1 list)
         bool bDualCannons;
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3489).
+        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3489).
         // libGTASA's DWARF gives this unused flag no location, which r15c gives only uninitialised
         // (`= false` gives const 0); uninitialised, cl 13 turns the DotProduct's z product round at +86 (6d5196)
         bool bSimultaneousFire = false;
@@ -6490,8 +6491,8 @@ void CVehicle::ProcessSirenAndHorn(bool bHornAvailable)
 {
     if (UsesSiren())
     {
-        // ME (#3296): libGTASA's pWidgetHorn is mobile's horn widget, whose tap-hold time switches the siren (Android's
-        // text); PC reads pad 0's horn history (rvn2, 2026-11-21)
+        // ME (PC #3296): libGTASA's pWidgetHorn is mobile's horn widget, whose tap-hold time switches the siren
+        // (Android's text); PC reads pad 0's horn history (rvn2, 2026-11-21)
         if (!Pads[0].field_111[Pads[0].field_116])
         {
             if (Pads[0].field_111[(Pads[0].field_116 + PAD_HORN_HISTORY_SIZE - 1) % PAD_HORN_HISTORY_SIZE] &&
@@ -6580,7 +6581,7 @@ bool8 CVehicle::DoHeadLightEffect(int32 lightId, CMatrix &matVehicle, bool8 isRi
 
         if (dotProd > dotProdTest && lightToCamDist < 40.0f)
         {
-            // Accepted as the original's: class U, maintainer 2026-11-20 on #3296 (was FAKEMATCH #3027).
+            // Accepted as the original's: class U, maintainer 2026-11-20 on PC #3296 (was FAKEMATCH PC #3027).
             // Chained like the colours below, where Android has two statements in each arm; written
             // as Android's, 6e0a50 is 2 bytes off and 6e1a60 4 (the RegisterCorona's colour pushes)
             if (pHandling->hFlags & HF_HALOGEN_LIGHTS)
@@ -6612,7 +6613,7 @@ bool8 CVehicle::DoHeadLightEffect(int32 lightId, CMatrix &matVehicle, bool8 isRi
             lightIntensity = MIN(1.0f, lightIntensity * 2.0f);
             lightSize *= 4.0f;
         }
-        // Accepted as the original's: class U, maintainer 2026-11-20 on #3296 (was FAKEMATCH #3027).
+        // Accepted as the original's: class U, maintainer 2026-11-20 on PC #3296 (was FAKEMATCH PC #3027).
         // Android has colR and colG as two statements in each arm. Chained, they're one range
         // that takes ebp in DoVehicleLights's inlined copies before colG's piece can hand dotProd back, which matches
         // 6e1a60. libGTASA's rows give each colour block's arms 10 lines (halogen test 10409, RegisterCorona 10420;
@@ -6917,10 +6918,10 @@ void CVehicle::DoReverseLightEffect(int32 lightId, CMatrix &matVehicle, bool8 is
 {
 }
 
-// (hb, 2026-11-17) MATCHES (DoHeadLightEffect's chained colours above, #3027). Read with a logging C2 that also prints
-// the free registers of each dropped range: dotProd's integer range still had ebx when it was dropped. It went in a
-// hand-back when the second corona's colG piece (prio 34, colG's copy of colR) took ebp, together with lightFxId2 and
-// the function-wide byte ranges. So the note below that ebx had already left its free set was wrong. Written
+// (hb, 2026-11-17) MATCHES (DoHeadLightEffect's chained colours above, PC #3027). Read with a logging C2 that also
+// prints the free registers of each dropped range: dotProd's integer range still had ebx when it was dropped. It went
+// in a hand-back when the second corona's colG piece (prio 34, colG's copy of colR) took ebp, together with lightFxId2
+// and the function-wide byte ranges. So the note below that ebx had already left its free set was wrong. Written
 // `colR = colG = lightIntensity * 190.0f;` (and 210.0f), colR and colG are one range (prio 48) that takes ebp first.
 // Nothing is handed back there, dotProd keeps ebx and the type gets ebp, and lightFxId1 is dropped and worked out again
 // at its push (74 -> 0). DoHeadLightEffect (6e0a50) still matches. `colG = colR;` gives the same code.
@@ -6936,7 +6937,7 @@ void CVehicle::DoReverseLightEffect(int32 lightId, CMatrix &matVehicle, bool8 is
 // DoTailLightEffect's lightsOn test (10803:14, two tabs in) is `} else if (lightsOn)`, and with that style Android's
 // statements fill each block's 10 lines exactly. The rows can't choose, so both chains are tagged again. The first
 // block written as Android's (the second as it is) leaves 6e0a50 2 bytes off and 6e1a60 4.
-// (c8e, 2026-11-17) Still 74 (27 masked). #3012's form in DoHeadLightEffect: lightSize's train test (call-free)
+// (c8e, 2026-11-17) Still 74 (27 masked). PC #3012's form in DoHeadLightEffect: lightSize's train test (call-free)
 // written in both halogen arms, the first RegisterCorona after the join: 70 (23 masked). The type's $T then takes ebp
 // as in the original and the early `lea ebp, [esi + 7]` goes, but 449 gets a register (`mov R, 1C1h`: its
 // memory-operand compares doubled) and the identical 0.075f stores are hoisted above the halogen test, which puts
@@ -6985,14 +6986,14 @@ void CVehicle::DoReverseLightEffect(int32 lightId, CMatrix &matVehicle, bool8 is
 // the tie on order 1085/670 > 976/651), and that is still not the original (dotProd in ebx, the type in ebp).
 // lightFxId1 (12) would have to have no range at all (the original's `lea eax, [esi+7]` at the call), which no
 // priority gives: a dropped range gets a stack slot.
-// (fresh, 2026-11-15) Still 74 masked. Colour log (#2451) of each inlined DoHeadLightEffect(1, ...): dotProd's integer
-// range (prio 16) is dropped (`dropped id=144/143`), lightFxId1 (prio 12, orders 906/581) takes ebp and the type's
-// $T (prio 10) ebx. The original has dotProd in ebx, the type in ebp and no register for lightFxId1, so its lightFxId1
-// isn't a range there at all (a coloured-then-dropped range would get a stack slot, not `lea eax, [esi+7]`). Measured
-// with DoHeadLightEffect kept matching: lightFxId1/lightFxId2 declared in the other order, `this + isRight + lightId *
-// 2`, the sums bracketed, `this + 4 + ...`: all 74; Android's forms there - `FindPlayerVehicle(-1, false) == this`
-// (76, 6e0a50 1 byte off), separate colR/colG stores (76, 2 bytes off), `lightPos.x += lightPosLcl.x * -2.0f` (74,
-// matches), the dotProd/distance test in Android's order (88, 212 bytes off).
+// (fresh, 2026-11-15) Still 74 masked. Colour log (PC #2451) of each inlined DoHeadLightEffect(1, ...): dotProd's
+// integer range (prio 16) is dropped (`dropped id=144/143`), lightFxId1 (prio 12, orders 906/581) takes ebp and the
+// type's $T (prio 10) ebx. The original has dotProd in ebx, the type in ebp and no register for lightFxId1, so its
+// lightFxId1 isn't a range there at all (a coloured-then-dropped range would get a stack slot, not `lea eax, [esi+7]`).
+// Measured with DoHeadLightEffect kept matching: lightFxId1/lightFxId2 declared in the other order, `this + isRight +
+// lightId * 2`, the sums bracketed, `this + 4 + ...`: all 74; Android's forms there - `FindPlayerVehicle(-1, false) ==
+// this` (76, 6e0a50 1 byte off), separate colR/colG stores (76, 2 bytes off), `lightPos.x += lightPosLcl.x * -2.0f`
+// (74, matches), the dotProd/distance test in Android's order (88, 212 bytes off).
 // (ch11, 2026-11-13) 2531 -> 1585 bytes off, 223 -> 108 aligned lines. Read off
 // the asm: the tail lights of the lights-off arm take `bForcedOff || !bUseRR` like the lights-on arm's (Android has
 // `!bUseRR` there). cl knows bForcedOff is false in that arm and drops the test, but the `!` is then worked out again at
@@ -7024,7 +7025,7 @@ void CVehicle::DoReverseLightEffect(int32 lightId, CMatrix &matVehicle, bool8 is
 // rows don't outweigh it. The rest are spacing (the
 // lights-off arm's rows sit at its `bForcedOff || !bUseRR`, one character off), so the line table has nothing left
 // for the inlined DoHeadLightEffect(1, ...) register ranges above.
-// (arms, 2026-11-17) Still 74 (27 masked). Statements after a join written into each arm (#3004's lever), 25
+// (arms, 2026-11-17) Still 74 (27 masked). Statements after a join written into each arm (PC #3004's lever), 25
 // generated sites in this function and in DoHeadLightEffect (6e0a50): none below 74/27. Among them, the first corona
 // block or only its RegisterCorona in both halogen arms 127/88 and 323/87, the second's RegisterCorona in both arms
 // 126/89 (6e0a50 stops matching in each), dotProdTest and lightSize set in an else arm 78/31 and 77/31. The corona

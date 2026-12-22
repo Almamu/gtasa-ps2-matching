@@ -73,7 +73,7 @@
 #include "../Control/replay.h"
 
 // Android's strcasecmp calls, by the CRT's own name: General.h's strcasecmp is the old name, which only the
-// original's files before AnimManager.cpp, its first direct reference, call (#3752)
+// original's files before AnimManager.cpp, its first direct reference, call (PC #3752)
 
 // The file's .bss (c0e998-c0fd00): the plain globals defined last to first, from m_LoadedBoats to m_PedGroups, then
 // the flags and counts with an initialiser in the order they're defined (m_bDontCreateRandomGangMembers to
@@ -128,7 +128,7 @@ UInt32 CPopulation::m_TranslationArray[NUM_POP_PED_GROUPS][POP_WORLD_ZONES] = {
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's Population.cpp has 59 of their 59 values as literals too, and no name
-// is known for them, so they stay numbers (#4452).
+// is known for them, so they stay numbers (PC #4452).
 // The bare ints are of the same kind: random chances and ranges, frame staggers, the hours sunbathers and day peds
 // keep, retry counts, usage limits, cop counts by wanted level and delayed weapons' times, each used once and written
 // as literals by Android too.
@@ -1153,7 +1153,7 @@ bool CPopulation::AddToPopulation(float fMinRad, float fMaxRad, float fMinRadClo
                         // The original's latch tests these two before the loop condition, and returns: cl 13 adds no test
                         // the source lacks (docs/decompiling.md, "Statements the asm shows"). libGTASA's latch has
                         // NumPedsInGroup > 1 at line 0, clang having dropped the other, and with no test there its code differs
-                        // (spl3). (fmb, 2026-11-20) Was FAKEMATCH #2529, now a note
+                        // (spl3). (fmb, 2026-11-20) Was FAKEMATCH PC #2529, now a note
                         if (PedInGroup + 1 > NumPedsInGroup || NumPedsInGroup <= 1)
                             return bMorePedsNeeded;
                     }
@@ -1666,8 +1666,8 @@ Int32 CPopulation::ChooseCivilianOccupation(bool bMustBeMale, bool bMustBeFemale
 
     if (!bTestForUsedOccupations)
         return MODEL_MALE01;
-    // A stand-in for text neither binary can recover (was FAKEMATCH #2679), accepted as class K by the
-    // maintainer (#3296, 2026-11-20).
+    // A stand-in for text neither binary can recover (was FAKEMATCH PC #2679), accepted as class K by the
+    // maintainer (PC #3296, 2026-11-20).
     // A stand-in condition; any side-effect-free compare that returns -1 both ways gives these bytes
     if (bAtAttractor)
         return -1;
@@ -2260,14 +2260,14 @@ void CPopulation::PlaceMallPedsAsStationaryGroup(const CVector &vCentrePos, cons
 // __forceinline, and still emits this out-of-line copy that nothing calls, as the original has (613d60)
 // __forceinline is the original's: cl 13 refuses any callee above a hard-coded cost of 450 before scoring it (C2's
 // cmp esi, 1C2h at 10771718), and only __forceinline's site flag skips that check, so the exe's inlined copy proves
-// the keyword (docs/symptoms/2026-11-20-2324-*; maintainer, 2026-11-20, #2536)
+// the keyword (docs/symptoms/2026-11-20-2324-*; maintainer, 2026-11-20, PC #2536)
 __forceinline
 void CPopulation::PlaceCouple(const ePedType malePedType, const Int32 iMaleOccupation, const ePedType femalePedType,
                               const Int32 iFemaleOccupation, const CVector vManPos)
 {
     // an early return, not Android's `if (couple) { ... }`: libGTASA's DWARF has fRadius, bFoundGround, fGroundZ, z,
-    // pManPed and pWomanPed at function level, outside any block (#2958); the rows' odd columns here (4325:9, 4333:8,
-    // 4335:13) are mixed whitespace, as the depth-1 rows (4343:5, 4361:18, 4362:5, 4368:2) show
+    // pManPed and pWomanPed at function level, outside any block (PC #2958); the rows' odd columns here (4325:9,
+    // 4333:8, 4335:13) are mixed whitespace, as the depth-1 rows (4343:5, 4361:18, 4362:5, 4368:2) show
     if (malePedType != PEDTYPE_CIVMALE || femalePedType != PEDTYPE_CIVFEMALE)
         return;
 
@@ -2754,7 +2754,7 @@ Int32 CPopulation::PickRiotRoadBlockCar()
         // The original tests the index's sign before the list (`test edx, edx; jl` to the step), and cl 13 adds no
         // test the source lacks (docs/decompiling.md, "Statements the asm shows"). Two lines without rows sit between
         // MI's and the test's in libGTASA's line table, where clang drops it, as C is never negative. (fmb,
-        // 2026-11-20) Was FAKEMATCH #1082, now a note
+        // 2026-11-20) Was FAKEMATCH PC #1082, now a note
         if (C < 0)
             continue;
         if (((CVehicleModelInfo *)CModelInfo::GetModelInfo(MI))->GetVehicleList() != CARRATING_BIG &&
@@ -2769,7 +2769,7 @@ Int32 CPopulation::PickRiotRoadBlockCar()
         // The original tests the index's sign before the list (`test edx, edx; jl` to the step), and cl 13 adds no
         // test the source lacks (docs/decompiling.md, "Statements the asm shows"). Two lines without rows sit between
         // MI's and the test's in libGTASA's line table, where clang drops it, as C is never negative. (fmb,
-        // 2026-11-20) Was FAKEMATCH #1082, now a note
+        // 2026-11-20) Was FAKEMATCH PC #1082, now a note
         if (C < 0)
             continue;
         if (((CVehicleModelInfo *)CModelInfo::GetModelInfo(MI))->GetVehicleList() != CARRATING_BIG &&

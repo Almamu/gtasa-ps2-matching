@@ -8,7 +8,7 @@
 #include "../Core/Timer.h"
 #include "../Pipes/CustomBuildingRenderer.h"
 #include "../RwStuff/TxdStore.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (855190-855230, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (855190-855230, PC #383)
 #include "../Vehicles/handlingMgr.h"
 #include "../Control/replay.h"
 
@@ -96,11 +96,11 @@ void CSkidmarks::Update()
 // leaves a float loop rolled when it reads as many members through pointers as it stores, before strength reduction
 // (12 and 12 here: the five position reads per vertex, Status and NumPoints, against the twelve setter stores). With
 // the condition reading the numPoints local it reads 11 and copies the loop four times; that's what the dead block
-// and then the by-index U store of FAKEMATCH #2732 (asm9, c2t #4092, aud49 #4096) worked round. The switch reads Type
-// through pSkidmark, as libGTASA's did: its 452:23 is `Type`'s column in `switch(pSkidmark->Type)` (clang gives a
-// member read its member's column, so `aSkidmarks[C].Type` would be at 26 or 27; aud62). With that form the loop's
-// NumPoints read ties the outer pointer's two best candidates, RemoveTime and NumPoints, and the pointer sits at +340
-// instead of +332 (35 bytes) (unr2, 2026-11-25).
+// and then the by-index U store of FAKEMATCH PC #2732 (asm9, c2t PC #4092, aud49 PC #4096) worked round. The switch
+// reads Type through pSkidmark, as libGTASA's did: its 452:23 is `Type`'s column in `switch(pSkidmark->Type)` (clang
+// gives a member read its member's column, so `aSkidmarks[C].Type` would be at 26 or 27; aud62). With that form the
+// loop's NumPoints read ties the outer pointer's two best candidates, RemoveTime and NumPoints, and the pointer sits at
+// +340 instead of +332 (35 bytes) (unr2, 2026-11-25).
 extern void AddPS2SpriteTriangleWithVertexColors(const RwV3d *, const RwTexCoords *, const RwRGBA *, bool);
 
 // Draw the two triangles for this segment and return the next point index.

@@ -20,7 +20,7 @@ float gfRocketFrequencyVariations[3] = {1.08f, 1.0f, 0.92f};
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's AEGlobalWeaponAudioEntity.cpp has 27 of their 27 values as literals
-// too, and no name is known for them, so they stay numbers (#4452).
+// too, and no name is known for them, so they stay numbers (PC #4452).
 
 // No UpdateParameters of its own on the PS2, nor PC's fog horn and waterfall sounds it forgets: the class's vtable
 // (663040) has CAEWeaponAudioEntity's

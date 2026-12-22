@@ -9,9 +9,9 @@
 // the PC-only headers. AddNearbyPedAsRandomPassenger (6f8170) has a tie in its frame (k and pool, 4 bytes and 3
 // references each) that goes the other way at one count in 64 of the symbols ahead of
 // CEntitySeekPosCalculatorXYOffset's vtable (docs/symptoms/2026-11-13-0710-a-frame-tie-*): in this order that's 13 more
-// (crU's cwprobe on main 85dc4753c after #3777: it keeps from 31 fewer to 12 more; 18 more after #3698's include order,
-// 2 more with the order before it); if a header change lands on the bad count, forward declarations here move it off
-// (#1204)
+// (crU's cwprobe on main 85dc4753c after PC #3777: it keeps from 31 fewer to 12 more; 18 more after PC #3698's include
+// order, 2 more with the order before it); if a header change lands on the bad count, forward declarations here move it
+// off (PC #1204)
 #include "train.h"
 #include "handlingMgr.h"
 #include "Heli.h"
@@ -115,7 +115,7 @@ static Int32 TrainConfigs[NUM_TRAIN_CONFIGS][MAX_TRAIN_CARRIAGES] = {
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's train.cpp has 78 of their 78 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 
 CTrain::CTrain(int nModelIndex, UInt8 CreatedBy)
     : CVehicle(CreatedBy)
@@ -793,7 +793,7 @@ void CTrain::DoTrainGenerationAndRemoval()
     if (CTimer::GetTimeInMilliseconds() / TRAIN_NEAR_STATION_CHECK_TIME != CTimer::GetPreviousTimeInMilliseconds() / TRAIN_NEAR_STATION_CHECK_TIME)
     {
         bPlayerNearStation = false;
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3489).
+        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3489).
         // libGTASA's DWARF has S (2709) in a block of its own, as Android's
         // `for (Int32 S = 0; S < 6; S++)` gives it; here it's in the if's block. With the for, cl inlines SetTrainSpeed
         // (792-813 bytes from +ba at 0-28 unused ints, jnt2 2026-11-20). A bare block round this while gives the
@@ -1163,7 +1163,7 @@ bool CTrain::IsNextStationAllowed(CTrain *pTrain)
     PosOnTrack = pEngine->PositionOnTrack;
     FindNextStationPositionInDirection(pEngine->m_nTrainFlags.bDirection, PosOnTrack, &PosOnTrack, &Station);
     // libGTASA's DWARF declares Level an eLevelName (3095), and 3097's columns put it first, converted where it starts
-    // (:6), with GetStatValue at :15 and the `<=` at :12 (was FAKEMATCH #3324, a float Level compared last)
+    // (:6), with GetStatValue at :15 and the `<=` at :12 (was FAKEMATCH PC #3324, a float Level compared last)
     eLevelName Level = CTheZones::GetLevelFromPosition(&aStationCoors[Station]);
     if (Level <= CStats::GetStatValue(CITIES_PASSED) + 1.0f)
         return true;
@@ -1182,7 +1182,7 @@ void CTrain::SkipToNextAllowedStation(CTrain *pTrain)
     {
         FindNextStationPositionInDirection(pEngine->m_nTrainFlags.bDirection, PosOnTrack, &PosOnTrack, &Station);
         // libGTASA's DWARF declares Level an eLevelName (3127), and 3129's columns put it first, converted where it
-        // starts (:7), with GetStatValue at :16, as in IsNextStationAllowed (was FAKEMATCH #3324)
+        // starts (:7), with GetStatValue at :16, as in IsNextStationAllowed (was FAKEMATCH PC #3324)
         eLevelName Level = CTheZones::GetLevelFromPosition(&aStationCoors[Station]);
         if (Level <= CStats::GetStatValue(CITIES_PASSED) + 1.0f)
             break;
@@ -1518,10 +1518,10 @@ bool CTrain::FindSideStationIsOn()
 
 // (solo38, 2026-11-14) Matches in the DWARF's form, with CMaths::Min/Max the original's if/else (Maths.h): DerailSpeed
 // and BendyLimit are statics declared in the function where the DWARF has them (lines 1052 and 1072, no location), the
-// bend test is the DWARF's inlined DotProduct, and the three reference locals FAKEMATCH #2323 had are gone. Under the
-// ternary Min/Max those locals were what turned the average speeds' x terms round; under the if/else body, without
+// bend test is the DWARF's inlined DotProduct, and the three reference locals FAKEMATCH PC #2323 had are gone. Under
+// the ternary Min/Max those locals were what turned the average speeds' x terms round; under the if/else body, without
 // these three changes, the end's (OldPosition - GetPosition()).Magnitude() summed x last instead of first.
-// (u45, 2026-11-13) Matched then with three reference locals (FAKEMATCH #2323): `const CColModel &colModel` for the
+// (u45, 2026-11-13) Matched then with three reference locals (FAKEMATCH PC #2323): `const CColModel &colModel` for the
 // wheel height and `const CVector &vecMax`/`&vecMin` for WagonLength.
 // (ch9, 2026-11-13) The original's instruction count now and one byte longer, 23 lines of an aligned diff from 87,
 // with five statements read off the asm that aren't Android's: the node tests are `NextNode >= NumTrackNodes_T` with the

@@ -112,7 +112,7 @@ static float AE_MAX_PED_SPEED = 0.7f;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's AEPedAudioEntity.cpp has 27 of their 27 values as literals too, and no
-// name is known for them, so they stay numbers (#4452).
+// name is known for them, so they stay numbers (PC #4452).
 
 #define AE_PED_SOUND_STEP(step) (step)
 
@@ -1419,10 +1419,10 @@ void CAEPedAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, float fVolumeOffse
     }
 }
 
-// The four clamps after the bike's go through CLAMP_TO_UNIT, a one-column macro (maintainer, ruling 9 on #3296 covers
-// its body too, 2026-11-20; was FAKEMATCH #2678). libGTASA's rows put each clamp at one column, so the original used a
-// macro; its name isn't known, and its body is spelled so that cl 13 threads it as the original does. The
-// original tests 1.0 < x, jumps straight to the store of 1.0 when that's true, and otherwise tests
+// The four clamps after the bike's go through CLAMP_TO_UNIT, a one-column macro (maintainer, ruling 9 on PC #3296
+// covers its body too, 2026-11-20; was FAKEMATCH PC #2678). libGTASA's rows put each clamp at one column, so the
+// original used a macro; its name isn't known, and its body is spelled so that cl 13 threads it as the original does.
+// The original tests 1.0 < x, jumps straight to the store of 1.0 when that's true, and otherwise tests
 // 0.0 > x and then 1.0 < x again. C2 threads a jump from one float test into a later one only when both jumps have
 // the same IL condition (107043ad; an inverse condition is refused for floats). A bare `!` in a `?:` condition
 // swaps the arms, which turns the retest's condition round, so `!(1.0f < x) ? x : 1.0f` in the retest leaves the

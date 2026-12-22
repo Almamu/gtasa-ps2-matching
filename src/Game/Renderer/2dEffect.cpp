@@ -6,11 +6,11 @@
 #include "../Peds/PedAttractor.h"
 #include "../RwStuff/MemoryMgr.h"
 #include "../RwStuff/TxdStore.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (8544f0-854590, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (8544f0-854590, PC #383)
 #include "../Core/Camera.h"
 #include "../Vehicles/handlingMgr.h"
 
-// The numbers left bare in this file (#4452) are Android's literals too: the road sign flags' two-bit fields as 1-4
+// The numbers left bare in this file (PC #4452) are Android's literals too: the road sign flags' two-bit fields as 1-4
 // lines, 2-16 letters and palettes 0-3 (0 is the largest count), and the older entry/exit format, 4 bytes shorter
 
 RwInt32 g2dEffectPluginOffset;
@@ -551,7 +551,7 @@ uint16 C2dEffect::Roadsign_GetPaletteIDFromFlags(CRoadsignAttrFlags rsFlags)
     return palID;
 }
 
-// FAKEMATCH (#4399): libGTASA has this constructor in class in 2DEffect.h. Defined here, it comes out where the
+// FAKEMATCH (PC #4399): libGTASA has this constructor in class in 2DEffect.h. Defined here, it comes out where the
 // original's 2dEffect.obj has it (6fa6d0, ahead of Init); in class it inlines the later Flush and waits until last.
 inline CEffectUserList::CEffectUserList()
 {

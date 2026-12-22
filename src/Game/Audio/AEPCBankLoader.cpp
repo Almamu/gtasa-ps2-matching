@@ -3,7 +3,7 @@
 // order within a folder, code and .rdata alike. This object's code (4dfb10-4e0930) and strings (85f118-85f178) sit
 // between AEGlobalWeaponAudioEntity.cpp's and AEPedAudioEntity.cpp's, where those two units sort, and AEBankLoader.cpp's
 // own slot, after AEAudioUtility.cpp's, is empty. The one object interleaves what Android splits between
-// AEBankLoader.cpp and AEMP3BankLoader.cpp, so all those functions are here, in the original's order (#3751,
+// AEBankLoader.cpp and AEMP3BankLoader.cpp, so all those functions are here, in the original's order (PC #3751,
 // docs/symptoms/2026-11-22-0700-*). The class names are Android's, as PC's aren't known: the PC units have no code, and
 // the exe names no loader class.
 #include <string.h>
@@ -14,7 +14,7 @@
 #include "../RwStuff/MemoryMgr.h"
 #include "../IOP/cdstream/CdStream.h"
 
-// The numbers left bare in this file (#4452): the subscripts of UpdateVirtualChannels' FAKEMATCH block (the virtual
+// The numbers left bare in this file (PC #4452): the subscripts of UpdateVirtualChannels' FAKEMATCH block (the virtual
 // channels written out, explained there), a lone sound's first 4 sectors, the headroom's hundredths, the sectors' >> 11
 // (CDSTREAM_SECTOR_SIZE's 2048, as shifts) and the pak file name's buffer
 
@@ -347,7 +347,7 @@ UInt8 CAEMP3BankLoader::GetSoundLoadingStatus(UInt16 BankID, UInt16 SoundID, Int
     return 0;
 }
 
-// Matched (asm11, 2026-11-16) with two dead flag blocks, FAKEMATCH #2740: asm8's block at the top (below) for the
+// Matched (asm11, 2026-11-16) with two dead flag blocks, FAKEMATCH PC #2740: asm8's block at the top (below) for the
 // address sum's wrap, and a dead read of LoopStartOffset after `LoopStartOffset *= 2;` and the call (now a dead store, below), which keeps the
 // doubled value a def of LoopStartOffset, coloured in edi: `add edi, edi; push edi` with no scratch pick, so the two
 // stores after it take the original's edx/ecx. `LoopStartOffset * 2` passed directly (or `*=` with nothing reading it
@@ -372,7 +372,7 @@ UInt8 CAEMP3BankLoader::GetSoundLoadingStatus(UInt16 BankID, UInt16 SoundID, Int
 // i.e. made after it. KeepIt round m_pBankSlotData, the Bank read, curSound or curBankSlot, a false bDebug flag's dead
 // def ahead of the Bank read, `(m_pBankSlotData + curBankSlot)->Bank` and an int index all leave the numbers and the
 // code as they are (16 masked).
-// (rotsweep, 2026-11-15) cl 13's picker log (#2612): the scratch renames all follow from the address sum's order
+// (rotsweep, 2026-11-15) cl 13's picker log (PC #2612): the scratch renames all follow from the address sum's order
 // below, not from a turn of their own. Summing (slot + sound * 12) first, as the original does, frees the slot
 // offset's eax at that lea while the base holds edx, so the round-robin pick from edx wraps to eax; replaying the
 // picks from there gives the original's registers in the SoundBytes arm (lea edx / load eax) and at the two stores
@@ -401,10 +401,10 @@ UInt8 CAEMP3BankLoader::GetSoundLoadingStatus(UInt16 BankID, UInt16 SoundID, Int
 // round each early read, compare and subtraction leave it at 16 (integer brackets add no node).
 void CAEBankLoader::UpdateVirtualChannels(tVirtualChannelSettings *pSettings, Int16 *pSoundLengths, Int16 *pLoopTimes)
 {
-    // FAKEMATCH (#2740): a dead debug block, folded away with no code. Its flag survives to value numbering, so its 49
-    // statements move C2's late temporaries by +721 and the slot offset's and bank-slot base's straddle the 1024 wrap:
-    // the address is summed as the original's. Without it, 15 bytes at +5b; pointer locals 202+ (pal, 7208039294).
-    // The block's subscripts are the virtual channels, 0 to 47, written out one statement each.
+    // FAKEMATCH (PC #2740): a dead debug block, folded away with no code. Its flag survives to value numbering, so its
+    // 49 statements move C2's late temporaries by +721 and the slot offset's and bank-slot base's straddle the 1024
+    // wrap: the address is summed as the original's. Without it, 15 bytes at +5b; pointer locals 202+ (pal,
+    // 7208039294). The block's subscripts are the virtual channels, 0 to 47, written out one statement each.
     bool bDebug = false;
     if (bDebug)
     {
@@ -504,11 +504,11 @@ void CAEBankLoader::UpdateVirtualChannels(tVirtualChannelSettings *pSettings, In
                         }
 
                         // A stand-in for code the PC binary proves was there and neither binary's text recovers (was
-                        // FAKEMATCH #2740), on class K's footing (#3296, 2026-11-20: a dead store the PC binary proves,
-                        // in PC-only code). The original doubles the offset in LoopStartOffset's own register (`add
-                        // edi, edi; push edi`), so the doubled value was LoopStartOffset's def, read again after the
-                        // call: with nothing reading it, `*= 2` is a scratch temporary, `lea edx, [edi + edi]`, whose
-                        // pick also turns the pSoundLengths/pLoopTimes reloads' edx and ecx round
+                        // FAKEMATCH PC #2740), on class K's footing (PC #3296, 2026-11-20: a dead store the PC binary
+                        // proves, in PC-only code). The original doubles the offset in LoopStartOffset's own register
+                        // (`add edi, edi; push edi`), so the doubled value was LoopStartOffset's def, read again after
+                        // the call: with nothing reading it, `*= 2` is a scratch temporary, `lea edx, [edi + edi]`,
+                        // whose pick also turns the pSoundLengths/pLoopTimes reloads' edx and ecx round
                         // (docs/symptoms/2026-11-16-0048-*). Nothing in the binary reads it there, so that later
                         // reference left no code; this store, overwritten below with no call between, stands in for it
                         // (dbg, 2026-11-26: without it the 72 differing bytes are only the lea, those reloads and the

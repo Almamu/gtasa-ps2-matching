@@ -12,10 +12,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-// the original's file works out Camera.h's constants at startup (8509a0, #383)
+// the original's file works out Camera.h's constants at startup (8509a0, PC #383)
 #include "../Core/Camera.h"
 
-// The numbers left bare in this file (#4452): LoadPlantsDat's `case`s are plants.dat's columns in order
+// The numbers left bare in this file (PC #4452): LoadPlantsDat's `case`s are plants.dat's columns in order
 // (NUM_PLANT_CONFIG_FIELDS of them, each case naming its field), the grass slots' subscripts are written out one by
 // one, and the rest are buffer sizes, full white, the grass meshes' 8 packets per model and their alpha distances
 

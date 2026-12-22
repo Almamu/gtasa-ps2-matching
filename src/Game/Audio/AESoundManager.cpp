@@ -12,9 +12,9 @@
 
 static float AE_SLOW_MO_FREQ_SCALING_FACTOR = 0.5f;
 
-// The numbers left bare in this file (#4452): the start percentage's 100.0f (a play time given as a percentage of the
-// sound's length), as Android writes it. Named since: the flags PlaySound gets, as AEAudioHardware.h's AE_CHANNEL_* (each getter's 0
-// or 1 times its bit)
+// The numbers left bare in this file (PC #4452): the start percentage's 100.0f (a play time given as a percentage of
+// the sound's length), as Android writes it. Named since: the flags PlaySound gets, as AEAudioHardware.h's AE_CHANNEL_*
+// (each getter's 0 or 1 times its bit)
 
 CAESoundManager AESoundManager;
 

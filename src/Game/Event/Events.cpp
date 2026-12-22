@@ -45,7 +45,7 @@
 #include "../Task/TaskCarUtils.h"
 #include "../Task/TaskCollisionResponse.h"
 // weather.h after TaskCollisionResponse.h: the unit parses it itself (build.SHORT_PCH_UNITS), so CWeather::IsRaining
-// comes where the original has it (an include fitted to the original's layout, #3751 fpa)
+// comes where the original has it (an include fitted to the original's layout, PC #3751 fpa)
 #include "../Renderer/weather.h"
 // PedGroup.h and Pools.h after TaskCollisionResponse.h and weather.h, in the order of the original's copies:
 // TaskCollisionResponse.h's (4abf10-4abf40), CWeather::IsRaining (4abf50), then
@@ -122,7 +122,7 @@ float CEventGunShotWhizzedBy::ms_fThresholdDist = 2.0f;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's Events.cpp has 45 of their 45 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 
 CEvent::CEvent()
     : m_bIsPersistent(false),
@@ -152,7 +152,7 @@ bool CEvent::IsValid(CPed *pPed) const
 
 // The quiet sound's position through CEventSoundQuiet::GetTargetPosAtHeardTime, where Android reads the member as a
 // friend: libGTASA's DWARF has the member private and no friend in that class, and the original has the getter's copy
-// (4abd10) among this file's (#3751)
+// (4abd10) among this file's (PC #3751)
 float CEvent::GetSoundLevel(const CEntity *pSourceEnt, const CVector &vecMicPos) const
 {
     // two tests on the PS2, each with its own `return 0.0f` (0x3DE36C, 0x3DE3A8)

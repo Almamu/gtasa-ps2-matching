@@ -27,7 +27,7 @@ enum
 };
 
 // half of a glyph's height h at scale s, as PrintChar's rectangles and GetHeight take it, with the / 2.0f of Android's
-// GetHeight. Its parentheses keep cl from folding the two constants into one multiply by 16 (#1143)
+// GetHeight. Its parentheses keep cl from folding the two constants into one multiply by 16 (PC #1143)
 // real name unknown: named from its use in CFont::PrintChar and GetHeight (was UNK_MACRO_718A10)
 #define HALF_GLYPH_HEIGHT(s, h) (((s) * (h)) / 2.0f)
 

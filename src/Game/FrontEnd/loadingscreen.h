@@ -5,7 +5,7 @@
 #include "../Renderer/sprite2d.h"
 
 // defined in streaming.cpp: Android's declaration (loadingscreen.h:8), without its extern "C" as PC's symbol is C++'s
-// (?bLoadingScene@@3_NA); a count payment for the audio headers' move out of the precompiled header (#3751, aeh)
+// (?bLoadingScene@@3_NA); a count payment for the audio headers' move out of the precompiled header (PC #3751, aeh)
 extern bool bLoadingScene;
 
 // Real names unknown for the defines below: Android has the literals, and libGTASA's DWARF has no constants for them.
@@ -68,7 +68,7 @@ class CLoadingScreen
     static float m_PercentLoaded;
     static float m_TimeStartedLoading;
     static float m_TimeBarAppeared;
-    // #4452: the GXT messages' 80 and the pop-up's 16 characters, as Android has them
+    // PC #4452: the GXT messages' 80 and the pop-up's 16 characters, as Android has them
     static char m_LoadingGxtMsg1[80];
     static char m_LoadingGxtMsg2[80];
     static char m_PopUpMessage[16];

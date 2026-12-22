@@ -1,5 +1,5 @@
 #include "explosion.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (855920-8559c0, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (855920-8559c0, PC #383)
 #include "../Core/Camera.h"
 #include "../Vehicles/handlingMgr.h"
 #include "../Audio/AEExplosionAudioEntity.h"
@@ -37,7 +37,7 @@ static CExplosion gaExplosion[MAX_EXPLOSIONS];
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's Explosion.cpp has 31 of their 31 values as literals too, and no name
-// is known for them, so they stay numbers (#4452).
+// is known for them, so they stay numbers (PC #4452).
 
 void CExplosion::Initialise()
 {

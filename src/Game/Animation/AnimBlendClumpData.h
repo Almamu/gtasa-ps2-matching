@@ -83,8 +83,8 @@ class CAnimBlendClumpData
 
 public:
     // throw(): RpAnimBlendAllocateData's `new CAnimBlendClumpData` (4d5f50) has no exception handling in the original,
-    // the only function in the game missing the EH /GX would give it (#533's scan of all 366 units); this may well be
-    // the original's own spelling, and stands in for a per-file /GX- otherwise (maintainer, 2026-11-19)
+    // the only function in the game missing the EH /GX would give it (PC #533's scan of all 366 units); this may well
+    // be the original's own spelling, and stands in for a per-file /GX- otherwise (maintainer, 2026-11-19)
     CAnimBlendClumpData() throw();
     ~CAnimBlendClumpData();
     void SetNumberOfBones(int32 num);

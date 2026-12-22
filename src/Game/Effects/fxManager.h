@@ -12,7 +12,7 @@
 // 800 on the PS2: FxManager_c::Init's new[] is 800 * 60 + 16 bytes (0x3D4110)
 #define FX_NUM_EMITTER_PARTICLES 800  // the particles all emitters share
 // a random float in [-1, 1), as the effects write it (needs rand from stdlib.h). Its own parentheses are what
-// FxInfoNoise_c::GetValue and FxInfoJitter_c::GetValue need (#1766), and the other matched users take it too; the
+// FxInfoNoise_c::GetValue and FxInfoJitter_c::GetValue need (PC #1766), and the other matched users take it too; the
 // product's own parentheses are what FxEmitter_c::CreateParticle (4a2580) and FxInfoGroundCollide_c::GetValue (4a7100),
 // both matched now, need: Android's `(rand() % 10000) * 0.0002f - 1.0f` leaves them 33 bytes off
 #define FX_RAND_SIGNED() (((rand() % 10000) * 0.0002f) - 1.0f)

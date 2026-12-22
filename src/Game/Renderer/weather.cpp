@@ -42,7 +42,7 @@ float Windyness[WEATHER_LAST] = {0.0f, 0.25f, 0.0f, 0.2f, 0.7f, 0.25f, 0.0f, 0.7
 
 // Android's definitions (its 42-84), in the order the original's .bss (c812a8-c81410) needs. Under the precompiled
 // header the plain ones come out last defined first (TrafficLightsBrightness at c812a8 to OldWeatherType at c81320),
-// then those with a zero initialiser in definition order (Rain at c81324 to Earthquake at c81340: class K, #3296),
+// then those with a zero initialiser in definition order (Rain at c81324 to Earthquake at c81340: class K, PC #3296),
 // then the header constants and the constructed ones (m_WeatherAudioEntity, WindDir, TwisterPos). Rain and AddRain's
 // pPrevRain lead the zero-initialised run, where Android has Rain after InTunnelness and pPrevRain at AddRain
 CAEWeatherAudioEntity CWeather::m_WeatherAudioEntity;
@@ -435,7 +435,7 @@ Int8 WeatherTypesListDesert[WEATHER_LIST_LENGTH] =
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's weather.cpp has 94 of their 94 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 // Its ints are Android's literals too: random chances out of 256 or 65536 (lightning's 24 and 200), the lightning's
 // pad shake, the hours the sun glare shows, the water fog's 95 percent, and the wind variation's 1024 and 256 ms steps
 // and table offsets
@@ -775,7 +775,7 @@ void CWeather::Update()
     WindDir.z = 0.0f;
 
     // Accepted as the original's: RV, PC's own code excludes mobile's form
-    // (maintainer, 2026-11-20, #3296; was FAKEMATCH #3324).
+    // (maintainer, 2026-11-20, PC #3296; was FAKEMATCH PC #3324).
     // libGTASA's DWARF declares VarIndex Int32 (line 794); the original reduces `(VarIndex + n) % NUM_WIND_VARIATIONS` with a plain
     // `and 0xf`, an unsigned remainder, where an Int32 gives cl's signed one (`and 0x8000000f; jns; dec; or -16; inc`,
     // the form this function uses for its signed `% 64` earlier) and is 793 bytes off
@@ -839,7 +839,7 @@ void CWeather::Update()
     // (rvs) libGTASA's bPlayerInAir (DWARF 856) is set when the player is climbing, as PC's code has it: under r15c
     // this text gives libGTASA's instructions (the cbz at 858:2, the `&&` leading the second line at the if's column;
     // the select at 858:82, one column left of ours, `)==`) and its location list (const 0 for 0x34 bytes from the
-    // first call, then const 1). Was an RV note (aud7; maintainer 2026-11-20, #3296) that took the select's register
+    // first call, then const 1). Was an RV note (aud7; maintainer 2026-11-20, PC #3296) that took the select's register
     // for the local, so read the local as its negation
     bool bPlayerInAir = false;
     if (FindPlayerPed()->GetPedIntelligence()->GetTaskActiveSimplest()
@@ -941,10 +941,10 @@ void CWeather::AddSandStormParticles()
     RoughPos.x += TheCamera.GetMatrix().GetForward().x * 10.0f;
     RoughPos.y += TheCamera.GetMatrix().GetForward().y * 10.0f;
 
-    // Accepted as the original's, one of equal forms: class T, maintainer 2026-11-20 on #3296 (was FAKEMATCH #2933).
-    // The bare braces give vel libGTASA's block scope (DWARF 1110); there the block is the arm of a mobile settings
-    // test (row 1102, the Pos statements two tabs in) that PC doesn't have. The alternative, vel at function level,
-    // gives the same bytes.
+    // Accepted as the original's, one of equal forms: class T, maintainer 2026-11-20 on PC #3296 (was FAKEMATCH
+    // PC #2933). The bare braces give vel libGTASA's block scope (DWARF 1110); there the block is the arm of a mobile
+    // settings test (row 1102, the Pos statements two tabs in) that PC doesn't have. The alternative, vel at function
+    // level, gives the same bytes.
     {
         Pos = RoughPos;
         Pos.x += CGeneral::GetRandomNumberInRange(-20.0f, 20.0f);

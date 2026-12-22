@@ -6,13 +6,13 @@
 #include "../Control/pathfind.h"
 #include "../ModelInfo/BaseModelInfo.h"
 #include "../ModelInfo/ModelInfo.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (850140-8501e0, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (850140-8501e0, PC #383)
 #include "../Vehicles/handlingMgr.h"
 
 // Android's definitions in Android's order. The original's .bss (bc4090-bc40bc) is the plain ones reversed,
 // m_colBounds to m_iCachingColSize, then m_iCacheState to m_iNumColBounds in definition order. Their `= 0`s stand
 // for that: under /Yu, a zero-initialised global comes after the plain ones (docs/symptoms/2026-11-20-1342-*).
-// Android's have no initialisers (K, #3296).
+// Android's have no initialisers (K, PC #3296).
 CColAccel::CacheState CColAccel::m_iCacheState = STATE_NONE;
 char *CColAccel::mp_cCacheName = "MODELS\\CINFO.BIN";
 CColAccelItem *CColAccel::mp_caccColItems = NULL;
@@ -20,7 +20,7 @@ int32 CColAccel::m_iNumColItems = 0;
 int32 CColAccel::m_iCachingColSize;
 CIplAccelItem *CColAccel::mp_caccIPLItems = NULL;
 int32 CColAccel::m_iNumIPLItems = 0;
-int32 CColAccel::m_iCachingIPLSize = 20000;  // #4452: the IPL cache's starting room, Android's literal
+int32 CColAccel::m_iCachingIPLSize = 20000;  // PC #4452: the IPL cache's starting room, Android's literal
 int32 CColAccel::m_iNumSections = 0;
 int32 *CColAccel::m_iSectionSize;
 IplDef *CColAccel::m_iplDefs;

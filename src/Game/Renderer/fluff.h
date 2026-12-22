@@ -31,7 +31,7 @@ public:
     float dY;
     float dZ;
     float Brightness;
-    UInt8 ScrollValues[40];  // #4452: Android's size; CScrollBar's functions aren't in C yet
+    UInt8 ScrollValues[40];  // PC #4452: Android's size; CScrollBar's functions aren't in C yet
     UInt8 Type;
     bool Active;
     UInt8 R;

@@ -9,11 +9,11 @@
 #include "../Core/Timer.h"
 #include "../Maths/Vector.h"
 // Android's file reaches Camera.h through Physical.h, Entity.h, ModelInfo.h and BaseModelInfo.h, and the original's works
-// out its MIN_HORIZONTAL_ACCEL at startup (84c520, #383): its 0.005 at 85f0f4 is the first .rdata after AEDataStream.cpp's
-// and its store, b612e8, the first .bss after it
+// out its MIN_HORIZONTAL_ACCEL at startup (84c520, PC #383): its 0.005 at 85f0f4 is the first .rdata after
+// AEDataStream.cpp's and its store, b612e8, the first .bss after it
 #include "../Core/Camera.h"
 
-// The numbers left bare in this file (#4452) are Android's literals too: the sounds' roll-off (2.0f) and frequencies
+// The numbers left bare in this file (PC #4452) are Android's literals too: the sounds' roll-off (2.0f) and frequencies
 // (1.0f). Named since: the doors' gaps and limits and the clank's pitch (AEDoorAudioEntity.h), and the sound's flags
 // (AESoundManager.h's SOUND_*)
 

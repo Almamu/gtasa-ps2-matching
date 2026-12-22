@@ -5,7 +5,7 @@
 /* What the D3D9 driver's rasters (the SDK's driver/d3d9/d3d9raster.c) share with the rest of the driver. Only what's
    been used so far is here, at the offsets the asm uses */
 
-/* The numbers left in this file: the palette's 256 entries of 4 bytes (0x400) and the flags' 4-bit fields (#4452) */
+/* The numbers left in this file: the palette's 256 entries of 4 bytes (0x400) and the flags' 4-bit fields (PC #4452) */
 
 /* The driver's plugin data in each RwRaster, at _RwD3D9RasterExtOffset */
 typedef struct _rwD3D9RasterExt _rwD3D9RasterExt;

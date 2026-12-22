@@ -3,7 +3,7 @@
 /* The file's RCS id, which the exe holds with these bytes */
 static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/driver/common/ssematml.c#1 $";
 
-/* Not in the ports (#4472): they're inline asm, and the ports' d3d9device.c gives RenderWare bamatrix.c's and
+/* Not in the ports (PC #4472): they're inline asm, and the ports' d3d9device.c gives RenderWare bamatrix.c's and
    bavector.c's own C multiplies in their place */
 /* Intel SSE matrix and vector multiplies (the SDK's driver/common/ssematml.obj in rwcore.lib, stamped 48 build 9044, which
    has the same bytes as the game). Android has no x86 code, so these are the asm, as inline assembly; the names are the

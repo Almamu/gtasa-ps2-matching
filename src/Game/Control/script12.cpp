@@ -50,7 +50,7 @@
 #include "gangwars.h"
 // CutsceneMgr.h and tag.h after gangwars.h: the unit parses them itself (build.SHORT_PCH_UNITS), and the original's
 // copy run ends with CCutsceneMgr::GetCutsceneOffset and CTagManager::GetNumTagged (4746f0, 474700), after
-// CGangWars::GetTerritoryUnderControlPercentage (4746e0) (includes fitted to the original's layout, #3751 fpa)
+// CGangWars::GetTerritoryUnderControlPercentage (4746e0) (includes fitted to the original's layout, PC #3751 fpa)
 #include "../Animation/CutsceneMgr.h"
 #include "tag.h"
 #include "../FrontEnd/Radar.h"
@@ -91,7 +91,7 @@
 #include "../Weapons/explosion.h"
 #include "../skeleton/skeleton.h"
 #include "../Core/ModelIds.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (84a960-84aa00, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (84a960-84aa00, PC #383)
 #include "../Vehicles/handlingMgr.h"
 
 // Maths.h's DEGTORAD: its outer brackets change how cl schedules the product, and the original's conversions in this
@@ -100,7 +100,7 @@
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's script12.cpp has 3 of their 3 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 // Its ints left are Android's literals too: the local text buffers' sizes, a menu's eleven optional labels (one
 // argument each), the closest-search's 9999 start and an intro rectangle's black at alpha 190.
 
@@ -301,7 +301,7 @@ Int8 CRunningScript::ProcessCommands2200To2299(Int32 CurrCommand)
         return 0;
     case COMMAND_TASK_USE_CLOSEST_MAP_ATTRACTOR:
     {
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3818).
+        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3818).
         // libGTASA's DWARF declares pNearestEffect/pNearestEntity in vPos's block (636/637), and its
         // rows there are the NULL stores: Android's `C2dEffect *pNearestEffect = NULL;` at the stores below. Declared
         // there, cl 13's frame changes (1232 bytes off from +17)
@@ -1104,8 +1104,8 @@ Int8 CRunningScript::ProcessCommands2300To2399(Int32 CurrCommand)
         CPostEffects::ScriptHeatHazeFXSwitch(ScriptParams[0]);
         return 0;
     case COMMAND_IS_HELP_MESSAGE_BEING_DISPLAYED:
-        // ME (#3296): libGTASA's nNumQueuedMessages and pWidgetHelpText are mobile's help-widget query here (Android's
-        // text); PC asks CHud whether a help message is shown (rvn2, 2026-11-21)
+        // ME (PC #3296): libGTASA's nNumQueuedMessages and pWidgetHelpText are mobile's help-widget query here
+        // (Android's text); PC asks CHud whether a help message is shown (rvn2, 2026-11-21)
         LatestCmpFlagResult = CHud::HelpMessageShown();
         UpdateCompareFlag(LatestCmpFlagResult);
         return 0;

@@ -1,11 +1,11 @@
 // config/functions.csv files these seven under localisation.cpp, as placeholders after its last function. They are
-// Android's obrstr.cpp, in its order (#176)
+// Android's obrstr.cpp, in its order (PC #176)
 #include "obrstr.h"
 #include "Debug.h"
 #include <string.h>
 
-// The numbers left bare in this file (#4452), Android's literals too: the two 128-byte strings and the decimal digits'
-// base 10
+// The numbers left bare in this file (PC #4452), Android's literals too: the two 128-byte strings and the decimal
+// digits' base 10
 char obrstr[128];
 char obrstr2[128];
 

@@ -18,7 +18,7 @@ class CAnimNameDescriptor
 public:
     // through Clear, as libGTASA's DWARF has it (Clear inlined in this constructor), where Android's text writes the two
     // stores: the original has Clear's copy (46a390) among script10.cpp's, whose patrol route code default-constructs
-    // one and calls nothing else that clears (#3751)
+    // one and calls nothing else that clears (PC #3751)
     CAnimNameDescriptor() { Clear(); }
     CAnimNameDescriptor(const char *pAnimName, const char *pGroupName)
     {
@@ -250,7 +250,7 @@ public:
 };
 
 // The anim tasks below blend their animation in with a delta of 4.0f (the timed ones out with -4.0f), Android's literal
-// for them all (#4452)
+// for them all (PC #4452)
 class CTaskSimpleHitFromFront : public CTaskSimpleRunAnim
 {
 public:
@@ -276,8 +276,8 @@ public:
 };
 
 // Android's TaskAnims.h:377 (libGTASA's DWARF has it too). TaskCollisionResponse.cpp, which calls the constructor
-// (652ee0), defined it and CTaskSimpleHitWall itself to keep them out of EventHandler.cpp's count (#1157): here they
-// pay for CTaskComplexLeaveCarAndDie's inline constructor, Clone and GetTaskType in TaskCar.h (#3751)
+// (652ee0), defined it and CTaskSimpleHitWall itself to keep them out of EventHandler.cpp's count (PC #1157): here they
+// pay for CTaskComplexLeaveCarAndDie's inline constructor, Clone and GetTaskType in TaskCar.h (PC #3751)
 class CTaskSimpleHitFromBehind : public CTaskSimpleRunAnim
 {
 public:

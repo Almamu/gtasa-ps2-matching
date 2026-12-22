@@ -360,7 +360,7 @@ public:
     uint8 GetNumPossibleColours() { return m_numPossibleColours; }
     void ChooseVehicleColour(uint8 &col1, uint8 &col2, uint8 &col3, uint8 &col4, int32 inc);
     // libGTASA's DWARF declares these two (VehicleModelInfo.h:389, 394), as Android's VehicleModelInfo.h does, and no
-    // unit of libGTASA defines them; they pay for the count-fragile units' header moves (#3499)
+    // unit of libGTASA defines them; they pay for the count-fragile units' header moves (PC #3499)
     void AvoidSameVehicleColour(UInt8 *, UInt8 *, UInt8 *, UInt8 *);
     static void UpdateVehicleColour(RpClump *, CVehicleModelInfo *);
     void DisableEnvMap();

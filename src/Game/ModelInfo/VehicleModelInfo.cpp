@@ -25,7 +25,7 @@
 
 #include "../RwStuff/NodeNamePlugin.h"
 
-// The numbers left bare in this file (#4452) are Android's literals too: the material name prefixes' lengths for
+// The numbers left bare in this file (PC #4452) are Android's literals too: the material name prefixes' lengths for
 // strncmp ("remap", "windscreen", "toprotor", "rearrotor"), name buffers, the four car colours by index (ms_currentCol,
 // m_lastCol, m_possibleColours: primary to quaternary, as VEHICLE_MATCOL_* test them), the four lights and wheels, the
 // passenger seats' counts (a coach or bus's 8, three doors for an unknown model), gStoredMaterials' room, the
@@ -38,7 +38,7 @@ int8 CVehicleModelInfo::ms_compsToUse[2] = {-2, -2};
 // ms_vehicleColourTable, m_pInfoPool), then the run from gbUseCarColTex (b4e684) to initialised (b4e6bc) in definition
 // order, then the header constants and ms_linkedUpgrades. That run's zero initialisers stand for that: under /Yu, a
 // zero-initialised global comes after the plain ones, in definition order (docs/symptoms/2026-11-20-1342-*). Android's
-// have none (K, #3296).
+// have none (K, PC #3296).
 bool gbUseCarColTex = false;
 
 CPool<CVehicleModelInfo::CVehicleStructure, CVehicleModelInfo::CVehicleStructure>
@@ -540,7 +540,7 @@ static int32 wheelIds[4] = {CAR_WHEEL_LF, CAR_WHEEL_LR, CAR_WHEEL_RF, CAR_WHEEL_
 // Saves a material value SetEditableMaterialsCB or RemoveWindowAlphaCB is about to change, for ResetEditableMaterials:
 // its address, then its old word. libGTASA's rows put each whole save (Android's three pushes there: the address, the
 // value's size and the old value) on one row at one column, where the pushes written out have a row each: a macro
-// (#2777). real name unknown: named from what it does
+// (PC #2777). real name unknown: named from what it does
 #define STORE_MATERIAL_VALUE(pp, pValue) (*(*(pp))++ = (uint32)(pValue), *(*(pp))++ = *(uint32 *)(pValue))
 // a word of gStoredMaterials
 #define MATERIAL_WORD uint32
@@ -719,7 +719,7 @@ void CVehicleModelInfo::SetClump(RpClump *pClump)
 // Matched (ch20, 2026-11-13) from a 9-byte draft that had the original's code with pClump's and pParentFrame's stack
 // slots swapped. fr1's reading with the frame log (docs/decompiling.md#the-stack-frame): pClump has 5 references and
 // pParentFrame needs 5 to stay ahead of it, with only 4 in the listing, so one was in code cl merged afterwards.
-// Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2238).
+// Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2238).
 // GetFrameFromId is called from two ifs, where Android has one test (and RpClumpGetFrame in each of
 // its arms, which gives the count too, but the two copies get different scratch registers and don't merge: 212
 // bytes). The frame is packed before cross-jumping, so the second arm's store is the fifth reference, and the two calls

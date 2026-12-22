@@ -5,7 +5,7 @@
 #include "plcore/baerr.h"
 
 /* The numbers left in this file: image depths in bits a pixel (4 and 8 palettised, 32 true colour), the free lists'
-   block sizes (128 textures, 5 dictionaries) and the mip level name's 3 characters (#4452) */
+   block sizes (128 textures, 5 dictionaries) and the mip level name's 3 characters (PC #4452) */
 
 /* The file's RCS id, which the exe holds with these bytes */
 static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/batextur.c#2 $";
@@ -72,7 +72,7 @@ RwTexture *RwTextureSetMaskName(RwTexture *texture, const RwChar *maskName)
 }
 
 /* The last test returns TRUE or FALSE from an if, as the original branches on the compare (cmp cl, dl / je to the found
-   return in its inlined copies); Android's return *cpA == *cpB, or a ?:, gives VC6's sete and a test (#1875) */
+   return in its inlined copies); Android's return *cpA == *cpB, or a ?:, gives VC6's sete and a test (PC #1875) */
 static RwBool StringCompare(const RwChar *cpA, const RwChar *cpB)
 {
     while (*cpA && *cpB)
@@ -118,7 +118,7 @@ RwTexture *RwTexDictionaryFindNamedTexture(RwTexDictionary *dict, const RwChar *
     {
         /* the texture in a local: the original works it out first (lea eax, [ebx - 8]), returns it and takes the name
            from it (lea ecx, [eax + 10h]), where Android's rwLLLinkGetData(...)->name in the call and again in the
-           return gives VC6's lea ecx, [ebx + 8] (#1875) */
+           return gives VC6's lea ecx, [ebx + 8] (PC #1875) */
         RwTexture *texture = rwLLLinkGetData(cur, RwTexture, lInDictionary);
 
         /* PC tests the name's address (Android doesn't) */

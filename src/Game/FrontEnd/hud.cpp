@@ -26,13 +26,13 @@
 #include "../Control/entryexits.h"
 #include "../Control/gangwars.h"
 
-// Was FAKEMATCH #2917; accepted as class ST under the naming rule and ruling 1, maintainer 2026-11-20 on #3296.
+// Was FAKEMATCH PC #2917; accepted as class ST under the naming rule and ruling 1, maintainer 2026-11-20 on PC #3296.
 // IsInRange10To15 is written as a free function with an invented name: nothing in the exe refers to
 // it, so its class, name and parameters are unknown. Its copy heads hud.cpp's run of inline copies (fm7), so it's most
 // likely a header inline that hud.cpp used, not a function of this file. It's defined here, ahead of user.h, as cl
 // writes a function where its body is parsed: the original's run has onsctime.h's COnscreenCounterEntry::GetColourID
 // (588820), CWeapon::GetWeaponAmmoInClip and CTaskSimpleUseGun::GetSkipAim after it (definition order fitted to the
-// original's layout, untagged: maintainer's ruling 2026-11-28 12:43Z, #3750; #3751 wp5)
+// original's layout, untagged: maintainer's ruling 2026-11-28 12:43Z, PC #3750; PC #3751 wp5)
 int IsInRange10To15(int n) // real name unknown: named from what it does; nothing calls it (was sub_588800)
 {
     if (n >= 10 && n < 16)
@@ -144,7 +144,7 @@ bool8 TimerOnLastFrame;
 Int16 TimerFlashTimer;
 
 // The HUD's places, sizes and timings are hud.h's HUD_* names (the player info's are Core/dma.h's HUD_PLAYERINFO_*).
-// Left bare on purpose (#4452): CRGBA's components and 255 as full alpha; the sizes passed to CFont::SetEdge and
+// Left bare on purpose (PC #4452): CRGBA's components and 255 as full alpha; the sizes passed to CFont::SetEdge and
 // SetDropShadowPosition and the periods passed to FLASH_EVERY_N_FRAME, which the calls name; percentages (`* 100.0f`)
 // and conversions between seconds and milliseconds; CSprite::RenderOneXLUSprite's depth arguments; GetYPosBasedOnHealth's
 // adjusters, each caller's own; IsInRange10To15's range, which its name says; and the stat key's digit tests in
@@ -550,9 +550,9 @@ void CHud::PrintBreathForPlayer(Int32 player, Int32 x, Int32 y)
     }
 }
 
-// PC-only stubs with no name or use in any source (was FAKEMATCH #2917; closed as unimprovable, maintainer 2026-11-19)
-// nullsub_344 and nullsub_345 are written as free functions with their placeholder names: nothing in the exe refers to
-// either, so their class, names and parameters are unknown, and only their addresses put them here.
+// PC-only stubs with no name or use in any source (was FAKEMATCH PC #2917; closed as unimprovable, maintainer
+// 2026-11-19) nullsub_344 and nullsub_345 are written as free functions with their placeholder names: nothing in the
+// exe refers to either, so their class, names and parameters are unknown, and only their addresses put them here.
 void nullsub_344()
 {
 }
@@ -801,7 +801,7 @@ void drawTripSkipText()
     CFont::PrintString(TRIP_SKIP_CENTRE_X, TRIP_SKIP_BOTTOM - SCALE_HUD_Y(2.0f), TheText.Get("FEC_TSK"));
 }
 
-// (f58, 2026-11-16) Matches with three invented forms, accepted below (#2776, #3296): the disc's brackets (region
+// (f58, 2026-11-16) Matches with three invented forms, accepted below (PC #2776, PC #3296): the disc's brackets (region
 // cuts), the
 // roll angle split (wl13b: a float local with one use is folded into it past the vector constructor, so the matrix
 // reads are stored ahead of `??_H` and the fpatan comes after it) and the altimeter thumb's y written out twice
@@ -882,8 +882,8 @@ void CHud::DrawRadar()
 
             RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
 
-            // Accepted as the original's (PC-only, class B and P1, #3296, maintainer 2026-11-20; was FAKEMATCH #2776).
-            // The thumb's y written out twice (cl shares the one Min call), no local
+            // Accepted as the original's (PC-only, class B and P1, PC #3296, maintainer 2026-11-20; was FAKEMATCH
+            // PC #2776). The thumb's y written out twice (cl shares the one Min call), no local
             CSprite2d::DrawRect(
                 CRect(SCALE_HUD_X(RADAR_LEFT) - SCALE_HUD_X(HUD_ALTIMETER_THUMB_LEFT),
                       HUD_BOTTOM_Y(RADAR_TOP_FROM_BOTTOM) + SCALE_HUD_Y(RADAR_HEIGHT) - CMaths::Min(SCALE_HUD_Y(RADAR_HEIGHT), fBar),
@@ -893,8 +893,8 @@ void CHud::DrawRadar()
         }
 
         // the disc round the radar, a quarter at a time
-        // Accepted as the original's (PC-only, class B and P1, #3296, maintainer 2026-11-20; was FAKEMATCH #2776).
-        // The brackets round the half sizes and the first and third quarters' lefts are invented.
+        // Accepted as the original's (PC-only, class B and P1, PC #3296, maintainer 2026-11-20; was FAKEMATCH
+        // PC #2776). The brackets round the half sizes and the first and third quarters' lefts are invented.
         // They are #615 nodes that cut the block's scheduler regions where the original's are: three more nodes ahead
         // of the second quarter's `fmul 0.5` and exactly five more in the next region (four, six or seven fail) put
         // the second and fourth quarters' CRGBA pushes where the original has them
@@ -1331,7 +1331,7 @@ void CHud::DrawMissionTimers()
 //   (docs/symptoms/2026-11-13-0922-a-named-byte-local-*).
 // - The fade is `200.0f * (m_HelpMessageTimer * 0.001f)`, as DrawFadeState writes its own: without the brackets cl
 //   folds the two constants into one 0.2f, and the original multiplies twice.
-// - Accepted as the original's (PC-only brackets, class B, #3296, maintainer 2026-11-20; was FAKEMATCH #1766):
+// - Accepted as the original's (PC-only brackets, class B, PC #3296, maintainer 2026-11-20; was FAKEMATCH PC #1766):
 //   libGTASA's DrawHelpText is only a CWidgetHelpText call, so no column can exist here. The brackets round the bar
 //   charts' `((155.0f - textBoxYOffset) * 0.6f)` leave the one more pseudo-instruction the scheduler needs in the cycle
 //   of `fmul 28.0` and `push eax`, so that the GREEN arm's `faddp` comes ahead of its `push ecx` as in the original
@@ -1629,7 +1629,7 @@ void CHud::DrawSubtitles()
             {
                 CFont::SetCentreSize(HUD_RIGHT_X(HUD_SUBTITLE_CUTSCENE_MARGIN));
                 // the scale spelled out as Android's hud.cpp writes every screen scale (it has no SCALE_HUD_X/SCALE_HUD_Y):
-                // the macros' outer brackets would each add a scheduler node here (#2268)
+                // the macros' outer brackets would each add a scheduler node here (PC #2268)
                 CFont::SetScale(HUD_SUBTITLE_SCALE_X * HUD_MULT_X,
                                 HUD_SUBTITLE_CUTSCENE_SCALE_Y * HUD_MULT_Y);
                 CFont::PrintString(DEFAULT_SCREEN_WIDTH / 2, HUD_BOTTOM_Y(HUD_SUBTITLE_CUTSCENE_Y), m_Message);
@@ -1655,8 +1655,8 @@ void CHud::DrawSubtitles()
                 CFont::SetScaleLang(SCALE_HUD_X(HUD_SUBTITLE_SCALE_X) * HUD_SUBTITLE_VITAL_STATS_SCALE, SCALE_HUD_Y(HUD_SUBTITLE_SCALE_Y));
                 CFont::SetCentreSize(
                     (HUD_RIGHT_X(HUD_SUBTITLE_RIGHT_MARGIN) - SCALE_HUD_X(HUD_SUBTITLE_PADDING) - (SCALE_HUD_X(HUD_SUBTITLE_LEFT) + SCALE_HUD_X(HUD_SUBTITLE_PADDING))) * HUD_SUBTITLE_VITAL_STATS_SCALE);
-                // Accepted as the original's (PC-only brackets, class B, #3296, maintainer 2026-11-20;
-                // was FAKEMATCH #1766): libGTASA's DrawSubtitles has no vital stats branch, so no
+                // Accepted as the original's (PC-only brackets, class B, PC #3296, maintainer 2026-11-20;
+                // was FAKEMATCH PC #1766): libGTASA's DrawSubtitles has no vital stats branch, so no
                 // column can exist here. The brackets round the other branch's x keep its sum ahead of
                 // SCALE_HUD_X(HUD_SUBTITLE_VITAL_STATS_SHIFT), as the original adds them; without them cl adds the 40 first
                 // and shares the last fadd with the other branch
@@ -2347,12 +2347,12 @@ void CHud::DrawCrossHairs()
     bool bOrig1stPersonMode = false;
     bool bExtraCrossHairMode = false;
     // Accepted as the original's: ME, mobile edited the function here
-    // (maintainer, 2026-11-20, #3296; was FAKEMATCH #2197).
+    // (maintainer, 2026-11-20, PC #3296; was FAKEMATCH PC #2197).
     // Android declares the offsets in the sprite branch; up here they are numbered ahead of the first two branches'
     // locals, which is what orders the sums in the four sprite calls. No initialisers: the PS2 has no zero for them
     float fOffsetx, fOffsety;
 
-    // RV (#3296): no CameraMode local (libGTASA's, Android's): PC reads the active camera's mode again at each test,
+    // RV (PC #3296): no CameraMode local (libGTASA's, Android's): PC reads the active camera's mode again at each test,
     // and the local gives other bytes (rvn, 2026-11-21)
     if (TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_SNIPER ||
         TheCamera.Cams[TheCamera.ActiveCam].Mode == CCam::MODE_1STPERSON ||
@@ -2428,7 +2428,7 @@ void CHud::DrawCrossHairs()
                     CRect(f3rdPersonAimX - 1.0f, f3rdPersonAimY - 1.0f, f3rdPersonAimX + 1.0f, f3rdPersonAimY + 1.0f),
                     CRGBA(255, 255, 255, 255));
 
-            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2197, #1766).
+            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2197, PC #1766).
             // the brackets round SCALE_HUD_X/SCALE_HUD_Y here and in the next branch only move the
             // scheduler's region breaks, and ch_pos_x/ch_pos_y subtract the size's expression where Android has
             // ch_size_x/ch_size_y (that keeps the size on the x87 stack after its store)
@@ -2494,7 +2494,7 @@ void CHud::DrawCrossHairs()
                 {
                     fSizex = SCALE_HUD_X(HUD_CAMERA_SCOPE_WIDTH);
                     fSizey = SCALE_HUD_Y(HUD_CAMERA_SCOPE_HEIGHT);
-                    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2197).
+                    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2197).
                     // zeroed in each arm, not once after them: cl merges the two copies, but
                     // only after the frame is packed, and the original's frame has 7 references to each offset
                     fOffsetx = fOffsety = 0.0f;
@@ -2718,8 +2718,8 @@ void CHud::DrawPlayerInfo()
             DrawWeaponIcon(CWorld::Players[1].pPed, DEFAULT_SCREEN_WIDTH - (SCALE_HUD_X(HUD_PLAYERINFO_RIGHT_MARGIN) + HUD_PLAYERINFO_PLAYER2_WEAPON_X_OFFSET),
                            GetYPosBasedOnHealth(CWorld::PlayerInFocus, HUD_480_Y(HUD_PLAYERINFO_PLAYER2_WEAPON_Y), 12), alpha);
 
-        // Accepted as the original's (PC-only brackets, class B, #3296, maintainer 2026-11-20; was FAKEMATCH #1622).
-        // Only the doubled parentheses give the original's order of the sum
+        // Accepted as the original's (PC-only brackets, class B, PC #3296, maintainer 2026-11-20; was FAKEMATCH
+        // PC #1622). Only the doubled parentheses give the original's order of the sum
         DrawWeaponAmmo(pPlayerPed,
                        DEFAULT_SCREEN_WIDTH - (((DEFAULT_SCREEN_WIDTH * HUD_WEAPON_ICON_SCREEN_PART)) + SCALE_HUD_X(HUD_PLAYERINFO_RIGHT_MARGIN)) + (SCALE_HUD_X(HUD_PLAYERINFO_WEAPON_ICON_WIDTH) * 0.5f),
                        HUD_480_Y(HUD_PLAYERINFO_WEAPON_Y) + HUD_480_Y(HUD_PLAYERINFO_AMMO_Y_OFFSET), alpha);

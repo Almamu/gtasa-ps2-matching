@@ -30,7 +30,8 @@ class CVector;
 #define SOUND_FORCED_FRONT 0x1000
 
 // CAESoundManager::AreSoundsPlayingInBankSlot's result: libGTASA's DWARF has it as an anonymous enum (AESoundManager.h:50),
-// ahead of CAESound (86). Its 4 symbols are paid by declarations libGTASA declares and no libGTASA unit defines (#3499)
+// ahead of CAESound (86). Its 4 symbols are paid by declarations libGTASA declares and no libGTASA unit defines
+// (PC #3499)
 enum
 {
     AE_SOUND_NOT_PLAYING,
@@ -89,10 +90,10 @@ public:
     CEntity *GetpPhysicalEntity() { return m_pPhysicalEntity; }
     void RegisterWithPhysicalEntity(CEntity *pPhysicalEntity);
     void UnregisterWithPhysicalEntity();
-    // Accepted as the original's: UB, a bracket libGTASA's columns can't see (maintainer, 2026-11-20, #3296; in place
-    // of #2713's local copy, crY #3807). CalculateVolume reads both getters as Android has it (libGTASA inlines them on
-    // its lines 742-743), and only bracketed, as #2068 and #2242 gave the header's other float getters, do they give
-    // its code.
+    // Accepted as the original's: UB, a bracket libGTASA's columns can't see (maintainer, 2026-11-20, PC #3296; in
+    // place of PC #2713's local copy, crY PC #3807). CalculateVolume reads both getters as Android has it (libGTASA
+    // inlines them on its lines 742-743), and only bracketed, as PC #2068 and PC #2242 gave the header's other float
+    // getters, do they give its code.
     // Nothing backs the bracket itself: libGTASA's rows put each getter's member at AESoundManager.h:131:35 and 134:35,
     // and its header's text isn't known, so they can't tell `return (x)` from `return x` (aud23)
     float GetEmittedVolume() { return (m_EmittedVolume); }

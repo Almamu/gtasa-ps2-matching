@@ -9,7 +9,7 @@
 
 // A world coordinate in sectors and in LOD sectors (the frustum triangles CWorldScan::ScanWorld takes): libGTASA's
 // line table has each frustumTri line's load, divide and add at the one column of the right-hand side's start, a macro's,
-// in ScanWorld, GetObjectsInFrustum and RequestObjectsInFrustum. Names ours (#2596; Android has none). The body's
+// in ScanWorld, GetObjectsInFrustum and RequestObjectsInFrustum. Names ours (PC #2596; Android has none). The body's
 // brackets are its #615 scheduler nodes: ScanWorld's last block needs them to put its second CWorldScan::ScanWorld's
 // pushes among the first stores. CEntity::Add and Remove convert a big building's rect with WORLD_TO_LOD_SECTOR too.
 #define WORLD_TO_SECTOR(x) (((x) / 50.0f) + 60.0f)
@@ -70,7 +70,7 @@ public:
     static bool8 bNoMoreCollisionTorque;
     static bool8 bForceProcessControl;
     static bool8 bSecondShift;
-    static CColPoint m_aTempColPts[32];  // #4452: ColPoint.h's MAX_COLLISION_POINTS, which isn't included here
+    static CColPoint m_aTempColPts[32];  // PC #4452: ColPoint.h's MAX_COLLISION_POINTS, which isn't included here
     static CVector SnookerTableMax;
     static CVector SnookerTableMin;
     static bool8 bIncludeDeadPeds;
@@ -217,7 +217,7 @@ public:
     static void ClearForRestart();
     static void Process();
     static void ShutDown();
-    // libGTASA's DWARF declares these (World.h:127, 136, 192, 237); no libGTASA unit defines them: a payment (#3499)
+    // libGTASA's DWARF declares these (World.h:127, 136, 192, 237); no libGTASA unit defines them: a payment (PC #3499)
     static float GetLightingAtPoint(const CVector &, float);
     static void Render();
     static void CheckBuildingOrientations();
@@ -287,4 +287,4 @@ public:
 };
 
 // World.cpp (C linkage, unmangled in the original)
-extern "C" CColPoint gaTempSphereColPoints[32];  // #4452: MAX_COLLISION_POINTS too
+extern "C" CColPoint gaTempSphereColPoints[32];  // PC #4452: MAX_COLLISION_POINTS too

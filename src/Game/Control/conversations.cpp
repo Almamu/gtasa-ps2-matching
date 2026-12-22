@@ -35,13 +35,13 @@
 #include "../Task/TaskAttack.h"
 #include "../Task/TaskBasic.h"
 #include "../Task/TaskManager.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (8499e0-849a80, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (8499e0-849a80, PC #383)
 #include "../Vehicles/handlingMgr.h"
 // (the PC's dsound.h GUIDs and GUID_NULL, under <initguid.h>, are gone: the PS2 has none)
 
 #include "../Renderer/font.h"
 
-// The numbers left bare in this file (#4452) are Android's literals too: the subtitles' colour argument (1 for the
+// The numbers left bare in this file (PC #4452) are Android's literals too: the subtitles' colour argument (1 for the
 // ped's line, 3 for the answers), the car ratings GetVehicleList gives back as `case`s (carctrl.h's CARRATING_*, a
 // header this unit doesn't include: 2, 3 and 9 rich family, executive and leisure boat, liked; 1, 4, 5 and 6 poor
 // family, worker, big and taxi, disliked), the eyeing chance's one value out of the mask, the attack rolls out of
@@ -259,7 +259,7 @@ void CConversations::AwkwardSay(Int32 WhatToSay, CPed *pSpeakingPed)
     m_AwkwardSayStatus = AWKWARDSAY_LOADING;
 }
 
-// Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3818).
+// Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3818).
 // libGTASA has no else here: DotPr is at function scope in its DWARF (282) and the tests after the
 // distance test are at depth 1 (rows 282:28, 283:6, 287:6, 290:6). Without the else the function is 133 bytes off
 // from +59, and its three inlined copies differ. The else after the distance test's return keeps its copy of return

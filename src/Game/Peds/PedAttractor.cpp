@@ -21,14 +21,14 @@
 std::vector<const CTask *> CPedAttractor::ms_tasks;
 
 // The definitions are in libGTASA's DWARF order (its decl_lines), all but ComputeEffectForwardDir (see there). cl 13
-// then gives the original's layout of the unit's copies (cp3, #3750): ComputeAttractPos and ComputeAttractHeading call
-// ComputeDeltaPos and ComputeDeltaHeading, defined below them, so they wait for the second pass and come out after the
-// std::vector copies (5e97d0-5ea0b0), as the original's 5ea110 and 5ea1c0 do.
+// then gives the original's layout of the unit's copies (cp3, PC #3750): ComputeAttractPos and ComputeAttractHeading
+// call ComputeDeltaPos and ComputeDeltaHeading, defined below them, so they wait for the second pass and come out after
+// the std::vector copies (5e97d0-5ea0b0), as the original's 5ea110 and 5ea1c0 do.
 // None is spelt `inline`: libGTASA exports each as a strong symbol (T) and Android defines them plainly, and cl 13's
-// /O2 (/Ob2) expands them where the original does either way, with the same copies at the same places (#3750).
+// /O2 (/Ob2) expands them where the original does either way, with the same copies at the same places (PC #3750).
 
-// The numbers left bare in this file (#4452) are Android's literals too: the stand stills' 8.0f blend delta and their
-// 2000 ms a slot stagger, and the shelter's five places round it (GetDisplacement). Named since: the walks to the
+// The numbers left bare in this file (PC #4452) are Android's literals too: the stand stills' 8.0f blend delta and
+// their 2000 ms a slot stagger, and the shelter's five places round it (GetDisplacement). Named since: the walks to the
 // attractor (Ped.h's PEDMOVE_WALK)
 
 // AbortPedTasks has its body, and its out-of-line copy is with Ped.cpp's (5e95b0)
@@ -415,7 +415,7 @@ bool CPedAttractor::BroadcastDeparture(CPed *pLeavingPed)
     return true;
 }
 
-// ME (#3296): libGTASA's DWARF has it2 in a for-init block, as Android's `for (unsigned int it2 = 0; ...)`, but that
+// ME (PC #3296): libGTASA's DWARF has it2 in a for-init block, as Android's `for (unsigned int it2 = 0; ...)`, but that
 // loop indexes mobile's own array class; PC walks a std::vector with iterators and erase, and with it2 in a for-init
 // block this function is 151 bytes off (scp)
 bool CPedAttractor::DeRegisterPed(CPed *pPed)

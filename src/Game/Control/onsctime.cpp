@@ -8,7 +8,7 @@
 #include "../Core/Camera.h"
 #include "../Core/Timer.h"
 #include "../FrontEnd/hud_colour.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (849ec0-849f60, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (849ec0-849f60, PC #383)
 #include "../Vehicles/handlingMgr.h"
 #include "replay.h"
 
@@ -16,7 +16,7 @@
 
 #include "../FrontEnd/hud.h"
 
-// The numbers left bare in this file (#4452), Android's literals too: the timers' 1000 ms a second and 60 seconds a
+// The numbers left bare in this file (PC #4452), Android's literals too: the timers' 1000 ms a second and 60 seconds a
 // minute (Clock.h's CLOCK_SECONDS_PER_MINUTE, which only the precompiled header brings in: VC10's compile of the
 // file has no Clock.h), the clock's two digits of minutes (% 100), and SetClockBeepCountdownSecs' 4 (its comment says
 // why)

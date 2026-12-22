@@ -45,7 +45,7 @@ extern "C"
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's script5.cpp has 30 of their 30 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 
 // AndOrState: 0 for a single condition; 1-8 while an AND of conditions runs (counting down the ones left),
 // 21-28 while an OR does (the last one, 21, ends it)
@@ -687,12 +687,12 @@ void CTheScripts::ReadMultiScriptFileOffsetsFromScript()
         MultiScriptArray[loop].StartOfScriptIndex = ReadInt32FromScript(pCurrentProgramCounter);
 }
 
-// Ahead of the DrawDebug functions for the emission order's score (#4179). The evidence has it after them: libGTASA's
-// DWARF defines it there, and PC's own passes agree, with it at 486b00 right after the four DrawDebug functions and
-// ahead of the Locate* commands. Compiling libGTASA's whole order gives that, but the two empty DrawDebug cubes come
-// out early, which isn't explained (an unbacked lead: they'd wait if they called the later ScriptDebugLine3D). No
-// libGTASA-order form reaches 0 (1 out at best), so the order is the maintainer's call (aud77's audit, #3750 comment
-// 7188587419)
+// Ahead of the DrawDebug functions for the emission order's score (PC #4179). The evidence has it after them:
+// libGTASA's DWARF defines it there, and PC's own passes agree, with it at 486b00 right after the four DrawDebug
+// functions and ahead of the Locate* commands. Compiling libGTASA's whole order gives that, but the two empty DrawDebug
+// cubes come out early, which isn't explained (an unbacked lead: they'd wait if they called the later
+// ScriptDebugLine3D). No libGTASA-order form reaches 0 (1 out at best), so the order is the maintainer's call (aud77's
+// audit, PC #3750 comment 7188587419)
 void CTheScripts::ClearSpaceForMissionEntity(const CVector &Coors, CEntity *pEnt)
 {
     static CColPoint aTempColPoints[MAX_COLLISION_POINTS];

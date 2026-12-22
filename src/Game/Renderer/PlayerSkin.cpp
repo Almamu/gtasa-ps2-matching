@@ -10,7 +10,7 @@
 #include "../RwStuff/TxdStore.h"
 #include "../RwStuff/lights.h"
 #include "../RwStuff/setup.h"
-// the original's file works out Camera.h's constants at startup (854710, #383)
+// the original's file works out Camera.h's constants at startup (854710, PC #383)
 #include "../Core/Camera.h"
 
 // never set in this build either

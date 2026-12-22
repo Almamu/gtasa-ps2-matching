@@ -226,12 +226,12 @@ public:
     void CancelPlayerEnteringCars(CVehicle *pSpecificCar);
     void MakePlayerSafe(bool bSafeState, float ExtinguishRange);
     void BlowUpRCBuggy(bool bCauseExplosion);
-    // libGTASA's DWARF declares this (player.h:355); no libGTASA unit defines it: a payment (#3499)
+    // libGTASA's DWARF declares this (player.h:355); no libGTASA unit defines it: a payment (PC #3499)
     void AwardMoneyForExplosion(CVehicle *);
     void SetPlayerSkin(const char *pSkinName);
     void LoadPlayerSkin();
     void DeletePlayerSkin();
-    // libGTASA's DWARF declares these (player.h:360-361); no libGTASA unit defines them: a payment (#3499)
+    // libGTASA's DWARF declares these (player.h:360-361); no libGTASA unit defines them: a payment (PC #3499)
     void ResetHavocCaused();
     Int32 ReturnHavocCaused();
     void AddHealth(Int32 Amount);
@@ -242,8 +242,8 @@ public:
 };
 
 // Only FindPlayerPed's default is Android's (its player.h has no other): the others' are a convenience the maintainer
-// asked for (#3358, 2026-11-19), -1 being the local player and false what nearly every FindPlayerVehicle call passes.
-// A default argument changes nothing cl generates, as the caller still pushes the value.
+// asked for (PC #3358, 2026-11-19), -1 being the local player and false what nearly every FindPlayerVehicle call
+// passes. A default argument changes nothing cl generates, as the caller still pushes the value.
 CVector FindPlayerCoors(Int32 Player = -1);
 const CVector &FindPlayerSpeed(Int32 Player = -1);
 CVehicle *FindPlayerVehicle(Int32 Player = -1, bool bReturnRemoteVehicle = false);

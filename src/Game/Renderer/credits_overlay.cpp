@@ -10,10 +10,11 @@
 // The overlay's credits routines use size optimization, while its inline CRGBA destructor uses speed optimization (0x8947D0).
 #pragma optimize_for_size on
 
-// The numbers left bare in this file (#4452): the text's colours, as CRGBA literals (black shadows, white headers, grey
-// names)
+// The numbers left bare in this file (PC #4452): the text's colours, as CRGBA literals (black shadows, white headers,
+// grey names)
 
-// CCredits::Render is inline on PC: main.cpp's callers inline it, and its out-of-line copy at 0x53d5b0 is main.cpp's (#161)
+// CCredits::Render is inline on PC: main.cpp's callers inline it, and its out-of-line copy at 0x53d5b0 is main.cpp's
+// (PC #161)
 
 // The PS2's list (CREDITS.PM, 0x88DA00) is PC's without the PC port's lines CRED991-CRED997
 

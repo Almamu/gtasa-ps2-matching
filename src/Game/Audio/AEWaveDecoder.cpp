@@ -1,7 +1,7 @@
 #include "AEWaveDecoder.h"
 #include <stdio.h>
 
-// The numbers left bare in this file (#4452): the 1000 ms a second of the stream's length and position
+// The numbers left bare in this file (PC #4452): the 1000 ms a second of the stream's length and position
 
 // real names unknown: named as Android's AEWaveDecoder.h:27-31, which marks them its own, from the format
 // CAEWaveDecoder::Initialise accepts (were 16, 2, and the 4 and 2 bytes per frame and sample); its MIN_STREAM_LENGTH_MS

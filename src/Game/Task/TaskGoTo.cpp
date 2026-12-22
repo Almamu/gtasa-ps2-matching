@@ -74,12 +74,12 @@ const float g_PedIkDiffDot = CMaths::Cos(PI / 8.0f);
 const float g_VehicleAtRestSqr = 0.015625f;
 
 // a cosine ease from 1 down to 0 over s in [0, 1] (placeholder name), as both CalcBlendRatio functions write it.
-// Its own parentheses are what they need, as written out once cl factors it into (Cos(s * PI) + 1.0f) * 0.5f (#998)
+// Its own parentheses are what they need, as written out once cl factors it into (Cos(s * PI) + 1.0f) * 0.5f (PC #998)
 #define UNK_MACRO_66E710(s) ((CMaths::Cos((s) * PI) * 0.5f) + 0.5f)
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's TaskGoTo.cpp has 23 of their 23 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 
 CTaskSimpleGoTo::CTaskSimpleGoTo(const int iMoveState, const CVector &vTarget, const float fTargetRadius)
     : CTaskSimple(),
@@ -1495,8 +1495,9 @@ int CTaskComplexFollowNodeRoute::GetRouteSize()
 
 // (s24, 2026-11-13) Matches with ch21's form: the index clamp's two GetSize() reads through a reference local,
 // the later Get(index) reads left on the member. The local supplies the C2 temporaries the reloaded route needs to
-// be the lea's base (docs/symptoms/2026-11-13-1316-a-reference-local-*). Android has no such local: was FAKEMATCH #2264,
-// whose body lists every form tried before (index shapes, accessors, probes, parentheses and statement searches).
+// be the lea's base (docs/symptoms/2026-11-13-1316-a-reference-local-*). Android has no such local: was FAKEMATCH
+// PC #2264, whose body lists every form tried before (index shapes, accessors, probes, parentheses and statement
+// searches).
 int CTaskComplexFollowNodeRoute::CalcGoToTaskType(CPed *pPed, int iSubTaskType)
 {
     if (iSubTaskType != CTaskTypes::TASK_SIMPLE_GO_TO_POINT)
@@ -1506,7 +1507,7 @@ int CTaskComplexFollowNodeRoute::CalcGoToTaskType(CPed *pPed, int iSubTaskType)
     // PS2: the task type tested again (454084)
     if (iSubTaskType == CTaskTypes::TASK_SIMPLE_GO_TO_POINT && m_iMoveState > PEDMOVE_WALK)
     {
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2264).
+        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2264).
         // a reference local Android lacks, for the operand order of vec_to_next's lea
         const CPointRoute &route = *m_pPointRoute;
         int index = m_iProgress;
@@ -3758,8 +3759,8 @@ CTask *CTaskComplexFollowPatrolRoute::CreateSubTask(const int iTaskType)
     }
     case CTaskTypes::TASK_COMPLEX_FOLLOW_NODE_ROUTE:
         // one return, as libGTASA's epilogue on 6357's row has it: Android's `!= 0` block, with the empty route's
-        // NULL store, the same value p already holds, as its else (class U, as the #3296 ruling on #3418's arms: an
-        // r15c splice gives libGTASA's code and location lists with it and without it, and it has no row); cl needs
+        // NULL store, the same value p already holds, as its else (class U, as the PC #3296 ruling on PC #3418's arms:
+        // an r15c splice gives libGTASA's code and location lists with it and without it, and it has no row); cl needs
         // it, without it the block is 11 bytes off. PS2: the empty route's test first (bnez over the branch out, 45BD94)
         // and the node route's target radius, read from memory (651338 at 45BE04), next to its other two
         if (m_pRoute->GetSize() == 0)
@@ -4231,7 +4232,7 @@ bool CTaskComplexInvestigateDisturbance::MakeAbortable(CPed *pPed, const int iPr
 CTask *CTaskComplexInvestigateDisturbance::CreateNextSubTask(CPed *pPed)
 {
     // libGTASA has one return (its epilogue on 7007's row) and p (6976), NULL before the switch. The scratch-head
-    // case and the default are #3418's form (class U): an r15c splice of Android's text with them gives libGTASA's
+    // case and the default are PC #3418's form (class U): an r15c splice of Android's text with them gives libGTASA's
     // code, location lists and scopes, and their stores have no row; cl needs both (without them the initialiser
     // stays live in edi across GetTaskType)
     CTask *p = NULL;

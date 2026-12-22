@@ -31,7 +31,7 @@ RwInt32 g_BreakablePlugin;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's BreakObject.cpp has 39 of their 39 values as literals too, and no name
-// is known for them, so they stay numbers (#4452).
+// is known for them, so they stay numbers (PC #4452).
 // Its ints are the breakable plugin's format, as Android writes them: 3 floats a vertex and a material colour, 4 bytes
 // a prelit colour, 3 indices a triangle, and the fragments' random timer (256 to 288)
 
@@ -374,7 +374,7 @@ void BreakObject_c::SetBreakInfo(BreakInfo_t *pInfo, int32 breakStyle)
             groupId = pInfo->groupId[i];
         }
 
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2012).
+        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2012).
         // Android has int32, which turns the first loop's base and index round
         uint32 triId = m_groups[groupId].m_numTris;
 

@@ -1,13 +1,13 @@
 #pragma auto_inline on
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (853700-8537a0, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (853700-8537a0, PC #383)
 #include "../Core/Camera.h"
 #include "DamageMgr.h"
 #include "Automobile.h"
 #include "../Core/General.h"
 #include "../Renderer/HierarchyIds.h"
 
-// The numbers left bare in this file (#4452), Android's literals too: the 1 in 8 random chances, the 0.6f damage scale,
-// the wheel the PC code picks from 0 to 2 and the bumpers' three damage steps
+// The numbers left bare in this file (PC #4452), Android's literals too: the 1 in 8 random chances, the 0.6f damage
+// scale, the wheel the PC code picks from 0 to 2 and the bumpers' three damage steps
 
 const float DAMAGE_THESHOLD = 150.0f;
 // Android's (DamageMgr.cpp:8, DWARF :19) has it static, which cl drops as nothing reads it; the original has it in the
@@ -155,7 +155,7 @@ uint32 CDamageManager::GetDoorStatus(eDoors DoorID) const
 uint32 CDamageManager::GetDoorStatus(int32 iDoorIndex) const
 {
     // libGTASA's DWARF: `uint32 r` (234), =4 from the entry, and one inlined GetDoorStatus record (247), i.e. one
-    // return. The default's store is #3418's form (class U): an r15c splice gives libGTASA's code, r's location list
+    // return. The default's store is PC #3418's form (class U): an r15c splice gives libGTASA's code, r's location list
     // and the single record with it and without it, and it has no row; cl needs it (without it, the initialiser's
     // `mov eax, 4` goes ahead of the `ja`)
     uint32 r = DT_DOOR_MISSING;

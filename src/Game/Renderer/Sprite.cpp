@@ -18,9 +18,9 @@
 // The PS2 clips sprites to its fixed screen size, SCREEN_WIDTH and SCREEN_HEIGHT, where PC reads RsGlobal's (11dbd0:
 // RenderOneXLUSprite's code is the original's with them; its static verts don't fit their asm file yet, which runs on
 // 0x328 bytes past them, 685940-685c68)
-// The numbers left bare in this file (#4452) are Android's literals too: the quad's corner subscripts (explained above
-// RenderBufferedOneXLUSprite), u and v's 0 and 1 at the texture's edges, the 0.5f by which a corner clipped to the
-// screen moves u (the part cut off over the sprite's whole width, SizeX being half of it), the near fade's 255 (a
+// The numbers left bare in this file (PC #4452) are Android's literals too: the quad's corner subscripts (explained
+// above RenderBufferedOneXLUSprite), u and v's 0 and 1 at the texture's edges, the 0.5f by which a corner clipped to
+// the screen moves u (the part cut off over the sprite's whole width, SizeX being half of it), the near fade's 255 (a
 // colour's full scale, its >> 8 the divide back), and RenderOneXLUSprite_Triangle's 3 vertices
 
 // Android's definitions, in the order the precompiled header lays out reversed as the original has them (c4b8d0-c6a160)
@@ -1092,7 +1092,7 @@ void CSprite::RenderOneXLUSprite2D_Rotate_Dimension(float ScreenX, float ScreenY
     RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
 }
 
-// Accepted as the original's: class U, maintainer 2026-11-20 on #3296 (was FAKEMATCH #2826). pv is set again for
+// Accepted as the original's: class U, maintainer 2026-11-20 on PC #3296 (was FAKEMATCH PC #2826). pv is set again for
 // each vertex where Android steps it with `pv++;`, and libGTASA can't tell them apart: clang folds the step into the
 // store offsets, so the step lines have no rows, and an r15c splice of this text into Android's Sprite.cpp gives
 // libGTASA's code, location lists and scopes, as Android's does (fmrn). Under cl, `pv++` (and ++pv, pv += 1,
@@ -1143,7 +1143,7 @@ void CSprite::Set4Vertices2D(RwIm2DVertex *maVertices, const CRect &Rectangle, c
     RwIm2DVertexSetIntRGBA(pv, TopLeftrgba.red, TopLeftrgba.green, TopLeftrgba.blue, TopLeftrgba.alpha);
 }
 
-// Accepted as the original's: class U, as above (was FAKEMATCH #2826): pv is set again for each vertex where Android
+// Accepted as the original's: class U, as above (was FAKEMATCH PC #2826): pv is set again for each vertex where Android
 // has pv++, and the same splice test can't tell them apart.
 void CSprite::Set4Vertices2D(RwIm2DVertex *maVertices, float x1, float y1, float x2, float y2, float x3, float y3,
                              float x4, float y4, const CRGBA &TopLeftrgba, const CRGBA &TopRightrgba,

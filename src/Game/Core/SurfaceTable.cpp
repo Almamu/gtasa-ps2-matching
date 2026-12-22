@@ -18,7 +18,7 @@ SurfaceInfos_c::~SurfaceInfos_c()
 
 SurfaceInfos_c g_surfaceInfos;
 
-// The numbers left bare in this file (#4452) are Android's literals too: the loaders' line buffers (a surface name's
+// The numbers left bare in this file (PC #4452) are Android's literals too: the loaders' line buffers (a surface name's
 // 256 and 64, the other columns' 32). Named since: the tyre grip's and wet multiplier's fixed point (SurfaceTable.h)
 
 void SurfaceInfos_c::Init()

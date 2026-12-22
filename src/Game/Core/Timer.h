@@ -14,7 +14,7 @@
 #define TIMER_MIN_TIME_STEP 0.5f  // real name unknown; PC 0.01 (the PS2's, 27b808)
 #define TIMER_MAX_TIME_STEP 3.0f  // real name unknown
 #define TIMER_LEAST_TIME_STEP 0.00001f  // real name unknown
-// The numbers left bare in this header (#4452) are the milliseconds a second, as Android has them
+// The numbers left bare in this header (PC #4452) are the milliseconds a second, as Android has them
 
 class CTimer
 {
@@ -54,20 +54,20 @@ public:
     static uint32 GetPreviousTimeInMillisecondsNonClipped() { return m_snPreviousTimeInMillisecondsNonClipped; }
     // the member, ahead of GetTimeStep as libGTASA's DWARF has them (Timer.h:83, GetTimeStep :90; none of its 90
     // inlined instances nests GetTimeStep): carai.cpp's run has this copy (41bd30) ahead of GetTimeStep's (41bd50),
-    // which a call to GetTimeStep turns round (#4475).
-    // The explicit cast is libGTASA's (was FAKEMATCH #4823): in its inlined instances (CGangWars::Update's three, rows
-    // Timer.h:83) the conversion is at column 65, the multiply at 74, ms_fTimeStep at 77 and the divide at 90. clang
-    // puts a conversion at its operand's first column, so the converted value is a bracketed `(1000.0f * (ms_fTimeStep
-    // / 50.0f))` starting 9 columns past where `return ` ends (GetTimeInMilliseconds' member, :76, starts 1 past it),
-    // room for `(uint32) `. GetTimeElapsedInMillisecondsNonClipped's rows (:87, CTheScripts::Process) have the same
-    // shape 10 columns on, its name's extra length. Android's text has no cast. The cast is one compiler temporary,
-    // which CTaskSimpleGunControl::ProcessPed (625270) needs for its MagnitudeSqr's z,x,y operand order (op's T512 on
-    // #4475); without it that order is x,y,z.
+    // which a call to GetTimeStep turns round (PC #4475).
+    // The explicit cast is libGTASA's (was FAKEMATCH PC #4823): in its inlined instances (CGangWars::Update's three,
+    // rows Timer.h:83) the conversion is at column 65, the multiply at 74, ms_fTimeStep at 77 and the divide at 90.
+    // clang puts a conversion at its operand's first column, so the converted value is a bracketed `(1000.0f *
+    // (ms_fTimeStep / 50.0f))` starting 9 columns past where `return ` ends (GetTimeInMilliseconds' member, :76, starts
+    // 1 past it), room for `(uint32) `. GetTimeElapsedInMillisecondsNonClipped's rows (:87, CTheScripts::Process) have
+    // the same shape 10 columns on, its name's extra length. Android's text has no cast. The cast is one compiler
+    // temporary, which CTaskSimpleGunControl::ProcessPed (625270) needs for its MagnitudeSqr's z,x,y operand order
+    // (op's T512 on PC #4475); without it that order is x,y,z.
     static uint32 GetTimeElapsedInMilliseconds() { return (uint32)((ms_fTimeStep / TIMER_STEPS_PER_SECOND) * 1000.0f); }
     static float GetTimeElapsedInSeconds() { return GetTimeElapsedInMilliseconds() / 1000.0f; }
     // the member, as Android's: script.cpp's run has this copy (4633b0) and no GetTimeStepInSecondsNonClipped (the
     // first is 5328a0), and the original has no GetTimeStepNonClipped at all. Without the brackets 4633b0 differs
-    // (inl4, #3751)
+    // (inl4, PC #3751)
     static uint32 GetTimeElapsedInMillisecondsNonClipped()
     {
         return (ms_fTimeStepNonClipped / TIMER_STEPS_PER_SECOND) * 1000.0f;
@@ -75,10 +75,10 @@ public:
     // GetTimeScale's body ahead of SetTimeScale's: the original's copies in cheat.cpp's run are GetTimeScale (4383e0)
     // then SetTimeScale (4383f0). libGTASA declares SetTimeScale first (Timer.h:88, GetTimeScale :89) but defines it
     // after the class (:115). Defined after the class here, it changes PedGroup's count-fragile 5f8180 (9 bytes), so
-    // the two swap places in the class instead (#3750, phi)
+    // the two swap places in the class instead (PC #3750, phi)
     static float GetTimeScale() { return ms_fTimeScale; }
     static void SetTimeScale(float fTimeScale) { ms_fTimeScale = fTimeScale; }
-    // libGTASA's place (Timer.h:90), after GetTimeScale and ahead of SetTimeStep (#4475)
+    // libGTASA's place (Timer.h:90), after GetTimeScale and ahead of SetTimeStep (PC #4475)
     static float GetTimeStep() { return ms_fTimeStep; }
     // the PS2's has no least (PC's and Android's keep it at TIMER_LEAST_TIME_STEP): CPhysical::ApplySpeed stores the
     // step as it is (24d1c0), and so does CTimer::UpdateVariables (27b6b0)
@@ -88,7 +88,7 @@ public:
     static float GetTimeStepInSecondsNonClipped() { return (ms_fTimeStepNonClipped / TIMER_STEPS_PER_SECOND); }
     static float GetOldTimeStep() { return ms_fOldTimeStep; }
     // libGTASA's DWARF declares it here (Timer.h:96) and nothing has code for it; PC's copy is script.obj's 4633d0,
-    // `xor eax, eax; ret`, after GetTimeElapsedInMillisecondsNonClipped's 4633b0 (stb's 2026-11-27-1331, #3751). Its
+    // `xor eax, eax; ret`, after GetTimeElapsedInMillisecondsNonClipped's 4633b0 (stb's 2026-11-27-1331, PC #3751). Its
     // IL moves every later .pch record 0x56 on, which Ped.h's readers take with ~CAEPedWeaponAudioEntity's (pch7)
     static uint32 GetDebugTimer() { return 0; }
     static uint32 GetCyclesPerMillisecond();
@@ -102,7 +102,7 @@ public:
 };
 
 // either pause. libGTASA's rows put all of a `CTimer::m_UserPause || CTimer::m_CodePause` test (both loads and both
-// branches) at one column, where the two written out have a column each: a macro (#2777). real name unknown: named
+// branches) at one column, where the two written out have a column each: a macro (PC #2777). real name unknown: named
 // from what it tests
 #define TIMER_PAUSED (CTimer::m_UserPause || CTimer::m_CodePause)
 // and neither: the rows put a negated test's code at the condition's first column too, where `!TIMER_PAUSED` has it

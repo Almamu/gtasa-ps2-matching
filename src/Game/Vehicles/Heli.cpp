@@ -52,7 +52,7 @@
 // the plain ones the other way round from the original's .bss (c1c960-c1c974): the precompiled header lays out the
 // last defined first. bHeliControlsCheat (c1c970) follows NumberOfSearchLights (c1c96c), which Heli.h's inline
 // GetNumberOfHeliSearchLights touches first, with its zero initialiser. Android defines it with none: class K, a zero
-// initialiser the original's .bss layout requires (maintainer, 2026-11-20 on #3296)
+// initialiser the original's .bss layout requires (maintainer, 2026-11-20 on PC #3296)
 bool CHeli::bHeliControlsCheat = false;
 UInt32 CHeli::NumberOfSearchLights;
 CHeli *CHeli::pHelis[NUM_RANDOM_HELIS];
@@ -65,7 +65,7 @@ bool CHeli::bPoliceHelisAllowed = true;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's Heli.cpp has 69 of their 69 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 // Its ints are Android's literals too: the police chatter's 4.5 s plus a random 4 s, the speech cases, the firing
 // rate and target distances, random jitters (& 255 - 128), the 3 s at a smaller removal range and the rotor blur's 82
 // vertex alphas
@@ -934,8 +934,8 @@ void CHeli::AddHeliSearchLight(const CVector &vecSource, const CVector &vecDest,
     NumberOfSearchLights++;
 }
 
-// PC-only stub with no name or use in any source (was FAKEMATCH #2924; closed as unimprovable, maintainer 2026-11-19)
-// nullsub_428 is written as a free function with its placeholder name: nothing in the
+// PC-only stub with no name or use in any source (was FAKEMATCH PC #2924; closed as unimprovable, maintainer
+// 2026-11-19) nullsub_428 is written as a free function with its placeholder name: nothing in the
 // exe refers to it, so its class, name and parameters are unknown, and only its address puts it here.
 void nullsub_428()
 {

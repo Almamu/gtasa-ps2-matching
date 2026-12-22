@@ -24,7 +24,7 @@ CAETwinLoopSoundEntity CAEWeatherAudioEntity::m_sRainSoundR;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's AEWeatherAudioEntity.cpp has 87 of their 87 values as literals too,
-// and no name is known for them, so they stay numbers (#4452).
+// and no name is known for them, so they stay numbers (PC #4452).
 
 void CAEWeatherAudioEntity::StaticReset()
 {

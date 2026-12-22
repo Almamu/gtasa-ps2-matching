@@ -56,7 +56,7 @@
 #include "../Core/ModelIds.h"
 #include "replay.h"
 
-// The numbers left bare in this file (#4452) are Android's literals too: FindSafeHouseIndexForGarageType's indices
+// The numbers left bare in this file (PC #4452) are Android's literals too: FindSafeHouseIndexForGarageType's indices
 // (each hideout garage's place in the safe house list, in order), CarTypesCollected's slots, the drop shadow's full
 // alpha and the garages' tuning
 
@@ -486,7 +486,7 @@ void CGarage::Update(Int32 MyIndex)
 
     if (Flags.bRotatyDoor)
     {
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3473).
+        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3473).
         // libGTASA's DWARF has no inlined GetState() on this line (867; Android's text reads State).
         // cl's bytes follow the count of these inlined `this` temporaries more than where they are: with the DWARF's
         // forms at 858 and 885 (above and below) it matches, and this line's or 1112's form as well is one fewer and
@@ -699,7 +699,7 @@ void CGarage::Update(Int32 MyIndex)
                                 }
                             }
 
-                            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3473).
+                            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3473).
                             // libGTASA's DWARF has no inlined SetBodyDirtLevel on this line (1112;
                             // Android's text stores nBodyDirtLevel); with `nBodyDirtLevel = 0.0f` cl differs (see the
                             // rotary door's State above)

@@ -9,7 +9,7 @@
 #include "../Core/player.h"
 #include "../Maths/Maths.h"
 #include "../Peds/PlayerPed.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (84c2b0-84c350, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (84c2b0-84c350, PC #383)
 #include "../Vehicles/handlingMgr.h"
 
 int gScriptBanksLookup[30] = {
@@ -32,7 +32,7 @@ int gScriptBanksLookup[30] = {
 
 float CAEAudioUtility::m_sfLogLookup[AE_LOG_LOOKUP_SIZE][2];
 
-// The numbers left bare in this file (#4452): the script bank events' 1800 (ScriptAudioEvents.h's
+// The numbers left bare in this file (PC #4452): the script bank events' 1800 (ScriptAudioEvents.h's
 // SOUND_BANK_VIDEO_POKER, which this file doesn't include) and the mission audio slots' 4 (AEScriptAudioEntity.h's
 // NUM_MISSION_AUDIO_SLOTS, likewise), AudioLog10's floor (log10 of 0.00001 is -5) and the 16-bit samples' 2 bytes
 // per sample over 1000 ms (0.002f), all Android's literals too; and PC's own clock's 1000 ms a second

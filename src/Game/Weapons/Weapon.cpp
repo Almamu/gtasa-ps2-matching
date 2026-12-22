@@ -80,7 +80,7 @@ float fReloadAnimSampleFraction[5] = {0.5f, 0.7f, 0.75f, 0.75f, 0.7f};
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's Weapon.cpp has 188 of their 188 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 
 CWeapon::CWeapon(eWeaponType WeaponType, int32 nAmmoTotal)
 {
@@ -2181,7 +2181,7 @@ void CWeapon::DoDoomAiming(CEntity *pEntity, CVector *pShotOrigin, CVector *pSho
     float ShotDist, TargetDist, TargetZ;
     float HorizontalDist, VerticalDist;
 
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2011).
+    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2011).
     // the fRange local and the brackets round its lone Magnitude() call. The DWARF has no such
     // local, and libGTASA's operator- and Magnitude are inlined at 2964, FindObjectsInRange's line, so the original
     // passes the length straight. Passed straight, with or without the brackets, cl 13 computes HorizontalDist's ty
@@ -2269,7 +2269,7 @@ void CWeapon::DoTankDoomAiming(CEntity *pTankEntity, CEntity *pDriverEntity, CVe
     FlatTarget = *pShotTarget;
     FlatTarget.z = 0.0f;
 
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2808).
+    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2808).
     // the DWARF has no vecShot, only ShotLength (Magnitude inlined once, at its own line)
     CVector vecShot = *pShotTarget - *pShotOrigin;
     float ShotLength = vecShot.Magnitude();  // the PS2 takes it before the search (0x13BEC8)

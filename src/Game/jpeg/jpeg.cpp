@@ -7,7 +7,7 @@
 #include "../SaveLoad/MemoryCardCalls.h"
 #include "../FrontEnd/Frontend.h"
 #include "../skeleton/skeleton.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (850560-850600, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (850560-850600, PC #383)
 #include "../Core/Camera.h"
 #include "../Vehicles/handlingMgr.h"
 

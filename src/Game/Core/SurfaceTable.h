@@ -214,7 +214,7 @@ enum
 #define SURFACE_TYRE_GRIP_SCALE 10.0f  // real name unknown
 #define SURFACE_WET_MULT_SCALE 100.0f  // real name unknown
 
-// #4452: the bit-fields' widths, as Android has them
+// PC #4452: the bit-fields' widths, as Android has them
 typedef struct
 {
     int8 tyreGrip;

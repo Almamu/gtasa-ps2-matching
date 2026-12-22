@@ -7,8 +7,8 @@
 #include "platform.h"
 #include "../RwStuff/MemoryMgr.h"
 
-// The numbers left bare in this file (#4452) are Android's literals too: the path and name buffers (1024, 16, 64) and
-// the camera angles' radians to degrees (180.0f / rwPI) and elevation from the vertical (90.0f)
+// The numbers left bare in this file (PC #4452) are Android's literals too: the path and name buffers (1024, 16, 64)
+// and the camera angles' radians to degrees (180.0f / rwPI) and elevation from the vertical (90.0f)
 
 // PC's tables are bytes (the code indexes them a byte at a time), each key code cut to its low byte
 static RwUInt8 KeysNormal[256] = {

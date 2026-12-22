@@ -17,7 +17,7 @@
 #include <stdlib.h>
 
 // how far back along this frame's move the i-th of n particles goes, as AddSparks, AddWheelSand and AddWheelDust write
-// it. Its own parentheses are what AddSparks needs (#1766)
+// it. Its own parentheses are what AddSparks needs (PC #1766)
 // real name unknown: named from its use in Fx_c::AddSparks, AddWheelSand and AddWheelDust (was UNK_MACRO_49F040)
 #define FxStepBackFraction(i, n) (1.0f - (float)(i) / (float)(n))
 
@@ -39,7 +39,7 @@ float g_windStrength = 1.0f;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's fx.cpp has 160 of their 160 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 
 Fx_c::~Fx_c()
 {
@@ -472,7 +472,7 @@ void Fx_c::AddWheelSpray(CVehicle *pVeh, CVector pos, bool8 bWheelsSpinning, boo
             float particlesPerMeter = 1.0f;
             CVector moveVec = pVeh->m_vecMoveSpeed * CTimer::GetTimeStep();
             float vehSpeed = moveVec.Magnitude();
-            // a macro clamp (#2808): libGTASA has the conversion and the integer clamp on one row, 876:25, the
+            // a macro clamp (PC #2808): libGTASA has the conversion and the integer clamp on one row, 876:25, the
             // initialiser's first column, which r15c gives MAX() but not Android's two statements or a written-out
             // ternary; MAX((int32)..., 1) is 9 bytes off here
             int32 numParticles = MAX(1, (int32)(vehSpeed * particlesPerMeter));

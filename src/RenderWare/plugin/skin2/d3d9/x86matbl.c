@@ -115,7 +115,7 @@ _rpSkinPrepareAtomicMatrixWorldSpace(RpAtomic *atomic, RpSkin *skin, RpHAnimHier
     return matrixArray;
 }
 
-/* Not in the ports (#4472): inline asm, and nothing calls it (the D3D9 node blends with skind3d9generic.c's C or
+/* Not in the ports (PC #4472): inline asm, and nothing calls it (the D3D9 node blends with skind3d9generic.c's C or
    ssematbl.c's SSE) */
 /* With _rpSkinGenericMatrixBlend's arguments. It calls two routines of its own, a point's blend and a normal's, which
    end in the block's own rets */

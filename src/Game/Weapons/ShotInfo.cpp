@@ -14,8 +14,8 @@
 #include "../Peds/PlayerPed.h"
 #pragma inline_depth(8)  // the PS2 inlines CVector's constructor inside the headers' inlines too
 
-// The numbers left bare in this file (#4452), Android's literals too: the spread table's -0.05f in steps of 0.005f, and
-// a flamethrower shot's fires (cars within 4 m every fourth frame, the world within 0.1 m)
+// The numbers left bare in this file (PC #4452), Android's literals too: the spread table's -0.05f in steps of 0.005f,
+// and a flamethrower shot's fires (cars within 4 m every fourth frame, the world within 0.1 m)
 
 // The PS2 array initializer at 0x006581B0 calls the empty element constructor.
 static CShotInfo gaShotInfo[MAX_SHOTS];

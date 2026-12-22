@@ -1,6 +1,6 @@
 #include <rwcore.h>
 
-/* The number left in this file is the 32 bits a pixel of the images it resamples in (#4452) */
+/* The number left in this file is the 32 bits a pixel of the images it resamples in (PC #4452) */
 
 /* The PS2's executable has no RCS id for this file (it has bacamera.c's and badevice.c's), so none here */
 

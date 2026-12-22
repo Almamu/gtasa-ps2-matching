@@ -15,11 +15,11 @@
 #include "../Renderer/RealTimeShadow.h"
 #include "../Renderer/Shadows.h"
 #include "../RwStuff/handy.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (850060-850100, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (850060-850100, PC #383)
 #include "../Vehicles/handlingMgr.h"
 
-// The numbers left bare in this file (#4452), Android's literals too: the full alpha, the smallest time step (0.01f),
-// the ground probe's 5 m and the lighting's 0.1f rate
+// The numbers left bare in this file (PC #4452), Android's literals too: the full alpha, the smallest time step
+// (0.01f), the ground probe's 5 m and the lighting's 0.1f rate
 
 CCutsceneObject::CCutsceneObject()
     : m_vecInitialPos(0.0f, 0.0f, 0.0f),

@@ -5,7 +5,7 @@
 #include "AEAudioHardware.h"
 #include "AESoundManager.h"
 #include "../Renderer/watercannon.h"
-// The original works out Camera.h's MIN_HORIZONTAL_ACCEL at startup (84d330, #383): its initialiser sits between
+// The original works out Camera.h's MIN_HORIZONTAL_ACCEL at startup (84d330, PC #383): its initialiser sits between
 // AEVehicleAudioEntity.cpp's and AEWeaponAudioEntity.cpp's, its 0.005 at 862de4 between AEWMADecoder.cpp's .rdata and
 // CAEWaveDecoder's vtable, and its store, b6badc, between their .bss. That fits this file or AEWaveDecoder.cpp; in
 // libGTASA's DWARF this file's headers are AEDoorAudioEntity.cpp's (which has the same lone initialiser) and the other
@@ -109,7 +109,7 @@ void CAEWaterCannonAudioEntity::Service()
     UpdateGenericWaterCannonSound(m_bCurrentlySplashing, AE_WATER_CANNON_SPLASH_1, SND_BANK_SLOT_COLLISIONS,
                                   SND_GENRL_COLLISIONS_WATER_LOOP, AE_WATER_CANNON_SPLASH_FREQUENCY, AE_WATER_CANNON_SPLASH_VOLUME, m_vSplashPosition, AE_WATER_CANNON_SPLASH_ROLL_OFF);
     // the second splash is the first an octave down (/ 2.0f on the PS2, a div.s at 0x5A022C) and 6 dB quieter (Android has
-    // 0.5f and -9.0f) (#4452)
+    // 0.5f and -9.0f) (PC #4452)
     UpdateGenericWaterCannonSound(m_bCurrentlySplashing, AE_WATER_CANNON_SPLASH_2, SND_BANK_SLOT_COLLISIONS,
                                   SND_GENRL_COLLISIONS_WATER_LOOP, AE_WATER_CANNON_SPLASH_FREQUENCY / 2.0f, AE_WATER_CANNON_SPLASH_VOLUME - 6.0f,
                                   m_vSplashPosition, AE_WATER_CANNON_SPLASH_ROLL_OFF);

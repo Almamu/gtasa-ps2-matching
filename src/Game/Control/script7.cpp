@@ -43,7 +43,8 @@
 #include "../Renderer/Coronas.h"
 // CutsceneMgr.h next to Streaming.h, after Ped.h: the unit parses both itself (build.SHORT_PCH_UNITS), and the
 // original's copy run has Physical.h's SetUsesCollisionRecords (48b540) ahead of CCutsceneMgr::WasCutsceneSkipped and
-// CStreaming::SetMissionDoesntRequireAnimations (48b560, 48b570) (an include fitted to the original's layout, #3751 fpa)
+// CStreaming::SetMissionDoesntRequireAnimations (48b560, 48b570) (an include fitted to the original's layout, PC #3751
+// fpa)
 #include "../Animation/CutsceneMgr.h"
 #include "../Renderer/Streaming.h"
 #include "../Renderer/mblur.h"
@@ -68,7 +69,7 @@
 // one variable. The PS2's 1289 squares x first (0x3a7cb0), so the eight named constants the PC build needed to square
 // y first are gone.
 //
-// The numbers left bare in this file (#4452), Android's literals too: the local text buffers' sizes (the lengths
+// The numbers left bare in this file (PC #4452), Android's literals too: the local text buffers' sizes (the lengths
 // beside them say what they hold), SET_CAR_FORWARD_SPEED's speed over 60 and a heli rotor's full speed (0.22f), the
 // heli heading's quarter turn (90 degrees), the weapon shop corona's full alpha and 0.2f pull towards the camera, BURST_CAR_TYRE's
 // rear wheels (2 and 3) folded onto a bike's two, and FIRE_HUNTER_GUN's 150 ms between shots, its ammo and shells

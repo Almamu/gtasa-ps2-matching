@@ -2,7 +2,7 @@
 #include "Lines.h"
 #include "Sprite.h"
 #include "../Maths/Maths.h"
-// the original's file works out Camera.h's constants at startup (8546f0, #383)
+// the original's file works out Camera.h's constants at startup (8546f0, PC #383)
 #include "../Core/Camera.h"
 
 // LittleTest
@@ -30,8 +30,8 @@ void CLines::RenderLineNoClipping(float StartX, float StartY, float StartZ, floa
     }
 }
 
-// The numbers left bare in this file (#4452): LIndices' line strip indices, one per vertex, and the colours' bytes taken
-// out of their 0xRRGGBBAA words (shifts and & 255)
+// The numbers left bare in this file (PC #4452): LIndices' line strip indices, one per vertex, and the colours' bytes
+// taken out of their 0xRRGGBBAA words (shifts and & 255)
 static RwImVertexIndex LIndices[21] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20};
 
 // The start's y and z products are bracketed: the loop body is longer than one of cl's 80-instruction scheduling
@@ -50,7 +50,7 @@ void CLines::RenderLineWithClipping(float StartX, float StartY, float StartZ, fl
     Int32 StartRed, StartGreen, StartBlue, StartAlpha;
     Int32 EndRed, EndGreen, EndBlue, EndAlpha;
     // Accepted as the original's: RV, PC's own code excludes mobile's form
-    // (maintainer, 2026-11-20, #3296; was FAKEMATCH #3324).
+    // (maintainer, 2026-11-20, PC #3296; was FAKEMATCH PC #3324).
     // libGTASA's DWARF declares the eight interpolated colours Int32 (lines 64/65), but mobile's
     // RwIm3DVertexSetRGBA truncates through an RwRGBA temporary (its tempRGBA blocks at 110/113). The original keeps
     // only the low byte of each ftol (`mov bh, al`, `mov bl, al`, `movzx`), and with PC's SDK macro, which shifts its

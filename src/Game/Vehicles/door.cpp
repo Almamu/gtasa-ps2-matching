@@ -13,8 +13,8 @@
 #include "../Maths/matrix.h"
 #include "../Core/ModelIds.h"
 
-// The numbers left bare in this file (#4452), Android's literals too: the door's share of gravity (0.2f) and a popped
-// door's random 0.75 to 1.5 of POP_OPEN_DOOR_ACCEL_LIMIT
+// The numbers left bare in this file (PC #4452), Android's literals too: the door's share of gravity (0.2f) and a
+// popped door's random 0.75 to 1.5 of POP_OPEN_DOOR_ACCEL_LIMIT
 
 float CDoor::DOOR_SPEED_MAX_CAPPED = 0.5f;
 float CBouncingPanel::BOUNCE_SPRING_DAMP_MULT = 0.95f;

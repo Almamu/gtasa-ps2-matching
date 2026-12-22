@@ -2,10 +2,11 @@
 // sa-ufiles.dat (the paths) and sa-utrax.dat (where each one is in it), and makes a decoder for one. Written from the
 // asm. The member names are what the labels and the other files' declarations already call them.
 // The file is named after libGTASA's AEUserRadioTrackManager.cpp, a unit with no code and only the C library's types in
-// its DWARF, as AEPCBankLoader.cpp's and AEPCTrackLoader.cpp's are (#3751), so all of it is under a PC define. The
+// its DWARF, as AEPCBankLoader.cpp's and AEPCTrackLoader.cpp's are (PC #3751), so all of it is under a PC define. The
 // original's objects sort in plain ASCII order within a folder, and this object's code (4f2ee0), .rdata (860178), EH
 // tables (8934e4), .data (8cbab8), .bss (b6b96c) and initialisers (84cd40) all sit between AETwinLoopSoundManager.cpp's
-// and AEVehicleAudioEntity.cpp's, where that name sorts (#3750, nam). The class keeps the asm's name: PC's isn't known.
+// and AEVehicleAudioEntity.cpp's, where that name sorts (PC #3750, nam). The class keeps the asm's name: PC's isn't
+// known.
 #include <windows.h>
 // the original's file defines ShlGuid.h's 145 GUIDs (isguids.h's three among them) at 860178-860a88, after the
 // Windows Media ones and before its strings, in its .rdata's run: ShlGuid.h read under INITGUID gives exactly those,
@@ -30,7 +31,7 @@
 #include "AEStreamingDecoder.h"
 #include "AEWaveDecoder.h"
 #include "../RwStuff/MemoryMgr.h"
-// the original's file works out Camera.h's MIN_HORIZONTAL_ACCEL at startup (84cd40, #383): its 0.005 at 85f43c comes
+// the original's file works out Camera.h's MIN_HORIZONTAL_ACCEL at startup (84cd40, PC #383): its 0.005 at 85f43c comes
 // after AETwinLoopSoundManager.cpp's .rdata and before this file's Windows Media GUIDs, and its store, b6b96c, right
 // before userTracksStuff
 #include "../Core/Camera.h"
@@ -45,7 +46,7 @@
 #define NUM_USER_TRACK_FILE_TYPES 8  // real name unknown
 #define USER_TRACKS_MAX_FOLDER_DEPTH 15  // real name unknown
 
-// The numbers left bare in this file (#4452): an extension's 8 bytes, and the paths' room for what's appended (6
+// The numbers left bare in this file (PC #4452): an extension's 8 bytes, and the paths' room for what's appended (6
 // and 15 bytes, enough for "\\*.*" and "\\User Tracks\\" as the code writes them, and the terminator)
 struct tUserTrackFileType
 {
@@ -69,7 +70,7 @@ void CUserTracksStuff::SetScanState(Int32 state)
 // CFileMgr::GetCurrentDirectory's copy (4f2f70), after this file's first function. Parsed after windows.h, its own
 // #undef of GetCurrentDirectory runs here. A build that reads FileMgr.h before windows.h (tools/modern.py's forced
 // precompiled.h) skips that #undef, and windows.h's macro would make CFileMgr::GetCurrentDirectory GetCurrentDirectoryA,
-// so the file has its own as well (it calls the A functions by name; #4459)
+// so the file has its own as well (it calls the A functions by name; PC #4459)
 #undef GetCurrentDirectory
 #include "../Core/FileMgr.h"
 
@@ -99,7 +100,7 @@ void CUserTracksStuff::Func4f2fb0()
 
 // defined ahead of readSaUtraxDat, which it calls: the forward call holds it to cl 13's second pass, and the original
 // has it there, after the first run of the std copies (4f3360-4f35a0) and with CreateDecoder, not right after
-// SetLastTrackID (#3750, std)
+// SetLastTrackID (PC #3750, std)
 bool CUserTracksStuff::InitializeUtrax()
 {
     m_bTracksLoaded = m_bInitialised = readSaUtraxDat();

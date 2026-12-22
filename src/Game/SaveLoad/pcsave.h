@@ -40,7 +40,7 @@ public:
 
 // defined in PCSave.cpp
 extern C_PcSave PcSaveHelper;
-// #4452: MAX_PATH bytes (PCSave.cpp's name; windows.h isn't included here), and "THIS FILE IS NOT VALID YET" with its
-// terminator
+// PC #4452: MAX_PATH bytes (PCSave.cpp's name; windows.h isn't included here), and "THIS FILE IS NOT VALID YET" with
+// its terminator
 extern char DefaultPCSaveFileName[260];
 extern char TopLineEmptyFile[27];

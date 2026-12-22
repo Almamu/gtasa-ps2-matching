@@ -42,7 +42,7 @@
 #include "../Core/ModelIds.h"
 #include "../Control/replay.h"
 
-// The numbers left bare in this file (#4452) are Android's literals too: the ground probe from 1000 up to 1000 down
+// The numbers left bare in this file (PC #4452) are Android's literals too: the ground probe from 1000 up to 1000 down
 // when no z is given, the hot dog vendor's place 3 units to the van's side and 0.6 up, looking the attach direction 3,
 // the alarm and lock rolls out of GetRandomNumberInRange(0, 100) and the rotation's degrees (`PI / 180.0f`)
 

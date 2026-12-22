@@ -70,9 +70,9 @@
 
 #include "../Network/NetMessages.h"
 
-// The numbers left bare in this file (#4452): the anim blend deltas (100.0f, 1000.0f for an instant blend), the replay
-// text's CRGBA colour, the camera matrix's rows taken 4 floats apart (explained at the loops) and the debug sum of a
-// packet's bytes (explained at its FAKEMATCH); the unused arrays are sized as the original's bytes are
+// The numbers left bare in this file (PC #4452): the anim blend deltas (100.0f, 1000.0f for an instant blend), the
+// replay text's CRGBA colour, the camera matrix's rows taken 4 floats apart (explained at the loops) and the debug sum
+// of a packet's bytes (explained at its FAKEMATCH); the unused arrays are sized as the original's bytes are
 
 // The file's .bss in the reverse of the original's order (97f668-a430b0), as the precompiled header lays out what has no
 // initialiser last defined first (decompiling.md, "The order of a file's .bss"). What the globals are isn't known, so
@@ -626,7 +626,7 @@ void CReplay::SaveReplayToHD()
     {
         // the original's literal is 9 to 12 bytes: its .rdata has 4 zeros after "GtaSA29" that nothing points at and no
         // other item of replay.obj accounts for (859c5c, before "replay.rep"), and both users push the one address
-        // (LINK 7.0 packs the strings, #3736). Which of the four lengths isn't known: the bytes are the same
+        // (LINK 7.0 packs the strings, PC #3736). Which of the four lengths isn't known: the bytes are the same
         CFileMgr::Write(fid, "GtaSA29\0", REPLAY_FILE_HEADER_SIZE);
 
         int32 i;
@@ -840,7 +840,7 @@ CPed *CReplay::DealWithNewPedPacket(CPacketNewPed *pPacket, bool bPlayer, CPacke
 // matches; Right in a block round the switch only, in the switch body (case 2 without braces) or in case 2's block
 // beside a block-local copy of pMatrix (propagated away) is the same 5 bytes off. ProcessLookAroundCam's CamPos fits
 // it: declared in pMatrix's block, its loads wait for the stores. pMatrix is used after the switch, so with this
-// switch Right can't go into case 2's block. (fmb, 2026-11-20) Was FAKEMATCH #2895, now a note: this is PC-only code
+// switch Right can't go into case 2's block. (fmb, 2026-11-20) Was FAKEMATCH PC #2895, now a note: this is PC-only code
 // with no row or DWARF anywhere, the declaration at the top is plain C, and every other placement measured differs,
 // so it's taken as PC's own source.
 void SetUpReplayCamera() // real name unknown: named from what it does (PC only) (was sub_45d060)
@@ -1096,7 +1096,7 @@ void CReplay::FindFirstFocusCoordinate(CVector *pCoors)
 // Dir * 0.25f` (66, the frame), Dir at the top with `Dir *= 0.25f` (37), Up at its first use (59), Dir initialised
 // in its declaration (115).
 // Matched (asm13, 2026-11-16) with asm11's second reading, `Dir *= 0.25f; CamPos += Dir;`, and Forward, Up and Right
-// declared at the top of the block (FAKEMATCH #2748, with asm8's dead CamPos read). Dir's 9 references put its slot
+// declared at the top of the block (FAKEMATCH PC #2748, with asm8's dead CamPos read). Dir's 9 references put its slot
 // ahead of Forward's and Right's, and the first block's FindPlayerCoors temporary ($T88036 in that log) then fell into
 // Right's slot, the newest it could share; Forward and Right are address-taken, so declared at the top they're live
 // from the start of that block, turn the temporary down, and it joins Offset's and Dir's slot as in the original.
@@ -1130,7 +1130,7 @@ void CReplay::FindFirstFocusCoordinate(CVector *pCoors)
 // (shape, 2026-11-15) The 15.0 arm in block terms (dump.py's `regs` dump with the logging compiler): ours is
 // [the `< 15.0` test jp L85749][the `> 3.0` test je L85751][`fstp st(0); fld 3.0` jmp L85751][L85749: `fld 15.0`]
 // [L85751: the join, `LookAroundCamDist = f` with the next statement's GetPosition() ternary], which is reverse postorder
-// (#2564: the jcc's target arm is walked first, so it lands right before the join and falls into it). The layout
+// (PC #2564: the jcc's target arm is walked first, so it lands right before the join and falls into it). The layout
 // pass then pulls only the ternary's own block. The original's order is what `pull L85751 after` the 3.0 arm's jmp
 // gives (the join up to the ternary's `jmp` moves up, the 15.0 arm goes down behind that jmp and jumps back), and
 // the pass pulls a block only when nothing falls into it, so in the original the 15.0 arm didn't fall into the
@@ -1190,7 +1190,7 @@ void CReplay::ProcessLookAroundCam()
 {
     if (bAllowLookAroundCam)
     {
-        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2748).
+        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2748).
         // declared here for the frame, as address-taken locals are live from their block's start
         CVector Forward;
         CVector Up;
@@ -1239,7 +1239,7 @@ void CReplay::ProcessLookAroundCam()
             CVector Offset((CMaths::Sin(LookAroundCamHeading) * CosPitch) * LookAroundCamDist, (CMaths::Cos(LookAroundCamHeading) * CosPitch) * LookAroundCamDist,
                            CMaths::Sin(LookAroundCamPitch) * LookAroundCamDist);
             CVector CamPos = Offset;
-            // FAKEMATCH (#2748): asm8's dead read, which orders the target's sums below; not backed
+            // FAKEMATCH (PC #2748): asm8's dead read, which orders the target's sums below; not backed
             bool bDebug = false;
             if (bDebug)
             {
@@ -1255,7 +1255,8 @@ void CReplay::ProcessLookAroundCam()
                 CVector Dir;
                 Dir = CVector(PlaybackCamTargetX, PlaybackCamTargetY, PlaybackCamTargetZ) - CamPos;
                 Dir.Normalise();
-                Dir *= REPLAY_WALL_STEP; // the product's z in Dir.z, with the declarations above (was FAKEMATCH #2748)
+                Dir *= REPLAY_WALL_STEP; // the product's z in Dir.z, with the declarations above (was FAKEMATCH
+                                         // PC #2748)
                 CamPos += Dir;
             }
             Forward = CVector(PlaybackCamTargetX, PlaybackCamTargetY, PlaybackCamTargetZ) - CamPos;
@@ -1399,7 +1400,7 @@ void CReplay::StorePlayerInfoVariables()
 
 // real name unknown: named from what it does (PC only) (was sub_45c750)
 // The textures through GetTextureKeyArray, as RestorePlayerClothes writes them: the original's copy of
-// CPedClothesDesc::GetTexture (474590) is among script12.cpp's, so this file didn't use it (#3751)
+// CPedClothesDesc::GetTexture (474590) is among script12.cpp's, so this file didn't use it (PC #3751)
 void StorePlayerClothes(CPedClothesDesc *pClothes, CPacketPlayerClothes *pPacket)
 {
     pPacket->field_0 = REPLAY_PACKET_PLAYER_CLOTHES;
@@ -1527,10 +1528,11 @@ void CReplay::RecordThisFrame()
     CPedPool &PedPool = CPools::GetPedPool();
     uint32 MemoryNeeded = REPLAY_FRAME_BASE_SIZE;
     int32 i;
-    // Accepted as the original's: class P1, maintainer 2026-11-20 on #3296 (was FAKEMATCH #1803). PC-only code: Android's
-    // replay.cpp and libGTASA's DWARF have no RecordThisFrame, so there's no text, row or DWARF for it. Any two of the
-    // three size loops as whiles keep FillBmx and FillBike out of line in the second vehicle loop, as the original has
-    // them (weighted 93 against inlT 74); with three fors they weigh 52 and inline. Which two loops is open (T)
+    // Accepted as the original's: class P1, maintainer 2026-11-20 on PC #3296 (was FAKEMATCH PC #1803). PC-only code:
+    // Android's replay.cpp and libGTASA's DWARF have no RecordThisFrame, so there's no text, row or DWARF for it. Any
+    // two of the three size loops as whiles keep FillBmx and FillBike out of line in the second vehicle loop, as the
+    // original has them (weighted 93 against inlT 74); with three fors they weigh 52 and inline. Which two loops is
+    // open (T)
     i = 0;
     while (i < VehiclePool.GetSize())
     {
@@ -2160,7 +2162,8 @@ void CReplay::Update()
 // g45) is in docs/journal.
 // The packet's type is read once into Type, in the loop test, and the switch is on it (cfb, 2026-11-25; it was read
 // three times, which was tagged).
-// FAKEMATCH (#2781): three invented parts, each a measurement more than a form (no row backs any of this PC-only code):
+// FAKEMATCH (PC #2781): three invented parts, each a measurement more than a form (no row backs any of this PC-only
+// code):
 // - the loop test's self-comparison `pAddress == pAddress`: a `while` whose body ends in a switch is always rotated,
 //   and rotation copies only the header block, here the self-comparison, which global optimisation then removes, so
 //   the 8 test stays the one test at the top as in the original (t45f). Why nothing readable does it (cfb): the folded
@@ -2390,7 +2393,7 @@ bool CReplay::PlayBackThisFrameInterpolation(CAddressInReplayBuffer *pAddress, f
             break;
         case REPLAY_PACKET_CAMERA:
         {
-            // FAKEMATCH (#2781): a probe, a dead block folded away with no code. Its terms open more pools of early
+            // FAKEMATCH (PC #2781): a probe, a dead block folded away with no code. Its terms open more pools of early
             // temporaries, so every late temporary is 160 higher (the GetSlot flag pointer -> tv1621, 1 - Interpolation
             // -> tv2058), and its local and the GetSlot call's inlined body (numbered after case 2's GetSlot opens the
             // locals' third pool, where the probe's terms come before it) keep the $Ts the original's: the second pool
@@ -2410,7 +2413,7 @@ bool CReplay::PlayBackThisFrameInterpolation(CAddressInReplayBuffer *pAddress, f
             // CMatrix::ScaleAll's loop written out, rows 0 to 12 inclusive as the original's `cmp eax, 0Ch; jle`
             // (`i < 16` gives `cmp eax, 10h; jl`); cl 13 can't inline ScaleAll here by its own scores (see above), and
             // the original has no copy of a helper with this body, so the loops were written here.
-            // FAKEMATCH (#2781): the camera matrix's rows scaled through CVector's operator*= (an inline whose copy
+            // FAKEMATCH (PC #2781): the camera matrix's rows scaled through CVector's operator*= (an inline whose copy
             // the unit has anyway): its body is numbered with the inlined calls, after case 2's GetSlot, as a forced
             // helper's was, where the same loop written out element by element is numbered ahead of it and puts the
             // second $T pool at 1184 for any probe; it also gives the original's walking pointer. NewMatrix's loop

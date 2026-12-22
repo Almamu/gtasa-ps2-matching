@@ -4,7 +4,7 @@
 #include "AESmoothFadeThread.h"
 #include <string.h>
 
-// The numbers left bare in this file (#4452): the wave format's (48000 Hz, 16-bit stereo, 4 bytes a frame, 192000
+// The numbers left bare in this file (PC #4452): the wave format's (48000 Hz, 16-bit stereo, 4 bytes a frame, 192000
 // bytes a second), the silence buffer's 0x8000 bytes, the 0x10001 that keeps both channels' samples off zero, the
 // play time's update every 1000 ms, the volume's hundredths of a dB (* 100.0f) and the 6 frames a stop waits
 

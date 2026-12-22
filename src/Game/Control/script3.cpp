@@ -55,7 +55,7 @@
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's script3.cpp has 4 of their 4 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 // Its ints left are the local text buffers' sizes (the label lengths beside them say what they hold) and the corona's
 // and the model's full alpha, 255.
 

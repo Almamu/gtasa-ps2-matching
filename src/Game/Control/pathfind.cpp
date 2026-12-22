@@ -32,7 +32,7 @@
 #define MAX_NUM_INTERIOR_NODE_LINKS 6
 #define MAX_NUM_INTERIOR_EXTERIOR_LINKS 8
 
-// The numbers left bare in this file (#4452) are Android's literals too: a compass octant's eighth of a turn (`PI /
+// The numbers left bare in this file (PC #4452) are Android's literals too: a compass octant's eighth of a turn (`PI /
 // 4.0f`, the PF_DIR_* directions), FindNextNodeWandering's starting dot product, a random fraction of a link in 256ths
 // (`& 255) / 256.0f`), the wander seed's two nibbles centred on 0 (`& 15) - 7`), AddNodeToNewInterior's six links by
 // subscript, the adjacent nodes' distance capped at a byte's 255, nodes*.dat's 28-byte node and the bit-field widths,
@@ -373,7 +373,7 @@ void CPathFind::DoPathSearch(UInt8 GraphType, CVector StartCoors, CNodeAddress S
                     if (bDontGoAgainstTraffic)
                     {
                         CLinkAddress *pLinkAddress = pAdjacentLinks[iRegionIndex];
-                        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3818).
+                        // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3818).
                         // libGTASA's rows back Android's form, pLinkAddress[iNeighbourIndex] passed
                         // to IsRegionLoaded and FindLinkPointer without CandidateLink: the index's load sits on the
                         // if's row 1863:11 (IsRegionLoaded inlined at 1863, FindLinkPointer at 1865), with no row for
@@ -641,7 +641,7 @@ void CPathFind::CheckGrid()
     {
         for (Node = 0; Node < NumNodesCarNodes[Region] + NumNodesPedNodes[Region]; Node++)
         {
-            // FAKEMATCH (#4216): a count that compiles to nothing, with a dead drawing in it that holds the function
+            // FAKEMATCH (PC #4216): a count that compiles to nothing, with a dead drawing in it that holds the function
             // in cl's emission order (the bytes are the same without them), whose text is partly inferred. The
             // original's copy (44e780) comes out in cl's second pass, between CountFloodFillGroups and
             // GeneratePedCreationCoors, so the checks used a header inline the unit's late batch holds:
@@ -649,7 +649,7 @@ void CPathFind::CheckGrid()
             // ahead of UnLoadPathFindData). Backed: the locals' names and types, and the r15c fit above. Inferred:
             // the test for a node with no links (from IsolatedNodes' name), the drawing and its `if (0)` (DebugLine3D
             // can't be an empty inline: Debug.h), and whatever used Neighbours, Node1, Node2 and bAssertAtEnd.
-            // Android's #697 stand-in is this count and drawing behind `if (Node < 0)`, which cl doesn't fold (its
+            // Android #697's stand-in is this count and drawing behind `if (Node < 0)`, which cl doesn't fold (its
             // naming pass put the drawing in place of a printf)
             if (pNodes[Region][Node].NumberAdjNodes == 0)
             {
@@ -663,7 +663,7 @@ void CPathFind::CheckGrid()
 
 // Equivalent: differs only in one instruction rewritten after compiling: `cmp word ptr [esi], -1` is `66 83 3E FF` and a `nop`
 // where cl has the 5-byte `66 81 3E FF FF`, and the cracked exe has a jmp to a stub there instead (one of the single
-// instructions of docs/decompiling.md's moved functions). Otherwise the same. Not dual (#3153): with Android's
+// instructions of docs/decompiling.md's moved functions). Otherwise the same. Not dual (PC #3153): with Android's
 // CMaths::Max, the if/else libGTASA's line table has (Maths.h 223:9, 224:3), VC10 loads the subtraction's x and y the
 // other way round from Steam's 4557c0 (2 bytes, +c7); only a ternary Max gives Steam's, which is probably the
 // re-release's header (docs/symptoms/2026-11-14-0927).
@@ -694,7 +694,8 @@ void CPathFind::FindNextNodeWandering(UInt8 GraphType, CVector CurrentCoors, CNo
 
     // One test for both ways of needing the nearest node, as the original's line table has it: the call is at depth 2
     // (2407:15) under a one-line condition at depth 1 (2405) whose ->Width operand starts 32 columns before Width
-    // (#1075). The re-tests of pCurrentNode are threaded away, so the near path reaches the IsEmpty test below directly
+    // (PC #1075). The re-tests of pCurrentNode are threaded away, so the near path reaches the IsEmpty test below
+    // directly
     if (!pCurrentNode || pCurrentNode->IsEmpty() ||
         (CurrentCoors - FindNodePointer(*pCurrentNode)->GetCoors()).Magnitude() >
             CMaths::Max(PF_WANDER_MAX_NODE_DIST, FindNodePointer(*pCurrentNode)->Width / PF_COORS_SCALE))
@@ -839,20 +840,20 @@ UInt8 CPathFind::GeneratePedCreationCoors(float CentreX, float CentreY, float Mi
 
     TestDist = MaxRad + PF_PED_CREATION_RANGE_MARGIN;
     // Accepted as the original's: UB, a bracket libGTASA's columns can't see
-    // (maintainer, 2026-11-20, #3296; was FAKEMATCH #1766).
+    // (maintainer, 2026-11-20, PC #3296; was FAKEMATCH PC #1766).
     // The brackets give C2 one more temporary ahead of DistNode2's (tv219 and tv256 for tv223 and tv218), which is
     // what orders its x term's two GetCoors pointers as the original has them (2 bytes at +211 without them).
     // libGTASA's row 2665 has its one column, the multiply, at 24. Row 2664 (`+` at 20) pins the depth at one tab,
     // where Android's spaced `TestDist * TestDist` puts it at 25: the row's text is one character tighter, and a
     // tight `TestDist*TestDist` and a tight `=(TestDist*TestDist)` both put it at 24. (tvapply, 2026-11-15) Those
-    // are early temporaries (c0), not late ones: #2579's log starts the late ones at tv608. Android's operand order
-    // for the two Density tests, its `for (Tries = 0; ...)` and #3818's `while` don't move them
+    // are early temporaries (c0), not late ones: PC #2579's log starts the late ones at tv608. Android's operand order
+    // for the two Density tests, its `for (Tries = 0; ...)` and PC #3818's `while` don't move them
     TestDistSqr = (TestDist * TestDist);
 
     Tries = 0;
     Region = FindRegionForCoors(CentreX, CentreY);
 
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3818).
+    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3818).
     // libGTASA steps Tries as a statement at the body's end (2777:8), with only the compare on the
     // header's row (2671:2): `while (Tries < 300) { ... Tries++; }`. That and a step-less `for` are 2 bytes off at +214
     // (the DistNode2 term's temporaries, which the TestDistSqr brackets above order)
@@ -2083,7 +2084,7 @@ bool CPathFind::TestForPedTrafficLight(CNodeAddress Node1, CNodeAddress Node2)
         if (pAdjacentNodes[Node1.GetRegion()][FindNodePointer(Node1)->IndexAdjacentNodes + Neighbours] == Node2)
         {
             // Android returns the mask (`!= 0`, a test); `? true : false` gives the byte load, `shr al, 1` and `and al, 1`
-            // that both compilers make (#1503)
+            // that both compilers make (PC #1503)
             return pAdjacentNodesFlags[Node1.GetRegion()][FindNodePointer(Node1)->IndexAdjacentNodes + Neighbours] &
                            ANFLAG_TRAFFICLIGHT
                        ? true
@@ -2157,7 +2158,7 @@ bool CPathFind::TestCrossesRoad(CNodeAddress Node1, CNodeAddress Node2)
     {
         if (pAdjacentNodes[Node1.GetRegion()][FindNodePointer(Node1)->IndexAdjacentNodes + Neighbours] == Node2)
         {
-            // `? true : false` as in TestForPedTrafficLight (#1503)
+            // `? true : false` as in TestForPedTrafficLight (PC #1503)
             return pAdjacentNodesFlags[Node1.GetRegion()][FindNodePointer(Node1)->IndexAdjacentNodes + Neighbours] &
                            ANFLAG_CROSSESROAD
                        ? true
@@ -3002,7 +3003,7 @@ CNodeAddress CPathFind::ReturnInteriorNodeIndex(UInt32 ID, Int32 Index)
     {
         if (InteriorID[Slot] == ID)
         {
-            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3489).
+            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3489).
             // libGTASA's DWARF has one Node, at function scope (Android's), not one here and one
             // after the loop; Android's single Node is 77 bytes off
             CNodeAddress Node;

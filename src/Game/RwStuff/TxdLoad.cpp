@@ -13,7 +13,7 @@
 #include "../skeleton/skeleton.h"
 #include <rwcore.h>
 #include <string.h>
-// the original's file works out Camera.h's constants at startup (8556a0, #383)
+// the original's file works out Camera.h's constants at startup (8556a0, PC #383)
 #include "../Core/Camera.h"
 
 // gGameState and MessageLoop
@@ -22,9 +22,10 @@
 #include "../Core/Main.h"
 #include "handy.h"
 
-// The numbers left bare in this file (#4452): ConvertingTexturesScreen's layout on the 640 x 448 screen (the bar, the
-// box and the text, scaled by HUD_MULT_X/Y), its CRGBA colours and font scale, and DoRWStuffStartOfFrame's full alpha,
-// written as literals by Android's TxdLoad.cpp too; CreateTxdImageForVideoCard's sizes are explained at its FAKEMATCH
+// The numbers left bare in this file (PC #4452): ConvertingTexturesScreen's layout on the 640 x 448 screen (the bar,
+// the box and the text, scaled by HUD_MULT_X/Y), its CRGBA colours and font scale, and DoRWStuffStartOfFrame's full
+// alpha, written as literals by Android's TxdLoad.cpp too; CreateTxdImageForVideoCard's sizes are explained at its
+// FAKEMATCH
 
 typedef struct _rwStreamTexDictionary rwStreamTexDictionary;
 
@@ -303,7 +304,7 @@ bool CreateTxdImageForVideoCard()
     CDirectory *pDirectory = new CDirectory(5000);
     CDirectory::DirectoryInfo dirInfo;
 
-    // FAKEMATCH (#4216): a dead block that holds the function in cl's emission order (the bytes are the same without
+    // FAKEMATCH (PC #4216): a dead block that holds the function in cl's emission order (the bytes are the same without
     // it), whose text is partly inferred. Backed: the locals above and their types (a sector-sized buffer named for
     // zeroes, a 5000-entry directory, a DirectoryInfo and a 64-character filename, so the image of the texture
     // dictionaries and its directory were built here); the DealWithTxdWriteError call (the original's copy, 7315a0,

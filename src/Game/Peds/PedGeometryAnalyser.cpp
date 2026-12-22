@@ -28,7 +28,7 @@
 #include "../Task/Task.h"
 #include "../Task/TaskTypes.h"
 #include "../Vehicles/WaterLevel.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (8510f0-851190, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (8510f0-851190, PC #383)
 #include "../Vehicles/handlingMgr.h"
 
 #include "../Collision/Collision.h"
@@ -55,7 +55,7 @@ static const float ms_EntityIsTall = 6.0f;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's PedGeometryAnalyser.cpp has 20 of their 20 values as literals too, and
-// no name is known for them, so they stay numbers (#4452).
+// no name is known for them, so they stay numbers (PC #4452).
 
 // Android's, empty there too and at the same place: the file's first function, with no callers (5f13e0)
 void ResetDebugPedAICounters()
@@ -154,8 +154,8 @@ void CPedGeometryAnalyser::ComputeEntityBoundingBoxSegmentPlanesUncached(const C
         CVector vDir;
         vDir.FromSubtract(in_corners[i], in_center);
         normals[i] = CVector(-vDir.y, vDir.x, 0.0f);
-        // The corner second, where Android passes it first (#1092): DotProduct's argument temporaries are numbered in
-        // argument order ($T26638/$T26639 in the commute log), each product loads the higher-numbered one first, and
+        // The corner second, where Android passes it first (PC #1092): DotProduct's argument temporaries are numbered
+        // in argument order ($T26638/$T26639 in the commute log), each product loads the higher-numbered one first, and
         // the original loads the corner's components first
         ds[i] = -DotProduct(normals[i], in_corners[i]);
     }
@@ -306,7 +306,7 @@ int CPedGeometryAnalyser::ComputeRouteRoundEntityBoundingBox(const CPed &ped, co
     CVector seg_normals[4];
     float seg_ds[4];
     ComputeEntityBoundingBoxSegmentPlanes(ped.GetPosition().z, entity, seg_normals, seg_ds);
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2151).
+    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2151).
     // Android compares the two calls directly. Named as the function's end names iSide0 and
     // iSide2, they're two of the three locals more than Android's that the function's float operand orders want
     const int iStartSide = ComputeEntityHitSide(vStartPos, seg_normals, seg_ds);
@@ -409,7 +409,7 @@ int CPedGeometryAnalyser::ComputeRouteRoundEntityBoundingBox(const CPed &ped, co
         return 0;
 
     // `+ 4 - 1`: the line table puts each `+ 4` add on the line before its own (the `- 1`'s line, two columns before
-    // it), as EarlyCSE keeps that copy of `iPlane + 4`; the `- 1` folds into a `+ 3` (#943).
+    // it), as EarlyCSE keeps that copy of `iPlane + 4`; the `- 1` folds into a `+ 3` (PC #943).
     const int iTargetCorner1 = (iPlane2 + 4 - 1) % 4;
     const int iTargetCorner2 = (iPlane2 + 4) % 4;
     const int iStartCorner1 = (iPlane1 + 4 - 1) % 4;
@@ -498,7 +498,7 @@ int CPedGeometryAnalyser::ComputeRouteRoundEntityBoundingBox(const CPed &ped, co
                             }
                             else
                             {
-                                // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2151).
+                                // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2151).
                                 // Android tests the product in the `else if`, as the second path
                                 // does below; named here, in one of the two loops only, it's the one more local and
                                 // the one more temporary of C2's that the dot products' operand order wants
@@ -714,7 +714,7 @@ bool CPedGeometryAnalyser::ComputeEntityBoundingBoxCornersUncached(const float f
         }
         else
         {
-            // Accepted as the original's: class U, maintainer 2026-11-20 on #3296 (was FAKEMATCH #3005).
+            // Accepted as the original's: class U, maintainer 2026-11-20 on PC #3296 (was FAKEMATCH PC #3005).
             // The chained member stores only. The original stores the immediates straight into z, y,
             // x, where Android copies CVector(FLT_MAX, ...) (2491 bytes off, here or after the declarations). The
             // place is backed: libGTASA's DWARF has ped_base to i on 389-395 and the box loop on 396, so nothing
@@ -846,7 +846,7 @@ bool CPedGeometryAnalyser::ComputeEntityBoundingBoxCornersUncached(const float f
             OffsetWidth2 = SizeBBY * (MainVec.x * mat.yy - MainVec.y * mat.xy);
         }
 
-        // Accepted as the original's: class U, maintainer 2026-11-20 on #3296 (was FAKEMATCH #3005).
+        // Accepted as the original's: class U, maintainer 2026-11-20 on PC #3296 (was FAKEMATCH PC #3005).
         // Ahead of the ABS sums, where Android has it after them (228 bytes off); libGTASA has no row
         // for it, and cl doesn't move a statement across the blocks each ABS's `jp` makes. After the sums, Set, member
         // stores (either order), a declaration there or `+=` sums are all 224-228 off; in each arm, 781 or 2272
@@ -1117,9 +1117,10 @@ int CPedGeometryAnalyser::ComputePedHitSide(const CPed &ped, const CVector &vHit
     ComputeEntityDirs(ped, vPedDirs);
 
     float fBestDot = -1.0f;
-    // Class RV (#3296, 2026-11-20): libGTASA's iDir is const_value 0 (Android's `int iDir = 0;`), but PC's code has no
-    // initialiser: when the first test fails it copies iDir's stack slot unassigned (mov ecx,[esp+44h] at 5f1ef5, the
-    // slot cl shares with fDot, stored at 5f1eda), and `= 0` gives other code under cl. PC's revision declares it bare.
+    // Class RV (PC #3296, 2026-11-20): libGTASA's iDir is const_value 0 (Android's `int iDir = 0;`), but PC's code has
+    // no initialiser: when the first test fails it copies iDir's stack slot unassigned (mov ecx,[esp+44h] at 5f1ef5,
+    // the slot cl shares with fDot, stored at 5f1eda), and `= 0` gives other code under cl. PC's revision declares it
+    // bare.
     int iDir;
     int i;
     for (i = 0; i < 4; i++)
@@ -1215,7 +1216,7 @@ bool CPedGeometryAnalyser::IsEntityBlockingTarget(CEntity *pEntity, const CVecto
     float dists[4];
     float dot;
     // Accepted as the original's: UB, a bracket libGTASA's columns can't see
-    // (maintainer, 2026-11-20, #3296; was FAKEMATCH #3460).
+    // (maintainer, 2026-11-20, PC #3296; was FAKEMATCH PC #3460).
     // The bracket is cl's: without it the loop's dot product loads pos.x first (4 bytes); with it,
     // the loop's walking pointer moves two late temporaries on, so pos.y loads first. libGTASA's row 2193 puts the `*`
     // at 25, where Android's `radius * 0.5f` has it at one tab (2198's `dists[s]` at 39 fits two); ours is at 26. r15c
@@ -1262,9 +1263,9 @@ void CPedGeometryAnalyser::ComputeEntityBoundingBoxCentre(const float fHeight, C
     ComputeEntityBoundingBoxCentreUncachedAll(fHeight, entity, vCentre);
 }
 
-// The dot products' terms are summed by their address temporaries' numbers mod 4 (#2579): with Android's
+// The dot products' terms are summed by their address temporaries' numbers mod 4 (PC #2579): with Android's
 // unbracketed fDot = DotProduct(normals[i], w), the normals' x and z temporaries are 3 mod 4 and y's 1, which gives
-// the original's x, y, z in every sum (the bracketed fDot calls kept for #1988 left all three at 2 mod 4: z, y, x).
+// the original's x, y, z in every sum (the bracketed fDot calls kept for PC #1988 left all three at 2 mod 4: z, y, x).
 bool CPedGeometryAnalyser::GetIsLineOfSightClear(const CPed &ped, const CVector &vTarget, CEntity &entity,
                                                  float &fIntersectionLength)
 {
@@ -1422,7 +1423,7 @@ void CPedGeometryAnalyser::ComputeClearTarget(const CPed &ped, const CVector &vT
     CVector wInitial;
     wInitial.FromSubtract(vStart, vClearTarget);
     wInitial.Normalise();
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2387).
+    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2387).
     // fRadius isn't in the DWARF; `wInitial *= ms_fPedNominalRadius` differs
     const float fRadius = ms_fPedNominalRadius;
     wInitial *= fRadius;

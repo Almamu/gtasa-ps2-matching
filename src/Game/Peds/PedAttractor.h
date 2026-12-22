@@ -51,7 +51,7 @@ class CPedAttractor
     friend class CPedAttractorManager;
 
 protected:
-    // has a destructor, so it's left to the "Static initializers" chunk (PR #548): c0985c
+    // has a destructor, so it's left to the "Static initializers" chunk (PC PR #548): c0985c
     static std::vector<const CTask *> ms_tasks;
 public:
     static void Shutdown() { ms_tasks.clear(); }
@@ -67,7 +67,7 @@ public:
     CPed *GetTailOfQueue() const;
     int GetQueueSlot(const CPed *pPed) const;
     // each attractor's type is 2DEffect.h's ePedQueueType (QT_ATM 0 to QT_STEP 9), returned by number below as this
-    // header doesn't include it (#4452)
+    // header doesn't include it (PC #4452)
     virtual int GetType() const = 0;  // vtable 0
     // after the first virtual function: Metrowerks puts the vtable pointer where the first one is declared, and the
     // PS2's is at 0 (CPedAttractorManager::IsPedRegisteredWithEffect, 3a33c0: lw a0, 4(t4) for m_pEffect)
@@ -89,7 +89,7 @@ protected:
     CVector m_vQueueDir;  // 0x68
     CVector m_vUseDir;  // 0x74
     int m_iMoveState;  // 0x80
-    char m_scriptName[64];  // 0x84: a buffer's size, Android's literal (#4452)
+    char m_scriptName[64];  // 0x84: a buffer's size, Android's literal (PC #4452)
 public:
     const char *GetScriptName() const { return m_scriptName; }
     // PC's pooled operator new and delete (PedAttractor.cpp) aren't the PS2's: its destructor calls the global delete
@@ -230,7 +230,7 @@ class CPedShelterAttractor : public CPedAttractor
     static const float ms_fHeadingRange;
     static const float ms_fDeltaPos;
     static const float ms_fDeltaHeading;
-    // has a destructor, so it's left to the "Static initializers" chunk (PR #548)
+    // has a destructor, so it's left to the "Static initializers" chunk (PC PR #548)
     static std::vector<CVector> ms_displacements;
 public:
     virtual ~CPedShelterAttractor() {}

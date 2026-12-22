@@ -23,7 +23,7 @@
 #include "../Renderer/2DEffect.h"
 #include "../Weapons/WeaponInfo.h"
 #include <rwcore.h>
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (84f380-84f420, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (84f380-84f420, PC #383)
 #include "../Vehicles/handlingMgr.h"
 
 #include "../Peds/PedGeometryAnalyser.h"
@@ -32,11 +32,11 @@
 // `(-m_box->m_width * 0.5f) + x`, not as a macro: libGTASA has the neg, the member, the product and the sums on
 // columns of their own, and an r15c splice of this text gives GetTileCentre's columns exactly (1812-1814) and
 // PlaceObject's and PlaceFurniture's with their `*`s aligned (1124-1126, 810-818: two spaces after m_width and
-// m_depth). Without the bracket cl makes x - width * 0.5f of it (#759)
+// m_depth). Without the bracket cl makes x - width * 0.5f of it (PC #759)
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's Interior.cpp has 20 of their 20 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 // Its ints are Android's literals too: m_exitPts' eight points by index (the door's and inside points' links, set
 // one by one), directions and walls 0 to 3, the placement loops' try limits (100, 20) and a held object's
 // effectively endless life
@@ -219,7 +219,7 @@ void Interior_c::CalcMatrix(RwV3d *pos)
     RwMatrixRotate(&m_mat, &rotAxis, m_box->m_rot, rwCOMBINEREPLACE);
     RwMatrixTranslate(&m_mat, pos, rwCOMBINEPOSTCONCAT);
 
-    // RV (#3296): libGTASA copies m_mat into a TempMatrix first (DWARF 346, Android's text) and multiplies the copy;
+    // RV (PC #3296): libGTASA copies m_mat into a TempMatrix first (DWARF 346, Android's text) and multiplies the copy;
     // PC passes m_mat as both matrices and has no copy (with TempMatrix, 169 bytes differ: mac)
     RwMatrixMultiply(&m_mat, &m_mat, m_pInteriorGroup->GetEntity()->GetRwMatrix());
 }

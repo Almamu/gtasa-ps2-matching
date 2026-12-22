@@ -1,6 +1,6 @@
 #pragma auto_inline on
 // Entity.h first, where Android has it after Clock.h: the original's fluff.obj has CEscalator()'s copy (717110) where it
-// comes only with Entity.h's IL read first on the one precompiled header (#4885)
+// comes only with Entity.h's IL read first on the one precompiled header (PC #4885)
 #include "../Core/Entity.h"
 #include "fluff.h"
 #include "Coronas.h"
@@ -21,7 +21,7 @@
 #include "../ModelInfo/ModelInfo.h"
 #include "../Objects/CutsceneObject.h"
 #include "../Objects/Object.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (854c90-854d30, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (854c90-854d30, PC #383)
 #include "../Vehicles/handlingMgr.h"
 #include "../Control/replay.h"
 
@@ -72,7 +72,7 @@ int32 fluffUnreferencedWords[3];
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's fluff.cpp has 23 of their 23 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 // Its ints are Android's literals too: the three distant planes' circuits (0x20000 ms a lap), the hours their lights
 // show, their 0x200 ms blink (offset by 350 and 200), the corona colours with full alpha, and the escalator steps' 8
 

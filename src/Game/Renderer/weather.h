@@ -141,7 +141,7 @@ public:
     static void AddHeatHaze();
     static void RenderRainStreaks();
     static bool ForecastWeather(Int32 WeatherType, Int32 HoursAhead);
-    static bool IsRaining() { return Rain >= 0.2f; }  // #4452: Android's threshold
+    static bool IsRaining() { return Rain >= 0.2f; }  // PC #4452: Android's threshold
 };
 
 inline bool IsSandStorm(Int16 WeatherType)

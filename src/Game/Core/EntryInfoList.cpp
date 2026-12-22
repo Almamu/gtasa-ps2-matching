@@ -2,7 +2,7 @@
 #include "EntryInfoNode.h"
 #include "EntryInfoList.h"
 #include "Pools.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (84dc30-84dcd0, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (84dc30-84dcd0, PC #383)
 #include "Camera.h"
 #include "../Vehicles/handlingMgr.h"
 

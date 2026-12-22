@@ -56,7 +56,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-// The numbers left bare in this file (#4452): an attachment's three CUTS_ATTACH_* columns, the "offset"
+// The numbers left bare in this file (PC #4452): an attachment's three CUTS_ATTACH_* columns, the "offset"
 // keyword's 6 characters and the space after it, and the cutscene timer's 1000 ms a second
 
 typedef struct

@@ -104,7 +104,7 @@ static const float CHAINGUN_SPIN_MAXSPEED = 0.45f;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's PlayerPed.cpp has 91 of their 91 values as literals too, and no name
-// is known for them, so they stay numbers (#4452).
+// is known for them, so they stay numbers (PC #4452).
 
 CPlayerPed::CPlayerPed(int32 nPlayerInfoIndex)
     : CPed(PEDTYPE_PLAYER1)
@@ -665,9 +665,10 @@ void CPlayerPed::ReApplyMoveAnims()
 }
 
 
-// PC-only stubs with no name or use in any source (was FAKEMATCH #2887; closed as unimprovable, maintainer 2026-11-19)
-// PlayerPedReturnMinusOne and EmptyPlayerPedFunction are written as free functions with invented names. Nothing in
-// the exe refers to either, so their class, names and parameter are unknown, and only their address puts them here.
+// PC-only stubs with no name or use in any source (was FAKEMATCH PC #2887; closed as unimprovable, maintainer
+// 2026-11-19) PlayerPedReturnMinusOne and EmptyPlayerPedFunction are written as free functions with invented names.
+// Nothing in the exe refers to either, so their class, names and parameter are unknown, and only their address puts
+// them here.
 float PlayerPedReturnMinusOne() // real name unknown: named from what it does; nothing calls it (was sub_6096F0)
 {
     return -1.0f;
@@ -1018,7 +1019,7 @@ bool CPlayerPed::DoesPlayerWantNewWeapon(eWeaponType newWeapon, bool bInCar)
     if (bInCar)
         return false;
 
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2625).
+    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2625).
     // tests the flag twice, the second time negated (lines 1754-1756, an && on each); dead as written. 
     // Android tests `m_nFlags & WEAPONINFO_AIMWITHARM` both times, and libGTASA's rows agree (no WeaponInfo.h row), but
     // PC's shr/test needs a bool, and that form tests the dword
@@ -1487,12 +1488,12 @@ bool LOSBlockedBetweenPeds(CEntity *pPed1, CEntity *pPed2)
     return false;
 }
 
-// PC-only stub with no name or use in any source (was FAKEMATCH #2887; closed as unimprovable, maintainer 2026-11-19)
-// nullsub_409 is written as a free function with IDA's placeholder name: nothing in the exe says
+// PC-only stub with no name or use in any source (was FAKEMATCH PC #2887; closed as unimprovable, maintainer
+// 2026-11-19) nullsub_409 is written as a free function with IDA's placeholder name: nothing in the exe says
 // whose it is, or that it belongs in this file beyond its address.
 void nullsub_409()
 {
-    // FAKEMATCH (#4323): an invented dead call. Its IL holds the function in cl's second pass, after
+    // FAKEMATCH (PC #4323): an invented dead call. Its IL holds the function in cl's second pass, after
     // LOSBlockedBetweenPeds, as the original emits it (60b640); C2 deletes it, so the bytes are the same `ret`
     if (0)
         LOSBlockedBetweenPeds(NULL, NULL);
@@ -1945,8 +1946,8 @@ void CPlayerPed::CheatWantedLevel(Int32 NewLevel)
     GetPlayerWanted()->CheatWantedLevel(NewLevel);
 }
 
-// PC-only stub with no name or use in any source (was FAKEMATCH #2887; closed as unimprovable, maintainer 2026-11-19)
-// nullsub_224 is written as a free function with its placeholder name: nothing in the exe refers to
+// PC-only stub with no name or use in any source (was FAKEMATCH PC #2887; closed as unimprovable, maintainer
+// 2026-11-19) nullsub_224 is written as a free function with its placeholder name: nothing in the exe refers to
 // it, so its class, name and parameters are unknown, and only its address puts it here.
 void nullsub_224()
 {
@@ -1976,7 +1977,7 @@ bool CPlayerPed::DoesTargetHaveToBeBroken(CEntity *pTargetEnt, CWeapon *pWeapon)
 
 bool CPlayerPed::CanIKReachThisTarget(CVector Target, CWeapon *pWeapon, bool bTestYaw)
 {
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2625).
+    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2625).
     // Android tests `m_nFlags & WEAPONINFO_AIMWITHARM` here, and libGTASA's rows agree (no WeaponInfo.h
     // row), but PC's shr/test needs a bool, and that form tests the dword
     if (!CWeaponInfo::GetWeaponInfo(pWeapon->GetWeaponType(), GetWeaponSkill(pWeapon->GetWeaponType()))
@@ -2216,8 +2217,9 @@ void CPlayerPed::ProcessGroupBehaviour(CPad *pPad)
     // The PS2 counts frames held on the D-pad and disbands at 30 (0x001A6654, 0x001A678C).
     const int32 disbandHoldFrames = 30;
 
-    // ME (#3296): libGTASA's bIsMember, bHasGangMember, NumInGroup, nCurMember and pPed are mobile's group-member loop
-    // (Android's text), which PC's group controls, driven by the press time alone, don't have (spl, rvn, 2026-11-21)
+    // ME (PC #3296): libGTASA's bIsMember, bHasGangMember, NumInGroup, nCurMember and pPed are mobile's group-member
+    // loop (Android's text), which PC's group controls, driven by the press time alone, don't have (spl, rvn,
+    // 2026-11-21)
     if (FindPlayerVehicle() == NULL)
     {
         if (pPad->GetGroupControlForward())

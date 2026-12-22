@@ -109,7 +109,7 @@ void CPools::ShutDown()
 // Each pool's count is read into a local nothing reads, the idiom of ShutDown's `spaces` line (Android has it too):
 // the release build keeps no check on them, but the original's object still emits every pool's GetNoOfUsedSpaces
 // right after its constructor and destructor (550300-550ef0), and writes this function after the pools' deleting
-// destructors, both of which cl does only when this function uses them (#2018)
+// destructors, both of which cl does only when this function uses them (PC #2018)
 // The PS2 compiles this one for size, and counts only the ped, vehicle, task and event pools (0x266250)
 #pragma push
 #pragma optimize_for_size on

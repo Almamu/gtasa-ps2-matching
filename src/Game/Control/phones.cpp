@@ -6,9 +6,9 @@
 #include "../Core/General.h"
 #include "../Core/ModelIndices.h"
 #include "../Core/Pad.h"
-// PC-only stub with no name or use in any source (was FAKEMATCH #2903; closed as unimprovable, maintainer 2026-11-19),
-// written as a free function with an invented name: nothing in the exe refers to it, so its class, name and parameters
-// are unknown, and only its address puts it here.
+// PC-only stub with no name or use in any source (was FAKEMATCH PC #2903; closed as unimprovable, maintainer
+// 2026-11-19), written as a free function with an invented name: nothing in the exe refers to it, so its class, name
+// and parameters are unknown, and only its address puts it here.
 void EmptyPhonesFunction() // real name unknown: an empty function nothing calls (was nullsub_234)
 {
 }
@@ -16,7 +16,7 @@ void EmptyPhonesFunction() // real name unknown: an empty function nothing calls
 // DisableControlsPhones and EnableControlsPhones (453dd0, 453de0), then the stub (453df0), then
 // CAnimBlendAssociation's SetFlag, ClearFlag, GetBlendAmount and SetBlendDelta (453e00-453e30), and cl writes a
 // function, a header's inline copies included, where its body is parsed (include and definition order fitted to the
-// original's layout, untagged: maintainer's ruling 2026-11-28 12:43Z, #3750; lc3, #4475)
+// original's layout, untagged: maintainer's ruling 2026-11-28 12:43Z, PC #3750; lc3, PC #4475)
 #include "phones.h"
 #include "../Animation/AnimBlendAssociation.h"
 #include "../Core/Pools.h"
@@ -32,7 +32,7 @@ void EmptyPhonesFunction() // real name unknown: an empty function nothing calls
 // for handling.cfg's units: the original's file works them out at startup after MIN_HORIZONTAL_ACCEL (84a180)
 #include "../Vehicles/handlingMgr.h"
 
-// The numbers left bare in this file (#4452) are Android's literals too: the anims' 8.0f and 4.0f blend deltas, and
+// The numbers left bare in this file (PC #4452) are Android's literals too: the anims' 8.0f and 4.0f blend deltas, and
 // the six messages (NUM_PHONE_MESSAGES) set by index from the six arguments. Named since: the put-down's instant blend
 // out (AnimBlendAssociation.h's ANIM_INSTANT_BLEND_DELTA)
 

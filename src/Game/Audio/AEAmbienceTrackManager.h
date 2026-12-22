@@ -48,9 +48,9 @@ class CAEAmbienceTrackManager
     tAmbienceSettings m_RequestedSettings;
     tAmbienceSettings m_ActiveSettings;
 public:
-    // Reset()'s stores written out for Android's `Reset();` (readable, untagged: CONTRIBUTING 2026-11-24; was #4400).
-    // The call inlines Reset, which the unit defines later, so the constructor waits a round; the original writes it
-    // first in AEAmbienceTrackManager.obj (4d6c70), ahead of the destructor and Reset. Same bytes.
+    // Reset()'s stores written out for Android's `Reset();` (readable, untagged: CONTRIBUTING 2026-11-24; was
+    // PC #4400). The call inlines Reset, which the unit defines later, so the constructor waits a round; the original
+    // writes it first in AEAmbienceTrackManager.obj (4d6c70), ahead of the destructor and Reset. Same bytes.
     CAEAmbienceTrackManager()
     {
         m_nHardwareClientHandle = -1;

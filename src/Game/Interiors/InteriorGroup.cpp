@@ -22,13 +22,13 @@
 #include "../Renderer/2DEffect.h"
 #include "../Renderer/Streaming.h"
 #include "../Task/TaskInterior.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (84f440-84f4e0, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (84f440-84f4e0, PC #383)
 #include "../Vehicles/handlingMgr.h"
 #include <stddef.h>
 
-// The bare ints left (#4452): SetupPaths' m_exitPts subscripts are an interior's exit points in turn, written out one
-// by one as Android has them; the hours are when the office's desks are busy; the random ranges, percentages and ped
-// counts are one-off values; and the local lists' sizes (64 infos, 16 path nodes) are Android's literals too.
+// The bare ints left (PC #4452): SetupPaths' m_exitPts subscripts are an interior's exit points in turn, written out
+// one by one as Android has them; the hours are when the office's desks are busy; the random ranges, percentages and
+// ped counts are one-off values; and the local lists' sizes (64 infos, 16 path nodes) are Android's literals too.
 
 void InteriorGroup_c::Init(CEntity *pEntity, int32 groupId)
 {
@@ -689,11 +689,12 @@ void InteriorGroup_c::SetupPaths()
                         RwV3d vec;
                         RwV3dSub(&vec, &nodePositions[i], &nodePositions[j]);
 
-                        // The sum written out, where Android has RwV3dDotProduct(&vec, &vec) (#2159): the original's line
-                        // table (libGTASA.so, InteriorGroup.cpp:942) has the multiplies and adds at their own columns,
-                        // 7 apart (27, 34, 41, 48), which r15c clang gives `vec.x*vec.x + vec.y*vec.y + vec.z*vec.z`
-                        // with no bracket, and not a macro (all at one column) or an inline. The macro's bracket round
-                        // the first two terms makes cl sum y, x, z; the original sums z, y, x, as the bare sum gives
+                        // The sum written out, where Android has RwV3dDotProduct(&vec, &vec) (PC #2159): the original's
+                        // line table (libGTASA.so, InteriorGroup.cpp:942) has the multiplies and adds at their own
+                        // columns, 7 apart (27, 34, 41, 48), which r15c clang gives `vec.x*vec.x + vec.y*vec.y +
+                        // vec.z*vec.z` with no bracket, and not a macro (all at one column) or an inline. The macro's
+                        // bracket round the first two terms makes cl sum y, x, z; the original sums z, y, x, as the
+                        // bare sum gives
                         float distSq = vec.x * vec.x + vec.y * vec.y + vec.z * vec.z;
 
                         if (distSq < closestDistSq)
@@ -768,7 +769,7 @@ void InteriorGroup_c::SetupHousePeds()
     {
         gangPedType = CPopCycle::PickGangToCreateMembersOf();
 
-        // The gang tests set a flag that's tested on its own (#741). The original inlines the GetRandomNumberInRange
+        // The gang tests set a flag that's tested on its own (PC #741). The original inlines the GetRandomNumberInRange
         // below, which the inliner only does with the call outside the gang tests (weighted=61 here, 94 nested in them
         // as Android has it, against inlT=74), and the flag's test is gone from the bytes because cl threads both false
         // paths past it (the block log's `retarget known` for the jumps on these two lines)

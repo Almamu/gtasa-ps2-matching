@@ -117,7 +117,7 @@ public:
     static Int16 s_Conversation[PED_CONVERSATION_MAX_LENGTH][2];
     static Int16 s_ConversationLength;
     static Bool8 s_bForceAudible;
-    // #4452: as Android has it (nothing on PC reads them). Eight on the PS2 (Android and PC: five): its
+    // PC #4452: as Android has it (nothing on PC reads them). Eight on the PS2 (Android and PC: five): its
     // CanPedSayGlobalContext reads b_Initialised at 0x9c (PC: 0x90), and the entity is 0x10c in CPed (0x2a4 to 0x3b0)
     CAESound *SoundPtrs[8];
     static Int16 s_PhraseMemory[PED_SPEECH_PHRASE_MEMORY_SIZE][2];
@@ -226,7 +226,7 @@ public:
 // 0x118 bytes: CAudioEngine has it at 0x1e38 and m_GlobalDoorAudioEntity at 0x1f50
 class CAEPedlessSpeechAudioEntity : public CAEPedSpeechAudioEntity
 {
-    CAESound *SoundPtrs[8];  // #4452: likewise, eight on the PS2 (m_pEntityAttachedTo at 0x12c: 0x563FF8)
+    CAESound *SoundPtrs[8];  // PC #4452: likewise, eight on the PS2 (m_pEntityAttachedTo at 0x12c: 0x563FF8)
     CEntity *m_pEntityAttachedTo;
 public:
     CAEPedlessSpeechAudioEntity();

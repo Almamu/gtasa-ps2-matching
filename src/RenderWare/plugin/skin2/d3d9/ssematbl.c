@@ -4,12 +4,12 @@
 
 #include "../skin.h"
 
-/* The numbers left in this file: a vertex's four bone weights, 16-byte aligned for SSE (#4452) */
+/* The numbers left in this file: a vertex's four bone weights, 16-byte aligned for SSE (PC #4452) */
 
 /* The file's RCS id, which the exe holds with these bytes */
 static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/plugin/skin2/win/ssematbl.c#1 $";
 
-/* Not in the ports (#4472): they're inline asm, and the ports' skind3d9.c blends with skind3d9generic.c's C in their
+/* Not in the ports (PC #4472): they're inline asm, and the ports' skind3d9.c blends with skind3d9generic.c's C in their
    place */
 /* The skin plugin's Intel SSE vertex blending (the SDK's plugin/skin2/win/ssematbl.obj in rpskin.lib, stamped 48 build
    9044, which has the game's bytes). Android has no x86 code, so these are the asm, as inline assembly, as in

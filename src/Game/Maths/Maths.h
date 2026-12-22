@@ -31,7 +31,7 @@
 class CMaths
 {
 public:
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2968).
+    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2968).
     // public, where Android's is private, only so that sprite2d.cpp's and WaterLevel.cpp's own table
     // lookups can read it (see SinTabel below)
     static float ms_SinTable[SIN_TABLE_SIZE];
@@ -61,7 +61,7 @@ public:
     static float Clamp(float val, const float minval, const float maxval);
     static bool Eq(const float val1, const float val2, const float epsilon);
 
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2818).
+    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2818).
     // the brackets round the product are invented (Android's is `return a * b;`). Each one leaves
     // CClouds::RenderSkyPolys (714650) one more scheduler node per inlined call, which puts its 82-node region edges
     // where the original's are; its other users compile the same either way.
@@ -74,7 +74,7 @@ public:
     // a table lookup, with the angle (radians) turned into 256ths of a turn; the cosine is the sine a quarter turn on,
     // its product bracketed as libGTASA's columns have it (Maths.h:93). The one body, Android's: the kept copies
     // (4a1340/4a1360, fxEmitter.obj's) and fxEmitter.cpp's callers take radians. sprite2d.cpp and WaterLevel.cpp read
-    // the table themselves (#2968), as the original has no copy of another inline doing it
+    // the table themselves (PC #2968), as the original has no copy of another inline doing it
     static float SinTabel(float Arg) { return ms_SinTable[(Int32)(Arg * SIN_TABLE_SIZE / TWOPI) & 0xff]; }
     static float CosTabel(float Arg) { return ms_SinTable[(Int32)((Arg * SIN_TABLE_SIZE / TWOPI) + SIN_TABLE_SIZE / 4) & 0xff]; }
 };

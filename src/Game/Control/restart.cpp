@@ -106,7 +106,8 @@ void CRestart::FindClosestHospitalRestartPoint(CVector TestPoint, CVector *Close
     {
         eLevelName LevelForTestPoint = CTheZones::GetLevelFromPosition(&TestPoint);
 
-        ClosestMag = 10000000.0f;  // #4452: the search's far-away start (the police's is 99999.9f), as Android has it
+        ClosestMag = 10000000.0f;  // PC #4452: the search's far-away start (the police's is 99999.9f), as Android has
+                                   // it
         for (loop = 0; loop < NumberOfHospitalRestarts; loop++)
         {
             if (HospitalRestartWhenToUse[loop] > CStats::GetStatValue(CITIES_PASSED))

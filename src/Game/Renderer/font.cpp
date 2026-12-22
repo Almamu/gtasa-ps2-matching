@@ -1,7 +1,7 @@
 #pragma auto_inline on
-// FAKEMATCH (#4918): AEUserRadioTrackManager.h is read here only for its IL. The original's unit parsed more IL of its
-// own ahead of its functions than ours, so the one precompiled header's inlines its functions use were ready for
-// them (their copies and the functions come out in the original's order); which header gave it isn't known (#4885)
+// FAKEMATCH (PC #4918): AEUserRadioTrackManager.h is read here only for its IL. The original's unit parsed more IL of
+// its own ahead of its functions than ours, so the one precompiled header's inlines its functions use were ready for
+// them (their copies and the functions come out in the original's order); which header gave it isn't known (PC #4885)
 #include "../../Game/Audio/AEUserRadioTrackManager.h"
 #include "font.h"
 
@@ -19,18 +19,18 @@
 #include "../RwStuff/TxdStore.h"
 #include "../skeleton/skeleton.h"
 #include "../Text/messages.h"
-// Android's include: with it, ParseToken comes out in the original's place (#3750)
+// Android's include: with it, ParseToken comes out in the original's place (PC #3750)
 #include "../Text/text.h"
-// the original's file works out Camera.h's constants at startup (854d80, #383)
+// the original's file works out Camera.h's constants at startup (854d80, PC #383)
 #include "../Core/Camera.h"
 #include "../Core/Debug.h"
 
 #include "Sprite.h"
 
-// The numbers left bare in this file (#4452) are Android's literals too (the font buffer's 52 is twice Android's 26),
-// most explained where they're used: PrintChar's texture insets, the 3-character tokens, the text buffers, the font
-// buffer's room kept free and its 4-byte alignment (& 3), the subscripts of fonts.dat's widths (num[0] to num[7], a
-// line's FONT_PROP_WIDTHS_PER_LINE), FindSubFontCharacter's character map, foreign_table and
+// The numbers left bare in this file (PC #4452) are Android's literals too (the font buffer's 52 is twice Android's
+// 26), most explained where they're used: PrintChar's texture insets, the 3-character tokens, the text buffers, the
+// font buffer's room kept free and its 4-byte alignment (& 3), the subscripts of fonts.dat's widths (num[0] to num[7],
+// a line's FONT_PROP_WIDTHS_PER_LINE), FindSubFontCharacter's character map, foreign_table and
 // RemapCharacterWithoutGraphic; 255 is a colour's or the alpha fade's full value
 
 bool8 CFont::NewLine;
@@ -299,7 +299,7 @@ void CFont::Shutdown()
 }
 
 // a button symbol's width at the current scale, as PrintChar draws it and RenderFontBuffer steps past it. Its own
-// parentheses are what RenderFontBuffer needs (#1766)
+// parentheses are what RenderFontBuffer needs (PC #1766)
 // real name unknown: named from its use in CFont::PrintChar and RenderFontBuffer (was UNK_MACRO_719840)
 #define BUTTON_SPRITE_WIDTH() (RenderState.ScaleY * 17.0f)
 // a button symbol's top and bottom below the text's y, at the current scale (PrintChar). Real names unknown: Android
@@ -653,7 +653,8 @@ void CFont::PrintStringFromBottom(float x, float Bottomy, char *pCharacters)
 
     NumberLines = GetNumberLines(x, Bottomy, pCharacters);
 
-    // the line's height written out, where Android's calls GetHeight: the original has no copy of font.h's inline (#3901)
+    // the line's height written out, where Android's calls GetHeight: the original has no copy of font.h's inline
+    // (PC #3901)
     Bottomy -= NumberLines * (HALF_GLYPH_HEIGHT(Details.ScaleY, FONT_GLYPH_SIZE) + Details.ScaleY * FONT_LINE_SPACING);
 
     if (Details.Slope != 0.0f)
@@ -705,7 +706,7 @@ void CFont::ProcessStringToDisplay(float x, float y, char *pCharacters)
     ProcessCurrentString(true, x, y, pCharacters);
 }
 
-// A stand-in for text neither binary can recover (was FAKEMATCH #2647), accepted on class K's footing (#3296,
+// A stand-in for text neither binary can recover (was FAKEMATCH PC #2647), accepted on class K's footing (PC #3296,
 // 2026-11-20): the loop's second term, `&& *pNewStringChars`, rests on the original's asm, not on any source. It's
 // redundant, and it gives the original's second `cmp byte ptr [esi], 0; je` on the way into the loop, with its own
 // load. libGTASA's loop line (1561) has rows [9 41~]: the load at column 9 and the compare and branch at 41. r15c puts
@@ -715,7 +716,7 @@ void CFont::ProcessStringToDisplay(float x, float y, char *pCharacters)
 // leaves no rows. cl 13 folds a constant flag (`bool isAscii = true;`, which the DWARF lists at 1553 as const 1) before
 // it makes any code, so on PC the term is a real second read. An `if` round the loop shares one load with the loop's
 // test instead.
-// colour2's (#2632) store placement is the original's: the newline arm's LineCharStart/NumberSpaces/LastWordEndx/
+// colour2's (PC #2632) store placement is the original's: the newline arm's LineCharStart/NumberSpaces/LastWordEndx/
 // FirstWord resets after the fCurrentX if/else; TempCoorx = x in else arms; FirstWord, PreviousColourTokenUsed and
 // LastWordEndx set ahead of the fCurrentX test; and fCurrentX zeroed at its declaration and again in the else arm.
 // (ccv, 2026-11-18) Android's text with these placements, compiled with r15c, gives libGTASA's location lists for all
@@ -825,7 +826,8 @@ Int16 CFont::ProcessCurrentString(bool8 PrintTheString, float x, float y, char *
 
             NewLine = false;
 
-            // the line's height written out, where Android's calls GetHeight: the original has no copy of font.h's inline (#3901)
+            // the line's height written out, where Android's calls GetHeight: the original has no copy of font.h's
+            // inline (PC #3901)
             fCurrentY += HALF_GLYPH_HEIGHT(Details.ScaleY, FONT_GLYPH_SIZE) + Details.ScaleY * FONT_LINE_SPACING;
 
             if (Details.Centre || Details.RightJustify)
@@ -907,7 +909,8 @@ void CFont::GetTextRect(CRect *pRect, float x, float y, char *pCharacters)
     }
 
     pRect->top = y - FONT_TEXT_RECT_MARGIN;
-    // the line's height written out, where Android's calls GetHeight: the original has no copy of font.h's inline (#3901)
+    // the line's height written out, where Android's calls GetHeight: the original has no copy of font.h's inline
+    // (PC #3901)
     pRect->bottom =
         y + (HALF_GLYPH_HEIGHT(Details.ScaleY, FONT_GLYPH_SIZE) + Details.ScaleY * FONT_LINE_SPACING) * NumberLines +
         FONT_TEXT_RECT_MARGIN;
@@ -1032,7 +1035,7 @@ char *CFont::ParseToken(char *pCharacters, CRGBA &color, bool8 shadow, char *lat
         if (!shadow)
         {
             uint32 r, g, b;
-            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #2397).
+            // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #2397).
             // the DWARF has only r, g and b. With red's product in its Min call too, as Android has
             // it, cl stores the int for the fild after the first push; green's and blue's are Android's (lev2,
             // 2026-11-21: with fRed, either or both in place match; without it, every set differs)

@@ -15,7 +15,7 @@
 #include <stdio.h>
 #include <string.h>
 
-// The numbers left bare in this file (#4452) are Android's literals too: the anim files' four-character chunk tags
+// The numbers left bare in this file (PC #4452) are Android's literals too: the anim files' four-character chunk tags
 // (ANP2, ANP3, KRTS, KRT0, KR00) and the file name's 260 (Windows' MAX_PATH, which this file doesn't include)
 
 CAnimBlendHierarchy CAnimManager::ms_aAnimations[NUM_ANIMATIONS];
@@ -26,8 +26,8 @@ int32 CAnimManager::ms_numAnimations;
 CLinkList<CAnimBlendHierarchy *> CAnimManager::ms_animCache;
 int32 CAnimManager::ms_numAnimAssocDefinitions;
 
-// PC-only stub with no name or use in any source (was FAKEMATCH #2908; closed as unimprovable, maintainer 2026-11-19)
-// AnimManagerReturnZero is written as a free function with an invented name: nothing
+// PC-only stub with no name or use in any source (was FAKEMATCH PC #2908; closed as unimprovable, maintainer
+// 2026-11-19) AnimManagerReturnZero is written as a free function with an invented name: nothing
 // in the exe refers to it, so its class, name and parameters are unknown, and only its address puts it here.
 int AnimManagerReturnZero() // real name unknown: named from what it does; nothing calls it (was sub_4D38D0)
 {
@@ -117,7 +117,7 @@ void CAnimManager::RemoveFromUncompressedCache(CAnimBlendHierarchy *pAnim)
 // Android's two direct strcasecmp calls (here and in GetFirstAssocGroup) are _stricmp, not the old name the files
 // before this one use: the original's LIBCMT has stricmp.obj between VehicleModelInfo.cpp's _ctype.obj and
 // AEUserRadioTrackManager.cpp's memmove.obj, so an object between those two asked for __stricmp, and this is the only
-// one there that calls it other than through CGeneral::faststricmp (#3752)
+// one there that calls it other than through CGeneral::faststricmp (PC #3752)
 CAnimBlock *CAnimManager::GetAnimationBlock(const char *pName)
 {
     for (int32 i = 0; i < ms_numAnimBlocks; i++)
@@ -149,8 +149,8 @@ AssocGroupId CAnimManager::GetFirstAssocGroup(const char *pName)
 
 // libGTASA's DWARF defines GetAnimation(const char*) at :196, ahead of GetAnimation(uint32) at :218, and Android has
 // the same order. This one calls the uint32 one ahead of its definition, so cl holds it to the original's 4d42f0,
-// well after the uint32 one's 4d39f0. #4122 put the uint32 one first while it waited on GetHashKey's precompiled body,
-// which #4332's precompiled-header order has since moved ahead of it
+// well after the uint32 one's 4d39f0. PC #4122 put the uint32 one first while it waited on GetHashKey's precompiled
+// body, which PC #4332's precompiled-header order has since moved ahead of it
 CAnimBlendHierarchy *CAnimManager::GetAnimation(const char *pName, const CAnimBlock *pAnimBlock)
 {
     return GetAnimation(CKeyGen::GetUppercaseKey(pName), pAnimBlock);

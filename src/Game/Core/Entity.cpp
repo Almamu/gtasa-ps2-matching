@@ -6,13 +6,13 @@
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's Entity.cpp has 88 of their 88 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 
 // PC-only, with no name anywhere: this file's first two copies (5327c0, 5327d0) are bare jumps to nvc and nvcClump,
 // so the original called those through inlines taking the same arguments
 // The inlines are written from their copies; their real names, owner, header and which calls went through them
-// aren't known (was FAKEMATCH #2870; accepted as class ST under the naming rule and ruling 1, maintainer 2026-11-20 on
-// #3296)
+// aren't known (was FAKEMATCH PC #2870; accepted as class ST under the naming rule and ruling 1, maintainer 2026-11-20
+// on PC #3296)
 // real name unknown: named from what it does: an invented inline that calls nvc (was sub_5327C0)
 inline void UpdateAtomicDNColours(RpAtomic *pAtomic, RwBool bForce)
 {
@@ -220,8 +220,8 @@ void CEntity::CreateEffects()
 
             RwFrameSetIdentity(rsFrame);
 
-            // RV (#3296): libGTASA's axisX/axisY/axisZ are function-local statics (DW_OP_addr, 313-315), but PC builds
-            // them on the stack, and `static const RwV3d` gives other bytes (sta, rvn, 2026-11-21)
+            // RV (PC #3296): libGTASA's axisX/axisY/axisZ are function-local statics (DW_OP_addr, 313-315), but PC
+            // builds them on the stack, and `static const RwV3d` gives other bytes (sta, rvn, 2026-11-21)
             const RwV3d axisX = {1.0f, 0.0f, 0.0f};
             const RwV3d axisY = {0.0f, 1.0f, 0.0f};
             const RwV3d axisZ = {0.0f, 0.0f, 1.0f};
@@ -645,7 +645,7 @@ RpMaterial *MaterialUpdateUVAnimCB(RpMaterial *material, void *data)
 
 // The original's frame and out-of-line calls come from reading the camera's right vector through TheCamera.GetMatrix():
 // that raises operator*(CVector, float)'s early inline score from 11 to 14, so it stays a call as in the original (rinl,
-// #2053). The missile's branch skips a replay's playback (PC only). The flare's Max takes its arithmetic argument in
+// PC #2053). The missile's branch skips a replay's playback (PC only). The flare's Max takes its arithmetic argument in
 // brackets, which schedules the corona's `push 1` after the size's fmul as the original does (tiny7).
 void CEntity::PreRender()
 {

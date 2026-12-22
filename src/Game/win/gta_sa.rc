@@ -1,4 +1,4 @@
-// The executable's resources (#2746): the device selection dialog osw.cpp's DialogFunc runs when there's more than
+// The executable's resources (PC #2746): the device selection dialog osw.cpp's DialogFunc runs when there's more than
 // one monitor, and the icon. rc.exe and cvtres.exe of deps/vc7 give the original's .rsrc from this, the data in the
 // order the resources are here. The icon is gta_sa.ico, which build.py copies next to this first.
 #include <windows.h>
@@ -7,7 +7,7 @@ LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_UK
 
 #ifdef NONMATCHING
 // the non-matching builds' where osw.cpp has NONMATCHING (modernlink.py's: build.py's compile_resources(nonmatching=
-// True), #4686): the dialog shows on every start and adds the renderer's list (1003, osw.cpp's RendererList), and
+// True), PC #4686): the dialog shows on every start and adds the renderer's list (1003, osw.cpp's RendererList), and
 // under it, hidden until there's one, what the last start's renderer said (1007, osw.cpp's ShowRendererNote, which
 // moves the buttons and grows the dialog by 36 units for it)
 104 DIALOG 0, 0, 186, 114

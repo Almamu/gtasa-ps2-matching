@@ -14,10 +14,10 @@
 
 // from this binary: Android's channel is written for OpenAL, and this one for DirectSound, so little of it could be kept
 
-// The numbers left bare in this file (#4452) have no name in Android's or the SDKs' headers: the 60 dB step SetVolume
-// fades rather than jumps, the dB to DirectSound's hundredths of a dB (m_fVol * 100.0f, Depth * 100 for EAX's room) and
-// Lost's 10 ms wait between restores. Named since: the EAX 4.0 SDK's property ids and room limits (eax.h), and the
-// properties' sizes as sizeof
+// The numbers left bare in this file (PC #4452) have no name in Android's or the SDKs' headers: the 60 dB step
+// SetVolume fades rather than jumps, the dB to DirectSound's hundredths of a dB (m_fVol * 100.0f, Depth * 100 for EAX's
+// room) and Lost's 10 ms wait between restores. Named since: the EAX 4.0 SDK's property ids and room limits (eax.h),
+// and the properties' sizes as sizeof
 
 int g_numSoundChannelsUsed;
 

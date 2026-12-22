@@ -8,7 +8,7 @@
 #include "../Maths/Maths.h"
 // Physical.h (m_vecMoveSpeed) and menusystem.h (CMenuSystem::NumMenusInUse), which the file uses, ahead of
 // PlayerPed.h, an order chosen for their IL: NumMenusInUse's copy (558dc0) then comes between tag.h's and
-// stuntjump.h's, as in the original's run (fpb's find, #3751 7264435222), and ConstructStatLine (55a780) keeps its
+// stuntjump.h's, as in the original's run (fpb's find, PC #3751 7264435222), and ConstructStatLine (55a780) keeps its
 // keys' numbers. Which headers gave the original's unit that IL there isn't known
 #include "Physical.h"
 #include "../FrontEnd/menusystem.h"
@@ -49,20 +49,20 @@
 // Android's definitions, in its order. With the precompiled header the plain ones come out in .bss last defined
 // first, then the ones with `= 0` in definition order, which is the original's section (b78200-b79530): the
 // stats arrays from StatMessage back to DebugStatValue, then m_ThisStatIsABarChart, TotalNumStatMessages,
-// m_byteB794D4 and the counters. The zero initialisers are class K (#3296). PC has no usingSexCheat or
+// m_byteB794D4 and the counters. The zero initialisers are class K (PC #3296). PC has no usingSexCheat or
 // usingRespectCheat (nothing reads them, and m_byteB794D4 is where they'd be), so they're only declared.
 UInt32 CStats::DebugStatValue;
 // The functions are defined in Android's order (its DWARF's decl_lines), the original's, with BuildStatLine after
 // ConstructStatLine, which inlines it. ConstructStatLine's registers follow several of its string literals' symbol
 // numbers mod 64 (docs/symptoms/2026-11-12-1349-*): in this order it matches with no pad. Its room moves with the
-// headers this file reads (0..0 after #3693's headers; -1..+0 by crU's cwprobe on main 85dc4753c after #3777; -2..+0
-// by crX's cwprobe on main 65ee6d95f after cheat.h's +5, blk2, where 2 more keep and 1 or 3 more break it; -5..+3 after
-// wid's FileLoader.h and font.h payments), so any symbol ahead of it needs a payment: measure it with cwprobe. Its
-// keys are StatsDisplayList.h's eight lists and its literals: what comes between them moves only the literals.
-// StatsDisplayList.h's include and TheCamera, which the stat messages' checks read, are paid by FileLoader.h's
-// LoadXtraCompsObject, a libGTASA declaration no unit defines (#3667), and Timer.h's GetTimeElapsedInMilliseconds cast
-// (#4823) by leaving out LoadMLO, another (#4475); the TweakFloats below are the DWARF's file statics, defined at their
-// users, so they cost nothing here.
+// headers this file reads (0..0 after PC #3693's headers; -1..+0 by crU's cwprobe on main 85dc4753c after PC #3777;
+// -2..+0 by crX's cwprobe on main 65ee6d95f after cheat.h's +5, blk2, where 2 more keep and 1 or 3 more break it;
+// -5..+3 after wid's FileLoader.h and font.h payments), so any symbol ahead of it needs a payment: measure it with
+// cwprobe. Its keys are StatsDisplayList.h's eight lists and its literals: what comes between them moves only the
+// literals. StatsDisplayList.h's include and TheCamera, which the stat messages' checks read, are paid by
+// FileLoader.h's LoadXtraCompsObject, a libGTASA declaration no unit defines (PC #3667), and Timer.h's
+// GetTimeElapsedInMilliseconds cast (PC #4823) by leaving out LoadMLO, another (PC #4475); the TweakFloats below are
+// the DWARF's file statics, defined at their users, so they cost nothing here.
 float CStats::StatTypesFloat[MAX_FLOAT_STATS];
 Int32 CStats::StatTypesInt[MAX_INT_STATS];
 float CStats::StatReactionValue[MAX_REACTION_STATS];
@@ -104,7 +104,7 @@ int32 CStats::m_LastWeaponTypeFired = 0;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's Stats.cpp has 106 of their 106 values as literals too, and no name is
-// known for them, so they stay numbers (#4452).
+// known for them, so they stay numbers (PC #4452).
 
 // The PS2's clears the two flags first, counts unsigned, passes the health as an int and clears the mission name
 // a byte at a time (0x2D2930)

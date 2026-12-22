@@ -4,7 +4,7 @@
 #include "../Core/dma.h"
 
 // a time or key stored as 8.8 fixed point (fxInterp.cpp's and fxSystem.cpp's). libGTASA's rows put all of each `x / 256.0f` (the load, the conversion and
-// the multiply) at one column, where written out the division has its own: a macro (#2777). real name unknown: named
+// the multiply) at one column, where written out the division has its own: a macro (PC #2777). real name unknown: named
 // from what it does
 // the PS2 converts them as ints (FxInterpInfoFloat_c::GetVal, 0x3D3110: lhu, cvt.s.w)
 #define FX_DIV256(x) ((int32)(x) / 256.0f)

@@ -9,7 +9,8 @@
 // ColLine.h after Camera.h and ahead of <new> and ColBox.h, and TaskCar.h ahead of ColModel.h: the original's run has
 // CColLine()'s copy (4119c0) between the precompiled CVector() and operator/(const CVector &, float), and ColModel.h's
 // (CCollisionData's accessors, 411af0 on) after the precompiled CVector and CMatrix ones (411a00-411a80), so its unit
-// read that much IL of its own ahead of each (#4885). Which headers gave it isn't known; these are ones the unit uses.
+// read that much IL of its own ahead of each (PC #4885). Which headers gave it isn't known; these are ones the unit
+// uses.
 #include "../Core/Camera.h"
 #include "ColLine.h"
 #include <new>
@@ -67,7 +68,7 @@ CLinkList<CCollisionData *> CCollision::ms_colModelCache;
 static bool gbTryDoubleSidedCollision;
 // libGTASA's (Collision.cpp:7620; Android's :2851), which Camera.cpp's CCam::Process_FollowCar_SA sets. Its zero
 // initialiser puts it after the plain globals and gbTryDoubleSidedCollision, at 9655e5, where the original's .bss has
-// it (class K, #3296)
+// it (class K, PC #3296)
 bool gTopSphereCastTest = false;
 // real name unknown: nothing in the original refers to 9655e0-9655e3, between gNumEntitiesSetInvisible and
 // gbTryDoubleSidedCollision (was the end of unk_9655dc)
@@ -99,8 +100,8 @@ static const float DISK_NORM_DOTPROD_LIM = 0.77f;
 
 // One component of a collision vertex, which is 1/128 of a unit here (Android's vertices are floats). libGTASA's rows put
 // all of each such read in TestLineTriangle and ProcessLineTriangle, the triangle's index load and the vertex's load,
-// at one column, where `aVectors[triangle.m_nIndex1].y` written out has a column for each: a macro (#2777). real name
-// unknown: named from what it does
+// at one column, where `aVectors[triangle.m_nIndex1].y` written out has a column for each: a macro (PC #2777). real
+// name unknown: named from what it does
 #define DECOMPRESS_COL_COORD(i) ((i) / COMPRESSED_TRANSLATION_SCALE)
 
 // TestLineBox_DW's outcode bits: a point outside the box past one face, each axis's minimum then maximum. real names
@@ -112,7 +113,7 @@ static const float DISK_NORM_DOTPROD_LIM = 0.77f;
 #define LINEBOX_OUT_MIN_Z 16
 #define LINEBOX_OUT_MAX_Z 32
 
-// The numbers left bare in this file (#4452) are geometry's own and Android's Collision.cpp writes them as literals
+// The numbers left bare in this file (PC #4452) are geometry's own and Android's Collision.cpp writes them as literals
 // too: a triangle's 3 edges and vertices (the `case 3:` of a sphere within all three edges), epsilons against zero
 // divides, 1.0e24f as a squared distance farther than any hit (-1.0e8f a ratio before any), the quadratic's 4.0f, and
 // the tuning globals below, named by their variables
@@ -1461,7 +1462,7 @@ bool CCollision::ProcessLineTriangle(const CColLine &line, const CollisionVector
 }
 
 // Defined ahead of ProcessLineOfSight and ProcessVerticalLine, as Android has it and as its address (417730) is, so
-// that its static matrix and guard come out first, at the original's 965960 and 9659a8 (#3750). Equivalent: every
+// that its static matrix and guard come out first, at the original's 965960 and 9659a8 (PC #3750). Equivalent: every
 // instruction is the original's but four surface-type loads, where the original has base and index the other way
 // round (movzx eax, [edi + edx + 0x10] for cl's [edx + edi + 0x10]). The cracked exe (deps/game/gta_sa.exe) starts
 // this function with a jmp into .HOODLUM and has other bytes at each of the four, so they were put back by hand and no

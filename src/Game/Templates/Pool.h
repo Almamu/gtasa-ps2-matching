@@ -10,7 +10,7 @@
 // class and in declaration order, and the members first used by those bodies make the next batch. That's the
 // original's order: Pools.obj has every pool's GetIsFree, SetIsFree and SetReference, then every Flush (54fa10-54ff10),
 // and entryexits.obj GetSize, GetIsFree, SetCanDealWithNoMemory, GetJustIndex, GetSlot, then GetReference, SetIsFree,
-// SetReference, Flush (43edc0-43eeb0) (#3750)
+// SetReference, Flush (43edc0-43eeb0) (PC #3750)
 // A slot's flag byte: the top bit says it's free, the low seven count its reuses, and a handle (GetIndex) is the slot's
 // index above that byte. Real names unknown: Android's Pool.h has the literals
 #define POOL_FLAG_IS_FREE 0x80  // real name unknown

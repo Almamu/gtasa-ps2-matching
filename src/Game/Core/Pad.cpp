@@ -28,8 +28,8 @@
 // b73403), then the mouse states, whose constructor only stores zeros, in definition order (b73404-b73440), then the
 // header constants and Pads. Android defines three of the bools with no initialiser (its Pad.cpp:72-74) and only
 // declares the keyboard states (its Pad.h:173-175); bInvertLook4Pad, which neither Android nor libGTASA has, keeps the
-// asm import's name (Pad.h, #911). The zero initialisers are accepted as the original's: class K, maintainer
-// 2026-11-20 on #3296, a zero initialiser the original's .bss layout requires
+// asm import's name (Pad.h, PC #911). The zero initialisers are accepted as the original's: class K, maintainer
+// 2026-11-20 on PC #3296, a zero initialiser the original's .bss layout requires
 CKeyboardState CPad::NewKeyState;
 CKeyboardState CPad::OldKeyState;
 CKeyboardState CPad::TempKeyState;
@@ -50,7 +50,7 @@ CPad Pads[MAX_PADS];
 // invented extern pMouseDevice)
 #include "../win/osw.h"
 
-// The numbers left bare in this file (#4452): the `case`s of the switches on Mode are the pad's four control
+// The numbers left bare in this file (PC #4452): the `case`s of the switches on Mode are the pad's four control
 // configurations, 0 to 3 (no names known: Android has the literals); the sticks' 50 and 100 are dead zones taken off
 // the stick (by half again for the mouse camera), and the DirectInput mouse's buttons are rgbButtons' subscripts.
 
@@ -319,7 +319,7 @@ void CPad::StartShake_Distance(Int16 Duration, UInt8 Frequency, float X, float Y
 
 // PC only, so there's no Android text or DWARF for it. The shake's range as a named constant (one symbol more, as
 // 1 to 7 unused locals gave) keeps the squared distance's x term loading its factors in the original's order (fmb,
-// 2026-11-24; was FAKEMATCH #2518's unused valued local)
+// 2026-11-24; was FAKEMATCH PC #2518's unused valued local)
 void CPad::StartShake_Train(float X, float Y)
 {
     if (!FrontEndMenuManager.m_PrefsUseVibration)
@@ -340,10 +340,10 @@ void CPad::StartShake_Train(float X, float Y)
     }
 }
 
-// Was FAKEMATCH #2913; accepted as class ST under the naming rule and ruling 1, maintainer 2026-11-20 on #3296. fm2
-// named both from libGTASA's Pad.o (53fb40 = CPad::ProcessPCSpecificStuff, 541a60 = static
-// CPad::UpdatePadsTillStable). Pad.h declares ProcessPCSpecificStuff since #3795 (a payment); taking the names as CPad
-// members still needs UpdatePadsTillStable's static declaration there (+1 in every unit: crX's cwpredict on main
+// Was FAKEMATCH PC #2913; accepted as class ST under the naming rule and ruling 1, maintainer 2026-11-20 on PC #3296.
+// fm2 named both from libGTASA's Pad.o (53fb40 = CPad::ProcessPCSpecificStuff, 541a60 = static
+// CPad::UpdatePadsTillStable). Pad.h declares ProcessPCSpecificStuff since PC #3795 (a payment); taking the names as
+// CPad members still needs UpdatePadsTillStable's static declaration there (+1 in every unit: crX's cwpredict on main
 // 7d6acca58 has Camera.cpp's 51a740 differ, room -11..+0, and no backed Camera payment fits, blk2) and their
 // config/matched rows renamed, as the decorated names change.
 // nullsub_330 and ReturnTrue are written as free functions with placeholder and invented names: nothing in
@@ -379,7 +379,7 @@ void CPad::StopShaking(Int16 PadNum)
     }
 }
 
-// PC-only accessors with no name or use in any source (was FAKEMATCH #2977; unimprovable, maintainer 2026-11-19)
+// PC-only accessors with no name or use in any source (was FAKEMATCH PC #2977; unimprovable, maintainer 2026-11-19)
 // IsPhaseEnded and GetAverageWeapon are CPad's (they read its Phase and AverageWeapon / AverageEntries), but
 // nothing in the exe calls them and libGTASA has neither, so their names are invented. The first sits between
 // StopShaking and GetPad and says whether the pad's set-up has reached its last step; the second, after
@@ -1229,12 +1229,13 @@ Int32 CPad::GetWeapon(CPlayerPed *pPed)
     if (bDisablePlayerFireWeapon)
         return 0;
 
-    // Accepted as the original's: class P1, maintainer 2026-11-20 on #3296 (was FAKEMATCH #2194). This computation is
-    // PC-only: Android's and libGTASA's GetWeapon(CPed *, bool bShoulderPossible) is the touch revision, which takes
-    // the flag from its caller, and its DWARF has no local or inlined test for it (solo18). The if chain is plain C;
-    // WeaponJustDown's single test gives this function's bytes too, but ResetAverageWeapon inlines GetWeapon(NULL) only
-    // with the chain: each `||` of a test on the constant argument costs the inliner 4 (early 79 with the single test,
-    // 71 so, against inlT 74), and every other form measured (#2194) stays at 75 or more or changes GetWeapon
+    // Accepted as the original's: class P1, maintainer 2026-11-20 on PC #3296 (was FAKEMATCH PC #2194). This
+    // computation is PC-only: Android's and libGTASA's GetWeapon(CPed *, bool bShoulderPossible) is the touch revision,
+    // which takes the flag from its caller, and its DWARF has no local or inlined test for it (solo18). The if chain is
+    // plain C; WeaponJustDown's single test gives this function's bytes too, but ResetAverageWeapon inlines
+    // GetWeapon(NULL) only with the chain: each `||` of a test on the constant argument costs the inliner 4 (early 79
+    // with the single test, 71 so, against inlT 74), and every other form measured (PC #2194) stays at 75 or more or
+    // changes GetWeapon
     bool bShoulderPossible = false;
     if (pPed)
     {
@@ -1386,7 +1387,7 @@ bool CPad::GetAccelerateJustDown()
 
 // this, CycleCameraModeDownJustDown and the conversation and group-control JustDowns call Pad.h's DPad*JustDown, not
 // their bodies written out: the original's copies of DPadUp/Down/LeftJustDown are in Pad.cpp's run (53ee60-53eee0),
-// and no object before it has them (#3751)
+// and no object before it has them (PC #3751)
 bool CPad::CycleCameraModeUpJustDown()
 {
     switch (Mode)
@@ -2113,7 +2114,7 @@ RwInt32 *CPad::EditCodesForControls(RwInt32 *pRwKeyCode, Int32 MaxCodeLength)
     for (FunctionKeyCheck = 0; FunctionKeyCheck < PAD_NUM_FUNCTION_KEYS; FunctionKeyCheck++)
     {
         // the test written out as the ascii keys' is above, where Android's calls GetPad(0)->GetFunctionKeyJustDown:
-        // the original has no copy of that inline (#3901)
+        // the original has no copy of that inline (PC #3901)
         if (NewKeyState.kFunc[FunctionKeyCheck] && !OldKeyState.kFunc[FunctionKeyCheck])
             *pRwKeyCode = rsF1 + FunctionKeyCheck;
     }

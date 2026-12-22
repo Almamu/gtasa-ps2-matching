@@ -15,13 +15,13 @@
 #include "../Peds/PedIntelligence.h"
 #include "../RwStuff/handy.h"
 #include "../Task/TaskBasic.h"
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (851a90-851b30, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (851a90-851b30, PC #383)
 #include "../Vehicles/handlingMgr.h"
 
 // Android calls it where the source has it, and it leaves nothing behind
 #define TestMatrix(m)
 
-// The numbers left bare in this file (#4452) are Android's literals too: the near-zero lengths (0.00001f), the
+// The numbers left bare in this file (PC #4452) are Android's literals too: the near-zero lengths (0.00001f), the
 // radians to degrees (180 / PI), the facing and reach tests (0.997f, 0.95f, a blend past 0.98f), CanAccept's 999 for no
 // range and the look ats' 20-unit range
 

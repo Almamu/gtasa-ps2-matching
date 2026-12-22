@@ -3,7 +3,7 @@
 #include "Timer.h"
 #include "../Control/cheat.h"
 
-// The numbers left bare in this file (#4452): daysInMonth's days (February's 29, as Android has them all)
+// The numbers left bare in this file (PC #4452): daysInMonth's days (February's 29, as Android has them all)
 
 uint8 CClock::daysInMonth[CLOCK_MONTHS_PER_YEAR] = {31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 uint32 CClock::ms_nMillisecondsPerGameMinute;

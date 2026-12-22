@@ -1,7 +1,8 @@
 // text.h, then Pad.h, ahead of Frontend.h (include order fitted to the original's layout, maintainer's ruling
-// 2026-11-28 12:43Z, #3750): the original's copies of text.h's inlines come before Pad.h's (572d70-572d80, then
+// 2026-11-28 12:43Z, PC #3750): the original's copies of text.h's inlines come before Pad.h's (572d70-572d80, then
 // 572d90), and of the two held header bodies Pad.h's CMousePointerStateHelper() (574330) comes out ahead of Frontend.h's
-// GETTIMEINMILLISECONDS (574340). cl 13 writes held bodies in the order it parsed them, so Pad.h is read first (#4475)
+// GETTIMEINMILLISECONDS (574340). cl 13 writes held bodies in the order it parsed them, so Pad.h is read first
+// (PC #4475)
 #include "../Text/text.h"
 #include "../Core/Pad.h"
 #include "Frontend.h"
@@ -38,14 +39,14 @@
 #include "../RwStuff/TxdStore.h"
 #include "../RwStuff/handy.h"
 #include "../RwStuff/setup.h"
-// Was FAKEMATCH #2915; accepted as class ST under the naming rule and ruling 1, maintainer 2026-11-20 on #3296. It sits
-// in Frontend.cpp's run of header inline copies (fm7), after Pad.h's GetRightMouseButtonJustDown, so it's most likely a
-// header inline this file used. EmptyFrontendFunction2 is written as a free function with an invented name: nothing in
-// the exe refers to it, so its class, name and parameters are unknown, and only its address puts it here. (Its
-// neighbour at 572d90 was CMousePointerStateHelper::Init's copy, Pad.h.) It's defined here, ahead of
+// Was FAKEMATCH PC #2915; accepted as class ST under the naming rule and ruling 1, maintainer 2026-11-20 on PC #3296.
+// It sits in Frontend.cpp's run of header inline copies (fm7), after Pad.h's GetRightMouseButtonJustDown, so it's most
+// likely a header inline this file used. EmptyFrontendFunction2 is written as a free function with an invented name:
+// nothing in the exe refers to it, so its class, name and parameters are unknown, and only its address puts it here.
+// (Its neighbour at 572d90 was CMousePointerStateHelper::Init's copy, Pad.h.) It's defined here, ahead of
 // GenericGameStorage.h, as cl writes a function where its body is parsed: the original's run has
 // CGenericGameStorage::GetSlot's copy (572eb0) after it (definition order fitted to the original's layout, untagged:
-// maintainer's ruling 2026-11-28 12:43Z, #3750; #3751 wp5)
+// maintainer's ruling 2026-11-28 12:43Z, PC #3750; PC #3751 wp5)
 void EmptyFrontendFunction2() // real name unknown: an empty function nothing calls (was sub_572E90)
 {
 }
@@ -66,7 +67,7 @@ void EmptyFrontendFunction2() // real name unknown: an empty function nothing ca
 #include "../Core/Main.h"
 
 // Android's strcasecmp calls, by the CRT's own name: General.h's strcasecmp is the old name, which only the
-// original's files before AnimManager.cpp, its first direct reference, call (#3752)
+// original's files before AnimManager.cpp, its first direct reference, call (PC #3752)
 
 #include "../Audio/AEUserRadioTrackManager.h"
 #include "../Core/CodeOverlay.h"
@@ -78,7 +79,7 @@ void EmptyFrontendFunction2() // real name unknown: an empty function nothing ca
 // 0x35B020 (invented name): the raster JPEG.PM unpacks the gallery's picture into and grabs the screen from
 RwRaster *GetGalleryRaster();
 
-// The numbers left bare in this file (#4452) are the menus' layout: places and sizes on the DEFAULT_HUD_WIDTH x
+// The numbers left bare in this file (PC #4452) are the menus' layout: places and sizes on the DEFAULT_HUD_WIDTH x
 // DEFAULT_HUD_HEIGHT screen that StretchX/StretchY scale, font scales, CRGBA components and full alpha, and fade steps,
 // each used once or twice; Android's Frontend.cpp writes them as literals too, so no name is known for them.
 // Frontend.h names the ones the menus share (MENU_*, SLIDER_*).

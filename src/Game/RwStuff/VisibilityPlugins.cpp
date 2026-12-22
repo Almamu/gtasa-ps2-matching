@@ -20,7 +20,7 @@
 #include "../Weapons/WeaponInfo.h"
 
 #include <rphanim.h>
-// the original's file works out Camera.h and handlingMgr.h's constants at startup (8556e0-855780, #383)
+// the original's file works out Camera.h and handlingMgr.h's constants at startup (8556e0-855780, PC #383)
 #include "../Vehicles/handlingMgr.h"
 #include "../Core/Renderer.h"
 
@@ -44,7 +44,7 @@ struct AtomicVisibilityPlugin
 
 struct FrameVisibilityPlugin
 {
-    s_native m_hierarchyId;  // a CClumpModelInfo * (#4421)
+    s_native m_hierarchyId;  // a CClumpModelInfo * (PC #4421)
 };
 
 struct ClumpVisibilityPlugin
@@ -88,7 +88,7 @@ static float gAngleWithHorizontal;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's VisibilityPlugins.cpp has 33 of their 33 values as literals too, and
-// no name is known for them, so they stay numbers (#4452).
+// no name is known for them, so they stay numbers (PC #4452).
 
 inline void CVisibilityPlugins::RenderVehicleCB_ControlRenderMultiPassLOD(RpAtomic *pAtomic,
                                                                           float vehicleDistanceFromCamera)
@@ -212,7 +212,7 @@ int32 CVisibilityPlugins::GetModelInfoIndex(RpAtomic *pAtomic)
 CBaseModelInfo *CVisibilityPlugins::GetModelInfo(RpAtomic *pAtomic)
 {
     // Accepted as the original's: RV, PC's own code excludes mobile's form
-    // (maintainer, 2026-11-20, #3296; was FAKEMATCH #3324).
+    // (maintainer, 2026-11-20, PC #3296; was FAKEMATCH PC #3324).
     // libGTASA's DWARF declares index int32 (line 651); the original reads the word and compares it as 16 bits
     // (`cmp ax, 0xffff`), sign-extending only for the array index, and an int32 is 13 bytes off (cl extends at the
     // load)
@@ -1165,7 +1165,7 @@ float CVisibilityPlugins::GetDistanceSquaredFromCamera(RwFrame *pFrame)
 {
     RwMatrix *pMatrix = RwFrameGetLTM(pFrame);
     RwV3d *pAtomPosn = RwMatrixGetPos(pMatrix);
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3489).
+    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3489).
     // dx, dy and dz aren't in libGTASA's DWARF, which has `RwV3d result` (Android's RwV3dSub into
     // it and RwV3dDotProduct(&result, &result)); that form is 6 bytes off with cl, here and where this is inlined
     float dx = pAtomPosn->x - ms_pCameraPosn->x;
@@ -1177,7 +1177,7 @@ float CVisibilityPlugins::GetDistanceSquaredFromCamera(RwFrame *pFrame)
 
 float CVisibilityPlugins::GetDistanceSquaredFromCamera(RwV3d *pVec)
 {
-    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH #3489).
+    // Accepted as readable (maintainer, 2026-11-24; was FAKEMATCH PC #3489).
     // as above, libGTASA's DWARF has `RwV3d result`, not dx/dy/dz (Android's form is 6 bytes off)
     float dx = pVec->x - ms_pCameraPosn->x;
     float dy = pVec->y - ms_pCameraPosn->y;

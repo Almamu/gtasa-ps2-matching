@@ -29,7 +29,7 @@
 #include <stdio.h>
 #include <string.h>
 // the original's file works out handlingMgr.h's constants and then Camera.h's at startup (84cb70-84cbf0, then 84cc10,
-// #383; their 3.6, 50 and 0.005 at 85f394 in that order), as Android's AERadioTrackManager.h reaches handlingMgr.h
+// PC #383; their 3.6, 50 and 0.005 at 85f394 in that order), as Android's AERadioTrackManager.h reaches handlingMgr.h
 // through AEVehicleAudioEntity.h before the file includes Camera.h
 #include "../Vehicles/handlingMgr.h"
 #include "../Core/Camera.h"
@@ -193,7 +193,7 @@ Int32 CAERadioTrackManager::m_nDJBanterIndexHistory[NUM_RADIO_STATIONS][RADIO_DJ
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's AERadioTrackManager.cpp has 23 of their 25 values as literals too, and
-// no name is known for them, so they stay numbers (#4452).
+// no name is known for them, so they stay numbers (PC #4452).
 // Its ints are Android's literals too: times in ms (a random start up to 5 minutes, the station name's 2.5 s, the
 // tracking periods), calendar arithmetic (12 months, 24 hours, 168 hours a week for the stats' timeouts) and the
 // station name's scale and place
@@ -2053,7 +2053,7 @@ Int32 CAERadioTrackManager::ChooseDJBanterIndex(Int8 Station)
             // A plain test (RV): Android has `== true`, but libGTASA's one row 3155:7 and r15c's `cmp r0, #1` are
             // the same for both, as LaRiotsActiveHere returns bool. cl 13 gives `cmp al, 1` for `== true` (or
             // `== TRUE` or `== 1`), 3 bytes off at +c3, where PC has `test al, al`. `!= false` and `!= 0` give PC's
-            // bytes too (djb, #3403)
+            // bytes too (djb, PC #3403)
             if (CGameLogic::LaRiotsActiveHere())
                 DJBanterIndex = ChooseDJBanterIndexFromList(Station, gRadioDJBanterTN);
             else
