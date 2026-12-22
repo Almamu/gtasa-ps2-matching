@@ -331,6 +331,11 @@ moves a number:
   the product written at the call, `NormalizeMultErr(p->x * (1.0f / 255.0f))`, materialises the constant first. So a
   lowest-bit-cleared product whose constant the game numbers first was written out (CTimeCycle::CalcColoursForPoint's
   ambient scaling, 27a4bc).
+- **An asm output is a value of its own only if it has its own destination**: four asms writing one `RwUInt128 q`
+  that is then copied into `aQuads[n]` make q one value live across all four, where `"=r"(aQuads[n])` gives each
+  quadword a short value (CCollision::ProcessColModels' plane quadword in v0, 1247b4; 505 to 474 differing). A dead
+  store isn't removed by the IR optimiser either: `bool b = true;` that nothing reads survives to the back end, where
+  the local CSE can turn a later `x = true;` into a copy of it (CCarCtrl::GenerateOneRandomCar, 1c0b50).
 - **`if (f)` and `if (f != 0.0f)` differ for a float**: the comparison with the literal puts 0.0f first (`c.eq.s
   zero, f`, 0.0f numbered first), the plain test compares f first (CClouds::Render's rainbow test, 0x002ED334).
 
