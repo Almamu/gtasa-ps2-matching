@@ -1673,19 +1673,19 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * blockWidth $s7, the PRE copy $fp, i $t4; gcc-regalloc --game: 54/54), and the offsets loop, the palette and the
  * size match whole. A macro around the format switch at the top also gives blockWidth its refs, but its note keeps
  * the argument stores ahead of the range check (0x00352314).
+ * The format switch has a case for each of the GS's block layouts, as SKYGSBLOCK has (CT16, CT16S, Z16 and Z16S
+ * apart, and the default): reload gives the 16-bit bodies the same registers, so jump2's cross-jumping folds them
+ * into the game's two, but they are still there for gcse, whose PRE copies are numbered in the order of their
+ * expressions' hash buckets, hash % (insns / 2 | 1): with them the function has 1182 insns at gcse (591 buckets,
+ * from 583 with the 16-bit formats grouped), which gives the first loop's spill slots the game's order (0x120-0x148:
+ * &levelBase, numLevels - 1, numLevels << 3, pageWidth >> 6, psm < 0x3B, the 64-bit blockWidth). 587 to 603
+ * buckets do; CT16 with CT16S and Z16 with Z16S give 585, and splitting the 32-bit groups changes the code (their
+ * bodies get other registers and don't cross-jump: 1221-1231 insns).
  * TODO(#1121): draft, the same flow and the game's 1215 instructions. Left (loop.c skips the offsets loop: the jump
- * table's address (REG_LABEL) makes it invalid, so its traps keep their zero registers until combine): the first
- * loop's spill slots (0x120-0x148: the game has &levelBase, numLevels - 1, numLevels << 3, pageWidth >> 6, the
- * switch's psm < 0x3B and the 64-bit blockWidth, ours the last two first. They are gcse's PRE copies, numbered in
- * the order of their expressions' buckets, hash % (insns / 2 | 1): ours has 1166 insns at gcse (583 buckets); 1174 to
- * 1207, or 1155 and fewer, give the game's order, and with 587 buckets every slot is the game's. No source change
- * tried keeps the code and moves the count: SKYGSBLOCK's grouped cases split (CT32/CT24 apart from T8H/T4HL/T4HH:
- * 599 buckets, Z32 apart from Z24: 601) cross-jump back but put more cases one loop deeper (137-158 lines); the
- * shifts written in each arm, a shared `clutBlock = 0`, the offsets' or the palette test's operands swapped, a
- * repeated division in a level's arm either keep 583 or change the code); a hoisted stack address plus 4, an ori where the game adds
- * (0x0035259C, whatever the PRE numbering: loop.c sets levelBase's giv from &levelBase's hoisted copy plus 4 in its
- * own insn, and combine folds that into its one use, simplifying the plus to an ior as &levelBase is aligned; the
- * game's plus must have kept a second use); the givs' increments ($s5 before $s6, 0x00352BF8: loop's second pass
+ * table's address (REG_LABEL) makes it invalid, so its traps keep their zero registers until combine): a hoisted
+ * stack address plus 4, an ori where the game adds (0x0035259C, whatever the PRE numbering: loop.c sets
+ * levelBase's giv from &levelBase's hoisted copy plus 4 in its own insn, and combine folds that into its use,
+ * simplifying the plus to an ior as &levelBase is aligned; the game's plus must have kept a second use); the givs' increments ($s5 before $s6, 0x00352BF8: loop's second pass
  * gives each first-pass giv register a new one in the first pass's order, which is that of its representatives
  * from the latest insn back; combine_givs picks the representative with the most combined benefit, the latest on
  * a tie: tbw's is the short level's arm's &tbw[i] in a register (insn 911, 104, tying the narrow level's), the
@@ -1697,9 +1697,7 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * the loop's &tbp[i] giv, $s3, as the game's: no i << 3 for cse to carry into it across the "beside" test's label.)
  * The buffer width and base are a block's own around the offsets loop: the game's spill slots (pseudo order) put
  * them after the first loop's hoisted array addresses and pageWidth >> 6 (0xEC-0xF8, then 0x100 and 0x110), which
- * function-scope variables, numbered before any code, can't give. &levelBase's hoisted copy is gcse's PRE copy,
- * and PRE numbers its copies in the order of their expressions' hash buckets (the bucket count is half the
- * function's insns), so its slot follows the function's size, not the source. */
+ * function-scope variables, numbered before any code, can't give. */
 void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u_long *tbw, RwUInt32 *offsets,
                    RwUInt32 *size, RwUInt32 *clut)
 {
@@ -1746,7 +1744,17 @@ void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u
         pageHeight = 32;
         break;
     case SCE_GS_PSMCT16:
+        blockWidth = 16;
+        blockHeight = 8;
+        pageWidth = 64;
+        pageHeight = 64;
+        break;
     case SCE_GS_PSMCT16S:
+        blockWidth = 16;
+        blockHeight = 8;
+        pageWidth = 64;
+        pageHeight = 64;
+        break;
     case SCE_GS_PSMZ16:
         blockWidth = 16;
         blockHeight = 8;
@@ -1754,6 +1762,11 @@ void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u
         pageHeight = 64;
         break;
     case SCE_GS_PSMZ16S:
+        blockWidth = 16;
+        blockHeight = 8;
+        pageWidth = 64;
+        pageHeight = 64;
+        break;
     default:
         blockWidth = 16;
         blockHeight = 8;
