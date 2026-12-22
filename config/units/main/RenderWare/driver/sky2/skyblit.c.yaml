@@ -7,6 +7,7 @@ matched:
 - _rwSkyRasterClearRect
 - _rwSkyRasterFinaliseStart
 - _rwSkyRasterInitiateStop
+- _rwSkyRasterRender
 - _rwSkyRasterRenderFast
 - _rwSkyRasterSetContext
 - blitRaster
@@ -20,6 +21,7 @@ matched:
 - skyCurRas
 - unScaledSpriteClip
 constants:
+  _rwSkyRasterRender+0x334: 0x0064F080
   _rwSkyRasterRenderFast+0x330: 0x0064F140
   rcsid: 0x0064EF10
   skyBlitRasterSetTexRegs+0x1c8: 0x0064EF60

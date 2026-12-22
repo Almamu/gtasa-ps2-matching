@@ -397,40 +397,28 @@ extern int func_005459B0(void); // EIntr (0x005459B0), unnamed in the SDK symbol
     }                                                                                                                 \
     MACRO_STOP
 
-// Blends a GS 8888 source pixel over a 1555 destination one, its alpha given (masked).
-#define SKYBLEND8888TO1555ALPHA(dst, p, alpha)                                                                        \
-    if ((alpha) > 0x7F000000)                                                                                         \
-        *(dst) = 0x8000 | (((p) & 0xF80000) >> 9) | (((p) & 0xF800) >> 6) | (((p) & 0xF8) >> 3);                      \
-    else                                                                                                              \
-    {                                                                                                                 \
-        const RwUInt32 d = *(dst);                                                                                    \
-        const RwUInt32 a = (alpha) >> 24;                                                                             \
-        const RwUInt32 invAlpha = 0x80 - a;                                                                           \
-                                                                                                                      \
-        *(dst) = (((a * a + 0x2000 + ((d & 0x8000) >> 8) * invAlpha) & 0x4000) << 1) +                                \
-                 (SKYMIX(((p) & 0xFF0000) >> 16, (d & 0x7C00) >> 7, a, invAlpha) & 0x7C00) +                          \
-                 ((SKYMIX(((p) & 0xFF00) >> 8, (d & 0x3E0) >> 2, a, invAlpha) & 0x7C00) >> 5) +                       \
-                 ((SKYMIX((p) & 0xFF, (d & 0x1F) << 3, a, invAlpha) & 0x7C00) >> 10);                                 \
-    }
-
-// The blend of a source pixel. The alpha is taken before the statement macro: its mask is then set up ahead of the
-// macro's loop note, where the game has its `lui 0xFF00` (0x0035E0EC, 0x0035F5A4).
+// Blends a GS 8888 source pixel over a 1555 destination one. The pixel's loads (a CLUT lookup passed as the pixel)
+// are inside the statement macro with the alpha, as SKYBLEND8888's are: the palette's use then counts a loop level
+// more (the 1555-destination case's 8888 palette outranks its dstPad << 1 and takes $s7, 0x0035DB9C) and the loads
+// start the macro's code, so the alpha's mask and threshold are set up beside them (0x0035DBE4, 0x0035E0EC).
 #define SKYBLEND8888TO1555(dst, p)                                                                                    \
-    {                                                                                                                 \
-        const RwUInt32 alpha = (p) & 0xFF000000;                                                                      \
-        MACRO_START { SKYBLEND8888TO1555ALPHA(dst, p, alpha); } MACRO_STOP;                                           \
-    }
-
-// The blend of a CLUT entry (RwRasterRender's 8-bit sources onto a 1555 destination): the lookup and its alpha are
-// inside the statement macro, as SKYBLEND8888's are. The palette's use then counts a loop level more, so the 8888
-// palette outranks the 1555 destination's dstPad << 1 and takes $s7 while that one is spilled (0x0035DB9C,
-// 0x0035DBB8), and the alpha's mask is set up after the index (0x0035DC04).
-// TODO(#1579): a second shape for one blend, from the game's register allocation and scheduling
-#define SKYBLENDCLUT8888TO1555(dst, p)                                                                                \
     MACRO_START                                                                                                       \
     {                                                                                                                 \
         const RwUInt32 alpha = (p) & 0xFF000000;                                                                      \
-        SKYBLEND8888TO1555ALPHA(dst, p, alpha);                                                                       \
+                                                                                                                      \
+        if (alpha > 0x7F000000)                                                                                       \
+            *(dst) = 0x8000 | (((p) & 0xF80000) >> 9) | (((p) & 0xF800) >> 6) | (((p) & 0xF8) >> 3);                  \
+        else                                                                                                          \
+        {                                                                                                             \
+            const RwUInt32 d = *(dst);                                                                                \
+            const RwUInt32 a = alpha >> 24;                                                                           \
+            const RwUInt32 invAlpha = 0x80 - a;                                                                       \
+                                                                                                                      \
+            *(dst) = (((a * a + 0x2000 + ((d & 0x8000) >> 8) * invAlpha) & 0x4000) << 1) +                            \
+                     (SKYMIX(((p) & 0xFF0000) >> 16, (d & 0x7C00) >> 7, a, invAlpha) & 0x7C00) +                      \
+                     ((SKYMIX(((p) & 0xFF00) >> 8, (d & 0x3E0) >> 2, a, invAlpha) & 0x7C00) >> 5) +                   \
+                     ((SKYMIX((p) & 0xFF, (d & 0x1F) << 3, a, invAlpha) & 0x7C00) >> 10);                             \
+        }                                                                                                             \
     }                                                                                                                 \
     MACRO_STOP
 
@@ -450,9 +438,8 @@ extern int func_005459B0(void); // EIntr (0x005459B0), unnamed in the SDK symbol
 // dstRect.w to be reloaded into the column counter each row (0x0035D9D8).
 // The 8888 palette's lookups are passed to SKYBLEND8888 as its pixel, the 4-bit ones too: as a variable of its own
 // the blend's alpha test outranks the index in local-alloc (0x0035CF78, 0x0035D5AC).
-// TODO(#1269): near-miss (1773 instructions as the original's, the same registers for every pseudo in gcc-regalloc's
-// replay). Left: scheduling (the 4-bit 1555 arm's dst step after the second pixel's load, 0x0035D2B0; case 24's
-// blend mask, 0x0035D854; the blends' reloaded 0x7F000000 and 0xFF000000, 0x0035DBE4-0x0035E1F0).
+// The 8888 to 1555 blends are passed their pixel's load too (the source pixel, the CLUT lookups), so it starts the
+// blend's statement macro (0x0035D854, 0x0035DBE4-0x0035E1F0).
 RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -672,12 +659,23 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
                         }
                         while (x >= 2)
                         {
-                            RwUInt16 pixel = palette16[*src & 0xF];
+                            // TODO(#1580): a statement macro for each pixel, from the game's scheduling: the second
+                            // pixel's load then waits for the first one's dst step (0x0035D2B0)
+                            MACRO_START
+                            {
+                                const RwUInt16 pixel = palette16[*src & 0xF];
 
-                            SKYBLEND1555TO8888(dst, pixel);
+                                SKYBLEND1555TO8888(dst, pixel);
+                            }
+                            MACRO_STOP;
                             dst++;
-                            pixel = palette16[*src >> 4];
-                            SKYBLEND1555TO8888(dst, pixel);
+                            MACRO_START
+                            {
+                                const RwUInt16 pixel = palette16[*src >> 4];
+
+                                SKYBLEND1555TO8888(dst, pixel);
+                            }
+                            MACRO_STOP;
                             dst++;
                             src++;
                             x -= 2;
@@ -743,9 +741,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 
                 while (x--)
                 {
-                    const RwUInt32 pixel = *src;
-
-                    SKYBLEND8888TO1555(dst, pixel);
+                    SKYBLEND8888TO1555(dst, *src);
                     dst++;
                     src++;
                 }
@@ -816,9 +812,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 
                         while (x--)
                         {
-                            const RwUInt8 index = SKYCLUTINDEX(*src);
-
-                            SKYBLENDCLUT8888TO1555(dst, palette32[index]);
+                            SKYBLEND8888TO1555(dst, palette32[SKYCLUTINDEX(*src)]);
                             dst++;
                             src++;
                         }
@@ -873,30 +867,23 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 
                         if (srcRect.x & 1)
                         {
-                            const RwUInt32 pixel = palette32[*src >> 4];
-
-                            SKYBLEND8888TO1555(dst, pixel);
+                            SKYBLEND8888TO1555(dst, palette32[*src >> 4]);
                             dst++;
                             src++;
                             x--;
                         }
                         while (x >= 2)
                         {
-                            RwUInt32 pixel = palette32[*src & 0xF];
-
-                            SKYBLEND8888TO1555(dst, pixel);
+                            SKYBLEND8888TO1555(dst, palette32[*src & 0xF]);
                             dst++;
-                            pixel = palette32[*src >> 4];
-                            SKYBLEND8888TO1555(dst, pixel);
+                            SKYBLEND8888TO1555(dst, palette32[*src >> 4]);
                             dst++;
                             src++;
                             x -= 2;
                         }
                         if (x > 0)
                         {
-                            const RwUInt32 pixel = palette32[*src & 0xF];
-
-                            SKYBLEND8888TO1555(dst, pixel);
+                            SKYBLEND8888TO1555(dst, palette32[*src & 0xF]);
                             dst++;
                         }
                         src += srcPad;
@@ -936,9 +923,12 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 // 0x0035EF8C).
 // The 16-bit copy breaks to a `return TRUE` after the switch: its row loop then has no single exit label and load_mems
 // leaves dstRect.w to be reloaded each row (0x0035F308), as in _rwSkyRasterRenderFast.
+// The 8888 to 1555 blends are passed their pixel's load (the source pixel, the CLUT lookups), as in
+// _rwSkyRasterRender.
 // TODO(#1269): near-miss (1430 instructions to the original's 1432, the same cases, loops and blends). Left: register
 // allocation (the 8888-destination 1555 4-bit arm's source column takes $a1 where the game has $t3, and its pixel and
-// index take $v0 where the game has $a1 and $v1, 0x0035EE38-0x0035EEA8).
+// index take $v0 where the game has $a1 and $v1, 0x0035EE38-0x0035EEA8: the alpha test there wants refs 8 for its 6,
+// a statement macro around SKYBLEND1555TO8888 gives that and the pixel and index, but the column then takes $a2).
 RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -1280,9 +1270,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
 
                 while (x--)
                 {
-                    const RwUInt32 pixel = *src;
-
-                    SKYBLEND8888TO1555(dst, pixel);
+                    SKYBLEND8888TO1555(dst, *src);
                     dst++;
                     colError += srcW;
                     while (colError > 0)
@@ -1386,9 +1374,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
 
                         while (x--)
                         {
-                            const RwUInt32 pixel = palette32[SKYCLUTINDEX(*src)];
-
-                            SKYBLEND8888TO1555(dst, pixel);
+                            SKYBLEND8888TO1555(dst, palette32[SKYCLUTINDEX(*src)]);
                             dst++;
                             colError += srcW;
                             while (colError > 0)
@@ -1468,15 +1454,11 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                         {
                             if (!(srcX & 1))
                             {
-                                const RwUInt32 pixel = palette32[srcRow[srcX >> 1] & 0xF];
-
-                                SKYBLEND8888TO1555(dst, pixel);
+                                SKYBLEND8888TO1555(dst, palette32[srcRow[srcX >> 1] & 0xF]);
                             }
                             else
                             {
-                                const RwUInt32 pixel = palette32[srcRow[srcX >> 1] >> 4];
-
-                                SKYBLEND8888TO1555(dst, pixel);
+                                SKYBLEND8888TO1555(dst, palette32[srcRow[srcX >> 1] >> 4]);
                             }
                             dst++;
                             colError += srcW;
