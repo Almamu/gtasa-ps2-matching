@@ -2141,18 +2141,24 @@ extern void func_00366E28(RwRaster *raster);
  * store before it and every memory reference after it wait for the trap. So the height's load and the page rows'
  * divide follow the buffer width's store (0x00353F40-0x00353F50), and that trap and the page rows' one, each
  * anti-dependent on the trap before it, print nothing (div_trap_normal), leaving the one zero check (0x00353F10).
- * TODO(#1121): draft, the same flow and the game's 1743 instructions, 192 lines differing. Left: register
- * allocation (the mip loop's height and row size in $a3/$a2; the plain texture's CLUT page sizes and the page mask,
- * $t1/$t3/$t0 in the game: here $t1 is taken in that block by local-alloc, for the HI/LO scratch of the palette
- * size's multiply, which sched1 issues in the same cycle as the system memory size's (the game has them six insns
- * apart, 0x00353EC4 and 0x00353EDC), so the scratches' fake lifetimes overlap and the second falls back to GPRs,
- * and the t registers after them (pageHeight, $t5 in the game) come one lower; the game also copies the page rows'
- * quotient from $v0 to $a2 (`daddu`, 0x00353F58), so they are two pseudos there: one division as a temporary and
- * the variable a copy of it, not found (a temporary or a second division of its own coalesces here). Also the palette
- * positions' level ($a3 and $a2 in the game, so not the loops' $t6; a level of their own costs the loops theirs) and
- * their palOffset load ahead of the offset's address (0x003540BC), the packet loop keeping a second tag pointer in
- * $t3 and 0xFFFEFFFE hoisted instead of the PSMT8/PSMT4 numbers and the palette header's stores (gifTag3's second,
- * 0x00354BF4). */
+ * The plain texture's MIPTBP words are stored one field at a time in the structure's order: chained (`a = b = c`),
+ * sched1 issues the palette size's multiply beside the system memory size's, their HI/LO scratches overlap, local-alloc
+ * gives the second's GPRs and the t registers after them come one lower (the game has the multiplies six insns apart,
+ * 0x00353EC4 and 0x00353EDC).
+ * The page rows are a variable of the texture case's, which the mip loop's new-page test also counts: first mentioned
+ * there, it is the canonical register of its quotient's equivalence when cse reaches the plain texture (cse.c's
+ * make_regs_eqv), so the quotient is copied into it (`daddu`, 0x00353F58) instead of replacing it.
+ * The PSMT4 BITBLTBUF's fields go in register order (its PSMCT16 source format before the base, 0x00354A7C), and the
+ * level data's pointer is read before the tags' is worked out (0x00354830).
+ * The palette's upload tag is either the last level's, moved, or its own BITBLTBUF, one store for both: the arm that
+ * folds the palette into the last level's upload is apart, so gcse's PRE puts the next test's numPackets + 5 at that
+ * store's join (0x00354D10), where a store in each arm leaves one in each of them.
+ * TODO(#1121): draft, the same flow and the game's 1743 instructions, 80 lines differing. Left: register allocation
+ * (the mip loop's height and row size in $a3/$a2, 0x00353A8C, which the game multiplies after the level's tbw
+ * address, 0x00353B30; the CLUT page divisions' palette width reload and palOffset in $v0, 0x00353FA0; the palette
+ * positions' level, $a3 and $a2 in the game, so not the loops' $t6 (a level of their own costs the loops theirs),
+ * and their palOffset load ahead of the offset's address, 0x003540BC), a multiply one slot early (0x00353E38) and
+ * the SyncDCache end's operand order (0x00354D84). */
 RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -2214,6 +2220,7 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
             RwInt32 minWidth, minHeight;
             RwInt32 packetSize;
             RwInt32 numPackets;
+            RwUInt32 pagesHigh;
 
             tw = SkyFindMSB(raster->width);
             tw += ((1 << tw) < raster->width);
@@ -2333,10 +2340,10 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                     if (tbw[level] != lastTbw)
                     {
                         /* a new buffer width starts a new page */
-                        texSize = (levelStart + ((((raster->width >> (level - 1)) + (pageWidth - 1)) / pageWidth) *
-                                                 (((raster->height >> (level - 1)) + (pageHeight - 1)) / pageHeight)
-                                                 << 11)) &
-                                  ~0x7FF;
+                        RwUInt32 pagesWide = ((raster->width >> (level - 1)) + (pageWidth - 1)) / pageWidth;
+
+                        pagesHigh = ((raster->height >> (level - 1)) + (pageHeight - 1)) / pageHeight;
+                        texSize = (levelStart + (pagesWide * pagesHigh << 11)) & ~0x7FF;
                     }
                     texSize = (texSize + 63) & ~63;
                     lastTbw = tbw[level];
@@ -2398,12 +2405,14 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
             }
             else
             {
-                RwUInt32 pagesWide, pagesHigh;
+                RwUInt32 pagesWide;
                 RwUInt32 size;
 
                 ext->sysMemSize = (raster->height * raster->stride + 15) & ~15U;
-                ext->miptbp2Msb = ext->miptbp1Msb = 0x400004;
-                ext->miptbp2Lsb = ext->miptbp1Lsb = 0x4000;
+                ext->miptbp1Lsb = 0x4000;
+                ext->miptbp1Msb = 0x400004;
+                ext->miptbp2Lsb = 0x4000;
+                ext->miptbp2Msb = 0x400004;
                 ext->maxMipLevel = 0;
                 tbp[0] = 0;
                 tbw[0] = ((raster->width + pageWidth - 1) / pageWidth) * (pageWidth >> 6);
@@ -2572,8 +2581,8 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                 MAKE128(gifTag3, tmp1, tmp);
                 tmp = SCE_GIF_SET_TAG(1, 0, 0, 0, 0, 1);
                 MAKE128(gifTag1, tmp1, tmp);
-                tags = (RwUInt128 *)raster->cpPixels + 1;
                 data = (RwUInt128 *)((SkyRasterPacket *)raster->cpPixels)->pixels;
+                tags = (RwUInt128 *)raster->cpPixels + 1;
                 width = raster->width;
                 height = raster->height;
                 for (i = 0; i <= (ext->maxMipLevel >> 2); i++)
@@ -2618,7 +2627,7 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                         if ((ext->flags & 2) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT8)
                             tmp = ((tbw[i] & 0x3E) << 15) | (tbp[i] << 32) | ((tbw[i] & 0x3E) << 47);
                         else if ((ext->flags & 4) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT4)
-                            tmp = ((tbw[i] & 0x3E) << 15) | (tbp[i] << 32) | (SCE_GS_PSMCT16 << 24) |
+                            tmp = ((tbw[i] & 0x3E) << 15) | (SCE_GS_PSMCT16 << 24) | (tbp[i] << 32) |
                                   ((tbw[i] & 0x3E) << 47) | ((u_long)SCE_GS_PSMCT16 << 56);
                         else
                             tmp = (tbw[i] << 16) | (((ext->lsb >> 20) & 0x3F) << 24) | (tbp[i] << 32) |
@@ -2672,30 +2681,27 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                     MAKE128(ltmp, tmp1, tmp);
                     *tags++ = ltmp;
                     *tags++ = gifTag1;
-                    if (clutPos)
+                    if (clutPos && !(raster->cFlags & 0x40))
                     {
-                        if (!(raster->cFlags & 0x40))
-                        {
-                            /* the palette goes in the last level's upload */
-                            ((SkyRasterPacket *)raster->cpPixels)->numLevels--;
-                            *tags = tags[-4];
-                            tags++;
-                            tmp = ((u_long)(*((RwUInt32 *)tags - 16) & 0xFFFF) + (numPackets + 5)) | (3L << 28);
-                            *((RwUInt32 *)tags - 16) = tmp;
-                            tmp = ((u_long)(*((RwUInt32 *)tags - 13) & 0xFFFF) + (numPackets + 5)) | (5L << 28);
-                            *((RwUInt32 *)tags - 13) = tmp;
-                        }
-                        else
-                        {
-                            ltmp = tags[-4];
-                            *tags++ = ltmp;
-                        }
+                        /* the palette goes in the last level's upload */
+                        ((SkyRasterPacket *)raster->cpPixels)->numLevels--;
+                        *tags = tags[-4];
+                        tags++;
+                        tmp = ((u_long)(*((RwUInt32 *)tags - 16) & 0xFFFF) + (numPackets + 5)) | (3L << 28);
+                        *((RwUInt32 *)tags - 16) = tmp;
+                        tmp = ((u_long)(*((RwUInt32 *)tags - 13) & 0xFFFF) + (numPackets + 5)) | (5L << 28);
+                        *((RwUInt32 *)tags - 13) = tmp;
                     }
                     else
                     {
-                        tmp = ((u_long)((ext->msb >> 19) & 0xF) << 24) | 0x10000 | ((u_long)ext->palOffset << 32) |
-                              ((u_long)1 << 48) | ((u_long)((ext->msb >> 19) & 0xF) << 56);
-                        MAKE128(ltmp, SCE_GS_BITBLTBUF, tmp);
+                        if (clutPos)
+                            ltmp = tags[-4];
+                        else
+                        {
+                            tmp = ((u_long)((ext->msb >> 19) & 0xF) << 24) | 0x10000 | ((u_long)ext->palOffset << 32) |
+                                  ((u_long)1 << 48) | ((u_long)((ext->msb >> 19) & 0xF) << 56);
+                            MAKE128(ltmp, SCE_GS_BITBLTBUF, tmp);
+                        }
                         *tags++ = ltmp;
                     }
                     if (raster->cFlags & 0x40)
