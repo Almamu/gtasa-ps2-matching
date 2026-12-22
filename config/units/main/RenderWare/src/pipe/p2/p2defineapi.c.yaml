@@ -32,4 +32,5 @@ constants:
   PipelineTopSort: 0x0036CAC8
   PipelineUnlockTopSort: 0x0036CEA0
   ReallocAndFixupSuperBlock: 0x0036BDF8
+  _NodeCreate: 0x0036C8E8
   gMemoryLimits: 0x00667B20

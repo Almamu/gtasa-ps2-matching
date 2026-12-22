@@ -522,13 +522,10 @@ RxNodeDefinition *_NodeClone(RxPipelineNode *node, RxClusterDefinition *cluster2
     return result;
 }
 
-#ifdef NONMATCHING
-/* Near-miss (118 of 120 instructions, 21 lines differ), in PC's form: the outputs built in two steps, as PC's
-   p2define.c has them, give the game's registers for their arithmetic (0x0036C9D8-0x0036CA0C). The loop's pointer still
-   shares the outputs' register: the game copies them to $v1 and keeps the -1 in $a0 (0x0036CA14), which global.c only
-   does when the outputs conflict with the pointer, i.e. live on after the copy (none of the stores' orders, a local
-   pointer or node->outputs[n] gives that). The top sort data wants one reference more (gcc-regalloc --game: --refs
-   119=8, 0x0036CA44-0x0036CA74); no order or grouping of its address arithmetic changes it */
+/* PC's p2define.c form: the outputs built in two steps (the game's registers for their arithmetic,
+   0x0036C9D8-0x0036CA0C), and `outputs` set again for the top sort data's address, as PipelineNodeDestroy does: the
+   loop's pointer then gets a register of its own ($v1, the -1 in $a0, 0x0036CA14) and the sort data's address the
+   game's order (0x0036CA44-0x0036CA74) */
 static RwBool _NodeCreate(RxPipeline *pipeline, RxPipelineNode *node, RxNodeDefinition *nodespec)
 {
     RxPipelineNodeTopSortData *topSortData;
@@ -572,8 +569,8 @@ static RwBool _NodeCreate(RxPipeline *pipeline, RxPipelineNode *node, RxNodeDefi
             *outputs++ = (RwUInt32)-1;
         }
 
-        topSortData = (RxPipelineNodeTopSortData *)((RwUInt32 *)&pipeline->nodes[RXPIPELINEGLOBAL(maxNodesPerPipe)] +
-                                                    RXPIPELINEGLOBAL(maxNodesPerPipe) * RXNODEMAXOUTPUTS);
+        outputs = (RwUInt32 *)&pipeline->nodes[RXPIPELINEGLOBAL(maxNodesPerPipe)];
+        topSortData = (RxPipelineNodeTopSortData *)(outputs + RXPIPELINEGLOBAL(maxNodesPerPipe) * RXNODEMAXOUTPUTS);
         topSortData += pipeline->numNodes;
 
         topSortData->numIns = 0;
@@ -591,10 +588,6 @@ static RwBool _NodeCreate(RxPipeline *pipeline, RxPipelineNode *node, RxNodeDefi
 
     return result;
 }
-#else
-extern RwBool func_0036C8E8(RxPipeline *pipeline, RxPipelineNode *node, RxNodeDefinition *nodespec);
-#define _NodeCreate func_0036C8E8
-#endif
 
 static void PipelineTallyInputs(RxPipeline *pipeline)
 {

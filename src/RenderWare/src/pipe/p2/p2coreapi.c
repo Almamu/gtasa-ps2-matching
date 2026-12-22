@@ -92,12 +92,11 @@ struct RxPipelineNodeTopSortData
     struct rxReq *req;
 };
 
-/* TODO(#1041): not matched yet (214/262 words): the outputs' shuffle copies with the destination in a copy of `output`
-   and checks only its alignment, where the original copies from a separate next-output pointer (an `or` of both
-   addresses' low bits) and moves `output` itself; the registers of the loops after it differ from there on. Written as
-   the PC version's (output = nextOutput) it gets the `or` but still copies the destination (184/262). With the copy
-   first and `output = nextOutput; nextOutput = output + RXNODEMAXOUTPUTS;` after it, the destination is `output`
-   itself as in the game, but gcse then reuses the copy's end pointer for nextOutput (two extra moves, 264 words). */
+/* The outputs' shuffle copies from a next-output pointer of its own and moves `output` to it, as the sort data's
+   shuffle below does, and `output` is set again for the sort data's address after the loop: that later set makes it
+   the longer-lived of the two, so cse keeps `output + RXNODEMAXOUTPUTS` in terms of `output` (make_regs_eqv's
+   canonical register) and gcse's PRE doesn't take the copy's end pointer (nextOutput + 0x80) for the new nextOutput
+   (0x0036B244). Its first value is built in two steps, the node array's end in `output` (0x0036B194). */
 RxPipelineNode *PipelineNodeDestroy(RxPipelineNode *node, RxPipeline *pipeline)
 {
     if (pipeline->locked == FALSE)
@@ -157,20 +156,22 @@ RxPipelineNode *PipelineNodeDestroy(RxPipelineNode *node, RxPipeline *pipeline)
         if (nodeIndex < pipeline->numNodes - 1)
         {
             RxPipelineNodeTopSortData *topSortData, *nextTopSortData;
-            RwUInt32 *output;
+            RwUInt32 *output, *nextOutput;
             RwUInt32 i, j;
 
-            output = (RwUInt32 *)&pipeline->nodes[RXPIPELINEGLOBAL(maxNodesPerPipe)] + nodeIndex * RXNODEMAXOUTPUTS;
+            output = (RwUInt32 *)&pipeline->nodes[RXPIPELINEGLOBAL(maxNodesPerPipe)];
+            output += nodeIndex * RXNODEMAXOUTPUTS;
+            nextOutput = output + RXNODEMAXOUTPUTS;
             for (i = nodeIndex; i < pipeline->numNodes - 1; i++)
             {
-                memcpy(output, output + RXNODEMAXOUTPUTS, RXNODEMAXOUTPUTS * sizeof(RwUInt32));
-                output += RXNODEMAXOUTPUTS;
+                memcpy(output, nextOutput, RXNODEMAXOUTPUTS * sizeof(RwUInt32));
+                output = nextOutput;
+                nextOutput += RXNODEMAXOUTPUTS;
             }
 
             /* The original starts at the first node's sort data, not nodeIndex's */
-            topSortData =
-                (RxPipelineNodeTopSortData *)((RwUInt32 *)&pipeline->nodes[RXPIPELINEGLOBAL(maxNodesPerPipe)] +
-                                              RXPIPELINEGLOBAL(maxNodesPerPipe) * RXNODEMAXOUTPUTS);
+            output = (RwUInt32 *)&pipeline->nodes[RXPIPELINEGLOBAL(maxNodesPerPipe)];
+            topSortData = (RxPipelineNodeTopSortData *)(output + RXPIPELINEGLOBAL(maxNodesPerPipe) * RXNODEMAXOUTPUTS);
             nextTopSortData = topSortData + 1;
             for (i = nodeIndex; i < pipeline->numNodes - 1; i++)
             {
