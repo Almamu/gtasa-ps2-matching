@@ -1095,19 +1095,18 @@ Int32 CStats::ConstructStatLine(Int32 LineID, uint8 CurrentCategory)
 
 // PC's "%.2fm" and "%.2fft" have no space, and its weight in kilograms goes to sprintf as a double, with no (Int32).
 // Type is switched on, where Android has an if: the original tests it with a dec and puts the case last.
-// Near-miss on the PS2 (func_002D60B0, 239 of 241 instructions): the game fills the delay slots of the NumberPtr test
-// and of the jump table's bounds check (sltiu, lui at 0x002D6250), where this leaves two nops: both branches go to
-// GxtCharStrcpy's `lui a0`, which the delay-slot filler won't copy, so the slots stay empty (CONTRIBUTING.md); the
-// game's filler passed that target over and took the fall-through, so its target began differently there (an
-// empty block, say; but the IR optimiser merges the if's join, the switches' exits and the break into one label
-// whatever the nesting, and a dead store, an emptied if, an empty loop or a label there leave nothing, 2026-12-22;
-// nor do `(void)NumberPtr;`, a `default: break;`, an empty `else`, or `&& (UInt32)bNumberIsFloat < 10` in the test,
-// which keeps both bound checks; the IR optimiser forced off is 32 differ, CONTRIBUTING.md). The filler (0x437225)
-// runs after the second scheduling pass (0x4371ea), so the join's final `lui` is what it meets in the game too
+// TODO(#1594): pText is a steering workaround. The game fills the delay slots of the NumberPtr test and of the jump
+// table's bounds check (0x002D6250, 0x002D6258) from their fall-throughs, which the delay-slot filler does only when
+// the target's first instruction is ruled out (CONTRIBUTING.md); with TheText.Get(TEXT) both branches go to the
+// join's `lui a0`, which it won't copy, and leave two nops. Re-assigning a copy of TEXT at the end of the default arm
+// keeps an IR statement between the if-chain's end (the two branches' label) and the switch's (the breaks'): the
+// IR optimiser can't merge the labels, and the copy, coalesced, leaves the first one's block empty, as the game's.
+// The original's statement there is unknown (it must make no code and be a value the join uses: TEXT is the only one)
 void CStats::BuildStatLine(char *TEXT, void *NumberPtr, Int32 bNumberIsFloat, void *NumberPtr2, Int32 Type)
 {
     int32 inum1, inum2;
     float fnum1, fnum2;
+    char *pText = TEXT;
 
     if (TEXT == NULL)
         return;
@@ -1195,10 +1194,11 @@ void CStats::BuildStatLine(char *TEXT, void *NumberPtr, Int32 bNumberIsFloat, vo
                 break;
             }
         }
+        pText = TEXT;
         break;
     }
 
-    GxtCharStrcpy(gGxtString, TheText.Get(TEXT));
+    GxtCharStrcpy(gGxtString, TheText.Get(pText));
 
     CFont::FilterOutTokensFromString(gGxtString);
 

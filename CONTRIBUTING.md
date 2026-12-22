@@ -216,25 +216,25 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   A target whose first instruction is a plain address `lui` (operand type 5 at +0x34) passes all of these, but it is
   never copied (0x4c7923), so the slot stays a nop. So a slot the game fills from the fall-through where ours has a
   nop means the game's target began differently at that point. Under `-O4,p` a padded target begins with
-  `p2alignl` and is passed over that way. Stats.cpp's BuildStatLine, a size-optimised unit, still differs this way:
-  traced under gdb (2026-12-21), both of its slots meet the join's `lui a0`, with `$a0` in neither set, while the
-  game's join has the same `lui` and no padding (0x2D6414). Traced again (2026-12-22, a breakpoint at 0x4c7848,
-  where ebp is the target block, edi the fall-through and [esp] the target's first instruction): both branches (B29,
-  the NumberPtr test, and B30, the jump table's bound) go to B62, the join, which has 19 predecessors and starts with
-  the `lui`; an empty block, which would rule it out, sits just before it (B61, after the last case's `jal`), but
-  nothing branches there. An empty target needs two labels in a row, and the IR optimiser merges those
-  (`IRO_RemoveLabels`/`IRO_DoJumpChaining`: the if's join, the switches' exits and the `break` all become one label
-  whatever the source's nesting); an emptied `if`, a dead store, an empty loop or a bare label at the join leave
-  nothing either. Swept over the size-optimised units (2026-12-22, the 0x4c7848 trace on every function of the 14
-  `-O4` units): where the IR optimiser runs, a conditional branch meets an empty target only where a label is
-  followed by the epilogue (an inlined constructor's `if` at the end of `return new T(...)`, a `MIN` just before a
-  `return`), since the epilogue is a block of its own; with the optimiser off (an inlined `asm volatile`) labels
-  aren't merged and every join of two labels is one. `&&` in an `if` is no such target (the front end splits it into
-  two `IfNot`s to the same label). So a game join that both rules out and starts with real code sits after a label
-  the optimiser kept apart from it, which none of the statement forms tried leaves behind. Not for BuildStatLine
-  either: a dead `inum1 = 0;`, `(void)NumberPtr;`, an empty `for`, a `default: break;`, a `case NUMBER_IS_CHART:` or
-  an empty `else` at the end of the default arm all merge, and `if (TEXT == NULL) return;` again at the join stays
-  as code (51 differ).
+  `p2alignl` and is passed over that way. In a size-optimised unit (no padding) such a target is a label whose block
+  ended up empty: a label takes the current block when that is empty (0x4ae430) and starts a new one otherwise, so
+  two labels in a row only make an empty block if something was emitted between them and deleted later. The IR
+  optimiser merges labels with nothing between them (`IRO_RemoveLabels`/`IRO_DoJumpChaining`: an if's join, a
+  switch's exit and a `break` become one label whatever the nesting; an emptied `if`, a dead store, an empty loop, a
+  bare label, `(void)x;`, a `default: break;` or an empty `else` there leave nothing), but not across a copy it
+  keeps, and a copy whose two registers are coalesced is deleted after allocation (0x4bc3cf), before the filler: a
+  redundant `p = q;` that the join reads (`p` set from `q` before the branches too, so two definitions reach the use
+  and copy propagation leaves it) gives exactly the game's fill. Stats.cpp's BuildStatLine matched that way
+  (2026-12-22): `pText = TEXT;` at the end of the switch's default arm sits between the if-chain's end, where the
+  NumberPtr test and the jump table's bound go, and the switch's exit, and the join reads `TheText.Get(pText)`; the
+  original's statement there is unknown (TODO in the source). The other empty targets found (a sweep of the 14 `-O4`
+  units' functions, 2026-12-22) are labels just before the epilogue, a block of its own (an inlined constructor's
+  `if` ending `return new T(...)`, a `MIN` before a `return`); `&&` in an `if` is none (the front end makes two
+  `IfNot`s to one label). The same deleted copy is why an empty block follows
+  a call whose result is unused (the return value's move, B61 after the last case's `jal`), and where the optimiser
+  is off (an inlined `asm volatile`) labels aren't merged and every join of two labels is one. Traced with a
+  breakpoint at 0x4c7848 (ebp the target block, edi the fall-through, [esp] the target's first instruction) and on
+  0x4ae550 (an instruction's removal, with the caller).
 - **Which branch targets are padded** (traced under gdb, 2026-12-21): `p2alignl` (opcode 0x460, emitted by 0x4b0510)
   goes in only where code generation meets a label *statement* (statement kind 2, 0x43832f -> 0x436230), and a
   switch's jump table (0x51140c); never in a unit optimised for size (0x5a5d32 set: `-O4` with no `,p`, so none in
