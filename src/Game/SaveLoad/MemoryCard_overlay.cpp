@@ -989,7 +989,10 @@ bool8 CMemoryCard::CheckSaveDirectory(int8 cardID)
 // others give the rest of its block the game's order. The row-0 store isn't the optimiser's: the IR trace removes no
 // store here. The [1] stores in a loop of their own from slot 1 give the game's 418 instructions of the first block's
 // stores, but without the row pointers it keeps in registers for both stores (0x89270C); `if (i != 0)` in the loop
-// stops its unrolling (105)
+// stops its unrolling (105). The accessor form counts: the arrays indexed directly give 86, the row in a local pointer
+// 67, `*(GetSlotSaveDatePC(i) + 1)` 22. The same loop in a file of its own keeps all 24 stores, and the code
+// generator's input (tools/mwcc-cse.py, gen) has row 0's [1] store, so the game's source likely had none there
+// (2026-12-22)
 int8 CMemoryCard::PopulateSlotInfo(int8 cardID)
 {
     for (int32 i = 0; i < NUM_SAVE_SLOTS; i++)

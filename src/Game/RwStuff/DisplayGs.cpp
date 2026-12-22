@@ -59,7 +59,10 @@ extern "C" Ps2VideoMode *func_0035AB98();
 // +0x3C0) and the copies through u_int or u_long casts stay exact; a store through `(GsDisplayState *)(&D_008299A0 +
 // 1)` is a set and keeps a base register, like the local pointer; with the pointer and m_pDmaPkt read once into a
 // local first it's 45, the reloads gone. The order of the first block's statements doesn't give it either (all 192
-// orders of its four groups, 109 at best), nor memcpy, which stays a call (2026-12-22). Name unknown
+// orders of its four groups, 109 at best), nor memcpy, which stays a call (2026-12-22). A pointer stepped over the
+// chain (`for (void **p = chain; p != chain + 4; p++)`, `*p++` in the loop) or a byte offset from the structure is a
+// set too and keeps its base register (54-55); a do-while isn't unrolled (93); with both buffers in one structure
+// every access is still an exact range of it (2026-12-22). Name unknown
 extern "C" void func_00511C40()
 {
     BuildGalleryDisplayPacket(&D_0086A240, 21);

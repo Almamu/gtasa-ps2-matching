@@ -1326,7 +1326,11 @@ void CWaterLevel::RenderSeaBedSegment(Int32 BlockX, Int32 BlockY, float MinX, fl
 // < V1 (Y0 coloured in the first sweep): the X edges' U and X as locals in that order give the outer loop's code (43
 // with U0/V0 as locals, 122 with nothing as a local). What's left is the inner loop: the game adds BlockY to LMaxY
 // before LMinY (0x0018263C) and numbers Y0 after V1, where here Y0 comes first; none of V0, Y1, V1, Y0 as locals, in
-// any order or subset ahead of or after the X ones, helps (43-114), nor LMinY/LMaxY declared the other way round (47)
+// any order or subset ahead of or after the X ones, helps (43-114), nor LMinY/LMaxY declared the other way round (47).
+// The IR's common subexpressions are worked out at their first use (tools/mwcc-cse.py, gen), so Y0's chain comes first
+// in the list; the five stores of a vertex in any of their 120 orders give 36, the triangles' vertices in other
+// orders 49-72, and RenderSeaBedSegment's own form (U0, V0, X0, Y1, Y0 locals) inside the loop 43. Only splitting the
+// first vertex's Y from the others (a cast, or a local used there alone) gives 30 (2026-12-22)
 void CWaterLevel::RenderDetailedSeaBedSegment(Int32 BlockX, Int32 BlockY, float MinX, float MaxX, float MinY,
                                               float MaxY)
 {

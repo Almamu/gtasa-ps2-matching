@@ -856,7 +856,8 @@ extern void AddPS2SpriteTriangleWithVertexColors(const RwV3d *positions, const R
 // temporary: the only one of corner 2's that can miss its ShadowNum * 52 is the 0.5f's `lui` (issued at cycle 9, the
 // offset dies at 12). In corner 1 none can miss &Coors.z (cycles 6-56) without a dependence. Every same-text change
 // to the macro tried (U and V's statement order, positions first, the dots into locals, named differences, `+=`,
-// the products' order) moves corner 0 too (2026-12-22).
+// the products' order) moves corner 0 too (2026-12-22). Corner 1 alone with its vertexY converted first aligns as
+// 104 differ but has fewer instructions in place (1272); the four corners as a 2 by 2 loop isn't unrolled (2026-12-22).
 void CShadows::RenderStoredShadows()
 {
     CVector ShadowPos;

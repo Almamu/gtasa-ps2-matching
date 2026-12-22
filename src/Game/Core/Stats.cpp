@@ -1102,7 +1102,8 @@ Int32 CStats::ConstructStatLine(Int32 LineID, uint8 CurrentCategory)
 // empty block, say; but the IR optimiser merges the if's join, the switches' exits and the break into one label
 // whatever the nesting, and a dead store, an emptied if, an empty loop or a label there leave nothing, 2026-12-22;
 // nor do `(void)NumberPtr;`, a `default: break;`, an empty `else`, or `&& (UInt32)bNumberIsFloat < 10` in the test,
-// which keeps both bound checks; the IR optimiser forced off is 32 differ, CONTRIBUTING.md)
+// which keeps both bound checks; the IR optimiser forced off is 32 differ, CONTRIBUTING.md). The filler (0x437225)
+// runs after the second scheduling pass (0x4371ea), so the join's final `lui` is what it meets in the game too
 void CStats::BuildStatLine(char *TEXT, void *NumberPtr, Int32 bNumberIsFloat, void *NumberPtr2, Int32 Type)
 {
     int32 inum1, inum2;
