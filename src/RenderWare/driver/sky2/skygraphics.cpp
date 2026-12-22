@@ -346,8 +346,10 @@ extern u_long skyClamp_1;
  * Both switches work the level's MIPTBP base pointer out in one tbp, the loop's (the game's sum in $a3 in each of the
  * first switch's cases, 0x0035A5FC; block-local ones in each case gave 187 lines, this 142), and one counter, i, for the
  * extra sprites and then the level (both the game's $s2, 0x0035A468 and 0x0035A590): a variable of its own for the
- * sprites is coloured before base, swapping their saved registers (0x0035A464).
- * Not matched yet (#1487): draft (454 instructions to the game's 452); the jump tables (0x0064EEB0, 0x0064EED0) are
+ * sprites is coloured before base, swapping their saved registers (0x0035A464). The block's number in its page is
+ * x's before x is its column (the game's $t2 for both, 0x0035A89C; a variable of its own took $a0, preferred by the
+ * or's operands).
+ * Not matched yet (#1487): draft (454 instructions to the game's 452, 103 lines differ); the jump tables (0x0064EEB0, 0x0064EED0) are
  * the two switches'. Left: register allocation (tex0 straight in $t0, so the first switch's tails cross-jump,
  * 0x0035A6A0; the level counter copied at the loop's end, 0x0035AA78) and the sprite loop's level count (the game's
  * $t3, ours $a1, with the settings' byte in $a1 there, 0x0035A454). */
@@ -393,7 +395,7 @@ extern "C" void func_0035A420(RwRaster *raster)
             u_long tex0 = (u_long)ext->tex0Low | ((u_long)((ext->tex0High & ~0x18) | 8) << 32);
             u_long frame;
             RwInt32 block;
-            RwInt32 x, y, n;
+            RwInt32 x, y;
             RwUInt32 strip;
             u_long tbp;
 
@@ -489,16 +491,16 @@ extern "C" void func_0035A420(RwRaster *raster)
             {
                 case SCE_GS_PSMCT32:
                 case SCE_GS_PSMCT24:
-                    n = (block & 1) | ((block & 2) << 2) | ((block & 4) >> 1) | ((block & 8) << 1) |
+                    x = (block & 1) | ((block & 2) << 2) | ((block & 4) >> 1) | ((block & 8) << 1) |
                         ((block & 0x10) >> 2);
-                    y = (n / 8) * 8;
-                    x = (n - y) << 3;
+                    y = (x / 8) * 8;
+                    x = (x - y) << 3;
                     break;
                 case SCE_GS_PSMCT16S:
-                    n = ((block & 1) << 2) | ((block & 2) >> 1) | ((block & 4) << 2) | (block & 8) |
+                    x = ((block & 1) << 2) | ((block & 2) >> 1) | ((block & 4) << 2) | (block & 8) |
                         ((block & 0x10) >> 3);
-                    y = (n / 4) * 8;
-                    x = (n - (n / 4) * 4) << 4;
+                    y = (x / 4) * 8;
+                    x = (x - (x / 4) * 4) << 4;
                     break;
                 default:
                     y = 0;
