@@ -4051,9 +4051,14 @@ u_long128 D_0082A180[20];
  * The first ST pair's s is taken as bits before t's conversion (the game's mfc1 into $s0 ahead of the second
  * __floatdisf, 0x003586A0): that short value crossing the call outranks buf in global allocation and takes $s0, so buf
  * is in $s1 and buffers in $s2, as the game's (kept as a float, s crossed the call in $f20 and buf took $s0).
- * Not matched yet (#1487): draft, the same flow (453 instructions to the game's 456). Left: the register allocation
- * (gcc-regalloc --game: 20 of 34 global pseudos; field wants one more ref, the index copies and the buf if-chain's
- * registers differ) and one test's sense (the game's beqz at 0x003586B0). */
+ * Every register but the clip-mode test's goes through tmp, the constant zeros and the draw environment's loads too
+ * (the game's ld straight into $t2, 0x0035883C; daddu $t2, $zero, $zero, 0x00358440), the clamp's maxima are long
+ * arithmetic (daddiu, 0x003584B0) and the loop's bound is unsigned (sltiu, 0x00358890) while i stays signed for
+ * field's shift (sra, 0x00358358); with i's increment ahead of the cache sync (0x00358884) that gave 391 lines, 276.
+ * Not matched yet (#1487): draft, the same flow and size (456 instructions). Left: the register allocation. ltmp,
+ * tmp1 and tmp are one register up ($t2/$t3 for the game's $t1/$t2) because sched1 computes the register block's
+ * store addresses (index copy + buf) early and one of those locals reaches $t1 (bb 13, pseudo 263), where the game
+ * adds each just before its store (0x00358430); then the index copies and field (one more ref) differ. */
 void func_003581E8(SkyDisplayBuffers *buffers)
 {
     RwInt32 i;
@@ -4068,7 +4073,7 @@ void func_003581E8(SkyDisplayBuffers *buffers)
     lyScaleField = yScaleField;
     lyScale = yScale;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < 4U; i++)
     {
         u_long128 *buf;
         u_long128 ltmp;
@@ -4124,8 +4129,9 @@ void func_003581E8(SkyDisplayBuffers *buffers)
         MAKE128(ltmp, tmp1, tmp);
         buf[n++] = ltmp;
 
+        tmp = 0;
         tmp1 = SCE_GS_XYOFFSET_1;
-        MAKE128(ltmp, tmp1, 0);
+        MAKE128(ltmp, tmp1, tmp);
         buf[n++] = ltmp;
 
         tmp = SCE_GS_SET_SCISSOR(0, 0x7FFF, 0, 0x7FFF);
@@ -4147,7 +4153,7 @@ void func_003581E8(SkyDisplayBuffers *buffers)
         MAKE128(ltmp, tmp1, (RwUInt32)D_0082A3D0.displayDepth < 24);
         buf[n++] = ltmp;
 
-        tmp = SCE_GS_SET_CLAMP(2, 2, 0, D_0082A3D0.frameWidth - 1, 0, D_0082A3D0.frameHeight - 1);
+        tmp = SCE_GS_SET_CLAMP(2, 2, 0, D_0082A3D0.frameWidth - 1L, 0, D_0082A3D0.frameHeight - 1L);
         tmp1 = SCE_GS_CLAMP_1;
         MAKE128(ltmp, tmp1, tmp);
         buf[n++] = ltmp;
@@ -4190,8 +4196,9 @@ void func_003581E8(SkyDisplayBuffers *buffers)
         tmp1 = SCE_GS_ST;
         MAKE128(ltmp, tmp1, tmp);
         buf[n++] = ltmp;
+        tmp = 0;
         tmp1 = SCE_GS_XYZ2;
-        MAKE128(ltmp, tmp1, 0);
+        MAKE128(ltmp, tmp1, tmp);
         buf[n++] = ltmp;
 
         s = (RwReal)(RwUInt32)((D_0082A3D0.frameWidth << 4) + xScale) * (1.0f / 16384.0f);
@@ -4206,14 +4213,17 @@ void func_003581E8(SkyDisplayBuffers *buffers)
         buf[n++] = ltmp;
 
         /* the draw environment back */
+        tmp = D_00667A38;
         tmp1 = SCE_GS_XYOFFSET_1;
-        MAKE128(ltmp, tmp1, D_00667A38);
+        MAKE128(ltmp, tmp1, tmp);
         buf[n++] = ltmp;
+        tmp = *(u_long *)&buffers->dBuff.draw01.frame1;
         tmp1 = SCE_GS_FRAME_1;
-        MAKE128(ltmp, tmp1, *(u_long *)&buffers->dBuff.draw01.frame1);
+        MAKE128(ltmp, tmp1, tmp);
         buf[n++] = ltmp;
+        tmp = *(u_long *)&buffers->dBuff.draw01.zbuf1;
         tmp1 = SCE_GS_ZBUF_1;
-        MAKE128(ltmp, tmp1, *(u_long *)&buffers->dBuff.draw01.zbuf1);
+        MAKE128(ltmp, tmp1, tmp);
         buf[n++] = ltmp;
 
         SyncDCache(buf, (RwUInt8 *)&buf[n] + 0x7F);
