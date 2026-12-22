@@ -293,7 +293,12 @@ const RtDict *RtDictForAllEntries(const RtDict *dict, RtDictEntryCallBack *callB
    last use. With a label still there at reorg (a continue form whose back branch targets the body, converted and
    10 lines off), the slot and the tail are the game's. Forms with no pre-loop test (the end test first in a
    for (;;), or the advance at the top) differ by 10 to 12. The
-   registers are the game's with DictIteratorInit (dict 18823 ahead of the entry pointer's 15000). TODO(#942) */
+   registers are the game's with DictIteratorInit (dict 18823 ahead of the entry pointer's 15000).
+   Also tried: the empty-list test as an early return and both NULL returns as a MACRO_START/MACRO_STOP RWRETURN (4
+   lines, other ones): the inner loop note stops loop.c moving the in-loop return out, and with return dict last
+   jump2 can't merge it into another return NULL, so the body label survives to reorg as the end test's bne target.
+   The bne then takes the body's load from its target (predicted taken) and the jump to the epilogue takes v0 = 0
+   from before it, where the game has the beq with v0 = 0 and no jump. TODO(#942) */
 RtDict *RtDictRemoveEntry(RtDict *dict, RtDictEntryType entry)
 {
     Iterator iter;
