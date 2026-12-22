@@ -1004,12 +1004,19 @@ extern RwReal D_00663248;
  * pseudo of its own, which local-alloc leaves to the stack when it runs out of registers), the nonzero high halves
  * through tmp1, and the tags in the order the game stores them (D_00601000 third, 0x00364344).
  * TODO(#1321): the game spills six tags where this spills five (frame 0x100, here 0xF0), so the registers differ
- * throughout (272 lines; the old ltmp form was 230 but is the wrong shape). The extra pressure is the %hi of
+ * throughout (261 lines; the old ltmp form was 230 but is the wrong shape). The extra pressure is the %hi of
  * D_00600FD0, which the game makes in the first block ($s5, 0x003643B0) and keeps across the batch-size loops for the
  * upload's zeroing at the end (0x003644C8); moving that zeroing ahead of the loops gives the game's frame and 173
- * lines, but the game's stores are at the end, so the source keeps them there.
+ * lines, but the game's stores are at the end, so the source keeps them there. That %hi isn't loop.c's: gcse's PRE
+ * (the .gcse dump's `PRE/HOIST: end of bb 0`) moves every %hi the end block makes up to the end of the first block,
+ * as the block-based LCM finds them anticipated through both loops, and ours are D_00600FB0's, D_00600FF0's and
+ * D_00600FC0's (all spilled and remade at the end). The game's tail is based on D_00600FC0 + 16 instead (the zeroing's
+ * address in $v0, the tag's store at -0x10 from it), which zeroing the second qword before making the first gives
+ * (cse's first address), but its %hi still goes to the stack (refs 3 over the loops) where the game's gets $s5.
  * The batch sizes count up past the last one that fits and step back (the restore store after each loop,
- * 0x00364430), with the 32 on the GIF tags' term (0x0036441C). */
+ * 0x00364430), with the 32 on the GIF tags' term: the vertices' qwords and the 32 in a term of their own after it,
+ * whose literal fold moves onto the first term, so the sum adds the tags' term first (0x0036441C-0x00364420; the loops'
+ * blocks are then the game's but for the second count's register, 0x00364440). */
 void initVu1DispatchStuff(void)
 {
     u_long tmp, tmp1;
@@ -1056,12 +1063,12 @@ void initVu1DispatchStuff(void)
     D_00667ADC = 0;
     do
         D_00667ADC++;
-    while (D_00667ADC * 12 + 32 + ((D_00667ADC + 15) >> 4) * 3 < 0x1FF);
+    while (((D_00667ADC + 15) >> 4) * 3 + (D_00667ADC * 12 + 32) < 0x1FF);
     D_00667ADC--;
     D_00667AD8 = 0;
     do
         D_00667AD8++;
-    while (D_00667AD8 * 12 + 32 + ((D_00667AD8 + 15) >> 4) * 3 < 0x1FF);
+    while (((D_00667AD8 + 15) >> 4) * 3 + (D_00667AD8 * 12 + 32) < 0x1FF);
     D_00667AD8--;
 
     tmp = ((u_long)0x11000000 << 32) | 0x11000000;
