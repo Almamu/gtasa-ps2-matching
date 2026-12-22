@@ -980,14 +980,16 @@ bool8 CMemoryCard::CheckSaveDirectory(int8 cardID)
 }
 
 // 0x892700: the save slots' states, file names and dates, from the card's save directory
-// NONMATCHING: the game's slot 0 has no ms_SlotSaveDate[0][1] = 0 (0x892788), and it keeps the date's [1] store
-// as its own pointer from ms_SlotSaveDate + 1 (fp, 0x892964) where this shares the row's (sp+0xC0). With found and
-// i declared once per entry (as here) the entry and slot loops' registers are the game's. The first loop's date
-// stores ahead of the others give the rest of its block the game's order (24 differ, from 46 the other way round);
-// `ms_SlotSaveDate[slot][1]` written out in the slot loop drops both pointers' setup instead (416 instructions).
-// The row-0 store isn't the optimiser's: the IR trace removes no store here, and the slot loop's own [1] store is
-// conditional and after calls. The [1] stores in a loop of their own from slot 1 give the game's 418 instructions of
-// the first block's stores, but without the row pointers it keeps in registers for both stores (0x89270C)
+// NONMATCHING (22 differ): the game's slot 0 has no ms_SlotSaveDate[0][1] = 0 in the first loop (0x892788); rows 1-7
+// keep one pointer for both of their stores, row 0 stores [0] at its address alone. The slot loop's [1] store goes
+// through a pointer of its own the game steps per slot (fp from ms_SlotSaveDate[0] + 1, 0x892978) beside the row's
+// (sp+0xC0): pDate, stepped with slot, gives that loop the game's code but for the preheader's order (fp's lui ahead
+// of $s5's and $s6's; declared with the other locals or at the top, 24 and 32). With found and i declared once per
+// entry (as here) the entry and slot loops' registers are the game's. The first loop's date stores ahead of the
+// others give the rest of its block the game's order. The row-0 store isn't the optimiser's: the IR trace removes no
+// store here. The [1] stores in a loop of their own from slot 1 give the game's 418 instructions of the first block's
+// stores, but without the row pointers it keeps in registers for both stores (0x89270C); `if (i != 0)` in the loop
+// stops its unrolling (105)
 int8 CMemoryCard::PopulateSlotInfo(int8 cardID)
 {
     for (int32 i = 0; i < NUM_SAVE_SLOTS; i++)
@@ -1013,7 +1015,8 @@ int8 CMemoryCard::PopulateSlotInfo(int8 cardID)
     char SlotName[40];
     CDate date;
     char DateString[32];
-    for (int8 slot = 0; slot < NUM_SAVE_SLOTS; slot++)
+    char *pDate = &CGenericGameStorage::ms_SlotSaveDate[0][1];
+    for (int8 slot = 0; slot < NUM_SAVE_SLOTS; slot++, pDate += SAVE_SLOT_DATE_LENGTH)
     {
         for (int32 entry = 0; entry < MC_MAX_DIRENTRIES; entry++)
         {
@@ -1041,7 +1044,7 @@ int8 CMemoryCard::PopulateSlotInfo(int8 cardID)
                                                 FileDate.Year);
 
                         char *pMonth;
-                        CGenericGameStorage::GetSlotSaveDatePC(slot)[1] = '\0';
+                        *pDate = '\0';
                         DateString[1] = '\0';
                         switch (date.Month)
                         {
