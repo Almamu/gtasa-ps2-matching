@@ -140,16 +140,10 @@ void AddPS2SpriteRotated(const RwV3d &, RwReal, RwReal, RwReal, RwUInt32, RwUInt
 // from the field of view (0x002EC36C), where PC projects each one with CSprite::CalcScreenCoors; the moon is still
 // drawn through CSprite. The stars' brightness is worked out before its hour tests, its big star reuses
 // StarsBrightNess, and the low clouds turn the other way (-ms_cameraRoll).
-// Near miss (2026-12-17): 1424 of the original's 1428 instructions, all in place but for the four dead loads after the
-// render states (0x002EC404: Scene.camera's raster, its width and height); GetMinutesSinceMidnight's registers match
-// with Clock.h's cast. The dead loads aren't unused locals, bare RwRasterGetWidth/Height statements, an empty inline's
-// arguments or an empty `if`'s test, unused locals inside an inline or set from an inline's result, a local RwRect's
-// members, values used only under `if (0)` or after a return (none leave a load; a local struct keeps its stores too).
-// What does leave exactly these loads (raster loaded once, width in v1, height in v0) is a dead local set under a
-// comparison of the two for (in)equality, `float a = 1.0f; if (w != h) a = (float)w / h;`: the body goes, then the
-// branch (its target being the next block), but not the loads it read. That costs an alignment nop, though: the `if`'s
-// join stays a padded branch target (the jal is at 4 mod 8 here), so it's one instruction worse and isn't used. `<`
-// or `>` leave their slt, `?:` and if/else their branches, unsigned-to-float conversions their bltz
+// Its four dead loads after the render states (0x002EC404: Scene.camera's raster, its width and height) are the
+// DWARF's unused frameBuffer, ScreenWidth, ScreenHeight and their halves (matched 2026-12-22): unused locals set
+// straight from the raster leave nothing, but the halves (`/ 2`, a signed division) keep their loads, though the
+// division itself goes. GetMinutesSinceMidnight's registers match with Clock.h's cast.
 // The PS2 inlines the shooting star's CoorsOffset * 1000.0f (0x002ED77C), deeper than Metrowerks' default
 #pragma push
 #pragma inline_depth(8)
@@ -178,8 +172,13 @@ void CClouds::Render()
     RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDONE);
     RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
 
-    // here the PS2 loads the camera raster's width and height and drops them (0x002EC404): unused locals leave no
-    // loads here
+    // unused: libGTASA's DWARF has these five, with no locations (368-372); the halves' divisions keep the loads
+    // alive past the dead-code pass that drops the rest (0x002EC404)
+    RwRaster *frameBuffer = RwCameraGetRaster(Scene.camera);
+    int32 ScreenWidth = RwRasterGetWidth(frameBuffer);
+    int32 ScreenHeight = RwRasterGetHeight(frameBuffer);
+    int32 HalfScreenWidth = ScreenWidth / 2;
+    int32 HalfScreenHeight = ScreenHeight / 2;
 
     CSprite::InitSpriteBuffer();
     InitPS2SpriteBuffer();

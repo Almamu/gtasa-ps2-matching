@@ -12107,6 +12107,7 @@ gpCloudTex = 0x0066C0C0;
 gpMoonMask = 0x0066C0C8;
 CloudRotation__7CClouds = 0x0066C0CC;
 IndividualRotation__7CClouds = 0x0066C0D0;
+ms_cameraRoll__7CClouds = 0x0066C0D4;
 m_VolumetricCloudsUsedNum__7CClouds = 0x0066C0D8;
 m_fVolumetricCloudMaxDistance__7CClouds = 0x0066C0DC;
 NumBrightLights__13CBrightLights = 0x0066C0F0;

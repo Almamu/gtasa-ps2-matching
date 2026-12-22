@@ -7,6 +7,7 @@ matched:
 - Init__14CWeaponEffectsFv
 - IsLockedOn__14CWeaponEffectsFi
 - MarkTarget__14CWeaponEffectsFi7CVectorUcUcUcUcfUc
+- Render__14CWeaponEffectsFv
 - __ct__14CWeaponEffectsFv
 - __dt__14CWeaponEffectsFv
 - __sinit_WeaponEffects.cpp
@@ -22,3 +23,11 @@ constants:
   Init__14CWeaponEffectsFv+0xa0: 0x00664CE8
   Init__14CWeaponEffectsFv+0xa4: 0x005F7A48
   Init__14CWeaponEffectsFv+0xa8: 0x005F7A58
+  Render__14CWeaponEffectsFv+0x74: 0x0066B3B8
+  Render__14CWeaponEffectsFv+0x490: 0x0066B3C0
+  Render__14CWeaponEffectsFv+0x4d4: 0x0066B3C4
+  Render__14CWeaponEffectsFv+0x930: 0x00664CF4
+  Render__14CWeaponEffectsFv+0xc4c: 0x00664CF8
+  Render__14CWeaponEffectsFv+0x1358: 0x00664CF0
+  Render__14CWeaponEffectsFv+0x16d0: 0x0066B3B0
+  Render__14CWeaponEffectsFv+0x16e4: 0x0066B3B4

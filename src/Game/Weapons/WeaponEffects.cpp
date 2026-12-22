@@ -128,10 +128,10 @@ void CWeaponEffects::ClearAllCrosshairs()
 // clamp is Android's Min then Max on two lines, as the DWARF has them, since CMaths::Min/Max became if/else); the arrow has one size static (15) for Android's 15, 7.5 and 1.5, its apex is triPts[0],
 // and its second triangle is the first moved by a tenth of that and scaled by 0.8; the passenger's crosshair is drawn
 // whatever the ammo, 10 wide, and the lock-on box needs only a target.
-// NONMATCHING: only the co-op arrow's second (inset) triangle is off (0x140180-0x140214), and only in its float
-// registers: the schedule is the game's, but the game keeps 0.8 in $f4 where this has $f2 (and rotates $f2/$f3/$f4
-// for triPts[0]'s reloads and the y terms). The first triangle reads the static in each term (one load) and matches;
-// the inset triangle reads it the same way, with locals for the forward terms and the y half width
+// The co-op arrow's inset triangle is Android's text (libGTASA's DWARF: no locals in its block, the points on lines
+// 438-442 in Android's order, 1.x, 1.y, 2.x, 2.y) with the PS2's apex and constants: each point's sum then
+// `* 0.8f`, which keeps 0.8 in $f4 as the game does (0x140198, matched 2026-12-22); with `0.8f * (...)` first and
+// the x points before the y ones it took $f2
 void CWeaponEffects::Render()
 {
     if (TheCamera.m_WideScreenOn)
@@ -250,13 +250,10 @@ void CWeaponEffects::Render()
                                                              triPts[2].x, triPts[2].y, 2.5f, 0, 0, 0, 255, 1.0f, 255);
                         triPts[0].x += 0.1f * TEST_EXTRA_TRI_SIZE * fTempPedCos;
                         triPts[0].y += 0.1f * TEST_EXTRA_TRI_SIZE * fTempPedSin;
-                        float fForwardX = TEST_EXTRA_TRI_SIZE * fTempPedCos;
-                        triPts[1].x = triPts[0].x + 0.8f * (fForwardX + 0.5f * TEST_EXTRA_TRI_SIZE * fTempPedSin);
-                        triPts[2].x = triPts[0].x + 0.8f * (fForwardX - 0.5f * TEST_EXTRA_TRI_SIZE * fTempPedSin);
-                        float fForwardY = TEST_EXTRA_TRI_SIZE * fTempPedSin;
-                        float fHalfWidthY = 0.5f * TEST_EXTRA_TRI_SIZE * fTempPedCos;
-                        triPts[1].y = triPts[0].y + 0.8f * (fForwardY - fHalfWidthY);
-                        triPts[2].y = triPts[0].y + 0.8f * (fForwardY + fHalfWidthY);
+                        triPts[1].x = triPts[0].x + (TEST_EXTRA_TRI_SIZE * fTempPedCos + 0.5f * TEST_EXTRA_TRI_SIZE * fTempPedSin) * 0.8f;
+                        triPts[1].y = triPts[0].y + (TEST_EXTRA_TRI_SIZE * fTempPedSin - 0.5f * TEST_EXTRA_TRI_SIZE * fTempPedCos) * 0.8f;
+                        triPts[2].x = triPts[0].x + (TEST_EXTRA_TRI_SIZE * fTempPedCos - 0.5f * TEST_EXTRA_TRI_SIZE * fTempPedSin) * 0.8f;
+                        triPts[2].y = triPts[0].y + (TEST_EXTRA_TRI_SIZE * fTempPedSin + 0.5f * TEST_EXTRA_TRI_SIZE * fTempPedCos) * 0.8f;
                         CSprite::RenderOneXLUSprite_Triangle(
                             triPts[0].x, triPts[0].y, triPts[1].x, triPts[1].y, triPts[2].x, triPts[2].y, 2.5f,
                             gCrossHair[C].m_red, gCrossHair[C].m_green, gCrossHair[C].m_blue, 255, 1.0f, 255);

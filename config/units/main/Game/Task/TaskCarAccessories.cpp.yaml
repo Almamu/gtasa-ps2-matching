@@ -79,6 +79,7 @@ matched:
 - FinishAnimCarSlowDragPedOutCB__28CTaskSimpleCarSlowDragPedOutFP21CAnimBlendAssociationPv
 - FinishAnimFallOutCB__21CTaskSimpleCarFallOutFP21CAnimBlendAssociationPv
 - FinishAnimPickUpBikeCB__21CTaskSimplePickUpBikeFP21CAnimBlendAssociationPv
+- FixHeading__19CTaskSimpleCarAlignFP4CPed
 - GetDooorAngleOpenRatio__8CVehicleCFUi
 - GetTaskType__19CTaskSimpleCarAlignCFv
 - GetTaskType__19CTaskSimpleCarGetInCFv
@@ -303,7 +304,6 @@ matched:
 constants:
   ControlSubTask__33CTaskComplexGoToBoatSteeringWheelFP4CPed+0xf8: 0x006636CC
   ControlSubTask__36CTaskComplexGoToCarDoorAndStandStillFP4CPed+0x1e4: 0x006636A0
-  PositionPedOutOfCollision__23CTaskSimpleCarSetPedOutFP4CPedP8CVehiclei+0x274: 0x006634FC
   ProcessPed__21CTaskSimpleCarJumpOutFP4CPed+0x44: 0x00663700
   ProcessPed__21CTaskSimpleCarJumpOutFP4CPed+0x98: 0x00663704
   ProcessPed__21CTaskSimplePickUpBikeFP4CPed+0x8c: 0x006636C0
@@ -311,6 +311,7 @@ constants:
   SetPedPosition__21CTaskSimpleCarJumpOutFP4CPed+0xa0: 0x006636FC
   StartAnim__19CTaskSimpleCarAlignFPC4CPed+0x80: 0x006636BC
 shared:
+  FixHeading__19CTaskSimpleCarAlignFP4CPed+0x138: 0x0066364C
   PositionPedOutOfCollision__23CTaskSimpleCarSetPedOutFP4CPedP8CVehiclei+0x128: 0x00663320
   PositionPedOutOfCollision__23CTaskSimpleCarSetPedOutFP4CPedP8CVehiclei+0x244: 0x00663508
   PositionPedOutOfCollision__23CTaskSimpleCarSetPedOutFP4CPedP8CVehiclei+0x2d8: 0x00663284
@@ -322,3 +323,8 @@ shared:
   ProcessPed__21CTaskSimpleCarJumpOutFP4CPed+0x1f0: 0x006632C0
   ProcessPed__28CTaskSimpleCreateCarAndGetInFP4CPed+0x28: 0x00663534
   StartAnim__34CTaskSimpleCarCloseDoorFromOutsideFPC4CPed+0xac: 0x0066351C
+copies:
+  PositionPedOutOfCollision__23CTaskSimpleCarSetPedOutFP4CPedP8CVehiclei:
+    FixHeading__19CTaskSimpleCarAlignFP4CPed+0x138: 0x006634FC
+  ProcessPed__23CTaskSimpleCarSetPedOutFP4CPed:
+    FixHeading__19CTaskSimpleCarAlignFP4CPed+0x138: 0x006634FC

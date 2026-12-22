@@ -12,6 +12,7 @@ matched:
 - MovingFog_Update__7CCloudsFv
 - RenderBottomFromHeight__7CCloudsFv
 - RenderSkyPolys__7CCloudsFv
+- Render__7CCloudsFv
 - SetUpOneSkyPoly__7CCloudsF7CVector7CVector7CVector7CVectorUcUcUcUcUcUc
 - StarCoorsX
 - StarCoorsY
@@ -31,6 +32,9 @@ matched:
 - ms_mf__7CClouds
 - ms_vc__7CClouds
 constants:
+  BowBlue: 0x00667500
+  BowGreen: 0x006674F8
+  BowRed: 0x006674F0
   Init__7CCloudsFv+0x10: 0x005FFCC8
   Init__7CCloudsFv+0x24: 0x00667518
   Init__7CCloudsFv+0x30: 0x005FFCD8
@@ -38,10 +42,17 @@ constants:
   Init__7CCloudsFv+0x50: 0x00667528
   Init__7CCloudsFv+0x54: 0x005FFCE8
   Init__7CCloudsFv+0x58: 0x005FFCF8
+  LowCloudsX: 0x005FFBB0
+  LowCloudsY: 0x005FFBE0
+  LowCloudsZ: 0x005FFC10
   RandomArray: 0x005FFD10
   RenderBottomFromHeight__7CCloudsFv+0x234: 0x0066C0E0
   RenderBottomFromHeight__7CCloudsFv+0xb1c: 0x005FFE50
   RenderBottomFromHeight__7CCloudsFv+0xb20: 0x005FFED0
+  Render__7CCloudsFv+0x1610: 0x00667530
+  StarCoorsX: 0x005FFC40
+  StarCoorsY: 0x005FFC70
+  StarSizes: 0x005FFCA0
   VolumetricCloudsRender__7CCloudsFv+0xfc: 0x0066C0E4
   VolumetricCloudsRender__7CCloudsFv+0x144: 0x0066C0E8
   VolumetricCloudsRender__7CCloudsFv+0x228: 0x0066C0EC

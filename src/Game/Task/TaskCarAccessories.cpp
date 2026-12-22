@@ -496,18 +496,11 @@ bool CTaskSimpleCarAlign::SetPedPosition(CPed *pPed)
     return true;
 }
 
-// Near-miss (98.7%): the game multiplies the right vector's components by alpha (vCar.x * alpha, as if
-// operator*(const CVector &, float) were v.x * f) and does x before y; Vector.h's f * v gives alpha * vCar.y first.
-// Changing that operator gives the operand order but still schedules y first, and it isn't the game's (Vector.h: its
-// copy jumps to f * v; changed, Collision.cpp loses its matched copy of f * v). The product in a local (`CVector vTemp =
-// vCar * alpha;`, 6 differ), member-wise (`CVector(vCar.x * alpha, ...)`) or `vCar *= alpha` don't give it either. The products are computed ahead of the
-// third GetForward, where the first `vCar * alpha` (a temporary, built z, y, x) is, and numbered from the second
-// occurrences (x, y: x is numbered last and gets $f20, as in the game); the game's x first needs a first occurrence
-// built x, y (CONTRIBUTING.md, common subexpressions). A member-wise CVector (FromMultiply) gives the order but numbers
-// the products at its declaration (8 differ: x f22, y f20, the third GetForward's cos f21, where the game has x f20,
-// y f21, cos f22; all three first-sweep values, so it needs x numbered after y). Android's form (libGTASA's DWARF:
-// APrime at 735, `APrime *= alpha` 737, B and vForward by FromSubtract, 739 and 741) copies vCar into APrime through
-// memory here (ld/sd, 46 differ), which the game doesn't, so the PS2's text isn't Android's there
+// libGTASA's DWARF lines give the original's statements: APrime declared (735), assigned vCar (736) and scaled
+// (737), B (738) and vForward (740) each declared and then set by FromSubtract (739, 741). Android declares APrime with
+// vCar as its initialiser, which copies vCar through memory here (ld/sd, 46 differ); assigned on a line of its own the
+// copy goes, and the products come out x first (vCar.x * alpha in $f20, matched 2026-12-22), where `vCar * alpha`
+// written at both uses computed y first
 void CTaskSimpleCarAlign::FixHeading(CPed *pPed)
 {
     if (m_pTargetVehicle && m_pTargetVehicle->GetBaseVehicleType() == VEHICLE_TYPE_CAR)
@@ -524,8 +517,13 @@ void CTaskSimpleCarAlign::FixHeading(CPed *pPed)
             // PC calls GetForward for vPed and drops the result, then calls it again for alpha (Android dots vPed)
             CVector vPed = pPed->GetForward();
             const float alpha = DotProduct(pPed->GetForward(), vCar);
-            CVector B = pPed->GetForward() - vCar * alpha;
-            CVector vForward = B - vCar * alpha;
+            CVector APrime;
+            APrime = vCar;
+            APrime *= alpha;
+            CVector B;
+            B.FromSubtract(pPed->GetForward(), APrime);
+            CVector vForward;
+            vForward.FromSubtract(B, APrime);
             float fDesiredHeading = CGeneral::GetRadianAngleBetweenPoints(vForward.x, vForward.y, 0.0f, 0.0f);
             fDesiredHeading = CGeneral::LimitRadianAngle(fDesiredHeading);
             pPed->SetDesiredHeading(fDesiredHeading);

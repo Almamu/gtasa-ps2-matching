@@ -559,10 +559,11 @@ bool8 CPlantMgr::_ProcessEntryCollisionDataSections(CPlantColEntEntry *pEntry, c
     return true;
 }
 
-// Not matched (129 of 140 instructions): the PS2 keeps the first triangle pointer in $s0 and the index's offset in $s1
-// (0x0048A6D8), this gives them the other way round; tried so far: one pointer variable for both reads, the pointer
-// or the index declared first, no inner block, no pEntity, the skip test wrapping the rest, the first pointer re-read
-// from the array at each use
+// Each triangle pointer is tested in the array and then read into a block's local, as libGTASA's DWARF has it: both
+// pLocTri scopes start after the null test's branch (+0x40 and +0x80), whose load carries the line before the
+// declaration (996 and 1019 against 998 and 1025). The second read is then the IR optimiser's common subexpression,
+// numbered after the strength-reduced offset, so the first pointer takes $s0 and the offset $s1 (0x0048A6D8, matched
+// 2026-12-22); a local tested itself gives them the other way round
 void CPlantMgr::_ProcessEntryCollisionDataSections_RemoveLocTris(CPlantColEntEntry *pEntry, const CVector &camPos,
                                                                  int32 iTriProcessSkipMask, int32 colStartIndex,
                                                                  int32 colEndIndex)
@@ -572,9 +573,10 @@ void CPlantMgr::_ProcessEntryCollisionDataSections_RemoveLocTris(CPlantColEntEnt
 
     for (int32 i = colStartIndex; i <= colEndIndex; i++)
     {
+        if (pEntry->m_LocTriArray[i])
         {
             CPlantLocTri *pLocTri = pEntry->m_LocTriArray[i];
-            if (pLocTri && pLocTri->m_createsObjects && !pLocTri->m_createdObjects)
+            if (pLocTri->m_createsObjects && !pLocTri->m_createdObjects)
             {
                 if (g_procObjMan.ProcessTriangleAdded(pLocTri))
                     pLocTri->m_createdObjects = true;
@@ -585,9 +587,9 @@ void CPlantMgr::_ProcessEntryCollisionDataSections_RemoveLocTris(CPlantColEntEnt
         if (iTriProcessSkipMask != (i & PLANTMGR_TRI_SKIP_MASK))
             continue;
 
-        CPlantLocTri *pLocTri = pEntry->m_LocTriArray[i];
-        if (pLocTri)
+        if (pEntry->m_LocTriArray[i])
         {
+            CPlantLocTri *pLocTri = pEntry->m_LocTriArray[i];
             // The PS2 measures the ranges in 2D, within 80 units (0x0048A760)
             const CVector2D colDistV1 = camPos - pLocTri->m_V1;
             const CVector2D colDistV2 = camPos - pLocTri->m_V2;
