@@ -888,8 +888,16 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
  * the pre-test and copies it to $s6 in the preheader (0x0038F6A4), two pseudos where this has one (a copy of the
  * pre-test's sum gives the old tie; the sum assigned in the for's init, an unsigned variable or the sum built in two
  * statements give the same code; the opaque loop's bound as numClusters too, or tested on both, change more). The
- * copy comes after sizeOnVU | 0x01000100's ior in sched1's input, so if it freed no register, or a second two-insn
- * constant took the slot, it would issue after the ior, live as long (96 insns) and win the tie by pseudo number. The
+ * copy comes after sizeOnVU | 0x01000100's ior in sched1's input, but it issues at t=2, ahead of it: its source dies
+ * there (weight 0, a set less a death), where the hoisted constants weigh 1 and the ior (also 0) waits for the
+ * constant's ori until t=3. So the bound lives one insn longer (97 against 96) and the ior's value takes $s6. Issued
+ * after the ior it would live as long and win the tie by pseudo number. That needs the copy's source to live on (the
+ * game overwrites $v1 at 0x0038F6B8), another priority-2 chain at t=1 or t=2 (each constant the game rematerialises
+ * in the loop is a single insn, 0x0038F6D0-0x0038F7D0, and a constant set in a variable before the loop goes into the
+ * pre-test's block, not the preheader) or one more ref for the bound (refs 7; the game reads $s6 only in the exit
+ * test, 0x0038F83C). A guard in the test (`j < numClusters && j < CL_MAXCL + 2`) gives 45 lines, numClusters in the
+ * body and as the opaque loop's bound 78, numClusters set with the sum kept in the test 25, and
+ * `numClusters = CL_MAXCL + fastMorphing` from a block-local fastMorphing or built with += the same 8. The
  * opaque loop reads its attrib through clinfo + j, which adds the index first (0x0038F864: clinfo[j] gave the base
  * first). */
 RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
