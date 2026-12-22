@@ -3,6 +3,7 @@ flags: -O4,p -pragma 'cpp_extensions on'
 matched:
 - CCTV__12CPostEffectsFv
 - ColourFilter__12CPostEffectsF6RwRGBA6RwRGBA
+- D_0086A240
 - DarknessFilter__12CPostEffectsFi
 - DrawQuadSetDefaultUVs__12CPostEffectsFv
 - DrawQuad__12CPostEffectsFffffUcUcUcUcP8RwRaster
@@ -72,6 +73,8 @@ matched:
 - m_NightVisionGrainStrength__12CPostEffects
 - m_NightVisionMainCol__12CPostEffects
 - m_RadiosityFilterPasses__12CPostEffects
+- m_RadiosityFilterUCorrection__12CPostEffects
+- m_RadiosityFilterVCorrection__12CPostEffects
 - m_RadiosityIntensityLimit__12CPostEffects
 - m_RadiosityIntensity__12CPostEffects
 - m_RadiosityPixelsX__12CPostEffects
@@ -90,6 +93,9 @@ matched:
 - m_bInfraredVision__12CPostEffects
 - m_bNightVision__12CPostEffects
 - m_bRadiosityBypassTimeCycleIntensityLimit__12CPostEffects
+- m_bRadiosityDebug__12CPostEffects
+- m_bRadiosityLinearFilter__12CPostEffects
+- m_bRadiosityStripCopyMode__12CPostEffects
 - m_bRadiosity__12CPostEffects
 - m_bRainEnable__12CPostEffects
 - m_bSavePhotoFromScript__12CPostEffects

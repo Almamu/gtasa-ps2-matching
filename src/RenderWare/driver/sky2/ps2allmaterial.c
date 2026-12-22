@@ -5,6 +5,9 @@
 #include "../../src/pipe/p2/p2nodetypes.h"
 #include "../../src/pipe/p2/baim3d.h"
 
+/* The file's RCS id, which the exe holds with these bytes */
+static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/world/pipe/p2/sky2/ps2allmat.c#1 $";
+
 /* RenderWare's PS2All pipeline data (nodePS2All.h), handed to every PS2All and PS2AllMat callback. */
 typedef struct RxPS2AllPipeData
 {
@@ -97,7 +100,20 @@ typedef struct SkyMaterialNodeData
     RwUInt32 unknown328; /* set to 0x34F9 by the node's pipelineNodeInit (0x00395C54) */
 } SkyMaterialNodeData;
 
-extern RxNodeDefinition D_006013C0;
+RwBool SkyMaterialNodeBody(RxPipelineNode *node, const RxPipelineNodeParam *params);
+RwBool SkyMaterialPipelineNodeInit(RxPipelineNode *self);
+
+static RwChar _PS2AllMat_csl[] = "PS2AllMat.csl";
+
+/* The node definition (RenderWare's static nodePS2AllMatCSL; the game's symbol kept) */
+RxNodeDefinition D_006013C0 = {
+    _PS2AllMat_csl,
+    { SkyMaterialNodeBody, NULL, NULL, SkyMaterialPipelineNodeInit, NULL, NULL, NULL },
+    { 0, NULL, NULL, 0, NULL },
+    sizeof(SkyMaterialNodeData),
+    rxNODEDEFCONST,
+    0
+};
 extern const SkyVifProgram D_00600EC0[32];
 
 RxNodeDefinition *func_00395758(void)
@@ -740,6 +756,38 @@ RxPipelineNode *func_003954D8(RxPipelineNode *node, RxClusterDefinition *cluster
 
     return node;
 }
+
+/* The PS2 clusters (RenderWare's RxClPS2DMASessionRecord, RxClPS2Mesh, RxClPS2xyz ... RxClPS2user4: the game's
+ * symbols kept) */
+static RwChar _PS2DMAChain_csl[] = "PS2DMAChain.csl";
+static RwChar _PS2LightsBlock_csl[] = "PS2LightsBlock.csl";
+static RwChar _PS2DMASessionRecord_csl[] = "PS2DMASessionRecord.csl";
+static RwChar _PS2Mesh_csl[] = "PS2Mesh.csl";
+static RwChar _PS2xyz_csl[] = "PS2xyz.csl";
+static RwChar _PS2xyzw_csl[] = "PS2xyzw.csl";
+static RwChar _PS2uv_csl[] = "PS2uv.csl";
+static RwChar _PS2uv2_csl[] = "PS2uv2.csl";
+static RwChar _PS2rgba_csl[] = "PS2rgba.csl";
+static RwChar _PS2normal_csl[] = "PS2normal.csl";
+static RwChar _PS2user1_csl[] = "PS2user1.csl";
+static RwChar _PS2user2_csl[] = "PS2user2.csl";
+static RwChar _PS2user3_csl[] = "PS2user3.csl";
+static RwChar _PS2user4_csl[] = "PS2user4.csl";
+
+RxClusterDefinition D_006014F0 = {_PS2DMAChain_csl, 0, 0, NULL};
+RxClusterDefinition D_00601500 = {_PS2LightsBlock_csl, 0, 0, NULL};
+RxClusterDefinition D_00601510 = {_PS2DMASessionRecord_csl, 0, 0, "PS2"};
+RxClusterDefinition D_00601520 = {_PS2Mesh_csl, 0, 0, "PS2"};
+RxClusterDefinition D_00601530 = {_PS2xyz_csl, 0, CL_V3_32 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition D_00601540 = {_PS2xyzw_csl, 0, CL_V4_32 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition D_00601550 = {_PS2uv_csl, 0, CL_V2_32 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition D_00601560 = {_PS2uv2_csl, 0, CL_V4_32 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition D_00601570 = {_PS2rgba_csl, 0, CL_V4_8 | CL_USN | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition D_00601580 = {_PS2normal_csl, 0, CL_V4_8 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition D_00601590 = {_PS2user1_csl, 0, CL_V4_32 | CL_ATTRIB_READ | CL_ATTRIB_WRITE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition D_006015A0 = {_PS2user2_csl, 0, CL_V4_32 | CL_ATTRIB_READ | CL_ATTRIB_WRITE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition D_006015B0 = {_PS2user3_csl, 0, CL_V4_32 | CL_ATTRIB_READ | CL_ATTRIB_WRITE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition D_006015C0 = {_PS2user4_csl, 0, CL_V4_32 | CL_ATTRIB_READ | CL_ATTRIB_WRITE | CL_ATTRIB_REQUIRED, "PS2"};
 
 /* Name inferred from the strip and list batch sizes used during instancing (0x003939D4 and 0x003950B4). */
 RwInt32 SkyMaterialGetVerticesPerBatch(const RxPipelineNode *node, RwUInt32 flags)
@@ -1476,8 +1524,9 @@ typedef struct SkyIm3DGlobals
     RwUInt8 primTypeToMeshFlags[rwPRIMTYPEPOINTLIST + 1];
 } SkyIm3DGlobals;
 
-extern SkyIm3DMeshHeader D_00601370;
-extern RpMaterial D_00601390;
+/* The mesh header Im3D renders from (one mesh) and its material (names unknown) */
+SkyIm3DMeshHeader D_00601370 = {{0, 1, 0, 0, 0}, {NULL, 0, NULL}};
+RpMaterial D_00601390 = {NULL, {255, 255, 255, 254}, NULL, {1.0f, 1.0f, 1.0f}, 1, 0};
 extern RwMeshCache D_00667BE8;
 extern RwInt32 D_0066C3C0;
 

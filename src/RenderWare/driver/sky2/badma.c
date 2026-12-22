@@ -10,62 +10,62 @@ enum { dmaBufferAlignment = 128 };
 typedef void (*rwDMAYieldCallback)(RwBool blocked, RwUInt32 freeSpace);
 
 extern void _rwDMAUnhook(void);
-extern RwUInt128 *rwDMAVIFGate;
-extern rwDMAYieldCallback rwDMAHYieldFunc;
-extern RwUInt8 rwDMAMinVsyncCnt;
-extern RwUInt16 rwDMAPURefSize;
-extern RwUInt128 *rwDMAbuf;
-extern RwUInt32 rwDMAbufSize;
+RwUInt128 *rwDMAVIFGate = NULL;
+rwDMAYieldCallback rwDMAHYieldFunc = NULL;
+RwUInt8 rwDMAMinVsyncCnt = 0;
+RwUInt16 rwDMAPURefSize = 1024;
+RwUInt128 *rwDMAbuf = NULL;
+RwUInt32 rwDMAbufSize = 0;
 
 extern RwUInt8 rwDMAOwnVSYNC;
 extern RwUInt8 rwDMAOwnVIF1;
 extern RwUInt8 rwDMAOwnGIF;
-extern RwInt32 rwVSYNCHandlerHid;
-extern RwInt32 rwDMAHandlerVIF1Hid;
-extern RwInt32 rwDMAHandlerGIFHid;
+RwInt32 rwVSYNCHandlerHid = -1;
+RwInt32 rwDMAHandlerVIF1Hid = -1;
+RwInt32 rwDMAHandlerGIFHid = -1;
 
-extern RwUInt8 rwDMAWaited;
-extern volatile RwUInt8 rwDMADispatching;
+RwUInt8 rwDMAWaited;
+volatile RwUInt8 rwDMADispatching;
 extern volatile RwUInt8 _rwDMAFlipPending;
-extern RwUInt32 *rwDMADispatchPtr;
-extern RwUInt32 *rwDMADispatchEnd;
-extern RwUInt8 rwDMACurrentBuf;
-extern RwUInt32 *rwDMADmaBufs[2];
-extern RwUInt32 *rwDMABufCtrlPtr;
+RwUInt32 *rwDMADispatchPtr;
+RwUInt32 *rwDMADispatchEnd;
+RwUInt8 rwDMACurrentBuf;
+RwUInt32 *rwDMADmaBufs[2];
+RwUInt32 *rwDMABufCtrlPtr;
 
 /* The open packet: its write position in the scratchpad (0x0066C270), the qword its GIF tag goes in (0x0066C274), the
  * last DMA tag written (0x0066C278), the scratchpad half being filled (0x0066C28C) and where in main memory it's
  * copied to (0x0066C290). */
-extern RwUInt128 *D_0066C270;
-extern RwUInt128 *D_0066C274;
-extern RwUInt128 *D_0066C278;
-extern volatile RwUInt8 D_0066C27E;
-extern RwUInt128 *D_0066C28C;
-extern RwUInt128 *D_0066C290;
+RwUInt128 *D_0066C270;
+RwUInt128 *D_0066C274;
+RwUInt128 *D_0066C278;
+volatile RwUInt8 D_0066C27E;
+RwUInt128 *D_0066C28C;
+RwUInt128 *D_0066C290;
 /* The control entry of the last packet closed, written once its copy out of the scratchpad is waited for. */
-extern RwUInt128 *D_0066C294;
-extern RwUInt128 *D_0066C298;
-extern RwUInt32 D_0066C29C;
-extern RwUInt32 *D_0066C2A0;
+RwUInt128 *D_0066C294;
+RwUInt128 *D_0066C298;
+RwUInt32 D_0066C29C;
+RwUInt32 *D_0066C2A0;
 /* The current buffer: its size (0x0066C2B0), the bottom and top of the space left in it (0x0066C2C4 and 0x0066C2C0)
  * and the end of the current block of control entries (0x0066C2C8). */
-extern RwUInt32 D_0066C2B0;
-extern RwUInt32 D_0066C2B8;
-extern RwUInt32 D_0066C2BC;
-extern RwUInt32 D_0066C2C0;
+RwUInt32 D_0066C2B0;
+RwUInt32 D_0066C2B8;
+RwUInt32 D_0066C2BC;
+RwUInt32 D_0066C2C0;
 /* Byte cursor; queued integer commands do not alias its update (0x0034E0D0-0x0034E0DC). */
-extern RwUInt8 *D_0066C2C4;
-extern RwUInt32 *D_0066C2C8;
+RwUInt8 *D_0066C2C4;
+RwUInt32 *D_0066C2C8;
 /* The open packet's start, GIF part, VIF direct tag and type (0x1101 VIF, 0x102 GIF, the top bit a DIRECT open). */
-extern RwUInt128 *D_0066C2D0;
-extern RwUInt128 *D_0066C2D4;
-extern RwUInt32 D_0066C2D8;
-extern RwUInt32 D_0066C2DC;
-extern RwUInt8 D_0066C2F1;
-extern RwUInt8 D_0066C27C;
+RwUInt128 *D_0066C2D0;
+RwUInt128 *D_0066C2D4;
+RwUInt32 D_0066C2D8;
+RwUInt32 D_0066C2DC;
+RwUInt8 D_0066C2F1;
+RwUInt8 D_0066C27C;
 /* The field the flip showed: written by the VSYNC handler, so volatile (the handler's odd-field arm keeps its store
  * out of the branch's delay slot, 0x0034D7F0) */
-extern volatile RwUInt8 D_0066C27D;
+volatile RwUInt8 D_0066C27D;
 /* The double buffer a flip shows, with the display registers and DMA chains for each frame and field (skygraphics.cpp's
  * D_008299A0; member names its) */
 typedef struct SkyDisplayRegisters
@@ -83,20 +83,25 @@ typedef struct SkyFlipData
     RwUInt32 *galleryPackets[4];
 } SkyFlipData;
 
+/* the double buffer the flips show (name unknown) */
+SkyFlipData D_008299A0;
+
 /* An XYOFFSET register's OFY word */
 #define SKYXYOFFSETY(_reg) (((RwUInt32 *)&(_reg))[1])
 
 /* The flip's frame (0x0066C280) and the buffers it shows (0x0066C2E4), set by the flip's control entry. */
 extern RwUInt8 D_0066C280;
-extern SkyFlipData *D_0066C2E4;
-extern void **D_0066C2F4;
-extern RwUInt16 D_0066C2F8;
-extern RwUInt16 D_0066C2FA;
+SkyFlipData *D_0066C2E4;
+void **D_0066C2F4;
+RwUInt16 D_0066C2F8;
+RwUInt16 D_0066C2FA;
 extern RwUInt32 D_0066C2FC;
-extern RwUInt128 D_00829D70;
-extern RwUInt128 D_00829D80;
-extern RwUInt128 D_00829D90;
-extern RwUInt128 D_00829DA0;
+/* the DMA tags a closed packet is chained with, built when the DMA opens: the calls into the VIF gate and the tags
+ * after them (names unknown) */
+RwUInt128 D_00829D70;
+RwUInt128 D_00829D80;
+RwUInt128 D_00829D90;
+RwUInt128 D_00829DA0;
 
 extern RwInt32 rwDMAHandler(RwInt32);
 extern RwInt32 func_0034D688(RwInt32);

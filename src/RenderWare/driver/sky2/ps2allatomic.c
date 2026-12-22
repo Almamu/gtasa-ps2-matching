@@ -2,6 +2,9 @@
 #include "../../src/pipe/p2/p2nodetypes.h"
 #include <eetypes.h>
 
+/* The file's RCS id, which the exe holds with these bytes */
+static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/world/pipe/p2/sky2/ps2allatomic.c#1 $";
+
 #define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
 
 struct rwPS2AllPipeData;
@@ -69,10 +72,20 @@ RwBool func_00391A20(RxPipelineNode *self)
     return TRUE;
 }
 
-/* The node definition (RenderWare's static nodePS2AllCSL, named "PS2All.csl"), with the node body at 0x00391208 and
- * func_00391A20 as its pipelineNodeInit, stays in the asm until both match: a static definition here has to bring
- * them along. */
-extern RxNodeDefinition D_00601330;
+/* The node definition (RenderWare's static nodePS2AllCSL; the game's symbol kept): the node body at 0x00391208 and
+ * func_00391A20 as its pipelineNodeInit */
+RwBool func_00391208(RxPipelineNode *self, const RxPipelineNodeParam *params);
+
+static RwChar _PS2All_csl[] = "PS2All.csl";
+
+RxNodeDefinition D_00601330 = {
+    _PS2All_csl,
+    { func_00391208, NULL, NULL, func_00391A20, NULL, NULL, NULL },
+    { 0, NULL, NULL, 0, NULL },
+    sizeof(SkyAtomicNodeData),
+    rxNODEDEFCONST,
+    0
+};
 
 RxNodeDefinition *RxNodeDefinitionGetPS2Atomic(void)
 {
@@ -892,7 +905,8 @@ typedef struct SkyMatNodeData
     SkyMeshCallback postMesh;
 } SkyMatNodeData;
 
-extern RwUInt128 D_0082AA40[];
+/* the lights' upload packet: its VIF tag and up to 128 qwords of lights (name unknown) */
+RwUInt128 D_0082AA40[129];
 extern RwRGBA D_00667BD8[];
 extern RwInt32 D_0066C370;
 extern RwModuleInfo resourcesModule;
@@ -1251,7 +1265,7 @@ typedef struct SkyAtomicIndexTable
     RwUInt8 fanNext, fanFirst, fanA[3], fanB[3], fanStep[3];
 } SkyAtomicIndexTable;
 
-extern const SkyAtomicIndexTable D_0064F990;
+const SkyAtomicIndexTable D_0064F990 = {0, 0, 0, {0xFF}, {0}, {1}, 9, 1, {0xFF, 0xFF, 0xFF}, {0xFF, 0, 0}, {0, 1, 0}};
 
 /* A cluster's attributes in the node's private data. Name invented. */
 #define SkyAtomicClusterAttrib(_p2apd, _cluster) (((const SkyMatPvtData *)(_p2apd)->matPvtData)->clinfo[_cluster].attrib)

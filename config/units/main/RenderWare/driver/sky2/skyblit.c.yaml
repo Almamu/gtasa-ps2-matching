@@ -1,19 +1,25 @@
 src: src/RenderWare/driver/sky2/skyblit.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables
+flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables -fno-common
 matched:
+- D_0066C358
 - _rwSkyRasterClear
 - _rwSkyRasterClearRect
 - _rwSkyRasterFinaliseStart
 - _rwSkyRasterInitiateStop
 - _rwSkyRasterRenderFast
 - _rwSkyRasterSetContext
+- blitRaster
+- destClipRect
 - func_0035B830
 - func_0035BA88
 - func_0035BC00
+- rasterNum
 - scaledSpriteClip
 - skyBlitRasterSetTexRegs
+- skyCurRas
 - unScaledSpriteClip
 constants:
   _rwSkyRasterRenderFast+0x330: 0x0064F140
+  rcsid: 0x0064EF10
   skyBlitRasterSetTexRegs+0x1c8: 0x0064EF60

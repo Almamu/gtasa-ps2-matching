@@ -221,10 +221,10 @@ struct SkyFrameBufferCacheEntry
     RwUInt32 unused;
 };
 
-extern SkyFrameBufferCacheEntry D_0082A408;
-extern SkyFrameBufferCacheEntry D_0082A418;
-extern SkyFrameBufferCacheEntry D_0082A428;
-extern SkyFrameBufferCacheEntry D_0082A438;
+SkyFrameBufferCacheEntry D_0082A408;
+SkyFrameBufferCacheEntry D_0082A418;
+SkyFrameBufferCacheEntry D_0082A428;
+SkyFrameBufferCacheEntry D_0082A438;
 
 /* Points a frame buffer raster's TEX0 (TBP0, and CBP: its CLUT follows the pixels) at a buffer and makes the raster
    that buffer's owner, taking it from the buffer it owned before. A block, not a MACRO_START/MACRO_STOP do-while: that

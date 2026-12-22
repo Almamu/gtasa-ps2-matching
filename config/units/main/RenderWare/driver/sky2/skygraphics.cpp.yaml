@@ -2,6 +2,10 @@ src: src/RenderWare/driver/sky2/skygraphics.cpp
 compiler: ee-gcc2.95.3-136
 flags: -O3 -fstrict-aliasing
 matched:
+- D_0082A408
+- D_0082A418
+- D_0082A428
+- D_0082A438
 - DestroyGalleryRasters__Fv
 - ResumeGameGraphics__Fv
 - SkyCreateDBRaster

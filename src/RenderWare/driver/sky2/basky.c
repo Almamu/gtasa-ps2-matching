@@ -1,4 +1,4 @@
-/* The Sky driver's device (basky.c: its RCS id is in .rodata at 0x0064E510). */
+/* The Sky driver's device (basky.c) */
 #include <rwcore.h>
 #include <eetypes.h>
 #include <eeregs.h>
@@ -8,23 +8,27 @@
 #define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
 #define ADD_TO_PKT(_q) MACRO_START { *D_0066C270++ = (_q); } MACRO_STOP
 
+/* The file's RCS id, which the exe holds with these bytes */
+static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/driver/sky2/basky.c#2 $";
+
 extern RwUInt128 *D_0066C270;
 extern RwBool func_0034E968(RwUInt32 flags, RwUInt32 count);
-extern RwBool skyRenderTimeInProgress;
-extern RwMatrix D_0082A2C0;
-extern RwUInt32 D_0066C320;
+RwBool skyRenderTimeInProgress = FALSE;
+RwMatrix D_0082A2C0;
+RwUInt32 D_0066C320;
 extern void func_0035A420(RwRaster *raster);
 extern RwBool SkyCreateFrameBufferRasters(void);
-extern RwInt32 D_00667A74;
-extern u_long D_00667A50;
-extern RwInt32 D_0066C31C;
-extern RwInt32 D_00667A70;
+/* the destination and source blends (D_00600D08's row and column) */
+RwInt32 D_00667A74 = 3;
+u_long D_00667A50 = 0;
+RwInt32 D_0066C31C;
+RwInt32 D_00667A70 = 2;
 extern const RwInt32 D_00600D58[]; /* read with %hi/%lo (0x00357CC8): not small data */
-extern u_long skyPrim_State;
-extern u_long skyClamp_1;
-extern RwBool D_0066C318;
-extern RwBool skyAlphaTex;
-extern RwRaster *D_0066C310;
+u_long skyPrim_State = 8;
+u_long skyClamp_1 = 0;
+RwBool D_0066C318;
+RwBool skyAlphaTex;
+RwRaster *D_0066C310;
 extern RwBool SkyRenderStateSet(RwRenderState state, void *value);
 extern void _rwSkyOverloadPipelines(void);
 extern void _rwSkyUnOverloadPipelines(void);
@@ -49,8 +53,8 @@ enum SkyRenderState
     skyRENDERSTATEMIPMAPLEVELS
 };
 
-extern RwBool D_0066C330;
-extern RwUInt32 D_0066C334;
+RwBool D_0066C330;
+RwUInt32 D_0066C334;
 extern RwBool D_0066C360;
 extern RwReal D_0066C364;
 /* The GS ALPHA_1 and TEST_1 shadows (the game's pipelines read them too) and the mipmap level count */
@@ -168,9 +172,18 @@ RwBool SetSkyRenderState(RwInt32 state, void *value)
     return TRUE;
 }
 
-extern u_long D_00667A20; /* the GS ZBUF_1 shadow */
-extern u_long D_00667A40; /* and FOGCOL's */
-extern const RwInt32 D_00600D08[6][6]; /* ALPHA_1 for each destination and source blend, -1 where the GS can't */
+u_long D_00667A20 = 0; /* the GS ZBUF_1 shadow */
+u_long D_00667A40 = 0; /* and FOGCOL's */
+/* ALPHA_1 for each destination and source blend (zero, one, source alpha, its inverse, destination alpha, its
+ * inverse), -1 where the GS can't; name unknown */
+RwInt32 D_00600D08[6][6] = {
+    {0x8A, 0x0A, 0x88, 0x02, 0x98, 0x12},
+    {0x4A, 0x68, 0x48, -1, 0x58, -1},
+    {0x89, 0x09, -1, 0x01, -1, -1},
+    {0x46, -1, 0x44, -1, -1, -1},
+    {0x99, 0x19, -1, -1, -1, 0x11},
+    {0x56, -1, -1, -1, 0x54, -1},
+};
 /* A fog table's DMA packet: its tag, the unpacks' mask, and the VU1 code's 96 fog values, even ones in one unpack and
  * odd ones in the other. Type and member names invented */
 typedef struct SkyFogPacket
@@ -183,11 +196,11 @@ typedef struct SkyFogPacket
     RwUInt16 odd[48];
 } SkyFogPacket;
 
-extern SkyFogPacket *D_0066C324; /* the fog table in use */
-extern SkyFogPacket D_0082A450; /* linear */
-extern SkyFogPacket D_0082A530; /* exponential */
-extern SkyFogPacket D_0082A610; /* exponential squared */
-extern SkyFogPacket D_0082A6F0; /* no fog */
+SkyFogPacket *D_0066C324; /* the fog table in use */
+SkyFogPacket D_0082A450; /* linear */
+SkyFogPacket D_0082A530; /* exponential */
+SkyFogPacket D_0082A610; /* exponential squared */
+SkyFogPacket D_0082A6F0; /* no fog */
 
 extern RwUInt8 D_00667AC0; /* the VU1 code's flags: 1 fog, 0x20 back face culling */
 extern void func_003695B0(RwRaster *raster);
@@ -828,7 +841,7 @@ extern RwError *func_003332A0(RwError *error); /* RwErrorSet */
     }                                                                                                                  \
     MACRO_STOP
 
-extern RwInt32 skyRasterExt;
+RwInt32 skyRasterExt;
 extern void RpSkyTexCacheReleaseRaster(RwRaster *raster);
 extern RwBool SetRasterCacheLock__FP8RwRasteri(RwRaster *raster, RwBool lock); /* texturecache.cpp's C++ name */
 extern void func_0034DD70(void);
@@ -865,10 +878,10 @@ struct SkyRasterExt
 
 #define RASTEREXTFROMRASTER(raster) ((SkyRasterExt *)(((RwUInt8 *)(raster)) + skyRasterExt))
 
-extern long D_00667A28; /* the GS FRAME_1 register shadow (skyblit.c) */
+long D_00667A28 = 0; /* the GS FRAME_1 register shadow (skyblit.c) */
 
 extern void _rwDMAWaitQueue(void);
-extern RwInt32 D_00667A7C;
+RwInt32 D_00667A7C = 0;
 /* What follows the double buffer (0x003596DC, 0x0035975C; names invented): the display registers the second
  * field shows, the display environments as the start left them, and a copy of the first. A member, not a cast on
  * raw bytes: the device start addresses it from D_008299A0's base like the rest (0x003595B8). */
@@ -897,7 +910,7 @@ typedef struct SkyDisplayBuffers
 } SkyDisplayBuffers;
 
 extern SkyDisplayBuffers D_008299A0;
-extern u_long D_00667A38; /* XYOFFSET_1 */
+u_long D_00667A38 = 0; /* XYOFFSET_1 */
 /* the DMA's interlace state: whether the field matters, and its parity bits (skyblit.c's) */
 extern RwUInt8 D_0066C27C;
 extern RwUInt8 D_0066C27D;
@@ -930,14 +943,14 @@ struct SkyCameraExt
     RwFrustumPlane frustumPlanes[6];
 };
 
-extern RwInt32 D_0066C30C; /* the camera plugin's offset */
-extern const RwVideoMode *D_006679F8;
-extern RwBool skyTexCacheRestoreRequired;
+RwInt32 D_0066C30C; /* the camera plugin's offset */
+const RwVideoMode *D_006679F8 = NULL;
+RwBool skyTexCacheRestoreRequired = FALSE;
 extern void func_00369368(void);
 extern void func_003666D0(RwCamera *camera);
 extern RwReal D_00663240; /* the guard band's half size */
-extern u_long D_00667A80; /* the display's XYOFFSET x and y */
-extern u_long D_00667A88;
+u_long D_00667A80 = 0; /* the display's XYOFFSET x and y */
+u_long D_00667A88 = 0;
 extern RwReal _rwV3dNormalize(RwV3d *out, const RwV3d *in);
 
 #define E_RW_INVRASTERSIZE 0x80000010 /* name guessed */
@@ -1360,10 +1373,10 @@ typedef struct SkyDisplayMode
     RwUInt8 sharedDisplay; /* the display buffers are in the frame buffers' memory (name invented) */
 } SkyDisplayMode;
 
-extern SkyDisplayMode D_0082A3D0;
+SkyDisplayMode D_0082A3D0;
 extern const RwVideoMode *D_006679F8;
-extern RwInt32 D_0066C32C; /* the camera rasters' default format */
-extern RwInt32 D_00667A94; /* the Z buffer's depth (skydisplay.cpp) */
+RwInt32 D_0066C32C; /* the camera rasters' default format */
+RwInt32 D_00667A94 = 16; /* the Z buffer's depth (skydisplay.cpp) */
 
 #define E_RW_INVRASTERDEPTH 0x8000000C
 #define E_RW_INVRASTERFORMAT 0x8000000D
@@ -2031,16 +2044,20 @@ static RwInt32 SkyFindMSB(RwUInt32 value)
 
 /* The GS's block numbers within a page, by 256-word step, for each upload format (the PSMCT32/24, PSMCT16, PSMCT16S,
  * PSMT8 and PSMT4 arrangements) and the page size for each raster depth. Names invented */
-extern const RwUInt32 D_0064EA60[8];
-extern const RwUInt32 D_0064EA80[8];
-extern const RwUInt32 D_0064EAA0[8];
-extern const RwUInt32 D_0064EAC0[8];
-extern const RwUInt32 D_0064EAE0[8];
-extern const RwUInt32 D_0064E960[32]; /* page width */
-extern const RwUInt32 D_0064E9E0[32]; /* page height */
-extern RwUInt32 D_00667A90; /* the mipmap K and L (skydevice.cpp) */
-extern RwInt32 D_00667A08; /* set while creating the raster of a version 0 or 1 stream (skynativetexture.c) */
-extern RwBool8 D_00667A04; /* camera rasters may be larger than the display (skygraphics.cpp) */
+/* the block offsets of a mipmap level in its page, by the block it starts in (names unknown) */
+const RwUInt32 D_0064EA60[8] = {0, 2, 2, 8, 8, 10, 10, 32};
+const RwUInt32 D_0064EA80[8] = {0, 1, 4, 5, 16, 17, 20, 21};
+const RwUInt32 D_0064EAA0[8] = {0, 1, 8, 9, 4, 5, 12, 13};
+const RwUInt32 D_0064EAC0[8] = {0, 2, 2, 8, 8, 10, 10, 32};
+const RwUInt32 D_0064EAE0[8] = {0, 1, 4, 5, 16, 17, 20, 21};
+/* a GS page's width and height in pixels, by depth less one (names unknown) */
+const RwUInt32 D_0064E960[32] = {128, 128, 128, 128, 128, 128, 128, 128, 64, 64, 64, 64, 64, 64, 64, 64,
+                                 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64};
+const RwUInt32 D_0064E9E0[32] = {128, 128, 128, 128, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64,
+                                 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32};
+RwUInt32 D_00667A90 = 0xFC0; /* the mipmap K and L (skydevice.cpp) */
+RwInt32 D_00667A08 = 0; /* set while creating the raster of a version 0 or 1 stream (skynativetexture.c) */
+RwBool8 D_00667A04 = FALSE; /* camera rasters may be larger than the display (skygraphics.cpp) */
 extern void func_00366E28(RwRaster *raster);
 
 #define E_RW_NOMEM 0x80000013
@@ -3090,7 +3107,7 @@ RwBool _rwSkyRasterUnlock(void *out, void *rasterIn, RwInt32 flags)
 
 extern void func_00355B50(RwRaster *raster);
 extern void func_00355E38(RwRaster *raster);
-extern sceGsStoreImage D_0082A800; /* the read back's GS store image packet */
+sceGsStoreImage D_0082A800; /* the read back's GS store image packet */
 
 #define E_RW_INVRASTERLOCKREQ 0x8000000E
 #define E_RW_INVRASTERMIPLEVEL 0x8000000F
@@ -3797,10 +3814,101 @@ void func_00357C90(void)
     SkyRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
 }
 
-/* the video modes (0x006004B0, read with %hi/%lo), the one in use and its texture memory */
+/* the video modes (0x006004B0, read with %hi/%lo; name unknown), the one in use and its texture memory. 0x100 and
+ * 0x200 are flags of the Sky driver's own (names unknown) */
 #define SKYNUMVIDEOMODES 89 /* real name unknown */
-extern RwVideoMode D_006004B0[SKYNUMVIDEOMODES];
-extern RwInt32 D_0066C328; /* the video mode asked for, -1 for the default */
+RwVideoMode D_006004B0[SKYNUMVIDEOMODES] = {
+    {256, 256, 16, rwVIDEOMODEEXCLUSIVE, 50, rwRASTERFORMAT1555},
+    {320, 256, 16, rwVIDEOMODEEXCLUSIVE, 50, rwRASTERFORMAT1555},
+    {384, 256, 16, rwVIDEOMODEEXCLUSIVE, 50, rwRASTERFORMAT1555},
+    {512, 256, 16, rwVIDEOMODEEXCLUSIVE, 50, rwRASTERFORMAT1555},
+    {640, 256, 16, rwVIDEOMODEEXCLUSIVE, 50, rwRASTERFORMAT1555},
+    {512, 512, 16, rwVIDEOMODEEXCLUSIVE | 0x100, 50, rwRASTERFORMAT1555},
+    {640, 512, 16, rwVIDEOMODEEXCLUSIVE | 0x100, 50, rwRASTERFORMAT1555},
+    {256, 512, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE, 50, rwRASTERFORMAT1555},
+    {320, 512, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE, 50, rwRASTERFORMAT1555},
+    {384, 512, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE, 50, rwRASTERFORMAT1555},
+    {512, 512, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE, 50, rwRASTERFORMAT1555},
+    {640, 512, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE, 50, rwRASTERFORMAT1555},
+    {256, 512, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE | 0x200, 50, rwRASTERFORMAT1555},
+    {320, 512, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE | 0x200, 50, rwRASTERFORMAT1555},
+    {384, 512, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE | 0x200, 50, rwRASTERFORMAT1555},
+    {512, 512, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE | 0x200, 50, rwRASTERFORMAT1555},
+    {640, 512, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE | 0x200, 50, rwRASTERFORMAT1555},
+    {256, 256, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEFFINTERLACE, 50, rwRASTERFORMAT1555},
+    {320, 256, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEFFINTERLACE, 50, rwRASTERFORMAT1555},
+    {384, 256, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEFFINTERLACE, 50, rwRASTERFORMAT1555},
+    {512, 256, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEFFINTERLACE, 50, rwRASTERFORMAT1555},
+    {640, 256, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEFFINTERLACE, 50, rwRASTERFORMAT1555},
+    {256, 256, 32, rwVIDEOMODEEXCLUSIVE, 50, rwRASTERFORMAT8888},
+    {320, 256, 32, rwVIDEOMODEEXCLUSIVE, 50, rwRASTERFORMAT8888},
+    {384, 256, 32, rwVIDEOMODEEXCLUSIVE, 50, rwRASTERFORMAT8888},
+    {512, 256, 32, rwVIDEOMODEEXCLUSIVE, 50, rwRASTERFORMAT8888},
+    {640, 256, 32, rwVIDEOMODEEXCLUSIVE, 50, rwRASTERFORMAT8888},
+    {512, 512, 32, rwVIDEOMODEEXCLUSIVE | 0x100, 50, rwRASTERFORMAT8888},
+    {640, 512, 32, rwVIDEOMODEEXCLUSIVE | 0x100, 50, rwRASTERFORMAT8888},
+    {256, 512, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE, 50, rwRASTERFORMAT8888},
+    {320, 512, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE, 50, rwRASTERFORMAT8888},
+    {384, 512, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE, 50, rwRASTERFORMAT8888},
+    {512, 512, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE, 50, rwRASTERFORMAT8888},
+    {640, 512, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE, 50, rwRASTERFORMAT8888},
+    {256, 512, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE | 0x200, 50, rwRASTERFORMAT8888},
+    {320, 512, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE | 0x200, 50, rwRASTERFORMAT8888},
+    {384, 512, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE | 0x200, 50, rwRASTERFORMAT8888},
+    {512, 512, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE | 0x200, 50, rwRASTERFORMAT8888},
+    {640, 512, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE | 0x200, 50, rwRASTERFORMAT8888},
+    {256, 256, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEFFINTERLACE, 50, rwRASTERFORMAT8888},
+    {320, 256, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEFFINTERLACE, 50, rwRASTERFORMAT8888},
+    {384, 256, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEFFINTERLACE, 50, rwRASTERFORMAT8888},
+    {512, 256, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEFFINTERLACE, 50, rwRASTERFORMAT8888},
+    {640, 256, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEFFINTERLACE, 50, rwRASTERFORMAT8888},
+    {256, 224, 16, rwVIDEOMODEEXCLUSIVE, 60, rwRASTERFORMAT1555},
+    {320, 224, 16, rwVIDEOMODEEXCLUSIVE, 60, rwRASTERFORMAT1555},
+    {384, 224, 16, rwVIDEOMODEEXCLUSIVE, 60, rwRASTERFORMAT1555},
+    {512, 224, 16, rwVIDEOMODEEXCLUSIVE, 60, rwRASTERFORMAT1555},
+    {640, 224, 16, rwVIDEOMODEEXCLUSIVE, 60, rwRASTERFORMAT1555},
+    {512, 448, 16, rwVIDEOMODEEXCLUSIVE | 0x100, 60, rwRASTERFORMAT1555},
+    {640, 448, 16, rwVIDEOMODEEXCLUSIVE | 0x100, 60, rwRASTERFORMAT1555},
+    {256, 448, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE, 60, rwRASTERFORMAT1555},
+    {320, 448, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE, 60, rwRASTERFORMAT1555},
+    {384, 448, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE, 60, rwRASTERFORMAT1555},
+    {512, 448, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE, 60, rwRASTERFORMAT1555},
+    {640, 448, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE, 60, rwRASTERFORMAT1555},
+    {256, 448, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE | 0x200, 60, rwRASTERFORMAT1555},
+    {320, 448, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE | 0x200, 60, rwRASTERFORMAT1555},
+    {384, 448, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE | 0x200, 60, rwRASTERFORMAT1555},
+    {512, 448, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE | 0x200, 60, rwRASTERFORMAT1555},
+    {640, 448, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE | 0x200, 60, rwRASTERFORMAT1555},
+    {256, 224, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEFFINTERLACE, 60, rwRASTERFORMAT1555},
+    {320, 224, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEFFINTERLACE, 60, rwRASTERFORMAT1555},
+    {384, 224, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEFFINTERLACE, 60, rwRASTERFORMAT1555},
+    {512, 224, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEFFINTERLACE, 60, rwRASTERFORMAT1555},
+    {640, 224, 16, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEFFINTERLACE, 60, rwRASTERFORMAT1555},
+    {256, 224, 32, rwVIDEOMODEEXCLUSIVE, 60, rwRASTERFORMAT8888},
+    {320, 224, 32, rwVIDEOMODEEXCLUSIVE, 60, rwRASTERFORMAT8888},
+    {384, 224, 32, rwVIDEOMODEEXCLUSIVE, 60, rwRASTERFORMAT8888},
+    {512, 224, 32, rwVIDEOMODEEXCLUSIVE, 60, rwRASTERFORMAT8888},
+    {640, 224, 32, rwVIDEOMODEEXCLUSIVE, 60, rwRASTERFORMAT8888},
+    {512, 448, 32, rwVIDEOMODEEXCLUSIVE | 0x100, 60, rwRASTERFORMAT8888},
+    {640, 448, 32, rwVIDEOMODEEXCLUSIVE | 0x100, 60, rwRASTERFORMAT8888},
+    {256, 448, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE, 60, rwRASTERFORMAT8888},
+    {320, 448, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE, 60, rwRASTERFORMAT8888},
+    {384, 448, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE, 60, rwRASTERFORMAT8888},
+    {512, 448, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE, 60, rwRASTERFORMAT8888},
+    {640, 448, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE, 60, rwRASTERFORMAT8888},
+    {256, 448, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE | 0x200, 60, rwRASTERFORMAT8888},
+    {320, 448, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE | 0x200, 60, rwRASTERFORMAT8888},
+    {384, 448, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE | 0x200, 60, rwRASTERFORMAT8888},
+    {512, 448, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE | 0x200, 60, rwRASTERFORMAT8888},
+    {640, 448, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEINTERLACE | 0x200, 60, rwRASTERFORMAT8888},
+    {256, 224, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEFFINTERLACE, 60, rwRASTERFORMAT8888},
+    {320, 224, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEFFINTERLACE, 60, rwRASTERFORMAT8888},
+    {384, 224, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEFFINTERLACE, 60, rwRASTERFORMAT8888},
+    {512, 224, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEFFINTERLACE, 60, rwRASTERFORMAT8888},
+    {640, 480, 32, rwVIDEOMODEEXCLUSIVE, 60, rwRASTERFORMAT8888},
+    {640, 224, 32, rwVIDEOMODEEXCLUSIVE | rwVIDEOMODEFFINTERLACE, 60, rwRASTERFORMAT8888},
+};
+RwInt32 D_0066C328; /* the video mode asked for, -1 for the default */
 extern float powf(float x, float y);
 extern void SyncDCache(void *start, void *end);
 extern RwInt32 D_0066C328;
@@ -3888,10 +3996,10 @@ RwBool func_00357E08(void)
  * then puts the draw environment back (device START, 0x0035992C; name invented).
  * Not matched yet (#1487): first draft, the structure only: 446 instructions to the game's 456; the packet's index,
  * which the game keeps in a dozen registers, and the second field's display environment are what's furthest off */
-extern u_long128 D_00829DC0[20];
-extern u_long128 D_00829F00[20];
-extern u_long128 D_0082A040[20];
-extern u_long128 D_0082A180[20];
+u_long128 D_00829DC0[20];
+u_long128 D_00829F00[20];
+u_long128 D_0082A040[20];
+u_long128 D_0082A180[20];
 
 
 /* FRAME_1 for a display buffer (name invented) */
@@ -4192,13 +4300,13 @@ typedef struct SkyStartPacket
     u_long ad[12][2];
 } SkyStartPacket;
 
-extern SkyStartPacket D_0082A300;
+SkyStartPacket D_0082A300;
 
 extern RwInt32 D_00667A98; /* the display width an interlaced mode keeps (name unknown) */
-extern RwInt32 D_00667A1C;
+RwInt32 D_00667A1C = 0;
 extern u_long128 D_0064B600[]; /* a DMA chain the start sends on the GIF channel */
-extern RwUInt32 D_0066C33C;
-extern RwInt32 D_006679FC;
+RwUInt32 D_0066C33C;
+RwInt32 D_006679FC = 0;
 extern void func_0034FDF0(void);
 extern RwBool _rwDMAHook(void);
 extern RwBool skyTexCacheOpenCache(RwInt32 base, RwInt32 size);
@@ -4541,12 +4649,85 @@ typedef struct SkyStandard
     RwStandardFunc fpStandard;
 } SkyStandard; /* RenderWare's RwStandard, which the headers give the standards' enum */
 
-extern SkyStandard D_00600D98[28];
+extern RwBool SkyRasterShowRaster(void *out, void *inOut, RwInt32 in);
+extern RwBool _rwSkyRGBToPixel(void *out, void *inOut, RwInt32 in);
+extern RwBool _rwSkyPixelToRGB(void *out, void *inOut, RwInt32 in);
+extern RwBool _rwSkyRasterSetImage(void *out, void *inOut, RwInt32 in);
+extern RwBool _rwSkyImageGetRaster(void *out, void *inOut, RwInt32 in);
+extern RwBool _rwSkyImageFindRasterFormat(void *out, void *inOut, RwInt32 in);
+extern RwBool SkyTextureSetRaster(void *out, void *inOut, RwInt32 in);
+extern RwBool SkyRasterLockPalette(void *out, void *inOut, RwInt32 in);
+extern RwBool SkyRasterUnlockPalette(void *out, void *inOut, RwInt32 in);
+extern RwBool _rwSkyRasterClear(void *out, void *inOut, RwInt32 in);
+extern RwBool _rwSkyRasterClearRect(void *out, void *inOut, RwInt32 in);
+extern RwBool _rwSkyRasterRender(void *out, void *inOut, RwInt32 in);
+extern RwBool _rwSkyRasterRenderScaled(void *out, void *inOut, RwInt32 in);
+extern RwBool _rwSkyRasterRenderFast(void *out, void *inOut, RwInt32 in);
+extern RwBool _rwSkyRasterSetContext(void *out, void *inOut, RwInt32 in);
+extern RwBool SkyHintRenderFront2Back(void *out, void *inOut, RwInt32 in);
+extern RwBool SkyNativeTextureGetSize(void *out, void *inOut, RwInt32 in);
+extern RwBool SkyNativeTextureWrite(void *out, void *inOut, RwInt32 in);
+extern RwBool SkyNativeTextureRead(void *out, void *inOut, RwInt32 in);
+extern RwBool SkyRasterGetMipLevels(void *out, void *inOut, RwInt32 in);
+
+SkyStandard D_00600D98[28] = {
+    /* Camera ops */
+    {rwSTANDARDCAMERABEGINUPDATE, SkyCameraBeginUpdate},
+    {rwSTANDARDCAMERAENDUPDATE, SkyCameraEndUpdate},
+    {rwSTANDARDCAMERACLEAR, SkyCameraClear},
+
+    /* Raster/Pixel operations */
+    {rwSTANDARDRASTERSHOWRASTER, SkyRasterShowRaster},
+    {rwSTANDARDRGBTODEVICE, _rwSkyRGBToPixel},
+    {rwSTANDARDDEVICETORGB, _rwSkyPixelToRGB},
+    {rwSTANDARDRASTERSETIMAGE, _rwSkyRasterSetImage},
+    {rwSTANDARDIMAGEGETRASTER, _rwSkyImageGetRaster},
+
+    /* Raster creation and destruction */
+    {rwSTANDARDRASTERDESTROY, _rwSkyRasterDestroy},
+    {rwSTANDARDRASTERCREATE, _rwSkyRasterCreate},
+    {rwSTANDARDRASTERSUBRASTER, _rwSkyRasterSubRaster},
+
+    /* Finding about a raster type */
+    {rwSTANDARDIMAGEFINDRASTERFORMAT, _rwSkyImageFindRasterFormat},
+
+    /* Texture operations */
+    {rwSTANDARDTEXTURESETRASTER, SkyTextureSetRaster},
+
+    /* Locking and releasing */
+    {rwSTANDARDRASTERLOCK, _rwSkyRasterLock},
+    {rwSTANDARDRASTERUNLOCK, _rwSkyRasterUnlock},
+    {rwSTANDARDRASTERLOCKPALETTE, SkyRasterLockPalette},
+    {rwSTANDARDRASTERUNLOCKPALETTE, SkyRasterUnlockPalette},
+
+    /* Raster operations */
+    {rwSTANDARDRASTERCLEAR, _rwSkyRasterClear},
+    {rwSTANDARDRASTERCLEARRECT, _rwSkyRasterClearRect},
+
+    /* Rendering rasters */
+    {rwSTANDARDRASTERRENDER, _rwSkyRasterRender},
+    {rwSTANDARDRASTERRENDERSCALED, _rwSkyRasterRenderScaled},
+    {rwSTANDARDRASTERRENDERFAST, _rwSkyRasterRenderFast},
+
+    /* Setting a raster as the rendering context */
+    {rwSTANDARDSETRASTERCONTEXT, _rwSkyRasterSetContext},
+
+    /* Hints */
+    {rwSTANDARDHINTRENDERF2B, SkyHintRenderFront2Back},
+
+    /* Native texture serialisation */
+    {rwSTANDARDNATIVETEXTUREGETSIZE, SkyNativeTextureGetSize},
+    {rwSTANDARDNATIVETEXTUREWRITE, SkyNativeTextureWrite},
+    {rwSTANDARDNATIVETEXTUREREAD, SkyNativeTextureRead},
+
+    /* Mip levels */
+    {rwSTANDARDRASTERGETMIPLEVELS, SkyRasterGetMipLevels}
+};
 extern RwBool SkyNoStandard(void *out, void *inOut, RwInt32 in);
 
 extern RwUInt32 D_0066C33C; /* the GS words the frame buffers take */
-extern void *D_0066C304; /* the memory functions the device was registered with */
-extern RwInt32 D_00667A00;
+void *D_0066C304; /* the memory functions the device was registered with */
+RwInt32 D_00667A00 = 1;
 extern RwInt32 D_006679FC;
 
 
@@ -4735,3 +4916,39 @@ RwBool SkySystem(RwInt32 request, void *out, void *inOut, RwInt32 in)
 
     return result;
 }
+
+/* The variables only the driver's other files use (skygraphics.cpp, skyrenderstate.cpp, skydevice.cpp) */
+long skyRenderTime = 0;
+RwRaster *D_00667A60 = NULL;
+RwRaster *D_00667A64 = NULL;
+RwInt32 D_0066C338;
+
+/* The Sky driver's device (_rwDeviceGetHandle's; name unknown) */
+RwDevice D_00600E78 = {
+    1.0f,              /* gammaCorrection */
+    SkySystem,         /* fpSystem */
+    65535.0f,          /* zBufferNear */
+    0.0f,              /* zBufferFar */
+    SkyRenderStateSet, /* fpRenderStateSet */
+    SkyRenderStateGet, /* fpRenderStateGet */
+    NULL,              /* the Im2D and Im3D functions, set when the device starts */
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL
+};
+
+/* The material pipelines' default VU1 programs, ps2allmaterial.c's when a pipeline wasn't given its own: the empty
+ * program (ps2allmaterial.dsm) in every one of the 32 slots (name unknown; the file it's in a guess from its address,
+ * after the device) */
+extern const RwUInt32 vu_005A31B0[];
+
+const RwUInt32 *D_00600EC0[32] = {
+    vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0,
+    vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0,
+    vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0,
+    vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0
+};

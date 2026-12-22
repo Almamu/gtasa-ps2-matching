@@ -35,7 +35,8 @@ struct SkyTextureCache
     SkyCacheReleaseCallBack releaseRaster;
 };
 
-extern SkyTextureCache D_00601180;
+// The texture cache (name unknown): off until the device starts it
+SkyTextureCache D_00601180 = {TRUE, 0, 0, 0, 0, NULL, -1, -1, NULL, NULL, FALSE, (RwUInt32)-1, (RwUInt32)-1, -1, NULL};
 
 // Sky texture cache names are inferred.
 RwBool SetTextureCacheDisabled(RwBool disabled)
@@ -175,7 +176,7 @@ void ClearTextureCacheLocks()
     D_00601180.lastLockedEntry = D_00601180.entryCapacity;
 }
 
-extern "C" int D_00667AF0; // the texture cache's entry count (skeleton.cpp)
+extern "C" int D_00667AF0 = 196; // the texture cache's entry count (skeleton.cpp)
 extern "C" void func_003675B8(RwRaster *raster, RwUInt32 basePointer, RwUInt32 flags);
 
 // Locks a raster into the top of the texture cache (uploading it there) or releases it. The cache below the locked
@@ -348,7 +349,7 @@ extern "C" void func_00367EC8(RwRaster *raster, RwBool lock);
 extern RwInt32 D_00667AF4;
 
 // The upload packet's fixed qwords: TEXFLUSH, TRXPOS, TRXDIR and its GIF tag (A+D, five registers).
-extern RwUInt128 D_0082A880[4];
+RwUInt128 D_0082A880[4];
 
 // Name inferred, as skyTexCacheCloseCache's counterpart: the cache takes the GS memory from base to base + size.
 // The upload packet's fixed qwords are stored as each is made, the GIF tag first, its halves set up beforehand
@@ -802,8 +803,8 @@ extern "C" void *func_00366BB0(RwUInt32 width, RwUInt32 height, RwUInt32 address
     return func_00369AC8(buffer, address, size, persistent);
 }
 
-extern const RwInt32 D_0064F488[]; // a palette's width in the upload by depth - 1
-extern const RwInt32 D_0064F4A8[]; // and its height
+extern const RwInt32 D_0064F488[8] = {8, 8, 8, 8, 16, 16, 16, 16}; // a palette's width in the upload by depth - 1
+extern const RwInt32 D_0064F4A8[8] = {2, 2, 2, 2, 16, 16, 16, 16}; // and its height
 
 // Builds the upload chains of a raster's pixels, one per mip level, and of its palette, which a persistent raster
 // keeps; a level whose pixels aren't 16-byte aligned or not packed is left without one (name invented).
@@ -994,8 +995,8 @@ extern "C" void func_00367258(RwInt32 width, RwInt32 height, const void *pixels,
 extern "C" void func_0034FA68(void *header);
 extern "C" void func_0034F1E8(RwUInt32 flags, RwUInt32 qwc);
 extern RwUInt128 *D_0066C274;
-extern const RwInt32 D_0064F4C8[]; // a palette's width in the CLUT by depth - 1
-extern const RwInt32 D_0064F4E8[]; // and its height
+extern const RwInt32 D_0064F4C8[8] = {8, 8, 8, 8, 16, 16, 16, 16}; // a palette's width in the CLUT by depth - 1
+extern const RwInt32 D_0064F4E8[8] = {2, 2, 2, 2, 16, 16, 16, 16}; // and its height
 
 // A quadword's parts (the SDK samples' QWdata): the prebuilt chain's address fixes read the quadword's halves through
 // it, which (an access through a union aliasing anything) keeps them behind the copies before them (0x003676E8).

@@ -1,6 +1,9 @@
 #include <string.h>
 #include <rwcore.h>
 
+/* The file's RCS id, which the exe holds with these bytes */
+static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/driver/sky2/skyconv.c#1 $";
+
 // The GS stores full opacity as 0x80. The SDK scales alpha in the packed high byte (0x00363690, 0x0036378C).
 enum
 {

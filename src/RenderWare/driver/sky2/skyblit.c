@@ -3,10 +3,13 @@
 #include <eetypes.h>
 #include <libgraph.h>
 
-extern RwRaster *skyCurRas;
-extern RwRaster *blitRaster[2];
-extern RwInt32 rasterNum;
-extern RwRect destClipRect;
+/* The file's RCS id, which the exe holds with these bytes */
+static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/driver/sky2/skyblit.c#1 $";
+
+RwRaster *skyCurRas;
+RwRaster *blitRaster[2];
+RwInt32 rasterNum;
+RwRect destClipRect;
 
 extern RwInt32 skyRasterExt;
 extern RwUInt128 *D_0066C270;
@@ -16,7 +19,7 @@ extern u_long D_00667A20;
 extern u_long D_00667A28;
 extern u_long D_00667A38;
 extern u_long D_00667A50;
-extern u_long D_0066C358;
+u_long D_0066C358;
 extern u_long D_00667A58;
 extern u_long skyTest_1;
 extern RwRaster *D_0066C310;

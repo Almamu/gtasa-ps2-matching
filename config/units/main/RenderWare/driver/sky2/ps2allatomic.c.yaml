@@ -2,6 +2,9 @@ src: src/RenderWare/driver/sky2/ps2allatomic.c
 compiler: ee-gcc2.95.3-136
 flags: -O3 -ffast-math -fstrict-aliasing -fmove-all-movables -funroll-loops -freduce-all-givs -fno-common
 matched:
+- D_00601330
+- D_0064F990
+- D_0082AA40
 - RxNodeDefinitionGetPS2Atomic
 - RxPS2AllDefaultAtomicSetup
 - RxPS2AtomicSetMaterialPipeline
@@ -18,3 +21,6 @@ matched:
 - func_00393E18
 - gLightingPacketCursor
 - gLightingPacketQuadwordCount
+constants:
+  _PS2All_csl: 0x00601320
+  rcsid: 0x0064F940

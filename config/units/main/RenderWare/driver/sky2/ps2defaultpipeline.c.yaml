@@ -13,3 +13,4 @@ matched:
 - _rpDestroyPlatformWorldSectorPipelines
 constants:
   _rpCreatePlatformAtomicPipelines+0x38: 0x0064FE40
+  rcsid: 0x0064FDF0

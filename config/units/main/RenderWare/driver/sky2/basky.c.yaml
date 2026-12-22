@@ -1,9 +1,66 @@
 src: src/RenderWare/driver/sky2/basky.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables
+flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables -fno-common
 matched:
+- D_006004B0
+- D_00600D08
+- D_00600D98
+- D_00600E78
+- D_00600EC0
+- D_0064E960
+- D_0064E9E0
+- D_0064EA60
+- D_0064EA80
+- D_0064EAA0
+- D_0064EAC0
+- D_0064EAE0
+- D_006679F8
+- D_006679FC
+- D_00667A00
+- D_00667A04
+- D_00667A08
+- D_00667A1C
+- D_00667A20
+- D_00667A28
+- D_00667A38
+- D_00667A40
+- D_00667A50
 - D_00667A58
+- D_00667A60
+- D_00667A64
+- D_00667A70
+- D_00667A74
 - D_00667A78
+- D_00667A7C
+- D_00667A80
+- D_00667A88
+- D_00667A90
+- D_00667A94
+- D_0066C304
+- D_0066C30C
+- D_0066C310
+- D_0066C318
+- D_0066C31C
+- D_0066C320
+- D_0066C324
+- D_0066C328
+- D_0066C32C
+- D_0066C330
+- D_0066C334
+- D_0066C338
+- D_0066C33C
+- D_00829DC0
+- D_00829F00
+- D_0082A040
+- D_0082A180
+- D_0082A2C0
+- D_0082A300
+- D_0082A3D0
+- D_0082A450
+- D_0082A530
+- D_0082A610
+- D_0082A6F0
+- D_0082A800
 - SkyCameraClear
 - SkyCameraEndUpdate
 - SkyRenderStateGet
@@ -26,7 +83,14 @@ matched:
 - func_00357C90
 - func_00357E08
 - func_00358908
+- skyAlphaTex
+- skyClamp_1
+- skyPrim_State
+- skyRasterExt
+- skyRenderTime
+- skyRenderTimeInProgress
 - skyTest_1
+- skyTexCacheRestoreRequired
 constants:
   SkyCameraClear+0x26c: 0x0066324C
   SkyRenderStateGet+0x1c: 0x0064E4D0
@@ -41,3 +105,4 @@ constants:
   func_00357E08+0xcc: 0x00663250
   func_00357E08+0x128: 0x00663254
   func_00357E08+0x130: 0x00663258
+  rcsid: 0x0064E390

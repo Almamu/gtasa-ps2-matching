@@ -2,6 +2,9 @@
 #include <eetypes.h>
 #include <eekernel.h>
 
+/* The file's RCS id, which the exe holds with these bytes */
+static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/driver/sky2/skyinst.c#1 $";
+
 typedef struct SkyDispatchModel SkyDispatchModel;
 
 /* The 2D dispatch models: the function that opens a VU1 batch and the microcode of each primitive (names invented;
@@ -18,7 +21,7 @@ typedef void (*SkyCopyIndexedPrimitive)(const SkyDispatchModel *, const void *, 
 enum { rxSKYTRANSTYPEFOG = 1, rxSKYTRANSTYPEISO = 8 };
 
 // The SDK names this transform flag byte skyTransType (0x00366A20).
-extern RwUInt8 D_00667AC0;
+RwUInt8 D_00667AC0 = 0;
 extern const SkyDispatchModel dispatchModel2DFog;
 extern const SkyDispatchModel dispatchModel2DNoFog;
 typedef void (*SkyCopyPrimitive)(const SkyDispatchModel *, const void *, RwIm2DVertex *, RwInt32);
@@ -30,11 +33,11 @@ extern void addCopyVU1Line(const SkyDispatchModel *, const void *, RwIm2DVertex 
 extern void addCopyVU1Triangle(const SkyDispatchModel *, const void *, RwIm2DVertex *, RwIm2DVertex *, RwIm2DVertex *);
 
 extern RwUInt128 *D_0066C270;
-extern RwUInt128 D_00600F60;
-extern RwUInt128 D_00600F70;
+RwUInt128 D_00600F60 = 0;
+RwUInt128 D_00600F70 = 0;
 extern RwUInt128 D_00600FF0;
 extern RwUInt128 D_00600FE0;
-extern RwUInt32 D_00667AD8; /* unsigned: the batch size search compares unsigned (0x00364424) */
+RwUInt32 D_00667AD8 = 0; /* unsigned: the batch size search compares unsigned (0x00364424) */
 extern RwUInt32 D_00667ADC;
 
 #define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
@@ -47,13 +50,18 @@ extern RwUInt32 D_00667ADC;
 extern void func_00364128(void);
 extern RwBool func_0034E968(RwUInt32 flags, RwUInt32 count);
 extern u_long skyPrim_State;
-extern RwUInt128 D_00600F90; /* the GIF tag's shadow, PRIM in bits 47-57 */
-extern RwUInt128 D_006010B0;
-extern RwUInt128 D_006010E0;
-extern RwUInt128 D_006010F0;
-extern RwUInt128 D_00601100;
-extern RwUInt128 D_00601120;
-extern const void *D_00667AC4; /* the VU1 code last sent */
+RwUInt128 D_00600F90 = 0; /* the GIF tag's shadow, PRIM in bits 47-57 */
+RwUInt128 D_006010B0 = 0;
+RwUInt128 D_006010E0 = 0;
+RwUInt128 D_006010F0 = 0;
+RwUInt128 D_00601100 = 0;
+RwUInt128 D_00601120 = 0;
+const void *D_00667AC4 = NULL; /* the VU1 code last sent */
+/* the material pipelines' and render states' VU1 settings (ps2allmaterial.c, skyrenderstate.cpp; names unknown) */
+RwUInt32 D_00667AC8 = 0;
+RwUInt32 D_00667ACC = 0;
+RwBool D_00667AD0 = FALSE;
+RwBool D_00667AD4 = TRUE;
 
 /* The 2D dispatch models' openVU1 (name invented): reserves the batch's packet space and sends the qwords that start
  * it, the GIF tag with the primitive's PRIM among them, and an MPG of the batch's microcode when another one is loaded */
@@ -94,14 +102,23 @@ RwBool func_00363900(RwInt32 kind, RwInt32 numQwords, RwBool clip, RwInt32 primT
     return TRUE;
 }
 
-extern RwUInt128 D_00600FA0;
+/* skyinst.dsm's 2D programs */
+extern const RwUInt32 vu_005A2A50[];
+extern const RwUInt32 vu_005A2C50[];
+extern const RwUInt32 vu_005A2EC0[];
+extern const RwUInt32 vu_005A3020[];
+
+const SkyDispatchModel dispatchModel2DNoFog = {func_00363900, vu_005A2EC0, vu_005A3020};
+const SkyDispatchModel dispatchModel2DFog = {func_00363900, vu_005A2A50, vu_005A2C50};
+
+RwUInt128 D_00600FA0 = 0;
 extern RwUInt128 D_00601000;
 extern RwUInt128 D_00601050;
-extern RwUInt128 D_00601060;
-extern RwUInt128 D_00601070;
-extern RwUInt128 D_00601080;
-extern RwUInt128 D_00601090;
-extern RwUInt128 D_006010A0;
+RwUInt128 D_00601060 = 0;
+RwUInt128 D_00601070 = 0;
+RwUInt128 D_00601080 = 0;
+RwUInt128 D_00601090 = 0;
+RwUInt128 D_006010A0 = 0;
 
 /* A matrix row as a quadword, x and y in the low half, z in both words of the high one, through the caller's vec,
  * tmp, tmp1 and ltmp as the GIF macros use theirs: the row pointer is the function's (assigned per row, so global
@@ -190,7 +207,7 @@ RwBool func_00363AB0(RwInt32 primType, const void *code, const RwMatrix *matrix,
     return TRUE;
 }
 
-extern RwUInt128 D_006010C0;
+RwUInt128 D_006010C0 = 0;
 
 /* Takes the DMA packet's write position as the local packet and starts it with a DMA cnt tag of qwc qwords (name
  * invented). TODO(#1514): a statement macro of its own, as the game's schedule shows: the tag's constant and zero
@@ -337,7 +354,7 @@ void addCopyVU1Triangle(const SkyDispatchModel *model, const void *data, RwIm2DV
     }
 }
 
-extern RwUInt128 D_00600F40;
+RwUInt128 D_00600F40 = 0;
 
 /* SkyAddCopyVU1PrimFuncArray's line list (name invented): sends the lines in batches of up to D_00667AD8, each batch in
  * chunks of up to 16 lines behind their GIF tag; the first chunk ends with D_00600FE0, the others with D_00600F40.
@@ -940,6 +957,14 @@ void func_00366418(const SkyDispatchModel *model, const void *data, RwIm2DVertex
     }
 }
 
+/* The copies by primitive type (rwPRIMTYPELINELIST to rwPRIMTYPETRIFAN), non-indexed and indexed */
+SkyCopyPrimitive SkyAddCopyVU1PrimFuncArray[6] = {
+    NULL, func_00364840, func_00364BD0, func_00364F68, func_003651F0, func_003654A0
+};
+SkyCopyIndexedPrimitive SkyAddCopyVU1IndPrimFuncArray[6] = {
+    NULL, func_00365728, func_00365AD8, func_00365E88, func_00366148, func_00366418
+};
+
 /* Ends a VU1 dispatch: the qwords initVu1DispatchStuff builds at 0x00600F70, 0x00600F60 and 0x00600FF0 around a
  * FLUSH. Name invented. */
 void func_00364128(void)
@@ -952,17 +977,17 @@ void func_00364128(void)
     ADD_TO_PKT(D_00600F60);
     ADD_TO_PKT(D_00600FF0);
 }
-extern RwUInt128 D_00600F50;
-extern RwUInt128 D_00600F80;
+RwUInt128 D_00600F50 = 0;
+RwUInt128 D_00600F80 = 0;
 extern const RwVideoMode *D_006679F8;
 extern RwReal D_00663240;
 #define QWFLOATS(_q) ((RwReal *)&(_q))
 #define QWWORDS(_q) ((RwUInt32 *)&(_q))
-extern RwUInt128 D_00600FB0;
+RwUInt128 D_00600FB0 = 0;
 /* the VU1 code's initial upload, SyncDCache'd as a whole (0x00364508) */
-extern RwUInt128 D_00600FC0[10];
-extern RwUInt128 D_006010D0;
-extern RwUInt128 D_00601110;
+RwUInt128 D_00600FC0[10] = {0};
+RwUInt128 D_006010D0 = 0;
+RwUInt128 D_00601110 = 0;
 extern RwReal D_00663244;
 extern RwReal D_00663248;
 
@@ -1092,8 +1117,8 @@ extern RwUInt128 D_00601010;
 extern RwUInt128 D_00601020;
 extern RwUInt128 D_00601030;
 extern RwUInt128 D_00601040;
-extern RwBool D_0066C360;
-extern RwReal D_0066C364;
+RwBool D_0066C360;
+RwReal D_0066C364;
 extern const RwVideoMode *D_006679F8;
 extern RwReal D_00663240;
 

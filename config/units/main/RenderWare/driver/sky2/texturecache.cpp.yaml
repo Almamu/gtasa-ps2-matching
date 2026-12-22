@@ -3,6 +3,13 @@ compiler: ee-gcc2.95.3-136
 flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables
 matched:
 - ClearTextureCacheLocks__Fv
+- D_00601180
+- D_0064F488
+- D_0064F4A8
+- D_0064F4C8
+- D_0064F4E8
+- D_00667AF0
+- D_0082A880
 - FlushTextureCache__Fv
 - GetRasterCacheUploadCallBack__Fv
 - GetTextureCacheBase__Fv
