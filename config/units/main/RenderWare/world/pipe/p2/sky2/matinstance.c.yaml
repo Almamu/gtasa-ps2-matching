@@ -16,11 +16,13 @@ matched:
 - func_0038E5F0
 - func_0038E648
 - func_0038E6C0
+- func_0038EED8
 - func_0038FCD8
 - func_0038FD30
 constants:
   func_0038E648+0x4: 0x006632FC
   func_0038E6C0+0x4: 0x00663300
+  func_0038EED8+0x340: 0x0064F7E0
   rcsid: 0x0064F6F0
 shared:
   func_0038E388+0x38: 0x0066320C

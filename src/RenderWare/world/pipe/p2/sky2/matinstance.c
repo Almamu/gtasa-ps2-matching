@@ -576,39 +576,17 @@ RwBool func_0038E710(SkyMaterialNodeData *matPvtData)
  * goes onto the second. The offset's two words per batch are a shift (0x0038F1D0): fold would move a `* 2` onto the
  * breakouts. A cluster the instance callback fills sets its reverse last, so the store whose address dies goes first
  * in sched1 and the three stores keep the game's order (0x0038F3D0).
- * The fast-morph tail keeps batchSize * 3 in batchQW (0x0038F408, $a1 for both its sums, 0x0038F42C) and the two
- * clusters' quadwords in a variable of its own (morphQW, $t3, 0x0038F41C and 0x0038F440): with the quadwords in
- * batchQW, its tail stretch overlapped local-alloc's $a1 temporaries and took $t2 from fieldRec (which then swapped
- * $t2/$t3 with format), and the final loop's pointer and offset lost the game's $t2/$a2. batchQW is unsigned (the
- * tail's shifts are srl, 0x0038F41C).
- * The last batch's sizes go into lastQW (declared for it): with the terms inline the batchSize * 3 + 3 temporaries of
- * the CL_XYZ case prefer $a0 (through batchQW) and skip goes off $a0 to $t2, which spreads to most of the function
- * (248 lines). TODO(#1568): lastQW is steering, not from RenderWare's source; the game's last-batch terms are in two
- * registers ($v1 then $v0, 0x0038F420 and 0x0038F444), so they were temporaries.
- * The opaque cases read a cluster's dataoffset before its skip: skip (sign-extended) then lives the shorter and outranks
- * dataoffset in global allocation, so skip takes $a0 and dataoffset $a2 as in the game (0x0038F240).
- * The non-opaque clusters' data follows the opaque clusters' less the last batches' reverse: the offset itself is
- * reduced (0x0038F460, the final loop stores the reduced value, 0x0038F4A4), not only the size.
- * Not matched yet (#1494): near-miss, the same flow and the game's frame (398 instructions to 400, 108 lines differ;
- * gcc-regalloc --game: 43 of 46 global pseudos). Left: dataoffset and batchQW swap $a1/$a2 in the opaque cases
- * (0x0038F248, 0x0038F250): dataoffset comes first in the global order and takes $a1, which in the game a lower-priority
- * pseudo must prefer: batchQW does if the tail's batchQW + 15 temporary is $a1 as in the game (0x0038F42C), ours $a2
- * (local-alloc, block of the tail: the game's skip and its product are untied, $a0/$a2, ours both $a1). The RGBA case
- * keeps its own copy of the shared case tail in the game (0x0038F34C, two more instructions), and the opaque
- * branch's fast-morph sizes take other temporaries (0x0038F138).
- * Leads: the game's tail uses the cases' skip (a global pseudo, $a0 as in the cases: its load and product are untied,
- * $a0 and $a2, 0x0038F400-0x0038F40C) with the last-batch terms inline. Written so (skip = morphSkip in the tail, no
- * lastQW), the tail's locals are the game's but for batchSize << 1 ($v1 for $a1), and global-alloc gets 43 of 45; only
- * skip and dataoffset swap $a2/$a0. That needs the cases' skip loads out of the batchSize * 3 + 3 and + 15
- * temporaries' lives: in the .lreg (sched1's order) each case loads skip between the temporary's birth and its shift
- * into batchQW, so it conflicts with them, they inherit batchQW's $a0 (the tail's batchQW + 3), and skip leaves $a0
- * for $t2 (182 lines). Reading skip after the fastMorphing test (`skip = fastMorphing ? morphSkip : skip`, the
- * dataoffset if kept) removes those conflicts and gives 82 lines, but each case gets a second branch (406
- * instructions), so the game's cases read both fields ahead of one test and its sched1 put skip's load after the
- * shift. Ordering the three statements of a case differently changes nothing (sched1 reorders them); two ifs, or an
- * if/else with both fields, are 88 and 222. Either the game's case block has some other insn that holds skip's load
- * back in sched1, or the tail's batchSize * 3 isn't batchQW there (but then dataoffset has nothing lower-priority
- * preferring $a1 to keep it off $a1). */
+ * The opaque branch's fast-morph clusters follow the pattern of the clusters before them (a tag, the size, the
+ * reverse store, then the next reverse), which gives the game's temporaries (0x0038F138), and the size of a DMA tag
+ * group, a quadword and eight more, is two additions: the game adds the tag count to the size before its * 8
+ * (0x0038F1B8). TODO(#1588): the split of the * 9 is from the game's add order, not from RenderWare's source.
+ * The opaque cases read a cluster's skip before its dataoffset (the dataoffset load goes last, into the test's delay
+ * slot, 0x0038F248). The fast-morph tail reads skip into the cases' variable (0x0038F400: its load and product are
+ * untied, $a0 and $a2, as skip is a global pseudo there) and keeps the clusters' quadwords in a variable of its own
+ * ($t3, 0x0038F41C), with the batchSize * 3 terms recomputed and the last batch's inline: batchQW in the tail gave it
+ * the tail's $a0 temporary as a preference, which reached the cases' batchSize * 3 + 3 temporaries (they die into
+ * batchQW and conflict with skip) and moved skip off $a0. The size's shift is a statement of its own (0x0038F4E8, in
+ * size's $a3). */
 RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyFieldRec *fieldRec,
                        RwInt32 *batchSizeOut, RwInt32 *batchesPerTagOut, RwInt32 *numBatchesOut)
 {
@@ -642,8 +620,8 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
     if (matPvtData->totallyOpaque)
     {
         RwInt32 padding = batchSize * numBatches - totalVerts;
-        RwInt32 reverse = 0;
         RwUInt32 numTags = 1;
+        RwInt32 reverse = 0;
 
         size = 0;
 
@@ -705,25 +683,27 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
             if (fieldRec[CL_NORMAL].skip)
                 reverse += ((batchSize * 3 + 15) >> 4) - (((totalVerts - batchSize * (numBatches - 1)) * 3 + 15) >> 4);
 
+            numTags++;
+            size += (totalVerts * 3 + 3) >> 2;
             fieldRec[CL_MAXCL].reverse = reverse;
             reverse += (padding * 3) >> 2;
-            fieldRec[CL_MAXCL + 1].reverse = reverse;
 
-            size += (totalVerts * 3 + 3) >> 2;
+            numTags++;
             size += ((batchSize * 3 + 15) >> 4) * (numBatches - 1) +
                     (((totalVerts - batchSize * (numBatches - 1)) * 3 + 15) >> 4);
-            numTags += 2;
+            fieldRec[CL_MAXCL + 1].reverse = reverse;
         }
 
-        size = size + numTags * numBatches + ((numBatches + batchesPerTag - 1) / batchesPerTag) * 9;
+        size += numTags * numBatches;
+        size += (numBatches + batchesPerTag - 1) / batchesPerTag;
+        size += ((numBatches + batchesPerTag - 1) / batchesPerTag) * 8;
     }
     else
     {
         RwInt32 lastBatchVerts = totalVerts - batchSize * (numBatches - 1);
         RwInt32 reverse = 0;
         RwUInt32 offset = (matPvtData->numBreakOuts + 1) * (numBatches << 1);
-        RwUInt32 batchQW;
-        RwInt32 lastQW;
+        RwInt32 batchQW;
         RwInt32 skip, dataoffset;
 
         size = 0;
@@ -739,8 +719,8 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
                     {
                     case CL_XYZ:
                         batchQW = (batchSize * 3 + 3) >> 2;
-                        dataoffset = fieldRec[CL_XYZ].dataoffset;
                         skip = fieldRec[CL_XYZ].skip;
+                        dataoffset = fieldRec[CL_XYZ].dataoffset;
                         if (ps2AllPipeData->fastMorphing)
                         {
                             skip = fieldRec[CL_XYZ].morphSkip;
@@ -752,8 +732,8 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
                         break;
                     case CL_XYZUV:
                         batchQW = batchSize;
-                        dataoffset = fieldRec[CL_XYZUV].dataoffset;
                         skip = fieldRec[CL_XYZUV].skip;
+                        dataoffset = fieldRec[CL_XYZUV].dataoffset;
                         if (ps2AllPipeData->fastMorphing)
                         {
                             skip = fieldRec[CL_XYZUV].morphSkip;
@@ -765,8 +745,8 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
                         break;
                     case CL_UV:
                         batchQW = (batchSize + 1) >> 1;
-                        dataoffset = fieldRec[CL_UV].dataoffset;
                         skip = fieldRec[CL_UV].skip;
+                        dataoffset = fieldRec[CL_UV].dataoffset;
                         if (ps2AllPipeData->fastMorphing)
                         {
                             skip = fieldRec[CL_UV].morphSkip;
@@ -778,8 +758,8 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
                         break;
                     case CL_UV2:
                         batchQW = batchSize;
-                        dataoffset = fieldRec[CL_UV2].dataoffset;
                         skip = fieldRec[CL_UV2].skip;
+                        dataoffset = fieldRec[CL_UV2].dataoffset;
                         if (ps2AllPipeData->fastMorphing)
                         {
                             skip = fieldRec[CL_UV2].morphSkip;
@@ -791,8 +771,8 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
                         break;
                     case CL_RGBA:
                         batchQW = (batchSize + 3) >> 2;
-                        dataoffset = fieldRec[CL_RGBA].dataoffset;
                         skip = fieldRec[CL_RGBA].skip;
+                        dataoffset = fieldRec[CL_RGBA].dataoffset;
                         if (ps2AllPipeData->fastMorphing)
                         {
                             skip = fieldRec[CL_RGBA].morphSkip;
@@ -804,8 +784,8 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
                         break;
                     case CL_NORMAL:
                         batchQW = (batchSize * 3 + 15) >> 4;
-                        dataoffset = fieldRec[CL_NORMAL].dataoffset;
                         skip = fieldRec[CL_NORMAL].skip;
+                        dataoffset = fieldRec[CL_NORMAL].dataoffset;
                         if (ps2AllPipeData->fastMorphing)
                         {
                             skip = fieldRec[CL_NORMAL].morphSkip;
@@ -831,19 +811,17 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
         {
             RwInt32 morphQW;
 
-            batchQW = batchSize * 3;
-            morphQW = (batchQW + 3) >> 2;
+            morphQW = (batchSize * 3 + 3) >> 2;
             fieldRec[CL_MAXCL].reverse = reverse;
-            offset = fieldRec[CL_MAXCL].morphDataoffset + fieldRec[CL_MAXCL].morphSkip * (numBatches - 1) + morphQW + 1;
-            lastQW = (lastBatchVerts * 3 + 3) >> 2;
-            reverse += morphQW - lastQW;
+            skip = fieldRec[CL_MAXCL].morphSkip;
+            offset = fieldRec[CL_MAXCL].morphDataoffset + skip * (numBatches - 1) + morphQW + 1;
+            reverse += morphQW - ((lastBatchVerts * 3 + 3) >> 2);
 
-            morphQW = (batchQW + 15) >> 4;
+            morphQW = (batchSize * 3 + 15) >> 4;
             fieldRec[CL_MAXCL + 1].reverse = reverse;
-            offset = fieldRec[CL_MAXCL + 1].morphDataoffset + fieldRec[CL_MAXCL + 1].morphSkip * (numBatches - 1) +
-                     morphQW + 1;
-            lastQW = (lastBatchVerts * 3 + 15) >> 4;
-            reverse += morphQW - lastQW;
+            skip = fieldRec[CL_MAXCL + 1].morphSkip;
+            offset = fieldRec[CL_MAXCL + 1].morphDataoffset + skip * (numBatches - 1) + morphQW + 1;
+            reverse += morphQW - ((lastBatchVerts * 3 + 15) >> 4);
         }
 
         offset -= reverse;
@@ -870,7 +848,8 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
     *batchSizeOut = batchSize;
     *batchesPerTagOut = batchesPerTag;
     *numBatchesOut = numBatches;
-    return (size << 4) + sizeof(SkyResEntryHeader) + 127;
+    size <<= 4;
+    return size + sizeof(SkyResEntryHeader) + 127;
 }
 
 /* The DMA chain of a mesh's instance data (name invented; ps2allatomic.c's reinstance calls it after the layout):
