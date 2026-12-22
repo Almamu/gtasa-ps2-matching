@@ -1586,8 +1586,13 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * (0x00352AC8).
  * The buffer width and base are a block's own around the offsets loop: the game's spill slots (pseudo order) put
  * them after the first loop's hoisted array addresses and pageWidth >> 6 (0xEC-0xF8, then 0x100 and 0x110), which
- * function-scope variables, numbered before any code, can't give. Left in the slots: the hoisted &levelBase (the
- * game's 0x120, right after them; ours 0x150) and one more spill here (0x140, stored at 0x003529C4). */
+ * function-scope variables, numbered before any code, can't give. That loop has its own counter, j: with the first
+ * loop's i for both, one more value lived across the loops (a copy of the first loop's tbp offset, the extra spill
+ * at 0x140 that was stored at 0x003529C4; 443 lines differing to 403). Left in the slots: the hoisted &levelBase
+ * (the game's 0x120, ours 0x150) is gcse's PRE copy, and PRE numbers its copies in the order of their expressions'
+ * hash buckets: (plus fp 32) falls in bucket 509 of 581 here, after numLevels - 1's 22 (603 mod 581), so it comes
+ * first only in a bigger table (the bucket count is half the function's insns, which differ). And j takes a slot
+ * (0x120) where the game keeps its counter in a register (its i in $t4 as well, ours $s3). */
 void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u_long *tbw, RwUInt32 *offsets,
                    RwUInt32 *size, RwUInt32 *clut)
 {
@@ -1843,28 +1848,29 @@ void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u
     {
         RwUInt32 bufWidth = tbw[0];
         RwUInt32 bufBase = levelBase[0];
+        RwInt32 j;
 
-        for (i = 0; i < numLevels; i++)
+        for (j = 0; j < numLevels; j++)
         {
-            if (tbw[i] != bufWidth ||
-                (tbp[i] - bufBase) * blockWidth / (bufWidth << 6) * blockHeight >= 2048)
+            if (tbw[j] != bufWidth ||
+                (tbp[j] - bufBase) * blockWidth / (bufWidth << 6) * blockHeight >= 2048)
             {
-                bufWidth = tbw[i];
-                bufBase = levelBase[i];
-                offsets[i] = 0;
+                bufWidth = tbw[j];
+                bufBase = levelBase[j];
+                offsets[j] = 0;
             }
             else
             {
-                offsets[i] = (RwUInt32)((tbp[i] - bufBase) * blockWidth % (bufWidth << 6)) |
-                             ((RwUInt32)((tbp[i] - bufBase) * blockWidth / (bufWidth << 6) * blockHeight) << 16);
+                offsets[j] = (RwUInt32)((tbp[j] - bufBase) * blockWidth % (bufWidth << 6)) |
+                             ((RwUInt32)((tbp[j] - bufBase) * blockWidth / (bufWidth << 6) * blockHeight) << 16);
             }
 
             if ((bufWidth << 6) / pageWidth > 1)
             {
-                tbp[i] = (tbp[i] & ~(((bufWidth << 11) / pageWidth) - (pageWidth / blockWidth))) |
-                         ((tbp[i] & (((bufWidth << 6) / blockWidth) - (pageWidth / blockWidth))) *
+                tbp[j] = (tbp[j] & ~(((bufWidth << 11) / pageWidth) - (pageWidth / blockWidth))) |
+                         ((tbp[j] & (((bufWidth << 6) / blockWidth) - (pageWidth / blockWidth))) *
                           (((bufWidth << 11) / pageWidth) / ((bufWidth << 6) / blockWidth))) |
-                         ((tbp[i] & (((bufWidth << 11) / pageWidth) - ((bufWidth << 6) / blockWidth))) /
+                         ((tbp[j] & (((bufWidth << 11) / pageWidth) - ((bufWidth << 6) / blockWidth))) /
                           (((bufWidth << 6) / blockWidth) / (pageWidth / blockWidth)));
             }
 
@@ -1875,35 +1881,35 @@ void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u
             case SCE_GS_PSMT8H:
             case SCE_GS_PSMT4HL:
             case SCE_GS_PSMT4HH:
-                block = SKYBLOCKPSMCT32(tbp[i]);
+                block = SKYBLOCKPSMCT32(tbp[j]);
                 break;
             case SCE_GS_PSMCT16:
-                block = SKYBLOCKPSMCT16(tbp[i]);
+                block = SKYBLOCKPSMCT16(tbp[j]);
                 break;
             case SCE_GS_PSMCT16S:
-                block = SKYBLOCKPSMCT16S(tbp[i]);
+                block = SKYBLOCKPSMCT16S(tbp[j]);
                 break;
             case SCE_GS_PSMT8:
-                block = SKYBLOCKPSMCT32(tbp[i]);
+                block = SKYBLOCKPSMCT32(tbp[j]);
                 break;
             case SCE_GS_PSMT4:
-                block = SKYBLOCKPSMCT16(tbp[i]);
+                block = SKYBLOCKPSMCT16(tbp[j]);
                 break;
             case SCE_GS_PSMZ32:
             case SCE_GS_PSMZ24:
-                block = SKYBLOCKPSMCT32(tbp[i]) ^ 0x18;
+                block = SKYBLOCKPSMCT32(tbp[j]) ^ 0x18;
                 break;
             case SCE_GS_PSMZ16:
-                block = SKYBLOCKPSMCT16(tbp[i]) ^ 0x18;
+                block = SKYBLOCKPSMCT16(tbp[j]) ^ 0x18;
                 break;
             case SCE_GS_PSMZ16S:
-                block = SKYBLOCKPSMCT16S(tbp[i]) ^ 0x18;
+                block = SKYBLOCKPSMCT16S(tbp[j]) ^ 0x18;
                 break;
             default:
-                block = tbp[i];
+                block = tbp[j];
                 break;
             }
-            tbp[i] = block;
+            tbp[j] = block;
         }
 
         if ((bufWidth << 6) / pageWidth > 1)
