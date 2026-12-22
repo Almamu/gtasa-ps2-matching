@@ -363,11 +363,12 @@ extern u_long skyClamp_1;
  * cmove only becomes invariant in loop.c's rerun, which reduces the second UV's giv after the first's (4 lines); the
  * width worked out ahead of a for loop lands before its entry test (17), and inside an `if (width)` around a for
  * loop the for's own test stays (9); j cleared inside the if, 12.
- * Not matched yet (#1487): draft (452 instructions, 2 lines differ); the jump tables (0x0064EEB0, 0x0064EED0) are
- * the two switches'. Left: the second XYZ2's register number is loaded a cycle early (addiu $a3, $zero, 5,
- * 0x0035AA38): its block (after the half-width arms, whose shift and or cross-jumping merges) starts with the
- * zero-extension's dsll32, and the li issues beside it; the game's issues after the dsrl32, as if the dsll32 were
- * in the arms. A (u_long) cast on the value, with or without the (RwUInt32), changes nothing. */
+ * The jump tables (0x0064EEB0, 0x0064EED0) are the two switches'. The second XYZ2's strip left and bottom are
+ * variables of their own: fold then distributes the sum, shift and or into the half-width arms without SAVE_EXPRs,
+ * the COND_EXPR is expanded straight into tmp and the zero extension's dsll32 and dsrl32 go with the arms (merged by
+ * cross-jumping), so the register number's li issues after them (0x0035AA38). Written inline, the arms share the
+ * SAVE_EXPRs of x + (j >> 1) and the bottom and the zero extension follows the join (the li a cycle early); with an
+ * explicit (u_long) cast the extension goes into the arms but the COND_EXPR into a temporary ($v0 for tmp's $t0). */
 extern "C" void func_0035A420(RwRaster *raster)
 {
     SkyFrameBufferRasterState *ext = RWPLUGINOFFSET(SkyFrameBufferRasterState, raster, skyRasterExt);
@@ -552,9 +553,14 @@ extern "C" void func_0035A420(RwRaster *raster)
                     SKYADDREGISTER(SCE_GS_UV, (RwUInt32)(((j + 1) << 4) | (16 << 16)));
                     SKYADDREGISTER(SCE_GS_XYZ2, (RwUInt32)(((x + (j >> 1)) << 4) | (y << 20)));
                     SKYADDREGISTER(SCE_GS_UV, (RwUInt32)((((j + stripWidth) << 4) + 16) | ((height + 1) << 20)));
-                    SKYADDREGISTER(SCE_GS_XYZ2,
-                                   (RwUInt32)(((x + (j >> 1) + ((width >> 1) < 64 ? (width >> 1) : 32)) << 4) |
-                                              ((y + (height >> 1)) << 20)));
+                    {
+                        /* the strip's bottom right corner */
+                        RwInt32 left = x + (j >> 1);
+                        RwUInt32 bottom = (y + (height >> 1)) << 20;
+
+                        SKYADDREGISTER(SCE_GS_XYZ2,
+                                       (RwUInt32)(((left + ((width >> 1) < 64 ? (width >> 1) : 32)) << 4) | bottom));
+                    }
                     j += 64;
                 } while (j < width);
             }
