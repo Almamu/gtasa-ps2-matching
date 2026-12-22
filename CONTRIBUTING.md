@@ -1067,14 +1067,20 @@ after the earlier steps added to it), so of two registers whose pseudos have equ
 it, and retry_global_alloc looks for another register, never its old one or a spill register of an insn where it
 lives: when nothing is left it goes to the stack (initVu1DispatchStuff's tag in `$fp`, ps2allatomic.c's
 func_00392DF0's LO-class variables, which a multiply's LO spill displaces). `gcc-regalloc.py --global` prints this as
-`reload (round N) spilled it from ...`. A zero
-stored twice in a row takes `$v0` both times unless a pseudo in `$v0` is live at the second store (ps2allatomic.c's
-func_00392750, 0x00392C60: the game computes the next write position first). Then the order: `allocate_reload_reg`
-hands each reload the first free register of that set, searching the function's spill registers (all of them, in
-register order) **from just after the one the function's previous reload took** (`last_spill_reg`, reset per
-function; optional reloads never take one). So a block move's four scratch registers (`movstrsi_internal`, an
-unaligned struct copy's `ldl`/`ldr`), always `$v0`-`$a1`, rotate: the first chunk gets `$v0` when no reload came
-before, `$a0` when the last one took `$v1` (basky.c's SkyCameraBeginUpdate, 0x003514C0).
+`reload (round N) spilled it from ...`. Then the
+order: once every insn's set is chosen, the spill registers of the whole function are their union (`Spilling reg N`
+lines, all rounds' last), and each insn's set is **widened to every one of them that no pseudo live into or out of
+the insn holds** ("mark any unallocated hard regs as available for spills", reload1.c after retry_global_alloc).
+`allocate_reload_reg` then hands each reload the first free register of the widened set, searching the function's
+spill registers (all of them, in register order) **from just after the one the function's previous reload took**
+(`last_spill_reg`, reset per function; optional reloads never take one; a register of the wrong class is skipped).
+So a block move's four scratch registers (`movstrsi_internal`, an unaligned struct copy's `ldl`/`ldr`), always
+`$v0`-`$a1`, rotate: the first chunk gets `$v0` when no reload came before, `$a0` when the last one took `$v1`
+(basky.c's SkyCameraBeginUpdate, 0x003514C0). And a zero stored twice in a row takes `$v0` both times only while
+`$v0` is the function's one general spill register: with `$v1` in the set anywhere in the function (an insn that
+needed a reload while `$v0` was busy), the second takes `$v1` even with nothing live in `$v0` (ps2allatomic.c's
+func_00392750, 0x00392C60; a throwaway zero store with `$v0` held live elsewhere in the function moves the second zero
+to that store's spill register).
 
 **Spill slots give pseudo order.** Reload gives each pseudo left in memory its stack slot in pseudo-number order
 (alter_reg over the pseudos, lowest first). User variables are numbered at their declaration, and temporaries (loop

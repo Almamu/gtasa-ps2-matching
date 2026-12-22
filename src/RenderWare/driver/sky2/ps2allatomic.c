@@ -863,25 +863,25 @@ typedef struct SkyMaterialNodeData
 
 /* The default material bridge (RenderWare's, name invented): nodePS2All.h's statements in order, a fifteen quadword
  * header and one extra. Near-miss: the second zero quadword of an untextured mesh goes through $v1 in the game
- * (0x00392C60), $v0 here; the rest is the game's. The zero is a reload, whose register reload1.c's
- * order_regs_for_reload picks: the first in allocation order that no pseudo live into or out of the store holds. So
- * in the game something in $v0 is live across that store: the next write position (r306 + 0x20 in the .sched), set
- * before the store in its sched1 order. Here ADD_TO_PKT's MACRO_START (a loop note: a scheduling barrier) keeps the
- * store first: `*p++ = q` expands the store before the increment, so the loop note is attached to the store
- * (haifa-sched.c's sched_analyze: everything after it depends on it), and the increment can only follow it. A plain
- * statement for the second quadword still issues its store first (the third ADD_TO_PKT's barrier follows) and moves
- * the shared tmp1 from $v1 to $a1 in both arms (global allocation); a plain statement for both unsettles more, and so
- * do a pointer of the macro's own (`p = D_0066C270++; *p = q`, 41 lines) and the increment first (6).
- * The store needs one spill register (`Spilling reg 2` in the .greg), so $v1 takes the zero only with $v0 live there:
- * either the next write position (a0 + 0x20) set before the store in $v0, or the first write position's store
- * (a0 + 0x10, $v0) after it in sched1's order, which sched2 would then move back ahead, as the game has it. Measured
- * (this function / func_0038E1F8, which shares the macro): both zeros as two plain `*D_0066C270++ = ltmp` in one
- * statement macro, 7/4 (sched1 then makes a0 + 0x20 first, but local-alloc gives it $v1 and the zero stays in $v0;
- * func_0038E1F8 keeps its zero in a register, $a0); an unrolled `for (_i = 0; _i < 2; _i++) ADD_TO_PKT(ltmp)`, an
- * uninitialised ltmp set to 0 in the arm and (RwUInt128)0 for either or both zeros, 2/0; the second macro stepping
- * the pointer first (`D_0066C270++; D_0066C270[-1] = q`, `+= 1` or a comma form), 6/6 (its pointer write-back goes);
- * `RwUInt128 *_p = D_0066C270++; *_p = q` for the second, 41/17; the second zero plain, 25 (tmp1 moves to $a1);
- * both plain, 54/28; the first plain and the second a macro, 2/0; tmp1 set before or between the zeros, 25/23. */
+ * (0x00392C60), $v0 here; the rest is the game's. Both zeros are reloads (`Spilling reg 2` in the .greg), and
+ * reload1.c widens each insn's spill set to all the function's spill registers no pseudo live at it holds, then
+ * allocate_reload_reg rotates through them from the one the previous reload took (last_spill_reg). Here the function's
+ * spill registers are $v0 and $f7 (SkyUploadMatColour's asm, insn 467), so the second zero wraps back to $v0; with
+ * $v1 a spill register anywhere in the function it takes $v1, as the game's does (a throwaway zero store with $v0
+ * held live gives the second zero that store's register). So the game has a general reload we don't, in $v1 at an
+ * insn where $v0 is busy, with the same instructions as ours. Not found: the flag updates' constants as literals, the
+ * DIRECT tags' tmp1 and the VIF tags written straight into MAKE128, the clip quadwords through &D_00601030,
+ * `++header->clrCnt == 1` add no spill register (they are pseudos from expand either way; only a zero quadword's store
+ * and asm operand clashes reload here). Reordering the zeros doesn't do it either: ADD_TO_PKT's MACRO_START (a loop
+ * note, a scheduling barrier on the store) keeps each store ahead of its increment, and without it (both zeros in one
+ * statement macro) sched1 puts a0 + 0x20 right after the first write-back, so local-alloc's fake lifetime gives it
+ * $v1. Measured (this function / func_0038E1F8, which shares the macro): both zeros as two plain
+ * `*D_0066C270++ = ltmp` in one statement macro, or in a for loop in one, 7/4; an unrolled
+ * `for (_i = 0; _i < 2; _i++) ADD_TO_PKT(ltmp)`, an uninitialised ltmp set to 0 in the arm and (RwUInt128)0 for either
+ * or both zeros, 2/0; the second macro stepping the pointer first (`D_0066C270++; D_0066C270[-1] = q`, `+= 1` or a
+ * comma form), 6/6; `RwUInt128 *_p = D_0066C270++; *_p = q` for the second, 41/17; the second zero plain, 25 (tmp1
+ * moves to $a1); both plain, 54/28; the first plain and the second a macro, 2/0; tmp1 set before or between the
+ * zeros, 25/23. */
 RwBool func_00392750(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpMeshPS2AllAsyncTextureUploadMacro(ps2AllPipeData);
