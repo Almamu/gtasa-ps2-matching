@@ -1006,7 +1006,7 @@ extern "C" void func_00367258(RwInt32 width, RwInt32 height, const void *pixels,
 }
 
 extern "C" void func_0034FA68(void *header);
-extern "C" void func_0034F1E8(RwUInt32 flags, RwUInt32 qwc);
+extern "C" RwBool func_0034F1E8(RwUInt32 flags, RwUInt32 qwc);
 extern RwUInt128 *D_0066C274;
 extern const RwInt32 D_0064F4C8[8] = {8, 8, 8, 8, 16, 16, 16, 16}; // a palette's width in the CLUT by depth - 1
 extern const RwInt32 D_0064F4E8[8] = {2, 2, 2, 2, 16, 16, 16, 16}; // and its height
@@ -1047,12 +1047,14 @@ typedef union
 // (the game's 0x64($sp) and 0x60($sp), 0x00367B44 and 0x00367B9C); with ext->mipPixels[level] in all of them the
 // slot's reduced address takes $fp, which the game gives the raster, and the raster is spilled. The other two uploads
 // and the NULL store keep ext->mipPixels[level] (through *mip as well, their call tails cross-jump into one).
-// TODO(#1121): draft (568 instructions to the original's 580, the same flow; the prebuilt chain's copies are
+// TODO(#1121): draft (570 instructions to the original's 580, the same flow; the prebuilt chain's copies are
 // ADD_TO_LOCAL_PKT statements, 0x00367668). Left: the game reaches the other two uploads' and the NULL store's chain
 // as ext + 0x3C made in the loop ($s5, 0x00367B50) plus level * 4 kept on the stack (0x5C($sp)), its frame 0x110 to
 // our 0x100; a mipPixels local for those gives that shape but spills the raster again. The unaligned block's
 // stand-in (TODO(#1502)); the prebuilt chain's loop schedule (the game keeps its pointer increments and the unrolled
-// loop's counter after the copies, 0x003676B8).
+// loop's counter after the copies, 0x003676B8). func_0034F1E8 returns its RwBool: the call's unused $v0 keeps the
+// mask out of $v0 (0x00367640), but the game reloads the address ahead of the mask's lui, as if the mask were a reload
+// of its own (0x0036763C).
 extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);

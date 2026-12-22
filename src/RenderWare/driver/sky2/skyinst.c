@@ -993,32 +993,23 @@ RwUInt128 D_00600FB0 = 0;
 RwUInt128 D_00600FC0[10] = {0};
 RwUInt128 D_006010D0 = 0;
 RwUInt128 D_00601110 = 0;
-extern RwReal D_00663244;
-extern RwReal D_00663248;
 
 /* Builds the VU1 dispatch's constant qwords: the DMA and VIF tags the dispatches send, the guard band's scale and
  * the batch sizes that fit VU1's memory (name from _rwSkyOverloadPipelines' call, 0x00366A08). The tags here are
- * per the VIF codes they hold (0x11 FLUSH, 0x15 MSCALF, 0x17 MSCNT, 0x6C UNPACK V4-32). Not matched yet (#1321):
- * draft (230 instructions, as the game's): the game makes all the tags first, spilling six to the stack
- * (0x003641D0-0x0036428C), and stores them after: each tag is written straight into its global (the asm's output a
- * pseudo of its own, which local-alloc leaves to the stack when it runs out of registers), the nonzero high halves
- * through tmp1, and the tags in the order the game stores them (D_00601000 third, 0x00364344).
- * TODO(#1321): the game spills six tags where this spills five (frame 0x100, here 0xF0), so the registers differ
- * throughout (219 lines; the old ltmp form was 230 but is the wrong shape). The extra pressure is the %hi of
- * D_00600FD0, which the game makes in the first block ($s5, 0x003643B0) and keeps across the batch-size loops for the
- * upload's zeroing at the end (0x003644C8); moving that zeroing ahead of the loops gives the game's frame and 173
- * lines, but the game's stores are at the end, so the source keeps them there. That %hi isn't loop.c's: gcse's PRE
- * (the .gcse dump's `PRE/HOIST: end of bb 0`) moves every %hi the end block makes up to the end of the first block,
- * as the block-based LCM finds them anticipated through both loops, and ours are D_00600FB0's, D_00600FF0's and
- * D_00600FC0 + 16's (all spilled and remade at the end). The game's tail is based on D_00600FC0 + 16 (the zeroing's
- * address in $v0, the tag's store at -0x10 from it, SyncDCache's range from it, 0x003644C8-0x003644F4) and its first
- * zero is stored before the tag (0x003644D4): the code's first word is zeroed before the tag is made, so cse's first
- * address is &D_00600FC0[1] (230 instructions, as the game's; 219 lines). Its %hi still goes to the stack (refs 3,
- * length 134, the last of global-alloc's order with no register free) where the game's gets $s5.
+ * per the VIF codes they hold (0x11 FLUSH, 0x15 MSCALF, 0x17 MSCNT, 0x6C UNPACK V4-32). Each tag is written straight
+ * into its global (the asm's output a pseudo of its own, which local-alloc leaves to the stack when it runs out of
+ * registers: the game makes them all first and spills six, 0x003641D0-0x0036428C), the nonzero high halves through
+ * tmp1. The guard band's scale comes after the UNPACK tags: its stores are then the first of the floats' and its
+ * address registers short-lived ($s5 and $v1, 0x00364330), which leaves six tags (D_00601110 to D_00600F70) on the
+ * stack and gives D_00600FC0 + 16's %hi (gcse's PRE copy at the end of the first block) $s5 across the batch-size
+ * loops (0x003643B0). The clip qwords' values are float literals (the .lit4 loads at 0x00364354 and 0x00364378): a
+ * constant isn't a load before sched2, so it waits for the scale's stores there, where a global's load ahead of them
+ * has to stay ahead.
  * The batch sizes count up past the last one that fits and step back (the restore store after each loop,
  * 0x00364430), with the 32 on the GIF tags' term: the vertices' qwords and the 32 in a term of their own after it,
- * whose literal fold moves onto the first term, so the sum adds the tags' term first (0x0036441C-0x00364420; the loops'
- * blocks are then the game's but for the second count's register, 0x00364440). */
+ * whose literal fold moves onto the first term, so the sum adds the tags' term first (0x0036441C-0x00364420).
+ * D_00600FF0's high half is tmp1's zero, set after tmp (cse would otherwise make tmp1's 0x11000000 its low half),
+ * and the upload's first qword is zeroed before its tag, so cse bases the tail on &D_00600FC0[1] (0x003644C8). */
 void initVu1DispatchStuff(void)
 {
     u_long tmp, tmp1;
@@ -1029,6 +1020,10 @@ void initVu1DispatchStuff(void)
     tmp = 0x10000003L;
     tmp1 = (u_long)0x6C0303F9 << 32;
     MAKE128(D_00601100, tmp1, tmp);
+    QWFLOATS(D_00601070)[0] =
+        (RwReal)D_006679F8->width / (D_00663240 - (RwReal)(D_006679F8->width >> 1));
+    QWFLOATS(D_00601070)[1] =
+        (RwReal)D_006679F8->height / (D_00663240 - (RwReal)(D_006679F8->height >> 1));
     MAKE128(D_00601000, 0L, 0L);
     tmp = ((u_long)0x30004000 << 32) | 1;
     tmp1 = 0x412L;
@@ -1052,14 +1047,14 @@ void initVu1DispatchStuff(void)
     tmp = ((u_long)0x020001E1 << 32) | 0x03000000;
     MAKE128(D_006010B0, 0L, tmp);
 
-    QWFLOATS(D_00601070)[0] =
-        (RwReal)D_006679F8->width / (D_00663240 - (RwReal)(D_006679F8->width >> 1));
-    QWFLOATS(D_00601070)[1] =
-        (RwReal)D_006679F8->height / (D_00663240 - (RwReal)(D_006679F8->height >> 1));
-    QWFLOATS(D_006010F0)[0] = QWFLOATS(D_006010F0)[1] = QWFLOATS(D_006010F0)[2] = QWFLOATS(D_006010F0)[3] =
-        D_00663244;
-    QWFLOATS(D_006010E0)[0] = QWFLOATS(D_006010E0)[1] = QWFLOATS(D_006010E0)[2] = D_00663248;
-    QWFLOATS(D_006010E0)[3] = D_00663244;
+    QWFLOATS(D_006010F0)[0] = 0.50200003f;
+    QWFLOATS(D_006010F0)[1] = 0.50200003f;
+    QWFLOATS(D_006010F0)[2] = 0.50200003f;
+    QWFLOATS(D_006010F0)[3] = 0.50200003f;
+    QWFLOATS(D_006010E0)[0] = 1.0000392f;
+    QWFLOATS(D_006010E0)[1] = 1.0000392f;
+    QWFLOATS(D_006010E0)[2] = 1.0000392f;
+    QWFLOATS(D_006010E0)[3] = 0.50200003f;
 
     /* the most vertices a batch takes: 12 qwords each, a GIF tag's 3 for each 16, and 32 more within 511 */
     D_00667ADC = 0;
@@ -1077,14 +1072,15 @@ void initVu1DispatchStuff(void)
     tmp1 = 0x11000000L;
     MAKE128(D_00600FB0, tmp1, tmp);
     tmp = 0x11000000L;
-    MAKE128(D_00600FF0, 0L, tmp);
-    tmp = 0x10000001L;
-    tmp1 = 0x6C0103D401000404L;
+    tmp1 = 0L;
+    MAKE128(D_00600FF0, tmp1, tmp);
     QWWORDS(D_00600FC0[1])[0] = 0;
-    MAKE128(D_00600FC0[0], tmp1, tmp);
     QWWORDS(D_00600FC0[1])[1] = 0;
     QWWORDS(D_00600FC0[1])[2] = 0;
     QWWORDS(D_00600FC0[1])[3] = 0;
+    tmp = 0x10000001L;
+    tmp1 = 0x6C0103D401000404L;
+    MAKE128(D_00600FC0[0], tmp1, tmp);
     SyncDCache(D_00600FC0, (RwUInt8 *)&D_00600FC0[10] - 1);
 }
 

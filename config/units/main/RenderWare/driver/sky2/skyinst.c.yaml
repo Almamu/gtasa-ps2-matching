@@ -65,5 +65,8 @@ matched:
 - func_00366148
 - func_00366418
 - func_003666D0
+- initVu1DispatchStuff
 constants:
+  initVu1DispatchStuff+0x1c4: 0x00663244
+  initVu1DispatchStuff+0x1e8: 0x00663248
   rcsid: 0x0064F3D8
