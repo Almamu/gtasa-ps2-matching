@@ -1494,53 +1494,47 @@ bool CCollision::ProcessLineTriangle(const CColLine &line, const CollisionVector
 // noreorder block, so it joins the block of the addresses: where an earlier asm volatile (TransformPoint) has left the
 // state's 0x80 set, that block takes it on and gets no CSE, so the spilled aTriangleIndicesB is reloaded for each index
 // (1246f4) and A's indices keep their andi (126408); after a `.set reorder` the block keeps its CSE (124800). Which of
-// the other three vertices' asm opens the noreorder block doesn't show in the code. Real names unknown
+// the other three vertices' asm opens the noreorder block doesn't show in the code. Each asm writes its quadword
+// straight into aQuads: one quadword local for the four is one value live across them all, where ProcessColModels
+// gives the plane's quadword a register of its own (v0, 1247b4). LOAD_COL_QUADS declares pPlane after the vertices'
+// pointers though it works out its address first, which numbers it above them (ProcessColModels' line loop has the
+// plane's address in t3, pV3's in t4, 125ed4). Real names unknown
 #define LOAD_COL_TRIANGLE_QUADS(aQuads, aVectors, triangle, plane)                                                     \
     {                                                                                                                  \
         const CollisionVector *pV1, *pV2, *pV3;                                                                        \
-        RwUInt128 q;                                                                                                   \
         pV3 = &aVectors[(triangle).m_nIndex3];                                                                         \
         pV2 = &aVectors[(triangle).m_nIndex2];                                                                         \
         pV1 = &aVectors[(triangle).m_nIndex1];                                                                         \
         asm(".set noreorder\n\t"                                                                                       \
             "lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tpextlw %0, $9, $10"               \
-            : "=r"(q) : "r"(pV1) : "$8", "$9", "$10");                                                                 \
-        aQuads[0] = q;                                                                                                 \
+            : "=r"((aQuads)[0]) : "r"(pV1) : "$8", "$9", "$10");                                                       \
         asm("lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tpextlw %0, $9, $10"             \
-            : "=r"(q) : "r"(pV2) : "$8", "$9", "$10");                                                                 \
-        aQuads[1] = q;                                                                                                 \
+            : "=r"((aQuads)[1]) : "r"(pV2) : "$8", "$9", "$10");                                                       \
         asm("lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tpextlw %0, $9, $10"             \
-            : "=r"(q) : "r"(pV3) : "$8", "$9", "$10");                                                                 \
-        aQuads[2] = q;                                                                                                 \
+            : "=r"((aQuads)[2]) : "r"(pV3) : "$8", "$9", "$10");                                                       \
         const CColTrianglePlane *pPlane = &(plane);                                                                    \
         asm("lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tlh $11, 6(%1)\n\t"               \
             "pextlw $11, $11, $9\n\tpextlw %0, $11, $10"                                                               \
-            : "=r"(q) : "r"(pPlane) : "$8", "$9", "$10", "$11");                                                       \
-        aQuads[3] = q;                                                                                                 \
+            : "=r"((aQuads)[3]) : "r"(pPlane) : "$8", "$9", "$10", "$11");                                             \
         asm(".set reorder");                                                                                           \
     }
 #define LOAD_COL_QUADS(aQuads, aVectors, index1, index2, index3, plane)                                                \
     {                                                                                                                  \
-        const CColTrianglePlane *pPlane = &(plane);                                                                    \
         const CollisionVector *pV1, *pV2, *pV3;                                                                        \
-        RwUInt128 q;                                                                                                   \
+        const CColTrianglePlane *pPlane = &(plane);                                                                    \
         pV3 = &aVectors[index3];                                                                                       \
         pV2 = &aVectors[index2];                                                                                       \
         pV1 = &aVectors[index1];                                                                                       \
         asm("lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tpextlw %0, $9, $10"             \
-            : "=r"(q) : "r"(pV1) : "$8", "$9", "$10");                                                                 \
-        aQuads[0] = q;                                                                                                 \
+            : "=r"((aQuads)[0]) : "r"(pV1) : "$8", "$9", "$10");                                                       \
         asm(".set noreorder\n\t"                                                                                       \
             "lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tpextlw %0, $9, $10"               \
-            : "=r"(q) : "r"(pV2) : "$8", "$9", "$10");                                                                 \
-        aQuads[1] = q;                                                                                                 \
+            : "=r"((aQuads)[1]) : "r"(pV2) : "$8", "$9", "$10");                                                       \
         asm("lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tpextlw %0, $9, $10"             \
-            : "=r"(q) : "r"(pV3) : "$8", "$9", "$10");                                                                 \
-        aQuads[2] = q;                                                                                                 \
+            : "=r"((aQuads)[2]) : "r"(pV3) : "$8", "$9", "$10");                                                       \
         asm("lh $8, 0(%1)\n\tlh $10, 4(%1)\n\tpextlw $10, $10, $8\n\tlh $9, 2(%1)\n\tlh $11, 6(%1)\n\t"               \
             "pextlw $11, $11, $9\n\tpextlw %0, $11, $10"                                                               \
-            : "=r"(q) : "r"(pPlane) : "$8", "$9", "$10", "$11");                                                       \
-        aQuads[3] = q;                                                                                                 \
+            : "=r"((aQuads)[3]) : "r"(pPlane) : "$8", "$9", "$10", "$11");                                             \
         asm(".set reorder");                                                                                           \
     }
 
@@ -2432,14 +2426,19 @@ inline void TransformAlignedVector(CVuVector &out, const CMatrix &mat, const CVe
 // the triangles tested by VU0 (B's list made by TestSphereTriangles, A's by the same loop written out; each listed
 // triangle tested while the next one loads), so no ProcessSphereTriangle or ProcessLineTriangle. The locals are declared
 // in the order of the game's spill slots (pMatAB's at 0x220, then bCollided, the sphere pointer, pLine, aSpheresA, ...)
-// and saved registers (pSphere's $s1 above j's $s2): see CONTRIBUTING's Metrowerks spilling. NONMATCHING: the frame,
-// the spill slots and the blocks are the game's, but from the first triangle loop on (1247b4) the colourer gives the
-// temporaries and the values hoisted out of the loops other registers (ours a2, a3, t5 for StoreSphereTriangleHit's
-// pointers where the game has a0-a2). The operations are the game's (tools/semantic-audit.py, 2026-12-22) and the line
-// cut's forwarding plays no part. First difference (mwcc-regalloc --game): in the first LOAD_COL_QUADS (1247b4), pV3
-// takes a2 where the game has v1, the register the spilled aVectors' reloads and pV1's address hold in ours; in the
-// second (124800) the two reloads of aVectors (sp+0x150) get a0 and a1, so both stay, where the game gives them t0 and
-// the local CSE after allocation keeps one
+// and saved registers (pSphere's $s1 above j's $s2): see CONTRIBUTING's Metrowerks spilling. Each hit's triangle is
+// read before the colpoint's A data is set (the triangle index's load comes first, 1249a8, 126188, 126a90), and a
+// disk's pSphere set before pSphereVu (124e2c). NONMATCHING (258 of 3498 instructions differ, 505 before those and
+// LOAD_COL_QUADS' quadwords and pPlane, 2026-12-22): the frame, the spill slots and the blocks are the game's, but in
+// the triangle loops the colourer gives the values hoisted out of the loop other registers. The operations are the
+// game's (tools/semantic-audit.py) and the line cut's forwarding plays no part. First difference (mwcc-regalloc
+// --game): in B's sphere loop the hoisted aQuads address (sp+0x3e0) takes a3 where the game has t5 (1247bc), so the
+// loop's pPlane, pV3 and pV2 take t3-t5 (the game's a3, t3, t4, 124824) and the two reloads of aVectorsB (sp+0x150) get
+// different registers and both stay, where the game gives them t0 and the local CSE after allocation keeps one
+// (12483c). The address is pushed in the second sweep with 84 neighbours, ahead of pPlane (sweep 2, 41), so pPlane
+// would need 5 more neighbours left in sweep 2 to be coloured first. The line loop's hoisted aQuads and line end
+// (125e50) are the same story: the game's v0/v1, ours t5/t6. In the hit blocks the game's `addu` of
+// &aTriangleIndicesB[i] has the index first (124808, 1255a0), which `aTriangleIndicesB + i` doesn't give either
 int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, const CMatrix &matB, CColModel &colModelB,
                                    CColPoint *aColPoints, CColPoint *aLineColPoints, float *aLineRatios,
                                    bool bReturnAllCollisions)
@@ -2657,8 +2656,8 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
                 LOAD_COL_QUADS(aQuads, aVectorsB, pHit[0], pHit[1], pHit[2], aPlanesB[pHit[3]]);
                 if (StoreSphereTriangleHit(*pSphere, aColPoints[nNoOfCollisions]))
                 {
-                    aColPoints[nNoOfCollisions].SetDataA(pSphere->m_data);
                     const CColTriangle &triangle = aTrianglesB[aTriangleIndicesB[i - 1]];
+                    aColPoints[nNoOfCollisions].SetDataA(pSphere->m_data);
                     aColPoints[nNoOfCollisions].SetSurfaceTypeB(triangle.m_nSurfaceType);
                     aColPoints[nNoOfCollisions].SetPieceTypeB(COLPOINT_PIECETYPE_DEFAULT);
                     aColPoints[nNoOfCollisions].SetLightingB(triangle.m_nLighting);
@@ -2679,8 +2678,8 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
 
             if (StoreSphereTriangleHit(*pSphere, aColPoints[nNoOfCollisions]))
             {
-                aColPoints[nNoOfCollisions].SetDataA(pSphere->m_data);
                 const CColTriangle &triangle = aTrianglesB[aTriangleIndicesB[i - 1]];
+                aColPoints[nNoOfCollisions].SetDataA(pSphere->m_data);
                 aColPoints[nNoOfCollisions].SetSurfaceTypeB(triangle.m_nSurfaceType);
                 aColPoints[nNoOfCollisions].SetPieceTypeB(COLPOINT_PIECETYPE_DEFAULT);
                 aColPoints[nNoOfCollisions].SetLightingB(triangle.m_nLighting);
@@ -2733,8 +2732,8 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
             if (TestSphereBox((CSphere &)aSpheresA[i], colModelB.GetBoundBox()))
             {
                 bCollided = false;
-                pSphereVu = &aSpheresA[i];
                 pSphere = &pColDataA->m_pDiskArray[i];
+                pSphereVu = &aSpheresA[i];
                 // a variable: the game keeps it in f21 for the resets below (124e5c, 125060, 125374). Name unknown
                 float fMaxDistanceSqr = 1.0e24f;
                 float fDistanceSqr = fMaxDistanceSqr;
@@ -2826,8 +2825,8 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
                         LOAD_COL_QUADS(aQuads, aVectorsB, pHit[0], pHit[1], pHit[2], aPlanesB[pHit[3]]);
                         if (StoreSphereTriangleHit(*pSphere, tempTriCol))
                         {
-                            tempTriCol.SetDataA(pSphere->m_data);
                             const CColTriangle &triangle = aTrianglesB[aTriangleIndicesB[j - 1]];
+                            tempTriCol.SetDataA(pSphere->m_data);
                             tempTriCol.SetSurfaceTypeB(triangle.m_nSurfaceType);
                             tempTriCol.SetPieceTypeB(COLPOINT_PIECETYPE_DEFAULT);
                             tempTriCol.SetLightingB(triangle.m_nLighting);
@@ -2847,8 +2846,8 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
                     tempTriCol.SetDepth(-1.0f);
                     if (StoreSphereTriangleHit(*pSphere, tempTriCol))
                     {
-                        tempTriCol.SetDataA(pSphere->m_data);
                         const CColTriangle &triangle = aTrianglesB[aTriangleIndicesB[j - 1]];
+                        tempTriCol.SetDataA(pSphere->m_data);
                         tempTriCol.SetSurfaceTypeB(triangle.m_nSurfaceType);
                         tempTriCol.SetPieceTypeB(COLPOINT_PIECETYPE_DEFAULT);
                         tempTriCol.SetLightingB(triangle.m_nLighting);
@@ -2922,9 +2921,9 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
                     LOAD_COL_QUADS(aQuads, aVectorsB, pHit[0], pHit[1], pHit[2], aPlanesB[pHit[3]]);
                     if (StoreLineTriangleHitPoint(aLineColPoints[j], aLineRatios[j]))
                     {
+                        const CColTriangle &triangle = aTrianglesB[aTriangleIndicesB[i - 1]];
                         aLineColPoints[j].SetSurfaceTypeA(0);
                         aLineColPoints[j].SetPieceTypeA(COLPOINT_PIECETYPE_DEFAULT);
-                        const CColTriangle &triangle = aTrianglesB[aTriangleIndicesB[i - 1]];
                         aLineColPoints[j].SetSurfaceTypeB(triangle.m_nSurfaceType);
                         aLineColPoints[j].SetPieceTypeB(COLPOINT_PIECETYPE_DEFAULT);
                         aLineColPoints[j].SetLightingB(triangle.m_nLighting);
@@ -2935,9 +2934,9 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
 
                 if (StoreLineTriangleHitPoint(aLineColPoints[j], aLineRatios[j]))
                 {
+                    const CColTriangle &triangle = aTrianglesB[aTriangleIndicesB[i - 1]];
                     aLineColPoints[j].SetSurfaceTypeA(0);
                     aLineColPoints[j].SetPieceTypeA(COLPOINT_PIECETYPE_DEFAULT);
-                    const CColTriangle &triangle = aTrianglesB[aTriangleIndicesB[i - 1]];
                     aLineColPoints[j].SetSurfaceTypeB(triangle.m_nSurfaceType);
                     aLineColPoints[j].SetPieceTypeB(COLPOINT_PIECETYPE_DEFAULT);
                     aLineColPoints[j].SetLightingB(triangle.m_nLighting);
@@ -2982,7 +2981,9 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
             CalculateTrianglePlanes(&colModelA);
             aPlanesA = pColDataA->m_pTrianglePlaneArray;
 
-            // TestSphereTriangles on all of A's triangles, but a full list ends the loop rather than the test
+            // TestSphereTriangles on all of A's triangles, but a full list ends the loop rather than the test. The
+            // loop loads each triangle as TestSphereTriangles does, the plane's address last (126574); the first one's
+            // plane address comes first (LOAD_COL_QUADS, 126408)
             CColTriangle *pTriangle = aTrianglesA;
             CColTriangle *pLast;
             LOAD_COL_QUADS(aQuads, aVectorsA, pTriangle->m_nIndex1, pTriangle->m_nIndex2, pTriangle->m_nIndex3,
@@ -2992,8 +2993,7 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
             {
                 pLast = pTriangle;
                 pTriangle++;
-                LOAD_COL_QUADS(aQuads, aVectorsA, pTriangle->m_nIndex1, pTriangle->m_nIndex2, pTriangle->m_nIndex3,
-                               aPlanesA[i]);
+                LOAD_COL_TRIANGLE_QUADS(aQuads, aVectorsA, *pTriangle, aPlanesA[i]);
                 if (LineTriangleTestResult())
                 {
                     aTriangleIndicesA[nNoOfTriangleIndicesA + 0] = pLast->m_nIndex1;
@@ -3045,9 +3045,9 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
                     LOAD_COL_QUADS(aQuads, aVectorsA, pHit[0], pHit[1], pHit[2], aPlanesA[pHit[3]]);
                     if (StoreSphereTriangleHit(*pSphere, aColPoints[nNoOfCollisions]))
                     {
-                        bCollided = true;
-                        aColPoints[nNoOfCollisions].SetDataA(pSphere->m_data);
                         const CColTriangle &triangle = aTrianglesA[aTriangleIndicesA[i - 1]];
+                        aColPoints[nNoOfCollisions].SetDataA(pSphere->m_data);
+                        bCollided = true;
                         aColPoints[nNoOfCollisions].SetSurfaceTypeB(triangle.m_nSurfaceType);
                         aColPoints[nNoOfCollisions].SetPieceTypeB(COLPOINT_PIECETYPE_DEFAULT);
                         aColPoints[nNoOfCollisions].SetLightingB(triangle.m_nLighting);
@@ -3057,9 +3057,9 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
 
                 if (StoreSphereTriangleHit(*pSphere, aColPoints[nNoOfCollisions]))
                 {
-                    bCollided = true;
-                    aColPoints[nNoOfCollisions].SetDataA(pSphere->m_data);
                     const CColTriangle &triangle = aTrianglesA[aTriangleIndicesA[i - 1]];
+                    aColPoints[nNoOfCollisions].SetDataA(pSphere->m_data);
+                    bCollided = true;
                     aColPoints[nNoOfCollisions].SetSurfaceTypeB(triangle.m_nSurfaceType);
                     aColPoints[nNoOfCollisions].SetPieceTypeB(COLPOINT_PIECETYPE_DEFAULT);
                     aColPoints[nNoOfCollisions].SetLightingB(triangle.m_nLighting);

@@ -2183,7 +2183,9 @@ void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, in
 // and halfWidth simplifies after it: it would need more than 54 neighbours left then (27 / 54 = 0.5) to go first.
 // In the last colouring sweep the game pops
 // the drops' counter and offset (s0, s1), packet, fadeShade and shade (s2-s4), with numDrops and the UV(8, 8)
-// constant pushed before them (s5, s6); here fadeShade is pushed optimistically and numDrops stays in the last sweep
+// constant pushed before them (s5, s6); here fadeShade is pushed optimistically and numDrops stays in the last sweep.
+// halfWidth worked out before the drops' loop (216), next to numDrops (613) or ahead of `drop = 0` (237), or `x < width
+// / 2` with no local (235), are all further off (2026-12-22)
 static RwInt32 *gpFogOverrideStripY;  // real name unknown: each strip's drop, counting down from 72
 static RwInt32 *gpFogOverrideStripX;  // real name unknown: each strip's random narrowing
 static RwInt32 gFogOverrideFlicker;  // real name unknown: set here, read nowhere
