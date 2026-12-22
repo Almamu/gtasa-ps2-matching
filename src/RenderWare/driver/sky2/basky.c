@@ -977,7 +977,10 @@ extern RwReal _rwV3dNormalize(RwV3d *out, const RwV3d *in);
  * halves, if the game reloads one of them; the DI mask (0x003510C8, $v0 with $v1 free) can't be one after any of
  * them. A pseudo for 5 shared by both tests (a local) takes $s0 instead. Reload only loads a REG_EQUIV memory
  * pseudo from its memory when the pseudo has no hard register (reg_renumber < 0), and the two loads' pseudos here are
- * local to their block with registers free (the halves in variables of their own give the same code). */
+ * local to their block with registers free (the halves in variables of their own give the same code). The 2048
+ * in a variable of its own, as a long constant or the halves' differences as u_long (20, 20, 24 lines) leave the
+ * copies the only insns that spill (reg 2-5, .greg): it is a local pseudo with $v1 free. No packet write here has an
+ * address reload can't take (all gp or small offsets) or a TImode/DImode constant store. */
 RwBool SkyCameraBeginUpdate(void *out, void *cameraIn, RwInt32 flags)
 {
     RwCamera *camera = (RwCamera *)cameraIn;
