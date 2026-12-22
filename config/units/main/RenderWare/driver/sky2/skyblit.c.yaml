@@ -6,6 +6,7 @@ matched:
 - _rwSkyRasterClearRect
 - _rwSkyRasterFinaliseStart
 - _rwSkyRasterInitiateStop
+- _rwSkyRasterRenderFast
 - _rwSkyRasterSetContext
 - func_0035B830
 - func_0035BA88
@@ -14,4 +15,5 @@ matched:
 - skyBlitRasterSetTexRegs
 - unScaledSpriteClip
 constants:
+  _rwSkyRasterRenderFast+0x330: 0x0064F140
   skyBlitRasterSetTexRegs+0x1c8: 0x0064EF60

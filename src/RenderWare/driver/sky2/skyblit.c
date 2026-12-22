@@ -319,7 +319,7 @@ void skyBlitRasterSetTexRegs(RwRaster *raster)
 }
 
 extern RwRaster *RwRasterSubRaster(RwRaster *subRaster, RwRaster *raster, RwRect *rect);
-extern RwBool RpSkyTexCacheReleaseRaster(RwRaster *raster);
+extern void RpSkyTexCacheReleaseRaster(RwRaster *raster);
 // The sky driver's sprite helpers (no symbols yet): called once before the strips (with the camera raster type), once
 // per strip (screen corners, texel coordinates in 1/16ths, alpha blending on or off) and once after them.
 extern void func_0035B830(RwInt32 type);
@@ -409,11 +409,15 @@ extern int func_005459B0(void); // EIntr (0x005459B0), unnamed in the SDK symbol
 // texture strips through the two blit rasters; a system-memory one is blended pixel by pixel.
 // The destination test before the switch is only the source's type (sltiu on cType - 1, 0x0035C97C); a ZBUFFER
 // destination is the switch's case.
+// As in _rwSkyRasterRenderFast the pixel switch's default comes first (no `return FALSE` falls into the epilogue, and
+// the raster type test's copy is kept, 0x0035C98C), the bytes per pixel come before the offsets are taken off and the
+// 4-bit pad is taken in two steps.
 // TODO(#1269): near-miss (1756 of the original's 1773 instructions, the same blocks and macros). Left: register
 // allocation (the original keeps the raster in $fp, here $s7: in gcc-regalloc's replay a pointer ahead of it in the
-// priority order takes $s7 in its first pass where the game's has it taken already), the shared `return FALSE` block
-// that gcc's cross-jumping keeps (the original keeps the one after the raster type test), the tails it cross-jumps
-// between the blend arms and scheduling.
+// priority order takes $s7 in its first pass where the game's has it taken already; in the 8-bit 1555 blends the
+// alpha test's `& 0x8000` needs one of its two mentions a loop level out, refs 7 for 8, to leave $v0 to the CLUT
+// index, 0x0035CF78), the tails it cross-jumps between the blend arms (the game tests one 8-bit arm's `locked` before
+// jumping to the shared unlock, 0x0035D7A0) and scheduling.
 RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -498,18 +502,23 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
         if (!raster->cpPixels)
             return FALSE;
 
-        dstRect.x -= skyCurRas->nOffsetX;
-        dstRect.y -= skyCurRas->nOffsetY;
         dstBpp = (skyCurRas->depth + 7) >> 3;
         srcBpp = (raster->depth + 7) >> 3;
+        dstRect.x -= skyCurRas->nOffsetX;
+        dstRect.y -= skyCurRas->nOffsetY;
         if (raster->depth == 4)
-            srcPad = raster->stride - dstRect.w / 2 - ((srcRect.x & 1) & (dstRect.w & 1));
+        {
+            srcPad = raster->stride - dstRect.w / 2;
+            srcPad -= (srcRect.x & 1) & (dstRect.w & 1);
+        }
         else
             srcPad = raster->stride / srcBpp - dstRect.w;
         dstPad = skyCurRas->stride / dstBpp - dstRect.w;
 
         switch (dstBpp * 10 + srcBpp)
         {
+        default:
+            return FALSE;
         case 44:
         {
             RwUInt32 *dst = (RwUInt32 *)(skyCurRas->cpPixels + skyCurRas->stride * dstRect.y + dstBpp * dstRect.x);
@@ -891,7 +900,6 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
             return TRUE;
         }
         }
-        return FALSE;
     }
     }
 }
@@ -901,9 +909,10 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 // A 4-bit source's column is unsigned (srl, 0x0035EE58), the even pixel's index tested first. The 4-bit 8888-palette
 // blend onto a 1555 destination is written once per nibble: the game has the opaque arm twice and the blend once,
 // cross-jumped (0x0035F8B4-0x0035F970).
+// The pixel switch's default comes first and the bytes per pixel before the offsets, as in _rwSkyRasterRenderFast.
 // TODO(#1269): near-miss (1430 of the original's 1432 instructions, the same cases, loops and blends). Left: register
 // allocation (the original spills the raster to the stack, here $fp holds it, so the blends' stores aren't
-// cross-jumped into one tail), the shared `return FALSE` block as in _rwSkyRasterRender.
+// cross-jumped into one tail).
 RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -994,10 +1003,10 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
         if (!raster->cpPixels)
             return FALSE;
 
-        dstRect.x -= skyCurRas->nOffsetX;
-        dstRect.y -= skyCurRas->nOffsetY;
         dstBpp = (skyCurRas->depth + 7) >> 3;
         srcBpp = (raster->depth + 7) >> 3;
+        dstRect.x -= skyCurRas->nOffsetX;
+        dstRect.y -= skyCurRas->nOffsetY;
         dstW = dstRect.w;
         dstH = dstRect.h;
         srcW = srcRect.w;
@@ -1011,6 +1020,8 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
 
         switch (dstBpp * 10 + srcBpp)
         {
+        default:
+            return FALSE;
         case 44:
         {
             while (dstRect.h--)
@@ -1466,7 +1477,6 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
             return TRUE;
         }
         }
-        return FALSE;
     }
     }
 }
@@ -1476,8 +1486,14 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
 // The conversions are SKYCONVERT* statements with the pointers stepped after them: the loops unroll as the game's
 // (four times for 32 to 16 bits, 0x00360A1C) and each pixel's code stays in one piece (0x0035FF7C).
 // The 8-bit source's 1555 tests mask the format to its low bits as the others do (andi, 0x00360CF4).
-// TODO(#1269): near-miss (1673 of the original's 1669 instructions, the same blocks). Left: register allocation, the
-// shared `return FALSE` block as in _rwSkyRasterRender, and the order of the depth loads before the pads (0x0035FD54).
+// Every `return FALSE` shares the raster type test's copy (0x0035FBA8): the camera/zbuffer test and the target's are
+// two statements (that copy follows a jump around it and the next insn loads $v0, so jump2 skips it once something
+// has changed), and the pixel switch's default comes first, so no `return FALSE` falls into the epilogue.
+// The bytes per pixel come before the offsets are taken off (0x0035FD54), the 4-bit pad is taken in two steps (one
+// register, 0x0035FDB0) and the copy's bytes are read before the pointers (0x0035FE68).
+// The 32 to 16-bit case breaks to a `return TRUE` after the switch, so the row loop's entry test is threaded to the
+// break's target and no label follows the loop: loop.c sees other exits and doesn't hoist dstRect.w out of the rows
+// (0x00360A00). With a `return TRUE` in place it does (its 16-bit stores can't alias the int); the others return.
 RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -1501,8 +1517,9 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
     if (!unScaledSpriteClip(&srcRect, &dstRect))
         return TRUE;
 
-    if (raster->cType == rwRASTERTYPEZBUFFER || raster->cType == rwRASTERTYPECAMERA ||
-        skyCurRas->cType == rwRASTERTYPEZBUFFER)
+    if (raster->cType == rwRASTERTYPEZBUFFER || raster->cType == rwRASTERTYPECAMERA)
+        return FALSE;
+    if (skyCurRas->cType == rwRASTERTYPEZBUFFER)
         return FALSE;
 
     switch (skyCurRas->cType)
@@ -1563,24 +1580,29 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
         if (!raster->cpPixels)
             return FALSE;
 
-        dstRect.x -= skyCurRas->nOffsetX;
-        dstRect.y -= skyCurRas->nOffsetY;
         dstBpp = (skyCurRas->depth + 7) >> 3;
         srcBpp = (raster->depth + 7) >> 3;
+        dstRect.x -= skyCurRas->nOffsetX;
+        dstRect.y -= skyCurRas->nOffsetY;
         if (raster->depth == 4)
-            srcPad = raster->stride - dstRect.w / 2 - ((srcRect.x & 1) & (dstRect.w & 1));
+        {
+            srcPad = raster->stride - dstRect.w / 2;
+            srcPad -= (srcRect.x & 1) & (dstRect.w & 1);
+        }
         else
             srcPad = raster->stride / srcBpp - dstRect.w;
         dstPad = skyCurRas->stride / dstBpp - dstRect.w;
 
         switch (dstBpp * 10 + srcBpp)
         {
+        default:
+            return FALSE;
         case 22:
         case 44:
         {
+            RwInt32 bytes = (skyCurRas->depth + 7) >> 3;
             RwUInt8 *dst = skyCurRas->cpPixels + skyCurRas->stride * dstRect.y + dstBpp * dstRect.x;
             RwUInt8 *src = raster->cpPixels + raster->stride * srcRect.y + srcBpp * srcRect.x;
-            RwInt32 bytes = (skyCurRas->depth + 7) >> 3;
 
             while (dstRect.h--)
             {
@@ -1745,7 +1767,7 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
                 src += srcPad;
                 dst += dstPad;
             }
-            return TRUE;
+            break;
         }
         case 21:
         {
@@ -1865,7 +1887,7 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
             return TRUE;
         }
         }
-        return FALSE;
+        return TRUE;
     }
     }
 }
