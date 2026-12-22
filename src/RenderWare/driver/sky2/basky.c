@@ -2134,19 +2134,18 @@ extern void func_00366E28(RwRaster *raster);
  * store's join (0x00354D10), where a store in each arm leaves one in each of them.
  * The palette's SyncDCache end is integer arithmetic, the size first, as the other arm's end is (0x00354D84: the
  * game adds the palette to the size; `palette + size` as pointers, cast or not, keeps the palette first).
- * TODO(#1121): draft, the same flow and the game's 1743 instructions, 52 lines differing. Left: register allocation
- * (the mip loop's height and row size in $a3/$a2, 0x00353A8C, which the game multiplies after the level's tbw
- * address, 0x00353B30: gcc-regalloc --game gets them, and the tbw address's $a2, with the row size at 8 refs or more,
- * from 4, or the height at 7 or less, from 15 (a row size variable reused for the level's size, or multiplied by the
- * height in place, gets there but leaves the game's separate temporaries); the CLUT page divisions' palette width
- * reload and palOffset in $v0, 0x00353FA0; the PSMCT16 palette position's &offsets[last] in $t3, 0x003541F4) and
- * a multiply one slot early in sched2 (0x00353E38). The CLUT pages: the game's product doesn't take the width
- * quotient's register (`mult $v0, $a0, $v1`, 0x00353FD8), so it is a pseudo local-alloc can't tie, one live outside
- * the block. Held in pagesHigh or pagesWide (mentioned before, so cse keeps the copy) the block is the game's but for
- * the product's register (ours $a0; 46 and 45 lines) and the texture's pages swap or get a copy; a new variable,
- * tw/th, `size +=` or a separate width or height quotient don't get it. Our &offsets[last] lives 32-42 in the
- * sched1 order (v1), the PSMT8 arm's 12-32 (t1). Wrapping the loop, or the level's size, in MACRO_START/STOP raises
- * the line count to 395 and 102. */
+ * The mip loop's level size is one variable for both sizes, the level's bytes and its rows' (height times the row
+ * size, shifted to words at its use): set in two places it is a global pseudo, so the system memory size's product
+ * doesn't tie to the shift and local-alloc gives the level's tbw offset $v0 and the product $v1 (0x00353B30), and
+ * global-alloc the tbw address, the row size and the height $a2, $a2 and $a3 (0x00353A8C, 0x00353CF8).
+ * The plain texture's page count is one variable for the texture's pages and the palette's CLUT pages: a pseudo
+ * set in two blocks, the CLUT product doesn't take the width quotient's register (`mult $v0, $a0, $v1`, 0x00353FD8).
+ * The palette position reads the last level's offset into a variable first, in each arm: the PSMCT16 arm's address
+ * of it then lives long enough in the sched1 order to get $t3 (0x003541F4).
+ * The palette's system memory size is stored after the MIPTBP words: its multiply then follows tbp[6]'s shift in
+ * the sched1 order, which sched2's luid tie-break keeps (0x00353E38).
+ * The palette sizes are set in the order that gives the game's stack stores (0x00353878, 0x00353930), and the camera's
+ * stride before its original (0x003550B4). */
 RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -2223,9 +2222,9 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
             switch (raster->cFormat & ((rwRASTERFORMATPAL4 | rwRASTERFORMATPAL8) >> 8))
             {
             case 0:
-                palBytes = 0;
                 palHeight = 0;
                 palWidth = 0;
+                palBytes = 0;
                 clutPageHeight = 0;
                 clutPageWidth = 0;
                 switch (raster->cFormat & (rwRASTERFORMATPIXELFORMATMASK >> 8))
@@ -2248,8 +2247,8 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
             case rwRASTERFORMATPAL4 >> 8:
                 ext->lsb |= SCE_GS_PSMT4 << 20;
                 ext->msb |= 0x20000004;
-                palHeight = 2;
                 palWidth = 8;
+                palHeight = 2;
                 switch (raster->cFormat & (rwRASTERFORMATPIXELFORMATMASK >> 8))
                 {
                 case rwRASTERFORMAT1555 >> 8:
@@ -2321,8 +2320,10 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                 {
                     RwUInt32 rowBytes;
                     RwUInt32 block;
+                    RwUInt32 levelSize;
 
-                    sysMemSize += (((raster->depth * width * height) >> 3) + 15) & ~15;
+                    levelSize = (raster->depth * width * height) >> 3;
+                    sysMemSize += (levelSize + 15) & ~15;
                     tbw[level] = (pageWidth < width) ? width >> 6 : pageWidth >> 6;
                     rowBytes = (RwUInt32)((raster->depth * (tbw[level] << 6)) >> 3);
                     if (tbw[level] != lastTbw)
@@ -2356,7 +2357,8 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                         break;
                     }
                     levelStart = texSize;
-                    texSize = (texSize + ((height * rowBytes) >> 2) + 63) & ~63;
+                    levelSize = height * rowBytes;
+                    texSize = (texSize + (levelSize >> 2) + 63) & ~63;
                     level++;
                     width >>= 1;
                     height >>= 1;
@@ -2365,7 +2367,6 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                 func_003522D8(raster->width, raster->height, (ext->lsb >> 20) & 0x3F, tbp, tbw, offsets, &texSize,
                               &palOffset);
 
-                ext->sysMemPalSize = palWidth * palHeight * palBytes;
                 {
                     u_long miptbp;
 
@@ -2380,6 +2381,7 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                     ext->miptbp2Lsb = (RwUInt32)miptbp;
                     ext->miptbp2Msb = (RwUInt32)(miptbp >> 32);
                 }
+                ext->sysMemPalSize = palWidth * palHeight * palBytes;
                 ext->nTexCacheSize = texSize;
                 if (ext->sysMemPalSize)
                 {
@@ -2395,6 +2397,7 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
             {
                 RwUInt32 pagesWide;
                 RwUInt32 size;
+                RwUInt32 pages;
 
                 ext->sysMemSize = (raster->height * raster->stride + 15) & ~15U;
                 ext->miptbp1Lsb = 0x4000;
@@ -2411,7 +2414,8 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                 /* rounded to pages as the palette arm's size is: combine drops this mask (the low bits are known
                  * zero), but cse has given its constant a register by then, which the palette arm's mask reuses
                  * (0x00353ED8) */
-                size = (pagesWide * pagesHigh << 11) & ~0x7FF;
+                pages = pagesWide * pagesHigh;
+                size = (pages << 11) & ~0x7FF;
                 ext->nTexCacheSize = size;
                 if (ext->sysMemPalSize)
                 {
@@ -2424,9 +2428,9 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                     else
                     {
                         ext->palOffset = size >> 6;
-                        ext->nTexCacheSize = (size + ((palWidth + (clutPageWidth - 1)) / clutPageWidth) *
-                                                         ((palHeight + (clutPageHeight - 1)) / clutPageHeight) * 0x800) &
-                                             ~0x7FF;
+                        pages = ((palWidth + (clutPageWidth - 1)) / clutPageWidth) *
+                                ((palHeight + (clutPageHeight - 1)) / clutPageHeight);
+                        ext->nTexCacheSize = (size + pages * 0x800) & ~0x7FF;
                     }
                 }
                 else
@@ -2456,10 +2460,11 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                         if (tbw[last] == 2)
                         {
                             /* the palette's place in the texture's buffer seen as PSMCT32 */
+                            RwUInt32 lastOffset = offsets[last];
                             RwInt32 base = (RwInt32)((tbp[last] & ~0x1E) | ((tbp[last] & 2) << 2) |
                                                      ((tbp[last] & 4) >> 1) | ((tbp[last] & 8) << 1) |
                                                      ((tbp[last] & 0x10) >> 2)) -
-                                         ((offsets[last] & 0x7FF) >> 4) - ((offsets[last] >> 17) & 0x3F8);
+                                         ((lastOffset & 0x7FF) >> 4) - ((lastOffset >> 17) & 0x3F8);
                             RwUInt32 cbp = (ext->palOffset & ~0x1E) | ((ext->palOffset & 2) << 2) |
                                            ((ext->palOffset & 4) >> 1) | ((ext->palOffset & 8) << 1) |
                                            ((ext->palOffset & 0x10) >> 2);
@@ -2483,10 +2488,11 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                         if (tbw[last] == 2)
                         {
                             /* the palette's place in the texture's buffer seen as PSMCT16 */
+                            RwUInt32 lastOffset = offsets[last];
                             RwInt32 base = (RwInt32)((tbp[last] & ~0x1F) | ((tbp[last] & 1) << 2) |
                                                      ((tbp[last] & 2) >> 1) | ((tbp[last] & 4) << 1) |
                                                      ((tbp[last] & 8) >> 2) | (tbp[last] & 0x10)) -
-                                         ((offsets[last] & 0x7FF) >> 5) - ((offsets[last] >> 18) & 0x1FC);
+                                         ((lastOffset & 0x7FF) >> 5) - ((lastOffset >> 18) & 0x1FC);
                             RwUInt32 cbp = (ext->palOffset & ~0x1F) | ((ext->palOffset & 1) << 2) |
                                            ((ext->palOffset & 2) >> 1) | ((ext->palOffset & 4) << 1) |
                                            ((ext->palOffset & 8) >> 2) | (ext->palOffset & 0x10);
@@ -2794,8 +2800,8 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
             raster->cFlags = rwRASTERDONTALLOCATE;
             raster->cpPixels = NULL;
             raster->originalPixels = NULL;
-            raster->originalStride = stride;
             raster->stride = stride;
+            raster->originalStride = stride;
             break;
         }
         default:

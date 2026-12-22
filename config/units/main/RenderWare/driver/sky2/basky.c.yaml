@@ -73,6 +73,7 @@ matched:
 - SkyStart
 - SkySystem
 - _rwSkyMatrixMultiply
+- _rwSkyRasterCreate
 - _rwSkyRasterDestroy
 - _rwSkyRasterLock
 - _rwSkyRasterSubRaster
@@ -115,6 +116,9 @@ constants:
   SkyRenderStateSet+0x8ec: 0x0064E4B0
   SkyRenderStateSet+0xa00: 0x00663238
   SkySystem+0x20: 0x0064EE50
+  _rwSkyRasterCreate+0xcc: 0x0064EB00
+  _rwSkyRasterCreate+0x690: 0x0064EB20
+  _rwSkyRasterCreate+0xd2c: 0x0064EB80
   _rwSkyRasterLock+0x68c: 0x0064ED60
   func_00351D58+0x30: 0x0064E5F0
   func_00351D58+0xb8: 0x0064E610
