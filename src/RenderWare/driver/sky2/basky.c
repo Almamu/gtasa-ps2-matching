@@ -1593,13 +1593,15 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * tbw[i]'s, and its one PRE pseudo covers only the offsets loop, as the game's ($fp, while numFree keeps $fp across
  * the first loop; with i, it spans both loops and is spilled: gcc-regalloc --game then gets 52 of 53 at best).
  * TODO(#1121): draft, the same flow (1227 instructions, with the unit's -fmove-all-movables, which gives the frame's
- * size). Left: global allocation (gcc-regalloc --game gets all 53 with the PRE pseudo at 30 refs, four more, ahead
- * of i, and blockWidth at 157, six fewer: two mentions more of the one in the offsets loop, three fewer of the other,
- * maybe two in each swizzle, whose divisions' trap_ifs outlive cse); the narrow level's "beside" block (0x003526CC) merged
- * whole with the small level's instead of sharing its tail; and the level placed below the last (0x00352AB4): the
- * game adds its height under a movn on blockHeight (0x00352AC8), as if-conversion of `if (blockHeight) yOffset +=
- * height` after cse would leave (jump1 converts it first: 371). (Its tbp[i] now goes through the loop's &tbp[i] giv,
- * $s3, as the game's: no i << 3 for cse to carry into it across the "beside" test's label.)
+ * size). The offsets loop's swizzle takes its block counts from variables but for the divisors: each division keeps
+ * its trap_if past cse, so the seven divisions by blockWidth gave it 163 refs; with four it has the game's 157 and
+ * comes after clutBlock ($s7, $s6). Left: global allocation (gcc-regalloc --game gets all 53 with the PRE pseudo at 29
+ * refs or more, from 26, ahead of i; i at 55 doesn't; separate CT32/CT24, T8H/T4H and Z32/Z24 cases that jump2 could
+ * merge give it 30 but lengthen clutBlock and blockWidth past each other); the narrow level's "beside" block
+ * (0x003526CC) merged whole with the small level's instead of sharing its tail; and the level placed below the last
+ * (0x00352AB4): the game adds its height under a movn on blockHeight (0x00352AC8), as if-conversion of `if
+ * (blockHeight) yOffset += height` after cse would leave (jump1 converts it first: 371). (Its tbp[i] now goes through
+ * the loop's &tbp[i] giv, $s3, as the game's: no i << 3 for cse to carry into it across the "beside" test's label.)
  * The buffer width and base are a block's own around the offsets loop: the game's spill slots (pseudo order) put
  * them after the first loop's hoisted array addresses and pageWidth >> 6 (0xEC-0xF8, then 0x100 and 0x110), which
  * function-scope variables, numbered before any code, can't give. &levelBase's hoisted copy is gcse's PRE copy,
@@ -1883,11 +1885,18 @@ void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u
 
             if ((bufWidth << 6) / pageWidth > 1)
             {
-                tbp[i] = (tbp[i] & ~(((bufWidth << 11) / pageWidth) - (pageWidth / blockWidth))) |
-                         ((tbp[i] & (((bufWidth << 6) / blockWidth) - (pageWidth / blockWidth))) *
-                          (((bufWidth << 11) / pageWidth) / ((bufWidth << 6) / blockWidth))) |
-                         ((tbp[i] & (((bufWidth << 11) / pageWidth) - ((bufWidth << 6) / blockWidth))) /
-                          (((bufWidth << 6) / blockWidth) / (pageWidth / blockWidth)));
+                /* The blocks of a row of the buffer's pages, and the buffer's and a page's width in blocks */
+                RwUInt32 rowBlocks = (bufWidth << 11) / pageWidth;
+                RwUInt32 bufBlocks = (bufWidth << 6) / blockWidth;
+                RwUInt32 pageBlocks = pageWidth / blockWidth;
+
+                /* TODO(#1590): the two divisors and the last term's row are written out, not taken from the
+                 * variables: each keeps its own division's trap (the game's dead divu at 0x00352FB4 and 0x00353018,
+                 * and the page width check at 0x00353000) */
+                tbp[i] = (tbp[i] & ~(rowBlocks - pageBlocks)) |
+                         ((tbp[i] & (bufBlocks - pageBlocks)) * (rowBlocks / ((bufWidth << 6) / blockWidth))) |
+                         ((tbp[i] & (((bufWidth << 11) / pageWidth) - bufBlocks)) /
+                          (bufBlocks / (pageWidth / blockWidth)));
             }
 
             switch (psm)
