@@ -504,7 +504,10 @@ bool CTaskSimpleCarAlign::SetPedPosition(CPed *pPed)
 // third GetForward, where the first `vCar * alpha` (a temporary, built z, y, x) is, and numbered from the second
 // occurrences (x, y: x is numbered last and gets $f20, as in the game); the game's x first needs a first occurrence
 // built x, y (CONTRIBUTING.md, common subexpressions). A member-wise CVector (FromMultiply) gives the order but numbers
-// the products at its declaration (8 differ)
+// the products at its declaration (8 differ: x f22, y f20, the third GetForward's cos f21, where the game has x f20,
+// y f21, cos f22; all three first-sweep values, so it needs x numbered after y). Android's form (libGTASA's DWARF:
+// APrime at 735, `APrime *= alpha` 737, B and vForward by FromSubtract, 739 and 741) copies vCar into APrime through
+// memory here (ld/sd, 46 differ), which the game doesn't, so the PS2's text isn't Android's there
 void CTaskSimpleCarAlign::FixHeading(CPed *pPed)
 {
     if (m_pTargetVehicle && m_pTargetVehicle->GetBaseVehicleType() == VEHICLE_TYPE_CAR)

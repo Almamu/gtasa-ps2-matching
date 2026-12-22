@@ -38,6 +38,7 @@ matched:
 - GenerateCarCreationCoors2__8CCarCtrlF7CVectorfffbffP7CVectorP12CNodeAddressP12CNodeAddressPfb
 - GenerateEmergencyServicesCar__8CCarCtrlFv
 - GenerateOneEmergencyServicesCar__8CCarCtrlFUi7CVector
+- GenerateOneRandomCar__8CCarCtrlFv
 - GenerateRandomCars__8CCarCtrlFv
 - GetAIHeliToAttackPlayer__8CCarCtrlFP11CAutomobile
 - GetAIHeliToFlyInDirection__8CCarCtrlFP11CAutomobile

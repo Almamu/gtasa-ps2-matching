@@ -1098,7 +1098,9 @@ Int32 CStats::ConstructStatLine(Int32 LineID, uint8 CurrentCategory)
 // Near-miss on the PS2 (func_002D60B0, 239 of 241 instructions): the game fills the delay slots of the NumberPtr test
 // and of the jump table's bounds check (sltiu, lui at 0x002D6250), where this leaves two nops: both branches go to
 // GxtCharStrcpy's `lui a0`, which the delay-slot filler won't copy, so the slots stay empty (CONTRIBUTING.md); the
-// game's filler passed that target over and took the fall-through, so its target began differently there
+// game's filler passed that target over and took the fall-through, so its target began differently there (an
+// empty block, say; but the IR optimiser merges the if's join, the switches' exits and the break into one label
+// whatever the nesting, and a dead store, an emptied if, an empty loop or a label there leave nothing, 2026-12-22)
 void CStats::BuildStatLine(char *TEXT, void *NumberPtr, Int32 bNumberIsFloat, void *NumberPtr2, Int32 Type)
 {
     int32 inum1, inum2;

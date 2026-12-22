@@ -2093,7 +2093,10 @@ void CPostEffects::Grain(int32 strengthMask, bool update)
 
 // The PS2's ripple: the gallery copied into the depth buffer at half brightness in 32-pixel-wide sprites, then drawn
 // back as a triangle strip of rows yoffset apart, each row's U shifted by a sine wave, blended in by strength. Not
-// matched yet (0x0051AC90, 470/476): the last row's V and Y take each other's registers
+// matched yet (0x0051AC90, 470/476): the last row's V and Y take each other's registers. Both are first-sweep values
+// (tools/mwcc-regalloc.py --explain: V @10810 popped #316, Y @10846 #306), so the game's V was numbered after its Y:
+// a back-end value or a later optimiser temporary, where here the first CSE makes V and the second Y (y << 4, `8 +`,
+// `| 8`, a local for y * 16 or for the V, and x written `0 * 16` change nothing, 2026-12-22)
 void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, int32 strength, float speed, float freq)
 {
     RwInt32 width, format, depthFormat;

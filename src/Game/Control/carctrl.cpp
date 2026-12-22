@@ -620,13 +620,13 @@ void CCarCtrl::GenerateRandomCars()
 // do, after a `bClearAreaTest = true;` (2026-12-22): Android declares bClearAreaTest next to bRequiredInside and never
 // uses it, and the PS2's dispatch holds that store's 1 (0x1C0B28), which the local CSE then copies into case 0's true
 // (a `bool = true` is `addiu t, 1; zext b, t`, tools/mwcc-cse.py); true written only in case 0 reuses the compare's int
-// 1 instead (`andi s0, v0, 0xFF`), and true before the switch is bRequiredInside's own value. Still to find (2
-// instructions):
-// MinDistAwayFromNode's constants' registers (the PS2 makes its 1.0f before its 0.5f: $f2 and $f1, 1c1868; the 0.5f's
-// is numbered first and both are first-sweep values, so pop in number order; `1.0f + ... * 0.5f` and `0.5f * (...)`
-// give the same code, `/ 2.0f` a div.s, NodesDist worked out first 621 differences). (The nops
-// around the speed's div.s, 1c09b4 and 1c09d0, are this code's too: objdump -d prints runs of zero words as `...`; -z
-// shows them.)
+// 1 instead (`andi s0, v0, 0xFF`), and true before the switch is bRequiredInside's own value. MinDistAwayFromNode is
+// set to the box's length first and then halved and padded (matched 2026-12-22): libGTASA's DWARF gives it the
+// length's register from the vsub on (0x2e8e5c), none for the product and the sum after the vadd, and the PS2 makes
+// its 1.0f before its 0.5f ($f2 and $f1, 1c1868), which the one-expression form doesn't: there the product, needing
+// more registers than the constant, is generated first, where with a variable as its operand it needs no more and the
+// sum's operands go left to right (the constant first). (The nops around the speed's div.s, 1c09b4 and 1c09d0, are
+// this code's too: objdump -d prints runs of zero words as `...`; -z shows them.)
 #pragma push
 // 6, not more: the inlined GetForward calls CMaths::Cos and Sin out of line (0x1c4740), their copies following this
 // function (as CreateConvoy's)
@@ -1016,10 +1016,9 @@ void CCarCtrl::GenerateOneRandomCar()
 
                     // the box's corners through their accessors: the maximum's address taken (1c1918)
                     float MinDistAwayFromNode =
-                        (CModelInfo::GetColModel(pNewVehicle->GetModelIndex()).GetBoundBoxMax().y -
-                         CModelInfo::GetColModel(pNewVehicle->GetModelIndex()).GetBoundBoxMin().y) *
-                            0.5f +
-                        1.0f;
+                        CModelInfo::GetColModel(pNewVehicle->GetModelIndex()).GetBoundBoxMax().y -
+                        CModelInfo::GetColModel(pNewVehicle->GetModelIndex()).GetBoundBoxMin().y;
+                    MinDistAwayFromNode = MinDistAwayFromNode * 0.5f + 1.0f;
                     float NodesDist = CMaths::Sqrt((ThePaths.FindNodePointer(FromNode)->GetCoors().x -
                                                     ThePaths.FindNodePointer(ToNode)->GetCoors().x) *
                                                        (ThePaths.FindNodePointer(FromNode)->GetCoors().x -
