@@ -456,11 +456,20 @@ Metrowerks unit (all 416 units of the nine targets: 18215 colourings, 317 of the
   wins cycle 6 (score 13: it ends two values) and the `dmove` goes at 7, after it, as in the game. Computing the
   fNewUpper/fNewLength pair after the line pointer moves the pair's `sub.s` but breaks the other loops' operand
   orders (2026-12-17), and putting the whole `aWheelColPts` statement first still generates the `zext` first
-  (2026-12-21). Only the second wheel loop (the standard limits, B113, 0x143468) differs now: the game's first loop has
-  this one's order, `zext` first, and its second has the line pointer in `$a3`, which needs the `dmove` after the
-  pointer's last use. `--sched-order B113:15` (the `lw` first) gives that. So the two loops' sources differ in the
-  original, and the first thing the second one generates after its clamp reads `pColData->m_pLineArray` before `i`
-  (2026-12-22).
+  (2026-12-21). The game's second wheel loop (the standard limits, B113, 0x143468) has the `lw` first: it reads the
+  old line end into fOldLowerPos ahead of fNewUpper, a dead assignment (the variable is set again after the loop).
+  The back end's dead-code pass drops that `lwc1`, but the local CSE has already made aWheelColPts' later load of
+  `pColData->m_pLineArray` and the `addu` of the line's address copies of the dead statement's, so they stay where it
+  was, numbered there (matched 2026-12-22).
+- **A dead statement can leave its address arithmetic behind** (IR optimiser off, which would drop it): the back end's local CSE runs before its dead-code
+  pass, so a dead assignment's load goes, but whatever a later statement of the block shares with it (the base load,
+  `i * 32`, the `addu`) stays at the dead statement's place, with its numbers. A dead statement that shares nothing
+  leaves nothing (the pass removes whole chains). The game's sign is a block whose address work comes earlier than its
+  first real use.
+- **An indexed address's operand order depends on how it is used**: an element's member read in place (`p[i].z`, a
+  non-zero offset) is `addu t, i * size, p` with the offset in the load; an address kept as a value (`&p[i]`, `p + i`,
+  `i + p`, `&p[i].z`, a reference or a pointer to it, `GetLine(i)`) or a member at offset 0 is `addu t, p, i * size`,
+  whatever the source's operand order.
 
 ## Metrowerks instruction scheduling
 
