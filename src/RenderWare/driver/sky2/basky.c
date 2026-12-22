@@ -2776,6 +2776,8 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
 /* Switches a texture uploaded through the PSMT8 and PSMT4 swizzles between those and its own format (name invented):
  * each level's transfer sizes and BITBLTBUF are halved for the swizzled 32 and 16 bit uploads, doubled back
  * otherwise, and the palette's upload follows.
+ * The PSMT4 BITBLTBUF's fields go in register order, its PSMCT16 source format after the source width, as the
+ * restoring arm's do (the constant is or'd with the destination's base and width first, 0x003553F0).
  * TODO(#1121): near-miss (283 instructions to the original's 285, the same flow). Left: register allocation (the
  * game has the upload format in $t0, 0x00355170, the inlined minimum size's width and format in $a1 and $a2, and the
  * first loop's width and pointer in $t0 and $t1), the BITBLTBUF loop's count kept in $a3 before it is copied to $t4
@@ -2853,7 +2855,7 @@ void func_00355118(RwRaster *raster)
             bitBltBuf = ((bitBltBuf & 0x3F0000) >> 1) | (bitBltBuf & 0x3FFF00000000L) |
                         ((bitBltBuf & 0x3F000000000000L) >> 1);
         else if ((ext->flags & 4) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT4)
-            bitBltBuf = ((bitBltBuf & 0x3F0000) >> 1) | (bitBltBuf & 0x3FFF00000000L) | 0x2000000 |
+            bitBltBuf = ((bitBltBuf & 0x3F0000) >> 1) | 0x2000000 | (bitBltBuf & 0x3FFF00000000L) |
                         ((bitBltBuf & 0x3F000000000000L) >> 1) | 0x200000000000000L;
         else
             bitBltBuf = ((bitBltBuf & 0x3F0000) << 1) | (((ext->lsb >> 20) & 0x3F) << 24) |
