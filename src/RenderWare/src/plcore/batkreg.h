@@ -35,6 +35,10 @@ struct RwPluginRegistry
     RwPluginRegEntry *lastRegEntry;
 };
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 RwBool _rwPluginRegistryOpen(void);
 RwBool _rwPluginRegistryClose(void);
 
@@ -42,6 +46,10 @@ typedef RwError RegistryError;
 
 extern RwInt32 func_003331D8(RwInt32 code, ...);
 extern RwError *func_003332A0(RwError *error);
+
+#ifdef __cplusplus
+}
+#endif
 
 #define SetRegistryError(code) \
     do \
