@@ -986,7 +986,9 @@ extern RwReal _rwV3dNormalize(RwV3d *out, const RwV3d *in);
  * the writes after the tag (27) or the scales (140) don't add a reload either: the copies stay the only insns that
  * spill. The copies themselves are the game's: each one 20-byte RwFrustumPlane (ldl/ldr, ldl/ldr, lw: three of the
  * pattern's four scratches, the game's $a0 $a1 $v0 and ours $v0 $v1 $a0), the second through frustumPlanes. A memcpy
- * of each gives 24 lines; one 40-byte memcpy of both (19) copies 8, 8, 8, 8, 8 from one base, not the game's two. */
+ * of each gives 24 lines; one 40-byte memcpy of both (19) copies 8, 8, 8, 8, 8 from one base, not the game's two.
+ * A wider spill set alone can't do it: spill_regs is in register order (finish_spills), so with last_spill_reg still
+ * -1 the first copy starts at $v0 whatever else is in it; the 118 other insns' reloads are all optional. */
 RwBool SkyCameraBeginUpdate(void *out, void *cameraIn, RwInt32 flags)
 {
     RwCamera *camera = (RwCamera *)cameraIn;
