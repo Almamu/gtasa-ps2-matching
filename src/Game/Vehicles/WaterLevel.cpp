@@ -1321,13 +1321,12 @@ void CWaterLevel::RenderSeaBedSegment(Int32 BlockX, Int32 BlockY, float MinX, fl
 }
 
 // PS2: each piece goes to the sprite buffer as two triangles, as in RenderSeaBedSegment.
-// Near-miss (43 of 230 instructions differ, 2026-12-22): the loops and stack layout are the game's. The piece's first
-// corner's texture coordinates are locals after its edges and the rest is written out at each use (91 with the four
-// positions' coordinates as locals instead, 122 with nothing as a local; every subset of the eight tried; 43 again
-// with RenderSeaBedSegment's X0, Y0, Y1, U0, V0 assigned U0 V0 X0 Y1 Y0, and with the X edges in the outer loop 88+,
-// 2026-12-22). The game still works out the X span (MaxX - MinX) earlier (0x001824F8) and each piece's far Y edge
-// before its near one (0x00182644), and gives the hoisted spans and the coordinates other float registers: by the
-// game's registers its V0 is numbered between the outer loop's X1 and the inner one's Y1, so not a named local.
+// Near-miss (36 of 230 instructions differ, 2026-12-22): the loops, the stack layout and the X edges' values are the
+// game's. Read from the game's registers, the hoisted values are numbered SpanY < SpanX < U0 < X0 < U1 < X1 < V0 < Y1
+// < V1 (Y0 coloured in the first sweep): the X edges' U and X as locals in that order give the outer loop's code (43
+// with U0/V0 as locals, 122 with nothing as a local). What's left is the inner loop: the game adds BlockY to LMaxY
+// before LMinY (0x0018263C) and numbers Y0 after V1, where here Y0 comes first; none of V0, Y1, V1, Y0 as locals, in
+// any order or subset ahead of or after the X ones, helps (43-114), nor LMinY/LMaxY declared the other way round (47)
 void CWaterLevel::RenderDetailedSeaBedSegment(Int32 BlockX, Int32 BlockY, float MinX, float MaxX, float MinY,
                                               float MaxY)
 {
@@ -1351,41 +1350,44 @@ void CWaterLevel::RenderDetailedSeaBedSegment(Int32 BlockX, Int32 BlockY, float 
             const float LMaxX = MinX + (MaxX - MinX) * (X + 1) / DivideX;
             const float LMinY = MinY + (MaxY - MinY) * Y / DivideY;
             const float LMaxY = MinY + (MaxY - MinY) * (Y + 1) / DivideY;
-            // TODO(#1575): U0/V0 as locals came from a subset search, not a known original form
-            const float V0 = WATER_SEABED_TEXTURE_SCALE * LMinY;
+            // TODO(#1575): the X edges' values as locals, U before X, came from the registers' numbering, not a
+            // known original form
             const float U0 = WATER_SEABED_TEXTURE_SCALE * LMinX;
+            const float X0 = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + LMinX);
+            const float U1 = WATER_SEABED_TEXTURE_SCALE * LMaxX;
+            const float X1 = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + LMaxX);
 
-            positions[0].x = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + LMinX);
+            positions[0].x = X0;
             positions[0].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + LMinY);
             positions[0].z = -WATER_SEABED_DEPTH;
             texCoords[0].u = U0;
-            texCoords[0].v = V0;
-            positions[1].x = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + LMinX);
+            texCoords[0].v = WATER_SEABED_TEXTURE_SCALE * LMinY;
+            positions[1].x = X0;
             positions[1].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + LMaxY);
             positions[1].z = -WATER_SEABED_DEPTH;
             texCoords[1].u = U0;
             texCoords[1].v = WATER_SEABED_TEXTURE_SCALE * LMaxY;
-            positions[2].x = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + LMaxX);
+            positions[2].x = X1;
             positions[2].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + LMinY);
             positions[2].z = -WATER_SEABED_DEPTH;
-            texCoords[2].u = WATER_SEABED_TEXTURE_SCALE * LMaxX;
-            texCoords[2].v = V0;
+            texCoords[2].u = U1;
+            texCoords[2].v = WATER_SEABED_TEXTURE_SCALE * LMinY;
             AddPS2SpriteTriangleWithVertexColors(positions, texCoords, colors, true);
-            positions[0].x = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + LMaxX);
+            positions[0].x = X1;
             positions[0].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + LMaxY);
             positions[0].z = -WATER_SEABED_DEPTH;
-            texCoords[0].u = WATER_SEABED_TEXTURE_SCALE * LMaxX;
+            texCoords[0].u = U1;
             texCoords[0].v = WATER_SEABED_TEXTURE_SCALE * LMaxY;
-            positions[1].x = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + LMinX);
+            positions[1].x = X0;
             positions[1].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + LMaxY);
             positions[1].z = -WATER_SEABED_DEPTH;
             texCoords[1].u = U0;
             texCoords[1].v = WATER_SEABED_TEXTURE_SCALE * LMaxY;
-            positions[2].x = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockX + LMaxX);
+            positions[2].x = X1;
             positions[2].y = -WORLD_HALF_SIZE + WATER_BLOCK_SIZE_F * (BlockY + LMinY);
             positions[2].z = -WATER_SEABED_DEPTH;
-            texCoords[2].u = WATER_SEABED_TEXTURE_SCALE * LMaxX;
-            texCoords[2].v = V0;
+            texCoords[2].u = U1;
+            texCoords[2].v = WATER_SEABED_TEXTURE_SCALE * LMinY;
             AddPS2SpriteTriangleWithVertexColors(positions, texCoords, colors, true);
         }
     }
