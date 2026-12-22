@@ -1183,7 +1183,14 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                                 !(srcX & 1) ? (srcRow[srcX >> 1] & 0xF) : (srcRow[srcX >> 1] >> 4);
                             const RwUInt16 pixel = palette[index];
 
-                            SKYBLEND1555TO8888(dst, pixel);
+                            // TODO(#1573): the game's alpha test here weighs a loop level more in local-alloc (refs 8,
+                            // 6 outside a statement macro; gcc-regalloc's local block then colours as the game's), which
+                            // only a statement macro around it gives here
+                            MACRO_START
+                            {
+                                SKYBLEND1555TO8888(dst, pixel);
+                            }
+                            MACRO_STOP;
                             dst++;
                             colError += srcW;
                             while (colError > 0)
@@ -1407,8 +1414,14 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                                 !(srcX & 1) ? (srcRow[srcX >> 1] & 0xF) : (srcRow[srcX >> 1] >> 4);
                             const RwUInt16 pixel = palette[index];
 
-                            if (pixel & 0x8000)
-                                *dst = pixel;
+                            // TODO(#1573): as in the 8888 destination's 4-bit loop, a statement macro to weigh the
+                            // alpha test a loop level more (refs 8 to 6)
+                            MACRO_START
+                            {
+                                if (pixel & 0x8000)
+                                    *dst = pixel;
+                            }
+                            MACRO_STOP;
                             dst++;
                             colError += srcW;
                             while (colError > 0)
