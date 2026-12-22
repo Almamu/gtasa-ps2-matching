@@ -20,6 +20,7 @@ matched:
 - SortPolygons
 - SortPolygonsInTriListMesh
 - TriStripBinEntryArrayCreate
+- TriStripFollow
 - TriStripJoin
 - TriStripMarkTriUsed
 - TriStripMeshGenerate

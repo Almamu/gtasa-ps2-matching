@@ -1602,17 +1602,12 @@ static Edge *TriStripGetTriEdge(TriBinEntry *binEntry, RwUInt16 v1, RwUInt16 v2)
 
 /* TriStripFollow (bameshop.c's): follows a strip from an edge, using its triangles; how many it added. The edge tests
  * set turnResult, one variable for both (the game's code after the call lines up only so). The third vertex's edge is
- * indexed three times, each % 3 with its own divide-by-zero check (0x3808d4-0x380910). A plain while whose missing
- * triangle breaks out of the loop: the empty-edge test (the exit test jump.c copies ahead of the loop) and the
- * missing triangle both go to the common return (0x003807F0, 0x00380880), and the count and currentAttempt get the
- * game's registers ($t4 saved around the call, $fp); returning from the loop instead keeps a return block of its own.
- * Draft, near-miss (17 lines): the game computes the compare twice, before the loop for the triangle's choice (kept
- * on the stack, 0x003807F8) and at the loop's top for the edge tests ($s6, 0x0038081C), where both are one here, in
- * $s7 (the 3 then takes $s6): loop.c hoists the choice's compare and merges gcse's PRE copy of it for the edge tests
- * (insn `done matches` in the .loop dump). The game's loop is a converted while (a bnez at the bottom, 0x00380B84, to
- * the top at 0x00380810), so scan_loop starts at the top label and no jump or label comes before the copy, which sits
- * right after the first compare: a register set once there and used in other blocks is movable, so what kept it in
- * the game's loop is still open (a second PRE insertion into its register would, being two sets). */
+ * indexed three times, each % 3 with its own divide-by-zero check (0x3808d4-0x380910). Each pass starts with the
+ * strip's last two vertices (v1, v2, as Android's), which this version no longer uses: their loads die, but their
+ * if/else is still there when loop.c runs, so the edge tests' compare (gcse's PRE insertion at the loop's top, $s6 at
+ * 0x0038081C) comes after a label and stays in the loop, while the choice's, used in its own block, is hoisted (kept
+ * on the stack, 0x003807F8). The missing triangle returns from the loop, as Android's (both returns share the move
+ * at 0x00380B8C, ahead of the restores). */
 RwUInt32 TriStripFollow(TriStripListEntry *strip, Edge *nextEdge, TriBinList *binListArray,
                                RpBuildMeshTriangle *triList, RwInt32 currentAttempt)
 {
@@ -1628,11 +1623,23 @@ RwUInt32 TriStripFollow(TriStripListEntry *strip, Edge *nextEdge, TriBinList *bi
     {
         TriBinEntry *bestTri;
         RwInt32 edgeIndex;
+        RwUInt16 v1;
+        RwUInt16 v2;
         RwUInt16 v3;
 
-        edgeIndex = -1;
+        if (strip->stripLen & 1)
+        {
+            v1 = strip->strip[strip->stripLen - 1];
+            v2 = strip->strip[strip->stripLen - 2];
+        }
+        else
+        {
+            v1 = strip->strip[strip->stripLen - 2];
+            v2 = strip->strip[strip->stripLen - 1];
+        }
 
         bestTri = NULL;
+        edgeIndex = -1;
         if (currentAttempt < TRISTRIPNUMTRIALS)
         {
             if (nextEdge->tri1 && !nextEdge->tri1->used2)
@@ -1658,7 +1665,7 @@ RwUInt32 TriStripFollow(TriStripListEntry *strip, Edge *nextEdge, TriBinList *bi
 
         if (!bestTri)
         {
-            break;
+            return addedTris;
         }
 
         addedTris++;
