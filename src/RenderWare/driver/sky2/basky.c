@@ -2105,7 +2105,10 @@ extern void func_00366E28(RwRaster *raster);
  * them first, 0x0035370C). The camera case reads the video mode through the global each time, the raster's sizes on
  * the left: gcse keeps the first load in $v0 for the width test and copies it to $a1 for the rest (0x00355034), and the
  * height test loads the raster's height first (0x00355038).
- * TODO(#1121): draft, the same flow (1745 instructions to the game's 1743, 404 lines differing). Left: register
+ * The palette position's mip level is the function's i, as the packet loops' counter (the loops after it then take
+ * the game's registers, 0x00354370-0x003545A4), and each upload's quadword count goes in numPackets, done with once
+ * the count is stored ($s0 for both, 0x003547C0, 0x00354D10).
+ * TODO(#1121): draft, the same flow (1745 instructions to the game's 1743, 297 lines differing). Left: register
  * allocation (the mip loop's height and row size in $a3/$a2, the level in $t6, the tag pointer in $t7), the PSMT8
  * palette position's schedule (0x003540A0), the packet loop keeping a second tag pointer in $t3 and 0xFFFEFFFE hoisted
  * instead of the PSMT8/PSMT4 numbers and the palette header's stores (gifTag3's second, 0x00354BF4). */
@@ -2402,7 +2405,6 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                 RwUInt128 *data, *tags;
                 RwUInt128 gifTag3, gifTag1, ltmp;
                 RwInt32 width, height;
-                RwInt32 qwc;
                 u_long tmp, tmp1;
 
                 ext->flags |= 1;
@@ -2412,21 +2414,20 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                     ext->flags |= 2;
                     if (((ext->msb >> 19) & 0xF) == SCE_GS_PSMCT32)
                     {
-                        RwInt32 level = ext->maxMipLevel >> 2;
-
-                        if (tbw[level] == 2)
+                        i = ext->maxMipLevel >> 2;
+                        if (tbw[i] == 2)
                         {
                             /* the palette's place in the texture's buffer seen as PSMCT32 */
-                            RwInt32 base = (RwInt32)((tbp[level] & ~0x1E) | ((tbp[level] & 2) << 2) |
-                                                     ((tbp[level] & 4) >> 1) | ((tbp[level] & 8) << 1) |
-                                                     ((tbp[level] & 0x10) >> 2));
+                            RwInt32 base = (RwInt32)((tbp[i] & ~0x1E) | ((tbp[i] & 2) << 2) |
+                                                     ((tbp[i] & 4) >> 1) | ((tbp[i] & 8) << 1) |
+                                                     ((tbp[i] & 0x10) >> 2));
                             RwUInt32 cbp = (ext->palOffset & ~0x1E) | ((ext->palOffset & 2) << 2) |
                                            ((ext->palOffset & 4) >> 1) | ((ext->palOffset & 8) << 1) |
                                            ((ext->palOffset & 0x10) >> 2);
                             RwUInt32 offset;
 
-                            base -= (offsets[level] & 0x7FF) >> 4;
-                            base -= (offsets[level] >> 17) & 0x3F8;
+                            base -= (offsets[i] & 0x7FF) >> 4;
+                            base -= (offsets[i] >> 17) & 0x3F8;
                             offset = cbp - base;
                             if (((offset >> 3) << 3) < 0x800)
                                 clutPos = (u_long)(((offset >> 3) << 19) | ((offset << 3) & 0x3F)) << 32;
@@ -2438,21 +2439,20 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                     ext->flags |= 4;
                     if (((ext->msb >> 19) & 0xF) == SCE_GS_PSMCT16)
                     {
-                        RwInt32 level = ext->maxMipLevel >> 2;
-
-                        if (tbw[level] == 2)
+                        i = ext->maxMipLevel >> 2;
+                        if (tbw[i] == 2)
                         {
                             /* the palette's place in the texture's buffer seen as PSMCT16 */
-                            RwInt32 base = (RwInt32)((tbp[level] & ~0x1F) | ((tbp[level] & 1) << 2) |
-                                                     ((tbp[level] & 2) >> 1) | ((tbp[level] & 4) << 1) |
-                                                     ((tbp[level] & 8) >> 2) | (tbp[level] & 0x10));
+                            RwInt32 base = (RwInt32)((tbp[i] & ~0x1F) | ((tbp[i] & 1) << 2) |
+                                                     ((tbp[i] & 2) >> 1) | ((tbp[i] & 4) << 1) |
+                                                     ((tbp[i] & 8) >> 2) | (tbp[i] & 0x10));
                             RwUInt32 cbp = (ext->palOffset & ~0x1F) | ((ext->palOffset & 1) << 2) |
                                            ((ext->palOffset & 2) >> 1) | ((ext->palOffset & 4) << 1) |
                                            ((ext->palOffset & 8) >> 2) | (ext->palOffset & 0x10);
                             RwUInt32 offset;
 
-                            base -= (offsets[level] & 0x7FF) >> 5;
-                            base -= (offsets[level] >> 18) & 0x1FC;
+                            base -= (offsets[i] & 0x7FF) >> 5;
+                            base -= (offsets[i] >> 18) & 0x1FC;
                             offset = cbp - base;
                             if (((offset >> 2) << 3) < 0x800)
                                 clutPos = (u_long)(((offset >> 2) << 19) | ((offset << 4) & 0x3F)) << 32;
@@ -2562,7 +2562,7 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                     tmp = ((((levelWidth * levelHeight * raster->depth) >> 3) + 15) >> 4) | ((u_long)2 << 58);
                     MAKE128(ltmp, 0L, tmp);
                     *data++ = ltmp;
-                    qwc = (RwInt32)(tmp & 0x7FFF);
+                    numPackets = (RwInt32)(tmp & 0x7FFF);
 
                     if (!offsets[i])
                     {
@@ -2581,20 +2581,20 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                                   (tbw[i] << 48) | ((u_long)((ext->lsb >> 20) & 0x3F) << 56);
                         MAKE128(ltmp, SCE_GS_BITBLTBUF, tmp);
                         *tags++ = ltmp;
-                        tmp = (u_long)((qwc + 5) | 0x30000000) | ((u_long)(RwUInt32)(data - 5) << 32);
-                        tmp1 = (u_long)((qwc + 5) | 0x50000000) << 32;
+                        tmp = (u_long)((numPackets + 5) | 0x30000000) | ((u_long)(RwUInt32)(data - 5) << 32);
+                        tmp1 = (u_long)((numPackets + 5) | 0x50000000) << 32;
                         MAKE128(ltmp, tmp1, tmp);
                         *tags++ = ltmp;
                     }
                     else
                     {
                         /* the level goes in the previous upload */
-                        tmp = ((u_long)(*((RwUInt32 *)tags - 4) & 0xFFFF) + (qwc + 5)) | (3L << 28);
+                        tmp = ((u_long)(*((RwUInt32 *)tags - 4) & 0xFFFF) + (numPackets + 5)) | (3L << 28);
                         *((RwUInt32 *)tags - 4) = tmp;
-                        tmp = ((u_long)(*((RwUInt32 *)tags - 1) & 0xFFFF) + (qwc + 5)) | (5L << 28);
+                        tmp = ((u_long)(*((RwUInt32 *)tags - 1) & 0xFFFF) + (numPackets + 5)) | (5L << 28);
                         *((RwUInt32 *)tags - 1) = tmp;
                     }
-                    data += qwc;
+                    data += numPackets;
                     width >>= 1;
                     height >>= 1;
                 }
@@ -2621,7 +2621,7 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                     tmp = ((palWidth * palHeight * palBytes) >> 4) | ((u_long)2 << 58);
                     MAKE128(ltmp, 0L, tmp);
                     *(RwUInt128 *)(pal - 0x10) = ltmp;
-                    qwc = (RwInt32)(tmp & 0x7FFF);
+                    numPackets = (RwInt32)(tmp & 0x7FFF);
 
                     tmp = 0x10000002;
                     tmp1 = (u_long)0x50000002 << 32;
@@ -2636,9 +2636,9 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                             ((SkyRasterPacket *)raster->cpPixels)->numLevels--;
                             *tags = tags[-4];
                             tags++;
-                            tmp = ((u_long)(*((RwUInt32 *)tags - 16) & 0xFFFF) + (qwc + 5)) | (3L << 28);
+                            tmp = ((u_long)(*((RwUInt32 *)tags - 16) & 0xFFFF) + (numPackets + 5)) | (3L << 28);
                             *((RwUInt32 *)tags - 16) = tmp;
-                            tmp = ((u_long)(*((RwUInt32 *)tags - 13) & 0xFFFF) + (qwc + 5)) | (5L << 28);
+                            tmp = ((u_long)(*((RwUInt32 *)tags - 13) & 0xFFFF) + (numPackets + 5)) | (5L << 28);
                             *((RwUInt32 *)tags - 13) = tmp;
                         }
                         else
@@ -2656,15 +2656,15 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                     }
                     if (raster->cFlags & 0x40)
                     {
-                        tmp = (u_long)((qwc + 5) | 0x10000000) | ((u_long)(RwUInt32)(pal - 0x50) << 32);
-                        tmp1 = (u_long)((qwc + 5) | 0x50000000) << 32;
+                        tmp = (u_long)((numPackets + 5) | 0x10000000) | ((u_long)(RwUInt32)(pal - 0x50) << 32);
+                        tmp1 = (u_long)((numPackets + 5) | 0x50000000) << 32;
                         MAKE128(ltmp, tmp1, tmp);
                         *tags = ltmp;
                     }
                     else
                     {
-                        tmp = (u_long)((qwc + 5) | 0x30000000) | ((u_long)(RwUInt32)(pal - 0x50) << 32);
-                        tmp1 = (u_long)((qwc + 5) | 0x50000000) << 32;
+                        tmp = (u_long)((numPackets + 5) | 0x30000000) | ((u_long)(RwUInt32)(pal - 0x50) << 32);
+                        tmp1 = (u_long)((numPackets + 5) | 0x50000000) << 32;
                         MAKE128(ltmp, tmp1, tmp);
                         *tags = ltmp;
                     }
