@@ -1665,8 +1665,13 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * finds no plus right before the copy; with 8 * i's representative after the small level's pageRows copy, both
  * come out as the game's (its test reading tbw[i]: 303 lines, as the test's i << 3 makes the slot arm's tbp[i]
  * address redundant for PRE, whose pseudo is then the offsets loop's too; a &tbp[i] pointer set before the test
- * for the slot arm: 279, a pseudo of its own, gcc-regalloc --game 50/54). The increments keep the first pass's
- * giv register order (each second-pass one replaces
+ * for the slot arm: 279, a pseudo of its own, gcc-regalloc --game 50/54: set in one block and used in another,
+ * it isn't replaceable, so loop.c keeps it beside tbp's giv). The game's PRE copy of i << 3 and numFree share
+ * $fp (gcc-regalloc --game on the tbw[i] test: 48/52), so no i << 3 in the small level's arm reaches its slot
+ * arm at gcse: the slot arm's tbp[i] written tbp + i, (tbp + 1)[i - 1], (tbp - 1)[i + 1] or with an unsigned
+ * index folds back to i << 3 (303), through last keeps last live into it (416, 42/52), and the test's
+ * tbw[(long)i], *(tbw + i) or tbw[i - 1] fold the same way; a variable of its own for the levels loop gives
+ * 390-419. The increments keep the first pass's giv register order (each second-pass one replaces
  * its biv's), so the game's 8 * i representative lies between tbp's and pageRows' (in the small level's arm,
  * after its pageRows copy), where only a multi-use i << 3 could be one (combine_givs skips single-use DEST_REG
  * givs; ours is the wide short level's, 954). The arm's plain tbw[i] = tbw[i - 1], in any order of the three
