@@ -182,6 +182,7 @@ struct RpWorldSector
 
 typedef struct RpSector RpSector;
 typedef RpWorldSector *(*RpWorldSectorCallBackRender)(RpWorldSector *sector);
+typedef RpWorldSector *(*RpWorldSectorCallBack)(RpWorldSector *sector, void *data);
 
 typedef enum RpWorldRenderOrder
 {
@@ -272,8 +273,6 @@ struct RpClump
 };
 #define RpClumpGetFrame(c) ((RwFrame *)rwObjectGetParent(c))
 #define RpClumpSetFrame(c, f) (rwObjectSetParent((c), (f)), (c))
-#define RpClumpGetCallBack(c) ((c)->callback)
-#define RpClumpSetCallBack(c, cb) ((c)->callback = (cb), (c))
 
 /* a clump's stream header (rwID_STRUCT) */
 typedef struct RpClumpChunkInfo
@@ -326,11 +325,38 @@ extern "C" {
 extern RpMaterial *RpMaterialCreate(void);
 extern RwBool RpMaterialDestroy(RpMaterial *material);
 extern RpMaterial *RpMaterialSetTexture(RpMaterial *material, RwTexture *texture);
-extern RpWorld *RpWorldCreate(RwBBox *boundingBox);
 extern RwBool RpWorldDestroy(RpWorld *world);
+extern RpWorld *RpWorldCreate(RwBBox *boundingBox);
+extern RwBool RpWorldPluginAttach(void);
+extern RwBool _rpWorldFindBBox(RpWorld *world, RwBBox *boundingBox);
+extern RpWorld *_rpWorldSetupSectorBoundingBoxes(RpWorld *world);
+extern void _rpWorldSectorDeinstanceAll(RpSector *sector);
+extern RwBool _rpWorldForAllGlobalLights(RpLightCallBack callBack, void *pData);
+extern RpWorldSector *_rpWorldSectorForAllLocalLights(RpWorldSector *sector, RpLightCallBack callBack, void *pData);
+extern RpWorldSector *_rpSectorDefaultRenderCallBack(RpWorldSector *sector);
+extern RpWorld *RpWorldLock(RpWorld *world);
+extern RpWorld *RpWorldUnlock(RpWorld *world);
+extern void _rpWorldRegisterWorld(RpWorld *world, RwUInt32 memorySize);
+extern void _rpWorldUnregisterWorld(RpWorld *world);
+extern RpWorld *RpWorldForAllClumps(RpWorld *world, RpClumpCallBack fpCallBack, void *pData);
+extern RpWorld *RpWorldForAllMaterials(RpWorld *world, RpMaterialCallBack fpCallBack, void *pData);
+extern RpWorld *RpWorldForAllLights(RpWorld *world, RpLightCallBack fpCallBack, void *pData);
+extern RpWorld *RpWorldForAllWorldSectors(RpWorld *world, RpWorldSectorCallBack fpCallBack, void *pData);
+extern RpWorld *RpWorldRender(RpWorld *world);
+extern RwBool RpWorldInstance(RpWorld *world);
+extern RpWorld *RpWorldSetSectorRenderCallBack(RpWorld *world, RpWorldSectorCallBackRender fpCallBack);
+extern RpWorldSectorCallBackRender RpWorldGetSectorRenderCallBack(const RpWorld *world);
+extern RpWorld *RpWorldSectorGetWorld(const RpWorldSector *sector);
+extern RwInt32 RpWorldRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
+                                     RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
+extern RwInt32 RpWorldRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
+                                           RwPluginDataChunkWriteCallBack writeCB, RwPluginDataChunkGetSizeCallBack getSizeCB);
+extern RwInt32 RpWorldSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack alwaysCB);
+extern RwInt32 RpWorldSetStreamRightsCallBack(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack rightsCB);
+extern RwInt32 RpWorldGetPluginOffset(RwUInt32 pluginID);
+extern RwBool RpWorldValidatePlugins(RpWorld *world);
 extern RpGeometry *RpGeometryTriangleSetMaterial(RpGeometry *geometry, RpTriangle *triangle, RpMaterial *material);
 extern RpMaterial *RpMaterialSetSurfaceProperties(RpMaterial *material, const RwSurfaceProperties *surfaceProperties);
-extern RwBool RpAtomicInstance(RpAtomic *atomic);
 extern RpMaterial *RpGeometryTriangleGetMaterial(const RpGeometry *geometry, const RpTriangle *triangle);
 extern RwInt32 RpMaterialRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
                                               RwPluginDataChunkWriteCallBack writeCB,
@@ -338,12 +364,6 @@ extern RwInt32 RpMaterialRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChu
 extern RwInt32 RpGeometryRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
                                               RwPluginDataChunkWriteCallBack writeCB,
                                               RwPluginDataChunkGetSizeCallBack getSizeCB);
-extern RwInt32 RpAtomicRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
-                                            RwPluginDataChunkWriteCallBack writeCB,
-                                            RwPluginDataChunkGetSizeCallBack getSizeCB);
-extern RwInt32 RpClumpRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
-                                           RwPluginDataChunkWriteCallBack writeCB,
-                                           RwPluginDataChunkGetSizeCallBack getSizeCB);
 extern RwInt32 RpMaterialRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
                                         RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
 extern RpGeometry *RpGeometryCreate(RwInt32 numVert, RwInt32 numTriangles, RwUInt32 format);
@@ -361,11 +381,63 @@ extern RpMaterialList *_rpMaterialListDeinitialize(RpMaterialList *matList);
 extern RpGeometry *RpGeometryForAllMaterials(RpGeometry *geometry, RpMaterialCallBack fpCallBack, void *pData);
 extern RwInt32 RpGeometryRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
                                         RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
+extern const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic);
 extern RpAtomic *RpAtomicCreate(void);
+extern RwBool RpClumpDestroy(RpClump *clump);
+extern RwUInt32 RpClumpStreamGetSize(RpClump *clump);
+extern RpClump *RpClumpStreamWrite(RpClump *clump, RwStream *stream);
+extern RpClump *RpClumpStreamRead(RwStream *stream);
+extern void RpAtomicSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc);
+extern void RpClumpSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc);
+extern RpAtomic *AtomicDefaultRenderCallBack(RpAtomic *atomic);
+extern RpClump *RpClumpForAllAtomics(RpClump *clump, RpAtomicCallBack callback, void *pData);
+extern RpClump *RpClumpForAllLights(RpClump *clump, RpLightCallBack callback, void *pData);
+extern RpClump *RpClumpForAllCameras(RpClump *clump, RwCameraCallBack callback, void *pData);
+extern RpAtomic *RpAtomicSetFrame(RpAtomic *atomic, RwFrame *frame);
+extern RpClump *RpClumpCreateSpace(const RwV3d *position, RwReal radius);
+extern RpClump *RpClumpRender(RpClump *clump);
+extern RpClump *RpClumpRemoveAtomic(RpClump *clump, RpAtomic *atomic);
+extern RpClump *RpClumpAddAtomic(RpClump *clump, RpAtomic *atomic);
+extern RpClump *RpClumpRemoveLight(RpClump *clump, RpLight *light);
+extern RpClump *RpClumpAddLight(RpClump *clump, RpLight *light);
+extern RpClump *RpClumpRemoveCamera(RpClump *clump, RwCamera *camera);
+extern RpClump *RpClumpAddCamera(RpClump *clump, RwCamera *camera);
+extern RpClump *RpClumpCreate(void);
+extern RpClump *RpClumpClone(RpClump *clump);
 extern RwBool RpAtomicDestroy(RpAtomic *atomic);
 extern RpAtomic *RpAtomicClone(RpAtomic *atomic);
-extern RpAtomic *RpAtomicSetFrame(RpAtomic *atomic, RwFrame *frame);
 extern RpAtomic *RpAtomicSetGeometry(RpAtomic *atomic, RpGeometry *geometry, RwUInt32 flags);
+extern RpClump *RpClumpSetCallBack(RpClump *clump, RpClumpCallBack callback);
+extern RpClumpCallBack RpClumpGetCallBack(const RpClump *clump);
+extern RwInt32 RpClumpGetNumAtomics(RpClump *clump);
+extern RwInt32 RpClumpGetNumLights(RpClump *clump);
+extern RwInt32 RpClumpGetNumCameras(RpClump *clump);
+extern RpClump *RpLightGetClump(const RpLight *light);
+extern RpClump *RwCameraGetClump(const RwCamera *camera);
+extern RwUInt32 RpAtomicStreamGetSize(RpAtomic *atomic);
+extern RpAtomic *RpAtomicStreamRead(RwStream *stream);
+extern RpAtomic *RpAtomicStreamWrite(RpAtomic *atomic, RwStream *stream);
+extern RpClumpChunkInfo *_rpClumpChunkInfoRead(RwStream *stream, RpClumpChunkInfo *clumpChunkInfo, RwInt32 *bytesRead);
+extern RwInt32 RpAtomicRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
+                                      RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
+extern RwInt32 RpClumpRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
+                                     RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
+extern RwInt32 RpAtomicRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
+                                            RwPluginDataChunkWriteCallBack writeCB,
+                                            RwPluginDataChunkGetSizeCallBack getSizeCB);
+extern RwInt32 RpAtomicSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack alwaysCB);
+extern RwInt32 RpAtomicSetStreamRightsCallBack(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack rightsCB);
+extern RwInt32 RpClumpRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
+                                           RwPluginDataChunkWriteCallBack writeCB,
+                                           RwPluginDataChunkGetSizeCallBack getSizeCB);
+extern RwInt32 RpClumpSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack alwaysCB);
+extern RwInt32 RpAtomicGetPluginOffset(RwUInt32 pluginID);
+extern RwInt32 RpClumpGetPluginOffset(RwUInt32 pluginID);
+extern RwBool RpAtomicValidatePlugins(const RpAtomic *atomic);
+extern RwBool RpClumpValidatePlugins(const RpClump *clump);
+extern RwBool RpAtomicInstance(RpAtomic *atomic);
+#define RpClumpGetCallBack(c) ((c)->callback)
+#define RpClumpSetCallBack(c, cb) ((c)->callback = (cb), (c))
 extern RpAtomic *RpAtomicSetRenderCallBack(RpAtomic *atomic, RpAtomicCallBackRender callback);
 /* RW 3.6's macro form: a NULL callback restores the default (RpAtomicCreate, 0x377c1c) */
 #define RpAtomicSetRenderCallBackMacro(_atomic, _callback) \
@@ -389,24 +461,8 @@ extern void _rpAtomicResyncInterpolatedSphere(RpAtomic *atomic);
                                                                    : 0),                                           \
      &((_atomic)->boundingSphere))
 #define RpAtomicGetBoundingSphere(_atomic) RpAtomicGetBoundingSphereMacro(_atomic)
-extern RpAtomic *AtomicDefaultRenderCallBack(RpAtomic *atomic);
-extern RwInt32 RpAtomicRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
-                                      RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
-extern RpClump *RpClumpCreate(void);
-extern RwBool RpClumpDestroy(RpClump *clump);
-extern RpClump *RpClumpClone(RpClump *clump);
-extern RpClump *RpClumpAddAtomic(RpClump *clump, RpAtomic *atomic);
-extern RpClump *RpClumpRemoveAtomic(RpClump *clump, RpAtomic *atomic);
-extern RpClump *RpClumpForAllAtomics(RpClump *clump, RpAtomicCallBack callback, void *pData);
-extern RpClump *RpClumpForAllLights(RpClump *clump, RpLightCallBack callback, void *pData);
-extern RpClump *RpClumpRender(RpClump *clump);
-extern RwInt32 RpClumpGetNumAtomics(RpClump *clump);
-extern RpClump *RpClumpStreamRead(RwStream *stream);
-extern RpClump *RpClumpStreamWrite(RpClump *clump, RwStream *stream);
 extern RpGeometry *RpGeometryStreamRead(RwStream *stream);
 extern RwUInt32 RpGeometryStreamGetSize(const RpGeometry *geometry);
-extern RwInt32 RpClumpRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
-                                     RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
 extern RpLight *RpLightCreate(RwInt32 type);
 extern RwBool RpLightDestroy(RpLight *light);
 extern RpLight *RpLightSetRadius(RpLight *light, RwReal radius);
@@ -419,7 +475,6 @@ extern RpWorld *RpWorldAddLight(RpWorld *world, RpLight *light);
 extern RpWorld *RpWorldRemoveLight(RpWorld *world, RpLight *light);
 extern RpWorld *RpWorldAddClump(RpWorld *world, RpClump *clump);
 extern RpWorld *RpWorldRemoveClump(RpWorld *world, RpClump *clump);
-extern RwBool RpWorldPluginAttach(void);
 #ifdef __cplusplus
 }
 #endif

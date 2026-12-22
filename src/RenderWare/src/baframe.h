@@ -43,11 +43,8 @@ void _rwFrameSyncHierarchyLTM(RwFrame *frame);
 /* defined in baframe.c */
 extern RwPluginRegistry frameTKList;
 
-/* functions (defined in baframe.c) that rwcore.h doesn't declare (it has _rwFrameInit, _rwFrameCloneAndLinkClones
-   and _rwFramePurgeClone) */
-void *_rwFrameOpen(void *instance, RwInt32 offset, RwInt32 size);
+/* the module's open and close (defined in baframe.c), which rwcore.h doesn't declare */
 void *_rwFrameClose(void *instance, RwInt32 offset, RwInt32 size);
-void _rwFrameInternalDeInit(RwFrame *frame);
-RwInt32 _rwFrameSetStaticPluginsSize(RwInt32 size);
+void *_rwFrameOpen(void *instance, RwInt32 offset, RwInt32 size);
 
 #endif /* RW_BAFRAME_H */

@@ -3,9 +3,6 @@
 
 #include <rwcore.h>
 
-typedef RwRaster *(*RwTextureCallBackMipmapGeneration)(RwRaster *raster, RwImage *sourceImage);
-typedef RwBool (*RwTextureCallBackMipmapName)(RwChar *name, RwChar *maskName, RwUInt8 mipLevel, RwInt32 format);
-
 typedef struct rwTextureGlobals rwTextureGlobals;
 
 struct rwTextureGlobals

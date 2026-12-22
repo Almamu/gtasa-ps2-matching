@@ -1019,10 +1019,59 @@ RwTexture *RwTextureRead(const RwChar *name, const RwChar *maskName)
 
 RwFreeList _rwTextureFreeList;
 RwFreeList _rwTexDictionaryFreeList;
-extern RwTexture *TextureDefaultRead(const RwChar *name, const RwChar *maskName);
-RwTexture *TextureDefaultFind(const RwChar *name);
 RwBool TextureDefaultMipmapName(RwChar *name, RwChar *maskName, RwUInt8 mipLevel, RwInt32 format);
+RwTexture *TextureDefaultRead(const RwChar *name, const RwChar *maskName);
+RwTexture *TextureDefaultFind(const RwChar *name);
 extern RwRaster *TextureRasterDefaultBuildMipmaps(RwRaster *raster, RwImage *sourceImage);
+
+void *_rwTextureClose(void *instance, RwInt32 offset, RwInt32 size)
+{
+    if (RWTEXTUREGLOBAL(scratchMem))
+    {
+        RwFree(RWTEXTUREGLOBAL(scratchMem));
+        RWTEXTUREGLOBAL(scratchMem) = NULL;
+        RWTEXTUREGLOBAL(scratchMemSize) = 0;
+    }
+
+    if (RWTEXTUREGLOBAL(textureFreeList) && RWTEXTUREGLOBAL(texDictFreeList))
+    {
+        RwLLLink *cur, *end;
+
+        cur = rwLinkListGetFirstLLLink(&RWTEXTUREGLOBAL(texDictList));
+        end = rwLinkListGetTerminator(&RWTEXTUREGLOBAL(texDictList));
+
+        while (cur != end)
+        {
+            RwTexDictionary *dict = rwLLLinkGetData(cur, RwTexDictionary, lInInstance);
+            RwLLLink *next = rwLLLinkGetNext(cur);
+
+            if (dict == dummyTexDict)
+            {
+                TextureDictionaryDestroy(dummyTexDict);
+                dummyTexDict = NULL;
+                break;
+            }
+
+            cur = next;
+        }
+    }
+
+    if (RWTEXTUREGLOBAL(textureFreeList))
+    {
+        RwFreeListDestroy(RWTEXTUREGLOBAL(textureFreeList));
+        RWTEXTUREGLOBAL(textureFreeList) = NULL;
+    }
+
+    if (RWTEXTUREGLOBAL(texDictFreeList))
+    {
+        RwFreeListDestroy(RWTEXTUREGLOBAL(texDictFreeList));
+        RWTEXTUREGLOBAL(texDictFreeList) = NULL;
+    }
+
+    textureModule.numInstances--;
+
+    return instance;
+}
 
 /* The callbacks are stored directly: the setters' code isn't called (0x00345FB8). RwTexDictionaryCreate, defined
    above, is inlined here (0x00345F2C) */
@@ -1089,55 +1138,6 @@ RwTexture *RwTextureSetMaskName(RwTexture *texture, const RwChar *maskName)
     rwstrncpyChecked(texture->mask, maskName, rwTEXTUREBASENAMELENGTH);
 
     return texture;
-}
-
-void *_rwTextureClose(void *instance, RwInt32 offset, RwInt32 size)
-{
-    if (RWTEXTUREGLOBAL(scratchMem))
-    {
-        RwFree(RWTEXTUREGLOBAL(scratchMem));
-        RWTEXTUREGLOBAL(scratchMem) = NULL;
-        RWTEXTUREGLOBAL(scratchMemSize) = 0;
-    }
-
-    if (RWTEXTUREGLOBAL(textureFreeList) && RWTEXTUREGLOBAL(texDictFreeList))
-    {
-        RwLLLink *cur, *end;
-
-        cur = rwLinkListGetFirstLLLink(&RWTEXTUREGLOBAL(texDictList));
-        end = rwLinkListGetTerminator(&RWTEXTUREGLOBAL(texDictList));
-
-        while (cur != end)
-        {
-            RwTexDictionary *dict = rwLLLinkGetData(cur, RwTexDictionary, lInInstance);
-            RwLLLink *next = rwLLLinkGetNext(cur);
-
-            if (dict == dummyTexDict)
-            {
-                TextureDictionaryDestroy(dummyTexDict);
-                dummyTexDict = NULL;
-                break;
-            }
-
-            cur = next;
-        }
-    }
-
-    if (RWTEXTUREGLOBAL(textureFreeList))
-    {
-        RwFreeListDestroy(RWTEXTUREGLOBAL(textureFreeList));
-        RWTEXTUREGLOBAL(textureFreeList) = NULL;
-    }
-
-    if (RWTEXTUREGLOBAL(texDictFreeList))
-    {
-        RwFreeListDestroy(RWTEXTUREGLOBAL(texDictFreeList));
-        RWTEXTUREGLOBAL(texDictFreeList) = NULL;
-    }
-
-    textureModule.numInstances--;
-
-    return instance;
 }
 
 RwTexture *TextureDefaultRead(const RwChar *name, const RwChar *maskName)

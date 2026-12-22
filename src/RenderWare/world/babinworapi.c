@@ -712,16 +712,8 @@ extern const RwPluginRegistry *_rwPluginRegistryReadDataChunks(const RwPluginReg
                                                                void *object);
 extern const RwPluginRegistry *_rwPluginRegistryInvokeRights(const RwPluginRegistry *registry, RwUInt32 id,
                                                              void *obj, RwUInt32 extraData);
-extern RpSector *_rpWorldSectorDeinstanceAll(RpSector *sector);
 extern RpSector *_rpWorldSectorDestroyRecurse(RpSector *sector);
 extern RpMaterialList *_rpMaterialListStreamRead(RwStream *stream, RpMaterialList *matList);
-extern RpWorld *_rpWorldRegisterWorld(RpWorld *world, RwUInt32 memorySize);
-extern RpWorld *_rpWorldUnregisterWorld(RpWorld *world);
-extern RpWorld *_rpWorldFindBBox(RpWorld *world, RwBBox *boundingBox);
-extern RpWorld *_rpWorldSetupSectorBoundingBoxes(RpWorld *world);
-extern RpWorld *RpWorldSetSectorRenderCallBack(RpWorld *world, RpWorldSectorCallBackRender fpCallBack);
-extern RpWorld *RpWorldUnlock(RpWorld *world);
-extern RwBool RpWorldDestroy(RpWorld *world);
 extern RpMaterial *RpMaterialSetTexture(RpMaterial *material, RwTexture *texture);
 
 /* the world's single allocation handed out in order */

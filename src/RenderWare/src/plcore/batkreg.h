@@ -3,9 +3,6 @@
 
 #include <rwplcore.h>
 
-typedef RwBool (*RwPluginDataChunkAlwaysCallBack)(void *object, RwInt32 offset, RwInt32 size);
-typedef RwBool (*RwPluginDataChunkRightsCallBack)(void *object, RwInt32 offset, RwInt32 size, RwUInt32 extraData);
-
 typedef struct RwPluginRegEntry
 {
     RwInt32 offset;

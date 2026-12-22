@@ -194,6 +194,8 @@ typedef RwTexture *(*RwTextureCallBack)(RwTexture *texture, void *pData);
 typedef RwTexDictionary *(*RwTexDictionaryCallBack)(RwTexDictionary *dict, void *data);
 typedef RwTexture *(*RwTextureCallBackRead)(const RwChar *name, const RwChar *maskName);
 typedef RwTexture *(*RwTextureCallBackFind)(const RwChar *name);
+typedef RwRaster *(*RwTextureCallBackMipmapGeneration)(RwRaster *raster, RwImage *sourceImage);
+typedef RwBool (*RwTextureCallBackMipmapName)(RwChar *name, RwChar *maskName, RwUInt8 mipLevel, RwInt32 format);
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -694,57 +696,82 @@ extern RwImage *RwImageGammaCorrect(RwImage *image);
 extern RwImage *RwImageResample(RwImage *destImage, const RwImage *sourceImage);
 extern RwImage *RwImageCreateResample(const RwImage *srcImage, RwInt32 width, RwInt32 height);
 extern RwInt32 RwRasterGetNumLevels(RwRaster *raster);
-extern RwTexture *RwTextureCreate(RwRaster *raster);
-extern RwBool RwTextureDestroy(RwTexture *texture);
 extern RwTexture *RwTextureRead(const RwChar *name, const RwChar *maskName);
-RwBool RwTextureSetFindCallBack(RwTextureCallBackFind fpCallBack);
-RwTextureCallBackFind RwTextureGetFindCallBack(void);
-RwBool RwTextureSetReadCallBack(RwTextureCallBackRead fpCallBack);
-RwTextureCallBackRead RwTextureGetReadCallBack(void);
-extern RwTexture *RwTextureSetName(RwTexture *texture, const RwChar *name);
-extern RwTexture *RwTextureSetMaskName(RwTexture *texture, const RwChar *maskName);
-extern RwTexture *RwTextureSetRaster(RwTexture *texture, RwRaster *raster);
-extern RwTexDictionary *RwTexDictionaryCreate(void);
-extern RwBool RwTexDictionaryDestroy(RwTexDictionary *dict);
-extern RwTexDictionary *RwTexDictionarySetCurrent(RwTexDictionary *dict);
-extern RwTexDictionary *RwTexDictionaryGetCurrent(void);
-extern RwTexture *RwTexDictionaryFindNamedTexture(RwTexDictionary *dict, const RwChar *name);
-extern RwTexture *RwTexDictionaryAddTexture(RwTexDictionary *dict, RwTexture *texture);
-extern RwTexture *RwTexDictionaryRemoveTexture(RwTexture *texture);
-extern const RwTexDictionary *RwTexDictionaryForAllTextures(const RwTexDictionary *dict,
-                                                            RwTextureCallBack fpCallBack, void *pData);
-extern RwTexDictionary *RwTexDictionaryStreamRead(RwStream *stream);
-extern const RwTexDictionary *RwTexDictionaryStreamWrite(const RwTexDictionary *texDict, RwStream *stream);
 extern RwBool RwTextureSetMipmapping(RwBool enable);
 extern RwBool RwTextureGetMipmapping(void);
 extern RwBool RwTextureSetAutoMipmapping(RwBool enable);
 extern RwBool RwTextureGetAutoMipmapping(void);
+extern RwBool RwTextureSetMipmapGenerationCallBack(RwTextureCallBackMipmapGeneration callback);
+extern RwTextureCallBackMipmapGeneration RwTextureGetMipmapGenerationCallBack(void);
+extern RwBool RwTextureSetMipmapNameCallBack(RwTextureCallBackMipmapName callback);
+extern RwTextureCallBackMipmapName RwTextureGetMipmapNameCallBack(void);
+extern RwBool RwTextureGenerateMipmapName(RwChar *name, RwChar *maskName, RwUInt8 mipLevel, RwInt32 format);
+extern RwBool RwTextureRasterGenerateMipmaps(RwRaster *raster, RwImage *image);
+extern RwBool _rwTextureSetAutoMipMapState(RwBool enable);
+extern RwBool _rwTextureGetAutoMipMapState(void);
+RwTextureCallBackRead RwTextureGetReadCallBack(void);
+RwBool RwTextureSetReadCallBack(RwTextureCallBackRead fpCallBack);
+RwTextureCallBackFind RwTextureGetFindCallBack(void);
+RwBool RwTextureSetFindCallBack(RwTextureCallBackFind fpCallBack);
+extern RwTexture *RwTextureSetName(RwTexture *texture, const RwChar *name);
+extern RwTexture *RwTextureSetMaskName(RwTexture *texture, const RwChar *maskName);
+extern void RwTexDictionarySetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc);
+extern RwTexDictionary *RwTexDictionaryCreate(void);
+extern RwBool RwTexDictionaryDestroy(RwTexDictionary *dict);
+extern void RwTextureSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc);
+extern RwTexture *RwTextureCreate(RwRaster *raster);
+extern RwBool RwTextureDestroy(RwTexture *texture);
+extern RwTexture *RwTextureSetRaster(RwTexture *texture, RwRaster *raster);
+extern RwTexture *RwTexDictionaryAddTexture(RwTexDictionary *dict, RwTexture *texture);
+extern RwTexture *RwTexDictionaryRemoveTexture(RwTexture *texture);
+extern RwTexture *RwTexDictionaryFindNamedTexture(RwTexDictionary *dict, const RwChar *name);
+extern RwTexDictionary *RwTexDictionaryGetCurrent(void);
+extern RwTexDictionary *RwTexDictionarySetCurrent(RwTexDictionary *dict);
+extern const RwTexDictionary *RwTexDictionaryForAllTextures(const RwTexDictionary *dict,
+                                                            RwTextureCallBack fpCallBack, void *pData);
+extern RwBool RwTexDictionaryForAllTexDictionaries(RwTexDictionaryCallBack fpCallBack, void *pData);
 extern RwInt32 RwTextureRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
                                        RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
 extern RwInt32 RwTexDictionaryRegisterPlugin(RwInt32 size, RwUInt32 pluginID,
                                              RwPluginObjectConstructor constructCB,
                                              RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
+extern RwInt32 RwTextureGetPluginOffset(RwUInt32 pluginID);
+extern RwInt32 RwTexDictionaryGetPluginOffset(RwUInt32 pluginID);
+extern RwBool RwTextureValidatePlugins(const RwTexture *texture);
+extern RwBool RwTexDictionaryValidatePlugins(const RwTexDictionary *dict);
+extern RwTexDictionary *RwTexDictionaryStreamRead(RwStream *stream);
+extern const RwTexDictionary *RwTexDictionaryStreamWrite(const RwTexDictionary *texDict, RwStream *stream);
 
 /* frames */
-extern RwFrame *RwFrameCreate(void);
-extern RwBool RwFrameDestroy(RwFrame *frame);
-extern RwBool RwFrameDestroyHierarchy(RwFrame *frame);
-extern RwMatrix *RwFrameGetLTM(RwFrame *frame);
-extern RwFrame *RwFrameUpdateObjects(RwFrame *frame);
-extern RwFrame *RwFrameAddChild(RwFrame *parent, RwFrame *child);
-extern RwFrame *RwFrameRemoveChild(RwFrame *child);
-extern RwFrame *RwFrameForAllChildren(RwFrame *frame, RwFrameCallBack callBack, void *data);
 extern RwFrame *RwFrameForAllObjects(RwFrame *frame, RwObjectCallBack callBack, void *data);
 extern RwFrame *RwFrameTranslate(RwFrame *frame, const RwV3d *v, RwOpCombineType combine);
 extern RwFrame *RwFrameRotate(RwFrame *frame, const RwV3d *axis, RwReal angle, RwOpCombineType combine);
 extern RwFrame *RwFrameScale(RwFrame *frame, const RwV3d *v, RwOpCombineType combine);
 extern RwFrame *RwFrameTransform(RwFrame *frame, const RwMatrix *m, RwOpCombineType combine);
-extern RwFrame *RwFrameSetIdentity(RwFrame *frame);
 extern RwFrame *RwFrameOrthoNormalize(RwFrame *frame);
-extern RwInt32 RwFrameCount(RwFrame *frame);
+extern RwFrame *RwFrameSetIdentity(RwFrame *frame);
+extern RwFrame *RwFrameCloneHierarchy(RwFrame *root);
+extern RwBool RwFrameDestroyHierarchy(RwFrame *frame);
+extern RwFrame *RwFrameForAllChildren(RwFrame *frame, RwFrameCallBack callBack, void *data);
+extern RwFrame *RwFrameRemoveChild(RwFrame *child);
+extern RwFrame *RwFrameAddChild(RwFrame *parent, RwFrame *child);
+extern RwFrame *RwFrameAddChildNoUpdate(RwFrame *parent, RwFrame *child);
+extern RwFrame *(RwFrameGetRoot)(const RwFrame *frame);
+extern RwMatrix *RwFrameGetLTM(RwFrame *frame);
+extern RwFrame *RwFrameUpdateObjects(RwFrame *frame);
+extern void RwFrameSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc);
+extern RwFrame *RwFrameCreate(void);
+extern RwBool RwFrameInit(RwFrame *frame);
+extern RwBool RwFrameDeInit(RwFrame *frame);
+extern RwBool RwFrameDestroy(RwFrame *frame);
+extern void _rwFrameInternalDeInit(RwFrame *frame);
 extern RwBool RwFrameDirty(const RwFrame *frame);
+extern RwInt32 RwFrameCount(RwFrame *frame);
+extern RwInt32 _rwFrameSetStaticPluginsSize(RwInt32 size);
 extern RwInt32 RwFrameRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
                                      RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
+extern RwInt32 RwFrameGetPluginOffset(RwUInt32 pluginID);
+extern RwBool RwFrameValidatePlugins(const RwFrame *frame);
 extern RwFrame *_rwFrameCloneAndLinkClones(RwFrame *root);
 extern RwFrame *_rwFramePurgeClone(RwFrame *root);
 extern RwInt32 RwFrameRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,

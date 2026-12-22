@@ -6,7 +6,6 @@
 
 enum { rwID_WORLDOBJMODULE = 0x509, rwID_BINMESHPLUGIN = 0x50E, rwID_NATIVEDATAPLUGIN = 0x510 };
 
-typedef RpWorldSector *(*RpWorldSectorCallBack)(RpWorldSector *sector, void *data);
 
 typedef struct RpWorldCameraExt RpWorldCameraExt;
 

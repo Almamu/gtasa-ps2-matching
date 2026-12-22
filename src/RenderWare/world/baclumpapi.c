@@ -44,7 +44,6 @@ RwInt32 _rpClumpCameraExtOffset = 0, _rpClumpLightExtOffset = 0;
 RwInt32 _rpAtomicFreeListBlockSize = 128, _rpAtomicFreeListPreallocBlocks = 1;
 RwInt32 _rpClumpFreeListBlockSize = 128, _rpClumpFreeListPreallocBlocks = 1;
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *, RwUInt32);
-extern RpClump *RpClumpForAllCameras(RpClump *, RwCameraCallBack, void *);
 extern RwInt32 RpLightRegisterPlugin(RwInt32 size, RwUInt32 id, RwPluginObjectConstructor construct,
                                       RwPluginObjectDestructor destroy, RwPluginObjectCopy copy);
 
@@ -75,6 +74,16 @@ struct RpClumpLightExt
 #define RPCLUMPCAMERAEXTFROMCONSTCAMERA(camera) \
     ((const RpClumpCameraExt *)((const RwUInt8 *)(camera) + _rpClumpCameraExtOffset))
 
+static void ClumpTidyDestroyClump(void *object, void *data)
+{
+    RpClumpDestroy((RpClump *)object);
+}
+
+static void ClumpTidyDestroyAtomic(void *object, void *data)
+{
+    RpAtomicDestroy((RpAtomic *)object);
+}
+
 static RpAtomic *CountAtomic(RpAtomic *atomic, void *pData)
 {
     (*(RwInt32 *)pData)++;
@@ -94,11 +103,6 @@ static RwCamera *CountCamera(RwCamera *camera, void *pData)
     (*(RwInt32 *)pData)++;
 
     return camera;
-}
-
-RpClump *ClumpCallBack(RpClump *clump, void *data)
-{
-    return clump;
 }
 
 void RpAtomicSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
@@ -143,9 +147,6 @@ extern rwFrameList *_rwFrameListStreamWrite(const rwFrameList *frameList, RwStre
 extern const RpGeometry *RpGeometryStreamWrite(const RpGeometry *geometry, RwStream *stream);
 extern RwInt32 _rwerror(RwInt32 code, ...);
 extern RwError *RwErrorSet(RwError *error);
-
-/* Defined below: the geometry list's statics come first, so they call it out of line (0x377E24) */
-RwInt32 RpClumpGetNumAtomics(RpClump *clump);
 
 #define RWERROR(ecode) \
     do \
@@ -400,30 +401,6 @@ RpClump *RwCameraGetClump(const RwCamera *camera)
     return cameraExt->clump;
 }
 
-RpClump *RpClumpSetCallBack(RpClump *clump, RpClumpCallBack callback)
-{
-    if (callback)
-    {
-        clump->callback = callback;
-    }
-    else
-    {
-        clump->callback = ClumpCallBack;
-    }
-
-    return clump;
-}
-
-RpClumpCallBack RpClumpGetCallBack(const RpClump *clump)
-{
-    if (clump->callback != ClumpCallBack)
-    {
-        return clump->callback;
-    }
-
-    return NULL;
-}
-
 RwInt32 RpAtomicRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
                                RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB)
 {
@@ -483,6 +460,67 @@ RwBool RpClumpValidatePlugins(const RpClump *clump)
     return TRUE;
 }
 
+RwObjectHasFrame *AtomicSync(RwObjectHasFrame *object)
+{
+    RpAtomic *atomic = (RpAtomic *)object;
+    RpInterpolator *interpolator = &atomic->interpolator;
+
+    if (interpolator->flags & rpINTERPOLATORDIRTYSPHERE)
+    {
+        _rpAtomicResyncInterpolatedSphere(atomic);
+    }
+
+    rwObjectSetPrivateFlags(atomic, rwObjectGetPrivateFlags(atomic) | rpATOMICPRIVATEWORLDBOUNDDIRTY);
+
+    return object;
+}
+
+enum { rpERROR_ATOMICNOFRAME = 5 };
+#define RWERRORWORLD(code) \
+    do \
+    { \
+        RwError error; \
+        error.pluginID = rwID_WORLDPLUGIN; \
+        error.errorCode = _rwerror(code); \
+        RwErrorSet(&error); \
+    } while (0)
+
+typedef struct RpClumpCloneStatus RpClumpCloneStatus;
+
+struct RpClumpCloneStatus
+{
+    RpClump *oldClump;
+    RpClump *newClump;
+    RwBool success;
+};
+
+static RpAtomic *ClumpAtomicCloneAndAttach(RpAtomic *atomic, void *pData)
+{
+    RpClumpCloneStatus *cloneStatus = (RpClumpCloneStatus *)pData;
+    RpAtomic *newAtomic;
+    RwFrame *frame;
+
+    newAtomic = RpAtomicClone(atomic);
+    if (!newAtomic)
+    {
+        cloneStatus->success = FALSE;
+        return NULL;
+    }
+
+    frame = RpAtomicGetFrame(atomic);
+    if (frame)
+    {
+        RpAtomicSetFrame(newAtomic, frame->root);
+        RpClumpAddAtomic(cloneStatus->newClump, newAtomic);
+
+        return atomic;
+    }
+
+    RpAtomicDestroy(newAtomic);
+    RWERRORWORLD(rpERROR_ATOMICNOFRAME);
+    return NULL;
+}
+
 static void *ClumpInitCameraEx(void *object, RwInt32 offset, RwInt32 size)
 {
     RpClumpCameraExt *cameraExt = RPCLUMPCAMERAEXTFROMCAMERA(object);
@@ -531,21 +569,6 @@ RwBool _rpClumpRegisterExtensions(void)
     }
 
     return TRUE;
-}
-
-RwObjectHasFrame *AtomicSync(RwObjectHasFrame *object)
-{
-    RpAtomic *atomic = (RpAtomic *)object;
-    RpInterpolator *interpolator = &atomic->interpolator;
-
-    if (interpolator->flags & rpINTERPOLATORDIRTYSPHERE)
-    {
-        _rpAtomicResyncInterpolatedSphere(atomic);
-    }
-
-    rwObjectSetPrivateFlags(atomic, rwObjectGetPrivateFlags(atomic) | rpATOMICPRIVATEWORLDBOUNDDIRTY);
-
-    return object;
 }
 
 RpAtomic *AtomicDefaultRenderCallBack(RpAtomic *atomic)
@@ -643,7 +666,6 @@ struct rpAtomicBinary
 #define rpATOMICSTREAMSTRUCTSIZE \
     (rwCHUNKHEADERSIZE + sizeof(_rpAtomicBinary) + rwCHUNKHEADERSIZE)
 
-extern RwUInt32 RpAtomicStreamGetSize(RpAtomic *atomic);
 
 enum
 {
@@ -1010,8 +1032,256 @@ RwBool RpAtomicInstance(RpAtomic *atomic)
     return TRUE;
 }
 
+#define RwRealMax2(a, b) (((a) > (b)) ? (a) : (b))
+#define RwRealMax3(a, b, c) RwRealMax2(RwRealMax2(c, b), a)
+
+void _rpAtomicResyncInterpolatedSphere(RpAtomic *atomic)
+{
+    RpGeometry *geom;
+
+    geom = RpAtomicGetGeometry(atomic);
+    if (geom)
+    {
+        RpInterpolator *interpolator = &atomic->interpolator;
+
+        if ((interpolator->startMorphTarget == interpolator->endMorphTarget) ||
+            (interpolator->startMorphTarget >= geom->numMorphTargets) ||
+            (interpolator->endMorphTarget >= geom->numMorphTargets))
+        {
+            if ((interpolator->startMorphTarget >= geom->numMorphTargets) ||
+                (interpolator->endMorphTarget >= geom->numMorphTargets))
+            {
+                atomic->boundingSphere = geom->morphTarget[0].boundingSphere;
+            }
+            else
+            {
+                atomic->boundingSphere = geom->morphTarget[interpolator->startMorphTarget].boundingSphere;
+            }
+        }
+        else
+        {
+            RpMorphTarget *startMorphTarget;
+            RpMorphTarget *endMorphTarget;
+            RwReal scale;
+
+            scale = interpolator->recipTime * interpolator->position;
+            startMorphTarget = &geom->morphTarget[interpolator->startMorphTarget];
+            endMorphTarget = &geom->morphTarget[interpolator->endMorphTarget];
+
+            atomic->boundingSphere.radius =
+                (endMorphTarget->boundingSphere.radius - startMorphTarget->boundingSphere.radius) * scale +
+                startMorphTarget->boundingSphere.radius;
+
+            RwV3dSub(&atomic->boundingSphere.center, &endMorphTarget->boundingSphere.center,
+                     &startMorphTarget->boundingSphere.center);
+            RwV3dScale(&atomic->boundingSphere.center, &atomic->boundingSphere.center, scale);
+            RwV3dAdd(&atomic->boundingSphere.center, &atomic->boundingSphere.center,
+                     &startMorphTarget->boundingSphere.center);
+        }
+
+        interpolator->flags &= ~rpINTERPOLATORDIRTYSPHERE;
+
+        rwObjectSetPrivateFlags(atomic, rwObjectGetPrivateFlags(atomic) | rpATOMICPRIVATEWORLDBOUNDDIRTY);
+    }
+}
+
+/* The unit is built with -ffast-math: the game's max.s needs it (0x377b30). The outer maximum takes the x scale
+   second and the radius is multiplied by the scale, not the other way round: the scale stays in $f1 for the square
+   root, sqrt.s $f1, $f1 (0x377b38) */
+const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic)
+{
+    RwMatrix *matrix;
+    RwFrame *frame;
+
+    frame = RpAtomicGetFrame(atomic);
+
+    if (atomic->interpolator.flags & rpINTERPOLATORDIRTYSPHERE)
+    {
+        _rpAtomicResyncInterpolatedSphere(atomic);
+    }
+
+    if (RwFrameDirty(frame) || (rwObjectGetPrivateFlags(atomic) & rpATOMICPRIVATEWORLDBOUNDDIRTY))
+    {
+        matrix = RwFrameGetLTM(frame);
+        RwV3dTransformPoint(&atomic->worldBoundingSphere.center, &atomic->boundingSphere.center, matrix);
+
+        if (rwMatrixTestFlags(matrix, rwMATRIXTYPEORTHONORMAL) != rwMATRIXTYPEORTHONORMAL)
+        {
+            RwReal atomicXScale2;
+            RwReal atomicYScale2;
+            RwReal atomicZScale2;
+            RwReal atomicScale;
+            RwReal atomicScale2;
+            RwV3d *right, *up, *at;
+
+            right = &matrix->right;
+            up = &matrix->up;
+            at = &matrix->at;
+
+            atomicXScale2 = RwV3dDotProduct(right, right);
+            atomicYScale2 = RwV3dDotProduct(up, up);
+            atomicZScale2 = RwV3dDotProduct(at, at);
+
+            atomicScale2 = RwRealMax3(atomicXScale2, atomicYScale2, atomicZScale2);
+            rwSqrtMacro(&atomicScale, atomicScale2);
+
+            atomic->worldBoundingSphere.radius = atomic->boundingSphere.radius * atomicScale;
+        }
+        else
+        {
+            atomic->worldBoundingSphere.radius = atomic->boundingSphere.radius;
+        }
+
+        rwObjectSetPrivateFlags(atomic, rwObjectGetPrivateFlags(atomic) & ~rpATOMICPRIVATEWORLDBOUNDDIRTY);
+    }
+
+    return &atomic->worldBoundingSphere;
+}
+
+#define rwObjectHasFrameInitialize(o, t, s, syncFunc) \
+    MACRO_START \
+    { \
+        rwObjectInitialize(o, t, s); \
+        ((RwObjectHasFrame *)(o))->sync = (syncFunc); \
+    } \
+    MACRO_STOP
+
+RpAtomic *RpAtomicCreate(void)
+{
+    RpAtomic *atomic;
+
+    atomic = (RpAtomic *)RWSRCGLOBAL(memoryAlloc)(RWCLUMPGLOBAL(atomicFreeList), rwMEMHINTDUR_EVENT | rwID_ATOMIC);
+    if (!atomic)
+    {
+        return NULL;
+    }
+
+    rwObjectHasFrameInitialize(atomic, rpATOMIC, 0, AtomicSync);
+    atomic->repEntry = NULL;
+
+    rwObjectSetFlags(atomic, rpATOMICCOLLISIONTEST | rpATOMICRENDER);
+    rwObjectSetPrivateFlags(atomic, rpATOMICPRIVATEWORLDBOUNDDIRTY);
+
+    RpAtomicSetFrame(atomic, NULL);
+
+    atomic->geometry = NULL;
+
+    atomic->boundingSphere.radius = (RwReal)0;
+    atomic->boundingSphere.center.x = (RwReal)0;
+    atomic->boundingSphere.center.y = (RwReal)0;
+    atomic->boundingSphere.center.z = (RwReal)0;
+    atomic->worldBoundingSphere.radius = (RwReal)0;
+    atomic->worldBoundingSphere.center.x = (RwReal)0;
+    atomic->worldBoundingSphere.center.y = (RwReal)0;
+    atomic->worldBoundingSphere.center.z = (RwReal)0;
+
+    RpAtomicSetRenderCallBackMacro(atomic, AtomicDefaultRenderCallBack);
+
+    atomic->interpolator.time = (RwReal)1;
+    atomic->interpolator.recipTime = (RwReal)1;
+    atomic->interpolator.startMorphTarget = 0;
+    atomic->interpolator.endMorphTarget = 0;
+    atomic->interpolator.position = (RwReal)0;
+    atomic->interpolator.flags = rpINTERPOLATORDIRTYINSTANCE | rpINTERPOLATORDIRTYSPHERE;
+
+    rwLLLinkInitialize(&atomic->inClumpLink);
+    atomic->clump = NULL;
+
+    atomic->pipeline = NULL;
+
+    rwLinkListInitialize(&atomic->llWorldSectorsInAtomic);
+
+    _rwPluginRegistryInitObject(&atomicTKList, atomic);
+
+    return atomic;
+}
+
 static RpLight *DestroyClumpLight(RpLight *light, void *data);
 static RwCamera *DestroyClumpCamera(RwCamera *camera, void *data);
+extern RwUInt32 RpLightStreamGetSize(const RpLight *light);
+extern RwUInt32 RwCameraStreamGetSize(const RwCamera *camera);
+
+RpLight *ClumpLightStreamWrite(RpLight *light, void *pData)
+{
+    RpClumpStreamWriteStatus *status = (RpClumpStreamWriteStatus *)pData;
+    RwInt32 frameIndex;
+
+    if (_rwFrameListFindFrame(&status->fl, (RwFrame *)rwObjectGetParent(light), &frameIndex) &&
+        RwStreamWriteChunkHeader(status->stream, rwID_STRUCT, sizeof(RwInt32)) &&
+        RwStreamWriteInt32(status->stream, &frameIndex, sizeof(RwInt32)) && RpLightStreamWrite(light, status->stream))
+    {
+        return light;
+    }
+
+    status->success = FALSE;
+    return NULL;
+}
+
+RwCamera *ClumpCameraStreamWrite(RwCamera *camera, void *pData)
+{
+    RpClumpStreamWriteStatus *status = (RpClumpStreamWriteStatus *)pData;
+    RwInt32 frameIndex;
+
+    if (_rwFrameListFindFrame(&status->fl, (RwFrame *)rwObjectGetParent(camera), &frameIndex) &&
+        RwStreamWriteChunkHeader(status->stream, rwID_STRUCT, sizeof(RwInt32)) &&
+        RwStreamWriteInt32(status->stream, &frameIndex, sizeof(RwInt32)) && RwCameraStreamWrite(camera, status->stream))
+    {
+        return camera;
+    }
+
+    status->success = FALSE;
+    return NULL;
+}
+
+RpLight *ClumpLightAddSize(RpLight *light, void *pData)
+{
+    RwUInt32 *size = (RwUInt32 *)pData;
+
+    *size += rwCHUNKHEADERSIZE + sizeof(RwInt32);
+    *size += RpLightStreamGetSize(light) + rwCHUNKHEADERSIZE;
+
+    return light;
+}
+
+RwCamera *ClumpCameraAddSize(RwCamera *camera, void *pData)
+{
+    RwUInt32 *size = (RwUInt32 *)pData;
+
+    *size += rwCHUNKHEADERSIZE + sizeof(RwInt32);
+    *size += RwCameraStreamGetSize(camera) + rwCHUNKHEADERSIZE;
+
+    return camera;
+}
+
+RpClump *ClumpCallBack(RpClump *clump, void *data)
+{
+    return clump;
+}
+
+RpClump *RpClumpSetCallBack(RpClump *clump, RpClumpCallBack callback)
+{
+    if (callback)
+    {
+        clump->callback = callback;
+    }
+    else
+    {
+        clump->callback = ClumpCallBack;
+    }
+
+    return clump;
+}
+
+RpClumpCallBack RpClumpGetCallBack(const RpClump *clump)
+{
+    if (clump->callback != ClumpCallBack)
+    {
+        return clump->callback;
+    }
+
+    return NULL;
+}
+
 static RpAtomic *DestroyClumpAtomic(RpAtomic *atomic, void *pData);
 
 RwBool RpClumpDestroy(RpClump *clump)
@@ -1033,16 +1303,6 @@ RwBool RpClumpDestroy(RpClump *clump)
     RWSRCGLOBAL(memoryFree)(RWCLUMPGLOBAL(clumpFreeList), clump);
 
     return TRUE;
-}
-
-static void ClumpTidyDestroyClump(void *object, void *data)
-{
-    RpClumpDestroy((RpClump *)object);
-}
-
-static void ClumpTidyDestroyAtomic(void *object, void *data)
-{
-    RpAtomicDestroy((RpAtomic *)object);
 }
 
 static RpLight *DestroyClumpLight(RpLight *light, void *data)
@@ -1197,52 +1457,6 @@ RpAtomic *RpAtomicStreamRead(RwStream *stream)
 }
 
 
-enum { rpERROR_ATOMICNOFRAME = 5 };
-#define RWERRORWORLD(code) \
-    do \
-    { \
-        RwError error; \
-        error.pluginID = rwID_WORLDPLUGIN; \
-        error.errorCode = _rwerror(code); \
-        RwErrorSet(&error); \
-    } while (0)
-
-typedef struct RpClumpCloneStatus RpClumpCloneStatus;
-
-struct RpClumpCloneStatus
-{
-    RpClump *oldClump;
-    RpClump *newClump;
-    RwBool success;
-};
-
-static RpAtomic *ClumpAtomicCloneAndAttach(RpAtomic *atomic, void *pData)
-{
-    RpClumpCloneStatus *cloneStatus = (RpClumpCloneStatus *)pData;
-    RpAtomic *newAtomic;
-    RwFrame *frame;
-
-    newAtomic = RpAtomicClone(atomic);
-    if (!newAtomic)
-    {
-        cloneStatus->success = FALSE;
-        return NULL;
-    }
-
-    frame = RpAtomicGetFrame(atomic);
-    if (frame)
-    {
-        RpAtomicSetFrame(newAtomic, frame->root);
-        RpClumpAddAtomic(cloneStatus->newClump, newAtomic);
-
-        return atomic;
-    }
-
-    RpAtomicDestroy(newAtomic);
-    RWERRORWORLD(rpERROR_ATOMICNOFRAME);
-    return NULL;
-}
-
 RpAtomic *RpAtomicClone(RpAtomic *atomic)
 {
     RpAtomic *newAtomic;
@@ -1268,64 +1482,6 @@ RpAtomic *RpAtomicClone(RpAtomic *atomic)
     _rwPluginRegistryCopyObject(&atomicTKList, newAtomic, atomic);
 
     return newAtomic;
-}
-
-#define rwObjectHasFrameInitialize(o, t, s, syncFunc) \
-    MACRO_START \
-    { \
-        rwObjectInitialize(o, t, s); \
-        ((RwObjectHasFrame *)(o))->sync = (syncFunc); \
-    } \
-    MACRO_STOP
-
-RpAtomic *RpAtomicCreate(void)
-{
-    RpAtomic *atomic;
-
-    atomic = (RpAtomic *)RWSRCGLOBAL(memoryAlloc)(RWCLUMPGLOBAL(atomicFreeList), rwMEMHINTDUR_EVENT | rwID_ATOMIC);
-    if (!atomic)
-    {
-        return NULL;
-    }
-
-    rwObjectHasFrameInitialize(atomic, rpATOMIC, 0, AtomicSync);
-    atomic->repEntry = NULL;
-
-    rwObjectSetFlags(atomic, rpATOMICCOLLISIONTEST | rpATOMICRENDER);
-    rwObjectSetPrivateFlags(atomic, rpATOMICPRIVATEWORLDBOUNDDIRTY);
-
-    RpAtomicSetFrame(atomic, NULL);
-
-    atomic->geometry = NULL;
-
-    atomic->boundingSphere.radius = (RwReal)0;
-    atomic->boundingSphere.center.x = (RwReal)0;
-    atomic->boundingSphere.center.y = (RwReal)0;
-    atomic->boundingSphere.center.z = (RwReal)0;
-    atomic->worldBoundingSphere.radius = (RwReal)0;
-    atomic->worldBoundingSphere.center.x = (RwReal)0;
-    atomic->worldBoundingSphere.center.y = (RwReal)0;
-    atomic->worldBoundingSphere.center.z = (RwReal)0;
-
-    RpAtomicSetRenderCallBackMacro(atomic, AtomicDefaultRenderCallBack);
-
-    atomic->interpolator.time = (RwReal)1;
-    atomic->interpolator.recipTime = (RwReal)1;
-    atomic->interpolator.startMorphTarget = 0;
-    atomic->interpolator.endMorphTarget = 0;
-    atomic->interpolator.position = (RwReal)0;
-    atomic->interpolator.flags = rpINTERPOLATORDIRTYINSTANCE | rpINTERPOLATORDIRTYSPHERE;
-
-    rwLLLinkInitialize(&atomic->inClumpLink);
-    atomic->clump = NULL;
-
-    atomic->pipeline = NULL;
-
-    rwLinkListInitialize(&atomic->llWorldSectorsInAtomic);
-
-    _rwPluginRegistryInitObject(&atomicTKList, atomic);
-
-    return atomic;
 }
 
 RpAtomic *RpAtomicSetFrame(RpAtomic *atomic, RwFrame *frame)
@@ -1414,61 +1570,6 @@ RpClump *RpClumpClone(RpClump *clump)
     _rwPluginRegistryCopyObject(&clumpTKList, clumpCloneStatus.newClump, clumpCloneStatus.oldClump);
 
     return clumpCloneStatus.newClump;
-}
-
-extern RwUInt32 RpLightStreamGetSize(const RpLight *light);
-extern RwUInt32 RwCameraStreamGetSize(const RwCamera *camera);
-
-RpLight *ClumpLightStreamWrite(RpLight *light, void *pData)
-{
-    RpClumpStreamWriteStatus *status = (RpClumpStreamWriteStatus *)pData;
-    RwInt32 frameIndex;
-
-    if (_rwFrameListFindFrame(&status->fl, (RwFrame *)rwObjectGetParent(light), &frameIndex) &&
-        RwStreamWriteChunkHeader(status->stream, rwID_STRUCT, sizeof(RwInt32)) &&
-        RwStreamWriteInt32(status->stream, &frameIndex, sizeof(RwInt32)) && RpLightStreamWrite(light, status->stream))
-    {
-        return light;
-    }
-
-    status->success = FALSE;
-    return NULL;
-}
-
-RwCamera *ClumpCameraStreamWrite(RwCamera *camera, void *pData)
-{
-    RpClumpStreamWriteStatus *status = (RpClumpStreamWriteStatus *)pData;
-    RwInt32 frameIndex;
-
-    if (_rwFrameListFindFrame(&status->fl, (RwFrame *)rwObjectGetParent(camera), &frameIndex) &&
-        RwStreamWriteChunkHeader(status->stream, rwID_STRUCT, sizeof(RwInt32)) &&
-        RwStreamWriteInt32(status->stream, &frameIndex, sizeof(RwInt32)) && RwCameraStreamWrite(camera, status->stream))
-    {
-        return camera;
-    }
-
-    status->success = FALSE;
-    return NULL;
-}
-
-RpLight *ClumpLightAddSize(RpLight *light, void *pData)
-{
-    RwUInt32 *size = (RwUInt32 *)pData;
-
-    *size += rwCHUNKHEADERSIZE + sizeof(RwInt32);
-    *size += RpLightStreamGetSize(light) + rwCHUNKHEADERSIZE;
-
-    return light;
-}
-
-RwCamera *ClumpCameraAddSize(RwCamera *camera, void *pData)
-{
-    RwUInt32 *size = (RwUInt32 *)pData;
-
-    *size += rwCHUNKHEADERSIZE + sizeof(RwInt32);
-    *size += RwCameraStreamGetSize(camera) + rwCHUNKHEADERSIZE;
-
-    return camera;
 }
 
 RpAtomic *ClumpAtomicAddSize(RpAtomic *atomic, void *pData)
@@ -1862,110 +1963,4 @@ RpClump *RpClumpStreamRead(RwStream *stream)
         RWERROR((E_RW_BADVERSION));
         return NULL;
     }
-}
-
-#define RwRealMax2(a, b) (((a) > (b)) ? (a) : (b))
-#define RwRealMax3(a, b, c) RwRealMax2(RwRealMax2(c, b), a)
-
-void _rpAtomicResyncInterpolatedSphere(RpAtomic *atomic)
-{
-    RpGeometry *geom;
-
-    geom = RpAtomicGetGeometry(atomic);
-    if (geom)
-    {
-        RpInterpolator *interpolator = &atomic->interpolator;
-
-        if ((interpolator->startMorphTarget == interpolator->endMorphTarget) ||
-            (interpolator->startMorphTarget >= geom->numMorphTargets) ||
-            (interpolator->endMorphTarget >= geom->numMorphTargets))
-        {
-            if ((interpolator->startMorphTarget >= geom->numMorphTargets) ||
-                (interpolator->endMorphTarget >= geom->numMorphTargets))
-            {
-                atomic->boundingSphere = geom->morphTarget[0].boundingSphere;
-            }
-            else
-            {
-                atomic->boundingSphere = geom->morphTarget[interpolator->startMorphTarget].boundingSphere;
-            }
-        }
-        else
-        {
-            RpMorphTarget *startMorphTarget;
-            RpMorphTarget *endMorphTarget;
-            RwReal scale;
-
-            scale = interpolator->recipTime * interpolator->position;
-            startMorphTarget = &geom->morphTarget[interpolator->startMorphTarget];
-            endMorphTarget = &geom->morphTarget[interpolator->endMorphTarget];
-
-            atomic->boundingSphere.radius =
-                (endMorphTarget->boundingSphere.radius - startMorphTarget->boundingSphere.radius) * scale +
-                startMorphTarget->boundingSphere.radius;
-
-            RwV3dSub(&atomic->boundingSphere.center, &endMorphTarget->boundingSphere.center,
-                     &startMorphTarget->boundingSphere.center);
-            RwV3dScale(&atomic->boundingSphere.center, &atomic->boundingSphere.center, scale);
-            RwV3dAdd(&atomic->boundingSphere.center, &atomic->boundingSphere.center,
-                     &startMorphTarget->boundingSphere.center);
-        }
-
-        interpolator->flags &= ~rpINTERPOLATORDIRTYSPHERE;
-
-        rwObjectSetPrivateFlags(atomic, rwObjectGetPrivateFlags(atomic) | rpATOMICPRIVATEWORLDBOUNDDIRTY);
-    }
-}
-
-/* The unit is built with -ffast-math: the game's max.s needs it (0x377b30). The outer maximum takes the x scale
-   second and the radius is multiplied by the scale, not the other way round: the scale stays in $f1 for the square
-   root, sqrt.s $f1, $f1 (0x377b38) */
-const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic)
-{
-    RwMatrix *matrix;
-    RwFrame *frame;
-
-    frame = RpAtomicGetFrame(atomic);
-
-    if (atomic->interpolator.flags & rpINTERPOLATORDIRTYSPHERE)
-    {
-        _rpAtomicResyncInterpolatedSphere(atomic);
-    }
-
-    if (RwFrameDirty(frame) || (rwObjectGetPrivateFlags(atomic) & rpATOMICPRIVATEWORLDBOUNDDIRTY))
-    {
-        matrix = RwFrameGetLTM(frame);
-        RwV3dTransformPoint(&atomic->worldBoundingSphere.center, &atomic->boundingSphere.center, matrix);
-
-        if (rwMatrixTestFlags(matrix, rwMATRIXTYPEORTHONORMAL) != rwMATRIXTYPEORTHONORMAL)
-        {
-            RwReal atomicXScale2;
-            RwReal atomicYScale2;
-            RwReal atomicZScale2;
-            RwReal atomicScale;
-            RwReal atomicScale2;
-            RwV3d *right, *up, *at;
-
-            right = &matrix->right;
-            up = &matrix->up;
-            at = &matrix->at;
-
-            atomicXScale2 = RwV3dDotProduct(right, right);
-            atomicYScale2 = RwV3dDotProduct(up, up);
-            atomicZScale2 = RwV3dDotProduct(at, at);
-
-            atomicScale2 = RwRealMax3(atomicXScale2, atomicYScale2, atomicZScale2);
-            rwSqrtMacro(&atomicScale, atomicScale2);
-
-            atomic->worldBoundingSphere.radius = atomic->boundingSphere.radius * atomicScale;
-        }
-        else
-        {
-            atomic->worldBoundingSphere.radius = atomic->boundingSphere.radius;
-        }
-
-        rwObjectSetPrivateFlags(atomic, rwObjectGetPrivateFlags(atomic) & ~rpATOMICPRIVATEWORLDBOUNDDIRTY);
-    }
-
-    return &atomic->worldBoundingSphere;
 }
