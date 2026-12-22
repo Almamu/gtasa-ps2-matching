@@ -2422,25 +2422,29 @@ inline void TransformAlignedVector(CVuVector &out, const CMatrix &mat, const CVe
     }
 }
 
-// The PS2's (1239e0): Android's tests, with the spheres and lines transformed by TransformPoints into the scratchpad and
-// the triangles tested by VU0 (B's list made by TestSphereTriangles, A's by the same loop written out; each listed
-// triangle tested while the next one loads), so no ProcessSphereTriangle or ProcessLineTriangle. The locals are declared
-// in the order of the game's spill slots (pMatAB's at 0x220, then bCollided, the sphere pointer, pLine, aSpheresA, ...)
-// and saved registers (pSphere's $s1 above j's $s2): see CONTRIBUTING's Metrowerks spilling. Each hit's triangle is
-// read before the colpoint's A data is set (the triangle index's load comes first, 1249a8, 126188, 126a90), and a
-// disk's pSphere set before pSphereVu (124e2c). NONMATCHING (258 of 3498 instructions differ, 505 before those and
-// LOAD_COL_QUADS' quadwords and pPlane, 2026-12-22): the frame, the spill slots and the blocks are the game's, but in
-// the triangle loops the colourer gives the values hoisted out of the loop other registers. The operations are the
-// game's (tools/semantic-audit.py) and the line cut's forwarding plays no part. First difference (mwcc-regalloc
-// --game): in B's sphere loop the hoisted aQuads address (sp+0x3e0) takes a3 where the game has t5 (1247bc), so the
-// loop's pPlane, pV3 and pV2 take t3-t5 (the game's a3, t3, t4, 124824) and the two reloads of aVectorsB (sp+0x150) get
-// different registers and both stay, where the game gives them t0 and the local CSE after allocation keeps one
-// (12483c). The address is pushed in the second sweep with 84 neighbours, ahead of pPlane (sweep 2, 41), so pPlane
-// would need 5 more neighbours left in sweep 2 to be coloured first. The line loop's hoisted aQuads and line end
-// (125e50) are the same story: the game's v0/v1, ours t5/t6. A hit's indices are read as aTriangleIndicesB[i + 0] to
-// [i + 3], as TestSphereTriangles writes them: the IR optimiser's sum then has the index first (124808, 1255a0), which a
-// pointer to the hit (`&aTriangleIndicesB[i]`, `aTriangleIndicesB + i`) doesn't give. The hoisted aQuads address is
-// the same in other forms: `&aQuads[0]` at the starts changes nothing and a pointer local is far off (469)
+// The PS2's (1239e0): Android's tests, with the spheres and lines transformed by TransformPoints into the scratchpad
+// and the triangles tested by VU0 (B's list made by TestSphereTriangles, A's by the same loop written out; each listed
+// triangle tested while the next one loads), so no ProcessSphereTriangle or ProcessLineTriangle. The locals are
+// declared in the order of the game's spill slots (pMatAB's at 0x220, then bCollided, the sphere pointer, pLine,
+// aSpheresA, ...) and saved registers (pSphere's $s1 above j's $s2): see CONTRIBUTING's Metrowerks spilling. Each hit's
+// triangle is read before the colpoint's A data is set (the triangle index's load comes first, 1249a8, 126188, 126a90),
+// and a disk's pSphere set before pSphereVu (124e2c). NONMATCHING (129 of 3498 instructions differ, 505 before those,
+// LOAD_COL_QUADS' quadwords, pPlane and the loops' quads pointer, 2026-12-22): the frame, the spill slots and the
+// blocks are the game's, but in the triangle loops the colourer gives the values hoisted out of the loop other
+// registers. The operations are the game's (tools/semantic-audit.py) and the line cut's forwarding plays no part. The
+// cause, found with mwcc-regalloc --game: in B's sphere loop the hoisted aQuads address (sp+0x3e0) takes a3 where the
+// game has t5 (1247bc), so the loop's pPlane, pV3 and pV2 take t3-t5 (the game's a3, t3, t4, 124824) and the two
+// reloads of aVectorsB (sp+0x150) get different registers and both stay, where the game gives them t0 and the local CSE
+// after allocation keeps one (12483c). The address is pushed in the second sweep with 84 neighbours, ahead of pPlane
+// (sweep 2, 41), and pops first as the higher number; a pointer local for the loop's starts (TODO below) is numbered
+// below pPlane and gives the game's registers for the whole loop (256 -> 137) and the line loop's aQuads (-> 129).
+// Still to find there: the line loop's hoisted line end (the game's v1, 125e50), the same story, and A's list loop's
+// hoisted sphereBoundB and aQuads addresses (the game's a0/v1, ours v1/v0, 1264c0; a pointer there gives v0/a0). A
+// hit's indices are read as aTriangleIndicesB[i + 0] to [i + 3], as TestSphereTriangles writes them: the IR optimiser's
+// sum then has the index first (124808, 1255a0), which a pointer to the hit (`&aTriangleIndicesB[i]`,
+// `aTriangleIndicesB + i`) doesn't give. `&aQuads[0]` at the starts changes nothing, and one pointer for all the
+// starts, the first ones included, is far off (469), as is one ahead of the first triangle's loads (232); the disks'
+// triangle loop with one is too (3504 instructions)
 int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, const CMatrix &matB, CColModel &colModelB,
                                    CColPoint *aColPoints, CColPoint *aLineColPoints, float *aLineRatios,
                                    bool bReturnAllCollisions)
@@ -2652,6 +2656,11 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
                            aPlanesB[aTriangleIndicesB[3]]);
             StartSphereTriangleTest(*pSphereVu, aQuads);
 
+            // TODO(#1571): a pointer of our own for the loop's starts numbers the loop's quadword address with the named
+            // locals, below the macros' pointers, so it is coloured after them (t5, as the game's 1247bc); the address
+            // worked out from aQuads at the start is the IR optimiser's hoisted temporary, numbered above them, which
+            // takes a3 first. What the original had there isn't known (the line loop's below is the same)
+            const RwUInt128 *pQuads = aQuads;
             for (i = 4; i < nNoOfTriangleIndicesB; i += 4)
             {
                 LOAD_COL_QUADS(aQuads, aVectorsB, aTriangleIndicesB[i + 0], aTriangleIndicesB[i + 1],
@@ -2675,7 +2684,7 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
                     else
                         bCollided = true;
                 }
-                StartSphereTriangleTest(*pSphereVu, aQuads);
+                StartSphereTriangleTest(*pSphereVu, pQuads);
             }
 
             if (StoreSphereTriangleHit(*pSphere, aColPoints[nNoOfCollisions]))
@@ -2917,6 +2926,7 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
                                aPlanesB[aTriangleIndicesB[3]]);
                 StartLineTriangleTest(*pLine, aQuads);
 
+                const RwUInt128 *pQuads = aQuads;
                 for (i = 4; i < nNoOfTriangleIndicesB; i += 4)
                 {
                     LOAD_COL_QUADS(aQuads, aVectorsB, aTriangleIndicesB[i + 0], aTriangleIndicesB[i + 1],
@@ -2931,7 +2941,7 @@ int32 CCollision::ProcessColModels(const CMatrix &matA, CColModel &colModelA, co
                         aLineColPoints[j].SetLightingB(triangle.m_nLighting);
                         aCollided[j] = true;
                     }
-                    StartLineTriangleTest(*pLine, aQuads);
+                    StartLineTriangleTest(*pLine, pQuads);
                 }
 
                 if (StoreLineTriangleHitPoint(aLineColPoints[j], aLineRatios[j]))
