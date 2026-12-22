@@ -12,10 +12,10 @@ nonmatching GetRomName, 0x70
 glabel GetRomName
     /* 4336F8 00533578 C0FFBD27 */  addiu      $sp, $sp, -0x40
     /* 4336FC 0053357C 1000B1FF */  sd         $s1, 0x10($sp)
-    /* 433700 00533580 6300113C */  lui        $s1, %hi(D_006294D8)
+    /* 433700 00533580 6300113C */  lui        $s1, %hi(gRomName)
     /* 433704 00533584 2000B2FF */  sd         $s2, 0x20($sp)
-    /* 433708 00533588 D8942282 */  lb         $v0, %lo(D_006294D8)($s1)
-    /* 43370C 0053358C D8943226 */  addiu      $s2, $s1, %lo(D_006294D8)
+    /* 433708 00533588 D8942282 */  lb         $v0, %lo(gRomName)($s1)
+    /* 43370C 0053358C D8943226 */  addiu      $s2, $s1, %lo(gRomName)
     /* 433710 00533590 3000BFFF */  sd         $ra, 0x30($sp)
     /* 433714 00533594 0D004014 */  bnez       $v0, .L005335CC
     /* 433718 00533598 0000B0FF */   sd        $s0, 0x0($sp)
@@ -32,7 +32,7 @@ glabel GetRomName
     /* 433744 005335C4 AE03150C */  jal        sceClose
     /* 433748 005335C8 2D200002 */   daddu     $a0, $s0, $zero
   .L005335CC:
-    /* 43374C 005335CC D8942226 */  addiu      $v0, $s1, %lo(D_006294D8)
+    /* 43374C 005335CC D8942226 */  addiu      $v0, $s1, %lo(gRomName)
     /* 433750 005335D0 3000BFDF */  ld         $ra, 0x30($sp)
     /* 433754 005335D4 2000B2DF */  ld         $s2, 0x20($sp)
     /* 433758 005335D8 1000B1DF */  ld         $s1, 0x10($sp)

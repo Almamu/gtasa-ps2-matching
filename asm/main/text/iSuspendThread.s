@@ -19,7 +19,7 @@ glabel iSuspendThread
     /* 43CA14 0053C894 2D804000 */  daddu      $s0, $v0, $zero
     /* 43CA18 0053C898 05000412 */  beq        $s0, $a0, .L0053C8B0
     /* 43CA1C 0053C89C 0001022E */   sltiu     $v0, $s0, 0x100
-    /* 43CA20 0053C8A0 08EE140C */  jal        func_0053B820
+    /* 43CA20 0053C8A0 08EE140C */  jal        _iSuspendThread
     /* 43CA24 0053C8A4 00000000 */   nop
     /* 43CA28 0053C8A8 18000010 */  b          .L0053C90C
     /* 43CA2C 0053C8AC 1000BFDF */   ld        $ra, 0x10($sp)

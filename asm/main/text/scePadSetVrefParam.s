@@ -52,7 +52,7 @@ glabel scePadSetVrefParam
     /* 4333F8 00533278 2D106000 */   daddu     $v0, $v1, $zero
     /* 4333FC 0053327C 2D204002 */  daddu      $a0, $s2, $zero
     /* 433400 00533280 2D282002 */  daddu      $a1, $s1, $zero
-    /* 433404 00533284 1CCA140C */  jal        func_00532870
+    /* 433404 00533284 1CCA140C */  jal        scePadSetReqState
     /* 433408 00533288 02000624 */   addiu     $a2, $zero, 0x2
     /* 43340C 0053328C 1C00038E */  lw         $v1, 0x1C($s0)
     /* 433410 00533290 2D106000 */  daddu      $v0, $v1, $zero

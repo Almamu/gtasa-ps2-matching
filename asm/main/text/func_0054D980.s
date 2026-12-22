@@ -141,7 +141,7 @@ glabel func_0054D980
     /* 44DCE0 0054DB60 04008014 */  bnez       $a0, .L0054DB74
     /* 44DCE4 0054DB64 040065AC */   sw        $a1, 0x4($v1)
     /* 44DCE8 0054DB68 0000A48F */  lw         $a0, 0x0($sp)
-    /* 44DCEC 0054DB6C 4231150C */  jal        func_0054C508
+    /* 44DCEC 0054DB6C 4231150C */  jal        _free_r
     /* 44DCF0 0054DB70 08008526 */   addiu     $a1, $s4, 0x8
   .L0054DB74:
     /* 44DCF4 0054DB74 6300033C */  lui        $v1, %hi(D_0062B3B8)

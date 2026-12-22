@@ -14,7 +14,7 @@ glabel func_0054EC48
     /* 44EDCC 0054EC4C 0000B0FF */  sd         $s0, 0x0($sp)
     /* 44EDD0 0054EC50 2D80A000 */  daddu      $s0, $a1, $zero
     /* 44EDD4 0054EC54 0800BFFF */  sd         $ra, 0x8($sp)
-    /* 44EDD8 0054EC58 FE39150C */  jal        func_0054E7F8
+    /* 44EDD8 0054EC58 FE39150C */  jal        _Balloc
     /* 44EDDC 0054EC5C 01000524 */   addiu     $a1, $zero, 0x1
     /* 44EDE0 0054EC60 01000324 */  addiu      $v1, $zero, 0x1
     /* 44EDE4 0054EC64 2D204000 */  daddu      $a0, $v0, $zero

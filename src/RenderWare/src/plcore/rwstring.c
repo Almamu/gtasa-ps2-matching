@@ -15,7 +15,7 @@ enum
 };
 
 extern int sprintf(char *buffer, const char *format, ...);
-extern int func_00556128(char *buffer, const char *format, void *argptr);
+extern int vsprintf(char *buffer, const char *format, void *argptr); /* newlib's (GTA III's name) */
 extern int sscanf(const char *buffer, const char *format, ...);
 extern RwBool _rwStreamReadChunkHeader(RwStream *stream, RwUInt32 *type, RwUInt32 *length, RwUInt32 *version, RwUInt32 *build);
 extern RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
@@ -173,7 +173,7 @@ static RwChar *StrLwr(RwChar *s)
 RwBool _rwStringOpen(void)
 {
     RWSRCGLOBAL(stringFuncs).vecSprintf = sprintf;
-    RWSRCGLOBAL(stringFuncs).vecVsprintf = func_00556128;
+    RWSRCGLOBAL(stringFuncs).vecVsprintf = vsprintf;
     RWSRCGLOBAL(stringFuncs).vecStrcpy = strcpy;
     RWSRCGLOBAL(stringFuncs).vecStrncpy = strncpy;
     RWSRCGLOBAL(stringFuncs).vecStrcat = strcat;
@@ -369,7 +369,7 @@ RwChar *_rwStringStreamFindAndRead(RwChar *string, RwStream *stream)
     return NULL;
 }
 
-RwBool IsAbsolutePath(const RwChar *path)
+RwBool _rwpathisabsolute(const RwChar *path)
 {
     RwBool absolute = FALSE;
 

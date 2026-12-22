@@ -16,8 +16,8 @@ glabel sceSifInitRpc
     /* 43EFEC 0053EE6C 1000B1FF */  sd         $s1, 0x10($sp)
     /* 43EFF0 0053EE70 5816150C */  jal        DIntr
     /* 43EFF4 0053EE74 0000B0FF */   sd        $s0, 0x0($sp)
-    /* 43EFF8 0053EE78 6300033C */  lui        $v1, %hi(D_00629538)
-    /* 43EFFC 0053EE7C 3895628C */  lw         $v0, %lo(D_00629538)($v1)
+    /* 43EFF8 0053EE78 6300033C */  lui        $v1, %hi(_sceSifInitCheck)
+    /* 43EFFC 0053EE7C 3895628C */  lw         $v0, %lo(_sceSifInitCheck)($v1)
     /* 43F000 0053EE80 07004010 */  beqz       $v0, .L0053EEA0
     /* 43F004 0053EE84 01001124 */   addiu     $s1, $zero, 0x1
     /* 43F008 0053EE88 3000BFDF */  ld         $ra, 0x30($sp)
@@ -28,7 +28,7 @@ glabel sceSifInitRpc
     /* 43F01C 0053EE9C 4000BD27 */   addiu     $sp, $sp, 0x40
   .L0053EEA0:
     /* 43F020 0053EEA0 6C16150C */  jal        EIntr
-    /* 43F024 0053EEA4 389571AC */   sw        $s1, %lo(D_00629538)($v1)
+    /* 43F024 0053EEA4 389571AC */   sw        $s1, %lo(_sceSifInitCheck)($v1)
     /* 43F028 0053EEA8 C0F9140C */  jal        sceSifInitCmd
     /* 43F02C 0053EEAC 00000000 */   nop
     /* 43F030 0053EEB0 5816150C */  jal        DIntr
@@ -83,7 +83,7 @@ glabel sceSifInitRpc
     /* 43F0F4 0053EF74 6C16150C */  jal        EIntr
     /* 43F0F8 0053EF78 00000000 */   nop
     /* 43F0FC 0053EF7C 0080043C */  lui        $a0, (0x80000002 >> 16)
-    /* 43F100 0053EF80 2CEF140C */  jal        func_0053BCB0
+    /* 43F100 0053EF80 2CEF140C */  jal        sceSifGetReg
     /* 43F104 0053EF84 02008434 */   ori       $a0, $a0, (0x80000002 & 0xFFFF)
     /* 43F108 0053EF88 17004014 */  bnez       $v0, .L0053EFE8
     /* 43F10C 0053EF8C 3000BFDF */   ld        $ra, 0x30($sp)
@@ -108,7 +108,7 @@ glabel sceSifInitRpc
     /* 43F154 0053EFD4 1000B1DF */  ld         $s1, 0x10($sp)
     /* 43F158 0053EFD8 02008434 */  ori        $a0, $a0, (0x80000002 & 0xFFFF)
     /* 43F15C 0053EFDC 0000B0DF */  ld         $s0, 0x0($sp)
-    /* 43F160 0053EFE0 28EF1408 */  j          func_0053BCA0
+    /* 43F160 0053EFE0 28EF1408 */  j          sceSifSetReg
     /* 43F164 0053EFE4 4000BD27 */   addiu     $sp, $sp, 0x40
   .L0053EFE8:
     /* 43F168 0053EFE8 2000B2DF */  ld         $s2, 0x20($sp)

@@ -13,7 +13,7 @@ glabel sceGsPutDispEnv
     /* 448340 005481C0 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 448344 005481C4 0000B0FF */  sd         $s0, 0x0($sp)
     /* 448348 005481C8 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 44834C 005481CC 481F150C */  jal        func_00547D20
+    /* 44834C 005481CC 481F150C */  jal        sceGsGetGParam
     /* 448350 005481D0 2D808000 */   daddu     $s0, $a0, $zero
     /* 448354 005481D4 06004384 */  lh         $v1, 0x6($v0)
     /* 448358 005481D8 01000224 */  addiu      $v0, $zero, 0x1

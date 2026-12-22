@@ -21,12 +21,12 @@ glabel sceCdBreak
     /* 41DBF8 0051DA78 20000010 */  b          .L0051DAFC
     /* 41DBFC 0051DA7C 2D100000 */   daddu     $v0, $zero, $zero
   .L0051DA80:
-    /* 41DC00 0051DA80 6200103C */  lui        $s0, %hi(D_006277E0)
+    /* 41DC00 0051DA80 6200103C */  lui        $s0, %hi(sceCdCbfunc_num)
     /* 41DC04 0051DA84 80895124 */  addiu      $s1, $v0, %lo(D_00628980)
     /* 41DC08 0051DA88 08000324 */  addiu      $v1, $zero, 0x8
-    /* 41DC0C 0051DA8C 6300043C */  lui        $a0, %hi(D_00629300)
-    /* 41DC10 0051DA90 E07703AE */  sw         $v1, %lo(D_006277E0)($s0)
-    /* 41DC14 0051DA94 00938424 */  addiu      $a0, $a0, %lo(D_00629300)
+    /* 41DC0C 0051DA8C 6300043C */  lui        $a0, %hi(_sceCd_cd_scmd)
+    /* 41DC10 0051DA90 E07703AE */  sw         $v1, %lo(sceCdCbfunc_num)($s0)
+    /* 41DC14 0051DA94 00938424 */  addiu      $a0, $a0, %lo(_sceCd_cd_scmd)
     /* 41DC18 0051DA98 0000A0AF */  sw         $zero, 0x0($sp)
     /* 41DC1C 0051DA9C 16000524 */  addiu      $a1, $zero, 0x16
     /* 41DC20 0051DAA0 2D300000 */  daddu      $a2, $zero, $zero
@@ -37,19 +37,19 @@ glabel sceCdBreak
     /* 41DC34 0051DAB4 FAFD140C */  jal        sceSifCallRpc
     /* 41DC38 0051DAB8 2D580000 */   daddu     $t3, $zero, $zero
     /* 41DC3C 0051DABC 07004104 */  bgez       $v0, .L0051DADC
-    /* 41DC40 0051DAC0 6200023C */   lui       $v0, %hi(D_006277AC)
-    /* 41DC44 0051DAC4 AC77448C */  lw         $a0, %lo(D_006277AC)($v0)
+    /* 41DC40 0051DAC0 6200023C */   lui       $v0, %hi(_sceCd_scmd_semid)
+    /* 41DC44 0051DAC4 AC77448C */  lw         $a0, %lo(_sceCd_scmd_semid)($v0)
     /* 41DC48 0051DAC8 30EE140C */  jal        SignalSema
     /* 41DC4C 0051DACC 00000000 */   nop
-    /* 41DC50 0051DAD0 E07700AE */  sw         $zero, %lo(D_006277E0)($s0)
+    /* 41DC50 0051DAD0 E07700AE */  sw         $zero, %lo(sceCdCbfunc_num)($s0)
     /* 41DC54 0051DAD4 09000010 */  b          .L0051DAFC
     /* 41DC58 0051DAD8 2D100000 */   daddu     $v0, $zero, $zero
   .L0051DADC:
-    /* 41DC5C 0051DADC E07700AE */  sw         $zero, %lo(D_006277E0)($s0)
-    /* 41DC60 0051DAE0 6200033C */  lui        $v1, %hi(D_006277AC)
+    /* 41DC5C 0051DADC E07700AE */  sw         $zero, %lo(sceCdCbfunc_num)($s0)
+    /* 41DC60 0051DAE0 6200033C */  lui        $v1, %hi(_sceCd_scmd_semid)
     /* 41DC64 0051DAE4 0020023C */  lui        $v0, (0x20000000 >> 16)
     /* 41DC68 0051DAE8 25102202 */  or         $v0, $s1, $v0
-    /* 41DC6C 0051DAEC AC77648C */  lw         $a0, %lo(D_006277AC)($v1)
+    /* 41DC6C 0051DAEC AC77648C */  lw         $a0, %lo(_sceCd_scmd_semid)($v1)
     /* 41DC70 0051DAF0 30EE140C */  jal        SignalSema
     /* 41DC74 0051DAF4 0000508C */   lw        $s0, (0x20000000 & 0xFFFF)($v0)
     /* 41DC78 0051DAF8 2D100002 */  daddu      $v0, $s0, $zero

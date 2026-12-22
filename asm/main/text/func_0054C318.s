@@ -17,7 +17,7 @@ glabel fopen
     /* 44C4A8 0054C328 2D288000 */  daddu      $a1, $a0, $zero
     /* 44C4AC 0054C32C 88AF448C */  lw         $a0, %lo(_impure_ptr)($v0)
     /* 44C4B0 0054C330 0000BFDF */  ld         $ra, 0x0($sp)
-    /* 44C4B4 0054C334 8E301508 */  j          func_0054C238
+    /* 44C4B4 0054C334 8E301508 */  j          _fopen_r
     /* 44C4B8 0054C338 1000BD27 */   addiu     $sp, $sp, 0x10
 endlabel fopen
     /* 44C4BC 0054C33C 00000000 */  nop

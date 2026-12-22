@@ -29,7 +29,7 @@ glabel sceMcDelete
     /* 434F78 00534DF8 9CFF0224 */   addiu     $v0, $zero, -0x64
   .L00534DFC:
     /* 434F7C 00534DFC 6300123C */  lui        $s2, %hi(D_006294FC)
-    /* 434F80 00534E00 3CEE140C */  jal        func_0053B8F0
+    /* 434F80 00534E00 3CEE140C */  jal        PollSema
     /* 434F84 00534E04 FC94448E */   lw        $a0, %lo(D_006294FC)($s2)
     /* 434F88 00534E08 29004004 */  bltz       $v0, .L00534EB0
     /* 434F8C 00534E0C 38FF0224 */   addiu     $v0, $zero, -0xC8

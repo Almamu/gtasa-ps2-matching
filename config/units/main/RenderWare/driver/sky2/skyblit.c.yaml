@@ -18,7 +18,7 @@ matched:
 - spriteUnsetup
 - rasterNum
 - scaledSpriteClip
-- skyBlitRasterSetTexRegs
+- skyRasterSetupForUpload
 - skyCurRas
 - unScaledSpriteClip
 constants:
@@ -26,4 +26,4 @@ constants:
   _rwSkyRasterRenderFast+0x330: 0x0064F140
   _rwSkyRasterRenderScaled+0x358: 0x0064F0E0
   rcsid: 0x0064EF10
-  skyBlitRasterSetTexRegs+0x1c8: 0x0064EF60
+  skyRasterSetupForUpload+0x1c8: 0x0064EF60

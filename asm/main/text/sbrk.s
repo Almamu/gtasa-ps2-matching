@@ -34,7 +34,7 @@ glabel sbrk
   .L0053BFEC:
     /* 43C16C 0053BFEC 1C95428E */  lw         $v0, %lo(D_0062951C)($s2)
   .L0053BFF0:
-    /* 43C170 0053BFF0 20EE140C */  jal        func_0053B880
+    /* 43C170 0053BFF0 20EE140C */  jal        EndOfHeap
     /* 43C174 0053BFF4 21804400 */   addu      $s0, $v0, $a0
     /* 43C178 0053BFF8 2B105000 */  sltu       $v0, $v0, $s0
     /* 43C17C 0053BFFC 0A004010 */  beqz       $v0, .L0053C028

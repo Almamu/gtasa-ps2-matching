@@ -25,7 +25,7 @@ glabel fflush
     /* 44BE40 0054BCC0 0800B1DF */  ld         $s1, 0x8($sp)
     /* 44BE44 0054BCC4 1000B2DF */  ld         $s2, 0x10($sp)
     /* 44BE48 0054BCC8 1800BFDF */  ld         $ra, 0x18($sp)
-    /* 44BE4C 0054BCCC DA341508 */  j          func_0054D368
+    /* 44BE4C 0054BCCC DA341508 */  j          _fwalk
     /* 44BE50 0054BCD0 2000BD27 */   addiu     $sp, $sp, 0x20
     /* 44BE54 0054BCD4 00000000 */  nop
   .L0054BCD8:
@@ -40,7 +40,7 @@ glabel fflush
   .L0054BCF8:
     /* 44BE78 0054BCF8 04004054 */  bnel       $v0, $zero, .L0054BD0C
     /* 44BE7C 0054BCFC 0C002386 */   lh        $v1, 0xC($s1)
-    /* 44BE80 0054BD00 3C30150C */  jal        func_0054C0F0
+    /* 44BE80 0054BD00 3C30150C */  jal        __sinit
     /* 44BE84 0054BD04 2D206000 */   daddu     $a0, $v1, $zero
     /* 44BE88 0054BD08 0C002386 */  lh         $v1, 0xC($s1)
   .L0054BD0C:

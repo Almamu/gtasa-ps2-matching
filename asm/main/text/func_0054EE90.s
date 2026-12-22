@@ -65,7 +65,7 @@ glabel func_0054EE90
     /* 44F0D0 0054EF50 2D300002 */   daddu     $a2, $s0, $zero
     /* 44F0D4 0054EF54 2D206002 */  daddu      $a0, $s3, $zero
     /* 44F0D8 0054EF58 2D284002 */  daddu      $a1, $s2, $zero
-    /* 44F0DC 0054EF5C 283A150C */  jal        func_0054E8A0
+    /* 44F0DC 0054EF5C 283A150C */  jal        _Bfree
     /* 44F0E0 0054EF60 2D904000 */   daddu     $s2, $v0, $zero
   .L0054EF64:
     /* 44F0E4 0054EF64 EAFF2056 */  bnel       $s1, $zero, .L0054EF10

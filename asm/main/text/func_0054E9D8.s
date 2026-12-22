@@ -42,7 +42,7 @@ glabel func_0054E9D8
     /* 44EBC4 0054EA44 FAFF4014 */  bnez       $v0, .L0054EA30
     /* 44EBC8 0054EA48 0100A524 */   addiu     $a1, $a1, 0x1
   .L0054EA4C:
-    /* 44EBCC 0054EA4C FE39150C */  jal        func_0054E7F8
+    /* 44EBCC 0054EA4C FE39150C */  jal        _Balloc
     /* 44EBD0 0054EA50 2D206002 */   daddu     $a0, $s3, $zero
     /* 44EBD4 0054EA54 0A00432A */  slti       $v1, $s2, 0xA
     /* 44EBD8 0054EA58 2D284000 */  daddu      $a1, $v0, $zero

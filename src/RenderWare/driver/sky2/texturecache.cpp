@@ -706,16 +706,16 @@ extern "C" void SyncDCache(void *start, void *end);
 
 // Builds the DMA chain that uploads size bytes from address to the GS in IMAGE transfers of at most 0x7FEE quadwords,
 // in the 64-byte aligned buffer (name invented). The CNT quadword's halves are set up beforehand, its tag first
-// (0x00369AF8). An inline helper that skyCreateUploadChain and skyBuildUploadChain share: the file's functions are in address order
+// (0x00369AF8). An inline helper that _SkyBuildPktForUpLoadAlignedContiguousRectangle and skyBuildUploadChain share: the file's functions are in address order
 // elsewhere (as every driver unit's are), and skyBuildUploadChain comes after skyTexCacheEndFrame (0x00369AC0), near the end,
-// while skyCreateUploadChain (0x00366BB0, the file's first) has its code inlined; gcc 2.95 inlines only what it has already
+// while _SkyBuildPktForUpLoadAlignedContiguousRectangle (0x00366BB0, the file's first) has its code inlined; gcc 2.95 inlines only what it has already
 // compiled, so the code was defined before both. As an `inline` function it is also past the -O3 size limit
 // (8 * (8 + arguments) insns, 3 times that in insn uids) that a plain skyBuildUploadChain only just fits under (286 of 288
 // uids), which left no room for the persistent test below.
 // EOP and the REF id are shifted at run time (0x00369B80-0x00369B8C), so they are set per chunk (the identical arms,
 // as skyUploadImageRows's, TODO(#1502)). The tail's MAKE128s take their low half first (0x00369BF8), as tmp and tmp1
 // statements give.
-// The game keeps persistent in $s3 across the loop (0x00369B2C, skyCreateUploadChain's $s5) though nothing reads it: a test
+// The game keeps persistent in $s3 across the loop (0x00369B2C, _SkyBuildPktForUpLoadAlignedContiguousRectangle's $s5) though nothing reads it: a test
 // of it whose two arms are identical until jump2 cross-jumps them and deletes the branch. Here it is the tail's DMA tag
 // set in both arms (presumably the RET tag of a kept chain and of this frame's, under two names): a u_long set escapes
 // jump's conditional-move conversion, which turns the same test on a pointer or an int into a movn/movz that stays
@@ -724,7 +724,7 @@ extern "C" void SyncDCache(void *start, void *end);
 // The quadwords are kept in a variable per kind, GIF tags in giftag and the REF tags in dmatag (one pseudo each across
 // the loop and the tail, so global-alloc gives the tail's GIF tag the loop's register, 0x00369C2C), the end's RET tag
 // in one of its own (local to the tail: with it the tail's block has four local-alloc quantities, not three, whose
-// hand sort gives skyCreateUploadChain's TEXFLUSH address $v0, 0x00366DB8); the packet pointer is set just before the loop
+// hand sort gives _SkyBuildPktForUpLoadAlignedContiguousRectangle's TEXFLUSH address $v0, 0x00366DB8); the packet pointer is set just before the loop
 // (the prologue's constants come before the mask, 0x00369B08-0x00369B20).
 // TODO(#1109): the persistent test's identical arms are a stand-in for what the original's two arms set.
 static inline void *MakeUploadChain(void *buffer, RwUInt32 address, long size, RwUInt8 persistent)
@@ -797,10 +797,10 @@ extern "C" void *skyBuildUploadChain(void *buffer, RwUInt32 address, long size, 
 extern "C" void _rwDMAOpenGIFPkt(RwUInt32 count);
 extern "C" void *_rwDMAAllocPktData(RwUInt32 size, RwUInt32 flags);
 
-// Builds the DMA chain that uploads a width by height image of the given depth from address (name invented): the
+// Builds the DMA chain that uploads a width by height image of the given depth from address (GTA III's name): the
 // buffer is RenderWare's memory when it is kept (persistent), or the DMA's own for this frame, sized for the transfers
 // of at most 0x7FEE quadwords the image takes; the chain is MakeUploadChain's.
-extern "C" void *skyCreateUploadChain(RwUInt32 width, RwUInt32 height, RwUInt32 address, RwUInt32 depth, RwUInt8 persistent)
+extern "C" void *_SkyBuildPktForUpLoadAlignedContiguousRectangle(RwUInt32 width, RwUInt32 height, RwUInt32 address, RwUInt32 depth, RwUInt8 persistent)
 {
     u_long size = (width * height * depth) >> 3;
     void *buffer;
@@ -816,12 +816,12 @@ extern "C" void *skyCreateUploadChain(RwUInt32 width, RwUInt32 height, RwUInt32 
     return MakeUploadChain(buffer, address, size, persistent);
 }
 
-extern const RwInt32 gPaletteChainWidths[8] = {8, 8, 8, 8, 16, 16, 16, 16}; // a palette's width in the upload by depth - 1
-extern const RwInt32 gPaletteChainHeights[8] = {2, 2, 2, 2, 16, 16, 16, 16}; // and its height
+extern const RwInt32 palWidths[8] = {8, 8, 8, 8, 16, 16, 16, 16}; // a palette's width in the upload by depth - 1 (GTA III's name: skyPrepareUploadRaster's static)
+extern const RwInt32 palHeights[8] = {2, 2, 2, 2, 16, 16, 16, 16}; // and its height
 
 // Builds the upload chains of a raster's pixels, one per mip level, and of its palette, which a persistent raster
-// keeps; a level whose pixels aren't 16-byte aligned or not packed is left without one (name invented).
-extern "C" void skyCreateRasterUploadChains(RwRaster *raster)
+// keeps; a level whose pixels aren't 16-byte aligned or not packed is left without one (GTA III's name).
+extern "C" void skyPrepareUploadRaster(RwRaster *raster)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
     RwInt32 depth = raster->depth;
@@ -838,7 +838,7 @@ extern "C" void skyCreateRasterUploadChains(RwRaster *raster)
         if (!((RwUInt32)pixels & 0xF) && packed)
         {
             if (!ext->mipPixels[level] && ext->cpPixelsLocked)
-                ext->mipPixels[level] = skyCreateUploadChain(width, height, (RwUInt32)pixels, depth, ext->cpPixelsLocked);
+                ext->mipPixels[level] = _SkyBuildPktForUpLoadAlignedContiguousRectangle(width, height, (RwUInt32)pixels, depth, ext->cpPixelsLocked);
             if (!ext->cpPixelsLocked)
                 ext->mipPixels[level] = NULL;
         }
@@ -850,8 +850,8 @@ extern "C" void skyCreateRasterUploadChains(RwRaster *raster)
     if (ext->sysMemPalSize && raster->depth <= 8)
     {
         RwUInt32 psm = (ext->msb >> 19) & 0xF;
-        RwInt32 palWidth = gPaletteChainWidths[raster->depth - 1];
-        RwInt32 palHeight = gPaletteChainHeights[raster->depth - 1];
+        RwInt32 palWidth = palWidths[raster->depth - 1];
+        RwInt32 palHeight = palHeights[raster->depth - 1];
         RwInt32 palDepth;
 
         switch (psm)
@@ -866,14 +866,14 @@ extern "C" void skyCreateRasterUploadChains(RwRaster *raster)
                 break;
         }
         if (!ext->palette && ext->cpPixelsLocked)
-            ext->palette = skyCreateUploadChain(palWidth, palHeight,
+            ext->palette = _SkyBuildPktForUpLoadAlignedContiguousRectangle(palWidth, palHeight,
                                          (RwUInt32)raster->palette, palDepth, ext->cpPixelsLocked);
         if (!ext->cpPixelsLocked)
             ext->palette = NULL;
     }
 }
 
-// Sends a width by height block to the GS at basePointer through an upload chain (skyCreateUploadChain's) (name invented).
+// Sends a width by height block to the GS at basePointer through an upload chain (_SkyBuildPktForUpLoadAlignedContiguousRectangle's) (name invented).
 // The game has the same code in both arms (0x00367060 and 0x00367140), with only the trailing TRXDIR qword merged.
 // TODO(#1502): the two identical arms reproduce that; the original's arms must have differed in something that
 // compiled away (the cross-jump stops at the last MAKE128, whose asm carries its source line).
@@ -1062,7 +1062,7 @@ typedef union
     MACRO_STOP
 
 // Uploads a raster to the GS memory at address: through the DMA chain the raster brings (a native texture's), or level
-// by level through upload chains (kept with the raster when its pixels are, skyCreateUploadChain) or copied row by row
+// by level through upload chains (kept with the raster when its pixels are, _SkyBuildPktForUpLoadAlignedContiguousRectangle) or copied row by row
 // (name invented). The copy loops are unrolled (-funroll-loops, 0x00367668); the palette's copies load their
 // quadwords before storing them (0x00367860), and its first five step the source after each copy (the packet's
 // increment first, 0x00367790). The relocated quadword's halves and the trailer's go through the same tmp
@@ -1229,7 +1229,7 @@ extern "C" void skyUploadRaster(RwRaster *raster, RwUInt32 address, RwUInt32 fla
                     void **mip = &ext->mipPixels[level];
 
                     if (!*mip)
-                        *mip = skyCreateUploadChain(width, height, (RwUInt32)pixels, depth, ext->cpPixelsLocked);
+                        *mip = _SkyBuildPktForUpLoadAlignedContiguousRectangle(width, height, (RwUInt32)pixels, depth, ext->cpPixelsLocked);
 
                     // PSMT8 and PSMT4 textures swizzled to PSMCT32 and PSMCT16
                     if ((ext->flags & 2) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT8)
@@ -1313,7 +1313,7 @@ extern "C" void skyUploadRaster(RwRaster *raster, RwUInt32 address, RwUInt32 fla
                     break;
             }
             if (!ext->palette)
-                ext->palette = skyCreateUploadChain(palWidth, palHeight, (RwUInt32)raster->palette, palDepth,
+                ext->palette = _SkyBuildPktForUpLoadAlignedContiguousRectangle(palWidth, palHeight, (RwUInt32)raster->palette, palDepth,
                                              ext->cpPixelsLocked);
             skySendUploadChain(palWidth, palHeight, clutPointer, 1, clutStorageMode, ext->palette, ext->cpPixelsLocked);
             if (!ext->cpPixelsLocked)

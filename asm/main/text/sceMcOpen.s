@@ -31,7 +31,7 @@ glabel sceMcOpen
     /* 434240 005340C0 9CFF0224 */   addiu     $v0, $zero, -0x64
   .L005340C4:
     /* 434244 005340C4 6300123C */  lui        $s2, %hi(D_006294FC)
-    /* 434248 005340C8 3CEE140C */  jal        func_0053B8F0
+    /* 434248 005340C8 3CEE140C */  jal        PollSema
     /* 43424C 005340CC FC94448E */   lw        $a0, %lo(D_006294FC)($s2)
     /* 434250 005340D0 29004004 */  bltz       $v0, .L00534178
     /* 434254 005340D4 38FF0224 */   addiu     $v0, $zero, -0xC8

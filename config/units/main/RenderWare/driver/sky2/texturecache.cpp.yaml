@@ -18,8 +18,8 @@ matched:
 - SetTextureCacheDisabled__Fi
 - _skyTexCacheNullUploadRaster
 - _skyTexCacheUploadRaster
-- gPaletteChainHeights
-- gPaletteChainWidths
+- palHeights
+- palWidths
 - gPaletteUploadHeights
 - gPaletteUploadWidths
 - gTextureCache
@@ -29,8 +29,8 @@ matched:
 - gTextureCacheUploadFlags
 - gTextureUploadQWs
 - skyBuildUploadChain
-- skyCreateRasterUploadChains
-- skyCreateUploadChain
+- skyPrepareUploadRaster
+- _SkyBuildPktForUpLoadAlignedContiguousRectangle
 - skySendUploadChain
 - skyTexCacheAccessRaster
 - skyTexCacheCloseCache

@@ -8,24 +8,24 @@ matched:
 - SkyCameraClear
 - SkyCameraEndUpdate
 - SkyCheckDisplayMode
-- SkyDeviceSystemOpen
+- SkyOpen
 - SkyDeviceSystemStart
 - SkyRenderStateGet
 - SkyRenderStateSet
 - SkyStart
 - SkySystem
 - _rwSkyInitRenderState
-- _rwSkyMatrixMultiply
-- _rwSkyRasterCheckFormat
-- _rwSkyRasterCreate
+- matrixASMMult
+- SkyGetRasterFormat
+- SkyRasterCreate
 - _rwSkyRasterDestroy
-- _rwSkyRasterLayoutMipLevels
-- _rwSkyRasterLock
-- _rwSkyRasterSubRaster
+- calcOffsets
+- SkyRasterLock
+- SkyRasterSubRaster
 - _rwSkyRasterSwapUploadFormat
 - _rwSkyRasterTwiddle4
 - _rwSkyRasterTwiddle8
-- _rwSkyRasterUnlock
+- SkyRasterUnlock
 - _rwSkyRasterUntwiddle4
 - _rwSkyRasterUntwiddle8
 - _rwSkyV3dTransformPoint
@@ -33,7 +33,7 @@ matched:
 - _rwSkyV3dTransformVector
 - _rwSkyV3dTransformVectors
 - skyAllowLargeCameraRasters
-- skyAlphaBlendTable
+- skyBlendStates
 - skyAlphaTex
 - skyAlpha_1
 - skyBlockOffsetsPSMCT16
@@ -52,7 +52,7 @@ matched:
 - skyDefaultMipmapKL
 - skyDefaultVifPrograms
 - skyDestBlend
-- skyDevice
+- dGSkyDevice
 - skyDeviceStarted
 - skyDeviceStopped
 - skyDisplayBufferRaster
@@ -85,7 +85,7 @@ matched:
 - skyReserved0
 - skyReserved1
 - skySrcBlend
-- skyStandards
+- saGStandards
 - skyStartVif1Chain
 - skyStoreImage
 - skyTest_1
@@ -106,9 +106,9 @@ matched:
 constants:
   SetSkyRenderState+0x1c: 0x0064E5D0
   SkyCameraClear+0x26c: 0x0066324C
-  SkyDeviceSystemOpen+0x128: 0x00663254
-  SkyDeviceSystemOpen+0x130: 0x00663258
-  SkyDeviceSystemOpen+0xcc: 0x00663250
+  SkyOpen+0x128: 0x00663254
+  SkyOpen+0x130: 0x00663258
+  SkyOpen+0xcc: 0x00663250
   SkyRenderStateGet+0x1c: 0x0064E4D0
   SkyRenderStateGet+0x1e0: 0x0064E550
   SkyRenderStateGet+0x26c: 0x0064E570
@@ -121,14 +121,14 @@ constants:
   SkyRenderStateSet+0x8ec: 0x0064E4B0
   SkyRenderStateSet+0xa00: 0x00663238
   SkySystem+0x20: 0x0064EE50
-  _rwSkyRasterCheckFormat+0x30: 0x0064E5F0
-  _rwSkyRasterCheckFormat+0xb8: 0x0064E610
-  _rwSkyRasterCreate+0x690: 0x0064EB20
-  _rwSkyRasterCreate+0xcc: 0x0064EB00
-  _rwSkyRasterCreate+0xd2c: 0x0064EB80
-  _rwSkyRasterLayoutMipLevels+0x1090: 0x0064E870
-  _rwSkyRasterLayoutMipLevels+0x54: 0x0064E690
-  _rwSkyRasterLayoutMipLevels+0xd78: 0x0064E780
-  _rwSkyRasterLock+0x68c: 0x0064ED60
+  SkyGetRasterFormat+0x30: 0x0064E5F0
+  SkyGetRasterFormat+0xb8: 0x0064E610
+  SkyRasterCreate+0x690: 0x0064EB20
+  SkyRasterCreate+0xcc: 0x0064EB00
+  SkyRasterCreate+0xd2c: 0x0064EB80
+  calcOffsets+0x1090: 0x0064E870
+  calcOffsets+0x54: 0x0064E690
+  calcOffsets+0xd78: 0x0064E780
+  SkyRasterLock+0x68c: 0x0064ED60
   _rwSkyRasterSwapUploadFormat+0xdc: 0x0064EC70
   rcsid: 0x0064E390

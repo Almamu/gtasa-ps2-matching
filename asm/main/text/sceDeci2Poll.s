@@ -14,7 +14,7 @@ glabel sceDeci2Poll
     /* 43CDA4 0053CC24 0000A4AF */  sw         $a0, 0x0($sp)
     /* 43CDA8 0053CC28 2D28A003 */  daddu      $a1, $sp, $zero
     /* 43CDAC 0053CC2C 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 43CDB0 0053CC30 34EF140C */  jal        func_0053BCD0
+    /* 43CDB0 0053CC30 34EF140C */  jal        Deci2Call
     /* 43CDB4 0053CC34 04000424 */   addiu     $a0, $zero, 0x4
     /* 43CDB8 0053CC38 1000BFDF */  ld         $ra, 0x10($sp)
     /* 43CDBC 0053CC3C 0800E003 */  jr         $ra

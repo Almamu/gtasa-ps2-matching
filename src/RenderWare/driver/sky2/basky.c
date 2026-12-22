@@ -18,7 +18,7 @@ RwMatrix skyCameraViewMatrix;
 RwUInt32 skyCameraUpdateCount;
 extern void _rwSkyRasterBuildCameraMipmaps(RwRaster *raster);
 extern RwBool SkyCreateFrameBufferRasters(void);
-/* the destination and source blends (skyAlphaBlendTable's row and column) */
+/* the destination and source blends (skyBlendStates's row and column) */
 RwInt32 skyDestBlend = 3;
 u_long skyTex1_1 = 0;
 RwInt32 skyCullMode;
@@ -165,7 +165,7 @@ u_long skyZbuf_1 = 0; /* the GS ZBUF_1 shadow */
 u_long skyFogcol = 0; /* and FOGCOL's */
 /* ALPHA_1 for each destination and source blend (zero, one, source alpha, its inverse, destination alpha, its
  * inverse), -1 where the GS can't; name invented */
-RwInt32 skyAlphaBlendTable[6][6] = {
+RwInt32 skyBlendStates[6][6] = {
     {0x8A, 0x0A, 0x88, 0x02, 0x98, 0x12},
     {0x4A, 0x68, 0x48, -1, 0x58, -1},
     {0x89, 0x09, -1, 0x01, -1, -1},
@@ -446,7 +446,7 @@ RwBool SkyRenderStateSet(RwRenderState state, void *value)
         default:
             return FALSE;
         }
-        skyAlpha_1 = skyAlphaBlendTable[skyDestBlend][skySrcBlend];
+        skyAlpha_1 = skyBlendStates[skyDestBlend][skySrcBlend];
         if ((long)skyAlpha_1 < 0)
             return FALSE;
         if (skySrcBlend == 1 && skyDestBlend == skySrcBlend)
@@ -479,7 +479,7 @@ RwBool SkyRenderStateSet(RwRenderState state, void *value)
         default:
             return FALSE;
         }
-        skyAlpha_1 = skyAlphaBlendTable[skyDestBlend][skySrcBlend];
+        skyAlpha_1 = skyBlendStates[skyDestBlend][skySrcBlend];
         if ((long)skyAlpha_1 < 0)
             return FALSE;
         if (skySrcBlend == 1 && skyDestBlend == skySrcBlend)
@@ -678,7 +678,7 @@ RwBool SkyRenderStateGet(RwRenderState state, void *value)
 
         if ((long)skyAlpha_1 < 0)
             return FALSE;
-        alpha = skyAlphaBlendTable[skyDestBlend][skySrcBlend];
+        alpha = skyBlendStates[skyDestBlend][skySrcBlend];
         if ((skySrcBlend == 1 && skyDestBlend == skySrcBlend) ? skyAlpha_1 != (alpha | 0x8000000000L)
                                                            : skyAlpha_1 != alpha)
             return FALSE;
@@ -713,7 +713,7 @@ RwBool SkyRenderStateGet(RwRenderState state, void *value)
 
         if ((long)skyAlpha_1 < 0)
             return FALSE;
-        alpha = skyAlphaBlendTable[skyDestBlend][skySrcBlend];
+        alpha = skyBlendStates[skyDestBlend][skySrcBlend];
         if ((skySrcBlend == 1 && skyDestBlend == skySrcBlend) ? skyAlpha_1 != (alpha | 0x8000000000L)
                                                            : skyAlpha_1 != alpha)
             return FALSE;
@@ -832,8 +832,6 @@ RwInt32 skyRasterExt;
 extern void RpSkyTexCacheReleaseRaster(RwRaster *raster);
 extern RwBool SetRasterCacheLock__FP8RwRasteri(RwRaster *raster, RwBool lock); /* texturecache.cpp's C++ name */
 extern void _rwDMAForceBufferSwap(void);
-/* A second set of memory functions the driver frees raster pixels and palettes with (skyblit.c) */
-extern RwMemoryFunctions D_008251E4;
 
 /* The Sky raster's plugin data (names after the SDK's _SkyRasterExt) */
 typedef struct SkyRasterExt SkyRasterExt;
@@ -1357,9 +1355,9 @@ RwInt32 skyZBufferDepth = 16; /* the Z buffer's depth (skydisplay.cpp) */
 #define E_RW_INVRASTERDEPTH 0x8000000C
 #define E_RW_INVRASTERFORMAT 0x8000000D
 
-/* Checks a raster's type, depth and format and fills in the defaults (name invented; _rwSkyRasterCreate's first
+/* Checks a raster's type, depth and format and fills in the defaults (GTA III's name; SkyRasterCreate's first
  * step) */
-RwBool _rwSkyRasterCheckFormat(void *unused, RwRaster *raster, RwInt32 flags)
+RwBool SkyGetRasterFormat(void *unused, RwRaster *raster, RwInt32 flags)
 {
     RwInt32 mipmapFlags, format, palFlags;
 
@@ -1611,7 +1609,7 @@ RwBool _rwSkyRasterCheckFormat(void *unused, RwRaster *raster, RwInt32 flags)
     }                                                                                                                  \
     MACRO_STOP
 
-/* Lays a texture's mip levels out in GS memory (name invented; _rwSkyRasterCreate's only call, 0x00353D94): each
+/* Lays a texture's mip levels out in GS memory (GTA III's name; SkyRasterCreate's only call, 0x00353D94): each
  * level's base block and buffer width (MIPTBP), the texel offset of the levels that share a buffer with the one before,
  * the palette's block and the texture's size in words. Levels too small for a page are packed beside or below the
  * last one, or in the space left beside earlier ones.
@@ -1660,7 +1658,7 @@ RwBool _rwSkyRasterCheckFormat(void *unused, RwRaster *raster, RwInt32 flags)
  * The buffer width and base are a block's own around the offsets loop: the game's spill slots (pseudo order) put
  * them after the first loop's hoisted array addresses and pageWidth >> 6 (0xEC-0xF8, then 0x100 and 0x110), which
  * function-scope variables, numbered before any code, can't give. */
-void _rwSkyRasterLayoutMipLevels(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u_long *tbw,
+void calcOffsets(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u_long *tbw,
                                  RwUInt32 *offsets, RwUInt32 *size, RwUInt32 *clut)
 {
     RwUInt32 pageWidth, pageHeight, blockWidth, blockHeight;
@@ -1991,7 +1989,7 @@ struct SkyRasterPacket
 /* The smallest width and height a texture's mip level keeps for its pixel format (name invented). The 24 bit, 8 bit
  * and 4 bit formats are three cases of their own, all 8 wide: jump2 cross-jumps them into the game's one arm, but the
  * width counts 9 references in global allocation, not 7, and outranks the format, so the two take the game's $a1 and
- * $a2 in _rwSkyRasterLock (0x00356EF4) and _rwSkyRasterSwapUploadFormat (0x003551D8), where the width lives 2 insns longer */
+ * $a2 in SkyRasterLock (0x00356EF4) and _rwSkyRasterSwapUploadFormat (0x003551D8), where the width lives 2 insns longer */
 static void SkyRasterMinMipSize(RwUInt8 flags, u_long psm, RwInt32 *minWidth, RwInt32 *minHeight)
 {
     RwInt32 width = 0;
@@ -2069,7 +2067,7 @@ const RwUInt32 skyPageHeights[32] = {128, 128, 128, 128, 64, 64, 64, 64, 64, 64,
 RwUInt32 skyDefaultMipmapKL = 0xFC0; /* the mipmap K and L (skydevice.cpp) */
 RwInt32 skyReadingOldNativeTexture = 0; /* set while creating the raster of a version 0 or 1 stream (skynativetexture.c) */
 RwBool8 skyAllowLargeCameraRasters = FALSE; /* camera rasters may be larger than the display (skygraphics.cpp) */
-extern void skyCreateRasterUploadChains(RwRaster *raster);
+extern void skyPrepareUploadRaster(RwRaster *raster);
 
 #define E_RW_NOMEM 0x80000013
 
@@ -2109,7 +2107,7 @@ extern void skyCreateRasterUploadChains(RwRaster *raster);
  * the count is stored ($s0 for both, 0x003547C0, 0x00354D10).
  * The plain texture's page rows are counted before its palette's size is stored: the game reads the height ahead of
  * that store (0x00353F40), which may alias it; the offset's zero goes after the buffer width.
- * The plain texture's buffer width is worked out whole, as _rwSkyRasterLayoutMipLevels's tbw[0], and its page columns again after
+ * The plain texture's buffer width is worked out whole, as calcOffsets's tbw[0], and its page columns again after
  * it: cse drops the second division but not its trap_if, and sched (haifa-sched.c) makes a trap_if wait for every
  * store before it and every memory reference after it wait for the trap. So the height's load and the page rows'
  * divide follow the buffer width's store (0x00353F40-0x00353F50), and that trap and the page rows' one, each
@@ -2140,13 +2138,13 @@ extern void skyCreateRasterUploadChains(RwRaster *raster);
  * the sched1 order, which sched2's luid tie-break keeps (0x00353E38).
  * The palette sizes are set in the order that gives the game's stack stores (0x00353878, 0x00353930), and the camera's
  * stride before its original (0x003550B4). */
-RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
+RwBool SkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
     SkyRasterExt *ext = RASTEREXTFROMRASTER(raster);
     RwInt32 i;
 
-    if (!_rwSkyRasterCheckFormat(out, raster, flags))
+    if (!SkyGetRasterFormat(out, raster, flags))
         return FALSE;
 
     if (!(raster->cFormat & ((rwRASTERFORMATPAL4 | rwRASTERFORMATPAL8) >> 8)))
@@ -2359,7 +2357,7 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                     height >>= 1;
                 }
 
-                _rwSkyRasterLayoutMipLevels(raster->width, raster->height, (ext->lsb >> 20) & 0x3F, tbp, tbw, offsets,
+                calcOffsets(raster->width, raster->height, (ext->lsb >> 20) & 0x3F, tbp, tbw, offsets,
                                             &texSize, &palOffset);
 
                 {
@@ -2720,7 +2718,7 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                 raster->cFlags &= ~0x40;
                 if (!(raster->cFlags & rwRASTERDONTALLOCATE))
                 {
-                    raster->cpPixels = D_008251E4.rwmalloc(ext->sysMemSize + ext->sysMemPalSize, 0x30411);
+                    raster->cpPixels = RwMalloc(ext->sysMemSize + ext->sysMemPalSize, 0x30411);
                     if (!raster->cpPixels)
                     {
                         SKYRWERRORARG(E_RW_NOMEM, ext->sysMemSize + ext->sysMemPalSize);
@@ -2730,7 +2728,7 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                         raster->palette = raster->cpPixels + ext->sysMemSize;
                     if (raster->depth == 8)
                         ext->flags |= 2;
-                    skyCreateRasterUploadChains(raster);
+                    skyPrepareUploadRaster(raster);
                 }
                 else
                 {
@@ -2757,7 +2755,7 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                                  << 11;
             if (!(raster->cFlags & rwRASTERDONTALLOCATE))
             {
-                raster->cpPixels = D_008251E4.rwmalloc(ext->sysMemSize, 0x30411);
+                raster->cpPixels = RwMalloc(ext->sysMemSize, 0x30411);
                 if (!raster->cpPixels)
                 {
                     SKYRWERRORARG(E_RW_NOMEM, ext->sysMemSize);
@@ -2942,10 +2940,10 @@ void _rwSkyRasterSwapUploadFormat(RwRaster *raster)
     SyncDCache(raster->originalPixels, raster->palette - 80 + ext->sysMemPalSize + 127);
 }
 
-/* rwSTANDARDRASTERSUBRASTER (name inferred): a texture subraster shares its parent's swizzle, a camera texture
+/* rwSTANDARDRASTERSUBRASTER (GTA III's name): a texture subraster shares its parent's swizzle, a camera texture
  * subraster of the frame buffer is grown to whole GS pages and powers of two and gets its own TEX0; then the pixels
  * are found in the parent's */
-RwBool _rwSkyRasterSubRaster(void *out, void *rasterIn, RwInt32 flags)
+RwBool SkyRasterSubRaster(void *out, void *rasterIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)out;
     RwRaster *in = (RwRaster *)rasterIn;
@@ -3059,13 +3057,13 @@ RwBool _rwSkyRasterDestroy(void *out, void *rasterIn, RwInt32 flags)
         ext->dmaRefCount = 0;
 
         if (raster->originalPixels)
-            D_008251E4.rwfree(raster->originalPixels);
+            RwFree(raster->originalPixels);
 
         if (!ext->dmaRefCount)
         {
             if (ext->palette)
             {
-                D_008251E4.rwfree(ext->palette);
+                RwFree(ext->palette);
                 ext->palette = NULL;
             }
             for (i = 0; i < 7; i++)
@@ -3106,9 +3104,9 @@ enum
     skyRASTERPIXELLOCKEDRAW = 0x20
 };
 
-/* rwSTANDARDRASTERUNLOCK (name inferred): twiddles a texture's 8 and 4 bit pixels back for the GS, writes the
+/* rwSTANDARDRASTERUNLOCK (GTA III's name): twiddles a texture's 8 and 4 bit pixels back for the GS, writes the
  * pixels back from the data cache, gives the raster its whole size again and rebuilds automatic mipmaps after a write */
-RwBool _rwSkyRasterUnlock(void *out, void *rasterIn, RwInt32 flags)
+RwBool SkyRasterUnlock(void *out, void *rasterIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
 
@@ -3244,7 +3242,7 @@ sceGsStoreImage skyStoreImage; /* the read back's GS store image packet */
  * The inferred mip traversal snapshots both dimensions before the access flags, then guards the do-while loop
  * with mipLevel. This keeps the level counter's initialization before the width load (0x00356F80-0x00356F90).
  * Compute the stride before publishing the level's dimensions (0x00356FF8-0x00357014). */
-RwBool _rwSkyRasterLock(void *pixelsIn, void *rasterIn, RwInt32 accessMode)
+RwBool SkyRasterLock(void *pixelsIn, void *rasterIn, RwInt32 accessMode)
 {
     RwUInt8 **pixels = (RwUInt8 **)pixelsIn;
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -3489,7 +3487,7 @@ void _rwSkyRasterTwiddle4(RwRaster *raster)
 }
 
 
-/* Untwiddles a locked 8 bit texture's pixels out of the GS's PSMT8 order, four rows at a time (_rwSkyRasterLock's,
+/* Untwiddles a locked 8 bit texture's pixels out of the GS's PSMT8 order, four rows at a time (SkyRasterLock's,
  * 0x003569B4; name invented): _rwSkyRasterTwiddle8's inverse.
  * As in _rwSkyRasterTwiddle8 the byte loop writes i + j out in both arms of the odd-row test (0x00355C5C, 0x00355CAC), which
  * keeps it counting j up as the game's does, and the copy and the block pointer are written as there. */
@@ -3534,7 +3532,7 @@ void _rwSkyRasterUntwiddle8(RwRaster *raster)
 }
 
 /* Untwiddles a locked 4 bit texture's pixels out of the GS's PSMT4 order, four rows at a time, a nibble at a time
- * (_rwSkyRasterLock's; name invented): _rwSkyRasterTwiddle4's inverse. The rows are cleared a block at a time and each nibble
+ * (SkyRasterLock's; name invented): _rwSkyRasterTwiddle4's inverse. The rows are cleared a block at a time and each nibble
  * ored in. */
 void _rwSkyRasterUntwiddle4(RwRaster *raster)
 {
@@ -3588,9 +3586,9 @@ void _rwSkyRasterUntwiddle4(RwRaster *raster)
 }
 
 /* The VU0 matrix and vector functions the device installs with _rwMatrixSetMultFn and _rwVectorSetMultFn (0x00358140,
- * 0x00358164); names invented. The bodies are VU0 macro-mode code (lqc2, vmulax/vmadday/vmaddz, qmtc2/qmfc2), which
+ * 0x00358164); matrixASMMult is GTA III's name, the vector ones' are invented. The bodies are VU0 macro-mode code (lqc2, vmulax/vmadday/vmaddz, qmtc2/qmfc2), which
  * ee-gcc never emits from C, and the vector ones use $at (0x0035B670, 0x0035B75C), which ee-gcc never allocates. */
-void _rwSkyMatrixMultiply(RwMatrix *dstMat, const RwMatrix *matA, const RwMatrix *matB)
+void matrixASMMult(RwMatrix *dstMat, const RwMatrix *matA, const RwMatrix *matB)
 {
     /* the product keeps the destination's flags (its right.w). The game leaves the return's delay slot empty
      * (0x0035B658): without noreorder the assembler moves the last sqc2 into it. TODO(#1495) */
@@ -3818,7 +3816,7 @@ RwBool SkyStart(void)
         _rwSkyUnOverloadPipelines();
     else
     {
-        _rwMatrixSetMultFn(_rwSkyMatrixMultiply);
+        _rwMatrixSetMultFn(matrixASMMult);
         _rwVectorSetMultFn(_rwSkyV3dTransformPoint, _rwSkyV3dTransformPoints, _rwSkyV3dTransformVector,
                            _rwSkyV3dTransformVectors);
     }
@@ -3977,7 +3975,7 @@ extern RwInt32 skyVideoModeIndex;
  * fog.
  * Identical packet headers use chained assignments (inferred from 0x00357E7C-0x00357F3C); the final header's
  * low half is a direct zero, while the other wide constants share the packet temporaries. */
-RwBool SkyDeviceSystemOpen(void)
+RwBool SkyOpen(void)
 {
     RwUInt128 ltmp;
     u_long tmp, tmp1;
@@ -4778,7 +4776,8 @@ extern RwBool SkyNativeTextureWrite(void *out, void *inOut, RwInt32 in);
 extern RwBool SkyNativeTextureRead(void *out, void *inOut, RwInt32 in);
 extern RwBool SkyRasterGetMipLevels(void *out, void *inOut, RwInt32 in);
 
-SkyStandard skyStandards[28] = {
+/* GTA III's name */
+SkyStandard saGStandards[28] = {
     /* Camera ops */
     {rwSTANDARDCAMERABEGINUPDATE, SkyCameraBeginUpdate},
     {rwSTANDARDCAMERAENDUPDATE, SkyCameraEndUpdate},
@@ -4793,8 +4792,8 @@ SkyStandard skyStandards[28] = {
 
     /* Raster creation and destruction */
     {rwSTANDARDRASTERDESTROY, _rwSkyRasterDestroy},
-    {rwSTANDARDRASTERCREATE, _rwSkyRasterCreate},
-    {rwSTANDARDRASTERSUBRASTER, _rwSkyRasterSubRaster},
+    {rwSTANDARDRASTERCREATE, SkyRasterCreate},
+    {rwSTANDARDRASTERSUBRASTER, SkyRasterSubRaster},
 
     /* Finding about a raster type */
     {rwSTANDARDIMAGEFINDRASTERFORMAT, _rwSkyImageFindRasterFormat},
@@ -4803,8 +4802,8 @@ SkyStandard skyStandards[28] = {
     {rwSTANDARDTEXTURESETRASTER, SkyTextureSetRaster},
 
     /* Locking and releasing */
-    {rwSTANDARDRASTERLOCK, _rwSkyRasterLock},
-    {rwSTANDARDRASTERUNLOCK, _rwSkyRasterUnlock},
+    {rwSTANDARDRASTERLOCK, SkyRasterLock},
+    {rwSTANDARDRASTERUNLOCK, SkyRasterUnlock},
     {rwSTANDARDRASTERLOCKPALETTE, SkyRasterLockPalette},
     {rwSTANDARDRASTERUNLOCKPALETTE, SkyRasterUnlockPalette},
 
@@ -4840,7 +4839,7 @@ extern RwInt32 skyTexCacheOpened;
 
 
 extern RwDevice *_rwDeviceGetHandle(void);
-extern RwBool SkyDeviceSystemOpen(void);
+extern RwBool SkyOpen(void);
 extern RwBool SkyDeviceSystemStart(void);
 extern void _rwDMADmaClose(void);
 extern RwBool skyTexCacheCloseCache(void);
@@ -4930,7 +4929,7 @@ RwBool SkySystem(RwInt32 request, void *out, void *inOut, RwInt32 in)
             goto success;
 
         case rwDEVICESYSTEMOPEN:
-            result = SkyDeviceSystemOpen();
+            result = SkyOpen();
             break;
 
         case rwDEVICESYSTEMSTART:
@@ -4989,7 +4988,7 @@ RwBool SkySystem(RwInt32 request, void *out, void *inOut, RwInt32 in)
         case rwDEVICESYSTEMSTANDARDS:
         {
             RwStandardFunc *standardFunctions = (RwStandardFunc *)out;
-            SkyStandard *standards = skyStandards;
+            SkyStandard *standards = saGStandards;
             RwInt32 numDriverFunctions;
             RwInt32 i;
 
@@ -4998,7 +4997,7 @@ RwBool SkySystem(RwInt32 request, void *out, void *inOut, RwInt32 in)
                 standardFunctions[i] = SkyNoStandard;
             }
 
-            numDriverFunctions = sizeof(skyStandards) / sizeof(SkyStandard);
+            numDriverFunctions = sizeof(saGStandards) / sizeof(SkyStandard);
             while (numDriverFunctions--)
             {
                 if ((standards->nStandard < in) && (standards->nStandard >= 0))
@@ -5031,8 +5030,8 @@ RwRaster *skyDisplayBufferRaster = NULL;
 RwRaster *skyGalleryRaster = NULL;
 RwInt32 skyTextureExt;
 
-/* The Sky driver's device (_rwDeviceGetHandle's; name invented) */
-RwDevice skyDevice = {
+/* The Sky driver's device (_rwDeviceGetHandle's; GTA III's name, where it is that function's static) */
+RwDevice dGSkyDevice = {
     1.0f,              /* gammaCorrection */
     SkySystem,         /* fpSystem */
     65535.0f,          /* zBufferNear */

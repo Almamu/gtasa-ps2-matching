@@ -12,7 +12,7 @@ nonmatching sceSifIsAliveIop, 0x28
 glabel sceSifIsAliveIop
     /* 4450D8 00544F58 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 4450DC 00544F5C 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 4450E0 00544F60 2CEF140C */  jal        func_0053BCB0
+    /* 4450E0 00544F60 2CEF140C */  jal        sceSifGetReg
     /* 4450E4 00544F64 04000424 */   addiu     $a0, $zero, 0x4
     /* 4450E8 00544F68 0100033C */  lui        $v1, (0x10000 >> 16)
     /* 4450EC 00544F6C 0000BFDF */  ld         $ra, 0x0($sp)

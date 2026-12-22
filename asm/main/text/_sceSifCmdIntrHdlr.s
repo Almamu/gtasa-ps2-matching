@@ -42,7 +42,7 @@ glabel _sceSifCmdIntrHdlr
     /* 43EE54 0053ECD4 FAFF8014 */  bnez       $a0, .L0053ECC0
     /* 43EE58 0053ECD8 00000000 */   nop
   .L0053ECDC:
-    /* 43EE5C 0053ECDC 24EF140C */  jal        func_0053BC90
+    /* 43EE5C 0053ECDC 24EF140C */  jal        isceSifSetDChain
     /* 43EE60 0053ECE0 00000000 */   nop
     /* 43EE64 0053ECE4 0800A38F */  lw         $v1, 0x8($sp)
     /* 43EE68 0053ECE8 14006104 */  bgez       $v1, .L0053ED3C

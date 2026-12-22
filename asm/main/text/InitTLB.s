@@ -12,7 +12,7 @@ nonmatching InitTLB, 0x40
 glabel InitTLB
     /* 445538 005453B8 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 44553C 005453BC 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 445540 005453C0 40EF140C */  jal        func_0053BD00
+    /* 445540 005453C0 40EF140C */  jal        GetMemorySize
     /* 445544 005453C4 00000000 */   nop
     /* 445548 005453C8 0002033C */  lui        $v1, (0x2000000 >> 16)
     /* 44554C 005453CC 05004314 */  bne        $v0, $v1, .L005453E4

@@ -14,7 +14,7 @@ glabel sceDeci2ExLock
     /* 43CEC4 0053CD44 0000A4AF */  sw         $a0, 0x0($sp)
     /* 43CEC8 0053CD48 2D28A003 */  daddu      $a1, $sp, $zero
     /* 43CECC 0053CD4C 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 43CED0 0053CD50 34EF140C */  jal        func_0053BCD0
+    /* 43CED0 0053CD50 34EF140C */  jal        Deci2Call
     /* 43CED4 0053CD54 F8FF0424 */   addiu     $a0, $zero, -0x8
     /* 43CED8 0053CD58 1000BFDF */  ld         $ra, 0x10($sp)
     /* 43CEDC 0053CD5C 0800E003 */  jr         $ra

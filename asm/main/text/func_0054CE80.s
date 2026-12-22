@@ -25,7 +25,7 @@ glabel ftell
   .L0054CEB0:
     /* 44D030 0054CEB0 04004054 */  bnel       $v0, $zero, .L0054CEC4
     /* 44D034 0054CEB4 2800028E */   lw        $v0, 0x28($s0)
-    /* 44D038 0054CEB8 3C30150C */  jal        func_0054C0F0
+    /* 44D038 0054CEB8 3C30150C */  jal        __sinit
     /* 44D03C 0054CEBC 2D206000 */   daddu     $a0, $v1, $zero
     /* 44D040 0054CEC0 2800028E */  lw         $v0, 0x28($s0)
   .L0054CEC4:

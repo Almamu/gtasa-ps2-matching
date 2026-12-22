@@ -26,7 +26,7 @@ glabel sceMcFormat
     /* 434E9C 00534D1C 9CFF0224 */   addiu     $v0, $zero, -0x64
   .L00534D20:
     /* 434EA0 00534D20 6300133C */  lui        $s3, %hi(D_006294FC)
-    /* 434EA4 00534D24 3CEE140C */  jal        func_0053B8F0
+    /* 434EA4 00534D24 3CEE140C */  jal        PollSema
     /* 434EA8 00534D28 FC94648E */   lw        $a0, %lo(D_006294FC)($s3)
     /* 434EAC 00534D2C 03004104 */  bgez       $v0, .L00534D3C
     /* 434EB0 00534D30 8700073C */   lui       $a3, %hi(D_0086C240)

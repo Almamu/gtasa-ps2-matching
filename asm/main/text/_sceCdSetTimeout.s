@@ -32,9 +32,9 @@ glabel _sceCdSetTimeout
     /* 41DCD8 0051DB58 6CFB140C */  jal        sceSifWriteBackDCache
     /* 41DCDC 0051DB5C 08000524 */   addiu     $a1, $zero, 0x8
     /* 41DCE0 0051DB60 6300023C */  lui        $v0, %hi(D_00628980)
-    /* 41DCE4 0051DB64 6300043C */  lui        $a0, %hi(D_00629300)
+    /* 41DCE4 0051DB64 6300043C */  lui        $a0, %hi(_sceCd_cd_scmd)
     /* 41DCE8 0051DB68 80895024 */  addiu      $s0, $v0, %lo(D_00628980)
-    /* 41DCEC 0051DB6C 00938424 */  addiu      $a0, $a0, %lo(D_00629300)
+    /* 41DCEC 0051DB6C 00938424 */  addiu      $a0, $a0, %lo(_sceCd_cd_scmd)
     /* 41DCF0 0051DB70 2D382002 */  daddu      $a3, $s1, $zero
     /* 41DCF4 0051DB74 0000A0AF */  sw         $zero, 0x0($sp)
     /* 41DCF8 0051DB78 25000524 */  addiu      $a1, $zero, 0x25
@@ -45,16 +45,16 @@ glabel _sceCdSetTimeout
     /* 41DD0C 0051DB8C FAFD140C */  jal        sceSifCallRpc
     /* 41DD10 0051DB90 2D580000 */   daddu     $t3, $zero, $zero
     /* 41DD14 0051DB94 06004104 */  bgez       $v0, .L0051DBB0
-    /* 41DD18 0051DB98 6200033C */   lui       $v1, %hi(D_006277AC)
-    /* 41DD1C 0051DB9C 6200023C */  lui        $v0, %hi(D_006277AC)
+    /* 41DD18 0051DB98 6200033C */   lui       $v1, %hi(_sceCd_scmd_semid)
+    /* 41DD1C 0051DB9C 6200023C */  lui        $v0, %hi(_sceCd_scmd_semid)
     /* 41DD20 0051DBA0 30EE140C */  jal        SignalSema
-    /* 41DD24 0051DBA4 AC77448C */   lw        $a0, %lo(D_006277AC)($v0)
+    /* 41DD24 0051DBA4 AC77448C */   lw        $a0, %lo(_sceCd_scmd_semid)($v0)
     /* 41DD28 0051DBA8 07000010 */  b          .L0051DBC8
     /* 41DD2C 0051DBAC 2D100000 */   daddu     $v0, $zero, $zero
   .L0051DBB0:
     /* 41DD30 0051DBB0 0020023C */  lui        $v0, (0x20000000 >> 16)
     /* 41DD34 0051DBB4 25100202 */  or         $v0, $s0, $v0
-    /* 41DD38 0051DBB8 AC77648C */  lw         $a0, %lo(D_006277AC)($v1)
+    /* 41DD38 0051DBB8 AC77648C */  lw         $a0, %lo(_sceCd_scmd_semid)($v1)
     /* 41DD3C 0051DBBC 30EE140C */  jal        SignalSema
     /* 41DD40 0051DBC0 0000508C */   lw        $s0, (0x20000000 & 0xFFFF)($v0)
     /* 41DD44 0051DBC4 2D100002 */  daddu      $v0, $s0, $zero

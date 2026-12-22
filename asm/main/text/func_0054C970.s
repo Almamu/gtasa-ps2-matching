@@ -34,7 +34,7 @@ glabel fseek
     /* 44CB40 0054C9C0 3800228E */  lw         $v0, 0x38($s1)
     /* 44CB44 0054C9C4 05004054 */  bnel       $v0, $zero, .L0054C9DC
     /* 44CB48 0054C9C8 0C00028E */   lw        $v0, 0xC($s0)
-    /* 44CB4C 0054C9CC 3C30150C */  jal        func_0054C0F0
+    /* 44CB4C 0054C9CC 3C30150C */  jal        __sinit
     /* 44CB50 0054C9D0 2D202002 */   daddu     $a0, $s1, $zero
     /* 44CB54 0054C9D4 5400118E */  lw         $s1, 0x54($s0)
     /* 44CB58 0054C9D8 0C00028E */  lw         $v0, 0xC($s0)
@@ -249,7 +249,7 @@ glabel fseek
     /* 44CE30 0054CCB0 40000226 */  addiu      $v0, $s0, 0x40
     /* 44CE34 0054CCB4 0500A250 */  beql       $a1, $v0, .L0054CCCC
     /* 44CE38 0054CCB8 300000AE */   sw        $zero, 0x30($s0)
-    /* 44CE3C 0054CCBC 4231150C */  jal        func_0054C508
+    /* 44CE3C 0054CCBC 4231150C */  jal        _free_r
     /* 44CE40 0054CCC0 5400048E */   lw        $a0, 0x54($s0)
     /* 44CE44 0054CCC4 0C000696 */  lhu        $a2, 0xC($s0)
     /* 44CE48 0054CCC8 300000AE */  sw         $zero, 0x30($s0)
@@ -275,7 +275,7 @@ glabel fseek
     /* 44CE90 0054CD10 40000226 */  addiu      $v0, $s0, 0x40
     /* 44CE94 0054CD14 0400A250 */  beql       $a1, $v0, .L0054CD28
     /* 44CE98 0054CD18 300000AE */   sw        $zero, 0x30($s0)
-    /* 44CE9C 0054CD1C 4231150C */  jal        func_0054C508
+    /* 44CE9C 0054CD1C 4231150C */  jal        _free_r
     /* 44CEA0 0054CD20 5400048E */   lw        $a0, 0x54($s0)
     /* 44CEA4 0054CD24 300000AE */  sw         $zero, 0x30($s0)
   .L0054CD28:
@@ -322,7 +322,7 @@ glabel fseek
     /* 44CF3C 0054CDBC 40000226 */   addiu     $v0, $s0, 0x40
     /* 44CF40 0054CDC0 0400A250 */  beql       $a1, $v0, .L0054CDD4
     /* 44CF44 0054CDC4 300000AE */   sw        $zero, 0x30($s0)
-    /* 44CF48 0054CDC8 4231150C */  jal        func_0054C508
+    /* 44CF48 0054CDC8 4231150C */  jal        _free_r
     /* 44CF4C 0054CDCC 5400048E */   lw        $a0, 0x54($s0)
     /* 44CF50 0054CDD0 300000AE */  sw         $zero, 0x30($s0)
   .L0054CDD4:

@@ -107,7 +107,7 @@ glabel sceSifCallRpc
     /* 43FAC4 0053F944 0400B3AF */   sw        $s3, 0x4($sp)
     /* 43FAC8 0053F948 05004104 */  bgez       $v0, .L0053F960
     /* 43FACC 0053F94C 080022AE */   sw        $v0, 0x8($s1)
-    /* 43FAD0 0053F950 34FC140C */  jal        func_0053F0D0
+    /* 43FAD0 0053F950 34FC140C */  jal        _sceRpcFreePacket
     /* 43FAD4 0053F954 2D200002 */   daddu     $a0, $s0, $zero
     /* 43FAD8 0053F958 17000010 */  b          .L0053F9B8
     /* 43FADC 0053F95C FDFF0224 */   addiu     $v0, $zero, -0x3
@@ -126,7 +126,7 @@ glabel sceSifCallRpc
     /* 43FB0C 0053F98C 2CEE140C */  jal        DeleteSema
     /* 43FB10 0053F990 0800248E */   lw        $a0, 0x8($s1)
   .L0053F994:
-    /* 43FB14 0053F994 34FC140C */  jal        func_0053F0D0
+    /* 43FB14 0053F994 34FC140C */  jal        _sceRpcFreePacket
     /* 43FB18 0053F998 2D200002 */   daddu     $a0, $s0, $zero
     /* 43FB1C 0053F99C 06000010 */  b          .L0053F9B8
     /* 43FB20 0053F9A0 FEFF0224 */   addiu     $v0, $zero, -0x2

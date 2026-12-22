@@ -22,9 +22,9 @@ glabel sceCdPowerOff
     /* 41DE5C 0051DCDC 1E000010 */  b          .L0051DD58
     /* 41DE60 0051DCE0 2D100000 */   daddu     $v0, $zero, $zero
   .L0051DCE4:
-    /* 41DE64 0051DCE4 6300043C */  lui        $a0, %hi(D_00629300)
+    /* 41DE64 0051DCE4 6300043C */  lui        $a0, %hi(_sceCd_cd_scmd)
     /* 41DE68 0051DCE8 80895024 */  addiu      $s0, $v0, %lo(D_00628980)
-    /* 41DE6C 0051DCEC 00938424 */  addiu      $a0, $a0, %lo(D_00629300)
+    /* 41DE6C 0051DCEC 00938424 */  addiu      $a0, $a0, %lo(_sceCd_cd_scmd)
     /* 41DE70 0051DCF0 0000A0AF */  sw         $zero, 0x0($sp)
     /* 41DE74 0051DCF4 21000524 */  addiu      $a1, $zero, 0x21
     /* 41DE78 0051DCF8 2D300000 */  daddu      $a2, $zero, $zero
@@ -36,19 +36,19 @@ glabel sceCdPowerOff
     /* 41DE90 0051DD10 2D580000 */   daddu     $t3, $zero, $zero
     /* 41DE94 0051DD14 06004104 */  bgez       $v0, .L0051DD30
     /* 41DE98 0051DD18 0020033C */   lui       $v1, (0x20000000 >> 16)
-    /* 41DE9C 0051DD1C 6200023C */  lui        $v0, %hi(D_006277AC)
+    /* 41DE9C 0051DD1C 6200023C */  lui        $v0, %hi(_sceCd_scmd_semid)
     /* 41DEA0 0051DD20 30EE140C */  jal        SignalSema
-    /* 41DEA4 0051DD24 AC77448C */   lw        $a0, %lo(D_006277AC)($v0)
+    /* 41DEA4 0051DD24 AC77448C */   lw        $a0, %lo(_sceCd_scmd_semid)($v0)
     /* 41DEA8 0051DD28 0B000010 */  b          .L0051DD58
     /* 41DEAC 0051DD2C 2D100000 */   daddu     $v0, $zero, $zero
   .L0051DD30:
     /* 41DEB0 0051DD30 04000226 */  addiu      $v0, $s0, 0x4
     /* 41DEB4 0051DD34 25104300 */  or         $v0, $v0, $v1
-    /* 41DEB8 0051DD38 6200053C */  lui        $a1, %hi(D_006277AC)
+    /* 41DEB8 0051DD38 6200053C */  lui        $a1, %hi(_sceCd_scmd_semid)
     /* 41DEBC 0051DD3C 0000448C */  lw         $a0, (0x20000000 & 0xFFFF)($v0)
     /* 41DEC0 0051DD40 25180302 */  or         $v1, $s0, $v1
     /* 41DEC4 0051DD44 000024AE */  sw         $a0, 0x0($s1)
-    /* 41DEC8 0051DD48 AC77A48C */  lw         $a0, %lo(D_006277AC)($a1)
+    /* 41DEC8 0051DD48 AC77A48C */  lw         $a0, %lo(_sceCd_scmd_semid)($a1)
     /* 41DECC 0051DD4C 30EE140C */  jal        SignalSema
     /* 41DED0 0051DD50 0000708C */   lw        $s0, (0x20000000 & 0xFFFF)($v1)
     /* 41DED4 0051DD54 2D100002 */  daddu      $v0, $s0, $zero

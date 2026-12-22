@@ -34,7 +34,7 @@ glabel sceMcGetDir
     /* 434B9C 00534A1C 9CFF0224 */   addiu     $v0, $zero, -0x64
   .L00534A20:
     /* 434BA0 00534A20 6300153C */  lui        $s5, %hi(D_006294FC)
-    /* 434BA4 00534A24 3CEE140C */  jal        func_0053B8F0
+    /* 434BA4 00534A24 3CEE140C */  jal        PollSema
     /* 434BA8 00534A28 FC94A48E */   lw        $a0, %lo(D_006294FC)($s5)
     /* 434BAC 00534A2C 2E004004 */  bltz       $v0, .L00534AE8
     /* 434BB0 00534A30 38FF0224 */   addiu     $v0, $zero, -0xC8

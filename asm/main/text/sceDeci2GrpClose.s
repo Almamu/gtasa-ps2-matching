@@ -14,7 +14,7 @@ glabel sceDeci2GrpClose
     /* 43CDFC 0053CC7C 0000A4AF */  sw         $a0, 0x0($sp)
     /* 43CE00 0053CC80 2D28A003 */  daddu      $a1, $sp, $zero
     /* 43CE04 0053CC84 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 43CE08 0053CC88 34EF140C */  jal        func_0053BCD0
+    /* 43CE08 0053CC88 34EF140C */  jal        Deci2Call
     /* 43CE0C 0053CC8C 21000424 */   addiu     $a0, $zero, 0x21
     /* 43CE10 0053CC90 1000BFDF */  ld         $ra, 0x10($sp)
     /* 43CE14 0053CC94 0800E003 */  jr         $ra

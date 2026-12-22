@@ -153,21 +153,21 @@ glabel sceOpen
     /* 440FB0 00540E30 2D200002 */   daddu     $a0, $s0, $zero
     /* 440FB4 00540E34 3000A38F */  lw         $v1, 0x30($sp)
     /* 440FB8 00540E38 08006104 */  bgez       $v1, .L00540E5C
-    /* 440FBC 00540E3C 6300103C */   lui       $s0, %hi(D_006295D0)
+    /* 440FBC 00540E3C 6300103C */   lui       $s0, %hi(_fs_iob_semid)
     /* 440FC0 00540E40 38EE140C */  jal        WaitSema
-    /* 440FC4 00540E44 D095048E */   lw        $a0, %lo(D_006295D0)($s0)
+    /* 440FC4 00540E44 D095048E */   lw        $a0, %lo(_fs_iob_semid)($s0)
     /* 440FC8 00540E48 040060AE */  sw         $zero, 0x4($s3)
     /* 440FCC 00540E4C 30EE140C */  jal        SignalSema
-    /* 440FD0 00540E50 D095048E */   lw        $a0, %lo(D_006295D0)($s0)
+    /* 440FD0 00540E50 D095048E */   lw        $a0, %lo(_fs_iob_semid)($s0)
     /* 440FD4 00540E54 0C000010 */  b          .L00540E88
     /* 440FD8 00540E58 3000A28F */   lw        $v0, 0x30($sp)
   .L00540E5C:
     /* 440FDC 00540E5C 2D88A002 */  daddu      $s1, $s5, $zero
     /* 440FE0 00540E60 38EE140C */  jal        WaitSema
-    /* 440FE4 00540E64 D095048E */   lw        $a0, %lo(D_006295D0)($s0)
+    /* 440FE4 00540E64 D095048E */   lw        $a0, %lo(_fs_iob_semid)($s0)
     /* 440FE8 00540E68 0400638E */  lw         $v1, 0x4($s3)
     /* 440FEC 00540E6C 3000A28F */  lw         $v0, 0x30($sp)
-    /* 440FF0 00540E70 D095048E */  lw         $a0, %lo(D_006295D0)($s0)
+    /* 440FF0 00540E70 D095048E */  lw         $a0, %lo(_fs_iob_semid)($s0)
     /* 440FF4 00540E74 25187700 */  or         $v1, $v1, $s7
     /* 440FF8 00540E78 040063AE */  sw         $v1, 0x4($s3)
     /* 440FFC 00540E7C 30EE140C */  jal        SignalSema

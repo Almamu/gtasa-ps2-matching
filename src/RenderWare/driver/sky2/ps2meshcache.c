@@ -160,8 +160,8 @@ extern RwInt32 RpWorldSectorSetStreamAlwaysCallBack(RwUInt32 pluginID, SkyPlugin
 extern RwInt32 RpWorldSectorRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
                                            RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
 
-/* 0x396e78, called from RpWorldPluginAttach: name invented */
-RwBool SkyMeshCachePluginAttach(void)
+/* 0x396e78, called from RpWorldPluginAttach (GTA III's name; the PC source's wrldpipe.h declares it too) */
+RwBool _rxWorldDevicePluginAttach(void)
 {
     RwInt32 status;
 

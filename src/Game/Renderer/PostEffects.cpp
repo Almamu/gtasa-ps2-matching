@@ -934,7 +934,7 @@ void CPostEffects::Render()
 extern "C" RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwInt32 count);
 extern "C" RwInt32 GetRasterGsBufferInfo(RwRaster *pRaster, RwInt32 *pBufferWidth, RwInt32 *pPixelFormat);
 extern RwUInt128 *_rwDMAPktPtr;
-extern RwInt16 D_0066C8A0;
+extern RwInt16 gPostEffectRegisterCount; // the registers appended to the open GIF packet (name invented)
 extern "C" RwInt32 GetZBufferGsBufferInfo(RwInt32 *pPixelFormat);
 extern "C" RwInt64 skyZbuf_1;
 extern long skyFogcol;
@@ -947,7 +947,7 @@ extern long skyAlpha_1;
         RwUInt128 packed; \
         MAKE128(packed, address, value); \
         *(packet)++ = packed; \
-        ++D_0066C8A0; \
+        ++gPostEffectRegisterCount; \
     } while (0)
 
 // Restore the GS state cached by Sky after CPostEffects::Render (0x00515DF8). The name is inferred.
@@ -960,7 +960,7 @@ void RestorePostEffectRenderState()
         RwUInt128 word;
         MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
         *packet++ = word;
-        D_0066C8A0 = 0;
+        gPostEffectRegisterCount = 0;
 
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, skyTest_1);
 
@@ -1222,7 +1222,7 @@ void CPostEffects::HeatHazeFX(float fIntensity, bool bAlphaMaskMode)
     RwUInt128 word;
     MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
     *packet++ = word;
-    D_0066C8A0 = 0;
+    gPostEffectRegisterCount = 0;
 
     if (!bAlphaMaskMode)
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
@@ -1397,7 +1397,7 @@ void CPostEffects::Radiosity(Int32 intensityLimit, Int32 filterPasses, Int32 ren
     RwUInt128 word;
     MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
     *packet++ = word;
-    D_0066C8A0 = 0;
+    gPostEffectRegisterCount = 0;
 
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, skyZbuf_1 | (RwUInt64(1) << 32));
@@ -1511,7 +1511,7 @@ void CPostEffects::Radiosity(Int32 intensityLimit, Int32 filterPasses, Int32 ren
         RwUInt128 *stripPacket = _rwDMAPktPtr;
         MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(stripRegisters, 1, 0, 0, SCE_GIF_PACKED, 1));
         *stripPacket++ = word;
-        D_0066C8A0 = 0;
+        gPostEffectRegisterCount = 0;
 
         for (i = 0; i < renderPasses; i++)
         {
@@ -1562,7 +1562,7 @@ void CPostEffects::CCTV()
     RwUInt128 word;
     MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
     *packet++ = word;
-    D_0066C8A0 = 0;
+    gPostEffectRegisterCount = 0;
 
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, skyZbuf_1 | (RwUInt64(1) << 32));
@@ -1707,7 +1707,7 @@ void CPostEffects::SpeedFX(float speed)
     RwUInt128 word;
     MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
     *packet++ = word;
-    D_0066C8A0 = 0;
+    gPostEffectRegisterCount = 0;
 
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, skyZbuf_1 | (RwUInt64(1) << 32));
@@ -1881,7 +1881,7 @@ void CPostEffects::SetFilterMainColour(RwRaster *pRaster, RwRGBA colour)
         RwUInt128 word;
         MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
         *packet++ = word;
-        D_0066C8A0 = 0;
+        gPostEffectRegisterCount = 0;
 
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
 
@@ -1923,7 +1923,7 @@ extern RwInt32 GetRasterTex0BasePointer(RwRaster *pRaster);
         RwUInt128 packed; \
         MAKE128(packed, address, value); \
         *(packet)++ = packed; \
-        ++D_0066C8A0; \
+        ++gPostEffectRegisterCount; \
     } while (0)
 
 // The PS2's colour filter, drawn into the gallery raster in 32-pixel-wide sprites, 20 across the screen: the gallery
@@ -1943,7 +1943,7 @@ void CPostEffects::ColourFilter(RwRGBA col1, RwRGBA col2)
     RwUInt128 word;
     MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
     *packet++ = word;
-    D_0066C8A0 = 0;
+    gPostEffectRegisterCount = 0;
 
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, skyZbuf_1 | (RwUInt64(1) << 32));
@@ -2068,7 +2068,7 @@ void CPostEffects::Grain(int32 strengthMask, bool update)
         RwUInt128 word;
         MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
         *packet++ = word;
-        D_0066C8A0 = 0;
+        gPostEffectRegisterCount = 0;
 
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, skyZbuf_1 | (RwUInt64(1) << 32));
@@ -2108,7 +2108,7 @@ void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, in
     RwUInt128 word;
     MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
     *packet++ = word;
-    D_0066C8A0 = 0;
+    gPostEffectRegisterCount = 0;
 
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, skyZbuf_1 | (RwUInt64(1) << 32));
@@ -2209,7 +2209,7 @@ void RenderFogOverride(RwInt32 shade)
     RwUInt128 word;
     MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
     *packet++ = word;
-    D_0066C8A0 = 0;
+    gPostEffectRegisterCount = 0;
 
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, skyZbuf_1 | (RwUInt64(1) << 32));

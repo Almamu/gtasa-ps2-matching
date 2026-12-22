@@ -858,8 +858,8 @@ last pass left before the branch.
 - Each division's trap_if survives cse even when cse merges the division itself, and sched1 treats a trap_if as a
   memory barrier: it waits for every earlier store, and every later load or store waits for it. So a division the
   original repeats (a value recomputed rather than reused) leaves a trap that holds the following loads back without
-  any trace beyond the single printed check (basky.c's _rwSkyRasterCreate: pagesWide recomputed after the tbw[0]
-  store keeps the height load and the page-rows divide after it, 0x00353F40; _rwSkyRasterLayoutMipLevels's swizzle keeps dead divu
+  any trace beyond the single printed check (basky.c's SkyRasterCreate: pagesWide recomputed after the tbw[0]
+  store keeps the height load and the page-rows divide after it, 0x00353F40; calcOffsets's swizzle keeps dead divu
   from written-out divisors, 0x00352FB4).
 - alias.c sees through a pseudo only by its reg_known_value, the REG_EQUAL or REG_EQUIV note of its one set
   (canon_rtx): `q = p + 2` has none, so stores through `q` and through `p` always conflict, however the offsets
@@ -987,7 +987,7 @@ preferences, then the dispositions):
   find_free_reg has the same test). Then caller-save.c saves it around each call in a stack slot (sq/lq, the GPRs' save
   mode being TImode: 16 bytes more frame). `$t8` is never caller-saved (mips.c puts it in mips16's one-register T_REG
   class, so it's in losing_caller_save_reg_set), so the first such pseudo gets `$t9` and the second memory (badma.c's
-  rwDMAHandler, basky.c's _rwSkyRasterLayoutMipLevels). When even that fails, find_reg takes the register local-alloc used least (its
+  rwDMAHandler, basky.c's calcOffsets). When even that fails, find_reg takes the register local-alloc used least (its
   pseudos' refs per insn of life below this pseudo's) and sends local-alloc's pseudos there to memory (palquant.c's
   RwPalQuantResolvePalette, `$s3`). A variable set twice (`field = i >> 1; field &= 1;`) has the refs for it where one
   statement doesn't (basky.c's SkyBuildDisplayChains, 0x00358358).
@@ -1033,7 +1033,7 @@ register differs, then for each block whose local allocation differs the single 
 local pseudos the game's register, and for global allocation a greedy search of `--refs` changes (one pseudo at a
 time, only the values that move it within six places of the priority order) as long as more pseudos come out as the
 game has them. A pseudo the search can't fix needs something other than its priority: a conflict, a preference or a
-different instruction order. Worked examples: basky.c's _rwSkyRasterLock (the pixels pointer that loop.c keeps in a
+different instruction order. Worked examples: basky.c's SkyRasterLock (the pixels pointer that loop.c keeps in a
 register needed 10 refs for its `$a2`: two statements for the mip level's size and header, 0x00356FE8) and
 matinstance.c's _rxPS2AllMatSetupVULayout (`--refs 225=6`: the morph tag sum's RGBA term needs 10 refs for its quantity to be
 coloured before batchSize * 3's).
@@ -1046,15 +1046,15 @@ REG_UNUSED note; the class against the last insn issued in an earlier cycle; the
 issued it prints its rank inputs and the rule that put it ahead of the next one in the list, so a tie broken by the
 luid says that moving the statement changes the order, one broken by the weight that a death does:
 
-    python tools/gccsim/sched.py skyBlitRasterSetTexRegs              # both passes, every block
+    python tools/gccsim/sched.py skyRasterSetupForUpload              # both passes, every block
     python tools/gccsim/sched.py RpAtomicPS2AllInstanceCallBack --pass 1 --uid 1080    # sched1, the block with insn 1080
-    python tools/gccsim/sched.py _rwSkyRasterLock --check             # blocks whose every ready list is the dump's
+    python tools/gccsim/sched.py SkyRasterLock --check                # blocks whose every ready list is the dump's
 
 Over badma.c, basky.c, bamatrixapi.c and skyblit.c it gives the dump's order to 99.6% of the cycles (29300). The
 rest show what ee-gcc's own scheduler adds to FSF's: a multiply (the `r5900imuldiv` unit) is moved ahead of
 higher-priority ALU insns (skyblit.c's _rwSkyRasterRender), and some register copies are taken ahead of or after where
 the rules put them (a copy from an incoming argument register, `r116=$4`, after a shift of the same rank: basky.c's
-_rwSkyRasterLock; a loop's copies first in SkyBuildDisplayChains); `--check` and `-v` show those blocks.
+SkyRasterLock; a loop's copies first in SkyBuildDisplayChains); `--check` and `-v` show those blocks.
 
 **Reload** chooses a register for each reload (a constant that has to be loaded, `por $v0,$zero,$zero` for a zero
 quadword store) in two steps (reload1.c). First the set, per insn (`Spilling for insn N` in the `.greg`, printed for
@@ -1154,7 +1154,7 @@ the 8-bit arm's palette, that loop's hoisted skyCurRas, the 4-bit arm's palette,
 - Line notes are per source line: two statements written on one line share one note.
 - Two arms ending in the same statements are cross-jumped by jump2 after sched2, so the shared code was scheduled in
   each arm's block: there a constant for a store is ready before an insn waiting on a call's result, where one shared
-  block after the join would put the longer chain first. skyblit.c's skyBlitRasterSetTexRegs writes the 8-bit and
+  block after the join would put the longer chain first. skyblit.c's skyRasterSetupForUpload writes the 8-bit and
   4-bit palettised sizes as two complete arms, which gives the game's hasPalette `li` ahead of the shift
   (0x0035C868).
 - sched2 runs before jump2, so cross-jumped tails are compared in sched2's order; reorg then fills a delay slot with

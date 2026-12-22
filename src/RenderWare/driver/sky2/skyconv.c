@@ -102,8 +102,8 @@ static RwUInt16 SkyRGBATo1555(const RwRGBA *color)
 // places (0x0064F1E8).
 static const RwUInt32 skyClutSwizzle[4] = {0, 16, 8, 24};
 
-// Converts an RwRGBA palette into the raster's locked palette in its pixel format (0x00362708). (invented name)
-void SkyRasterConvertPalette(RwRaster *raster, const RwRGBA *palette)
+// Converts an RwRGBA palette into the raster's locked palette in its pixel format (0x00362708). (GTA III's name)
+void copyRGBAPalette(RwRaster *raster, const RwRGBA *palette)
 {
     RwInt32 i;
 
@@ -184,7 +184,7 @@ static RwBool SkyRasterQuantiseImage(RwRaster *raster, const RwImage *image)
         pixels = raster->cpPixels;
         RwPalQuantMatchImage(pixels, raster->stride, raster->depth, TRUE, &palQuant, (RwImage *)image);
         SyncDCache(pixels, pixels + raster->stride * raster->height + 127);
-        SkyRasterConvertPalette(raster, palette);
+        copyRGBAPalette(raster, palette);
         RwPalQuantTerm(&palQuant);
         result = TRUE;
     }
@@ -208,7 +208,7 @@ RwBool SkyRasterSetImageNormalPalettised(RwRaster *raster, const RwImage *image)
         switch (image->depth)
         {
         case 4:
-            SkyRasterConvertPalette(raster, srcPalette);
+            copyRGBAPalette(raster, srcPalette);
             for (y = 0; y < image->height; y++)
             {
                 RwUInt8 *dst = dstPixels;
@@ -247,7 +247,7 @@ RwBool SkyRasterSetImageNormalPalettised(RwRaster *raster, const RwImage *image)
         switch (image->depth)
         {
         case 4:
-            SkyRasterConvertPalette(raster, srcPalette);
+            copyRGBAPalette(raster, srcPalette);
             for (y = 0; y < image->height; y++)
             {
                 memcpy(dstPixels, srcPixels, image->width);
@@ -256,7 +256,7 @@ RwBool SkyRasterSetImageNormalPalettised(RwRaster *raster, const RwImage *image)
             }
             break;
         case 8:
-            SkyRasterConvertPalette(raster, srcPalette);
+            copyRGBAPalette(raster, srcPalette);
             for (y = 0; y < image->height; y++)
             {
                 memcpy(dstPixels, srcPixels, image->width);

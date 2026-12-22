@@ -25,7 +25,7 @@ glabel sceMcGetSlotMax
     /* 434168 00533FE8 9CFF0224 */   addiu     $v0, $zero, -0x64
   .L00533FEC:
     /* 43416C 00533FEC 6300103C */  lui        $s0, %hi(D_006294FC)
-    /* 434170 00533FF0 3CEE140C */  jal        func_0053B8F0
+    /* 434170 00533FF0 3CEE140C */  jal        PollSema
     /* 434174 00533FF4 FC94048E */   lw        $a0, %lo(D_006294FC)($s0)
     /* 434178 00533FF8 03004104 */  bgez       $v0, .L00534008
     /* 43417C 00533FFC 8700073C */   lui       $a3, %hi(D_0086C240)

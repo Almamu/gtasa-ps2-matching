@@ -24,7 +24,7 @@ glabel scePadGetReqState
     /* 432AC4 00532944 1000438C */  lw         $v1, 0x10($v0)
     /* 432AC8 00532948 04006010 */  beqz       $v1, .L0053295C
     /* 432ACC 0053294C 2D100000 */   daddu     $v0, $zero, $zero
-    /* 432AD0 00532950 82C9140C */  jal        func_00532608
+    /* 432AD0 00532950 82C9140C */  jal        scePadGetDmaStr
     /* 432AD4 00532954 2D20C000 */   daddu     $a0, $a2, $zero
     /* 432AD8 00532958 71004290 */  lbu        $v0, 0x71($v0)
   .L0053295C:

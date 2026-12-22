@@ -24,7 +24,7 @@ glabel scePadInfoPressMode
     /* 43327C 005330FC 1000438C */  lw         $v1, 0x10($v0)
     /* 433280 00533100 07006010 */  beqz       $v1, .L00533120
     /* 433284 00533104 2D100000 */   daddu     $v0, $zero, $zero
-    /* 433288 00533108 DACB140C */  jal        func_00532F68
+    /* 433288 00533108 DACB140C */  jal        scePadGetButtonMask
     /* 43328C 0053310C 2D20C000 */   daddu     $a0, $a2, $zero
     /* 433290 00533110 0300033C */  lui        $v1, (0x3FFFF >> 16)
     /* 433294 00533114 FFFF6334 */  ori        $v1, $v1, (0x3FFFF & 0xFFFF)

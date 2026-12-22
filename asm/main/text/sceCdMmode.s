@@ -34,10 +34,10 @@ glabel sceCdMmode
     /* 41DF40 0051DDC0 6300023C */  lui        $v0, %hi(D_00628980)
     /* 41DF44 0051DDC4 2C93888C */  lw         $t0, %lo(D_0062932C)($a0)
     /* 41DF48 0051DDC8 80895024 */  addiu      $s0, $v0, %lo(D_00628980)
-    /* 41DF4C 0051DDCC 6300043C */  lui        $a0, %hi(D_00629300)
+    /* 41DF4C 0051DDCC 6300043C */  lui        $a0, %hi(_sceCd_cd_scmd)
     /* 41DF50 0051DDD0 3093CA8C */  lw         $t2, %lo(D_00629330)($a2)
     /* 41DF54 0051DDD4 2893658C */  lw         $a1, %lo(D_00629328)($v1)
-    /* 41DF58 0051DDD8 00938424 */  addiu      $a0, $a0, %lo(D_00629300)
+    /* 41DF58 0051DDD8 00938424 */  addiu      $a0, $a0, %lo(_sceCd_cd_scmd)
     /* 41DF5C 0051DDDC 2D384002 */  daddu      $a3, $s2, $zero
     /* 41DF60 0051DDE0 0000A0AF */  sw         $zero, 0x0($sp)
     /* 41DF64 0051DDE4 2D300000 */  daddu      $a2, $zero, $zero
@@ -45,16 +45,16 @@ glabel sceCdMmode
     /* 41DF6C 0051DDEC FAFD140C */  jal        sceSifCallRpc
     /* 41DF70 0051DDF0 2D580000 */   daddu     $t3, $zero, $zero
     /* 41DF74 0051DDF4 06004104 */  bgez       $v0, .L0051DE10
-    /* 41DF78 0051DDF8 6200033C */   lui       $v1, %hi(D_006277AC)
-    /* 41DF7C 0051DDFC 6200023C */  lui        $v0, %hi(D_006277AC)
+    /* 41DF78 0051DDF8 6200033C */   lui       $v1, %hi(_sceCd_scmd_semid)
+    /* 41DF7C 0051DDFC 6200023C */  lui        $v0, %hi(_sceCd_scmd_semid)
     /* 41DF80 0051DE00 30EE140C */  jal        SignalSema
-    /* 41DF84 0051DE04 AC77448C */   lw        $a0, %lo(D_006277AC)($v0)
+    /* 41DF84 0051DE04 AC77448C */   lw        $a0, %lo(_sceCd_scmd_semid)($v0)
     /* 41DF88 0051DE08 07000010 */  b          .L0051DE28
     /* 41DF8C 0051DE0C 2D100000 */   daddu     $v0, $zero, $zero
   .L0051DE10:
     /* 41DF90 0051DE10 0020023C */  lui        $v0, (0x20000000 >> 16)
     /* 41DF94 0051DE14 25100202 */  or         $v0, $s0, $v0
-    /* 41DF98 0051DE18 AC77648C */  lw         $a0, %lo(D_006277AC)($v1)
+    /* 41DF98 0051DE18 AC77648C */  lw         $a0, %lo(_sceCd_scmd_semid)($v1)
     /* 41DF9C 0051DE1C 30EE140C */  jal        SignalSema
     /* 41DFA0 0051DE20 0000508C */   lw        $s0, (0x20000000 & 0xFFFF)($v0)
     /* 41DFA4 0051DE24 2D100002 */  daddu      $v0, $s0, $zero

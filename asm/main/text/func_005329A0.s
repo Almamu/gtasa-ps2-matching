@@ -27,7 +27,7 @@ glabel scePadInfoAct
     /* 432B58 005329D8 1000438C */  lw         $v1, 0x10($v0)
     /* 432B5C 005329DC 32006010 */  beqz       $v1, .L00532AA8
     /* 432B60 005329E0 2D80E000 */   daddu     $s0, $a3, $zero
-    /* 432B64 005329E4 82C9140C */  jal        func_00532608
+    /* 432B64 005329E4 82C9140C */  jal        scePadGetDmaStr
     /* 432B68 005329E8 2D200001 */   daddu     $a0, $t0, $zero
     /* 432B6C 005329EC 2D204000 */  daddu      $a0, $v0, $zero
     /* 432B70 005329F0 72008590 */  lbu        $a1, 0x72($a0)

@@ -12,9 +12,9 @@ nonmatching sceCdDiskReady_old, 0x218
 glabel sceCdDiskReady_old
     /* 41D6F0 0051D570 60FFBD27 */  addiu      $sp, $sp, -0xA0
     /* 41D6F4 0051D574 7000B6FF */  sd         $s6, 0x70($sp)
-    /* 41D6F8 0051D578 6200163C */  lui        $s6, %hi(D_00627790)
+    /* 41D6F8 0051D578 6200163C */  lui        $s6, %hi(SCE_CD_debug)
     /* 41D6FC 0051D57C 3000B2FF */  sd         $s2, 0x30($sp)
-    /* 41D700 0051D580 9077C28E */  lw         $v0, %lo(D_00627790)($s6)
+    /* 41D700 0051D580 9077C28E */  lw         $v0, %lo(SCE_CD_debug)($s6)
     /* 41D704 0051D584 2D908000 */  daddu      $s2, $a0, $zero
     /* 41D708 0051D588 9000BFFF */  sd         $ra, 0x90($sp)
     /* 41D70C 0051D58C 8000B7FF */  sd         $s7, 0x80($sp)
@@ -38,11 +38,11 @@ glabel sceCdDiskReady_old
     /* 41D750 0051D5D0 00000000 */   nop
   .L0051D5D4:
     /* 41D754 0051D5D4 E271140C */  jal        cmd_sem_init
-    /* 41D758 0051D5D8 6200133C */   lui       $s3, %hi(D_006277AC)
-    /* 41D75C 0051D5DC AC77648E */  lw         $a0, %lo(D_006277AC)($s3)
-    /* 41D760 0051D5E0 3CEE140C */  jal        func_0053B8F0
+    /* 41D758 0051D5D8 6200133C */   lui       $s3, %hi(_sceCd_scmd_semid)
+    /* 41D75C 0051D5DC AC77648E */  lw         $a0, %lo(_sceCd_scmd_semid)($s3)
+    /* 41D760 0051D5E0 3CEE140C */  jal        PollSema
     /* 41D764 0051D5E4 00000000 */   nop
-    /* 41D768 0051D5E8 AC77638E */  lw         $v1, %lo(D_006277AC)($s3)
+    /* 41D768 0051D5E8 AC77638E */  lw         $v1, %lo(_sceCd_scmd_semid)($s3)
     /* 41D76C 0051D5EC 5B006214 */  bne        $v1, $v0, .L0051D75C
     /* 41D770 0051D5F0 06000224 */   addiu     $v0, $zero, 0x6
     /* 41D774 0051D5F4 0474140C */  jal        sceCdSyncS
@@ -50,8 +50,8 @@ glabel sceCdDiskReady_old
     /* 41D77C 0051D5FC 45004014 */  bnez       $v0, .L0051D714
     /* 41D780 0051D600 2D200000 */   daddu     $a0, $zero, $zero
     /* 41D784 0051D604 98FB140C */  jal        sceSifInitRpc
-    /* 41D788 0051D608 6200113C */   lui       $s1, %hi(D_006277D0)
-    /* 41D78C 0051D60C D077228E */  lw         $v0, %lo(D_006277D0)($s1)
+    /* 41D788 0051D608 6200113C */   lui       $s1, %hi(_scmd_dr_bind)
+    /* 41D78C 0051D60C D077228E */  lw         $v0, %lo(_scmd_dr_bind)($s1)
     /* 41D790 0051D610 2C004104 */  bgez       $v0, .L0051D6C4
     /* 41D794 0051D614 8700153C */   lui       $s5, %hi(D_0086AB90)
     /* 41D798 0051D618 8700143C */  lui        $s4, %hi(D_0086ABD0)
@@ -79,7 +79,7 @@ glabel sceCdDiskReady_old
     /* 41D7E0 0051D660 2D300000 */   daddu     $a2, $zero, $zero
     /* 41D7E4 0051D664 13004304 */  bgezl      $v0, .L0051D6B4
     /* 41D7E8 0051D668 2400028E */   lw        $v0, 0x24($s0)
-    /* 41D7EC 0051D66C 9077C28E */  lw         $v0, %lo(D_00627790)($s6)
+    /* 41D7EC 0051D66C 9077C28E */  lw         $v0, %lo(SCE_CD_debug)($s6)
     /* 41D7F0 0051D670 05004018 */  blez       $v0, .L0051D688
     /* 41D7F4 0051D674 1000023C */   lui       $v0, %hi(D_FFFFF)
     /* 41D7F8 0051D678 6500043C */  lui        $a0, %hi(D_00652680)
@@ -103,7 +103,7 @@ glabel sceCdDiskReady_old
     /* 41D834 0051D6B4 DCFF4010 */  beqz       $v0, .L0051D628
     /* 41D838 0051D6B8 1000023C */   lui       $v0, %hi(D_FFFFF)
     /* 41D83C 0051D6BC 03000010 */  b          .L0051D6CC
-    /* 41D840 0051D6C0 D07720AE */   sw        $zero, %lo(D_006277D0)($s1)
+    /* 41D840 0051D6C0 D07720AE */   sw        $zero, %lo(_scmd_dr_bind)($s1)
   .L0051D6C4:
     /* 41D844 0051D6C4 8700143C */  lui        $s4, %hi(D_0086ABD0)
     /* 41D848 0051D6C8 6300173C */  lui        $s7, %hi(D_00628980)
@@ -125,9 +125,9 @@ glabel sceCdDiskReady_old
     /* 41D884 0051D704 FAFD140C */  jal        sceSifCallRpc
     /* 41D888 0051D708 2D580000 */   daddu     $t3, $zero, $zero
     /* 41D88C 0051D70C 09004304 */  bgezl      $v0, .L0051D734
-    /* 41D890 0051D710 9077C28E */   lw        $v0, %lo(D_00627790)($s6)
+    /* 41D890 0051D710 9077C28E */   lw        $v0, %lo(SCE_CD_debug)($s6)
   .L0051D714:
-    /* 41D894 0051D714 AC77648E */  lw         $a0, %lo(D_006277AC)($s3)
+    /* 41D894 0051D714 AC77648E */  lw         $a0, %lo(_sceCd_scmd_semid)($s3)
     /* 41D898 0051D718 30EE140C */  jal        SignalSema
     /* 41D89C 0051D71C 00000000 */   nop
     /* 41D8A0 0051D720 0800443A */  xori       $a0, $s2, 0x8
@@ -142,7 +142,7 @@ glabel sceCdDiskReady_old
     /* 41D8C0 0051D740 A0268424 */   addiu     $a0, $a0, %lo(D_006526A0)
   .L0051D744:
     /* 41D8C4 0051D744 0020023C */  lui        $v0, (0x20000000 >> 16)
-    /* 41D8C8 0051D748 AC77648E */  lw         $a0, %lo(D_006277AC)($s3)
+    /* 41D8C8 0051D748 AC77648E */  lw         $a0, %lo(_sceCd_scmd_semid)($s3)
     /* 41D8CC 0051D74C 25102202 */  or         $v0, $s1, $v0
     /* 41D8D0 0051D750 30EE140C */  jal        SignalSema
     /* 41D8D4 0051D754 0000508C */   lw        $s0, (0x20000000 & 0xFFFF)($v0)

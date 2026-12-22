@@ -24,7 +24,7 @@ glabel DisableDmac
     /* 43C5F8 0053C478 5816150C */  jal        DIntr
     /* 43C5FC 0053C47C 00000000 */   nop
   .L0053C480:
-    /* 43C600 0053C480 84ED140C */  jal        func_0053B610
+    /* 43C600 0053C480 84ED140C */  jal        _DisableDmac
     /* 43C604 0053C484 2D202002 */   daddu     $a0, $s1, $zero
     /* 43C608 0053C488 2D884000 */  daddu      $s1, $v0, $zero
     /* 43C60C 0053C48C 0F000000 */  sync

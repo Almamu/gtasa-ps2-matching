@@ -19,7 +19,7 @@ glabel sceScfGetDateNotation
     /* 433910 00533790 0F000010 */  b          .L005337D0
     /* 433914 00533794 D3944290 */   lbu       $v0, %lo(D_006294D3)($v0)
   .L00533798:
-    /* 433918 00533798 54EE140C */  jal        func_0053B950
+    /* 433918 00533798 54EE140C */  jal        GetOsdConfigParam
     /* 43391C 0053379C 2D20A003 */   daddu     $a0, $sp, $zero
     /* 433920 005337A0 0000A28F */  lw         $v0, 0x0($sp)
     /* 433924 005337A4 42130200 */  srl        $v0, $v0, 13
@@ -30,7 +30,7 @@ glabel sceScfGetDateNotation
     /* 433938 005337B8 2D100000 */   daddu     $v0, $zero, $zero
   .L005337BC:
     /* 43393C 005337BC 01000524 */  addiu      $a1, $zero, 0x1
-    /* 433940 005337C0 ECEE140C */  jal        func_0053BBB0
+    /* 433940 005337C0 ECEE140C */  jal        GetOsdConfigParam2
     /* 433944 005337C4 01000624 */   addiu     $a2, $zero, 0x1
     /* 433948 005337C8 0400A393 */  lbu        $v1, 0x4($sp)
     /* 43394C 005337CC 82110300 */  srl        $v0, $v1, 6

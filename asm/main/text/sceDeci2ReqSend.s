@@ -17,7 +17,7 @@ glabel sceDeci2ReqSend
     /* 43CD80 0053CC00 0400A5AF */  sw         $a1, 0x4($sp)
     /* 43CD84 0053CC04 03000424 */  addiu      $a0, $zero, 0x3
     /* 43CD88 0053CC08 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 43CD8C 0053CC0C 34EF140C */  jal        func_0053BCD0
+    /* 43CD8C 0053CC0C 34EF140C */  jal        Deci2Call
     /* 43CD90 0053CC10 2D28A003 */   daddu     $a1, $sp, $zero
     /* 43CD94 0053CC14 1000BFDF */  ld         $ra, 0x10($sp)
     /* 43CD98 0053CC18 0800E003 */  jr         $ra

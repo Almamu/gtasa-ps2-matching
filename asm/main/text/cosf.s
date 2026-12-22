@@ -24,7 +24,7 @@ glabel cosf
     /* 43B0E4 0053AF64 06006014 */  bnez       $v1, .L0053AF80
     /* 43B0E8 0053AF68 00000000 */   nop
     /* 43B0EC 0053AF6C 00688044 */  mtc1       $zero, $f13
-    /* 43B0F0 0053AF70 86E4140C */  jal        func_00539218
+    /* 43B0F0 0053AF70 86E4140C */  jal        __kernel_cosf
     /* 43B0F4 0053AF74 00000000 */   nop
     /* 43B0F8 0053AF78 22000010 */  b          .L0053B004
     /* 43B0FC 0053AF7C 2000BFDF */   ld        $ra, 0x20($sp)
@@ -47,7 +47,7 @@ glabel cosf
     /* 43B138 0053AFB8 0F000010 */  b          .L0053AFF8
     /* 43B13C 0053AFBC 01000424 */   addiu     $a0, $zero, 0x1
   .L0053AFC0:
-    /* 43B140 0053AFC0 86E4140C */  jal        func_00539218
+    /* 43B140 0053AFC0 86E4140C */  jal        __kernel_cosf
     /* 43B144 0053AFC4 0400ADC7 */   lwc1      $f13, 0x4($sp)
     /* 43B148 0053AFC8 0E000010 */  b          .L0053B004
     /* 43B14C 0053AFCC 2000BFDF */   ld        $ra, 0x20($sp)
@@ -59,7 +59,7 @@ glabel cosf
     /* 43B160 0053AFE0 07000010 */  b          .L0053B000
     /* 43B164 0053AFE4 07000046 */   neg.s     $f0, $f0
   .L0053AFE8:
-    /* 43B168 0053AFE8 86E4140C */  jal        func_00539218
+    /* 43B168 0053AFE8 86E4140C */  jal        __kernel_cosf
     /* 43B16C 0053AFEC 0400ADC7 */   lwc1      $f13, 0x4($sp)
     /* 43B170 0053AFF0 03000010 */  b          .L0053B000
     /* 43B174 0053AFF4 07000046 */   neg.s     $f0, $f0

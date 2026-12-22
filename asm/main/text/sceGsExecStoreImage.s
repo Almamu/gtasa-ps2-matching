@@ -167,9 +167,9 @@ glabel sceGsExecStoreImage
     /* 44962C 005494AC FAFF4014 */  bnez       $v0, .L00549498
     /* 449630 005494B0 2D100002 */   daddu     $v0, $s0, $zero
   .L005494B4:
-    /* 449634 005494B4 F0EE140C */  jal        func_0053BBC0
+    /* 449634 005494B4 F0EE140C */  jal        GsGetIMR
     /* 449638 005494B8 00000000 */   nop
-    /* 44963C 005494BC F8EE140C */  jal        func_0053BBE0
+    /* 44963C 005494BC F8EE140C */  jal        GsPutIMR
     /* 449640 005494C0 00024434 */   ori       $a0, $v0, 0x200
     /* 449644 005494C4 2D584000 */  daddu      $t3, $v0, $zero
     /* 449648 005494C8 02000424 */  addiu      $a0, $zero, 0x2
@@ -445,7 +445,7 @@ glabel sceGsExecStoreImage
     /* 449A14 00549894 40106334 */  ori        $v1, $v1, (0x12001040 & 0xFFFF)
     /* 449A18 00549898 000040AC */  sw         $zero, 0x0($v0)
     /* 449A1C 0054989C 2D206001 */  daddu      $a0, $t3, $zero
-    /* 449A20 005498A0 F8EE140C */  jal        func_0053BBE0
+    /* 449A20 005498A0 F8EE140C */  jal        GsPutIMR
     /* 449A24 005498A4 000060FC */   sd        $zero, 0x0($v1)
     /* 449A28 005498A8 6300033C */  lui        $v1, %hi(D_0062AC40)
     /* 449A2C 005498AC 0012023C */  lui        $v0, (0x12001000 >> 16)

@@ -33,7 +33,7 @@ glabel sceMcSetFileInfo
     /* 435168 00534FE8 9CFF0224 */   addiu     $v0, $zero, -0x64
   .L00534FEC:
     /* 43516C 00534FEC 6300153C */  lui        $s5, %hi(D_006294FC)
-    /* 435170 00534FF0 3CEE140C */  jal        func_0053B8F0
+    /* 435170 00534FF0 3CEE140C */  jal        PollSema
     /* 435174 00534FF4 FC94A48E */   lw        $a0, %lo(D_006294FC)($s5)
     /* 435178 00534FF8 4F004004 */  bltz       $v0, .L00535138
     /* 43517C 00534FFC 38FF0224 */   addiu     $v0, $zero, -0xC8

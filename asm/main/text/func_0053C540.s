@@ -12,7 +12,7 @@ nonmatching func_0053C540, 0x20
 glabel func_0053C540
     /* 43C6C0 0053C540 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 43C6C4 0053C544 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 43C6C8 0053C548 94ED140C */  jal        func_0053B650
+    /* 43C6C8 0053C548 94ED140C */  jal        _iDisableIntc
     /* 43C6CC 0053C54C 00000000 */   nop
     /* 43C6D0 0053C550 0F000000 */  sync
     /* 43C6D4 0053C554 0000BFDF */  ld         $ra, 0x0($sp)

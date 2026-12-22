@@ -15,7 +15,7 @@ RwInt32 _rwFrameFreeListBlockSize = 50;
 RwInt32 _rwFrameFreeListPreallocBlocks = 1;
 /* (0x8290B0) */
 RwFreeList frameFreeList;
-extern void rwFrameInternalInit(RwFrame *frame);
+extern void _rwFrameInit(RwFrame *frame);
 extern RwFrame *rwFrameCloneRecurse(RwFrame *frame, RwFrame *root);
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID);
 extern RwBool _rwPluginRegistrySetStaticPluginsSize(RwPluginRegistry *registry, RwInt32 size);
@@ -105,14 +105,14 @@ RwFrame *RwFrameCreate(void)
         return NULL;
     }
 
-    rwFrameInternalInit(frame);
+    _rwFrameInit(frame);
 
     return frame;
 }
 
 RwBool RwFrameInit(RwFrame *frame)
 {
-    rwFrameInternalInit(frame);
+    _rwFrameInit(frame);
     rwObjectSetPrivateFlags(frame, rwObjectGetPrivateFlags(frame) | rwFRAMEPRIVATESTATIC);
 
     return TRUE;
@@ -539,9 +539,9 @@ RwFrame *RwFrameSetIdentity(RwFrame *frame)
     return frame;
 }
 
-/* RenderWare's frame initialiser (rwFrameInternalInit, name invented): defined after its callers, which call it
+/* RenderWare's frame initialiser (_rwFrameInit: GTA III's name, and the PC source's): defined after its callers, which call it
  * rather than inline it (RwFrameCreate, RwFrameInit). */
-void rwFrameInternalInit(RwFrame *frame)
+void _rwFrameInit(RwFrame *frame)
 {
     rwObjectInitialize(frame, rwFRAME, 0);
     rwLinkListInitialize(&frame->objectList);

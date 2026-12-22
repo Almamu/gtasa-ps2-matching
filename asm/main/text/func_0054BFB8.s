@@ -19,7 +19,7 @@ glabel func_0054BFB8
     /* 44C150 0054BFD0 3800228E */  lw         $v0, 0x38($s1)
     /* 44C154 0054BFD4 03004014 */  bnez       $v0, .L0054BFE4
     /* 44C158 0054BFD8 D8013026 */   addiu     $s0, $s1, 0x1D8
-    /* 44C15C 0054BFDC 3C30150C */  jal        func_0054C0F0
+    /* 44C15C 0054BFDC 3C30150C */  jal        __sinit
     /* 44C160 0054BFE0 00000000 */   nop
   .L0054BFE4:
     /* 44C164 0054BFE4 0C001224 */  addiu      $s2, $zero, 0xC

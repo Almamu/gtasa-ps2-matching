@@ -22,7 +22,7 @@ glabel sceDeci2Open
     /* 43CD24 0053CBA4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 43CD28 0053CBA8 01000424 */  addiu      $a0, $zero, 0x1
     /* 43CD2C 0053CBAC 0800A6AF */  sw         $a2, 0x8($sp)
-    /* 43CD30 0053CBB0 34EF140C */  jal        func_0053BCD0
+    /* 43CD30 0053CBB0 34EF140C */  jal        Deci2Call
     /* 43CD34 0053CBB4 0C00A2AF */   sw        $v0, 0xC($sp)
     /* 43CD38 0053CBB8 1000BFDF */  ld         $ra, 0x10($sp)
     /* 43CD3C 0053CBBC 0800E003 */  jr         $ra

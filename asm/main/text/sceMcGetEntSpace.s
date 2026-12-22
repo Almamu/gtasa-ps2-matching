@@ -28,7 +28,7 @@ glabel sceMcGetEntSpace
     /* 435554 005353D4 9CFF0224 */   addiu     $v0, $zero, -0x64
   .L005353D8:
     /* 435558 005353D8 6300113C */  lui        $s1, %hi(D_006294FC)
-    /* 43555C 005353DC 3CEE140C */  jal        func_0053B8F0
+    /* 43555C 005353DC 3CEE140C */  jal        PollSema
     /* 435560 005353E0 FC94248E */   lw        $a0, %lo(D_006294FC)($s1)
     /* 435564 005353E4 27004004 */  bltz       $v0, .L00535484
     /* 435568 005353E8 38FF0224 */   addiu     $v0, $zero, -0xC8

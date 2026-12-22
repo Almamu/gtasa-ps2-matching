@@ -31,7 +31,7 @@ glabel sceGsSetDefDBuff
     /* 4488E8 00548768 6000B3FF */  sd         $s3, 0x60($sp)
     /* 4488EC 0054876C 008C0600 */  sll        $s1, $a2, 16
     /* 4488F0 00548770 C000BFFF */  sd         $ra, 0xC0($sp)
-    /* 4488F4 00548774 481F150C */  jal        func_00547D20
+    /* 4488F4 00548774 481F150C */  jal        sceGsGetGParam
     /* 4488F8 00548778 00F40700 */   sll       $fp, $a3, 16
     /* 4488FC 0054877C 039C1100 */  sra        $s3, $s1, 16
     /* 448900 00548780 03A41E00 */  sra        $s4, $fp, 16

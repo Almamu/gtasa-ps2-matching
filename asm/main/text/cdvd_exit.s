@@ -10,34 +10,34 @@
 nonmatching cdvd_exit, 0xA0
 
 glabel cdvd_exit
-    /* 41C9F0 0051C870 6200023C */  lui        $v0, %hi(D_00627794)
+    /* 41C9F0 0051C870 6200023C */  lui        $v0, %hi(cb_thid)
     /* 41C9F4 0051C874 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 41C9F8 0051C878 9477438C */  lw         $v1, %lo(D_00627794)($v0)
+    /* 41C9F8 0051C878 9477438C */  lw         $v1, %lo(cb_thid)($v0)
     /* 41C9FC 0051C87C 1000BFFF */  sd         $ra, 0x10($sp)
     /* 41CA00 0051C880 09006010 */  beqz       $v1, .L0051C8A8
     /* 41CA04 0051C884 0000B0FF */   sd        $s0, 0x0($sp)
-    /* 41CA08 0051C888 6200033C */  lui        $v1, %hi(D_006277E0)
+    /* 41CA08 0051C888 6200033C */  lui        $v1, %hi(sceCdCbfunc_num)
     /* 41CA0C 0051C88C FFFF0224 */  addiu      $v0, $zero, -0x1
-    /* 41CA10 0051C890 E07762AC */  sw         $v0, %lo(D_006277E0)($v1)
-    /* 41CA14 0051C894 6200103C */  lui        $s0, %hi(D_006277A0)
+    /* 41CA10 0051C890 E07762AC */  sw         $v0, %lo(sceCdCbfunc_num)($v1)
+    /* 41CA14 0051C894 6200103C */  lui        $s0, %hi(cb_semid)
     /* 41CA18 0051C898 30EE140C */  jal        SignalSema
-    /* 41CA1C 0051C89C A077048E */   lw        $a0, %lo(D_006277A0)($s0)
+    /* 41CA1C 0051C89C A077048E */   lw        $a0, %lo(cb_semid)($s0)
     /* 41CA20 0051C8A0 03000010 */  b          .L0051C8B0
-    /* 41CA24 0051C8A4 6200023C */   lui       $v0, %hi(D_006277A8)
+    /* 41CA24 0051C8A4 6200023C */   lui       $v0, %hi(_sceCd_ncmd_semid)
   .L0051C8A8:
-    /* 41CA28 0051C8A8 6200103C */  lui        $s0, %hi(D_006277A0)
-    /* 41CA2C 0051C8AC 6200023C */  lui        $v0, %hi(D_006277A8)
+    /* 41CA28 0051C8A8 6200103C */  lui        $s0, %hi(cb_semid)
+    /* 41CA2C 0051C8AC 6200023C */  lui        $v0, %hi(_sceCd_ncmd_semid)
   .L0051C8B0:
     /* 41CA30 0051C8B0 2CEE140C */  jal        DeleteSema
-    /* 41CA34 0051C8B4 A877448C */   lw        $a0, %lo(D_006277A8)($v0)
-    /* 41CA38 0051C8B8 6200033C */  lui        $v1, %hi(D_006277AC)
+    /* 41CA34 0051C8B4 A877448C */   lw        $a0, %lo(_sceCd_ncmd_semid)($v0)
+    /* 41CA38 0051C8B8 6200033C */  lui        $v1, %hi(_sceCd_scmd_semid)
     /* 41CA3C 0051C8BC 2CEE140C */  jal        DeleteSema
-    /* 41CA40 0051C8C0 AC77648C */   lw        $a0, %lo(D_006277AC)($v1)
+    /* 41CA40 0051C8C0 AC77648C */   lw        $a0, %lo(_sceCd_scmd_semid)($v1)
     /* 41CA44 0051C8C4 6200033C */  lui        $v1, %hi(D_006277B0)
     /* 41CA48 0051C8C8 2CEE140C */  jal        DeleteSema
     /* 41CA4C 0051C8CC B077648C */   lw        $a0, %lo(D_006277B0)($v1)
     /* 41CA50 0051C8D0 2CEE140C */  jal        DeleteSema
-    /* 41CA54 0051C8D4 A077048E */   lw        $a0, %lo(D_006277A0)($s0)
+    /* 41CA54 0051C8D4 A077048E */   lw        $a0, %lo(cb_semid)($s0)
     /* 41CA58 0051C8D8 5816150C */  jal        DIntr
     /* 41CA5C 0051C8DC 00000000 */   nop
     /* 41CA60 0051C8E0 0080043C */  lui        $a0, (0x80000012 >> 16)

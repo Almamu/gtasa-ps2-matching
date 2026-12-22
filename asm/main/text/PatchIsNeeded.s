@@ -13,7 +13,7 @@ glabel PatchIsNeeded
     /* 445E58 00545CD8 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 445E5C 00545CDC 1000B0FF */  sd         $s0, 0x10($sp)
     /* 445E60 00545CE0 2000BFFF */  sd         $ra, 0x20($sp)
-    /* 445E64 00545CE4 54EE140C */  jal        func_0053B950
+    /* 445E64 00545CE4 54EE140C */  jal        GetOsdConfigParam
     /* 445E68 00545CE8 2D20A003 */   daddu     $a0, $sp, $zero
     /* 445E6C 00545CEC 0000A38F */  lw         $v1, 0x0($sp)
     /* 445E70 00545CF0 FFFF023C */  lui        $v0, (0xFFFF1FFF >> 16)
@@ -22,11 +22,11 @@ glabel PatchIsNeeded
     /* 445E7C 00545CFC 24186200 */  and        $v1, $v1, $v0
     /* 445E80 00545D00 2D200002 */  daddu      $a0, $s0, $zero
     /* 445E84 00545D04 00206334 */  ori        $v1, $v1, 0x2000
-    /* 445E88 00545D08 50EE140C */  jal        func_0053B940
+    /* 445E88 00545D08 50EE140C */  jal        SetOsdConfigParam
     /* 445E8C 00545D0C 0400A3AF */   sw        $v1, 0x4($sp)
-    /* 445E90 00545D10 54EE140C */  jal        func_0053B950
+    /* 445E90 00545D10 54EE140C */  jal        GetOsdConfigParam
     /* 445E94 00545D14 2D200002 */   daddu     $a0, $s0, $zero
-    /* 445E98 00545D18 50EE140C */  jal        func_0053B940
+    /* 445E98 00545D18 50EE140C */  jal        SetOsdConfigParam
     /* 445E9C 00545D1C 2D20A003 */   daddu     $a0, $sp, $zero
     /* 445EA0 00545D20 0400A28F */  lw         $v0, 0x4($sp)
     /* 445EA4 00545D24 2000BFDF */  ld         $ra, 0x20($sp)

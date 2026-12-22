@@ -19,7 +19,7 @@ glabel sceScfGetTimeZone
     /* 4338C0 00533740 09000010 */  b          .L00533768
     /* 4338C4 00533744 D0944284 */   lh        $v0, %lo(D_006294D0)($v0)
   .L00533748:
-    /* 4338C8 00533748 54EE140C */  jal        func_0053B950
+    /* 4338C8 00533748 54EE140C */  jal        GetOsdConfigParam
     /* 4338CC 0053374C 2D20A003 */   daddu     $a0, $sp, $zero
     /* 4338D0 00533750 0000A28F */  lw         $v0, 0x0($sp)
     /* 4338D4 00533754 1C020424 */  addiu      $a0, $zero, 0x21C

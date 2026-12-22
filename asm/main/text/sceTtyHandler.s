@@ -36,7 +36,7 @@ glabel sceTtyHandler
     /* 43D038 0053CEB8 4101422C */  sltiu      $v0, $v0, 0x141
     /* 43D03C 0053CEBC 03004014 */  bnez       $v0, .L0053CECC
     /* 43D040 0053CEC0 6500043C */   lui       $a0, %hi(D_00654088)
-    /* 43D044 0053CEC4 82F9140C */  jal        func_0053E608
+    /* 43D044 0053CEC4 82F9140C */  jal        kprintf
     /* 43D048 0053CEC8 88408424 */   addiu     $a0, $a0, %lo(D_00654088)
   .L0053CECC:
     /* 43D04C 0053CECC 0800228E */  lw         $v0, 0x8($s1)
@@ -49,7 +49,7 @@ glabel sceTtyHandler
     /* 43D068 0053CEE8 04000106 */  bgez       $s0, .L0053CEFC
     /* 43D06C 0053CEEC 00000000 */   nop
     /* 43D070 0053CEF0 6500043C */  lui        $a0, %hi(D_006540B0)
-    /* 43D074 0053CEF4 82F9140C */  jal        func_0053E608
+    /* 43D074 0053CEF4 82F9140C */  jal        kprintf
     /* 43D078 0053CEF8 B0408424 */   addiu     $a0, $a0, %lo(D_006540B0)
   .L0053CEFC:
     /* 43D07C 0053CEFC 0800228E */  lw         $v0, 0x8($s1)
@@ -94,7 +94,7 @@ glabel sceTtyHandler
     /* 43D104 0053CF84 0600A304 */  bgezl      $a1, .L0053CFA0
     /* 43D108 0053CF88 1000228E */   lw        $v0, 0x10($s1)
     /* 43D10C 0053CF8C 6500043C */  lui        $a0, %hi(D_006540C8)
-    /* 43D110 0053CF90 82F9140C */  jal        func_0053E608
+    /* 43D110 0053CF90 82F9140C */  jal        kprintf
     /* 43D114 0053CF94 C8408424 */   addiu     $a0, $a0, %lo(D_006540C8)
     /* 43D118 0053CF98 0F000010 */  b          .L0053CFD8
     /* 43D11C 0053CF9C 00000000 */   nop
@@ -112,7 +112,7 @@ glabel sceTtyHandler
     /* 43D144 0053CFC4 00000000 */   nop
     /* 43D148 0053CFC8 6500043C */  lui        $a0, %hi(D_006540E0)
     /* 43D14C 0053CFCC 0400258E */  lw         $a1, 0x4($s1)
-    /* 43D150 0053CFD0 82F9140C */  jal        func_0053E608
+    /* 43D150 0053CFD0 82F9140C */  jal        kprintf
     /* 43D154 0053CFD4 E0408424 */   addiu     $a0, $a0, %lo(D_006540E0)
   .L0053CFD8:
     /* 43D158 0053CFD8 0C0020AE */  sw         $zero, 0xC($s1)

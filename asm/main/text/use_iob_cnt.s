@@ -13,12 +13,12 @@ glabel use_iob_cnt
     /* 440108 0053FF88 D0FFBD27 */  addiu      $sp, $sp, -0x30
     /* 44010C 0053FF8C 1000B1FF */  sd         $s1, 0x10($sp)
     /* 440110 0053FF90 0000B0FF */  sd         $s0, 0x0($sp)
-    /* 440114 0053FF94 6300113C */  lui        $s1, %hi(D_006295D0)
+    /* 440114 0053FF94 6300113C */  lui        $s1, %hi(_fs_iob_semid)
     /* 440118 0053FF98 2000BFFF */  sd         $ra, 0x20($sp)
     /* 44011C 0053FF9C C6FF140C */  jal        _sceFsIobSemaMK
     /* 440120 0053FFA0 2D800000 */   daddu     $s0, $zero, $zero
     /* 440124 0053FFA4 38EE140C */  jal        WaitSema
-    /* 440128 0053FFA8 D095248E */   lw        $a0, %lo(D_006295D0)($s1)
+    /* 440128 0053FFA8 D095248E */   lw        $a0, %lo(_fs_iob_semid)($s1)
     /* 44012C 0053FFAC 8700033C */  lui        $v1, %hi(D_008714C0)
     /* 440130 0053FFB0 C0146524 */  addiu      $a1, $v1, %lo(D_008714C0)
     /* 440134 0053FFB4 0002A324 */  addiu      $v1, $a1, 0x200
@@ -36,7 +36,7 @@ glabel use_iob_cnt
     /* 440160 0053FFE0 00000000 */   nop
   .L0053FFE4:
     /* 440164 0053FFE4 30EE140C */  jal        SignalSema
-    /* 440168 0053FFE8 D095248E */   lw        $a0, %lo(D_006295D0)($s1)
+    /* 440168 0053FFE8 D095248E */   lw        $a0, %lo(_fs_iob_semid)($s1)
     /* 44016C 0053FFEC 2D100002 */  daddu      $v0, $s0, $zero
     /* 440170 0053FFF0 2000BFDF */  ld         $ra, 0x20($sp)
     /* 440174 0053FFF4 1000B1DF */  ld         $s1, 0x10($sp)

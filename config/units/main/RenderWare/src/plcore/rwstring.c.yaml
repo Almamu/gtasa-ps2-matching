@@ -2,7 +2,7 @@ src: src/RenderWare/src/plcore/rwstring.c
 compiler: ee-gcc2.95.3-136
 flags: -O3 -freduce-all-givs -funroll-loops
 matched:
-- IsAbsolutePath
+- _rwpathisabsolute
 - StrChr
 - StrRChr
 - _rwStringClose

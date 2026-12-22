@@ -14,7 +14,7 @@ glabel VSync2
     /* 43BF44 0053BDC4 1000BFFF */  sd         $ra, 0x10($sp)
     /* 43BF48 0053BDC8 2D20A003 */  daddu      $a0, $sp, $zero
     /* 43BF4C 0053BDCC 0000A0AF */  sw         $zero, 0x0($sp)
-    /* 43BF50 0053BDD0 04EF140C */  jal        func_0053BC10
+    /* 43BF50 0053BDD0 04EF140C */  jal        SetVSyncFlag
     /* 43BF54 0053BDD4 0800A537 */   ori       $a1, $sp, 0x8
     /* 43BF58 0053BDD8 5816150C */  jal        DIntr
     /* 43BF5C 0053BDDC 00000000 */   nop

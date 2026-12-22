@@ -24,7 +24,7 @@ glabel sceMcChangeThreadPriority
     /* 4340A4 00533F24 9CFF0224 */   addiu     $v0, $zero, -0x64
   .L00533F28:
     /* 4340A8 00533F28 6300123C */  lui        $s2, %hi(D_006294FC)
-    /* 4340AC 00533F2C 3CEE140C */  jal        func_0053B8F0
+    /* 4340AC 00533F2C 3CEE140C */  jal        PollSema
     /* 4340B0 00533F30 FC94448E */   lw        $a0, %lo(D_006294FC)($s2)
     /* 4340B4 00533F34 03004104 */  bgez       $v0, .L00533F44
     /* 4340B8 00533F38 8700073C */   lui       $a3, %hi(D_0086C240)

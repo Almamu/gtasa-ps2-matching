@@ -29,7 +29,7 @@ glabel sceGsSetDefDispEnv
     /* 448008 00547E88 8000BFFF */  sd         $ra, 0x80($sp)
     /* 44800C 00547E8C 03AC0800 */  sra        $s5, $t0, 16
     /* 448010 00547E90 03A40900 */  sra        $s4, $t1, 16
-    /* 448014 00547E94 481F150C */  jal        func_00547D20
+    /* 448014 00547E94 481F150C */  jal        sceGsGetGParam
     /* 448018 00547E98 2D988000 */   daddu     $s3, $a0, $zero
     /* 44801C 00547E9C 2D884000 */  daddu      $s1, $v0, $zero
     /* 448020 00547EA0 02002496 */  lhu        $a0, 0x2($s1)

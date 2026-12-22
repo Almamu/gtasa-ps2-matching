@@ -91,9 +91,9 @@ glabel __divdi3
   .L0052F5BC:
     /* 42F73C 0052F5BC 06188900 */  srlv       $v1, $t1, $a0
     /* 42F740 0052F5C0 20000524 */  addiu      $a1, $zero, 0x20
-    /* 42F744 0052F5C4 6500023C */  lui        $v0, %hi(D_00652DA0)
+    /* 42F744 0052F5C4 6500023C */  lui        $v0, %hi(__clz_tab_divdi3)
     /* 42F748 0052F5C8 21104300 */  addu       $v0, $v0, $v1
-    /* 42F74C 0052F5CC A02D4290 */  lbu        $v0, %lo(D_00652DA0)($v0)
+    /* 42F74C 0052F5CC A02D4290 */  lbu        $v0, %lo(__clz_tab_divdi3)($v0)
     /* 42F750 0052F5D0 21104400 */  addu       $v0, $v0, $a0
     /* 42F754 0052F5D4 2330A200 */  subu       $a2, $a1, $v0
     /* 42F758 0052F5D8 0600C010 */  beqz       $a2, .L0052F5F4
@@ -189,9 +189,9 @@ glabel __divdi3
   .L0052F714:
     /* 42F894 0052F714 06188900 */  srlv       $v1, $t1, $a0
     /* 42F898 0052F718 20000524 */  addiu      $a1, $zero, 0x20
-    /* 42F89C 0052F71C 6500023C */  lui        $v0, %hi(D_00652DA0)
+    /* 42F89C 0052F71C 6500023C */  lui        $v0, %hi(__clz_tab_divdi3)
     /* 42F8A0 0052F720 21104300 */  addu       $v0, $v0, $v1
-    /* 42F8A4 0052F724 A02D4290 */  lbu        $v0, %lo(D_00652DA0)($v0)
+    /* 42F8A4 0052F724 A02D4290 */  lbu        $v0, %lo(__clz_tab_divdi3)($v0)
     /* 42F8A8 0052F728 21104400 */  addu       $v0, $v0, $a0
     /* 42F8AC 0052F72C 2330A200 */  subu       $a2, $a1, $v0
     /* 42F8B0 0052F730 0700C014 */  bnez       $a2, .L0052F750
@@ -347,9 +347,9 @@ glabel __divdi3
   .L0052F944:
     /* 42FAC4 0052F944 06188800 */  srlv       $v1, $t0, $a0
     /* 42FAC8 0052F948 20000524 */  addiu      $a1, $zero, 0x20
-    /* 42FACC 0052F94C 6500023C */  lui        $v0, %hi(D_00652DA0)
+    /* 42FACC 0052F94C 6500023C */  lui        $v0, %hi(__clz_tab_divdi3)
     /* 42FAD0 0052F950 21104300 */  addu       $v0, $v0, $v1
-    /* 42FAD4 0052F954 A02D4290 */  lbu        $v0, %lo(D_00652DA0)($v0)
+    /* 42FAD4 0052F954 A02D4290 */  lbu        $v0, %lo(__clz_tab_divdi3)($v0)
     /* 42FAD8 0052F958 21104400 */  addu       $v0, $v0, $a0
     /* 42FADC 0052F95C 2330A200 */  subu       $a2, $a1, $v0
     /* 42FAE0 0052F960 0900C014 */  bnez       $a2, .L0052F988

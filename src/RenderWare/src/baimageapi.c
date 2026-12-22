@@ -416,7 +416,7 @@ struct _imageReadData
 };
 
 typedef RwChar *rwPathCallBack(RwChar *pathname, void *data);
-extern RwBool IsAbsolutePath(const RwChar *path);
+extern RwBool _rwpathisabsolute(const RwChar *path);
 
 RwChar *ImageAttempRead(RwChar *pathname, void *data);
 static RwChar *ImageDetermineExtender(RwChar *pathname, void *data);
@@ -643,7 +643,7 @@ const RwChar *ImagePathForAllFullNames(const RwChar *filename, RwInt32 extraByte
 
     pathElement = RWIMAGEGLOBAL(imagePath);
 
-    if (IsAbsolutePath(filename) || !pathElement || !pathElement[0])
+    if (_rwpathisabsolute(filename) || !pathElement || !pathElement[0])
     {
         pathsize = (RwInt32)rwstrlen(filename) + extraBytes;
 

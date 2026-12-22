@@ -27,7 +27,7 @@ glabel fclose
   .L0054BBB8:
     /* 44BD38 0054BBB8 04004054 */  bnel       $v0, $zero, .L0054BBCC
     /* 44BD3C 0054BBBC 0C000386 */   lh        $v1, 0xC($s0)
-    /* 44BD40 0054BBC0 3C30150C */  jal        func_0054C0F0
+    /* 44BD40 0054BBC0 3C30150C */  jal        __sinit
     /* 44BD44 0054BBC4 2D206000 */   daddu     $a0, $v1, $zero
     /* 44BD48 0054BBC8 0C000386 */  lh         $v1, 0xC($s0)
   .L0054BBCC:
@@ -55,7 +55,7 @@ glabel fclose
     /* 44BD98 0054BC18 05004050 */  beql       $v0, $zero, .L0054BC30
     /* 44BD9C 0054BC1C 3000058E */   lw        $a1, 0x30($s0)
     /* 44BDA0 0054BC20 5400048E */  lw         $a0, 0x54($s0)
-    /* 44BDA4 0054BC24 4231150C */  jal        func_0054C508
+    /* 44BDA4 0054BC24 4231150C */  jal        _free_r
     /* 44BDA8 0054BC28 1000058E */   lw        $a1, 0x10($s0)
     /* 44BDAC 0054BC2C 3000058E */  lw         $a1, 0x30($s0)
   .L0054BC30:
@@ -63,14 +63,14 @@ glabel fclose
     /* 44BDB4 0054BC34 40000226 */   addiu     $v0, $s0, 0x40
     /* 44BDB8 0054BC38 0400A250 */  beql       $a1, $v0, .L0054BC4C
     /* 44BDBC 0054BC3C 300000AE */   sw        $zero, 0x30($s0)
-    /* 44BDC0 0054BC40 4231150C */  jal        func_0054C508
+    /* 44BDC0 0054BC40 4231150C */  jal        _free_r
     /* 44BDC4 0054BC44 5400048E */   lw        $a0, 0x54($s0)
     /* 44BDC8 0054BC48 300000AE */  sw         $zero, 0x30($s0)
   .L0054BC4C:
     /* 44BDCC 0054BC4C 4400058E */  lw         $a1, 0x44($s0)
     /* 44BDD0 0054BC50 0500A050 */  beql       $a1, $zero, .L0054BC68
     /* 44BDD4 0054BC54 0C0000A6 */   sh        $zero, 0xC($s0)
-    /* 44BDD8 0054BC58 4231150C */  jal        func_0054C508
+    /* 44BDD8 0054BC58 4231150C */  jal        _free_r
     /* 44BDDC 0054BC5C 5400048E */   lw        $a0, 0x54($s0)
     /* 44BDE0 0054BC60 440000AE */  sw         $zero, 0x44($s0)
     /* 44BDE4 0054BC64 0C0000A6 */  sh         $zero, 0xC($s0)

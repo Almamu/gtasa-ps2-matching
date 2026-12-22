@@ -18,9 +18,9 @@ glabel sceSifExitCmd
     /* 43EB14 0053E994 05000424 */  addiu      $a0, $zero, 0x5
     /* 43EB18 0053E998 74ED140C */  jal        RemoveDmacHandler
     /* 43EB1C 0053E99C 14E5658C */   lw        $a1, %lo(D_0086E514)($v1)
-    /* 43EB20 0053E9A0 6300033C */  lui        $v1, %hi(D_00629530)
+    /* 43EB20 0053E9A0 6300033C */  lui        $v1, %hi(_cmd_init_check)
     /* 43EB24 0053E9A4 0000BFDF */  ld         $ra, 0x0($sp)
-    /* 43EB28 0053E9A8 309560AC */  sw         $zero, %lo(D_00629530)($v1)
+    /* 43EB28 0053E9A8 309560AC */  sw         $zero, %lo(_cmd_init_check)($v1)
     /* 43EB2C 0053E9AC 0800E003 */  jr         $ra
     /* 43EB30 0053E9B0 1000BD27 */   addiu     $sp, $sp, 0x10
 endlabel sceSifExitCmd

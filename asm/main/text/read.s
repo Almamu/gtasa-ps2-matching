@@ -18,15 +18,15 @@ glabel read
     /* 43C07C 0053BEFC 2D88A000 */  daddu      $s1, $a1, $zero
     /* 43C080 0053BF00 0F008014 */  bnez       $a0, .L0053BF40
     /* 43C084 0053BF04 0000B0FF */   sd        $s0, 0x0($sp)
-    /* 43C088 0053BF08 6300103C */  lui        $s0, %hi(D_00629518)
-    /* 43C08C 0053BF0C 1895028E */  lw         $v0, %lo(D_00629518)($s0)
+    /* 43C088 0053BF08 6300103C */  lui        $s0, %hi(ttyinit)
+    /* 43C08C 0053BF0C 1895028E */  lw         $v0, %lo(ttyinit)($s0)
     /* 43C090 0053BF10 07004014 */  bnez       $v0, .L0053BF30
     /* 43C094 0053BF14 2D202002 */   daddu     $a0, $s1, $zero
     /* 43C098 0053BF18 90F4140C */  jal        sceTtyInit
     /* 43C09C 0053BF1C 00000000 */   nop
     /* 43C0A0 0053BF20 07004010 */  beqz       $v0, .L0053BF40
     /* 43C0A4 0053BF24 01000224 */   addiu     $v0, $zero, 0x1
-    /* 43C0A8 0053BF28 189502AE */  sw         $v0, %lo(D_00629518)($s0)
+    /* 43C0A8 0053BF28 189502AE */  sw         $v0, %lo(ttyinit)($s0)
     /* 43C0AC 0053BF2C 2D202002 */  daddu      $a0, $s1, $zero
   .L0053BF30:
     /* 43C0B0 0053BF30 5CF4140C */  jal        sceTtyRead

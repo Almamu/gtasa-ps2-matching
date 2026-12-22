@@ -14,9 +14,9 @@ glabel sceSifExitRpc
     /* 43F184 0053F004 0000BFFF */  sd         $ra, 0x0($sp)
     /* 43F188 0053F008 60FA140C */  jal        sceSifExitCmd
     /* 43F18C 0053F00C 00000000 */   nop
-    /* 43F190 0053F010 6300023C */  lui        $v0, %hi(D_00629538)
+    /* 43F190 0053F010 6300023C */  lui        $v0, %hi(_sceSifInitCheck)
     /* 43F194 0053F014 0000BFDF */  ld         $ra, 0x0($sp)
-    /* 43F198 0053F018 389540AC */  sw         $zero, %lo(D_00629538)($v0)
+    /* 43F198 0053F018 389540AC */  sw         $zero, %lo(_sceSifInitCheck)($v0)
     /* 43F19C 0053F01C 0800E003 */  jr         $ra
     /* 43F1A0 0053F020 1000BD27 */   addiu     $sp, $sp, 0x10
 endlabel sceSifExitRpc

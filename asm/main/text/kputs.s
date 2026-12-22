@@ -14,7 +14,7 @@ glabel kputs
     /* 43CF14 0053CD94 0000A4AF */  sw         $a0, 0x0($sp)
     /* 43CF18 0053CD98 2D28A003 */  daddu      $a1, $sp, $zero
     /* 43CF1C 0053CD9C 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 43CF20 0053CDA0 34EF140C */  jal        func_0053BCD0
+    /* 43CF20 0053CDA0 34EF140C */  jal        Deci2Call
     /* 43CF24 0053CDA4 10000424 */   addiu     $a0, $zero, 0x10
     /* 43CF28 0053CDA8 1000BFDF */  ld         $ra, 0x10($sp)
     /* 43CF2C 0053CDAC 0800E003 */  jr         $ra

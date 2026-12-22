@@ -12,7 +12,7 @@ nonmatching sceSifSyncIop, 0x50
 glabel sceSifSyncIop
     /* 445100 00544F80 F0FFBD27 */  addiu      $sp, $sp, -0x10
     /* 445104 00544F84 0000BFFF */  sd         $ra, 0x0($sp)
-    /* 445108 00544F88 2CEF140C */  jal        func_0053BCB0
+    /* 445108 00544F88 2CEF140C */  jal        sceSifGetReg
     /* 44510C 00544F8C 04000424 */   addiu     $a0, $zero, 0x4
     /* 445110 00544F90 0400033C */  lui        $v1, (0x40000 >> 16)
     /* 445114 00544F94 24104300 */  and        $v0, $v0, $v1

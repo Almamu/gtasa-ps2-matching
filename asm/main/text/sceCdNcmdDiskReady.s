@@ -20,9 +20,9 @@ glabel sceCdNcmdDiskReady
     /* 41D074 0051CEF4 1A000010 */  b          .L0051CF60
     /* 41D078 0051CEF8 2D100000 */   daddu     $v0, $zero, $zero
   .L0051CEFC:
-    /* 41D07C 0051CEFC 6300043C */  lui        $a0, %hi(D_00628950)
+    /* 41D07C 0051CEFC 6300043C */  lui        $a0, %hi(_sceCd_cd_ncmd)
     /* 41D080 0051CF00 00785024 */  addiu      $s0, $v0, %lo(D_00627800)
-    /* 41D084 0051CF04 50898424 */  addiu      $a0, $a0, %lo(D_00628950)
+    /* 41D084 0051CF04 50898424 */  addiu      $a0, $a0, %lo(_sceCd_cd_ncmd)
     /* 41D088 0051CF08 0000A0AF */  sw         $zero, 0x0($sp)
     /* 41D08C 0051CF0C 0E000524 */  addiu      $a1, $zero, 0xE
     /* 41D090 0051CF10 2D300000 */  daddu      $a2, $zero, $zero
@@ -33,16 +33,16 @@ glabel sceCdNcmdDiskReady
     /* 41D0A4 0051CF24 FAFD140C */  jal        sceSifCallRpc
     /* 41D0A8 0051CF28 2D580000 */   daddu     $t3, $zero, $zero
     /* 41D0AC 0051CF2C 06004104 */  bgez       $v0, .L0051CF48
-    /* 41D0B0 0051CF30 6200033C */   lui       $v1, %hi(D_006277A8)
-    /* 41D0B4 0051CF34 6200023C */  lui        $v0, %hi(D_006277A8)
+    /* 41D0B0 0051CF30 6200033C */   lui       $v1, %hi(_sceCd_ncmd_semid)
+    /* 41D0B4 0051CF34 6200023C */  lui        $v0, %hi(_sceCd_ncmd_semid)
     /* 41D0B8 0051CF38 30EE140C */  jal        SignalSema
-    /* 41D0BC 0051CF3C A877448C */   lw        $a0, %lo(D_006277A8)($v0)
+    /* 41D0BC 0051CF3C A877448C */   lw        $a0, %lo(_sceCd_ncmd_semid)($v0)
     /* 41D0C0 0051CF40 07000010 */  b          .L0051CF60
     /* 41D0C4 0051CF44 2D100000 */   daddu     $v0, $zero, $zero
   .L0051CF48:
     /* 41D0C8 0051CF48 0020023C */  lui        $v0, (0x20000000 >> 16)
     /* 41D0CC 0051CF4C 25100202 */  or         $v0, $s0, $v0
-    /* 41D0D0 0051CF50 A877648C */  lw         $a0, %lo(D_006277A8)($v1)
+    /* 41D0D0 0051CF50 A877648C */  lw         $a0, %lo(_sceCd_ncmd_semid)($v1)
     /* 41D0D4 0051CF54 30EE140C */  jal        SignalSema
     /* 41D0D8 0051CF58 0000508C */   lw        $s0, (0x20000000 & 0xFFFF)($v0)
     /* 41D0DC 0051CF5C 2D100002 */  daddu      $v0, $s0, $zero

@@ -20,7 +20,7 @@ glabel free
     /* 44DAD4 0054D954 CA39150C */  jal        func_0054E728
     /* 44DAD8 0054D958 0000048E */   lw        $a0, 0x0($s0)
     /* 44DADC 0054D95C 0000048E */  lw         $a0, 0x0($s0)
-    /* 44DAE0 0054D960 4231150C */  jal        func_0054C508
+    /* 44DAE0 0054D960 4231150C */  jal        _free_r
     /* 44DAE4 0054D964 2D282002 */   daddu     $a1, $s1, $zero
     /* 44DAE8 0054D968 0000048E */  lw         $a0, 0x0($s0)
     /* 44DAEC 0054D96C 0800B1DF */  ld         $s1, 0x8($sp)

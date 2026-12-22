@@ -11,11 +11,11 @@ nonmatching sceCdPOffCallback, 0x80
 
 glabel sceCdPOffCallback
     /* 41CA90 0051C910 C0FFBD27 */  addiu      $sp, $sp, -0x40
-    /* 41CA94 0051C914 6200023C */  lui        $v0, %hi(D_006277C8)
+    /* 41CA94 0051C914 6200023C */  lui        $v0, %hi(_icmd_bind)
     /* 41CA98 0051C918 2000B2FF */  sd         $s2, 0x20($sp)
     /* 41CA9C 0051C91C 0000B0FF */  sd         $s0, 0x0($sp)
     /* 41CAA0 0051C920 2D908000 */  daddu      $s2, $a0, $zero
-    /* 41CAA4 0051C924 C877438C */  lw         $v1, %lo(D_006277C8)($v0)
+    /* 41CAA4 0051C924 C877438C */  lw         $v1, %lo(_icmd_bind)($v0)
     /* 41CAA8 0051C928 2D80A000 */  daddu      $s0, $a1, $zero
     /* 41CAAC 0051C92C 3000BFFF */  sd         $ra, 0x30($sp)
     /* 41CAB0 0051C930 03006104 */  bgez       $v1, .L0051C940

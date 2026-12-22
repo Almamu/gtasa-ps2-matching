@@ -51,7 +51,7 @@ glabel topThread
     /* 43C7B0 0053C630 0D000010 */  b          .L0053C668
     /* 43C7B4 0053C634 00000000 */   nop
   .L0053C638:
-    /* 43C7B8 0053C638 F4ED140C */  jal        func_0053B7D0
+    /* 43C7B8 0053C638 F4ED140C */  jal        WakeupThread
     /* 43C7BC 0053C63C 00006490 */   lbu       $a0, 0x0($v1)
     /* 43C7C0 0053C640 E7FF0010 */  b          .L0053C5E0
     /* 43C7C4 0053C644 00000000 */   nop
@@ -61,12 +61,12 @@ glabel topThread
     /* 43C7D0 0053C650 E3FF0010 */  b          .L0053C5E0
     /* 43C7D4 0053C654 00000000 */   nop
   .L0053C658:
-    /* 43C7D8 0053C658 04EE140C */  jal        func_0053B810
+    /* 43C7D8 0053C658 04EE140C */  jal        SuspendThread
     /* 43C7DC 0053C65C 00006490 */   lbu       $a0, 0x0($v1)
     /* 43C7E0 0053C660 DFFF0010 */  b          .L0053C5E0
     /* 43C7E4 0053C664 00000000 */   nop
   .L0053C668:
-    /* 43C7E8 0053C668 82F9140C */  jal        func_0053E608
+    /* 43C7E8 0053C668 82F9140C */  jal        kprintf
     /* 43C7EC 0053C66C 00000000 */   nop
     /* 43C7F0 0053C670 DBFF0010 */  b          .L0053C5E0
     /* 43C7F4 0053C674 00000000 */   nop

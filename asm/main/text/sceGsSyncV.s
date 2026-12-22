@@ -13,7 +13,7 @@ glabel sceGsSyncV
     /* 448B98 00548A18 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 448B9C 00548A1C 0000B0FF */  sd         $s0, 0x0($sp)
     /* 448BA0 00548A20 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 448BA4 00548A24 481F150C */  jal        func_00547D20
+    /* 448BA4 00548A24 481F150C */  jal        sceGsGetGParam
     /* 448BA8 00548A28 00000000 */   nop
     /* 448BAC 00548A2C 2D804000 */  daddu      $s0, $v0, $zero
     /* 448BB0 00548A30 0800028E */  lw         $v0, 0x8($s0)

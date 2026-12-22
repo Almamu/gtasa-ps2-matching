@@ -24,7 +24,7 @@ glabel EnableIntc
     /* 43C590 0053C410 5816150C */  jal        DIntr
     /* 43C594 0053C414 00000000 */   nop
   .L0053C418:
-    /* 43C598 0053C418 78ED140C */  jal        func_0053B5E0
+    /* 43C598 0053C418 78ED140C */  jal        _EnableIntc
     /* 43C59C 0053C41C 2D202002 */   daddu     $a0, $s1, $zero
     /* 43C5A0 0053C420 2D884000 */  daddu      $s1, $v0, $zero
     /* 43C5A4 0053C424 0F000000 */  sync

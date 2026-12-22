@@ -45,8 +45,8 @@ matched:
 - skyInstUnused2
 - skyInstUnused3
 - skyInstUnused4
-- skyMaxLinesPerBatch
-- skyMaxTrisPerBatch
+- maxCopyLinePacketSize
+- maxCopyTriPacketSize
 - skyScreenCentreQW
 - skyScreenOffsetQW
 - skyTLClipperMode

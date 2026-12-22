@@ -24,7 +24,7 @@ glabel sceSifRpcLoop
     /* 44007C 0053FEFC 2D200002 */   daddu     $a0, $s0, $zero
     /* 440080 0053FF00 FBFF4014 */  bnez       $v0, .L0053FEF0
     /* 440084 0053FF04 2D204000 */   daddu     $a0, $v0, $zero
-    /* 440088 0053FF08 F0ED140C */  jal        func_0053B7C0
+    /* 440088 0053FF08 F0ED140C */  jal        SleepThread
     /* 44008C 0053FF0C 00000000 */   nop
     /* 440090 0053FF10 F9FF0010 */  b          .L0053FEF8
     /* 440094 0053FF14 00000000 */   nop

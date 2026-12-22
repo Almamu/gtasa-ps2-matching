@@ -22,9 +22,9 @@ glabel sceSifResetIop
     /* 444FA4 00544E24 01000424 */  addiu      $a0, $zero, 0x1
     /* 444FA8 00544E28 BA1E150C */  jal        sceSifExecNotifyHandler
     /* 444FAC 00544E2C 2D280000 */   daddu     $a1, $zero, $zero
-    /* 444FB0 00544E30 DCEE140C */  jal        func_0053BB70
+    /* 444FB0 00544E30 DCEE140C */  jal        sceSifStopDma
     /* 444FB4 00544E34 00000000 */   nop
-    /* 444FB8 00544E38 2CEF140C */  jal        func_0053BCB0
+    /* 444FB8 00544E38 2CEF140C */  jal        sceSifGetReg
     /* 444FBC 00544E3C 0080043C */   lui       $a0, (0x80000000 >> 16)
     /* 444FC0 00544E40 87000A3C */  lui        $t2, %hi(D_00871BC0)
     /* 444FC4 00544E44 2D584000 */  daddu      $t3, $v0, $zero
@@ -70,24 +70,24 @@ glabel sceSifResetIop
     /* 44505C 00544EDC 6CFB140C */  jal        sceSifWriteBackDCache
     /* 445060 00544EE0 0000A6AF */   sw        $a2, 0x0($sp)
     /* 445064 00544EE4 04000424 */  addiu      $a0, $zero, 0x4
-    /* 445068 00544EE8 28EF140C */  jal        func_0053BCA0
+    /* 445068 00544EE8 28EF140C */  jal        sceSifSetReg
     /* 44506C 00544EEC 0400053C */   lui       $a1, (0x40000 >> 16)
     /* 445070 00544EF0 2D20A003 */  daddu      $a0, $sp, $zero
     /* 445074 00544EF4 18EF140C */  jal        sceSifSetDma
     /* 445078 00544EF8 01000524 */   addiu     $a1, $zero, 0x1
     /* 44507C 00544EFC 0F004010 */  beqz       $v0, .L00544F3C
     /* 445080 00544F00 04000424 */   addiu     $a0, $zero, 0x4
-    /* 445084 00544F04 28EF140C */  jal        func_0053BCA0
+    /* 445084 00544F04 28EF140C */  jal        sceSifSetReg
     /* 445088 00544F08 0100053C */   lui       $a1, (0x10000 >> 16)
     /* 44508C 00544F0C 04000424 */  addiu      $a0, $zero, 0x4
-    /* 445090 00544F10 28EF140C */  jal        func_0053BCA0
+    /* 445090 00544F10 28EF140C */  jal        sceSifSetReg
     /* 445094 00544F14 0200053C */   lui       $a1, (0x20000 >> 16)
     /* 445098 00544F18 0080043C */  lui        $a0, (0x80000002 >> 16)
     /* 44509C 00544F1C 2D280000 */  daddu      $a1, $zero, $zero
-    /* 4450A0 00544F20 28EF140C */  jal        func_0053BCA0
+    /* 4450A0 00544F20 28EF140C */  jal        sceSifSetReg
     /* 4450A4 00544F24 02008434 */   ori       $a0, $a0, (0x80000002 & 0xFFFF)
     /* 4450A8 00544F28 0080043C */  lui        $a0, (0x80000000 >> 16)
-    /* 4450AC 00544F2C 28EF140C */  jal        func_0053BCA0
+    /* 4450AC 00544F2C 28EF140C */  jal        sceSifSetReg
     /* 4450B0 00544F30 2D280000 */   daddu     $a1, $zero, $zero
     /* 4450B4 00544F34 02000010 */  b          .L00544F40
     /* 4450B8 00544F38 01000224 */   addiu     $v0, $zero, 0x1

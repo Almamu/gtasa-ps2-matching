@@ -26,7 +26,7 @@ glabel _sceSifLoadModule
     /* 444A2C 005448AC 6000B5FF */   sd        $s5, 0x60($sp)
     /* 444A30 005448B0 71004004 */  bltz       $v0, .L00544A78
     /* 444A34 005448B4 FFFF023C */   lui       $v0, (0xFFFF0000 >> 16)
-    /* 444A38 005448B8 6810150C */  jal        func_005441A0
+    /* 444A38 005448B8 6810150C */  jal        _lf_version
     /* 444A3C 005448BC 00000000 */   nop
     /* 444A40 005448C0 04004050 */  beql       $v0, $zero, .L005448D4
     /* 444A44 005448C4 8700023C */   lui       $v0, %hi(D_00871988)

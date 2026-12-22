@@ -20,15 +20,15 @@ glabel write
     /* 43C004 0053BE84 2D88A000 */  daddu      $s1, $a1, $zero
     /* 43C008 0053BE88 0F008010 */  beqz       $a0, .L0053BEC8
     /* 43C00C 0053BE8C 0000B0FF */   sd        $s0, 0x0($sp)
-    /* 43C010 0053BE90 6300103C */  lui        $s0, %hi(D_00629518)
-    /* 43C014 0053BE94 1895028E */  lw         $v0, %lo(D_00629518)($s0)
+    /* 43C010 0053BE90 6300103C */  lui        $s0, %hi(ttyinit)
+    /* 43C014 0053BE94 1895028E */  lw         $v0, %lo(ttyinit)($s0)
     /* 43C018 0053BE98 07004014 */  bnez       $v0, .L0053BEB8
     /* 43C01C 0053BE9C 2D202002 */   daddu     $a0, $s1, $zero
     /* 43C020 0053BEA0 90F4140C */  jal        sceTtyInit
     /* 43C024 0053BEA4 00000000 */   nop
     /* 43C028 0053BEA8 07004010 */  beqz       $v0, .L0053BEC8
     /* 43C02C 0053BEAC 01000224 */   addiu     $v0, $zero, 0x1
-    /* 43C030 0053BEB0 189502AE */  sw         $v0, %lo(D_00629518)($s0)
+    /* 43C030 0053BEB0 189502AE */  sw         $v0, %lo(ttyinit)($s0)
     /* 43C034 0053BEB4 2D202002 */  daddu      $a0, $s1, $zero
   .L0053BEB8:
     /* 43C038 0053BEB8 FEF3140C */  jal        sceTtyWrite

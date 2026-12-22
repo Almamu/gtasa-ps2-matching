@@ -15,7 +15,7 @@ glabel func_0054C0B0
     /* 44C238 0054C0B8 0000BFFF */  sd         $ra, 0x0($sp)
     /* 44C23C 0054C0BC 90BCA524 */  addiu      $a1, $a1, %lo(fflush)
     /* 44C240 0054C0C0 0000BFDF */  ld         $ra, 0x0($sp)
-    /* 44C244 0054C0C4 DA341508 */  j          func_0054D368
+    /* 44C244 0054C0C4 DA341508 */  j          _fwalk
     /* 44C248 0054C0C8 1000BD27 */   addiu     $sp, $sp, 0x10
 endlabel func_0054C0B0
     /* 44C24C 0054C0CC 00000000 */  nop

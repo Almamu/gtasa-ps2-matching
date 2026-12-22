@@ -12,7 +12,7 @@ nonmatching sceScfGetLanguage, 0x60
 glabel sceScfGetLanguage
     /* 4337A8 00533628 E0FFBD27 */  addiu      $sp, $sp, -0x20
     /* 4337AC 0053362C 1000BFFF */  sd         $ra, 0x10($sp)
-    /* 4337B0 00533630 54EE140C */  jal        func_0053B950
+    /* 4337B0 00533630 54EE140C */  jal        GetOsdConfigParam
     /* 4337B4 00533634 2D20A003 */   daddu     $a0, $sp, $zero
     /* 4337B8 00533638 7ACD140C */  jal        IsT10K
     /* 4337BC 0053363C 00000000 */   nop
@@ -21,7 +21,7 @@ glabel sceScfGetLanguage
     /* 4337C8 00533648 0C000010 */  b          .L0053367C
     /* 4337CC 0053364C D4944290 */   lbu       $v0, %lo(D_006294D4)($v0)
   .L00533650:
-    /* 4337D0 00533650 54EE140C */  jal        func_0053B950
+    /* 4337D0 00533650 54EE140C */  jal        GetOsdConfigParam
     /* 4337D4 00533654 2D20A003 */   daddu     $a0, $sp, $zero
     /* 4337D8 00533658 0000A38F */  lw         $v1, 0x0($sp)
     /* 4337DC 0053365C 42130300 */  srl        $v0, $v1, 13

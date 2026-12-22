@@ -33,7 +33,7 @@ glabel sceMcGetInfo
     /* 4349A8 00534828 9CFF0224 */   addiu     $v0, $zero, -0x64
   .L0053482C:
     /* 4349AC 0053482C 6300173C */  lui        $s7, %hi(D_006294FC)
-    /* 4349B0 00534830 3CEE140C */  jal        func_0053B8F0
+    /* 4349B0 00534830 3CEE140C */  jal        PollSema
     /* 4349B4 00534834 FC94E48E */   lw        $a0, %lo(D_006294FC)($s7)
     /* 4349B8 00534838 03004104 */  bgez       $v0, .L00534848
     /* 4349BC 0053483C 8700113C */   lui       $s1, %hi(D_0086C240)

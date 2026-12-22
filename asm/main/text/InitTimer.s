@@ -54,7 +54,7 @@ glabel InitTimer
     /* 44648C 0054630C 0B000424 */  addiu      $a0, $zero, 0xB
     /* 446490 00546310 1068A524 */  addiu      $a1, $a1, %lo(cbTimerHandler)
     /* 446494 00546314 2D300000 */  daddu      $a2, $zero, $zero
-    /* 446498 00546318 64ED140C */  jal        func_0053B590
+    /* 446498 00546318 64ED140C */  jal        AddIntcHandler2
     /* 44649C 0054631C 2D380000 */   daddu     $a3, $zero, $zero
     /* 4464A0 00546320 2D184000 */  daddu      $v1, $v0, $zero
     /* 4464A4 00546324 04006304 */  bgezl      $v1, .L00546338

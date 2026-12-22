@@ -57,7 +57,7 @@ glabel _request_end
     /* 43F380 0053F200 34EE140C */  jal        iSignalSema
     /* 43F384 0053F204 00000000 */   nop
   .L0053F208:
-    /* 43F388 0053F208 34FC140C */  jal        func_0053F0D0
+    /* 43F388 0053F208 34FC140C */  jal        _sceRpcFreePacket
     /* 43F38C 0053F20C 0000248E */   lw        $a0, 0x0($s1)
     /* 43F390 0053F210 000020AE */  sw         $zero, 0x0($s1)
     /* 43F394 0053F214 3000BFDF */  ld         $ra, 0x30($sp)

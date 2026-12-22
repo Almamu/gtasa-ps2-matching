@@ -39,7 +39,7 @@ glabel sceGsResetGraph
     /* 447D74 00547BF4 45000010 */  b          .L00547D0C
     /* 447D78 00547BF8 3000B3DF */   ld        $s3, 0x30($sp)
   .L00547BFC:
-    /* 447D7C 00547BFC 481F150C */  jal        func_00547D20
+    /* 447D7C 00547BFC 481F150C */  jal        sceGsGetGParam
     /* 447D80 00547C00 00000000 */   nop
     /* 447D84 00547C04 0012033C */  lui        $v1, (0x12001000 >> 16)
     /* 447D88 00547C08 00020424 */  addiu      $a0, $zero, 0x200
@@ -53,7 +53,7 @@ glabel sceGsResetGraph
     /* 447DA8 00547C28 3A140200 */  dsrl       $v0, $v0, 16
     /* 447DAC 00547C2C FF004230 */  andi       $v0, $v0, 0xFF
     /* 447DB0 00547C30 FFFF4230 */  andi       $v0, $v0, 0xFFFF
-    /* 447DB4 00547C34 F8EE140C */  jal        func_0053BBE0
+    /* 447DB4 00547C34 F8EE140C */  jal        GsPutIMR
     /* 447DB8 00547C38 060002A6 */   sh        $v0, 0x6($s0)
     /* 447DBC 00547C3C 2B181300 */  sltu       $v1, $zero, $s3
     /* 447DC0 00547C40 0800028E */  lw         $v0, 0x8($s0)
@@ -75,7 +75,7 @@ glabel sceGsResetGraph
     /* 447DFC 00547C7C 2000B2DF */  ld         $s2, 0x20($sp)
     /* 447E00 00547C80 1000B1DF */  ld         $s1, 0x10($sp)
     /* 447E04 00547C84 0000B0DF */  ld         $s0, 0x0($sp)
-    /* 447E08 00547C88 28ED1408 */  j          func_0053B4A0
+    /* 447E08 00547C88 28ED1408 */  j          SetGsCrt
     /* 447E0C 00547C8C 5000BD27 */   addiu     $sp, $sp, 0x50
   .L00547C90:
     /* 447E10 00547C90 0012023C */  lui        $v0, (0x12001000 >> 16)
@@ -85,7 +85,7 @@ glabel sceGsResetGraph
     /* 447E20 00547CA0 19000010 */  b          .L00547D08
     /* 447E24 00547CA4 4000BFDF */   ld        $ra, 0x40($sp)
   .L00547CA8:
-    /* 447E28 00547CA8 481F150C */  jal        func_00547D20
+    /* 447E28 00547CA8 481F150C */  jal        sceGsGetGParam
     /* 447E2C 00547CAC 00000000 */   nop
     /* 447E30 00547CB0 0012033C */  lui        $v1, (0x12001000 >> 16)
     /* 447E34 00547CB4 2D804000 */  daddu      $s0, $v0, $zero
@@ -107,7 +107,7 @@ glabel sceGsResetGraph
     /* 447E74 00547CF4 2000B2DF */  ld         $s2, 0x20($sp)
     /* 447E78 00547CF8 1000B1DF */  ld         $s1, 0x10($sp)
     /* 447E7C 00547CFC 0000B0DF */  ld         $s0, 0x0($sp)
-    /* 447E80 00547D00 28ED1408 */  j          func_0053B4A0
+    /* 447E80 00547D00 28ED1408 */  j          SetGsCrt
     /* 447E84 00547D04 5000BD27 */   addiu     $sp, $sp, 0x50
   .L00547D08:
     /* 447E88 00547D08 3000B3DF */  ld         $s3, 0x30($sp)

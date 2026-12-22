@@ -19,7 +19,7 @@ glabel iWakeupThread
     /* 43C8FC 0053C77C 2D804000 */  daddu      $s0, $v0, $zero
     /* 43C900 0053C780 05000412 */  beq        $s0, $a0, .L0053C798
     /* 43C904 0053C784 0001022E */   sltiu     $v0, $s0, 0x100
-    /* 43C908 0053C788 F8ED140C */  jal        func_0053B7E0
+    /* 43C908 0053C788 F8ED140C */  jal        _iWakeupThread
     /* 43C90C 0053C78C 00000000 */   nop
     /* 43C910 0053C790 17000010 */  b          .L0053C7F0
     /* 43C914 0053C794 1000BFDF */   ld        $ra, 0x10($sp)

@@ -46,7 +46,7 @@ glabel scePadSetMainMode
     /* 432F18 00532D98 2D106000 */   daddu     $v0, $v1, $zero
     /* 432F1C 00532D9C 2D204002 */  daddu      $a0, $s2, $zero
     /* 432F20 00532DA0 2D282002 */  daddu      $a1, $s1, $zero
-    /* 432F24 00532DA4 1CCA140C */  jal        func_00532870
+    /* 432F24 00532DA4 1CCA140C */  jal        scePadSetReqState
     /* 432F28 00532DA8 02000624 */   addiu     $a2, $zero, 0x2
     /* 432F2C 00532DAC 1400038E */  lw         $v1, 0x14($s0)
     /* 432F30 00532DB0 2D106000 */  daddu      $v0, $v1, $zero

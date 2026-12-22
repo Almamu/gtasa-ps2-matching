@@ -24,9 +24,9 @@ glabel sceCdReadDvdDualInfo
     /* 41DD94 0051DC14 22000010 */  b          .L0051DCA0
     /* 41DD98 0051DC18 2D100000 */   daddu     $v0, $zero, $zero
   .L0051DC1C:
-    /* 41DD9C 0051DC1C 6300043C */  lui        $a0, %hi(D_00629300)
+    /* 41DD9C 0051DC1C 6300043C */  lui        $a0, %hi(_sceCd_cd_scmd)
     /* 41DDA0 0051DC20 80895024 */  addiu      $s0, $v0, %lo(D_00628980)
-    /* 41DDA4 0051DC24 00938424 */  addiu      $a0, $a0, %lo(D_00629300)
+    /* 41DDA4 0051DC24 00938424 */  addiu      $a0, $a0, %lo(_sceCd_cd_scmd)
     /* 41DDA8 0051DC28 0000A0AF */  sw         $zero, 0x0($sp)
     /* 41DDAC 0051DC2C 27000524 */  addiu      $a1, $zero, 0x27
     /* 41DDB0 0051DC30 2D300000 */  daddu      $a2, $zero, $zero
@@ -38,9 +38,9 @@ glabel sceCdReadDvdDualInfo
     /* 41DDC8 0051DC48 2D580000 */   daddu     $t3, $zero, $zero
     /* 41DDCC 0051DC4C 06004104 */  bgez       $v0, .L0051DC68
     /* 41DDD0 0051DC50 0020053C */   lui       $a1, (0x20000000 >> 16)
-    /* 41DDD4 0051DC54 6200023C */  lui        $v0, %hi(D_006277AC)
+    /* 41DDD4 0051DC54 6200023C */  lui        $v0, %hi(_sceCd_scmd_semid)
     /* 41DDD8 0051DC58 30EE140C */  jal        SignalSema
-    /* 41DDDC 0051DC5C AC77448C */   lw        $a0, %lo(D_006277AC)($v0)
+    /* 41DDDC 0051DC5C AC77448C */   lw        $a0, %lo(_sceCd_scmd_semid)($v0)
     /* 41DDE0 0051DC60 0F000010 */  b          .L0051DCA0
     /* 41DDE4 0051DC64 2D100000 */   daddu     $v0, $zero, $zero
   .L0051DC68:
@@ -49,12 +49,12 @@ glabel sceCdReadDvdDualInfo
     /* 41DDF0 0051DC70 08000326 */  addiu      $v1, $s0, 0x8
     /* 41DDF4 0051DC74 0000448C */  lw         $a0, (0x20000000 & 0xFFFF)($v0)
     /* 41DDF8 0051DC78 25186500 */  or         $v1, $v1, $a1
-    /* 41DDFC 0051DC7C 6200063C */  lui        $a2, %hi(D_006277AC)
+    /* 41DDFC 0051DC7C 6200063C */  lui        $a2, %hi(_sceCd_scmd_semid)
     /* 41DE00 0051DC80 25280502 */  or         $a1, $s0, $a1
     /* 41DE04 0051DC84 000024AE */  sw         $a0, 0x0($s1)
     /* 41DE08 0051DC88 0000628C */  lw         $v0, (0x20000000 & 0xFFFF)($v1)
     /* 41DE0C 0051DC8C 000042AE */  sw         $v0, 0x0($s2)
-    /* 41DE10 0051DC90 AC77C48C */  lw         $a0, %lo(D_006277AC)($a2)
+    /* 41DE10 0051DC90 AC77C48C */  lw         $a0, %lo(_sceCd_scmd_semid)($a2)
     /* 41DE14 0051DC94 30EE140C */  jal        SignalSema
     /* 41DE18 0051DC98 0000B08C */   lw        $s0, (0x20000000 & 0xFFFF)($a1)
     /* 41DE1C 0051DC9C 2D100002 */  daddu      $v0, $s0, $zero

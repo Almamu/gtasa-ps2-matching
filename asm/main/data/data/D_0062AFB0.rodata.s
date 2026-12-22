@@ -7,6 +7,6 @@
 nonmatching D_0062AFB0
 
 dlabel D_0062AFB0
-    /* 52B130 0062AFB0 A8AF6200 */ .word D_0062AFA8
-    /* 52B134 0062AFB4 A8AF6200 */ .word D_0062AFA8
+    /* 52B130 0062AFB0 A8AF6200 */ .word __malloc_top_pad
+    /* 52B134 0062AFB4 A8AF6200 */ .word __malloc_top_pad
 enddlabel D_0062AFB0

@@ -17,7 +17,7 @@ glabel scePadSetActDirect
     /* 432F60 00532DE0 0000B0FF */  sd         $s0, 0x0($sp)
     /* 432F64 00532DE4 2D888000 */  daddu      $s1, $a0, $zero
     /* 432F68 00532DE8 3000BFFF */  sd         $ra, 0x30($sp)
-    /* 432F6C 00532DEC 82C9140C */  jal        func_00532608
+    /* 432F6C 00532DEC 82C9140C */  jal        scePadGetDmaStr
     /* 432F70 00532DF0 2D80C000 */   daddu     $s0, $a2, $zero
     /* 432F74 00532DF4 72004390 */  lbu        $v1, 0x72($v0)
     /* 432F78 00532DF8 01000224 */  addiu      $v0, $zero, 0x1

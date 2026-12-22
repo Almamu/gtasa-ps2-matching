@@ -36,7 +36,7 @@ glabel scePadRead
     /* 432890 00532710 00000000 */   nop
     /* 432894 00532714 2D202002 */  daddu      $a0, $s1, $zero
     /* 432898 00532718 2D804000 */  daddu      $s0, $v0, $zero
-    /* 43289C 0053271C 82C9140C */  jal        func_00532608
+    /* 43289C 0053271C 82C9140C */  jal        scePadGetDmaStr
     /* 4328A0 00532720 2D284002 */   daddu     $a1, $s2, $zero
     /* 4328A4 00532724 2D884000 */  daddu      $s1, $v0, $zero
     /* 4328A8 00532728 2D206002 */  daddu      $a0, $s3, $zero

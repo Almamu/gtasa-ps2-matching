@@ -44,7 +44,7 @@ static void *WorldOpen(void *instance, RwInt32 offset, RwInt32 size);
 extern void *_rpBinaryWorldOpen(void *instance, RwInt32 offset, RwInt32 size);
 extern void *_rpBinaryWorldClose(void *instance, RwInt32 offset, RwInt32 size);
 extern RwBool _rpWorldObjRegisterExtensions(void);
-extern RwBool SkyMeshCachePluginAttach(void);
+extern RwBool _rxWorldDevicePluginAttach(void);
 
 RwPluginRegistry worldTKList = { sizeof(RpWorld), sizeof(RpWorld), 0, 0, NULL, NULL };
 extern RwInt32 _rwPluginRegistryAddPluginStream(RwPluginRegistry *registry, RwUInt32 id,
@@ -163,7 +163,7 @@ RwBool RpWorldPluginAttach(void)
         return FALSE;
     }
 
-    if (!SkyMeshCachePluginAttach())
+    if (!_rxWorldDevicePluginAttach())
     {
         return FALSE;
     }

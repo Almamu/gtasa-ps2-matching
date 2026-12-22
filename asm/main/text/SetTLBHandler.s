@@ -20,13 +20,13 @@ glabel SetTLBHandler
     /* 44527C 005450FC 209951AC */  sw         $s1, %lo(D_00629920)($v0)
     /* 445280 00545100 2D280002 */  daddu      $a1, $s0, $zero
     /* 445284 00545104 2000BFFF */  sd         $ra, 0x20($sp)
-    /* 445288 00545108 54ED140C */  jal        func_0053B550
+    /* 445288 00545108 54ED140C */  jal        SetVTLBRefillHandler
     /* 44528C 0054510C 01000424 */   addiu     $a0, $zero, 0x1
     /* 445290 00545110 2D280002 */  daddu      $a1, $s0, $zero
-    /* 445294 00545114 54ED140C */  jal        func_0053B550
+    /* 445294 00545114 54ED140C */  jal        SetVTLBRefillHandler
     /* 445298 00545118 02000424 */   addiu     $a0, $zero, 0x2
     /* 44529C 0054511C 2D280002 */  daddu      $a1, $s0, $zero
-    /* 4452A0 00545120 54ED140C */  jal        func_0053B550
+    /* 4452A0 00545120 54ED140C */  jal        SetVTLBRefillHandler
     /* 4452A4 00545124 03000424 */   addiu     $a0, $zero, 0x3
     /* 4452A8 00545128 2D102002 */  daddu      $v0, $s1, $zero
     /* 4452AC 0054512C 2000BFDF */  ld         $ra, 0x20($sp)

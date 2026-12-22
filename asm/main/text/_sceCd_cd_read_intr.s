@@ -19,7 +19,7 @@ glabel _sceCd_cd_read_intr
     /* 41C868 0051C6E8 11004018 */  blez       $v0, .L0051C730
     /* 41C86C 0051C6EC 25502501 */   or        $t2, $t1, $a1
     /* 41C870 0051C6F0 1000E824 */  addiu      $t0, $a3, %lo(D_20000010)
-    /* 41C874 0051C6F4 62000B3C */  lui        $t3, %hi(D_006277E0)
+    /* 41C874 0051C6F4 62000B3C */  lui        $t3, %hi(sceCdCbfunc_num)
     /* 41C878 0051C6F8 21100601 */  addu       $v0, $t0, $a2
     /* 41C87C 0051C6FC 00000000 */  nop
   .L0051C700:
@@ -36,7 +36,7 @@ glabel _sceCd_cd_read_intr
     /* 41C8A8 0051C728 03000010 */  b          .L0051C738
     /* 41C8AC 0051C72C 0400E38C */   lw        $v1, (0x20000004 & 0xFFFF)($a3)
   .L0051C730:
-    /* 41C8B0 0051C730 62000B3C */  lui        $t3, %hi(D_006277E0)
+    /* 41C8B0 0051C730 62000B3C */  lui        $t3, %hi(sceCdCbfunc_num)
     /* 41C8B4 0051C734 0400E38C */  lw         $v1, (0x20000004 & 0xFFFF)($a3)
   .L0051C738:
     /* 41C8B8 0051C738 11006018 */  blez       $v1, .L0051C780
@@ -60,5 +60,5 @@ glabel _sceCd_cd_read_intr
     /* 41C8FC 0051C77C 21100601 */   addu      $v0, $t0, $a2
   .L0051C780:
     /* 41C900 0051C780 30711408 */  j          _sceCd_cd_callback
-    /* 41C904 0051C784 E0776425 */   addiu     $a0, $t3, %lo(D_006277E0)
+    /* 41C904 0051C784 E0776425 */   addiu     $a0, $t3, %lo(sceCdCbfunc_num)
 endlabel _sceCd_cd_read_intr

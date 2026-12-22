@@ -32,7 +32,7 @@ glabel sceMcChdir
     /* 434D74 00534BF4 9CFF0224 */   addiu     $v0, $zero, -0x64
   .L00534BF8:
     /* 434D78 00534BF8 6300133C */  lui        $s3, %hi(D_006294FC)
-    /* 434D7C 00534BFC 3CEE140C */  jal        func_0053B8F0
+    /* 434D7C 00534BFC 3CEE140C */  jal        PollSema
     /* 434D80 00534C00 FC94648E */   lw        $a0, %lo(D_006294FC)($s3)
     /* 434D84 00534C04 2D004004 */  bltz       $v0, .L00534CBC
     /* 434D88 00534C08 38FF0224 */   addiu     $v0, $zero, -0xC8

@@ -49,7 +49,7 @@ glabel sceSifGetOtherData
     /* 43F550 0053F3D0 0800A0AF */   sw        $zero, 0x8($sp)
     /* 43F554 0053F3D4 05004104 */  bgez       $v0, .L0053F3EC
     /* 43F558 0053F3D8 080022AE */   sw        $v0, 0x8($s1)
-    /* 43F55C 0053F3DC 34FC140C */  jal        func_0053F0D0
+    /* 43F55C 0053F3DC 34FC140C */  jal        _sceRpcFreePacket
     /* 43F560 0053F3E0 2D200002 */   daddu     $a0, $s0, $zero
     /* 43F564 0053F3E4 26000010 */  b          .L0053F480
     /* 43F568 0053F3E8 FDFF0224 */   addiu     $v0, $zero, -0x3
@@ -64,7 +64,7 @@ glabel sceSifGetOtherData
     /* 43F588 0053F408 2D480000 */   daddu     $t1, $zero, $zero
     /* 43F58C 0053F40C 07004014 */  bnez       $v0, .L0053F42C
     /* 43F590 0053F410 00000000 */   nop
-    /* 43F594 0053F414 34FC140C */  jal        func_0053F0D0
+    /* 43F594 0053F414 34FC140C */  jal        _sceRpcFreePacket
     /* 43F598 0053F418 2D200002 */   daddu     $a0, $s0, $zero
     /* 43F59C 0053F41C 2CEE140C */  jal        DeleteSema
     /* 43F5A0 0053F420 0800248E */   lw        $a0, 0x8($s1)
@@ -90,7 +90,7 @@ glabel sceSifGetOtherData
     /* 43F5E8 0053F468 2D480000 */   daddu     $t1, $zero, $zero
     /* 43F5EC 0053F46C 04004014 */  bnez       $v0, .L0053F480
     /* 43F5F0 0053F470 2D100000 */   daddu     $v0, $zero, $zero
-    /* 43F5F4 0053F474 34FC140C */  jal        func_0053F0D0
+    /* 43F5F4 0053F474 34FC140C */  jal        _sceRpcFreePacket
     /* 43F5F8 0053F478 2D200002 */   daddu     $a0, $s0, $zero
     /* 43F5FC 0053F47C FEFF0224 */  addiu      $v0, $zero, -0x2
   .L0053F480:

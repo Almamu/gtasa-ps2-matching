@@ -19,7 +19,7 @@ glabel sceScfGetTimeNotation
     /* 4339E0 00533860 10000010 */  b          .L005338A4
     /* 4339E4 00533864 D7944290 */   lbu       $v0, %lo(D_006294D7)($v0)
   .L00533868:
-    /* 4339E8 00533868 54EE140C */  jal        func_0053B950
+    /* 4339E8 00533868 54EE140C */  jal        GetOsdConfigParam
     /* 4339EC 0053386C 2D20A003 */   daddu     $a0, $sp, $zero
     /* 4339F0 00533870 0000A28F */  lw         $v0, 0x0($sp)
     /* 4339F4 00533874 42130200 */  srl        $v0, $v0, 13
@@ -30,7 +30,7 @@ glabel sceScfGetTimeNotation
     /* 433A08 00533888 2D100000 */   daddu     $v0, $zero, $zero
   .L0053388C:
     /* 433A0C 0053388C 01000524 */  addiu      $a1, $zero, 0x1
-    /* 433A10 00533890 ECEE140C */  jal        func_0053BBB0
+    /* 433A10 00533890 ECEE140C */  jal        GetOsdConfigParam2
     /* 433A14 00533894 01000624 */   addiu     $a2, $zero, 0x1
     /* 433A18 00533898 0400A393 */  lbu        $v1, 0x4($sp)
     /* 433A1C 0053389C 42190300 */  srl        $v1, $v1, 5

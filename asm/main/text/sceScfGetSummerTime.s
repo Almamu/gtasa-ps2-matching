@@ -19,7 +19,7 @@ glabel sceScfGetSummerTime
     /* 433978 005337F8 10000010 */  b          .L0053383C
     /* 43397C 005337FC D6944290 */   lbu       $v0, %lo(D_006294D6)($v0)
   .L00533800:
-    /* 433980 00533800 54EE140C */  jal        func_0053B950
+    /* 433980 00533800 54EE140C */  jal        GetOsdConfigParam
     /* 433984 00533804 2D20A003 */   daddu     $a0, $sp, $zero
     /* 433988 00533808 0000A28F */  lw         $v0, 0x0($sp)
     /* 43398C 0053380C 42130200 */  srl        $v0, $v0, 13
@@ -30,7 +30,7 @@ glabel sceScfGetSummerTime
     /* 4339A0 00533820 2D100000 */   daddu     $v0, $zero, $zero
   .L00533824:
     /* 4339A4 00533824 01000524 */  addiu      $a1, $zero, 0x1
-    /* 4339A8 00533828 ECEE140C */  jal        func_0053BBB0
+    /* 4339A8 00533828 ECEE140C */  jal        GetOsdConfigParam2
     /* 4339AC 0053382C 01000624 */   addiu     $a2, $zero, 0x1
     /* 4339B0 00533830 0400A393 */  lbu        $v1, 0x4($sp)
     /* 4339B4 00533834 02190300 */  srl        $v1, $v1, 4

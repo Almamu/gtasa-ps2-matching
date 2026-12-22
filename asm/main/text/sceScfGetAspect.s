@@ -19,7 +19,7 @@ glabel sceScfGetAspect
     /* 433840 005336C0 06000010 */  b          .L005336DC
     /* 433844 005336C4 D2946290 */   lbu       $v0, %lo(D_006294D2)($v1)
   .L005336C8:
-    /* 433848 005336C8 54EE140C */  jal        func_0053B950
+    /* 433848 005336C8 54EE140C */  jal        GetOsdConfigParam
     /* 43384C 005336CC 2D20A003 */   daddu     $a0, $sp, $zero
     /* 433850 005336D0 0000A28F */  lw         $v0, 0x0($sp)
     /* 433854 005336D4 42100200 */  srl        $v0, $v0, 1

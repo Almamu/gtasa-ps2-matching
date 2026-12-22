@@ -36,9 +36,9 @@ extern RwUInt128 *_rwDMAPktPtr;
 RwUInt128 skyVU1CloseCntTag = 0;
 RwUInt128 skyVU1CntTag = 0;
 extern RwUInt128 skyVifFlushQW;
-extern RwUInt128 skyVU1StartQW;
-RwUInt32 skyMaxLinesPerBatch = 0; /* unsigned: the batch size search compares unsigned (0x00364424) */
-RwUInt32 skyMaxTrisPerBatch = 0;
+extern RwUInt128 runCmd128; /* the VIF command that starts the VU1 code (GTA III's name) */
+RwUInt32 maxCopyLinePacketSize = 0; /* GTA III's name; unsigned: the batch size search compares unsigned (0x00364424) */
+RwUInt32 maxCopyTriPacketSize = 0; /* GTA III's name */
 /* four words after it that nothing refers to, the first two 1 (names invented) */
 RwUInt32 skyInstUnused1 = 1;
 RwUInt32 skyInstUnused2 = 1;
@@ -55,7 +55,7 @@ RwUInt32 skyInstUnused4 = 0;
 extern void closeVU1Batch(void);
 extern RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwUInt32 count);
 extern u_long skyPrim_State;
-RwUInt128 gifTag128 = 0; /* the GIF tag's shadow, PRIM in bits 47-57 */
+RwUInt128 gifTag128 = 0; /* the GIF tag's shadow, PRIM in bits 47-57 (GTA III's RW patches PRIM into gifTagPrim128 instead) */
 RwUInt128 skyVifBaseOffsetQW = 0;
 RwUInt128 skyColScale = 0;
 RwUInt128 skyColScaleModulated = 0;
@@ -285,13 +285,13 @@ RwBool openVU1LightingBatch(const RwMatrix *matrix, const RwUInt128 *data, RwUIn
 }
 
 /* Sends one 2D line to VU1: its two vertices of four qwords each between the batch header and the end-of-batch qword
- * (skyVU1StartQW), when lines are sent at all (skyMaxLinesPerBatch). The vertices' qwords go straight into the packet,
+ * (runCmd128), when lines are sent at all (maxCopyLinePacketSize). The vertices' qwords go straight into the packet,
  * as the batch functions' do: through ltmp, the packet pointer's updates would share the copies' register (0x003645D0).
  * The end qword is a plain statement, not ADD_TO_PKT: the game works the packet pointer's last update out in $v1
- * before loading it (0x00364650), and the macro's do-while puts skyVU1StartQW's address in $a0 instead */
+ * before loading it (0x00364650), and the macro's do-while puts runCmd128's address in $a0 instead */
 void addCopyVU1Line(const SkyDispatchModel *model, const void *data, RwIm2DVertex *vert1, RwIm2DVertex *vert2)
 {
-    RwBool send = skyMaxLinesPerBatch != 0;
+    RwBool send = maxCopyLinePacketSize != 0;
 
     if (!model->openVU1(3, 8, send, 1, model->lineCode, data))
         send = FALSE;
@@ -316,16 +316,16 @@ void addCopyVU1Line(const SkyDispatchModel *model, const void *data, RwIm2DVerte
         ADD_TO_PKT(((RwUInt128 *)vert2)[1]);
         ADD_TO_PKT(((RwUInt128 *)vert2)[2]);
         ADD_TO_PKT(((RwUInt128 *)vert2)[3]);
-        *_rwDMAPktPtr++ = skyVU1StartQW;
+        *_rwDMAPktPtr++ = runCmd128;
         closeVU1Batch();
     }
 }
 
-/* As addCopyVU1Line, for a triangle (sent when skyMaxTrisPerBatch isn't 0) */
+/* As addCopyVU1Line, for a triangle (sent when maxCopyTriPacketSize isn't 0) */
 void addCopyVU1Triangle(const SkyDispatchModel *model, const void *data, RwIm2DVertex *vert1, RwIm2DVertex *vert2,
                         RwIm2DVertex *vert3)
 {
-    RwBool send = skyMaxTrisPerBatch != 0;
+    RwBool send = maxCopyTriPacketSize != 0;
 
     if (!model->openVU1(3, 12, send, 5, model->triangleCode, data))
         send = FALSE;
@@ -354,15 +354,15 @@ void addCopyVU1Triangle(const SkyDispatchModel *model, const void *data, RwIm2DV
         ADD_TO_PKT(((RwUInt128 *)vert3)[1]);
         ADD_TO_PKT(((RwUInt128 *)vert3)[2]);
         ADD_TO_PKT(((RwUInt128 *)vert3)[3]);
-        *_rwDMAPktPtr++ = skyVU1StartQW;
+        *_rwDMAPktPtr++ = runCmd128;
         closeVU1Batch();
     }
 }
 
 RwUInt128 skyVU1ContinueQW = 0;
 
-/* SkyAddCopyVU1PrimFuncArray's line list (name invented): sends the lines in batches of up to skyMaxLinesPerBatch, each batch in
- * chunks of up to 16 lines behind their GIF tag; the first chunk ends with skyVU1StartQW, the others with skyVU1ContinueQW.
+/* SkyAddCopyVU1PrimFuncArray's line list (name invented): sends the lines in batches of up to maxCopyLinePacketSize, each batch in
+ * chunks of up to 16 lines behind their GIF tag; the first chunk ends with runCmd128, the others with skyVU1ContinueQW.
  * Its copy loop is unrolled by two (0x00364A08), as 0x00363AB0's and 0x00363E38's are by four: the unit is built
  * with -funroll-loops -freduce-all-givs -fmove-all-movables. */
 void addCopyVU1LineList(const SkyDispatchModel *model, const void *data, RwIm2DVertex *verts, RwInt32 numVerts)
@@ -375,12 +375,12 @@ void addCopyVU1LineList(const SkyDispatchModel *model, const void *data, RwIm2DV
         RwUInt128 endQW;
 
         if (!numLines ||
-            !model->openVU1(3, 8, batch = ((batch = skyMaxLinesPerBatch) < numLines ? batch : numLines), 1, model->lineCode, data))
+            !model->openVU1(3, 8, batch = ((batch = maxCopyLinePacketSize) < numLines ? batch : numLines), 1, model->lineCode, data))
             batch = 0;
         if (!batch)
             break;
 
-        endQW = skyVU1StartQW;
+        endQW = runCmd128;
         numLines -= batch;
         do
         {
@@ -430,12 +430,12 @@ void addCopyVU1PolyLine(const SkyDispatchModel *model, const void *data, RwIm2DV
         RwUInt128 endQW;
 
         if (!numLines ||
-            !model->openVU1(3, 8, batch = ((batch = skyMaxLinesPerBatch) < numLines ? batch : numLines), 1, model->lineCode, data))
+            !model->openVU1(3, 8, batch = ((batch = maxCopyLinePacketSize) < numLines ? batch : numLines), 1, model->lineCode, data))
             batch = 0;
         if (!batch)
             break;
 
-        endQW = skyVU1StartQW;
+        endQW = runCmd128;
         numLines -= batch;
         do
         {
@@ -474,7 +474,7 @@ void addCopyVU1PolyLine(const SkyDispatchModel *model, const void *data, RwIm2DV
     }
 }
 
-/* SkyAddCopyVU1PrimFuncArray's triangle list (name invented): as the line list, with skyMaxTrisPerBatch triangles a batch */
+/* SkyAddCopyVU1PrimFuncArray's triangle list (name invented): as the line list, with maxCopyTriPacketSize triangles a batch */
 void addCopyVU1TriList(const SkyDispatchModel *model, const void *data, RwIm2DVertex *verts, RwInt32 numVerts)
 {
     RwUInt32 numTris = (RwUInt32)numVerts / 3;
@@ -485,12 +485,12 @@ void addCopyVU1TriList(const SkyDispatchModel *model, const void *data, RwIm2DVe
         RwUInt128 endQW;
 
         if (!numTris ||
-            !model->openVU1(3, 12, batch = ((batch = skyMaxTrisPerBatch) < numTris ? batch : numTris), 5, model->triangleCode, data))
+            !model->openVU1(3, 12, batch = ((batch = maxCopyTriPacketSize) < numTris ? batch : numTris), 5, model->triangleCode, data))
             batch = 0;
         if (!batch)
             break;
 
-        endQW = skyVU1StartQW;
+        endQW = runCmd128;
         numTris -= batch;
         do
         {
@@ -547,12 +547,12 @@ void addCopyVU1TriStrip(const SkyDispatchModel *model, const void *data, RwIm2DV
         RwUInt128 endQW;
 
         if (!numTris ||
-            !model->openVU1(3, 12, batch = ((batch = skyMaxTrisPerBatch) < numTris ? batch : numTris), 5, model->triangleCode, data))
+            !model->openVU1(3, 12, batch = ((batch = maxCopyTriPacketSize) < numTris ? batch : numTris), 5, model->triangleCode, data))
             batch = 0;
         if (!batch)
             break;
 
-        endQW = skyVU1StartQW;
+        endQW = runCmd128;
         numTris -= batch;
         do
         {
@@ -617,12 +617,12 @@ void addCopyVU1TriFan(const SkyDispatchModel *model, const void *data, RwIm2DVer
         RwUInt128 endQW;
 
         if (!numTris ||
-            !model->openVU1(3, 12, batch = ((batch = skyMaxTrisPerBatch) < numTris ? batch : numTris), 5, model->triangleCode, data))
+            !model->openVU1(3, 12, batch = ((batch = maxCopyTriPacketSize) < numTris ? batch : numTris), 5, model->triangleCode, data))
             batch = 0;
         if (!batch)
             break;
 
-        endQW = skyVU1StartQW;
+        endQW = runCmd128;
         numTris -= batch;
         do
         {
@@ -677,12 +677,12 @@ void addCopyVU1IndLineList(const SkyDispatchModel *model, const void *data, RwIm
         RwUInt128 endQW;
 
         if (!numLines ||
-            !model->openVU1(3, 8, batch = ((batch = skyMaxLinesPerBatch) < numLines ? batch : numLines), 1, model->lineCode, data))
+            !model->openVU1(3, 8, batch = ((batch = maxCopyLinePacketSize) < numLines ? batch : numLines), 1, model->lineCode, data))
             batch = 0;
         if (!batch)
             break;
 
-        endQW = skyVU1StartQW;
+        endQW = runCmd128;
         numLines -= batch;
         do
         {
@@ -733,12 +733,12 @@ void addCopyVU1IndPolyLine(const SkyDispatchModel *model, const void *data, RwIm
         RwUInt128 endQW;
 
         if (!numLines ||
-            !model->openVU1(3, 8, batch = ((batch = skyMaxLinesPerBatch) < numLines ? batch : numLines), 1, model->lineCode, data))
+            !model->openVU1(3, 8, batch = ((batch = maxCopyLinePacketSize) < numLines ? batch : numLines), 1, model->lineCode, data))
             batch = 0;
         if (!batch)
             break;
 
-        endQW = skyVU1StartQW;
+        endQW = runCmd128;
         numLines -= batch;
         do
         {
@@ -789,12 +789,12 @@ void addCopyVU1IndTriList(const SkyDispatchModel *model, const void *data, RwIm2
         RwUInt128 endQW;
 
         if (!numTris ||
-            !model->openVU1(3, 12, batch = ((batch = skyMaxTrisPerBatch) < numTris ? batch : numTris), 5, model->triangleCode, data))
+            !model->openVU1(3, 12, batch = ((batch = maxCopyTriPacketSize) < numTris ? batch : numTris), 5, model->triangleCode, data))
             batch = 0;
         if (!batch)
             break;
 
-        endQW = skyVU1StartQW;
+        endQW = runCmd128;
         numTris -= batch;
         do
         {
@@ -851,12 +851,12 @@ void addCopyVU1IndTriStrip(const SkyDispatchModel *model, const void *data, RwIm
         RwUInt128 endQW;
 
         if (!numTris ||
-            !model->openVU1(3, 12, batch = ((batch = skyMaxTrisPerBatch) < numTris ? batch : numTris), 5, model->triangleCode, data))
+            !model->openVU1(3, 12, batch = ((batch = maxCopyTriPacketSize) < numTris ? batch : numTris), 5, model->triangleCode, data))
             batch = 0;
         if (!batch)
             break;
 
-        endQW = skyVU1StartQW;
+        endQW = runCmd128;
         numTris -= batch;
         do
         {
@@ -914,12 +914,12 @@ void addCopyVU1IndTriFan(const SkyDispatchModel *model, const void *data, RwIm2D
         RwUInt128 endQW;
 
         if (!numTris ||
-            !model->openVU1(3, 12, batch = ((batch = skyMaxTrisPerBatch) < numTris ? batch : numTris), 5, model->triangleCode, data))
+            !model->openVU1(3, 12, batch = ((batch = maxCopyTriPacketSize) < numTris ? batch : numTris), 5, model->triangleCode, data))
             batch = 0;
         if (!batch)
             break;
 
-        endQW = skyVU1StartQW;
+        endQW = runCmd128;
         numTris -= batch;
         do
         {
@@ -1037,7 +1037,7 @@ void initVu1DispatchStuff(void)
     tmp = 0x1000000AL;
     MAKE128(skyDmaCnt10Tag, 0L, tmp);
     tmp = ((u_long)0x15000000 << 32) | 0x11000000;
-    MAKE128(skyVU1StartQW, 0L, tmp);
+    MAKE128(runCmd128, 0L, tmp);
     tmp = ((u_long)0x17000000 << 32) | 0x10000000;
     MAKE128(skyVU1ContinueQW, 0L, tmp);
     tmp = 0x11000000L;
@@ -1057,16 +1057,16 @@ void initVu1DispatchStuff(void)
     QWFLOATS(skyColScale)[3] = 0.50200003f;
 
     /* the most vertices a batch takes: 12 qwords each, a GIF tag's 3 for each 16, and 32 more within 511 */
-    skyMaxTrisPerBatch = 0;
+    maxCopyTriPacketSize = 0;
     do
-        skyMaxTrisPerBatch++;
-    while (((skyMaxTrisPerBatch + 15) >> 4) * 3 + (skyMaxTrisPerBatch * 12 + 32) < 0x1FF);
-    skyMaxTrisPerBatch--;
-    skyMaxLinesPerBatch = 0;
+        maxCopyTriPacketSize++;
+    while (((maxCopyTriPacketSize + 15) >> 4) * 3 + (maxCopyTriPacketSize * 12 + 32) < 0x1FF);
+    maxCopyTriPacketSize--;
+    maxCopyLinePacketSize = 0;
     do
-        skyMaxLinesPerBatch++;
-    while (((skyMaxLinesPerBatch + 15) >> 4) * 3 + (skyMaxLinesPerBatch * 12 + 32) < 0x1FF);
-    skyMaxLinesPerBatch--;
+        maxCopyLinePacketSize++;
+    while (((maxCopyLinePacketSize + 15) >> 4) * 3 + (maxCopyLinePacketSize * 12 + 32) < 0x1FF);
+    maxCopyLinePacketSize--;
 
     tmp = ((u_long)0x11000000 << 32) | 0x11000000;
     tmp1 = 0x11000000L;

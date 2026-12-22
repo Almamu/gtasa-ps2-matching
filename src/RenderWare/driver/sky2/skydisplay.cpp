@@ -6,11 +6,11 @@ extern RwBool skyDeviceStarted;
 extern RwInt32 skyZBufferDepth;
 extern RwInt32 skyFrameBufferWidth;
 extern SkyDisplayMode skyDisplayMode;
-extern RwDevice skyDevice;
+extern RwDevice dGSkyDevice;
 
 extern "C" RwDevice *_rwDeviceGetHandle()
 {
-    return &skyDevice;
+    return &dGSkyDevice;
 }
 
 // Selects 32-bit or 16-bit depth storage before the graphics device opens.

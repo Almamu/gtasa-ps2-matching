@@ -11,10 +11,10 @@ nonmatching IsT10K, 0x40
 
 glabel IsT10K
     /* 433768 005335E8 E0FFBD27 */  addiu      $sp, $sp, -0x20
-    /* 43376C 005335EC 6300033C */  lui        $v1, %hi(D_006294D8)
+    /* 43376C 005335EC 6300033C */  lui        $v1, %hi(gRomName)
     /* 433770 005335F0 0000B0FF */  sd         $s0, 0x0($sp)
-    /* 433774 005335F4 D8946280 */  lb         $v0, %lo(D_006294D8)($v1)
-    /* 433778 005335F8 D8947024 */  addiu      $s0, $v1, %lo(D_006294D8)
+    /* 433774 005335F4 D8946280 */  lb         $v0, %lo(gRomName)($v1)
+    /* 433778 005335F8 D8947024 */  addiu      $s0, $v1, %lo(gRomName)
     /* 43377C 005335FC 03004014 */  bnez       $v0, .L0053360C
     /* 433780 00533600 1000BFFF */   sd        $ra, 0x10($sp)
     /* 433784 00533604 5ECD140C */  jal        GetRomName

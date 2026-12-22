@@ -36,7 +36,7 @@ glabel func_0054A848
     /* 44AA24 0054A8A4 040066AD */  sw         $a2, 0x4($t3)
     /* 44AA28 0054A8A8 4400E28E */  lw         $v0, 0x44($s7)
     /* 44AA2C 0054A8AC 04184300 */  sllv       $v1, $v1, $v0
-    /* 44AA30 0054A8B0 283A150C */  jal        func_0054E8A0
+    /* 44AA30 0054A8B0 283A150C */  jal        _Bfree
     /* 44AA34 0054A8B4 080063AD */   sw        $v1, 0x8($t3)
     /* 44AA38 0054A8B8 4000E0AE */  sw         $zero, 0x40($s7)
   .L0054A8BC:
@@ -340,7 +340,7 @@ glabel func_0054A848
     /* 44AE7C 0054ACFC 4400E3AE */  sw         $v1, 0x44($s7)
   .L0054AD00:
     /* 44AE80 0054AD00 4400E58E */  lw         $a1, 0x44($s7)
-    /* 44AE84 0054AD04 FE39150C */  jal        func_0054E7F8
+    /* 44AE84 0054AD04 FE39150C */  jal        _Balloc
     /* 44AE88 0054AD08 2D20E002 */   daddu     $a0, $s7, $zero
     /* 44AE8C 0054AD0C 5400A2AF */  sw         $v0, 0x54($sp)
     /* 44AE90 0054AD10 2000A38F */  lw         $v1, 0x20($sp)
@@ -842,7 +842,7 @@ glabel func_0054A848
     /* 44B5D0 0054B450 4C00A2AF */   sw        $v0, 0x4C($sp)
     /* 44B5D4 0054B454 2D20E002 */  daddu      $a0, $s7, $zero
     /* 44B5D8 0054B458 4400A58F */  lw         $a1, 0x44($sp)
-    /* 44B5DC 0054B45C 283A150C */  jal        func_0054E8A0
+    /* 44B5DC 0054B45C 283A150C */  jal        _Bfree
     /* 44B5E0 0054B460 2D804000 */   daddu     $s0, $v0, $zero
     /* 44B5E4 0054B464 4400B0AF */  sw         $s0, 0x44($sp)
     /* 44B5E8 0054B468 1C00A28F */  lw         $v0, 0x1C($sp)
@@ -1033,7 +1033,7 @@ glabel func_0054A848
     /* 44B870 0054B6F0 11000012 */  beqz       $s0, .L0054B738
     /* 44B874 0054B6F4 4800A2AF */   sw        $v0, 0x48($sp)
     /* 44B878 0054B6F8 0400458C */  lw         $a1, 0x4($v0)
-    /* 44B87C 0054B6FC FE39150C */  jal        func_0054E7F8
+    /* 44B87C 0054B6FC FE39150C */  jal        _Balloc
     /* 44B880 0054B700 2D20E002 */   daddu     $a0, $s7, $zero
     /* 44B884 0054B704 4800A38F */  lw         $v1, 0x48($sp)
     /* 44B888 0054B708 0C004424 */  addiu      $a0, $v0, 0xC
@@ -1111,7 +1111,7 @@ glabel func_0054A848
     /* 44B994 0054B814 2D884000 */  daddu      $s1, $v0, $zero
   .L0054B818:
     /* 44B998 0054B818 2D284002 */  daddu      $a1, $s2, $zero
-    /* 44B99C 0054B81C 283A150C */  jal        func_0054E8A0
+    /* 44B99C 0054B81C 283A150C */  jal        _Bfree
     /* 44B9A0 0054B820 2D20E002 */   daddu     $a0, $s7, $zero
     /* 44B9A4 0054B824 0A002016 */  bnez       $s1, .L0054B850
     /* 44B9A8 0054B828 0800A38F */   lw        $v1, 0x8($sp)
@@ -1258,7 +1258,7 @@ glabel func_0054A848
     /* 44BB90 0054BA10 0100B526 */  addiu      $s5, $s5, 0x1
   .L0054BA14:
     /* 44BB94 0054BA14 5000A58F */  lw         $a1, 0x50($sp)
-    /* 44BB98 0054BA18 283A150C */  jal        func_0054E8A0
+    /* 44BB98 0054BA18 283A150C */  jal        _Bfree
     /* 44BB9C 0054BA1C 2D20E002 */   daddu     $a0, $s7, $zero
     /* 44BBA0 0054BA20 4C00A48F */  lw         $a0, 0x4C($sp)
     /* 44BBA4 0054BA24 0A008010 */  beqz       $a0, .L0054BA50
@@ -1267,17 +1267,17 @@ glabel func_0054A848
     /* 44BBB0 0054BA30 4C00A58F */   lw        $a1, 0x4C($sp)
     /* 44BBB4 0054BA34 03004410 */  beq        $v0, $a0, .L0054BA44
     /* 44BBB8 0054BA38 2D284000 */   daddu     $a1, $v0, $zero
-    /* 44BBBC 0054BA3C 283A150C */  jal        func_0054E8A0
+    /* 44BBBC 0054BA3C 283A150C */  jal        _Bfree
     /* 44BBC0 0054BA40 2D20E002 */   daddu     $a0, $s7, $zero
   .L0054BA44:
     /* 44BBC4 0054BA44 4C00A58F */  lw         $a1, 0x4C($sp)
   .L0054BA48:
-    /* 44BBC8 0054BA48 283A150C */  jal        func_0054E8A0
+    /* 44BBC8 0054BA48 283A150C */  jal        _Bfree
     /* 44BBCC 0054BA4C 2D20E002 */   daddu     $a0, $s7, $zero
   .L0054BA50:
     /* 44BBD0 0054BA50 4400A58F */  lw         $a1, 0x44($sp)
   .L0054BA54:
-    /* 44BBD4 0054BA54 283A150C */  jal        func_0054E8A0
+    /* 44BBD4 0054BA54 283A150C */  jal        _Bfree
     /* 44BBD8 0054BA58 2D20E002 */   daddu     $a0, $s7, $zero
     /* 44BBDC 0054BA5C 0000A0A2 */  sb         $zero, 0x0($s5)
     /* 44BBE0 0054BA60 0100C227 */  addiu      $v0, $fp, 0x1

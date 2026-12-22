@@ -24,7 +24,7 @@ glabel sceMcFlush
     /* 435084 00534F04 9CFF0224 */   addiu     $v0, $zero, -0x64
   .L00534F08:
     /* 435088 00534F08 6300123C */  lui        $s2, %hi(D_006294FC)
-    /* 43508C 00534F0C 3CEE140C */  jal        func_0053B8F0
+    /* 43508C 00534F0C 3CEE140C */  jal        PollSema
     /* 435090 00534F10 FC94448E */   lw        $a0, %lo(D_006294FC)($s2)
     /* 435094 00534F14 03004104 */  bgez       $v0, .L00534F24
     /* 435098 00534F18 8700073C */   lui       $a3, %hi(D_0086C240)

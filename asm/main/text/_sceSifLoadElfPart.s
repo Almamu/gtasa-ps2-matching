@@ -24,7 +24,7 @@ glabel _sceSifLoadElfPart
     /* 444C8C 00544B0C 2000B1FF */   sd        $s1, 0x20($sp)
     /* 444C90 00544B10 2C004004 */  bltz       $v0, .L00544BC4
     /* 444C94 00544B14 FFFF023C */   lui       $v0, (0xFFFF0000 >> 16)
-    /* 444C98 00544B18 6810150C */  jal        func_005441A0
+    /* 444C98 00544B18 6810150C */  jal        _lf_version
     /* 444C9C 00544B1C 00000000 */   nop
     /* 444CA0 00544B20 04004050 */  beql       $v0, $zero, .L00544B34
     /* 444CA4 00544B24 8700023C */   lui       $v0, %hi(D_00871988)

@@ -58,8 +58,6 @@ typedef struct SkyBlitRasterExt
     void *mipPixels[7];
 } SkyBlitRasterExt;
 
-// A second set of memory functions the driver frees raster palettes with.
-extern RwMemoryFunctions D_008251E4;
 
 RwBool _rwSkyRasterFinaliseStart(void)
 {
@@ -216,7 +214,7 @@ RwBool scaledSpriteClip(RwRect *source, RwRect *destination)
 // cross-jumps their common tail, so hasPalette's `li` is in the arm's block, ready before the shift: 0x0035C868).
 // The mip level array is walked through a pointer taken before the buffer width and the MIPTBP low word: sched1
 // then issues the pointer first and the `li $fp, 0x4000` lands in the first test's delay slot (0x0035C520).
-void skyBlitRasterSetTexRegs(RwRaster *raster)
+void skyRasterSetupForUpload(RwRaster *raster)
 {
     SkyBlitRasterExt *ext = RWPLUGINOFFSET(SkyBlitRasterExt, raster, skyRasterExt);
     RwUInt32 width = 1 << (_rwSkyFindMSB(raster->width - 1) + 1);
@@ -230,7 +228,7 @@ void skyBlitRasterSetTexRegs(RwRaster *raster)
 
     if (ext->palette)
     {
-        D_008251E4.rwfree(ext->palette);
+        RwFree(ext->palette);
         ext->palette = NULL;
     }
     mipPixels = ext->mipPixels;
@@ -333,7 +331,7 @@ extern void spriteUnsetup(void);
 extern RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
 extern void _rwDMAAddPURef(void *header);
 extern int DIntr(void);
-extern int func_005459B0(void); // EIntr (0x005459B0), unnamed in the SDK symbols
+extern int EIntr(void); /* eekernel.h's; EI() calls it */
 
 // A 1555 pixel as a GS 8888 one (alpha 0x80 is opaque).
 #define SKY1555TO8888(p) \
@@ -510,7 +508,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
             srcY += rows;
             RpSkyTexCacheReleaseRaster(blitRaster[rasterNum]);
             RwRasterSubRaster(blitRaster[rasterNum], raster, &srcRect);
-            skyBlitRasterSetTexRegs(blitRaster[rasterNum]);
+            skyRasterSetupForUpload(blitRaster[rasterNum]);
             skyTexCacheAccessRaster(blitRaster[rasterNum], FALSE);
             spriteRender(dstRect.x, dstY, dstRect.x + dstRect.w, dstY + rows, 8, 8, (srcRect.w << 4) - 8,
                           (srcRect.h << 4) - 8, TRUE);
@@ -521,7 +519,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 
         DIntr();
         ext->dmaRefCount++;
-        func_005459B0();
+        EIntr();
         ext->dmaClearCount++;
         if (ext->dmaClearCount == 1)
             _rwDMAAddPURef(ext);
@@ -996,7 +994,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
             srcY += rows;
             RpSkyTexCacheReleaseRaster(blitRaster[rasterNum]);
             RwRasterSubRaster(blitRaster[rasterNum], raster, &srcRect);
-            skyBlitRasterSetTexRegs(blitRaster[rasterNum]);
+            skyRasterSetupForUpload(blitRaster[rasterNum]);
             skyTexCacheAccessRaster(blitRaster[rasterNum], FALSE);
             spriteRender(dstRect.x, dstY >> 16, dstRect.x + dstRect.w, (dstY + dstRows) >> 16, 8, 8,
                           (srcRect.w << 4) - 8, (srcRect.h << 4) - 8, TRUE);
@@ -1007,7 +1005,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
 
         DIntr();
         ext->dmaRefCount++;
-        func_005459B0();
+        EIntr();
         ext->dmaClearCount++;
         if (ext->dmaClearCount == 1)
             _rwDMAAddPURef(ext);
@@ -1575,7 +1573,7 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
             srcY += rows;
             RpSkyTexCacheReleaseRaster(blitRaster[rasterNum]);
             RwRasterSubRaster(blitRaster[rasterNum], raster, &srcRect);
-            skyBlitRasterSetTexRegs(blitRaster[rasterNum]);
+            skyRasterSetupForUpload(blitRaster[rasterNum]);
             skyTexCacheAccessRaster(blitRaster[rasterNum], FALSE);
             spriteRender(dstRect.x, dstY, dstRect.x + dstRect.w, dstY + rows, 8, 8, (srcRect.w << 4) - 8,
                           (srcRect.h << 4) - 8, FALSE);
@@ -1586,7 +1584,7 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
 
         DIntr();
         ext->dmaRefCount++;
-        func_005459B0();
+        EIntr();
         ext->dmaClearCount++;
         if (ext->dmaClearCount == 1)
             _rwDMAAddPURef(ext);

@@ -15,13 +15,13 @@ glabel sceDmaReset
     /* 449ED0 00549D50 3000B1FF */  sd         $s1, 0x30($sp)
     /* 449ED4 00549D54 00E04234 */  ori        $v0, $v0, (0x1000E000 & 0xFFFF)
     /* 449ED8 00549D58 2000B0FF */  sd         $s0, 0x20($sp)
-    /* 449EDC 00549D5C 6500063C */  lui        $a2, %hi(D_00654BE8)
+    /* 449EDC 00549D5C 6500063C */  lui        $a2, %hi(isclr)
     /* 449EE0 00549D60 4000BFFF */  sd         $ra, 0x40($sp)
-    /* 449EE4 00549D64 6300033C */  lui        $v1, %hi(D_0062AC60)
+    /* 449EE4 00549D64 6300033C */  lui        $v1, %hi(dch)
     /* 449EE8 00549D68 2D808000 */  daddu      $s0, $a0, $zero
-    /* 449EEC 00549D6C 60AC6324 */  addiu      $v1, $v1, %lo(D_0062AC60)
+    /* 449EEC 00549D6C 60AC6324 */  addiu      $v1, $v1, %lo(dch)
     /* 449EF0 00549D70 0000458C */  lw         $a1, 0x0($v0)
-    /* 449EF4 00549D74 E84BC624 */  addiu      $a2, $a2, %lo(D_00654BE8)
+    /* 449EF4 00549D74 E84BC624 */  addiu      $a2, $a2, %lo(isclr)
     /* 449EF8 00549D78 09000424 */  addiu      $a0, $zero, 0x9
     /* 449EFC 00549D7C 0100B130 */  andi       $s1, $a1, 0x1
   .L00549D80:

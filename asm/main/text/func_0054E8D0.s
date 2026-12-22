@@ -50,7 +50,7 @@ glabel func_0054E8D0
     /* 44EAE0 0054E960 80101200 */   sll       $v0, $s2, 2
     /* 44EAE4 0054E964 0400258E */  lw         $a1, 0x4($s1)
     /* 44EAE8 0054E968 2D208002 */  daddu      $a0, $s4, $zero
-    /* 44EAEC 0054E96C FE39150C */  jal        func_0054E7F8
+    /* 44EAEC 0054E96C FE39150C */  jal        _Balloc
     /* 44EAF0 0054E970 0100A524 */   addiu     $a1, $a1, 0x1
     /* 44EAF4 0054E974 1000268E */  lw         $a2, 0x10($s1)
     /* 44EAF8 0054E978 2D804000 */  daddu      $s0, $v0, $zero
@@ -61,7 +61,7 @@ glabel func_0054E8D0
     /* 44EB0C 0054E98C 0800C624 */   addiu     $a2, $a2, 0x8
     /* 44EB10 0054E990 2D208002 */  daddu      $a0, $s4, $zero
     /* 44EB14 0054E994 2D282002 */  daddu      $a1, $s1, $zero
-    /* 44EB18 0054E998 283A150C */  jal        func_0054E8A0
+    /* 44EB18 0054E998 283A150C */  jal        _Bfree
     /* 44EB1C 0054E99C 2D880002 */   daddu     $s1, $s0, $zero
     /* 44EB20 0054E9A0 80101200 */  sll        $v0, $s2, 2
   .L0054E9A4:

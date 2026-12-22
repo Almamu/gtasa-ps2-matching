@@ -16,8 +16,8 @@ glabel _sceCd_Poff_Intr
     /* 41CB1C 0051C99C 1000BFFF */  sd         $ra, 0x10($sp)
     /* 41CB20 0051C9A0 0C00A010 */  beqz       $a1, .L0051C9D4
     /* 41CB24 0051C9A4 0000B0FF */   sd        $s0, 0x0($sp)
-    /* 41CB28 0051C9A8 6200023C */  lui        $v0, %hi(D_006277A4)
-    /* 41CB2C 0051C9AC A477438C */  lw         $v1, %lo(D_006277A4)($v0)
+    /* 41CB28 0051C9A8 6200023C */  lui        $v0, %hi(Init_seq)
+    /* 41CB2C 0051C9AC A477438C */  lw         $v1, %lo(Init_seq)($v0)
     /* 41CB30 0051C9B0 09006014 */  bnez       $v1, .L0051C9D8
     /* 41CB34 0051C9B4 1000BFDF */   ld        $ra, 0x10($sp)
     /* 41CB38 0051C9B8 8700023C */  lui        $v0, %hi(D_0086A94C)

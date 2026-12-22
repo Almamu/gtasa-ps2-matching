@@ -25,7 +25,7 @@ glabel func_0054F150
     /* 44F300 0054F180 2D804000 */  daddu      $s0, $v0, $zero
     /* 44F304 0054F184 08000016 */  bnez       $s0, .L0054F1A8
     /* 44F308 0054F188 2D206002 */   daddu     $a0, $s3, $zero
-    /* 44F30C 0054F18C FE39150C */  jal        func_0054E7F8
+    /* 44F30C 0054F18C FE39150C */  jal        _Balloc
     /* 44F310 0054F190 2D280000 */   daddu     $a1, $zero, $zero
     /* 44F314 0054F194 01000324 */  addiu      $v1, $zero, 0x1
     /* 44F318 0054F198 2D584000 */  daddu      $t3, $v0, $zero
@@ -41,7 +41,7 @@ glabel func_0054F150
     /* 44F33C 0054F1BC 2D906001 */  daddu      $s2, $t3, $zero
   .L0054F1C0:
     /* 44F340 0054F1C0 0400258E */  lw         $a1, 0x4($s1)
-    /* 44F344 0054F1C4 FE39150C */  jal        func_0054E7F8
+    /* 44F344 0054F1C4 FE39150C */  jal        _Balloc
     /* 44F348 0054F1C8 2D206002 */   daddu     $a0, $s3, $zero
     /* 44F34C 0054F1CC 14002826 */  addiu      $t0, $s1, 0x14
     /* 44F350 0054F1D0 2D584000 */  daddu      $t3, $v0, $zero

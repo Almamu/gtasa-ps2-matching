@@ -21,7 +21,7 @@ glabel func_0054F548
     /* 44F6E8 0054F568 2DA0C000 */  daddu      $s4, $a2, $zero
     /* 44F6EC 0054F56C 3800B5FF */  sd         $s5, 0x38($sp)
     /* 44F6F0 0054F570 4000BFFF */  sd         $ra, 0x40($sp)
-    /* 44F6F4 0054F574 FE39150C */  jal        func_0054E7F8
+    /* 44F6F4 0054F574 FE39150C */  jal        _Balloc
     /* 44F6F8 0054F578 2DA8E000 */   daddu     $s5, $a3, $zero
     /* 44F6FC 0054F57C 2D984000 */  daddu      $s3, $v0, $zero
     /* 44F700 0054F580 FF7F023C */  lui        $v0, (0x7FFFFFFF >> 16)

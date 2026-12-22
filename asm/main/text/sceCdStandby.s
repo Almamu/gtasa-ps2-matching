@@ -21,16 +21,16 @@ glabel sceCdStandby
     /* 41DB48 0051D9C8 6073140C */  jal        _sceCd_ncmd_prechk
     /* 41DB4C 0051D9CC 0A000424 */   addiu     $a0, $zero, 0xA
     /* 41DB50 0051D9D0 1A004010 */  beqz       $v0, .L0051DA3C
-    /* 41DB54 0051D9D4 6200103C */   lui       $s0, %hi(D_006277E0)
+    /* 41DB54 0051D9D4 6200103C */   lui       $s0, %hi(sceCdCbfunc_num)
     /* 41DB58 0051D9D8 05000224 */  addiu      $v0, $zero, 0x5
-    /* 41DB5C 0051D9DC E07702AE */  sw         $v0, %lo(D_006277E0)($s0)
-    /* 41DB60 0051D9E0 E0770326 */  addiu      $v1, $s0, %lo(D_006277E0)
-    /* 41DB64 0051D9E4 6200113C */  lui        $s1, %hi(D_006277B4)
+    /* 41DB5C 0051D9DC E07702AE */  sw         $v0, %lo(sceCdCbfunc_num)($s0)
+    /* 41DB60 0051D9E0 E0770326 */  addiu      $v1, $s0, %lo(sceCdCbfunc_num)
+    /* 41DB64 0051D9E4 6200113C */  lui        $s1, %hi(_sceCd_c_cb_sem)
     /* 41DB68 0051D9E8 01000224 */  addiu      $v0, $zero, 0x1
-    /* 41DB6C 0051D9EC 6300043C */  lui        $a0, %hi(D_00628950)
+    /* 41DB6C 0051D9EC 6300043C */  lui        $a0, %hi(_sceCd_cd_ncmd)
     /* 41DB70 0051D9F0 52000B3C */  lui        $t3, %hi(_sceCd_cd_callback)
-    /* 41DB74 0051D9F4 B47722AE */  sw         $v0, %lo(D_006277B4)($s1)
-    /* 41DB78 0051D9F8 50898424 */  addiu      $a0, $a0, %lo(D_00628950)
+    /* 41DB74 0051D9F4 B47722AE */  sw         $v0, %lo(_sceCd_c_cb_sem)($s1)
+    /* 41DB78 0051D9F8 50898424 */  addiu      $a0, $a0, %lo(_sceCd_cd_ncmd)
     /* 41DB7C 0051D9FC 0000A3AF */  sw         $v1, 0x0($sp)
     /* 41DB80 0051DA00 C0C46B25 */  addiu      $t3, $t3, %lo(_sceCd_cd_callback)
     /* 41DB84 0051DA04 06000524 */  addiu      $a1, $zero, 0x6
@@ -42,11 +42,11 @@ glabel sceCdStandby
     /* 41DB9C 0051DA1C 2D500000 */   daddu     $t2, $zero, $zero
     /* 41DBA0 0051DA20 07004304 */  bgezl      $v0, .L0051DA40
     /* 41DBA4 0051DA24 01000224 */   addiu     $v0, $zero, 0x1
-    /* 41DBA8 0051DA28 E07700AE */  sw         $zero, %lo(D_006277E0)($s0)
-    /* 41DBAC 0051DA2C 6200023C */  lui        $v0, %hi(D_006277A8)
-    /* 41DBB0 0051DA30 B47720AE */  sw         $zero, %lo(D_006277B4)($s1)
+    /* 41DBA8 0051DA28 E07700AE */  sw         $zero, %lo(sceCdCbfunc_num)($s0)
+    /* 41DBAC 0051DA2C 6200023C */  lui        $v0, %hi(_sceCd_ncmd_semid)
+    /* 41DBB0 0051DA30 B47720AE */  sw         $zero, %lo(_sceCd_c_cb_sem)($s1)
     /* 41DBB4 0051DA34 30EE140C */  jal        SignalSema
-    /* 41DBB8 0051DA38 A877448C */   lw        $a0, %lo(D_006277A8)($v0)
+    /* 41DBB8 0051DA38 A877448C */   lw        $a0, %lo(_sceCd_ncmd_semid)($v0)
   .L0051DA3C:
     /* 41DBBC 0051DA3C 2D100000 */  daddu      $v0, $zero, $zero
   .L0051DA40:

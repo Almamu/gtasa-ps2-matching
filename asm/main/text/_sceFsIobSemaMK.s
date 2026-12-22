@@ -13,9 +13,9 @@ glabel _sceFsIobSemaMK
     /* 440098 0053FF18 C0FFBD27 */  addiu      $sp, $sp, -0x40
     /* 44009C 0053FF1C FFFF0324 */  addiu      $v1, $zero, -0x1
     /* 4400A0 0053FF20 2000B0FF */  sd         $s0, 0x20($sp)
-    /* 4400A4 0053FF24 6300103C */  lui        $s0, %hi(D_006295D0)
+    /* 4400A4 0053FF24 6300103C */  lui        $s0, %hi(_fs_iob_semid)
     /* 4400A8 0053FF28 3000BFFF */  sd         $ra, 0x30($sp)
-    /* 4400AC 0053FF2C D095028E */  lw         $v0, %lo(D_006295D0)($s0)
+    /* 4400AC 0053FF2C D095028E */  lw         $v0, %lo(_fs_iob_semid)($s0)
     /* 4400B0 0053FF30 12004314 */  bne        $v0, $v1, .L0053FF7C
     /* 4400B4 0053FF34 3000BFDF */   ld        $ra, 0x30($sp)
     /* 4400B8 0053FF38 6500023C */  lui        $v0, %hi(D_00654300)
@@ -27,7 +27,7 @@ glabel _sceFsIobSemaMK
     /* 4400D0 0053FF50 28EE140C */  jal        CreateSema
     /* 4400D4 0053FF54 0800A3AF */   sw        $v1, 0x8($sp)
     /* 4400D8 0053FF58 6500033C */  lui        $v1, %hi(D_00654310)
-    /* 4400DC 0053FF5C D09502AE */  sw         $v0, %lo(D_006295D0)($s0)
+    /* 4400DC 0053FF5C D09502AE */  sw         $v0, %lo(_fs_iob_semid)($s0)
     /* 4400E0 0053FF60 10436324 */  addiu      $v1, $v1, %lo(D_00654310)
     /* 4400E4 0053FF64 2D20A003 */  daddu      $a0, $sp, $zero
     /* 4400E8 0053FF68 28EE140C */  jal        CreateSema

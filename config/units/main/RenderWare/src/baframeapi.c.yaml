@@ -40,7 +40,7 @@ matched:
 - frameModule
 - frameTKList
 - rwFrameCloneRecurse
-- rwFrameInternalInit
+- _rwFrameInit
 constants:
   rwFrameDestroyRecurse: 0x0033FF98
   rwSetHierarchyRoot: 0x0033FF40

@@ -56,7 +56,7 @@ glabel scePadSetActAlign
     /* 4330B4 00532F34 2D106000 */   daddu     $v0, $v1, $zero
     /* 4330B8 00532F38 2D204002 */  daddu      $a0, $s2, $zero
     /* 4330BC 00532F3C 2D282002 */  daddu      $a1, $s1, $zero
-    /* 4330C0 00532F40 1CCA140C */  jal        func_00532870
+    /* 4330C0 00532F40 1CCA140C */  jal        scePadSetReqState
     /* 4330C4 00532F44 02000624 */   addiu     $a2, $zero, 0x2
     /* 4330C8 00532F48 1400038E */  lw         $v1, 0x14($s0)
     /* 4330CC 00532F4C 2D106000 */  daddu      $v0, $v1, $zero

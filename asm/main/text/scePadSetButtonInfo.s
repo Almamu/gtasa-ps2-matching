@@ -45,7 +45,7 @@ glabel scePadSetButtonInfo
     /* 43321C 0053309C 2D106000 */   daddu     $v0, $v1, $zero
     /* 433220 005330A0 2D204002 */  daddu      $a0, $s2, $zero
     /* 433224 005330A4 2D282002 */  daddu      $a1, $s1, $zero
-    /* 433228 005330A8 1CCA140C */  jal        func_00532870
+    /* 433228 005330A8 1CCA140C */  jal        scePadSetReqState
     /* 43322C 005330AC 02000624 */   addiu     $a2, $zero, 0x2
     /* 433230 005330B0 1000038E */  lw         $v1, 0x10($s0)
     /* 433234 005330B4 2D106000 */  daddu      $v0, $v1, $zero

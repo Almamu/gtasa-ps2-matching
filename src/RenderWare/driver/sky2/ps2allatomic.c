@@ -900,7 +900,7 @@ typedef struct SkyMatNodeData
 
 /* the lights' upload packet: its VIF tag and up to 128 qwords of lights (name invented) */
 RwUInt128 skyLightsPacket[129];
-extern RwRGBA D_00667BD8[];
+extern RwRGBA ps2AllDefaultMatCol[]; /* opaque white, a mesh's colour when the material doesn't modulate (name invented) */
 extern RwInt32 _rxPipelineGlobalsOffset;
 extern RwModuleInfo resourcesModule;
 extern void openVU1LightingBatch(RwMatrix *transform, RwReal *lights, RwUInt32 numQW);
@@ -1000,7 +1000,7 @@ RwBool PS2AllNodeBody(RxPipelineNode *self, const RxPipelineNodeParam *params)
         for (n = 0; n < meshHeader->numMeshes; n++)
         {
             RxPipeline *matPipe;
-            RwRGBA matCol = D_00667BD8[0];
+            RwRGBA matCol = ps2AllDefaultMatCol[0];
 
             matPipe = objPvtData->materialPipeline;
             if (!matPipe)

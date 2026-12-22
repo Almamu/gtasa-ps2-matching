@@ -24,9 +24,9 @@ glabel sceGsResetPath
     /* 447EDC 00547D5C 00028434 */  ori        $a0, $a0, 0x200
     /* 447EE0 00547D60 00E0C448 */  ctc2.ni    $a0, $vi28
     /* 447EE4 00547D64 0F040000 */  sync.p
-    /* 447EE8 00547D68 6300053C */  lui        $a1, %hi(D_0062AC20)
+    /* 447EE8 00547D68 6300053C */  lui        $a1, %hi(init_vif_regs)
     /* 447EEC 00547D6C 0010063C */  lui        $a2, (0x10005000 >> 16)
-    /* 447EF0 00547D70 20ACA524 */  addiu      $a1, $a1, %lo(D_0062AC20)
+    /* 447EF0 00547D70 20ACA524 */  addiu      $a1, $a1, %lo(init_vif_regs)
     /* 447EF4 00547D74 0050C634 */  ori        $a2, $a2, (0x10005000 & 0xFFFF)
     /* 447EF8 00547D78 0000A478 */  lq         $a0, 0x0($a1)
     /* 447EFC 00547D7C 0010033C */  lui        $v1, (0x10003000 >> 16)
