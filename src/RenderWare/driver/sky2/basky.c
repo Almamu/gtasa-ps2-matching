@@ -4071,9 +4071,7 @@ RwBool func_00357E08(void)
 
 /* The four DMA chains the device's flip sends (SkyDisplayBuffers' chain), one per frame buffer and field: each sets
  * the frame buffer up as a texture and draws it as one sprite onto the display buffer, scaled to the display's size,
- * then puts the draw environment back (device START, 0x0035992C; name invented).
- * Not matched yet (#1487): first draft, the structure only: 446 instructions to the game's 456; the packet's index,
- * which the game keeps in a dozen registers, and the second field's display environment are what's furthest off */
+ * then puts the draw environment back (device START, 0x0035992C; name invented); func_003581E8 builds them */
 u_long128 D_00829DC0[20];
 u_long128 D_00829F00[20];
 u_long128 D_0082A040[20];
@@ -4091,52 +4089,25 @@ u_long128 D_0082A180[20];
  * $t4 across the three __floatdisf calls, saved around them in caller-save's slot (sq/lq at 0x60, the GPRs' save
  * mode being TImode, so the frame is 0x130), which global.c's CALLER_SAVE_PROFITABLE only allows above 4 refs per
  * call crossed (13 loop-weighted refs; one statement gives 10 and a call-saved register).
- * The first ST pair's s is taken as bits before t's conversion (the game's mfc1 into $s0 ahead of the second
- * __floatdisf, 0x003586A0): that short value crossing the call outranks buf in global allocation and takes $s0, so buf
- * is in $s1 and buffers in $s2, as the game's (kept as a float, s crossed the call in $f20 and buf took $s0).
  * Every register but the clip-mode test's goes through tmp, the constant zeros and the draw environment's loads too
  * (the game's ld straight into $t2, 0x0035883C; daddu $t2, $zero, $zero, 0x00358440), the clamp's maxima are long
  * arithmetic (daddiu, 0x003584B0) and the loop's bound is unsigned (sltiu, 0x00358890) while i stays signed for
- * field's shift (sra, 0x00358358); with i's increment ahead of the cache sync (0x00358884) that gave 391 lines, 276.
- * Not matched yet (#1487): draft, the same flow (453 instructions to the game's 456). Left: the register allocation.
- * ltmp, tmp1 and tmp are one register up ($t2/$t3 for the game's $t1/$t2) because sched1 computes the register block's
- * store addresses (index copy + buf) early and one of those locals reaches $t1 (bb 13, pseudo 263), where the game
- * adds each just before its store (0x00358430); then the index copies and field (one more ref) differ. A statement
- * macro around each store (with or without its MAKE128) drops the index copies altogether (417 instructions).
- * The game's block holds the same 81 instructions (but the ZBUF PSM's dsll), so it isn't more ready work: replaying
- * sched1 (tools/gccsim/sched.py), the stores are a chain (priorities 23 down to 2) and each address add, at its
- * store's priority plus one, issues as soon as an ALU is free (the ZBUF's at t=11, DTHE's at t=15 over the clamp's
- * shift by luid, CLAMP's at t=20). The display mode's loads (int fields, alias set 1) don't wait for the quadword
- * stores and fill the early cycles; the game's come after the SCISSOR and TEST stores (0x0035848C-0x003584A4), as if
- * they depended on them, which would hold the clamp and DTHE work, and so the adds, back. No division or other
- * barrier sits between the stores (no trap in the game), and the add reads registers only (buf in $s1 throughout).
- * Making them depend doesn't hold the adds back, though: read through a union (alias set 0), the DTHE's depth load
- * waits for the ZBUF store and its slots go to the adds (the ZBUF's at t=7, not 11; 369 lines; all three loads, 334,
- * all the stores through a union, 338, the -fno-strict-aliasing result). The game's registers say each add comes
- * after its value: the DTHE's address in $a1 once the CLAMP's frameWidth chain has died there (0x003584F8), the
- * CLAMP's in $v0 after the ZBUF's PSM chain (0x00358510), the ZBUF's in $t0, so ltmp's $t1 is free (pseudos 274,
- * 290 and 264; ours $t0, $a3 and $t1).
- * Statement macros (do-while(0)) don't fit either: any loop note inside the body (the register block FRAME to
- * CLAMP, XYOFFSET to CLAMP or SCISSOR to CLAMP as one; each register's value and store as one; the tags and the
- * registers through RGBAQ; the whole body) drops the index copies (414 instructions, 404-444 lines), and one around
- * the loop, with or without the scales before it, moves the prologue (459 instructions, 323-491).
- * The index copies' inputs are ready from the block's start in both: the copies the block's adds read are set once
- * at the top (0x00358388-0x003583DC) and die in the adds; the +0x70 steps (0x00358518-0x00358568) are the later
- * registers' copies, after the CLAMP store in ours as in the game. Stepping n otherwise changes nothing (`buf[n] =
- * ltmp; n++`, `n += 1`, `*(buf + n++)`, an unsigned n, n cleared before the buffer's choice: 229); n cleared after
- * it, at field's test or before the tags, 383 (430 instructions); constant indices or a write pointer drop the
- * copies (352 and 370 instructions).
- * TEX0 is built from 32-bit pieces in the game: TBW as (fw >> 6) << 14 in 32 bits then zero-extended, the PSM as an
- * int shifted 64-bit, the constant fields in one (0xAA80 << 20) and FBP an int or'd in after the arms, the tail they
- * share (0x00358570-0x00358600). With the arms so, each allocates its own (the constant in $a1 and $a3) and only the
- * tail merges, as the game's; that gave 276 lines, 230. FBP is shifted as a statement of its own: or'd straight in,
- * combine knows its nine bits and widens the int shift to a dsll (the game's sll, 0x003585FC; 229). Left there: the
- * PSM's shift is scheduled a little early, and the tail's ors go into tmp's register, not $v1 then tmp's
- * (0x003585F8; the arms in tmp1, 226; in a u_long of their own, 230). The ZBUF's PSM as an int too gives
- * the game's dsll 24 (0x003584E0) but 268 lines, the schedule around it moving; a fields-wide SCE_GS_SET_TEX0 with
- * an int FBP << 5 inside it, 276. TEX1's MMAG and MMIN are one register holding 1 (li $v0, 1, then sll 5 and sll 6,
- * 0x00358604): a value the compiler can't fold there; a function-scope 1 is folded (0x20 | 0x41), and so is a
- * loop-scope one (244 lines). */
+ * field's shift (sra, 0x00358358).
+ * The computed registers (ZBUF, CLAMP, TEX0, TEX1, ST, XYZ2) are written out field by field from the highest down,
+ * not with the SCE_GS_SET_* macros: fold moves a constant field out of the way differently for each order, and the
+ * high-first order gives the game's (zbp | ZMSK) before the PSM's or (0x003584DC), the clamp's maxima or'd before
+ * its modes (0x003584E8), TEX0's PSM or'd last into the arms' value and FBP's shift after the arms' tail
+ * (0x003585F8), and t's bits shifted first in each ST (0x003586F8). With the macros' order the register block's
+ * values were built in a different order and its store addresses (index copy + buf) were scheduled early, which
+ * put ltmp, tmp1 and tmp one register up.
+ * TEX1's filters are a variable set after field's test (li $v0, 1 then sll 5 and sll 6, 0x00358604): set once in
+ * the loop past a branch, loop.c leaves it and its shifts in the loop, cse doesn't see it at TEX1 and gcse can't put
+ * a constant in a shift, so local-alloc's REG_EQUIV has reload load the 1 where it is used. Set at the top of the
+ * loop it is hoisted with the shifts (one constant, 0x61).
+ * Each ST pair's s is taken as bits before t's conversion: the first's crosses the second __floatdisf (the game's
+ * mfc1 into $s0, 0x003586A0) and outranks buf in global allocation, so buf is in $s1 and buffers in $s2; the
+ * second's is a value of its own in $a0 across t's branches (0x00358780). The first t tests field the other way
+ * round from the second (beqz, 0x003586B0). */
 void func_003581E8(SkyDisplayBuffers *buffers)
 {
     RwInt32 i;
@@ -4159,8 +4130,9 @@ void func_003581E8(SkyDisplayBuffers *buffers)
         RwInt32 n = 0;
         RwInt32 field;
         RwReal s, t;
-        u_long sBits;
-        RwInt32 fbp;
+        RwUInt32 sBits;
+        RwUInt32 sBits2;
+        RwUInt32 filter;
 
         if (i == 0)
         {
@@ -4185,6 +4157,8 @@ void func_003581E8(SkyDisplayBuffers *buffers)
             field = i >> 1;
             field &= 1;
         }
+
+        filter = SCE_GS_LINEAR;
 
         /* the DMA tag and the GIF tag for 18 registers */
         tmp = 0x70000013;
@@ -4223,7 +4197,7 @@ void func_003581E8(SkyDisplayBuffers *buffers)
         MAKE128(ltmp, tmp1, tmp);
         buf[n++] = ltmp;
 
-        tmp = SCE_GS_SET_ZBUF(buffers->dBuff.draw11.zbuf1.ZBP, buffers->dBuff.draw11.zbuf1.PSM, 1);
+        tmp = ((u_long)1 << 32) | (buffers->dBuff.draw11.zbuf1.PSM << 24) | buffers->dBuff.draw11.zbuf1.ZBP;
         tmp1 = SCE_GS_ZBUF_1;
         MAKE128(ltmp, tmp1, tmp);
         buf[n++] = ltmp;
@@ -4232,7 +4206,7 @@ void func_003581E8(SkyDisplayBuffers *buffers)
         MAKE128(ltmp, tmp1, (RwUInt32)D_0082A3D0.displayDepth < 24);
         buf[n++] = ltmp;
 
-        tmp = SCE_GS_SET_CLAMP(2, 2, 0, D_0082A3D0.frameWidth - 1L, 0, D_0082A3D0.frameHeight - 1L);
+        tmp = ((u_long)(D_0082A3D0.frameHeight - 1L) << 34) | ((u_long)(D_0082A3D0.frameWidth - 1L) << 14) | (2 << 2) | 2;
         tmp1 = SCE_GS_CLAMP_1;
         MAKE128(ltmp, tmp1, tmp);
         buf[n++] = ltmp;
@@ -4240,23 +4214,19 @@ void func_003581E8(SkyDisplayBuffers *buffers)
         /* the frame buffer as the texture */
         if (i & 1)
         {
-            fbp = buffers->dBuff.draw11.frame1.FBP;
-            tmp = (RwUInt32)((RwUInt32)D_0082A3D0.frameWidth >> 6 << 14) |
-                  SCE_GS_SET_TEX0(0, 0, (RwInt32)buffers->dBuff.draw11.frame1.PSM, 10, 10, 0, 1, 0, 0, 0, 0, 0);
+            tmp = ((u_long)1 << 35) | ((u_long)10 << 30) | ((u_long)10 << 26) | (buffers->dBuff.draw11.frame1.PSM << 20) |
+                  ((RwUInt32)D_0082A3D0.frameWidth >> 6 << 14) | ((RwUInt32)buffers->dBuff.draw11.frame1.FBP << 5);
         }
         else
         {
-            fbp = buffers->dBuff.draw01.frame1.FBP;
-            tmp = (RwUInt32)((RwUInt32)D_0082A3D0.frameWidth >> 6 << 14) |
-                  SCE_GS_SET_TEX0(0, 0, (RwInt32)buffers->dBuff.draw01.frame1.PSM, 10, 10, 0, 1, 0, 0, 0, 0, 0);
+            tmp = ((u_long)1 << 35) | ((u_long)10 << 30) | ((u_long)10 << 26) | (buffers->dBuff.draw01.frame1.PSM << 20) |
+                  ((RwUInt32)D_0082A3D0.frameWidth >> 6 << 14) | ((RwUInt32)buffers->dBuff.draw01.frame1.FBP << 5);
         }
-        fbp <<= 5;
-        tmp |= fbp;
         tmp1 = SCE_GS_TEX0_1;
         MAKE128(ltmp, tmp1, tmp);
         buf[n++] = ltmp;
 
-        tmp = SCE_GS_SET_TEX1(1, 0, 1, 1, 0, 0, 0);
+        tmp = (filter << 6) | (filter << 5) | 1; /* MMIN, MMAG, LCM */
         tmp1 = SCE_GS_TEX1_1;
         MAKE128(ltmp, tmp1, tmp);
         buf[n++] = ltmp;
@@ -4274,8 +4244,8 @@ void func_003581E8(SkyDisplayBuffers *buffers)
         /* the sprite: texel coordinates in 1/16384ths, the corners in 1/16ths */
         s = (RwReal)(long)lxScale * (1.0f / 16384.0f);
         sBits = *(RwUInt32 *)&s;
-        t = (RwReal)(long)(field ? lyScaleField : lyScale) * (1.0f / 16384.0f);
-        tmp = sBits | ((u_long)*(RwUInt32 *)&t << 32);
+        t = (RwReal)(long)(!field ? lyScale : lyScaleField) * (1.0f / 16384.0f);
+        tmp = ((u_long)*(RwUInt32 *)&t << 32) | sBits;
         tmp1 = SCE_GS_ST;
         MAKE128(ltmp, tmp1, tmp);
         buf[n++] = ltmp;
@@ -4285,12 +4255,13 @@ void func_003581E8(SkyDisplayBuffers *buffers)
         buf[n++] = ltmp;
 
         s = (RwReal)(RwUInt32)((D_0082A3D0.frameWidth << 4) + xScale) * (1.0f / 16384.0f);
+        sBits2 = *(RwUInt32 *)&s;
         t = (RwReal)(RwUInt32)((D_0082A3D0.frameHeight << 4) + (field ? yScaleField : yScale)) * (1.0f / 16384.0f);
-        tmp = (u_long)*(RwUInt32 *)&s | ((u_long)*(RwUInt32 *)&t << 32);
+        tmp = ((u_long)*(RwUInt32 *)&t << 32) | sBits2;
         tmp1 = SCE_GS_ST;
         MAKE128(ltmp, tmp1, tmp);
         buf[n++] = ltmp;
-        tmp = (D_0082A3D0.displayWidth << 4) | (D_0082A3D0.displayHeight << 20);
+        tmp = (D_0082A3D0.displayHeight << 20) | (D_0082A3D0.displayWidth << 4);
         tmp1 = SCE_GS_XYZ2;
         MAKE128(ltmp, tmp1, tmp);
         buf[n++] = ltmp;
