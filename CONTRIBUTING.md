@@ -993,6 +993,14 @@ function; optional reloads never take one). So a block move's four scratch regis
 unaligned struct copy's `ldl`/`ldr`), always `$v0`-`$a1`, rotate: the first chunk gets `$v0` when no reload came
 before, `$a0` when the last one took `$v1` (basky.c's SkyCameraBeginUpdate, 0x003514C0).
 
+**Spill slots give pseudo order.** Reload gives each pseudo left in memory its stack slot in pseudo-number order
+(alter_reg over the pseudos, lowest first). User variables are numbered at their declaration, and temporaries (loop
+hoists, address loads) as the code using them is expanded. So the game's spill layout gives the order of the
+declarations and the code: a slot below one we have, or two arms' values in slots of their own where we share one,
+names a variable declared later or per arm. skyblit.c's _rwSkyRasterRenderScaled: the game's case 21 slots run locked,
+the 8-bit arm's palette, that loop's hoisted skyCurRas, the 4-bit arm's palette, its skyCurRas
+(0x0035F3E4-0x0035F878), so each arm declares its own palette (105 lines differing to 66).
+
 **Other rules found so far** (the function comments cite the addresses):
 
 - loop.c rewrites a counted loop's exit test onto one of the counter's givs: the first in the giv list (the loop
