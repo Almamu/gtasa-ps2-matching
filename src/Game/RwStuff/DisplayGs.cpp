@@ -49,7 +49,11 @@ extern "C" Ps2VideoMode *func_0035AB98();
 // stores and a chained assignment both give. Every way of reaching the ALP bytes gives them an exact one-byte alias
 // range (CONTRIBUTING.md); only a structure copy through a cast pointer is wider, and it copies through the FPU. The
 // optimiser forced off (a scratch compiler) gives 93, but that leaves the loop a loop (450 instructions) and the
-// chained assignment at 137, and the game shows no asm to turn it off (2026-12-22). Name unknown
+// chained assignment at 137, and the game shows no asm to turn it off (2026-12-22). The second field's loads do stay
+// after the chain stores when those go through a local pointer (`void **chain = D_00829CD0.chain;` then a loop or a
+// chained assignment: 54-55, everything after the first block the game's), but that pointer then stays in a register
+// where the game's stores are absolute; through an inline accessor, a cast or one struct holding both buffers (as
+// skygraphics.cpp's SkyFlipData) the stores are absolute and exact again (109) (2026-12-22). Name unknown
 extern "C" void func_00511C40()
 {
     BuildGalleryDisplayPacket(&D_0086A240, 21);
