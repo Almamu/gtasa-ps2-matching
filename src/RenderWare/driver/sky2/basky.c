@@ -4352,10 +4352,13 @@ extern void func_003581E8(SkyDisplayBuffers *buffers);
  * The second field's display settings are made a display at a time (its masks' registers, 0x003595C0), and the
  * XYOFFSET copy comes first, as a u_long: its destination is the base cse makes for the block's addresses
  * (draw11.xyoffset1, 0x00359718; a struct copy takes the symbol's own address).
- * Not matched yet (#1487): draft (808/836 words in place). Left: that block's local-alloc (the game's TEST bits in
- * $a1 and the D_STAT address in $a0, 0x0035971C; gcc-regalloc gives the game's with one more ref of the 0x140B,
- * which only two ORs use), the sync loop's bnel before it (0x00359710) and the register shadows' loads and shifts
- * (0x003598C0: the game loads FRAME, ZBUF then TEST and shifts the y offset first into $v1). */
+ * The D_STAT clear after the first sync comes before the XYOFFSET copy and the TEST bits: that gives the block's
+ * schedule and registers (the TEST bits in $a1, the D_STAT address in $a0, 0x0035971C) and the sync loop's bnel.
+ * Not matched yet (#1487): draft (824/836 words in place). Left: the register shadows' loads and shifts (0x003598C0:
+ * the game loads FRAME, ZBUF then TEST and shifts the y offset first into $v1, the x offset in $v0). gcc-regalloc
+ * gives the game's with one more ref of the x offset's shift (local block 48: `--refs 1026=3`), which ties with
+ * the y offset's at 8000 and loses on qty order; storing the x offset first gives the registers but the game's
+ * order is y first, and a shared `xyOffset >> 4` lengthens its life instead. */
 RwBool func_00358C60(void)
 {
     RwUInt32 base, pages;
@@ -4579,10 +4582,10 @@ RwBool func_00358C60(void)
     {
     }
 
+    DPUT_D_STAT(1 << SCE_DMA_VIF1);
     *(u_long *)&D_008299A0.dBuff.draw11.xyoffset1 = *(u_long *)&D_008299A0.dBuff.draw01.xyoffset1;
     *(u_long *)&D_008299A0.dBuff.draw01.test1 |= 0x140B;
     *(u_long *)&D_008299A0.dBuff.draw11.test1 |= 0x140B;
-    DPUT_D_STAT(1 << SCE_DMA_VIF1);
     D_008299A0.pad.disp[0] = D_008299A0.dBuff.disp[0];
     D_008299A0.pad.disp[1] = D_008299A0.dBuff.disp[1];
     D_008299A0.pad.fieldCopy = D_008299A0.pad.field;
