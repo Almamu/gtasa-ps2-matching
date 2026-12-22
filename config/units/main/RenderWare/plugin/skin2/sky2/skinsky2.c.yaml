@@ -4,3 +4,4 @@ flags: -O3 -ffast-math -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
 - _rpSkinWeightsInstancing
 - func_003C2228
+- func_003C2ED8

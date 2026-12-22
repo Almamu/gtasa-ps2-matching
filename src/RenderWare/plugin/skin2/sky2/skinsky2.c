@@ -612,6 +612,16 @@ extern RwUInt128 *D_0066C270;
     }                                                                                              \
     MACRO_STOP
 
+/* One quadword into the packet, as ADD_TO_PKT (ps2allbridge.h) does on the global packet pointer: a statement macro,
+ * whose loop note keeps each store in its place, so the matrix copies load their first quadword last (0x003C3590).
+ * Macro name invented. */
+#define SkinAddQW(_pkt, _q)                                                                        \
+    MACRO_START                                                                                    \
+    {                                                                                              \
+        *(_pkt)++ = (_q);                                                                          \
+    }                                                                                              \
+    MACRO_STOP
+
 /* The matrices' VIF codes: STCYCL 1/1 and an UNPACK V4-32 of _numQW quadwords to VU1 memory 0x2BC, after a DMA tag
  * for them. Macro name invented. */
 #define SkinAddUnpackTag(_pkt, _numQW)                                                             \
@@ -621,25 +631,24 @@ extern RwUInt128 *D_0066C270;
                                                                                                    \
         MAKE128x32(_ltmp, 0x6C0002BC | (((_numQW) & 0xFF) << 16), 0x01000101, 0,                     \
                    0x10000000 | (_numQW));                                                         \
-        *(_pkt)++ = _ltmp;                                                                         \
+        SkinAddQW(_pkt, _ltmp);                                                                    \
     }                                                                                              \
     MACRO_STOP
 
-/* One matrix's four quadwords. Macro name invented. */
+/* One matrix's four quadwords: a block, not a statement macro (its loop note would make the first load a barrier the
+ * others wait for). Macro name invented. */
 #define SkinAddMatrix(_pkt, _matrix)                                                               \
-    MACRO_START                                                                                    \
     {                                                                                              \
         RwUInt128 _q0 = ((const RwUInt128 *)(_matrix))[0];                                         \
         RwUInt128 _q1 = ((const RwUInt128 *)(_matrix))[1];                                         \
         RwUInt128 _q2 = ((const RwUInt128 *)(_matrix))[2];                                         \
         RwUInt128 _q3 = ((const RwUInt128 *)(_matrix))[3];                                         \
                                                                                                    \
-        *(_pkt)++ = _q0;                                                                           \
-        *(_pkt)++ = _q1;                                                                           \
-        *(_pkt)++ = _q2;                                                                           \
-        *(_pkt)++ = _q3;                                                                           \
-    }                                                                                              \
-    MACRO_STOP
+        SkinAddQW(_pkt, _q0);                                                                      \
+        SkinAddQW(_pkt, _q1);                                                                      \
+        SkinAddQW(_pkt, _q2);                                                                      \
+        SkinAddQW(_pkt, _q3);                                                                      \
+    }
 
 /* Every bone's matrix. Macro name invented. */
 #define SkinAddMatrices(_pkt, _matrixArray, _numBones)                                             \
@@ -663,7 +672,7 @@ static void SkinAtomicPS2AllFrustumTest(RpAtomic *atomic, SkyFrustumTestResult *
  * order), lit by D_006011C0.lightingCallBack when one is set, then the bones' matrices (_rpSkinPrepareAtomicMatrix)
  * sent to VU1 memory 0x2BC with STCYCL 1/1 and an UNPACK V4-32. DefaultPipelinePS2.cpp's DefaultSkinAtomicPipelineSetup
  * is the game's copy of it.
- * The upload is statement macros nested in statement macros (SkinAddUnpackTag, SkinAddMatrices, SkinAddMatrix): their
+ * The upload is statement macros nested in statement macros (SkinAddUnpackTag, SkinAddMatrices, SkinAddQW): their
  * loop notes weigh numBones' and numQW's uses so that global allocation gives them $fp and $s7 as the game has them
  * (0x003C2F2C, 0x003C3180), leaving the light loop's RWSRCGLOBAL address without a register (rebuilt in the loop,
  * 0x003C33DC); RpAtomicPS2AllMatModulateSetupMacro is an expression, so that the callback's address is scheduled into
@@ -671,14 +680,9 @@ static void SkinAtomicPS2AllFrustumTest(RpAtomic *atomic, SkyFrustumTestResult *
  * headers.
  * The scale's square root is a statement macro of its own, as in ps2allatomic.c's lighting, which puts the 1/length
  * block before it (0x003C3330, its bc1t goes back).
- * Not matched yet (522 instructions, 52 differing): the unrolled copies of the matrix loop load the first quadword
- * last in the game (0x003C3580) where ee-gcc loads it first, the packet pointer's giv step falling into the next copy.
- * The RTL has the four loads in source order (the biv's register goes to the last one, the fourth quadword's, as in
- * the game), and two things put the first one first: it heads the chain of stores through the moving packet pointer
- * (sched1 priority 13, the others 12, in the remainder copies), and in the unrolled copies after the first it is
- * SkinAddMatrix's first insn, so its loop note makes it a barrier the other loads depend on. Without the inner
- * statement macro the barrier goes, but the loop's increments then move into the copies (114 lines differ); loading
- * the first quadword last in the source gives the givs other registers (126). */
+ * The matrix loop's unrolled copies load the first quadword last (0x003C3590): each store is a statement macro of its
+ * own (SkinAddQW), so the store chain through the moving packet pointer is cut by loop notes and the first load no
+ * longer heads it, and SkinAddMatrix is a plain block, so its first load is no barrier. */
 RwBool func_003C2ED8(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **transform)
 {
     RpAtomic *atomic;
