@@ -834,7 +834,7 @@ Int32 *CRunningScript::GetPointerToLocalArrayElement(UInt32 BaseAddress, UInt16 
     }
 }
 
-// not inlined: the PS2 calls it (func_001F7110) from the functions after it that read array arguments, which inline
+// not inlined: the PS2 calls it (at 1f7110) from the functions after it that read array arguments, which inline
 // GetPointerToLocalVariable, so it was kept out of line on its own
 #pragma auto_inline off
 void CRunningScript::ReadArrayInformation(Int32 bUpdatePC, UInt16 *pReturnArrayBaseAddress, Int32 *pReturnArrayIndex)
