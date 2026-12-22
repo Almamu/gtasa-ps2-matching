@@ -920,14 +920,15 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
 // pixels, before the source row is stepped (the copy to $s0, 0x0035E94C); the 8-bit sources pass their CLUT lookup
 // to the blend directly, as in _rwSkyRasterRender. srcH is declared and read before srcW (their spill slots,
 // 0x0035E778).
-// Each of the 8-bit and 4-bit case's two palette variables (one per entry size) serves both source depths, as in
-// _rwSkyRasterRender but declared in the case (the system-memory block's pair gives 564 lines differing here); the
-// 4-bit loops' source column is one variable of the block, as the column counter and error are.
-// TODO(#1269): near-miss (1440 instructions to the original's 1432, the same cases, loops and blends). Left: register
-// allocation (srcRow takes $s4 where the game has the blends' 0xFF00 mask there and srcRow in $s5; the 8-bit 8888
-// palette case spills the palette and hoists the blend's 0x80, where the game keeps the palette in $t8 and doesn't,
-// 0x0035EF50-0x0035EFF4; the original spills the raster to the stack, here $fp holds it, so the blends' stores aren't
-// cross-jumped into one tail).
+// The 8888-destination case's two palette variables (one per entry size) serve both source depths, as in
+// _rwSkyRasterRender but declared in the case (the system-memory block's pair gives 564 lines differing here). The
+// 1555-destination case declares each palette in its own arm: the spilled palettes' stack slots then come after the
+// locked flag's and interleave with the hoisted skyCurRas loads as the game's do (0x0035F540-0x0035F878), and the
+// 4-bit 8888 arm's two blends get the same registers, so the even pixel's blend is cross-jumped into the odd one's
+// (0x0035F8E0). The 4-bit loops' source column is one variable of the block, as the column counter and error are.
+// TODO(#1269): near-miss (1430 instructions to the original's 1432, the same cases, loops and blends). Left: register
+// allocation (the 8888-destination 4-bit arms' source column and the blends' 0xFF0000 swap $t3/$s3, 0x0035EE50 and
+// 0x0035EF8C, and the row counter copy at 0x0035F308 is in $a2 where the game has $s2).
 RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -1326,8 +1327,6 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
         }
         case 21:
         {
-            const RwUInt16 *palette16;
-            const RwUInt32 *palette32;
             RwBool locked = (raster->privateFlags & 2) != 0;
 
             if (!locked)
@@ -1337,7 +1336,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
             {
                 if ((raster->cFormat & 0xF) == (rwRASTERFORMAT1555 >> 8))
                 {
-                    palette16 = (const RwUInt16 *)raster->palette;
+                    const RwUInt16 *palette16 = (const RwUInt16 *)raster->palette;
 
                     while (dstRect.h--)
                     {
@@ -1372,7 +1371,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                 }
                 else
                 {
-                    palette32 = (const RwUInt32 *)raster->palette;
+                    const RwUInt32 *palette32 = (const RwUInt32 *)raster->palette;
 
                     while (dstRect.h--)
                     {
@@ -1409,7 +1408,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
             {
                 if ((raster->cFormat & 0xF) == (rwRASTERFORMAT1555 >> 8))
                 {
-                    palette16 = (const RwUInt16 *)raster->palette;
+                    const RwUInt16 *palette16 = (const RwUInt16 *)raster->palette;
 
                     while (dstRect.h--)
                     {
@@ -1452,7 +1451,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
                 }
                 else
                 {
-                    palette32 = (const RwUInt32 *)raster->palette;
+                    const RwUInt32 *palette32 = (const RwUInt32 *)raster->palette;
 
                     while (dstRect.h--)
                     {
