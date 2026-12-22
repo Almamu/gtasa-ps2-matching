@@ -1345,7 +1345,10 @@ void CWaterLevel::RenderSeaBedSegment(Int32 BlockX, Int32 BlockY, float MinX, fl
 // nothing used there needs. Ruled out on this form: Y0/Y1/X0/X1 as locals in any order or subset (const in the loop,
 // or declared at the top and assigned in the loop: 41-114), the corners' statements in any of the 36 vertex orders
 // (29-72), a cast or (float)BlockY on any subset of the six Y stores (14-111), vertexX/vertexY variables ahead of or
-// after U and V (14; 122 as plain variables set first), an unused far-edge local (deleted, 14)
+// after U and V (14; 122 as plain variables set first), an unused far-edge local (deleted, 14). An inline helper
+// taking the quad's eight edge values, in any of 144 argument orders, is the same code (14, or 122 with the corners'
+// U and V written out): inlined arguments are propagated into the body, so their evaluation order is lost. The same
+// U/V form in RenderSeaBedSegment gives 48 (82 of 139 in place), with any of X0, X1, Y0, Y1 as locals 89 or more
 void CWaterLevel::RenderDetailedSeaBedSegment(Int32 BlockX, Int32 BlockY, float MinX, float MaxX, float MinY,
                                               float MaxY)
 {

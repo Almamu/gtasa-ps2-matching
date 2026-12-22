@@ -858,6 +858,10 @@ extern void AddPS2SpriteTriangleWithVertexColors(const RwV3d *positions, const R
 // to the macro tried (U and V's statement order, positions first, the dots into locals, named differences, `+=`,
 // the products' order) moves corner 0 too (2026-12-22). Corner 1 alone with its vertexY converted first aligns as
 // 104 differ but has fewer instructions in place (1272); the four corners as a 2 by 2 loop isn't unrolled (2026-12-22).
+// Also ruled out: `nextY = Y + 2` inside the call's argument list, or declared after `Z = WaterZ` (both the same code,
+// 239); `Y + 2` in corner 2's call and macro with nextY declared before corner 3 (corner 1 as the game's but for
+// `addiu $a1, $s2, 2` in place of the copy, 1215 in place); nextX/nextY declared before any later corner, or written
+// out at each use (1050-1277 in place, 358 written out everywhere) (2026-12-22)
 void CShadows::RenderStoredShadows()
 {
     CVector ShadowPos;
