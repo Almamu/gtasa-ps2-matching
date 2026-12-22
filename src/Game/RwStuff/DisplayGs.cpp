@@ -75,7 +75,13 @@ extern "C" Ps2VideoMode *func_0035AB98();
 // source is volatile: an access to an object declared volatile gets flag 0x80 (kept in order with the other 0x80
 // ones), loads and stores alike, while a volatile cast only flags loads. With the double buffer declared volatile
 // (its copies through const_cast) the first block takes the game's ALP-after-loads order, but every later
-// read-modify-write is reloaded and kept in order too (333 differ), where the game's aren't (2026-12-22). Name unknown
+// read-modify-write is reloaded and kept in order too (333 differ), where the game's aren't (2026-12-22). Only an
+// object declared volatile flags its stores: volatile members (`volatile tGS_PMODE pmode`, `void *volatile
+// chain[4]`), volatile casts of the object or a member, const_cast or an inline's volatile pointer parameter leave
+// stores unflagged (109), and a cast flags only plain reads, not a bitfield's read-modify-write. The SDK's sceGsDispEnv
+// has no volatile in it. The game's DH updates read the DISPLAY word once for both the value and the merge
+// (0x00511D54), where a volatile object reads it twice, so the double buffer wasn't volatile there (2026-12-22). Name
+// unknown
 extern "C" void func_00511C40()
 {
     BuildGalleryDisplayPacket(&D_0086A240, 21);
