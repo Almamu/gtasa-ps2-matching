@@ -2087,7 +2087,9 @@ extern void func_00366E28(RwRaster *raster);
  * texture's are chained, high words first (their stores, 0x00353ED4). The tags a level or the palette joins are read
  * as words masked to their count, as func_00355118's: the int reads may alias the level count's store, so they follow
  * it (0x00354C98), where halfword reads would move ahead.
- * TODO(#1121): draft, the same flow (1744 instructions, as the game's; 937 in place). Left: register allocation (the
+ * The camera texture's and Z buffer's size checks put the raster's pages on the left (the game shifts and multiplies
+ * them first, 0x0035370C).
+ * TODO(#1121): draft, the same flow (1744 instructions, as the game's; 941 in place). Left: register allocation (the
  * mip loop's height and row size in $a3/$a2, the level in $t6, the tag pointer in $t7), the PSMT8 palette position's
  * schedule (0x003540A0), the packet loop keeping a second tag pointer in $t3 and 0xFFFEFFFE hoisted instead of the
  * PSMT8/PSMT4 numbers, the palette header's stores (gifTag3's second, 0x00354BF4) and the camera case's video mode
@@ -2133,7 +2135,7 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
                 SKYRWERROR(E_RW_INVRASTERFORMAT);
                 return FALSE;
             }
-            if (((D_006679F8->width + 63) >> 6) * D_006679F8->height < ((raster->width + 63) >> 6) * raster->height)
+            if (((raster->width + 63) >> 6) * raster->height > ((D_006679F8->width + 63) >> 6) * D_006679F8->height)
             {
                 SKYRWERROR(E_RW_INVRASTERFORMAT);
                 return FALSE;
@@ -2715,7 +2717,7 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
             break;
         }
         case rwRASTERTYPEZBUFFER:
-            if (((D_006679F8->width + 63) >> 6) * D_006679F8->height < ((raster->width + 63) >> 6) * raster->height)
+            if (((raster->width + 63) >> 6) * raster->height > ((D_006679F8->width + 63) >> 6) * D_006679F8->height)
             {
                 SKYRWERROR(E_RW_INVRASTERSIZE);
                 return FALSE;
