@@ -15,15 +15,15 @@ extern RwInt32 skyRasterExt;
 extern RwUInt128 *D_0066C270;
 extern RwBool func_0034E968(RwUInt32 flags, RwUInt32 count);
 /* The GS register shadows: ZBUF_1, FRAME_1, XYOFFSET_1, TEX1_1 (and the one saved around a blit), ALPHA_1, TEST_1 */
-extern u_long D_00667A20;
-extern u_long D_00667A28;
-extern u_long D_00667A38;
-extern u_long D_00667A50;
+extern u_long skyZbuf_1;
+extern u_long skyFrame_1;
+extern u_long skyXyoffset_1;
+extern u_long skyTex1_1;
 u_long D_0066C358;
-extern u_long D_00667A58;
+extern u_long skyAlpha_1;
 extern u_long skyTest_1;
-extern RwRaster *D_0066C310;
-extern RwInt32 D_00667A7C;
+extern RwRaster *skyTextureRaster;
+extern RwInt32 skyFrameBit;
 extern sceGsDBuffDc D_008299A0;
 /* the DMA's interlace state: whether the field matters, and its parity bits */
 extern RwUInt8 D_0066C27C;
@@ -1986,10 +1986,10 @@ void func_0035B830(RwInt32 type)
     RwUInt128 ltmp;
     u_long tmp;
 
-    if (D_00667A7C & 1)
-        D_00667A28 = *(u_long *)&D_008299A0.draw01.frame1;
+    if (skyFrameBit & 1)
+        skyFrame_1 = *(u_long *)&D_008299A0.draw01.frame1;
     else
-        D_00667A28 = *(u_long *)&D_008299A0.draw11.frame1;
+        skyFrame_1 = *(u_long *)&D_008299A0.draw11.frame1;
 
     func_0034E968(0x80000000, 0x20);
 
@@ -1999,10 +1999,10 @@ void func_0035B830(RwInt32 type)
 
     if (type == rwRASTERTYPECAMERA)
     {
-        tmp = (RwUInt32)D_00667A28;
+        tmp = (RwUInt32)skyFrame_1;
         MAKE128(ltmp, SCE_GS_FRAME_1, tmp);
         ADD_TO_PKT(ltmp);
-        tmp = D_00667A20;
+        tmp = skyZbuf_1;
         tmp |= (u_long)1 << 32;
         MAKE128(ltmp, SCE_GS_ZBUF_1, tmp);
         ADD_TO_PKT(ltmp);
@@ -2016,11 +2016,11 @@ void func_0035B830(RwInt32 type)
     }
     else
     {
-        tmp = D_00667A20;
+        tmp = skyZbuf_1;
         tmp &= ~((u_long)1 << 32);
         MAKE128(ltmp, SCE_GS_ZBUF_1, tmp);
         ADD_TO_PKT(ltmp);
-        tmp = D_00667A28;
+        tmp = skyFrame_1;
         tmp |= (u_long)0xFFFFFFFF << 32;
         MAKE128(ltmp, SCE_GS_FRAME_1, tmp);
         ADD_TO_PKT(ltmp);
@@ -2036,8 +2036,8 @@ void func_0035B830(RwInt32 type)
     MAKE128(ltmp, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(0, 1, 0, 1, 0));
     ADD_TO_PKT(ltmp);
 
-    D_0066C358 = D_00667A50;
-    D_00667A50 = (D_00667A50 & ~0x1E0) | 0x60;
+    D_0066C358 = skyTex1_1;
+    skyTex1_1 = (skyTex1_1 & ~0x1E0) | 0x60;
 
     tmp = ((u_long)(skyCurRas->nOffsetX & 0xFFF) << 4) | ((u_long)(skyCurRas->nOffsetY & 0xFFF) << 36);
     if (D_0066C27C)
@@ -2066,18 +2066,18 @@ void func_0035BC00(void)
     MAKE128(ltmp, SCE_GIF_PACKED_AD, tmp);
     ADD_TO_PKT(ltmp);
 
-    tmp = D_00667A28;
+    tmp = skyFrame_1;
     MAKE128(ltmp, SCE_GS_FRAME_1, tmp);
     ADD_TO_PKT(ltmp);
-    tmp = D_00667A20;
+    tmp = skyZbuf_1;
     MAKE128(ltmp, SCE_GS_ZBUF_1, tmp);
     ADD_TO_PKT(ltmp);
-    MAKE128(ltmp, SCE_GS_ALPHA_1, D_00667A58);
+    MAKE128(ltmp, SCE_GS_ALPHA_1, skyAlpha_1);
     ADD_TO_PKT(ltmp);
 
-    D_00667A50 = (D_00667A50 & ~0x1E0) | (D_0066C358 & 0x1E0);
+    skyTex1_1 = (skyTex1_1 & ~0x1E0) | (D_0066C358 & 0x1E0);
 
-    tmp = D_00667A38 & ~((u_long)1 << 35);
+    tmp = skyXyoffset_1 & ~((u_long)1 << 35);
     if (D_0066C27C)
     {
         u_long field;
@@ -2092,7 +2092,7 @@ void func_0035BC00(void)
     MAKE128(ltmp, SCE_GS_XYOFFSET_2, tmp);
     ADD_TO_PKT(ltmp);
 
-    D_0066C310 = NULL;
+    skyTextureRaster = NULL;
 }
 
 /* Clears a rectangle of skyCurRas. A camera raster or Z buffer is drawn into on the GS as one sprite (the colour is a

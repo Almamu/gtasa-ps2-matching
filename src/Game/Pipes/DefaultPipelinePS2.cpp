@@ -486,15 +486,15 @@ extern "C" RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
 extern "C" void _rpMeshPS2AllTex1FilterSetup(RwTextureFilterMode mode);
 extern "C" void _rpMeshPS2AllMatColourUpload(const RwRGBA *colour, RwReal scale);
 extern "C" void _rpMeshPS2AllSurfacePropertiesUpload(const RwSurfaceProperties *surfProps, RwReal extra);
-extern RwRaster *D_0066C310;
-extern RwBool D_0066C318;
-extern RwInt32 D_0066C31C;
+extern RwRaster *skyTextureRaster;
+extern RwBool skyVertexAlpha;
+extern RwInt32 skyCullMode;
 extern RwBool skyTSClipperMode;
 extern RwBool skyTLClipperMode;
 extern RwUInt32 skyUserSwitch1;
 extern RwUInt32 skyUserSwitch2;
 extern void *skyUploadedCode;
-extern long D_00667A50;
+extern long skyTex1_1;
 extern RwUInt128 gifTag128;
 extern RwUInt128 skyClipVect1;
 extern RwUInt128 skyClipVect2;
@@ -567,7 +567,7 @@ colourDone:
         RwUInt32 format = pRaster->cFormat & (rwRASTERFORMATPIXELFORMATMASK >> 8);
         skyAlphaTex |= (format == (rwRASTERFORMAT1555 >> 8)) | (format == (rwRASTERFORMAT8888 >> 8));
     }
-    if (pRaster != D_0066C310)
+    if (pRaster != skyTextureRaster)
     {
         if (pRaster)
         {
@@ -576,7 +576,7 @@ colourDone:
         }
         else
             skyPrim_State &= ~0x10;
-        D_0066C310 = pRaster;
+        skyTextureRaster = pRaster;
         if (pTexture)
         {
             _rpMeshPS2AllTex1FilterSetup(RwTextureGetFilterMode(pTexture));
@@ -614,8 +614,8 @@ colourDone:
         tmp = ((RwUInt64)0x6C0103FA << 32) | 0x01000404;
         MAKE128(ltmp, tmp, 0L);
         ADD_TO_PKT(ltmp);
-        D_0066C318 = pData->matCol.alpha != 255;
-        if (D_0066C318 | skyAlphaTex)
+        skyVertexAlpha = pData->matCol.alpha != 255;
+        if (skyVertexAlpha | skyAlphaTex)
             skyPrim_State |= 0x40;
         else
             skyPrim_State &= ~0x40;
@@ -670,7 +670,7 @@ colourDone:
             ADD_TO_PKT(skyClipVect2);
         }
         skyUserSwitch1 = 0;
-        if (D_0066C31C == 3)
+        if (skyCullMode == 3)
             skyUserSwitch1 = 0x20;
         tmp = ((RwUInt64)skyUserSwitch2 << 32) | skyUserSwitch1;
         tmp1 = transType;
@@ -696,7 +696,7 @@ colourDone:
             MAKE128(ltmp, tmp1, tmp);
             ADD_TO_PKT(ltmp);
             tmp1 = 0x14;
-            tmp = D_00667A50;
+            tmp = skyTex1_1;
             MAKE128(ltmp, tmp1, tmp);
             ADD_TO_PKT(ltmp);
             tmp1 = 0x8;

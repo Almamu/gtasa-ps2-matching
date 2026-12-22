@@ -101,8 +101,8 @@ RwBool SkyNativeTextureRead(void *streamIn, void *textureOut, RwInt32 unused)
 }
 
 extern RwInt32 skyRasterExt;
-extern RwInt32 D_00667A78; /* the mip levels RwRasterCreate gives a raster (basky.c) */
-extern RwInt32 D_00667A08; /* set while creating the raster of a version 0 or 1 stream */
+extern RwInt32 skyMaxMipLevels; /* the mip levels RwRasterCreate gives a raster (basky.c) */
+extern RwInt32 skyReadingOldNativeTexture; /* set while creating the raster of a version 0 or 1 stream */
 extern void SyncDCache(void *start, void *end);
 
 /* The Sky raster's plugin data as the stream holds it (names from the SDK's _SkyRasterExt) */
@@ -176,12 +176,12 @@ RwRaster *readTEXFromStream(RwStream *stream, RwUInt32 unused)
             return NULL;
 
         if (header.version < 2)
-            D_00667A08 = 1;
-        mipLevels = D_00667A78;
-        D_00667A78 = (header.maxMipLevel >> 2) + 1;
+            skyReadingOldNativeTexture = 1;
+        mipLevels = skyMaxMipLevels;
+        skyMaxMipLevels = (header.maxMipLevel >> 2) + 1;
         raster = RwRasterCreate(header.width, header.height, header.depth, header.rasterFormat);
-        D_00667A78 = mipLevels;
-        D_00667A08 = 0;
+        skyMaxMipLevels = mipLevels;
+        skyReadingOldNativeTexture = 0;
         if (!raster)
             return NULL;
 

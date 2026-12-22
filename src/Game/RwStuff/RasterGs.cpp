@@ -15,12 +15,12 @@ extern "C" RwInt32 GetRasterGsBufferInfo(RwRaster *pRaster, RwInt32 *pBufferWidt
     return basePointer;
 }
 
-extern "C" RwInt64 D_00667A20;  // Cached GS ZBUF_1 contents.
+extern "C" RwInt64 skyZbuf_1;  // Cached GS ZBUF_1 contents.
 
 // Convert ZBUF's base pointer to TEX0 units and restore the depth format prefix.
 extern "C" RwInt32 GetZBufferGsBufferInfo(RwInt32 *pPixelFormat)
 {
-    RwInt64 zbuf = D_00667A20;
+    RwInt64 zbuf = skyZbuf_1;
     RwInt32 basePointer = (zbuf & 0x1FF) << 5;
     *pPixelFormat = (zbuf >> 24) & 0xF;
     *pPixelFormat |= 0x30;

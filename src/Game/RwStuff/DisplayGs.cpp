@@ -146,8 +146,8 @@ void SetDisplayOffset(RwInt32 x, RwInt32 y)
 extern "C" RwRaster *RpSkyGetDisplayBufferRaster();
 extern "C" RwInt32 GetRasterGsBufferInfo(RwRaster *pRaster, RwInt32 *pBufferWidth, RwInt32 *pPixelFormat);
 extern "C" void SyncDCache(void *start, void *end);
-extern "C" RwInt64 D_00667A20; // GS ZBUF_1 shadow.
-extern long D_00667A38;         // GS XYOFFSET_1 shadow.
+extern "C" RwInt64 skyZbuf_1; // GS ZBUF_1 shadow.
+extern long skyXyoffset_1;         // GS XYOFFSET_1 shadow.
 RwRaster *GetGalleryRaster();
 
 struct GallerySpritePacket
@@ -201,7 +201,7 @@ void BuildGalleryDisplayPacket(GallerySpritePacket *packet, RwInt32)
     packet->xyOffset = PackGalleryRegister(SCE_GS_XYOFFSET_1, SCE_GS_SET_XYOFFSET(0, 0));
     packet->scissor = PackGalleryRegister(SCE_GS_SCISSOR_1, SCE_GS_SET_SCISSOR(0, 0x7FFF, 0, 0x7FFF));
     packet->test = PackGalleryRegister(SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
-    packet->zWriteDisable = PackGalleryRegister(SCE_GS_ZBUF_1, D_00667A20 | zWriteMask);
+    packet->zWriteDisable = PackGalleryRegister(SCE_GS_ZBUF_1, skyZbuf_1 | zWriteMask);
     packet->ditherEnable = PackGalleryRegister(SCE_GS_DTHE, SCE_GS_SET_DTHE(1));
     packet->clamp = PackGalleryRegister(SCE_GS_CLAMP_1, SCE_GS_SET_CLAMP(2, 2, 0, 639, 0, 447));
     packet->tex0 = PackGalleryRegister(
@@ -213,10 +213,10 @@ void BuildGalleryDisplayPacket(GallerySpritePacket *packet, RwInt32)
     packet->xyz0 = PackGalleryRegister(SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, 0, 0));
     packet->uv1 = PackGalleryRegister(SCE_GS_UV, SCE_GS_SET_UV(640 * 16, 447 * 16));
     packet->xyz1 = PackGalleryRegister(SCE_GS_XYZ2, SCE_GS_SET_XYZ(640 * 16, 512 * 16, 0));
-    packet->restoreXYOffset = PackGalleryRegister(SCE_GS_XYOFFSET_1, D_00667A38);
+    packet->restoreXYOffset = PackGalleryRegister(SCE_GS_XYOFFSET_1, skyXyoffset_1);
     const RwUInt32 galleryFrame = galleryBasePointer | ((galleryFormat << 24) | ((galleryWidth >> 6) << 16));
     packet->restoreFrame = PackGalleryRegister(SCE_GS_FRAME_1, galleryFrame);
-    packet->zWriteEnable = PackGalleryRegister(SCE_GS_ZBUF_1, D_00667A20 & ~zWriteMask);
+    packet->zWriteEnable = PackGalleryRegister(SCE_GS_ZBUF_1, skyZbuf_1 & ~zWriteMask);
     packet->ditherDisable = PackGalleryRegister(SCE_GS_DTHE, SCE_GS_SET_DTHE(0));
 
     // The retail flush extends through the next 128-byte cache line (0x00512748).

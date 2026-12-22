@@ -306,17 +306,17 @@ extern "C" void _rpMeshPS2AllSurfacePropertiesUpload(const RwSurfaceProperties *
 extern RwRaster *GetRasterTex0(RwRaster *raster, uint32 *high, uint32 *low);
 extern void SetVehiclePipelineTextureState(RwTexture *texture);
 extern RwUInt128 *D_0066C270;
-extern RwRaster *D_0066C310;
-extern RwBool D_0066C318;
-extern RwInt32 D_0066C31C;
+extern RwRaster *skyTextureRaster;
+extern RwBool skyVertexAlpha;
+extern RwInt32 skyCullMode;
 extern RwBool skyTSClipperMode;
 extern RwBool skyTLClipperMode;
 extern RwUInt32 skyUserSwitch1;
 extern RwUInt32 skyUserSwitch2;
 extern void *skyUploadedCode;
-extern long D_00667A40;
-extern long D_00667A50;
-extern long D_00667A58;
+extern long skyFogcol;
+extern long skyTex1_1;
+extern long skyAlpha_1;
 extern long D_0066C7B0;
 extern long D_0066C7B8;
 extern long D_0066C7C0;
@@ -355,8 +355,8 @@ static inline RwBool BuildingEnvMapBridge(RxPS2AllPipeData *pData, RwBool dayNig
 
     // the GS state the post-mesh callback puts back
     D_0066C7B0 = skyTest_1;
-    D_0066C7B8 = D_00667A58;
-    D_0066C7C0 = D_00667A40;
+    D_0066C7B8 = skyAlpha_1;
+    D_0066C7C0 = skyFogcol;
 
     // the base texture in context 1, the environment map in context 2
     RwTexture *pTexture = pData->texture;
@@ -377,7 +377,7 @@ static inline RwBool BuildingEnvMapBridge(RxPS2AllPipeData *pData, RwBool dayNig
     }
     SetVehiclePipelineTextureState(pTexture);
     if (pTexture || pEnvTexture)
-        D_0066C310 = (RwRaster *)-1;
+        skyTextureRaster = (RwRaster *)-1;
 
     // start the VIF uploads
     {
@@ -452,7 +452,7 @@ static inline RwBool BuildingEnvMapBridge(RxPS2AllPipeData *pData, RwBool dayNig
         MAKE128(ltmp, 0xEL, tmp);
         *pDma++ = ltmp;
         // A+D: FOGCOL back, then the base texture's TEX0_1
-        MAKE128(ltmp, 0x3DL, D_00667A40);
+        MAKE128(ltmp, 0x3DL, skyFogcol);
         *pDma++ = ltmp;
         MAKE128(ltmp, 0x6L, tex0);
         *pDma++ = ltmp;
@@ -506,8 +506,8 @@ static inline RwBool BuildingEnvMapBridge(RxPS2AllPipeData *pData, RwBool dayNig
         tmp = ((RwUInt64)0x6C0103FA << 32) | 0x01000404;
         MAKE128(ltmp, tmp, 0L);
         ADD_TO_PKT(ltmp);
-        D_0066C318 = pData->matCol.alpha != 255;
-        if (D_0066C318 | skyAlphaTex)
+        skyVertexAlpha = pData->matCol.alpha != 255;
+        if (skyVertexAlpha | skyAlphaTex)
             skyPrim_State |= 0x40;
         else
             skyPrim_State &= ~0x40;
@@ -542,7 +542,7 @@ static inline RwBool BuildingEnvMapBridge(RxPS2AllPipeData *pData, RwBool dayNig
     }
     _rpMeshPS2AllSurfacePropertiesUpload(pData->surfProps, pData->spExtra);
 
-    if (D_0066C31C == 1)
+    if (skyCullMode == 1)
         skyUserSwitch2 = 0;
     else
         skyUserSwitch2 = 1;
@@ -567,7 +567,7 @@ static inline RwBool BuildingEnvMapBridge(RxPS2AllPipeData *pData, RwBool dayNig
             ADD_TO_PKT(skyClipVect2);
         }
         skyUserSwitch1 = 0;
-        if (D_0066C31C == 3)
+        if (skyCullMode == 3)
             skyUserSwitch1 = 0x20;
         tmp = ((RwUInt64)skyUserSwitch2 << 32) | skyUserSwitch1;
         tmp1 = transType;
@@ -593,7 +593,7 @@ static inline RwBool BuildingEnvMapBridge(RxPS2AllPipeData *pData, RwBool dayNig
             MAKE128(ltmp, tmp1, tmp);
             ADD_TO_PKT(ltmp);
             tmp1 = 0x14;
-            tmp = D_00667A50;
+            tmp = skyTex1_1;
             MAKE128(ltmp, tmp1, tmp);
             ADD_TO_PKT(ltmp);
             tmp1 = 0x8;

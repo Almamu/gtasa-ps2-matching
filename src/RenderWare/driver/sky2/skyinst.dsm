@@ -21,7 +21,7 @@
 ; tag with EOP, and the whole is XGKICKed.
 ;
 ; Fog: the fog programs work out F = clamp(w - far, fog end) * fog scale and look it up in the fog table that basky.c
-; uploads into the w of the buffers' unused qwords (func_00357E08: even entries at 1, 3, 5, ..., odd ones 0x200
+; uploads into the w of the buffers' unused qwords (SkyDeviceSystemOpen: even entries at 1, 3, 5, ..., odd ones 0x200
 ; further on), hence the two-entry table of offsets (0, 0x200) the programs keep in FOG_ODD_OFFSETS.
 
 	.data

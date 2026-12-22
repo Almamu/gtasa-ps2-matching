@@ -936,9 +936,9 @@ extern "C" RwInt32 GetRasterGsBufferInfo(RwRaster *pRaster, RwInt32 *pBufferWidt
 extern RwUInt128 *D_0066C270;
 extern RwInt16 D_0066C8A0;
 extern "C" RwInt32 GetZBufferGsBufferInfo(RwInt32 *pPixelFormat);
-extern "C" RwInt64 D_00667A20;
-extern long D_00667A40;
-extern long D_00667A58;
+extern "C" RwInt64 skyZbuf_1;
+extern long skyFogcol;
+extern long skyAlpha_1;
 
 // TODO(#964) Uses the shared MAKE128 quadword packing primitive.
 #define APPEND_POST_EFFECT_REGISTER(packet, address, value) \
@@ -964,11 +964,11 @@ void RestorePostEffectRenderState()
 
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, skyTest_1);
 
-        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ALPHA_1, D_00667A58);
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ALPHA_1, skyAlpha_1);
 
-        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_FOGCOL, D_00667A40);
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_FOGCOL, skyFogcol);
 
-        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, D_00667A20);
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, skyZbuf_1);
         D_0066C270 = packet;
     }
 }
@@ -1228,7 +1228,7 @@ void CPostEffects::HeatHazeFX(float fIntensity, bool bAlphaMaskMode)
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
     else
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 4, 0, 0, 1, 0, 1, 1));
-    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, D_00667A20 | (RwUInt64(1) << 32));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, skyZbuf_1 | (RwUInt64(1) << 32));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYOFFSET_1, SCE_GS_SET_XYOFFSET(0, 0));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PABE, 0);
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_COLCLAMP, 1);
@@ -1400,7 +1400,7 @@ void CPostEffects::Radiosity(Int32 intensityLimit, Int32 filterPasses, Int32 ren
     D_0066C8A0 = 0;
 
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
-    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, D_00667A20 | (RwUInt64(1) << 32));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, skyZbuf_1 | (RwUInt64(1) << 32));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYOFFSET_1, SCE_GS_SET_XYOFFSET(0, 0));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PABE, 0);
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_COLCLAMP, 1);
@@ -1565,7 +1565,7 @@ void CPostEffects::CCTV()
     D_0066C8A0 = 0;
 
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
-    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, D_00667A20 | (RwUInt64(1) << 32));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, skyZbuf_1 | (RwUInt64(1) << 32));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYOFFSET_1, SCE_GS_SET_XYOFFSET(0, 0));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PABE, 0);
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_COLCLAMP, 1);
@@ -1710,7 +1710,7 @@ void CPostEffects::SpeedFX(float speed)
     D_0066C8A0 = 0;
 
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
-    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, D_00667A20 | (RwUInt64(1) << 32));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, skyZbuf_1 | (RwUInt64(1) << 32));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYOFFSET_1, SCE_GS_SET_XYOFFSET(0, 0));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PABE, 0);
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_COLCLAMP, 1);
@@ -1885,7 +1885,7 @@ void CPostEffects::SetFilterMainColour(RwRaster *pRaster, RwRGBA colour)
 
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
 
-        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, D_00667A20 | (RwUInt64(1) << 32));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, skyZbuf_1 | (RwUInt64(1) << 32));
 
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYOFFSET_1, SCE_GS_SET_XYOFFSET(0, 0));
 
@@ -1946,7 +1946,7 @@ void CPostEffects::ColourFilter(RwRGBA col1, RwRGBA col2)
     D_0066C8A0 = 0;
 
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
-    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, D_00667A20 | (RwUInt64(1) << 32));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, skyZbuf_1 | (RwUInt64(1) << 32));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYOFFSET_1, SCE_GS_SET_XYOFFSET(0, 0));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PABE, 0);
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_SCISSOR_1, SCE_GS_SET_SCISSOR(0, width - 1, 0, DEFAULT_SCREEN_HEIGHT - 1));
@@ -2071,7 +2071,7 @@ void CPostEffects::Grain(int32 strengthMask, bool update)
         D_0066C8A0 = 0;
 
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
-        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, D_00667A20 | (RwUInt64(1) << 32));
+        APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, skyZbuf_1 | (RwUInt64(1) << 32));
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYOFFSET_1, SCE_GS_SET_XYOFFSET(0, 0));
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PABE, 0);
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_FRAME_1, SCE_GS_SET_FRAME(basePointer >> 5, width >> 6, format, 0xFF000000));
@@ -2111,7 +2111,7 @@ void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, in
     D_0066C8A0 = 0;
 
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
-    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, D_00667A20 | (RwUInt64(1) << 32));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, skyZbuf_1 | (RwUInt64(1) << 32));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYOFFSET_1, SCE_GS_SET_XYOFFSET(0, 0));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PABE, 0);
 
@@ -2212,7 +2212,7 @@ void RenderFogOverride(RwInt32 shade)
     D_0066C8A0 = 0;
 
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
-    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, D_00667A20 | (RwUInt64(1) << 32));
+    APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, skyZbuf_1 | (RwUInt64(1) << 32));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYOFFSET_1, SCE_GS_SET_XYOFFSET(0, 0));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_PABE, 0);
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_SCISSOR_1, SCE_GS_SET_SCISSOR(0, width - 1, 0, DEFAULT_SCREEN_HEIGHT - 1));

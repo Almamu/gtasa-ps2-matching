@@ -1,4 +1,4 @@
-; RenderWare's empty VU1 program, in every slot of ps2allmaterial.c's default VIF programs (D_00600EC0): a material
+; RenderWare's empty VU1 program, in every slot of ps2allmaterial.c's default VIF programs (skyDefaultVifPrograms): a material
 ; pipeline that wasn't given its own code draws nothing.
 ;
 ; Hand-maintained: first disassembled from the game's bytes by tools/vu-disasm.py (don't rerun it over this file),

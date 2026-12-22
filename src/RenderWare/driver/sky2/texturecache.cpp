@@ -71,7 +71,7 @@ SkyRasterCacheUploadCallBack GetRasterCacheUploadCallBack()
 }
 
 extern RwInt32 skyRasterExt;
-extern RwRaster *D_0066C310;
+extern RwRaster *skyTextureRaster;
 
 static const RwUInt32 noCacheEntry = 0xFFFFFFFFu;
 
@@ -130,7 +130,7 @@ void FlushTextureCache()
         } while (index != gTextureCache.newestEntry);
     }
 
-    D_0066C310 = NULL;
+    skyTextureRaster = NULL;
     gTextureCache.newestEntry = noCacheEntry;
     gTextureCache.oldestEntry = noCacheEntry;
 }
@@ -180,7 +180,7 @@ extern "C" int gTextureCacheNumEntries = 196; // the texture cache's entry count
 extern "C" void skyUploadRaster(RwRaster *raster, RwUInt32 basePointer, RwUInt32 flags);
 
 // Locks a raster into the top of the texture cache (uploading it there) or releases it. The cache below the locked
-// entries is flushed first, as FlushTextureCache does (without forgetting the last raster set, D_0066C310).
+// entries is flushed first, as FlushTextureCache does (without forgetting the last raster set, skyTextureRaster).
 // The locked entry's base is worked out in each arm (0x00369120, the subtraction in both, the store shared).
 // The lock and unlock paths share the entry index; the flush uses a separate cache-address copy (0x00369064).
 RwBool SetRasterCacheLock(RwRaster *raster, RwBool lock)
@@ -468,8 +468,8 @@ extern "C" void RpSkyTexCacheReleaseRaster(RwRaster *raster)
 
 extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
 extern RwUInt128 *D_0066C270;
-extern u_long D_00667A50; // the GS TEX1 register shadow
-extern RwInt32 D_00667A7C;
+extern u_long skyTex1_1; // the GS TEX1 register shadow
+extern RwInt32 skyFrameBit;
 extern sceGsDBuffDc D_008299A0; // the double buffer at the start of skygraphics.cpp's flip data
 
 #define ADD_TO_PKT(q) MACRO_START { *D_0066C270++ = (q); } MACRO_STOP
@@ -507,7 +507,7 @@ extern "C" void skyTexCacheRestoreRaster()
         tmp = (u_long)ext->lsb | ((u_long)ext->msb << 32);
         if ((raster->cType & rwRASTERTYPEMASK) == rwRASTERTYPECAMERA)
         {
-            u_long frame = (D_00667A7C & 1) ? *(u_long *)&D_008299A0.draw11.frame1
+            u_long frame = (skyFrameBit & 1) ? *(u_long *)&D_008299A0.draw11.frame1
                                             : *(u_long *)&D_008299A0.draw01.frame1;
             tmp = (tmp & ~(u_long)0x3FFF) | ((ext->lsb & 0x3FFF) + ((frame & 0x1FF) << 5));
         }
@@ -518,12 +518,12 @@ extern "C" void skyTexCacheRestoreRaster()
             ADD_TO_PKT(ltmp);
         }
 
-        D_00667A50 &= ~(((u_long)0xFFF << 32) | (3 << 19) | 0x21C);
-        D_00667A50 |= ext->maxMipLevel | ((u_long)(ext->mipmapKL & 0xFFF) << 32) |
+        skyTex1_1 &= ~(((u_long)0xFFF << 32) | (3 << 19) | 0x21C);
+        skyTex1_1 |= ext->maxMipLevel | ((u_long)(ext->mipmapKL & 0xFFF) << 32) |
                       ((u_long)((ext->mipmapKL >> 12) & 3) << 19);
         {
             RwUInt128 ltmp;
-            tmp = D_00667A50;
+            tmp = skyTex1_1;
             MAKE128(ltmp, context2 ? 0x15 : 0x14, tmp);
             ADD_TO_PKT(ltmp);
         }
@@ -586,7 +586,7 @@ extern "C" RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool context2)
     if ((raster->cType & rwRASTERTYPEMASK) != rwRASTERTYPECAMERA && !ext->cacheEntry)
         return FALSE;
 
-    if (gTextureCache.lastUploadedRaster == raster && D_0066C310 != (RwRaster *)noCacheEntry &&
+    if (gTextureCache.lastUploadedRaster == raster && skyTextureRaster != (RwRaster *)noCacheEntry &&
         gTextureCache.useContext2 == context2)
     {
         if ((raster->cType & rwRASTERTYPEMASK) != rwRASTERTYPECAMERA)
@@ -624,7 +624,7 @@ extern "C" RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool context2)
     tmp = (u_long)ext->lsb | ((u_long)ext->msb << 32);
     if ((raster->cType & rwRASTERTYPEMASK) == rwRASTERTYPECAMERA)
     {
-        u_long frame = (D_00667A7C & 1) ? *(u_long *)&D_008299A0.draw11.frame1
+        u_long frame = (skyFrameBit & 1) ? *(u_long *)&D_008299A0.draw11.frame1
                                         : *(u_long *)&D_008299A0.draw01.frame1;
         tmp = (tmp & ~(u_long)0x3FFF) | ((ext->lsb & 0x3FFF) + ((frame & 0x1FF) << 5));
     }
@@ -636,11 +636,11 @@ extern "C" RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool context2)
 
     if (!context2)
     {
-        D_00667A50 &= ~(((u_long)0xFFF << 32) | (3 << 19) | 0x21C);
-        D_00667A50 |= ext->maxMipLevel | ((u_long)(ext->mipmapKL & 0xFFF) << 32) |
+        skyTex1_1 &= ~(((u_long)0xFFF << 32) | (3 << 19) | 0x21C);
+        skyTex1_1 |= ext->maxMipLevel | ((u_long)(ext->mipmapKL & 0xFFF) << 32) |
                       ((u_long)((ext->mipmapKL >> 12) & 3) << 19);
         {
-                tmp = D_00667A50;
+                tmp = skyTex1_1;
             MAKE128(ltmp, 0x14, tmp);
             ADD_TO_PKT(ltmp);
         }

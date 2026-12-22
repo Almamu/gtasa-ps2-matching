@@ -859,7 +859,7 @@ last pass left before the branch.
   memory barrier: it waits for every earlier store, and every later load or store waits for it. So a division the
   original repeats (a value recomputed rather than reused) leaves a trap that holds the following loads back without
   any trace beyond the single printed check (basky.c's _rwSkyRasterCreate: pagesWide recomputed after the tbw[0]
-  store keeps the height load and the page-rows divide after it, 0x00353F40; func_003522D8's swizzle keeps dead divu
+  store keeps the height load and the page-rows divide after it, 0x00353F40; _rwSkyRasterLayoutMipLevels's swizzle keeps dead divu
   from written-out divisors, 0x00352FB4).
 - alias.c sees through a pseudo only by its reg_known_value, the REG_EQUAL or REG_EQUIV note of its one set
   (canon_rtx): `q = p + 2` has none, so stores through `q` and through `p` always conflict, however the offsets
@@ -877,7 +877,7 @@ last pass left before the branch.
   (0x003C1B4C).
 - cse makes the **first constant address it expands** in a block the base for the block's other `symbol + offset`
   addresses (use_related_value), and an assignment expands its **destination before its source**. A game base that
-  isn't the first statement's address names the statement that came first: basky.c's func_00358C60 copies XYOFFSET
+  isn't the first statement's address names the statement that came first: basky.c's SkyDeviceSystemStart copies XYOFFSET
   first, as a `*(u_long *)` copy (0x00359718; a struct copy takes the symbol's own address).
 - After a copy `a = b`, cse rewrites later uses of either register as the class's canonical one, and make_regs_eqv
   makes the new register `a` canonical only if its last use (REGNO_LAST_UID, in insn order over the whole function)
@@ -987,10 +987,10 @@ preferences, then the dispositions):
   find_free_reg has the same test). Then caller-save.c saves it around each call in a stack slot (sq/lq, the GPRs' save
   mode being TImode: 16 bytes more frame). `$t8` is never caller-saved (mips.c puts it in mips16's one-register T_REG
   class, so it's in losing_caller_save_reg_set), so the first such pseudo gets `$t9` and the second memory (badma.c's
-  rwDMAHandler, basky.c's func_003522D8). When even that fails, find_reg takes the register local-alloc used least (its
+  rwDMAHandler, basky.c's _rwSkyRasterLayoutMipLevels). When even that fails, find_reg takes the register local-alloc used least (its
   pseudos' refs per insn of life below this pseudo's) and sends local-alloc's pseudos there to memory (palquant.c's
   RwPalQuantResolvePalette, `$s3`). A variable set twice (`field = i >> 1; field &= 1;`) has the refs for it where one
-  statement doesn't (basky.c's func_003581E8, 0x00358358).
+  statement doesn't (basky.c's SkyBuildDisplayChains, 0x00358358).
 - **Preferences**: a set gets its destination a preference for the hard register of its source, or of its source's
   *first operand* (`x = a | b` prefers a's register, `x = b | a` b's); the preferences of a pseudo that dies in an insn
   setting another are merged into that one. The first preferred register that's free wins. In texturecache.cpp's
@@ -1054,7 +1054,7 @@ Over badma.c, basky.c, bamatrixapi.c and skyblit.c it gives the dump's order to 
 rest show what ee-gcc's own scheduler adds to FSF's: a multiply (the `r5900imuldiv` unit) is moved ahead of
 higher-priority ALU insns (skyblit.c's _rwSkyRasterRender), and some register copies are taken ahead of or after where
 the rules put them (a copy from an incoming argument register, `r116=$4`, after a shift of the same rank: basky.c's
-_rwSkyRasterLock; a loop's copies first in func_003581E8); `--check` and `-v` show those blocks.
+_rwSkyRasterLock; a loop's copies first in SkyBuildDisplayChains); `--check` and `-v` show those blocks.
 
 **Reload** chooses a register for each reload (a constant that has to be loaded, `por $v0,$zero,$zero` for a zero
 quadword store) in two steps (reload1.c). First the set, per insn (`Spilling for insn N` in the `.greg`, printed for
@@ -1146,7 +1146,7 @@ the 8-bit arm's palette, that loop's hoisted skyCurRas, the 4-bit arm's palette,
   (`a * (b << 1)`, 0x0038F1D0).
 - The same association makes the field order of an OR-built register word visible in the code: the SCE_GS_SET_*
   macros write the lowest field first, and where the game's operand order differs the word was written by hand,
-  highest field first (basky.c's func_003581E8: ZBUF, CLAMP, TEX0, ST and XYZ2 that way, 0x00358570). fold also
+  highest field first (basky.c's SkyBuildDisplayChains: ZBUF, CLAMP, TEX0, ST and XYZ2 that way, 0x00358570). fold also
   pushes a `?:`'s surrounding `+`, `<<` and `|` into its arms, wrapping operands that aren't variables in
   SAVE_EXPRs, and those make the COND go into a temporary; with the operands in variables it goes straight into the
   target (skygraphics.cpp's func_0035A420, 0x0035AA38).
@@ -1178,7 +1178,7 @@ the 8-bit arm's palette, that loop's hoisted skyCurRas, the 4-bit arm's palette,
   nearest earlier one still there, but a `return` whose value follows such a jump and whose next insn sets `$v0` too
   is skipped (the `if (...) { x = a; goto l; } x = b;` test before the cross-jumping matches and ends in
   `if (changed) continue;`); in the second pass the first one left merges into the last one left. So the first
-  `return FALSE` keeps the code only if every later one can merge and isn't skipped: basky.c's func_00358908 writes
+  `return FALSE` keeps the code only if every later one can merge and isn't skipped: basky.c's SkyCheckDisplayMode writes
   its raster format and memory checks as one `||` condition each, so their returns follow a label.
 - With a frame, each `return <value>` is `$v0 = value; goto epilogue`, and jump2 merges these copies on
   `jump_chain[epilogue label]`. That list starts with the last jump to the label, so the copy being scanned merges into

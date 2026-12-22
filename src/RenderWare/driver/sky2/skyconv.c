@@ -796,7 +796,7 @@ RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
     return TRUE;
 }
 
-extern const RwVideoMode *D_006679F8;
+extern const RwVideoMode *skyCurrentVideoMode;
 extern RwInt32 _rwImageFindAlphaType(const RwImage *image);
 extern RwInt32 _rwSkyFindMSB(RwUInt32 value);
 
@@ -852,7 +852,7 @@ RwBool _rwSkyImageFindRasterFormat(void *rasterIn, void *imageIn, RwInt32 flags)
         return TRUE;
     case rwRASTERTYPECAMERA:
     case rwRASTERTYPECAMERATEXTURE:
-        raster->cFormat = D_006679F8->depth == 32 ? rwRASTERFORMAT8888 >> 8 : rwRASTERFORMAT1555 >> 8;
+        raster->cFormat = skyCurrentVideoMode->depth == 32 ? rwRASTERFORMAT8888 >> 8 : rwRASTERFORMAT1555 >> 8;
         return TRUE;
     default:
         break;

@@ -396,17 +396,17 @@ extern RwBool GetEnvMapTranslation(const RxPS2AllPipeData *pipeData, const RwMat
                                    RwV2d *result);
 extern RwBool GetCameraSpaceEnvMapLighting(const RxPS2AllPipeData *pipeData, RwMatrix *matrix, RwV4d *direction);
 extern RwUInt128 *D_0066C270;
-extern RwRaster *D_0066C310;
-extern RwBool D_0066C318;
-extern RwInt32 D_0066C31C;
+extern RwRaster *skyTextureRaster;
+extern RwBool skyVertexAlpha;
+extern RwInt32 skyCullMode;
 extern RwBool skyTSClipperMode;
 extern RwBool skyTLClipperMode;
 extern RwUInt32 skyUserSwitch1;
 extern RwUInt32 skyUserSwitch2;
 extern void *skyUploadedCode;
-extern long D_00667A40;
-extern long D_00667A50;
-extern long D_00667A58;
+extern long skyFogcol;
+extern long skyTex1_1;
+extern long skyAlpha_1;
 extern long D_0066C7B0;
 extern long D_0066C7B8;
 extern long D_0066C7C0;
@@ -516,7 +516,7 @@ colourDone:
             *pTex2 &= ~((RwUInt64)0x7 << 61);
             *pTex2 |= cld << 61;
         }
-        D_0066C310 = (RwRaster *)-1;
+        skyTextureRaster = (RwRaster *)-1;
     }
     SetVehiclePipelineTextureState(pTexture);
 
@@ -628,8 +628,8 @@ colourDone:
 
     // the GS state the post-mesh callback puts back
     D_0066C7B0 = skyTest_1;
-    D_0066C7B8 = D_00667A58;
-    D_0066C7C0 = D_00667A40;
+    D_0066C7B8 = skyAlpha_1;
+    D_0066C7C0 = skyFogcol;
 
     RwUInt32 fxFlags = *(RwUInt32 *)&pMaterial->surfaceProps.specular & 7;
     RwBool bNoEnvMap = (CVisibilityPlugins::GetAtomicId(pAtomic) & VEHICLE_ATOMIC_NO_ENVMAP) != 0;
@@ -709,7 +709,7 @@ colourDone:
     }
     SetVehiclePipelineTextureState(pTexture);
     if (pTexture || pEnvTexture || pSpecTexture)
-        D_0066C310 = (RwRaster *)-1;
+        skyTextureRaster = (RwRaster *)-1;
 
     // start the VIF uploads
     {
@@ -806,7 +806,7 @@ colourDone:
         tmp = ((RwUInt64)0x10000000 << 32) | 0x8003;
         MAKE128(ltmp, 0xEL, tmp);
         *pDma++ = ltmp;
-        MAKE128(ltmp, 0x3DL, D_00667A40);
+        MAKE128(ltmp, 0x3DL, skyFogcol);
         *pDma++ = ltmp;
         MAKE128(ltmp, 0x6L, tex0);
         *pDma++ = ltmp;
@@ -881,8 +881,8 @@ colourDone:
         tmp = ((RwUInt64)0x6C0103FA << 32) | 0x01000404;
         MAKE128(ltmp, tmp, 0L);
         ADD_TO_PKT(ltmp);
-        D_0066C318 = pData->matCol.alpha != 255;
-        if (D_0066C318 | skyAlphaTex)
+        skyVertexAlpha = pData->matCol.alpha != 255;
+        if (skyVertexAlpha | skyAlphaTex)
             skyPrim_State |= 0x40;
         else
             skyPrim_State &= ~0x40;
@@ -937,7 +937,7 @@ colourDone:
             ADD_TO_PKT(skyClipVect2);
         }
         skyUserSwitch1 = 0;
-        if (D_0066C31C == 3)
+        if (skyCullMode == 3)
             skyUserSwitch1 = 0x20;
         tmp = ((RwUInt64)skyUserSwitch2 << 32) | skyUserSwitch1;
         tmp1 = transType;
@@ -963,7 +963,7 @@ colourDone:
             MAKE128(ltmp, tmp1, tmp);
             ADD_TO_PKT(ltmp);
             tmp1 = 0x14;
-            tmp = D_00667A50;
+            tmp = skyTex1_1;
             MAKE128(ltmp, tmp1, tmp);
             ADD_TO_PKT(ltmp);
             tmp1 = 0x8;
@@ -1030,7 +1030,7 @@ struct PS2CameraExtension
     RwFrustumPlane frustumPlanes[6];
 };
 
-extern RwInt32 D_0066C30C;
+extern RwInt32 skyCameraExt;
 
 enum
 {
@@ -1057,7 +1057,7 @@ void SetSkinnedAtomicClipMode(RpAtomic *atomic, RwInt32 *clipMode)
 
     const RwSphere *sphere = &atomic->worldBoundingSphere;
     const PS2CameraExtension *extension = reinterpret_cast<const PS2CameraExtension *>(
-        static_cast<const RwUInt8 *>(RWSRCGLOBAL(curCamera)) + D_0066C30C);
+        static_cast<const RwUInt8 *>(RWSRCGLOBAL(curCamera)) + skyCameraExt);
     const RwFrustumPlane *plane = extension->frustumPlanes;
     const RwV3d &center = sphere->center;
     RwInt32 planesLeft = sizeof(extension->frustumPlanes) / sizeof(*plane);
@@ -1080,8 +1080,8 @@ void SetSkinnedAtomicClipMode(RpAtomic *atomic, RwInt32 *clipMode)
 void RestoreEnvMapGSState()
 {
     skyTest_1 = D_0066C7B0;
-    D_00667A58 = D_0066C7B8;
-    D_00667A40 = D_0066C7C0;
+    skyAlpha_1 = D_0066C7B8;
+    skyFogcol = D_0066C7C0;
 
     const RwInt32 numRegs = 3;
     if (func_0034E968(0x80000000u, numRegs + 1))
@@ -1090,11 +1090,11 @@ void RestoreEnvMapGSState()
         RwUInt128 ltmp;
         MAKE128(ltmp, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(numRegs, 1, 0, 0, SCE_GIF_PACKED, 1));
         *pDma++ = ltmp;
-        MAKE128(ltmp, SCE_GS_ALPHA_1, D_00667A58);
+        MAKE128(ltmp, SCE_GS_ALPHA_1, skyAlpha_1);
         *pDma++ = ltmp;
         MAKE128(ltmp, SCE_GS_TEST_1, skyTest_1);
         *pDma++ = ltmp;
-        MAKE128(ltmp, SCE_GS_FOGCOL, D_00667A40);
+        MAKE128(ltmp, SCE_GS_FOGCOL, skyFogcol);
         *pDma++ = ltmp;
         D_0066C270 = pDma;
     }

@@ -14,9 +14,9 @@ static RwStream *SkyMipmapStreamWrite(RwStream *stream, RwInt32 binaryLength, co
 static RwInt32 SkyMipmapStreamGetSize(const void *object, RwInt32 offset, RwInt32 size);
 
 extern RwInt32 skyRasterExt;
-extern RwInt32 D_0066C30C;
-extern RwInt32 D_0066C338;
-extern RwUInt32 D_00667A90;
+extern RwInt32 skyCameraExt;
+extern RwInt32 skyTextureExt;
+extern RwUInt32 skyDefaultMipmapKL;
 
 enum
 {
@@ -32,15 +32,15 @@ extern "C" RwBool _rwDeviceRegisterPlugin()
     skyRasterExt = RwRasterRegisterPlugin(skyRasterPluginSize, rwID_SKY, NULL, NULL, NULL);
     if ((success = (skyRasterExt >= 0)))
     {
-        D_0066C30C = RwCameraRegisterPlugin(skyCameraPluginSize, rwID_SKY, NULL, NULL, NULL);
-        if ((success = (D_0066C30C >= 0)))
+        skyCameraExt = RwCameraRegisterPlugin(skyCameraPluginSize, rwID_SKY, NULL, NULL, NULL);
+        if ((success = (skyCameraExt >= 0)))
         {
-            D_0066C338 = RwTextureRegisterPlugin(0, rwID_SKYMIPMAP, NULL, NULL, NULL);
-            if ((success = (D_0066C338 >= 0)))
+            skyTextureExt = RwTextureRegisterPlugin(0, rwID_SKYMIPMAP, NULL, NULL, NULL);
+            if ((success = (skyTextureExt >= 0)))
             {
-                D_0066C338 = RwTextureRegisterPluginStream(rwID_SKYMIPMAP, SkyMipmapStreamRead, SkyMipmapStreamWrite,
-                                                           SkyMipmapStreamGetSize);
-                success = D_0066C338 >= 0;
+                skyTextureExt = RwTextureRegisterPluginStream(rwID_SKYMIPMAP, SkyMipmapStreamRead, SkyMipmapStreamWrite,
+                                                              SkyMipmapStreamGetSize);
+                success = skyTextureExt >= 0;
             }
         }
     }
@@ -114,7 +114,7 @@ static inline RwInt32 ClampTextureMipmapK(RwReal bias)
 RwReal SetDefaultMipmapK(RwReal bias)
 {
     const RwInt32 k = ClampTextureMipmapK(bias);
-    D_00667A90 = (D_00667A90 & ~0xFFFu) | (k & 0xFFF);
+    skyDefaultMipmapKL = (skyDefaultMipmapKL & ~0xFFFu) | (k & 0xFFF);
     return k * (1.0f / 16.0f);
 }
 
@@ -122,21 +122,21 @@ RwUInt32 SetDefaultMipmapL(RwUInt32 l)
 {
     if (l > 3)
         l = 3;
-    D_00667A90 = (D_00667A90 & ~0x3000u) | (l << 12);
+    skyDefaultMipmapKL = (skyDefaultMipmapKL & ~0x3000u) | (l << 12);
     return l;
 }
 
 RwReal GetDefaultMipmapK()
 {
-    RwInt32 k = D_00667A90 & 0xFFF;
-    if (D_00667A90 & 0x800)
+    RwInt32 k = skyDefaultMipmapKL & 0xFFF;
+    if (skyDefaultMipmapKL & 0x800)
         k |= ~0xFFF;
     return k * (1.0f / 16.0f);
 }
 
 RwUInt32 GetDefaultMipmapL()
 {
-    return (D_00667A90 & 0x3000) >> 12;
+    return (skyDefaultMipmapKL & 0x3000) >> 12;
 }
 
 RwTexture *SetTextureMipmapK(RwTexture *texture, RwReal bias)

@@ -114,7 +114,7 @@ RxNodeDefinition D_006013C0 = {
     rxNODEDEFCONST,
     0
 };
-extern const SkyVifProgram D_00600EC0[32];
+extern const SkyVifProgram skyDefaultVifPrograms[32];
 
 RxNodeDefinition *func_00395758(void)
 {
@@ -154,8 +154,8 @@ RxPipelineNode *func_00395B10(RxPipelineNode *node, const SkyVifProgram *program
     }
     else
     {
-        data->numVifPrograms = sizeof(D_00600EC0) / sizeof(D_00600EC0[0]);
-        data->vifPrograms = D_00600EC0;
+        data->numVifPrograms = sizeof(skyDefaultVifPrograms) / sizeof(skyDefaultVifPrograms[0]);
+        data->vifPrograms = skyDefaultVifPrograms;
     }
 
     return node;
@@ -802,7 +802,7 @@ RwInt32 SkyMaterialGetVerticesPerBatch(const RxPipelineNode *node, RwUInt32 flag
  * default atomic object setup callback strings together. */
 extern RwInt32 meshCacheGeometryOffset;
 extern RwInt32 D_0066C3EC;
-extern RwInt32 D_0066C30C;
+extern RwInt32 skyCameraExt;
 extern RwUInt8 skyTransType;
 extern RwMeshCache **_rwMeshCacheReset(RwMeshCache **meshCache, RwUInt32 numMeshes);
 extern const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic);
@@ -878,7 +878,7 @@ typedef enum SkyFrustumTestResult
         *(_inFrustum) = SKYFRUSTUMINSIDE;                                                          \
         _sphere = RpAtomicGetWorldBoundingSphere(_atomic);                                         \
         _frustumPlane = (const RwFrustumPlane *)((const RwUInt8 *)RWSRCGLOBAL(curCamera) +         \
-                                                 D_0066C30C + 0x60);                               \
+                                                 skyCameraExt + 0x60);                             \
         _numPlanes = 6;                                                                            \
         while (_numPlanes--)                                                                       \
         {                                                                                          \
@@ -1114,7 +1114,7 @@ typedef struct SkyPS2AllResEntryHeader
                                                                                                    \
         *(_inFrustum) = SKYFRUSTUMINSIDE;                                                          \
         _frustumPlane = (const RwFrustumPlane *)((const RwUInt8 *)RWSRCGLOBAL(curCamera) +         \
-                                                 D_0066C30C + 0x60);                               \
+                                                 skyCameraExt + 0x60);                             \
         _numPlanes = 6;                                                                            \
         while (_numPlanes--)                                                                       \
         {                                                                                          \
@@ -1661,8 +1661,8 @@ RwBool SkyMaterialPipelineNodeInit(RxPipelineNode *self)
     data->instance = NULL;
     data->bridge = NULL;
     data->postMesh = NULL;
-    data->vifPrograms = D_00600EC0;
-    data->numVifPrograms = sizeof(D_00600EC0) / sizeof(D_00600EC0[0]);
+    data->vifPrograms = skyDefaultVifPrograms;
+    data->numVifPrograms = sizeof(skyDefaultVifPrograms) / sizeof(skyDefaultVifPrograms[0]);
     data->vuDataSize = 0x114;
     data->unknown328 = 0x34F9;
 
@@ -1773,7 +1773,7 @@ RwBool SkyIm3DObjectSetupCallBack(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **t
 
 extern RwUInt128 *D_0066C270;
 extern RwBool skyAlphaTex;
-extern RwBool D_0066C318;
+extern RwBool skyVertexAlpha;
 extern u_long skyPrim_State;
 extern RwUInt128 gifTag128; /* the GIF tag's shadow, PRIM in bits 47-57 */
 extern RwBool skyTSClipperMode;
@@ -1782,7 +1782,7 @@ extern RwUInt128 skyClipVect1;
 extern RwUInt128 skyClipVect2;
 extern RwUInt128 skyCClipVect1;
 extern RwUInt128 skyCClipVect2;
-extern RwInt32 D_0066C31C;
+extern RwInt32 skyCullMode;
 extern RwUInt32 skyUserSwitch1;
 extern RwUInt32 skyUserSwitch2;
 extern void *skyUploadedCode;
@@ -1822,8 +1822,8 @@ RwBool func_00394530(RxPS2AllPipeData *ps2AllPipeData)
         MAKE128(ltmp, tmp, 0L);
         ADD_TO_PKT(ltmp);
 
-        D_0066C318 = ps2AllPipeData->matCol.alpha != 255;
-        if (D_0066C318 | skyAlphaTex)
+        skyVertexAlpha = ps2AllPipeData->matCol.alpha != 255;
+        if (skyVertexAlpha | skyAlphaTex)
             skyPrim_State |= 0x40;
         else
             skyPrim_State &= ~0x40;
@@ -1889,7 +1889,7 @@ RwBool func_00394530(RxPS2AllPipeData *ps2AllPipeData)
             ADD_TO_PKT(skyClipVect2);
         }
         skyUserSwitch1 = 0;
-        if (D_0066C31C == 3)
+        if (skyCullMode == 3)
             skyUserSwitch1 = 0x20;
         tmp = ((u_long)skyUserSwitch2 << 32) | skyUserSwitch1;
         tmp1 = transType;

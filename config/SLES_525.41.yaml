@@ -13879,12 +13879,12 @@ segments:
       - [0x500580, rodata, data/D_00600400]
       - [0x500598, rodata, data/D_00600418]
       - [0x5005B0, rodata, data/D_00600430]
-      - [0x500630, rodata, data/D_006004B0]
-      - [0x500E88, rodata, data/D_00600D08]
-      - [0x500ED8, rodata, data/D_00600D58]
-      - [0x500F18, rodata, data/D_00600D98]
-      - [0x500FF8, rodata, data/D_00600E78]
-      - [0x501040, rodata, data/D_00600EC0]
+      - [0x500630, rodata, data/skyVideoModes]
+      - [0x500E88, rodata, data/skyAlphaBlendTable]
+      - [0x500ED8, rodata, data/skyAlphaBlendTableDefault]
+      - [0x500F18, rodata, data/skyStandards]
+      - [0x500FF8, rodata, data/skyDevice]
+      - [0x501040, rodata, data/skyDefaultVifPrograms]
       - [0x5010C0, rodata, data/D_00600F40]
       - [0x5010D0, rodata, data/D_00600F50]
       - [0x5010E0, rodata, data/D_00600F60]
@@ -14751,7 +14751,7 @@ segments:
       - [0x54B6A0, rodata, data/D_0064B520]
       - [0x54B720, rodata, data/gPS2TexturedTrianglesAlternateMeshMaterial]
       - [0x54B740, rodata, data/D_0064B5C0]
-      - [0x54B780, rodata, data/D_0064B600]
+      - [0x54B780, rodata, data/skyStartVif1Chain]
       - [0x54B880, rodata, data/jtbl_0064B700]
       - [0x54B8D0, rodata, data/D_0064B750]
       - [0x54B8E0, rodata, data/D_0064B760]
@@ -14960,13 +14960,13 @@ segments:
       - [0x54E810, rodata, data/jtbl_0064E690]
       - [0x54E900, rodata, data/jtbl_0064E780]
       - [0x54E9F0, rodata, data/jtbl_0064E870]
-      - [0x54EAE0, rodata, data/D_0064E960]
-      - [0x54EB60, rodata, data/D_0064E9E0]
-      - [0x54EBE0, rodata, data/D_0064EA60]
-      - [0x54EC00, rodata, data/D_0064EA80]
-      - [0x54EC20, rodata, data/D_0064EAA0]
-      - [0x54EC40, rodata, data/D_0064EAC0]
-      - [0x54EC60, rodata, data/D_0064EAE0]
+      - [0x54EAE0, rodata, data/skyPageWidths]
+      - [0x54EB60, rodata, data/skyPageHeights]
+      - [0x54EBE0, rodata, data/skyBlockOffsetsPSMCT32]
+      - [0x54EC00, rodata, data/skyBlockOffsetsPSMCT16]
+      - [0x54EC20, rodata, data/skyBlockOffsetsPSMCT16S]
+      - [0x54EC40, rodata, data/skyBlockOffsetsPSMT8]
+      - [0x54EC60, rodata, data/skyBlockOffsetsPSMT4]
       - [0x54EC80, rodata, data/jtbl_0064EB00]
       - [0x54ECA0, rodata, data/jtbl_0064EB20]
       - [0x54ED00, rodata, data/jtbl_0064EB80]
@@ -16342,7 +16342,7 @@ segments:
       - [0x5633B4, sdata, sdata/D_00663234]
       - [0x5633B8, sdata, sdata/D_00663238]
       - [0x5633BC, sdata, sdata/D_0066323C]
-      - [0x5633C0, sdata, sdata/D_00663240]
+      - [0x5633C0, sdata, sdata/skyGuardBandHalfSize]
       - [0x5633C4, sdata, sdata/D_00663244]
       - [0x5633C8, sdata, sdata/D_00663248]
       - [0x5633CC, sdata, sdata/D_0066324C]
@@ -19802,36 +19802,36 @@ segments:
       - [0x567B6C, sdata, sdata/D_006679EC]
       - [0x567B70, sdata, sdata/D_006679F0]
       - [0x567B74, sdata, sdata/D_006679F4]
-      - [0x567B78, sdata, sdata/D_006679F8]
-      - [0x567B7C, sdata, sdata/D_006679FC]
-      - [0x567B80, sdata, sdata/D_00667A00]
-      - [0x567B84, sdata, sdata/D_00667A04]
-      - [0x567B88, sdata, sdata/D_00667A08]
+      - [0x567B78, sdata, sdata/skyCurrentVideoMode]
+      - [0x567B7C, sdata, sdata/skyTexCacheOpened]
+      - [0x567B80, sdata, sdata/skyDeviceStopped]
+      - [0x567B84, sdata, sdata/skyAllowLargeCameraRasters]
+      - [0x567B88, sdata, sdata/skyReadingOldNativeTexture]
       - [0x567B90, sdata, sdata/D_00667A10]
       - [0x567B98, sdata, sdata/D_00667A18]
-      - [0x567B9C, sdata, sdata/D_00667A1C]
-      - [0x567BA0, sdata, sdata/D_00667A20]
-      - [0x567BA8, sdata, sdata/D_00667A28]
+      - [0x567B9C, sdata, sdata/skyGraphicsSuspended]
+      - [0x567BA0, sdata, sdata/skyZbuf_1]
+      - [0x567BA8, sdata, sdata/skyFrame_1]
       - [0x567BB0, sdata, sdata/skyTest_1]
-      - [0x567BB8, sdata, sdata/D_00667A38]
-      - [0x567BC0, sdata, sdata/D_00667A40]
+      - [0x567BB8, sdata, sdata/skyXyoffset_1]
+      - [0x567BC0, sdata, sdata/skyFogcol]
       - [0x567BC8, sdata, sdata/skyClamp_1]
-      - [0x567BD0, sdata, sdata/D_00667A50]
-      - [0x567BD8, sdata, sdata/D_00667A58]
-      - [0x567BE0, sdata, sdata/D_00667A60]
-      - [0x567BE4, sdata, sdata/D_00667A64]
+      - [0x567BD0, sdata, sdata/skyTex1_1]
+      - [0x567BD8, sdata, sdata/skyAlpha_1]
+      - [0x567BE0, sdata, sdata/skyDisplayBufferRaster]
+      - [0x567BE4, sdata, sdata/skyGalleryRaster]
       - [0x567BE8, sdata, sdata/skyPrim_State]
-      - [0x567BF0, sdata, sdata/D_00667A70]
-      - [0x567BF4, sdata, sdata/D_00667A74]
-      - [0x567BF8, sdata, sdata/D_00667A78]
-      - [0x567BFC, sdata, sdata/D_00667A7C]
-      - [0x567C00, sdata, sdata/D_00667A80]
-      - [0x567C08, sdata, sdata/D_00667A88]
-      - [0x567C10, sdata, sdata/D_00667A90]
-      - [0x567C14, sdata, sdata/D_00667A94]
-      - [0x567C18, sdata, sdata/D_00667A98]
-      - [0x567C1C, sdata, sdata/D_00667A9C]
-      - [0x567C20, sdata, sdata/D_00667AA0]
+      - [0x567BF0, sdata, sdata/skySrcBlend]
+      - [0x567BF4, sdata, sdata/skyDestBlend]
+      - [0x567BF8, sdata, sdata/skyMaxMipLevels]
+      - [0x567BFC, sdata, sdata/skyFrameBit]
+      - [0x567C00, sdata, sdata/skyXOffset]
+      - [0x567C08, sdata, sdata/skyYOffset]
+      - [0x567C10, sdata, sdata/skyDefaultMipmapKL]
+      - [0x567C14, sdata, sdata/skyZBufferDepth]
+      - [0x567C18, sdata, sdata/skyFrameBufferWidth]
+      - [0x567C1C, sdata, sdata/skyReserved0]
+      - [0x567C20, sdata, sdata/skyReserved1]
       - [0x567C24, sdata, sdata/D_00667AA4]
       - [0x567C28, sdata, sdata/D_00667AA8]
       - [0x567C2C, sdata, sdata/D_00667AAC]
@@ -23044,21 +23044,21 @@ segments:
       - { start: 0x56b400, type: sbss, vram: 0x0066C2FA, name: sbss/D_0066C2FA }
       - { start: 0x56b400, type: sbss, vram: 0x0066C2FC, name: sbss/D_0066C2FC }
       - { start: 0x56b400, type: sbss, vram: 0x0066C300, name: sbss/D_0066C300 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C304, name: sbss/D_0066C304 }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C304, name: sbss/skyMemoryFunctions }
       - { start: 0x56b400, type: sbss, vram: 0x0066C308, name: sbss/D_0066C308 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C30C, name: sbss/D_0066C30C }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C310, name: sbss/D_0066C310 }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C30C, name: sbss/skyCameraExt }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C310, name: sbss/skyTextureRaster }
       - { start: 0x56b400, type: sbss, vram: 0x0066C314, name: sbss/skyAlphaTex }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C318, name: sbss/D_0066C318 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C31C, name: sbss/D_0066C31C }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C320, name: sbss/D_0066C320 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C324, name: sbss/D_0066C324 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C328, name: sbss/D_0066C328 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C32C, name: sbss/D_0066C32C }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C330, name: sbss/D_0066C330 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C334, name: sbss/D_0066C334 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C338, name: sbss/D_0066C338 }
-      - { start: 0x56b400, type: sbss, vram: 0x0066C33C, name: sbss/D_0066C33C }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C318, name: sbss/skyVertexAlpha }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C31C, name: sbss/skyCullMode }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C320, name: sbss/skyCameraUpdateCount }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C324, name: sbss/skyFogTable }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C328, name: sbss/skyVideoModeIndex }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C32C, name: sbss/skyCameraRasterFormat }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C330, name: sbss/skyDeviceStarted }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C334, name: sbss/skyDither }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C338, name: sbss/skyTextureExt }
+      - { start: 0x56b400, type: sbss, vram: 0x0066C33C, name: sbss/skyTexCacheBase }
       - { start: 0x56b400, type: sbss, vram: 0x0066C340, name: sbss/D_0066C340 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C348, name: sbss/D_0066C348 }
       - { start: 0x56b400, type: sbss, vram: 0x0066C34C, name: sbss/D_0066C34C }
@@ -24336,23 +24336,23 @@ segments:
       - { start: 0x56b400, type: bss, vram: 0x00829D80, name: bss/D_00829D80 }
       - { start: 0x56b400, type: bss, vram: 0x00829D90, name: bss/D_00829D90 }
       - { start: 0x56b400, type: bss, vram: 0x00829DA0, name: bss/D_00829DA0 }
-      - { start: 0x56b400, type: bss, vram: 0x00829DC0, name: bss/D_00829DC0 }
-      - { start: 0x56b400, type: bss, vram: 0x00829F00, name: bss/D_00829F00 }
-      - { start: 0x56b400, type: bss, vram: 0x0082A040, name: bss/D_0082A040 }
-      - { start: 0x56b400, type: bss, vram: 0x0082A180, name: bss/D_0082A180 }
-      - { start: 0x56b400, type: bss, vram: 0x0082A2C0, name: bss/D_0082A2C0 }
-      - { start: 0x56b400, type: bss, vram: 0x0082A300, name: bss/D_0082A300 }
-      - { start: 0x56b400, type: bss, vram: 0x0082A3D0, name: bss/D_0082A3D0 }
+      - { start: 0x56b400, type: bss, vram: 0x00829DC0, name: bss/skyDisplayChain0 }
+      - { start: 0x56b400, type: bss, vram: 0x00829F00, name: bss/skyDisplayChain1 }
+      - { start: 0x56b400, type: bss, vram: 0x0082A040, name: bss/skyDisplayChain2 }
+      - { start: 0x56b400, type: bss, vram: 0x0082A180, name: bss/skyDisplayChain3 }
+      - { start: 0x56b400, type: bss, vram: 0x0082A2C0, name: bss/skyCameraViewMatrix }
+      - { start: 0x56b400, type: bss, vram: 0x0082A300, name: bss/skyClearPacket }
+      - { start: 0x56b400, type: bss, vram: 0x0082A3D0, name: bss/skyDisplayMode }
       - { start: 0x56b400, type: bss, vram: 0x0082A3D8, name: bss/D_0082A3D8 }
       - { start: 0x56b400, type: bss, vram: 0x0082A408, name: bss/D_0082A408 }
       - { start: 0x56b400, type: bss, vram: 0x0082A418, name: bss/D_0082A418 }
       - { start: 0x56b400, type: bss, vram: 0x0082A428, name: bss/D_0082A428 }
       - { start: 0x56b400, type: bss, vram: 0x0082A438, name: bss/D_0082A438 }
-      - { start: 0x56b400, type: bss, vram: 0x0082A450, name: bss/D_0082A450 }
-      - { start: 0x56b400, type: bss, vram: 0x0082A530, name: bss/D_0082A530 }
-      - { start: 0x56b400, type: bss, vram: 0x0082A610, name: bss/D_0082A610 }
-      - { start: 0x56b400, type: bss, vram: 0x0082A6F0, name: bss/D_0082A6F0 }
-      - { start: 0x56b400, type: bss, vram: 0x0082A800, name: bss/D_0082A800 }
+      - { start: 0x56b400, type: bss, vram: 0x0082A450, name: bss/skyFogTableLinear }
+      - { start: 0x56b400, type: bss, vram: 0x0082A530, name: bss/skyFogTableExp }
+      - { start: 0x56b400, type: bss, vram: 0x0082A610, name: bss/skyFogTableExp2 }
+      - { start: 0x56b400, type: bss, vram: 0x0082A6F0, name: bss/skyFogTableNone }
+      - { start: 0x56b400, type: bss, vram: 0x0082A800, name: bss/skyStoreImage }
       - { start: 0x56b400, type: bss, vram: 0x0082A870, name: bss/D_0082A870 }
       - { start: 0x56b400, type: bss, vram: 0x0082A880, name: bss/D_0082A880 }
       - { start: 0x56b400, type: bss, vram: 0x0082A8C0, name: bss/_rxExecCtxGlobal }

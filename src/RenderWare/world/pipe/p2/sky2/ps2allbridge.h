@@ -15,11 +15,11 @@
 
 extern RwUInt128 *D_0066C270;
 extern RwBool skyAlphaTex;
-extern RwBool D_0066C318;
-extern RwRaster *D_0066C310;
+extern RwBool skyVertexAlpha;
+extern RwRaster *skyTextureRaster;
 extern u_long skyPrim_State;
 extern u_long skyTest_1;
-extern u_long D_00667A50; /* TEX1_1 */
+extern u_long skyTex1_1; /* TEX1_1 */
 extern u_long skyClamp_1;
 extern RwUInt128 gifTag128; /* the GIF tag's shadow, PRIM in bits 47-57 */
 extern RwBool skyTSClipperMode;
@@ -28,7 +28,7 @@ extern RwUInt128 skyClipVect1;
 extern RwUInt128 skyClipVect2;
 extern RwUInt128 skyCClipVect1;
 extern RwUInt128 skyCClipVect2;
-extern RwInt32 D_0066C31C;
+extern RwInt32 skyCullMode;
 extern RwUInt32 skyUserSwitch1;
 extern RwUInt32 skyUserSwitch2;
 extern const void *skyUploadedCode;
@@ -129,10 +129,10 @@ extern RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
  * the units that use RpMeshPS2AllSyncTextureUploadMacro inline it */
 static void SkyTex1FilterSetup(RwTextureFilterMode filtering)
 {
-    u_long tex1 = D_00667A50 & ~0x1E0L;
+    u_long tex1 = skyTex1_1 & ~0x1E0L;
 
     SkyTex1FilterBits(tex1, filtering);
-    D_00667A50 = tex1;
+    skyTex1_1 = tex1;
 }
 
 /* RpMeshPS2AllTextureStateUpload, as a macro: the game shares the last upload's pcpyld and sq between the two arms
@@ -156,7 +156,7 @@ static void SkyTex1FilterSetup(RwTextureFilterMode filtering)
             tmp1 = 0x47;                                                                                                \
             MAKE128(ltmp, tmp1, tmp);                                                                                   \
             ADD_TO_PKT(ltmp);                                                                                           \
-            tmp = D_00667A50;                                                                                           \
+            tmp = skyTex1_1;                                                                                            \
             tmp1 = 0x14;                                                                                                \
             MAKE128(ltmp, tmp1, tmp);                                                                                   \
             ADD_TO_PKT(ltmp);                                                                                           \
@@ -204,7 +204,7 @@ static void SkyTex1FilterSetup(RwTextureFilterMode filtering)
             skyAlphaTex = (format == (rwRASTERFORMAT1555 >> 8)) | (format == (rwRASTERFORMAT8888 >> 8));               \
         }                                                                                                              \
                                                                                                                        \
-        if (raster != D_0066C310)                                                                                      \
+        if (raster != skyTextureRaster)                                                                                \
         {                                                                                                              \
             if (raster)                                                                                                \
             {                                                                                                          \
@@ -215,7 +215,7 @@ static void SkyTex1FilterSetup(RwTextureFilterMode filtering)
             {                                                                                                          \
                 skyPrim_State &= ~0x10;                                                                                \
             }                                                                                                          \
-            D_0066C310 = raster;                                                                                       \
+            skyTextureRaster = raster;                                                                                 \
                                                                                                                        \
             if (texture)                                                                                               \
             {                                                                                                          \
@@ -247,8 +247,8 @@ static void SkyTex1FilterSetup(RwTextureFilterMode filtering)
         MAKE128(ltmp, tmp, 0L);                                                                                        \
         ADD_TO_PKT(ltmp);                                                                                              \
                                                                                                                        \
-        D_0066C318 = (_p2apd)->matCol.alpha != 255;                                                                    \
-        if (D_0066C318 | skyAlphaTex)                                                                                  \
+        skyVertexAlpha = (_p2apd)->matCol.alpha != 255;                                                                \
+        if (skyVertexAlpha | skyAlphaTex)                                                                              \
             skyPrim_State |= 0x40;                                                                                     \
         else                                                                                                           \
             skyPrim_State &= ~0x40;                                                                                    \
@@ -285,7 +285,7 @@ static void SkyTex1FilterSetup(RwTextureFilterMode filtering)
             ADD_TO_PKT(skyClipVect2);                                                                                  \
         }                                                                                                              \
         skyUserSwitch1 = 0;                                                                                            \
-        if (D_0066C31C == 3)                                                                                           \
+        if (skyCullMode == 3)                                                                                          \
             skyUserSwitch1 = 0x20;                                                                                     \
         tmp = ((u_long)skyUserSwitch2 << 32) | skyUserSwitch1;                                                         \
         tmp1 = transType;                                                                                              \

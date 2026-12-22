@@ -5,12 +5,12 @@
 #include <libgraph.h>
 #include <string.h>
 
-extern RwBool D_00667A1C;
-extern RwBool D_0066C330;
-extern RwRaster *D_00667A64;
-extern RwRaster *D_00667A60;
+extern RwBool skyGraphicsSuspended;
+extern RwBool skyDeviceStarted;
+extern RwRaster *skyGalleryRaster;
+extern RwRaster *skyDisplayBufferRaster;
 extern "C" void _rwDMAUnhook();
-extern RwInt32 D_00667A7C;
+extern RwInt32 skyFrameBit;
 struct SkyDisplayRegisters
 {
     tGS_DISPFB2 frameBuffer;
@@ -30,8 +30,8 @@ struct SkyFlipData
 };
 
 extern SkyFlipData D_008299A0;
-extern RwUInt128 D_0082A300[];
-extern "C" void func_00357C90();
+extern RwUInt128 skyClearPacket[];
+extern "C" void _rwSkyInitRenderState();
 extern "C" RwBool func_0034F3E0();
 void FlushTextureCache();
 
@@ -48,63 +48,63 @@ struct SkyDisplayMode
     RwUInt8 gsMode;
 };
 
-extern SkyDisplayMode D_0082A3D0;
+extern SkyDisplayMode skyDisplayMode;
 
 RwBool ResumeGameGraphics()
 {
-    if (!D_00667A1C)
+    if (!skyGraphicsSuspended)
         return FALSE;
 
     sceGsSyncV(0);
-    if (D_0082A3D0.gsMode == SCE_GS_DTV480P)
+    if (skyDisplayMode.gsMode == SCE_GS_DTV480P)
         sceGsResetGraph(0, SCE_GS_NOINTERLACE, SCE_GS_DTV480P, SCE_GS_FRAME);
-    else if (D_0082A3D0.flags & rwVIDEOMODEFFINTERLACE)
-        sceGsResetGraph(0, SCE_GS_INTERLACE, D_0082A3D0.gsMode, SCE_GS_FRAME);
-    else if (D_0082A3D0.flags & rwVIDEOMODEINTERLACE)
-        sceGsResetGraph(0, SCE_GS_INTERLACE, D_0082A3D0.gsMode, SCE_GS_FIELD);
-    else if (D_0082A3D0.flags & 0x100)
-        sceGsResetGraph(0, SCE_GS_INTERLACE, D_0082A3D0.gsMode, SCE_GS_FRAME);
+    else if (skyDisplayMode.flags & rwVIDEOMODEFFINTERLACE)
+        sceGsResetGraph(0, SCE_GS_INTERLACE, skyDisplayMode.gsMode, SCE_GS_FRAME);
+    else if (skyDisplayMode.flags & rwVIDEOMODEINTERLACE)
+        sceGsResetGraph(0, SCE_GS_INTERLACE, skyDisplayMode.gsMode, SCE_GS_FIELD);
+    else if (skyDisplayMode.flags & 0x100)
+        sceGsResetGraph(0, SCE_GS_INTERLACE, skyDisplayMode.gsMode, SCE_GS_FRAME);
     else
-        sceGsResetGraph(0, SCE_GS_NOINTERLACE, D_0082A3D0.gsMode, SCE_GS_FRAME);
+        sceGsResetGraph(0, SCE_GS_NOINTERLACE, skyDisplayMode.gsMode, SCE_GS_FRAME);
 
-    sceGsSwapDBuffDc(&D_008299A0.buffers, D_00667A7C++);
-    sceDmaSendN(sceDmaGetChan(SCE_DMA_GIF), D_0082A300, 13);
+    sceGsSwapDBuffDc(&D_008299A0.buffers, skyFrameBit++);
+    sceDmaSendN(sceDmaGetChan(SCE_DMA_GIF), skyClearPacket, 13);
     while (sceGsSyncPath(1, 0))
     {
     }
 
     DPUT_D_STAT((1u << SCE_DMA_VIF1) | (1u << SCE_DMA_GIF));
     FlushTextureCache();
-    func_00357C90();
-    D_00667A1C = !func_0034F3E0();
-    return D_00667A1C;
+    _rwSkyInitRenderState();
+    skyGraphicsSuspended = !func_0034F3E0();
+    return skyGraphicsSuspended;
 }
 
 RwBool SuspendGameGraphics()
 {
-    if (D_00667A1C)
+    if (skyGraphicsSuspended)
         return FALSE;
 
     _rwDMAUnhook();
-    D_00667A1C = TRUE;
+    skyGraphicsSuspended = TRUE;
     return TRUE;
 }
 
 // Inferred name. This releases both Sky gallery rasters.
 RwBool DestroyGalleryRasters()
 {
-    const RwBool deviceOpen = D_0066C330;
+    const RwBool deviceOpen = skyDeviceStarted;
     if (deviceOpen)
     {
-        if (D_00667A64)
+        if (skyGalleryRaster)
         {
-            RwRasterDestroy(D_00667A64);
-            D_00667A64 = NULL;
+            RwRasterDestroy(skyGalleryRaster);
+            skyGalleryRaster = NULL;
         }
-        if (D_00667A60)
+        if (skyDisplayBufferRaster)
         {
-            RwRasterDestroy(D_00667A60);
-            D_00667A60 = NULL;
+            RwRasterDestroy(skyDisplayBufferRaster);
+            skyDisplayBufferRaster = NULL;
         }
     }
 
@@ -124,8 +124,8 @@ struct SkyFrameBufferRasterState
 };
 
 extern RwInt32 skyRasterExt;
-extern long D_00667A28; // GS FRAME_1 register shadow.
-extern RwBool8 D_00667A04;
+extern long skyFrame_1; // GS FRAME_1 register shadow.
+extern RwBool8 skyAllowLargeCameraRasters;
 
 static inline RwInt32 FindRasterDimensionMSB(RwUInt32 value)
 {
@@ -170,23 +170,24 @@ static inline void SetFrameBufferRasterRegisters(RwRaster *raster, SkyFrameBuffe
 
 extern "C" RwRaster *SkyCreateFBRaster()
 {
-    RwRaster *raster = RwRasterCreate(D_0082A3D0.frameWidth, D_0082A3D0.frameHeight, D_0082A3D0.frameDepth,
-                                      D_0082A3D0.frameRasterFormat | rwRASTERTYPECAMERA);
+    RwRaster *raster = RwRasterCreate(skyDisplayMode.frameWidth, skyDisplayMode.frameHeight, skyDisplayMode.frameDepth,
+                                      skyDisplayMode.frameRasterFormat | rwRASTERTYPECAMERA);
     InitialiseFrameBufferRaster(raster);
 
     SkyFrameBufferRasterState *ext = RWPLUGINOFFSET(SkyFrameBufferRasterState, raster, skyRasterExt);
-    const RwInt32 bufferWidth = (D_00667A28 >> GS_FRAME_FBW_O) & (GS_FRAME_FBW_M >> GS_FRAME_FBW_O);
-    const RwInt32 psm = (D_00667A28 >> GS_FRAME_PSM_O) & (GS_FRAME_PSM_M >> GS_FRAME_PSM_O);
+    const RwInt32 bufferWidth = (skyFrame_1 >> GS_FRAME_FBW_O) & (GS_FRAME_FBW_M >> GS_FRAME_FBW_O);
+    const RwInt32 psm = (skyFrame_1 >> GS_FRAME_PSM_O) & (GS_FRAME_PSM_M >> GS_FRAME_PSM_O);
     SetFrameBufferRasterRegisters(raster, ext, bufferWidth, psm);
     return raster;
 }
 
 extern "C" RwRaster *SkyCreateDBRaster()
 {
-    D_00667A04 = TRUE;
-    RwRaster *raster = RwRasterCreate(D_0082A3D0.displayWidth, D_0082A3D0.displayHeight, D_0082A3D0.displayDepth,
-                                      D_0082A3D0.displayRasterFormat | rwRASTERTYPECAMERA);
-    D_00667A04 = FALSE;
+    skyAllowLargeCameraRasters = TRUE;
+    RwRaster *raster =
+        RwRasterCreate(skyDisplayMode.displayWidth, skyDisplayMode.displayHeight, skyDisplayMode.displayDepth,
+                       skyDisplayMode.displayRasterFormat | rwRASTERTYPECAMERA);
+    skyAllowLargeCameraRasters = FALSE;
     InitialiseFrameBufferRaster(raster);
 
     SkyFrameBufferRasterState *ext = RWPLUGINOFFSET(SkyFrameBufferRasterState, raster, skyRasterExt);
@@ -258,7 +259,7 @@ extern "C" void _rpSkyFrameBufferRastersUpdate()
 {
     SkyFrameBufferCacheEntry *frameBuffer;
     SkyFrameBufferCacheEntry *displayBuffer;
-    if (D_00667A7C & 1)
+    if (skyFrameBit & 1)
     {
         frameBuffer = &D_0082A428;
         displayBuffer = &D_0082A408;
@@ -269,10 +270,10 @@ extern "C" void _rpSkyFrameBufferRastersUpdate()
         displayBuffer = &D_0082A418;
     }
 
-    if (D_00667A60)
-        SkyFrameBufferRasterUpdateMacro(D_00667A60, frameBuffer);
-    if (D_00667A64)
-        SkyFrameBufferRasterUpdateMacro(D_00667A64, displayBuffer);
+    if (skyDisplayBufferRaster)
+        SkyFrameBufferRasterUpdateMacro(skyDisplayBufferRaster, frameBuffer);
+    if (skyGalleryRaster)
+        SkyFrameBufferRasterUpdateMacro(skyGalleryRaster, displayBuffer);
 }
 
 extern "C" RwBool SkyRasterShowRaster(void *, void *, RwInt32)
@@ -284,7 +285,7 @@ extern "C" RwBool SkyRasterShowRaster(void *, void *, RwInt32)
     }
 
     skyTexCacheEndFrame();
-    _rwDMAReqFlip(&D_008299A0, static_cast<RwUInt8>(D_00667A7C++));
+    _rwDMAReqFlip(&D_008299A0, static_cast<RwUInt8>(skyFrameBit++));
     _rpSkyFrameBufferRastersUpdate();
 
     if (D_008299A0.galleryPackets[0] || D_008299A0.galleryPackets[1] ||
@@ -298,7 +299,7 @@ extern "C" RwBool SkyRasterShowRaster(void *, void *, RwInt32)
 // (FBP counts 2048-word pages), then creates the frame and display buffer rasters on them; the device start calls it.
 extern "C" RwBool SkyCreateFrameBufferRasters()
 {
-    if (!D_0066C330)
+    if (!skyDeviceStarted)
         return FALSE;
 
     D_0082A408.entry.base = (*(long *)&D_008299A0.buffers.draw01.frame1 & GS_FRAME_FBP_M) << 11;
@@ -310,8 +311,8 @@ extern "C" RwBool SkyCreateFrameBufferRasters()
     D_0082A428.entry.raster = NULL;
     D_0082A438.entry.raster = NULL;
 
-    D_00667A64 = SkyCreateFBRaster();
-    D_00667A60 = SkyCreateDBRaster();
+    skyGalleryRaster = SkyCreateFBRaster();
+    skyDisplayBufferRaster = SkyCreateDBRaster();
     _rpSkyFrameBufferRastersUpdate();
     return TRUE;
 }
@@ -319,7 +320,7 @@ extern "C" RwBool SkyCreateFrameBufferRasters()
 extern "C" RwBool func_0034E968(RwUInt32 flags, RwUInt32 count);
 extern RwUInt128 *D_0066C270; /* the open packet's write position in the scratchpad (badma.c) */
 extern u_long skyTest_1;      /* the GS TEST_1, ZBUF_1 and CLAMP_1 shadows (basky.c) */
-extern u_long D_00667A20;
+extern u_long skyZbuf_1;
 extern u_long skyClamp_1;
 
 #define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
@@ -400,7 +401,7 @@ extern "C" void func_0035A420(RwRaster *raster)
                                        SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, 1, 0, 0, 0, 1, 0, 0), 0, 1));
         SKYADDREGISTER(SCE_GS_TEX1_1, SCE_GS_SET_TEX1(0, 0, 1, 1, 0, 0, 0));
         SKYADDREGISTER(SCE_GS_TEST_1, SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1));
-        SKYADDREGISTER(SCE_GS_ZBUF_1, D_00667A20 | ((u_long)1 << 32));
+        SKYADDREGISTER(SCE_GS_ZBUF_1, skyZbuf_1 | ((u_long)1 << 32));
         SKYADDREGISTER(SCE_GS_CLAMP_1, SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0));
         SKYADDREGISTER(SCE_GS_XYOFFSET_1, 0);
 
@@ -575,7 +576,7 @@ extern "C" void func_0035A420(RwRaster *raster)
 
         skyTexCacheRestoreRequired = TRUE;
         SKYADDREGISTER(SCE_GS_TEST_1, skyTest_1);
-        SKYADDREGISTER(SCE_GS_ZBUF_1, D_00667A20);
+        SKYADDREGISTER(SCE_GS_ZBUF_1, skyZbuf_1);
         SKYADDREGISTER(SCE_GS_CLAMP_1, skyClamp_1);
     }
 }

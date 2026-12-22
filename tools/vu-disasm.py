@@ -49,7 +49,7 @@ LAYOUT = [
      "RenderWare's 2D immediate mode VU1 code: dispatchModel2DFog's and dispatchModel2DNoFog's (skyinst.c).",
      [0x005A2A50, 0x005A2C50, 0x005A2EC0, 0x005A3020]),
     ("src/RenderWare/driver/sky2/ps2allmaterial.dsm",
-     "RenderWare's empty VU1 program, in every slot of ps2allmaterial.c's default VIF programs (D_00600EC0).",
+     "RenderWare's empty VU1 program, in every slot of ps2allmaterial.c's default VIF programs (skyDefaultVifPrograms).",
      [0x005A31B0]),
     ("src/RenderWare/driver/sky2/vu1code.dsm",
      "VU1 code nothing in the game refers to, between RenderWare's and the game's: presumably RenderWare's own\n"

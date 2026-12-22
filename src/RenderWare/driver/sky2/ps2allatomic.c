@@ -563,7 +563,7 @@ void func_00391EE0(RpAtomic *atomic, RxPS2AllPipeData *ps2AllPipeData)
  * them, and what they need */
 extern RwInt32 meshCacheGeometryOffset;
 extern RwInt32 D_0066C3EC;
-extern RwInt32 D_0066C30C;
+extern RwInt32 skyCameraExt;
 extern RwUInt8 skyTransType;
 extern RwMeshCache **_rwMeshCacheReset(RwMeshCache **meshCache, RwUInt32 numMeshes);
 extern const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic);
@@ -659,7 +659,7 @@ typedef struct RpLightTie
         *(_inFrustum) = SKYFRUSTUMINSIDE;                                                          \
         _sphere = RpAtomicGetWorldBoundingSphere(_atomic);                                         \
         _frustumPlane = (const RwFrustumPlane *)((const RwUInt8 *)RWSRCGLOBAL(curCamera) +         \
-                                                 D_0066C30C + 0x60);                               \
+                                                 skyCameraExt + 0x60);                             \
         _numPlanes = 6;                                                                            \
         while (_numPlanes--)                                                                       \
         {                                                                                          \

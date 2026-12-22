@@ -348,7 +348,7 @@ typedef struct RpLightTie
 
 extern RwInt32 meshCacheGeometryOffset;
 extern RwInt32 D_0066C3EC;
-extern RwInt32 D_0066C30C;
+extern RwInt32 skyCameraExt;
 extern RwUInt8 skyTransType;
 extern RwMeshCache **_rwMeshCacheReset(RwMeshCache **meshCache, RwUInt32 numMeshes);
 extern const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic);
@@ -457,7 +457,7 @@ extern RwUInt128 *D_0066C270;
         *(_inFrustum) = SKYFRUSTUMINSIDE;                                                          \
         _sphere = RpAtomicGetWorldBoundingSphere(_atomic);                                         \
         _frustumPlane = (const RwFrustumPlane *)((const RwUInt8 *)RWSRCGLOBAL(curCamera) +         \
-                                                 D_0066C30C + 0x60);                               \
+                                                 skyCameraExt + 0x60);                             \
         _numPlanes = 6;                                                                            \
         while (_numPlanes--)                                                                       \
         {                                                                                          \
