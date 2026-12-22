@@ -218,7 +218,14 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   nop means the game's target began differently at that point. Under `-O4,p` a padded target begins with
   `p2alignl` and is passed over that way. Stats.cpp's BuildStatLine, a size-optimised unit, still differs this way:
   traced under gdb (2026-12-21), both of its slots meet the join's `lui a0`, with `$a0` in neither set, while the
-  game's join has the same `lui` and no padding (0x2D6414).
+  game's join has the same `lui` and no padding (0x2D6414). Traced again (2026-12-22, a breakpoint at 0x4c7848,
+  where ebp is the target block, edi the fall-through and [esp] the target's first instruction): both branches (B29,
+  the NumberPtr test, and B30, the jump table's bound) go to B62, the join, which has 19 predecessors and starts with
+  the `lui`; an empty block, which would rule it out, sits just before it (B61, after the last case's `jal`), but
+  nothing branches there. An empty target needs two labels in a row, and the IR optimiser merges those
+  (`IRO_RemoveLabels`/`IRO_DoJumpChaining`: the if's join, the switches' exits and the `break` all become one label
+  whatever the source's nesting); an emptied `if`, a dead store, an empty loop or a bare label at the join leave
+  nothing either.
 - **Which branch targets are padded** (traced under gdb, 2026-12-21): `p2alignl` (opcode 0x460, emitted by 0x4b0510)
   goes in only where code generation meets a label *statement* (statement kind 2, 0x43832f -> 0x436230), and a
   switch's jump table (0x51140c); never in a unit optimised for size (0x5a5d32 set: `-O4` with no `,p`, so none in
@@ -303,6 +310,15 @@ moves a number:
   it: in `g = (g & ~0xFFFF) | ((a | b | c) & 0xFFFF);` the right side is worked out first and g's load and the mask
   come after it; with `t = a | b | c;` ahead and `(t & 0xFFFF)` on the right, the left side is (PC_GrassRenderer.cpp's
   func_0048BD10, as PS2WaterSetup.cpp's alphaTest).
+  The same goes for constants: in `x = (a - b) * 0.5f + 1.0f;` (parsed `1.0f + 0.5f * (a - b)`) the product needs
+  more registers than 1.0f, so 0.5f is materialised (numbered) first; with the difference in a variable (`x = a - b;
+  x = x * 0.5f + 1.0f;`) the product needs no more than the constant, the sum's operands go left to right and 1.0f
+  comes first (CCarCtrl::GenerateOneRandomCar's MinDistAwayFromNode, 1c1868, matched 2026-12-22). So a game that
+  materialises an outer constant before an inner one had the inner operand in a variable. libGTASA's DWARF showed
+  the form here: the variable's location list starts at the difference's vsub, has a hole over the product and
+  resumes after the sum, which a single initialiser can't give, so where a near miss's constants or operands are
+  numbered in an unexplained order, read the location lists of the locals involved (Android's
+  `tools/locals.py`, `llvm-dwarfdump --name=`) for values a variable held mid-expression.
 - **A named local's load stays where it's used, inlines included**: for a local `x` (address taken, say by sscanf),
   `Get(&x) * 256.0f`, `Id(x) * 256.0f` and an inline taking `const float &` all load x after the constant. Only a load
   the compiler doesn't tie to the variable (a member function through a cast pointer, `((Box *)&x)->Get()`) is
