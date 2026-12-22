@@ -1596,8 +1596,14 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * size). The offsets loop's swizzle takes its block counts from variables but for the divisors: each division keeps
  * its trap_if past cse, so the seven divisions by blockWidth gave it 163 refs; with four it has the game's 157 and
  * comes after clutBlock ($s7, $s6). Left: global allocation (gcc-regalloc --game gets all 53 with the PRE pseudo at 29
- * refs or more, from 26, ahead of i; i at 55 doesn't; separate CT32/CT24, T8H/T4H and Z32/Z24 cases that jump2 could
- * merge give it 30 but lengthen clutBlock and blockWidth past each other); the narrow level's "beside" block
+ * refs or more, from 26, ahead of i; i at 54 gives 50; separate CT32/CT24, T8H/T4H and Z32/Z24 cases that jump2 could
+ * merge give it 30 but lengthen clutBlock and blockWidth past each other. Its live length, 268, can't come down to the
+ * 241 its 26 refs would need: it is set third in the loop's 265 insns at sched1 and last used by the common store,
+ * fourth from the end, both as in the game, and the loop's only insns without code are its 13 trap_ifs. Each case
+ * storing tbp[i] itself shortens it (22 refs, 289) but drops the common store and the default's (RwInt32) one; the
+ * inverted offsets test reloads tbw[i] in the reset arm (28 refs, a load the game hasn't); a second store to tbp[i]
+ * in a block shares its address, so adds none. loop.c skips this loop: the jump table's address (REG_LABEL) makes it
+ * invalid, so its traps keep their zero registers until combine); the narrow level's "beside" block
  * (0x003526CC) merged whole with the small level's instead of sharing its tail; and the level placed below the last
  * (0x00352AB4): the game adds its height under a movn on blockHeight (0x00352AC8), as if-conversion of `if
  * (blockHeight) yOffset += height` after cse would leave (jump1 converts it first: 371). (Its tbp[i] now goes through
