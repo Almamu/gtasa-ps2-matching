@@ -861,7 +861,15 @@ extern void AddPS2SpriteTriangleWithVertexColors(const RwV3d *positions, const R
 // Also ruled out: `nextY = Y + 2` inside the call's argument list, or declared after `Z = WaterZ` (both the same code,
 // 239); `Y + 2` in corner 2's call and macro with nextY declared before corner 3 (corner 1 as the game's but for
 // `addiu $a1, $s2, 2` in place of the copy, 1215 in place); nextX/nextY declared before any later corner, or written
-// out at each use (1050-1277 in place, 358 written out everywhere) (2026-12-22)
+// out at each use (1050-1277 in place, 358 written out everywhere) (2026-12-22).
+// All 98 words that differ are in corners 1 and 2 (0x00116FB0-0x001172FF). With registers masked, the game's corner 1
+// is corner 0's 118 instructions in the same order, only the stack offsets differing, with nextY's `addiu` where
+// corner 0 has nextX's: the corners were written alike, as here. None of these change the declarations' effect (239
+// unless noted): nextX/nextY as int, RwInt32 or non-const (UInt32 447; int16 or short sign-extend, 1381
+// instructions); X and Y declared ahead of the loops in either order; Z, U and V declared at the loop's top, the
+// outer loop's, the water block's or the function's, or as `U, V, Z` or Z apart; nextX/nextY (or nextY alone)
+// declared at the water block's or the function's top and assigned where they are now (246-256); each corner in a
+// block of its own with its own Z, U and V (331); the corner as an inline function (624) (2026-12-22)
 void CShadows::RenderStoredShadows()
 {
     CVector ShadowPos;
