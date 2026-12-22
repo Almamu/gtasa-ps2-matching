@@ -354,8 +354,8 @@ extern RwMeshCache **_rwMeshCacheReset(RwMeshCache **meshCache, RwUInt32 numMesh
 extern const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic);
 extern RpLight *SkyAddAtomicLight(RpLight *light, void *data);
 extern RwBool _rpWorldForAllGlobalLights(RpLightCallBack callBack, void *data);
-extern RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
-extern RwUInt128 *D_0066C270;
+extern RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwInt32 count);
+extern RwUInt128 *_rwDMAPktPtr;
 
 #define rpMeshCacheGetEntryRefMacro(_object, _offset, _numMeshes)                                  \
     ((*RWPLUGINOFFSET(RwMeshCache *, _object, _offset) &&                                          \
@@ -716,14 +716,14 @@ RwBool _rpSkinPS2AllObjectSetupCallBack(RxPS2AllPipeData *ps2AllPipeData, RwMatr
     matrixArray = _rpSkinPrepareAtomicMatrix(atomic, skin);
 
     numQW = numBones * 4;
-    func_0034E968(0, numQW + 2);
+    _rwDMAOpenVIFPkt(0, numQW + 2);
     MACRO_START
     {
-        RwUInt128 *pkt = D_0066C270;
+        RwUInt128 *pkt = _rwDMAPktPtr;
 
         SkinAddUnpackTag(pkt, numQW);
         SkinAddMatrices(pkt, matrixArray, numBones);
-        D_0066C270 = pkt;
+        _rwDMAPktPtr = pkt;
     }
     MACRO_STOP;
 

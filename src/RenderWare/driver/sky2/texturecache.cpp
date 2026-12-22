@@ -466,13 +466,13 @@ extern "C" void RpSkyTexCacheReleaseRaster(RwRaster *raster)
         gTextureCache.lastUploadedRaster = NULL;
 }
 
-extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
-extern RwUInt128 *D_0066C270;
+extern "C" RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwInt32 count);
+extern RwUInt128 *_rwDMAPktPtr;
 extern u_long skyTex1_1; // the GS TEX1 register shadow
 extern RwInt32 skyFrameBit;
-extern sceGsDBuffDc D_008299A0; // the double buffer at the start of skygraphics.cpp's flip data
+extern sceGsDBuffDc skyDBuffDc; // the double buffer at the start of skygraphics.cpp's flip data
 
-#define ADD_TO_PKT(q) MACRO_START { *D_0066C270++ = (q); } MACRO_STOP
+#define ADD_TO_PKT(q) MACRO_START { *_rwDMAPktPtr++ = (q); } MACRO_STOP
 
 // Sends the last uploaded raster's TEX0, TEX1 and MIPTBP registers again (when skyTexCacheRestoreRequired is set,
 // 0x00351020). A camera raster's TEX0 points at the frame buffer being drawn.
@@ -494,7 +494,7 @@ extern "C" void skyTexCacheRestoreRaster()
         RwBool context2 = gTextureCache.useContext2;
         u_long tmp, tmp1;
 
-        func_0034E968(0x80000000, 0x20);
+        _rwDMAOpenVIFPkt(0x80000000, 0x20);
 
         {
             RwUInt128 ltmp;
@@ -507,8 +507,8 @@ extern "C" void skyTexCacheRestoreRaster()
         tmp = (u_long)ext->lsb | ((u_long)ext->msb << 32);
         if ((raster->cType & rwRASTERTYPEMASK) == rwRASTERTYPECAMERA)
         {
-            u_long frame = (skyFrameBit & 1) ? *(u_long *)&D_008299A0.draw11.frame1
-                                            : *(u_long *)&D_008299A0.draw01.frame1;
+            u_long frame = (skyFrameBit & 1) ? *(u_long *)&skyDBuffDc.draw11.frame1
+                                            : *(u_long *)&skyDBuffDc.draw01.frame1;
             tmp = (tmp & ~(u_long)0x3FFF) | ((ext->lsb & 0x3FFF) + ((frame & 0x1FF) << 5));
         }
         {
@@ -560,7 +560,7 @@ extern "C" void skyTexCacheRestoreRaster()
     }
 }
 
-extern RwUInt128 *D_0066C278; // the last DMA tag written (badma.c)
+extern RwUInt128 *_rwDMALastTag; // the last DMA tag written (badma.c)
 
 // Makes a raster the texture of the next primitives (context 2's if asked to): uploads it into the cache if it isn't
 // there yet and sends its TEX0, MIPTBP1 and MIPTBP2 registers (and TEX1, in context 1) unless they're set already
@@ -606,9 +606,9 @@ extern "C" RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool context2)
     }
 
     if (!ext->cacheLocked && !gTextureCacheUploadFlags && gTextureCache.enabled)
-        D_0066C278 = NULL;
+        _rwDMALastTag = NULL;
 
-    func_0034E968(0x80000000, context2 ? 0x1F : 0x20);
+    _rwDMAOpenVIFPkt(0x80000000, context2 ? 0x1F : 0x20);
 
     {
         tmp = ((u_long)0x10000000 << 32) | (context2 ? 0x8004 : 0x8005);
@@ -624,8 +624,8 @@ extern "C" RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool context2)
     tmp = (u_long)ext->lsb | ((u_long)ext->msb << 32);
     if ((raster->cType & rwRASTERTYPEMASK) == rwRASTERTYPECAMERA)
     {
-        u_long frame = (skyFrameBit & 1) ? *(u_long *)&D_008299A0.draw11.frame1
-                                        : *(u_long *)&D_008299A0.draw01.frame1;
+        u_long frame = (skyFrameBit & 1) ? *(u_long *)&skyDBuffDc.draw11.frame1
+                                        : *(u_long *)&skyDBuffDc.draw01.frame1;
         tmp = (tmp & ~(u_long)0x3FFF) | ((ext->lsb & 0x3FFF) + ((frame & 0x1FF) << 5));
     }
     {
@@ -794,8 +794,8 @@ extern "C" void *skyBuildUploadChain(void *buffer, RwUInt32 address, long size, 
     return MakeUploadChain(buffer, address, size, persistent);
 }
 
-extern "C" void func_0034E468(RwUInt32 count);
-extern "C" void *func_0034EF80(RwUInt32 size, RwUInt32 flags);
+extern "C" void _rwDMAOpenGIFPkt(RwUInt32 count);
+extern "C" void *_rwDMAAllocPktData(RwUInt32 size, RwUInt32 flags);
 
 // Builds the DMA chain that uploads a width by height image of the given depth from address (name invented): the
 // buffer is RenderWare's memory when it is kept (persistent), or the DMA's own for this frame, sized for the transfers
@@ -809,8 +809,8 @@ extern "C" void *skyCreateUploadChain(RwUInt32 width, RwUInt32 height, RwUInt32 
         buffer = RwMalloc((RwInt32)(((size + 15) / (0x7FEE * 16) + 1) * 3 * sizeof(RwUInt128) + 0xB0), 0x30411);
     else
     {
-        func_0034E468(10);
-        buffer = func_0034EF80((RwInt32)(((size + 15) / (0x7FEE * 16) + 1) * 3 * sizeof(RwUInt128) + 0xB0), 0);
+        _rwDMAOpenGIFPkt(10);
+        buffer = _rwDMAAllocPktData((RwInt32)(((size + 15) / (0x7FEE * 16) + 1) * 3 * sizeof(RwUInt128) + 0xB0), 0);
     }
 
     return MakeUploadChain(buffer, address, size, persistent);
@@ -885,7 +885,7 @@ extern "C" void skySendUploadChain(RwUInt32 width, RwUInt32 height, RwUInt32 bas
 
     if (persistent)
     {
-        func_0034E468(10);
+        _rwDMAOpenGIFPkt(10);
         MAKE128(ltmp, 0, ((u_long)(((RwUInt32)chain + 0x3F) & ~0x3F) << 32) | 0x50000006);
         ADD_TO_PKT(ltmp);
         ADD_TO_PKT(gTextureUploadQWs[3]);
@@ -902,7 +902,7 @@ extern "C" void skySendUploadChain(RwUInt32 width, RwUInt32 height, RwUInt32 bas
     }
     else
     {
-        func_0034E468(10);
+        _rwDMAOpenGIFPkt(10);
         MAKE128(ltmp, 0, ((u_long)(((RwUInt32)chain + 0x3F) & ~0x3F) << 32) | 0x50000006);
         ADD_TO_PKT(ltmp);
         ADD_TO_PKT(gTextureUploadQWs[3]);
@@ -943,10 +943,10 @@ extern "C" void skyUploadImageRows(RwInt32 width, RwInt32 height, const void *pi
     MAKE128(cnt, tmp1, tmp);
     rowWidth = (qwc << 7) / bitsPerPixel;
 
-    func_0034E468(10);
-    chain = (RwUInt128 *)func_0034EF80(height * 3 * sizeof(RwUInt128) + 0x30, 0);
+    _rwDMAOpenGIFPkt(10);
+    chain = (RwUInt128 *)_rwDMAAllocPktData(height * 3 * sizeof(RwUInt128) + 0x30, 0);
 
-    func_0034E468(10);
+    _rwDMAOpenGIFPkt(10);
     tmp = ((u_long)(RwUInt32)chain << 32) | 0x50000006;
     MAKE128(ltmp, 0, tmp);
     ADD_TO_PKT(ltmp);
@@ -1005,9 +1005,9 @@ extern "C" void skyUploadImageRows(RwInt32 width, RwInt32 height, const void *pi
     SyncDCache(chain, (RwUInt8 *)packet + 127);
 }
 
-extern "C" void func_0034FA68(void *header);
-extern "C" RwBool func_0034F1E8(RwUInt32 flags, RwUInt32 qwc);
-extern RwUInt128 *D_0066C274;
+extern "C" void _rwDMAAddPURef(void *header);
+extern "C" RwBool _rwDMAOpenPath3Pkt(RwUInt32 flags, RwUInt32 qwc);
+extern RwUInt128 *_rwDMAGIFTagPtr;
 extern const RwInt32 gPaletteUploadWidths[8] = {8, 8, 8, 8, 16, 16, 16, 16}; // a palette's width in the CLUT by depth - 1
 extern const RwInt32 gPaletteUploadHeights[8] = {2, 2, 2, 2, 16, 16, 16, 16}; // and its height
 
@@ -1029,11 +1029,11 @@ typedef union
 #define OPEN_LOCAL_PKT(_pkt, _q)                                                                                       \
     MACRO_START                                                                                                        \
     {                                                                                                                  \
-        (_pkt) = D_0066C274;                                                                                           \
+        (_pkt) = _rwDMAGIFTagPtr;                                                                                           \
         ADD_TO_LOCAL_PKT(_pkt, _q);                                                                                    \
     }                                                                                                                  \
     MACRO_STOP
-#define CLOSE_LOCAL_PKT(_pkt) MACRO_START { D_0066C274 = (_pkt); } MACRO_STOP
+#define CLOSE_LOCAL_PKT(_pkt) MACRO_START { _rwDMAGIFTagPtr = (_pkt); } MACRO_STOP
 
 // The local packet opened with a prebuilt chain's numTransfers transfers of four quadwords from src, each one's image
 // address (the third quadword's low half) relocated by offset (name invented; i, tmp, tmp1 and ltmp are the caller's):
@@ -1042,7 +1042,7 @@ typedef union
 #define OPEN_LOCAL_PKT_CHAIN(_pkt, _src, _num, _offset)                                                                \
     MACRO_START                                                                                                        \
     {                                                                                                                  \
-        (_pkt) = D_0066C274;                                                                                           \
+        (_pkt) = _rwDMAGIFTagPtr;                                                                                           \
         for (i = 0; i < (_num); i++)                                                                                   \
         {                                                                                                              \
             ADD_TO_LOCAL_PKT(_pkt, *(_src));                                                                           \
@@ -1082,7 +1082,7 @@ typedef union
 // load keeps that load after the offset's shifts and gives the address's reload one more dependent than the mask's
 // lui, which sched2 then issues after it (0x0036763C-0x00367654); and the copy loop one loop level deeper gives its
 // exit test's pseudo the refs to take $a2 ahead of the source pointer ($a3, 0x00367674-0x00367764).
-// func_0034F1E8 returns its RwBool: the call's unused $v0 keeps the mask out of $v0 (0x00367640).
+// _rwDMAOpenPath3Pkt returns its RwBool: the call's unused $v0 keeps the mask out of $v0 (0x00367640).
 extern "C" void skyUploadRaster(RwRaster *raster, RwUInt32 address, RwUInt32 flags)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
@@ -1102,7 +1102,7 @@ extern "C" void skyUploadRaster(RwRaster *raster, RwUInt32 address, RwUInt32 fla
         i = numTransfers * 4 + 4;
         if (raster->cFlags & 0x40)
             i += ext->sysMemPalSize >> 4;
-        func_0034F1E8(flags, i);
+        _rwDMAOpenPath3Pkt(flags, i);
 
         // the chain's addresses are relative to the raster's base pointer
         offset = (u_long)(address & ~0x3F) << 32 >> 6;
@@ -1162,7 +1162,7 @@ extern "C" void skyUploadRaster(RwRaster *raster, RwUInt32 address, RwUInt32 fla
         ADD_TO_LOCAL_PKT(pkt, ltmp);
         MAKE128(ltmp, 0x7F, 0);
         ADD_TO_LOCAL_PKT(pkt, ltmp);
-        D_0066C274 = pkt;
+        _rwDMAGIFTagPtr = pkt;
     }
     else
     {
@@ -1325,7 +1325,7 @@ extern "C" void skyUploadRaster(RwRaster *raster, RwUInt32 address, RwUInt32 fla
     ext->dmaRefCount++;
     EI();
     if (++ext->dmaClrCount == 1)
-        func_0034FA68(ext);
+        _rwDMAAddPURef(ext);
 }
 
 // Uploads a cached raster's palette again, through the end of the DMA chain the raster brings, after it was
@@ -1363,7 +1363,7 @@ extern "C" RwBool skyTexCacheReuploadPalette(RwRaster *raster)
         chain = (RwUInt128 *)raster->originalPixels;
         src = chain + 1;
         src += (*(RwUInt32 *)chain - 1) * 4;
-        func_0034F1E8(0, (ext->sysMemPalSize >> 4) + 8);
+        _rwDMAOpenPath3Pkt(0, (ext->sysMemPalSize >> 4) + 8);
 
         offset = (u_long)((RwUInt32)ext->cacheEntry->base & ~0x3F) << 32 >> 6;
         OPEN_LOCAL_PKT(pkt, *src);
@@ -1448,7 +1448,7 @@ extern "C" RwBool skyTexCacheReuploadPalette(RwRaster *raster)
         u_long tmp, tmp1;
         RwUInt128 ltmp;
 
-        func_0034E968(0x80000000, 3);
+        _rwDMAOpenVIFPkt(0x80000000, 3);
         tmp = ((u_long)0x10000000 << 32) | 0x8002;
         tmp1 = 0xE;
         MAKE128(ltmp, tmp1, tmp);
@@ -1503,7 +1503,7 @@ extern "C" void _skyTexCacheUploadRaster(RwRaster *raster, RwBool lock)
             ext->dmaRefCount++;
             EI();
             if (++ext->dmaClrCount == 1)
-                func_0034FA68(ext);
+                _rwDMAAddPURef(ext);
             gTextureCache.lastUploadedRaster = raster;
             return;
         }

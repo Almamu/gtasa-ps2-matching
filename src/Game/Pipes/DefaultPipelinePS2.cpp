@@ -307,8 +307,8 @@ RwBool DefaultAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix)
 
 void SetSkinnedAtomicClipMode(RpAtomic *atomic, RwInt32 *clipMode);
 extern "C" const RwMatrix *_rpSkinPrepareAtomicMatrix(RpAtomic *atomic, RpSkin *skin);
-extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
-extern RwUInt128 *D_0066C270;
+extern "C" RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwInt32 count);
+extern RwUInt128 *_rwDMAPktPtr;
 
 // The default skinned atomic pipeline's setup callback (InitialiseDefaultAtomicPipelines' alpha pipeline and the
 // skinned pipeline 0x11002's). Name invented. The default setup, with the skinned clip test and lighting, then the
@@ -410,8 +410,8 @@ RwBool DefaultSkinAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix
     // the bones' matrices: STCYCL 4/4 and an UNPACK V4-32 of them to VU1 memory (0x2BC)
     const RwMatrix *matrices = _rpSkinPrepareAtomicMatrix(atomic, skin);
     RwUInt32 numQW = numBones * 4;
-    func_0034E968(0, numQW + 2);
-    RwUInt128 *pDma = D_0066C270;
+    _rwDMAOpenVIFPkt(0, numQW + 2);
+    RwUInt128 *pDma = _rwDMAPktPtr;
     {
         RwUInt128 ltmp;
         // the count as a signed long ored with the UNPACK, then the address: the game ors 0x6C000000 and 0x2BC in
@@ -434,7 +434,7 @@ RwBool DefaultSkinAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix
         *pDma++ = q2;
         *pDma++ = q3;
     }
-    D_0066C270 = pDma;
+    _rwDMAPktPtr = pDma;
     return TRUE;
 }
 #pragma pop
@@ -480,7 +480,7 @@ struct PS2AllResEntryHeader
     RwUInt128 *data;
 };
 
-extern "C" void func_0034FA68(PS2AllResEntryHeader *header);
+extern "C" void _rwDMAAddPURef(PS2AllResEntryHeader *header);
 extern "C" void skyTexCachePrefetchRaster(RwRaster *raster);
 extern "C" RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
 extern "C" void _rpMeshPS2AllTex1FilterSetup(RwTextureFilterMode mode);
@@ -502,7 +502,7 @@ extern RwUInt128 skyCClipVect1;
 extern RwUInt128 skyCClipVect2;
 extern RwSurfaceProperties gLightSurfProps;  // VehicleModelInfo.cpp's: a light's surface when it's on, 16, 0, 0
 
-#define ADD_TO_PKT(q) (*D_0066C270 = (q), D_0066C270++)
+#define ADD_TO_PKT(q) (*_rwDMAPktPtr = (q), _rwDMAPktPtr++)
 
 // The default material pipeline's bridge callback (the fourth callback of the template at 0x008A1F90). It puts the
 // car's colours and lights into the mesh's material colour and texture, as PC's
@@ -596,7 +596,7 @@ colourDone:
     {
         RwUInt32 numInitialQW = 15;
         RwUInt32 numExtraQW = 1;
-        func_0034E968(0, numInitialQW + 2 + numExtraQW);
+        _rwDMAOpenVIFPkt(0, numInitialQW + 2 + numExtraQW);
         if (numInitialQW)
         {
             RwUInt128 ltmp;
@@ -751,7 +751,7 @@ colourDone:
         EI();
         pHeader->clrCnt++;
         if (pHeader->clrCnt == 1)
-            func_0034FA68(pHeader);
+            _rwDMAAddPURef(pHeader);
     }
     return TRUE;
 }

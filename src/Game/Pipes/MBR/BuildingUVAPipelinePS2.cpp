@@ -168,14 +168,14 @@ struct BuildingMatFXUVAnimData
 };
 
 extern RwInt32 MatFXMaterialDataOffset;
-extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
-extern "C" void func_0034FA68(PS2AllResEntryHeader *header);
+extern "C" RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwInt32 count);
+extern "C" void _rwDMAAddPURef(PS2AllResEntryHeader *header);
 extern "C" void skyTexCachePrefetchRaster(RwRaster *raster);
 extern "C" RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
 extern "C" void _rpMeshPS2AllTex1FilterSetup(RwTextureFilterMode mode);
 extern "C" void _rpMeshPS2AllMatColourUpload(const RwRGBA *colour, RwReal scale);
 extern "C" void _rpMeshPS2AllSurfacePropertiesUpload(const RwSurfaceProperties *surfProps, RwReal extra);
-extern RwUInt128 *D_0066C270;
+extern RwUInt128 *_rwDMAPktPtr;
 extern RwRaster *skyTextureRaster;
 extern RwBool skyVertexAlpha;
 extern RwInt32 skyCullMode;
@@ -200,7 +200,7 @@ static inline RwRGBA GetBuildingUVAAmbientColour(RwBool dayNight)
     return gBuildingAmbientColour;
 }
 
-#define ADD_TO_PKT(q) (*D_0066C270 = (q), D_0066C270++)
+#define ADD_TO_PKT(q) (*_rwDMAPktPtr = (q), _rwDMAPktPtr++)
 
 // The two UV-animated material pipelines' bridge callbacks: VU1 gets the ambient colour and the UV transform's 2D
 // part (the day/night pipeline also its balance and how dry the roads are). The rest is RenderWare's default bridge,
@@ -260,7 +260,7 @@ static inline RwBool BuildingUVABridge(RxPS2AllPipeData *pData, RwBool dayNight)
     {
         RwUInt32 numInitialQW = 19;
         RwUInt32 numExtraQW = 1;
-        func_0034E968(0, numInitialQW + 2 + numExtraQW);
+        _rwDMAOpenVIFPkt(0, numInitialQW + 2 + numExtraQW);
         if (numInitialQW)
         {
             RwUInt128 ltmp;
@@ -275,7 +275,7 @@ static inline RwBool BuildingUVABridge(RxPS2AllPipeData *pData, RwBool dayNight)
         RwUInt128 *pDma;
         BuildingUVADmaPacket packet;
 
-        pDma = D_0066C270;
+        pDma = _rwDMAPktPtr;
         // STCYCL 4/4 and an UNPACK V4-32 of the constants to VU1 memory
         packet.word[0] = 0;
         packet.word[1] = 0;
@@ -312,7 +312,7 @@ static inline RwBool BuildingUVABridge(RxPS2AllPipeData *pData, RwBool dayNight)
             packet.real[1] = pUVMatrix->pos.y;
             *pDma++ = packet.qword;
         }
-        D_0066C270 = pDma;
+        _rwDMAPktPtr = pDma;
     }
 
     // the GIF tag
@@ -465,7 +465,7 @@ static inline RwBool BuildingUVABridge(RxPS2AllPipeData *pData, RwBool dayNight)
         EI();
         pHeader->clrCnt++;
         if (pHeader->clrCnt == 1)
-            func_0034FA68(pHeader);
+            _rwDMAAddPURef(pHeader);
     }
     return TRUE;
 }

@@ -204,7 +204,7 @@ RwBool BuildingBridgeCallBack(RxPS2AllPipeData *pData)
     {
         RwUInt32 numInitialQW = 17;
         RwUInt32 numExtraQW = 1;
-        func_0034E968(0, numInitialQW + 2 + numExtraQW);
+        _rwDMAOpenVIFPkt(0, numInitialQW + 2 + numExtraQW);
         if (numInitialQW)
         {
             RwUInt128 ltmp;
@@ -219,7 +219,7 @@ RwBool BuildingBridgeCallBack(RxPS2AllPipeData *pData)
         RwUInt128 *pDma;
         BuildingDmaPacket packet;
 
-        pDma = D_0066C270;
+        pDma = _rwDMAPktPtr;
         // STCYCL 4/4 and an UNPACK V4-32 of the constants to VU1 memory
         packet.word[0] = 0;
         packet.word[1] = 0;
@@ -232,7 +232,7 @@ RwBool BuildingBridgeCallBack(RxPS2AllPipeData *pData)
         packet.real[2] = gBuildingAmbientColour.blue / 255.1f;
         packet.word[3] = 0;
         *pDma++ = packet.qword;
-        D_0066C270 = pDma;
+        _rwDMAPktPtr = pDma;
     }
 
     BuildingBridgeMaterial(pData);

@@ -231,7 +231,7 @@ RwBool CarFxBridgeCallBack(RxPS2AllPipeData *pData)
     {
         RwUInt32 numInitialQW = 15;
         RwUInt32 numExtraQW = 1;
-        func_0034E968(0, numInitialQW + 2 + numExtraQW);
+        _rwDMAOpenVIFPkt(0, numInitialQW + 2 + numExtraQW);
         if (numInitialQW)
         {
             RwUInt128 ltmp;
@@ -366,10 +366,10 @@ union CarFxDmaPacket
 RwBool8 UploadCarFxBoneMatrices(const RwMatrix *pMatrices, RwInt32 numMatrices, RwUInt32 vuAddr)
 {
     RwInt32 numQW = numMatrices * 4;
-    RwBool8 bOpened = func_0034E968(0, numQW + 2);
+    RwBool8 bOpened = _rwDMAOpenVIFPkt(0, numQW + 2);
     if (bOpened)
     {
-        RwUInt128 *pDma = D_0066C270;
+        RwUInt128 *pDma = _rwDMAPktPtr;
         CarFxDmaPacket packet;
         packet.word[0] = numQW | 0x10000000L;
         packet.word[1] = 0;
@@ -388,7 +388,7 @@ RwBool8 UploadCarFxBoneMatrices(const RwMatrix *pMatrices, RwInt32 numMatrices, 
             *pDma++ = q2;
             *pDma++ = q3;
         }
-        D_0066C270 = pDma;
+        _rwDMAPktPtr = pDma;
     }
     return bOpened;
 }

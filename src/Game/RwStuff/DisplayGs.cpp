@@ -22,7 +22,7 @@ struct GsDisplayState
     void *chain[4];                // the DMA chains each flip sends
 };
 
-extern "C" sceGsDBuffDc D_008299A0;
+extern "C" sceGsDBuffDc skyDBuffDc;
 extern "C" GsDisplayState gGsDisplayState;
 
 struct GallerySpritePacket;
@@ -53,33 +53,33 @@ extern "C" void InitialiseDisplayBuffers()
     gGsDisplayState.chain[2] = CPostEffects::m_pDmaPkt;
     gGsDisplayState.chain[1] = CPostEffects::m_pDmaPkt;
     gGsDisplayState.chain[0] = CPostEffects::m_pDmaPkt;
-    gGsDisplayState.field[0].display = D_008299A0.disp[0].display;
-    gGsDisplayState.field[0].dispfb = D_008299A0.disp[0].dispfb;
-    gGsDisplayState.field[1].display = D_008299A0.disp[1].display;
-    gGsDisplayState.field[1].dispfb = D_008299A0.disp[1].dispfb;
+    gGsDisplayState.field[0].display = skyDBuffDc.disp[0].display;
+    gGsDisplayState.field[0].dispfb = skyDBuffDc.disp[0].dispfb;
+    gGsDisplayState.field[1].display = skyDBuffDc.disp[1].display;
+    gGsDisplayState.field[1].dispfb = skyDBuffDc.disp[1].dispfb;
 
-    D_008299A0.disp[0].dispfb.DBY = 1;
-    D_008299A0.disp[0].display.DH = D_008299A0.disp[0].display.DH - 1;
-    D_008299A0.disp[0].pmode.ALP = 0x80;
-    D_008299A0.disp[0].pmode.EN1 = 1;
-    D_008299A0.disp[0].pmode.EN2 = 1;
-    D_008299A0.disp[1].dispfb.DBY = 1;
-    D_008299A0.disp[1].display.DH = D_008299A0.disp[1].display.DH - 1;
-    D_008299A0.disp[1].pmode.ALP = 0x80;
-    D_008299A0.disp[1].pmode.EN1 = 1;
-    D_008299A0.disp[1].pmode.EN2 = 1;
+    skyDBuffDc.disp[0].dispfb.DBY = 1;
+    skyDBuffDc.disp[0].display.DH = skyDBuffDc.disp[0].display.DH - 1;
+    skyDBuffDc.disp[0].pmode.ALP = 0x80;
+    skyDBuffDc.disp[0].pmode.EN1 = 1;
+    skyDBuffDc.disp[0].pmode.EN2 = 1;
+    skyDBuffDc.disp[1].dispfb.DBY = 1;
+    skyDBuffDc.disp[1].display.DH = skyDBuffDc.disp[1].display.DH - 1;
+    skyDBuffDc.disp[1].pmode.ALP = 0x80;
+    skyDBuffDc.disp[1].pmode.EN1 = 1;
+    skyDBuffDc.disp[1].pmode.EN2 = 1;
 
     Ps2VideoMode *mode = func_0035AB98();
     if (mode->displayWidth == 832)
     {
         RwInt32 width = mode->displayWidth * 3 - 1;
         RwInt32 x = 3196 - (width + 1);
-        D_008299A0.disp[0].display.MAGH = 2;
-        D_008299A0.disp[0].display.DW = width;
-        D_008299A0.disp[0].display.DX = x;
-        D_008299A0.disp[1].display.MAGH = 2;
-        D_008299A0.disp[1].display.DW = width;
-        D_008299A0.disp[1].display.DX = x;
+        skyDBuffDc.disp[0].display.MAGH = 2;
+        skyDBuffDc.disp[0].display.DW = width;
+        skyDBuffDc.disp[0].display.DX = x;
+        skyDBuffDc.disp[1].display.MAGH = 2;
+        skyDBuffDc.disp[1].display.DW = width;
+        skyDBuffDc.disp[1].display.DX = x;
         gGsDisplayState.field[0].display.MAGH = 2;
         gGsDisplayState.field[0].display.DW = width;
         gGsDisplayState.field[0].display.DX = x;
@@ -91,12 +91,12 @@ extern "C" void InitialiseDisplayBuffers()
     {
         RwInt32 width = mode->displayWidth * 4 - 1;
         RwInt32 x = 3196 - (width + 1);
-        D_008299A0.disp[0].display.MAGH = 3;
-        D_008299A0.disp[0].display.DW = width;
-        D_008299A0.disp[0].display.DX = x;
-        D_008299A0.disp[1].display.MAGH = 3;
-        D_008299A0.disp[1].display.DW = width;
-        D_008299A0.disp[1].display.DX = x;
+        skyDBuffDc.disp[0].display.MAGH = 3;
+        skyDBuffDc.disp[0].display.DW = width;
+        skyDBuffDc.disp[0].display.DX = x;
+        skyDBuffDc.disp[1].display.MAGH = 3;
+        skyDBuffDc.disp[1].display.DW = width;
+        skyDBuffDc.disp[1].display.DX = x;
         gGsDisplayState.field[0].display.MAGH = 3;
         gGsDisplayState.field[0].display.DW = width;
         gGsDisplayState.field[0].display.DX = x;
@@ -105,16 +105,16 @@ extern "C" void InitialiseDisplayBuffers()
         gGsDisplayState.field[1].display.DX = x;
     }
 
-    gGsDisplayState.savedDisp[0] = D_008299A0.disp[0];
-    gGsDisplayState.savedDisp[1] = D_008299A0.disp[1];
+    gGsDisplayState.savedDisp[0] = skyDBuffDc.disp[0];
+    gGsDisplayState.savedDisp[1] = skyDBuffDc.disp[1];
     gGsDisplayState.savedField[0] = gGsDisplayState.field[0];
     gGsDisplayState.savedField[1] = gGsDisplayState.field[1];
     // flushed through the next 128-byte cache line, as BuildGalleryDisplayPacket does
     const RwUInt32 endAddress = reinterpret_cast<RwUInt32>(&gGsDisplayState + 1);
-    SyncDCache(&D_008299A0, reinterpret_cast<void *>(endAddress + 127));
+    SyncDCache(&skyDBuffDc, reinterpret_cast<void *>(endAddress + 127));
 
-    CPostEffects::m_defScreenXPosn = D_008299A0.disp[0].display.DX;
-    CPostEffects::m_defScreenYPosn = D_008299A0.disp[0].display.DY;
+    CPostEffects::m_defScreenXPosn = skyDBuffDc.disp[0].display.DX;
+    CPostEffects::m_defScreenYPosn = skyDBuffDc.disp[0].display.DY;
 }
 
 void SetDisplayOffset(RwInt32 x, RwInt32 y)
@@ -124,8 +124,8 @@ void SetDisplayOffset(RwInt32 x, RwInt32 y)
     if (adjustedX < 0 || (adjustedY = y + CPostEffects::m_defScreenYPosn) < 0)
         return;
 
-    D_008299A0.disp[1].display.DX = adjustedX;
-    D_008299A0.disp[0].display.DX = adjustedX;
+    skyDBuffDc.disp[1].display.DX = adjustedX;
+    skyDBuffDc.disp[0].display.DX = adjustedX;
     gGsDisplayState.savedDisp[1].display.DX = adjustedX;
     gGsDisplayState.savedDisp[0].display.DX = adjustedX;
     gGsDisplayState.field[0].display.DX = adjustedX;
@@ -133,8 +133,8 @@ void SetDisplayOffset(RwInt32 x, RwInt32 y)
     gGsDisplayState.savedField[0].display.DX = adjustedX;
     gGsDisplayState.savedField[1].display.DX = adjustedX;
 
-    D_008299A0.disp[1].display.DY = adjustedY;
-    D_008299A0.disp[0].display.DY = adjustedY;
+    skyDBuffDc.disp[1].display.DY = adjustedY;
+    skyDBuffDc.disp[0].display.DY = adjustedY;
     gGsDisplayState.savedDisp[1].display.DY = adjustedY;
     gGsDisplayState.savedDisp[0].display.DY = adjustedY;
     gGsDisplayState.field[0].display.DY = adjustedY;

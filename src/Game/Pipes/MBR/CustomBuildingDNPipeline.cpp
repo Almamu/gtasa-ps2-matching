@@ -561,7 +561,7 @@ RwBool BuildingDayNightBridgeCallBack(RxPS2AllPipeData *pData)
     {
         RwUInt32 numInitialQW = 18;
         RwUInt32 numExtraQW = 1;
-        func_0034E968(0, numInitialQW + 2 + numExtraQW);
+        _rwDMAOpenVIFPkt(0, numInitialQW + 2 + numExtraQW);
         if (numInitialQW)
         {
             RwUInt128 ltmp;
@@ -576,7 +576,7 @@ RwBool BuildingDayNightBridgeCallBack(RxPS2AllPipeData *pData)
         RwUInt128 *pDma;
         BuildingDmaPacket packet;
 
-        pDma = D_0066C270;
+        pDma = _rwDMAPktPtr;
         // STCYCL 4/4 and an UNPACK V4-32 of the constants to VU1 memory
         packet.word[0] = 0;
         packet.word[1] = 0;
@@ -592,7 +592,7 @@ RwBool BuildingDayNightBridgeCallBack(RxPS2AllPipeData *pData)
         packet.real[1] = gBuildingDNAmbientColour.green / 255.1f;
         packet.real[2] = gBuildingDNAmbientColour.blue / 255.1f;
         *pDma++ = packet.qword;
-        D_0066C270 = pDma;
+        _rwDMAPktPtr = pDma;
     }
 
     BuildingBridgeMaterial(pData);

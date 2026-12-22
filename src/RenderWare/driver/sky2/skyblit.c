@@ -12,8 +12,8 @@ RwInt32 rasterNum;
 RwRect destClipRect;
 
 extern RwInt32 skyRasterExt;
-extern RwUInt128 *D_0066C270;
-extern RwBool func_0034E968(RwUInt32 flags, RwUInt32 count);
+extern RwUInt128 *_rwDMAPktPtr;
+extern RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwUInt32 count);
 /* The GS register shadows: ZBUF_1, FRAME_1, XYOFFSET_1, TEX1_1 (and the one saved around a blit), ALPHA_1, TEST_1 */
 extern u_long skyZbuf_1;
 extern u_long skyFrame_1;
@@ -24,11 +24,11 @@ extern u_long skyAlpha_1;
 extern u_long skyTest_1;
 extern RwRaster *skyTextureRaster;
 extern RwInt32 skyFrameBit;
-extern sceGsDBuffDc D_008299A0;
+extern sceGsDBuffDc skyDBuffDc;
 /* the DMA's interlace state: whether the field matters, and its parity bits */
-extern RwUInt8 D_0066C27C;
-extern RwUInt8 D_0066C27D;
-extern volatile RwUInt8 D_0066C27E;
+extern RwUInt8 _rwDMAFieldMode;
+extern RwUInt8 _rwDMAFieldShown;
+extern volatile RwUInt8 _rwDMAFlipsQueued;
 extern volatile RwUInt8 _rwDMAFlipPending;
 extern RwInt32 _rwSkyFindMSB(RwUInt32 value);
 extern RwBool _rwSkyRasterClearRect(void *unused, void *rectangle, RwInt32 color);
@@ -331,7 +331,7 @@ void func_0035BA88(RwInt32 x0, RwInt32 y0, RwInt32 x1, RwInt32 y1, RwInt32 u0, R
                           RwInt32 v1, RwBool blend);
 extern void func_0035BC00(void);
 extern RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
-extern void func_0034FA68(void *header);
+extern void _rwDMAAddPURef(void *header);
 extern int DIntr(void);
 extern int func_005459B0(void); // EIntr (0x005459B0), unnamed in the SDK symbols
 
@@ -524,7 +524,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
         func_005459B0();
         ext->dmaClearCount++;
         if (ext->dmaClearCount == 1)
-            func_0034FA68(ext);
+            _rwDMAAddPURef(ext);
         return TRUE;
     }
     case rwRASTERTYPENORMAL:
@@ -1010,7 +1010,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
         func_005459B0();
         ext->dmaClearCount++;
         if (ext->dmaClearCount == 1)
-            func_0034FA68(ext);
+            _rwDMAAddPURef(ext);
         return TRUE;
     }
     case rwRASTERTYPENORMAL:
@@ -1589,7 +1589,7 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
         func_005459B0();
         ext->dmaClearCount++;
         if (ext->dmaClearCount == 1)
-            func_0034FA68(ext);
+            _rwDMAAddPURef(ext);
         return TRUE;
     }
     case rwRASTERTYPENORMAL:
@@ -1917,7 +1917,7 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
 }
 
 #define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
-#define ADD_TO_PKT(_q) MACRO_START { *D_0066C270++ = (_q); } MACRO_STOP
+#define ADD_TO_PKT(_q) MACRO_START { *_rwDMAPktPtr++ = (_q); } MACRO_STOP
 
 /* One sprite of a blit: the corners on screen and the texel coordinates in 1/16ths, alpha blended or not */
 void func_0035BA88(RwInt32 x0, RwInt32 y0, RwInt32 x1, RwInt32 y1, RwInt32 u0, RwInt32 v0, RwInt32 u1, RwInt32 v1,
@@ -1926,7 +1926,7 @@ void func_0035BA88(RwInt32 x0, RwInt32 y0, RwInt32 x1, RwInt32 y1, RwInt32 u0, R
     RwUInt128 ltmp;
     u_long tmp;
 
-    func_0034E968(0x80000000, 0x20);
+    _rwDMAOpenVIFPkt(0x80000000, 0x20);
 
     tmp = SCE_GIF_SET_TAG(6, 1, 0, 0, 0, 1);
     MAKE128(ltmp, SCE_GIF_PACKED_AD, tmp);
@@ -1987,11 +1987,11 @@ void func_0035B830(RwInt32 type)
     u_long tmp;
 
     if (skyFrameBit & 1)
-        skyFrame_1 = *(u_long *)&D_008299A0.draw01.frame1;
+        skyFrame_1 = *(u_long *)&skyDBuffDc.draw01.frame1;
     else
-        skyFrame_1 = *(u_long *)&D_008299A0.draw11.frame1;
+        skyFrame_1 = *(u_long *)&skyDBuffDc.draw11.frame1;
 
-    func_0034E968(0x80000000, 0x20);
+    _rwDMAOpenVIFPkt(0x80000000, 0x20);
 
     tmp = SCE_GIF_SET_TAG(6, 1, 0, 0, 0, 1);
     MAKE128(ltmp, SCE_GIF_PACKED_AD, tmp);
@@ -2040,12 +2040,12 @@ void func_0035B830(RwInt32 type)
     skyTex1_1 = (skyTex1_1 & ~0x1E0) | 0x60;
 
     tmp = ((u_long)(skyCurRas->nOffsetX & 0xFFF) << 4) | ((u_long)(skyCurRas->nOffsetY & 0xFFF) << 36);
-    if (D_0066C27C)
+    if (_rwDMAFieldMode)
     {
         u_long field;
 
         DI();
-        field = D_0066C27D ^ (D_0066C27E & 1) ^ _rwDMAFlipPending;
+        field = _rwDMAFieldShown ^ (_rwDMAFlipsQueued & 1) ^ _rwDMAFlipPending;
         EI();
         tmp |= field << 35;
     }
@@ -2060,7 +2060,7 @@ void func_0035BC00(void)
     RwUInt128 ltmp;
     u_long tmp;
 
-    func_0034E968(0x80000000, 0x20);
+    _rwDMAOpenVIFPkt(0x80000000, 0x20);
 
     tmp = SCE_GIF_SET_TAG(5, 1, 0, 0, 0, 1);
     MAKE128(ltmp, SCE_GIF_PACKED_AD, tmp);
@@ -2078,12 +2078,12 @@ void func_0035BC00(void)
     skyTex1_1 = (skyTex1_1 & ~0x1E0) | (D_0066C358 & 0x1E0);
 
     tmp = skyXyoffset_1 & ~((u_long)1 << 35);
-    if (D_0066C27C)
+    if (_rwDMAFieldMode)
     {
         u_long field;
 
         DI();
-        field = D_0066C27D ^ (D_0066C27E & 1) ^ _rwDMAFlipPending;
+        field = _rwDMAFieldShown ^ (_rwDMAFlipsQueued & 1) ^ _rwDMAFlipPending;
         EI();
         tmp |= field << 35;
     }
@@ -2122,7 +2122,7 @@ RwBool _rwSkyRasterClearRect(void *unused, void *rectangle, RwInt32 color)
             RwUInt128 ltmp;
             u_long tmp;
 
-            func_0034E968(0x80000000, 0x20);
+            _rwDMAOpenVIFPkt(0x80000000, 0x20);
 
             tmp = SCE_GIF_SET_TAG(4, 1, 0, 0, 0, 1);
             MAKE128(ltmp, SCE_GIF_PACKED_AD, tmp);
@@ -2152,7 +2152,7 @@ RwBool _rwSkyRasterClearRect(void *unused, void *rectangle, RwInt32 color)
             RwUInt128 ltmp;
             u_long tmp;
 
-            func_0034E968(0x80000000, 0x20);
+            _rwDMAOpenVIFPkt(0x80000000, 0x20);
 
             tmp = SCE_GIF_SET_TAG(4, 1, 0, 0, 0, 1);
             MAKE128(ltmp, SCE_GIF_PACKED_AD, tmp);

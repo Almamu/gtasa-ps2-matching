@@ -318,14 +318,14 @@ struct PS2AllResEntryHeader
 
 extern "C" RwBool GetSkyRenderState(int32 state, void *value);
 extern "C" RwBool SetSkyRenderState(int32 state, void *value);
-extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
-extern "C" void func_0034FA68(PS2AllResEntryHeader *header);
+extern "C" RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwInt32 count);
+extern "C" void _rwDMAAddPURef(PS2AllResEntryHeader *header);
 extern "C" void skyTexCachePrefetchRaster(RwRaster *raster);
 extern "C" RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
 extern "C" void _rpMeshPS2AllTex1FilterSetup(RwTextureFilterMode mode);
 extern "C" void _rpMeshPS2AllMatColourUpload(const RwRGBA *colour, RwReal scale);
 extern "C" void _rpMeshPS2AllSurfacePropertiesUpload(const RwSurfaceProperties *surfProps, RwReal extra);
-extern RwUInt128 *D_0066C270;
+extern RwUInt128 *_rwDMAPktPtr;
 extern RwRaster *skyTextureRaster;
 extern RwBool skyVertexAlpha;
 extern RwInt32 skyCullMode;
@@ -342,7 +342,7 @@ extern RwUInt128 skyCClipVect1;
 extern RwUInt128 skyCClipVect2;
 
 
-#define ADD_TO_PKT(q) (*D_0066C270 = (q), D_0066C270++)
+#define ADD_TO_PKT(q) (*_rwDMAPktPtr = (q), _rwDMAPktPtr++)
 
 // The tag material pipeline's bridge callback (0x4C1DE0, named in the definition at 0x626280): the tag is drawn
 // opaque, with the GS alpha test rejecting the texels below a reference worked out from the atomic's alpha, so a
@@ -409,7 +409,7 @@ RwBool TagBridgeCallBack(RxPS2AllPipeData *pData)
     {
         RwUInt32 numInitialQW = 15;
         RwUInt32 numExtraQW = 1;
-        func_0034E968(0, numInitialQW + 2 + numExtraQW);
+        _rwDMAOpenVIFPkt(0, numInitialQW + 2 + numExtraQW);
         if (numInitialQW)
         {
             RwUInt128 ltmp;
@@ -565,7 +565,7 @@ RwBool TagBridgeCallBack(RxPS2AllPipeData *pData)
     EI();
     pHeader->clrCnt++;
     if (pHeader->clrCnt == 1)
-        func_0034FA68(pHeader);
+        _rwDMAAddPURef(pHeader);
 
     RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
     RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);

@@ -385,8 +385,8 @@ union VehicleEnvMapDmaPacket
     RwReal real[4];
 };
 
-extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
-extern "C" void func_0034FA68(PS2AllResEntryHeader *header);
+extern "C" RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwInt32 count);
+extern "C" void _rwDMAAddPURef(PS2AllResEntryHeader *header);
 extern "C" void skyTexCachePrefetchRaster(RwRaster *raster);
 extern "C" RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
 extern "C" void _rpMeshPS2AllMatColourUpload(const RwRGBA *colour, RwReal scale);
@@ -399,7 +399,7 @@ extern RwBool GetEnvMapTranslation(const RxPS2AllPipeData *pipeData, const RwMat
                                    CustomEnvMapPipeMaterialData *material, CustomEnvMapPipeAtomicData *atomicData,
                                    RwV2d *result);
 extern RwBool GetCameraSpaceEnvMapLighting(const RxPS2AllPipeData *pipeData, RwMatrix *matrix, RwV4d *direction);
-extern RwUInt128 *D_0066C270;
+extern RwUInt128 *_rwDMAPktPtr;
 extern RwRaster *skyTextureRaster;
 extern RwBool skyVertexAlpha;
 extern RwInt32 skyCullMode;
@@ -528,7 +528,7 @@ colourDone:
     {
         RwUInt32 numInitialQW = 19;
         RwUInt32 numExtraQW = 1;
-        func_0034E968(0, numInitialQW + 2 + numExtraQW);
+        _rwDMAOpenVIFPkt(0, numInitialQW + 2 + numExtraQW);
         if (numInitialQW)
         {
             RwUInt128 ltmp;
@@ -545,7 +545,7 @@ colourDone:
         RwUInt128 ltmp;
         VehicleEnvMapDmaPacket packet;
 
-        pDma = D_0066C270;
+        pDma = _rwDMAPktPtr;
         // STCYCL 4/4 and an UNPACK V4-32 of the registers to VU1 memory
         packet.word[0] = 0;
         packet.word[1] = 0;
@@ -560,7 +560,7 @@ colourDone:
         *pDma++ = ltmp;
         MAKE128(ltmp, 0x16L, tex2);
         *pDma++ = ltmp;
-        D_0066C270 = pDma;
+        _rwDMAPktPtr = pDma;
     }
 
     BuildingBridgeMaterial(pData);
@@ -719,7 +719,7 @@ colourDone:
     {
         RwUInt32 numInitialQW = 40;
         RwUInt32 numExtraQW = 1;
-        func_0034E968(0, numInitialQW + 2 + numExtraQW);
+        _rwDMAOpenVIFPkt(0, numInitialQW + 2 + numExtraQW);
         if (numInitialQW)
         {
             RwUInt128 ltmp;
@@ -782,7 +782,7 @@ colourDone:
         RwUInt32 primType = pData->primType;
         RwUInt32 fog = pData->transType & 1;
 
-        pDma = D_0066C270;
+        pDma = _rwDMAPktPtr;
         // STCYCL 4/4 and an UNPACK V4-32 of the constants to VU1 memory
         packet.word[0] = 0;
         packet.word[1] = 0;
@@ -874,7 +874,7 @@ colourDone:
         *pDma++ = ltmp;
         MAKE128(ltmp, 0x48L, 0x50002L);
         *pDma++ = ltmp;
-        D_0066C270 = pDma;
+        _rwDMAPktPtr = pDma;
     }
 
     // the GIF tag
@@ -1022,7 +1022,7 @@ colourDone:
         EI();
         pHeader->clrCnt++;
         if (pHeader->clrCnt == 1)
-            func_0034FA68(pHeader);
+            _rwDMAAddPURef(pHeader);
     }
     return TRUE;
 }
@@ -1088,9 +1088,9 @@ void RestoreEnvMapGSState()
     skyFogcol = gEnvMapSavedFogCol;
 
     const RwInt32 numRegs = 3;
-    if (func_0034E968(0x80000000u, numRegs + 1))
+    if (_rwDMAOpenVIFPkt(0x80000000u, numRegs + 1))
     {
-        RwUInt128 *pDma = D_0066C270;
+        RwUInt128 *pDma = _rwDMAPktPtr;
         RwUInt128 ltmp;
         MAKE128(ltmp, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(numRegs, 1, 0, 0, SCE_GIF_PACKED, 1));
         *pDma++ = ltmp;
@@ -1100,7 +1100,7 @@ void RestoreEnvMapGSState()
         *pDma++ = ltmp;
         MAKE128(ltmp, SCE_GS_FOGCOL, skyFogcol);
         *pDma++ = ltmp;
-        D_0066C270 = pDma;
+        _rwDMAPktPtr = pDma;
     }
 }
 

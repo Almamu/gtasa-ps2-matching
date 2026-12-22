@@ -11,8 +11,8 @@ union PS2WaterDmaPacket
     RwReal real[4];
 };
 
-extern RwUInt128 *D_0066C270;
-extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
+extern RwUInt128 *_rwDMAPktPtr;
+extern "C" RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwInt32 count);
 RwReal gWaterWavesFadeStartSq;  // (CWaterLevel::RenderWater sets it)
 // the setup packet's wave parameters (CWaterLevel::RenderWater sets them), 1.0 to begin with (0x667D40-0x667D64)
 RwReal gWaterBigWavesFreq = 1.0f, gWaterBigWavesPhase = 1.0f, gWaterSmallWaves1Freq = 1.0f, gWaterSmallWaves1Phase = 1.0f;
@@ -23,7 +23,7 @@ CVector gWaterCameraPos(0.0f, 0.0f, 0.0f);
 // 0x003C5D70, name invented
 RwBool8 PS2WaterWriteSetupPacket()
 {
-    const RwBool8 available = func_0034E968(0, 7);
+    const RwBool8 available = _rwDMAOpenVIFPkt(0, 7);
     if (available)
     {
         PS2WaterDmaPacket packet;
@@ -35,15 +35,15 @@ RwBool8 PS2WaterWriteSetupPacket()
         packet.word[1] = 0;
         packet.word[2] = vifStCycl4;
         packet.word[3] = vifUnpackV4_32 | (5u << 16) | vuConstantsAddress;
-        *D_0066C270 = packet.qword;
-        D_0066C270++;
+        *_rwDMAPktPtr = packet.qword;
+        _rwDMAPktPtr++;
 
         packet.real[0] = gWaterBigWavesFreq;
         packet.real[1] = gWaterBigWavesPhase;
         packet.real[2] = gWaterSmallWaves1Freq;
         packet.real[3] = gWaterSmallWaves1Phase;
-        *D_0066C270 = packet.qword;
-        D_0066C270++;
+        *_rwDMAPktPtr = packet.qword;
+        _rwDMAPktPtr++;
 
         const RwReal blendEndSq = gWaterWavesFadeEndSq;
         const RwReal blendRangeSq = blendEndSq - gWaterWavesFadeStartSq;
@@ -51,20 +51,20 @@ RwBool8 PS2WaterWriteSetupPacket()
         packet.real[1] = -1.0f / blendRangeSq;
         packet.real[2] = gWaterSmallWaves2Freq;
         packet.real[3] = gWaterSmallWaves2Phase;
-        *D_0066C270 = packet.qword;
-        D_0066C270++;
+        *_rwDMAPktPtr = packet.qword;
+        _rwDMAPktPtr++;
 
         packet.real[0] = gWaterBigWavesAmpl;
         packet.real[1] = gWaterSmallWaves1Ampl;
         packet.real[2] = gWaterSmallWaves2Ampl;
-        *D_0066C270 = packet.qword;
-        D_0066C270++;
+        *_rwDMAPktPtr = packet.qword;
+        _rwDMAPktPtr++;
 
         packet.real[0] = gWaterCameraPos.x;
         packet.real[1] = gWaterCameraPos.y;
         packet.real[2] = gWaterCameraPos.z;
-        *D_0066C270 = packet.qword;
-        D_0066C270++;
+        *_rwDMAPktPtr = packet.qword;
+        _rwDMAPktPtr++;
 
         // The packed GIFtag lists ST, RGBAQ and XYZF2 for each of the triangle's three vertices.
         const RwUInt32 gsST = 2;
@@ -79,8 +79,8 @@ RwBool8 PS2WaterWriteSetupPacket()
         const RwUInt128 gifTag = (packedRegisterCount << 60) | (prim << 47) | (pre << 46);
         packet.dword[1] = packedRegistersLow | (static_cast<RwUInt64>(gsXYZF2) << 32);
         packet.dword[0] = gifTag;
-        *D_0066C270 = packet.qword;
-        D_0066C270++;
+        *_rwDMAPktPtr = packet.qword;
+        _rwDMAPktPtr++;
     }
     return available;
 }
@@ -98,7 +98,7 @@ RwBool PS2WaterBridgeCallBack(RxPS2AllPipeData *pData)
     // start the VIF uploads
     RwUInt32 numInitialQW = 15;
     RwUInt32 numExtraQW = 1;
-    func_0034E968(0, numInitialQW + 2 + numExtraQW);
+    _rwDMAOpenVIFPkt(0, numInitialQW + 2 + numExtraQW);
     if (numInitialQW)
     {
         RwUInt128 ltmp;

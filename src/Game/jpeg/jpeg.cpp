@@ -36,7 +36,7 @@ extern "C" sceDmaChan *sceDmaGetChan(int id);
 extern "C" int sceGsSetDefLoadImage(sceGsLoadImage *pPacket, short basePointer, short bufferWidth, short pixelFormat,
                                      short x, short y, short width, short height);
 extern "C" int sceGsExecLoadImage(sceGsLoadImage *pPacket, RwUInt128 *pPixels);
-extern "C" void func_0034DD70();
+extern "C" void _rwDMAForceBufferSwap();
 extern "C" int32 GetRasterGsBufferInfo(RwRaster *pRaster, int32 *pBufferWidth, int32 *pPixelFormat);
 
 // defined last to first of the original's .bss (bd0160-c02b84): the precompiled header lays out the last defined first
@@ -192,8 +192,8 @@ void JPegCompressScreen(RwCamera *pCamera, jpeg_destination_mgr &dest_mgr)
 
     jpeg_start_compress(&cinfo, TRUE);
 
-    func_0034DD70();
-    func_0034DD70();
+    _rwDMAForceBufferSwap();
+    _rwDMAForceBufferSwap();
 
     int32 scanline = 0;
     int32 y;
@@ -273,8 +273,8 @@ bool8 JPegDecompressToRaster(RwRaster *pRaster, jpeg_source_mgr &src_mgr)
         return false;
     }
 
-    func_0034DD70();
-    func_0034DD70();
+    _rwDMAForceBufferSwap();
+    _rwDMAForceBufferSwap();
 
     int32 rasterY = 0;
     uint8 scanlineInBatch = 0;

@@ -815,7 +815,7 @@ last pass left before the branch.
   leaves, so all the stores of a block usually tie, and so do the constants they store.
 - Ties go, in order, to: (sched1 only) the insn that **frees more registers**, counting the registers it sets (a
   store counts one too: its pattern is a SET) minus those that die in it (`p + 8` whose p dies there beats `p + 0x78`
-  whose p lives on, and a store whose value dies beats both: badma.c's func_0034DF88, 0x0034E0C8; of three stores
+  whose p lives on, and a store whose value dies beats both: badma.c's _rwDMAQueueCtrl, 0x0034E0C8; of three stores
   through one address the last in the source, where the address dies, goes first: matinstance.c's _rpMeshPS2AllInstanceLayout
   writes the reverse after the vertex counts to get the game's reverse, count, morph count, 0x0038F3D0; an add into a
   new variable, `sum = base + term`, frees both its inputs where `sum += term` frees one, which is how
@@ -935,7 +935,7 @@ last pass left before the branch.
   _rpSkinPS2AllObjectSetupCallBack: the `ppacw` asm's quadword output takes its `"0"` input's `$v1`).
 - With exactly two or three quantities in a block, block_alloc doesn't qsort: it swaps slots by hand but compares
   quantities 0, 1 and 2 by number, not the ones in those slots (`qty_compare (0, 1)`, then `(1, 2)`, then `(0, 1)`
-  again). So three quantities come out in an order that isn't by priority: badma.c's func_0034F9F0 colours the
+  again). So three quantities come out in an order that isn't by priority: badma.c's _rwDMAResumeQueue colours the
   pointer (5000) before the loaded byte (10000) and its constant, as the game does.
 - A quantity coloured with its fake lifetime marks that whole extended range as held (post_mark_life gets the range
   find_free_reg searched), so the next one born right after it still avoids it: a block copy's TImode temporaries

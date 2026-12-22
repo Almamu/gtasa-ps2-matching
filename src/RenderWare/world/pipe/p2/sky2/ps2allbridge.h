@@ -13,7 +13,7 @@
 #define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
 #endif
 
-extern RwUInt128 *D_0066C270;
+extern RwUInt128 *_rwDMAPktPtr;
 extern RwBool skyAlphaTex;
 extern RwBool skyVertexAlpha;
 extern RwRaster *skyTextureRaster;
@@ -33,8 +33,8 @@ extern RwUInt32 skyUserSwitch1;
 extern RwUInt32 skyUserSwitch2;
 extern const void *skyUploadedCode;
 
-extern RwBool func_0034E968(RwUInt32 flags, RwUInt32 count);
-extern void func_0034FA68(void *ref);
+extern RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwUInt32 count);
+extern void _rwDMAAddPURef(void *ref);
 extern void skyTexCachePrefetchRaster(RwRaster *raster);
 extern RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
 
@@ -59,7 +59,7 @@ extern RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
                          : "r"(_stat));                                                                                \
     } while (0)
 
-#define ADD_TO_PKT(_q) MACRO_START { *D_0066C270++ = (_q); } MACRO_STOP
+#define ADD_TO_PKT(_q) MACRO_START { *_rwDMAPktPtr++ = (_q); } MACRO_STOP
 
 /* The material colour and surface properties uploads (the bridges' own functions at 0x0038E648 and 0x0038E6C0): each
  * scales four floats and packs them into a quadword, red or ambient in its lowest word, through the EE's mfc1, pexew
@@ -388,7 +388,7 @@ static void SkyTex1FilterSetup(RwTextureFilterMode filtering)
                                                                                                                        \
         header->clrCnt++;                                                                                              \
         if (header->clrCnt == 1)                                                                                       \
-            func_0034FA68(header);                                                                                     \
+            _rwDMAAddPURef(header);                                                                                     \
     }                                                                                                                  \
     MACRO_STOP
 
@@ -399,7 +399,7 @@ static void SkyTex1FilterSetup(RwTextureFilterMode filtering)
         /* opening the packet is a statement of its own: the game sets the count up before the call (0x0038E338) */    \
         MACRO_START                                                                                                    \
         {                                                                                                              \
-            func_0034E968(0, (_numExtraQW) + (_numInitialQW) + 2);                                                     \
+            _rwDMAOpenVIFPkt(0, (_numExtraQW) + (_numInitialQW) + 2);                                                     \
         }                                                                                                              \
         MACRO_STOP;                                                                                                    \
         if ((_numInitialQW))                                                                                           \

@@ -29,10 +29,10 @@ struct SkyFlipData
     const GallerySpritePacket *galleryPackets[4];
 };
 
-extern SkyFlipData D_008299A0;
+extern SkyFlipData skyDBuffDc;
 extern RwUInt128 skyClearPacket[];
 extern "C" void _rwSkyInitRenderState();
-extern "C" RwBool func_0034F3E0();
+extern "C" RwBool SkyDMAAddHandlers();
 void FlushTextureCache();
 
 struct SkyDisplayMode
@@ -67,7 +67,7 @@ RwBool ResumeGameGraphics()
     else
         sceGsResetGraph(0, SCE_GS_NOINTERLACE, skyDisplayMode.gsMode, SCE_GS_FRAME);
 
-    sceGsSwapDBuffDc(&D_008299A0.buffers, skyFrameBit++);
+    sceGsSwapDBuffDc(&skyDBuffDc.buffers, skyFrameBit++);
     sceDmaSendN(sceDmaGetChan(SCE_DMA_GIF), skyClearPacket, 13);
     while (sceGsSyncPath(1, 0))
     {
@@ -76,7 +76,7 @@ RwBool ResumeGameGraphics()
     DPUT_D_STAT((1u << SCE_DMA_VIF1) | (1u << SCE_DMA_GIF));
     FlushTextureCache();
     _rwSkyInitRenderState();
-    skyGraphicsSuspended = !func_0034F3E0();
+    skyGraphicsSuspended = !SkyDMAAddHandlers();
     return skyGraphicsSuspended;
 }
 
@@ -192,7 +192,7 @@ extern "C" RwRaster *SkyCreateDBRaster()
 
     SkyFrameBufferRasterState *ext = RWPLUGINOFFSET(SkyFrameBufferRasterState, raster, skyRasterExt);
     long displayFrame;
-    memcpy(&displayFrame, &D_008299A0.buffers.disp[0].dispfb, sizeof(displayFrame));
+    memcpy(&displayFrame, &skyDBuffDc.buffers.disp[0].dispfb, sizeof(displayFrame));
     const RwInt32 bufferWidth = (displayFrame >> GS_DISPFB2_FBW_O) & (GS_DISPFB2_FBW_M >> GS_DISPFB2_FBW_O);
     const RwInt32 psm = (displayFrame >> GS_DISPFB2_PSM_O) & (GS_DISPFB2_PSM_M >> GS_DISPFB2_PSM_O);
     SetFrameBufferRasterRegisters(raster, ext, bufferWidth, psm);
@@ -285,11 +285,11 @@ extern "C" RwBool SkyRasterShowRaster(void *, void *, RwInt32)
     }
 
     skyTexCacheEndFrame();
-    _rwDMAReqFlip(&D_008299A0, static_cast<RwUInt8>(skyFrameBit++));
+    _rwDMAReqFlip(&skyDBuffDc, static_cast<RwUInt8>(skyFrameBit++));
     _rpSkyFrameBufferRastersUpdate();
 
-    if (D_008299A0.galleryPackets[0] || D_008299A0.galleryPackets[1] ||
-        D_008299A0.galleryPackets[2] || D_008299A0.galleryPackets[3])
+    if (skyDBuffDc.galleryPackets[0] || skyDBuffDc.galleryPackets[1] ||
+        skyDBuffDc.galleryPackets[2] || skyDBuffDc.galleryPackets[3])
         skyTexCacheRestoreRequired = TRUE;
 
     return TRUE;
@@ -302,10 +302,10 @@ extern "C" RwBool SkyCreateFrameBufferRasters()
     if (!skyDeviceStarted)
         return FALSE;
 
-    D_0082A408.entry.base = (*(long *)&D_008299A0.buffers.draw01.frame1 & GS_FRAME_FBP_M) << 11;
-    D_0082A418.entry.base = (*(long *)&D_008299A0.buffers.draw11.frame1 & GS_FRAME_FBP_M) << 11;
-    D_0082A428.entry.base = (*(long *)&D_008299A0.buffers.disp[0].dispfb & GS_DISPFB2_FBP_M) << 11;
-    D_0082A438.entry.base = (*(long *)&D_008299A0.buffers.disp[1].dispfb & GS_DISPFB2_FBP_M) << 11;
+    D_0082A408.entry.base = (*(long *)&skyDBuffDc.buffers.draw01.frame1 & GS_FRAME_FBP_M) << 11;
+    D_0082A418.entry.base = (*(long *)&skyDBuffDc.buffers.draw11.frame1 & GS_FRAME_FBP_M) << 11;
+    D_0082A428.entry.base = (*(long *)&skyDBuffDc.buffers.disp[0].dispfb & GS_DISPFB2_FBP_M) << 11;
+    D_0082A438.entry.base = (*(long *)&skyDBuffDc.buffers.disp[1].dispfb & GS_DISPFB2_FBP_M) << 11;
     D_0082A408.entry.raster = NULL;
     D_0082A418.entry.raster = NULL;
     D_0082A428.entry.raster = NULL;
@@ -317,14 +317,14 @@ extern "C" RwBool SkyCreateFrameBufferRasters()
     return TRUE;
 }
 
-extern "C" RwBool func_0034E968(RwUInt32 flags, RwUInt32 count);
-extern RwUInt128 *D_0066C270; /* the open packet's write position in the scratchpad (badma.c) */
+extern "C" RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwUInt32 count);
+extern RwUInt128 *_rwDMAPktPtr; /* the open packet's write position in the scratchpad (badma.c) */
 extern u_long skyTest_1;      /* the GS TEST_1, ZBUF_1 and CLAMP_1 shadows (basky.c) */
 extern u_long skyZbuf_1;
 extern u_long skyClamp_1;
 
 #define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
-#define ADD_TO_PKT(_q) MACRO_START { *D_0066C270++ = (_q); } MACRO_STOP
+#define ADD_TO_PKT(_q) MACRO_START { *_rwDMAPktPtr++ = (_q); } MACRO_STOP
 #define SKYADDREGISTER(_reg, _value)                                                                                   \
     {                                                                                                                  \
         tmp = (_value);                                                                                                \
@@ -395,7 +395,7 @@ extern "C" void func_0035A420(RwRaster *raster)
             width >>= 1;
         }
 
-        func_0034E968(0x80000000, (ext->mipmapSettings >> 2) * 9 + 9 + i);
+        _rwDMAOpenVIFPkt(0x80000000, (ext->mipmapSettings >> 2) * 9 + 9 + i);
         SKYADDREGISTER(SCE_GIF_PACKED_AD,
                        SCE_GIF_SET_TAG((ext->mipmapSettings >> 2) * 9 + (i + 8), 1, 1,
                                        SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, 1, 0, 0, 0, 1, 0, 0), 0, 1));

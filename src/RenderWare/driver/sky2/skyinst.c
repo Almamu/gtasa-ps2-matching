@@ -32,7 +32,7 @@ extern void initVu1DispatchStuff(void);
 extern void addCopyVU1Line(const SkyDispatchModel *, const void *, RwIm2DVertex *, RwIm2DVertex *);
 extern void addCopyVU1Triangle(const SkyDispatchModel *, const void *, RwIm2DVertex *, RwIm2DVertex *, RwIm2DVertex *);
 
-extern RwUInt128 *D_0066C270;
+extern RwUInt128 *_rwDMAPktPtr;
 RwUInt128 skyVU1CloseCntTag = 0;
 RwUInt128 skyVU1CntTag = 0;
 extern RwUInt128 skyVifFlushQW;
@@ -49,11 +49,11 @@ RwUInt32 skyInstUnused4 = 0;
 #define ADD_TO_LOCAL_PKT(_q) MACRO_START { *pkt++ = (_q); } MACRO_STOP
 /* The local packet pointer's write back. TODO(#1514): a statement macro of its own, as the game's schedule shows: the
  * store comes before the epilogue's restores (0x00363E10, 0x003640F8), which only a barrier after it gives */
-#define CLOSE_LOCAL_PKT() MACRO_START { D_0066C270 = pkt; } MACRO_STOP
-#define ADD_TO_PKT(_q) MACRO_START { *D_0066C270++ = (_q); } MACRO_STOP
+#define CLOSE_LOCAL_PKT() MACRO_START { _rwDMAPktPtr = pkt; } MACRO_STOP
+#define ADD_TO_PKT(_q) MACRO_START { *_rwDMAPktPtr++ = (_q); } MACRO_STOP
 
 extern void closeVU1Batch(void);
-extern RwBool func_0034E968(RwUInt32 flags, RwUInt32 count);
+extern RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwUInt32 count);
 extern u_long skyPrim_State;
 RwUInt128 gifTag128 = 0; /* the GIF tag's shadow, PRIM in bits 47-57 */
 RwUInt128 skyVifBaseOffsetQW = 0;
@@ -79,7 +79,7 @@ RwBool openVU1Batch2D(RwInt32 kind, RwInt32 numQwords, RwBool numPrims, RwInt32 
     u_long tmp;
 
     size += batchQW;
-    func_0034E968(0, skyUploadedCode == code ? size + 12 : size + 13);
+    _rwDMAOpenVIFPkt(0, skyUploadedCode == code ? size + 12 : size + 13);
 
     ADD_TO_PKT(skyVU1CntTag);
     tmp = 0x01000404L;
@@ -167,8 +167,8 @@ RwBool openVU1MatrixBatch(RwInt32 primType, const void *code, const RwMatrix *ma
     size = numQwords + 20;
     if (skyUploadedCode == code || !code)
         size = numQwords + 19;
-    func_0034E968(0, size);
-    pkt = D_0066C270;
+    _rwDMAOpenVIFPkt(0, size);
+    pkt = _rwDMAPktPtr;
 
     ADD_TO_LOCAL_PKT(skyVU1CntTag);
     tmp = 0x11000000L;
@@ -220,7 +220,7 @@ RwUInt128 skyVifFlushHighQW = 0;
 #define OPEN_LOCAL_PKT_CNT(qwc)                                                                                        \
     MACRO_START                                                                                                        \
     {                                                                                                                  \
-        pkt = D_0066C270;                                                                                              \
+        pkt = _rwDMAPktPtr;                                                                                              \
         tmp = (u_long)((qwc) | 0x10000000);                                                                            \
         MAKE128(ltmp, 0L, tmp);                                                                                        \
         ADD_TO_LOCAL_PKT(ltmp);                                                                                        \
@@ -252,7 +252,7 @@ RwBool openVU1LightingBatch(const RwMatrix *matrix, const RwUInt128 *data, RwUIn
     }
     numHeader = numMatrix + 4;
     size = numHeader + 2 + numQwords + 1;
-    func_0034E968(0, size + 2);
+    _rwDMAOpenVIFPkt(0, size + 2);
 
     OPEN_LOCAL_PKT_CNT(size);
     ADD_TO_LOCAL_PKT(skyVifFlushHighQW);
@@ -316,7 +316,7 @@ void addCopyVU1Line(const SkyDispatchModel *model, const void *data, RwIm2DVerte
         ADD_TO_PKT(((RwUInt128 *)vert2)[1]);
         ADD_TO_PKT(((RwUInt128 *)vert2)[2]);
         ADD_TO_PKT(((RwUInt128 *)vert2)[3]);
-        *D_0066C270++ = skyVU1StartQW;
+        *_rwDMAPktPtr++ = skyVU1StartQW;
         closeVU1Batch();
     }
 }
@@ -354,7 +354,7 @@ void addCopyVU1Triangle(const SkyDispatchModel *model, const void *data, RwIm2DV
         ADD_TO_PKT(((RwUInt128 *)vert3)[1]);
         ADD_TO_PKT(((RwUInt128 *)vert3)[2]);
         ADD_TO_PKT(((RwUInt128 *)vert3)[3]);
-        *D_0066C270++ = skyVU1StartQW;
+        *_rwDMAPktPtr++ = skyVU1StartQW;
         closeVU1Batch();
     }
 }

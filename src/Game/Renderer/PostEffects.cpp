@@ -931,9 +931,9 @@ void CPostEffects::Render()
     RsCameraBeginUpdate(Scene.camera);
 }
 
-extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
+extern "C" RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwInt32 count);
 extern "C" RwInt32 GetRasterGsBufferInfo(RwRaster *pRaster, RwInt32 *pBufferWidth, RwInt32 *pPixelFormat);
-extern RwUInt128 *D_0066C270;
+extern RwUInt128 *_rwDMAPktPtr;
 extern RwInt16 D_0066C8A0;
 extern "C" RwInt32 GetZBufferGsBufferInfo(RwInt32 *pPixelFormat);
 extern "C" RwInt64 skyZbuf_1;
@@ -954,9 +954,9 @@ extern long skyAlpha_1;
 void RestorePostEffectRenderState()
 {
     const RwInt32 registerCount = 4;
-    if (func_0034E968(0x80000000u, registerCount + 1))
+    if (_rwDMAOpenVIFPkt(0x80000000u, registerCount + 1))
     {
-        RwUInt128 *packet = D_0066C270;
+        RwUInt128 *packet = _rwDMAPktPtr;
         RwUInt128 word;
         MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
         *packet++ = word;
@@ -969,7 +969,7 @@ void RestorePostEffectRenderState()
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_FOGCOL, skyFogcol);
 
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_ZBUF_1, skyZbuf_1);
-        D_0066C270 = packet;
+        _rwDMAPktPtr = packet;
     }
 }
 
@@ -1215,10 +1215,10 @@ void CPostEffects::HeatHazeFX(float fIntensity, bool bAlphaMaskMode)
     if (m_bHeatHazeMaskModeTest)
         numSpriteRegisters = 3;
     const RwUInt32 registerCount = numSpriteRegisters + 19;
-    if (!func_0034E968(0x80000000u, registerCount + 1))
+    if (!_rwDMAOpenVIFPkt(0x80000000u, registerCount + 1))
         return;
 
-    RwUInt128 *packet = D_0066C270;
+    RwUInt128 *packet = _rwDMAPktPtr;
     RwUInt128 word;
     MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
     *packet++ = word;
@@ -1342,7 +1342,7 @@ void CPostEffects::HeatHazeFX(float fIntensity, bool bAlphaMaskMode)
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2,
                                     DEFAULT_SCREEN_WIDTH * 16 | DEFAULT_SCREEN_HEIGHT * 16 << 16);
     }
-    D_0066C270 = packet;
+    _rwDMAPktPtr = packet;
 }
 
 // The PS2's radiosity, drawn as GS sprites: the gallery copied into the depth buffer (scaled down to the radiosity
@@ -1390,10 +1390,10 @@ void CPostEffects::Radiosity(Int32 intensityLimit, Int32 filterPasses, Int32 ren
     if (renderPasses == 0)
         renderRegisters = 0;
     const RwUInt32 registerCount = setupRegisters + filterRegisters + renderRegisters;
-    if (!func_0034E968(0x80000000u, registerCount + 1))
+    if (!_rwDMAOpenVIFPkt(0x80000000u, registerCount + 1))
         return;
 
-    packet = D_0066C270;
+    packet = _rwDMAPktPtr;
     RwUInt128 word;
     MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
     *packet++ = word;
@@ -1500,15 +1500,15 @@ void CPostEffects::Radiosity(Int32 intensityLimit, Int32 filterPasses, Int32 ren
             }
         }
     }
-    D_0066C270 = packet;
+    _rwDMAPktPtr = packet;
 
     // in strips, in a packet of its own
     if (renderPasses > 0 && m_bRadiosityStripCopyMode)
     {
-        if (!func_0034E968(0x80000000u, stripRegisters + 1))
+        if (!_rwDMAOpenVIFPkt(0x80000000u, stripRegisters + 1))
             return;
 
-        RwUInt128 *stripPacket = D_0066C270;
+        RwUInt128 *stripPacket = _rwDMAPktPtr;
         MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(stripRegisters, 1, 0, 0, SCE_GIF_PACKED, 1));
         *stripPacket++ = word;
         D_0066C8A0 = 0;
@@ -1526,7 +1526,7 @@ void CPostEffects::Radiosity(Int32 intensityLimit, Int32 filterPasses, Int32 ren
                                             SCE_GS_SET_XYZ((j + 1) * 32 * 16, DEFAULT_SCREEN_HEIGHT * 16, 0));
             }
         }
-        D_0066C270 = stripPacket;
+        _rwDMAPktPtr = stripPacket;
     }
 }
 
@@ -1555,10 +1555,10 @@ void CPostEffects::CCTV()
     const RwInt32 numLines = DEFAULT_SCREEN_HEIGHT / (lineHeight * 2);
     const RwInt32 registerCount = 8 + 4 * numLines;
     RwInt32 y = 0;
-    if (!func_0034E968(0x80000000u, registerCount + 1))
+    if (!_rwDMAOpenVIFPkt(0x80000000u, registerCount + 1))
         return;
 
-    RwUInt128 *packet = D_0066C270;
+    RwUInt128 *packet = _rwDMAPktPtr;
     RwUInt128 word;
     MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
     *packet++ = word;
@@ -1583,7 +1583,7 @@ void CPostEffects::CCTV()
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(DEFAULT_SCREEN_WIDTH * 16, (y + lineHeight) * 16, 0));
         y += lineHeight * 2;
     }
-    D_0066C270 = packet;
+    _rwDMAPktPtr = packet;
 }
 
 void CPostEffects::Fog()
@@ -1700,10 +1700,10 @@ void CPostEffects::SpeedFX(float speed)
     const RwInt32 depthBasePointer = GetZBufferGsBufferInfo(&depthFormat);
     const RwInt32 basePointer2 = GetRasterGsBufferInfo(pRaster, &width, &format);
     const RwUInt32 registerCount = numStrips * (fxLoop * 4) + 20;
-    if (!func_0034E968(0x80000000u, registerCount + 1))
+    if (!_rwDMAOpenVIFPkt(0x80000000u, registerCount + 1))
         return;
 
-    RwUInt128 *packet = D_0066C270;
+    RwUInt128 *packet = _rwDMAPktPtr;
     RwUInt128 word;
     MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
     *packet++ = word;
@@ -1843,7 +1843,7 @@ void CPostEffects::SpeedFX(float speed)
         fv2uShift += shift;
         fv2vShift += shift;
     }
-    D_0066C270 = packet;
+    _rwDMAPktPtr = packet;
 }
 
 void CPostEffects::FilterFX_StoreAndSetDayNightBalance()
@@ -1875,9 +1875,9 @@ void CPostEffects::SetFilterMainColour(RwRaster *pRaster, RwRGBA colour)
     RwInt32 width, format;
     const RwUInt32 basePointer = GetRasterGsBufferInfo(pRaster, &width, &format);
     const RwInt32 registerCount = 12;
-    if (func_0034E968(0x80000000u, registerCount + 1))
+    if (_rwDMAOpenVIFPkt(0x80000000u, registerCount + 1))
     {
-        RwUInt128 *packet = D_0066C270;
+        RwUInt128 *packet = _rwDMAPktPtr;
         RwUInt128 word;
         MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
         *packet++ = word;
@@ -1907,7 +1907,7 @@ void CPostEffects::SetFilterMainColour(RwRaster *pRaster, RwRGBA colour)
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(width * 16 + 8, DEFAULT_SCREEN_HEIGHT * 16 + 8));
 
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(width * 16, DEFAULT_SCREEN_HEIGHT * 16, 0));
-        D_0066C270 = packet;
+        _rwDMAPktPtr = packet;
     }
 }
 
@@ -1936,10 +1936,10 @@ void CPostEffects::ColourFilter(RwRGBA col1, RwRGBA col2)
     const RwUInt32 depthBasePointer = GetZBufferGsBufferInfo(&depthFormat);
     const RwInt32 numStrips = DEFAULT_SCREEN_WIDTH / 32;
     const RwUInt32 registerCount = 186 + (width >> 5) * 4;
-    if (!func_0034E968(0x80000000u, registerCount + 1))
+    if (!_rwDMAOpenVIFPkt(0x80000000u, registerCount + 1))
         return;
 
-    RwUInt128 *packet = D_0066C270;
+    RwUInt128 *packet = _rwDMAPktPtr;
     RwUInt128 word;
     MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
     *packet++ = word;
@@ -2014,7 +2014,7 @@ void CPostEffects::ColourFilter(RwRGBA col1, RwRGBA col2)
     }
 
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_RGBAQ, 0);
-    D_0066C270 = packet;
+    _rwDMAPktPtr = packet;
 }
 
 // The PS2's grain: when update is set, VU0's random number generator fills the grain raster's alpha with noise (masked
@@ -2062,9 +2062,9 @@ void CPostEffects::Grain(int32 strengthMask, bool update)
     SetRasterCacheLock(m_pGrainRaster, TRUE);
     const RwInt32 grainBasePointer = GetRasterTex0BasePointer(m_pGrainRaster);
     const RwInt32 registerCount = 14;
-    if (func_0034E968(0x80000000u, registerCount + 1))
+    if (_rwDMAOpenVIFPkt(0x80000000u, registerCount + 1))
     {
-        RwUInt128 *packet = D_0066C270;
+        RwUInt128 *packet = _rwDMAPktPtr;
         RwUInt128 word;
         MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
         *packet++ = word;
@@ -2085,7 +2085,7 @@ void CPostEffects::Grain(int32 strengthMask, bool update)
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, 0, 0));
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV((width >> 1) * 16 + 8, DEFAULT_SCREEN_HEIGHT * 16 + 8));
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(width * 16, DEFAULT_SCREEN_HEIGHT * 16, 0));
-        D_0066C270 = packet;
+        _rwDMAPktPtr = packet;
         SetRasterCacheLock(m_pGrainRaster, FALSE);
     }
 }
@@ -2101,10 +2101,10 @@ void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, in
     const RwInt32 rowHeight = yoffset;
     const RwUInt32 registerCount = (width >> 5) * 4 + 20 + (DEFAULT_SCREEN_HEIGHT / rowHeight + 1) * 4;
 
-    if (!func_0034E968(0x80000000u, registerCount + 1))
+    if (!_rwDMAOpenVIFPkt(0x80000000u, registerCount + 1))
         return;
 
-    RwUInt128 *packet = D_0066C270;
+    RwUInt128 *packet = _rwDMAPktPtr;
     RwUInt128 word;
     MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
     *packet++ = word;
@@ -2167,7 +2167,7 @@ void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, in
     // first XYZ2's shift then goes straight into its pcpyld operand temporary, which is numbered ahead of the V shift,
     // and the back end's local CSE merges the second one into it. The original's form isn't known
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(width * 16, (long)(y * 16), 0));
-    D_0066C270 = packet;
+    _rwDMAPktPtr = packet;
 }
 
 
@@ -2202,10 +2202,10 @@ void RenderFogOverride(RwInt32 shade)
     const RwInt32 fade = --fadeShade;
     const RwInt32 numStrips = (width / 2 - 32) / 128 + 1;
     const RwUInt32 registerCount = (width >> 4) * 4 + 62 + numStrips * 37;
-    if (!func_0034E968(0x80000000u, registerCount + 1))
+    if (!_rwDMAOpenVIFPkt(0x80000000u, registerCount + 1))
         return;
 
-    RwUInt128 *packet = D_0066C270;
+    RwUInt128 *packet = _rwDMAPktPtr;
     RwUInt128 word;
     MAKE128(word, SCE_GIF_PACKED_AD, SCE_GIF_SET_TAG(registerCount, 1, 0, 0, SCE_GIF_PACKED, 1));
     *packet++ = word;
@@ -2365,7 +2365,7 @@ void RenderFogOverride(RwInt32 shade)
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(0, 0, 0));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV(width * 16 + 8, DEFAULT_SCREEN_HEIGHT * 16 + 8));
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(width * 16, DEFAULT_SCREEN_HEIGHT * 16, 0));
-    D_0066C270 = packet;
+    _rwDMAPktPtr = packet;
 }
 
 #undef APPEND_POST_EFFECT_REGISTER

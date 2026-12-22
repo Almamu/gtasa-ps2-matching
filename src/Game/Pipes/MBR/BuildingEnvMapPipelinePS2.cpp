@@ -297,15 +297,15 @@ union BuildingEnvMapDmaPacket
     RwReal real[4];
 };
 
-extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
-extern "C" void func_0034FA68(PS2AllResEntryHeader *header);
+extern "C" RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwInt32 count);
+extern "C" void _rwDMAAddPURef(PS2AllResEntryHeader *header);
 extern "C" void skyTexCachePrefetchRaster(RwRaster *raster);
 extern "C" RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
 extern "C" void _rpMeshPS2AllMatColourUpload(const RwRGBA *colour, RwReal scale);
 extern "C" void _rpMeshPS2AllSurfacePropertiesUpload(const RwSurfaceProperties *surfProps, RwReal extra);
 extern RwRaster *GetRasterTex0(RwRaster *raster, uint32 *high, uint32 *low);
 extern void SetVehiclePipelineTextureState(RwTexture *texture);
-extern RwUInt128 *D_0066C270;
+extern RwUInt128 *_rwDMAPktPtr;
 extern RwRaster *skyTextureRaster;
 extern RwBool skyVertexAlpha;
 extern RwInt32 skyCullMode;
@@ -338,7 +338,7 @@ static inline RwRGBA GetBuildingAmbientColour(RwBool dayNight)
     return gBuildingAmbientColour;
 }
 
-#define ADD_TO_PKT(q) (*D_0066C270 = (q), D_0066C270++)
+#define ADD_TO_PKT(q) (*_rwDMAPktPtr = (q), _rwDMAPktPtr++)
 
 // The two environment-map material pipelines' bridge callbacks: the base texture goes to GS context 1 and the
 // environment map to context 2, and VU1 gets the camera-space matrix with the map's intensity and shininess and its
@@ -383,7 +383,7 @@ static inline RwBool BuildingEnvMapBridge(RxPS2AllPipeData *pData, RwBool dayNig
     {
         RwUInt32 numInitialQW = dayNight ? 34 : 33;
         RwUInt32 numExtraQW = 1;
-        func_0034E968(0, numInitialQW + 2 + numExtraQW);
+        _rwDMAOpenVIFPkt(0, numInitialQW + 2 + numExtraQW);
         if (numInitialQW)
         {
             RwUInt128 ltmp;
@@ -415,7 +415,7 @@ static inline RwBool BuildingEnvMapBridge(RxPS2AllPipeData *pData, RwBool dayNig
         RwUInt32 primType = pData->primType;
         RwUInt32 fog = pData->transType & 1;
 
-        pDma = D_0066C270;
+        pDma = _rwDMAPktPtr;
         // STCYCL 4/4 and an UNPACK V4-32 of the constants to VU1 memory
         packet.word[0] = 0;
         packet.word[1] = 0;
@@ -495,7 +495,7 @@ static inline RwBool BuildingEnvMapBridge(RxPS2AllPipeData *pData, RwBool dayNig
         *pDma++ = ltmp;
         MAKE128(ltmp, 0x48L, 0x50002L);
         *pDma++ = ltmp;
-        D_0066C270 = pDma;
+        _rwDMAPktPtr = pDma;
     }
 
     // the GIF tag
@@ -648,7 +648,7 @@ static inline RwBool BuildingEnvMapBridge(RxPS2AllPipeData *pData, RwBool dayNig
         EI();
         pHeader->clrCnt++;
         if (pHeader->clrCnt == 1)
-            func_0034FA68(pHeader);
+            _rwDMAAddPURef(pHeader);
     }
     return TRUE;
 }

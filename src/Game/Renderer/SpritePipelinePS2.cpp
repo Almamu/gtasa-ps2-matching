@@ -259,8 +259,8 @@ RwBool PS2TexturedTrianglesAlternateRender(PS2TexturedTriangle *triangles, RwInt
     return FALSE;
 }
 
-extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
-extern RwUInt128 *D_0066C270;
+extern "C" RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwInt32 count);
+extern RwUInt128 *_rwDMAPktPtr;
 
 union SpritePacketWord
 {
@@ -311,7 +311,7 @@ static inline RwUInt64 GifPackedTag(RwUInt64 primitive, RwUInt32 registerCount)
 // The sprite pipelines' bridge callbacks (the fourth callback of the templates in AtomicMaterialPipelines_overlay.cpp)
 // write the pipeline's packet header, then RenderWare's default bridge (PS2BuildingBridge.h) for a plain grey
 // material. Each one sets its resource entry's clear count to 1 first, so the end of the uploads never hands the
-// entry to func_0034FA68 (the immediate-mode instance data is presumably made again for every batch)
+// entry to _rwDMAAddPURef (the immediate-mode instance data is presumably made again for every batch)
 static inline void SpriteBridgeMaterialColour(RxPS2AllPipeData *pData)
 {
     pData->matCol.red = pData->matCol.green = pData->matCol.blue = 128;
@@ -323,7 +323,7 @@ static inline void SpriteBridgeStartUploads()
 {
     RwUInt32 numInitialQW = 15;
     RwUInt32 numExtraQW = 1;
-    func_0034E968(0, numInitialQW + 2 + numExtraQW);
+    _rwDMAOpenVIFPkt(0, numInitialQW + 2 + numExtraQW);
     if (numInitialQW)
     {
         RwUInt128 ltmp;
@@ -336,7 +336,7 @@ static inline void SpriteBridgeStartUploads()
 // The sprite-corners bridge (0x0058CD40) starts with this triangle GIF tag with optional fog. The name is inferred.
 RwBool8 PS2SpriteCornersWritePacket()
 {
-    const RwBool8 available = func_0034E968(0, 3);
+    const RwBool8 available = _rwDMAOpenVIFPkt(0, 3);
     if (available)
     {
         SpritePacketWord packet;
@@ -345,8 +345,8 @@ RwBool8 PS2SpriteCornersWritePacket()
         packet.word[2] = VifStCycl(4, 4);
         packet.word[3] = VifUnpack(VU_GIFTAG_ADDRESS, 1, VIF_UNPACK_V4_32);
         RwUInt32 primitive = SPRITE_PRIM;
-        *D_0066C270 = packet.qword;
-        D_0066C270++;
+        *_rwDMAPktPtr = packet.qword;
+        _rwDMAPktPtr++;
 
         if (gbPS2SpriteCornersFog)
             primitive |= 1 << PRIM_FOG_SHIFT;
@@ -355,8 +355,8 @@ RwBool8 PS2SpriteCornersWritePacket()
         const RwInt64 primitiveField = primitive << 15;
         const RwInt32 gifTagFields = static_cast<RwInt32>((9u << 28) | (1u << 14));
         packet.dword[0] = static_cast<RwUInt64>(primitiveField | gifTagFields) << 32;
-        *D_0066C270 = packet.qword;
-        D_0066C270++;
+        *_rwDMAPktPtr = packet.qword;
+        _rwDMAPktPtr++;
     }
     return available;
 }
@@ -383,7 +383,7 @@ RwBool PS2SpriteCornersBridgeCallBack(RxPS2AllPipeData *pData)
 
 RwBool8 PS2TexturedTrianglesAlternateWritePacket()
 {
-    const RwBool available = func_0034E968(0, 3);
+    const RwBool available = _rwDMAOpenVIFPkt(0, 3);
     if (available)
     {
         SpritePacketWord packet;
@@ -391,8 +391,8 @@ RwBool8 PS2TexturedTrianglesAlternateWritePacket()
         packet.word[1] = 0;
         packet.word[2] = VifStCycl(4, 4);
         packet.word[3] = VifUnpack(VU_GIFTAG_ADDRESS, 1, VIF_UNPACK_V4_32);
-        *D_0066C270 = packet.qword;
-        D_0066C270++;
+        *_rwDMAPktPtr = packet.qword;
+        _rwDMAPktPtr++;
 
         // Repeat ST, RGBAQ, XYZF2 for the triangle's three vertices.
         packet.dword[1] = GIF_ST_RGBAQ_XYZF2 | ((RwUInt64)GIF_ST_RGBAQ_XYZF2 << 12) |
@@ -402,8 +402,8 @@ RwBool8 PS2TexturedTrianglesAlternateWritePacket()
         const RwUInt64 primitive =
             (fog | PRIM_ALPHA_BLEND) | texture | PRIM_TRIANGLE_LIST | PRIM_GOURAUD_SHADING;
         packet.dword[0] = GifPackedTag(primitive, 9);
-        *D_0066C270 = packet.qword;
-        D_0066C270++;
+        *_rwDMAPktPtr = packet.qword;
+        _rwDMAPktPtr++;
     }
     return available;
 }
@@ -435,7 +435,7 @@ RwBool PS2TexturedTrianglesAlternateBridgeCallBack(RxPS2AllPipeData *pData)
 // The sprite bridge (0x58D930) starts with this seven-register GIF tag for sprite quads.
 RwBool8 PS2SpriteWritePacket()
 {
-    const RwBool8 available = func_0034E968(0, 3);
+    const RwBool8 available = _rwDMAOpenVIFPkt(0, 3);
     if (available)
     {
         SpritePacketWord packet;
@@ -443,13 +443,13 @@ RwBool8 PS2SpriteWritePacket()
         packet.word[1] = 0;
         packet.word[2] = VifStCycl(4, 4);
         packet.word[3] = VifUnpack(VU_GIFTAG_ADDRESS, 1, VIF_UNPACK_V4_32);
-        *D_0066C270 = packet.qword;
-        D_0066C270++;
+        *_rwDMAPktPtr = packet.qword;
+        _rwDMAPktPtr++;
 
         packet.dword[1] = GIF_ST_RGBAQ_XYZF2 | (GIF_ST_XYZF2 << 12) | (GIF_ST_XYZF2 << 20);
         packet.dword[0] = GifPackedTag(SPRITE_PRIM, 7);
-        *D_0066C270 = packet.qword;
-        D_0066C270++;
+        *_rwDMAPktPtr = packet.qword;
+        _rwDMAPktPtr++;
     }
     return available;
 }
@@ -770,7 +770,7 @@ RwBool PS2SpriteQuadsInstance(PS2SpriteMeshData *pData, void **clusters)
 
 RwBool8 PS2TexturedTrianglesWritePacket()
 {
-    const RwBool available = func_0034E968(0, 3);
+    const RwBool available = _rwDMAOpenVIFPkt(0, 3);
     if (available)
     {
         SpritePacketWord packet;
@@ -778,8 +778,8 @@ RwBool8 PS2TexturedTrianglesWritePacket()
         packet.word[1] = 0;
         packet.word[2] = VifStCycl(4, 4);
         packet.word[3] = VifUnpack(VU_GIFTAG_ADDRESS, 1, VIF_UNPACK_V4_32);
-        *D_0066C270 = packet.qword;
-        D_0066C270++;
+        *_rwDMAPktPtr = packet.qword;
+        _rwDMAPktPtr++;
 
         // Repeat ST, RGBAQ, XYZF2 for the triangle's three vertices.
         packet.dword[1] = GIF_ST_RGBAQ_XYZF2 | ((RwUInt64)GIF_ST_RGBAQ_XYZF2 << 12) |
@@ -789,8 +789,8 @@ RwBool8 PS2TexturedTrianglesWritePacket()
         const RwUInt64 primitive =
             (fog | PRIM_ALPHA_BLEND) | texture | PRIM_TRIANGLE_LIST | PRIM_GOURAUD_SHADING;
         packet.dword[0] = GifPackedTag(primitive, 9);
-        *D_0066C270 = packet.qword;
-        D_0066C270++;
+        *_rwDMAPktPtr = packet.qword;
+        _rwDMAPktPtr++;
     }
     return available;
 }
@@ -825,7 +825,7 @@ RwBool PS2TexturedTrianglesBridgeCallBack(RxPS2AllPipeData *pData)
 
 RwBool8 PS2Sprite2dWritePacket()
 {
-    const RwBool8 available = func_0034E968(0, 3);
+    const RwBool8 available = _rwDMAOpenVIFPkt(0, 3);
     if (available)
     {
         SpritePacketWord packet;
@@ -833,15 +833,15 @@ RwBool8 PS2Sprite2dWritePacket()
         packet.word[1] = 0;
         packet.word[2] = VifStCycl(4, 4);
         packet.word[3] = VifUnpack(VU_GIFTAG_ADDRESS, 1, VIF_UNPACK_V4_32);
-        *D_0066C270 = packet.qword;
-        D_0066C270++;
+        *_rwDMAPktPtr = packet.qword;
+        _rwDMAPktPtr++;
 
         packet.dword[1] = GIF_ST_RGBAQ_XYZF2 | (GIF_ST_XYZF2 << 12) | (GIF_ST_XYZF2 << 20) |
                           ((RwUInt64)GS_XYZF2 << 28) | ((RwUInt64)GIF_ST_XYZF2 << 32) |
                           ((RwUInt64)GIF_ST_XYZF2 << 40);
         packet.dword[0] = GifPackedTag(SPRITE_PRIM, 12);
-        *D_0066C270 = packet.qword;
-        D_0066C270++;
+        *_rwDMAPktPtr = packet.qword;
+        _rwDMAPktPtr++;
     }
     return available;
 }
@@ -865,7 +865,7 @@ RwBool PS2Sprite2dBridgeCallBack(RxPS2AllPipeData *pData)
 
 RwBool8 PS2SpriteQuadsAlternateWritePacket()
 {
-    const RwBool available = func_0034E968(0, 3);
+    const RwBool available = _rwDMAOpenVIFPkt(0, 3);
     if (available)
     {
         SpritePacketWord packet;
@@ -873,15 +873,15 @@ RwBool8 PS2SpriteQuadsAlternateWritePacket()
         packet.word[1] = 0;
         packet.word[2] = VifStCycl(4, 4);
         packet.word[3] = VifUnpack(VU_GIFTAG_ADDRESS, 1, VIF_UNPACK_V4_32);
-        *D_0066C270 = packet.qword;
-        D_0066C270++;
+        *_rwDMAPktPtr = packet.qword;
+        _rwDMAPktPtr++;
 
         packet.dword[1] = GIF_ST_RGBAQ_XYZF2 | (GIF_ST_XYZF2 << 12) | (GIF_ST_XYZF2 << 20) |
                           ((RwUInt64)GS_XYZF2 << 28) | ((RwUInt64)GIF_ST_XYZF2 << 32) |
                           ((RwUInt64)GIF_ST_XYZF2 << 40);
         packet.dword[0] = GifPackedTag(SPRITE_PRIM, 12);
-        *D_0066C270 = packet.qword;
-        D_0066C270++;
+        *_rwDMAPktPtr = packet.qword;
+        _rwDMAPktPtr++;
     }
     return available;
 }
@@ -904,7 +904,7 @@ RwBool PS2SpriteQuadsAlternateBridgeCallBack(RxPS2AllPipeData *pData)
 
 RwBool8 PS2SpriteQuadsWritePacket()
 {
-    const RwBool available = func_0034E968(0, 3);
+    const RwBool available = _rwDMAOpenVIFPkt(0, 3);
     if (available)
     {
         SpritePacketWord packet;
@@ -913,8 +913,8 @@ RwBool8 PS2SpriteQuadsWritePacket()
         packet.word[2] = VifStCycl(4, 4);
         packet.word[3] = VifUnpack(VU_GIFTAG_ADDRESS, 1, VIF_UNPACK_V4_32);
         RwUInt32 prim = SPRITE_PRIM;
-        *D_0066C270 = packet.qword;
-        D_0066C270++;
+        *_rwDMAPktPtr = packet.qword;
+        _rwDMAPktPtr++;
 
         if (gbPS2SpriteQuadsFog)
             prim |= 1 << PRIM_FOG_SHIFT;
@@ -923,8 +923,8 @@ RwBool8 PS2SpriteQuadsWritePacket()
                           ((RwUInt64)GS_XYZF2 << 28) | ((RwUInt64)GIF_ST_XYZF2 << 32) |
                           ((RwUInt64)GIF_ST_XYZF2 << 40);
         packet.dword[0] = (primitiveField | ((RwUInt64)12 << 28) | ((RwUInt64)1 << 14)) << 32;
-        *D_0066C270 = packet.qword;
-        D_0066C270++;
+        *_rwDMAPktPtr = packet.qword;
+        _rwDMAPktPtr++;
     }
     return available;
 }

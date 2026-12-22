@@ -63,14 +63,14 @@ static inline RwInt16 BuildingFixedPosition(RwReal value)
     return fixed;
 }
 
-extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
-extern "C" void func_0034FA68(PS2AllResEntryHeader *header);
+extern "C" RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwInt32 count);
+extern "C" void _rwDMAAddPURef(PS2AllResEntryHeader *header);
 extern "C" void skyTexCachePrefetchRaster(RwRaster *raster);
 extern "C" RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
 extern "C" void _rpMeshPS2AllTex1FilterSetup(RwTextureFilterMode mode);
 extern "C" void _rpMeshPS2AllMatColourUpload(const RwRGBA *colour, RwReal scale);
 extern "C" void _rpMeshPS2AllSurfacePropertiesUpload(const RwSurfaceProperties *surfProps, RwReal extra);
-extern RwUInt128 *D_0066C270;
+extern RwUInt128 *_rwDMAPktPtr;
 extern RwRaster *skyTextureRaster;
 extern RwBool skyVertexAlpha;
 extern RwInt32 skyCullMode;
@@ -86,7 +86,7 @@ extern RwUInt128 skyClipVect2;
 extern RwUInt128 skyCClipVect1;
 extern RwUInt128 skyCClipVect2;
 
-#define ADD_TO_PKT(q) (*D_0066C270 = (q), D_0066C270++)
+#define ADD_TO_PKT(q) (*_rwDMAPktPtr = (q), _rwDMAPktPtr++)
 
 // the texture's uploads
 static inline void BuildingBridgeTexture(RxPS2AllPipeData *pData)
@@ -296,6 +296,6 @@ static inline RwBool BuildingBridgeEnd(RxPS2AllPipeData *pData)
     EI();
     pHeader->clrCnt++;
     if (pHeader->clrCnt == 1)
-        func_0034FA68(pHeader);
+        _rwDMAAddPURef(pHeader);
     return TRUE;
 }

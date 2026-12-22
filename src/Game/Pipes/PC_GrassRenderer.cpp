@@ -101,8 +101,8 @@ RwBool CGrassRenderer::DrawTriPlants(PPTriPlant *triPlants, RwInt32 numTriPlants
     return FALSE;
 }
 
-extern RwUInt128 *D_0066C270;
-extern "C" RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
+extern RwUInt128 *_rwDMAPktPtr;
+extern "C" RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwInt32 count);
 
 union PS2GrassDmaPacket
 {
@@ -114,11 +114,11 @@ union PS2GrassDmaPacket
 
 RwBool8 CGrassRenderer::WriteSetupPacket(const PS2GrassMesh *pMesh)
 {
-    const RwBool available = func_0034E968(0, 6);
+    const RwBool available = _rwDMAOpenVIFPkt(0, 6);
     if (available)
     {
         PS2GrassDmaPacket packet;
-        RwUInt128 *pDma = D_0066C270;
+        RwUInt128 *pDma = _rwDMAPktPtr;
         const RwUInt32 dmaTagCnt = 1u << 28;
         const RwUInt32 dmaTagRef = 3u << 28;
         const RwUInt32 vifStCycl4 = (1u << 24) | (4u << 8) | 4;
@@ -168,7 +168,7 @@ RwBool8 CGrassRenderer::WriteSetupPacket(const PS2GrassMesh *pMesh)
         packet.word[2] = vifStCycl4;
         packet.word[3] = vifUnpackV4_16 | (192u << 16) | vuMeshAddress;
         *pDma++ = packet.qword;
-        D_0066C270 = pDma;
+        _rwDMAPktPtr = pDma;
     }
     return available;
 }
@@ -265,7 +265,7 @@ extern "C" RwBool GrassBridgeCallBack(RxPS2AllPipeData *pData)
     {
         RwUInt32 numInitialQW = 15;
         RwUInt32 numExtraQW = 1;
-        func_0034E968(0, numInitialQW + 2 + numExtraQW);
+        _rwDMAOpenVIFPkt(0, numInitialQW + 2 + numExtraQW);
         if (numInitialQW)
         {
             RwUInt128 ltmp;

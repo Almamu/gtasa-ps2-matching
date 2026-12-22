@@ -1594,8 +1594,8 @@ void SkyIm3DPS2AllFrustumTest(PS2Im3DStash *stash, SkyFrustumTestResult *inFrust
 }
 
 /* Im3D's instance data lives only as long as the DMA packet it is built in. */
-extern RwBool func_0034E968(RwUInt32 flags, RwInt32 count);
-extern RwResEntry *func_0034EF80(RwUInt32 size, RwUInt32 flags);
+extern RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwInt32 count);
+extern RwResEntry *_rwDMAAllocPktData(RwUInt32 size, RwUInt32 flags);
 
 /* The resource entry callback of the Im3D material pipelines and of the game's own ones that rebuild their meshes
  * every frame (AtomicMaterialPipelines_overlay.cpp). */
@@ -1606,8 +1606,8 @@ RwResEntry *func_00394E38(RxPS2AllPipeData *ps2AllPipeData, RwResEntry **repEntr
 
     do
     {
-        func_0034E968(0, 0x80);
-        resEntry = func_0034EF80(size + sizeof(RwResEntry), 0);
+        _rwDMAOpenVIFPkt(0, 0x80);
+        resEntry = _rwDMAAllocPktData(size + sizeof(RwResEntry), 0);
         *repEntry = resEntry;
         resEntry->owner = ps2AllPipeData->sourceObject;
         resEntry->size = size;
@@ -1625,8 +1625,8 @@ RwResEntry *func_00394E38(RxPS2AllPipeData *ps2AllPipeData, RwResEntry **repEntr
     {                                                                                              \
         RwResEntry *_resEntry;                                                                     \
                                                                                                    \
-        func_0034E968(0, 0x80);                                                                    \
-        _resEntry = func_0034EF80((_size) + sizeof(RwResEntry), 0);                                \
+        _rwDMAOpenVIFPkt(0, 0x80);                                                                    \
+        _resEntry = _rwDMAAllocPktData((_size) + sizeof(RwResEntry), 0);                                \
         _resEntry->owner = (_p2apd)->sourceObject;                                                 \
         _resEntry->destroyNotify = (_destroyNotify);                                               \
         *(_repEntry) = _resEntry;                                                                  \
@@ -1726,7 +1726,7 @@ RwBool SkyIm3DObjectSetupCallBack(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **t
 
 /* The bridge's DMA packet: RenderWare's MAKE128 and ADD_TO_PKT (the write position at 0x0066C270). */
 #define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
-#define ADD_TO_PKT(_q) MACRO_START { *D_0066C270++ = (_q); } MACRO_STOP
+#define ADD_TO_PKT(_q) MACRO_START { *_rwDMAPktPtr++ = (_q); } MACRO_STOP
 
 /* The material colour and surface properties uploads (the bridges' own functions at 0x0038E648 and 0x0038E6C0): each
  * scales four floats and packs them into a quadword, red or ambient in its lowest word, through the EE's mfc1, pexew
@@ -1771,7 +1771,7 @@ RwBool SkyIm3DObjectSetupCallBack(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **t
     }                                                                                                                  \
     MACRO_STOP
 
-extern RwUInt128 *D_0066C270;
+extern RwUInt128 *_rwDMAPktPtr;
 extern RwBool skyAlphaTex;
 extern RwBool skyVertexAlpha;
 extern u_long skyPrim_State;
@@ -1786,7 +1786,7 @@ extern RwInt32 skyCullMode;
 extern RwUInt32 skyUserSwitch1;
 extern RwUInt32 skyUserSwitch2;
 extern void *skyUploadedCode;
-extern void func_0034FA68(void *ref);
+extern void _rwDMAAddPURef(void *ref);
 
 /* The Im3D material pipelines' bridge callback: uploads the material and its state, then the instance data. Name
  * invented. Each block is one of RenderWare's bridge statement macros (RpMeshPS2AllStartVIFUploadMacro and on, as
@@ -1800,7 +1800,7 @@ RwBool func_00394530(RxPS2AllPipeData *ps2AllPipeData)
         RwUInt32 numInitialQW = 10;
         RwUInt32 numExtraQW = 1;
 
-        func_0034E968(0, numInitialQW + 2 + numExtraQW);
+        _rwDMAOpenVIFPkt(0, numInitialQW + 2 + numExtraQW);
         {
             RwUInt128 ltmp;
             u_long tmp = (1 << 28) | (u_long)numInitialQW;
@@ -1952,7 +1952,7 @@ RwBool func_00394530(RxPS2AllPipeData *ps2AllPipeData)
 
         header->clrCnt++;
         if (header->clrCnt == 1)
-            func_0034FA68(header);
+            _rwDMAAddPURef(header);
     }
     MACRO_STOP;
 

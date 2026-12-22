@@ -51,14 +51,14 @@ gGallerySpritePacket = 0x0086A240;
 m_pDmaPkt__12CPostEffects = 0x0066C868;
 
 // badma.c's variables that nothing refers to: four .sdata words after rwDMAOwnGIF (the first 1) and three .sbss
-// words, after D_0066C280 and the $gp the handlers switch to (D_0066C2FC)
-D_006679E8 = 0x006679E8;
-D_006679EC = 0x006679EC;
-D_006679F0 = 0x006679F0;
-D_006679F4 = 0x006679F4;
-D_0066C284 = 0x0066C284;
-D_0066C288 = 0x0066C288;
-D_0066C300 = 0x0066C300;
+// words, after rwDMAFlipFrame and the $gp the handlers switch to (rwDMADriverGP)
+rwDMAUnusedData0 = 0x006679E8;
+rwDMAUnusedData1 = 0x006679EC;
+rwDMAUnusedData2 = 0x006679F0;
+rwDMAUnusedData3 = 0x006679F4;
+rwDMAUnusedBss0 = 0x0066C284;
+rwDMAUnusedBss1 = 0x0066C288;
+rwDMAUnusedBss2 = 0x0066C300;
 
 // basky.c's, skyinst.c's and texturecache.cpp's .sdata words that nothing refers to, after skyFrameBufferWidth, skyMaxTrisPerBatch
 // and gTextureCacheUploadFlags
