@@ -1038,12 +1038,12 @@ typedef union
 // (the game's 0x64($sp) and 0x60($sp), 0x00367B44 and 0x00367B9C); with ext->mipPixels[level] in all of them the
 // slot's reduced address takes $fp, which the game gives the raster, and the raster is spilled. The other two uploads
 // and the NULL store keep ext->mipPixels[level] (through *mip as well, their call tails cross-jump into one).
-// TODO(#1121): draft (558 instructions to the original's 580, the same flow; the prebuilt chain's copies are
+// TODO(#1121): draft (568 instructions to the original's 580, the same flow; the prebuilt chain's copies are
 // ADD_TO_LOCAL_PKT statements, 0x00367668). Left: the game reaches the other two uploads' and the NULL store's chain
 // as ext + 0x3C made in the loop ($s5, 0x00367B50) plus level * 4 kept on the stack (0x5C($sp)), its frame 0x110 to
-// our 0x100; a mipPixels local for those gives that shape but spills the raster again. The three unswizzled
-// func_00367258 calls share one call in the game (0x00367D0C), two here; the prebuilt chain's loop schedule (the game
-// keeps its pointer increments and the unrolled loop's counter after the copies, 0x003676B8).
+// our 0x100; a mipPixels local for those gives that shape but spills the raster again. The unaligned block's
+// stand-in (TODO(#1502)); the prebuilt chain's loop schedule (the game keeps its pointer increments and the unrolled
+// loop's counter after the copies, 0x003676B8).
 extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
@@ -1238,14 +1238,14 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
             {
                 // An unaligned level isn't uploaded: the game still tests for a swizzled PSMT8 level (0x00367D1C).
                 // TODO(#1502): the game keeps the flags test's branch and the PSM's computation, with 0x13 loaded
-                // into $a0, but not the compare's branch: a body that only went dead in flow (after cse2's jump
-                // pass), the branch then deleted by jump2 without its computation. Not reproduced: the empty if
-                // below only marks the place, cse2's jump pass removes all of it (the function compiles the same
-                // without it); dead assignments here (width >>= 1; basePointer >>= 1;) keep the flags test only
-                // (jump2's delete_computation takes the PSM too) and one alone is if-converted away.
+                // into $a0, but not the compare's branch: the body must still hold something at flow2 and sched2 and
+                // be gone by jump2, which then deletes the branch alone (delete_computation after reload and sched2),
+                // e.g. a move that only becomes a no-op after allocation. Not found: a body that dies in flow1 goes
+                // with its PSM before sched2, an empty one in cse2's jump pass. This stand-in (the mode it already
+                // holds, if-converted to a movn and a store) keeps the block, so the three func_00367258 calls end in
+                // jumps and cross-jump into the game's one call (0x00367D0C)
                 if ((ext->flags & 2) && ((ext->lsb >> 20) & 0x3F) == SCE_GS_PSMT8)
-                {
-                }
+                    pixelStorageMode = SCE_GS_PSMT8;
             }
 
             pixels += stride * height;
