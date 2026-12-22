@@ -2097,12 +2097,13 @@ extern void func_00366E28(RwRaster *raster);
  * as words masked to their count, as func_00355118's: the int reads may alias the level count's store, so they follow
  * it (0x00354C98), where halfword reads would move ahead.
  * The camera texture's and Z buffer's size checks put the raster's pages on the left (the game shifts and multiplies
- * them first, 0x0035370C).
- * TODO(#1121): draft, the same flow (1744 instructions, as the game's; 941 in place). Left: register allocation (the
- * mip loop's height and row size in $a3/$a2, the level in $t6, the tag pointer in $t7), the PSMT8 palette position's
- * schedule (0x003540A0), the packet loop keeping a second tag pointer in $t3 and 0xFFFEFFFE hoisted instead of the
- * PSMT8/PSMT4 numbers, the palette header's stores (gifTag3's second, 0x00354BF4) and the camera case's video mode
- * copy in $a1 (0x00355038). */
+ * them first, 0x0035370C). The camera case reads the video mode through the global each time, the raster's sizes on
+ * the left: gcse keeps the first load in $v0 for the width test and copies it to $a1 for the rest (0x00355034), and the
+ * height test loads the raster's height first (0x00355038).
+ * TODO(#1121): draft, the same flow (1745 instructions to the game's 1743, 404 lines differing). Left: register
+ * allocation (the mip loop's height and row size in $a3/$a2, the level in $t6, the tag pointer in $t7), the PSMT8
+ * palette position's schedule (0x003540A0), the packet loop keeping a second tag pointer in $t3 and 0xFFFEFFFE hoisted
+ * instead of the PSMT8/PSMT4 numbers and the palette header's stores (gifTag3's second, 0x00354BF4). */
 RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
@@ -2739,15 +2740,14 @@ RwBool _rwSkyRasterCreate(void *out, void *rasterIn, RwInt32 flags)
             break;
         case rwRASTERTYPECAMERA:
         {
-            const RwVideoMode *videoMode = D_006679F8;
             RwInt32 stride;
 
-            if ((videoMode->width < raster->width || videoMode->height < raster->height) && !D_00667A04)
+            if ((raster->width > D_006679F8->width || raster->height > D_006679F8->height) && !D_00667A04)
             {
                 SKYRWERROR(E_RW_INVRASTERSIZE);
                 return FALSE;
             }
-            stride = ((videoMode->depth + 7) >> 3) * ((videoMode->width + 63) >> 6) << 6;
+            stride = ((D_006679F8->depth + 7) >> 3) * ((D_006679F8->width + 63) >> 6) << 6;
             raster->cFlags = rwRASTERDONTALLOCATE;
             raster->cpPixels = NULL;
             raster->originalPixels = NULL;
