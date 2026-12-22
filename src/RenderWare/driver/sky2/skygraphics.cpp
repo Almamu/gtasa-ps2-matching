@@ -352,13 +352,14 @@ extern u_long skyClamp_1;
  * then the level (both the game's $s2, 0x0035A468 and 0x0035A590): a variable of its own for the sprites is coloured
  * before base, swapping their saved registers (0x0035A464). The block's number in its page is x's before x is its
  * column (the game's $t2 for both, 0x0035A89C; a variable of its own took $a0, preferred by the or's operands). The
- * texture flush's zero is a pcpyld operand of its own, not tmp (daddu $v0, $zero, $zero, 0x0035AA6C).
- * Not matched yet (#1487): draft (454 instructions to the game's 452, 36 lines differ); the jump tables (0x0064EEB0,
- * 0x0064EED0) are the two switches'. Left, all global allocation: the sprite loop's level count (the game's $t3, ours
- * $a1, with the settings' byte in $a1 there, 0x0035A454); the strip counter (refs 15, priority 6716) colours after
- * y + height / 2 (8 refs, 8275), swapping $t3 and $t4 (0x0035A924; one more ref on the strip would do); and the
- * hoisted i + 1 (1000) after the UV's 16 << 16 (1132, doubled length), which takes $s2 and leaves the counter's
- * copy at the loop's end (0x0035AA78; refs 5 on the constant would do). */
+ * texture flush's zero is a pcpyld operand of its own, not tmp (daddu $v0, $zero, $zero, 0x0035AA6C), and the strip
+ * loop's sprite is written out without SKYADDREGISTER: outside a do-while its UV's 16 << 16 has 5 refs, not 6, so
+ * the hoisted i + 1 is coloured first and shares the counter's $s2 (addiu $s2, $s2, 1, 0x0035A970; the macro's left
+ * the constant in $s2 and the counter's copy at the loop's end, 36 lines, this 31).
+ * Not matched yet (#1487): draft (452 instructions, 31 lines differ); the jump tables (0x0064EEB0, 0x0064EED0) are
+ * the two switches'. Left, all global allocation: the sprite loop's level count (the game's $t3, ours $a1, with the
+ * settings' byte in $a1 there, 0x0035A454); and the strip counter (refs 14, priority 6268) colours after
+ * y + height / 2 (8 refs, 8275), swapping $t3 and $t4 (0x0035A924; two refs more on the strip would do). */
 extern "C" void func_0035A420(RwRaster *raster)
 {
     SkyFrameBufferRasterState *ext = RWPLUGINOFFSET(SkyFrameBufferRasterState, raster, skyRasterExt);
@@ -535,13 +536,23 @@ extern "C" void func_0035A420(RwRaster *raster)
 
             for (strip = 0; strip < width; strip += 64)
             {
-                SKYADDREGISTER(SCE_GS_UV, (RwUInt32)(((strip + 1) << 4) | (16 << 16)));
-                SKYADDREGISTER(SCE_GS_XYZ2, (RwUInt32)(((x + (strip >> 1)) << 4) | (y << 20)));
-                SKYADDREGISTER(SCE_GS_UV,
-                               (RwUInt32)((((strip + (width <= 64 ? width : 64)) << 4) + 16) | ((height + 1) << 20)));
-                SKYADDREGISTER(SCE_GS_XYZ2, (RwUInt32)(((x + (strip >> 1) + ((width >> 1) < 64 ? (width >> 1) : 32))
-                                                        << 4) |
-                                                       ((y + (height >> 1)) << 20)));
+                tmp = (RwUInt32)(((strip + 1) << 4) | (16 << 16));
+                tmp1 = SCE_GS_UV;
+                MAKE128(ltmp, tmp1, tmp);
+                ADD_TO_PKT(ltmp);
+                tmp = (RwUInt32)(((x + (strip >> 1)) << 4) | (y << 20));
+                tmp1 = SCE_GS_XYZ2;
+                MAKE128(ltmp, tmp1, tmp);
+                ADD_TO_PKT(ltmp);
+                tmp = (RwUInt32)((((strip + (width <= 64 ? width : 64)) << 4) + 16) | ((height + 1) << 20));
+                tmp1 = SCE_GS_UV;
+                MAKE128(ltmp, tmp1, tmp);
+                ADD_TO_PKT(ltmp);
+                tmp = (RwUInt32)(((x + (strip >> 1) + ((width >> 1) < 64 ? (width >> 1) : 32)) << 4) |
+                                 ((y + (height >> 1)) << 20));
+                tmp1 = SCE_GS_XYZ2;
+                MAKE128(ltmp, tmp1, tmp);
+                ADD_TO_PKT(ltmp);
             }
 
             tmp1 = SCE_GS_TEXFLUSH;
