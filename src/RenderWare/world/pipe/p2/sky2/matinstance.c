@@ -883,7 +883,13 @@ RwUInt32 func_0038EED8(RxPS2AllPipeData *ps2AllPipeData, RwUInt32 numVerts, SkyF
  * round (0x0038F6A0, and the reload's registers after it); and the zero quadword (25 refs over 409 insns) and the
  * cluster loop's dataoffset pointer (14 over 86), which swap $t8 and $t9: the game emits the pointer's
  * initialisation after the j * 24 offset's (0x0038F6B0), loop.c reducing the j * 24 giv first, as if it were found
- * after the dataoffset loads. */
+ * after the dataoffset loads. That order is the one loop.c's first pass gives when it already hoists the 24 and the
+ * header + 152 and + 156 addends (insns 325, 329, 345): -fmove-all-movables gives the game's $t8/$t9 (31 to 24 lines,
+ * the bound's tie left). Here they're "not desirable": move_movables' threshold starts at 128 and drops 3 a move, and
+ * after the clinfo base and the four switch constants it is 113 against the loop's 115 insns; 345 moves only with 7
+ * insns fewer, 3 moves fewer or a matching movable (savings 2, as the PRE copy of the clinfo base gives 210). Fewer
+ * insns at that stage or another occurrence of the fieldRec address that gcse turns into a PRE copy is the lead;
+ * hoisting only the 24 (113 insns: a bound variable, or no stride - 1) splits the two offset pointers. */
 RwBool func_0038F518(RxPS2AllPipeData *ps2AllPipeData)
 {
     SkyMaterialNodeData *matPvtData = (SkyMaterialNodeData *)ps2AllPipeData->matPvtData;

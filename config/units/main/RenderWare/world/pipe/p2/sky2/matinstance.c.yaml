@@ -1,6 +1,6 @@
 src: src/RenderWare/world/pipe/p2/sky2/matinstance.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -funroll-loops -fstrict-aliasing -freduce-all-givs
+flags: -O3 -funroll-loops -fstrict-aliasing -freduce-all-givs -fmove-all-movables
 matched:
 - func_0038DEB8
 - func_0038E018
