@@ -31,6 +31,7 @@ matched:
 - func_00366E28
 - func_00367020
 - func_00367258
+- func_003675B8
 - func_00367EC8
 - func_00368618
 - func_003689C8
@@ -40,3 +41,5 @@ matched:
 - skyTexCacheCloseCache
 - skyTexCacheEndFrame
 - skyTexCacheOpenCache
+constants:
+  func_003675B8+0x3e0: 0x0064F510

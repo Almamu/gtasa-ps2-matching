@@ -1035,6 +1035,32 @@ typedef union
     MACRO_STOP
 #define CLOSE_LOCAL_PKT(_pkt) MACRO_START { D_0066C274 = (_pkt); } MACRO_STOP
 
+// The local packet opened with a prebuilt chain's numTransfers transfers of four quadwords from src, each one's image
+// address (the third quadword's low half) relocated by offset (name invented; i, tmp, tmp1 and ltmp are the caller's):
+// a statement macro, so the packet pointer's load waits for the offset's shifts (0x00367654), and the loop one level
+// deeper weights its exit test's refs over the copy's source pointer's (the game's $a2 and $a3, 0x00367674-0x00367764)
+#define OPEN_LOCAL_PKT_CHAIN(_pkt, _src, _num, _offset)                                                                \
+    MACRO_START                                                                                                        \
+    {                                                                                                                  \
+        (_pkt) = D_0066C274;                                                                                           \
+        for (i = 0; i < (_num); i++)                                                                                   \
+        {                                                                                                              \
+            ADD_TO_LOCAL_PKT(_pkt, *(_src));                                                                           \
+            (_src)++;                                                                                                  \
+            ADD_TO_LOCAL_PKT(_pkt, *(_src));                                                                           \
+            (_src)++;                                                                                                  \
+            tmp = ((QWdata *)(_src))->ul64[0];                                                                         \
+            tmp1 = ((QWdata *)(_src))->ul64[1];                                                                        \
+            tmp += (_offset);                                                                                          \
+            MAKE128(ltmp, tmp1, tmp);                                                                                  \
+            ADD_TO_LOCAL_PKT(_pkt, ltmp);                                                                              \
+            (_src)++;                                                                                                  \
+            ADD_TO_LOCAL_PKT(_pkt, *(_src));                                                                           \
+            (_src)++;                                                                                                  \
+        }                                                                                                              \
+    }                                                                                                                  \
+    MACRO_STOP
+
 // Uploads a raster to the GS memory at address: through the DMA chain the raster brings (a native texture's), or level
 // by level through upload chains (kept with the raster when its pixels are, func_00366BB0) or copied row by row
 // (name invented). The copy loops are unrolled (-funroll-loops, 0x00367668); the palette's copies load their
@@ -1052,19 +1078,11 @@ typedef union
 // pointer's reduced address (global-alloc priorities 1865 to 1928 without the unaligned block's raster->depth read,
 // TODO(#1502)). The palette upload's CLUT mode and pointer come before the palette's size (with them reload's registers
 // rotate through the game's $t0 in the level loop and the palette block, 0x00367B44-0x00367DBC).
-// TODO(#1121): draft (580 instructions, the same flow; the prebuilt chain's copies are ADD_TO_LOCAL_PKT statements,
-// 0x00367668). Left: the unaligned block's stand-in (TODO(#1502)); the prebuilt chain's copy loop has its source
-// pointer and loop test in each other's registers ($a3/$a2, 0x00367674-0x00367764): the loop test's pseudo (shared by
-// cse with the chain's address and the loop entry test) needs one more mention in the unrolled loop to outrank the
-// source pointer (30000 to 50000; with 2 more refs it takes $a2 first, the pointer $a3), and indexed copies stepping
-// src by four, a count-down loop or `i != numTransfers` only lose more. func_0034F1E8 returns its RwBool: the call's
-// unused $v0 keeps the mask out of $v0 (0x00367640), but the game reloads the address ahead of the mask's lui and loads
-// the packet pointer after the offset's shifts (0x0036763C-0x00367654). Here sched2 finds the lui and the address
-// reload both ready after the call and takes the lui on priority; the game's order wants the mask to be a reload of its
-// own, emitted after the address's, which the source doesn't give: 0xFFFFFFC0 is the function's only such mask (no
-// shared constant to spill with a REG_EQUIV, like the level loop's 0x13), a mask variable at the function's or the
-// branch's top takes a saved register, a 64-bit and is reassociated by combine past the shift, and the offset split
-// over statements, built at its declaration, shifted by 26 or made in the loop changes nothing or moves it.
+// The prebuilt chain is copied by a statement macro (OPEN_LOCAL_PKT_CHAIN): its loop note on the packet pointer's
+// load keeps that load after the offset's shifts and gives the address's reload one more dependent than the mask's
+// lui, which sched2 then issues after it (0x0036763C-0x00367654); and the copy loop one loop level deeper gives its
+// exit test's pseudo the refs to take $a2 ahead of the source pointer ($a3, 0x00367674-0x00367764).
+// func_0034F1E8 returns its RwBool: the call's unused $v0 keeps the mask out of $v0 (0x00367640).
 extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
@@ -1088,23 +1106,7 @@ extern "C" void func_003675B8(RwRaster *raster, RwUInt32 address, RwUInt32 flags
 
         // the chain's addresses are relative to the raster's base pointer
         offset = (u_long)(address & ~0x3F) << 32 >> 6;
-        pkt = D_0066C274;
-        for (i = 0; i < numTransfers; i++)
-        {
-            ADD_TO_LOCAL_PKT(pkt, *src);
-
-            src++;
-            ADD_TO_LOCAL_PKT(pkt, *src);
-            src++;
-            tmp = ((QWdata *)src)->ul64[0];
-            tmp1 = ((QWdata *)src)->ul64[1];
-            tmp += offset;
-            MAKE128(ltmp, tmp1, tmp);
-            ADD_TO_LOCAL_PKT(pkt, ltmp);
-            src++;
-            ADD_TO_LOCAL_PKT(pkt, *src);
-            src++;
-        }
+        OPEN_LOCAL_PKT_CHAIN(pkt, src, numTransfers, offset);
 
         if (raster->cFlags & 0x40)
         {
