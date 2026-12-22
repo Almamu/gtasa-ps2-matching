@@ -616,18 +616,15 @@ void CCarCtrl::GenerateRandomCars()
 // zone switch's case order its compares (18, 19, 17 at 1c1198). An operand audit (2026-12-21: register-blind, the
 // immediates, stack offsets and symbols compared) took it from 490 to 6 differing instructions: the PS2's removal range
 // and distances (180, 100.0f, 82.5f), the convoy arm's flag, the IsRegionLoaded and bound box reads, the matrix members,
-// the Dir/DirF chain and the operand orders noted below. Still to find: the `& 1` switches' true (set ahead of the
-// switch here, which puts its 1 in the dispatch as the PS2's; the PS2 then copies it from a0 in case 0, 1c0b28: a
-// `bool = true` is `addiu t, 1; zext b, t` (tools/mwcc-cse.py, 2026-12-22), so the PS2's case 0 is the local CSE
-// reusing a zext of 1 worked out in the dispatch into another value, where `true` written in case 0 reuses the compare's
-// int 1 instead and gives `andi s0, v0, 0xFF`; `% 2`, `(uint8)`, `(bool)`, `?:` and true both before and in case 0
-// don't give it. A dead `bool b = true;` in the dispatch with `bRequiredInside = true;` in case 0 does (2026-12-22,
-// the IR optimiser keeps the dead store and the CSE's copy brings it back to life), so the PS2's dispatch stores a
-// true nothing reads; true before the switch is bRequiredInside's own live value instead (the default path reads it),
-// and the IR optimiser drops case 0's then) and
+// the Dir/DirF chain and the operand orders noted below. The `& 1` switches set bRequiredInside in case 0, as Android's
+// do, after a `bClearAreaTest = true;` (2026-12-22): Android declares bClearAreaTest next to bRequiredInside and never
+// uses it, and the PS2's dispatch holds that store's 1 (0x1C0B28), which the local CSE then copies into case 0's true
+// (a `bool = true` is `addiu t, 1; zext b, t`, tools/mwcc-cse.py); true written only in case 0 reuses the compare's int
+// 1 instead (`andi s0, v0, 0xFF`), and true before the switch is bRequiredInside's own value. Still to find (2
+// instructions):
 // MinDistAwayFromNode's constants' registers (the PS2 makes its 1.0f before its 0.5f: $f2 and $f1, 1c1868; the 0.5f's
 // is numbered first and both are first-sweep values, so pop in number order; `1.0f + ... * 0.5f` and `0.5f * (...)`
-// give the same code, `/ 2.0f` a div.s). (The nops
+// give the same code, `/ 2.0f` a div.s, NodesDist worked out first 621 differences). (The nops
 // around the speed's div.s, 1c09b4 and 1c09d0, are this code's too: objdump -d prints runs of zero words as `...`; -z
 // shows them.)
 #pragma push
@@ -658,7 +655,9 @@ void CCarCtrl::GenerateOneRandomCar()
     float RequiredDistance = CAR_GEN_OFFSCREEN_DIST, RequiredDotProduct, Dist;
     CVehicle *pPlayerVehicle;
     Int32 FractionMadDrivers;
-    bool bRequiredInside;
+    // TODO(#1576): Android's unused bClearAreaTest; where the PS2 assigns it (ahead of the `& 1` switches) is inferred
+    // from the dispatch's 1 (0x1C0B28), not a known original form
+    bool bClearAreaTest, bRequiredInside;
     // RV (#3296): libGTASA's PlayerForGeneration is a function-local static (DIE order, 767), but PC keeps it as a
     // plain local (no .bss load or store), and `static` gives other bytes (sta, rvn, 2026-11-21)
     Int32 PlayerForGeneration;
@@ -779,11 +778,12 @@ void CCarCtrl::GenerateOneRandomCar()
             {
                 DirX = TheCamera.CamFrontXNorm;
                 DirY = TheCamera.CamFrontYNorm;
-                bRequiredInside = true;
+                bClearAreaTest = true;
                 switch (CTimer::m_FrameCounter & 1)
                 {
                 case 0:
                     RequiredDotProduct = CAR_GEN_WIDE_DOT;
+                    bRequiredInside = true;
                     break;
                 case 1:
                     RequiredDotProduct = CAR_GEN_WIDE_DOT;
@@ -796,11 +796,12 @@ void CCarCtrl::GenerateOneRandomCar()
         {
             DirX = TheCamera.CamFrontXNorm;
             DirY = TheCamera.CamFrontYNorm;
-            bRequiredInside = true;
+            bClearAreaTest = true;
             switch (CTimer::m_FrameCounter & 1)
             {
             case 0:
                 RequiredDotProduct = CAR_GEN_WIDE_DOT;
+                bRequiredInside = true;
                 break;
             case 1:
                 RequiredDotProduct = CAR_GEN_WIDE_DOT;
