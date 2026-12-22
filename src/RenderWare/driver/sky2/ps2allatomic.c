@@ -881,7 +881,23 @@ typedef struct SkyMaterialNodeData
  * or both zeros, 2/0; the second macro stepping the pointer first (`D_0066C270++; D_0066C270[-1] = q`, `+= 1` or a
  * comma form), 6/6; `RwUInt128 *_p = D_0066C270++; *_p = q` for the second, 41/17; the second zero plain, 25 (tmp1
  * moves to $a1); both plain, 54/28; the first plain and the second a macro, 2/0; tmp1 set before or between the
- * zeros, 25/23. */
+ * zeros, 25/23.
+ * Nor do the asm operands. The only general reload that leaves no trace is an asm output nothing reads afterwards
+ * (as _t1's earlyclobber clash with an input goes to $f7 here), but SkyUploadMatColour's and
+ * SkyUploadSurfaceProperties' general outputs (_colour, _rg; _props, _as) have only "f" inputs to clash with.
+ * Measured (this function / func_0038E1F8; func_0038E648, func_0038E6C0 and func_0038E5F0 stay matched): _rg or _as
+ * as "=r", every output without '&', _rg as u_long or RwReal, _as as RwReal, 2/0 with no new spill register; the
+ * scratches as "=f", 6/0 ($f7 goes); the filter bits' "+r" as "=r" with a "0" input, 2/0. DI: eekernel.h's C loop
+ * ("mfc0 %0, $12" : "=r"(stat), while (stat & 0x10000)) gives the game's loop and nops with Status in $v0 and the
+ * hoisted mask in $v1, 23/0 (also with the mask in a local, one asm, a for (;;) with break, stat &= mask); the SDK
+ * libpfont sample's _DIntr asm (`0: di; sync.p; mfc0 %0, $12; and %0, %0, %1; bne $0, %0, 0b`, which ee-as
+ * assembles to the game's instructions) with "=&r"(stat) : "r"(mask), .p2align 3 or not, a const or plain mask or the
+ * literal, and badma.c's "=&r" form, 5/0: Status in $a0. That form could still be the original: local-alloc only uses
+ * '&' to refuse a tie and global's conflicts drop dying inputs first, so with the mask a global pseudo that dies at
+ * the asm, Status would take $v0 with it and reload would move Status to $v1 (no copy printed, the output being
+ * unused), adding $v1 to the spill set. But the mask's set is in the asm's block (0x00392D84), so it is a local
+ * quantity, and Status's fake lifetime then skips $v0 (the mask) and $v1 (the refCnt load after it); a C loop around
+ * the asm keeps the mask live across it, and _DIntr's own pre-test (which makes the mask global) isn't in the game. */
 RwBool func_00392750(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpMeshPS2AllAsyncTextureUploadMacro(ps2AllPipeData);
