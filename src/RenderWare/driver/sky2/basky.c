@@ -4032,9 +4032,12 @@ u_long128 D_0082A180[20];
  * $t4 across the three __floatdisf calls, saved around them in caller-save's slot (sq/lq at 0x60, the GPRs' save
  * mode being TImode, so the frame is 0x130), which global.c's CALLER_SAVE_PROFITABLE only allows above 4 refs per
  * call crossed (13 loop-weighted refs; one statement gives 10 and a call-saved register).
- * Not matched yet (#1487): draft, the same flow (450 instructions to the game's 456, opcodes 360 in sequence). Left:
- * the register allocation (buffers in $s2, the game's saved registers in another order) and one test's sense (the
- * game's beqz at 0x003586B0). */
+ * The first ST pair's s is taken as bits before t's conversion (the game's mfc1 into $s0 ahead of the second
+ * __floatdisf, 0x003586A0): that short value crossing the call outranks buf in global allocation and takes $s0, so buf
+ * is in $s1 and buffers in $s2, as the game's (kept as a float, s crossed the call in $f20 and buf took $s0).
+ * Not matched yet (#1487): draft, the same flow (453 instructions to the game's 456). Left: the register allocation
+ * (gcc-regalloc --game: 20 of 34 global pseudos; field wants one more ref, the index copies and the buf if-chain's
+ * registers differ) and one test's sense (the game's beqz at 0x003586B0). */
 void func_003581E8(SkyDisplayBuffers *buffers)
 {
     RwInt32 i;
@@ -4057,6 +4060,7 @@ void func_003581E8(SkyDisplayBuffers *buffers)
         RwInt32 n = 0;
         RwInt32 field;
         RwReal s, t;
+        u_long sBits;
 
         if (i == 0)
         {
@@ -4164,8 +4168,9 @@ void func_003581E8(SkyDisplayBuffers *buffers)
 
         /* the sprite: texel coordinates in 1/16384ths, the corners in 1/16ths */
         s = (RwReal)(long)lxScale * (1.0f / 16384.0f);
+        sBits = *(RwUInt32 *)&s;
         t = (RwReal)(long)(field ? lyScaleField : lyScale) * (1.0f / 16384.0f);
-        tmp = (u_long)*(RwUInt32 *)&s | ((u_long)*(RwUInt32 *)&t << 32);
+        tmp = sBits | ((u_long)*(RwUInt32 *)&t << 32);
         tmp1 = SCE_GS_ST;
         MAKE128(ltmp, tmp1, tmp);
         buf[n++] = ltmp;
