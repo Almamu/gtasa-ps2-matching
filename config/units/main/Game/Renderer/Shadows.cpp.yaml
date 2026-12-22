@@ -17,6 +17,7 @@ matched:
 - RenderExtraPlayerShadows__8CShadowsFv
 - RenderIndicatorShadow__8CShadowsFUiUcP9RwTextureP7CVectorffffs
 - RenderStaticShadows__8CShadowsFv
+- RenderStoredShadows__8CShadowsFv
 - ShadowsStoredToBeRendered__8CShadows
 - StoreCarLightShadow__8CShadowsFP8CVehicleiP9RwTextureP7CVectorffffUcUcUcf
 - StoreCutsceneShadow__FP7CEntityffffff
@@ -76,6 +77,7 @@ constants:
   Init__8CShadowsFv+0xf8: 0x005F7868
   IntersectEntityRenderTriangleCB__FP7CVectorP7CVectorPv: 0x0011B020
   RenderStaticShadows__8CShadowsFv+0x118: 0x0064B820
+  RenderStoredShadows__8CShadowsFv+0x154: 0x0064B7F0
   ShadowIndexList: 0x00685600
   StoreShadowForVehicle__8CShadowsFP8CVehicle12VEH_SHD_TYPE+0x4b4: 0x0064B7D0
   StoreShadowToBeRendered__8CShadowsFUcP7CVectorffffsUcUcUc+0x24: 0x0064B7B0

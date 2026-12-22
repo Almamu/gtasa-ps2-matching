@@ -837,39 +837,9 @@ extern void AddPS2SpriteTriangleWithVertexColors(const RwV3d *positions, const R
 // every shadow is drawn and the list is always emptied.
 // It adds a pass that draws each shadow stored OnWater onto the water's waves, in 2 by 2 quads; the PS2 sends both
 // passes to its sprite buffer.
-// Near miss (2026-12-15): 1277 of 1375 instructions in place. The main pass and water corners 0 and 3 match, and so do
-// the triangle copies (each position copied next to its uv, as in CCoronas::RenderSunReflection). In corners 1 and 2
-// the shadow's member addresses are worked out in another order (SideX before SideY), which reorders those two
-// corners' loads; where nextX/nextY are declared, the locals' scope and the dot products' term order don't change it.
-// The cause is one interference edge per corner (2026-12-22): nextY's `addiu`, issued mid-block by the first schedule,
-// meets corner 1's &Coors.z, whose 27 neighbours keep it from simplifying in sweep 1. `tools/mwcc-regalloc.py
-// RenderStoredShadows --drop-edge 674,50` gives corner 1 the game's registers. In the first schedule nextY's `addiu`
-// (generated last but for the call's argument moves) issues at cycle 16, the first cycle with nothing earlier in the
-// list ready, and corner 1's second dot product reads &Coors.z until cycle 56: only a dependence could hold it back.
-// Passing `Y + 2` to the corner 2 call with nextY declared after it gives corner 1 exactly the game's code (125
-// differ), but the game copies nextY's $s0 into $a1 there (0x117060), so nextY is computed in corner 1's block
-// (2026-12-22). Corners 0 and 1 have the same neighbours but for nextY, which corner 2 has live throughout too.
-// Corner 2 needs one edge fewer as well: `--drop-edge 674,50 --drop-edge 741,50` gives both corners exactly the game's
-// registers (741 is corner 2's ShadowNum * 52, 25 neighbours where corner 1's has 24, so it waits for sweep 2; the
-// game's corner 2 has &Coors.z alone in $v0). Any long-lived value's edge does it, since those all take saved
-// registers, but all eight (s0-s7) are live in both blocks in the game too, so the game's graph differs in a
-// temporary: the only one of corner 2's that can miss its ShadowNum * 52 is the 0.5f's `lui` (issued at cycle 9, the
-// offset dies at 12). In corner 1 none can miss &Coors.z (cycles 6-56) without a dependence. Every same-text change
-// to the macro tried (U and V's statement order, positions first, the dots into locals, named differences, `+=`,
-// the products' order) moves corner 0 too (2026-12-22). Corner 1 alone with its vertexY converted first aligns as
-// 104 differ but has fewer instructions in place (1272); the four corners as a 2 by 2 loop isn't unrolled (2026-12-22).
-// Also ruled out: `nextY = Y + 2` inside the call's argument list, or declared after `Z = WaterZ` (both the same code,
-// 239); `Y + 2` in corner 2's call and macro with nextY declared before corner 3 (corner 1 as the game's but for
-// `addiu $a1, $s2, 2` in place of the copy, 1215 in place); nextX/nextY declared before any later corner, or written
-// out at each use (1050-1277 in place, 358 written out everywhere) (2026-12-22).
-// All 98 words that differ are in corners 1 and 2 (0x00116FB0-0x001172FF). With registers masked, the game's corner 1
-// is corner 0's 118 instructions in the same order, only the stack offsets differing, with nextY's `addiu` where
-// corner 0 has nextX's: the corners were written alike, as here. None of these change the declarations' effect (239
-// unless noted): nextX/nextY as int, RwInt32 or non-const (UInt32 447; int16 or short sign-extend, 1381
-// instructions); X and Y declared ahead of the loops in either order; Z, U and V declared at the loop's top, the
-// outer loop's, the water block's or the function's, or as `U, V, Z` or Z apart; nextX/nextY (or nextY alone)
-// declared at the water block's or the function's top and assigned where they are now (246-256); each corner in a
-// block of its own with its own Z, U and V (331); the corner as an inline function (624) (2026-12-22)
+// The water quad's corners go through one pair of coordinates, cornerX and cornerY, set again for each corner
+// (2026-12-22). With a constant nextX and nextY for the far corners, nextY is live through corners 1 and 2 in a
+// register of its own, and each of those corners' addresses has one neighbour more, which moves their registers.
 void CShadows::RenderStoredShadows()
 {
     CVector ShadowPos;
@@ -998,20 +968,23 @@ void CShadows::RenderStoredShadows()
                         RwTexCoords texCoords[4];
 
                         float Z, U, V;
+                        Int32 cornerX = X, cornerY = Y;
                         Z = WaterZ;
-                        CWaterLevel::AddWaveToResult(X, Y, &Z, BigWaves, SmallWaves);
-                        WATER_SHADOW_VERTEX(0, X, Y);
-                        const Int32 nextX = X + 2;
+                        CWaterLevel::AddWaveToResult(cornerX, cornerY, &Z, BigWaves, SmallWaves);
+                        WATER_SHADOW_VERTEX(0, cornerX, cornerY);
+                        cornerX = X + 2;
                         Z = WaterZ;
-                        CWaterLevel::AddWaveToResult(nextX, Y, &Z, BigWaves, SmallWaves);
-                        WATER_SHADOW_VERTEX(1, nextX, Y);
-                        const Int32 nextY = Y + 2;
+                        CWaterLevel::AddWaveToResult(cornerX, cornerY, &Z, BigWaves, SmallWaves);
+                        WATER_SHADOW_VERTEX(1, cornerX, cornerY);
+                        cornerX = X;
+                        cornerY = Y + 2;
                         Z = WaterZ;
-                        CWaterLevel::AddWaveToResult(X, nextY, &Z, BigWaves, SmallWaves);
-                        WATER_SHADOW_VERTEX(2, X, nextY);
+                        CWaterLevel::AddWaveToResult(cornerX, cornerY, &Z, BigWaves, SmallWaves);
+                        WATER_SHADOW_VERTEX(2, cornerX, cornerY);
+                        cornerX = X + 2;
                         Z = WaterZ;
-                        CWaterLevel::AddWaveToResult(nextX, nextY, &Z, BigWaves, SmallWaves);
-                        WATER_SHADOW_VERTEX(3, nextX, nextY);
+                        CWaterLevel::AddWaveToResult(cornerX, cornerY, &Z, BigWaves, SmallWaves);
+                        WATER_SHADOW_VERTEX(3, cornerX, cornerY);
 
                         triangle[0] = positions[0];
                         uv[0] = texCoords[0];
