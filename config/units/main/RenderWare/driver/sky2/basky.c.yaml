@@ -84,6 +84,7 @@ matched:
 - _rwSkyV3dTransformVector
 - _rwSkyV3dTransformVectors
 - func_00351D58
+- func_003522D8
 - func_00355118
 - func_00355B50
 - func_00355E38
@@ -123,6 +124,9 @@ constants:
   _rwSkyRasterLock+0x68c: 0x0064ED60
   func_00351D58+0x30: 0x0064E5F0
   func_00351D58+0xb8: 0x0064E610
+  func_003522D8+0x54: 0x0064E690
+  func_003522D8+0xd78: 0x0064E780
+  func_003522D8+0x1090: 0x0064E870
   func_00355118+0xdc: 0x0064EC70
   func_00357E08+0xcc: 0x00663250
   func_00357E08+0x128: 0x00663254

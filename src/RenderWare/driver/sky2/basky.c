@@ -1642,49 +1642,14 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * blockWidth $s7, the PRE copy $fp, i $t4; gcc-regalloc --game: 54/54), and the offsets loop, the palette and the
  * size match whole. A macro around the format switch at the top also gives blockWidth its refs, but its note keeps
  * the argument stores ahead of the range check (0x00352314).
- * The format switch has a case for each of the GS's block layouts, as SKYGSBLOCK has (CT16, CT16S, Z16 and Z16S
- * apart, and the default): reload gives the 16-bit bodies the same registers, so jump2's cross-jumping folds them
- * into the game's two, but they are still there for gcse, whose PRE copies are numbered in the order of their
- * expressions' hash buckets, hash % (insns / 2 | 1): with them the function has 1182 insns at gcse (591 buckets,
- * from 583 with the 16-bit formats grouped), which gives the first loop's spill slots the game's order (0x120-0x148:
- * &levelBase, numLevels - 1, numLevels << 3, pageWidth >> 6, psm < 0x3B, the 64-bit blockWidth). 587 to 603
- * buckets do; CT16 with CT16S and Z16 with Z16S give 585, and splitting the 32-bit groups changes the code (their
- * bodies get other registers and don't cross-jump: 1221-1231 insns).
- * TODO(#1121): draft, the same flow and the game's 1215 instructions. Left (loop.c skips the offsets loop: the jump
- * table's address (REG_LABEL) makes it invalid, so its traps keep their zero registers until combine): a hoisted
- * stack address plus 4, an ori where the game adds (0x0035259C, whatever the PRE numbering: loop.c sets
- * levelBase's giv from &levelBase's hoisted copy plus 4 in its own insn, and combine folds that into its use,
- * simplifying the plus to an ior as &levelBase is aligned: the PRE pseudo's two sets are both the frame register
- * plus 32, so combine knows its low bits (it reads them before combining, when only a copy's would be unknown);
- * the game's entry block takes no array's address but this hoist (0x003523EC), and no path reaches the pseudo's
- * uses unset (not live at the start; a while loop or `numLevels > i` keep the code, an `if (numLevels > 1)`
- * guard gives 24 lines); and the 8 * i giv's spill store at the loop's end (0x00352BF4, after the other givs'
- * increments in ours). Both are the 8 * i giv's place: its start (= 8) is emitted between the two levelBase givs'
- * starts (loop emits them in its processing order), so cse_insn's (set REG0 REG1) swap, which would put the plus in
- * the whole page arm's giv (the canonical register, living longer) and leave it both second-pass copies (an addiu),
- * finds no plus right before the copy; with 8 * i's representative after the small level's pageRows copy, both
- * come out as the game's (its test reading tbw[i]: 303 lines, as the test's i << 3 makes the slot arm's tbp[i]
- * address redundant for PRE, whose pseudo is then the offsets loop's too; a &tbp[i] pointer set before the test
- * for the slot arm: 279, a pseudo of its own, gcc-regalloc --game 50/54: set in one block and used in another,
- * it isn't replaceable, so loop.c keeps it beside tbp's giv). The game's PRE copy of i << 3 and numFree share
- * $fp (gcc-regalloc --game on the tbw[i] test: 48/52), so no i << 3 in the small level's arm reaches its slot
- * arm at gcse: the slot arm's tbp[i] written tbp + i, (tbp + 1)[i - 1], (tbp - 1)[i + 1] or with an unsigned
- * index folds back to i << 3 (303), through last keeps last live into it (416, 42/52), and the test's
- * tbw[(long)i], *(tbw + i) or tbw[i - 1] fold the same way; a variable of its own for the levels loop gives
- * 390-419. The increments keep the first pass's giv register order (each second-pass one replaces
- * its biv's), so the game's 8 * i representative lies between tbp's and pageRows' (in the small level's arm,
- * after its pageRows copy), where only a multi-use i << 3 could be one (combine_givs skips single-use DEST_REG
- * givs; ours is the wide short level's, 954). The arm's plain tbw[i] = tbw[i - 1], in any order of the three
- * copies and with either test, has that i << 3 at gcse and moves the global allocation (305-318 lines, 1219-1227
- * insns); &tbw[i] as tbw + i, a byte offset, an unsigned or long index (305), a cursor stepped beside i (110,
- * 1197 insns; in the narrow level's arm too: 300), and the three arms' copies in any mix of the plain, [last + 1]
- * and pointer forms (7-326) don't give it either, nor do the arm's tbp[i] and tbp[i - 1] indexed through last
- * (3 or 46 lines in every mix) or one &tbp[i] pointer for its three placements (88-290). The arm's code itself
- * is the game's: each copy reloads the previous level's array entry through the loop's pointers, and the arms'
- * order and tests are the game's: it
- * tests width first and lays the arms out whole page, narrow, wide short, small, which the else-if chain gives
- * (the levels' height tested first, nested, gives 22 lines with both left as they are; the wide short arm's
- * test without its width check keeps the code).
+ * The format switch keeps CT16, CT16S and Z16 cases separate; Z16S shares the default (the original table
+ * entry at 0x0064E778 targets 0x003523B8). Grouping all the identical assignments changes gcse's expression table
+ * and the order of the first loop's hoisted values. Reload and jump2 fold the separate bodies into the game's two.
+ * Within the small level's beside arm, previousBase shares the previous entry's address between the free-slot
+ * calculation and the next base. This makes that arm's 8 * i the loop's induction representative, after pageRows:
+ * the levelBase starts stay adjacent for cse's copy swap (addiu at 0x0035259C), and the spill store precedes the
+ * three following pointer increments (0x00352BF4). Keeping the pointer inside the arm also leaves the slot arm's
+ * address available for PRE, so the offsets loop's copy and numFree can share $fp.
  * The small level's buffer width is copied through a pointer to it, set after the levelBase copy: the DEST_REG
  * &tbw[i] is then tbw's representative for combine_givs (the most combined benefit, 142 from 104, the latest on a
  * tie) and comes between the levelBase and pageRows copies, so loop's second pass numbers the givs' registers in the
@@ -1759,11 +1724,6 @@ void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u
         pageHeight = 64;
         break;
     case SCE_GS_PSMZ16S:
-        blockWidth = 16;
-        blockHeight = 8;
-        pageWidth = 64;
-        pageHeight = 64;
-        break;
     default:
         blockWidth = 16;
         blockHeight = 8;
@@ -1889,14 +1849,16 @@ void func_003522D8(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u
             pageRows[i] = pageRows[i - 1];
             if (xOffset + levelWidth < (*levelTbw << 6))
             {
+                u_long *previousBase = &tbp[i - 1];
+
                 freeX[numFree] = xOffset;
                 freeHeight[numFree] = (height > blockHeight) ? height : blockHeight;
                 freeWidth[numFree] = levelWidth;
-                freeBase[numFree] = (RwUInt32)tbp[i - 1] +
+                freeBase[numFree] = (RwUInt32)*previousBase +
                                     ((height + blockHeight - 1) / blockHeight) * (pageWidth / blockWidth);
                 numFree++;
                 xOffset += levelWidth;
-                tbp[i] = tbp[i - 1] + (width + blockWidth - 1) / blockWidth;
+                tbp[i] = *previousBase + (width + blockWidth - 1) / blockWidth;
             }
             else if (yOffset + ((height > blockHeight) ? height : blockHeight) < pageRows[i] * pageHeight &&
                      !below)
