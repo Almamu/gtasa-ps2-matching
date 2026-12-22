@@ -759,22 +759,25 @@ def extract_libraries(target: str) -> list[tuple[Path, dict[str, tuple[int, int,
         return list(pool.map(lambda j: extract(*j), jobs))
 
 
-def library_runs(t: dict, placed: list[tuple[int, int, int, object]]) -> tuple[list, list]:
-    """Group placed library sections, (address, size, alignment, tag), into runs: sections back to back (up to
-    the next one's alignment), which take the place of the asm files they cover together (a file can straddle two
-    objects' sections: a library's __ps2_libinfo__ after the one before's data). A run starts where an asm file does
-    and ends where one does, up to its alignment. Returns ([(start, [tags], covered asm addresses)], [(tag, why)])."""
+def library_runs(t: dict, placed: list[tuple[int, int, int, str, object]]) -> tuple[list, list]:
+    """Group placed library sections, (address, size, alignment, section, tag), into runs: sections of a kind (code,
+    data, .bss) back to back (up to the next one's alignment), which take the place of the asm files they cover
+    together (a file can straddle two objects' sections: a library's __ps2_libinfo__ after the one before's data).
+    A run starts where an asm file does and ends where one does, up to its alignment. Returns ([(start, [tags],
+    covered asm addresses)], [(tag, why)])."""
+    def kind(section: str) -> str:
+        return {".text": "code", ".bss": "bss"}.get(section, "data")
     objects = asm_objects(t)
     starts = sorted(objects)
     runs, problems = [], []
     for p in sorted(placed, key=lambda p: p[0]):
         if runs and runs[-1][1] > p[0]:
-            problems.append((p[3], f"0x{p[0]:08X} overlaps the section before"))
+            problems.append((p[4], f"0x{p[0]:08X} overlaps the section before"))
             continue
         if runs:
             end = runs[-1][1]
             gap = bisect.bisect_left(starts, end) == bisect.bisect_left(starts, p[0])  # no asm file in between
-            if (end + p[2] - 1) & -p[2] == p[0] and gap:
+            if (end + p[2] - 1) & -p[2] == p[0] and gap and kind(runs[-1][2][-1][3]) == kind(p[3]):
                 runs[-1][1] = p[0] + p[1]
                 runs[-1][2].append(p)
                 continue
@@ -784,23 +787,23 @@ def library_runs(t: dict, placed: list[tuple[int, int, int, object]]) -> tuple[l
         i, j = bisect.bisect_left(starts, start), bisect.bisect_left(starts, end)
         data = objects.get(start, (None, ".text"))[1] != ".text"
         if start not in objects:
-            problems.append((members[0][3], f"0x{start:08X}: no asm file starts there"))
+            problems.append((members[0][4], f"0x{start:08X}: no asm file starts there"))
             continue
         if any((objects[a][1] == ".text") != (not data) for a in starts[i:j]):
-            problems.append((members[0][3], f"0x{start:08X}: covers asm of another kind"))
+            problems.append((members[0][4], f"0x{start:08X}: covers asm of another kind"))
             continue
         if j < len(starts):
             align = lowest_bit_alignment(starts[j], data)
             if (end + align - 1) & -align != starts[j]:
-                problems.append((members[-1][3], f"0x{end:08X}: ends inside 0x{starts[j - 1]:08X}'s asm file"))
+                problems.append((members[-1][4], f"0x{end:08X}: ends inside 0x{starts[j - 1]:08X}'s asm file"))
                 continue
-        out.append((start, [p[3] for p in members], starts[i:j]))
+        out.append((start, [p[4] for p in members], starts[i:j]))
     return out, problems
 
 
 def placed_libraries(t: dict, libs: list[tuple[Path, dict[str, tuple[int, int, int]]]]) -> list:
     """library_runs of the extracted objects' sections, tagged (object, section); a problem stops the build"""
-    placed = [(a, size, align, (obj, s)) for obj, sections in libs for s, (a, size, align) in sections.items()]
+    placed = [(a, size, align, s, (obj, s)) for obj, sections in libs for s, (a, size, align) in sections.items()]
     runs, problems = library_runs(t, placed)
     if problems:
         (obj, s), why = problems[0]
@@ -836,20 +839,22 @@ def prepare_library(obj: Path, sections: dict[str, tuple[int, int, int]], t: dic
 
 
 def link_libraries(script: str, t: dict, runs: list) -> str:
-    """Put each run of library sections (placed_libraries) in place of the asm files it covers."""
+    """Put each run of library sections (placed_libraries) in place of the asm files it covers: where the first one's
+    own section is (an overlay's script lists every file in each output section)."""
     objects = asm_objects(t)
     lines = script.splitlines(keepends=True)
-    where: dict[str, list[int]] = {}
+    where: dict[str, list[tuple[int, str]]] = {}
     for n, line in enumerate(lines):
-        if m := re.match(r"^\s*build/([^\n]+?)\.o\(\.\w+\);\n", line):
-            where.setdefault(m.group(1), []).append(n)
+        if m := re.match(r"^\s*build/([^\n]+?)\.o\((\.\w+)\);\n", line):
+            where.setdefault(m.group(1), []).append((n, m.group(2)))
     for start, tags, covered in runs:
-        found = [n for a in covered for n in where.pop(objects[a][0], [])]
-        if not found:
+        first = next((n for n, section in where.get(objects[start][0], []) if section == objects[start][1]), None)
+        if first is None:
             raise SystemExit(f"0x{start:08X}: its asm isn't in the linker script")
-        lines[found[0]] = "".join(f"        {obj.relative_to(ROOT)}({s});\n" for obj, s in tags)
-        for n in found[1:]:
-            lines[n] = ""
+        for a in covered:
+            for n, _ in where.pop(objects[a][0], []):
+                lines[n] = ""
+        lines[first] = "".join(f"        {obj.relative_to(ROOT)}({s});\n" for obj, s in tags)
     return "".join(lines)
 
 

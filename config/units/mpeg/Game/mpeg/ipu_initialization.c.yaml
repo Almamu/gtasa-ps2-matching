@@ -1,8 +1,0 @@
-src: src/Game/mpeg/ipu_initialization.c
-compiler: ee-gcc2.9-991111-01-dtls13010
-matched:
-- sceIpuInit
-constants:
-  __ps2_libinfo__: 0x0089CCC0
-  iqval: 0x0089CCD0
-  vqval: 0x0089CD20

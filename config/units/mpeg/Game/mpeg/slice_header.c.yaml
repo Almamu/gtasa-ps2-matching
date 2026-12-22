@@ -1,7 +1,0 @@
-src: src/Game/mpeg/slice_header.c
-compiler: ee-gcc2.9-991111-01-dtls13010
-matched:
-- _sceMpegSliceA0
-constants:
-  sliceMacroblockError: 0x0089D4B8
-  sliceStartCodeError: 0x0089D490

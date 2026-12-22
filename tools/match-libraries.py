@@ -7,14 +7,14 @@ The game links Sony's libraries, newlib's libc and libm and libgcc from their .a
 is in the executable whole, its .text in one piece and its data in the game's data blocks. An object is taken when
 
 - its whole .text is found at exactly one address where an asm file starts, relocated fields masked; or, once
-  those are taken, at one address in what's left of the libraries' code (tools/progress.py's LIBRARIES) whose
-  calls and references go where the names known say (alike wrappers: libm's acos and acosf, libc's _close_r);
+  those are taken, at one address between them whose calls and references go where the names known say (alike
+  wrappers: libm's acos and acosf, libc's _close_r);
 - each of its other sections (.data, .rodata, .bss) has the one address its relocations into it give (the game's
   bytes there, read back as the relocated fields' values), or, unreferenced, the one place its bytes are found
   between its neighbours', and its bytes match the game's there, relocated fields masked;
 - its sections and its neighbours' back to back take the place of whole asm files (build.library_runs).
 
-Code a unit already builds from source isn't looked for. The build is the real test: tools/build.py links the
+The build is the real test: tools/build.py links the
 objects in place and compares the executable. Run tools/match-sdk.py first (this leaves out the names it gives).
 
     python tools/match-libraries.py          # write config/libraries/ (-v: why each object isn't taken)
@@ -38,8 +38,8 @@ GCC_LIB = f"{SDK}/gcc/lib/gcc-lib/ee/2.96-ee-001003-1"
 ARCHIVES = {
     "main": [f"{SDK}/lib/{n}.a" for n in ("libcdvd", "libpad", "libmc", "libscf", "libkernl", "libgraph", "libdma")]
     + [f"{SDK}/gcc/ee/lib/libc.a", f"{SDK}/gcc/ee/lib/libm.a", f"{GCC_LIB}/libgcc.a", f"{GCC_LIB}/soft-float/libgcc.a"],
+    "mpeg": [f"{SDK}/lib/{n}.a" for n in ("libipu", "libsdr", "libmpeg")],
 }
-# (MPEG.PM's libipu and libmpeg objects are in the game whole too, but built from src/Game/mpeg/'s units)
 MIN_TEXT = 16  # bytes: shorter code (stubs) coincides with unrelated code...
 MIN_SMALL_TEXT = 8  # ...but not in what is left of the libraries' once the rest is found
 ALLOC = (".text", ".data", ".rodata", ".bss")
@@ -103,9 +103,6 @@ class Game:
         self.target, self.t = target, build.TARGETS[target]
         self.image = load_image(str(self.t["original"]))
         self.objects = build.asm_objects(self.t)
-        # what units build from source (the Metrowerks runtime's arraycondes.o is ArrayRuntime.cpp's)
-        addrs = build.symbol_addresses(self.t)
-        self.compiled = {addrs[s] for u in build.units(target) for s in u.get("matched") or [] if s in addrs}
         self.names = {a: n for n, a in build.symbol_addresses(self.t).items()}
         n = len(self.image.data) // 4
         self.words = struct.unpack_from(f"<{n}I", self.image.data)
@@ -282,15 +279,6 @@ def pick(addr: int, results: list, chosen: dict, known: dict[str, int], game: Ga
     return results[0]
 
 
-def library_code(target: str) -> list[tuple[int, int]]:
-    """the target's code that is libraries' (tools/progress.py's LIBRARIES)"""
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("progress", ROOT / "tools/progress.py")
-    progress = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(progress)
-    return progress.LIBRARIES.get(target, [])
-
-
 def select(target: str, game: Game, verbose: bool) -> dict:
     """.text address -> (member, section -> address) of every object found"""
     members = []
@@ -303,9 +291,7 @@ def select(target: str, game: Game, verbose: bool) -> dict:
             while seq and seq[-1][0] == 0:
                 seq.pop()
             if len(seq) * 4 >= MIN_SMALL_TEXT:
-                size = m.sections[".text"][1]
-                hits = [a for a in game.find(seq) if a in game.objects and game.objects[a][1] == ".text" and
-                        not any(a <= c < a + size for c in game.compiled)]
+                hits = [a for a in game.find(seq) if a in game.objects and game.objects[a][1] == ".text"]
                 members.append((m, hits))
 
     def fitting(found: dict) -> dict:
@@ -339,11 +325,10 @@ def select(target: str, game: Game, verbose: bool) -> dict:
             found[hits[0]].append(m)
     chosen = {}
     take(fitting(found), chosen)
-    # then the rest of the libraries' code: the objects found once there, in what's left (wrappers, stubs)
-    spans = [(a, a + m.sections[".text"][1]) for a, (m, _) in chosen.items()]
-    libs = library_code(target)
+    # then what's left between them: the objects found once there (wrappers, stubs)
+    spans = sorted((a, a + m.sections[".text"][1]) for a, (m, _) in chosen.items())
     def free(a: int, size: int) -> bool:
-        return any(lo <= a and a + size <= hi for lo, hi in libs) and not any(a < e and s < a + size for s, e in spans)
+        return any(e1 <= a and a + size <= s2 for (_, e1), (s2, _) in zip(spans, spans[1:]))
     taken = {(m.archive, m.name) for m, _ in chosen.values()}
     known = known_names(chosen, game)
     found = collections.defaultdict(list)
@@ -383,7 +368,7 @@ def select(target: str, game: Game, verbose: bool) -> dict:
                 print(f"[{target}] {Path(m.archive).name}:{m.name} at 0x{addr:08X}: {'; '.join(why)}")
     # each run of sections back to back takes the place of the asm files it covers (build.library_runs)
     while True:
-        placed = [(base, m.sections[s][1], build.library_alignment(base, s, m.sections[s][3]), (addr, s))
+        placed = [(base, m.sections[s][1], build.library_alignment(base, s, m.sections[s][3]), s, (addr, s))
                   for addr, (m, bases) in chosen.items() for s, base in bases.items()]
         _, problems = build.library_runs(game.t, placed)
         if not problems:
@@ -412,6 +397,7 @@ def main() -> None:
                 print(f"[{target}] {archive}: {len(objs)} objects, 0x{size:X} bytes of code")
 
 
+# (an overlay's objects need none: nothing of the overlay's left in asm refers to them, its units by their names)
 NAMES = {"main": ROOT / "config/symbol_addrs.libraries.txt"}
 
 

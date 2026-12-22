@@ -1,8 +1,0 @@
-src: src/Game/mpeg/decoder_bitstream.c
-compiler: ee-gcc2.9-991111-01-dtls13010
-matched:
-- _clearEach
-- _sendDataToIPU
-- sceMpegAddBs
-- sceMpegGetPictureRAW8
-- sceMpegReset

@@ -1,9 +1,0 @@
-src: src/Game/mpeg/system_header.c
-compiler: ee-gcc2.9-991111-01-dtls13010
-matched:
-- _PES_packet
-- _pack_header
-- _system_header
-constants:
-  _PES_packet+0xc: 0x0089D890
-  packHeaderFieldError: 0x0089D8A0

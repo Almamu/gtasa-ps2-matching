@@ -1,7 +1,0 @@
-src: src/Game/mpeg/display_ref_image.c
-compiler: ee-gcc2.9-991111-01-dtls13010
-matched:
-- _dispRefImage
-- _dispRefImageField
-constants:
-  bufferTooSmall: 0x0089D828

@@ -62,22 +62,44 @@ def symbol_sizes(t: dict) -> list[tuple[int, int, str]]:
 
 
 # The libraries linked as shipped (their .a and .o files) aren't decompilation work: their code is left out of the
-# counts, and their data too (config/library_data.txt, from tools/gen-library-data.py). Sony's are gcc-built (the
-# game is Metrowerks); the build links most of their objects from the SDK 3.0's archives (config/libraries/), the
-# rest (crt0, a few objects tools/match-libraries.py can't place) is asm.
+# counts, and their data too (config/library_data.txt, from tools/gen-library-data.py). The build links their objects
+# from their archives (config/libraries/, tools/match-libraries.py); what it can't, and the code that isn't any
+# archive's, stays asm here.
 LIBRARIES = {
     "main": [
-        (0x00100000, 0x00100250),  # crt0 (_start, _exit, _root), two syscall stubs
+        (0x00100000, 0x00100230),  # crt0 (_start, _exit, _root), two syscall stubs
         (0x0039BCD0, 0x0039BD78),  # Metrowerks' runtime: PS2_Support/gcc_wrapper.c's _f_ulltof and _d_utod
-        (0x0051C458, 0x0051DF50),  # libcdvd
-        (0x0052F418, 0x00556350),  # libgcc (from __muldi3), libpad, libscf, libmc, libkernl, libgraph, libdma, libc/libm
         (0x00556350, 0x005567C0),  # Metrowerks' runtime: array construction/destruction, static initializers
     ],
 }
+_LIBRARY_CODE: dict[str, list[tuple[int, int]]] = {}
+
+
+def library_code(target: str) -> list[tuple[int, int]]:
+    """LIBRARIES and the code of the objects linked from archives: from each one's .text address over the functions
+    after it whose asm the build deleted for it (tools/build.py prune_libraries; nor a unit places them)"""
+    if target not in _LIBRARY_CODE:
+        t = build.TARGETS[target]
+        starts = {sections[".text"] for *_, sections in build.library_objects(target)}
+        matched = matched_addresses(target, build.symbol_addresses(t))
+        objects = build.asm_objects(t)
+        code = [(v, size) for v, size, kind in symbol_sizes(t) if kind in CODE]
+        ranges = list(LIBRARIES.get(target, []))
+        for i, (v, size) in enumerate(code):
+            if v not in starts:
+                continue
+            end = v + size
+            for w, n in code[i + 1:]:
+                if w in starts or w in matched or w not in objects or (ROOT / objects[w][0]).exists():
+                    break
+                end = w + n
+            ranges.append((v, end))
+        _LIBRARY_CODE[target] = ranges
+    return _LIBRARY_CODE[target]
 
 
 def is_library(target: str, vram: int) -> bool:
-    return any(lo <= vram < hi for lo, hi in LIBRARIES.get(target, []))
+    return any(lo <= vram < hi for lo, hi in library_code(target))
 
 
 def library_data() -> dict[str, set[int]]:

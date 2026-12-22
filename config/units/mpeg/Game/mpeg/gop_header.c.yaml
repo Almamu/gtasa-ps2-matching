@@ -1,4 +1,0 @@
-src: src/Game/mpeg/gop_header.c
-compiler: ee-gcc2.9-991111-01-dtls13010
-matched:
-- _groupOfPicturesHeader

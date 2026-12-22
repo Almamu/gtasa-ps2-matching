@@ -15,5 +15,9 @@ members:
     .text: 0x0051DB10
   cdvd035.o:
     .text: 0x0051DCB8
+  cdvd036.o:
+    .text: 0x0051DD70
+    .data: 0x00629328
+    .rodata: 0x006526D0
   cdvd039.o:
     .text: 0x0051DE68

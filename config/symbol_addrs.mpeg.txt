@@ -1,9 +1,4 @@
 // Known symbols of MPEG.PM
-sceIpuStopDMA = 0x0088E2D0; // type:func
-sceIpuRestartDMA = 0x0088E3B8; // type:func
-sceMpegDelete = 0x00894310; // type:func
-_sceMpegAlalcSetDynamic = 0x008948C0; // type:func
-_sceMpegAlalcFree = 0x008948D0; // type:func
 strFileClose = 0x0089AF20; // type:func
 videoDecSetStream = 0x0089C230; // type:func
 videoDecBeginPut = 0x0089C250; // type:func
@@ -31,96 +26,12 @@ freeMoviePlayerWork = 0x0089A000; // type:func
 
 shutdownMoviePlayer = 0x0089A0D0; // type:func
 
-// Decoder buffer and display queries identified in libmpeg.a.
-sceMpegGetBuffType = 0x00894540; // type:func
-sceMpegDispWidth = 0x00894770; // type:func
-sceMpegDispHeight = 0x00894780; // type:func
-
-// Channel control routines in libipu.o. ipuinit.o has its own setD4_CHCR copy.
-setD3_CHCR = 0x0088E1E0; // type:func
-setD4_CHCR = 0x0088E258; // type:func
-setD4ControlForIpuInit = 0x0088E570; // type:func (invented name for the ipuinit.o copy)
-sceIpuInit = 0x0088E5E8; // type:func
-
-// Local error printer in the MPEG SDK error object.
-_ErrMessage = 0x00898B28; // type:func
-
-// Local helper copies in the MPEG SDK extension parser object.
-_sequenceExtension = 0x00892BB8; // type:func
-_quantMatrixExtension = 0x00892CF8; // type:func
-_sequenceScalableExtension = 0x00892DE0; // type:func
-_unknown_extension = 0x00892DF0; // type:func
-_pictureCodingExtension = 0x00892E00; // type:func
-_pictureSpatialScalableExtension = 0x00892FE8; // type:func
-_pictureTemporalScalableExtension = 0x00892FF8; // type:func
-_copyrightExtension = 0x00893458; // type:func
-_extensionAndUserData = 0x00893008; // type:func
-waitIpuIdleForExtension = 0x008931D8; // type:func
-_flushBuf = 0x00893210; // type:func
-flushBuf32 = 0x00893370; // type:func
-flushMacroblockBits = 0x008910E0; // type:func
-
-// Local helpers in the MPEG SDK motion compensation object (libmpeg.a's mpc.o, the same code).
-_getAllRefs = 0x0088E9A8; // type:func
-_getRef0 = 0x0088F300; // type:func
-sceMpegDispCenterOffX = 0x00894790; // type:func
-sceMpegDispCenterOffY = 0x008947A0; // type:func
-
 // Vblank and GIF DMA completion callbacks.
 onMovieVBlank = 0x00899C80; // type:func (invented name)
 onMovieImageComplete = 0x00899EA0; // type:func (invented name)
-sceMpegInit = 0x00894260; // type:func
-_showCount = 0x0089CE00;
 
-// The libmpeg demultiplexer (demux_controls.c).
-sceMpegDemuxPssRing = 0x00898550; // type:func
-
-// The rest of libmpeg.a's objects, named by their symbol tables (same sizes and order).
-// mpc.o: macroblock decoding, the reference image copies and the reference block functions.
-_sceMpegNextBit = 0x00890E98; // type:func
-_doMC = 0x0088F788; // type:func
-_sceMpegPictureData0 = 0x0088F9A8; // type:func
-_decMB0 = 0x008904E0; // type:func
-_sceMpegMbAddressIncrement = 0x00890A38; // type:func
-_copyAddRefImage = 0x008911A8; // type:func
-_copyRefImage = 0x00891298; // type:func
-dmaRefImage = 0x00891358; // type:func
-_rix_000 = 0x008914D8; // type:func
-_ri0_000 = 0x00891550; // type:func
-_rix_001 = 0x008915E8; // type:func
-_ri0_001 = 0x008916A0; // type:func
-_rix_010 = 0x00891770; // type:func
-_ri0_010 = 0x00891820; // type:func
-_rix_011 = 0x008918D8; // type:func
-_ri0_011 = 0x008919D0; // type:func
-_rix_100 = 0x00891AD0; // type:func
-_ri0_100 = 0x00891B70; // type:func
-_rix_101 = 0x00891C20; // type:func
-_ri0_101 = 0x00891D00; // type:func
-_rix_110 = 0x00891DE8; // type:func
-_ri0_110 = 0x00891EC0; // type:func
-_rix_111 = 0x00891F90; // type:func
-_ri0_111 = 0x008920B0; // type:func
-// ext.o
-_initSeq = 0x00892408; // type:func
-_sequenceHeader = 0x00892720; // type:func
-// mpeg.o
-_clearOnce = 0x008935E8; // type:func
-sceMpegCreate = 0x008936B8; // type:func
-_sendDataToIPU = 0x008938F0; // type:func
-_updateRefImage = 0x00893C70; // type:func
-// output.o
-_dispRefImage = 0x00894C48; // type:func
-_dispRefImageField = 0x00894F08; // type:func
-// csc.o
-_doCSC2 = 0x00895478; // type:func
-_sceMpegCscStoreRefImage = 0x00895638; // type:func
-_ch3dmaCSC = 0x00895B10; // type:func
-_ch4dma = 0x00895C58; // type:func
-// pack.o
-_sceMpegId2type = 0x00895D30; // type:func
-_PES_packet = 0x008967A8; // type:func
-// libsdr sdr_cb.o
+// libsdr's sdr_cb.o's data (src/Game/mpeg/sound_transfer.c: the game has none of its code); the libraries'
+// objects linked from their archives (config/libraries/mpeg/) name the rest
 _sce_sdr_transIntr0Hdr = 0x0089CC98;
 _sce_sdr_transIntr1Hdr = 0x0089CC9C;
 _sce_sdr_spu2IntrHdr = 0x0089CCA0;
@@ -130,7 +41,5 @@ _sce_sdr_spu2IntrArg = 0x0089CCAC;
 _sce_sdr_transIntr0Gp = 0x0089CCB0;
 _sce_sdr_transIntr1Gp = 0x0089CCB4;
 _sce_sdr_spu2IntrGp = 0x0089CCB8;
-D_0089CC88 = 0x0089CC88;
-_sce_sdr_unusedWord = 0x0089CCBC;
-D_0089CCC0 = 0x0089CCC0;
+_sce_sdr_cb_thid = 0x0089CCBC;
 D_0089D284 = 0x0089D284;

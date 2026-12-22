@@ -1,5 +1,0 @@
-src: src/Game/mpeg/ipu_bit_reader.c
-compiler: ee-gcc2.9-991111-01-dtls13010
-flags: -O2 -fno-schedule-insns
-matched:
-- _sceMpegNextBit

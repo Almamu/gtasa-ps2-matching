@@ -237,7 +237,8 @@ to `main` (it only needs the configs, not the game), with the project's API key 
 repository secret.
 
 The libraries linked as shipped aren't counted: Sony's SDK (libcdvd and the block from libgcc to libc, all
-gcc-built, linked from their archives), crt0 and Metrowerks' runtime. Their code is `LIBRARIES` in `tools/progress.py`, and their data is
+gcc-built, linked from their archives, and MPEG.PM's libipu, libmpeg and libsdr), crt0 and Metrowerks' runtime. Their
+code is what the build links from archives and `LIBRARIES` in `tools/progress.py`, and their data is
 listed in `config/library_data.txt`: `python tools/gen-library-data.py` regenerates it, taking the asm files in the
 libraries' data blocks that library code references (or that lie unreferenced between two that are).
 

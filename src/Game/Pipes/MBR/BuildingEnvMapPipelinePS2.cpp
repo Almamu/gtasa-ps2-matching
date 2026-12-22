@@ -86,6 +86,13 @@ RwBool BuildingDNEnvMapPostMesh(RxPS2AllPipeData *)
 
 extern const RwUInt32 vu_005D8120[];
 
+// The day/night environment-map material pipeline's VU programs (0x00629340, 32 slots, its VU code block's
+// gBuildingDNEnvMapVU1CodeArray gives): BuildingPipelines_overlay.cpp sets the ones it draws with. Name invented
+const RwUInt32 *gBuildingDNEnvMapVUPrograms[32] = {
+    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120,
+    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120
+};
+
 // The environment-map material pipeline's VU programs (the one that isn't day/night's, 0x53F2008D), one a sky
 // transform (0x006293E0, the program table its VU code block at 0x0066A608 gives with 32 slots):
 // BuildingPipelines_overlay.cpp sets the ones it draws with. Name invented

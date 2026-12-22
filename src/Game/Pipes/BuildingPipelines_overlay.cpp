@@ -292,7 +292,7 @@ static const PS2DefaultMaterialPipelineDefinition buildingDNEnvMapMaterialDefini
      (PS2MaterialPipelineCallBack)BuildingDNEnvMapPostMesh}
 };
 extern const RwUInt32 vu_005E1FD0[];
-extern const RwUInt32 *gBuildingDNEnvMapVUPrograms[];
+extern const RwUInt32 *gBuildingDNEnvMapVUPrograms[];  // (BuildingEnvMapPipelinePS2.cpp)
 
 extern "C" RxPipeline *CreateBuildingDNEnvMapMaterialPipeline()
 {

@@ -1,6 +1,0 @@
-src: src/Game/mpeg/skipped_macroblock.c
-compiler: ee-gcc2.9-991111-01-dtls13010
-matched:
-- _skipMB0
-constants:
-  _skipMB0+0x88: 0x0089D408

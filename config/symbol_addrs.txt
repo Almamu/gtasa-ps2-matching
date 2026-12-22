@@ -2184,6 +2184,7 @@ D_006276F0 = 0x006276F0;
 gCarEnvMapVUPrograms = 0x006275C0; // size:0x80 (invented name)
 // BuildingEnvMapPipelinePS2.cpp's environment-map VU program table (the pipeline that isn't day/night's), and the
 // libpad version string after its "CVBuildingEnvMapPipe"
+gBuildingDNEnvMapVUPrograms = 0x00629340; // size:0x80 (invented name)
 gBuildingEnvMapVUPrograms = 0x006293E0; // size:0x80 (invented name)
 D_00629478 = 0x00629478;
 // what follows PostEffects.cpp's FX_SPEED_VARS (it ends at 0x627760): the libcdvd version string, after the padding to

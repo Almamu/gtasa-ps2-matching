@@ -49586,6 +49586,7 @@ SECTIONS
         build/asm/main/data/data/D_00629328.rodata.s.o(.rodata);
         build/asm/main/data/data/D_0062932C.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00629330.rodata.s.o(.rodata);
+        build/asm/main/data/data/gBuildingDNEnvMapVUPrograms.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006293C0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_006293E0.rodata.s.o(.rodata);
         build/asm/main/data/data/D_00629460.rodata.s.o(.rodata);

@@ -2,10 +2,7 @@ src: src/Game/mpeg/sound_transfer.c
 compiler: ee-gcc2.9-991111-01-dtls13010
 flags: -O2 -G0 -Ideps/sdk-3.0.3/rtlibs/common/include -fno-common
 matched:
-- _sce_sdr_unusedWord
-- transData
-- sbuff
-- sceSd_gCd
+- _sce_sdr_cb_thid
 - _sce_sdr_spu2IntrArg
 - _sce_sdr_spu2IntrGp
 - _sce_sdr_spu2IntrHdr
@@ -15,12 +12,3 @@ matched:
 - _sce_sdr_transIntr1Arg
 - _sce_sdr_transIntr1Gp
 - _sce_sdr_transIntr1Hdr
-- sceSdCallBack
-- sceSdRemote
-- sceSdRemoteInit
-- sceSdTransToIOP
-constants:
-  __ps2_libinfo__: 0x0089CC88
-  sceSdEndFunc: 0x0089CC80
-  sceSdEndGp: 0x0089CC84
-  soundBindError: 0x0089D300

@@ -1,8 +1,0 @@
-src: src/Game/mpeg/output_frame.c
-compiler: ee-gcc2.9-991111-01-dtls13010
-matched:
-- _sceMpegFlush
-- _sceMpegOutputFrame
-- _showCount
-constants:
-  _sceMpegFlush+0x3c: 0x0089D858
