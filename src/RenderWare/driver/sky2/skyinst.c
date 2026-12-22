@@ -999,20 +999,22 @@ extern RwReal D_00663248;
 /* Builds the VU1 dispatch's constant qwords: the DMA and VIF tags the dispatches send, the guard band's scale and
  * the batch sizes that fit VU1's memory (name from _rwSkyOverloadPipelines' call, 0x00366A08). The tags here are
  * per the VIF codes they hold (0x11 FLUSH, 0x15 MSCALF, 0x17 MSCNT, 0x6C UNPACK V4-32). Not matched yet (#1321):
- * draft (228 instructions to the game's 230): the game makes all the tags first, spilling six to the stack
+ * draft (230 instructions, as the game's): the game makes all the tags first, spilling six to the stack
  * (0x003641D0-0x0036428C), and stores them after: each tag is written straight into its global (the asm's output a
  * pseudo of its own, which local-alloc leaves to the stack when it runs out of registers), the nonzero high halves
  * through tmp1, and the tags in the order the game stores them (D_00601000 third, 0x00364344).
  * TODO(#1321): the game spills six tags where this spills five (frame 0x100, here 0xF0), so the registers differ
- * throughout (261 lines; the old ltmp form was 230 but is the wrong shape). The extra pressure is the %hi of
+ * throughout (219 lines; the old ltmp form was 230 but is the wrong shape). The extra pressure is the %hi of
  * D_00600FD0, which the game makes in the first block ($s5, 0x003643B0) and keeps across the batch-size loops for the
  * upload's zeroing at the end (0x003644C8); moving that zeroing ahead of the loops gives the game's frame and 173
  * lines, but the game's stores are at the end, so the source keeps them there. That %hi isn't loop.c's: gcse's PRE
  * (the .gcse dump's `PRE/HOIST: end of bb 0`) moves every %hi the end block makes up to the end of the first block,
  * as the block-based LCM finds them anticipated through both loops, and ours are D_00600FB0's, D_00600FF0's and
- * D_00600FC0's (all spilled and remade at the end). The game's tail is based on D_00600FC0 + 16 instead (the zeroing's
- * address in $v0, the tag's store at -0x10 from it), which zeroing the second qword before making the first gives
- * (cse's first address), but its %hi still goes to the stack (refs 3 over the loops) where the game's gets $s5.
+ * D_00600FC0 + 16's (all spilled and remade at the end). The game's tail is based on D_00600FC0 + 16 (the zeroing's
+ * address in $v0, the tag's store at -0x10 from it, SyncDCache's range from it, 0x003644C8-0x003644F4) and its first
+ * zero is stored before the tag (0x003644D4): the code's first word is zeroed before the tag is made, so cse's first
+ * address is &D_00600FC0[1] (230 instructions, as the game's; 219 lines). Its %hi still goes to the stack (refs 3,
+ * length 134, the last of global-alloc's order with no register free) where the game's gets $s5.
  * The batch sizes count up past the last one that fits and step back (the restore store after each loop,
  * 0x00364430), with the 32 on the GIF tags' term: the vertices' qwords and the 32 in a term of their own after it,
  * whose literal fold moves onto the first term, so the sum adds the tags' term first (0x0036441C-0x00364420; the loops'
@@ -1078,8 +1080,8 @@ void initVu1DispatchStuff(void)
     MAKE128(D_00600FF0, 0L, tmp);
     tmp = 0x10000001L;
     tmp1 = 0x6C0103D401000404L;
-    MAKE128(D_00600FC0[0], tmp1, tmp);
     QWWORDS(D_00600FC0[1])[0] = 0;
+    MAKE128(D_00600FC0[0], tmp1, tmp);
     QWWORDS(D_00600FC0[1])[1] = 0;
     QWWORDS(D_00600FC0[1])[2] = 0;
     QWWORDS(D_00600FC0[1])[3] = 0;
