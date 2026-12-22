@@ -1676,12 +1676,19 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * TODO(#1121): draft, the same flow and the game's 1215 instructions. Left (loop.c skips the offsets loop: the jump
  * table's address (REG_LABEL) makes it invalid, so its traps keep their zero registers until combine): the first
  * loop's spill slots (0x120-0x148: the game has &levelBase, numLevels - 1, numLevels << 3, pageWidth >> 6, the
- * switch's psm < 0x3B and the 64-bit blockWidth, ours the last two first; all gcse PRE copies, numbered in hash
- * bucket order); a hoisted stack address plus 4, an ori where the game adds
- * (0x0035259C: combine's nonzero_bits sees &levelBase's PRE copy, reg+32, as aligned and makes the giv's start an
- * ior); the givs' increments ($s5 before $s6, 0x00352BF8: sched1 issues the latch's increments in reverse RTL order,
- * which is loop.c's giv list, newest giv first, so the game found the tbw[i] giv before levelBase[i - 1]'s copy;
- * reordering the arms' three copies doesn't move it); and the level placed below the last
+ * switch's psm < 0x3B and the 64-bit blockWidth, ours the last two first. They are gcse's PRE copies, numbered in
+ * the order of their expressions' buckets, hash % (insns / 2 | 1): ours has 1166 insns at gcse (583 buckets); 1174 to
+ * 1207, or 1155 and fewer, give the game's order, and with 587 buckets every slot is the game's. No source change
+ * tried keeps the code and moves the count); a hoisted stack address plus 4, an ori where the game adds
+ * (0x0035259C, whatever the PRE numbering: loop.c sets levelBase's giv from &levelBase's hoisted copy plus 4 in its
+ * own insn, and combine folds that into its one use, simplifying the plus to an ior as &levelBase is aligned; the
+ * game's plus must have kept a second use); the givs' increments ($s5 before $s6, 0x00352BF8: loop's second pass
+ * gives each first-pass giv register a new one in the first pass's order, which is that of its representatives
+ * from the latest insn back; combine_givs picks the representative with the most combined benefit, the latest on
+ * a tie: tbw's is the short level's arm's &tbw[i] in a register (insn 911, 104, tying the narrow level's), the
+ * copied levelBase's is in the small level's arm (1129), so tbw's register comes second; the game's order needs tbw's
+ * representative after levelBase's, as a DEST_REG &tbw[i] in the small level's arm would be, which brings i << 3
+ * back there; the forms of its levelBase copy all fold to the same giv); and the level placed below the last
  * (0x00352AB4): the game adds its height under a movn on blockHeight (0x00352AC8), as if-conversion of `if
  * (blockHeight) yOffset += height` after cse would leave (jump1 converts it first: 371). (Its tbp[i] now goes through
  * the loop's &tbp[i] giv, $s3, as the game's: no i << 3 for cse to carry into it across the "beside" test's label.)
