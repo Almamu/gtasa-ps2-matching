@@ -1666,8 +1666,10 @@ RwBool func_00351D58(void *unused, RwRaster *raster, RwInt32 flags)
  * copies and with either test, has that i << 3 at gcse and moves the global allocation (305-318 lines, 1219-1227
  * insns); &tbw[i] as tbw + i, a byte offset, an unsigned or long index (305), a cursor stepped beside i (110,
  * 1197 insns; in the narrow level's arm too: 300), and the three arms' copies in any mix of the plain, [last + 1]
- * and pointer forms (7-326) don't give it either. The arm's code itself is the game's: each copy reloads the
- * previous level's array entry through the loop's pointers, and the arms' order and tests are the game's: it
+ * and pointer forms (7-326) don't give it either, nor do the arm's tbp[i] and tbp[i - 1] indexed through last
+ * (3 or 46 lines in every mix) or one &tbp[i] pointer for its three placements (88-290). The arm's code itself
+ * is the game's: each copy reloads the previous level's array entry through the loop's pointers, and the arms'
+ * order and tests are the game's: it
  * tests width first and lays the arms out whole page, narrow, wide short, small, which the else-if chain gives
  * (the levels' height tested first, nested, gives 22 lines with both left as they are; the wide short arm's
  * test without its width check keeps the code).
