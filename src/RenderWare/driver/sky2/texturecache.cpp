@@ -1433,18 +1433,23 @@ extern "C" RwBool func_00368618(RwRaster *raster)
 // The cache's upload callback (installed by skyTexCacheOpenCache): finds the raster GS memory after the newest entry
 // (or at the cache's base), evicting the oldest entries it overlaps, and uploads it there. With lock set, a raster
 // another GS context still draws from isn't overwritten: the upload is left for later (name invented).
-// TODO(#1121): draft (119 of 328 words, the same flow: opcodes 311 in sequence, 323 instructions). The eviction loop
-// works out its entry at the top and tests the overlap as an if/else of breaks: the game's exit test, moved to the
-// loop's end by expand_end_loop, holds the raster test, the newest entry test and the first arm of the overlap test
-// only (0x00368354-0x0036838C), which needs the second arm's breaks more than 30 insns from the loop's start. Left:
-// the game keeps the extension in $s0 and the cache's address in $s1, ours the other way round; the game also copies
-// that exit test ahead of the loop (0x003682DC: jump.c's duplicate_loop_exit_test, which refuses a test holding a
-// label, and every "if (...) break;" leaves one), where ours jumps into it.
+// TODO(#1121): draft (84 of 328 instructions differ, 328 to the original's 328). The two locked-cache blocks have
+// variables of their own (the game's newest base is $a2 in the first loop, $a3 in the second). The eviction loop
+// works out its next entry at the bottom, after the step (the step's cache address is the entry's, 0x00368328, and the
+// newest entry test reads the index again, 0x00368360) and is the game's block for block: the loop's exit test
+// (expand_end_loop's, 0x00368354-0x0036838C) holds the raster and newest entry tests and the first arm of the overlap
+// test only, so the second arm's break has to come more than 30 insns from the loop's start; a label in the test
+// (the raster test in two ifs) keeps the first jump pass from copying it ahead of the loop, which would make the loop
+// one of several entries and lose loop.c's hoisting ($t3-$t8, 0x0036826C-0x003682E0), and the jump pass after loop.c
+// copies it instead (0x003682DC). Left: the game keeps the extension in $s0 and the address in $s1, ours the other way
+// round: the game works the address out in a register of its own and copies it to $s1 where both ways meet
+// (0x00368020), which gives the address 2 references less (gcc-regalloc.py --game: --refs 122=16 then gives the
+// game's registers). A variable for it isn't enough: gcse's copy propagation replaces the address by it, so the
+// game's has to be set again later on some path (a stand-in set after the copy gives 64 differ).
 extern "C" void func_00367EC8(RwRaster *raster, RwBool lock)
 {
     SkyRasterExt *ext = EXTFROMRASTER(raster);
-    RwUInt32 top, size, address, end, index, next, newestBase, newestEnd;
-    SkyTextureCacheEntry *entry;
+    RwUInt32 top, size, address;
 
     if ((ext->flags & 1) == 0 && lock != FALSE)
         return;
@@ -1495,6 +1500,9 @@ extern "C" void func_00367EC8(RwRaster *raster, RwBool lock)
     // Nothing another context draws from may be overwritten
     if (lock && D_00601180.newestEntry != noCacheEntry)
     {
+        RwUInt32 next, index, end, newestBase, newestEnd;
+        SkyTextureCacheEntry *entry;
+
         next = D_00601180.newestEntry + 1;
         if (next == D_00601180.lastLockedEntry)
             next = 0;
@@ -1533,6 +1541,9 @@ extern "C" void func_00367EC8(RwRaster *raster, RwBool lock)
 
     if (D_00601180.newestEntry != noCacheEntry)
     {
+        RwUInt32 next, end, newestBase, newestEnd;
+        SkyTextureCacheEntry *entry;
+
         next = D_00601180.newestEntry + 1;
         if (next == D_00601180.lastLockedEntry)
             next = 0;
@@ -1559,19 +1570,22 @@ extern "C" void func_00367EC8(RwRaster *raster, RwBool lock)
         // and so do the older entries the raster overlaps
         newestBase = D_00601180.entries[D_00601180.newestEntry].base;
         newestEnd = newestBase + D_00601180.entries[D_00601180.newestEntry].size;
+        entry = &D_00601180.entries[D_00601180.oldestEntry];
         for (;;)
         {
-            entry = &D_00601180.entries[D_00601180.oldestEntry];
+            if (entry->raster && next == D_00601180.oldestEntry)
+                break;
             if (entry->raster)
             {
-                if (next == D_00601180.oldestEntry)
-                    break;
+                // TODO(#1581): the second arm's test of base > newestBase again is a stand-in for whatever takes
+                // its break past the exit test's 30 insns in the original (cse drops it)
                 if ((RwUInt32)entry->base <= newestBase)
                 {
                     if ((RwUInt32)entry->base >= end || (RwUInt32)entry->base < address)
                         break;
                 }
-                else if ((address < newestEnd || (RwUInt32)entry->base >= end) && address > newestBase)
+                else if ((RwUInt32)entry->base > newestBase &&
+                         (address < newestEnd || (RwUInt32)entry->base >= end) && address > newestBase)
                     break;
                 if (entry->raster)
                 {
@@ -1582,6 +1596,7 @@ extern "C" void func_00367EC8(RwRaster *raster, RwBool lock)
             }
             if (++D_00601180.oldestEntry == D_00601180.lastLockedEntry)
                 D_00601180.oldestEntry = 0;
+            entry = &D_00601180.entries[D_00601180.oldestEntry];
         }
         D_00601180.newestEntry = next;
     }
