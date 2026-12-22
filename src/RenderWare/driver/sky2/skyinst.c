@@ -1131,17 +1131,16 @@ extern RwReal D_00663240;
  * The clip planes are set a qword at a time and the projection's pairs as chained assignments: the camera's floats
  * may alias the qwords (the loads of the planes for the [3]s wait for the stores before them, 0x00366908), the flags
  * byte everything (its store follows the arm's loads, 0x00366978); the qwords' symbols don't alias each other.
- * Not matched yet (170/190 words in place). Left: the raster's offset. The game subtracts the parent's half size less
- * 2048 as it stands (0x003667AC, an addiu of -2048), where gcc folds the 2048 into the offset here; any form that
- * keeps it apart (a statement of its own, nOffsetX + 2048 - half, which fold turns into the game's) gets the game's
- * arithmetic but schedules the offsets' block differently (the parent's height loaded after the x chain, where the
- * game loads both halves together, 0x00366780) and with it block 0's local-alloc (56 lines). Ours also converts the
- * offset into $f0 and the sum into $f1, the game the other way round (0x003667C0). */
+ * The raster's offset is a variable per axis, each worked out just before the centre qword's store (D_006010A0) needs
+ * it, and the offset qword (D_00601120) is written after: fold turns nOffsetX + 2048 - half into the game's
+ * nOffsetX - (half - 2048) (the addiu of -2048, 0x003667AC), the offset's halfword read waits for the centre's x store
+ * before it (the raster's RwInt16 is alias set 0), and the offsets' float stores come last, so the centre's sum is
+ * stored first and converted into $f0 (0x003667C0). */
 void func_003666D0(RwCamera *camera)
 {
     RwRaster *raster = camera->frameBuffer;
     RwRaster *parent;
-    RwInt32 halfWidth, halfHeight, offset;
+    RwInt32 halfWidth, halfHeight, offsetX, offsetY;
     RwReal recipDepth;
 
     QWFLOATS(D_00601050)[0] = QWFLOATS(D_00601050)[1] = QWFLOATS(D_00601050)[2] = QWFLOATS(D_00601050)[3] =
@@ -1160,14 +1159,14 @@ void func_003666D0(RwCamera *camera)
     parent = raster->parent;
     halfWidth = raster->width / 2;
     halfHeight = raster->height / 2;
-    offset = raster->nOffsetX - (parent->width / 2 - 2048);
-    QWFLOATS(D_006010A0)[0] = (RwReal)(offset + halfWidth);
-    QWFLOATS(D_00601120)[0] = (RwReal)offset;
-    offset = raster->nOffsetY - (parent->height / 2 - 2048);
-    QWFLOATS(D_006010A0)[1] = (RwReal)(offset + halfHeight);
+    offsetX = raster->nOffsetX + 2048 - parent->width / 2;
+    QWFLOATS(D_006010A0)[0] = (RwReal)(offsetX + halfWidth);
+    offsetY = raster->nOffsetY + 2048 - parent->height / 2;
+    QWFLOATS(D_006010A0)[1] = (RwReal)(offsetY + halfHeight);
     QWFLOATS(D_006010A0)[2] = 0.0f;
     QWFLOATS(D_006010A0)[3] = 0.0f;
-    QWFLOATS(D_00601120)[1] = (RwReal)offset;
+    QWFLOATS(D_00601120)[0] = (RwReal)offsetX;
+    QWFLOATS(D_00601120)[1] = (RwReal)offsetY;
     QWFLOATS(D_00601120)[2] = 0.0f;
     QWFLOATS(D_00601120)[3] = 0.0f;
 
