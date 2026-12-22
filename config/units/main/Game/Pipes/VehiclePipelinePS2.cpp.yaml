@@ -37,7 +37,6 @@ matched:
 - gEnvMapFrame1
 - gEnvMapFrame2
 constants:
-  CreatePipe__19CVehiclePipelinePS2Fv+0x38: 0x0066CC60
   VehicleEnvMapMeshInstance__FP16rwPS2AllPipeDataPv+0x4: 0x00627470
   VehicleEnvMapUV2MeshInstance__FP16rwPS2AllPipeDataPv+0x4: 0x00627480
   VehicleMeshInstance__FP16rwPS2AllPipeDataPv+0x4: 0x006273A0

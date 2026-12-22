@@ -194,6 +194,9 @@ typedef RwTexture *(*RwTextureCallBack)(RwTexture *texture, void *pData);
 typedef RwTexDictionary *(*RwTexDictionaryCallBack)(RwTexDictionary *dict, void *data);
 typedef RwTexture *(*RwTextureCallBackRead)(const RwChar *name, const RwChar *maskName);
 typedef RwTexture *(*RwTextureCallBackFind)(const RwChar *name);
+#ifdef __cplusplus
+extern "C" {
+#endif
 extern RwUInt32 RwRGBAToPixel(RwRGBA *rgbIn, RwInt32 rasterFormat);
 extern RwRGBA *RwRGBASetFromPixel(RwRGBA *rgbOut, RwUInt32 pixelValue, RwInt32 rasterFormat);
 extern RwImage *RwImageMakeMask(RwImage *image);
@@ -201,6 +204,9 @@ extern RwImage *RwImageSetPixels(RwImage *image, RwUInt8 *pixels);
 extern RwImage *RwImageFindRasterFormat(RwImage *ipImage, RwInt32 nRasterType, RwInt32 *npWidth, RwInt32 *npHeight,
                                         RwInt32 *npDepth, RwInt32 *npFormat);
 extern RwImage *RwImageApplyMask(RwImage *image, const RwImage *mask);
+#ifdef __cplusplus
+}
+#endif
 extern RwStream *_rwStreamInitialize(RwStream *stream, RwBool rwOwned, RwStreamType type,
                                      RwStreamAccessType accessType, const void *pData);
 /* UNVERIFIED for the PS2 driver: RenderWare's generic packing, alpha in the top byte */

@@ -282,9 +282,10 @@ int main()
 // The startup movie player changes the graphics mode while its PS2 overlay is loaded.
 RwBool SuspendGameGraphics();
 RwBool ResumeGameGraphics();
-void InitialiseMpegPlayer();
-void ShutdownMpegPlayer();
-void PlayMpeg(const char *filename, RwBool canSkip, int minimumBytesBeforeSkip);
+// MPEG.PM's (src/Game/mpeg/movie_player_overlay.cpp)
+extern "C" void initializeMoviePlayer();
+extern "C" void shutdownMoviePlayer();
+extern "C" void playMovie(const char *filename, bool canSkip, int skipAfterBytes);
 
 RwBool gStartupMoviesPlayed;
 
@@ -294,21 +295,21 @@ void PlayStartupMovies()
         SuspendGameGraphics();
 
     LoadCodeOverlay("mpeg.pm", _overlay_load);
-    InitialiseMpegPlayer();
+    initializeMoviePlayer();
 
     if (!gStartupMoviesPlayed)
     {
         float unskippableMegabytes = 2.75f;
-        PlayMpeg("movies\\vcpal.pss", false, static_cast<int>(unskippableMegabytes * 1000000.0f));
+        playMovie("movies\\vcpal.pss", false, static_cast<int>(unskippableMegabytes * 1000000.0f));
     }
 
     if (!gStartupMoviesPlayed)
     {
         gStartupMoviesPlayed = true;
-        PlayMpeg("movies\\open1pal.pss", true, 0);
+        playMovie("movies\\open1pal.pss", true, 0);
     }
 
-    ShutdownMpegPlayer();
+    shutdownMoviePlayer();
     ForgetCodeOverlay();
 
     if (gMemoryCardCheckedAtStartup)

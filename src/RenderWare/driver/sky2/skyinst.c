@@ -985,7 +985,9 @@ void closeVU1Batch(void)
 RwUInt128 skyDmaCnt10Tag = 0;
 RwUInt128 skyDmaRet1Tag = 0;
 extern const RwVideoMode *skyCurrentVideoMode;
-extern RwReal skyGuardBandHalfSize;
+/* the guard band's half size: a literal both this file and the other sky2 file use (the game's one
+ * pool entry at 0x663240 is the linker sharing them) */
+#define SKYGUARDBANDHALFSIZE ((RwReal)2047.9374f)
 #define QWFLOATS(_q) ((RwReal *)&(_q))
 #define QWWORDS(_q) ((RwUInt32 *)&(_q))
 RwUInt128 skyVifFlush3QW = 0;
@@ -1021,9 +1023,9 @@ void initVu1DispatchStuff(void)
     tmp1 = (u_long)0x6C0303F9 << 32;
     MAKE128(skyVU1HeaderUnpackTag, tmp1, tmp);
     QWFLOATS(skyGuardScaleFogQW)[0] =
-        (RwReal)skyCurrentVideoMode->width / (skyGuardBandHalfSize - (RwReal)(skyCurrentVideoMode->width >> 1));
+        (RwReal)skyCurrentVideoMode->width / (SKYGUARDBANDHALFSIZE - (RwReal)(skyCurrentVideoMode->width >> 1));
     QWFLOATS(skyGuardScaleFogQW)[1] =
-        (RwReal)skyCurrentVideoMode->height / (skyGuardBandHalfSize - (RwReal)(skyCurrentVideoMode->height >> 1));
+        (RwReal)skyCurrentVideoMode->height / (SKYGUARDBANDHALFSIZE - (RwReal)(skyCurrentVideoMode->height >> 1));
     MAKE128(skyZeroQW, 0L, 0L);
     tmp = ((u_long)0x30004000 << 32) | 1;
     tmp1 = 0x412L;
@@ -1130,7 +1132,6 @@ extern RwUInt128 skyCClipVect2;
 RwBool skyFogDistanceIsFarPlane;
 RwReal skyFogDistance;
 extern const RwVideoMode *skyCurrentVideoMode;
-extern RwReal skyGuardBandHalfSize;
 
 #define QWFLOATS(_q) ((RwReal *)&(_q))
 #define QWWORDS(_q) ((RwUInt32 *)&(_q))
@@ -1192,10 +1193,10 @@ void skyVU1CameraSetup(RwCamera *camera)
     }
 
     recipDepth = 1.0f / (camera->farPlane - camera->nearPlane);
-    QWFLOATS(skyClipVect1)[0] = skyGuardBandHalfSize - (RwReal)(skyCurrentVideoMode->width >> 1);
+    QWFLOATS(skyClipVect1)[0] = SKYGUARDBANDHALFSIZE - (RwReal)(skyCurrentVideoMode->width >> 1);
     QWFLOATS(skyClipVect1)[1] = 1.0f / QWFLOATS(skyClipVect1)[0];
     QWFLOATS(skyClipVect1)[3] = camera->farPlane;
-    QWFLOATS(skyClipVect2)[0] = skyGuardBandHalfSize - (RwReal)(skyCurrentVideoMode->height >> 1);
+    QWFLOATS(skyClipVect2)[0] = SKYGUARDBANDHALFSIZE - (RwReal)(skyCurrentVideoMode->height >> 1);
     QWFLOATS(skyClipVect2)[1] = 1.0f / QWFLOATS(skyClipVect2)[0];
     QWFLOATS(skyClipVect2)[3] = camera->nearPlane;
     QWFLOATS(skyCClipVect1)[0] = (RwReal)((skyCurrentVideoMode->width >> 1) + 5);

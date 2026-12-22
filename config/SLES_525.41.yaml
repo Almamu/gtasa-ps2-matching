@@ -16347,7 +16347,7 @@ segments:
       - [0x5633B4, sdata, sdata/D_00663234]
       - [0x5633B8, sdata, sdata/D_00663238]
       - [0x5633BC, sdata, sdata/D_0066323C]
-      - [0x5633C0, sdata, sdata/skyGuardBandHalfSize]
+      - [0x5633C0, sdata, sdata/D_00663240]
       - [0x5633C4, sdata, sdata/D_00663244]
       - [0x5633C8, sdata, sdata/D_00663248]
       - [0x5633CC, sdata, sdata/D_0066324C]

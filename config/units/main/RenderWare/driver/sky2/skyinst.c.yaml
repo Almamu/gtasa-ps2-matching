@@ -27,6 +27,8 @@ matched:
 - dispatchModel2DNoFog
 - gifTag128
 - initVu1DispatchStuff
+- maxCopyLinePacketSize
+- maxCopyTriPacketSize
 - openVU1Batch2D
 - openVU1LightingBatch
 - openVU1MatrixBatch
@@ -45,8 +47,6 @@ matched:
 - skyInstUnused2
 - skyInstUnused3
 - skyInstUnused4
-- maxCopyLinePacketSize
-- maxCopyTriPacketSize
 - skyScreenCentreQW
 - skyScreenOffsetQW
 - skyTLClipperMode
@@ -70,3 +70,6 @@ constants:
   initVu1DispatchStuff+0x1c4: 0x00663244
   initVu1DispatchStuff+0x1e8: 0x00663248
   rcsid: 0x0064F3D8
+shared:
+  initVu1DispatchStuff+0xb8: 0x00663240
+  skyVU1CameraSetup+0x1a0: 0x00663240

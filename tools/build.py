@@ -340,12 +340,13 @@ VUDATA_SYMBOL = re.compile(r"^([0-9a-f]{8}) [DdT] (\S+)$", re.M)
 
 def assemble_vu(src: Path, obj: Path) -> dict[str, bytes]:
     """Assemble a VU source with ee-dvp-as into an object of a section per DMA chain (.rodata.<name>, like the
-    others' -fdata-sections): ee-dvp-as puts a source's `.data` in .vudata, with its own overlay tables beside it.
-    Each global label in .vudata starts a chain, which runs to the next one. Returns name -> bytes."""
+    others' -fdata-sections): ee-dvp-as puts a source's `.data` in .vudata, with its own overlay tables beside it,
+    and a `.section .data` in .data (the chains the game has among its data, not with the other VU code: one of
+    the two is empty). Each global label starts a chain, which runs to the next one. Returns name -> bytes."""
     obj.parent.mkdir(parents=True, exist_ok=True)
     dvp, blob, wrapper = (obj.with_name(obj.name + ext) for ext in (".dvp.o", ".bin", ".s"))
     run([*dvp_as_command(), "-I", str(src.parent), "-o", str(dvp), str(src)])
-    run([PREFIX + "objcopy", "-O", "binary", "-j", ".vudata", str(dvp), str(blob)])
+    run([PREFIX + "objcopy", "-O", "binary", "-j", ".vudata", "-j", ".data", str(dvp), str(blob)])
     data = blob.read_bytes()
     nm = subprocess.run([PREFIX + "nm", "-g", "--defined-only", str(dvp)], capture_output=True, text=True, check=True)
     starts = sorted((int(a, 16), name) for a, name in VUDATA_SYMBOL.findall(nm.stdout))

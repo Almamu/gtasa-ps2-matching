@@ -30,8 +30,11 @@
 ; being written), vi05 the output pointer; lighting: vi02 the light, vi03 its type / the vertex, vf08-vf11
 ; VU1_LIGHT_MATRIX, vf03 VU1_SURF_PROPS; transform: vf28-vf31 the screen-scaled camera matrix, vf02 the screen
 ; offset and z shift, vf01 the GIF tag.
+;
+; The chains are in the game's .data (0x604D70), among the other files' data, not in .vudata with the other VU
+; sources' chains: `.section .data`, which ee-dvp-as keeps as .data (`.data` alone it puts in .vudata).
 
-	.data
+	.section .data
 
 	; VU1 memory RenderWare's driver fills before a batch (names are ours): the lights (ps2allatomic.c, at the
 	; atomic pipeline's VIF offset, 0x3D0 by default), the camera block (skyinst.c's openVU1LightingBatch, from

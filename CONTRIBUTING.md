@@ -1294,6 +1294,35 @@ says which: each member the game has, and where each of its sections is, in link
   whose asm the build deleted for it), as it does crt0's and Metrowerks' runtime's (`LIBRARIES`), and their data
   (`config/library_data.txt`).
 
+## The plain link
+
+`tools/build.py` matches by placing every function and variable at its original address with GNU ld. The original
+wasn't built that way: it was one Metrowerks link (mwldps2) of whole objects, main and the eight overlays together,
+with the stock CodeWarrior PS2 linker command file (one main segment, one overlay group of MWo3 overlays at
+`0x88D980`). The end state is that build: a Makefile and a committed LCF, with none of build.py's per-symbol
+machinery (the per-symbol linker script, `constants`/`shared`/`copies`/`borrows`, object surgery).
+
+`python tools/plain-link.py` measures how far that is. It compiles every unit as it is (EE GCC units as whole
+files, VU sources with ee-dvp-as's own sections), takes the library objects from their archives, links them all with
+mwldps2 in the original's file order with dead stripping on, and writes `build/plain-link/report.txt`: per section
+and per overlay, where the link puts it against the original, how many symbols are at their original address and
+have the original's bytes, and the literal pool (mwld's `LITERAL`) against the original's. What nothing builds yet
+(crt0, a few Metrowerks runtime and library pieces) goes in as the original's bytes. It doesn't change anything
+build.py produces.
+
+What it has shown so far:
+
+- mwld builds the literal pool itself, duplicates and sharing included (2π ×48, −π ×46): the plain link has the
+  original's pool to within a few entries. Its order is the order the linker's walk from the entry reaches each
+  function's literals, so it follows the code, not the link order.
+- Nothing folded identical functions: the names in `config/symbol_aliases*.auto.txt` are identical copies the
+  original's dead stripping removed, or another name for the same function. A call through such a name is a
+  call the plain link can't resolve, so the source has to call the function by the name its definition has
+  (C linkage included).
+- A source both main and an overlay build from (a unit in each target) was two files: the overlay's part goes in
+  an `_overlay` file (`VehiclePipelinePS2_overlay.cpp`). Overlays' small data stays in main, so an overlay file can
+  have a main unit for its `.sdata`/`.sbss` constants.
+
 ## Hand-written config
 
 - `config/symbol_addrs.txt` (and `symbol_addrs.<overlay>.txt`): hand-given names, mangled

@@ -6,23 +6,12 @@
 #include <rpmatfx.h>
 #include <string.h>
 
-RwBool CreateVehicleEnvMapPipeline();  // 0x0089D430, name invented
-
 // the vehicles' dirt texture, which CFileLoader's overlay loads and the car pipeline (VehiclePipelinePS2.cpp) draws
 // with (0x66C4D8, name inferred), and the dirt level CVehicle::Render stores for it (0x66C4DC): this file's .sbss
 RwTexture *gDirtTexture;
 UInt8 CCarFXRenderer::ms_nDirtLevel;
 
-RwBool CVehicleRendererPS2::Initialise()
-{
-    if (!CreateVehicleEnvMapPipeline())
-        return FALSE;
-
-    if (!CVehiclePipelinePS2::CreatePipe())
-        return FALSE;
-
-    return TRUE;
-}
+// CVehicleRendererPS2::Initialise is INIT.PM's: VehicleRendererPS2_overlay.cpp
 
 // The PS2's CCarFXRenderer::RegisterPlugins is this unit's (3c8cf0, which PluginAttach calls at 246660 between
 // CCustomBuildingRenderer::PluginAttach and BreakablePluginAttach): it registers the env map plugins (508120)

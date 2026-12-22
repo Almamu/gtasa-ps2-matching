@@ -90,8 +90,8 @@ RwBool SuspendGameGraphics()
     return TRUE;
 }
 
-// Inferred name. This releases both Sky gallery rasters.
-RwBool DestroyGalleryRasters()
+// Inferred name. This releases both Sky gallery rasters. C linkage: basky.c's SkySystem calls it
+extern "C" RwBool DestroyGalleryRasters()
 {
     const RwBool deviceOpen = skyDeviceStarted;
     if (deviceOpen)

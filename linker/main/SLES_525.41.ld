@@ -51932,7 +51932,7 @@ SECTIONS
         build/asm/main/data/sdata/D_00663234.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00663238.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_0066323C.sdata.s.o(.sdata);
-        build/asm/main/data/sdata/skyGuardBandHalfSize.sdata.s.o(.sdata);
+        build/asm/main/data/sdata/D_00663240.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00663244.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00663248.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_0066324C.sdata.s.o(.sdata);

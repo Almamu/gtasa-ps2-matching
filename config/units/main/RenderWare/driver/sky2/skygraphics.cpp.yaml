@@ -6,7 +6,7 @@ matched:
 - skyDrawBuffer1Entry
 - skyDispBuffer0Entry
 - skyDispBuffer1Entry
-- DestroyGalleryRasters__Fv
+- DestroyGalleryRasters
 - ResumeGameGraphics__Fv
 - SkyCreateDBRaster
 - SkyCreateFBRaster

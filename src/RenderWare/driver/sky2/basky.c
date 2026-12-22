@@ -935,7 +935,9 @@ const RwVideoMode *skyCurrentVideoMode = NULL;
 RwBool skyTexCacheRestoreRequired = FALSE;
 extern void skyTexCacheRestoreRaster(void);
 extern void skyVU1CameraSetup(RwCamera *camera);
-extern RwReal skyGuardBandHalfSize; /* the guard band's half size */
+/* the guard band's half size: a literal both this file and the other sky2 file use (the game's one
+ * pool entry at 0x663240 is the linker sharing them) */
+#define SKYGUARDBANDHALFSIZE ((RwReal)2047.9374f)
 u_long skyXOffset = 0; /* the display's XYOFFSET x and y */
 u_long skyYOffset = 0;
 extern RwReal _rwV3dNormalize(RwV3d *out, const RwV3d *in);
@@ -1073,11 +1075,11 @@ RwBool SkyCameraBeginUpdate(void *out, void *cameraIn, RwInt32 flags)
         RwV3d *frustumVerts = cameraExt->frustumCorners;
         RwFrustumPlane *frustumPlanes = cameraExt->frustumPlanes;
 
-        yScale = ((skyGuardBandHalfSize - (RwReal)(RwCameraGetRaster(camera)->height >> 1)) /
+        yScale = ((SKYGUARDBANDHALFSIZE - (RwReal)(RwCameraGetRaster(camera)->height >> 1)) /
                       (RwReal)(RwCameraGetRaster(camera)->height >> 1) -
                   1.0f) *
                  0.5f;
-        xScale = ((skyGuardBandHalfSize - (RwReal)(RwCameraGetRaster(camera)->width >> 1)) /
+        xScale = ((SKYGUARDBANDHALFSIZE - (RwReal)(RwCameraGetRaster(camera)->width >> 1)) /
                       (RwReal)(RwCameraGetRaster(camera)->width >> 1) -
                   1.0f) *
                  0.5f;

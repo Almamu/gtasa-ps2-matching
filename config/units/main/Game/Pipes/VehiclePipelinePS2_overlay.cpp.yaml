@@ -1,0 +1,4 @@
+src: src/Game/Pipes/VehiclePipelinePS2_overlay.cpp
+flags: -O4,p -pragma 'cpp_extensions on'
+constants:
+  CreatePipe__19CVehiclePipelinePS2Fv+0x38: 0x0066CC60

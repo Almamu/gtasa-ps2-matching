@@ -682,7 +682,6 @@ void ReadPlayerCoordsFile()
 }
 
 RwBool InitialiseVehicleRendererPS2Texture();
-void EmptyStreamingFunction0();
 
 bool CGame::Init2(const char *pDatFile)
 {
@@ -718,7 +717,7 @@ bool CGame::Init2(const char *pDatFile)
         return false;
 
     LoadingScreen("Loading the Game", "Setup streaming", NULL);
-    EmptyStreamingFunction0();
+    CStreaming::LoadInitialVehicles();
     CStreaming::LoadInitialPeds();
     CStreaming::LoadAllRequestedModels(false);
 

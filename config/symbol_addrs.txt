@@ -2334,7 +2334,6 @@ skyAlphaBlendTableDefault = 0x00600D58;
 saGStandards = 0x00600D98; // (GTA III's name)
 dGSkyDevice = 0x00600E78; // (GTA III's name)
 skyDefaultVifPrograms = 0x00600EC0;
-skyGuardBandHalfSize = 0x00663240;
 skyCurrentVideoMode = 0x006679F8;
 skyTexCacheOpened = 0x006679FC;
 skyDeviceStopped = 0x00667A00;
