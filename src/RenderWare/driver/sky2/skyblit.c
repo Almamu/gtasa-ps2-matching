@@ -19,7 +19,7 @@ extern u_long skyZbuf_1;
 extern u_long skyFrame_1;
 extern u_long skyXyoffset_1;
 extern u_long skyTex1_1;
-u_long D_0066C358;
+u_long skySavedTex1_1;
 extern u_long skyAlpha_1;
 extern u_long skyTest_1;
 extern RwRaster *skyTextureRaster;
@@ -323,13 +323,13 @@ void skyBlitRasterSetTexRegs(RwRaster *raster)
 
 extern RwRaster *RwRasterSubRaster(RwRaster *subRaster, RwRaster *raster, RwRect *rect);
 extern void RpSkyTexCacheReleaseRaster(RwRaster *raster);
-// The sky driver's sprite helpers (no symbols yet): called once before the strips (with the camera raster type), once
+// The sky driver's sprite helpers (spriteSetup and spriteUnsetup as GTA III's; spriteRender invented): called once before the strips (with the camera raster type), once
 // per strip (screen corners, texel coordinates in 1/16ths, alpha blending on or off) and once after them.
-extern void func_0035B830(RwInt32 type);
+extern void spriteSetup(RwInt32 type);
 extern /* One sprite of a blit: the corners on screen and the texel coordinates in 1/16ths, alpha blended or not */
-void func_0035BA88(RwInt32 x0, RwInt32 y0, RwInt32 x1, RwInt32 y1, RwInt32 u0, RwInt32 v0, RwInt32 u1,
+void spriteRender(RwInt32 x0, RwInt32 y0, RwInt32 x1, RwInt32 y1, RwInt32 u0, RwInt32 v0, RwInt32 u1,
                           RwInt32 v1, RwBool blend);
-extern void func_0035BC00(void);
+extern void spriteUnsetup(void);
 extern RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
 extern void _rwDMAAddPURef(void *header);
 extern int DIntr(void);
@@ -495,7 +495,7 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
         RwUInt32 maxRows = 64;
         RwUInt32 remaining;
 
-        func_0035B830(2);
+        spriteSetup(2);
         while ((remaining = srcEnd - srcY))
         {
             RwUInt32 rows = remaining;
@@ -512,12 +512,12 @@ RwBool _rwSkyRasterRender(void *rasterIn, void *positionIn, RwInt32 flags)
             RwRasterSubRaster(blitRaster[rasterNum], raster, &srcRect);
             skyBlitRasterSetTexRegs(blitRaster[rasterNum]);
             skyTexCacheAccessRaster(blitRaster[rasterNum], FALSE);
-            func_0035BA88(dstRect.x, dstY, dstRect.x + dstRect.w, dstY + rows, 8, 8, (srcRect.w << 4) - 8,
+            spriteRender(dstRect.x, dstY, dstRect.x + dstRect.w, dstY + rows, 8, 8, (srcRect.w << 4) - 8,
                           (srcRect.h << 4) - 8, TRUE);
             dstY += rows;
             rasterNum ^= 1;
         }
-        func_0035BC00();
+        spriteUnsetup();
 
         DIntr();
         ext->dmaRefCount++;
@@ -979,7 +979,7 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
         RwUInt32 maxRows = 64;
         RwUInt32 remaining;
 
-        func_0035B830(2);
+        spriteSetup(2);
         while ((remaining = srcEnd - srcY))
         {
             RwUInt32 rows = remaining;
@@ -998,12 +998,12 @@ RwBool _rwSkyRasterRenderScaled(void *rasterIn, void *rectIn, RwInt32 flags)
             RwRasterSubRaster(blitRaster[rasterNum], raster, &srcRect);
             skyBlitRasterSetTexRegs(blitRaster[rasterNum]);
             skyTexCacheAccessRaster(blitRaster[rasterNum], FALSE);
-            func_0035BA88(dstRect.x, dstY >> 16, dstRect.x + dstRect.w, (dstY + dstRows) >> 16, 8, 8,
+            spriteRender(dstRect.x, dstY >> 16, dstRect.x + dstRect.w, (dstY + dstRows) >> 16, 8, 8,
                           (srcRect.w << 4) - 8, (srcRect.h << 4) - 8, TRUE);
             dstY += dstRows;
             rasterNum ^= 1;
         }
-        func_0035BC00();
+        spriteUnsetup();
 
         DIntr();
         ext->dmaRefCount++;
@@ -1560,7 +1560,7 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
         RwUInt32 maxRows = 64;
         RwUInt32 remaining;
 
-        func_0035B830(2);
+        spriteSetup(2);
         while ((remaining = srcEnd - srcY))
         {
             RwUInt32 rows = remaining;
@@ -1577,12 +1577,12 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
             RwRasterSubRaster(blitRaster[rasterNum], raster, &srcRect);
             skyBlitRasterSetTexRegs(blitRaster[rasterNum]);
             skyTexCacheAccessRaster(blitRaster[rasterNum], FALSE);
-            func_0035BA88(dstRect.x, dstY, dstRect.x + dstRect.w, dstY + rows, 8, 8, (srcRect.w << 4) - 8,
+            spriteRender(dstRect.x, dstY, dstRect.x + dstRect.w, dstY + rows, 8, 8, (srcRect.w << 4) - 8,
                           (srcRect.h << 4) - 8, FALSE);
             dstY += rows;
             rasterNum ^= 1;
         }
-        func_0035BC00();
+        spriteUnsetup();
 
         DIntr();
         ext->dmaRefCount++;
@@ -1920,7 +1920,7 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
 #define ADD_TO_PKT(_q) MACRO_START { *_rwDMAPktPtr++ = (_q); } MACRO_STOP
 
 /* One sprite of a blit: the corners on screen and the texel coordinates in 1/16ths, alpha blended or not */
-void func_0035BA88(RwInt32 x0, RwInt32 y0, RwInt32 x1, RwInt32 y1, RwInt32 u0, RwInt32 v0, RwInt32 u1, RwInt32 v1,
+void spriteRender(RwInt32 x0, RwInt32 y0, RwInt32 x1, RwInt32 y1, RwInt32 u0, RwInt32 v0, RwInt32 u1, RwInt32 v1,
                    RwBool blend)
 {
     RwUInt128 ltmp;
@@ -1979,9 +1979,9 @@ void func_0035BA88(RwInt32 x0, RwInt32 y0, RwInt32 x1, RwInt32 y1, RwInt32 u0, R
 
 /* Sets the GS up to draw sprites into skyCurRas: a camera raster (type 2) takes colour only (no Z writes, dithered
  * below 24 bits), a Z buffer depth only (no colour writes). The depth test always passes, the alpha test is off, the
- * blend is source over destination, TEX1's filters are bilinear (the old setting kept for func_0035BC00) and XYOFFSET_1
+ * blend is source over destination, TEX1's filters are bilinear (the old setting kept for spriteUnsetup) and XYOFFSET_1
  * is the raster's offset, moved by the field being drawn when the display is interlaced. */
-void func_0035B830(RwInt32 type)
+void spriteSetup(RwInt32 type)
 {
     RwUInt128 ltmp;
     u_long tmp;
@@ -2036,7 +2036,7 @@ void func_0035B830(RwInt32 type)
     MAKE128(ltmp, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(0, 1, 0, 1, 0));
     ADD_TO_PKT(ltmp);
 
-    D_0066C358 = skyTex1_1;
+    skySavedTex1_1 = skyTex1_1;
     skyTex1_1 = (skyTex1_1 & ~0x1E0) | 0x60;
 
     tmp = ((u_long)(skyCurRas->nOffsetX & 0xFFF) << 4) | ((u_long)(skyCurRas->nOffsetY & 0xFFF) << 36);
@@ -2053,9 +2053,9 @@ void func_0035B830(RwInt32 type)
     ADD_TO_PKT(ltmp);
 }
 
-/* Puts back what func_0035B830 changed: FRAME_1, ZBUF_1, ALPHA_1, TEX1's filters and both XYOFFSETs. TEST_1 is left
+/* Puts back what spriteSetup changed: FRAME_1, ZBUF_1, ALPHA_1, TEX1's filters and both XYOFFSETs. TEST_1 is left
  * as it is, and the texture cache forgets the last texture uploaded. */
-void func_0035BC00(void)
+void spriteUnsetup(void)
 {
     RwUInt128 ltmp;
     u_long tmp;
@@ -2075,7 +2075,7 @@ void func_0035BC00(void)
     MAKE128(ltmp, SCE_GS_ALPHA_1, skyAlpha_1);
     ADD_TO_PKT(ltmp);
 
-    skyTex1_1 = (skyTex1_1 & ~0x1E0) | (D_0066C358 & 0x1E0);
+    skyTex1_1 = (skyTex1_1 & ~0x1E0) | (skySavedTex1_1 & 0x1E0);
 
     tmp = skyXyoffset_1 & ~((u_long)1 << 35);
     if (_rwDMAFieldMode)
@@ -2107,7 +2107,7 @@ RwBool _rwSkyRasterClearRect(void *unused, void *rectangle, RwInt32 color)
     case rwRASTERTYPEZBUFFER:
     case rwRASTERTYPECAMERA:
     {
-        func_0035B830(skyCurRas->cType);
+        spriteSetup(skyCurRas->cType);
 
         if (((skyCurRas->cFormat << 8) & rwRASTERFORMATPIXELFORMATMASK) == rwRASTERFORMAT1555)
         {
@@ -2170,7 +2170,7 @@ RwBool _rwSkyRasterClearRect(void *unused, void *rectangle, RwInt32 color)
             ADD_TO_PKT(ltmp);
         }
 
-        func_0035BC00();
+        spriteUnsetup();
         return TRUE;
     }
     case rwRASTERTYPENORMAL:

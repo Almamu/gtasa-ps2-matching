@@ -10,8 +10,8 @@
 ;
 ; What the programs share:
 ;   - The input: the PS2All material pipeline's clusters, one qword each, interleaved per primitive in the order of
-;     their cluster slots (func_003954D8), the stride the pipeline's func_00395768 call gives; a batch is ITOP
-;     primitives. The pipeline's VIF offset (func_00395AE0) is where the second input buffer starts: the programs keep
+;     their cluster slots (RxPipelineNodePS2AllMatGenerateCluster), the stride the pipeline's RxPipelineNodePS2AllMatSetTriangleVUBufferSizes call gives; a batch is ITOP
+;     primitives. The pipeline's VIF offset (RxPipelineNodePS2AllMatSetVIFOffset) is where the second input buffer starts: the programs keep
 ;     both buffers' addresses (TOPS and the other) and swap them after each batch instead of reading XTOP again.
 ;   - The transform: RenderWare's object-to-camera matrix (VU1_MATRIX, w = z) folded with the raster's size into an
 ;     object-to-screen matrix (vf01-vf04): each row's x, y less half its w, times the width and height, the last

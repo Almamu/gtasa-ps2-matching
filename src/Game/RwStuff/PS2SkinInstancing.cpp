@@ -10,7 +10,7 @@ struct PS2SkinGlobals
 };
 
 extern PS2SkinGlobals _rpSkinGlobals;
-extern "C" RwBool func_00392DF0(RxPS2AllPipeData *pData); // RpAtomicPS2AllInstance
+extern "C" RwBool RpAtomicPS2AllInstanceCallBack(RxPS2AllPipeData *pData); // RpAtomicPS2AllInstance
 extern "C" void _rpSkinWeightsInstancing(RpMesh *pMesh, const RpSkin *pSkin, void *pWeightCluster);
 
 extern "C" RwBool RpPDS_G3_Skin_PS2AllInstanceCallBack(RxPS2AllPipeData *pData,
@@ -22,7 +22,7 @@ extern "C" RwBool RpPDS_G3_Skin_PS2AllInstanceCallBack(RxPS2AllPipeData *pData,
     {
         RwUInt8 *skinData = reinterpret_cast<RwUInt8 *>(geometry) + _rpSkinGlobals.geometryOffset;
         const RpSkin *skin = *reinterpret_cast<RpSkin *const *>(skinData);
-        func_00392DF0(pData);
+        RpAtomicPS2AllInstanceCallBack(pData);
         _rpSkinWeightsInstancing(pData->mesh, skin, clusterData[0]);
     }
 

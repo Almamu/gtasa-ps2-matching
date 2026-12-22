@@ -71,9 +71,9 @@ skyInstUnused4 = 0x00667AEC;
 gTextureCacheUnused1 = 0x00667AF8;
 gTextureCacheUnused2 = 0x00667AFC;
 
-// ps2allmaterial.c's .sdata words that nothing refers to, after Im3D's mesh cache (D_00667BE8)
-D_00667BF0 = 0x00667BF0;
-D_00667BF4 = 0x00667BF4;
+// ps2allmaterial.c's .sdata words that nothing refers to, after Im3D's mesh cache (skyIm3DMeshCache)
+skyIm3DUnused0 = 0x00667BF0;
+skyIm3DUnused1 = 0x00667BF4;
 
 // The Sky driver's variables only C code (or nothing) refers to, which the units place under these names
 skyStartVif1Chain = 0x0064B600;
@@ -82,10 +82,10 @@ skyDmaRet1Tag = 0x00600F80;
 skyVifFlush3QW = 0x00600FB0;
 skyDmaCnt0Tag = 0x006010D0;
 skyVU1MatrixUnpackTag = 0x00601110;
-D_00601530 = 0x00601530;
-D_00601550 = 0x00601550;
-D_00601570 = 0x00601570;
-D_00601580 = 0x00601580;
+RxClPS2xyz = 0x00601530;
+RxClPS2uv = 0x00601550;
+RxClPS2rgba = 0x00601570;
+RxClPS2normal = 0x00601580;
 skyPageWidths = 0x0064E960;
 skyPageHeights = 0x0064E9E0;
 skyBlockOffsetsPSMCT32 = 0x0064EA60;
@@ -101,7 +101,7 @@ skyDisplayChain0 = 0x00829DC0;
 skyDisplayChain1 = 0x00829F00;
 skyDisplayChain2 = 0x0082A040;
 skyDisplayChain3 = 0x0082A180;
-D_0082AA40 = 0x0082AA40;
+skyLightsPacket = 0x0082AA40;
 
 // RenderWare Sky GS state, from the Sky SDK declarations and the basky object layout.
 skyTest_1 = 0x00667A30;
@@ -1909,10 +1909,10 @@ D_00667B8C = 0x00667B8C;
 D_00667BC0 = 0x00667BC0;
 skyVU1InitUpload = 0x00600FC0;
 D_0064F440 = 0x0064F440;
-D_006014F0 = 0x006014F0;
-D_00601500 = 0x00601500;
-D_00601510 = 0x00601510;
-D_00601520 = 0x00601520;
+RxClPS2DMAChain = 0x006014F0;
+RxClPS2LightsBlock = 0x00601500;
+RxClPS2DMASessionRecord = 0x00601510;
+RxClPS2Mesh = 0x00601520;
 D_0064F9A8 = 0x0064F9A8;
 
 // Palette quantizer depth accessors identified in the SDK palquant object.

@@ -46,16 +46,16 @@ struct PS2MaterialVUCode
     RwUInt32 slots;
 };
 
-extern "C" RxNodeDefinition *func_00395758();
-extern "C" RxPipelineNode *func_003954D8(RxPipelineNode *node, const PS2MaterialCluster *definition, RwUInt32 type);
-extern "C" RxPipelineNode *func_00395898(RxPipelineNode *node, RwInt32 batchCount, RwInt32 verticesPerBatch,
+extern "C" RxNodeDefinition *RxNodeDefinitionGetPS2AllMat();
+extern "C" RxPipelineNode *RxPipelineNodePS2AllMatGenerateCluster(RxPipelineNode *node, const PS2MaterialCluster *definition, RwUInt32 type);
+extern "C" RxPipelineNode *RxPipelineNodePS2AllMatSetLineVUBufferSizes(RxPipelineNode *node, RwInt32 batchCount, RwInt32 verticesPerBatch,
     RwInt32 listPrimitivesPerBatch);
-extern "C" RxPipelineNode *func_00395768(RxPipelineNode *node, RwInt32 batchCount, RwInt32 verticesPerBatch,
+extern "C" RxPipelineNode *RxPipelineNodePS2AllMatSetTriangleVUBufferSizes(RxPipelineNode *node, RwInt32 batchCount, RwInt32 verticesPerBatch,
     RwInt32 listPrimitivesPerBatch);
-extern "C" RxPipelineNode *func_003959C0(RxPipelineNode *node, RwInt32 batchCount, RwInt32 verticesPerBatch);
-extern "C" RxPipelineNode *func_00395AE0(RxPipelineNode *node, RwUInt32 vuDataSize);
-extern "C" RxPipelineNode *func_00395B10(RxPipelineNode *node, const RwUInt32 *const *programs, RwUInt32 slots);
-extern "C" RxPipelineNode *func_00395B90(RxPipelineNode *node, RwUInt32 callbackType, void (*callback)());
+extern "C" RxPipelineNode *RxPipelineNodePS2AllMatSetPointListVUBufferSize(RxPipelineNode *node, RwInt32 batchCount, RwInt32 verticesPerBatch);
+extern "C" RxPipelineNode *RxPipelineNodePS2AllMatSetVIFOffset(RxPipelineNode *node, RwUInt32 vuDataSize);
+extern "C" RxPipelineNode *RxPipelineNodePS2AllMatSetVU1CodeArray(RxPipelineNode *node, const RwUInt32 *const *programs, RwUInt32 slots);
+extern "C" RxPipelineNode *RxPipelineNodePS2AllMatSetCallBack(RxPipelineNode *node, RwUInt32 callbackType, void (*callback)());
 
 extern "C" RwInt32 _rwerror(RwInt32 code, ...);
 extern "C" RwError *RwErrorSet(RwError *error);
@@ -78,31 +78,31 @@ extern "C" RxPipeline *RpPDSSkyMatPipeCreate(PS2DefaultMaterialPipelineDefinitio
     pipeline->pluginData = definition->pipelineId;
 
     RxLockedPipe *locked = RxPipelineLock(pipeline);
-    RxNodeDefinition *matNode = func_00395758();
+    RxNodeDefinition *matNode = RxNodeDefinitionGetPS2AllMat();
     locked = RxLockedPipeAddFragment(locked, NULL, matNode, NULL);
 
     RxPipelineNode *node = RxPipelineFindNodeByName(locked, matNode->name, NULL, NULL);
     const RwUInt32 numClusters = sizeof(definition->clusters) / sizeof(definition->clusters[0]);
     for (i = 0; i < numClusters && definition->clusters[i].cluster; ++i)
-        func_003954D8(node, definition->clusters[i].cluster, definition->clusters[i].index);
+        RxPipelineNodePS2AllMatGenerateCluster(node, definition->clusters[i].cluster, definition->clusters[i].index);
 
     switch (definition->primitiveConfig[PS2_MATERIAL_PRIMITIVE_TYPE])
     {
     case rwPRIMTYPELINELIST:
     case rwPRIMTYPEPOLYLINE:
-        func_00395898(node, definition->primitiveConfig[PS2_MATERIAL_BATCH_COUNT],
+        RxPipelineNodePS2AllMatSetLineVUBufferSizes(node, definition->primitiveConfig[PS2_MATERIAL_BATCH_COUNT],
             definition->primitiveConfig[PS2_MATERIAL_VERTICES_PER_BATCH],
             definition->primitiveConfig[PS2_MATERIAL_LIST_PRIMITIVES_PER_BATCH]);
         break;
     case rwPRIMTYPETRILIST:
     case rwPRIMTYPETRISTRIP:
     case rwPRIMTYPETRIFAN:
-        func_00395768(node, definition->primitiveConfig[PS2_MATERIAL_BATCH_COUNT],
+        RxPipelineNodePS2AllMatSetTriangleVUBufferSizes(node, definition->primitiveConfig[PS2_MATERIAL_BATCH_COUNT],
             definition->primitiveConfig[PS2_MATERIAL_VERTICES_PER_BATCH],
             definition->primitiveConfig[PS2_MATERIAL_LIST_PRIMITIVES_PER_BATCH]);
         break;
     case rwPRIMTYPEPOINTLIST:
-        func_003959C0(node, definition->primitiveConfig[PS2_MATERIAL_BATCH_COUNT],
+        RxPipelineNodePS2AllMatSetPointListVUBufferSize(node, definition->primitiveConfig[PS2_MATERIAL_BATCH_COUNT],
             definition->primitiveConfig[PS2_MATERIAL_VERTICES_PER_BATCH]);
         break;
     case rwPRIMTYPENAPRIMTYPE:
@@ -113,14 +113,14 @@ extern "C" RxPipeline *RpPDSSkyMatPipeCreate(PS2DefaultMaterialPipelineDefinitio
 
     RxPipeline *unlocked = RxLockedPipeUnlock(locked);
     node = RxPipelineFindNodeByName(unlocked, matNode->name, NULL, NULL);
-    node = func_00395AE0(node, definition->primitiveConfig[PS2_MATERIAL_VU_DATA_SIZE]);
+    node = RxPipelineNodePS2AllMatSetVIFOffset(node, definition->primitiveConfig[PS2_MATERIAL_VU_DATA_SIZE]);
     // The block at 0x00667D20 holds the VU program table pointer and slot count.
     const PS2MaterialVUCode *vuCode = reinterpret_cast<const PS2MaterialVUCode *>(definition->vuPrograms);
-    func_00395B10(node, vuCode->programs, vuCode->slots);
-    node = func_00395B90(node, PS2_MATERIAL_MESH_INSTANCE_TEST, definition->callbacks[0]);
-    node = func_00395B90(node, PS2_MATERIAL_ALLOCATE, definition->callbacks[1]);
-    node = func_00395B90(node, PS2_MATERIAL_INSTANCE, definition->callbacks[2]);
-    node = func_00395B90(node, PS2_MATERIAL_BRIDGE, definition->callbacks[3]);
-    func_00395B90(node, PS2_MATERIAL_POST_MESH, definition->callbacks[4]);
+    RxPipelineNodePS2AllMatSetVU1CodeArray(node, vuCode->programs, vuCode->slots);
+    node = RxPipelineNodePS2AllMatSetCallBack(node, PS2_MATERIAL_MESH_INSTANCE_TEST, definition->callbacks[0]);
+    node = RxPipelineNodePS2AllMatSetCallBack(node, PS2_MATERIAL_ALLOCATE, definition->callbacks[1]);
+    node = RxPipelineNodePS2AllMatSetCallBack(node, PS2_MATERIAL_INSTANCE, definition->callbacks[2]);
+    node = RxPipelineNodePS2AllMatSetCallBack(node, PS2_MATERIAL_BRIDGE, definition->callbacks[3]);
+    RxPipelineNodePS2AllMatSetCallBack(node, PS2_MATERIAL_POST_MESH, definition->callbacks[4]);
     return pipeline;
 }

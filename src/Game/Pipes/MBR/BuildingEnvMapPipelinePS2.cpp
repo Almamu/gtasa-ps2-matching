@@ -61,7 +61,7 @@ struct RxPS2AllPipeData
     RwRGBA matCol;
 };
 
-extern "C" RwBool func_00393E18(RxPS2AllPipeData *pData);
+extern "C" RwBool RpMeshPS2AllMeshInstanceTestCallBack(RxPS2AllPipeData *pData);
 extern "C" void DebugPipelineMeshInstance(RxPS2AllPipeData *pData, const RwChar *pPipelineName);
 void RestoreEnvMapGSState();
 
@@ -69,7 +69,7 @@ void RestoreEnvMapGSState();
 // Callback names are invented.
 RwBool BuildingDNEnvMapInstanceTest(RxPS2AllPipeData *pData)
 {
-    return func_00393E18(pData);
+    return RpMeshPS2AllMeshInstanceTestCallBack(pData);
 }
 
 RwBool BuildingDNEnvMapInstance(RxPS2AllPipeData *pData)
@@ -175,7 +175,7 @@ RwFrame *GetBuildingEnvMapViewMatrix(const BuildingPipelineObjectData *pData, Rw
 
 RwBool BuildingEnvMapInstanceTest(RxPS2AllPipeData *pData)
 {
-    return func_00393E18(pData);
+    return RpMeshPS2AllMeshInstanceTestCallBack(pData);
 }
 
 RwBool BuildingEnvMapInstance(RxPS2AllPipeData *pData)

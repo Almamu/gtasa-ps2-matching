@@ -3,23 +3,23 @@ compiler: ee-gcc2.95.3-136
 flags: -O3 -funroll-loops -freduce-all-givs
 matched:
 - _rwImageFindAlphaType
-- func_00346F48
-- func_003473D0
-- func_003477F0
-- func_00347BE0
-- func_00348000
-- func_00348478
-- func_003486B0
-- func_003488A0
-- func_00348B38
-- func_00348CE8
-- func_00348E88
-- func_00349020
-- func_003492C0
-- func_003494F8
-- func_00349830
-- func_00349B48
-- func_00349D68
-- func_00349F98
+- _rwRasterSetFromImage8888
+- _rwRasterSetFromImage888
+- _rwRasterSetFromImage4444
+- _rwRasterSetFromImage1555
+- _rwRasterSetFromImage565
+- _rwRGBAFromImage8
+- _rwRGBAFromImage32
+- _rwImageFindNearestPaletteColor
+- _rwImageSetFromRaster8888
+- _rwImageSetFromRaster888
+- _rwImageSetFromRaster4444
+- _rwImageSetFromRaster1555
+- _rwImageSetFromRaster565
+- _rwMipmapRasterSetFromImage8888
+- _rwMipmapRasterSetFromImage888
+- _rwMipmapRasterSetFromImage4444
+- _rwMipmapRasterSetFromImage1555
+- _rwMipmapRasterSetFromImage565
 constants:
-  ImageSamplers: 0x00600430
+  mipmapPixFns: 0x00600430

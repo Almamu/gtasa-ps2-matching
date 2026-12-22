@@ -7,7 +7,7 @@ matched:
 - RpSkyGetDisplayBufferRaster
 - RpSkyGetTrueTSClipper
 - RpSkySelectTrueTSClipper
-- SetPipelineClippingEnabled
-- func_0035AF60
+- RpSkySelectTrueTLClipper
+- RpSkyGetTrueTLClipper
 constants:
   GetSkyRenderState+0xc: 0x0064EEF0

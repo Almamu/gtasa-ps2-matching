@@ -78,7 +78,7 @@ RwBool CGrassRenderer::DrawTriPlants(PPTriPlant *triPlants, RwInt32 numTriPlants
 
     if (triPlants)
     {
-        RwBool clip = func_0035AF60();
+        RwBool clip = RpSkyGetTrueTLClipper();
         gGrassTriangles = triPlants;
         PS2Im3DPool *pool = _rwIm3DGetPool();
         pool->elements = gGrassTriangles;
@@ -93,9 +93,9 @@ RwBool CGrassRenderer::DrawTriPlants(PPTriPlant *triPlants, RwInt32 numTriPlants
         pool->stash.numVerts = numTriPlants;
         gGrassPlantModels = plantModelsTab;
         gGrassTextureIndex = 0;
-        SetPipelineClippingEnabled(FALSE);
+        RpSkySelectTrueTLClipper(FALSE);
         RxPipelineExecute(gGrassAtomicPipeline, &pool->stash, TRUE);
-        SetPipelineClippingEnabled(clip);
+        RpSkySelectTrueTLClipper(clip);
         return TRUE;
     }
     return FALSE;

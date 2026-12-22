@@ -19,7 +19,7 @@ matched:
 - StatsSub
 - addvolume
 - assignindex
-- func_0034A408
+- LeafCalcStats
 - nCut
 - splice
 constants:
@@ -32,6 +32,6 @@ constants:
   RepresentativeColor+0x40: 0x00663214
   RepresentativeColor+0x4c: 0x00663218
 shared:
-  func_0034A408+0x84: 0x0066320C
-  func_0034A408+0xa0: 0x00663204
-  func_0034A408+0xa4: 0x00663208
+  LeafCalcStats+0x84: 0x0066320C
+  LeafCalcStats+0xa0: 0x00663204
+  LeafCalcStats+0xa4: 0x00663208

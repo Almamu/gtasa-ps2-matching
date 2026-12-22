@@ -2,8 +2,8 @@ src: src/RenderWare/driver/sky2/ps2meshcache.c
 compiler: ee-gcc2.95.3-136
 flags: -O3 -fno-common
 matched:
-- D_0066C3EC
-- D_0066C3F0
+- meshCacheAtomicOffset
+- meshCacheWorldSectorOffset
 - SkyMeshCachePluginAttach
 - SkyMeshCachePluginConstruct
 - SkyMeshCachePluginDestruct

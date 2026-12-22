@@ -2,10 +2,10 @@ src: src/RenderWare/driver/sky2/skygraphics.cpp
 compiler: ee-gcc2.95.3-136
 flags: -O3 -fstrict-aliasing
 matched:
-- D_0082A408
-- D_0082A418
-- D_0082A428
-- D_0082A438
+- skyDrawBuffer0Entry
+- skyDrawBuffer1Entry
+- skyDispBuffer0Entry
+- skyDispBuffer1Entry
 - DestroyGalleryRasters__Fv
 - ResumeGameGraphics__Fv
 - SkyCreateDBRaster
@@ -15,7 +15,7 @@ matched:
 - SuspendGameGraphics__Fv
 - _rpSkyFrameBufferRastersUpdate
 - _rwSkyFindMSB
-- func_0035A420
+- _rwSkyRasterBuildCameraMipmaps
 constants:
-  func_0035A420+0x1ac: 0x0064EEB0
-  func_0035A420+0x2f8: 0x0064EED0
+  _rwSkyRasterBuildCameraMipmaps+0x1ac: 0x0064EEB0
+  _rwSkyRasterBuildCameraMipmaps+0x2f8: 0x0064EED0

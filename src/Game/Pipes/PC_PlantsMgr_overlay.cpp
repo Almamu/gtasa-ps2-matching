@@ -188,19 +188,19 @@ int32 CPlantSurfPropMgr::LoadPlantsDat(const char *pFilename)
 
 extern RxPipeline *gGrassMaterialPipeline;
 extern RxPipeline *gGrassAtomicPipeline;
-extern "C" RxNodeDefinition *func_00395758();
-extern "C" void func_003954D8(RxPipelineNode *, const PS2MaterialCluster *, RwUInt32);
-extern "C" void func_00395768(RxPipelineNode *, RwUInt32, RwUInt32, RwUInt32);
-extern "C" void func_00395AE0(RxPipelineNode *, RwUInt32);
-extern "C" void func_00395B10(RxPipelineNode *, const RwUInt32 **, RwUInt32);
-extern "C" void func_00395B90(RxPipelineNode *, RwUInt32, void *);
-extern "C" RwBool func_00394E38(void *);
+extern "C" RxNodeDefinition *RxNodeDefinitionGetPS2AllMat();
+extern "C" void RxPipelineNodePS2AllMatGenerateCluster(RxPipelineNode *, const PS2MaterialCluster *, RwUInt32);
+extern "C" void RxPipelineNodePS2AllMatSetTriangleVUBufferSizes(RxPipelineNode *, RwUInt32, RwUInt32, RwUInt32);
+extern "C" void RxPipelineNodePS2AllMatSetVIFOffset(RxPipelineNode *, RwUInt32);
+extern "C" void RxPipelineNodePS2AllMatSetVU1CodeArray(RxPipelineNode *, const RwUInt32 **, RwUInt32);
+extern "C" void RxPipelineNodePS2AllMatSetCallBack(RxPipelineNode *, RwUInt32, void *);
+extern "C" RwBool SkyIm3DPS2AllResEntryAllocCallBack(void *);
 extern "C" RwBool GrassInstanceCallBack(void *, void **);
 extern "C" RwBool GrassBridgeCallBack(void *);
 
-extern const PS2MaterialCluster D_00601540;
-extern const PS2MaterialCluster D_00601560;
-extern const PS2MaterialCluster D_00601570;
+extern const PS2MaterialCluster RxClPS2xyzw;
+extern const PS2MaterialCluster RxClPS2uv2;
+extern const PS2MaterialCluster RxClPS2rgba;
 PS2MaterialCluster gGrassVertex1Cluster;
 PS2MaterialCluster gGrassVertex2Cluster;
 PS2MaterialCluster gGrassVertex3Cluster;
@@ -236,43 +236,43 @@ RxPipeline *CreateGrassMaterialPipeline()  // 0x0089CB00, name invented
     if (pPipeline)
     {
         RxLockedPipe *pLocked = RxPipelineLock(pPipeline);
-        pDefinition = func_00395758();
+        pDefinition = RxNodeDefinitionGetPS2AllMat();
         if (!pDefinition)
             return NULL;
 
         RxLockedPipeAddFragment(pLocked, NULL, pDefinition, NULL);
         pNode = RxPipelineFindNodeByName(pLocked, pDefinition->name, NULL, NULL);
-        memcpy(&gGrassVertex1Cluster, &D_00601540, sizeof(PS2MaterialCluster));
+        memcpy(&gGrassVertex1Cluster, &RxClPS2xyzw, sizeof(PS2MaterialCluster));
         SetGrassVertexClusterFlags(gGrassVertex1Cluster);
-        memcpy(&gGrassVertex2Cluster, &D_00601560, sizeof(PS2MaterialCluster));
+        memcpy(&gGrassVertex2Cluster, &RxClPS2uv2, sizeof(PS2MaterialCluster));
         SetGrassVertexClusterFlags(gGrassVertex2Cluster);
-        memcpy(&gGrassColourCluster, &D_00601570, sizeof(PS2MaterialCluster));
+        memcpy(&gGrassColourCluster, &RxClPS2rgba, sizeof(PS2MaterialCluster));
         SetGrassVertexClusterFlags(gGrassColourCluster);
-        memcpy(&gGrassVertex3Cluster, &D_00601590, sizeof(PS2MaterialCluster));
+        memcpy(&gGrassVertex3Cluster, &RxClPS2user1, sizeof(PS2MaterialCluster));
         SetPS2MaterialClusterUnpack(gGrassVertex3Cluster, VifUnpackCommand(VIF_UNPACK_V4_32));
-        memcpy(&gGrassScaleCluster, &D_006015A0, sizeof(PS2MaterialCluster));
+        memcpy(&gGrassScaleCluster, &RxClPS2user2, sizeof(PS2MaterialCluster));
         SetPS2MaterialClusterUnpack(gGrassScaleCluster, VifUnpackCommand(VIF_UNPACK_V4_32));
-        memcpy(&gGrassSeedCluster, &D_006015B0, sizeof(PS2MaterialCluster));
+        memcpy(&gGrassSeedCluster, &RxClPS2user3, sizeof(PS2MaterialCluster));
         SetPS2MaterialClusterUnpack(gGrassSeedCluster, VifUnpackCommand(VIF_UNPACK_V4_32));
 
-        func_003954D8(pNode, &gGrassVertex1Cluster, 1);
-        func_003954D8(pNode, &gGrassVertex2Cluster, 3);
-        func_003954D8(pNode, &gGrassColourCluster, 4);
-        func_003954D8(pNode, &gGrassVertex3Cluster, 6);
-        func_003954D8(pNode, &gGrassScaleCluster, 7);
-        func_003954D8(pNode, &gGrassSeedCluster, 8);
-        func_00395768(pNode, 6, 12, 4);
+        RxPipelineNodePS2AllMatGenerateCluster(pNode, &gGrassVertex1Cluster, 1);
+        RxPipelineNodePS2AllMatGenerateCluster(pNode, &gGrassVertex2Cluster, 3);
+        RxPipelineNodePS2AllMatGenerateCluster(pNode, &gGrassColourCluster, 4);
+        RxPipelineNodePS2AllMatGenerateCluster(pNode, &gGrassVertex3Cluster, 6);
+        RxPipelineNodePS2AllMatGenerateCluster(pNode, &gGrassScaleCluster, 7);
+        RxPipelineNodePS2AllMatGenerateCluster(pNode, &gGrassSeedCluster, 8);
+        RxPipelineNodePS2AllMatSetTriangleVUBufferSizes(pNode, 6, 12, 4);
 
         pPipeline = RxLockedPipeUnlock(pLocked);
         pNode = RxPipelineFindNodeByName(pPipeline, pDefinition->name, NULL, NULL);
-        func_00395AE0(pNode, 72);
+        RxPipelineNodePS2AllMatSetVIFOffset(pNode, 72);
         for (int32 i = 0; i < 32; i++)
             gGrassVUPrograms[i] = vu_005D1F80;
-        func_00395B10(pNode, gGrassVUPrograms, 32);
-        func_00395B90(pNode, 1, NULL);
-        func_00395B90(pNode, 2, reinterpret_cast<void *>(func_00394E38));
-        func_00395B90(pNode, 3, reinterpret_cast<void *>(GrassInstanceCallBack));
-        func_00395B90(pNode, 4, reinterpret_cast<void *>(GrassBridgeCallBack));
+        RxPipelineNodePS2AllMatSetVU1CodeArray(pNode, gGrassVUPrograms, 32);
+        RxPipelineNodePS2AllMatSetCallBack(pNode, 1, NULL);
+        RxPipelineNodePS2AllMatSetCallBack(pNode, 2, reinterpret_cast<void *>(SkyIm3DPS2AllResEntryAllocCallBack));
+        RxPipelineNodePS2AllMatSetCallBack(pNode, 3, reinterpret_cast<void *>(GrassInstanceCallBack));
+        RxPipelineNodePS2AllMatSetCallBack(pNode, 4, reinterpret_cast<void *>(GrassBridgeCallBack));
     }
     return pPipeline;
 }

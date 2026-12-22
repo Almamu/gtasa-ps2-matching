@@ -13,9 +13,8 @@ extern "C" RwDevice *_rwDeviceGetHandle()
     return &skyDevice;
 }
 
-// The names of the Sky display settings are inferred.
 // Selects 32-bit or 16-bit depth storage before the graphics device opens.
-extern "C" RwBool func_0035ACE0(RwBool enabled)
+extern "C" RwBool RpSkySelectDeepZBuffer(RwBool enabled)
 {
     if (!skyDeviceStarted)
     {
@@ -45,8 +44,8 @@ RwBool SetSkyFrameBufferWidth(RwInt32 width)
     return valid;
 }
 
-// Returns the current Sky display mode.
-extern "C" const SkyDisplayMode *func_0035AB98()
+// Returns the current Sky display mode (name invented, as RpSkySelectDeepZBuffer's neighbour).
+extern "C" const SkyDisplayMode *RpSkyGetDisplayMode()
 {
     return &skyDisplayMode;
 }

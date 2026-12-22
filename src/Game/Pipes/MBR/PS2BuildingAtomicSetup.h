@@ -30,7 +30,7 @@ struct BuildingMeshInstance
 };
 
 extern RwInt32 skyCameraExt;
-extern RwInt32 D_0066C3EC;
+extern RwInt32 meshCacheAtomicOffset;
 extern RwInt32 meshCacheGeometryOffset;
 extern RwUInt8 skyTransType;
 extern "C" RwMeshCache **_rwMeshCacheReset(RwMeshCache **cache, RwInt32 numMeshes);
@@ -73,7 +73,7 @@ static inline RwBool SetupBuildingAtomic(rwPS2AllPipeData *pData, RwMatrix **mat
     RpGeometry *geometry = RpAtomicGetGeometry(atomic);
     pData->meshState = geometry->mesh;
     if (RpGeometryGetNumMorphTargets(geometry) != 1)
-        pData->meshCache = *GetBuildingMeshCache((RwMeshCache **)((RwUInt8 *)atomic + D_0066C3EC), geometry);
+        pData->meshCache = *GetBuildingMeshCache((RwMeshCache **)((RwUInt8 *)atomic + meshCacheAtomicOffset), geometry);
     else
         pData->meshCache = *GetBuildingMeshCache((RwMeshCache **)((RwUInt8 *)geometry + meshCacheGeometryOffset), geometry);
 

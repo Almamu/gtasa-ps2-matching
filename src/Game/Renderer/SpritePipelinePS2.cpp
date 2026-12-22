@@ -125,7 +125,7 @@ RwBool PS2SpriteRender(PS2SpriteVertex *pVerts, RwUInt32 count, RwMatrix *matrix
 {
     if (pVerts)
     {
-        RwBool clip = func_0035AF60();
+        RwBool clip = RpSkyGetTrueTLClipper();
         gPS2SpriteVertices = pVerts;
         PS2Im3DPool *pPool = _rwIm3DGetPool();
         pPool->elements = (void *)gPS2SpriteVertices;
@@ -138,9 +138,9 @@ RwBool PS2SpriteRender(PS2SpriteVertex *pVerts, RwUInt32 count, RwMatrix *matrix
         pPool->numElements = count;
         pPool->stash.numIndices = count;
         pPool->stash.numVerts = count;
-        SetPipelineClippingEnabled(TRUE);
+        RpSkySelectTrueTLClipper(TRUE);
         RxPipelineExecute(gPS2SpriteAtomicPipeline, &pPool->stash, TRUE);
-        SetPipelineClippingEnabled(clip);
+        RpSkySelectTrueTLClipper(clip);
         return TRUE;
     }
     return FALSE;
@@ -150,7 +150,7 @@ RwBool PS2SpriteCornersRender(PS2SpriteCorners *pVerts, RwUInt32 count, RwMatrix
 {
     if (pVerts)
     {
-        RwBool clip = func_0035AF60();
+        RwBool clip = RpSkyGetTrueTLClipper();
         gPS2SpriteCornersVertices = pVerts;
         gbPS2SpriteCornersFog = (skyPrim_State & 0x20) != 0;
         PS2Im3DPool *pPool = _rwIm3DGetPool();
@@ -169,9 +169,9 @@ RwBool PS2SpriteCornersRender(PS2SpriteCorners *pVerts, RwUInt32 count, RwMatrix
             gbPS2SpriteCornersAlternateCode = TRUE;
         else
             gbPS2SpriteCornersAlternateCode = FALSE;
-        SetPipelineClippingEnabled(TRUE);
+        RpSkySelectTrueTLClipper(TRUE);
         RxPipelineExecute(gPS2SpriteCornersAtomicPipeline, &pPool->stash, TRUE);
-        SetPipelineClippingEnabled(clip);
+        RpSkySelectTrueTLClipper(clip);
         return TRUE;
     }
     return FALSE;
@@ -233,7 +233,7 @@ RwBool PS2TexturedTrianglesAlternateRender(PS2TexturedTriangle *triangles, RwInt
 {
     if (triangles)
     {
-        RwBool clip = func_0035AF60();
+        RwBool clip = RpSkyGetTrueTLClipper();
         gPS2TexturedTrianglesAlternateTriangles = triangles;
         const RwUInt64 primitive = skyPrim_State;
         gbPS2TexturedTrianglesAlternateFog = (primitive & 0x20) != 0;
@@ -251,9 +251,9 @@ RwBool PS2TexturedTrianglesAlternateRender(PS2TexturedTriangle *triangles, RwInt
         pPool->numElements = count;
         pPool->stash.numIndices = count;
         pPool->stash.numVerts = count;
-        SetPipelineClippingEnabled(TRUE);
+        RpSkySelectTrueTLClipper(TRUE);
         RxPipelineExecute(gPS2TexturedTrianglesAlternateAtomicPipeline, &pPool->stash, TRUE);
-        SetPipelineClippingEnabled(clip);
+        RpSkySelectTrueTLClipper(clip);
         return TRUE;
     }
     return FALSE;
@@ -482,7 +482,7 @@ RwBool PS2TexturedTrianglesRender(PS2TexturedTriangle *triangles, RwInt32 count,
 {
     if (triangles)
     {
-        RwBool clip = func_0035AF60();
+        RwBool clip = RpSkyGetTrueTLClipper();
         gPS2TexturedTrianglesTriangles = triangles;
         const RwUInt64 primitive = skyPrim_State;
         gbPS2TexturedTrianglesFog = (primitive & 0x20) != 0;
@@ -500,9 +500,9 @@ RwBool PS2TexturedTrianglesRender(PS2TexturedTriangle *triangles, RwInt32 count,
         pPool->numElements = count;
         pPool->stash.numIndices = count;
         pPool->stash.numVerts = count;
-        SetPipelineClippingEnabled(FALSE);
+        RpSkySelectTrueTLClipper(FALSE);
         RxPipelineExecute(gPS2TexturedTrianglesAtomicPipeline, &pPool->stash, TRUE);
-        SetPipelineClippingEnabled(clip);
+        RpSkySelectTrueTLClipper(clip);
         return TRUE;
     }
     return FALSE;
@@ -540,7 +540,7 @@ RwBool PS2SpriteQuadsRender(PS2SpriteQuad *vertices, RwInt32 count, RwMatrix *ma
 {
     if (vertices)
     {
-        RwBool clip = func_0035AF60();
+        RwBool clip = RpSkyGetTrueTLClipper();
         gPS2SpriteQuadsVertices = vertices;
         gbPS2SpriteQuadsFog = fog;
         PS2Im3DPool *pPool = _rwIm3DGetPool();
@@ -554,9 +554,9 @@ RwBool PS2SpriteQuadsRender(PS2SpriteQuad *vertices, RwInt32 count, RwMatrix *ma
         pPool->numElements = count;
         pPool->stash.numIndices = count;
         pPool->stash.numVerts = count;
-        SetPipelineClippingEnabled(FALSE);
+        RpSkySelectTrueTLClipper(FALSE);
         RxPipelineExecute(gPS2SpriteQuadsAtomicPipeline, &pPool->stash, TRUE);
-        SetPipelineClippingEnabled(clip);
+        RpSkySelectTrueTLClipper(clip);
         return TRUE;
     }
     return FALSE;
@@ -566,7 +566,7 @@ RwBool PS2SpriteQuadsAlternateRender(PS2SpriteCorners *vertices, RwInt32 count, 
 {
     if (vertices)
     {
-        RwBool clip = func_0035AF60();
+        RwBool clip = RpSkyGetTrueTLClipper();
         gPS2SpriteQuadsAlternateVertices = vertices;
         PS2Im3DPool *pPool = _rwIm3DGetPool();
         pPool->elements = (void *)gPS2SpriteQuadsAlternateVertices;
@@ -579,9 +579,9 @@ RwBool PS2SpriteQuadsAlternateRender(PS2SpriteCorners *vertices, RwInt32 count, 
         pPool->numElements = count;
         pPool->stash.numIndices = count;
         pPool->stash.numVerts = count;
-        SetPipelineClippingEnabled(FALSE);
+        RpSkySelectTrueTLClipper(FALSE);
         RxPipelineExecute(gPS2SpriteQuadsAlternateAtomicPipeline, &pPool->stash, TRUE);
-        SetPipelineClippingEnabled(clip);
+        RpSkySelectTrueTLClipper(clip);
         return TRUE;
     }
     return FALSE;
@@ -591,7 +591,7 @@ RwBool PS2Sprite2dRender(PS2SpriteVertex *vertices, RwInt32 count, RwMatrix *mat
 {
     if (vertices)
     {
-        RwBool clip = func_0035AF60();
+        RwBool clip = RpSkyGetTrueTLClipper();
         gPS2Sprite2dVertices = vertices;
         PS2Im3DPool *pPool = _rwIm3DGetPool();
         pPool->elements = (void *)gPS2Sprite2dVertices;
@@ -608,9 +608,9 @@ RwBool PS2Sprite2dRender(PS2SpriteVertex *vertices, RwInt32 count, RwMatrix *mat
             gbPS2Sprite2dAlternateCode = TRUE;
         else
             gbPS2Sprite2dAlternateCode = FALSE;
-        SetPipelineClippingEnabled(FALSE);
+        RpSkySelectTrueTLClipper(FALSE);
         RxPipelineExecute(gPS2Sprite2dAtomicPipeline, &pPool->stash, TRUE);
-        SetPipelineClippingEnabled(clip);
+        RpSkySelectTrueTLClipper(clip);
         return TRUE;
     }
     return FALSE;
@@ -978,8 +978,8 @@ struct PS2ImmediateModeGlobals
     RwUInt8 primitiveFlags[rwPRIMTYPEPOINTLIST + 1];
 };
 
-extern PS2ImmediateModeMeshState D_00601370;
-extern RwMeshCache D_00667BE8;
+extern PS2ImmediateModeMeshState skyIm3DMeshHeader;
+extern RwMeshCache skyIm3DMeshCache;
 extern RwInt32 meshModule;
 extern RwUInt8 skyTransType;
 // the immediate-mode pipelines' meshes' materials (untextured white, alpha 254), in .data after each material
@@ -1004,8 +1004,8 @@ static inline RwBool SetupPS2ImmediateModeAtomic(rwPS2AllPipeData *pObject, RwMa
 {
     PS2Im3DPool *pPool = _rwIm3DGetPool();
     PS2Im3DStash &stash = pPool->stash;
-    pObject->meshCache = &D_00667BE8;
-    pObject->meshState = &D_00601370;
+    pObject->meshCache = &skyIm3DMeshCache;
+    pObject->meshState = &skyIm3DMeshHeader;
     pObject->meshState->count = stash.numIndices;
     pObject->meshState->reservedC = 0;
     pObject->meshState->flags = 0;

@@ -34,8 +34,8 @@ void *SkyMeshCachePluginDestruct(void *object, RwInt32 offset, RwInt32 size)
 
 /* The mesh cache plugin's offsets in a geometry, an atomic and a world sector */
 RwInt32 meshCacheGeometryOffset;
-RwInt32 D_0066C3EC; /* (an atomic's: name unknown) */
-RwInt32 D_0066C3F0; /* (a world sector's: name unknown) */
+RwInt32 meshCacheAtomicOffset; /* (an atomic's: name invented after the geometry's) */
+RwInt32 meshCacheWorldSectorOffset; /* (a world sector's: name invented after the geometry's) */
 
 /* Resizes an object's mesh cache to this many meshes, freeing the entries it had (0x0038FD98) */
 extern RwMeshCache **_rwMeshCacheReset(RwMeshCache **cacheRef, RwUInt32 numMeshes);
@@ -74,14 +74,14 @@ static void *SkyAtomicMeshCacheCopy(void *dstObject, const void *srcObject, RwIn
 
     if (geometry->mesh && geometry->numMorphTargets > 1)
     {
-        if (!*SkyMeshCacheGet(RWPLUGINOFFSET(RwMeshCache *, atomic, D_0066C3EC), geometry->mesh))
+        if (!*SkyMeshCacheGet(RWPLUGINOFFSET(RwMeshCache *, atomic, meshCacheAtomicOffset), geometry->mesh))
         {
             return NULL;
         }
     }
     else
     {
-        *RWPLUGINOFFSET(RwMeshCache *, atomic, D_0066C3EC) = NULL;
+        *RWPLUGINOFFSET(RwMeshCache *, atomic, meshCacheAtomicOffset) = NULL;
     }
 
     return dstObject;
@@ -94,14 +94,14 @@ static void *SkyWorldSectorMeshCacheCopy(void *dstObject, const void *srcObject,
 
     if (sector->mesh)
     {
-        if (!*SkyMeshCacheGet(RWPLUGINOFFSET(RwMeshCache *, sector, D_0066C3F0), sector->mesh))
+        if (!*SkyMeshCacheGet(RWPLUGINOFFSET(RwMeshCache *, sector, meshCacheWorldSectorOffset), sector->mesh))
         {
             return NULL;
         }
     }
     else
     {
-        *RWPLUGINOFFSET(RwMeshCache *, sector, D_0066C3F0) = NULL;
+        *RWPLUGINOFFSET(RwMeshCache *, sector, meshCacheWorldSectorOffset) = NULL;
     }
 
     return dstObject;
@@ -124,7 +124,7 @@ static RwBool SkyAtomicMeshCacheStreamAlways(void *object, RwInt32 offset, RwInt
         }
         else
         {
-            if (!*SkyMeshCacheGet(RWPLUGINOFFSET(RwMeshCache *, atomic, D_0066C3EC), geometry->mesh))
+            if (!*SkyMeshCacheGet(RWPLUGINOFFSET(RwMeshCache *, atomic, meshCacheAtomicOffset), geometry->mesh))
             {
                 return FALSE;
             }
@@ -141,7 +141,7 @@ static RwBool SkyWorldSectorMeshCacheStreamAlways(void *object, RwInt32 offset, 
 
     if (sector->mesh)
     {
-        RwMeshCache **cacheRef = SkyMeshCacheGet(RWPLUGINOFFSET(RwMeshCache *, sector, D_0066C3F0), sector->mesh);
+        RwMeshCache **cacheRef = SkyMeshCacheGet(RWPLUGINOFFSET(RwMeshCache *, sector, meshCacheWorldSectorOffset), sector->mesh);
 
         if (!*cacheRef)
         {
@@ -168,15 +168,15 @@ RwBool SkyMeshCachePluginAttach(void)
     meshCacheGeometryOffset =
         RpGeometryRegisterPlugin(sizeof(RwMeshCache *), rwID_MESHCACHEPLUGIN, SkyMeshCachePluginConstruct,
                                  SkyMeshCachePluginDestruct, SkyGeometryMeshCacheCopy);
-    D_0066C3EC = RpAtomicRegisterPlugin(sizeof(RwMeshCache *), rwID_MESHCACHEPLUGIN, SkyMeshCachePluginConstruct,
+    meshCacheAtomicOffset = RpAtomicRegisterPlugin(sizeof(RwMeshCache *), rwID_MESHCACHEPLUGIN, SkyMeshCachePluginConstruct,
                                         SkyMeshCachePluginDestruct, SkyAtomicMeshCacheCopy);
-    D_0066C3F0 = RpWorldSectorRegisterPlugin(sizeof(RwMeshCache *), rwID_MESHCACHEPLUGIN, SkyMeshCachePluginConstruct,
+    meshCacheWorldSectorOffset = RpWorldSectorRegisterPlugin(sizeof(RwMeshCache *), rwID_MESHCACHEPLUGIN, SkyMeshCachePluginConstruct,
                                              SkyMeshCachePluginDestruct, SkyWorldSectorMeshCacheCopy);
 
     status = RpAtomicSetStreamAlwaysCallBack(rwID_MESHCACHEPLUGIN, SkyAtomicMeshCacheStreamAlways);
     status |= RpWorldSectorSetStreamAlwaysCallBack(rwID_MESHCACHEPLUGIN, SkyWorldSectorMeshCacheStreamAlways);
 
-    if ((meshCacheGeometryOffset | D_0066C3EC | D_0066C3F0 | status) < 0)
+    if ((meshCacheGeometryOffset | meshCacheAtomicOffset | meshCacheWorldSectorOffset | status) < 0)
     {
         return FALSE;
     }

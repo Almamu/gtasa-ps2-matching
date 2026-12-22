@@ -14,7 +14,7 @@ static const RwUInt32 PS2_ATOMIC_PIPELINE_DEFINITION = 2;
 // and post-mesh callbacks, the building pipelines' (MBR/); the VU programs' tables and counts are in main's small data
 struct RxPS2AllPipeData;
 typedef void (*PS2MaterialPipelineCallBack)();
-extern "C" RwBool func_00392658();
+extern "C" RwBool RpMeshPS2AllResEntryAllocCallBack();
 RwBool BuildingMeshInstanceTest(RxPS2AllPipeData *pData);
 RwBool BuildingInstanceCallBack(RxPS2AllPipeData *pData, void **clusterData, RwUInt32);
 RwBool BuildingBridgeCallBack(RxPS2AllPipeData *pData);
@@ -79,7 +79,7 @@ static const PS2DefaultMaterialPipelineDefinition buildingMaterialDefinition = {
     {4, 3, 0x51, 0x1B, 0xF3},
     gBuildingVU1CodeArray,
     {(PS2MaterialPipelineCallBack)BuildingMeshInstanceTest,
-     (PS2MaterialPipelineCallBack)func_00392658,
+     (PS2MaterialPipelineCallBack)RpMeshPS2AllResEntryAllocCallBack,
      (PS2MaterialPipelineCallBack)BuildingInstanceCallBack,
      (PS2MaterialPipelineCallBack)BuildingBridgeCallBack,
      (PS2MaterialPipelineCallBack)BuildingPostMesh}
@@ -92,7 +92,7 @@ static const PS2DefaultMaterialPipelineDefinition buildingDayNightMaterialDefini
     {4, 3, 0x51, 0x1B, 0xF3},
     gBuildingDNVU1CodeArray,
     {(PS2MaterialPipelineCallBack)BuildingDayNightMeshInstanceTest,
-     (PS2MaterialPipelineCallBack)func_00392658,
+     (PS2MaterialPipelineCallBack)RpMeshPS2AllResEntryAllocCallBack,
      (PS2MaterialPipelineCallBack)BuildingDayNightInstanceCallBack,
      (PS2MaterialPipelineCallBack)BuildingDayNightBridgeCallBack,
      (PS2MaterialPipelineCallBack)BuildingDayNightPostMesh}
@@ -102,13 +102,13 @@ static inline RxPipeline *RegisterBuildingMaterialPipeline(PS2MaterialCluster &p
     PS2MaterialCluster &colour, RwUInt32 colourFormat, const PS2DefaultMaterialPipelineDefinition *definition,
     RwUInt32 pipelineId)
 {
-    memcpy(&position, &D_00601590, sizeof(PS2MaterialCluster));
+    memcpy(&position, &RxClPS2user1, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(position, VifUnpackCommand(VIF_UNPACK_V4_16));
 
-    memcpy(&texCoords, &D_006015A0, sizeof(PS2MaterialCluster));
+    memcpy(&texCoords, &RxClPS2user2, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(texCoords, VifUnpackCommand(VIF_UNPACK_V2_16));
 
-    memcpy(&colour, &D_006015B0, sizeof(PS2MaterialCluster));
+    memcpy(&colour, &RxClPS2user3, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(colour, VifUnpackCommand(colourFormat, VIF_UNPACK_UNSIGNED));
 
     PS2PipelineRegistration registration;
@@ -188,16 +188,16 @@ static inline RxPipeline *RegisterBuildingEnvMapMaterialPipeline(PS2MaterialClus
     PS2MaterialCluster &texCoords, PS2MaterialCluster &colour, PS2MaterialCluster &envMapColour, RwUInt32 colourFormat,
     const PS2DefaultMaterialPipelineDefinition *definition, RwUInt32 pipelineId)
 {
-    memcpy(&position, &D_00601590, sizeof(PS2MaterialCluster));
+    memcpy(&position, &RxClPS2user1, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(position, VifUnpackCommand(VIF_UNPACK_V4_16));
 
-    memcpy(&texCoords, &D_006015A0, sizeof(PS2MaterialCluster));
+    memcpy(&texCoords, &RxClPS2user2, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(texCoords, VifUnpackCommand(VIF_UNPACK_V2_16));
 
-    memcpy(&colour, &D_006015B0, sizeof(PS2MaterialCluster));
+    memcpy(&colour, &RxClPS2user3, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(colour, VifUnpackCommand(colourFormat, VIF_UNPACK_UNSIGNED));
 
-    memcpy(&envMapColour, &D_006015C0, sizeof(PS2MaterialCluster));
+    memcpy(&envMapColour, &RxClPS2user4, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(envMapColour, VifUnpackCommand(VIF_UNPACK_V4_8));
 
     PS2PipelineRegistration registration;
@@ -222,7 +222,7 @@ static const PS2DefaultMaterialPipelineDefinition buildingEnvMapMaterialDefiniti
     {4, 4, 0x38, 0x12, 0xE0},
     gBuildingEnvMapVU1CodeArray,
     {(PS2MaterialPipelineCallBack)BuildingEnvMapInstanceTest,
-     (PS2MaterialPipelineCallBack)func_00392658,
+     (PS2MaterialPipelineCallBack)RpMeshPS2AllResEntryAllocCallBack,
      (PS2MaterialPipelineCallBack)BuildingEnvMapInstance,
      (PS2MaterialPipelineCallBack)BuildingEnvMapBridgeCallBack,
      (PS2MaterialPipelineCallBack)BuildingEnvMapPostMesh}
@@ -286,7 +286,7 @@ static const PS2DefaultMaterialPipelineDefinition buildingDNEnvMapMaterialDefini
     {4, 4, 0x38, 0x12, 0xE0},
     gBuildingDNEnvMapVU1CodeArray,
     {(PS2MaterialPipelineCallBack)BuildingDNEnvMapInstanceTest,
-     (PS2MaterialPipelineCallBack)func_00392658,
+     (PS2MaterialPipelineCallBack)RpMeshPS2AllResEntryAllocCallBack,
      (PS2MaterialPipelineCallBack)BuildingDNEnvMapInstance,
      (PS2MaterialPipelineCallBack)BuildingDNEnvMapBridgeCallBack,
      (PS2MaterialPipelineCallBack)BuildingDNEnvMapPostMesh}
@@ -347,7 +347,7 @@ static const PS2DefaultMaterialPipelineDefinition buildingUVAMaterialDefinition 
     {4, 3, 0x50, 0x1A, 0xF0},
     gBuildingUVAVU1CodeArray,
     {(PS2MaterialPipelineCallBack)BuildingUVAInstanceTest,
-     (PS2MaterialPipelineCallBack)func_00392658,
+     (PS2MaterialPipelineCallBack)RpMeshPS2AllResEntryAllocCallBack,
      (PS2MaterialPipelineCallBack)BuildingUVAInstance,
      (PS2MaterialPipelineCallBack)BuildingUVABridgeCallBack,
      (PS2MaterialPipelineCallBack)BuildingUVAPostMesh}
@@ -393,7 +393,7 @@ static const PS2DefaultMaterialPipelineDefinition buildingDNUVAMaterialDefinitio
     {4, 3, 0x50, 0x1A, 0xF0},
     gBuildingDNUVAVU1CodeArray,
     {(PS2MaterialPipelineCallBack)BuildingDNUVAInstanceTest,
-     (PS2MaterialPipelineCallBack)func_00392658,
+     (PS2MaterialPipelineCallBack)RpMeshPS2AllResEntryAllocCallBack,
      (PS2MaterialPipelineCallBack)BuildingDNUVAInstance,
      (PS2MaterialPipelineCallBack)BuildingDNUVABridgeCallBack,
      (PS2MaterialPipelineCallBack)BuildingDNUVAPostMesh}

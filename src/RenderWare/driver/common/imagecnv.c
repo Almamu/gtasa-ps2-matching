@@ -91,7 +91,7 @@ RwInt32 _rwImageFindAlphaType(const RwImage *image)
     ((((RwUInt32)(c)->red << 8) & 0xF800) | (((RwUInt32)(c)->green << 3) & 0x07E0) | ((RwUInt32)(c)->blue >> 3))
 
 /* The converters from an image (4 or 8 bit palettised, or 32 bit) to a pixel format, a row of dstStride bytes at a
-   time (names invented: nothing in the game calls them) */
+   time (RenderWare's names, as GTA III's and the Android build's: nothing in the game calls them) */
 #define IMAGECONVERT(_name, _type, _convert)                                                                           \
     RwBool _name(RwUInt8 *dst, RwInt32 dstStride, const RwImage *image)                                                \
     {                                                                                                                  \
@@ -147,13 +147,13 @@ RwInt32 _rwImageFindAlphaType(const RwImage *image)
         return TRUE;                                                                                                   \
     }
 
-IMAGECONVERT(func_00346F48, RwUInt32, RwRGBATo8888)
+IMAGECONVERT(_rwRasterSetFromImage8888, RwUInt32, RwRGBATo8888)
 /* Written out rather than through IMAGECONVERT: the game's row loop gives the next row's destination the first of
    its three registers ($t7 at 0x0034744C, before y's and the source row's), which gcc does when the destination
    stride is a local copied from the argument after x and y are declared; the macro's other converters are the game's
    only without the copy. TODO(#1507): a copy of an argument made only for gcc's register order; the original's form of
    this function is unknown */
-RwBool func_003473D0(RwUInt8 *dst, RwInt32 dstRowStride, const RwImage *image)
+RwBool _rwRasterSetFromImage888(RwUInt8 *dst, RwInt32 dstRowStride, const RwImage *image)
 {
     RwInt32 x, y;
     const RwInt32 dstStride = dstRowStride;
@@ -208,15 +208,15 @@ RwBool func_003473D0(RwUInt8 *dst, RwInt32 dstRowStride, const RwImage *image)
     return TRUE;
 }
 
-IMAGECONVERT(func_003477F0, RwUInt16, RwRGBATo4444)
-IMAGECONVERT(func_00347BE0, RwUInt16, RwRGBATo1555)
-IMAGECONVERT(func_00348000, RwUInt16, RwRGBATo565)
+IMAGECONVERT(_rwRasterSetFromImage4444, RwUInt16, RwRGBATo4444)
+IMAGECONVERT(_rwRasterSetFromImage1555, RwUInt16, RwRGBATo1555)
+IMAGECONVERT(_rwRasterSetFromImage565, RwUInt16, RwRGBATo565)
 
 /* The average colour of the (1 << shift) by (1 << shift) block of an image's pixels from src, for the mipmap
    converters below */
-typedef void (*ImageSampleFn)(RwRGBA *color, const RwUInt8 *src, const RwImage *image, RwInt32 shift);
+typedef void (*mipmapPixFn)(RwRGBA *color, const RwUInt8 *src, const RwImage *image, RwInt32 shift);
 
-void func_00348478(RwRGBA *color, const RwUInt8 *src, const RwImage *image, RwInt32 shift)
+void _rwRGBAFromImage8(RwRGBA *color, const RwUInt8 *src, const RwImage *image, RwInt32 shift)
 {
     const RwRGBA *palette = image->palette;
     const RwInt32 size = 1 << shift;
@@ -248,7 +248,7 @@ void func_00348478(RwRGBA *color, const RwUInt8 *src, const RwImage *image, RwIn
     color->alpha = (RwUInt8)(alpha >> shift);
 }
 
-void func_003486B0(RwRGBA *color, const RwUInt8 *src, const RwImage *image, RwInt32 shift)
+void _rwRGBAFromImage32(RwRGBA *color, const RwUInt8 *src, const RwImage *image, RwInt32 shift)
 {
     const RwInt32 size = 1 << shift;
     RwInt32 red, green, blue, alpha;
@@ -279,7 +279,7 @@ void func_003486B0(RwRGBA *color, const RwUInt8 *src, const RwImage *image, RwIn
 
 /* The index of the palette entry nearest a colour, weighing the channels 30:59:11 and alpha 50.
    The channel differences are stored as bytes in an RwRGBA before being squared. */
-RwInt32 func_003488A0(const RwRGBA *palette, const RwRGBA *color, RwInt32 numColors)
+RwInt32 _rwImageFindNearestPaletteColor(const RwRGBA *palette, const RwRGBA *color, RwInt32 numColors)
 {
     RwInt32 best = 0x7FFFFFFF;
     RwInt32 bestIndex = 0;
@@ -308,11 +308,11 @@ RwInt32 func_003488A0(const RwRGBA *palette, const RwRGBA *color, RwInt32 numCol
     return bestIndex;
 }
 
-/* An image's 32 bit pixels set from other formats' (names invented). The game's loops keep each pixel's stores in
+/* An image's 32 bit pixels set from other formats' (RenderWare's names, as GTA III's and the Android build's). The game's loops keep each pixel's stores in
    source order, before the pointers move on: a statement macro (do-while (0)) for the stores does that, gcc's
    scheduler not moving code across its loop notes. The next row's pointer takes its register before the next
    source's ($t8/$t9 at 0x00348B6C and 0x00348D1C, $t7/$t8 at 0x00348EB4), which gcc does when the source stride is a
-   local copied from the argument after x and y are declared (func_003473D0 has the same for its destination stride).
+   local copied from the argument after x and y are declared (_rwRasterSetFromImage888 has the same for its destination stride).
    TODO(#1507): the copies are there only for gcc's register order.
    Name invented */
 #define IMAGESETPIXEL(_out, _red, _green, _blue, _alpha)                                                               \
@@ -325,7 +325,7 @@ RwInt32 func_003488A0(const RwRGBA *palette, const RwRGBA *color, RwInt32 numCol
     }                                                                                                                  \
     MACRO_STOP
 
-RwImage *func_00348B38(RwImage *image, const RwUInt8 *src, RwInt32 srcRowStride)
+RwImage *_rwImageSetFromRaster8888(RwImage *image, const RwUInt8 *src, RwInt32 srcRowStride)
 {
     RwInt32 x, y;
     const RwInt32 srcStride = srcRowStride;
@@ -354,7 +354,7 @@ RwImage *func_00348B38(RwImage *image, const RwUInt8 *src, RwInt32 srcRowStride)
     return image;
 }
 
-RwImage *func_00348CE8(RwImage *image, const RwUInt8 *src, RwInt32 srcRowStride)
+RwImage *_rwImageSetFromRaster888(RwImage *image, const RwUInt8 *src, RwInt32 srcRowStride)
 {
     RwInt32 x, y;
     const RwInt32 srcStride = srcRowStride;
@@ -383,7 +383,7 @@ RwImage *func_00348CE8(RwImage *image, const RwUInt8 *src, RwInt32 srcRowStride)
     return image;
 }
 
-RwImage *func_00348E88(RwImage *image, const RwUInt8 *src, RwInt32 srcRowStride)
+RwImage *_rwImageSetFromRaster4444(RwImage *image, const RwUInt8 *src, RwInt32 srcRowStride)
 {
     RwInt32 x, y;
     const RwInt32 srcStride = srcRowStride;
@@ -412,7 +412,7 @@ RwImage *func_00348E88(RwImage *image, const RwUInt8 *src, RwInt32 srcRowStride)
     return image;
 }
 
-RwImage *func_00349020(RwImage *image, const RwUInt8 *src, RwInt32 srcRowStride)
+RwImage *_rwImageSetFromRaster1555(RwImage *image, const RwUInt8 *src, RwInt32 srcRowStride)
 {
     RwInt32 x, y;
     /* TODO(#1507): this argument copy only gives gcc the original row-induction register order.
@@ -446,7 +446,7 @@ RwImage *func_00349020(RwImage *image, const RwUInt8 *src, RwInt32 srcRowStride)
 
 /* RGB565 expands from a halfword: its signed integer promotion keeps the blue mask's AND at 0x00349358.
    The same pixel-store macro as the other converters keeps each pixel together before advancing the pointers. */
-RwImage *func_003492C0(RwImage *image, const RwUInt8 *src, RwInt32 srcStride)
+RwImage *_rwImageSetFromRaster565(RwImage *image, const RwUInt8 *src, RwInt32 srcStride)
 {
     RwInt32 x, y;
     const RwInt32 stride = image->stride;
@@ -474,18 +474,18 @@ RwImage *func_003492C0(RwImage *image, const RwUInt8 *src, RwInt32 srcStride)
     return image;
 }
 
-/* The samplers by image depth less one (name invented) */
-static ImageSampleFn ImageSamplers[32] = {
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, func_00348478, NULL, NULL, NULL,
+/* The samplers by image depth less one (the Android build's name) */
+static mipmapPixFn mipmapPixFns[32] = {
+    NULL, NULL, NULL, NULL, NULL, NULL, NULL, _rwRGBAFromImage8, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,          NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,          NULL, func_003486B0};
+    NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,          NULL, _rwRGBAFromImage32};
 
 /* The mipmap converters: the image reduced by 1 << shift each way, its blocks averaged by the depth's sampler */
 #define IMAGEMIPCONVERT(_name, _type, _convert)                                                                        \
     RwBool _name(RwUInt8 *dst, RwInt32 dstStride, const RwImage *image, RwInt32 shift)                                 \
     {                                                                                                                  \
         RwInt32 x, y;                                                                                                  \
-        const ImageSampleFn sample = ImageSamplers[image->depth - 1];                                                  \
+        const mipmapPixFn sample = mipmapPixFns[image->depth - 1];                                                  \
         const RwInt32 height = image->height >> shift;                                                                 \
         const RwInt32 width = image->width >> shift;                                                                   \
         const RwInt32 stride = image->stride << shift;                                                                 \
@@ -513,8 +513,8 @@ static ImageSampleFn ImageSamplers[32] = {
         return TRUE;                                                                                                   \
     }
 
-IMAGEMIPCONVERT(func_003494F8, RwUInt32, RwRGBATo8888)
-IMAGEMIPCONVERT(func_00349830, RwUInt32, RwRGBATo888)
-IMAGEMIPCONVERT(func_00349B48, RwUInt16, RwRGBATo4444)
-IMAGEMIPCONVERT(func_00349D68, RwUInt16, RwRGBATo1555)
-IMAGEMIPCONVERT(func_00349F98, RwUInt16, RwRGBATo565)
+IMAGEMIPCONVERT(_rwMipmapRasterSetFromImage8888, RwUInt32, RwRGBATo8888)
+IMAGEMIPCONVERT(_rwMipmapRasterSetFromImage888, RwUInt32, RwRGBATo888)
+IMAGEMIPCONVERT(_rwMipmapRasterSetFromImage4444, RwUInt16, RwRGBATo4444)
+IMAGEMIPCONVERT(_rwMipmapRasterSetFromImage1555, RwUInt16, RwRGBATo1555)
+IMAGEMIPCONVERT(_rwMipmapRasterSetFromImage565, RwUInt16, RwRGBATo565)

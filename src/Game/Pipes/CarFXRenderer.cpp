@@ -207,12 +207,12 @@ RwBool SetCarFxVertexADC(const RxPS2AllPipeData *pData, const RwInt8 *pADC, cons
     return ApplyPS2VertexADC(pData, pADC, pHeader, pVertex);
 }
 
-extern "C" RwBool func_00393E18(RxPS2AllPipeData *pData);
+extern "C" RwBool RpMeshPS2AllMeshInstanceTestCallBack(RxPS2AllPipeData *pData);
 
 // Names invented. These are the first and last callbacks in the car material template at 0x00627510.
 RwBool CarFxMeshInstanceTest(RxPS2AllPipeData *pData)
 {
-    return func_00393E18(pData);
+    return RpMeshPS2AllMeshInstanceTestCallBack(pData);
 }
 
 RwBool CarFxPostMesh(RxPS2AllPipeData *)
@@ -276,7 +276,7 @@ struct PS2VU1CodeArray
 };
 PS2VU1CodeArray gCarEnvMapVU1CodeArray = { gCarEnvMapVUPrograms, 32 };
 
-extern "C" RwBool func_00392658();
+extern "C" RwBool RpMeshPS2AllResEntryAllocCallBack();
 RwBool CarFxInstanceCallBack(RxPS2AllPipeData *pData, void **clusterData, RwUInt32);
 
 // the car environment-map material pipeline (0x00627510), which CreateCarEnvMapMaterialPipeline registers. Name
@@ -288,7 +288,7 @@ static const PS2DefaultMaterialPipelineDefinition carEnvMapMaterialDefinition = 
      {NULL, 10}},  // (the last two slots unused: zero)
     {4, 4, 0x30, 0x10, 0xC0},
     (const RwUInt32 *)&gCarEnvMapVU1CodeArray,
-    {(void (*)())CarFxMeshInstanceTest, (void (*)())func_00392658, (void (*)())CarFxInstanceCallBack,
+    {(void (*)())CarFxMeshInstanceTest, (void (*)())RpMeshPS2AllResEntryAllocCallBack, (void (*)())CarFxInstanceCallBack,
      (void (*)())CarFxBridgeCallBack, (void (*)())CarFxPostMesh}
 };
 
@@ -329,16 +329,16 @@ RxPipeline *CreateCarEnvMapMaterialPipeline()
     // The default perspective strip has neither clipping nor fog enabled.
     gCarEnvMapVUPrograms[SKY_TRANSFORM_STRIP] = vu_005DD5B0;
 
-    memcpy(&gCarEnvMapPositionCluster, &D_00601590, sizeof(PS2MaterialCluster));
+    memcpy(&gCarEnvMapPositionCluster, &RxClPS2user1, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(gCarEnvMapPositionCluster, VifUnpackCommand(VIF_UNPACK_V4_16), 1);
 
-    memcpy(&gCarEnvMapTexCoordCluster, &D_006015A0, sizeof(PS2MaterialCluster));
+    memcpy(&gCarEnvMapTexCoordCluster, &RxClPS2user2, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(gCarEnvMapTexCoordCluster, VifUnpackCommand(VIF_UNPACK_V2_16), 1);
 
-    memcpy(&gCarEnvMapNormalCluster, &D_006015B0, sizeof(PS2MaterialCluster));
+    memcpy(&gCarEnvMapNormalCluster, &RxClPS2user3, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(gCarEnvMapNormalCluster, VifUnpackCommand(VIF_UNPACK_V4_8), 1);
 
-    memcpy(&gCarEnvMapWeightCluster, &D_006015C0, sizeof(PS2MaterialCluster));
+    memcpy(&gCarEnvMapWeightCluster, &RxClPS2user4, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(gCarEnvMapWeightCluster, VifUnpackCommand(VIF_UNPACK_V4_32), 1);
 
     PS2PipelineRegistration registration;
@@ -527,7 +527,7 @@ RwBool CarEnvMapAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix)
     RpGeometry *geometry = RpAtomicGetGeometry(atomic);
     pData->meshState = geometry->mesh;
     if (RpGeometryGetNumMorphTargets(geometry) != 1)
-        pData->meshCache = *GetBuildingMeshCache((RwMeshCache **)((RwUInt8 *)atomic + D_0066C3EC), geometry);
+        pData->meshCache = *GetBuildingMeshCache((RwMeshCache **)((RwUInt8 *)atomic + meshCacheAtomicOffset), geometry);
     else
         pData->meshCache = *GetBuildingMeshCache((RwMeshCache **)((RwUInt8 *)geometry + meshCacheGeometryOffset), geometry);
 

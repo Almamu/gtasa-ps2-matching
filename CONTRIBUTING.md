@@ -839,7 +839,7 @@ last pass left before the branch.
   register of its own) are kept in source order, and with `-fstrict-aliasing` stores of different types (an `int` and a
   pointer global) are independent. A local's stack slot never conflicts with a global or with memory reached through
   a parameter (alias.c's base_alias_check), so a local struct's initialisation and the globals' setup only follow the
-  scheduler's ties (ps2allatomic.c's func_00391208 sets the globals up first). `_rwDMAPutLastCtrl` in badma.c is a
+  scheduler's ties (ps2allatomic.c's PS2AllNodeBody sets the globals up first). `_rwDMAPutLastCtrl` in badma.c is a
   worked example: the game's store order there fixes the source order of the stores that go through the moved
   pointer relative to the others.
 - Loop notes (a `do { } while (0)`) and `asm volatile` are barriers: the insn they're attached to depends on
@@ -941,11 +941,11 @@ last pass left before the branch.
   find_free_reg searched), so the next one born right after it still avoids it: a block copy's TImode temporaries
   alternate `$v0`/`$v1`. And a block that starts with notes records the hard registers live into it at index 0, so
   a quantity born in its first insn avoids an incoming argument register that dies there (ps2allatomic.c's
-  func_00391A20 keeps the parameter's load out of `$a0`).
+  PS2AllPipelineNodeInit keeps the parameter's load out of `$a0`).
 - An indirect call's address register is suggested the return register (call_value's operand 1 against operand
   0), so it takes `$v0` in the suggested-register pass even where the call's own `$v0` is live right after
-  (badma.c's rwDMAHandler, ps2allatomic.c's func_00392658: `jalr $v0`).
-- Worked out this way, func_00393E18 (ps2allatomic.c) was matched from its `.lreg` alone: the game has the resource
+  (badma.c's rwDMAHandler, ps2allatomic.c's RpMeshPS2AllResEntryAllocCallBack: `jalr $v0`).
+- Worked out this way, RpMeshPS2AllMeshInstanceTestCallBack (ps2allatomic.c) was matched from its `.lreg` alone: the game has the resource
   entry coloured before the entry reference, so the entry's refs must outweigh the reference's, which they do when the
   reference is read outside the statement macro and dereferenced inside it.
 
@@ -958,13 +958,13 @@ preferences, then the dispositions):
   SkyIm3DInstanceCluster and SkySectorInstanceCluster, ps2allatomic.c's) are plain braces setting the caller's
   function-scope `state`, `vertex` and `left`: with block-local walk variables and a do-while, each cluster's
   `left = numVerts` counts twice and numVerts (13 refs) outweighs the sector (8), so the sector is the one spilled
-  where the game spills numVerts (func_00396018, 0x00396064; func_00394970 went from 78 differing lines to 2).
+  where the game spills numVerts (RpWorldSectorPS2AllInstanceCallBack, 0x00396064; SkyIm3DPS2AllInstanceCallBack went from 78 differing lines to 2).
 - live_length is the `.lreg`'s `across N insns`, not the `.flow`'s: sched1 recounts it (`;; register N life shortened`
   in the `.sched` with `-fsched-verbose`), then local-alloc.c's update_equiv_regs **doubles** it for a register whose
   first set (in insn order) carries a REG_EQUAL/REG_EQUIV note of a constant or symbol address, even when a later set
   then drops the equivalence. So `p = &table.zero; if (...) p = mesh->indices;` halves p's priority, and writing the
   load first (`if (...) p = mesh->indices; else p = &table.zero;`) gives the game's (the walk's indices in `$t8`,
-  func_00394970 and func_00396018, which match so).
+  SkyIm3DPS2AllInstanceCallBack and RpWorldSectorPS2AllInstanceCallBack, which match so).
 - find_reg takes the first register (in number order: `$v0`-`$t7`, `$s0`-`$s7`, `$t8`, `$t9`) that is free, but in a
   first pass skips the registers nothing has used yet (a call-saved one before its first allocation) and those a
   conflicting lower-priority pseudo prefers (regs_someone_prefers); only then a second pass takes any free one. So in a
@@ -977,7 +977,7 @@ preferences, then the dispositions):
   _rxPS2AllMatSetupVULayout: two of its variables take `$a2`, not the `$a1` the plain search gives, because a local neighbour
   prefers `$a1`).
 - One variable reused for two values is one pseudo with both values' refs and both lives: ps2allatomic.c's
-  func_00392DF0 has the interpolation's end morph target in a variable of its own, as one variable for both targets
+  RpAtomicPS2AllInstanceCallBack has the interpolation's end morph target in a variable of its own, as one variable for both targets
   (7 refs over 245 insns) outranks the hoisted batch sizes and swaps their call-saved registers (0x00392F6C).
 - One variable for several loops merges the preferences of its copies (expand_preferences) into one pseudo: the
   instance callbacks' batch `count` at function scope keeps `$a1` in the colour cluster, whose own local copy is in
@@ -1003,7 +1003,7 @@ preferences, then the dispositions):
 
 - A quantity coloured later also avoids the registers of those held where it dies, so an `asm`'s unused output
   that dies right before a higher-priority temporary is born can't share its register (ps2allmaterial.c's
-  func_00394530: the game has both in `$v1`); and a temporary born right after an `asm` avoids every local register
+  SkyIm3DPS2AllBridgeCallBack: the game has both in `$v1`); and a temporary born right after an `asm` avoids every local register
   the `asm` holds, outputs and dying inputs (bamatrixapi.c's RwMatrixTransform, 0x00335438).
 
 **Replaying the allocators.** `tools/gcc-regalloc.py` compiles a function's unit with its flags and `-dl -dg`
@@ -1013,12 +1013,12 @@ the priority order with the 2-3 quantity quirk, the fake lifetime) and global-al
 prints each quantity's and pseudo's priority inputs (refs with the loop depths of their mentions, live range or
 length, size), its register, whether that is the dump's, and why (the registers skipped and what held them):
 
-    python tools/gcc-regalloc.py func_00392DF0             # finds the unit; --src src/...c to name it
-    python tools/gcc-regalloc.py func_00392DF0 -m          # only the pseudos the replay gets wrong
-    python tools/gcc-regalloc.py func_00392DF0 --global --refs 138=20 --move 1080:after:1075
-    python tools/gcc-regalloc.py func_00392DF0 --file build/try/ps2allatomic.c   # a variant, the unit's flags
+    python tools/gcc-regalloc.py RpAtomicPS2AllInstanceCallBack             # finds the unit; --src src/...c to name it
+    python tools/gcc-regalloc.py RpAtomicPS2AllInstanceCallBack -m          # only the pseudos the replay gets wrong
+    python tools/gcc-regalloc.py RpAtomicPS2AllInstanceCallBack --global --refs 138=20 --move 1080:after:1075
+    python tools/gcc-regalloc.py RpAtomicPS2AllInstanceCallBack --file build/try/ps2allatomic.c   # a variant, the unit's flags
     python tools/gcc-regalloc.py --all                     # every ee-gcc unit: how often the replay is exact
-    python tools/gcc-regalloc.py func_00392DF0 --game      # the game's register for each pseudo, and refs for them
+    python tools/gcc-regalloc.py RpAtomicPS2AllInstanceCallBack --game      # the game's register for each pseudo, and refs for them
 
 The replay also models the register classes (preferred, then alternate) and reload's spilling, described under
 **Reload** below. Over all the ee-gcc units' dumps (1656 functions) it gives the dump's register to every local and
@@ -1047,7 +1047,7 @@ issued it prints its rank inputs and the rule that put it ahead of the next one 
 luid says that moving the statement changes the order, one broken by the weight that a death does:
 
     python tools/gccsim/sched.py skyBlitRasterSetTexRegs              # both passes, every block
-    python tools/gccsim/sched.py func_00392DF0 --pass 1 --uid 1080    # sched1, the block with insn 1080
+    python tools/gccsim/sched.py RpAtomicPS2AllInstanceCallBack --pass 1 --uid 1080    # sched1, the block with insn 1080
     python tools/gccsim/sched.py _rwSkyRasterLock --check             # blocks whose every ready list is the dump's
 
 Over badma.c, basky.c, bamatrixapi.c and skyblit.c it gives the dump's order to 99.6% of the cycles (29300). The
@@ -1066,7 +1066,7 @@ after the earlier steps added to it), so of two registers whose pseudos have equ
 (skyinst.c's initVu1DispatchStuff spills `$fp`). Every pseudo live at the insn in a spill register is put out of
 it, and retry_global_alloc looks for another register, never its old one or a spill register of an insn where it
 lives: when nothing is left it goes to the stack (initVu1DispatchStuff's tag in `$fp`, ps2allatomic.c's
-func_00392DF0's LO-class variables, which a multiply's LO spill displaces). `gcc-regalloc.py --global` prints this as
+RpAtomicPS2AllInstanceCallBack's LO-class variables, which a multiply's LO spill displaces). `gcc-regalloc.py --global` prints this as
 `reload (round N) spilled it from ...`. Then the
 order: once every insn's set is chosen, the spill registers of the whole function are their union (`Spilling reg N`
 lines, all rounds' last), and each insn's set is **widened to every one of them that no pseudo live into or out of
@@ -1079,7 +1079,7 @@ So a block move's four scratch registers (`movstrsi_internal`, an unaligned stru
 (basky.c's SkyCameraBeginUpdate, 0x003514C0). And a zero stored twice in a row takes `$v0` both times only while
 `$v0` is the function's one general spill register: with `$v1` in the set anywhere in the function (an insn that
 needed a reload while `$v0` was busy), the second takes `$v1` even with nothing live in `$v0` (ps2allatomic.c's
-func_00392750, 0x00392C60; a throwaway zero store with `$v0` held live elsewhere in the function moves the second zero
+RpMeshPS2AllBridgeCallBack, 0x00392C60; a throwaway zero store with `$v0` held live elsewhere in the function moves the second zero
 to that store's spill register).
 
 **Spill slots give pseudo order.** Reload gives each pseudo left in memory its stack slot in pseudo-number order
@@ -1104,7 +1104,7 @@ the 8-bit arm's palette, that loop's hoisted skyCurRas, the 4-bit arm's palette,
   later movables stay. A hoisted constant that doesn't get a call-saved register is spilled, and reload remakes the
   constant at each use: a reload register (allocate_reload_reg's rotation), and an address as one `la`,
   its `lui` and `addiu` together, where an unhoisted one is two insns sched can separate (ps2allatomic.c's
-  func_00391208).
+  PS2AllNodeBody).
 - Which sets loop.c can move at all (scan_loop): it scans the loop from its entry, and once it has passed any
   CODE_LABEL or conditional jump (`maybe_never`), a set whose register is used in other blocks is not a movable and
   stays where it is. gcse's PRE copies (`r367 = fp<4` right after the first compare, for the later redundant ones)
@@ -1138,7 +1138,7 @@ the 8-bit arm's palette, that loop's hoisted skyCurRas, the 4-bit arm's palette,
   A conversion in between (`a` a `long`, `b` an `int`) keeps both masks, and so does a mask in a variable of its own
   (display_ref_image.c's _dispRefImage, 0x00894CBC: `long` variables give the game's masks and sign extension).
 - fold moves a literal onto the following term of a sum; a 32-bit constant in SImode is built with `lui` and `ori`
-  (so is an int's negative constant stored in an unsigned variable: ps2allatomic.c's func_00392248). The other way
+  (so is an int's negative constant stored in an unsigned variable: ps2allatomic.c's SkyLightsPacketAddMatrix). The other way
   round, a literal on the second term goes onto the first (fold-const.c's `associate:`, split_tree on the second
   operand): `a - 1 + b` is computed as `a + (b - 1)` and `a + (b - 1)` as `(a - 1) + b`, so the round-up division
   `(n - r + (size - r - 1)) / (size - r)` subtracts the one from the vertices (matinstance.c's _rpMeshPS2AllInstanceLayout,
@@ -1149,7 +1149,7 @@ the 8-bit arm's palette, that loop's hoisted skyCurRas, the 4-bit arm's palette,
   highest field first (basky.c's SkyBuildDisplayChains: ZBUF, CLAMP, TEX0, ST and XYZ2 that way, 0x00358570). fold also
   pushes a `?:`'s surrounding `+`, `<<` and `|` into its arms, wrapping operands that aren't variables in
   SAVE_EXPRs, and those make the COND go into a temporary; with the operands in variables it goes straight into the
-  target (skygraphics.cpp's func_0035A420, 0x0035AA38).
+  target (skygraphics.cpp's _rwSkyRasterBuildCameraMipmaps, 0x0035AA38).
 - A function is inlined only below 8 × (8 + its argument count) insns as expanded (`-finline-limit` doesn't move it).
 - Line notes are per source line: two statements written on one line share one note.
 - Two arms ending in the same statements are cross-jumped by jump2 after sched2, so the shared code was scheduled in

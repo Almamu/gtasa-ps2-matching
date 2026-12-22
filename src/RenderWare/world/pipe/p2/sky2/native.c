@@ -51,7 +51,7 @@ void _rwMeshCacheDestroy(RwMeshCache *meshCache)
 
 /* The mesh cache plugin's offsets in a geometry and a world sector */
 extern RwInt32 meshCacheGeometryOffset;
-extern RwInt32 D_0066C3F0;
+extern RwInt32 meshCacheWorldSectorOffset;
 
 extern RpWorld *RpWorldSectorGetWorld(const RpWorldSector *sector);
 
@@ -243,7 +243,7 @@ RwStream *_rpWorldSectorNativeWrite(RwStream *stream, const RpWorldSector *secto
 {
     if (RpWorldSectorGetWorld(sector)->flags & rpGEOMETRYNATIVE)
     {
-        RwMeshCache *meshCache = *RWPLUGINOFFSET(RwMeshCache *, sector, D_0066C3F0);
+        RwMeshCache *meshCache = *RWPLUGINOFFSET(RwMeshCache *, sector, meshCacheWorldSectorOffset);
         RwUInt32 numMeshes = meshCache->lengthOfMeshesArray;
         RwUInt32 size = sizeof(RwUInt32);
         RwUInt32 i;
@@ -499,7 +499,7 @@ RpWorldSector *_rpWorldSectorNativeRead(RwStream *stream, RpWorldSector *sector)
         return NULL;
     }
 
-    meshCache = *SkyMeshCacheGet(RWPLUGINOFFSET(RwMeshCache *, sector, D_0066C3F0), sector->mesh);
+    meshCache = *SkyMeshCacheGet(RWPLUGINOFFSET(RwMeshCache *, sector, meshCacheWorldSectorOffset), sector->mesh);
     numMeshes = meshCache->lengthOfMeshesArray;
 
     for (i = 0; i < numMeshes; i++)
@@ -635,7 +635,7 @@ RwInt32 _rpWorldSectorNativeSize(const RpWorldSector *sector)
 
     if (RpWorldSectorGetWorld(sector)->flags & rpGEOMETRYNATIVE)
     {
-        RwMeshCache *meshCache = *RWPLUGINOFFSET(RwMeshCache *, sector, D_0066C3F0);
+        RwMeshCache *meshCache = *RWPLUGINOFFSET(RwMeshCache *, sector, meshCacheWorldSectorOffset);
         RwUInt32 i;
 
         size = 16;
@@ -657,7 +657,7 @@ RwBool _rpWorldSectorFreeInstanceData(RpWorldSector *sector)
     RwUInt32 numMeshes;
     RwUInt32 i;
 
-    meshCache = *RWPLUGINOFFSET(RwMeshCache *, sector, D_0066C3F0);
+    meshCache = *RWPLUGINOFFSET(RwMeshCache *, sector, meshCacheWorldSectorOffset);
     numMeshes = meshCache->lengthOfMeshesArray;
     for (i = 0; i < numMeshes; i++)
     {

@@ -35,7 +35,7 @@ struct Ps2VideoMode
     RwVideoMode raster;
     RwInt32 displayWidth;
 };
-extern "C" Ps2VideoMode *func_0035AB98();
+extern "C" Ps2VideoMode *RpSkyGetDisplayMode();
 
 // Called by RsRwInitialize once the engine has started (0x0039B770): points the flip's four DMA chains at the gallery
 // packet, keeps each field's DISPFB and DISPLAY, then sets each read circuit up (the second field's buffer a line
@@ -69,7 +69,7 @@ extern "C" void InitialiseDisplayBuffers()
     skyDBuffDc.disp[1].pmode.EN1 = 1;
     skyDBuffDc.disp[1].pmode.EN2 = 1;
 
-    Ps2VideoMode *mode = func_0035AB98();
+    Ps2VideoMode *mode = RpSkyGetDisplayMode();
     if (mode->displayWidth == 832)
     {
         RwInt32 width = mode->displayWidth * 3 - 1;

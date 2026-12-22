@@ -31,7 +31,7 @@ The model:
    its loop, so a tie goes to the higher register), and every pseudo live before or after the insn in one of them
    is spilled. finish_spills gives each a register again (retry_global_alloc: find_reg in its classes, without the
    kick-out, never its old register or a spill register of an insn where it lives), or the stack: skyinst.c's
-   initVu1DispatchStuff loses its `$fp` quadword, ps2allatomic.c's func_00392DF0 its LO-class variables. Over the
+   initVu1DispatchStuff loses its `$fp` quadword, ps2allatomic.c's RpAtomicPS2AllInstanceCallBack its LO-class variables. Over the
    dumps this reproduces every spill register reload chose.
 """
 import math

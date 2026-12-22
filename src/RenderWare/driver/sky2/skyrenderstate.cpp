@@ -16,14 +16,14 @@ extern "C" RwBool RpSkyGetTrueTSClipper()
     return skyTSClipperMode;
 }
 
-extern "C" RwBool SetPipelineClippingEnabled(RwBool enabled)
+extern "C" RwBool RpSkySelectTrueTLClipper(RwBool enabled)
 {
     skyTLClipperMode = enabled;
     return TRUE;
 }
 
-// Returns the flag set by SetPipelineClippingEnabled.
-extern "C" RwBool func_0035AF60()
+// Returns the flag set by RpSkySelectTrueTLClipper (named as RpSkyGetTrueTSClipper).
+extern "C" RwBool RpSkyGetTrueTLClipper()
 {
     return skyTLClipperMode;
 }

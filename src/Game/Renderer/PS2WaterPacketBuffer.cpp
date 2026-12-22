@@ -306,7 +306,7 @@ RwBool PS2WaterRender(const PS2WaterInstancePacket *packets, RwUInt32 count,
 
     if (packets)
     {
-        RwBool clip = func_0035AF60();
+        RwBool clip = RpSkyGetTrueTLClipper();
         gPS2WaterNextPacket = packets;
         PS2Im3DPool *pPool = _rwIm3DGetPool();
         pPool->elements = (void *)gPS2WaterNextPacket;
@@ -335,9 +335,9 @@ RwBool PS2WaterRender(const PS2WaterInstancePacket *packets, RwUInt32 count,
             gPS2WaterProgram = WATER_FLAT_RECTANGLE_PROGRAM;
             break;
         }
-        SetPipelineClippingEnabled(FALSE);
+        RpSkySelectTrueTLClipper(FALSE);
         RxPipelineExecute(gImmediateMode3DAtomicPipeline, &pPool->stash, TRUE);
-        SetPipelineClippingEnabled(clip);
+        RpSkySelectTrueTLClipper(clip);
         return TRUE;
     }
     return FALSE;

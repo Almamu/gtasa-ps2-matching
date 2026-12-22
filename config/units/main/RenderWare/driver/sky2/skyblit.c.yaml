@@ -2,7 +2,7 @@ src: src/RenderWare/driver/sky2/skyblit.c
 compiler: ee-gcc2.95.3-136
 flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables -fno-common
 matched:
-- D_0066C358
+- skySavedTex1_1
 - _rwSkyRasterClear
 - _rwSkyRasterClearRect
 - _rwSkyRasterFinaliseStart
@@ -13,9 +13,9 @@ matched:
 - _rwSkyRasterSetContext
 - blitRaster
 - destClipRect
-- func_0035B830
-- func_0035BA88
-- func_0035BC00
+- spriteSetup
+- spriteRender
+- spriteUnsetup
 - rasterNum
 - scaledSpriteClip
 - skyBlitRasterSetTexRegs

@@ -7,7 +7,7 @@ static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/world/pip
 
 /* world/pipe/p2/sky2/matinstance.c by its RCS id (0x0054F870), the code from 0x0038DEB8 to 0x0038FD68: the PS2All
  * material pipelines' bridge functions, the function versions of the RpMeshPS2All*Macro statements (ps2allmaterial.c's
- * func_00394530 and the game's bridges, DefaultPipelinePS2.cpp, use the macros: each a MACRO_START/MACRO_STOP block,
+ * SkyIm3DPS2AllBridgeCallBack and the game's bridges, DefaultPipelinePS2.cpp, use the macros: each a MACRO_START/MACRO_STOP block,
  * which is why every body is one), the instance layout code (0x0038E710-0x0038FCD4) and the mesh tests. The
  * function names are RenderWare's macros' without the Macro; the game's names for them aren't known. */
 
@@ -1195,7 +1195,7 @@ RwBool _rpMeshPS2AllBuildInstanceDMA(RxPS2AllPipeData *ps2AllPipeData)
 
 /* A mesh's vertex count as instanced: a fan's indices expanded to a list's, three for each triangle after the first
  * two. A statement of its own: the game works the instance header out first (0x0038FCDC-0x0038FCE4, and in
- * ps2allatomic.c's func_00393E18) */
+ * ps2allatomic.c's RpMeshPS2AllMeshInstanceTestCallBack) */
 #define SkyMeshGetNumVertsMacro(_numVerts, _p2apd)                                                                      \
     MACRO_START                                                                                                         \
     {                                                                                                                   \

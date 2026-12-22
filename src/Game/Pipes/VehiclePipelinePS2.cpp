@@ -43,7 +43,7 @@ static const RwUInt32 PS2_MATERIAL_PIPELINE_DEFINITION = 1;
 
 // the material pipelines' callbacks (defined below): the mesh instance test, the resource entry allocator
 // (RenderWare's, 0x392658), the instance, bridge and post-mesh callbacks
-extern "C" RwBool func_00392658();
+extern "C" RwBool RpMeshPS2AllResEntryAllocCallBack();
 RwBool VehicleMeshInstanceTest(rwPS2AllPipeData *pData);
 RwBool VehicleMeshInstance(rwPS2AllPipeData *pData, void *);
 RwBool VehiclePostMesh(rwPS2AllPipeData *);
@@ -60,16 +60,16 @@ RxPipeline *CreateVehicleMaterialPipeline()
     gVehicleVUPrograms[1] = vu_005DA980;
     gVehicleVUPrograms[2] = vu_005DA980;
 
-    memcpy(&gVehiclePositionCluster, &D_00601590, sizeof(PS2MaterialCluster));
+    memcpy(&gVehiclePositionCluster, &RxClPS2user1, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(gVehiclePositionCluster, VifUnpackCommand(VIF_UNPACK_V4_16), 1);
 
-    memcpy(&gVehicleTexCoordCluster, &D_006015A0, sizeof(PS2MaterialCluster));
+    memcpy(&gVehicleTexCoordCluster, &RxClPS2user2, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(gVehicleTexCoordCluster, VifUnpackCommand(VIF_UNPACK_V2_16), 1);
 
-    memcpy(&gVehicleColourCluster, &D_006015B0, sizeof(PS2MaterialCluster));
+    memcpy(&gVehicleColourCluster, &RxClPS2user3, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(gVehicleColourCluster, VifUnpackCommand(VIF_UNPACK_V4_8, VIF_UNPACK_UNSIGNED), 16);
 
-    memcpy(&gVehicleNormalCluster, &D_006015C0, sizeof(PS2MaterialCluster));
+    memcpy(&gVehicleNormalCluster, &RxClPS2user4, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(gVehicleNormalCluster, VifUnpackCommand(VIF_UNPACK_V4_8), 1);
 
     // (0x8A2EC0)
@@ -79,7 +79,7 @@ RxPipeline *CreateVehicleMaterialPipeline()
          {&gVehicleNormalCluster, 9}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 0}, {NULL, 0}},
         {4, 4, 0x45, 0x17, 0x114},
         gVehicleVU1CodeArray,
-        {(PS2MaterialPipelineCallBack)VehicleMeshInstanceTest, (PS2MaterialPipelineCallBack)func_00392658,
+        {(PS2MaterialPipelineCallBack)VehicleMeshInstanceTest, (PS2MaterialPipelineCallBack)RpMeshPS2AllResEntryAllocCallBack,
          (PS2MaterialPipelineCallBack)VehicleMeshInstance, (PS2MaterialPipelineCallBack)CVehiclePipelinePS2::BridgeCallBack,
          (PS2MaterialPipelineCallBack)VehiclePostMesh}
     };
@@ -175,20 +175,20 @@ RxPipeline *CreateVehicleEnvMapMaterialPipelines(RxPipeline **pMaterial, RxPipel
     gVehicleEnvMapVUPrograms[10] = vu_005CE630;
     gVehicleEnvMapVUPrograms[11] = vu_005CE630;
 
-    memcpy(&gVehicleEnvMapPositionCluster, &D_00601590, sizeof(PS2MaterialCluster));
+    memcpy(&gVehicleEnvMapPositionCluster, &RxClPS2user1, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(gVehicleEnvMapPositionCluster, VifUnpackCommand(VIF_UNPACK_V4_16));
 
-    memcpy(&gVehicleEnvMapTexCoordCluster, &D_006015A0, sizeof(PS2MaterialCluster));
+    memcpy(&gVehicleEnvMapTexCoordCluster, &RxClPS2user2, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(gVehicleEnvMapTexCoordCluster, VifUnpackCommand(VIF_UNPACK_V2_16));
 
-    memcpy(&gVehicleEnvMapTexCoord2Cluster, &D_006015A0, sizeof(PS2MaterialCluster));
+    memcpy(&gVehicleEnvMapTexCoord2Cluster, &RxClPS2user2, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(gVehicleEnvMapTexCoord2Cluster, VifUnpackCommand(VIF_UNPACK_V4_16));
 
-    memcpy(&gVehicleEnvMapColourCluster, &D_006015B0, sizeof(PS2MaterialCluster));
+    memcpy(&gVehicleEnvMapColourCluster, &RxClPS2user3, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(gVehicleEnvMapColourCluster, VifUnpackCommand(VIF_UNPACK_V4_8, VIF_UNPACK_UNSIGNED),
         16);
 
-    memcpy(&gVehicleEnvMapNormalCluster, &D_006015C0, sizeof(PS2MaterialCluster));
+    memcpy(&gVehicleEnvMapNormalCluster, &RxClPS2user4, sizeof(PS2MaterialCluster));
     SetPS2MaterialClusterUnpack(gVehicleEnvMapNormalCluster, VifUnpackCommand(VIF_UNPACK_V4_8));
 
     // (0x8A2CE0, 0x8A2D70)
@@ -198,7 +198,7 @@ RxPipeline *CreateVehicleEnvMapMaterialPipelines(RxPipeline **pMaterial, RxPipel
          {&gVehicleEnvMapNormalCluster, 9}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 0}, {NULL, 0}},
         {4, 4, 0x38, 0x12, 0xE0},
         gVehicleEnvMapVU1CodeArray,
-        {(PS2MaterialPipelineCallBack)VehicleEnvMapMeshInstanceTest, (PS2MaterialPipelineCallBack)func_00392658,
+        {(PS2MaterialPipelineCallBack)VehicleEnvMapMeshInstanceTest, (PS2MaterialPipelineCallBack)RpMeshPS2AllResEntryAllocCallBack,
          (PS2MaterialPipelineCallBack)VehicleEnvMapMeshInstance,
          (PS2MaterialPipelineCallBack)CVehiclePipelinePS2::EnvMapBridgeCallBack,
          (PS2MaterialPipelineCallBack)VehicleEnvMapPostMesh}
@@ -210,7 +210,7 @@ RxPipeline *CreateVehicleEnvMapMaterialPipelines(RxPipeline **pMaterial, RxPipel
          {NULL, 10}, {NULL, 0}, {NULL, 0}},
         {4, 4, 0x38, 0x12, 0xE0},
         gVehicleEnvMapVU1CodeArray,
-        {(PS2MaterialPipelineCallBack)VehicleEnvMapMeshInstanceTest, (PS2MaterialPipelineCallBack)func_00392658,
+        {(PS2MaterialPipelineCallBack)VehicleEnvMapMeshInstanceTest, (PS2MaterialPipelineCallBack)RpMeshPS2AllResEntryAllocCallBack,
          (PS2MaterialPipelineCallBack)VehicleEnvMapUV2MeshInstance,
          (PS2MaterialPipelineCallBack)CVehiclePipelinePS2::EnvMapBridgeCallBack,
          (PS2MaterialPipelineCallBack)VehicleEnvMapPostMesh}
@@ -332,14 +332,14 @@ RpMaterial *CVehiclePipelinePS2::CustomPipeMaterialSetup(RpMaterial *pMaterial)
     return NULL;
 }
 
-extern "C" RwBool func_00393E18(rwPS2AllPipeData *pData);
+extern "C" RwBool RpMeshPS2AllMeshInstanceTestCallBack(rwPS2AllPipeData *pData);
 void RestoreEnvMapGSState();
 extern "C" RwBool DebugPipelineMeshInstance(rwPS2AllPipeData *pData, const char *pName);
 
 // Names invented. Callbacks for the vehicle material templates at 0x008A2EC0, 0x008A2CE0 and 0x008A2D70.
 RwBool VehicleMeshInstanceTest(rwPS2AllPipeData *pData)
 {
-    return func_00393E18(pData);
+    return RpMeshPS2AllMeshInstanceTestCallBack(pData);
 }
 
 RwBool VehiclePostMesh(rwPS2AllPipeData *)
@@ -355,7 +355,7 @@ RwBool VehicleMeshInstance(rwPS2AllPipeData *pData, void *)
 
 RwBool VehicleEnvMapMeshInstanceTest(rwPS2AllPipeData *pData)
 {
-    return func_00393E18(pData);
+    return RpMeshPS2AllMeshInstanceTestCallBack(pData);
 }
 
 RwBool VehicleEnvMapPostMesh(rwPS2AllPipeData *)

@@ -222,10 +222,10 @@ struct SkyFrameBufferCacheEntry
     RwUInt32 unused;
 };
 
-SkyFrameBufferCacheEntry D_0082A408;
-SkyFrameBufferCacheEntry D_0082A418;
-SkyFrameBufferCacheEntry D_0082A428;
-SkyFrameBufferCacheEntry D_0082A438;
+SkyFrameBufferCacheEntry skyDrawBuffer0Entry;
+SkyFrameBufferCacheEntry skyDrawBuffer1Entry;
+SkyFrameBufferCacheEntry skyDispBuffer0Entry;
+SkyFrameBufferCacheEntry skyDispBuffer1Entry;
 
 /* Points a frame buffer raster's TEX0 (TBP0, and CBP: its CLUT follows the pixels) at a buffer and makes the raster
    that buffer's owner, taking it from the buffer it owned before. A block, not a MACRO_START/MACRO_STOP do-while: that
@@ -261,13 +261,13 @@ extern "C" void _rpSkyFrameBufferRastersUpdate()
     SkyFrameBufferCacheEntry *displayBuffer;
     if (skyFrameBit & 1)
     {
-        frameBuffer = &D_0082A428;
-        displayBuffer = &D_0082A408;
+        frameBuffer = &skyDispBuffer0Entry;
+        displayBuffer = &skyDrawBuffer0Entry;
     }
     else
     {
-        frameBuffer = &D_0082A438;
-        displayBuffer = &D_0082A418;
+        frameBuffer = &skyDispBuffer1Entry;
+        displayBuffer = &skyDrawBuffer1Entry;
     }
 
     if (skyDisplayBufferRaster)
@@ -302,14 +302,14 @@ extern "C" RwBool SkyCreateFrameBufferRasters()
     if (!skyDeviceStarted)
         return FALSE;
 
-    D_0082A408.entry.base = (*(long *)&skyDBuffDc.buffers.draw01.frame1 & GS_FRAME_FBP_M) << 11;
-    D_0082A418.entry.base = (*(long *)&skyDBuffDc.buffers.draw11.frame1 & GS_FRAME_FBP_M) << 11;
-    D_0082A428.entry.base = (*(long *)&skyDBuffDc.buffers.disp[0].dispfb & GS_DISPFB2_FBP_M) << 11;
-    D_0082A438.entry.base = (*(long *)&skyDBuffDc.buffers.disp[1].dispfb & GS_DISPFB2_FBP_M) << 11;
-    D_0082A408.entry.raster = NULL;
-    D_0082A418.entry.raster = NULL;
-    D_0082A428.entry.raster = NULL;
-    D_0082A438.entry.raster = NULL;
+    skyDrawBuffer0Entry.entry.base = (*(long *)&skyDBuffDc.buffers.draw01.frame1 & GS_FRAME_FBP_M) << 11;
+    skyDrawBuffer1Entry.entry.base = (*(long *)&skyDBuffDc.buffers.draw11.frame1 & GS_FRAME_FBP_M) << 11;
+    skyDispBuffer0Entry.entry.base = (*(long *)&skyDBuffDc.buffers.disp[0].dispfb & GS_DISPFB2_FBP_M) << 11;
+    skyDispBuffer1Entry.entry.base = (*(long *)&skyDBuffDc.buffers.disp[1].dispfb & GS_DISPFB2_FBP_M) << 11;
+    skyDrawBuffer0Entry.entry.raster = NULL;
+    skyDrawBuffer1Entry.entry.raster = NULL;
+    skyDispBuffer0Entry.entry.raster = NULL;
+    skyDispBuffer1Entry.entry.raster = NULL;
 
     skyGalleryRaster = SkyCreateFBRaster();
     skyDisplayBufferRaster = SkyCreateDBRaster();
@@ -370,7 +370,7 @@ extern u_long skyClamp_1;
  * cross-jumping), so the register number's li issues after them (0x0035AA38). Written inline, the arms share the
  * SAVE_EXPRs of x + (j >> 1) and the bottom and the zero extension follows the join (the li a cycle early); with an
  * explicit (u_long) cast the extension goes into the arms but the COND_EXPR into a temporary ($v0 for tmp's $t0). */
-extern "C" void func_0035A420(RwRaster *raster)
+extern "C" void _rwSkyRasterBuildCameraMipmaps(RwRaster *raster)
 {
     SkyFrameBufferRasterState *ext = RWPLUGINOFFSET(SkyFrameBufferRasterState, raster, skyRasterExt);
     u_long tmp, tmp1;

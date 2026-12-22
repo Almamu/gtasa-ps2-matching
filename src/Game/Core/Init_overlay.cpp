@@ -391,7 +391,7 @@ void ValidateVersion()
 // (the PC's D3DDeviceRestoreCallback, chained to RenderWare's Direct3D device restore, is gone: Direct3D only)
 
 extern "C" RwBool RpSkySelectTrueTSClipper(RwBool enabled);
-extern "C" RwBool SetPipelineClippingEnabled(RwBool enabled);  // 0x0035AF50, name invented
+extern "C" RwBool RpSkySelectTrueTLClipper(RwBool enabled);  // 0x0035AF50
 RwBool InitialiseDefaultAtomicPipelines();  // 0x0088ECD0, name invented
 
 bool CGame::InitialiseRenderWare()
@@ -404,7 +404,7 @@ bool CGame::InitialiseRenderWare()
     CVisibilityPlugins::Initialise();
 
     RpSkySelectTrueTSClipper(TRUE);
-    SetPipelineClippingEnabled(TRUE);
+    RpSkySelectTrueTLClipper(TRUE);
 
     CMemoryMgr::PushMemId(30);
     InitialiseDefaultAtomicPipelines();

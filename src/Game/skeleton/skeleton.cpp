@@ -589,7 +589,7 @@ RwBool psNativeTextureSupport()
 extern "C" int gTextureCacheNumEntries;
 extern "C" RwBool _rwDMAPreAlloc(RwUInt32 bufferSize, RwUInt16 entryCount, RwUInt128 *memory);
 extern "C" void _rwDMAMinVsyncCntSet(RwUInt8 value);
-extern "C" RwBool func_0035ACE0(RwBool enabled);
+extern "C" RwBool RpSkySelectDeepZBuffer(RwBool enabled);
 extern "C" void InitialiseDisplayBuffers();
 #endif
 
@@ -619,7 +619,7 @@ RwBool RsRwInitialize(void *displayID)
         return FALSE;
 
 #ifdef GTA_PS2
-    if (!func_0035ACE0(true))
+    if (!RpSkySelectDeepZBuffer(true))
     {
         RwEngineTerm();
         return FALSE;
@@ -635,7 +635,7 @@ RwBool RsRwInitialize(void *displayID)
     }
 
 #ifdef GTA_PS2
-    if (!func_0035ACE0(true))
+    if (!RpSkySelectDeepZBuffer(true))
     {
         RwEngineClose();
         RwEngineTerm();

@@ -137,7 +137,7 @@ void LeafAddPixel(_rwPalQuantLeafNode *Leaf, RwRGBA *color, RwReal weight)
 
 /* A leaf's stats from its pixels' low bits to the whole colour: the variance about the mean, and the leaf's origin
    added to the colour sum (CalcNodeWeights' leaves) */
-void func_0034A408(_rwPalQuantLeafNode *Leaf, RwRGBA *origin)
+void LeafCalcStats(_rwPalQuantLeafNode *Leaf, RwRGBA *origin)
 {
     RwRGBAReal c;
 
@@ -616,7 +616,7 @@ _rwPalQuantLeafNode *CalcNodeWeights(_rwPalQuantOctNode *root, RwRGBA *origin, R
         }
         else
         {
-            func_0034A408(result, origin);
+            LeafCalcStats(result, origin);
         }
     }
 

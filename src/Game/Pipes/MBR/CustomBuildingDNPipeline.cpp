@@ -429,7 +429,7 @@ RwBool CCustomBuildingDNPipeline::ExtraVertColourPluginAttach()
     return ms_extraVertColourPluginOffset != -1;
 }
 
-extern "C" RwBool func_00393E18(RxPS2AllPipeData *pData);
+extern "C" RwBool RpMeshPS2AllMeshInstanceTestCallBack(RxPS2AllPipeData *pData);
 
 // Names invented. Callbacks for the day/night building material pipeline.
 RwBool SetBuildingDayNightVertexADC(const RxPS2AllPipeData *pData, const RwInt8 *pADC,
@@ -527,7 +527,7 @@ RwBool BuildingDayNightInstanceCallBack(RxPS2AllPipeData *pData, void **clusterD
 
 RwBool BuildingDayNightMeshInstanceTest(RxPS2AllPipeData *pData)
 {
-    return func_00393E18(pData);
+    return RpMeshPS2AllMeshInstanceTestCallBack(pData);
 }
 
 RwBool BuildingDayNightPostMesh(RxPS2AllPipeData *)

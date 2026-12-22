@@ -56,7 +56,7 @@ struct RxPS2AllPipeData
     RwRGBA matCol;
 };
 
-extern "C" RwBool func_00393E18(RxPS2AllPipeData *pData);
+extern "C" RwBool RpMeshPS2AllMeshInstanceTestCallBack(RxPS2AllPipeData *pData);
 extern "C" void DebugPipelineMeshInstance(RxPS2AllPipeData *pData, const RwChar *pPipelineName);
 
 // the UV-animated pipelines BuildingPipelines_overlay.cpp creates: each material pipeline with its atomic one after it
@@ -69,7 +69,7 @@ RxPipeline *gBuildingUVAObjPipeline;
 // The day/night UV pipeline registers these callbacks at 0x8A3350, 0x8A3358 and 0x8A3360.
 RwBool BuildingDNUVAInstanceTest(RxPS2AllPipeData *pData)
 {
-    return func_00393E18(pData);
+    return RpMeshPS2AllMeshInstanceTestCallBack(pData);
 }
 
 RwBool BuildingDNUVAInstance(RxPS2AllPipeData *pData)
@@ -99,7 +99,7 @@ RpMaterial *BuildingUVAMaterialSetPipeline(RpMaterial *pMaterial)
 // The UV pipeline registers the corresponding callbacks at 0x8A32A0, 0x8A32A8 and 0x8A32B0.
 RwBool BuildingUVAInstanceTest(RxPS2AllPipeData *pData)
 {
-    return func_00393E18(pData);
+    return RpMeshPS2AllMeshInstanceTestCallBack(pData);
 }
 
 RwBool BuildingUVAInstance(RxPS2AllPipeData *pData)

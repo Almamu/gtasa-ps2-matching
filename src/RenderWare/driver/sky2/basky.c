@@ -16,7 +16,7 @@ extern RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwUInt32 count);
 RwBool skyRenderTimeInProgress = FALSE;
 RwMatrix skyCameraViewMatrix;
 RwUInt32 skyCameraUpdateCount;
-extern void func_0035A420(RwRaster *raster);
+extern void _rwSkyRasterBuildCameraMipmaps(RwRaster *raster);
 extern RwBool SkyCreateFrameBufferRasters(void);
 /* the destination and source blends (skyAlphaBlendTable's row and column) */
 RwInt32 skyDestBlend = 3;
@@ -1168,7 +1168,7 @@ RwBool SkyCameraEndUpdate(void *out, void *cameraIn, RwInt32 flags)
 
         if ((camera->frameBuffer->cFormat & ((rwRASTERFORMATMIPMAP | rwRASTERFORMATAUTOMIPMAP) >> 8)) ==
             ((rwRASTERFORMATMIPMAP | rwRASTERFORMATAUTOMIPMAP) >> 8))
-            func_0035A420(camera->frameBuffer);
+            _rwSkyRasterBuildCameraMipmaps(camera->frameBuffer);
     }
 
     if (skyRenderTimeInProgress)

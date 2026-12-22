@@ -18,11 +18,11 @@ struct Ps2VideoMode
     RwUInt8 reserved;
 };
 
-extern "C" Ps2VideoMode *func_0035AB98();
+extern "C" Ps2VideoMode *RpSkyGetDisplayMode();
 
 extern "C" void SelectDefaultVideoMode()
 {
-    Ps2VideoMode *mode = func_0035AB98();
+    Ps2VideoMode *mode = RpSkyGetDisplayMode();
     mode->raster.width = DEFAULT_SCREEN_WIDTH;
     mode->raster.height = DEFAULT_SCREEN_HEIGHT;
     mode->raster.depth = 32;

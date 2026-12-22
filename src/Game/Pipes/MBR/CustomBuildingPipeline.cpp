@@ -172,7 +172,7 @@ float CCustomBuildingPipeline::GetFxEnvShininess(RpMaterial *pMaterial)
     return pData->GetfShininess();
 }
 
-extern "C" RwBool func_00393E18(RxPS2AllPipeData *pData);
+extern "C" RwBool RpMeshPS2AllMeshInstanceTestCallBack(RxPS2AllPipeData *pData);
 
 // Names invented. Callbacks for the building material pipeline.
 RwBool SetBuildingVertexADC(const RxPS2AllPipeData *pData, const RwInt8 *pADC,
@@ -183,7 +183,7 @@ RwBool SetBuildingVertexADC(const RxPS2AllPipeData *pData, const RwInt8 *pADC,
 
 RwBool BuildingMeshInstanceTest(RxPS2AllPipeData *pData)
 {
-    return func_00393E18(pData);
+    return RpMeshPS2AllMeshInstanceTestCallBack(pData);
 }
 
 RwBool BuildingPostMesh(RxPS2AllPipeData *)

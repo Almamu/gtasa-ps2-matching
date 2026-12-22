@@ -12,10 +12,10 @@ struct PS2MaterialCluster
     const void *format;
 };
 
-extern const PS2MaterialCluster D_00601590;
-extern const PS2MaterialCluster D_006015A0;
-extern const PS2MaterialCluster D_006015B0;
-extern const PS2MaterialCluster D_006015C0;
+extern const PS2MaterialCluster RxClPS2user1;
+extern const PS2MaterialCluster RxClPS2user2;
+extern const PS2MaterialCluster RxClPS2user3;
+extern const PS2MaterialCluster RxClPS2user4;
 
 static const RwUInt32 VIF_UNPACK_V2_16 = 0x5;
 static const RwUInt32 VIF_UNPACK_V4_16 = 0xD;

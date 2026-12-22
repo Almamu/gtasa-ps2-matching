@@ -36,15 +36,15 @@ typedef struct RxPS2AllPipeData
 
 typedef RxPS2AllPipeData SkyMaterialPipeData;
 
-extern RwBool func_00392DF0(SkyMaterialPipeData *data);
-extern RwBool func_00396018(SkyMaterialPipeData *data);
+extern RwBool RpAtomicPS2AllInstanceCallBack(SkyMaterialPipeData *data);
+extern RwBool RpWorldSectorPS2AllInstanceCallBack(SkyMaterialPipeData *data);
 
 /* The node uses the low byte of RpWorldSector::type (-1) to distinguish sectors from atomics (0x00393EBC). */
-RwBool SkyMaterialInstance(SkyMaterialPipeData *data)
+RwBool RpMeshPS2AllInstanceCallBack(SkyMaterialPipeData *data)
 {
     if (*(const RwUInt8 *)data->sourceObject == (RwUInt8)-1)
-        return func_00396018(data);
-    return func_00392DF0(data);
+        return RpWorldSectorPS2AllInstanceCallBack(data);
+    return RpAtomicPS2AllInstanceCallBack(data);
 }
 
 typedef const RwUInt32 *SkyVifProgram;
@@ -97,7 +97,7 @@ typedef struct SkyMaterialNodeData
     RwInt32 listVertexCount;
     RwInt32 listVerticesPerBatch;
     RwUInt32 reserved1FC[(0x328 - 0x1FC) / sizeof(RwUInt32)];
-    RwUInt32 unknown328; /* set to 0x34F9 by the node's pipelineNodeInit (0x00395C54) */
+    RwUInt32 magicValue; /* set to 0x34F9 by the node's pipelineNodeInit (0x00395C54) */
 } SkyMaterialNodeData;
 
 RwBool SkyMaterialNodeBody(RxPipelineNode *node, const RxPipelineNodeParam *params);
@@ -105,8 +105,8 @@ RwBool SkyMaterialPipelineNodeInit(RxPipelineNode *self);
 
 static RwChar _PS2AllMat_csl[] = "PS2AllMat.csl";
 
-/* The node definition (RenderWare's static nodePS2AllMatCSL; the game's symbol kept) */
-RxNodeDefinition D_006013C0 = {
+/* The node definition (RenderWare's static nodePS2AllMatCSL) */
+RxNodeDefinition nodePS2AllMatCSL = {
     _PS2AllMat_csl,
     { SkyMaterialNodeBody, NULL, NULL, SkyMaterialPipelineNodeInit, NULL, NULL, NULL },
     { 0, NULL, NULL, 0, NULL },
@@ -116,12 +116,12 @@ RxNodeDefinition D_006013C0 = {
 };
 extern const SkyVifProgram skyDefaultVifPrograms[32];
 
-RxNodeDefinition *func_00395758(void)
+RxNodeDefinition *RxNodeDefinitionGetPS2AllMat(void)
 {
-    return &D_006013C0;
+    return &nodePS2AllMatCSL;
 }
 
-RxPipelineNode *func_00395AE0(RxPipelineNode *node, RwUInt32 vuDataSize)
+RxPipelineNode *RxPipelineNodePS2AllMatSetVIFOffset(RxPipelineNode *node, RwUInt32 vuDataSize)
 {
     SkyMaterialNodeData *data;
     if (!node)
@@ -135,7 +135,7 @@ RxPipelineNode *func_00395AE0(RxPipelineNode *node, RwUInt32 vuDataSize)
     return node;
 }
 
-RxPipelineNode *func_00395B10(RxPipelineNode *node, const SkyVifProgram *programs, RwUInt32 numPrograms)
+RxPipelineNode *RxPipelineNodePS2AllMatSetVU1CodeArray(RxPipelineNode *node, const SkyVifProgram *programs, RwUInt32 numPrograms)
 {
     SkyMaterialNodeData *data;
     if (!node)
@@ -161,8 +161,7 @@ RxPipelineNode *func_00395B10(RxPipelineNode *node, const SkyVifProgram *program
     return node;
 }
 
-/* Name inferred from the VU program table and count at 0x00395B60. */
-const SkyVifProgram *GetSkyMaterialVifPrograms(RxPipelineNode *node, RwUInt32 *numPrograms)
+const SkyVifProgram *RxPipelineNodePS2AllMatGetVU1CodeArray(RxPipelineNode *node, RwUInt32 *numPrograms)
 {
     const SkyMaterialNodeData *data;
     if (!node)
@@ -186,7 +185,7 @@ enum SkyMaterialCallbackType
     SKY_MATERIAL_POST_MESH
 };
 
-RxPipelineNode *func_00395B90(RxPipelineNode *node, RwUInt32 callbackType, void *callback)
+RxPipelineNode *RxPipelineNodePS2AllMatSetCallBack(RxPipelineNode *node, RwUInt32 callbackType, void *callback)
 {
     SkyMaterialNodeData *data;
     if (!node)
@@ -233,12 +232,12 @@ typedef struct SkyLightTransform
     RwReal secondScale;
 } SkyLightTransform;
 
-extern void func_00391AD8(RpLight *light, const RwMatrix *matrix, RwReal firstScale, RwReal secondScale);
+extern void SkyLightsPacketAddLight(RpLight *light, const RwMatrix *matrix, RwReal firstScale, RwReal secondScale);
 
 RpLight *SkyAddWorldLight(RpLight *light, void *data)
 {
     if (rwObjectGetFlags(light) & rpLIGHTLIGHTWORLD)
-        func_00391AD8(light, NULL, 1.0f, 1.0f);
+        SkyLightsPacketAddLight(light, NULL, 1.0f, 1.0f);
     return light;
 }
 
@@ -246,7 +245,7 @@ RpLight *SkyAddAtomicLight(RpLight *light, void *data)
 {
     const SkyLightTransform *transform = data;
     if (rwObjectGetFlags(light) & rpLIGHTLIGHTATOMICS)
-        func_00391AD8(light, &transform->matrix, transform->firstScale, transform->secondScale);
+        SkyLightsPacketAddLight(light, &transform->matrix, transform->firstScale, transform->secondScale);
     return light;
 }
 
@@ -256,7 +255,7 @@ RpLight *SkyAddAtomicLightOnce(RpLight *light, void *data)
     if (light->lightFrame != RWSRCGLOBAL(lightFrame))
     {
         if (RpLightGetFlags(light) & rpLIGHTLIGHTATOMICS)
-            func_00391AD8(light, &transform->matrix, transform->firstScale, transform->secondScale);
+            SkyLightsPacketAddLight(light, &transform->matrix, transform->firstScale, transform->secondScale);
         light->lightFrame = RWSRCGLOBAL(lightFrame);
     }
     return light;
@@ -283,12 +282,12 @@ void SkySetSectorColourModulation(SkyMaterialPipeData *data)
     RpWorldSectorPS2AllMatModulateSetupMacro(data);
 }
 
-extern RwBool func_00394970(SkyMaterialPipeData *data);
+extern RwBool SkyIm3DPS2AllInstanceCallBack(SkyMaterialPipeData *data);
 
 /* The immediate-mode material pipeline at 0x00604B68 installs these two callbacks. Names inferred. */
 RwBool SkyIm3DMaterialInstance(SkyMaterialPipeData *data)
 {
-    return func_00394970(data);
+    return SkyIm3DPS2AllInstanceCallBack(data);
 }
 
 RwBool SkyIm3DMaterialPostMesh(SkyMaterialPipeData *data)
@@ -367,7 +366,7 @@ static inline RwBool CreateSkyMaterialInitData(RxPipelineNode *node)
     return FALSE;
 }
 
-RxPipelineNode *func_00395768(RxPipelineNode *node, RwInt32 batchCount, RwInt32 verticesPerBatch,
+RxPipelineNode *RxPipelineNodePS2AllMatSetTriangleVUBufferSizes(RxPipelineNode *node, RwInt32 batchCount, RwInt32 verticesPerBatch,
                              RwInt32 primitivesPerBatch)
 {
     SkyMaterialInitData *data;
@@ -402,7 +401,7 @@ RxPipelineNode *func_00395768(RxPipelineNode *node, RwInt32 batchCount, RwInt32 
     return node;
 }
 
-RxPipelineNode *func_00395898(RxPipelineNode *node, RwInt32 batchCount, RwInt32 verticesPerBatch,
+RxPipelineNode *RxPipelineNodePS2AllMatSetLineVUBufferSizes(RxPipelineNode *node, RwInt32 batchCount, RwInt32 verticesPerBatch,
                              RwInt32 primitivesPerBatch)
 {
     SkyMaterialInitData *data;
@@ -437,7 +436,7 @@ RxPipelineNode *func_00395898(RxPipelineNode *node, RwInt32 batchCount, RwInt32 
     return node;
 }
 
-RxPipelineNode *func_003959C0(RxPipelineNode *node, RwInt32 batchCount, RwInt32 verticesPerBatch)
+RxPipelineNode *RxPipelineNodePS2AllMatSetPointListVUBufferSize(RxPipelineNode *node, RwInt32 batchCount, RwInt32 verticesPerBatch)
 {
     SkyMaterialInitData *data;
     if (!node || batchCount <= 0 || verticesPerBatch <= 0)
@@ -701,7 +700,7 @@ RwBool PS2AllMatProcessInitData(RxPipelineNode *self)
 }
 
 /* RxPipelineNodePS2AllMatGenerateCluster: has the node instance a cluster of the given type. */
-RxPipelineNode *func_003954D8(RxPipelineNode *node, RxClusterDefinition *clusterDef, RwUInt32 type)
+RxPipelineNode *RxPipelineNodePS2AllMatGenerateCluster(RxPipelineNode *node, RxClusterDefinition *clusterDef, RwUInt32 type)
 {
     SkyMaterialInitData *data;
 
@@ -757,8 +756,7 @@ RxPipelineNode *func_003954D8(RxPipelineNode *node, RxClusterDefinition *cluster
     return node;
 }
 
-/* The PS2 clusters (RenderWare's RxClPS2DMASessionRecord, RxClPS2Mesh, RxClPS2xyz ... RxClPS2user4: the game's
- * symbols kept) */
+/* The PS2 clusters (RenderWare's RxClPS2DMASessionRecord, RxClPS2Mesh, RxClPS2xyz ... RxClPS2user4) */
 static RwChar _PS2DMAChain_csl[] = "PS2DMAChain.csl";
 static RwChar _PS2LightsBlock_csl[] = "PS2LightsBlock.csl";
 static RwChar _PS2DMASessionRecord_csl[] = "PS2DMASessionRecord.csl";
@@ -774,23 +772,23 @@ static RwChar _PS2user2_csl[] = "PS2user2.csl";
 static RwChar _PS2user3_csl[] = "PS2user3.csl";
 static RwChar _PS2user4_csl[] = "PS2user4.csl";
 
-RxClusterDefinition D_006014F0 = {_PS2DMAChain_csl, 0, 0, NULL};
-RxClusterDefinition D_00601500 = {_PS2LightsBlock_csl, 0, 0, NULL};
-RxClusterDefinition D_00601510 = {_PS2DMASessionRecord_csl, 0, 0, "PS2"};
-RxClusterDefinition D_00601520 = {_PS2Mesh_csl, 0, 0, "PS2"};
-RxClusterDefinition D_00601530 = {_PS2xyz_csl, 0, CL_V3_32 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
-RxClusterDefinition D_00601540 = {_PS2xyzw_csl, 0, CL_V4_32 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
-RxClusterDefinition D_00601550 = {_PS2uv_csl, 0, CL_V2_32 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
-RxClusterDefinition D_00601560 = {_PS2uv2_csl, 0, CL_V4_32 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
-RxClusterDefinition D_00601570 = {_PS2rgba_csl, 0, CL_V4_8 | CL_USN | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
-RxClusterDefinition D_00601580 = {_PS2normal_csl, 0, CL_V4_8 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
-RxClusterDefinition D_00601590 = {_PS2user1_csl, 0, CL_V4_32 | CL_ATTRIB_READ | CL_ATTRIB_WRITE | CL_ATTRIB_REQUIRED, "PS2"};
-RxClusterDefinition D_006015A0 = {_PS2user2_csl, 0, CL_V4_32 | CL_ATTRIB_READ | CL_ATTRIB_WRITE | CL_ATTRIB_REQUIRED, "PS2"};
-RxClusterDefinition D_006015B0 = {_PS2user3_csl, 0, CL_V4_32 | CL_ATTRIB_READ | CL_ATTRIB_WRITE | CL_ATTRIB_REQUIRED, "PS2"};
-RxClusterDefinition D_006015C0 = {_PS2user4_csl, 0, CL_V4_32 | CL_ATTRIB_READ | CL_ATTRIB_WRITE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition RxClPS2DMAChain = {_PS2DMAChain_csl, 0, 0, NULL};
+RxClusterDefinition RxClPS2LightsBlock = {_PS2LightsBlock_csl, 0, 0, NULL};
+RxClusterDefinition RxClPS2DMASessionRecord = {_PS2DMASessionRecord_csl, 0, 0, "PS2"};
+RxClusterDefinition RxClPS2Mesh = {_PS2Mesh_csl, 0, 0, "PS2"};
+RxClusterDefinition RxClPS2xyz = {_PS2xyz_csl, 0, CL_V3_32 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition RxClPS2xyzw = {_PS2xyzw_csl, 0, CL_V4_32 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition RxClPS2uv = {_PS2uv_csl, 0, CL_V2_32 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition RxClPS2uv2 = {_PS2uv2_csl, 0, CL_V4_32 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition RxClPS2rgba = {_PS2rgba_csl, 0, CL_V4_8 | CL_USN | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition RxClPS2normal = {_PS2normal_csl, 0, CL_V4_8 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition RxClPS2user1 = {_PS2user1_csl, 0, CL_V4_32 | CL_ATTRIB_READ | CL_ATTRIB_WRITE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition RxClPS2user2 = {_PS2user2_csl, 0, CL_V4_32 | CL_ATTRIB_READ | CL_ATTRIB_WRITE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition RxClPS2user3 = {_PS2user3_csl, 0, CL_V4_32 | CL_ATTRIB_READ | CL_ATTRIB_WRITE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition RxClPS2user4 = {_PS2user4_csl, 0, CL_V4_32 | CL_ATTRIB_READ | CL_ATTRIB_WRITE | CL_ATTRIB_REQUIRED, "PS2"};
 
 /* Name inferred from the strip and list batch sizes used during instancing (0x003939D4 and 0x003950B4). */
-RwInt32 SkyMaterialGetVerticesPerBatch(const RxPipelineNode *node, RwUInt32 flags)
+RwInt32 RxPipelineNodePS2AllMatGetVUBatchSize(const RxPipelineNode *node, RwUInt32 flags)
 {
     const SkyMaterialNodeData *data = node->privateData;
     if ((flags & SKY_MATERIAL_STRIP_BATCHES) == 0)
@@ -801,7 +799,7 @@ RwInt32 SkyMaterialGetVerticesPerBatch(const RxPipelineNode *node, RwUInt32 flag
 /* RenderWare's PS2All atomic helpers (the function forms of nodePS2All.h's RpAtomicPS2All* macros), which the
  * default atomic object setup callback strings together. */
 extern RwInt32 meshCacheGeometryOffset;
-extern RwInt32 D_0066C3EC;
+extern RwInt32 meshCacheAtomicOffset;
 extern RwInt32 skyCameraExt;
 extern RwUInt8 skyTransType;
 extern RwMeshCache **_rwMeshCacheReset(RwMeshCache **meshCache, RwUInt32 numMeshes);
@@ -836,7 +834,7 @@ typedef enum SkyFrustumTestResult
         (_p2apd)->meshHeader = _geometry->mesh;                                                    \
         if (RpGeometryGetNumMorphTargets(_geometry) != 1)                                          \
             (_p2apd)->meshCache =                                                                  \
-                *rpMeshCacheGetEntryRefMacro(_atomic, D_0066C3EC, _geometry->mesh->numMeshes);     \
+                *rpMeshCacheGetEntryRefMacro(_atomic, meshCacheAtomicOffset, _geometry->mesh->numMeshes);     \
         else                                                                                       \
             (_p2apd)->meshCache =                                                                  \
                 *rpMeshCacheGetEntryRefMacro(_geometry, meshCacheGeometryOffset,                   \
@@ -931,7 +929,7 @@ typedef enum SkyFrustumTestResult
     } while (0)
 
 /* 0x00393EF0 */
-RwBool func_00393EF0(void)
+RwBool RpMeshPS2AllPostMeshCallBack(void)
 {
     return TRUE;
 }
@@ -1022,7 +1020,7 @@ void RpAtomicPS2AllGatherMeshMetrics(RxPS2AllPipeData *ps2AllPipeData)
 }
 
 /* RenderWare's PS2All world sector helpers: the function forms of nodePS2All.h's RpWorldSectorPS2All* macros. */
-extern RwInt32 D_0066C3F0;
+extern RwInt32 meshCacheWorldSectorOffset;
 
 /* RenderWare's RpWorldFlags rpWORLDLIGHT and rpWORLDNATIVE (rpworld.h), and the bits of an RpWorld's flags its
  * instance key keeps. */
@@ -1075,7 +1073,7 @@ typedef struct SkyPS2AllResEntryHeader
     {                                                                                              \
         (_p2apd)->meshHeader = (_sector)->mesh;                                                    \
         (_p2apd)->meshCache =                                                                      \
-            *rpMeshCacheGetEntryRefMacro(_sector, D_0066C3F0, (_p2apd)->meshHeader->numMeshes);    \
+            *rpMeshCacheGetEntryRefMacro(_sector, meshCacheWorldSectorOffset, (_p2apd)->meshHeader->numMeshes);    \
     } while (0)
 
 #define RpWorldSectorPS2AllObjInstanceTestMacro(_p2apd)                                            \
@@ -1342,7 +1340,7 @@ static const struct
         state = (next >> (state * 2)) & 3;                                                                             \
     }
 
-/* The world sector material pipelines' instance callback (SkyMaterialInstance's for sectors): expands the mesh's
+/* The world sector material pipelines' instance callback (RpMeshPS2AllInstanceCallBack's for sectors): expands the mesh's
  * vertices into the batches of each cluster the node uploads. Name invented.
  * The walk's state, vertex, count left and batch count are the function's variables, which the cluster macro sets
  * (as the Im3D callback's): the game keeps state in $t5 and the `state * 2` temporary in $a0 (0x003961A0) and runs
@@ -1352,7 +1350,7 @@ static const struct
  * register and spills the sector instead. One count for all the clusters merges the preferences of its copies, so the
  * colour cluster's keeps the others' $a1 (0x00396674). The copies read the vertex through a pointer to it (the
  * array's base the first operand of the sum, 0x00396470). */
-RwBool func_00396018(RxPS2AllPipeData *ps2AllPipeData)
+RwBool RpWorldSectorPS2AllInstanceCallBack(RxPS2AllPipeData *ps2AllPipeData)
 {
     const RpWorld *world = (const RpWorld *)RWSRCGLOBAL(curWorld);
     RpWorldSector *sector = (RpWorldSector *)ps2AllPipeData->sourceObject;
@@ -1524,13 +1522,13 @@ typedef struct SkyIm3DGlobals
     RwUInt8 primTypeToMeshFlags[rwPRIMTYPEPOINTLIST + 1];
 } SkyIm3DGlobals;
 
-/* The mesh header Im3D renders from (one mesh) and its material (names unknown) */
-SkyIm3DMeshHeader D_00601370 = {{0, 1, 0, 0, 0}, {NULL, 0, NULL}};
-RpMaterial D_00601390 = {NULL, {255, 255, 255, 254}, NULL, {1.0f, 1.0f, 1.0f}, 1, 0};
-/* Im3D's mesh cache: a single entry (name unknown), and two words after it that nothing refers to (names unknown) */
-RwMeshCache D_00667BE8 = {1, {NULL}};
-RwUInt32 D_00667BF0 = 0;
-RwUInt32 D_00667BF4 = 0;
+/* The mesh header Im3D renders from (one mesh) and its material (names invented) */
+SkyIm3DMeshHeader skyIm3DMeshHeader = {{0, 1, 0, 0, 0}, {NULL, 0, NULL}};
+RpMaterial skyIm3DMaterial = {NULL, {255, 255, 255, 254}, NULL, {1.0f, 1.0f, 1.0f}, 1, 0};
+/* Im3D's mesh cache: a single entry, and two words after it that nothing refers to (names invented) */
+RwMeshCache skyIm3DMeshCache = {1, {NULL}};
+RwUInt32 skyIm3DUnused0 = 0;
+RwUInt32 skyIm3DUnused1 = 0;
 extern RwInt32 meshModule;
 
 #define SkyIm3DPS2AllGetMeshHeaderMeshCacheMacro(_stash, _p2apd)                                   \
@@ -1538,19 +1536,19 @@ extern RwInt32 meshModule;
     {                                                                                              \
         RpMesh *_mesh;                                                                             \
                                                                                                    \
-        (_p2apd)->meshCache = &D_00667BE8;                                                         \
-        (_p2apd)->meshHeader = &D_00601370.header;                                                 \
-        D_00601370.header.totalIndicesInMesh = (_stash)->numIndices;                               \
-        D_00601370.header.firstMeshOffset = 0;                                                     \
-        D_00601370.header.flags = RWPLUGINOFFSET(SkyIm3DGlobals, RwEngineInstance, meshModule)     \
+        (_p2apd)->meshCache = &skyIm3DMeshCache;                                                         \
+        (_p2apd)->meshHeader = &skyIm3DMeshHeader.header;                                                 \
+        skyIm3DMeshHeader.header.totalIndicesInMesh = (_stash)->numIndices;                               \
+        skyIm3DMeshHeader.header.firstMeshOffset = 0;                                                     \
+        skyIm3DMeshHeader.header.flags = RWPLUGINOFFSET(SkyIm3DGlobals, RwEngineInstance, meshModule)     \
                                       ->primTypeToMeshFlags[(RwUInt8)(_stash)->primType];          \
         if (!(_stash)->indices)                                                                    \
-            D_00601370.header.flags |= rpMESHHEADERUNINDEXED;                                      \
+            skyIm3DMeshHeader.header.flags |= rpMESHHEADERUNINDEXED;                                      \
                                                                                                    \
         (_p2apd)->meshCache->meshes[0] = NULL;                                                     \
         _mesh = (RpMesh *)((_p2apd)->meshHeader + 1);                                              \
         _mesh->indices = (_stash)->indices;                                                        \
-        _mesh->material = &D_00601390;                                                             \
+        _mesh->material = &skyIm3DMaterial;                                                             \
         _mesh->numIndices = (_stash)->numIndices;                                                  \
     } while (0)
 
@@ -1599,7 +1597,7 @@ extern RwResEntry *_rwDMAAllocPktData(RwUInt32 size, RwUInt32 flags);
 
 /* The resource entry callback of the Im3D material pipelines and of the game's own ones that rebuild their meshes
  * every frame (AtomicMaterialPipelines_overlay.cpp). */
-RwResEntry *func_00394E38(RxPS2AllPipeData *ps2AllPipeData, RwResEntry **repEntry, RwUInt32 size,
+RwResEntry *SkyIm3DPS2AllResEntryAllocCallBack(RxPS2AllPipeData *ps2AllPipeData, RwResEntry **repEntry, RwUInt32 size,
                           RwResEntryDestroyNotify destroyNotify)
 {
     RwResEntry *resEntry;
@@ -1664,7 +1662,7 @@ RwBool SkyMaterialPipelineNodeInit(RxPipelineNode *self)
     data->vifPrograms = skyDefaultVifPrograms;
     data->numVifPrograms = sizeof(skyDefaultVifPrograms) / sizeof(skyDefaultVifPrograms[0]);
     data->vuDataSize = 0x114;
-    data->unknown328 = 0x34F9;
+    data->magicValue = 0x34F9;
 
     return result;
 }
@@ -1792,7 +1790,7 @@ extern void _rwDMAAddPURef(void *ref);
  * invented. Each block is one of RenderWare's bridge statement macros (RpMeshPS2AllStartVIFUploadMacro and on, as
  * DefaultPipelinePS2.cpp's bridge has them), whose MACRO_START/MACRO_STOP keep the scheduler within each.
  */
-RwBool func_00394530(RxPS2AllPipeData *ps2AllPipeData)
+RwBool SkyIm3DPS2AllBridgeCallBack(RxPS2AllPipeData *ps2AllPipeData)
 {
     /* start the VIF uploads */
     MACRO_START
@@ -2017,7 +2015,7 @@ static const struct
 /* The Im3D material pipelines' instance callback: expands the primitive's vertices into the batches of each cluster
  * the stash has. Name invented. The batch count is the function's, as the sector callback's: the colour cluster's
  * count keeps $a1 (0x00394D14). */
-RwBool func_00394970(RxPS2AllPipeData *ps2AllPipeData)
+RwBool SkyIm3DPS2AllInstanceCallBack(RxPS2AllPipeData *ps2AllPipeData)
 {
     PS2Im3DStash *stash = ps2AllPipeData->sourceObject;
     SkyPS2AllResEntryHeader *header = (SkyPS2AllResEntryHeader *)(*ps2AllPipeData->cacheEntryRef + 1);

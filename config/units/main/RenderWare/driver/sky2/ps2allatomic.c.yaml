@@ -2,32 +2,32 @@ src: src/RenderWare/driver/sky2/ps2allatomic.c
 compiler: ee-gcc2.95.3-136
 flags: -O3 -ffast-math -fstrict-aliasing -fmove-all-movables -funroll-loops -freduce-all-givs -fno-common
 matched:
-- D_00601330
-- D_0064F990
-- D_0082AA40
+- nodePS2AllCSL
+- skyAtomicIndexTable
+- skyLightsPacket
 - RxNodeDefinitionGetPS2Atomic
 - RxPS2AllDefaultAtomicSetup
 - RxPS2AtomicSetMaterialPipeline
 - RxPS2AtomicSetSetupCallback
-- func_00391208
-- func_003915B8
-- func_003919A0
-- func_00391A20
-- func_00391AD8
-- func_00391EE0
-- func_00391FF8
-- func_00392248
-- func_00392658
-- func_00392750
-- func_00392DF0
-- func_00393E18
+- PS2AllNodeBody
+- PS2AllReInstance
+- RxPS2AtomicSetVIFOffset
+- PS2AllPipelineNodeInit
+- SkyLightsPacketAddLight
+- RpAtomicPS2AllObjInstanceTest
+- RpAtomicPS2AllLightingSetup
+- SkyLightsPacketAddMatrix
+- RpMeshPS2AllResEntryAllocCallBack
+- RpMeshPS2AllBridgeCallBack
+- RpAtomicPS2AllInstanceCallBack
+- RpMeshPS2AllMeshInstanceTestCallBack
 - gLightingPacketCursor
 - gLightingPacketQuadwordCount
 constants:
   _PS2All_csl: 0x00601320
   rcsid: 0x0064F940
 shared:
-  func_00392750+0x28c: 0x0066320C
-  func_00392750+0x29c: 0x006632FC
-  func_00392750+0x2c4: 0x006632FC
-  func_00392750+0x334: 0x00663300
+  RpMeshPS2AllBridgeCallBack+0x28c: 0x0066320C
+  RpMeshPS2AllBridgeCallBack+0x29c: 0x006632FC
+  RpMeshPS2AllBridgeCallBack+0x2c4: 0x006632FC
+  RpMeshPS2AllBridgeCallBack+0x334: 0x00663300

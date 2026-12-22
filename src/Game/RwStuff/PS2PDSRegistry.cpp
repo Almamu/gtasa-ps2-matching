@@ -299,20 +299,20 @@ extern "C" PS2PipelineRegistration *FindPS2PipelineRegistration(PS2PipelineRegis
 // (0x604A90-0x604D70). Names invented
 extern "C" const RwUInt32 vu_00604D70[], vu_00607C20[], vu_0060B5E0[], vu_0060D070[], vu_0060EDC0[], vu_00611820[],
     vu_00614310[], vu_006174A0[], vu_0061B130[], vu_0061CE90[], vu_0061EEB0[], vu_00621BE0[];
-extern const PS2MaterialCluster D_00601530;
-extern const PS2MaterialCluster D_00601550;
-extern const PS2MaterialCluster D_00601570;
-extern const PS2MaterialCluster D_00601580;
-extern const PS2MaterialCluster D_00601590;
+extern const PS2MaterialCluster RxClPS2xyz;
+extern const PS2MaterialCluster RxClPS2uv;
+extern const PS2MaterialCluster RxClPS2rgba;
+extern const PS2MaterialCluster RxClPS2normal;
+extern const PS2MaterialCluster RxClPS2user1;
 extern "C" RwUInt32 gPDSGenericVU1Code[];
 extern "C" RwUInt32 gPDSSkinVU1Code[];
-extern "C" RwBool func_00393E18();
-extern "C" RwBool func_00392658();
-extern "C" RwBool SkyMaterialInstance();
-extern "C" RwBool func_00392750();
-extern "C" RwBool func_00394E38();
+extern "C" RwBool RpMeshPS2AllMeshInstanceTestCallBack();
+extern "C" RwBool RpMeshPS2AllResEntryAllocCallBack();
+extern "C" RwBool RpMeshPS2AllInstanceCallBack();
+extern "C" RwBool RpMeshPS2AllBridgeCallBack();
+extern "C" RwBool SkyIm3DPS2AllResEntryAllocCallBack();
 extern "C" RwBool SkyIm3DMaterialInstance();
-extern "C" RwBool func_00394530();
+extern "C" RwBool SkyIm3DPS2AllBridgeCallBack();
 extern "C" RwBool SkyIm3DMaterialPostMesh();
 extern "C" RwBool RpPDS_G3_Skin_PS2AllInstanceCallBack();
 extern "C" RwBool RxPS2AllDefaultAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
@@ -329,12 +329,12 @@ RwUInt32 gPDSGenericVU1Code[2] = { (RwUInt32)gPDSGenericVU1Transforms, 8 };
 
 PS2DefaultMaterialPipelineDefinition gPDSGenericMatPipeDefinition = {
     rwID_PDSPLUGIN, 1,
-    {{&D_00601530, 0}, {&D_00601550, 2}, {&D_00601570, 4}, {&D_00601580, 5}, {NULL, 10}, {NULL, 10}, {NULL, 10},
+    {{&RxClPS2xyz, 0}, {&RxClPS2uv, 2}, {&RxClPS2rgba, 4}, {&RxClPS2normal, 5}, {NULL, 10}, {NULL, 10}, {NULL, 10},
      {NULL, 10}, {NULL, 10}, {NULL, 10}},
     {4, 4, 0x45, 0x17, 0x114},
     gPDSGenericVU1Code,
-    {(void (*)())func_00393E18, (void (*)())func_00392658, (void (*)())SkyMaterialInstance,
-     (void (*)())func_00392750, NULL}
+    {(void (*)())RpMeshPS2AllMeshInstanceTestCallBack, (void (*)())RpMeshPS2AllResEntryAllocCallBack, (void (*)())RpMeshPS2AllInstanceCallBack,
+     (void (*)())RpMeshPS2AllBridgeCallBack, NULL}
 };
 
 PS2AtomicPipelineDefinition gPDSGenericAtomicPipeDefinition = {
@@ -347,22 +347,22 @@ PS2AtomicPipelineDefinition gPDSGenericSectorPipeDefinition = {
 
 PS2DefaultMaterialPipelineDefinition gPDSIm3DMatPipeDefinition = {
     rwID_PDSPLUGIN, 4,
-    {{&D_00601530, 0}, {&D_00601550, 2}, {&D_00601570, 4}, {&D_00601580, 5}, {NULL, 10}, {NULL, 10}, {NULL, 10},
+    {{&RxClPS2xyz, 0}, {&RxClPS2uv, 2}, {&RxClPS2rgba, 4}, {&RxClPS2normal, 5}, {NULL, 10}, {NULL, 10}, {NULL, 10},
      {NULL, 10}, {NULL, 10}, {NULL, 10}},
     {4, 4, 0x45, 0x17, 0x114},
     gPDSGenericVU1Code,
-    {NULL, (void (*)())func_00394E38, (void (*)())SkyIm3DMaterialInstance,
-     (void (*)())func_00394530, (void (*)())SkyIm3DMaterialPostMesh}
+    {NULL, (void (*)())SkyIm3DPS2AllResEntryAllocCallBack, (void (*)())SkyIm3DMaterialInstance,
+     (void (*)())SkyIm3DPS2AllBridgeCallBack, (void (*)())SkyIm3DMaterialPostMesh}
 };
 
 PS2DefaultMaterialPipelineDefinition gPDSIm3DMatPipe2Definition = {
     rwID_PDSPLUGIN, 5,
-    {{&D_00601530, 0}, {&D_00601550, 2}, {&D_00601570, 4}, {&D_00601580, 5}, {NULL, 10}, {NULL, 10}, {NULL, 10},
+    {{&RxClPS2xyz, 0}, {&RxClPS2uv, 2}, {&RxClPS2rgba, 4}, {&RxClPS2normal, 5}, {NULL, 10}, {NULL, 10}, {NULL, 10},
      {NULL, 10}, {NULL, 10}, {NULL, 10}},
     {1, 4, 0x45, 0x22, 0x114},
     gPDSGenericVU1Code,
-    {NULL, (void (*)())func_00394E38, (void (*)())SkyIm3DMaterialInstance,
-     (void (*)())func_00394530, (void (*)())SkyIm3DMaterialPostMesh}
+    {NULL, (void (*)())SkyIm3DPS2AllResEntryAllocCallBack, (void (*)())SkyIm3DMaterialInstance,
+     (void (*)())SkyIm3DPS2AllBridgeCallBack, (void (*)())SkyIm3DMaterialPostMesh}
 };
 
 PS2AtomicPipelineDefinition gPDSIm3DObjPipeDefinition = {
@@ -381,12 +381,12 @@ RwUInt32 gPDSSkinVU1Code[2] = { (RwUInt32)gPDSSkinVU1Transforms, 8 };
 
 PS2DefaultMaterialPipelineDefinition gPDSSkinMatPipeDefinition = {
     rwID_PDSPLUGIN, 0x10001,
-    {{&D_00601530, 0}, {&D_00601550, 2}, {&D_00601570, 4}, {&D_00601580, 5}, {&D_00601590, 6}, {NULL, 10},
+    {{&RxClPS2xyz, 0}, {&RxClPS2uv, 2}, {&RxClPS2rgba, 4}, {&RxClPS2normal, 5}, {&RxClPS2user1, 6}, {NULL, 10},
      {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 10}},
     {4, 5, 0x2B, 0x0E, 0xD7},
     gPDSSkinVU1Code,
-    {(void (*)())func_00393E18, (void (*)())func_00392658, (void (*)())RpPDS_G3_Skin_PS2AllInstanceCallBack,
-     (void (*)())func_00392750, NULL}
+    {(void (*)())RpMeshPS2AllMeshInstanceTestCallBack, (void (*)())RpMeshPS2AllResEntryAllocCallBack, (void (*)())RpPDS_G3_Skin_PS2AllInstanceCallBack,
+     (void (*)())RpMeshPS2AllBridgeCallBack, NULL}
 };
 
 PS2AtomicPipelineDefinition gPDSSkinAtomicPipeDefinition = {

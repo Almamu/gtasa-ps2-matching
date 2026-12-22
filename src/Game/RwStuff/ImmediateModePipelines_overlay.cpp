@@ -6,20 +6,20 @@ extern RxPipeline *gImmediateMode3DMaterialPipeline;
 extern RxPipeline *gImmediateMode3DAtomicPipeline;
 RwBool ImmediateMode3DAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);  // 0x003C6500, name invented
 
-extern "C" RxNodeDefinition *func_00395758();
-extern "C" void func_003954D8(RxPipelineNode *, const PS2MaterialCluster *, RwUInt32);
-extern "C" void func_00395768(RxPipelineNode *, RwUInt32, RwUInt32, RwUInt32);
-extern "C" void func_00395AE0(RxPipelineNode *, RwUInt32);
-extern "C" void func_00395B10(RxPipelineNode *, const RwUInt32 **, RwUInt32);
-extern "C" void func_00395B90(RxPipelineNode *, RwUInt32, void *);
-extern "C" RwBool func_00394E38(void *);
+extern "C" RxNodeDefinition *RxNodeDefinitionGetPS2AllMat();
+extern "C" void RxPipelineNodePS2AllMatGenerateCluster(RxPipelineNode *, const PS2MaterialCluster *, RwUInt32);
+extern "C" void RxPipelineNodePS2AllMatSetTriangleVUBufferSizes(RxPipelineNode *, RwUInt32, RwUInt32, RwUInt32);
+extern "C" void RxPipelineNodePS2AllMatSetVIFOffset(RxPipelineNode *, RwUInt32);
+extern "C" void RxPipelineNodePS2AllMatSetVU1CodeArray(RxPipelineNode *, const RwUInt32 **, RwUInt32);
+extern "C" void RxPipelineNodePS2AllMatSetCallBack(RxPipelineNode *, RwUInt32, void *);
+extern "C" RwBool SkyIm3DPS2AllResEntryAllocCallBack(void *);
 struct PS2WaterInstanceData;
 RwBool PS2WaterInstance(PS2WaterInstanceData *, void **);
 struct RxPS2AllPipeData;
 RwBool PS2WaterBridgeCallBack(RxPS2AllPipeData *pData);  // 0x003C5F20, name invented
 
-extern const PS2MaterialCluster D_00601540;
-extern const PS2MaterialCluster D_00601570;
+extern const PS2MaterialCluster RxClPS2xyzw;
+extern const PS2MaterialCluster RxClPS2rgba;
 PS2MaterialCluster gImmediateMode3DXyzwCluster;
 PS2MaterialCluster gImmediateMode3DRgbaCluster;
 PS2MaterialCluster gImmediateMode3DUser1Cluster;
@@ -58,45 +58,45 @@ RxPipeline *CreateImmediateMode3DMaterialPipeline()
     if (pPipeline)
     {
         RxLockedPipe *pLocked = RxPipelineLock(pPipeline);
-        pDefinition = func_00395758();
+        pDefinition = RxNodeDefinitionGetPS2AllMat();
         if (!pDefinition)
             return NULL;
 
         RxLockedPipeAddFragment(pLocked, NULL, pDefinition, NULL);
         pNode = RxPipelineFindNodeByName(pLocked, pDefinition->name, NULL, NULL);
 
-        memcpy(&gImmediateMode3DXyzwCluster, &D_00601540, sizeof(PS2MaterialCluster));
+        memcpy(&gImmediateMode3DXyzwCluster, &RxClPS2xyzw, sizeof(PS2MaterialCluster));
         SetMaterialVertexClusterFlags(gImmediateMode3DXyzwCluster);
-        memcpy(&gImmediateMode3DRgbaCluster, &D_00601570, sizeof(PS2MaterialCluster));
+        memcpy(&gImmediateMode3DRgbaCluster, &RxClPS2rgba, sizeof(PS2MaterialCluster));
         SetMaterialVertexClusterFlags(gImmediateMode3DRgbaCluster);
-        memcpy(&gImmediateMode3DUser1Cluster, &D_00601590, sizeof(PS2MaterialCluster));
+        memcpy(&gImmediateMode3DUser1Cluster, &RxClPS2user1, sizeof(PS2MaterialCluster));
         SetPS2MaterialClusterUnpack(gImmediateMode3DUser1Cluster, VifUnpackCommand(VIF_UNPACK_V4_32));
-        memcpy(&gImmediateMode3DUser2Cluster, &D_006015A0, sizeof(PS2MaterialCluster));
+        memcpy(&gImmediateMode3DUser2Cluster, &RxClPS2user2, sizeof(PS2MaterialCluster));
         SetPS2MaterialClusterUnpack(gImmediateMode3DUser2Cluster, VifUnpackCommand(VIF_UNPACK_V4_32));
-        memcpy(&gImmediateMode3DUser3Cluster, &D_006015B0, sizeof(PS2MaterialCluster));
+        memcpy(&gImmediateMode3DUser3Cluster, &RxClPS2user3, sizeof(PS2MaterialCluster));
         SetPS2MaterialClusterUnpack(gImmediateMode3DUser3Cluster, VifUnpackCommand(VIF_UNPACK_V4_32));
 
-        func_003954D8(pNode, &gImmediateMode3DXyzwCluster, 1);
-        func_003954D8(pNode, &gImmediateMode3DRgbaCluster, 4);
-        func_003954D8(pNode, &gImmediateMode3DUser1Cluster, 6);
-        func_003954D8(pNode, &gImmediateMode3DUser2Cluster, 7);
-        func_003954D8(pNode, &gImmediateMode3DUser3Cluster, 8);
-        func_00395768(pNode, 5, 12, 4);
+        RxPipelineNodePS2AllMatGenerateCluster(pNode, &gImmediateMode3DXyzwCluster, 1);
+        RxPipelineNodePS2AllMatGenerateCluster(pNode, &gImmediateMode3DRgbaCluster, 4);
+        RxPipelineNodePS2AllMatGenerateCluster(pNode, &gImmediateMode3DUser1Cluster, 6);
+        RxPipelineNodePS2AllMatGenerateCluster(pNode, &gImmediateMode3DUser2Cluster, 7);
+        RxPipelineNodePS2AllMatGenerateCluster(pNode, &gImmediateMode3DUser3Cluster, 8);
+        RxPipelineNodePS2AllMatSetTriangleVUBufferSizes(pNode, 5, 12, 4);
 
         pPipeline = RxLockedPipeUnlock(pLocked);
         pNode = RxPipelineFindNodeByName(pPipeline, pDefinition->name, NULL, NULL);
-        func_00395AE0(pNode, 60);
+        RxPipelineNodePS2AllMatSetVIFOffset(pNode, 60);
 
         gImmediateMode3DVU1Programs[0] = vu_005CBD90;
         gImmediateMode3DVU1Programs[1] = vu_005CCC40;
         gImmediateMode3DVU1Programs[2] = vu_005E5390;
         gImmediateMode3DVU1Programs[3] = vu_005E3910;
-        func_00395B10(pNode, gImmediateMode3DVU1Programs, 32);
+        RxPipelineNodePS2AllMatSetVU1CodeArray(pNode, gImmediateMode3DVU1Programs, 32);
 
-        func_00395B90(pNode, 1, NULL);
-        func_00395B90(pNode, 2, reinterpret_cast<void *>(func_00394E38));
-        func_00395B90(pNode, 3, reinterpret_cast<void *>(PS2WaterInstance));
-        func_00395B90(pNode, 4, reinterpret_cast<void *>(PS2WaterBridgeCallBack));
+        RxPipelineNodePS2AllMatSetCallBack(pNode, 1, NULL);
+        RxPipelineNodePS2AllMatSetCallBack(pNode, 2, reinterpret_cast<void *>(SkyIm3DPS2AllResEntryAllocCallBack));
+        RxPipelineNodePS2AllMatSetCallBack(pNode, 3, reinterpret_cast<void *>(PS2WaterInstance));
+        RxPipelineNodePS2AllMatSetCallBack(pNode, 4, reinterpret_cast<void *>(PS2WaterBridgeCallBack));
     }
     return pPipeline;
 }

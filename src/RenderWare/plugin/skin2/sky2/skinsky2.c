@@ -347,7 +347,7 @@ typedef struct RpLightTie
 } RpLightTie;
 
 extern RwInt32 meshCacheGeometryOffset;
-extern RwInt32 D_0066C3EC;
+extern RwInt32 meshCacheAtomicOffset;
 extern RwInt32 skyCameraExt;
 extern RwUInt8 skyTransType;
 extern RwMeshCache **_rwMeshCacheReset(RwMeshCache **meshCache, RwUInt32 numMeshes);
@@ -371,7 +371,7 @@ extern RwUInt128 *_rwDMAPktPtr;
         (_p2apd)->meshHeader = _geometry->mesh;                                                    \
         if (RpGeometryGetNumMorphTargets(_geometry) != 1)                                          \
             (_p2apd)->meshCache =                                                                  \
-                *rpMeshCacheGetEntryRefMacro(_atomic, D_0066C3EC, _geometry->mesh->numMeshes);     \
+                *rpMeshCacheGetEntryRefMacro(_atomic, meshCacheAtomicOffset, _geometry->mesh->numMeshes);     \
         else                                                                                       \
             (_p2apd)->meshCache =                                                                  \
                 *rpMeshCacheGetEntryRefMacro(_geometry, meshCacheGeometryOffset,                   \
