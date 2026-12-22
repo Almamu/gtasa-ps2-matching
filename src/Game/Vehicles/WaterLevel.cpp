@@ -1268,7 +1268,11 @@ void AddPS2SpriteTriangleWithVertexColors(const RwV3d *, const RwTexCoords *, co
 // Found by trying every subset of the eight as locals, before or after the colours, in four declaration orders (V0
 // alone gives 36 here but 89 in the detailed function, where these two give 43). What's left: the game's V0 is
 // coloured between U0 and X1 (f23, as an optimiser temporary of that position would be; here a local, numbered
-// first, so X0 and V0 swap f23/f25), and it adds BlockY to MaxY before MinY (0x00182348).
+// first, so X0 and V0 swap f23/f25), and it adds BlockY to MaxY before MinY (0x00182348). The game's eight saved
+// registers (Y0 f27, Y1 f26, X0 f25, U0 f24, V0 f23, X1 f22, U1 f21, V1 f20) fit one sweep popped from the highest
+// number down with Y0 and Y1 numbered below everything and the other six in second-use order; locals for the Y
+// sums (BlockY + MinY) or for (float)BlockY are copy-propagated or worse (37, 102), and Y0/Y1 as locals compute
+// the Y's too early (78-95, 2026-12-22).
 void CWaterLevel::RenderSeaBedSegment(Int32 BlockX, Int32 BlockY, float MinX, float MaxX, float MinY, float MaxY)
 {
     RwV3d positions[3];

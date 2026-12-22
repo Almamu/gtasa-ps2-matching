@@ -225,7 +225,16 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   nothing branches there. An empty target needs two labels in a row, and the IR optimiser merges those
   (`IRO_RemoveLabels`/`IRO_DoJumpChaining`: the if's join, the switches' exits and the `break` all become one label
   whatever the source's nesting); an emptied `if`, a dead store, an empty loop or a bare label at the join leave
-  nothing either.
+  nothing either. Swept over the size-optimised units (2026-12-22, the 0x4c7848 trace on every function of the 14
+  `-O4` units): where the IR optimiser runs, a conditional branch meets an empty target only where a label is
+  followed by the epilogue (an inlined constructor's `if` at the end of `return new T(...)`, a `MIN` just before a
+  `return`), since the epilogue is a block of its own; with the optimiser off (an inlined `asm volatile`) labels
+  aren't merged and every join of two labels is one. `&&` in an `if` is no such target (the front end splits it into
+  two `IfNot`s to the same label). So a game join that both rules out and starts with real code sits after a label
+  the optimiser kept apart from it, which none of the statement forms tried leaves behind. Not for BuildStatLine
+  either: a dead `inum1 = 0;`, `(void)NumberPtr;`, an empty `for`, a `default: break;`, a `case NUMBER_IS_CHART:` or
+  an empty `else` at the end of the default arm all merge, and `if (TEXT == NULL) return;` again at the join stays
+  as code (51 differ).
 - **Which branch targets are padded** (traced under gdb, 2026-12-21): `p2alignl` (opcode 0x460, emitted by 0x4b0510)
   goes in only where code generation meets a label *statement* (statement kind 2, 0x43832f -> 0x436230), and a
   switch's jump table (0x51140c); never in a unit optimised for size (0x5a5d32 set: `-O4` with no `,p`, so none in
@@ -523,7 +532,13 @@ later) and once after it (physical registers, so reusing a register adds an orde
    special registers (HI/LO, the FP condition, the accumulator) likewise. A load before every later store it may
    alias, a store before every later load and store it may alias: the IR's alias objects decide (two accesses through
    the same pointer count as aliasing whatever their offsets, `o[1] = ...; o[0] = ...;` keeps that store order; two
-   different stack locals or globals don't, so their stores are free to move). A call (or anything else with flag
+   different stack locals or globals don't, so their stores are free to move). With the IR optimiser on, a global's
+   members get exact ranges (alias kind 1: the location, offset and size) however they're reached: a member or a
+   bitfield (`disp[0].pmode.ALP` is one byte at +1), a pointer local, an inline returning the address, a `u_char *`
+   cast, a loop it unrolls; only a variable index (`disp[gi]`: the element's access a set, kind 2) or a structure copied
+   through a cast pointer (`a = *(T *)&g.m;`, a set of every address-taken object, lwc1/swc1 pairs) is wider
+   (DisplayGs.cpp's func_00511C40, 2026-12-22: a harness file read through `tools/mwsim/dump.py`'s compile_dump with
+   `sched=1`, which prints each instruction's alias object). A call (or anything else with flag
    0x100108) after everything before it and before everything after it; an instruction with no successor before the
    block's final branch. An edge's latency is the *earlier* instruction's latency, for the anti and output edges too,
    0 for the call and branch edges; only the first edge made between two instructions counts.

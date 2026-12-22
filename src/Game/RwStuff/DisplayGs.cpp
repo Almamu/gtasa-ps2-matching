@@ -45,7 +45,11 @@ extern "C" Ps2VideoMode *func_0035AB98();
 // double buffer; a byte pointer, a tGS_PMODE cast, an inline taking the environment or a loop over the two ALP stores
 // don't change that (MWSIM_SCHED: every access an exact range). The game loads the first field's DISPLAY and DISPFB
 // before the ALP stores to the same buffer (0x00511C84), so those copies come first here (155 differ the other way
-// round). Name unknown
+// round). The game's chain stores go last to first from one reload of m_pDmaPkt (0x00511D08), as this loop's unrolled
+// stores and a chained assignment both give. Every way of reaching the ALP bytes gives them an exact one-byte alias
+// range (CONTRIBUTING.md); only a structure copy through a cast pointer is wider, and it copies through the FPU. The
+// optimiser forced off (a scratch compiler) gives 93, but that leaves the loop a loop (450 instructions) and the
+// chained assignment at 137, and the game shows no asm to turn it off (2026-12-22). Name unknown
 extern "C" void func_00511C40()
 {
     BuildGalleryDisplayPacket(&D_0086A240, 21);

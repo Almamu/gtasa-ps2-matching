@@ -2096,7 +2096,10 @@ void CPostEffects::Grain(int32 strengthMask, bool update)
 // matched yet (0x0051AC90, 470/476): the last row's V and Y take each other's registers. Both are first-sweep values
 // (tools/mwcc-regalloc.py --explain: V @10810 popped #316, Y @10846 #306), so the game's V was numbered after its Y:
 // a back-end value or a later optimiser temporary, where here the first CSE makes V and the second Y (y << 4, `8 +`,
-// `| 8`, a local for y * 16 or for the V, and x written `0 * 16` change nothing, 2026-12-22)
+// `| 8`, a local for y * 16 or for the V, and x written `0 * 16` change nothing, 2026-12-22). Nor does PC's form, one
+// v assigned in the loop and again for the last row (so IRO_SplitLifetimes gives the last row's web a late number):
+// the value coloured is the CSE temporary of `(u_long)v << 16`, not v; the last row's XYZ value as a local first or
+// `y *= 16` ahead of the row are no better (6, 10)
 void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, int32 strength, float speed, float freq)
 {
     RwInt32 width, format, depthFormat;

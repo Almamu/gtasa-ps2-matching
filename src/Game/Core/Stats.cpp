@@ -1100,7 +1100,9 @@ Int32 CStats::ConstructStatLine(Int32 LineID, uint8 CurrentCategory)
 // GxtCharStrcpy's `lui a0`, which the delay-slot filler won't copy, so the slots stay empty (CONTRIBUTING.md); the
 // game's filler passed that target over and took the fall-through, so its target began differently there (an
 // empty block, say; but the IR optimiser merges the if's join, the switches' exits and the break into one label
-// whatever the nesting, and a dead store, an emptied if, an empty loop or a label there leave nothing, 2026-12-22)
+// whatever the nesting, and a dead store, an emptied if, an empty loop or a label there leave nothing, 2026-12-22;
+// nor do `(void)NumberPtr;`, a `default: break;`, an empty `else`, or `&& (UInt32)bNumberIsFloat < 10` in the test,
+// which keeps both bound checks; the IR optimiser forced off is 32 differ, CONTRIBUTING.md)
 void CStats::BuildStatLine(char *TEXT, void *NumberPtr, Int32 bNumberIsFloat, void *NumberPtr2, Int32 Type)
 {
     int32 inum1, inum2;
