@@ -843,46 +843,7 @@ void CRealTimeShadow::Render(int32 shadowNum, float ShadowStrength)
         m_ShadowCamera.ShadowRasterRender(vx);
 }
 
-RwBool Im2DRenderQuad(RwReal x1, RwReal y1, RwReal x2, RwReal y2, RwReal z, RwReal recipCamZ, RwReal uvOffset)
-{
-    RwIm2DVertex vx[4];
-
-    RwIm2DVertexSetScreenX(&vx[0], x1);
-    RwIm2DVertexSetScreenY(&vx[0], y1);
-    RwIm2DVertexSetScreenZ(&vx[0], z);
-    RwIm2DVertexSetIntRGBA(&vx[0], 255, 255, 255, 255);
-    RwIm2DVertexSetRecipCameraZ(&vx[0], recipCamZ);
-    RwIm2DVertexSetU(&vx[0], uvOffset, recipCamZ);
-    RwIm2DVertexSetV(&vx[0], uvOffset, recipCamZ);
-
-    RwIm2DVertexSetScreenX(&vx[1], x1);
-    RwIm2DVertexSetScreenY(&vx[1], y2);
-    RwIm2DVertexSetScreenZ(&vx[1], z);
-    RwIm2DVertexSetIntRGBA(&vx[1], 255, 255, 255, 255);
-    RwIm2DVertexSetRecipCameraZ(&vx[1], recipCamZ);
-    RwIm2DVertexSetU(&vx[1], uvOffset, recipCamZ);
-    RwIm2DVertexSetV(&vx[1], 1.0f + uvOffset, recipCamZ);
-
-    RwIm2DVertexSetScreenX(&vx[2], x2);
-    RwIm2DVertexSetScreenY(&vx[2], y1);
-    RwIm2DVertexSetScreenZ(&vx[2], z);
-    RwIm2DVertexSetIntRGBA(&vx[2], 255, 255, 255, 255);
-    RwIm2DVertexSetRecipCameraZ(&vx[2], recipCamZ);
-    RwIm2DVertexSetU(&vx[2], 1.0f + uvOffset, recipCamZ);
-    RwIm2DVertexSetV(&vx[2], uvOffset, recipCamZ);
-
-    RwIm2DVertexSetScreenX(&vx[3], x2);
-    RwIm2DVertexSetScreenY(&vx[3], y2);
-    RwIm2DVertexSetScreenZ(&vx[3], z);
-    RwIm2DVertexSetIntRGBA(&vx[3], 255, 255, 255, 255);
-    RwIm2DVertexSetRecipCameraZ(&vx[3], recipCamZ);
-    RwIm2DVertexSetU(&vx[3], 1.0f + uvOffset, recipCamZ);
-    RwIm2DVertexSetV(&vx[3], 1.0f + uvOffset, recipCamZ);
-
-    RwIm2DRenderPrimitive_BUGFIX(rwPRIMTYPETRISTRIP, vx, 4);
-
-    return TRUE;
-}
+// Im2DRenderQuad: the PS2 has it in the cutscene overlay, with CutsceneShadow.cpp (0x008924F0)
 
 CRealTimeShadowManager::CRealTimeShadowManager()
 {

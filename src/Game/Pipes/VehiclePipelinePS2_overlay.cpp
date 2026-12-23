@@ -59,24 +59,6 @@ typedef void (*PS2MaterialPipelineCallBack)();
 
 extern "C" RwBool RxPS2AllDefaultAtomicSetup(rwPS2AllPipeData *pData,
     RwMatrix **ppViewMatrix);  // 0x00392368, name invented
-static inline RxPipeline *CreateVehicleAtomicPipeline(RxPipeline *pMaterialPipeline)
-{
-    if (pMaterialPipeline == NULL)
-        return NULL;
-
-    static PS2AtomicPipelineDefinition definition = {
-        rwID_PDSPLUGIN, VEHICLE_PDS_PIPELINE_ID, RxPS2AllDefaultAtomicSetup, NULL, pMaterialPipeline
-    };
-    PS2PipelineRegistration registration;
-    registration.pDefinition = &definition;
-    registration.materialPipelineId = 0;
-    registration.pipelineId = VEHICLE_PDS_PIPELINE_ID;
-    registration.definitionType = PS2_ATOMIC_PIPELINE_DEFINITION;
-    registration.pPipeline = NULL;
-    RegisterPS2Pipeline(&registration);
-    return GetPS2Pipeline(VEHICLE_PDS_PIPELINE_ID);
-}
-
 static const RwUInt32 VEHICLE_ENV_MAP_MATERIAL_ID = 0x53F20087;
 static const RwUInt32 VEHICLE_SPECULAR_MATERIAL_ID = 0x53F2008B;
 
@@ -117,7 +99,7 @@ RxPipeline *CreateVehicleEnvMapMaterialPipelines(RxPipeline **pMaterial, RxPipel
     SetPS2MaterialClusterUnpack(gVehicleEnvMapNormalCluster, VifUnpackCommand(VIF_UNPACK_V4_8));
 
     // (0x8A2CE0, 0x8A2D70)
-    static const PS2DefaultMaterialPipelineDefinition materialDefinition = {
+    static PS2DefaultMaterialPipelineDefinition materialDefinition = {
         rwID_PDSPLUGIN, VEHICLE_ENV_MAP_MATERIAL_ID,
         {{&gVehicleEnvMapPositionCluster, 6}, {&gVehicleEnvMapTexCoordCluster, 7}, {&gVehicleEnvMapColourCluster, 8},
          {&gVehicleEnvMapNormalCluster, 9}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 0}, {NULL, 0}},
@@ -128,7 +110,7 @@ RxPipeline *CreateVehicleEnvMapMaterialPipelines(RxPipeline **pMaterial, RxPipel
          (PS2MaterialPipelineCallBack)CVehiclePipelinePS2::EnvMapBridgeCallBack,
          (PS2MaterialPipelineCallBack)VehicleEnvMapPostMesh}
     };
-    static const PS2DefaultMaterialPipelineDefinition specularDefinition = {
+    static PS2DefaultMaterialPipelineDefinition specularDefinition = {
         rwID_PDSPLUGIN, VEHICLE_SPECULAR_MATERIAL_ID,
         {{&gVehicleEnvMapPositionCluster, 6}, {&gVehicleEnvMapTexCoord2Cluster, 7},
          {&gVehicleEnvMapColourCluster, 8}, {&gVehicleEnvMapNormalCluster, 9}, {NULL, 10}, {NULL, 10}, {NULL, 10},
@@ -168,7 +150,7 @@ static inline RxPipeline *CreateEnvMapAtomicPipeline(RxPipeline *pMaterialPipeli
     if (pMaterialPipeline == NULL)
         return NULL;
 
-    static const PS2AtomicPipelineDefinition definition = {
+    static PS2AtomicPipelineDefinition definition = {
         rwID_PDSPLUGIN, VEHICLE_ENVMAP_PDS_PIPELINE_ID, RxPS2AllDefaultAtomicSetup, NULL, NULL
     };
     PS2PipelineRegistration registration;
@@ -240,7 +222,7 @@ RxPipeline *CreateVehicleMaterialPipeline()
     SetPS2MaterialClusterUnpack(gVehicleNormalCluster, VifUnpackCommand(VIF_UNPACK_V4_8), 1);
 
     // (0x8A2EC0)
-    static const PS2DefaultMaterialPipelineDefinition definition = {
+    static PS2DefaultMaterialPipelineDefinition definition = {
         rwID_PDSPLUGIN, VEHICLE_MATERIAL_PIPELINE_ID,
         {{&gVehiclePositionCluster, 6}, {&gVehicleTexCoordCluster, 7}, {&gVehicleColourCluster, 8},
          {&gVehicleNormalCluster, 9}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 0}, {NULL, 0}},
@@ -258,6 +240,24 @@ RxPipeline *CreateVehicleMaterialPipeline()
     registration.pPipeline = NULL;
     RegisterPS2Pipeline(&registration);
     return GetPS2Pipeline(VEHICLE_MATERIAL_PIPELINE_ID);
+}
+
+static inline RxPipeline *CreateVehicleAtomicPipeline(RxPipeline *pMaterialPipeline)
+{
+    if (pMaterialPipeline == NULL)
+        return NULL;
+
+    static PS2AtomicPipelineDefinition definition = {
+        rwID_PDSPLUGIN, VEHICLE_PDS_PIPELINE_ID, RxPS2AllDefaultAtomicSetup, NULL, pMaterialPipeline
+    };
+    PS2PipelineRegistration registration;
+    registration.pDefinition = &definition;
+    registration.materialPipelineId = 0;
+    registration.pipelineId = VEHICLE_PDS_PIPELINE_ID;
+    registration.definitionType = PS2_ATOMIC_PIPELINE_DEFINITION;
+    registration.pPipeline = NULL;
+    RegisterPS2Pipeline(&registration);
+    return GetPS2Pipeline(VEHICLE_PDS_PIPELINE_ID);
 }
 
 RwBool CVehiclePipelinePS2::CreatePipe()

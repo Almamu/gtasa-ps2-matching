@@ -913,7 +913,9 @@ boolean jpeg_resync_to_restart(j_decompress_ptr cinfo, int desired)
     }
 }
 
-extern "C" inline void reset_marker_reader(j_decompress_ptr cinfo)
+// inlined into jinit_marker_reader (0x0089E120)
+#pragma auto_inline on
+extern "C" void reset_marker_reader(j_decompress_ptr cinfo)
 {
     jpeg_marker_reader_impl *marker = reinterpret_cast<jpeg_marker_reader_impl *>(cinfo->marker);
     cinfo->comp_info = NULL;
@@ -924,6 +926,7 @@ extern "C" inline void reset_marker_reader(j_decompress_ptr cinfo)
     marker->pub.discarded_bytes = 0;
     marker->cur_marker = NULL;
 }
+#pragma auto_inline reset
 
 extern "C" int read_markers(j_decompress_ptr);
 extern "C" boolean get_interesting_appn(j_decompress_ptr);

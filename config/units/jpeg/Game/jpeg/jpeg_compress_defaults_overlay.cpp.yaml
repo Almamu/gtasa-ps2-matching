@@ -5,6 +5,7 @@ matched:
 - chrominance_dc_bits
 - chrominance_dc_symbols
 - chrominance_quant
+- jpeg_add_quant_table
 - jpeg_set_defaults__FP20jpeg_compress_struct
 - luminance_ac_bits
 - luminance_ac_symbols

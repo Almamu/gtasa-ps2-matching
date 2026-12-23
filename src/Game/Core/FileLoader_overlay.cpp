@@ -99,6 +99,8 @@ enum
 static CEntity *gpLoadedBuildings[MAX_LOADED_BUILDINGS];
 static int32 gNumLoadedBuildings;
 
+static void AddBuildingInstancesToWorld(uint32 extra);  // defined after LoadCollisionFileFirstTime, as Android has it
+
 
 // libGTASA's place (:2204): see LoadObjectTypes
 
@@ -997,7 +999,10 @@ int32 CFileLoader::LoadPedObject(const char *pLine)
     return id;
 }
 
-inline int32 CFileLoader::LoadPathHeader(const char *pLine, int32 &type)
+// The path loaders are auto-inline: LoadScene (after them) inlines them, with copies of their format strings among its
+// own (0x00896BD0-0x00896C40), and the earlier LoadObjectTypes and ReloadPaths call them
+#pragma auto_inline on
+int32 CFileLoader::LoadPathHeader(const char *pLine, int32 &type)
 {
     char *PathName[21];  // the DWARF's type: an array of pointers, used as the name's (large enough) buffer
     int32 nPathIndex;
@@ -1006,7 +1011,7 @@ inline int32 CFileLoader::LoadPathHeader(const char *pLine, int32 &type)
     return nPathIndex;
 }
 
-inline void CFileLoader::LoadPedPathNode(const char *pLine, int32 pathId, int32 nodeId)
+void CFileLoader::LoadPedPathNode(const char *pLine, int32 pathId, int32 nodeId)
 {
     int32 type, linkedTo, linkType, lanesIn, lanesOut, speed, flags, special;
     float x, y, z, width, density;
@@ -1027,7 +1032,7 @@ inline void CFileLoader::LoadPedPathNode(const char *pLine, int32 pathId, int32 
                                   0);
 }
 
-inline void CFileLoader::LoadCarPathNode(const char *pLine, int32 pathId, int32 nodeId, bool bOnWater)
+void CFileLoader::LoadCarPathNode(const char *pLine, int32 pathId, int32 nodeId, bool bOnWater)
 {
     int32 type, linkedTo, linkType, lanesIn, lanesOut, speed, flags, special;
     float x, y, z, islandWidth, density;
@@ -1049,6 +1054,7 @@ inline void CFileLoader::LoadCarPathNode(const char *pLine, int32 pathId, int32 
                                   flags & PATH_FILE_FLAG_SWITCHED_OFF, flags & PATH_FILE_FLAG_BETWEEN_LEVELS, speed,
                                   flags & PATH_FILE_FLAG_ROAD_BLOCK, bOnWater, density * PF_MAX_DENSITY, special);
 }
+#pragma auto_inline reset
 
 void CFileLoader::LoadTXDParent(const char *pLine)
 {
@@ -1323,78 +1329,6 @@ void CFileLoader::Load2dEffect(const char *pLine)
     }
 
     CTxdStore::PopCurrentTxd();
-}
-
-static void AddBuildingInstancesToWorld(uint32 extra)
-{
-    CEntity *pEntity;
-    CEntity *pLod;
-    int32 i;
-
-    // an instance's LOD index counts this file's instances
-    for (i = 0; i < gNumLoadedBuildings; i++)
-    {
-        pEntity = gpLoadedBuildings[i];
-        if (pEntity->GetLodIndex() != -1)
-        {
-            pLod = gpLoadedBuildings[pEntity->GetLodIndex()];
-            pEntity->SetLod(pLod);
-            pLod->AddLodChild();
-        }
-        else
-            pEntity->SetLod(NULL);
-    }
-
-    // extra: the related IPLs' instances SetupRelatedIpls put after this file's
-    for (i = 0; i < gNumLoadedBuildings + extra; i++)
-    {
-        if (!CColAccel::isCacheLoading() || i < gNumLoadedBuildings)
-        {
-            if (i >= gNumLoadedBuildings)
-                CColAccel::addIPLEntity(gpLoadedBuildings, gNumLoadedBuildings, i);
-
-            pEntity = gpLoadedBuildings[i];
-
-            if (pEntity->GetNumLodChildren() > 0 ||
-                CModelInfo::GetModelInfo(pEntity->GetModelIndex())->GetLodDistance() > 300.0f)
-                pEntity->SetupBigBuilding();
-
-            pLod = pEntity->GetLod();
-            if (pLod)
-            {
-                CBaseModelInfo *pModelInfo = CModelInfo::GetModelInfo(pEntity->GetModelIndex());
-                CBaseModelInfo *pLodModelInfo = CModelInfo::GetModelInfo(pLod->GetModelIndex());
-
-                // a LOD standing for one building takes on its water flag and its collision
-                if (pLod->GetNumLodChildren() == 1)
-                {
-                    if (pEntity->m_nFlags.bUnderwater)
-                        pLod->m_nFlags.bUnderwater = true;
-
-                    if (&pLodModelInfo->GetColModel() != &pModelInfo->GetColModel() && pModelInfo->HasColModel())
-                    {
-                        pLodModelInfo->DeleteCollisionModel();
-                        pLodModelInfo->SetColModel(&pModelInfo->GetColModel(), false);
-                    }
-                }
-                else if (pModelInfo->GetIsLod())
-                    pModelInfo->SetLodDistance(400.0f);
-                else
-                {
-                    pLod->RemoveLodChild();
-                    pEntity->SetLod(NULL);
-                }
-            }
-        }
-    }
-
-    CColAccel::cacheIPLSection(gpLoadedBuildings, gNumLoadedBuildings);
-
-    for (i = 0; i < gNumLoadedBuildings; i++)
-    {
-        pEntity = gpLoadedBuildings[i];
-        CWorld::Add(pEntity);
-    }
 }
 
 void CFileLoader::LoadScene(const char *pFilename)
@@ -2033,6 +1967,78 @@ bool CFileLoader::LoadCollisionFileFirstTime(uint8 *pBuffer, uint32 size, uint8 
     return true;
 }
 
+static void AddBuildingInstancesToWorld(uint32 extra)
+{
+    CEntity *pEntity;
+    CEntity *pLod;
+    int32 i;
+
+    // an instance's LOD index counts this file's instances
+    for (i = 0; i < gNumLoadedBuildings; i++)
+    {
+        pEntity = gpLoadedBuildings[i];
+        if (pEntity->GetLodIndex() != -1)
+        {
+            pLod = gpLoadedBuildings[pEntity->GetLodIndex()];
+            pEntity->SetLod(pLod);
+            pLod->AddLodChild();
+        }
+        else
+            pEntity->SetLod(NULL);
+    }
+
+    // extra: the related IPLs' instances SetupRelatedIpls put after this file's
+    for (i = 0; i < gNumLoadedBuildings + extra; i++)
+    {
+        if (!CColAccel::isCacheLoading() || i < gNumLoadedBuildings)
+        {
+            if (i >= gNumLoadedBuildings)
+                CColAccel::addIPLEntity(gpLoadedBuildings, gNumLoadedBuildings, i);
+
+            pEntity = gpLoadedBuildings[i];
+
+            if (pEntity->GetNumLodChildren() > 0 ||
+                CModelInfo::GetModelInfo(pEntity->GetModelIndex())->GetLodDistance() > 300.0f)
+                pEntity->SetupBigBuilding();
+
+            pLod = pEntity->GetLod();
+            if (pLod)
+            {
+                CBaseModelInfo *pModelInfo = CModelInfo::GetModelInfo(pEntity->GetModelIndex());
+                CBaseModelInfo *pLodModelInfo = CModelInfo::GetModelInfo(pLod->GetModelIndex());
+
+                // a LOD standing for one building takes on its water flag and its collision
+                if (pLod->GetNumLodChildren() == 1)
+                {
+                    if (pEntity->m_nFlags.bUnderwater)
+                        pLod->m_nFlags.bUnderwater = true;
+
+                    if (&pLodModelInfo->GetColModel() != &pModelInfo->GetColModel() && pModelInfo->HasColModel())
+                    {
+                        pLodModelInfo->DeleteCollisionModel();
+                        pLodModelInfo->SetColModel(&pModelInfo->GetColModel(), false);
+                    }
+                }
+                else if (pModelInfo->GetIsLod())
+                    pModelInfo->SetLodDistance(400.0f);
+                else
+                {
+                    pLod->RemoveLodChild();
+                    pEntity->SetLod(NULL);
+                }
+            }
+        }
+    }
+
+    CColAccel::cacheIPLSection(gpLoadedBuildings, gNumLoadedBuildings);
+
+    for (i = 0; i < gNumLoadedBuildings; i++)
+    {
+        pEntity = gpLoadedBuildings[i];
+        CWorld::Add(pEntity);
+    }
+}
+
 // Android has it here too, between AddBuildingInstancesToWorld and MatchAllModelStrings, as the exe does (5b5360)
 void CObjectData::Initialise(char *pFilename, bool bReload)
 {
@@ -2471,65 +2477,6 @@ inline void CStreaming::Init2()
     ms_rwObjectInstances.Init(NUM_RW_OBJECT_INSTANCES);
 
     ms_bIsInitialised = true;
-}
-
-static void BlendDirtPalette(uint32 *dest, const uint32 *source, uint32 target, int steps, int step)
-{
-    const float fraction = float(step) * (1.0f / float(steps - 1));
-    const float targetAlpha = float((target >> 24) & 255);
-    const float targetBlue = float((target >> 16) & 255);
-    const float targetGreen = float((target >> 8) & 255);
-    const float targetRed = float(target & 255);
-
-    for (int i = 0; i < 16; ++i)
-    {
-        const uint32 color = *source;
-        const float alpha = float((color >> 24) & 255);
-        const float blue = float((color >> 16) & 255);
-        const float green = float((color >> 8) & 255);
-        const float red = float(color & 255);
-
-        const uint32 a = uint32(alpha + fraction * (targetAlpha - alpha)) & 255;
-        const uint32 b = uint32(blue + fraction * (targetBlue - blue)) & 255;
-        const uint32 g = uint32(green + fraction * (targetGreen - green)) & 255;
-        const uint32 r = uint32(red + fraction * (targetRed - red)) & 255;
-        *dest = (a << 24) | (b << 16) | (g << 8) | r;
-        ++source;
-        ++dest;
-    }
-}
-
-static void BrightenDirtPalette(uint32 *dest, const uint32 *source, float offset)
-{
-    for (int i = 0; i < 16; ++i)
-    {
-        const uint32 color = *source;
-        const float alpha = float((color >> 24) & 255);
-        const float blue = float((color >> 16) & 255) + offset;
-        const float green = float((color >> 8) & 255) + offset;
-        const float red = float(color & 255) + offset;
-
-        const uint32 a = (uint8)uint32(alpha > 255.0f ? 255.0f : alpha);
-        const uint32 b = (uint8)uint32(blue > 255.0f ? 255.0f : blue);
-        const uint32 g = (uint8)uint32(green > 255.0f ? 255.0f : green);
-        const uint32 r = (uint8)uint32(red > 255.0f ? 255.0f : red);
-        *dest = (a << 24) | (b << 16) | (g << 8) | r;
-        ++source;
-        ++dest;
-    }
-}
-
-static void SetDirtPaletteBank(uint32 *palette, uint8 bank, const uint32 *lighter, const uint32 *darker)
-{
-    uint32 *entry = palette + 32 * bank;
-    for (int i = 0; i < 8; ++i)
-        *entry++ = *lighter++;
-    for (int i = 0; i < 8; ++i)
-        *entry++ = *darker++;
-    for (int i = 0; i < 8; ++i)
-        *entry++ = *lighter++;
-    for (int i = 0; i < 8; ++i)
-        *entry++ = *darker++;
 }
 
 void CStreaming::Init()
@@ -2984,6 +2931,65 @@ void CVehicleModelInfo::LoadVehicleColours()
     }
 
     CFileMgr::CloseFile(fd);
+}
+
+static void SetDirtPaletteBank(uint32 *palette, uint8 bank, const uint32 *lighter, const uint32 *darker)
+{
+    uint32 *entry = palette + 32 * bank;
+    for (int i = 0; i < 8; ++i)
+        *entry++ = *lighter++;
+    for (int i = 0; i < 8; ++i)
+        *entry++ = *darker++;
+    for (int i = 0; i < 8; ++i)
+        *entry++ = *lighter++;
+    for (int i = 0; i < 8; ++i)
+        *entry++ = *darker++;
+}
+
+static void BlendDirtPalette(uint32 *dest, const uint32 *source, uint32 target, int steps, int step)
+{
+    const float fraction = float(step) * (1.0f / float(steps - 1));
+    const float targetAlpha = float((target >> 24) & 255);
+    const float targetBlue = float((target >> 16) & 255);
+    const float targetGreen = float((target >> 8) & 255);
+    const float targetRed = float(target & 255);
+
+    for (int i = 0; i < 16; ++i)
+    {
+        const uint32 color = *source;
+        const float alpha = float((color >> 24) & 255);
+        const float blue = float((color >> 16) & 255);
+        const float green = float((color >> 8) & 255);
+        const float red = float(color & 255);
+
+        const uint32 a = uint32(alpha + fraction * (targetAlpha - alpha)) & 255;
+        const uint32 b = uint32(blue + fraction * (targetBlue - blue)) & 255;
+        const uint32 g = uint32(green + fraction * (targetGreen - green)) & 255;
+        const uint32 r = uint32(red + fraction * (targetRed - red)) & 255;
+        *dest = (a << 24) | (b << 16) | (g << 8) | r;
+        ++source;
+        ++dest;
+    }
+}
+
+static void BrightenDirtPalette(uint32 *dest, const uint32 *source, float offset)
+{
+    for (int i = 0; i < 16; ++i)
+    {
+        const uint32 color = *source;
+        const float alpha = float((color >> 24) & 255);
+        const float blue = float((color >> 16) & 255) + offset;
+        const float green = float((color >> 8) & 255) + offset;
+        const float red = float(color & 255) + offset;
+
+        const uint32 a = (uint8)uint32(alpha > 255.0f ? 255.0f : alpha);
+        const uint32 b = (uint8)uint32(blue > 255.0f ? 255.0f : blue);
+        const uint32 g = (uint8)uint32(green > 255.0f ? 255.0f : green);
+        const uint32 r = (uint8)uint32(red > 255.0f ? 255.0f : red);
+        *dest = (a << 24) | (b << 16) | (g << 8) | r;
+        ++source;
+        ++dest;
+    }
 }
 
 Int32 CPopulation::FindPedRaceFromName(char *NameString)

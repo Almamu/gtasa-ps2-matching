@@ -24,15 +24,6 @@ extern "C" void latch_quant_tables(j_decompress_ptr);
 
 extern "C" int consume_markers(j_decompress_ptr);
 
-extern "C" inline void jpeg_input_start_pass(j_decompress_ptr cinfo)
-{
-    jpeg_input_per_scan_setup(cinfo);
-    latch_quant_tables(cinfo);
-    cinfo->entropy->start_pass(cinfo);
-    cinfo->coef->start_input_pass(cinfo);
-    cinfo->inputctl->consume_input = cinfo->coef->consume_data;
-}
-
 extern "C" long jdiv_round_up(long, long);
 
 extern "C" void jpeg_input_initial_setup(j_decompress_ptr cinfo)
@@ -205,6 +196,18 @@ extern "C" void latch_quant_tables(j_decompress_ptr cinfo)
         component->quant_table = table;
     }
 }
+
+// inlined into consume_markers, which comes after it (0x0089AA20 calls per_scan_setup and latch_quant_tables itself)
+#pragma auto_inline on
+extern "C" void jpeg_input_start_pass(j_decompress_ptr cinfo)
+{
+    jpeg_input_per_scan_setup(cinfo);
+    latch_quant_tables(cinfo);
+    cinfo->entropy->start_pass(cinfo);
+    cinfo->coef->start_input_pass(cinfo);
+    cinfo->inputctl->consume_input = cinfo->coef->consume_data;
+}
+#pragma auto_inline reset
 
 extern "C" void jpeg_input_finish_pass(j_decompress_ptr cinfo)
 {

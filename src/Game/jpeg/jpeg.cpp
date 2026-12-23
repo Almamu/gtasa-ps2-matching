@@ -352,8 +352,9 @@ bool8 JPegDecompressToRaster(RwRaster *pRaster, jpeg_source_mgr &src_mgr)
 
 // The PS2's (JPEG.PM, 0x8A2210; our name): picture Index of the gallery's memory card file pFilename, each in a
 // slot of JPEG_CARD_SLOT_SIZE bytes
-// the directory, in 0x70 bytes: the game's string runs on in zeros up to the next constant (0x8A2410-0x8A2480; our name)
-static const char JpegCardDirectory[0x70] = "/BESLES-52541GTA50000";
+// the directory, in 0x70 bytes: the game's string runs on in zeros up to the next constant (0x8A2410-0x8A2480; our name).
+// Not const: the original has it in .data, after jerror's "No errors" and ahead of every file's .rodata
+static char JpegCardDirectory[0x70] = "/BESLES-52541GTA50000";
 #define JPEG_CARD_SLOT_SIZE 0x14000  // our name
 bool8 JPegDecompressToVramFromMemoryCard(RwRaster *pRaster, const char *pFilename, int32 Index)
 {

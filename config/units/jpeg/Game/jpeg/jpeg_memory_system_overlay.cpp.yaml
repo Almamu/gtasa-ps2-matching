@@ -1,17 +1,11 @@
 src: src/Game/jpeg/jpeg_memory_system_overlay.cpp
 matched:
-- jpeg_abort
-- jpeg_destroy
-- alloc_sarray
-- alloc_barray
-- realize_virt_arrays
-- access_virt_sarray
 - access_virt_barray
+- access_virt_sarray
+- alloc_barray
+- alloc_sarray
 - jinit_memory_mgr
-- jpeg_add_quant_table
-- jpeg_alloc_huff_table
 - jpeg_alloc_large
-- jpeg_alloc_quant_table
 - jpeg_alloc_small
 - jpeg_barray_io
 - jpeg_free_large
@@ -27,6 +21,7 @@ matched:
 - jpeg_request_virt_sarray
 - jpeg_sarray_io
 - jpeg_self_destruct
+- realize_virt_arrays
 constants:
   firstPoolSlack: 0x008A29F8
   laterPoolSlack: 0x008A2A00

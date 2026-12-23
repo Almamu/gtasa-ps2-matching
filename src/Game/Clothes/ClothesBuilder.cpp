@@ -66,14 +66,19 @@ const char *fatFaceTex = "face_fat";
 const char *clothesTextureNames[CLOTHES_MAX_MODELS] = {"torso",    "head",  "torso",   "legs", "feet",
                                        "necklace", "watch", "glasses", "hat",  "extra1"};
 
-// The original's .bss (bbc8c8-bc12d4) is gBoneIndices, directoryBuffer and ms_pOldClothesState, the header constant,
-// then gOctTree and gPlayerImageDir (dynamically initialised, in the order they're met).
+// The PC's .bss (bbc8c8-bc12d4) is gBoneIndices, directoryBuffer and ms_pOldClothesState, the header constant,
+// then gOctTree and gPlayerImageDir (dynamically initialised, in the order they're met). The PS2's overlay has
+// gOctTree, directoryBuffer, gPlayerImageDir and gBoneIndices (0x008948A0-0x00898DA0), its .bss in definition order
 static COctTreeBase gOctTree;
-static CDirectory gPlayerImageDir;
 const CPedClothesDesc *CClothesBuilder::ms_pOldClothesState;
 static char directoryBuffer[PLAYER_IMG_MAX_ENTRIES * sizeof(CDirectory::DirectoryInfo)];
+static CDirectory gPlayerImageDir;
 
 int16 gBoneIndices[CLOTHES_MAX_MODELS][CLOTHES_MAX_BONES];
+
+// The PS2 arranges indexed raster palettes in groups of eight entries. Defined ahead of the code: the overlay's
+// read-only data has it before the switch tables (0x00894780)
+static const int32 paletteGroupOrder[4] = {0, 16, 8, 24};
 
 bool CClothesBuilder::ms_ratiosHaveChanged = true;
 bool CClothesBuilder::ms_geometryHasChanged = true;
@@ -1216,9 +1221,6 @@ RwTexture *CClothesBuilder::CopyTexture(RwTexture *pSrc)
     RwTextureSetFilterMode(pDestTexture, rwFILTERLINEAR);
     return pDestTexture;
 }
-
-// The PS2 arranges indexed raster palettes in groups of eight entries.
-static const int32 paletteGroupOrder[4] = {0, 16, 8, 24};
 
 static inline int32 GetPaletteIndex(int32 index)
 {

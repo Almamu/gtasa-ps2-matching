@@ -15,7 +15,7 @@ LITERAL, which it builds itself: its entries, duplicates and sharing come out of
 
 - Metrowerks units compile as they are; EE GCC units as whole files (no -ffunction-sections/-fdata-sections, no
   small-data surgery); VU sources with ee-dvp-as's own sections (.vutext/.vudata/.vubss).
-- Library objects come from their archives untouched (config/libraries/). What neither provides (crt0, bits of
+- Library objects come from their archives untouched (config/libraries/<target>/). What neither provides (crt0, bits of
   Metrowerks' runtime, library data not yet matched) is the original's bytes, with its names, where it was.
 - The link order is the original's: the files by where their code (else their first data) was.
 - Dead stripping is on, as in the original (the original has no unreferenced Metrowerks function; the folded
@@ -124,9 +124,8 @@ TOP_LEVEL_SECTION = re.compile(r'\.section \.text\.[\w.$]+, \\?"ax\\?", @progbit
 
 
 def compile_one(u: dict) -> tuple[str, str | None]:
+    # always compiled (about 10 s for everything): a test of the source's time misses the headers it includes
     src, obj = u["src"], obj_path(u)
-    if obj.exists() and obj.stat().st_mtime > (ROOT / src).stat().st_mtime:
-        return src, None
     obj.parent.mkdir(parents=True, exist_ok=True)
     rel = str(obj.relative_to(ROOT))
     compiler = u.get("compiler")
@@ -188,18 +187,20 @@ def read_syms(path: Path) -> tuple[list[tuple], set[str]]:
     return out, undef
 
 
-def libraries() -> list[tuple[Path, dict[str, tuple[int, int]]]]:
-    """the library objects (config/libraries/main/), extracted as they are: (object, section -> (address, size))"""
+def libraries() -> list[tuple[str, Path, dict[str, tuple[int, int]]]]:
+    """the library objects (config/libraries/<target>/), extracted as they are:
+    (target, object, section -> (address, size))"""
     out, members = [], {}
-    for archive, member, _, sections in B.library_objects("main"):
-        if archive not in members:
-            members[archive] = dict(B.archive_members(ROOT / archive))
-        obj = OUT / "libraries" / Path(archive).stem / member
-        obj.parent.mkdir(parents=True, exist_ok=True)
-        obj.write_bytes(members[archive][member])
-        o = mwobj.Object(obj)
-        sizes = {o.section_name(i): o.sections[i][5] for i in range(1, o.shnum)}
-        out.append((obj, {s: (a, sizes.get(s, 0)) for s, a in sections.items()}))
+    for t in B.TARGETS:
+        for archive, member, _, sections in B.library_objects(t):
+            if archive not in members:
+                members[archive] = dict(B.archive_members(ROOT / archive))
+            obj = OUT / "libraries" / ("" if t == "main" else t) / Path(archive).stem / member
+            obj.parent.mkdir(parents=True, exist_ok=True)
+            obj.write_bytes(members[archive][member])
+            o = mwobj.Object(obj)
+            sizes = {o.section_name(i): o.sections[i][5] for i in range(1, o.shnum)}
+            out.append((t, obj, {s: (a, sizes.get(s, 0)) for s, a in sections.items()}))
     return out
 
 
@@ -321,9 +322,12 @@ def first_addresses(syms: list[tuple], addrs: dict[str, int]) -> dict[str, int]:
     return {s: sorted(v)[len(v) // 2] if s == ".text" else min(v) for s, v in found.items()}
 
 
-def link_order(items: dict[str, dict[str, int]]) -> list[str]:
+def link_order(items: dict[str, dict[str, int]], anon: dict[str, int] | None = None) -> list[str]:
     """the files by where their code was; files without code after the last one whose data is before theirs in any of
-    their sections (a file's first section alone can miss a neighbour with nothing named there)"""
+    their sections (a file's first section alone can miss a neighbour with nothing named there), else (no other file
+    has a named symbol there: an overlay's data is mostly anonymous) by where the files' first anonymous data (their
+    units' constants, `anon`) was"""
+    anon = anon or {}
     order = sorted((f for f in items if ".text" in items[f]), key=lambda f: items[f][".text"])
     for f in sorted((f for f in items if ".text" not in items[f]), key=lambda f: min(items[f].values(), default=0)):
         if not items[f]:
@@ -333,8 +337,23 @@ def link_order(items: dict[str, dict[str, int]]) -> list[str]:
         for i, o in enumerate(order):
             if any(items[o].get(sec, 1 << 40) < a for sec, a in items[f].items()):
                 j = i + 1
+        if j == 0 and f in anon:
+            a = min(min(items[f].values()), anon[f])
+            for i, o in enumerate(order):
+                if anon.get(o, 1 << 40) < a:
+                    j = i + 1
         order.insert(j, f)
     return order
+
+
+def anonymous_data(u: dict, t: str) -> int | None:
+    """where the unit's first anonymous data (its constants: literals, statics) was, outside the code"""
+    if t == "main":
+        found = [a for a in (u.get("constants") or {}).values() if region(a) not in (".text", None)]
+    else:
+        text = struct.unpack_from("<4s7I", (ROOT / "iso" / B.TARGETS[t]["out"]).read_bytes())[3]
+        found = [a for a in (u.get("constants") or {}).values() if a >= SLOT + 0x40 + text]
+    return min(found, default=None)
 
 
 def lcf(force_active: set[str]) -> str:
@@ -701,17 +720,20 @@ def main() -> None:
         for n, bind, *_ in ss:
             defined.update([n] if bind else [])
             raw.setdefault(mwobj.linker_name(n), n)
-    group = {}
+    group, anon = {}, {}
     for t, u in units:
         ss, un = read_syms(obj_path(u))
         take(u["src"], obj_path(u), ss, un, first_addresses(ss, {**addrs["main"], **addrs[t]}))
         group[u["src"]] = t
+        if (a := anonymous_data(u, t)) is not None:
+            anon[u["src"]] = a
     covered = []
-    for obj, sections in libraries():
+    for t, obj, sections in libraries():
         ss, un = read_syms(obj)
         take(str(obj.relative_to(OUT)), obj, ss, un, {s: a for s, (a, _) in sections.items()})
-        group[str(obj.relative_to(OUT))] = "main"
-        covered += [(a, a + n) for a, n in sections.values()]
+        group[str(obj.relative_to(OUT))] = t
+        if t == "main":
+            covered += [(a, a + n) for a, n in sections.values()]
     for n in undef:
         raw.setdefault(mwobj.linker_name(n), n)
     roots = set()
@@ -760,7 +782,7 @@ def main() -> None:
     (OUT / "link.lcf").write_text(lcf(simple))
 
     main_items = {k: v for k, v in items.items() if group[k] == "main"}
-    order = link_order(main_items)
+    order = link_order(main_items, anon)
     crt0 = next(k for k in order if items[k].get(".text") == 0x100000)
     order.remove(crt0)
     order.insert(0, crt0)
@@ -769,7 +791,7 @@ def main() -> None:
            "-o", "SLES_525.41.elf", "link.lcf", *[str(objects[k]) for k in order], *map(str, extra),
            "-og", f"overlays,0x{SLOT:X}"]
     for o in OVERLAYS:
-        cmd += ["-ol", f"{o}.pm", *[str(objects[k]) for k in link_order({k: v for k, v in items.items() if group[k] == o})]]
+        cmd += ["-ol", f"{o}.pm", *[str(objects[k]) for k in link_order({k: v for k, v in items.items() if group[k] == o}, anon)]]
     r = subprocess.run(cmd, capture_output=True, text=True, errors="replace", cwd=OUT)
     (OUT / "link.log").write_text(r.stdout + r.stderr)
     if r.returncode:

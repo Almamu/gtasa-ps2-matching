@@ -378,6 +378,7 @@ SECTIONS
         build/asm/mc/data/data/D_00899600.rodata.s.o(.rodata);
         build/asm/mc/data/data/D_00899620.rodata.s.o(.rodata);
         build/asm/mc/data/data/D_008996A8.rodata.s.o(.rodata);
+        build/asm/mc/data/data/readonly_alignment_padding.rodata.s.o(.rodata);
         build/asm/mc/data/data/jtbl_00899700.rodata.s.o(.rodata);
         build/asm/mc/data/data/jtbl_00899770.rodata.s.o(.rodata);
         build/asm/mc/data/data/jtbl_008997E0.rodata.s.o(.rodata);

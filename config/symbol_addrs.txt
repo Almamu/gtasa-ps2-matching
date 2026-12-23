@@ -2214,7 +2214,7 @@ gPDSSkinAtomicPipeDefinition = 0x00604D58; // size:0x14 (invented name)
 D_0064B5C0 = 0x0064B5C0;
 // CarFXRenderer.cpp's VU code block for gCarEnvMapVUPrograms (its material pipeline definition gives it)
 gCarEnvMapVU1CodeArray = 0x006685D0;
-// DefaultPipelines_overlay.cpp's skinned atomic pipeline (DefaultPipelinePS2.cpp has it, after gDefaultAtomicPipeline)
+// Init_overlay.cpp's skinned atomic pipeline (DefaultPipelinePS2.cpp has it, after gDefaultAtomicPipeline)
 gDefaultSkinAtomicPipeline = 0x0066C42C; // (invented name)
 
 // libgcc's soft-float helpers (fp-bit.c as the SDK builds it: libgcc_common.ilb exports them by these names, next to

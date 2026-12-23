@@ -66,7 +66,7 @@ static const RwUInt32 BUILDING_MATERIAL_PIPELINE_ID = 0x53F20081;
 static const RwUInt32 BUILDING_DAY_NIGHT_MATERIAL_PIPELINE_ID = 0x53F20083;
 static const RwUInt32 PS2_MATERIAL_PIPELINE_DEFINITION = 1;
 
-static const PS2DefaultMaterialPipelineDefinition buildingMaterialDefinition = {  // 0x8A2F70: name invented
+static PS2DefaultMaterialPipelineDefinition buildingMaterialDefinition = {  // 0x8A2F70: name invented
     rwID_PDSPLUGIN, BUILDING_MATERIAL_PIPELINE_ID,
     {{&gBuildingPositionCluster, 6}, {&gBuildingTexCoordCluster, 7}, {&gBuildingColourCluster, 8}, {NULL, 10},
      {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 0}, {NULL, 0}},
@@ -77,19 +77,6 @@ static const PS2DefaultMaterialPipelineDefinition buildingMaterialDefinition = {
      (PS2MaterialPipelineCallBack)BuildingInstanceCallBack,
      (PS2MaterialPipelineCallBack)BuildingBridgeCallBack,
      (PS2MaterialPipelineCallBack)BuildingPostMesh}
-};
-
-static const PS2DefaultMaterialPipelineDefinition buildingDayNightMaterialDefinition = {  // 0x8A3020: name invented
-    rwID_PDSPLUGIN, BUILDING_DAY_NIGHT_MATERIAL_PIPELINE_ID,
-    {{&gBuildingDNPositionCluster, 6}, {&gBuildingDNTexCoordCluster, 7}, {&gBuildingDNColourCluster, 8}, {NULL, 10},
-     {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 0}, {NULL, 0}},
-    {4, 3, 0x51, 0x1B, 0xF3},
-    gBuildingDNVU1CodeArray,
-    {(PS2MaterialPipelineCallBack)BuildingDayNightMeshInstanceTest,
-     (PS2MaterialPipelineCallBack)RpMeshPS2AllResEntryAllocCallBack,
-     (PS2MaterialPipelineCallBack)BuildingDayNightInstanceCallBack,
-     (PS2MaterialPipelineCallBack)BuildingDayNightBridgeCallBack,
-     (PS2MaterialPipelineCallBack)BuildingDayNightPostMesh}
 };
 
 static inline RxPipeline *RegisterBuildingMaterialPipeline(PS2MaterialCluster &position, PS2MaterialCluster &texCoords,
@@ -183,6 +170,19 @@ RwBool CCustomBuildingPipeline::CreatePipe()
     return TRUE;
 }
 
+static PS2DefaultMaterialPipelineDefinition buildingDayNightMaterialDefinition = {  // 0x8A3020: name invented
+    rwID_PDSPLUGIN, BUILDING_DAY_NIGHT_MATERIAL_PIPELINE_ID,
+    {{&gBuildingDNPositionCluster, 6}, {&gBuildingDNTexCoordCluster, 7}, {&gBuildingDNColourCluster, 8}, {NULL, 10},
+     {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 0}, {NULL, 0}},
+    {4, 3, 0x51, 0x1B, 0xF3},
+    gBuildingDNVU1CodeArray,
+    {(PS2MaterialPipelineCallBack)BuildingDayNightMeshInstanceTest,
+     (PS2MaterialPipelineCallBack)RpMeshPS2AllResEntryAllocCallBack,
+     (PS2MaterialPipelineCallBack)BuildingDayNightInstanceCallBack,
+     (PS2MaterialPipelineCallBack)BuildingDayNightBridgeCallBack,
+     (PS2MaterialPipelineCallBack)BuildingDayNightPostMesh}
+};
+
 extern "C" RxPipeline *CreateBuildingDNMaterialPipeline()
 {
     gBuildingDNVUPrograms[0] = vu_005D8150;
@@ -235,7 +235,7 @@ extern PS2MaterialCluster gBuildingEnvMapTexCoordCluster;
 extern PS2MaterialCluster gBuildingEnvMapColourCluster;
 extern PS2MaterialCluster gBuildingEnvMapNormalCluster;
 
-static const PS2DefaultMaterialPipelineDefinition buildingEnvMapMaterialDefinition = {  // 0x8A30D0: name invented
+static PS2DefaultMaterialPipelineDefinition buildingEnvMapMaterialDefinition = {  // 0x8A30D0: name invented
     rwID_PDSPLUGIN, 0x53F2008D,
     {{&gBuildingEnvMapPositionCluster, 6}, {&gBuildingEnvMapTexCoordCluster, 7}, {&gBuildingEnvMapColourCluster, 8},
      {&gBuildingEnvMapNormalCluster, 9}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 0}, {NULL, 0}},
@@ -298,7 +298,7 @@ extern PS2MaterialCluster gBuildingDNEnvMapTexCoordCluster;
 extern PS2MaterialCluster gBuildingDNEnvMapColourCluster;
 extern PS2MaterialCluster gBuildingDNEnvMapNormalCluster;
 
-static const PS2DefaultMaterialPipelineDefinition buildingDNEnvMapMaterialDefinition = {  // 0x8A3180: name invented
+static PS2DefaultMaterialPipelineDefinition buildingDNEnvMapMaterialDefinition = {  // 0x8A3180: name invented
     rwID_PDSPLUGIN, 0x53F2008F,
     {{&gBuildingDNEnvMapPositionCluster, 6}, {&gBuildingDNEnvMapTexCoordCluster, 7},
      {&gBuildingDNEnvMapColourCluster, 8}, {&gBuildingDNEnvMapNormalCluster, 9}, {NULL, 10}, {NULL, 10}, {NULL, 10},
@@ -360,7 +360,7 @@ extern "C" RwBool CreateBuildingDNEnvMapPipeline()
 extern PS2MaterialCluster gBuildingUVAPositionCluster;
 extern PS2MaterialCluster gBuildingUVATexCoordCluster;
 extern PS2MaterialCluster gBuildingUVAColourCluster;
-static const PS2DefaultMaterialPipelineDefinition buildingUVAMaterialDefinition = {  // 0x8A3230: name invented
+static PS2DefaultMaterialPipelineDefinition buildingUVAMaterialDefinition = {  // 0x8A3230: name invented
     rwID_PDSPLUGIN, 0x53F20091,
     {{&gBuildingUVAPositionCluster, 6}, {&gBuildingUVATexCoordCluster, 7}, {&gBuildingUVAColourCluster, 8},
      {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 0}, {NULL, 0}},
@@ -403,7 +403,7 @@ extern "C" RwBool CreateBuildingUVAPipeline()
 extern PS2MaterialCluster gBuildingDNUVAPositionCluster;
 extern PS2MaterialCluster gBuildingDNUVATexCoordCluster;
 extern PS2MaterialCluster gBuildingDNUVAColourCluster;
-static const PS2DefaultMaterialPipelineDefinition buildingDNUVAMaterialDefinition = {  // 0x8A32E0: name invented
+static PS2DefaultMaterialPipelineDefinition buildingDNUVAMaterialDefinition = {  // 0x8A32E0: name invented
     rwID_PDSPLUGIN, 0x53F20093,
     {{&gBuildingDNUVAPositionCluster, 6}, {&gBuildingDNUVATexCoordCluster, 7}, {&gBuildingDNUVAColourCluster, 8},
      {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 0}, {NULL, 0}},

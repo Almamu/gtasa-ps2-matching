@@ -15,6 +15,7 @@ matched:
 - Init__7CCameraFv
 - Initialise3D__FPv
 - InitialiseCoreDataAfterRW__5CGameFv
+- InitialiseDefaultAtomicPipelines__Fv
 - InitialiseEssentialsAfterRW__5CGameFv
 - InitialiseRenderWare__5CGameFv
 - Initialise__10CTimeCycleFb
@@ -81,6 +82,9 @@ constants:
   InitialiseCoreDataAfterRW__5CGameFv+0x80: 0x008A1B98
   InitialiseCoreDataAfterRW__5CGameFv+0xb0: 0x008A1BB0
   InitialiseCoreDataAfterRW__5CGameFv+0xb4: 0x008A1BD0
+  InitialiseDefaultAtomicPipelines__Fv+0x4: 0x008A1F50
+  InitialiseDefaultAtomicPipelines__Fv+0xc: 0x008A1F70
+  InitialiseDefaultAtomicPipelines__Fv+0x24: 0x008A1F90
   Initialise__10CTimeCycleFb+0x38: 0x008A22D8
   Initialise__10CTimeCycleFb+0x3a8: 0x008A22F0
   Initialise__4CHudFv+0x20: 0x008A2168

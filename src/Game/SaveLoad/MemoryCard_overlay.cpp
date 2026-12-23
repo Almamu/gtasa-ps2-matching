@@ -1239,8 +1239,9 @@ void CMemoryCard::CopyString(const char *pSrc, char *pDst)
     }
 }
 
-// The SDK's mc sample's ASCII to Shift-JIS conversion (its ascii2sjis), for icon.sys's title
-static const unsigned short ascii_special[33][2] = {
+// The SDK's mc sample's ASCII to Shift-JIS conversion (its ascii2sjis), for icon.sys's title. Its tables aren't const,
+// as in the sample: the original has them in .data, after DeleteSlot's string (0x00899620)
+static unsigned short ascii_special[33][2] = {
     {0x8140, 0x20}, {0x8149, 0x21}, {0x8168, 0x22}, {0x8194, 0x23}, {0x8190, 0x24}, {0x8193, 0x25}, {0x8195, 0x26},
     {0x8166, 0x27}, {0x8169, 0x28}, {0x816a, 0x29}, {0x8196, 0x2a}, {0x817b, 0x2b}, {0x8143, 0x2c}, {0x817c, 0x2d},
     {0x8144, 0x2e}, {0x815e, 0x2f}, {0x8146, 0x3a}, {0x8147, 0x3b}, {0x8171, 0x3c}, {0x8181, 0x3d}, {0x8172, 0x3e},
@@ -1248,9 +1249,9 @@ static const unsigned short ascii_special[33][2] = {
     {0x8165, 0x60}, {0x816f, 0x7b}, {0x8162, 0x7c}, {0x8170, 0x7d}, {0x8150, 0x7e},
 };
 
-// 22 rows: the game's table runs on in zeros up to GenericGameStorage's read-only data (0x8996A8-0x899700); the
-// sample's has 3
-static const unsigned short ascii_table[22][2] = {
+// the sample's 3 rows (0x008996A8): the zeros after them, up to 0x00899700, are the padding ahead of the
+// overlay's read-only data
+static unsigned short ascii_table[3][2] = {
     {0x824f, 0x30},  // 0-9
     {0x8260, 0x41},  // A-Z
     {0x8281, 0x61},  // a-z

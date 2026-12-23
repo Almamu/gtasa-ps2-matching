@@ -48,9 +48,6 @@ matched:
 constants:
   '@STRING@Init2__10CStreamingFv': 0x00897840
   '@STRING@Init2__10CStreamingFv@0': 0x00897860
-  '@STRING@LoadCarPathNode__11CFileLoaderFPCciib': 0x00896C10
-  '@STRING@LoadPathHeader__11CFileLoaderFPCcRi': 0x00896BD0
-  '@STRING@LoadPedPathNode__11CFileLoaderFPCcii': 0x00896BE0
   AddBuildingInstancesToWorld__FUi: 0x00892840
   BlendDirtPalette__FPUiPCUiUiii: 0x00895720
   BrightenDirtPalette__FPUiPCUif: 0x00895A30
@@ -135,6 +132,10 @@ constants:
   LoadPickup__11CFileLoaderFPCc+0x4: 0x00896D68
   LoadPickup__11CFileLoaderFPCc+0x58: 0x00897BA0
   LoadScene__11CFileLoaderFPCc+0x418: 0x00897B60
+  LoadScene__11CFileLoaderFPCc+0x4d8: 0x00896BD0
+  LoadScene__11CFileLoaderFPCc+0x528: 0x00896BE0
+  LoadScene__11CFileLoaderFPCc+0x668: 0x00896C10
+  LoadScene__11CFileLoaderFPCc+0x7b8: 0x00896C40
   LoadStuntJump__11CFileLoaderFPCc+0x4: 0x00896D10
   LoadTimeCyclesModifier__11CFileLoaderFPCc+0x4: 0x00896CE0
   LoadTimeObject__11CFileLoaderFPCc+0x4: 0x00896690
@@ -385,9 +386,5 @@ shared:
   SetupCommonData__17CVehicleModelInfoFv+0x2c: 0x0066AAB8
   SetupCommonData__17CVehicleModelInfoFv+0x3c: 0x0066AAC0
   gNumLoadedBuildings: 0x0066CCAC
-copies:
-  LoadScene__11CFileLoaderFPCc:
-    LoadScene__11CFileLoaderFPCc:0x7b8: 0x00896C40
-    LoadScene__11CFileLoaderFPCc:0x7e4: 0x00896C40
 own:
   Insert__16CLink_LT_P7CEntity_GT_FP16CLink_LT_P7CEntity_GT_: 0x008962F0

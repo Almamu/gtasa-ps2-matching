@@ -9,6 +9,7 @@ matched:
 - GetRwRenderRaster__20CutsceneShadowCameraFv
 - GetShadowCamera__15CCutsceneShadowFi
 - GetShadowRwTexture__15CCutsceneShadowFv
+- Im2DRenderQuad__Ffffffff
 - IsCreated__15CCutsceneShadowCFv
 - MakeGradientRaster__20CutsceneShadowCameraFv
 - RasterBlur__20CutsceneShadowCameraFP8RwRasteri

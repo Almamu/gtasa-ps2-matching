@@ -116,8 +116,50 @@ extern "C" const unsigned char chrominance_ac_symbols[162] =
     0xF9, 0xFA,
 };
 
+extern "C" JQUANT_TBL *jpeg_alloc_quant_table(j_common_ptr);
+
+extern "C" void jpeg_add_quant_table(j_compress_ptr cinfo, int tableIndex, const unsigned int *basicTable,
+                                     int scale, boolean forceBaseline)
+{
+    enum
+    {
+        CSTATE_START = 100,
+        JERR_BAD_STATE = 20,
+        JERR_DQT_INDEX = 31,
+    };
+
+    if (cinfo->global_state != CSTATE_START)
+    {
+        cinfo->err->msg_code = JERR_BAD_STATE;
+        cinfo->err->msg_parm.i[0] = cinfo->global_state;
+        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
+    }
+    if (tableIndex < 0 || tableIndex >= NUM_QUANT_TBLS)
+    {
+        cinfo->err->msg_code = JERR_DQT_INDEX;
+        cinfo->err->msg_parm.i[0] = tableIndex;
+        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
+    }
+
+    JQUANT_TBL *&table = cinfo->quant_tbl_ptrs[tableIndex];
+    if (!table)
+        table = jpeg_alloc_quant_table(reinterpret_cast<j_common_ptr>(cinfo));
+
+    for (int i = 0; i < 64; ++i)
+    {
+        long value = ((long)basicTable[i] * scale + 50L) / 100L;
+        if (value <= 0)
+            value = 1;
+        if (value > 32767)
+            value = 32767;
+        if (forceBaseline && value > 255)
+            value = 255;
+        table->quantval[i] = (unsigned short)value;
+    }
+    table->sent_table = FALSE;
+}
+
 extern "C" JHUFF_TBL *jpeg_alloc_huff_table(j_common_ptr);
-extern "C" void jpeg_add_quant_table(j_compress_ptr, int, const unsigned int *, int, boolean);
 extern "C" void jpeg_default_colorspace(j_compress_ptr);
 extern "C" void *memcpy(void *, const void *, size_t);
 

@@ -59,7 +59,7 @@ void WriteDefaultLightingMatrix(const CMatrix &matrix)
 
 // Names inferred from the light-change store at 0x003AAE98 and the pipeline load at 0x003AAEC0.
 static bool bPipelineLightsChanged = true;
-RxPipeline *gDefaultAtomicPipeline;  // (DefaultPipelines_overlay.cpp creates them)
+RxPipeline *gDefaultAtomicPipeline;  // (Init_overlay.cpp creates them)
 RxPipeline *gDefaultSkinAtomicPipeline;  // (the skinned one: name invented)
 
 RxPipeline *gDefaultMaterialPipeline;

@@ -132,22 +132,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-// the HUD's sprites and their masks (Android's name and type). Defined ahead of the named constants below, which
-// libGTASA's DWARF has after it (WeaponFilenames at Init_overlay.cpp:1795, MIN_REAL_GROUND_DIST and
-// INIT_TARGET_ZM_CLOSE_IN at :3937 and :3939): cl 13 writes a unit's data in reverse definition order, so only then does
-// the original's .rdata have the named constants (86a45c) ahead of these strings (86a470-86a4fc), as LINK 7 lays it
-// out. libGTASA has the table just ahead of CHud::Initialise and the constants ahead of CCamera::Init, but here the
-// constants stay at the top: cHandlingDataMgr::LoadHandlingData's count window (5bd830) has no downward room
-static sFilename WeaponFilenames[] = {
-    {"fist", "fistm"},
-    {"siteM16", "siteM16m"},
-    {"siterocket", "siterocketm"},
-    {"radardisc", "radardisc"},  // the PS2's mask has the same name (INIT.PM's strings)
-    {"radarRingPlane", "radarRingPlaneA"},
-    {"SkipIcon", "SkipIconA"},
-    {"SkipHigh", "SkipHighA"},  // PS2 only
-};
-
 // PC names the distances CCamera::Init (still asm) sets Cams[0]'s ground zooms from, where Android has literals: it reads
 // the first (1.85f, m_fMinRealGroundDist) and works m_fTargetCloseInDist out from it. Two more distances measured from it
 // are worked out at startup (850440, 850460) and never read. The first two names are libGTASA's DWARF names (two
@@ -830,6 +814,58 @@ bool CGame::Init3(const char *pDatFile)
     return true;
 }
 
+// The PS2 builds its default pipelines here, between CGame::Init3 and CameraCreate (0x0088ECD0)
+#include "../RwStuff/PS2PDSPipeline.h"
+#include "../RwStuff/PS2DefaultMaterialPipeline.h"
+
+// the default material pipeline's clusters, VU programs and callbacks: main's (RenderWare's sky2 driver's, and
+// DefaultPipelinePS2.cpp's bridge)
+struct RxPS2AllPipeData;
+extern const PS2MaterialCluster RxClPS2xyz;
+extern const PS2MaterialCluster RxClPS2uv;
+extern const PS2MaterialCluster RxClPS2rgba;
+extern const PS2MaterialCluster RxClPS2normal;
+extern const RwUInt32 gPDSGenericVU1Code[];
+extern "C" RwBool RpMeshPS2AllMeshInstanceTestCallBack(RxPS2AllPipeData *pData);
+extern "C" RwBool RpMeshPS2AllResEntryAllocCallBack();
+extern "C" RwBool RpMeshPS2AllInstanceCallBack();
+RwBool DefaultMaterialBridgeCallBack(RxPS2AllPipeData *pData);
+typedef void (*PS2MaterialPipelineCallBack)();
+// DefaultPipelinePS2.cpp's atomic setup callbacks: the default pipeline's and the skinned one's
+RwBool DefaultAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+RwBool DefaultSkinAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
+extern "C" RxPipeline *RpPDSSkyObjPipeCreate(PS2AtomicPipelineDefinition *pDefinition);
+
+extern RxPipeline *gDefaultAtomicPipeline;
+extern RxPipeline *gDefaultSkinAtomicPipeline;
+extern RxPipeline *gDefaultMaterialPipeline;
+
+RwBool InitialiseDefaultAtomicPipelines()
+{
+    PS2AtomicPipelineDefinition atomicDefinition = {0x253F2, 0x5001, DefaultAtomicPipelineSetup, NULL, NULL};
+    PS2AtomicPipelineDefinition skinAtomicDefinition = {0x253F2, 0x5002, DefaultSkinAtomicPipelineSetup, NULL, NULL};
+    PS2DefaultMaterialPipelineDefinition materialDefinition = {  // (its initial values: 0x8A1F90)
+        0x253F2, 0x5003,
+        {{&RxClPS2xyz, 0}, {&RxClPS2uv, 2}, {&RxClPS2rgba, 4}, {&RxClPS2normal, 5}, {NULL, 10}, {NULL, 10}, {NULL, 10},
+         {NULL, 10}, {NULL, 10}, {NULL, 10}},
+        {4, 4, 0x45, 0x17, 0x114},
+        gPDSGenericVU1Code,
+        {(PS2MaterialPipelineCallBack)RpMeshPS2AllMeshInstanceTestCallBack, (PS2MaterialPipelineCallBack)RpMeshPS2AllResEntryAllocCallBack,
+         (PS2MaterialPipelineCallBack)RpMeshPS2AllInstanceCallBack, (PS2MaterialPipelineCallBack)DefaultMaterialBridgeCallBack,
+         NULL}
+    };
+
+    gDefaultAtomicPipeline = RpPDSSkyObjPipeCreate(&atomicDefinition);
+    gDefaultSkinAtomicPipeline = RpPDSSkyObjPipeCreate(&skinAtomicDefinition);
+    gDefaultMaterialPipeline = RpPDSSkyMatPipeCreate(&materialDefinition);
+
+    RxPipeline *pPipeline = GetPS2Pipeline(0x11002);
+    RxNodeDefinition *pNodeDefinition = RxNodeDefinitionGetPS2Atomic();
+    RxPipelineNode *pNode = RxPipelineFindNodeByName(pPipeline, pNodeDefinition->name, NULL, NULL);
+    RxPS2AtomicSetSetupCallback(pNode, PS2_ATOMIC_SETUP_CALLBACK, DefaultSkinAtomicPipelineSetup);
+    return TRUE;
+}
+
 RwCamera *CameraCreate(RwInt32 width, RwInt32 height, RwBool zBuffer)
 {
     RwCamera *camera;
@@ -959,6 +995,18 @@ void CFont::Initialise()
     PS2Sprite[FO_PS2_R3].SetTexture((char *)"r3", (char *)"r3A");
     CTxdStore::PopCurrentTxd();
 }
+
+// the HUD's sprites and their masks (Android's name and type), just ahead of CHud::Initialise as libGTASA has it
+// (Init_overlay.cpp:1795): the original's strings and table come after CFont::Initialise's (0x008A2078-0x008A2130)
+static sFilename WeaponFilenames[] = {
+    {"fist", "fistm"},
+    {"siteM16", "siteM16m"},
+    {"siterocket", "siterocketm"},
+    {"radardisc", "radardisc"},  // the PS2's mask has the same name (INIT.PM's strings)
+    {"radarRingPlane", "radarRingPlaneA"},
+    {"SkipIcon", "SkipIconA"},
+    {"SkipHigh", "SkipHighA"},  // PS2 only
+};
 
 void CHud::Initialise()
 {
