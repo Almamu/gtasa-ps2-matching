@@ -89,7 +89,6 @@ matched:
 - skyCullMode
 - skyCurrentVideoMode
 - skyDefaultMipmapKL
-- skyDefaultVifPrograms
 - skyDestBlend
 - skyDeviceStarted
 - skyDeviceStopped

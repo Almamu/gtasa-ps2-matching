@@ -75,14 +75,6 @@ const RwUInt32 *gBuildingDNEnvMapVUPrograms[32] = {
     vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120
 };
 
-// The environment-map material pipeline's VU programs (the one that isn't day/night's, 0x53F2008D), one a sky
-// transform (0x006293E0, the program table its VU code block at 0x0066A608 gives with 32 slots):
-// BuildingPipelines_overlay.cpp sets the ones it draws with. Name invented
-const RwUInt32 *gBuildingEnvMapVUPrograms[32] = {
-    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120,
-    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120
-};
-
 struct BuildingPipelineObjectData
 {
     RwUInt8 reserved[8];
@@ -642,6 +634,15 @@ RpMaterial *BuildingDNEnvMapMaterialSetPipeline(RpMaterial *pMaterial)
 // the other pair: after GetBuildingDNEnvMapViewMatrix's cached view, as the original's .sbss has them (66c91c)
 RxPipeline *gBuildingEnvMapMatPipeline;
 RxPipeline *gBuildingEnvMapObjPipeline;
+
+// The environment-map material pipeline's VU programs (the one that isn't day/night's, 0x53F2008D), one a sky
+// transform (0x006293E0, the program table its VU code block at 0x0066A608 gives with 32 slots):
+// BuildingPipelines_overlay.cpp sets the ones it draws with. Name invented. Defined after the day-night
+// pipeline's functions: the original's .data has it after their literal (CVBuildingDNEnvMapPipe)
+const RwUInt32 *gBuildingEnvMapVUPrograms[32] = {
+    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120,
+    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120
+};
 
 RwFrame *GetBuildingEnvMapViewMatrix(const BuildingPipelineObjectData *pData, RwFrame *pViewFrame, RwMatrix *pMatrix)
 {

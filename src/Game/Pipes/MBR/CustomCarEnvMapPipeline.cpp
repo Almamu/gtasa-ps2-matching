@@ -36,6 +36,16 @@
 // the specular map plugin's data itself, as ENVMAPPIPEDATAPTR is the env map plugin's
 #define SPECMAPPIPEDATAPTR(_material) (*SPECMAPPIPEDATAPTRPTR(_material))
 
+extern const RwUInt32 vu_005DA950[];
+
+// the vehicle environment-map material pipeline's VU program table (32 slots, the first 16 the default program to begin
+// with): CreateVehicleEnvMapMaterialPipelines sets the programs it draws with. This file's: the original's .data has it
+// after script11.cpp's literals and before this file's (CVCarEnvMapPipe, 0x00627470)
+const RwUInt32 *gVehicleEnvMapVUPrograms[32] = {
+    vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950,
+    vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950
+};
+
 float CCustomCarEnvMapPipeline::m_EnvMapLightingMult = 1.0f;
 int32 CCustomCarEnvMapPipeline::ms_envMapPluginOffset = -1;
 int32 CCustomCarEnvMapPipeline::ms_envMapAtmPluginOffset = -1;

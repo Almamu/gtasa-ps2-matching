@@ -32,12 +32,8 @@ const RwUInt32 *gVehicleVUPrograms[32] = {
     vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950
 };
 
-// the environment-map material pipeline's VU program table (32 slots, the first 16 the default program to begin
-// with), in main's .data: CreateVehicleEnvMapMaterialPipelines sets the programs it draws with
-const RwUInt32 *gVehicleEnvMapVUPrograms[32] = {
-    vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950,
-    vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950
-};
+// the environment-map material pipeline's VU program table (CustomCarEnvMapPipeline.cpp's)
+extern const RwUInt32 *gVehicleEnvMapVUPrograms[32];
 
 // each table and its number of slots, as the pipeline definitions take them (main's small data)
 RwUInt32 gVehicleEnvMapVU1CodeArray[2] = { (RwUInt32)gVehicleEnvMapVUPrograms, 32 };

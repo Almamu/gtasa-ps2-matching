@@ -57,10 +57,7 @@ extern const RwUInt32 vu_005DD580[];
 // The car environment-map material pipeline's VU programs, one a sky transform (0x006275C0, the program table its VU
 // code block at 0x006685D0 gives with 32 slots): CreateCarEnvMapMaterialPipeline sets the ones it draws with. Name
 // invented
-const RwUInt32 *gCarEnvMapVUPrograms[32] = {
-    vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580,
-    vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580
-};
+extern const RwUInt32 *gCarEnvMapVUPrograms[32];
 
 // the program table's VU code block, which the material pipeline definition gives (0x6685D0, in .sdata). The
 // struct's name is invented
@@ -184,6 +181,13 @@ RwBool CCarFXRenderer::Initialise()
 
     return TRUE;
 }
+
+// defined after Initialise: the original's .data has the table after CreateCarEnvMapAtomicPipeline's static definition
+// (0x006275A0), as Metrowerks writes a file's data in definition order
+const RwUInt32 *gCarEnvMapVUPrograms[32] = {
+    vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580,
+    vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580, vu_005DD580
+};
 
 void CCarFXRenderer::Shutdown()
 {

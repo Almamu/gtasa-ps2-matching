@@ -645,11 +645,6 @@ extern void _rwDMADmaClose(void);
 extern RwBool skyTexCacheCloseCache(void);
 extern void _rwSkyRasterInitiateStop(void);
 
-/* The material pipelines' default VU1 programs, ps2allmaterial.c's when a pipeline wasn't given its own: the empty
- * program (ps2allmaterial.dsm) in every one of the 32 slots (name invented; the file it's in a guess from its address,
- * after the device) */
-extern const RwUInt32 vu_005A31B0[];
-
 #include <string.h>
 
 #include "RenderWare/src/plcore/baerr.h"
@@ -1120,15 +1115,6 @@ RwDevice dGSkyDevice = {
     NULL,
     NULL,
     NULL
-};
-
-/* 64-aligned (0x00600EC0, zeros before it): GTA III's sky2 has its default VU1 code table (skyVU1Transforms, 32
- * entries) and the skin one on 128-byte boundaries too */
-const RwUInt32 *skyDefaultVifPrograms[32] __attribute__((aligned(64))) = {
-    vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0,
-    vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0,
-    vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0,
-    vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0
 };
 
 /* The file's RCS id, which the exe holds with these bytes */

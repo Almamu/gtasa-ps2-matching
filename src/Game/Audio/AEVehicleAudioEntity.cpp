@@ -566,9 +566,6 @@ static float AE_STALLED_FREQ_FACTOR_RADBURST = 0.95f;
 static float AE_STALLED_VOLUME_RADBURST = -6.0f;
 static float AE_DAMAGED_HELI_FREQ = 0.75f;
 static float AE_DAMAGED_HELI_FREQ_VARIANCE = 0.1f;
-static float fPlaneVol[3][2] = {{0.0f, 0.0f}, {0.15f, 0.3f}, {1.0001f, 1.0f}};
-static float fHeliFreq[5][2] = {{0.0f, 0.0f}, {0.15f, 0.0f}, {0.38f, 0.6f}, {0.63f, 1.0f}, {1.0001f, 1.0f}};
-static float fHeliVol[5][2] = {{0.0f, 0.0f}, {0.15f, 0.0f}, {0.38f, 0.4f}, {0.63f, 0.7f}, {1.0001f, 1.0f}};
 // The original's .bss (b6b9e4-b6b9f4) has AE_RAIN_ON_CAR_OFFSET between AE_CAR_ROAD_NOISE_GRASS_VOL_OFFSET and
 // AE_LEARJET_THRUST_MAX_VOL, the DWARF's order (5689), with a zero dword on each side that nothing reads. The `= 0.0f`
 // puts them among the file's zero-initialised statics, which come out in definition order (K)
@@ -652,7 +649,6 @@ static float AE_TRAIN_BRAKE_MAX_FREQUENCY = 1.0f;
 static float AE_TRAIN_BRAKE_FREQUENCY_RANGE = AE_TRAIN_BRAKE_MAX_FREQUENCY - AE_TRAIN_BRAKE_MIN_FREQUENCY;
 static float AE_TRAIN_PITCH_ON_HILL = -0.6f;
 static float AE_TRAM_PITCH_ON_HILL = -0.35f;
-float gfCarriageFrequencyVariations[5] = {1.08f, 0.96f, 1.04f, 0.92f, 1.0f};
 static float AE_RC_HELI_MAX_VOL = -6.0f;
 static float AE_MAX_RC_ANGLE = 0.07f;
 // unused: nothing reads it, and Android has nothing there
@@ -669,10 +665,6 @@ static float AE_RC_CAR_UNUSED_2 = 0.25f;
 static float AE_RC_CAR_VOL_RANGE = AE_RC_CAR_MAX_VOL - AE_RC_CAR_MIN_VOL;
 static float AE_COMBINE_LOOP_VOL = -12.0f;
 static float AE_COMBINE_MAX_ROTATE_SPEED = 0.2f;
-// set at startup by sub_84d190, so this build keeps it after the file's other initialised data
-static float fRCCarDummyVolume[4][2] = {
-    {0.0f, AE_VOLUME_SILENT}, {0.05f, -24.0f}, {0.2f, AE_RC_CAR_MIN_VOL}, {1.0f, AE_RC_CAR_MAX_VOL}};
-static float fRCCarDummyFrequency[4][2] = {{0.0f, 0.7f}, {0.05f, 0.7f}, {0.2f, 0.9f}, {1.0f, 1.15f}};
 static float AE_HOVERCRAFT_MIN_VOL = -12.0f;
 static float AE_HOVERCRAFT_MAX_VOL = -6.0f;
 static float AE_HOVERCRAFT_VOL_RANGE = AE_HOVERCRAFT_MAX_VOL - AE_HOVERCRAFT_MIN_VOL;
@@ -693,7 +685,6 @@ static float AE_GOLFCART_VOL_RANGE = AE_GOLFCART_MAX_VOL - AE_GOLFCART_MIN_VOL;
 static float AE_GOLFCART_MIN_FREQ = 0.85f;
 static float AE_GOLFCART_MAX_FREQ = 1.2f;
 static float AE_GOLFCART_FREQ_RANGE = AE_GOLFCART_MAX_FREQ - AE_GOLFCART_MIN_FREQ;
-static float fGolfcartDummyVolume[4][2] = {{0.0f, 0.0f}, {0.05f, 0.0f}, {0.1f, 0.5f}, {1.0001f, 1.0f}};
 static float AE_MIN_STEAM_VOL = -24.0f;
 static float AE_MAX_STEAM_VOL = -21.0f;
 static float AE_STEAM_VOL_RANGE = AE_MAX_STEAM_VOL - AE_MIN_STEAM_VOL;
@@ -4924,6 +4915,9 @@ void CAEVehicleAudioEntity::ProcessPlayerJet(cVehicleParams &vp)
     ProcessGenericJet(vp.pVehicle->m_nVehicleFlags.bEngineOn, vp, fSpinNorm2, ((float)vp.ThisAccel) / 255.0f,
                       ((float)vp.ThisBrake) / 255.0f, fStalledVolume, fStalledFreqFactor);
 }
+// defined ahead of its user, as Android has it (the PS2 original's .data order)
+static float fPlaneVol[3][2] = {{0.0f, 0.0f}, {0.15f, 0.3f}, {1.0001f, 1.0f}};
+
 void CAEVehicleAudioEntity::ProcessPlayerProp(cVehicleParams &vp)
 {
     CAutomobile *pAutomobile;
@@ -5527,6 +5521,10 @@ void CAEVehicleAudioEntity::ProcessAIProp(cVehicleParams &vp)
     PlayAircraftSound(AE_SOUND_AIRCRAFT_FRONT, m_DummySlot, 1, FrontVolume, Frequency);
     PlayAircraftSound(AE_SOUND_AIRCRAFT_DISTANT, m_DummySlot, 0, DistantVolume, 1.0f);
 }
+
+// defined ahead of their user, as Android has them (the PS2 original's .data order)
+static float fHeliFreq[5][2] = {{0.0f, 0.0f}, {0.15f, 0.0f}, {0.38f, 0.6f}, {0.63f, 1.0f}, {1.0001f, 1.0f}};
+static float fHeliVol[5][2] = {{0.0f, 0.0f}, {0.15f, 0.0f}, {0.38f, 0.4f}, {0.63f, 0.7f}, {1.0001f, 1.0f}};
 
 void CAEVehicleAudioEntity::ProcessPlayerHeli(cVehicleParams &vp)
 {
@@ -7079,6 +7077,9 @@ void CAEVehicleAudioEntity::ProcessBoatMovingOverWater(cVehicleParams &VehiclePa
                     fVolume);
 }
 
+// defined ahead of its user, as Android has it (the PS2 original's .data order)
+float gfCarriageFrequencyVariations[5] = {1.08f, 0.96f, 1.04f, 0.92f, 1.0f};
+
 void CAEVehicleAudioEntity::ProcessDummyTrainEngine(cVehicleParams &VehicleParams)
 {
     CTrain *pTrain;
@@ -7664,6 +7665,11 @@ void CAEVehicleAudioEntity::ProcessPlayerRCHeli(cVehicleParams &vp)
 {
 }
 
+// defined ahead of their user, as Android has them (the PS2 original's .data order)
+static float fRCCarDummyVolume[4][2] = {
+    {0.0f, AE_VOLUME_SILENT}, {0.05f, -24.0f}, {0.2f, AE_RC_CAR_MIN_VOL}, {1.0f, AE_RC_CAR_MAX_VOL}};
+static float fRCCarDummyFrequency[4][2] = {{0.0f, 0.7f}, {0.05f, 0.7f}, {0.2f, 0.9f}, {1.0f, 1.15f}};
+
 void CAEVehicleAudioEntity::ProcessDummyRCCar(cVehicleParams &vp)
 {
     float fFrequency;
@@ -7801,6 +7807,9 @@ void CAEVehicleAudioEntity::ProcessDummyHovercraft(cVehicleParams &vp)
 void CAEVehicleAudioEntity::ProcessPlayerHovercraft(cVehicleParams &vp)
 {
 }
+
+// defined ahead of its user, as Android has it (the PS2 original's .data order)
+static float fGolfcartDummyVolume[4][2] = {{0.0f, 0.0f}, {0.05f, 0.0f}, {0.1f, 0.5f}, {1.0001f, 1.0f}};
 
 void CAEVehicleAudioEntity::ProcessDummyGolfCart(cVehicleParams &vp)
 {

@@ -36,6 +36,7 @@ matched:
 - gVehicleEnvMapTexCoord2Cluster
 - gVehicleEnvMapTexCoordCluster
 - gVehicleEnvMapUV2MatPipeline
+- gVehicleEnvMapVUPrograms
 - m_EnvMapLightingMult__24CCustomCarEnvMapPipeline
 - m_gEnvMapPipeAtmDataPool__24CCustomCarEnvMapPipeline
 - m_gEnvMapPipeMatDataPool__24CCustomCarEnvMapPipeline

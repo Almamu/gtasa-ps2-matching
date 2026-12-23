@@ -326,8 +326,9 @@ extern "C" RwBool RpWorldSectorPS2AllObjectSetupCallBack(rwPS2AllPipeData *pData
 extern "C" RwBool SkyIm3DObjectSetupCallBack(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 extern "C" RwBool _rpSkinPS2AllObjectSetupCallBack(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
-// the generic material pipelines' VU programs, by transform type (gPDSGenericVU1Code gives them)
-const RwUInt32 *gPDSGenericVU1Transforms[8] = {
+// the generic material pipelines' VU programs, by transform type (gPDSGenericVU1Code gives them); both tables are
+// 16-aligned in the original (the skin one at 0x00604CB0, after 0xC bytes of padding)
+const RwUInt32 *gPDSGenericVU1Transforms[8] __attribute__((aligned(16))) = {
     vu_00611820, vu_00607C20, vu_0060EDC0, vu_00604D70, vu_0060D070, vu_0060D070, vu_0060B5E0, vu_0060B5E0
 };
 // the table and its number of entries, as the pipeline definitions take them (main's small data)
@@ -380,7 +381,7 @@ PS2AtomicPipelineDefinition gPDSIm3DObjPipe2Definition = {
 };
 
 // the skin material pipeline's VU programs (gPDSSkinVU1Code gives them)
-const RwUInt32 *gPDSSkinVU1Transforms[8] = {
+const RwUInt32 *gPDSSkinVU1Transforms[8] __attribute__((aligned(16))) = {
     vu_00621BE0, vu_006174A0, vu_0061EEB0, vu_00614310, vu_0061CE90, vu_0061CE90, vu_0061B130, vu_0061B130
 };
 RwUInt32 gPDSSkinVU1Code[2] = { (RwUInt32)gPDSSkinVU1Transforms, 8 };

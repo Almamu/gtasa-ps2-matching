@@ -74,10 +74,6 @@ const RwUInt32 *gBuildingDNUVAVUPrograms[32] = {
     vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120,
     vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120
 };
-const RwUInt32 *gBuildingUVAVUPrograms[32] = {
-    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120,
-    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120
-};
 
 // the material pipelines' clusters (BuildingPipelines_overlay.cpp sets them up)
 PS2MaterialCluster gBuildingDNUVAPositionCluster;
@@ -465,6 +461,13 @@ RpMaterial *BuildingDNUVAMaterialSetPipeline(RpMaterial *pMaterial)
 
     return NULL;
 }
+
+// the UVA pipeline's VU program table, after the day-night pipeline's functions: the original's .data has it after
+// their literal (CVBuildingDNUVAPipe), as Metrowerks writes a file's data in definition order
+const RwUInt32 *gBuildingUVAVUPrograms[32] = {
+    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120,
+    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120
+};
 
 RwBool BuildingUVAInstance(RxPS2AllPipeData *pData)
 {

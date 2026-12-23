@@ -191,8 +191,6 @@ float CTaskSimpleJetPack::LEG_SWING_MAX_ANGLE = DEGTORAD(45.0f);
 float CTaskSimpleJetPack::LEG_SWING_DELTA_V_MULT = -0.2f;
 float CTaskSimpleJetPack::LEG_SWING_GRAVITY_MULT = 0.01f;
 float CTaskSimpleJetPack::LEG_SWING_DAMP_FRAC = 0.98f;
-RwV3d JETPACK_POS_OFFSET = {0.1f, 0.08f, 0.0f};
-RwV3d JETPACK_ROT_AXIS = {0.0f, 1.0f, 0.0f};
 
 static TweakFloat JETPACK_HEIGHT_LIMIT_ABOVE_GROUND = 100.0f;
 static TweakFloat JETPACK_LIMIT_Z_VEC = 0.75f;
@@ -2960,6 +2958,11 @@ bool CTaskSimpleClimb::CreateColModel()
     ms_FindEdgeColModel.m_level = 0;
     return true;
 }
+
+// the jet pack model's offset and axis, defined ahead of the jet pack task as Android has them: the PS2 original's .data
+// has them after the fall tasks' array literals
+RwV3d JETPACK_POS_OFFSET = {0.1f, 0.08f, 0.0f};
+RwV3d JETPACK_ROT_AXIS = {0.0f, 1.0f, 0.0f};
 
 CTaskSimpleJetPack::CTaskSimpleJetPack(const CVector *pVecTargetPos, float fCruiseHeight, int32 nHoverTime,
                                        CEntity *pTargetEnt)
