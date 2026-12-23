@@ -1403,14 +1403,14 @@ resourcesModule = 0x0066C220; // size:0x8
 
 // RenderWare dictionary current-schema accessor.
 // RenderWare dictionary toolkit (rtdict).
-RtDictSchemaCreateDict__FP12RtDictSchema = 0x004FD348; // type:func
-RtDictSchemaRemoveDict__FP12RtDictSchemaP6RtDict = 0x004FD440; // type:func
-RtDictSchemaForAllDictionaries__FP12RtDictSchemaPFP6RtDictPv_P6RtDictPv = 0x004FD658; // type:func
-RtDictSchemaGetCurrentDict__FP12RtDictSchema = 0x004FD6E8; // type:func
-RtDictFindNamedEntry__FP6RtDictPCc = 0x004FD9C8; // type:func
-RtDictForAllEntries__FPC6RtDictPFPvPv_PvPv = 0x004FDA78; // type:func
-RtDictRemoveEntry__FP6RtDictPv = 0x004FDB08; // type:func
-RtDictStreamGetSize__FPC6RtDict = 0x004FDBB8; // type:func
+RtDictSchemaCreateDict = 0x004FD348; // type:func
+RtDictSchemaRemoveDict = 0x004FD440; // type:func
+RtDictSchemaForAllDictionaries = 0x004FD658; // type:func
+RtDictSchemaGetCurrentDict = 0x004FD6E8; // type:func
+RtDictFindNamedEntry = 0x004FD9C8; // type:func
+RtDictForAllEntries = 0x004FDA78; // type:func
+RtDictRemoveEntry = 0x004FDB08; // type:func
+RtDictStreamGetSize = 0x004FDBB8; // type:func
 
 // RenderWare UV animation custom data helpers.
 _rpUVAnimCustomDataStreamGetSize = 0x004FF178; // type:func

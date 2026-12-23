@@ -3,20 +3,6 @@
 
 #include <rtdict.h>
 
-typedef struct RwSList RwSList;
-typedef void *RtDictEntryType;
-typedef const void *RtDictEntryConstType;
-
-typedef RtDictEntryType RtDictEntryAddRefCallBack(RtDictEntryType entry);
-typedef RwBool RtDictEntryDestroyCallBack(RtDictEntryType entry);
-typedef const RwChar *RtDictEntryGetNameCallBack(RtDictEntryConstType entry);
-typedef RwUInt32 RtDictEntryStreamGetSizeCallBack(RtDictEntryConstType entry);
-typedef RtDictEntryType RtDictEntryStreamReadCallBack(RwStream *stream);
-typedef RtDict *RtDictStreamReadCompatibilityCallBack(RwStream *stream);
-typedef RwBool RtDictEntryStreamWriteCallBack(RtDictEntryConstType entry, RwStream *stream);
-typedef RtDictEntryType RtDictEntryCallBack(RtDictEntryType entry, void *data);
-typedef RtDict *RtDictCallBack(RtDict *dict, void *data);
-
 struct RtDictSchema
 {
     const RwChar *name;
@@ -40,12 +26,8 @@ struct RtDict
     RwSList *entries;
 };
 
-RtDictSchema *RtDictSchemaInit(RtDictSchema *schema);
-RwBool RtDictSchemaDestruct(RtDictSchema *schema);
-RtDictSchema *RtDictSchemaAddDict(RtDictSchema *schema, RtDict *dict);
-
-RtDict *_rtDictSchemaInitDict(RtDictSchema *schema, RtDict *dict);
-RwBool _rtDictDestruct(RtDict *dict);
-RtDictEntryType RtDictAddEntry(RtDict *dict, RtDictEntryType entry);
+/* the toolkit's own, after the API (rtdict.c) */
+extern RtDict *_rtDictSchemaInitDict(RtDictSchema *schema, RtDict *dict);
+extern RwBool _rtDictDestruct(RtDict *dict);
 
 #endif

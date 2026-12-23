@@ -1,16 +1,16 @@
 #include <rwcore.h>
 #include "rtdictschema.h"
 
-extern "C" RwSList *_rwSListCreate(RwInt32 size, RwUInt32 hint);
-extern "C" RwBool _rwSListDestroy(RwSList *sList);
-extern "C" void *_rwSListGetNewEntry(RwSList *sList, RwUInt32 hint);
-extern "C" void *_rwSListGetEntry(RwSList *sList, RwInt32 entry);
-extern "C" RwInt32 _rwSListGetNumEntries(const RwSList *sList);
-extern "C" void _rwSListDestroyEndEntries(RwSList *sList, RwInt32 amount);
-extern "C" void *_rwSListGetBegin(RwSList *sList);
-extern "C" void *_rwSListGetEnd(RwSList *sList);
+extern RwSList *_rwSListCreate(RwInt32 size, RwUInt32 hint);
+extern RwBool _rwSListDestroy(RwSList *sList);
+extern void *_rwSListGetNewEntry(RwSList *sList, RwUInt32 hint);
+extern void *_rwSListGetEntry(RwSList *sList, RwInt32 entry);
+extern RwInt32 _rwSListGetNumEntries(const RwSList *sList);
+extern void _rwSListDestroyEndEntries(RwSList *sList, RwInt32 amount);
+extern void *_rwSListGetBegin(RwSList *sList);
+extern void *_rwSListGetEnd(RwSList *sList);
 
-extern "C" RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
+extern RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
 
 #define RwStreamWriteChunkHeader(stream, type, size) \
     _rwStreamWriteVersionedChunkHeader(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
@@ -20,8 +20,8 @@ extern "C" RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt
 #define RwMemLittleEndian32(_mem, _size) (_mem)
 
 /* RWERROR, release build: _rwerror and RwErrorSet are still unnamed in the game */
-extern "C" RwInt32 _rwerror(RwInt32 code, ...);
-extern "C" RwError *RwErrorSet(RwError *error);
+extern RwInt32 _rwerror(RwInt32 code, ...);
+extern RwError *RwErrorSet(RwError *error);
 
 enum
 {
@@ -113,8 +113,10 @@ RwBool RtDictSchemaDestruct(RtDictSchema *schema)
 
 RtDict *RtDictSchemaCreateDict(RtDictSchema *schema)
 {
+    RwUInt32 size;
+
     RtDict *dict;
-    RwUInt32 size = sizeof(RtDict);
+    size = sizeof(RtDict);
 
     dict = (RtDict *)RwMalloc(size, schema->dictChunkType | rtDICTSLISTHINT);
     if (dict == NULL)
@@ -222,11 +224,6 @@ static inline RwBool DestroyDictionary(RtDict *dict)
     RwFree(dict);
 
     return TRUE;
-}
-
-RwBool RtDictDestroy(RtDict *dict)
-{
-    return DestroyDictionary(dict);
 }
 
 RtDictEntryType RtDictAddEntry(RtDict *dict, RtDictEntryType entry)
@@ -419,6 +416,11 @@ const RtDict *RtDictStreamWrite(const RtDict *dict, RwStream *stream)
     }
 
     return dict;
+}
+
+RwBool RtDictDestroy(RtDict *dict)
+{
+    return DestroyDictionary(dict);
 }
 
 RtDict *_rtDictSchemaInitDict(RtDictSchema *schema, RtDict *dict)

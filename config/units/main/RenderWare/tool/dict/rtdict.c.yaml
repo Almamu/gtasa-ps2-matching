@@ -1,0 +1,22 @@
+src: src/RenderWare/tool/dict/rtdict.c
+compiler: ee-gcc2.95.3-136
+flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables -fno-common
+matched:
+- RtDictAddEntry
+- RtDictDestroy
+- RtDictFindNamedEntry
+- RtDictForAllEntries
+- RtDictRemoveEntry
+- RtDictSchemaAddDict
+- RtDictSchemaCreateDict
+- RtDictSchemaDestruct
+- RtDictSchemaForAllDictionaries
+- RtDictSchemaGetCurrentDict
+- RtDictSchemaInit
+- RtDictSchemaRemoveDict
+- RtDictSchemaSetCurrentDict
+- RtDictSchemaStreamReadDict
+- RtDictStreamGetSize
+- RtDictStreamWrite
+- _rtDictDestruct
+- _rtDictSchemaInitDict
