@@ -67,6 +67,17 @@ Monster Hunter's choice).
 Flags differ per file: some functions only match `-O4,p` (optimise for speed: branch targets padded to 8 bytes),
 others only `-O4`. Expect a per-translation-unit flag, as in other Metrowerks PS2 games.
 
+Inline depth 8, `-inline level=8` (the IDE's "Inline Depth" popup set to 8 rather than "Smart"), for every unit:
+tools/build.py passes it ahead of a unit's flags, so a unit's own `-inline level=N` still wins (the last one counts:
+PlayerPed.cpp's level=5, TaskCarUtils.cpp's level=4), as does a `#pragma inline_depth` in the source. Found from the
+plain link (tools/plain-link.py), 2026-12-23: with every unit compiled at "Smart" and at level=8 and compared
+function by function, no function the original has changes, but a set depth also makes Metrowerks write out a copy
+of an inline it expanded at the limit, right after the function that expanded it. That gives the original's
+CModelInfo::GetModelInfo after CBaseModelInfo::SetColModel (which inlines itself once, Android's
+`GetModelInfo(other)->SetColModel(pColModel, false)`), and the CTaskComplexSeekEntity<>::ControlSubTask copies
+train.cpp and TaskGoTo.cpp keep only match the original with it. Levels 1 and 2 and `bottomup` change hundreds of
+functions; level 4 matches one function fewer than 8.
+
 ## RenderWare 3.6: ee-gcc 2.95.3, build 136 (`ee-gcc2.95.3-136`)
 
 RenderWare's code is mostly in `0x330000-0x3A0000` (plus plugins around `0x3C0000` and `0x4F8000`): the
