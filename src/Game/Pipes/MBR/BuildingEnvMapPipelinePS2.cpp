@@ -27,6 +27,7 @@
       } while (stat & mask); \
 }
 #include "../../RwStuff/PS2GSState.h"
+#include "../../RwStuff/PS2MaterialPipeline.h"
 
 // RenderWare's PS2 all-in-one material pipeline data (RxPS2AllPipeData), as the bridge callbacks read it
 struct RxPS2AllMatPvtData
@@ -64,25 +65,6 @@ struct RxPS2AllPipeData
 extern "C" RwBool RpMeshPS2AllMeshInstanceTestCallBack(RxPS2AllPipeData *pData);
 extern "C" void DebugPipelineMeshInstance(RxPS2AllPipeData *pData, const RwChar *pPipelineName);
 void RestoreEnvMapGSState();
-
-// The day/night environment-map material pipeline registers these callbacks at 0x008A31F0, 0x008A31F8 and 0x008A3200.
-// Callback names are invented.
-RwBool BuildingDNEnvMapInstanceTest(RxPS2AllPipeData *pData)
-{
-    return RpMeshPS2AllMeshInstanceTestCallBack(pData);
-}
-
-RwBool BuildingDNEnvMapInstance(RxPS2AllPipeData *pData)
-{
-    DebugPipelineMeshInstance(pData, "CVBuildingDNEnvMapPipe");
-    return FALSE;
-}
-
-RwBool BuildingDNEnvMapPostMesh(RxPS2AllPipeData *)
-{
-    RestoreEnvMapGSState();
-    return TRUE;
-}
 
 extern const RwUInt32 vu_005D8120[];
 
@@ -164,38 +146,8 @@ static inline void GetBuildingEnvMapViewMatrixCached(const BuildingPipelineObjec
     outMatrix = cachedMatrix;
 }
 
-
-RwFrame *GetBuildingDNEnvMapViewMatrix(const BuildingPipelineObjectData *pData, RwFrame *pViewFrame, RwMatrix *pMatrix)
-{
-    GetBuildingEnvMapViewMatrixCached<TRUE>(pData, pViewFrame, *pMatrix);
-    return pViewFrame;
-}
-
-RwFrame *GetBuildingEnvMapViewMatrix(const BuildingPipelineObjectData *pData, RwFrame *pViewFrame, RwMatrix *pMatrix)
-{
-    GetBuildingEnvMapViewMatrixCached<FALSE>(pData, pViewFrame, *pMatrix);
-    return pViewFrame;
-}
-
 // The environment-map material pipeline registers the callbacks at 0x008A3140,
 // 0x008A3148 and 0x008A3150. The callback names are invented.
-
-RwBool BuildingEnvMapInstanceTest(RxPS2AllPipeData *pData)
-{
-    return RpMeshPS2AllMeshInstanceTestCallBack(pData);
-}
-
-RwBool BuildingEnvMapInstance(RxPS2AllPipeData *pData)
-{
-    DebugPipelineMeshInstance(pData, "CVBuildingEnvMapPipe");
-    return FALSE;
-}
-
-RwBool BuildingEnvMapPostMesh(RxPS2AllPipeData *)
-{
-    RestoreEnvMapGSState();
-    return TRUE;
-}
 
 // the environment-map pipelines BuildingPipelines_overlay.cpp creates: the day/night material and atomic ones, and
 // the other material and atomic ones (CustomBuildingRenderer.cpp sets that material pipeline)
@@ -203,32 +155,15 @@ RxPipeline *gBuildingDNEnvMapMatPipeline;
 RxPipeline *gBuildingDNEnvMapObjPipeline;
 RxPipeline *gBuildingEnvMapMatPipeline;
 RxPipeline *gBuildingEnvMapObjPipeline;
-
-RpMaterial *BuildingDNEnvMapMaterialSetPipeline(RpMaterial *pMaterial)
-{
-    if (pMaterial && gBuildingDNEnvMapMatPipeline)
-    {
-        pMaterial->pipeline = gBuildingDNEnvMapMatPipeline;
-        return pMaterial;
-    }
-    return NULL;
-}
-
-RwTexture *GetBuildingDNEnvMapTexture(RpMaterial *pMaterial)
-{
-    CustomEnvMapPipeMaterialData *pData = ENVMAPPIPEDATAPTR(pMaterial);
-    if (pData)
-        return pData->pEnvTexture;
-    return NULL;
-}
-
-RwTexture *GetBuildingEnvMapTexture(RpMaterial *pMaterial)
-{
-    CustomEnvMapPipeMaterialData *pData = ENVMAPPIPEDATAPTR(pMaterial);
-    if (pData)
-        return pData->pEnvTexture;
-    return NULL;
-}
+// the material pipelines' clusters (BuildingPipelines_overlay.cpp sets them up)
+PS2MaterialCluster gBuildingDNEnvMapPositionCluster;
+PS2MaterialCluster gBuildingDNEnvMapTexCoordCluster;
+PS2MaterialCluster gBuildingDNEnvMapColourCluster;
+PS2MaterialCluster gBuildingDNEnvMapNormalCluster;
+PS2MaterialCluster gBuildingEnvMapPositionCluster;
+PS2MaterialCluster gBuildingEnvMapTexCoordCluster;
+PS2MaterialCluster gBuildingEnvMapColourCluster;
+PS2MaterialCluster gBuildingEnvMapNormalCluster;
 
 struct BuildingMatFXEnvMapData
 {
@@ -257,34 +192,12 @@ static inline void SetBuildingEnvMapTextureForMaterial(RpMaterial *pMaterial, Rw
     }
 }
 
-
-void SetBuildingDNEnvMapTexture(RpMaterial *pMaterial, RwTexture *pTexture)
-{
-    SetBuildingEnvMapTextureForMaterial(pMaterial, pTexture);
-}
-
-void SetBuildingEnvMapTexture(RpMaterial *pMaterial, RwTexture *pTexture)
-{
-    SetBuildingEnvMapTextureForMaterial(pMaterial, pTexture);
-}
-
 #pragma push
 #pragma auto_inline on
 // These callbacks embed the shared mesh-cache and clip-mode helpers.
 #pragma inline_depth(3)
 #include "PS2BuildingAtomicSetup.h"
 
-// Registered by the INIT pipeline definition at 0x008A3218. Name inferred.
-RwBool BuildingDayNightEnvMapAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix)
-{
-    return SetupBuildingAtomic(pData, matrix);
-}
-
-// Registered by the INIT pipeline definition at 0x008A3168. Name inferred.
-RwBool BuildingEnvMapAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix)
-{
-    return SetupBuildingAtomic(pData, matrix);
-}
 #pragma pop
 
 // what follows a mesh's RwResEntry: the counts of the DMA chains that reference its instance data
@@ -347,6 +260,10 @@ static inline RwRGBA GetBuildingAmbientColour(RwBool dayNight)
 
 #define ADD_TO_PKT(q) (*_rwDMAPktPtr = (q), _rwDMAPktPtr++)
 
+RwTexture *GetBuildingDNEnvMapTexture(RpMaterial *pMaterial);
+RwFrame *GetBuildingDNEnvMapViewMatrix(const BuildingPipelineObjectData *pData, RwFrame *pViewFrame, RwMatrix *pMatrix);
+RwFrame *GetBuildingEnvMapViewMatrix(const BuildingPipelineObjectData *pData, RwFrame *pViewFrame, RwMatrix *pMatrix);
+RwTexture *GetBuildingEnvMapTexture(RpMaterial *pMaterial);
 // The two environment-map material pipelines' bridge callbacks: the base texture goes to GS context 1 and the
 // environment map to context 2, and VU1 gets the camera-space matrix with the map's intensity and shininess and its
 // scale. The rest is RenderWare's default bridge, each of its upload macros a block with its own tmp/tmp1/ltmp. Name
@@ -660,14 +577,118 @@ static inline RwBool BuildingEnvMapBridge(RxPS2AllPipeData *pData, RwBool dayNig
     return TRUE;
 }
 
+RwFrame *GetBuildingDNEnvMapViewMatrix(const BuildingPipelineObjectData *pData, RwFrame *pViewFrame, RwMatrix *pMatrix)
+{
+    GetBuildingEnvMapViewMatrixCached<TRUE>(pData, pViewFrame, *pMatrix);
+    return pViewFrame;
+}
+
+// The day/night environment-map material pipeline registers these callbacks at 0x008A31F0, 0x008A31F8 and 0x008A3200.
+// Callback names are invented.
+RwBool BuildingDNEnvMapInstanceTest(RxPS2AllPipeData *pData)
+{
+    return RpMeshPS2AllMeshInstanceTestCallBack(pData);
+}
+
+RwBool BuildingDNEnvMapPostMesh(RxPS2AllPipeData *)
+{
+    RestoreEnvMapGSState();
+    return TRUE;
+}
+
+RwBool BuildingDNEnvMapInstance(RxPS2AllPipeData *pData)
+{
+    DebugPipelineMeshInstance(pData, "CVBuildingDNEnvMapPipe");
+    return FALSE;
+}
+
 // Registered by the day/night environment-map pipeline definition at 0x008A31FC. Name invented.
 RwBool BuildingDNEnvMapBridgeCallBack(RxPS2AllPipeData *pData)
 {
     return BuildingEnvMapBridge(pData, TRUE);
 }
 
+#pragma push
+#pragma auto_inline on
+#pragma inline_depth(3)
+// Registered by the INIT pipeline definition at 0x008A3218. Name inferred.
+RwBool BuildingDayNightEnvMapAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix)
+{
+    return SetupBuildingAtomic(pData, matrix);
+}
+#pragma pop
+
+void SetBuildingDNEnvMapTexture(RpMaterial *pMaterial, RwTexture *pTexture)
+{
+    SetBuildingEnvMapTextureForMaterial(pMaterial, pTexture);
+}
+
+RwTexture *GetBuildingDNEnvMapTexture(RpMaterial *pMaterial)
+{
+    CustomEnvMapPipeMaterialData *pData = ENVMAPPIPEDATAPTR(pMaterial);
+    if (pData)
+        return pData->pEnvTexture;
+    return NULL;
+}
+
+RpMaterial *BuildingDNEnvMapMaterialSetPipeline(RpMaterial *pMaterial)
+{
+    if (pMaterial && gBuildingDNEnvMapMatPipeline)
+    {
+        pMaterial->pipeline = gBuildingDNEnvMapMatPipeline;
+        return pMaterial;
+    }
+    return NULL;
+}
+
+RwFrame *GetBuildingEnvMapViewMatrix(const BuildingPipelineObjectData *pData, RwFrame *pViewFrame, RwMatrix *pMatrix)
+{
+    GetBuildingEnvMapViewMatrixCached<FALSE>(pData, pViewFrame, *pMatrix);
+    return pViewFrame;
+}
+
+RwBool BuildingEnvMapInstanceTest(RxPS2AllPipeData *pData)
+{
+    return RpMeshPS2AllMeshInstanceTestCallBack(pData);
+}
+
+RwBool BuildingEnvMapPostMesh(RxPS2AllPipeData *)
+{
+    RestoreEnvMapGSState();
+    return TRUE;
+}
+
+RwBool BuildingEnvMapInstance(RxPS2AllPipeData *pData)
+{
+    DebugPipelineMeshInstance(pData, "CVBuildingEnvMapPipe");
+    return FALSE;
+}
+
 // Registered by the environment-map pipeline definition at 0x008A314C. Name invented.
 RwBool BuildingEnvMapBridgeCallBack(RxPS2AllPipeData *pData)
 {
     return BuildingEnvMapBridge(pData, FALSE);
+}
+
+#pragma push
+#pragma auto_inline on
+#pragma inline_depth(3)
+// Registered by the INIT pipeline definition at 0x008A3168. Name inferred.
+RwBool BuildingEnvMapAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix)
+{
+    return SetupBuildingAtomic(pData, matrix);
+}
+#pragma pop
+
+void SetBuildingEnvMapTexture(RpMaterial *pMaterial, RwTexture *pTexture)
+{
+    SetBuildingEnvMapTextureForMaterial(pMaterial, pTexture);
+}
+
+RwTexture *GetBuildingEnvMapTexture(RpMaterial *pMaterial)
+{
+    CustomEnvMapPipeMaterialData *pData = ENVMAPPIPEDATAPTR(pMaterial);
+    if (pData)
+        return pData->pEnvTexture;
+    return NULL;
 }

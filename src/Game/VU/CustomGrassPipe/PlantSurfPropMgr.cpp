@@ -8,14 +8,8 @@
 
 // Android's, in the reverse of the original's .bss order, as the precompiled header lays out the last defined first
 uint32 CPlantSurfPropMgr::m_countSurfPropsAllocated;
-CPlantSurfProp CPlantSurfPropMgr::m_SurfPropTab[PLANTSURFPROP_MAX_PROPS];
 CPlantSurfProp *CPlantSurfPropMgr::m_SurfPropPtrTab[PLANTSURFPROP_NUM_SURFACE_TYPES];
-
-// at 6f9db0-6f9de0, between train.cpp's functions and 2dEffect.cpp's, as this file's object is linked there: the
-// constructor (`return this`), destructor and Shutdown (bare `ret`s) in Android's order, then GetSurfProperties
-CPlantSurfPropMgr::CPlantSurfPropMgr()
-{
-}
+CPlantSurfProp CPlantSurfPropMgr::m_SurfPropTab[PLANTSURFPROP_MAX_PROPS];
 
 CPlantSurfPropMgr::~CPlantSurfPropMgr()
 {
@@ -31,4 +25,10 @@ CPlantSurfProp *CPlantSurfPropMgr::GetSurfProperties(uint16 nSurfaceType)
         return m_SurfPropPtrTab[nSurfaceType];
 
     return NULL;
+}
+
+// at 6f9db0-6f9de0, between train.cpp's functions and 2dEffect.cpp's, as this file's object is linked there: the
+// constructor (`return this`), destructor and Shutdown (bare `ret`s) in Android's order, then GetSurfProperties
+CPlantSurfPropMgr::CPlantSurfPropMgr()
+{
 }

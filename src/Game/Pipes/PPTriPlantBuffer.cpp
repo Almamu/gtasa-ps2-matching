@@ -1,10 +1,10 @@
 #pragma auto_inline on
 #include "PC_GrassRenderer.h"
 
+static uint16 m_lastScanCode = 0xFFFF;
 // libGTASA's DWARF has it as this file's static (PC_GrassRenderer.cpp:87, no location: mobile never reads it); the
 // exe's .data has it right after m_farDist (8d1330) with 0xFFFF, so it's defined here
 static uint16 m_currScanCode = 0xFFFF;
-static uint16 m_lastScanCode = 0xFFFF;
 static RpAtomic **m_lastPlantModels;
 
 static CPPTriPlantBuffer PPTriPlantBuffer;
@@ -50,6 +50,24 @@ bool8 CGrassRenderer::SetPlantModelsTab(uint32 index, RpAtomic **plantModels)
 RpAtomic **CGrassRenderer::GetPlantModelsTab(uint32 index)
 {
     return PPTriPlantBuffer.GetPlantModelsTab(index);
+}
+
+// the PS2's wrappers for the grass renderer's settings (0x0048C9E0-0x0048CA00), after the buffer's CGrassRenderer
+// functions. Names invented
+void SetPlantCameraPosition(const CVector &camPos)
+{
+    CGrassRenderer::SetGlobalCameraPos(camPos);
+}
+
+// PS2 wrapper for the squared alpha distance limits (0x0048C9F0). Name invented.
+void SetPlantAlphaDistances(float closeDist, float farDist)
+{
+    CGrassRenderer::SetCloseFarAlphaDist(closeDist, farDist);
+}
+
+void SetPlantWindBending(float bending)
+{
+    CGrassRenderer::SetGlobalWindBending(bending);
 }
 
 void CPPTriPlantBuffer::Flush()

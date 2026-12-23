@@ -14,6 +14,10 @@ matched:
 - ObjPipeline__25CCustomBuildingDNPipeline
 - SetBuildingDayNightVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP14BuildingVertex
 - gBuildingDNAmbientColour
+- gBuildingDNColourCluster
+- gBuildingDNPositionCluster
+- gBuildingDNTexCoordCluster
+- gBuildingDNVUPrograms
 - m_fDNBalanceParam__25CCustomBuildingDNPipeline
 - ms_extraVertColourPluginOffset__25CCustomBuildingDNPipeline
 - pluginExtraVertColourConstructorCB__25CCustomBuildingDNPipelineFPvii

@@ -47,26 +47,20 @@ extern RwUInt32 gBuildingUVAVU1CodeArray[];
 extern RwUInt32 gBuildingDNUVAVU1CodeArray[];
 
 RwBool BuildingAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
-PS2MaterialCluster gBuildingPositionCluster;
-PS2MaterialCluster gBuildingTexCoordCluster;
-PS2MaterialCluster gBuildingColourCluster;
+extern PS2MaterialCluster gBuildingPositionCluster;
+extern PS2MaterialCluster gBuildingTexCoordCluster;
+extern PS2MaterialCluster gBuildingColourCluster;
 extern const RwUInt32 vu_005D5AA0[];
 extern const RwUInt32 vu_005D8120[];
 
-// the material pipeline's VU program table (32 slots, the first 16 the default program to begin with), in main's
-// .data: the function below sets the programs it draws with
-const RwUInt32 *gBuildingVUPrograms[32] = {
-    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120,
-    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120
-};
-PS2MaterialCluster gBuildingDNPositionCluster;
-PS2MaterialCluster gBuildingDNTexCoordCluster;
-PS2MaterialCluster gBuildingDNColourCluster;
+// the material pipelines' VU program tables (each pipeline file's, in main's .data): the functions below set the
+// programs they draw with
+extern const RwUInt32 *gBuildingVUPrograms[32];
+extern PS2MaterialCluster gBuildingDNPositionCluster;
+extern PS2MaterialCluster gBuildingDNTexCoordCluster;
+extern PS2MaterialCluster gBuildingDNColourCluster;
 extern const RwUInt32 vu_005D8150[];
-const RwUInt32 *gBuildingDNVUPrograms[32] = {
-    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120,
-    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120
-};
+extern const RwUInt32 *gBuildingDNVUPrograms[32];
 
 static const RwUInt32 BUILDING_MATERIAL_PIPELINE_ID = 0x53F20081;
 static const RwUInt32 BUILDING_DAY_NIGHT_MATERIAL_PIPELINE_ID = 0x53F20083;
@@ -121,20 +115,38 @@ static inline RxPipeline *RegisterBuildingMaterialPipeline(PS2MaterialCluster &p
     return GetPS2Pipeline(pipelineId);
 }
 
+extern "C" RwBool CreateBuildingEnvMapPipeline();
+extern "C" RwBool CreateBuildingDNEnvMapPipeline();
+extern "C" RwBool CreateBuildingUVAPipeline();
+extern "C" RwBool CreateBuildingDNUVAPipeline();
+bool RegisterBuildingPipelines()
+{
+    if (!CCustomBuildingPipeline::CreatePipe())
+        return false;
+
+    if (!CCustomBuildingDNPipeline::CreatePipe())
+        return false;
+
+    if (!CreateBuildingEnvMapPipeline())
+        return false;
+
+    if (!CreateBuildingDNEnvMapPipeline())
+        return false;
+
+    if (!CreateBuildingUVAPipeline())
+        return false;
+
+    if (!CreateBuildingDNUVAPipeline())
+        return false;
+
+    return true;
+}
 
 extern "C" RxPipeline *CreateBuildingMaterialPipeline()
 {
     gBuildingVUPrograms[0] = vu_005D5AA0;
     return RegisterBuildingMaterialPipeline(gBuildingPositionCluster, gBuildingTexCoordCluster, gBuildingColourCluster,
         VIF_UNPACK_V4_8, &buildingMaterialDefinition, BUILDING_MATERIAL_PIPELINE_ID);
-}
-
-extern "C" RxPipeline *CreateBuildingDNMaterialPipeline()
-{
-    gBuildingDNVUPrograms[0] = vu_005D8150;
-    return RegisterBuildingMaterialPipeline(gBuildingDNPositionCluster, gBuildingDNTexCoordCluster,
-        gBuildingDNColourCluster, VIF_UNPACK_V4_16, &buildingDayNightMaterialDefinition,
-        BUILDING_DAY_NIGHT_MATERIAL_PIPELINE_ID);
 }
 
 RwBool BuildingDayNightAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
@@ -169,6 +181,14 @@ RwBool CCustomBuildingPipeline::CreatePipe()
         return FALSE;
 
     return TRUE;
+}
+
+extern "C" RxPipeline *CreateBuildingDNMaterialPipeline()
+{
+    gBuildingDNVUPrograms[0] = vu_005D8150;
+    return RegisterBuildingMaterialPipeline(gBuildingDNPositionCluster, gBuildingDNTexCoordCluster,
+        gBuildingDNColourCluster, VIF_UNPACK_V4_16, &buildingDayNightMaterialDefinition,
+        BUILDING_DAY_NIGHT_MATERIAL_PIPELINE_ID);
 }
 
 RwBool CCustomBuildingDNPipeline::CreatePipe()
@@ -210,10 +230,10 @@ static inline RxPipeline *RegisterBuildingEnvMapMaterialPipeline(PS2MaterialClus
     return GetPS2Pipeline(pipelineId);
 }
 
-PS2MaterialCluster gBuildingEnvMapPositionCluster;
-PS2MaterialCluster gBuildingEnvMapTexCoordCluster;
-PS2MaterialCluster gBuildingEnvMapColourCluster;
-PS2MaterialCluster gBuildingEnvMapNormalCluster;
+extern PS2MaterialCluster gBuildingEnvMapPositionCluster;
+extern PS2MaterialCluster gBuildingEnvMapTexCoordCluster;
+extern PS2MaterialCluster gBuildingEnvMapColourCluster;
+extern PS2MaterialCluster gBuildingEnvMapNormalCluster;
 
 static const PS2DefaultMaterialPipelineDefinition buildingEnvMapMaterialDefinition = {  // 0x8A30D0: name invented
     rwID_PDSPLUGIN, 0x53F2008D,
@@ -273,10 +293,10 @@ extern "C" RwBool CreateBuildingEnvMapPipeline()
     return TRUE;
 }
 
-PS2MaterialCluster gBuildingDNEnvMapPositionCluster;
-PS2MaterialCluster gBuildingDNEnvMapTexCoordCluster;
-PS2MaterialCluster gBuildingDNEnvMapColourCluster;
-PS2MaterialCluster gBuildingDNEnvMapNormalCluster;
+extern PS2MaterialCluster gBuildingDNEnvMapPositionCluster;
+extern PS2MaterialCluster gBuildingDNEnvMapTexCoordCluster;
+extern PS2MaterialCluster gBuildingDNEnvMapColourCluster;
+extern PS2MaterialCluster gBuildingDNEnvMapNormalCluster;
 
 static const PS2DefaultMaterialPipelineDefinition buildingDNEnvMapMaterialDefinition = {  // 0x8A3180: name invented
     rwID_PDSPLUGIN, 0x53F2008F,
@@ -337,9 +357,9 @@ extern "C" RwBool CreateBuildingDNEnvMapPipeline()
     return TRUE;
 }
 
-PS2MaterialCluster gBuildingUVAPositionCluster;
-PS2MaterialCluster gBuildingUVATexCoordCluster;
-PS2MaterialCluster gBuildingUVAColourCluster;
+extern PS2MaterialCluster gBuildingUVAPositionCluster;
+extern PS2MaterialCluster gBuildingUVATexCoordCluster;
+extern PS2MaterialCluster gBuildingUVAColourCluster;
 static const PS2DefaultMaterialPipelineDefinition buildingUVAMaterialDefinition = {  // 0x8A3230: name invented
     rwID_PDSPLUGIN, 0x53F20091,
     {{&gBuildingUVAPositionCluster, 6}, {&gBuildingUVATexCoordCluster, 7}, {&gBuildingUVAColourCluster, 8},
@@ -353,10 +373,7 @@ static const PS2DefaultMaterialPipelineDefinition buildingUVAMaterialDefinition 
      (PS2MaterialPipelineCallBack)BuildingUVAPostMesh}
 };
 extern const RwUInt32 vu_005E62D0[];
-const RwUInt32 *gBuildingUVAVUPrograms[32] = {
-    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120,
-    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120
-};
+extern const RwUInt32 *gBuildingUVAVUPrograms[32];
 
 extern "C" RxPipeline *CreateBuildingUVAMaterialPipeline()
 {
@@ -383,9 +400,9 @@ extern "C" RwBool CreateBuildingUVAPipeline()
     return TRUE;
 }
 
-PS2MaterialCluster gBuildingDNUVAPositionCluster;
-PS2MaterialCluster gBuildingDNUVATexCoordCluster;
-PS2MaterialCluster gBuildingDNUVAColourCluster;
+extern PS2MaterialCluster gBuildingDNUVAPositionCluster;
+extern PS2MaterialCluster gBuildingDNUVATexCoordCluster;
+extern PS2MaterialCluster gBuildingDNUVAColourCluster;
 static const PS2DefaultMaterialPipelineDefinition buildingDNUVAMaterialDefinition = {  // 0x8A32E0: name invented
     rwID_PDSPLUGIN, 0x53F20093,
     {{&gBuildingDNUVAPositionCluster, 6}, {&gBuildingDNUVATexCoordCluster, 7}, {&gBuildingDNUVAColourCluster, 8},
@@ -399,10 +416,7 @@ static const PS2DefaultMaterialPipelineDefinition buildingDNUVAMaterialDefinitio
      (PS2MaterialPipelineCallBack)BuildingDNUVAPostMesh}
 };
 extern const RwUInt32 vu_005E89D0[];
-const RwUInt32 *gBuildingDNUVAVUPrograms[32] = {
-    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120,
-    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120
-};
+extern const RwUInt32 *gBuildingDNUVAVUPrograms[32];
 
 extern "C" RxPipeline *CreateBuildingDNUVAMaterialPipeline()
 {
@@ -427,30 +441,6 @@ extern "C" RwBool CreateBuildingDNUVAPipeline()
         return FALSE;
 
     return TRUE;
-}
-
-
-bool RegisterBuildingPipelines()
-{
-    if (!CCustomBuildingPipeline::CreatePipe())
-        return false;
-
-    if (!CCustomBuildingDNPipeline::CreatePipe())
-        return false;
-
-    if (!CreateBuildingEnvMapPipeline())
-        return false;
-
-    if (!CreateBuildingDNEnvMapPipeline())
-        return false;
-
-    if (!CreateBuildingUVAPipeline())
-        return false;
-
-    if (!CreateBuildingDNUVAPipeline())
-        return false;
-
-    return true;
 }
 
 // each material pipeline's VU program table and its number of slots, as the definitions above take them (main's

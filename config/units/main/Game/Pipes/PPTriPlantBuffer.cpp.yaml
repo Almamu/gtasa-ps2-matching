@@ -7,8 +7,11 @@ matched:
 - GetPPTriPlantPtr__17CPPTriPlantBufferFi
 - IncreaseBufferIndex__17CPPTriPlantBufferFii
 - SetCurrentScanCode__14CGrassRendererFUs
+- SetPlantAlphaDistances__Fff
+- SetPlantCameraPosition__FRC7CVector
 - SetPlantModelsTab__14CGrassRendererFUiPP8RpAtomic
 - SetPlantModelsTab__17CPPTriPlantBufferFUiPP8RpAtomic
+- SetPlantWindBending__Ff
 - __sinit_PPTriPlantBuffer.cpp
 constants:
   PPTriPlantBuffer: 0x00846B80

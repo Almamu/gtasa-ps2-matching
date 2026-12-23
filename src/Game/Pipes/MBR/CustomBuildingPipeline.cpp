@@ -10,6 +10,7 @@
 #include "CustomPipelinesCommon.h"
 #include "../../RwStuff/PipelinePlugin.h"
 #include "../../../RenderWare/plugin/matfx/effectPipes.h"
+#include "../../RwStuff/PS2MaterialPipeline.h"
 
 // (the PC's d3d9.h and RenderWare's D3D9 driver header are gone: Direct3D only)
 
@@ -17,7 +18,26 @@
 // and D3DDECL_END), the environment map's 4 x 4 matrix and its diagonal, the specular level's byte (255) and the
 // texture factor's full alpha (0xFF000000).
 
+// the materials' PDS pipeline (0x66C628) and the atomics' (names invented)
+RxPipeline *CCustomBuildingPipeline::MatPipeline;
 RxPipeline *CCustomBuildingPipeline::ObjPipeline;
+// the ambient colour the building bridge gives VU1 (0x668118), which CustomBuildingRenderer.cpp's
+// UpdateBuildingAmbientColours sets
+extern "C" RwRGBA gBuildingAmbientColour = { 255, 255, 255, 255 };
+
+extern const RwUInt32 vu_005D8120[];
+
+// the material pipeline's VU program table (32 slots, the first 16 the default program to begin with), in main's
+// .data: BuildingPipelines_overlay.cpp's material pipeline function sets the programs it draws with
+const RwUInt32 *gBuildingVUPrograms[32] = {
+    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120,
+    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120
+};
+
+// the material pipeline's clusters (BuildingPipelines_overlay.cpp sets them up)
+PS2MaterialCluster gBuildingPositionCluster;
+PS2MaterialCluster gBuildingTexCoordCluster;
+PS2MaterialCluster gBuildingColourCluster;
 
 // 0x5D7360 and 0x5D7370, filed under CustomBuildingDNPipeline.cpp's chunk: cl emits a function that calls one defined
 // further down after it, so CreatePipe, CustomPipeMaterialSetup and CustomPipeAtomicSetup come out last and these two
@@ -181,68 +201,6 @@ RwBool SetBuildingVertexADC(const RxPS2AllPipeData *pData, const RwInt8 *pADC,
     return ApplyPS2VertexADC(pData, pADC, pHeader, pVertex);
 }
 
-RwBool BuildingMeshInstanceTest(RxPS2AllPipeData *pData)
-{
-    return RpMeshPS2AllMeshInstanceTestCallBack(pData);
-}
-
-RwBool BuildingPostMesh(RxPS2AllPipeData *)
-{
-    return TRUE;
-}
-
-
-extern "C" RwRGBA gBuildingAmbientColour = { 255, 255, 255, 255 };
-
-// The building material pipeline's bridge callback (the fourth callback of the template at 0x008A2F70): VU1 gets the
-// ambient colour. Name invented
-RwBool BuildingBridgeCallBack(RxPS2AllPipeData *pData)
-{
-    BuildingBridgeTexture(pData);
-
-    // start the VIF uploads
-    {
-        RwUInt32 numInitialQW = 17;
-        RwUInt32 numExtraQW = 1;
-        _rwDMAOpenVIFPkt(0, numInitialQW + 2 + numExtraQW);
-        if (numInitialQW)
-        {
-            RwUInt128 ltmp;
-            RwUInt64 tmp = (1 << 28) | (RwUInt64)numInitialQW;
-            MAKE128(ltmp, 0L, tmp);
-            ADD_TO_PKT(ltmp);
-        }
-    }
-
-    // the ambient colour
-    {
-        RwUInt128 *pDma;
-        BuildingDmaPacket packet;
-
-        pDma = _rwDMAPktPtr;
-        // STCYCL 4/4 and an UNPACK V4-32 of the constants to VU1 memory
-        packet.word[0] = 0;
-        packet.word[1] = 0;
-        packet.word[2] = 0x01000404;
-        packet.word[3] = 0x6C0103CF;
-        *pDma++ = packet.qword;
-
-        packet.real[0] = gBuildingAmbientColour.red / 255.1f;
-        packet.real[1] = gBuildingAmbientColour.green / 255.1f;
-        packet.real[2] = gBuildingAmbientColour.blue / 255.1f;
-        packet.word[3] = 0;
-        *pDma++ = packet.qword;
-        _rwDMAPktPtr = pDma;
-    }
-
-    BuildingBridgeMaterial(pData);
-    BuildingBridgeCameraSwitch();
-    BuildingBridgeClipping(pData);
-    pData->vu1CodeIndex = 0;
-    BuildingBridgeCode(pData);
-    return BuildingBridgeEnd(pData);
-}
-
 // The building material pipeline's instance callback (the third callback of the template at 0x008A2F70): the mesh's
 // positions in fixed point, its texture coordinates in 4.12 and its prelit colours, kept under 230, with the ADC
 // flags. Name invented
@@ -316,3 +274,63 @@ RwBool BuildingInstanceCallBack(RxPS2AllPipeData *pData, void **clusterData, RwU
         SetBuildingVertexADC(pData, pADC, pGeometry->mesh, pPositions);
     return TRUE;
 }
+
+// The building material pipeline's bridge callback (the fourth callback of the template at 0x008A2F70): VU1 gets the
+// ambient colour. Name invented
+RwBool BuildingBridgeCallBack(RxPS2AllPipeData *pData)
+{
+    BuildingBridgeTexture(pData);
+
+    // start the VIF uploads
+    {
+        RwUInt32 numInitialQW = 17;
+        RwUInt32 numExtraQW = 1;
+        _rwDMAOpenVIFPkt(0, numInitialQW + 2 + numExtraQW);
+        if (numInitialQW)
+        {
+            RwUInt128 ltmp;
+            RwUInt64 tmp = (1 << 28) | (RwUInt64)numInitialQW;
+            MAKE128(ltmp, 0L, tmp);
+            ADD_TO_PKT(ltmp);
+        }
+    }
+
+    // the ambient colour
+    {
+        RwUInt128 *pDma;
+        BuildingDmaPacket packet;
+
+        pDma = _rwDMAPktPtr;
+        // STCYCL 4/4 and an UNPACK V4-32 of the constants to VU1 memory
+        packet.word[0] = 0;
+        packet.word[1] = 0;
+        packet.word[2] = 0x01000404;
+        packet.word[3] = 0x6C0103CF;
+        *pDma++ = packet.qword;
+
+        packet.real[0] = gBuildingAmbientColour.red / 255.1f;
+        packet.real[1] = gBuildingAmbientColour.green / 255.1f;
+        packet.real[2] = gBuildingAmbientColour.blue / 255.1f;
+        packet.word[3] = 0;
+        *pDma++ = packet.qword;
+        _rwDMAPktPtr = pDma;
+    }
+
+    BuildingBridgeMaterial(pData);
+    BuildingBridgeCameraSwitch();
+    BuildingBridgeClipping(pData);
+    pData->vu1CodeIndex = 0;
+    BuildingBridgeCode(pData);
+    return BuildingBridgeEnd(pData);
+}
+
+RwBool BuildingMeshInstanceTest(RxPS2AllPipeData *pData)
+{
+    return RpMeshPS2AllMeshInstanceTestCallBack(pData);
+}
+
+RwBool BuildingPostMesh(RxPS2AllPipeData *)
+{
+    return TRUE;
+}
+

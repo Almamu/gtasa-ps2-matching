@@ -13,17 +13,18 @@ matched:
 - CustomCarPipeMaterialSetup__14CCarFXRendererFP10RpMaterialPv
 - CustomPipeAtomicSetup__24CCustomCarEnvMapPipelineFP8RpAtomic
 - CustomPipeMaterialSetup__24CCustomCarEnvMapPipelineFP10RpMaterialPv
-- gCarEnvMapVU1CodeArray
-- gCarEnvMapPositionCluster
-- gCarEnvMapTexCoordCluster
-- gCarEnvMapNormalCluster
-- gCarEnvMapWeightCluster
 - Initialise__14CCarFXRendererFv
 - IsCCPCPipelineAttached__14CCarFXRendererFP8RpAtomic
 - MatPipeline__24CCustomCarEnvMapPipeline
+- ObjPipeline__24CCustomCarEnvMapPipeline
 - SetCarFxVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP11CarFxVertex
 - UploadCarFxBoneMatrices__FPC11RwMatrixTagiUi
+- gCarEnvMapNormalCluster
+- gCarEnvMapPositionCluster
+- gCarEnvMapTexCoordCluster
+- gCarEnvMapVU1CodeArray
 - gCarEnvMapVUPrograms
+- gCarEnvMapWeightCluster
 constants:
   CreatePipe__24CCustomCarEnvMapPipelineFv+0x38: 0x0066C7F0
   CreatePipe__24CCustomCarEnvMapPipelineFv+0x40: 0x006275A0

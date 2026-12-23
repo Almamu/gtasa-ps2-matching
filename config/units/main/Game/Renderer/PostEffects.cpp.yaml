@@ -1,6 +1,7 @@
 src: src/Game/Renderer/PostEffects.cpp
 flags: -O4,p -pragma 'cpp_extensions on'
 matched:
+- BuildGalleryDisplayPacket__FP19GallerySpritePacketi
 - CCTV__12CPostEffectsFv
 - ColourFilter__12CPostEffectsF6RwRGBA6RwRGBA
 - DarknessFilter__12CPostEffectsFi
@@ -21,6 +22,7 @@ matched:
 - InfraredVisionSetLightsForDefaultObjects__12CPostEffectsFv
 - InfraredVisionStoreAndSetLightsForHeatObjects__12CPostEffectsFP4CPed
 - InfraredVision__12CPostEffectsF6RwRGBA6RwRGBA
+- InitialiseDisplayBuffers
 - Initialise__12CPostEffectsFv
 - IsVisionFXActive__12CPostEffectsFv
 - NightVisionSetLights__12CPostEffectsFv
@@ -39,6 +41,8 @@ matched:
 - ScriptInfraredVisionSwitch__12CPostEffectsFb
 - ScriptNightVisionSwitch__12CPostEffectsFb
 - ScriptResetForEffects__12CPostEffectsFv
+- SelectDefaultVideoMode
+- SetDisplayOffset__Fii
 - SetFilterMainColour__12CPostEffectsFP8RwRaster6RwRGBA
 - SpeedFX__12CPostEffectsFf
 - UnderWaterRipple__12CPostEffectsF6RwRGBAffiff

@@ -1,19 +1,23 @@
 src: src/Game/Pipes/BuildingPipelines_overlay.cpp
 matched:
+- CreateBuildingDNEnvMapMaterialPipeline
+- CreateBuildingDNEnvMapPipeline
+- CreateBuildingDNMaterialPipeline
+- CreateBuildingDNUVAMaterialPipeline
+- CreateBuildingDNUVAPipeline
+- CreateBuildingEnvMapMaterialPipeline
+- CreateBuildingEnvMapPipeline
+- CreateBuildingMaterialPipeline
+- CreateBuildingUVAMaterialPipeline
+- CreateBuildingUVAPipeline
 - CreatePipe__23CCustomBuildingPipelineFv
 - CreatePipe__25CCustomBuildingDNPipelineFv
 - RegisterBuildingPipelines__Fv
-- CreateBuildingMaterialPipeline
-- CreateBuildingDNMaterialPipeline
-- CreateBuildingEnvMapMaterialPipeline
-- CreateBuildingEnvMapPipeline
-- CreateBuildingDNEnvMapMaterialPipeline
-- CreateBuildingDNEnvMapPipeline
-- CreateBuildingUVAMaterialPipeline
-- CreateBuildingUVAPipeline
-- CreateBuildingDNUVAMaterialPipeline
-- CreateBuildingDNUVAPipeline
 constants:
+  CreateBuildingDNEnvMapPipeline+0x40: 0x008A3210
+  CreateBuildingDNUVAPipeline+0x40: 0x008A3370
+  CreateBuildingEnvMapPipeline+0x40: 0x008A3160
+  CreateBuildingUVAPipeline+0x40: 0x008A32C0
   CreatePipe__23CCustomBuildingPipelineFv+0x40: 0x008A3000
   CreatePipe__25CCustomBuildingDNPipelineFv+0x40: 0x008A30B0
   buildingDNEnvMapMaterialDefinition: 0x008A3180
@@ -22,14 +26,10 @@ constants:
   buildingEnvMapMaterialDefinition: 0x008A30D0
   buildingMaterialDefinition: 0x008A2F70
   buildingUVAMaterialDefinition: 0x008A3230
-  CreateBuildingEnvMapPipeline+0x40: 0x008A3160
-  CreateBuildingDNEnvMapPipeline+0x40: 0x008A3210
-  CreateBuildingUVAPipeline+0x40: 0x008A32C0
-  CreateBuildingDNUVAPipeline+0x40: 0x008A3370
 shared:
+  CreateBuildingDNEnvMapPipeline+0x38: 0x0066CC70
+  CreateBuildingDNUVAPipeline+0x38: 0x0066CC78
+  CreateBuildingEnvMapPipeline+0x38: 0x0066CC6C
+  CreateBuildingUVAPipeline+0x38: 0x0066CC74
   CreatePipe__23CCustomBuildingPipelineFv+0x38: 0x0066CC64
   CreatePipe__25CCustomBuildingDNPipelineFv+0x38: 0x0066CC68
-  CreateBuildingEnvMapPipeline+0x38: 0x0066CC6C
-  CreateBuildingDNEnvMapPipeline+0x38: 0x0066CC70
-  CreateBuildingUVAPipeline+0x38: 0x0066CC74
-  CreateBuildingDNUVAPipeline+0x38: 0x0066CC78

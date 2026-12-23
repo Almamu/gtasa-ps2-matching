@@ -4,6 +4,11 @@ matched:
 - BuildingInstanceCallBack__FP16RxPS2AllPipeDataPPvUi
 - BuildingMeshInstanceTest__FP16RxPS2AllPipeData
 - BuildingPostMesh__FP16RxPS2AllPipeData
+- MatPipeline__23CCustomBuildingPipeline
 - ObjPipeline__23CCustomBuildingPipeline
 - SetBuildingVertexADC__FPC16RxPS2AllPipeDataPCScPC12RpMeshHeaderP14BuildingVertex
 - gBuildingAmbientColour
+- gBuildingColourCluster
+- gBuildingPositionCluster
+- gBuildingTexCoordCluster
+- gBuildingVUPrograms

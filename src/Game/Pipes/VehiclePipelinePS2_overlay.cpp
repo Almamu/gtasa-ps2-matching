@@ -57,45 +57,6 @@ RwBool VehicleEnvMapPostMesh(rwPS2AllPipeData *);
 
 typedef void (*PS2MaterialPipelineCallBack)();
 
-RxPipeline *CreateVehicleMaterialPipeline()
-{
-    gVehicleVUPrograms[0] = vu_005DA980;
-    gVehicleVUPrograms[1] = vu_005DA980;
-    gVehicleVUPrograms[2] = vu_005DA980;
-
-    memcpy(&gVehiclePositionCluster, &RxClPS2user1, sizeof(PS2MaterialCluster));
-    SetPS2MaterialClusterUnpack(gVehiclePositionCluster, VifUnpackCommand(VIF_UNPACK_V4_16), 1);
-
-    memcpy(&gVehicleTexCoordCluster, &RxClPS2user2, sizeof(PS2MaterialCluster));
-    SetPS2MaterialClusterUnpack(gVehicleTexCoordCluster, VifUnpackCommand(VIF_UNPACK_V2_16), 1);
-
-    memcpy(&gVehicleColourCluster, &RxClPS2user3, sizeof(PS2MaterialCluster));
-    SetPS2MaterialClusterUnpack(gVehicleColourCluster, VifUnpackCommand(VIF_UNPACK_V4_8, VIF_UNPACK_UNSIGNED), 16);
-
-    memcpy(&gVehicleNormalCluster, &RxClPS2user4, sizeof(PS2MaterialCluster));
-    SetPS2MaterialClusterUnpack(gVehicleNormalCluster, VifUnpackCommand(VIF_UNPACK_V4_8), 1);
-
-    // (0x8A2EC0)
-    static const PS2DefaultMaterialPipelineDefinition definition = {
-        rwID_PDSPLUGIN, VEHICLE_MATERIAL_PIPELINE_ID,
-        {{&gVehiclePositionCluster, 6}, {&gVehicleTexCoordCluster, 7}, {&gVehicleColourCluster, 8},
-         {&gVehicleNormalCluster, 9}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 0}, {NULL, 0}},
-        {4, 4, 0x45, 0x17, 0x114},
-        gVehicleVU1CodeArray,
-        {(PS2MaterialPipelineCallBack)VehicleMeshInstanceTest, (PS2MaterialPipelineCallBack)RpMeshPS2AllResEntryAllocCallBack,
-         (PS2MaterialPipelineCallBack)VehicleMeshInstance, (PS2MaterialPipelineCallBack)CVehiclePipelinePS2::BridgeCallBack,
-         (PS2MaterialPipelineCallBack)VehiclePostMesh}
-    };
-    PS2PipelineRegistration registration;
-    registration.pDefinition = &definition;
-    registration.materialPipelineId = 0;
-    registration.pipelineId = VEHICLE_MATERIAL_PIPELINE_ID;
-    registration.definitionType = PS2_MATERIAL_PIPELINE_DEFINITION;
-    registration.pPipeline = NULL;
-    RegisterPS2Pipeline(&registration);
-    return GetPS2Pipeline(VEHICLE_MATERIAL_PIPELINE_ID);
-}
-
 extern "C" RwBool RxPS2AllDefaultAtomicSetup(rwPS2AllPipeData *pData,
     RwMatrix **ppViewMatrix);  // 0x00392368, name invented
 static inline RxPipeline *CreateVehicleAtomicPipeline(RxPipeline *pMaterialPipeline)
@@ -114,19 +75,6 @@ static inline RxPipeline *CreateVehicleAtomicPipeline(RxPipeline *pMaterialPipel
     registration.pPipeline = NULL;
     RegisterPS2Pipeline(&registration);
     return GetPS2Pipeline(VEHICLE_PDS_PIPELINE_ID);
-}
-
-RwBool CVehiclePipelinePS2::CreatePipe()
-{
-    MatPipeline = CreateVehicleMaterialPipeline();
-    if (MatPipeline == NULL)
-        return FALSE;
-
-    ObjPipeline = CreateVehicleAtomicPipeline(MatPipeline);
-    if (ObjPipeline == NULL)
-        return FALSE;
-
-    return TRUE;
 }
 
 static const RwUInt32 VEHICLE_ENV_MAP_MATERIAL_ID = 0x53F20087;
@@ -270,5 +218,57 @@ RwBool CreateVehicleEnvMapPipeline()
         new CustomEnvMapPipeAtomicDataPool(512, "CustomEnvMapPipeAtmDataPool");
     CCustomCarEnvMapPipeline::m_gSpecMapPipeMatDataPool =
         new CustomSpecMapPipeMaterialDataPool(512, "CustomSpecMapPipeMaterialDataPool");
+    return TRUE;
+}
+
+RxPipeline *CreateVehicleMaterialPipeline()
+{
+    gVehicleVUPrograms[0] = vu_005DA980;
+    gVehicleVUPrograms[1] = vu_005DA980;
+    gVehicleVUPrograms[2] = vu_005DA980;
+
+    memcpy(&gVehiclePositionCluster, &RxClPS2user1, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(gVehiclePositionCluster, VifUnpackCommand(VIF_UNPACK_V4_16), 1);
+
+    memcpy(&gVehicleTexCoordCluster, &RxClPS2user2, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(gVehicleTexCoordCluster, VifUnpackCommand(VIF_UNPACK_V2_16), 1);
+
+    memcpy(&gVehicleColourCluster, &RxClPS2user3, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(gVehicleColourCluster, VifUnpackCommand(VIF_UNPACK_V4_8, VIF_UNPACK_UNSIGNED), 16);
+
+    memcpy(&gVehicleNormalCluster, &RxClPS2user4, sizeof(PS2MaterialCluster));
+    SetPS2MaterialClusterUnpack(gVehicleNormalCluster, VifUnpackCommand(VIF_UNPACK_V4_8), 1);
+
+    // (0x8A2EC0)
+    static const PS2DefaultMaterialPipelineDefinition definition = {
+        rwID_PDSPLUGIN, VEHICLE_MATERIAL_PIPELINE_ID,
+        {{&gVehiclePositionCluster, 6}, {&gVehicleTexCoordCluster, 7}, {&gVehicleColourCluster, 8},
+         {&gVehicleNormalCluster, 9}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 10}, {NULL, 0}, {NULL, 0}},
+        {4, 4, 0x45, 0x17, 0x114},
+        gVehicleVU1CodeArray,
+        {(PS2MaterialPipelineCallBack)VehicleMeshInstanceTest, (PS2MaterialPipelineCallBack)RpMeshPS2AllResEntryAllocCallBack,
+         (PS2MaterialPipelineCallBack)VehicleMeshInstance, (PS2MaterialPipelineCallBack)CVehiclePipelinePS2::BridgeCallBack,
+         (PS2MaterialPipelineCallBack)VehiclePostMesh}
+    };
+    PS2PipelineRegistration registration;
+    registration.pDefinition = &definition;
+    registration.materialPipelineId = 0;
+    registration.pipelineId = VEHICLE_MATERIAL_PIPELINE_ID;
+    registration.definitionType = PS2_MATERIAL_PIPELINE_DEFINITION;
+    registration.pPipeline = NULL;
+    RegisterPS2Pipeline(&registration);
+    return GetPS2Pipeline(VEHICLE_MATERIAL_PIPELINE_ID);
+}
+
+RwBool CVehiclePipelinePS2::CreatePipe()
+{
+    MatPipeline = CreateVehicleMaterialPipeline();
+    if (MatPipeline == NULL)
+        return FALSE;
+
+    ObjPipeline = CreateVehicleAtomicPipeline(MatPipeline);
+    if (ObjPipeline == NULL)
+        return FALSE;
+
     return TRUE;
 }

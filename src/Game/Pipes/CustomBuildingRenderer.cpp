@@ -22,9 +22,6 @@ RwBool BuildingAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix)
 // The PS2's building pipeline's atomic and material setup are this unit's (0x4BFC20, 0x4BFCD0), as the car
 // pipeline's are CarFXRenderer.cpp's
 
-// the materials' PDS pipeline (0x66C628). Name invented
-RxPipeline *CCustomBuildingPipeline::MatPipeline;
-
 #pragma pop
 
 // a tristripped geometry gets its ADC flags first
@@ -95,6 +92,13 @@ RwBool CCustomBuildingRenderer::PluginAttach()
     return TRUE;
 }
 
+void UpdateBuildingAmbientColours();
+void CCustomBuildingRenderer::Update()
+{
+    UpdateDayNightBalanceParam();
+    UpdateBuildingAmbientColours();
+}
+
 // Real names unknown (invented): the PS2's material callbacks AtomicSetup uses. The first material with an effect
 // gives its effects (4bfd50); each material's pipeline is set up by its effects for the day and night pipeline or
 // not (4bfdb0), its env map's by whether the geometry has normals
@@ -119,18 +123,7 @@ void SetBuildingEnvMapTexture(RpMaterial *pMaterial, RwTexture *pTexture);
 RwTexture *GetBuildingEnvMapTexture(RpMaterial *pMaterial);
 extern RxPipeline *gBuildingEnvMapMatPipeline;
 
-// The environment-map material pipeline is used when the geometry supplies normals.
-RpMaterial *BuildingEnvMapMaterialSetPipeline(RpMaterial *pMaterial)
-{
-    if (pMaterial && gBuildingEnvMapMatPipeline)
-    {
-        pMaterial->pipeline = gBuildingEnvMapMatPipeline;
-        return pMaterial;
-    }
-
-    return NULL;
-}
-
+RpMaterial *BuildingEnvMapMaterialSetPipeline(RpMaterial *pMaterial);
 RpMaterial *CustomBuildingMaterialSetupCB(RpMaterial *pMaterial, void *pData)
 {
     uint8 useDayNightPipeline = (uint8)(uintptr_t)pData;
@@ -258,12 +251,6 @@ RwRGBA *CCustomBuildingRenderer::CreateExtraVertColourPtr(RpGeometry *pGeometry)
 
 void UpdateBuildingAmbientColours();
 
-void CCustomBuildingRenderer::Update()
-{
-    UpdateDayNightBalanceParam();
-    UpdateBuildingAmbientColours();
-}
-
 void CCustomBuildingRenderer::UpdateDayNightBalanceParam()
 {
     float fBDN = 0.0f;
@@ -320,4 +307,16 @@ void UpdateBuildingAmbientColours()
     gBuildingDNAmbientColour.green = green;
     gBuildingAmbientColour.blue = blue;
     gBuildingDNAmbientColour.blue = blue;
+}
+
+// The environment-map material pipeline is used when the geometry supplies normals.
+RpMaterial *BuildingEnvMapMaterialSetPipeline(RpMaterial *pMaterial)
+{
+    if (pMaterial && gBuildingEnvMapMatPipeline)
+    {
+        pMaterial->pipeline = gBuildingEnvMapMatPipeline;
+        return pMaterial;
+    }
+
+    return NULL;
 }

@@ -22,6 +22,7 @@
       } while (stat & mask); \
 }
 #include "../../RwStuff/PS2GSState.h"
+#include "../../RwStuff/PS2MaterialPipeline.h"
 
 // RenderWare's PS2 all-in-one material pipeline data (RxPS2AllPipeData), as the bridge callbacks read it
 struct RxPS2AllMatPvtData
@@ -64,6 +65,27 @@ RxPipeline *gBuildingDNUVAMatPipeline;
 RxPipeline *gBuildingDNUVAObjPipeline;
 RxPipeline *gBuildingUVAMatPipeline;
 RxPipeline *gBuildingUVAObjPipeline;
+
+extern const RwUInt32 vu_005D8120[];
+
+// the material pipelines' VU program tables (32 slots, the first 16 the default program to begin with), in main's
+// .data: BuildingPipelines_overlay.cpp's material pipeline functions set the programs they draw with
+const RwUInt32 *gBuildingDNUVAVUPrograms[32] = {
+    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120,
+    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120
+};
+const RwUInt32 *gBuildingUVAVUPrograms[32] = {
+    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120,
+    vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120, vu_005D8120
+};
+
+// the material pipelines' clusters (BuildingPipelines_overlay.cpp sets them up)
+PS2MaterialCluster gBuildingDNUVAPositionCluster;
+PS2MaterialCluster gBuildingDNUVATexCoordCluster;
+PS2MaterialCluster gBuildingDNUVAColourCluster;
+PS2MaterialCluster gBuildingUVAPositionCluster;
+PS2MaterialCluster gBuildingUVATexCoordCluster;
+PS2MaterialCluster gBuildingUVAColourCluster;
 
 // what follows a mesh's RwResEntry: the counts of the DMA chains that reference its instance data
 struct PS2AllResEntryHeader

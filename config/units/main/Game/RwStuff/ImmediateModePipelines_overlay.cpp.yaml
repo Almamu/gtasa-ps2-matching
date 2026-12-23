@@ -1,8 +1,0 @@
-src: src/Game/RwStuff/ImmediateModePipelines_overlay.cpp
-matched:
-- gImmediateMode3DRgbaCluster
-- gImmediateMode3DUser1Cluster
-- gImmediateMode3DUser2Cluster
-- gImmediateMode3DUser3Cluster
-- gImmediateMode3DVU1Programs
-- gImmediateMode3DXyzwCluster

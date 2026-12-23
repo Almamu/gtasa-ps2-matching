@@ -1,0 +1,6 @@
+src: src/Game/Pipes/PS2PipelineState.cpp
+matched:
+- DebugPipelineMeshInstance
+- RestoreEnvMapGSState__Fv
+- SetSkinnedAtomicClipMode__FP8RpAtomicPi
+- SetVehiclePipelineTextureState__FP9RwTexture

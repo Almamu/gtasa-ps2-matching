@@ -6,7 +6,6 @@ extern "C" RxPipeline *CreateSprite2dMaterialPipeline();
 RwBool PS2Sprite2dAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
 extern "C" RxPipeline *CreateSprite2dAtomicPipeline(RxPipeline *pMaterialPipeline);
-DEFINE_PS2_ATOMIC_NODE_PIPELINE(CreateSprite2dAtomicPipeline, PS2Sprite2dAtomicSetup)
 
 extern RxPipeline *gPS2Sprite2dMaterialPipeline;
 extern RxPipeline *gPS2Sprite2dAtomicPipeline;
@@ -15,7 +14,6 @@ extern "C" RxPipeline *CreateSpriteMaterialPipeline();
 RwBool PS2SpriteAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
 extern "C" RxPipeline *CreateSpriteAtomicPipeline(RxPipeline *pMaterialPipeline);
-DEFINE_PS2_ATOMIC_NODE_PIPELINE(CreateSpriteAtomicPipeline, PS2SpriteAtomicSetup)
 
 extern RxPipeline *gPS2SpriteMaterialPipeline;
 extern RxPipeline *gPS2SpriteAtomicPipeline;
@@ -24,7 +22,6 @@ extern "C" RxPipeline *CreateSpriteQuadsMaterialPipeline();
 RwBool PS2SpriteQuadsAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
 extern "C" RxPipeline *CreateSpriteQuadsAtomicPipeline(RxPipeline *pMaterialPipeline);
-DEFINE_PS2_ATOMIC_NODE_PIPELINE(CreateSpriteQuadsAtomicPipeline, PS2SpriteQuadsAtomicSetup)
 
 extern RxPipeline *gPS2SpriteQuadsMaterialPipeline;
 extern RxPipeline *gPS2SpriteQuadsAtomicPipeline;
@@ -33,7 +30,6 @@ extern "C" RxPipeline *CreateSpriteCornersMaterialPipeline();
 RwBool PS2SpriteCornersAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
 extern "C" RxPipeline *CreateSpriteCornersAtomicPipeline(RxPipeline *pMaterialPipeline);
-DEFINE_PS2_ATOMIC_NODE_PIPELINE(CreateSpriteCornersAtomicPipeline, PS2SpriteCornersAtomicSetup)
 
 extern RxPipeline *gPS2SpriteCornersMaterialPipeline;
 extern RxPipeline *gPS2SpriteCornersAtomicPipeline;
@@ -42,7 +38,6 @@ extern "C" RxPipeline *CreateSpriteQuadsAlternateMaterialPipeline();
 RwBool PS2SpriteQuadsAlternateAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
 extern "C" RxPipeline *CreateSpriteQuadsAlternateAtomicPipeline(RxPipeline *pMaterialPipeline);
-DEFINE_PS2_ATOMIC_NODE_PIPELINE(CreateSpriteQuadsAlternateAtomicPipeline, PS2SpriteQuadsAlternateAtomicSetup)
 
 extern RxPipeline *gPS2SpriteQuadsAlternateMaterialPipeline;
 extern RxPipeline *gPS2SpriteQuadsAlternateAtomicPipeline;
@@ -51,7 +46,6 @@ extern "C" RxPipeline *CreateTexturedTrianglesMaterialPipeline();
 RwBool PS2TexturedTrianglesAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
 extern "C" RxPipeline *CreateTexturedTrianglesAtomicPipeline(RxPipeline *pMaterialPipeline);
-DEFINE_PS2_ATOMIC_NODE_PIPELINE(CreateTexturedTrianglesAtomicPipeline, PS2TexturedTrianglesAtomicSetup)
 
 extern RxPipeline *gPS2TexturedTrianglesMaterialPipeline;
 extern RxPipeline *gPS2TexturedTrianglesAtomicPipeline;
@@ -60,8 +54,6 @@ extern "C" RxPipeline *CreateTexturedTrianglesAlternateMaterialPipeline();
 RwBool PS2TexturedTrianglesAlternateAtomicSetup(rwPS2AllPipeData *pData, RwMatrix **ppViewMatrix);
 
 extern "C" RxPipeline *CreateTexturedTrianglesAlternateAtomicPipeline(RxPipeline *pMaterialPipeline);
-DEFINE_PS2_ATOMIC_NODE_PIPELINE(CreateTexturedTrianglesAlternateAtomicPipeline,
-    PS2TexturedTrianglesAlternateAtomicSetup)
 
 extern RxPipeline *gPS2TexturedTrianglesAlternateMaterialPipeline;
 extern RxPipeline *gPS2TexturedTrianglesAlternateAtomicPipeline;
@@ -81,42 +73,6 @@ static inline RwBool CreateAtomicMaterialPair(RxPipeline *&pMaterialPipeline, Rx
         return FALSE;
 
     return TRUE;
-}
-
-bool InitialiseAtomicMaterialPipelines()
-{
-    if (!CreateAtomicMaterialPair(gPS2Sprite2dMaterialPipeline, gPS2Sprite2dAtomicPipeline,
-        CreateSprite2dMaterialPipeline, CreateSprite2dAtomicPipeline))
-        return false;
-
-    if (!CreateAtomicMaterialPair(gPS2SpriteMaterialPipeline, gPS2SpriteAtomicPipeline,
-        CreateSpriteMaterialPipeline, CreateSpriteAtomicPipeline))
-        return false;
-
-    if (!CreateAtomicMaterialPair(gPS2SpriteQuadsMaterialPipeline, gPS2SpriteQuadsAtomicPipeline,
-        CreateSpriteQuadsMaterialPipeline, CreateSpriteQuadsAtomicPipeline))
-        return false;
-
-    if (!CreateAtomicMaterialPair(gPS2SpriteCornersMaterialPipeline, gPS2SpriteCornersAtomicPipeline,
-        CreateSpriteCornersMaterialPipeline, CreateSpriteCornersAtomicPipeline))
-        return false;
-
-    if (!CreateAtomicMaterialPair(gPS2SpriteQuadsAlternateMaterialPipeline, gPS2SpriteQuadsAlternateAtomicPipeline,
-        CreateSpriteQuadsAlternateMaterialPipeline, CreateSpriteQuadsAlternateAtomicPipeline))
-        return false;
-
-    if (!CreateAtomicMaterialPair(gPS2TexturedTrianglesMaterialPipeline, gPS2TexturedTrianglesAtomicPipeline,
-        CreateTexturedTrianglesMaterialPipeline, CreateTexturedTrianglesAtomicPipeline))
-        return false;
-
-    if (!CreateAtomicMaterialPair(gPS2TexturedTrianglesAlternateMaterialPipeline,
-        gPS2TexturedTrianglesAlternateAtomicPipeline,
-        CreateTexturedTrianglesAlternateMaterialPipeline, CreateTexturedTrianglesAlternateAtomicPipeline))
-        return false;
-
-    gPS2SpriteNearScreenZ = 0;
-    gPS2SpriteFarScreenZ = 0;
-    return true;
 }
 
 struct PS2SpriteMeshData;
@@ -144,33 +100,33 @@ extern const PS2MaterialCluster RxClPS2xyz;
 extern const PS2MaterialCluster RxClPS2rgba;
 extern const PS2MaterialCluster RxClPS2xyzw;
 
-PS2MaterialCluster gSprite2dXyzCluster;
-PS2MaterialCluster gSprite2dRgbaCluster;
-PS2MaterialCluster gSprite2dUser1Cluster;
-PS2MaterialCluster gSprite2dUser2Cluster;
-PS2MaterialCluster gSpriteXyzCluster;
-PS2MaterialCluster gSpriteRgbaCluster;
-PS2MaterialCluster gSpriteUser1Cluster;
-PS2MaterialCluster gSpriteUser2Cluster;
-PS2MaterialCluster gSpriteQuadsXyzCluster;
-PS2MaterialCluster gSpriteQuadsRgbaCluster;
-PS2MaterialCluster gSpriteQuadsUser1Cluster;
-PS2MaterialCluster gSpriteQuadsUser2Cluster;
-PS2MaterialCluster gSpriteQuadsUser3Cluster;
-PS2MaterialCluster gSpriteCornersXyzCluster;
-PS2MaterialCluster gSpriteCornersXyzwCluster;
-PS2MaterialCluster gSpriteCornersRgbaCluster;
-PS2MaterialCluster gSpriteCornersUser1Cluster;
-PS2MaterialCluster gSpriteCornersUser2Cluster;
-PS2MaterialCluster gSpriteCornersUser3Cluster;
-PS2MaterialCluster gSpriteCornersUser4Cluster;
-PS2MaterialCluster gSpriteQuadsAlternateXyzCluster;
-PS2MaterialCluster gSpriteQuadsAlternateXyzwCluster;
-PS2MaterialCluster gSpriteQuadsAlternateRgbaCluster;
-PS2MaterialCluster gSpriteQuadsAlternateUser1Cluster;
-PS2MaterialCluster gSpriteQuadsAlternateUser2Cluster;
-PS2MaterialCluster gSpriteQuadsAlternateUser3Cluster;
-PS2MaterialCluster gSpriteQuadsAlternateUser4Cluster;
+extern PS2MaterialCluster gSprite2dXyzCluster;
+extern PS2MaterialCluster gSprite2dRgbaCluster;
+extern PS2MaterialCluster gSprite2dUser1Cluster;
+extern PS2MaterialCluster gSprite2dUser2Cluster;
+extern PS2MaterialCluster gSpriteXyzCluster;
+extern PS2MaterialCluster gSpriteRgbaCluster;
+extern PS2MaterialCluster gSpriteUser1Cluster;
+extern PS2MaterialCluster gSpriteUser2Cluster;
+extern PS2MaterialCluster gSpriteQuadsXyzCluster;
+extern PS2MaterialCluster gSpriteQuadsRgbaCluster;
+extern PS2MaterialCluster gSpriteQuadsUser1Cluster;
+extern PS2MaterialCluster gSpriteQuadsUser2Cluster;
+extern PS2MaterialCluster gSpriteQuadsUser3Cluster;
+extern PS2MaterialCluster gSpriteCornersXyzCluster;
+extern PS2MaterialCluster gSpriteCornersXyzwCluster;
+extern PS2MaterialCluster gSpriteCornersRgbaCluster;
+extern PS2MaterialCluster gSpriteCornersUser1Cluster;
+extern PS2MaterialCluster gSpriteCornersUser2Cluster;
+extern PS2MaterialCluster gSpriteCornersUser3Cluster;
+extern PS2MaterialCluster gSpriteCornersUser4Cluster;
+extern PS2MaterialCluster gSpriteQuadsAlternateXyzCluster;
+extern PS2MaterialCluster gSpriteQuadsAlternateXyzwCluster;
+extern PS2MaterialCluster gSpriteQuadsAlternateRgbaCluster;
+extern PS2MaterialCluster gSpriteQuadsAlternateUser1Cluster;
+extern PS2MaterialCluster gSpriteQuadsAlternateUser2Cluster;
+extern PS2MaterialCluster gSpriteQuadsAlternateUser3Cluster;
+extern PS2MaterialCluster gSpriteQuadsAlternateUser4Cluster;
 
 extern const RwUInt32 vu_005CB3C0[];
 extern const RwUInt32 vu_005CB970[];
@@ -184,26 +140,11 @@ extern const RwUInt32 vu_005CB390[];
 
 // the material pipelines' VU program tables (32 slots, the first 16 the default program to begin with), in main's
 // .data: each pipeline's function below sets the programs it draws with
-const RwUInt32 *gSprite2dVU1Programs[32] = {
-    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390,
-    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390
-};
-const RwUInt32 *gSpriteVU1Programs[32] = {
-    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390,
-    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390
-};
-const RwUInt32 *gSpriteQuadsVU1Programs[32] = {
-    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390,
-    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390
-};
-const RwUInt32 *gSpriteCornersVU1Programs[32] = {
-    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390,
-    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390
-};
-const RwUInt32 *gSpriteQuadsAlternateVU1Programs[32] = {
-    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390,
-    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390
-};
+extern const RwUInt32 *gSprite2dVU1Programs[32];
+extern const RwUInt32 *gSpriteVU1Programs[32];
+extern const RwUInt32 *gSpriteQuadsVU1Programs[32];
+extern const RwUInt32 *gSpriteCornersVU1Programs[32];
+extern const RwUInt32 *gSpriteQuadsAlternateVU1Programs[32];
 
 static const RwUInt32 VIF_UNPACK_V3_32 = 8;
 static const RwUInt32 VIF_UNPACK_V4_32 = 12;
@@ -260,6 +201,8 @@ extern "C" RxPipeline *CreateSprite2dMaterialPipeline()
     return pPipeline;
 }
 
+DEFINE_PS2_ATOMIC_NODE_PIPELINE(CreateSprite2dAtomicPipeline, PS2Sprite2dAtomicSetup)
+
 // Sprite material pipeline.
 extern "C" RxPipeline *CreateSpriteMaterialPipeline()
 {
@@ -303,6 +246,8 @@ extern "C" RxPipeline *CreateSpriteMaterialPipeline()
     }
     return pPipeline;
 }
+
+DEFINE_PS2_ATOMIC_NODE_PIPELINE(CreateSpriteAtomicPipeline, PS2SpriteAtomicSetup)
 
 extern "C" RxPipeline *CreateSpriteQuadsMaterialPipeline()
 {
@@ -350,6 +295,8 @@ extern "C" RxPipeline *CreateSpriteQuadsMaterialPipeline()
     }
     return pPipeline;
 }
+
+DEFINE_PS2_ATOMIC_NODE_PIPELINE(CreateSpriteQuadsAtomicPipeline, PS2SpriteQuadsAtomicSetup)
 
 // Sprite material pipeline that instances each corner separately.
 extern "C" RxPipeline *CreateSpriteCornersMaterialPipeline()
@@ -405,6 +352,8 @@ extern "C" RxPipeline *CreateSpriteCornersMaterialPipeline()
     return pPipeline;
 }
 
+DEFINE_PS2_ATOMIC_NODE_PIPELINE(CreateSpriteCornersAtomicPipeline, PS2SpriteCornersAtomicSetup)
+
 extern "C" RxPipeline *CreateSpriteQuadsAlternateMaterialPipeline()
 {
     RxNodeDefinition *pDefinition;
@@ -456,6 +405,8 @@ extern "C" RxPipeline *CreateSpriteQuadsAlternateMaterialPipeline()
     }
     return pPipeline;
 }
+
+DEFINE_PS2_ATOMIC_NODE_PIPELINE(CreateSpriteQuadsAlternateAtomicPipeline, PS2SpriteQuadsAlternateAtomicSetup)
 extern const PS2MaterialCluster RxClPS2uv;
 extern const PS2MaterialCluster RxClPS2uv2;
 extern const PS2MaterialCluster RxClPS2normal;
@@ -464,14 +415,8 @@ extern const RwUInt32 vu_005D4C00[];
 extern const RwUInt32 vu_005D5290[];
 extern const RwUInt32 vu_005EDDD0[];
 
-const RwUInt32 *gTexturedTrianglesVU1Programs[32] = {
-    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390,
-    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390
-};
-const RwUInt32 *gTexturedTrianglesAlternateVU1Programs[32] = {
-    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390,
-    vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390, vu_005CB390
-};
+extern const RwUInt32 *gTexturedTrianglesVU1Programs[32];
+extern const RwUInt32 *gTexturedTrianglesAlternateVU1Programs[32];
 
 RwBool PS2TexturedTrianglesInstance(PS2SpriteMeshData *, void **);
 RwBool PS2TexturedTrianglesAlternateInstance(PS2SpriteMeshData *, void **);
@@ -487,13 +432,13 @@ static inline void SetMaterialAuxiliaryClusterFlags(PS2MaterialCluster &cluster)
     cluster.vifCommand |= 8;
 }
 
-PS2MaterialCluster gTexturedTrianglesXyzCluster;
-PS2MaterialCluster gTexturedTrianglesXyzwCluster;
-PS2MaterialCluster gTexturedTrianglesUv2Cluster;
-PS2MaterialCluster gTexturedTrianglesRgbaCluster;
-PS2MaterialCluster gTexturedTrianglesUser1Cluster;
-PS2MaterialCluster gTexturedTrianglesUser2Cluster;
-PS2MaterialCluster gTexturedTrianglesUser3Cluster;
+extern PS2MaterialCluster gTexturedTrianglesXyzCluster;
+extern PS2MaterialCluster gTexturedTrianglesXyzwCluster;
+extern PS2MaterialCluster gTexturedTrianglesUv2Cluster;
+extern PS2MaterialCluster gTexturedTrianglesRgbaCluster;
+extern PS2MaterialCluster gTexturedTrianglesUser1Cluster;
+extern PS2MaterialCluster gTexturedTrianglesUser2Cluster;
+extern PS2MaterialCluster gTexturedTrianglesUser3Cluster;
 
 // Textured triangle material pipeline.
 extern "C" RxPipeline *CreateTexturedTrianglesMaterialPipeline()
@@ -551,15 +496,17 @@ extern "C" RxPipeline *CreateTexturedTrianglesMaterialPipeline()
     return pPipeline;
 }
 
-PS2MaterialCluster gTexturedTrianglesAlternateXyzCluster;
-PS2MaterialCluster gTexturedTrianglesAlternateXyzwCluster;
-PS2MaterialCluster gTexturedTrianglesAlternateUv2Cluster;
-PS2MaterialCluster gTexturedTrianglesAlternateRgbaCluster;
-PS2MaterialCluster gTexturedTrianglesAlternateUser1Cluster;
-PS2MaterialCluster gTexturedTrianglesAlternateUser2Cluster;
-PS2MaterialCluster gTexturedTrianglesAlternateUser3Cluster;
-PS2MaterialCluster gTexturedTrianglesAlternateUvCluster;
-PS2MaterialCluster gTexturedTrianglesAlternateNormalCluster;
+DEFINE_PS2_ATOMIC_NODE_PIPELINE(CreateTexturedTrianglesAtomicPipeline, PS2TexturedTrianglesAtomicSetup)
+
+extern PS2MaterialCluster gTexturedTrianglesAlternateXyzCluster;
+extern PS2MaterialCluster gTexturedTrianglesAlternateXyzwCluster;
+extern PS2MaterialCluster gTexturedTrianglesAlternateUv2Cluster;
+extern PS2MaterialCluster gTexturedTrianglesAlternateRgbaCluster;
+extern PS2MaterialCluster gTexturedTrianglesAlternateUser1Cluster;
+extern PS2MaterialCluster gTexturedTrianglesAlternateUser2Cluster;
+extern PS2MaterialCluster gTexturedTrianglesAlternateUser3Cluster;
+extern PS2MaterialCluster gTexturedTrianglesAlternateUvCluster;
+extern PS2MaterialCluster gTexturedTrianglesAlternateNormalCluster;
 
 // Alternate textured triangle material pipeline.
 extern "C" RxPipeline *CreateTexturedTrianglesAlternateMaterialPipeline()
@@ -620,4 +567,43 @@ extern "C" RxPipeline *CreateTexturedTrianglesAlternateMaterialPipeline()
         RxPipelineNodePS2AllMatSetCallBack(pNode, 4, reinterpret_cast<void *>(PS2TexturedTrianglesAlternateBridgeCallBack));
     }
     return pPipeline;
+}
+
+DEFINE_PS2_ATOMIC_NODE_PIPELINE(CreateTexturedTrianglesAlternateAtomicPipeline,
+    PS2TexturedTrianglesAlternateAtomicSetup)
+
+bool InitialiseAtomicMaterialPipelines()
+{
+    if (!CreateAtomicMaterialPair(gPS2Sprite2dMaterialPipeline, gPS2Sprite2dAtomicPipeline,
+        CreateSprite2dMaterialPipeline, CreateSprite2dAtomicPipeline))
+        return false;
+
+    if (!CreateAtomicMaterialPair(gPS2SpriteMaterialPipeline, gPS2SpriteAtomicPipeline,
+        CreateSpriteMaterialPipeline, CreateSpriteAtomicPipeline))
+        return false;
+
+    if (!CreateAtomicMaterialPair(gPS2SpriteQuadsMaterialPipeline, gPS2SpriteQuadsAtomicPipeline,
+        CreateSpriteQuadsMaterialPipeline, CreateSpriteQuadsAtomicPipeline))
+        return false;
+
+    if (!CreateAtomicMaterialPair(gPS2SpriteCornersMaterialPipeline, gPS2SpriteCornersAtomicPipeline,
+        CreateSpriteCornersMaterialPipeline, CreateSpriteCornersAtomicPipeline))
+        return false;
+
+    if (!CreateAtomicMaterialPair(gPS2SpriteQuadsAlternateMaterialPipeline, gPS2SpriteQuadsAlternateAtomicPipeline,
+        CreateSpriteQuadsAlternateMaterialPipeline, CreateSpriteQuadsAlternateAtomicPipeline))
+        return false;
+
+    if (!CreateAtomicMaterialPair(gPS2TexturedTrianglesMaterialPipeline, gPS2TexturedTrianglesAtomicPipeline,
+        CreateTexturedTrianglesMaterialPipeline, CreateTexturedTrianglesAtomicPipeline))
+        return false;
+
+    if (!CreateAtomicMaterialPair(gPS2TexturedTrianglesAlternateMaterialPipeline,
+        gPS2TexturedTrianglesAlternateAtomicPipeline,
+        CreateTexturedTrianglesAlternateMaterialPipeline, CreateTexturedTrianglesAlternateAtomicPipeline))
+        return false;
+
+    gPS2SpriteNearScreenZ = 0;
+    gPS2SpriteFarScreenZ = 0;
+    return true;
 }

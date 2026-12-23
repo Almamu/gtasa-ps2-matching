@@ -20,11 +20,11 @@ RwBool PS2WaterBridgeCallBack(RxPS2AllPipeData *pData);  // 0x003C5F20, name inv
 
 extern const PS2MaterialCluster RxClPS2xyzw;
 extern const PS2MaterialCluster RxClPS2rgba;
-PS2MaterialCluster gImmediateMode3DXyzwCluster;
-PS2MaterialCluster gImmediateMode3DRgbaCluster;
-PS2MaterialCluster gImmediateMode3DUser1Cluster;
-PS2MaterialCluster gImmediateMode3DUser2Cluster;
-PS2MaterialCluster gImmediateMode3DUser3Cluster;
+extern PS2MaterialCluster gImmediateMode3DXyzwCluster;
+extern PS2MaterialCluster gImmediateMode3DRgbaCluster;
+extern PS2MaterialCluster gImmediateMode3DUser1Cluster;
+extern PS2MaterialCluster gImmediateMode3DUser2Cluster;
+extern PS2MaterialCluster gImmediateMode3DUser3Cluster;
 
 extern const RwUInt32 vu_005CBD90[];
 extern const RwUInt32 vu_005CCC40[];
@@ -32,12 +32,9 @@ extern const RwUInt32 vu_005E5390[];
 extern const RwUInt32 vu_005E3910[];
 extern const RwUInt32 vu_005CBD60[];
 
-// the material pipeline's VU program table (32 slots, the first 16 the default program to begin with), in main's
-// .data: the function below sets the programs it draws with
-const RwUInt32 *gImmediateMode3DVU1Programs[32] = {
-    vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60,
-    vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60, vu_005CBD60
-};
+// the material pipeline's VU program table (ImmediateModePipelinePS2.cpp's, in main's .data): the function below
+// sets the programs it draws with
+extern const RwUInt32 *gImmediateMode3DVU1Programs[32];
 
 static const RwUInt32 VIF_UNPACK_V4_32 = 0xC;
 
@@ -47,6 +44,12 @@ static inline void SetMaterialVertexClusterFlags(PS2MaterialCluster &cluster)
     cluster.vifCommand |= 4;
     cluster.vifCommand |= 1;
     cluster.vifCommand |= 8;
+}
+
+RwBool CreateImmediateMode3DPipelines();
+bool InitialiseImmediateMode3DPipelines()
+{
+    return CreateImmediateMode3DPipelines() != FALSE;
 }
 
 // 0x0089DF70, name invented
@@ -111,9 +114,4 @@ RwBool CreateImmediateMode3DPipelines()
 
     gImmediateMode3DAtomicPipeline = CreateImmediateMode3DAtomicPipeline(gImmediateMode3DMaterialPipeline);
     return gImmediateMode3DAtomicPipeline != NULL;
-}
-
-bool InitialiseImmediateMode3DPipelines()
-{
-    return CreateImmediateMode3DPipelines() != FALSE;
 }
