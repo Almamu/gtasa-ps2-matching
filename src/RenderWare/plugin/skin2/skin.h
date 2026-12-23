@@ -104,13 +104,13 @@ extern RwStream *RwStreamWriteInt32(RwStream *stream, const RwInt32 *data, RwUIn
 extern RwMatrix *_rpSkinGetAlignedMatrixCache(void);
 
 /* the PS2 code (rpskinapi.c) */
+extern RpGeometry *_rpSkinInitialize(RpGeometry *geometry); /* _rpSkinInitialize */
 extern RpGeometry *_rpSkinDeinitialize(RpGeometry *geometry);
+extern RwStream *_rpSkinGeometryNativeWrite(RwStream *stream, const RpGeometry *geometry); /* _rpSkinGeometryNativeWrite */
 extern RwStream *_rpSkinGeometryNativeRead(RwStream *stream, RpGeometry *geometry);
+extern RwInt32 _rpSkinGeometryNativeSize(const RpGeometry *geometry); /* _rpSkinGeometryNativeSize */
 extern RwBool _rpSkinPipelinesCreate(RwUInt32 pipelines);
 extern RwBool _rpSkinPipelinesDestroy(void);
-extern RpGeometry *_rpSkinInitialize(RpGeometry *geometry); /* _rpSkinInitialize */
-extern RwStream *_rpSkinGeometryNativeWrite(RwStream *stream, const RpGeometry *geometry); /* _rpSkinGeometryNativeWrite */
-extern RwInt32 _rpSkinGeometryNativeSize(const RpGeometry *geometry); /* _rpSkinGeometryNativeSize */
 extern RpAtomic *_rpSkinPipelinesAttach(RpAtomic *atomic, RpSkinType type);
 
 #endif /* SKIN_H */

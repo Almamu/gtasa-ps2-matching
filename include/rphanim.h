@@ -74,19 +74,28 @@ struct RpHAnimHierarchy
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern RwBool RpHAnimPluginAttach(void);
-/* a function on the PS2, not RW's non-debug macro: CPed::AddWeaponModel calls it (198890, jal 39e610: lw v0,8(a0)) */
-extern RwMatrix *RpHAnimHierarchyGetMatrixArray(RpHAnimHierarchy *hierarchy);
+extern void RpHAnimHierarchySetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc);
 extern RpHAnimHierarchy *RpHAnimHierarchyCreate(RwInt32 numNodes, RwUInt32 *nodeFlags, RwInt32 *nodeIDs,
                                                 RpHAnimHierarchyFlag flags, RwInt32 maxInterpKeyFrameSize);
 extern RpHAnimHierarchy *RpHAnimHierarchyCreateFromHierarchy(RpHAnimHierarchy *hierarchy,
                                                              RpHAnimHierarchyFlag flags,
                                                              RwInt32 maxInterpKeyFrameSize);
 extern RpHAnimHierarchy *RpHAnimHierarchyDestroy(RpHAnimHierarchy *hierarchy);
-extern RwBool RpHAnimHierarchyUpdateMatrices(RpHAnimHierarchy *hierarchy);
-extern RwInt32 RpHAnimIDGetIndex(RpHAnimHierarchy *hierarchy, RwInt32 ID);
+extern RpHAnimHierarchy *RpHAnimHierarchyCreateSubHierarchy(RpHAnimHierarchy *parentHierarchy, RwInt32 startNode,
+                                                            RpHAnimHierarchyFlag flags, RwInt32 maxInterpKeyFrameSize);
+extern RpHAnimHierarchy *RpHAnimHierarchyAttach(RpHAnimHierarchy *hierarchy);
+extern RpHAnimHierarchy *RpHAnimHierarchyDetach(RpHAnimHierarchy *hierarchy);
+extern RpHAnimHierarchy *RpHAnimHierarchyAttachFrameIndex(RpHAnimHierarchy *hierarchy, RwInt32 nodeIndex);
+extern RpHAnimHierarchy *RpHAnimHierarchyDetachFrameIndex(RpHAnimHierarchy *hierarchy, RwInt32 nodeIndex);
 extern RwBool RpHAnimFrameSetHierarchy(RwFrame *frame, RpHAnimHierarchy *hierarchy);
 extern RpHAnimHierarchy *RpHAnimFrameGetHierarchy(RwFrame *frame);
+/* a function on the PS2, not RW's non-debug macro: CPed::AddWeaponModel calls it (198890, jal 39e610: lw v0,8(a0)) */
+extern RwMatrix *RpHAnimHierarchyGetMatrixArray(RpHAnimHierarchy *hierarchy);
+extern RwBool RpHAnimHierarchyUpdateMatrices(RpHAnimHierarchy *hierarchy);
+extern RwInt32 RpHAnimIDGetIndex(RpHAnimHierarchy *hierarchy, RwInt32 ID);
+extern RwBool RpHAnimPluginAttach(void);
+extern RwBool RpHAnimFrameSetID(RwFrame *frame, RwInt32 id);
+extern RwInt32 RpHAnimFrameGetID(RwFrame *frame);
 extern void RpHAnimKeyFrameBlend(void *voidOut, void *voidIn1, void *voidIn2, RwReal alpha);
 extern void RpHAnimKeyFrameInterpolate(void *voidOut, void *voidIn1, void *voidIn2, RwReal time, void *customData);
 extern void RpHAnimKeyFrameAdd(void *voidOut, void *voidIn1, void *voidIn2);

@@ -663,7 +663,7 @@ extern RwUInt128 *_rwDMAPktPtr;
 
 /* The frustum test as a function (inlined): the original keeps inFrustum on the stack and stores through its address
  * (0x003C3150), which the macro on &inFrustum doesn't (gcc keeps it in a register). Name invented. */
-static void SkinAtomicPS2AllFrustumTest(RpAtomic *atomic, SkyFrustumTestResult *inFrustum)
+static inline void SkinAtomicPS2AllFrustumTest(RpAtomic *atomic, SkyFrustumTestResult *inFrustum)
 {
     RpAtomicPS2AllFrustumTestMacro(atomic, inFrustum);
 }

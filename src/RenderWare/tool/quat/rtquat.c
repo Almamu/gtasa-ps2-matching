@@ -104,34 +104,6 @@ static RtQuat *QuatFromZDiagDomMatrix(RtQuat *const qpQuat, const RwMatrix *cons
     return qpQuat;
 }
 
-RwBool RtQuatConvertFromMatrix(RtQuat *const qpQuat, const RwMatrix *const mpMatrix)
-{
-    RwBool result;
-
-    result = ((NULL != qpQuat) && (NULL != mpMatrix));
-
-    if (result)
-    {
-        const RwReal rTR = mpMatrix->right.x + mpMatrix->up.y + mpMatrix->at.z;
-
-        if (rTR > ((RwReal)0))
-        {
-            QuatFromPositiveDiagMatrix(qpQuat, mpMatrix);
-        }
-        else
-        {
-            const RwQuatFromDiagDomMatrixFunc QuatFromDiagDomMatrixFunc =
-                (mpMatrix->right.x > mpMatrix->up.y)
-                    ? ((mpMatrix->right.x > mpMatrix->at.z) ? QuatFromXDiagDomMatrix : QuatFromZDiagDomMatrix)
-                    : ((mpMatrix->up.y > mpMatrix->at.z) ? QuatFromYDiagDomMatrix : QuatFromZDiagDomMatrix);
-
-            QuatFromDiagDomMatrixFunc(qpQuat, mpMatrix);
-        }
-    }
-
-    return result;
-}
-
 static RtQuat *QuatRotate(RtQuat *quat, const RwV3d *axis, RwReal angle)
 {
     /* angle is in degrees; the quaternion holds half of it */
@@ -260,6 +232,34 @@ RwV3d *RtQuatTransformVectors(RwV3d *vectorsOut, const RwV3d *vectorsIn, const R
     }
 
     return vectorsOut;
+}
+
+RwBool RtQuatConvertFromMatrix(RtQuat *const qpQuat, const RwMatrix *const mpMatrix)
+{
+    RwBool result;
+
+    result = ((NULL != qpQuat) && (NULL != mpMatrix));
+
+    if (result)
+    {
+        const RwReal rTR = mpMatrix->right.x + mpMatrix->up.y + mpMatrix->at.z;
+
+        if (rTR > ((RwReal)0))
+        {
+            QuatFromPositiveDiagMatrix(qpQuat, mpMatrix);
+        }
+        else
+        {
+            const RwQuatFromDiagDomMatrixFunc QuatFromDiagDomMatrixFunc =
+                (mpMatrix->right.x > mpMatrix->up.y)
+                    ? ((mpMatrix->right.x > mpMatrix->at.z) ? QuatFromXDiagDomMatrix : QuatFromZDiagDomMatrix)
+                    : ((mpMatrix->up.y > mpMatrix->at.z) ? QuatFromYDiagDomMatrix : QuatFromZDiagDomMatrix);
+
+            QuatFromDiagDomMatrixFunc(qpQuat, mpMatrix);
+        }
+    }
+
+    return result;
 }
 
 RwReal RtQuatModulus(RtQuat *q)

@@ -29,52 +29,11 @@ enum SkyAtomicCallbackType
     SKY_ATOMIC_FINALIZE_CALLBACK = 2
 };
 
-/* The node's pipelineNodeInit (static in RenderWare): the default VU1 data place, the GIF tag for it and the flags,
- * whose meanings aren't known. Name invented. */
-RwBool PS2AllPipelineNodeInit(RxPipelineNode *self)
-{
-    SkyAtomicNodeData *data = self->privateData;
-    RwUInt128 *gifTag;
-
-    data->vifOffset = 0x3D0;
-    data->vifSize = 0x20;
-    gifTag = (RwUInt128 *)(((RwUInt32)data->storage + 15) & ~15);
-    ((RwUInt32 *)gifTag)[4] = 0;
-    ((RwUInt32 *)gifTag)[5] = 0;
-    ((RwUInt32 *)gifTag)[6] = 0;
-    ((RwUInt32 *)gifTag)[7] = 0;
-    data->materialPipeline = NULL;
-    data->gifTag = gifTag;
-    data->setup = NULL;
-    data->finalize = NULL;
-
-    {
-        RwUInt128 ltmp;
-        u_long tmp = ((u_long)((data->vifOffset + 4) | 0x6C010000) << 32) | 0x01000404;
-
-        MAKE128(ltmp, tmp, 0L);
-        *gifTag = ltmp;
-    }
-
-    data->flags[1] = 1;
-    data->flags[2] = 2;
-    data->flags[3] = 1;
-    data->flags[4] = 1;
-    data->flags[5] = 3;
-    data->flags[6] = 1;
-    data->flags[8] = 0;
-    data->flags[9] = 1;
-    data->flags[10] = 0;
-    data->flags[11] = 2;
-    data->flags[12] = 2;
-    data->flags[13] = 0;
-
-    return TRUE;
-}
-
 /* The node definition (RenderWare's static nodePS2AllCSL): the node body at 0x00391208 and
  * PS2AllPipelineNodeInit as its pipelineNodeInit */
 RwBool PS2AllNodeBody(RxPipelineNode *self, const RxPipelineNodeParam *params);
+
+RwBool PS2AllPipelineNodeInit(RxPipelineNode *self);
 
 static RwChar _PS2All_csl[] = "PS2All.csl";
 
@@ -87,86 +46,6 @@ RxNodeDefinition nodePS2AllCSL = {
     0
 };
 
-RxNodeDefinition *RxNodeDefinitionGetPS2Atomic(void)
-{
-    return &nodePS2AllCSL;
-}
-
-RxPipelineNode *RxPS2AtomicSetSetupCallback(RxPipelineNode *node, RwUInt32 callbackType,
-                                          SkyAtomicCallback callback)
-{
-    SkyAtomicNodeData *data;
-    if (!node)
-        return NULL;
-
-    data = node->privateData;
-    if (!data)
-        return NULL;
-
-    switch (callbackType)
-    {
-        case SKY_ATOMIC_SETUP_CALLBACK:
-            /* Setup is mandatory. The finalize callback can be cleared. */
-            if (!callback)
-                return NULL;
-            data->setup = callback;
-            return node;
-        case SKY_ATOMIC_FINALIZE_CALLBACK:
-            data->finalize = callback;
-            return node;
-        default:
-            return NULL;
-    }
-}
-
-RxPipelineNode *RxPS2AtomicSetMaterialPipeline(RxPipelineNode *node, RxPipeline *materialPipeline)
-{
-    SkyAtomicNodeData *data;
-    if (!node)
-        return NULL;
-
-    data = node->privateData;
-    if (!data)
-        return NULL;
-
-    data->materialPipeline = materialPipeline;
-    return node;
-}
-
-/* Sets where the node's VU1 data goes (0x3D0 and the 0x20 qwords after it by default) and rebuilds the GIF tag that
- * points at it. Name invented. */
-RxPipelineNode *RxPS2AtomicSetVIFOffset(RxPipelineNode *node, RwUInt32 vifOffset)
-{
-    SkyAtomicNodeData *data;
-    if (!node)
-        return NULL;
-
-    data = node->privateData;
-    if (!data)
-        return NULL;
-
-    if (!vifOffset)
-    {
-        data->vifOffset = 0x3D0;
-        data->vifSize = 0x20;
-    }
-    else
-    {
-        data->vifOffset = vifOffset;
-        data->vifSize = 0x3F0 - vifOffset;
-    }
-
-    {
-        RwUInt128 ltmp;
-        u_long tmp = ((u_long)((data->vifOffset + 4) | 0x6C010000) << 32) | 0x01000404;
-
-        MAKE128(ltmp, tmp, 0L);
-        *data->gifTag = ltmp;
-    }
-
-    return node;
-}
-
 /* rpLIGHT* subtypes (rpworld.h) */
 #define rpNALIGHTTYPE 0
 #define rpLIGHTDIRECTIONAL 1
@@ -178,122 +57,6 @@ RxPipelineNode *RxPS2AtomicSetVIFOffset(RxPipelineNode *node, RwUInt32 vifOffset
 /* The lights' packet (the game's DefaultPipelinePS2.cpp writes it too) */
 RwReal *gLightingPacketCursor;
 RwUInt32 gLightingPacketQuadwordCount;
-
-/* Adds a light to the lights' packet: the object's inverse matrix (or the identity) with its scales before the first
- * one, then the light's colour and type, and the direction, position and radius, or both and the cone, its type uses;
- * the packet holds 124 quadwords. The switch has the no-light type's case of its own (the game tests it, 0x00391D38).
- * Name invented. */
-void SkyLightsPacketAddLight(RpLight *light, const RwMatrix *matrix, RwReal scale, RwReal w)
-{
-    RwUInt32 type = RpLightGetType(light);
-    RwFrame *frame = RpLightGetFrame(light);
-    const RwRGBAReal *colour = RpLightGetColor(light);
-
-    if (gLightingPacketQuadwordCount < 0x7C)
-    {
-        const RwV3d *pos, *at;
-
-        if (gLightingPacketQuadwordCount == 0)
-        {
-            if (matrix)
-            {
-                *gLightingPacketCursor++ = matrix->right.x;
-                *gLightingPacketCursor++ = matrix->right.y;
-                *gLightingPacketCursor++ = matrix->right.z;
-                *gLightingPacketCursor++ = scale;
-                *gLightingPacketCursor++ = matrix->up.x;
-                *gLightingPacketCursor++ = matrix->up.y;
-                *gLightingPacketCursor++ = matrix->up.z;
-                *gLightingPacketCursor++ = scale;
-                *gLightingPacketCursor++ = matrix->at.x;
-                *gLightingPacketCursor++ = matrix->at.y;
-                *gLightingPacketCursor++ = matrix->at.z;
-                *gLightingPacketCursor++ = scale;
-                *gLightingPacketCursor++ = matrix->pos.x;
-                *gLightingPacketCursor++ = matrix->pos.y;
-                *gLightingPacketCursor++ = matrix->pos.z;
-                *gLightingPacketCursor++ = w;
-            }
-            else
-            {
-                *gLightingPacketCursor++ = 1.0f;
-                *gLightingPacketCursor++ = 0.0f;
-                *gLightingPacketCursor++ = 0.0f;
-                *gLightingPacketCursor++ = scale;
-                *gLightingPacketCursor++ = 0.0f;
-                *gLightingPacketCursor++ = 1.0f;
-                *gLightingPacketCursor++ = 0.0f;
-                *gLightingPacketCursor++ = scale;
-                *gLightingPacketCursor++ = 0.0f;
-                *gLightingPacketCursor++ = 0.0f;
-                *gLightingPacketCursor++ = 1.0f;
-                *gLightingPacketCursor++ = scale;
-                *gLightingPacketCursor++ = 0.0f;
-                *gLightingPacketCursor++ = 0.0f;
-                *gLightingPacketCursor++ = 0.0f;
-                *gLightingPacketCursor++ = w;
-            }
-            gLightingPacketQuadwordCount += 4;
-        }
-
-        if (frame)
-        {
-            RwMatrix *ltm = RwFrameGetLTM(frame);
-
-            at = &ltm->at;
-            pos = &ltm->pos;
-        }
-        else
-        {
-            pos = NULL;
-            at = NULL;
-        }
-
-        gLightingPacketCursor[0] = colour->red;
-        gLightingPacketCursor[1] = colour->green;
-        gLightingPacketCursor[2] = colour->blue;
-        ((RwUInt32 *)gLightingPacketCursor)[3] = type;
-
-        switch (type)
-        {
-            case rpNALIGHTTYPE:
-                break;
-            case rpLIGHTDIRECTIONAL:
-                gLightingPacketCursor += 4;
-                *gLightingPacketCursor++ = at->x;
-                *gLightingPacketCursor++ = at->y;
-                *gLightingPacketCursor++ = at->z;
-                *gLightingPacketCursor++ = 0.0f;
-                gLightingPacketQuadwordCount += 2;
-                break;
-            case rpLIGHTAMBIENT:
-                gLightingPacketCursor += 4;
-                gLightingPacketQuadwordCount += 1;
-                break;
-            case rpLIGHTPOINT:
-                gLightingPacketCursor += 4;
-                *gLightingPacketCursor++ = pos->x;
-                *gLightingPacketCursor++ = pos->y;
-                *gLightingPacketCursor++ = pos->z;
-                *gLightingPacketCursor++ = light->radius;
-                gLightingPacketQuadwordCount += 2;
-                break;
-            case rpLIGHTSPOT:
-            case rpLIGHTSPOTSOFT:
-                gLightingPacketCursor += 4;
-                *gLightingPacketCursor++ = pos->x;
-                *gLightingPacketCursor++ = pos->y;
-                *gLightingPacketCursor++ = pos->z;
-                *gLightingPacketCursor++ = light->radius;
-                *gLightingPacketCursor++ = at->x;
-                *gLightingPacketCursor++ = at->y;
-                *gLightingPacketCursor++ = at->z;
-                *gLightingPacketCursor++ = light->minusCosAngle;
-                gLightingPacketQuadwordCount += 3;
-                break;
-        }
-    }
-}
 
 /* RenderWare's PS2All pipeline data (nodePS2All.h), as ps2allmaterial.c has it */
 typedef struct rwPS2AllPipeData
@@ -363,70 +126,6 @@ typedef struct SkyResEntryHeader
     }                                                                                                                  \
     MACRO_STOP
 
-/* The default mesh instance test (RpMeshPS2AllMeshInstanceTestCallBack): the game's pipelines call it too. A mesh
- * whose vertex count isn't its instance data's is reinstanced, and so is one whose mesh header flags changed since it
- * was instanced. The vertex count test is a statement of its own, as matinstance.c's RpMeshPS2AllTestNumVerts has it: its loop
- * notes weigh the fan's count minus 2 so that local allocation gives it a register of its own, $v0 (0x00393E40).
- * TODO(#1516): the resource entry reference is read ahead of that statement: local allocation then counts the
- * reference's load at the function's loop depth and the entry's inside the statement, so the entry is coloured first
- * and takes $v0, the reference $v1 (0x00393E1C), as the game has them; read inside, the two tie and the reference
- * (born first) takes $v0. Where RenderWare's macro reads it isn't known. */
-RwBool RpMeshPS2AllMeshInstanceTestCallBack(RxPS2AllPipeData *ps2AllPipeData)
-{
-    RwResEntry **cacheEntryRef = ps2AllPipeData->cacheEntryRef;
-
-    MACRO_START
-    {
-        SkyResEntryHeader *header = (SkyResEntryHeader *)(*cacheEntryRef + 1);
-        RwUInt32 numVerts;
-
-        SkyMeshGetNumVertsMacro(numVerts, ps2AllPipeData);
-        if (numVerts != header->numVerts)
-            ps2AllPipeData->meshInstance |= rxINSTANCEINPUTDATACHANGE;
-    }
-    MACRO_STOP;
-    if (ps2AllPipeData->meshInstance & rxINSTANCEINPUTDATACHANGE)
-        return TRUE;
-    SkyMeshTestMeshIDMacro(ps2AllPipeData);
-    return TRUE;
-}
-
-/* Writes a light transform's matrix to the lights' packet, a row at a time with the scale after each and the
- * translation's w last; no matrix means no lights. The writes are a statement of their own: the game aligns the else
- * arm's label after them (0x00392354). The counts are written as unsigned constants: the game loads them with lui and
- * ori (0x00392254, 0x00392358), how gcc writes an int's -5 or -1 in an unsigned variable. Name invented. */
-void SkyLightsPacketAddMatrix(const RwMatrix *matrix, RwReal scale, RwReal w)
-{
-    if (matrix)
-    {
-        MACRO_START
-        {
-            *gLightingPacketCursor++ = matrix->right.x;
-            *gLightingPacketCursor++ = matrix->right.y;
-            *gLightingPacketCursor++ = matrix->right.z;
-            *gLightingPacketCursor++ = scale;
-            *gLightingPacketCursor++ = matrix->up.x;
-            *gLightingPacketCursor++ = matrix->up.y;
-            *gLightingPacketCursor++ = matrix->up.z;
-            *gLightingPacketCursor++ = scale;
-            *gLightingPacketCursor++ = matrix->at.x;
-            *gLightingPacketCursor++ = matrix->at.y;
-            *gLightingPacketCursor++ = matrix->at.z;
-            *gLightingPacketCursor++ = scale;
-            gLightingPacketQuadwordCount = 0xFFFFFFFB;
-            *gLightingPacketCursor++ = matrix->pos.x;
-            *gLightingPacketCursor++ = matrix->pos.y;
-            *gLightingPacketCursor++ = matrix->pos.z;
-            *gLightingPacketCursor++ = w;
-        }
-        MACRO_STOP;
-    }
-    else
-    {
-        gLightingPacketQuadwordCount = 0xFFFFFFFF;
-    }
-}
-
 #define rpWORLDNATIVEINSTANCE 0x02000000 /* RpWorldFlag (rpworld.h) */
 
 extern RwResEntry *RwResourcesAllocateResEntry(void *owner, RwResEntry **ownerRef, RwInt32 size,
@@ -484,20 +183,6 @@ extern RwResEntry *RwResourcesAllocateResEntry(void *owner, RwResEntry **ownerRe
     }                                                                                                             \
     MACRO_STOP
 
-/* Default PS2All resource allocation: sectors own their entries; a non-morphing atomic uses its geometry's. */
-RwResEntry *RpMeshPS2AllResEntryAllocCallBack(RxPS2AllPipeData *ps2AllPipeData, RwResEntry **repEntry, RwUInt32 size,
-                          RwResEntryDestroyNotify destroyNotify)
-{
-    void *owner = ps2AllPipeData->sourceObject;
-
-    if (*(const RwUInt8 *)owner == (RwUInt8)-1)
-        SkyPS2AllSectorResEntryAllocMacro(owner, repEntry, size, destroyNotify);
-    else
-        SkyPS2AllAtomicResEntryAllocMacro(ps2AllPipeData, owner, repEntry, size, destroyNotify);
-
-    return *repEntry;
-}
-
 /* rwPS2AllInstanceFlags and the rest the instance test needs (nodePS2All.h, rpworld.h) */
 #define rxINSTANCEDONTINSTANCE 0x01
 #define rxINSTANCEINPUTINSTANCE 0x02
@@ -553,11 +238,6 @@ RwResEntry *RpMeshPS2AllResEntryAllocCallBack(RxPS2AllPipeData *ps2AllPipeData, 
         }                                                                                                              \
     }                                                                                                                  \
     MACRO_STOP
-
-void RpAtomicPS2AllObjInstanceTest(RpAtomic *atomic, RxPS2AllPipeData *ps2AllPipeData)
-{
-    RpAtomicPS2AllObjInstanceTestMacro(atomic, ps2AllPipeData);
-}
 
 /* RenderWare's PS2All atomic helpers, nodePS2All.h's RpAtomicPS2All* macros, as skinsky2.c and ps2allmaterial.c have
  * them, and what they need */
@@ -806,44 +486,16 @@ void RpAtomicPS2AllLightingSetup(RxPS2AllPipeData *ps2AllPipeData);
 
 /* The frustum test as a function (inlined): the game keeps inFrustum on the stack and stores through its address
  * (0x00392498), which the macro on a local doesn't. Name invented. */
-static void SkyAtomicPS2AllFrustumTest(RpAtomic *atomic, SkyFrustumTestResult *inFrustum)
+static inline void SkyAtomicPS2AllFrustumTest(RpAtomic *atomic, SkyFrustumTestResult *inFrustum)
 {
     RpAtomicPS2AllFrustumTestMacro(atomic, inFrustum);
 }
 
 /* The primitive and transform type setup as a function (inlined) too: the game reads inFrustum, the argument, before
  * the mesh header's tests (0x0039258C). Name invented. */
-static void SkyAtomicPS2AllPrimTypeTransTypeSetup(RxPS2AllPipeData *ps2AllPipeData, SkyFrustumTestResult inFrustum)
+static inline void SkyAtomicPS2AllPrimTypeTransTypeSetup(RxPS2AllPipeData *ps2AllPipeData, SkyFrustumTestResult inFrustum)
 {
     RpAtomicPS2AllPrimTypeTransTypeSetupMacro(ps2AllPipeData, inFrustum);
-}
-
-/* The default atomic object setup callback (name invented): nodePS2All.h's helpers in order, the instance test and
- * the lighting as calls */
-RwBool RxPS2AllDefaultAtomicSetup(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **transform)
-{
-    RpAtomic *atomic = (RpAtomic *)ps2AllPipeData->sourceObject;
-    SkyFrustumTestResult inFrustum;
-
-    RpAtomicPS2AllGetMeshHeaderMeshCacheMacro(atomic, ps2AllPipeData);
-    RpAtomicPS2AllMorphSetupMacro(atomic, ps2AllPipeData);
-    RpAtomicPS2AllObjInstanceTest(atomic, ps2AllPipeData);
-    RpAtomicPS2AllClearMacro(atomic);
-    RpAtomicPS2AllTransformSetupMacro(atomic, transform);
-    SkyAtomicPS2AllFrustumTest(atomic, &inFrustum);
-    SkyAtomicPS2AllPrimTypeTransTypeSetup(ps2AllPipeData, inFrustum);
-    RpAtomicPS2AllMatModulateSetupMacro(atomic, ps2AllPipeData);
-    RpAtomicPS2AllLightingSetup(ps2AllPipeData);
-
-    return TRUE;
-}
-
-/* RpAtomicPS2AllLightingSetup (name invented): the local lights' SkyAddAtomicLight is inlined (0x003921E4). The
- * scales are a statement of their own: the game lays the reciprocal's block out before the square root's
- * (0x00392090), what gcc does with an if-else in a do-while. */
-void RpAtomicPS2AllLightingSetup(RxPS2AllPipeData *ps2AllPipeData)
-{
-    RpAtomicPS2AllLightingSetupMacro(ps2AllPipeData);
 }
 
 /* PS2AllMat.csl's private data, the start of it (ps2allmaterial.c has it all) */
@@ -860,25 +512,6 @@ typedef struct SkyMaterialNodeData
 } SkyMaterialNodeData;
 
 #include "../../world/pipe/p2/sky2/ps2allbridge.h"
-
-/* The default material bridge (RenderWare's RpMeshPS2AllBridgeCallBack): nodePS2All.h's statements in order, a fifteen quadword
- * header and one extra. The second zero quadword of an untextured mesh is a reload into $v1 (0x00392C60): DI()'s
- * Status reload makes $v1 a spill register of the function, and reload rotates through those (ps2allbridge.h). */
-RwBool RpMeshPS2AllBridgeCallBack(RxPS2AllPipeData *ps2AllPipeData)
-{
-    RpMeshPS2AllAsyncTextureUploadMacro(ps2AllPipeData);
-    RpMeshPS2AllSyncTextureUploadMacro(ps2AllPipeData);
-    RpMeshPS2AllStartVIFUploadsMacro(0xF, 1);
-    RpMeshPS2AllGIFTagUploadMacro(ps2AllPipeData);
-    RpMeshPS2AllMatColUploadMacro(ps2AllPipeData);
-    RpMeshPS2AllSurfPropsUploadMacro(ps2AllPipeData);
-    RpMeshPS2AllClipInfoUploadMacro(ps2AllPipeData);
-    RpMeshPS2AllTextureStateUploadMacro(ps2AllPipeData);
-    RpMeshPS2AllVU1CodeIndexSetupMacro(ps2AllPipeData);
-    RpMeshPS2AllVU1CodeUploadMacro(ps2AllPipeData);
-    RpMeshPS2AllEndVIFUploadsMacro(ps2AllPipeData);
-    return TRUE;
-}
 /* The node body's parameters (p2core.h) */
 struct RxPipelineNodeParam
 {
@@ -908,171 +541,6 @@ extern RwBool PS2AllReInstance(RxPS2AllPipeData *ps2AllPipeData);
 
 #define RXPIPELINEGLOBAL(var) (RWPLUGINOFFSET(struct { RwUInt8 pad[0x44]; RxPipeline *currentMaterialPipeline; }, RwEngineInstance, _rxPipelineGlobalsOffset)->var)
 #define RWRESOURCESGLOBAL(var) (RWPLUGINOFFSET(struct { RwUInt8 pad[0x24]; RwLinkList *usedEntries; }, RwEngineInstance, resourcesModule.globalsOffset)->var)
-
-/* The PS2All.csl node body (RenderWare's PS2AllNodeBody, name invented): the object setup callback, the lights' packet
- * and its upload tag, then each mesh with its material pipeline's instance test, reinstancing, bridge and post-mesh
- * callbacks. The globals' setup comes before the pipeline data's, and the data's initialisation order gives the
- * game's prologue schedule and registers (the 1 in $a3, the parameter in $t0 and the matrix's address in $v1,
- * 0x00391208-0x003912B8; the stack stores don't depend on the globals' or the parameters' loads and stores, so only
- * the scheduler's ties order them).
- * The mesh's instance flags start from "don't instance" and take the object's on top, through a copy: that store of
- * the constant 1 is dead (overwritten in its block before any read; cse turns the read into the 1's register), and
- * flow's block-local dead-store removal (mem_set_list) deletes it, but when loop.c runs it is still there, so the
- * instance test's 1 is used outside its block and isn't a movable (scan_loop: used in other blocks, after a label).
- * With the 1 and &ourGlobals kept in the loop, the flags take $v1 and the 1 $v0 (0x0039147C), and the resource
- * list's &ourGlobals is a lui and an addiu scheduled apart (0x003914FC), as in the game. A plain `|=` lets
- * move_movables hoist both (with -fmove-all-movables every movable moves), and they are spilled and remade. */
-RwBool PS2AllNodeBody(RxPipelineNode *self, const RxPipelineNodeParam *params)
-{
-    SkyAtomicNodeData *objPvtData;
-    RxPS2AllPipeData ps2AllPipeData;
-    RwMatrix transformMatrix;
-    RwMatrix *transform;
-    RxPipeline *defaultMatPipe;
-
-    gLightingPacketQuadwordCount = 0;
-    objPvtData = self->privateData;
-    {
-        RwUInt128 *lightBuffer = skyLightsPacket;
-
-        gLightingPacketCursor = (RwReal *)(lightBuffer + 1);
-    }
-    defaultMatPipe = RXPIPELINEGLOBAL(currentMaterialPipeline);
-    ps2AllPipeData.sourceObject = params->dataParam;
-    ps2AllPipeData.primType = 0xFF;
-    ps2AllPipeData.objPvtData = objPvtData;
-    ps2AllPipeData.transType = 0;
-    ps2AllPipeData.matPvtData = NULL;
-    ps2AllPipeData.objInstance = rxINSTANCEDONTINSTANCE;
-    ps2AllPipeData.matModulate = FALSE;
-    ps2AllPipeData.numMorphTargets = 1;
-    transform = &transformMatrix;
-    ps2AllPipeData.objIdentifier = 0;
-    ps2AllPipeData.spExtra = 0;
-    ps2AllPipeData.fastMorphing = 0;
-    ps2AllPipeData.meshHeader = NULL;
-    ps2AllPipeData.meshCache = NULL;
-
-    if (!objPvtData->setup(&ps2AllPipeData, &transform))
-        return TRUE;
-
-    if (ps2AllPipeData.numMorphTargets > 1)
-        ps2AllPipeData.fastMorphing = 2;
-
-    if (gLightingPacketQuadwordCount == 0)
-    {
-        gLightingPacketQuadwordCount = 2;
-        gLightingPacketCursor = (RwReal *)objPvtData->gifTag;
-    }
-    else if ((RwInt32)gLightingPacketQuadwordCount == -1)
-    {
-        gLightingPacketQuadwordCount = 0;
-    }
-    else
-    {
-        RwUInt128 ltmp;
-        u_long tmp;
-
-        if ((RwInt32)gLightingPacketQuadwordCount == -5)
-            gLightingPacketQuadwordCount = 4;
-        else
-        {
-            gLightingPacketQuadwordCount++;
-            *(RwUInt128 *)gLightingPacketCursor = objPvtData->gifTag[1];
-        }
-        tmp = (((u_long)gLightingPacketQuadwordCount << 16 | 0x6C000000 | (u_long)objPvtData->vifOffset) << 32) | 0x01000404;
-        MAKE128(ltmp, tmp, 0L);
-        gLightingPacketQuadwordCount++;
-        gLightingPacketCursor = (RwReal *)skyLightsPacket;
-        *(RwUInt128 *)gLightingPacketCursor = ltmp;
-    }
-
-    openVU1LightingBatch(transform, gLightingPacketCursor, gLightingPacketQuadwordCount);
-
-    {
-        RpMeshHeader *meshHeader = ps2AllPipeData.meshHeader;
-        RwMeshCache *meshCache = ps2AllPipeData.meshCache;
-        const RpMesh *mesh = (const RpMesh *)((RwUInt8 *)(meshHeader + 1) + meshHeader->firstMeshOffset);
-        RxPipeline *lastPipe = NULL;
-        SkyMatNodeData *matPvtData = NULL;
-        RwUInt32 n;
-
-        for (n = 0; n < meshHeader->numMeshes; n++)
-        {
-            RxPipeline *matPipe;
-            RwRGBA matCol = ps2AllDefaultMatCol[0];
-
-            matPipe = objPvtData->materialPipeline;
-            if (!matPipe)
-            {
-                matPipe = mesh->material->pipeline;
-                if (!matPipe)
-                    matPipe = defaultMatPipe;
-            }
-            if (matPipe != lastPipe)
-            {
-                matPvtData = matPipe->nodes[0].privateData;
-                lastPipe = matPipe;
-                ps2AllPipeData.matPvtData = matPvtData;
-            }
-
-            ps2AllPipeData.vu1CodeIndex = ps2AllPipeData.transType & 0x1F;
-            ps2AllPipeData.mesh = mesh;
-            ps2AllPipeData.meshInstance = ps2AllPipeData.objInstance;
-            ps2AllPipeData.cacheEntryRef = &meshCache->meshes[n];
-            ps2AllPipeData.meshIdentifier = 0;
-            ps2AllPipeData.surfProps = &mesh->material->surfaceProps;
-            ps2AllPipeData.texture = mesh->material->texture;
-            ps2AllPipeData.matCol = matCol;
-            if (ps2AllPipeData.matModulate)
-                ps2AllPipeData.matCol = mesh->material->color;
-
-            if (ps2AllPipeData.objInstance != rxINSTANCEDONTINSTANCE)
-            {
-                SkyMatNodeData *matData = ps2AllPipeData.matPvtData;
-                RxInstanceFlags flags = ps2AllPipeData.meshInstance;
-
-                /* TODO(#1587) the original's exact statements are unknown: the game needs the constant 1 stored
-                 * here and overwritten in the same block (see the comment above) */
-                ps2AllPipeData.meshInstance = rxINSTANCEDONTINSTANCE;
-                ps2AllPipeData.meshInstance |= flags;
-                if (*ps2AllPipeData.cacheEntryRef)
-                {
-                    if (matData->meshInstanceTest)
-                        matData->meshInstanceTest(&ps2AllPipeData);
-                }
-                else
-                    ps2AllPipeData.meshInstance |= 0x7FFF8;
-
-                if (ps2AllPipeData.meshInstance & 0xE)
-                {
-                    if (!PS2AllReInstance(&ps2AllPipeData))
-                        return FALSE;
-                }
-                {
-                    RwResEntry *resEntry = *ps2AllPipeData.cacheEntryRef;
-
-                    if (resEntry->link.next)
-                    {
-                        rwLinkListRemoveLLLink(&resEntry->link);
-                        rwLinkListAddLLLink(RWRESOURCESGLOBAL(usedEntries), &resEntry->link);
-                    }
-                }
-            }
-
-            mesh++;
-            ((SkyMatNodeData *)ps2AllPipeData.matPvtData)->bridge(&ps2AllPipeData);
-            if (matPvtData->postMesh)
-                matPvtData->postMesh(&ps2AllPipeData);
-
-        }
-    }
-
-    if (objPvtData->finalize)
-        ((SkyMeshCallback)objPvtData->finalize)(&ps2AllPipeData);
-
-    return TRUE;
-}
 
 /* The instance data's cluster field records and its full header (ps2allpipe.h's rwPS2AllFieldRec and
  * rwPS2AllResEntryHeader) */
@@ -1145,93 +613,6 @@ extern RwUInt32 _rpMeshPS2AllInstanceLayout(RxPS2AllPipeData *ps2AllPipeData, Rw
 extern RwBool _rpMeshPS2AllBuildInstanceDMA(RxPS2AllPipeData *ps2AllPipeData);
 extern void SkyMeshEntryDestroyNotify(RwResEntry *entry);
 extern void SyncDCache(void *start, void *end);
-
-/* Reinstances a mesh (RenderWare's PS2AllReInstance?, name invented): a congruent or full reinstance works out the
- * layout, allocates the resource entry and fills its header and the clusters' quick info, then the material's instance
- * callback gets the clusters' data. The cluster's info is a pointer of its own: the game walks it from its attributes
- * (0x00391798, $a3) */
-RwBool PS2AllReInstance(RxPS2AllPipeData *ps2AllPipeData)
-{
-    SkyFieldRec fieldRec[12];
-    void *clusterData[12];
-    RwInt32 batchSize = 0, batchesPerTag = 0, numBatches = 0;
-    RwResEntry **cacheEntryRef = ps2AllPipeData->cacheEntryRef;
-    SkyMatPvtData *matPvtData = ps2AllPipeData->matPvtData;
-    SkyResEntryHeaderFull *header = (SkyResEntryHeaderFull *)(*cacheEntryRef + 1);
-    RwBool result;
-    RwUInt32 i;
-    RwUInt32 j;
-    RwUInt32 numBreakOuts;
-
-    if (ps2AllPipeData->meshInstance & (rxINSTANCECONGRUENTINSTANCE | rxINSTANCEFULLINSTANCE))
-    {
-        RwUInt32 numVerts;
-        RwUInt32 size;
-        RwResEntry *resEntry;
-        RwUInt128 *data;
-
-        ps2AllPipeData->meshInstance |= 0x7FFF0;
-        SkyMeshGetNumVertsMacro(numVerts, ps2AllPipeData);
-        size = _rpMeshPS2AllInstanceLayout(ps2AllPipeData, numVerts, fieldRec, &batchSize, &batchesPerTag, &numBatches);
-        if (*cacheEntryRef)
-        {
-            (*cacheEntryRef)->ownerRef = NULL;
-            *cacheEntryRef = NULL;
-        }
-        resEntry = matPvtData->resEntryAlloc(ps2AllPipeData, cacheEntryRef, size, SkyMeshEntryDestroyNotify);
-        *cacheEntryRef = resEntry;
-        if (!resEntry)
-            return FALSE;
-
-        header = (SkyResEntryHeaderFull *)(resEntry + 1);
-        header->refCnt = 0;
-        header->clrCnt = 0;
-        header->objIdentifier = ps2AllPipeData->objIdentifier;
-        ps2AllPipeData->meshIdentifier = ps2AllPipeData->meshHeader->flags;
-        header->meshIdentifier = ps2AllPipeData->meshIdentifier;
-        header->numVerts = numVerts;
-        for (i = 0; i < ps2AllPipeData->fastMorphing + 10; i++)
-            header->fieldRec[i] = fieldRec[i];
-        header->batchSize = batchSize;
-        header->numBatches = numBatches;
-        header->batchesPerTag = batchesPerTag;
-        header->morphStart = 0;
-        header->morphFinish = 0;
-        header->morphNum = 1;
-
-        data = (RwUInt128 *)(((RwUInt32)header + sizeof(SkyResEntryHeaderFull) + 63) & ~63);
-        if (matPvtData->alignData)
-            data = (RwUInt128 *)(((RwUInt32)data + 127) & ~127);
-        header->data = data;
-
-        j = 0;
-        for (i = 0; i < ps2AllPipeData->fastMorphing + 10; i++)
-        {
-            SkyClusterInstanceInfo *clinfo = &matPvtData->clinfo[i];
-
-            if ((clinfo->attrib & 0x2001) == 1)
-            {
-                RwInt32 offset = header->fieldRec[i].dataoffset;
-
-                if (ps2AllPipeData->fastMorphing)
-                    offset = header->fieldRec[i].morphDataoffset;
-                header->clquickinfo[j].data = header->data + offset;
-                header->clquickinfo[j].stride = clinfo->stride << 2;
-                j++;
-            }
-        }
-
-        _rpMeshPS2AllBuildInstanceDMA(ps2AllPipeData);
-    }
-
-    numBreakOuts = matPvtData->numBreakOuts;
-    for (i = 0; i < numBreakOuts; i++)
-        clusterData[i] = header->clquickinfo[i].data;
-
-    result = matPvtData->instance(ps2AllPipeData, clusterData, numBreakOuts);
-    SyncDCache(header->data, (RwUInt8 *)(*ps2AllPipeData->cacheEntryRef + 1) + (*ps2AllPipeData->cacheEntryRef)->size + 0xC3);
-    return result;
-}
 
 /* The instance callback's clusters (ps2allmaterial.c's) */
 #define CL_XYZ 0
@@ -1424,6 +805,599 @@ const SkyAtomicIndexTable skyAtomicIndexTable = {0, 0, 0, {0xFF}, {0}, {1}, 9, 1
     }                                                                                                                  \
     MACRO_STOP
 
+/* The PS2All.csl node body (RenderWare's PS2AllNodeBody, name invented): the object setup callback, the lights' packet
+ * and its upload tag, then each mesh with its material pipeline's instance test, reinstancing, bridge and post-mesh
+ * callbacks. The globals' setup comes before the pipeline data's, and the data's initialisation order gives the
+ * game's prologue schedule and registers (the 1 in $a3, the parameter in $t0 and the matrix's address in $v1,
+ * 0x00391208-0x003912B8; the stack stores don't depend on the globals' or the parameters' loads and stores, so only
+ * the scheduler's ties order them).
+ * The mesh's instance flags start from "don't instance" and take the object's on top, through a copy: that store of
+ * the constant 1 is dead (overwritten in its block before any read; cse turns the read into the 1's register), and
+ * flow's block-local dead-store removal (mem_set_list) deletes it, but when loop.c runs it is still there, so the
+ * instance test's 1 is used outside its block and isn't a movable (scan_loop: used in other blocks, after a label).
+ * With the 1 and &ourGlobals kept in the loop, the flags take $v1 and the 1 $v0 (0x0039147C), and the resource
+ * list's &ourGlobals is a lui and an addiu scheduled apart (0x003914FC), as in the game. A plain `|=` lets
+ * move_movables hoist both (with -fmove-all-movables every movable moves), and they are spilled and remade. */
+RwBool PS2AllNodeBody(RxPipelineNode *self, const RxPipelineNodeParam *params)
+{
+    SkyAtomicNodeData *objPvtData;
+    RxPS2AllPipeData ps2AllPipeData;
+    RwMatrix transformMatrix;
+    RwMatrix *transform;
+    RxPipeline *defaultMatPipe;
+
+    gLightingPacketQuadwordCount = 0;
+    objPvtData = self->privateData;
+    {
+        RwUInt128 *lightBuffer = skyLightsPacket;
+
+        gLightingPacketCursor = (RwReal *)(lightBuffer + 1);
+    }
+    defaultMatPipe = RXPIPELINEGLOBAL(currentMaterialPipeline);
+    ps2AllPipeData.sourceObject = params->dataParam;
+    ps2AllPipeData.primType = 0xFF;
+    ps2AllPipeData.objPvtData = objPvtData;
+    ps2AllPipeData.transType = 0;
+    ps2AllPipeData.matPvtData = NULL;
+    ps2AllPipeData.objInstance = rxINSTANCEDONTINSTANCE;
+    ps2AllPipeData.matModulate = FALSE;
+    ps2AllPipeData.numMorphTargets = 1;
+    transform = &transformMatrix;
+    ps2AllPipeData.objIdentifier = 0;
+    ps2AllPipeData.spExtra = 0;
+    ps2AllPipeData.fastMorphing = 0;
+    ps2AllPipeData.meshHeader = NULL;
+    ps2AllPipeData.meshCache = NULL;
+
+    if (!objPvtData->setup(&ps2AllPipeData, &transform))
+        return TRUE;
+
+    if (ps2AllPipeData.numMorphTargets > 1)
+        ps2AllPipeData.fastMorphing = 2;
+
+    if (gLightingPacketQuadwordCount == 0)
+    {
+        gLightingPacketQuadwordCount = 2;
+        gLightingPacketCursor = (RwReal *)objPvtData->gifTag;
+    }
+    else if ((RwInt32)gLightingPacketQuadwordCount == -1)
+    {
+        gLightingPacketQuadwordCount = 0;
+    }
+    else
+    {
+        RwUInt128 ltmp;
+        u_long tmp;
+
+        if ((RwInt32)gLightingPacketQuadwordCount == -5)
+            gLightingPacketQuadwordCount = 4;
+        else
+        {
+            gLightingPacketQuadwordCount++;
+            *(RwUInt128 *)gLightingPacketCursor = objPvtData->gifTag[1];
+        }
+        tmp = (((u_long)gLightingPacketQuadwordCount << 16 | 0x6C000000 | (u_long)objPvtData->vifOffset) << 32) | 0x01000404;
+        MAKE128(ltmp, tmp, 0L);
+        gLightingPacketQuadwordCount++;
+        gLightingPacketCursor = (RwReal *)skyLightsPacket;
+        *(RwUInt128 *)gLightingPacketCursor = ltmp;
+    }
+
+    openVU1LightingBatch(transform, gLightingPacketCursor, gLightingPacketQuadwordCount);
+
+    {
+        RpMeshHeader *meshHeader = ps2AllPipeData.meshHeader;
+        RwMeshCache *meshCache = ps2AllPipeData.meshCache;
+        const RpMesh *mesh = (const RpMesh *)((RwUInt8 *)(meshHeader + 1) + meshHeader->firstMeshOffset);
+        RxPipeline *lastPipe = NULL;
+        SkyMatNodeData *matPvtData = NULL;
+        RwUInt32 n;
+
+        for (n = 0; n < meshHeader->numMeshes; n++)
+        {
+            RxPipeline *matPipe;
+            RwRGBA matCol = ps2AllDefaultMatCol[0];
+
+            matPipe = objPvtData->materialPipeline;
+            if (!matPipe)
+            {
+                matPipe = mesh->material->pipeline;
+                if (!matPipe)
+                    matPipe = defaultMatPipe;
+            }
+            if (matPipe != lastPipe)
+            {
+                matPvtData = matPipe->nodes[0].privateData;
+                lastPipe = matPipe;
+                ps2AllPipeData.matPvtData = matPvtData;
+            }
+
+            ps2AllPipeData.vu1CodeIndex = ps2AllPipeData.transType & 0x1F;
+            ps2AllPipeData.mesh = mesh;
+            ps2AllPipeData.meshInstance = ps2AllPipeData.objInstance;
+            ps2AllPipeData.cacheEntryRef = &meshCache->meshes[n];
+            ps2AllPipeData.meshIdentifier = 0;
+            ps2AllPipeData.surfProps = &mesh->material->surfaceProps;
+            ps2AllPipeData.texture = mesh->material->texture;
+            ps2AllPipeData.matCol = matCol;
+            if (ps2AllPipeData.matModulate)
+                ps2AllPipeData.matCol = mesh->material->color;
+
+            if (ps2AllPipeData.objInstance != rxINSTANCEDONTINSTANCE)
+            {
+                SkyMatNodeData *matData = ps2AllPipeData.matPvtData;
+                RxInstanceFlags flags = ps2AllPipeData.meshInstance;
+
+                /* TODO(#1587) the original's exact statements are unknown: the game needs the constant 1 stored
+                 * here and overwritten in the same block (see the comment above) */
+                ps2AllPipeData.meshInstance = rxINSTANCEDONTINSTANCE;
+                ps2AllPipeData.meshInstance |= flags;
+                if (*ps2AllPipeData.cacheEntryRef)
+                {
+                    if (matData->meshInstanceTest)
+                        matData->meshInstanceTest(&ps2AllPipeData);
+                }
+                else
+                    ps2AllPipeData.meshInstance |= 0x7FFF8;
+
+                if (ps2AllPipeData.meshInstance & 0xE)
+                {
+                    if (!PS2AllReInstance(&ps2AllPipeData))
+                        return FALSE;
+                }
+                {
+                    RwResEntry *resEntry = *ps2AllPipeData.cacheEntryRef;
+
+                    if (resEntry->link.next)
+                    {
+                        rwLinkListRemoveLLLink(&resEntry->link);
+                        rwLinkListAddLLLink(RWRESOURCESGLOBAL(usedEntries), &resEntry->link);
+                    }
+                }
+            }
+
+            mesh++;
+            ((SkyMatNodeData *)ps2AllPipeData.matPvtData)->bridge(&ps2AllPipeData);
+            if (matPvtData->postMesh)
+                matPvtData->postMesh(&ps2AllPipeData);
+
+        }
+    }
+
+    if (objPvtData->finalize)
+        ((SkyMeshCallback)objPvtData->finalize)(&ps2AllPipeData);
+
+    return TRUE;
+}
+
+/* Reinstances a mesh (RenderWare's PS2AllReInstance?, name invented): a congruent or full reinstance works out the
+ * layout, allocates the resource entry and fills its header and the clusters' quick info, then the material's instance
+ * callback gets the clusters' data. The cluster's info is a pointer of its own: the game walks it from its attributes
+ * (0x00391798, $a3) */
+RwBool PS2AllReInstance(RxPS2AllPipeData *ps2AllPipeData)
+{
+    SkyFieldRec fieldRec[12];
+    void *clusterData[12];
+    RwInt32 batchSize = 0, batchesPerTag = 0, numBatches = 0;
+    RwResEntry **cacheEntryRef = ps2AllPipeData->cacheEntryRef;
+    SkyMatPvtData *matPvtData = ps2AllPipeData->matPvtData;
+    SkyResEntryHeaderFull *header = (SkyResEntryHeaderFull *)(*cacheEntryRef + 1);
+    RwBool result;
+    RwUInt32 i;
+    RwUInt32 j;
+    RwUInt32 numBreakOuts;
+
+    if (ps2AllPipeData->meshInstance & (rxINSTANCECONGRUENTINSTANCE | rxINSTANCEFULLINSTANCE))
+    {
+        RwUInt32 numVerts;
+        RwUInt32 size;
+        RwResEntry *resEntry;
+        RwUInt128 *data;
+
+        ps2AllPipeData->meshInstance |= 0x7FFF0;
+        SkyMeshGetNumVertsMacro(numVerts, ps2AllPipeData);
+        size = _rpMeshPS2AllInstanceLayout(ps2AllPipeData, numVerts, fieldRec, &batchSize, &batchesPerTag, &numBatches);
+        if (*cacheEntryRef)
+        {
+            (*cacheEntryRef)->ownerRef = NULL;
+            *cacheEntryRef = NULL;
+        }
+        resEntry = matPvtData->resEntryAlloc(ps2AllPipeData, cacheEntryRef, size, SkyMeshEntryDestroyNotify);
+        *cacheEntryRef = resEntry;
+        if (!resEntry)
+            return FALSE;
+
+        header = (SkyResEntryHeaderFull *)(resEntry + 1);
+        header->refCnt = 0;
+        header->clrCnt = 0;
+        header->objIdentifier = ps2AllPipeData->objIdentifier;
+        ps2AllPipeData->meshIdentifier = ps2AllPipeData->meshHeader->flags;
+        header->meshIdentifier = ps2AllPipeData->meshIdentifier;
+        header->numVerts = numVerts;
+        for (i = 0; i < ps2AllPipeData->fastMorphing + 10; i++)
+            header->fieldRec[i] = fieldRec[i];
+        header->batchSize = batchSize;
+        header->numBatches = numBatches;
+        header->batchesPerTag = batchesPerTag;
+        header->morphStart = 0;
+        header->morphFinish = 0;
+        header->morphNum = 1;
+
+        data = (RwUInt128 *)(((RwUInt32)header + sizeof(SkyResEntryHeaderFull) + 63) & ~63);
+        if (matPvtData->alignData)
+            data = (RwUInt128 *)(((RwUInt32)data + 127) & ~127);
+        header->data = data;
+
+        j = 0;
+        for (i = 0; i < ps2AllPipeData->fastMorphing + 10; i++)
+        {
+            SkyClusterInstanceInfo *clinfo = &matPvtData->clinfo[i];
+
+            if ((clinfo->attrib & 0x2001) == 1)
+            {
+                RwInt32 offset = header->fieldRec[i].dataoffset;
+
+                if (ps2AllPipeData->fastMorphing)
+                    offset = header->fieldRec[i].morphDataoffset;
+                header->clquickinfo[j].data = header->data + offset;
+                header->clquickinfo[j].stride = clinfo->stride << 2;
+                j++;
+            }
+        }
+
+        _rpMeshPS2AllBuildInstanceDMA(ps2AllPipeData);
+    }
+
+    numBreakOuts = matPvtData->numBreakOuts;
+    for (i = 0; i < numBreakOuts; i++)
+        clusterData[i] = header->clquickinfo[i].data;
+
+    result = matPvtData->instance(ps2AllPipeData, clusterData, numBreakOuts);
+    SyncDCache(header->data, (RwUInt8 *)(*ps2AllPipeData->cacheEntryRef + 1) + (*ps2AllPipeData->cacheEntryRef)->size + 0xC3);
+    return result;
+}
+
+RxNodeDefinition *RxNodeDefinitionGetPS2Atomic(void)
+{
+    return &nodePS2AllCSL;
+}
+
+RxPipelineNode *RxPS2AtomicSetSetupCallback(RxPipelineNode *node, RwUInt32 callbackType,
+                                          SkyAtomicCallback callback)
+{
+    SkyAtomicNodeData *data;
+    if (!node)
+        return NULL;
+
+    data = node->privateData;
+    if (!data)
+        return NULL;
+
+    switch (callbackType)
+    {
+        case SKY_ATOMIC_SETUP_CALLBACK:
+            /* Setup is mandatory. The finalize callback can be cleared. */
+            if (!callback)
+                return NULL;
+            data->setup = callback;
+            return node;
+        case SKY_ATOMIC_FINALIZE_CALLBACK:
+            data->finalize = callback;
+            return node;
+        default:
+            return NULL;
+    }
+}
+
+RxPipelineNode *RxPS2AtomicSetMaterialPipeline(RxPipelineNode *node, RxPipeline *materialPipeline)
+{
+    SkyAtomicNodeData *data;
+    if (!node)
+        return NULL;
+
+    data = node->privateData;
+    if (!data)
+        return NULL;
+
+    data->materialPipeline = materialPipeline;
+    return node;
+}
+
+/* Sets where the node's VU1 data goes (0x3D0 and the 0x20 qwords after it by default) and rebuilds the GIF tag that
+ * points at it. Name invented. */
+RxPipelineNode *RxPS2AtomicSetVIFOffset(RxPipelineNode *node, RwUInt32 vifOffset)
+{
+    SkyAtomicNodeData *data;
+    if (!node)
+        return NULL;
+
+    data = node->privateData;
+    if (!data)
+        return NULL;
+
+    if (!vifOffset)
+    {
+        data->vifOffset = 0x3D0;
+        data->vifSize = 0x20;
+    }
+    else
+    {
+        data->vifOffset = vifOffset;
+        data->vifSize = 0x3F0 - vifOffset;
+    }
+
+    {
+        RwUInt128 ltmp;
+        u_long tmp = ((u_long)((data->vifOffset + 4) | 0x6C010000) << 32) | 0x01000404;
+
+        MAKE128(ltmp, tmp, 0L);
+        *data->gifTag = ltmp;
+    }
+
+    return node;
+}
+
+/* The node's pipelineNodeInit (static in RenderWare): the default VU1 data place, the GIF tag for it and the flags,
+ * whose meanings aren't known. Name invented. */
+RwBool PS2AllPipelineNodeInit(RxPipelineNode *self)
+{
+    SkyAtomicNodeData *data = self->privateData;
+    RwUInt128 *gifTag;
+
+    data->vifOffset = 0x3D0;
+    data->vifSize = 0x20;
+    gifTag = (RwUInt128 *)(((RwUInt32)data->storage + 15) & ~15);
+    ((RwUInt32 *)gifTag)[4] = 0;
+    ((RwUInt32 *)gifTag)[5] = 0;
+    ((RwUInt32 *)gifTag)[6] = 0;
+    ((RwUInt32 *)gifTag)[7] = 0;
+    data->materialPipeline = NULL;
+    data->gifTag = gifTag;
+    data->setup = NULL;
+    data->finalize = NULL;
+
+    {
+        RwUInt128 ltmp;
+        u_long tmp = ((u_long)((data->vifOffset + 4) | 0x6C010000) << 32) | 0x01000404;
+
+        MAKE128(ltmp, tmp, 0L);
+        *gifTag = ltmp;
+    }
+
+    data->flags[1] = 1;
+    data->flags[2] = 2;
+    data->flags[3] = 1;
+    data->flags[4] = 1;
+    data->flags[5] = 3;
+    data->flags[6] = 1;
+    data->flags[8] = 0;
+    data->flags[9] = 1;
+    data->flags[10] = 0;
+    data->flags[11] = 2;
+    data->flags[12] = 2;
+    data->flags[13] = 0;
+
+    return TRUE;
+}
+
+/* Adds a light to the lights' packet: the object's inverse matrix (or the identity) with its scales before the first
+ * one, then the light's colour and type, and the direction, position and radius, or both and the cone, its type uses;
+ * the packet holds 124 quadwords. The switch has the no-light type's case of its own (the game tests it, 0x00391D38).
+ * Name invented. */
+void SkyLightsPacketAddLight(RpLight *light, const RwMatrix *matrix, RwReal scale, RwReal w)
+{
+    RwUInt32 type = RpLightGetType(light);
+    RwFrame *frame = RpLightGetFrame(light);
+    const RwRGBAReal *colour = RpLightGetColor(light);
+
+    if (gLightingPacketQuadwordCount < 0x7C)
+    {
+        const RwV3d *pos, *at;
+
+        if (gLightingPacketQuadwordCount == 0)
+        {
+            if (matrix)
+            {
+                *gLightingPacketCursor++ = matrix->right.x;
+                *gLightingPacketCursor++ = matrix->right.y;
+                *gLightingPacketCursor++ = matrix->right.z;
+                *gLightingPacketCursor++ = scale;
+                *gLightingPacketCursor++ = matrix->up.x;
+                *gLightingPacketCursor++ = matrix->up.y;
+                *gLightingPacketCursor++ = matrix->up.z;
+                *gLightingPacketCursor++ = scale;
+                *gLightingPacketCursor++ = matrix->at.x;
+                *gLightingPacketCursor++ = matrix->at.y;
+                *gLightingPacketCursor++ = matrix->at.z;
+                *gLightingPacketCursor++ = scale;
+                *gLightingPacketCursor++ = matrix->pos.x;
+                *gLightingPacketCursor++ = matrix->pos.y;
+                *gLightingPacketCursor++ = matrix->pos.z;
+                *gLightingPacketCursor++ = w;
+            }
+            else
+            {
+                *gLightingPacketCursor++ = 1.0f;
+                *gLightingPacketCursor++ = 0.0f;
+                *gLightingPacketCursor++ = 0.0f;
+                *gLightingPacketCursor++ = scale;
+                *gLightingPacketCursor++ = 0.0f;
+                *gLightingPacketCursor++ = 1.0f;
+                *gLightingPacketCursor++ = 0.0f;
+                *gLightingPacketCursor++ = scale;
+                *gLightingPacketCursor++ = 0.0f;
+                *gLightingPacketCursor++ = 0.0f;
+                *gLightingPacketCursor++ = 1.0f;
+                *gLightingPacketCursor++ = scale;
+                *gLightingPacketCursor++ = 0.0f;
+                *gLightingPacketCursor++ = 0.0f;
+                *gLightingPacketCursor++ = 0.0f;
+                *gLightingPacketCursor++ = w;
+            }
+            gLightingPacketQuadwordCount += 4;
+        }
+
+        if (frame)
+        {
+            RwMatrix *ltm = RwFrameGetLTM(frame);
+
+            at = &ltm->at;
+            pos = &ltm->pos;
+        }
+        else
+        {
+            pos = NULL;
+            at = NULL;
+        }
+
+        gLightingPacketCursor[0] = colour->red;
+        gLightingPacketCursor[1] = colour->green;
+        gLightingPacketCursor[2] = colour->blue;
+        ((RwUInt32 *)gLightingPacketCursor)[3] = type;
+
+        switch (type)
+        {
+            case rpNALIGHTTYPE:
+                break;
+            case rpLIGHTDIRECTIONAL:
+                gLightingPacketCursor += 4;
+                *gLightingPacketCursor++ = at->x;
+                *gLightingPacketCursor++ = at->y;
+                *gLightingPacketCursor++ = at->z;
+                *gLightingPacketCursor++ = 0.0f;
+                gLightingPacketQuadwordCount += 2;
+                break;
+            case rpLIGHTAMBIENT:
+                gLightingPacketCursor += 4;
+                gLightingPacketQuadwordCount += 1;
+                break;
+            case rpLIGHTPOINT:
+                gLightingPacketCursor += 4;
+                *gLightingPacketCursor++ = pos->x;
+                *gLightingPacketCursor++ = pos->y;
+                *gLightingPacketCursor++ = pos->z;
+                *gLightingPacketCursor++ = light->radius;
+                gLightingPacketQuadwordCount += 2;
+                break;
+            case rpLIGHTSPOT:
+            case rpLIGHTSPOTSOFT:
+                gLightingPacketCursor += 4;
+                *gLightingPacketCursor++ = pos->x;
+                *gLightingPacketCursor++ = pos->y;
+                *gLightingPacketCursor++ = pos->z;
+                *gLightingPacketCursor++ = light->radius;
+                *gLightingPacketCursor++ = at->x;
+                *gLightingPacketCursor++ = at->y;
+                *gLightingPacketCursor++ = at->z;
+                *gLightingPacketCursor++ = light->minusCosAngle;
+                gLightingPacketQuadwordCount += 3;
+                break;
+        }
+    }
+}
+
+void RpAtomicPS2AllObjInstanceTest(RpAtomic *atomic, RxPS2AllPipeData *ps2AllPipeData)
+{
+    RpAtomicPS2AllObjInstanceTestMacro(atomic, ps2AllPipeData);
+}
+
+/* RpAtomicPS2AllLightingSetup (name invented): the local lights' SkyAddAtomicLight is inlined (0x003921E4). The
+ * scales are a statement of their own: the game lays the reciprocal's block out before the square root's
+ * (0x00392090), what gcc does with an if-else in a do-while. */
+void RpAtomicPS2AllLightingSetup(RxPS2AllPipeData *ps2AllPipeData)
+{
+    RpAtomicPS2AllLightingSetupMacro(ps2AllPipeData);
+}
+
+/* Writes a light transform's matrix to the lights' packet, a row at a time with the scale after each and the
+ * translation's w last; no matrix means no lights. The writes are a statement of their own: the game aligns the else
+ * arm's label after them (0x00392354). The counts are written as unsigned constants: the game loads them with lui and
+ * ori (0x00392254, 0x00392358), how gcc writes an int's -5 or -1 in an unsigned variable. Name invented. */
+void SkyLightsPacketAddMatrix(const RwMatrix *matrix, RwReal scale, RwReal w)
+{
+    if (matrix)
+    {
+        MACRO_START
+        {
+            *gLightingPacketCursor++ = matrix->right.x;
+            *gLightingPacketCursor++ = matrix->right.y;
+            *gLightingPacketCursor++ = matrix->right.z;
+            *gLightingPacketCursor++ = scale;
+            *gLightingPacketCursor++ = matrix->up.x;
+            *gLightingPacketCursor++ = matrix->up.y;
+            *gLightingPacketCursor++ = matrix->up.z;
+            *gLightingPacketCursor++ = scale;
+            *gLightingPacketCursor++ = matrix->at.x;
+            *gLightingPacketCursor++ = matrix->at.y;
+            *gLightingPacketCursor++ = matrix->at.z;
+            *gLightingPacketCursor++ = scale;
+            gLightingPacketQuadwordCount = 0xFFFFFFFB;
+            *gLightingPacketCursor++ = matrix->pos.x;
+            *gLightingPacketCursor++ = matrix->pos.y;
+            *gLightingPacketCursor++ = matrix->pos.z;
+            *gLightingPacketCursor++ = w;
+        }
+        MACRO_STOP;
+    }
+    else
+    {
+        gLightingPacketQuadwordCount = 0xFFFFFFFF;
+    }
+}
+
+/* The default atomic object setup callback (name invented): nodePS2All.h's helpers in order, the instance test and
+ * the lighting as calls */
+RwBool RxPS2AllDefaultAtomicSetup(RxPS2AllPipeData *ps2AllPipeData, RwMatrix **transform)
+{
+    RpAtomic *atomic = (RpAtomic *)ps2AllPipeData->sourceObject;
+    SkyFrustumTestResult inFrustum;
+
+    RpAtomicPS2AllGetMeshHeaderMeshCacheMacro(atomic, ps2AllPipeData);
+    RpAtomicPS2AllMorphSetupMacro(atomic, ps2AllPipeData);
+    RpAtomicPS2AllObjInstanceTest(atomic, ps2AllPipeData);
+    RpAtomicPS2AllClearMacro(atomic);
+    RpAtomicPS2AllTransformSetupMacro(atomic, transform);
+    SkyAtomicPS2AllFrustumTest(atomic, &inFrustum);
+    SkyAtomicPS2AllPrimTypeTransTypeSetup(ps2AllPipeData, inFrustum);
+    RpAtomicPS2AllMatModulateSetupMacro(atomic, ps2AllPipeData);
+    RpAtomicPS2AllLightingSetup(ps2AllPipeData);
+
+    return TRUE;
+}
+
+/* Default PS2All resource allocation: sectors own their entries; a non-morphing atomic uses its geometry's. */
+RwResEntry *RpMeshPS2AllResEntryAllocCallBack(RxPS2AllPipeData *ps2AllPipeData, RwResEntry **repEntry, RwUInt32 size,
+                          RwResEntryDestroyNotify destroyNotify)
+{
+    void *owner = ps2AllPipeData->sourceObject;
+
+    if (*(const RwUInt8 *)owner == (RwUInt8)-1)
+        SkyPS2AllSectorResEntryAllocMacro(owner, repEntry, size, destroyNotify);
+    else
+        SkyPS2AllAtomicResEntryAllocMacro(ps2AllPipeData, owner, repEntry, size, destroyNotify);
+
+    return *repEntry;
+}
+
+/* The default material bridge (RenderWare's RpMeshPS2AllBridgeCallBack): nodePS2All.h's statements in order, a fifteen quadword
+ * header and one extra. The second zero quadword of an untextured mesh is a reload into $v1 (0x00392C60): DI()'s
+ * Status reload makes $v1 a spill register of the function, and reload rotates through those (ps2allbridge.h). */
+RwBool RpMeshPS2AllBridgeCallBack(RxPS2AllPipeData *ps2AllPipeData)
+{
+    RpMeshPS2AllAsyncTextureUploadMacro(ps2AllPipeData);
+    RpMeshPS2AllSyncTextureUploadMacro(ps2AllPipeData);
+    RpMeshPS2AllStartVIFUploadsMacro(0xF, 1);
+    RpMeshPS2AllGIFTagUploadMacro(ps2AllPipeData);
+    RpMeshPS2AllMatColUploadMacro(ps2AllPipeData);
+    RpMeshPS2AllSurfPropsUploadMacro(ps2AllPipeData);
+    RpMeshPS2AllClipInfoUploadMacro(ps2AllPipeData);
+    RpMeshPS2AllTextureStateUploadMacro(ps2AllPipeData);
+    RpMeshPS2AllVU1CodeIndexSetupMacro(ps2AllPipeData);
+    RpMeshPS2AllVU1CodeUploadMacro(ps2AllPipeData);
+    RpMeshPS2AllEndVIFUploadsMacro(ps2AllPipeData);
+    return TRUE;
+}
+
 /* The atomic material pipelines' instance callback (RpMeshPS2AllInstanceCallBack's for atomics): expands the mesh's vertices
  * into the batches of each cluster the node uploads, the interpolation's second morph target into the morph clusters.
  * Name invented.
@@ -1565,5 +1539,33 @@ RwBool RpAtomicPS2AllInstanceCallBack(RxPS2AllPipeData *ps2AllPipeData)
         });
     }
 
+    return TRUE;
+}
+
+/* The default mesh instance test (RpMeshPS2AllMeshInstanceTestCallBack): the game's pipelines call it too. A mesh
+ * whose vertex count isn't its instance data's is reinstanced, and so is one whose mesh header flags changed since it
+ * was instanced. The vertex count test is a statement of its own, as matinstance.c's RpMeshPS2AllTestNumVerts has it: its loop
+ * notes weigh the fan's count minus 2 so that local allocation gives it a register of its own, $v0 (0x00393E40).
+ * TODO(#1516): the resource entry reference is read ahead of that statement: local allocation then counts the
+ * reference's load at the function's loop depth and the entry's inside the statement, so the entry is coloured first
+ * and takes $v0, the reference $v1 (0x00393E1C), as the game has them; read inside, the two tie and the reference
+ * (born first) takes $v0. Where RenderWare's macro reads it isn't known. */
+RwBool RpMeshPS2AllMeshInstanceTestCallBack(RxPS2AllPipeData *ps2AllPipeData)
+{
+    RwResEntry **cacheEntryRef = ps2AllPipeData->cacheEntryRef;
+
+    MACRO_START
+    {
+        SkyResEntryHeader *header = (SkyResEntryHeader *)(*cacheEntryRef + 1);
+        RwUInt32 numVerts;
+
+        SkyMeshGetNumVertsMacro(numVerts, ps2AllPipeData);
+        if (numVerts != header->numVerts)
+            ps2AllPipeData->meshInstance |= rxINSTANCEINPUTDATACHANGE;
+    }
+    MACRO_STOP;
+    if (ps2AllPipeData->meshInstance & rxINSTANCEINPUTDATACHANGE)
+        return TRUE;
+    SkyMeshTestMeshIDMacro(ps2AllPipeData);
     return TRUE;
 }

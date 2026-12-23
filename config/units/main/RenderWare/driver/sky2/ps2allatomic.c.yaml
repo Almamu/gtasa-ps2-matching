@@ -1,6 +1,6 @@
 src: src/RenderWare/driver/sky2/ps2allatomic.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -ffast-math -fstrict-aliasing -fmove-all-movables -funroll-loops -freduce-all-givs -fno-common
+flags: -O2 -ffast-math -fstrict-aliasing -fmove-all-movables -funroll-loops -freduce-all-givs -fno-common
 matched:
 - nodePS2AllCSL
 - skyAtomicIndexTable

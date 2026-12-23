@@ -28,49 +28,6 @@ RwUInt32 rwDMAUnusedData0 = 1;
 RwUInt32 rwDMAUnusedData1 = 0;
 RwUInt32 rwDMAUnusedData2 = 0;
 RwUInt32 rwDMAUnusedData3 = 0;
-
-RwUInt8 rwDMAWaited;
-volatile RwUInt8 rwDMADispatching;
-volatile RwUInt8 _rwDMAFlipPending;
-RwUInt32 *rwDMADispatchPtr;
-RwUInt32 *rwDMADispatchEnd;
-RwUInt8 rwDMACurrentBuf;
-RwUInt32 *rwDMADmaBufs[2];
-RwUInt32 *rwDMABufCtrlPtr;
-
-/* The open packet: its write position in the scratchpad (_rwDMAPktPtr, RenderWare's name), the qword its GIF tag goes
- * in, the last DMA tag written, the scratchpad half being filled and where in main memory it's copied to (the other
- * names invented). */
-RwUInt128 *_rwDMAPktPtr;
-RwUInt128 *_rwDMAGIFTagPtr;
-RwUInt128 *_rwDMALastTag;
-volatile RwUInt8 _rwDMAFlipsQueued;
-RwUInt128 *rwDMASPRBase;
-RwUInt128 *rwDMASPRDest;
-/* The control entry of the last packet closed, written once its copy out of the scratchpad is waited for. */
-RwUInt128 *rwDMALastVIFPkt;
-RwUInt128 *rwDMALastGIFPkt;
-RwUInt32 rwDMALastPktType;
-RwUInt32 *rwDMALastCtrlPtr;
-/* The current buffer: its size, the top before the last allocation from it, the end of the PATH3 upload block, the
- * top and bottom of the space left in it and the end of the current block of control entries (names invented). */
-RwUInt32 rwDMADmaBufSize;
-RwUInt32 rwDMABufPrevTop;
-RwUInt32 rwDMAPath3End;
-RwUInt32 rwDMABufTop;
-/* Byte cursor; queued integer commands do not alias its update (0x0034E0D0-0x0034E0DC). */
-RwUInt8 *rwDMABufBottom;
-RwUInt32 *rwDMABufCtrlEnd;
-/* The open packet's start, GIF part, VIF direct tag and type (0x1101 VIF, 0x102 GIF, the top bit a DIRECT open). */
-RwUInt128 *rwDMAOpenPktStart;
-RwUInt128 *rwDMAOpenPktGIF;
-RwUInt32 rwDMADirectTag;
-RwUInt32 rwDMAOpenPktType;
-RwUInt8 rwDMAVsyncCnt;
-RwUInt8 _rwDMAFieldMode;
-/* The field the flip showed: written by the VSYNC handler, so volatile (the handler's odd-field arm keeps its store
- * out of the branch's delay slot, 0x0034D7F0) */
-volatile RwUInt8 _rwDMAFieldShown;
 /* The double buffer a flip shows, with the display registers and DMA chains for each frame and field (skygraphics.cpp's
  * skyDBuffDc; member names its) */
 typedef struct SkyDisplayRegisters
@@ -88,18 +45,61 @@ typedef struct SkyFlipData
     RwUInt32 *galleryPackets[4];
 } SkyFlipData;
 
-/* the double buffer the flips show (name invented, after its sceGsDBuffDc) */
-SkyFlipData skyDBuffDc;
-
-/* An XYOFFSET register's OFY word */
-#define SKYXYOFFSETY(_reg) (((RwUInt32 *)&(_reg))[1])
+/* The open packet: its write position in the scratchpad (_rwDMAPktPtr, RenderWare's name), the qword its GIF tag goes
+ * in, the last DMA tag written, the scratchpad half being filled and where in main memory it's copied to (the other
+ * names invented). */
+RwUInt128 *_rwDMAPktPtr;
+RwUInt128 *_rwDMAGIFTagPtr;
+RwUInt128 *_rwDMALastTag;
+RwUInt8 _rwDMAFieldMode;
+/* The field the flip showed: written by the VSYNC handler, so volatile (the handler's odd-field arm keeps its store
+ * out of the branch's delay slot, 0x0034D7F0) */
+volatile RwUInt8 _rwDMAFieldShown;
+volatile RwUInt8 _rwDMAFlipsQueued;
+volatile RwUInt8 _rwDMAFlipPending;
 
 /* The flip's frame and the buffers it shows, set by the flip's control entry. */
 RwUInt8 rwDMAFlipFrame;
 /* Two words after it that nothing refers to (names invented) */
 RwUInt32 rwDMAUnusedBss0;
 RwUInt32 rwDMAUnusedBss1;
+RwUInt128 *rwDMASPRBase;
+RwUInt128 *rwDMASPRDest;
+/* The control entry of the last packet closed, written once its copy out of the scratchpad is waited for. */
+RwUInt128 *rwDMALastVIFPkt;
+RwUInt128 *rwDMALastGIFPkt;
+RwUInt32 rwDMALastPktType;
+RwUInt32 *rwDMALastCtrlPtr;
+RwUInt32 *rwDMADmaBufs[2];
+/* The current buffer: its size, the top before the last allocation from it, the end of the PATH3 upload block, the
+ * top and bottom of the space left in it and the end of the current block of control entries (names invented). */
+RwUInt32 rwDMADmaBufSize;
+RwUInt8 rwDMACurrentBuf;
+RwUInt32 rwDMABufPrevTop;
+RwUInt32 rwDMAPath3End;
+RwUInt32 rwDMABufTop;
+/* Byte cursor; queued integer commands do not alias its update (0x0034E0D0-0x0034E0DC). */
+RwUInt8 *rwDMABufBottom;
+RwUInt32 *rwDMABufCtrlEnd;
+RwUInt32 *rwDMABufCtrlPtr;
+/* The open packet's start, GIF part, VIF direct tag and type (0x1101 VIF, 0x102 GIF, the top bit a DIRECT open). */
+RwUInt128 *rwDMAOpenPktStart;
+RwUInt128 *rwDMAOpenPktGIF;
+RwUInt32 rwDMADirectTag;
+RwUInt32 rwDMAOpenPktType;
+volatile RwUInt8 rwDMADispatching;
 SkyFlipData *rwDMAFlipBuffers;
+
+/* the double buffer the flips show (name invented, after its sceGsDBuffDc) */
+SkyFlipData skyDBuffDc;
+
+/* An XYOFFSET register's OFY word */
+#define SKYXYOFFSETY(_reg) (((RwUInt32 *)&(_reg))[1])
+RwUInt32 *rwDMADispatchPtr;
+RwUInt32 *rwDMADispatchEnd;
+
+RwUInt8 rwDMAWaited;
+RwUInt8 rwDMAVsyncCnt;
 void **rwDMAPURefs;
 RwUInt16 rwDMAPURefHead;
 RwUInt16 rwDMAPURefTail;
@@ -123,6 +123,12 @@ extern void _rwDMAQueueCtrl(void *addr, RwUInt32 cmd);
 extern RwBool _rwDMAOpenGIFPkt(RwUInt32 count);
 extern RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwUInt32 count);
 extern void *_rwDMAAllocPktData(RwUInt32 size, RwBool flush);
+extern void _rwDMAYieldCallbackSet(rwDMAYieldCallback callback);
+extern void _rwDMAMinVsyncCntSet(RwUInt8 minCnt);
+extern RwBool _rwDMAResumeQueue(void);
+extern void _rwDMAAddPURef(void *ref);
+extern void _rwDMAWaitQueue(void);
+extern RwUInt32 _rwDMAAllocBufData(RwUInt32 size, RwBool waitVIF1);
 extern void SkyDMARemoveHandlers(void);
 
 // eekernel.h maps DI and EI onto the kernel's DIntr and EIntr calls; the driver inlines DI's loop and EI

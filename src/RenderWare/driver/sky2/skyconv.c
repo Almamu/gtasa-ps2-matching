@@ -102,356 +102,77 @@ static RwUInt16 SkyRGBATo1555(const RwRGBA *color)
 // places (0x0064F1E8).
 static const RwUInt32 skyClutSwizzle[4] = {0, 16, 8, 24};
 
-// Converts an RwRGBA palette into the raster's locked palette in its pixel format (0x00362708). (GTA III's name)
-void copyRGBAPalette(RwRaster *raster, const RwRGBA *palette)
+extern const RwVideoMode *skyCurrentVideoMode;
+extern RwInt32 _rwImageFindAlphaType(const RwImage *image);
+extern RwInt32 _rwSkyFindMSB(RwUInt32 value);
+
+enum
 {
-    RwInt32 i;
+    skyTextureDimensionLimit = 1024,
+    skyImageFractionalAlpha = 3 // Inferred from the alpha classifier used at 0x003616A8.
+};
 
-    switch (raster->cFormat & skyRasterFormatMask)
-    {
-    case (rwRASTERFORMATPAL4 | rwRASTERFORMATDEFAULT) >> 8:
-    case (rwRASTERFORMATPAL4 | rwRASTERFORMAT1555) >> 8:
-    {
-        RwUInt16 *dst = (RwUInt16 *)raster->palette;
-
-        // TODO(#1413): spelled out rather than calling SkyRGBATo1555 as the other loops do: gcc 2.95 counts the
-        // inlined call's extra moves, which changes how it unrolls this 16-entry loop and which pointer ends it.
-        for (i = 0; i < 16; i++)
-        {
-            *dst++ = ((palette[i].blue << 7) & 0x7C00) | ((palette[i].green << 2) & 0x3E0) | (palette[i].red >> 3) |
-                     ((palette[i].alpha << 8) & 0x8000u);
-        }
-        SyncDCache(raster->palette, raster->palette + 16 * sizeof(RwUInt16) + 127);
-        break;
-    }
-    case (rwRASTERFORMATPAL4 | rwRASTERFORMAT8888) >> 8:
-    {
-        RwUInt32 *dst = (RwUInt32 *)raster->palette;
-
-        for (i = 0; i < 16; i++)
-        {
-            *dst++ = (palette[i].blue << 16) | (palette[i].green << 8) | palette[i].red |
-                     ((palette[i].alpha * skyAlphaToPixel) & 0xFF000000);
-        }
-        SyncDCache(raster->palette, raster->palette + 16 * sizeof(RwUInt32) + 127);
-        break;
-    }
-    case (rwRASTERFORMATPAL8 | rwRASTERFORMATDEFAULT) >> 8:
-    case (rwRASTERFORMATPAL8 | rwRASTERFORMAT1555) >> 8:
-    {
-        RwUInt16 *dst = (RwUInt16 *)raster->palette;
-
-        for (i = 0; i < 256; i++)
-        {
-            const RwRGBA *color = &palette[(i & 0xE7) | skyClutSwizzle[(i >> 3) & 3]];
-
-            dst[i] = SkyRGBATo1555(color);
-        }
-        SyncDCache(raster->palette, raster->palette + 256 * sizeof(RwUInt16) + 127);
-        break;
-    }
-    case (rwRASTERFORMATPAL8 | rwRASTERFORMAT8888) >> 8:
-    {
-        RwUInt32 *dst = (RwUInt32 *)raster->palette;
-
-        for (i = 0; i < 256; i++)
-        {
-            const RwRGBA *color = &palette[(i & 0xE7) | skyClutSwizzle[(i >> 3) & 3]];
-
-            dst[i] = (color->blue << 16) | (color->green << 8) | color->red |
-                     ((color->alpha * skyAlphaToPixel) & 0xFF000000);
-        }
-        SyncDCache(raster->palette, raster->palette + 256 * sizeof(RwUInt32) + 127);
-        break;
-    }
-    }
-}
-
-// Quantises a 32-bit (or 8-bit) image to the raster's palette size and fills both (expanded in place). (invented name)
-static RwBool SkyRasterQuantiseImage(RwRaster *raster, const RwImage *image)
+RwBool _rwSkyImageFindRasterFormat(void *rasterIn, void *imageIn, RwInt32 flags)
 {
-    RwPalQuant palQuant;
-    RwRGBA palette[RWPALQUANT_MAXCOLOR];
-    const RwInt32 numColors = 1 << raster->depth;
-    RwBool result = FALSE;
+    RwRaster *raster = (RwRaster *)rasterIn;
+    const RwImage *image = (const RwImage *)imageIn;
+    const RwInt32 rasterType = flags & rwRASTERTYPEMASK;
+    const RwUInt32 mipmapFlags = flags & (rwRASTERFORMATMIPMAP | rwRASTERFORMATAUTOMIPMAP);
 
-    if (RwPalQuantInit(&palQuant))
+    raster->width = image->width;
+    raster->height = image->height;
+    raster->cType = rasterType;
+    raster->cFlags = flags & ~rwRASTERTYPEMASK;
+    raster->depth = 0;
+
+    switch (raster->cType)
     {
-        RwUInt8 *pixels;
+    case rwRASTERTYPETEXTURE:
+    {
+        const RwInt32 alphaType = _rwImageFindAlphaType(image);
+        RwVideoMode mode;
+        RwInt32 format;
+        RwEngineGetVideoModeInfo(&mode, RwEngineGetCurrentVideoMode());
+        format = rwRASTERFORMAT8888;
+        if (mode.depth == 16 && alphaType != skyImageFractionalAlpha)
+            format = rwRASTERFORMAT1555;
 
-        RwPalQuantAddImage(&palQuant, (RwImage *)image, 1.0f);
-        RwPalQuantResolvePalette(palette, numColors, &palQuant);
-        pixels = raster->cpPixels;
-        RwPalQuantMatchImage(pixels, raster->stride, raster->depth, TRUE, &palQuant, (RwImage *)image);
-        SyncDCache(pixels, pixels + raster->stride * raster->height + 127);
-        copyRGBAPalette(raster, palette);
-        RwPalQuantTerm(&palQuant);
-        result = TRUE;
+        if (image->depth == 4)
+            format |= rwRASTERFORMATPAL4;
+        else if (image->depth == 8)
+            format |= rwRASTERFORMATPAL8;
+        raster->cFormat = (format >> 8) | (mipmapFlags >> 8);
+
+        raster->width = 1 << _rwSkyFindMSB(image->width);
+        if (raster->width > skyTextureDimensionLimit)
+            raster->width = skyTextureDimensionLimit;
+        raster->height = 1 << _rwSkyFindMSB(image->height);
+        if (raster->height > skyTextureDimensionLimit)
+            raster->height = skyTextureDimensionLimit;
+        return TRUE;
     }
-
-    return result;
-}
-
-// Fills a palettised raster from an image: palettised images keep their palette (a 4-bit raster packs two pixels to a
-// byte), 32-bit ones (and 8-bit ones going into 4 bits) are quantised first (0x00362B80).
-RwBool SkyRasterSetImageNormalPalettised(RwRaster *raster, const RwImage *image)
-{
-    RwUInt8 *dstPixels = raster->cpPixels;
-    RwUInt8 *srcPixels = image->cpPixels;
-    RwRGBA *srcPalette = image->palette;
-    RwBool result = TRUE;
-    RwInt32 x, y;
-
-    switch (raster->cFormat & skyPaletteFormatMask)
-    {
-    case rwRASTERFORMATPAL4 >> 8:
-        switch (image->depth)
-        {
-        case 4:
-            copyRGBAPalette(raster, srcPalette);
-            for (y = 0; y < image->height; y++)
-            {
-                RwUInt8 *dst = dstPixels;
-                RwUInt8 *src = srcPixels;
-
-                for (x = 0; x < image->width; x++)
-                {
-                    if ((x + raster->nOffsetX) & 1)
-                    {
-                        *dst &= 0x0F;
-                        *dst |= (*src & 0x0F) << 4;
-                        dst++;
-                    }
-                    else
-                    {
-                        *dst &= 0xF0;
-                        *dst |= *src & 0x0F;
-                    }
-                    src++;
-                }
-
-                srcPixels += image->stride;
-                dstPixels += raster->stride;
-            }
-            break;
-        case 8:
-        case 32:
-            result = SkyRasterQuantiseImage(raster, image);
-            break;
-        default:
-            result = FALSE;
-            break;
-        }
-        break;
-    case rwRASTERFORMATPAL8 >> 8:
-        switch (image->depth)
-        {
-        case 4:
-            copyRGBAPalette(raster, srcPalette);
-            for (y = 0; y < image->height; y++)
-            {
-                memcpy(dstPixels, srcPixels, image->width);
-                srcPixels += image->stride;
-                dstPixels += raster->stride;
-            }
-            break;
-        case 8:
-            copyRGBAPalette(raster, srcPalette);
-            for (y = 0; y < image->height; y++)
-            {
-                memcpy(dstPixels, srcPixels, image->width);
-                srcPixels += image->stride;
-                dstPixels += raster->stride;
-            }
-            break;
-        case 32:
-            result = SkyRasterQuantiseImage(raster, image);
-            break;
-        default:
-            result = FALSE;
-            break;
-        }
-        break;
+    case rwRASTERTYPENORMAL:
+        raster->cFormat = (flags & rwRASTERFORMATPIXELFORMATMASK) >> 8;
+        if (raster->cFormat == rwRASTERFORMATDEFAULT)
+            raster->cFormat = rwRASTERFORMAT1555 >> 8;
+        return TRUE;
+    case rwRASTERTYPECAMERA:
+    case rwRASTERTYPECAMERATEXTURE:
+        raster->cFormat = skyCurrentVideoMode->depth == 32 ? rwRASTERFORMAT8888 >> 8 : rwRASTERFORMAT1555 >> 8;
+        return TRUE;
     default:
-        result = FALSE;
         break;
+    case rwRASTERTYPEZBUFFER:
+        raster->cFormat = rwRASTERFORMATDEFAULT >> 8;
+        return TRUE;
     }
 
-    return result;
-}
-
-// Fills a true-colour raster from an image, a row at a time (0x00362F18).
-RwBool SkyRasterSetImageNormal(RwRaster *raster, const RwImage *image)
-{
-    RwUInt8 *dstPixels = raster->cpPixels;
-    RwUInt8 *srcPixels = image->cpPixels;
-    RwInt32 x, y;
-
-    switch (image->depth)
-    {
-    case 4:
-    case 8:
-    {
-        const RwRGBA *palette = image->palette;
-
-        for (y = 0; y < raster->height; y++)
-        {
-            switch (raster->cFormat & skyRasterFormatMask)
-            {
-            case rwRASTERFORMATDEFAULT >> 8:
-            case rwRASTERFORMAT1555 >> 8:
-            {
-                RwUInt16 *dst = (RwUInt16 *)dstPixels;
-
-                for (x = 0; x < raster->width; x++)
-                {
-                    const RwRGBA *color = &palette[srcPixels[x]];
-
-                    *dst++ = SkyRGBATo1555(color);
-                }
-                break;
-            }
-            case rwRASTERFORMAT888 >> 8:
-            {
-                RwUInt8 *dst = dstPixels;
-
-                for (x = 0; x < raster->width; x++)
-                {
-                    const RwRGBA *color = &palette[srcPixels[x]];
-                    const RwUInt32 pixel = color->red | skyPackedAlphaOne | (color->green << 8) | (color->blue << 16);
-
-                    *dst++ = pixel;
-                    *dst++ = pixel >> 8;
-                    *dst++ = pixel >> 16;
-                }
-                break;
-            }
-            case rwRASTERFORMAT8888 >> 8:
-            {
-                RwUInt32 *dst = (RwUInt32 *)dstPixels;
-
-                for (x = 0; x < raster->width; x++)
-                {
-                    const RwRGBA *color = &palette[srcPixels[x]];
-
-                    *dst++ = (color->blue << 16) | (color->green << 8) | color->red |
-                             ((color->alpha * skyAlphaToPixel) & 0xFF000000);
-                }
-                break;
-            }
-            default:
-                return FALSE;
-            }
-
-            SyncDCache(dstPixels, dstPixels + raster->stride + 127);
-            dstPixels += raster->stride;
-            srcPixels += image->stride;
-        }
-        break;
-    }
-    case 32:
-        for (y = 0; y < raster->height; y++)
-        {
-            switch (raster->cFormat & skyRasterFormatMask)
-            {
-            case rwRASTERFORMATDEFAULT >> 8:
-            case rwRASTERFORMAT1555 >> 8:
-            {
-                RwUInt16 *dst = (RwUInt16 *)dstPixels;
-                const RwRGBA *color = (const RwRGBA *)srcPixels;
-
-                for (x = 0; x < raster->width; x++)
-                {
-                    *dst++ = SkyRGBATo1555(color);
-                    color++;
-                }
-                break;
-            }
-            case rwRASTERFORMAT888 >> 8:
-            {
-                RwUInt8 *dst = dstPixels;
-                const RwRGBA *color = (const RwRGBA *)srcPixels;
-
-                for (x = 0; x < raster->width; x++)
-                {
-                    const RwUInt32 pixel = color->red | skyPackedAlphaOne | (color->green << 8) | (color->blue << 16);
-
-                    *dst++ = pixel;
-                    *dst++ = pixel >> 8;
-                    *dst++ = pixel >> 16;
-                    color++;
-                }
-                break;
-            }
-            case rwRASTERFORMAT8888 >> 8:
-            {
-                RwUInt32 *dst = (RwUInt32 *)dstPixels;
-                const RwRGBA *color = (const RwRGBA *)srcPixels;
-
-                for (x = 0; x < raster->width; x++)
-                {
-                    *dst++ = (color->blue << 16) | (color->green << 8) | color->red |
-                             ((color->alpha * skyAlphaToPixel) & 0xFF000000);
-                    color++;
-                }
-                break;
-            }
-            default:
-                return FALSE;
-            }
-
-            dstPixels += raster->stride;
-            srcPixels += image->stride;
-        }
-        break;
-    default:
-        return FALSE;
-    }
-
-    return TRUE;
+    return FALSE;
 }
 
 static inline RwBool RasterIsLocked(const RwRaster *raster, RwUInt32 flag)
 {
     return (raster->privateFlags & flag) != 0;
-}
-
-RwBool _rwSkyRasterSetImage(void *rasterIn, void *imageIn, RwInt32 unused)
-{
-    RwRaster *raster = (RwRaster *)rasterIn;
-    const RwImage *image = (const RwImage *)imageIn;
-    const RwBool rasterLocked = RasterIsLocked(raster, rwRASTERPIXELLOCKEDWRITE);
-    RwBool paletteLocked = FALSE;
-    RwBool success;
-
-    if (!rasterLocked && !RwRasterLock(raster, 0, rwRASTERLOCKWRITE))
-        return FALSE;
-
-    if (raster->cFormat & skyPaletteFormatMask)
-    {
-        paletteLocked = RasterIsLocked(raster, rwRASTERPALETTELOCKEDWRITE);
-        // The retail palette lock failure exits immediately (0x00363870).
-        if (!paletteLocked && !RwRasterLockPalette(raster, rwRASTERLOCKWRITE))
-            return FALSE;
-    }
-
-    switch (raster->cFormat & skyPaletteFormatMask)
-    {
-    case rwRASTERFORMATPAL4 >> 8:
-    case rwRASTERFORMATPAL8 >> 8:
-        success = SkyRasterSetImageNormalPalettised(raster, image);
-        break;
-    default:
-        success = SkyRasterSetImageNormal(raster, image);
-        break;
-    }
-
-    if ((raster->cFormat & skyPaletteFormatMask) && !paletteLocked)
-        RwRasterUnlockPalette(raster);
-    if (!rasterLocked)
-        RwRasterUnlock(raster);
-
-    return success;
 }
 
 // A 1555 pixel as an RwRGBA (expanded in place). (invented name)
@@ -796,70 +517,349 @@ RwBool _rwSkyImageGetRaster(void *imageIn, void *rasterIn, RwInt32 unused)
     return TRUE;
 }
 
-extern const RwVideoMode *skyCurrentVideoMode;
-extern RwInt32 _rwImageFindAlphaType(const RwImage *image);
-extern RwInt32 _rwSkyFindMSB(RwUInt32 value);
-
-enum
+// Converts an RwRGBA palette into the raster's locked palette in its pixel format (0x00362708). (GTA III's name)
+void copyRGBAPalette(RwRaster *raster, const RwRGBA *palette)
 {
-    skyTextureDimensionLimit = 1024,
-    skyImageFractionalAlpha = 3 // Inferred from the alpha classifier used at 0x003616A8.
-};
+    RwInt32 i;
 
-RwBool _rwSkyImageFindRasterFormat(void *rasterIn, void *imageIn, RwInt32 flags)
+    switch (raster->cFormat & skyRasterFormatMask)
+    {
+    case (rwRASTERFORMATPAL4 | rwRASTERFORMATDEFAULT) >> 8:
+    case (rwRASTERFORMATPAL4 | rwRASTERFORMAT1555) >> 8:
+    {
+        RwUInt16 *dst = (RwUInt16 *)raster->palette;
+
+        // TODO(#1413): spelled out rather than calling SkyRGBATo1555 as the other loops do: gcc 2.95 counts the
+        // inlined call's extra moves, which changes how it unrolls this 16-entry loop and which pointer ends it.
+        for (i = 0; i < 16; i++)
+        {
+            *dst++ = ((palette[i].blue << 7) & 0x7C00) | ((palette[i].green << 2) & 0x3E0) | (palette[i].red >> 3) |
+                     ((palette[i].alpha << 8) & 0x8000u);
+        }
+        SyncDCache(raster->palette, raster->palette + 16 * sizeof(RwUInt16) + 127);
+        break;
+    }
+    case (rwRASTERFORMATPAL4 | rwRASTERFORMAT8888) >> 8:
+    {
+        RwUInt32 *dst = (RwUInt32 *)raster->palette;
+
+        for (i = 0; i < 16; i++)
+        {
+            *dst++ = (palette[i].blue << 16) | (palette[i].green << 8) | palette[i].red |
+                     ((palette[i].alpha * skyAlphaToPixel) & 0xFF000000);
+        }
+        SyncDCache(raster->palette, raster->palette + 16 * sizeof(RwUInt32) + 127);
+        break;
+    }
+    case (rwRASTERFORMATPAL8 | rwRASTERFORMATDEFAULT) >> 8:
+    case (rwRASTERFORMATPAL8 | rwRASTERFORMAT1555) >> 8:
+    {
+        RwUInt16 *dst = (RwUInt16 *)raster->palette;
+
+        for (i = 0; i < 256; i++)
+        {
+            const RwRGBA *color = &palette[(i & 0xE7) | skyClutSwizzle[(i >> 3) & 3]];
+
+            dst[i] = SkyRGBATo1555(color);
+        }
+        SyncDCache(raster->palette, raster->palette + 256 * sizeof(RwUInt16) + 127);
+        break;
+    }
+    case (rwRASTERFORMATPAL8 | rwRASTERFORMAT8888) >> 8:
+    {
+        RwUInt32 *dst = (RwUInt32 *)raster->palette;
+
+        for (i = 0; i < 256; i++)
+        {
+            const RwRGBA *color = &palette[(i & 0xE7) | skyClutSwizzle[(i >> 3) & 3]];
+
+            dst[i] = (color->blue << 16) | (color->green << 8) | color->red |
+                     ((color->alpha * skyAlphaToPixel) & 0xFF000000);
+        }
+        SyncDCache(raster->palette, raster->palette + 256 * sizeof(RwUInt32) + 127);
+        break;
+    }
+    }
+}
+
+// Quantises a 32-bit (or 8-bit) image to the raster's palette size and fills both (expanded in place). (invented name)
+static RwBool SkyRasterQuantiseImage(RwRaster *raster, const RwImage *image)
+{
+    RwPalQuant palQuant;
+    RwRGBA palette[RWPALQUANT_MAXCOLOR];
+    const RwInt32 numColors = 1 << raster->depth;
+    RwBool result = FALSE;
+
+    if (RwPalQuantInit(&palQuant))
+    {
+        RwUInt8 *pixels;
+
+        RwPalQuantAddImage(&palQuant, (RwImage *)image, 1.0f);
+        RwPalQuantResolvePalette(palette, numColors, &palQuant);
+        pixels = raster->cpPixels;
+        RwPalQuantMatchImage(pixels, raster->stride, raster->depth, TRUE, &palQuant, (RwImage *)image);
+        SyncDCache(pixels, pixels + raster->stride * raster->height + 127);
+        copyRGBAPalette(raster, palette);
+        RwPalQuantTerm(&palQuant);
+        result = TRUE;
+    }
+
+    return result;
+}
+
+// Fills a palettised raster from an image: palettised images keep their palette (a 4-bit raster packs two pixels to a
+// byte), 32-bit ones (and 8-bit ones going into 4 bits) are quantised first (0x00362B80).
+RwBool SkyRasterSetImageNormalPalettised(RwRaster *raster, const RwImage *image)
+{
+    RwUInt8 *dstPixels = raster->cpPixels;
+    RwUInt8 *srcPixels = image->cpPixels;
+    RwRGBA *srcPalette = image->palette;
+    RwBool result = TRUE;
+    RwInt32 x, y;
+
+    switch (raster->cFormat & skyPaletteFormatMask)
+    {
+    case rwRASTERFORMATPAL4 >> 8:
+        switch (image->depth)
+        {
+        case 4:
+            copyRGBAPalette(raster, srcPalette);
+            for (y = 0; y < image->height; y++)
+            {
+                RwUInt8 *dst = dstPixels;
+                RwUInt8 *src = srcPixels;
+
+                for (x = 0; x < image->width; x++)
+                {
+                    if ((x + raster->nOffsetX) & 1)
+                    {
+                        *dst &= 0x0F;
+                        *dst |= (*src & 0x0F) << 4;
+                        dst++;
+                    }
+                    else
+                    {
+                        *dst &= 0xF0;
+                        *dst |= *src & 0x0F;
+                    }
+                    src++;
+                }
+
+                srcPixels += image->stride;
+                dstPixels += raster->stride;
+            }
+            break;
+        case 8:
+        case 32:
+            result = SkyRasterQuantiseImage(raster, image);
+            break;
+        default:
+            result = FALSE;
+            break;
+        }
+        break;
+    case rwRASTERFORMATPAL8 >> 8:
+        switch (image->depth)
+        {
+        case 4:
+            copyRGBAPalette(raster, srcPalette);
+            for (y = 0; y < image->height; y++)
+            {
+                memcpy(dstPixels, srcPixels, image->width);
+                srcPixels += image->stride;
+                dstPixels += raster->stride;
+            }
+            break;
+        case 8:
+            copyRGBAPalette(raster, srcPalette);
+            for (y = 0; y < image->height; y++)
+            {
+                memcpy(dstPixels, srcPixels, image->width);
+                srcPixels += image->stride;
+                dstPixels += raster->stride;
+            }
+            break;
+        case 32:
+            result = SkyRasterQuantiseImage(raster, image);
+            break;
+        default:
+            result = FALSE;
+            break;
+        }
+        break;
+    default:
+        result = FALSE;
+        break;
+    }
+
+    return result;
+}
+
+// Fills a true-colour raster from an image, a row at a time (0x00362F18).
+RwBool SkyRasterSetImageNormal(RwRaster *raster, const RwImage *image)
+{
+    RwUInt8 *dstPixels = raster->cpPixels;
+    RwUInt8 *srcPixels = image->cpPixels;
+    RwInt32 x, y;
+
+    switch (image->depth)
+    {
+    case 4:
+    case 8:
+    {
+        const RwRGBA *palette = image->palette;
+
+        for (y = 0; y < raster->height; y++)
+        {
+            switch (raster->cFormat & skyRasterFormatMask)
+            {
+            case rwRASTERFORMATDEFAULT >> 8:
+            case rwRASTERFORMAT1555 >> 8:
+            {
+                RwUInt16 *dst = (RwUInt16 *)dstPixels;
+
+                for (x = 0; x < raster->width; x++)
+                {
+                    const RwRGBA *color = &palette[srcPixels[x]];
+
+                    *dst++ = SkyRGBATo1555(color);
+                }
+                break;
+            }
+            case rwRASTERFORMAT888 >> 8:
+            {
+                RwUInt8 *dst = dstPixels;
+
+                for (x = 0; x < raster->width; x++)
+                {
+                    const RwRGBA *color = &palette[srcPixels[x]];
+                    const RwUInt32 pixel = color->red | skyPackedAlphaOne | (color->green << 8) | (color->blue << 16);
+
+                    *dst++ = pixel;
+                    *dst++ = pixel >> 8;
+                    *dst++ = pixel >> 16;
+                }
+                break;
+            }
+            case rwRASTERFORMAT8888 >> 8:
+            {
+                RwUInt32 *dst = (RwUInt32 *)dstPixels;
+
+                for (x = 0; x < raster->width; x++)
+                {
+                    const RwRGBA *color = &palette[srcPixels[x]];
+
+                    *dst++ = (color->blue << 16) | (color->green << 8) | color->red |
+                             ((color->alpha * skyAlphaToPixel) & 0xFF000000);
+                }
+                break;
+            }
+            default:
+                return FALSE;
+            }
+
+            SyncDCache(dstPixels, dstPixels + raster->stride + 127);
+            dstPixels += raster->stride;
+            srcPixels += image->stride;
+        }
+        break;
+    }
+    case 32:
+        for (y = 0; y < raster->height; y++)
+        {
+            switch (raster->cFormat & skyRasterFormatMask)
+            {
+            case rwRASTERFORMATDEFAULT >> 8:
+            case rwRASTERFORMAT1555 >> 8:
+            {
+                RwUInt16 *dst = (RwUInt16 *)dstPixels;
+                const RwRGBA *color = (const RwRGBA *)srcPixels;
+
+                for (x = 0; x < raster->width; x++)
+                {
+                    *dst++ = SkyRGBATo1555(color);
+                    color++;
+                }
+                break;
+            }
+            case rwRASTERFORMAT888 >> 8:
+            {
+                RwUInt8 *dst = dstPixels;
+                const RwRGBA *color = (const RwRGBA *)srcPixels;
+
+                for (x = 0; x < raster->width; x++)
+                {
+                    const RwUInt32 pixel = color->red | skyPackedAlphaOne | (color->green << 8) | (color->blue << 16);
+
+                    *dst++ = pixel;
+                    *dst++ = pixel >> 8;
+                    *dst++ = pixel >> 16;
+                    color++;
+                }
+                break;
+            }
+            case rwRASTERFORMAT8888 >> 8:
+            {
+                RwUInt32 *dst = (RwUInt32 *)dstPixels;
+                const RwRGBA *color = (const RwRGBA *)srcPixels;
+
+                for (x = 0; x < raster->width; x++)
+                {
+                    *dst++ = (color->blue << 16) | (color->green << 8) | color->red |
+                             ((color->alpha * skyAlphaToPixel) & 0xFF000000);
+                    color++;
+                }
+                break;
+            }
+            default:
+                return FALSE;
+            }
+
+            dstPixels += raster->stride;
+            srcPixels += image->stride;
+        }
+        break;
+    default:
+        return FALSE;
+    }
+
+    return TRUE;
+}
+
+RwBool _rwSkyRasterSetImage(void *rasterIn, void *imageIn, RwInt32 unused)
 {
     RwRaster *raster = (RwRaster *)rasterIn;
     const RwImage *image = (const RwImage *)imageIn;
-    const RwInt32 rasterType = flags & rwRASTERTYPEMASK;
-    const RwUInt32 mipmapFlags = flags & (rwRASTERFORMATMIPMAP | rwRASTERFORMATAUTOMIPMAP);
+    const RwBool rasterLocked = RasterIsLocked(raster, rwRASTERPIXELLOCKEDWRITE);
+    RwBool paletteLocked = FALSE;
+    RwBool success;
 
-    raster->width = image->width;
-    raster->height = image->height;
-    raster->cType = rasterType;
-    raster->cFlags = flags & ~rwRASTERTYPEMASK;
-    raster->depth = 0;
+    if (!rasterLocked && !RwRasterLock(raster, 0, rwRASTERLOCKWRITE))
+        return FALSE;
 
-    switch (raster->cType)
+    if (raster->cFormat & skyPaletteFormatMask)
     {
-    case rwRASTERTYPETEXTURE:
-    {
-        const RwInt32 alphaType = _rwImageFindAlphaType(image);
-        RwVideoMode mode;
-        RwInt32 format;
-        RwEngineGetVideoModeInfo(&mode, RwEngineGetCurrentVideoMode());
-        format = rwRASTERFORMAT8888;
-        if (mode.depth == 16 && alphaType != skyImageFractionalAlpha)
-            format = rwRASTERFORMAT1555;
-
-        if (image->depth == 4)
-            format |= rwRASTERFORMATPAL4;
-        else if (image->depth == 8)
-            format |= rwRASTERFORMATPAL8;
-        raster->cFormat = (format >> 8) | (mipmapFlags >> 8);
-
-        raster->width = 1 << _rwSkyFindMSB(image->width);
-        if (raster->width > skyTextureDimensionLimit)
-            raster->width = skyTextureDimensionLimit;
-        raster->height = 1 << _rwSkyFindMSB(image->height);
-        if (raster->height > skyTextureDimensionLimit)
-            raster->height = skyTextureDimensionLimit;
-        return TRUE;
+        paletteLocked = RasterIsLocked(raster, rwRASTERPALETTELOCKEDWRITE);
+        // The retail palette lock failure exits immediately (0x00363870).
+        if (!paletteLocked && !RwRasterLockPalette(raster, rwRASTERLOCKWRITE))
+            return FALSE;
     }
-    case rwRASTERTYPENORMAL:
-        raster->cFormat = (flags & rwRASTERFORMATPIXELFORMATMASK) >> 8;
-        if (raster->cFormat == rwRASTERFORMATDEFAULT)
-            raster->cFormat = rwRASTERFORMAT1555 >> 8;
-        return TRUE;
-    case rwRASTERTYPECAMERA:
-    case rwRASTERTYPECAMERATEXTURE:
-        raster->cFormat = skyCurrentVideoMode->depth == 32 ? rwRASTERFORMAT8888 >> 8 : rwRASTERFORMAT1555 >> 8;
-        return TRUE;
-    default:
+
+    switch (raster->cFormat & skyPaletteFormatMask)
+    {
+    case rwRASTERFORMATPAL4 >> 8:
+    case rwRASTERFORMATPAL8 >> 8:
+        success = SkyRasterSetImageNormalPalettised(raster, image);
         break;
-    case rwRASTERTYPEZBUFFER:
-        raster->cFormat = rwRASTERFORMATDEFAULT >> 8;
-        return TRUE;
+    default:
+        success = SkyRasterSetImageNormal(raster, image);
+        break;
     }
 
-    return FALSE;
+    if ((raster->cFormat & skyPaletteFormatMask) && !paletteLocked)
+        RwRasterUnlockPalette(raster);
+    if (!rasterLocked)
+        RwRasterUnlock(raster);
+
+    return success;
 }

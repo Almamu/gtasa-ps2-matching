@@ -127,7 +127,7 @@ extern RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
 
 /* The texture filter mode's TEX1_1 bits (matinstance.c's _rpMeshPS2AllTex1FilterSetup, the game's bridges call it), static here so
  * the units that use RpMeshPS2AllSyncTextureUploadMacro inline it */
-static void SkyTex1FilterSetup(RwTextureFilterMode filtering)
+static inline void SkyTex1FilterSetup(RwTextureFilterMode filtering)
 {
     u_long tex1 = skyTex1_1 & ~0x1E0L;
 

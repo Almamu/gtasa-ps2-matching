@@ -19,9 +19,6 @@ struct SkyDispatchModel
 typedef void (*SkyCopyIndexedPrimitive)(const SkyDispatchModel *, const void *, RwIm2DVertex *, RwImVertexIndex *, RwInt32);
 
 enum { rxSKYTRANSTYPEFOG = 1, rxSKYTRANSTYPEISO = 8 };
-
-// The transform flag byte (the SDK's skyTransType, 0x00366A20).
-RwUInt8 skyTransType = 0;
 extern const SkyDispatchModel dispatchModel2DFog;
 extern const SkyDispatchModel dispatchModel2DNoFog;
 typedef void (*SkyCopyPrimitive)(const SkyDispatchModel *, const void *, RwIm2DVertex *, RwInt32);
@@ -33,17 +30,8 @@ extern void addCopyVU1Line(const SkyDispatchModel *, const void *, RwIm2DVertex 
 extern void addCopyVU1Triangle(const SkyDispatchModel *, const void *, RwIm2DVertex *, RwIm2DVertex *, RwIm2DVertex *);
 
 extern RwUInt128 *_rwDMAPktPtr;
-RwUInt128 skyVU1CloseCntTag = 0;
-RwUInt128 skyVU1CntTag = 0;
 extern RwUInt128 skyVifFlushQW;
 extern RwUInt128 runCmd128; /* the VIF command that starts the VU1 code (GTA III's name) */
-RwUInt32 maxCopyLinePacketSize = 0; /* GTA III's name; unsigned: the batch size search compares unsigned (0x00364424) */
-RwUInt32 maxCopyTriPacketSize = 0; /* GTA III's name */
-/* four words after it that nothing refers to, the first two 1 (names invented) */
-RwUInt32 skyInstUnused1 = 1;
-RwUInt32 skyInstUnused2 = 1;
-RwUInt32 skyInstUnused3 = 0;
-RwUInt32 skyInstUnused4 = 0;
 
 #define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
 #define ADD_TO_LOCAL_PKT(_q) MACRO_START { *pkt++ = (_q); } MACRO_STOP
@@ -55,18 +43,48 @@ RwUInt32 skyInstUnused4 = 0;
 extern void closeVU1Batch(void);
 extern RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwUInt32 count);
 extern u_long skyPrim_State;
+
+RwUInt128 skyVU1ContinueQW = 0;
+RwUInt128 skyDmaCnt10Tag = 0;
+RwUInt128 skyVU1CloseCntTag = 0;
+RwUInt128 skyVU1CntTag = 0;
+RwUInt128 skyDmaRet1Tag = 0;
 RwUInt128 gifTag128 = 0; /* the GIF tag's shadow, PRIM in bits 47-57 (GTA III's RW patches PRIM into gifTagPrim128 instead) */
+
+RwUInt128 skyGifTagCopy = 0;
+RwUInt128 skyVifFlush3QW = 0;
+/* the VU1 code's initial upload, SyncDCache'd as a whole (0x00364508) */
+RwUInt128 skyVU1InitUpload[10] = {0};
+RwUInt128 skyFarClipQW = 0;
+RwUInt128 skyGuardScaleFogQW = 0;
+RwUInt128 skyCamSizeZScaleQW = 0;
+RwUInt128 skyZShiftQW = 0;
+RwUInt128 skyScreenCentreQW = 0;
 RwUInt128 skyVifBaseOffsetQW = 0;
+
+RwUInt128 skyVifFlushHighQW = 0;
+RwUInt128 skyDmaCnt0Tag = 0;
 RwUInt128 skyColScale = 0;
 RwUInt128 skyColScaleModulated = 0;
 RwUInt128 skyVU1HeaderUnpackTag = 0;
+RwUInt128 skyVU1MatrixUnpackTag = 0;
 RwUInt128 skyScreenOffsetQW = 0;
+
+// The transform flag byte (the SDK's skyTransType, 0x00366A20).
+RwUInt8 skyTransType = 0;
 const void *skyUploadedCode = NULL; /* the VU1 code last sent */
 /* the material pipelines' and render states' VU1 settings (ps2allmaterial.c, skyrenderstate.cpp; RenderWare's names) */
 RwUInt32 skyUserSwitch1 = 0;
 RwUInt32 skyUserSwitch2 = 0;
 RwBool skyTSClipperMode = FALSE;
 RwBool skyTLClipperMode = TRUE;
+RwUInt32 maxCopyLinePacketSize = 0; /* GTA III's name; unsigned: the batch size search compares unsigned (0x00364424) */
+RwUInt32 maxCopyTriPacketSize = 0; /* GTA III's name */
+/* four words after it that nothing refers to, the first two 1 (names invented) */
+RwUInt32 skyInstUnused1 = 1;
+RwUInt32 skyInstUnused2 = 1;
+RwUInt32 skyInstUnused3 = 0;
+RwUInt32 skyInstUnused4 = 0;
 
 /* The 2D dispatch models' openVU1 (name invented): reserves the batch's packet space and sends the qwords that start
  * it, the GIF tag with the primitive's PRIM among them, and an MPG of the batch's microcode when another one is loaded */
@@ -115,15 +133,8 @@ extern const RwUInt32 vu_005A3020[];
 
 const SkyDispatchModel dispatchModel2DNoFog = {openVU1Batch2D, vu_005A2EC0, vu_005A3020};
 const SkyDispatchModel dispatchModel2DFog = {openVU1Batch2D, vu_005A2A50, vu_005A2C50};
-
-RwUInt128 skyGifTagCopy = 0;
 extern RwUInt128 skyZeroQW;
 extern RwUInt128 skyNearClipQW;
-RwUInt128 skyFarClipQW = 0;
-RwUInt128 skyGuardScaleFogQW = 0;
-RwUInt128 skyCamSizeZScaleQW = 0;
-RwUInt128 skyZShiftQW = 0;
-RwUInt128 skyScreenCentreQW = 0;
 
 /* A matrix row as a quadword, x and y in the low half, z in both words of the high one, through the caller's vec,
  * tmp, tmp1 and ltmp as the GIF macros use theirs: the row pointer is the function's (assigned per row, so global
@@ -212,8 +223,6 @@ RwBool openVU1MatrixBatch(RwInt32 primType, const void *code, const RwMatrix *ma
     return TRUE;
 }
 
-RwUInt128 skyVifFlushHighQW = 0;
-
 /* Takes the DMA packet's write position as the local packet and starts it with a DMA cnt tag of qwc qwords (name
  * invented). TODO(#1514): a statement macro of its own, as the game's schedule shows: the tag's constant and zero
  * only come after the packet pointer's load (0x00363E94), which only a barrier on the load gives */
@@ -282,6 +291,115 @@ RwBool openVU1LightingBatch(const RwMatrix *matrix, const RwUInt128 *data, RwUIn
     CLOSE_LOCAL_PKT();
 
     return TRUE;
+}
+
+/* Ends a VU1 dispatch: the qwords initVu1DispatchStuff builds at 0x00600F70, 0x00600F60 and 0x00600FF0 around a
+ * FLUSH. Name invented. */
+void closeVU1Batch(void)
+{
+    RwUInt128 ltmp;
+
+    ADD_TO_PKT(skyVU1CntTag);
+    MAKE128(ltmp, 0L, 0x11000000L);
+    ADD_TO_PKT(ltmp);
+    ADD_TO_PKT(skyVU1CloseCntTag);
+    ADD_TO_PKT(skyVifFlushQW);
+}
+extern const RwVideoMode *skyCurrentVideoMode;
+/* the guard band's half size: a literal both this file and the other sky2 file use (the game's one
+ * pool entry at 0x663240 is the linker sharing them) */
+#define SKYGUARDBANDHALFSIZE ((RwReal)2047.9374f)
+#define QWFLOATS(_q) ((RwReal *)&(_q))
+#define QWWORDS(_q) ((RwUInt32 *)&(_q))
+
+/* Builds the VU1 dispatch's constant qwords: the DMA and VIF tags the dispatches send, the guard band's scale and
+ * the batch sizes that fit VU1's memory (name from _rwSkyOverloadPipelines' call, 0x00366A08). The tags here are
+ * per the VIF codes they hold (0x11 FLUSH, 0x15 MSCALF, 0x17 MSCNT, 0x6C UNPACK V4-32). Each tag is written straight
+ * into its global (the asm's output a pseudo of its own, which local-alloc leaves to the stack when it runs out of
+ * registers: the game makes them all first and spills six, 0x003641D0-0x0036428C), the nonzero high halves through
+ * tmp1. The guard band's scale comes after the UNPACK tags: its stores are then the first of the floats' and its
+ * address registers short-lived ($s5 and $v1, 0x00364330), which leaves six tags (skyVU1MatrixUnpackTag to skyVU1CntTag) on the
+ * stack and gives skyVU1InitUpload + 16's %hi (gcse's PRE copy at the end of the first block) $s5 across the batch-size
+ * loops (0x003643B0). The clip qwords' values are float literals (the .lit4 loads at 0x00364354 and 0x00364378): a
+ * constant isn't a load before sched2, so it waits for the scale's stores there, where a global's load ahead of them
+ * has to stay ahead.
+ * The batch sizes count up past the last one that fits and step back (the restore store after each loop,
+ * 0x00364430), with the 32 on the GIF tags' term: the vertices' qwords and the 32 in a term of their own after it,
+ * whose literal fold moves onto the first term, so the sum adds the tags' term first (0x0036441C-0x00364420).
+ * skyVifFlushQW's high half is tmp1's zero, set after tmp (cse would otherwise make tmp1's 0x11000000 its low half),
+ * and the upload's first qword is zeroed before its tag, so cse bases the tail on &skyVU1InitUpload[1] (0x003644C8). */
+void initVu1DispatchStuff(void)
+{
+    u_long tmp, tmp1;
+
+    tmp = 0x1000000DL;
+    tmp1 = (u_long)0x6C0D03F0 << 32;
+    MAKE128(skyVU1MatrixUnpackTag, tmp1, tmp);
+    tmp = 0x10000003L;
+    tmp1 = (u_long)0x6C0303F9 << 32;
+    MAKE128(skyVU1HeaderUnpackTag, tmp1, tmp);
+    QWFLOATS(skyGuardScaleFogQW)[0] =
+        (RwReal)skyCurrentVideoMode->width / (SKYGUARDBANDHALFSIZE - (RwReal)(skyCurrentVideoMode->width >> 1));
+    QWFLOATS(skyGuardScaleFogQW)[1] =
+        (RwReal)skyCurrentVideoMode->height / (SKYGUARDBANDHALFSIZE - (RwReal)(skyCurrentVideoMode->height >> 1));
+    MAKE128(skyZeroQW, 0L, 0L);
+    tmp = ((u_long)0x30004000 << 32) | 1;
+    tmp1 = 0x412L;
+    MAKE128(gifTag128, tmp1, tmp);
+    tmp = 0x10000001L;
+    MAKE128(skyVU1CloseCntTag, 0L, tmp);
+    tmp = 0x60000001L;
+    MAKE128(skyDmaRet1Tag, 0L, tmp);
+    tmp = 0x10000001L;
+    MAKE128(skyVU1CntTag, 0L, tmp);
+    tmp = 0x1000000AL;
+    MAKE128(skyDmaCnt10Tag, 0L, tmp);
+    tmp = ((u_long)0x15000000 << 32) | 0x11000000;
+    MAKE128(runCmd128, 0L, tmp);
+    tmp = ((u_long)0x17000000 << 32) | 0x10000000;
+    MAKE128(skyVU1ContinueQW, 0L, tmp);
+    tmp = 0x11000000L;
+    MAKE128(skyVifFlushHighQW, tmp, 0L);
+    tmp = 0x10000000L;
+    MAKE128(skyDmaCnt0Tag, 0L, tmp);
+    tmp = ((u_long)0x020001E1 << 32) | 0x03000000;
+    MAKE128(skyVifBaseOffsetQW, 0L, tmp);
+
+    QWFLOATS(skyColScaleModulated)[0] = 0.50200003f;
+    QWFLOATS(skyColScaleModulated)[1] = 0.50200003f;
+    QWFLOATS(skyColScaleModulated)[2] = 0.50200003f;
+    QWFLOATS(skyColScaleModulated)[3] = 0.50200003f;
+    QWFLOATS(skyColScale)[0] = 1.0000392f;
+    QWFLOATS(skyColScale)[1] = 1.0000392f;
+    QWFLOATS(skyColScale)[2] = 1.0000392f;
+    QWFLOATS(skyColScale)[3] = 0.50200003f;
+
+    /* the most vertices a batch takes: 12 qwords each, a GIF tag's 3 for each 16, and 32 more within 511 */
+    maxCopyTriPacketSize = 0;
+    do
+        maxCopyTriPacketSize++;
+    while (((maxCopyTriPacketSize + 15) >> 4) * 3 + (maxCopyTriPacketSize * 12 + 32) < 0x1FF);
+    maxCopyTriPacketSize--;
+    maxCopyLinePacketSize = 0;
+    do
+        maxCopyLinePacketSize++;
+    while (((maxCopyLinePacketSize + 15) >> 4) * 3 + (maxCopyLinePacketSize * 12 + 32) < 0x1FF);
+    maxCopyLinePacketSize--;
+
+    tmp = ((u_long)0x11000000 << 32) | 0x11000000;
+    tmp1 = 0x11000000L;
+    MAKE128(skyVifFlush3QW, tmp1, tmp);
+    tmp = 0x11000000L;
+    tmp1 = 0L;
+    MAKE128(skyVifFlushQW, tmp1, tmp);
+    QWWORDS(skyVU1InitUpload[1])[0] = 0;
+    QWWORDS(skyVU1InitUpload[1])[1] = 0;
+    QWWORDS(skyVU1InitUpload[1])[2] = 0;
+    QWWORDS(skyVU1InitUpload[1])[3] = 0;
+    tmp = 0x10000001L;
+    tmp1 = 0x6C0103D401000404L;
+    MAKE128(skyVU1InitUpload[0], tmp1, tmp);
+    SyncDCache(skyVU1InitUpload, (RwUInt8 *)&skyVU1InitUpload[10] - 1);
 }
 
 /* Sends one 2D line to VU1: its two vertices of four qwords each between the batch header and the end-of-batch qword
@@ -358,8 +476,6 @@ void addCopyVU1Triangle(const SkyDispatchModel *model, const void *data, RwIm2DV
         closeVU1Batch();
     }
 }
-
-RwUInt128 skyVU1ContinueQW = 0;
 
 /* SkyAddCopyVU1PrimFuncArray's line list (name invented): sends the lines in batches of up to maxCopyLinePacketSize, each batch in
  * chunks of up to 16 lines behind their GIF tag; the first chunk ends with runCmd128, the others with skyVU1ContinueQW.
@@ -970,161 +1086,6 @@ SkyCopyIndexedPrimitive SkyAddCopyVU1IndPrimFuncArray[6] = {
     NULL, addCopyVU1IndLineList, addCopyVU1IndPolyLine, addCopyVU1IndTriList, addCopyVU1IndTriStrip, addCopyVU1IndTriFan
 };
 
-/* Ends a VU1 dispatch: the qwords initVu1DispatchStuff builds at 0x00600F70, 0x00600F60 and 0x00600FF0 around a
- * FLUSH. Name invented. */
-void closeVU1Batch(void)
-{
-    RwUInt128 ltmp;
-
-    ADD_TO_PKT(skyVU1CntTag);
-    MAKE128(ltmp, 0L, 0x11000000L);
-    ADD_TO_PKT(ltmp);
-    ADD_TO_PKT(skyVU1CloseCntTag);
-    ADD_TO_PKT(skyVifFlushQW);
-}
-RwUInt128 skyDmaCnt10Tag = 0;
-RwUInt128 skyDmaRet1Tag = 0;
-extern const RwVideoMode *skyCurrentVideoMode;
-/* the guard band's half size: a literal both this file and the other sky2 file use (the game's one
- * pool entry at 0x663240 is the linker sharing them) */
-#define SKYGUARDBANDHALFSIZE ((RwReal)2047.9374f)
-#define QWFLOATS(_q) ((RwReal *)&(_q))
-#define QWWORDS(_q) ((RwUInt32 *)&(_q))
-RwUInt128 skyVifFlush3QW = 0;
-/* the VU1 code's initial upload, SyncDCache'd as a whole (0x00364508) */
-RwUInt128 skyVU1InitUpload[10] = {0};
-RwUInt128 skyDmaCnt0Tag = 0;
-RwUInt128 skyVU1MatrixUnpackTag = 0;
-
-/* Builds the VU1 dispatch's constant qwords: the DMA and VIF tags the dispatches send, the guard band's scale and
- * the batch sizes that fit VU1's memory (name from _rwSkyOverloadPipelines' call, 0x00366A08). The tags here are
- * per the VIF codes they hold (0x11 FLUSH, 0x15 MSCALF, 0x17 MSCNT, 0x6C UNPACK V4-32). Each tag is written straight
- * into its global (the asm's output a pseudo of its own, which local-alloc leaves to the stack when it runs out of
- * registers: the game makes them all first and spills six, 0x003641D0-0x0036428C), the nonzero high halves through
- * tmp1. The guard band's scale comes after the UNPACK tags: its stores are then the first of the floats' and its
- * address registers short-lived ($s5 and $v1, 0x00364330), which leaves six tags (skyVU1MatrixUnpackTag to skyVU1CntTag) on the
- * stack and gives skyVU1InitUpload + 16's %hi (gcse's PRE copy at the end of the first block) $s5 across the batch-size
- * loops (0x003643B0). The clip qwords' values are float literals (the .lit4 loads at 0x00364354 and 0x00364378): a
- * constant isn't a load before sched2, so it waits for the scale's stores there, where a global's load ahead of them
- * has to stay ahead.
- * The batch sizes count up past the last one that fits and step back (the restore store after each loop,
- * 0x00364430), with the 32 on the GIF tags' term: the vertices' qwords and the 32 in a term of their own after it,
- * whose literal fold moves onto the first term, so the sum adds the tags' term first (0x0036441C-0x00364420).
- * skyVifFlushQW's high half is tmp1's zero, set after tmp (cse would otherwise make tmp1's 0x11000000 its low half),
- * and the upload's first qword is zeroed before its tag, so cse bases the tail on &skyVU1InitUpload[1] (0x003644C8). */
-void initVu1DispatchStuff(void)
-{
-    u_long tmp, tmp1;
-
-    tmp = 0x1000000DL;
-    tmp1 = (u_long)0x6C0D03F0 << 32;
-    MAKE128(skyVU1MatrixUnpackTag, tmp1, tmp);
-    tmp = 0x10000003L;
-    tmp1 = (u_long)0x6C0303F9 << 32;
-    MAKE128(skyVU1HeaderUnpackTag, tmp1, tmp);
-    QWFLOATS(skyGuardScaleFogQW)[0] =
-        (RwReal)skyCurrentVideoMode->width / (SKYGUARDBANDHALFSIZE - (RwReal)(skyCurrentVideoMode->width >> 1));
-    QWFLOATS(skyGuardScaleFogQW)[1] =
-        (RwReal)skyCurrentVideoMode->height / (SKYGUARDBANDHALFSIZE - (RwReal)(skyCurrentVideoMode->height >> 1));
-    MAKE128(skyZeroQW, 0L, 0L);
-    tmp = ((u_long)0x30004000 << 32) | 1;
-    tmp1 = 0x412L;
-    MAKE128(gifTag128, tmp1, tmp);
-    tmp = 0x10000001L;
-    MAKE128(skyVU1CloseCntTag, 0L, tmp);
-    tmp = 0x60000001L;
-    MAKE128(skyDmaRet1Tag, 0L, tmp);
-    tmp = 0x10000001L;
-    MAKE128(skyVU1CntTag, 0L, tmp);
-    tmp = 0x1000000AL;
-    MAKE128(skyDmaCnt10Tag, 0L, tmp);
-    tmp = ((u_long)0x15000000 << 32) | 0x11000000;
-    MAKE128(runCmd128, 0L, tmp);
-    tmp = ((u_long)0x17000000 << 32) | 0x10000000;
-    MAKE128(skyVU1ContinueQW, 0L, tmp);
-    tmp = 0x11000000L;
-    MAKE128(skyVifFlushHighQW, tmp, 0L);
-    tmp = 0x10000000L;
-    MAKE128(skyDmaCnt0Tag, 0L, tmp);
-    tmp = ((u_long)0x020001E1 << 32) | 0x03000000;
-    MAKE128(skyVifBaseOffsetQW, 0L, tmp);
-
-    QWFLOATS(skyColScaleModulated)[0] = 0.50200003f;
-    QWFLOATS(skyColScaleModulated)[1] = 0.50200003f;
-    QWFLOATS(skyColScaleModulated)[2] = 0.50200003f;
-    QWFLOATS(skyColScaleModulated)[3] = 0.50200003f;
-    QWFLOATS(skyColScale)[0] = 1.0000392f;
-    QWFLOATS(skyColScale)[1] = 1.0000392f;
-    QWFLOATS(skyColScale)[2] = 1.0000392f;
-    QWFLOATS(skyColScale)[3] = 0.50200003f;
-
-    /* the most vertices a batch takes: 12 qwords each, a GIF tag's 3 for each 16, and 32 more within 511 */
-    maxCopyTriPacketSize = 0;
-    do
-        maxCopyTriPacketSize++;
-    while (((maxCopyTriPacketSize + 15) >> 4) * 3 + (maxCopyTriPacketSize * 12 + 32) < 0x1FF);
-    maxCopyTriPacketSize--;
-    maxCopyLinePacketSize = 0;
-    do
-        maxCopyLinePacketSize++;
-    while (((maxCopyLinePacketSize + 15) >> 4) * 3 + (maxCopyLinePacketSize * 12 + 32) < 0x1FF);
-    maxCopyLinePacketSize--;
-
-    tmp = ((u_long)0x11000000 << 32) | 0x11000000;
-    tmp1 = 0x11000000L;
-    MAKE128(skyVifFlush3QW, tmp1, tmp);
-    tmp = 0x11000000L;
-    tmp1 = 0L;
-    MAKE128(skyVifFlushQW, tmp1, tmp);
-    QWWORDS(skyVU1InitUpload[1])[0] = 0;
-    QWWORDS(skyVU1InitUpload[1])[1] = 0;
-    QWWORDS(skyVU1InitUpload[1])[2] = 0;
-    QWWORDS(skyVU1InitUpload[1])[3] = 0;
-    tmp = 0x10000001L;
-    tmp1 = 0x6C0103D401000404L;
-    MAKE128(skyVU1InitUpload[0], tmp1, tmp);
-    SyncDCache(skyVU1InitUpload, (RwUInt8 *)&skyVU1InitUpload[10] - 1);
-}
-
-
-RwBool SkyIm2DRenderLine(RwIm2DVertex *verts, RwInt32 vertexCount, RwInt32 first, RwInt32 second)
-{
-    const SkyDispatchModel *model = skyTransType & rxSKYTRANSTYPEFOG ? &dispatchModel2DFog : &dispatchModel2DNoFog;
-    addCopyVU1Line(model, NULL, &verts[first], &verts[second]);
-    return TRUE;
-}
-
-RwBool SkyIm2DRenderTriangle(RwIm2DVertex *verts, RwInt32 vertexCount, RwInt32 first, RwInt32 second, RwInt32 third)
-{
-    const SkyDispatchModel *model = skyTransType & rxSKYTRANSTYPEFOG ? &dispatchModel2DFog : &dispatchModel2DNoFog;
-    addCopyVU1Triangle(model, NULL, &verts[first], &verts[second], &verts[third]);
-    return TRUE;
-}
-
-RwBool SkyIm2DRenderPrimitive(RwPrimitiveType prim, RwIm2DVertex *verts, RwInt32 vertexCount)
-{
-    const SkyDispatchModel *model = skyTransType & rxSKYTRANSTYPEFOG ? &dispatchModel2DFog : &dispatchModel2DNoFog;
-    if (prim >= rwPRIMTYPELINELIST && prim <= rwPRIMTYPETRIFAN)
-    {
-        // TODO(#1429) the call sits in a do-while(0): its loop note makes ee-gcc end the block with the nop after
-        // the jalr (0x00366B34) that the indexed version, written plainly, doesn't have
-        do
-        {
-            SkyAddCopyVU1PrimFuncArray[prim](model, NULL, verts, vertexCount);
-        } while (0);
-    }
-    return TRUE;
-}
-
-RwBool SkyIm2DRenderIndexedPrimitive(RwPrimitiveType prim, RwIm2DVertex *verts, RwInt32 vertexCount,
-                                     RwImVertexIndex *indices, RwInt32 indexCount)
-{
-    const SkyDispatchModel *model = skyTransType & rxSKYTRANSTYPEFOG ? &dispatchModel2DFog : &dispatchModel2DNoFog;
-    if (prim >= rwPRIMTYPELINELIST && prim <= rwPRIMTYPETRIFAN)
-        SkyAddCopyVU1IndPrimFuncArray[prim](model, NULL, verts, indices, indexCount);
-    return TRUE;
-}
-
 extern RwUInt128 skyClipVect1;
 extern RwUInt128 skyClipVect2;
 extern RwUInt128 skyCClipVect1;
@@ -1221,6 +1182,13 @@ void skyVU1CameraSetup(RwCamera *camera)
     }
 }
 
+extern RwBool SkyIm2DRenderLine(RwIm2DVertex *verts, RwInt32 vertexCount, RwInt32 first, RwInt32 second);
+extern RwBool SkyIm2DRenderTriangle(RwIm2DVertex *verts, RwInt32 vertexCount, RwInt32 first, RwInt32 second,
+                                    RwInt32 third);
+extern RwBool SkyIm2DRenderPrimitive(RwPrimitiveType prim, RwIm2DVertex *verts, RwInt32 vertexCount);
+extern RwBool SkyIm2DRenderIndexedPrimitive(RwPrimitiveType prim, RwIm2DVertex *verts, RwInt32 vertexCount,
+                                            RwImVertexIndex *indices, RwInt32 numIndices);
+
 void _rwSkyOverloadPipelines(void)
 {
     RWSRCGLOBAL(dOpenDevice).fpIm2DRenderLine = (void *)SkyIm2DRenderLine;
@@ -1233,4 +1201,43 @@ void _rwSkyOverloadPipelines(void)
 // The SDK shutdown hook is empty (0x00366A18).
 void _rwSkyUnOverloadPipelines(void)
 {
+}
+
+
+RwBool SkyIm2DRenderLine(RwIm2DVertex *verts, RwInt32 vertexCount, RwInt32 first, RwInt32 second)
+{
+    const SkyDispatchModel *model = skyTransType & rxSKYTRANSTYPEFOG ? &dispatchModel2DFog : &dispatchModel2DNoFog;
+    addCopyVU1Line(model, NULL, &verts[first], &verts[second]);
+    return TRUE;
+}
+
+RwBool SkyIm2DRenderTriangle(RwIm2DVertex *verts, RwInt32 vertexCount, RwInt32 first, RwInt32 second, RwInt32 third)
+{
+    const SkyDispatchModel *model = skyTransType & rxSKYTRANSTYPEFOG ? &dispatchModel2DFog : &dispatchModel2DNoFog;
+    addCopyVU1Triangle(model, NULL, &verts[first], &verts[second], &verts[third]);
+    return TRUE;
+}
+
+RwBool SkyIm2DRenderPrimitive(RwPrimitiveType prim, RwIm2DVertex *verts, RwInt32 vertexCount)
+{
+    const SkyDispatchModel *model = skyTransType & rxSKYTRANSTYPEFOG ? &dispatchModel2DFog : &dispatchModel2DNoFog;
+    if (prim >= rwPRIMTYPELINELIST && prim <= rwPRIMTYPETRIFAN)
+    {
+        // TODO(#1429) the call sits in a do-while(0): its loop note makes ee-gcc end the block with the nop after
+        // the jalr (0x00366B34) that the indexed version, written plainly, doesn't have
+        do
+        {
+            SkyAddCopyVU1PrimFuncArray[prim](model, NULL, verts, vertexCount);
+        } while (0);
+    }
+    return TRUE;
+}
+
+RwBool SkyIm2DRenderIndexedPrimitive(RwPrimitiveType prim, RwIm2DVertex *verts, RwInt32 vertexCount,
+                                     RwImVertexIndex *indices, RwInt32 indexCount)
+{
+    const SkyDispatchModel *model = skyTransType & rxSKYTRANSTYPEFOG ? &dispatchModel2DFog : &dispatchModel2DNoFog;
+    if (prim >= rwPRIMTYPELINELIST && prim <= rwPRIMTYPETRIFAN)
+        SkyAddCopyVU1IndPrimFuncArray[prim](model, NULL, verts, indices, indexCount);
+    return TRUE;
 }

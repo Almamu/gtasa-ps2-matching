@@ -63,6 +63,47 @@ RwInt32 _rpHAnimHierarchyFreeListBlockSize = 128;
 RwInt32 _rpHAnimHierarchyFreeListPreallocBlocks = 1;
 RwFreeList _rpHAnimHierarchyFreeList;
 
+static RwFrame *HAnimFramesLinkToHierarchy(RwFrame *rootFrame, void *pData)
+{
+    RpHAnimHierarchy *pHierarchy = (RpHAnimHierarchy *)pData;
+    RwInt32 i;
+
+    for (i = 0; i < pHierarchy->numNodes; i++)
+    {
+        if (RpHAnimFrameGetID(rootFrame) == pHierarchy->pNodeInfo[i].nodeID)
+            pHierarchy->pNodeInfo[i].pFrame = rootFrame;
+    }
+
+    RwFrameUpdateObjects(rootFrame);
+
+    RwFrameForAllChildren(rootFrame, HAnimFramesLinkToHierarchy, pData);
+
+    return rootFrame;
+}
+
+/* pHierarchy is read before the test, as the game does (Android reads it in the if) */
+static RwFrame *HAnimFrameLinkToHierarchy(RwFrame *rootFrame, void *pData)
+{
+    FrameLinkToHierarchyData *fdata = (FrameLinkToHierarchyData *)pData;
+    RwInt32 i;
+    RpHAnimHierarchy *pHierarchy = fdata->pHierarchy;
+
+    if (RpHAnimFrameGetID(rootFrame) == fdata->id)
+    {
+        for (i = 0; i < pHierarchy->numNodes; i++)
+        {
+            if (pHierarchy->pNodeInfo[i].nodeID == fdata->id)
+                pHierarchy->pNodeInfo[i].pFrame = rootFrame;
+        }
+    }
+
+    RwFrameUpdateObjects(rootFrame);
+
+    RwFrameForAllChildren(rootFrame, HAnimFrameLinkToHierarchy, pData);
+
+    return rootFrame;
+}
+
 static void *HAnimOpen(void *instance, RwInt32 offset, RwInt32 size);
 static void *HAnimClose(void *instance, RwInt32 offset, RwInt32 size);
 static void *HAnimConstructor(void *object, RwInt32 offset, RwInt32 size);
@@ -539,24 +580,6 @@ RpHAnimHierarchy *RpHAnimHierarchyCreateFromHierarchy(RpHAnimHierarchy *hierarch
     return pNewHierarchy;
 }
 
-static RwFrame *HAnimFramesLinkToHierarchy(RwFrame *rootFrame, void *pData)
-{
-    RpHAnimHierarchy *pHierarchy = (RpHAnimHierarchy *)pData;
-    RwInt32 i;
-
-    for (i = 0; i < pHierarchy->numNodes; i++)
-    {
-        if (RpHAnimFrameGetID(rootFrame) == pHierarchy->pNodeInfo[i].nodeID)
-            pHierarchy->pNodeInfo[i].pFrame = rootFrame;
-    }
-
-    RwFrameUpdateObjects(rootFrame);
-
-    RwFrameForAllChildren(rootFrame, HAnimFramesLinkToHierarchy, pData);
-
-    return rootFrame;
-}
-
 RpHAnimHierarchy *RpHAnimHierarchyAttach(RpHAnimHierarchy *hierarchy)
 {
     HAnimFramesLinkToHierarchy(hierarchy->parentFrame, (void *)hierarchy);
@@ -572,29 +595,6 @@ RpHAnimHierarchy *RpHAnimHierarchyDetach(RpHAnimHierarchy *hierarchy)
         hierarchy->pNodeInfo[i].pFrame = NULL;
 
     return hierarchy;
-}
-
-/* pHierarchy is read before the test, as the game does (Android reads it in the if) */
-static RwFrame *HAnimFrameLinkToHierarchy(RwFrame *rootFrame, void *pData)
-{
-    FrameLinkToHierarchyData *fdata = (FrameLinkToHierarchyData *)pData;
-    RwInt32 i;
-    RpHAnimHierarchy *pHierarchy = fdata->pHierarchy;
-
-    if (RpHAnimFrameGetID(rootFrame) == fdata->id)
-    {
-        for (i = 0; i < pHierarchy->numNodes; i++)
-        {
-            if (pHierarchy->pNodeInfo[i].nodeID == fdata->id)
-                pHierarchy->pNodeInfo[i].pFrame = rootFrame;
-        }
-    }
-
-    RwFrameUpdateObjects(rootFrame);
-
-    RwFrameForAllChildren(rootFrame, HAnimFrameLinkToHierarchy, pData);
-
-    return rootFrame;
 }
 
 RpHAnimHierarchy *RpHAnimHierarchyAttachFrameIndex(RpHAnimHierarchy *hierarchy, RwInt32 nodeIndex)

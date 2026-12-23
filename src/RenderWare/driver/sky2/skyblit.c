@@ -58,63 +58,324 @@ typedef struct SkyBlitRasterExt
     void *mipPixels[7];
 } SkyBlitRasterExt;
 
+extern RwRaster *RwRasterSubRaster(RwRaster *subRaster, RwRaster *raster, RwRect *rect);
+extern void RpSkyTexCacheReleaseRaster(RwRaster *raster);
+// The sky driver's sprite helpers (spriteSetup and spriteUnsetup as GTA III's; spriteRender invented): called once before the strips (with the camera raster type), once
+// per strip (screen corners, texel coordinates in 1/16ths, alpha blending on or off) and once after them.
+extern void spriteSetup(RwInt32 type);
+extern /* One sprite of a blit: the corners on screen and the texel coordinates in 1/16ths, alpha blended or not */
+void spriteRender(RwInt32 x0, RwInt32 y0, RwInt32 x1, RwInt32 y1, RwInt32 u0, RwInt32 v0, RwInt32 u1,
+                          RwInt32 v1, RwBool blend);
+extern void spriteUnsetup(void);
+extern RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
+extern void _rwDMAAddPURef(void *header);
+extern int DIntr(void);
+extern int EIntr(void); 
+#define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
+#define ADD_TO_PKT(_q) MACRO_START { *_rwDMAPktPtr++ = (_q); } MACRO_STOP
 
-RwBool _rwSkyRasterFinaliseStart(void)
+// eekernel.h maps DI and EI onto the kernel's DIntr and EIntr calls; the driver inlines DI's loop and EI (as badma.c)
+#undef DI
+#undef EI
+// TODO(#1496) Here EI is a memory barrier: the packet pointer is read again after it (0x0035BD10, 0x0035BA68), where
+// badma.c's plain "ei" lets gcc keep it in a register. The two files' inlined DI/EI should become one shared definition.
+#define EI() __asm__ volatile("ei" : : : "memory")
+// TODO(#1424, #1488) DI() as one asm loop that reads Status into $v1 without telling the compiler (as badma.c's):
+// here too the mask is set up outside it (0x0035BCC0) and Status is read into $v1.
+#define DI()                                                                                                           \
+    do                                                                                                                 \
+    {                                                                                                                  \
+        __asm__ volatile(".set push\n\t.set noreorder\n"                                                               \
+                         "1:\n\tdi\n\tsync.p\n\tmfc0 $3, $12\n\tand $3, $3, %0\n\tnop\n\tbnez $3, 1b\n\tnop\n"          \
+                         ".set pop"                                                                                    \
+                         :                                                                                             \
+                         : "r"(0x00010000));                                                                           \
+    } while (0)
+
+/* Sets the GS up to draw sprites into skyCurRas: a camera raster (type 2) takes colour only (no Z writes, dithered
+ * below 24 bits), a Z buffer depth only (no colour writes). The depth test always passes, the alpha test is off, the
+ * blend is source over destination, TEX1's filters are bilinear (the old setting kept for spriteUnsetup) and XYOFFSET_1
+ * is the raster's offset, moved by the field being drawn when the display is interlaced. */
+void spriteSetup(RwInt32 type)
 {
-    skyCurRas = NULL;
-    blitRaster[0] = RwRasterCreate(0, 0, 0, rwRASTERDONTALLOCATE);
-    if (blitRaster[0])
+    RwUInt128 ltmp;
+    u_long tmp;
+
+    if (skyFrameBit & 1)
+        skyFrame_1 = *(u_long *)&skyDBuffDc.draw01.frame1;
+    else
+        skyFrame_1 = *(u_long *)&skyDBuffDc.draw11.frame1;
+
+    _rwDMAOpenVIFPkt(0x80000000, 0x20);
+
+    tmp = SCE_GIF_SET_TAG(6, 1, 0, 0, 0, 1);
+    MAKE128(ltmp, SCE_GIF_PACKED_AD, tmp);
+    ADD_TO_PKT(ltmp);
+
+    if (type == rwRASTERTYPECAMERA)
     {
-        blitRaster[1] = RwRasterCreate(0, 0, 0, rwRASTERDONTALLOCATE);
-        if (blitRaster[1])
+        tmp = (RwUInt32)skyFrame_1;
+        MAKE128(ltmp, SCE_GS_FRAME_1, tmp);
+        ADD_TO_PKT(ltmp);
+        tmp = skyZbuf_1;
+        tmp |= (u_long)1 << 32;
+        MAKE128(ltmp, SCE_GS_ZBUF_1, tmp);
+        ADD_TO_PKT(ltmp);
+        tmp = skyTest_1;
+        tmp &= ~0x54001L;
+        tmp |= 0x30000;
+        MAKE128(ltmp, SCE_GS_TEST_1, tmp);
+        ADD_TO_PKT(ltmp);
+        MAKE128(ltmp, SCE_GS_DTHE, (RwUInt32)skyCurRas->depth < 24);
+        ADD_TO_PKT(ltmp);
+    }
+    else
+    {
+        tmp = skyZbuf_1;
+        tmp &= ~((u_long)1 << 32);
+        MAKE128(ltmp, SCE_GS_ZBUF_1, tmp);
+        ADD_TO_PKT(ltmp);
+        tmp = skyFrame_1;
+        tmp |= (u_long)0xFFFFFFFF << 32;
+        MAKE128(ltmp, SCE_GS_FRAME_1, tmp);
+        ADD_TO_PKT(ltmp);
+        tmp = skyTest_1;
+        tmp &= ~0x44001L;
+        tmp |= 0x30000;
+        MAKE128(ltmp, SCE_GS_TEST_1, tmp);
+        ADD_TO_PKT(ltmp);
+        MAKE128(ltmp, SCE_GS_DTHE, 0);
+        ADD_TO_PKT(ltmp);
+    }
+
+    MAKE128(ltmp, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(0, 1, 0, 1, 0));
+    ADD_TO_PKT(ltmp);
+
+    skySavedTex1_1 = skyTex1_1;
+    skyTex1_1 = (skyTex1_1 & ~0x1E0) | 0x60;
+
+    tmp = ((u_long)(skyCurRas->nOffsetX & 0xFFF) << 4) | ((u_long)(skyCurRas->nOffsetY & 0xFFF) << 36);
+    if (_rwDMAFieldMode)
+    {
+        u_long field;
+
+        DI();
+        field = _rwDMAFieldShown ^ (_rwDMAFlipsQueued & 1) ^ _rwDMAFlipPending;
+        EI();
+        tmp |= field << 35;
+    }
+    MAKE128(ltmp, SCE_GS_XYOFFSET_1, tmp);
+    ADD_TO_PKT(ltmp);
+}
+
+/* One sprite of a blit: the corners on screen and the texel coordinates in 1/16ths, alpha blended or not */
+void spriteRender(RwInt32 x0, RwInt32 y0, RwInt32 x1, RwInt32 y1, RwInt32 u0, RwInt32 v0, RwInt32 u1, RwInt32 v1,
+                   RwBool blend)
+{
+    RwUInt128 ltmp;
+    u_long tmp;
+
+    _rwDMAOpenVIFPkt(0x80000000, 0x20);
+
+    tmp = SCE_GIF_SET_TAG(6, 1, 0, 0, 0, 1);
+    MAKE128(ltmp, SCE_GIF_PACKED_AD, tmp);
+    ADD_TO_PKT(ltmp);
+
+    if (blend)
+        MAKE128(ltmp, SCE_GS_PRIM, SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, 1, 0, 1, 0, 1, 0, 0));
+    else
+        MAKE128(ltmp, SCE_GS_PRIM, SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, 1, 0, 0, 0, 1, 0, 0));
+    ADD_TO_PKT(ltmp);
+
+    tmp = (v0 << 16) | u0;
+    MAKE128(ltmp, SCE_GS_UV, tmp);
+    ADD_TO_PKT(ltmp);
+
+    tmp = (y0 << 20) | (x0 << 4);
+    MAKE128(ltmp, SCE_GS_XYZ2, tmp);
+    ADD_TO_PKT(ltmp);
+
+    tmp = 0x80FFFFFF;
+    MAKE128(ltmp, SCE_GS_RGBAQ, tmp);
+    ADD_TO_PKT(ltmp);
+
+    tmp = (v1 << 16) | u1;
+    MAKE128(ltmp, SCE_GS_UV, tmp);
+    ADD_TO_PKT(ltmp);
+
+    tmp = (y1 << 20) | (x1 << 4);
+    MAKE128(ltmp, SCE_GS_XYZ2, tmp);
+    ADD_TO_PKT(ltmp);
+}
+
+/* Puts back what spriteSetup changed: FRAME_1, ZBUF_1, ALPHA_1, TEX1's filters and both XYOFFSETs. TEST_1 is left
+ * as it is, and the texture cache forgets the last texture uploaded. */
+void spriteUnsetup(void)
+{
+    RwUInt128 ltmp;
+    u_long tmp;
+
+    _rwDMAOpenVIFPkt(0x80000000, 0x20);
+
+    tmp = SCE_GIF_SET_TAG(5, 1, 0, 0, 0, 1);
+    MAKE128(ltmp, SCE_GIF_PACKED_AD, tmp);
+    ADD_TO_PKT(ltmp);
+
+    tmp = skyFrame_1;
+    MAKE128(ltmp, SCE_GS_FRAME_1, tmp);
+    ADD_TO_PKT(ltmp);
+    tmp = skyZbuf_1;
+    MAKE128(ltmp, SCE_GS_ZBUF_1, tmp);
+    ADD_TO_PKT(ltmp);
+    MAKE128(ltmp, SCE_GS_ALPHA_1, skyAlpha_1);
+    ADD_TO_PKT(ltmp);
+
+    skyTex1_1 = (skyTex1_1 & ~0x1E0) | (skySavedTex1_1 & 0x1E0);
+
+    tmp = skyXyoffset_1 & ~((u_long)1 << 35);
+    if (_rwDMAFieldMode)
+    {
+        u_long field;
+
+        DI();
+        field = _rwDMAFieldShown ^ (_rwDMAFlipsQueued & 1) ^ _rwDMAFlipPending;
+        EI();
+        tmp |= field << 35;
+    }
+    MAKE128(ltmp, SCE_GS_XYOFFSET_1, tmp);
+    ADD_TO_PKT(ltmp);
+    MAKE128(ltmp, SCE_GS_XYOFFSET_2, tmp);
+    ADD_TO_PKT(ltmp);
+
+    skyTextureRaster = NULL;
+}
+
+/* Clears a rectangle of skyCurRas. A camera raster or Z buffer is drawn into on the GS as one sprite (the colour is a
+ * 1555 or 8888 pixel and is the depth as well); a system-memory raster is filled pixel by pixel, after which the game
+ * still returns FALSE (0x0035C0A4, 0x0035C134). */
+RwBool _rwSkyRasterClearRect(void *unused, void *rectangle, RwInt32 color)
+{
+    RwRect *rect = (RwRect *)rectangle;
+
+    switch (skyCurRas->cType)
+    {
+    case rwRASTERTYPEZBUFFER:
+    case rwRASTERTYPECAMERA:
+    {
+        spriteSetup(skyCurRas->cType);
+
+        if (((skyCurRas->cFormat << 8) & rwRASTERFORMATPIXELFORMATMASK) == rwRASTERFORMAT1555)
         {
-            rasterNum = 0;
-            return TRUE;
+            RwInt32 r = (color & 0x1F) << 3;
+            RwInt32 g = (color & 0x3E0) >> 2;
+            RwInt32 b = (color & 0x7C00) >> 7;
+            RwInt32 a = (color & 0x8000) >> 8;
+            RwInt32 x0 = rect->x;
+            RwInt32 y0 = rect->y;
+            RwInt32 x1 = x0 + rect->w;
+            RwInt32 y1 = y0 + rect->h;
+            RwUInt128 ltmp;
+            u_long tmp;
+
+            _rwDMAOpenVIFPkt(0x80000000, 0x20);
+
+            tmp = SCE_GIF_SET_TAG(4, 1, 0, 0, 0, 1);
+            MAKE128(ltmp, SCE_GIF_PACKED_AD, tmp);
+            ADD_TO_PKT(ltmp);
+            MAKE128(ltmp, SCE_GS_PRIM, SCE_GS_PRIM_SPRITE);
+            ADD_TO_PKT(ltmp);
+            tmp = ((u_long)color << 32) | (y0 << 20) | (x0 << 4);
+            MAKE128(ltmp, SCE_GS_XYZ2, tmp);
+            ADD_TO_PKT(ltmp);
+            tmp = (RwUInt32)((a << 24) | (b << 16) | (g << 8) | r);
+            MAKE128(ltmp, SCE_GS_RGBAQ, tmp);
+            ADD_TO_PKT(ltmp);
+            tmp = ((u_long)color << 32) | (y1 << 20) | (x1 << 4);
+            MAKE128(ltmp, SCE_GS_XYZ2, tmp);
+            ADD_TO_PKT(ltmp);
         }
-        RwRasterDestroy(blitRaster[0]);
-        blitRaster[0] = NULL;
+        else
+        {
+            RwInt32 r = color & 0xFF;
+            RwInt32 g = (color & 0xFF00) >> 8;
+            RwInt32 b = (color & 0xFF0000) >> 16;
+            RwInt32 a = (color & 0xFF000000) >> 24;
+            RwInt32 x0 = rect->x;
+            RwInt32 y0 = rect->y;
+            RwInt32 x1 = x0 + rect->w;
+            RwInt32 y1 = y0 + rect->h;
+            RwUInt128 ltmp;
+            u_long tmp;
+
+            _rwDMAOpenVIFPkt(0x80000000, 0x20);
+
+            tmp = SCE_GIF_SET_TAG(4, 1, 0, 0, 0, 1);
+            MAKE128(ltmp, SCE_GIF_PACKED_AD, tmp);
+            ADD_TO_PKT(ltmp);
+            MAKE128(ltmp, SCE_GS_PRIM, SCE_GS_PRIM_SPRITE);
+            ADD_TO_PKT(ltmp);
+            tmp = ((u_long)color << 32) | (y0 << 20) | (x0 << 4);
+            MAKE128(ltmp, SCE_GS_XYZ2, tmp);
+            ADD_TO_PKT(ltmp);
+            tmp = (RwUInt32)((a << 24) | (b << 16) | (g << 8) | r);
+            MAKE128(ltmp, SCE_GS_RGBAQ, tmp);
+            ADD_TO_PKT(ltmp);
+            tmp = ((u_long)color << 32) | (y1 << 20) | (x1 << 4);
+            MAKE128(ltmp, SCE_GS_XYZ2, tmp);
+            ADD_TO_PKT(ltmp);
+        }
+
+        spriteUnsetup();
+        return TRUE;
     }
+    case rwRASTERTYPENORMAL:
+    case rwRASTERTYPETEXTURE:
+    {
+        RwRaster *raster = skyCurRas;
+
+        if (raster->cpPixels)
+        {
+            switch ((raster->depth + 7) >> 3)
+            {
+            case 4:
+            {
+                RwUInt32 *pixels = (RwUInt32 *)(raster->cpPixels + raster->stride * rect->y + rect->x * 4);
+                RwInt32 pad = ((RwUInt32)raster->stride >> 2) - rect->w;
+                RwInt32 y = rect->h;
+
+                while (y--)
+                {
+                    RwInt32 x = rect->w;
+
+                    while (x--)
+                        *pixels++ = color;
+                    pixels += pad;
+                }
+                break;
+            }
+            case 2:
+            {
+                RwUInt16 *pixels = (RwUInt16 *)(raster->cpPixels + raster->stride * rect->y + rect->x * 2);
+                RwInt32 pad = ((RwUInt32)raster->stride >> 1) - rect->w;
+                RwInt32 y = rect->h;
+
+                while (y--)
+                {
+                    RwInt32 x = rect->w;
+
+                    while (x--)
+                        *pixels++ = color;
+                    pixels += pad;
+                }
+                break;
+            }
+            }
+        }
+        break;
+    }
+    }
+
     return FALSE;
-}
-
-void _rwSkyRasterInitiateStop(void)
-{
-    if (blitRaster[0])
-    {
-        RwRasterDestroy(blitRaster[0]);
-        blitRaster[0] = NULL;
-    }
-    if (blitRaster[1])
-    {
-        RwRasterDestroy(blitRaster[1]);
-        blitRaster[1] = NULL;
-    }
-}
-
-RwBool _rwSkyRasterClear(void *unusedOut, void *unusedIn, RwInt32 color)
-{
-    RwBool success = FALSE;
-    if (skyCurRas)
-    {
-        RwRect rectangle;
-        rectangle.y = 0;
-        rectangle.x = 0;
-        rectangle.w = skyCurRas->width;
-        rectangle.h = skyCurRas->height;
-        success = _rwSkyRasterClearRect(NULL, &rectangle, color);
-    }
-    return success;
-}
-
-RwBool _rwSkyRasterSetContext(void *unusedOut, void *rasterIn, RwInt32 unused)
-{
-    RwRaster *raster = (RwRaster *)rasterIn;
-    skyCurRas = raster;
-    destClipRect.x = raster->nOffsetX;
-    destClipRect.y = raster->nOffsetY;
-    destClipRect.w = raster->width;
-    destClipRect.h = raster->height;
-    return TRUE;
 }
 
 // Clips an unscaled destination rectangle and offsets the matching source rectangle.
@@ -318,20 +579,7 @@ void skyRasterSetupForUpload(RwRaster *raster)
     ext->mipTbp2High = 0x400004;
     ext->maxMipLevel = 0;
 }
-
-extern RwRaster *RwRasterSubRaster(RwRaster *subRaster, RwRaster *raster, RwRect *rect);
-extern void RpSkyTexCacheReleaseRaster(RwRaster *raster);
-// The sky driver's sprite helpers (spriteSetup and spriteUnsetup as GTA III's; spriteRender invented): called once before the strips (with the camera raster type), once
-// per strip (screen corners, texel coordinates in 1/16ths, alpha blending on or off) and once after them.
-extern void spriteSetup(RwInt32 type);
-extern /* One sprite of a blit: the corners on screen and the texel coordinates in 1/16ths, alpha blended or not */
-void spriteRender(RwInt32 x0, RwInt32 y0, RwInt32 x1, RwInt32 y1, RwInt32 u0, RwInt32 v0, RwInt32 u1,
-                          RwInt32 v1, RwBool blend);
-extern void spriteUnsetup(void);
-extern RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
-extern void _rwDMAAddPURef(void *header);
-extern int DIntr(void);
-extern int EIntr(void); /* eekernel.h's; EI() calls it */
+/* eekernel.h's; EI() calls it */
 
 // A 1555 pixel as a GS 8888 one (alpha 0x80 is opaque).
 #define SKY1555TO8888(p) \
@@ -1914,309 +2162,61 @@ RwBool _rwSkyRasterRenderFast(void *rasterIn, void *positionIn, RwInt32 flags)
     }
 }
 
-#define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
-#define ADD_TO_PKT(_q) MACRO_START { *_rwDMAPktPtr++ = (_q); } MACRO_STOP
 
-/* One sprite of a blit: the corners on screen and the texel coordinates in 1/16ths, alpha blended or not */
-void spriteRender(RwInt32 x0, RwInt32 y0, RwInt32 x1, RwInt32 y1, RwInt32 u0, RwInt32 v0, RwInt32 u1, RwInt32 v1,
-                   RwBool blend)
+RwBool _rwSkyRasterFinaliseStart(void)
 {
-    RwUInt128 ltmp;
-    u_long tmp;
-
-    _rwDMAOpenVIFPkt(0x80000000, 0x20);
-
-    tmp = SCE_GIF_SET_TAG(6, 1, 0, 0, 0, 1);
-    MAKE128(ltmp, SCE_GIF_PACKED_AD, tmp);
-    ADD_TO_PKT(ltmp);
-
-    if (blend)
-        MAKE128(ltmp, SCE_GS_PRIM, SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, 1, 0, 1, 0, 1, 0, 0));
-    else
-        MAKE128(ltmp, SCE_GS_PRIM, SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, 1, 0, 0, 0, 1, 0, 0));
-    ADD_TO_PKT(ltmp);
-
-    tmp = (v0 << 16) | u0;
-    MAKE128(ltmp, SCE_GS_UV, tmp);
-    ADD_TO_PKT(ltmp);
-
-    tmp = (y0 << 20) | (x0 << 4);
-    MAKE128(ltmp, SCE_GS_XYZ2, tmp);
-    ADD_TO_PKT(ltmp);
-
-    tmp = 0x80FFFFFF;
-    MAKE128(ltmp, SCE_GS_RGBAQ, tmp);
-    ADD_TO_PKT(ltmp);
-
-    tmp = (v1 << 16) | u1;
-    MAKE128(ltmp, SCE_GS_UV, tmp);
-    ADD_TO_PKT(ltmp);
-
-    tmp = (y1 << 20) | (x1 << 4);
-    MAKE128(ltmp, SCE_GS_XYZ2, tmp);
-    ADD_TO_PKT(ltmp);
-}
-
-// eekernel.h maps DI and EI onto the kernel's DIntr and EIntr calls; the driver inlines DI's loop and EI (as badma.c)
-#undef DI
-#undef EI
-// TODO(#1496) Here EI is a memory barrier: the packet pointer is read again after it (0x0035BD10, 0x0035BA68), where
-// badma.c's plain "ei" lets gcc keep it in a register. The two files' inlined DI/EI should become one shared definition.
-#define EI() __asm__ volatile("ei" : : : "memory")
-// TODO(#1424, #1488) DI() as one asm loop that reads Status into $v1 without telling the compiler (as badma.c's):
-// here too the mask is set up outside it (0x0035BCC0) and Status is read into $v1.
-#define DI()                                                                                                           \
-    do                                                                                                                 \
-    {                                                                                                                  \
-        __asm__ volatile(".set push\n\t.set noreorder\n"                                                               \
-                         "1:\n\tdi\n\tsync.p\n\tmfc0 $3, $12\n\tand $3, $3, %0\n\tnop\n\tbnez $3, 1b\n\tnop\n"          \
-                         ".set pop"                                                                                    \
-                         :                                                                                             \
-                         : "r"(0x00010000));                                                                           \
-    } while (0)
-
-/* Sets the GS up to draw sprites into skyCurRas: a camera raster (type 2) takes colour only (no Z writes, dithered
- * below 24 bits), a Z buffer depth only (no colour writes). The depth test always passes, the alpha test is off, the
- * blend is source over destination, TEX1's filters are bilinear (the old setting kept for spriteUnsetup) and XYOFFSET_1
- * is the raster's offset, moved by the field being drawn when the display is interlaced. */
-void spriteSetup(RwInt32 type)
-{
-    RwUInt128 ltmp;
-    u_long tmp;
-
-    if (skyFrameBit & 1)
-        skyFrame_1 = *(u_long *)&skyDBuffDc.draw01.frame1;
-    else
-        skyFrame_1 = *(u_long *)&skyDBuffDc.draw11.frame1;
-
-    _rwDMAOpenVIFPkt(0x80000000, 0x20);
-
-    tmp = SCE_GIF_SET_TAG(6, 1, 0, 0, 0, 1);
-    MAKE128(ltmp, SCE_GIF_PACKED_AD, tmp);
-    ADD_TO_PKT(ltmp);
-
-    if (type == rwRASTERTYPECAMERA)
+    skyCurRas = NULL;
+    blitRaster[0] = RwRasterCreate(0, 0, 0, rwRASTERDONTALLOCATE);
+    if (blitRaster[0])
     {
-        tmp = (RwUInt32)skyFrame_1;
-        MAKE128(ltmp, SCE_GS_FRAME_1, tmp);
-        ADD_TO_PKT(ltmp);
-        tmp = skyZbuf_1;
-        tmp |= (u_long)1 << 32;
-        MAKE128(ltmp, SCE_GS_ZBUF_1, tmp);
-        ADD_TO_PKT(ltmp);
-        tmp = skyTest_1;
-        tmp &= ~0x54001L;
-        tmp |= 0x30000;
-        MAKE128(ltmp, SCE_GS_TEST_1, tmp);
-        ADD_TO_PKT(ltmp);
-        MAKE128(ltmp, SCE_GS_DTHE, (RwUInt32)skyCurRas->depth < 24);
-        ADD_TO_PKT(ltmp);
-    }
-    else
-    {
-        tmp = skyZbuf_1;
-        tmp &= ~((u_long)1 << 32);
-        MAKE128(ltmp, SCE_GS_ZBUF_1, tmp);
-        ADD_TO_PKT(ltmp);
-        tmp = skyFrame_1;
-        tmp |= (u_long)0xFFFFFFFF << 32;
-        MAKE128(ltmp, SCE_GS_FRAME_1, tmp);
-        ADD_TO_PKT(ltmp);
-        tmp = skyTest_1;
-        tmp &= ~0x44001L;
-        tmp |= 0x30000;
-        MAKE128(ltmp, SCE_GS_TEST_1, tmp);
-        ADD_TO_PKT(ltmp);
-        MAKE128(ltmp, SCE_GS_DTHE, 0);
-        ADD_TO_PKT(ltmp);
-    }
-
-    MAKE128(ltmp, SCE_GS_ALPHA_1, SCE_GS_SET_ALPHA(0, 1, 0, 1, 0));
-    ADD_TO_PKT(ltmp);
-
-    skySavedTex1_1 = skyTex1_1;
-    skyTex1_1 = (skyTex1_1 & ~0x1E0) | 0x60;
-
-    tmp = ((u_long)(skyCurRas->nOffsetX & 0xFFF) << 4) | ((u_long)(skyCurRas->nOffsetY & 0xFFF) << 36);
-    if (_rwDMAFieldMode)
-    {
-        u_long field;
-
-        DI();
-        field = _rwDMAFieldShown ^ (_rwDMAFlipsQueued & 1) ^ _rwDMAFlipPending;
-        EI();
-        tmp |= field << 35;
-    }
-    MAKE128(ltmp, SCE_GS_XYOFFSET_1, tmp);
-    ADD_TO_PKT(ltmp);
-}
-
-/* Puts back what spriteSetup changed: FRAME_1, ZBUF_1, ALPHA_1, TEX1's filters and both XYOFFSETs. TEST_1 is left
- * as it is, and the texture cache forgets the last texture uploaded. */
-void spriteUnsetup(void)
-{
-    RwUInt128 ltmp;
-    u_long tmp;
-
-    _rwDMAOpenVIFPkt(0x80000000, 0x20);
-
-    tmp = SCE_GIF_SET_TAG(5, 1, 0, 0, 0, 1);
-    MAKE128(ltmp, SCE_GIF_PACKED_AD, tmp);
-    ADD_TO_PKT(ltmp);
-
-    tmp = skyFrame_1;
-    MAKE128(ltmp, SCE_GS_FRAME_1, tmp);
-    ADD_TO_PKT(ltmp);
-    tmp = skyZbuf_1;
-    MAKE128(ltmp, SCE_GS_ZBUF_1, tmp);
-    ADD_TO_PKT(ltmp);
-    MAKE128(ltmp, SCE_GS_ALPHA_1, skyAlpha_1);
-    ADD_TO_PKT(ltmp);
-
-    skyTex1_1 = (skyTex1_1 & ~0x1E0) | (skySavedTex1_1 & 0x1E0);
-
-    tmp = skyXyoffset_1 & ~((u_long)1 << 35);
-    if (_rwDMAFieldMode)
-    {
-        u_long field;
-
-        DI();
-        field = _rwDMAFieldShown ^ (_rwDMAFlipsQueued & 1) ^ _rwDMAFlipPending;
-        EI();
-        tmp |= field << 35;
-    }
-    MAKE128(ltmp, SCE_GS_XYOFFSET_1, tmp);
-    ADD_TO_PKT(ltmp);
-    MAKE128(ltmp, SCE_GS_XYOFFSET_2, tmp);
-    ADD_TO_PKT(ltmp);
-
-    skyTextureRaster = NULL;
-}
-
-/* Clears a rectangle of skyCurRas. A camera raster or Z buffer is drawn into on the GS as one sprite (the colour is a
- * 1555 or 8888 pixel and is the depth as well); a system-memory raster is filled pixel by pixel, after which the game
- * still returns FALSE (0x0035C0A4, 0x0035C134). */
-RwBool _rwSkyRasterClearRect(void *unused, void *rectangle, RwInt32 color)
-{
-    RwRect *rect = (RwRect *)rectangle;
-
-    switch (skyCurRas->cType)
-    {
-    case rwRASTERTYPEZBUFFER:
-    case rwRASTERTYPECAMERA:
-    {
-        spriteSetup(skyCurRas->cType);
-
-        if (((skyCurRas->cFormat << 8) & rwRASTERFORMATPIXELFORMATMASK) == rwRASTERFORMAT1555)
+        blitRaster[1] = RwRasterCreate(0, 0, 0, rwRASTERDONTALLOCATE);
+        if (blitRaster[1])
         {
-            RwInt32 r = (color & 0x1F) << 3;
-            RwInt32 g = (color & 0x3E0) >> 2;
-            RwInt32 b = (color & 0x7C00) >> 7;
-            RwInt32 a = (color & 0x8000) >> 8;
-            RwInt32 x0 = rect->x;
-            RwInt32 y0 = rect->y;
-            RwInt32 x1 = x0 + rect->w;
-            RwInt32 y1 = y0 + rect->h;
-            RwUInt128 ltmp;
-            u_long tmp;
-
-            _rwDMAOpenVIFPkt(0x80000000, 0x20);
-
-            tmp = SCE_GIF_SET_TAG(4, 1, 0, 0, 0, 1);
-            MAKE128(ltmp, SCE_GIF_PACKED_AD, tmp);
-            ADD_TO_PKT(ltmp);
-            MAKE128(ltmp, SCE_GS_PRIM, SCE_GS_PRIM_SPRITE);
-            ADD_TO_PKT(ltmp);
-            tmp = ((u_long)color << 32) | (y0 << 20) | (x0 << 4);
-            MAKE128(ltmp, SCE_GS_XYZ2, tmp);
-            ADD_TO_PKT(ltmp);
-            tmp = (RwUInt32)((a << 24) | (b << 16) | (g << 8) | r);
-            MAKE128(ltmp, SCE_GS_RGBAQ, tmp);
-            ADD_TO_PKT(ltmp);
-            tmp = ((u_long)color << 32) | (y1 << 20) | (x1 << 4);
-            MAKE128(ltmp, SCE_GS_XYZ2, tmp);
-            ADD_TO_PKT(ltmp);
+            rasterNum = 0;
+            return TRUE;
         }
-        else
-        {
-            RwInt32 r = color & 0xFF;
-            RwInt32 g = (color & 0xFF00) >> 8;
-            RwInt32 b = (color & 0xFF0000) >> 16;
-            RwInt32 a = (color & 0xFF000000) >> 24;
-            RwInt32 x0 = rect->x;
-            RwInt32 y0 = rect->y;
-            RwInt32 x1 = x0 + rect->w;
-            RwInt32 y1 = y0 + rect->h;
-            RwUInt128 ltmp;
-            u_long tmp;
-
-            _rwDMAOpenVIFPkt(0x80000000, 0x20);
-
-            tmp = SCE_GIF_SET_TAG(4, 1, 0, 0, 0, 1);
-            MAKE128(ltmp, SCE_GIF_PACKED_AD, tmp);
-            ADD_TO_PKT(ltmp);
-            MAKE128(ltmp, SCE_GS_PRIM, SCE_GS_PRIM_SPRITE);
-            ADD_TO_PKT(ltmp);
-            tmp = ((u_long)color << 32) | (y0 << 20) | (x0 << 4);
-            MAKE128(ltmp, SCE_GS_XYZ2, tmp);
-            ADD_TO_PKT(ltmp);
-            tmp = (RwUInt32)((a << 24) | (b << 16) | (g << 8) | r);
-            MAKE128(ltmp, SCE_GS_RGBAQ, tmp);
-            ADD_TO_PKT(ltmp);
-            tmp = ((u_long)color << 32) | (y1 << 20) | (x1 << 4);
-            MAKE128(ltmp, SCE_GS_XYZ2, tmp);
-            ADD_TO_PKT(ltmp);
-        }
-
-        spriteUnsetup();
-        return TRUE;
+        RwRasterDestroy(blitRaster[0]);
+        blitRaster[0] = NULL;
     }
-    case rwRASTERTYPENORMAL:
-    case rwRASTERTYPETEXTURE:
-    {
-        RwRaster *raster = skyCurRas;
-
-        if (raster->cpPixels)
-        {
-            switch ((raster->depth + 7) >> 3)
-            {
-            case 4:
-            {
-                RwUInt32 *pixels = (RwUInt32 *)(raster->cpPixels + raster->stride * rect->y + rect->x * 4);
-                RwInt32 pad = ((RwUInt32)raster->stride >> 2) - rect->w;
-                RwInt32 y = rect->h;
-
-                while (y--)
-                {
-                    RwInt32 x = rect->w;
-
-                    while (x--)
-                        *pixels++ = color;
-                    pixels += pad;
-                }
-                break;
-            }
-            case 2:
-            {
-                RwUInt16 *pixels = (RwUInt16 *)(raster->cpPixels + raster->stride * rect->y + rect->x * 2);
-                RwInt32 pad = ((RwUInt32)raster->stride >> 1) - rect->w;
-                RwInt32 y = rect->h;
-
-                while (y--)
-                {
-                    RwInt32 x = rect->w;
-
-                    while (x--)
-                        *pixels++ = color;
-                    pixels += pad;
-                }
-                break;
-            }
-            }
-        }
-        break;
-    }
-    }
-
     return FALSE;
+}
+
+void _rwSkyRasterInitiateStop(void)
+{
+    if (blitRaster[0])
+    {
+        RwRasterDestroy(blitRaster[0]);
+        blitRaster[0] = NULL;
+    }
+    if (blitRaster[1])
+    {
+        RwRasterDestroy(blitRaster[1]);
+        blitRaster[1] = NULL;
+    }
+}
+
+RwBool _rwSkyRasterClear(void *unusedOut, void *unusedIn, RwInt32 color)
+{
+    RwBool success = FALSE;
+    if (skyCurRas)
+    {
+        RwRect rectangle;
+        rectangle.y = 0;
+        rectangle.x = 0;
+        rectangle.w = skyCurRas->width;
+        rectangle.h = skyCurRas->height;
+        success = _rwSkyRasterClearRect(NULL, &rectangle, color);
+    }
+    return success;
+}
+
+RwBool _rwSkyRasterSetContext(void *unusedOut, void *rasterIn, RwInt32 unused)
+{
+    RwRaster *raster = (RwRaster *)rasterIn;
+    skyCurRas = raster;
+    destClipRect.x = raster->nOffsetX;
+    destClipRect.y = raster->nOffsetY;
+    destClipRect.w = raster->width;
+    destClipRect.h = raster->height;
+    return TRUE;
 }

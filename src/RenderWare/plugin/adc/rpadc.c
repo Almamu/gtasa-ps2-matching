@@ -20,23 +20,6 @@ static inline ADCPluginData *GetADCPluginData(void *object, RwInt32 offset)
     return (ADCPluginData *)((char *)object + offset);
 }
 
-/* A geometry's ADC flags, NULL until it is converted (name invented, after ADCWorldSectorGetFlags) */
-RwInt8 *ADCGeometryGetFlags(RpGeometry *geometry)
-{
-    ADCPluginData *data = GetADCPluginData(geometry, ADCGeometryOffset);
-    if (data->enabled)
-        return data->flags;
-    return NULL;
-}
-
-RwInt8 *ADCWorldSectorGetFlags(RpWorldSector *sector)
-{
-    ADCPluginData *data = GetADCPluginData(sector, ADCWorldSectorOffset);
-    if (data->enabled)
-        return data->flags;
-    return NULL;
-}
-
 static void *ADCEngineOpen(void *object, RwInt32 offset, RwInt32 size)
 {
     return object;
@@ -58,15 +41,6 @@ static void *ADCGeometryConstruct(void *object, RwInt32 offset, RwInt32 size)
     return object;
 }
 
-static void *ADCWorldSectorConstruct(void *object, RwInt32 offset, RwInt32 size)
-{
-    ADCPluginData *data = GetADCPluginData(object, ADCWorldSectorOffset);
-    data->enabled = FALSE;
-    data->flags = NULL;
-    data->count = 0;
-    return object;
-}
-
 static void *ADCGeometryDestruct(void *object, RwInt32 offset, RwInt32 size)
 {
     ADCPluginData *data = GetADCPluginData(object, ADCGeometryOffset);
@@ -79,6 +53,20 @@ static void *ADCGeometryDestruct(void *object, RwInt32 offset, RwInt32 size)
         data->enabled = FALSE;
         data->count = 0;
     }
+    return object;
+}
+
+static void *ADCGeometryCopy(void *destination, const void *source, RwInt32 offset, RwInt32 size)
+{
+    return destination;
+}
+
+static void *ADCWorldSectorConstruct(void *object, RwInt32 offset, RwInt32 size)
+{
+    ADCPluginData *data = GetADCPluginData(object, ADCWorldSectorOffset);
+    data->enabled = FALSE;
+    data->flags = NULL;
+    data->count = 0;
     return object;
 }
 
@@ -97,28 +85,9 @@ static void *ADCWorldSectorDestruct(void *object, RwInt32 offset, RwInt32 size)
     return object;
 }
 
-static void *ADCGeometryCopy(void *destination, const void *source, RwInt32 offset, RwInt32 size)
-{
-    return destination;
-}
-
 static void *ADCWorldSectorCopy(void *destination, const void *source, RwInt32 offset, RwInt32 size)
 {
     return destination;
-}
-
-static RwInt32 ADCGeometryStreamGetSize(const void *object, RwInt32 offset, RwInt32 size)
-{
-    const RpGeometry *geometry = object;
-    const ADCPluginData *data = (const ADCPluginData *)((const char *)geometry + ADCGeometryOffset);
-    RwInt32 length = 0;
-    if (data->enabled)
-    {
-        length = 16;
-        if (!(geometry->flags & rpGEOMETRYNATIVE))
-            length += (data->count + 3) & ~3u;
-    }
-    return length;
 }
 
 extern RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
@@ -154,16 +123,6 @@ static inline RwStream *ADCStreamRead(RwStream *stream, ADCPluginData *data)
     return stream;
 }
 
-static RwStream *ADCGeometryStreamRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offset, RwInt32 size)
-{
-    return ADCStreamRead(stream, GetADCPluginData(object, ADCGeometryOffset));
-}
-
-static RwStream *ADCWorldSectorStreamRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offset, RwInt32 size)
-{
-    return ADCStreamRead(stream, GetADCPluginData(object, ADCWorldSectorOffset));
-}
-
 static RwStream *ADCGeometryStreamWrite(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offset, RwInt32 size)
 {
     const RpGeometry *obj = object;
@@ -186,6 +145,25 @@ static RwStream *ADCGeometryStreamWrite(RwStream *stream, RwInt32 binaryLength, 
         stream = RwStreamWriteInt32(stream, &count, sizeof(count));
     }
     return stream;
+}
+
+static RwStream *ADCGeometryStreamRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offset, RwInt32 size)
+{
+    return ADCStreamRead(stream, GetADCPluginData(object, ADCGeometryOffset));
+}
+
+static RwInt32 ADCGeometryStreamGetSize(const void *object, RwInt32 offset, RwInt32 size)
+{
+    const RpGeometry *geometry = object;
+    const ADCPluginData *data = (const ADCPluginData *)((const char *)geometry + ADCGeometryOffset);
+    RwInt32 length = 0;
+    if (data->enabled)
+    {
+        length = 16;
+        if (!(geometry->flags & rpGEOMETRYNATIVE))
+            length += (data->count + 3) & ~3u;
+    }
+    return length;
 }
 
 static RwStream *ADCWorldSectorStreamWrite(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offset, RwInt32 size)
@@ -213,6 +191,11 @@ static RwStream *ADCWorldSectorStreamWrite(RwStream *stream, RwInt32 binaryLengt
         result = RwStreamWriteInt32(result, &count, sizeof(count));
     }
     return result;
+}
+
+static RwStream *ADCWorldSectorStreamRead(RwStream *stream, RwInt32 binaryLength, void *object, RwInt32 offset, RwInt32 size)
+{
+    return ADCStreamRead(stream, GetADCPluginData(object, ADCWorldSectorOffset));
 }
 
 static RwInt32 ADCWorldSectorStreamGetSize(const void *object, RwInt32 offset, RwInt32 size)
@@ -395,6 +378,33 @@ RwBool ADCGeometryConvert(RpGeometry *geometry)
     return TRUE;
 }
 
+RwBool ADCWorldSectorConvert(RpWorldSector *sector)
+{
+    ADCPluginData *data = GetADCPluginData(sector, ADCWorldSectorOffset);
+    if (data->enabled == TRUE)
+        return TRUE;
+    else
+    {
+        ADCMeshData meshData;
+        RwInt8 *flags;
+        RwUInt32 numFlags;
+        meshData.flagCount = 0;
+        meshData.indexCount = 0;
+        meshData.checkStripNeighbors = FALSE;
+        RpWorldSectorForAllMeshes(sector, ADCMeshCountFlags, &meshData);
+
+        flags = RwMalloc(meshData.flagCount, ADCPluginID | 0x30000);
+        numFlags = meshData.flagCount;
+        data->flags = flags;
+        memset(flags, 0, numFlags);
+        meshData.flags = data->flags;
+        RpWorldSectorForAllMeshes(sector, ADCMeshConvert, &meshData);
+        data->enabled = TRUE;
+        data->count = meshData.flagCount;
+    }
+    return TRUE;
+}
+
 /* ADCGeometryConvert for tristrip geometry: the first pass also keeps the repeated index that joins two strips (name
    invented) */
 RwBool ADCGeometryConvertStrips(RpGeometry *geometry)
@@ -418,33 +428,6 @@ RwBool ADCGeometryConvertStrips(RpGeometry *geometry)
         memset(flags, 0, numFlags);
         meshData.flags = data->flags;
         RpGeometryForAllMeshes(geometry, ADCMeshConvert, &meshData);
-        data->enabled = TRUE;
-        data->count = meshData.flagCount;
-    }
-    return TRUE;
-}
-
-RwBool ADCWorldSectorConvert(RpWorldSector *sector)
-{
-    ADCPluginData *data = GetADCPluginData(sector, ADCWorldSectorOffset);
-    if (data->enabled == TRUE)
-        return TRUE;
-    else
-    {
-        ADCMeshData meshData;
-        RwInt8 *flags;
-        RwUInt32 numFlags;
-        meshData.flagCount = 0;
-        meshData.indexCount = 0;
-        meshData.checkStripNeighbors = FALSE;
-        RpWorldSectorForAllMeshes(sector, ADCMeshCountFlags, &meshData);
-
-        flags = RwMalloc(meshData.flagCount, ADCPluginID | 0x30000);
-        numFlags = meshData.flagCount;
-        data->flags = flags;
-        memset(flags, 0, numFlags);
-        meshData.flags = data->flags;
-        RpWorldSectorForAllMeshes(sector, ADCMeshConvert, &meshData);
         data->enabled = TRUE;
         data->count = meshData.flagCount;
     }
@@ -476,4 +459,21 @@ RwBool ADCWorldSectorConvertStrips(RpWorldSector *sector)
         data->count = meshData.flagCount;
     }
     return TRUE;
+}
+
+/* A geometry's ADC flags, NULL until it is converted (name invented, after ADCWorldSectorGetFlags) */
+RwInt8 *ADCGeometryGetFlags(RpGeometry *geometry)
+{
+    ADCPluginData *data = GetADCPluginData(geometry, ADCGeometryOffset);
+    if (data->enabled)
+        return data->flags;
+    return NULL;
+}
+
+RwInt8 *ADCWorldSectorGetFlags(RpWorldSector *sector)
+{
+    ADCPluginData *data = GetADCPluginData(sector, ADCWorldSectorOffset);
+    if (data->enabled)
+        return data->flags;
+    return NULL;
 }
