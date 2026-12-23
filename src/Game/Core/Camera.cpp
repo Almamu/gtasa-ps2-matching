@@ -363,15 +363,6 @@ float AIMWEAPON_RIFLE2_ZOOM = 35.0f;
 #define AIMWEAPON_SET_ALPHA_DOWN_MAX 6  // the most it pitches down
 #define AIMWEAPON_NUM_SETTINGS 7
 
-// rows 1 and 2 end in 0x3f1c61aa and 0x3f9c61aa here, an ulp under Android's 0.6108653f and 1.2217306f: the angles
-// worked out by the compiler from 35 and 70 degrees
-float AIMWEAPON_SETTINGS[4][AIMWEAPON_NUM_SETTINGS] = {
-    {1.0f, 1.6f, 1.0f, -0.12f, 0.0f, 0.7853982f, 1.553343f},
-    {3.5f, 0.7f, 1.0f, -0.16f, 0.2f, DEGTORAD(35.0f), DEGTORAD(70.0f)},
-    {6.0f, 0.7f, 1.0f, -0.16f, 0.4f, DEGTORAD(35.0f), DEGTORAD(70.0f)},
-    {2.5f, 0.7f, 1.0f, -0.12f, 0.15f, 0.7853982f, 0.79412484f},
-};
-
 static float ACQUIRED_FREEAIM_PEDHEADING = -1001.0f;
 int32 ACQUIRED_FREEAIM_STATIC_LIM_A = 5000;
 int32 ACQUIRED_FREEAIM_STATIC_LIM_B = 2000;
@@ -561,23 +552,6 @@ enum
     FOLLOW_PED_NUMSETTTINGS,
 };
 
-// the limits are DEGTORAD(45) and DEGTORAD(85): Android's 1.4835298f is one bit under the data's 0x3fbde44f
-CamFollowPedData PEDCAM_SET[FOLLOW_PED_NUMSETTTINGS] = {
-    {0.6f, 2.0f, 0.15f, 2.0f, 4.0f, 0.8f, 0.1f, 0.5f, 0.8f, 0.1f, 0.1f, 0.02f, 1.0f, DEGTORAD(45.0f), DEGTORAD(85.0f)},
-    {0.6f, 2.0f, 0.15f, 2.0f, 3.0f, 0.9f, 0.1f, 1.0f, 0.8f, 0.1f, 0.3f, 0.05f, 1.0f, DEGTORAD(45.0f), DEGTORAD(45.0f)},
-    {0.6f, 2.0f, 0.15f, 2.0f, 4.0f, 0.8f, 0.1f, 0.5f, 0.8f, 0.1f, 0.1f, 0.02f, 1.0f, DEGTORAD(45.0f), DEGTORAD(85.0f)},
-};
-
-CamFollowPedData CARCAM_SET[7] = {
-    {1.3f, 1.0f, 0.4f, 10.0f, 15.0f, 0.5f, 1.0f, 1.0f, 0.85f, 0.2f, 0.075f, 0.05f, 0.8f, 0.7853982f, 1.553343f},
-    {1.1f, 1.0f, 0.1f, 10.0f, 11.0f, 0.5f, 1.0f, 1.0f, 0.85f, 0.2f, 0.075f, 0.05f, 0.75f, 0.7853982f, 1.553343f},
-    {1.1f, 1.0f, 0.2f, 10.0f, 15.0f, 0.05f, 0.05f, 0.0f, 0.9f, 0.05f, 0.01f, 0.05f, 1.0f, 0.17453294f, 1.2217306f},
-    {1.1f, 3.5f, 0.2f, 10.0f, 25.0f, 0.5f, 1.0f, 1.0f, 0.75f, 0.1f, 0.005f, 0.2f, 1.0f, 1.553343f, 1.553343f},
-    {1.3f, 1.0f, 0.4f, 10.0f, 15.0f, 0.5f, 1.0f, 0.0f, 0.9f, 0.05f, 0.005f, 0.05f, 1.0f, 0.34906587f, 1.2217306f},
-    {1.1f, 1.0f, 0.2f, 10.0f, 5.0f, 0.5f, 1.0f, 1.0f, 0.75f, 0.1f, 0.005f, 0.2f, 1.0f, 0.7853982f, 1.553343f},
-    {1.1f, 1.0f, 0.2f, 10.0f, 5.0f, 0.5f, 1.0f, 1.0f, 0.75f, 0.1f, 0.005f, 0.2f, 1.0f, 0.34906587f, 1.2217306f},
-};
-
 int BOAT_UNDERWATER_CAM_BLUR = 20;
 float BOAT_UNDERWATER_CAM_COLORMAG_LIMIT = 10.0f;
 int BOAT_UNDERWATER_CAM_ALPHA_LIMIT = 200;
@@ -630,25 +604,11 @@ static uint8 nCarCamStartMode = 1;  // a mode to start a car's camera in
 #define NUM_CAMS_CAR 11  // real name unknown
 #define NUM_CAMS_TRAIN 6  // real name unknown
 
-Int32 SequenceOfCarCams[NUM_CAMS_CAR + 1] = {MOVIECAM20, MOVIECAM22, MOVIECAM7, MOVIECAM3,  MOVIECAM22, MOVIECAM1,
-                                             MOVIECAM21, MOVIECAM8,  MOVIECAM2, MOVIECAM22, MOVIECAM5,  MOVIECAM6};
-
-Int32 SequenceOfTrainCams[NUM_CAMS_TRAIN + 1] = {MOVIECAM20, MOVIECAM22, MOVIECAM2, MOVIECAM21,
-                                                 MOVIECAM3,  MOVIECAM0,  MOVIECAM0};
-
 static const int NUM_CAMS_HELI = 7;
-
-int32 SequenceOfHeliCams[8] = {MOVIECAMPLANE1, MOVIECAMPLANE2, MOVIECAM23, MOVIECAM20,
-                               MOVIECAM22,     MOVIECAMPLANE3, MOVIECAM23, MOVIECAM0};
 
 static const int NUM_CAMS_PLANE = 6;
 
-int32 SequenceOfPlaneCams[7] = {MOVIECAMPLANE1, MOVIECAMPLANE2, MOVIECAM20, MOVIECAM22,
-                                MOVIECAMPLANE3, MOVIECAM23,     MOVIECAM0};
-
 static const int NUM_CAMS_BOAT = 3;
-
-int32 SequenceOfBoatCams[4] = {MOVIECAM20, MOVIECAM3, MOVIECAM18, MOVIECAM0};
 
 float fHeliMinHeightAboveWater = 1.0f;
 float fSeaplaneMinHeightAboveWater = -2.0f;
@@ -658,23 +618,6 @@ float ARRESTDIST_RIGHTOF_COP = 3.0f;
 float ARRESTDIST_ABOVE_COP = 1.4f;
 float ARRESTDIST_MINFROM_PLAYER = 8.0f;
 float ARRESTCAM_LAMP_BEST_DIST = 17.0f;
-
-SCamColVars gCamColVars[CAM_COL_VARS_MAX] = {
-    {1.0f, 3.0f, 0.1f, 0.75f, 0.04f, 0.2f},   {0.65f, 3.0f, 0.1f, 0.3f, 0.05f, 0.2f},
-    {0.65f, 3.0f, 0.1f, 0.3f, 0.05f, 0.2f},   {0.65f, 3.0f, 0.1f, 0.3f, 0.05f, 0.2f},
-    {0.65f, 3.0f, 0.1f, 0.5f, 0.05f, 0.2f},   {0.65f, 3.0f, 0.1f, 0.3f, 0.05f, 0.2f},
-    {0.65f, 3.0f, 0.05f, 0.3f, 0.05f, 0.2f},  {0.65f, 3.0f, 0.1f, 0.5f, 0.05f, 0.2f},
-    {0.65f, 3.0f, 0.1f, 0.3f, 0.05f, 0.2f},   {0.65f, 3.0f, 0.05f, 0.3f, 0.05f, 0.2f},
-    {0.65f, 0.65f, 0.1f, 0.1f, 0.05f, 0.1f},  {0.65f, 0.65f, 0.1f, 0.1f, 0.05f, 0.1f},
-    {0.65f, 0.65f, 0.1f, 0.1f, 0.05f, 0.1f},  {0.65f, 0.65f, 0.07f, 0.3f, 0.05f, 0.1f},
-    {0.65f, 0.65f, 0.05f, 0.3f, 0.05f, 0.1f}, {0.65f, 0.65f, 0.02f, 0.3f, 0.05f, 0.1f},
-    {0.65f, 3.0f, 0.1f, 0.1f, 0.05f, 0.1f},   {0.65f, 3.0f, 0.1f, 0.1f, 0.05f, 0.1f},
-    {0.65f, 3.0f, 0.1f, 0.1f, 0.05f, 0.1f},   {0.65f, 3.0f, 0.1f, 0.1f, 0.05f, 0.1f},
-    {0.65f, 3.0f, 0.1f, 0.1f, 0.05f, 0.1f},   {0.65f, 3.0f, 0.1f, 0.1f, 0.05f, 0.1f},
-    {0.65f, 0.25f, 0.1f, 0.1f, 0.05f, 0.1f},  {0.65f, 0.65f, 0.1f, 0.1f, 0.05f, 0.1f},
-    {0.65f, 0.65f, 0.1f, 0.1f, 0.05f, 0.1f},  {0.65f, 0.65f, 0.1f, 0.1f, 0.05f, 0.1f},
-    {0.65f, 0.65f, 0.1f, 0.1f, 0.05f, 0.1f},  {0.65f, 0.65f, 0.1f, 0.1f, 0.05f, 0.1f},
-};
 
 uint8 gCurCamColVars = CAM_COL_VARS_PLAYER_OUTSIDE_MED_RANGE;
 float gCurDistForCam = 1.0f;
@@ -711,11 +654,6 @@ static CVector vecPedPosTrend(0.0f, 0.0f, 0.0f);
 int32 gLastFrameProcessedDWCineyCam = -1;
 int32 gDWCineyCamStartTime = -1;
 int32 gDWCineyCamEndTime = -1;
-int32 gDWCamMaxDurationMs[9] = {20000, 10000, 5000, 10000, 1, 1, 12000, 7000, 5000};
-float gMovieCamMinDist[9] = {3.0f, 3.0f, 1.0f, 3.0f, 5.0f, 3.0f, 3.0f, 3.0f, 3.0f};
-float gMovieCamMaxDist[9] = {185.0f, 100.0f, 100.0f, 100.0f, 30.0f, 30.0f, 100.0f, 100.0f, 100.0f};
-// real name unknown: ten floats after gMovieCamMaxDist that nothing on PC reads (was the end of unk_8ccbf0)
-float fUnusedCamData4[10] = {0.1f, 1.5f, 0.025f, 0.09f, 0.15f, 0.02f, 0.05f, 0.25f, 0.97f, 0.3f};
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's Camera.cpp has 769 of their 789 values as literals too, and no name is
@@ -1928,6 +1866,16 @@ static bool ACQUIRED_FREEAIM_DIRECTION = false;
 static int32 ACQUIRED_FREEAIM_INCAR_IDLE_COUNTER = 0;
 static uint32 FREEAIM_INCAR_TARGET_TAP_TIME = 0;
 
+// defined ahead of Process_AimWeapon, as Android has it: the PS2 original's .data has it after LookBehind's statics
+// rows 1 and 2 end in 0x3f1c61aa and 0x3f9c61aa here, an ulp under Android's 0.6108653f and 1.2217306f: the angles
+// worked out by the compiler from 35 and 70 degrees
+float AIMWEAPON_SETTINGS[4][AIMWEAPON_NUM_SETTINGS] = {
+    {1.0f, 1.6f, 1.0f, -0.12f, 0.0f, 0.7853982f, 1.553343f},
+    {3.5f, 0.7f, 1.0f, -0.16f, 0.2f, DEGTORAD(35.0f), DEGTORAD(70.0f)},
+    {6.0f, 0.7f, 1.0f, -0.16f, 0.4f, DEGTORAD(35.0f), DEGTORAD(70.0f)},
+    {2.5f, 0.7f, 1.0f, -0.12f, 0.15f, 0.7853982f, 0.79412484f},
+};
+
 void CCam::Process_AimWeapon(const CVector &ThisCamsTarget, float TargetOrientation, float SpeedVar,
                              float SpeedVarDesired)
 {
@@ -3045,6 +2993,14 @@ void CIdleCam::VectorToAnglesRotXRotZ(CVector *pV, float *pA, float *pB)
 float gLastCamDist = 0.0f;
 bool gForceCamBehindPlayer = false;
 
+// defined ahead of Process_FollowPed_SA, as Android has it (PS2 .data order)
+// the limits are DEGTORAD(45) and DEGTORAD(85): Android's 1.4835298f is one bit under the data's 0x3fbde44f
+CamFollowPedData PEDCAM_SET[FOLLOW_PED_NUMSETTTINGS] = {
+    {0.6f, 2.0f, 0.15f, 2.0f, 4.0f, 0.8f, 0.1f, 0.5f, 0.8f, 0.1f, 0.1f, 0.02f, 1.0f, DEGTORAD(45.0f), DEGTORAD(85.0f)},
+    {0.6f, 2.0f, 0.15f, 2.0f, 3.0f, 0.9f, 0.1f, 1.0f, 0.8f, 0.1f, 0.3f, 0.05f, 1.0f, DEGTORAD(45.0f), DEGTORAD(45.0f)},
+    {0.6f, 2.0f, 0.15f, 2.0f, 4.0f, 0.8f, 0.1f, 0.5f, 0.8f, 0.1f, 0.1f, 0.02f, 1.0f, DEGTORAD(45.0f), DEGTORAD(85.0f)},
+};
+
 void CCam::Process_FollowPed_SA(const CVector &ThisCamsTarget, float TargetOrientation, float SpeedVar,
                                 float SpeedVarDesired, bool bScriptSetAngles)
 {
@@ -3586,6 +3542,58 @@ void CCamera::ApplyVehicleCameraTweaks(CVehicle *pVehicle)
         }
     }
 }
+
+// CARCAM_SET through gMovieCamMaxDist, defined ahead of Process_FollowCar_SA: the PS2 original's .data has them after
+// Process_FollowPed_SA's literal, as Metrowerks writes a file's data in definition order (Android has them here and later)
+CamFollowPedData CARCAM_SET[7] = {
+    {1.3f, 1.0f, 0.4f, 10.0f, 15.0f, 0.5f, 1.0f, 1.0f, 0.85f, 0.2f, 0.075f, 0.05f, 0.8f, 0.7853982f, 1.553343f},
+    {1.1f, 1.0f, 0.1f, 10.0f, 11.0f, 0.5f, 1.0f, 1.0f, 0.85f, 0.2f, 0.075f, 0.05f, 0.75f, 0.7853982f, 1.553343f},
+    {1.1f, 1.0f, 0.2f, 10.0f, 15.0f, 0.05f, 0.05f, 0.0f, 0.9f, 0.05f, 0.01f, 0.05f, 1.0f, 0.17453294f, 1.2217306f},
+    {1.1f, 3.5f, 0.2f, 10.0f, 25.0f, 0.5f, 1.0f, 1.0f, 0.75f, 0.1f, 0.005f, 0.2f, 1.0f, 1.553343f, 1.553343f},
+    {1.3f, 1.0f, 0.4f, 10.0f, 15.0f, 0.5f, 1.0f, 0.0f, 0.9f, 0.05f, 0.005f, 0.05f, 1.0f, 0.34906587f, 1.2217306f},
+    {1.1f, 1.0f, 0.2f, 10.0f, 5.0f, 0.5f, 1.0f, 1.0f, 0.75f, 0.1f, 0.005f, 0.2f, 1.0f, 0.7853982f, 1.553343f},
+    {1.1f, 1.0f, 0.2f, 10.0f, 5.0f, 0.5f, 1.0f, 1.0f, 0.75f, 0.1f, 0.005f, 0.2f, 1.0f, 0.34906587f, 1.2217306f},
+};
+
+Int32 SequenceOfCarCams[NUM_CAMS_CAR + 1] = {MOVIECAM20, MOVIECAM22, MOVIECAM7, MOVIECAM3,  MOVIECAM22, MOVIECAM1,
+                                             MOVIECAM21, MOVIECAM8,  MOVIECAM2, MOVIECAM22, MOVIECAM5,  MOVIECAM6};
+
+Int32 SequenceOfTrainCams[NUM_CAMS_TRAIN + 1] = {MOVIECAM20, MOVIECAM22, MOVIECAM2, MOVIECAM21,
+                                                 MOVIECAM3,  MOVIECAM0,  MOVIECAM0};
+
+int32 SequenceOfHeliCams[8] = {MOVIECAMPLANE1, MOVIECAMPLANE2, MOVIECAM23, MOVIECAM20,
+                               MOVIECAM22,     MOVIECAMPLANE3, MOVIECAM23, MOVIECAM0};
+
+int32 SequenceOfPlaneCams[7] = {MOVIECAMPLANE1, MOVIECAMPLANE2, MOVIECAM20, MOVIECAM22,
+                                MOVIECAMPLANE3, MOVIECAM23,     MOVIECAM0};
+
+int32 SequenceOfBoatCams[4] = {MOVIECAM20, MOVIECAM3, MOVIECAM18, MOVIECAM0};
+
+SCamColVars gCamColVars[CAM_COL_VARS_MAX] = {
+    {1.0f, 3.0f, 0.1f, 0.75f, 0.04f, 0.2f},   {0.65f, 3.0f, 0.1f, 0.3f, 0.05f, 0.2f},
+    {0.65f, 3.0f, 0.1f, 0.3f, 0.05f, 0.2f},   {0.65f, 3.0f, 0.1f, 0.3f, 0.05f, 0.2f},
+    {0.65f, 3.0f, 0.1f, 0.5f, 0.05f, 0.2f},   {0.65f, 3.0f, 0.1f, 0.3f, 0.05f, 0.2f},
+    {0.65f, 3.0f, 0.05f, 0.3f, 0.05f, 0.2f},  {0.65f, 3.0f, 0.1f, 0.5f, 0.05f, 0.2f},
+    {0.65f, 3.0f, 0.1f, 0.3f, 0.05f, 0.2f},   {0.65f, 3.0f, 0.05f, 0.3f, 0.05f, 0.2f},
+    {0.65f, 0.65f, 0.1f, 0.1f, 0.05f, 0.1f},  {0.65f, 0.65f, 0.1f, 0.1f, 0.05f, 0.1f},
+    {0.65f, 0.65f, 0.1f, 0.1f, 0.05f, 0.1f},  {0.65f, 0.65f, 0.07f, 0.3f, 0.05f, 0.1f},
+    {0.65f, 0.65f, 0.05f, 0.3f, 0.05f, 0.1f}, {0.65f, 0.65f, 0.02f, 0.3f, 0.05f, 0.1f},
+    {0.65f, 3.0f, 0.1f, 0.1f, 0.05f, 0.1f},   {0.65f, 3.0f, 0.1f, 0.1f, 0.05f, 0.1f},
+    {0.65f, 3.0f, 0.1f, 0.1f, 0.05f, 0.1f},   {0.65f, 3.0f, 0.1f, 0.1f, 0.05f, 0.1f},
+    {0.65f, 3.0f, 0.1f, 0.1f, 0.05f, 0.1f},   {0.65f, 3.0f, 0.1f, 0.1f, 0.05f, 0.1f},
+    {0.65f, 0.25f, 0.1f, 0.1f, 0.05f, 0.1f},  {0.65f, 0.65f, 0.1f, 0.1f, 0.05f, 0.1f},
+    {0.65f, 0.65f, 0.1f, 0.1f, 0.05f, 0.1f},  {0.65f, 0.65f, 0.1f, 0.1f, 0.05f, 0.1f},
+    {0.65f, 0.65f, 0.1f, 0.1f, 0.05f, 0.1f},  {0.65f, 0.65f, 0.1f, 0.1f, 0.05f, 0.1f},
+};
+
+int32 gDWCamMaxDurationMs[9] = {20000, 10000, 5000, 10000, 1, 1, 12000, 7000, 5000};
+
+float gMovieCamMinDist[9] = {3.0f, 3.0f, 1.0f, 3.0f, 5.0f, 3.0f, 3.0f, 3.0f, 3.0f};
+
+float gMovieCamMaxDist[9] = {185.0f, 100.0f, 100.0f, 100.0f, 30.0f, 30.0f, 100.0f, 100.0f, 100.0f};
+
+// real name unknown: ten floats after gMovieCamMaxDist that nothing on PC reads (was the end of unk_8ccbf0)
+float fUnusedCamData4[10] = {0.1f, 1.5f, 0.025f, 0.09f, 0.15f, 0.02f, 0.05f, 0.25f, 0.97f, 0.3f};
 
 // Android's text wherever PC has the same code. Three things the draft had dropped decide the x term of the FOV's first
 // speed dot product (524b2b), which follows the numbers C2 gives DotProduct's two reference temporaries: Android's

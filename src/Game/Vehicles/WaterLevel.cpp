@@ -120,13 +120,9 @@ extern "C"
                                     0.77f, 0.43f, 0.12f, 0.06f, 0.87f, 0.43f, 0.55f, 0.66f, 0.34f, 0.0f};
 }
 
-static float MultX[8] = {1.0f, 0.85f, 0.73f, 0.77f, 0.75f, 0.8f, 0.73f, 0.8f};
-static float MultY[8] = {0.75f, 0.9f, 0.95f, 0.82f, 0.7f, 0.75f, 0.9f, 1.0f};
-
 extern "C"
 {
     uint8 nMaskAlpha = 230;
-    float aAlphaFade[5] = {0.4f, 1.0f, 0.2f, 1.0f, 0.4f};
 }
 
 // PC's shading scale and offset (0.65 and 0.27 in Android's code) are variables here; their names are unknown
@@ -1664,6 +1660,11 @@ inline float FindWaveMultiplierFromDistToCam(float DistToCam)
     return Result;
 }
 
+// The waves' per-block multipliers, defined ahead of their first reader, where the DWARF has them (line 2567): the PS2
+// original's .data has them after the file's string literals, as Metrowerks writes a file's data in definition order
+static float MultX[8] = {1.0f, 0.85f, 0.73f, 0.77f, 0.75f, 0.8f, 0.73f, 0.8f};
+static float MultY[8] = {0.75f, 0.9f, 0.95f, 0.82f, 0.7f, 0.75f, 0.9f, 1.0f};
+
 // (src9, 2026-11-13) Matches, and so does its caller RenderHighDetailWaterTriangle_OneLayer (6e8780) with this body in
 // the file. cl 13 notes what a function does with each pointer parameter and uses it in its callers: one that's only
 // stored through (`*p = ...`) lets the caller treat its local as a plain one after the call, so 6e8780 dropped the
@@ -3134,6 +3135,13 @@ void CWaterLevel::RenderBoatWakes()
     }
 
     FlushPS2SpriteBuffer();
+}
+
+// the wake's alpha across its slices, defined here as the DWARF has it (line 4714), after the file's strings in the PS2
+// original's .data
+extern "C"
+{
+    float aAlphaFade[5] = {0.4f, 1.0f, 0.2f, 1.0f, 0.4f};
 }
 
 void CWaterLevel::RenderWakeSegment(CVector2D &vecA, CVector2D &vecB, CVector2D &vecC, CVector2D &vecD, float &fWidthA,

@@ -90,13 +90,6 @@ struct SprintControlData
     float fResultMult;
 };
 
-SprintControlData PLAYER_SPRINT_SET[4] = {
-    {4.0f, 0.7f, 0.2f, 5.0f, 10.0f, 1.0f, 0.5f, 0.3f},
-    {4.0f, 0.7f, 0.2f, 5.0f, 10.0f, 0.0f, 0.4f, 1.0f},
-    {4.0f, 0.7f, 0.2f, 5.0f, 10.0f, 1.0f, 0.3f, 0.3f},
-    {4.0f, 0.7f, 0.2f, 5.0f, 10.0f, 0.0f, 0.0f, 1.0f},
-};
-
 bool abTempNeverLeavesGroup[CPedGroupMembership::MAX_NUM_MEMBERS];
 
 static const float CHAINGUN_SPINUP_RATE = 0.025f;
@@ -2593,6 +2586,14 @@ bool CPlayerPed::HandleSprintEnergy(bool bSprint, float fRate)
     return false;
 }
 
+// defined ahead of ControlButtonSprint, as Android has it: the PS2 original's .data has it after the file's earlier
+// literals (playidles)
+SprintControlData PLAYER_SPRINT_SET[4] = {
+    {4.0f, 0.7f, 0.2f, 5.0f, 10.0f, 1.0f, 0.5f, 0.3f},
+    {4.0f, 0.7f, 0.2f, 5.0f, 10.0f, 0.0f, 0.4f, 1.0f},
+    {4.0f, 0.7f, 0.2f, 5.0f, 10.0f, 1.0f, 0.3f, 0.3f},
+    {4.0f, 0.7f, 0.2f, 5.0f, 10.0f, 0.0f, 0.0f, 1.0f},
+};
 
 float CPlayerPed::ControlButtonSprint(eSprintType nSprintType)
 {
