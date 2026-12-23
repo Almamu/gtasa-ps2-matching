@@ -46,98 +46,6 @@ void CBirds::Init()
     bHasBirdBeenShot = false;
 }
 
-void CBirds::CreateNumberOfBirds(CVector CreationCoors, CVector TargetCoors, Int32 NumBirdsToBeCreated, Int32 Type,
-                                 bool bLineTest)
-{
-    Int32 FreeSlot;
-    float Range;
-
-    switch (Type)
-    {
-    case SEAGULL:
-        Range = BIRD_RANGE_SEAGULL;
-        break;
-    case VULTURE:
-        Range = BIRD_RANGE_VULTURE;
-        break;
-    default:
-        Range = BIRD_RANGE_PIGEON;
-        break;
-    }
-
-    for (Int32 NumBird = 0; NumBird < NumBirdsToBeCreated; NumBird++)
-    {
-        FreeSlot = 0;
-        while (FreeSlot < MAX_NUM_BIRDS && aBirds[FreeSlot].bActive)
-            FreeSlot++;
-
-        if (FreeSlot < MAX_NUM_BIRDS)
-        {
-            CBird *pBird = &aBirds[FreeSlot];
-            pBird->Coors = CreationCoors;
-
-            CVector FlightDir = TargetCoors - pBird->Coors;
-            FlightDir.Normalise();
-            TargetCoors = pBird->Coors + FlightDir * Range * 2.4f;
-
-            // with bLineTest, a bird whose flight path is blocked isn't created
-
-            if (!bLineTest || CWorld::GetIsLineOfSightClear(pBird->Coors, TargetCoors, true, false, false, false, false,
-                                                            false, false))
-            {
-                Int32 RandomSpeed = CGeneral::GetRandomNumber() % 31;
-                pBird->bActive = true;
-                pBird->Activity = CACT_FLYAWAYATRANDOM;
-                pBird->Orientation = CMaths::ATan2(FlightDir.x, FlightDir.y);
-                pBird->FlapTime = 1000 - 12 * RandomSpeed;
-                pBird->StartMovementTime = 0;
-                pBird->Coors.x += BirdOffsetInFlockX[NumBird];
-                pBird->Coors.y += BirdOffsetInFlockY[NumBird];
-                pBird->Coors.z += BirdOffsetInFlockZ[NumBird];
-                pBird->bCircle = false;
-                pBird->Range = Range;
-
-                switch (Type)
-                {
-                case SEAGULL:
-                    pBird->Speed = pBird->DesiredSpeed = FlightDir * (4.0f + RandomSpeed * 0.02f);
-                    pBird->R = pBird->G = pBird->B = 80 + (CGeneral::GetRandomNumber() & 63);
-                    pBird->WingR = pBird->WingG = pBird->WingB = 180 + (CGeneral::GetRandomNumber() & 63);
-                    pBird->Scale = CGeneral::GetRandomNumberInRange(0.8f, 1.2f);
-                    pBird->FlapTime = 1000 - 12 * RandomSpeed;
-                    break;
-                case VULTURE:
-                    pBird->Speed = pBird->DesiredSpeed = FlightDir * (3.0f + RandomSpeed * 0.02f);
-                    pBird->R = 30;
-                    pBird->G = 15;
-                    pBird->B = 10;
-                    pBird->WingR = 80;
-                    pBird->WingG = 15;
-                    pBird->WingB = 10;
-                    pBird->Scale = CGeneral::GetRandomNumberInRange(2.0f, 2.5f);
-                    pBird->FlapTime = 1500 - 12 * RandomSpeed;
-                    // about half the vultures glide (one flap every 1000 seconds), and about half circle
-                    if (CGeneral::GetRandomNumber() & 4)
-                        pBird->FlapTime = BIRD_GLIDE_FLAP_TIME;
-                    if (CGeneral::GetRandomNumber() & 8)
-                        pBird->bCircle = true;
-                    break;
-                case PIGEON:
-                    pBird->Speed = pBird->DesiredSpeed = FlightDir * (5.0f + RandomSpeed * 0.02f);
-                    // PC: 128 to 255, where Android ORs in 128
-                    pBird->R = pBird->G = pBird->B = 128 + (CGeneral::GetRandomNumber() & 127);
-                    pBird->WingR = pBird->WingG = pBird->WingB = 128 + (CGeneral::GetRandomNumber() & 127);
-                    pBird->Scale = CGeneral::GetRandomNumberInRange(0.5f, 0.6f);
-                    pBird->FlapTime = 500 - 6 * RandomSpeed;
-                    break;
-                }
-
-                NumberOfBirds++;
-            }
-        }
-    }
-}
-
 void CBirds::Shutdown()
 {
     Int32 Bird;
@@ -291,6 +199,98 @@ void CBirds::Update()
                     pBird->Orientation = CMaths::ATan2(DesiredSpeed.x, DesiredSpeed.y);
                 }
                 break;
+            }
+        }
+    }
+}
+
+void CBirds::CreateNumberOfBirds(CVector CreationCoors, CVector TargetCoors, Int32 NumBirdsToBeCreated, Int32 Type,
+                                 bool bLineTest)
+{
+    Int32 FreeSlot;
+    float Range;
+
+    switch (Type)
+    {
+    case SEAGULL:
+        Range = BIRD_RANGE_SEAGULL;
+        break;
+    case VULTURE:
+        Range = BIRD_RANGE_VULTURE;
+        break;
+    default:
+        Range = BIRD_RANGE_PIGEON;
+        break;
+    }
+
+    for (Int32 NumBird = 0; NumBird < NumBirdsToBeCreated; NumBird++)
+    {
+        FreeSlot = 0;
+        while (FreeSlot < MAX_NUM_BIRDS && aBirds[FreeSlot].bActive)
+            FreeSlot++;
+
+        if (FreeSlot < MAX_NUM_BIRDS)
+        {
+            CBird *pBird = &aBirds[FreeSlot];
+            pBird->Coors = CreationCoors;
+
+            CVector FlightDir = TargetCoors - pBird->Coors;
+            FlightDir.Normalise();
+            TargetCoors = pBird->Coors + FlightDir * Range * 2.4f;
+
+            // with bLineTest, a bird whose flight path is blocked isn't created
+
+            if (!bLineTest || CWorld::GetIsLineOfSightClear(pBird->Coors, TargetCoors, true, false, false, false, false,
+                                                            false, false))
+            {
+                Int32 RandomSpeed = CGeneral::GetRandomNumber() % 31;
+                pBird->bActive = true;
+                pBird->Activity = CACT_FLYAWAYATRANDOM;
+                pBird->Orientation = CMaths::ATan2(FlightDir.x, FlightDir.y);
+                pBird->FlapTime = 1000 - 12 * RandomSpeed;
+                pBird->StartMovementTime = 0;
+                pBird->Coors.x += BirdOffsetInFlockX[NumBird];
+                pBird->Coors.y += BirdOffsetInFlockY[NumBird];
+                pBird->Coors.z += BirdOffsetInFlockZ[NumBird];
+                pBird->bCircle = false;
+                pBird->Range = Range;
+
+                switch (Type)
+                {
+                case SEAGULL:
+                    pBird->Speed = pBird->DesiredSpeed = FlightDir * (4.0f + RandomSpeed * 0.02f);
+                    pBird->R = pBird->G = pBird->B = 80 + (CGeneral::GetRandomNumber() & 63);
+                    pBird->WingR = pBird->WingG = pBird->WingB = 180 + (CGeneral::GetRandomNumber() & 63);
+                    pBird->Scale = CGeneral::GetRandomNumberInRange(0.8f, 1.2f);
+                    pBird->FlapTime = 1000 - 12 * RandomSpeed;
+                    break;
+                case VULTURE:
+                    pBird->Speed = pBird->DesiredSpeed = FlightDir * (3.0f + RandomSpeed * 0.02f);
+                    pBird->R = 30;
+                    pBird->G = 15;
+                    pBird->B = 10;
+                    pBird->WingR = 80;
+                    pBird->WingG = 15;
+                    pBird->WingB = 10;
+                    pBird->Scale = CGeneral::GetRandomNumberInRange(2.0f, 2.5f);
+                    pBird->FlapTime = 1500 - 12 * RandomSpeed;
+                    // about half the vultures glide (one flap every 1000 seconds), and about half circle
+                    if (CGeneral::GetRandomNumber() & 4)
+                        pBird->FlapTime = BIRD_GLIDE_FLAP_TIME;
+                    if (CGeneral::GetRandomNumber() & 8)
+                        pBird->bCircle = true;
+                    break;
+                case PIGEON:
+                    pBird->Speed = pBird->DesiredSpeed = FlightDir * (5.0f + RandomSpeed * 0.02f);
+                    // PC: 128 to 255, where Android ORs in 128
+                    pBird->R = pBird->G = pBird->B = 128 + (CGeneral::GetRandomNumber() & 127);
+                    pBird->WingR = pBird->WingG = pBird->WingB = 128 + (CGeneral::GetRandomNumber() & 127);
+                    pBird->Scale = CGeneral::GetRandomNumberInRange(0.5f, 0.6f);
+                    pBird->FlapTime = 500 - 6 * RandomSpeed;
+                    break;
+                }
+
+                NumberOfBirds++;
             }
         }
     }

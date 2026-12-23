@@ -34,9 +34,6 @@
 // order), here instead, still leave the stub ahead of math.h's copies, and libGTASA's streaming.cpp has nothing with a
 // body ahead of its first function, so the tag stays: readable, accepted (fm1, 2026-12-03)
 #include "../Core/Placeable.h"
-void EmptyStreamingFunction0() // real name unknown: an empty function nothing calls (was nullsub_212)
-{
-}
 #include "../Collision/ColModel.h"  // 406d40 CBoundingBox::GetBoundRadius
 #include "../Core/Camera.h"  // 406dc0 CCamera::GetMatrix
 #include "../ModelInfo/ModelInfo.h"  // 406dd0-406e30 CBaseModelInfo's (BaseModelInfo.h)
@@ -143,26 +140,9 @@ void EmptyStreamingFunction3() // real name unknown: an empty function nothing c
 // picks, the moving heli's 0.1f and the boot defaults of ms_memoryAvailable and desiredNumVehiclesLoaded (Streaming.h's
 // STREAMING_DEFAULT_* are Init's, other values)
 
-
-Int32 CurrentGangMemberToLoad;
-Int32 timeBeforeNextGangLoad;
-Int32 timeBeforeNextLoad;
-static int32 gForcedLayer;  // not in Android's
-static bool gbForceLayerRead;
-static int32 gTimeBeforeChangeVehicles;
-static bool gDisableCopsOnBikes;
-static bool gGenerateCopsOnBikes;
-bool bLoadingScene;
-bool CStreaming::m_bBoatsNeeded;
-int32 CStreaming::ms_bIsInitialised;
 CStreamingInfo *CStreamingInfo::ms_pArrayBase;
 bool CStreaming::ms_disableStreaming;
 CStreamingInfo CStreaming::ms_aInfoForModel[NUM_RESOURCE_IDS];
-int32 CStreaming::ms_numModelsRequested;
-int32 CStreaming::ms_memoryUsed;
-char *CStreaming::ms_pStreamingBuffer[NUM_STREAMING_CHANNELS];
-int32 CStreaming::ms_streamingBufferSize;
-bool CStreaming::ms_bEnableRequestListPurge;
 uint32 CStreaming::ms_imageOffsets[NUM_STREAMING_IMAGES];
 uint32 CStreaming::ms_imageSizes[NUM_STREAMING_IMAGES];
 uint32 CStreaming::ms_interiorImageOffsets[2];
@@ -172,6 +152,9 @@ CStreamingInfo *CStreaming::ms_pStartLoadedList;
 CStreamingInfo *CStreaming::ms_pEndLoadedList;
 CStreamingInfo *CStreaming::ms_pStartRequestedList;
 CStreamingInfo *CStreaming::ms_pEndRequestedList;
+int32 CStreaming::ms_numModelsRequested;
+int32 CStreaming::ms_memoryUsed;
+bool CStreaming::ms_bEnableRequestListPurge;
 CLoadedCarGroup CStreaming::ms_vehiclesLoaded;
 Int32 CStreaming::ms_currentZoneType;
 Int32 CStreaming::ms_pedsLoaded[MAX_PEDS_LOADED];
@@ -186,15 +169,28 @@ bool CStreaming::m_bHarvesterModelsRequested;
 int32 CStreaming::ms_oldSectorX;
 int32 CStreaming::ms_oldSectorY;
 int32 CStreaming::ms_channelError;
+int32 CStreaming::ms_bIsInitialised;
+int32 CStreaming::ms_streamingBufferSize;
+char *CStreaming::ms_pStreamingBuffer[NUM_STREAMING_CHANNELS];
 CStreaming::StreamChannel CStreaming::ms_channel[NUM_STREAMING_CHANNELS];
 bool CStreaming::ms_bLoadingBigModel;
+bool CStreaming::m_bBoatsNeeded;
 CStreamingFile CStreaming::ms_files[NUM_STREAMING_FILES];
 CDirectory *CStreaming::ms_pExtraObjectsDir;
+bool bLoadingScene;
 CLinkList<CEntity *> CStreaming::ms_rwObjectInstances;
 static RwStream gStreamingStream;
 static int32 gGta3ImageIndex;
 static int32 gGtaIntImageIndex;  // not in Android's
+static bool gGenerateCopsOnBikes;
+static bool gDisableCopsOnBikes;
+static int32 gTimeBeforeChangeVehicles;
+static bool gbForceLayerRead;
+static int32 gForcedLayer;  // not in Android's
 static CLink<CEntity *> *pCurrentRenderLink;
+Int32 timeBeforeNextLoad;
+Int32 timeBeforeNextGangLoad;
+Int32 CurrentGangMemberToLoad;
 uint32 CStreaming::ms_memoryAvailable = 25600000;
 int32 CStreaming::desiredNumVehiclesLoaded = 12;
 
@@ -2137,6 +2133,95 @@ void CStreaming::RemoveUnusedModelsInLoadedList()
     }
 }
 
+// the only user of CStreamedScripts::GetNumUsersOfStreamedScript's inline copy (407060). PC tests for TXDs (with
+// IsTxdUsedByRequestedModels) where Android doesn't, and steps the index down in place for each kind, so each removal
+// is RemoveModel of the index stepped back up: RemoveTxd's, RemoveAnimations' and RemoveScript's bodies. The original
+// has the three copies together among this file's (40c180, 40c1a0, 40c1c0), and nothing else here calls
+// RemoveAnimations, so they're written as the calls (PC #3751)
+bool CStreaming::RemoveLeastUsedModel(uint32 ignoreFlags)
+{
+    CStreamingInfo *pToDelete;
+    int32 index;
+
+    pToDelete = ms_pEndLoadedList->GetPrev();
+    while (pToDelete != ms_pStartLoadedList)
+    {
+        index = (int32)(pToDelete - ms_aInfoForModel);
+        if (pToDelete->IsFlagSet(ignoreFlags))
+        {
+            pToDelete = pToDelete->GetPrev();
+            continue;
+        }
+        if (index < RESOURCE_ID_TXD)
+        {
+            if (CModelInfo::GetModelInfo(index)->GetNumRefs() == 0)
+            {
+                RemoveModel(index);
+                return true;
+            }
+        }
+        else if (index >= RESOURCE_ID_TXD && index < RESOURCE_ID_COL)
+        {
+            index -= RESOURCE_ID_TXD;
+            if (CTxdStore::GetNumRefs(index) == 0 && !IsTxdUsedByRequestedModels(index))
+            {
+                RemoveTxd(index);
+                return true;
+            }
+        }
+        else if (index >= RESOURCE_ID_IFP && index < RESOURCE_ID_RRR)
+        {
+            index -= RESOURCE_ID_IFP;
+            if (CAnimManager::GetNumRefsToAnimBlock(index) == 0 && !AreAnimsUsedByRequestedModels(index))
+            {
+                RemoveAnimations(index);
+                return true;
+            }
+        }
+        else if (index >= RESOURCE_ID_SCM)
+        {
+            index -= RESOURCE_ID_SCM;
+            if (CTheScripts::StreamedScripts.GetNumUsersOfStreamedScript(index) == 0)
+            {
+                RemoveScript(index);
+                return true;
+            }
+        }
+        pToDelete = pToDelete->GetPrev();
+    }
+
+    if (TheCamera.GetPosition().z - TheCamera.CalculateGroundHeight(0) > STREAMING_HIGH_CAMERA_HEIGHT)
+    {
+        if (ms_numPedsLoaded > STREAMING_MIN_ZONE_PEDS && RemoveLoadedZoneModel())
+            return true;
+        if (ms_vehiclesLoaded.CountMembers() > STREAMING_MIN_VEHICLES_HIGH && RemoveLoadedVehicle())
+            return true;
+    }
+
+    if (!bLoadingScene)
+    {
+        if (DeleteLeastUsedEntityRwObject(false, ignoreFlags))
+            return true;
+        if (ms_numPedsLoaded > STREAMING_MIN_ZONE_PEDS && RemoveLoadedZoneModel())
+            return true;
+        if ((ms_vehiclesLoaded.CountMembers() > STREAMING_MIN_VEHICLES ||
+             (CGame::currArea != AREA_MAIN_MAP && ms_vehiclesLoaded.CountMembers() > STREAMING_MIN_VEHICLES_HIGH)) &&
+            RemoveLoadedVehicle())
+            return true;
+    }
+
+    if (DeleteLeastUsedEntityRwObject(true, ignoreFlags))
+        return true;
+    if ((ms_vehiclesLoaded.CountMembers() > STREAMING_MIN_VEHICLES ||
+         (CGame::currArea != AREA_MAIN_MAP && ms_vehiclesLoaded.CountMembers() > STREAMING_MIN_VEHICLES_HIGH)) &&
+        RemoveLoadedVehicle())
+        return true;
+    if (ms_numPedsLoaded > STREAMING_MIN_ZONE_PEDS && RemoveLoadedZoneModel())
+        return true;
+
+    return false;
+}
+
 void CStreaming::MakeSpaceFor(int32 bytes)
 {
     // never assigned: the DWARF has it constant 0 over the whole function, and the test calls RemoveLeastUsedModel
@@ -2152,7 +2237,6 @@ void CStreaming::MakeSpaceFor(int32 bytes)
         }
     }
 }
-
 
 CLink<CEntity *> *CStreaming::AddEntity(CEntity *pEntity)
 {
@@ -2464,95 +2548,6 @@ void CStreaming::DeleteRwObjectsBehindCamera(int32 memory)
     }
 }
 
-// the only user of CStreamedScripts::GetNumUsersOfStreamedScript's inline copy (407060). PC tests for TXDs (with
-// IsTxdUsedByRequestedModels) where Android doesn't, and steps the index down in place for each kind, so each removal
-// is RemoveModel of the index stepped back up: RemoveTxd's, RemoveAnimations' and RemoveScript's bodies. The original
-// has the three copies together among this file's (40c180, 40c1a0, 40c1c0), and nothing else here calls
-// RemoveAnimations, so they're written as the calls (PC #3751)
-bool CStreaming::RemoveLeastUsedModel(uint32 ignoreFlags)
-{
-    CStreamingInfo *pToDelete;
-    int32 index;
-
-    pToDelete = ms_pEndLoadedList->GetPrev();
-    while (pToDelete != ms_pStartLoadedList)
-    {
-        index = (int32)(pToDelete - ms_aInfoForModel);
-        if (pToDelete->IsFlagSet(ignoreFlags))
-        {
-            pToDelete = pToDelete->GetPrev();
-            continue;
-        }
-        if (index < RESOURCE_ID_TXD)
-        {
-            if (CModelInfo::GetModelInfo(index)->GetNumRefs() == 0)
-            {
-                RemoveModel(index);
-                return true;
-            }
-        }
-        else if (index >= RESOURCE_ID_TXD && index < RESOURCE_ID_COL)
-        {
-            index -= RESOURCE_ID_TXD;
-            if (CTxdStore::GetNumRefs(index) == 0 && !IsTxdUsedByRequestedModels(index))
-            {
-                RemoveTxd(index);
-                return true;
-            }
-        }
-        else if (index >= RESOURCE_ID_IFP && index < RESOURCE_ID_RRR)
-        {
-            index -= RESOURCE_ID_IFP;
-            if (CAnimManager::GetNumRefsToAnimBlock(index) == 0 && !AreAnimsUsedByRequestedModels(index))
-            {
-                RemoveAnimations(index);
-                return true;
-            }
-        }
-        else if (index >= RESOURCE_ID_SCM)
-        {
-            index -= RESOURCE_ID_SCM;
-            if (CTheScripts::StreamedScripts.GetNumUsersOfStreamedScript(index) == 0)
-            {
-                RemoveScript(index);
-                return true;
-            }
-        }
-        pToDelete = pToDelete->GetPrev();
-    }
-
-    if (TheCamera.GetPosition().z - TheCamera.CalculateGroundHeight(0) > STREAMING_HIGH_CAMERA_HEIGHT)
-    {
-        if (ms_numPedsLoaded > STREAMING_MIN_ZONE_PEDS && RemoveLoadedZoneModel())
-            return true;
-        if (ms_vehiclesLoaded.CountMembers() > STREAMING_MIN_VEHICLES_HIGH && RemoveLoadedVehicle())
-            return true;
-    }
-
-    if (!bLoadingScene)
-    {
-        if (DeleteLeastUsedEntityRwObject(false, ignoreFlags))
-            return true;
-        if (ms_numPedsLoaded > STREAMING_MIN_ZONE_PEDS && RemoveLoadedZoneModel())
-            return true;
-        if ((ms_vehiclesLoaded.CountMembers() > STREAMING_MIN_VEHICLES ||
-             (CGame::currArea != AREA_MAIN_MAP && ms_vehiclesLoaded.CountMembers() > STREAMING_MIN_VEHICLES_HIGH)) &&
-            RemoveLoadedVehicle())
-            return true;
-    }
-
-    if (DeleteLeastUsedEntityRwObject(true, ignoreFlags))
-        return true;
-    if ((ms_vehiclesLoaded.CountMembers() > STREAMING_MIN_VEHICLES ||
-         (CGame::currArea != AREA_MAIN_MAP && ms_vehiclesLoaded.CountMembers() > STREAMING_MIN_VEHICLES_HIGH)) &&
-        RemoveLoadedVehicle())
-        return true;
-    if (ms_numPedsLoaded > STREAMING_MIN_ZONE_PEDS && RemoveLoadedZoneModel())
-        return true;
-
-    return false;
-}
-
 bool CStreaming::DeleteRwObjectsBehindCameraInSectorList(CPtrList &list, int32 memory)
 {
     CPtrNode *pNode = list.GetHeadPtr();
@@ -2635,6 +2630,35 @@ bool CStreaming::RemoveUnusedTxds(int32 memory)
     return false;
 }
 
+bool CStreaming::RemoveLeastUsedTxds(int32 memory)
+{
+    CStreamingInfo *pToDelete;
+    CStreamingInfo *pPrev;
+    int32 index;
+
+    pToDelete = ms_pEndLoadedList->GetPrev();
+    while (pToDelete != ms_pStartLoadedList)
+    {
+        index = (int32)(pToDelete - ms_aInfoForModel);
+        pPrev = pToDelete->GetPrev();
+        if (index >= RESOURCE_ID_TXD && index < RESOURCE_ID_COL && !pToDelete->IsFlagSet(STRFLAG_LOADSCENE))
+        {
+            index -= RESOURCE_ID_TXD;
+            if (CTxdStore::GetNumRefs(index) == 0)
+            {
+                // RemoveTxd: the same call, and the original waits on its late copy (40c180), coming out after
+                // RemoveUnusedTxds as this does (PC #3750)
+                RemoveTxd(index);
+                if (ms_memoryUsed < memory)
+                    return true;
+            }
+        }
+        pToDelete = pPrev;
+    }
+
+    return false;
+}
+
 // Equivalent: written from the asm. The crack moved it, and try-func.py --equivalent finds its instructions are cl's but
 // for how the crack encoded them. The original tests the loop's counter, not the model, for a txd in the channels: it
 // compares i with both ends of the txd range, which its loop has turned into pointers
@@ -2691,35 +2715,6 @@ bool CStreaming::IsTxdUsedByRequestedModels(int32 txd)
                     return true;
             }
         }
-    }
-
-    return false;
-}
-
-bool CStreaming::RemoveLeastUsedTxds(int32 memory)
-{
-    CStreamingInfo *pToDelete;
-    CStreamingInfo *pPrev;
-    int32 index;
-
-    pToDelete = ms_pEndLoadedList->GetPrev();
-    while (pToDelete != ms_pStartLoadedList)
-    {
-        index = (int32)(pToDelete - ms_aInfoForModel);
-        pPrev = pToDelete->GetPrev();
-        if (index >= RESOURCE_ID_TXD && index < RESOURCE_ID_COL && !pToDelete->IsFlagSet(STRFLAG_LOADSCENE))
-        {
-            index -= RESOURCE_ID_TXD;
-            if (CTxdStore::GetNumRefs(index) == 0)
-            {
-                // RemoveTxd: the same call, and the original waits on its late copy (40c180), coming out after
-                // RemoveUnusedTxds as this does (PC #3750)
-                RemoveTxd(index);
-                if (ms_memoryUsed < memory)
-                    return true;
-            }
-        }
-        pToDelete = pPrev;
     }
 
     return false;
@@ -3611,6 +3606,10 @@ void CStreaming::SetSpecialCharIsDeletable(int32 index)
 void CStreaming::SetMissionDoesntRequireSpecialChar(int32 index)
 {
     SetMissionDoesntRequireModel(index + MODEL_SPECIAL01);
+}
+
+void EmptyStreamingFunction0() // real name unknown: an empty function nothing calls (was nullsub_212)
+{
 }
 
 void CStreaming::LoadInitialVehicles()

@@ -10,11 +10,11 @@
 
 #include "TxdLoad.h"
 
-static RwInt32 ms_txdPluginOffset;
-int32 CTxdStore::ms_lastSlotFound;
-RwTexDictionary *CTxdStore::ms_pStoredTxd;
 CPool<TxdDef, TxdDef> *CTxdStore::ms_pTxdPool;
+RwTexDictionary *CTxdStore::ms_pStoredTxd;
+int32 CTxdStore::ms_lastSlotFound;
 static int16 gSpecialSlots[NUM_TXD_SPECIAL_SLOTS];
+static RwInt32 ms_txdPluginOffset;
 
 void *TxdParentConstructor(void *pTxd, RwInt32 offset, RwInt32 size)
 {

@@ -32,7 +32,6 @@
 // LittleTest
 #include "../Core/Pad.h"
 
-
 // in the reverse of the original's .bss order (c3e000-c3e03b), as the precompiled header lays out the last defined
 // first; Android's text has them the other way round
 // the sprite names come first in the original's .data, before LightsMult (Android has them after the flare
@@ -45,11 +44,11 @@ static char aCoronaSpriteNamesm[NUM_CORONA_TEXTURES][CORONA_SPRITE_NAME_LEN] = {
 };
 
 float CCoronas::LightsMult = 1.0f;
-Int32 CCoronas::NumCoronas;
-Int32 CCoronas::bChangeBrightnessImmediately;
-bool CCoronas::SunBlockedByClouds;
-float CCoronas::SunScreenY;
 float CCoronas::SunScreenX;
+float CCoronas::SunScreenY;
+bool CCoronas::SunBlockedByClouds;
+Int32 CCoronas::bChangeBrightnessImmediately;
+Int32 CCoronas::NumCoronas;
 UInt32 CCoronas::MoonSize = 3;
 
 RwTexture *gpCoronaTexture[NUM_CORONA_TEXTURES];
@@ -98,31 +97,6 @@ void CCoronas::RenderOutGeometryBufferForReflections()
     }
 }
 
-void CCoronas::Init()
-{
-    UInt16 CoronaNum, C;
-
-    CTxdStore::PushCurrentTxd();
-    CTxdStore::SetCurrentTxd(CTxdStore::FindTxdSlot("particle"));
-
-    for (CoronaNum = 0; CoronaNum < NUM_CORONA_TEXTURES; CoronaNum++)
-    {
-        if (!gpCoronaTexture[CoronaNum])
-        {
-            if (aCoronaSpriteNames[CoronaNum][0])
-                gpCoronaTexture[CoronaNum] =
-                    RwTextureRead(aCoronaSpriteNames[CoronaNum], aCoronaSpriteNamesm[CoronaNum]);
-        }
-    }
-
-    CTxdStore::PopCurrentTxd();
-
-    for (C = 0; C < MAX_NUM_CORONAS; C++)
-        aCoronas[C].Identifier = 0;
-
-    NumCoronas = 0;
-}
-
 void CCoronas::Shutdown()
 {
     for (int32 i = 0; i < NUM_CORONA_TEXTURES; i++)
@@ -143,27 +117,6 @@ UInt16 RandomWindowVals[64] = {
     12984, 34394, 55320, 12292, 14295, 39434, 30292, 55304, 15555, 60249, 51303, 19234, 19405, 44949, 52045, 59624,
     42984, 64394, 50320, 30292, 295,   19434, 54292, 43304, 56555, 60249, 39303, 10234, 39405, 19949, 19045, 32624,
 };
-
-float GetDayNightBalance()
-{
-    float fBDN = 0.0f;
-    const UInt32 minute = CClock::ms_nGameClockMinutes;
-    const Int32 totalMinutes = minute + CClock::ms_nGameClockHours * CLOCK_MINUTES_PER_HOUR;
-    const float minutes = CClock::ms_nGameClockSeconds / 60.0f + totalMinutes;
-
-    if (minutes < DAYNIGHT_NIGHT_END_MINUTES)
-        fBDN = 1.0f;
-    else if (minutes < DAYNIGHT_DAY_START_MINUTES)
-        fBDN = (DAYNIGHT_DAY_START_MINUTES - minutes) / 60.0f;
-    else if (minutes < DAYNIGHT_DAY_END_MINUTES)
-        fBDN = 0.0f;
-    else if (minutes < DAYNIGHT_NIGHT_START_MINUTES)
-        fBDN = 1.0f - (DAYNIGHT_NIGHT_START_MINUTES - minutes) / 60.0f;
-    else
-        fBDN = 1.0f;
-
-    return fBDN;
-}
 
 void CRegisteredCorona::Update()
 {
@@ -780,6 +733,31 @@ void CCoronas::RenderSunReflection()
     }
 }
 
+void CCoronas::Init()
+{
+    UInt16 CoronaNum, C;
+
+    CTxdStore::PushCurrentTxd();
+    CTxdStore::SetCurrentTxd(CTxdStore::FindTxdSlot("particle"));
+
+    for (CoronaNum = 0; CoronaNum < NUM_CORONA_TEXTURES; CoronaNum++)
+    {
+        if (!gpCoronaTexture[CoronaNum])
+        {
+            if (aCoronaSpriteNames[CoronaNum][0])
+                gpCoronaTexture[CoronaNum] =
+                    RwTextureRead(aCoronaSpriteNames[CoronaNum], aCoronaSpriteNamesm[CoronaNum]);
+        }
+    }
+
+    CTxdStore::PopCurrentTxd();
+
+    for (C = 0; C < MAX_NUM_CORONAS; C++)
+        aCoronas[C].Identifier = 0;
+
+    NumCoronas = 0;
+}
+
 void CCoronas::RegisterCorona(u_native ID, CEntity *pAttachedToEntity, UInt8 R, UInt8 G, UInt8 B, UInt8 Intensity,
                               const CVector &Coors, float Size, float Range, UInt8 CoronaType, UInt8 FlareType,
                               UInt8 ReflType, UInt8 LOSCheck, UInt8 UsesTrails, float fNormalAngle, bool bNeonFade,
@@ -948,6 +926,27 @@ void CCoronas::DoSunAndMoon()
             SunScreenX = SunScreenY = SUN_SCREEN_OFFSCREEN;
         }
     }
+}
+
+float GetDayNightBalance()
+{
+    float fBDN = 0.0f;
+    const UInt32 minute = CClock::ms_nGameClockMinutes;
+    const Int32 totalMinutes = minute + CClock::ms_nGameClockHours * CLOCK_MINUTES_PER_HOUR;
+    const float minutes = CClock::ms_nGameClockSeconds / 60.0f + totalMinutes;
+
+    if (minutes < DAYNIGHT_NIGHT_END_MINUTES)
+        fBDN = 1.0f;
+    else if (minutes < DAYNIGHT_DAY_START_MINUTES)
+        fBDN = (DAYNIGHT_DAY_START_MINUTES - minutes) / 60.0f;
+    else if (minutes < DAYNIGHT_DAY_END_MINUTES)
+        fBDN = 0.0f;
+    else if (minutes < DAYNIGHT_NIGHT_START_MINUTES)
+        fBDN = 1.0f - (DAYNIGHT_NIGHT_START_MINUTES - minutes) / 60.0f;
+    else
+        fBDN = 1.0f;
+
+    return fBDN;
 }
 
 // PC's has a static shadow for each light with a shadow size, which Android's lacks

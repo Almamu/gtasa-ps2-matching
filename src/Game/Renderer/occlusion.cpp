@@ -208,6 +208,110 @@ void COcclusion::AddOne(float X, float Y, float Z, float ArgWidth, float ArgLeng
     }
 }
 
+void COcclusion::ProcessBeforeRendering()
+{
+    Int32 ActiveOccluder, HideBehindOccluder, C;
+    Int16 ListWalkThrough, PreviousListWalkThrough;
+
+    NumActiveOccluders = 0;
+
+    if (CGame::currArea == AREA_MAIN_MAP)
+    {
+        if (ListWalkThroughFA == -1)
+        {
+            PreviousListWalkThroughFA = -1;
+            ListWalkThroughFA = FarAwayList;
+        }
+
+        if (ListWalkThroughFA != -1)
+        {
+            Int32 Tries;
+            // 16 far-away occluders a frame, moved to the nearby list when they're near the camera
+            for (Tries = 0; Tries < OCCLUDERS_FAR_AWAY_PER_FRAME && ListWalkThroughFA != -1; Tries++)
+            {
+                if (aOccluders[ListWalkThroughFA].NearCamera())
+                {
+                    Int16 OurIndex = ListWalkThroughFA;
+
+                    if (PreviousListWalkThroughFA == -1)
+                        FarAwayList = aOccluders[ListWalkThroughFA].NextInList;
+                    else
+                        aOccluders[PreviousListWalkThroughFA].NextInList = aOccluders[ListWalkThroughFA].NextInList;
+
+                    ListWalkThroughFA = aOccluders[ListWalkThroughFA].NextInList;
+
+                    aOccluders[OurIndex].NextInList = NearbyList;
+                    NearbyList = OurIndex;
+                }
+                else
+                {
+                    PreviousListWalkThroughFA = ListWalkThroughFA;
+                    ListWalkThroughFA = aOccluders[ListWalkThroughFA].NextInList;
+                }
+            }
+        }
+
+        // the nearby ones: processed, and moved back to the far-away list when they're no longer near
+        ListWalkThrough = NearbyList;
+        PreviousListWalkThrough = -1;
+        while (ListWalkThrough != -1)
+        {
+            if (NumActiveOccluders < NUM_ACTIVE_OCCLUDERS &&
+                aOccluders[ListWalkThrough].ProcessOneOccluder(&aActiveOccluders[NumActiveOccluders]))
+                NumActiveOccluders++;
+
+            if (!aOccluders[ListWalkThrough].NearCamera())
+            {
+                Int16 OurIndex = ListWalkThrough;
+
+                if (PreviousListWalkThrough == -1)
+                    NearbyList = aOccluders[ListWalkThrough].NextInList;
+                else
+                    aOccluders[PreviousListWalkThrough].NextInList = aOccluders[ListWalkThrough].NextInList;
+
+                ListWalkThrough = aOccluders[ListWalkThrough].NextInList;
+
+                aOccluders[OurIndex].NextInList = FarAwayList;
+                FarAwayList = OurIndex;
+            }
+            else
+            {
+                PreviousListWalkThrough = ListWalkThrough;
+                ListWalkThrough = aOccluders[ListWalkThrough].NextInList;
+            }
+        }
+    }
+    else
+    {
+        for (Int32 IntOcc = 0; IntOcc < NumInteriorOccludersOnMap; IntOcc++)
+        {
+            if (NumActiveOccluders < NUM_ACTIVE_OCCLUDERS &&
+                aInteriorOccluders[IntOcc].ProcessOneOccluder(&aActiveOccluders[NumActiveOccluders]))
+                NumActiveOccluders++;
+        }
+    }
+
+    for (ActiveOccluder = 0; ActiveOccluder < NumActiveOccluders; ActiveOccluder++)
+    {
+        for (HideBehindOccluder = 0; HideBehindOccluder < NumActiveOccluders; HideBehindOccluder++)
+        {
+            if (ActiveOccluder != HideBehindOccluder &&
+                aActiveOccluders[HideBehindOccluder].DistToCam < aActiveOccluders[ActiveOccluder].DistToCam)
+            {
+                if (OccluderHidesBehind(&aActiveOccluders[ActiveOccluder], &aActiveOccluders[HideBehindOccluder]))
+                {
+                    for (C = ActiveOccluder; C < NumActiveOccluders - 1; C++)
+                        aActiveOccluders[C] = aActiveOccluders[C + 1];
+
+                    NumActiveOccluders--;
+                    HideBehindOccluder = NumActiveOccluders;
+                    ActiveOccluder--;
+                }
+            }
+        }
+    }
+}
+
 inline bool IsPointInsideLine(float LineBaseX, float LineBaseY, float LineDeltaX, float LineDeltaY, float TestPointX,
                        float TestPointY, float Radius)
 {
@@ -241,88 +345,6 @@ bool COcclusion::OccluderHidesBehind(CActiveOccluder *pTestOcc, CActiveOccluder 
     }
 
     return true;
-}
-
-bool COccluder::ProcessLineSegment(Int32 Pnt1, Int32 Pnt2, CActiveOccluder *pActive)
-{
-    COccVector CoorsPoint1, CoorsPoint2;
-    COccVector CoorsPoint1OnScreen, CoorsPoint2OnScreen;
-    float Diff1, Diff2, Interp;
-    float BaseX, BaseY, DeltaX, DeltaY;
-
-    if (!gOccluderCoorsValid[Pnt1] && !gOccluderCoorsValid[Pnt2])
-        return true;
-
-    if (gOccluderCoorsValid[Pnt1])
-    {
-        CoorsPoint1OnScreen = gOccluderCoorsOnScreen[Pnt1];
-    }
-    else
-    {
-        Diff1 = CMaths::Abs((TheCamera.GetViewMatrix() * gOccluderCoors[Pnt1]).z - OCCLUSION_NEAR_CLIP_Z);
-        Diff2 = CMaths::Abs((TheCamera.GetViewMatrix() * gOccluderCoors[Pnt2]).z - OCCLUSION_NEAR_CLIP_Z);
-        Interp = Diff2 / (Diff1 + Diff2);
-        CoorsPoint1 = gOccluderCoors[Pnt1] * Interp + gOccluderCoors[Pnt2] * (1.0f - Interp);
-        if (!CalcScreenCoors(CoorsPoint1, &CoorsPoint1OnScreen))
-            return true;
-    }
-
-    if (gOccluderCoorsValid[Pnt2])
-    {
-        CoorsPoint2OnScreen = gOccluderCoorsOnScreen[Pnt2];
-    }
-    else
-    {
-        Diff1 = CMaths::Abs((TheCamera.GetViewMatrix() * gOccluderCoors[Pnt1]).z - OCCLUSION_NEAR_CLIP_Z);
-        Diff2 = CMaths::Abs((TheCamera.GetViewMatrix() * gOccluderCoors[Pnt2]).z - OCCLUSION_NEAR_CLIP_Z);
-        Interp = Diff2 / (Diff1 + Diff2);
-        CoorsPoint2 = gOccluderCoors[Pnt1] * Interp + gOccluderCoors[Pnt2] * (1.0f - Interp);
-        if (!CalcScreenCoors(CoorsPoint2, &CoorsPoint2OnScreen))
-            return true;
-    }
-
-    gMinXInOccluder = CMaths::Min(gMinXInOccluder, CoorsPoint1OnScreen.x);
-    gMinXInOccluder = CMaths::Min(gMinXInOccluder, CoorsPoint2OnScreen.x);
-    gMaxXInOccluder = CMaths::Max(gMaxXInOccluder, CoorsPoint1OnScreen.x);
-    gMaxXInOccluder = CMaths::Max(gMaxXInOccluder, CoorsPoint2OnScreen.x);
-    gMinYInOccluder = CMaths::Min(gMinYInOccluder, CoorsPoint1OnScreen.y);
-    gMinYInOccluder = CMaths::Min(gMinYInOccluder, CoorsPoint2OnScreen.y);
-    gMaxYInOccluder = CMaths::Max(gMaxYInOccluder, CoorsPoint1OnScreen.y);
-    gMaxYInOccluder = CMaths::Max(gMaxYInOccluder, CoorsPoint2OnScreen.y);
-
-    // the base ahead of the delta on the PS2 (its loads, 3b42b8)
-    BaseX = CoorsPoint1OnScreen.x;
-    BaseY = CoorsPoint1OnScreen.y;
-
-    DeltaX = CoorsPoint2OnScreen.x - CoorsPoint1OnScreen.x;
-    DeltaY = CoorsPoint2OnScreen.y - CoorsPoint1OnScreen.y;
-
-    if (!IsPointInsideLine(BaseX, BaseY, DeltaX, DeltaY, gCenterOnScreen.x, gCenterOnScreen.y, 0.0f))
-    {
-        BaseX += DeltaX;
-        BaseY += DeltaY;
-        DeltaX = -DeltaX;
-        DeltaY = -DeltaY;
-    }
-
-    pActive->Lines[pActive->LinesUsed].Length = CMaths::Sqrt(DeltaX * DeltaX + DeltaY * DeltaY);
-    DeltaX /= pActive->Lines[pActive->LinesUsed].Length;
-    DeltaY /= pActive->Lines[pActive->LinesUsed].Length;
-
-    pActive->Lines[pActive->LinesUsed].BaseX = BaseX;
-    pActive->Lines[pActive->LinesUsed].BaseY = BaseY;
-    pActive->Lines[pActive->LinesUsed].DeltaX = DeltaX;
-    pActive->Lines[pActive->LinesUsed].DeltaY = DeltaY;
-
-    if (!DoesInfiniteLineTouchScreen(BaseX, BaseY, DeltaX, DeltaY))
-    {
-        if (IsPointInsideLine(BaseX, BaseY, DeltaX, DeltaY, SCREEN_WIDTH * 0.5f, SCREEN_HEIGHT * 0.5f, 0.0f))
-            return false;
-        return true;
-    }
-
-    pActive->LinesUsed++;
-    return false;
 }
 
 inline bool CActiveOccluder::IsPointWithinOcclusionArea(float PointX, float PointY, float Radius)
@@ -516,6 +538,88 @@ bool COccluder::ProcessOneOccluder(CActiveOccluder *pActive)
     }
 
     return true;
+}
+
+bool COccluder::ProcessLineSegment(Int32 Pnt1, Int32 Pnt2, CActiveOccluder *pActive)
+{
+    COccVector CoorsPoint1, CoorsPoint2;
+    COccVector CoorsPoint1OnScreen, CoorsPoint2OnScreen;
+    float Diff1, Diff2, Interp;
+    float BaseX, BaseY, DeltaX, DeltaY;
+
+    if (!gOccluderCoorsValid[Pnt1] && !gOccluderCoorsValid[Pnt2])
+        return true;
+
+    if (gOccluderCoorsValid[Pnt1])
+    {
+        CoorsPoint1OnScreen = gOccluderCoorsOnScreen[Pnt1];
+    }
+    else
+    {
+        Diff1 = CMaths::Abs((TheCamera.GetViewMatrix() * gOccluderCoors[Pnt1]).z - OCCLUSION_NEAR_CLIP_Z);
+        Diff2 = CMaths::Abs((TheCamera.GetViewMatrix() * gOccluderCoors[Pnt2]).z - OCCLUSION_NEAR_CLIP_Z);
+        Interp = Diff2 / (Diff1 + Diff2);
+        CoorsPoint1 = gOccluderCoors[Pnt1] * Interp + gOccluderCoors[Pnt2] * (1.0f - Interp);
+        if (!CalcScreenCoors(CoorsPoint1, &CoorsPoint1OnScreen))
+            return true;
+    }
+
+    if (gOccluderCoorsValid[Pnt2])
+    {
+        CoorsPoint2OnScreen = gOccluderCoorsOnScreen[Pnt2];
+    }
+    else
+    {
+        Diff1 = CMaths::Abs((TheCamera.GetViewMatrix() * gOccluderCoors[Pnt1]).z - OCCLUSION_NEAR_CLIP_Z);
+        Diff2 = CMaths::Abs((TheCamera.GetViewMatrix() * gOccluderCoors[Pnt2]).z - OCCLUSION_NEAR_CLIP_Z);
+        Interp = Diff2 / (Diff1 + Diff2);
+        CoorsPoint2 = gOccluderCoors[Pnt1] * Interp + gOccluderCoors[Pnt2] * (1.0f - Interp);
+        if (!CalcScreenCoors(CoorsPoint2, &CoorsPoint2OnScreen))
+            return true;
+    }
+
+    gMinXInOccluder = CMaths::Min(gMinXInOccluder, CoorsPoint1OnScreen.x);
+    gMinXInOccluder = CMaths::Min(gMinXInOccluder, CoorsPoint2OnScreen.x);
+    gMaxXInOccluder = CMaths::Max(gMaxXInOccluder, CoorsPoint1OnScreen.x);
+    gMaxXInOccluder = CMaths::Max(gMaxXInOccluder, CoorsPoint2OnScreen.x);
+    gMinYInOccluder = CMaths::Min(gMinYInOccluder, CoorsPoint1OnScreen.y);
+    gMinYInOccluder = CMaths::Min(gMinYInOccluder, CoorsPoint2OnScreen.y);
+    gMaxYInOccluder = CMaths::Max(gMaxYInOccluder, CoorsPoint1OnScreen.y);
+    gMaxYInOccluder = CMaths::Max(gMaxYInOccluder, CoorsPoint2OnScreen.y);
+
+    // the base ahead of the delta on the PS2 (its loads, 3b42b8)
+    BaseX = CoorsPoint1OnScreen.x;
+    BaseY = CoorsPoint1OnScreen.y;
+
+    DeltaX = CoorsPoint2OnScreen.x - CoorsPoint1OnScreen.x;
+    DeltaY = CoorsPoint2OnScreen.y - CoorsPoint1OnScreen.y;
+
+    if (!IsPointInsideLine(BaseX, BaseY, DeltaX, DeltaY, gCenterOnScreen.x, gCenterOnScreen.y, 0.0f))
+    {
+        BaseX += DeltaX;
+        BaseY += DeltaY;
+        DeltaX = -DeltaX;
+        DeltaY = -DeltaY;
+    }
+
+    pActive->Lines[pActive->LinesUsed].Length = CMaths::Sqrt(DeltaX * DeltaX + DeltaY * DeltaY);
+    DeltaX /= pActive->Lines[pActive->LinesUsed].Length;
+    DeltaY /= pActive->Lines[pActive->LinesUsed].Length;
+
+    pActive->Lines[pActive->LinesUsed].BaseX = BaseX;
+    pActive->Lines[pActive->LinesUsed].BaseY = BaseY;
+    pActive->Lines[pActive->LinesUsed].DeltaX = DeltaX;
+    pActive->Lines[pActive->LinesUsed].DeltaY = DeltaY;
+
+    if (!DoesInfiniteLineTouchScreen(BaseX, BaseY, DeltaX, DeltaY))
+    {
+        if (IsPointInsideLine(BaseX, BaseY, DeltaX, DeltaY, SCREEN_WIDTH * 0.5f, SCREEN_HEIGHT * 0.5f, 0.0f))
+            return false;
+        return true;
+    }
+
+    pActive->LinesUsed++;
+    return false;
 }
 
 bool COccluder::NearCamera()
@@ -712,108 +816,4 @@ bool COcclusion::IsPositionOccluded(CVector Pos, float Radius)
     }
 
     return false;
-}
-
-void COcclusion::ProcessBeforeRendering()
-{
-    Int32 ActiveOccluder, HideBehindOccluder, C;
-    Int16 ListWalkThrough, PreviousListWalkThrough;
-
-    NumActiveOccluders = 0;
-
-    if (CGame::currArea == AREA_MAIN_MAP)
-    {
-        if (ListWalkThroughFA == -1)
-        {
-            PreviousListWalkThroughFA = -1;
-            ListWalkThroughFA = FarAwayList;
-        }
-
-        if (ListWalkThroughFA != -1)
-        {
-            Int32 Tries;
-            // 16 far-away occluders a frame, moved to the nearby list when they're near the camera
-            for (Tries = 0; Tries < OCCLUDERS_FAR_AWAY_PER_FRAME && ListWalkThroughFA != -1; Tries++)
-            {
-                if (aOccluders[ListWalkThroughFA].NearCamera())
-                {
-                    Int16 OurIndex = ListWalkThroughFA;
-
-                    if (PreviousListWalkThroughFA == -1)
-                        FarAwayList = aOccluders[ListWalkThroughFA].NextInList;
-                    else
-                        aOccluders[PreviousListWalkThroughFA].NextInList = aOccluders[ListWalkThroughFA].NextInList;
-
-                    ListWalkThroughFA = aOccluders[ListWalkThroughFA].NextInList;
-
-                    aOccluders[OurIndex].NextInList = NearbyList;
-                    NearbyList = OurIndex;
-                }
-                else
-                {
-                    PreviousListWalkThroughFA = ListWalkThroughFA;
-                    ListWalkThroughFA = aOccluders[ListWalkThroughFA].NextInList;
-                }
-            }
-        }
-
-        // the nearby ones: processed, and moved back to the far-away list when they're no longer near
-        ListWalkThrough = NearbyList;
-        PreviousListWalkThrough = -1;
-        while (ListWalkThrough != -1)
-        {
-            if (NumActiveOccluders < NUM_ACTIVE_OCCLUDERS &&
-                aOccluders[ListWalkThrough].ProcessOneOccluder(&aActiveOccluders[NumActiveOccluders]))
-                NumActiveOccluders++;
-
-            if (!aOccluders[ListWalkThrough].NearCamera())
-            {
-                Int16 OurIndex = ListWalkThrough;
-
-                if (PreviousListWalkThrough == -1)
-                    NearbyList = aOccluders[ListWalkThrough].NextInList;
-                else
-                    aOccluders[PreviousListWalkThrough].NextInList = aOccluders[ListWalkThrough].NextInList;
-
-                ListWalkThrough = aOccluders[ListWalkThrough].NextInList;
-
-                aOccluders[OurIndex].NextInList = FarAwayList;
-                FarAwayList = OurIndex;
-            }
-            else
-            {
-                PreviousListWalkThrough = ListWalkThrough;
-                ListWalkThrough = aOccluders[ListWalkThrough].NextInList;
-            }
-        }
-    }
-    else
-    {
-        for (Int32 IntOcc = 0; IntOcc < NumInteriorOccludersOnMap; IntOcc++)
-        {
-            if (NumActiveOccluders < NUM_ACTIVE_OCCLUDERS &&
-                aInteriorOccluders[IntOcc].ProcessOneOccluder(&aActiveOccluders[NumActiveOccluders]))
-                NumActiveOccluders++;
-        }
-    }
-
-    for (ActiveOccluder = 0; ActiveOccluder < NumActiveOccluders; ActiveOccluder++)
-    {
-        for (HideBehindOccluder = 0; HideBehindOccluder < NumActiveOccluders; HideBehindOccluder++)
-        {
-            if (ActiveOccluder != HideBehindOccluder &&
-                aActiveOccluders[HideBehindOccluder].DistToCam < aActiveOccluders[ActiveOccluder].DistToCam)
-            {
-                if (OccluderHidesBehind(&aActiveOccluders[ActiveOccluder], &aActiveOccluders[HideBehindOccluder]))
-                {
-                    for (C = ActiveOccluder; C < NumActiveOccluders - 1; C++)
-                        aActiveOccluders[C] = aActiveOccluders[C + 1];
-
-                    NumActiveOccluders--;
-                    HideBehindOccluder = NumActiveOccluders;
-                    ActiveOccluder--;
-                }
-            }
-        }
-    }
 }

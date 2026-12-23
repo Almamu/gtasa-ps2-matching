@@ -62,39 +62,10 @@ static bool bPipelineLightsChanged = true;
 RxPipeline *gDefaultAtomicPipeline;  // (DefaultPipelines_overlay.cpp creates them)
 RxPipeline *gDefaultSkinAtomicPipeline;  // (the skinned one: name invented)
 
-void FlagPipelineLightsChanged()
-{
-    bPipelineLightsChanged = true;
-}
-
-void SetDefaultAtomicPipeline(RpAtomic *pAtomic)
-{
-    if (!RpSkinGeometryGetSkin(RpAtomicGetGeometry(pAtomic)))
-        pAtomic->pipeline = gDefaultAtomicPipeline;
-}
-
 RxPipeline *gDefaultMaterialPipeline;
-
-// Preserve a custom building pipeline when supplying the default material pipeline.
-void SetDefaultMaterialPipeline(RpMaterial *pMaterial)
-{
-    if (!CCustomBuildingRenderer::IsCBPCMaterialPipelineAttached(pMaterial))
-        pMaterial->pipeline = gDefaultMaterialPipeline;
-}
 
 void WriteDefaultAtomicLightData(RpAtomic *pAtomic, RwInt32);
 static bool bLastGeometryLit = true;
-
-// Name inferred from the light packet setup at 0x003A9A90.
-RwBool SetupDefaultAtomicLighting(rwPS2AllPipeData *pData)
-{
-    RpAtomic *pAtomic = pData->atomic;
-    const bool bLit = (RpGeometryGetFlags(RpAtomicGetGeometry(pAtomic)) & rpGEOMETRYLIGHT) == rpGEOMETRYLIGHT;
-    bPipelineLightsChanged = false;
-    bLastGeometryLit = bLit;
-    WriteDefaultAtomicLightData(pAtomic, 0);
-    return TRUE;
-}
 
 extern int32 NumExtraDirLightsInWorld;
 
@@ -157,6 +128,17 @@ void WriteDefaultAtomicLightData(RpAtomic *pAtomic, RwInt32)
             ++gLightingPacketQuadwordCount;
         }
     }
+}
+
+// Name inferred from the light packet setup at 0x003A9A90.
+RwBool SetupDefaultAtomicLighting(rwPS2AllPipeData *pData)
+{
+    RpAtomic *pAtomic = pData->atomic;
+    const bool bLit = (RpGeometryGetFlags(RpAtomicGetGeometry(pAtomic)) & rpGEOMETRYLIGHT) == rpGEOMETRYLIGHT;
+    bPipelineLightsChanged = false;
+    bLastGeometryLit = bLit;
+    WriteDefaultAtomicLightData(pAtomic, 0);
+    return TRUE;
 }
 
 // The skinned pipelines' lighting setup (0x003AA3B8, and the skinned vehicle setup at 0x005101FC). Name invented.
@@ -754,4 +736,22 @@ colourDone:
             _rwDMAAddPURef(pHeader);
     }
     return TRUE;
+}
+
+void FlagPipelineLightsChanged()
+{
+    bPipelineLightsChanged = true;
+}
+
+void SetDefaultAtomicPipeline(RpAtomic *pAtomic)
+{
+    if (!RpSkinGeometryGetSkin(RpAtomicGetGeometry(pAtomic)))
+        pAtomic->pipeline = gDefaultAtomicPipeline;
+}
+
+// Preserve a custom building pipeline when supplying the default material pipeline.
+void SetDefaultMaterialPipeline(RpMaterial *pMaterial)
+{
+    if (!CCustomBuildingRenderer::IsCBPCMaterialPipelineAttached(pMaterial))
+        pMaterial->pipeline = gDefaultMaterialPipeline;
 }

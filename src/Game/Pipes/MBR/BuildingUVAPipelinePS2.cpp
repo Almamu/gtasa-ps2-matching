@@ -65,85 +65,6 @@ RxPipeline *gBuildingDNUVAObjPipeline;
 RxPipeline *gBuildingUVAMatPipeline;
 RxPipeline *gBuildingUVAObjPipeline;
 
-// The callback and material setup names in this file are invented.
-// The day/night UV pipeline registers these callbacks at 0x8A3350, 0x8A3358 and 0x8A3360.
-RwBool BuildingDNUVAInstanceTest(RxPS2AllPipeData *pData)
-{
-    return RpMeshPS2AllMeshInstanceTestCallBack(pData);
-}
-
-RwBool BuildingDNUVAInstance(RxPS2AllPipeData *pData)
-{
-    DebugPipelineMeshInstance(pData, "CVBuildingDNUVAPipe");
-    return FALSE;
-}
-
-RwBool BuildingDNUVAPostMesh(RxPS2AllPipeData *)
-{
-    return TRUE;
-}
-
-// CustomBuildingMaterialSetupCB uses this for UV-animated materials without extra vertex colours
-// (0x4BFDF8). The pipeline identifies itself as CVBuildingUVAPipe (0x58AEC0).
-RpMaterial *BuildingUVAMaterialSetPipeline(RpMaterial *pMaterial)
-{
-    if (pMaterial && gBuildingUVAMatPipeline)
-    {
-        pMaterial->pipeline = gBuildingUVAMatPipeline;
-        return pMaterial;
-    }
-
-    return NULL;
-}
-
-// The UV pipeline registers the corresponding callbacks at 0x8A32A0, 0x8A32A8 and 0x8A32B0.
-RwBool BuildingUVAInstanceTest(RxPS2AllPipeData *pData)
-{
-    return RpMeshPS2AllMeshInstanceTestCallBack(pData);
-}
-
-RwBool BuildingUVAInstance(RxPS2AllPipeData *pData)
-{
-    DebugPipelineMeshInstance(pData, "CVBuildingUVAPipe");
-    return FALSE;
-}
-
-RwBool BuildingUVAPostMesh(RxPS2AllPipeData *)
-{
-    return TRUE;
-}
-
-// This material setup is used for UV animation with extra vertex colours (0x4BFDE4).
-RpMaterial *BuildingDNUVAMaterialSetPipeline(RpMaterial *pMaterial)
-{
-    if (pMaterial && gBuildingDNUVAMatPipeline)
-    {
-        pMaterial->pipeline = gBuildingDNUVAMatPipeline;
-        return pMaterial;
-    }
-
-    return NULL;
-}
-
-#pragma push
-#pragma auto_inline on
-// These callbacks embed the shared mesh-cache and clip-mode helpers.
-#pragma inline_depth(3)
-#include "PS2BuildingAtomicSetup.h"
-
-// Registered by the INIT pipeline definition at 0x008A3378. Name inferred.
-RwBool BuildingDayNightUVAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix)
-{
-    return SetupBuildingAtomic(pData, matrix);
-}
-
-// Registered by the INIT pipeline definition at 0x008A32C8. Name inferred.
-RwBool BuildingUVAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix)
-{
-    return SetupBuildingAtomic(pData, matrix);
-}
-#pragma pop
-
 // what follows a mesh's RwResEntry: the counts of the DMA chains that reference its instance data
 struct PS2AllResEntryHeader
 {
@@ -470,14 +391,101 @@ static inline RwBool BuildingUVABridge(RxPS2AllPipeData *pData, RwBool dayNight)
     return TRUE;
 }
 
+#pragma push
+#pragma auto_inline on
+// The atomic setups embed the shared mesh-cache and clip-mode helpers.
+#pragma inline_depth(3)
+#include "PS2BuildingAtomicSetup.h"
+#pragma pop
+
+// The callback and material setup names in this file are invented.
+RwBool BuildingDNUVAInstance(RxPS2AllPipeData *pData)
+{
+    DebugPipelineMeshInstance(pData, "CVBuildingDNUVAPipe");
+    return FALSE;
+}
+
 // Registered by the day/night UV-animated pipeline definition at 0x008A335C. Name invented.
 RwBool BuildingDNUVABridgeCallBack(RxPS2AllPipeData *pData)
 {
     return BuildingUVABridge(pData, TRUE);
 }
 
+// The day/night UV pipeline registers these callbacks at 0x8A3350, 0x8A3358 and 0x8A3360.
+RwBool BuildingDNUVAInstanceTest(RxPS2AllPipeData *pData)
+{
+    return RpMeshPS2AllMeshInstanceTestCallBack(pData);
+}
+
+RwBool BuildingDNUVAPostMesh(RxPS2AllPipeData *)
+{
+    return TRUE;
+}
+
+#pragma push
+#pragma auto_inline on
+#pragma inline_depth(3)
+// Registered by the INIT pipeline definition at 0x008A3378. Name inferred.
+RwBool BuildingDayNightUVAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix)
+{
+    return SetupBuildingAtomic(pData, matrix);
+}
+#pragma pop
+
+// This material setup is used for UV animation with extra vertex colours (0x4BFDE4).
+RpMaterial *BuildingDNUVAMaterialSetPipeline(RpMaterial *pMaterial)
+{
+    if (pMaterial && gBuildingDNUVAMatPipeline)
+    {
+        pMaterial->pipeline = gBuildingDNUVAMatPipeline;
+        return pMaterial;
+    }
+
+    return NULL;
+}
+
+RwBool BuildingUVAInstance(RxPS2AllPipeData *pData)
+{
+    DebugPipelineMeshInstance(pData, "CVBuildingUVAPipe");
+    return FALSE;
+}
+
 // Registered by the UV-animated pipeline definition at 0x008A32AC. Name invented.
 RwBool BuildingUVABridgeCallBack(RxPS2AllPipeData *pData)
 {
     return BuildingUVABridge(pData, FALSE);
+}
+
+// The UV pipeline registers the corresponding callbacks at 0x8A32A0, 0x8A32A8 and 0x8A32B0.
+RwBool BuildingUVAInstanceTest(RxPS2AllPipeData *pData)
+{
+    return RpMeshPS2AllMeshInstanceTestCallBack(pData);
+}
+
+RwBool BuildingUVAPostMesh(RxPS2AllPipeData *)
+{
+    return TRUE;
+}
+
+#pragma push
+#pragma auto_inline on
+#pragma inline_depth(3)
+// Registered by the INIT pipeline definition at 0x008A32C8. Name inferred.
+RwBool BuildingUVAtomicPipelineSetup(rwPS2AllPipeData *pData, RwMatrix **matrix)
+{
+    return SetupBuildingAtomic(pData, matrix);
+}
+#pragma pop
+
+// CustomBuildingMaterialSetupCB uses this for UV-animated materials without extra vertex colours
+// (0x4BFDF8). The pipeline identifies itself as CVBuildingUVAPipe (0x58AEC0).
+RpMaterial *BuildingUVAMaterialSetPipeline(RpMaterial *pMaterial)
+{
+    if (pMaterial && gBuildingUVAMatPipeline)
+    {
+        pMaterial->pipeline = gBuildingUVAMatPipeline;
+        return pMaterial;
+    }
+
+    return NULL;
 }

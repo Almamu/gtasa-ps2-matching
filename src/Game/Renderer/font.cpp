@@ -1172,6 +1172,11 @@ void CFont::FilterOutTokensFromString(char *String)
     String[i] = 0;
 }
 
+void RenderFontBuffer()
+{
+    CFont::RenderFontBuffer();
+}
+
 // The text's character codes to the sub-font's glyphs: the single codes and the ranges' offsets are where the
 // sub-font texture has the same characters
 uint8 CFont::FindSubFontCharacter(uint8 Character, uint8 subfont_type)
@@ -1398,8 +1403,3 @@ uint8 CFont::RemapCharacterWithoutGraphic(uint8 Character)
     return Character;
 }
 #pragma auto_inline reset
-
-void RenderFontBuffer()
-{
-    CFont::RenderFontBuffer();
-}

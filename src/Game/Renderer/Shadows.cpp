@@ -42,21 +42,21 @@
 // Android's (its Shadows.cpp:31; libGTASA's DWARF has it): nothing on PC reads it, the first of this file's .data (8d5220)
 UInt32 Colours[8] = {0xffffffff, 0xff0000ff, 0x00ff00ff, 0x0000ffff, 0xffff00ff, 0xff00ffff, 0x00ffffff, 0x000000ff};
 
-// defined last to first of the original's .bss (c403d8-c40418): the precompiled header lays out the last defined first
+// in the original's .sbss order
 Int32 RenderBuffer::VerticesToBeStored;
 Int32 RenderBuffer::IndicesToBeStored;
-RwTexture *gpPostShadowTex;
-RwTexture *gpCrackedGlassTex;
-RwTexture *gpHandManTex;
-RwTexture *gpBloodPoolTex;
-RwTexture *gpShadowHeadLightsTex2;
-RwTexture *gpShadowHeadLightsTex;
-RwTexture *gpShadowExplosionTex;
-RwTexture *gpShadowBaronTex;
-RwTexture *gpShadowBikeTex;
-RwTexture *gpShadowHeliTex;
-RwTexture *gpShadowPedTex;
 RwTexture *gpShadowCarTex;
+RwTexture *gpShadowPedTex;
+RwTexture *gpShadowHeliTex;
+RwTexture *gpShadowBikeTex;
+RwTexture *gpShadowBaronTex;
+RwTexture *gpShadowExplosionTex;
+RwTexture *gpShadowHeadLightsTex;
+RwTexture *gpShadowHeadLightsTex2;
+RwTexture *gpBloodPoolTex;
+RwTexture *gpHandManTex;
+RwTexture *gpCrackedGlassTex;
+RwTexture *gpPostShadowTex;
 UInt16 CShadows::ShadowsStoredToBeRendered;
 CPolyBunch *CShadows::pEmptyBunchList;
 
@@ -639,8 +639,26 @@ void CShadows::StoreCarLightShadow(CVehicle *pCar, s_native ID, RwTexture *pText
     }
 }
 
+void StoreVisiblePedShadow(CEntity *pPed, float ShadowDisplacementX, float ShadowDisplacementY,
+                           float ShadowFrontX, float ShadowFrontY, float ShadowSideX, float ShadowSideY);
+
 #pragma push
 #pragma inline_depth(3)  // The PS2 inlines the camera frustum tests here.
+void CShadows::StoreShadowForPedObject(CEntity *pPed, float ShadowDisplacementX, float ShadowDisplacementY,
+                                       float ShadowFrontX, float ShadowFrontY, float ShadowSideX, float ShadowSideY)
+{
+    CPed *ped = static_cast<CPed *>(pPed);
+    // The PS2 keeps shadows for vehicle occupants who are leaving or being dragged out (0x1151AC).
+    if (ped->GetIsVisible() &&
+        (!ped->m_nPedFlags.bInVehicle || ped->GetPedState() == PED_DRAGGED_FROM_CAR ||
+         ped->GetPedState() == PED_EXIT_CAR) &&
+        CTimeCycle::GetShadowStrength())
+    {
+        StoreVisiblePedShadow(pPed, ShadowDisplacementX, ShadowDisplacementY, ShadowFrontX, ShadowFrontY, ShadowSideX,
+                              ShadowSideY);
+    }
+}
+
 // Invented name. The PS2 calls this from the ped shadow visibility check (0x1151E8).
 void StoreVisiblePedShadow(CEntity *pPed, float ShadowDisplacementX, float ShadowDisplacementY,
                            float ShadowFrontX, float ShadowFrontY, float ShadowSideX, float ShadowSideY)
@@ -672,21 +690,6 @@ void StoreVisiblePedShadow(CEntity *pPed, float ShadowDisplacementX, float Shado
                                              ShadowSideX, ShadowSideY, ShadowStrength, ShadowStrength, ShadowStrength,
                                              ShadowStrength, 4.0f, false, 1.0f, NULL, bIsPlayer);
         }
-    }
-}
-
-void CShadows::StoreShadowForPedObject(CEntity *pPed, float ShadowDisplacementX, float ShadowDisplacementY,
-                                       float ShadowFrontX, float ShadowFrontY, float ShadowSideX, float ShadowSideY)
-{
-    CPed *ped = static_cast<CPed *>(pPed);
-    // The PS2 keeps shadows for vehicle occupants who are leaving or being dragged out (0x1151AC).
-    if (ped->GetIsVisible() &&
-        (!ped->m_nPedFlags.bInVehicle || ped->GetPedState() == PED_DRAGGED_FROM_CAR ||
-         ped->GetPedState() == PED_EXIT_CAR) &&
-        CTimeCycle::GetShadowStrength())
-    {
-        StoreVisiblePedShadow(pPed, ShadowDisplacementX, ShadowDisplacementY, ShadowFrontX, ShadowFrontY, ShadowSideX,
-                              ShadowSideY);
     }
 }
 #pragma pop
@@ -2323,7 +2326,6 @@ void CShadows::TidyUpShadows()
     for (int32 C = 0; C < MAX_PERMANENT_SHADOWS; C++)
         aPermanentShadows[C].Type = SHAD_TYPE_NONE;
 }
-
 
 void RenderBuffer::ClearRenderBuffer()
 {

@@ -53,20 +53,15 @@
 // newlib's sys/types.h (through <stdlib.h>) defines quad as quad_t, which would rename ms_imf.quad
 #undef quad
 
-// The PS2 startup routine (0x0065ACA0) copies these two defaults.
-float CPostEffects::m_fNightVisionSwitchOnFXCount = m_fNightVisionSwitchOnFXTime;
-Int32 CPostEffects::m_DarknessFilterAlpha = m_DarknessFilterAlphaDefault;
-
-Int32 CPostEffects::m_HeatHazeFXScanSizeX = SCALE_HUD_X(24.0f);
-Int32 CPostEffects::m_HeatHazeFXScanSizeY = SCALE_HUD_Y(24.0f);
-Int32 CPostEffects::m_HeatHazeFXRenderSizeX = SCALE_HUD_X(24.0f);
-Int32 CPostEffects::m_HeatHazeFXRenderSizeY = SCALE_HUD_Y(24.0f);
-
 // The globals with values, Android's (PostEffects.cpp:75-183) in the original's .data order (8d5088-8d5208). The others
 // are .bss, defined further down. Their initial values are tuning, named by the members they set
 bool CPostEffects::m_bSeamRemover = true;
 Int32 CPostEffects::m_SeamRemoverMode = 1;
 Int32 CPostEffects::m_SeamRemoverShiftBottomRight = 1;
+// Inferred names. The exterior test reads the enable flag at 0x005138BC.
+// The pass selects the green mask at 0x00513A7C and reads the offset and padding at 0x00513AC0.
+bool8 gWorldFilterEnabled = true;
+int32 gWorldFilterPadding = 1;
 int32 CPostEffects::m_grainStrength = 64;
 int32 CPostEffects::m_hilightStrength = 128;
 int32 CPostEffects::m_hilightScale = 3;
@@ -88,6 +83,10 @@ Int32 CPostEffects::m_HeatHazeFXTypeLast = -1;
 Int32 CPostEffects::m_HeatHazeFXIntensity = 150;
 Int32 CPostEffects::m_HeatHazeFXSpeedMin = 6;
 Int32 CPostEffects::m_HeatHazeFXSpeedMax = 10;
+Int32 CPostEffects::m_HeatHazeFXScanSizeX = SCALE_HUD_X(24.0f);
+Int32 CPostEffects::m_HeatHazeFXScanSizeY = SCALE_HUD_Y(24.0f);
+Int32 CPostEffects::m_HeatHazeFXRenderSizeX = SCALE_HUD_X(24.0f);
+Int32 CPostEffects::m_HeatHazeFXRenderSizeY = SCALE_HUD_Y(24.0f);
 Int32 CPostEffects::m_DarknessFilterAlphaDefault = 170;
 Int32 CPostEffects::m_DarknessFilterRadiosityIntensityLimit = 45;
 // an RwRGBA, as the other colours: the original sets it up with no initialiser of its own
@@ -106,6 +105,8 @@ Int32 CPostEffects::m_RadiosityIntensityLimit = 220;
 Int32 CPostEffects::m_RadiosityIntensity = 35;
 Int32 CPostEffects::m_RadiosityFilterUCorrection = 2;
 Int32 CPostEffects::m_RadiosityFilterVCorrection = 2;
+RwUInt32 gPostEffectFogShade = 128;
+RwInt32 gPostEffectFarClip = 75;
 int32 CPostEffects::m_smokeyStrength = 128;
 int32 CPostEffects::m_smokeyDistance = 75;
 int32 CPostEffects::m_waterStrength = 64;
@@ -138,18 +139,26 @@ CPostEffects::imf CPostEffects::ms_imf;
 bool CPostEffects::m_bSeamRemoverSeamSearchMode = false;
 bool CPostEffects::m_bSeamRemoverDebugMode = false;
 Int32 CPostEffects::m_SeamRemoverShiftTopLeft = 0;
+// Inferred name. A full-screen tint is drawn when this flag is set (0x005132F0).
+bool8 gPreWorldFilterTint;
+bool8 gPostWorldFilterGreenMask;
+int32 gPostWorldFilterScreenOffset;
 RwRaster *CPostEffects::m_pGrainRaster = NULL;
 bool CPostEffects::m_bGrainEnable = false;
 bool CPostEffects::m_bHilightEnable = false;
 bool CPostEffects::m_hilightMblur = false;
 bool CPostEffects::m_bInCutscene = false;
 bool CPostEffects::m_bNightVision = false;
+// The PS2 startup routine (0x0065ACA0) copies this default, and m_DarknessFilterAlpha's below.
+float CPostEffects::m_fNightVisionSwitchOnFXCount = m_fNightVisionSwitchOnFXTime;
 bool CPostEffects::m_bInfraredVision = false;
 bool CPostEffects::m_bHeatHazeFX = false;
 bool CPostEffects::m_bHeatHazeMaskModeTest = false;
 Int32 CPostEffects::m_HeatHazeFXType = 0;
 Int32 CPostEffects::m_HeatHazeFXRandomShift = 0;
 bool CPostEffects::m_bDarknessFilter = false;
+// (set up by the startup routine as m_fNightVisionSwitchOnFXCount is)
+Int32 CPostEffects::m_DarknessFilterAlpha = m_DarknessFilterAlphaDefault;
 bool CPostEffects::m_bCCTV = false;
 bool CPostEffects::m_bFog = false;
 bool CPostEffects::m_bSpeedFXTestMode = false;
@@ -160,6 +169,9 @@ bool CPostEffects::m_bRadiosityBypassTimeCycleIntensityLimit = false;
 bool CPostEffects::m_bDisableAllPostEffect = false;
 bool CPostEffects::m_bSavePhotoFromScript = false;
 bool CPostEffects::m_bRainEnable = false;
+// the PS2's fog override switch, shade and far clip, which Main.cpp sets (0x66C860, 0x66867C and 0x668680, among this
+// file's data). RenderFogOverride and RestorePostEffectRenderState are defined below
+bool gUsePostEffectFogOverride;
 bool CPostEffects::m_smokeyEnable = false;
 bool CPostEffects::m_waterEnable = false;
 RwUInt128 *CPostEffects::m_pDmaPkt = NULL;
@@ -201,13 +213,12 @@ static Int32 hpX[NUM_HEAT_HAZE_PARTICLES];
 static Int32 hpY[NUM_HEAT_HAZE_PARTICLES];
 static Int32 hpS[NUM_HEAT_HAZE_PARTICLES];
 
-static float fDayNightBalanceParamOld;
-
 // with an initialiser, after pRasterFrontBuffer (see the file's .bss above): the original has gfFogAngle first
 static float gfFogAngle = 0.0f;
 // real name unknown: an unread dword between the two (c402e0); only an external definition keeps it in the object
 int32 postEffectsUnreferencedWord = 0;
 static float gfFogRadius = 0.0f;
+static float fDayNightBalanceParamOld;
 
 // Maths.h's DEGTORAD: libGTASA's row 5839:28 puts the multiply and the divide in one column (and 5854:28 the divide of
 // Fog's negated angle) (was written out, `(...) * 3.1415927f / 180.0f`)
@@ -421,7 +432,6 @@ void CPostEffects::ImmediateModeFilterStuffInitialize()
     DrawQuadSetDefaultUVs();
 }
 
-
 void CPostEffects::ImmediateModeRenderStatesStore()
 {
     RwRenderStateGet(rwRENDERSTATESRCBLEND, &ms_imf.blendSrc);
@@ -464,13 +474,6 @@ void CPostEffects::ImmediateModeRenderStatesReStore()
     RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)ms_imf.textureFilter);
 }
 
-// Inferred names. The exterior test reads the enable flag at 0x005138BC.
-// The pass selects the green mask at 0x00513A7C and reads the offset and padding at 0x00513AC0.
-bool8 gWorldFilterEnabled = true;
-int32 gWorldFilterPadding = 1;
-bool8 gPostWorldFilterGreenMask;
-int32 gPostWorldFilterScreenOffset;
-
 static inline bool ShouldRenderWorldFilter()
 {
     if (!gWorldFilterEnabled)
@@ -478,63 +481,6 @@ static inline bool ShouldRenderWorldFilter()
     if (CGame::currArea != AREA_MAIN_MAP || FindPlayerPed()->GetAreaCode() != AREA_MAIN_MAP)
         return false;
     return true;
-}
-
-// Inferred name. A full-screen tint is drawn when this flag is set (0x005132F0).
-bool8 gPreWorldFilterTint;
-
-void RenderPreWorldFilter()
-{
-    if (gPreWorldFilterTint)
-    {
-        CPostEffects::ImmediateModeRenderStatesStore();
-        CPostEffects::ImmediateModeRenderStatesSet();
-        CPostEffects::DrawQuad(0.0f, 0.0f, SCREEN_WIDTH, SCREEN_HEIGHT, 64, 255, 0, 255, NULL);
-        CPostEffects::ImmediateModeRenderStatesReStore();
-    }
-
-    if (ShouldRenderWorldFilter())
-    {
-        CPostEffects::ImmediateModeRenderStatesStore();
-        CPostEffects::ImmediateModeRenderStatesSet();
-
-        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
-        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
-        RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
-
-        const float screenZ = CPostEffects::ms_imf.screenZ;
-        CPostEffects::ms_imf.screenZ = RwIm2DGetFarScreenZ();
-        CPostEffects::DrawQuad(0.0f, 0.0f, SCREEN_WIDTH, SCREEN_HEIGHT, 0, 0, 0, 255, NULL);
-        CPostEffects::ms_imf.screenZ = screenZ;
-
-        CPostEffects::ImmediateModeRenderStatesReStore();
-    }
-}
-
-void RenderPostWorldFilter()
-{
-    if (ShouldRenderWorldFilter())
-    {
-        CPostEffects::ImmediateModeRenderStatesStore();
-        CPostEffects::ImmediateModeRenderStatesSet();
-
-        int32 red, green, blue, alpha;
-        alpha = blue = green = red = 255;
-        if (!gPostWorldFilterGreenMask)
-            RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
-        else
-        {
-            red = 0;
-            blue = 0;
-        }
-
-        CPostEffects::DrawQuad(gPostWorldFilterScreenOffset, gPostWorldFilterScreenOffset,
-                               CPostEffects::ms_imf.sizeDrawBufferX + gWorldFilterPadding,
-                               CPostEffects::ms_imf.sizeDrawBufferY + gWorldFilterPadding,
-                               red, green, blue, alpha, CPostEffects::ms_imf.pRasterDrawBuffer);
-
-        CPostEffects::ImmediateModeRenderStatesReStore();
-    }
 }
 
 void CPostEffects::DrawQuad(RwReal xPos, RwReal yPos, RwReal xSize, RwReal ySize, RwUInt8 r, RwUInt8 g, RwUInt8 b,
@@ -654,16 +600,65 @@ void CPostEffects::ScriptDarknessFilterSwitch(bool n, Int32 alpha)
     }
 }
 
+void RenderPreWorldFilter()
+{
+    if (gPreWorldFilterTint)
+    {
+        CPostEffects::ImmediateModeRenderStatesStore();
+        CPostEffects::ImmediateModeRenderStatesSet();
+        CPostEffects::DrawQuad(0.0f, 0.0f, SCREEN_WIDTH, SCREEN_HEIGHT, 64, 255, 0, 255, NULL);
+        CPostEffects::ImmediateModeRenderStatesReStore();
+    }
+
+    if (ShouldRenderWorldFilter())
+    {
+        CPostEffects::ImmediateModeRenderStatesStore();
+        CPostEffects::ImmediateModeRenderStatesSet();
+
+        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
+        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
+        RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
+
+        const float screenZ = CPostEffects::ms_imf.screenZ;
+        CPostEffects::ms_imf.screenZ = RwIm2DGetFarScreenZ();
+        CPostEffects::DrawQuad(0.0f, 0.0f, SCREEN_WIDTH, SCREEN_HEIGHT, 0, 0, 0, 255, NULL);
+        CPostEffects::ms_imf.screenZ = screenZ;
+
+        CPostEffects::ImmediateModeRenderStatesReStore();
+    }
+}
+
+void RenderPostWorldFilter()
+{
+    if (ShouldRenderWorldFilter())
+    {
+        CPostEffects::ImmediateModeRenderStatesStore();
+        CPostEffects::ImmediateModeRenderStatesSet();
+
+        int32 red, green, blue, alpha;
+        alpha = blue = green = red = 255;
+        if (!gPostWorldFilterGreenMask)
+            RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
+        else
+        {
+            red = 0;
+            blue = 0;
+        }
+
+        CPostEffects::DrawQuad(gPostWorldFilterScreenOffset, gPostWorldFilterScreenOffset,
+                               CPostEffects::ms_imf.sizeDrawBufferX + gWorldFilterPadding,
+                               CPostEffects::ms_imf.sizeDrawBufferY + gWorldFilterPadding,
+                               red, green, blue, alpha, CPostEffects::ms_imf.pRasterDrawBuffer);
+
+        CPostEffects::ImmediateModeRenderStatesReStore();
+    }
+}
+
 void CPostEffects::ScriptCCTVSwitch(bool n)
 {
     m_bCCTV = n;
 }
 
-// the PS2's fog override switch, shade and far clip, which Main.cpp sets (0x66C860, 0x66867C and 0x668680, among this
-// file's data). RenderFogOverride and RestorePostEffectRenderState are defined below
-bool gUsePostEffectFogOverride;
-RwUInt32 gPostEffectFogShade = 128;
-RwInt32 gPostEffectFarClip = 75;
 void RenderFogOverride(RwInt32 shade);
 void RestorePostEffectRenderState();
 
@@ -2090,7 +2085,6 @@ void CPostEffects::Grain(int32 strengthMask, bool update)
     }
 }
 
-
 // The PS2's ripple: the gallery copied into the depth buffer at half brightness in 32-pixel-wide sprites, then drawn
 // back as a triangle strip of rows yoffset apart, each row's U shifted by a sine wave, blended in by strength.
 void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, int32 strength, float speed, float freq)
@@ -2169,7 +2163,6 @@ void CPostEffects::UnderWaterRipple(RwRGBA col, float xoffset, float yoffset, in
     APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(width * 16, (long)(y * 16), 0));
     _rwDMAPktPtr = packet;
 }
-
 
 // The PS2's fog override (0x0051B400, name invented): Render calls it with gPostEffectFogShade while
 // gUsePostEffectFogOverride is set. The depth buffer is drawn over the gallery through 16-bit views, the gallery copied

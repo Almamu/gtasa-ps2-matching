@@ -13,13 +13,16 @@
 // at ROADSIGN_LINE_VERTICES), getCharPXPY's font cells, the dummy line's 16 characters (2DEffect.h's
 // ROADSIGN_LINE_LENGTH, not included here) and the texture name's 10
 
-// in the reverse of the original's .bss order, as the precompiled header lays out the last defined first
-// real name unknown: libGTASA's DWARF has a pLockedCharsetPalette (uint32 *) in this file; matched by use in Shutdown (was unk_c3ef8c)
-static RwUInt8 *pLockedCharsetPalette;
+// in the original's .sbss order
+RwTexture *CCustomRoadsignMgr::pCharsetTex;
 
 static RwUInt8 *pLockedCharsetRaster;
 
-RwTexture *CCustomRoadsignMgr::pCharsetTex;
+// real name unknown: libGTASA's DWARF has a pLockedCharsetPalette (uint32 *) in this file; matched by use in Shutdown (was unk_c3ef8c)
+static RwUInt8 *pLockedCharsetPalette;
+
+static void getCharPXPY(uint8 letter, int32 *PX, int32 *PY);
+static bool8 drawPlateTextEE(char *TheText, int32 nNumLetters, RwRaster *pCharsetRaster, RwRaster *pPlateRaster);
 
 bool8 CCustomRoadsignMgr::Initialise()
 {
@@ -44,6 +47,53 @@ bool8 CCustomRoadsignMgr::Initialise()
     pLockedCharsetPalette = RwRasterLockPalette(pCharsetRaster, rwRASTERLOCKREAD);
 
     return TRUE;
+}
+
+RwTexture *CCustomRoadsignMgr::CreateRoadsignTexture(char *PlateText, int32 numLettersInLine)
+{
+    RwRaster *plateRaster;
+    const uint32 BPP = 4;
+    const uint32 flags = rwRASTERTYPETEXTURE | rwRASTERFORMAT8888 | rwRASTERFORMATPAL4;
+
+    plateRaster = RwRasterCreate(numLettersInLine * ROADSIGN_CHAR_WIDTH, ROADSIGN_CHAR_HEIGHT, BPP, flags);
+    if (!plateRaster)
+    {
+        if (plateRaster)
+            RwRasterDestroy(plateRaster);
+        return NULL;
+    }
+
+    RwRaster *pCharsetRaster = RwTextureGetRaster(pCharsetTex);
+    if (!pCharsetRaster)
+    {
+        if (plateRaster)
+            RwRasterDestroy(plateRaster);
+        return NULL;
+    }
+
+    if (!drawPlateTextEE(PlateText, numLettersInLine, pCharsetRaster, plateRaster))
+    {
+        if (plateRaster)
+            RwRasterDestroy(plateRaster);
+        return NULL;
+    }
+
+    RwTexture *pTex = RwTextureCreate(plateRaster);
+    if (!pTex)
+    {
+        if (plateRaster)
+            RwRasterDestroy(plateRaster);
+        return NULL;
+    }
+
+    // the texture's name: the sign text's first 10 characters and a terminator
+    char textName[11] = {0};
+    strncpy(textName, PlateText, 10);
+
+    RwTextureSetName(pTex, textName);
+    RwTextureSetFilterMode(pTex, rwFILTERLINEAR);
+
+    return pTex;
 }
 
 void CCustomRoadsignMgr::Shutdown()
@@ -236,7 +286,6 @@ RpAtomic *CCustomRoadsignMgr::CreateRoadsignAtomicA(float fRsWidth, float fRsHei
 
     const float LineHeight = fRsHeight / float(nNumLines);
     const RwV3d scale = {fRsWidth, 0.95f * LineHeight, 1.0f};
-
 
     for (int32 i = 0; i < nNumLines; i++)
     {
@@ -923,51 +972,4 @@ static bool8 drawPlateTextEE(char *TheText, int32 nNumLetters, RwRaster *pCharse
     RwRasterUnlockPalette(pPlateRaster);
 
     return TRUE;
-}
-
-RwTexture *CCustomRoadsignMgr::CreateRoadsignTexture(char *PlateText, int32 numLettersInLine)
-{
-    RwRaster *plateRaster;
-    const uint32 BPP = 4;
-    const uint32 flags = rwRASTERTYPETEXTURE | rwRASTERFORMAT8888 | rwRASTERFORMATPAL4;
-
-    plateRaster = RwRasterCreate(numLettersInLine * ROADSIGN_CHAR_WIDTH, ROADSIGN_CHAR_HEIGHT, BPP, flags);
-    if (!plateRaster)
-    {
-        if (plateRaster)
-            RwRasterDestroy(plateRaster);
-        return NULL;
-    }
-
-    RwRaster *pCharsetRaster = RwTextureGetRaster(pCharsetTex);
-    if (!pCharsetRaster)
-    {
-        if (plateRaster)
-            RwRasterDestroy(plateRaster);
-        return NULL;
-    }
-
-    if (!drawPlateTextEE(PlateText, numLettersInLine, pCharsetRaster, plateRaster))
-    {
-        if (plateRaster)
-            RwRasterDestroy(plateRaster);
-        return NULL;
-    }
-
-    RwTexture *pTex = RwTextureCreate(plateRaster);
-    if (!pTex)
-    {
-        if (plateRaster)
-            RwRasterDestroy(plateRaster);
-        return NULL;
-    }
-
-    // the texture's name: the sign text's first 10 characters and a terminator
-    char textName[11] = {0};
-    strncpy(textName, PlateText, 10);
-
-    RwTextureSetName(pTex, textName);
-    RwTextureSetFilterMode(pTex, rwFILTERLINEAR);
-
-    return pTex;
 }

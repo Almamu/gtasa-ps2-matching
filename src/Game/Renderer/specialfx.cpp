@@ -47,6 +47,7 @@ CBulletTrace CBulletTraces::aTraces[MAX_NUM_BULLET_TRACES];
 CRegisteredMotionBlurStreak CMotionBlurStreaks::aStreaks[MAX_NUM_MOTIONBLUR_STREAKS];
 CBrightLight CBrightLights::aBrightLights[MAX_NUM_BRIGHTLIGHTS];
 CShinyText CShinyTexts::aShinyTexts[MAX_NUM_SHINYTEXTS];
+RpClump *C3dMarkers::m_pRpClumpArray[MARKER3D_NUM];
 C3dMarker C3dMarkers::m_aMarkerArray[MAX_NUM_3DMARKERS];
 CCheckpoint CCheckpoints::m_aCheckPtArray[MAX_NUM_CHECKPOINTS];
 
@@ -57,31 +58,23 @@ CCheckpoint CCheckpoints::m_aCheckPtArray[MAX_NUM_CHECKPOINTS];
 // user3dMarkers'
 CLightFx CLightFxs::m_aLightFxArray[MAX_NUM_LIGHTFXS];
 
-// This file's plain .bss, defined in the reverse of the original's order (c7c5a8-c7c72b): with specialfx.h
-// precompiled, the last one defined comes first
-bool bFudgeNow;
 bool CMirrors::d3dRestored;
-bool CMirrors::bRenderingReflection;
-Int32 CMirrors::TypeOfMirror;
-RwRaster *CMirrors::pZBuffer;
-RwRaster *CMirrors::pBuffer;
-RwTexture *gpFinishFlagTex;
-bool CSpecialFX::bSnapShotActive;
-UInt32 CSpecialFX::SnapShotFrames;
-bool CSpecialFX::bLiftCam;
-bool CSpecialFX::bVideoCam;
 RwRaster *CLightFxs::backBufferRas;
-bool8 C3dMarkers::IgnoreRenderLimit;
 // The file's .data (8d5d88-8d5e44) is in Android's definition order: m_colDiamond (Android's specialfx.cpp:61, PC's as
 // an RwRGBA, see specialfx.h), TrafficLights*, Screens8Track, MirrorIndex. The 4 zeros at 8d5dd4 are cl's padding
 // ahead of Screens8Track, which it puts on an 8-byte boundary
 RwRGBA C3dMarkers::m_colDiamond = {255, 255, 255, 255};
-float C3dMarkers::m_angleDiamond;
 Int32 CBrightLights::NumBrightLights;
 Int32 CShinyTexts::NumShinyTexts;
-RpClump *C3dMarkers::m_pRpClumpArray[MARKER3D_NUM];
 int32 C3dMarkers::NumActiveMarkers;
+float C3dMarkers::m_angleDiamond;
+bool8 C3dMarkers::IgnoreRenderLimit;
 int32 CCheckpoints::NumActiveCPts;
+bool CSpecialFX::bVideoCam;
+bool CSpecialFX::bLiftCam;
+UInt32 CSpecialFX::SnapShotFrames;
+bool CSpecialFX::bSnapShotActive;
+RwTexture *gpFinishFlagTex;
 int32 CLightFxs::NumActiveLightFxs;
 // a motion blur streak's quad, drawn as four triangles (both faces). Real names unknown: Android has the literals
 #define STREAK_NUM_VERTICES 4  // real name unknown
@@ -89,12 +82,18 @@ int32 CLightFxs::NumActiveLightFxs;
 static RwImVertexIndex StreakIndexList[STREAK_NUM_INDICES];
 static RwIm3DVertex StreakVertices[STREAK_NUM_VERTICES];
 RwRGBA C3dMarkers::m_user3dMarkerColor;
+RwRaster *CMirrors::pBuffer;
+RwRaster *CMirrors::pZBuffer;
 float CMirrors::MirrorV;
+Int32 CMirrors::TypeOfMirror;
 UInt32 CMirrors::MirrorFlags;
+bool CMirrors::bRenderingReflection;
+// This file's plain .bss, defined in the reverse of the original's order (c7c5a8-c7c72b): with specialfx.h
+// precompiled, the last one defined comes first
+bool bFudgeNow;
 // the mirror's quad: four corners, two triangles (MirrorIndex). Real names unknown: Android has the literals
 #define MIRROR_NUM_VERTICES 4  // real name unknown
 #define MIRROR_NUM_INDICES 6  // real name unknown
-static RwIm2DVertex MirrorVertex[MIRROR_NUM_VERTICES];
 
 // LittleTest
 #include "../Core/Pad.h"
@@ -103,7 +102,6 @@ static RwIm2DVertex MirrorVertex[MIRROR_NUM_VERTICES];
 #include "StencilShadows.h"
 
 C3dMarkers::user3dMarkers C3dMarkers::ms_user3dMarkers[MAX_NUM_USER_3DMARKERS];
-
 
 // a big traffic light's hexagon, six corners and four triangles, and a small one's fan, eight points round its centre
 // and six triangles. Real names unknown: Android has the literals
@@ -120,7 +118,6 @@ CScreenDefinition Screens8Track[2] = {{-1333.453f, -221.898f, 1079.141f, -1333.4
                                        -189.898f, 1067.141f, -1333.453f, -221.898f, 1067.141f},
                                       {-1477.845f, -189.969f, 1079.141f, -1477.845f, -221.969f, 1079.141f, -1477.845f,
                                        -221.969f, 1067.141f, -1477.845f, -189.969f, 1067.141f}};
-
 
 static RwImVertexIndex MirrorIndex[MIRROR_NUM_INDICES] = {0, 1, 2, 0, 2, 3};
 
@@ -654,7 +651,6 @@ void CBulletTraces::Init()
         aTraces[C].bIsUsed = false;
 }
 
-
 // sub_726af0, Android's first AddTrace: its callers fire bullets (FireOneInstantHitRound) and it calls the other
 // AddTrace, as Android's does
 void CBulletTraces::AddTrace(CVector *pStart, CVector *pEnd, Int32 WeaponType, CEntity *pFiredByEntity)
@@ -699,7 +695,6 @@ void CBulletTraces::AddTrace(CVector *pStart, CVector *pEnd, Int32 WeaponType, C
 
     AddTrace(&newStart, &newEnd, fShotSize, 300, iShotOpacity);
 }
-
 
 // (fm-2733, 2026-11-18) Matches with the camera rows read through TheCamera.GetMatrix() (CCamera's inline getter of
 // m_cameraMatrix, which Android's Camera.h has and ten of its units call as TheCamera.GetMatrix()) and no dead blocks:
@@ -854,7 +849,6 @@ void CBulletTraces::AddTrace(CVector *pStart, CVector *pEnd, float SizeArg, UInt
         }
     }
 }
-
 
 // a bullet trace's two crossed quads. Real names unknown: Android has the literals
 #define TRACE_NUM_VERTICES 6  // real name unknown
@@ -1376,7 +1370,6 @@ void CShinyTexts::RenderOutGeometryBuffer()
     }
 }
 
-
 void CShinyTexts::RegisterOne(CVector Coors1, CVector Coors2, CVector Coors3, CVector Coors4, float Tex1U, float Tex1V,
                               float Tex2U, float Tex2V, float Tex3U, float Tex3V, float Tex4U, float Tex4V, UInt8 Type,
                               UInt8 Red, UInt8 Green, UInt8 Blue, float Range)
@@ -1714,6 +1707,37 @@ void C3dMarkers::Update()
     }
 }
 
+RpClump *C3dMarkers::LoadMarker(const char *name)
+{
+    RpAtomic *pAtomic;
+    RpClump *pClump;
+    RwFrame *pFrame;
+
+    int index;
+    CBaseModelInfo *pModelInfo = CModelInfo::GetModelInfo(name, &index);
+    CStreaming::RequestModel(index, STRFLAG_DONTDELETE);
+    CStreaming::LoadAllRequestedModels(false);
+
+    pAtomic = (RpAtomic *)pModelInfo->CreateInstance();
+    pModelInfo->AddRef();
+
+    pClump = RpClumpCreate();
+
+    pFrame = RpAtomicGetFrame(pAtomic);
+
+    RwFrameSetIdentity(pFrame);
+
+    RpClumpAddAtomic(pClump, pAtomic);
+    RpClumpSetFrame(pClump, pFrame);
+
+    return pClump;
+}
+
+void C3dMarkers::ForceRender(bool8 value)
+{
+    IgnoreRenderLimit = value;
+}
+
 void C3dMarkers::Render()
 {
     NumActiveMarkers = 0;
@@ -1755,37 +1779,6 @@ void C3dMarkers::Render()
     FlagPipelineLightsChanged();  // PS2 (2f77ec)
 }
 
-RpClump *C3dMarkers::LoadMarker(const char *name)
-{
-    RpAtomic *pAtomic;
-    RpClump *pClump;
-    RwFrame *pFrame;
-
-    int index;
-    CBaseModelInfo *pModelInfo = CModelInfo::GetModelInfo(name, &index);
-    CStreaming::RequestModel(index, STRFLAG_DONTDELETE);
-    CStreaming::LoadAllRequestedModels(false);
-
-    pAtomic = (RpAtomic *)pModelInfo->CreateInstance();
-    pModelInfo->AddRef();
-
-    pClump = RpClumpCreate();
-
-    pFrame = RpAtomicGetFrame(pAtomic);
-
-    RwFrameSetIdentity(pFrame);
-
-    RpClumpAddAtomic(pClump, pAtomic);
-    RpClumpSetFrame(pClump, pFrame);
-
-    return pClump;
-}
-
-void C3dMarkers::ForceRender(bool8 value)
-{
-    IgnoreRenderLimit = value;
-}
-
 void C3dMarkers::PlaceMarkerCone(u_native nIdentifier, CVector &vecPosition, float fSize, uint8 r, uint8 g, uint8 b,
                                  uint8 a, uint16 nPeriod, float fPulseFrac, int16 nRotRate, bool8 useCollision)
 {
@@ -1808,7 +1801,6 @@ void C3dMarkers::PlaceMarkerCone(u_native nIdentifier, CVector &vecPosition, flo
                     0.0f, 0.0f, 0.0f, false);
     }
 }
-
 
 // Where this differs from Android's, each from this binary's code:
 // - the marker types are tested for an early return NULL, where Android's wraps the rest in the test: the original
@@ -2494,6 +2486,7 @@ void CCheckpoints::DeleteCP(uint32 nIdentifier, uint16 nType)
 // With CMirrors's functions, as Android defines it (its specialfx.cpp:2306), and after ms_directionArrows as the
 // original's .bss has them (c802e8, c803d8)
 CVector CMirrors::MirrorNormal;
+static RwIm2DVertex MirrorVertex[MIRROR_NUM_VERTICES];
 
 void CMirrors::ShutDown()
 {
@@ -2513,12 +2506,12 @@ void CMirrors::ShutDown()
 }
 
 // PC's also destroys the buffers, by calling ShutDown: its out-of-line copy (723050) comes after ShutDown's, and
-// CSpecialFX::Init has the same code inlined where Android calls it
+// CSpecialFX::Init has the same code inlined where Android calls it. Out of the original's order: the PS2 has it ahead
+// of ShutDown (2f9d10, 2f9d60) with ShutDown inlined, which Metrowerks only does with ShutDown defined first
 void CMirrors::Init()
 {
     ShutDown();
 }
-
 
 void CMirrors::BeforeConstructRenderList()
 {

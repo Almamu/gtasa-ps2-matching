@@ -55,6 +55,18 @@ Int32 TempBufferVerticesStoredReflection;
 // collision corners (a quad's 4, two triangles' 6), the random masks are spins and drifts around 0, and the alphas
 // and the fade-in's 500 milliseconds are one-off values.
 
+enum
+{
+    GLASS_RENDER_HIGHLIGHT = 1,
+    GLASS_RENDER_SHATTERED = 2,
+};
+
+extern void AddPS2SpriteTriangleWithVertexColors(const RwV3d *, const RwTexCoords *, const RwRGBA *, bool);
+
+void SetGlassHighlightRenderState();
+void SetShatteredGlassRenderState();
+void RenderGlassPane(CFallingGlassPane *pane, UInt8 pass);
+
 void CGlass::Init()
 {
     Int32 C;
@@ -77,6 +89,34 @@ void CGlass::Init()
 
         CentersWithTriangle[Segment * 2] = CenterX;
         CentersWithTriangle[Segment * 2 + 1] = CenterY;
+    }
+}
+
+void CGlass::Update()
+{
+    Int32 C;
+
+    for (C = 0; C < NUM_GLASS_PANES; C++)
+    {
+        if (aGlassPanes[C].Active)
+        {
+            aGlassPanes[C].Update();
+        }
+    }
+
+    // FAKEMATCH (PC #4216): a guessed dead block that only holds the function in cl's emission order, as CheckGrid's
+    // does (the bytes are the same without it). libGTASA has no rows between the update's call (148) and the closing
+    // brace (164), and its DWARF keeps no local but C. The original's copy (71b0d0) comes out in cl's second pass,
+    // after FindWindowSectorList, so this used a header inline the unit's late batch holds: CPlaceable::GetPosition
+    // does (with nothing here it comes out in the first pass, ahead of WindowRespondsToSoftCollision). The pane drawing
+    // and the `if (0)` are guesses (DebugLine3D can't be an empty inline: Debug.h)
+    if (0)
+    {
+        for (C = 0; C < NUM_GLASS_PANES; C++)
+        {
+            if (aGlassPanes[C].Active)
+                CDebug::DebugLine3D(aGlassPanes[C].Matrix.GetTranslate(), TheCamera.GetPosition(), 0, 0);
+        }
     }
 }
 
@@ -144,6 +184,141 @@ void CFallingGlassPane::Update()
     }
 }
 
+void CGlass::Render()
+{
+    InitPS2SpriteBuffer();
+
+    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
+    RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERLINEAR);
+    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)TRUE);
+    RwRenderStateSet(rwRENDERSTATEFOGCOLOR, (void *)RWRGBALONG(CTimeCycle::m_CurrentColours.m_nSkyBottomRed,
+                                                               CTimeCycle::m_CurrentColours.m_nSkyBottomGreen,
+                                                               CTimeCycle::m_CurrentColours.m_nSkyBottomBlue, 255));
+    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDONE);
+    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
+    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
+
+    SetGlassHighlightRenderState();
+    for (int32 i = 0; i < NUM_GLASS_PANES; ++i)
+    {
+        if (aGlassPanes[i].Active)
+            RenderGlassPane(&aGlassPanes[i], GLASS_RENDER_HIGHLIGHT);
+    }
+    FlushPS2SpriteBuffer();
+
+    SetShatteredGlassRenderState();
+    for (int32 i = 0; i < NUM_GLASS_PANES; ++i)
+    {
+        if (aGlassPanes[i].Active)
+            RenderGlassPane(&aGlassPanes[i], GLASS_RENDER_SHATTERED);
+    }
+    FlushPS2SpriteBuffer();
+
+    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
+    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
+    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
+    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
+    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
+}
+
+void RenderGlassPane(CFallingGlassPane *pane, UInt8 pass)
+{
+    const float dist = (TheCamera.GetPosition() - CVector(pane->Matrix.tx, pane->Matrix.ty, pane->Matrix.tz)).Magnitude();
+
+    const CVector coors1 =
+        pane->Matrix * CVector(CoorsWithTriangle[pane->TriangleType * 6] - CentersWithTriangle[pane->TriangleType * 2], 0.0f,
+                               CoorsWithTriangle[pane->TriangleType * 6 + 1] - CentersWithTriangle[pane->TriangleType * 2 + 1]);
+    const CVector coors2 =
+        pane->Matrix * CVector(CoorsWithTriangle[pane->TriangleType * 6 + 2] - CentersWithTriangle[pane->TriangleType * 2], 0.0f,
+                               CoorsWithTriangle[pane->TriangleType * 6 + 3] - CentersWithTriangle[pane->TriangleType * 2 + 1]);
+    const CVector coors3 =
+        pane->Matrix * CVector(CoorsWithTriangle[pane->TriangleType * 6 + 4] - CentersWithTriangle[pane->TriangleType * 2], 0.0f,
+                               CoorsWithTriangle[pane->TriangleType * 6 + 5] - CentersWithTriangle[pane->TriangleType * 2 + 1]);
+
+    RwRGBA colors[3];
+    RwV3d positions[3];
+    RwTexCoords uv[3];
+
+    switch (pass)
+    {
+    case GLASS_RENDER_HIGHLIGHT:
+    {
+        CVector normal = pane->Matrix.GetForward();
+        normal.Normalise();
+        UInt8 alpha = CGlass::CalcAlphaWithNormal(&normal);
+        const float age = MIN(500, MAX(0, (Int32)CTimer::GetTimeInMilliseconds() - (Int32)pane->TimeOfActivation)) / 500.0f;
+        alpha = alpha * age;
+        if (pane->bWindScreen)
+            alpha = MAX(64, alpha);
+
+        colors[0].red = colors[1].red = colors[2].red = alpha;
+        colors[0].green = colors[1].green = colors[2].green = alpha;
+        colors[0].blue = colors[1].blue = colors[2].blue = alpha;
+        colors[0].alpha = colors[1].alpha = colors[2].alpha = alpha;
+
+        uv[0].u = 0.5f;
+        uv[0].v = 0.5f;
+        uv[1].u = 0.5f;
+        uv[1].v = 0.6f;
+        uv[2].u = 0.6f;
+        uv[2].v = 0.6f;
+        positions[0] = coors1;
+        positions[1] = coors2;
+        positions[2] = coors3;
+        AddPS2SpriteTriangleWithVertexColors(positions, uv, colors, true);
+
+        uv[0].u = 0.5f;
+        uv[0].v = 0.5f;
+        uv[1].u = 0.6f;
+        uv[1].v = 0.6f;
+        uv[2].u = 0.5f;
+        uv[2].v = 0.6f;
+        positions[0] = coors1;
+        positions[1] = coors3;
+        positions[2] = coors2;
+        AddPS2SpriteTriangleWithVertexColors(positions, uv, colors, true);
+        break;
+    }
+    case GLASS_RENDER_SHATTERED:
+        if (pane->bShattered)
+        {
+            UInt8 alpha = 140;
+            if (dist > 30.0f)
+                alpha = alpha * (1.0f - 4.0f * (dist - 30.0f) / 40.0f);
+
+            colors[0].red = colors[1].red = colors[2].red = alpha;
+            colors[0].green = colors[1].green = colors[2].green = alpha;
+            colors[0].blue = colors[1].blue = colors[2].blue = alpha;
+            colors[0].alpha = colors[1].alpha = colors[2].alpha = alpha;
+
+            RwTexCoords uv1, uv2, uv3;
+            uv1.u = pane->ScaleShatteredTexture * (4.0f * CoorsWithTriangle[pane->TriangleType * 6]);
+            uv1.v = pane->ScaleShatteredTexture * (4.0f * CoorsWithTriangle[pane->TriangleType * 6 + 1]);
+            uv2.u = pane->ScaleShatteredTexture * (4.0f * CoorsWithTriangle[pane->TriangleType * 6 + 2]);
+            uv2.v = pane->ScaleShatteredTexture * (4.0f * CoorsWithTriangle[pane->TriangleType * 6 + 3]);
+            uv3.u = pane->ScaleShatteredTexture * (4.0f * CoorsWithTriangle[pane->TriangleType * 6 + 4]);
+            uv3.v = pane->ScaleShatteredTexture * (4.0f * CoorsWithTriangle[pane->TriangleType * 6 + 5]);
+
+            uv[0] = uv1;
+            uv[1] = uv2;
+            uv[2] = uv3;
+            positions[0] = coors1;
+            positions[1] = coors2;
+            positions[2] = coors3;
+            AddPS2SpriteTriangleWithVertexColors(positions, uv, colors, true);
+
+            uv[0] = uv1;
+            uv[1] = uv3;
+            uv[2] = uv2;
+            positions[0] = coors1;
+            positions[1] = coors3;
+            positions[2] = coors2;
+            AddPS2SpriteTriangleWithVertexColors(positions, uv, colors, true);
+        }
+        break;
+    }
+}
+
 inline CFallingGlassPane *CGlass::FindFreePane()
 {
     for (int32 C = 0; C < NUM_GLASS_PANES; C++)
@@ -155,278 +330,6 @@ inline CFallingGlassPane *CGlass::FindFreePane()
     }
 
     return NULL;
-}
-
-void CGlass::AskForObjectToBeRenderedInGlass(CEntity *pEntity)
-{
-    if (NumGlassEntities < NUM_GLASS_ENTITIES - 1)
-    {
-        apEntitiesToBeRendered[NumGlassEntities] = pEntity;
-        NumGlassEntities++;
-    }
-}
-
-UInt8 CGlass::CalcAlphaWithNormal(CVector *pNormal)
-{
-    const CVector &forward = TheCamera.m_cameraMatrix.GetForward();
-    const float forwardX = forward.x;
-    const float forwardY = forward.y;
-    const float forwardZ = forward.z;
-    const float projection = 2.0f * (pNormal->x * forwardX + pNormal->y * forwardY + pNormal->z * forwardZ);
-
-    const CVector reflected(forwardX - projection * pNormal->x,
-                            forwardY - projection * pNormal->y,
-                            forwardZ - projection * pNormal->z);
-    const float sunDot = DotProduct(reflected, CVector(0.57f, 0.57f, -0.57f));
-    return sunDot * sunDot * sunDot * sunDot * sunDot * sunDot * 235.0f + 20.0f;
-}
-
-void CGlass::RenderHiLightPolys()
-{
-    if (TempBufferVerticesStoredHiLight)
-    {
-        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDONE);
-        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
-        RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void *)RwTextureGetRaster(gpShadowExplosionTex));
-
-        if (RwIm3DTransform(TempVertexBuffer->m_3d, TempBufferVerticesStoredHiLight, NULL, rwIM3D_VERTEXUV))
-        {
-            RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, TempBufferRenderIndexList, TempBufferIndicesStoredHiLight);
-            RwIm3DEnd();
-        }
-
-        TempBufferIndicesStoredHiLight = 0;
-        TempBufferVerticesStoredHiLight = 0;
-    }
-}
-
-void CGlass::RenderShatteredPolys()
-{
-    if (TempBufferVerticesStoredShattered != GLASS_SHATTERED_FIRST_VERTEX)
-    {
-        RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void *)RwTextureGetRaster(gpCrackedGlassTex));
-        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
-        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
-
-        if (RwIm3DTransform(&TempVertexBuffer->m_3d[GLASS_SHATTERED_FIRST_VERTEX],
-                            TempBufferVerticesStoredShattered - GLASS_SHATTERED_FIRST_VERTEX, NULL,
-                            rwIM3D_VERTEXUV))
-        {
-            RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, &TempBufferRenderIndexList[GLASS_SHATTERED_FIRST_INDEX],
-                                         TempBufferIndicesStoredShattered - GLASS_SHATTERED_FIRST_INDEX);
-            RwIm3DEnd();
-        }
-
-        TempBufferVerticesStoredShattered = GLASS_SHATTERED_FIRST_VERTEX;
-        TempBufferIndicesStoredShattered = GLASS_SHATTERED_FIRST_INDEX;
-    }
-}
-
-void CGlass::RenderReflectionPolys()
-{
-    if (TempBufferVerticesStoredReflection != GLASS_REFLECTION_FIRST_VERTEX)
-    {
-        RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void *)RwTextureGetRaster(gpShadowHeadLightsTex));
-        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
-        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
-
-        if (RwIm3DTransform(&TempVertexBuffer->m_3d[GLASS_REFLECTION_FIRST_VERTEX],
-                            TempBufferVerticesStoredReflection - GLASS_REFLECTION_FIRST_VERTEX, NULL,
-                            rwIM3D_VERTEXUV))
-        {
-            RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, &TempBufferRenderIndexList[GLASS_REFLECTION_FIRST_INDEX],
-                                         TempBufferIndicesStoredReflection - GLASS_REFLECTION_FIRST_INDEX);
-            RwIm3DEnd();
-        }
-
-        TempBufferVerticesStoredReflection = GLASS_REFLECTION_FIRST_VERTEX;
-        TempBufferIndicesStoredReflection = GLASS_REFLECTION_FIRST_INDEX;
-    }
-}
-
-void CGlass::WindowRespondsToSoftCollision(CEntity *pEntity, float ImpulsMagnitude)
-{
-    if (pEntity->GetUsesCollision())
-    {
-        if (ImpulsMagnitude > GLASS_SHATTER_SOFT_IMPULSE && !((CObject *)pEntity)->m_nObjectFlags.bGlassShattered)
-        {
-            AudioEngine.ReportGlassCollisionEvent(AUDIO_EVENT_GLASS_HIT, pEntity->GetPosition());
-
-            ((CObject *)pEntity)->m_nObjectFlags.bGlassShattered = true;
-        }
-    }
-}
-
-// HasGlassBeenShatteredAtCoors only matches with this defined above it in the file.
-void CGlass::FindWindowSectorList(CPtrList &list, float *pClosestDist, CEntity **ppNearestGlassEnt, float CoorsX,
-                                  float CoorsY, float CoorsZ)
-{
-    CPtrNode *pNode;
-    float Distance;
-
-    for (pNode = list.GetHeadPtr(); pNode;)
-    {
-        CEntity *pEntity = (CEntity *)pNode->GetPtr();
-        pNode = pNode->GetNextPtr();
-
-        if (IsObjectGlass(pEntity) && pEntity->GetScanCode() != CWorld::GetCurrentScanCode())
-        {
-            pEntity->SetScanCode(CWorld::GetCurrentScanCode());
-
-            Distance = CMaths::Sqrt((CoorsX - pEntity->GetPosition().x) * (CoorsX - pEntity->GetPosition().x) +
-                                    (CoorsY - pEntity->GetPosition().y) * (CoorsY - pEntity->GetPosition().y) +
-                                    (CoorsZ - pEntity->GetPosition().z) * (CoorsZ - pEntity->GetPosition().z));
-
-            if (Distance < *pClosestDist)
-            {
-                *pClosestDist = Distance;
-                *ppNearestGlassEnt = pEntity;
-            }
-        }
-    }
-}
-
-void CGlass::Update()
-{
-    Int32 C;
-
-    for (C = 0; C < NUM_GLASS_PANES; C++)
-    {
-        if (aGlassPanes[C].Active)
-        {
-            aGlassPanes[C].Update();
-        }
-    }
-
-    // FAKEMATCH (PC #4216): a guessed dead block that only holds the function in cl's emission order, as CheckGrid's
-    // does (the bytes are the same without it). libGTASA has no rows between the update's call (148) and the closing
-    // brace (164), and its DWARF keeps no local but C. The original's copy (71b0d0) comes out in cl's second pass,
-    // after FindWindowSectorList, so this used a header inline the unit's late batch holds: CPlaceable::GetPosition
-    // does (with nothing here it comes out in the first pass, ahead of WindowRespondsToSoftCollision). The pane drawing
-    // and the `if (0)` are guesses (DebugLine3D can't be an empty inline: Debug.h)
-    if (0)
-    {
-        for (C = 0; C < NUM_GLASS_PANES; C++)
-        {
-            if (aGlassPanes[C].Active)
-                CDebug::DebugLine3D(aGlassPanes[C].Matrix.GetTranslate(), TheCamera.GetPosition(), 0, 0);
-        }
-    }
-}
-
-void CFallingGlassPane::Render()
-{
-    CVector Coors1, Coors2, Coors3;
-    CVector Normal;
-    UInt8 Alpha;
-    float AlphaMult, Dist;
-
-    Dist = (TheCamera.GetPosition() - CVector(Matrix.tx, Matrix.ty, Matrix.tz)).Magnitude();
-
-    Normal = Matrix.GetForward();
-    Normal.Normalise();
-
-    Alpha = CGlass::CalcAlphaWithNormal(&Normal);
-
-    AlphaMult = MIN(500, MAX(0, (Int32)CTimer::GetTimeInMilliseconds() - (Int32)TimeOfActivation)) / 500.0f;
-
-    Alpha = AlphaMult * Alpha;
-
-    // a pane's triangle is drawn twice (6 indices) on 3 vertices: the buffers are flushed before the next one leaves no
-    // room for it and a spare
-    if (TempBufferIndicesStoredHiLight >= GLASS_SHATTERED_FIRST_INDEX - 7 ||
-        TempBufferVerticesStoredHiLight >= GLASS_SHATTERED_FIRST_VERTEX - 4)
-    {
-        CGlass::RenderHiLightPolys();
-    }
-
-    if (bWindScreen)
-    {
-        Alpha = MAX(64, Alpha);
-    }
-
-    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight], Alpha, Alpha, Alpha, Alpha);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight + 1], Alpha, Alpha, Alpha, Alpha);
-    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight + 2], Alpha, Alpha, Alpha, Alpha);
-    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight], 0.5f);
-    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight], 0.5f);
-    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight + 1], 0.5f);
-    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight + 1], 0.6f);
-    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight + 2], 0.6f);
-    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight + 2], 0.6f);
-
-    Coors1 = Matrix * CVector(CoorsWithTriangle[TriangleType * 6] - CentersWithTriangle[TriangleType * 2], 0.0f,
-                              CoorsWithTriangle[TriangleType * 6 + 1] - CentersWithTriangle[TriangleType * 2 + 1]);
-    Coors2 = Matrix * CVector(CoorsWithTriangle[TriangleType * 6 + 2] - CentersWithTriangle[TriangleType * 2], 0.0f,
-                              CoorsWithTriangle[TriangleType * 6 + 3] - CentersWithTriangle[TriangleType * 2 + 1]);
-    Coors3 = Matrix * CVector(CoorsWithTriangle[TriangleType * 6 + 4] - CentersWithTriangle[TriangleType * 2], 0.0f,
-                              CoorsWithTriangle[TriangleType * 6 + 5] - CentersWithTriangle[TriangleType * 2 + 1]);
-
-    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight], Coors1.x, Coors1.y, Coors1.z);
-    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight + 1], Coors2.x, Coors2.y, Coors2.z);
-    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight + 2], Coors3.x, Coors3.y, Coors3.z);
-
-    TempBufferRenderIndexList[TempBufferIndicesStoredHiLight] = TempBufferVerticesStoredHiLight;
-    TempBufferRenderIndexList[TempBufferIndicesStoredHiLight + 1] = TempBufferVerticesStoredHiLight + 1;
-    TempBufferRenderIndexList[TempBufferIndicesStoredHiLight + 2] = TempBufferVerticesStoredHiLight + 2;
-    TempBufferRenderIndexList[TempBufferIndicesStoredHiLight + 3] = TempBufferVerticesStoredHiLight;
-    TempBufferRenderIndexList[TempBufferIndicesStoredHiLight + 4] = TempBufferVerticesStoredHiLight + 2;
-    TempBufferRenderIndexList[TempBufferIndicesStoredHiLight + 5] = TempBufferVerticesStoredHiLight + 1;
-
-    TempBufferIndicesStoredHiLight += 6;
-    TempBufferVerticesStoredHiLight += 3;
-
-    if (bShattered)
-    {
-        if (TempBufferIndicesStoredShattered >= GLASS_REFLECTION_FIRST_INDEX - 7 ||
-            TempBufferVerticesStoredShattered >= GLASS_REFLECTION_FIRST_VERTEX - 4)
-        {
-            CGlass::RenderShatteredPolys();
-        }
-
-        Alpha = 140;
-
-        if (Dist > 30.0f)
-        {
-            Alpha = (1.0f - (Dist - 30.0f) / 10.0f) * 140.0f;
-        }
-
-        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered], Alpha, Alpha, Alpha, Alpha);
-        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered + 1], Alpha, Alpha, Alpha, Alpha);
-        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered + 2], Alpha, Alpha, Alpha, Alpha);
-        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered],
-                         CoorsWithTriangle[TriangleType * 6] * ScaleShatteredTexture * 4.0f);
-        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered],
-                         CoorsWithTriangle[TriangleType * 6 + 1] * ScaleShatteredTexture * 4.0f);
-        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered + 1],
-                         CoorsWithTriangle[TriangleType * 6 + 2] * ScaleShatteredTexture * 4.0f);
-        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered + 1],
-                         CoorsWithTriangle[TriangleType * 6 + 3] * ScaleShatteredTexture * 4.0f);
-        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered + 2],
-                         CoorsWithTriangle[TriangleType * 6 + 4] * ScaleShatteredTexture * 4.0f);
-        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered + 2],
-                         CoorsWithTriangle[TriangleType * 6 + 5] * ScaleShatteredTexture * 4.0f);
-
-        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered], Coors1.x, Coors1.y, Coors1.z);
-        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered + 1], Coors2.x, Coors2.y, Coors2.z);
-        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered + 2], Coors3.x, Coors3.y, Coors3.z);
-
-        TempBufferRenderIndexList[TempBufferIndicesStoredShattered] =
-            TempBufferVerticesStoredShattered - GLASS_SHATTERED_FIRST_VERTEX;
-        TempBufferRenderIndexList[TempBufferIndicesStoredShattered + 1] =
-            TempBufferVerticesStoredShattered - GLASS_SHATTERED_FIRST_VERTEX + 1;
-        TempBufferRenderIndexList[TempBufferIndicesStoredShattered + 2] =
-            TempBufferVerticesStoredShattered - GLASS_SHATTERED_FIRST_VERTEX + 2;
-        TempBufferRenderIndexList[TempBufferIndicesStoredShattered + 3] =
-            TempBufferVerticesStoredShattered - GLASS_SHATTERED_FIRST_VERTEX;
-        TempBufferRenderIndexList[TempBufferIndicesStoredShattered + 4] =
-            TempBufferVerticesStoredShattered - GLASS_SHATTERED_FIRST_VERTEX + 2;
-        TempBufferRenderIndexList[TempBufferIndicesStoredShattered + 5] =
-            TempBufferVerticesStoredShattered - GLASS_SHATTERED_FIRST_VERTEX + 1;
-
-        TempBufferIndicesStoredShattered += 6;
-        TempBufferVerticesStoredShattered += 3;
-    }
 }
 
 void CGlass::GeneratePanesForWindow(UInt32 TypeOfAccident, CVector BaseCoors, CVector UpVec, CVector SideVec,
@@ -553,6 +456,252 @@ void CGlass::GeneratePanesForWindow(UInt32 TypeOfAccident, CVector BaseCoors, CV
     }
 }
 
+void CGlass::AskForObjectToBeRenderedInGlass(CEntity *pEntity)
+{
+    if (NumGlassEntities < NUM_GLASS_ENTITIES - 1)
+    {
+        apEntitiesToBeRendered[NumGlassEntities] = pEntity;
+        NumGlassEntities++;
+    }
+}
+
+UInt8 CGlass::CalcAlphaWithNormal(CVector *pNormal)
+{
+    const CVector &forward = TheCamera.m_cameraMatrix.GetForward();
+    const float forwardX = forward.x;
+    const float forwardY = forward.y;
+    const float forwardZ = forward.z;
+    const float projection = 2.0f * (pNormal->x * forwardX + pNormal->y * forwardY + pNormal->z * forwardZ);
+
+    const CVector reflected(forwardX - projection * pNormal->x,
+                            forwardY - projection * pNormal->y,
+                            forwardZ - projection * pNormal->z);
+    const float sunDot = DotProduct(reflected, CVector(0.57f, 0.57f, -0.57f));
+    return sunDot * sunDot * sunDot * sunDot * sunDot * sunDot * 235.0f + 20.0f;
+}
+
+// Invented names. The PS2 sets the states separately for each glass pass (0x0031FAA8 and 0x0031FAF8).
+void SetGlassHighlightRenderState()
+{
+    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDONE);
+    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
+    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(gpShadowExplosionTex));
+}
+
+void SetShatteredGlassRenderState()
+{
+    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(gpCrackedGlassTex));
+    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
+    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
+}
+
+void CGlass::RenderHiLightPolys()
+{
+    if (TempBufferVerticesStoredHiLight)
+    {
+        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDONE);
+        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
+        RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void *)RwTextureGetRaster(gpShadowExplosionTex));
+
+        if (RwIm3DTransform(TempVertexBuffer->m_3d, TempBufferVerticesStoredHiLight, NULL, rwIM3D_VERTEXUV))
+        {
+            RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, TempBufferRenderIndexList, TempBufferIndicesStoredHiLight);
+            RwIm3DEnd();
+        }
+
+        TempBufferIndicesStoredHiLight = 0;
+        TempBufferVerticesStoredHiLight = 0;
+    }
+}
+
+void CGlass::RenderShatteredPolys()
+{
+    if (TempBufferVerticesStoredShattered != GLASS_SHATTERED_FIRST_VERTEX)
+    {
+        RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void *)RwTextureGetRaster(gpCrackedGlassTex));
+        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
+        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
+
+        if (RwIm3DTransform(&TempVertexBuffer->m_3d[GLASS_SHATTERED_FIRST_VERTEX],
+                            TempBufferVerticesStoredShattered - GLASS_SHATTERED_FIRST_VERTEX, NULL,
+                            rwIM3D_VERTEXUV))
+        {
+            RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, &TempBufferRenderIndexList[GLASS_SHATTERED_FIRST_INDEX],
+                                         TempBufferIndicesStoredShattered - GLASS_SHATTERED_FIRST_INDEX);
+            RwIm3DEnd();
+        }
+
+        TempBufferVerticesStoredShattered = GLASS_SHATTERED_FIRST_VERTEX;
+        TempBufferIndicesStoredShattered = GLASS_SHATTERED_FIRST_INDEX;
+    }
+}
+
+void CGlass::RenderReflectionPolys()
+{
+    if (TempBufferVerticesStoredReflection != GLASS_REFLECTION_FIRST_VERTEX)
+    {
+        RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void *)RwTextureGetRaster(gpShadowHeadLightsTex));
+        RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
+        RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
+
+        if (RwIm3DTransform(&TempVertexBuffer->m_3d[GLASS_REFLECTION_FIRST_VERTEX],
+                            TempBufferVerticesStoredReflection - GLASS_REFLECTION_FIRST_VERTEX, NULL,
+                            rwIM3D_VERTEXUV))
+        {
+            RwIm3DRenderIndexedPrimitive(rwPRIMTYPETRILIST, &TempBufferRenderIndexList[GLASS_REFLECTION_FIRST_INDEX],
+                                         TempBufferIndicesStoredReflection - GLASS_REFLECTION_FIRST_INDEX);
+            RwIm3DEnd();
+        }
+
+        TempBufferVerticesStoredReflection = GLASS_REFLECTION_FIRST_VERTEX;
+        TempBufferIndicesStoredReflection = GLASS_REFLECTION_FIRST_INDEX;
+    }
+}
+
+// HasGlassBeenShatteredAtCoors only matches with this defined above it in the file.
+void CGlass::FindWindowSectorList(CPtrList &list, float *pClosestDist, CEntity **ppNearestGlassEnt, float CoorsX,
+                                  float CoorsY, float CoorsZ)
+{
+    CPtrNode *pNode;
+    float Distance;
+
+    for (pNode = list.GetHeadPtr(); pNode;)
+    {
+        CEntity *pEntity = (CEntity *)pNode->GetPtr();
+        pNode = pNode->GetNextPtr();
+
+        if (IsObjectGlass(pEntity) && pEntity->GetScanCode() != CWorld::GetCurrentScanCode())
+        {
+            pEntity->SetScanCode(CWorld::GetCurrentScanCode());
+
+            Distance = CMaths::Sqrt((CoorsX - pEntity->GetPosition().x) * (CoorsX - pEntity->GetPosition().x) +
+                                    (CoorsY - pEntity->GetPosition().y) * (CoorsY - pEntity->GetPosition().y) +
+                                    (CoorsZ - pEntity->GetPosition().z) * (CoorsZ - pEntity->GetPosition().z));
+
+            if (Distance < *pClosestDist)
+            {
+                *pClosestDist = Distance;
+                *ppNearestGlassEnt = pEntity;
+            }
+        }
+    }
+}
+
+void CFallingGlassPane::Render()
+{
+    CVector Coors1, Coors2, Coors3;
+    CVector Normal;
+    UInt8 Alpha;
+    float AlphaMult, Dist;
+
+    Dist = (TheCamera.GetPosition() - CVector(Matrix.tx, Matrix.ty, Matrix.tz)).Magnitude();
+
+    Normal = Matrix.GetForward();
+    Normal.Normalise();
+
+    Alpha = CGlass::CalcAlphaWithNormal(&Normal);
+
+    AlphaMult = MIN(500, MAX(0, (Int32)CTimer::GetTimeInMilliseconds() - (Int32)TimeOfActivation)) / 500.0f;
+
+    Alpha = AlphaMult * Alpha;
+
+    // a pane's triangle is drawn twice (6 indices) on 3 vertices: the buffers are flushed before the next one leaves no
+    // room for it and a spare
+    if (TempBufferIndicesStoredHiLight >= GLASS_SHATTERED_FIRST_INDEX - 7 ||
+        TempBufferVerticesStoredHiLight >= GLASS_SHATTERED_FIRST_VERTEX - 4)
+    {
+        CGlass::RenderHiLightPolys();
+    }
+
+    if (bWindScreen)
+    {
+        Alpha = MAX(64, Alpha);
+    }
+
+    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight], Alpha, Alpha, Alpha, Alpha);
+    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight + 1], Alpha, Alpha, Alpha, Alpha);
+    RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight + 2], Alpha, Alpha, Alpha, Alpha);
+    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight], 0.5f);
+    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight], 0.5f);
+    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight + 1], 0.5f);
+    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight + 1], 0.6f);
+    RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight + 2], 0.6f);
+    RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight + 2], 0.6f);
+
+    Coors1 = Matrix * CVector(CoorsWithTriangle[TriangleType * 6] - CentersWithTriangle[TriangleType * 2], 0.0f,
+                              CoorsWithTriangle[TriangleType * 6 + 1] - CentersWithTriangle[TriangleType * 2 + 1]);
+    Coors2 = Matrix * CVector(CoorsWithTriangle[TriangleType * 6 + 2] - CentersWithTriangle[TriangleType * 2], 0.0f,
+                              CoorsWithTriangle[TriangleType * 6 + 3] - CentersWithTriangle[TriangleType * 2 + 1]);
+    Coors3 = Matrix * CVector(CoorsWithTriangle[TriangleType * 6 + 4] - CentersWithTriangle[TriangleType * 2], 0.0f,
+                              CoorsWithTriangle[TriangleType * 6 + 5] - CentersWithTriangle[TriangleType * 2 + 1]);
+
+    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight], Coors1.x, Coors1.y, Coors1.z);
+    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight + 1], Coors2.x, Coors2.y, Coors2.z);
+    RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStoredHiLight + 2], Coors3.x, Coors3.y, Coors3.z);
+
+    TempBufferRenderIndexList[TempBufferIndicesStoredHiLight] = TempBufferVerticesStoredHiLight;
+    TempBufferRenderIndexList[TempBufferIndicesStoredHiLight + 1] = TempBufferVerticesStoredHiLight + 1;
+    TempBufferRenderIndexList[TempBufferIndicesStoredHiLight + 2] = TempBufferVerticesStoredHiLight + 2;
+    TempBufferRenderIndexList[TempBufferIndicesStoredHiLight + 3] = TempBufferVerticesStoredHiLight;
+    TempBufferRenderIndexList[TempBufferIndicesStoredHiLight + 4] = TempBufferVerticesStoredHiLight + 2;
+    TempBufferRenderIndexList[TempBufferIndicesStoredHiLight + 5] = TempBufferVerticesStoredHiLight + 1;
+
+    TempBufferIndicesStoredHiLight += 6;
+    TempBufferVerticesStoredHiLight += 3;
+
+    if (bShattered)
+    {
+        if (TempBufferIndicesStoredShattered >= GLASS_REFLECTION_FIRST_INDEX - 7 ||
+            TempBufferVerticesStoredShattered >= GLASS_REFLECTION_FIRST_VERTEX - 4)
+        {
+            CGlass::RenderShatteredPolys();
+        }
+
+        Alpha = 140;
+
+        if (Dist > 30.0f)
+        {
+            Alpha = (1.0f - (Dist - 30.0f) / 10.0f) * 140.0f;
+        }
+
+        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered], Alpha, Alpha, Alpha, Alpha);
+        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered + 1], Alpha, Alpha, Alpha, Alpha);
+        RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered + 2], Alpha, Alpha, Alpha, Alpha);
+        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered],
+                         CoorsWithTriangle[TriangleType * 6] * ScaleShatteredTexture * 4.0f);
+        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered],
+                         CoorsWithTriangle[TriangleType * 6 + 1] * ScaleShatteredTexture * 4.0f);
+        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered + 1],
+                         CoorsWithTriangle[TriangleType * 6 + 2] * ScaleShatteredTexture * 4.0f);
+        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered + 1],
+                         CoorsWithTriangle[TriangleType * 6 + 3] * ScaleShatteredTexture * 4.0f);
+        RwIm3DVertexSetU(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered + 2],
+                         CoorsWithTriangle[TriangleType * 6 + 4] * ScaleShatteredTexture * 4.0f);
+        RwIm3DVertexSetV(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered + 2],
+                         CoorsWithTriangle[TriangleType * 6 + 5] * ScaleShatteredTexture * 4.0f);
+
+        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered], Coors1.x, Coors1.y, Coors1.z);
+        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered + 1], Coors2.x, Coors2.y, Coors2.z);
+        RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[TempBufferVerticesStoredShattered + 2], Coors3.x, Coors3.y, Coors3.z);
+
+        TempBufferRenderIndexList[TempBufferIndicesStoredShattered] =
+            TempBufferVerticesStoredShattered - GLASS_SHATTERED_FIRST_VERTEX;
+        TempBufferRenderIndexList[TempBufferIndicesStoredShattered + 1] =
+            TempBufferVerticesStoredShattered - GLASS_SHATTERED_FIRST_VERTEX + 1;
+        TempBufferRenderIndexList[TempBufferIndicesStoredShattered + 2] =
+            TempBufferVerticesStoredShattered - GLASS_SHATTERED_FIRST_VERTEX + 2;
+        TempBufferRenderIndexList[TempBufferIndicesStoredShattered + 3] =
+            TempBufferVerticesStoredShattered - GLASS_SHATTERED_FIRST_VERTEX;
+        TempBufferRenderIndexList[TempBufferIndicesStoredShattered + 4] =
+            TempBufferVerticesStoredShattered - GLASS_SHATTERED_FIRST_VERTEX + 2;
+        TempBufferRenderIndexList[TempBufferIndicesStoredShattered + 5] =
+            TempBufferVerticesStoredShattered - GLASS_SHATTERED_FIRST_VERTEX + 1;
+
+        TempBufferIndicesStoredShattered += 6;
+        TempBufferVerticesStoredShattered += 3;
+    }
+}
+
 void CGlass::WindowRespondsToCollision(CEntity *pEntity, float ImpulsMagnitude, CVector OtherGuysSpeed,
                                        CVector CollisionCoors, bool bExplosion)
 {
@@ -618,6 +767,19 @@ void CGlass::WindowRespondsToCollision(CEntity *pEntity, float ImpulsMagnitude, 
     pObject->m_nObjectFlags.bGlassBrokenAltogether = true;
     pEntity->m_nFlags.bIsVisible = false;  // ahead of bUsesCollision on the PS2 (321474)
     pEntity->m_nFlags.bUsesCollision = false;
+}
+
+void CGlass::WindowRespondsToSoftCollision(CEntity *pEntity, float ImpulsMagnitude)
+{
+    if (pEntity->GetUsesCollision())
+    {
+        if (ImpulsMagnitude > GLASS_SHATTER_SOFT_IMPULSE && !((CObject *)pEntity)->m_nObjectFlags.bGlassShattered)
+        {
+            AudioEngine.ReportGlassCollisionEvent(AUDIO_EVENT_GLASS_HIT, pEntity->GetPosition());
+
+            ((CObject *)pEntity)->m_nObjectFlags.bGlassShattered = true;
+        }
+    }
 }
 
 void CGlass::WasGlassHitByBullet(CEntity *pEntity, CVector CoorsOfImpact)
@@ -818,164 +980,6 @@ bool CGlass::HasGlassBeenShatteredAtCoors(float CoorsX, float CoorsY, float Coor
     }
 
     return false;
-}
-
-// Invented names. The PS2 sets the states separately for each glass pass (0x0031FAA8 and 0x0031FAF8).
-void SetGlassHighlightRenderState()
-{
-    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDONE);
-    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
-    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(gpShadowExplosionTex));
-}
-
-void SetShatteredGlassRenderState()
-{
-    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, RwTextureGetRaster(gpCrackedGlassTex));
-    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
-}
-
-enum
-{
-    GLASS_RENDER_HIGHLIGHT = 1,
-    GLASS_RENDER_SHATTERED = 2,
-};
-
-extern void AddPS2SpriteTriangleWithVertexColors(const RwV3d *, const RwTexCoords *, const RwRGBA *, bool);
-
-void RenderGlassPane(CFallingGlassPane *pane, UInt8 pass)
-{
-    const float dist = (TheCamera.GetPosition() - CVector(pane->Matrix.tx, pane->Matrix.ty, pane->Matrix.tz)).Magnitude();
-
-    const CVector coors1 =
-        pane->Matrix * CVector(CoorsWithTriangle[pane->TriangleType * 6] - CentersWithTriangle[pane->TriangleType * 2], 0.0f,
-                               CoorsWithTriangle[pane->TriangleType * 6 + 1] - CentersWithTriangle[pane->TriangleType * 2 + 1]);
-    const CVector coors2 =
-        pane->Matrix * CVector(CoorsWithTriangle[pane->TriangleType * 6 + 2] - CentersWithTriangle[pane->TriangleType * 2], 0.0f,
-                               CoorsWithTriangle[pane->TriangleType * 6 + 3] - CentersWithTriangle[pane->TriangleType * 2 + 1]);
-    const CVector coors3 =
-        pane->Matrix * CVector(CoorsWithTriangle[pane->TriangleType * 6 + 4] - CentersWithTriangle[pane->TriangleType * 2], 0.0f,
-                               CoorsWithTriangle[pane->TriangleType * 6 + 5] - CentersWithTriangle[pane->TriangleType * 2 + 1]);
-
-    RwRGBA colors[3];
-    RwV3d positions[3];
-    RwTexCoords uv[3];
-
-    switch (pass)
-    {
-    case GLASS_RENDER_HIGHLIGHT:
-    {
-        CVector normal = pane->Matrix.GetForward();
-        normal.Normalise();
-        UInt8 alpha = CGlass::CalcAlphaWithNormal(&normal);
-        const float age = MIN(500, MAX(0, (Int32)CTimer::GetTimeInMilliseconds() - (Int32)pane->TimeOfActivation)) / 500.0f;
-        alpha = alpha * age;
-        if (pane->bWindScreen)
-            alpha = MAX(64, alpha);
-
-        colors[0].red = colors[1].red = colors[2].red = alpha;
-        colors[0].green = colors[1].green = colors[2].green = alpha;
-        colors[0].blue = colors[1].blue = colors[2].blue = alpha;
-        colors[0].alpha = colors[1].alpha = colors[2].alpha = alpha;
-
-        uv[0].u = 0.5f;
-        uv[0].v = 0.5f;
-        uv[1].u = 0.5f;
-        uv[1].v = 0.6f;
-        uv[2].u = 0.6f;
-        uv[2].v = 0.6f;
-        positions[0] = coors1;
-        positions[1] = coors2;
-        positions[2] = coors3;
-        AddPS2SpriteTriangleWithVertexColors(positions, uv, colors, true);
-
-        uv[0].u = 0.5f;
-        uv[0].v = 0.5f;
-        uv[1].u = 0.6f;
-        uv[1].v = 0.6f;
-        uv[2].u = 0.5f;
-        uv[2].v = 0.6f;
-        positions[0] = coors1;
-        positions[1] = coors3;
-        positions[2] = coors2;
-        AddPS2SpriteTriangleWithVertexColors(positions, uv, colors, true);
-        break;
-    }
-    case GLASS_RENDER_SHATTERED:
-        if (pane->bShattered)
-        {
-            UInt8 alpha = 140;
-            if (dist > 30.0f)
-                alpha = alpha * (1.0f - 4.0f * (dist - 30.0f) / 40.0f);
-
-            colors[0].red = colors[1].red = colors[2].red = alpha;
-            colors[0].green = colors[1].green = colors[2].green = alpha;
-            colors[0].blue = colors[1].blue = colors[2].blue = alpha;
-            colors[0].alpha = colors[1].alpha = colors[2].alpha = alpha;
-
-            RwTexCoords uv1, uv2, uv3;
-            uv1.u = pane->ScaleShatteredTexture * (4.0f * CoorsWithTriangle[pane->TriangleType * 6]);
-            uv1.v = pane->ScaleShatteredTexture * (4.0f * CoorsWithTriangle[pane->TriangleType * 6 + 1]);
-            uv2.u = pane->ScaleShatteredTexture * (4.0f * CoorsWithTriangle[pane->TriangleType * 6 + 2]);
-            uv2.v = pane->ScaleShatteredTexture * (4.0f * CoorsWithTriangle[pane->TriangleType * 6 + 3]);
-            uv3.u = pane->ScaleShatteredTexture * (4.0f * CoorsWithTriangle[pane->TriangleType * 6 + 4]);
-            uv3.v = pane->ScaleShatteredTexture * (4.0f * CoorsWithTriangle[pane->TriangleType * 6 + 5]);
-
-            uv[0] = uv1;
-            uv[1] = uv2;
-            uv[2] = uv3;
-            positions[0] = coors1;
-            positions[1] = coors2;
-            positions[2] = coors3;
-            AddPS2SpriteTriangleWithVertexColors(positions, uv, colors, true);
-
-            uv[0] = uv1;
-            uv[1] = uv3;
-            uv[2] = uv2;
-            positions[0] = coors1;
-            positions[1] = coors3;
-            positions[2] = coors2;
-            AddPS2SpriteTriangleWithVertexColors(positions, uv, colors, true);
-        }
-        break;
-    }
-}
-
-void CGlass::Render()
-{
-    InitPS2SpriteBuffer();
-
-    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERLINEAR);
-    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATEFOGCOLOR, (void *)RWRGBALONG(CTimeCycle::m_CurrentColours.m_nSkyBottomRed,
-                                                               CTimeCycle::m_CurrentColours.m_nSkyBottomGreen,
-                                                               CTimeCycle::m_CurrentColours.m_nSkyBottomBlue, 255));
-    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDONE);
-    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDONE);
-    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
-
-    SetGlassHighlightRenderState();
-    for (int32 i = 0; i < NUM_GLASS_PANES; ++i)
-    {
-        if (aGlassPanes[i].Active)
-            RenderGlassPane(&aGlassPanes[i], GLASS_RENDER_HIGHLIGHT);
-    }
-    FlushPS2SpriteBuffer();
-
-    SetShatteredGlassRenderState();
-    for (int32 i = 0; i < NUM_GLASS_PANES; ++i)
-    {
-        if (aGlassPanes[i].Active)
-            RenderGlassPane(&aGlassPanes[i], GLASS_RENDER_SHATTERED);
-    }
-    FlushPS2SpriteBuffer();
-
-    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
 }
 
 void CGlass::BreakGlassPhysically(CVector Coors, float Radius)

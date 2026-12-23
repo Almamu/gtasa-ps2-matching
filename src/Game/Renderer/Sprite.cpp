@@ -23,14 +23,14 @@
 // the screen moves u (the part cut off over the sprite's whole width, SizeX being half of it), the near fade's 255 (a
 // colour's full scale, its >> 8 the divide back), and RenderOneXLUSprite_Triangle's 3 vertices
 
-// Android's definitions, in the order the precompiled header lays out reversed as the original has them (c4b8d0-c6a160)
-bool32 CSprite::m_bFlushSpriteBufferSwitchZTest;
-static int32 nSpriteBufferIndex;
+// Android's definitions, in the original's .sbss and .bss order
 Int32 TempBufferIndicesStored;
 Int32 TempBufferVerticesStored;
-static RwIm2DVertex verts[SPRITE_NUM_VERTICES];
+static int32 nSpriteBufferIndex;
 float CSprite::m_f2DNearScreenZ;
+static RwIm2DVertex verts[SPRITE_NUM_VERTICES];
 float CSprite::m_f2DFarScreenZ;
+bool32 CSprite::m_bFlushSpriteBufferSwitchZTest;
 float CSprite::m_fRecipNearClipPlane;
 
 void CSprite::Initialise()

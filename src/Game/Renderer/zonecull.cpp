@@ -8,15 +8,14 @@
 // the original's file works out Camera.h and handlingMgr.h's constants at startup (855570-855610, PC #383)
 #include "../Vehicles/handlingMgr.h"
 
-// Android's definitions, with the two bools first: the precompiled header lays out the last defined first, and the
-// original has them after the counts (c87acc, c87acd)
-bool CCullZones::bMilitaryZonesDisabled;
+// Android's definitions, in the original's order
 bool CCullZones::bRenderCullzones;
 Int32 CCullZones::NumAttributeZones;
 Int32 CCullZones::NumMirrorAttributeZones;
 Int32 CCullZones::NumTunnelAttributeZones;
 Int32 CCullZones::CurrentFlags_Camera;
 Int32 CCullZones::CurrentFlags_Player;
+bool CCullZones::bMilitaryZonesDisabled;
 CAttributeZone CCullZones::aAttributeZones[NUM_ATTRIBUTE_ZONES];
 CAttributeZone CCullZones::aTunnelAttributeZones[NUM_TUNNEL_ATTRIBUTE_ZONES];
 CMirrorAttributeZone CCullZones::aMirrorAttributeZones[NUM_MIRROR_ATTRIBUTE_ZONES];
@@ -26,11 +25,6 @@ void CCullZones::Init()
     NumAttributeZones = 0;
 
     CurrentFlags_Camera = CurrentFlags_Player = 0;
-}
-
-CVector CZoneDef::FindCenter()
-{
-    return CVector(CornerX + Vec1X * 0.5f + Vec2X * 0.5f, CornerY + Vec1Y * 0.5f + Vec2Y * 0.5f, (MinZ + MaxZ) * 0.5f);
 }
 
 void CZoneDef::FindBoundingBox(CVector *pMin, CVector *pMax)
@@ -94,6 +88,11 @@ void CCullZones::Update()
     }
 }
 
+CVector CZoneDef::FindCenter()
+{
+    return CVector(CornerX + Vec1X * 0.5f + Vec2X * 0.5f, CornerY + Vec1Y * 0.5f + Vec2Y * 0.5f, (MinZ + MaxZ) * 0.5f);
+}
+
 Int32 CCullZones::FindAttributesForCoors(CVector TestCoors)
 {
     Int32 Zone;
@@ -153,6 +152,32 @@ CAttributeZone *CCullZones::FindZoneWithStairsAttributeForPlayer()
     }
 
     return NULL;
+}
+
+void CCullZones::AddCullZone(const CVector &posn, float ArgVec1X, float ArgVec1Y, float ArgMinZ, float ArgVec2X,
+                             float ArgVec2Y, float ArgMaxZ, UInt16 ArgFlags, Int16 ArgWantedLevelDrop)
+{
+    if ((ArgFlags & ATTRZONE_TUNNELTRANSITION) || (ArgFlags & ATTRZONE_TUNNEL))
+    {
+        AddTunnelAttributeZone(posn, ArgVec1X, ArgVec1Y, ArgMinZ, ArgVec2X, ArgVec2Y, ArgMaxZ, ArgFlags);
+
+        ArgFlags &= ~(ATTRZONE_TUNNEL | ATTRZONE_TUNNELTRANSITION);
+    }
+
+    if (ArgFlags)
+    {
+        aAttributeZones[NumAttributeZones].ZoneDef.CornerX = posn.x - ArgVec1X - ArgVec2X;
+        aAttributeZones[NumAttributeZones].ZoneDef.CornerY = posn.y - ArgVec1Y - ArgVec2Y;
+        aAttributeZones[NumAttributeZones].ZoneDef.Vec1X = 2.0f * ArgVec1X;
+        aAttributeZones[NumAttributeZones].ZoneDef.Vec1Y = 2.0f * ArgVec1Y;
+        aAttributeZones[NumAttributeZones].ZoneDef.MinZ = ArgMinZ;
+        aAttributeZones[NumAttributeZones].ZoneDef.Vec2X = 2.0f * ArgVec2X;
+        aAttributeZones[NumAttributeZones].ZoneDef.Vec2Y = 2.0f * ArgVec2Y;
+        aAttributeZones[NumAttributeZones].ZoneDef.MaxZ = ArgMaxZ;
+        aAttributeZones[NumAttributeZones].Flags = ArgFlags;
+
+        NumAttributeZones++;
+    }
 }
 
 // called, not inlined, by AddCullZone (307550)
@@ -295,30 +320,4 @@ bool IsPointWithinArbitraryArea(float TestPointX, float TestPointY, float Point1
         return false;
 
     return true;
-}
-
-void CCullZones::AddCullZone(const CVector &posn, float ArgVec1X, float ArgVec1Y, float ArgMinZ, float ArgVec2X,
-                             float ArgVec2Y, float ArgMaxZ, UInt16 ArgFlags, Int16 ArgWantedLevelDrop)
-{
-    if ((ArgFlags & ATTRZONE_TUNNELTRANSITION) || (ArgFlags & ATTRZONE_TUNNEL))
-    {
-        AddTunnelAttributeZone(posn, ArgVec1X, ArgVec1Y, ArgMinZ, ArgVec2X, ArgVec2Y, ArgMaxZ, ArgFlags);
-
-        ArgFlags &= ~(ATTRZONE_TUNNEL | ATTRZONE_TUNNELTRANSITION);
-    }
-
-    if (ArgFlags)
-    {
-        aAttributeZones[NumAttributeZones].ZoneDef.CornerX = posn.x - ArgVec1X - ArgVec2X;
-        aAttributeZones[NumAttributeZones].ZoneDef.CornerY = posn.y - ArgVec1Y - ArgVec2Y;
-        aAttributeZones[NumAttributeZones].ZoneDef.Vec1X = 2.0f * ArgVec1X;
-        aAttributeZones[NumAttributeZones].ZoneDef.Vec1Y = 2.0f * ArgVec1Y;
-        aAttributeZones[NumAttributeZones].ZoneDef.MinZ = ArgMinZ;
-        aAttributeZones[NumAttributeZones].ZoneDef.Vec2X = 2.0f * ArgVec2X;
-        aAttributeZones[NumAttributeZones].ZoneDef.Vec2Y = 2.0f * ArgVec2Y;
-        aAttributeZones[NumAttributeZones].ZoneDef.MaxZ = ArgMaxZ;
-        aAttributeZones[NumAttributeZones].Flags = ArgFlags;
-
-        NumAttributeZones++;
-    }
 }

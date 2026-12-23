@@ -24,7 +24,6 @@
 #include "../Vehicles/handlingMgr.h"
 #include "../Core/Renderer.h"
 
-
 // The file's own square macro, as Android's VisibilityPlugins.cpp has it (since its first draft), not a stand-in for
 // Maths.h's CMaths::Sqr, which libGTASA inlines in no VisibilityPlugins.cpp function. With CMaths::Sqr,
 // SetRenderWareCamera, RenderPedCB and VehicleVisibilityCB differ
@@ -64,8 +63,8 @@ RwInt32 CVisibilityPlugins::ms_clumpPluginOffset = -1;
 // (was the end of unk_c88050); defined ahead of what it follows, as the precompiled header lays out the last defined
 // first
 int32 visibilityPluginsUnreferencedWord;
-RwV3d *CVisibilityPlugins::ms_pCameraPosn;
 RwCamera *CVisibilityPlugins::ms_pCamera;
+RwV3d *CVisibilityPlugins::ms_pCameraPosn;
 // real name unknown: nothing in the original refers to c88048-c8804b, between ms_vehicleLod0RenderMultiPassDist and
 // ms_pCamera (was the end of unk_c88044)
 int32 visibilityPluginsUnreferencedWord2;
@@ -915,6 +914,8 @@ RwBool CVisibilityPlugins::FrustumSphereCB(RpClump *pClump)
     return (RwCameraFrustumTestSphere(ms_pCamera, &sphere) != rwSPHEREOUTSIDE);
 }
 
+// Out of the original's order: the PS2 has it ahead of FrustumSphereCB with FrustumSphereCB inlined, which Metrowerks
+// only does with FrustumSphereCB defined first
 RwBool CVisibilityPlugins::VehicleVisibilityCB(RpClump *pClump)
 {
     if (GetDistanceSquaredFromCamera(RpClumpGetFrame(pClump)) > ms_vehicleLod1Dist)

@@ -18,38 +18,6 @@ extern "C" PS2PipelineRegistry *PS2PipelineRegistryAdd(PS2PipelineRegistry *pReg
     PS2PipelineRegistration *pRegistration);
 extern "C" PS2PipelineRegistration *FindPS2PipelineRegistration(PS2PipelineRegistry *pRegistry, RwUInt32 pipelineId);
 
-extern "C" PS2PipelineRegistration *RegisterPS2Pipeline(PS2PipelineRegistration *pRegistration)
-{
-    PS2PipelineRegistry *pRegistry = &gPDSPipelineRegistry;
-    if (!pRegistry->entries)
-        pRegistry = PS2PipelineRegistryCreate(pRegistry, pRegistry->initialCapacity);
-
-    PS2PipelineRegistryAdd(pRegistry, pRegistration);
-    return pRegistration;
-}
-
-extern "C" RxPipeline *GetPS2Pipeline(RwUInt32 pipelineId)
-{
-    PS2PipelineRegistration *pRegistration = FindPS2PipelineRegistration(&gPDSPipelineRegistry, pipelineId);
-    return pRegistration ? pRegistration->pPipeline : NULL;
-}
-
-// The plugin assigns the registered material pipeline when streaming material rights (0x003C17F8).
-extern "C" RwBool PDSMaterialRightsCallBack(void *object, RwInt32 offset, RwInt32 size, RwUInt32 pipelineId)
-{
-    RpMaterial *pMaterial = static_cast<RpMaterial *>(object);
-    pMaterial->pipeline = GetPS2Pipeline(pipelineId);
-    return TRUE;
-}
-
-// Atomic stream rights use the pipeline ID as well (0x003C1808).
-extern "C" RwBool PDSAtomicRightsCallBack(void *object, RwInt32 offset, RwInt32 size, RwUInt32 pipelineId)
-{
-    RpAtomic *pAtomic = static_cast<RpAtomic *>(object);
-    pAtomic->pipeline = GetPS2Pipeline(pipelineId);
-    return TRUE;
-}
-
 struct PS2PDSPluginGlobals
 {
     RwInt32 pluginOffset;
@@ -64,66 +32,15 @@ PS2PDSPluginGlobals gPDSPluginGlobals = {0};
 extern "C" PS2PipelineRegistry *PS2PipelineRegistryBuildPipelines(PS2PipelineRegistry *pRegistry);
 extern "C" void PS2PipelineRegistryDestroy(PS2PipelineRegistry *pRegistry);
 
-// Construct the registered pipelines when the first engine instance opens (0x003C18C0).
-extern "C" void *PDSEngineOpen(void *instance, RwInt32 offset, RwInt32 size)
-{
-    if (!gPDSPluginGlobals.numInstances)
-        PS2PipelineRegistryBuildPipelines(&gPDSPluginGlobals.registry);
-    ++gPDSPluginGlobals.numInstances;
-    return instance;
-}
-
-// Tear down the registry after the last engine instance closes (0x003C1910).
-extern "C" void *PDSEngineClose(void *instance, RwInt32 offset, RwInt32 size)
-{
-    if (!--gPDSPluginGlobals.numInstances)
-        PS2PipelineRegistryDestroy(&gPDSPluginGlobals.registry);
-    return instance;
-}
-
 static const RwUInt32 PDS_DEFAULT_CAPACITY = 9;
 static const RwUInt32 rwMEMHINTDUR_GLOBAL = 0x40000;
 static const RwUInt32 rwMEMHINTFLAG_RESIZABLE = 0x1000000;
-
-extern "C" PS2PipelineRegistry *PS2PipelineRegistryCreate(PS2PipelineRegistry *pRegistry, RwUInt32 capacity)
-{
-    if (!capacity)
-        capacity = PDS_DEFAULT_CAPACITY;
-
-    pRegistry->entries = static_cast<PS2PipelineRegistration *>(RwMalloc(capacity * sizeof(PS2PipelineRegistration),
-        rwMEMHINTFLAG_RESIZABLE | rwMEMHINTDUR_GLOBAL | rwID_PDSPLUGIN));
-    pRegistry->count = 0;
-    pRegistry->capacity = capacity;
-    pRegistry->pipelinesBuilt = false;
-    return pRegistry;
-}
-
-extern "C" void PS2PipelineRegistryDestroy(PS2PipelineRegistry *pRegistry)
-{
-    for (RwUInt32 i = 0; i < pRegistry->count; ++i)
-    {
-        if (pRegistry->entries[i].pPipeline)
-            RxPipelineDestroy(pRegistry->entries[i].pPipeline);
-    }
-    RwFree(pRegistry->entries);
-    pRegistry->count = pRegistry->capacity = 0;
-    pRegistry->entries = NULL;
-    pRegistry->pipelinesBuilt = false;
-}
 
 extern "C" RwInt32 RpWorldSectorRegisterPlugin(RwInt32 size, RwUInt32 pluginId, RwPluginObjectConstructor constructor,
     RwPluginObjectDestructor destructor, RwPluginObjectCopy copy);
 extern "C" RwInt32 RpMaterialSetStreamRightsCallBack(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack rightsCB);
 extern "C" RwInt32 RpAtomicSetStreamRightsCallBack(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack rightsCB);
 extern "C" RwInt32 RpWorldSectorSetStreamRightsCallBack(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack rightsCB);
-
-// World sector stream rights resolve the pipeline from the stored ID (0x003C19B8).
-extern "C" RwBool PDSWorldSectorRightsCallBack(void *object, RwInt32 offset, RwInt32 size, RwUInt32 pipelineId)
-{
-    RpWorldSector *pSector = static_cast<RpWorldSector *>(object);
-    pSector->pipeline = GetPS2Pipeline(pipelineId);
-    return TRUE;
-}
 
 extern "C" RxPipeline *RpPDSSkyObjPipeCreate(PS2AtomicPipelineDefinition *pDefinition);
 
@@ -172,6 +89,83 @@ static inline void BuildPipeline(PS2PipelineRegistry *pRegistry, PS2PipelineRegi
         PDSERROR(1);
         break;
     }
+}
+
+extern "C" void *PDSEngineOpen(void *instance, RwInt32 offset, RwInt32 size);
+extern "C" void *PDSEngineClose(void *instance, RwInt32 offset, RwInt32 size);
+extern "C" RwBool PDSMaterialRightsCallBack(void *object, RwInt32 offset, RwInt32 size, RwUInt32 pipelineId);
+extern "C" RwBool PDSAtomicRightsCallBack(void *object, RwInt32 offset, RwInt32 size, RwUInt32 pipelineId);
+extern "C" RwBool PDSWorldSectorRightsCallBack(void *object, RwInt32 offset, RwInt32 size, RwUInt32 pipelineId);
+
+extern "C" RwBool RpPDSPluginAttach(RwInt32 initialCapacity)
+{
+    PS2PipelineRegistryCreate(&gPDSPipelineRegistry, initialCapacity);
+    gPDSPluginGlobals.registry.initialCapacity = initialCapacity;
+    gPDSPluginGlobals.pluginOffset = RwEngineRegisterPlugin(0, rwID_PDSPLUGIN, PDSEngineOpen, PDSEngineClose);
+    RpMaterialRegisterPlugin(0, rwID_PDSPLUGIN, NULL, NULL, NULL);
+    RpAtomicRegisterPlugin(0, rwID_PDSPLUGIN, NULL, NULL, NULL);
+    RpWorldSectorRegisterPlugin(0, rwID_PDSPLUGIN, NULL, NULL, NULL);
+    RpMaterialSetStreamRightsCallBack(rwID_PDSPLUGIN, PDSMaterialRightsCallBack);
+    RpAtomicSetStreamRightsCallBack(rwID_PDSPLUGIN, PDSAtomicRightsCallBack);
+    RpWorldSectorSetStreamRightsCallBack(rwID_PDSPLUGIN, PDSWorldSectorRightsCallBack);
+    return TRUE;
+}
+
+extern "C" PS2PipelineRegistration *RegisterPS2Pipeline(PS2PipelineRegistration *pRegistration)
+{
+    PS2PipelineRegistry *pRegistry = &gPDSPipelineRegistry;
+    if (!pRegistry->entries)
+        pRegistry = PS2PipelineRegistryCreate(pRegistry, pRegistry->initialCapacity);
+
+    PS2PipelineRegistryAdd(pRegistry, pRegistration);
+    return pRegistration;
+}
+
+extern "C" RxPipeline *GetPS2Pipeline(RwUInt32 pipelineId)
+{
+    PS2PipelineRegistration *pRegistration = FindPS2PipelineRegistration(&gPDSPipelineRegistry, pipelineId);
+    return pRegistration ? pRegistration->pPipeline : NULL;
+}
+
+// Construct the registered pipelines when the first engine instance opens (0x003C18C0).
+extern "C" void *PDSEngineOpen(void *instance, RwInt32 offset, RwInt32 size)
+{
+    if (!gPDSPluginGlobals.numInstances)
+        PS2PipelineRegistryBuildPipelines(&gPDSPluginGlobals.registry);
+    ++gPDSPluginGlobals.numInstances;
+    return instance;
+}
+
+// Tear down the registry after the last engine instance closes (0x003C1910).
+extern "C" void *PDSEngineClose(void *instance, RwInt32 offset, RwInt32 size)
+{
+    if (!--gPDSPluginGlobals.numInstances)
+        PS2PipelineRegistryDestroy(&gPDSPluginGlobals.registry);
+    return instance;
+}
+
+// The plugin assigns the registered material pipeline when streaming material rights (0x003C17F8).
+extern "C" RwBool PDSMaterialRightsCallBack(void *object, RwInt32 offset, RwInt32 size, RwUInt32 pipelineId)
+{
+    RpMaterial *pMaterial = static_cast<RpMaterial *>(object);
+    pMaterial->pipeline = GetPS2Pipeline(pipelineId);
+    return TRUE;
+}
+
+// Atomic stream rights use the pipeline ID as well (0x003C1808).
+extern "C" RwBool PDSAtomicRightsCallBack(void *object, RwInt32 offset, RwInt32 size, RwUInt32 pipelineId)
+{
+    RpAtomic *pAtomic = static_cast<RpAtomic *>(object);
+    pAtomic->pipeline = GetPS2Pipeline(pipelineId);
+    return TRUE;
+}
+
+// World sector stream rights resolve the pipeline from the stored ID (0x003C19B8).
+extern "C" RwBool PDSWorldSectorRightsCallBack(void *object, RwInt32 offset, RwInt32 size, RwUInt32 pipelineId)
+{
+    RpWorldSector *pSector = static_cast<RpWorldSector *>(object);
+    pSector->pipeline = GetPS2Pipeline(pipelineId);
+    return TRUE;
 }
 
 // Add a registration, building its pipeline at once when the registry's are built already (0x003C19E8).
@@ -270,18 +264,30 @@ extern "C" PS2PipelineRegistry *PS2PipelineRegistryBuildPipelines(PS2PipelineReg
     return pRegistry;
 }
 
-extern "C" RwBool RpPDSPluginAttach(RwInt32 initialCapacity)
+extern "C" PS2PipelineRegistry *PS2PipelineRegistryCreate(PS2PipelineRegistry *pRegistry, RwUInt32 capacity)
 {
-    PS2PipelineRegistryCreate(&gPDSPipelineRegistry, initialCapacity);
-    gPDSPluginGlobals.registry.initialCapacity = initialCapacity;
-    gPDSPluginGlobals.pluginOffset = RwEngineRegisterPlugin(0, rwID_PDSPLUGIN, PDSEngineOpen, PDSEngineClose);
-    RpMaterialRegisterPlugin(0, rwID_PDSPLUGIN, NULL, NULL, NULL);
-    RpAtomicRegisterPlugin(0, rwID_PDSPLUGIN, NULL, NULL, NULL);
-    RpWorldSectorRegisterPlugin(0, rwID_PDSPLUGIN, NULL, NULL, NULL);
-    RpMaterialSetStreamRightsCallBack(rwID_PDSPLUGIN, PDSMaterialRightsCallBack);
-    RpAtomicSetStreamRightsCallBack(rwID_PDSPLUGIN, PDSAtomicRightsCallBack);
-    RpWorldSectorSetStreamRightsCallBack(rwID_PDSPLUGIN, PDSWorldSectorRightsCallBack);
-    return TRUE;
+    if (!capacity)
+        capacity = PDS_DEFAULT_CAPACITY;
+
+    pRegistry->entries = static_cast<PS2PipelineRegistration *>(RwMalloc(capacity * sizeof(PS2PipelineRegistration),
+        rwMEMHINTFLAG_RESIZABLE | rwMEMHINTDUR_GLOBAL | rwID_PDSPLUGIN));
+    pRegistry->count = 0;
+    pRegistry->capacity = capacity;
+    pRegistry->pipelinesBuilt = false;
+    return pRegistry;
+}
+
+extern "C" void PS2PipelineRegistryDestroy(PS2PipelineRegistry *pRegistry)
+{
+    for (RwUInt32 i = 0; i < pRegistry->count; ++i)
+    {
+        if (pRegistry->entries[i].pPipeline)
+            RxPipelineDestroy(pRegistry->entries[i].pPipeline);
+    }
+    RwFree(pRegistry->entries);
+    pRegistry->count = pRegistry->capacity = 0;
+    pRegistry->entries = NULL;
+    pRegistry->pipelinesBuilt = false;
 }
 
 extern "C" PS2PipelineRegistration *FindPS2PipelineRegistration(PS2PipelineRegistry *pRegistry, RwUInt32 pipelineId)

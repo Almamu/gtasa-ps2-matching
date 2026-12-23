@@ -3,113 +3,15 @@
 #include "Game/Maths/Vector.h"
 #include "PS2SpriteBuffer.h"
 
-PS2TexturedTriangle *PS2SpriteBuffer::ReserveTexturedTriangles(RwInt32 requested)
-{
-    if (count + requested >= 256)
-        Flush();
-    return &texturedTriangles[count];
-}
-
-void PS2SpriteBuffer::SetMode(RwInt32 requestedMode)
-{
-    if (requestedMode != mode)
-    {
-        Flush();
-        mode = requestedMode;
-    }
-}
-
-void PS2SpriteBuffer::Commit(RwInt32 expectedMode, RwInt32 written)
-{
-    if (expectedMode == mode)
-    {
-        count += written;
-        if (count >= 256)
-            Flush();
-    }
-}
-
-PS2SpriteVertex *PS2SpriteBuffer::ReserveSprites(RwInt32 requested)
-{
-    if (count + requested >= 256)
-        Flush();
-    return &sprites[count];
-}
-
-PS2SpriteQuad *PS2SpriteBuffer::ReserveQuads(RwInt32 requested)
-{
-    if (count + requested >= 256)
-        Flush();
-    return &quads[count];
-}
-
-PS2SpriteCorners *PS2SpriteBuffer::ReserveCorners(RwInt32 requested)
-{
-    if (count + requested >= 256)
-        Flush();
-    return &corners[count];
-}
-
-VertexBuffer *TempVertexBuffer;
+RwReal gPS2SpriteFarScreenZ;
 PS2SpriteBuffer gPS2SpriteBuffer;
 RwImVertexIndex *TempBufferRenderIndexList = gPS2SpriteBuffer.immediateMode.indices;
 
 // The PS2 sprite buffer caches the near and far screen depths at 0x003C4EB0.
 RwReal gPS2SpriteNearScreenZ;
-RwReal gPS2SpriteFarScreenZ;
+VertexBuffer *TempVertexBuffer;
 extern "C" float sinf(float angle);
 extern "C" float cosf(float angle);
-
-
-void AddPS2SpriteTriangle(RwV3d *positions, RwTexCoords *uv, RwRGBA *colors, RwUInt8 alpha,
-                         RwUInt8 translucent)
-{
-    const RwInt32 mode = translucent ? 9 : 8;
-    gPS2SpriteBuffer.SetMode(mode);
-    PS2TexturedTriangle *triangle = gPS2SpriteBuffer.ReserveTexturedTriangles(1);
-    triangle->positions[0] = *positions++;
-    triangle->positions[1] = *positions++;
-    triangle->positions[2] = *positions;
-    triangle->uv[0][0] = uv->u * 4096.0f;
-    triangle->uv[0][1] = uv->v * 4096.0f;
-    ++uv;
-    triangle->uv[1][0] = uv->u * 4096.0f;
-    triangle->uv[1][1] = uv->v * 4096.0f;
-    ++uv;
-    triangle->uv[2][0] = uv->u * 4096.0f;
-    triangle->uv[2][1] = uv->v * 4096.0f;
-    triangle->colors[0] = *colors++;
-    triangle->colors[1] = *colors++;
-    triangle->colors[2] = *colors;
-    // The caller supplies one opacity for all three vertices.
-    triangle->colors[2].alpha = alpha;
-    triangle->colors[1].alpha = alpha;
-    triangle->colors[0].alpha = alpha;
-    gPS2SpriteBuffer.Commit(mode, 1);
-}
-
-void AddPS2SpriteTriangleWithVertexColors(const RwV3d *positions, const RwTexCoords *uv, const RwRGBA *colors,
-                                        bool translucent)
-{
-    const RwInt32 mode = translucent ? 9 : 8;
-    gPS2SpriteBuffer.SetMode(mode);
-    PS2TexturedTriangle *triangle = gPS2SpriteBuffer.ReserveTexturedTriangles(1);
-    triangle->positions[0] = *positions++;
-    triangle->positions[1] = *positions++;
-    triangle->positions[2] = *positions;
-    triangle->uv[0][0] = uv->u * 4096.0f;
-    triangle->uv[0][1] = uv->v * 4096.0f;
-    ++uv;
-    triangle->uv[1][0] = uv->u * 4096.0f;
-    triangle->uv[1][1] = uv->v * 4096.0f;
-    ++uv;
-    triangle->uv[2][0] = uv->u * 4096.0f;
-    triangle->uv[2][1] = uv->v * 4096.0f;
-    triangle->colors[0] = *colors++;
-    triangle->colors[1] = *colors++;
-    triangle->colors[2] = *colors;
-    gPS2SpriteBuffer.Commit(mode, 1);
-}
 
 RwBool PS2Sprite2dRender(PS2SpriteVertex *sprites, RwInt32 count, RwMatrix *matrix, RwBool alternate);
 RwBool PS2SpriteRender(PS2SpriteVertex *sprites, RwUInt32 count, RwMatrix *matrix);
@@ -118,60 +20,6 @@ RwBool PS2SpriteCornersRender(PS2SpriteCorners *corners, RwUInt32 count, RwMatri
 RwBool PS2SpriteQuadsAlternateRender(PS2SpriteCorners *corners, RwInt32 count, RwMatrix *matrix);
 RwBool PS2TexturedTrianglesRender(PS2TexturedTriangle *triangles, RwInt32 count, RwMatrix *matrix);
 RwBool PS2TexturedTrianglesAlternateRender(PS2TexturedTriangle *triangles, RwInt32 count, RwMatrix *matrix);
-
-RwInt32 PS2SpriteBuffer::Flush()
-{
-    const RwInt32 flushed = count;
-    if (flushed > 0)
-    {
-        switch (mode)
-        {
-        case 0:
-            PS2Sprite2dRender(sprites, flushed, NULL, TRUE);
-            break;
-        case 1:
-            PS2Sprite2dRender(sprites, flushed, NULL, FALSE);
-            break;
-        case 2:
-            PS2SpriteRender(sprites, flushed, NULL);
-            break;
-        case 3:
-            PS2SpriteQuadsRender(quads, flushed, NULL, FALSE);
-            break;
-        case 4:
-            PS2SpriteQuadsRender(quads, flushed, NULL, TRUE);
-            break;
-        case 5:
-            PS2SpriteCornersRender(corners, flushed, NULL, FALSE);
-            break;
-        case 6:
-            PS2SpriteQuadsAlternateRender(corners, flushed, NULL);
-            break;
-        case 7:
-            PS2SpriteCornersRender(corners, flushed, NULL, TRUE);
-            break;
-        case 8:
-            PS2TexturedTrianglesRender(texturedTriangles, flushed, NULL);
-            break;
-        case 9:
-            PS2TexturedTrianglesAlternateRender(texturedTriangles, flushed, NULL);
-            break;
-        }
-        count = 0;
-    }
-    return flushed;
-}
-
-void FlushPS2SpriteBuffer()
-{
-    gPS2SpriteBuffer.Flush();
-}
-
-void InitPS2SpriteBuffer()
-{
-    gPS2SpriteNearScreenZ = RwIm2DGetNearScreenZ();
-    gPS2SpriteFarScreenZ = RwIm2DGetFarScreenZ();
-}
 
 // These five submitter names are inferred from the data written to the sprite buffer.
 void AddPS2Sprite(const RwV3d &position, RwReal halfWidth, RwReal halfHeight, RwUInt8 red, RwUInt8 green,
@@ -333,5 +181,156 @@ void AddPS2SpriteCorners(const CVector &first, const CVector &second, const CVec
         pVertex->rectangle[3] = bottom;
         pVertex->colour = colour;
         gPS2SpriteBuffer.Commit(mode, 1);
+    }
+}
+
+void AddPS2SpriteTriangle(RwV3d *positions, RwTexCoords *uv, RwRGBA *colors, RwUInt8 alpha,
+                         RwUInt8 translucent)
+{
+    const RwInt32 mode = translucent ? 9 : 8;
+    gPS2SpriteBuffer.SetMode(mode);
+    PS2TexturedTriangle *triangle = gPS2SpriteBuffer.ReserveTexturedTriangles(1);
+    triangle->positions[0] = *positions++;
+    triangle->positions[1] = *positions++;
+    triangle->positions[2] = *positions;
+    triangle->uv[0][0] = uv->u * 4096.0f;
+    triangle->uv[0][1] = uv->v * 4096.0f;
+    ++uv;
+    triangle->uv[1][0] = uv->u * 4096.0f;
+    triangle->uv[1][1] = uv->v * 4096.0f;
+    ++uv;
+    triangle->uv[2][0] = uv->u * 4096.0f;
+    triangle->uv[2][1] = uv->v * 4096.0f;
+    triangle->colors[0] = *colors++;
+    triangle->colors[1] = *colors++;
+    triangle->colors[2] = *colors;
+    // The caller supplies one opacity for all three vertices.
+    triangle->colors[2].alpha = alpha;
+    triangle->colors[1].alpha = alpha;
+    triangle->colors[0].alpha = alpha;
+    gPS2SpriteBuffer.Commit(mode, 1);
+}
+
+void AddPS2SpriteTriangleWithVertexColors(const RwV3d *positions, const RwTexCoords *uv, const RwRGBA *colors,
+                                        bool translucent)
+{
+    const RwInt32 mode = translucent ? 9 : 8;
+    gPS2SpriteBuffer.SetMode(mode);
+    PS2TexturedTriangle *triangle = gPS2SpriteBuffer.ReserveTexturedTriangles(1);
+    triangle->positions[0] = *positions++;
+    triangle->positions[1] = *positions++;
+    triangle->positions[2] = *positions;
+    triangle->uv[0][0] = uv->u * 4096.0f;
+    triangle->uv[0][1] = uv->v * 4096.0f;
+    ++uv;
+    triangle->uv[1][0] = uv->u * 4096.0f;
+    triangle->uv[1][1] = uv->v * 4096.0f;
+    ++uv;
+    triangle->uv[2][0] = uv->u * 4096.0f;
+    triangle->uv[2][1] = uv->v * 4096.0f;
+    triangle->colors[0] = *colors++;
+    triangle->colors[1] = *colors++;
+    triangle->colors[2] = *colors;
+    gPS2SpriteBuffer.Commit(mode, 1);
+}
+
+void FlushPS2SpriteBuffer()
+{
+    gPS2SpriteBuffer.Flush();
+}
+
+void InitPS2SpriteBuffer()
+{
+    gPS2SpriteNearScreenZ = RwIm2DGetNearScreenZ();
+    gPS2SpriteFarScreenZ = RwIm2DGetFarScreenZ();
+}
+
+RwInt32 PS2SpriteBuffer::Flush()
+{
+    const RwInt32 flushed = count;
+    if (flushed > 0)
+    {
+        switch (mode)
+        {
+        case 0:
+            PS2Sprite2dRender(sprites, flushed, NULL, TRUE);
+            break;
+        case 1:
+            PS2Sprite2dRender(sprites, flushed, NULL, FALSE);
+            break;
+        case 2:
+            PS2SpriteRender(sprites, flushed, NULL);
+            break;
+        case 3:
+            PS2SpriteQuadsRender(quads, flushed, NULL, FALSE);
+            break;
+        case 4:
+            PS2SpriteQuadsRender(quads, flushed, NULL, TRUE);
+            break;
+        case 5:
+            PS2SpriteCornersRender(corners, flushed, NULL, FALSE);
+            break;
+        case 6:
+            PS2SpriteQuadsAlternateRender(corners, flushed, NULL);
+            break;
+        case 7:
+            PS2SpriteCornersRender(corners, flushed, NULL, TRUE);
+            break;
+        case 8:
+            PS2TexturedTrianglesRender(texturedTriangles, flushed, NULL);
+            break;
+        case 9:
+            PS2TexturedTrianglesAlternateRender(texturedTriangles, flushed, NULL);
+            break;
+        }
+        count = 0;
+    }
+    return flushed;
+}
+
+PS2SpriteVertex *PS2SpriteBuffer::ReserveSprites(RwInt32 requested)
+{
+    if (count + requested >= 256)
+        Flush();
+    return &sprites[count];
+}
+
+PS2SpriteQuad *PS2SpriteBuffer::ReserveQuads(RwInt32 requested)
+{
+    if (count + requested >= 256)
+        Flush();
+    return &quads[count];
+}
+
+PS2SpriteCorners *PS2SpriteBuffer::ReserveCorners(RwInt32 requested)
+{
+    if (count + requested >= 256)
+        Flush();
+    return &corners[count];
+}
+
+PS2TexturedTriangle *PS2SpriteBuffer::ReserveTexturedTriangles(RwInt32 requested)
+{
+    if (count + requested >= 256)
+        Flush();
+    return &texturedTriangles[count];
+}
+
+void PS2SpriteBuffer::SetMode(RwInt32 requestedMode)
+{
+    if (requestedMode != mode)
+    {
+        Flush();
+        mode = requestedMode;
+    }
+}
+
+void PS2SpriteBuffer::Commit(RwInt32 expectedMode, RwInt32 written)
+{
+    if (expectedMode == mode)
+    {
+        count += written;
+        if (count >= 256)
+            Flush();
     }
 }

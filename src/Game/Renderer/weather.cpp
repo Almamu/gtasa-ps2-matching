@@ -46,6 +46,7 @@ float Windyness[WEATHER_LAST] = {0.0f, 0.25f, 0.0f, 0.2f, 0.7f, 0.25f, 0.0f, 0.7
 // then the header constants and the constructed ones (m_WeatherAudioEntity, WindDir, TwisterPos). Rain and AddRain's
 // pPrevRain lead the zero-initialised run, where Android has Rain after InTunnelness and pPrevRain at AddRain
 CAEWeatherAudioEntity CWeather::m_WeatherAudioEntity;
+static bool32 pPrevRain = FALSE;
 Int16 CWeather::OldWeatherType;
 Int16 CWeather::NewWeatherType;
 Int16 CWeather::ForcedWeatherType;
@@ -57,11 +58,10 @@ float CWeather::CloudCoverage;
 float CWeather::Foggyness;
 float CWeather::Foggyness_SF;
 float CWeather::ExtraSunnyness;
-float CWeather::Rain = 0.0f;
-static bool32 pPrevRain = FALSE;
 float CWeather::UnderWaterness = 0.0f;
 float CWeather::WaterDepth = 0.0f;
 float CWeather::InTunnelness = 0.0f;
+float CWeather::Rain = 0.0f;
 float CWeather::Sandstorm;
 float CWeather::Wind;
 CVector CWeather::WindDir;
@@ -928,10 +928,6 @@ Int8 *CWeather::FindWeatherTypesList()
     }
 }
 
-void CWeather::AddStreamAfterRain()
-{
-}
-
 void CWeather::AddSandStormParticles()
 {
     FxPrtMult_c fxMults(0.67f, 0.65f, 0.55f, 0.25f, 1.0f, 0.0f, 0.2f);
@@ -957,7 +953,6 @@ void CWeather::AddSandStormParticles()
                                        FX_LIGHT_MULT_LIMIT, 0);
     }
 }
-
 
 void CWeather::AddRain()
 {
@@ -1220,6 +1215,10 @@ void CWeather::RenderRainStreaks()
 
     TempBufferIndicesStored = 0;
     TempBufferVerticesStored = 0;
+}
+
+void CWeather::AddStreamAfterRain()
+{
 }
 
 void CWeather::AddHeatHaze()

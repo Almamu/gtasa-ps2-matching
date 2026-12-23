@@ -22,10 +22,10 @@ struct rpAtomicBinary304
     RwInt32 unused;  // 0xc
 };
 
-// defined last to first of the original's .bss (c87ae8-c87b07), as the precompiled header lays out the last defined first
-static rpGeometryList gGeomList;
 static RwInt32 streamPosition;
 static rwFrameList gFrameList;
+// defined last to first of the original's .bss (c87ae8-c87b07), as the precompiled header lays out the last defined first
+static rpGeometryList gGeomList;
 static RpClumpChunkInfo gClumpInfo;
 static RwInt32 numberGeometrys = -1;
 
