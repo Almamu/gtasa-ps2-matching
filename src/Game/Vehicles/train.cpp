@@ -65,6 +65,9 @@
 
 // gbModelViewer
 #include "../FrontEnd/Frontend.h"
+// the PS2 compiled this file's own functions for size, the headers' inline functions for speed: the
+// CTaskSimpleCarDriveTimed copies the link keeps from here (0x2BC3F0-0x2BC590) match -O4,p, the file's code -O4
+#pragma optimize_for_size on
 
 CVector CTrain::aStationCoors[NUM_TRAIN_STATIONS] = {
     CVector(1741.0f, -1954.0f, 15.0f), CVector(1297.0f, -1898.0f, 3.0f), CVector(-1945.0f, 128.0f, 29.0f),
