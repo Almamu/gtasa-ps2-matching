@@ -78,6 +78,13 @@ CModelInfo::GetModelInfo after CBaseModelInfo::SetColModel (which inlines itself
 train.cpp and TaskGoTo.cpp keep only match the original with it. Levels 1 and 2 and `bottomup` change hundreds of
 functions; level 4 matches one function fewer than 8.
 
+Metrowerks' C++ runtime (0x556350-0x556784: arraycondes.cpp, StaticInitializers.cp, __ptmf.c, in that order) is
+compiled from CodeWarrior R3.04's sources (deps/codewarrior-ps2-r3.04/PS2_Support/Runtime/Sources), by b52 too, at
+the runtime project's settings: `-O4,p -inline auto,deferred` (RuntimePS2.mcp: auto-inline, deferred codegen, which
+writes each file's functions last first, as the game has them). R3.04's own MSLGCC_PS2.LIB was built by MW 2.4.1.01:
+its arraycondes.o and __ptmf.o have the game's bytes, but its __initialize_cpp_rts_overlay puts the loop's closing
+branch one word earlier than the game's, so the game's runtime was a 3.0 build of the same sources.
+
 ## RenderWare 3.6: ee-gcc 2.95.3, build 136 (`ee-gcc2.95.3-136`)
 
 RenderWare's code is mostly in `0x330000-0x3A0000` (plus plugins around `0x3C0000` and `0x4F8000`): the

@@ -267,7 +267,8 @@ def main() -> None:
     for p in changed:
         if p.startswith("config/units/"):
             t = p.split("/")[2]
-            src = "src/" + p.split("/", 3)[3][:-len(".yaml")]
+            rest = p.split("/", 3)[3][:-len(".yaml")]
+            src = rest if rest.startswith("deps/") else "src/" + rest
             if t in todo and (ROOT / src).exists() and not src.endswith(".dsm"):
                 todo[t].add(src)
         elif p.endswith(".cpp") and (ROOT / p).exists() and not p.endswith("_overlay.cpp"):

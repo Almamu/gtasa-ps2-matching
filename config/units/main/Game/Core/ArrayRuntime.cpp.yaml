@@ -1,6 +1,0 @@
-src: src/Game/Core/ArrayRuntime.cpp
-matched:
-- __construct_array
-- __construct_new_array
-- __destroy_arr
-- __destroy_new_array

@@ -259,8 +259,9 @@ UNIT_FIELDS = ("src", "compiler", "flags", "matched", "constants", "shared", "co
 
 
 def unit_path(target: str, src: str) -> Path:
-    """config/units/<target>/<the source's path under src/>.yaml"""
-    rel = Path(src).relative_to("src")
+    """config/units/<target>/<the source's path under src/>.yaml; a source outside src/ (Metrowerks' runtime, compiled
+    from deps/codewarrior-ps2-r3.04's sources) by its whole path"""
+    rel = Path(src).relative_to("src") if Path(src).is_relative_to("src") else Path(src)
     return UNITS_DIR / target / (str(rel) + ".yaml")
 
 
@@ -384,7 +385,7 @@ def mwcc_command(src: str, flags: list[str]) -> tuple[list[str], dict[str, str]]
     """the Metrowerks compiler's command line for a source with a unit's flags, up to the output and source
     arguments (`-o OBJ SRC` follow), and its environment: mwccps2.exe under wibo, its paths relative to the
     repository (to run from there; tools/mwsim runs it under gdb)"""
-    lang = ["-lang", "c++"] if src.endswith(".cpp") else []
+    lang = ["-lang", "c++"] if src.endswith((".cpp", ".cp")) else []
     return ["wibo", MWCC, "-c", *MWCC_INLINE, *flags, *lang, *MWCC_FLAGS], {**os.environ, "MWCIncludes": "."}
 
 

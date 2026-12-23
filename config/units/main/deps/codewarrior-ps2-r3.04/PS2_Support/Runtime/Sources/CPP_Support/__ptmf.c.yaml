@@ -1,0 +1,5 @@
+src: deps/codewarrior-ps2-r3.04/PS2_Support/Runtime/Sources/CPP_Support/__ptmf.c
+flags: -O4,p -inline auto,deferred -I- -Ideps/codewarrior-ps2-r3.04/PS2_Support/Runtime/Sources/Headers -Ideps/codewarrior-ps2-r3.04/PS2_Support/Msl/MSL_C/MSL_MIPS/Include
+  -Ideps/codewarrior-ps2-r3.04/PS2_Support/Msl/MSL_C/MSL_Common/Include
+matched:
+- __ptmf_scall
