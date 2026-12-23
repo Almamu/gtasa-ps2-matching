@@ -150,10 +150,6 @@ PS2MaterialCluster gBuildingDNEnvMapPositionCluster;
 PS2MaterialCluster gBuildingDNEnvMapTexCoordCluster;
 PS2MaterialCluster gBuildingDNEnvMapColourCluster;
 PS2MaterialCluster gBuildingDNEnvMapNormalCluster;
-PS2MaterialCluster gBuildingEnvMapPositionCluster;
-PS2MaterialCluster gBuildingEnvMapTexCoordCluster;
-PS2MaterialCluster gBuildingEnvMapColourCluster;
-PS2MaterialCluster gBuildingEnvMapNormalCluster;
 
 struct BuildingMatFXEnvMapData
 {
@@ -634,6 +630,11 @@ RpMaterial *BuildingDNEnvMapMaterialSetPipeline(RpMaterial *pMaterial)
 // the other pair: after GetBuildingDNEnvMapViewMatrix's cached view, as the original's .sbss has them (66c91c)
 RxPipeline *gBuildingEnvMapMatPipeline;
 RxPipeline *gBuildingEnvMapObjPipeline;
+// and its clusters, after GetBuildingDNEnvMapViewMatrix's cached matrix in the original's .bss
+PS2MaterialCluster gBuildingEnvMapPositionCluster;
+PS2MaterialCluster gBuildingEnvMapTexCoordCluster;
+PS2MaterialCluster gBuildingEnvMapColourCluster;
+PS2MaterialCluster gBuildingEnvMapNormalCluster;
 
 // The environment-map material pipeline's VU programs (the one that isn't day/night's, 0x53F2008D), one a sky
 // transform (0x006293E0, the program table its VU code block at 0x0066A608 gives with 32 slots):

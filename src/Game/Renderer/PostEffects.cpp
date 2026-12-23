@@ -206,7 +206,8 @@ struct GallerySpritePacket
     RwUInt128 ditherDisable;
 };
 extern "C" GallerySpritePacket gGallerySpritePacket;
-GallerySpritePacket gGallerySpritePacket;
+// a DMA packet, 64-byte aligned as the original's .bss has it (0x0086A240)
+GallerySpritePacket gGallerySpritePacket __attribute__((aligned(64)));
 
 // the filters' screen quad: two triangles. Real names unknown: Android has the literals
 #define PE_QUAD_NUM_VERTICES 4  // real name unknown

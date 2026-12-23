@@ -28,7 +28,6 @@
 // GetStatFromChangingStatIndex's table, `strncmp`'s 7 letters of "section", LoadShop's 32-character section name, the
 // clothes' respect and sex appeal changed in tens, and Las Vegas's prices 20% up (gPriceMultipliers by level)
 
-static CPedClothesDesc gStoredClothesState;
 int32 CShopping::ms_priceSectionLoaded;
 CShopping::ItemPrice CShopping::ms_prices[SHOPPING_MAX_PRICES];
 int32 CShopping::ms_shopType;
@@ -42,6 +41,8 @@ CShopping::StatModifier CShopping::ms_statModifiers[SHOPPING_MAX_BUYABLE_ITEMS];
 bool CShopping::ms_bHasBought[SHOPPING_MAX_BUYABLE_ITEMS];
 char CShopping::ms_shopLoaded[SHOPPING_SHOP_NAME_SIZE];
 uint32 CShopping::ms_shopContents[SHOPPING_MAX_ITEMS_IN_SHOP];
+// after CShopping's tables, as the original's .bss has it
+static CPedClothesDesc gStoredClothesState;
 static bool gClothesHaveBeenStored;
 static CMultiBuilding *gpCurrentProperty;
 static int16 gStoredVehicleMods[NUM_VEHICLE_UPGRADES];
