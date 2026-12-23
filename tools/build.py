@@ -47,7 +47,11 @@ EE_GCC_FLAGS = ["-ffunction-sections", "-fdata-sections", "-Iinclude", "-Isrc",
 # Metrowerks' Standard Library as CodeWarrior for PS2 R3.04 ships it (MSL C++ 0x8100, the game's std::vector), over
 # the SDK's C library: MSL C's PS2 <cstddef> and the like are its newlib headers'
 MSL = "deps/codewarrior-ps2-r3.04/PS2_Support/Msl"
-MWCC_FLAGS = ["-nostdinc", "-gccinc", "-wchar_t", "on", "-str", "noreuse", "-Iinclude",
+# -inline level=8: the IDE's "Inline Depth" 8 (not "Smart"), as the game's project had it: the code is the same, but
+# Metrowerks then also writes out copies of the inline functions it inlined at the depth limit (BaseModelInfo.cpp's
+# CModelInfo::GetModelInfo after SetColModel, which inlines itself once; train.cpp's and TaskGoTo's
+# CTaskComplexSeekEntity<>::ControlSubTask copies are only the original's with it)
+MWCC_FLAGS = ["-inline", "level=8", "-nostdinc", "-gccinc", "-wchar_t", "on", "-str", "noreuse", "-Iinclude",
               f"-I{MSL}/MSL_C++/MSL_MIPS/Include", f"-I{MSL}/MSL_C++/MSL_Common/Include",
               f"-I{MSL}/MSL_C/MSL_MIPS/Include/PS2/cname", "-Ideps/sdk-3.0.3/rtlibs/ee/gcc/ee/include",
               "-Ideps/sdk-3.0.3/rtlibs/ee/gcc/lib/gcc-lib/ee/3.2-ee-040921/include", "-Isrc",

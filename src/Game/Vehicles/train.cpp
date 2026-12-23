@@ -375,6 +375,11 @@ void CTrain::InitTrains()
     }
 }
 
+// before ProcessControl, as the original has it (0x2b51e0)
+void CTrain::UpdateTrains()
+{
+}
+
 // (solo38, 2026-11-14) Matches in the DWARF's form, with CMaths::Min/Max the original's if/else (Maths.h): DerailSpeed
 // and BendyLimit are statics declared in the function where the DWARF has them (lines 1052 and 1072, no location), the
 // bend test is the DWARF's inlined DotProduct, and the three reference locals FAKEMATCH PC #2323 had are gone. Under
@@ -941,10 +946,6 @@ void CTrain::Shutdown()
 
 // after Shutdown: Metrowerks compiles ProcessControl when the next function starts
 #pragma pop
-
-void CTrain::UpdateTrains()
-{
-}
 
 void ProcessTrainAnnouncements()
 {

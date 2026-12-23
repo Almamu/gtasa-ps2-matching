@@ -324,6 +324,30 @@ def first_addresses(syms: list[tuple], addrs: dict[str, int]) -> dict[str, int]:
     return {s: sorted(v)[len(v) // 2] if s == ".text" else min(v) for s, v in found.items()}
 
 
+def place_by_copies(units: list, items: dict, syms: dict, addrs: dict) -> None:
+    """A file with no function the original has, whose unit places inline copies (DummyPed.cpp: the original strips
+    the rest, the copies the link kept from it stay), goes where those copies were, unless that's between two of
+    another file's functions (a copy its unit lists that is another file's: the link keeps the first)."""
+    owner = {}
+    for t, u in units:
+        if t == "main":
+            owner.update({addrs["main"][mwobj.linker_name(n)]: u["src"] for n, bind, typ, sec, value, size in syms[u["src"]]
+                          if bind != 13 and base_section(sec) == ".text" and mwobj.linker_name(n) in addrs["main"]})
+    starts = sorted(owner)
+    for t, u in units:
+        if t != "main" or ".text" in items[u["src"]]:
+            continue
+        kept = set(u.get("matched") or [])
+        a = sorted(addrs["main"][mwobj.linker_name(n)] for n, bind, typ, sec, value, size in syms[u["src"]]
+                   if bind == 13 and base_section(sec) == ".text" and mwobj.linker_name(n) in kept)
+        if not a:
+            continue
+        i = bisect.bisect_left(starts, a[len(a) // 2])
+        if 0 < i < len(starts) and owner[starts[i - 1]] == owner[starts[i]]:
+            continue
+        items[u["src"]][".text"] = a[len(a) // 2]
+
+
 def link_order(items: dict[str, dict[str, int]], anon: dict[str, int] | None = None) -> list[str]:
     """the files by where their code was; files without code after the last one whose data is before theirs in any of
     their sections (a file's first section alone can miss a neighbour with nothing named there), else (no other file
@@ -730,6 +754,7 @@ def main() -> None:
         group[u["src"]] = t
         if (a := anonymous_data(u, t)) is not None:
             anon[u["src"]] = a
+    place_by_copies(units, items, syms, addrs)
     covered = []
     for t, obj, sections in libraries():
         ss, un = read_syms(obj)
