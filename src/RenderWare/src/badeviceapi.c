@@ -166,8 +166,8 @@ static RwBool CorePluginAttach(void)
 }
 
 /* inlined into RwEngineOpen: the PS2's globals are static (ourGlobals), so unlike the PC's it allocates no
-   RwEngineInstance. Its requests are calls (0x33e8b4), not _rwDeviceSystemRequest's inline copy: both come before
-   that function's definition below */
+   RwEngineInstance. Its requests are calls (0x33e8b4), not _rwDeviceSystemRequest's inline copy: it comes before
+   that function's definition below (RwEngineOpen, which comes after, takes its saved body as it is) */
 static inline RwBool EngineOpen(RwDevice *device, RwEngineOpenParams *initParams)
 {
     /* TODO(#1427): RwEngineOpen's frame (0x33e848) has one more RwError slot than its two error sites, below theirs
@@ -198,41 +198,6 @@ static inline RwBool EngineOpen(RwDevice *device, RwEngineOpenParams *initParams
     }
 
     return FALSE;
-}
-
-RwBool RwEngineOpen(RwEngineOpenParams *initParams)
-{
-    RwBool result = FALSE;
-
-    result = (RWSRCGLOBAL(engineStatus) == rwENGINESTATUSINITED);
-    if (result)
-    {
-        result = (initParams != NULL);
-        if (result)
-        {
-            RwDevice *const device = _rwDeviceGetHandle();
-
-            result = (NULL != device);
-            if (result)
-            {
-                result = EngineOpen(device, initParams);
-                if (result)
-                {
-                    RWSRCGLOBAL(engineStatus) = rwENGINESTATUSOPENED;
-                }
-            }
-        }
-        else
-        {
-            SetEngineError((E_RW_NULLP));
-        }
-    }
-    else
-    {
-        SetEngineError((E_RW_BADENGINESTATE));
-    }
-
-    return result;
 }
 
 inline RwBool _rwDeviceSystemRequest(RwDevice *device, RwInt32 requestID, void *pOut, void *pInOut, RwInt32 numIn)
@@ -345,6 +310,21 @@ RwInt32 RwEngineGetCurrentVideoMode(void)
     return -1;
 }
 
+/* the setters name the device, as RwEngineStop and RwEngineStart do: that's what puts RwEngineSetVideoMode and
+   RwEngineSetFocus over ee-gcc's inlining limit, written where they're defined, as the original has them, while
+   RwEngineSetSubSystem stays just under it and is held back */
+RwBool RwEngineSetVideoMode(RwInt32 modeIndex)
+{
+    RwDevice *const device = &RWSRCGLOBAL(dOpenDevice);
+
+    if (!_rwDeviceSystemRequest(device, rwDEVICESYSTEMUSEMODE, NULL, NULL, modeIndex))
+    {
+        return FALSE;
+    }
+
+    return TRUE;
+}
+
 RwInt32 RwEngineGetTextureMemorySize(void)
 {
     RwInt32 texMem;
@@ -369,19 +349,11 @@ RwInt32 RwEngineGetMaxTextureSize(void)
     return -1;
 }
 
-RwBool RwEngineSetVideoMode(RwInt32 modeIndex)
-{
-    if (!_rwDeviceSystemRequest(&RWSRCGLOBAL(dOpenDevice), rwDEVICESYSTEMUSEMODE, NULL, NULL, modeIndex))
-    {
-        return FALSE;
-    }
-
-    return TRUE;
-}
-
 RwBool RwEngineSetSubSystem(RwInt32 subSystemIndex)
 {
-    if (!_rwDeviceSystemRequest(&RWSRCGLOBAL(dOpenDevice), rwDEVICESYSTEMSETSUBSYSTEM, NULL, NULL, subSystemIndex))
+    RwDevice *const device = &RWSRCGLOBAL(dOpenDevice);
+
+    if (!_rwDeviceSystemRequest(device, rwDEVICESYSTEMSETSUBSYSTEM, NULL, NULL, subSystemIndex))
     {
         return FALSE;
     }
@@ -391,7 +363,9 @@ RwBool RwEngineSetSubSystem(RwInt32 subSystemIndex)
 
 RwBool RwEngineSetFocus(RwBool enable)
 {
-    if (!_rwDeviceSystemRequest(&RWSRCGLOBAL(dOpenDevice), rwDEVICESYSTEMFOCUS, NULL, NULL, enable))
+    RwDevice *const device = &RWSRCGLOBAL(dOpenDevice);
+
+    if (!_rwDeviceSystemRequest(device, rwDEVICESYSTEMFOCUS, NULL, NULL, enable))
     {
         return FALSE;
     }
@@ -430,6 +404,47 @@ RwMetrics *RwEngineGetMetrics(void)
     return RWSRCGLOBAL(metrics);
 }
 
+RwBool RwEngineStop(void)
+{
+    RwBool result;
+    RwDevice *const device = &RWSRCGLOBAL(dOpenDevice);
+
+    _rwDeviceSystemRequest(device, rwDEVICESYSTEMINITIATESTOP, NULL, NULL, 0);
+
+    _rwPluginRegistryDeInitObject(&engineTKList, RwEngineInstance);
+
+    result = _rwDeviceSystemRequest(device, rwDEVICESYSTEMSTOP, NULL, NULL, 0);
+    if (result)
+    {
+        RWSRCGLOBAL(engineStatus) = rwENGINESTATUSOPENED;
+    }
+
+    return result;
+}
+
+RwBool RwEngineStart(void)
+{
+    RwDevice *const device = &RWSRCGLOBAL(dOpenDevice);
+
+    if (_rwDeviceSystemRequest(device, rwDEVICESYSTEMSTART, NULL, NULL, 0))
+    {
+        if (_rwPluginRegistryInitObject(&engineTKList, RwEngineInstance))
+        {
+            RwImageSetGamma(RWSRCGLOBAL(dOpenDevice).gammaCorrection);
+
+            _rwDeviceSystemRequest(device, rwDEVICESYSTEMFINALIZESTART, NULL, NULL, 0);
+
+            RWSRCGLOBAL(engineStatus) = rwENGINESTATUSSTARTED;
+
+            return TRUE;
+        }
+
+        _rwDeviceSystemRequest(device, rwDEVICESYSTEMSTOP, NULL, NULL, 0);
+    }
+
+    return FALSE;
+}
+
 RwBool RwEngineClose(void)
 {
     RwBool result = FALSE;
@@ -440,6 +455,41 @@ RwBool RwEngineClose(void)
     {
         engineInstancesOpened--;
         RWSRCGLOBAL(engineStatus) = rwENGINESTATUSINITED;
+    }
+
+    return result;
+}
+
+RwBool RwEngineOpen(RwEngineOpenParams *initParams)
+{
+    RwBool result = FALSE;
+
+    result = (RWSRCGLOBAL(engineStatus) == rwENGINESTATUSINITED);
+    if (result)
+    {
+        result = (initParams != NULL);
+        if (result)
+        {
+            RwDevice *const device = _rwDeviceGetHandle();
+
+            result = (NULL != device);
+            if (result)
+            {
+                result = EngineOpen(device, initParams);
+                if (result)
+                {
+                    RWSRCGLOBAL(engineStatus) = rwENGINESTATUSOPENED;
+                }
+            }
+        }
+        else
+        {
+            SetEngineError((E_RW_NULLP));
+        }
+    }
+    else
+    {
+        SetEngineError((E_RW_BADENGINESTATE));
     }
 
     return result;
@@ -533,45 +583,4 @@ RwBool RwEngineInit(const RwMemoryFunctions *memFuncs, RwUInt32 initFlags, RwUIn
     }
 
     return result;
-}
-
-RwBool RwEngineStop(void)
-{
-    RwBool result;
-    RwDevice *const device = &RWSRCGLOBAL(dOpenDevice);
-
-    _rwDeviceSystemRequest(device, rwDEVICESYSTEMINITIATESTOP, NULL, NULL, 0);
-
-    _rwPluginRegistryDeInitObject(&engineTKList, RwEngineInstance);
-
-    result = _rwDeviceSystemRequest(device, rwDEVICESYSTEMSTOP, NULL, NULL, 0);
-    if (result)
-    {
-        RWSRCGLOBAL(engineStatus) = rwENGINESTATUSOPENED;
-    }
-
-    return result;
-}
-
-RwBool RwEngineStart(void)
-{
-    RwDevice *const device = &RWSRCGLOBAL(dOpenDevice);
-
-    if (_rwDeviceSystemRequest(device, rwDEVICESYSTEMSTART, NULL, NULL, 0))
-    {
-        if (_rwPluginRegistryInitObject(&engineTKList, RwEngineInstance))
-        {
-            RwImageSetGamma(RWSRCGLOBAL(dOpenDevice).gammaCorrection);
-
-            _rwDeviceSystemRequest(device, rwDEVICESYSTEMFINALIZESTART, NULL, NULL, 0);
-
-            RWSRCGLOBAL(engineStatus) = rwENGINESTATUSSTARTED;
-
-            return TRUE;
-        }
-
-        _rwDeviceSystemRequest(device, rwDEVICESYSTEMSTOP, NULL, NULL, 0);
-    }
-
-    return FALSE;
 }

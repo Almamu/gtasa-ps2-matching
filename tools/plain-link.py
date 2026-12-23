@@ -21,7 +21,12 @@ LITERAL, which it builds itself: its entries, duplicates and sharing come out of
 - Dead stripping is on, as in the original (the original has no unreferenced Metrowerks function; the folded
   names, config/symbol_aliases*.auto.txt, are the identical copies it stripped). The original's bytes carry no
   relocations, so what they refer to is made a root (FORCE_ACTIVE, or a .word in a section of its own for names
-  the LCF parser can't take), with main and each overlay's entry.
+  the LCF parser can't take), with main and each overlay's entry. An EE GCC object is stripped by section, not by
+  function (the manual says mwld never strips a non-CodeWarrior object; this mwldps2 drops its sections nothing
+  refers to, and keeps the rest whole): ee-gcc writes one .text per file, so an unreferenced function the original
+  has (GetRasterTex1) is kept as part of its file's .text, and a function the link drops from a GCC unit is in a
+  section the original's file didn't have (a file of its own, an asm `.text.<name>`), which is the source's to fix,
+  not a root's.
 - A source both main and an overlay build from (a unit in each) is linked once, where most of its code is: the
   original had a file for each.
 """
