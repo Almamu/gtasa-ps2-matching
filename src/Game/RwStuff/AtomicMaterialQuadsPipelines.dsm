@@ -1,0 +1,1496 @@
+; The quad and textured-triangle programs of the atomic material pipelines, a file of their own: the game's .vudata
+; has them after the plants' (0x005D31E0), apart from the sprite programs and the clipping ones. What follows is
+; AtomicMaterialPipelines.dsm's introduction, which covers all three files.
+;
+; VU1 code of the sprite and textured-triangle material pipelines that AtomicMaterialPipelines_overlay.cpp creates
+; (CreateSprite2dMaterialPipeline and on); their bridges are SpritePipelinePS2.cpp's. They draw camera-facing sprites,
+; quads given by a corner and two axes, and loose textured triangles, from the instance data the sprite render functions
+; make.
+;
+; Hand-maintained: first disassembled from the game's bytes by tools/vu-disasm.py (don't rerun it over this file),
+; then named and commented; `python3 tools/vu-disasm.py --verify` checks that each chain still assembles to the
+; game's bytes. tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA packet whose VIF codes upload
+; the code that follows (DMA/MPG, .EndMPG, .EndDmaData). Names (symbols, labels, register roles) are ours.
+;
+; What the programs share:
+;   - The input: the PS2All material pipeline's clusters, one qword each, interleaved per primitive in the order of
+;     their cluster slots (RxPipelineNodePS2AllMatGenerateCluster), the stride the pipeline's RxPipelineNodePS2AllMatSetTriangleVUBufferSizes call gives; a batch is ITOP
+;     primitives. The pipeline's VIF offset (RxPipelineNodePS2AllMatSetVIFOffset) is where the second input buffer starts: the programs keep
+;     both buffers' addresses (TOPS and the other) and swap them after each batch instead of reading XTOP again.
+;   - The transform: RenderWare's object-to-camera matrix (VU1_MATRIX, w = z) folded with the raster's size into an
+;     object-to-screen matrix (vf01-vf04): each row's x, y less half its w, times the width and height, the last
+;     row's z times the z scale. x/w and y/w then land on the raster; vf30 adds the screen offset and the z shift.
+;   - Clipping: vf24 and vf26 hold the clip frame's scales (1/half width, 1/half height) and the projection's z
+;     terms, which take the transformed point to RenderWare's clip space for CLIPW. Without a clipper a primitive
+;     that crosses the frame gets ADC set in the w the code writes into its XYZF2s (FCAND of the last flags plus
+;     0x7FFF: 0x8000, else F = 255), so the GS doesn't draw it.
+;   - The output: two output buffers after the input ones, alternated per batch: a GIF tag (SPRITE_GIF_TAG's PRIM and
+;     registers, NLOOP the primitive count, EOP), the primitives, then XGKICK.
+;   - The clipping programs (vu_005EB040, vu_005EBEF0, vu_005ECF20, vu_005EDDD0) first write the batch's triangles
+;     to a list after the output buffers (7 qwords a triangle: ST, the colour and xyz of the first vertex, ST and xyz
+;     of the other two; 9, ST RGBA xyz a vertex, when each vertex has its colour), then clip each triangle against
+;     the six planes of the clip frame (near, far, -y, +y, -x, +x) into a polygon and emit it as a fan of triangles
+;     (ST RGBAQ XYZF2 a vertex) into the output buffer (OUT_BUFFERS), which is projected and kicked whenever it
+;     fills up.
+
+	.data
+
+	; VU1 memory RenderWare's driver fills before a batch (names are ours): the camera block (skyinst.c's
+	; openVU1LightingBatch, from skyVU1CameraSetup's values) and the material's (ps2allbridge.h's RpMeshPS2All*Upload macros)
+	.equ VU1_MATRIX,        1008	; 1008-1011: object to camera (the LTM times the view matrix), a row each, w = z
+	.equ VU1_FOG,           1014	; x, y: the guard band's ratios; z: -255 / (fog end - fog start); w: fog end
+	.equ VU1_SCREEN_SCALE,  1015	; x, y: the raster's width and height; z: the camera's z scale
+	.equ VU1_SCREEN_SHIFT,  1016	; z: the camera's z shift
+	.equ VU1_SCREEN_OFFSET, 1017	; x, y: the raster's centre on the GS's 4096x4096 drawing plane
+	.equ VU1_COLOUR_SCALE,  1019	; rgba: the material's colour times the colour scale
+	.equ VU1_CLIP_X,        1021	; x: the clip frame's half width (2048 - width/2, or width/2 + 5), y: 1/x,
+					;    z: the projection's z term (-2fn/(f-n), parallel -(f+n)/(f-n)), w: far
+	.equ VU1_CLIP_Y,        1022	; likewise for the height; z: (f+n)/(f-n) (parallel 2/(f-n)), w: near
+	; the sprite bridges' (SpritePipelinePS2.cpp) and the programs' own
+	.equ SPRITE_GIF_TAG,    975	; the primitives' GIF tag (VU_GIFTAG_ADDRESS, 0x3CF): PRIM, the registers
+	.equ FOG_CONSTS,        996	; the clipping programs' fog: x -255 / (fog end - fog start), y fog end, w 255
+	.equ OUT_BUFFERS,       998	; x: the output buffer being filled, y: the other one (the clipping programs)
+
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005D31E0: quads; 244 instruction pairs
+; (CreateSpriteQuadsMaterialPipeline's program 0: PS2SpriteQuadsBridgeCallBack without fog)
+;
+; Each quad is a corner and two axes: its four corners are corner + axis1 * (r.x or r.y) + axis2 * (r.z or r.w), the
+; whole texture on it (fixed ST). Input: 5 qwords a quad (VIF offset 140):
+;   +0  the corner (x, y, z)
+;   +1  r, g, b, a (bytes)
+;   +2  the first axis
+;   +3  the second axis
+;   +4  the rectangle r: where the quad starts and ends along each axis
+; Output: 12 qwords a quad (the GIF tag's ST RGBAQ XYZF2, ST XYZF2 x2, XYZF2, ST XYZF2 x2: two triangles), ADC set
+; when a corner is outside the clip frame.
+; Registers: vi02/vi03 the input buffers, vi04/vi05 the output buffers, vi06 the input, vi07 the quads left, vi08 the
+; GIF tag (kicked), vi09 the output; vf05-vf08 the corners' ST.
+	.global vu_005D31E0
+vu_005D31E0:
+	DMAret *
+	MPG 0, *
+	; the object-to-screen matrix (vf01-vf04) from VU1_MATRIX and the raster's size, the screen offset and
+	; z shift (vf30), the colour scale (vf28), the clip scales and z terms (vf24, vf26)
+	sub.z vf01z, vf01z, vf01z               	mr32.z vf04z, vf00z
+	sub.z vf02z, vf02z, vf02z               	nop
+	sub.z vf03z, vf03z, vf03z               	nop
+	nop[i]                                  	loi 0.5
+	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, VU1_MATRIX(vi00)
+	nop                                     	lq.xyw vf02xyw, VU1_MATRIX+1(vi00)
+	nop                                     	lq.xyw vf03xyw, VU1_MATRIX+2(vi00)
+	nop                                     	lq.xyw vf04xyw, VU1_MATRIX+3(vi00)
+	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, VU1_SCREEN_SHIFT(vi00)
+	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, VU1_SCREEN_OFFSET(vi00)
+	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, VU1_COLOUR_SCALE(vi00)
+	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, VU1_SCREEN_SCALE(vi00)
+	subw.xy vf01xy, vf01xy, vf05w           	nop
+	subw.xy vf02xy, vf02xy, vf06w           	nop
+	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, VU1_CLIP_X(vi00)
+	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, VU1_CLIP_Y(vi00)
+	add.xy vf30xy, vf30xy, vf31xy           	nop
+	nop                                     	mr32.x vf26x, vf26x
+	mul.xy vf01xy, vf01xy, vf29xy           	mr32.x vf24x, vf26x
+	mul.xy vf02xy, vf02xy, vf29xy           	nop
+	mul.xy vf03xy, vf03xy, vf29xy           	nop
+	mul.xyz vf04xyz, vf04xyz, vf29xyz       	nop
+	; the input buffers (TOPS, then the one at the VIF offset) and the two output buffers
+	nop                                     	xtop vi02
+	nop                                     	iaddiu vi03, vi00, 0x8c
+	nop                                     	iaddiu vi04, vi00, 0x118
+	nop                                     	iaddiu vi05, vi00, 0x269
+	; a batch: the GIF tag (NLOOP the quad count, EOP), the corners' ST, the first two quads
+	; (software pipelined: each pass finishes one quad and starts the next)
+quad_batch:
+	addw.z vf05z, vf00z, vf00w              	xitop vi07
+	addw.xz vf06xz, vf00xz, vf00w           	iaddiu vi08, vi00, 0x4000
+	nop                                     	iadd vi06, vi00, vi07
+	nop                                     	iadd vi08, vi08, vi08
+	nop                                     	ior vi08, vi08, vi06
+	nop                                     	iadd vi06, vi00, vi02
+	max.xy vf05xy, vf00xy, vf00xy           	lq.xyzw vf16xyzw, 1(vi06)
+	max.y vf06y, vf00y, vf00y               	lq.yzw vf09yzw, SPRITE_GIF_TAG(vi00)
+	itof0.xyzw vf16xyzw, vf16xyzw           	lq.xyz vf10xyz, 2(vi06)
+	addw.xyz vf07xyz, vf00xyz, vf00w        	lq.xyzw vf12xyzw, 4(vi06)
+	max.x vf08x, vf00x, vf00x               	iadd vi09, vi00, vi04
+	addw.yz vf08yz, vf00yz, vf00w           	lq.xyz vf11xyz, 3(vi06)
+	mul.xyzw vf09xyzw, vf16xyzw, vf28xyzw   	sq.yzw vf09yzw, 0(vi09)
+	mulx.xyz vf16xyz, vf10xyz, vf12x        	nop
+	muly.xyz vf10xyz, vf10xyz, vf12y        	nop
+	mulz.xyz vf12xyz, vf11xyz, vf12z        	nop
+	mulw.xyz vf11xyz, vf11xyz, vf12w        	nop
+	ftoi0.xyzw vf09xyzw, vf09xyzw           	isw.x vi08, 0(vi09)x
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	iadd vi08, vi00, vi09
+	add.xyz vf14xyz, vf16xyz, vf12xyz       	lq.xyz vf13xyz, 0(vi06)
+	add.xyz vf15xyz, vf10xyz, vf12xyz       	iaddiu vi09, vi09, 1
+	add.xyz vf09xyz, vf16xyz, vf11xyz       	sq.xyzw vf09xyzw, 1(vi09)
+	add.xyz vf12xyz, vf10xyz, vf11xyz       	nop
+	add.xyz vf16xyz, vf14xyz, vf13xyz       	nop
+	add.xyz vf10xyz, vf15xyz, vf13xyz       	nop
+	add.xyz vf11xyz, vf09xyz, vf13xyz       	nop
+	add.xyz vf13xyz, vf12xyz, vf13xyz       	nop
+	maddax.xyw accxyw, vf01xyw, vf16x       	nop
+	madday.xyw accxyw, vf02xyw, vf16y       	nop
+	maddz.xyzw vf16xyzw, vf03xyzw, vf16z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	maddax.xyw accxyw, vf01xyw, vf10x       	nop
+	madday.xyw accxyw, vf02xyw, vf10y       	nop
+	maddz.xyzw vf10xyzw, vf03xyzw, vf10z    	div q, vf00w, vf16w
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	mul.xy vf12xy, vf16xy, vf24xy           	nop
+	maddax.xyw accxyw, vf01xyw, vf11x       	nop
+	madday.xyw accxyw, vf02xyw, vf11y       	nop
+	maddz.xyzw vf11xyzw, vf03xyzw, vf11z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	addq.x vf26x, vf00x, q                  	nop
+	maddax.xyw accxyw, vf01xyw, vf13x       	div q, vf00w, vf10w
+	madday.xyw accxyw, vf02xyw, vf13y       	nop
+	mul.xy vf09xy, vf11xy, vf24xy           	nop
+	maddz.xyzw vf13xyzw, vf03xyzw, vf13z    	nop
+	adda.z accz, vf00z, vf26z               	nop
+	mulx.xyz vf16xyz, vf16xyz, vf26x        	nop
+	maddw.z vf12z, vf24z, vf16w             	nop
+	mulq.xyz vf14xyz, vf10xyz, q            	div q, vf00w, vf11w
+	maddw.z vf09z, vf24z, vf11w             	nop
+	mul.xy vf15xy, vf13xy, vf24xy           	nop
+	maddw.z vf15z, vf24z, vf13w             	nop
+	add.xyz vf17xyz, vf16xyz, vf30xyz       	fcset 0
+	mul.xy vf16xy, vf10xy, vf24xy           	sq.xyz vf05xyz, 0(vi09)
+	clipw.xyz vf12xyz, vf16w                	sq.xyz vf06xyz, 3(vi09)
+	add.xyz vf12xyz, vf14xyz, vf30xyz       	div q, vf00w, vf13w
+	maddw.z vf16z, vf24z, vf10w             	sq.xyz vf07xyz, 5(vi09)
+	addq.y vf14y, vf00y, q                  	sq.xyz vf08xyz, 8(vi09)
+	clipw.xyz vf09xyz, vf11w                	sq.xyz vf05xyz, 10(vi09)
+	ftoi4.xyz vf10xyz, vf17xyz              	isubiu vi07, vi07, 1
+	clipw.xyz vf15xyz, vf13w                	iaddiu vi06, vi06, 5
+	ftoi4.xyz vf12xyz, vf12xyz              	iblez vi07, quad_one
+	addq.z vf01z, vf00z, q                  	iaddiu vi09, vi09, 12
+	clipw.xyz vf16xyz, vf10w                	lq.xyzw vf18xyzw, 1(vi06)
+	muly.xyz vf16xyz, vf11xyz, vf14y        	lq.xyzw vf17xyzw, 4(vi06)
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	lq.xyz vf14xyz, 2(vi06)
+	mulz.xyz vf09xyz, vf13xyz, vf01z        	nop
+	itof0.xyzw vf18xyzw, vf18xyzw           	nop
+	add.xyz vf16xyz, vf16xyz, vf30xyz       	nop
+	mulx.xyz vf15xyz, vf14xyz, vf17x        	lq.xyz vf11xyz, 3(vi06)
+	add.xyz vf09xyz, vf09xyz, vf30xyz       	nop
+	mul.xyzw vf18xyzw, vf18xyzw, vf28xyzw   	nop
+	muly.xyz vf14xyz, vf14xyz, vf17y        	nop
+	mulz.xyz vf17xyz, vf11xyz, vf17z        	nop
+	mulw.xyz vf11xyz, vf11xyz, vf17w        	nop
+	ftoi0.xyzw vf20xyzw, vf18xyzw           	nop
+	ftoi4.xyz vf19xyz, vf16xyz              	nop
+	add.xyz vf18xyz, vf15xyz, vf17xyz       	lq.xyz vf13xyz, 0(vi06)
+	add.xyz vf17xyz, vf14xyz, vf17xyz       	nop
+	add.xyz vf16xyz, vf15xyz, vf11xyz       	nop
+	add.xyz vf14xyz, vf14xyz, vf11xyz       	sq.xyz vf10xyz, -10(vi09)
+	add.xyz vf12xyz, vf18xyz, vf13xyz       	sq.xyz vf12xyz, -3(vi09)
+	add.xyz vf10xyz, vf17xyz, vf13xyz       	sq.xyz vf10xyz, -1(vi09)
+	add.xyz vf11xyz, vf16xyz, vf13xyz       	nop
+	add.xyz vf13xyz, vf14xyz, vf13xyz       	nop
+	maddax.xyw accxyw, vf01xyw, vf12x       	nop
+	madday.xyw accxyw, vf02xyw, vf12y       	nop
+	maddz.xyzw vf12xyzw, vf03xyzw, vf12z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	maddax.xyw accxyw, vf01xyw, vf10x       	nop
+	madday.xyw accxyw, vf02xyw, vf10y       	nop
+	maddz.xyzw vf10xyzw, vf03xyzw, vf10z    	div q, vf00w, vf12w
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	mul.xy vf14xy, vf12xy, vf24xy           	nop
+	maddax.xyw accxyw, vf01xyw, vf11x       	nop
+	madday.xyw accxyw, vf02xyw, vf11y       	nop
+	maddz.xyzw vf11xyzw, vf03xyzw, vf11z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	addq.x vf16x, vf00x, q                  	nop
+	maddax.xyw accxyw, vf01xyw, vf13x       	div q, vf00w, vf10w
+	madday.xyw accxyw, vf02xyw, vf13y       	nop
+	mul.xy vf15xy, vf11xy, vf24xy           	nop
+	maddz.xyzw vf13xyzw, vf03xyzw, vf13z    	nop
+	adda.z accz, vf00z, vf26z               	nop
+	mulx.xyz vf16xyz, vf12xyz, vf16x        	fcand vi01, 0xffffff
+	maddw.z vf14z, vf24z, vf12w             	iaddiu vi01, vi01, 0x7fff
+	mulq.xyz vf18xyz, vf10xyz, q            	div q, vf00w, vf11w
+	maddw.z vf15z, vf24z, vf11w             	sq.xyz vf05xyz, 0(vi09)
+	mul.xy vf12xy, vf13xy, vf24xy           	sq.xyz vf06xyz, 3(vi09)
+	maddw.z vf12z, vf24z, vf13w             	sq.xyz vf07xyz, 5(vi09)
+	add.xyz vf17xyz, vf16xyz, vf30xyz       	isw.w vi01, -6(vi09)w
+	mul.xy vf16xy, vf10xy, vf24xy           	sq.xyz vf08xyz, 8(vi09)
+	clipw.xyz vf14xyz, vf12w                	sq.xyz vf05xyz, 10(vi09)
+	add.xyz vf18xyz, vf18xyz, vf30xyz       	div q, vf00w, vf13w
+	maddw.z vf16z, vf24z, vf10w             	isw.w vi01, -1(vi09)w
+	addq.y vf14y, vf00y, q                  	sq.xyzw vf20xyzw, 1(vi09)
+	clipw.xyz vf15xyz, vf11w                	sq.xyz vf19xyz, -8(vi09)
+	ftoi4.xyz vf10xyz, vf17xyz              	isubiu vi07, vi07, 1
+	clipw.xyz vf12xyz, vf13w                	iaddiu vi09, vi09, 12
+	ftoi4.xyz vf12xyz, vf18xyz              	iblez vi07, quad_finish
+	addq.z vf01z, vf00z, q                  	iaddiu vi06, vi06, 5
+	; the quads after the first two
+quad_loop:
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	lq.xyzw vf18xyzw, 1(vi06)
+	clipw.xyz vf16xyz, vf10w                	nop
+	muly.xyz vf17xyz, vf11xyz, vf14y        	lq.xyz vf11xyz, 3(vi06)
+	mulz.xyz vf19xyz, vf13xyz, vf01z        	lq.xyz vf15xyz, 2(vi06)
+	itof0.xyzw vf16xyzw, vf18xyzw           	lq.xyzw vf18xyzw, 4(vi06)
+	ftoi4.xyz vf14xyz, vf09xyz              	lq.xyz vf13xyz, 0(vi06)
+	add.xyz vf17xyz, vf17xyz, vf30xyz       	fcand vi01, 0xffffff
+	add.xyz vf09xyz, vf19xyz, vf30xyz       	iaddiu vi01, vi01, 0x7fff
+	mul.xyzw vf19xyzw, vf16xyzw, vf28xyzw   	sq.xyz vf05xyz, 0(vi09)
+	mulx.xyz vf16xyz, vf15xyz, vf18x        	sq.xyz vf10xyz, -10(vi09)
+	muly.xyz vf15xyz, vf15xyz, vf18y        	sq.xyz vf06xyz, 3(vi09)
+	mulz.xyz vf18xyz, vf11xyz, vf18z        	sq.xyz vf07xyz, 5(vi09)
+	mulw.xyz vf11xyz, vf11xyz, vf18w        	sq.xyz vf14xyz, -18(vi09)
+	ftoi0.xyzw vf21xyzw, vf19xyzw           	isw.w vi01, -6(vi09)w
+	ftoi4.xyz vf20xyz, vf17xyz              	sq.xyz vf14xyz, -17(vi09)
+	add.xyz vf19xyz, vf16xyz, vf18xyz       	sq.xyz vf08xyz, 8(vi09)
+	add.xyz vf17xyz, vf15xyz, vf18xyz       	sq.xyz vf12xyz, -3(vi09)
+	add.xyz vf14xyz, vf16xyz, vf11xyz       	sq.xyzw vf21xyzw, 1(vi09)
+	add.xyz vf15xyz, vf15xyz, vf11xyz       	sq.xyz vf20xyz, -8(vi09)
+	add.xyz vf12xyz, vf19xyz, vf13xyz       	sq.xyz vf05xyz, 10(vi09)
+	add.xyz vf10xyz, vf17xyz, vf13xyz       	sq.xyz vf10xyz, -1(vi09)
+	add.xyz vf11xyz, vf14xyz, vf13xyz       	isw.w vi01, -1(vi09)w
+	add.xyz vf13xyz, vf15xyz, vf13xyz       	iaddiu vi09, vi09, 12
+	maddax.xyw accxyw, vf01xyw, vf12x       	iaddiu vi06, vi06, 5
+	madday.xyw accxyw, vf02xyw, vf12y       	nop
+	maddz.xyzw vf12xyzw, vf03xyzw, vf12z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	maddax.xyw accxyw, vf01xyw, vf10x       	nop
+	madday.xyw accxyw, vf02xyw, vf10y       	nop
+	maddz.xyzw vf10xyzw, vf03xyzw, vf10z    	div q, vf00w, vf12w
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	mul.xy vf14xy, vf12xy, vf24xy           	nop
+	maddax.xyw accxyw, vf01xyw, vf11x       	nop
+	madday.xyw accxyw, vf02xyw, vf11y       	nop
+	maddz.xyzw vf11xyzw, vf03xyzw, vf11z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	addq.x vf16x, vf00x, q                  	nop
+	maddax.xyw accxyw, vf01xyw, vf13x       	div q, vf00w, vf10w
+	madday.xyw accxyw, vf02xyw, vf13y       	nop
+	mul.xy vf15xy, vf11xy, vf24xy           	nop
+	maddz.xyzw vf13xyzw, vf03xyzw, vf13z    	nop
+	adda.z accz, vf00z, vf26z               	nop
+	mulx.xyz vf16xyz, vf12xyz, vf16x        	nop
+	maddw.z vf14z, vf24z, vf12w             	nop
+	mulq.xyz vf17xyz, vf10xyz, q            	div q, vf00w, vf11w
+	maddw.z vf15z, vf24z, vf11w             	nop
+	mul.xy vf12xy, vf13xy, vf24xy           	nop
+	maddw.z vf12z, vf24z, vf13w             	nop
+	add.xyz vf18xyz, vf16xyz, vf30xyz       	nop
+	mul.xy vf16xy, vf10xy, vf24xy           	nop
+	clipw.xyz vf14xyz, vf12w                	nop
+	add.xyz vf17xyz, vf17xyz, vf30xyz       	div q, vf00w, vf13w
+	maddw.z vf16z, vf24z, vf10w             	nop
+	addq.y vf14y, vf00y, q                  	nop
+	clipw.xyz vf15xyz, vf11w                	nop
+	ftoi4.xyz vf10xyz, vf18xyz              	isubiu vi07, vi07, 1
+	clipw.xyz vf12xyz, vf13w                	nop
+	ftoi4.xyz vf12xyz, vf17xyz              	ibgtz vi07, quad_loop
+	addq.z vf01z, vf00z, q                  	nop
+	; the last quad's stores
+quad_finish:
+	clipw.xyz vf16xyz, vf10w                	nop
+	muly.xyz vf11xyz, vf11xyz, vf14y        	nop
+	mulz.xyz vf16xyz, vf13xyz, vf01z        	nop
+	ftoi4.xyz vf13xyz, vf09xyz              	sq.xyz vf10xyz, -10(vi09)
+	add.xyz vf11xyz, vf11xyz, vf30xyz       	sq.xyz vf10xyz, -1(vi09)
+	add.xyz vf09xyz, vf16xyz, vf30xyz       	sq.xyz vf12xyz, -3(vi09)
+	nop                                     	fcand vi01, 0xffffff
+	nop                                     	sq.xyz vf13xyz, -18(vi09)
+	ftoi4.xyz vf13xyz, vf11xyz              	sq.xyz vf13xyz, -17(vi09)
+	ftoi4.xyz vf09xyz, vf09xyz              	iaddiu vi01, vi01, 0x7fff
+	nop                                     	isw.w vi01, -6(vi09)w
+	nop                                     	isw.w vi01, -1(vi09)w
+	nop                                     	sq.xyz vf13xyz, -8(vi09)
+	nop                                     	sq.xyz vf09xyz, -6(vi09)
+	nop                                     	b quad_kick
+	nop                                     	sq.xyz vf09xyz, -5(vi09)
+	; a batch of one quad
+quad_one:
+	muly.xyz vf11xyz, vf11xyz, vf14y        	sq.xyz vf10xyz, -1(vi09)
+	mulz.xyz vf13xyz, vf13xyz, vf01z        	sq.xyz vf12xyz, -3(vi09)
+	clipw.xyz vf16xyz, vf10w                	nop
+	add.xyz vf11xyz, vf11xyz, vf30xyz       	nop
+	add.xyz vf13xyz, vf13xyz, vf30xyz       	sq.xyz vf10xyz, -10(vi09)
+	nop                                     	nop
+	ftoi4.xyz vf11xyz, vf11xyz              	fcand vi01, 0xffffff
+	ftoi4.xyz vf13xyz, vf13xyz              	iaddiu vi01, vi01, 0x7fff
+	nop                                     	isw.w vi01, -6(vi09)w
+	nop                                     	isw.w vi01, -1(vi09)w
+	nop                                     	sq.xyz vf11xyz, -8(vi09)
+	nop                                     	sq.xyz vf13xyz, -6(vi09)
+	nop                                     	sq.xyz vf13xyz, -5(vi09)
+	; swap the input and output buffers, kick the packet and end the batch
+quad_kick:
+	nop                                     	iadd vi06, vi00, vi02
+	nop                                     	iadd vi01, vi00, vi04
+	nop                                     	xgkick vi08
+	nop                                     	iadd vi02, vi00, vi03
+	nop                                     	iadd vi03, vi00, vi06
+	nop[e]                                  	iadd vi04, vi00, vi05
+	nop                                     	iadd vi05, vi00, vi01
+	nop                                     	b quad_batch
+	nop                                     	nop
+	.EndMPG
+	.EndDmaData
+
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005D3990: fogged quads; 310 instruction pairs
+; (CreateSpriteQuadsMaterialPipeline's program 1: PS2SpriteQuadsBridgeCallBack with fog)
+;
+; As vu_005D31E0, with each corner's fog: F = max((w - fog end) * fog scale, 0), from VU1_FOG (vf05: fog scale, fog
+; end, 255). Same input and output (the GIF tag's PRIM has FGE).
+; Registers: vi02/vi03 the input buffers, vi04/vi05 the output buffers, vi06 0x8000 (ADC), vi07 the input, vi08 the
+; quads left, vi09 the GIF tag (kicked), vi10 the output.
+	.global vu_005D3990
+vu_005D3990:
+	DMAret *
+	MPG 0, *
+	; the object-to-screen matrix (vf01-vf04) from VU1_MATRIX and the raster's size, the screen offset and
+	; z shift (vf30), the colour scale (vf28), the clip scales and z terms (vf24, vf26)
+	sub.z vf01z, vf01z, vf01z               	mr32.z vf04z, vf00z
+	sub.z vf02z, vf02z, vf02z               	nop
+	sub.z vf03z, vf03z, vf03z               	nop
+	nop[i]                                  	loi 0.5
+	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, VU1_MATRIX(vi00)
+	nop                                     	lq.xyw vf02xyw, VU1_MATRIX+1(vi00)
+	nop                                     	lq.xyw vf03xyw, VU1_MATRIX+2(vi00)
+	nop                                     	lq.xyw vf04xyw, VU1_MATRIX+3(vi00)
+	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, VU1_SCREEN_SHIFT(vi00)
+	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, VU1_SCREEN_OFFSET(vi00)
+	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, VU1_COLOUR_SCALE(vi00)
+	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, VU1_SCREEN_SCALE(vi00)
+	subw.xy vf01xy, vf01xy, vf05w           	nop
+	subw.xy vf02xy, vf02xy, vf06w           	nop
+	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, VU1_CLIP_X(vi00)
+	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, VU1_CLIP_Y(vi00)
+	add.xy vf30xy, vf30xy, vf31xy           	nop
+	nop                                     	mr32.x vf26x, vf26x
+	mul.xy vf01xy, vf01xy, vf29xy           	mr32.x vf24x, vf26x
+	mul.xy vf02xy, vf02xy, vf29xy           	nop
+	mul.xy vf03xy, vf03xy, vf29xy           	nop
+	mul.xyz vf04xyz, vf04xyz, vf29xyz       	nop
+	; the fog constants (vf05), the input buffers (TOPS, then the one at the VIF offset) and the two output buffers
+	nop                                     	lq.zw vf05zw, VU1_FOG(vi00)
+	nop[i]                                  	loi 255.0
+	addi.y vf05y, vf00y, i                  	xtop vi02
+	nop                                     	iaddiu vi06, vi00, 0x7fff
+	nop                                     	iaddiu vi03, vi00, 0x8c
+	nop                                     	mr32.xyz vf05xyz, vf05xyz
+	nop                                     	iaddiu vi04, vi00, 0x118
+	nop                                     	iaddiu vi05, vi00, 0x269
+	nop                                     	iaddiu vi06, vi06, 1
+	nop                                     	mr32.xyw vf05xyw, vf05xyw
+	; a batch: the GIF tag, the corners' ST, the first two quads
+quad_fog_batch:
+	addw.z vf06z, vf00z, vf00w              	xitop vi08
+	addw.xz vf07xz, vf00xz, vf00w           	iaddiu vi09, vi00, 0x4000
+	max.y vf07y, vf00y, vf00y               	iadd vi07, vi00, vi08
+	max.x vf09x, vf00x, vf00x               	iadd vi09, vi09, vi09
+	nop                                     	ior vi09, vi09, vi07
+	nop                                     	iadd vi07, vi00, vi02
+	max.xy vf06xy, vf00xy, vf00xy           	lq.xyzw vf16xyzw, 1(vi07)
+	itof0.xyzw vf11xyzw, vf16xyzw           	lq.xyz vf14xyz, 2(vi07)
+	addw.xyz vf08xyz, vf00xyz, vf00w        	lq.xyzw vf12xyzw, 4(vi07)
+	addw.yz vf09yz, vf00yz, vf00w           	lq.xyz vf13xyz, 3(vi07)
+	mul.xyzw vf19xyzw, vf11xyzw, vf28xyzw   	nop
+	mulx.xyz vf11xyz, vf14xyz, vf12x        	nop
+	muly.xyz vf14xyz, vf14xyz, vf12y        	lq.yzw vf10yzw, SPRITE_GIF_TAG(vi00)
+	mulz.xyz vf12xyz, vf13xyz, vf12z        	iadd vi10, vi00, vi04
+	mulw.xyz vf13xyz, vf13xyz, vf12w        	isw.x vi09, 0(vi10)x
+	ftoi0.xyzw vf19xyzw, vf19xyzw           	iadd vi09, vi00, vi10
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	sq.yzw vf10yzw, 0(vi10)
+	add.xyz vf17xyz, vf11xyz, vf12xyz       	lq.xyz vf16xyz, 0(vi07)
+	add.xyz vf10xyz, vf14xyz, vf12xyz       	iaddiu vi10, vi10, 1
+	add.xyz vf19xyz, vf11xyz, vf13xyz       	sq.xyzw vf19xyzw, 1(vi10)
+	add.xyz vf12xyz, vf14xyz, vf13xyz       	nop
+	add.xyz vf13xyz, vf17xyz, vf16xyz       	nop
+	add.xyz vf11xyz, vf10xyz, vf16xyz       	nop
+	add.xyz vf14xyz, vf19xyz, vf16xyz       	nop
+	add.xyz vf16xyz, vf12xyz, vf16xyz       	nop
+	maddax.xyw accxyw, vf01xyw, vf13x       	nop
+	madday.xyw accxyw, vf02xyw, vf13y       	nop
+	maddz.xyzw vf13xyzw, vf03xyzw, vf13z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	maddax.xyw accxyw, vf01xyw, vf11x       	nop
+	madday.xyw accxyw, vf02xyw, vf11y       	nop
+	maddz.xyzw vf11xyzw, vf03xyzw, vf11z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	mul.xy vf12xy, vf13xy, vf24xy           	div q, vf00w, vf13w
+	suby.w vf06w, vf13w, vf05y              	nop
+	maddax.xyw accxyw, vf01xyw, vf14x       	nop
+	suby.w vf07w, vf11w, vf05y              	nop
+	madday.xyw accxyw, vf02xyw, vf14y       	nop
+	maddz.xyzw vf14xyzw, vf03xyzw, vf14z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	addq.x vf19x, vf00x, q                  	div q, vf00w, vf11w
+	mulx.w vf06w, vf06w, vf05x              	nop
+	maddax.xyw accxyw, vf01xyw, vf16x       	nop
+	mulx.w vf07w, vf07w, vf05x              	nop
+	mul.xy vf10xy, vf14xy, vf24xy           	nop
+	suby.w vf08w, vf14w, vf05y              	nop
+	madday.xyw accxyw, vf02xyw, vf16y       	nop
+	mulx.xyz vf19xyz, vf13xyz, vf19x        	div q, vf00w, vf14w
+	mulq.xyz vf13xyz, vf11xyz, q            	nop
+	max.w vf06w, vf06w, vf00w               	nop
+	maddz.xyzw vf16xyzw, vf03xyzw, vf16z    	nop
+	adda.z accz, vf00z, vf26z               	nop
+	max.w vf07w, vf07w, vf00w               	nop
+	mulx.w vf09w, vf08w, vf05x              	nop
+	addq.y vf26y, vf00y, q                  	nop
+	maddw.z vf12z, vf24z, vf13w             	nop
+	add.xyz vf19xyz, vf19xyz, vf30xyz       	nop
+	suby.w vf08w, vf16w, vf05y              	nop
+	maddw.z vf10z, vf24z, vf14w             	div q, vf00w, vf16w
+	add.xyz vf17xyz, vf13xyz, vf30xyz       	nop
+	mini.w vf19w, vf06w, vf05w              	nop
+	max.w vf06w, vf09w, vf00w               	nop
+	muly.xyz vf14xyz, vf14xyz, vf26y        	nop
+	mul.xy vf13xy, vf16xy, vf24xy           	nop
+	mini.w vf17w, vf07w, vf05w              	nop
+	addq.z vf01z, vf00z, q                  	fcset 0
+	clipw.xyz vf12xyz, vf13w                	nop
+	mulx.w vf07w, vf08w, vf05x              	sq.xyz vf06xyz, 0(vi10)
+	maddw.z vf13z, vf24z, vf16w             	sq.xyz vf07xyz, 3(vi10)
+	ftoi4.xyzw vf12xyzw, vf19xyzw           	sq.xyz vf08xyz, 5(vi10)
+	add.xyz vf19xyz, vf14xyz, vf30xyz       	sq.xyz vf09xyz, 8(vi10)
+	ftoi4.xyzw vf15xyzw, vf17xyzw           	sq.xyz vf06xyz, 10(vi10)
+	mul.xy vf17xy, vf11xy, vf24xy           	iaddiu vi07, vi07, 5
+	mulz.xyz vf14xyz, vf16xyz, vf01z        	isubiu vi08, vi08, 1
+	mini.w vf19w, vf06w, vf05w              	iaddiu vi10, vi10, 12
+	clipw.xyz vf10xyz, vf14w                	iblez vi08, quad_fog_one
+	max.w vf06w, vf07w, vf00w               	sq.xyzw vf15xyzw, -3(vi10)
+	maddw.z vf17z, vf24z, vf11w             	lq.xyzw vf10xyzw, 1(vi07)
+	clipw.xyz vf13xyz, vf16w                	nop
+	ftoi4.xyzw vf15xyzw, vf19xyzw           	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	itof0.xyzw vf18xyzw, vf10xyzw           	lq.xyz vf11xyz, 2(vi07)
+	mini.w vf10w, vf06w, vf05w              	lq.xyzw vf19xyzw, 4(vi07)
+	clipw.xyz vf17xyz, vf11w                	lq.xyz vf13xyz, 3(vi07)
+	add.xyz vf10xyz, vf14xyz, vf30xyz       	nop
+	mul.xyzw vf18xyzw, vf18xyzw, vf28xyzw   	nop
+	mulx.xyz vf14xyz, vf11xyz, vf19x        	nop
+	mulz.xyz vf17xyz, vf13xyz, vf19z        	nop
+	muly.xyz vf11xyz, vf11xyz, vf19y        	nop
+	mulw.xyz vf13xyz, vf13xyz, vf19w        	mtir vi11, vf12w
+	ftoi0.xyzw vf20xyzw, vf18xyzw           	lq.xyz vf16xyz, 0(vi07)
+	add.xyz vf19xyz, vf14xyz, vf17xyz       	sq.xyzw vf15xyzw, -8(vi10)
+	add.xyz vf18xyz, vf11xyz, vf17xyz       	fcand vi01, 0xffffff
+	add.xyz vf17xyz, vf14xyz, vf13xyz       	iaddiu vi01, vi01, 0x7fff
+	add.xyz vf14xyz, vf11xyz, vf13xyz       	iand vi01, vi01, vi06
+	add.xyz vf15xyz, vf19xyz, vf16xyz       	ior vi11, vi11, vi01
+	add.xyz vf11xyz, vf18xyz, vf16xyz       	mfir.w vf12w, vi11
+	add.xyz vf13xyz, vf17xyz, vf16xyz       	nop
+	add.xyz vf16xyz, vf14xyz, vf16xyz       	nop
+	maddax.xyw accxyw, vf01xyw, vf15x       	nop
+	madday.xyw accxyw, vf02xyw, vf15y       	sq.xyzw vf12xyzw, -10(vi10)
+	maddz.xyzw vf12xyzw, vf03xyzw, vf15z    	sq.xyzw vf12xyzw, -1(vi10)
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	maddax.xyw accxyw, vf01xyw, vf11x       	nop
+	madday.xyw accxyw, vf02xyw, vf11y       	nop
+	maddz.xyzw vf11xyzw, vf03xyzw, vf11z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	mul.xy vf14xy, vf12xy, vf24xy           	div q, vf00w, vf12w
+	suby.w vf06w, vf12w, vf05y              	nop
+	maddax.xyw accxyw, vf01xyw, vf13x       	nop
+	suby.w vf07w, vf11w, vf05y              	nop
+	madday.xyw accxyw, vf02xyw, vf13y       	nop
+	maddz.xyzw vf13xyzw, vf03xyzw, vf13z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	addq.x vf17x, vf00x, q                  	div q, vf00w, vf11w
+	mulx.w vf06w, vf06w, vf05x              	nop
+	maddax.xyw accxyw, vf01xyw, vf16x       	nop
+	mulx.w vf07w, vf07w, vf05x              	nop
+	mul.xy vf15xy, vf13xy, vf24xy           	nop
+	suby.w vf08w, vf13w, vf05y              	nop
+	madday.xyw accxyw, vf02xyw, vf16y       	nop
+	mulx.xyz vf17xyz, vf12xyz, vf17x        	div q, vf00w, vf13w
+	mulq.xyz vf12xyz, vf11xyz, q            	nop
+	max.w vf06w, vf06w, vf00w               	nop
+	maddz.xyzw vf16xyzw, vf03xyzw, vf16z    	nop
+	adda.z accz, vf00z, vf26z               	nop
+	max.w vf07w, vf07w, vf00w               	nop
+	mulx.w vf09w, vf08w, vf05x              	nop
+	addq.y vf26y, vf00y, q                  	nop
+	maddw.z vf14z, vf24z, vf12w             	nop
+	add.xyz vf17xyz, vf17xyz, vf30xyz       	nop
+	suby.w vf08w, vf16w, vf05y              	nop
+	maddw.z vf15z, vf24z, vf13w             	div q, vf00w, vf16w
+	add.xyz vf18xyz, vf12xyz, vf30xyz       	nop
+	mini.w vf17w, vf06w, vf05w              	nop
+	max.w vf06w, vf09w, vf00w               	nop
+	muly.xyz vf19xyz, vf13xyz, vf26y        	nop
+	mul.xy vf13xy, vf16xy, vf24xy           	nop
+	mini.w vf18w, vf07w, vf05w              	nop
+	addq.z vf01z, vf00z, q                  	nop
+	clipw.xyz vf14xyz, vf12w                	sq.xyz vf06xyz, 0(vi10)
+	mulx.w vf07w, vf08w, vf05x              	sq.xyz vf07xyz, 3(vi10)
+	maddw.z vf13z, vf24z, vf16w             	sq.xyz vf08xyz, 5(vi10)
+	ftoi4.xyzw vf12xyzw, vf17xyzw           	sq.xyz vf09xyz, 8(vi10)
+	add.xyz vf19xyz, vf19xyz, vf30xyz       	sq.xyz vf06xyz, 10(vi10)
+	ftoi4.xyzw vf18xyzw, vf18xyzw           	sq.xyzw vf20xyzw, 1(vi10)
+	mul.xy vf17xy, vf11xy, vf24xy           	iaddiu vi10, vi10, 12
+	mulz.xyz vf14xyz, vf16xyz, vf01z        	isubiu vi08, vi08, 1
+	mini.w vf19w, vf06w, vf05w              	iaddiu vi07, vi07, 5
+	clipw.xyz vf15xyz, vf13w                	iblez vi08, quad_fog_finish
+	max.w vf06w, vf07w, vf00w               	sq.xyzw vf18xyzw, -3(vi10)
+	; the quads after the first two
+quad_fog_loop:
+	maddw.z vf17z, vf24z, vf11w             	lq.xyzw vf18xyzw, 1(vi07)
+	ftoi4.xyzw vf15xyzw, vf19xyzw           	mtir vi11, vf12w
+	clipw.xyz vf13xyz, vf16w                	lq.xyz vf13xyz, 3(vi07)
+	ftoi4.xyzw vf16xyzw, vf10xyzw           	lq.xyz vf19xyz, 2(vi07)
+	itof0.xyzw vf20xyzw, vf18xyzw           	lq.xyzw vf18xyzw, 4(vi07)
+	mini.w vf10w, vf06w, vf05w              	lq.xyz vf11xyz, 0(vi07)
+	clipw.xyz vf17xyz, vf11w                	sq.xyz vf06xyz, 0(vi10)
+	add.xyz vf10xyz, vf14xyz, vf30xyz       	mtir vi12, vf16w
+	mul.xyzw vf20xyzw, vf20xyzw, vf28xyzw   	ior vi01, vi12, vi01
+	mulx.xyz vf17xyz, vf19xyz, vf18x        	mfir.w vf16w, vi01
+	muly.xyz vf14xyz, vf19xyz, vf18y        	fcand vi01, 0xffffff
+	mulz.xyz vf18xyz, vf13xyz, vf18z        	iaddiu vi01, vi01, 0x7fff
+	mulw.xyz vf13xyz, vf13xyz, vf18w        	iand vi01, vi01, vi06
+	ftoi0.xyzw vf20xyzw, vf20xyzw           	ior vi11, vi11, vi01
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	mfir.w vf12w, vi11
+	add.xyz vf19xyz, vf17xyz, vf18xyz       	sq.xyz vf07xyz, 3(vi10)
+	add.xyz vf15xyz, vf14xyz, vf18xyz       	sq.xyzw vf15xyzw, -8(vi10)
+	add.xyz vf18xyz, vf17xyz, vf13xyz       	sq.xyzw vf20xyzw, 1(vi10)
+	add.xyz vf17xyz, vf14xyz, vf13xyz       	sq.xyzw vf12xyzw, -10(vi10)
+	add.xyz vf14xyz, vf19xyz, vf11xyz       	sq.xyz vf08xyz, 5(vi10)
+	add.xyz vf15xyz, vf15xyz, vf11xyz       	sq.xyzw vf16xyzw, -18(vi10)
+	add.xyz vf13xyz, vf18xyz, vf11xyz       	sq.xyzw vf16xyzw, -17(vi10)
+	add.xyz vf16xyz, vf17xyz, vf11xyz       	sq.xyz vf09xyz, 8(vi10)
+	maddax.xyw accxyw, vf01xyw, vf14x       	sq.xyz vf06xyz, 10(vi10)
+	madday.xyw accxyw, vf02xyw, vf14y       	sq.xyzw vf12xyzw, -1(vi10)
+	maddz.xyzw vf12xyzw, vf03xyzw, vf14z    	iaddiu vi10, vi10, 12
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	iaddiu vi07, vi07, 5
+	maddax.xyw accxyw, vf01xyw, vf15x       	nop
+	madday.xyw accxyw, vf02xyw, vf15y       	nop
+	maddz.xyzw vf11xyzw, vf03xyzw, vf15z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	mul.xy vf14xy, vf12xy, vf24xy           	div q, vf00w, vf12w
+	suby.w vf06w, vf12w, vf05y              	nop
+	maddax.xyw accxyw, vf01xyw, vf13x       	nop
+	suby.w vf07w, vf11w, vf05y              	nop
+	madday.xyw accxyw, vf02xyw, vf13y       	nop
+	maddz.xyzw vf13xyzw, vf03xyzw, vf13z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	addq.x vf17x, vf00x, q                  	div q, vf00w, vf11w
+	mulx.w vf06w, vf06w, vf05x              	nop
+	maddax.xyw accxyw, vf01xyw, vf16x       	nop
+	mulx.w vf07w, vf07w, vf05x              	nop
+	mul.xy vf15xy, vf13xy, vf24xy           	nop
+	suby.w vf08w, vf13w, vf05y              	nop
+	madday.xyw accxyw, vf02xyw, vf16y       	nop
+	mulx.xyz vf17xyz, vf12xyz, vf17x        	div q, vf00w, vf13w
+	mulq.xyz vf12xyz, vf11xyz, q            	nop
+	max.w vf06w, vf06w, vf00w               	nop
+	maddz.xyzw vf16xyzw, vf03xyzw, vf16z    	nop
+	adda.z accz, vf00z, vf26z               	nop
+	max.w vf07w, vf07w, vf00w               	nop
+	mulx.w vf09w, vf08w, vf05x              	nop
+	addq.y vf26y, vf00y, q                  	nop
+	maddw.z vf14z, vf24z, vf12w             	nop
+	add.xyz vf17xyz, vf17xyz, vf30xyz       	nop
+	suby.w vf08w, vf16w, vf05y              	nop
+	maddw.z vf15z, vf24z, vf13w             	div q, vf00w, vf16w
+	add.xyz vf18xyz, vf12xyz, vf30xyz       	nop
+	mini.w vf17w, vf06w, vf05w              	nop
+	max.w vf06w, vf09w, vf00w               	nop
+	muly.xyz vf19xyz, vf13xyz, vf26y        	nop
+	mul.xy vf13xy, vf16xy, vf24xy           	nop
+	mini.w vf18w, vf07w, vf05w              	nop
+	addq.z vf01z, vf00z, q                  	nop
+	clipw.xyz vf14xyz, vf12w                	nop
+	mulx.w vf07w, vf08w, vf05x              	nop
+	maddw.z vf13z, vf24z, vf16w             	nop
+	ftoi4.xyzw vf12xyzw, vf17xyzw           	nop
+	add.xyz vf19xyz, vf19xyz, vf30xyz       	nop
+	ftoi4.xyzw vf18xyzw, vf18xyzw           	nop
+	mul.xy vf17xy, vf11xy, vf24xy           	nop
+	mulz.xyz vf14xyz, vf16xyz, vf01z        	isubiu vi08, vi08, 1
+	mini.w vf19w, vf06w, vf05w              	nop
+	clipw.xyz vf15xyz, vf13w                	ibgtz vi08, quad_fog_loop
+	max.w vf06w, vf07w, vf00w               	sq.xyzw vf18xyzw, -3(vi10)
+	; the last quad's stores
+quad_fog_finish:
+	maddw.z vf17z, vf24z, vf11w             	nop
+	ftoi4.xyzw vf19xyzw, vf19xyzw           	nop
+	ftoi4.xyzw vf10xyzw, vf10xyzw           	nop
+	clipw.xyz vf13xyz, vf16w                	mtir vi07, vf12w
+	clipw.xyz vf17xyz, vf11w                	sq.xyzw vf19xyzw, -8(vi10)
+	mini.w vf14w, vf06w, vf05w              	mtir vi08, vf10w
+	add.xyz vf14xyz, vf14xyz, vf30xyz       	ior vi01, vi08, vi01
+	nop                                     	mfir.w vf10w, vi01
+	nop                                     	fcand vi01, 0xffffff
+	nop                                     	iaddiu vi01, vi01, 0x7fff
+	ftoi4.xyzw vf14xyzw, vf14xyzw           	iand vi01, vi01, vi06
+	nop                                     	ior vi07, vi07, vi01
+	nop                                     	mfir.w vf12w, vi07
+	nop                                     	sq.xyzw vf10xyzw, -18(vi10)
+	nop                                     	mtir vi07, vf14w
+	nop                                     	ior vi01, vi07, vi01
+	nop                                     	mfir.w vf14w, vi01
+	nop                                     	sq.xyzw vf10xyzw, -17(vi10)
+	nop                                     	sq.xyzw vf12xyzw, -10(vi10)
+	nop                                     	sq.xyzw vf12xyzw, -1(vi10)
+	nop                                     	sq.xyzw vf14xyzw, -6(vi10)
+	nop                                     	b quad_fog_kick
+	nop                                     	sq.xyzw vf14xyzw, -5(vi10)
+	; a batch of one quad
+quad_fog_one:
+	maddw.z vf17z, vf24z, vf11w             	mtir vi07, vf12w
+	clipw.xyz vf13xyz, vf16w                	nop
+	add.xyz vf14xyz, vf14xyz, vf30xyz       	nop
+	clipw.xyz vf17xyz, vf11w                	nop
+	mini.w vf14w, vf06w, vf05w              	nop
+	nop                                     	nop
+	nop                                     	nop
+	nop                                     	fcand vi01, 0xffffff
+	ftoi4.xyzw vf14xyzw, vf14xyzw           	iaddiu vi01, vi01, 0x7fff
+	nop                                     	iand vi01, vi01, vi06
+	nop                                     	ior vi07, vi07, vi01
+	ftoi4.xyzw vf19xyzw, vf19xyzw           	mfir.w vf12w, vi07
+	nop                                     	mtir vi07, vf14w
+	nop                                     	ior vi01, vi07, vi01
+	nop                                     	mfir.w vf14w, vi01
+	nop                                     	sq.xyzw vf19xyzw, -8(vi10)
+	nop                                     	sq.xyzw vf12xyzw, -10(vi10)
+	nop                                     	sq.xyzw vf12xyzw, -1(vi10)
+	nop                                     	sq.xyzw vf14xyzw, -6(vi10)
+	nop                                     	sq.xyzw vf14xyzw, -5(vi10)
+	; swap the input and output buffers, kick the packet and end the batch
+quad_fog_kick:
+	nop                                     	iadd vi07, vi00, vi02
+	nop                                     	iadd vi01, vi00, vi04
+	nop                                     	xgkick vi09
+	nop                                     	iadd vi02, vi00, vi03
+	nop                                     	iadd vi03, vi00, vi07
+	nop[e]                                  	iadd vi04, vi00, vi05
+	nop                                     	iadd vi05, vi00, vi01
+	nop                                     	b quad_fog_batch
+	nop                                     	nop
+	.EndMPG
+	.EndDmaData
+
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005D4360: textured quads; 272 instruction pairs
+; (CreateSpriteQuadsAlternateMaterialPipeline's program: PS2SpriteQuadsAlternateBridgeCallBack)
+;
+; As vu_005D31E0 with each quad's own texture coordinates. Input: 7 qwords a quad (VIF offset 175):
+;   +0  the corner, +1 the rectangle, +2 r, g, b, a (bytes), +3 the first axis, +4 the second axis,
+;   +5  the top u, v pair, +6 the bottom pair (16-bit, 1/4096 units)
+; Output: 12 qwords a quad, as vu_005D31E0's.
+; Registers: vi02/vi03 the input buffers, vi04/vi05 the output buffers, vi06 the input, vi07 the quads left, vi08 the
+; GIF tag (kicked), vi09 the output.
+	.global vu_005D4360
+vu_005D4360:
+	DMAret *
+	MPG 0, *
+	; the object-to-screen matrix (vf01-vf04) from VU1_MATRIX and the raster's size, the screen offset and
+	; z shift (vf30), the colour scale (vf28), the clip scales and z terms (vf24, vf26)
+	sub.z vf01z, vf01z, vf01z               	mr32.z vf04z, vf00z
+	sub.z vf02z, vf02z, vf02z               	nop
+	sub.z vf03z, vf03z, vf03z               	nop
+	nop[i]                                  	loi 0.5
+	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, VU1_MATRIX(vi00)
+	nop                                     	lq.xyw vf02xyw, VU1_MATRIX+1(vi00)
+	nop                                     	lq.xyw vf03xyw, VU1_MATRIX+2(vi00)
+	nop                                     	lq.xyw vf04xyw, VU1_MATRIX+3(vi00)
+	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, VU1_SCREEN_SHIFT(vi00)
+	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, VU1_SCREEN_OFFSET(vi00)
+	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, VU1_COLOUR_SCALE(vi00)
+	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, VU1_SCREEN_SCALE(vi00)
+	subw.xy vf01xy, vf01xy, vf05w           	nop
+	subw.xy vf02xy, vf02xy, vf06w           	nop
+	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, VU1_CLIP_X(vi00)
+	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, VU1_CLIP_Y(vi00)
+	add.xy vf30xy, vf30xy, vf31xy           	nop
+	nop                                     	mr32.x vf26x, vf26x
+	mul.xy vf01xy, vf01xy, vf29xy           	mr32.x vf24x, vf26x
+	mul.xy vf02xy, vf02xy, vf29xy           	nop
+	mul.xy vf03xy, vf03xy, vf29xy           	nop
+	mul.xyz vf04xyz, vf04xyz, vf29xyz       	nop
+	; the input buffers (TOPS, then the one at the VIF offset) and the two output buffers
+	nop                                     	xtop vi02
+	nop                                     	iaddiu vi03, vi00, 0xaf
+	nop                                     	iaddiu vi04, vi00, 0x15e
+	nop                                     	iaddiu vi05, vi00, 0x28b
+	; a batch: the GIF tag, the first two quads
+uvquad_batch:
+	nop                                     	iadd vi06, vi00, vi02
+	nop                                     	iadd vi09, vi00, vi04
+	nop                                     	lq.xyzw vf05xyzw, 5(vi06)
+	nop                                     	lq.xyzw vf06xyzw, 6(vi06)
+	nop                                     	iaddiu vi01, vi00, 0x4000
+	nop                                     	xitop vi07
+	itof0.xyzw vf05xyzw, vf05xyzw           	lq.yzw vf07yzw, SPRITE_GIF_TAG(vi00)
+	itof0.xyzw vf06xyzw, vf06xyzw           	iadd vi08, vi00, vi07
+	nop                                     	iadd vi01, vi01, vi01
+	addw[i].z vf09z, vf00z, vf00w           	loi 0.000244140625
+	muli.xyzw vf05xyzw, vf05xyzw, i         	sq.yzw vf07yzw, 0(vi09)
+	muli.xyzw vf06xyzw, vf06xyzw, i         	ior vi08, vi01, vi08
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	isw.x vi08, 0(vi09)x
+	addw.z vf07z, vf00z, vf00w              	iadd vi08, vi00, vi09
+	addz.x vf09x, vf00x, vf05z              	iaddiu vi09, vi09, 1
+	addz.x vf07x, vf00x, vf06z              	lq.xyzw vf10xyzw, 1(vi06)
+	addw.z vf05z, vf00z, vf00w              	lq.xyzw vf11xyzw, 2(vi06)
+	addw.z vf06z, vf00z, vf00w              	lq.xyz vf12xyz, 3(vi06)
+	addw.y vf09y, vf00y, vf05w              	lq.xyzw vf15xyzw, 13(vi06)
+	addw.y vf07y, vf00y, vf06w              	lq.xyz vf08xyz, 4(vi06)
+	itof0.xyzw vf13xyzw, vf11xyzw           	iaddiu vi09, vi09, 12
+	mulx.xyz vf11xyz, vf12xyz, vf10x        	lq.xyzw vf14xyzw, 12(vi06)
+	itof0.xyzw vf06xyzw, vf15xyzw           	sq.xyz vf06xyz, -7(vi09)
+	muly.xyz vf09xyz, vf12xyz, vf10y        	sq.xyz vf09xyz, -9(vi09)
+	mulz.xyz vf10xyz, vf08xyz, vf10z        	nop
+	mulw.xyz vf08xyz, vf08xyz, vf10w        	sq.xyz vf05xyz, -12(vi09)
+	itof0.xyzw vf05xyzw, vf14xyzw           	sq.xyz vf05xyz, -2(vi09)
+	mul.xyzw vf12xyzw, vf13xyzw, vf28xyzw   	nop
+	add.xyz vf13xyz, vf09xyz, vf10xyz       	iaddiu vi06, vi06, 7
+	add.xyz vf14xyz, vf11xyz, vf10xyz       	lq.xyz vf10xyz, -7(vi06)
+	add.xyz vf07xyz, vf11xyz, vf08xyz       	sq.xyz vf07xyz, -4(vi09)
+	add.xyz vf11xyz, vf09xyz, vf08xyz       	nop
+	ftoi0.xyzw vf12xyzw, vf12xyzw           	nop
+	add.xyz vf09xyz, vf14xyz, vf10xyz       	nop
+	add.xyz vf08xyz, vf13xyz, vf10xyz       	nop
+	add.xyz vf07xyz, vf07xyz, vf10xyz       	nop
+	add.xyz vf10xyz, vf11xyz, vf10xyz       	nop
+	maddax.xyw accxyw, vf01xyw, vf09x       	nop
+	madday.xyw accxyw, vf02xyw, vf09y       	nop
+	maddz.xyzw vf09xyzw, vf03xyzw, vf09z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	maddax.xyw accxyw, vf01xyw, vf08x       	nop
+	madday.xyw accxyw, vf02xyw, vf08y       	nop
+	maddz.xyzw vf08xyzw, vf03xyzw, vf08z    	div q, vf00w, vf09w
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	mul.xy vf11xy, vf09xy, vf24xy           	nop
+	maddax.xyw accxyw, vf01xyw, vf07x       	nop
+	madday.xyw accxyw, vf02xyw, vf07y       	nop
+	maddz.xyzw vf07xyzw, vf03xyzw, vf07z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	addq.x vf26x, vf00x, q                  	div q, vf00w, vf08w
+	maddax.xyw accxyw, vf01xyw, vf10x       	nop
+	madday.xyw accxyw, vf02xyw, vf10y       	nop
+	mul.xy vf12xy, vf07xy, vf24xy           	sq.xyzw vf12xyzw, -11(vi09)
+	maddz.xyzw vf10xyzw, vf03xyzw, vf10z    	nop
+	adda.z accz, vf00z, vf26z               	nop
+	mulx.xyz vf13xyz, vf09xyz, vf26x        	nop
+	maddw.z vf11z, vf24z, vf09w             	div q, vf00w, vf07w
+	mulq.xyz vf14xyz, vf08xyz, q            	nop
+	maddw.z vf12z, vf24z, vf07w             	nop
+	mul.xy vf09xy, vf10xy, vf24xy           	nop
+	maddw.z vf09z, vf24z, vf10w             	nop
+	add.xyz vf13xyz, vf13xyz, vf30xyz       	nop
+	mul.xy vf08xy, vf08xy, vf24xy           	fcset 0
+	clipw.xyz vf11xyz, vf09w                	div q, vf00w, vf10w
+	add.xyz vf14xyz, vf14xyz, vf30xyz       	nop
+	maddw.z vf08z, vf24z, vf08w             	nop
+	addq.y vf11y, vf00y, q                  	nop
+	clipw.xyz vf12xyz, vf07w                	nop
+	ftoi4.xyz vf13xyz, vf13xyz              	nop
+	clipw.xyz vf09xyz, vf10w                	nop
+	addq.z vf01z, vf00z, q                  	nop
+	ftoi4.xyz vf09xyz, vf14xyz              	nop
+	clipw.xyz vf08xyz, vf08w                	isubiu vi07, vi07, 1
+	muly[i].xyz vf08xyz, vf07xyz, vf11y     	loi 0.000244140625
+	mulz.xyz vf10xyz, vf10xyz, vf01z        	sq.xyz vf13xyz, -10(vi09)
+	muli.xyzw vf05xyzw, vf05xyzw, i         	sq.xyz vf13xyz, -1(vi09)
+	muli.xyzw vf06xyzw, vf06xyzw, i         	sq.xyz vf09xyz, -3(vi09)
+	add.xyz vf08xyz, vf08xyz, vf30xyz       	iblez vi07, uvquad_one
+	add.xyz vf07xyz, vf10xyz, vf30xyz       	fcand vi01, 0xffffff
+	addw.z vf10z, vf00z, vf00w              	nop
+	addw.z vf09z, vf00z, vf00w              	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	addz.x vf10x, vf00x, vf05z              	nop
+	addz.x vf09x, vf00x, vf06z              	lq.xyzw vf11xyzw, 1(vi06)
+	addw.z vf05z, vf00z, vf00w              	lq.xyzw vf13xyzw, 2(vi06)
+	addw.z vf06z, vf00z, vf00w              	lq.xyz vf14xyz, 3(vi06)
+	addw.y vf10y, vf00y, vf05w              	nop
+	addw.y vf09y, vf00y, vf06w              	lq.xyzw vf17xyzw, 13(vi06)
+	itof0.xyzw vf15xyzw, vf13xyzw           	lq.xyz vf12xyz, 4(vi06)
+	mulx.xyz vf13xyz, vf14xyz, vf11x        	lq.xyzw vf16xyzw, 12(vi06)
+	muly.xyz vf10xyz, vf14xyz, vf11y        	sq.xyz vf10xyz, 3(vi09)
+	itof0.xyzw vf06xyzw, vf17xyzw           	sq.xyz vf06xyz, 5(vi09)
+	mulz.xyz vf11xyz, vf12xyz, vf11z        	nop
+	mulw.xyz vf12xyz, vf12xyz, vf11w        	sq.xyz vf05xyz, 0(vi09)
+	itof0.xyzw vf05xyzw, vf16xyzw           	sq.xyz vf05xyz, 10(vi09)
+	mul.xyzw vf14xyzw, vf15xyzw, vf28xyzw   	nop
+	add.xyz vf16xyz, vf13xyz, vf11xyz       	nop
+	add.xyz vf15xyz, vf10xyz, vf11xyz       	lq.xyz vf11xyz, 0(vi06)
+	add.xyz vf09xyz, vf13xyz, vf12xyz       	sq.xyz vf09xyz, 8(vi09)
+	add.xyz vf13xyz, vf10xyz, vf12xyz       	nop
+	ftoi0.xyzw vf14xyzw, vf14xyzw           	nop
+	add.xyz vf10xyz, vf16xyz, vf11xyz       	nop
+	add.xyz vf12xyz, vf15xyz, vf11xyz       	nop
+	add.xyz vf09xyz, vf09xyz, vf11xyz       	nop
+	add.xyz vf11xyz, vf13xyz, vf11xyz       	nop
+	maddax.xyw accxyw, vf01xyw, vf10x       	nop
+	madday.xyw accxyw, vf02xyw, vf10y       	nop
+	maddz.xyzw vf10xyzw, vf03xyzw, vf10z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	maddax.xyw accxyw, vf01xyw, vf12x       	nop
+	madday.xyw accxyw, vf02xyw, vf12y       	nop
+	maddz.xyzw vf12xyzw, vf03xyzw, vf12z    	div q, vf00w, vf10w
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	mul.xy vf13xy, vf10xy, vf24xy           	nop
+	maddax.xyw accxyw, vf01xyw, vf09x       	nop
+	madday.xyw accxyw, vf02xyw, vf09y       	nop
+	maddz.xyzw vf09xyzw, vf03xyzw, vf09z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	addq.x vf26x, vf00x, q                  	nop
+	maddax.xyw accxyw, vf01xyw, vf11x       	div q, vf00w, vf12w
+	madday.xyw accxyw, vf02xyw, vf11y       	nop
+	mul.xy vf14xy, vf09xy, vf24xy           	sq.xyzw vf14xyzw, 1(vi09)
+	maddz.xyzw vf11xyzw, vf03xyzw, vf11z    	nop
+	adda.z accz, vf00z, vf26z               	nop
+	mulx.xyz vf15xyz, vf10xyz, vf26x        	nop
+	maddw.z vf13z, vf24z, vf10w             	nop
+	mulq.xyz vf16xyz, vf12xyz, q            	div q, vf00w, vf09w
+	maddw.z vf14z, vf24z, vf09w             	nop
+	mul.xy vf10xy, vf11xy, vf24xy           	nop
+	maddw.z vf10z, vf24z, vf11w             	nop
+	add.xyz vf15xyz, vf15xyz, vf30xyz       	nop
+	mul.xy vf12xy, vf12xy, vf24xy           	nop
+	clipw.xyz vf13xyz, vf10w                	nop
+	add.xyz vf16xyz, vf16xyz, vf30xyz       	div q, vf00w, vf11w
+	maddw.z vf12z, vf24z, vf12w             	nop
+	addq.y vf13y, vf00y, q                  	nop
+	clipw.xyz vf14xyz, vf09w                	iaddiu vi09, vi09, 12
+	ftoi4.xyz vf15xyz, vf15xyz              	iaddiu vi01, vi01, 0x7fff
+	clipw.xyz vf10xyz, vf11w                	isw.w vi01, -18(vi09)w
+	ftoi4.xyz vf14xyz, vf16xyz              	isw.w vi01, -13(vi09)w
+	addq.z vf01z, vf00z, q                  	iaddiu vi06, vi06, 7
+	clipw.xyz vf12xyz, vf12w                	isubiu vi07, vi07, 1
+	muly[i].xyz vf10xyz, vf09xyz, vf13y     	loi 0.000244140625
+	ftoi4.xyz vf09xyz, vf08xyz              	sq.xyz vf15xyz, -10(vi09)
+	mulz.xyz vf11xyz, vf11xyz, vf01z        	sq.xyz vf15xyz, -1(vi09)
+	ftoi4.xyz vf12xyz, vf07xyz              	sq.xyz vf14xyz, -3(vi09)
+	add.xyz vf08xyz, vf10xyz, vf30xyz       	fcand vi01, 0xffffff
+	muli.xyzw vf05xyzw, vf05xyzw, i         	sq.xyz vf09xyz, -20(vi09)
+	add.xyz vf07xyz, vf11xyz, vf30xyz       	iblez vi07, uvquad_finish
+	muli.xyzw vf06xyzw, vf06xyzw, i         	sq.xyz vf12xyz, -18(vi09)
+	; the quads after the first two
+uvquad_loop:
+	addw.z vf13z, vf00z, vf00w              	lq.xyzw vf10xyzw, 1(vi06)
+	addw.z vf09z, vf00z, vf00w              	lq.xyzw vf14xyzw, 2(vi06)
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	lq.xyz vf15xyz, 3(vi06)
+	addz.x vf13x, vf00x, vf05z              	lq.xyz vf11xyz, 4(vi06)
+	addz.x vf09x, vf00x, vf06z              	iaddiu vi09, vi09, 12
+	addw.z vf05z, vf00z, vf00w              	lq.xyzw vf18xyzw, 13(vi06)
+	addw.z vf06z, vf00z, vf00w              	iaddiu vi01, vi01, 0x7fff
+	addw.y vf13y, vf00y, vf05w              	isw.w vi01, -18(vi09)w
+	addw.y vf09y, vf00y, vf06w              	lq.xyzw vf17xyzw, 12(vi06)
+	itof0.xyzw vf16xyzw, vf14xyzw           	sq.xyz vf05xyz, -12(vi09)
+	mulx.xyz vf14xyz, vf15xyz, vf10x        	sq.xyz vf06xyz, -7(vi09)
+	muly.xyz vf13xyz, vf15xyz, vf10y        	sq.xyz vf13xyz, -9(vi09)
+	itof0.xyzw vf06xyzw, vf18xyzw           	sq.xyz vf12xyz, -29(vi09)
+	mulz.xyz vf12xyz, vf11xyz, vf10z        	sq.xyz vf09xyz, -4(vi09)
+	mulw.xyz vf10xyz, vf11xyz, vf10w        	sq.xyz vf05xyz, -2(vi09)
+	itof0.xyzw vf05xyzw, vf17xyzw           	isw.w vi01, -13(vi09)w
+	mul.xyzw vf15xyzw, vf16xyzw, vf28xyzw   	iaddiu vi06, vi06, 7
+	add.xyz vf11xyz, vf14xyz, vf12xyz       	nop
+	add.xyz vf09xyz, vf13xyz, vf12xyz       	lq.xyz vf12xyz, -7(vi06)
+	add.xyz vf16xyz, vf14xyz, vf10xyz       	nop
+	add.xyz vf14xyz, vf13xyz, vf10xyz       	nop
+	ftoi0.xyzw vf13xyzw, vf15xyzw           	nop
+	add.xyz vf11xyz, vf11xyz, vf12xyz       	nop
+	add.xyz vf09xyz, vf09xyz, vf12xyz       	nop
+	add.xyz vf10xyz, vf16xyz, vf12xyz       	nop
+	add.xyz vf12xyz, vf14xyz, vf12xyz       	sq.xyzw vf13xyzw, -11(vi09)
+	maddax.xyw accxyw, vf01xyw, vf11x       	nop
+	madday.xyw accxyw, vf02xyw, vf11y       	nop
+	maddz.xyzw vf11xyzw, vf03xyzw, vf11z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	maddax.xyw accxyw, vf01xyw, vf09x       	nop
+	madday.xyw accxyw, vf02xyw, vf09y       	nop
+	maddz.xyzw vf09xyzw, vf03xyzw, vf09z    	div q, vf00w, vf11w
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	mul.xy vf13xy, vf11xy, vf24xy           	nop
+	maddax.xyw accxyw, vf01xyw, vf10x       	nop
+	madday.xyw accxyw, vf02xyw, vf10y       	nop
+	maddz.xyzw vf10xyzw, vf03xyzw, vf10z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	addq.x vf26x, vf00x, q                  	nop
+	maddax.xyw accxyw, vf01xyw, vf12x       	div q, vf00w, vf09w
+	madday.xyw accxyw, vf02xyw, vf12y       	nop
+	mul.xy vf14xy, vf10xy, vf24xy           	nop
+	maddz.xyzw vf12xyzw, vf03xyzw, vf12z    	nop
+	adda.z accz, vf00z, vf26z               	nop
+	mulx.xyz vf15xyz, vf11xyz, vf26x        	nop
+	maddw.z vf13z, vf24z, vf11w             	nop
+	mulq.xyz vf16xyz, vf09xyz, q            	div q, vf00w, vf10w
+	maddw.z vf14z, vf24z, vf10w             	nop
+	mul.xy vf11xy, vf12xy, vf24xy           	nop
+	maddw.z vf11z, vf24z, vf12w             	nop
+	add.xyz vf15xyz, vf15xyz, vf30xyz       	nop
+	mul.xy vf09xy, vf09xy, vf24xy           	nop
+	clipw.xyz vf13xyz, vf11w                	nop
+	add.xyz vf16xyz, vf16xyz, vf30xyz       	div q, vf00w, vf12w
+	maddw.z vf09z, vf24z, vf09w             	nop
+	addq.y vf13y, vf00y, q                  	nop
+	clipw.xyz vf14xyz, vf10w                	nop
+	ftoi4.xyz vf14xyz, vf15xyz              	nop
+	clipw.xyz vf11xyz, vf12w                	nop
+	ftoi4.xyz vf15xyz, vf16xyz              	nop
+	addq.z vf01z, vf00z, q                  	nop
+	clipw.xyz vf09xyz, vf09w                	sq.xyz vf14xyz, -10(vi09)
+	muly.xyz vf11xyz, vf10xyz, vf13y        	sq.xyz vf14xyz, -1(vi09)
+	ftoi4.xyz vf09xyz, vf08xyz              	sq.xyz vf15xyz, -3(vi09)
+	mulz.xyz vf10xyz, vf12xyz, vf01z        	isubiu vi07, vi07, 1
+	ftoi4.xyz vf12xyz, vf07xyz              	fcand vi01, 0xffffff
+	add[i].xyz vf08xyz, vf11xyz, vf30xyz    	loi 0.000244140625
+	muli.xyzw vf05xyzw, vf05xyzw, i         	sq.xyz vf09xyz, -20(vi09)
+	add.xyz vf07xyz, vf10xyz, vf30xyz       	ibgtz vi07, uvquad_loop
+	muli.xyzw vf06xyzw, vf06xyzw, i         	sq.xyz vf12xyz, -18(vi09)
+	; the last quad's stores
+uvquad_finish:
+	ftoi4.xyz vf08xyz, vf08xyz              	iaddiu vi01, vi01, 0x7fff
+	ftoi4.xyz vf07xyz, vf07xyz              	isw.w vi01, -6(vi09)w
+	nop                                     	sq.xyz vf12xyz, -17(vi09)
+	nop                                     	isw.w vi01, -1(vi09)w
+	nop                                     	sq.xyz vf08xyz, -8(vi09)
+	nop                                     	sq.xyz vf07xyz, -6(vi09)
+	nop                                     	b uvquad_kick
+	nop                                     	sq.xyz vf07xyz, -5(vi09)
+	; a batch of one quad
+uvquad_one:
+	ftoi4.xyz vf08xyz, vf08xyz              	nop
+	ftoi4.xyz vf07xyz, vf07xyz              	iaddiu vi01, vi01, 0x7fff
+	nop                                     	isw.w vi01, -6(vi09)w
+	nop                                     	isw.w vi01, -1(vi09)w
+	nop                                     	sq.xyz vf08xyz, -8(vi09)
+	nop                                     	sq.xyz vf07xyz, -6(vi09)
+	nop                                     	sq.xyz vf07xyz, -5(vi09)
+	; swap the input and output buffers, kick the packet and end the batch
+uvquad_kick:
+	nop                                     	iadd vi06, vi00, vi02
+	nop                                     	iadd vi01, vi00, vi04
+	nop                                     	xgkick vi08
+	nop                                     	iadd vi02, vi00, vi03
+	nop                                     	iadd vi03, vi00, vi06
+	nop[e]                                  	iadd vi04, vi00, vi05
+	nop                                     	iadd vi05, vi00, vi01
+	nop                                     	b uvquad_batch
+	nop                                     	nop
+	.EndMPG
+	.EndDmaData
+
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005D4C00: textured triangles; 207 instruction pairs
+; (CreateTexturedTrianglesMaterialPipeline's program 0: PS2TexturedTrianglesBridgeCallBack without fog)
+;
+; One input element a triangle (PS2TexturedTrianglesInstance). Input: 7 qwords a triangle (VIF offset 210):
+;   +0  the first vertex (x, y, z)
+;   +1  the second vertex, w: the third vertex's u (float)
+;   +2  the third vertex, w: the third vertex's v
+;   +3  the first vertex's colour (bytes)
+;   +4  u, v of the first two vertices (16-bit, 1/4096 units)
+;   +5  the second vertex's colour, +6 the third's
+; Output: 9 qwords a triangle (ST RGBAQ XYZF2 x3), ADC set when a vertex is outside the clip frame.
+; Registers: vi02/vi03 the input buffers, vi04/vi05 the output buffers, vi06 the input, vi07 the triangles left, vi08
+; the GIF tag (kicked), vi09 the output.
+	.global vu_005D4C00
+vu_005D4C00:
+	DMAret *
+	MPG 0, *
+	; the object-to-screen matrix (vf01-vf04) from VU1_MATRIX and the raster's size, the screen offset and
+	; z shift (vf30), the colour scale (vf28), the clip scales and z terms (vf24, vf26)
+	sub.z vf01z, vf01z, vf01z               	mr32.z vf04z, vf00z
+	sub.z vf02z, vf02z, vf02z               	nop
+	sub.z vf03z, vf03z, vf03z               	nop
+	nop[i]                                  	loi 0.5
+	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, VU1_MATRIX(vi00)
+	nop                                     	lq.xyw vf02xyw, VU1_MATRIX+1(vi00)
+	nop                                     	lq.xyw vf03xyw, VU1_MATRIX+2(vi00)
+	nop                                     	lq.xyw vf04xyw, VU1_MATRIX+3(vi00)
+	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, VU1_SCREEN_SHIFT(vi00)
+	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, VU1_SCREEN_OFFSET(vi00)
+	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, VU1_COLOUR_SCALE(vi00)
+	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, VU1_SCREEN_SCALE(vi00)
+	subw.xy vf01xy, vf01xy, vf05w           	nop
+	subw.xy vf02xy, vf02xy, vf06w           	nop
+	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, VU1_CLIP_X(vi00)
+	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, VU1_CLIP_Y(vi00)
+	add.xy vf30xy, vf30xy, vf31xy           	nop
+	nop                                     	mr32.x vf26x, vf26x
+	mul.xy vf01xy, vf01xy, vf29xy           	mr32.x vf24x, vf26x
+	mul.xy vf02xy, vf02xy, vf29xy           	nop
+	mul.xy vf03xy, vf03xy, vf29xy           	nop
+	mul.xyz vf04xyz, vf04xyz, vf29xyz       	nop
+	; the input buffers (TOPS, then the one at the VIF offset) and the two output buffers
+	nop                                     	xtop vi02
+	nop                                     	iaddiu vi03, vi00, 0xd2
+	nop                                     	iaddiu vi04, vi00, 0x1a4
+	nop                                     	iaddiu vi05, vi00, 0x2b3
+	; a batch: the GIF tag, the first two triangles
+tri_batch:
+	nop                                     	iadd vi09, vi00, vi04
+	nop                                     	xitop vi07
+	nop                                     	lq.yzw vf05yzw, SPRITE_GIF_TAG(vi00)
+	nop                                     	iaddiu vi08, vi00, 0x4000
+	nop                                     	iadd vi06, vi00, vi07
+	nop                                     	iadd vi08, vi08, vi08
+	nop                                     	ior vi08, vi08, vi06
+	nop                                     	iadd vi06, vi00, vi02
+	nop                                     	sq.yzw vf05yzw, 0(vi09)
+	nop                                     	lq.xyz vf05xyz, 0(vi06)
+	nop                                     	lq.xyzw vf11xyzw, 1(vi06)
+	nop                                     	lq.xyzw vf09xyzw, 2(vi06)
+	addw.z vf15z, vf00z, vf00w              	lq.xyzw vf06xyzw, 3(vi06)
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	lq.xyzw vf07xyzw, 4(vi06)
+	addw.x vf15x, vf00x, vf11w              	lq.xyzw vf10xyzw, 5(vi06)
+	addw.y vf15y, vf00y, vf09w              	lq.xyzw vf08xyzw, 6(vi06)
+	itof0.xyzw vf12xyzw, vf06xyzw           	nop
+	itof0.xyzw vf07xyzw, vf07xyzw           	nop
+	itof0.xyzw vf10xyzw, vf10xyzw           	move.xyz vf06xyz, vf05xyz
+	itof0.xyzw vf08xyzw, vf08xyzw           	nop
+	mul[i].xyzw vf12xyzw, vf12xyzw, vf28xyzw	loi 0.000244140625
+	muli.xyzw vf07xyzw, vf07xyzw, i         	nop
+	maddax.xyw accxyw, vf01xyw, vf06x       	nop
+	mul.xyzw vf10xyzw, vf10xyzw, vf28xyzw   	isw.x vi08, 0(vi09)x
+	mul.xyzw vf08xyzw, vf08xyzw, vf28xyzw   	iadd vi08, vi00, vi09
+	madday.xyw accxyw, vf02xyw, vf06y       	iaddiu vi09, vi09, 1
+	ftoi0.xyzw vf12xyzw, vf12xyzw           	move.z vf05z, vf15z
+	addz.x vf05x, vf00x, vf07z              	move.z vf07z, vf15z
+	maddz.xyzw vf15xyzw, vf03xyzw, vf06z    	sq.xyz vf15xyz, 6(vi09)
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	addw.y vf05y, vf00y, vf07w              	sq.xyzw vf12xyzw, 1(vi09)
+	ftoi0.xyzw vf06xyzw, vf10xyzw           	sq.xyz vf07xyz, 0(vi09)
+	ftoi0.xyzw vf07xyzw, vf08xyzw           	div q, vf00w, vf15w
+	maddax.xyw accxyw, vf01xyw, vf11x       	iaddiu vi09, vi09, 9
+	mul.xy vf05xy, vf15xy, vf24xy           	sq.xyz vf05xyz, -6(vi09)
+	madday.xyw accxyw, vf02xyw, vf11y       	nop
+	maddz.xyzw vf11xyzw, vf03xyzw, vf11z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	maddax.xyw accxyw, vf01xyw, vf09x       	nop
+	addq.x vf07x, vf00x, q                  	sq.xyzw vf07xyzw, -2(vi09)
+	madday.xyw accxyw, vf02xyw, vf09y       	div q, vf00w, vf11w
+	mul.xy vf06xy, vf11xy, vf24xy           	sq.xyzw vf06xyzw, -5(vi09)
+	maddz.xyzw vf09xyzw, vf03xyzw, vf09z    	nop
+	adda.z accz, vf00z, vf26z               	nop
+	mulx.xyz vf07xyz, vf15xyz, vf07x        	nop
+	maddw.z vf05z, vf24z, vf15w             	nop
+	maddw.z vf06z, vf24z, vf11w             	nop
+	addq.y vf26y, vf00y, q                  	nop
+	mul.xy vf15xy, vf09xy, vf24xy           	div q, vf00w, vf09w
+	maddw.z vf15z, vf24z, vf09w             	nop
+	add.xyz vf07xyz, vf07xyz, vf30xyz       	fcset 0
+	clipw.xyz vf05xyz, vf15w                	nop
+	muly.xyz vf11xyz, vf11xyz, vf26y        	nop
+	clipw.xyz vf06xyz, vf11w                	nop
+	clipw.xyz vf15xyz, vf09w                	isubiu vi07, vi07, 1
+	mulq.xyz vf15xyz, vf09xyz, q            	nop
+	ftoi4.xyz vf09xyz, vf07xyz              	iblez vi07, tri_one
+	add.xyz vf11xyz, vf11xyz, vf30xyz       	iaddiu vi06, vi06, 7
+	nop                                     	lq.xyz vf14xyz, 0(vi06)
+	addw.z vf06z, vf00z, vf00w              	lq.xyzw vf13xyzw, 1(vi06)
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	lq.xyzw vf12xyzw, 2(vi06)
+	add.xyz vf05xyz, vf15xyz, vf30xyz       	lq.xyzw vf16xyzw, 3(vi06)
+	ftoi4.xyz vf08xyz, vf11xyz              	lq.xyzw vf07xyzw, 4(vi06)
+	addw.x vf06x, vf00x, vf13w              	lq.xyzw vf11xyzw, 5(vi06)
+	addw.y vf06y, vf00y, vf12w              	lq.xyzw vf15xyzw, 6(vi06)
+	itof0.xyzw vf16xyzw, vf16xyzw           	nop
+	itof0.xyzw vf07xyzw, vf07xyzw           	nop
+	itof0.xyzw vf14xyzw, vf11xyzw           	move.xyz vf10xyz, vf14xyz
+	itof0.xyzw vf13xyzw, vf15xyzw           	move.xyz vf11xyz, vf13xyz
+	mul[i].xyzw vf16xyzw, vf16xyzw, vf28xyzw	loi 0.000244140625
+	muli.xyzw vf12xyzw, vf07xyzw, i         	move.xyz vf15xyz, vf12xyz
+	maddax.xyw accxyw, vf01xyw, vf10x       	nop
+	mul.xyzw vf14xyzw, vf14xyzw, vf28xyzw   	nop
+	mul.xyzw vf13xyzw, vf13xyzw, vf28xyzw   	nop
+	madday.xyw accxyw, vf02xyw, vf10y       	nop
+	ftoi0.xyzw vf08xyzw, vf16xyzw           	sq.xyz vf08xyz, -4(vi09)
+	addz.x vf07x, vf00x, vf12z              	move.z vf12z, vf06z
+	maddz.xyzw vf09xyzw, vf03xyzw, vf10z    	sq.xyz vf09xyz, -7(vi09)
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	addw.y vf07y, vf00y, vf12w              	nop
+	ftoi0.xyzw vf14xyzw, vf14xyzw           	sq.xyz vf12xyz, 0(vi09)
+	ftoi0.xyzw vf12xyzw, vf13xyzw           	div q, vf00w, vf09w
+	maddax.xyw accxyw, vf01xyw, vf11x       	nop
+	mul.xy vf06xy, vf09xy, vf24xy           	sq.xyz vf06xyz, 6(vi09)
+	madday.xyw accxyw, vf02xyw, vf11y       	nop
+	maddz.xyzw vf11xyzw, vf03xyzw, vf11z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	maddax.xyw accxyw, vf01xyw, vf15x       	nop
+	addq.x vf12x, vf00x, q                  	sq.xyzw vf12xyzw, 7(vi09)
+	madday.xyw accxyw, vf02xyw, vf15y       	div q, vf00w, vf11w
+	mul.xy vf08xy, vf11xy, vf24xy           	sq.xyzw vf08xyzw, 1(vi09)
+	maddz.xyzw vf15xyzw, vf03xyzw, vf15z    	nop
+	adda.z accz, vf00z, vf26z               	nop
+	mulx.xyz vf09xyz, vf09xyz, vf12x        	nop
+	maddw.z vf06z, vf24z, vf09w             	move.z vf07z, vf06z
+	maddw.z vf08z, vf24z, vf11w             	nop
+	addq.y vf13y, vf00y, q                  	nop
+	mul.xy vf12xy, vf15xy, vf24xy           	div q, vf00w, vf15w
+	maddw.z vf12z, vf24z, vf15w             	fcand vi01, 0x3ffff
+	add.xyz vf09xyz, vf09xyz, vf30xyz       	iaddiu vi01, vi01, 0x7fff
+	clipw.xyz vf06xyz, vf09w                	isw.w vi01, -1(vi09)w
+	muly.xyz vf11xyz, vf11xyz, vf13y        	iaddiu vi09, vi09, 9
+	clipw.xyz vf08xyz, vf11w                	iaddiu vi06, vi06, 7
+	clipw.xyz vf12xyz, vf15w                	isubiu vi07, vi07, 1
+	mulq.xyz vf15xyz, vf15xyz, q            	sq.xyz vf07xyz, -6(vi09)
+	ftoi4.xyz vf09xyz, vf09xyz              	iblez vi07, tri_finish
+	add.xyz vf11xyz, vf11xyz, vf30xyz       	sq.xyzw vf14xyzw, -5(vi09)
+	; the triangles after the first two
+tri_loop:
+	addw.z vf06z, vf00z, vf00w              	lq.xyz vf14xyz, 0(vi06)
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	lq.xyzw vf08xyzw, 1(vi06)
+	ftoi4.xyz vf10xyz, vf05xyz              	lq.xyzw vf07xyzw, 2(vi06)
+	ftoi4.xyz vf12xyz, vf11xyz              	lq.xyzw vf11xyzw, 3(vi06)
+	add.xyz vf05xyz, vf15xyz, vf30xyz       	lq.xyzw vf13xyzw, 4(vi06)
+	addw.x vf06x, vf00x, vf08w              	lq.xyzw vf15xyzw, 5(vi06)
+	addw.y vf06y, vf00y, vf07w              	lq.xyzw vf16xyzw, 6(vi06)
+	itof0.xyzw vf11xyzw, vf11xyzw           	nop
+	itof0.xyzw vf14xyzw, vf13xyzw           	move.xyz vf13xyz, vf14xyz
+	itof0.xyzw vf15xyzw, vf15xyzw           	move.xyz vf08xyz, vf08xyz
+	itof0.xyzw vf17xyzw, vf16xyzw           	move.xyz vf07xyz, vf07xyz
+	mul[i].xyzw vf16xyzw, vf11xyzw, vf28xyzw	loi 0.000244140625
+	muli.xyzw vf14xyzw, vf14xyzw, i         	move.z vf11z, vf06z
+	maddax.xyw accxyw, vf01xyw, vf13x       	fcand vi01, 0x3ffff
+	mul.xyzw vf15xyzw, vf15xyzw, vf28xyzw   	iaddiu vi01, vi01, 0x7fff
+	mul.xyzw vf09xyzw, vf17xyzw, vf28xyzw   	sq.xyz vf09xyz, -7(vi09)
+	madday.xyw accxyw, vf02xyw, vf13y       	sq.xyz vf12xyz, -4(vi09)
+	ftoi0.xyzw vf12xyzw, vf16xyzw           	sq.xyz vf06xyz, 6(vi09)
+	addz.x vf11x, vf00x, vf14z              	move.z vf14z, vf06z
+	maddz.xyzw vf06xyzw, vf03xyzw, vf13z    	sq.xyz vf10xyz, -10(vi09)
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	isw.w vi01, -1(vi09)w
+	addw.y vf11y, vf00y, vf14w              	sq.xyzw vf12xyzw, 1(vi09)
+	ftoi0.xyzw vf10xyzw, vf15xyzw           	sq.xyz vf14xyz, 0(vi09)
+	ftoi0.xyzw vf14xyzw, vf09xyzw           	div q, vf00w, vf06w
+	maddax.xyw accxyw, vf01xyw, vf08x       	iaddiu vi09, vi09, 9
+	mul.xy vf09xy, vf06xy, vf24xy           	sq.xyz vf11xyz, -6(vi09)
+	madday.xyw accxyw, vf02xyw, vf08y       	sq.xyzw vf10xyzw, -5(vi09)
+	maddz.xyzw vf08xyzw, vf03xyzw, vf08z    	sq.xyzw vf14xyzw, -2(vi09)
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	iaddiu vi06, vi06, 7
+	maddax.xyw accxyw, vf01xyw, vf07x       	nop
+	addq.x vf14x, vf00x, q                  	nop
+	madday.xyw accxyw, vf02xyw, vf07y       	div q, vf00w, vf08w
+	mul.xy vf10xy, vf08xy, vf24xy           	nop
+	maddz.xyzw vf07xyzw, vf03xyzw, vf07z    	nop
+	adda.z accz, vf00z, vf26z               	nop
+	mulx.xyz vf06xyz, vf06xyz, vf14x        	nop
+	maddw.z vf09z, vf24z, vf06w             	nop
+	maddw.z vf10z, vf24z, vf08w             	nop
+	addq.y vf15y, vf00y, q                  	nop
+	mul.xy vf14xy, vf07xy, vf24xy           	div q, vf00w, vf07w
+	maddw.z vf14z, vf24z, vf07w             	nop
+	add.xyz vf06xyz, vf06xyz, vf30xyz       	nop
+	clipw.xyz vf09xyz, vf06w                	nop
+	muly.xyz vf08xyz, vf08xyz, vf15y        	nop
+	clipw.xyz vf10xyz, vf08w                	nop
+	clipw.xyz vf14xyz, vf07w                	isubiu vi07, vi07, 1
+	mulq.xyz vf15xyz, vf07xyz, q            	nop
+	ftoi4.xyz vf09xyz, vf06xyz              	ibgtz vi07, tri_loop
+	add.xyz vf11xyz, vf08xyz, vf30xyz       	nop
+	; the last triangle's stores
+tri_finish:
+	add.xyz vf15xyz, vf15xyz, vf30xyz       	nop
+	ftoi4.xyz vf05xyz, vf05xyz              	fcand vi01, 0x3ffff
+	ftoi4.xyz vf11xyz, vf11xyz              	iaddiu vi01, vi01, 0x7fff
+	nop                                     	sq.xyz vf09xyz, -7(vi09)
+	ftoi4.xyz vf15xyz, vf15xyz              	isw.w vi01, -1(vi09)w
+	nop                                     	sq.xyz vf05xyz, -10(vi09)
+	nop                                     	sq.xyz vf11xyz, -4(vi09)
+	nop                                     	b tri_kick
+	nop                                     	sq.xyz vf15xyz, -1(vi09)
+	; a batch of one triangle
+tri_one:
+	add.xyz vf15xyz, vf15xyz, vf30xyz       	nop
+	ftoi4.xyz vf11xyz, vf11xyz              	fcand vi01, 0x3ffff
+	ftoi4.xyz vf15xyz, vf15xyz              	iaddiu vi01, vi01, 0x7fff
+	nop                                     	sq.xyz vf09xyz, -7(vi09)
+	nop                                     	isw.w vi01, -1(vi09)w
+	nop                                     	sq.xyz vf11xyz, -4(vi09)
+	nop                                     	sq.xyz vf15xyz, -1(vi09)
+	; swap the input and output buffers, kick the packet and end the batch
+tri_kick:
+	nop                                     	iadd vi06, vi00, vi02
+	nop                                     	iadd vi01, vi00, vi04
+	nop                                     	xgkick vi08
+	nop                                     	iadd vi02, vi00, vi03
+	nop                                     	iadd vi03, vi00, vi06
+	nop[e]                                  	iadd vi04, vi00, vi05
+	nop                                     	iadd vi05, vi00, vi01
+	nop                                     	b tri_batch
+	nop                                     	nop
+	.EndMPG
+	.EndDmaData
+
+; ---------------------------------------------------------------------------------------------------------------------
+; vu_005D5290: fogged textured triangles; 256 instruction pairs
+; (CreateTexturedTrianglesMaterialPipeline's program 1: PS2TexturedTrianglesBridgeCallBack with fog)
+;
+; As vu_005D4C00 with each vertex's fog: F = max((w - fog end) * fog scale, 0) (vf05 from VU1_FOG).
+; Registers: vi02/vi03 the input buffers, vi04/vi05 the output buffers, vi07 the input, vi08 the triangles left, vi09
+; the GIF tag (kicked), vi10 the output.
+	.global vu_005D5290
+vu_005D5290:
+	DMAret *
+	MPG 0, *
+	; the object-to-screen matrix (vf01-vf04) from VU1_MATRIX and the raster's size, the screen offset and
+	; z shift (vf30), the colour scale (vf28), the clip scales and z terms (vf24, vf26)
+	sub.z vf01z, vf01z, vf01z               	mr32.z vf04z, vf00z
+	sub.z vf02z, vf02z, vf02z               	nop
+	sub.z vf03z, vf03z, vf03z               	nop
+	nop[i]                                  	loi 0.5
+	muli.w vf08w, vf00w, i                  	lq.xyw vf01xyw, VU1_MATRIX(vi00)
+	nop                                     	lq.xyw vf02xyw, VU1_MATRIX+1(vi00)
+	nop                                     	lq.xyw vf03xyw, VU1_MATRIX+2(vi00)
+	nop                                     	lq.xyw vf04xyw, VU1_MATRIX+3(vi00)
+	mul.w vf05w, vf08w, vf01w               	lq.xyz vf30xyz, VU1_SCREEN_SHIFT(vi00)
+	mul.w vf06w, vf08w, vf02w               	lq.xy vf31xy, VU1_SCREEN_OFFSET(vi00)
+	mul.w vf07w, vf08w, vf03w               	lq.xyzw vf28xyzw, VU1_COLOUR_SCALE(vi00)
+	mul.w vf08w, vf08w, vf04w               	lq.xyz vf29xyz, VU1_SCREEN_SCALE(vi00)
+	subw.xy vf01xy, vf01xy, vf05w           	nop
+	subw.xy vf02xy, vf02xy, vf06w           	nop
+	subw.xy vf03xy, vf03xy, vf07w           	lq.xyzw vf26xyzw, VU1_CLIP_X(vi00)
+	subw.xy vf04xy, vf04xy, vf08w           	lq.yz vf24yz, VU1_CLIP_Y(vi00)
+	add.xy vf30xy, vf30xy, vf31xy           	nop
+	nop                                     	mr32.x vf26x, vf26x
+	mul.xy vf01xy, vf01xy, vf29xy           	mr32.x vf24x, vf26x
+	mul.xy vf02xy, vf02xy, vf29xy           	nop
+	mul.xy vf03xy, vf03xy, vf29xy           	nop
+	mul.xyz vf04xyz, vf04xyz, vf29xyz       	nop
+	; the fog constants (vf05), the input buffers (TOPS, then the one at the VIF offset) and the two output buffers
+	nop                                     	lq.zw vf05zw, VU1_FOG(vi00)
+	nop[i]                                  	loi 255.0
+	addi.y vf05y, vf00y, i                  	xtop vi02
+	nop                                     	iaddiu vi06, vi00, 0x7fff
+	nop                                     	iaddiu vi03, vi00, 0xd2
+	nop                                     	mr32.xyz vf05xyz, vf05xyz
+	nop                                     	iaddiu vi04, vi00, 0x1a4
+	nop                                     	iaddiu vi05, vi00, 0x2b3
+	nop                                     	iaddiu vi06, vi06, 1
+	nop                                     	mr32.xyw vf05xyw, vf05xyw
+	; a batch: the GIF tag, the first two triangles
+tri_fog_batch:
+	nop                                     	iadd vi10, vi00, vi04
+	nop                                     	xitop vi08
+	nop                                     	lq.yzw vf06yzw, SPRITE_GIF_TAG(vi00)
+	nop                                     	iaddiu vi09, vi00, 0x4000
+	nop                                     	iadd vi07, vi00, vi08
+	nop                                     	iadd vi09, vi09, vi09
+	nop                                     	ior vi09, vi09, vi07
+	nop                                     	iadd vi07, vi00, vi02
+	nop                                     	sq.yzw vf06yzw, 0(vi10)
+	nop                                     	lq.xyz vf06xyz, 0(vi07)
+	nop                                     	lq.xyzw vf10xyzw, 1(vi07)
+	nop                                     	lq.xyzw vf07xyzw, 2(vi07)
+	addw.z vf11z, vf00z, vf00w              	lq.xyzw vf15xyzw, 3(vi07)
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	lq.xyzw vf12xyzw, 4(vi07)
+	addw.x vf11x, vf00x, vf10w              	lq.xyzw vf08xyzw, 5(vi07)
+	addw.y vf11y, vf00y, vf07w              	lq.xyzw vf13xyzw, 6(vi07)
+	itof0.xyzw vf15xyzw, vf15xyzw           	nop
+	itof0.xyzw vf12xyzw, vf12xyzw           	nop
+	itof0.xyzw vf08xyzw, vf08xyzw           	nop
+	itof0.xyzw vf13xyzw, vf13xyzw           	move.xyz vf09xyz, vf06xyz
+	mul[i].xyzw vf15xyzw, vf15xyzw, vf28xyzw	loi 0.000244140625
+	muli.xyzw vf12xyzw, vf12xyzw, i         	nop
+	mul.xyzw vf14xyzw, vf08xyzw, vf28xyzw   	nop
+	maddax.xyw accxyw, vf01xyw, vf09x       	nop
+	mul.xyzw vf13xyzw, vf13xyzw, vf28xyzw   	isw.x vi09, 0(vi10)x
+	madday.xyw accxyw, vf02xyw, vf09y       	iadd vi09, vi00, vi10
+	addz.x vf06x, vf00x, vf12z              	iaddiu vi10, vi10, 1
+	ftoi0.xyzw vf15xyzw, vf15xyzw           	move.z vf12z, vf11z
+	maddz.xyzw vf10xyzw, vf03xyzw, vf09z    	move.xyz vf08xyz, vf10xyz
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	move.z vf06z, vf11z
+	addw.y vf06y, vf00y, vf12w              	sq.xyz vf11xyz, 6(vi10)
+	ftoi0.xyzw vf12xyzw, vf14xyzw           	sq.xyz vf12xyz, 0(vi10)
+	ftoi0.xyzw vf11xyzw, vf13xyzw           	div q, vf00w, vf10w
+	maddax.xyw accxyw, vf01xyw, vf08x       	nop
+	mul.xy vf06xy, vf10xy, vf24xy           	sq.xyz vf06xyz, 3(vi10)
+	suby.w vf30w, vf10w, vf05y              	nop
+	madday.xyw accxyw, vf02xyw, vf08y       	nop
+	maddz.xyzw vf11xyzw, vf03xyzw, vf08z    	sq.xyzw vf11xyzw, 7(vi10)
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	addq.x vf12x, vf00x, q                  	sq.xyzw vf12xyzw, 4(vi10)
+	maddax.xyw accxyw, vf01xyw, vf07x       	nop
+	mulx.w vf24w, vf30w, vf05x              	nop
+	madday.xyw accxyw, vf02xyw, vf07y       	nop
+	mul.xy vf08xy, vf11xy, vf24xy           	div q, vf00w, vf11w
+	suby.w vf30w, vf11w, vf05y              	nop
+	maddz.xyzw vf07xyzw, vf03xyzw, vf07z    	nop
+	adda.z accz, vf00z, vf26z               	nop
+	mulx.xyz vf10xyz, vf10xyz, vf12x        	nop
+	max.w vf24w, vf24w, vf00w               	nop
+	maddw.z vf06z, vf24z, vf10w             	nop
+	addq.y vf26y, vf00y, q                  	nop
+	mulx.w vf06w, vf30w, vf05x              	nop
+	suby.w vf30w, vf07w, vf05y              	nop
+	maddw.z vf08z, vf24z, vf11w             	nop
+	add.xyz vf12xyz, vf10xyz, vf30xyz       	nop
+	mul.xy vf09xy, vf07xy, vf24xy           	nop
+	muly.xyz vf11xyz, vf11xyz, vf26y        	nop
+	mini.w vf12w, vf24w, vf05w              	nop
+	maddw.z vf09z, vf24z, vf07w             	nop
+	max.w vf24w, vf06w, vf00w               	fcset 0
+	clipw.xyz vf06xyz, vf10w                	nop
+	mulx.w vf30w, vf30w, vf05x              	div q, vf00w, vf07w
+	clipw.xyz vf08xyz, vf11w                	nop
+	ftoi4.xyzw vf06xyzw, vf12xyzw           	iaddiu vi07, vi07, 7
+	add.xyz vf11xyz, vf11xyz, vf30xyz       	isubiu vi08, vi08, 1
+	clipw.xyz vf09xyz, vf07w                	sq.xyzw vf15xyzw, 1(vi10)
+	mini.w vf11w, vf24w, vf05w              	iaddiu vi10, vi10, 9
+	max.w vf30w, vf30w, vf00w               	iblez vi08, tri_fog_one
+	mulq.xyz vf10xyz, vf07xyz, q            	sq.xyzw vf06xyzw, -7(vi10)
+	addw.z vf06z, vf00z, vf00w              	lq.xyz vf13xyz, 0(vi07)
+	ftoi4.xyzw vf09xyzw, vf11xyzw           	lq.xyzw vf11xyzw, 1(vi07)
+	mini.w vf08w, vf30w, vf05w              	lq.xyzw vf07xyzw, 2(vi07)
+	add.xyz vf08xyz, vf10xyz, vf30xyz       	lq.xyzw vf15xyzw, 3(vi07)
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	lq.xyzw vf12xyzw, 4(vi07)
+	addw.x vf06x, vf00x, vf11w              	lq.xyzw vf10xyzw, 5(vi07)
+	addw.y vf06y, vf00y, vf07w              	lq.xyzw vf16xyzw, 6(vi07)
+	itof0.xyzw vf15xyzw, vf15xyzw           	nop
+	itof0.xyzw vf12xyzw, vf12xyzw           	nop
+	itof0.xyzw vf14xyzw, vf10xyzw           	move.xyz vf10xyz, vf13xyz
+	itof0.xyzw vf16xyzw, vf16xyzw           	nop
+	mul[i].xyzw vf15xyzw, vf15xyzw, vf28xyzw	loi 0.000244140625
+	muli.xyzw vf13xyzw, vf12xyzw, i         	nop
+	maddax.xyw accxyw, vf01xyw, vf10x       	nop
+	mul.xyzw vf14xyzw, vf14xyzw, vf28xyzw   	nop
+	mul.xyzw vf09xyzw, vf16xyzw, vf28xyzw   	sq.xyzw vf09xyzw, -4(vi10)
+	madday.xyw accxyw, vf02xyw, vf10y       	nop
+	ftoi0.xyzw vf15xyzw, vf15xyzw           	nop
+	addz.x vf12x, vf00x, vf13z              	move.z vf13z, vf06z
+	maddz.xyzw vf10xyzw, vf03xyzw, vf10z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	addw.y vf12y, vf00y, vf13w              	nop
+	ftoi0.xyzw vf13xyzw, vf14xyzw           	sq.xyz vf13xyz, 0(vi10)
+	ftoi0.xyzw vf09xyzw, vf09xyzw           	div q, vf00w, vf10w
+	maddax.xyw accxyw, vf01xyw, vf11x       	nop
+	mul.xy vf06xy, vf10xy, vf24xy           	sq.xyz vf06xyz, 6(vi10)
+	suby.w vf30w, vf10w, vf05y              	nop
+	madday.xyw accxyw, vf02xyw, vf11y       	nop
+	maddz.xyzw vf11xyzw, vf03xyzw, vf11z    	nop
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	nop
+	addq.x vf13x, vf00x, q                  	sq.xyzw vf13xyzw, 4(vi10)
+	maddax.xyw accxyw, vf01xyw, vf07x       	nop
+	mulx.w vf24w, vf30w, vf05x              	nop
+	madday.xyw accxyw, vf02xyw, vf07y       	sq.xyzw vf09xyzw, 7(vi10)
+	mul.xy vf09xy, vf11xy, vf24xy           	div q, vf00w, vf11w
+	suby.w vf30w, vf11w, vf05y              	nop
+	maddz.xyzw vf07xyzw, vf03xyzw, vf07z    	nop
+	adda.z accz, vf00z, vf26z               	nop
+	mulx.xyz vf10xyz, vf10xyz, vf13x        	nop
+	max.w vf24w, vf24w, vf00w               	nop
+	maddw.z vf06z, vf24z, vf10w             	move.z vf12z, vf06z
+	addq.y vf26y, vf00y, q                  	nop
+	mulx.w vf06w, vf30w, vf05x              	nop
+	suby.w vf30w, vf07w, vf05y              	nop
+	maddw.z vf09z, vf24z, vf11w             	nop
+	add.xyz vf13xyz, vf10xyz, vf30xyz       	div q, vf00w, vf07w
+	mul.xy vf12xy, vf07xy, vf24xy           	sq.xyz vf12xyz, 3(vi10)
+	muly.xyz vf11xyz, vf11xyz, vf26y        	nop
+	mini.w vf13w, vf24w, vf05w              	nop
+	maddw.z vf12z, vf24z, vf07w             	nop
+	max.w vf24w, vf06w, vf00w               	nop
+	clipw.xyz vf06xyz, vf10w                	nop
+	mulq.xyz vf10xyz, vf07xyz, q            	iaddiu vi10, vi10, 9
+	mulx.w vf30w, vf30w, vf05x              	iaddiu vi07, vi07, 7
+	clipw.xyz vf09xyz, vf11w                	fcand vi01, 0x3ffff
+	ftoi4.xyzw vf09xyzw, vf13xyzw           	iaddiu vi01, vi01, 0x7fff
+	add.xyz vf11xyz, vf11xyz, vf30xyz       	iand vi01, vi01, vi06
+	clipw.xyz vf12xyz, vf07w                	isubiu vi08, vi08, 1
+	mini.w vf11w, vf24w, vf05w              	sq.xyzw vf15xyzw, -8(vi10)
+	max.w vf30w, vf30w, vf00w               	iblez vi08, tri_fog_finish
+	ftoi4.xyzw vf08xyzw, vf08xyzw           	sq.xyzw vf09xyzw, -7(vi10)
+	; the triangles after the first two
+tri_fog_loop:
+	addw.z vf09z, vf00z, vf00w              	lq.xyz vf14xyz, 0(vi07)
+	ftoi4.xyzw vf07xyzw, vf11xyzw           	lq.xyzw vf11xyzw, 1(vi07)
+	mini.w vf06w, vf30w, vf05w              	lq.xyzw vf13xyzw, 2(vi07)
+	add.xyz vf06xyz, vf10xyz, vf30xyz       	lq.xyzw vf17xyzw, 3(vi07)
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	lq.xyzw vf10xyzw, 4(vi07)
+	addw.x vf09x, vf00x, vf11w              	lq.xyzw vf16xyzw, 5(vi07)
+	addw.y vf09y, vf00y, vf13w              	lq.xyzw vf12xyzw, 6(vi07)
+	itof0.xyzw vf17xyzw, vf17xyzw           	nop
+	itof0.xyzw vf10xyzw, vf10xyzw           	nop
+	itof0.xyzw vf16xyzw, vf16xyzw           	move.xyz vf15xyz, vf14xyz
+	itof0.xyzw vf18xyzw, vf12xyzw           	nop
+	mul[i].xyzw vf17xyzw, vf17xyzw, vf28xyzw	loi 0.000244140625
+	muli.xyzw vf14xyzw, vf10xyzw, i         	move.z vf12z, vf09z
+	maddax.xyw accxyw, vf01xyw, vf15x       	move.xyz vf10xyz, vf13xyz
+	mul.xyzw vf16xyzw, vf16xyzw, vf28xyzw   	move.xyz vf11xyz, vf11xyz
+	mul.xyzw vf13xyzw, vf18xyzw, vf28xyzw   	sq.xyzw vf07xyzw, -4(vi10)
+	madday.xyw accxyw, vf02xyw, vf15y       	mtir vi11, vf08w
+	ftoi0.xyzw vf17xyzw, vf17xyzw           	ior vi01, vi11, vi01
+	addz.x vf12x, vf00x, vf14z              	move.z vf14z, vf09z
+	maddz.xyzw vf07xyzw, vf03xyzw, vf15z    	mfir.w vf08w, vi01
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	sq.xyz vf09xyz, 6(vi10)
+	addw.y vf12y, vf00y, vf14w              	sq.xyzw vf17xyzw, 1(vi10)
+	ftoi0.xyzw vf14xyzw, vf16xyzw           	sq.xyz vf14xyz, 0(vi10)
+	ftoi0.xyzw vf13xyzw, vf13xyzw           	div q, vf00w, vf07w
+	maddax.xyw accxyw, vf01xyw, vf11x       	sq.xyzw vf08xyzw, -10(vi10)
+	mul.xy vf09xy, vf07xy, vf24xy           	sq.xyz vf12xyz, 3(vi10)
+	suby.w vf30w, vf07w, vf05y              	sq.xyzw vf14xyzw, 4(vi10)
+	madday.xyw accxyw, vf02xyw, vf11y       	sq.xyzw vf13xyzw, 7(vi10)
+	maddz.xyzw vf08xyzw, vf03xyzw, vf11z    	iaddiu vi10, vi10, 9
+	mulaw.xyzw accxyzw, vf04xyzw, vf00w     	iaddiu vi07, vi07, 7
+	addq.x vf13x, vf00x, q                  	nop
+	maddax.xyw accxyw, vf01xyw, vf10x       	nop
+	mulx.w vf30w, vf30w, vf05x              	nop
+	madday.xyw accxyw, vf02xyw, vf10y       	nop
+	mul.xy vf11xy, vf08xy, vf24xy           	div q, vf00w, vf08w
+	suby.w vf24w, vf08w, vf05y              	nop
+	maddz.xyzw vf10xyzw, vf03xyzw, vf10z    	nop
+	adda.z accz, vf00z, vf26z               	nop
+	mulx.xyz vf07xyz, vf07xyz, vf13x        	nop
+	max.w vf30w, vf30w, vf00w               	nop
+	maddw.z vf09z, vf24z, vf07w             	nop
+	addq.y vf14y, vf00y, q                  	nop
+	mulx.w vf11w, vf24w, vf05x              	nop
+	suby.w vf24w, vf10w, vf05y              	nop
+	maddw.z vf11z, vf24z, vf08w             	nop
+	add.xyz vf13xyz, vf07xyz, vf30xyz       	div q, vf00w, vf10w
+	mul.xy vf07xy, vf10xy, vf24xy           	fcand vi01, 0x3ffff
+	muly.xyz vf08xyz, vf08xyz, vf14y        	iaddiu vi01, vi01, 0x7fff
+	mini.w vf13w, vf30w, vf05w              	iand vi01, vi01, vi06
+	maddw.z vf07z, vf24z, vf10w             	nop
+	max.w vf30w, vf11w, vf00w               	nop
+	clipw.xyz vf09xyz, vf07w                	nop
+	mulq.xyz vf10xyz, vf10xyz, q            	nop
+	mulx.w vf24w, vf24w, vf05x              	nop
+	clipw.xyz vf11xyz, vf08w                	nop
+	ftoi4.xyzw vf13xyzw, vf13xyzw           	nop
+	add.xyz vf11xyz, vf08xyz, vf30xyz       	nop
+	clipw.xyz vf07xyz, vf10w                	isubiu vi08, vi08, 1
+	mini.w vf11w, vf30w, vf05w              	nop
+	max.w vf30w, vf24w, vf00w               	ibgtz vi08, tri_fog_loop
+	ftoi4.xyzw vf08xyzw, vf06xyzw           	sq.xyzw vf13xyzw, -7(vi10)
+	; the last triangle's stores
+tri_fog_finish:
+	add.xyz vf10xyz, vf10xyz, vf30xyz       	nop
+	mini.w vf10w, vf30w, vf05w              	nop
+	nop                                     	mtir vi07, vf08w
+	nop                                     	ior vi01, vi07, vi01
+	ftoi4.xyzw vf10xyzw, vf10xyzw           	mfir.w vf08w, vi01
+	nop                                     	fcand vi01, 0x3ffff
+	nop                                     	iaddiu vi01, vi01, 0x7fff
+	ftoi4.xyzw vf11xyzw, vf11xyzw           	iand vi01, vi01, vi06
+	nop                                     	mtir vi07, vf10w
+	nop                                     	ior vi01, vi07, vi01
+	nop                                     	mfir.w vf10w, vi01
+	nop                                     	sq.xyzw vf11xyzw, -4(vi10)
+	nop                                     	sq.xyzw vf08xyzw, -10(vi10)
+	nop                                     	b tri_fog_kick
+	nop                                     	sq.xyzw vf10xyzw, -1(vi10)
+	; a batch of one triangle
+tri_fog_one:
+	mini.w vf10w, vf30w, vf05w              	fcand vi01, 0x3ffff
+	add.xyz vf10xyz, vf10xyz, vf30xyz       	iaddiu vi01, vi01, 0x7fff
+	nop                                     	iand vi01, vi01, vi06
+	ftoi4.xyzw vf10xyzw, vf10xyzw           	nop
+	nop                                     	mtir vi07, vf10w
+	ftoi4.xyzw vf11xyzw, vf11xyzw           	ior vi01, vi07, vi01
+	nop                                     	mfir.w vf10w, vi01
+	nop                                     	sq.xyzw vf11xyzw, -4(vi10)
+	nop                                     	sq.xyzw vf10xyzw, -1(vi10)
+	; swap the input and output buffers, kick the packet and end the batch
+tri_fog_kick:
+	nop                                     	iadd vi07, vi00, vi02
+	nop                                     	iadd vi01, vi00, vi04
+	nop                                     	xgkick vi09
+	nop                                     	iadd vi02, vi00, vi03
+	nop                                     	iadd vi03, vi00, vi07
+	nop[e]                                  	iadd vi04, vi00, vi05
+	nop                                     	iadd vi05, vi00, vi01
+	nop                                     	b tri_fog_batch
+	nop                                     	nop
+	.EndMPG
+	.EndDmaData

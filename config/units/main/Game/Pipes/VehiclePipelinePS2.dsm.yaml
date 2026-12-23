@@ -1,6 +1,5 @@
 src: src/Game/Pipes/VehiclePipelinePS2.dsm
 compiler: ee-dvp-as
 matched:
-- vu_005CE630
 - vu_005DA950
 - vu_005DA980

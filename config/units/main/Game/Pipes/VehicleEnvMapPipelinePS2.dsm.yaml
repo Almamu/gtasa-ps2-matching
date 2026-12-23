@@ -1,0 +1,4 @@
+src: src/Game/Pipes/VehicleEnvMapPipelinePS2.dsm
+compiler: ee-dvp-as
+matched:
+- vu_005CE630
