@@ -1,9 +1,6 @@
 // PS2: the file inlines deeper than the default (inline_depth 8 matches the most of its functions)
 #pragma inline_depth(8)
 #pragma auto_inline on
-// compiled for size (-O4's code) but for SpecialEntityPreCollisionStuff and SpecialEntityCalcCollisionSteps below:
-// -O4,p with this pragma gives the size-compiled functions the same code
-#pragma optimize_for_size on
 #include "../Core/Pad.h"
 #include "../Objects/Object.h"
 #include "../ModelInfo/PedModelInfo.h"
@@ -162,6 +159,11 @@ static const float FALL_HURT_SPEED_DIE = -0.6f;
 const float BIKE_RIDING_SKILL_LIMIT = 1000.0f;
 
 #include "../Core/Main.h"
+// compiled for size (-O4's code) from here but for SpecialEntityPreCollisionStuff and SpecialEntityCalcCollisionSteps
+// below: -O4,p with this pragma gives the size-compiled functions the same code. The headers' inline functions (parsed
+// above) are compiled for speed, as the original's copies are (CEventAcquaintancePedHate's destructor 0x190A40 and
+// CloneEditable 0x19F940: -O4,p's unfilled delay slots and padding nop)
+#pragma optimize_for_size on
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's Ped.cpp has 208 of their 209 values as literals too, and no name is

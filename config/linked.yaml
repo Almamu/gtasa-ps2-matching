@@ -59,6 +59,7 @@ main:
 - src/Game/Control/autopilot.cpp
 - src/Game/Control/bridge.cpp
 - src/Game/Control/carai.cpp
+- src/Game/Control/carctrl.cpp
 - src/Game/Control/cheat.cpp
 - src/Game/Control/conversations.cpp
 - src/Game/Control/curves.cpp
@@ -277,6 +278,7 @@ main:
 - src/Game/Task/TaskAllocator/formation.cpp
 - src/Game/Task/TaskAllocator/taskallocator.cpp
 - src/Game/Task/TaskAnims.cpp
+- src/Game/Task/TaskAttack.cpp
 - src/Game/Task/TaskBasic.cpp
 - src/Game/Task/TaskCar.cpp
 - src/Game/Task/TaskCarAccessories.cpp

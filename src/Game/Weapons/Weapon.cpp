@@ -63,6 +63,9 @@
 #include "../Vehicles/Heli.h"
 #include "../Vehicles/Vehicle.h"
 #include "../Core/ModelIds.h"
+// the PS2 compiled this file's own functions for size, the headers' inline functions (parsed above) for speed:
+// CEventVehicleDamageWeapon's destructor (0x138370) and CloneEditable (0x13F2B0) match -O4,p, the file's code -O4
+#pragma optimize_for_size on
 
 bool CWeapon::ms_bPhotographHasBeenTaken;
 
