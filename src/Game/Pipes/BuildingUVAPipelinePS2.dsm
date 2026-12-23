@@ -21,7 +21,7 @@
 ; double-buffered (environment map: triple-buffered) output buffers and XGKICK them. The clipping ones go through a
 ; staging buffer: the clipped triangles' vertices, which the output subroutine projects.
 
-	.data
+	.text
 
 	; VU1 memory RenderWare's driver fills before a batch (names are ours): the camera block (skyinst.c's
 	; openVU1LightingBatch, from skyVU1CameraSetup's values) and the material's (PS2BuildingBridge.h, after ps2allbridge.h)

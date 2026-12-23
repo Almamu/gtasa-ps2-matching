@@ -6,7 +6,7 @@
 ; the code that follows (DMA/MPG, .EndMPG, .EndDmaData; VU0's ends with an empty DMAend). Names (symbols, labels,
 ; register roles) are ours.
 
-	.data
+	.text
 
 ; ---------------------------------------------------------------------------------------------------------------------
 ; vu_005A2280: the collision tests' micro subroutines; 245 instruction pairs

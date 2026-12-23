@@ -33,7 +33,7 @@
 ;     (ST RGBAQ XYZF2 a vertex) into the output buffer (OUT_BUFFERS), which is projected and kicked whenever it
 ;     fills up.
 
-	.data
+	.text
 
 	; VU1 memory RenderWare's driver fills before a batch (names are ours): the camera block (skyinst.c's
 	; openVU1LightingBatch, from skyVU1CameraSetup's values) and the material's (ps2allbridge.h's RpMeshPS2All*Upload macros)

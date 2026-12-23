@@ -59,11 +59,12 @@ OVERLAYS = ["mpeg", "credits", "init", "clothes", "jpeg", "fileload", "mc", "cut
 SLOT = B.OVERLAY_SLOT[0]
 IMAGE = 0x56B280  # the main PT_LOAD's file size, at file offset 0x180 for vram 0x100000
 FILEOFF = 0x180 - 0x100000
-# the original's sections (docs/layout.md): the stock LCF's order, the VU chains first in the data. .data ends with
-# writable tables (cheat.cpp's, TexturedTrianglesAlternatePipelinePS2.cpp's VU1 programs that its code fills in) and
-# basky.c's 128-aligned skyStartVif1Chain; .rodata starts with AnimManagerData.cpp's jump table at 0x64B700. The
-# literal pool ends at 0x663DB8, and .sdata starts at the ALIGN(0x80) after it (zeros between)
-REGIONS = [(0x100000, ".text"), (0x5A2280, ".vudata"), (0x5EECE0, ".data"), (0x64B700, ".rodata"),
+# the original's sections (docs/layout.md), in the stock LCF's order: the VU chains (.vutext) right after the code,
+# .data ending with writable tables (cheat.cpp's, TexturedTrianglesAlternatePipelinePS2.cpp's VU1 programs that its
+# code fills in), then .vudata (basky.dsm's 128-aligned skyStartVif1Chain), then .rodata from AnimManagerData.cpp's
+# jump table at 0x64B700. The literal pool ends at 0x663DB8, and .sdata starts at the ALIGN(0x80) after it (zeros
+# between)
+REGIONS = [(0x100000, ".text"), (0x5A2280, ".vutext"), (0x5EECE0, ".data"), (0x64B600, ".vudata"), (0x64B700, ".rodata"),
            (0x657F00, ".init"), (0x65B500, ".ctor"), (0x65B6E8, ".vtables"), (0x663180, ".exception"),
            (0x663200, "LITERAL"), (0x663E00, ".sdata"), (0x66B280, ".sbss"), (0x66CD80, ".bss"), (SLOT, None)]
 POOL = (0x663200, 0x663DB8)
@@ -252,7 +253,7 @@ def blob_runs(addrs: dict[str, int], covered: list[tuple[int, int]], provided: s
 
 
 SECTION_DIRECTIVE = {".text": '.section .text,"ax",@progbits', ".data": '.section .data,"aw",@progbits',
-                     ".vudata": '.section .vudata,"aw",@progbits', ".rodata": '.section .rodata,"a",@progbits',
+                     ".vudata": '.section .vudata,"aw",@progbits', ".vutext": '.section .vutext,"ax",@progbits', ".rodata": '.section .rodata,"a",@progbits',
                      ".vtables": '.section .vtables,"aw",@progbits', ".init": '.section .init,"ax",@progbits',
                      ".sdata": '.section .sdata,"aw",@progbits', ".sbss": '.section .sbss,"aw",@nobits',
                      ".bss": '.section .bss,"aw",@nobits'}
@@ -387,8 +388,7 @@ def anonymous_data(u: dict, t: str) -> int | None:
 
 
 def lcf(force_active: set[str]) -> str:
-    """the stock CodeWarrior PS2 LCF (Stationery/PlayStation2_App's, with the overlay group the prelinker writes),
-    the VU chains first in the data as the game has them"""
+    """the stock CodeWarrior PS2 LCF (Stationery/PlayStation2_App's, with the overlay group the prelinker writes)"""
     def group(g: str, kinds: str) -> str:
         return "".join(f"\t\t.\t= ALIGN(0x80);\n\t\tALIGNALL(0x8);\n\t\tGROUP({g})\t({k})\n" for k in kinds.split())
     mem = "".join(f"\t{o}.pm\t(RWXO)\t: ORIGIN = AFTER(main),\tLENGTH = 0x0\t>\t{o.upper()}.PM\n" for o in OVERLAYS)
@@ -424,7 +424,7 @@ SECTIONS
 {group("ROOT", ".text")}\t\tWRITEW\t0x0;
 \t\tWRITEW\t0x0;
 {group("ROOT", ".vutext")}\t\t__data_start\t= .;
-{group("ROOT", ".vudata .data .rodata .rdata")}\t\t.\t= ALIGN(0x10);
+{group("ROOT", ".data .vudata .rodata .rdata")}\t\t.\t= ALIGN(0x10);
 \t\tALIGNALL(0x4);
 \t\tGROUP(ROOT)\t(.init)
 \t\t.\t= ALIGN(0x10);

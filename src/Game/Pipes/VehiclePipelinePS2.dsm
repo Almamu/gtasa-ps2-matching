@@ -18,7 +18,7 @@
 ; The output is a GIF packet per buffer: VU1_GIF_TAG (NLOOP and EOP filled in), then STQ, RGBAQ and XYZ2 or XYZF2 per
 ; vertex, with the texture's GS registers kicked first (an A+D packet the bridge uploads).
 
-	.data
+	.text
 
 	; VU1 memory RenderWare's driver fills before a batch (names are ours): the lights (ps2allatomic.c, at the
 	; atomic pipeline's VIF offset, 0x3D0 by default), the camera block (skyinst.c's openVU1LightingBatch, from

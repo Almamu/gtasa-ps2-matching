@@ -1,0 +1,4 @@
+src: src/RenderWare/driver/sky2/basky.dsm
+compiler: ee-dvp-as
+matched:
+- skyStartVif1Chain

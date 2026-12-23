@@ -6,7 +6,7 @@
 ; game's bytes. tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA packet whose VIF codes upload
 ; the code that follows (DMA/MPG, .EndMPG, .EndDmaData). Names (symbols, labels, register roles) are ours.
 
-	.data
+	.text
 
 ; ---------------------------------------------------------------------------------------------------------------------
 ; vu_005A31B0: the empty program; 4 instruction pairs

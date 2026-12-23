@@ -21,7 +21,7 @@ Entry `_start` = `0x100008`. One `PT_LOAD` (file `0x180` → vram `0x100000`, `0
 | vram | file | region | how it was found |
 |---|---|---|---|
 | `0x100000` | `0x180` | `.text` (crt0, game, RW, Sony libs, libc) | code density; ends with padding at `0x5A2280` |
-| `0x5A2280` | `0x4A2400` | VU1 microcode as DMA chains (`0x5A2280–0x5EECE0`, `0x604D70–0x6249A0`), then `.data` | DMA tags with VIF `MPG` codes (`tools/gen-vu-blobs.py`) |
+| `0x5A2280` | `0x4A2400` | VU1 microcode as DMA chains (`.vutext`, `0x5A2280–0x5EECE0`; `0x604D70–0x6249A0` in `.data`), then `.data`, `.vudata` (`0x64B600`), `.rodata` (`0x64B700`) | DMA tags with VIF `MPG` codes (`tools/gen-vu-blobs.py`) |
 | `0x657F00` | `0x558080` | C++ static initialisers (`__sinit_*`, 121 functions) | pointed to by the table below |
 | `0x65B500` | `0x55B680` | `.ctors`: pointers to the `__sinit_*`, null terminated, ends `0x65B6E8` | |
 | `0x65B6E8` | `0x55B868` | more `.data` (vtables) | |
@@ -33,9 +33,9 @@ Entry `_start` = `0x100008`. One `PT_LOAD` (file `0x180` → vram `0x100000`, `0
 
 Notes:
 
-- Metrowerks puts switch jump tables in `.data`, together with ordinary data. The whole `0x5A2280` region is typed
-  `rodata` for splat only because spimdisasm resolves jump tables in rodata sections; the type changes nothing
-  in the bytes.
+- Switch jump tables are in `.rodata` (from `0x64B700`), with the read-only data; strings and initialised
+  variables are in `.data`. The whole `0x5A2280` region is typed `rodata` for splat only because spimdisasm resolves
+  jump tables in rodata sections; the type changes nothing in the bytes.
 - crt0 (`0x100008`): clears registers, clears `.sbss`/`.bss`, `SetupThread` (syscall `0x3C`) with `_gp`,
   `SetupHeap` (`0x3D`), then `main(argc, argv)` = `0x245710` (args at `0x66CEC0`), then `exit` = `0x54BAD0`.
 - `0x545600` is Sony's handwritten exception handler; `0x245F70` (an endless loop) is the idle thread.

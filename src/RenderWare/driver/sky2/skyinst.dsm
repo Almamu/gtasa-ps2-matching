@@ -24,7 +24,7 @@
 ; uploads into the w of the buffers' unused qwords (SkyOpen: even entries at 1, 3, 5, ..., odd ones 0x200
 ; further on), hence the two-entry table of offsets (0, 0x200) the programs keep in FOG_ODD_OFFSETS.
 
-	.data
+	.text
 
 	; VU1 memory RenderWare's driver fills (see the PS2All pipelines' sources for the whole block)
 	.equ VU1_FAR,           1013	; xyzw: the far plane

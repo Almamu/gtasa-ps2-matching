@@ -1225,9 +1225,14 @@ target). The sources are `.dsm` files next to the code that uploads them (`src/G
 - A chain is written as ee-dvp-as takes it: a global label, `DMAret *` (`DMAcnt *` ... `DMAend` for VU0's),
   `MPG 0, *`, the instruction pairs (`upper  lower`, `[e]`/`[i]` bits on the upper one), `.EndMPG`, `.EndDmaData`.
   The assembler writes the DMA tag, splits the upload into MPGs of 256 pairs and pads with VIF NOPs, as the game has.
+- The sections are the stock linker command file's: ee-dvp-as puts a source's `.text` in `.vutext`, which the LCF
+  places right after the code (the chains at `0x5A2280-0x5EECE0`, so the sources start with `.text`), and its `.data`
+  in `.vudata`, which the LCF places after `.data`, 128-aligned (`basky.dsm`'s `skyStartVif1Chain` at `0x64B600`, the
+  only one). `.section .data` is plain `.data`, in file order (`PS2PDSRegistry.dsm`'s chains at `0x604D70`).
 - `tools/build.py` runs `ee-dvp-as` through the 32-bit glibc's loader (`$EE_GCC_GLIBC/ld-linux.so.2`; it needs no
-  execute bit), takes the code out of the `.vudata` section it writes, and puts each chain (a global label in it, up
-  to the next one) in a section of its own (`.rodata.<name>`), placed at its address like any matched variable.
+  execute bit), takes the code out of the section it writes (`.vutext`, `.vudata` or `.data`), and puts each chain (a
+  global label in it, up to the next one) in a section of its own (`.rodata.<name>`), placed at its address like any
+  matched variable.
 - The sources were first written by `tools/vu-disasm.py` from the game's bytes, with objdump built for ps2dev's `dvp`
   target (ps2dev/ps2toolchain-dvp; `--objdump`), not needed by the build. They're hand-maintained since: named and
   commented, the bytes unchanged. Don't rerun it to write them (it would lose the names; it asks for `--overwrite`);

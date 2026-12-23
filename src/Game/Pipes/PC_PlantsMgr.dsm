@@ -6,7 +6,7 @@
 ; game's bytes. tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA packet whose VIF codes upload
 ; the code that follows (DMA/MPG, .EndMPG, .EndDmaData). Names (symbols, labels, register roles) are ours.
 
-	.data
+	.text
 
 	; VU1 memory RenderWare's driver fills before a batch (names are ours): the camera block (skyinst.c's
 	; openVU1LightingBatch, from skyVU1CameraSetup's values) and the material's (ps2allbridge.h's RpMeshPS2All*Upload macros)

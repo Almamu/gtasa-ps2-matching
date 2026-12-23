@@ -238,7 +238,7 @@ def source(path: str, about: str, chains: list[int], img: Image, sizes: dict[int
         "; Disassembled by tools/vu-disasm.py; tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA",
         "; packet whose VIF codes upload the code that follows (DMA/MPG, .EndMPG, .EndDmaData).",
         "",
-        "\t.data",
+        "\t.text",
     ]
     ends = {}
     for a in chains:

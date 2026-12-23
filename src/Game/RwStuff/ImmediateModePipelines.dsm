@@ -21,7 +21,7 @@
 ; WATER_GIF_TAG's (ST RGBAQ XYZF2 for the three vertices of a triangle). The transform is the sprite programs'
 ; object-to-screen matrix (vf01-vf04) made from RenderWare's camera block.
 
-	.data
+	.text
 
 	; VU1 memory RenderWare's driver fills before a batch (names are ours): the camera block (skyinst.c's
 	; openVU1LightingBatch, from skyVU1CameraSetup's values) and the material's (ps2allbridge.h's RpMeshPS2All*Upload macros)
