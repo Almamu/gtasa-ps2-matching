@@ -431,7 +431,10 @@ def report(name: str, addr: int, g: list, o: list, aligned: bool) -> None:
 
 def unmatched(target: str):
     """(address, words, owning unit candidates) of the target's unmatched functions"""
-    import progress
+    import importlib.util
+    _s = importlib.util.spec_from_file_location("progress", Path(__file__).resolve().parent / "unit-progress.py")
+    progress = importlib.util.module_from_spec(_s)
+    _s.loader.exec_module(progress)
     t = B.TARGETS[target]
     addrs = B.symbol_addresses(t)
     matched = progress.matched_addresses(target, addrs)

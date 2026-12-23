@@ -50,7 +50,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-_spec = importlib.util.spec_from_file_location("progress", Path(__file__).resolve().parent / "progress.py")
+_spec = importlib.util.spec_from_file_location("progress", Path(__file__).resolve().parent / "unit-progress.py")
 P = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(P)
 B = P.build

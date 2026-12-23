@@ -1,38 +1,43 @@
-# Reports progress to https://decompilati.onl on every push to main, through its API. Progress only needs the configs
-# (config/units/, the per-symbol configs), not the game: matched symbols are verified by the build.
-# Needs the project's API key as the DECOMPILATIONL_API_KEY repository secret.
+# Reports progress to https://decompilati.onl after every successful build of main, through its API. The report is
+# the build job's (tools/progress.py on the link it just checked, uploaded as the `progress` artifact): it needs the
+# compilers and the build, which this workflow doesn't have. Needs the project's API key as the
+# DECOMPILATIONL_API_KEY repository secret.
 name: progress
 
 on:
-  push:
+  workflow_run:
+    workflows: [build]
+    types: [completed]
     branches: [main]
-  workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}
   cancel-in-progress: true
 
 jobs:
   report:
-    if: github.ref == 'refs/heads/main'
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
     runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/download-artifact@v4
         with:
-          python-version: "3.12"
-      - run: pip install pyyaml
-      - run: python tools/progress.py --decompilationl report.json --commit "$GITHUB_SHA" --message "$(git log -1 --format=%s)"
+          name: progress
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: upload
         env:
           API_KEY: ${{ secrets.DECOMPILATIONL_API_KEY }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gzip -kf report.json
-          latest=$(git ls-remote --exit-code origin refs/heads/main)
-          if [[ "${latest%%$'\t'*}" != "$GITHUB_SHA" ]]; then
+          if [[ "$(gh api "repos/${GITHUB_REPOSITORY}/commits/main" --jq .sha)" != "$SHA" ]]; then
             echo "Skipping progress upload because main has advanced."
             exit 0
           fi
-          curl --fail-with-body -sS -X POST "https://decompilati.onl/api/v1/progress?commit=${GITHUB_SHA}" \
+          curl --fail-with-body -sS -X POST "https://decompilati.onl/api/v1/progress?commit=${SHA}" \
             -H "Authorization: Bearer ${API_KEY}" -H "Content-Type: application/json" \
             -H "Content-Encoding: gzip" --data-binary @report.json.gz

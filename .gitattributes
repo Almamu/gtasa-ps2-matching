@@ -10,3 +10,6 @@ config/symbol_addrs.overlay-refs.txt merge=union
 # asks for a look at `git diff asm/` after a split)
 asm/** linguist-generated=true
 linker/** linguist-generated=true
+
+# the original's symbol map (tools/elfdiff.py --write-map): collapsed in pull requests' diffs
+link/symbols.txt linguist-generated=true

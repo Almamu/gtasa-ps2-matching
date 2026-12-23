@@ -105,6 +105,23 @@ jobs:
       - name: make build
         run: devenv shell -- make -j"$(nproc)" check
 
+      # the same link with its symbols and map: link/symbols.txt must still name it (tools/elfdiff.py), and the
+      # progress report comes from it (tools/progress.py), which .github/workflows/progress.yml posts for main
+      - name: link map
+        run: devenv shell -- make -j"$(nproc)" elf
+      - name: the symbol map names the build
+        run: devenv shell -- python tools/elfdiff.py --no-bytes
+      - name: progress
+        run: |
+          devenv shell -- python tools/progress.py --decompilationl report.json \
+            --commit "$GITHUB_SHA" --message "$(git log -1 --format=%s)"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: progress
+          path: report.json
+          retention-days: 7
+
       # one issue per piece of work (tools/sync-issues.py): only on main, only once the maintainers set the repository
       # variable SYNC_ISSUES to true (it creates and closes issues)
       - name: sync the work-item issues

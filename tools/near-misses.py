@@ -15,7 +15,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import importlib.util  # noqa: E402
-from progress import matched_addresses  # noqa: E402
+_ps = importlib.util.spec_from_file_location("progress", ROOT / "tools/unit-progress.py")
+_pm = importlib.util.module_from_spec(_ps)
+_ps.loader.exec_module(_pm)
+matched_addresses = _pm.matched_addresses
 
 spec = importlib.util.spec_from_file_location("auto_match", ROOT / "tools/auto-match.py")
 am = importlib.util.module_from_spec(spec)

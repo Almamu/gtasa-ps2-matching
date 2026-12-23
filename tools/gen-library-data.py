@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import build  # noqa: E402
 import mwobj  # noqa: E402
 
-spec = importlib.util.spec_from_file_location("progress", ROOT / "tools/progress.py")
+spec = importlib.util.spec_from_file_location("progress", ROOT / "tools/unit-progress.py")
 progress = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(progress)
 

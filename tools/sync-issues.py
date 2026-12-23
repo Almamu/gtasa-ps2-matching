@@ -28,7 +28,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-_spec = importlib.util.spec_from_file_location("progress", ROOT / "tools/progress.py")
+_spec = importlib.util.spec_from_file_location("progress", ROOT / "tools/unit-progress.py")
 progress = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(progress)
 build = progress.build

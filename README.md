@@ -231,16 +231,25 @@ with everything after it moved. Use `#ifdef NONMATCHING` for code that only belo
 
 ### Progress
 
-`python tools/progress.py` shows how much code and data is built from source. `--decompilationl FILE` writes it in
-[decompilati.onl](https://decompilati.onl)'s format: `.github/workflows/progress.yml` posts it there on every push
-to `main` (it only needs the configs, not the game), with the project's API key in the `DECOMPILATIONL_API_KEY`
-repository secret.
+`make elf && python tools/progress.py` shows how much code and data the game's sources build, from the make build's
+link map (`build/elf/SLES_525.41.elf.xMAP`) and `link/objects.mk`. `--decompilationl FILE` writes it in
+[decompilati.onl](https://decompilati.onl)'s format: CI's build job writes that report from the link it just
+checked, and `.github/workflows/progress.yml` posts it there after a successful build of `main`, with the project's
+API key in the `DECOMPILATIONL_API_KEY` repository secret.
 
-The libraries linked as shipped aren't counted: Sony's SDK (libcdvd and the block from libgcc to libc, all
-gcc-built, linked from their archives, and MPEG.PM's libipu, libmpeg and libsdr), crt0 and Metrowerks' runtime. Their
-code is what the build links from archives and `LIBRARIES` in `tools/progress.py`, and their data is
-listed in `config/library_data.txt`: `python tools/gen-library-data.py` regenerates it, taking the asm files in the
-libraries' data blocks that library code references (or that lie unreferenced between two that are).
+The libraries linked as shipped aren't counted: the objects `link/objects.mk` takes from Sony's SDK archives
+(`lib/...`: libc, libm and libgcc, libcdvd and the other EE libraries, MPEG.PM's libipu, libmpeg and libsdr), crt0
+and Metrowerks' runtime (`obj/deps/...`). Nor is what the linker makes itself (overlay headers, alignment between
+sections). As `make check` reproduces every file, all the counted code is matching and linked; data is done but for
+what the sources reach only through `link/absolute.s` (`gPDSPipelineRegistry`'s 20 bytes, named at an address
+inside `gPDSPluginGlobals`).
+
+### Finding what broke the build
+
+When `make check` fails, `make elf && python tools/elfdiff.py` compares the link with the original (`iso/`) per
+symbol, by the names in `link/symbols.txt` (the original's symbols, from the matching link): what changed size or
+bytes, what moved, what's gone or new, changed first. After renaming symbols in a build that still matches,
+`python tools/elfdiff.py --write-map` refreshes `link/symbols.txt`; CI checks it still names the build.
 
 ### Sony's SDK
 
