@@ -14,6 +14,7 @@ bPlayerHasMetDebbieHarry__11CTheScripts = 0x0066B674;
 currLevel__5CGame = 0x0066B964;
 gbLARiots_NoPoliceCars = 0x0066B990;
 ms_CheckSum__19CGenericGameStorage = 0x0066C4B0;
+ms_SavedLevel = 0x0066C4B4;
 ms_WorkBuffer__19CGenericGameStorage = 0x0066C4B8;
 ms_WorkBufferPos__19CGenericGameStorage = 0x0066C4BC;
 ms_FileHandle__19CGenericGameStorage = 0x0066C4C0;

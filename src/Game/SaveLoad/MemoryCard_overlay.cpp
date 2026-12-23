@@ -22,8 +22,8 @@
 // CreateDummyFile's file (our name)
 #define MC_DUMMY_FILE_SIZE 0x400
 
-// the level of the save CheckForValidSave found (0x66C4B4; our name)
-static int32 ms_SavedLevel;
+// the level of the save CheckForValidSave found (GenericGameStorage.cpp's, 0x66C4B4)
+extern int32 ms_SavedLevel;
 
 void AsciiToSjisString(const char *pAscii, unsigned short *pSjis);
 

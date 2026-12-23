@@ -59,8 +59,6 @@ inline cBuoyancy::cBuoyancy()
 {
 }
 
-cBuoyancy mod_Buoyancy;
-
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's Floater.cpp has 47 of their 47 values as literals too, and no name is
 // known for them, so they stay numbers (PC #4452).
@@ -421,6 +419,9 @@ float cBuoyancy::SimpleSumBuoyancyData(CVector &WaterLevelLocation, tWaterLevel 
 
     return fThisVolume;
 }
+
+// here, after SimpleSumBuoyancyData's statics, as the original's .bss has it (68ac20)
+cBuoyancy mod_Buoyancy;
 
 cBuoyancy::~cBuoyancy()
 {

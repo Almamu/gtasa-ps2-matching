@@ -153,8 +153,6 @@ static inline void GetBuildingEnvMapViewMatrixCached(const BuildingPipelineObjec
 // the other material and atomic ones (CustomBuildingRenderer.cpp sets that material pipeline)
 RxPipeline *gBuildingDNEnvMapMatPipeline;
 RxPipeline *gBuildingDNEnvMapObjPipeline;
-RxPipeline *gBuildingEnvMapMatPipeline;
-RxPipeline *gBuildingEnvMapObjPipeline;
 // the material pipelines' clusters (BuildingPipelines_overlay.cpp sets them up)
 PS2MaterialCluster gBuildingDNEnvMapPositionCluster;
 PS2MaterialCluster gBuildingDNEnvMapTexCoordCluster;
@@ -640,6 +638,10 @@ RpMaterial *BuildingDNEnvMapMaterialSetPipeline(RpMaterial *pMaterial)
     }
     return NULL;
 }
+
+// the other pair: after GetBuildingDNEnvMapViewMatrix's cached view, as the original's .sbss has them (66c91c)
+RxPipeline *gBuildingEnvMapMatPipeline;
+RxPipeline *gBuildingEnvMapObjPipeline;
 
 RwFrame *GetBuildingEnvMapViewMatrix(const BuildingPipelineObjectData *pData, RwFrame *pViewFrame, RwMatrix *pMatrix)
 {

@@ -22,6 +22,7 @@ matched:
 - ms_LoadFileNameWithPath__19CGenericGameStorage
 - ms_LoadFileName__19CGenericGameStorage
 - ms_SaveFileNameJustSaved__19CGenericGameStorage
+- ms_SavedLevel
 - ms_SlotFileName__19CGenericGameStorage
 - ms_SlotSaveDate__19CGenericGameStorage
 - ms_Slots__19CGenericGameStorage

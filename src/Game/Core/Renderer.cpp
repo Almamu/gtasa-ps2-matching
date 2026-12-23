@@ -78,7 +78,6 @@ struct EntityInfo
 // the divide in one column, and the + 180.0f at a column of its own (was `heading * 180.0f / PI`)
 
 CVuVector CRenderer::ms_vecCameraPosition;
-static CEntity **gpEntityList;
 float CRenderer::ms_fCameraHeading;
 float CRenderer::ms_fFarClipPlane;
 int32 CRenderer::ms_nNoOfVisibleEntities;
@@ -1330,6 +1329,9 @@ void CRenderer::RequestObjectsInFrustum(RwMatrix *pMatrix, int32 flags)
 
     CWorldScan::ScanWorld(frustumTri, 3, ScanSectorList_RequestModels);
 }
+
+// the list ScanSectorList_ListModels fills: after ScanWorld's statics, as the original's .sbss has it (66badc)
+static CEntity **gpEntityList;
 
 void CRenderer::ScanSectorList_ListModels(Int32 BlockX, Int32 BlockY)
 {

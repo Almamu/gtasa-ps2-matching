@@ -148,4 +148,3 @@ shared:
   SetErrorMessage__11CMemoryCardFv+0x58: 0x0066ABC0
   ValidateSaveDirectory__11CMemoryCardFSc+0xd0: 0x0066AC6C
   ValidateSaveDirectory__11CMemoryCardFSc+0x12c: 0x0066AC70
-  ms_SavedLevel: 0x0066C4B4

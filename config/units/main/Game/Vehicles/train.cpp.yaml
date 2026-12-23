@@ -81,10 +81,10 @@ constants:
   __ct__6CTrainFiUc+0x138: 0x00663958
 shared:
   FindClosestTrackNode__6CTrainF7CVectorPi+0x38: 0x006634F8
-  FindPositionOnTrackFromCoors__6CTrainFv+0x238: 0x006639F4
+  FindPositionOnTrackFromCoors__6CTrainFv+0x238: 0x0066351C
   ProcessControl__6CTrainFv+0x694: 0x006637C0
   ProcessControl__6CTrainFv+0x7dc: 0x0066352C
-  ProcessControl__6CTrainFv+0x864: 0x00663988
+  ProcessControl__6CTrainFv+0x864: 0x00663764
   ProcessControl__6CTrainFv+0xbf4: 0x00663540
   ProcessControl__6CTrainFv+0x1a00: 0x006632C0
   ProcessControl__6CTrainFv+0x1a10: 0x00663904
@@ -99,6 +99,7 @@ copies:
     ProcessControl__6CTrainFv:0x1a2c: 0x00663938
     ProcessControl__6CTrainFv:0x1bc8: 0x00663940
 borrows:
-  ProcessControl__6CTrainFv:
-    FindPositionOnTrackFromCoors__6CTrainFv+0x238: 0x0066351C
-    ProcessControl__6CTrainFv+0x864: 0x00663764
+  FindPositionOnTrackFromCoors__6CTrainFv:
+    FindPositionOnTrackFromCoors__6CTrainFv+0x238: 0x006639F4
+  SkipToNextAllowedStation__6CTrainFP6CTrain:
+    ProcessControl__6CTrainFv+0x864: 0x00663988

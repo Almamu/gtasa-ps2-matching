@@ -310,9 +310,11 @@ extern void *skyUploadedCode;
 extern long skyFogcol;
 extern long skyTex1_1;
 extern long skyAlpha_1;
-extern long gEnvMapSavedTest1;
-extern long gEnvMapSavedAlpha1;
-extern long gEnvMapSavedFogCol;
+// the sky driver's TEST_1, ALPHA_1 and FOGCOL the env map pipeline replaces, saved for PS2PipelineState.cpp's restore:
+// defined here, after this file's statics, where the original's .sbss has them (66c7b0)
+long gEnvMapSavedTest1;
+long gEnvMapSavedAlpha1;
+long gEnvMapSavedFogCol;
 extern RwUInt128 gifTag128;
 extern RwUInt128 skyClipVect1;
 extern RwUInt128 skyClipVect2;

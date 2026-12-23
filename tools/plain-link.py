@@ -402,7 +402,8 @@ SECTIONS
 \t\t__static_init\t= .;
 \t\tGROUP(ROOT)\t(.ctor)
 \t\t__static_init_end\t= .;
-\t\t.\t= ALIGN(0x10);
+\t\tWRITEW\t0x0;
+\t\t.\t= ALIGN(0x8);
 \t\tALIGNALL(0x4);
 \t\t*\t(.vtables)
 \t\t.\t= ALIGN(0x10);

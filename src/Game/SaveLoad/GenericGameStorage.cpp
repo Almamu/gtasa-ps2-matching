@@ -53,7 +53,9 @@ uint32 TimeStartedCountingForFade = 0;
 // first; the zero-initialised ones come after the plain ones, in the order they're defined here. Both together give
 // the original's order (the zero initialisers are class K, PC #3296)
 UInt32 CGenericGameStorage::ms_CheckSum;
-int32 genericGameStorageUnreferencedWord = 0; // real name unknown: nothing refers to it, named from its place (was c16ee4)
+// the level of the save CMemoryCard::CheckForValidSave found (MemoryCard_overlay.cpp sets and reads it; name invented):
+// main's, at 66c4b4 in the original's .sbss, though only the memory card overlay uses it (PC has an unread word here)
+int32 ms_SavedLevel = 0;
 uint8 *CGenericGameStorage::ms_WorkBuffer = NULL;
 uint32 CGenericGameStorage::ms_WorkBufferPos = 0;
 s_native CGenericGameStorage::ms_FileHandle = 0;

@@ -12206,6 +12206,7 @@ JustLoadedDontFadeInYet = 0x0066C4A4;
 StillToFadeOut = 0x0066C4A8;
 TimeStartedCountingForFade = 0x0066C4AC;
 ms_CheckSum__19CGenericGameStorage = 0x0066C4B0;
+ms_SavedLevel = 0x0066C4B4;
 ms_WorkBuffer__19CGenericGameStorage = 0x0066C4B8;
 ms_WorkBufferPos__19CGenericGameStorage = 0x0066C4BC;
 ms_FileHandle__19CGenericGameStorage = 0x0066C4C0;

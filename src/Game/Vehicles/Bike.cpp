@@ -162,11 +162,6 @@ static const float PED_BIKE_FWDBLENDOUTSTART = 0.3f;
 static const float PED_BIKE_MINBLENDSCALE = 0.01f;
 
 
-CVector vecBmxHandleBarPos(0.25f, 0.29f, 0.525f);
-CVector vecMtbHandleBarPos(0.25f, 0.29f, 0.525f);
-CVector vecChopperHandleBarPos(0.25f, 0.21f, 0.69f);
-CVector vecTweakHandleBarPos(0.0f, -0.04f, 0.04f);
-CVector vecTweakHandleBarPos2(-0.075f, -0.03f, 0.0f);
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's Bike.cpp has 178 of their 182 values as literals too, and no name is
@@ -3573,6 +3568,13 @@ void CBike::ProcessRiderAnims(CPed *pPed, CVehicle *pVehicle, CRideAnimData *pRi
 // where the DWARF has its locals), so the test's other arm returns; Android's `if (... == NULL) return;` first is
 // 2007 bytes off
 // the PS2 assigns the bones' positions as RwV3ds, each the position plus the change (0x32f894)
+// here, after ProcessEntityCollision's statics, as the original's .bss has them (824f70)
+CVector vecBmxHandleBarPos(0.25f, 0.29f, 0.525f);
+CVector vecMtbHandleBarPos(0.25f, 0.29f, 0.525f);
+CVector vecChopperHandleBarPos(0.25f, 0.21f, 0.69f);
+CVector vecTweakHandleBarPos(0.0f, -0.04f, 0.04f);
+CVector vecTweakHandleBarPos2(-0.075f, -0.03f, 0.0f);
+
 void CBike::FixHandsToBars(CPed *pPed)
 {
     if (!m_nFixRightHand && !m_nFixLeftHand)

@@ -295,6 +295,7 @@ float INIT_SYPHON_Z_OFFSET = -0.5f;
 float MAX_ANGLE_BEFORE_AIMWEAPON_JUMPCUT = 30.0f;
 bool TEST_FOLLOW_CAR_USING_FOLLOW_PED_CODE = true;
 static float DrunkRotation = 0.0f;
+static bool JustGoneIntoObbeCamera = false;
 // The camera's turn toward SET_HEADING_FOR_ATTACHED_PLAYER's heading this frame, in Process_M16_1stPerson and
 // Process_AimWeapon
 #define ATTACHED_HEADING_STEP CTheScripts::fCameraHeadingStepWhenPlayerIsAttached
@@ -324,7 +325,6 @@ int32 gDWLastModeForCineyCam = -1;
 // DrunkRotation and AvoidTheWallsFraction, which the cinema cameras set and CamControl clears and reads (was
 // bObbeCinemaCamStarted). A file static: CamControl's store of it doesn't stop cl reusing &Cams[ActiveCam], as an
 // extern's does
-static bool JustGoneIntoObbeCamera = false;
 static float AvoidTheWallsFraction = 0.0f;
 static float AvoidTheWallsFractionSpeed = 0.0f;
 int32 gbCineyCamProcessedOnFrame = 0;
@@ -372,10 +372,7 @@ float AIMWEAPON_SETTINGS[4][AIMWEAPON_NUM_SETTINGS] = {
     {2.5f, 0.7f, 1.0f, -0.12f, 0.15f, 0.7853982f, 0.79412484f},
 };
 
-static bool ACQUIRED_FREEAIM_DIRECTION = false;
-static int32 ACQUIRED_FREEAIM_INCAR_IDLE_COUNTER = 0;
 static float ACQUIRED_FREEAIM_PEDHEADING = -1001.0f;
-static uint32 FREEAIM_INCAR_TARGET_TAP_TIME = 0;
 int32 ACQUIRED_FREEAIM_STATIC_LIM_A = 5000;
 int32 ACQUIRED_FREEAIM_STATIC_LIM_B = 2000;
 
@@ -389,8 +386,6 @@ static TweakFloat AIMWEAPON_EXTRA_MELEE_FIGHTING_ALPHA = 0.0f;
 static TweakFloat AIMWEAPON_EXTRA_MELEE_FIGHTING_BETA = 70.0f;
 static TweakFloat AIMWEAPON_EXTRA_MELEE_ANGLE_RATE = 0.96f;
 
-float gLastCamDist = 0.0f;
-bool gForceCamBehindPlayer = false;
 
 static TweakFloat SWIM_CAM_ALPHA_FORCE = 0.5f;
 static TweakFloat SWIM_CAM_ALPHA_EXTRA = -0.2617994f;
@@ -458,9 +453,6 @@ static TweakFloat TWOPLAYER_LOCKON_TRACKCAP = 0.01f;
 
 // Android has the arrest camera's two ahead of gTimeDWBustedCamStarted (its 5574-5594), and the .bss has them in that
 // order; here they stay ahead of the arrest cameras' enum, where they were when ProcessDWBustedCam1 came before it
-int32 nUsingWhichCamera = 0;
-CPed *pStoredCopPed = NULL;
-static float gTimeDWBustedCamStarted = 0.0f;
 
 // the original defines M16_1STPERSON_SOFTLIMIT_ANG ... fCameraNearClipMult here: defined ahead of TWOPLAYER_ above
 
@@ -710,22 +702,12 @@ static float gDuckBugFixMed = 0.3f;
 // The PS2 constructs these offsets before the mirror matrix and collision settings.
 static CVector vecPedPosEst(0.0f, 0.0f, 10000.0f);
 static CVector vecPedPosTrend(0.0f, 0.0f, 0.0f);
-// Android's (its 2542, the DWARF's 3259), which nothing on PC reads
-CVector LookatOffset(0.0f, 0.0f, 0.326f);
-static CVector vecHeadCamOffset(0.06f, 0.05f, 0.0f);
-CVector vecWheelCamBoatOffset(-0.5f, -0.8f, 0.3f);
-CVector vecWheelCamBoatOffsetAlt(0.2f, -0.2f, -0.3f);
 
 // Android's 9937 (the DWARF's 13337). The .bss's constructed run is in definition order: gHandShaker,
 // gTargetCoordsForLookingBehind, TheCamera and gIdleCam (at their Android places above, PC #3622), then this
-CMatrix StoreMatrixForMirror;
 
 // Android's 12184 and 13063-13085 (the DWARF's 16230 and 17343-17357), after StoreMatrixForMirror as the .bss's
 // constructed run and the .data have them: gpCamColVars is set at startup (84d750)
-CVector DWCineyCamLastPos;
-CVector DWCineyCamLastUp;
-CVector DWCineyCamLastRight;
-CVector DWCineyCamLastFwd;
 int32 gLastFrameProcessedDWCineyCam = -1;
 int32 gDWCineyCamStartTime = -1;
 int32 gDWCineyCamEndTime = -1;
@@ -795,12 +777,9 @@ enum eCamCountPayment
 
 
 // The statics of the PS2-only 20b940 (names invented): two counters and their limits, and a third with its limit
-static int32 gPS2CamCounter1;
-static int32 gPS2CamCounter2;
 static int32 gPS2CamLimit1 = 10;
 static int32 gPS2CamLimit2 = 10;
 static int32 gPS2CamLimit3 = 60;
-static int32 gPS2CamCounter3;
 
 
 // how far above the camera the line to the roof ends (6653e4, name invented)
@@ -825,8 +804,6 @@ int32 ConvertPedNode2BoneTag(int32 nPedNode);
 
 
 // bForceOldWaft is Android's (its 6024, after DEADCAM_WAFT_TILT_AMP), at b6ec64: PC doesn't read it
-bool bForceOldWaft = false;
-bool bAvoidTest1 = false;
 
 
 // The shakes, fades and wide screen (PC #4452). Android writes them as literals; the names are invented (real names
@@ -946,13 +923,6 @@ extern float fUnusedCamControl3;
 
 // the zero-initialised ones from Android's 12190-13087, after bAvoidTest1, as the .bss's run of them has it
 float gPedClipDist = 0.0f;
-SCamColVars *gpCamColVars = &gCamColVars[gCurCamColVars];
-float gLastRadiusUsedInCollisionPreventionOfCamera = 0.0f;
-float DWCineyCamLastFov;
-float DWCineyCamLastNearClip;
-bool gbExitCam[NUM_DW_CINEY_CAMS] = {false};
-// gHCM: after gbExitCam, as the .bss has it
-CHeliCamSettings gHCM[1];
 
 // The cinema cameras' fixed shots (MODE_FIXED, set up by TryToStartNewCamMode and dropped by IsItTimeForNewcam). The
 // heli shots MOVIECAM15 to 19 use Android's HELI_CAM_* above; MOVIECAM1, 2, 3 and 5 get names after them (real names
@@ -1952,6 +1922,11 @@ void VecTrunc(CVector *pV, int digits)
     pV->y = FTrunc(pV->y, digits);
     pV->z = FTrunc(pV->z, digits);
 }
+
+// after KeepTrackOfTheSpeed's statics, as the original's .sbss has them (66b754)
+static bool ACQUIRED_FREEAIM_DIRECTION = false;
+static int32 ACQUIRED_FREEAIM_INCAR_IDLE_COUNTER = 0;
+static uint32 FREEAIM_INCAR_TARGET_TAP_TIME = 0;
 
 void CCam::Process_AimWeapon(const CVector &ThisCamsTarget, float TargetOrientation, float SpeedVar,
                              float SpeedVarDesired)
@@ -3066,6 +3041,10 @@ void CIdleCam::VectorToAnglesRotXRotZ(CVector *pV, float *pA, float *pB)
     *pA = CGeneral::GetATanOfXY(gd, pV->z);
 }
 
+// after Process_AimWeapon's statics, as the original's .sbss has them (66b76c)
+float gLastCamDist = 0.0f;
+bool gForceCamBehindPlayer = false;
+
 void CCam::Process_FollowPed_SA(const CVector &ThisCamsTarget, float TargetOrientation, float SpeedVar,
                                 float SpeedVarDesired, bool bScriptSetAngles)
 {
@@ -4138,6 +4117,11 @@ void CCam::Process_FollowCar_SA(const CVector &ThisCamsTarget, float TargetOrien
     gTargetCoordsForLookingBehind = vecTargetCoords;
 }
 
+// the counters of the statics above, after Process_FollowCar_SA's statics, as the original's .sbss has them (66b77c)
+static int32 gPS2CamCounter1;
+static int32 gPS2CamCounter2;
+static int32 gPS2CamCounter3;
+
 void CCam::ResetPS2Statics()
 {
     gPS2CamCounter1 = 0;
@@ -4383,6 +4367,13 @@ void CCam::Process_1stPerson(const CVector &ThisCamsTarget, float TargetOrientat
 // libGTASA's place, after Process_1stPerson and ahead of Process_Editor (its DWARF's 4996, between 4779 and 5248), with
 // the CVectors above. The original's .bss agrees: this function's statics (b6ffc4-b6ffe0) come just ahead of
 // Process_Editor's Speed (b6ffe4), and cl lays function statics out in emission order (PC #3750, cam)
+// after Process_AimWeapon's statics, as the original's .bss has them (6ff4c0). LookatOffset is Android's (its 2542,
+// the DWARF's 3259), which nothing on PC reads
+CVector LookatOffset(0.0f, 0.0f, 0.326f);
+static CVector vecHeadCamOffset(0.06f, 0.05f, 0.0f);
+CVector vecWheelCamBoatOffset(-0.5f, -0.8f, 0.3f);
+CVector vecWheelCamBoatOffsetAlt(0.2f, -0.2f, -0.3f);
+
 void CCam::Process_1rstPersonPedOnPC(const CVector &ThisCamsTarget, float TargetOrientation, float SpeedVar,
                                      float SpeedVarDesired)
 {
@@ -5867,6 +5858,11 @@ void CCam::Process_AttachedCam()
 
 // PC tests the cop alone, has a constant for Android's bustedDWFOV2 static (no such static is in its data), takes t
 // times a positive tScale off, and tests both lines of sight on the first shot only
+// after Process_Rocket's statics, as the original's .sbss has them (66b7a8)
+int32 nUsingWhichCamera = 0;
+CPed *pStoredCopPed = NULL;
+static float gTimeDWBustedCamStarted = 0.0f;
+
 bool CCam::ProcessDWBustedCam1(CPed *pHandyCopPointer, bool bIsFirstTime)
 {
     if (bIsFirstTime && CGeneral::GetRandomNumberInRange(0.0f, 1.0f) > 0.65f)
@@ -7296,6 +7292,10 @@ CCamera::~CCamera()
 // storing it, reads the widescreen setting in an if whose arms are the same (as CDraw::CalculateAspectRatio does,
 // PC #391), multiplies the aspect ratio before fAvoidTweakFOV, and sets AvoidTheWallTargetFraction to 0 before the test
 // and to 1 after the normal's flip.
+// after ProcessPedsDeadBaby's statics, as the original's .sbss has them (66b7cc)
+bool bForceOldWaft = false;
+bool bAvoidTest1 = false;
+
 void CCamera::AvoidTheGeometry(const CVector &TheCamPos, const CVector &TheTargetPos, CVector &ResultantCameraPos,
                                float fFOV)
 {
@@ -10431,6 +10431,9 @@ void CCamera::CalculateMirroredMatrix(CVector MirrorNormal, float MirrorV, CMatr
     pResult->GetRight().z = pResult->GetForward().y * pResult->GetUp().x - pResult->GetForward().x * pResult->GetUp().y;
 }
 
+// after CopyCameraMatrixToRWCam's statics, as the original's .bss has it (6ff570)
+CMatrix StoreMatrixForMirror;
+
 void CCamera::SetCameraUpForMirror()
 {
     CMatrix *pMat = &GetMatrix();
@@ -12693,6 +12696,10 @@ void CCam::DoCamBump(float fBumpHorz, float fBumpVert)
     m_nCamBumpedTime = CTimer::GetTimeInMilliseconds();
 }
 
+// after StartTransition's statics, as the original's .sbss has them (66b824)
+SCamColVars *gpCamColVars = &gCamColVars[gCurCamColVars];
+float gLastRadiusUsedInCollisionPreventionOfCamera = 0.0f;
+
 void CCamera::SetCamCollisionVarDataSet(int32 id)
 {
     if (id == gCurCamColVars)
@@ -13589,6 +13596,12 @@ Int8 CCamera::ShouldPedControlsBeRelative()
     return true;
 }
 
+// after CameraColDetAndReact's statics, as the original's .bss has them (6ff5c0)
+CVector DWCineyCamLastPos;
+CVector DWCineyCamLastUp;
+CVector DWCineyCamLastRight;
+CVector DWCineyCamLastFwd;
+
 void CCam::GetCoreDataForDWCineyCamMode(CEntity **pEntity, CVehicle **pVehicle, CVector *dst, CVector *src,
                                         CVector *targetUp, CVector *targetRight, CVector *targetForward,
                                         CVector *targetMotion, float *targetVel, CVector *targetAngMotion,
@@ -13611,6 +13624,10 @@ void CCam::GetCoreDataForDWCineyCamMode(CEntity **pEntity, CVehicle **pVehicle, 
 
     sph->Set((*pVehicle)->GetBoundRadius(), (*pVehicle)->GetBoundCentre(), 0, 0, COL_LIGHTING_FULL);
 }
+
+// after ProcessShake's statics, as the original's .sbss has them (66b83c)
+float DWCineyCamLastFov;
+float DWCineyCamLastNearClip;
 
 void CCam::CacheLastSettingsDWCineyCam()
 {
@@ -13816,6 +13833,10 @@ void CHeliCamSettings::SetDefault()
 void __stdcall nullsub_302(int, int)
 {
 }
+
+// after the DW cinema cameras' last settings, as the original's .bss has them (6ff600); gHCM after gbExitCam
+bool gbExitCam[NUM_DW_CINEY_CAMS] = {false};
+CHeliCamSettings gHCM[1];
 
 // Android's text, with General.h's GetRandomTrueFalse as an if and else, which stores gbNoZoom and gZoomBackOut
 // through al (cam1, PC #2103). PC reads zoomFOVEnd afresh in the zoom-in ease, keeps gFramesBeenOutOfSight under its
