@@ -43,6 +43,10 @@ bool8 CPad::bSniperAllowMovement = false;
 // Android's (Pad.cpp:75), the file's .data (8cd782)
 bool8 CPad::bSniperAimWithRightStick = true;
 
+// Name invented (0x700A40): each port's libpad DMA buffer (scePadDmaBufferMax quadwords), 64-byte aligned. Not static:
+// the asm defines it for now (see eecdstream_osw.cpp's)
+UInt8 PadDmaBuffers[MAX_PADS][256] __attribute__((aligned(64)));
+
 CPad Pads[MAX_PADS];
 
 // win/osw.cpp's IsForeground, isCurrentModeFullscreen, DInput_InitMouseDevice, DInput8_GetMouseState and CapturePad.
@@ -119,10 +123,6 @@ static UInt8 PadActAlign[6];
 // libpad's (the SDK's libpad.h)
 extern "C" int scePadInit(int mode);
 extern "C" int scePadPortOpen(int port, int slot, void *addr);
-
-// Name invented (0x700A40): each port's libpad DMA buffer (scePadDmaBufferMax quadwords), 64-byte aligned. Not static:
-// the asm defines it for now (see eecdstream_osw.cpp's)
-UInt8 PadDmaBuffers[MAX_PADS][256] __attribute__((aligned(64)));
 
 // The PS2's (0x2474D0) starts libpad and opens both ports first
 void CPad::Initialise()

@@ -722,13 +722,10 @@ CMatrix StoreMatrixForMirror;
 
 // Android's 12184 and 13063-13085 (the DWARF's 16230 and 17343-17357), after StoreMatrixForMirror as the .bss's
 // constructed run and the .data have them: gpCamColVars is set at startup (84d750)
-SCamColVars *gpCamColVars = &gCamColVars[gCurCamColVars];
 CVector DWCineyCamLastPos;
 CVector DWCineyCamLastUp;
 CVector DWCineyCamLastRight;
 CVector DWCineyCamLastFwd;
-float DWCineyCamLastFov;
-float DWCineyCamLastNearClip;
 int32 gLastFrameProcessedDWCineyCam = -1;
 int32 gDWCineyCamStartTime = -1;
 int32 gDWCineyCamEndTime = -1;
@@ -921,7 +918,6 @@ public:
 
 
 // Android's 13361 (the DWARF's 17637), right after CHeliCamSettings's members as Android has them (its 13313-13335)
-CHeliCamSettings gHCM[1];
 
 
 // (tcam, 2026-11-16) MATCHES. What the frame needed (camdr's requirement, from the frame list) was the lamp-post
@@ -950,8 +946,13 @@ extern float fUnusedCamControl3;
 
 // the zero-initialised ones from Android's 12190-13087, after bAvoidTest1, as the .bss's run of them has it
 float gPedClipDist = 0.0f;
+SCamColVars *gpCamColVars = &gCamColVars[gCurCamColVars];
 float gLastRadiusUsedInCollisionPreventionOfCamera = 0.0f;
+float DWCineyCamLastFov;
+float DWCineyCamLastNearClip;
 bool gbExitCam[NUM_DW_CINEY_CAMS] = {false};
+// gHCM: after gbExitCam, as the .bss has it
+CHeliCamSettings gHCM[1];
 
 // The cinema cameras' fixed shots (MODE_FIXED, set up by TryToStartNewCamMode and dropped by IsItTimeForNewcam). The
 // heli shots MOVIECAM15 to 19 use Android's HELI_CAM_* above; MOVIECAM1, 2, 3 and 5 get names after them (real names
