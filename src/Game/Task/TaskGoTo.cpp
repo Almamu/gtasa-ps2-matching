@@ -73,6 +73,10 @@ const float g_PedIkDiffDot = CMaths::Cos(PI / 8.0f);
 // original's .rdata (86fc74) has it first, and cl writes a file's constants in definition order
 const float g_VehicleAtRestSqr = 0.015625f;
 
+// the original's .rodata has it after g_PedIkDiffDot (0x006512F0); its uses here read it from memory, as the original's
+// do (454400), as the arguments they leave out (TaskGoTo.h's defaults)
+const float CTaskSimpleGoTo::ms_fTargetRadius = 0.5f;
+
 // a cosine ease from 1 down to 0 over s in [0, 1] (name ours, was UNK_MACRO_66E710), as both CalcBlendRatio functions write it.
 // Its own parentheses are what they need, as written out once cl factors it into (Cos(s * PI) + 1.0f) * 0.5f (PC #998)
 #define COS_EASE(s) ((CMaths::Cos((s) * PI) * 0.5f) + 0.5f)
@@ -315,6 +319,11 @@ bool CTaskSimpleGoToPoint::ProcessPed(CPed *pPed)
 
 const float CTaskSimpleAchieveHeading::ms_fHeadingChangeRateFrac = 0.5f;
 const float CTaskSimpleAchieveHeading::ms_fHeadingTolerance = 0.2f;
+
+// the original's .rodata has them after the heading constants (0x00651308); its uses here read them from memory
+// (45a6d0, 45d4xx lwc1), as the arguments they leave out (TaskGoTo.h's defaults)
+const float CTaskComplexGoToPointAndStandStill::ms_fTargetRadius = 0.5f;
+const float CTaskComplexGoToPointAndStandStill::ms_fSlowDownDistance = 2.0f;
 
 CTaskSimpleAchieveHeading::CTaskSimpleAchieveHeading(const float fDesiredHeading, const float fHeadingChangeRateFrac,
                                                      const float fHeadingTolerance)
@@ -833,6 +842,14 @@ CTask *CTaskComplexGoToPointAndStandStillAndAchieveHeading::CreateSubTask(int iS
 
 const float CTaskComplexFollowPointRoute::ms_fTargetRadius = 0.5f;
 const float CTaskComplexFollowPointRoute::ms_fSlowDownDistance = 5.0f;
+
+// in the PS2's data order (651338..651350), after CTaskComplexFollowPointRoute's; CTaskComplexGoToPointAnyMeans::CreateSubTask
+// (0x45AE0C) and CTaskComplexFollowPatrolRoute's (0x45BE04) read them from memory, as the arguments they leave out
+// (TaskGoTo.h's defaults)
+const float CTaskComplexFollowNodeRoute::ms_fTargetRadius = 0.5f;
+const float CTaskComplexFollowNodeRoute::ms_fSlowDownDistance = 3.0f;
+const float CTaskComplexFollowNodeRoute::ms_fFollowNodeThresholdHeightChange = 2.0f;
+const int CTaskComplexFollowNodeRoute::ms_iDefaultTime = 50000;
 CPointRoute CTaskComplexFollowPointRoute::ms_pointRoute;
 
 CTask *CTaskComplexGoToPointAndStandStillAndAchieveHeading::ControlSubTask(CPed *pPed)
@@ -1571,8 +1588,7 @@ CTask *CTaskComplexFollowNodeRoute::CreateSubTask(const int iSubTaskType, CPed *
     switch (iSubTaskType)
     {
     case CTaskTypes::TASK_SIMPLE_GO_TO_POINT:
-        pSubTask = new CTaskSimpleGoToPoint(m_iMoveState, m_pPointRoute->Get(m_iProgress),
-                                            CTaskSimpleGoTo::ms_fTargetRadius, false, false);
+        pSubTask = new CTaskSimpleGoToPoint(m_iMoveState, m_pPointRoute->Get(m_iProgress));
         break;
     case CTaskTypes::TASK_SIMPLE_GO_TO_POINT_FINE:
         // TODO(#1449): PS2 builds the 0.5 as an immediate here (lui 0x3F00 at 454458), while
@@ -2193,7 +2209,7 @@ CTask *CTaskComplexWander::ControlSubTask(CPed *pPed)
         CVector vTargetPos;
         ComputeTargetPos(pPed, vTargetPos, m_NextNode);
         CTaskSimpleGoToPoint *pTaskSimpleGoToPoint = (CTaskSimpleGoToPoint *)m_pSubTask;
-        pTaskSimpleGoToPoint->SetTarget(vTargetPos, CTaskSimpleGoTo::ms_fTargetRadius, false);
+        pTaskSimpleGoToPoint->SetTarget(vTargetPos);
         pReturnTask = m_pSubTask;
     }
     else
@@ -2438,7 +2454,7 @@ CTask *CTaskComplexAvoidOtherPedWhileWandering::CreateFirstSubTask(CPed *pPed)
         return NULL;
     }
     pPed->m_nPedFlags.bIgnoreHeightCheckOnGotoPointTask = true;
-    CTask *p = new CTaskSimpleGoToPoint(m_iMoveState, m_vDetourTarget, CTaskSimpleGoTo::ms_fTargetRadius, false, false);
+    CTask *p = new CTaskSimpleGoToPoint(m_iMoveState, m_vDetourTarget);
     m_DontQuitYetTimer.Set(CTimer::GetTimeInMilliseconds(), AVOID_PED_DONT_QUIT_TIME);
     return p;
 }
@@ -2685,7 +2701,7 @@ CTask *CTaskComplexAvoidOtherPedWhileWandering::ControlSubTask(CPed *pPed)
         bool must_avoid = ComputeDetourTarget(*pPed);
         if (must_avoid)
         {
-            ((CTaskSimpleGoToPoint *)m_pSubTask)->SetTarget(m_vDetourTarget, CTaskSimpleGoTo::ms_fTargetRadius, false);
+            ((CTaskSimpleGoToPoint *)m_pSubTask)->SetTarget(m_vDetourTarget);
             return m_pSubTask;
         }
         QuitIK(pPed);
@@ -2779,7 +2795,7 @@ CTask *CTaskComplexAvoidEntity::CreateFirstSubTask(CPed *pPed)
         QuitIK(pPed);
         return NULL;
     }
-    CTask *p = new CTaskSimpleGoToPoint(m_iMoveState, m_vDetourTarget, CTaskSimpleGoTo::ms_fTargetRadius, false, false);
+    CTask *p = new CTaskSimpleGoToPoint(m_iMoveState, m_vDetourTarget);
     return p;
 }
 
@@ -3384,9 +3400,7 @@ CTask *CTaskComplexGoToAttractor::CreateFirstSubTask(CPed *pPed)
         return new CTaskSimpleStandStill(0, false, false, 8.0f);
     }
     CTaskComplexSequence *pSeq = new CTaskComplexSequence;
-    pSeq->AddTask(new CTaskComplexGoToPointAndStandStill(
-        moveState, m_vAttractPos, CTaskComplexGoToPointAndStandStill::ms_fTargetRadius,
-        CTaskComplexGoToPointAndStandStill::ms_fSlowDownDistance, false, false));
+    pSeq->AddTask(new CTaskComplexGoToPointAndStandStill(moveState, m_vAttractPos));
     pSeq->AddTask(new CTaskSimpleSlideToCoord(m_vAttractPos, m_fAttractHeading, 0.5f));
     return pSeq;
 }
@@ -3522,9 +3536,7 @@ CTask *CTaskComplexGoToPointAnyMeans::CreateSubTask(const int iTaskType, CPed *p
     switch (iTaskType)
     {
     case CTaskTypes::TASK_COMPLEX_FOLLOW_NODE_ROUTE:
-        pSubTask = new CTaskComplexFollowNodeRoute(
-            m_iMoveState, m_vTarget, m_fTargetRadius, CTaskComplexFollowNodeRoute::ms_fSlowDownDistance,
-            CTaskComplexFollowNodeRoute::ms_fFollowNodeThresholdHeightChange, false, -1, true);
+        pSubTask = new CTaskComplexFollowNodeRoute(m_iMoveState, m_vTarget, m_fTargetRadius);
         break;
     case CTaskTypes::TASK_COMPLEX_ENTER_CAR_AS_DRIVER:
         pSubTask = new CTaskComplexEnterCarAsDriver(m_pTargetVehicle);
@@ -3536,9 +3548,7 @@ CTask *CTaskComplexGoToPointAnyMeans::CreateSubTask(const int iTaskType, CPed *p
         pSubTask = new CTaskComplexLeaveCar(pPed->m_pMyVehicle, 0, 0, true, false);
         break;
     case CTaskTypes::TASK_COMPLEX_GO_TO_POINT_AND_STAND_STILL:
-        pSubTask = new CTaskComplexGoToPointAndStandStill(m_iMoveState, m_vTarget, m_fTargetRadius,
-                                                          CTaskComplexGoToPointAndStandStill::ms_fSlowDownDistance,
-                                                          false, false);
+        pSubTask = new CTaskComplexGoToPointAndStandStill(m_iMoveState, m_vTarget, m_fTargetRadius);
         break;
     case CTaskTypes::TASK_SIMPLE_CREATE_CAR_AND_GET_IN:
         pSubTask = new CTaskSimpleCreateCarAndGetIn(pPed->GetPosition(), m_iDesiredCarModel);
@@ -3774,10 +3784,7 @@ CTask *CTaskComplexFollowPatrolRoute::CreateSubTask(const int iTaskType)
             if (m_iProgress == m_pRoute->GetSize())
                 m_iProgress--;
             CVector pos = m_pRoute->Get(m_iProgress);
-            p = new CTaskComplexFollowNodeRoute(m_iMoveState, pos, CTaskComplexFollowNodeRoute::ms_fTargetRadius,
-                                                CTaskComplexFollowNodeRoute::ms_fSlowDownDistance,
-                                                CTaskComplexFollowNodeRoute::ms_fFollowNodeThresholdHeightChange,
-                                                false, -1, true);
+            p = new CTaskComplexFollowNodeRoute(m_iMoveState, pos);
         }
         break;
     case CTaskTypes::TASK_NONE:
@@ -3789,13 +3796,10 @@ CTask *CTaskComplexFollowPatrolRoute::CreateSubTask(const int iTaskType)
     }
     return p;
 }
+// constant-initialized, CTaskSimpleGoTo::ms_fTargetRadius's initializer being visible (0x00651370, in the original's
+// .rodata order)
+const float CTaskComplexGoToPointAnyMeans::ms_fTargetRadius = CTaskSimpleGoTo::ms_fTargetRadius;
 
-// defined after their uses here: CTaskComplexGoToPointAnyMeans::CreateSubTask (0x45AE0C) and this one (0x45BE04)
-// load them. In the PS2's data order (651338..651350), after CTaskComplexFollowPointRoute's
-const float CTaskComplexFollowNodeRoute::ms_fTargetRadius = 0.5f;
-const float CTaskComplexFollowNodeRoute::ms_fSlowDownDistance = 3.0f;
-const float CTaskComplexFollowNodeRoute::ms_fFollowNodeThresholdHeightChange = 2.0f;
-const int CTaskComplexFollowNodeRoute::ms_iDefaultTime = 50000;
 // read from memory by TASK_FOLLOW_PATROL_ROUTE (651378 and 651380, 0x503C60), after CTaskComplexGoToPointAnyMeans's
 const float CTaskComplexFollowPatrolRoute::ms_fTargetRadius = 0.5f;
 const float CTaskComplexFollowPatrolRoute::ms_fSlowDownDistance = 5.0f;
@@ -4263,10 +4267,7 @@ CTask *CTaskComplexInvestigateDisturbance::CreateNextSubTask(CPed *pPed)
         }
         else
         {
-            p = new CTaskComplexGoToPointAndStandStill(PEDMOVE_WALK, m_vTargetPos,
-                                                       CTaskComplexGoToPointAndStandStill::ms_fTargetRadius,
-                                                       CTaskComplexGoToPointAndStandStill::ms_fSlowDownDistance,
-                                                       false, false);
+            p = new CTaskComplexGoToPointAndStandStill(PEDMOVE_WALK, m_vTargetPos);
         }
         break;
     // PC has a case for the scratch, which ends the task like the default; the PS2 has it after the turn's
@@ -4384,12 +4385,3 @@ CTask *CTaskComplexFollowNodeRouteShooting::ControlSubTask(CPed *pPed)
     }
     return CTaskComplexFollowNodeRoute::ControlSubTask(pPed);
 }
-
-// Defined after their uses on the PS2: the original reads them (45a6d0, 45d4xx lwc1), not their values
-const float CTaskComplexGoToPointAndStandStill::ms_fTargetRadius = 0.5f;
-const float CTaskComplexGoToPointAndStandStill::ms_fSlowDownDistance = 2.0f;
-
-// PS2: defined after its uses, which read it from memory (454400)
-const float CTaskSimpleGoTo::ms_fTargetRadius = 0.5f;
-// The PS2 constant-initializes this radius before the startup routine at 0x0065A430.
-const float CTaskComplexGoToPointAnyMeans::ms_fTargetRadius = CTaskSimpleGoTo::ms_fTargetRadius;

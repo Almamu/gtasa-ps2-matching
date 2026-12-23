@@ -52,8 +52,6 @@ static const float DEFAULT_PICKUP_ATTACH_TIME_105 = 0.2f;
 uint32 CTaskComplexGoPickUpEntity::MAX_GOTO_TIME = 5000;
 uint32 CTaskComplexGoPickUpEntity::MAX_PICKUP_TIME = 8000;
 
-const uint16 CTaskSimpleDuck::ms_nLengthOfDuck = 20000;
-
 static const float DUCK_MIN_MOVE_SPEED = 0.6f;
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's TaskSecondary.cpp has 30 of their 30 values as literals too, and no
@@ -217,6 +215,9 @@ AnimationId CTaskSimpleFacial::GetAnimId(int32 type)
     }
     return (AnimationId)-1;
 }
+
+// after GetAnimId: the original's .rodata has it after that function's switch table (0x00651448)
+const uint16 CTaskSimpleDuck::ms_nLengthOfDuck = 20000;
 
 #pragma auto_inline off
 CTaskComplexFacial::CTaskComplexFacial()

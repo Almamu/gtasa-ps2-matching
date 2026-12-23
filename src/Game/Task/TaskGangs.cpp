@@ -85,7 +85,6 @@ const int CTaskComplexGangFollower::ms_iMaxStaticCounter = 8;
 
 const float CTaskComplexProstituteSolicit::ms_fMaxSolicitDistanceSqr = 100.0f;
 const int CTaskComplexProstituteSolicit::ms_iGiveUpTime = 10000;
-const float CTaskComplexProstituteSolicit::ms_fMaxSolicitSpeedSqr = 4.0f;
 const float CTaskComplexProstituteSolicit::ms_fSlowEnoughSpeedForSexSqr = 0.5625f;
 const float CTaskComplexProstituteSolicit::ms_fMinSecludedDistForSexSqr = 400.0f;
 const float CTaskComplexProstituteSolicit::ms_fTooCloseDistForSexSqr = 56.25f;
@@ -1061,6 +1060,9 @@ CTask *CTaskComplexGangFollower::ControlSubTask(CPed *pPed)
     }
     return m_pSubTask;
 }
+
+// after ControlSubTask: the original's .rodata has it after that function's switch tables (0x00651E48)
+const float CTaskComplexProstituteSolicit::ms_fMaxSolicitSpeedSqr = 4.0f;
 
 void CTaskComplexGangFollower::SetFollowLeader(bool8 val)
 {

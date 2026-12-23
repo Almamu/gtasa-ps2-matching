@@ -174,10 +174,6 @@ CTaskComplexFollowLeaderInFormation::CTaskComplexFollowLeaderInFormation(CPedGro
 
 const CFollowLeaderOffSets CTaskComplexFollowLeaderInFormation::ms_offsets;
 
-template <>
-const int CTaskComplexSeekEntityAnyMeans<CEntitySeekPosCalculatorXYOffset>::ms_iPeriod =
-    CTaskComplexSeekEntity<CEntitySeekPosCalculatorXYOffset>::ms_iPeriod;
-
 CTaskComplexFollowLeaderInFormation::~CTaskComplexFollowLeaderInFormation()
 {
     if (m_pLeader)  // tested twice, as TIDYREF tests it again
@@ -467,6 +463,11 @@ CTask *CTaskComplexFollowLeaderAnyMeans::CreateSubTask(const int iSubTaskType, c
 
 // defined after its use: the PS2 reads it from memory (4aecd8)
 const float CTaskComplexFollowLeaderInFormation::ms_fMaxDistanceToLeader = -1.0f;
+
+// after ms_fMaxDistanceToLeader, as the original's .rodata has them (0x00651918, 0x00651920)
+template <>
+const int CTaskComplexSeekEntityAnyMeans<CEntitySeekPosCalculatorXYOffset>::ms_iPeriod =
+    CTaskComplexSeekEntity<CEntitySeekPosCalculatorXYOffset>::ms_iPeriod;
 
 CTaskComplexSeekEntityAiming::CTaskComplexSeekEntityAiming(CEntity *pEntity, const float fSeekRadius,
                                                            const float fAimRadius)

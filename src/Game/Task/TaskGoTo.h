@@ -127,7 +127,8 @@ protected:
 public:
     CTaskSimpleGoTo(const int, const CVector &, const float);
     virtual ~CTaskSimpleGoTo();
-    void SetTarget(const CVector &vTarget, const float fTargetRadius, const bool bForce)
+    // the radius and flag default to the class's: bound here, a call that leaves them out reads the constant
+    void SetTarget(const CVector &vTarget, const float fTargetRadius = ms_fTargetRadius, const bool bForce = false)
     {
         if (bForce || m_vTarget != vTarget || m_fTargetRadius != fTargetRadius)
         {
@@ -159,7 +160,8 @@ class CTaskSimpleGoToPoint : public CTaskSimpleGoTo
     uint8 m_bDontCompleteThisFrame : 1;
     CVector m_vLastPedPos;
 public:
-    CTaskSimpleGoToPoint(const int, const CVector &, const float, const bool, const bool);
+    CTaskSimpleGoToPoint(const int, const CVector &, const float = CTaskSimpleGoTo::ms_fTargetRadius, const bool = false,
+                         const bool = false);
     virtual ~CTaskSimpleGoToPoint();
     virtual CTask *Clone() const
     {
@@ -290,7 +292,10 @@ protected:
     uint8 m_bWasSuccessful : 1;
 public:
     const CVector &GetTarget() const { return m_vTarget; }
-    CTaskComplexGoToPointAndStandStill(const int, const CVector &, const float, const float, const bool, const bool);
+    // the radius, slow-down distance and flags default to the class's: bound here, a call that leaves them out reads the
+    // constants
+    CTaskComplexGoToPointAndStandStill(const int, const CVector &, const float = ms_fTargetRadius,
+                                       const float = ms_fSlowDownDistance, const bool = false, const bool = false);
     virtual ~CTaskComplexGoToPointAndStandStill();
     virtual CTask *Clone() const
     {
@@ -506,8 +511,11 @@ protected:
     float m_SpeedDecreaseAmt;  // 0x58
     float m_SpeedIncreaseAmt;  // 0x5c
 public:
-    CTaskComplexFollowNodeRoute(const int, const CVector &, const float, const float, const float, const bool,
-                                const int, const bool);
+    // the distances and flags default to the class's and the usual ones: bound here, a call that leaves them out reads
+    // the constants
+    CTaskComplexFollowNodeRoute(const int, const CVector &, const float = ms_fTargetRadius,
+                                const float = ms_fSlowDownDistance, const float = ms_fFollowNodeThresholdHeightChange,
+                                const bool = false, const int = -1, const bool = true);
     virtual ~CTaskComplexFollowNodeRoute();
     virtual CTask *Clone() const
     {
