@@ -7,6 +7,9 @@
 
 #include "rwplcore.h"
 
+/* surface properties (a material's: rwcore.h's in RenderWare) */
+typedef struct RwSurfaceProperties { RwReal ambient; RwReal specular; RwReal diffuse; } RwSurfaceProperties;
+
 /* rasters */
 enum RwRasterType
 {
@@ -662,6 +665,9 @@ typedef struct RwEngineOpenParams
 #ifdef __cplusplus
 extern "C" {
 #endif
+extern void RxPipelineSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc);
+extern RwBool _rxPipelineClose(void);
+extern RxPipeline *RxPipelineCreate(void);
 extern void RxPipelineDestroy(RxPipeline *pipeline);
 extern rwFrameList *_rwFrameListStreamRead(RwStream *stream, rwFrameList *frameList);
 extern RwBool _rwFrameListFindFrame(const rwFrameList *frameList, const RwFrame *frame, RwInt32 *index);

@@ -24,7 +24,6 @@ typedef struct RpMeshHeader RpMeshHeader;
 #define rpGEOMETRY 8
 
 /* materials */
-typedef struct RwSurfaceProperties { RwReal ambient; RwReal specular; RwReal diffuse; } RwSurfaceProperties;
 struct RpMaterial
 {
     RwTexture *texture;
@@ -323,9 +322,20 @@ typedef RpLight *(*RpLightCallBack)(RpLight *light, void *data);
 #ifdef __cplusplus
 extern "C" {
 #endif
+extern void RpMaterialSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc);
 extern RpMaterial *RpMaterialCreate(void);
 extern RwBool RpMaterialDestroy(RpMaterial *material);
 extern RpMaterial *RpMaterialSetTexture(RpMaterial *material, RwTexture *texture);
+extern RwInt32 RpMaterialRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
+                                        RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
+extern RwInt32 RpMaterialRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
+                                              RwPluginDataChunkWriteCallBack writeCB,
+                                              RwPluginDataChunkGetSizeCallBack getSizeCB);
+extern RwInt32 RpMaterialSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack alwaysCB);
+extern RwInt32 RpMaterialSetStreamRightsCallBack(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack rightsCB);
+extern RwInt32 RpMaterialGetPluginOffset(RwUInt32 pluginID);
+extern RwBool RpMaterialValidatePlugins(const RpMaterial *material);
+extern RwUInt32 RpMaterialStreamGetSize(const RpMaterial *material);
 extern RwBool RpWorldDestroy(RpWorld *world);
 extern RpWorld *RpWorldCreate(RwBBox *boundingBox);
 extern RwBool RpWorldPluginAttach(void);
@@ -357,11 +367,6 @@ extern RwInt32 RpWorldSetStreamRightsCallBack(RwUInt32 pluginID, RwPluginDataChu
 extern RwInt32 RpWorldGetPluginOffset(RwUInt32 pluginID);
 extern RwBool RpWorldValidatePlugins(RpWorld *world);
 extern RpMaterial *RpMaterialSetSurfaceProperties(RpMaterial *material, const RwSurfaceProperties *surfaceProperties);
-extern RwInt32 RpMaterialRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
-                                              RwPluginDataChunkWriteCallBack writeCB,
-                                              RwPluginDataChunkGetSizeCallBack getSizeCB);
-extern RwInt32 RpMaterialRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
-                                        RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
 extern const RpMorphTarget *RpMorphTargetCalcBoundingSphere(const RpMorphTarget *morphTarget, RwSphere *boundingSphere);
 extern RwInt32 RpGeometryAddMorphTargets(RpGeometry *geometry, RwInt32 mtcount);
 extern RpGeometry *RpGeometryRemoveMorphTarget(RpGeometry *geometry, RwInt32 morphTargetIndex);

@@ -3,9 +3,20 @@ compiler: ee-gcc2.95.3-136
 flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fno-common
 matched:
 - PipelineNodeDestroy
+- RxClusterDestroyData
+- RxClusterGetAttributes
+- RxClusterInitializeData
 - RxClusterLockWrite
+- RxClusterResizeData
+- RxClusterSetAttributes
+- RxClusterSetData
+- RxClusterSetExternalData
+- RxClusterSetStride
+- RxClusterUnlock
 - RxHeapGetGlobalHeap
 - RxPacketCreate
+- RxPipelineClusterGetCreationAttributes
+- RxPipelineClusterSetCreationAttributes
 - RxPipelineCreate
 - RxPipelineDestroy
 - RxPipelineExecute

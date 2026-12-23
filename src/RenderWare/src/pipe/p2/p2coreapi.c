@@ -17,13 +17,94 @@ typedef struct RxHeap
     RwBool dirty;
 } RxHeap;
 
+typedef struct RxCluster
+{
+    RwUInt16 flags;
+    RwUInt16 stride;
+    void *data;
+    void *currentData;
+    RwUInt32 numAlloced;
+    RwUInt32 numUsed;
+    RxPipelineCluster *clusterRef;
+    RwUInt32 attributes;
+} RxCluster;
+
+struct RxPipelineCluster
+{
+    RxClusterDefinition *clusterRef;
+    RwUInt32 creationAttributes;
+};
+
+enum
+{
+    rxCLFLAGS_NULL = 0x00,
+    rxCLFLAGS_CLUSTERVALID = 0x01,
+    rxCLFLAGS_EXTERNAL = 0x02,
+    rxCLFLAGS_EXTERNALMODIFIABLE = 0x04 | rxCLFLAGS_EXTERNAL,
+    rxCLFLAGS_MODIFIED = 0x08
+};
+
+typedef struct RxPacket
+{
+    RwUInt16 flags;
+    RwUInt16 numClusters;
+    RxPipeline *pipeline;
+    RwUInt32 *inputToClusterSlot;
+    RwUInt32 *slotsContinue;
+    RxPipelineCluster **slotClusterRefs;
+    RxCluster clusters[1];
+} RxPacket;
+
+struct RxPipelineNodeParam
+{
+    void *dataParam;
+    RxHeap *heap;
+};
+
+typedef struct RxExecutionContext
+{
+    RxPipeline *pipeline;
+    RwUInt32 reserved04;
+    RwBool exitCode;
+    RwUInt32 reserved0C;
+    RxPipelineNodeParam params;
+} RxExecutionContext;
+
+RwInt32 _rxHeapInitialSize = 4096;
+RwInt32 _rxPipelineMaxNodes = 64;
 RwBool RxPipelineInstanced = FALSE;
 RxHeap *_rxHeapGlobal = NULL;
 RwInt32 _rxPipesFreeListBlockSize = 64, _rxPipesFreeListPreallocBlocks = 1;
-RwInt32 _rxHeapInitialSize = 4096;
-RwInt32 _rxPipelineMaxNodes = 64;
+RxExecutionContext _rxExecCtxGlobal;
 /* (0x82A8D8) */
 RwFreeList _rxPipesFreeList;
+
+typedef RxPipelineNode *(*RxPipelineNodeOutputCallBack)(RxPipelineNode *node, RxPipelineNode *outputnode,
+                                                         void *callbackdata);
+
+/* The pipeline and cluster API (p2core.h's): ee-gcc writes these small functions at the end of the file in the order
+   of their first declarations, here */
+RxHeap *RxHeapGetGlobalHeap(void);
+RxPipeline *RxPipelineExecute(RxPipeline *pipeline, void *data, RwBool heapReset);
+RxPacket *RxPacketCreate(RxPipelineNode *node);
+/* The clusters' functions (the original has them in this file, between RxPacketCreate and
+   RxPipelineNodeSendConfigMsg: 0x36B8E0-0x36BB88, and from 0x36BD20) */
+RxCluster *RxClusterSetStride(RxCluster *cluster, RwInt32 stride);
+RxCluster *RxClusterSetExternalData(RxCluster *cluster, void *data, RwInt32 stride, RwInt32 numElements);
+RxCluster *RxClusterSetData(RxCluster *cluster, void *data, RwInt32 stride, RwInt32 numElements);
+RxCluster *RxClusterInitializeData(RxCluster *cluster, RwUInt32 numElements, RwUInt16 stride);
+RxCluster *RxClusterResizeData(RxCluster *cluster, RwUInt32 numElements);
+RxCluster *RxClusterDestroyData(RxCluster *cluster);
+void RxClusterUnlock(RxCluster *cluster);
+RwUInt32 RxPipelineNodeSendConfigMsg(RxPipelineNode *dest, RwUInt32 msg, RwUInt32 intparam, void *ptrparam);
+RxPipelineNode *RxPipelineNodeForAllConnectedOutputs(RxPipelineNode *node, RxPipeline *pipeline,
+                                                     RxPipelineNodeOutputCallBack callbackfn, void *callbackdata);
+RxPipelineCluster *RxPipelineNodeGetPipelineCluster(RxPipelineNode *node, RwUInt32 clustersOfInterestIndex);
+RwUInt32 RxPipelineClusterGetCreationAttributes(RxPipelineCluster *cluster);
+RxPipelineCluster *RxPipelineClusterSetCreationAttributes(RxPipelineCluster *cluster, RwUInt32 creationAttributes);
+RwUInt32 RxClusterGetAttributes(RxCluster *cluster);
+RxCluster *RxClusterSetAttributes(RxCluster *cluster, RwUInt32 attributes);
+void _rwPipelineCheckForTramplingOfNodePrivateSpace(RxPipeline *pipeline);
 
 extern RxHeap *RxHeapCreate(RwUInt32 size);
 extern void RxHeapDestroy(RxHeap *heap);
@@ -87,6 +168,42 @@ struct RxPipelineNodeTopSortData
     RwUInt32 numInsVisited;
     struct rxReq *req;
 };
+
+RwBool _rxPipelineOpen(void)
+{
+    if (!RxPipelineInstanced)
+    {
+        _rxHeapGlobal = RxHeapCreate(_rxHeapInitialSize);
+
+        if (_rxHeapGlobal != NULL)
+        {
+            RXPIPELINEGLOBAL(pipesFreeList) =
+                RwFreeListCreateAndPreallocateSpace(sizeof(RxPipeline), _rxPipesFreeListBlockSize, sizeof(RwUInt32),
+                             _rxPipesFreeListPreallocBlocks, &_rxPipesFreeList,
+                             rwMEMHINTDUR_GLOBAL | rwID_PIPEMODULE);
+
+            if (RXPIPELINEGLOBAL(pipesFreeList) == NULL)
+            {
+                RxHeapDestroy(_rxHeapGlobal);
+                _rxHeapGlobal = NULL;
+
+                return FALSE;
+            }
+
+            RXPIPELINEGLOBAL(maxNodesPerPipe) = _rxPipelineMaxNodes;
+
+            RxRenderStateVectorSetDefaultRenderStateVector(&RXPIPELINEGLOBAL(defaultRenderState));
+
+            RxPipelineInstanced = TRUE;
+            RXPIPELINEGLOBAL(allPipelines).link.prev = NULL;
+            RXPIPELINEGLOBAL(allPipelines).link.next = NULL;
+
+            return TRUE;
+        }
+    }
+
+    return FALSE;
+}
 
 /* The outputs' shuffle copies from a next-output pointer of its own and moves `output` to it, as the sort data's
    shuffle below does, and `output` is set again for the sort data's address after the loop: that later set makes it
@@ -256,8 +373,6 @@ RwUInt32 RxPipelineNodeSendConfigMsg(RxPipelineNode *dest, RwUInt32 msg, RwUInt3
     return (RwUInt32)-1;
 }
 
-typedef RxPipelineNode *(*RxPipelineNodeOutputCallBack)(RxPipelineNode *node, RxPipelineNode *outputnode,
-                                                         void *callbackdata);
 
 RxPipelineNode *RxPipelineNodeForAllConnectedOutputs(RxPipelineNode *node, RxPipeline *pipeline,
                                                      RxPipelineNodeOutputCallBack callbackfn, void *callbackdata)
@@ -318,98 +433,6 @@ RxPipelineCluster *RxPipelineNodeGetPipelineCluster(RxPipelineNode *node, RwUInt
     return result;
 }
 
-RwBool _rxPipelineOpen(void)
-{
-    if (!RxPipelineInstanced)
-    {
-        _rxHeapGlobal = RxHeapCreate(_rxHeapInitialSize);
-
-        if (_rxHeapGlobal != NULL)
-        {
-            RXPIPELINEGLOBAL(pipesFreeList) =
-                RwFreeListCreateAndPreallocateSpace(sizeof(RxPipeline), _rxPipesFreeListBlockSize, sizeof(RwUInt32),
-                             _rxPipesFreeListPreallocBlocks, &_rxPipesFreeList,
-                             rwMEMHINTDUR_GLOBAL | rwID_PIPEMODULE);
-
-            if (RXPIPELINEGLOBAL(pipesFreeList) == NULL)
-            {
-                RxHeapDestroy(_rxHeapGlobal);
-                _rxHeapGlobal = NULL;
-
-                return FALSE;
-            }
-
-            RXPIPELINEGLOBAL(maxNodesPerPipe) = _rxPipelineMaxNodes;
-
-            RxRenderStateVectorSetDefaultRenderStateVector(&RXPIPELINEGLOBAL(defaultRenderState));
-
-            RxPipelineInstanced = TRUE;
-            RXPIPELINEGLOBAL(allPipelines).link.prev = NULL;
-            RXPIPELINEGLOBAL(allPipelines).link.next = NULL;
-
-            return TRUE;
-        }
-    }
-
-    return FALSE;
-}
-
-typedef struct RxCluster
-{
-    RwUInt16 flags;
-    RwUInt16 stride;
-    void *data;
-    void *currentData;
-    RwUInt32 numAlloced;
-    RwUInt32 numUsed;
-    RxPipelineCluster *clusterRef;
-    RwUInt32 attributes;
-} RxCluster;
-
-struct RxPipelineCluster
-{
-    RxClusterDefinition *clusterRef;
-    RwUInt32 creationAttributes;
-};
-
-enum
-{
-    rxCLFLAGS_NULL = 0x00,
-    rxCLFLAGS_CLUSTERVALID = 0x01,
-    rxCLFLAGS_EXTERNAL = 0x02,
-    rxCLFLAGS_EXTERNALMODIFIABLE = 0x04 | rxCLFLAGS_EXTERNAL,
-    rxCLFLAGS_MODIFIED = 0x08
-};
-
-typedef struct RxPacket
-{
-    RwUInt16 flags;
-    RwUInt16 numClusters;
-    RxPipeline *pipeline;
-    RwUInt32 *inputToClusterSlot;
-    RwUInt32 *slotsContinue;
-    RxPipelineCluster **slotClusterRefs;
-    RxCluster clusters[1];
-} RxPacket;
-
-struct RxPipelineNodeParam
-{
-    void *dataParam;
-    RxHeap *heap;
-};
-
-typedef struct RxExecutionContext
-{
-    RxPipeline *pipeline;
-    RwUInt32 reserved04;
-    RwBool exitCode;
-    RwUInt32 reserved0C;
-    RxPipelineNodeParam params;
-} RxExecutionContext;
-
-
-RxExecutionContext _rxExecCtxGlobal;
-
 RxPacket *RxPacketCreate(RxPipelineNode *self)
 {
     RxPacket *createdPacket;
@@ -426,9 +449,10 @@ RxPacket *RxPacketCreate(RxPipelineNode *self)
 
 extern void RxHeapFree(RxHeap *heap, void *memory);
 extern void *RxHeapAlloc(RxHeap *heap, RwUInt32 size);
+extern void *RxHeapRealloc(RxHeap *heap, void *memory, RwUInt32 size, RwBool canCopy);
 
-/* RxClusterInitializeData (p2clusterapi.c), which the original expands in place in RxClusterLockWrite: the release
-   build's inline form of it, which gcc can expand here */
+/* RxClusterInitializeData (below), which the original expands in place in RxClusterLockWrite: the release build's
+   inline form of it, which gcc can expand here (gcc keeps a call to the function itself) */
 static inline RxCluster *ClusterInitializeData(RxCluster *cluster, RwUInt32 numElements, RwUInt16 stride)
 {
     void *allocResult;
@@ -557,4 +581,168 @@ RxPipeline *RxPipelineExecute(RxPipeline *pipeline, void *data, RwBool heapReset
     }
 
     return pipeline;
+}
+
+RxCluster *RxClusterSetStride(RxCluster *cluster, RwInt32 stride)
+{
+    cluster->stride = (RwUInt16)stride;
+
+    return cluster;
+}
+
+RxCluster *RxClusterSetExternalData(RxCluster *cluster, void *data, RwInt32 stride, RwInt32 numElements)
+{
+    if (cluster->data != NULL && !(cluster->flags & rxCLFLAGS_EXTERNAL) && cluster->data != data)
+    {
+        RxHeapFree(_rxHeapGlobal, cluster->data);
+        cluster->data = NULL;
+    }
+
+    cluster->data = data;
+    cluster->currentData = data;
+
+    cluster->stride = (RwUInt16)stride;
+
+    cluster->flags |= (rxCLFLAGS_CLUSTERVALID | rxCLFLAGS_EXTERNAL);
+    cluster->numAlloced = numElements;
+    cluster->numUsed = numElements;
+
+    return cluster;
+}
+
+RxCluster *RxClusterSetData(RxCluster *cluster, void *data, RwInt32 stride, RwInt32 numElements)
+{
+    if (cluster->data != NULL && !(cluster->flags & rxCLFLAGS_EXTERNAL) && cluster->data != data)
+    {
+        RxHeapFree(_rxHeapGlobal, cluster->data);
+        cluster->data = NULL;
+    }
+
+    cluster->data = data;
+    cluster->currentData = data;
+
+    cluster->stride = (RwUInt16)stride;
+    cluster->flags |= rxCLFLAGS_CLUSTERVALID;
+    cluster->numAlloced = numElements;
+    cluster->numUsed = numElements;
+
+    return cluster;
+}
+
+RxCluster *RxClusterInitializeData(RxCluster *cluster, RwUInt32 numElements, RwUInt16 stride)
+{
+    void *allocResult;
+    RwUInt32 size = numElements * stride;
+
+    if (cluster->data != NULL && !(cluster->flags & rxCLFLAGS_EXTERNAL))
+    {
+        RxHeapFree(_rxHeapGlobal, cluster->data);
+    }
+
+    allocResult = RxHeapAlloc(_rxHeapGlobal, size);
+
+    cluster->data = allocResult;
+    cluster->currentData = allocResult;
+
+    cluster->numAlloced = numElements;
+    cluster->numUsed = 0;
+
+    cluster->flags |= rxCLFLAGS_CLUSTERVALID;
+    cluster->stride = stride;
+
+    return cluster;
+}
+
+RxCluster *RxClusterResizeData(RxCluster *cluster, RwUInt32 numElements)
+{
+    RwUInt32 newSize = numElements * cluster->stride;
+    void *allocresult;
+
+    allocresult = RxHeapRealloc(_rxHeapGlobal, cluster->data, newSize, TRUE);
+
+    cluster->data = allocresult;
+    cluster->currentData = allocresult;
+
+    cluster->flags |= rxCLFLAGS_CLUSTERVALID;
+
+    if (cluster->numUsed > numElements)
+    {
+        cluster->numUsed = numElements;
+    }
+
+    cluster->numAlloced = numElements;
+
+    return cluster;
+}
+
+RxCluster *RxClusterDestroyData(RxCluster *cluster)
+{
+    if (!(cluster->flags & rxCLFLAGS_EXTERNAL))
+    {
+        RxHeapFree(_rxHeapGlobal, cluster->data);
+    }
+
+    cluster->data = NULL;
+
+    cluster->numAlloced = 0;
+    cluster->numUsed = 0;
+
+    cluster->flags = rxCLFLAGS_NULL;
+
+    return NULL;
+}
+
+void RxClusterUnlock(RxCluster *cluster)
+{
+    /* The release build needs no unlock work. */
+}
+
+RwUInt32 RxPipelineClusterGetCreationAttributes(RxPipelineCluster *cluster)
+{
+    RwUInt32 result = (RwUInt32)-1;
+
+    if (cluster != NULL)
+    {
+        result = cluster->creationAttributes;
+    }
+
+    return result;
+}
+
+RxPipelineCluster *RxPipelineClusterSetCreationAttributes(RxPipelineCluster *cluster, RwUInt32 creationAttributes)
+{
+    RxPipelineCluster *result = NULL;
+
+    if (cluster != NULL)
+    {
+        cluster->creationAttributes = creationAttributes;
+        result = cluster;
+    }
+
+    return result;
+}
+
+RwUInt32 RxClusterGetAttributes(RxCluster *cluster)
+{
+    RwUInt32 result = (RwUInt32)-1;
+
+    if (cluster != NULL)
+    {
+        result = cluster->attributes;
+    }
+
+    return result;
+}
+
+RxCluster *RxClusterSetAttributes(RxCluster *cluster, RwUInt32 attributes)
+{
+    RxCluster *result = NULL;
+
+    if (cluster != NULL)
+    {
+        cluster->attributes = attributes;
+        result = cluster;
+    }
+
+    return result;
 }

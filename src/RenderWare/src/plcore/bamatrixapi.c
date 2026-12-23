@@ -38,8 +38,6 @@ RwFreeList matrixFreeList;
 extern RwMatrix *RwMatrixRotateOneMinusCosineSine(RwMatrix *matrix, const RwV3d *unitAxis, RwReal oneMinusCosine,
                                                   RwReal sine, RwOpCombineType combineOp);
 
-RwBool RwEngineSetMatrixTolerances(const RwMatrixTolerance *tolerance);
-
 /* Handwritten: the body is VU0 macro-mode code (lqc2, vmulax/vmadday/vmaddz, sqc2: 0x335258), which ee-gcc 2.95 never
    emits from C; RenderWare's PS2 matrix multiply is an asm block, which RwMatrixTransform has inline too
    (0x335328, 0x3353C0). The flags of the product are the two inputs' flags ANDed, as on the PC. The lwu instructions

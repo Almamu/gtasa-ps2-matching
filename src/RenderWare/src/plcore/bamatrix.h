@@ -16,9 +16,9 @@ struct rwMatrixGlobals
 };
 
 /* functions (defined in bamatrix.c) that other files use, not in the SDK's headers */
-RwBool _rwMatrixSetMultFn(rwMatrixMultFn multMat);
 RwBool _rwMatrixSetOptimizations(RwInt32 optimizeFlags);
-void *_rwMatrixClose(void *instance, RwInt32 offset, RwInt32 size);
+RwBool _rwMatrixSetMultFn(rwMatrixMultFn multMat);
 void *_rwMatrixOpen(void *instance, RwInt32 offset, RwInt32 size);
+void *_rwMatrixClose(void *instance, RwInt32 offset, RwInt32 size);
 
 #endif /* BAMATRIX_H */

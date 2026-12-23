@@ -1,13 +1,8 @@
-#include <rpworld.h>
+#include "bamateri.h"
 #include "RenderWare/src/plcore/bamemory.h"
 #include <string.h>
 
 #include "../src/plcore/batkreg.h"
-
-typedef struct rpMaterialGlobals
-{
-    RwFreeList *matFreeList;
-} rpMaterialGlobals;
 
 enum
 {
@@ -212,6 +207,52 @@ RwBool RpMaterialDestroy(RpMaterial *material)
     return TRUE;
 }
 
+/* RpMaterialGetPipeline and RpMaterialSetPipeline as the clone has them, inlined: each gives its material back, and the
+ * clone tests the source and then the copy (0x0037D7C4, 0x0037D7CC). Macro names invented */
+#define RpMaterialGetPipelineMacro(_material, _pipeline) ((*(_pipeline) = (_material)->pipeline), (_material))
+#define RpMaterialSetPipelineMacro(_material, _pipeline) (((_material)->pipeline = (_pipeline)), (_material))
+
+RpMaterial *RpMaterialClone(RpMaterial *material)
+{
+    RpMaterial *newMaterial;
+    RxPipeline *pipeline;
+    const RwSurfaceProperties *surfaceProperties;
+
+    newMaterial = RpMaterialCreate();
+    if (!newMaterial)
+        return NULL;
+
+    if (material->texture && !RpMaterialSetTexture(newMaterial, material->texture))
+    {
+        RpMaterialDestroy(newMaterial);
+        return NULL;
+    }
+
+    RpMaterialSetColor(newMaterial, RpMaterialGetColor(material));
+
+    if (!RpMaterialGetPipelineMacro(material, &pipeline) || !RpMaterialSetPipelineMacro(newMaterial, pipeline))
+    {
+        RpMaterialDestroy(newMaterial);
+        return NULL;
+    }
+
+    /* a source with no surface properties destroys the clone (0x0037D830) */
+    surfaceProperties = &material->surfaceProps;
+    if (surfaceProperties)
+    {
+        newMaterial->surfaceProps = *surfaceProperties;
+    }
+    else
+    {
+        RpMaterialDestroy(newMaterial);
+        return NULL;
+    }
+
+    _rwPluginRegistryCopyObject(&materialTKList, newMaterial, material);
+
+    return newMaterial;
+}
+
 RpMaterial *RpMaterialStreamRead(RwStream *stream)
 {
     RwUInt32 size, version;
@@ -282,52 +323,6 @@ RpMaterial *RpMaterialStreamRead(RwStream *stream)
         SetWorldError(E_RW_BADVERSION);
         return NULL;
     }
-}
-
-/* RpMaterialGetPipeline and RpMaterialSetPipeline as the clone has them, inlined: each gives its material back, and the
- * clone tests the source and then the copy (0x0037D7C4, 0x0037D7CC). Macro names invented */
-#define RpMaterialGetPipelineMacro(_material, _pipeline) ((*(_pipeline) = (_material)->pipeline), (_material))
-#define RpMaterialSetPipelineMacro(_material, _pipeline) (((_material)->pipeline = (_pipeline)), (_material))
-
-RpMaterial *RpMaterialClone(RpMaterial *material)
-{
-    RpMaterial *newMaterial;
-    RxPipeline *pipeline;
-    const RwSurfaceProperties *surfaceProperties;
-
-    newMaterial = RpMaterialCreate();
-    if (!newMaterial)
-        return NULL;
-
-    if (material->texture && !RpMaterialSetTexture(newMaterial, material->texture))
-    {
-        RpMaterialDestroy(newMaterial);
-        return NULL;
-    }
-
-    RpMaterialSetColor(newMaterial, RpMaterialGetColor(material));
-
-    if (!RpMaterialGetPipelineMacro(material, &pipeline) || !RpMaterialSetPipelineMacro(newMaterial, pipeline))
-    {
-        RpMaterialDestroy(newMaterial);
-        return NULL;
-    }
-
-    /* a source with no surface properties destroys the clone (0x0037D830) */
-    surfaceProperties = &material->surfaceProps;
-    if (surfaceProperties)
-    {
-        newMaterial->surfaceProps = *surfaceProperties;
-    }
-    else
-    {
-        RpMaterialDestroy(newMaterial);
-        return NULL;
-    }
-
-    _rwPluginRegistryCopyObject(&materialTKList, newMaterial, material);
-
-    return newMaterial;
 }
 
 RpMaterial *RpMaterialSetTexture(RpMaterial *material, RwTexture *texture)
