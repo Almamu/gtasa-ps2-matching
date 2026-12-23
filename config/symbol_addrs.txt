@@ -41,9 +41,12 @@ nullTextureMaskName = 0x006679A0; // size:0x8 (invented name)
 
 // Zero words after palquant.c's QuantDepth, bameshopapi.c's testFrame and native.c's second platform word, split off so
 // those place as 4 bytes.
-D_006679BC = 0x006679BC;
-D_00667B98 = 0x00667B98;
-D_00667BD0 = 0x00667BD0;
+quantUnused0 = 0x006679BC;
+quantUnused1 = 0x006679C0;
+meshOpUnused0 = 0x00667B98;
+meshOpUnused1 = 0x00667B9C;
+nativeUnused0 = 0x00667BD0;
+nativeUnused1 = 0x00667BD4;
 
 // PostEffects.cpp's gallery sprite packet, which only DisplayGs.cpp refers to, and its pointer to it (which only
 // DisplayGs.cpp's InitialiseDisplayBuffers sets)
@@ -110,7 +113,11 @@ skyPrim_State = 0x00667A68;
 skyAlphaTex = 0x0066C314;
 
 // The zero-filled region after the four-byte Sky native texture tag.
-D_00667AAC = 0x00667AAC; // size:0x14
+skyUnused0 = 0x00667AAC;
+skyUnused1 = 0x00667AB0;
+skyUnused2 = 0x00667AB4;
+skyUnused3 = 0x00667AB8;
+skyUnused4 = 0x00667ABC;
 
 // RenderWare resource heap.
 _rwResHeapAlloc = 0x00339818; // type:func
@@ -1889,7 +1896,8 @@ RwIm3DRenderTriangle = 0x0036A560; // type:func
 // RenderWare pipeline module hook
 _rwPipeAttach = 0x0036A838; // type:func
 
-D_00667B2C = 0x00667B2C; // type:u8 size:0x8
+renderStateUnused0 = 0x00667B2C;
+renderStateUnused1 = 0x00667B30;
 // data splits: each where a variable a unit places ends (the 8 bytes at the start of a RenderWare file's small
 // data, an RCS id after a file's constant, a table after its padding)
 D_00667D38 = 0x00667D38;
@@ -1900,13 +1908,21 @@ D_0064F688 = 0x0064F688;
 D_006520E8 = 0x006520E8;
 D_0064E290 = 0x0064E290;
 _rwBuildDateTime = 0x0064E2D0; // badeviceapi.c's build stamp
-D_00667944 = 0x00667944;
-D_00667B3C = 0x00667B3C;
-D_00667B5C = 0x00667B5C;
-D_00667B6C = 0x00667B6C;
-D_00667B7C = 0x00667B7C;
-D_00667B8C = 0x00667B8C;
-D_00667BC0 = 0x00667BC0;
+toolkitRegUnused0 = 0x00667944;
+toolkitRegUnused1 = 0x00667948;
+skinUnused0 = 0x00667B3C;
+skinUnused1 = 0x00667B40;
+clumpUnused0 = 0x00667B5C;
+clumpUnused1 = 0x00667B60;
+lightUnused0 = 0x00667B6C;
+lightUnused1 = 0x00667B70;
+materialUnused0 = 0x00667B7C;
+materialUnused1 = 0x00667B80;
+materialUnused2 = 0x00667B84;
+meshUnused0 = 0x00667B8C;
+meshUnused1 = 0x00667B90;
+worldObjUnused0 = 0x00667BC0;
+worldObjUnused1 = 0x00667BC4;
 skyVU1InitUpload = 0x00600FC0;
 D_0064F440 = 0x0064F440;
 RxClPS2DMAChain = 0x006014F0;
@@ -2566,3 +2582,5 @@ db = 0x00829B70; // (GTA III's name) the Sky driver's display buffers, SkyCamera
 D_006531B8 = 0x006531B8;
 D_00653FA8 = 0x00653FA8;
 D_00654DF8 = 0x00654DF8;
+animUnused0 = 0x00667D14;
+animUnused1 = 0x00667D18;

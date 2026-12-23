@@ -7,5 +7,7 @@ matched:
 - RxRenderStateVectorGetDefaultRenderStateVector
 - RxRenderStateVectorLoadDriverState
 - RxRenderStateVectorSetDefaultRenderStateVector
+- renderStateUnused0
+- renderStateUnused1
 constants:
   RxRenderStateVectorSetDefaultRenderStateVector+0x98: 0x00667B28

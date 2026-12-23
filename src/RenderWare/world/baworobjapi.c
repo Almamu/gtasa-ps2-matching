@@ -1631,3 +1631,8 @@ static void *WorldDeInitLightExt(void *object, RwInt32 offset, RwInt32 size)
 
     return object;
 }
+
+/* two words at the end of the file's .sdata that nothing refers to: unreferenced small static consts, which ee-gcc
+ * keeps (names invented) */
+static const RwInt32 worldObjUnused0 = 0;
+static const RwInt32 worldObjUnused1 = 0;

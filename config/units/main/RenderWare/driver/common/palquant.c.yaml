@@ -7,6 +7,7 @@ matched:
 - ExtractNodes
 - GetIndex
 - LeafAddPixel
+- LeafCalcStats
 - RepresentativeColor
 - RwPalQuantAddImage
 - RwPalQuantGetMaxDepth
@@ -19,8 +20,9 @@ matched:
 - StatsSub
 - addvolume
 - assignindex
-- LeafCalcStats
 - nCut
+- quantUnused0
+- quantUnused1
 - splice
 constants:
   DeleteOctTree: 0x0034CFF8

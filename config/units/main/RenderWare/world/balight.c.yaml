@@ -26,6 +26,8 @@ matched:
 - _rpLightOpen
 - lightModule
 - lightTKList
+- lightUnused0
+- lightUnused1
 constants:
   LightTidyDestroyLight: 0x0037D650
   RpLightGetConeAngle+0x70: 0x006632C8

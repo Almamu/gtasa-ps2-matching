@@ -10,6 +10,8 @@ matched:
 - _rpWorldSectorNativeRead
 - _rpWorldSectorNativeSize
 - _rpWorldSectorNativeWrite
+- nativeUnused0
+- nativeUnused1
 constants:
   _rpGeometryNativeRead+0x21c: 0x0064F8C0
   _rpGeometryNativeWrite+0x25c: 0x0064F880

@@ -448,3 +448,9 @@ const RpMaterial *RpMaterialStreamWrite(const RpMaterial *material, RwStream *st
 
     return material;
 }
+
+/* three words at the end of the file's .sdata that nothing refers to: unreferenced small static consts, which ee-gcc
+ * keeps (names invented) */
+static const RwInt32 materialUnused0 = 0;
+static const RwInt32 materialUnused1 = 0;
+static const RwInt32 materialUnused2 = 0;

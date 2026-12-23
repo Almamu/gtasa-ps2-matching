@@ -135,6 +135,11 @@ matched:
 - skyTexCacheRestoreRequired
 - skyTextureExt
 - skyTextureRaster
+- skyUnused0
+- skyUnused1
+- skyUnused2
+- skyUnused3
+- skyUnused4
 - skyVertexAlpha
 - skyVideoModeIndex
 - skyVideoModes

@@ -39,3 +39,5 @@ matched:
 - _rpSkinFreeListPreallocBlocks
 - _rpSkinGetAlignedMatrixCache
 - _rpSkinGlobals
+- skinUnused0
+- skinUnused1

@@ -2,16 +2,6 @@ src: src/RenderWare/world/baworobjapi.c
 compiler: ee-gcc2.95.3-136
 flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables -fno-common
 matched:
-- cameraExtOffset
-- atomicExtOffset
-- clumpExtOffset
-- lightExtOffset
-- _rpTieFreeListBlockSize
-- _rpTieFreeListPreallocBlocks
-- _rpLightTieFreeListBlockSize
-- _rpLightTieFreeListPreallocBlocks
-- _rpTieFreeList
-- _rpLightTieFreeList
 - RpAtomicForAllWorldSectors
 - RpAtomicGetWorld
 - RpClumpGetWorld
@@ -35,8 +25,20 @@ matched:
 - RwCameraForAllSectorsInFrustum
 - RwCameraGetWorld
 - _rpLightTieDestroy
+- _rpLightTieFreeList
+- _rpLightTieFreeListBlockSize
+- _rpLightTieFreeListPreallocBlocks
 - _rpTieDestroy
+- _rpTieFreeList
+- _rpTieFreeListBlockSize
+- _rpTieFreeListPreallocBlocks
 - _rpWorldObjRegisterExtensions
+- atomicExtOffset
+- cameraExtOffset
+- clumpExtOffset
+- lightExtOffset
+- worldObjUnused0
+- worldObjUnused1
 constants:
   WorldAddClumpAtomic: 0x0038C578
   WorldAddClumpCamera: 0x0038C668

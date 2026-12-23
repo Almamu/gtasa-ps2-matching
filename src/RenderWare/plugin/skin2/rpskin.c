@@ -744,3 +744,8 @@ RwMatrix *_rpSkinGetAlignedMatrixCache(void)
 {
     return _rpSkinGlobals.alignedMatrixCache;
 }
+
+/* two words at the end of the file's .sdata that nothing refers to: unreferenced small static consts, which ee-gcc
+ * keeps (names invented) */
+static const RwInt32 skinUnused0 = 0;
+static const RwInt32 skinUnused1 = 0;

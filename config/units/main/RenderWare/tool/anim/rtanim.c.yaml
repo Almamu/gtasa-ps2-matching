@@ -36,6 +36,8 @@ matched:
 - RtAnimRegisterInterpolationScheme
 - _rtAnimAnimationFreeListBlockSize
 - _rtAnimAnimationFreeListPreallocBlocks
+- animUnused0
+- animUnused1
 constants:
   AnimClose: 0x003C1718
   AnimOpen: 0x003C16C0

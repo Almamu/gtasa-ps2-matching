@@ -6282,3 +6282,11 @@ RwBool SkyNoStandard(void *unused, void *unused2, RwInt32 unused3)
 {
     return FALSE;
 }
+
+/* five words at the end of the file's .sdata that nothing refers to: unreferenced small static consts, which ee-gcc
+ * keeps (names invented) */
+static const RwInt32 skyUnused0 = 0;
+static const RwInt32 skyUnused1 = 0;
+static const RwInt32 skyUnused2 = 0;
+static const RwInt32 skyUnused3 = 0;
+static const RwInt32 skyUnused4 = 0;

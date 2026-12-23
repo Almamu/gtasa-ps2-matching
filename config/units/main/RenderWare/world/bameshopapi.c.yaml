@@ -34,6 +34,8 @@ matched:
 - _rpTriStripMeshCreateOutput
 - _rpTriStripTunnelFind
 - _rpTriStripTunnelValid
+- meshOpUnused0
+- meshOpUnused1
 constants:
   MeshopStatic: 0x00601278
   RpTriStripMeshTunnel+0xcc: 0x006632B8

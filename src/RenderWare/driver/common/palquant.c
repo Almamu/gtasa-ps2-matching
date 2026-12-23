@@ -987,3 +987,7 @@ void RwPalQuantTerm(RwPalQuant *pq)
     RwFreeListDestroy(pq->cubefreelist);
 }
 
+/* two words at the end of the file's .sdata that nothing refers to: unreferenced small static consts, which ee-gcc
+ * keeps (names invented) */
+static const RwInt32 quantUnused0 = 0;
+static const RwInt32 quantUnused1 = 0;

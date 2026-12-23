@@ -3352,3 +3352,8 @@ RpMeshHeader *_rpTriListMeshGenerate(RpBuildMesh *buildMesh, void *data)
     RWERROR((E_RW_NOMEM, sizeof(RpBuildMeshTriangle *) * buildMesh->numTriangles));
     return NULL;
 }
+
+/* two words at the end of the file's .sdata that nothing refers to: unreferenced small static consts, which ee-gcc
+ * keeps (names invented) */
+static const RwInt32 meshOpUnused0 = 0;
+static const RwInt32 meshOpUnused1 = 0;

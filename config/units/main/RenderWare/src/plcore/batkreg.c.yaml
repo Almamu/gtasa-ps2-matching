@@ -20,5 +20,7 @@ matched:
 - toolkitNonFLRegList
 - toolkitRegEntries
 - toolkitRegEntriesSpace
+- toolkitRegUnused0
+- toolkitRegUnused1
 constants:
   rwDestroyEntry: 0x00338EA8

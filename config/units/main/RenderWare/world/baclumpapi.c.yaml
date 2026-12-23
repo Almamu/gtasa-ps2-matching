@@ -75,6 +75,8 @@ matched:
 - _rpWriteAtomicRights
 - atomicTKList
 - clumpTKList
+- clumpUnused0
+- clumpUnused1
 - lastSeenExtraData
 - lastSeenRightsPluginId
 constants:

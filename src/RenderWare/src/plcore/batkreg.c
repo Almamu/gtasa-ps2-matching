@@ -291,3 +291,8 @@ void *PluginDefaultCopy(void *dstObject, const void *srcObject, RwInt32 offsetIn
 {
     return dstObject;
 }
+
+/* two words at the end of the file's .sdata that nothing refers to: unreferenced small static consts, which ee-gcc
+ * keeps (names invented) */
+static const RwInt32 toolkitRegUnused0 = 0;
+static const RwInt32 toolkitRegUnused1 = 0;
