@@ -61,10 +61,11 @@ IMAGE = 0x56B280  # the main PT_LOAD's file size, at file offset 0x180 for vram 
 FILEOFF = 0x180 - 0x100000
 # the original's sections (docs/layout.md): the stock LCF's order, the VU chains first in the data. .data ends with
 # writable tables (cheat.cpp's, TexturedTrianglesAlternatePipelinePS2.cpp's VU1 programs that its code fills in) and
-# basky.c's 128-aligned skyStartVif1Chain; .rodata starts with AnimManagerData.cpp's jump table at 0x64B700
+# basky.c's 128-aligned skyStartVif1Chain; .rodata starts with AnimManagerData.cpp's jump table at 0x64B700. The
+# literal pool ends at 0x663DB8, and .sdata starts at the ALIGN(0x80) after it (zeros between)
 REGIONS = [(0x100000, ".text"), (0x5A2280, ".vudata"), (0x5EECE0, ".data"), (0x64B700, ".rodata"),
            (0x657F00, ".init"), (0x65B500, ".ctor"), (0x65B6E8, ".vtables"), (0x663180, ".exception"),
-           (0x663200, "LITERAL"), (0x663DB8, ".sdata"), (0x66B280, ".sbss"), (0x66CD80, ".bss"), (SLOT, None)]
+           (0x663200, "LITERAL"), (0x663E00, ".sdata"), (0x66B280, ".sbss"), (0x66CD80, ".bss"), (SLOT, None)]
 POOL = (0x663200, 0x663DB8)
 GP = 0x66B1F0
 # what the LCF defines
@@ -219,6 +220,7 @@ def blob_runs(addrs: dict[str, int], covered: list[tuple[int, int]], provided: s
     for n, a in addrs.items():
         names[a].append(n)
     lib_data = P.library_data().get("main", set())
+    image = (ROOT / "iso/SLES_525.41").read_bytes()
     covered.sort()
     starts = [c[0] for c in covered]
     runs, prev = [], False
@@ -237,7 +239,9 @@ def blob_runs(addrs: dict[str, int], covered: list[tuple[int, int]], provided: s
             continue
         lib = P.is_library("main", vram) or vram in lib_data
         named = [n for n in names.get(vram, []) if not re.match(r"(D|jtbl|func)_[0-9A-F]{8}$", n)]
-        if not lib and not named and size <= 0x40:
+        # (zeros up to 0x7C are a section's ALIGN(0x80): .sdata's start after the literal pool)
+        if not lib and not named and (size <= 0x40 or size < 0x80 and region(vram) not in (".sbss", ".bss")
+                                      and not any(image[vram + FILEOFF:vram + FILEOFF + size])):
             continue
         if runs and runs[-1][0] == reg and runs[-1][2] == vram:
             runs[-1][2] += size
@@ -688,7 +692,7 @@ def report(out: Path, addrs: dict[str, int]) -> str:
              f"{'section':10} {'original':>8} {'size':>7} {'link':>8} {'size':>7} {'delta':>7} {'symbols':>8} "
              f"{'in place':>8} {'same bytes':>10}"]
     for i, (start, name) in enumerate(REGIONS[:-1]):
-        end = REGIONS[i + 1][0]
+        end = POOL[1] if name == "LITERAL" else REGIONS[i + 1][0]  # the pool, without .sdata's alignment
         n = at = same = 0
         for s, a in addrs.items():
             if start <= a < end and s in ours:
@@ -750,7 +754,12 @@ def main() -> None:
     group, anon = {}, {}
     for t, u in units:
         ss, un = read_syms(obj_path(u))
-        take(u["src"], obj_path(u), ss, un, first_addresses(ss, {**addrs["main"], **addrs[t]}))
+        where = first_addresses(ss, {**addrs["main"], **addrs[t]})
+        # the unit's constants (its anonymous data and statics) say where its data was too
+        for a in (u.get("constants") or {}).values():
+            if (sec := region(a)) in (".data", ".rodata", ".sdata", ".sbss", ".bss"):
+                where[sec] = min(where.get(sec, a), a)
+        take(u["src"], obj_path(u), ss, un, where)
         group[u["src"]] = t
         if (a := anonymous_data(u, t)) is not None:
             anon[u["src"]] = a

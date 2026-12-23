@@ -23,6 +23,20 @@ matched:
 - RpMeshPS2AllMeshInstanceTestCallBack
 - gLightingPacketCursor
 - gLightingPacketQuadwordCount
+- RpAtomicPS2AllClear
+- RpAtomicPS2AllFrustumTest
+- RpAtomicPS2AllGatherMeshMetrics
+- RpAtomicPS2AllGatherObjMetrics
+- RpAtomicPS2AllGetMeshHeaderMeshCache
+- RpAtomicPS2AllMorphSetup
+- RpAtomicPS2AllPrimTypeTransTypeSetup
+- RpAtomicPS2AllResEntryAlloc
+- RpAtomicPS2AllTransformSetup
+- SkyAddAtomicLight
+- SkyAddAtomicLightOnce
+- RpMeshPS2AllInstanceCallBack
+- SkySetAtomicColourModulation
+- RpMeshPS2AllPostMeshCallBack
 constants:
   _PS2All_csl: 0x00601320
   rcsid: 0x0064F940

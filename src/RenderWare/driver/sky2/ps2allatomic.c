@@ -1569,3 +1569,131 @@ RwBool RpMeshPS2AllMeshInstanceTestCallBack(RxPS2AllPipeData *ps2AllPipeData)
     SkyMeshTestMeshIDMacro(ps2AllPipeData);
     return TRUE;
 }
+
+/* nodePS2All.h's RpAtomicPS2All* helpers as functions, and the PS2All mesh callbacks the atomic and world sector
+ * pipelines share (0x00393E88-0x00394378, after this file's other code) */
+extern RwBool RpWorldSectorPS2AllInstanceCallBack(RxPS2AllPipeData *data);
+
+/* The node uses the low byte of RpWorldSector::type (-1) to distinguish sectors from atomics (0x00393EBC). */
+RwBool RpMeshPS2AllInstanceCallBack(RxPS2AllPipeData *data)
+{
+    if (*(const RwUInt8 *)data->sourceObject == (RwUInt8)-1)
+        return RpWorldSectorPS2AllInstanceCallBack(data);
+    return RpAtomicPS2AllInstanceCallBack(data);
+}
+
+/* 0x00393EF0 */
+RwBool RpMeshPS2AllPostMeshCallBack(void)
+{
+    return TRUE;
+}
+
+RpLight *SkyAddAtomicLight(RpLight *light, void *data)
+{
+    const SkyLightTransform *transform = data;
+    if (rwObjectGetFlags(light) & rpLIGHTLIGHTATOMICS)
+        SkyLightsPacketAddLight(light, &transform->matrix, transform->firstScale, transform->secondScale);
+    return light;
+}
+
+RpLight *SkyAddAtomicLightOnce(RpLight *light, void *data)
+{
+    const SkyLightTransform *transform = data;
+    if (light->lightFrame != RWSRCGLOBAL(lightFrame))
+    {
+        if (RpLightGetFlags(light) & rpLIGHTLIGHTATOMICS)
+            SkyLightsPacketAddLight(light, &transform->matrix, transform->firstScale, transform->secondScale);
+        light->lightFrame = RWSRCGLOBAL(lightFrame);
+    }
+    return light;
+}
+
+void RpAtomicPS2AllGetMeshHeaderMeshCache(RpAtomic *atomic, RxPS2AllPipeData *ps2AllPipeData)
+{
+    RpAtomicPS2AllGetMeshHeaderMeshCacheMacro(atomic, ps2AllPipeData);
+}
+
+/* Empty without RWMETRICS. */
+void RpAtomicPS2AllGatherObjMetrics(RpAtomic *atomic)
+{
+}
+
+void RpAtomicPS2AllMorphSetup(RpAtomic *atomic, RxPS2AllPipeData *ps2AllPipeData)
+{
+    RpAtomicPS2AllMorphSetupMacro(atomic, ps2AllPipeData);
+}
+
+void RpAtomicPS2AllClear(RpAtomic *atomic)
+{
+    RpAtomicPS2AllClearMacro(atomic);
+}
+
+void RpAtomicPS2AllTransformSetup(RpAtomic *atomic, RwMatrix **transform)
+{
+    RpAtomicPS2AllTransformSetupMacro(atomic, transform);
+}
+
+void RpAtomicPS2AllFrustumTest(RpAtomic *atomic, SkyFrustumTestResult *inFrustum)
+{
+    RpAtomicPS2AllFrustumTestMacro(atomic, inFrustum);
+}
+
+void RpAtomicPS2AllPrimTypeTransTypeSetup(RxPS2AllPipeData *ps2AllPipeData, SkyFrustumTestResult inFrustum)
+{
+    RpAtomicPS2AllPrimTypeTransTypeSetupMacro(ps2AllPipeData, inFrustum);
+}
+
+/* nodePS2All.h's RpAtomicPS2AllMatModulateSetup, as a function. */
+void SkySetAtomicColourModulation(const RpAtomic *atomic, RxPS2AllPipeData *data)
+{
+    data->matModulate = (atomic->geometry->flags & rpGEOMETRYMODULATEMATERIALCOLOR) != 0;
+}
+
+#define RpAtomicPS2AllResEntryAllocMacro(_p2apd, _repEntry, _size, _destroyNotify, _resEntry)      \
+    do                                                                                             \
+    {                                                                                              \
+        if ((_p2apd)->fastMorphing)                                                                \
+        {                                                                                          \
+            (_resEntry) = RwResourcesAllocateResEntry((_p2apd)->sourceObject, (_repEntry), (_size), \
+                                                      (_destroyNotify));                           \
+            *(_repEntry) = (_resEntry);                                                            \
+        }                                                                                          \
+        else                                                                                       \
+        {                                                                                          \
+            RpGeometry *_geometry = RpAtomicGetGeometry((RpAtomic *)(_p2apd)->sourceObject);       \
+                                                                                                   \
+            if (RpGeometryGetFlags(_geometry) & rpGEOMETRYNATIVEINSTANCE)                          \
+            {                                                                                      \
+                (_resEntry) = RwMalloc(sizeof(RwResEntry) + (_size), 0x3050D);                     \
+                (_resEntry)->destroyNotify = (_destroyNotify);                                     \
+                (_resEntry)->owner = _geometry;                                                    \
+                (_resEntry)->size = (_size);                                                       \
+                *(_repEntry) = (_resEntry);                                                        \
+                (_resEntry)->ownerRef = (_repEntry);                                               \
+                (_resEntry)->link.next = NULL;                                                     \
+                (_resEntry)->link.prev = NULL;                                                     \
+            }                                                                                      \
+            else                                                                                   \
+            {                                                                                      \
+                (_resEntry) = RwResourcesAllocateResEntry(_geometry, (_repEntry), (_size),         \
+                                                          (_destroyNotify));                       \
+                *(_repEntry) = (_resEntry);                                                        \
+            }                                                                                      \
+        }                                                                                          \
+    } while (0)
+
+RwResEntry *RpAtomicPS2AllResEntryAlloc(RxPS2AllPipeData *ps2AllPipeData, RwResEntry **repEntry, RwUInt32 size,
+                          RwResEntryDestroyNotify destroyNotify)
+{
+    RwResEntry *resEntry;
+
+    RpAtomicPS2AllResEntryAllocMacro(ps2AllPipeData, repEntry, size, destroyNotify, resEntry);
+
+    return resEntry;
+}
+
+/* Empty like the GatherObjMetrics helpers (0x00394390). Name invented. */
+void RpAtomicPS2AllGatherMeshMetrics(RxPS2AllPipeData *ps2AllPipeData)
+{
+}
+

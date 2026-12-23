@@ -2,8 +2,6 @@ src: src/RenderWare/driver/sky2/ps2allmaterial.c
 compiler: ee-gcc2.95.3-136
 flags: -O2 -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
-- skyIm3DMeshHeader
-- skyIm3DMaterial
 - nodePS2AllMatCSL
 - RxClPS2DMAChain
 - RxClPS2LightsBlock
@@ -19,51 +17,11 @@ matched:
 - RxClPS2user2
 - RxClPS2user3
 - RxClPS2user4
-- skyIm3DMeshCache
-- skyIm3DUnused0
-- skyIm3DUnused1
 - RxPipelineNodePS2AllMatGetVU1CodeArray
 - PS2AllMatProcessInitData
-- RpAtomicPS2AllClear
-- RpAtomicPS2AllFrustumTest
-- RpAtomicPS2AllGatherMeshMetrics
-- RpAtomicPS2AllGatherObjMetrics
-- RpAtomicPS2AllGetMeshHeaderMeshCache
-- RpAtomicPS2AllMorphSetup
-- RpAtomicPS2AllPrimTypeTransTypeSetup
-- RpAtomicPS2AllResEntryAlloc
-- RpAtomicPS2AllTransformSetup
-- RpWorldSectorPS2AllFrustumTest
-- RpWorldSectorPS2AllGatherObjMetrics
-- RpWorldSectorPS2AllGetMeshHeaderMeshCache
-- RpWorldSectorPS2AllLightingSetup
-- RpWorldSectorPS2AllObjInstanceTest
-- RpWorldSectorPS2AllObjectSetupCallBack
-- RpWorldSectorPS2AllResEntryAlloc
-- SkyAddAtomicLight
-- SkyAddAtomicLightOnce
-- SkyAddWorldLight
-- SkyIm3DMaterialInstance
-- SkyIm3DMaterialPostMesh
-- SkyIm3DObjectSetupCallBack
-- SkyIm3DPS2AllFrustumTest
-- SkyIm3DPS2AllGatherMeshMetrics
-- SkyIm3DPS2AllGatherObjMetrics
-- SkyIm3DPS2AllGetMeshHeaderMeshCache
-- SkyIm3DPS2AllResEntryAlloc
-- SkyIm3DPS2AllTransformSetup
 - RxPipelineNodePS2AllMatGetVUBatchSize
-- RpMeshPS2AllInstanceCallBack
 - SkyMaterialNodeBody
 - SkyMaterialPipelineNodeInit
-- SkySetAtomicColourModulation
-- SkySetIm3DInstanceFlags
-- SkySetSectorColourModulation
-- SkySetSectorViewMatrix
-- RpMeshPS2AllPostMeshCallBack
-- SkyIm3DPS2AllBridgeCallBack
-- SkyIm3DPS2AllInstanceCallBack
-- SkyIm3DPS2AllResEntryAllocCallBack
 - RxPipelineNodePS2AllMatGenerateCluster
 - RxNodeDefinitionGetPS2AllMat
 - RxPipelineNodePS2AllMatSetTriangleVUBufferSizes
@@ -72,7 +30,6 @@ matched:
 - RxPipelineNodePS2AllMatSetVIFOffset
 - RxPipelineNodePS2AllMatSetVU1CodeArray
 - RxPipelineNodePS2AllMatSetCallBack
-- RpWorldSectorPS2AllInstanceCallBack
 constants:
   RxClPS2DMASessionRecord+0xc: 0x00667C50
   PS2AllMatProcessInitData+0x1a0: 0x0064FC00
@@ -92,8 +49,6 @@ constants:
   PS2AllMatProcessInitData+0x400: 0x0064FA60
   PS2AllMatProcessInitData+0x418: 0x0064FAE0
   PS2AllMatProcessInitData+0x430: 0x0064FB70
-  SkyIm3DIndexTable: 0x0064F9F8
-  SkySectorIndexTable: 0x0064FDD8
   _PS2AllMat_csl: 0x006013B0
   _PS2DMAChain_csl: 0x00601400
   _PS2DMASessionRecord_csl: 0x00601428
@@ -109,11 +64,7 @@ constants:
   _PS2uv_csl: 0x00601470
   _PS2xyz_csl: 0x00601450
   _PS2xyzw_csl: 0x00601460
-  SkyIm3DPS2AllBridgeCallBack+0x1d4: 0x00663A18
   RxPipelineNodePS2AllMatGenerateCluster+0x44: 0x0064FD50
   RxPipelineNodePS2AllMatSetCallBack+0x24: 0x0064FD70
   rcsid: 0x0064FA10
 shared:
-  SkyIm3DPS2AllBridgeCallBack+0x12c: 0x0066320C
-  SkyIm3DPS2AllBridgeCallBack+0x13c: 0x006632FC
-  SkyIm3DPS2AllBridgeCallBack+0x164: 0x006632FC
