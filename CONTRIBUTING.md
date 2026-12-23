@@ -102,6 +102,13 @@ Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
   GenerateOneRandomCar). `auto_inline` is different: what counts is its state when the *called* function is parsed,
   so an `auto_inline` region may end right after a function. A function is only inlined into callers defined after
   it, so definition order matters too.
+- At -O4 Metrowerks folds a `const float` (a class's `static const` too) into its value only where its initializer
+  was visible when the expression was *parsed*: a use before the definition reads the variable, and so does an inline
+  function or a default argument written before it (in a header), wherever it is expanded. A template's member is
+  parsed again where it is instantiated (the end of the file, after everything), so its own uses fold, but not a
+  default argument it leaves out. That is how TaskGoTo.cpp defines CTaskSimpleAchieveHeading's constants where the
+  original did (its .rodata order) and still reads them in InvestigateDisturbance's and SeekEntity's subtasks: the
+  heading arguments are CTaskComplexTurnToFaceEntityOrCoord's constructor defaults.
 - Metrowerks' auto-inliner (`#pragma auto_inline on`, for functions not declared `inline`) goes by the callee's
   statement count before any inlining into it: up to 14 statements it's inlined, from 15 it's called. A call of an
   inline function counts as one statement however big that function is, a macro's block as all of its statements (the

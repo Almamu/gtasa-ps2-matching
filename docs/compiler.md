@@ -85,6 +85,12 @@ writes each file's functions last first, as the game has them). R3.04's own MSLG
 its arraycondes.o and __ptmf.o have the game's bytes, but its __initialize_cpp_rts_overlay puts the loop's closing
 branch one word earlier than the game's, so the game's runtime was a 3.0 build of the same sources.
 
+`_f_ulltof` and `_d_utod` at 0x39BCD0, among the RenderWare files, are CodeWarrior's PS2_Support/gcc_wrapper.c (the
+glue between its soft-float calls and GCC's libgcc), a file of the game's own project: compiled at `-O4,p -inline
+auto` (the source sets level 4 itself). Auto-inlining is what puts `_d_ulltod` inside `_d_utod`, as the game has
+it, and not deferring keeps the source's order, `_f_ulltof` first. The link strips the rest of the file
+(`_d_ulltod`, the `_dpf*` compares), which nothing calls.
+
 ## RenderWare 3.6: ee-gcc 2.95.3, build 136 (`ee-gcc2.95.3-136`)
 
 RenderWare's code is mostly in `0x330000-0x3A0000` (plus plugins around `0x3C0000` and `0x4F8000`): the

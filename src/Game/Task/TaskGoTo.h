@@ -913,8 +913,13 @@ class CTaskComplexTurnToFaceEntityOrCoord : public CTaskComplex
     float m_fHeadingChangeRateFrac;
     float m_fHeadingTolerance;
 public:
-    CTaskComplexTurnToFaceEntityOrCoord(CEntity *, const float, const float);
-    CTaskComplexTurnToFaceEntityOrCoord(const CVector &, const float, const float);
+    // the heading defaults are CTaskSimpleAchieveHeading's: a caller that leaves them out reads them from memory,
+    // even in TaskGoTo.cpp after their definitions (default arguments are bound here: 0x45D7FC, 0x45F68C)
+    CTaskComplexTurnToFaceEntityOrCoord(CEntity *, const float = CTaskSimpleAchieveHeading::ms_fHeadingChangeRateFrac,
+                                        const float = CTaskSimpleAchieveHeading::ms_fHeadingTolerance);
+    CTaskComplexTurnToFaceEntityOrCoord(const CVector &,
+                                        const float = CTaskSimpleAchieveHeading::ms_fHeadingChangeRateFrac,
+                                        const float = CTaskSimpleAchieveHeading::ms_fHeadingTolerance);
     virtual ~CTaskComplexTurnToFaceEntityOrCoord();
     virtual CTask *Clone() const
     {

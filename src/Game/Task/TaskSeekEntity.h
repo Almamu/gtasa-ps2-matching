@@ -608,9 +608,7 @@ CTask *CTaskComplexSeekEntity<T>::CreateSubTask(const int iSubTaskType, CPed *pP
         ((CTaskComplexGoToPointAndStandStill *)pSubTask)->SetTrackingEntity(m_bTrackingEntity);
         break;
     case CTaskTypes::TASK_COMPLEX_TURN_TO_FACE_ENTITY:
-        pSubTask =
-            new CTaskComplexTurnToFaceEntityOrCoord(m_pEntity, CTaskSimpleAchieveHeading::ms_fHeadingChangeRateFrac,
-                                                    CTaskSimpleAchieveHeading::ms_fHeadingTolerance);
+        pSubTask = new CTaskComplexTurnToFaceEntityOrCoord(m_pEntity);
         break;
     case CTaskTypes::TASK_SIMPLE_STAND_STILL:
         pSubTask = new CTaskSimpleStandStill(2000, false, false, 8.0f);
@@ -620,9 +618,7 @@ CTask *CTaskComplexSeekEntity<T>::CreateSubTask(const int iSubTaskType, CPed *pP
         if (m_bFaceEntityWhenDone)
         {
             ((CTaskComplexSequence *)pSubTask)
-                ->AddTask(new CTaskComplexTurnToFaceEntityOrCoord(m_pEntity,
-                                                                  CTaskSimpleAchieveHeading::ms_fHeadingChangeRateFrac,
-                                                                  CTaskSimpleAchieveHeading::ms_fHeadingTolerance));
+                ->AddTask(new CTaskComplexTurnToFaceEntityOrCoord(m_pEntity));
         }
         ((CTaskComplexSequence *)pSubTask)->AddTask(new CTaskSimpleStandStill(100, false, false, 8.0f));
         break;

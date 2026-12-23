@@ -313,6 +313,9 @@ bool CTaskSimpleGoToPoint::ProcessPed(CPed *pPed)
     return false;
 }
 
+const float CTaskSimpleAchieveHeading::ms_fHeadingChangeRateFrac = 0.5f;
+const float CTaskSimpleAchieveHeading::ms_fHeadingTolerance = 0.2f;
+
 CTaskSimpleAchieveHeading::CTaskSimpleAchieveHeading(const float fDesiredHeading, const float fHeadingChangeRateFrac,
                                                      const float fHeadingTolerance)
     : CTaskSimple(),
@@ -4309,22 +4312,11 @@ CTask *CTaskComplexInvestigateDisturbance::CreateFirstSubTask(CPed *pPed)
 
     CTask *pSubTask;
     if (m_pSourceEntity)
-        pSubTask = new CTaskComplexTurnToFaceEntityOrCoord(m_pSourceEntity, INVESTIGATE_TURN_RATE,
-                                                           CTaskSimpleAchieveHeading::ms_fHeadingTolerance);
+        pSubTask = new CTaskComplexTurnToFaceEntityOrCoord(m_pSourceEntity, INVESTIGATE_TURN_RATE);
     else
-        pSubTask = new CTaskComplexTurnToFaceEntityOrCoord(m_vTargetPos, INVESTIGATE_TURN_RATE,
-                                                           CTaskSimpleAchieveHeading::ms_fHeadingTolerance);
+        pSubTask = new CTaskComplexTurnToFaceEntityOrCoord(m_vTargetPos, INVESTIGATE_TURN_RATE);
     return pSubTask;
 }
-
-// instantiated here, after InvestigateDisturbance's use of its statics (read from memory, 0x45D480) and before the
-// heading constants' definitions: the PS2's CreateSubTask reads both of those from memory too (0x45F68C)
-template class CTaskComplexSeekEntity<CEntitySeekPosCalculatorFixedPos>;
-
-const float CTaskSimpleAchieveHeading::ms_fHeadingChangeRateFrac = 0.5f;
-
-// defined after its uses: the PS2 reads it from memory (45d7f0)
-const float CTaskSimpleAchieveHeading::ms_fHeadingTolerance = 0.2f;
 
 CTask *CTaskComplexInvestigateDisturbance::ControlSubTask(CPed *pPed)
 {
