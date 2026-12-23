@@ -1120,7 +1120,9 @@ RwDevice dGSkyDevice = {
     NULL
 };
 
-const RwUInt32 *skyDefaultVifPrograms[32] = {
+/* 64-aligned (0x00600EC0, zeros before it): GTA III's sky2 has its default VU1 code table (skyVU1Transforms, 32
+ * entries) and the skin one on 128-byte boundaries too */
+const RwUInt32 *skyDefaultVifPrograms[32] __attribute__((aligned(64))) = {
     vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0,
     vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0,
     vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0, vu_005A31B0,

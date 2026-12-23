@@ -164,16 +164,9 @@ uint16 TOWTRUCK_HOIST_DOWN_LIMIT = 20000;
 uint16 TOWTRUCK_HOIST_UP_LIMIT = 10000;  // a halfword on the PS2 (SetTowLink's lhu, 0x15A5E0)
 float TOWTRUCK_ROT_ANGLE = 0.4f;
 float TOWTRUCK_WIRE_LENGTH = 1.0f;
-int16 DEFAULT_COLLISION_EXTENDLIMIT = 2500;
-float FRONT_DAMAGE_MAG_MIN_BONNET = 0.3f;
-float FRONT_DAMAGE_MAG_MIN_WSCREEN = 0.2f;
-float FRONT_DAMAGE_MAG_MIN_WING = 0.35f;
 float MOVE_UNDERWATER_CAR_COB = -0.3f;
 float MOVE_UNDERWATER_BUBBLE_MOVESPDSQR = 0.02f;
 int16 nTestRotateAxis = 1;
-float fBurstForceMult = 0.03f;
-uint32 TIGER_GUNFIRE_RATE = 60;
-float ROLL_ONTO_WHEELS_FORCE = 0.0025f;
 
 // The file's plain .bss, in the PS2 original's order (.sbss 66b3c8-66b3cf). Android's fTestRotateAngle has no reader
 // on PC or Android (PC has an unread dword between the other two, which fits it). Android's bHeliControl, a bool, has
@@ -980,6 +973,9 @@ void CAutomobile::HydraulicControl()
 /* PC's, written from the asm (6a1460): Android caches the pad's up and down in fCarGunUpDown, and PC asks the pad each
    time, and its moves are int16s. The 524 and 544 code comes first and returns, as libGTASA's rows show (1255-1264,
    then the rest one level out) */
+// defined here, after the functions before it, where the original's .sdata has it
+int16 DEFAULT_COLLISION_EXTENDLIMIT = 2500;
+
 bool CAutomobile::UpdateMovingCollision(float fScriptControl)
 {
     CPad *pPad = NULL;
@@ -1641,6 +1637,11 @@ void CAutomobile::ProcessCarOnFireAndExplode(bool8 forceExplode)
    matches the original's shared `fsubr [m_nHealth]`.
    Everything else is PC's: it tests fImpulse == 0.0f first, halves the player's damage once the game is done (no
    ReduceVehicleDamage, and no strap3 test), swaps the arguments of its MIN and MAX and doesn't make the rc vehicles' test an else */
+// defined here, after the functions before it, where the original's .sdata has it
+float FRONT_DAMAGE_MAG_MIN_BONNET = 0.3f;
+float FRONT_DAMAGE_MAG_MIN_WSCREEN = 0.2f;
+float FRONT_DAMAGE_MAG_MIN_WING = 0.35f;
+
 void CAutomobile::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDamageEntity, CVector *pVecDamagePos,
                                 CVector *pVecDamageNormal, eWeaponType weaponType)
 {
@@ -6369,6 +6370,9 @@ bool CAutomobile::SetUpWheelColModel(CColModel *pColModel)
     return true;
 }
 
+// defined here, after the functions before it, where the original's .sdata has it
+float fBurstForceMult = 0.03f;
+
 void CAutomobile::BurstTyre(uint8 nWheelPieceType, bool bApplyForce)
 {
     if (GetModelIndex() == MODEL_RHINO)
@@ -7042,6 +7046,9 @@ void CAutomobile::ProcessAutoBusDoors()
 
 // here, after RcbanditCheck1CarWheels's static, as the original's .bss has it (68ab50)
 CVector TIGER_GUN_POS(0.0f, 0.5f, 0.2f);
+
+// defined here, after the functions before it, where the original's .sdata has it
+uint32 TIGER_GUNFIRE_RATE = 60;
 
 void CAutomobile::TankControl()
 {
@@ -8028,6 +8035,9 @@ void CAutomobile::DoSoftGroundResistance(uint32 &nProcContFlags)
    the geometry flag first; the hydraulic force is multiplied in both arms; the speed tests take CMaths::Abs of the
    forward speed again (an out-of-line call); the wheel ratio loops compare with BILLS_EXTENSION_LIMIT and the roll's
    tests with 1.0f (== as an integer compare) */
+// defined here, after the functions before it, where the original's .sdata has it
+float ROLL_ONTO_WHEELS_FORCE = 0.0025f;
+
 void CAutomobile::ProcessSuspension()
 {
     float aWheelSpringForces[MAX_WHEELS] = {0.0f, 0.0f, 0.0f, 0.0f};
