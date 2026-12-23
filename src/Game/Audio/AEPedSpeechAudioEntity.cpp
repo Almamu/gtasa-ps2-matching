@@ -1838,6 +1838,28 @@ Int16 CAEPedSpeechAudioEntity::GetVoiceForMood(Int16 Mood)
     }
 }
 
+// defined after its first callers, which call it out of line (0x55FB40, 0x55FD24), and ahead of PlayLoadedSound as
+// the original has it (0x562F40); CAEPedlessSpeechAudioEntity::AddSayEvent inlines it
+#pragma push
+#pragma auto_inline off
+inline void CAEPedSpeechAudioEntity::LoadAndPlaySpeech(UInt32 StartTimeDelay)
+{
+    if (s_PedSpeechSlots[m_PedSpeechSlotID].GetInUse() == SPEECH_SLOT_FREE ||
+        s_PedSpeechSlots[m_PedSpeechSlotID].GetInUse() == SPEECH_SLOT_RESERVED)
+    {
+        AEAudioHardware.LoadSound(m_BankID, m_SoundID, m_PedSpeechSlotID + SND_BANK_SLOT_SPEECH1);
+        s_PedSpeechSlots[m_PedSpeechSlotID].SetInUse(SPEECH_SLOT_LOADING);
+        s_PedSpeechSlots[m_PedSpeechSlotID].SetBankID(m_BankID);
+        s_PedSpeechSlots[m_PedSpeechSlotID].SetSoundID(m_SoundID);
+        s_PedSpeechSlots[m_PedSpeechSlotID].SetAudioEntity(this);
+        s_PedSpeechSlots[m_PedSpeechSlotID].SetStartPlaybackTime(CTimer::GetTimeInMilliseconds() + StartTimeDelay);
+        s_PedSpeechSlots[m_PedSpeechSlotID].SetPedType(m_PedType);
+        s_PedSpeechSlots[m_PedSpeechSlotID].SetGlobalSpeechContext(m_LastUsedGlobalSpeechContext);
+        s_PedSpeechSlots[m_PedSpeechSlotID].SetForceAudible(m_bForceAudible);
+    }
+}
+#pragma pop
+
 // libGTASA's rows put Position's assignment one level in (2534:12) and the rest at the function's level (2542:6), so the
 // entity test only guards the assignment and its else returns. The facial request's rows (2586, 2587) come after the
 // failed request's arm (2577-2581), so that arm returns before it (it also loads -1 into edi after RequestNewSound, as
@@ -2089,25 +2111,6 @@ float CAEPedSpeechAudioEntity::GetSpeechContextVolumeOffset(Int16 GlobalSpeechCo
 #pragma dont_inline on
 #pragma pop
 
-
-// This helper precedes PlayLoadedSound in the PS2 executable (0x00562F40).
-#pragma auto_inline off
-inline void CAEPedSpeechAudioEntity::LoadAndPlaySpeech(UInt32 StartTimeDelay)
-{
-    if (s_PedSpeechSlots[m_PedSpeechSlotID].GetInUse() == SPEECH_SLOT_FREE ||
-        s_PedSpeechSlots[m_PedSpeechSlotID].GetInUse() == SPEECH_SLOT_RESERVED)
-    {
-        AEAudioHardware.LoadSound(m_BankID, m_SoundID, m_PedSpeechSlotID + SND_BANK_SLOT_SPEECH1);
-        s_PedSpeechSlots[m_PedSpeechSlotID].SetInUse(SPEECH_SLOT_LOADING);
-        s_PedSpeechSlots[m_PedSpeechSlotID].SetBankID(m_BankID);
-        s_PedSpeechSlots[m_PedSpeechSlotID].SetSoundID(m_SoundID);
-        s_PedSpeechSlots[m_PedSpeechSlotID].SetAudioEntity(this);
-        s_PedSpeechSlots[m_PedSpeechSlotID].SetStartPlaybackTime(CTimer::GetTimeInMilliseconds() + StartTimeDelay);
-        s_PedSpeechSlots[m_PedSpeechSlotID].SetPedType(m_PedType);
-        s_PedSpeechSlots[m_PedSpeechSlotID].SetGlobalSpeechContext(m_LastUsedGlobalSpeechContext);
-        s_PedSpeechSlots[m_PedSpeechSlotID].SetForceAudible(m_bForceAudible);
-    }
-}
 #pragma auto_inline on
 
 CAEPedlessSpeechAudioEntity::CAEPedlessSpeechAudioEntity()

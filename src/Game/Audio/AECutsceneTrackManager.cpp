@@ -139,11 +139,6 @@ Bool8 CAECutsceneTrackManager::IsCutsceneTrackActive()
     return m_nCutsceneStatus != CUTSCENE_STOPPED;
 }
 
-void CAECutsceneTrackManager::PreloadBeatTrack(Int16 TrackID, Bool8 bWaitForPreload)
-{
-    PreloadCutsceneTrack(gBeatTrackLookup[TrackID], bWaitForPreload);
-}
-
 Int8 CAECutsceneTrackManager::GetCutsceneTrackStatus()
 {
     Int8 TrackStatus;
@@ -172,6 +167,12 @@ Int8 CAECutsceneTrackManager::GetCutsceneTrackStatus()
     }
 
     return TrackStatus;
+}
+
+// after GetCutsceneTrackStatus, as the original has them (0x559B40, 0x559BA0)
+void CAECutsceneTrackManager::PreloadBeatTrack(Int16 TrackID, Bool8 bWaitForPreload)
+{
+    PreloadCutsceneTrack(gBeatTrackLookup[TrackID], bWaitForPreload);
 }
 
 void CAECutsceneTrackManager::PauseTrack(Bool8 On)

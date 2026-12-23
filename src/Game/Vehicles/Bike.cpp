@@ -771,11 +771,14 @@ void CBike::SetRemoveAnimFlags(CPed *pPed)
     }
 }
 
-inline void CBike::ReduceHornCounter()
+// inlined into ProcessControl and ProcessAI, and kept out of line (0x324B50) for CBmx::ProcessAI, as CAutomobile's is
+#pragma auto_inline on
+void CBike::ReduceHornCounter()
 {
     if (m_cHorn > 0)
         m_cHorn--;
 }
+#pragma auto_inline reset
 
 // Android's (PC compares the time step's floor the other way round and divides the mass ratio before the 1.05f)
 void CBike::ProcessBuoyancy()

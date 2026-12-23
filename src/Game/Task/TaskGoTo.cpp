@@ -2547,6 +2547,14 @@ bool CTaskComplexAvoidOtherPedWhileWandering::ComputeDetourTarget(const CPed &pe
     return must_avoid;
 }
 
+bool CTaskComplexAvoidOtherPedWhileWandering::ComputeDetourTarget(const CPed &ped)
+{
+    CColSphere sphere;
+    ComputeAvoidSphere(ped, sphere);
+    bool must_avoid = ComputeDetourTarget(ped, sphere);
+    return must_avoid;
+}
+
 void CTaskComplexAvoidOtherPedWhileWandering::SetUpIK(CPed *pPed)
 {
     CPad *pPad = CPad::GetPad(0);
@@ -2578,14 +2586,6 @@ void CTaskComplexAvoidOtherPedWhileWandering::SetUpIK(CPed *pPed)
             m_bDoingIK = true;
         }
     }
-}
-
-bool CTaskComplexAvoidOtherPedWhileWandering::ComputeDetourTarget(const CPed &ped)
-{
-    CColSphere sphere;
-    ComputeAvoidSphere(ped, sphere);
-    bool must_avoid = ComputeDetourTarget(ped, sphere);
-    return must_avoid;
 }
 
 // At libGTASA's place (TaskGoTo.cpp:3913, after ComputeDetourTarget at :3858 and ahead of CTaskComplexAvoidEntity at

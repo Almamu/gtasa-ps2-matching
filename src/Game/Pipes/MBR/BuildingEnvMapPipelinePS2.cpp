@@ -692,3 +692,16 @@ RwTexture *GetBuildingEnvMapTexture(RpMaterial *pMaterial)
         return pData->pEnvTexture;
     return NULL;
 }
+
+// The environment-map material pipeline is used when the geometry supplies normals (CustomBuildingRenderer.cpp's
+// SetupPipelines calls it); the original has it last in this file (0x52BFE0)
+RpMaterial *BuildingEnvMapMaterialSetPipeline(RpMaterial *pMaterial)
+{
+    if (pMaterial && gBuildingEnvMapMatPipeline)
+    {
+        pMaterial->pipeline = gBuildingEnvMapMatPipeline;
+        return pMaterial;
+    }
+
+    return NULL;
+}

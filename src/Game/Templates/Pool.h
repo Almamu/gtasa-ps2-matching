@@ -116,8 +116,10 @@ CPool<T, S>::CPool(int32 nSize, const char *pName)
     }
 }
 
+// not inline on the PS2: TxdStore.cpp's copy (0x301810) is with its other template instances at the file's end, where
+// CTxdStore::Shutdown jumps to it
 template <typename T, typename S>
-inline CPool<T, S>::~CPool()
+CPool<T, S>::~CPool()
 {
     Flush();
 }

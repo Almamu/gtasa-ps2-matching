@@ -121,7 +121,6 @@ RwTexture *GetBuildingDNEnvMapTexture(RpMaterial *pMaterial);
 RpMaterial *BuildingDNEnvMapMaterialSetPipeline(RpMaterial *pMaterial);
 void SetBuildingEnvMapTexture(RpMaterial *pMaterial, RwTexture *pTexture);
 RwTexture *GetBuildingEnvMapTexture(RpMaterial *pMaterial);
-extern RxPipeline *gBuildingEnvMapMatPipeline;
 
 RpMaterial *BuildingEnvMapMaterialSetPipeline(RpMaterial *pMaterial);
 RpMaterial *CustomBuildingMaterialSetupCB(RpMaterial *pMaterial, void *pData)
@@ -307,16 +306,4 @@ void UpdateBuildingAmbientColours()
     gBuildingDNAmbientColour.green = green;
     gBuildingAmbientColour.blue = blue;
     gBuildingDNAmbientColour.blue = blue;
-}
-
-// The environment-map material pipeline is used when the geometry supplies normals.
-RpMaterial *BuildingEnvMapMaterialSetPipeline(RpMaterial *pMaterial)
-{
-    if (pMaterial && gBuildingEnvMapMatPipeline)
-    {
-        pMaterial->pipeline = gBuildingEnvMapMatPipeline;
-        return pMaterial;
-    }
-
-    return NULL;
 }

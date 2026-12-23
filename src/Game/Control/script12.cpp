@@ -1910,54 +1910,6 @@ Int8 CRunningScript::ProcessCommands2300To2399(Int32 CurrCommand)
 }
 
 
-bool IsVecIn2dAngledArea(CVector &vecPos, float TargetX1, float TargetY1, float TargetX2, float TargetY2,
-                         float DistanceFrom1To4)
-{
-    float RadiansBetweenFirstTwoPoints = CGeneral::GetRadianAngleBetweenPoints(TargetX1, TargetY1, TargetX2, TargetY2);
-    float RadiansBetweenPoints1and4 = RadiansBetweenFirstTwoPoints + HALFPI;
-
-    while (RadiansBetweenPoints1and4 < 0.0f)
-        RadiansBetweenPoints1and4 += TWOPI;
-
-    while (RadiansBetweenPoints1and4 > TWOPI)
-        RadiansBetweenPoints1and4 -= TWOPI;
-
-    // PC negates the cosine and adds (one fchs, shared by both), where Android subtracts
-    float TargetX3 = (DistanceFrom1To4 * CMaths::Sin(RadiansBetweenPoints1and4)) + TargetX2;
-    float TargetY3 = (DistanceFrom1To4 * -CMaths::Cos(RadiansBetweenPoints1and4)) + TargetY2;
-
-    float TargetX4 = TargetX1 + (DistanceFrom1To4 * CMaths::Sin(RadiansBetweenPoints1and4));
-    float TargetY4 = TargetY1 + (DistanceFrom1To4 * -CMaths::Cos(RadiansBetweenPoints1and4));
-
-    CVector2D vec1To2(TargetX2 - TargetX1, TargetY2 - TargetY1);
-    CVector2D vec1To4(TargetX4 - TargetX1, TargetY4 - TargetY1);
-
-    float DistanceFrom1To2 = vec1To2.Magnitude();
-    float DistanceFrom1To4Test = vec1To4.Magnitude();
-
-    CVector2D vec1ToPos(vecPos.x - TargetX1, vecPos.y - TargetY1);
-
-    vec1To2.Normalise();
-    float TestDistance = DotProduct(vec1ToPos, vec1To2);
-
-    bool IsWithinRange = false;
-
-    if (TestDistance >= 0.0f && TestDistance <= DistanceFrom1To2)
-    {
-        vec1To4.Normalise();
-        TestDistance = DotProduct(vec1ToPos, vec1To4);
-
-        if (TestDistance >= 0.0f && TestDistance <= DistanceFrom1To4Test)
-            IsWithinRange = true;
-    }
-
-    if (CTheScripts::DbgFlag)
-        CTheScripts::DrawDebugAngledSquare(TargetX1, TargetY1, TargetX2, TargetY2, TargetX3, TargetY3, TargetX4,
-                                           TargetY4);
-
-    return IsWithinRange;
-}
-
 bool IsVecIn3dAngledArea(CVector &vecPos, float TargetX1, float TargetY1, float TargetZ1, float TargetX2,
                          float TargetY2, float TargetZ2, float DistanceFrom1To4)
 {
@@ -2940,6 +2892,56 @@ Int8 CRunningScript::ProcessCommands2400To2499(Int32 CurrCommand)
         return 0;
     }
     return -1;
+}
+
+// after ProcessCommands2400To2499, its one caller, which calls it out of line (0x529560): the original's copy comes
+// after that handler (0x529830)
+bool IsVecIn2dAngledArea(CVector &vecPos, float TargetX1, float TargetY1, float TargetX2, float TargetY2,
+                         float DistanceFrom1To4)
+{
+    float RadiansBetweenFirstTwoPoints = CGeneral::GetRadianAngleBetweenPoints(TargetX1, TargetY1, TargetX2, TargetY2);
+    float RadiansBetweenPoints1and4 = RadiansBetweenFirstTwoPoints + HALFPI;
+
+    while (RadiansBetweenPoints1and4 < 0.0f)
+        RadiansBetweenPoints1and4 += TWOPI;
+
+    while (RadiansBetweenPoints1and4 > TWOPI)
+        RadiansBetweenPoints1and4 -= TWOPI;
+
+    // PC negates the cosine and adds (one fchs, shared by both), where Android subtracts
+    float TargetX3 = (DistanceFrom1To4 * CMaths::Sin(RadiansBetweenPoints1and4)) + TargetX2;
+    float TargetY3 = (DistanceFrom1To4 * -CMaths::Cos(RadiansBetweenPoints1and4)) + TargetY2;
+
+    float TargetX4 = TargetX1 + (DistanceFrom1To4 * CMaths::Sin(RadiansBetweenPoints1and4));
+    float TargetY4 = TargetY1 + (DistanceFrom1To4 * -CMaths::Cos(RadiansBetweenPoints1and4));
+
+    CVector2D vec1To2(TargetX2 - TargetX1, TargetY2 - TargetY1);
+    CVector2D vec1To4(TargetX4 - TargetX1, TargetY4 - TargetY1);
+
+    float DistanceFrom1To2 = vec1To2.Magnitude();
+    float DistanceFrom1To4Test = vec1To4.Magnitude();
+
+    CVector2D vec1ToPos(vecPos.x - TargetX1, vecPos.y - TargetY1);
+
+    vec1To2.Normalise();
+    float TestDistance = DotProduct(vec1ToPos, vec1To2);
+
+    bool IsWithinRange = false;
+
+    if (TestDistance >= 0.0f && TestDistance <= DistanceFrom1To2)
+    {
+        vec1To4.Normalise();
+        TestDistance = DotProduct(vec1ToPos, vec1To4);
+
+        if (TestDistance >= 0.0f && TestDistance <= DistanceFrom1To4Test)
+            IsWithinRange = true;
+    }
+
+    if (CTheScripts::DbgFlag)
+        CTheScripts::DrawDebugAngledSquare(TargetX1, TargetY1, TargetX2, TargetY2, TargetX3, TargetY3, TargetX4,
+                                           TargetY4);
+
+    return IsWithinRange;
 }
 
 // the definition the declaration ahead of ProcessCommands2400To2499 refers to (see there), MSL's own
