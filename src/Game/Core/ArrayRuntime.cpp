@@ -40,47 +40,6 @@ public:
     }
 };
 
-extern "C" void *__construct_new_array(void *allocation, void *constructor,
-    void *destructor, size_t elementSize, size_t elementCount)
-{
-    char *firstElement;
-    if ((firstElement = static_cast<char *>(allocation)) != NULL)
-    {
-        size_t *header = reinterpret_cast<size_t *>(firstElement);
-        header[0] = elementSize;
-        header[1] = elementCount;
-        firstElement += ARRAY_HEADER_SIZE;
-        if (constructor)
-        {
-            ArrayConstructionGuard guard(firstElement, elementSize, elementCount, destructor);
-            char *element;
-            for (guard.constructed = 0, element = firstElement; guard.constructed < elementCount;
-                 guard.constructed++, element += elementSize)
-                reinterpret_cast<ArrayObjectCallback>(constructor)(element, CONSTRUCT_COMPLETE);
-        }
-    }
-    return firstElement;
-}
-
-extern "C" void __construct_array(void *array, void *constructor,
-    void *destructor, size_t elementSize, size_t elementCount)
-{
-    ArrayConstructionGuard guard(array, elementSize, elementCount, destructor);
-    char *element;
-    for (guard.constructed = 0, element = static_cast<char *>(array); guard.constructed < elementCount;
-         guard.constructed++, element += elementSize)
-        reinterpret_cast<ArrayObjectCallback>(constructor)(element, CONSTRUCT_COMPLETE);
-}
-
-extern "C" void __destroy_arr(void *array, void *destructor, size_t elementSize, size_t elementCount)
-{
-    for (char *element = static_cast<char *>(array) + elementSize * elementCount; elementCount > 0; --elementCount)
-    {
-        element -= elementSize;
-        reinterpret_cast<ArrayObjectCallback>(destructor)(element, DESTROY_COMPLETE);
-    }
-}
-
 extern "C" void __destroy_new_array(void *array, void *destructor)
 {
     if (array)
@@ -101,4 +60,45 @@ extern "C" void __destroy_new_array(void *array, void *destructor)
         }
         ::operator delete[](static_cast<char *>(array) - ARRAY_HEADER_SIZE);
     }
+}
+
+extern "C" void __destroy_arr(void *array, void *destructor, size_t elementSize, size_t elementCount)
+{
+    for (char *element = static_cast<char *>(array) + elementSize * elementCount; elementCount > 0; --elementCount)
+    {
+        element -= elementSize;
+        reinterpret_cast<ArrayObjectCallback>(destructor)(element, DESTROY_COMPLETE);
+    }
+}
+
+extern "C" void __construct_array(void *array, void *constructor,
+    void *destructor, size_t elementSize, size_t elementCount)
+{
+    ArrayConstructionGuard guard(array, elementSize, elementCount, destructor);
+    char *element;
+    for (guard.constructed = 0, element = static_cast<char *>(array); guard.constructed < elementCount;
+         guard.constructed++, element += elementSize)
+        reinterpret_cast<ArrayObjectCallback>(constructor)(element, CONSTRUCT_COMPLETE);
+}
+
+extern "C" void *__construct_new_array(void *allocation, void *constructor,
+    void *destructor, size_t elementSize, size_t elementCount)
+{
+    char *firstElement;
+    if ((firstElement = static_cast<char *>(allocation)) != NULL)
+    {
+        size_t *header = reinterpret_cast<size_t *>(firstElement);
+        header[0] = elementSize;
+        header[1] = elementCount;
+        firstElement += ARRAY_HEADER_SIZE;
+        if (constructor)
+        {
+            ArrayConstructionGuard guard(firstElement, elementSize, elementCount, destructor);
+            char *element;
+            for (guard.constructed = 0, element = firstElement; guard.constructed < elementCount;
+                 guard.constructed++, element += elementSize)
+                reinterpret_cast<ArrayObjectCallback>(constructor)(element, CONSTRUCT_COMPLETE);
+        }
+    }
+    return firstElement;
 }

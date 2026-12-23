@@ -79,14 +79,14 @@ struct EntityInfo
 
 CVuVector CRenderer::ms_vecCameraPosition;
 static CEntity **gpEntityList;
-bool CRenderer::ms_bInTheSky;
-bool CRenderer::m_loadingPriority;
 float CRenderer::ms_fCameraHeading;
 float CRenderer::ms_fFarClipPlane;
 int32 CRenderer::ms_nNoOfVisibleEntities;
 int32 CRenderer::ms_nNoOfVisibleLods;
 int32 CRenderer::ms_nNoOfInVisibleEntities;
 int32 CRenderer::ms_nNoOfVisibleSuperLods;
+bool CRenderer::m_loadingPriority;
+bool CRenderer::ms_bInTheSky;
 CEntity *CRenderer::ms_aVisibleEntityPtrs[MAX_VISIBLE_ENTITY_PTRS];
 CEntity *CRenderer::ms_aVisibleLodPtrs[MAX_VISIBLE_LOD_PTRS];
 CEntity *CRenderer::ms_aVisibleSuperLodPtrs[MAX_VISIBLE_SUPERLOD_PTRS];

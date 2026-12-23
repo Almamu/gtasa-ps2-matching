@@ -1,16 +1,13 @@
 #pragma auto_inline on
 #include "TimeCycle.h"
-// PC-only stub with no name or use in any source (was FAKEMATCH PC #2914; closed as unimprovable, maintainer
-// 2026-11-19) ReturnFloat is written as a free function with an invented name: nothing in the
-// exe refers to it, so its class, name and parameters are unknown, and only its address puts it here. libGTASA's DWARF
-// declares no float(float) at its place (PC #3751, wpi). 55f450: the original's run has it after TimeCycle.h's
-// CColourSet() (55f440) and ahead of Clock.h's GetGameClockSeconds (55f460) and GetMinutesSinceMidnight (55f470).
-// cl writes a function where its body is parsed, so right after TimeCycle.h is where a definition takes that place
-// (definition order fitted to the original's layout, untagged: maintainer's ruling 2026-11-28 12:43Z, PC #3750), with
-// Clock.h parsed by this unit under the maths .pch (build.py's MATHS_PCH_UNITS)
-float ReturnFloat(float f) // real name unknown: named from what it does; nothing calls it (was sub_55F450)
+// The three helpers' named results (color, f) are the original's: its DWARF lists them in every inlined copy. They're
+// one more named symbol per copy in CalcColoursForPoint, which gives the bottom red channel's table read the original's
+// stack slot (the PC #2132 local isn't needed with them, dconst 2026-11-14). On the PS2 each product is a MultNorm (its
+// lowest bit cleared: CColourSet::Interpolate, 2772a0), and the helpers are inline: the original has no copy of them
+inline float InterpColorFloat(float val1, float mult1, float val2, float mult2)
 {
-    return f;
+    float color = CMaths::MultNorm(val1, mult1) + CMaths::MultNorm(val2, mult2);
+    return color;
 }
 #include "Camera.h"
 #include "Clock.h"
@@ -28,10 +25,8 @@ float ReturnFloat(float f) // real name unknown: named from what it does; nothin
 
 #include "Globals.h"
 
-// these two first: the precompiled header lays out the last defined first, and the original has them after the
-// arrays (b7c480, b7c484)
-bool32 CTimeCycle::m_bExtraColourOn;
 Int32 CTimeCycle::m_NumBoxes;
+UInt32 CTimeCycle::m_CurrentStoredValue;
 CColourSet CTimeCycle::m_CurrentColours;
 uint8 CTimeCycle::m_nAmbientRed[NUM_TIMECYCLE_HOURS][NUM_TIMECYCLE_WEATHERS];
 uint8 CTimeCycle::m_nAmbientGreen[NUM_TIMECYCLE_HOURS][NUM_TIMECYCLE_WEATHERS];
@@ -84,7 +79,7 @@ UInt8 CTimeCycle::m_nWaterFogAlpha[NUM_TIMECYCLE_HOURS][NUM_TIMECYCLE_WEATHERS];
 UInt8 CTimeCycle::m_nDirectionalMult[NUM_TIMECYCLE_HOURS][NUM_TIMECYCLE_WEATHERS];
 // The PS2 static initializer at 0x006590B0 constructs the boxes and sun vector arrays.
 CTimeCycleBox CTimeCycle::m_aBoxes[TIMECYCLE_MAX_BOXES];
-UInt32 CTimeCycle::m_CurrentStoredValue;
+Int32 CTimeCycle::m_FogReduction;
 CVector CTimeCycle::m_VectorToSun[TIMECYCLE_NUM_STORED_VALUES];
 float CTimeCycle::m_fShadowFrontX[TIMECYCLE_NUM_STORED_VALUES];
 float CTimeCycle::m_fShadowFrontY[TIMECYCLE_NUM_STORED_VALUES];
@@ -92,9 +87,11 @@ float CTimeCycle::m_fShadowSideX[TIMECYCLE_NUM_STORED_VALUES];
 float CTimeCycle::m_fShadowSideY[TIMECYCLE_NUM_STORED_VALUES];
 float CTimeCycle::m_fShadowDisplacementX[TIMECYCLE_NUM_STORED_VALUES];
 float CTimeCycle::m_fShadowDisplacementY[TIMECYCLE_NUM_STORED_VALUES];
-Int32 CTimeCycle::m_FogReduction;
 Int32 CTimeCycle::m_ExtraColour;
 Int32 CTimeCycle::m_ExtraColourWeatherType;
+// these two first: the precompiled header lays out the last defined first, and the original has them after the
+// arrays (b7c480, b7c484)
+bool32 CTimeCycle::m_bExtraColourOn;
 float CTimeCycle::m_ExtraColourInter;
 CRGBA CTimeCycle::m_BelowHorizonGrey(70, 70, 70, 255);
 CVector CTimeCycle::m_vecDirnLightToSun;
@@ -113,6 +110,37 @@ static uint8 aTimeSamples[NUM_TIMECYCLE_HOURS + 1] = {0, 5, 6, 7, 12, 19, 20, 22
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's TimeCycle.cpp has 49 of their 53 values as literals too, and no name
 // is known for them, so they stay numbers (PC #4452).
+
+inline float InterpValFloat(float val1, float mult1, float val2, float mult2)
+{
+    const float f = CMaths::MultNorm(val1, mult1) + CMaths::MultNorm(val2, mult2);
+    return f;
+}
+
+inline int InterpValInt(int val1, float mult1, int val2, float mult2)
+{
+    float f = CMaths::MultNorm(val1, mult1) + CMaths::MultNorm(val2, mult2);
+    return f;
+}
+
+inline int InterpColorInt(int val1, float mult1, int val2, float mult2)
+{
+    float color = CMaths::MultNorm(val1, mult1) + CMaths::MultNorm(val2, mult2);
+    return color;
+}
+
+// PC-only stub with no name or use in any source (was FAKEMATCH PC #2914; closed as unimprovable, maintainer
+// 2026-11-19) ReturnFloat is written as a free function with an invented name: nothing in the
+// exe refers to it, so its class, name and parameters are unknown, and only its address puts it here. libGTASA's DWARF
+// declares no float(float) at its place (PC #3751, wpi). 55f450: the original's run has it after TimeCycle.h's
+// CColourSet() (55f440) and ahead of Clock.h's GetGameClockSeconds (55f460) and GetMinutesSinceMidnight (55f470).
+// cl writes a function where its body is parsed, so right after TimeCycle.h is where a definition takes that place
+// (definition order fitted to the original's layout, untagged: maintainer's ruling 2026-11-28 12:43Z, PC #3750), with
+// Clock.h parsed by this unit under the maths .pch (build.py's MATHS_PCH_UNITS)
+float ReturnFloat(float f) // real name unknown: named from what it does; nothing calls it (was sub_55F450)
+{
+    return f;
+}
 
 CColourSet::CColourSet(Int32 Time, Int32 Weather)
 {
@@ -182,34 +210,6 @@ CColourSet::CColourSet(Int32 Time, Int32 Weather)
     m_fDirectionalLightMultiplier = CTimeCycle::m_nDirectionalMult[Time][Weather] / 100.0f;
     m_fLODMultiplier = 1.0f;
 
-}
-
-// The three helpers' named results (color, f) are the original's: its DWARF lists them in every inlined copy. They're
-// one more named symbol per copy in CalcColoursForPoint, which gives the bottom red channel's table read the original's
-// stack slot (the PC #2132 local isn't needed with them, dconst 2026-11-14). On the PS2 each product is a MultNorm (its
-// lowest bit cleared: CColourSet::Interpolate, 2772a0), and the helpers are inline: the original has no copy of them
-inline float InterpColorFloat(float val1, float mult1, float val2, float mult2)
-{
-    float color = CMaths::MultNorm(val1, mult1) + CMaths::MultNorm(val2, mult2);
-    return color;
-}
-
-inline float InterpValFloat(float val1, float mult1, float val2, float mult2)
-{
-    const float f = CMaths::MultNorm(val1, mult1) + CMaths::MultNorm(val2, mult2);
-    return f;
-}
-
-inline int InterpValInt(int val1, float mult1, int val2, float mult2)
-{
-    float f = CMaths::MultNorm(val1, mult1) + CMaths::MultNorm(val2, mult2);
-    return f;
-}
-
-inline int InterpColorInt(int val1, float mult1, int val2, float mult2)
-{
-    float color = CMaths::MultNorm(val1, mult1) + CMaths::MultNorm(val2, mult2);
-    return color;
 }
 
 void CColourSet::Interpolate(CColourSet *pSet1, CColourSet *pSet2, float Mult1, float Mult2, bool bSkipSky)
@@ -292,186 +292,11 @@ void CColourSet::Interpolate(CColourSet *pSet1, CColourSet *pSet2, float Mult1, 
     m_fWaterAlpha = InterpColorFloat(pSet1->m_fWaterAlpha, Mult1, pSet2->m_fWaterAlpha, Mult2);
 }
 
-void CTimeCycle::StartExtraColour(Int32 ExtraColour, bool bFade)
+void CTimeCycle::Update()
 {
-    m_ExtraColour = ExtraColour % NUM_TIMECYCLE_HOURS;
-    m_ExtraColourWeatherType = ExtraColour / NUM_TIMECYCLE_HOURS + WEATHER_EXTRACOLOURS_1;
-    m_bExtraColourOn = true;
-    if (bFade)
-        m_ExtraColourInter = 0.0f;
-    else
-        m_ExtraColourInter = 1.0f;
+    CVector cameraPosition = TheCamera.GetPosition();
+    CalcColoursForPoint(cameraPosition, &m_CurrentColours);
 }
-
-void CTimeCycle::StopExtraColour(bool bFade)
-{
-    m_bExtraColourOn = false;
-    if (!bFade)
-        m_ExtraColourInter = 0.0f;
-}
-
-void CTimeCycle::AddOne(CBox &bBox, Int16 farClip, Int32 index, float percentage, float range, float LODMult)
-{
-    m_aBoxes[m_NumBoxes].m_bBox = bBox;
-    m_aBoxes[m_NumBoxes].m_farClip = farClip;
-    m_aBoxes[m_NumBoxes].m_index = index;
-    m_aBoxes[m_NumBoxes].m_percentage = percentage * 0.01f;
-    m_aBoxes[m_NumBoxes].m_range = range;
-    if (LODMult > 4.0f)
-        LODMult = 4.0f;
-    else if (LODMult > 4.0f)  // the PS2 compares with 4 a second time, zeroing it (27af58): a dead lower clamp
-        LODMult = 0.0f;
-    m_aBoxes[m_NumBoxes].m_lodMult = LODMult * 32.0f;
-    m_NumBoxes++;
-}
-
-void CTimeCycle::FindTimeCycleBox(CVector vec, CTimeCycleBox **ppCurrentTCB, float *pBoxStrength, bool bLOD,
-                                  bool bFarClip, CTimeCycleBox *pAlreadyFoundBox)
-{
-    *ppCurrentTCB = NULL;
-    *pBoxStrength = 0.0f;
-
-    for (Int32 i = 0; i < m_NumBoxes; i++)
-    {
-        CTimeCycleBox *pTestTCBox = &m_aBoxes[i];
-
-        // the original tests the box's address (cmp r0, #0 at the top of the loop)
-        if (pTestTCBox == NULL)
-            continue;
-        if (bLOD && pTestTCBox->m_lodMult == 32.0f)
-            continue;
-        if (bFarClip && pTestTCBox->m_farClip == 0)
-            continue;
-        if (pTestTCBox != pAlreadyFoundBox)
-        {
-            float range = pTestTCBox->m_range;
-            // the position on the left of each test on the PS2 (27b0c8: c.lt.s vec.x, min.x - range)
-            if (vec.x >= pTestTCBox->m_bBox.m_vecMin.x - range && vec.y >= pTestTCBox->m_bBox.m_vecMin.y - range &&
-                vec.z >= pTestTCBox->m_bBox.m_vecMin.z - range / 3.0f && vec.x <= pTestTCBox->m_bBox.m_vecMax.x + range &&
-                vec.y <= pTestTCBox->m_bBox.m_vecMax.y + range && vec.z <= pTestTCBox->m_bBox.m_vecMax.z + range / 3.0f)
-            {
-                float DistX, DistY, DistZ;
-                if (vec.x > pTestTCBox->m_bBox.m_vecMax.x)
-                    DistX = vec.x - pTestTCBox->m_bBox.m_vecMax.x;
-                else if (vec.x < pTestTCBox->m_bBox.m_vecMin.x)
-                    DistX = pTestTCBox->m_bBox.m_vecMin.x - vec.x;
-                else
-                    DistX = 0.0f;
-                if (vec.y > pTestTCBox->m_bBox.m_vecMax.y)
-                    DistY = vec.y - pTestTCBox->m_bBox.m_vecMax.y;
-                else if (vec.y < pTestTCBox->m_bBox.m_vecMin.y)
-                    DistY = pTestTCBox->m_bBox.m_vecMin.y - vec.y;
-                else
-                    DistY = 0.0f;
-                if (vec.z > pTestTCBox->m_bBox.m_vecMax.z)
-                    DistZ = vec.z - pTestTCBox->m_bBox.m_vecMax.z;
-                else if (vec.z < pTestTCBox->m_bBox.m_vecMin.z)
-                    DistZ = pTestTCBox->m_bBox.m_vecMin.z - vec.z;
-                else
-                    DistZ = 0.0f;
-                DistZ *= 3.0f;
-
-                float Distance = CMaths::Sqrt(DistX * DistX + DistY * DistY + DistZ * DistZ);
-                if (Distance <= 0.0f)
-                {
-                    *ppCurrentTCB = pTestTCBox;
-                    *pBoxStrength = 1.0f;
-                }
-                else
-                {
-                    float Strength = 1.0f - Distance / range;
-                    if (Strength > *pBoxStrength)
-                    {
-                        *ppCurrentTCB = pTestTCBox;
-                        *pBoxStrength = Strength;
-                    }
-                }
-            }
-        }
-    }
-}
-
-void CTimeCycle::Shutdown()
-{
-}
-
-void CTimeCycle::InitForRestart()
-{
-    StopExtraColour(false);
-}
-
-void CTimeCycle::SetConstantParametersForPostFX()
-{
-    if (CPostEffects::IsVisionFXActive())
-    {
-        if (CPostEffects::m_bNightVision)
-        {
-            m_CurrentColours.m_nShadowStrength = 0;
-            m_CurrentColours.m_nLightShadowStrength = 0;
-            m_CurrentColours.m_nPoleShadowStrength = 0;
-            m_CurrentColours.m_fAmbientRed = 0.0f;
-            m_CurrentColours.m_fAmbientGreen = 0.4f;
-            m_CurrentColours.m_fAmbientBlue = 0.0f;
-            m_CurrentColours.m_fAmbientRed_Obj = 0.0f;
-            m_CurrentColours.m_fAmbientGreen_Obj = 0.4f;
-            m_CurrentColours.m_fAmbientBlue_Obj = 0.0f;
-            m_CurrentColours.m_nSkyTopRed = 0;
-            m_CurrentColours.m_nSkyTopGreen = 128;
-            m_CurrentColours.m_nSkyTopBlue = 0;
-            m_CurrentColours.m_nSkyBottomRed = 0;
-            m_CurrentColours.m_nSkyBottomGreen = 128;
-            m_CurrentColours.m_nSkyBottomBlue = 0;
-        }
-        if (CPostEffects::m_bInfraredVision)
-        {
-            m_CurrentColours.m_nShadowStrength = 0;
-            m_CurrentColours.m_nLightShadowStrength = 0;
-            m_CurrentColours.m_nPoleShadowStrength = 0;
-            m_CurrentColours.m_fLightsOnGroundBrightness = 0.0f;
-            m_CurrentColours.m_nHighLightMinIntensity = 0;
-            m_CurrentColours.m_nWaterFogAlpha = 0;
-            m_CurrentColours.m_fAmbientRed = 0.0f;
-            m_CurrentColours.m_fAmbientGreen = 0.0f;
-            m_CurrentColours.m_fAmbientBlue = 1.0f;
-            m_CurrentColours.m_fAmbientRed_Obj = 0.0f;
-            m_CurrentColours.m_fAmbientGreen_Obj = 0.0f;
-            m_CurrentColours.m_fAmbientBlue_Obj = 1.0f;
-            m_CurrentColours.m_nSkyTopRed = 0;
-            m_CurrentColours.m_nSkyTopGreen = 0;
-            m_CurrentColours.m_nSkyTopBlue = 128;
-            m_CurrentColours.m_nSkyBottomRed = 0;
-            m_CurrentColours.m_nSkyBottomGreen = 0;
-            m_CurrentColours.m_nSkyBottomBlue = 128;
-        }
-    }
-}
-
-float CTimeCycle::GetAmbientRed()
-{
-    return m_CurrentColours.m_fAmbientRed * gfLaRiotsLightMult;
-}
-float CTimeCycle::GetAmbientGreen()
-{
-    return m_CurrentColours.m_fAmbientGreen * gfLaRiotsLightMult;
-}
-float CTimeCycle::GetAmbientBlue()
-{
-    return m_CurrentColours.m_fAmbientBlue * gfLaRiotsLightMult;
-}
-
-float CTimeCycle::GetAmbientRed_Obj()
-{
-    return m_CurrentColours.m_fAmbientRed_Obj;
-}
-float CTimeCycle::GetAmbientGreen_Obj()
-{
-    return m_CurrentColours.m_fAmbientGreen_Obj;
-}
-float CTimeCycle::GetAmbientBlue_Obj()
-{
-    return m_CurrentColours.m_fAmbientBlue_Obj;
-}
-
 
 // cl only emits the inline copy of CClock::GetGameClockSeconds (55f460) for this function (2026-11-11-1551).
 // The underwater colours' sky and ambient members are multiplied by DarknessMult, a constant 1.0f that Android's text
@@ -931,8 +756,183 @@ float CTimeCycle::FindFarClipForCoors(CVector Coors)
     return Temp.m_fFarClip;
 }
 
-void CTimeCycle::Update()
+void CTimeCycle::StartExtraColour(Int32 ExtraColour, bool bFade)
 {
-    CVector cameraPosition = TheCamera.GetPosition();
-    CalcColoursForPoint(cameraPosition, &m_CurrentColours);
+    m_ExtraColour = ExtraColour % NUM_TIMECYCLE_HOURS;
+    m_ExtraColourWeatherType = ExtraColour / NUM_TIMECYCLE_HOURS + WEATHER_EXTRACOLOURS_1;
+    m_bExtraColourOn = true;
+    if (bFade)
+        m_ExtraColourInter = 0.0f;
+    else
+        m_ExtraColourInter = 1.0f;
+}
+
+void CTimeCycle::StopExtraColour(bool bFade)
+{
+    m_bExtraColourOn = false;
+    if (!bFade)
+        m_ExtraColourInter = 0.0f;
+}
+
+void CTimeCycle::AddOne(CBox &bBox, Int16 farClip, Int32 index, float percentage, float range, float LODMult)
+{
+    m_aBoxes[m_NumBoxes].m_bBox = bBox;
+    m_aBoxes[m_NumBoxes].m_farClip = farClip;
+    m_aBoxes[m_NumBoxes].m_index = index;
+    m_aBoxes[m_NumBoxes].m_percentage = percentage * 0.01f;
+    m_aBoxes[m_NumBoxes].m_range = range;
+    if (LODMult > 4.0f)
+        LODMult = 4.0f;
+    else if (LODMult > 4.0f)  // the PS2 compares with 4 a second time, zeroing it (27af58): a dead lower clamp
+        LODMult = 0.0f;
+    m_aBoxes[m_NumBoxes].m_lodMult = LODMult * 32.0f;
+    m_NumBoxes++;
+}
+
+void CTimeCycle::FindTimeCycleBox(CVector vec, CTimeCycleBox **ppCurrentTCB, float *pBoxStrength, bool bLOD,
+                                  bool bFarClip, CTimeCycleBox *pAlreadyFoundBox)
+{
+    *ppCurrentTCB = NULL;
+    *pBoxStrength = 0.0f;
+
+    for (Int32 i = 0; i < m_NumBoxes; i++)
+    {
+        CTimeCycleBox *pTestTCBox = &m_aBoxes[i];
+
+        // the original tests the box's address (cmp r0, #0 at the top of the loop)
+        if (pTestTCBox == NULL)
+            continue;
+        if (bLOD && pTestTCBox->m_lodMult == 32.0f)
+            continue;
+        if (bFarClip && pTestTCBox->m_farClip == 0)
+            continue;
+        if (pTestTCBox != pAlreadyFoundBox)
+        {
+            float range = pTestTCBox->m_range;
+            // the position on the left of each test on the PS2 (27b0c8: c.lt.s vec.x, min.x - range)
+            if (vec.x >= pTestTCBox->m_bBox.m_vecMin.x - range && vec.y >= pTestTCBox->m_bBox.m_vecMin.y - range &&
+                vec.z >= pTestTCBox->m_bBox.m_vecMin.z - range / 3.0f && vec.x <= pTestTCBox->m_bBox.m_vecMax.x + range &&
+                vec.y <= pTestTCBox->m_bBox.m_vecMax.y + range && vec.z <= pTestTCBox->m_bBox.m_vecMax.z + range / 3.0f)
+            {
+                float DistX, DistY, DistZ;
+                if (vec.x > pTestTCBox->m_bBox.m_vecMax.x)
+                    DistX = vec.x - pTestTCBox->m_bBox.m_vecMax.x;
+                else if (vec.x < pTestTCBox->m_bBox.m_vecMin.x)
+                    DistX = pTestTCBox->m_bBox.m_vecMin.x - vec.x;
+                else
+                    DistX = 0.0f;
+                if (vec.y > pTestTCBox->m_bBox.m_vecMax.y)
+                    DistY = vec.y - pTestTCBox->m_bBox.m_vecMax.y;
+                else if (vec.y < pTestTCBox->m_bBox.m_vecMin.y)
+                    DistY = pTestTCBox->m_bBox.m_vecMin.y - vec.y;
+                else
+                    DistY = 0.0f;
+                if (vec.z > pTestTCBox->m_bBox.m_vecMax.z)
+                    DistZ = vec.z - pTestTCBox->m_bBox.m_vecMax.z;
+                else if (vec.z < pTestTCBox->m_bBox.m_vecMin.z)
+                    DistZ = pTestTCBox->m_bBox.m_vecMin.z - vec.z;
+                else
+                    DistZ = 0.0f;
+                DistZ *= 3.0f;
+
+                float Distance = CMaths::Sqrt(DistX * DistX + DistY * DistY + DistZ * DistZ);
+                if (Distance <= 0.0f)
+                {
+                    *ppCurrentTCB = pTestTCBox;
+                    *pBoxStrength = 1.0f;
+                }
+                else
+                {
+                    float Strength = 1.0f - Distance / range;
+                    if (Strength > *pBoxStrength)
+                    {
+                        *ppCurrentTCB = pTestTCBox;
+                        *pBoxStrength = Strength;
+                    }
+                }
+            }
+        }
+    }
+}
+
+void CTimeCycle::Shutdown()
+{
+}
+void CTimeCycle::InitForRestart()
+{
+    StopExtraColour(false);
+}
+void CTimeCycle::SetConstantParametersForPostFX()
+{
+    if (CPostEffects::IsVisionFXActive())
+    {
+        if (CPostEffects::m_bNightVision)
+        {
+            m_CurrentColours.m_nShadowStrength = 0;
+            m_CurrentColours.m_nLightShadowStrength = 0;
+            m_CurrentColours.m_nPoleShadowStrength = 0;
+            m_CurrentColours.m_fAmbientRed = 0.0f;
+            m_CurrentColours.m_fAmbientGreen = 0.4f;
+            m_CurrentColours.m_fAmbientBlue = 0.0f;
+            m_CurrentColours.m_fAmbientRed_Obj = 0.0f;
+            m_CurrentColours.m_fAmbientGreen_Obj = 0.4f;
+            m_CurrentColours.m_fAmbientBlue_Obj = 0.0f;
+            m_CurrentColours.m_nSkyTopRed = 0;
+            m_CurrentColours.m_nSkyTopGreen = 128;
+            m_CurrentColours.m_nSkyTopBlue = 0;
+            m_CurrentColours.m_nSkyBottomRed = 0;
+            m_CurrentColours.m_nSkyBottomGreen = 128;
+            m_CurrentColours.m_nSkyBottomBlue = 0;
+        }
+        if (CPostEffects::m_bInfraredVision)
+        {
+            m_CurrentColours.m_nShadowStrength = 0;
+            m_CurrentColours.m_nLightShadowStrength = 0;
+            m_CurrentColours.m_nPoleShadowStrength = 0;
+            m_CurrentColours.m_fLightsOnGroundBrightness = 0.0f;
+            m_CurrentColours.m_nHighLightMinIntensity = 0;
+            m_CurrentColours.m_nWaterFogAlpha = 0;
+            m_CurrentColours.m_fAmbientRed = 0.0f;
+            m_CurrentColours.m_fAmbientGreen = 0.0f;
+            m_CurrentColours.m_fAmbientBlue = 1.0f;
+            m_CurrentColours.m_fAmbientRed_Obj = 0.0f;
+            m_CurrentColours.m_fAmbientGreen_Obj = 0.0f;
+            m_CurrentColours.m_fAmbientBlue_Obj = 1.0f;
+            m_CurrentColours.m_nSkyTopRed = 0;
+            m_CurrentColours.m_nSkyTopGreen = 0;
+            m_CurrentColours.m_nSkyTopBlue = 128;
+            m_CurrentColours.m_nSkyBottomRed = 0;
+            m_CurrentColours.m_nSkyBottomGreen = 0;
+            m_CurrentColours.m_nSkyBottomBlue = 128;
+        }
+    }
+}
+
+float CTimeCycle::GetAmbientRed()
+{
+    return m_CurrentColours.m_fAmbientRed * gfLaRiotsLightMult;
+}
+float CTimeCycle::GetAmbientGreen()
+{
+    return m_CurrentColours.m_fAmbientGreen * gfLaRiotsLightMult;
+}
+float CTimeCycle::GetAmbientBlue()
+{
+    return m_CurrentColours.m_fAmbientBlue * gfLaRiotsLightMult;
+}
+
+
+float CTimeCycle::GetAmbientRed_Obj()
+{
+    return m_CurrentColours.m_fAmbientRed_Obj;
+}
+
+float CTimeCycle::GetAmbientGreen_Obj()
+{
+    return m_CurrentColours.m_fAmbientGreen_Obj;
+}
+
+float CTimeCycle::GetAmbientBlue_Obj()
+{
+    return m_CurrentColours.m_fAmbientBlue_Obj;
 }

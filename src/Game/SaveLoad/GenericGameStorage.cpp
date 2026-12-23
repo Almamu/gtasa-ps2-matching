@@ -36,23 +36,23 @@ UInt32 TimeToStayFadedBeforeFadeOut = 1750;  // PC #4452: in ms, Android's liter
 char CGenericGameStorage::ms_BlockTagName[SAVE_BLOCK_TAG_LENGTH + 1] = "BLOCK";
 uint32 CGenericGameStorage::ms_WorkBufferSize = SAVE_WORK_BUFFER_SIZE;
 
+bool JustLoadedDontFadeInYet = false;
+char CGenericGameStorage::ms_ValidSaveName[SAVE_CARD_NAME_LENGTH] = {0};
+char CGenericGameStorage::ms_SaveFileNameJustSaved[SAVE_CARD_NAME_LENGTH];
+int32 CGenericGameStorage::ms_Slots[NUM_SAVE_SLOTS] = {0};
+char CGenericGameStorage::ms_SlotFileName[NUM_SAVE_SLOTS][SAVE_CARD_NAME_LENGTH];
+char CGenericGameStorage::ms_LoadFileName[SAVE_FILE_NAME_LENGTH];
+// Android's (9 slots there), which nothing reads here either
+char SlotSaveDate[NUM_SAVE_SLOTS][SAVE_SLOT_DATE_LENGTH] = {0};
+char CGenericGameStorage::ms_LoadFileNameWithPath[SAVE_FILE_NAME_LENGTH];
+char CGenericGameStorage::ms_SlotSaveDate[NUM_SAVE_SLOTS][SAVE_SLOT_DATE_LENGTH];
+bool StillToFadeOut = false;
+uint32 TimeStartedCountingForFade = 0;
 // the file's .bss (c15f60-c16f18). Under the precompiled header its plain globals come out in the reverse of the order
 // they're first touched, and GenericGameStorage.h's inline bodies touch ms_Slots, ms_SlotFileName and ms_SlotSaveDate
 // first; the zero-initialised ones come after the plain ones, in the order they're defined here. Both together give
 // the original's order (the zero initialisers are class K, PC #3296)
 UInt32 CGenericGameStorage::ms_CheckSum;
-char CGenericGameStorage::ms_SaveFileNameJustSaved[SAVE_CARD_NAME_LENGTH];
-char CGenericGameStorage::ms_LoadFileName[SAVE_FILE_NAME_LENGTH];
-char CGenericGameStorage::ms_LoadFileNameWithPath[SAVE_FILE_NAME_LENGTH];
-char CGenericGameStorage::ms_SlotFileName[NUM_SAVE_SLOTS][SAVE_CARD_NAME_LENGTH];
-char CGenericGameStorage::ms_SlotSaveDate[NUM_SAVE_SLOTS][SAVE_SLOT_DATE_LENGTH];
-// Android's (9 slots there), which nothing reads here either
-char SlotSaveDate[NUM_SAVE_SLOTS][SAVE_SLOT_DATE_LENGTH] = {0};
-char CGenericGameStorage::ms_ValidSaveName[SAVE_CARD_NAME_LENGTH] = {0};
-int32 CGenericGameStorage::ms_Slots[NUM_SAVE_SLOTS] = {0};
-bool JustLoadedDontFadeInYet = false;
-bool StillToFadeOut = false;
-uint32 TimeStartedCountingForFade = 0;
 int32 genericGameStorageUnreferencedWord = 0; // real name unknown: nothing refers to it, named from its place (was c16ee4)
 uint8 *CGenericGameStorage::ms_WorkBuffer = NULL;
 uint32 CGenericGameStorage::ms_WorkBufferPos = 0;

@@ -37,6 +37,74 @@ float MAX_CUTJUMP_TIME = 32.0f;
 // (PC #4885)
 #include "../Control/setpieces.h"
 
+void CCamera::LoadPathSplines(s_native fid)
+{
+    // libGTASA's DWARF declares these, unused (constant values or no location, lines 31-41), as Android's text has them
+    bool isLoading = true;
+    int32 filePosn = 0;
+    int32 fileSize = 0;
+    int32 PathPosn = 0;
+    char FloatHolder[15] = {0};
+    char ExponentialHolder[15] = {0};
+    float ExponentialAsFloat = 0.0f;
+    int ExponentialPosition = 0;
+    int FloatPosition = 0;
+    int SplineType = 0;
+
+    DeleteCutSceneCamDataMemory();
+
+    int32 loading = -1;
+    bool finished = true;
+    int32 num = 0;
+    int32 numTokens; // unused (DWARF line 49, no location)
+    float *pData;
+    char *pLine;
+    char *pToken;
+
+    while ((pLine = CFileLoader::LoadLine(fid)) != NULL)
+    {
+        if (*pLine == '#' || *pLine == '\0')
+            continue;
+
+        if (num == 0)
+        {
+            if (finished)
+            {
+                loading++;
+                if (loading > SPLINE_FRONT)
+                    break;
+
+                sscanf(pLine, "%d", &num);
+                if (loading == SPLINE_FOV || loading == SPLINE_UP)
+                    m_arrPathArray[loading].m_arr_PathData = new float[num * NO_OF_ELEMENTS_IN_FLOAT_PATH + 1];
+                else
+                    m_arrPathArray[loading].m_arr_PathData = new float[num * NO_OF_ELEMENTS_IN_VECTOR_PATH + 1];
+
+                m_arrPathArray[loading].m_arr_PathData[0] = num;
+                pData = &m_arrPathArray[loading].m_arr_PathData[1];
+                finished = false;
+            }
+            else
+            {
+                if (*pLine == ';')
+                    finished = true;
+            }
+        }
+        else
+        {
+            num--;
+
+            pToken = strtok(pLine, ", \t");
+            while (pToken)
+            {
+                *pData = atof(pToken);
+                pData++;
+                pToken = strtok(NULL, ", \t");
+            }
+        }
+    }
+}
+
 void FindSplinePathPositionVector(CVector *pResult, float *pPath, float Timer, UInt32 &ArrayMarker)
 {
     float TimerFraction = 0.0f;
@@ -192,90 +260,6 @@ void FindSplinePathPositionFloat(float *pResult, float *pPath, float Timer, UInt
     }
 }
 
-// defined ahead of LoadPathSplines, which calls it, as the original's addresses have it (5b24a0, 5b24d0; Android defines
-// it last): built without the precompiled header (build.py's NO_PCH_UNITS), LoadPathSplines otherwise
-// waits for it and comes out after Process_FlyBy
-void CCamera::DeleteCutSceneCamDataMemory()
-{
-    int SplineType;
-    for (SplineType = 0; SplineType < NUM_CAM_PATH_SPLINES; SplineType++)
-    {
-        if (m_arrPathArray[SplineType].m_arr_PathData)
-        {
-            delete[] m_arrPathArray[SplineType].m_arr_PathData;
-            m_arrPathArray[SplineType].m_arr_PathData = NULL;
-        }
-    }
-}
-
-void CCamera::LoadPathSplines(s_native fid)
-{
-    // libGTASA's DWARF declares these, unused (constant values or no location, lines 31-41), as Android's text has them
-    bool isLoading = true;
-    int32 filePosn = 0;
-    int32 fileSize = 0;
-    int32 PathPosn = 0;
-    char FloatHolder[15] = {0};
-    char ExponentialHolder[15] = {0};
-    float ExponentialAsFloat = 0.0f;
-    int ExponentialPosition = 0;
-    int FloatPosition = 0;
-    int SplineType = 0;
-
-    DeleteCutSceneCamDataMemory();
-
-    int32 loading = -1;
-    bool finished = true;
-    int32 num = 0;
-    int32 numTokens; // unused (DWARF line 49, no location)
-    float *pData;
-    char *pLine;
-    char *pToken;
-
-    while ((pLine = CFileLoader::LoadLine(fid)) != NULL)
-    {
-        if (*pLine == '#' || *pLine == '\0')
-            continue;
-
-        if (num == 0)
-        {
-            if (finished)
-            {
-                loading++;
-                if (loading > SPLINE_FRONT)
-                    break;
-
-                sscanf(pLine, "%d", &num);
-                if (loading == SPLINE_FOV || loading == SPLINE_UP)
-                    m_arrPathArray[loading].m_arr_PathData = new float[num * NO_OF_ELEMENTS_IN_FLOAT_PATH + 1];
-                else
-                    m_arrPathArray[loading].m_arr_PathData = new float[num * NO_OF_ELEMENTS_IN_VECTOR_PATH + 1];
-
-                m_arrPathArray[loading].m_arr_PathData[0] = num;
-                pData = &m_arrPathArray[loading].m_arr_PathData[1];
-                finished = false;
-            }
-            else
-            {
-                if (*pLine == ';')
-                    finished = true;
-            }
-        }
-        else
-        {
-            num--;
-
-            pToken = strtok(pLine, ", \t");
-            while (pToken)
-            {
-                *pData = atof(pToken);
-                pData++;
-                pToken = strtok(NULL, ", \t");
-            }
-        }
-    }
-}
-
 void CCam::Process_FlyBy(const CVector &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired)
 {
     CVector TempRight, TempUp;
@@ -412,6 +396,22 @@ void CCam::Process_FlyBy(const CVector &ThisCamsTarget, float TargetOrientation,
         }
 
         FOV = PsuedoFOV;
+    }
+}
+
+// defined ahead of LoadPathSplines, which calls it, as the original's addresses have it (5b24a0, 5b24d0; Android defines
+// it last): built without the precompiled header (build.py's NO_PCH_UNITS), LoadPathSplines otherwise
+// waits for it and comes out after Process_FlyBy
+void CCamera::DeleteCutSceneCamDataMemory()
+{
+    int SplineType;
+    for (SplineType = 0; SplineType < NUM_CAM_PATH_SPLINES; SplineType++)
+    {
+        if (m_arrPathArray[SplineType].m_arr_PathData)
+        {
+            delete[] m_arrPathArray[SplineType].m_arr_PathData;
+            m_arrPathArray[SplineType].m_arr_PathData = NULL;
+        }
     }
 }
 

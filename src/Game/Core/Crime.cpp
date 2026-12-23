@@ -14,21 +14,6 @@
 // The numbers left bare in this file (PC #4452), Android's literals too: the immediate detection ranges (60, 30 and 14
 // m by crime), and a good citizen's 5000 ms message and 50 points
 
-float CCrime::FindImmediateDetectionRange(eCrimeType CrimeType)
-{
-    switch (CrimeType)
-    {
-    case CRIME_DESTROY_HELI:
-    case CRIME_DESTROY_PLANE:
-    case CRIME_CAUSE_EXPLOSION:
-        return 60.0f;
-    case CRIME_DESTROY_VEHICLE:
-        return 30.0f;
-    default:
-        return 14.0f;
-    }
-}
-
 void CCrime::ReportCrime(eCrimeType CrimeType, CEntity *pVictim, CPed *pCommitedby)
 {
     bool bPoliceDontCare = false;
@@ -76,4 +61,19 @@ void CCrime::ReportCrime(eCrimeType CrimeType, CEntity *pVictim, CPed *pCommited
         FindPlayerPed()->SetWantedLevelNoDrop(1);
     if (CrimeType == CRIME_SHOOT_COP || CrimeType == CRIME_STAB_COP)
         FindPlayerPed()->SetWantedLevelNoDrop(2);
+}
+
+float CCrime::FindImmediateDetectionRange(eCrimeType CrimeType)
+{
+    switch (CrimeType)
+    {
+    case CRIME_DESTROY_HELI:
+    case CRIME_DESTROY_PLANE:
+    case CRIME_CAUSE_EXPLOSION:
+        return 60.0f;
+    case CRIME_DESTROY_VEHICLE:
+        return 30.0f;
+    default:
+        return 14.0f;
+    }
 }

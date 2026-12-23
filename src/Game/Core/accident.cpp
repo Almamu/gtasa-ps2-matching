@@ -5,6 +5,14 @@
 #include "../Vehicles/handlingMgr.h"
 #include <float.h>
 
+CAccidentManager *GetAccidentManager()
+{
+    static CAccidentManager *spAccidentManager = NULL;
+    if (!spAccidentManager)
+        spAccidentManager = new CAccidentManager;
+    return spAccidentManager;
+}
+
 // An accident is free for a medic while its injured ped is still there, nobody is dealing with it, it hasn't been
 // healed and the ped isn't in water
 bool CAccident::IsFree() const
@@ -66,14 +74,6 @@ int CAccidentManager::ComputeNoOfFreeAccidents() const
             iNoOfFreeAccidents++;
     }
     return iNoOfFreeAccidents;
-}
-
-CAccidentManager *GetAccidentManager()
-{
-    static CAccidentManager *spAccidentManager = NULL;
-    if (!spAccidentManager)
-        spAccidentManager = new CAccidentManager;
-    return spAccidentManager;
 }
 
 CAccident *CAccidentManager::GetNearestFreeAccident(const CVector &vPos, bool bCorpseMustHaveHead)

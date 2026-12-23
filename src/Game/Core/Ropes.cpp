@@ -48,271 +48,13 @@ void CRopes::Init()
     PlayerControlsCrane = CONTROL_NONE;
 }
 
-void CRopes::SetSpeedOfTopNode(u_native ID, CVector Speed)
-{
-    Int32 C;
-
-    for (C = 0; C < MAX_ROPES; C++)
-    {
-        if (aRopes[C].RopeType != ROPETYPE_NONE && aRopes[C].ID == ID)
-        {
-            aRopes[C].aSpeeds[0] = Speed;
-            return;
-        }
-    }
-}
-
-bool CRopes::FindCoorsAlongRope(u_native ID, float DistAlongRope, CVector *pResult, CVector *pResultSpeed)
-{
-    Int32 C, Node1, Node2;
-    float Node1Float, Inter;
-
-    for (C = 0; C < MAX_ROPES; C++)
-    {
-        if (aRopes[C].RopeType != ROPETYPE_NONE && aRopes[C].ID == ID)
-        {
-            DistAlongRope = MAX(0.0f, DistAlongRope);
-            DistAlongRope = MIN(0.999f, DistAlongRope);
-
-            Node1Float = DistAlongRope * 31.0f;
-            Node1 = Node1Float;
-            Node2 = Node1 + 1;
-            Inter = Node1Float - Node1;
-
-            *pResult = aRopes[C].aCoors[Node1] * (1.0f - Inter) + aRopes[C].aCoors[Node2] * Inter;
-            if (pResultSpeed)
-                *pResultSpeed = aRopes[C].aSpeeds[Node2];
-            return true;
-        }
-    }
-    return false;
-}
-
-bool CRopes::IsCarriedByRope(CPhysical *pPhysical)
-{
-    if (!pPhysical)
-        return false;
-
-    for (int C = 0; C < MAX_ROPES; C++)
-    {
-        if (aRopes[C].RopeType != ROPETYPE_NONE && aRopes[C].m_pWinchCarriedObject == pPhysical)
-            return true;
-    }
-    return false;
-}
-
-#pragma push
-#pragma auto_inline on
-bool CRope::DoControlsApply()
-{
-    if ((RopeType == ROPETYPE_CRANEDOCKS && CRopes::PlayerControlsCrane == CONTROL_DOCKCRANE) ||
-        (RopeType == ROPETYPE_CRANEBUILDINGSITE && CRopes::PlayerControlsCrane == CONTROL_BUILDINGSITECRANE) ||
-        (RopeType == ROPETYPE_CRANELASVEGAS && CRopes::PlayerControlsCrane == CONTROL_LASVEGASCRANE) ||
-        (RopeType == ROPETYPE_CRANEQUARRY && CRopes::PlayerControlsCrane == CONTROL_QUARRYCRANE) ||
-        RopeType == ROPETYPE_WINCHMAGNET || RopeType == ROPETYPE_RCHELI || RopeType == ROPETYPE_WINCHPEOPLEPICKUP)
-        return true;
-    return false;
-}
-#pragma pop
-
-Int32 CRopes::FindRope(u_native ID)
+void CRopes::Update()
 {
     Int32 C;
     for (C = 0; C < MAX_ROPES; C++)
     {
-        if (aRopes[C].RopeType != ROPETYPE_NONE && aRopes[C].ID == ID)
-            return C;
-    }
-    return -1;
-}
-
-void CRope::CreateHookObjectForRope()
-{
-    Int32 MI;
-
-    if (m_pWinchHookObject)
-        return;
-
-    switch (RopeType)
-    {
-    // the PS2's bodies (3ab6e8): the magnet three times over
-    case ROPETYPE_WINCHMAGNET:
-        MI = MI_CRANE_MAGNET;
-        break;
-    case ROPETYPE_WINCHPEOPLEPICKUP:
-        MI = MI_CRANE_HARNESS;
-        break;
-    case ROPETYPE_CRANEDOCKS:
-    case ROPETYPE_CRANEQUARRY:
-        MI = MI_CRANE_MAGNET;
-        break;
-    case ROPETYPE_CRANELASVEGAS:
-        MI = MI_CRANE_MAGNET;
-        break;
-    case ROPETYPE_CRANEBUILDINGSITE:
-        MI = MI_WRECKING_BALL;
-        break;
-    case ROPETYPE_RCHELI:
-        MI = MI_MINI_MAGNET;
-        break;
-    default:
-        return;
-    }
-
-    m_pWinchHookObject = new CObject(MI, true);
-    REGREF(m_pWinchHookObject, (CEntity **)&m_pWinchHookObject);
-    m_pWinchHookObject->SetPosition(aCoors[31]);
-    m_pWinchHookObject->ObjectCreatedBy = GAME_OBJECT;
-    m_pWinchHookObject->SetIsStatic(false);
-    m_pWinchHookObject->SetNeverGoStatic(true);
-    CWorld::Add(m_pWinchHookObject);
-    m_pWinchCarriedObject = NULL;
-    m_WinchDisabled = 0;
-}
-
-bool CRope::UpdateWeightInRope(CVector WeightCoors, float RelativeWeight, CVector *pNewWeightCoors)
-{
-    Int32 i;
-    CVector RopeBase = aCoors[FixedAtNode];
-    float RopeLength = (ROPE_NUM_POINTS - 1 - FixedAtNode) * m_SegmentLength;
-    CVector Diff = WeightCoors - RopeBase;
-    // TODO(#325): The rope distance calculations use CVector::Magnitude's PS2 inline assembly.
-    float Dist = Diff.Magnitude();
-
-    aCoors[31] = WeightCoors;
-
-    if (Dist < RopeLength)
-    {
-        for (Int32 NumFudgeLoops = 0; NumFudgeLoops < 6; NumFudgeLoops++)
-        {
-            for (Int32 Point = ROPE_NUM_POINTS - 1; Point > FixedAtNode + 1; Point--)
-            {
-                CVector OldCoors = aCoors[Point - 1];
-                if ((aCoors[Point] - aCoors[Point - 1]).Magnitude() > m_SegmentLength)
-                {
-                    aCoors[Point - 1] =
-                        aCoors[Point] + (aCoors[Point - 1] - aCoors[Point]) *
-                                            (m_SegmentLength / (aCoors[Point] - aCoors[Point - 1]).Magnitude());
-                    aSpeeds[Point - 1] = (aCoors[Point - 1] - OldCoors) / CTimer::GetTimeStep();
-                }
-                else
-                    Point = 0;
-            }
-            for (Int32 Point = FixedAtNode + 1; Point < ROPE_NUM_POINTS - 1; Point++)
-            {
-                CVector OldCoors = aCoors[Point];
-                if ((aCoors[Point] - aCoors[Point - 1]).Magnitude() > m_SegmentLength)
-                {
-                    aCoors[Point] =
-                        aCoors[Point - 1] + (aCoors[Point] - aCoors[Point - 1]) *
-                                                (m_SegmentLength / (aCoors[Point] - aCoors[Point - 1]).Magnitude());
-                }
-            }
-        }
-        for (Int32 Point = ROPE_NUM_POINTS - 1; Point > FixedAtNode + 1; Point--)
-        {
-            CVector OldCoors = aCoors[Point - 1];
-            if ((aCoors[Point] - aCoors[Point - 1]).Magnitude() > m_SegmentLength)
-            {
-                aCoors[Point - 1] =
-                    aCoors[Point] + (aCoors[Point - 1] - aCoors[Point]) *
-                                            (m_SegmentLength / (aCoors[Point] - aCoors[Point - 1]).Magnitude());
-            }
-            else
-                return false;
-        }
-        return false;
-    }
-
-    *pNewWeightCoors = RopeBase + Diff * (RopeLength / Dist);
-    for (i = FixedAtNode + 1; i < ROPE_NUM_POINTS; i++)
-    {
-        Diff.Normalise();
-        Diff *= m_SegmentLength;
-        aCoors[i] = RopeBase + Diff * (i - FixedAtNode);
-    }
-    return true;
-}
-
-#pragma push
-#pragma auto_inline on
-float CRopes::FindPickUpHeight(CEntity *pCarried)
-{
-    return (CModelInfo::GetColModel(pCarried->GetModelIndex()).GetBoundBoxMax().z);
-}
-#pragma pop
-
-void CRope::Remove()
-{
-    RopeType = ROPETYPE_NONE;
-    if (m_pWinchCarriedObject)
-        ReleasePickedUpObject();
-    if (m_pWinchHookObject)
-    {
-        CWorld::Remove(m_pWinchHookObject);
-        delete m_pWinchHookObject;
-        m_pWinchHookObject = NULL;
-    }
-}
-
-void CRope::ReleasePickedUpObject()
-{
-    if (m_pWinchCarriedObject)
-    {
-        m_pWinchCarriedObject->SetNeverGoStatic(false);
-        m_pWinchCarriedObject->m_nPhysicalFlags.bCarriedByRope = false;
-        m_pWinchCarriedObject = NULL;
-    }
-    m_pWinchHookObject->SetUsesCollision(true);
-    m_WinchDisabled = 60;
-}
-
-void CRope::Render()
-{
-    Int32 C;
-
-    if (TheCamera.IsSphereVisible(aCoors[ROPE_NUM_POINTS / 2], 20.0f))
-    {
-        float Dist = (TheCamera.GetPosition() - aCoors[0]).Magnitude2D();
-        if (Dist < 120.0f)
-        {
-            DefinedState();
-            // Android's DWARF has this Alpha with the value 120, declared after DefinedState, while every vertex gets
-            // alpha 128 (0x80000000), so the colours are the constant 128 and Alpha is unused. With a variable colour
-            // (Android's text, Alpha = 128) cl unrolls the loop eight times, which the original doesn't
-            UInt32 Alpha = 120;
-            // the PS2 fades it past 70 (3aebf8), though the vertices still get 128
-            if (Dist > 70.0f)
-                Alpha = (UInt32)(Alpha * (1.0f - (Dist - 70.0f) / 50.0f));
-            for (C = 0; C < ROPE_NUM_POINTS; C++)
-            {
-                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[C], 0, 0, 0, 128);
-                RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[C], aCoors[C].x, aCoors[C].y, aCoors[C].z);
-            }
-            RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
-            RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
-            RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
-            RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
-            RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERLINEAR);
-            RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void *)NULL);
-            if (RwIm3DTransform(TempVertexBuffer->m_3d, ROPE_NUM_POINTS, NULL, 0))
-            {
-                RwIm3DRenderIndexedPrimitive(rwPRIMTYPELINELIST, RopeIndices, 2 * (ROPE_NUM_POINTS - 1));
-                RwIm3DEnd();
-            }
-            if (RopeType == ROPETYPE_CRANEQUARRY)
-            {
-                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[0], 0, 0, 0, 128);
-                RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[0], aCoors[0].x, aCoors[0].y, aCoors[0].z);
-                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[1], 0, 0, 0, 128);
-                RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[1], 709.32f, 916.2f, 53.0f);
-                if (RwIm3DTransform(TempVertexBuffer->m_3d, 2, NULL, 0))
-                {
-                    RwIm3DRenderIndexedPrimitive(rwPRIMTYPELINELIST, RopeIndices, 2);
-                    RwIm3DEnd();
-                }
-            }
-        }
+        if (aRopes[C].RopeType != ROPETYPE_NONE)
+            aRopes[C].Update();
     }
 }
 
@@ -483,6 +225,176 @@ Int32 CRopes::RegisterRope(u_native ID, UInt32 ArgRopeType, CVector Coors, bool 
     }
     return false;
 }
+
+void CRope::CreateHookObjectForRope()
+{
+    Int32 MI;
+
+    if (m_pWinchHookObject)
+        return;
+
+    switch (RopeType)
+    {
+    // the PS2's bodies (3ab6e8): the magnet three times over
+    case ROPETYPE_WINCHMAGNET:
+        MI = MI_CRANE_MAGNET;
+        break;
+    case ROPETYPE_WINCHPEOPLEPICKUP:
+        MI = MI_CRANE_HARNESS;
+        break;
+    case ROPETYPE_CRANEDOCKS:
+    case ROPETYPE_CRANEQUARRY:
+        MI = MI_CRANE_MAGNET;
+        break;
+    case ROPETYPE_CRANELASVEGAS:
+        MI = MI_CRANE_MAGNET;
+        break;
+    case ROPETYPE_CRANEBUILDINGSITE:
+        MI = MI_WRECKING_BALL;
+        break;
+    case ROPETYPE_RCHELI:
+        MI = MI_MINI_MAGNET;
+        break;
+    default:
+        return;
+    }
+
+    m_pWinchHookObject = new CObject(MI, true);
+    REGREF(m_pWinchHookObject, (CEntity **)&m_pWinchHookObject);
+    m_pWinchHookObject->SetPosition(aCoors[31]);
+    m_pWinchHookObject->ObjectCreatedBy = GAME_OBJECT;
+    m_pWinchHookObject->SetIsStatic(false);
+    m_pWinchHookObject->SetNeverGoStatic(true);
+    CWorld::Add(m_pWinchHookObject);
+    m_pWinchCarriedObject = NULL;
+    m_WinchDisabled = 0;
+}
+
+bool CRope::UpdateWeightInRope(CVector WeightCoors, float RelativeWeight, CVector *pNewWeightCoors)
+{
+    Int32 i;
+    CVector RopeBase = aCoors[FixedAtNode];
+    float RopeLength = (ROPE_NUM_POINTS - 1 - FixedAtNode) * m_SegmentLength;
+    CVector Diff = WeightCoors - RopeBase;
+    // TODO(#325): The rope distance calculations use CVector::Magnitude's PS2 inline assembly.
+    float Dist = Diff.Magnitude();
+
+    aCoors[31] = WeightCoors;
+
+    if (Dist < RopeLength)
+    {
+        for (Int32 NumFudgeLoops = 0; NumFudgeLoops < 6; NumFudgeLoops++)
+        {
+            for (Int32 Point = ROPE_NUM_POINTS - 1; Point > FixedAtNode + 1; Point--)
+            {
+                CVector OldCoors = aCoors[Point - 1];
+                if ((aCoors[Point] - aCoors[Point - 1]).Magnitude() > m_SegmentLength)
+                {
+                    aCoors[Point - 1] =
+                        aCoors[Point] + (aCoors[Point - 1] - aCoors[Point]) *
+                                            (m_SegmentLength / (aCoors[Point] - aCoors[Point - 1]).Magnitude());
+                    aSpeeds[Point - 1] = (aCoors[Point - 1] - OldCoors) / CTimer::GetTimeStep();
+                }
+                else
+                    Point = 0;
+            }
+            for (Int32 Point = FixedAtNode + 1; Point < ROPE_NUM_POINTS - 1; Point++)
+            {
+                CVector OldCoors = aCoors[Point];
+                if ((aCoors[Point] - aCoors[Point - 1]).Magnitude() > m_SegmentLength)
+                {
+                    aCoors[Point] =
+                        aCoors[Point - 1] + (aCoors[Point] - aCoors[Point - 1]) *
+                                                (m_SegmentLength / (aCoors[Point] - aCoors[Point - 1]).Magnitude());
+                }
+            }
+        }
+        for (Int32 Point = ROPE_NUM_POINTS - 1; Point > FixedAtNode + 1; Point--)
+        {
+            CVector OldCoors = aCoors[Point - 1];
+            if ((aCoors[Point] - aCoors[Point - 1]).Magnitude() > m_SegmentLength)
+            {
+                aCoors[Point - 1] =
+                    aCoors[Point] + (aCoors[Point - 1] - aCoors[Point]) *
+                                            (m_SegmentLength / (aCoors[Point] - aCoors[Point - 1]).Magnitude());
+            }
+            else
+                return false;
+        }
+        return false;
+    }
+
+    *pNewWeightCoors = RopeBase + Diff * (RopeLength / Dist);
+    for (i = FixedAtNode + 1; i < ROPE_NUM_POINTS; i++)
+    {
+        Diff.Normalise();
+        Diff *= m_SegmentLength;
+        aCoors[i] = RopeBase + Diff * (i - FixedAtNode);
+    }
+    return true;
+}
+
+void CRopes::SetSpeedOfTopNode(u_native ID, CVector Speed)
+{
+    Int32 C;
+
+    for (C = 0; C < MAX_ROPES; C++)
+    {
+        if (aRopes[C].RopeType != ROPETYPE_NONE && aRopes[C].ID == ID)
+        {
+            aRopes[C].aSpeeds[0] = Speed;
+            return;
+        }
+    }
+}
+
+bool CRopes::FindCoorsAlongRope(u_native ID, float DistAlongRope, CVector *pResult, CVector *pResultSpeed)
+{
+    Int32 C, Node1, Node2;
+    float Node1Float, Inter;
+
+    for (C = 0; C < MAX_ROPES; C++)
+    {
+        if (aRopes[C].RopeType != ROPETYPE_NONE && aRopes[C].ID == ID)
+        {
+            DistAlongRope = MAX(0.0f, DistAlongRope);
+            DistAlongRope = MIN(0.999f, DistAlongRope);
+
+            Node1Float = DistAlongRope * 31.0f;
+            Node1 = Node1Float;
+            Node2 = Node1 + 1;
+            Inter = Node1Float - Node1;
+
+            *pResult = aRopes[C].aCoors[Node1] * (1.0f - Inter) + aRopes[C].aCoors[Node2] * Inter;
+            if (pResultSpeed)
+                *pResultSpeed = aRopes[C].aSpeeds[Node2];
+            return true;
+        }
+    }
+    return false;
+}
+
+#pragma push
+#pragma auto_inline on
+float CRopes::FindPickUpHeight(CEntity *pCarried)
+{
+    return (CModelInfo::GetColModel(pCarried->GetModelIndex()).GetBoundBoxMax().z);
+}
+#pragma pop
+
+#pragma push
+#pragma auto_inline on
+bool CRope::DoControlsApply()
+{
+    if ((RopeType == ROPETYPE_CRANEDOCKS && CRopes::PlayerControlsCrane == CONTROL_DOCKCRANE) ||
+        (RopeType == ROPETYPE_CRANEBUILDINGSITE && CRopes::PlayerControlsCrane == CONTROL_BUILDINGSITECRANE) ||
+        (RopeType == ROPETYPE_CRANELASVEGAS && CRopes::PlayerControlsCrane == CONTROL_LASVEGASCRANE) ||
+        (RopeType == ROPETYPE_CRANEQUARRY && CRopes::PlayerControlsCrane == CONTROL_QUARRYCRANE) ||
+        RopeType == ROPETYPE_WINCHMAGNET || RopeType == ROPETYPE_RCHELI || RopeType == ROPETYPE_WINCHPEOPLEPICKUP)
+        return true;
+    return false;
+}
+#pragma pop
 
 void CRope::Update()
 {
@@ -913,6 +825,104 @@ void CRope::Update()
     }
 }
 
+void CRope::Remove()
+{
+    RopeType = ROPETYPE_NONE;
+    if (m_pWinchCarriedObject)
+        ReleasePickedUpObject();
+    if (m_pWinchHookObject)
+    {
+        CWorld::Remove(m_pWinchHookObject);
+        delete m_pWinchHookObject;
+        m_pWinchHookObject = NULL;
+    }
+}
+
+void CRope::Render()
+{
+    Int32 C;
+
+    if (TheCamera.IsSphereVisible(aCoors[ROPE_NUM_POINTS / 2], 20.0f))
+    {
+        float Dist = (TheCamera.GetPosition() - aCoors[0]).Magnitude2D();
+        if (Dist < 120.0f)
+        {
+            DefinedState();
+            // Android's DWARF has this Alpha with the value 120, declared after DefinedState, while every vertex gets
+            // alpha 128 (0x80000000), so the colours are the constant 128 and Alpha is unused. With a variable colour
+            // (Android's text, Alpha = 128) cl unrolls the loop eight times, which the original doesn't
+            UInt32 Alpha = 120;
+            // the PS2 fades it past 70 (3aebf8), though the vertices still get 128
+            if (Dist > 70.0f)
+                Alpha = (UInt32)(Alpha * (1.0f - (Dist - 70.0f) / 50.0f));
+            for (C = 0; C < ROPE_NUM_POINTS; C++)
+            {
+                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[C], 0, 0, 0, 128);
+                RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[C], aCoors[C].x, aCoors[C].y, aCoors[C].z);
+            }
+            RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
+            RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
+            RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
+            RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
+            RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERLINEAR);
+            RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void *)NULL);
+            if (RwIm3DTransform(TempVertexBuffer->m_3d, ROPE_NUM_POINTS, NULL, 0))
+            {
+                RwIm3DRenderIndexedPrimitive(rwPRIMTYPELINELIST, RopeIndices, 2 * (ROPE_NUM_POINTS - 1));
+                RwIm3DEnd();
+            }
+            if (RopeType == ROPETYPE_CRANEQUARRY)
+            {
+                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[0], 0, 0, 0, 128);
+                RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[0], aCoors[0].x, aCoors[0].y, aCoors[0].z);
+                RwIm3DVertexSetRGBA(&TempVertexBuffer->m_3d[1], 0, 0, 0, 128);
+                RwIm3DVertexSetPos(&TempVertexBuffer->m_3d[1], 709.32f, 916.2f, 53.0f);
+                if (RwIm3DTransform(TempVertexBuffer->m_3d, 2, NULL, 0))
+                {
+                    RwIm3DRenderIndexedPrimitive(rwPRIMTYPELINELIST, RopeIndices, 2);
+                    RwIm3DEnd();
+                }
+            }
+        }
+    }
+}
+
+bool CRopes::IsCarriedByRope(CPhysical *pPhysical)
+{
+    if (!pPhysical)
+        return false;
+
+    for (int C = 0; C < MAX_ROPES; C++)
+    {
+        if (aRopes[C].RopeType != ROPETYPE_NONE && aRopes[C].m_pWinchCarriedObject == pPhysical)
+            return true;
+    }
+    return false;
+}
+
+Int32 CRopes::FindRope(u_native ID)
+{
+    Int32 C;
+    for (C = 0; C < MAX_ROPES; C++)
+    {
+        if (aRopes[C].RopeType != ROPETYPE_NONE && aRopes[C].ID == ID)
+            return C;
+    }
+    return -1;
+}
+
+void CRope::ReleasePickedUpObject()
+{
+    if (m_pWinchCarriedObject)
+    {
+        m_pWinchCarriedObject->SetNeverGoStatic(false);
+        m_pWinchCarriedObject->m_nPhysicalFlags.bCarriedByRope = false;
+        m_pWinchCarriedObject = NULL;
+    }
+    m_pWinchHookObject->SetUsesCollision(true);
+    m_WinchDisabled = 60;
+}
+
 int CRopes::CreateRopeForSwatPed(const CVector &Coors)
 {
     static UInt32 RopeNum = 0;
@@ -927,14 +937,4 @@ int CRopes::CreateRopeForSwatPed(const CVector &Coors)
         iRopeID = -1;
     }
     return iRopeID;
-}
-
-void CRopes::Update()
-{
-    Int32 C;
-    for (C = 0; C < MAX_ROPES; C++)
-    {
-        if (aRopes[C].RopeType != ROPETYPE_NONE)
-            aRopes[C].Update();
-    }
 }

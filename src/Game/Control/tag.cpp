@@ -52,8 +52,8 @@ void EmptyTagFunction() // real name unknown: an empty function nothing calls (w
 // no location: nothing sets it, so clang folded it to the NULL Android's SetupAtomic stores). Only SetupAtomic reads it
 // here too (was CTagManager::ms_pPipeline_a9ad78)
 static RxPipeline *gpTagMaterialPipe;
-uint32 CTagManager::ms_numTagged;
 uint32 CTagManager::ms_numTags;
+uint32 CTagManager::ms_numTagged;
 CTagManager::TagDesc CTagManager::ms_tagDesc[MAX_NUM_TAGS];
 
 void CTagManager::Init()
@@ -258,21 +258,6 @@ void CTagManager::SetupAtomic(RpAtomic *pAtomic)
     pMaterial->pipeline = gpTagMaterialPipe;
 
     SetAlpha(pAtomic, 0);
-}
-
-void CreateTagMaterialPipe()
-{
-    // (its initial values: 0x626280) The tag render callback is at 0x4C1DE0.
-    PS2DefaultMaterialPipelineDefinition materialDefinition = {
-        0x253F2, 0x5004,
-        {{&RxClPS2xyz, 0}, {&RxClPS2uv, 2}, {&RxClPS2rgba, 4}, {&RxClPS2normal, 5}, {NULL, 10}, {NULL, 10}, {NULL, 10},
-         {NULL, 10}, {NULL, 10}, {NULL, 10}},
-        {4, 4, 0x45, 0x17, 0x114},
-        gPDSGenericVU1Code,
-        {(void (*)())RpMeshPS2AllMeshInstanceTestCallBack, (void (*)())RpMeshPS2AllResEntryAllocCallBack, (void (*)())RpMeshPS2AllInstanceCallBack,
-         (void (*)())TagBridgeCallBack, NULL}
-    };
-    gpTagMaterialPipe = RpPDSSkyMatPipeCreate(&materialDefinition);
 }
 
 // RenderWare's PS2 all-in-one material pipeline data (RxPS2AllPipeData), as the bridge callbacks read it
@@ -571,4 +556,19 @@ RwBool TagBridgeCallBack(RxPS2AllPipeData *pData)
     RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
     SetSkyRenderState(3, (void *)savedTest);
     return TRUE;
+}
+
+void CreateTagMaterialPipe()
+{
+    // (its initial values: 0x626280) The tag render callback is at 0x4C1DE0.
+    PS2DefaultMaterialPipelineDefinition materialDefinition = {
+        0x253F2, 0x5004,
+        {{&RxClPS2xyz, 0}, {&RxClPS2uv, 2}, {&RxClPS2rgba, 4}, {&RxClPS2normal, 5}, {NULL, 10}, {NULL, 10}, {NULL, 10},
+         {NULL, 10}, {NULL, 10}, {NULL, 10}},
+        {4, 4, 0x45, 0x17, 0x114},
+        gPDSGenericVU1Code,
+        {(void (*)())RpMeshPS2AllMeshInstanceTestCallBack, (void (*)())RpMeshPS2AllResEntryAllocCallBack, (void (*)())RpMeshPS2AllInstanceCallBack,
+         (void (*)())TagBridgeCallBack, NULL}
+    };
+    gpTagMaterialPipe = RpPDSSkyMatPipeCreate(&materialDefinition);
 }

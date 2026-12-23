@@ -20,6 +20,11 @@ RwBool psInitialize()
     return TRUE;
 }
 
+// Platform termination is a no-op on PS2 (0x0039B3B0).
+void psTerminate()
+{
+}
+
 // RenderWare's memory functions: the game's memory manager's (name unknown)
 static RwMemoryFunctions memoryFunctions = {
     CMemoryMgr::Malloc, CMemoryMgr::Free, CMemoryMgr::Realloc, CMemoryMgr::Calloc

@@ -54,6 +54,95 @@ CPad Pads[MAX_PADS];
 // configurations, 0 to 3 (no names known: Android has the literals); the sticks' 50 and 100 are dead zones taken off
 // the stick (by half again for the mouse camera), and the DirectInput mouse's buttons are rgbButtons' subscripts.
 
+
+// (the PC's CMousePointerStateHelper::GetMouseSetUp and CPad::UpdateMouse, on DirectInput, are gone: the PS2 has no
+// mouse)
+
+
+// libpad's (the SDK's libpad.h): the PS2's motors are driven directly, from the actuator bytes below
+extern "C" int scePadSetActDirect(int port, int slot, const unsigned char *data);
+// the actuator bytes CPad::Update and StopShaking hand scePadSetActDirect (0x66B9C0: small motor, large motor; the
+// six libpad reads). Real name unknown
+static UInt8 PadActDirect[6];
+
+
+// libpad's (the SDK's libpad.h), as the PS2's set-up and read use them
+extern "C" int scePadGetState(int port, int slot);
+extern "C" int scePadInfoMode(int port, int slot, int term, int offs);
+extern "C" int scePadSetMainMode(int port, int slot, int offs, int lock);
+extern "C" int scePadGetReqState(int port, int slot);
+extern "C" int scePadInfoPressMode(int port, int slot);
+extern "C" int scePadEnterPressMode(int port, int slot);
+extern "C" int scePadInfoAct(int port, int slot, int actno, int term);
+extern "C" int scePadSetActAlign(int port, int slot, const unsigned char *data);
+extern "C" int scePadRead(int port, int slot, unsigned char *rdata);
+#define scePadStateDiscon 0
+#define scePadStateFindCTP1 2
+#define scePadStateExecCmd 5
+#define scePadStateStable 6
+#define scePadStateError 7
+#define scePadReqStateComplete 0
+#define scePadReqStateFailed 1
+#define InfoModeCurID 1
+#define InfoModeCurExID 2
+#define InfoModeIdTable 4
+
+// the pad types InfoModeCurID gives and scePadRead's second byte's high nibble: digital and DualShock (2)
+#define PAD_TYPE_DIGITAL 4  // real name unknown
+#define PAD_TYPE_DUALSHOCK 7  // real name unknown
+// the second byte's low nibble in pressure-sensitive mode: 9 more bytes, a button's pressure each
+#define PAD_DATA_PRESSURE 9  // real name unknown
+
+// scePadRead's buttons (the low byte first, active low): the SDK's SCE_PAD* bits of libpad.h
+#define PAD_L2 0x0001
+#define PAD_R2 0x0002
+#define PAD_L1 0x0004
+#define PAD_R1 0x0008
+#define PAD_TRIANGLE 0x0010
+#define PAD_CIRCLE 0x0020
+#define PAD_CROSS 0x0040
+#define PAD_SQUARE 0x0080
+#define PAD_SELECT 0x0100
+#define PAD_L3 0x0200
+#define PAD_R3 0x0400
+#define PAD_START 0x0800
+#define PAD_UP 0x1000
+#define PAD_RIGHT 0x2000
+#define PAD_DOWN 0x4000
+#define PAD_LEFT 0x8000
+
+// the actuator alignment the set-up gives scePadSetActAlign (0x66B9C8: the small motor on byte 0, the large on 1).
+// Real name unknown
+static UInt8 PadActAlign[6];
+
+
+// libpad's (the SDK's libpad.h)
+extern "C" int scePadInit(int mode);
+extern "C" int scePadPortOpen(int port, int slot, void *addr);
+
+// Name invented (0x700A40): each port's libpad DMA buffer (scePadDmaBufferMax quadwords), 64-byte aligned. Not static:
+// the asm defines it for now (see eecdstream_osw.cpp's)
+UInt8 PadDmaBuffers[MAX_PADS][256] __attribute__((aligned(64)));
+
+// The PS2's (0x2474D0) starts libpad and opens both ports first
+void CPad::Initialise()
+{
+    scePadInit(0);
+    scePadPortOpen(0, 0, PadDmaBuffers[0]);
+    scePadPortOpen(1, 0, PadDmaBuffers[1]);
+
+    for (Int32 C = 0; C < MAX_PADS; C++)
+    {
+        Pads[C].Clear(true, true);
+        Pads[C].Mode = 0;
+        bPadNotConnected[C] = false;
+        bPadLost[C] = false;
+    }
+
+    SetMapPadOneToPadTwo(false);
+    SetDebugCamPC(false);
+}
+
 bool8 CControllerState::CheckForInput()
 {
     if (RightStickX || RightStickY || LeftStickX || LeftStickY || DPadUp || DPadDown || DPadLeft || DPadRight ||
@@ -61,6 +150,211 @@ bool8 CControllerState::CheckForInput()
            LeftShoulder2 || RightShoulder1 || RightShoulder2 || ShockButtonL || ShockButtonR)
         return true;
     return false;
+}
+
+// Android's is empty: PC's types into pString from the keyboard, and gives NULL once Enter, up or down is pressed
+char *CPad::EditString(char *pString, Int32 MaxStringLength)
+{
+    Int32 Length = (Int32)strlen(pString);
+    // the letters and digits (26 and 10 from 'A', 'a' and '0')
+    for (Int32 C = 0; C < 26; C++)
+    {
+        if (NewKeyState.kAscii['A' + C] && !OldKeyState.kAscii['A' + C] && Length < MaxStringLength - 1)
+        {
+            pString[Length] = 'A' + C;
+            pString[++Length] = '\0';
+        }
+        if (NewKeyState.kAscii['a' + C] && !OldKeyState.kAscii['a' + C] && Length < MaxStringLength - 1)
+        {
+            pString[Length] = 'a' + C;
+            pString[++Length] = '\0';
+        }
+    }
+    for (Int32 C = 0; C < 10; C++)
+    {
+        if (NewKeyState.kAscii['0' + C] && !OldKeyState.kAscii['0' + C] && Length < MaxStringLength - 1)
+        {
+            pString[Length] = '0' + C;
+            pString[++Length] = '\0';
+        }
+    }
+    if (NewKeyState.kAscii[' '] && !OldKeyState.kAscii[' '] && Length < MaxStringLength - 1)
+    {
+        pString[Length] = ' ';
+        pString[++Length] = '\0';
+    }
+    if ((NewKeyState.kDEL && !OldKeyState.kDEL) || (NewKeyState.kBACKSP && !OldKeyState.kBACKSP))
+    {
+        if (Length > 0)
+            pString[Length - 1] = '\0';
+    }
+    if ((NewKeyState.kENTER && !OldKeyState.kENTER) || (NewKeyState.kUP && !OldKeyState.kUP) ||
+        (NewKeyState.kDOWN && !OldKeyState.kDOWN))
+        return NULL;
+    return pString;
+}
+
+RwInt32 *CPad::EditCodesForControls(RwInt32 *pRwKeyCode, Int32 MaxCodeLength)
+{
+    Int32 Key;
+    *pRwKeyCode = rsNULL;
+
+    for (Key = 0; Key < 255; Key++)
+    {
+        // RV: libGTASA inlines GetKeyJustDown here (inlined call at line 4469; Android's
+        // `GetPad(0)->GetKeyJustDown(Key)`), but GetKeyJustDown(char) truncates the int counter (cl gives a movzx per
+        // key), where PC indexes the key states with the int itself (Android's form: 0x5ee bytes against 0x5d0)
+        if (NewKeyState.kAscii[Key] && !OldKeyState.kAscii[Key])
+            *pRwKeyCode = Key;
+    }
+
+    int FunctionKeyCheck;
+    for (FunctionKeyCheck = 0; FunctionKeyCheck < PAD_NUM_FUNCTION_KEYS; FunctionKeyCheck++)
+    {
+        // the test written out as the ascii keys' is above, where Android's calls GetPad(0)->GetFunctionKeyJustDown:
+        // the original has no copy of that inline (PC #3901)
+        if (NewKeyState.kFunc[FunctionKeyCheck] && !OldKeyState.kFunc[FunctionKeyCheck])
+            *pRwKeyCode = rsF1 + FunctionKeyCheck;
+    }
+
+    if (NewKeyState.kESC && !OldKeyState.kESC)
+        *pRwKeyCode = rsESC;
+    if (NewKeyState.kINS && !OldKeyState.kINS)
+        *pRwKeyCode = rsINS;
+    if (NewKeyState.kDEL && !OldKeyState.kDEL)
+        *pRwKeyCode = rsDEL;
+    if (NewKeyState.kHOME && !OldKeyState.kHOME)
+        *pRwKeyCode = rsHOME;
+    if (NewKeyState.kEND && !OldKeyState.kEND)
+        *pRwKeyCode = rsEND;
+    if (NewKeyState.kPGUP && !OldKeyState.kPGUP)
+        *pRwKeyCode = rsPGUP;
+    if (NewKeyState.kPGDN && !OldKeyState.kPGDN)
+        *pRwKeyCode = rsPGDN;
+    if (NewKeyState.kUP && !OldKeyState.kUP)
+        *pRwKeyCode = rsUP;
+    if (NewKeyState.kDOWN && !OldKeyState.kDOWN)
+        *pRwKeyCode = rsDOWN;
+    if (NewKeyState.kLEFT && !OldKeyState.kLEFT)
+        *pRwKeyCode = rsLEFT;
+    if (NewKeyState.kRIGHT && !OldKeyState.kRIGHT)
+        *pRwKeyCode = rsRIGHT;
+    if (NewKeyState.kSCROLL_LOCK && !OldKeyState.kSCROLL_LOCK)
+        *pRwKeyCode = rsSCROLL_LOCK;
+    if (NewKeyState.kPAUSE_BREAK && !OldKeyState.kPAUSE_BREAK)
+        *pRwKeyCode = rsPAUSE_BREAK;
+    if (NewKeyState.kNUMPAD_NUMLOCK && !OldKeyState.kNUMPAD_NUMLOCK)
+        *pRwKeyCode = rsNUMLOCK;
+    if (NewKeyState.kNUMPAD_DIVIDE && !OldKeyState.kNUMPAD_DIVIDE)
+        *pRwKeyCode = rsNUMPAD_FRW_SLASH;
+    if (NewKeyState.kNUMPAD_TIMES && !OldKeyState.kNUMPAD_TIMES)
+        *pRwKeyCode = rsNUMPAD_STAR;
+    if (NewKeyState.kNUMPAD_MINUS && !OldKeyState.kNUMPAD_MINUS)
+        *pRwKeyCode = rsNUMPAD_MINUS;
+    if (NewKeyState.kNUMPAD_PLUS && !OldKeyState.kNUMPAD_PLUS)
+        *pRwKeyCode = rsNUMPAD_PLUS_SIGN;
+    if (NewKeyState.kNUMPAD_ENTER && !OldKeyState.kNUMPAD_ENTER)
+        *pRwKeyCode = rsNUMPAD_ENTER;
+    if (NewKeyState.kNUMPAD_DOT && !OldKeyState.kNUMPAD_DOT)
+        *pRwKeyCode = rsNUMPAD_DOT;
+    if (NewKeyState.kNUMPAD_ONE && !OldKeyState.kNUMPAD_ONE)
+        *pRwKeyCode = rsNUMPAD_ONE;
+    if (NewKeyState.kNUMPAD_TWO && !OldKeyState.kNUMPAD_TWO)
+        *pRwKeyCode = rsNUMPAD_TWO;
+    if (NewKeyState.kNUMPAD_THREE && !OldKeyState.kNUMPAD_THREE)
+        *pRwKeyCode = rsNUMPAD_THREE;
+    if (NewKeyState.kNUMPAD_FOUR && !OldKeyState.kNUMPAD_FOUR)
+        *pRwKeyCode = rsNUMPAD_FOUR;
+    if (NewKeyState.kNUMPAD_FIVE && !OldKeyState.kNUMPAD_FIVE)
+        *pRwKeyCode = rsNUMPAD_FIVE;
+    if (NewKeyState.kNUMPAD_SIX && !OldKeyState.kNUMPAD_SIX)
+        *pRwKeyCode = rsNUMPAD_SIX;
+    if (NewKeyState.kNUMPAD_SEVEN && !OldKeyState.kNUMPAD_SEVEN)
+        *pRwKeyCode = rsNUMPAD_SEVEN;
+    if (NewKeyState.kNUMPAD_EIGHT && !OldKeyState.kNUMPAD_EIGHT)
+        *pRwKeyCode = rsNUMPAD_EIGHT;
+    if (NewKeyState.kNUMPAD_NINE && !OldKeyState.kNUMPAD_NINE)
+        *pRwKeyCode = rsNUMPAD_NINE;
+    if (NewKeyState.kNUMPAD_ZERO && !OldKeyState.kNUMPAD_ZERO)
+        *pRwKeyCode = rsNUMPAD_ZERO;
+    if (NewKeyState.kBACKSP && !OldKeyState.kBACKSP)
+        *pRwKeyCode = rsBACKSP;
+    if (NewKeyState.kTAB && !OldKeyState.kTAB)
+        *pRwKeyCode = rsTAB;
+    if (NewKeyState.kCAPSLK && !OldKeyState.kCAPSLK)
+        *pRwKeyCode = rsCAPSLK;
+    if (NewKeyState.kENTER && !OldKeyState.kENTER)
+        *pRwKeyCode = rsENTER;
+    if (NewKeyState.kLSHIFT && !OldKeyState.kLSHIFT)
+        *pRwKeyCode = rsLSHIFT;
+    if (NewKeyState.k98_SHIFT && !OldKeyState.k98_SHIFT)
+        *pRwKeyCode = rsSHIFT;
+    if (NewKeyState.kRSHIFT && !OldKeyState.kRSHIFT)
+        *pRwKeyCode = rsRSHIFT;
+    if (NewKeyState.kLCTRL && !OldKeyState.kLCTRL)
+        *pRwKeyCode = rsLCTRL;
+    if (NewKeyState.kRCTRL && !OldKeyState.kRCTRL)
+        *pRwKeyCode = rsRCTRL;
+    if (NewKeyState.kLALT && !OldKeyState.kLALT)
+        *pRwKeyCode = rsLALT;
+    if (NewKeyState.kRALT && !OldKeyState.kRALT)
+        *pRwKeyCode = rsRALT;
+    if (NewKeyState.kLEFT_WINDOW_KEY && !OldKeyState.kLEFT_WINDOW_KEY)
+        *pRwKeyCode = rsLEFT_WINDOW_KEY;
+    if (NewKeyState.kRIGHT_WINDOW_KEY && !OldKeyState.kRIGHT_WINDOW_KEY)
+        *pRwKeyCode = rsRIGHT_WINDOW_KEY;
+    if (NewKeyState.kWINDOW_RIGHT_CLICK_KEY && !OldKeyState.kWINDOW_RIGHT_CLICK_KEY)
+        *pRwKeyCode = rsRIGHT_CLICK_MENU;
+
+    return pRwKeyCode;
+}
+
+bool ReturnTrue() // real name unknown: named from what it does; nothing calls it (was sub_541A60)
+{
+    return true;
+}
+
+void CPad::Clear(bool bOkToClearTheDisableFlag, bool bReinit)
+{
+    // the PS2's clears its two controller states only (2476a0)
+    NewState.Clear();
+    OldState.Clear();
+
+    if (bReinit)
+        Phase = PAD_PHASE_START;
+
+    ShakeFreq = 0;
+    ShakeDur = 0;
+
+    for (Int32 C = 0; C < PAD_DRUNK_BUFFER_SIZE; C++)
+        SteeringLeftRightBuffer[C] = 0;
+    DrunkDrivingBufferUsed = 0;
+
+    // the PS2's test keeps only DisablePlayerControls, and clears the rest after it (24778c)
+    if (bOkToClearTheDisableFlag)
+        DisablePlayerControls = 0;
+
+    JustOutOfFrontEnd = 0;
+    bApplyBrakes = false;
+    bDisablePlayerEnterCar = false;
+    bDisablePlayerDuck = false;
+    bDisablePlayerFireWeapon = false;
+    bDisablePlayerFireWeaponWithL1 = false;
+    bDisablePlayerCycleWeapon = false;
+    bDisablePlayerJump = false;
+    bDisablePlayerDisplayVitalStats = false;
+
+    for (Int32 C = 0; C < PAD_HORN_HISTORY_SIZE; C++)
+        bHornHistory[C] = 0;
+    iCurrHornHistory = 0;
+
+    // the PS2's calls SetInputOccured here (2477a0) and clears LastTimeTouched after it
+    SetInputOccured();
+    AverageWeapon = 0;
+    AverageEntries = 0;
+    LastTimeTouched = 0;
+    NoShakeBeforeThis = 0;
+    NoShakeFreq = 0;
 }
 
 void CKeyboardState::Clear()
@@ -166,9 +460,6 @@ bool8 CMouseControllerState::CheckForInput()
     return m_bLeftButton || m_bRightButton || m_bMiddleButton || m_bWheelMovedUp || m_bWheelMovedDown ||
            m_bMsFirstXButton || m_bMsSecondXButton || m_AmountMoved.x != 0.0f || m_AmountMoved.y != 0.0f;
 }
-
-// (the PC's CMousePointerStateHelper::GetMouseSetUp and CPad::UpdateMouse, on DirectInput, are gone: the PS2 has no
-// mouse)
 
 CControllerState CPad::ReconcileTwoControllersInput(const CControllerState &From1rstController,
                                                     const CControllerState &From2ndController)
@@ -317,68 +608,6 @@ void CPad::StartShake_Distance(Int16 Duration, UInt8 Frequency, float X, float Y
     }
 }
 
-// PC only, so there's no Android text or DWARF for it. The shake's range as a named constant (one symbol more, as
-// 1 to 7 unused locals gave) keeps the squared distance's x term loading its factors in the original's order (fmb,
-// 2026-11-24; was FAKEMATCH PC #2518's unused valued local)
-void CPad::StartShake_Train(float X, float Y)
-{
-    if (!FrontEndMenuManager.m_PrefsUseVibration)
-        return;
-    if (CCutsceneMgr::IsCutsceneRunning())
-        return;
-    if (FindPlayerVehicle() && FindPlayerVehicle()->GetBaseVehicleType() == VEHICLE_TYPE_TRAIN)
-        return;
-
-    float fDistSqr = (TheCamera.GetPosition().x - X) * (TheCamera.GetPosition().x - X) +
-                     (TheCamera.GetPosition().y - Y) * (TheCamera.GetPosition().y - Y);
-
-    const float fShakeRange = PAD_SHAKE_MAX_DIST;
-    if (fDistSqr < fShakeRange * fShakeRange && ShakeDur < PAD_TRAIN_SHAKE_DURATION)
-    {
-        ShakeDur = PAD_TRAIN_SHAKE_DURATION;
-        ShakeFreq = (UInt8)(fShakeRange - CMaths::Sqrt(fDistSqr) + PAD_TRAIN_SHAKE_MIN_FREQ);
-    }
-}
-
-// Was FAKEMATCH PC #2913; accepted as class ST under the naming rule and ruling 1, maintainer 2026-11-20 on PC #3296.
-// fm2 named both from libGTASA's Pad.o (53fb40 = CPad::ProcessPCSpecificStuff, 541a60 = static
-// CPad::UpdatePadsTillStable). Pad.h declares ProcessPCSpecificStuff since PC #3795 (a payment); taking the names as
-// CPad members still needs UpdatePadsTillStable's static declaration there (+1 in every unit: crX's cwpredict on main
-// 7d6acca58 has Camera.cpp's 51a740 differ, room -11..+0, and no backed Camera payment fits, blk2) and their
-// config/matched rows renamed, as the decorated names change.
-// nullsub_330 and ReturnTrue are written as free functions with placeholder and invented names: nothing in
-// the exe refers to any of them, so their class, names and parameters are unknown, and only their addresses put them
-// here.
-void nullsub_330()
-{
-}
-
-// Ahead of StopShaking and GetPad, as the PS2 has it (0x248ED0): it calls both
-void CPad::StopPadsShaking()
-{
-    GetPad(0)->StopShaking(0);
-    GetPad(1)->StopShaking(1);
-}
-
-// libpad's (the SDK's libpad.h): the PS2's motors are driven directly, from the actuator bytes below
-extern "C" int scePadSetActDirect(int port, int slot, const unsigned char *data);
-// the actuator bytes CPad::Update and StopShaking hand scePadSetActDirect (0x66B9C0: small motor, large motor; the
-// six libpad reads). Real name unknown
-static UInt8 PadActDirect[6];
-
-// The PS2's stops the shake and, once the pad is set up, both motors (0x248F10)
-void CPad::StopShaking(Int16 PadNum)
-{
-    ShakeDur = 0;
-    ShakeFreq = 0;
-    if (Phase == PAD_PHASE_END)
-    {
-        PadActDirect[0] = 0;
-        PadActDirect[1] = 0;
-        scePadSetActDirect(PadNum, 0, PadActDirect);
-    }
-}
-
 // PC-only accessors with no name or use in any source (was FAKEMATCH PC #2977; unimprovable, maintainer 2026-11-19)
 // IsPhaseEnded and GetAverageWeapon are CPad's (they read its Phase and AverageWeapon / AverageEntries), but
 // nothing in the exe calls them and libGTASA has neither, so their names are invented. The first sits between
@@ -396,55 +625,6 @@ void CPad::UpdatePads()
     GetPad(0)->Update(0);
     GetPad(1)->Update(1);
 }
-
-// libpad's (the SDK's libpad.h), as the PS2's set-up and read use them
-extern "C" int scePadGetState(int port, int slot);
-extern "C" int scePadInfoMode(int port, int slot, int term, int offs);
-extern "C" int scePadSetMainMode(int port, int slot, int offs, int lock);
-extern "C" int scePadGetReqState(int port, int slot);
-extern "C" int scePadInfoPressMode(int port, int slot);
-extern "C" int scePadEnterPressMode(int port, int slot);
-extern "C" int scePadInfoAct(int port, int slot, int actno, int term);
-extern "C" int scePadSetActAlign(int port, int slot, const unsigned char *data);
-extern "C" int scePadRead(int port, int slot, unsigned char *rdata);
-#define scePadStateDiscon 0
-#define scePadStateFindCTP1 2
-#define scePadStateExecCmd 5
-#define scePadStateStable 6
-#define scePadStateError 7
-#define scePadReqStateComplete 0
-#define scePadReqStateFailed 1
-#define InfoModeCurID 1
-#define InfoModeCurExID 2
-#define InfoModeIdTable 4
-
-// the pad types InfoModeCurID gives and scePadRead's second byte's high nibble: digital and DualShock (2)
-#define PAD_TYPE_DIGITAL 4  // real name unknown
-#define PAD_TYPE_DUALSHOCK 7  // real name unknown
-// the second byte's low nibble in pressure-sensitive mode: 9 more bytes, a button's pressure each
-#define PAD_DATA_PRESSURE 9  // real name unknown
-
-// scePadRead's buttons (the low byte first, active low): the SDK's SCE_PAD* bits of libpad.h
-#define PAD_L2 0x0001
-#define PAD_R2 0x0002
-#define PAD_L1 0x0004
-#define PAD_R1 0x0008
-#define PAD_TRIANGLE 0x0010
-#define PAD_CIRCLE 0x0020
-#define PAD_CROSS 0x0040
-#define PAD_SQUARE 0x0080
-#define PAD_SELECT 0x0100
-#define PAD_L3 0x0200
-#define PAD_R3 0x0400
-#define PAD_START 0x0800
-#define PAD_UP 0x1000
-#define PAD_RIGHT 0x2000
-#define PAD_DOWN 0x4000
-#define PAD_LEFT 0x8000
-
-// the actuator alignment the set-up gives scePadSetActAlign (0x66B9C8: the small motor on byte 0, the large on 1).
-// Real name unknown
-static UInt8 PadActAlign[6];
 
 // Name invented: a stick's 0-255 reading less the dead zone round its centre (42 each way), scaled back to -127..127
 static inline void ApplyStickDeadZone(int16 &Stick)
@@ -833,6 +1013,62 @@ void CPad::FixPadsAfterSave()
     {
         GetPad(1)->Phase = PAD_PHASE_START;
         bPadLost[1] = false;
+    }
+}
+
+// PC only, so there's no Android text or DWARF for it. The shake's range as a named constant (one symbol more, as
+// 1 to 7 unused locals gave) keeps the squared distance's x term loading its factors in the original's order (fmb,
+// 2026-11-24; was FAKEMATCH PC #2518's unused valued local)
+void CPad::StartShake_Train(float X, float Y)
+{
+    if (!FrontEndMenuManager.m_PrefsUseVibration)
+        return;
+    if (CCutsceneMgr::IsCutsceneRunning())
+        return;
+    if (FindPlayerVehicle() && FindPlayerVehicle()->GetBaseVehicleType() == VEHICLE_TYPE_TRAIN)
+        return;
+
+    float fDistSqr = (TheCamera.GetPosition().x - X) * (TheCamera.GetPosition().x - X) +
+                     (TheCamera.GetPosition().y - Y) * (TheCamera.GetPosition().y - Y);
+
+    const float fShakeRange = PAD_SHAKE_MAX_DIST;
+    if (fDistSqr < fShakeRange * fShakeRange && ShakeDur < PAD_TRAIN_SHAKE_DURATION)
+    {
+        ShakeDur = PAD_TRAIN_SHAKE_DURATION;
+        ShakeFreq = (UInt8)(fShakeRange - CMaths::Sqrt(fDistSqr) + PAD_TRAIN_SHAKE_MIN_FREQ);
+    }
+}
+
+// Was FAKEMATCH PC #2913; accepted as class ST under the naming rule and ruling 1, maintainer 2026-11-20 on PC #3296.
+// fm2 named both from libGTASA's Pad.o (53fb40 = CPad::ProcessPCSpecificStuff, 541a60 = static
+// CPad::UpdatePadsTillStable). Pad.h declares ProcessPCSpecificStuff since PC #3795 (a payment); taking the names as
+// CPad members still needs UpdatePadsTillStable's static declaration there (+1 in every unit: crX's cwpredict on main
+// 7d6acca58 has Camera.cpp's 51a740 differ, room -11..+0, and no backed Camera payment fits, blk2) and their
+// config/matched rows renamed, as the decorated names change.
+// nullsub_330 and ReturnTrue are written as free functions with placeholder and invented names: nothing in
+// the exe refers to any of them, so their class, names and parameters are unknown, and only their addresses put them
+// here.
+void nullsub_330()
+{
+}
+
+// Ahead of StopShaking and GetPad, as the PS2 has it (0x248ED0): it calls both
+void CPad::StopPadsShaking()
+{
+    GetPad(0)->StopShaking(0);
+    GetPad(1)->StopShaking(1);
+}
+
+// The PS2's stops the shake and, once the pad is set up, both motors (0x248F10)
+void CPad::StopShaking(Int16 PadNum)
+{
+    ShakeDur = 0;
+    ShakeFreq = 0;
+    if (Phase == PAD_PHASE_END)
+    {
+        PadActDirect[0] = 0;
+        PadActDirect[1] = 0;
+        scePadSetActDirect(PadNum, 0, PadActDirect);
     }
 }
 
@@ -2054,211 +2290,6 @@ void LittleTest()
     Cunt++;
 }
 
-// Android's is empty: PC's types into pString from the keyboard, and gives NULL once Enter, up or down is pressed
-char *CPad::EditString(char *pString, Int32 MaxStringLength)
-{
-    Int32 Length = (Int32)strlen(pString);
-    // the letters and digits (26 and 10 from 'A', 'a' and '0')
-    for (Int32 C = 0; C < 26; C++)
-    {
-        if (NewKeyState.kAscii['A' + C] && !OldKeyState.kAscii['A' + C] && Length < MaxStringLength - 1)
-        {
-            pString[Length] = 'A' + C;
-            pString[++Length] = '\0';
-        }
-        if (NewKeyState.kAscii['a' + C] && !OldKeyState.kAscii['a' + C] && Length < MaxStringLength - 1)
-        {
-            pString[Length] = 'a' + C;
-            pString[++Length] = '\0';
-        }
-    }
-    for (Int32 C = 0; C < 10; C++)
-    {
-        if (NewKeyState.kAscii['0' + C] && !OldKeyState.kAscii['0' + C] && Length < MaxStringLength - 1)
-        {
-            pString[Length] = '0' + C;
-            pString[++Length] = '\0';
-        }
-    }
-    if (NewKeyState.kAscii[' '] && !OldKeyState.kAscii[' '] && Length < MaxStringLength - 1)
-    {
-        pString[Length] = ' ';
-        pString[++Length] = '\0';
-    }
-    if ((NewKeyState.kDEL && !OldKeyState.kDEL) || (NewKeyState.kBACKSP && !OldKeyState.kBACKSP))
-    {
-        if (Length > 0)
-            pString[Length - 1] = '\0';
-    }
-    if ((NewKeyState.kENTER && !OldKeyState.kENTER) || (NewKeyState.kUP && !OldKeyState.kUP) ||
-        (NewKeyState.kDOWN && !OldKeyState.kDOWN))
-        return NULL;
-    return pString;
-}
-
-RwInt32 *CPad::EditCodesForControls(RwInt32 *pRwKeyCode, Int32 MaxCodeLength)
-{
-    Int32 Key;
-    *pRwKeyCode = rsNULL;
-
-    for (Key = 0; Key < 255; Key++)
-    {
-        // RV: libGTASA inlines GetKeyJustDown here (inlined call at line 4469; Android's
-        // `GetPad(0)->GetKeyJustDown(Key)`), but GetKeyJustDown(char) truncates the int counter (cl gives a movzx per
-        // key), where PC indexes the key states with the int itself (Android's form: 0x5ee bytes against 0x5d0)
-        if (NewKeyState.kAscii[Key] && !OldKeyState.kAscii[Key])
-            *pRwKeyCode = Key;
-    }
-
-    int FunctionKeyCheck;
-    for (FunctionKeyCheck = 0; FunctionKeyCheck < PAD_NUM_FUNCTION_KEYS; FunctionKeyCheck++)
-    {
-        // the test written out as the ascii keys' is above, where Android's calls GetPad(0)->GetFunctionKeyJustDown:
-        // the original has no copy of that inline (PC #3901)
-        if (NewKeyState.kFunc[FunctionKeyCheck] && !OldKeyState.kFunc[FunctionKeyCheck])
-            *pRwKeyCode = rsF1 + FunctionKeyCheck;
-    }
-
-    if (NewKeyState.kESC && !OldKeyState.kESC)
-        *pRwKeyCode = rsESC;
-    if (NewKeyState.kINS && !OldKeyState.kINS)
-        *pRwKeyCode = rsINS;
-    if (NewKeyState.kDEL && !OldKeyState.kDEL)
-        *pRwKeyCode = rsDEL;
-    if (NewKeyState.kHOME && !OldKeyState.kHOME)
-        *pRwKeyCode = rsHOME;
-    if (NewKeyState.kEND && !OldKeyState.kEND)
-        *pRwKeyCode = rsEND;
-    if (NewKeyState.kPGUP && !OldKeyState.kPGUP)
-        *pRwKeyCode = rsPGUP;
-    if (NewKeyState.kPGDN && !OldKeyState.kPGDN)
-        *pRwKeyCode = rsPGDN;
-    if (NewKeyState.kUP && !OldKeyState.kUP)
-        *pRwKeyCode = rsUP;
-    if (NewKeyState.kDOWN && !OldKeyState.kDOWN)
-        *pRwKeyCode = rsDOWN;
-    if (NewKeyState.kLEFT && !OldKeyState.kLEFT)
-        *pRwKeyCode = rsLEFT;
-    if (NewKeyState.kRIGHT && !OldKeyState.kRIGHT)
-        *pRwKeyCode = rsRIGHT;
-    if (NewKeyState.kSCROLL_LOCK && !OldKeyState.kSCROLL_LOCK)
-        *pRwKeyCode = rsSCROLL_LOCK;
-    if (NewKeyState.kPAUSE_BREAK && !OldKeyState.kPAUSE_BREAK)
-        *pRwKeyCode = rsPAUSE_BREAK;
-    if (NewKeyState.kNUMPAD_NUMLOCK && !OldKeyState.kNUMPAD_NUMLOCK)
-        *pRwKeyCode = rsNUMLOCK;
-    if (NewKeyState.kNUMPAD_DIVIDE && !OldKeyState.kNUMPAD_DIVIDE)
-        *pRwKeyCode = rsNUMPAD_FRW_SLASH;
-    if (NewKeyState.kNUMPAD_TIMES && !OldKeyState.kNUMPAD_TIMES)
-        *pRwKeyCode = rsNUMPAD_STAR;
-    if (NewKeyState.kNUMPAD_MINUS && !OldKeyState.kNUMPAD_MINUS)
-        *pRwKeyCode = rsNUMPAD_MINUS;
-    if (NewKeyState.kNUMPAD_PLUS && !OldKeyState.kNUMPAD_PLUS)
-        *pRwKeyCode = rsNUMPAD_PLUS_SIGN;
-    if (NewKeyState.kNUMPAD_ENTER && !OldKeyState.kNUMPAD_ENTER)
-        *pRwKeyCode = rsNUMPAD_ENTER;
-    if (NewKeyState.kNUMPAD_DOT && !OldKeyState.kNUMPAD_DOT)
-        *pRwKeyCode = rsNUMPAD_DOT;
-    if (NewKeyState.kNUMPAD_ONE && !OldKeyState.kNUMPAD_ONE)
-        *pRwKeyCode = rsNUMPAD_ONE;
-    if (NewKeyState.kNUMPAD_TWO && !OldKeyState.kNUMPAD_TWO)
-        *pRwKeyCode = rsNUMPAD_TWO;
-    if (NewKeyState.kNUMPAD_THREE && !OldKeyState.kNUMPAD_THREE)
-        *pRwKeyCode = rsNUMPAD_THREE;
-    if (NewKeyState.kNUMPAD_FOUR && !OldKeyState.kNUMPAD_FOUR)
-        *pRwKeyCode = rsNUMPAD_FOUR;
-    if (NewKeyState.kNUMPAD_FIVE && !OldKeyState.kNUMPAD_FIVE)
-        *pRwKeyCode = rsNUMPAD_FIVE;
-    if (NewKeyState.kNUMPAD_SIX && !OldKeyState.kNUMPAD_SIX)
-        *pRwKeyCode = rsNUMPAD_SIX;
-    if (NewKeyState.kNUMPAD_SEVEN && !OldKeyState.kNUMPAD_SEVEN)
-        *pRwKeyCode = rsNUMPAD_SEVEN;
-    if (NewKeyState.kNUMPAD_EIGHT && !OldKeyState.kNUMPAD_EIGHT)
-        *pRwKeyCode = rsNUMPAD_EIGHT;
-    if (NewKeyState.kNUMPAD_NINE && !OldKeyState.kNUMPAD_NINE)
-        *pRwKeyCode = rsNUMPAD_NINE;
-    if (NewKeyState.kNUMPAD_ZERO && !OldKeyState.kNUMPAD_ZERO)
-        *pRwKeyCode = rsNUMPAD_ZERO;
-    if (NewKeyState.kBACKSP && !OldKeyState.kBACKSP)
-        *pRwKeyCode = rsBACKSP;
-    if (NewKeyState.kTAB && !OldKeyState.kTAB)
-        *pRwKeyCode = rsTAB;
-    if (NewKeyState.kCAPSLK && !OldKeyState.kCAPSLK)
-        *pRwKeyCode = rsCAPSLK;
-    if (NewKeyState.kENTER && !OldKeyState.kENTER)
-        *pRwKeyCode = rsENTER;
-    if (NewKeyState.kLSHIFT && !OldKeyState.kLSHIFT)
-        *pRwKeyCode = rsLSHIFT;
-    if (NewKeyState.k98_SHIFT && !OldKeyState.k98_SHIFT)
-        *pRwKeyCode = rsSHIFT;
-    if (NewKeyState.kRSHIFT && !OldKeyState.kRSHIFT)
-        *pRwKeyCode = rsRSHIFT;
-    if (NewKeyState.kLCTRL && !OldKeyState.kLCTRL)
-        *pRwKeyCode = rsLCTRL;
-    if (NewKeyState.kRCTRL && !OldKeyState.kRCTRL)
-        *pRwKeyCode = rsRCTRL;
-    if (NewKeyState.kLALT && !OldKeyState.kLALT)
-        *pRwKeyCode = rsLALT;
-    if (NewKeyState.kRALT && !OldKeyState.kRALT)
-        *pRwKeyCode = rsRALT;
-    if (NewKeyState.kLEFT_WINDOW_KEY && !OldKeyState.kLEFT_WINDOW_KEY)
-        *pRwKeyCode = rsLEFT_WINDOW_KEY;
-    if (NewKeyState.kRIGHT_WINDOW_KEY && !OldKeyState.kRIGHT_WINDOW_KEY)
-        *pRwKeyCode = rsRIGHT_WINDOW_KEY;
-    if (NewKeyState.kWINDOW_RIGHT_CLICK_KEY && !OldKeyState.kWINDOW_RIGHT_CLICK_KEY)
-        *pRwKeyCode = rsRIGHT_CLICK_MENU;
-
-    return pRwKeyCode;
-}
-
-bool ReturnTrue() // real name unknown: named from what it does; nothing calls it (was sub_541A60)
-{
-    return true;
-}
-
-void CPad::Clear(bool bOkToClearTheDisableFlag, bool bReinit)
-{
-    // the PS2's clears its two controller states only (2476a0)
-    NewState.Clear();
-    OldState.Clear();
-
-    if (bReinit)
-        Phase = PAD_PHASE_START;
-
-    ShakeFreq = 0;
-    ShakeDur = 0;
-
-    for (Int32 C = 0; C < PAD_DRUNK_BUFFER_SIZE; C++)
-        SteeringLeftRightBuffer[C] = 0;
-    DrunkDrivingBufferUsed = 0;
-
-    // the PS2's test keeps only DisablePlayerControls, and clears the rest after it (24778c)
-    if (bOkToClearTheDisableFlag)
-        DisablePlayerControls = 0;
-
-    JustOutOfFrontEnd = 0;
-    bApplyBrakes = false;
-    bDisablePlayerEnterCar = false;
-    bDisablePlayerDuck = false;
-    bDisablePlayerFireWeapon = false;
-    bDisablePlayerFireWeaponWithL1 = false;
-    bDisablePlayerCycleWeapon = false;
-    bDisablePlayerJump = false;
-    bDisablePlayerDisplayVitalStats = false;
-
-    for (Int32 C = 0; C < PAD_HORN_HISTORY_SIZE; C++)
-        bHornHistory[C] = 0;
-    iCurrHornHistory = 0;
-
-    // the PS2's calls SetInputOccured here (2477a0) and clears LastTimeTouched after it
-    SetInputOccured();
-    AverageWeapon = 0;
-    AverageEntries = 0;
-    LastTimeTouched = 0;
-    NoShakeBeforeThis = 0;
-    NoShakeFreq = 0;
-}
-
 void CPad::ClearMouseHistory()
 {
     PCTempMouseControllerState.Clear();
@@ -2270,31 +2301,4 @@ void CPad::ClearMouseHistory()
 CPad::CPad()
 {
     Clear(true, true);
-}
-
-// libpad's (the SDK's libpad.h)
-extern "C" int scePadInit(int mode);
-extern "C" int scePadPortOpen(int port, int slot, void *addr);
-
-// Name invented (0x700A40): each port's libpad DMA buffer (scePadDmaBufferMax quadwords), 64-byte aligned. Not static:
-// the asm defines it for now (see eecdstream_osw.cpp's)
-UInt8 PadDmaBuffers[MAX_PADS][256] __attribute__((aligned(64)));
-
-// The PS2's (0x2474D0) starts libpad and opens both ports first
-void CPad::Initialise()
-{
-    scePadInit(0);
-    scePadPortOpen(0, 0, PadDmaBuffers[0]);
-    scePadPortOpen(1, 0, PadDmaBuffers[1]);
-
-    for (Int32 C = 0; C < MAX_PADS; C++)
-    {
-        Pads[C].Clear(true, true);
-        Pads[C].Mode = 0;
-        bPadNotConnected[C] = false;
-        bPadLost[C] = false;
-    }
-
-    SetMapPadOneToPadTwo(false);
-    SetDebugCamPC(false);
 }

@@ -60,10 +60,6 @@ void CLoadMonitor::EndTimer(ELoadType type)
     m_iCyclesThisFrame[type] += CTimer::GetCurrentTimeInCycles() - m_iStartTimes[type];
 }
 
-void CLoadMonitor::Render()
-{
-}
-
 void CLoadMonitor::EndFrame()
 {
     int t;
@@ -182,4 +178,8 @@ void CLoadMonitor::EndFrame()
 
     if (m_bForceProcLevel)
         m_eProcLevel = m_eProcLevelToForce;
+}
+
+void CLoadMonitor::Render()
+{
 }

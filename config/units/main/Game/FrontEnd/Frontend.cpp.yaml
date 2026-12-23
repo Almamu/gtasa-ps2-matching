@@ -113,7 +113,6 @@ constants:
   CountGalleryPhotos__12CMenuManagerFv+0x74: 0x006660B0
   CountGalleryPhotos__12CMenuManagerFv+0x78: 0x005FA1F8
   CountGalleryPhotos__12CMenuManagerFv+0xd4: 0x006660B8
-  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x34: 0x00663DA0
   DisplayHelperTextPS2__12CMenuManagerFUcUc+0xbc: 0x00665FA0
   DisplayHelperTextPS2__12CMenuManagerFUcUc+0xe8: 0x00665FA8
   DisplayHelperTextPS2__12CMenuManagerFUcUc+0x140: 0x00665FB0
@@ -530,6 +529,7 @@ constants:
   bPad2Disconnected: 0x0066B95C
 shared:
   AdditionalOptionInput__12CMenuManagerFPUcPUc+0x7ec: 0x00663360
+  DisplayHelperTextPS2__12CMenuManagerFUcUc+0x34: 0x00663978
   DisplayHelperTextPS2__12CMenuManagerFUcUc+0x3c: 0x006634A4
   DrawStandardMenus__12CMenuManagerFUc+0x1e0: 0x00663B04
   DrawStandardMenus__12CMenuManagerFUc+0x564: 0x0066352C
@@ -539,8 +539,9 @@ shared:
   PrintGallery__12CMenuManagerFv+0x3fc: 0x00663580
   PrintMap__12CMenuManagerFv+0xe38: 0x00663848
   SwitchMenuOnAndOff__12CMenuManagerFv+0x33c: 0x00663C4C
+copies:
+  RenderHeadingOptionsMenu__12CMenuManagerFUc:
+    DisplayHelperTextPS2__12CMenuManagerFUcUc+0x34: 0x00663DA0
 borrows:
-  DisplayHelperTextPS2__12CMenuManagerFUcUc:
-    DisplayHelperTextPS2__12CMenuManagerFUcUc+0x34: 0x00663978
   DrawWindowedText__12CMenuManagerFfffPcPcUc:
     DrawWindow__12CMenuManagerFRC5CRectPcUc5CRGBAUcUc+0xc0: 0x00663C6C

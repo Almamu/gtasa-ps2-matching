@@ -229,6 +229,27 @@ void CTheScripts::ClearAllVehicleModelsBlockedByScript()
         VehicleModelsBlockedByScript[loop] = -1;
 }
 
+void CTheScripts::RemoveFromVehicleModelsBlockedByScript(Int32 VehicleModelToRemove)
+{
+    UInt8 loop;
+    for (loop = 0; loop < NUM_VEHICLE_MODELS_BLOCKED_BY_SCRIPT; loop++)
+    {
+        if (VehicleModelsBlockedByScript[loop] == VehicleModelToRemove)
+            VehicleModelsBlockedByScript[loop] = -1;
+    }
+}
+
+Bool8 CTheScripts::HasVehicleModelBeenBlockedByScript(Int32 VehicleModel)
+{
+    UInt8 loop;
+    for (loop = 0; loop < NUM_VEHICLE_MODELS_BLOCKED_BY_SCRIPT; loop++)
+    {
+        if (VehicleModelsBlockedByScript[loop] == VehicleModel)
+            return true;
+    }
+    return false;
+}
+
 void CTheScripts::AddToVehicleModelsBlockedByScript(Int32 NewVehicleModel)
 {
     UInt8 loop;
@@ -258,27 +279,6 @@ void CTheScripts::AddToVehicleModelsBlockedByScript(Int32 NewVehicleModel)
 CScriptsForBrains::CScriptsForBrains()
 {
     Init();
-}
-
-void CTheScripts::RemoveFromVehicleModelsBlockedByScript(Int32 VehicleModelToRemove)
-{
-    UInt8 loop;
-    for (loop = 0; loop < NUM_VEHICLE_MODELS_BLOCKED_BY_SCRIPT; loop++)
-    {
-        if (VehicleModelsBlockedByScript[loop] == VehicleModelToRemove)
-            VehicleModelsBlockedByScript[loop] = -1;
-    }
-}
-
-Bool8 CTheScripts::HasVehicleModelBeenBlockedByScript(Int32 VehicleModel)
-{
-    UInt8 loop;
-    for (loop = 0; loop < NUM_VEHICLE_MODELS_BLOCKED_BY_SCRIPT; loop++)
-    {
-        if (VehicleModelsBlockedByScript[loop] == VehicleModel)
-            return true;
-    }
-    return false;
 }
 
 void CScriptsForBrains::Init()

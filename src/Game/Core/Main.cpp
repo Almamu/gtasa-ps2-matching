@@ -117,7 +117,7 @@ class CWorldPeds { public: };
 uint8 MainUnusedBss[16];
 RwBool SkipAllMPEGs;
 extern "C" bool8 g_bUsingAnimViewer;
-bool8 g_bUsingAnimViewer;
+RwBool gStartupMoviesPlayed;
 float gHorZ;
 CRGBA gColourTop;
 CRGBA gColourBottom;
@@ -135,18 +135,6 @@ uint8 MainUnusedData[2] = {1, 1};
 bool DoRWStuffStartOfFrame_Horizon(Int16 TopRed, Int16 TopGreen, Int16 TopBlue, Int16 BottomRed, Int16 BottomGreen,
                                    Int16 BottomBlue, Int16 alpha);
 
-// PC-only stubs with no name or use in any source (was FAKEMATCH PC #2912; closed as unimprovable, maintainer
-// 2026-11-19) EmptyMainFunction2 and EmptyMainFunction3 are written as free functions with
-// invented names:
-// nothing in the exe refers to any of them, so their class, names and parameters are unknown, and only their addresses
-// put them here. The first, 53d480, is Draw.h's CDraw::InitialiseFog (called from somewhere in Main.cpp)
-void EmptyMainFunction2() // real name unknown: an empty function nothing calls (was sub_53D5D0)
-{
-}
-
-void EmptyMainFunction3() // real name unknown: an empty function nothing calls (was sub_53D5E0)
-{
-}
 
 #include "localisation.h"
 #include "../RwStuff/MemoryMgr.h"
@@ -167,6 +155,71 @@ void LoadIopModules();
 void LoadGameIopModules();
 void CreateIdleThread();
 void PreparePowerOff();
+void EmptyMainFunction2();
+int32 InitialiseMemoryCard();
+void InitialisePlatform();
+void Render2dStuff();
+void Render2dStuffAfterFade();
+void RenderEffects();
+void RenderScene();
+void drawMenu();
+
+
+// Names inferred from the constructor table, startup movie code and main game loop.
+void InitialiseGlobalObjects();
+void PlayStartupMovies();
+void RunGame();
+extern bool gMemoryCardCheckedAtStartup;
+bool8 g_bUsingAnimViewer;
+
+// 0x66B99C (name invented): vertical blanks counted by VBlankCounterHandler; nothing reads it
+int32 VBlankCount;
+
+// 0x2456F0 (name invented): the vertical blank start interrupt handler GameInit (Init_overlay.cpp) installs
+int VBlankCounterHandler(int cause)
+{
+    VBlankCount++;
+    ExitHandler();
+    return 0;
+}
+
+// The PS2 checks memory cards before startup movies only when card initialisation requests it.
+int main()
+{
+    InitialiseGlobalObjects();
+    InitialisePlatform();
+    if (!RsEventHandler(rsINITIALIZE, NULL))
+        return 0;
+
+    if (InitialiseMemoryCard())
+    {
+        LoadCodeOverlay("init.pm", _overlay_load);
+        GameInit();
+        DelayThread(2000000);
+        CGame::InitialiseEssentialsAfterRW();
+        FrontEndMenuManager.CheckMemoryCardAtStartUp();
+        gMemoryCardCheckedAtStartup = true;
+        PlayStartupMovies();
+        LoadCodeOverlay("init.pm", _overlay_load);
+    }
+    else
+    {
+        PlayStartupMovies();
+        LoadCodeOverlay("init.pm", _overlay_load);
+        GameInit();
+        DelayThread(2000000);
+        CGame::InitialiseEssentialsAfterRW();
+    }
+
+    CLoadingScreen::Init(true);
+    CGame::InitialiseCoreDataAfterRW();
+    RunGame();
+    return 0;
+}
+
+void EmptyMainFunction3() // real name unknown: an empty function nothing calls (was sub_53D5E0)
+{
+}
 
 // 0x245820: initialize the console and choose the game's initial language (name inferred).
 void InitialisePlatform()
@@ -219,66 +272,6 @@ void InitialisePlatform()
     }
 }
 
-// 0x245A50 (real name unknown): loads the memory card's code overlay and initialises the card
-int32 InitialiseMemoryCard()
-{
-    LoadCodeOverlay("mc.pm", _overlay_load);
-    TheMemoryCard.Init();
-    return 0;
-}
-
-#ifdef GTA_PS2
-// Names inferred from the constructor table, startup movie code and main game loop.
-void InitialiseGlobalObjects();
-void PlayStartupMovies();
-void RunGame();
-bool gMemoryCardCheckedAtStartup;
-
-// 0x66B99C (name invented): vertical blanks counted by VBlankCounterHandler; nothing reads it
-int32 VBlankCount;
-
-// 0x2456F0 (name invented): the vertical blank start interrupt handler GameInit (Init_overlay.cpp) installs
-int VBlankCounterHandler(int cause)
-{
-    VBlankCount++;
-    ExitHandler();
-    return 0;
-}
-
-// The PS2 checks memory cards before startup movies only when card initialisation requests it.
-int main()
-{
-    InitialiseGlobalObjects();
-    InitialisePlatform();
-    if (!RsEventHandler(rsINITIALIZE, NULL))
-        return 0;
-
-    if (InitialiseMemoryCard())
-    {
-        LoadCodeOverlay("init.pm", _overlay_load);
-        GameInit();
-        DelayThread(2000000);
-        CGame::InitialiseEssentialsAfterRW();
-        FrontEndMenuManager.CheckMemoryCardAtStartUp();
-        gMemoryCardCheckedAtStartup = true;
-        PlayStartupMovies();
-        LoadCodeOverlay("init.pm", _overlay_load);
-    }
-    else
-    {
-        PlayStartupMovies();
-        LoadCodeOverlay("init.pm", _overlay_load);
-        GameInit();
-        DelayThread(2000000);
-        CGame::InitialiseEssentialsAfterRW();
-    }
-
-    CLoadingScreen::Init(true);
-    CGame::InitialiseCoreDataAfterRW();
-    RunGame();
-    return 0;
-}
-
 // The startup movie player changes the graphics mode while its PS2 overlay is loaded.
 RwBool SuspendGameGraphics();
 RwBool ResumeGameGraphics();
@@ -287,7 +280,7 @@ extern "C" void initializeMoviePlayer();
 extern "C" void shutdownMoviePlayer();
 extern "C" void playMovie(const char *filename, bool canSkip, int skipAfterBytes);
 
-RwBool gStartupMoviesPlayed;
+RwRGBA gFrameClearColour;
 
 void PlayStartupMovies()
 {
@@ -315,7 +308,14 @@ void PlayStartupMovies()
     if (gMemoryCardCheckedAtStartup)
         ResumeGameGraphics();
 }
-#endif
+
+// 0x245A50 (real name unknown): loads the memory card's code overlay and initialises the card
+int32 InitialiseMemoryCard()
+{
+    LoadCodeOverlay("mc.pm", _overlay_load);
+    TheMemoryCard.Init();
+    return 0;
+}
 
 // The PS2's IOP set-up, which its start-up (0x245820) runs: libkernl's and libsif's (eekernel.h, sifrpc.h, sifdev.h)
 extern "C" void sceSifInitRpc(unsigned int mode);
@@ -467,6 +467,114 @@ bool DoRWStuffStartOfFrame(Int16 TopRed, Int16 TopGreen, Int16 TopBlue, Int16 Bo
     return true;
 }
 
+extern "C" RwBool RpPDSPluginAttach(RwInt32 maximumPipelines);
+extern "C" RwBool RpADCPluginAttach();
+
+// The RenderWare world, immediate-mode, and skin pipeline definitions use these PDS entries (PS2PDSRegistry.cpp's)
+extern PS2DefaultMaterialPipelineDefinition gPDSGenericMatPipeDefinition;
+extern PS2AtomicPipelineDefinition gPDSGenericAtomicPipeDefinition;
+extern PS2AtomicPipelineDefinition gPDSGenericSectorPipeDefinition;
+extern PS2DefaultMaterialPipelineDefinition gPDSIm3DMatPipeDefinition;
+extern PS2DefaultMaterialPipelineDefinition gPDSIm3DMatPipe2Definition;
+extern PS2AtomicPipelineDefinition gPDSIm3DObjPipeDefinition;
+extern PS2AtomicPipelineDefinition gPDSIm3DObjPipe2Definition;
+extern PS2DefaultMaterialPipelineDefinition gPDSSkinMatPipeDefinition;
+extern PS2AtomicPipelineDefinition gPDSSkinAtomicPipeDefinition;
+
+static const RwUInt32 PS2_MATERIAL_PIPELINE_DEFINITION = 1;
+static const RwUInt32 PS2_OBJECT_PIPELINE_DEFINITION = 2;
+
+
+// The PS2 post-effects passes around the opaque geometry (names invented).
+extern void RenderPreWorldFilter();
+extern void RenderPostWorldFilter();
+
+// libGTASA's DWARF declares MultiPlayerMapDatFiles (4739, no location), as Android's text does. With no parameters
+// its DIE's place can't tell a removed static from a local (PC #3549). This exe has no table of map .dat names that an
+// initialised static would leave (an uninitialised one cl drops too), so it's written as Android's unused local
+void InitialiseGame()
+{
+    char *MultiPlayerMapDatFiles[8];
+
+    version_number = 78;
+
+    // Main.obj's copy of InitialiseFog (53d480) shows some code in Main.cpp called it, but an empty inline's call
+    // leaves no bytes, so nothing shows where: this call may not be the original's, only one that gives its copy
+    CDraw::InitialiseFog();
+
+    CGame::Initialise("DATA\\GTA.DAT");
+
+    AudioEngine.Restart();
+
+    if (FrontEndMenuManager.WantsToLoad)
+    {
+        FrontEndMenuManager.m_WantsToRestartGame = true;
+    }
+}
+
+void DoFade()
+{
+    if (TIMER_PAUSED)
+        return;
+
+    if (JustLoadedDontFadeInYet == true)
+    {
+        TimeStartedCountingForFade = CTimer::GetTimeInMilliseconds();
+        JustLoadedDontFadeInYet = false;
+    }
+
+    if (StillToFadeOut == true)
+    {
+        if (CTimer::GetTimeInMilliseconds() - TimeStartedCountingForFade > TimeToStayFadedBeforeFadeOut)
+        {
+            StillToFadeOut = false;
+            TheCamera.Fade(LOAD_FADE_IN_TIME, CCamera::FADE_IN);
+            TheCamera.ProcessFade();
+            TheCamera.ProcessMusicFade();
+        }
+        else
+        {
+            TheCamera.SetFadeColour(0, 0, 0);
+            TheCamera.Fade(0.0f, CCamera::FADE_OUT);
+            TheCamera.ProcessFade();
+        }
+    }
+
+    // tested as a truth value, the alpha clamped with MAX, on the PS2 (246220, 2462d4)
+    if (CDraw::FadeValue)
+    {
+        CRGBA FadeColour;
+        Int32 FadeVal32 = CDraw::FadeValue;
+        CRect ScreenRect;
+
+        if (TheCamera.m_FadeTargetIsSplashScreen)
+            FadeVal32 = 0;
+
+        if (FadeVal32 == 0)
+        {
+            FadeColour.alpha = 0;
+            FadeColour.blue = 0;
+            FadeColour.green = 0;
+            FadeColour.red = 0;
+        }
+        else
+        {
+            FadeColour.red = CDraw::FadeRed * FadeVal32 / FadeVal32;
+            FadeColour.green = CDraw::FadeGreen * FadeVal32 / FadeVal32;
+            FadeColour.blue = CDraw::FadeBlue * FadeVal32 / FadeVal32;
+            FadeColour.alpha = MAX(0, FadeVal32);
+        }
+
+        // the PS2's whole screen, no margin (2462e8)
+        ScreenRect.left = 0.0f;
+        ScreenRect.right = SCREEN_WIDTH;
+        ScreenRect.top = 0.0f;
+        ScreenRect.bottom = SCREEN_HEIGHT;
+
+        CSprite2d::DrawRect(ScreenRect, FadeColour);
+    }
+}
+
 // ViewWindow's product is bracketed whole: without, cl loads the aspect ratio ahead of the fld and pushes it before the
 // fptan (7 bytes). With it, Android's and the DWARF's form (the tangent in ViewWindow's initialiser, inlined at 1169)
 // matches: cl folds the one-use float into CameraSize's argument past CalculateAspectRatio (fm-b5, PC #2808). libGTASA
@@ -517,24 +625,6 @@ void DoRWStuffEndOfFrame()
 
     RsCameraShowRaster(Scene.camera);
 }
-
-
-extern "C" RwBool RpPDSPluginAttach(RwInt32 maximumPipelines);
-extern "C" RwBool RpADCPluginAttach();
-
-// The RenderWare world, immediate-mode, and skin pipeline definitions use these PDS entries (PS2PDSRegistry.cpp's)
-extern PS2DefaultMaterialPipelineDefinition gPDSGenericMatPipeDefinition;
-extern PS2AtomicPipelineDefinition gPDSGenericAtomicPipeDefinition;
-extern PS2AtomicPipelineDefinition gPDSGenericSectorPipeDefinition;
-extern PS2DefaultMaterialPipelineDefinition gPDSIm3DMatPipeDefinition;
-extern PS2DefaultMaterialPipelineDefinition gPDSIm3DMatPipe2Definition;
-extern PS2AtomicPipelineDefinition gPDSIm3DObjPipeDefinition;
-extern PS2AtomicPipelineDefinition gPDSIm3DObjPipe2Definition;
-extern PS2DefaultMaterialPipelineDefinition gPDSSkinMatPipeDefinition;
-extern PS2AtomicPipelineDefinition gPDSSkinAtomicPipeDefinition;
-
-static const RwUInt32 PS2_MATERIAL_PIPELINE_DEFINITION = 1;
-static const RwUInt32 PS2_OBJECT_PIPELINE_DEFINITION = 2;
 
 static inline void RegisterBuiltinMaterialPipeline(const void *definition, RwUInt32 pipelineId)
 {
@@ -826,341 +916,6 @@ void LoadingScreen(const char *pMsg, const char *pMsg2, const char *pSplashName)
     SetLoadingMessage(pMsg, pMsg2);
 }
 
-void PrintRwUsageInfo()
-{
-}
-
-void MemoryCardVersionCheck()
-{
-}
-
-void TheGame()
-{
-    printf("Into TheGame!!!\n");
-
-    CTimer::Initialise();
-
-    CGame::Initialise("DATA\\GTA.DAT");
-
-    LoadingScreen("Starting Game", NULL, NULL);
-}
-
-// The PS2 post-effects passes around the opaque geometry (names invented).
-extern void RenderPreWorldFilter();
-extern void RenderPostWorldFilter();
-
-void RenderScene()
-{
-    bool bUnderWater = CWeather::UnderWaterness > 0.0f;
-
-    // statics of the function in libGTASA's DWARF (3278, 3283), not of the file; mobile's code doesn't use them
-    static float gBufferFixAmount = 256.0f;  // PS2 value at 0x006662B0
-    static float smallestZUnit = 1.0f / 16777216.0f;
-
-    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void *)NULL);
-    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)FALSE);
-
-    if (CMirrors::TypeOfMirror == CMirrors::MIRTYPE_NONE)
-    {
-        CMovingThings::Render_BeforeClouds();
-        CClouds::Render();
-    }
-
-    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATESHADEMODE, (void *)rwSHADEMODEGOURAUD);
-
-    CCarFXRenderer::PreRenderUpdate();
-    RenderPreWorldFilter();
-
-    CRenderer::RenderRoads();
-
-    CCoronas::RenderReflections();
-
-    CRenderer::RenderEverythingBarRoads();
-    RenderPostWorldFilter();
-
-    g_breakMan.Render(false);
-
-    CRenderer::RenderFadingInUnderwaterEntities();
-
-    if (!bUnderWater)
-    {
-        RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLNONE);
-        CWaterLevel::RenderWater();
-        RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLBACK);
-    }
-
-    CRenderer::RenderFadingInEntities();
-
-    if (!CMirrors::bRenderingReflection)
-    {
-        float zFix = smallestZUnit * gBufferFixAmount;
-        float clipNearOld = RwCameraGetNearClipPlane(Scene.camera);
-        float lookDownAmount = TheCamera.Cams[TheCamera.ActiveCam].Front.z;
-        lookDownAmount = lookDownAmount > 0.0f ? 0.0f : -lookDownAmount;
-        zFix += (zFix * 0.25f - zFix) * lookDownAmount;
-        float n = zFix * (RwCameraGetFarClipPlane(Scene.camera) - clipNearOld);
-
-        (RwCameraEndUpdate)(Scene.camera);
-        RwCameraSetNearClipPlane(Scene.camera, clipNearOld + n);
-        (RwCameraBeginUpdate)(Scene.camera);
-
-        CShadows::UpdateStaticShadows();
-        CShadows::RenderStaticShadows();
-        CShadows::RenderStoredShadows();
-
-        (RwCameraEndUpdate)(Scene.camera);
-        RwCameraSetNearClipPlane(Scene.camera, clipNearOld);
-        (RwCameraBeginUpdate)(Scene.camera);
-    }
-
-    g_breakMan.Render(true);
-
-    CPlantMgr::Render();
-
-    RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLNONE);
-
-    if (CMirrors::TypeOfMirror == CMirrors::MIRTYPE_NONE)
-    {
-        CClouds::RenderBottomFromHeight();
-        CWeather::RenderRainStreaks();
-        CCoronas::RenderSunReflection();
-    }
-
-    if (bUnderWater)
-    {
-        RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLNONE);
-        CWaterLevel::RenderWater();
-        RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLBACK);
-    }
-
-    CWaterLevel::RenderWaterFog();
-    CClouds::MovingFogRender();
-    CClouds::VolumetricCloudsRender();
-}
-
-void RenderDebugShit()
-{
-}
-
-void RenderEffects()
-{
-    CBirds::Render();
-
-    CSkidmarks::Render();
-
-    CRopes::Render();
-
-    CGlass::Render();
-
-    CMovingThings::Render();
-
-    CVisibilityPlugins::RenderReallyDrawLastObjects();
-
-    CCoronas::Render();
-
-    g_fx.Render(TheCamera.m_pRwCamera, false);
-
-    CWaterCannons::Render();
-
-    // (PC's RenderWaterFog, MovingFogRender and VolumetricCloudsRender aren't called here on the PS2: 246fd0 goes on
-    // to the search lights)
-
-    if (CHeli::GetNumberOfHeliSearchLights() || CTheScripts::GetNumberOfSearchLights())
-    {
-        CHeli::Pre_SearchLightCone();
-        CHeli::RenderAllHeliSearchLights();
-        CTheScripts::RenderAllSearchLights();
-        CHeli::Post_SearchLightCone();
-    }
-
-    CWeaponEffects::Render();
-
-    // (PC's DrawTriangleForMouseRecruitPed is gone: the PS2 has no mouse lock-on)
-
-    CSpecialFX::Render();
-    CVehicleRecording::Render();
-
-    CPointLights::RenderFogEffect();
-
-    CRenderer::RenderFirstPersonVehicle();
-
-    CPostEffects::Render();
-}
-
-void Render2dStuff()
-{
-    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
-
-    CPopCycle::Display();
-
-    CPickups::RenderPickUpText();
-
-    if (TheCamera.m_WideScreenOn && !FrontEndMenuManager.m_PrefsUseWideScreen)
-    {
-        TheCamera.DrawBordersForWideScreen();
-    }
-
-    // The scope borders use the fixed PS2 viewport dimensions.
-    eWeaponType weaponType;
-    CPed *pPed = FindPlayerPed();
-    if (pPed)
-        weaponType = pPed->GetWeapon()->m_eWeaponType;
-
-    Int16 mode = TheCamera.Cams[TheCamera.ActiveCam].Mode;
-    bool bFirstPersonWeapon = false;
-    if (mode == CCam::MODE_SNIPER || mode == CCam::MODE_SNIPER_RUNABOUT || mode == CCam::MODE_ROCKETLAUNCHER ||
-        mode == CCam::MODE_ROCKETLAUNCHER_RUNABOUT || mode == CCam::MODE_CAMERA ||
-        mode == CCam::MODE_HELICANNON_1STPERSON)
-        bFirstPersonWeapon = true;
-
-    if ((weaponType == WEAPONTYPE_SNIPERRIFLE || weaponType == WEAPONTYPE_ROCKET) && bFirstPersonWeapon)
-    {
-        CRGBA black(0, 0, 0, 255);
-
-        if (weaponType == WEAPONTYPE_ROCKET)
-        {
-            CSprite2d::DrawRect(CRect(0.0f, 0.0f, SCREEN_WIDTH, SCREEN_HEIGHT / 2.0f - ROCKET_SCOPE_CLEAR_TOP),
-                                black);
-            CSprite2d::DrawRect(CRect(0.0f, SCREEN_HEIGHT / 2.0f + ROCKET_SCOPE_CLEAR_BOTTOM,
-                                      SCREEN_WIDTH, SCREEN_HEIGHT),
-                                black);
-        }
-        else
-        {
-            CSprite2d::DrawRect(CRect(0.0f, 0.0f, SCREEN_WIDTH, SCREEN_HEIGHT / 2.0f - SNIPER_SCOPE_CLEAR_HALF_HEIGHT),
-                                black);
-            CSprite2d::DrawRect(CRect(0.0f, SCREEN_HEIGHT / 2.0f + SNIPER_SCOPE_CLEAR_HALF_HEIGHT,
-                                      SCREEN_WIDTH, SCREEN_HEIGHT),
-                                black);
-        }
-        CSprite2d::DrawRect(CRect(0.0f, 0.0f, SCREEN_WIDTH / 2.0f - SCOPE_CLEAR_HALF_WIDTH, SCREEN_HEIGHT), black);
-        CSprite2d::DrawRect(CRect(SCREEN_WIDTH / 2.0f + SCOPE_CLEAR_HALF_WIDTH, 0.0f,
-                                  SCREEN_WIDTH, SCREEN_HEIGHT),
-                            black);
-    }
-
-    AudioEngine.DisplayRadioStationName();
-
-    CHud::Draw();
-
-    CSpecialFX::Render2DFXs();
-    CUserDisplay::OnscnTimer.ProcessForDisplay();
-    CMessages::Display(true);
-    CDarkel::DrawMessages();
-    CGarages::PrintMessages();
-    RenderFontBuffer();
-}
-
-void drawMenu()
-{
-    if (FrontEndMenuManager.m_bMenuActive)
-        FrontEndMenuManager.DrawFrontEnd();
-}
-
-void Render2dStuffAfterFade()
-{
-    CHud::DrawAfterFade();
-
-    CMessages::Display(false);
-    RenderFontBuffer();
-    CCredits::Render();
-}
-
-// libGTASA's DWARF declares MultiPlayerMapDatFiles (4739, no location), as Android's text does. With no parameters
-// its DIE's place can't tell a removed static from a local (PC #3549). This exe has no table of map .dat names that an
-// initialised static would leave (an uninitialised one cl drops too), so it's written as Android's unused local
-void InitialiseGame()
-{
-    char *MultiPlayerMapDatFiles[8];
-
-    version_number = 78;
-
-    // Main.obj's copy of InitialiseFog (53d480) shows some code in Main.cpp called it, but an empty inline's call
-    // leaves no bytes, so nothing shows where: this call may not be the original's, only one that gives its copy
-    CDraw::InitialiseFog();
-
-    CGame::Initialise("DATA\\GTA.DAT");
-
-    AudioEngine.Restart();
-
-    if (FrontEndMenuManager.WantsToLoad)
-    {
-        FrontEndMenuManager.m_WantsToRestartGame = true;
-    }
-}
-
-void DoFade()
-{
-    if (TIMER_PAUSED)
-        return;
-
-    if (JustLoadedDontFadeInYet == true)
-    {
-        TimeStartedCountingForFade = CTimer::GetTimeInMilliseconds();
-        JustLoadedDontFadeInYet = false;
-    }
-
-    if (StillToFadeOut == true)
-    {
-        if (CTimer::GetTimeInMilliseconds() - TimeStartedCountingForFade > TimeToStayFadedBeforeFadeOut)
-        {
-            StillToFadeOut = false;
-            TheCamera.Fade(LOAD_FADE_IN_TIME, CCamera::FADE_IN);
-            TheCamera.ProcessFade();
-            TheCamera.ProcessMusicFade();
-        }
-        else
-        {
-            TheCamera.SetFadeColour(0, 0, 0);
-            TheCamera.Fade(0.0f, CCamera::FADE_OUT);
-            TheCamera.ProcessFade();
-        }
-    }
-
-    // tested as a truth value, the alpha clamped with MAX, on the PS2 (246220, 2462d4)
-    if (CDraw::FadeValue)
-    {
-        CRGBA FadeColour;
-        Int32 FadeVal32 = CDraw::FadeValue;
-        CRect ScreenRect;
-
-        if (TheCamera.m_FadeTargetIsSplashScreen)
-            FadeVal32 = 0;
-
-        if (FadeVal32 == 0)
-        {
-            FadeColour.alpha = 0;
-            FadeColour.blue = 0;
-            FadeColour.green = 0;
-            FadeColour.red = 0;
-        }
-        else
-        {
-            FadeColour.red = CDraw::FadeRed * FadeVal32 / FadeVal32;
-            FadeColour.green = CDraw::FadeGreen * FadeVal32 / FadeVal32;
-            FadeColour.blue = CDraw::FadeBlue * FadeVal32 / FadeVal32;
-            FadeColour.alpha = MAX(0, FadeVal32);
-        }
-
-        // the PS2's whole screen, no margin (2462e8)
-        ScreenRect.left = 0.0f;
-        ScreenRect.right = SCREEN_WIDTH;
-        ScreenRect.top = 0.0f;
-        ScreenRect.bottom = SCREEN_HEIGHT;
-
-        CSprite2d::DrawRect(ScreenRect, FadeColour);
-    }
-}
-
 void FrontendIdle()
 {
     CDraw::CalculateAspectRatio();
@@ -1297,12 +1052,11 @@ void Idle(void *param)
     DoRWStuffEndOfFrame();
 }
 
-#ifdef GTA_PS2
 // The fog override is shared with the PS2 post-effects renderer at 0x00515DE0.
 extern bool gUsePostEffectFogOverride;
 extern RwUInt32 gPostEffectFogShade;
 extern RwInt32 gPostEffectFarClip;
-RwRGBA gFrameClearColour;
+bool gMemoryCardCheckedAtStartup;
 
 static inline void BeginWorldFrame()
 {
@@ -1462,7 +1216,260 @@ void RunGame()
         loadSavedGame = false;
     }
 }
-#endif
+
+void PrintRwUsageInfo()
+{
+}
+
+void MemoryCardVersionCheck()
+{
+}
+
+void TheGame()
+{
+    printf("Into TheGame!!!\n");
+
+    CTimer::Initialise();
+
+    CGame::Initialise("DATA\\GTA.DAT");
+
+    LoadingScreen("Starting Game", NULL, NULL);
+}
+
+void RenderScene()
+{
+    bool bUnderWater = CWeather::UnderWaterness > 0.0f;
+
+    // statics of the function in libGTASA's DWARF (3278, 3283), not of the file; mobile's code doesn't use them
+    static float gBufferFixAmount = 256.0f;  // PS2 value at 0x006662B0
+    static float smallestZUnit = 1.0f / 16777216.0f;
+
+    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, (void *)NULL);
+    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)FALSE);
+    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
+    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)FALSE);
+
+    if (CMirrors::TypeOfMirror == CMirrors::MIRTYPE_NONE)
+    {
+        CMovingThings::Render_BeforeClouds();
+        CClouds::Render();
+    }
+
+    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)TRUE);
+    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)TRUE);
+    RwRenderStateSet(rwRENDERSTATESHADEMODE, (void *)rwSHADEMODEGOURAUD);
+
+    CCarFXRenderer::PreRenderUpdate();
+    RenderPreWorldFilter();
+
+    CRenderer::RenderRoads();
+
+    CCoronas::RenderReflections();
+
+    CRenderer::RenderEverythingBarRoads();
+    RenderPostWorldFilter();
+
+    g_breakMan.Render(false);
+
+    CRenderer::RenderFadingInUnderwaterEntities();
+
+    if (!bUnderWater)
+    {
+        RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLNONE);
+        CWaterLevel::RenderWater();
+        RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLBACK);
+    }
+
+    CRenderer::RenderFadingInEntities();
+
+    if (!CMirrors::bRenderingReflection)
+    {
+        float zFix = smallestZUnit * gBufferFixAmount;
+        float clipNearOld = RwCameraGetNearClipPlane(Scene.camera);
+        float lookDownAmount = TheCamera.Cams[TheCamera.ActiveCam].Front.z;
+        lookDownAmount = lookDownAmount > 0.0f ? 0.0f : -lookDownAmount;
+        zFix += (zFix * 0.25f - zFix) * lookDownAmount;
+        float n = zFix * (RwCameraGetFarClipPlane(Scene.camera) - clipNearOld);
+
+        (RwCameraEndUpdate)(Scene.camera);
+        RwCameraSetNearClipPlane(Scene.camera, clipNearOld + n);
+        (RwCameraBeginUpdate)(Scene.camera);
+
+        CShadows::UpdateStaticShadows();
+        CShadows::RenderStaticShadows();
+        CShadows::RenderStoredShadows();
+
+        (RwCameraEndUpdate)(Scene.camera);
+        RwCameraSetNearClipPlane(Scene.camera, clipNearOld);
+        (RwCameraBeginUpdate)(Scene.camera);
+    }
+
+    g_breakMan.Render(true);
+
+    CPlantMgr::Render();
+
+    RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLNONE);
+
+    if (CMirrors::TypeOfMirror == CMirrors::MIRTYPE_NONE)
+    {
+        CClouds::RenderBottomFromHeight();
+        CWeather::RenderRainStreaks();
+        CCoronas::RenderSunReflection();
+    }
+
+    if (bUnderWater)
+    {
+        RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLNONE);
+        CWaterLevel::RenderWater();
+        RwRenderStateSet(rwRENDERSTATECULLMODE, (void *)rwCULLMODECULLBACK);
+    }
+
+    CWaterLevel::RenderWaterFog();
+    CClouds::MovingFogRender();
+    CClouds::VolumetricCloudsRender();
+}
+
+// PC-only stubs with no name or use in any source (was FAKEMATCH PC #2912; closed as unimprovable, maintainer
+// 2026-11-19) EmptyMainFunction2 and EmptyMainFunction3 are written as free functions with
+// invented names:
+// nothing in the exe refers to any of them, so their class, names and parameters are unknown, and only their addresses
+// put them here. The first, 53d480, is Draw.h's CDraw::InitialiseFog (called from somewhere in Main.cpp)
+void EmptyMainFunction2() // real name unknown: an empty function nothing calls (was sub_53D5D0)
+{
+}
+
+void RenderDebugShit()
+{
+}
+
+void RenderEffects()
+{
+    CBirds::Render();
+
+    CSkidmarks::Render();
+
+    CRopes::Render();
+
+    CGlass::Render();
+
+    CMovingThings::Render();
+
+    CVisibilityPlugins::RenderReallyDrawLastObjects();
+
+    CCoronas::Render();
+
+    g_fx.Render(TheCamera.m_pRwCamera, false);
+
+    CWaterCannons::Render();
+
+    // (PC's RenderWaterFog, MovingFogRender and VolumetricCloudsRender aren't called here on the PS2: 246fd0 goes on
+    // to the search lights)
+
+    if (CHeli::GetNumberOfHeliSearchLights() || CTheScripts::GetNumberOfSearchLights())
+    {
+        CHeli::Pre_SearchLightCone();
+        CHeli::RenderAllHeliSearchLights();
+        CTheScripts::RenderAllSearchLights();
+        CHeli::Post_SearchLightCone();
+    }
+
+    CWeaponEffects::Render();
+
+    // (PC's DrawTriangleForMouseRecruitPed is gone: the PS2 has no mouse lock-on)
+
+    CSpecialFX::Render();
+    CVehicleRecording::Render();
+
+    CPointLights::RenderFogEffect();
+
+    CRenderer::RenderFirstPersonVehicle();
+
+    CPostEffects::Render();
+}
+
+void Render2dStuff()
+{
+    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)FALSE);
+    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
+    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
+    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
+    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
+    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
+
+    CPopCycle::Display();
+
+    CPickups::RenderPickUpText();
+
+    if (TheCamera.m_WideScreenOn && !FrontEndMenuManager.m_PrefsUseWideScreen)
+    {
+        TheCamera.DrawBordersForWideScreen();
+    }
+
+    // The scope borders use the fixed PS2 viewport dimensions.
+    eWeaponType weaponType;
+    CPed *pPed = FindPlayerPed();
+    if (pPed)
+        weaponType = pPed->GetWeapon()->m_eWeaponType;
+
+    Int16 mode = TheCamera.Cams[TheCamera.ActiveCam].Mode;
+    bool bFirstPersonWeapon = false;
+    if (mode == CCam::MODE_SNIPER || mode == CCam::MODE_SNIPER_RUNABOUT || mode == CCam::MODE_ROCKETLAUNCHER ||
+        mode == CCam::MODE_ROCKETLAUNCHER_RUNABOUT || mode == CCam::MODE_CAMERA ||
+        mode == CCam::MODE_HELICANNON_1STPERSON)
+        bFirstPersonWeapon = true;
+
+    if ((weaponType == WEAPONTYPE_SNIPERRIFLE || weaponType == WEAPONTYPE_ROCKET) && bFirstPersonWeapon)
+    {
+        CRGBA black(0, 0, 0, 255);
+
+        if (weaponType == WEAPONTYPE_ROCKET)
+        {
+            CSprite2d::DrawRect(CRect(0.0f, 0.0f, SCREEN_WIDTH, SCREEN_HEIGHT / 2.0f - ROCKET_SCOPE_CLEAR_TOP),
+                                black);
+            CSprite2d::DrawRect(CRect(0.0f, SCREEN_HEIGHT / 2.0f + ROCKET_SCOPE_CLEAR_BOTTOM,
+                                      SCREEN_WIDTH, SCREEN_HEIGHT),
+                                black);
+        }
+        else
+        {
+            CSprite2d::DrawRect(CRect(0.0f, 0.0f, SCREEN_WIDTH, SCREEN_HEIGHT / 2.0f - SNIPER_SCOPE_CLEAR_HALF_HEIGHT),
+                                black);
+            CSprite2d::DrawRect(CRect(0.0f, SCREEN_HEIGHT / 2.0f + SNIPER_SCOPE_CLEAR_HALF_HEIGHT,
+                                      SCREEN_WIDTH, SCREEN_HEIGHT),
+                                black);
+        }
+        CSprite2d::DrawRect(CRect(0.0f, 0.0f, SCREEN_WIDTH / 2.0f - SCOPE_CLEAR_HALF_WIDTH, SCREEN_HEIGHT), black);
+        CSprite2d::DrawRect(CRect(SCREEN_WIDTH / 2.0f + SCOPE_CLEAR_HALF_WIDTH, 0.0f,
+                                  SCREEN_WIDTH, SCREEN_HEIGHT),
+                            black);
+    }
+
+    AudioEngine.DisplayRadioStationName();
+
+    CHud::Draw();
+
+    CSpecialFX::Render2DFXs();
+    CUserDisplay::OnscnTimer.ProcessForDisplay();
+    CMessages::Display(true);
+    CDarkel::DrawMessages();
+    CGarages::PrintMessages();
+    RenderFontBuffer();
+}
+
+void drawMenu()
+{
+    if (FrontEndMenuManager.m_bMenuActive)
+        FrontEndMenuManager.DrawFrontEnd();
+}
+
+void Render2dStuffAfterFade()
+{
+    CHud::DrawAfterFade();
+
+    CMessages::Display(false);
+    RenderFontBuffer();
+    CCredits::Render();
+}
 
 RsEventStatus AppEventHandler(RsEvent event, void *param)
 {

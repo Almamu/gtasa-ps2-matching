@@ -69,18 +69,18 @@ typedef struct
     float scale;
 } WeaponPickupDisplay;
 
+CPickup CPickups::aPickUps[NUMPICKUPS];
+UInt16 CPickups::NumMessages;
+UInt16 CPickups::CollectedPickUpIndex;
+CPickupMessage CPickups::aMessages[NUMPICKUPMESSAGES];
+Int32 CPickups::aPickUpsCollected[NUMCOLLECTEDPICKUPS];
+bool CPickups::bPickUpcamActivated;
 // defined last to first of the original's .bss (978618-97d66f), as the precompiled header lays out the last defined first
 CVector CPickups::StaticCamCoors;
-Int32 CollectPickupBuffer;
-Int32 CPickups::PlayerOnWeaponPickup;
-CPickup CPickups::aPickUps[NUMPICKUPS];
-CPickupMessage CPickups::aMessages[NUMPICKUPMESSAGES];
-UInt16 CPickups::NumMessages;
-Int32 CPickups::aPickUpsCollected[NUMCOLLECTEDPICKUPS];
-UInt16 CPickups::CollectedPickUpIndex;
-bool CPickups::bPickUpcamActivated;
 CEntity *CPickups::pPlayerVehicle;
 UInt32 CPickups::StaticCamStartTime;
+Int32 CPickups::PlayerOnWeaponPickup;
+Int32 CollectPickupBuffer;
 uint8 CPickups::DisplayHelpMessage = 10;
 
 UInt16 AmmoForWeapon_OnStreet[47] = {0,  1,  1,  1, 1, 1,   1,   1,  1,  1,   1,   1,  1,  1,  1,  1,

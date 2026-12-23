@@ -63,6 +63,30 @@ void CRemote::GivePlayerRemoteControlledCar(float CoorX, float CoorY, float Coor
     TheCamera.SetZoomValueCamStringScript(SCRIPT_ZOOM_TWO);
 }
 
+// Equivalent: one byte differs, in the inlined CPool::GetIndex: the original reads the flags as [edx + ecx] (index first), and this
+// gives [ecx + edx]. The out-of-line copy of CPool<CVehicle, CHeli>::GetIndex (424160) differs the same way, while
+// CPools::GetVehicleRef matches. Tried in Pool.h without change: the operands of the `+` swapped, `|`, `index * 256`,
+// an unsigned index, a local for the flag, a local for m_aFlags, GetJustIndex, index[m_aFlags], dividing the byte
+// difference by sizeof(S); and here, passing GetIndex's result straight to RemoveEntityFromList
+void CRemote::TakeRemoteControlledCarFromPlayer(bool bCreateExplosion)
+{
+    Int32 VehiclePoolIndex;
+
+    if (CWorld::Players[CWorld::PlayerInFocus].pRemoteVehicle->GetVehicleCreatedBy() == MISSION_VEHICLE)
+    {
+        CWorld::Players[CWorld::PlayerInFocus].pRemoteVehicle->SetVehicleCreatedBy(RANDOM_VEHICLE);
+        VehiclePoolIndex = CPools::GetVehiclePool().GetIndex(CWorld::Players[CWorld::PlayerInFocus].pRemoteVehicle);
+        CTheScripts::MissionCleanUp.RemoveEntityFromList(VehiclePoolIndex, CLEANUP_CAR);
+    }
+
+    CWorld::Players[CWorld::PlayerInFocus].pRemoteVehicle->m_nVehicleFlags.bIsLocked = false;
+
+    CWorld::Players[CWorld::PlayerInFocus].TimeOfRemoteVehicleExplosion = CTimer::GetTimeInMilliseconds();
+    CWorld::Players[CWorld::PlayerInFocus].bAfterRemoteVehicleExplosion = true;
+    CWorld::Players[CWorld::PlayerInFocus].bCreateRemoteVehicleExplosion = bCreateExplosion;
+    CWorld::Players[CWorld::PlayerInFocus].bFadeAfterRemoteVehicleExplosion = true;
+}
+
 void CRemote::TakeRemoteControlOfCar(CVehicle *pVehicle)
 {
     bool bJumpFromCarToCar = false;
@@ -106,28 +130,4 @@ void CRemote::TakeRemoteControlOfCar(CVehicle *pVehicle)
         TheCamera.TakeControl(pVehicle, CCam::MODE_CAM_ON_A_STRING, CCamera::TRANS_INTERPOLATION, 1);
 
     TheCamera.SetZoomValueCamStringScript(SCRIPT_ZOOM_TWO);
-}
-
-// Equivalent: one byte differs, in the inlined CPool::GetIndex: the original reads the flags as [edx + ecx] (index first), and this
-// gives [ecx + edx]. The out-of-line copy of CPool<CVehicle, CHeli>::GetIndex (424160) differs the same way, while
-// CPools::GetVehicleRef matches. Tried in Pool.h without change: the operands of the `+` swapped, `|`, `index * 256`,
-// an unsigned index, a local for the flag, a local for m_aFlags, GetJustIndex, index[m_aFlags], dividing the byte
-// difference by sizeof(S); and here, passing GetIndex's result straight to RemoveEntityFromList
-void CRemote::TakeRemoteControlledCarFromPlayer(bool bCreateExplosion)
-{
-    Int32 VehiclePoolIndex;
-
-    if (CWorld::Players[CWorld::PlayerInFocus].pRemoteVehicle->GetVehicleCreatedBy() == MISSION_VEHICLE)
-    {
-        CWorld::Players[CWorld::PlayerInFocus].pRemoteVehicle->SetVehicleCreatedBy(RANDOM_VEHICLE);
-        VehiclePoolIndex = CPools::GetVehiclePool().GetIndex(CWorld::Players[CWorld::PlayerInFocus].pRemoteVehicle);
-        CTheScripts::MissionCleanUp.RemoveEntityFromList(VehiclePoolIndex, CLEANUP_CAR);
-    }
-
-    CWorld::Players[CWorld::PlayerInFocus].pRemoteVehicle->m_nVehicleFlags.bIsLocked = false;
-
-    CWorld::Players[CWorld::PlayerInFocus].TimeOfRemoteVehicleExplosion = CTimer::GetTimeInMilliseconds();
-    CWorld::Players[CWorld::PlayerInFocus].bAfterRemoteVehicleExplosion = true;
-    CWorld::Players[CWorld::PlayerInFocus].bCreateRemoteVehicleExplosion = bCreateExplosion;
-    CWorld::Players[CWorld::PlayerInFocus].bFadeAfterRemoteVehicleExplosion = true;
 }

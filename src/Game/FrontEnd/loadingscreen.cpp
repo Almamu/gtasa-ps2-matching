@@ -60,6 +60,8 @@ extern "C" int RemoveIntcHandler(int, int);
 extern "C" int _gp;
 extern "C" void _rwDMAYieldCallbackSet(void (*)(RwBool, RwUInt32));
 extern "C" RpWorld *RwCameraGetWorld(const RwCamera *camera);
+void LoadingThreadDMAWait(RwBool, RwUInt32);
+int LoadingScreenVBlankHandler(int);
 
 // The numbers left bare in this file (PC #4452) are Android's literals too: percentages out of 100.0f, alpha out of 255
 // (the fades and the loading tune's volume follow it), seconds as RsTimer's milliseconds / 1000.0f, the white
@@ -68,25 +70,25 @@ extern "C" RpWorld *RwCameraGetWorld(const RwCamera *camera);
 
 CSprite2d CLoadingScreen::m_aSplashes[NUM_LOADING_SPLASHES];
 float CLoadingScreen::m_timeSinceLastScreen;
-bool CLoadingScreen::m_bReadyToDelete;
-volatile bool CLoadingScreen::m_bSignalDelete;
-float CLoadingScreen::m_TimeBarAppeared;
-float CLoadingScreen::m_TimeStartedLoading;
-float CLoadingScreen::m_PercentLoaded;
-float CLoadingScreen::m_PauseTime;
-float CLoadingScreen::m_ClockTimeOnPause;
-float CLoadingScreen::m_StartFadeTime;
-uint8 CLoadingScreen::m_FadeAlpha;
-bool CLoadingScreen::m_bFadeOutCurrSplashToBlack;
-bool CLoadingScreen::m_bFadeInNextSplashFromBlack;
-bool CLoadingScreen::m_bLegalScreen;
-bool CLoadingScreen::m_bFading;
-volatile bool CLoadingScreen::m_bForceShutdown;
+volatile bool CLoadingScreen::m_bActive;
+volatile bool CLoadingScreen::m_bWantToPause;
 // The labels have m_bPaused and m_bWantToPause the other way round. Android's declaration order and what Continue does
 // with the two say it's these.
 volatile bool CLoadingScreen::m_bPaused;
-volatile bool CLoadingScreen::m_bWantToPause;
-volatile bool CLoadingScreen::m_bActive;
+volatile bool CLoadingScreen::m_bForceShutdown;
+bool CLoadingScreen::m_bFading;
+bool CLoadingScreen::m_bLegalScreen;
+bool CLoadingScreen::m_bFadeInNextSplashFromBlack;
+bool CLoadingScreen::m_bFadeOutCurrSplashToBlack;
+uint8 CLoadingScreen::m_FadeAlpha;
+float CLoadingScreen::m_StartFadeTime;
+float CLoadingScreen::m_ClockTimeOnPause;
+float CLoadingScreen::m_PauseTime;
+float CLoadingScreen::m_PercentLoaded;
+float CLoadingScreen::m_TimeStartedLoading;
+float CLoadingScreen::m_TimeBarAppeared;
+volatile bool CLoadingScreen::m_bSignalDelete;
+bool CLoadingScreen::m_bReadyToDelete;
 char CLoadingScreen::m_LoadingGxtMsg1[80];
 char CLoadingScreen::m_LoadingGxtMsg2[80];
 char CLoadingScreen::m_PopUpMessage[16];
@@ -101,6 +103,59 @@ int32 CLoadingScreen::m_VBlankSema = -1;
 int32 CLoadingScreen::m_PauseSema = -1;
 int32 CLoadingScreen::m_FinishedSema = -1;
 float CLoadingScreen::m_BarHiddenTime;
+
+// The PS2's starts the loading screen's thread, a priority under the main thread's (0x592530)
+void CLoadingScreen::Init(bool bLegalScreen)
+{
+    if (!m_bActive)
+    {
+        ThreadParam param;
+        ThreadParam status;
+        SemaParam sema;
+
+        m_MainThreadId = GetThreadId();
+        m_pThreadStack = (uint8 *)CMemoryMgr::MallocAlign(0x1000, 16, 0);
+        // the stack's end marks
+        m_pThreadStack[0xFFE] = 0xAB;
+        m_pThreadStack[0xFFF] = 0xCD;
+        ReferThreadStatus(m_MainThreadId, &status);
+        ChangeThreadPriority(m_MainThreadId, status.currentPriority + 1);
+        param.entry = LoadingScreenThread;
+        param.stack = m_pThreadStack;
+        param.stackSize = 0x1000;
+        param.initPriority = status.currentPriority;
+        param.gpReg = &_gp;
+        m_ThreadId = CreateThread(&param);
+        m_bSignalDelete = false;
+        m_bReadyToDelete = false;
+        sema.initCount = 0;
+        sema.maxCount = 255;
+        m_VBlankSema = CreateSema(&sema);
+        sema.maxCount = 1;
+        m_FinishedSema = CreateSema(&sema);
+        sema.maxCount = 1;
+        m_PauseSema = CreateSema(&sema);
+        m_LoadingGxtMsg1[0] = 0;
+        m_LoadingGxtMsg2[0] = 0;
+        m_PopUpMessage[0] = 0;
+        CMemoryMgr::LockScratchPad();
+        m_bForceShutdown = false;
+        m_bLegalScreen = false;
+        LoadSplashes();
+        if (bLegalScreen)
+        {
+            m_currDisplayedSplash = -1;
+            m_TimeStartedLoading = GetClockTime(false);
+            m_PauseTime = 0.0f;
+        }
+        DisplayNextSplash();
+        m_bFadeInNextSplashFromBlack = true;
+        m_bActive = true;
+        m_bLegalScreen = bLegalScreen;
+        m_VBlankHandlerId = AddIntcHandler(INTC_VBLANK_S, LoadingScreenVBlankHandler, 0);
+        StartThread(m_ThreadId, NULL);
+    }
+}
 
 // The PS2's stops the loading screen's thread and frees what Init made for it (0x5926D0)
 void CLoadingScreen::Shutdown(bool bForce)
@@ -130,6 +185,33 @@ void CLoadingScreen::Shutdown(bool bForce)
             if (m_aSplashes[i].mpTexture)
                 m_aSplashes[i].Delete();
         }
+    }
+}
+
+// The PS2's waits for the loading screen's thread to stop (0x5927D0)
+void CLoadingScreen::Pause()
+{
+    if (m_bActive && !m_bWantToPause && !m_bPaused)
+    {
+        m_bWantToPause = true;
+        while (!m_bPaused)
+            ;
+        m_ClockTimeOnPause = GetClockTime(true);
+    }
+}
+
+void CLoadingScreen::Continue()
+{
+    if (!m_bActive)
+        return;
+
+    m_bWantToPause = false;
+
+    if (m_bPaused)
+    {
+        m_bPaused = false;
+        m_PauseTime += GetClockTime(true) - m_ClockTimeOnPause;
+        SignalSema(m_PauseSema);  // the PS2 lets the loading screen's thread go on (0x592870)
     }
 }
 
@@ -212,6 +294,53 @@ void CLoadingScreen::RenderSplash()
     }
 }
 
+extern "C" uint64 GetTimerSystemTime(void);
+
+// The PS2's hides the bar while the next splash fades in from black, and for LOADING_BAR_HIDE_TIME after (0x592A40)
+void CLoadingScreen::RenderLoadingBar()
+{
+    CRGBA BarColor;
+
+    BarColor.red = HudColour.GetRGBA(HUD_COLOUR_WHITE).red;
+    BarColor.green = HudColour.GetRGBA(HUD_COLOUR_WHITE).green;
+    BarColor.blue = HudColour.GetRGBA(HUD_COLOUR_WHITE).blue;
+
+    if (!m_bLegalScreen)
+    {
+        if (m_bReadyToDelete)
+            BarColor.alpha = 0;
+        else if (m_bFadeInNextSplashFromBlack)
+        {
+            BarColor.alpha = 0;
+            m_BarHiddenTime = -1.0f;
+        }
+        else
+        {
+            if (m_BarHiddenTime == -1.0f)
+                m_BarHiddenTime = GetClockTime(false);
+            BarColor.alpha = 0;
+            if (m_BarHiddenTime > 0.0f)
+            {
+                if (GetClockTime(false) - m_BarHiddenTime > LOADING_BAR_HIDE_TIME)
+                    m_BarHiddenTime = 0.0f;
+            }
+            else
+                BarColor.alpha = 255;
+        }
+    }
+    else
+        BarColor.alpha = 0;
+
+    if (BarColor.alpha > 0 && !m_bLegalScreen)
+    {
+        CSprite2d::DrawBarChart(LOADING_BAR_PS2_X, LOADING_BAR_PS2_Y, LOADING_BAR_PS2_WIDTH, LOADING_BAR_PS2_HEIGHT,
+                                m_PercentLoaded, 0, false, true, BarColor, CRGBA(0, 0, 0, 0));
+
+        if (m_TimeBarAppeared == 0.0f)
+            m_TimeBarAppeared = GetClockTime(false);
+    }
+}
+
 // The PS2's (0x592C20) has no PC splashes to pick (nvidia, eax, the PC title): its first is loadscuk, and it frees the
 // txd once the textures are set
 void CLoadingScreen::LoadSplashes()
@@ -271,226 +400,6 @@ void CLoadingScreen::LoadSplashes()
     CFileMgr::SetDir("");
 }
 
-void CLoadingScreen::DisplayMessage(const char *pMsg)
-{
-    strcpy(m_PopUpMessage, pMsg);
-}
-
-void CLoadingScreen::SetLoadingBarMsg(const char *pMsg, const char *pMsg2)
-{
-    if (pMsg)
-        AsciiToGxtChar(pMsg, m_LoadingGxtMsg1);
-    else
-        m_LoadingGxtMsg1[0] = 0;
-
-    if (pMsg2)
-        AsciiToGxtChar(pMsg2, m_LoadingGxtMsg2);
-    else
-        m_LoadingGxtMsg2[0] = 0;
-}
-
-extern "C" uint64 GetTimerSystemTime(void);
-
-float CLoadingScreen::GetClockTime(bool bRealTime)
-{
-    // the parentheses load bRealTime after the fmul, as the original does. They're the original's: libGTASA's 1063 has
-    // the call at 16 and the divide at 25, one character after `\tfloat time = ` and none before the `/`, and 1069's
-    // subtraction at 15 and the load at 17 are `\t\treturn time - m_PauseTime;` (Android's `-=` puts them 3 apart).
-    // Two returns: libGTASA's epilogue is on the closing brace (1070:1), the test on 1066 and the subtraction at depth 2
-    // on 1069, which this if/else gives under r15c line for line
-    // the PS2 reads the system time and divides by its ticks a millisecond itself (0x59330C, 147456)
-    float time = (GetTimerSystemTime() / 147456.0f / 1000.0f);
-
-    if (bRealTime)
-        return time;
-    else
-        return time - m_PauseTime;
-}
-
-// the loading screen's thread's DMA waits: it lets the main thread have the scratchpad until the next vblank (0x593490)
-void LoadingThreadDMAWait(RwBool, RwUInt32)
-{
-    if (CLoadingScreen::m_ThreadId == GetThreadId())
-    {
-        CMemoryMgr::ReleaseScratchPad();
-        WaitSema(CLoadingScreen::m_VBlankSema);
-        CMemoryMgr::LockScratchPad();
-    }
-}
-
-// the loading screen's thread (0x593370)
-void LoadingScreenThread(void *)
-{
-    _rwDMAYieldCallbackSet(LoadingThreadDMAWait);
-    for (;;)
-    {
-        // the camera's begin update as RenderWare's own does it, inlined (0x5933B0)
-        RwCamera *pCamera = Scene.camera;
-        RWSRCGLOBAL(curCamera) = pCamera;
-        RWSRCGLOBAL(curWorld) = RwCameraGetWorld(pCamera);
-        RWSRCGLOBAL(renderFrame)++;
-        pCamera = RWSRCGLOBAL(stdFunc[rwSTANDARDCAMERABEGINUPDATE])(NULL, pCamera, 0) ? pCamera : NULL;
-        if (pCamera)
-        {
-            DefinedState2d();
-            CLoadingScreen::Update();
-            CLoadingScreen::RenderSplash();
-            CLoadingScreen::RenderLoadingBar();
-            (RwCameraEndUpdate)(Scene.camera);
-            RsCameraShowRaster(Scene.camera);
-        }
-        if (CLoadingScreen::m_bWantToPause)
-        {
-            CLoadingScreen::m_bPaused = true;
-            CMemoryMgr::ReleaseScratchPad();
-            WaitSema(CLoadingScreen::m_PauseSema);
-            CMemoryMgr::LockScratchPad();
-        }
-        if (CLoadingScreen::m_bForceShutdown || (CLoadingScreen::m_bReadyToDelete && !CLoadingScreen::m_bFading))
-        {
-            SignalSema(CLoadingScreen::m_FinishedSema);
-            ExitThread();
-        }
-    }
-}
-
-// the vblank handler (0x5934E0), ending in eekernel.h's ExitHandler(): sync.l, ei
-int LoadingScreenVBlankHandler(int)
-{
-    iSignalSema(CLoadingScreen::m_VBlankSema);
-    asm volatile("sync.l\n ei"); // ExitHandler()
-    return 0;
-}
-
-// The PS2's starts the loading screen's thread, a priority under the main thread's (0x592530)
-#ifdef GTA_PS2
-void CLoadingScreen::Init(bool bLegalScreen)
-#else
-void CLoadingScreen::Init(bool bLegalScreen, bool dont_reload)
-#endif
-{
-    if (!m_bActive)
-    {
-        ThreadParam param;
-        ThreadParam status;
-        SemaParam sema;
-
-        m_MainThreadId = GetThreadId();
-        m_pThreadStack = (uint8 *)CMemoryMgr::MallocAlign(0x1000, 16, 0);
-        // the stack's end marks
-        m_pThreadStack[0xFFE] = 0xAB;
-        m_pThreadStack[0xFFF] = 0xCD;
-        ReferThreadStatus(m_MainThreadId, &status);
-        ChangeThreadPriority(m_MainThreadId, status.currentPriority + 1);
-        param.entry = LoadingScreenThread;
-        param.stack = m_pThreadStack;
-        param.stackSize = 0x1000;
-        param.initPriority = status.currentPriority;
-        param.gpReg = &_gp;
-        m_ThreadId = CreateThread(&param);
-        m_bSignalDelete = false;
-        m_bReadyToDelete = false;
-        sema.initCount = 0;
-        sema.maxCount = 255;
-        m_VBlankSema = CreateSema(&sema);
-        sema.maxCount = 1;
-        m_FinishedSema = CreateSema(&sema);
-        sema.maxCount = 1;
-        m_PauseSema = CreateSema(&sema);
-        m_LoadingGxtMsg1[0] = 0;
-        m_LoadingGxtMsg2[0] = 0;
-        m_PopUpMessage[0] = 0;
-        CMemoryMgr::LockScratchPad();
-        m_bForceShutdown = false;
-        m_bLegalScreen = false;
-        LoadSplashes();
-        if (bLegalScreen)
-        {
-            m_currDisplayedSplash = -1;
-            m_TimeStartedLoading = GetClockTime(false);
-            m_PauseTime = 0.0f;
-        }
-        DisplayNextSplash();
-        m_bFadeInNextSplashFromBlack = true;
-        m_bActive = true;
-        m_bLegalScreen = bLegalScreen;
-        m_VBlankHandlerId = AddIntcHandler(INTC_VBLANK_S, LoadingScreenVBlankHandler, 0);
-        StartThread(m_ThreadId, NULL);
-    }
-}
-
-// The PS2's waits for the loading screen's thread to stop (0x5927D0)
-void CLoadingScreen::Pause()
-{
-    if (m_bActive && !m_bWantToPause && !m_bPaused)
-    {
-        m_bWantToPause = true;
-        while (!m_bPaused)
-            ;
-        m_ClockTimeOnPause = GetClockTime(true);
-    }
-}
-
-void CLoadingScreen::Continue()
-{
-    if (!m_bActive)
-        return;
-
-    m_bWantToPause = false;
-
-    if (m_bPaused)
-    {
-        m_bPaused = false;
-        m_PauseTime += GetClockTime(true) - m_ClockTimeOnPause;
-        SignalSema(m_PauseSema);  // the PS2 lets the loading screen's thread go on (0x592870)
-    }
-}
-
-// The PS2's hides the bar while the next splash fades in from black, and for LOADING_BAR_HIDE_TIME after (0x592A40)
-void CLoadingScreen::RenderLoadingBar()
-{
-    CRGBA BarColor;
-
-    BarColor.red = HudColour.GetRGBA(HUD_COLOUR_WHITE).red;
-    BarColor.green = HudColour.GetRGBA(HUD_COLOUR_WHITE).green;
-    BarColor.blue = HudColour.GetRGBA(HUD_COLOUR_WHITE).blue;
-
-    if (!m_bLegalScreen)
-    {
-        if (m_bReadyToDelete)
-            BarColor.alpha = 0;
-        else if (m_bFadeInNextSplashFromBlack)
-        {
-            BarColor.alpha = 0;
-            m_BarHiddenTime = -1.0f;
-        }
-        else
-        {
-            if (m_BarHiddenTime == -1.0f)
-                m_BarHiddenTime = GetClockTime(false);
-            BarColor.alpha = 0;
-            if (m_BarHiddenTime > 0.0f)
-            {
-                if (GetClockTime(false) - m_BarHiddenTime > LOADING_BAR_HIDE_TIME)
-                    m_BarHiddenTime = 0.0f;
-            }
-            else
-                BarColor.alpha = 255;
-        }
-    }
-    else
-        BarColor.alpha = 0;
-
-    if (BarColor.alpha > 0 && !m_bLegalScreen)
-    {
-        CSprite2d::DrawBarChart(LOADING_BAR_PS2_X, LOADING_BAR_PS2_Y, LOADING_BAR_PS2_WIDTH, LOADING_BAR_PS2_HEIGHT,
-                                m_PercentLoaded, 0, false, true, BarColor, CRGBA(0, 0, 0, 0));
-
-        if (m_TimeBarAppeared == 0.0f)
-            m_TimeBarAppeared = GetClockTime(false);
-    }
-}
-
 // The PS2's only starts the fade: the loading screen's thread draws (0x592E20). Inlined into Update (0x592FC8)
 #pragma auto_inline on
 void CLoadingScreen::DisplayNextSplash()
@@ -509,11 +418,22 @@ void CLoadingScreen::DisplayNextSplash()
 }
 #pragma auto_inline reset
 
-void CLoadingScreen::StartFading()
+void CLoadingScreen::DisplayMessage(const char *pMsg)
 {
-    m_bFading = true;
-    m_FadeAlpha = 0;
-    m_StartFadeTime = GetClockTime(false);
+    strcpy(m_PopUpMessage, pMsg);
+}
+
+void CLoadingScreen::SetLoadingBarMsg(const char *pMsg, const char *pMsg2)
+{
+    if (pMsg)
+        AsciiToGxtChar(pMsg, m_LoadingGxtMsg1);
+    else
+        m_LoadingGxtMsg1[0] = 0;
+
+    if (pMsg2)
+        AsciiToGxtChar(pMsg2, m_LoadingGxtMsg2);
+    else
+        m_LoadingGxtMsg2[0] = 0;
 }
 
 void CLoadingScreen::DisplayPCScreen()
@@ -615,6 +535,84 @@ void CLoadingScreen::Update()
 
         AudioEngine.ServiceLoadingTune(fLoadingTuneFadeVolume);
     }
+}
+
+void CLoadingScreen::StartFading()
+{
+    m_bFading = true;
+    m_FadeAlpha = 0;
+    m_StartFadeTime = GetClockTime(false);
+}
+
+float CLoadingScreen::GetClockTime(bool bRealTime)
+{
+    // the parentheses load bRealTime after the fmul, as the original does. They're the original's: libGTASA's 1063 has
+    // the call at 16 and the divide at 25, one character after `\tfloat time = ` and none before the `/`, and 1069's
+    // subtraction at 15 and the load at 17 are `\t\treturn time - m_PauseTime;` (Android's `-=` puts them 3 apart).
+    // Two returns: libGTASA's epilogue is on the closing brace (1070:1), the test on 1066 and the subtraction at depth 2
+    // on 1069, which this if/else gives under r15c line for line
+    // the PS2 reads the system time and divides by its ticks a millisecond itself (0x59330C, 147456)
+    float time = (GetTimerSystemTime() / 147456.0f / 1000.0f);
+
+    if (bRealTime)
+        return time;
+    else
+        return time - m_PauseTime;
+}
+
+// the loading screen's thread (0x593370)
+void LoadingScreenThread(void *)
+{
+    _rwDMAYieldCallbackSet(LoadingThreadDMAWait);
+    for (;;)
+    {
+        // the camera's begin update as RenderWare's own does it, inlined (0x5933B0)
+        RwCamera *pCamera = Scene.camera;
+        RWSRCGLOBAL(curCamera) = pCamera;
+        RWSRCGLOBAL(curWorld) = RwCameraGetWorld(pCamera);
+        RWSRCGLOBAL(renderFrame)++;
+        pCamera = RWSRCGLOBAL(stdFunc[rwSTANDARDCAMERABEGINUPDATE])(NULL, pCamera, 0) ? pCamera : NULL;
+        if (pCamera)
+        {
+            DefinedState2d();
+            CLoadingScreen::Update();
+            CLoadingScreen::RenderSplash();
+            CLoadingScreen::RenderLoadingBar();
+            (RwCameraEndUpdate)(Scene.camera);
+            RsCameraShowRaster(Scene.camera);
+        }
+        if (CLoadingScreen::m_bWantToPause)
+        {
+            CLoadingScreen::m_bPaused = true;
+            CMemoryMgr::ReleaseScratchPad();
+            WaitSema(CLoadingScreen::m_PauseSema);
+            CMemoryMgr::LockScratchPad();
+        }
+        if (CLoadingScreen::m_bForceShutdown || (CLoadingScreen::m_bReadyToDelete && !CLoadingScreen::m_bFading))
+        {
+            SignalSema(CLoadingScreen::m_FinishedSema);
+            ExitThread();
+        }
+    }
+}
+
+// the loading screen's thread's DMA waits: it lets the main thread have the scratchpad until the next vblank (0x593490)
+void LoadingThreadDMAWait(RwBool, RwUInt32)
+{
+    if (CLoadingScreen::m_ThreadId == GetThreadId())
+    {
+        CMemoryMgr::ReleaseScratchPad();
+        WaitSema(CLoadingScreen::m_VBlankSema);
+        CMemoryMgr::LockScratchPad();
+    }
+}
+
+// the vblank handler (0x5934E0), ending in eekernel.h's ExitHandler(): sync.l, ei
+int LoadingScreenVBlankHandler(int)
+{
+    iSignalSema(CLoadingScreen::m_VBlankSema);
+    asm volatile("sync.l\n ei"); // ExitHandler()
+    return 0;
 }
 
 void CLoadingScreen::DoPCTitleFadeIn()

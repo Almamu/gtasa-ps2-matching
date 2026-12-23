@@ -47,16 +47,16 @@
 // family, worker, big and taxi, disliked), the eyeing chance's one value out of the mask, the attack rolls out of
 // GetRandomNumberInRange(0, 100) and the stand-still task's blend delta
 
-// Android's definitions, with m_State first: the precompiled header lays out the last defined first, and the
-// original has it after the arrays (969a20)
-UInt32 CPedToPlayerConversations::m_State;
+bool CConversations::m_bSettingUpConversation;
 CConversationNode CConversations::m_aNodes[NUM_CONVERSATION_NODES];
 CTempConversationNode CConversations::m_aTempNodes[NUM_TEMP_CONVERSATION_NODES];
 CConversationForPed CConversations::m_aConversations[NUM_CONVERSATIONS];
-bool CConversations::m_bSettingUpConversation;
 CPed *CConversations::m_pSettingUpConversationPed;
 Int32 CConversations::m_SettingUpConversationNumNodes;
 Int32 CConversations::m_AwkwardSayStatus;
+// Android's definitions, with m_State first: the precompiled header lays out the last defined first, and the
+// original has it after the arrays (969a20)
+UInt32 CPedToPlayerConversations::m_State;
 CPed *CPedToPlayerConversations::m_pPed;
 UInt32 CPedToPlayerConversations::m_Topic;
 UInt32 CPedToPlayerConversations::m_StartTime;

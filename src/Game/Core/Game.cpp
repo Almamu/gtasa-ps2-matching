@@ -163,6 +163,12 @@ bool CGame::InitialiseOnceBeforeRW()
 
 extern void WriteVideoCardCapsFile();
 
+// the RenderWare PS2 driver's plugin offsets the PS2's memory moving reads (names invented): the mesh cache in each
+// geometry (plugin 0x50f, registered at 396e78) and the sky driver's raster extension, whose first word counts the
+// DMA's references to the raster's pixels
+extern RwInt32 meshCacheGeometryOffset;
+extern RwInt32 skyRasterExt;
+
 void CGame::ShutdownRenderWare()
 {
     int32 i;
@@ -734,91 +740,6 @@ bool MoveColModelMemory(CColModel &colModel, bool bQuit)
     return false;
 }
 
-// inlined into CGame::TidyUpMemory on the PS2 (2446f0), as TidyUpModelInfo2 is
-inline RpGeometry *MoveGeometryMemory(RpGeometry *pGeom)
-{
-    RpGeometry *pNewGeom = (RpGeometry *)CMemoryMgr::MoveMemory(pGeom);
-    s_native offset;
-
-    if (pNewGeom != pGeom)
-    {
-        offset = (s_native)pNewGeom - (s_native)pGeom;
-
-        if (pNewGeom->triangles)
-            pNewGeom->triangles = (RpTriangle *)((s_native)pNewGeom->triangles + offset);
-        if (pNewGeom->preLitLum)
-            pNewGeom->preLitLum = (RwRGBA *)((s_native)pNewGeom->preLitLum + offset);
-        if (pNewGeom->texCoords[0])
-            pNewGeom->texCoords[0] = (RwTexCoords *)((s_native)pNewGeom->texCoords[0] + offset);
-        if (pNewGeom->texCoords[1])
-            pNewGeom->texCoords[1] = (RwTexCoords *)((s_native)pNewGeom->texCoords[1] + offset);
-        pNewGeom->morphTarget->parentGeom = pNewGeom;
-        return pNewGeom;
-    }
-    return NULL;
-}
-
-inline bool TidyUpModelInfo2(CEntity *pEntity, bool bQuit)
-{
-    CAtomicModelInfo *pModelInfo = CModelInfo::GetModelInfo(pEntity->GetModelIndex())->AsAtomicModelInfoPtr();
-    if (pModelInfo == NULL)
-        return false;
-
-    RpAtomic *pLodAtomic;
-    RpAtomic *pAtomic = (RpAtomic *)pEntity->GetRwObject();
-    if (pModelInfo->GetNumRefs() > 1)
-        return false;
-
-    pLodAtomic = pModelInfo->GetAtomic();
-    RpGeometry *pGeom = MoveGeometryMemory(pLodAtomic->geometry);
-    if (pGeom)
-    {
-        if (pAtomic->geometry == pLodAtomic->geometry)
-            pAtomic->geometry = pGeom;
-        pLodAtomic->geometry = pGeom;
-        if (bQuit)
-            return true;
-    }
-    return false;
-}
-
-// The PS2's (244410) moves memory about as Vice City's does: it drops the collision and the big buildings while the
-// largest free block stays under 250000 bytes, and loads them back after; its guard is a static
-void CGame::DrasticTidyUpMemory(bool bWait)
-{
-    static bool bInsideFunction;
-    bool bRemovedCollision = false;
-    bool bRemovedBigBuildings = false;
-
-    if (bInsideFunction)
-        return;
-    bInsideFunction = true;
-
-    TidyUpMemory(true, bWait);
-
-    if (CMemoryMgr::GetLargestFreeBlock() < 250000)
-    {
-        CColStore::RemoveAllCollision();
-        bRemovedCollision = true;
-        TidyUpMemory(true, bWait);
-    }
-
-    if (CMemoryMgr::GetLargestFreeBlock() < 250000)
-    {
-        CStreaming::RemoveBigBuildings();
-        bRemovedBigBuildings = true;
-        TidyUpMemory(true, bWait);
-    }
-
-    if (bRemovedCollision)
-        CColStore::LoadCollision(FindPlayerCoors(), true);
-    if (bRemovedBigBuildings)
-        CStreaming::RequestBigBuildings(TheCamera.GetPosition());
-    CStreaming::LoadAllRequestedModels(false);
-
-    bInsideFunction = false;
-}
-
 // 0x243BA0 (name invented): a moved geometry's DMA chain (its tags' qword pointers, the DMA's tag ids in bits 28-30
 // and qword counts in the low half) has its ref tags' addresses moved by Offset too; 0 once one is. It stops at
 // an end, ret or refe tag
@@ -860,12 +781,6 @@ int RelocateDmaChain(uint32 *pTag, s_native Offset)
 
     return bNoRefs;
 }
-
-// the RenderWare PS2 driver's plugin offsets the PS2's memory moving reads (names invented): the mesh cache in each
-// geometry (plugin 0x50f, registered at 396e78) and the sky driver's raster extension, whose first word counts the
-// DMA's references to the raster's pixels
-extern RwInt32 meshCacheGeometryOffset;
-extern RwInt32 skyRasterExt;
 
 // 0x243C40 (name invented): a native geometry's instanced meshes move, those no DMA packet is using (their
 // PS2All header's refCnt), with their DMA chain's data kept quadword aligned and its ref tags moved with it
@@ -1064,6 +979,91 @@ RwTexture *MoveTextureMemoryCB(RwTexture *pTexture, void *pData)
         }
     }
     return pTexture;
+}
+
+// inlined into CGame::TidyUpMemory on the PS2 (2446f0), as TidyUpModelInfo2 is
+inline RpGeometry *MoveGeometryMemory(RpGeometry *pGeom)
+{
+    RpGeometry *pNewGeom = (RpGeometry *)CMemoryMgr::MoveMemory(pGeom);
+    s_native offset;
+
+    if (pNewGeom != pGeom)
+    {
+        offset = (s_native)pNewGeom - (s_native)pGeom;
+
+        if (pNewGeom->triangles)
+            pNewGeom->triangles = (RpTriangle *)((s_native)pNewGeom->triangles + offset);
+        if (pNewGeom->preLitLum)
+            pNewGeom->preLitLum = (RwRGBA *)((s_native)pNewGeom->preLitLum + offset);
+        if (pNewGeom->texCoords[0])
+            pNewGeom->texCoords[0] = (RwTexCoords *)((s_native)pNewGeom->texCoords[0] + offset);
+        if (pNewGeom->texCoords[1])
+            pNewGeom->texCoords[1] = (RwTexCoords *)((s_native)pNewGeom->texCoords[1] + offset);
+        pNewGeom->morphTarget->parentGeom = pNewGeom;
+        return pNewGeom;
+    }
+    return NULL;
+}
+
+inline bool TidyUpModelInfo2(CEntity *pEntity, bool bQuit)
+{
+    CAtomicModelInfo *pModelInfo = CModelInfo::GetModelInfo(pEntity->GetModelIndex())->AsAtomicModelInfoPtr();
+    if (pModelInfo == NULL)
+        return false;
+
+    RpAtomic *pLodAtomic;
+    RpAtomic *pAtomic = (RpAtomic *)pEntity->GetRwObject();
+    if (pModelInfo->GetNumRefs() > 1)
+        return false;
+
+    pLodAtomic = pModelInfo->GetAtomic();
+    RpGeometry *pGeom = MoveGeometryMemory(pLodAtomic->geometry);
+    if (pGeom)
+    {
+        if (pAtomic->geometry == pLodAtomic->geometry)
+            pAtomic->geometry = pGeom;
+        pLodAtomic->geometry = pGeom;
+        if (bQuit)
+            return true;
+    }
+    return false;
+}
+
+// The PS2's (244410) moves memory about as Vice City's does: it drops the collision and the big buildings while the
+// largest free block stays under 250000 bytes, and loads them back after; its guard is a static
+void CGame::DrasticTidyUpMemory(bool bWait)
+{
+    static bool bInsideFunction;
+    bool bRemovedCollision = false;
+    bool bRemovedBigBuildings = false;
+
+    if (bInsideFunction)
+        return;
+    bInsideFunction = true;
+
+    TidyUpMemory(true, bWait);
+
+    if (CMemoryMgr::GetLargestFreeBlock() < 250000)
+    {
+        CColStore::RemoveAllCollision();
+        bRemovedCollision = true;
+        TidyUpMemory(true, bWait);
+    }
+
+    if (CMemoryMgr::GetLargestFreeBlock() < 250000)
+    {
+        CStreaming::RemoveBigBuildings();
+        bRemovedBigBuildings = true;
+        TidyUpMemory(true, bWait);
+    }
+
+    if (bRemovedCollision)
+        CColStore::LoadCollision(FindPlayerCoors(), true);
+    if (bRemovedBigBuildings)
+        CStreaming::RequestBigBuildings(TheCamera.GetPosition());
+    CStreaming::LoadAllRequestedModels(false);
+
+    bInsideFunction = false;
 }
 
 // The PS2's (244530) moves the textures (but the fonts'), the animations, the models and the buildings' and dummies'

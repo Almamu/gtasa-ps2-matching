@@ -20,7 +20,6 @@
 #include "replay.h"
 
 Int32 CVehicleRecording::NumPlayBackFiles;
-CVehicleRecordingStreaming CVehicleRecording::StreamingArray[MAX_RECORDINGS];
 CVehicle *CVehicleRecording::pVehicleForPlayback[MAX_PLAYBACKS];
 UInt8 *CVehicleRecording::pPlaybackBuffer[MAX_PLAYBACKS];
 Int32 CVehicleRecording::PlaybackIndex[MAX_PLAYBACKS];
@@ -31,8 +30,9 @@ bool CVehicleRecording::bPlaybackGoingOn[MAX_PLAYBACKS];
 bool CVehicleRecording::bPlaybackLooped[MAX_PLAYBACKS];
 bool CVehicleRecording::bPlaybackPaused[MAX_PLAYBACKS];
 bool CVehicleRecording::bUseCarAI[MAX_PLAYBACKS];
-UInt8 CVehicleRecording::DisplayMode[MAX_PLAYBACKS];
 Int32 CVehicleRecording::PlayBackStreamingIndex[MAX_PLAYBACKS];
+UInt8 CVehicleRecording::DisplayMode[MAX_PLAYBACKS];
+CVehicleRecordingStreaming CVehicleRecording::StreamingArray[MAX_RECORDINGS];
 
 void CVehicleRecording::InitAtStartOfGame()
 {

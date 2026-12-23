@@ -4695,7 +4695,6 @@ func_003C19E8 = 0x003C19E8; // type:func
 func_003C1BF0 = 0x003C1BF0; // type:func
 func_003C1D48 = 0x003C1D48; // type:func
 func_003C1DB0 = 0x003C1DB0; // type:func
-func_003C1F30 = 0x003C1F30; // type:func
 func_003C2160 = 0x003C2160; // type:func
 _rpSkinPrepareAtomicMatrix = 0x003C2228; // type:func
 _rpSkinWeightsInstancing = 0x003C2D78; // type:func

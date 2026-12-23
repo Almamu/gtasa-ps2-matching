@@ -29,19 +29,19 @@
 // clothes' respect and sex appeal changed in tens, and Las Vegas's prices 20% up (gPriceMultipliers by level)
 
 static CPedClothesDesc gStoredClothesState;
-int32 CShopping::ms_numItemsInShop;
-char CShopping::ms_shopLoaded[SHOPPING_SHOP_NAME_SIZE];
-int32 CShopping::ms_shopType;
-int32 CShopping::ms_numPriceModifiers;
-int32 CShopping::ms_numPrices;
 int32 CShopping::ms_priceSectionLoaded;
-uint32 CShopping::ms_shopContents[SHOPPING_MAX_ITEMS_IN_SHOP];
-uint32 CShopping::ms_numBuyableItems;
 CShopping::ItemPrice CShopping::ms_prices[SHOPPING_MAX_PRICES];
+int32 CShopping::ms_shopType;
+int32 CShopping::ms_numPrices;
+int32 CShopping::ms_numPriceModifiers;
+uint32 CShopping::ms_numBuyableItems;
 CShopping::PriceModifier CShopping::ms_priceModifiers[SHOPPING_MAX_PRICE_MODIFIERS];
+int32 CShopping::ms_numItemsInShop;
 uint32 CShopping::ms_keys[SHOPPING_MAX_BUYABLE_ITEMS];
 CShopping::StatModifier CShopping::ms_statModifiers[SHOPPING_MAX_BUYABLE_ITEMS];
 bool CShopping::ms_bHasBought[SHOPPING_MAX_BUYABLE_ITEMS];
+char CShopping::ms_shopLoaded[SHOPPING_SHOP_NAME_SIZE];
+uint32 CShopping::ms_shopContents[SHOPPING_MAX_ITEMS_IN_SHOP];
 static bool gClothesHaveBeenStored;
 static CMultiBuilding *gpCurrentProperty;
 static int16 gStoredVehicleMods[NUM_VEHICLE_UPGRADES];

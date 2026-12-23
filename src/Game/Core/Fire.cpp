@@ -145,6 +145,159 @@ UInt16 CFireManager::GetNumOfNonScriptFires()
     return TotalNonScriptFires;
 }
 
+// PC skips it all during a replay, starts the riot fires extinguishable and reported, adds the weighted positions into
+// GroupCenter (still unused) and, for a group stronger than 6, four coronas around its biggest fire, in R2/G2/B2's
+// colours, which the shadow uses too
+void CFireManager::Update()
+{
+    CVector vecLocation;
+
+    for (int32 i = 0; i < MAX_NUM_FIRES; i++)
+    {
+        if (m_Fires[i].m_bActive == true)
+            m_Fires[i].ProcessFire();
+    }
+
+    if (CGameLogic::LaRiotsActiveHere())
+    {
+        if (CTimer::GetTimeInMilliseconds() / FIRE_RIOT_INTERVAL !=
+            CTimer::GetPreviousTimeInMilliseconds() / FIRE_RIOT_INTERVAL)
+        {
+            float Angle = CGeneral::GetRandomNumberInRange(0.0f, TWOPI);
+            float distAway = CGeneral::GetRandomNumberInRange(FIRE_RIOT_MIN_DIST, FIRE_RIOT_MAX_DIST);
+            CVector Coors(CMaths::Sin(Angle) * distAway, CMaths::Cos(Angle) * distAway, FIRE_RIOT_HEIGHT);
+            Coors += TheCamera.GetPosition();
+
+            bool bGroundFound;
+            CEntity *pEnt;
+            Coors.z = CWorld::FindGroundZFor3DCoord(Coors.x, Coors.y, Coors.z, &bGroundFound, &pEnt);
+
+            CVector camToPt = Coors - TheCamera.GetPosition();
+            camToPt.Normalise();
+            float dot = DotProduct(camToPt, TheCamera.GetForward());
+
+            if (pEnt && pEnt->m_nFlags.bDontCastShadowsOn)
+            {
+                if (bGroundFound && Coors.z > 0.5f)
+                {
+                    // The PS2 compares the dot product in single precision (0x0029C098).
+                    const float smokeDotThreshold = FIRE_RIOT_SMOKE_DOT;
+                    if (dot > smokeDotThreshold || CGeneral::GetRandomTrueFalse())
+                    {
+                        FxSystem_c *pFxSys = g_fxMan.CreateFxSystem("riot_smoke", &Coors, NULL, true);
+                        if (pFxSys)
+                            pFxSys->PlayAndKill();
+                    }
+                    else
+                        StartFire(Coors, CGeneral::GetRandomNumberInRange(FIRE_RIOT_MIN_SIZE, FIRE_RIOT_MAX_SIZE), true,
+                                  NULL, FIRE_RIOT_BURN_TIME, FIRE_RIOT_GENERATIONS, true);
+                }
+            }
+        }
+    }
+
+    bool bFireUsed[MAX_NUM_FIRES];
+    Int32 FiresLeft = 0;
+
+    for (Int32 C = 0; C < MAX_NUM_FIRES; C++)
+    {
+        bFireUsed[C] = false;
+        if (m_Fires[C].m_bActive)
+            FiresLeft++;
+    }
+
+    while (FiresLeft > 0)
+    {
+        CVector GroupCenter;
+        Int32 TotalWeight;
+        Int32 BiggestFire = -1;
+        float BiggestStrength = -1.0f;
+
+        for (Int32 C = 0; C < MAX_NUM_FIRES; C++)
+        {
+            if (!bFireUsed[C] && m_Fires[C].m_bActive && m_Fires[C].m_Strength > BiggestStrength)
+            {
+                BiggestStrength = m_Fires[C].m_Strength;
+                BiggestFire = C;
+            }
+        }
+
+        float TotalStrength = 0.0f;
+        GroupCenter = CVector(0.0f, 0.0f, 0.0f);
+        TotalWeight = 0;
+
+        for (Int32 C = 0; C < MAX_NUM_FIRES; C++)
+        {
+            if (!bFireUsed[C] && m_Fires[C].m_bActive &&
+                (m_Fires[C].m_vLocation - m_Fires[BiggestFire].m_vLocation).Magnitude2D() < FIRE_GROUP_RADIUS)
+            {
+                TotalStrength += m_Fires[C].m_Strength;
+                Int32 Weight = CMaths::Ceil(m_Fires[C].m_Strength);
+                TotalWeight += Weight;
+                GroupCenter += m_Fires[C].m_vLocation * Weight;
+                bFireUsed[C] = true;
+                FiresLeft--;
+            }
+        }
+
+        if (TotalStrength > FIRE_GROUP_GLOW_STRENGTH && TotalWeight != 0)
+        {
+            // The PS2 normalizes the weighted center here (0x0029C3E0).
+            GroupCenter /= TotalWeight;
+            // the fires' glow (the shadow and four coronas): a dim orange, flickering by Random
+            static UInt8 R2 = 64;
+            static UInt8 G2 = 50;
+            static UInt8 B2 = 32;
+            float Size = MIN(7.0f, TotalStrength - 6.0f + 3.0f);
+            float Random = CGeneral::GetRandomNumberInRange(0.6f, 1.0f);
+            CVector TempCoors = m_Fires[BiggestFire].m_vLocation;
+            TempCoors.z += 5.0f;
+            CShadows::StoreStaticShadow((u_native)&m_Fires[BiggestFire], SHAD_TYPE_ADDITIVE, gpShadowExplosionTex,
+                                        &TempCoors, Size * 1.2f, 0.0f, 0.0f, -Size * 1.2f, 0, R2 * Random, G2 * Random,
+                                        B2 * Random, 10.0f, 1.0f, STATIC_SHADOW_DEFAULT_DRAW_DIST, false, 0.0f);
+
+            if (TotalStrength > FIRE_GROUP_CORONA_STRENGTH)
+            {
+                Random *= 0.8f;
+                CVector CoronaCoors = m_Fires[BiggestFire].m_vLocation;
+                CoronaCoors.z += 2.6f;
+                CVector ToCam = TheCamera.GetPosition() - CoronaCoors;
+                ToCam.Normalise();
+                CoronaCoors += ToCam * 3.5f;
+
+                CCoronas::RegisterCorona(
+                    (u_native)&m_Fires[BiggestFire], NULL, R2 * Random, G2 * Random, B2 * Random, 255, CoronaCoors,
+                    Size * 0.5f, 70.0f, CCoronas::CORONATYPE_HEADLIGHT, CCoronas::FLARETYPE_HEADLIGHTS,
+                    CCoronas::CORREFL_NONE, CCoronas::LOSCHECK_OFF, CCoronas::TRAIL_OFF, 0.0f, false,
+                    CORONA_DEFAULT_PULL_TOWARDS_CAM, false, CORONA_DEFAULT_FADE_SPEED, false, false);
+                CoronaCoors.z += 2.0f;
+                CCoronas::RegisterCorona(
+                    (u_native)&m_Fires[BiggestFire] + 1, NULL, R2 * Random, G2 * Random, B2 * Random, 255, CoronaCoors,
+                    Size * 0.5f, 70.0f, CCoronas::CORONATYPE_HEADLIGHT, CCoronas::FLARETYPE_NONE,
+                    CCoronas::CORREFL_NONE, CCoronas::LOSCHECK_OFF, CCoronas::TRAIL_OFF, 0.0f, false,
+                    CORONA_DEFAULT_PULL_TOWARDS_CAM, false, CORONA_DEFAULT_FADE_SPEED, false, false);
+                CoronaCoors.z -= 2.0f;
+
+                CVector Right = TheCamera.GetMatrix().GetRight();
+                Right.z = 0.0f;
+                Right.Normalise();
+                CoronaCoors += Right * 2.0f;
+                CCoronas::RegisterCorona(
+                    (u_native)&m_Fires[BiggestFire] + 2, NULL, R2 * Random, G2 * Random, B2 * Random, 255, CoronaCoors,
+                    Size * 0.5f, 70.0f, CCoronas::CORONATYPE_HEADLIGHT, CCoronas::FLARETYPE_NONE,
+                    CCoronas::CORREFL_NONE, CCoronas::LOSCHECK_OFF, CCoronas::TRAIL_OFF, 0.0f, false,
+                    CORONA_DEFAULT_PULL_TOWARDS_CAM, false, CORONA_DEFAULT_FADE_SPEED, false, false);
+                CoronaCoors -= Right * 4.0f;
+                CCoronas::RegisterCorona(
+                    (u_native)&m_Fires[BiggestFire] + 3, NULL, R2 * Random, G2 * Random, B2 * Random, 255, CoronaCoors,
+                    Size * 0.5f, 70.0f, CCoronas::CORONATYPE_HEADLIGHT, CCoronas::FLARETYPE_NONE,
+                    CCoronas::CORREFL_NONE, CCoronas::LOSCHECK_OFF, CCoronas::TRAIL_OFF, 0.0f, false,
+                    CORONA_DEFAULT_PULL_TOWARDS_CAM, false, CORONA_DEFAULT_FADE_SPEED, false, false);
+            }
+        }
+    }
+}
+
 CFire *CFireManager::FindNearestFire(const CVector &vSearchPosition, const bool bRequireUnattendedFire,
                                      const bool bRequireNonScriptFire)
 {
@@ -695,125 +848,6 @@ bool CFireManager::ExtinguishPointWithWater(CVector Coors, float Radius, float f
     return foundFireToExtinguish;
 }
 
-bool8 CFireManager::IsScriptFireExtinguished(Int16 FireNum)
-{
-    return !m_Fires[FireNum].m_bActive;
-}
-
-void CFireManager::RemoveScriptFire(Int16 FireNum)
-{
-    if (m_Fires[FireNum].m_bCreatedByScript)
-    {
-        m_Fires[FireNum].m_bCreatedByScript = false;
-        m_Fires[FireNum].Extinguish();
-    }
-}
-
-void CFireManager::RemoveAllScriptFires()
-{
-    for (int32 FireNum = 0; FireNum < MAX_NUM_FIRES; FireNum++)
-    {
-        if (m_Fires[FireNum].m_bCreatedByScript)
-        {
-            m_Fires[FireNum].m_bCreatedByScript = false;
-            m_Fires[FireNum].Extinguish();
-        }
-    }
-}
-
-void CFireManager::ClearAllScriptFireFlags()
-{
-    for (int32 FireNum = 0; FireNum < MAX_NUM_FIRES; FireNum++)
-        m_Fires[FireNum].m_bCreatedByScript = false;
-}
-
-void CFireManager::SetScriptFireAudio(Int16 FireNum, bool bAudioFlag)
-{
-    if (bAudioFlag)
-        m_Fires[FireNum].m_bMakesNoise = true;
-    else
-        m_Fires[FireNum].m_bMakesNoise = false;
-}
-
-CVector &CFireManager::GetScriptFireCoords(Int16 FireNum)
-{
-    return m_Fires[FireNum].m_vLocation;
-}
-
-UInt8 CCreepingFire::m_aFireStatus[CRFIRE_GRIDSIZE][CRFIRE_GRIDSIZE];
-
-int32 CFireManager::GetNumFiresInRange(CVector *pos, float range)
-{
-    // the locals and inlined calls are the arm64 DWARF's (vecNewFire from two ConvertTo2D calls, lines 1539-1540)
-    int numFiresInRange = 0;
-
-    for (int32 i = 0; i < MAX_NUM_FIRES; i++)
-    {
-        // tested against 1 on the PS2 (0x29F624: bne $v1, $a2 with $a2 = 1)
-        if (m_Fires[i].m_bActive == TRUE && !m_Fires[i].m_bCreatedByScript)
-        {
-            CVector2D vecNewFire = CVector2D::ConvertTo2D(m_Fires[i].m_vLocation) - CVector2D::ConvertTo2D(*pos);
-
-            if (vecNewFire.Magnitude() <= range)
-                numFiresInRange++;
-        }
-    }
-
-    return numFiresInRange;
-}
-
-int32 CFireManager::GetNumFiresInArea(float MinX, float MinY, float MinZ, float MaxX, float MaxY, float MaxZ)
-{
-    int numFiresInRange = 0;
-
-    for (int32 i = 0; i < MAX_NUM_FIRES; i++)
-    {
-        if (m_Fires[i].m_bActive == TRUE && !m_Fires[i].m_bCreatedByScript)
-        {
-            if (m_Fires[i].m_vLocation.x >= MinX && m_Fires[i].m_vLocation.x <= MaxX)
-            {
-                if (m_Fires[i].m_vLocation.y >= MinY && m_Fires[i].m_vLocation.y <= MaxY)
-                {
-                    if (m_Fires[i].m_vLocation.z >= MinZ && m_Fires[i].m_vLocation.z <= MaxZ)
-                        numFiresInRange++;
-                }
-            }
-        }
-    }
-
-    return numFiresInRange;
-}
-
-void CCreepingFire::SetReadyToBurn()
-{
-    Int32 i, ii;
-
-    for (i = 0; i < CRFIRE_GRIDSIZE; i++)
-    {
-        for (ii = 0; ii < CRFIRE_GRIDSIZE; ii++)
-            m_aFireStatus[i][ii] = CRFRSTAT_READY;
-    }
-}
-
-void CCreepingFire::Update()
-{
-    Int32 X, Y;
-
-    X = CTimer::m_FrameCounter & (CRFIRE_GRIDSIZE - 1);
-    Y = (CTimer::m_FrameCounter >> CRFIRE_GRIDSIZE_SHIFT) & (CRFIRE_GRIDSIZE - 1);
-
-    switch (m_aFireStatus[X][Y])
-    {
-    case CRFRSTAT_BURNT1:
-        m_aFireStatus[X][Y] = CRFRSTAT_READY;
-        break;
-    case CRFRSTAT_BURNT2:
-    case CRFRSTAT_BURNT3:
-        m_aFireStatus[X][Y]--;
-        break;
-    }
-}
-
 void CFireManager::DestroyAllFxSystems()
 {
     // PC only: Android has no such function
@@ -924,6 +958,125 @@ Int32 CFireManager::StartScriptFire(const CVector &Coors, CEntity *pEntity, floa
     return UniqueID;
 }
 
+bool8 CFireManager::IsScriptFireExtinguished(Int16 FireNum)
+{
+    return !m_Fires[FireNum].m_bActive;
+}
+
+void CFireManager::RemoveScriptFire(Int16 FireNum)
+{
+    if (m_Fires[FireNum].m_bCreatedByScript)
+    {
+        m_Fires[FireNum].m_bCreatedByScript = false;
+        m_Fires[FireNum].Extinguish();
+    }
+}
+
+void CFireManager::RemoveAllScriptFires()
+{
+    for (int32 FireNum = 0; FireNum < MAX_NUM_FIRES; FireNum++)
+    {
+        if (m_Fires[FireNum].m_bCreatedByScript)
+        {
+            m_Fires[FireNum].m_bCreatedByScript = false;
+            m_Fires[FireNum].Extinguish();
+        }
+    }
+}
+
+UInt8 CCreepingFire::m_aFireStatus[CRFIRE_GRIDSIZE][CRFIRE_GRIDSIZE];
+
+void CFireManager::ClearAllScriptFireFlags()
+{
+    for (int32 FireNum = 0; FireNum < MAX_NUM_FIRES; FireNum++)
+        m_Fires[FireNum].m_bCreatedByScript = false;
+}
+
+void CFireManager::SetScriptFireAudio(Int16 FireNum, bool bAudioFlag)
+{
+    if (bAudioFlag)
+        m_Fires[FireNum].m_bMakesNoise = true;
+    else
+        m_Fires[FireNum].m_bMakesNoise = false;
+}
+
+CVector &CFireManager::GetScriptFireCoords(Int16 FireNum)
+{
+    return m_Fires[FireNum].m_vLocation;
+}
+
+int32 CFireManager::GetNumFiresInRange(CVector *pos, float range)
+{
+    // the locals and inlined calls are the arm64 DWARF's (vecNewFire from two ConvertTo2D calls, lines 1539-1540)
+    int numFiresInRange = 0;
+
+    for (int32 i = 0; i < MAX_NUM_FIRES; i++)
+    {
+        // tested against 1 on the PS2 (0x29F624: bne $v1, $a2 with $a2 = 1)
+        if (m_Fires[i].m_bActive == TRUE && !m_Fires[i].m_bCreatedByScript)
+        {
+            CVector2D vecNewFire = CVector2D::ConvertTo2D(m_Fires[i].m_vLocation) - CVector2D::ConvertTo2D(*pos);
+
+            if (vecNewFire.Magnitude() <= range)
+                numFiresInRange++;
+        }
+    }
+
+    return numFiresInRange;
+}
+
+int32 CFireManager::GetNumFiresInArea(float MinX, float MinY, float MinZ, float MaxX, float MaxY, float MaxZ)
+{
+    int numFiresInRange = 0;
+
+    for (int32 i = 0; i < MAX_NUM_FIRES; i++)
+    {
+        if (m_Fires[i].m_bActive == TRUE && !m_Fires[i].m_bCreatedByScript)
+        {
+            if (m_Fires[i].m_vLocation.x >= MinX && m_Fires[i].m_vLocation.x <= MaxX)
+            {
+                if (m_Fires[i].m_vLocation.y >= MinY && m_Fires[i].m_vLocation.y <= MaxY)
+                {
+                    if (m_Fires[i].m_vLocation.z >= MinZ && m_Fires[i].m_vLocation.z <= MaxZ)
+                        numFiresInRange++;
+                }
+            }
+        }
+    }
+
+    return numFiresInRange;
+}
+
+void CCreepingFire::SetReadyToBurn()
+{
+    Int32 i, ii;
+
+    for (i = 0; i < CRFIRE_GRIDSIZE; i++)
+    {
+        for (ii = 0; ii < CRFIRE_GRIDSIZE; ii++)
+            m_aFireStatus[i][ii] = CRFRSTAT_READY;
+    }
+}
+
+void CCreepingFire::Update()
+{
+    Int32 X, Y;
+
+    X = CTimer::m_FrameCounter & (CRFIRE_GRIDSIZE - 1);
+    Y = (CTimer::m_FrameCounter >> CRFIRE_GRIDSIZE_SHIFT) & (CRFIRE_GRIDSIZE - 1);
+
+    switch (m_aFireStatus[X][Y])
+    {
+    case CRFRSTAT_BURNT1:
+        m_aFireStatus[X][Y] = CRFRSTAT_READY;
+        break;
+    case CRFRSTAT_BURNT2:
+    case CRFRSTAT_BURNT3:
+        m_aFireStatus[X][Y]--;
+        break;
+    }
+}
+
 bool CCreepingFire::TryToStartFireAtCoors(CVector NewFireCoors, Int8 NewNumGenerationsAllowed, bool bIgnoreMaterial,
                                           bool bCreatedByScript, float MaxDownDist)
 {
@@ -958,157 +1111,4 @@ bool CCreepingFire::TryToStartFireAtCoors(CVector NewFireCoors, Int8 NewNumGener
     }
 
     return bSuccess;
-}
-
-// PC skips it all during a replay, starts the riot fires extinguishable and reported, adds the weighted positions into
-// GroupCenter (still unused) and, for a group stronger than 6, four coronas around its biggest fire, in R2/G2/B2's
-// colours, which the shadow uses too
-void CFireManager::Update()
-{
-    CVector vecLocation;
-
-    for (int32 i = 0; i < MAX_NUM_FIRES; i++)
-    {
-        if (m_Fires[i].m_bActive == true)
-            m_Fires[i].ProcessFire();
-    }
-
-    if (CGameLogic::LaRiotsActiveHere())
-    {
-        if (CTimer::GetTimeInMilliseconds() / FIRE_RIOT_INTERVAL !=
-            CTimer::GetPreviousTimeInMilliseconds() / FIRE_RIOT_INTERVAL)
-        {
-            float Angle = CGeneral::GetRandomNumberInRange(0.0f, TWOPI);
-            float distAway = CGeneral::GetRandomNumberInRange(FIRE_RIOT_MIN_DIST, FIRE_RIOT_MAX_DIST);
-            CVector Coors(CMaths::Sin(Angle) * distAway, CMaths::Cos(Angle) * distAway, FIRE_RIOT_HEIGHT);
-            Coors += TheCamera.GetPosition();
-
-            bool bGroundFound;
-            CEntity *pEnt;
-            Coors.z = CWorld::FindGroundZFor3DCoord(Coors.x, Coors.y, Coors.z, &bGroundFound, &pEnt);
-
-            CVector camToPt = Coors - TheCamera.GetPosition();
-            camToPt.Normalise();
-            float dot = DotProduct(camToPt, TheCamera.GetForward());
-
-            if (pEnt && pEnt->m_nFlags.bDontCastShadowsOn)
-            {
-                if (bGroundFound && Coors.z > 0.5f)
-                {
-                    // The PS2 compares the dot product in single precision (0x0029C098).
-                    const float smokeDotThreshold = FIRE_RIOT_SMOKE_DOT;
-                    if (dot > smokeDotThreshold || CGeneral::GetRandomTrueFalse())
-                    {
-                        FxSystem_c *pFxSys = g_fxMan.CreateFxSystem("riot_smoke", &Coors, NULL, true);
-                        if (pFxSys)
-                            pFxSys->PlayAndKill();
-                    }
-                    else
-                        StartFire(Coors, CGeneral::GetRandomNumberInRange(FIRE_RIOT_MIN_SIZE, FIRE_RIOT_MAX_SIZE), true,
-                                  NULL, FIRE_RIOT_BURN_TIME, FIRE_RIOT_GENERATIONS, true);
-                }
-            }
-        }
-    }
-
-    bool bFireUsed[MAX_NUM_FIRES];
-    Int32 FiresLeft = 0;
-
-    for (Int32 C = 0; C < MAX_NUM_FIRES; C++)
-    {
-        bFireUsed[C] = false;
-        if (m_Fires[C].m_bActive)
-            FiresLeft++;
-    }
-
-    while (FiresLeft > 0)
-    {
-        CVector GroupCenter;
-        Int32 TotalWeight;
-        Int32 BiggestFire = -1;
-        float BiggestStrength = -1.0f;
-
-        for (Int32 C = 0; C < MAX_NUM_FIRES; C++)
-        {
-            if (!bFireUsed[C] && m_Fires[C].m_bActive && m_Fires[C].m_Strength > BiggestStrength)
-            {
-                BiggestStrength = m_Fires[C].m_Strength;
-                BiggestFire = C;
-            }
-        }
-
-        float TotalStrength = 0.0f;
-        GroupCenter = CVector(0.0f, 0.0f, 0.0f);
-        TotalWeight = 0;
-
-        for (Int32 C = 0; C < MAX_NUM_FIRES; C++)
-        {
-            if (!bFireUsed[C] && m_Fires[C].m_bActive &&
-                (m_Fires[C].m_vLocation - m_Fires[BiggestFire].m_vLocation).Magnitude2D() < FIRE_GROUP_RADIUS)
-            {
-                TotalStrength += m_Fires[C].m_Strength;
-                Int32 Weight = CMaths::Ceil(m_Fires[C].m_Strength);
-                TotalWeight += Weight;
-                GroupCenter += m_Fires[C].m_vLocation * Weight;
-                bFireUsed[C] = true;
-                FiresLeft--;
-            }
-        }
-
-        if (TotalStrength > FIRE_GROUP_GLOW_STRENGTH && TotalWeight != 0)
-        {
-            // The PS2 normalizes the weighted center here (0x0029C3E0).
-            GroupCenter /= TotalWeight;
-            // the fires' glow (the shadow and four coronas): a dim orange, flickering by Random
-            static UInt8 R2 = 64;
-            static UInt8 G2 = 50;
-            static UInt8 B2 = 32;
-            float Size = MIN(7.0f, TotalStrength - 6.0f + 3.0f);
-            float Random = CGeneral::GetRandomNumberInRange(0.6f, 1.0f);
-            CVector TempCoors = m_Fires[BiggestFire].m_vLocation;
-            TempCoors.z += 5.0f;
-            CShadows::StoreStaticShadow((u_native)&m_Fires[BiggestFire], SHAD_TYPE_ADDITIVE, gpShadowExplosionTex,
-                                        &TempCoors, Size * 1.2f, 0.0f, 0.0f, -Size * 1.2f, 0, R2 * Random, G2 * Random,
-                                        B2 * Random, 10.0f, 1.0f, STATIC_SHADOW_DEFAULT_DRAW_DIST, false, 0.0f);
-
-            if (TotalStrength > FIRE_GROUP_CORONA_STRENGTH)
-            {
-                Random *= 0.8f;
-                CVector CoronaCoors = m_Fires[BiggestFire].m_vLocation;
-                CoronaCoors.z += 2.6f;
-                CVector ToCam = TheCamera.GetPosition() - CoronaCoors;
-                ToCam.Normalise();
-                CoronaCoors += ToCam * 3.5f;
-
-                CCoronas::RegisterCorona(
-                    (u_native)&m_Fires[BiggestFire], NULL, R2 * Random, G2 * Random, B2 * Random, 255, CoronaCoors,
-                    Size * 0.5f, 70.0f, CCoronas::CORONATYPE_HEADLIGHT, CCoronas::FLARETYPE_HEADLIGHTS,
-                    CCoronas::CORREFL_NONE, CCoronas::LOSCHECK_OFF, CCoronas::TRAIL_OFF, 0.0f, false,
-                    CORONA_DEFAULT_PULL_TOWARDS_CAM, false, CORONA_DEFAULT_FADE_SPEED, false, false);
-                CoronaCoors.z += 2.0f;
-                CCoronas::RegisterCorona(
-                    (u_native)&m_Fires[BiggestFire] + 1, NULL, R2 * Random, G2 * Random, B2 * Random, 255, CoronaCoors,
-                    Size * 0.5f, 70.0f, CCoronas::CORONATYPE_HEADLIGHT, CCoronas::FLARETYPE_NONE,
-                    CCoronas::CORREFL_NONE, CCoronas::LOSCHECK_OFF, CCoronas::TRAIL_OFF, 0.0f, false,
-                    CORONA_DEFAULT_PULL_TOWARDS_CAM, false, CORONA_DEFAULT_FADE_SPEED, false, false);
-                CoronaCoors.z -= 2.0f;
-
-                CVector Right = TheCamera.GetMatrix().GetRight();
-                Right.z = 0.0f;
-                Right.Normalise();
-                CoronaCoors += Right * 2.0f;
-                CCoronas::RegisterCorona(
-                    (u_native)&m_Fires[BiggestFire] + 2, NULL, R2 * Random, G2 * Random, B2 * Random, 255, CoronaCoors,
-                    Size * 0.5f, 70.0f, CCoronas::CORONATYPE_HEADLIGHT, CCoronas::FLARETYPE_NONE,
-                    CCoronas::CORREFL_NONE, CCoronas::LOSCHECK_OFF, CCoronas::TRAIL_OFF, 0.0f, false,
-                    CORONA_DEFAULT_PULL_TOWARDS_CAM, false, CORONA_DEFAULT_FADE_SPEED, false, false);
-                CoronaCoors -= Right * 4.0f;
-                CCoronas::RegisterCorona(
-                    (u_native)&m_Fires[BiggestFire] + 3, NULL, R2 * Random, G2 * Random, B2 * Random, 255, CoronaCoors,
-                    Size * 0.5f, 70.0f, CCoronas::CORONATYPE_HEADLIGHT, CCoronas::FLARETYPE_NONE,
-                    CCoronas::CORREFL_NONE, CCoronas::LOSCHECK_OFF, CCoronas::TRAIL_OFF, 0.0f, false,
-                    CORONA_DEFAULT_PULL_TOWARDS_CAM, false, CORONA_DEFAULT_FADE_SPEED, false, false);
-            }
-        }
-    }
 }

@@ -76,328 +76,6 @@ extern "C" bool gAllowScriptedFixedCameraCollision;
 // known for them, so they stay numbers (PC #4452).
 // Its ints left are the local text buffers' sizes and the custom plate's 8 characters (commented where they're read).
 
-Int8 CRunningScript::ProcessCommands2600To2699(Int32 CurrCommand)
-{
-    Bool8 LatestCmpFlagResult;
-    CPed *pPed;
-    CVehicle *pVehicle;
-    Char TextLabel[10];
-    CVector vec;
-    CPlayerInfo *pPlayer;
-
-
-    Int32 ModelIndex, ArrayIndex;
-
-    const Int32 PS2_COMMAND_DO_DEBUG_STUFF = 2633;  // 0x59C960 increments the debug command counter.
-
-    switch (CurrCommand)
-    {
-    case COMMAND_SET_SWIM_SPEED:
-        CollectParameters(2);
-        pPed = CPools::GetPedPool().GetAt(ScriptParams[0]);
-        {
-            float fSpeed = *(float *)&ScriptParams[1];
-
-            if (pPed && pPed->GetPedIntelligence()->GetTaskSwim())
-            {
-                pPed->GetPedIntelligence()->GetTaskSwim()->SetSwimSpeed(fSpeed);
-            }
-        }
-        return 0;
-    case COMMAND_IS_PLAYER_CLIMBING:
-        CollectParameters(1);
-        pPed = CWorld::Players[ScriptParams[0]].pPed;
-
-        LatestCmpFlagResult = pPed->GetPedIntelligence()->GetTaskClimb() != NULL;
-        UpdateCompareFlag(LatestCmpFlagResult);
-        return 0;
-    case COMMAND_IS_THIS_HELP_MESSAGE_BEING_DISPLAYED:
-    {
-        ReadTextLabelFromScript(TextLabel, SCRIPT_TEXT_LABEL_LENGTH);
-        Char *pString = TheText.Get(TextLabel);
-        LatestCmpFlagResult = FALSE;
-        if (CHud::HelpMessageShown())
-            LatestCmpFlagResult = CMessages::GxtStringCompare(pString, CHud::m_HelpMessageToPrint,
-                                                              CMessages::GetGxtStringLength(pString));
-        UpdateCompareFlag(LatestCmpFlagResult);
-        return 0;
-    }
-    case COMMAND_IS_WIDESCREEN_ON_IN_OPTIONS:
-        UpdateCompareFlag(FrontEndMenuManager.m_PrefsUseWideScreen);
-        return 0;
-    case COMMAND_DRAW_SUBTITLES_BEFORE_FADE:
-        CollectParameters(1);
-        CTheScripts::bDrawSubtitlesBeforeFade = ScriptParams[0];
-        return 0;
-    case COMMAND_DRAW_ODDJOB_TITLE_BEFORE_FADE:
-        CollectParameters(1);
-        CTheScripts::bDrawOddJobTitleBeforeFade = ScriptParams[0];
-        return 0;
-    case COMMAND_TASK_FOLLOW_PATH_NODES_TO_COORD_WITH_RADIUS:
-        CollectParameters(7);
-        {
-            const int iPedID = ScriptParams[0];
-            const float x = *(float *)&ScriptParams[1];
-            const float y = *(float *)&ScriptParams[2];
-            const float z = *(float *)&ScriptParams[3];
-            CVector vTarget(x, y, z);
-            const int iMoveState = ScriptParams[4];
-            int iTime = ScriptParams[5];
-            const float fRadius = *(float *)&ScriptParams[6];
-            if (iTime == SCRIPT_TIME_DEFAULT)
-                iTime = CTaskComplexFollowNodeRoute::ms_iDefaultTime;
-            else if (iTime == SCRIPT_TIME_FOREVER)
-                iTime = -1;
-
-            CTask *pTask = new CTaskComplexFollowNodeRoute(
-                iMoveState, vTarget, fRadius, CTaskComplexFollowNodeRoute::ms_fSlowDownDistance,
-                CTaskComplexFollowNodeRoute::ms_fFollowNodeThresholdHeightChange, true, iTime, true);
-
-            GivePedScriptedTask(iPedID, pTask, CurrCommand);
-        }
-        return 0;
-    case COMMAND_SET_PHOTO_CAMERA_EFFECT:
-        CollectParameters(1);
-        if (ScriptParams[0])
-            CTheScripts::bDrawCrossHair = SCRIPT_CROSSHAIR_CAMERA;
-        else
-            CTheScripts::bDrawCrossHair = SCRIPT_CROSSHAIR_OFF;
-        return 0;
-    case COMMAND_FIX_CAR:
-        CollectParameters(1);
-        pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[0]);
-
-        pVehicle->Fix();
-        pVehicle->m_nHealth = VEHICLE_HEALTH_FULL;
-        return 0;
-    case COMMAND_SET_PLAYER_GROUP_TO_FOLLOW_NEVER:
-        CollectParameters(2);
-        FindPlayerPed(ScriptParams[0])->ForceGroupToNeverFollow(ScriptParams[1]);
-        return 0;
-    case COMMAND_IS_CHAR_ATTACHED_TO_ANY_CAR:
-        CollectParameters(1);
-        pPed = CPools::GetPedPool().GetAt(ScriptParams[0]);
-
-        LatestCmpFlagResult = FALSE;
-        if (pPed->m_pAttachToEntity && pPed->m_pAttachToEntity->GetType() == ENTITY_TYPE_VEHICLE)
-            LatestCmpFlagResult = TRUE;
-        UpdateCompareFlag(LatestCmpFlagResult);
-        return 0;
-    case COMMAND_STORE_CAR_CHAR_IS_ATTACHED_TO_NO_SAVE:
-        CollectParameters(1);
-        pPed = CPools::GetPedPool().GetAt(ScriptParams[0]);
-        {
-            int32 nIndex = -1;
-            if (pPed->m_pAttachToEntity && pPed->m_pAttachToEntity->GetType() == ENTITY_TYPE_VEHICLE)
-            {
-                nIndex = CPools::GetVehiclePool().GetIndex((CVehicle *)pPed->m_pAttachToEntity);
-            }
-
-            ScriptParams[0] = nIndex;
-        }
-        StoreParameters(1);
-        return 0;
-    case COMMAND_SET_UP_SKIP_TO_BE_FINISHED_BY_SCRIPT:
-        return 0;
-    case COMMAND_SET_UP_SKIP_FOR_VEHICLE_FINISHED_BY_SCRIPT:
-        CollectParameters(5);
-        vec.x = *(float *)&ScriptParams[0];
-        vec.y = *(float *)&ScriptParams[1];
-        vec.z = *(float *)&ScriptParams[2];
-        {
-            float fTemp = *(float *)&ScriptParams[3];
-
-            pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[4]);
-
-            CGameLogic::SetUpSkip(vec, fTemp, false, pVehicle, true);
-        }
-        return 0;
-    case COMMAND_IS_SKIP_WAITING_FOR_SCRIPT_TO_FADE_IN:
-        LatestCmpFlagResult = CGameLogic::IsSkipWaitingForScriptToFadeIn() != FALSE;
-        UpdateCompareFlag(LatestCmpFlagResult);
-        return 0;
-    case COMMAND_FORCE_ALL_VEHICLE_LIGHTS_OFF:
-        CollectParameters(1);
-        CVehicle::ms_forceVehicleLightsOff = ScriptParams[0];
-        return 0;
-    case COMMAND_SET_RENDER_PLAYER_WEAPON:
-        return 0;
-    case COMMAND_GET_PLAYER_IN_CAR_CAMERA_MODE:
-        ScriptParams[0] = TheCamera.m_nCarZoom;
-        StoreParameters(1);
-        return 0;
-    case COMMAND_IS_LAST_BUILDING_MODEL_SHOT_BY_PLAYER:
-        CollectParameters(2);
-
-        pPlayer = &CWorld::Players[ScriptParams[0]];
-        ModelIndex = ScriptParams[1];
-
-        if (ModelIndex < 0)
-        {
-            ArrayIndex = -ModelIndex;
-
-            ModelIndex = CTheScripts::UsedObjectArray[ArrayIndex].Index;
-        }
-
-        LatestCmpFlagResult = FALSE;
-        if (pPlayer->PlayerPedData.m_nModelIndexOfLastBuildingShot == ModelIndex)
-            LatestCmpFlagResult = TRUE;
-        UpdateCompareFlag(LatestCmpFlagResult);
-        return 0;
-    case COMMAND_CLEAR_LAST_BUILDING_MODEL_SHOT_BY_PLAYER:
-        CollectParameters(1);
-        pPlayer = &CWorld::Players[ScriptParams[0]];
-
-        pPlayer->PlayerPedData.m_nModelIndexOfLastBuildingShot = -1;
-        return 0;
-    case COMMAND_SET_UP_CONVERSATION_END_NODE_WITH_SCRIPTED_SPEECH:
-    {
-        char ThisNode[8];
-        ReadTextLabelFromScript(ThisNode, SCRIPT_TEXT_LABEL_LENGTH);
-
-        CollectParameters(1);
-        CConversations::SetUpConversationNode(ThisNode, NULL, NULL, -ScriptParams[0], 0, 0);
-    }
-        return 0;
-    case COMMAND_ACTIVATE_PIMP_CHEAT:
-        CollectParameters(1);
-        if (ScriptParams[0])
-            CCheat::ActivateCheat(CCheat::PIMP_CHEAT);
-        else
-            CCheat::ClearCheat(CCheat::PIMP_CHEAT);
-        return 0;
-    case COMMAND_GET_RANDOM_CHAR_IN_AREA_OFFSET_NO_SAVE:
-        CollectParameters(6);
-        vec.x = *(float *)&ScriptParams[0];
-        vec.y = *(float *)&ScriptParams[1];
-        vec.z = *(float *)&ScriptParams[2];
-        {
-            CVector radius;
-            radius.x = *(float *)&ScriptParams[3];
-            radius.y = *(float *)&ScriptParams[4];
-            radius.z = *(float *)&ScriptParams[5];
-            CVector vecTemp = vec;
-            vecTemp -= radius;
-            radius += vec;
-            vec = vecTemp;
-
-            int32 PedPoolIndex = CPools::GetPedPool().GetSize();
-
-            int32 RandomPedIndex = -1;
-            CVector CharPos;
-
-            while (PedPoolIndex--)
-            {
-                pPed = CPools::GetPedPool().GetSlot(PedPoolIndex);
-                if (pPed)
-                {
-                    if (pPed->GetCharCreatedBy() == RANDOM_CHAR && !pPed->m_nFlags.bRemoveFromWorld &&
-                        !pPed->m_nPedFlags.bFadeOut && IsPedDead(pPed) == FALSE && !pPed->m_nPedFlags.bInVehicle)
-                    {
-                        if (CPedGroups::GetPedsGroup(pPed) == NULL)
-                        {
-                            CharPos = pPed->GetPosition();
-
-                            if (CharPos.x >= vec.x && CharPos.x <= radius.x && CharPos.y >= vec.y &&
-                                CharPos.y <= radius.y && CharPos.z >= vec.z && CharPos.z <= radius.z)
-                            {
-                                RandomPedIndex = CPools::GetPedPool().GetIndex(pPed);
-                                break;
-                            }
-                        }
-                    }
-                }
-            }
-
-            // The PS2 re-fetches the selected ped after the pool scan (0x59C74C).
-            if (RandomPedIndex >= 0)
-                pPed = CPools::GetPedPool().GetAt(RandomPedIndex);
-            ScriptParams[0] = RandomPedIndex;
-        }
-        StoreParameters(1);
-        return 0;
-    case COMMAND_SET_SCRIPT_COOP_GAME:
-        CollectParameters(1);
-        if (ScriptParams[0])
-            CGameLogic::bScriptCoopGameGoingOn = true;
-        else
-            CGameLogic::bScriptCoopGameGoingOn = false;
-        return 0;
-    case COMMAND_CREATE_USER_3D_MARKER:
-        CollectParameters(4);
-        {
-            vec.x = *(float *)&ScriptParams[0];
-            vec.y = *(float *)&ScriptParams[1];
-            vec.z = *(float *)&ScriptParams[2];
-
-            int32 nColID = ScriptParams[3];
-            int32 nMarkerIndex = C3dMarkers::User3dMarkerSet(vec.x, vec.y, vec.z, nColID);
-
-            ScriptParams[0] = nMarkerIndex;
-        }
-        StoreParameters(1);
-        return 0;
-    case COMMAND_REMOVE_USER_3D_MARKER:
-        CollectParameters(1);
-        C3dMarkers::User3dMarkerDelete(ScriptParams[0]);
-        return 0;
-    case COMMAND_REMOVE_ALL_USER_3D_MARKERS:
-        return 0;
-    case COMMAND_GET_RID_OF_PLAYER_PROSTITUTE:
-        CTaskComplexProstituteSolicit::GetRidOfPlayerProstitute();
-        return 0;
-    case COMMAND_DISPLAY_NON_MINIGAME_HELP_MESSAGES:
-        CollectParameters(1);
-        if (ScriptParams[0])
-            CTheScripts::bDisplayNonMiniGameHelpMessages = true;
-        else
-            CTheScripts::bDisplayNonMiniGameHelpMessages = false;
-        return 0;
-    case COMMAND_SET_RAILTRACK_RESISTANCE_MULT:
-        CollectParameters(1);
-        {
-            float fMult = *(float *)&ScriptParams[0];
-
-            if (fMult > 0.0f)
-            {
-                CVehicle::ms_fRailTrackResistance = fMult * CVehicle::ms_fRailTrackResistanceDefault;
-            }
-            else
-            {
-                CVehicle::ms_fRailTrackResistance = CVehicle::ms_fRailTrackResistanceDefault;
-            }
-        }
-        return 0;
-    case COMMAND_SWITCH_OBJECT_BRAINS:
-        CollectParameters(2);
-
-        if (ScriptParams[1])
-        {
-            CTheScripts::ScriptsForBrains.SwitchAllObjectBrainsWithThisID(ScriptParams[0], true);
-        }
-        else
-        {
-            CTheScripts::ScriptsForBrains.SwitchAllObjectBrainsWithThisID(ScriptParams[0], false);
-        }
-        return 0;
-    case COMMAND_FINISH_SETTING_UP_CONVERSATION_NO_SUBTITLES:
-        CConversations::DoneSettingUpConversation(true);
-        return 0;
-    case COMMAND_ALLOW_PAUSE_IN_WIDESCREEN:
-        CollectParameters(1);
-        if (ScriptParams[0])
-            FrontEndMenuManager.bPauseWhenInWidescreen = true;
-        else
-            FrontEndMenuManager.bPauseWhenInWidescreen = false;
-        return 0;
-    case PS2_COMMAND_DO_DEBUG_STUFF:
-        static int32 nDebugInt32;
-        nDebugInt32++;
-        return 0;
-    }
-    return -1;
-}
-
 // Compiled as it is what emits this file's copies of CLoadMonitor::DisableAmbientCrime,
 // CCarGenerator::SetPlayerHasAlreadyOwnedCar, CTheCarGenerators::GetCarGenerator and AddSpecialPlate (479d30-479d70).
 // 2530 declares the generator index and the plate string at the top of the case, before CollectParameters: an
@@ -1268,4 +946,326 @@ Int8 CRunningScript::ProcessCommands2500To2599(Int32 CurrCommand)
         status = -1;
         return status;
     }
+}
+
+Int8 CRunningScript::ProcessCommands2600To2699(Int32 CurrCommand)
+{
+    Bool8 LatestCmpFlagResult;
+    CPed *pPed;
+    CVehicle *pVehicle;
+    Char TextLabel[10];
+    CVector vec;
+    CPlayerInfo *pPlayer;
+
+
+    Int32 ModelIndex, ArrayIndex;
+
+    const Int32 PS2_COMMAND_DO_DEBUG_STUFF = 2633;  // 0x59C960 increments the debug command counter.
+
+    switch (CurrCommand)
+    {
+    case COMMAND_SET_SWIM_SPEED:
+        CollectParameters(2);
+        pPed = CPools::GetPedPool().GetAt(ScriptParams[0]);
+        {
+            float fSpeed = *(float *)&ScriptParams[1];
+
+            if (pPed && pPed->GetPedIntelligence()->GetTaskSwim())
+            {
+                pPed->GetPedIntelligence()->GetTaskSwim()->SetSwimSpeed(fSpeed);
+            }
+        }
+        return 0;
+    case COMMAND_IS_PLAYER_CLIMBING:
+        CollectParameters(1);
+        pPed = CWorld::Players[ScriptParams[0]].pPed;
+
+        LatestCmpFlagResult = pPed->GetPedIntelligence()->GetTaskClimb() != NULL;
+        UpdateCompareFlag(LatestCmpFlagResult);
+        return 0;
+    case COMMAND_IS_THIS_HELP_MESSAGE_BEING_DISPLAYED:
+    {
+        ReadTextLabelFromScript(TextLabel, SCRIPT_TEXT_LABEL_LENGTH);
+        Char *pString = TheText.Get(TextLabel);
+        LatestCmpFlagResult = FALSE;
+        if (CHud::HelpMessageShown())
+            LatestCmpFlagResult = CMessages::GxtStringCompare(pString, CHud::m_HelpMessageToPrint,
+                                                              CMessages::GetGxtStringLength(pString));
+        UpdateCompareFlag(LatestCmpFlagResult);
+        return 0;
+    }
+    case COMMAND_IS_WIDESCREEN_ON_IN_OPTIONS:
+        UpdateCompareFlag(FrontEndMenuManager.m_PrefsUseWideScreen);
+        return 0;
+    case COMMAND_DRAW_SUBTITLES_BEFORE_FADE:
+        CollectParameters(1);
+        CTheScripts::bDrawSubtitlesBeforeFade = ScriptParams[0];
+        return 0;
+    case COMMAND_DRAW_ODDJOB_TITLE_BEFORE_FADE:
+        CollectParameters(1);
+        CTheScripts::bDrawOddJobTitleBeforeFade = ScriptParams[0];
+        return 0;
+    case COMMAND_TASK_FOLLOW_PATH_NODES_TO_COORD_WITH_RADIUS:
+        CollectParameters(7);
+        {
+            const int iPedID = ScriptParams[0];
+            const float x = *(float *)&ScriptParams[1];
+            const float y = *(float *)&ScriptParams[2];
+            const float z = *(float *)&ScriptParams[3];
+            CVector vTarget(x, y, z);
+            const int iMoveState = ScriptParams[4];
+            int iTime = ScriptParams[5];
+            const float fRadius = *(float *)&ScriptParams[6];
+            if (iTime == SCRIPT_TIME_DEFAULT)
+                iTime = CTaskComplexFollowNodeRoute::ms_iDefaultTime;
+            else if (iTime == SCRIPT_TIME_FOREVER)
+                iTime = -1;
+
+            CTask *pTask = new CTaskComplexFollowNodeRoute(
+                iMoveState, vTarget, fRadius, CTaskComplexFollowNodeRoute::ms_fSlowDownDistance,
+                CTaskComplexFollowNodeRoute::ms_fFollowNodeThresholdHeightChange, true, iTime, true);
+
+            GivePedScriptedTask(iPedID, pTask, CurrCommand);
+        }
+        return 0;
+    case COMMAND_SET_PHOTO_CAMERA_EFFECT:
+        CollectParameters(1);
+        if (ScriptParams[0])
+            CTheScripts::bDrawCrossHair = SCRIPT_CROSSHAIR_CAMERA;
+        else
+            CTheScripts::bDrawCrossHair = SCRIPT_CROSSHAIR_OFF;
+        return 0;
+    case COMMAND_FIX_CAR:
+        CollectParameters(1);
+        pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[0]);
+
+        pVehicle->Fix();
+        pVehicle->m_nHealth = VEHICLE_HEALTH_FULL;
+        return 0;
+    case COMMAND_SET_PLAYER_GROUP_TO_FOLLOW_NEVER:
+        CollectParameters(2);
+        FindPlayerPed(ScriptParams[0])->ForceGroupToNeverFollow(ScriptParams[1]);
+        return 0;
+    case COMMAND_IS_CHAR_ATTACHED_TO_ANY_CAR:
+        CollectParameters(1);
+        pPed = CPools::GetPedPool().GetAt(ScriptParams[0]);
+
+        LatestCmpFlagResult = FALSE;
+        if (pPed->m_pAttachToEntity && pPed->m_pAttachToEntity->GetType() == ENTITY_TYPE_VEHICLE)
+            LatestCmpFlagResult = TRUE;
+        UpdateCompareFlag(LatestCmpFlagResult);
+        return 0;
+    case COMMAND_STORE_CAR_CHAR_IS_ATTACHED_TO_NO_SAVE:
+        CollectParameters(1);
+        pPed = CPools::GetPedPool().GetAt(ScriptParams[0]);
+        {
+            int32 nIndex = -1;
+            if (pPed->m_pAttachToEntity && pPed->m_pAttachToEntity->GetType() == ENTITY_TYPE_VEHICLE)
+            {
+                nIndex = CPools::GetVehiclePool().GetIndex((CVehicle *)pPed->m_pAttachToEntity);
+            }
+
+            ScriptParams[0] = nIndex;
+        }
+        StoreParameters(1);
+        return 0;
+    case COMMAND_SET_UP_SKIP_TO_BE_FINISHED_BY_SCRIPT:
+        return 0;
+    case COMMAND_SET_UP_SKIP_FOR_VEHICLE_FINISHED_BY_SCRIPT:
+        CollectParameters(5);
+        vec.x = *(float *)&ScriptParams[0];
+        vec.y = *(float *)&ScriptParams[1];
+        vec.z = *(float *)&ScriptParams[2];
+        {
+            float fTemp = *(float *)&ScriptParams[3];
+
+            pVehicle = CPools::GetVehiclePool().GetAt(ScriptParams[4]);
+
+            CGameLogic::SetUpSkip(vec, fTemp, false, pVehicle, true);
+        }
+        return 0;
+    case COMMAND_IS_SKIP_WAITING_FOR_SCRIPT_TO_FADE_IN:
+        LatestCmpFlagResult = CGameLogic::IsSkipWaitingForScriptToFadeIn() != FALSE;
+        UpdateCompareFlag(LatestCmpFlagResult);
+        return 0;
+    case COMMAND_FORCE_ALL_VEHICLE_LIGHTS_OFF:
+        CollectParameters(1);
+        CVehicle::ms_forceVehicleLightsOff = ScriptParams[0];
+        return 0;
+    case COMMAND_SET_RENDER_PLAYER_WEAPON:
+        return 0;
+    case COMMAND_GET_PLAYER_IN_CAR_CAMERA_MODE:
+        ScriptParams[0] = TheCamera.m_nCarZoom;
+        StoreParameters(1);
+        return 0;
+    case COMMAND_IS_LAST_BUILDING_MODEL_SHOT_BY_PLAYER:
+        CollectParameters(2);
+
+        pPlayer = &CWorld::Players[ScriptParams[0]];
+        ModelIndex = ScriptParams[1];
+
+        if (ModelIndex < 0)
+        {
+            ArrayIndex = -ModelIndex;
+
+            ModelIndex = CTheScripts::UsedObjectArray[ArrayIndex].Index;
+        }
+
+        LatestCmpFlagResult = FALSE;
+        if (pPlayer->PlayerPedData.m_nModelIndexOfLastBuildingShot == ModelIndex)
+            LatestCmpFlagResult = TRUE;
+        UpdateCompareFlag(LatestCmpFlagResult);
+        return 0;
+    case COMMAND_CLEAR_LAST_BUILDING_MODEL_SHOT_BY_PLAYER:
+        CollectParameters(1);
+        pPlayer = &CWorld::Players[ScriptParams[0]];
+
+        pPlayer->PlayerPedData.m_nModelIndexOfLastBuildingShot = -1;
+        return 0;
+    case COMMAND_SET_UP_CONVERSATION_END_NODE_WITH_SCRIPTED_SPEECH:
+    {
+        char ThisNode[8];
+        ReadTextLabelFromScript(ThisNode, SCRIPT_TEXT_LABEL_LENGTH);
+
+        CollectParameters(1);
+        CConversations::SetUpConversationNode(ThisNode, NULL, NULL, -ScriptParams[0], 0, 0);
+    }
+        return 0;
+    case COMMAND_ACTIVATE_PIMP_CHEAT:
+        CollectParameters(1);
+        if (ScriptParams[0])
+            CCheat::ActivateCheat(CCheat::PIMP_CHEAT);
+        else
+            CCheat::ClearCheat(CCheat::PIMP_CHEAT);
+        return 0;
+    case COMMAND_GET_RANDOM_CHAR_IN_AREA_OFFSET_NO_SAVE:
+        CollectParameters(6);
+        vec.x = *(float *)&ScriptParams[0];
+        vec.y = *(float *)&ScriptParams[1];
+        vec.z = *(float *)&ScriptParams[2];
+        {
+            CVector radius;
+            radius.x = *(float *)&ScriptParams[3];
+            radius.y = *(float *)&ScriptParams[4];
+            radius.z = *(float *)&ScriptParams[5];
+            CVector vecTemp = vec;
+            vecTemp -= radius;
+            radius += vec;
+            vec = vecTemp;
+
+            int32 PedPoolIndex = CPools::GetPedPool().GetSize();
+
+            int32 RandomPedIndex = -1;
+            CVector CharPos;
+
+            while (PedPoolIndex--)
+            {
+                pPed = CPools::GetPedPool().GetSlot(PedPoolIndex);
+                if (pPed)
+                {
+                    if (pPed->GetCharCreatedBy() == RANDOM_CHAR && !pPed->m_nFlags.bRemoveFromWorld &&
+                        !pPed->m_nPedFlags.bFadeOut && IsPedDead(pPed) == FALSE && !pPed->m_nPedFlags.bInVehicle)
+                    {
+                        if (CPedGroups::GetPedsGroup(pPed) == NULL)
+                        {
+                            CharPos = pPed->GetPosition();
+
+                            if (CharPos.x >= vec.x && CharPos.x <= radius.x && CharPos.y >= vec.y &&
+                                CharPos.y <= radius.y && CharPos.z >= vec.z && CharPos.z <= radius.z)
+                            {
+                                RandomPedIndex = CPools::GetPedPool().GetIndex(pPed);
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+
+            // The PS2 re-fetches the selected ped after the pool scan (0x59C74C).
+            if (RandomPedIndex >= 0)
+                pPed = CPools::GetPedPool().GetAt(RandomPedIndex);
+            ScriptParams[0] = RandomPedIndex;
+        }
+        StoreParameters(1);
+        return 0;
+    case COMMAND_SET_SCRIPT_COOP_GAME:
+        CollectParameters(1);
+        if (ScriptParams[0])
+            CGameLogic::bScriptCoopGameGoingOn = true;
+        else
+            CGameLogic::bScriptCoopGameGoingOn = false;
+        return 0;
+    case COMMAND_CREATE_USER_3D_MARKER:
+        CollectParameters(4);
+        {
+            vec.x = *(float *)&ScriptParams[0];
+            vec.y = *(float *)&ScriptParams[1];
+            vec.z = *(float *)&ScriptParams[2];
+
+            int32 nColID = ScriptParams[3];
+            int32 nMarkerIndex = C3dMarkers::User3dMarkerSet(vec.x, vec.y, vec.z, nColID);
+
+            ScriptParams[0] = nMarkerIndex;
+        }
+        StoreParameters(1);
+        return 0;
+    case COMMAND_REMOVE_USER_3D_MARKER:
+        CollectParameters(1);
+        C3dMarkers::User3dMarkerDelete(ScriptParams[0]);
+        return 0;
+    case COMMAND_REMOVE_ALL_USER_3D_MARKERS:
+        return 0;
+    case COMMAND_GET_RID_OF_PLAYER_PROSTITUTE:
+        CTaskComplexProstituteSolicit::GetRidOfPlayerProstitute();
+        return 0;
+    case COMMAND_DISPLAY_NON_MINIGAME_HELP_MESSAGES:
+        CollectParameters(1);
+        if (ScriptParams[0])
+            CTheScripts::bDisplayNonMiniGameHelpMessages = true;
+        else
+            CTheScripts::bDisplayNonMiniGameHelpMessages = false;
+        return 0;
+    case COMMAND_SET_RAILTRACK_RESISTANCE_MULT:
+        CollectParameters(1);
+        {
+            float fMult = *(float *)&ScriptParams[0];
+
+            if (fMult > 0.0f)
+            {
+                CVehicle::ms_fRailTrackResistance = fMult * CVehicle::ms_fRailTrackResistanceDefault;
+            }
+            else
+            {
+                CVehicle::ms_fRailTrackResistance = CVehicle::ms_fRailTrackResistanceDefault;
+            }
+        }
+        return 0;
+    case COMMAND_SWITCH_OBJECT_BRAINS:
+        CollectParameters(2);
+
+        if (ScriptParams[1])
+        {
+            CTheScripts::ScriptsForBrains.SwitchAllObjectBrainsWithThisID(ScriptParams[0], true);
+        }
+        else
+        {
+            CTheScripts::ScriptsForBrains.SwitchAllObjectBrainsWithThisID(ScriptParams[0], false);
+        }
+        return 0;
+    case COMMAND_FINISH_SETTING_UP_CONVERSATION_NO_SUBTITLES:
+        CConversations::DoneSettingUpConversation(true);
+        return 0;
+    case COMMAND_ALLOW_PAUSE_IN_WIDESCREEN:
+        CollectParameters(1);
+        if (ScriptParams[0])
+            FrontEndMenuManager.bPauseWhenInWidescreen = true;
+        else
+            FrontEndMenuManager.bPauseWhenInWidescreen = false;
+        return 0;
+    case PS2_COMMAND_DO_DEBUG_STUFF:
+        static int32 nDebugInt32;
+        nDebugInt32++;
+        return 0;
+    }
+    return -1;
 }

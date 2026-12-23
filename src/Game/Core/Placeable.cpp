@@ -254,6 +254,16 @@ CPlaceable::CPlaceable()
     m_pMat = NULL;
 }
 
+CPlaceable::~CPlaceable()
+{
+    if (m_pMat)
+    {
+        RemoveMatrix();
+        numMatrices--;
+    }
+    m_pMat = &gDummyMatrix;
+}
+
 void CSimpleTransform::Invert(const CSimpleTransform &orig)
 {
     float c = CMaths::Cos(orig.m_heading);
@@ -351,16 +361,6 @@ Bool8 CPlaceable::IsWithinArea(float x1, float y1, float z1, float x2, float y2,
 void CPlaceable::InitMatrixArray()
 {
     gMatrixList.Init(NUM_MATRICES);
-}
-
-CPlaceable::~CPlaceable()
-{
-    if (m_pMat)
-    {
-        RemoveMatrix();
-        numMatrices--;
-    }
-    m_pMat = &gDummyMatrix;
 }
 void CPlaceable::AllocateStaticMatrix()
 {

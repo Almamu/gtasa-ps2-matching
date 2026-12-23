@@ -17,14 +17,14 @@
 #include "../Text/messages.h"
 #include "../Text/text.h"
 
-int32 CStuntJumpManager::m_iNumCompleted;
-int32 CStuntJumpManager::m_iNumJumps;
-CStuntJumpManager::JumpState CStuntJumpManager::m_jumpState;
-int32 CStuntJumpManager::m_iTimer;
-bool CStuntJumpManager::m_bHitReward;
-bool CStuntJumpManager::m_bActive;
-CStuntJump *CStuntJumpManager::mp_Active;
 CStuntJumpPool *CStuntJumpManager::mp_poolStuntJumps;
+CStuntJump *CStuntJumpManager::mp_Active;
+bool CStuntJumpManager::m_bActive;
+bool CStuntJumpManager::m_bHitReward;
+int32 CStuntJumpManager::m_iTimer;
+CStuntJumpManager::JumpState CStuntJumpManager::m_jumpState;
+int32 CStuntJumpManager::m_iNumJumps;
+int32 CStuntJumpManager::m_iNumCompleted;
 
 bool CBoundBox::IsPointWithin(const CVector &vecTest)
 {

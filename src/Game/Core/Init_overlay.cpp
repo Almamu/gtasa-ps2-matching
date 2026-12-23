@@ -347,12 +347,14 @@ void GameInit()
     srand(clock.second + (clock.minute + clock.day) * 3600);
     AddIntcHandler(INTC_VBLANK_S, VBlankCounterHandler, 0);
 }
+
 // peds.col's hidden version string: one character every VERSION_CHAR_SPACING bytes from that offset, each stored
 // VERSION_CHAR_KEY higher, "grandtheftauto3" then the version name. Real names unknown: Android has the literals
 #define VERSION_MAX_CHARS 128  // real name unknown
 #define VERSION_CHAR_SPACING 100  // real name unknown
 #define VERSION_CHAR_KEY 23  // real name unknown
 #define VERSION_PREFIX_LENGTH 15  // real name unknown: strlen("grandtheftauto3")
+
 void ValidateVersion()
 {
     char buffer[VERSION_MAX_CHARS];
@@ -504,6 +506,36 @@ extern const RwUInt32 vu_005A2280[];
 #define DMA_STAT ((volatile uint32 *)0x1000E010)
 #define DMA_PCR ((volatile uint32 *)0x1000E020)
 
+bool CGame::InitialiseCoreDataAfterRW()
+{
+    CTempColModels::Initialise();
+    mod_HandlingManager.Initialise();
+    g_surfaceInfos.Init();
+    CPedStats::Initialise();
+    CTimeCycle::Initialise(true);
+    CPopCycle::Initialise();
+    CVehicleRecording::InitAtStartOfGame();
+
+    LoadingScreen("Loading the Game", "Initialising audio", NULL);
+    CMemoryMgr::PushMemId(31);
+    AudioEngine.Initialise();
+    CMemoryMgr::PopMemId();
+
+    LoadingScreen("Loading the Game", "Fx System", NULL);
+    CMemoryMgr::PushMemId(23);
+    g_fx.Init();
+    CMemoryMgr::PopMemId();
+
+    LoadingScreen("Loading the Game", "Breakable Objects", NULL);
+    CMemoryMgr::PushMemId(25);
+    g_breakMan.Init();
+    CMemoryMgr::PopMemId();
+
+    g_boneNodeMan.Init();
+    g_ikChainMan.Init();
+    return true;
+}
+
 bool CGame::Init1(const char *pDatFile)
 {
     CMaths::InitMathsTables();
@@ -626,36 +658,6 @@ bool CGame::Init1(const char *pDatFile)
     CTaskSimpleFight::LoadMeleeData();
     CCheat::ResetCheats();
 
-    return true;
-}
-
-bool CGame::InitialiseCoreDataAfterRW()
-{
-    CTempColModels::Initialise();
-    mod_HandlingManager.Initialise();
-    g_surfaceInfos.Init();
-    CPedStats::Initialise();
-    CTimeCycle::Initialise(true);
-    CPopCycle::Initialise();
-    CVehicleRecording::InitAtStartOfGame();
-
-    LoadingScreen("Loading the Game", "Initialising audio", NULL);
-    CMemoryMgr::PushMemId(31);
-    AudioEngine.Initialise();
-    CMemoryMgr::PopMemId();
-
-    LoadingScreen("Loading the Game", "Fx System", NULL);
-    CMemoryMgr::PushMemId(23);
-    g_fx.Init();
-    CMemoryMgr::PopMemId();
-
-    LoadingScreen("Loading the Game", "Breakable Objects", NULL);
-    CMemoryMgr::PushMemId(25);
-    g_breakMan.Init();
-    CMemoryMgr::PopMemId();
-
-    g_boneNodeMan.Init();
-    g_ikChainMan.Init();
     return true;
 }
 
@@ -1124,7 +1126,6 @@ void CTempColModels::Initialise()
     ms_colModelWeapon.SetBoundBoxMin(CVector(-0.25f, -0.25f, -0.25f));
     ms_colModelWeapon.SetBoundBoxMax(CVector(0.25f, 0.25f, 0.25f));
 }
-
 
 void cHandlingDataMgr::Initialise()
 {
@@ -1693,9 +1694,6 @@ void CPedStats::Initialise()
     CDecisionMakerTypesFileLoader::LoadDefaultDecisionMaker();
     CMemoryMgr::PopMemId();
 }
-
-
-
 
 void CPedStats::LoadPedStats()
 {

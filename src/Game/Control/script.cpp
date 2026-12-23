@@ -65,12 +65,8 @@
 #include "../RwStuff/TxdStore.h"
 #include "../Text/text.h"
 #include "../skeleton/skeleton.h"
-// 463530: the original's layout places EmptyScriptFunction2 here, as cl writes a function where its body is parsed (untagged:
-// maintainer's ruling 2026-11-28 12:43Z, PC #3750). Its copy run has it after Streaming.h's EnableStreaming (463520)
-// and ahead of TaskBasic.h's CTaskSimpleNone (463540)
-void EmptyScriptFunction2() // real name unknown: an empty function nothing calls (was nullsub_237)
-{
-}
+
+
 #include "../Task/TaskBasic.h"
 #include "../Task/TaskCarAccessories.h"
 // entryexits.h and shopping.h after TaskCarAccessories.h, as the original's copy run has
@@ -209,6 +205,220 @@ Int32 ScriptParams[NUM_SCRIPT_PARAMS];
 // here. Of the other empty functions, 4633d0 is Timer.h's CTimer::GetDebugTimer, the copy CTheScripts::Process's use
 // gives (PC #3751), and 4634f0 and 4650e0 are PedIntelligence.h's CDecisionMakerTypes::Flush and Init, the copies
 // CTheScripts::Init's call gives.
+
+// Equivalent: the protection moved this one (the cracked exe starts it with a jmp into .HOODLUM) and rewrote it: the 6-byte `lea
+// ebx, [ebx]` padding before the loop is a 2-byte one, with junk after the `ret`, and each pool's flag test is `cmp byte
+// ptr [edx + esi], al` with base and index swapped from cl's `[esi + edx]`. Everything else is the same, the
+// out-of-line GetIsStatic calls included. The test of CLEANUP_UNUSED before the switch, where Android has a case, is
+// what gives the original's `test al, al` ahead of the switch's `dec` chain.
+void CMissionCleanup::CheckIfCollisionHasLoadedForMissionObjects()
+{
+    UInt16 loop;
+    cleanup_entity_struct *Curr;
+    CVehicle *pVehicle;
+    CPed *pPed;
+    CObject *pObject;
+    CVector2D EntityPosition2d;
+
+    Curr = cleanup_entities;
+    for (loop = 0; loop < NUM_MISSION_CLEANUP_ENTITIES; loop++, Curr++)
+    {
+        if (Curr->Type != CLEANUP_UNUSED)
+        switch (Curr->Type)
+        {
+        case CLEANUP_CAR:
+            pVehicle = CPools::GetVehiclePool().GetAt(Curr->Id);
+            if (pVehicle)
+            {
+                if (pVehicle->m_nFlags.bIsStaticWaitingForCollision)
+                {
+                    if (CColStore::HasCollisionLoaded(pVehicle->GetPosition(), pVehicle->GetAreaCode()) &&
+                        CIplStore::HaveIplsLoaded(pVehicle->GetPosition(), pVehicle->GetAreaCode()))
+                    {
+                        pVehicle->m_nFlags.bIsStaticWaitingForCollision = false;
+                        if (!pVehicle->GetIsStatic())
+                        {
+                            pVehicle->AddToMovingList();
+                        }
+                        switch (pVehicle->GetBaseVehicleType())
+                        {
+                        case VEHICLE_TYPE_CAR:
+                            ((CAutomobile *)pVehicle)->PlaceOnRoadProperly();
+                            break;
+                        case VEHICLE_TYPE_BIKE:
+                            ((CBike *)pVehicle)->PlaceOnRoadProperly();
+                            break;
+                        case VEHICLE_TYPE_TRAILER:  // a call of its own on the PS2 (0x1F5338)
+                            ((CAutomobile *)pVehicle)->PlaceOnRoadProperly();
+                            break;
+                        }
+                    }
+                }
+            }
+            break;
+        case CLEANUP_CHAR:
+            pPed = CPools::GetPedPool().GetAt(Curr->Id);
+            if (pPed)
+            {
+                if (pPed->m_nFlags.bIsStaticWaitingForCollision)
+                {
+                    if (CColStore::HasCollisionLoaded(pPed->GetPosition(), pPed->GetAreaCode()) &&
+                        CIplStore::HaveIplsLoaded(pPed->GetPosition(), pPed->GetAreaCode()))
+                    {
+                        pPed->m_nFlags.bIsStaticWaitingForCollision = false;
+                        if (!pPed->GetIsStatic())
+                        {
+                            pPed->AddToMovingList();
+                        }
+                    }
+                }
+            }
+            break;
+        case CLEANUP_OBJECT:
+            pObject = CPools::GetObjectPool().GetAt(Curr->Id);
+            if (pObject)
+            {
+                if (pObject->m_nFlags.bIsStaticWaitingForCollision)
+                {
+                    if (CColStore::HasCollisionLoaded(pObject->GetPosition(), pObject->GetAreaCode()) &&
+                        CIplStore::HaveIplsLoaded(pObject->GetPosition(), pObject->GetAreaCode()))
+                    {
+                        pObject->m_nFlags.bIsStaticWaitingForCollision = false;
+                        if (!pObject->GetIsStatic())
+                        {
+                            pObject->AddToMovingList();
+                        }
+                    }
+                }
+            }
+            break;
+        // the PS2 lists the other types too: a jump table (0x1F51F8)
+        case CLEANUP_UNUSED:
+        case CLEANUP_EFFECT_SYSTEM:
+        case CLEANUP_PEDGROUP:
+        case CLEANUP_THREAT_LIST:
+        case CLEANUP_ATTRACTOR:
+        case CLEANUP_SEQUENCE_TASK:
+        case CLEANUP_DECISION_MAKER:
+        case CLEANUP_FRIEND_LIST:
+        case CLEANUP_SEARCHLIGHT:
+        case CLEANUP_CHECKPOINT:
+        case CLEANUP_TEXTURE_DICTIONARY:
+            break;
+        }
+    }
+}
+
+cleanup_entity_struct *CMissionCleanup::FindFree()
+{
+    UInt16 Index = 0;
+    cleanup_entity_struct *Curr = cleanup_entities;
+
+    while (Index < NUM_MISSION_CLEANUP_ENTITIES)
+    {
+        if (Curr->Type == CLEANUP_UNUSED)
+        {
+            return Curr;
+        }
+        Curr++;
+        Index++;
+    }
+
+    return NULL;
+}
+
+void CMissionCleanup::AddEntityToList(Int32 Id, UInt8 Type)
+{
+    cleanup_entity_struct *Curr = FindFree();
+
+    if (Curr)
+    {
+        Curr->Id = Id;
+        Curr->Type = Type;
+        Count++;
+    }
+}
+
+// Equivalent: the protection moved this one (the cracked exe starts it with a jmp into .HOODLUM) and rewrote it: the object pool's
+// flag test is `cmp byte ptr [esi + eax], cl` with base and index swapped from cl's `[eax + esi]`. Everything else is the
+// same. The test of CLEANUP_UNUSED before the switch, where Android has a case, gives the original's `test al, al`, and
+// with it the out-of-line GetIsStatic calls.
+void CMissionCleanup::RemoveEntityFromList(Int32 Id, UInt8 Type)
+{
+    UInt16 loop;
+    cleanup_entity_struct *Curr;
+    CVehicle *pVehicle;
+    CPed *pPed;
+    CObject *pObject;
+
+    Curr = cleanup_entities;
+    for (loop = 0; loop < NUM_MISSION_CLEANUP_ENTITIES; loop++, Curr++)
+    {
+        if (Curr->Type == Type && Curr->Id == Id)
+        {
+            if (Curr->Type != CLEANUP_UNUSED)
+            switch (Curr->Type)
+            {
+            case CLEANUP_CAR:
+                pVehicle = CPools::GetVehiclePool().GetAt(Curr->Id);
+                if (pVehicle)
+                {
+                    if (pVehicle->m_nFlags.bIsStaticWaitingForCollision)
+                    {
+                        pVehicle->m_nFlags.bIsStaticWaitingForCollision = false;
+                        if (!pVehicle->GetIsStatic())
+                        {
+                            pVehicle->AddToMovingList();
+                        }
+                    }
+                }
+                break;
+            case CLEANUP_CHAR:
+                pPed = CPools::GetPedPool().GetAt(Curr->Id);
+                if (pPed)
+                {
+                    if (pPed->m_nFlags.bIsStaticWaitingForCollision)
+                    {
+                        pPed->m_nFlags.bIsStaticWaitingForCollision = false;
+                        if (!pPed->GetIsStatic())
+                        {
+                            pPed->AddToMovingList();
+                        }
+                    }
+                }
+                break;
+            case CLEANUP_OBJECT:
+                pObject = CPools::GetObjectPool().GetAt(Curr->Id);
+                if (pObject)
+                {
+                    if (pObject->m_nFlags.bIsStaticWaitingForCollision)
+                    {
+                        pObject->m_nFlags.bIsStaticWaitingForCollision = false;
+                        if (!pObject->GetIsStatic())
+                        {
+                            pObject->AddToMovingList();
+                        }
+                    }
+                }
+                break;
+            case CLEANUP_EFFECT_SYSTEM:
+            case CLEANUP_PEDGROUP:
+            case CLEANUP_THREAT_LIST:
+            case CLEANUP_ATTRACTOR:
+            case CLEANUP_SEQUENCE_TASK:
+            case CLEANUP_DECISION_MAKER:
+            case CLEANUP_FRIEND_LIST:
+            case CLEANUP_SEARCHLIGHT:
+            case CLEANUP_CHECKPOINT:
+            case CLEANUP_TEXTURE_DICTIONARY:
+                break;
+            }
+            Curr->Id = 0;
+            Curr->Type = CLEANUP_UNUSED;
+            Count--;
+        }
+    }
+}
 
 void CMissionCleanup::Process()
 {
@@ -563,36 +773,6 @@ void CMissionCleanup::Init()
     }
 }
 
-cleanup_entity_struct *CMissionCleanup::FindFree()
-{
-    UInt16 Index = 0;
-    cleanup_entity_struct *Curr = cleanup_entities;
-
-    while (Index < NUM_MISSION_CLEANUP_ENTITIES)
-    {
-        if (Curr->Type == CLEANUP_UNUSED)
-        {
-            return Curr;
-        }
-        Curr++;
-        Index++;
-    }
-
-    return NULL;
-}
-
-void CMissionCleanup::AddEntityToList(Int32 Id, UInt8 Type)
-{
-    cleanup_entity_struct *Curr = FindFree();
-
-    if (Curr)
-    {
-        Curr->Id = Id;
-        Curr->Type = Type;
-        Count++;
-    }
-}
-
 void CUpsideDownCarCheck::Init()
 {
     UInt16 loop;
@@ -688,6 +868,40 @@ Bool8 CUpsideDownCarCheck::HasCarBeenUpsideDownForAWhile(Int32 CheckCarID)
     return false;
 }
 
+Bool8 CUpsideDownCarCheck::IsCarUpsideDown(Int32 CarToCheckID)
+{
+    CVehicle *pVehicleToCheck = CPools::GetVehiclePool().GetAt(CarToCheckID);
+
+    return IsCarUpsideDown(pVehicleToCheck);
+}
+
+void CUpsideDownCarCheck::UpdateTimers()
+{
+    UInt16 loop;
+    UInt32 TimeStep;
+    CVehicle *pVehicle;
+
+    TimeStep = CTimer::GetTimeElapsedInMilliseconds();
+
+    for (loop = 0; loop < NUM_UPSIDEDOWN_CARS; loop++)
+    {
+        pVehicle = CPools::GetVehiclePool().GetAt(Cars[loop].CarID);
+
+        if (pVehicle)
+        {
+            if (IsCarUpsideDown(Cars[loop].CarID))
+                Cars[loop].UpsideDownTimer += TimeStep;
+            else
+                Cars[loop].UpsideDownTimer = 0;
+        }
+        else
+        {
+            Cars[loop].CarID = -1;
+            Cars[loop].UpsideDownTimer = 0;
+        }
+    }
+}
+
 // The PS2 compiled CStuckCarCheck's functions for size, where the rest of the file is for speed: their code (0x1F6280 to
 // 0x1F7100, inside this file's) is -O4's, the int -5000 converted at run time and the loops not strength-reduced
 #pragma optimize_for_size on
@@ -749,6 +963,184 @@ bool CStuckCarCheck::AttemptToWarpVehicle(CVehicle *pVehicle, CVector &NewCoords
     }
     return false;
 }
+
+// for size too, as CStuckCarCheck's functions above (AddCarToCheck at 0x1F6E70 is -O4's)
+#pragma optimize_for_size on
+#pragma auto_inline off
+
+void CStuckCarCheck::Process()
+{
+    UInt32 TimeStep;
+    UInt32 loop;
+
+    CVehicle *pVehicle;
+    CVector DiffVec;
+    float DistanceMoved;
+
+    Bool8 bAttemptToWarpThisCarNow;
+    CVector NewCoords;
+    float NewHeading;
+
+    Bool8 bFound;
+    UInt8 ClosestNodeIndex;
+    CNodeAddress ResultNode;
+
+    TimeStep = CTimer::GetTimeInMilliseconds();
+
+    for (loop = 0; loop < NUM_STUCK_CARS; loop++)
+    {
+        if (Cars[loop].CarID >= 0)
+        {
+            pVehicle = CPools::GetVehiclePool().GetAt(Cars[loop].CarID);
+
+            if (pVehicle)
+            {
+                if (pVehicle->pDriver)
+                {
+                    if (TimeStep > Cars[loop].LastChecked + Cars[loop].CheckTime)
+                    {
+                        const CVector &NewPos = pVehicle->GetPosition();
+                        DiffVec = NewPos - Cars[loop].LastPos;
+                        DistanceMoved = DiffVec.Magnitude();
+
+                        if (DistanceMoved < Cars[loop].StuckRadius)
+                            Cars[loop].bStuck = true;
+                        else
+                            Cars[loop].bStuck = false;
+
+                        Cars[loop].LastPos = NewPos;
+                        Cars[loop].LastChecked = TimeStep;
+                    }
+
+                    if (Cars[loop].bWarpCar)
+                    {
+                        bAttemptToWarpThisCarNow = false;
+
+                        if (Cars[loop].bWarpIfStuckFlag)
+                        {
+                            if (Cars[loop].bStuck)
+                                bAttemptToWarpThisCarNow = true;
+                        }
+
+                        if (Cars[loop].bWarpIfUpsideDownFlag)
+                        {
+                            if (CTheScripts::UpsideDownCars.IsCarUpsideDown(pVehicle))
+                                bAttemptToWarpThisCarNow = true;
+                        }
+
+                        if (Cars[loop].bWarpIfInWaterFlag)
+                        {
+                            if (pVehicle->m_nPhysicalFlags.bIsInWater)
+                                bAttemptToWarpThisCarNow = true;
+                        }
+
+                        if (bAttemptToWarpThisCarNow)
+                        {
+                            if (TheCamera.IsSphereVisible(pVehicle->GetBoundCentre(), pVehicle->GetBoundRadius()) == false)
+                            {
+                                if (Cars[loop].NumberOfNodesToCheck < 0)
+                                {
+                                    CNodeAddress OldNode, NewNode;
+
+                                    OldNode = pVehicle->AutoPilot.OldNode;
+                                    NewNode = pVehicle->AutoPilot.NewNode;
+
+                                    bool bSuccess;
+                                    NewCoords =
+                                        ThePaths.FindNodeCoorsForScript(OldNode, NewNode, &NewHeading, &bSuccess);
+
+                                    if (bSuccess)
+                                    {
+                                        AttemptToWarpVehicle(pVehicle, NewCoords, NewHeading);
+                                    }
+                                }
+                                else
+                                {
+                                    ClosestNodeIndex = 0;
+                                    bFound = false;
+                                    while (ClosestNodeIndex < Cars[loop].NumberOfNodesToCheck && !bFound)
+                                    {
+                                        ResultNode = ThePaths.FindNthNodeClosestToCoors(
+                                            pVehicle->GetPosition(), 0, PF_HUGE_DIST, false, true,
+                                            ClosestNodeIndex, false, false, NULL);
+
+                                        bool bSuccess;
+                                        NewCoords = ThePaths.FindNodeCoorsForScript(ResultNode, &bSuccess);
+
+                                        if (bSuccess)
+                                        {
+                                            NewHeading = ThePaths.FindNodeOrientationForCarPlacement(ResultNode);
+
+                                            if (AttemptToWarpVehicle(pVehicle, NewCoords, NewHeading))
+                                            {
+                                                bFound = true;
+                                            }
+                                            else
+                                            {
+                                                ClosestNodeIndex++;
+                                            }
+                                        }
+                                        else
+                                        {
+                                            ClosestNodeIndex++;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    Cars[loop].LastPos = pVehicle->GetPosition();
+                    Cars[loop].LastChecked = TimeStep;
+                }
+            }
+            else
+            {
+                ResetArrayElement(loop);
+            }
+        }
+    }
+}
+
+// Equivalent: the protection rewrote the original: the pool's flag test is `cmp byte ptr [edx + eax], bl` with base and index
+// swapped from cl's `[eax + edx]`, and the cracked exe starts it with a jmp into .HOODLUM. Everything else is the same.
+void CStuckCarCheck::AddCarToCheck(Int32 NewCarID, float StuckRad, UInt32 CheckEvery, Bool8 bWarpCar, Bool8 bStuckFlag,
+                                   Bool8 bUpsideDownFlag, Bool8 bInWaterFlag, Int8 NumberOfNodesToCheck)
+{
+    UInt16 loop;
+
+    CVehicle *pVehicle;
+
+    pVehicle = CPools::GetVehiclePool().GetAt(NewCarID);
+
+    if (pVehicle == NULL)
+        return;
+
+    loop = 0;
+    while (loop < NUM_STUCK_CARS && Cars[loop].CarID >= 0)
+        loop++;
+
+    if (loop < NUM_STUCK_CARS)
+    {
+        Cars[loop].CarID = NewCarID;
+        Cars[loop].LastPos = pVehicle->GetPosition();
+        Cars[loop].LastChecked = CTimer::GetTimeInMilliseconds();
+        Cars[loop].StuckRadius = StuckRad;
+        Cars[loop].CheckTime = CheckEvery;
+        Cars[loop].bStuck = false;
+
+        Cars[loop].bWarpCar = bWarpCar;
+        Cars[loop].bWarpIfStuckFlag = bStuckFlag;
+        Cars[loop].bWarpIfUpsideDownFlag = bUpsideDownFlag;
+        Cars[loop].bWarpIfInWaterFlag = bInWaterFlag;
+        Cars[loop].NumberOfNodesToCheck = NumberOfNodesToCheck;
+    }
+}
+
+#pragma optimize_for_size reset
+#pragma auto_inline on
 
 void CStuckCarCheck::RemoveCarFromCheck(Int32 RemoveCarID)
 {
@@ -1355,7 +1747,6 @@ void CTheScripts::RemoveScriptTextureDictionary()
     }
 }
 
-
 void CTheScripts::DrawScriptSpritesAndRectangles(Bool8 bBeforeFade)
 {
     UInt16 loop;
@@ -1736,6 +2127,50 @@ void CTheScripts::WipeLocalVariableMemoryForMissionScript()
     }
 }
 
+void CRunningScript::ShutdownThisScript()
+{
+    Int32 StreamedScriptIndex;
+    UInt8 CurrentNumberOfUsers;
+    int32 *pLocalVariable;
+
+    bActive = FALSE;
+    if (bIsThisAStreamedScript)
+    {
+        StreamedScriptIndex =
+            CTheScripts::StreamedScripts.GetStreamedScriptWithThisStartAddress(BaseAddressOfThisScript);
+        CurrentNumberOfUsers = CTheScripts::StreamedScripts.GetNumUsersOfStreamedScript(StreamedScriptIndex);
+        CTheScripts::StreamedScripts.SetNumUsersOfStreamedScript(StreamedScriptIndex, CurrentNumberOfUsers - 1);
+    }
+
+    switch (ScriptBrainType)
+    {
+    case CScriptsForBrains::PED_STREAMED:
+    case CScriptsForBrains::PED_GENERATOR_STREAMED:
+    case CScriptsForBrains::CODE_PED:
+    case CScriptsForBrains::CODE_ATTRACTOR_PED:
+    {
+        pLocalVariable = GetPointerToLocalVariable(0);
+        CPed *pPed = CPools::GetPedPool().GetAt(*pLocalVariable);
+        if (pPed)
+        {
+            pPed->m_nPedFlags.bHasAScriptBrain = false;
+            if (ScriptBrainType == CScriptsForBrains::CODE_ATTRACTOR_PED)
+                CScriptedBrainTaskStore::SetTask(pPed, new CTaskSimpleFinishBrain());
+        }
+        break;
+    }
+    case CScriptsForBrains::OBJECT_STREAMED:
+    case CScriptsForBrains::CODE_OBJECT:
+    {
+        pLocalVariable = GetPointerToLocalVariable(0);
+        CObject *pObject = CPools::GetObjectPool().GetAt(*pLocalVariable);
+        if (pObject)
+            pObject->m_nObjectFlags.ScriptBrainStatus = CObject::OBJECT_SCRIPT_BRAIN_NOT_LOADED;
+        break;
+    }
+    }
+}
+
 void CRunningScript::RemoveScriptFromList(CRunningScript **ppList)
 {
     if (pPrevious)
@@ -1800,6 +2235,115 @@ UInt16 CTheScripts::GetScriptIndexFromPointer(CRunningScript *pScript)
     return ScriptIndex;
 }
 
+void CTheScripts::Process()
+{
+    CRunningScript *pCurrent, *pNextOne;
+    UInt32 Timer;
+    UInt32 TimeStep;
+    UInt16 loop, loop2;
+
+    CommandsExecuted = 0;
+    ScriptsUpdated = 0;
+    TimeStep = CTimer::GetTimeElapsedInMillisecondsNonClipped();
+
+    UpsideDownCars.UpdateTimers();
+
+    StuckCars.Process();
+
+    MissionCleanUp.CheckIfCollisionHasLoadedForMissionObjects();
+
+    DrawScriptSpheres();
+
+    ProcessAllSearchLights();
+
+    ProcessWaitingForScriptBrainArray();
+
+    if (FailCurrentMission > 0)
+        FailCurrentMission--;
+
+    if (UseTextCommands)
+    {
+        for (loop = 0; loop < NUM_INTRO_TEXT_LINES; loop++)
+        {
+            IntroTextLines[loop].ScriptTextXScale = INTRO_TEXT_X_SCALE;
+            IntroTextLines[loop].ScriptTextYScale = INTRO_TEXT_Y_SCALE;
+            IntroTextLines[loop].ScriptTextColor = CRGBA(225, 225, 225, 255);
+            IntroTextLines[loop].ScriptTextJustify = FALSE;
+            IntroTextLines[loop].ScriptTextRightJustify = FALSE;
+            IntroTextLines[loop].ScriptTextCentre = FALSE;
+            IntroTextLines[loop].ScriptTextBackgrnd = FALSE;
+            IntroTextLines[loop].ScriptTextBackgrndOnlyText = FALSE;
+            IntroTextLines[loop].ScriptTextWrapX = INTRO_TEXT_WRAP_X;
+            IntroTextLines[loop].ScriptTextCentreSize = INTRO_TEXT_CENTRE_SIZE;
+            IntroTextLines[loop].ScriptTextBackgrndColor = CRGBA(128, 128, 128, 128);
+            IntroTextLines[loop].ScriptTextProportional = TRUE;
+            IntroTextLines[loop].ScriptTextDropShadowColour = CRGBA(0, 0, 0, 255);
+            IntroTextLines[loop].ScriptTextDropShadow = 2;
+            IntroTextLines[loop].ScriptTextEdge = 0;
+            IntroTextLines[loop].ScriptTextBeforeFade = FALSE;
+            IntroTextLines[loop].ScriptTextFontStyle = FO_FONT_STYLE_STANDARD;
+            IntroTextLines[loop].ScriptTextAtX = 0.0f;
+            IntroTextLines[loop].ScriptTextAtY = 0.0f;
+            for (loop2 = 0; loop2 < SCRIPT_TEXT_LABEL_LENGTH; loop2++)
+                IntroTextLines[loop].ScriptTextLabel[loop2] = 0;
+            IntroTextLines[loop].NumberToInsert1 = -1;
+            IntroTextLines[loop].NumberToInsert2 = -1;
+        }
+        NumberOfIntroTextLinesThisFrame = 0;
+
+        for (loop = 0; loop < NUM_INTRO_RECTANGLES; loop++)
+        {
+            IntroRectangles[loop].eWindowType = WINDOW_NONE;
+            IntroRectangles[loop].ScriptRectBeforeFade = FALSE;
+        }
+        NumberOfIntroRectanglesThisFrame = 0;
+
+        if (UseTextCommands == 1)
+            UseTextCommands = 0;
+    }
+
+    Bool8 bBreakOutDueToSingleStep = FALSE;
+
+    // ME (PC #3296): libGTASA's statics TimeToWaitTill and RestoredHealth belong to mobile's mission-retry switch on
+    // AllowMissionReplay here (Android's text), which PC doesn't have (rvn, 2026-11-21)
+    LocalVariablesForCurrentMission[SCRIPT_TIMERA] += TimeStep;
+    LocalVariablesForCurrentMission[SCRIPT_TIMERB] += TimeStep;
+
+    // libGTASA's DWARF keeps this `Timer` (script.cpp:3823) with no location, a value computed and dropped, and
+    // GetDebugTimer (Timer.h:96) is the CTimer inline that has no code anywhere: its copy is 4633d0, right after
+    // GetTimeElapsedInMillisecondsNonClipped's (a no-location local backs a header inline's use: maintainer,
+    // 2026-11-27). Where in the function it was isn't known; the copy is all it leaves (PC #3751, pch7)
+    Timer = CTimer::GetDebugTimer();
+
+    pCurrent = pActiveScripts;
+
+    // libGTASA's row 4061 has the `&&` at column 18: with the tab that is `while (pCurrent &&`, 8 characters (` != NULL`)
+    // shorter than Android's text (rsw7)
+    while (pCurrent && !bBreakOutDueToSingleStep)
+    {
+        ScriptsUpdated++;
+        pNextOne = pCurrent->pNext;
+        pCurrent->Locals[SCRIPT_TIMERA] += TimeStep;
+        pCurrent->Locals[SCRIPT_TIMERB] += TimeStep;
+
+        pCurrent->Process();
+
+        pCurrent = pNextOne;
+        if (pCurrent && !pCurrent->bActive)
+            pCurrent = NULL;
+    }
+
+    CPedPool &pool = CPools::GetPedPool();
+    CPed *pPed;
+    int32 i = pool.GetSize();
+    while (i--)
+    {
+        pPed = pool.GetSlot(i);
+        if (pPed && pPed->GetCharCreatedBy() == MISSION_CHAR)
+            pPed->GetPedIntelligence()->RecordEventForScript(CEventTypes::EVENT_NONE, 0);
+    }
+}
+
 void CTheScripts::StartTestScript()
 {
     StartNewScript(ScriptSpace);
@@ -1819,552 +2363,6 @@ Bool8 CRunningScript::IsPedDead(CPed *pPed)
         return TRUE;
 
     return FALSE;
-}
-
-void CRunningScript::UpdatePC(Int32 NewPCValue)
-{
-    if (NewPCValue < 0)
-        PCPointer = BaseAddressOfThisScript - NewPCValue;
-    else
-        PCPointer = &CTheScripts::ScriptSpace[NewPCValue];
-}
-
-// Android's switch has three identical cases. As an if chain cl drops both compares and keeps one read of the type, as
-// the original does
-void CRunningScript::SetCharCoordinates(CPed *pPed, float NewX, float NewY, float NewZ, bool bWarpGang, bool bOffset)
-{
-    CVehicle *pVehicle;
-
-    if (pPed->m_nPedFlags.bInVehicle)
-        pVehicle = pPed->m_pMyVehicle;
-    else
-        pVehicle = NULL;
-
-    if (NewZ <= SCRIPT_FIND_GROUND_Z)
-        NewZ = CWorld::FindGroundZForCoord(NewX, NewY);
-
-    if (pVehicle)
-    {
-        NewZ += pVehicle->GetDistanceFromCentreOfMassToBaseOfModel();
-        if (pVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BOAT)
-            pVehicle->Teleport(CVector(NewX, NewY, NewZ), false);
-        else if (pVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE)
-            pVehicle->Teleport(CVector(NewX, NewY, NewZ), false);
-        else
-            pVehicle->Teleport(CVector(NewX, NewY, NewZ), false);
-
-        CTheScripts::ClearSpaceForMissionEntity(CVector(NewX, NewY, NewZ), pVehicle);
-    }
-    else
-    {
-        if (bOffset)
-            NewZ += pPed->GetDistanceFromCentreOfMassToBaseOfModel();
-        CTheScripts::ClearSpaceForMissionEntity(CVector(NewX, NewY, NewZ), pPed);
-
-        CPedGroup *pPedGroup = CPedGroups::GetPedsGroup(pPed);
-        if (pPedGroup && pPedGroup->GetGroupMembership()->IsLeader(pPed) && bWarpGang)
-            pPedGroup->Teleport(CVector(NewX, NewY, NewZ));
-        else
-            pPed->Teleport(CVector(NewX, NewY, NewZ), false);
-    }
-}
-
-void CRunningScript::GetCorrectPedModelIndexForEmergencyServiceType(Int32 PedType, Int32 *pPedModelIndex)
-{
-    switch (*pPedModelIndex)
-    {
-    case MODEL_LAPD1:
-    case MODEL_SFPD1:
-    case MODEL_LVPD1:
-    case MODEL_LAPDM1:
-        if (PedType == PEDTYPE_COP)
-            *pPedModelIndex = COPTYPE_NORMAL;
-        break;
-    case MODEL_SWAT:
-        if (PedType == PEDTYPE_COP)
-            *pPedModelIndex = COPTYPE_SWAT;
-        break;
-    case MODEL_FBI:
-        if (PedType == PEDTYPE_COP)
-            *pPedModelIndex = COPTYPE_FBI;
-        break;
-    case MODEL_ARMY:
-        if (PedType == PEDTYPE_COP)
-            *pPedModelIndex = COPTYPE_ARMY;
-        break;
-    case MODEL_CSHER:
-        if (PedType == PEDTYPE_COP)
-            *pPedModelIndex = COPTYPE_RURAL;
-        break;
-    }
-}
-
-bool CTheScripts::CheckScriptVersion(int32 nFileID, char *strFileName)
-{
-    return true;
-}
-
-bool CTheScripts::CheckStreamedScriptVersion(RwStream *pStream, char *strFileName)
-{
-    return true;
-}
-
-void CMissionCleanup::DoFadeScrewUpCheck()
-{
-    CPlayerInfo *pPlayer;
-
-    pPlayer = &CWorld::Players[0];  // before the test on the PS2 (0x1FF924)
-    if (CTheScripts::bScriptHasFadedOut)
-    {
-        CTheScripts::bScriptHasFadedOut = false;
-
-        if (pPlayer->PlayerState != CPlayerInfo::PLAYERSTATE_HASBEENARRESTED &&
-            pPlayer->PlayerState != CPlayerInfo::PLAYERSTATE_HASDIED)
-        {
-            TheCamera.Fade(0.5f, CCamera::FADE_IN);
-            CPad::GetPad(0)->EnableControlsScript();
-        }
-    }
-}
-
-// Equivalent: the protection moved this one (the cracked exe starts it with a jmp into .HOODLUM) and rewrote it: the 6-byte `lea
-// ebx, [ebx]` padding before the loop is a 2-byte one, with junk after the `ret`, and each pool's flag test is `cmp byte
-// ptr [edx + esi], al` with base and index swapped from cl's `[esi + edx]`. Everything else is the same, the
-// out-of-line GetIsStatic calls included. The test of CLEANUP_UNUSED before the switch, where Android has a case, is
-// what gives the original's `test al, al` ahead of the switch's `dec` chain.
-void CMissionCleanup::CheckIfCollisionHasLoadedForMissionObjects()
-{
-    UInt16 loop;
-    cleanup_entity_struct *Curr;
-    CVehicle *pVehicle;
-    CPed *pPed;
-    CObject *pObject;
-    CVector2D EntityPosition2d;
-
-    Curr = cleanup_entities;
-    for (loop = 0; loop < NUM_MISSION_CLEANUP_ENTITIES; loop++, Curr++)
-    {
-        if (Curr->Type != CLEANUP_UNUSED)
-        switch (Curr->Type)
-        {
-        case CLEANUP_CAR:
-            pVehicle = CPools::GetVehiclePool().GetAt(Curr->Id);
-            if (pVehicle)
-            {
-                if (pVehicle->m_nFlags.bIsStaticWaitingForCollision)
-                {
-                    if (CColStore::HasCollisionLoaded(pVehicle->GetPosition(), pVehicle->GetAreaCode()) &&
-                        CIplStore::HaveIplsLoaded(pVehicle->GetPosition(), pVehicle->GetAreaCode()))
-                    {
-                        pVehicle->m_nFlags.bIsStaticWaitingForCollision = false;
-                        if (!pVehicle->GetIsStatic())
-                        {
-                            pVehicle->AddToMovingList();
-                        }
-                        switch (pVehicle->GetBaseVehicleType())
-                        {
-                        case VEHICLE_TYPE_CAR:
-                            ((CAutomobile *)pVehicle)->PlaceOnRoadProperly();
-                            break;
-                        case VEHICLE_TYPE_BIKE:
-                            ((CBike *)pVehicle)->PlaceOnRoadProperly();
-                            break;
-                        case VEHICLE_TYPE_TRAILER:  // a call of its own on the PS2 (0x1F5338)
-                            ((CAutomobile *)pVehicle)->PlaceOnRoadProperly();
-                            break;
-                        }
-                    }
-                }
-            }
-            break;
-        case CLEANUP_CHAR:
-            pPed = CPools::GetPedPool().GetAt(Curr->Id);
-            if (pPed)
-            {
-                if (pPed->m_nFlags.bIsStaticWaitingForCollision)
-                {
-                    if (CColStore::HasCollisionLoaded(pPed->GetPosition(), pPed->GetAreaCode()) &&
-                        CIplStore::HaveIplsLoaded(pPed->GetPosition(), pPed->GetAreaCode()))
-                    {
-                        pPed->m_nFlags.bIsStaticWaitingForCollision = false;
-                        if (!pPed->GetIsStatic())
-                        {
-                            pPed->AddToMovingList();
-                        }
-                    }
-                }
-            }
-            break;
-        case CLEANUP_OBJECT:
-            pObject = CPools::GetObjectPool().GetAt(Curr->Id);
-            if (pObject)
-            {
-                if (pObject->m_nFlags.bIsStaticWaitingForCollision)
-                {
-                    if (CColStore::HasCollisionLoaded(pObject->GetPosition(), pObject->GetAreaCode()) &&
-                        CIplStore::HaveIplsLoaded(pObject->GetPosition(), pObject->GetAreaCode()))
-                    {
-                        pObject->m_nFlags.bIsStaticWaitingForCollision = false;
-                        if (!pObject->GetIsStatic())
-                        {
-                            pObject->AddToMovingList();
-                        }
-                    }
-                }
-            }
-            break;
-        // the PS2 lists the other types too: a jump table (0x1F51F8)
-        case CLEANUP_UNUSED:
-        case CLEANUP_EFFECT_SYSTEM:
-        case CLEANUP_PEDGROUP:
-        case CLEANUP_THREAT_LIST:
-        case CLEANUP_ATTRACTOR:
-        case CLEANUP_SEQUENCE_TASK:
-        case CLEANUP_DECISION_MAKER:
-        case CLEANUP_FRIEND_LIST:
-        case CLEANUP_SEARCHLIGHT:
-        case CLEANUP_CHECKPOINT:
-        case CLEANUP_TEXTURE_DICTIONARY:
-            break;
-        }
-    }
-}
-
-// Equivalent: the protection moved this one (the cracked exe starts it with a jmp into .HOODLUM) and rewrote it: the object pool's
-// flag test is `cmp byte ptr [esi + eax], cl` with base and index swapped from cl's `[eax + esi]`. Everything else is the
-// same. The test of CLEANUP_UNUSED before the switch, where Android has a case, gives the original's `test al, al`, and
-// with it the out-of-line GetIsStatic calls.
-void CMissionCleanup::RemoveEntityFromList(Int32 Id, UInt8 Type)
-{
-    UInt16 loop;
-    cleanup_entity_struct *Curr;
-    CVehicle *pVehicle;
-    CPed *pPed;
-    CObject *pObject;
-
-    Curr = cleanup_entities;
-    for (loop = 0; loop < NUM_MISSION_CLEANUP_ENTITIES; loop++, Curr++)
-    {
-        if (Curr->Type == Type && Curr->Id == Id)
-        {
-            if (Curr->Type != CLEANUP_UNUSED)
-            switch (Curr->Type)
-            {
-            case CLEANUP_CAR:
-                pVehicle = CPools::GetVehiclePool().GetAt(Curr->Id);
-                if (pVehicle)
-                {
-                    if (pVehicle->m_nFlags.bIsStaticWaitingForCollision)
-                    {
-                        pVehicle->m_nFlags.bIsStaticWaitingForCollision = false;
-                        if (!pVehicle->GetIsStatic())
-                        {
-                            pVehicle->AddToMovingList();
-                        }
-                    }
-                }
-                break;
-            case CLEANUP_CHAR:
-                pPed = CPools::GetPedPool().GetAt(Curr->Id);
-                if (pPed)
-                {
-                    if (pPed->m_nFlags.bIsStaticWaitingForCollision)
-                    {
-                        pPed->m_nFlags.bIsStaticWaitingForCollision = false;
-                        if (!pPed->GetIsStatic())
-                        {
-                            pPed->AddToMovingList();
-                        }
-                    }
-                }
-                break;
-            case CLEANUP_OBJECT:
-                pObject = CPools::GetObjectPool().GetAt(Curr->Id);
-                if (pObject)
-                {
-                    if (pObject->m_nFlags.bIsStaticWaitingForCollision)
-                    {
-                        pObject->m_nFlags.bIsStaticWaitingForCollision = false;
-                        if (!pObject->GetIsStatic())
-                        {
-                            pObject->AddToMovingList();
-                        }
-                    }
-                }
-                break;
-            case CLEANUP_EFFECT_SYSTEM:
-            case CLEANUP_PEDGROUP:
-            case CLEANUP_THREAT_LIST:
-            case CLEANUP_ATTRACTOR:
-            case CLEANUP_SEQUENCE_TASK:
-            case CLEANUP_DECISION_MAKER:
-            case CLEANUP_FRIEND_LIST:
-            case CLEANUP_SEARCHLIGHT:
-            case CLEANUP_CHECKPOINT:
-            case CLEANUP_TEXTURE_DICTIONARY:
-                break;
-            }
-            Curr->Id = 0;
-            Curr->Type = CLEANUP_UNUSED;
-            Count--;
-        }
-    }
-}
-
-Bool8 CUpsideDownCarCheck::IsCarUpsideDown(Int32 CarToCheckID)
-{
-    CVehicle *pVehicleToCheck = CPools::GetVehiclePool().GetAt(CarToCheckID);
-
-    return IsCarUpsideDown(pVehicleToCheck);
-}
-
-void CUpsideDownCarCheck::UpdateTimers()
-{
-    UInt16 loop;
-    UInt32 TimeStep;
-    CVehicle *pVehicle;
-
-    TimeStep = CTimer::GetTimeElapsedInMilliseconds();
-
-    for (loop = 0; loop < NUM_UPSIDEDOWN_CARS; loop++)
-    {
-        pVehicle = CPools::GetVehiclePool().GetAt(Cars[loop].CarID);
-
-        if (pVehicle)
-        {
-            if (IsCarUpsideDown(Cars[loop].CarID))
-                Cars[loop].UpsideDownTimer += TimeStep;
-            else
-                Cars[loop].UpsideDownTimer = 0;
-        }
-        else
-        {
-            Cars[loop].CarID = -1;
-            Cars[loop].UpsideDownTimer = 0;
-        }
-    }
-}
-
-// for size too, as CStuckCarCheck's functions above (AddCarToCheck at 0x1F6E70 is -O4's)
-#pragma optimize_for_size on
-#pragma auto_inline off
-
-void CStuckCarCheck::Process()
-{
-    UInt32 TimeStep;
-    UInt32 loop;
-
-    CVehicle *pVehicle;
-    CVector DiffVec;
-    float DistanceMoved;
-
-    Bool8 bAttemptToWarpThisCarNow;
-    CVector NewCoords;
-    float NewHeading;
-
-    Bool8 bFound;
-    UInt8 ClosestNodeIndex;
-    CNodeAddress ResultNode;
-
-    TimeStep = CTimer::GetTimeInMilliseconds();
-
-    for (loop = 0; loop < NUM_STUCK_CARS; loop++)
-    {
-        if (Cars[loop].CarID >= 0)
-        {
-            pVehicle = CPools::GetVehiclePool().GetAt(Cars[loop].CarID);
-
-            if (pVehicle)
-            {
-                if (pVehicle->pDriver)
-                {
-                    if (TimeStep > Cars[loop].LastChecked + Cars[loop].CheckTime)
-                    {
-                        const CVector &NewPos = pVehicle->GetPosition();
-                        DiffVec = NewPos - Cars[loop].LastPos;
-                        DistanceMoved = DiffVec.Magnitude();
-
-                        if (DistanceMoved < Cars[loop].StuckRadius)
-                            Cars[loop].bStuck = true;
-                        else
-                            Cars[loop].bStuck = false;
-
-                        Cars[loop].LastPos = NewPos;
-                        Cars[loop].LastChecked = TimeStep;
-                    }
-
-                    if (Cars[loop].bWarpCar)
-                    {
-                        bAttemptToWarpThisCarNow = false;
-
-                        if (Cars[loop].bWarpIfStuckFlag)
-                        {
-                            if (Cars[loop].bStuck)
-                                bAttemptToWarpThisCarNow = true;
-                        }
-
-                        if (Cars[loop].bWarpIfUpsideDownFlag)
-                        {
-                            if (CTheScripts::UpsideDownCars.IsCarUpsideDown(pVehicle))
-                                bAttemptToWarpThisCarNow = true;
-                        }
-
-                        if (Cars[loop].bWarpIfInWaterFlag)
-                        {
-                            if (pVehicle->m_nPhysicalFlags.bIsInWater)
-                                bAttemptToWarpThisCarNow = true;
-                        }
-
-                        if (bAttemptToWarpThisCarNow)
-                        {
-                            if (TheCamera.IsSphereVisible(pVehicle->GetBoundCentre(), pVehicle->GetBoundRadius()) == false)
-                            {
-                                if (Cars[loop].NumberOfNodesToCheck < 0)
-                                {
-                                    CNodeAddress OldNode, NewNode;
-
-                                    OldNode = pVehicle->AutoPilot.OldNode;
-                                    NewNode = pVehicle->AutoPilot.NewNode;
-
-                                    bool bSuccess;
-                                    NewCoords =
-                                        ThePaths.FindNodeCoorsForScript(OldNode, NewNode, &NewHeading, &bSuccess);
-
-                                    if (bSuccess)
-                                    {
-                                        AttemptToWarpVehicle(pVehicle, NewCoords, NewHeading);
-                                    }
-                                }
-                                else
-                                {
-                                    ClosestNodeIndex = 0;
-                                    bFound = false;
-                                    while (ClosestNodeIndex < Cars[loop].NumberOfNodesToCheck && !bFound)
-                                    {
-                                        ResultNode = ThePaths.FindNthNodeClosestToCoors(
-                                            pVehicle->GetPosition(), 0, PF_HUGE_DIST, false, true,
-                                            ClosestNodeIndex, false, false, NULL);
-
-                                        bool bSuccess;
-                                        NewCoords = ThePaths.FindNodeCoorsForScript(ResultNode, &bSuccess);
-
-                                        if (bSuccess)
-                                        {
-                                            NewHeading = ThePaths.FindNodeOrientationForCarPlacement(ResultNode);
-
-                                            if (AttemptToWarpVehicle(pVehicle, NewCoords, NewHeading))
-                                            {
-                                                bFound = true;
-                                            }
-                                            else
-                                            {
-                                                ClosestNodeIndex++;
-                                            }
-                                        }
-                                        else
-                                        {
-                                            ClosestNodeIndex++;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                else
-                {
-                    Cars[loop].LastPos = pVehicle->GetPosition();
-                    Cars[loop].LastChecked = TimeStep;
-                }
-            }
-            else
-            {
-                ResetArrayElement(loop);
-            }
-        }
-    }
-}
-
-// Equivalent: the protection rewrote the original: the pool's flag test is `cmp byte ptr [edx + eax], bl` with base and index
-// swapped from cl's `[eax + edx]`, and the cracked exe starts it with a jmp into .HOODLUM. Everything else is the same.
-void CStuckCarCheck::AddCarToCheck(Int32 NewCarID, float StuckRad, UInt32 CheckEvery, Bool8 bWarpCar, Bool8 bStuckFlag,
-                                   Bool8 bUpsideDownFlag, Bool8 bInWaterFlag, Int8 NumberOfNodesToCheck)
-{
-    UInt16 loop;
-
-    CVehicle *pVehicle;
-
-    pVehicle = CPools::GetVehiclePool().GetAt(NewCarID);
-
-    if (pVehicle == NULL)
-        return;
-
-    loop = 0;
-    while (loop < NUM_STUCK_CARS && Cars[loop].CarID >= 0)
-        loop++;
-
-    if (loop < NUM_STUCK_CARS)
-    {
-        Cars[loop].CarID = NewCarID;
-        Cars[loop].LastPos = pVehicle->GetPosition();
-        Cars[loop].LastChecked = CTimer::GetTimeInMilliseconds();
-        Cars[loop].StuckRadius = StuckRad;
-        Cars[loop].CheckTime = CheckEvery;
-        Cars[loop].bStuck = false;
-
-        Cars[loop].bWarpCar = bWarpCar;
-        Cars[loop].bWarpIfStuckFlag = bStuckFlag;
-        Cars[loop].bWarpIfUpsideDownFlag = bUpsideDownFlag;
-        Cars[loop].bWarpIfInWaterFlag = bInWaterFlag;
-        Cars[loop].NumberOfNodesToCheck = NumberOfNodesToCheck;
-    }
-}
-
-#pragma optimize_for_size reset
-#pragma auto_inline on
-
-void CRunningScript::ShutdownThisScript()
-{
-    Int32 StreamedScriptIndex;
-    UInt8 CurrentNumberOfUsers;
-    int32 *pLocalVariable;
-
-    bActive = FALSE;
-    if (bIsThisAStreamedScript)
-    {
-        StreamedScriptIndex =
-            CTheScripts::StreamedScripts.GetStreamedScriptWithThisStartAddress(BaseAddressOfThisScript);
-        CurrentNumberOfUsers = CTheScripts::StreamedScripts.GetNumUsersOfStreamedScript(StreamedScriptIndex);
-        CTheScripts::StreamedScripts.SetNumUsersOfStreamedScript(StreamedScriptIndex, CurrentNumberOfUsers - 1);
-    }
-
-    switch (ScriptBrainType)
-    {
-    case CScriptsForBrains::PED_STREAMED:
-    case CScriptsForBrains::PED_GENERATOR_STREAMED:
-    case CScriptsForBrains::CODE_PED:
-    case CScriptsForBrains::CODE_ATTRACTOR_PED:
-    {
-        pLocalVariable = GetPointerToLocalVariable(0);
-        CPed *pPed = CPools::GetPedPool().GetAt(*pLocalVariable);
-        if (pPed)
-        {
-            pPed->m_nPedFlags.bHasAScriptBrain = false;
-            if (ScriptBrainType == CScriptsForBrains::CODE_ATTRACTOR_PED)
-                CScriptedBrainTaskStore::SetTask(pPed, new CTaskSimpleFinishBrain());
-        }
-        break;
-    }
-    case CScriptsForBrains::OBJECT_STREAMED:
-    case CScriptsForBrains::CODE_OBJECT:
-    {
-        pLocalVariable = GetPointerToLocalVariable(0);
-        CObject *pObject = CPools::GetObjectPool().GetAt(*pLocalVariable);
-        if (pObject)
-            pObject->m_nObjectFlags.ScriptBrainStatus = CObject::OBJECT_SCRIPT_BRAIN_NOT_LOADED;
-        break;
-    }
-    }
 }
 
 void CRunningScript::GivePedScriptedTask(int32 iPedID, CTask *pTask, int32 CurrCommand)
@@ -2421,6 +2419,89 @@ void CRunningScript::GivePedScriptedTask(int32 iPedID, CTask *pTask, int32 CurrC
     {
         CTaskSequences::ms_taskSequence[CTaskSequences::ms_iActiveSequence].AddTask(pTask);
     }
+}
+
+void CRunningScript::UpdatePC(Int32 NewPCValue)
+{
+    if (NewPCValue < 0)
+        PCPointer = BaseAddressOfThisScript - NewPCValue;
+    else
+        PCPointer = &CTheScripts::ScriptSpace[NewPCValue];
+}
+
+Bool8 CRunningScript::Process()
+{
+    if (EndOfScriptedCutscenePC)
+    {
+        if (CCutsceneMgr::IsCutsceneSkipButtonBeingPressed())
+        {
+            CHud::m_BigMessage[BIG_MESSAGE_TITLE][0] = 0;
+            UpdatePC(EndOfScriptedCutscenePC);
+            EndOfScriptedCutscenePC = 0;
+            ActivateTime = 0;
+        }
+    }
+
+    if (IsThisAMissionScript)
+        DoDeatharrestCheck();
+
+    if (ThisMustBeTheOnlyMissionRunning && CTheScripts::FailCurrentMission == 1)
+    {
+        while (StackDepth > 1)
+            StackDepth--;
+
+        if (StackDepth == 1)
+        {
+            PCPointer = PCStack[--StackDepth];
+        }
+    }
+
+    CTheScripts::ReinitialiseSwitchStatementData();
+
+    if (CTimer::GetTimeInMilliseconds() >= ActivateTime)
+    {
+        while (!ProcessOneCommand())
+            ;
+    }
+    return FALSE;
+}
+
+Int8 CRunningScript::ProcessOneCommand()
+{
+    // the type and the table, declared here as libGTASA's DWARF has them (script.cpp:4547-4548)
+    typedef Int8 (CRunningScript::*ScriptFunction)(Int32);
+    static ScriptFunction processCommandFuncs[] = {
+        &CRunningScript::ProcessCommands0To99,      &CRunningScript::ProcessCommands100To199,
+        &CRunningScript::ProcessCommands200To299,   &CRunningScript::ProcessCommands300To399,
+        &CRunningScript::ProcessCommands400To499,   &CRunningScript::ProcessCommands500To599,
+        &CRunningScript::ProcessCommands600To699,   &CRunningScript::ProcessCommands700To799,
+        &CRunningScript::ProcessCommands800To899,   &CRunningScript::ProcessCommands900To999,
+        &CRunningScript::ProcessCommands1000To1099, &CRunningScript::ProcessCommands1100To1199,
+        &CRunningScript::ProcessCommands1200To1299, &CRunningScript::ProcessCommands1300To1399,
+        &CRunningScript::ProcessCommands1400To1499, &CRunningScript::ProcessCommands1500To1599,
+        &CRunningScript::ProcessCommands1600To1699, &CRunningScript::ProcessCommands1700To1799,
+        &CRunningScript::ProcessCommands1800To1899, &CRunningScript::ProcessCommands1900To1999,
+        &CRunningScript::ProcessCommands2000To2099, &CRunningScript::ProcessCommands2100To2199,
+        &CRunningScript::ProcessCommands2200To2299, &CRunningScript::ProcessCommands2300To2399,
+        &CRunningScript::ProcessCommands2400To2499, &CRunningScript::ProcessCommands2500To2599,
+        &CRunningScript::ProcessCommands2600To2699,
+    };
+    Int16 CurrentCommand;
+    Int8 ReturnValue = -1;  // libGTASA's DWARF has it unused (4603, const -1); the PS2 returns the handler's result
+                            // through it, sign-extended as an Int8 (0x1FAEC4)
+    ScriptFunction fn;
+
+    CTheScripts::CommandsExecuted++;
+    CurrentCommand = CTheScripts::ReadInt16FromScript(PCPointer);
+    if (CurrentCommand & COMMAND_NOT_FLAG)
+        NotForLatestExpression = TRUE;
+    else
+        NotForLatestExpression = FALSE;
+    CurrentCommand &= COMMAND_ID_MASK;
+
+    fn = processCommandFuncs[CurrentCommand / NUM_COMMANDS_PER_PROCESS_FUNCTION];
+    ReturnValue = (this->*fn)(CurrentCommand);
+    return ReturnValue;
 }
 
 // PC has no 1234 test in WAIT, no mission replay in TERMINATE_THIS_SCRIPT, and START_NEW_SCRIPT only takes a
@@ -3944,186 +4025,107 @@ Int8 CRunningScript::ProcessCommands200To299(Int32 CurrCommand)
     return -1;
 }
 
-Bool8 CRunningScript::Process()
+// Android's switch has three identical cases. As an if chain cl drops both compares and keeps one read of the type, as
+// the original does
+void CRunningScript::SetCharCoordinates(CPed *pPed, float NewX, float NewY, float NewZ, bool bWarpGang, bool bOffset)
 {
-    if (EndOfScriptedCutscenePC)
-    {
-        if (CCutsceneMgr::IsCutsceneSkipButtonBeingPressed())
-        {
-            CHud::m_BigMessage[BIG_MESSAGE_TITLE][0] = 0;
-            UpdatePC(EndOfScriptedCutscenePC);
-            EndOfScriptedCutscenePC = 0;
-            ActivateTime = 0;
-        }
-    }
+    CVehicle *pVehicle;
 
-    if (IsThisAMissionScript)
-        DoDeatharrestCheck();
-
-    if (ThisMustBeTheOnlyMissionRunning && CTheScripts::FailCurrentMission == 1)
-    {
-        while (StackDepth > 1)
-            StackDepth--;
-
-        if (StackDepth == 1)
-        {
-            PCPointer = PCStack[--StackDepth];
-        }
-    }
-
-    CTheScripts::ReinitialiseSwitchStatementData();
-
-    if (CTimer::GetTimeInMilliseconds() >= ActivateTime)
-    {
-        while (!ProcessOneCommand())
-            ;
-    }
-    return FALSE;
-}
-
-Int8 CRunningScript::ProcessOneCommand()
-{
-    // the type and the table, declared here as libGTASA's DWARF has them (script.cpp:4547-4548)
-    typedef Int8 (CRunningScript::*ScriptFunction)(Int32);
-    static ScriptFunction processCommandFuncs[] = {
-        &CRunningScript::ProcessCommands0To99,      &CRunningScript::ProcessCommands100To199,
-        &CRunningScript::ProcessCommands200To299,   &CRunningScript::ProcessCommands300To399,
-        &CRunningScript::ProcessCommands400To499,   &CRunningScript::ProcessCommands500To599,
-        &CRunningScript::ProcessCommands600To699,   &CRunningScript::ProcessCommands700To799,
-        &CRunningScript::ProcessCommands800To899,   &CRunningScript::ProcessCommands900To999,
-        &CRunningScript::ProcessCommands1000To1099, &CRunningScript::ProcessCommands1100To1199,
-        &CRunningScript::ProcessCommands1200To1299, &CRunningScript::ProcessCommands1300To1399,
-        &CRunningScript::ProcessCommands1400To1499, &CRunningScript::ProcessCommands1500To1599,
-        &CRunningScript::ProcessCommands1600To1699, &CRunningScript::ProcessCommands1700To1799,
-        &CRunningScript::ProcessCommands1800To1899, &CRunningScript::ProcessCommands1900To1999,
-        &CRunningScript::ProcessCommands2000To2099, &CRunningScript::ProcessCommands2100To2199,
-        &CRunningScript::ProcessCommands2200To2299, &CRunningScript::ProcessCommands2300To2399,
-        &CRunningScript::ProcessCommands2400To2499, &CRunningScript::ProcessCommands2500To2599,
-        &CRunningScript::ProcessCommands2600To2699,
-    };
-    Int16 CurrentCommand;
-    Int8 ReturnValue = -1;  // libGTASA's DWARF has it unused (4603, const -1); the PS2 returns the handler's result
-                            // through it, sign-extended as an Int8 (0x1FAEC4)
-    ScriptFunction fn;
-
-    CTheScripts::CommandsExecuted++;
-    CurrentCommand = CTheScripts::ReadInt16FromScript(PCPointer);
-    if (CurrentCommand & COMMAND_NOT_FLAG)
-        NotForLatestExpression = TRUE;
+    if (pPed->m_nPedFlags.bInVehicle)
+        pVehicle = pPed->m_pMyVehicle;
     else
-        NotForLatestExpression = FALSE;
-    CurrentCommand &= COMMAND_ID_MASK;
+        pVehicle = NULL;
 
-    fn = processCommandFuncs[CurrentCommand / NUM_COMMANDS_PER_PROCESS_FUNCTION];
-    ReturnValue = (this->*fn)(CurrentCommand);
-    return ReturnValue;
+    if (NewZ <= SCRIPT_FIND_GROUND_Z)
+        NewZ = CWorld::FindGroundZForCoord(NewX, NewY);
+
+    if (pVehicle)
+    {
+        NewZ += pVehicle->GetDistanceFromCentreOfMassToBaseOfModel();
+        if (pVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BOAT)
+            pVehicle->Teleport(CVector(NewX, NewY, NewZ), false);
+        else if (pVehicle->GetBaseVehicleType() == VEHICLE_TYPE_BIKE)
+            pVehicle->Teleport(CVector(NewX, NewY, NewZ), false);
+        else
+            pVehicle->Teleport(CVector(NewX, NewY, NewZ), false);
+
+        CTheScripts::ClearSpaceForMissionEntity(CVector(NewX, NewY, NewZ), pVehicle);
+    }
+    else
+    {
+        if (bOffset)
+            NewZ += pPed->GetDistanceFromCentreOfMassToBaseOfModel();
+        CTheScripts::ClearSpaceForMissionEntity(CVector(NewX, NewY, NewZ), pPed);
+
+        CPedGroup *pPedGroup = CPedGroups::GetPedsGroup(pPed);
+        if (pPedGroup && pPedGroup->GetGroupMembership()->IsLeader(pPed) && bWarpGang)
+            pPedGroup->Teleport(CVector(NewX, NewY, NewZ));
+        else
+            pPed->Teleport(CVector(NewX, NewY, NewZ), false);
+    }
 }
 
-void CTheScripts::Process()
+void CRunningScript::GetCorrectPedModelIndexForEmergencyServiceType(Int32 PedType, Int32 *pPedModelIndex)
 {
-    CRunningScript *pCurrent, *pNextOne;
-    UInt32 Timer;
-    UInt32 TimeStep;
-    UInt16 loop, loop2;
-
-    CommandsExecuted = 0;
-    ScriptsUpdated = 0;
-    TimeStep = CTimer::GetTimeElapsedInMillisecondsNonClipped();
-
-    UpsideDownCars.UpdateTimers();
-
-    StuckCars.Process();
-
-    MissionCleanUp.CheckIfCollisionHasLoadedForMissionObjects();
-
-    DrawScriptSpheres();
-
-    ProcessAllSearchLights();
-
-    ProcessWaitingForScriptBrainArray();
-
-    if (FailCurrentMission > 0)
-        FailCurrentMission--;
-
-    if (UseTextCommands)
+    switch (*pPedModelIndex)
     {
-        for (loop = 0; loop < NUM_INTRO_TEXT_LINES; loop++)
+    case MODEL_LAPD1:
+    case MODEL_SFPD1:
+    case MODEL_LVPD1:
+    case MODEL_LAPDM1:
+        if (PedType == PEDTYPE_COP)
+            *pPedModelIndex = COPTYPE_NORMAL;
+        break;
+    case MODEL_SWAT:
+        if (PedType == PEDTYPE_COP)
+            *pPedModelIndex = COPTYPE_SWAT;
+        break;
+    case MODEL_FBI:
+        if (PedType == PEDTYPE_COP)
+            *pPedModelIndex = COPTYPE_FBI;
+        break;
+    case MODEL_ARMY:
+        if (PedType == PEDTYPE_COP)
+            *pPedModelIndex = COPTYPE_ARMY;
+        break;
+    case MODEL_CSHER:
+        if (PedType == PEDTYPE_COP)
+            *pPedModelIndex = COPTYPE_RURAL;
+        break;
+    }
+}
+
+bool CTheScripts::CheckScriptVersion(int32 nFileID, char *strFileName)
+{
+    return true;
+}
+
+bool CTheScripts::CheckStreamedScriptVersion(RwStream *pStream, char *strFileName)
+{
+    return true;
+}
+
+void CMissionCleanup::DoFadeScrewUpCheck()
+{
+    CPlayerInfo *pPlayer;
+
+    pPlayer = &CWorld::Players[0];  // before the test on the PS2 (0x1FF924)
+    if (CTheScripts::bScriptHasFadedOut)
+    {
+        CTheScripts::bScriptHasFadedOut = false;
+
+        if (pPlayer->PlayerState != CPlayerInfo::PLAYERSTATE_HASBEENARRESTED &&
+            pPlayer->PlayerState != CPlayerInfo::PLAYERSTATE_HASDIED)
         {
-            IntroTextLines[loop].ScriptTextXScale = INTRO_TEXT_X_SCALE;
-            IntroTextLines[loop].ScriptTextYScale = INTRO_TEXT_Y_SCALE;
-            IntroTextLines[loop].ScriptTextColor = CRGBA(225, 225, 225, 255);
-            IntroTextLines[loop].ScriptTextJustify = FALSE;
-            IntroTextLines[loop].ScriptTextRightJustify = FALSE;
-            IntroTextLines[loop].ScriptTextCentre = FALSE;
-            IntroTextLines[loop].ScriptTextBackgrnd = FALSE;
-            IntroTextLines[loop].ScriptTextBackgrndOnlyText = FALSE;
-            IntroTextLines[loop].ScriptTextWrapX = INTRO_TEXT_WRAP_X;
-            IntroTextLines[loop].ScriptTextCentreSize = INTRO_TEXT_CENTRE_SIZE;
-            IntroTextLines[loop].ScriptTextBackgrndColor = CRGBA(128, 128, 128, 128);
-            IntroTextLines[loop].ScriptTextProportional = TRUE;
-            IntroTextLines[loop].ScriptTextDropShadowColour = CRGBA(0, 0, 0, 255);
-            IntroTextLines[loop].ScriptTextDropShadow = 2;
-            IntroTextLines[loop].ScriptTextEdge = 0;
-            IntroTextLines[loop].ScriptTextBeforeFade = FALSE;
-            IntroTextLines[loop].ScriptTextFontStyle = FO_FONT_STYLE_STANDARD;
-            IntroTextLines[loop].ScriptTextAtX = 0.0f;
-            IntroTextLines[loop].ScriptTextAtY = 0.0f;
-            for (loop2 = 0; loop2 < SCRIPT_TEXT_LABEL_LENGTH; loop2++)
-                IntroTextLines[loop].ScriptTextLabel[loop2] = 0;
-            IntroTextLines[loop].NumberToInsert1 = -1;
-            IntroTextLines[loop].NumberToInsert2 = -1;
+            TheCamera.Fade(0.5f, CCamera::FADE_IN);
+            CPad::GetPad(0)->EnableControlsScript();
         }
-        NumberOfIntroTextLinesThisFrame = 0;
-
-        for (loop = 0; loop < NUM_INTRO_RECTANGLES; loop++)
-        {
-            IntroRectangles[loop].eWindowType = WINDOW_NONE;
-            IntroRectangles[loop].ScriptRectBeforeFade = FALSE;
-        }
-        NumberOfIntroRectanglesThisFrame = 0;
-
-        if (UseTextCommands == 1)
-            UseTextCommands = 0;
     }
+}
 
-    Bool8 bBreakOutDueToSingleStep = FALSE;
-
-    // ME (PC #3296): libGTASA's statics TimeToWaitTill and RestoredHealth belong to mobile's mission-retry switch on
-    // AllowMissionReplay here (Android's text), which PC doesn't have (rvn, 2026-11-21)
-    LocalVariablesForCurrentMission[SCRIPT_TIMERA] += TimeStep;
-    LocalVariablesForCurrentMission[SCRIPT_TIMERB] += TimeStep;
-
-    // libGTASA's DWARF keeps this `Timer` (script.cpp:3823) with no location, a value computed and dropped, and
-    // GetDebugTimer (Timer.h:96) is the CTimer inline that has no code anywhere: its copy is 4633d0, right after
-    // GetTimeElapsedInMillisecondsNonClipped's (a no-location local backs a header inline's use: maintainer,
-    // 2026-11-27). Where in the function it was isn't known; the copy is all it leaves (PC #3751, pch7)
-    Timer = CTimer::GetDebugTimer();
-
-    pCurrent = pActiveScripts;
-
-    // libGTASA's row 4061 has the `&&` at column 18: with the tab that is `while (pCurrent &&`, 8 characters (` != NULL`)
-    // shorter than Android's text (rsw7)
-    while (pCurrent && !bBreakOutDueToSingleStep)
-    {
-        ScriptsUpdated++;
-        pNextOne = pCurrent->pNext;
-        pCurrent->Locals[SCRIPT_TIMERA] += TimeStep;
-        pCurrent->Locals[SCRIPT_TIMERB] += TimeStep;
-
-        pCurrent->Process();
-
-        pCurrent = pNextOne;
-        if (pCurrent && !pCurrent->bActive)
-            pCurrent = NULL;
-    }
-
-    CPedPool &pool = CPools::GetPedPool();
-    CPed *pPed;
-    int32 i = pool.GetSize();
-    while (i--)
-    {
-        pPed = pool.GetSlot(i);
-        if (pPed && pPed->GetCharCreatedBy() == MISSION_CHAR)
-            pPed->GetPedIntelligence()->RecordEventForScript(CEventTypes::EVENT_NONE, 0);
-    }
+// 463530: the original's layout places EmptyScriptFunction2 here, as cl writes a function where its body is parsed (untagged:
+// maintainer's ruling 2026-11-28 12:43Z, PC #3750). Its copy run has it after Streaming.h's EnableStreaming (463520)
+// and ahead of TaskBasic.h's CTaskSimpleNone (463540)
+void EmptyScriptFunction2() // real name unknown: an empty function nothing calls (was nullsub_237)
+{
 }

@@ -99,36 +99,6 @@ RsGlobalType RsGlobal;
 // Scene (c17038) is ahead of RsGlobal (c17040) in the file's .bss, as the original has it
 GlobalScene Scene;
 
-RwUInt8 RsKeyFromScanCode(RwUInt8 scan, RwBool shiftKeyDown)
-{
-    return shiftKeyDown ? KeysShifted[scan] : KeysNormal[scan];
-}
-
-RwUInt32 RsTimer()
-{
-    return psTimer();
-}
-
-void RsWindowSetText(const RwChar *text)
-{
-    psWindowSetText(text);
-}
-
-RwChar RsPathGetSeparator()
-{
-    return psPathGetSeparator();
-}
-
-void RsCameraShowRaster(RwCamera *camera)
-{
-    psCameraShowRaster(camera);
-}
-
-RwBool RsCameraBeginUpdate(RwCamera *camera)
-{
-    return psCameraBeginUpdate(camera);
-}
-
 RwBool RsAlwaysOnTop(RwBool alwaysOnTop)
 {
     return psAlwaysOnTop(alwaysOnTop);
@@ -168,27 +138,39 @@ RwBool RsSelectDevice()
 #endif
 }
 
-RwBool RsInputDeviceAttach(RsInputDeviceType inputDevice, RsInputEventHandler inputEventHandler)
+RwBool psNativeTextureSupport()
 {
-    switch (inputDevice)
-    {
-    case rsKEYBOARD:
-        RsGlobal.keyboard.inputEventHandler = inputEventHandler;
-        RsGlobal.keyboard.used = TRUE;
-        break;
-    case rsMOUSE:
-        RsGlobal.mouse.inputEventHandler = inputEventHandler;
-        RsGlobal.mouse.used = TRUE;
-        break;
-    case rsPAD:
-        RsGlobal.pad.inputEventHandler = inputEventHandler;
-        RsGlobal.pad.used = TRUE;
-        break;
-    default:
-        return FALSE;
-    }
-
     return TRUE;
+}
+
+RwUInt8 RsKeyFromScanCode(RwUInt8 scan, RwBool shiftKeyDown)
+{
+    return shiftKeyDown ? KeysShifted[scan] : KeysNormal[scan];
+}
+
+RwUInt32 RsTimer()
+{
+    return psTimer();
+}
+
+void RsWindowSetText(const RwChar *text)
+{
+    psWindowSetText(text);
+}
+
+RwChar RsPathGetSeparator()
+{
+    return psPathGetSeparator();
+}
+
+void RsCameraShowRaster(RwCamera *camera)
+{
+    psCameraShowRaster(camera);
+}
+
+RwBool RsCameraBeginUpdate(RwCamera *camera)
+{
+    return psCameraBeginUpdate(camera);
 }
 
 static inline RwBool rsCommandLine(RwChar *arg)
@@ -207,75 +189,6 @@ static inline RwBool rsPreInitCommandLine(RwChar *arg)
     }
 
     return FALSE;
-}
-
-RsEventStatus RsKeyboardEventHandler(RsEvent event, void *param)
-{
-    if (RsGlobal.keyboard.used)
-        return RsGlobal.keyboard.inputEventHandler(event, param);
-
-    return rsEVENTNOTPROCESSED;
-}
-
-RsEventStatus RsMouseEventHandler(RsEvent event, void *param)
-{
-    if (RsGlobal.mouse.used)
-        return RsGlobal.mouse.inputEventHandler(event, param);
-
-    return rsEVENTNOTPROCESSED;
-}
-
-RsEventStatus RsPadEventHandler(RsEvent event, void *param)
-{
-    if (RsGlobal.pad.used)
-        return RsGlobal.pad.inputEventHandler(event, param);
-
-    return rsEVENTNOTPROCESSED;
-}
-
-void RsPathnameDestroy(RwChar *buffer)
-{
-    psPathnameDestroy(buffer);
-}
-
-RwChar *RsPathnameCreate(const RwChar *srcBuffer)
-{
-    return psPathnameCreate(srcBuffer);
-}
-
-void RsRwTerminate()
-{
-    RwEngineStop();
-    RwEngineClose();
-    RwEngineTerm();
-}
-
-RwBool RsInitialize()
-{
-    RwBool result;
-
-    RsGlobal.appName = "GTA: Vice City";  // the PS2's (0x601630)
-    RsGlobal.screenWidth = DEFAULT_SCREEN_WIDTH;
-    RsGlobal.screenHeight = DEFAULT_SCREEN_HEIGHT;
-    RsGlobal.maxFPS = RS_DEFAULT_MAX_FPS;
-
-    RsGlobal.quit = FALSE;
-
-    RsGlobal.keyboard.inputDeviceType = rsKEYBOARD;
-    RsGlobal.keyboard.inputEventHandler = NULL;
-    RsGlobal.keyboard.used = FALSE;
-
-    RsGlobal.mouse.inputDeviceType = rsMOUSE;
-    RsGlobal.mouse.inputEventHandler = NULL;
-    RsGlobal.mouse.used = FALSE;
-
-    RsGlobal.pad.inputDeviceType = rsPAD;
-    RsGlobal.pad.inputEventHandler = NULL;
-    RsGlobal.pad.used = FALSE;
-
-    result = psInitialize();
-
-    return result;
 }
 
 RwBool RsSetModelTexturePath(const RwChar *objectPathName)
@@ -570,22 +483,71 @@ RsEventStatus RsEventHandler(RsEvent event, void *param)
     return result;
 }
 
-void RsTerminate()
+RwBool RsInputDeviceAttach(RsInputDeviceType inputDevice, RsInputEventHandler inputEventHandler)
 {
-    psTerminate();
-}
+    switch (inputDevice)
+    {
+    case rsKEYBOARD:
+        RsGlobal.keyboard.inputEventHandler = inputEventHandler;
+        RsGlobal.keyboard.used = TRUE;
+        break;
+    case rsMOUSE:
+        RsGlobal.mouse.inputEventHandler = inputEventHandler;
+        RsGlobal.mouse.used = TRUE;
+        break;
+    case rsPAD:
+        RsGlobal.pad.inputEventHandler = inputEventHandler;
+        RsGlobal.pad.used = TRUE;
+        break;
+    default:
+        return FALSE;
+    }
 
-// Platform termination is a no-op on PS2 (0x0039B3B0).
-void psTerminate()
-{
-}
-
-#ifdef GTA_PS2
-RwBool psNativeTextureSupport()
-{
     return TRUE;
 }
 
+RsEventStatus RsKeyboardEventHandler(RsEvent event, void *param)
+{
+    if (RsGlobal.keyboard.used)
+        return RsGlobal.keyboard.inputEventHandler(event, param);
+
+    return rsEVENTNOTPROCESSED;
+}
+
+RsEventStatus RsMouseEventHandler(RsEvent event, void *param)
+{
+    if (RsGlobal.mouse.used)
+        return RsGlobal.mouse.inputEventHandler(event, param);
+
+    return rsEVENTNOTPROCESSED;
+}
+
+RsEventStatus RsPadEventHandler(RsEvent event, void *param)
+{
+    if (RsGlobal.pad.used)
+        return RsGlobal.pad.inputEventHandler(event, param);
+
+    return rsEVENTNOTPROCESSED;
+}
+
+void RsPathnameDestroy(RwChar *buffer)
+{
+    psPathnameDestroy(buffer);
+}
+
+RwChar *RsPathnameCreate(const RwChar *srcBuffer)
+{
+    return psPathnameCreate(srcBuffer);
+}
+
+void RsRwTerminate()
+{
+    RwEngineStop();
+    RwEngineClose();
+    RwEngineTerm();
+}
+
+#ifdef GTA_PS2
 extern "C" int gTextureCacheNumEntries;
 extern "C" RwBool _rwDMAPreAlloc(RwUInt32 bufferSize, RwUInt16 entryCount, RwUInt128 *memory);
 extern "C" void _rwDMAMinVsyncCntSet(RwUInt8 value);
@@ -672,6 +634,39 @@ RwBool RsRwInitialize(void *displayID)
     RwTextureSetAutoMipmapping(FALSE);
 
     return TRUE;
+}
+
+void RsTerminate()
+{
+    psTerminate();
+}
+
+RwBool RsInitialize()
+{
+    RwBool result;
+
+    RsGlobal.appName = "GTA: Vice City";  // the PS2's (0x601630)
+    RsGlobal.screenWidth = DEFAULT_SCREEN_WIDTH;
+    RsGlobal.screenHeight = DEFAULT_SCREEN_HEIGHT;
+    RsGlobal.maxFPS = RS_DEFAULT_MAX_FPS;
+
+    RsGlobal.quit = FALSE;
+
+    RsGlobal.keyboard.inputDeviceType = rsKEYBOARD;
+    RsGlobal.keyboard.inputEventHandler = NULL;
+    RsGlobal.keyboard.used = FALSE;
+
+    RsGlobal.mouse.inputDeviceType = rsMOUSE;
+    RsGlobal.mouse.inputEventHandler = NULL;
+    RsGlobal.mouse.used = FALSE;
+
+    RsGlobal.pad.inputDeviceType = rsPAD;
+    RsGlobal.pad.inputEventHandler = NULL;
+    RsGlobal.pad.used = FALSE;
+
+    result = psInitialize();
+
+    return result;
 }
 
 RwBool RsLoadPresetViews()

@@ -23,7 +23,6 @@ PS2PipelineRegistryAdd = 0x3C19E8;
 PS2PipelineRegistryBuildPipelines = 0x3C1BF0;
 PS2PipelineRegistryCreate = 0x3C1D48;
 PS2PipelineRegistryDestroy = 0x3C1DB0;
-RpPDSSkyMatPipeCreate = 0x3C1F30;
 RpPDSSkyObjPipeCreate = 0x3C2160;
 PS2WaterInstance__FP20PS2WaterInstanceDataPPv = 0x3C5B40;
 PS2WaterBridgeCallBack__FP16RxPS2AllPipeData = 0x3C5F20;

@@ -77,7 +77,6 @@ bool8 CWorld::bSecondShift;
 CEntity *CWorld::pIgnoreEntity;
 float CWorld::fWeaponSpreadRate;
 uint32 CWorld::ms_iProcessLineNumCrossings;
-uint16 CWorld::ms_nCurrentScanCode;
 // The PS2 initializer sets the snooker bounds before constructing the sectors (0x0065915C).
 CVector CWorld::SnookerTableMax(2497.7925f, -1670.3999f, 13.19f);
 CVector CWorld::SnookerTableMin(2495.8525f, -1671.4099f, 12.9f);
@@ -86,6 +85,7 @@ CRepeatSector CWorld::ms_aRepeatSectors[NUM_REPEAT_SECTORS_X * NUM_REPEAT_SECTOR
 CPtrListSingleLink CWorld::ms_aLodPtrLists[NUM_LOD_SECTORS_X * NUM_LOD_SECTORS_Y];
 CPtrListDoubleLink CWorld::ms_listMovingEntityPtrs;
 CPtrListDoubleLink CWorld::ms_listObjectsWithControlCode;
+uint16 CWorld::ms_nCurrentScanCode;
 CColPoint CWorld::m_aTempColPts[MAX_COLLISION_POINTS];
 
 // Accepted as the original's: class K, maintainer 2026-11-20 on PC #3296, a zero initialiser the original's .bss layout

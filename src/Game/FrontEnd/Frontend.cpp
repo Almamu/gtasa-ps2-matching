@@ -50,6 +50,7 @@
 void EmptyFrontendFunction2() // real name unknown: an empty function nothing calls (was sub_572E90)
 {
 }
+
 // Renderer.h isn't in the unit's precompiled header (precompiled_vtimer.h): its line is where the original's run has
 // CRenderer::SetLodDistanceScale's copy (572ea0), after EmptyFrontendFunction2 and ahead of GetSlot
 #include "../Core/Renderer.h"
@@ -119,7 +120,6 @@ char *FrontEndFilenames[SPRITEI_MOUSE_POINTER][2] = {
     {"back8_top", ""},
     {"back8_right", ""},
 };
-
 
 CMenuManager::CMenuManager()
 {
@@ -562,186 +562,6 @@ void CMenuManager::DrawBackground()
         CurrentScreen != SCR_LOAD_WARNING && CurrentScreen != 29 && CurrentScreen != 40 && CurrentScreen != 42 &&
         CurrentScreen != 43 && CurrentScreen != 41 && CurrentScreen != 38)
         DisplayHelperTextPS2(0, false);
-}
-
-// The PS2's (0x2365B0, invented name): moves the gallery's selection the way it's going past the gallery file's EMPTY
-// slots, turning at the ends
-void CMenuManager::SkipEmptyGallerySlots(int8 direction)
-{
-    char tag[8];
-
-    if (TheMemoryCard.PopulateSlotInfo(0) == 0)
-        return;
-    McChangeDirectory(0, SAVE_CARD_DIRECTORY);
-    TheMemoryCard.PopulateFileTable(0, "*.DAT");
-    strcpy(tag, "EMPTY");
-    while (strncmp(tag, "EMPTY", 5) == 0 && TheMemoryCard.PopulateSlotInfo(0) != 0)
-    {
-        int32 file = McOpenFile(0, "GALLERY.DAT", SCE_RDONLY);
-        if (file >= 0)
-        {
-            McSeek(file, CurrentGallerySelected * MC_GALLERY_PICTURE_SIZE + MC_GALLERY_PICTURE_SIZE - 5, 0);
-            McRead(file, tag, 5);
-            McCloseFile(file);
-        }
-        if (strncmp(tag, "EMPTY", 5) == 0)
-        {
-            CurrentGallerySelected += direction;
-            if (CurrentGallerySelected < 0)
-            {
-                CurrentSelectedRealPhoto = 0;
-                direction = 1;
-                CurrentGallerySelected = 0;
-            }
-            if (CurrentGallerySelected > CurrentMaxGalleryImages - 1)
-            {
-                if (m_bEnteredViaGallery)
-                    return;
-                if (m_bFakeEnteredViaGallery)
-                    return;
-                direction = -1;
-                CurrentSelectedRealPhoto = CurrentMaxRealPhotos - 1;
-                CurrentGallerySelected = CurrentMaxGalleryImages - 1;
-            }
-        }
-    }
-}
-
-// The PS2 pause menu draws its eight section headings in two centred rows.
-void CMenuManager::RenderHeadingOptionsMenu(bool8)
-{
-    if (!(CurrentScreen == SCR_MAP || CurrentScreen == SCR_GALLERY || CurrentScreen == 38) || !InOptionsMenu)
-    {
-        if (!m_bEnteredViaGallery)
-        {
-
-            if (!m_bStartUpFrontEndRequested)
-            {
-                CFont::SetFontStyle(FO_FONT_STYLE_HEADING);
-                CFont::SetEdge(2);
-                CFont::SetDropColor(CRGBA(0, 0, 0, 255));
-                CFont::SetScaleLang(0.5f, 0.9f);
-                CFont::SetOrientation(FO_LEFT);
-
-                const float spacing = 20.0f;
-                float firstRowWidth = spacing * 3.0f +
-                    (CFont::GetStringWidth(TheText.Get("FEH_STA"), false, false) +
-                     (CFont::GetStringWidth(TheText.Get("FEH_MAP"), false, false) +
-                      (CFont::GetStringWidth(TheText.Get("FEH_LOA"), false, false) +
-                       CFont::GetStringWidth(TheText.Get("FEH_BRI"), false, false))));
-                float secondRowWidth = spacing * 3.0f +
-                    (CFont::GetStringWidth(TheText.Get("FEH_DIS"), false, false) +
-                     (CFont::GetStringWidth(TheText.Get("FEH_GAL"), false, false) +
-                      (CFont::GetStringWidth(TheText.Get("FEH_CON"), false, false) +
-                       CFont::GetStringWidth(TheText.Get("FEH_AUD"), false, false))));
-
-                float loadX = (DEFAULT_SCREEN_WIDTH - firstRowWidth) / 2.0f;
-                float controllerX = (DEFAULT_SCREEN_WIDTH - secondRowWidth) / 2.0f;
-                float briefX = spacing + (loadX + CFont::GetStringWidth(TheText.Get("FEH_LOA"), false, false));
-                float mapX = spacing + (briefX + CFont::GetStringWidth(TheText.Get("FEH_BRI"), false, false));
-                float statsX = spacing + (mapX + CFont::GetStringWidth(TheText.Get("FEH_MAP"), false, false));
-                float audioX = spacing + (controllerX + CFont::GetStringWidth(TheText.Get("FEH_CON"), false, false));
-                float galleryX = spacing + (audioX + CFont::GetStringWidth(TheText.Get("FEH_AUD"), false, false));
-                float displayX = spacing + (galleryX + CFont::GetStringWidth(TheText.Get("FEH_GAL"), false, false));
-                CFont::GetStringWidth(TheText.Get("FEH_DIS"), false, false);
-
-                // These lookups are present in retail even though their returned title is unused.
-                switch (m_StartScreenTab)
-                {
-                case 2:
-                    TheText.Get("FEH_BRI");
-                    break;
-                case 3:
-                    TheText.Get("FEH_MAP");
-                    break;
-                case 4:
-                    TheText.Get("FEH_STA");
-                    break;
-                case 5:
-                    TheText.Get("FEH_CON");
-                    break;
-                case 6:
-                    TheText.Get("FEH_AUD");
-                    break;
-                case 7:
-                    TheText.Get("FEH_GAL");
-                    break;
-                case 8:
-                    TheText.Get("FEH_DIS");
-                    break;
-                default:
-                    TheText.Get("FEH_LOA");
-                    break;
-                }
-
-                CFont::SetEdge(2);
-                CFont::SetDropColor(CRGBA(0, 0, 0, 255));
-
-                int firstRowY = DEFAULT_SCREEN_HEIGHT - 65;
-                int secondRowY = firstRowY + 20;
-
-                if (m_StartScreenTab == 1)
-                    CFont::SetColor(CRGBA(225, 225, 225, 255));
-                else
-                    CFont::SetColor(CRGBA(144, 98, 16, 255));
-                CFont::PrintString(loadX, static_cast<float>(firstRowY), TheText.Get("FEH_LOA"));
-
-                if (m_StartScreenTab == 2)
-                    CFont::SetColor(CRGBA(225, 225, 225, 255));
-                else
-                    CFont::SetColor(CRGBA(144, 98, 16, 255));
-                CFont::PrintString(briefX, static_cast<float>(firstRowY), TheText.Get("FEH_BRI"));
-
-                if (m_StartScreenTab == 3)
-                    CFont::SetColor(CRGBA(225, 225, 225, 255));
-                else
-                    CFont::SetColor(CRGBA(144, 98, 16, 255));
-                CFont::PrintString(mapX, static_cast<float>(firstRowY), TheText.Get("FEH_MAP"));
-
-                if (m_StartScreenTab == 4)
-                    CFont::SetColor(CRGBA(225, 225, 225, 255));
-                else
-                    CFont::SetColor(CRGBA(144, 98, 16, 255));
-                CFont::PrintString(statsX, static_cast<float>(firstRowY), TheText.Get("FEH_STA"));
-
-                if (m_StartScreenTab == 5)
-                    CFont::SetColor(CRGBA(225, 225, 225, 255));
-                else
-                    CFont::SetColor(CRGBA(144, 98, 16, 255));
-                CFont::PrintString(controllerX, static_cast<float>(secondRowY), TheText.Get("FEH_CON"));
-
-                if (m_StartScreenTab == 6)
-                    CFont::SetColor(CRGBA(225, 225, 225, 255));
-                else
-                    CFont::SetColor(CRGBA(144, 98, 16, 255));
-                CFont::PrintString(audioX, static_cast<float>(secondRowY), TheText.Get("FEH_AUD"));
-
-                if (m_StartScreenTab == 7)
-                    CFont::SetColor(CRGBA(225, 225, 225, 255));
-                else
-                    CFont::SetColor(CRGBA(144, 98, 16, 255));
-                CFont::PrintString(galleryX, static_cast<float>(secondRowY), TheText.Get("FEH_GAL"));
-
-                if (m_StartScreenTab == 8)
-                    CFont::SetColor(CRGBA(225, 225, 225, 255));
-                else
-                    CFont::SetColor(CRGBA(144, 98, 16, 255));
-                CFont::PrintString(displayX, static_cast<float>(secondRowY), TheText.Get("FEH_DIS"));
-
-                CFont::SetEdge(0);
-            }
-
-            if (m_bAdjustingScreenPosition)
-            {
-                CSprite2d::DrawRect(CRect(DEFAULT_SCREEN_WIDTH - 4.0f, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT),
-                                   CRGBA(225, 225, 225, 255));
-                CSprite2d::DrawRect(CRect(0.0f, 0.0f, 4.0f, DEFAULT_SCREEN_HEIGHT), CRGBA(225, 225, 225, 255));
-                CSprite2d::DrawRect(CRect(0.0f, DEFAULT_SCREEN_HEIGHT - 4.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT),
-                                   CRGBA(225, 225, 225, 255));
-                CSprite2d::DrawRect(CRect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, 4.0f), CRGBA(225, 225, 225, 255));
-            }
-        }
-    }
 }
 
 // The PS2's (0x234460): the gallery (PrintGallery) and its picture (screen 38, once the card answers) drawn from here,
@@ -1306,6 +1126,49 @@ void CMenuManager::PrintStats()
     CFont::PrintString(StretchX(STATS_X), StretchY(57.0f), RatingNumber);
 }
 
+// The PS2's (0x2365B0, invented name): moves the gallery's selection the way it's going past the gallery file's EMPTY
+// slots, turning at the ends
+void CMenuManager::SkipEmptyGallerySlots(int8 direction)
+{
+    char tag[8];
+
+    if (TheMemoryCard.PopulateSlotInfo(0) == 0)
+        return;
+    McChangeDirectory(0, SAVE_CARD_DIRECTORY);
+    TheMemoryCard.PopulateFileTable(0, "*.DAT");
+    strcpy(tag, "EMPTY");
+    while (strncmp(tag, "EMPTY", 5) == 0 && TheMemoryCard.PopulateSlotInfo(0) != 0)
+    {
+        int32 file = McOpenFile(0, "GALLERY.DAT", SCE_RDONLY);
+        if (file >= 0)
+        {
+            McSeek(file, CurrentGallerySelected * MC_GALLERY_PICTURE_SIZE + MC_GALLERY_PICTURE_SIZE - 5, 0);
+            McRead(file, tag, 5);
+            McCloseFile(file);
+        }
+        if (strncmp(tag, "EMPTY", 5) == 0)
+        {
+            CurrentGallerySelected += direction;
+            if (CurrentGallerySelected < 0)
+            {
+                CurrentSelectedRealPhoto = 0;
+                direction = 1;
+                CurrentGallerySelected = 0;
+            }
+            if (CurrentGallerySelected > CurrentMaxGalleryImages - 1)
+            {
+                if (m_bEnteredViaGallery)
+                    return;
+                if (m_bFakeEnteredViaGallery)
+                    return;
+                direction = -1;
+                CurrentSelectedRealPhoto = CurrentMaxRealPhotos - 1;
+                CurrentGallerySelected = CurrentMaxGalleryImages - 1;
+            }
+        }
+    }
+}
+
 // The PS2's (0x236760, invented name): the gallery. Outside its options (InOptionsMenu) the number of photos on the
 // card, or why there are none; inside them the photo picked (CurrentGallerySelected, past the gallery file's EMPTY
 // slots), read off the card by JPEG.PM, in a frame with its number. Once it's up the pads are polled here until the
@@ -1844,173 +1707,6 @@ void CMenuManager::PrintGalleryPicture()
         CFont::SetOrientation(FO_CENTRE);
         CFont::PrintString(DEFAULT_SCREEN_WIDTH / 2, bottom + StretchY(20.0f), TheText.Get("FES_SGL"));
     }
-}
-
-// The PS2's (0x2400B0; reVC's name for VC's): the pad's picture with what each button does, on foot or in a car
-// (m_DisplayControllerOnFoot), the buttons with more than one use turning through them every two seconds
-void CMenuManager::PrintController()
-{
-    static uint8 ControllerPage;
-    uint8 i, j;
-
-    CFont::SetWrapx(630.0f);
-    CFont::SetRightJustifyWrap(10.0f);
-    FrontEndSprites[SPRITEI_FE_RADIO_MP3].Draw(192.0f, 150.0f, 256.0f, 256.0f, CRGBA(255, 255, 255, 255));
-    CFont::SetFontStyle(FO_FONT_STYLE_STANDARD);
-    CFont::SetScaleLang(0.4f, 0.7f);
-    CFont::SetColor(HudColour.GetRGBA(HUD_COLOUR_GREY));
-    CFont::SetDropShadowPosition(0);
-
-    char Text[19][4][8];
-    CVector2D TextPos[19] = {
-        CVector2D(182.0f, 193.0f), CVector2D(182.0f, 204.0f), CVector2D(182.0f, 288.0f), CVector2D(182.0f, 300.0f),
-        CVector2D(182.0f, 228.0f), CVector2D(182.0f, 244.0f), CVector2D(182.0f, 259.0f), CVector2D(182.0f, 274.0f),
-        CVector2D(182.0f, 319.0f), CVector2D(458.0f, 193.0f), CVector2D(458.0f, 204.0f), CVector2D(458.0f, 288.0f),
-        CVector2D(458.0f, 300.0f), CVector2D(458.0f, 228.0f), CVector2D(458.0f, 244.0f), CVector2D(458.0f, 259.0f),
-        CVector2D(458.0f, 274.0f), CVector2D(458.0f, 319.0f), CVector2D(320.0f, 187.0f),
-    };
-    for (i = 0; i < 19; i++)
-        for (j = 0; j < 4; j++)
-            Text[i][j][0] = '\0';
-
-    static UInt32 LastPageTime = CTimer::m_snTimeInMillisecondsPauseMode;
-    if (CTimer::m_snTimeInMillisecondsPauseMode - LastPageTime > 2000)
-    {
-        ControllerPage++;
-        if (m_DisplayControllerOnFoot)
-        {
-            if (ControllerPage >= 4)
-                ControllerPage = 0;
-        }
-        else
-        {
-            if (ControllerPage >= 3)
-                ControllerPage = 0;
-        }
-        LastPageTime = CTimer::m_snTimeInMillisecondsPauseMode;
-    }
-
-    if (m_DisplayControllerOnFoot)
-    {
-        strcpy(Text[0][0], "FEC_CWL");
-        strcpy(Text[0][1], "FEC_ZSO");
-        strcpy(Text[0][2], "FEC_CWL");
-        strcpy(Text[0][3], "FEC_ZSO");
-        strcpy(Text[1][0], "FEC_LOF");
-        strcpy(Text[1][1], "FEC_VST");
-        strcpy(Text[1][2], "FEC_FWT");
-        strcpy(Text[1][3], "FEC_ANP");
-        strcpy(Text[2][0], "FEC_MOV");
-        strcpy(Text[2][1], "FEC_STR");
-        strcpy(Text[2][2], "FEC_MOV");
-        strcpy(Text[2][3], "FEC_STR");
-        strcpy(Text[3][0], "FEC_CR3");
-        strcpy(Text[3][1], "FEC_DK3");
-        strcpy(Text[3][2], "FEC_CR3");
-        strcpy(Text[3][3], "FEC_DK3");
-        strcpy(Text[4][0], "FEC_TKP");
-        strcpy(Text[5][0], "FEC_GAM");
-        strcpy(Text[6][0], "FEC_TKN");
-        strcpy(Text[7][0], "FEC_GPM");
-        strcpy(Text[8][0], "FEC_CAM");
-        strcpy(Text[9][0], "FEC_CWR");
-        strcpy(Text[9][1], "FEC_ZSI");
-        strcpy(Text[9][2], "FEC_CWR");
-        strcpy(Text[9][3], "FEC_ZSI");
-        strcpy(Text[10][0], "FEC_TAR");
-        strcpy(Text[11][0], "FEC_MCA");
-        strcpy(Text[11][1], "FEC_MSC");
-        strcpy(Text[11][2], "FEC_MCA");
-        strcpy(Text[11][3], "FEC_MSC");
-        strcpy(Text[12][0], "FEC_LB4");
-        strcpy(Text[13][0], "FEC_JUM");
-        strcpy(Text[13][1], "FEC_CLB");
-        strcpy(Text[13][2], "FEC_JUM");
-        strcpy(Text[13][3], "FEC_CLB");
-        strcpy(Text[14][0], "FEC_ENV");
-        strcpy(Text[14][1], "FEC_PKU");
-        strcpy(Text[14][2], "FEC_USE");
-        strcpy(Text[14][3], "FEC_PKU");
-        strcpy(Text[15][0], "FEC_ATT");
-        strcpy(Text[15][1], "FEC_FWE");
-        strcpy(Text[15][2], "FEC_DUW");
-        strcpy(Text[15][3], "FEC_FWE");
-        strcpy(Text[16][0], "FEC_RUN");
-        strcpy(Text[16][1], "FEC_RN2");
-        strcpy(Text[16][2], "FEC_SWF");
-        strcpy(Text[16][3], "FEC_RN2");
-        strcpy(Text[17][0], "FEC_PAU");
-    }
-    else
-    {
-        CSprite2d::DrawRect(CRect(268.0f, 201.0f, 372.0f, 202.0f), CRGBA(225, 225, 225, 255));
-        strcpy(Text[0][0], "FEC_LL");
-        strcpy(Text[0][1], "FEC_RL");
-        strcpy(Text[1][0], "FEC_CAW");
-        strcpy(Text[2][0], "FEC_VES");
-        strcpy(Text[3][0], "FEC_HO3");
-        strcpy(Text[3][1], "FEC_HOV");
-        strcpy(Text[4][0], "FEC_TSK");
-        strcpy(Text[5][0], "FEC_RSC");
-        strcpy(Text[6][0], "FEC_NA");
-        strcpy(Text[7][0], "FEC_RSP");
-        strcpy(Text[8][0], "FEC_CAM");
-        strcpy(Text[9][0], "FEC_LR");
-        strcpy(Text[9][1], "FEC_RR");
-        strcpy(Text[10][0], "FEC_HAB");
-        strcpy(Text[11][0], "FEC_TUC");
-        strcpy(Text[11][1], "FEC_MCA");
-        strcpy(Text[12][0], "FEC_SM3");
-        strcpy(Text[12][1], "FEC_GER");
-        strcpy(Text[13][0], "FEC_BRA");
-        strcpy(Text[13][1], "FEC_REV");
-        strcpy(Text[13][2], "FEC_HCD");
-        strcpy(Text[14][0], "FEC_EXV");
-        strcpy(Text[15][0], "FEC_CAW");
-        strcpy(Text[15][1], "FEC_ALW");
-        strcpy(Text[16][0], "FEC_ACC");
-        strcpy(Text[16][1], "FEC_HCA");
-        strcpy(Text[16][2], "FEC_THR");
-        strcpy(Text[17][0], "FEC_PAU");
-        strcpy(Text[18][0], "FEC_LBA");
-    }
-
-    // the left-hand buttons, then the right-hand ones; a button with nothing on this page shows its first
-    CFont::SetOrientation(FO_RIGHT);
-    for (i = 0; i <= 8; i++)
-    {
-        uint8 page = ControllerPage;
-        if (!Text[i][page][0])
-            page = 0;
-        float x, y;
-        y = TextPos[i].y;
-        x = TextPos[i].x;
-        CFont::PrintString(x, y, TheText.Get(Text[i][page]));
-    }
-    CFont::SetOrientation(FO_LEFT);
-    for (i = 9; i <= 17; i++)
-    {
-        uint8 page = ControllerPage;
-        if (!Text[i][page][0])
-            page = 0;
-        float x, y;
-        y = TextPos[i].y;
-        x = TextPos[i].x;
-        CFont::PrintString(x, y, TheText.Get(Text[i][page]));
-    }
-    CFont::SetOrientation(FO_CENTRE);
-    if (!m_DisplayControllerOnFoot)
-    {
-        uint8 page = ControllerPage;
-        if (!Text[18][page][0])
-            page = 0;
-        float x, y;
-        y = TextPos[18].y;
-        x = TextPos[18].x;
-        CFont::PrintString(x, y, TheText.Get(Text[18][page]));
-    }
-    CFont::SetWrapx(630.0f);
-    CFont::SetRightJustifyWrap(10.0f);
 }
 
 // The PS2's (0x2388A0; Android's is empty, its map is MobileMenuMap.cpp's Menu_MapRender, whose names these are).
@@ -4118,6 +3814,293 @@ void CMenuManager::ProcessFileActions()
     }
 }
 
+void CMenuManager::SetFrontEndRenderStates()
+{
+    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)FALSE);
+    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
+    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
+    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
+    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
+    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
+    RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERLINEAR);
+    RwRenderStateSet(rwRENDERSTATETEXTUREADDRESS, (void *)rwTEXTUREADDRESSCLAMP);
+    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
+}
+
+// without PC's members, which the PS2's CMenuManager doesn't have (the user tracks, the resolution, the mouse and
+// joystick settings)
+void CMenuManager::SetDefaultPreferences(int8 ScreenToDefault)
+{
+    switch (ScreenToDefault)
+    {
+    case SCR_AUDIO:
+        m_PrefsSfxVolume = VOLUME_MAX;
+        m_PrefsMusicVolume = VOLUME_MAX;
+        m_PrefsAudioOutputMode = AE_OUTPUT_MODE_STEREO;
+        m_PrefsUseBass = true;
+        m_PrefsAutoRetune = true;
+        AudioEngine.SetMusicMasterVolume(FrontEndMenuManager.m_PrefsMusicVolume);
+        AudioEngine.SetEffectsMasterVolume(FrontEndMenuManager.m_PrefsSfxVolume);
+        AudioEngine.SetBassEnhanceOnOff(FrontEndMenuManager.m_PrefsUseBass);
+        AudioEngine.SetRadioAutoRetuneOnOff(FrontEndMenuManager.m_PrefsAutoRetune);
+        break;
+    case SCR_DISPLAY:
+    case SCR_DISPLAY_ADVANCED:
+        g_fx.SetFxQuality(FX_QUALITY_HIGH);
+        m_PrefsBrightness = BRIGHTNESS_DEFAULT;
+        gamma.setGamma(GAMMA_DEFAULT, true);
+        m_PrefsLOD = LOD_DEFAULT;
+        CRenderer::SetLodDistanceScale(m_PrefsLOD);
+        m_PrefsFrameLimiter = true;
+        m_PrefsDisplayHud = true;
+        m_PrefsUseWideScreen = false;
+        m_PrefsShowLegend = false;
+        m_PrefsRadarMode = 0;
+        for (int32 i = 0; i < NUM_MAP_LEGEND_GROUPS; i++)
+            m_PrefsMapLegend[i] = true;
+        m_PrefsShowSubtitles = false;
+        break;
+    case SCR_CONTROLLER_CONFIG_PC:
+        MousePointerStateHelper.SetUpAndDownInverted(false);
+        CVehicle::m_bEnableMouseSteering = false;
+        CCamera::m_fMouseAccelHorzntl = MOUSE_ACCEL_DEFAULT;
+        CCamera::m_bUseMouse3rdPerson = true;
+        CVehicle::m_bEnableMouseFlying = true;
+        break;
+    }
+}
+
+// Android's CalculateMapLimits (MobileMenuMap.cpp), there a function of its own without the widescreen test. The
+// parentheses decide the load order (without them on the first two, pLeft is loaded before the bottom's sum)
+void CMenuManager::CalculateMapLimits(float *pTop, float *pBottom, float *pLeft, float *pRight)
+{
+    *pTop = (MAP_OFFSET_Y - NEW_MAP_SCALE);
+    *pBottom = (MAP_OFFSET_Y + NEW_MAP_SCALE);
+    *pLeft = (MAP_OFFSET_X - NEW_MAP_SCALE);
+    *pRight = (MAP_OFFSET_X + NEW_MAP_SCALE);
+}
+
+bool8 CMenuManager::HasLanguageChanged()
+{
+    if (m_previousLanguage != m_PrefsLanguage)
+    {
+        m_previousLanguage = m_PrefsLanguage;
+        return true;
+    }
+    return false;
+}
+
+void CMenuManager::ProcessStreaming(bool8 bLoadAllModels)
+{
+    if (m_bMenuActive && CurrentScreen == SCR_MAP && InOptionsMenu && !m_bWaitingForMapStreaming)
+    {
+        float SECTION_SCALE = NEW_MAP_SCALE / (RADAR_NUM_TILES / 2);
+
+        float xxx = MAP_OFFSET_X - NEW_MAP_SCALE;
+        float yyy = MAP_OFFSET_Y - NEW_MAP_SCALE;
+
+        // stream in the map's sections (12x12) on screen or within three sections of it, and drop the others (as
+        // Android's Menu_MapUpdate, with PC's screen edges)
+        for (uint8 i = 0; i < RADAR_NUM_TILES; i++)
+        {
+            for (uint8 j = 0; j < RADAR_NUM_TILES; j++)
+            {
+                if (xxx + i * SECTION_SCALE > MAP_WINDOW_LEFT - SECTION_SCALE * MAP_STREAM_MARGIN &&
+                    yyy + j * SECTION_SCALE > MAP_WINDOW_TOP - SECTION_SCALE * MAP_STREAM_MARGIN &&
+                    xxx + (i + 1) * SECTION_SCALE < MAP_WINDOW_RIGHT + SECTION_SCALE * MAP_STREAM_MARGIN &&
+                    yyy + (j + 1) * SECTION_SCALE < MAP_WINDOW_BOTTOM + SECTION_SCALE * MAP_STREAM_MARGIN)
+                    CRadar::RequestMapSection(i, j);
+                else
+                    CRadar::RemoveMapSection(i, j);
+            }
+        }
+
+        if (!bLoadAllModels)
+            CStreaming::LoadRequestedModels();
+        else
+        {
+            CStreaming::LoadAllRequestedModels(false);
+            m_bAllStreamingStuffLoaded = false;
+        }
+    }
+}
+
+uint8 CMenuManager::GetNumberOfMenuOptions()
+{
+    static int32 oldCurrentScreen = FRONTEND_NONE;
+    static uint8 num_options = 0;
+
+    // the PS2's (0x23e440): the gallery is one of the screens of two options, and its actions are its own
+    if (CurrentScreen == SCR_MAP || CurrentScreen == SCR_GALLERY || CurrentScreen == SCR_BRIEF)
+        return 2;
+
+    if (oldCurrentScreen != CurrentScreen)
+    {
+        num_options = 0;
+        for (uint8 c = 0; c < NUM_MENU_ENTRIES; c++)
+        {
+            if (aScreens[CurrentScreen].m_aEntries[c].m_nAction == MENUOPT_NONE)
+                break;
+            if (aScreens[CurrentScreen].m_aEntries[c].m_nAction != MENU_PS2_SUBTITLE &&
+                aScreens[CurrentScreen].m_aEntries[c].m_nAction != MENUOPT_PS2_SKIP)
+                num_options++;
+        }
+        oldCurrentScreen = CurrentScreen;
+    }
+    return num_options;
+}
+
+// The parentheses round SetScaleLang's first argument decide where cl puts its `add esp, 8` (after the load of
+// Rectangle.bottom without them)
+void CMenuManager::DrawWindow(const CRect &Rectangle, char *Header, uint8 FadedAmount, CRGBA colour, uint8 swirls,
+                              bool8 background)
+{
+    float pos;
+
+    if (background)
+        CSprite2d::DrawRect(Rectangle, colour);
+    if (Header && Header[0])
+    {
+        CFont::SetWrapx(Rectangle.right);
+        CFont::SetColor(CRGBA(225 - FadedAmount, 225 - FadedAmount, 225 - FadedAmount, 255));
+        CFont::SetDropColor(CRGBA(0, 0, 0, 255));
+        CFont::SetEdge(2);
+        CFont::SetOrientation(FO_LEFT);
+        CFont::SetFontStyle(FO_FONT_STYLE_BANK);
+        CFont::SetScaleLang((DEFAULT_SCREEN_WIDTH / DEFAULT_HUD_WIDTH),
+                            1.4f * (DEFAULT_SCREEN_HEIGHT / DEFAULT_HUD_HEIGHT));
+        if (Rectangle.bottom < Rectangle.top)
+            pos = Rectangle.bottom;
+        else
+            pos = Rectangle.top;
+        CFont::PrintString(Rectangle.left + 10.0f * (DEFAULT_SCREEN_WIDTH / DEFAULT_HUD_WIDTH),
+                           pos - 16.0f * (DEFAULT_SCREEN_HEIGHT / DEFAULT_HUD_HEIGHT), TheText.Get(Header));
+    }
+}
+
+// The PS2's (0x23E650): the font scale and the box's 22-pixel margin in its fixed screen size, no StretchX/StretchY
+void CMenuManager::DrawWindowedText(float x, float y, float width, char *Header, char *Body, uint8 align)
+{
+    CRect TextBox;
+
+    CFont::SetWrapx(x + width - SCALE_HUD_X(10.0f));
+    CFont::SetRightJustifyWrap(x - width + SCALE_HUD_X(10.0f));
+    CFont::SetCentreSize(width - 2.0f * SCALE_HUD_X(10.0f));
+    CFont::SetFontStyle(FO_FONT_STYLE_STANDARD);
+    CFont::SetOrientation(align);
+    CFont::SetScale(0.7f, 1.0f);
+    CFont::GetTextRect(&TextBox, x, y, TheText.Get(Body));
+    TextBox.left -= 4.0f;
+    TextBox.bottom += 22.0f;
+    CSprite2d::DrawRect(TextBox, CRGBA(0, 0, 0, 190));
+
+    CFont::SetColor(CRGBA(225, 225, 225, 255));
+    CFont::SetDropColor(CRGBA(0, 0, 0, 255));
+    CFont::SetEdge(2);
+    CFont::SetOrientation(FO_LEFT);
+    CFont::SetFontStyle(FO_FONT_STYLE_BANK);
+    CFont::SetScaleLang(1.1f * (DEFAULT_SCREEN_WIDTH / DEFAULT_HUD_WIDTH),
+                        1.4f * (DEFAULT_SCREEN_HEIGHT / DEFAULT_HUD_HEIGHT));
+    CFont::SetWrapx(TextBox.right);
+    if (Header && Header[0])
+        CFont::PrintString(TextBox.left + 20.0f * (DEFAULT_SCREEN_WIDTH / DEFAULT_HUD_WIDTH),
+                           TextBox.top - 16.0f * (DEFAULT_SCREEN_HEIGHT / DEFAULT_HUD_HEIGHT), TheText.Get(Header));
+
+    if (Body && Body[0])
+    {
+        CFont::SetWrapx(x + width - SCALE_HUD_X(10.0f));
+        CFont::SetRightJustifyWrap(x - width + SCALE_HUD_X(10.0f));
+        CFont::SetCentreSize(width - 2.0f * SCALE_HUD_X(10.0f));
+        CFont::SetFontStyle(FO_FONT_STYLE_STANDARD);
+        CFont::SetOrientation(align);
+        CFont::SetScale(0.7f, 1.0f);
+        CFont::SetColor(HudColour.GetRGBA(HUD_COLOUR_LIGHTBLUE));
+        CFont::SetDropShadowPosition(2);
+        CFont::SetDropColor(CRGBA(0, 0, 0, 255));
+        CFont::PrintString(x, 15.0f * (DEFAULT_SCREEN_HEIGHT / DEFAULT_HUD_HEIGHT) + y, TheText.Get(Body));
+    }
+}
+
+// The PS2's (0x23E960): nothing on screen 6 in the options menu; the frame begun and ended with DoRWStuffStartOfFrame
+// and DoRWStuffEndOfFrame (black when clearing) instead of the camera's update and the first DrawRect
+void CMenuManager::MessageScreen(const char *pMsg, bool bClearScreen, bool bLoadingScreen)
+{
+    // the PS2's tests its screen 6, the gallery (0x23e964), where PC's tests SCR_NEWGAME (6 on PC)
+    if (CurrentScreen == SCR_GALLERY && InOptionsMenu)
+        return;
+    if (!bLoadingScreen)
+    {
+        if (bClearScreen)
+        {
+            if (!DoRWStuffStartOfFrame(0, 0, 0, 0, 0, 0, 255))
+                return;
+        }
+        else if (!DoRWStuffStartOfFrame(0, 0, 0, 0, 0, 0, 0))
+            return;
+    }
+    CSprite2d::SetRecipNearClip();
+    CSprite2d::InitPerFrame();
+    CFont::InitPerFrame();
+    DefinedState2d();
+    CRect ScreenRect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT);
+    CRGBA ScreenColor(255, 255, 255, 255);
+    if (bClearScreen)
+        CSprite2d::DrawRect(CRect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT), CRGBA(0, 0, 0, 255));
+    SmallMessageScreen(pMsg, false, false);
+    RenderFontBuffer();
+    if (!bLoadingScreen)
+        DoRWStuffEndOfFrame();
+}
+
+// SCALE_HUD_X: libGTASA has the conversion, divide and multiply of each `10.0f` margin in
+// DrawWindowedText at one column, a macro's
+
+CMenuManager::~CMenuManager()
+{
+    UnloadTextures();
+}
+
+// The PS2's (0x23ead0): it renders the font buffer and clears the screen itself when m_bMenuActive is set, and draws the window before setting up the
+// font; the window's far corner in whole pixels
+void CMenuManager::SmallMessageScreen(const char *pMsg, bool bFlag2, bool bRenderFontBuffer)
+{
+    CFont::SetBackground(false, false);
+    CFont::SetProportional(true);
+    if (m_bMenuActive)
+    {
+        if (bRenderFontBuffer)
+        {
+            RenderFontBuffer();
+            CSprite2d::DrawRect(CRect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT), CRGBA(0, 0, 0, 255));
+        }
+    }
+    DrawWindow(CRect(95.0f, 125.0f, (float)(DEFAULT_SCREEN_WIDTH - 95), (float)(DEFAULT_SCREEN_HEIGHT - 165)), NULL, 0,
+               CRGBA(0, 0, 0, 255), SWIRLS_NONE, true);
+    CFont::SetFontStyle(FO_FONT_STYLE_STANDARD);
+    CFont::SetCentreSize(430.0f);
+    CFont::SetOrientation(FO_CENTRE);
+    CFont::SetColor(HudColour.GetRGBA(HUD_COLOUR_WHITE));
+    CFont::SetDropShadowPosition(0);
+    CFont::SetScale(0.56f, 1.0f);
+
+    Int16 num_lines = CFont::GetNumberLines(320.0f, 135.0f, TheText.Get(pMsg));
+    Int32 y_position;
+    if (num_lines > 1) {
+        float line_height = 9.0f; // the PS2 loads 9.0f after converting num_lines (0x23ec58)
+        y_position = 200.0f - num_lines * line_height;
+    } else
+        y_position = 190;
+
+    char *pMessageString = TheText.Get(pMsg);
+    if (!TheText.IsBasicTextLoaded())
+    {
+        if (_stricmp("NOCD", pMsg) || _stricmp("OPENCD", pMsg) || _stricmp("WRONGCD", pMsg) ||
+            _stricmp("CDERROR", pMsg))
+            AsciiToGxtChar(TheText.GetLoadedCDErrorText(), pMessageString);
+    }
+    CFont::PrintString(320.0f, y_position, pMessageString);
+}
+
 // The PS2's (0x23ED40): the pad's buttons. Outside the options (InOptionsMenu) the shoulders' and the d-pad's
 // directions move between the eight pages (m_StartScreenTab, as DrawFrontEnd lays them out) and cross opens a page's
 // options; inside them triangle goes back out, and the d-pad works the options
@@ -4528,293 +4511,6 @@ void CMenuManager::UserInput()
     ProcessUserInput(GoDownMenu, GoUpMenu, EnterMenuOption, false, LeftRight);
 }
 
-void CMenuManager::SetFrontEndRenderStates()
-{
-    RwRenderStateSet(rwRENDERSTATEZTESTENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATEZWRITEENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void *)FALSE);
-    RwRenderStateSet(rwRENDERSTATESRCBLEND, (void *)rwBLENDSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEDESTBLEND, (void *)rwBLENDINVSRCALPHA);
-    RwRenderStateSet(rwRENDERSTATEVERTEXALPHAENABLE, (void *)TRUE);
-    RwRenderStateSet(rwRENDERSTATETEXTUREFILTER, (void *)rwFILTERLINEAR);
-    RwRenderStateSet(rwRENDERSTATETEXTUREADDRESS, (void *)rwTEXTUREADDRESSCLAMP);
-    RwRenderStateSet(rwRENDERSTATETEXTURERASTER, NULL);
-}
-
-// without PC's members, which the PS2's CMenuManager doesn't have (the user tracks, the resolution, the mouse and
-// joystick settings)
-void CMenuManager::SetDefaultPreferences(int8 ScreenToDefault)
-{
-    switch (ScreenToDefault)
-    {
-    case SCR_AUDIO:
-        m_PrefsSfxVolume = VOLUME_MAX;
-        m_PrefsMusicVolume = VOLUME_MAX;
-        m_PrefsAudioOutputMode = AE_OUTPUT_MODE_STEREO;
-        m_PrefsUseBass = true;
-        m_PrefsAutoRetune = true;
-        AudioEngine.SetMusicMasterVolume(FrontEndMenuManager.m_PrefsMusicVolume);
-        AudioEngine.SetEffectsMasterVolume(FrontEndMenuManager.m_PrefsSfxVolume);
-        AudioEngine.SetBassEnhanceOnOff(FrontEndMenuManager.m_PrefsUseBass);
-        AudioEngine.SetRadioAutoRetuneOnOff(FrontEndMenuManager.m_PrefsAutoRetune);
-        break;
-    case SCR_DISPLAY:
-    case SCR_DISPLAY_ADVANCED:
-        g_fx.SetFxQuality(FX_QUALITY_HIGH);
-        m_PrefsBrightness = BRIGHTNESS_DEFAULT;
-        gamma.setGamma(GAMMA_DEFAULT, true);
-        m_PrefsLOD = LOD_DEFAULT;
-        CRenderer::SetLodDistanceScale(m_PrefsLOD);
-        m_PrefsFrameLimiter = true;
-        m_PrefsDisplayHud = true;
-        m_PrefsUseWideScreen = false;
-        m_PrefsShowLegend = false;
-        m_PrefsRadarMode = 0;
-        for (int32 i = 0; i < NUM_MAP_LEGEND_GROUPS; i++)
-            m_PrefsMapLegend[i] = true;
-        m_PrefsShowSubtitles = false;
-        break;
-    case SCR_CONTROLLER_CONFIG_PC:
-        MousePointerStateHelper.SetUpAndDownInverted(false);
-        CVehicle::m_bEnableMouseSteering = false;
-        CCamera::m_fMouseAccelHorzntl = MOUSE_ACCEL_DEFAULT;
-        CCamera::m_bUseMouse3rdPerson = true;
-        CVehicle::m_bEnableMouseFlying = true;
-        break;
-    }
-}
-
-// Android's CalculateMapLimits (MobileMenuMap.cpp), there a function of its own without the widescreen test. The
-// parentheses decide the load order (without them on the first two, pLeft is loaded before the bottom's sum)
-void CMenuManager::CalculateMapLimits(float *pTop, float *pBottom, float *pLeft, float *pRight)
-{
-    *pTop = (MAP_OFFSET_Y - NEW_MAP_SCALE);
-    *pBottom = (MAP_OFFSET_Y + NEW_MAP_SCALE);
-    *pLeft = (MAP_OFFSET_X - NEW_MAP_SCALE);
-    *pRight = (MAP_OFFSET_X + NEW_MAP_SCALE);
-}
-
-bool8 CMenuManager::HasLanguageChanged()
-{
-    if (m_previousLanguage != m_PrefsLanguage)
-    {
-        m_previousLanguage = m_PrefsLanguage;
-        return true;
-    }
-    return false;
-}
-
-void CMenuManager::ProcessStreaming(bool8 bLoadAllModels)
-{
-    if (m_bMenuActive && CurrentScreen == SCR_MAP && InOptionsMenu && !m_bWaitingForMapStreaming)
-    {
-        float SECTION_SCALE = NEW_MAP_SCALE / (RADAR_NUM_TILES / 2);
-
-        float xxx = MAP_OFFSET_X - NEW_MAP_SCALE;
-        float yyy = MAP_OFFSET_Y - NEW_MAP_SCALE;
-
-        // stream in the map's sections (12x12) on screen or within three sections of it, and drop the others (as
-        // Android's Menu_MapUpdate, with PC's screen edges)
-        for (uint8 i = 0; i < RADAR_NUM_TILES; i++)
-        {
-            for (uint8 j = 0; j < RADAR_NUM_TILES; j++)
-            {
-                if (xxx + i * SECTION_SCALE > MAP_WINDOW_LEFT - SECTION_SCALE * MAP_STREAM_MARGIN &&
-                    yyy + j * SECTION_SCALE > MAP_WINDOW_TOP - SECTION_SCALE * MAP_STREAM_MARGIN &&
-                    xxx + (i + 1) * SECTION_SCALE < MAP_WINDOW_RIGHT + SECTION_SCALE * MAP_STREAM_MARGIN &&
-                    yyy + (j + 1) * SECTION_SCALE < MAP_WINDOW_BOTTOM + SECTION_SCALE * MAP_STREAM_MARGIN)
-                    CRadar::RequestMapSection(i, j);
-                else
-                    CRadar::RemoveMapSection(i, j);
-            }
-        }
-
-        if (!bLoadAllModels)
-            CStreaming::LoadRequestedModels();
-        else
-        {
-            CStreaming::LoadAllRequestedModels(false);
-            m_bAllStreamingStuffLoaded = false;
-        }
-    }
-}
-
-uint8 CMenuManager::GetNumberOfMenuOptions()
-{
-    static int32 oldCurrentScreen = FRONTEND_NONE;
-    static uint8 num_options = 0;
-
-    // the PS2's (0x23e440): the gallery is one of the screens of two options, and its actions are its own
-    if (CurrentScreen == SCR_MAP || CurrentScreen == SCR_GALLERY || CurrentScreen == SCR_BRIEF)
-        return 2;
-
-    if (oldCurrentScreen != CurrentScreen)
-    {
-        num_options = 0;
-        for (uint8 c = 0; c < NUM_MENU_ENTRIES; c++)
-        {
-            if (aScreens[CurrentScreen].m_aEntries[c].m_nAction == MENUOPT_NONE)
-                break;
-            if (aScreens[CurrentScreen].m_aEntries[c].m_nAction != MENU_PS2_SUBTITLE &&
-                aScreens[CurrentScreen].m_aEntries[c].m_nAction != MENUOPT_PS2_SKIP)
-                num_options++;
-        }
-        oldCurrentScreen = CurrentScreen;
-    }
-    return num_options;
-}
-
-// The parentheses round SetScaleLang's first argument decide where cl puts its `add esp, 8` (after the load of
-// Rectangle.bottom without them)
-void CMenuManager::DrawWindow(const CRect &Rectangle, char *Header, uint8 FadedAmount, CRGBA colour, uint8 swirls,
-                              bool8 background)
-{
-    float pos;
-
-    if (background)
-        CSprite2d::DrawRect(Rectangle, colour);
-    if (Header && Header[0])
-    {
-        CFont::SetWrapx(Rectangle.right);
-        CFont::SetColor(CRGBA(225 - FadedAmount, 225 - FadedAmount, 225 - FadedAmount, 255));
-        CFont::SetDropColor(CRGBA(0, 0, 0, 255));
-        CFont::SetEdge(2);
-        CFont::SetOrientation(FO_LEFT);
-        CFont::SetFontStyle(FO_FONT_STYLE_BANK);
-        CFont::SetScaleLang((DEFAULT_SCREEN_WIDTH / DEFAULT_HUD_WIDTH),
-                            1.4f * (DEFAULT_SCREEN_HEIGHT / DEFAULT_HUD_HEIGHT));
-        if (Rectangle.bottom < Rectangle.top)
-            pos = Rectangle.bottom;
-        else
-            pos = Rectangle.top;
-        CFont::PrintString(Rectangle.left + 10.0f * (DEFAULT_SCREEN_WIDTH / DEFAULT_HUD_WIDTH),
-                           pos - 16.0f * (DEFAULT_SCREEN_HEIGHT / DEFAULT_HUD_HEIGHT), TheText.Get(Header));
-    }
-}
-
-// The PS2's (0x23E650): the font scale and the box's 22-pixel margin in its fixed screen size, no StretchX/StretchY
-void CMenuManager::DrawWindowedText(float x, float y, float width, char *Header, char *Body, uint8 align)
-{
-    CRect TextBox;
-
-    CFont::SetWrapx(x + width - SCALE_HUD_X(10.0f));
-    CFont::SetRightJustifyWrap(x - width + SCALE_HUD_X(10.0f));
-    CFont::SetCentreSize(width - 2.0f * SCALE_HUD_X(10.0f));
-    CFont::SetFontStyle(FO_FONT_STYLE_STANDARD);
-    CFont::SetOrientation(align);
-    CFont::SetScale(0.7f, 1.0f);
-    CFont::GetTextRect(&TextBox, x, y, TheText.Get(Body));
-    TextBox.left -= 4.0f;
-    TextBox.bottom += 22.0f;
-    CSprite2d::DrawRect(TextBox, CRGBA(0, 0, 0, 190));
-
-    CFont::SetColor(CRGBA(225, 225, 225, 255));
-    CFont::SetDropColor(CRGBA(0, 0, 0, 255));
-    CFont::SetEdge(2);
-    CFont::SetOrientation(FO_LEFT);
-    CFont::SetFontStyle(FO_FONT_STYLE_BANK);
-    CFont::SetScaleLang(1.1f * (DEFAULT_SCREEN_WIDTH / DEFAULT_HUD_WIDTH),
-                        1.4f * (DEFAULT_SCREEN_HEIGHT / DEFAULT_HUD_HEIGHT));
-    CFont::SetWrapx(TextBox.right);
-    if (Header && Header[0])
-        CFont::PrintString(TextBox.left + 20.0f * (DEFAULT_SCREEN_WIDTH / DEFAULT_HUD_WIDTH),
-                           TextBox.top - 16.0f * (DEFAULT_SCREEN_HEIGHT / DEFAULT_HUD_HEIGHT), TheText.Get(Header));
-
-    if (Body && Body[0])
-    {
-        CFont::SetWrapx(x + width - SCALE_HUD_X(10.0f));
-        CFont::SetRightJustifyWrap(x - width + SCALE_HUD_X(10.0f));
-        CFont::SetCentreSize(width - 2.0f * SCALE_HUD_X(10.0f));
-        CFont::SetFontStyle(FO_FONT_STYLE_STANDARD);
-        CFont::SetOrientation(align);
-        CFont::SetScale(0.7f, 1.0f);
-        CFont::SetColor(HudColour.GetRGBA(HUD_COLOUR_LIGHTBLUE));
-        CFont::SetDropShadowPosition(2);
-        CFont::SetDropColor(CRGBA(0, 0, 0, 255));
-        CFont::PrintString(x, 15.0f * (DEFAULT_SCREEN_HEIGHT / DEFAULT_HUD_HEIGHT) + y, TheText.Get(Body));
-    }
-}
-
-// The PS2's (0x23E960): nothing on screen 6 in the options menu; the frame begun and ended with DoRWStuffStartOfFrame
-// and DoRWStuffEndOfFrame (black when clearing) instead of the camera's update and the first DrawRect
-void CMenuManager::MessageScreen(const char *pMsg, bool bClearScreen, bool bLoadingScreen)
-{
-    // the PS2's tests its screen 6, the gallery (0x23e964), where PC's tests SCR_NEWGAME (6 on PC)
-    if (CurrentScreen == SCR_GALLERY && InOptionsMenu)
-        return;
-    if (!bLoadingScreen)
-    {
-        if (bClearScreen)
-        {
-            if (!DoRWStuffStartOfFrame(0, 0, 0, 0, 0, 0, 255))
-                return;
-        }
-        else if (!DoRWStuffStartOfFrame(0, 0, 0, 0, 0, 0, 0))
-            return;
-    }
-    CSprite2d::SetRecipNearClip();
-    CSprite2d::InitPerFrame();
-    CFont::InitPerFrame();
-    DefinedState2d();
-    CRect ScreenRect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT);
-    CRGBA ScreenColor(255, 255, 255, 255);
-    if (bClearScreen)
-        CSprite2d::DrawRect(CRect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT), CRGBA(0, 0, 0, 255));
-    SmallMessageScreen(pMsg, false, false);
-    RenderFontBuffer();
-    if (!bLoadingScreen)
-        DoRWStuffEndOfFrame();
-}
-
-// SCALE_HUD_X: libGTASA has the conversion, divide and multiply of each `10.0f` margin in
-// DrawWindowedText at one column, a macro's
-
-CMenuManager::~CMenuManager()
-{
-    UnloadTextures();
-}
-
-// The PS2's (0x23ead0): it renders the font buffer and clears the screen itself when m_bMenuActive is set, and draws the window before setting up the
-// font; the window's far corner in whole pixels
-void CMenuManager::SmallMessageScreen(const char *pMsg, bool bFlag2, bool bRenderFontBuffer)
-{
-    CFont::SetBackground(false, false);
-    CFont::SetProportional(true);
-    if (m_bMenuActive)
-    {
-        if (bRenderFontBuffer)
-        {
-            RenderFontBuffer();
-            CSprite2d::DrawRect(CRect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT), CRGBA(0, 0, 0, 255));
-        }
-    }
-    DrawWindow(CRect(95.0f, 125.0f, (float)(DEFAULT_SCREEN_WIDTH - 95), (float)(DEFAULT_SCREEN_HEIGHT - 165)), NULL, 0,
-               CRGBA(0, 0, 0, 255), SWIRLS_NONE, true);
-    CFont::SetFontStyle(FO_FONT_STYLE_STANDARD);
-    CFont::SetCentreSize(430.0f);
-    CFont::SetOrientation(FO_CENTRE);
-    CFont::SetColor(HudColour.GetRGBA(HUD_COLOUR_WHITE));
-    CFont::SetDropShadowPosition(0);
-    CFont::SetScale(0.56f, 1.0f);
-
-    Int16 num_lines = CFont::GetNumberLines(320.0f, 135.0f, TheText.Get(pMsg));
-    Int32 y_position;
-    if (num_lines > 1) {
-        float line_height = 9.0f; // the PS2 loads 9.0f after converting num_lines (0x23ec58)
-        y_position = 200.0f - num_lines * line_height;
-    } else
-        y_position = 190;
-
-    char *pMessageString = TheText.Get(pMsg);
-    if (!TheText.IsBasicTextLoaded())
-    {
-        if (_stricmp("NOCD", pMsg) || _stricmp("OPENCD", pMsg) || _stricmp("WRONGCD", pMsg) ||
-            _stricmp("CDERROR", pMsg))
-            AsciiToGxtChar(TheText.GetLoadedCDErrorText(), pMessageString);
-    }
-    CFont::PrintString(320.0f, y_position, pMessageString);
-}
-
 #pragma auto_inline on
 // The PS2's (0x23FDB0, invented name): the memory card's slot info (PopulateSlotInfo's result), read the first time
 // and again once it's older than the interval (200ms for 0)
@@ -4903,6 +4599,173 @@ void CMenuManager::ProcessMemoryCardStatus()
     PreviousCardScreen = CurrentScreen;
 }
 #pragma auto_inline reset
+
+// The PS2's (0x2400B0; reVC's name for VC's): the pad's picture with what each button does, on foot or in a car
+// (m_DisplayControllerOnFoot), the buttons with more than one use turning through them every two seconds
+void CMenuManager::PrintController()
+{
+    static uint8 ControllerPage;
+    uint8 i, j;
+
+    CFont::SetWrapx(630.0f);
+    CFont::SetRightJustifyWrap(10.0f);
+    FrontEndSprites[SPRITEI_FE_RADIO_MP3].Draw(192.0f, 150.0f, 256.0f, 256.0f, CRGBA(255, 255, 255, 255));
+    CFont::SetFontStyle(FO_FONT_STYLE_STANDARD);
+    CFont::SetScaleLang(0.4f, 0.7f);
+    CFont::SetColor(HudColour.GetRGBA(HUD_COLOUR_GREY));
+    CFont::SetDropShadowPosition(0);
+
+    char Text[19][4][8];
+    CVector2D TextPos[19] = {
+        CVector2D(182.0f, 193.0f), CVector2D(182.0f, 204.0f), CVector2D(182.0f, 288.0f), CVector2D(182.0f, 300.0f),
+        CVector2D(182.0f, 228.0f), CVector2D(182.0f, 244.0f), CVector2D(182.0f, 259.0f), CVector2D(182.0f, 274.0f),
+        CVector2D(182.0f, 319.0f), CVector2D(458.0f, 193.0f), CVector2D(458.0f, 204.0f), CVector2D(458.0f, 288.0f),
+        CVector2D(458.0f, 300.0f), CVector2D(458.0f, 228.0f), CVector2D(458.0f, 244.0f), CVector2D(458.0f, 259.0f),
+        CVector2D(458.0f, 274.0f), CVector2D(458.0f, 319.0f), CVector2D(320.0f, 187.0f),
+    };
+    for (i = 0; i < 19; i++)
+        for (j = 0; j < 4; j++)
+            Text[i][j][0] = '\0';
+
+    static UInt32 LastPageTime = CTimer::m_snTimeInMillisecondsPauseMode;
+    if (CTimer::m_snTimeInMillisecondsPauseMode - LastPageTime > 2000)
+    {
+        ControllerPage++;
+        if (m_DisplayControllerOnFoot)
+        {
+            if (ControllerPage >= 4)
+                ControllerPage = 0;
+        }
+        else
+        {
+            if (ControllerPage >= 3)
+                ControllerPage = 0;
+        }
+        LastPageTime = CTimer::m_snTimeInMillisecondsPauseMode;
+    }
+
+    if (m_DisplayControllerOnFoot)
+    {
+        strcpy(Text[0][0], "FEC_CWL");
+        strcpy(Text[0][1], "FEC_ZSO");
+        strcpy(Text[0][2], "FEC_CWL");
+        strcpy(Text[0][3], "FEC_ZSO");
+        strcpy(Text[1][0], "FEC_LOF");
+        strcpy(Text[1][1], "FEC_VST");
+        strcpy(Text[1][2], "FEC_FWT");
+        strcpy(Text[1][3], "FEC_ANP");
+        strcpy(Text[2][0], "FEC_MOV");
+        strcpy(Text[2][1], "FEC_STR");
+        strcpy(Text[2][2], "FEC_MOV");
+        strcpy(Text[2][3], "FEC_STR");
+        strcpy(Text[3][0], "FEC_CR3");
+        strcpy(Text[3][1], "FEC_DK3");
+        strcpy(Text[3][2], "FEC_CR3");
+        strcpy(Text[3][3], "FEC_DK3");
+        strcpy(Text[4][0], "FEC_TKP");
+        strcpy(Text[5][0], "FEC_GAM");
+        strcpy(Text[6][0], "FEC_TKN");
+        strcpy(Text[7][0], "FEC_GPM");
+        strcpy(Text[8][0], "FEC_CAM");
+        strcpy(Text[9][0], "FEC_CWR");
+        strcpy(Text[9][1], "FEC_ZSI");
+        strcpy(Text[9][2], "FEC_CWR");
+        strcpy(Text[9][3], "FEC_ZSI");
+        strcpy(Text[10][0], "FEC_TAR");
+        strcpy(Text[11][0], "FEC_MCA");
+        strcpy(Text[11][1], "FEC_MSC");
+        strcpy(Text[11][2], "FEC_MCA");
+        strcpy(Text[11][3], "FEC_MSC");
+        strcpy(Text[12][0], "FEC_LB4");
+        strcpy(Text[13][0], "FEC_JUM");
+        strcpy(Text[13][1], "FEC_CLB");
+        strcpy(Text[13][2], "FEC_JUM");
+        strcpy(Text[13][3], "FEC_CLB");
+        strcpy(Text[14][0], "FEC_ENV");
+        strcpy(Text[14][1], "FEC_PKU");
+        strcpy(Text[14][2], "FEC_USE");
+        strcpy(Text[14][3], "FEC_PKU");
+        strcpy(Text[15][0], "FEC_ATT");
+        strcpy(Text[15][1], "FEC_FWE");
+        strcpy(Text[15][2], "FEC_DUW");
+        strcpy(Text[15][3], "FEC_FWE");
+        strcpy(Text[16][0], "FEC_RUN");
+        strcpy(Text[16][1], "FEC_RN2");
+        strcpy(Text[16][2], "FEC_SWF");
+        strcpy(Text[16][3], "FEC_RN2");
+        strcpy(Text[17][0], "FEC_PAU");
+    }
+    else
+    {
+        CSprite2d::DrawRect(CRect(268.0f, 201.0f, 372.0f, 202.0f), CRGBA(225, 225, 225, 255));
+        strcpy(Text[0][0], "FEC_LL");
+        strcpy(Text[0][1], "FEC_RL");
+        strcpy(Text[1][0], "FEC_CAW");
+        strcpy(Text[2][0], "FEC_VES");
+        strcpy(Text[3][0], "FEC_HO3");
+        strcpy(Text[3][1], "FEC_HOV");
+        strcpy(Text[4][0], "FEC_TSK");
+        strcpy(Text[5][0], "FEC_RSC");
+        strcpy(Text[6][0], "FEC_NA");
+        strcpy(Text[7][0], "FEC_RSP");
+        strcpy(Text[8][0], "FEC_CAM");
+        strcpy(Text[9][0], "FEC_LR");
+        strcpy(Text[9][1], "FEC_RR");
+        strcpy(Text[10][0], "FEC_HAB");
+        strcpy(Text[11][0], "FEC_TUC");
+        strcpy(Text[11][1], "FEC_MCA");
+        strcpy(Text[12][0], "FEC_SM3");
+        strcpy(Text[12][1], "FEC_GER");
+        strcpy(Text[13][0], "FEC_BRA");
+        strcpy(Text[13][1], "FEC_REV");
+        strcpy(Text[13][2], "FEC_HCD");
+        strcpy(Text[14][0], "FEC_EXV");
+        strcpy(Text[15][0], "FEC_CAW");
+        strcpy(Text[15][1], "FEC_ALW");
+        strcpy(Text[16][0], "FEC_ACC");
+        strcpy(Text[16][1], "FEC_HCA");
+        strcpy(Text[16][2], "FEC_THR");
+        strcpy(Text[17][0], "FEC_PAU");
+        strcpy(Text[18][0], "FEC_LBA");
+    }
+
+    // the left-hand buttons, then the right-hand ones; a button with nothing on this page shows its first
+    CFont::SetOrientation(FO_RIGHT);
+    for (i = 0; i <= 8; i++)
+    {
+        uint8 page = ControllerPage;
+        if (!Text[i][page][0])
+            page = 0;
+        float x, y;
+        y = TextPos[i].y;
+        x = TextPos[i].x;
+        CFont::PrintString(x, y, TheText.Get(Text[i][page]));
+    }
+    CFont::SetOrientation(FO_LEFT);
+    for (i = 9; i <= 17; i++)
+    {
+        uint8 page = ControllerPage;
+        if (!Text[i][page][0])
+            page = 0;
+        float x, y;
+        y = TextPos[i].y;
+        x = TextPos[i].x;
+        CFont::PrintString(x, y, TheText.Get(Text[i][page]));
+    }
+    CFont::SetOrientation(FO_CENTRE);
+    if (!m_DisplayControllerOnFoot)
+    {
+        uint8 page = ControllerPage;
+        if (!Text[18][page][0])
+            page = 0;
+        float x, y;
+        y = TextPos[18].y;
+        x = TextPos[18].x;
+        CFont::PrintString(x, y, TheText.Get(Text[18][page]));
+    }
+    CFont::SetWrapx(630.0f);
+    CFont::SetRightJustifyWrap(10.0f);
+}
 
 // The PS2's (0x2408B0, invented name): the load's result (FES_LOC loaded, FES_LOE not), for a hundred frames
 void CMenuManager::DisplayLoadResultMessage(bool8 bLoaded)
@@ -5431,4 +5294,141 @@ uint32 CMenuManager::FindFreeGalleryPhotoSlot()
         McCloseFile(file);
     }
     return numSlots + 1;
+}
+
+// The PS2 pause menu draws its eight section headings in two centred rows.
+void CMenuManager::RenderHeadingOptionsMenu(bool8)
+{
+    if (!(CurrentScreen == SCR_MAP || CurrentScreen == SCR_GALLERY || CurrentScreen == 38) || !InOptionsMenu)
+    {
+        if (!m_bEnteredViaGallery)
+        {
+
+            if (!m_bStartUpFrontEndRequested)
+            {
+                CFont::SetFontStyle(FO_FONT_STYLE_HEADING);
+                CFont::SetEdge(2);
+                CFont::SetDropColor(CRGBA(0, 0, 0, 255));
+                CFont::SetScaleLang(0.5f, 0.9f);
+                CFont::SetOrientation(FO_LEFT);
+
+                const float spacing = 20.0f;
+                float firstRowWidth = spacing * 3.0f +
+                    (CFont::GetStringWidth(TheText.Get("FEH_STA"), false, false) +
+                     (CFont::GetStringWidth(TheText.Get("FEH_MAP"), false, false) +
+                      (CFont::GetStringWidth(TheText.Get("FEH_LOA"), false, false) +
+                       CFont::GetStringWidth(TheText.Get("FEH_BRI"), false, false))));
+                float secondRowWidth = spacing * 3.0f +
+                    (CFont::GetStringWidth(TheText.Get("FEH_DIS"), false, false) +
+                     (CFont::GetStringWidth(TheText.Get("FEH_GAL"), false, false) +
+                      (CFont::GetStringWidth(TheText.Get("FEH_CON"), false, false) +
+                       CFont::GetStringWidth(TheText.Get("FEH_AUD"), false, false))));
+
+                float loadX = (DEFAULT_SCREEN_WIDTH - firstRowWidth) / 2.0f;
+                float controllerX = (DEFAULT_SCREEN_WIDTH - secondRowWidth) / 2.0f;
+                float briefX = spacing + (loadX + CFont::GetStringWidth(TheText.Get("FEH_LOA"), false, false));
+                float mapX = spacing + (briefX + CFont::GetStringWidth(TheText.Get("FEH_BRI"), false, false));
+                float statsX = spacing + (mapX + CFont::GetStringWidth(TheText.Get("FEH_MAP"), false, false));
+                float audioX = spacing + (controllerX + CFont::GetStringWidth(TheText.Get("FEH_CON"), false, false));
+                float galleryX = spacing + (audioX + CFont::GetStringWidth(TheText.Get("FEH_AUD"), false, false));
+                float displayX = spacing + (galleryX + CFont::GetStringWidth(TheText.Get("FEH_GAL"), false, false));
+                CFont::GetStringWidth(TheText.Get("FEH_DIS"), false, false);
+
+                // These lookups are present in retail even though their returned title is unused.
+                switch (m_StartScreenTab)
+                {
+                case 2:
+                    TheText.Get("FEH_BRI");
+                    break;
+                case 3:
+                    TheText.Get("FEH_MAP");
+                    break;
+                case 4:
+                    TheText.Get("FEH_STA");
+                    break;
+                case 5:
+                    TheText.Get("FEH_CON");
+                    break;
+                case 6:
+                    TheText.Get("FEH_AUD");
+                    break;
+                case 7:
+                    TheText.Get("FEH_GAL");
+                    break;
+                case 8:
+                    TheText.Get("FEH_DIS");
+                    break;
+                default:
+                    TheText.Get("FEH_LOA");
+                    break;
+                }
+
+                CFont::SetEdge(2);
+                CFont::SetDropColor(CRGBA(0, 0, 0, 255));
+
+                int firstRowY = DEFAULT_SCREEN_HEIGHT - 65;
+                int secondRowY = firstRowY + 20;
+
+                if (m_StartScreenTab == 1)
+                    CFont::SetColor(CRGBA(225, 225, 225, 255));
+                else
+                    CFont::SetColor(CRGBA(144, 98, 16, 255));
+                CFont::PrintString(loadX, static_cast<float>(firstRowY), TheText.Get("FEH_LOA"));
+
+                if (m_StartScreenTab == 2)
+                    CFont::SetColor(CRGBA(225, 225, 225, 255));
+                else
+                    CFont::SetColor(CRGBA(144, 98, 16, 255));
+                CFont::PrintString(briefX, static_cast<float>(firstRowY), TheText.Get("FEH_BRI"));
+
+                if (m_StartScreenTab == 3)
+                    CFont::SetColor(CRGBA(225, 225, 225, 255));
+                else
+                    CFont::SetColor(CRGBA(144, 98, 16, 255));
+                CFont::PrintString(mapX, static_cast<float>(firstRowY), TheText.Get("FEH_MAP"));
+
+                if (m_StartScreenTab == 4)
+                    CFont::SetColor(CRGBA(225, 225, 225, 255));
+                else
+                    CFont::SetColor(CRGBA(144, 98, 16, 255));
+                CFont::PrintString(statsX, static_cast<float>(firstRowY), TheText.Get("FEH_STA"));
+
+                if (m_StartScreenTab == 5)
+                    CFont::SetColor(CRGBA(225, 225, 225, 255));
+                else
+                    CFont::SetColor(CRGBA(144, 98, 16, 255));
+                CFont::PrintString(controllerX, static_cast<float>(secondRowY), TheText.Get("FEH_CON"));
+
+                if (m_StartScreenTab == 6)
+                    CFont::SetColor(CRGBA(225, 225, 225, 255));
+                else
+                    CFont::SetColor(CRGBA(144, 98, 16, 255));
+                CFont::PrintString(audioX, static_cast<float>(secondRowY), TheText.Get("FEH_AUD"));
+
+                if (m_StartScreenTab == 7)
+                    CFont::SetColor(CRGBA(225, 225, 225, 255));
+                else
+                    CFont::SetColor(CRGBA(144, 98, 16, 255));
+                CFont::PrintString(galleryX, static_cast<float>(secondRowY), TheText.Get("FEH_GAL"));
+
+                if (m_StartScreenTab == 8)
+                    CFont::SetColor(CRGBA(225, 225, 225, 255));
+                else
+                    CFont::SetColor(CRGBA(144, 98, 16, 255));
+                CFont::PrintString(displayX, static_cast<float>(secondRowY), TheText.Get("FEH_DIS"));
+
+                CFont::SetEdge(0);
+            }
+
+            if (m_bAdjustingScreenPosition)
+            {
+                CSprite2d::DrawRect(CRect(DEFAULT_SCREEN_WIDTH - 4.0f, 0.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT),
+                                   CRGBA(225, 225, 225, 255));
+                CSprite2d::DrawRect(CRect(0.0f, 0.0f, 4.0f, DEFAULT_SCREEN_HEIGHT), CRGBA(225, 225, 225, 255));
+                CSprite2d::DrawRect(CRect(0.0f, DEFAULT_SCREEN_HEIGHT - 4.0f, DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT),
+                                   CRGBA(225, 225, 225, 255));
+                CSprite2d::DrawRect(CRect(0.0f, 0.0f, DEFAULT_SCREEN_WIDTH, 4.0f), CRGBA(225, 225, 225, 255));
+            }
+        }
+    }
 }

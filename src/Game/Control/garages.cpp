@@ -2770,6 +2770,30 @@ void CGarage::PlayerArrestedOrDied()
     }
 }
 
+bool CGarage::IsPointInsideGarage(CVector Point)
+{
+    float DotProd;
+
+    if (Point.z < BaseZ)
+        return false;
+    if (Point.z > CeilingZ)
+        return false;
+
+    DotProd = (Point.x - BaseX) * Delta1X + (Point.y - BaseY) * Delta1Y;
+    if (DotProd < 0.0f)
+        return false;
+    if (DotProd > Delta1Length)
+        return false;
+
+    DotProd = (Point.x - BaseX) * Delta2X + (Point.y - BaseY) * Delta2Y;
+    if (DotProd < 0.0f)
+        return false;
+    if (DotProd > Delta2Length)
+        return false;
+
+    return true;
+}
+
 void CGarage::CenterCarInGarage(CVehicle *pVehicle)
 {
     CVector CenterPoint, Diff;
@@ -2854,30 +2878,6 @@ void CGarage::FindDoorsWithGarage(CObject **ppDoor1, CObject **ppDoor2)
             }
         }
     }
-}
-
-bool CGarage::IsPointInsideGarage(CVector Point)
-{
-    float DotProd;
-
-    if (Point.z < BaseZ)
-        return false;
-    if (Point.z > CeilingZ)
-        return false;
-
-    DotProd = (Point.x - BaseX) * Delta1X + (Point.y - BaseY) * Delta1Y;
-    if (DotProd < 0.0f)
-        return false;
-    if (DotProd > Delta1Length)
-        return false;
-
-    DotProd = (Point.x - BaseX) * Delta2X + (Point.y - BaseY) * Delta2Y;
-    if (DotProd < 0.0f)
-        return false;
-    if (DotProd > Delta2Length)
-        return false;
-
-    return true;
 }
 
 bool CGarage::IsPointInsideGarage(CVector Point, float Margin)
