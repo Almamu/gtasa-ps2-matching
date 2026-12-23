@@ -613,13 +613,13 @@ class CTaskSimpleCarDriveTimed : public CTaskSimpleCarDrive
     int m_iTime;
     CTaskTimer m_timer;
 public:
-    // inline: CTaskComplexSeekEntity::CreateSubTask (script9.cpp) inlines it, and others call a copy (5ff940)
+    // inline: every caller inlines it (the PS2 has no copy of it)
     CTaskSimpleCarDriveTimed(CVehicle *pTargetVehicle, const int iTime)
         : CTaskSimpleCarDrive(pTargetVehicle, NULL, false),
           m_iTime(iTime)
     {
     }
-    // every virtual is inline, as in Android's: script10.cpp's copies (46f570 to 46f690) are the original's
+    // every virtual is inline, as in Android's: the PS2 keeps train.cpp's copies (0x2BC3F0-0x2BC590)
     virtual ~CTaskSimpleCarDriveTimed() {}
     virtual CTask *Clone() const { return new CTaskSimpleCarDriveTimed(m_pTargetVehicle, m_iTime); }
     virtual int GetTaskType() const { return CTaskTypes::TASK_SIMPLE_CAR_DRIVE_TIMED; }
