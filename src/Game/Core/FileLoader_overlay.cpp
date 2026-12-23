@@ -106,8 +106,7 @@ static int32 gNumLoadedBuildings;
 extern CModelInfoAccelerator gModelInfoAccelerator;
 
 
-extern RwRaster *GetRasterTex0(RwRaster *raster, uint32 *high, uint32 *low);
-extern RwRaster *SetRasterTex0(RwRaster *raster, uint32 high, uint32 low);
+#include <sky2.h>
 
 
 extern RwTexture *gDirtTexture;  // 0x66C4D8, name inferred
@@ -2720,11 +2719,11 @@ void CVehicleModelInfo::SetupCommonData()
     ms_pLightsOnTexture = RwTexDictionaryFindNamedTexture(vehicleTxd, "vehiclelightson128");
 
     uint32 tex0High, tex0Low;
-    GetRasterTex0(RwTextureGetRaster(ms_pLightsOnTexture), &tex0High, &tex0Low);
+    skyTexGetTex0(RwTextureGetRaster(ms_pLightsOnTexture), &tex0High, &tex0Low);
     // Set the low bits of the GS texture base pointer for the lights-on raster.
     tex0Low &= ~0x18;
     tex0Low |= 8;
-    SetRasterTex0(RwTextureGetRaster(ms_pLightsOnTexture), tex0High, tex0Low);
+    skyTexSetTex0(RwTextureGetRaster(ms_pLightsOnTexture), tex0High, tex0Low);
     CMemoryMgr::PopMemId();
 
     CVehicleStructure::m_pInfoPool = new CPool<CVehicleStructure, CVehicleStructure>(NUM_VEHICLE_STRUCTURES, "VehicleStruct");

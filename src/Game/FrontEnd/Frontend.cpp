@@ -78,7 +78,7 @@ void EmptyFrontendFunction2() // real name unknown: an empty function nothing ca
 #include "../jpeg/jpeg.h"
 
 // 0x35B020 (invented name): the raster JPEG.PM unpacks the gallery's picture into and grabs the screen from
-RwRaster *GetGalleryRaster();
+#include <sky2.h>
 
 // The numbers left bare in this file (PC #4452) are the menus' layout: places and sizes on the DEFAULT_HUD_WIDTH x
 // DEFAULT_HUD_HEIGHT screen that StretchX/StretchY scale, font scales, CRGBA components and full alpha, and fade steps,

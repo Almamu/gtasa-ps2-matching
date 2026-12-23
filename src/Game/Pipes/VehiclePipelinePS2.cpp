@@ -82,7 +82,7 @@ extern "C" void skyTexCachePrefetchRaster(RwRaster *raster);
 extern "C" RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
 extern "C" void _rpMeshPS2AllMatColourUpload(const RwRGBA *colour, RwReal scale);
 extern "C" void _rpMeshPS2AllSurfacePropertiesUpload(const RwSurfaceProperties *surfProps, RwReal extra);
-extern RwRaster *GetRasterTex0(RwRaster *raster, uint32 *high, uint32 *low);
+#include <sky2.h>
 void SetVehiclePipelineTextureState(RwTexture *texture);
 extern RwFrame *GetEnvMapMatrix(const RxPS2AllPipeData *pipeData, RwFrame *envMapFrame,
                                 const RwMatrix *inverseEnvMapMatrix, RwMatrix *matrix);
@@ -190,7 +190,7 @@ colourDone:
     {
         skyTexCachePrefetchRaster(pTexture->raster);
         skyTexCacheAccessRaster(pTexture->raster, FALSE);
-        GetRasterTex0(pTexture->raster, &tex0High, &tex0Low);
+        skyTexGetTex0(pTexture->raster, &tex0High, &tex0Low);
         tex0 = ((RwUInt64)tex0High << 32) | tex0Low;
         tex2 = tex0;
         RwTexture *pDirtTexture = gDirtTexture;

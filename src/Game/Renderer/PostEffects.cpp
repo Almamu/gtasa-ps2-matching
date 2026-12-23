@@ -535,7 +535,7 @@ extern "C" RwInt32 GetRasterGsBufferInfo(RwRaster *pRaster, RwInt32 *pBufferWidt
 extern "C" void SyncDCache(void *start, void *end);
 extern "C" RwInt64 skyZbuf_1; // GS ZBUF_1 shadow.
 extern long skyXyoffset_1;         // GS XYOFFSET_1 shadow.
-RwRaster *GetGalleryRaster();
+#include <sky2.h>
 
 static inline RwUInt128 PackGalleryRegister(RwUInt64 address, RwUInt64 value)
 {
@@ -599,8 +599,6 @@ void CPostEffects::DoScreenModeDependentInitializations()
     ImmediateModeFilterStuffInitialize();
     HeatHazeFXInit();
 }
-
-RwRaster *GetGalleryRaster();
 
 // The immediate-mode filter uses a full-screen triangle and a separate quad.
 void CPostEffects::ImmediateModeFilterStuffInitialize()
@@ -2157,9 +2155,6 @@ void CPostEffects::SetFilterMainColour(RwRaster *pRaster, RwRGBA colour)
 
 #undef APPEND_POST_EFFECT_REGISTER
 
-extern RwRaster *GetGalleryRaster();
-extern void SetRasterCacheLock(RwRaster *pRaster, int lock);
-extern RwInt32 GetRasterTex0BasePointer(RwRaster *pRaster);
 
 #define APPEND_POST_EFFECT_REGISTER(packet, address, value) \
     do \
@@ -2303,7 +2298,7 @@ void CPostEffects::Grain(int32 strengthMask, bool update)
         RwRasterUnlock(m_pGrainRaster);
     }
 
-    SetRasterCacheLock(m_pGrainRaster, TRUE);
+    skyTexCacheRasterLock(m_pGrainRaster, TRUE);
     const RwInt32 grainBasePointer = GetRasterTex0BasePointer(m_pGrainRaster);
     const RwInt32 registerCount = 14;
     if (_rwDMAOpenVIFPkt(0x80000000u, registerCount + 1))
@@ -2330,7 +2325,7 @@ void CPostEffects::Grain(int32 strengthMask, bool update)
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_UV, SCE_GS_SET_UV((width >> 1) * 16 + 8, DEFAULT_SCREEN_HEIGHT * 16 + 8));
         APPEND_POST_EFFECT_REGISTER(packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ(width * 16, DEFAULT_SCREEN_HEIGHT * 16, 0));
         _rwDMAPktPtr = packet;
-        SetRasterCacheLock(m_pGrainRaster, FALSE);
+        skyTexCacheRasterLock(m_pGrainRaster, FALSE);
     }
 }
 

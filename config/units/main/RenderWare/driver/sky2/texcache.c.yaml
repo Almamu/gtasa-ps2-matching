@@ -1,5 +1,56 @@
 src: src/RenderWare/driver/sky2/texcache.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables
+flags: -O2 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables -fno-common
+matched:
+- ClearTextureCacheLocks
+- GetRasterCacheUploadCallBack
+- GetRasterMipTbp
+- GetRasterTex0BasePointer
+- GetRasterTex1
+- GetTextureCacheBase
+- GetTextureCacheSize
+- RpSkyTexCacheGetReleaseCallBack
+- RpSkyTexCacheGetStartAddress
+- RpSkyTexCacheReleaseRaster
+- RpSkyTexCacheSetReleaseCallBack
+- SetRasterCachePresent
+- SetRasterCacheUploadCallBack
+- SetRasterMipTbp
+- SetRasterTex0BasePointer
+- SetTextureCacheBase
+- SetTextureCacheDisabled
+- _SkyBuildPktForUpLoadAlignedContiguousRectangle
+- _skyTexCacheNullUploadRaster
+- _skyTexCacheUploadRaster
+- gPaletteUploadHeights
+- gPaletteUploadWidths
+- gTextureCache
+- gTextureCacheNumEntries
+- gTextureCacheUnused1
+- gTextureCacheUnused2
+- gTextureCacheUploadFlags
+- gTextureUploadQWs
+- palHeights
+- palWidths
+- skyBuildUploadChain
+- skyPrepareUploadRaster
+- skySendUploadChain
+- skyTexCacheAccessRaster
+- skyTexCacheCloseCache
+- skyTexCacheEndFrame
+- skyTexCacheFlush
+- skyTexCacheOpenCache
+- skyTexCachePrefetchRaster
+- skyTexCacheRasterLock
+- skyTexCacheRestoreRaster
+- skyTexCacheReuploadPalette
+- skyTexGetMiptbp1
+- skyTexGetTex0
+- skyTexSetMiptbp1
+- skyTexSetTex0
+- skyUploadImageRows
+- skyUploadPixelData
+- skyUploadRaster
 constants:
   rcsid: 0x0064F440
+  skyUploadRaster+0x3e0: 0x0064F510

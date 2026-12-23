@@ -273,8 +273,7 @@ void InitialisePlatform()
 }
 
 // The startup movie player changes the graphics mode while its PS2 overlay is loaded.
-RwBool SuspendGameGraphics();
-RwBool ResumeGameGraphics();
+#include <sky2.h>
 // MPEG.PM's (src/Game/mpeg/movie_player_overlay.cpp)
 extern "C" void initializeMoviePlayer();
 extern "C" void shutdownMoviePlayer();
@@ -285,7 +284,7 @@ RwRGBA gFrameClearColour;
 void PlayStartupMovies()
 {
     if (gMemoryCardCheckedAtStartup)
-        SuspendGameGraphics();
+        RpSkySuspend();
 
     LoadCodeOverlay("mpeg.pm", _overlay_load);
     initializeMoviePlayer();
@@ -306,7 +305,7 @@ void PlayStartupMovies()
     ForgetCodeOverlay();
 
     if (gMemoryCardCheckedAtStartup)
-        ResumeGameGraphics();
+        RpSkyResume();
 }
 
 // 0x245A50 (real name unknown): loads the memory card's code overlay and initialises the card

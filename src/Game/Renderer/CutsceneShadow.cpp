@@ -1,7 +1,7 @@
 #include "CutsceneShadow.h"
 #include "../RwStuff/handy.h"
 
-extern void SetRasterCacheLock(RwRaster *pRaster, int lock);
+#include <sky2.h>
 extern RwBool Im2DRenderQuad(float x1, float y1, float x2, float y2, float screenZ, float recipCamZ, float uvOffset);
 static RwBool Im2DRenderGradientQuad(int topAlpha, int bottomAlpha, float x1, float y1, float x2, float y2,
                                    float screenZ, float recipCamZ, float uvOffset);
@@ -34,7 +34,7 @@ RwCamera *CutsceneShadowCamera::Create(RwInt32 res)
                 Destroy();
                 return NULL;
             }
-            SetRasterCacheLock(raster, 1);
+            skyTexCacheRasterLock(raster, 1);
             RwCameraSetRaster(pCamera, raster);
 
             pTexture = RwTextureCreate(raster);
@@ -77,7 +77,7 @@ void CutsceneShadowCamera::Destroy()
         if (raster)
         {
             RwCameraSetRaster(pCamera, NULL);
-            SetRasterCacheLock(raster, 0);
+            skyTexCacheRasterLock(raster, 0);
             RwRasterDestroy(raster);
         }
 

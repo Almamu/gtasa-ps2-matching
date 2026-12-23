@@ -28,7 +28,7 @@ RwUInt32 rwDMAUnusedData0 = 1;
 RwUInt32 rwDMAUnusedData1 = 0;
 RwUInt32 rwDMAUnusedData2 = 0;
 RwUInt32 rwDMAUnusedData3 = 0;
-/* The double buffer a flip shows, with the display registers and DMA chains for each frame and field (skygraphics.cpp's
+/* The double buffer a flip shows, with the display registers and DMA chains for each frame and field (basky.c's
  * skyDBuffDc; member names its) */
 typedef struct SkyDisplayRegisters
 {

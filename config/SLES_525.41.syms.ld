@@ -6,8 +6,3 @@ _overlay_load = small_BSS_END;
 
 /* crt0 clears .sbss up to here; the slot is as big as the largest overlay, INIT.PM (0x40 + text, data, bss) */
 _end = _overlay_load + 0x17880;
-
-/* Metrowerks callers use the expanded spelling of the GCC TEX0 getter. */
-GetRasterTex0__FP8RwRasterPUiPUi = GetRasterTex0__FP8RwRasterPUiT1;
-
-

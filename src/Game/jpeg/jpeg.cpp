@@ -61,7 +61,7 @@ struct sceGsStoreImage
 };
 extern "C" int sceGsSetDefStoreImage(sceGsStoreImage *, short, short, short, short, short, short, short);
 extern "C" int sceGsExecStoreImage(sceGsStoreImage *, RwUInt128 *);
-RwRaster *GetGalleryRaster();
+#include <sky2.h>
 static sceGsStoreImage gJpegStoreImage;  // 0x008A3980, invented name
 static sceGsLoadImage gJpegLoadImage;  // 0x008A3A00, invented name
 

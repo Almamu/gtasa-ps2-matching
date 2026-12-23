@@ -98,7 +98,6 @@ Flush__70CPool_LT_29CustomSpecMapPipeMaterialData_CM_29CustomSpecMapPipeMaterial
 ReduceHornCounter__5CBikeFv = 0x00324B50;
 dmgDrawCarCollidingParticles__5CBikeFRC7CVectorf11eWeaponType = 0x0032DAE0;
 DebugCode__5CBikeFv = 0x0032FE10;
-GetRasterTex0__FP8RwRasterPUiPUi = 0x003697E0;
 psInstallFileSystem__Fv = 0x0039B3D0;
 CreateNextSubTask__23CTaskComplexAvoidEntityFP4CPed = 0x0039B850;
 InitNewSettingsAfterLoad__19CGenericGameStorageFv = 0x003C6E00;

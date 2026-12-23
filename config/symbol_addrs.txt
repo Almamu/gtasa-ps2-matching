@@ -1943,10 +1943,10 @@ _rwDMAYieldCallbackSet = 0x0034F9E0; // type:func
 _rwDMAMinVsyncCntSet = 0x0034F9E8; // type:func
 
 // Sky texture cache configuration accessors (invented names).
-GetTextureCacheBase__Fv = 0x00369750; // type:func
-GetTextureCacheSize__Fv = 0x00369760; // type:func
-SetRasterCacheUploadCallBack__FPFP8RwRasteri_v = 0x00369770; // type:func
-GetRasterCacheUploadCallBack__Fv = 0x00369780; // type:func
+GetTextureCacheBase = 0x00369750; // type:func
+GetTextureCacheSize = 0x00369760; // type:func
+SetRasterCacheUploadCallBack = 0x00369770; // type:func
+GetRasterCacheUploadCallBack = 0x00369780; // type:func
 RpSkyTexCacheGetReleaseCallBack = 0x003697A0; // type:func
 RpSkyTexCacheGetStartAddress = 0x003699E0; // type:func
 _skyTexCacheNullUploadRaster = 0x00369C80; // type:func

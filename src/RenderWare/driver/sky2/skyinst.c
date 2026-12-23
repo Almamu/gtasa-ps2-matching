@@ -73,7 +73,7 @@ RwUInt128 skyScreenOffsetQW = 0;
 // The transform flag byte (the SDK's skyTransType, 0x00366A20).
 RwUInt8 skyTransType = 0;
 const void *skyUploadedCode = NULL; /* the VU1 code last sent */
-/* the material pipelines' and render states' VU1 settings (ps2allmaterial.c, skyrenderstate.cpp; RenderWare's names) */
+/* the material pipelines' and render states' VU1 settings (ps2allmaterial.c, basky.c; RenderWare's names) */
 RwUInt32 skyUserSwitch1 = 0;
 RwUInt32 skyUserSwitch2 = 0;
 RwBool skyTSClipperMode = FALSE;

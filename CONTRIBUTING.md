@@ -993,7 +993,7 @@ preferences, then the dispositions):
   statement doesn't (basky.c's SkyBuildDisplayChains, 0x00358358).
 - **Preferences**: a set gets its destination a preference for the hard register of its source, or of its source's
   *first operand* (`x = a | b` prefers a's register, `x = b | a` b's); the preferences of a pseudo that dies in an insn
-  setting another are merged into that one. The first preferred register that's free wins. In texturecache.cpp's
+  setting another are merged into that one. The first preferred register that's free wins. In texcache.c's
   skyTexCacheRestoreRaster the shared quadword `ltmp` takes `$v1` because the MIPTBP value it's built from is first set by an `or`
   whose first operand is in `$v1`. Only the source itself or its first operand counts (set_preference looks at
   `XEXP (src, 0)` when the source's format starts with an expression): a constant, an `asm`'s operands or a load from
@@ -1149,7 +1149,7 @@ the 8-bit arm's palette, that loop's hoisted skyCurRas, the 4-bit arm's palette,
   highest field first (basky.c's SkyBuildDisplayChains: ZBUF, CLAMP, TEX0, ST and XYZ2 that way, 0x00358570). fold also
   pushes a `?:`'s surrounding `+`, `<<` and `|` into its arms, wrapping operands that aren't variables in
   SAVE_EXPRs, and those make the COND go into a temporary; with the operands in variables it goes straight into the
-  target (skygraphics.cpp's _rwSkyRasterBuildCameraMipmaps, 0x0035AA38).
+  target (basky.c's _rwSkyRasterBuildCameraMipmaps, 0x0035AA38).
 - A function is inlined only below 8 × (8 + its argument count) insns as expanded (`-finline-limit` doesn't move it).
 - Line notes are per source line: two statements written on one line share one note.
 - Two arms ending in the same statements are cross-jumped by jump2 after sched2, so the shared code was scheduled in

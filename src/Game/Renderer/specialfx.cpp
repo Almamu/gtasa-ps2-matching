@@ -2609,7 +2609,7 @@ void CMirrors::BeforeMainRender()
 }
 
 // Invented name. The PS2 pins the colour raster in the texture cache (0x002FA558).
-extern RwBool SetRasterCacheLock(RwRaster *raster, RwBool locked);
+#include <sky2.h>
 
 void CMirrors::CreateBuffer()
 {
@@ -2619,7 +2619,7 @@ void CMirrors::CreateBuffer()
     {
         pBuffer = RwRasterCreate(mirrorWidth, mirrorHeight, RwRasterGetDepth(RwCameraGetRaster(Scene.camera)),
                                  rwRASTERTYPECAMERATEXTURE | rwRASTERDONTALLOCATE);
-        SetRasterCacheLock(pBuffer, TRUE);
+        skyTexCacheRasterLock(pBuffer, TRUE);
         pZBuffer = RwRasterCreate(mirrorWidth, mirrorHeight, RwRasterGetDepth(RwCameraGetZRaster(Scene.camera)),
                                   rwRASTERTYPEZBUFFER | rwRASTERDONTALLOCATE);
     }

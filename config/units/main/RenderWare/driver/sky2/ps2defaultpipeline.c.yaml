@@ -1,16 +1,27 @@
 src: src/RenderWare/driver/sky2/ps2defaultpipeline.c
 compiler: ee-gcc2.95.3-136
-flags: -O3
+flags: -O2 -fno-common
 matched:
 - SkyGetPlatformAtomicPipeline
 - SkyGetPlatformMaterialPipeline
 - SkyGetPlatformSectorPipeline
+- SkyMeshCachePluginConstruct
+- SkyMeshCachePluginDestruct
 - _rpCreatePlatformAtomicPipelines
 - _rpCreatePlatformMaterialPipelines
 - _rpCreatePlatformWorldSectorPipelines
 - _rpDestroyPlatformAtomicPipelines
 - _rpDestroyPlatformMaterialPipelines
 - _rpDestroyPlatformWorldSectorPipelines
+- _rxWorldDevicePluginAttach
+- meshCacheAtomicOffset
+- meshCacheGeometryOffset
+- meshCacheWorldSectorOffset
 constants:
+  SkyAtomicMeshCacheCopy: 0x00397258
+  SkyAtomicMeshCacheStreamAlways: 0x00397378
+  SkyGeometryMeshCacheCopy: 0x003971D0
+  SkyWorldSectorMeshCacheCopy: 0x003972F0
+  SkyWorldSectorMeshCacheStreamAlways: 0x00397448
   _rpCreatePlatformAtomicPipelines+0x38: 0x0064FE40
   rcsid: 0x0064FDF0

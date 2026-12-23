@@ -223,7 +223,7 @@ extern "C" void skyTexCachePrefetchRaster(RwRaster *raster);
 extern "C" RwBool skyTexCacheAccessRaster(RwRaster *raster, RwBool wait);
 extern "C" void _rpMeshPS2AllMatColourUpload(const RwRGBA *colour, RwReal scale);
 extern "C" void _rpMeshPS2AllSurfacePropertiesUpload(const RwSurfaceProperties *surfProps, RwReal extra);
-extern RwRaster *GetRasterTex0(RwRaster *raster, uint32 *high, uint32 *low);
+#include <sky2.h>
 extern void SetVehiclePipelineTextureState(RwTexture *texture);
 extern RwUInt128 *_rwDMAPktPtr;
 extern RwRaster *skyTextureRaster;
@@ -288,7 +288,7 @@ static inline RwBool BuildingEnvMapBridge(RxPS2AllPipeData *pData, RwBool dayNig
     {
         skyTexCachePrefetchRaster(pTexture->raster);
         skyTexCacheAccessRaster(pTexture->raster, FALSE);
-        GetRasterTex0(pTexture->raster, &tex0High, &tex0Low);
+        skyTexGetTex0(pTexture->raster, &tex0High, &tex0Low);
         tex0 = ((RwUInt64)tex0High << 32) | tex0Low;
     }
     RwTexture *pEnvTexture = dayNight ? GetBuildingDNEnvMapTexture(pMaterial) : GetBuildingEnvMapTexture(pMaterial);
@@ -296,7 +296,7 @@ static inline RwBool BuildingEnvMapBridge(RxPS2AllPipeData *pData, RwBool dayNig
     {
         skyTexCachePrefetchRaster(pEnvTexture->raster);
         skyTexCacheAccessRaster(pEnvTexture->raster, TRUE);
-        GetRasterTex0(pEnvTexture->raster, &tex0High, &tex0Low);
+        skyTexGetTex0(pEnvTexture->raster, &tex0High, &tex0Low);
         envTex0 = ((RwUInt64)tex0High << 32) | tex0Low;
     }
     SetVehiclePipelineTextureState(pTexture);
