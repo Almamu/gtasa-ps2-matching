@@ -210,12 +210,15 @@ RwFreeList *RwFreeListCreate(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32
 }
 
 /* The original has this right after RwFreeListCreate (0x335D38), written where it's defined: with FreeListCreate
-   expanded in it, its source was presumably just too big for ee-gcc to hold back for inlining. This one is under the
-   limit, so it comes out first of the held-back functions, after RwFreeListPurgeAllFreeLists. */
+   expanded in it, its source was just too big for ee-gcc to hold back for inlining. TODO(#1599): the RWASSERTs are
+   what makes ours as big (see rwplcore.h), not evidenced */
 RwFreeList *RwFreeListCreateAndPreallocateSpace(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
                                                 RwInt32 numBlocksToPreallocate,
                                                 RwFreeList *inPlaceSpaceForFreeListStruct, RwUInt32 hint)
 {
+    RWASSERT(entrySize > 0);
+    RWASSERT(entriesPerBlock > 0);
+
     return FreeListCreate(entrySize, entriesPerBlock, alignment, numBlocksToPreallocate, inPlaceSpaceForFreeListStruct,
                           hint);
 }

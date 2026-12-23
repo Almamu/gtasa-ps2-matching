@@ -86,23 +86,6 @@ const float CEventBuildingCollision::ms_fStraightAheadDotProduct = 0.866f;
 
 float CPedDamageResponseCalculator::ms_fStealthKillDamage = 5555.55f;
 
-// It also emits this file's copy of CWeaponInfo::GetWeaponDamage (4abb80). bShotgun is one initialiser (an if/else or
-// `? true : false` give the same), which puts its false store before the last compare as the original does. The skip
-// branch only sets bSkipAnim, and `if (bSkipAnim) m_nAnimId = ANIM_STD_NUM; else { ... }` stores after the flag's
-// test (blk2, 2026-11-13): the block-layout log showed why. With the store beside `bSkipAnim = true`, the optimiser
-// threads the flag's test, so that path's jump to the end of the chain is the newest in the end label's list, and
-// cross-jumping (`merge tail n=1 lines 1799-1799 ... kept jmp@1817`) kept the skip copy and sent the hit-by-gun
-// `else m_nAnimId = ANIM_STD_NUM;` forward to it. With the store after the test, the skip path's copy is the one
-// deleted (`lines 1815-1815 ... kept jmp@1802`) and jumps back to the hit-by-gun branch's, as in the original.
-// The fight accessors are calls in the original (Events.cpp's copies), the hit zone and direction tests are if chains,
-// and the knock-down flag starts false.
-
-static TweakFloat PEDHEALTH_KNOCKDOWN = 15.0f;
-static TweakFloat PLAYERPED_KNOCKDOWN_BASIC = 10.0f;
-static TweakFloat PLAYERPED_KNOCKDOWN_EXTRA = 10.0f;
-extern const float PLAYERPED_HITBREAK_SHORT;  // defined after ComputeDamageAnim
-extern const float PLAYERPED_HITBREAK_LONG;
-
 const float CEventDeadPed::ms_fNoticeDeadPedRange = 20.0f;
 const float CEventDeadPed::ms_fNoticeStealthDeadPedRange = 8.0f;
 
@@ -1362,6 +1345,26 @@ bool CPedDamageResponseCalculator::IsBleedingWeapon(CPed *pVictim)
     return false;
 }
 
+// It also emits this file's copy of CWeaponInfo::GetWeaponDamage (4abb80). bShotgun is one initialiser (an if/else or
+// `? true : false` give the same), which puts its false store before the last compare as the original does. The skip
+// branch only sets bSkipAnim, and `if (bSkipAnim) m_nAnimId = ANIM_STD_NUM; else { ... }` stores after the flag's
+// test (blk2, 2026-11-13): the block-layout log showed why. With the store beside `bSkipAnim = true`, the optimiser
+// threads the flag's test, so that path's jump to the end of the chain is the newest in the end label's list, and
+// cross-jumping (`merge tail n=1 lines 1799-1799 ... kept jmp@1817`) kept the skip copy and sent the hit-by-gun
+// `else m_nAnimId = ANIM_STD_NUM;` forward to it. With the store after the test, the skip path's copy is the one
+// deleted (`lines 1815-1815 ... kept jmp@1802`) and jumps back to the hit-by-gun branch's, as in the original.
+// The fight accessors are calls in the original (Events.cpp's copies), the hit zone and direction tests are if chains,
+// and the knock-down flag starts false.
+// The DWARF's tweak constants (Events.cpp:2153-2157), where Android has them: ComputeDamageAnim's knock-down health
+// and the player's hit-anim breaks (ms). The PS2 reads the breaks from memory, each an 8-byte .rodata word (0x650C40,
+// 0x650C48, after ComputeWillForceDeath's table): Metrowerks folds a const float only when its initialiser is a float.
+// TODO(#1602): the breaks' int literals are inferred from that, not evidenced
+static TweakFloat PEDHEALTH_KNOCKDOWN = 15.0f;
+static TweakFloat PLAYERPED_KNOCKDOWN_BASIC = 10.0f;
+static TweakFloat PLAYERPED_KNOCKDOWN_EXTRA = 10.0f;
+static TweakFloat PLAYERPED_HITBREAK_SHORT = 1500;
+static TweakFloat PLAYERPED_HITBREAK_LONG = 2500;
+
 CEventDamage::CEventDamage(CEntity *pInflictor, const uint32 nTime, const eWeaponType eWeaponUsed,
                            const ePedPieceTypes eHitZone, const uint8 iPedHitDir, const bool bJumpedOutOfMovingCar,
                            const bool bDamagedInVehicle)
@@ -2295,10 +2298,6 @@ CEventDeath::CEventDeath(const bool bHasDrowned, const int iTimeOfDeath)
       m_iTimeOfDeath(iTimeOfDeath)
 {
 }
-
-// defined after their use: the PS2 reads them from memory, each an 8-byte .rodata word (0x650C40, 0x650C48)
-const float PLAYERPED_HITBREAK_SHORT = 1500.0f;
-const float PLAYERPED_HITBREAK_LONG = 2500.0f;
 
 bool CEventDeath::AffectsPed(CPed *pPed) const
 {

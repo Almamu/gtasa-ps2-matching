@@ -1764,6 +1764,48 @@ typedef struct _rpTriStripTunnelStack
     RwUInt32 length;
 } _rpTriStripTunnelStack;
 
+/* Flips a tunnel's edges in and out of the strips, then puts the polygons along it with fewer than two strip edges in
+ * the mesh's end list and takes the others out of it. The two loops count in different variables (the game has them in
+ * $a3 and $v1). bameshop.c's _rpTriStripMeshComplementTunnel. The original has it here, between TriStripMeshGenerate and
+ * _rpTriStripTunnelValid (0x383410), and RpTriStripMeshTunnel calls it (0x38611C): its source was too big for ee-gcc to
+ * hold back for inlining. TODO(#1599): the RWASSERTs are what makes ours as big (see rwplcore.h), not evidenced */
+void _rpTriStripMeshComplementTunnel(RpTriStripMesh *mesh, _rpTriStripTunnel *tunnel)
+{
+    RwUInt32 i, k;
+
+    RWASSERT(mesh);
+    RWASSERT(tunnel);
+    RWASSERT(tunnel->length > 0);
+
+    for (i = 0; i < tunnel->length; i++)
+        tunnel->edges[i]->strip = !tunnel->edges[i]->strip;
+
+    for (k = 0; k <= tunnel->length; k++)
+    {
+        RpTriStripPolygon *poly = tunnel->polygons[k];
+        RwUInt32 j, numStripEdges = 0;
+
+        for (j = 0; j < poly->numEdges; j++)
+        {
+            if (poly->edges[j]->strip)
+                numStripEdges++;
+        }
+
+        if (rwLLLinkAttached(&poly->inEndLink))
+        {
+            if (numStripEdges >= 2)
+            {
+                rwLinkListRemoveLLLink(&poly->inEndLink);
+                rwLLLinkInitialize(&poly->inEndLink);
+            }
+        }
+        else if (numStripEdges < 2)
+        {
+            rwLinkListAddLLLink(&mesh->polygonEndList, &poly->inEndLink);
+        }
+    }
+}
+
 /* bameshop.c's _rpTriStripTunnelEdges: flips a tunnel's edges in or out of the strips */
 static void _rpTriStripTunnelEdges(_rpTriStripTunnel *tunnel)
 {
@@ -2819,8 +2861,6 @@ RwUInt32 RpTriStripDefaultCost(RpTriStripPolygon *startPolygon, RwUInt32 testFra
 /* The tunnelling strip improver (RenderWare's RpTriStripMeshTunnel): from each strip end, looks for a tunnel
  * no longer than the current limit and flips it, starting again after each; the limit grows until the moving average
  * of tunnels found per polygon falls under 0.001 to the power of the quality or the length limit is reached */
-void _rpTriStripMeshComplementTunnel(RpTriStripMesh *mesh, _rpTriStripTunnel *tunnel);
-
 RpTriStripMesh *RpTriStripMeshTunnel(RpTriStripMesh *mesh, void *data)
 {
     RpTriStripTunnelData *tunnelData = (RpTriStripTunnelData *)data;
@@ -2876,45 +2916,6 @@ RpTriStripMesh *RpTriStripMeshTunnel(RpTriStripMesh *mesh, void *data)
     }
 
     return mesh;
-}
-
-/* Flips a tunnel's edges in and out of the strips, then puts the polygons along it with fewer than two strip edges in
- * the mesh's end list and takes the others out of it. The two loops count in different variables (the game has them in
- * $a3 and $v1). bameshop.c's _rpTriStripMeshComplementTunnel. The original has it between TriStripMeshGenerate and
- * _rpTriStripTunnelValid (0x383410), written where it's defined: its source was presumably too big for ee-gcc to hold back for
- * inlining (RpTriStripMeshTunnel calls it, 0x38611C). This one is small enough to inline, so it's defined after
- * RpTriStripMeshTunnel to keep the call, and comes out at the end of the file. */
-void _rpTriStripMeshComplementTunnel(RpTriStripMesh *mesh, _rpTriStripTunnel *tunnel)
-{
-    RwUInt32 i, k;
-
-    for (i = 0; i < tunnel->length; i++)
-        tunnel->edges[i]->strip = !tunnel->edges[i]->strip;
-
-    for (k = 0; k <= tunnel->length; k++)
-    {
-        RpTriStripPolygon *poly = tunnel->polygons[k];
-        RwUInt32 j, numStripEdges = 0;
-
-        for (j = 0; j < poly->numEdges; j++)
-        {
-            if (poly->edges[j]->strip)
-                numStripEdges++;
-        }
-
-        if (rwLLLinkAttached(&poly->inEndLink))
-        {
-            if (numStripEdges >= 2)
-            {
-                rwLinkListRemoveLLLink(&poly->inEndLink);
-                rwLLLinkInitialize(&poly->inEndLink);
-            }
-        }
-        else if (numStripEdges < 2)
-        {
-            rwLinkListAddLLLink(&mesh->polygonEndList, &poly->inEndLink);
-        }
-    }
 }
 
 /* RpTriStripMeshQuick (bameshop.c's): the quick stripper, from the polygons with fewest neighbours */

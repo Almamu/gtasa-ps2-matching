@@ -358,12 +358,17 @@ RwBool SkinAtomicRights(void *object, RwInt32 offset, RwInt32 size, RwUInt32 ext
     return TRUE;
 }
 
-/* SkinGeometryWrite (Android's rpskin.cpp name) */
+/* SkinGeometryWrite (Android's rpskin.cpp name). The original writes this where it's defined, as too big for ee-gcc to
+   hold back for inlining. TODO(#1599): the RWASSERTs are what makes ours as big (see rwplcore.h), not evidenced */
 RwStream *SkinGeometryWrite(RwStream *stream, RwInt32 binaryLength, const void *object, RwInt32 offsetInObject,
                         RwInt32 sizeInObject)
 {
     const RpGeometry *geometry;
     const RpSkin *skin;
+
+    RWASSERT(stream);
+    RWASSERT(object);
+    RWASSERT(_rpSkinGlobals.geometryOffset > 0);
 
     geometry = (const RpGeometry *)object;
     skin = *RWPLUGINOFFSETCONST(RpSkin *, geometry, _rpSkinGlobals.geometryOffset);

@@ -337,6 +337,7 @@ main:
 - src/RenderWare/driver/common/imagecnv.c
 - src/RenderWare/driver/common/palquant.c
 - src/RenderWare/driver/sky2/badma.c
+- src/RenderWare/driver/sky2/basky.c
 - src/RenderWare/driver/sky2/ps2allatomic.c
 - src/RenderWare/driver/sky2/ps2allim3d.c
 - src/RenderWare/driver/sky2/ps2allmaterial.c
@@ -354,6 +355,7 @@ main:
 - src/RenderWare/plugin/matfx/rpmatfx.c
 - src/RenderWare/plugin/matfx/sky2/effectpipesdriver.c
 - src/RenderWare/plugin/skin2/bsplit.c
+- src/RenderWare/plugin/skin2/rpskin.c
 - src/RenderWare/plugin/skin2/rpskinapi.c
 - src/RenderWare/plugin/skin2/sky2/skinsky2.c
 - src/RenderWare/plugin/uvanim/rpuvanim.c
@@ -390,6 +392,7 @@ main:
 - src/RenderWare/src/plcore/bafsys.c
 - src/RenderWare/src/plcore/balist.c
 - src/RenderWare/src/plcore/bamatrixapi.c
+- src/RenderWare/src/plcore/bamemory.c
 - src/RenderWare/src/plcore/baresour.c
 - src/RenderWare/src/plcore/bastream.c
 - src/RenderWare/src/plcore/batkbin.c
@@ -410,6 +413,7 @@ main:
 - src/RenderWare/world/bamateri.c
 - src/RenderWare/world/bamatlst.c
 - src/RenderWare/world/bameshapi.c
+- src/RenderWare/world/bameshopapi.c
 - src/RenderWare/world/basector.c
 - src/RenderWare/world/baworldapi.c
 - src/RenderWare/world/baworobjapi.c

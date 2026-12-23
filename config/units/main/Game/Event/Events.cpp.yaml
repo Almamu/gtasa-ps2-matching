@@ -552,6 +552,8 @@ constants:
   ComputeWillForceDeath__28CPedDamageResponseCalculatorFP4CPedR18CPedDamageResponse+0x48: 0x00650B60
   IsHeadOnCollision__21CEventObjectCollisionCFRC4CPed+0x54: 0x0066383C
   IsHeadOnCollision__23CEventBuildingCollisionCFRC4CPed+0x54: 0x00663840
+  PLAYERPED_HITBREAK_LONG: 0x00650C48
+  PLAYERPED_HITBREAK_SHORT: 0x00650C40
   TriggerLookAt__22CEventEditableResponseCFP4CPed+0x4c: 0x00624D80
   TriggerLookAt__22CEventEditableResponseCFP4CPed+0x94: 0x00624DA0
 shared:

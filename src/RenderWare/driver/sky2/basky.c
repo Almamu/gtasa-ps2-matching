@@ -4388,7 +4388,9 @@ RwRaster *readTEXFromStream(RwStream *stream, RwUInt32 unused)
     }
 }
 
-// The native texture chunk starts with the four-byte platform tag (0x003579B4).
+// The native texture chunk starts with the four-byte platform tag (0x003579B4). The original writes this where it's
+// defined, as too big for ee-gcc to hold back for inlining. TODO(#1599): the RWASSERTs are what makes ours as big (see
+// rwplcore.h), not evidenced
 RwBool SkyNativeTextureWrite(void *streamIn, void *textureIn, RwInt32 unused)
 {
     RwStream *stream = (RwStream *)streamIn;
@@ -4397,6 +4399,12 @@ RwBool SkyNativeTextureWrite(void *streamIn, void *textureIn, RwInt32 unused)
     SkyNativeTextureHeader header;
     const SkyRasterStreamState *ext;
     RwUInt32 rasterSize;
+
+    RWASSERT(stream);
+    RWASSERT(texture);
+    RWASSERT(raster);
+    RWASSERT(skyRasterExt > 0);
+    RWASSERT(raster->cType == rwRASTERTYPETEXTURE);
 
     if (!_rwStreamWriteVersionedChunkHeader(stream, rwID_STRUCT, sizeof(SkyNativeTextureHeader), rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD))
         return FALSE;

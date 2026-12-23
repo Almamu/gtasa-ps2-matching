@@ -259,24 +259,25 @@ float PLAYERPED_LEVEL_SMOOTHING_CONST_INV = 0.6f;
 float PLAYERPED_TREND_SMOOTHING_CONST_INV = 0.8f;
 float PLAYERFIGHT_LEVEL_SMOOTHING_CONST = 0.9f;
 float PLAYERFIGHT_TREND_SMOOTHING_CONST = 0.5f;
-// declared here and defined after TryToStartNewCamMode: the PS2 reads them from memory (lw/lwc1 and cvt.s.w at
-// 21bc70, 223c10), each an 8-byte .rodata word (64cb30-64cba8). The maximum distances are the distances plus a float,
-// which the PS2's static initialiser works out (658cfc)
-extern const int HELI_CAM_DIST_AWAY_ONE;
-extern const int HELI_CAM_DIST_AWAY_TWO;
-extern const int HELI_CAM_DIST_AWAY_THREE;
-extern const int HELI_CAM_DIST_AWAY_FOUR;
-extern const int HELI_CAM_DIST_AWAY_FIVE;
-extern const int HELI_CAM_MAX_DIST_AWAY_ONE;
-extern const int HELI_CAM_MAX_DIST_AWAY_TWO;
-extern const int HELI_CAM_MAX_DIST_AWAY_THREE;
-extern const int HELI_CAM_MAX_DIST_AWAY_FOUR;
-extern const int HELI_CAM_MAX_DIST_AWAY_FIVE;
-extern const int HELI_CAM_DIST_TOO_CLOSE_ONE;
-extern const int HELI_CAM_DIST_TOO_CLOSE_TWO;
-extern const int HELI_CAM_DIST_TOO_CLOSE_THREE;
-extern const int HELI_CAM_DIST_TOO_CLOSE_FOUR;
-extern const int HELI_CAM_DIST_TOO_CLOSE_FIVE;
+// Android's 152-178, where the original's .rodata has them (64cb30-64cba8). The PS2 reads them from memory (lw/lwc1
+// and cvt.s.w at 21bc70, 223c10) and its static initialiser works out the maximum distances, the distances plus a
+// float (658cfc), before constructing TheCamera: Metrowerks folds a const int only when its initialiser is an int,
+// and these are written as floats. TODO(#1602): the float literals are inferred from that, not evidenced
+static const int HELI_CAM_DIST_AWAY_ONE = 34.0f;
+static const int HELI_CAM_DIST_AWAY_TWO = 30.0f;
+static const int HELI_CAM_DIST_AWAY_THREE = 25.0f;
+static const int HELI_CAM_DIST_AWAY_FOUR = 23.0f;
+static const int HELI_CAM_DIST_AWAY_FIVE = 16.0f;
+static const int HELI_CAM_MAX_DIST_AWAY_ONE = HELI_CAM_DIST_AWAY_ONE + 10.0f;
+static const int HELI_CAM_MAX_DIST_AWAY_TWO = HELI_CAM_DIST_AWAY_TWO + 20.0f;
+static const int HELI_CAM_MAX_DIST_AWAY_THREE = HELI_CAM_DIST_AWAY_THREE + 25.0f;
+static const int HELI_CAM_MAX_DIST_AWAY_FOUR = HELI_CAM_DIST_AWAY_FOUR + 34.0f;
+static const int HELI_CAM_MAX_DIST_AWAY_FIVE = HELI_CAM_DIST_AWAY_FIVE + 20.0f;
+static const int HELI_CAM_DIST_TOO_CLOSE_ONE = 3.0f;
+static const int HELI_CAM_DIST_TOO_CLOSE_TWO = 3.0f;
+static const int HELI_CAM_DIST_TOO_CLOSE_THREE = 2.0f;
+static const int HELI_CAM_DIST_TOO_CLOSE_FOUR = 1.0f;
+static const int HELI_CAM_DIST_TOO_CLOSE_FIVE = 2.0f;
 float TiltTopSpeed[5] = {0.035f, 0.035f, 0.001f, 0.005f, 0.035f};
 float TiltSpeedStep[5] = {0.016f, 0.016f, 0.0002f, 0.0014f, 0.016f};
 float TiltOverShoot[5] = {1.05f, 1.05f, 0.0f, 0.0f, 1.0f};
@@ -299,12 +300,6 @@ static bool JustGoneIntoObbeCamera = false;
 // The camera's turn toward SET_HEADING_FOR_ATTACHED_PLAYER's heading this frame, in Process_M16_1stPerson and
 // Process_AimWeapon
 #define ATTACHED_HEADING_STEP CTheScripts::fCameraHeadingStepWhenPlayerIsAttached
-// The PS2 initializes the heli camera distance limits before constructing TheCamera.
-const int HELI_CAM_MAX_DIST_AWAY_ONE = HELI_CAM_DIST_AWAY_ONE + 10.0f;
-const int HELI_CAM_MAX_DIST_AWAY_TWO = HELI_CAM_DIST_AWAY_TWO + 20.0f;
-const int HELI_CAM_MAX_DIST_AWAY_THREE = HELI_CAM_DIST_AWAY_THREE + 25.0f;
-const int HELI_CAM_MAX_DIST_AWAY_FOUR = HELI_CAM_DIST_AWAY_FOUR + 34.0f;
-const int HELI_CAM_MAX_DIST_AWAY_FIVE = HELI_CAM_DIST_AWAY_FIVE + 20.0f;
 
 // the DWARF's Camera.cpp:294 (Android's 225), between DrunkRotation (272) and gCinematicModeSwitchDir (297)
 CCamera TheCamera;
@@ -12556,17 +12551,6 @@ bool CCamera::TryToStartNewCamMode(Int32 MovieCamMode)
     }
     return false;
 }
-
-const int HELI_CAM_DIST_AWAY_ONE = 34;
-const int HELI_CAM_DIST_AWAY_TWO = 30;
-const int HELI_CAM_DIST_AWAY_THREE = 25;
-const int HELI_CAM_DIST_AWAY_FOUR = 23;
-const int HELI_CAM_DIST_AWAY_FIVE = 16;
-const int HELI_CAM_DIST_TOO_CLOSE_ONE = 3;
-const int HELI_CAM_DIST_TOO_CLOSE_TWO = 3;
-const int HELI_CAM_DIST_TOO_CLOSE_THREE = 2;
-const int HELI_CAM_DIST_TOO_CLOSE_FOUR = 1;
-const int HELI_CAM_DIST_TOO_CLOSE_FIVE = 2;
 
 void CCamera::UpdateAimingCoors(const CVector &NewAimingCoors)
 {

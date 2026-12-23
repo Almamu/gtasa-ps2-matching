@@ -52,6 +52,17 @@ typedef __int128 RwInt128;
 #ifndef MACRO_STOP
 #define MACRO_STOP while (0)
 #endif
+/* RenderWare's argument checks. A release build compiles them to nothing, but ee-gcc 2.95 counts the empty if's
+   insns before it optimises them away, towards the size under which it holds a function back to the end of its file
+   for inlining (8 * (8 + arguments), integrate.c's function_cannot_inline_p). TODO(#1599): not evidenced. Only
+   SkyNativeTextureWrite, SkinGeometryWrite, _rpTriStripMeshComplementTunnel and RwFreeListCreateAndPreallocateSpace
+   use it: the original writes them where they're defined, and with these checks ours are big enough to be too, with
+   the same code. Used anywhere else it would move other functions */
+#define RWASSERT(condition) \
+    if (!(condition))       \
+    {                       \
+    }                       \
+    else
 #define RWFORCEENUMSIZEINT ((RwInt32)((~((RwUInt32)0)) >> 1))
 #define RWSTRING(s) (s)
 /* RenderWare's string functions go through its globals' vectors (RWSRCGLOBAL(stringFuncs.vecStrlen), as RenderWare
