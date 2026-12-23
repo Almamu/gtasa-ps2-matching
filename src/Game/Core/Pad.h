@@ -280,7 +280,9 @@ public:
     bool GetTabJustDown() { return NewKeyState.kTAB && !OldKeyState.kTAB; }
     // Android's reads its touch library: PC's reads the keyboard state (CPad__isStandardKeyJustPressed, 0x4d59b0)
     bool GetKeyJustDown(char key) { return NewKeyState.kAscii[(uint8)key] && !OldKeyState.kAscii[(uint8)key]; }
-    CPad();
+    // not in Android's source: from this binary. Inline, like the destructor: Pads' static initializer's copies come
+    // out last first, the destructor's (0x24B6B0) ahead of the constructor's (0x24B700)
+    CPad() { Clear(true, true); }
     // inline here: its copy (53ed60) comes right after CMousePointerStateHelper's getters', ahead of SetMapPadOneToPadTwo's
     ~CPad() {}
     static void Initialise();

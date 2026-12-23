@@ -2296,9 +2296,3 @@ void CPad::ClearMouseHistory()
     NewMouseControllerState.Clear();
     OldMouseControllerState.Clear();
 }
-
-// not in Android's source: from this binary
-CPad::CPad()
-{
-    Clear(true, true);
-}

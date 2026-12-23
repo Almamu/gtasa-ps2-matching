@@ -178,7 +178,11 @@ public:
     CAutomobile(int, UInt8, UInt8);
     // the virtuals are in the order of _ZTV11CAutomobile, but for GetNumContactWheels and GetHeightAboveRoad, which come
     // ahead of the door virtuals in libGTASA's DWARF order (:180, :194, :234-354) and in the original's copies of their
-    // in-class bodies (6a62a0-6a6500); both override CVehicle's, so their slots don't move
+    // in-class bodies (6a62a0-6a6500); both override CVehicle's, so their slots don't move. PlayCarHorn comes first, as
+    // in libGTASA's DWARF (Automobile.h:113, ahead of the constructor): Metrowerks queues a class's vtable at the
+    // definition of its first declared out-of-line virtual, and the queue comes out last first, so CAutomobile's
+    // (0x65B760) is ahead of the events' it uses before PlayCarHorn (0x157050), as in the original
+    virtual void PlayCarHorn();  // vtable 54
     virtual ~CAutomobile();  // vtable 0
     virtual void SetModelIndex(uint32 index);  // vtable 5
     virtual void ProcessControl();  // vtable 10
@@ -330,7 +334,6 @@ public:
     virtual void Fix();  // vtable 50
     virtual void SetupDamageAfterLoad();  // vtable 51
     virtual void DoBurstAndSoftGroundRatios();  // vtable 52
-    virtual void PlayCarHorn();  // vtable 54
     virtual void VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDamageEntity, CVector *pVecDamagePos,
                                CVector *pVecDamageNormal, eWeaponType weaponType);  // vtable 56
     virtual bool GetTowHitchPos(CVector &vecResult, bool bGenericPosOk, CVehicle *pVeh);  // vtable 59

@@ -102,10 +102,6 @@ void CAnimManager::UncompressAnimation(CAnimBlendHierarchy *pAnim)
     }
 }
 
-// instantiated here, after their first use: the PS2's CLinkList Remove has CLink's Insert and Remove inlined
-// (0x10A140), UncompressAnimation calls them
-template class CLink<CAnimBlendHierarchy *>;
-
 void CAnimManager::RemoveFromUncompressedCache(CAnimBlendHierarchy *pAnim)
 {
     CLink<CAnimBlendHierarchy *> *pLink = pAnim->GetLinkPtr();
@@ -1016,3 +1012,7 @@ int32 CAnimManager::GetNumRefsToAnimBlock(int32 index)
     CAnimBlock *pAnimBlock = &ms_aAnimBlocks[index];
     return pAnimBlock->m_numRefs;
 }
+
+// instantiated here, at the end: the PS2's copies of CLink's Insert and Remove come before CLinkList's (0x10A0A0),
+// which has them inlined in its Remove (0x10A140); UncompressAnimation calls them
+template class CLink<CAnimBlendHierarchy *>;

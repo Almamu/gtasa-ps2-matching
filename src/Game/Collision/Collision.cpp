@@ -193,10 +193,6 @@ void CCollision::CalculateTrianglePlanes(CCollisionData *pColData)
     }
 }
 
-// instantiated here, after their first use: the PS2's CLinkList Init, Insert and Remove have CLink's Insert and
-// Remove inlined (0x12B330), CalculateTrianglePlanes calls them
-template class CLink<CCollisionData *>;
-
 void CCollision::RemoveTrianglePlanes(CColModel *pModel)
 {
     CCollisionData *pColData = pModel->GetCollisionData();
@@ -4227,3 +4223,7 @@ bool CCollision::SphereCastVsCaches(CColSphere *pA, CVector *pVel, int32 numTest
 
     return *pNumWrite > 0;
 }
+
+// instantiated here, at the end: the PS2's copies of CLink's Insert and Remove come before CLinkList's (0x12B220),
+// whose Init, Insert and Remove have them inlined (0x12B330); CalculateTrianglePlanes calls them
+template class CLink<CCollisionData *>;
