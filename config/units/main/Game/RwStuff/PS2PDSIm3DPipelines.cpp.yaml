@@ -1,0 +1,8 @@
+src: src/Game/RwStuff/PS2PDSIm3DPipelines.cpp
+compiler: ee-gcc2.95.3-136
+flags: -O2 -fstrict-aliasing -funroll-loops -freduce-all-givs -fno-exceptions
+matched:
+- gPDSIm3DMatPipe2Definition
+- gPDSIm3DMatPipeDefinition
+- gPDSIm3DObjPipe2Definition
+- gPDSIm3DObjPipeDefinition

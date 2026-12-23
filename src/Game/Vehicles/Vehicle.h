@@ -425,21 +425,25 @@ protected:
 
 public:
     CVehicle(UInt8 CreatedBy);
-    // the virtuals are in the order of _ZTV8CVehicle, but for two runs in libGTASA's DWARF order, the order of the
-    // original's copies of their in-class bodies: the door overloads (:517-527; cl gathers each overload set at its first
-    // declaration's slot, the later declaration first) and FlagToDestroyWhenNextProcessed (:645, CEntity's slot)
+    // the virtuals are in the order of _ZTV8CVehicle, but for three runs in libGTASA's DWARF order: the door overloads
+    // (:517-527; cl gathers each overload set at its first declaration's slot, the later declaration first) and
+    // FlagToDestroyWhenNextProcessed (:645, CEntity's slot), the order of the original's copies of their in-class
+    // bodies, and SetupLighting to SpecialEntityCalcCollisionSteps, as the Android source declares them: Metrowerks
+    // lists a vtable's relocations in reverse declaration order, the order the dead-strip walk takes them, and the
+    // original's literal pool has SpecialEntityCalcCollisionSteps's and SpecialEntityPreCollisionStuff's ahead of
+    // CPed::PreRenderAfterTest's, which PreRender reaches (0x00663728-0x00663744)
     virtual ~CVehicle();  // vtable 0
     virtual void SetModelIndex(uint32 index);  // vtable 5
+    virtual bool SetupLighting();  // vtable 19
+    virtual void RemoveLighting(bool reset);  // vtable 20
+    virtual void PreRender();  // vtable 17
+    virtual void Render();  // vtable 18
     virtual void DeleteRwObject();  // vtable 8
     virtual void SpecialEntityPreCollisionStuff(CPhysical *pPhysical, bool bDoingShift, bool &bSkipTestEntirely,
                                                 bool &bSkipCol, bool &bForceBuildingCol,
                                                 bool &bForceSoftCol);  // vtable 15
     virtual uint8 SpecialEntityCalcCollisionSteps(bool &bDoPreCheckAtFullSpeed,
                                                   bool &bDoPreCheckAtHalfSpeed);  // vtable 16
-    virtual void PreRender();  // vtable 17
-    virtual void Render();  // vtable 18
-    virtual bool SetupLighting();  // vtable 19
-    virtual void RemoveLighting(bool reset);  // vtable 20
     virtual void ProcessControlCollisionCheck(bool bDoMovement) {}  // vtable 23
     virtual void ProcessControlInputs(uint8 CtrlNum) {}  // vtable 24
     virtual void GetComponentWorldPosition(int32 component, CVector &posn) {}  // vtable 25

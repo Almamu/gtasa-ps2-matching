@@ -17,7 +17,9 @@ UInt8 gaGangColoursR[NUM_GANGS] = {200, 70, 255, 0, 255, 200, 240, 0, 255, 255};
 UInt8 gaGangColoursG[NUM_GANGS] = {0, 200, 200, 0, 220, 200, 140, 200, 255, 255};
 UInt8 gaGangColoursB[NUM_GANGS] = {200, 0, 0, 200, 190, 200, 240, 255, 255, 255};
 
-CGangInfo CGangs::Gang[NUM_GANGS];
+// TODO(#1601): not evidenced. The original's Gang is on a 64-byte boundary, 0x30 after eecdstream_osw.cpp's
+// cdReceiveBuffer with nothing referring to the gap; why is unknown
+CGangInfo CGangs::Gang[NUM_GANGS] __attribute__((aligned(64)));
 bool CGangs::GangAttackWithCops[NUM_GANGS];
 
 void CGangs::SetWillAttackPlayerWithCops(ePedType pedType, bool b)

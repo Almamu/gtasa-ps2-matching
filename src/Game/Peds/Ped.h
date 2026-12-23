@@ -1,4 +1,4 @@
-// Partial: declarations are added as decompiled units need them. The virtuals are in the order of _ZTV4CPed.
+// Partial: declarations are added as decompiled units need them. CPed's virtuals are in the Android source's declaration order.
 #pragma once
 
 #include <stddef.h>
@@ -419,23 +419,26 @@ public:
     static void *operator new(size_t nSize, int32 index);
     static void operator delete(void *pVoid);
     static void operator delete(void *pVoid, int32 index);
-    virtual void SetModelIndex(uint32 index);  // vtable 5
+    // in the Android source's declaration order (Peds/Ped.h): Metrowerks lists a vtable's relocations in reverse
+    // declaration order, the order the dead-strip walk takes them, and the original's literal pool has
+    // ProcessControl's literals ahead of SetMoveAnim's (0x00663808, 0x00663924)
     virtual void DeleteRwObject();  // vtable 8
+    virtual void SetModelIndex(uint32 index);  // vtable 5
+    virtual bool SetupLighting();  // vtable 19
+    virtual void RemoveLighting(bool reset);  // vtable 20
+    virtual void SetMoveAnim();  // vtable 23
     virtual void ProcessControl();  // vtable 10
-    virtual void Teleport(CVector NewCoors, Bool8 bClearOrientation);  // vtable 14
+    virtual void PreRender();  // vtable 17
+    virtual void Render();  // vtable 18
     virtual void SpecialEntityPreCollisionStuff(CPhysical *pPhysical, bool bDoingShift, bool &bSkipTestEntirely,
                                                 bool &bSkipCol, bool &bForceBuildingCol,
                                                 bool &bForceSoftCol);  // vtable 15
     virtual uint8 SpecialEntityCalcCollisionSteps(bool &bDoPreCheckAtFullSpeed,
                                                   bool &bDoPreCheckAtHalfSpeed);  // vtable 16
-    virtual void PreRender();  // vtable 17
-    virtual void Render();  // vtable 18
-    virtual bool SetupLighting();  // vtable 19
-    virtual void RemoveLighting(bool reset);  // vtable 20
+    virtual void Teleport(CVector NewCoors, Bool8 bClearOrientation);  // vtable 14
     virtual void FlagToDestroyWhenNextProcessed();  // vtable 21
     void SetJump();
     virtual int32 ProcessEntityCollision(CEntity *pEntity, CColPoint *aColPoints);  // vtable 22
-    virtual void SetMoveAnim();  // vtable 23
     virtual bool Save();  // vtable 24
     virtual bool Load();  // vtable 25
     void SetRadioStation();

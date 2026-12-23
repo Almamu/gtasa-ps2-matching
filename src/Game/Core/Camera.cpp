@@ -769,16 +769,15 @@ float gPedClipDist = 0.0f;
 // Process leaves the trend vector constructor out of line (0x002021C0).
 #pragma inline_depth(6)
 
-// The multiplier loaded at 0x00201E5C. Name inferred from its use.
-static float fSpeedVarSmoothing = 0.895f;
-
 void CCam::Process()
 {
     gIdleCam.IdleCamGeneralProcess();
 
     CVector ThisCamsTarget;
     float SpeedVarDesired = 0.0f;
-    float Length = 0.0f;
+    // Multiplier as the Android source has it (Core/Camera.cpp, CCam::Process): a local set just before its use, which
+    // the compiler keeps as a pool literal (0x00201E5C) and subtracts from 1 at run time
+    float Multiplier = 0.0f, Length = 0.0f;
     // FrontX and FrontY are unused: libGTASA's DWARF (516, location lists of the constant 0)
     float FrontX = 0.0f, FrontY = 0.0f, SpeedX = 0.0f, SpeedY = 0.0f;
     float TargetOrientation = 0.0f;
@@ -839,7 +838,8 @@ void CCam::Process()
                 SpeedVarDesired = -MIN(0.5f, CMaths::Sqrt(SpeedX * SpeedX + SpeedY * SpeedY) / 1.8f);
             }
 
-            SpeedVar = (1.0f - fSpeedVarSmoothing) * SpeedVarDesired + fSpeedVarSmoothing * SpeedVar;
+            Multiplier = 0.895f;
+            SpeedVar = (1.0f - Multiplier) * SpeedVarDesired + Multiplier * SpeedVar;
 
             if (DirectionWasLooking != LOOKING_FORWARD &&
                 !(CPad::GetPad(0)->GetLookBehindForCar() && !CPad::GetPad(0)->GetLookLeft() &&

@@ -86,10 +86,11 @@ int32 CRenderer::ms_nNoOfInVisibleEntities;
 int32 CRenderer::ms_nNoOfVisibleSuperLods;
 bool CRenderer::m_loadingPriority;
 bool CRenderer::ms_bInTheSky;
-CEntity *CRenderer::ms_aVisibleEntityPtrs[MAX_VISIBLE_ENTITY_PTRS];
-CEntity *CRenderer::ms_aVisibleLodPtrs[MAX_VISIBLE_LOD_PTRS];
-CEntity *CRenderer::ms_aVisibleSuperLodPtrs[MAX_VISIBLE_SUPERLOD_PTRS];
-CEntity *CRenderer::ms_aInVisibleEntityPtrs[MAX_INVISIBLE_ENTITY_PTRS];
+// TODO(#1600): aligned as the original's lists are (Renderer.h)
+CEntityPtrList<MAX_VISIBLE_ENTITY_PTRS> CRenderer::ms_aVisibleEntityPtrs __attribute__((aligned(64)));
+CEntityPtrList<MAX_VISIBLE_LOD_PTRS> CRenderer::ms_aVisibleLodPtrs __attribute__((aligned(64)));
+CEntityPtrList<MAX_VISIBLE_SUPERLOD_PTRS> CRenderer::ms_aVisibleSuperLodPtrs __attribute__((aligned(64)));
+CEntityPtrList<MAX_INVISIBLE_ENTITY_PTRS> CRenderer::ms_aInVisibleEntityPtrs __attribute__((aligned(64)));
 CEntity *CRenderer::m_pFirstPersonVehicle;
 EntityInfo *CRenderer::ms_pLodRenderList;
 EntityInfo *CRenderer::ms_pLodDontRenderList;

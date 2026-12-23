@@ -688,6 +688,7 @@ constants:
   Process_WheelCam__4CCamFRC7CVectorfff+0x594: 0x00665430
   Process_WheelCam__4CCamFRC7CVectorfff+0x5b8: 0x00665434
   Process_WheelCam__4CCamFRC7CVectorfff+0xbac: 0x00663AFC
+  Process__4CCamFv+0x34c: 0x00663B48
   Process__4CCamFv+0x360: 0x00663B4C
   Process__7CCameraFv+0x684: 0x0066B7F4
   Process__7CCameraFv+0xac0: 0x006654D8
@@ -719,7 +720,6 @@ constants:
   __sinit_Camera.cpp+0x1e0: 0x00663344
   bDidWeProcessAnyCinemaCam: 0x0066B704
   fCameraNearClipMult: 0x00665414
-  fSpeedVarSmoothing: 0x00663B48
   gDuckBugFixLo: 0x00665594
   gDuckBugFixMed: 0x00665598
   gLastCamMode: 0x006652B8

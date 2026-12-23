@@ -2213,8 +2213,9 @@ D_0066CD18 = 0x0066CD18;
 // what follows credits_overlay.cpp's last small data in main (RenderCredits' 0.78f): zeros no code reaches, up to
 // AnimManager.cpp's strings at 0x663E00 ("ANP2")
 D_00663DB8 = 0x00663DB8;
-// RenderWare's built-in PDS pipelines' definitions and VU program tables (PS2PDSRegistry.cpp's, after its plugin
-// globals), which Main.cpp's PluginAttach registers
+// RenderWare's built-in PDS pipelines' definitions and VU program tables (PS2PDSGenericPipelines.cpp's,
+// PS2PDSIm3DPipelines.cpp's and PS2PDSSkinPipelines.cpp's, after PS2PDSRegistry.cpp's plugin globals), which
+// Main.cpp's PluginAttach registers
 gPDSGenericVU1Transforms = 0x00604A90; // size:0x20 (invented name)
 gPDSGenericMatPipeDefinition = 0x00604AB0; // size:0x84 (invented name)
 gPDSGenericAtomicPipeDefinition = 0x00604B38; // size:0x14 (invented name)

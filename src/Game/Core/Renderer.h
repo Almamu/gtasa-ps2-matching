@@ -19,6 +19,17 @@ struct EntityInfo;
 #define MAX_VISIBLE_SUPERLOD_PTRS 50  // real name unknown
 #define MAX_INVISIBLE_ENTITY_PTRS 150  // real name unknown
 
+// TODO(#1600): not evidenced. The original's render lists sit on 64-byte boundaries (the EE's cache line: they are
+// synced and filled through the uncached accelerated segment), but b52 caps an array of pointers' alignment at 16
+// however aligned() is written, and honours 64 on a struct variable, so each list is a struct holding its array,
+// aligned where it's defined; the original's declaration is unknown
+template <int32 N>
+struct CEntityPtrList  // (name invented)
+{
+    CEntity *m_apEntities[N];
+    operator CEntity **() { return m_apEntities; }
+};
+
 class CRenderer
 {
 public:
@@ -38,10 +49,10 @@ protected:
     static int32 ms_nNoOfVisibleLods;
     static int32 ms_nNoOfVisibleSuperLods;
     static int32 ms_nNoOfInVisibleEntities;
-    static CEntity *ms_aVisibleEntityPtrs[MAX_VISIBLE_ENTITY_PTRS];
-    static CEntity *ms_aVisibleLodPtrs[MAX_VISIBLE_LOD_PTRS];
-    static CEntity *ms_aVisibleSuperLodPtrs[MAX_VISIBLE_SUPERLOD_PTRS];
-    static CEntity *ms_aInVisibleEntityPtrs[MAX_INVISIBLE_ENTITY_PTRS];
+    static CEntityPtrList<MAX_VISIBLE_ENTITY_PTRS> ms_aVisibleEntityPtrs;
+    static CEntityPtrList<MAX_VISIBLE_LOD_PTRS> ms_aVisibleLodPtrs;
+    static CEntityPtrList<MAX_VISIBLE_SUPERLOD_PTRS> ms_aVisibleSuperLodPtrs;
+    static CEntityPtrList<MAX_INVISIBLE_ENTITY_PTRS> ms_aInVisibleEntityPtrs;
     static bool m_loadingPriority;
 protected:
     static bool ms_bInTheSky;

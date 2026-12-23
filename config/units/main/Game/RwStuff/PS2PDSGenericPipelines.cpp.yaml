@@ -1,0 +1,9 @@
+src: src/Game/RwStuff/PS2PDSGenericPipelines.cpp
+compiler: ee-gcc2.95.3-136
+flags: -O2 -fstrict-aliasing -funroll-loops -freduce-all-givs -fno-exceptions
+matched:
+- gPDSGenericAtomicPipeDefinition
+- gPDSGenericMatPipeDefinition
+- gPDSGenericSectorPipeDefinition
+- gPDSGenericVU1Code
+- gPDSGenericVU1Transforms
