@@ -576,9 +576,6 @@ RwBool RpUVAnimPluginAttach(void)
 }
 
 extern "C" {
-extern RtAnimAnimation *RtAnimAnimationStreamRead(RwStream *stream);
-extern RwBool RtAnimAnimationStreamWrite(const RtAnimAnimation *animation, RwStream *stream);
-extern RwUInt32 RtAnimAnimationStreamGetSize(const RtAnimAnimation *animation);
 extern void RpUVAnimLinearKeyFrameBlend(void *pVoidOut, void *pVoidIn1, void *pVoidIn2, RwReal fAlpha);
 extern void RpUVAnimLinearKeyFrameInterpolate(void *pVoidOut, void *pVoidIn1, void *pVoidIn2, RwReal time,
                                               void *customData);

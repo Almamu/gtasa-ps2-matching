@@ -117,12 +117,41 @@ typedef struct RtAnimInterpFrameHeader
 #ifdef __cplusplus
 extern "C" {
 #endif
+/* in rtanim.c's order: gcc writes its small functions in their first declaration's order */
+extern RtAnimAnimation *RtAnimAnimationStreamRead(RwStream *stream);
+extern RwBool RtAnimInterpolatorSetCurrentAnim(RtAnimInterpolator *animI, RtAnimAnimation *anim);
+extern RwBool RtAnimInterpolatorSubAnimTime(RtAnimInterpolator *interp, RwReal time);
+extern RwBool RtAnimInterpolatorAddAnimTime(RtAnimInterpolator *interp, RwReal time);
+extern RwBool RtAnimAnimationMakeDelta(RtAnimAnimation *animation, RwInt32 numNodes, RwReal time);
+extern RwBool RtAnimInterpolatorBlendSubInterpolator(RtAnimInterpolator *outAnim, RtAnimInterpolator *inAnim1,
+                                                     RtAnimInterpolator *inAnim2, RwReal alpha);
+extern void RtAnimAnimationFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc);
 extern RwBool RtAnimInitialize(void);
-extern RwBool RtAnimRegisterInterpolationScheme(RtAnimInterpolatorInfo *interpolatorInfo);
+extern RwBool RtAnimRegisterInterpolationScheme(RtAnimInterpolatorInfo *interpInfo);
 extern RtAnimInterpolatorInfo *RtAnimGetInterpolatorInfo(RwInt32 typeID);
 extern RtAnimAnimation *RtAnimAnimationCreate(RwInt32 typeID, RwInt32 numFrames, RwInt32 flags, RwReal duration);
 extern RwBool RtAnimAnimationDestroy(RtAnimAnimation *animation);
-extern RwBool RtAnimInterpolatorSetCurrentAnim(RtAnimInterpolator *animI, RtAnimAnimation *anim);
+extern RtAnimAnimation *RtAnimAnimationRead(const RwChar *filename);
+extern RwBool RtAnimAnimationWrite(const RtAnimAnimation *animation, const RwChar *filename);
+extern RwBool RtAnimAnimationStreamWrite(const RtAnimAnimation *animation, RwStream *stream);
+extern RwInt32 RtAnimAnimationStreamGetSize(const RtAnimAnimation *animation);
+extern RwInt32 RtAnimAnimationGetNumNodes(const RtAnimAnimation *animation);
+extern RtAnimInterpolator *RtAnimInterpolatorCreate(RwInt32 numNodes, RwInt32 maxInterpKeyFrameSize);
+extern void RtAnimInterpolatorDestroy(RtAnimInterpolator *anim);
+extern RwBool RtAnimInterpolatorSetKeyFrameCallBacks(RtAnimInterpolator *anim, RwInt32 keyFrameTypeID);
+extern void RtAnimInterpolatorSetAnimLoopCallBack(RtAnimInterpolator *anim, RtAnimCallBack callBack, void *data);
+extern void RtAnimInterpolatorSetAnimCallBack(RtAnimInterpolator *anim, RtAnimCallBack callBack, RwReal time,
+                                              void *data);
+extern RwBool RtAnimInterpolatorCopy(RtAnimInterpolator *outAnim, RtAnimInterpolator *inAnim);
+extern RwBool RtAnimInterpolatorSetCurrentTime(RtAnimInterpolator *anim, RwReal time);
+extern RwBool RtAnimInterpolatorBlend(RtAnimInterpolator *outAnim, RtAnimInterpolator *inAnim1,
+                                      RtAnimInterpolator *inAnim2, RwReal alpha);
+extern RwBool RtAnimInterpolatorAddTogether(RtAnimInterpolator *outAnim, RtAnimInterpolator *inAnim1,
+                                            RtAnimInterpolator *inAnim2);
+extern RtAnimInterpolator *RtAnimInterpolatorCreateSubInterpolator(RtAnimInterpolator *parentAnim, RwInt32 startNode,
+                                                                   RwInt32 numNodes, RwInt32 maxInterpKeyFrameSize);
+extern RwBool RtAnimInterpolatorAddSubInterpolator(RtAnimInterpolator *outAnim, RtAnimInterpolator *mainAnim,
+                                                   RtAnimInterpolator *subAnim);
 extern void RtAnimBlendKeyFrameApply(void *result, void *voidIFrame);
 #ifdef __cplusplus
 }
