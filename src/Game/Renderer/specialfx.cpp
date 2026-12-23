@@ -2481,7 +2481,10 @@ void CCheckpoints::DeleteCP(uint32 nIdentifier, uint16 nType)
 CVector CMirrors::MirrorNormal;
 static RwIm2DVertex MirrorVertex[MIRROR_NUM_VERTICES];
 
-void CMirrors::ShutDown()
+// Destroys the buffers as ShutDown does, with ShutDown's statements written out: the PS2 has it ahead of ShutDown
+// (2f9d10, 2f9d60) with ShutDown's code, and Metrowerks inlines only functions defined earlier (outside defer_codegen,
+// which writes them in reverse). PC's calls ShutDown (its out-of-line copy, 723050, comes after ShutDown's).
+void CMirrors::Init()
 {
     if (pBuffer)
     {
@@ -2498,12 +2501,21 @@ void CMirrors::ShutDown()
     MirrorFlags = MIRROR_FLAGS_NONE;
 }
 
-// PC's also destroys the buffers, by calling ShutDown: its out-of-line copy (723050) comes after ShutDown's, and
-// CSpecialFX::Init has the same code inlined where Android calls it. Out of the original's order: the PS2 has it ahead
-// of ShutDown (2f9d10, 2f9d60) with ShutDown inlined, which Metrowerks only does with ShutDown defined first
-void CMirrors::Init()
+void CMirrors::ShutDown()
 {
-    ShutDown();
+    if (pBuffer)
+    {
+        RwRasterDestroy(pBuffer);
+        pBuffer = NULL;
+    }
+    if (pZBuffer)
+    {
+        RwRasterDestroy(pZBuffer);
+        pZBuffer = NULL;
+    }
+
+    TypeOfMirror = MIRTYPE_NONE;
+    MirrorFlags = MIRROR_FLAGS_NONE;
 }
 
 // after TrafficLights* and C3dMarkers::Init's strings, as Android defines it (its specialfx.cpp:2286) and the exe has it

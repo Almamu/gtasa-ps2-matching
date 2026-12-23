@@ -212,11 +212,17 @@ RwBool _rtDictDestruct(RtDict *dict)
     return TRUE;
 }
 
-/* Inferred shared destruction implementation (helper name invented); the reader inlines this cleanup. */
-static inline RwBool DestroyDictionary(RtDict *dict)
+/* Defined ahead of the reader, which inlines it (0x004FCDC0): small enough for ee-gcc to hold back, it comes out
+   with the other held-back functions in rtdict.h's order, between RtDictSchemaSetCurrentDict and RtDictAddEntry
+   (0x004FD700), as the original's. The schema is read into a local for the current-dictionary test only: the rest
+   reads it through dict again (the game reloads it after the test), and the local keeps the function under the
+   limit (71 of 72 insns, one under going through dict->schema twice). */
+RwBool RtDictDestroy(RtDict *dict)
 {
-    if (dict == dict->schema->current)
-        dict->schema->current = NULL;
+    RtDictSchema *schema = dict->schema;
+
+    if (dict == schema->current)
+        schema->current = NULL;
 
     RtDictSchemaRemoveDict(dict->schema, dict);
     _rtDictDestruct(dict);
@@ -336,7 +342,7 @@ RwUInt32 RtDictStreamGetSize(const RtDict *dict)
     return size;
 }
 
-/* The reader inlines dictionary destruction (0x004FCDC0); the public wrapper also keeps its out-of-line ABI.
+/* The reader inlines RtDictDestroy (0x004FCDC0).
    Moving all loop invariants retains the globals address, allocation hint and -1 sentinel across this loop. */
 RtDict *RtDictSchemaStreamReadDict(RtDictSchema *schema, RwStream *stream)
 {
@@ -366,7 +372,7 @@ RtDict *RtDictSchemaStreamReadDict(RtDictSchema *schema, RwStream *stream)
         if (!RwStreamFindChunk(stream, schema->entryChunkType, &size, &version) ||
             (entry = schema->streamReadCB(stream)) == NULL)
         {
-            DestroyDictionary(dict);
+            RtDictDestroy(dict);
             return NULL;
         }
 
@@ -416,11 +422,6 @@ const RtDict *RtDictStreamWrite(const RtDict *dict, RwStream *stream)
     }
 
     return dict;
-}
-
-RwBool RtDictDestroy(RtDict *dict)
-{
-    return DestroyDictionary(dict);
 }
 
 RtDict *_rtDictSchemaInitDict(RtDictSchema *schema, RtDict *dict)

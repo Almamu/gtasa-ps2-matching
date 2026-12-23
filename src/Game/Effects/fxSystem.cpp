@@ -358,30 +358,20 @@ bool8 FxSystem_c::IsVisible()
     return true;
 }
 
-// defined ahead of Update, which inlines it (0x3D5F50); the original has it after CopyParentMatrix (0x3D67F0), which
-// Metrowerks only gives a later function's inlining with defer_codegen (that also reverses the file's emission order)
-void FxSystem_c::GetCompositeMatrix(RwMatrix *compMat)
-{
-
-    if (m_parentMat == NULL)
-    {
-        *compMat = m_offsetMat;
-    }
-    else
-    {
-        RwMatrixMultiply(compMat, &m_offsetMat, m_parentMat);
-    }
-
-}
-
 // The PS2's works out the matrix and the distance before the kill tests (0x3D5F50-0x3D6070), and culls with one
-// expression; the inline depth is enough for IsVisible's frustum test, inlined (0x3D60EC)
+// expression; the inline depth is enough for IsVisible's frustum test, inlined (0x3D60EC). The composite matrix is
+// written out here, as GetCompositeMatrix works it out: the original has GetCompositeMatrix after CopyParentMatrix
+// (0x3D67F0), and Metrowerks inlines only functions defined earlier (outside defer_codegen, which writes them in
+// reverse).
 #pragma push
 #pragma inline_depth(8)
 bool8 FxSystem_c::Update(RwCamera *camPtr, float deltaTime)
 {
     RwMatrix compositeMat;
-    GetCompositeMatrix(&compositeMat);
+    if (m_parentMat == NULL)
+        compositeMat = m_offsetMat;
+    else
+        RwMatrixMultiply(&compositeMat, &m_offsetMat, m_parentMat);
 
     float prevDistToCam = m_distToCam;
     RwV3d *camPos = &RwFrameGetMatrix(RwCameraGetFrame(camPtr))->pos;
@@ -491,6 +481,18 @@ void FxSystem_c::CopyParentMatrix()
     *m_parentMat = *parentMat;
 
     m_allocatedParentMat = true;
+}
+
+void FxSystem_c::GetCompositeMatrix(RwMatrix *compMat)
+{
+    if (m_parentMat == NULL)
+    {
+        *compMat = m_offsetMat;
+    }
+    else
+    {
+        RwMatrixMultiply(compMat, &m_offsetMat, m_parentMat);
+    }
 }
 
 int32 FxSystem_c::GetPlayStatus()

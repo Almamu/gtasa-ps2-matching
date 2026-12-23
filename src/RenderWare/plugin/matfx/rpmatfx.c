@@ -7,7 +7,6 @@ static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/plugin/ma
 
 /* The file's own functions gcc writes at the end of the file (small enough to inline), declared in the order it
  * writes them (the API's are rpmatfx.h's, in its order) */
-rpMatFXMaterialData *MatFXMaterialDataClean(rpMatFXMaterialData *materialData);
 RwStream *_rpMatFXStreamWriteTexture(RwStream *stream, const RwTexture *texture);
 RwStream *_rpMatFXStreamReadTexture(RwStream *stream, RwTexture **texture);
 RwUInt32 _rpMatFXStreamSizeTexture(const RwTexture *texture);
@@ -239,6 +238,59 @@ RwUInt32 _rpMatFXStreamSizeTexture(const RwTexture *texture)
         size += rwCHUNKHEADERSIZE + RwTextureStreamGetSize(texture);
 
     return size;
+}
+
+/* Too big for ee-gcc to hold back for inlining (73 insns of 72), so it's written here, first of the file's functions
+   (0x398AA0), as the original's */
+rpMatFXMaterialData *MatFXMaterialDataClean(rpMatFXMaterialData *materialData)
+{
+    RwUInt8 pass;
+
+    for (pass = rpSECONDPASS; pass < rpMAXPASS; pass++)
+    {
+        switch (materialData->data[pass].flag)
+        {
+        case rpMATFXEFFECTNULL:
+            break;
+        case rpMATFXEFFECTBUMPMAP:
+        {
+            MatFXBumpMapData *bumpMapData = &materialData->data[pass].data.bumpMap;
+
+            if (bumpMapData->texture)
+                RwTextureDestroy(bumpMapData->texture);
+
+            if (bumpMapData->bumpTexture)
+                RwTextureDestroy(bumpMapData->bumpTexture);
+        }
+        break;
+        case rpMATFXEFFECTENVMAP:
+        {
+            MatFXEnvMapData *envMapData = &materialData->data[pass].data.envMap;
+
+            if (envMapData->texture)
+                RwTextureDestroy(envMapData->texture);
+        }
+        break;
+        case rpMATFXEFFECTDUAL:
+            if (materialData->data[pass].data.dual.texture)
+                RwTextureDestroy(materialData->data[pass].data.dual.texture);
+            break;
+        case rpMATFXEFFECTUVTRANSFORM:
+        {
+            MatFXUVAnimData *uvAnimData = &materialData->data[pass].data.uvAnim;
+
+            uvAnimData->baseTransform = NULL;
+            uvAnimData->dualTransform = NULL;
+        }
+        break;
+        default:
+            break;
+        }
+    }
+
+    memset(materialData, 0, sizeof(rpMatFXMaterialData));
+
+    return materialData;
 }
 
 void *MatFXMaterialCopy(void *dstObject, const void *srcObject, RwInt32 offset, RwInt32 size)
@@ -1120,61 +1172,6 @@ static RwInt32 MatFXWorldSectorStreamGetSize(const void *object, RwInt32 offsetI
         return sizeof(RwBool);
 
     return 0;
-}
-
-rpMatFXMaterialData *MatFXMaterialDataClean(rpMatFXMaterialData *materialData)
-{
-    RwUInt8 pass;
-
-    for (pass = rpSECONDPASS; pass < rpMAXPASS; pass++)
-    {
-        switch (materialData->data[pass].flag)
-        {
-        case rpMATFXEFFECTNULL:
-            break;
-        case rpMATFXEFFECTBUMPMAP:
-        {
-            MatFXBumpMapData *bumpMapData = &materialData->data[pass].data.bumpMap;
-
-            if (bumpMapData->texture)
-                RwTextureDestroy(bumpMapData->texture);
-
-            if (bumpMapData->bumpTexture)
-                RwTextureDestroy(bumpMapData->bumpTexture);
-        }
-        break;
-        case rpMATFXEFFECTENVMAP:
-        {
-            MatFXEnvMapData *envMapData = &materialData->data[pass].data.envMap;
-
-            if (envMapData->texture)
-                RwTextureDestroy(envMapData->texture);
-        }
-        break;
-        case rpMATFXEFFECTDUAL:
-        {
-            MatFXDualData *dualData = &materialData->data[pass].data.dual;
-
-            if (dualData->texture)
-                RwTextureDestroy(dualData->texture);
-        }
-        break;
-        case rpMATFXEFFECTUVTRANSFORM:
-        {
-            MatFXUVAnimData *uvAnimData = &materialData->data[pass].data.uvAnim;
-
-            uvAnimData->baseTransform = NULL;
-            uvAnimData->dualTransform = NULL;
-        }
-        break;
-        default:
-            break;
-        }
-    }
-
-    memset(materialData, 0, sizeof(rpMatFXMaterialData));
-
-    return materialData;
 }
 
 

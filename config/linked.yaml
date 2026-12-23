@@ -142,6 +142,7 @@ main:
 - src/Game/Effects/fxManager.cpp
 - src/Game/Effects/fxMem.cpp
 - src/Game/Effects/fxPrim.cpp
+- src/Game/Effects/fxSystem.cpp
 - src/Game/Effects/fxUtils.cpp
 - src/Game/Event/EventGroup.cpp
 - src/Game/Event/EventSources.cpp
@@ -350,6 +351,7 @@ main:
 - src/RenderWare/plugin/hanim/rphanim.c
 - src/RenderWare/plugin/hanim/stdkey.c
 - src/RenderWare/plugin/hanim/stdkeystream.c
+- src/RenderWare/plugin/matfx/rpmatfx.c
 - src/RenderWare/plugin/matfx/sky2/effectpipesdriver.c
 - src/RenderWare/plugin/skin2/bsplit.c
 - src/RenderWare/plugin/skin2/rpskinapi.c
@@ -398,10 +400,12 @@ main:
 - src/RenderWare/src/plcore/rwgrp.c
 - src/RenderWare/src/plcore/rwstring.c
 - src/RenderWare/tool/anim/rtanim.c
+- src/RenderWare/tool/dict/rtdict.c
 - src/RenderWare/tool/quat/rtquat.c
 - src/RenderWare/tool/slerp/rtslerp.c
 - src/RenderWare/world/babinworapi.c
 - src/RenderWare/world/baclumpapi.c
+- src/RenderWare/world/bageometapi.c
 - src/RenderWare/world/balight.c
 - src/RenderWare/world/bamateri.c
 - src/RenderWare/world/bamatlst.c

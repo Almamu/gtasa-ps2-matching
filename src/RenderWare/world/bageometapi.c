@@ -497,16 +497,14 @@ static RwUInt32 GeometryStreamGetSizeActual(const RpGeometry *geometry)
 
         for (i = 0; i < geometry->numMorphTargets; i++)
         {
-            RpMorphTarget *morphTarget = &geometry->morphTarget[i];
-
             size += sizeof(RwSphere) + sizeof(RwBool) * 2;
 
-            if (morphTarget->verts)
+            if (geometry->morphTarget[i].verts)
             {
                 size += geometry->numVertices * sizeof(RwV3d);
             }
 
-            if (morphTarget->normals)
+            if (geometry->morphTarget[i].normals)
             {
                 size += geometry->numVertices * sizeof(RwV3d);
             }
@@ -922,6 +920,20 @@ RpGeometry *RpGeometryCreate(RwInt32 numVerts, RwInt32 numTriangles, RwUInt32 fo
     return geometry;
 }
 
+/* Too big for ee-gcc to hold back for inlining with GeometryStreamGetSizeActual expanded in it (74 insns of 72),
+   so it's written here, between RpGeometryCreate and RpGeometryStreamWrite (0x37B3B0), and RpGeometryStreamWrite
+   calls it */
+RwUInt32 RpGeometryStreamGetSize(const RpGeometry *geometry)
+{
+    RwUInt32 size;
+
+    size = GeometryStreamGetSizeActual(geometry) + rwCHUNKHEADERSIZE;
+    size += _rpMaterialListStreamGetSize(&geometry->matList) + rwCHUNKHEADERSIZE;
+    size += _rwPluginRegistryGetSize(&geometryTKList, geometry) + rwCHUNKHEADERSIZE;
+
+    return size;
+}
+
 const RpGeometry *RpGeometryStreamWrite(const RpGeometry *geometry, RwStream *stream)
 {
     RpGeometryChunkInfo geom;
@@ -1259,17 +1271,3 @@ RpGeometry *RpGeometryStreamRead(RwStream *stream)
     return geometry;
 }
 
-/* The original has this between RpGeometryCreate and RpGeometryStreamWrite (0x37B3B0), written where it's defined:
-   its source was presumably just too big for ee-gcc to hold back for inlining (RpGeometryStreamWrite calls it). This
-   one is an instruction under the limit, so it's defined after RpGeometryStreamWrite to keep the call, and comes out
-   with the held-back functions instead (first of them: rpworld.h declares it ahead of the others). */
-RwUInt32 RpGeometryStreamGetSize(const RpGeometry *geometry)
-{
-    RwUInt32 size;
-
-    size = GeometryStreamGetSizeActual(geometry) + rwCHUNKHEADERSIZE;
-    size += _rpMaterialListStreamGetSize(&geometry->matList) + rwCHUNKHEADERSIZE;
-    size += _rwPluginRegistryGetSize(&geometryTKList, geometry) + rwCHUNKHEADERSIZE;
-
-    return size;
-}
