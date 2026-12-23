@@ -6,13 +6,6 @@
 #include <stdio.h>
 #include <string.h>
 
-float TRANSMISSION_FREE_ACCELERATION = 0.1f;
-float TRANSMISSION_SMOOTHER_FRAC = 0.85f;
-float TRANSMISSION_AI_CHEAT_MULT = 1.2f;
-float TRANSMISSION_NITROS_MULT = 2.0f;
-float TRANSMISSION_AI_CHEAT_INERTIA_MULT = 0.75f;
-float TRANSMISSION_NITROS_INERTIA_MULT = 0.5f;
-
 // where between two gears' top speeds the box changes down and up: the DWARF's file-scope constants (Android's
 // Transmission.cpp:21-22). The file's own .rdata, after the header constants (871d4c)
 const float CHANGE_DOWN_RATIO = 0.42f;
@@ -93,6 +86,14 @@ void cTransmission::DisplayGearRatios()
 // reorders a plain chain. Android clamps fVal with a CLAMP of its own; Maths.h's CLAMP, a MAX of a MIN with the
 // comparisons constant first, gives the original's clamp.
 
+
+// after InitGearRatios' static, where the original's .sdata has them (Android defines them at the top)
+float TRANSMISSION_FREE_ACCELERATION = 0.1f;
+float TRANSMISSION_SMOOTHER_FRAC = 0.85f;
+float TRANSMISSION_AI_CHEAT_MULT = 1.2f;
+float TRANSMISSION_NITROS_MULT = 2.0f;
+float TRANSMISSION_AI_CHEAT_INERTIA_MULT = 0.75f;
+float TRANSMISSION_NITROS_INERTIA_MULT = 0.5f;
 
 float cTransmission::CalculateDriveAcceleration(const float &fThrottleSetting, uint8 &nCurrentGear,
                                                 float &fGearChangeCount, const float &v, float *pEngineRevs,

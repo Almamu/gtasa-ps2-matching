@@ -184,7 +184,7 @@ bool CVehicle::s_bPlaneGunsEjectShellCasings;
 int32 vehicleUnreferencedWord;
 
 // The file's .data (8d3498-8d3670) is in Android's line order (libGTASA's DWARF): CVehicle's tweak values, the wheels'
-// burst and spin values, the bike's, the autogyro's and the rotor's, the damage speeds, the driving animations and the
+// burst and spin values, the bike's, the damage speeds, the driving animations and the
 // differential's springs. PC adds ROTOR_AUDIO_IMPACT_TIME_MIN/MAX
 // with the rotor's. A global whose value is 0 goes to .bss, so DIFF_DAMP_MULT_X/Z and ROT_DAMP_MULT_Y aren't here.
 float CVehicle::WHEELSPIN_TARGET_RATE = 1.0f;
@@ -204,19 +204,6 @@ float WS_ALREADY_SPINNING_LOSS = 0.2f;
 float fBurstBikeTyreMod = 0.05f;
 float fBurstBikeSpeedMax = 0.12f;
 float fTweakBikeWheelTurnForce = 2.0f;
-
-float AUTOGYRO_ROTORSPIN_MULT = 0.006f;
-float AUTOGYRO_ROTORSPIN_MULTLIMIT = 0.25f;
-float AUTOGYRO_ROTORSPIN_DAMP = 0.997f;
-float AUTOGYRO_ROTORLIFT_MULT = 4.5f;
-float AUTOGYRO_ROTORLIFT_FALLOFF = 0.75f;
-float AUTOGYRO_ROTORTILT_ANGLE = 0.25f;
-
-float ROTOR_SEMI_THICKNESS = 0.05f;
-// PC reads the sound delay's range from these (Android has the literals 150 and 250); the names are libGTASA's DWARF
-// globals of Vehicle.cpp:4297-4298, between ROTOR_AUDIO_IMPACT_PLAYER_POS_OFFSET and ROTOR_LAST_COL_TIME
-int32 ROTOR_AUDIO_IMPACT_TIME_MIN = 150;
-int32 ROTOR_AUDIO_IMPACT_TIME_MAX = 250;
 
 // Android's: nothing on PC reads them
 float fSpeedMult[6] = {0.8f, 0.75f, 0.85f, 0.9f, 0.85f, 0.85f};
@@ -2363,6 +2350,14 @@ bool8 CVehicle::CarHasRoof() const
     return true;
 }
 
+// after CarHasRoof, as Android has them: the original's .sdata has them after ActivateBomb's strings
+float AUTOGYRO_ROTORSPIN_MULT = 0.006f;
+float AUTOGYRO_ROTORSPIN_MULTLIMIT = 0.25f;
+float AUTOGYRO_ROTORSPIN_DAMP = 0.997f;
+float AUTOGYRO_ROTORLIFT_MULT = 4.5f;
+float AUTOGYRO_ROTORLIFT_FALLOFF = 0.75f;
+float AUTOGYRO_ROTORTILT_ANGLE = 0.25f;
+
 // inlined into FlyingControl on the PS2 (16c9f0), which takes a larger auto-inline size than Metrowerks' default
 #pragma auto_inline on
 #pragma push
@@ -2946,6 +2941,9 @@ void CVehicle::FlyingControl(eFlightModel nType, float fYawControl, float fPitch
         m_vecTurnSpeed = 0.2f * m_vecTurnSpeed / CMaths::Sqrt(fLimitSpeedVals);
 }
 
+// here, as Android has it
+float ROTOR_SEMI_THICKNESS = 0.05f;
+
 bool CVehicle::DoBladeCollision(CVector vecPos, CMatrix &mat, int16 nAxisDirn, float fRadius, float fImpactMult)
 {
     CVector vecMin(-fRadius, -fRadius, -fRadius);
@@ -3018,6 +3016,11 @@ bool CVehicle::DoBladeCollision(CVector vecPos, CMatrix &mat, int16 nAxisDirn, f
 
     return bHitSomething;
 }
+
+// PC reads the sound delay's range from these (Android has the literals 150 and 250); the names are libGTASA's DWARF
+// globals of Vehicle.cpp:4297-4298, between ROTOR_AUDIO_IMPACT_PLAYER_POS_OFFSET and ROTOR_LAST_COL_TIME
+int32 ROTOR_AUDIO_IMPACT_TIME_MIN = 150;
+int32 ROTOR_AUDIO_IMPACT_TIME_MAX = 250;
 
 // PC differs from Android in: bPlayCollisionSound is set as soon as a collision passes the offset test; the wheel's
 // angular velocity is negated with *= -1.0f.
@@ -4220,9 +4223,10 @@ void CVehicle::AddWaterSplashParticles()
 void CVehicle::AddExhaustParticles()
 {
     // statics of this function (Android's fDoExtraGasCar is a local): the original has them among the functions'
-    // statics, between DoBoatSplashes' and DoHeadLightEffect's (8d367c, 8d3680), not in the file's own .data
-    static float fDoExtraGasCar = 0.5f;
+    // statics, between DoBoatSplashes' and DoHeadLightEffect's, not in the file's own .data, in Android's order
+    // (PC's are the other way round: 8d367c, 8d3680)
     static float fDoExhaustLimitCar = 2.5f;
+    static float fDoExtraGasCar = 0.5f;
 
     if (m_nFlags.bOffscreen)
         return;

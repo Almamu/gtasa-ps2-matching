@@ -187,10 +187,6 @@ static bool gDisableCopsOnBikes;
 static int32 gTimeBeforeChangeVehicles;
 static bool gbForceLayerRead;
 static int32 gForcedLayer;  // not in Android's
-static CLink<CEntity *> *pCurrentRenderLink;
-Int32 timeBeforeNextLoad;
-Int32 timeBeforeNextGangLoad;
-Int32 CurrentGangMemberToLoad;
 uint32 CStreaming::ms_memoryAvailable = 25600000;
 int32 CStreaming::desiredNumVehiclesLoaded = 12;
 
@@ -2262,6 +2258,9 @@ CLink<CEntity *> *CStreaming::AddEntity(CEntity *pEntity)
     return pLink;
 }
 
+// here, after LoadAllRequestedModels' static, as the original's .sbss has it
+static CLink<CEntity *> *pCurrentRenderLink;
+
 void CStreaming::StartRenderEntities()
 {
     pCurrentRenderLink = ms_rwObjectInstances.GetFirst();
@@ -3118,6 +3117,11 @@ int32 CStreaming::GetDefaultCabDriverModel()
 
     return gCabDriverList[lastCabbie];
 }
+
+// after GetDefaultCabDriverModel's static, as Android has them and the original's .sbss does
+Int32 timeBeforeNextLoad;
+Int32 timeBeforeNextGangLoad;
+Int32 CurrentGangMemberToLoad;
 
 int32 CStreaming::GetDefaultFireEngineModel()
 {

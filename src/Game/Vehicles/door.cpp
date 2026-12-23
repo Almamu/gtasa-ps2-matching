@@ -17,11 +17,6 @@
 // popped door's random 0.75 to 1.5 of POP_OPEN_DOOR_ACCEL_LIMIT
 
 float CDoor::DOOR_SPEED_MAX_CAPPED = 0.5f;
-float CBouncingPanel::BOUNCE_SPRING_DAMP_MULT = 0.95f;
-float CBouncingPanel::BOUNCE_SPRING_RETURN_MULT = 0.1f;
-float CBouncingPanel::BOUNCE_VEL_CHANGE_LIMIT = 0.1f;
-float CBouncingPanel::BOUNCE_HANGING_DAMP_MULT = 0.98f;
-float CBouncingPanel::BOUNCE_HANGING_RETURN_MULT = 0.02f;
 
 // Each is read by one function and they sit together in .rdata, with 0.97 and 0.98 there twice and a mov for some, so
 // they aren't literals: the names are ours, from their addresses
@@ -240,6 +235,13 @@ bool CDoor::ProcessImpact(CVehicle *pVehicle, CVector &vecOldMoveSpeed, CVector 
 
     return false;
 }
+
+// after ProcessImpact and its static, where the original's .sdata has them (Android defines them at the top)
+float CBouncingPanel::BOUNCE_SPRING_DAMP_MULT = 0.95f;
+float CBouncingPanel::BOUNCE_SPRING_RETURN_MULT = 0.1f;
+float CBouncingPanel::BOUNCE_VEL_CHANGE_LIMIT = 0.1f;
+float CBouncingPanel::BOUNCE_HANGING_DAMP_MULT = 0.98f;
+float CBouncingPanel::BOUNCE_HANGING_RETURN_MULT = 0.02f;
 
 void CDoor::Open(float fAngRatio)
 {

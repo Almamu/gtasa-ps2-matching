@@ -73,23 +73,6 @@ float WiderTargetAngleCone = 140.0f;
 float ConeShift = 3.0f;
 int nTestPlayerWeaponAccuracy = 95;
 float fTestPlayerWeaponReAimRate = 0.94f;
-float PLAYER_SPRINT_TAPADD = 4.0f;
-float PLAYER_SPRINT_HOLDSUB = 0.7f;
-float PLAYER_SPRINT_RELEASESUB = 0.2f;
-float PLAYER_SPRINT_THRESHOLD = 5.0f;
-
-struct SprintControlData
-{
-    float fTapAdd;
-    float fHoldSub;
-    float fReleaseSub;
-    float fThreshhold;
-    float fMaxLimit;
-    float fEnergyRateStd;
-    float fEnergyRateBashing;
-    float fResultMult;
-};
-
 bool abTempNeverLeavesGroup[CPedGroupMembership::MAX_NUM_MEMBERS];
 
 static const float CHAINGUN_SPINUP_RATE = 0.025f;
@@ -2586,8 +2569,25 @@ bool CPlayerPed::HandleSprintEnergy(bool bSprint, float fRate)
     return false;
 }
 
-// defined ahead of ControlButtonSprint, as Android has it: the PS2 original's .data has it after the file's earlier
-// literals (playidles)
+// defined ahead of ControlButtonSprint, as Android has them: the PS2 original's .sdata has the threshold after the
+// file's earlier strings (CODEPLR), and its .data the table after its earlier literals (playidles)
+float PLAYER_SPRINT_TAPADD = 4.0f;
+float PLAYER_SPRINT_HOLDSUB = 0.7f;
+float PLAYER_SPRINT_RELEASESUB = 0.2f;
+float PLAYER_SPRINT_THRESHOLD = 5.0f;
+
+struct SprintControlData
+{
+    float fTapAdd;
+    float fHoldSub;
+    float fReleaseSub;
+    float fThreshhold;
+    float fMaxLimit;
+    float fEnergyRateStd;
+    float fEnergyRateBashing;
+    float fResultMult;
+};
+
 SprintControlData PLAYER_SPRINT_SET[4] = {
     {4.0f, 0.7f, 0.2f, 5.0f, 10.0f, 1.0f, 0.5f, 0.3f},
     {4.0f, 0.7f, 0.2f, 5.0f, 10.0f, 0.0f, 0.4f, 1.0f},

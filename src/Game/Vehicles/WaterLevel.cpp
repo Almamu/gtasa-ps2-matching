@@ -78,9 +78,9 @@ RwRGBA CWaterLevel::m_WaterFogCol = {255, 255, 255, 5};
 RwRGBA CWaterLevel::m_WaterFogInsideCol = {255, 255, 255, 40};
 float CWaterLevel::m_fWaterFogInsideFadeSpeed = 0.04f;
 
-// The file's initialised globals are all here, as the original's .data has them in this order (8d37d0-8d3938): the
-// DWARF's line order (bSplitBigPolys 185, fWave2InvLength 1714, AlphaMain 1734, nWakeAlpha 1739, TEXTURE_SCALE_HIGHLIGHT
-// 1758, MultX 2567, nMaskAlpha 4389, aAlphaFade 4714), then PC's own
+// The file's initialised globals are here and after WaterLevelInitialise, as PC's .data has them in this order
+// (8d37d0-8d3938): the DWARF's line order (bSplitBigPolys 185, fWave2InvLength 1714, AlphaMain 1734, nWakeAlpha 1739,
+// TEXTURE_SCALE_HIGHLIGHT 1758, MultX 2567, nMaskAlpha 4389, aAlphaFade 4714), then PC's own
 extern "C"
 {
     bool bSplitBigPolys = true;
@@ -91,60 +91,6 @@ extern "C"
     float fWave2NormScale = 0.5f;
     float fWave2Ampl = 0.1f;
 }
-
-static int32 AlphaMain = 160;
-
-// PC's second and third layers' alphas (90 and 255) are variables here (the DWARF's statics, lines 1735-1736)
-extern "C"
-{
-    int32 AlphaSecond = 90;
-    int32 HighLightAlpha = 255;
-    uint8 nWakeAlpha = 192;
-    float fUnder1 = 4.0f;
-    float fUnder2 = 2.5f;
-    float fUnder3 = 1.5f;
-    float CurrentTextureShiftU = 0.5f;
-    float CurrentTextureShiftV = 0.5f;
-    float CurrentTextureShiftSecondU = 0.5f;
-    float CurrentTextureShiftSecondV = 0.5f;
-    // the highlight layer's texture scale (Android's 0.1f), a variable on PC (the DWARF's static, line 1758)
-    float TEXTURE_SCALE_HIGHLIGHT = 0.1f;
-    // real name unknown: nothing on PC reads these three values and 32 floats, between TEXTURE_SCALE_HIGHLIGHT and
-    // MultX in the original's .data, with no counterpart in Android or the DWARF (was part of unk_8d3834); cl 8-aligns
-    // an array this large, as the original's zeros before it say
-    int32 nUnusedWaterValue1 = 1;
-    float fUnusedWaterValue2 = 5.0f;
-    int32 nUnusedWaterValue3 = 100;
-    float aUnusedWaterValues[32] = {0.3f,  0.12f, 0.87f, 0.39f, 0.84f, 0.23f, 0.03f, 0.94f, 0.34f, 0.76f, 0.55f,
-                                    0.92f, 0.27f, 0.45f, 0.92f, 0.5f,  0.76f, 0.49f, 0.12f, 0.65f, 0.44f, 0.87f,
-                                    0.77f, 0.43f, 0.12f, 0.06f, 0.87f, 0.43f, 0.55f, 0.66f, 0.34f, 0.0f};
-}
-
-extern "C"
-{
-    uint8 nMaskAlpha = 230;
-}
-
-// PC's shading scale and offset (0.65 and 0.27 in Android's code) are variables here; their names are unknown
-// real name unknown: named from its use in CWaterLevel::CalculateWavesForCoordinate (was unk_8d3920)
-float fShadingOffset = 0.27f;
-// real name unknown: named from its use in CWaterLevel::CalculateWavesForCoordinate (was unk_8d3924)
-float fShadingScale = 0.65f;
-
-// PC's: the highlight's random range (0.01f), the water's scroll speed (Android's 0.04f), the texture address mode
-// (rwTEXTUREADDRESSWRAP) and the detailed sea bed's distance (600.0f) are variables
-extern "C"
-{
-    // real name unknown: named from its use in CWaterLevel::RenderWater (was unk_8d3934)
-    float fDetailedSeaBedDist = 600.0f;
-    // real name unknown: named from its use in CWaterLevel::RenderWater (was unk_8d3930)
-    int32 nWaterTextureAddress = 1;
-    // real name unknown: named from its use in CWaterLevel::RenderWater (was unk_8d392c)
-    float fTextureScrollSpeed = 0.04f;
-    // real name unknown: named from its use in CWaterLevel::RenderWater (was unk_8d3928)
-    float fHighLightRandomRange = 0.01f;
-}
-
 
 bool IsOnScreen(const CVector &In, float Radius, bool ClipFarPlane);
 
@@ -356,6 +302,61 @@ void CWaterLevel::WaterLevelInitialise()
 
     CTxdStore::PopCurrentTxd();
 }
+
+// after WaterLevelInitialise's strings, as the original's .sdata and .data have them
+static int32 AlphaMain = 160;
+
+// PC's second and third layers' alphas (90 and 255) are variables here (the DWARF's statics, lines 1735-1736)
+extern "C"
+{
+    int32 AlphaSecond = 90;
+    int32 HighLightAlpha = 255;
+    uint8 nWakeAlpha = 192;
+    float fUnder1 = 4.0f;
+    float fUnder2 = 2.5f;
+    float fUnder3 = 1.5f;
+    float CurrentTextureShiftU = 0.5f;
+    float CurrentTextureShiftV = 0.5f;
+    float CurrentTextureShiftSecondU = 0.5f;
+    float CurrentTextureShiftSecondV = 0.5f;
+    // the highlight layer's texture scale (Android's 0.1f), a variable on PC (the DWARF's static, line 1758)
+    float TEXTURE_SCALE_HIGHLIGHT = 0.1f;
+    // real name unknown: nothing on PC reads these three values and 32 floats, between TEXTURE_SCALE_HIGHLIGHT and
+    // MultX in the original's .data, with no counterpart in Android or the DWARF (was part of unk_8d3834); cl 8-aligns
+    // an array this large, as the original's zeros before it say
+    int32 nUnusedWaterValue1 = 1;
+    float fUnusedWaterValue2 = 5.0f;
+    int32 nUnusedWaterValue3 = 100;
+    float aUnusedWaterValues[32] = {0.3f,  0.12f, 0.87f, 0.39f, 0.84f, 0.23f, 0.03f, 0.94f, 0.34f, 0.76f, 0.55f,
+                                    0.92f, 0.27f, 0.45f, 0.92f, 0.5f,  0.76f, 0.49f, 0.12f, 0.65f, 0.44f, 0.87f,
+                                    0.77f, 0.43f, 0.12f, 0.06f, 0.87f, 0.43f, 0.55f, 0.66f, 0.34f, 0.0f};
+}
+
+extern "C"
+{
+    uint8 nMaskAlpha = 230;
+}
+
+// PC's shading scale and offset (0.65 and 0.27 in Android's code) are variables here; their names are unknown
+// real name unknown: named from its use in CWaterLevel::CalculateWavesForCoordinate (was unk_8d3920)
+float fShadingOffset = 0.27f;
+// real name unknown: named from its use in CWaterLevel::CalculateWavesForCoordinate (was unk_8d3924)
+float fShadingScale = 0.65f;
+
+// PC's: the highlight's random range (0.01f), the water's scroll speed (Android's 0.04f), the texture address mode
+// (rwTEXTUREADDRESSWRAP) and the detailed sea bed's distance (600.0f) are variables
+extern "C"
+{
+    // real name unknown: named from its use in CWaterLevel::RenderWater (was unk_8d3934)
+    float fDetailedSeaBedDist = 600.0f;
+    // real name unknown: named from its use in CWaterLevel::RenderWater (was unk_8d3930)
+    int32 nWaterTextureAddress = 1;
+    // real name unknown: named from its use in CWaterLevel::RenderWater (was unk_8d392c)
+    float fTextureScrollSpeed = 0.04f;
+    // real name unknown: named from its use in CWaterLevel::RenderWater (was unk_8d3928)
+    float fHighLightRandomRange = 0.01f;
+}
+
 
 void CWaterLevel::FixVertexOnToLine(CWaterVertex *pVertex, CWaterVertex *pLineVertex1, CWaterVertex *pLineVertex2,
                                     float *pTotalChange)

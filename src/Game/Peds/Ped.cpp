@@ -108,13 +108,6 @@ int32 CPed::nFarBlockedLosWaitTime = 3000;
 uint16 CPed::m_sGunFlashBlendStart = 10000;
 uint16 CPed::m_sGunFlashBlendOutRate = 10;
 
-// PC's own tweak values, after m_sGunFlashBlendOutRate in this file's .data (Android has the literals). The names are
-// libGTASA's DWARF globals of Ped.cpp:7069-7071, declared just ahead of CPed::PreRenderAfterTest, in the order it
-// scales the bones: the neck, the body (clavicles and spine), the upper arms
-static float fBikeNeckWobble = 0.2f;
-static float fBikeBodyWobble = 0.1f;
-static float fBikeUpperArmWobble = 0.2f;
-
 float fTempBikeY = 0.7f;
 float fTempBikeZ = 0.65f;
 
@@ -3586,6 +3579,13 @@ void CPed::PreRender()
         PreRenderAfterTest();
 }
 
+
+// PC's own tweak values (Android has the literals), after m_sGunFlashBlendOutRate in PC's .data. The names are
+// libGTASA's DWARF globals of Ped.cpp:7069-7071, declared just ahead of CPed::PreRenderAfterTest, where the original's
+// .sdata has them too, in the order it scales the bones: the neck, the body (clavicles and spine), the upper arms
+static float fBikeNeckWobble = 0.2f;
+static float fBikeBodyWobble = 0.1f;
+static float fBikeUpperArmWobble = 0.2f;
 
 // PC: the shadows go by the effects quality (no MobileSettings, area or vision test), the spin uses RADTODEG, the neck
 // bleeds four frames in eight, and the rain splashes have no sniper distance (Android's bVisibleForCamera and three
