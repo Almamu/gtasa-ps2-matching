@@ -244,6 +244,11 @@ def blob_runs(addrs: dict[str, int], covered: list[tuple[int, int]], provided: s
         if not lib and not named and (size <= 0x40 or size < 0x80 and region(vram) not in (".sbss", ".bss")
                                       and not any(image[vram + FILEOFF:vram + FILEOFF + size])):
             continue
+        # unnamed zeros under 8 bytes between library objects are the next object's alignment (mprec.o's .rodata
+        # after locale.o's, 0x00654DF4): the link pads there itself
+        if lib and not named and size < 8 and region(vram) not in (".sbss", ".bss") \
+                and not any(image[vram + FILEOFF:vram + FILEOFF + size]):
+            continue
         if runs and runs[-1][0] == reg and runs[-1][2] == vram:
             runs[-1][2] += size
         else:

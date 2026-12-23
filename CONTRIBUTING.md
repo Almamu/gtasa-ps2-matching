@@ -1364,6 +1364,9 @@ What it has shown so far:
   fitting the asm file there): RenderWare's `static const char rcsid[] = "@@(#)$Id: ...";` and the PS2 SDK
   libraries' `static char __ps2_libinfo__[16] = "PsIIlibsdr  3000";` (no NUL), in a gcc-built C file (g++ drops an
   unused static).
+- A header an ee-gcc C file includes needs `#ifndef` guards, not `#pragma once`: cpp hands cc1 CRLF lines, and SN's
+  cc1 silently drops everything after a `#pragma once\r`, so the unit compiles to an empty object with no error
+  (PS2DefaultPipelines.c's headers, PS2AtomicPipeline.h and the like).
 - An overlay's file can have data in main: the overlays share main's `$gp`, and the game's link put their files'
   small data (short strings, floats, small variables: OctTree.cpp's `ms_level`, the credits' names) in main's
   `.sdata`/`.sbss`. Main's unit of the same source file (`config/units/main/<path>.yaml`, compiled for main too; its
