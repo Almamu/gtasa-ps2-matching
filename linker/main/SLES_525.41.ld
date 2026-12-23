@@ -49065,7 +49065,6 @@ SECTIONS
         build/asm/main/data/data/D_00600430.rodata.s.o(.rodata);
         build/asm/main/data/data/skyVideoModes.rodata.s.o(.rodata);
         build/asm/main/data/data/skyBlendStates.rodata.s.o(.rodata);
-        build/asm/main/data/data/skyAlphaBlendTableDefault.rodata.s.o(.rodata);
         build/asm/main/data/data/saGStandards.rodata.s.o(.rodata);
         build/asm/main/data/data/dGSkyDevice.rodata.s.o(.rodata);
         build/asm/main/data/data/skyDefaultVifPrograms.rodata.s.o(.rodata);
@@ -55501,6 +55500,8 @@ SECTIONS
         build/asm/main/data/sdata/D_00667BD0.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667BD4.sdata.s.o(.sdata);
         build/asm/main/data/sdata/ps2AllDefaultMatCol.sdata.s.o(.sdata);
+        build/asm/main/data/sdata/D_00667BDC.sdata.s.o(.sdata);
+        build/asm/main/data/sdata/D_00667BE0.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667BE8.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667BF0.sdata.s.o(.sdata);
         build/asm/main/data/sdata/D_00667BF4.sdata.s.o(.sdata);

@@ -32,7 +32,12 @@ matched:
 - openVU1Batch2D
 - openVU1LightingBatch
 - openVU1MatrixBatch
+- runCmd128
+- skyCClipVect1
+- skyCClipVect2
 - skyCamSizeZScaleQW
+- skyClipVect1
+- skyClipVect2
 - skyColScale
 - skyColScaleModulated
 - skyDmaCnt0Tag
@@ -47,6 +52,7 @@ matched:
 - skyInstUnused2
 - skyInstUnused3
 - skyInstUnused4
+- skyNearClipQW
 - skyScreenCentreQW
 - skyScreenOffsetQW
 - skyTLClipperMode
@@ -65,7 +71,9 @@ matched:
 - skyVifBaseOffsetQW
 - skyVifFlush3QW
 - skyVifFlushHighQW
+- skyVifFlushQW
 - skyZShiftQW
+- skyZeroQW
 constants:
   initVu1DispatchStuff+0x1c4: 0x00663244
   initVu1DispatchStuff+0x1e8: 0x00663248

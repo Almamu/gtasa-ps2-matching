@@ -2,7 +2,7 @@
 # per-symbol build; edit by hand once that build is retired (CONTRIBUTING.md, "Building with make").
 # The objects of each link, in link order: the original's file order, which is the order mwld lays out every section
 # in (GROUP(ROOT) and the overlays' GROUP(<name>.pm)). obj/<source>.o is a compiled source, lib/<archive>/<member> an
-# SDK archive's member as it is (ARCHIVE.<archive> in the Makefile), temporary/ what link/temporary/ assembles.
+# SDK archive's member as it is (ARCHIVE.<archive> in the Makefile), link/<name>.o link/<name>.s assembled.
 # A new source goes where its code is in the original (by its functions' addresses); one that's in no list isn't
 # built.
 
@@ -253,7 +253,6 @@ MAIN_OBJECTS := \
 	obj/src/RenderWare/world/pipe/p2/sky2/fastim3d.c.o \
 	obj/src/RenderWare/world/pipe/p2/sky2/matinstance.c.o \
 	obj/src/RenderWare/world/pipe/p2/sky2/native.c.o \
-	temporary/blob_00667BD8.o \
 	obj/src/RenderWare/driver/sky2/ps2allatomic.c.o \
 	obj/src/RenderWare/driver/sky2/ps2allim3d.c.o \
 	obj/src/RenderWare/driver/sky2/ps2allmaterial.c.o \
@@ -405,7 +404,6 @@ MAIN_OBJECTS := \
 	obj/src/Game/Pipes/CarFXRenderer.cpp.o \
 	obj/src/Game/Objects/ProcObjects.cpp.o \
 	obj/src/Game/Renderer/PostEffects.cpp.o \
-	temporary/blob_0066C8A0.o \
 	obj/src/Game/RwStuff/RasterGs.cpp.o \
 	lib/libcdvd/cdvd000.o \
 	lib/libcdvd/cdvd011.o \
@@ -425,7 +423,7 @@ MAIN_OBJECTS := \
 	lib/libgcc/_moddi3.o \
 	lib/libgcc/_udivdi3.o \
 	lib/libgcc/_umoddi3.o \
-	temporary/blob_006531A0.o \
+	lib/libgcc/_thenan_df.o \
 	lib/libgcc/_floatdidf.o \
 	lib/libgcc/_floatdisf.o \
 	lib/libgcc/_fixunsdfdi.o \
@@ -475,7 +473,7 @@ MAIN_OBJECTS := \
 	lib/libm/s_cos.o \
 	lib/libm/s_fabs.o \
 	lib/libm/s_floor.o \
-	temporary/blob_00653FA0.o \
+	lib/libm/s_infconst.o \
 	lib/libm/s_isinf.o \
 	lib/libm/s_isnan.o \
 	lib/libm/s_scalbn.o \
@@ -541,8 +539,8 @@ MAIN_OBJECTS := \
 	lib/libgraph/graph022.o \
 	lib/libgraph/graph028.o \
 	lib/libdma/libdma.o \
-	temporary/blob_00654C40.o \
-	temporary/blob_0062AC88.o \
+	lib/libc/ctype_.o \
+	lib/libc/environ.o \
 	lib/libc/abort.o \
 	lib/libc/abs.o \
 	lib/libc/atof.o \
@@ -552,7 +550,6 @@ MAIN_OBJECTS := \
 	lib/libc/callocr.o \
 	lib/libc/closer.o \
 	lib/libc/dtoa.o \
-	temporary/blob_00654DA8.o \
 	lib/libc/envlock.o \
 	lib/libc/errno.o \
 	lib/libc/exit.o \
@@ -575,7 +572,7 @@ MAIN_OBJECTS := \
 	lib/libc/fwrite.o \
 	lib/libc/getenv.o \
 	lib/libc/getenv_r.o \
-	temporary/blob_0062AC98.o \
+	lib/libc/impure.o \
 	lib/libc/locale.o \
 	lib/libc/lseekr.o \
 	lib/libc/makebuf.o \
@@ -674,8 +671,7 @@ MAIN_OBJECTS := \
 	obj/src/Game/Audio/AEPoliceScannerAudioEntity.cpp.o \
 	obj/src/Game/Renderer/TexturedTrianglesAlternatePipelinePS2.cpp.o \
 	obj/src/Game/Control/replay.cpp.o \
-	temporary/absolute.o \
-	temporary/keep.o \
+	link/absolute.o \
 	obj/crt0_reginfo.o \
 
 
@@ -778,6 +774,5 @@ CUTSCENE_OBJECTS := \
 	obj/src/Game/Objects/CutsceneObject_overlay.cpp.o \
 	obj/src/Game/Renderer/CutsceneShadow.cpp.o \
 	obj/src/Game/Core/cutscenecamera.cpp.o \
-	temporary/blob_0066CD18.o \
 
 

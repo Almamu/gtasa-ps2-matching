@@ -2,42 +2,45 @@ src: src/RenderWare/driver/sky2/ps2allatomic.c
 compiler: ee-gcc2.95.3-136
 flags: -O2 -ffast-math -fstrict-aliasing -fmove-all-movables -funroll-loops -freduce-all-givs -fno-common
 matched:
-- nodePS2AllCSL
-- skyAtomicIndexTable
-- skyLightsPacket
-- RxNodeDefinitionGetPS2Atomic
-- RxPS2AllDefaultAtomicSetup
-- RxPS2AtomicSetMaterialPipeline
-- RxPS2AtomicSetSetupCallback
 - PS2AllNodeBody
-- PS2AllReInstance
-- RxPS2AtomicSetVIFOffset
 - PS2AllPipelineNodeInit
-- SkyLightsPacketAddLight
-- RpAtomicPS2AllObjInstanceTest
-- RpAtomicPS2AllLightingSetup
-- SkyLightsPacketAddMatrix
-- RpMeshPS2AllResEntryAllocCallBack
-- RpMeshPS2AllBridgeCallBack
-- RpAtomicPS2AllInstanceCallBack
-- RpMeshPS2AllMeshInstanceTestCallBack
-- gLightingPacketCursor
-- gLightingPacketQuadwordCount
+- PS2AllReInstance
 - RpAtomicPS2AllClear
 - RpAtomicPS2AllFrustumTest
 - RpAtomicPS2AllGatherMeshMetrics
 - RpAtomicPS2AllGatherObjMetrics
 - RpAtomicPS2AllGetMeshHeaderMeshCache
+- RpAtomicPS2AllInstanceCallBack
+- RpAtomicPS2AllLightingSetup
 - RpAtomicPS2AllMorphSetup
+- RpAtomicPS2AllObjInstanceTest
 - RpAtomicPS2AllPrimTypeTransTypeSetup
 - RpAtomicPS2AllResEntryAlloc
 - RpAtomicPS2AllTransformSetup
+- RpMeshPS2AllBridgeCallBack
+- RpMeshPS2AllInstanceCallBack
+- RpMeshPS2AllMeshInstanceTestCallBack
+- RpMeshPS2AllPostMeshCallBack
+- RpMeshPS2AllResEntryAllocCallBack
+- RxNodeDefinitionGetPS2Atomic
+- RxPS2AllDefaultAtomicSetup
+- RxPS2AtomicSetMaterialPipeline
+- RxPS2AtomicSetSetupCallback
+- RxPS2AtomicSetVIFOffset
 - SkyAddAtomicLight
 - SkyAddAtomicLightOnce
-- RpMeshPS2AllInstanceCallBack
+- SkyLightsPacketAddLight
+- SkyLightsPacketAddMatrix
 - SkySetAtomicColourModulation
-- RpMeshPS2AllPostMeshCallBack
+- gLightingPacketCursor
+- gLightingPacketQuadwordCount
+- nodePS2AllCSL
+- ps2AllAtomicUnused0
+- ps2AllAtomicUnused1
+- skyAtomicIndexTable
+- skyLightsPacket
 constants:
+  PS2AllNodeBody+0x1c0: 0x00667BD8
   _PS2All_csl: 0x00601320
   rcsid: 0x0064F940
 shared:

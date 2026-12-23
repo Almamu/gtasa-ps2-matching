@@ -80,7 +80,7 @@ def library_code(target: str) -> list[tuple[int, int]]:
     after it whose asm the build deleted for it (tools/build.py prune_libraries; nor a unit places them)"""
     if target not in _LIBRARY_CODE:
         t = build.TARGETS[target]
-        starts = {sections[".text"] for *_, sections in build.library_objects(target)}
+        starts = {sections[".text"] for *_, sections in build.library_objects(target) if ".text" in sections}
         matched = matched_addresses(target, build.symbol_addresses(t))
         objects = build.asm_objects(t)
         code = [(v, size) for v, size, kind in symbol_sizes(t) if kind in CODE]

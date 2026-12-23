@@ -533,7 +533,6 @@ typedef struct SkyMatNodeData
 
 /* the lights' upload packet: its VIF tag and up to 128 qwords of lights (name invented) */
 RwUInt128 skyLightsPacket[129];
-extern RwRGBA ps2AllDefaultMatCol[]; /* opaque white, a mesh's colour when the material doesn't modulate (name invented) */
 extern RwInt32 _rxPipelineGlobalsOffset;
 extern RwModuleInfo resourcesModule;
 extern void openVU1LightingBatch(RwMatrix *transform, RwReal *lights, RwUInt32 numQW);
@@ -896,7 +895,7 @@ RwBool PS2AllNodeBody(RxPipelineNode *self, const RxPipelineNodeParam *params)
         for (n = 0; n < meshHeader->numMeshes; n++)
         {
             RxPipeline *matPipe;
-            RwRGBA matCol = ps2AllDefaultMatCol[0];
+            RwRGBA matCol = {255, 255, 255, 255};
 
             matPipe = objPvtData->materialPipeline;
             if (!matPipe)
@@ -1697,3 +1696,8 @@ void RpAtomicPS2AllGatherMeshMetrics(RxPS2AllPipeData *ps2AllPipeData)
 {
 }
 
+
+/* two words at the end of the file's .sdata, after the node body's opaque white, that nothing refers to: unreferenced
+ * small static consts, which ee-gcc keeps (names invented) */
+static const RwInt32 ps2AllAtomicUnused0 = 0;
+static const RwInt32 ps2AllAtomicUnused1 = 0;

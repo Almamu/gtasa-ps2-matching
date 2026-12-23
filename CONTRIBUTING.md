@@ -1319,8 +1319,8 @@ files, VU sources with ee-dvp-as's own sections), takes the library objects from
 mwldps2 in the original's file order with dead stripping on, and writes `build/plain-link/report.txt`: per section
 and per overlay, where the link puts it against the original, how many symbols are at their original address and
 have the original's bytes, and the literal pool (mwld's `LITERAL`) against the original's. crt0 is the SDK's crt0.s
-(preprocessed without `__GNUC__`, assembled by Metrowerks' assembler, its `.reginfo` from ee-gcc's). What nothing
-builds yet (a few libc and soft-float data pieces) goes in as the original's bytes. A second link without the
+(preprocessed without `__GNUC__`, assembled by Metrowerks' assembler, its `.reginfo` from ee-gcc's). Nothing in it
+is the original's bytes. A second link without the
 link's local symbols (`-keep off`) writes `build/plain-link/SLES_525.41` and the `.PM` files, which the report
 compares with `iso/`: all nine are byte-identical. It doesn't change anything build.py produces.
 
@@ -1370,8 +1370,12 @@ header changes rebuild only what includes them. Its inputs are committed under `
   `obj/<source>.o` is a source, `lib/<archive>/<member>` an archive member (the Makefile's `ARCHIVE.<archive>`).
 - `flags.mk`: `COMPILER.<source>` for an EE GCC source (Metrowerks' is the default, ee-dvp-as a `.dsm`'s) and
   `FLAGS.<source>` where they aren't the compiler's default (`-O4,p`, `-O2`).
-- `temporary/`: TEMPORARY. The library data nothing builds yet, as the original's bytes (`.incbin iso/SLES_525.41`,
-  so `make` needs the game until it's gone), and the names the link needs that nothing defines.
+- `absolute.s`: the names the link needs that no object defines, as absolute symbols: those only code the link
+  strips refers to (PC code in the game's functions, a constructor the PS2 has no copy of) at 0, and
+  `gPDSPipelineRegistry`, a name inside PS2PDSRegistry.cpp's `gPDSPluginGlobals` that its code reaches as a symbol of
+  its own, at its address.
+
+`make` uses nothing from `iso/`.
 
 For now `config/units/` is the source of truth and `link/` is generated from it: after adding a source, changing a
 unit's flags or anything that moves the plain link, run `tools/plain-link.py` then `tools/gen-make-inputs.py`, and

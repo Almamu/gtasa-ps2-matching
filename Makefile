@@ -112,13 +112,11 @@ $(O)/obj/crt0_gnu.o: $(O)/obj/crt0.s
 $(O)/obj/crt0_reginfo.o: $(O)/obj/crt0_gnu.o
 	$(Q)$(CROSS)objcopy -R .text -R .rel.text -R .data -R .bss -R .mdebug $< $@
 
-# TEMPORARY: the library data nothing builds yet, as the original's bytes (link/temporary/, which .incbin
-# iso/SLES_525.41: this needs the game). Going away as those objects are built from their sources.
--include link/temporary/align.mk
-$(O)/temporary/%.o: link/temporary/%.s iso/SLES_525.41
+# link/absolute.s: the names the link needs that nothing defines (PC code the game's functions call where the link
+# strips them, at 0; gPDSPipelineRegistry, a name inside PS2PDSRegistry.cpp's gPDSPluginGlobals, at its address)
+$(O)/link/%.o: link/%.s
 	@mkdir -p $(@D)
 	$(Q)$(CROSS)as -EL -march=r5900 -mabi=eabi -mgp64 -G 0 -no-pad-sections -o $@ $<
-	$(Q)$(if $(ALIGN.$(@:$(O)/%=%)),$(CROSS)objcopy --set-section-alignment $(ALIGN.$(@:$(O)/%=%)) $@)
 
 # ---------------------------------------------------------------- link
 
@@ -157,7 +155,7 @@ elf: $(O)/elf/SLES_525.41.elf
 check: all
 	@cd $(O) && sha1sum -c $(abspath link/SLES_525.41.sha1)
 clean:
-	rm -rf $(O)/obj $(O)/lib $(O)/temporary $(O)/elf $(addprefix $(O)/,$(TARGETS) SLES_525.41.xMAP)
+	rm -rf $(O)/obj $(O)/lib $(O)/link $(O)/elf $(addprefix $(O)/,$(TARGETS) SLES_525.41.xMAP)
 
 .DELETE_ON_ERROR:
 

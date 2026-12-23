@@ -30,8 +30,6 @@ extern void addCopyVU1Line(const SkyDispatchModel *, const void *, RwIm2DVertex 
 extern void addCopyVU1Triangle(const SkyDispatchModel *, const void *, RwIm2DVertex *, RwIm2DVertex *, RwIm2DVertex *);
 
 extern RwUInt128 *_rwDMAPktPtr;
-extern RwUInt128 skyVifFlushQW;
-extern RwUInt128 runCmd128; /* the VIF command that starts the VU1 code (GTA III's name) */
 
 #define MAKE128(RES, MSB, LSB) __asm__("pcpyld %0, %1, %2" : "=r"(RES) : "r"((u_long)(MSB)), "r"((u_long)(LSB)))
 #define ADD_TO_LOCAL_PKT(_q) MACRO_START { *pkt++ = (_q); } MACRO_STOP
@@ -53,8 +51,17 @@ RwUInt128 gifTag128 = 0; /* the GIF tag's shadow, PRIM in bits 47-57 (GTA III's 
 
 RwUInt128 skyGifTagCopy = 0;
 RwUInt128 skyVifFlush3QW = 0;
-/* the VU1 code's initial upload, SyncDCache'd as a whole (0x00364508) */
-RwUInt128 skyVU1InitUpload[10] = {0};
+/* the VU1 code's initial upload, SyncDCache'd with the qwords after it (0x00364508) */
+RwUInt128 skyVU1InitUpload[2] = {0};
+RwUInt128 runCmd128 = 0; /* the VIF command that starts the VU1 code (GTA III's name) */
+RwUInt128 skyVifFlushQW = 0;
+RwUInt128 skyZeroQW = 0;
+/* the clip planes' scales the camera sets (GTA III's names) */
+RwUInt128 skyClipVect1 = 0;
+RwUInt128 skyClipVect2 = 0;
+RwUInt128 skyCClipVect1 = 0;
+RwUInt128 skyCClipVect2 = 0;
+RwUInt128 skyNearClipQW = 0;
 RwUInt128 skyFarClipQW = 0;
 RwUInt128 skyGuardScaleFogQW = 0;
 RwUInt128 skyCamSizeZScaleQW = 0;
@@ -133,8 +140,6 @@ extern const RwUInt32 vu_005A3020[];
 
 const SkyDispatchModel dispatchModel2DNoFog = {openVU1Batch2D, vu_005A2EC0, vu_005A3020};
 const SkyDispatchModel dispatchModel2DFog = {openVU1Batch2D, vu_005A2A50, vu_005A2C50};
-extern RwUInt128 skyZeroQW;
-extern RwUInt128 skyNearClipQW;
 
 /* A matrix row as a quadword, x and y in the low half, z in both words of the high one, through the caller's vec,
  * tmp, tmp1 and ltmp as the GIF macros use theirs: the row pointer is the function's (assigned per row, so global
@@ -399,7 +404,7 @@ void initVu1DispatchStuff(void)
     tmp = 0x10000001L;
     tmp1 = 0x6C0103D401000404L;
     MAKE128(skyVU1InitUpload[0], tmp1, tmp);
-    SyncDCache(skyVU1InitUpload, (RwUInt8 *)&skyVU1InitUpload[10] - 1);
+    SyncDCache(skyVU1InitUpload, (RwUInt8 *)skyVU1InitUpload + 10 * sizeof(RwUInt128) - 1);
 }
 
 /* Sends one 2D line to VU1: its two vertices of four qwords each between the batch header and the end-of-batch qword
@@ -1086,10 +1091,6 @@ SkyCopyIndexedPrimitive SkyAddCopyVU1IndPrimFuncArray[6] = {
     NULL, addCopyVU1IndLineList, addCopyVU1IndPolyLine, addCopyVU1IndTriList, addCopyVU1IndTriStrip, addCopyVU1IndTriFan
 };
 
-extern RwUInt128 skyClipVect1;
-extern RwUInt128 skyClipVect2;
-extern RwUInt128 skyCClipVect1;
-extern RwUInt128 skyCClipVect2;
 RwBool skyFogDistanceIsFarPlane;
 RwReal skyFogDistance;
 extern const RwVideoMode *skyCurrentVideoMode;

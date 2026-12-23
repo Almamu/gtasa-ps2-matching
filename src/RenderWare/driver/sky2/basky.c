@@ -12,7 +12,6 @@ extern RwUInt128 *_rwDMAPktPtr;
 extern RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwUInt32 count);
 extern void _rwSkyRasterBuildCameraMipmaps(RwRaster *raster);
 extern RwBool SkyCreateFrameBufferRasters(void);
-extern const RwInt32 skyAlphaBlendTableDefault[]; /* read with %hi/%lo (0x00357CC8): not small data */
 extern RwBool SkyRenderStateSet(RwRenderState state, void *value);
 extern void _rwSkyOverloadPipelines(void);
 extern void _rwSkyUnOverloadPipelines(void);
@@ -4512,7 +4511,7 @@ void _rwSkyInitRenderState(void)
     skyTex1_1 = 0x60;
     skySrcBlend = 2;
     skyCullMode = 2;
-    skyAlpha_1 = skyAlphaBlendTableDefault[0];
+    skyAlpha_1 = skyBlendStates[3][2]; /* the blends above: source alpha over its inverse */
     skyPrim_State = 8;
     skyVertexAlpha = FALSE;
     skyAlphaTex = FALSE;

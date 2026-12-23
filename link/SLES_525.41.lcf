@@ -27,17 +27,7 @@ FORCE_ACTIVE
 	_start,
 	jpeg_start_compress__FP20jpeg_compress_structUc,
 	main,
-	sceGifPkInit,
-	# TEMPORARY: what link/temporary/'s bytes of the original refer to, or are
-	D_0066CD18,
-	__infinity,
-	__thenan_df,
-	_ctype_,
-	_impure_ptr,
-	blob_00654DA8,
-	environ,
-	gPostEffectRegisterCount,
-	ps2AllDefaultMatCol
+	sceGifPkInit
 }
 
 KEEP_SECTION

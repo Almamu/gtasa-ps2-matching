@@ -108,3 +108,5 @@ members:
     .text: 0x0053B440
   wf_pow.o:
     .text: 0x0053B458
+  s_infconst.o:
+    .rodata: 0x00653FA0

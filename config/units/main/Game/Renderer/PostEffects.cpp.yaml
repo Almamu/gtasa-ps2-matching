@@ -51,6 +51,7 @@ matched:
 - gGallerySpritePacket
 - gPostEffectFarClip
 - gPostEffectFogShade
+- gPostEffectRegisterCount
 - gPostWorldFilterGreenMask
 - gPostWorldFilterScreenOffset
 - gPreWorldFilterTint

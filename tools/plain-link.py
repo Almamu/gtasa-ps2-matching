@@ -16,18 +16,17 @@ LITERAL, which it builds itself: its entries, duplicates and sharing come out of
 - Metrowerks units compile as they are; EE GCC units as whole files (no -ffunction-sections/-fdata-sections, no
   small-data surgery); VU sources with ee-dvp-as's own sections (.vutext/.vudata/.vubss).
 - Library objects come from their archives untouched (config/libraries/<target>/). crt0 is the SDK's crt0.s, built as
-  the stationery does (crt0_object). What neither provides (library data not yet matched: libc's environ, impure
-  data, ctype table, the soft-float constants, and a few small-data words) is the original's bytes, with its names,
-  where it was.
+  the stationery does (crt0_object). Nothing in the link is the original's bytes: every byte comes from a source, a
+  library object or the LCF.
 - The link writes SLES_525.41.elf (with the link's symbols, which the report reads) and, without them (-keep off),
   SLES_525.41 and the eight .PM files: the shipped files, compared with iso/ at the report's end.
 - The link order is the original's: the files by where their code (else their first data) was.
 - Dead stripping is on, as in the original (the original has no unreferenced Metrowerks function; the folded
-  names, config/symbol_aliases*.auto.txt, are the identical copies it stripped). The original's bytes carry no
-  relocations, so what they refer to is made a root (FORCE_ACTIVE, or a .word in a section of its own for names
-  the LCF parser can't take), with main and each overlay's entry. An EE GCC object is stripped by section, not by
-  function (the manual says mwld never strips a non-CodeWarrior object; this mwldps2 drops its sections nothing
-  refers to, and keeps the rest whole): ee-gcc writes one .text per file, so an unreferenced function the original
+  names, config/symbol_aliases*.auto.txt, are the identical copies it stripped). The roots (FORCE_ACTIVE, or a .word
+  in a section of its own for names the LCF parser can't take) are main and each overlay's entry, which main jumps
+  to by its address (the slot + 0x80), with no relocation for mwld to follow. An EE GCC object is stripped by
+  section, not by function (the manual says mwld never strips a non-CodeWarrior object; this mwldps2 drops its
+  sections nothing refers to, and keeps the rest whole): ee-gcc writes one .text per file, so an unreferenced function the original
   has (GetRasterTex1) is kept as part of its file's .text, and a function the link drops from a GCC unit is in a
   section the original's file didn't have (a file of its own), which is the source's to fix, not a root's. A
   handwritten function's top-level asm names a `.text.<name>` for tools/build.py's per-symbol link; here the unit
@@ -63,7 +62,6 @@ MWLD = "tools/compilers/mwcps2-3.0b52-030722/mwldps2.exe"
 OVERLAYS = ["mpeg", "credits", "init", "clothes", "jpeg", "fileload", "mc", "cutscene"]  # MWo3 ids 1..8
 SLOT = B.OVERLAY_SLOT[0]
 IMAGE = 0x56B280  # the main PT_LOAD's file size, at file offset 0x180 for vram 0x100000
-FILEOFF = 0x180 - 0x100000
 # the original's sections (docs/layout.md), in the stock LCF's order: the VU chains (.vutext) right after the code,
 # .data ending with writable tables (cheat.cpp's, TexturedTrianglesAlternatePipelinePS2.cpp's VU1 programs that its
 # code fills in), then .vudata (basky.dsm's 128-aligned skyStartVif1Chain), then .rodata from AnimManagerData.cpp's
@@ -239,131 +237,14 @@ def crt0_object() -> tuple[Path, dict[str, int]]:
     return obj, {".bss": B.symbol_addresses(B.TARGETS["main"])["_args"]}
 
 
-# ---------------------------------------------------------------- the original's bytes, for what nothing builds
+# ---------------------------------------------------------------- roots
 
-def blob_runs(addrs: dict[str, int], covered: list[tuple[int, int]], provided: set[str]) -> list[list]:
-    """runs of the main executable no unit or library object provides: [region, start, end, [(addr, name)]].
-    Unnamed scraps outside the libraries are padding and literals the objects bring themselves; an address one of
-    the objects defines under another of its names (an alias: _fbss is m_memUsed) is theirs too."""
-    t = B.TARGETS["main"]
-    matched = P.matched_addresses("main", addrs)
-    objects = B.asm_objects(t)
-    names = collections.defaultdict(list)
-    for n, a in addrs.items():
-        names[a].append(n)
-    lib_data = P.library_data().get("main", set())
-    image = (ROOT / "iso/SLES_525.41").read_bytes()
-    covered.sort()
-    starts = [c[0] for c in covered]
-    runs, prev = [], False
-    for vram, size, kind in P.symbol_sizes(t):
-        hit = vram in matched or any(n in provided for n in names.get(vram, []))
-        # a placed variable covers the asm files after it that it absorbed (tools/progress.py)
-        if not hit and prev and kind in P.DATA | P.BSS and vram in objects and not (ROOT / objects[vram][0]).exists():
-            hit = True
-            matched.add(vram)
-        prev = hit
-        i = bisect.bisect_right(starts, vram) - 1
-        if hit or POOL[0] <= vram < POOL[1] or (i >= 0 and vram < covered[i][1]):
-            continue
-        reg = region(vram)
-        if reg in (".ctor", ".exception", None):  # the linker writes these tables
-            continue
-        lib = P.is_library("main", vram) or vram in lib_data
-        named = [n for n in names.get(vram, []) if not re.match(r"(D|jtbl|func)_[0-9A-F]{8}$", n)]
-        # (zeros up to 0x7C are a section's ALIGN(0x80): .sdata's start after the literal pool)
-        if not lib and not named and (size <= 0x40 or size < 0x80 and region(vram) not in (".sbss", ".bss")
-                                      and not any(image[vram + FILEOFF:vram + FILEOFF + size])):
-            continue
-        # unnamed zeros under 8 bytes between library objects are the next object's alignment (mprec.o's .rodata
-        # after locale.o's, 0x00654DF4): the link pads there itself
-        if lib and not named and size < 8 and region(vram) not in (".sbss", ".bss") \
-                and not any(image[vram + FILEOFF:vram + FILEOFF + size]):
-            continue
-        if runs and runs[-1][0] == reg and runs[-1][2] == vram:
-            runs[-1][2] += size
-        else:
-            # the LCF aligns every section of these groups to 8 (ALIGNALL(0x8)): a run that starts off it starts
-            # with the object's bytes before it (environ.o's initial environment at 0x0062AC88, ahead of environ),
-            # unless another object has them
-            lo = vram
-            if reg in (".data", ".rodata", ".vudata") and lo % 8 and not (i >= 0 and covered[i][1] > lo - lo % 8) \
-                    and not (runs and runs[-1][2] > lo - lo % 8):
-                lo -= lo % 8
-            runs.append([reg, lo, vram + size, []])
-        runs[-1][3] += [(vram, n) for n in names.get(vram, [])]
-    return runs
-
-
-SECTION_DIRECTIVE = {".text": '.section .text,"ax",@progbits', ".data": '.section .data,"aw",@progbits',
-                     ".vudata": '.section .vudata,"aw",@progbits', ".vutext": '.section .vutext,"ax",@progbits', ".rodata": '.section .rodata,"a",@progbits',
-                     ".vtables": '.section .vtables,"aw",@progbits', ".init": '.section .init,"ax",@progbits',
-                     ".sdata": '.section .sdata,"aw",@progbits', ".sbss": '.section .sbss,"aw",@nobits',
-                     ".bss": '.section .bss,"aw",@nobits'}
-
-
-def write_blob(blob: list, defined: set[str], raw: dict[str, str]) -> tuple[Path, str]:
-    """an object of the original's bytes for a blob_runs run, with its names; returns it and its first name"""
-    reg, lo, hi, syms = blob
-    nobits = reg in (".sbss", ".bss")
-    image = ROOT / "iso/SLES_525.41"
-
-    def fill(a, b):
-        return f".space {b - a}" if nobits else f'.incbin "{image}", {a + FILEOFF}, {b - a}'
-    align = 16 if lo % 16 == 0 else 8 if lo % 8 == 0 else 4
-    lines = [SECTION_DIRECTIVE[reg], f".balign {align}"]
-    pos, first, written = lo, None, []
-    for a, n in sorted(set(syms)):
-        n = raw.get(n, n)
-        if n in defined:
-            continue
-        if a > pos:
-            lines.append(fill(pos, a))
-            pos = a
-        lines += [f'.globl "{n}"', f'.type "{n}", {"@function" if reg == ".text" else "@object"}', f'"{n}":']
-        defined.add(n)
-        written.append((a, n))
-        first = first or n
-    if hi > pos:
-        lines.append(fill(pos, hi))
-    if nobits:  # sized, so the report measures the section to its end
-        ends = sorted({a for a, _ in written} | {hi})
-        lines += [f'.size "{n}", {ends[ends.index(a) + 1] - a}' for a, n in written]
-    if first is None:
-        first = f"blob_{lo:08X}"
-        lines.insert(2, f".globl {first}\n{first}:")
-    src = OUT / "blobs" / f"blob_{lo:08X}.s"
-    src.parent.mkdir(parents=True, exist_ok=True)
-    src.write_text("\n".join(lines) + "\n")
-    obj = assemble(src)
-    # gas gives a MIPS section at least 16-byte alignment: the blob's is its start's, as its object's was
-    run([B.PREFIX + "objcopy", "--set-section-alignment", f"{reg}={align}", str(obj)])
-    return obj, first
-
-
-def blob_references(blobs: list[list], addrs: dict[str, dict[str, int]], defined: set[str],
-                    raw: dict[str, str]) -> set[str]:
-    """The dead-strip roots: main, each overlay's entry (the code at the slot + 0x80, which main jumps to), and what
-    the original's bytes kept in the link (blob_runs) refer to: their calls and their words that are an address of
-    something named. Those bytes carry no relocations for mwld to follow."""
-    image = (ROOT / "iso/SLES_525.41").read_bytes()
-    by_addr = collections.defaultdict(list)
-    for t, a in addrs.items():
-        for n, v in a.items():
-            if t == "main" or SLOT <= v < B.OVERLAY_SLOT[1]:
-                by_addr[v].append(raw.get(n, n))
-    targets = {SLOT + 0x80}
-    for reg, lo, hi, _ in blobs:
-        if reg in (".sbss", ".bss"):
-            continue
-        for a in range(lo & ~3, hi - 3, 4):
-            w, = struct.unpack_from("<I", image, a + FILEOFF)
-            targets.add(w)
-            if reg == ".text" and w >> 26 == 3:  # jal
-                targets.add((a & 0xF0000000) | (w & 0x3FFFFFF) << 2)
+def entry_roots(addrs: dict[str, dict[str, int]], defined: set[str], raw: dict[str, str]) -> set[str]:
+    """The dead-strip roots: main, and each overlay's entry, the code at the slot + 0x80 that main jumps to by its
+    address (no relocation refers to it)"""
     out = {"main"}
-    for a in targets:
-        out.update(n for n in by_addr.get(a, ()) if n in defined)
+    for t in OVERLAYS:
+        out.update(raw.get(n, n) for n, a in addrs[t].items() if a == SLOT + 0x80 and raw.get(n, n) in defined)
     return out
 
 
@@ -846,8 +727,8 @@ def write_linked(linked: dict[str, list[str]]) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--no-compile", action="store_true", help="link the objects already compiled")
-    ap.add_argument("--roots", help="dead-strip roots, comma separated, instead of what the original's bytes in the link refer "
-                         "to; `all`: every global the original has")
+    ap.add_argument("--roots", help="dead-strip roots, comma separated, besides _start (default: main and each overlay's "
+                         "entry); `all`: every global the original has")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
 
@@ -862,6 +743,7 @@ def main() -> None:
             sys.exit(1)
 
     addrs = {t: B.symbol_addresses(B.TARGETS[t]) for t in B.TARGETS}
+    named = {t: dict(a) for t, a in addrs.items()}  # (without the folded copies' names)
     for t in B.TARGETS:
         al = B.TARGETS[t]["aliases"]
         for s, a in B.AUTO.findall(al.read_text()) if al.exists() else []:
@@ -888,61 +770,44 @@ def main() -> None:
         if (a := anonymous_data(u, t)) is not None:
             anon[u["src"]] = a
     place_by_copies(units, items, syms, addrs)
-    covered = []
     for t, obj, sections in libraries():
         ss, un = read_syms(obj)
         take(str(obj.relative_to(OUT)), obj, ss, un, {s: a for s, (a, _) in sections.items()})
         group[str(obj.relative_to(OUT))] = t
-        if t == "main":
-            covered += [(a, a + n) for a, n in sections.values()]
     obj, where = crt0_object()
     ss, un = read_syms(obj)
     take("crt0.s", obj, ss, un, where)
     group["crt0.s"] = "main"
-    o = mwobj.Object(obj)
-    sizes = {o.section_name(i): o.sections[i][5] for i in range(1, o.shnum)}
-    covered += [(a, a + sizes[s]) for s, a in {**where, ".text": 0x100000}.items()]
     for n in undef:
         raw.setdefault(mwobj.linker_name(n), n)
-    roots, tail = set(), []
-    blobs = blob_runs(addrs["main"], covered, {mwobj.linker_name(n) for n in defined})
-    for blob in blobs:
-        obj, first = write_blob(blob, defined, raw)
-        key = str(obj.relative_to(OUT))
-        # small data after every overlay's (0x0066CD18's .sbss, past CUTSCENE's) came in with the last overlay: the
-        # link puts the overlays' small data after main's
-        last = max((a for k, v in items.items() if group.get(k) in OVERLAYS for s, a in v.items() if s == blob[0]),
-                   default=None) if blob[0] in (".sdata", ".sbss") else None
-        g = OVERLAYS[-1] if last is not None and last < blob[1] else "main"
-        if g != "main":
-            tail.append(key)
-        items[key], objects[key], group[key] = {blob[0]: blob[1]}, obj, g
-        roots.add(first)
 
-    # what's still undefined: at its original address; small data the code reaches by $gp has to be in this
-    # link's small data; names the original lacks (PC code in functions the link strips) at 0
+    # what's still undefined: the names only code the link strips refers to (PC code, a constructor the PS2 has no
+    # copy of) at 0, but one the symbol files give at its original address (a name inside another variable, which no
+    # source defines); small data the code reaches by $gp has to be in the link's small data, which only a source gives
     undef -= defined | LCF_NAMES
     absolute, small = [], []
-    starts = sorted(set(addrs["main"].values()))
     for n in sorted(undef):
         ln = mwobj.linker_name(n)
-        a = next((addrs[t][ln] for t in ["main", *OVERLAYS] if ln in addrs[t]), 0)
+        a = next((named[t][ln] for t in ["main", *OVERLAYS] if ln in named[t]), 0)
         if a and region(a) in ("LITERAL", ".sdata", ".sbss"):
-            size = min(8, starts[bisect.bisect_right(starts, a)] - a)
-            body = f".space {size}" if region(a) == ".sbss" else \
-                f'.incbin "{ROOT / "iso/SLES_525.41"}", {a + FILEOFF}, {size}'
-            small += [SECTION_DIRECTIVE[".sbss" if region(a) == ".sbss" else ".sdata"], ".balign 4",
-                      f'.globl "{n}"', f'"{n}":', body]
-        else:
-            absolute.append(f'.globl "{n}"\n.set "{n}", 0x{a:08X}')
-    (OUT / "blobs").mkdir(exist_ok=True)
-    (OUT / "blobs/absolute.s").write_text("\n".join(absolute + small) + "\n")
-    extra = [assemble(OUT / "blobs/absolute.s")]
+            small.append(f"{n} (0x{a:08X})")
+        absolute.append(f'.globl "{n}"\n.set "{n}", 0x{a:08X}')
+    if small:
+        sys.exit(f"small data no object defines: {', '.join(small)}")
+    # (in link/, which tools/gen-make-inputs.py copies to the repository's link/ for the Makefile)
+    (OUT / "link").mkdir(exist_ok=True)
+    for old in (OUT / "link").glob("*"):
+        old.unlink()
+    extra = []
+    if absolute:
+        (OUT / "link/absolute.s").write_text("\n".join(absolute) + "\n")
+        extra.append(assemble(OUT / "link/absolute.s"))
 
+    roots = set()
     if args.roots and args.roots != "all":
         roots |= set(args.roots.split(","))
     elif not args.roots:
-        roots |= blob_references(blobs, addrs, defined, raw)
+        roots |= entry_roots(addrs, defined, raw)
     else:
         for key, ss in syms.items():
             t = group[key]
@@ -951,9 +816,10 @@ def main() -> None:
     roots.add("_start")
     # FORCE_ACTIVE can't take C++ names (<, >, commas): those are kept by a reference from a section of their own
     simple = {n for n in roots if re.fullmatch(r"[A-Za-z_.$][A-Za-z0-9_.$]*", n)}
-    (OUT / "blobs/keep.s").write_text('.section .mwkeep,"aw",@progbits\n' +
-                                      "".join(f'.word "{n}"\n' for n in sorted(roots - simple)))
-    extra.append(assemble(OUT / "blobs/keep.s"))
+    if roots - simple:
+        (OUT / "link/keep.s").write_text('.section .mwkeep,"aw",@progbits\n' +
+                                         "".join(f'.word "{n}"\n' for n in sorted(roots - simple)))
+        extra.append(assemble(OUT / "link/keep.s"))
     (OUT / "link.lcf").write_text(lcf(simple))
 
     main_items = {k: v for k, v in items.items() if group[k] == "main"}
@@ -963,7 +829,7 @@ def main() -> None:
            "-o", "SLES_525.41.elf", "link.lcf", *[str(objects[k]) for k in order], *map(str, extra), str(REGINFO),
            "-og", f"overlays,0x{SLOT:X}"]
     for o in OVERLAYS:
-        files = sorted(link_order({k: v for k, v in items.items() if group[k] == o}, anon), key=lambda k: k in tail)
+        files = link_order({k: v for k, v in items.items() if group[k] == o}, anon)
         cmd += ["-ol", f"{o}.pm", *[str(objects[k]) for k in files]]
     # the link's command line, for tools/gen-make-inputs.py (the Makefile's object lists)
     (OUT / "link.json").write_text(json.dumps(cmd, indent=0) + "\n")

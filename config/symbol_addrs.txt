@@ -74,6 +74,11 @@ skyInstUnused4 = 0x00667AEC;
 gTextureCacheUnused1 = 0x00667AF8;
 gTextureCacheUnused2 = 0x00667AFC;
 
+// ps2allatomic.c's .sdata words that nothing refers to, after ps2AllDefaultMatCol (the last word before
+// ps2allim3d.c's is that one's alignment)
+ps2AllAtomicUnused0 = 0x00667BDC;
+ps2AllAtomicUnused1 = 0x00667BE0;
+
 // ps2allmaterial.c's .sdata words that nothing refers to, after Im3D's mesh cache (skyIm3DMeshCache)
 skyIm3DUnused0 = 0x00667BF0;
 skyIm3DUnused1 = 0x00667BF4;
@@ -2293,7 +2298,6 @@ gTexturedTrianglesVU1Programs = 0x00625E80; // (invented name)
 gSpriteCornersVU1Programs = 0x0064A420; // (invented name)
 gSpriteVU1Programs = 0x0064A4C0; // (invented name)
 gTexturedTrianglesAlternateVU1Programs = 0x0064B520; // (invented name)
-gGsDisplayState = 0x00829CD0; // (invented name)
 gSprite2dXyzCluster = 0x00836230; // (invented name)
 gSprite2dRgbaCluster = 0x00836240; // (invented name)
 gSprite2dUser1Cluster = 0x00836250; // (invented name)
@@ -2347,7 +2351,6 @@ gTexturedTrianglesAlternateNormalCluster = 0x0088D940; // (invented name)
 // names, the rest invented from what each does
 skyVideoModes = 0x006004B0;
 skyBlendStates = 0x00600D08; // (GTA III's name)
-skyAlphaBlendTableDefault = 0x00600D58;
 saGStandards = 0x00600D98; // (GTA III's name)
 dGSkyDevice = 0x00600E78; // (GTA III's name)
 skyDefaultVifPrograms = 0x00600EC0;

@@ -60,3 +60,5 @@ members:
     .text: 0x00531E68
   _df_to_usi.o:
     .text: 0x00531EC0
+  _thenan_df.o:
+    .rodata: 0x006531A0
