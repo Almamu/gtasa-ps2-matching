@@ -3,16 +3,16 @@ compiler: ee-gcc2.95.3-136
 flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
 - ADCGeometryConvert
+- ADCGeometryConvertStrips
+- ADCGeometryGetFlags
+- ADCGeometryOffset
+- ADCMeshConvert
+- ADCMeshCountFlags
 - ADCWorldSectorConvert
 - ADCWorldSectorConvertStrips
 - ADCWorldSectorGetFlags
-- ADCGeometryOffset
 - ADCWorldSectorOffset
 - RpADCPluginAttach
-- ADCMeshCountFlags
-- ADCMeshConvert
-- ADCGeometryConvertStrips
-- ADCGeometryGetFlags
 constants:
   ADCEngineClose: 0x0048D6F8
   ADCEngineOpen: 0x0048D6F0

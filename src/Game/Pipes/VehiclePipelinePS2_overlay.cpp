@@ -272,3 +272,9 @@ RwBool CVehiclePipelinePS2::CreatePipe()
 
     return TRUE;
 }
+
+// each material pipeline's VU program table and its number of slots, as the definitions above take them: the overlay's
+// small data, in main's .sdata after PC_PlantsMgr_overlay.cpp's and ahead of BuildingPipelines_overlay.cpp's, as the
+// original has them (0x0066A5E8)
+RwUInt32 gVehicleEnvMapVU1CodeArray[2] = { (RwUInt32)gVehicleEnvMapVUPrograms, 32 };
+RwUInt32 gVehicleVU1CodeArray[2] = { (RwUInt32)gVehicleVUPrograms, 32 };

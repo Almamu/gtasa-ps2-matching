@@ -31,21 +31,6 @@ static RwChar _PS2user2_csl[] = "PS2user2.csl";
 static RwChar _PS2user3_csl[] = "PS2user3.csl";
 static RwChar _PS2user4_csl[] = "PS2user4.csl";
 
-RxClusterDefinition RxClPS2DMAChain = {_PS2DMAChain_csl, 0, 0, NULL};
-RxClusterDefinition RxClPS2LightsBlock = {_PS2LightsBlock_csl, 0, 0, NULL};
-RxClusterDefinition RxClPS2DMASessionRecord = {_PS2DMASessionRecord_csl, 0, 0, "PS2"};
-RxClusterDefinition RxClPS2Mesh = {_PS2Mesh_csl, 0, 0, "PS2"};
-RxClusterDefinition RxClPS2xyz = {_PS2xyz_csl, 0, CL_V3_32 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
-RxClusterDefinition RxClPS2xyzw = {_PS2xyzw_csl, 0, CL_V4_32 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
-RxClusterDefinition RxClPS2uv = {_PS2uv_csl, 0, CL_V2_32 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
-RxClusterDefinition RxClPS2uv2 = {_PS2uv2_csl, 0, CL_V4_32 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
-RxClusterDefinition RxClPS2rgba = {_PS2rgba_csl, 0, CL_V4_8 | CL_USN | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
-RxClusterDefinition RxClPS2normal = {_PS2normal_csl, 0, CL_V4_8 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
-RxClusterDefinition RxClPS2user1 = {_PS2user1_csl, 0, CL_V4_32 | CL_ATTRIB_READ | CL_ATTRIB_WRITE | CL_ATTRIB_REQUIRED, "PS2"};
-RxClusterDefinition RxClPS2user2 = {_PS2user2_csl, 0, CL_V4_32 | CL_ATTRIB_READ | CL_ATTRIB_WRITE | CL_ATTRIB_REQUIRED, "PS2"};
-RxClusterDefinition RxClPS2user3 = {_PS2user3_csl, 0, CL_V4_32 | CL_ATTRIB_READ | CL_ATTRIB_WRITE | CL_ATTRIB_REQUIRED, "PS2"};
-RxClusterDefinition RxClPS2user4 = {_PS2user4_csl, 0, CL_V4_32 | CL_ATTRIB_READ | CL_ATTRIB_WRITE | CL_ATTRIB_REQUIRED, "PS2"};
-
 /* PS2AllMatProcessInitData (its error messages name it): takes the clusters, batch sizes and primitive types the
  * node's init data (RxPipelineNodePS2AllMatGenerateCluster and the batch size setters) asked for. The errors are
  * formatted for RWERROR, which release builds leave out. */
@@ -238,6 +223,27 @@ RwBool PS2AllMatProcessInitData(RxPipelineNode *self)
 
     return _rxPS2AllMatSetupVULayout(data);
 }
+
+/* two words between PS2AllMatProcessInitData's cluster names and "PS2" in the original's .sdata that nothing refers
+ * to: unreferenced small static consts, which ee-gcc keeps (names invented) */
+static const RwInt32 ps2AllMatUnused0 = 0;
+static const RwInt32 ps2AllMatUnused1 = 0;
+
+/* the cluster definitions, after PS2AllMatProcessInitData: the original's .sdata has their "PS2" after its strings */
+RxClusterDefinition RxClPS2DMAChain = {_PS2DMAChain_csl, 0, 0, NULL};
+RxClusterDefinition RxClPS2LightsBlock = {_PS2LightsBlock_csl, 0, 0, NULL};
+RxClusterDefinition RxClPS2DMASessionRecord = {_PS2DMASessionRecord_csl, 0, 0, "PS2"};
+RxClusterDefinition RxClPS2Mesh = {_PS2Mesh_csl, 0, 0, "PS2"};
+RxClusterDefinition RxClPS2xyz = {_PS2xyz_csl, 0, CL_V3_32 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition RxClPS2xyzw = {_PS2xyzw_csl, 0, CL_V4_32 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition RxClPS2uv = {_PS2uv_csl, 0, CL_V2_32 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition RxClPS2uv2 = {_PS2uv2_csl, 0, CL_V4_32 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition RxClPS2rgba = {_PS2rgba_csl, 0, CL_V4_8 | CL_USN | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition RxClPS2normal = {_PS2normal_csl, 0, CL_V4_8 | CL_ATTRIB_OPAQUE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition RxClPS2user1 = {_PS2user1_csl, 0, CL_V4_32 | CL_ATTRIB_READ | CL_ATTRIB_WRITE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition RxClPS2user2 = {_PS2user2_csl, 0, CL_V4_32 | CL_ATTRIB_READ | CL_ATTRIB_WRITE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition RxClPS2user3 = {_PS2user3_csl, 0, CL_V4_32 | CL_ATTRIB_READ | CL_ATTRIB_WRITE | CL_ATTRIB_REQUIRED, "PS2"};
+RxClusterDefinition RxClPS2user4 = {_PS2user4_csl, 0, CL_V4_32 | CL_ATTRIB_READ | CL_ATTRIB_WRITE | CL_ATTRIB_REQUIRED, "PS2"};
 
 /* RxPipelineNodePS2AllMatGenerateCluster: has the node instance a cluster of the given type. */
 RxPipelineNode *RxPipelineNodePS2AllMatGenerateCluster(RxPipelineNode *node, RxClusterDefinition *clusterDef, RwUInt32 type)

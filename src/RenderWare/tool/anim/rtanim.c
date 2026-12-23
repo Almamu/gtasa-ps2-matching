@@ -4,6 +4,11 @@
 
 /* RenderWare's animation toolkit (rtanim.c, 0x003BF9E8-0x003C1770). The PS2 build has no id string for it. */
 
+/* two words ahead of the interpolator and free list sizes in the original's .sdata that nothing refers to: unreferenced
+ * small static consts, which ee-gcc keeps (names invented) */
+static const RwInt32 animUnusedLead0 = 0;
+static const RwInt32 animUnusedLead1 = 0;
+
 RwInt32 RtAnimInterpolatorInfoBlockNumEntries = 0;
 RwInt32 _rtAnimAnimationFreeListBlockSize = 128;
 RwInt32 _rtAnimAnimationFreeListPreallocBlocks = 1;

@@ -84,6 +84,11 @@ typedef struct MatFXWorldSectorData MatFXWorldSectorData;
 
 RwMatFXInfo MatFXInfo = { { 0, 0 }, NULL };
 
+/* two words ahead of the plugin offsets in the original's .sdata that nothing refers to: unreferenced small static
+ * consts, which ee-gcc keeps (names invented) */
+static const RwInt32 matFXUnused0 = 0;
+static const RwInt32 matFXUnused1 = 0;
+
 RwInt32 MatFXMaterialDataOffset = 0;
 RwInt32 MatFXAtomicDataOffset = 0;
 RwInt32 MatFXWorldSectorDataOffset = 0;

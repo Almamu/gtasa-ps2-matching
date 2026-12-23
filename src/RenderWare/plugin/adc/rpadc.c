@@ -12,6 +12,11 @@ typedef struct ADCPluginData
 } ADCPluginData;
 
 /* the geometry and world sector plugin offsets (names invented) */
+/* two words ahead of the plugin offsets in the original's .sdata that nothing refers to: unreferenced small static
+ * consts, which ee-gcc keeps (names invented) */
+static const RwInt32 adcUnused0 = 0;
+static const RwInt32 adcUnused1 = 0;
+
 RwInt32 ADCGeometryOffset = 0;
 RwInt32 ADCWorldSectorOffset = 0;
 

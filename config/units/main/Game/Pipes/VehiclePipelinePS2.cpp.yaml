@@ -10,11 +10,9 @@ matched:
 - VehicleMeshInstance__FP16rwPS2AllPipeDataPv
 - VehiclePostMesh__FP16rwPS2AllPipeData
 - gVehicleColourCluster
-- gVehicleEnvMapVU1CodeArray
 - gVehicleNormalCluster
 - gVehiclePositionCluster
 - gVehicleTexCoordCluster
-- gVehicleVU1CodeArray
 - gVehicleVUPrograms
 constants:
   VehicleMeshInstance__FP16rwPS2AllPipeDataPv+0x4: 0x006273A0

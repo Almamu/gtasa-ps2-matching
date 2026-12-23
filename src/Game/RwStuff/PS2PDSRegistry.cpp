@@ -332,7 +332,8 @@ const RwUInt32 *gPDSGenericVU1Transforms[8] __attribute__((aligned(16))) = {
     vu_00611820, vu_00607C20, vu_0060EDC0, vu_00604D70, vu_0060D070, vu_0060D070, vu_0060B5E0, vu_0060B5E0
 };
 // the table and its number of entries, as the pipeline definitions take them (main's small data)
-RwUInt32 gPDSGenericVU1Code[2] = { (RwUInt32)gPDSGenericVU1Transforms, 8 };
+// 16-aligned in the original's .sdata (0x00667D20), as the skin one is (0x00667D30)
+RwUInt32 gPDSGenericVU1Code[2] __attribute__((aligned(16))) = { (RwUInt32)gPDSGenericVU1Transforms, 8 };
 
 PS2DefaultMaterialPipelineDefinition gPDSGenericMatPipeDefinition = {
     rwID_PDSPLUGIN, 1,
@@ -384,7 +385,10 @@ PS2AtomicPipelineDefinition gPDSIm3DObjPipe2Definition = {
 const RwUInt32 *gPDSSkinVU1Transforms[8] __attribute__((aligned(16))) = {
     vu_00621BE0, vu_006174A0, vu_0061EEB0, vu_00614310, vu_0061CE90, vu_0061CE90, vu_0061B130, vu_0061B130
 };
-RwUInt32 gPDSSkinVU1Code[2] = { (RwUInt32)gPDSSkinVU1Transforms, 8 };
+RwUInt32 gPDSSkinVU1Code[2] __attribute__((aligned(16))) = { (RwUInt32)gPDSSkinVU1Transforms, 8 };
+// a word after gPDSSkinVU1Code in the original's .sdata (0x00667D38, 1) that nothing refers to (name invented): g++
+// drops an unreferenced static, so it's a global
+RwInt32 gPDSUnusedWord = 1;
 
 PS2DefaultMaterialPipelineDefinition gPDSSkinMatPipeDefinition = {
     rwID_PDSPLUGIN, 0x10001,

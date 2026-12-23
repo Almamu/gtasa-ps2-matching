@@ -32,13 +32,6 @@ const RwUInt32 *gVehicleVUPrograms[32] = {
     vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950, vu_005DA950
 };
 
-// the environment-map material pipeline's VU program table (CustomCarEnvMapPipeline.cpp's)
-extern const RwUInt32 *gVehicleEnvMapVUPrograms[32];
-
-// each table and its number of slots, as the pipeline definitions take them (main's small data)
-RwUInt32 gVehicleEnvMapVU1CodeArray[2] = { (RwUInt32)gVehicleEnvMapVUPrograms, 32 };
-RwUInt32 gVehicleVU1CodeArray[2] = { (RwUInt32)gVehicleVUPrograms, 32 };
-
 // the pipelines' creation (CreatePipe, CreateVehicleEnvMapPipeline and what they call) is INIT.PM's:
 // VehiclePipelinePS2_overlay.cpp
 

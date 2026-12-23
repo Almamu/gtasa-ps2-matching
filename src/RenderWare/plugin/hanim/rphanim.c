@@ -59,6 +59,11 @@ extern RwStream *RwStreamWriteInt32(RwStream *stream, const RwInt32 *data, RwUIn
 
 RpHAnimAtomicGlobalVars RpHAnimAtomicGlobals;
 
+/* two words ahead of the free list sizes in the original's .sdata that nothing refers to: unreferenced small static
+ * consts, which ee-gcc keeps (names invented) */
+static const RwInt32 hAnimUnused0 = 0;
+static const RwInt32 hAnimUnused1 = 0;
+
 RwInt32 _rpHAnimHierarchyFreeListBlockSize = 128;
 RwInt32 _rpHAnimHierarchyFreeListPreallocBlocks = 1;
 RwFreeList _rpHAnimHierarchyFreeList;

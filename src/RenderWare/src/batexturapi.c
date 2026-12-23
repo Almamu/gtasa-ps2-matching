@@ -16,10 +16,11 @@ RwPluginRegistry textureTKList = { sizeof(RwTexture), sizeof(RwTexture), 0, 0, N
 RwPluginRegistry texDictTKList = { sizeof(RwTexDictionary), sizeof(RwTexDictionary), 0, 0, NULL, NULL };
 RwTexDictionary *dummyTexDict = NULL;
 RwModuleInfo textureModule;
-RwInt32 _rwTextureFreeListBlockSize = 128;
-RwInt32 _rwTextureFreeListPreallocBlocks = 1;
-RwInt32 _rwTexDictionaryFreeListBlockSize = 5;
-RwInt32 _rwTexDictionaryFreeListPreallocBlocks = 1;
+/* the free lists' sizes, defined at the end of the file (RenderWare's are statics, defined by their setters there) */
+extern RwInt32 _rwTextureFreeListBlockSize;
+extern RwInt32 _rwTextureFreeListPreallocBlocks;
+extern RwInt32 _rwTexDictionaryFreeListBlockSize;
+extern RwInt32 _rwTexDictionaryFreeListPreallocBlocks;
 
 extern RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 id);
 extern const RwPluginRegistry *_rwPluginRegistryInitObject(const RwPluginRegistry *registry, void *object);
@@ -1339,3 +1340,9 @@ RwBool RwTexDictionaryForAllTexDictionaries(RwTexDictionaryCallBack fpCallBack, 
 
     return TRUE;
 }
+
+/* last in the original's .sdata, after the functions' constants and strings ("(null)"); batextur.c shares them */
+RwInt32 _rwTextureFreeListBlockSize = 128;
+RwInt32 _rwTextureFreeListPreallocBlocks = 1;
+RwInt32 _rwTexDictionaryFreeListBlockSize = 5;
+RwInt32 _rwTexDictionaryFreeListPreallocBlocks = 1;

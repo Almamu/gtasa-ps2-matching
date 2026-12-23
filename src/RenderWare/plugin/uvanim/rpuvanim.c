@@ -9,6 +9,11 @@ static const char rcsid[] = "@@@@(#)$Id: //RenderWare/dev/rwsdk/plugin/uvanim/rp
 #include "RenderWare/tool/dict/rtdictschema.h"
 #include "uvanimkey.h"
 
+/* two words ahead of the module in the original's .sdata that nothing refers to: unreferenced small static consts,
+ * which ee-gcc keeps (names invented) */
+static const RwInt32 uvAnimUnused0 = 0;
+static const RwInt32 uvAnimUnused1 = 0;
+
 RwModuleInfo rpUVAnimModule = { 0, 0 };
 RwInt32 _rpUVAnimCustomDataFreeListBlockSize = 128;
 RwInt32 _rpUVAnimCustomDataFreeListPreallocBlocks = 1;
