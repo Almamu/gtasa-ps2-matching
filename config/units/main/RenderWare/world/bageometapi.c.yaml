@@ -9,6 +9,7 @@ matched:
 - RpGeometryCreateSpace
 - RpGeometryDestroy
 - RpGeometryForAllMaterials
+- RpGeometryForAllMeshes
 - RpGeometryGetPluginOffset
 - RpGeometryLock
 - RpGeometryRegisterPlugin
@@ -30,7 +31,6 @@ matched:
 - _rpGeometryClose
 - _rpGeometryGetTKListFirstRegEntry
 - _rpGeometryOpen
-- RpGeometryForAllMeshes
 - geometryTKList
 constants:
   RpMorphTargetCalcBoundingSphere+0x108: 0x006632B4

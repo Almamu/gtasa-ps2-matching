@@ -59,67 +59,6 @@ extern RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 t
 #define rwstrupr(str) RWSRCGLOBAL(stringFuncs).vecStrUpr(str)
 #define RwStreamWriteChunkHeader(stream, type, size) \
     _rwStreamWriteVersionedChunkHeader(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)
-RwBool RwImageRegisterImageFormat(const RwChar *extension, RwImageCallBackRead imageRead,
-                                  RwImageCallBackWrite imageWrite)
-{
-    RwChar lcExtension[rwIMAGEFORMATEXTENSIONLENGTH];
-    rwImageFormat *imageFormat;
-    rwImageFormat *newFormat;
-
-    lcExtension[0] = '.';
-    rwstrncpy(&lcExtension[1], extension, rwIMAGEFORMATEXTENSIONLENGTH - 2);
-    lcExtension[rwIMAGEFORMATEXTENSIONLENGTH - 1] = '\0';
-    rwstrlwr(lcExtension);
-
-    imageFormat = RWIMAGEGLOBAL(imageFormats);
-    newFormat = NULL;
-    while (imageFormat && !newFormat)
-    {
-        if (!rwstrcmp(imageFormat->lcExtension, lcExtension))
-        {
-            newFormat = imageFormat;
-        }
-        else
-        {
-            imageFormat = imageFormat->nextFormat;
-        }
-    }
-
-    if (!newFormat)
-    {
-        newFormat = (rwImageFormat *)RWSRCGLOBAL(memoryAlloc)(RWIMAGEGLOBAL(imageFormatFreeList),
-                                                             rwID_IMAGEMODULE | rwMEMHINTDUR_EVENT);
-        if (!newFormat)
-        {
-            return FALSE;
-        }
-
-        memcpy(newFormat->lcExtension, lcExtension, sizeof(lcExtension));
-
-        newFormat->ucExtension[0] = '.';
-        rwstrncpy(&newFormat->ucExtension[1], extension, rwIMAGEFORMATEXTENSIONLENGTH - 2);
-        newFormat->ucExtension[rwIMAGEFORMATEXTENSIONLENGTH - 1] = '\0';
-        rwstrupr(newFormat->ucExtension);
-
-        newFormat->readImage = NULL;
-        newFormat->writeImage = NULL;
-
-        newFormat->nextFormat = RWIMAGEGLOBAL(imageFormats);
-        RWIMAGEGLOBAL(imageFormats) = newFormat;
-    }
-
-    if (imageRead)
-    {
-        newFormat->readImage = imageRead;
-    }
-
-    if (imageWrite)
-    {
-        newFormat->writeImage = imageWrite;
-    }
-
-    return TRUE;
-}
 
 void RwImageSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
 {
@@ -634,220 +573,6 @@ static inline RwUInt8 *ImageGetScratchMem(RwInt32 size)
     return RWIMAGEGLOBAL(scratchMem);
 }
 
-const RwChar *ImagePathForAllFullNames(const RwChar *filename, RwInt32 extraBytes, rwPathCallBack *callBack,
-                                              void *data)
-{
-    RwInt32 pathsize;
-    RwChar *fullname;
-    RwChar *pathElement;
-
-    pathElement = RWIMAGEGLOBAL(imagePath);
-
-    if (_rwpathisabsolute(filename) || !pathElement || !pathElement[0])
-    {
-        pathsize = (RwInt32)rwstrlen(filename) + extraBytes;
-
-        fullname = (RwChar *)ImageGetScratchMem(pathsize);
-        if (!fullname)
-        {
-            return NULL;
-        }
-
-        rwstrcpy(fullname, filename);
-        callBack(fullname, data);
-
-        return filename;
-    }
-
-    while (pathElement && pathElement[0])
-    {
-        RwChar *nextPathElement;
-        RwInt32 pathElementLength;
-
-        /* The PS2 path lookup calls the string search twice for each element. */
-        nextPathElement = rwstrchr(pathElement, ';');
-        nextPathElement = rwstrchr(pathElement, ';');
-        if (nextPathElement)
-        {
-            pathElementLength = (RwInt32)(nextPathElement - pathElement);
-            nextPathElement++;
-        }
-        else
-        {
-            pathElementLength = (RwInt32)rwstrlen(pathElement);
-        }
-
-        pathsize = pathElementLength + (RwInt32)rwstrlen(filename) + extraBytes;
-
-        fullname = (RwChar *)ImageGetScratchMem(pathsize);
-        if (!fullname)
-        {
-            return NULL;
-        }
-
-        memcpy(fullname, pathElement, pathElementLength);
-        rwstrcpy(&fullname[pathElementLength], filename);
-
-        if (!callBack(fullname, data))
-        {
-            return filename;
-        }
-
-        pathElement = nextPathElement;
-    }
-
-    return filename;
-}
-
-RwImage *RwImageRead(const RwChar *imageName)
-{
-    const RwChar *lastSeparator;
-    const RwChar *testSeparator;
-    const RwChar *extender;
-
-    lastSeparator = imageName;
-    testSeparator = rwstrrchr(imageName, ':');
-    if (testSeparator)
-    {
-        lastSeparator = testSeparator;
-    }
-
-    testSeparator = rwstrrchr(lastSeparator, '/');
-    lastSeparator = testSeparator ? testSeparator : lastSeparator;
-
-    testSeparator = rwstrrchr(lastSeparator, '\\');
-    lastSeparator = testSeparator ? testSeparator : lastSeparator;
-
-    extender = rwstrrchr(lastSeparator, '.');
-    if (extender)
-    {
-        rwImageFormat *imageFormat = RWIMAGEGLOBAL(imageFormats);
-        if (!imageFormat)
-        {
-            return NULL;
-        }
-
-        do
-        {
-            if (!rwstrcmp(imageFormat->lcExtension, extender) || !rwstrcmp(imageFormat->ucExtension, extender))
-            {
-                if (!imageFormat->readImage)
-                {
-                    return NULL;
-                }
-                goto readImage;
-            }
-            imageFormat = imageFormat->nextFormat;
-        } while (imageFormat);
-        return NULL;
-
-    readImage:
-        {
-            imageReadData imageData;
-
-            imageData.readImage = imageFormat->readImage;
-            imageData.image = NULL;
-            ImagePathForAllFullNames(imageName, rwIMAGEREADPATHEXTRABYTES, ImageAttempRead, &imageData);
-            return imageData.image;
-        }
-    }
-
-    return NULL;
-}
-
-RwChar *ImageAttempRead(RwChar *pathname, void *data)
-{
-    imageReadData *imageData = (imageReadData *)data;
-
-    if (RWSRCGLOBAL(fileFuncs).rwfexist(pathname))
-    {
-        imageData->image = imageData->readImage(pathname);
-        if (imageData->image)
-        {
-            return NULL;
-        }
-    }
-
-    return pathname;
-}
-
-const RwChar *RwImageFindFileType(const RwChar *imageName)
-{
-    RwChar *extender = NULL;
-
-    ImagePathForAllFullNames(imageName, rwIMAGEFORMATEXTENSIONLENGTH, ImageDetermineExtender, &extender);
-
-    return extender;
-}
-
-static RwChar *ImageDetermineExtender(RwChar *pathname, void *data)
-{
-    RwChar **extender = (RwChar **)data;
-    rwImageFormat *imageFormat;
-    RwChar *extPos;
-
-    extPos = pathname + rwstrlen(pathname);
-    imageFormat = RWIMAGEGLOBAL(imageFormats);
-
-    while (imageFormat)
-    {
-        rwstrcpy(extPos, imageFormat->lcExtension);
-        if (RWSRCGLOBAL(fileFuncs).rwfexist(pathname))
-        {
-            *extender = imageFormat->lcExtension;
-            return NULL;
-        }
-
-        rwstrcpy(extPos, imageFormat->ucExtension);
-        if (RWSRCGLOBAL(fileFuncs).rwfexist(pathname))
-        {
-            *extender = imageFormat->ucExtension;
-            return NULL;
-        }
-
-        imageFormat = imageFormat->nextFormat;
-    }
-
-    return pathname;
-}
-
-/* ImageCopy's switch: the source's depth in the high byte, the destination's in the low one */
-#define IMAGECOPYDEPTHS(_srcDepth, _dstDepth) (((_srcDepth) << 8) | (_dstDepth))  /* real name unknown */
-
-void _rwImageGammaUnCorrectArrayOfRGBA(RwRGBA *rgbaOut, RwRGBA *rgbaIn, RwInt32 numEls)
-{
-    RwUInt8 *gammaTab = RWIMAGEGLOBAL(invGammaTable);
-
-    while (numEls--)
-    {
-        rgbaOut->red = gammaTab[rgbaIn->red];
-        rgbaOut->green = gammaTab[rgbaIn->green];
-        rgbaOut->blue = gammaTab[rgbaIn->blue];
-        rgbaOut->alpha = rgbaIn->alpha;
-
-        /* rgbaOut first: the original adds 4 to it before rgbaIn */
-        rgbaOut++;
-        rgbaIn++;
-    }
-}
-
-void _rwImageGammaCorrectArrayOfRGBA(RwRGBA *rgbaOut, RwRGBA *rgbaIn, RwInt32 numEls)
-{
-    RwUInt8 *gammaTab = RWIMAGEGLOBAL(gammaTable);
-
-    while (numEls--)
-    {
-        rgbaOut->red = gammaTab[rgbaIn->red];
-        rgbaOut->green = gammaTab[rgbaIn->green];
-        rgbaOut->blue = gammaTab[rgbaIn->blue];
-        rgbaOut->alpha = rgbaIn->alpha;
-
-        /* rgbaOut first: the original adds 4 to it before rgbaIn */
-        rgbaOut++;
-        rgbaIn++;
-    }
-}
-
 RwImage *RwImageMakeMask(RwImage *image)
 {
     RwInt32 i;
@@ -1015,6 +740,282 @@ RwImage *RwImageApplyMask(RwImage *image, const RwImage *mask)
     }
 
     return image;
+}
+
+const RwChar *ImagePathForAllFullNames(const RwChar *filename, RwInt32 extraBytes, rwPathCallBack *callBack,
+                                              void *data)
+{
+    RwInt32 pathsize;
+    RwChar *fullname;
+    RwChar *pathElement;
+
+    pathElement = RWIMAGEGLOBAL(imagePath);
+
+    if (_rwpathisabsolute(filename) || !pathElement || !pathElement[0])
+    {
+        pathsize = (RwInt32)rwstrlen(filename) + extraBytes;
+
+        fullname = (RwChar *)ImageGetScratchMem(pathsize);
+        if (!fullname)
+        {
+            return NULL;
+        }
+
+        rwstrcpy(fullname, filename);
+        callBack(fullname, data);
+
+        return filename;
+    }
+
+    while (pathElement && pathElement[0])
+    {
+        RwChar *nextPathElement;
+        RwInt32 pathElementLength;
+
+        /* The PS2 path lookup calls the string search twice for each element. */
+        nextPathElement = rwstrchr(pathElement, ';');
+        nextPathElement = rwstrchr(pathElement, ';');
+        if (nextPathElement)
+        {
+            pathElementLength = (RwInt32)(nextPathElement - pathElement);
+            nextPathElement++;
+        }
+        else
+        {
+            pathElementLength = (RwInt32)rwstrlen(pathElement);
+        }
+
+        pathsize = pathElementLength + (RwInt32)rwstrlen(filename) + extraBytes;
+
+        fullname = (RwChar *)ImageGetScratchMem(pathsize);
+        if (!fullname)
+        {
+            return NULL;
+        }
+
+        memcpy(fullname, pathElement, pathElementLength);
+        rwstrcpy(&fullname[pathElementLength], filename);
+
+        if (!callBack(fullname, data))
+        {
+            return filename;
+        }
+
+        pathElement = nextPathElement;
+    }
+
+    return filename;
+}
+
+RwImage *RwImageRead(const RwChar *imageName)
+{
+    const RwChar *lastSeparator;
+    const RwChar *testSeparator;
+    const RwChar *extender;
+
+    lastSeparator = imageName;
+    testSeparator = rwstrrchr(imageName, ':');
+    if (testSeparator)
+    {
+        lastSeparator = testSeparator;
+    }
+
+    testSeparator = rwstrrchr(lastSeparator, '/');
+    lastSeparator = testSeparator ? testSeparator : lastSeparator;
+
+    testSeparator = rwstrrchr(lastSeparator, '\\');
+    lastSeparator = testSeparator ? testSeparator : lastSeparator;
+
+    extender = rwstrrchr(lastSeparator, '.');
+    if (extender)
+    {
+        rwImageFormat *imageFormat = RWIMAGEGLOBAL(imageFormats);
+        if (!imageFormat)
+        {
+            return NULL;
+        }
+
+        do
+        {
+            if (!rwstrcmp(imageFormat->lcExtension, extender) || !rwstrcmp(imageFormat->ucExtension, extender))
+            {
+                if (!imageFormat->readImage)
+                {
+                    return NULL;
+                }
+                goto readImage;
+            }
+            imageFormat = imageFormat->nextFormat;
+        } while (imageFormat);
+        return NULL;
+
+    readImage:
+        {
+            imageReadData imageData;
+
+            imageData.readImage = imageFormat->readImage;
+            imageData.image = NULL;
+            ImagePathForAllFullNames(imageName, rwIMAGEREADPATHEXTRABYTES, ImageAttempRead, &imageData);
+            return imageData.image;
+        }
+    }
+
+    return NULL;
+}
+
+RwBool RwImageRegisterImageFormat(const RwChar *extension, RwImageCallBackRead imageRead,
+                                  RwImageCallBackWrite imageWrite)
+{
+    RwChar lcExtension[rwIMAGEFORMATEXTENSIONLENGTH];
+    rwImageFormat *imageFormat;
+    rwImageFormat *newFormat;
+
+    lcExtension[0] = '.';
+    rwstrncpy(&lcExtension[1], extension, rwIMAGEFORMATEXTENSIONLENGTH - 2);
+    lcExtension[rwIMAGEFORMATEXTENSIONLENGTH - 1] = '\0';
+    rwstrlwr(lcExtension);
+
+    imageFormat = RWIMAGEGLOBAL(imageFormats);
+    newFormat = NULL;
+    while (imageFormat && !newFormat)
+    {
+        if (!rwstrcmp(imageFormat->lcExtension, lcExtension))
+        {
+            newFormat = imageFormat;
+        }
+        else
+        {
+            imageFormat = imageFormat->nextFormat;
+        }
+    }
+
+    if (!newFormat)
+    {
+        newFormat = (rwImageFormat *)RWSRCGLOBAL(memoryAlloc)(RWIMAGEGLOBAL(imageFormatFreeList),
+                                                             rwID_IMAGEMODULE | rwMEMHINTDUR_EVENT);
+        if (!newFormat)
+        {
+            return FALSE;
+        }
+
+        memcpy(newFormat->lcExtension, lcExtension, sizeof(lcExtension));
+
+        newFormat->ucExtension[0] = '.';
+        rwstrncpy(&newFormat->ucExtension[1], extension, rwIMAGEFORMATEXTENSIONLENGTH - 2);
+        newFormat->ucExtension[rwIMAGEFORMATEXTENSIONLENGTH - 1] = '\0';
+        rwstrupr(newFormat->ucExtension);
+
+        newFormat->readImage = NULL;
+        newFormat->writeImage = NULL;
+
+        newFormat->nextFormat = RWIMAGEGLOBAL(imageFormats);
+        RWIMAGEGLOBAL(imageFormats) = newFormat;
+    }
+
+    if (imageRead)
+    {
+        newFormat->readImage = imageRead;
+    }
+
+    if (imageWrite)
+    {
+        newFormat->writeImage = imageWrite;
+    }
+
+    return TRUE;
+}
+
+RwChar *ImageAttempRead(RwChar *pathname, void *data)
+{
+    imageReadData *imageData = (imageReadData *)data;
+
+    if (RWSRCGLOBAL(fileFuncs).rwfexist(pathname))
+    {
+        imageData->image = imageData->readImage(pathname);
+        if (imageData->image)
+        {
+            return NULL;
+        }
+    }
+
+    return pathname;
+}
+
+const RwChar *RwImageFindFileType(const RwChar *imageName)
+{
+    RwChar *extender = NULL;
+
+    ImagePathForAllFullNames(imageName, rwIMAGEFORMATEXTENSIONLENGTH, ImageDetermineExtender, &extender);
+
+    return extender;
+}
+
+static RwChar *ImageDetermineExtender(RwChar *pathname, void *data)
+{
+    RwChar **extender = (RwChar **)data;
+    rwImageFormat *imageFormat;
+    RwChar *extPos;
+
+    extPos = pathname + rwstrlen(pathname);
+    imageFormat = RWIMAGEGLOBAL(imageFormats);
+
+    while (imageFormat)
+    {
+        rwstrcpy(extPos, imageFormat->lcExtension);
+        if (RWSRCGLOBAL(fileFuncs).rwfexist(pathname))
+        {
+            *extender = imageFormat->lcExtension;
+            return NULL;
+        }
+
+        rwstrcpy(extPos, imageFormat->ucExtension);
+        if (RWSRCGLOBAL(fileFuncs).rwfexist(pathname))
+        {
+            *extender = imageFormat->ucExtension;
+            return NULL;
+        }
+
+        imageFormat = imageFormat->nextFormat;
+    }
+
+    return pathname;
+}
+
+/* ImageCopy's switch: the source's depth in the high byte, the destination's in the low one */
+#define IMAGECOPYDEPTHS(_srcDepth, _dstDepth) (((_srcDepth) << 8) | (_dstDepth))  /* real name unknown */
+
+void _rwImageGammaUnCorrectArrayOfRGBA(RwRGBA *rgbaOut, RwRGBA *rgbaIn, RwInt32 numEls)
+{
+    RwUInt8 *gammaTab = RWIMAGEGLOBAL(invGammaTable);
+
+    while (numEls--)
+    {
+        rgbaOut->red = gammaTab[rgbaIn->red];
+        rgbaOut->green = gammaTab[rgbaIn->green];
+        rgbaOut->blue = gammaTab[rgbaIn->blue];
+        rgbaOut->alpha = rgbaIn->alpha;
+
+        /* rgbaOut first: the original adds 4 to it before rgbaIn */
+        rgbaOut++;
+        rgbaIn++;
+    }
+}
+
+void _rwImageGammaCorrectArrayOfRGBA(RwRGBA *rgbaOut, RwRGBA *rgbaIn, RwInt32 numEls)
+{
+    RwUInt8 *gammaTab = RWIMAGEGLOBAL(gammaTable);
+
+    while (numEls--)
+    {
+        rgbaOut->red = gammaTab[rgbaIn->red];
+        rgbaOut->green = gammaTab[rgbaIn->green];
+        rgbaOut->blue = gammaTab[rgbaIn->blue];
+        rgbaOut->alpha = rgbaIn->alpha;
+
+        /* rgbaOut first: the original adds 4 to it before rgbaIn */
+        rgbaOut++;
+        rgbaIn++;
+    }
 }
 
 RwImage *RwImageReadMaskedImage(const RwChar *imageName, const RwChar *maskName)

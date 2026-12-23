@@ -15,7 +15,7 @@ enum
 };
 
 RwPluginRegistry rasterTKList = { sizeof(RwRaster), sizeof(RwRaster), 0, 0, NULL, NULL };
-RwModuleInfo rasterModule;
+extern RwModuleInfo rasterModule;
 /* (0x829128) */
 RwFreeList _rwRasterFreeList;
 RwInt32 _rwRasterFreeListBlockSize = 128;
@@ -163,6 +163,27 @@ RwInt32 RwRasterGetNumLevels(RwRaster *raster)
     return -1;
 }
 
+RwRaster *RwRasterSubRaster(RwRaster *subRaster, RwRaster *raster, RwRect *rect)
+{
+    if (!(subRaster->cFlags & rwRASTERDONTALLOCATE))
+    {
+        return NULL;
+    }
+
+    subRaster->width = rect->w;
+    subRaster->height = rect->h;
+    subRaster->nOffsetX = (RwInt16)(raster->nOffsetX + rect->x);
+    subRaster->nOffsetY = (RwInt16)(raster->nOffsetY + rect->y);
+
+    if (RWSRCGLOBAL(stdFunc[rwSTANDARDRASTERSUBRASTER])(subRaster, raster, 0))
+    {
+        subRaster->parent = raster->parent;
+        return subRaster;
+    }
+
+    return NULL;
+}
+
 RwRaster *RwRasterShowRaster(RwRaster *raster, void *dev, RwUInt32 flags)
 {
     RwStandardFunc RasterShowRasterFunc;
@@ -269,6 +290,21 @@ RwUInt8 *RwRasterLockPalette(RwRaster *raster, RwInt32 lockMode)
     return NULL;
 }
 
+RwRaster *RwRasterPushContext(RwRaster *raster)
+{
+    if (RWSRCGLOBAL(stdFunc[rwSTANDARDSETRASTERCONTEXT])(NULL, raster, 0))
+    {
+        RwInt32 top;
+
+        top = ++RWRASTERGLOBAL(rasterSP);
+        RWRASTERGLOBAL(rasterStack[top]) = raster;
+
+        return raster;
+    }
+
+    return NULL;
+}
+
 RwRaster *RwRasterPopContext(void)
 {
     rwRasterGlobals *globals = RWPLUGINOFFSET(rwRasterGlobals, RwEngineInstance, rasterModule.globalsOffset);
@@ -312,3 +348,9 @@ void *_rwRasterOpen(void *instance, RwInt32 offset, RwInt32 size)
 
     return instance;
 }
+
+/* RenderWare's build had no -fno-common, so the module's globals were common symbols, which gcc addresses as it does
+   an extern variable: RwRasterPushContext stores the raised stack pointer before indexing the stack (0x343214), which
+   it doesn't do once the variable is defined above it. The unit has -fno-common for the matching build, so the
+   definition comes last. */
+RwModuleInfo rasterModule;

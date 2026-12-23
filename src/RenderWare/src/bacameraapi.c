@@ -44,10 +44,6 @@ extern const RwPluginRegistry *_rwPluginRegistryInitObject(const RwPluginRegistr
 extern const RwPluginRegistry *_rwPluginRegistryCopyObject(const RwPluginRegistry *registry, void *dstObject,
                                                            const void *srcObject);
 
-RwObjectHasFrame *CameraSync(RwObjectHasFrame *type);
-RwCamera *CameraBeginUpdate(RwCamera *camera);
-RwCamera *CameraEndUpdate(RwCamera *camera);
-
 #define RWCAMERAFREELIST (*RWPLUGINOFFSET(RwFreeList *, RwEngineInstance, cameraModule.globalsOffset))
 
 void *_rwCameraClose(void *instance, RwInt32 offset, RwInt32 size)
@@ -80,6 +76,10 @@ void *_rwCameraOpen(void *instance, RwInt32 offset, RwInt32 size)
 
     return instance;
 }
+
+RwObjectHasFrame *CameraSync(RwObjectHasFrame *type);
+RwCamera *CameraEndUpdate(RwCamera *camera);
+RwCamera *CameraBeginUpdate(RwCamera *camera);
 
 void RwCameraSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc)
 {
@@ -416,10 +416,42 @@ void CameraBuildPerspClipPlanes(RwCamera *camera)
     rwFrustumPlaneSetClosest(&frustumPlanes[rwCAMERAFRUSTUMNEGUP]);
 }
 
-/* Not in the SDK's object, which has it inlined into CameraSync, as cl now does (early=101 at /d2inlS100).
- * The text fits libGTASA's line table for its copy (inlined into CameraSync too, bacamera.cpp 368-451; r4f, 2026-11-25,
- * PC #2291): each RwV3dScale/RwV3dIncrementScaled call is one row at column 5, so a macro (the SDK's: its DWARF has no
+RwCamera *CameraBuildPerspViewMatrix(RwCamera *camera)
+{
+    const RwMatrix *cameraLTM = RwFrameGetLTMMacro(RwCameraGetFrame(camera));
+    RwMatrix *viewMatrix = &camera->viewMatrix;
+    RwV3d vVector;
+    RwReal scale;
 
+    scale = camera->recipViewWindow.x * (RwReal)-0.5;
+    RwV3dScale(&vVector, &cameraLTM->right, scale);
+    scale = (RwReal)0.5 - scale * camera->viewOffset.x;
+    RwV3dIncrementScaled(&vVector, &cameraLTM->at, scale);
+
+    viewMatrix->right.x = vVector.x;
+    viewMatrix->up.x = vVector.y;
+    viewMatrix->at.x = vVector.z;
+    viewMatrix->pos.x = (RwReal)0.5 - (scale + RwV3dDotProduct(&cameraLTM->pos, &vVector));
+
+    scale = camera->recipViewWindow.y * (RwReal)-0.5;
+    RwV3dScale(&vVector, &cameraLTM->up, scale);
+    scale = scale * camera->viewOffset.y + (RwReal)0.5;
+    RwV3dIncrementScaled(&vVector, &cameraLTM->at, scale);
+
+    viewMatrix->right.y = vVector.x;
+    viewMatrix->up.y = vVector.y;
+    viewMatrix->at.y = vVector.z;
+    viewMatrix->pos.y = (RwReal)0.5 - (scale + RwV3dDotProduct(&cameraLTM->pos, &vVector));
+
+    viewMatrix->right.z = cameraLTM->at.x;
+    viewMatrix->up.z = cameraLTM->at.y;
+    viewMatrix->at.z = cameraLTM->at.z;
+    viewMatrix->pos.z = -RwV3dDotProduct(&cameraLTM->pos, &cameraLTM->at);
+
+    RwMatrixOptimize(viewMatrix, NULL);
+
+    return camera;
+}
 
 /* bacamera.c's (the PC's, which the PS2 never built), with the PS2's arithmetic: the shear is (1 - plane) * offset
    and the negative corners -width + offset (0x0033CFEC), and the side planes' distances take the corner first
@@ -506,43 +538,6 @@ void CameraBuildParallelClipPlanes(RwCamera *camera)
     frustumPlanes[rwCAMERAFRUSTUMNEGUP].plane.distance =
         RwV3dDotProduct(&frustumVerts[3], &frustumPlanes[rwCAMERAFRUSTUMNEGUP].plane.normal);
     rwFrustumPlaneSetClosest(&frustumPlanes[rwCAMERAFRUSTUMNEGUP]);
-}
-
-RwCamera *CameraBuildPerspViewMatrix(RwCamera *camera)
-{
-    const RwMatrix *cameraLTM = RwFrameGetLTMMacro(RwCameraGetFrame(camera));
-    RwMatrix *viewMatrix = &camera->viewMatrix;
-    RwV3d vVector;
-    RwReal scale;
-
-    scale = camera->recipViewWindow.x * (RwReal)-0.5;
-    RwV3dScale(&vVector, &cameraLTM->right, scale);
-    scale = (RwReal)0.5 - scale * camera->viewOffset.x;
-    RwV3dIncrementScaled(&vVector, &cameraLTM->at, scale);
-
-    viewMatrix->right.x = vVector.x;
-    viewMatrix->up.x = vVector.y;
-    viewMatrix->at.x = vVector.z;
-    viewMatrix->pos.x = (RwReal)0.5 - (scale + RwV3dDotProduct(&cameraLTM->pos, &vVector));
-
-    scale = camera->recipViewWindow.y * (RwReal)-0.5;
-    RwV3dScale(&vVector, &cameraLTM->up, scale);
-    scale = scale * camera->viewOffset.y + (RwReal)0.5;
-    RwV3dIncrementScaled(&vVector, &cameraLTM->at, scale);
-
-    viewMatrix->right.y = vVector.x;
-    viewMatrix->up.y = vVector.y;
-    viewMatrix->at.y = vVector.z;
-    viewMatrix->pos.y = (RwReal)0.5 - (scale + RwV3dDotProduct(&cameraLTM->pos, &vVector));
-
-    viewMatrix->right.z = cameraLTM->at.x;
-    viewMatrix->up.z = cameraLTM->at.y;
-    viewMatrix->at.z = cameraLTM->at.z;
-    viewMatrix->pos.z = -RwV3dDotProduct(&cameraLTM->pos, &cameraLTM->at);
-
-    RwMatrixOptimize(viewMatrix, NULL);
-
-    return camera;
 }
 
 RwCamera *CameraBuildParallelViewMatrix(RwCamera *camera)

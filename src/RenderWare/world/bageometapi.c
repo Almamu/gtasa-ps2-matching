@@ -7,7 +7,6 @@
 #include "../src/plcore/batkreg.h"
 
 extern RwBool _rpMeshDestroy(RpMeshHeader *mesh);
-typedef RpMesh *(*RpMeshCallBack)(RpMesh *mesh, RpMeshHeader *header, void *data);
 extern RpMeshHeader *_rpMeshHeaderForAllMeshes(RpMeshHeader *mesh, RpMeshCallBack callback, void *data);
 
 RwPluginRegistry geometryTKList = { sizeof(RpGeometry), sizeof(RpGeometry), 0, 0, NULL, NULL };
@@ -459,211 +458,6 @@ RwBool RpGeometryDestroy(RpGeometry *geometry)
     return TRUE;
 }
 
-/* Before RpGeometryLock, which it calls from each failure's expanded RpGeometryDestroy (0x37BB68), and before
-   RpGeometryCreate, RpGeometryAddMorphTargets and RpGeometryUnlock, which it calls */
-RpGeometry *RpGeometryStreamRead(RwStream *stream)
-{
-    RpGeometry *geometry;
-    RpGeometryChunkInfo geom;
-    RwSurfaceProperties surfProps;
-    RwUInt32 version;
-    RwInt32 i;
-
-    if (!RwStreamFindChunk(stream, rwID_STRUCT, NULL, &version))
-    {
-        return NULL;
-    }
-
-    if ((version < rwLIBRARYBASEVERSION) || (version > rwLIBRARYCURRENTVERSION))
-    {
-        RWERROR((E_RW_BADVERSION));
-        return NULL;
-    }
-
-    /* streams before 3.4.0.1 keep the surface properties in the geometry, for its materials' defaults */
-    if (version < rwLIBRARYVERSION34001)
-    {
-        if (RwStreamRead(stream, &geom, sizeof(geom)) != sizeof(geom))
-        {
-            return NULL;
-        }
-
-        if (RwStreamRead(stream, &surfProps, sizeof(surfProps)) != sizeof(surfProps))
-        {
-            return NULL;
-        }
-    }
-    else
-    {
-        if (RwStreamRead(stream, &geom, sizeof(geom)) != sizeof(geom))
-        {
-            return NULL;
-        }
-    }
-
-    geometry = RpGeometryCreate(geom.numVertices, geom.numTriangles, geom.format);
-    if (!geometry)
-    {
-        return NULL;
-    }
-
-    if (geom.numMorphTargets > 1)
-    {
-        if (RpGeometryAddMorphTargets(geometry, geom.numMorphTargets - 1) < 0)
-        {
-            RpGeometryDestroy(geometry);
-            return NULL;
-        }
-    }
-
-    if (!(RpGeometryGetFlags(geometry) & rpGEOMETRYNATIVE))
-    {
-        if (geometry->numVertices)
-        {
-            if (geom.format & rpGEOMETRYPRELIT)
-            {
-                RwUInt32 sizeLum = sizeof(RwRGBA) * geometry->numVertices;
-
-                if (RwStreamRead(stream, geometry->preLitLum, sizeLum) != sizeLum)
-                {
-                    RpGeometryDestroy(geometry);
-                    return NULL;
-                }
-            }
-
-            if (geometry->numTexCoordSets > 0)
-            {
-                const RwUInt32 sizeTC = sizeof(RwTexCoords) * geometry->numVertices;
-
-                for (i = 0; i < geometry->numTexCoordSets; i++)
-                {
-                    if (!RwStreamReadReal(stream, (RwReal *)geometry->texCoords[i], sizeTC))
-                    {
-                        RpGeometryDestroy(geometry);
-                        return NULL;
-                    }
-                }
-            }
-
-            if (geometry->numTriangles)
-            {
-                RpTriangle *destTri = geometry->triangles;
-                RwInt32 numTris = geometry->numTriangles;
-                RwUInt32 size = sizeof(_rpTriangle) * numTris;
-
-                if (RwStreamRead(stream, destTri, size) != size)
-                {
-                    RpGeometryDestroy(geometry);
-                    return NULL;
-                }
-
-                while (numTris--)
-                {
-                    RwUInt16 hi, lo;
-                    _rpTriangle *srceTri = (_rpTriangle *)destTri;
-
-                    hi = (RwUInt16)(srceTri->vertex01 >> 16);
-                    lo = (RwUInt16)(srceTri->vertex01 & 0xffff);
-                    destTri->vertIndex[0] = hi;
-                    destTri->vertIndex[1] = lo;
-
-                    hi = (RwUInt16)(srceTri->vertex2Mat >> 16);
-                    lo = (RwUInt16)(srceTri->vertex2Mat & 0xffff);
-                    destTri->vertIndex[2] = hi;
-                    destTri->matIndex = lo;
-
-                    destTri++;
-                }
-            }
-        }
-    }
-
-    for (i = 0; i < geometry->numMorphTargets; i++)
-    {
-        _rpMorphTarget kf;
-        RpMorphTarget *morphTarget = &geometry->morphTarget[i];
-
-        if (RwStreamRead(stream, &kf, sizeof(kf)) != sizeof(kf))
-        {
-            RpGeometryDestroy(geometry);
-            return NULL;
-        }
-
-        RpMorphTargetSetBoundingSphere(morphTarget, &kf.boundingSphere);
-
-        if (kf.pointsPresent && kf.normalsPresent)
-        {
-            if (!RwStreamReadReal(stream, (RwReal *)morphTarget->verts, sizeof(RwV3d) * geometry->numVertices * 2))
-            {
-                RpGeometryDestroy(geometry);
-                return NULL;
-            }
-        }
-        else
-        {
-            if (kf.pointsPresent)
-            {
-                if (!RwStreamReadReal(stream, (RwReal *)morphTarget->verts, sizeof(RwV3d) * geometry->numVertices))
-                {
-                    RpGeometryDestroy(geometry);
-                    return NULL;
-                }
-            }
-
-            if (kf.normalsPresent)
-            {
-                if (!RwStreamReadReal(stream, (RwReal *)morphTarget->normals, sizeof(RwV3d) * geometry->numVertices))
-                {
-                    RpGeometryDestroy(geometry);
-                    return NULL;
-                }
-            }
-        }
-    }
-
-    if (!RwStreamFindChunk(stream, rwID_MATLIST, NULL, &version))
-    {
-        return NULL;
-    }
-
-    if ((version < rwLIBRARYBASEVERSION) || (version > rwLIBRARYCURRENTVERSION))
-    {
-        RpGeometryDestroy(geometry);
-        RWERROR((E_RW_BADVERSION));
-        return NULL;
-    }
-
-    if (version < rwLIBRARYVERSION34001)
-    {
-        _rpMaterialSetDefaultSurfaceProperties(&surfProps);
-    }
-
-    if (!_rpMaterialListStreamRead(stream, &geometry->matList))
-    {
-        RpGeometryDestroy(geometry);
-        return NULL;
-    }
-
-    if (version < rwLIBRARYVERSION34001)
-    {
-        _rpMaterialSetDefaultSurfaceProperties(NULL);
-    }
-
-    if (!_rwPluginRegistryReadDataChunks(&geometryTKList, stream, geometry))
-    {
-        RpGeometryDestroy(geometry);
-        return NULL;
-    }
-
-    if (!RpGeometryUnlock(geometry))
-    {
-        RpGeometryDestroy(geometry);
-        return NULL;
-    }
-
-    return geometry;
-}
-
 /* after RpGeometryTransform and RpGeometryDestroy, which call it rather than inline it (0x37c56c, 0x37ca2c) */
 RpGeometry *RpGeometryLock(RpGeometry *geometry, RwInt32 lockMode)
 {
@@ -722,149 +516,6 @@ static RwUInt32 GeometryStreamGetSizeActual(const RpGeometry *geometry)
     {
         size += sizeof(RwSphere) + sizeof(RwBool) * 2;
     }
-
-    return size;
-}
-
-const RpGeometry *RpGeometryStreamWrite(const RpGeometry *geometry, RwStream *stream)
-{
-    RpGeometryChunkInfo geom;
-    RwInt32 i;
-    RwInt32 flags;
-
-    if (!RwStreamWriteChunkHeader(stream, rwID_GEOMETRY, RpGeometryStreamGetSize(geometry)))
-    {
-        return NULL;
-    }
-
-    if (!RwStreamWriteChunkHeader(stream, rwID_STRUCT, GeometryStreamGetSizeActual(geometry)))
-    {
-        return NULL;
-    }
-
-    flags = RpGeometryGetFlags(geometry);
-    geom.format = flags | rpGEOMETRYTEXCOORDSETS(geometry->numTexCoordSets);
-    geom.numTriangles = geometry->numTriangles;
-    geom.numVertices = geometry->numVertices;
-    geom.numMorphTargets = geometry->numMorphTargets;
-
-    RwMemLittleEndian32(&geom, sizeof(geom));
-    if (!RwStreamWrite(stream, &geom, sizeof(geom)))
-    {
-        return NULL;
-    }
-
-    if (!(RpGeometryGetFlags(geometry) & rpGEOMETRYNATIVE))
-    {
-        if (geometry->numVertices)
-        {
-            if (RpGeometryGetFlags(geometry) & rpGEOMETRYPRELIT)
-            {
-                if (!RwStreamWrite(stream, geometry->preLitLum, sizeof(RwRGBA) * geometry->numVertices))
-                {
-                    return NULL;
-                }
-            }
-
-            if (geometry->numTexCoordSets > 0)
-            {
-                const RwUInt32 sizeTC = sizeof(RwTexCoords) * geometry->numVertices;
-
-                for (i = 0; i < geometry->numTexCoordSets; i++)
-                {
-                    if (!RwStreamWriteReal(stream, (const RwReal *)geometry->texCoords[i], sizeTC))
-                    {
-                        return NULL;
-                    }
-                }
-            }
-
-            if (geometry->numTriangles)
-            {
-                _rpTriangle tri;
-                RwInt32 numTris = geometry->numTriangles;
-                RpTriangle *srceTri = geometry->triangles;
-
-                /* streamed as two 32-bit words, vertices 0 and 1, then vertex 2 and the material */
-                while (numTris--)
-                {
-                    tri.vertex01 = ((RwUInt32)srceTri->vertIndex[0] << 16) | (RwUInt32)srceTri->vertIndex[1];
-                    tri.vertex2Mat = ((RwUInt32)srceTri->vertIndex[2] << 16) | (RwUInt16)srceTri->matIndex;
-                    srceTri++;
-
-                    RwMemLittleEndian32(&tri, sizeof(tri));
-                    if (!RwStreamWrite(stream, &tri, sizeof(tri)))
-                    {
-                        return NULL;
-                    }
-                }
-            }
-        }
-    }
-
-    for (i = 0; i < geometry->numMorphTargets; i++)
-    {
-        _rpMorphTarget kf;
-
-        kf.boundingSphere = geometry->morphTarget[i].boundingSphere;
-
-        if (RpGeometryGetFlags(geometry) & rpGEOMETRYNATIVE)
-        {
-            kf.pointsPresent = FALSE;
-            kf.normalsPresent = FALSE;
-        }
-        else
-        {
-            kf.pointsPresent = geometry->morphTarget[i].verts ? TRUE : FALSE;
-            kf.normalsPresent = geometry->morphTarget[i].normals ? TRUE : FALSE;
-        }
-
-        RwMemRealToFloat32(&kf.boundingSphere, sizeof(kf.boundingSphere));
-        RwMemLittleEndian32(&kf, sizeof(kf));
-        if (!RwStreamWrite(stream, &kf, sizeof(kf)))
-        {
-            return NULL;
-        }
-
-        if (kf.pointsPresent)
-        {
-            if (!RwStreamWriteReal(stream, (const RwReal *)geometry->morphTarget[i].verts,
-                                   sizeof(RwV3d) * geometry->numVertices))
-            {
-                return NULL;
-            }
-        }
-
-        if (kf.normalsPresent)
-        {
-            if (!RwStreamWriteReal(stream, (const RwReal *)geometry->morphTarget[i].normals,
-                                   sizeof(RwV3d) * geometry->numVertices))
-            {
-                return NULL;
-            }
-        }
-    }
-
-    if (!_rpMaterialListStreamWrite(&geometry->matList, stream))
-    {
-        return NULL;
-    }
-
-    if (!_rwPluginRegistryWriteDataChunks(&geometryTKList, stream, geometry))
-    {
-        return NULL;
-    }
-
-    return geometry;
-}
-
-RwUInt32 RpGeometryStreamGetSize(const RpGeometry *geometry)
-{
-    RwUInt32 size;
-
-    size = GeometryStreamGetSizeActual(geometry) + rwCHUNKHEADERSIZE;
-    size += _rpMaterialListStreamGetSize(&geometry->matList) + rwCHUNKHEADERSIZE;
-    size += _rwPluginRegistryGetSize(&geometryTKList, geometry) + rwCHUNKHEADERSIZE;
 
     return size;
 }
@@ -1269,4 +920,356 @@ RpGeometry *RpGeometryCreate(RwInt32 numVerts, RwInt32 numTriangles, RwUInt32 fo
     _rwPluginRegistryInitObject(&geometryTKList, geometry);
 
     return geometry;
+}
+
+const RpGeometry *RpGeometryStreamWrite(const RpGeometry *geometry, RwStream *stream)
+{
+    RpGeometryChunkInfo geom;
+    RwInt32 i;
+    RwInt32 flags;
+
+    if (!RwStreamWriteChunkHeader(stream, rwID_GEOMETRY, RpGeometryStreamGetSize(geometry)))
+    {
+        return NULL;
+    }
+
+    if (!RwStreamWriteChunkHeader(stream, rwID_STRUCT, GeometryStreamGetSizeActual(geometry)))
+    {
+        return NULL;
+    }
+
+    flags = RpGeometryGetFlags(geometry);
+    geom.format = flags | rpGEOMETRYTEXCOORDSETS(geometry->numTexCoordSets);
+    geom.numTriangles = geometry->numTriangles;
+    geom.numVertices = geometry->numVertices;
+    geom.numMorphTargets = geometry->numMorphTargets;
+
+    RwMemLittleEndian32(&geom, sizeof(geom));
+    if (!RwStreamWrite(stream, &geom, sizeof(geom)))
+    {
+        return NULL;
+    }
+
+    if (!(RpGeometryGetFlags(geometry) & rpGEOMETRYNATIVE))
+    {
+        if (geometry->numVertices)
+        {
+            if (RpGeometryGetFlags(geometry) & rpGEOMETRYPRELIT)
+            {
+                if (!RwStreamWrite(stream, geometry->preLitLum, sizeof(RwRGBA) * geometry->numVertices))
+                {
+                    return NULL;
+                }
+            }
+
+            if (geometry->numTexCoordSets > 0)
+            {
+                const RwUInt32 sizeTC = sizeof(RwTexCoords) * geometry->numVertices;
+
+                for (i = 0; i < geometry->numTexCoordSets; i++)
+                {
+                    if (!RwStreamWriteReal(stream, (const RwReal *)geometry->texCoords[i], sizeTC))
+                    {
+                        return NULL;
+                    }
+                }
+            }
+
+            if (geometry->numTriangles)
+            {
+                _rpTriangle tri;
+                RwInt32 numTris = geometry->numTriangles;
+                RpTriangle *srceTri = geometry->triangles;
+
+                /* streamed as two 32-bit words, vertices 0 and 1, then vertex 2 and the material */
+                while (numTris--)
+                {
+                    tri.vertex01 = ((RwUInt32)srceTri->vertIndex[0] << 16) | (RwUInt32)srceTri->vertIndex[1];
+                    tri.vertex2Mat = ((RwUInt32)srceTri->vertIndex[2] << 16) | (RwUInt16)srceTri->matIndex;
+                    srceTri++;
+
+                    RwMemLittleEndian32(&tri, sizeof(tri));
+                    if (!RwStreamWrite(stream, &tri, sizeof(tri)))
+                    {
+                        return NULL;
+                    }
+                }
+            }
+        }
+    }
+
+    for (i = 0; i < geometry->numMorphTargets; i++)
+    {
+        _rpMorphTarget kf;
+
+        kf.boundingSphere = geometry->morphTarget[i].boundingSphere;
+
+        if (RpGeometryGetFlags(geometry) & rpGEOMETRYNATIVE)
+        {
+            kf.pointsPresent = FALSE;
+            kf.normalsPresent = FALSE;
+        }
+        else
+        {
+            kf.pointsPresent = geometry->morphTarget[i].verts ? TRUE : FALSE;
+            kf.normalsPresent = geometry->morphTarget[i].normals ? TRUE : FALSE;
+        }
+
+        RwMemRealToFloat32(&kf.boundingSphere, sizeof(kf.boundingSphere));
+        RwMemLittleEndian32(&kf, sizeof(kf));
+        if (!RwStreamWrite(stream, &kf, sizeof(kf)))
+        {
+            return NULL;
+        }
+
+        if (kf.pointsPresent)
+        {
+            if (!RwStreamWriteReal(stream, (const RwReal *)geometry->morphTarget[i].verts,
+                                   sizeof(RwV3d) * geometry->numVertices))
+            {
+                return NULL;
+            }
+        }
+
+        if (kf.normalsPresent)
+        {
+            if (!RwStreamWriteReal(stream, (const RwReal *)geometry->morphTarget[i].normals,
+                                   sizeof(RwV3d) * geometry->numVertices))
+            {
+                return NULL;
+            }
+        }
+    }
+
+    if (!_rpMaterialListStreamWrite(&geometry->matList, stream))
+    {
+        return NULL;
+    }
+
+    if (!_rwPluginRegistryWriteDataChunks(&geometryTKList, stream, geometry))
+    {
+        return NULL;
+    }
+
+    return geometry;
+}
+
+/* Before RpGeometryLock, which it calls from each failure's expanded RpGeometryDestroy (0x37BB68), and before
+   RpGeometryCreate, RpGeometryAddMorphTargets and RpGeometryUnlock, which it calls */
+RpGeometry *RpGeometryStreamRead(RwStream *stream)
+{
+    RpGeometry *geometry;
+    RpGeometryChunkInfo geom;
+    RwSurfaceProperties surfProps;
+    RwUInt32 version;
+    RwInt32 i;
+
+    if (!RwStreamFindChunk(stream, rwID_STRUCT, NULL, &version))
+    {
+        return NULL;
+    }
+
+    if ((version < rwLIBRARYBASEVERSION) || (version > rwLIBRARYCURRENTVERSION))
+    {
+        RWERROR((E_RW_BADVERSION));
+        return NULL;
+    }
+
+    /* streams before 3.4.0.1 keep the surface properties in the geometry, for its materials' defaults */
+    if (version < rwLIBRARYVERSION34001)
+    {
+        if (RwStreamRead(stream, &geom, sizeof(geom)) != sizeof(geom))
+        {
+            return NULL;
+        }
+
+        if (RwStreamRead(stream, &surfProps, sizeof(surfProps)) != sizeof(surfProps))
+        {
+            return NULL;
+        }
+    }
+    else
+    {
+        if (RwStreamRead(stream, &geom, sizeof(geom)) != sizeof(geom))
+        {
+            return NULL;
+        }
+    }
+
+    geometry = RpGeometryCreate(geom.numVertices, geom.numTriangles, geom.format);
+    if (!geometry)
+    {
+        return NULL;
+    }
+
+    if (geom.numMorphTargets > 1)
+    {
+        if (RpGeometryAddMorphTargets(geometry, geom.numMorphTargets - 1) < 0)
+        {
+            RpGeometryDestroy(geometry);
+            return NULL;
+        }
+    }
+
+    if (!(RpGeometryGetFlags(geometry) & rpGEOMETRYNATIVE))
+    {
+        if (geometry->numVertices)
+        {
+            if (geom.format & rpGEOMETRYPRELIT)
+            {
+                RwUInt32 sizeLum = sizeof(RwRGBA) * geometry->numVertices;
+
+                if (RwStreamRead(stream, geometry->preLitLum, sizeLum) != sizeLum)
+                {
+                    RpGeometryDestroy(geometry);
+                    return NULL;
+                }
+            }
+
+            if (geometry->numTexCoordSets > 0)
+            {
+                const RwUInt32 sizeTC = sizeof(RwTexCoords) * geometry->numVertices;
+
+                for (i = 0; i < geometry->numTexCoordSets; i++)
+                {
+                    if (!RwStreamReadReal(stream, (RwReal *)geometry->texCoords[i], sizeTC))
+                    {
+                        RpGeometryDestroy(geometry);
+                        return NULL;
+                    }
+                }
+            }
+
+            if (geometry->numTriangles)
+            {
+                RpTriangle *destTri = geometry->triangles;
+                RwInt32 numTris = geometry->numTriangles;
+                RwUInt32 size = sizeof(_rpTriangle) * numTris;
+
+                if (RwStreamRead(stream, destTri, size) != size)
+                {
+                    RpGeometryDestroy(geometry);
+                    return NULL;
+                }
+
+                while (numTris--)
+                {
+                    RwUInt16 hi, lo;
+                    _rpTriangle *srceTri = (_rpTriangle *)destTri;
+
+                    hi = (RwUInt16)(srceTri->vertex01 >> 16);
+                    lo = (RwUInt16)(srceTri->vertex01 & 0xffff);
+                    destTri->vertIndex[0] = hi;
+                    destTri->vertIndex[1] = lo;
+
+                    hi = (RwUInt16)(srceTri->vertex2Mat >> 16);
+                    lo = (RwUInt16)(srceTri->vertex2Mat & 0xffff);
+                    destTri->vertIndex[2] = hi;
+                    destTri->matIndex = lo;
+
+                    destTri++;
+                }
+            }
+        }
+    }
+
+    for (i = 0; i < geometry->numMorphTargets; i++)
+    {
+        _rpMorphTarget kf;
+        RpMorphTarget *morphTarget = &geometry->morphTarget[i];
+
+        if (RwStreamRead(stream, &kf, sizeof(kf)) != sizeof(kf))
+        {
+            RpGeometryDestroy(geometry);
+            return NULL;
+        }
+
+        RpMorphTargetSetBoundingSphere(morphTarget, &kf.boundingSphere);
+
+        if (kf.pointsPresent && kf.normalsPresent)
+        {
+            if (!RwStreamReadReal(stream, (RwReal *)morphTarget->verts, sizeof(RwV3d) * geometry->numVertices * 2))
+            {
+                RpGeometryDestroy(geometry);
+                return NULL;
+            }
+        }
+        else
+        {
+            if (kf.pointsPresent)
+            {
+                if (!RwStreamReadReal(stream, (RwReal *)morphTarget->verts, sizeof(RwV3d) * geometry->numVertices))
+                {
+                    RpGeometryDestroy(geometry);
+                    return NULL;
+                }
+            }
+
+            if (kf.normalsPresent)
+            {
+                if (!RwStreamReadReal(stream, (RwReal *)morphTarget->normals, sizeof(RwV3d) * geometry->numVertices))
+                {
+                    RpGeometryDestroy(geometry);
+                    return NULL;
+                }
+            }
+        }
+    }
+
+    if (!RwStreamFindChunk(stream, rwID_MATLIST, NULL, &version))
+    {
+        return NULL;
+    }
+
+    if ((version < rwLIBRARYBASEVERSION) || (version > rwLIBRARYCURRENTVERSION))
+    {
+        RpGeometryDestroy(geometry);
+        RWERROR((E_RW_BADVERSION));
+        return NULL;
+    }
+
+    if (version < rwLIBRARYVERSION34001)
+    {
+        _rpMaterialSetDefaultSurfaceProperties(&surfProps);
+    }
+
+    if (!_rpMaterialListStreamRead(stream, &geometry->matList))
+    {
+        RpGeometryDestroy(geometry);
+        return NULL;
+    }
+
+    if (version < rwLIBRARYVERSION34001)
+    {
+        _rpMaterialSetDefaultSurfaceProperties(NULL);
+    }
+
+    if (!_rwPluginRegistryReadDataChunks(&geometryTKList, stream, geometry))
+    {
+        RpGeometryDestroy(geometry);
+        return NULL;
+    }
+
+    if (!RpGeometryUnlock(geometry))
+    {
+        RpGeometryDestroy(geometry);
+        return NULL;
+    }
+
+    return geometry;
+}
+
+/* The original has this between RpGeometryCreate and RpGeometryStreamWrite (0x37B3B0), written where it's defined:
+   its source was presumably just too big for ee-gcc to hold back for inlining (RpGeometryStreamWrite calls it). This
+   one is an instruction under the limit, so it's defined after RpGeometryStreamWrite to keep the call, and comes out
+   with the held-back functions instead (first of them: rpworld.h declares it ahead of the others). */
+RwUInt32 RpGeometryStreamGetSize(const RpGeometry *geometry)
+{
+    RwUInt32 size;
+
+    size = GeometryStreamGetSizeActual(geometry) + rwCHUNKHEADERSIZE;
+    size += _rpMaterialListStreamGetSize(&geometry->matList) + rwCHUNKHEADERSIZE;
+    size += _rwPluginRegistryGetSize(&geometryTKList, geometry) + rwCHUNKHEADERSIZE;
+
+    return size;
 }

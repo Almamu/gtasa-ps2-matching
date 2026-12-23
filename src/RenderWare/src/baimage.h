@@ -44,8 +44,8 @@ void *_rwImageOpen(void *instance, RwInt32 offset, RwInt32 size);
 
 void *_rwImageClose(void *instance, RwInt32 offset, RwInt32 size);
 
-void _rwImageGammaUnCorrectArrayOfRGBA(RwRGBA *rgbaOut, RwRGBA *rgbaIn, RwInt32 numEls);
-
 void _rwImageGammaCorrectArrayOfRGBA(RwRGBA *rgbaOut, RwRGBA *rgbaIn, RwInt32 numEls);
+
+void _rwImageGammaUnCorrectArrayOfRGBA(RwRGBA *rgbaOut, RwRGBA *rgbaIn, RwInt32 numEls);
 
 #endif

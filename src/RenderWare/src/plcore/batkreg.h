@@ -3,7 +3,7 @@
 
 #include <rwplcore.h>
 
-typedef struct RwPluginRegEntry
+struct RwPluginRegEntry
 {
     RwInt32 offset;
     RwInt32 size;
@@ -20,7 +20,7 @@ typedef struct RwPluginRegEntry
     struct RwPluginRegEntry *nextRegEntry;
     struct RwPluginRegEntry *prevRegEntry;
     RwPluginRegistry *parentRegistry;
-} RwPluginRegEntry;
+};
 
 struct RwPluginRegistry
 {

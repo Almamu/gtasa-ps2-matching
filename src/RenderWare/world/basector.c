@@ -12,7 +12,6 @@ static RwModuleInfo sectorModule;
 /* The SDK's, declared in rpworld.h (sizeof(RpWorldSector) is the original's 0x88): the file's .data (8d736c) */
 RwPluginRegistry sectorTKList = {sizeof(RpWorldSector), sizeof(RpWorldSector), 0, 0, NULL, NULL};
 
-typedef RpMesh *(*RpMeshCallBack)(RpMesh *mesh, RpMeshHeader *header, void *data);
 extern RpMeshHeader *_rpMeshHeaderForAllMeshes(RpMeshHeader *mesh, RpMeshCallBack callback, void *data);
 extern RwInt32 _rwPluginRegistryAddPlgnStrmlwysCB(RwPluginRegistry *registry, RwUInt32 pluginID,
     RwPluginDataChunkAlwaysCallBack callback);

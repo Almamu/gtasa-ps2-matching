@@ -113,6 +113,7 @@ struct RpMeshHeader
     RwUInt32 totalIndicesInMesh;
     RwUInt32 firstMeshOffset;
 };
+typedef RpMesh *(*RpMeshCallBack)(RpMesh *mesh, RpMeshHeader *meshHeader, void *pData);
 struct RpGeometry
 {
     RwObject object;
@@ -355,32 +356,49 @@ extern RwInt32 RpWorldSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChu
 extern RwInt32 RpWorldSetStreamRightsCallBack(RwUInt32 pluginID, RwPluginDataChunkRightsCallBack rightsCB);
 extern RwInt32 RpWorldGetPluginOffset(RwUInt32 pluginID);
 extern RwBool RpWorldValidatePlugins(RpWorld *world);
-extern RpGeometry *RpGeometryTriangleSetMaterial(RpGeometry *geometry, RpTriangle *triangle, RpMaterial *material);
 extern RpMaterial *RpMaterialSetSurfaceProperties(RpMaterial *material, const RwSurfaceProperties *surfaceProperties);
-extern RpMaterial *RpGeometryTriangleGetMaterial(const RpGeometry *geometry, const RpTriangle *triangle);
 extern RwInt32 RpMaterialRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
-                                              RwPluginDataChunkWriteCallBack writeCB,
-                                              RwPluginDataChunkGetSizeCallBack getSizeCB);
-extern RwInt32 RpGeometryRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
                                               RwPluginDataChunkWriteCallBack writeCB,
                                               RwPluginDataChunkGetSizeCallBack getSizeCB);
 extern RwInt32 RpMaterialRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
                                         RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
-extern RpGeometry *RpGeometryCreate(RwInt32 numVert, RwInt32 numTriangles, RwUInt32 format);
-extern RwBool RpGeometryDestroy(RpGeometry *geometry);
-extern RpGeometry *RpGeometryAddRef(RpGeometry *geometry);
-extern RpGeometry *RpGeometryLock(RpGeometry *geometry, RwInt32 lockMode);
+extern const RpMorphTarget *RpMorphTargetCalcBoundingSphere(const RpMorphTarget *morphTarget, RwSphere *boundingSphere);
+extern RwInt32 RpGeometryAddMorphTargets(RpGeometry *geometry, RwInt32 mtcount);
+extern RpGeometry *RpGeometryRemoveMorphTarget(RpGeometry *geometry, RwInt32 morphTargetIndex);
 extern RpGeometry *RpGeometryUnlock(RpGeometry *geometry);
+extern RpGeometry *RpGeometryCreate(RwInt32 numVert, RwInt32 numTriangles, RwUInt32 format);
+extern const RpGeometry *RpGeometryStreamWrite(const RpGeometry *geometry, RwStream *stream);
+extern RpGeometry *RpGeometryStreamRead(RwStream *stream);
+extern RwUInt32 RpGeometryStreamGetSize(const RpGeometry *geometry);
+extern void *_rpGeometryClose(void *instance, RwInt32 offset, RwInt32 size);
+extern void *_rpGeometryOpen(void *instance, RwInt32 offset, RwInt32 size);
+extern RwPluginRegEntry *_rpGeometryGetTKListFirstRegEntry(void);
+extern RpGeometry *RpGeometryTransform(RpGeometry *geometry, const RwMatrix *matrix);
+extern RpGeometry *RpGeometryCreateSpace(RwReal radius);
+extern RwInt32 RpGeometryAddMorphTarget(RpGeometry *geometry);
 extern const RpGeometry *RpGeometryTriangleSetVertexIndices(const RpGeometry *geometry, RpTriangle *triangle,
                                                            RwUInt16 vert1, RwUInt16 vert2, RwUInt16 vert3);
-extern const RpMorphTarget *RpMorphTargetCalcBoundingSphere(const RpMorphTarget *morphTarget, RwSphere *boundingSphere);
+extern RpGeometry *RpGeometryTriangleSetMaterial(RpGeometry *geometry, RpTriangle *triangle, RpMaterial *material);
+extern const RpGeometry *RpGeometryTriangleGetVertexIndices(const RpGeometry *geometry, const RpTriangle *triangle, RwUInt16 *vert1,
+                                                            RwUInt16 *vert2, RwUInt16 *vert3);
+extern RpMaterial *RpGeometryTriangleGetMaterial(const RpGeometry *geometry, const RpTriangle *triangle);
+extern RpGeometry *RpGeometryForAllMaterials(RpGeometry *geometry, RpMaterialCallBack fpCallBack, void *pData);
+extern RpGeometry *RpGeometryLock(RpGeometry *geometry, RwInt32 lockMode);
+extern RpGeometry *RpGeometryForAllMeshes(RpGeometry *geometry, RpMeshCallBack callback, void *data);
+extern RwBool RpGeometryDestroy(RpGeometry *geometry);
+extern RpGeometry *RpGeometryAddRef(RpGeometry *geometry);
+extern RwInt32 RpGeometryRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
+                                        RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
+extern RwInt32 RpGeometryRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
+                                              RwPluginDataChunkWriteCallBack writeCB,
+                                              RwPluginDataChunkGetSizeCallBack getSizeCB);
+extern RwInt32 RpGeometrySetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack alwaysCB);
+extern RwInt32 RpGeometryGetPluginOffset(RwUInt32 pluginID);
+extern RwBool RpGeometryValidatePlugins(const RpGeometry *geometry);
 extern RwInt32 _rpMaterialListFindMaterialIndex(const RpMaterialList *matList, const RpMaterial *material);
 extern RwInt32 _rpMaterialListAppendMaterial(RpMaterialList *matList, RpMaterial *material);
 extern RpMaterialList *_rpMaterialListInitialize(RpMaterialList *matList);
 extern RpMaterialList *_rpMaterialListDeinitialize(RpMaterialList *matList);
-extern RpGeometry *RpGeometryForAllMaterials(RpGeometry *geometry, RpMaterialCallBack fpCallBack, void *pData);
-extern RwInt32 RpGeometryRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
-                                        RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
 extern const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic);
 extern RpAtomic *RpAtomicCreate(void);
 extern RwBool RpClumpDestroy(RpClump *clump);
@@ -461,8 +479,6 @@ extern void _rpAtomicResyncInterpolatedSphere(RpAtomic *atomic);
                                                                    : 0),                                           \
      &((_atomic)->boundingSphere))
 #define RpAtomicGetBoundingSphere(_atomic) RpAtomicGetBoundingSphereMacro(_atomic)
-extern RpGeometry *RpGeometryStreamRead(RwStream *stream);
-extern RwUInt32 RpGeometryStreamGetSize(const RpGeometry *geometry);
 extern RpLight *RpLightCreate(RwInt32 type);
 extern RwBool RpLightDestroy(RpLight *light);
 extern RpLight *RpLightSetRadius(RpLight *light, RwReal radius);

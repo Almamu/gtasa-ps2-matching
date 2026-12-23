@@ -1,6 +1,6 @@
 src: src/RenderWare/src/barasterapi.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -fno-common
+flags: -O3 -fstrict-aliasing -fno-common
 matched:
 - RwRasterClear
 - RwRasterClearRect
@@ -13,12 +13,14 @@ matched:
 - RwRasterLock
 - RwRasterLockPalette
 - RwRasterPopContext
+- RwRasterPushContext
 - RwRasterRegisterPlugin
 - RwRasterRender
 - RwRasterRenderFast
 - RwRasterRenderScaled
 - RwRasterSetFreeListCreateParams
 - RwRasterShowRaster
+- RwRasterSubRaster
 - RwRasterUnlock
 - RwRasterUnlockPalette
 - RwRasterValidatePlugins

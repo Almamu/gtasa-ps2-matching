@@ -199,13 +199,9 @@ typedef RwBool (*RwTextureCallBackMipmapName)(RwChar *name, RwChar *maskName, Rw
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern RwUInt32 RwRGBAToPixel(RwRGBA *rgbIn, RwInt32 rasterFormat);
-extern RwRGBA *RwRGBASetFromPixel(RwRGBA *rgbOut, RwUInt32 pixelValue, RwInt32 rasterFormat);
-extern RwImage *RwImageMakeMask(RwImage *image);
 extern RwImage *RwImageSetPixels(RwImage *image, RwUInt8 *pixels);
 extern RwImage *RwImageFindRasterFormat(RwImage *ipImage, RwInt32 nRasterType, RwInt32 *npWidth, RwInt32 *npHeight,
                                         RwInt32 *npDepth, RwInt32 *npFormat);
-extern RwImage *RwImageApplyMask(RwImage *image, const RwImage *mask);
 #ifdef __cplusplus
 }
 #endif
@@ -666,36 +662,66 @@ typedef struct RwEngineOpenParams
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern RwChar *RwImageSetPath(const RwChar *path);
 extern void RxPipelineDestroy(RxPipeline *pipeline);
 extern rwFrameList *_rwFrameListStreamRead(RwStream *stream, rwFrameList *frameList);
 extern RwBool _rwFrameListFindFrame(const rwFrameList *frameList, const RwFrame *frame, RwInt32 *index);
 extern rwFrameList *_rwFrameListDeinitialize(rwFrameList *frameList);
+extern void RwRasterSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc);
 /* rasters, images, textures */
 extern RwRaster *RwRasterCreate(RwInt32 width, RwInt32 height, RwInt32 depth, RwInt32 flags);
 extern RwBool RwRasterDestroy(RwRaster *raster);
+extern RwRaster *RwRasterGetOffset(RwRaster *raster, RwInt16 *xOffset, RwInt16 *yOffset);
+extern RwInt32 RwRasterGetNumLevels(RwRaster *raster);
+extern RwRaster *RwRasterSubRaster(RwRaster *subRaster, RwRaster *raster, RwRect *rect);
+extern RwRaster *RwRasterRenderFast(RwRaster *raster, RwInt32 x, RwInt32 y);
+extern RwRaster *RwRasterRender(RwRaster *raster, RwInt32 x, RwInt32 y);
+extern RwRaster *RwRasterRenderScaled(RwRaster *raster, RwRect *rect);
+extern RwRaster *RwRasterPushContext(RwRaster *raster);
+extern RwRaster *RwRasterPopContext(void);
+extern RwRaster *RwRasterGetCurrentContext(void);
+extern RwBool RwRasterClear(RwInt32 pixelValue);
+extern RwBool RwRasterClearRect(RwRect *rect, RwInt32 pixelValue);
+extern RwRaster *RwRasterShowRaster(RwRaster *raster, void *dev, RwUInt32 flags);
 extern RwUInt8 *RwRasterLock(RwRaster *raster, RwUInt8 level, RwInt32 lockMode);
 extern RwRaster *RwRasterUnlock(RwRaster *raster);
 extern RwUInt8 *RwRasterLockPalette(RwRaster *raster, RwInt32 lockMode);
 extern RwRaster *RwRasterUnlockPalette(RwRaster *raster);
-extern RwRaster *RwRasterPushContext(RwRaster *raster);
-extern RwRaster *RwRasterPopContext(void);
-extern RwRaster *RwRasterRender(RwRaster *raster, RwInt32 x, RwInt32 y);
-extern RwRaster *RwRasterRenderFast(RwRaster *raster, RwInt32 x, RwInt32 y);
-extern RwBool RwRasterClear(RwInt32 pixelValue);
+extern RwInt32 RwRasterRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
+                                      RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
+extern RwInt32 RwRasterGetPluginOffset(RwUInt32 pluginID);
+extern RwBool RwRasterValidatePlugins(const RwRaster *raster);
 extern RwRaster *RwRasterSetFromImage(RwRaster *raster, RwImage *image);
+extern RwImage *RwImageMakeMask(RwImage *image);
+extern RwImage *RwImageApplyMask(RwImage *image, const RwImage *mask);
+extern RwImage *RwImageRead(const RwChar *imageName);
+extern RwImage *RwImageReadMaskedImage(const RwChar *imageName, const RwChar *maskName);
+extern RwImage *RwImageGammaCorrect(RwImage *image);
+extern void RwImageSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc);
+extern void RwImageFormatSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc);
 extern RwImage *RwImageCreate(RwInt32 width, RwInt32 height, RwInt32 depth);
 extern RwBool RwImageDestroy(RwImage *image);
 extern RwImage *RwImageAllocatePixels(RwImage *image);
-extern RwImage *RwImageSetFromRaster(RwImage *image, RwRaster *raster);
-extern RwImage *RwImageRead(const RwChar *imageName);
-extern const RwChar *RwImageFindFileType(const RwChar *imageName);
-extern RwImage *RwImageReadMaskedImage(const RwChar *imageName, const RwChar *maskName);
+extern RwImage *RwImageFreePixels(RwImage *image);
 extern RwImage *RwImageCopy(RwImage *destImage, const RwImage *sourceImage);
-extern RwImage *RwImageGammaCorrect(RwImage *image);
+extern RwImage *RwImageWrite(RwImage *image, const RwChar *imageName);
+extern RwChar *RwImageGetPath(void);
+extern RwChar *RwImageSetPath(const RwChar *path);
+extern void _rwImageSwapPath(RwChar **path, RwInt32 *size);
+extern RwUInt32 RwRGBAToPixel(RwRGBA *rgbIn, RwInt32 rasterFormat);
+extern RwRGBA *RwRGBASetFromPixel(RwRGBA *rgbOut, RwUInt32 pixelValue, RwInt32 rasterFormat);
+extern RwBool RwImageSetGamma(RwReal gammaValue);
+extern RwReal RwImageGetGamma(void);
+extern RwRGBA *RwRGBAGammaCorrect(RwRGBA *rgb);
+extern RwInt32 RwImageRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
+                                     RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
+extern RwInt32 RwImageGetPluginOffset(RwUInt32 pluginID);
+extern RwBool RwImageValidatePlugins(const RwImage *image);
+extern const RwChar *RwImageFindFileType(const RwChar *imageName);
+extern RwInt32 RwImageStreamGetSize(const RwImage *image);
+extern const RwImage *RwImageStreamWrite(const RwImage *image, RwStream *stream);
+extern RwImage *RwImageSetFromRaster(RwImage *image, RwRaster *raster);
 extern RwImage *RwImageResample(RwImage *destImage, const RwImage *sourceImage);
 extern RwImage *RwImageCreateResample(const RwImage *srcImage, RwInt32 width, RwInt32 height);
-extern RwInt32 RwRasterGetNumLevels(RwRaster *raster);
 extern RwTexture *RwTextureRead(const RwChar *name, const RwChar *maskName);
 extern RwBool RwTextureSetMipmapping(RwBool enable);
 extern RwBool RwTextureGetMipmapping(void);
@@ -780,22 +806,25 @@ extern RwInt32 RwFrameRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkR
 
 /* cameras */
 extern RwCamera *RwCameraCreate(void);
-extern RwBool RwCameraDestroy(RwCamera *camera);
-extern RwCamera *RwCameraClear(RwCamera *camera, RwRGBA *colour, RwInt32 clearMode);
-extern RwCamera *RwCameraShowRaster(RwCamera *camera, void *pDev, RwUInt32 flags);
 /* the function forms of the update macros: the PS2's game code calls them (0x33D950, 0x33D970) where it isn't given
    the macros' direct calls through the camera; written (RwCameraBeginUpdate)(c) there */
 extern RwCamera *(RwCameraBeginUpdate)(RwCamera *camera);
 extern RwCamera *(RwCameraEndUpdate)(RwCamera *camera);
+extern RwCamera *RwCameraClear(RwCamera *camera, RwRGBA *colour, RwInt32 clearMode);
+extern RwCamera *RwCameraShowRaster(RwCamera *camera, void *pDev, RwUInt32 flags);
+extern void RwCameraSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc);
+extern RwBool RwCameraDestroy(RwCamera *camera);
+extern RwCamera *RwCameraSetViewOffset(RwCamera *camera, const RwV2d *offset);
+extern RwCamera *RwCameraSetViewWindow(RwCamera *camera, const RwV2d *viewWindow);
+extern RwCamera *RwCameraSetProjection(RwCamera *camera, RwCameraProjection projection);
 extern RwCamera *RwCameraSetNearClipPlane(RwCamera *camera, RwReal nearClip);
 extern RwCamera *RwCameraSetFarClipPlane(RwCamera *camera, RwReal farClip);
-extern RwCamera *RwCameraSetViewWindow(RwCamera *camera, const RwV2d *viewWindow);
-extern RwCamera *RwCameraSetViewOffset(RwCamera *camera, const RwV2d *offset);
-extern RwCamera *RwCameraSetProjection(RwCamera *camera, RwCameraProjection projection);
-extern RwFrustumTestResult RwCameraFrustumTestSphere(const RwCamera *camera, const RwSphere *sphere);
-extern RwCamera *RwCameraGetCurrentCamera(void);
 extern RwInt32 RwCameraRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
                                       RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
+extern RwInt32 RwCameraGetPluginOffset(RwUInt32 pluginID);
+extern RwBool RwCameraValidatePlugins(const RwCamera *camera);
+extern RwFrustumTestResult RwCameraFrustumTestSphere(const RwCamera *camera, const RwSphere *sphere);
+extern RwCamera *RwCameraGetCurrentCamera(void);
 #define RwCameraSetFrame(c, f) (_rwObjectHasFrameSetFrame((c), (f)), (c))
 extern void _rwObjectHasFrameSetFrame(void *object, RwFrame *frame);
 
