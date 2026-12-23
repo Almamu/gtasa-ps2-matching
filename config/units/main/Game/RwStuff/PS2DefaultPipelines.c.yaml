@@ -1,7 +1,8 @@
-src: src/Game/RwStuff/PS2DefaultPipelines.cpp
+src: src/Game/RwStuff/PS2DefaultPipelines.c
 compiler: ee-gcc2.95.3-136
 matched:
 - RpPDSSkyMatPipeCreate
 - RpPDSSkyObjPipeCreate
 constants:
   RpPDSSkyMatPipeCreate+0xe4: 0x00650AC0
+  rcsid: 0x00650AB0

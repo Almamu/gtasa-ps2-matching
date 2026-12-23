@@ -261,7 +261,7 @@ main:
 - src/Game/RwStuff/ClumpLoad.cpp
 - src/Game/RwStuff/MemoryMgr.cpp
 - src/Game/RwStuff/NodeNamePlugin.cpp
-- src/Game/RwStuff/PS2DefaultPipelines.cpp
+- src/Game/RwStuff/PS2DefaultPipelines.c
 - src/Game/RwStuff/PS2PDSRegistry.cpp
 - src/Game/RwStuff/PS2SkinInstancing.cpp
 - src/Game/RwStuff/RasterGs.cpp
