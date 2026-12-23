@@ -1,8 +1,0 @@
-src: src/Game/jpeg/jpeg.cpp
-matched:
-- g_tmp_buffer
-- g_tmp_buffer_offset
-- g_tmp_buffer_size
-constants:
-  gBufferId: 0x0066CCA8
-  gFileId: 0x0066CCA4

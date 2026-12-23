@@ -1,6 +1,0 @@
-src: src/Game/Objects/Projectile.cpp
-flags: -O4,p -pragma 'cpp_extensions on'
-matched:
-- __ct__11CProjectileFi
-- __dt__11CProjectileFv
-- __vt__11CProjectile

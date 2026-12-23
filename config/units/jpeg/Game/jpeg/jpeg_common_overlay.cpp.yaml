@@ -1,6 +1,0 @@
-src: src/Game/jpeg/jpeg_common_overlay.cpp
-matched:
-- jpeg_abort
-- jpeg_alloc_huff_table
-- jpeg_alloc_quant_table
-- jpeg_destroy

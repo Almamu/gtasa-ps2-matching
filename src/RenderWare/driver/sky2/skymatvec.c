@@ -84,7 +84,7 @@ RwV3d *_rwSkyV3dTransformPoint(RwV3d *pointOut, const RwV3d *pointIn, const RwMa
  * 0x0035B744), which ee-gcc never emits (spimdisasm flags both functions as handwritten). Each point is loaded while
  * the previous one is transformed */
 __asm__(
-    ".section .text._rwSkyV3dTransformPoints, \"ax\", @progbits\n"
+    ".text\n"
     ".align 3\n"
     ".globl _rwSkyV3dTransformPoints\n"
     ".type _rwSkyV3dTransformPoints, @function\n"
@@ -170,7 +170,7 @@ RwV3d *_rwSkyV3dTransformVector(RwV3d *vectorOut, const RwV3d *vectorIn, const R
 
 /* Handwritten (addi at 0x0035B7D8, 0x0035B7F4, 0x0035B824): the vectors' version, without the translation */
 __asm__(
-    ".section .text._rwSkyV3dTransformVectors, \"ax\", @progbits\n"
+    ".text\n"
     ".align 3\n"
     ".globl _rwSkyV3dTransformVectors\n"
     ".type _rwSkyV3dTransformVectors, @function\n"

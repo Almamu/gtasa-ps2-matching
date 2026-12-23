@@ -1,4 +1,0 @@
-src: src/Game/RwStuff/RwCam.cpp
-matched:
-- CameraDestroy__FP8RwCamera
-- CameraSize__FP8RwCameraP6RwRectff

@@ -18,39 +18,31 @@ OUTPUT = ROOT / "build/gtasa-ps2-buildtools.zip"
 SHA256 = ROOT / "tools/deps-zip.sha256"
 SDK = "deps/sdk-3.0.3/rtlibs"
 GCC_LIB = f"{SDK}/ee/gcc/lib/gcc-lib/ee/3.2-ee-040921"
-# Release 3.0 (2003), whose libraries are the game's: tools/build.py links their objects (config/libraries/)
+# Release 3.0 (2003), whose libraries are the game's: the Makefile takes their objects from these archives
 SDK30 = "deps/sdk-3.0/ee"
 PATHS = [
-    # the game's compiler (docs/compiler.md) and RenderWare's, from decomp.me's archives (tools/fetch-compilers.py)
+    # the game's compiler (docs/compiler.md) and RenderWare's, from decomp.me's archives (tools/fetch-compilers.py;
+    # CI fetches the MPEG overlay's two older ee-gccs itself)
     "tools/compilers/mwcps2-3.0b52-030722",
     "tools/compilers/ee-gcc2.95.3-136",
-    # the PS2 SDK 3.0.3 (July 2005): headers and libraries of the EE and IOP, the IOP modules, and newlib and
-    # libgcc's (tools/match-sdk.py names the game's library functions from these)
+    # the PS2 SDK 3.0.3 (July 2005): the headers the sources include (the Makefile's -I), and crt0.s, which the
+    # Makefile builds as CodeWarrior's stationery does
     f"{SDK}/common/include",
     f"{SDK}/ee/include",
-    f"{SDK}/ee/lib",
-    f"{SDK}/ee/modules",
-    f"{SDK}/iop/include",
-    f"{SDK}/iop/lib",
-    f"{SDK}/iop/modules",
     f"{SDK}/ee/gcc/ee/include",
-    f"{SDK}/ee/gcc/ee/lib",
-    # Sony's VU assembler (GNU as 2.12 for the dvp target, a 32-bit Linux executable): it builds the VU microcode
-    # sources (src/**/*.dsm; tools/build.py runs it through the 32-bit glibc's loader, so it needs no execute bit)
-    f"{SDK}/ee/gcc/bin/ee-dvp-as",
     f"{GCC_LIB}/include",
-    f"{GCC_LIB}/libgcc.a",
-    f"{GCC_LIB}/crti.o",
-    f"{GCC_LIB}/crtn.o",
-    f"{GCC_LIB}/crtbegin.o",
-    f"{GCC_LIB}/crtend.o",
-    # the PS2 SDK 3.0's EE libraries, newlib's and libgcc's (and its soft-float one, which tools/match-libraries.py
-    # also looks in), whose objects the game links as they shipped (config/libraries/)
+    f"{SDK}/ee/lib/crt0.s",
+    # Sony's VU assembler (GNU as 2.12 for the dvp target, a 32-bit Linux executable): it builds the VU microcode
+    # sources (src/**/*.dsm; the Makefile runs it through the 32-bit glibc's loader, so it needs no execute bit)
+    f"{SDK}/ee/gcc/bin/ee-dvp-as",
+    # the PS2 SDK 3.0's EE libraries, newlib's (libc, libm) and libgcc, whose objects the game links as they shipped
+    # (link/objects.mk's lib/<archive>/<member>, the Makefile's ARCHIVE.<archive>)
     f"{SDK30}/lib",
     f"{SDK30}/gcc/ee/lib",
-    f"{SDK30}/gcc/lib/gcc-lib/ee/2.96-ee-001003-1",
+    f"{SDK30}/gcc/lib/gcc-lib/ee/2.96-ee-001003-1/libgcc.a",
     # Metrowerks' Standard Library and C++ runtime from CodeWarrior for PS2 R3.04 (archive.org's ps2_sdks,
-    # CodeWarrior_for_PS2_3.04_MPTP1.zip: its installer's PS2_Support), which the game's std::vector comes from
+    # CodeWarrior_for_PS2_3.04_MPTP1.zip: its installer's PS2_Support), which the game's std::vector and the runtime
+    # sources the Makefile compiles come from
     "deps/codewarrior-ps2-r3.04/PS2_Support",
 ]
 FIXED_TIME = (1980, 1, 1, 0, 0, 0)

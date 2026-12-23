@@ -1,9 +1,0 @@
-src: src/Game/FrontEnd/hud_colour.cpp
-matched:
-- GetIntColour__11CHudColoursFUc
-- GetRGBA__11CHudColoursFUc
-- GetRGB__11CHudColoursFUcUc
-- HudColour
-- SetRGBAValue__11CHudColoursFUcUcUcUcUc
-- __ct__11CHudColoursFv
-- __sinit_hud_colour.cpp

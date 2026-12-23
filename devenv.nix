@@ -23,7 +23,7 @@ in
     binutils
     xxd
 
-    # assembling the disassembly back into objects, and objdump for comparing against the original
+    # ar (the SDK archives' members), as (link/absolute.s), objcopy (crt0's .reginfo), objdump and nm for the tools
     mipsBinutils
 
     # runs the original Windows compilers (mwccps2.exe, ee-gcc.exe; tools/fetch-compilers.py)
@@ -36,8 +36,8 @@ in
     gdb
   ];
 
-  # splat splits the binaries and spimdisasm (driven by splat) disassembles them with symbolic references;
-  # neither is packaged in nixpkgs, so they come from PyPI (requirements.txt)
+  # the tools' Python (tools/*.py); rabbitizer (tools/gccsim's disassembly) isn't packaged in nixpkgs, so it comes
+  # from PyPI (requirements.txt)
   languages.python = {
     enable = true;
     package = pkgs.python3;
@@ -50,7 +50,7 @@ in
   # readelf output is localized otherwise, which breaks grepping
   env.LC_ALL = "C";
   # nixpkgs' 32-bit glibc, for the SDK's 32-bit Linux executables: the native ee-gcc builds (patched to it by
-  # tools/fetch-compilers.py) and Sony's VU assembler ee-dvp-as, which tools/build.py runs through its loader
+  # tools/fetch-compilers.py) and Sony's VU assembler ee-dvp-as, which the Makefile runs through its loader
   # (`$EE_GCC_GLIBC/ld-linux.so.2 --library-path $EE_GCC_GLIBC ee-dvp-as ...`)
   env.EE_GCC_GLIBC = "${pkgs.pkgsi686Linux.glibc}/lib";
 }

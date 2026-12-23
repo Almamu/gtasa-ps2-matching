@@ -5,10 +5,9 @@
 ;   [0] triangles, perspective   [1] triangles, culling   [2] triangles, parallel   [3] parallel, culling
 ;   [4, 5] lines, perspective    [6, 7] lines, parallel
 ;
-; Hand-maintained: first disassembled from the game's bytes by tools/vu-disasm.py (don't rerun it over this file),
-; then named and commented; `python3 tools/vu-disasm.py --verify` checks that each chain still assembles to the
-; game's bytes. tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA packet whose VIF codes upload
-; the code that follows (DMA/MPG, .EndMPG, .EndDmaData). Names (symbols, labels, register roles) are ours.
+; Hand-maintained: first disassembled from the game's bytes, then named and commented; the Makefile assembles it with
+; Sony's ee-dvp-as (`make check`: each chain must still give the game's bytes). Each chain is a DMA packet whose VIF
+; codes upload the code that follows (DMA/MPG, .EndMPG, .EndDmaData). Names (symbols, labels, register roles) are ours.
 ;
 ; All twelve programs have one shape:
 ;   set-up (the first time): the camera matrix (VU1_MATRIX) scaled to the screen in vf28-vf31, the screen's offset

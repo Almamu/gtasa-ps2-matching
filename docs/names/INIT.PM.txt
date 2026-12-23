@@ -1,0 +1,30 @@
+// The names given by hand to the original's addresses while splat disassembled it (config/symbol_addrs*.txt of the
+// per-symbol build), kept for the evidence in their comments. The build doesn't read them: the sources define the
+// names, and link/symbols.txt lists every name the link gives the original.
+// Known symbols of INIT.PM
+Initialise__19CVehicleRendererPS2Fv = 0x0089D0C0; // type:func (invented name)
+CreateVehicleEnvMapPipeline__Fv = 0x0089D430; // type:func (invented name)
+CreatePipe__19CVehiclePipelinePS2Fv = 0x0089D840; // type:func (invented name)
+RxPS2AllDefaultAtomicSetup = 0x00392368; // type:func (invented name)
+
+CreateVehicleEnvMapMaterialPipelines__FPP10RxPipelinePP10RxPipeline = 0x0089D100; // type:func (invented name)
+Load__18FxInterpInfoU255_cFi = 0x0089B470; // type:func
+Load__16FxInterpInfo32_cFi = 0x0089B6B0; // type:func
+Load__17FxInterpInfo255_cFi = 0x0089B8F0; // type:func
+aStdAnimations = 0x008A4340; // size:0x2FC
+
+// AtomicMaterialPipelines_overlay.cpp's sprite and textured triangle pipelines
+CreateSprite2dMaterialPipeline = 0x00896860; // type:func (invented name)
+CreateSprite2dAtomicPipeline = 0x00896BA0; // type:func (invented name)
+CreateSpriteMaterialPipeline = 0x00896CB0; // type:func (invented name)
+CreateSpriteAtomicPipeline = 0x00896FE0; // type:func (invented name)
+CreateSpriteQuadsMaterialPipeline = 0x008970F0; // type:func (invented name)
+CreateSpriteQuadsAtomicPipeline = 0x008974B0; // type:func (invented name)
+CreateSpriteCornersMaterialPipeline = 0x008975C0; // type:func (invented name)
+CreateSpriteCornersAtomicPipeline = 0x00897A70; // type:func (invented name)
+CreateSpriteQuadsAlternateMaterialPipeline = 0x00897B80; // type:func (invented name)
+CreateSpriteQuadsAlternateAtomicPipeline = 0x00898020; // type:func (invented name)
+CreateTexturedTrianglesMaterialPipeline = 0x00898130; // type:func (invented name)
+CreateTexturedTrianglesAtomicPipeline = 0x008985F0; // type:func (invented name)
+CreateTexturedTrianglesAlternateMaterialPipeline = 0x00898700; // type:func (invented name)
+CreateTexturedTrianglesAlternateAtomicPipeline = 0x00898CE0; // type:func (invented name)

@@ -1,6 +1,0 @@
-src: src/Game/Pipes/BuildingPipelines.dsm
-compiler: ee-dvp-as
-matched:
-- vu_005D5AA0
-- vu_005D8120
-- vu_005D8150

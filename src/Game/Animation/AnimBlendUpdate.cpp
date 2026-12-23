@@ -121,21 +121,19 @@ struct AnimBlendUpdateData
 
 static CAnimBlendClumpData *gpAnimBlendClump;
 
-// The frame callbacks are global (PC's are static) so that their code is placed by their own names: the game has no
-// matched caller of most of them yet (RpAnimBlendClumpUpdateAnimations isn't), which is how a static one is placed.
-// TODO(#1455): make them static again once tools/auto-match.py can place a static function with no matched caller
-void FrameUpdateCallBackSkinned(AnimBlendFrameData *pFrameData, void *pData);
+// The frame callbacks, static as on PC
+static void FrameUpdateCallBackSkinned(AnimBlendFrameData *pFrameData, void *pData);
 // The PS2 clump updater calls this callback directly (0x00102E68).
-void FrameUpdateCallBackOffscreen(AnimBlendFrameData *pFrameData, void *pData);
-void FrameUpdateCallBackWithVelocityExtractionSkinned(AnimBlendFrameData *pFrameData, void *pData);
-void FrameUpdateCallBackWith3dVelocityExtractionSkinned(AnimBlendFrameData *pFrameData, void *pData);
-void FrameUpdateCallBackCompressedSkinned(AnimBlendFrameData *pFrameData, void *pData);
-void FrameUpdateCallBackWithVelocityExtractionCompressedSkinned(AnimBlendFrameData *pFrameData, void *pData);
-void FrameUpdateCallBackNonSkinned(AnimBlendFrameData *pFrameData, void *pData);
-void FrameUpdateCallBackWithVelocityExtractionNonSkinned(AnimBlendFrameData *pFrameData, void *pData);
-void FrameUpdateCallBackWith3dVelocityExtractionNonSkinned(AnimBlendFrameData *pFrameData, void *pData);
-void FrameUpdateCallBackCompressedNonSkinned(AnimBlendFrameData *pFrameData, void *pData);
-void FrameUpdateCallBackWithVelocityExtractionCompressedNonSkinned(AnimBlendFrameData *pFrameData, void *pData);
+static void FrameUpdateCallBackOffscreen(AnimBlendFrameData *pFrameData, void *pData);
+static void FrameUpdateCallBackWithVelocityExtractionSkinned(AnimBlendFrameData *pFrameData, void *pData);
+static void FrameUpdateCallBackWith3dVelocityExtractionSkinned(AnimBlendFrameData *pFrameData, void *pData);
+static void FrameUpdateCallBackCompressedSkinned(AnimBlendFrameData *pFrameData, void *pData);
+static void FrameUpdateCallBackWithVelocityExtractionCompressedSkinned(AnimBlendFrameData *pFrameData, void *pData);
+static void FrameUpdateCallBackNonSkinned(AnimBlendFrameData *pFrameData, void *pData);
+static void FrameUpdateCallBackWithVelocityExtractionNonSkinned(AnimBlendFrameData *pFrameData, void *pData);
+static void FrameUpdateCallBackWith3dVelocityExtractionNonSkinned(AnimBlendFrameData *pFrameData, void *pData);
+static void FrameUpdateCallBackCompressedNonSkinned(AnimBlendFrameData *pFrameData, void *pData);
+static void FrameUpdateCallBackWithVelocityExtractionCompressedNonSkinned(AnimBlendFrameData *pFrameData, void *pData);
 void RpAnimBlendNodeUpdateKeyframes(AnimBlendFrameData *pFrameData, AnimBlendUpdateData *pAnimBlendUpdateData,
                                            int32 numBones);
 

@@ -1,8 +1,0 @@
-src: src/Game/Peds/EmergencyPed.cpp
-flags: -O4,p -pragma 'cpp_extensions on'
-matched:
-- EmptyEmergencyPedFunction__Fv
-- ProcessControl__13CEmergencyPedFv
-- __ct__13CEmergencyPedFUiUi
-- __dt__13CEmergencyPedFv
-- __vt__13CEmergencyPed

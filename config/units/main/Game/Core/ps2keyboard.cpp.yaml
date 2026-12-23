@@ -1,5 +1,0 @@
-src: src/Game/Core/ps2keyboard.cpp
-matched:
-- GetKeyDown__11CPCKeyboardFUsUcPc
-- GetKeyJustDown__11CPCKeyboardFUsUcPc
-- PS2Keyboard

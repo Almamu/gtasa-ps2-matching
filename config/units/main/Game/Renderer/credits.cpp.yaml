@@ -1,8 +1,0 @@
-src: src/Game/Renderer/credits.cpp
-matched:
-- CreditsStartTime__8CCredits
-- Start__8CCreditsFv
-- Stop__8CCreditsFv
-- bCreditsGoing__8CCredits
-constants:
-  Start__8CCreditsFv+0x4: 0x00600218

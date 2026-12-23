@@ -1,6 +1,0 @@
-src: src/Game/RwStuff/ImmediateModePipelines.dsm
-compiler: ee-dvp-as
-matched:
-- vu_005CBD60
-- vu_005CBD90
-- vu_005CCC40

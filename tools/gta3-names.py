@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Proposes names for SA's symbols from GTA III PS2's unstripped executable (SLES_503.30, PAL).
 
-    python tools/build.py --split main        # the matched ELF and map it reads
+    make elf                                  # the matched ELF and link map it reads
     python tools/gta3-names.py [--null-test] [--gta3 build/gta3/SLES_503.30] [--out build/nm/gta3-candidates.tsv]
 
 It needs GTA III PAL's executable (SLES_503.30, from that game's disc; not in the repository) at
@@ -16,7 +16,7 @@ read as data only.
 Method:
   1. Anchors: symbols whose (mangled) name is unique in both executables, then Class::function (or C names)
      unique on both sides whose signature changed. SA's side is the matched build's ELF and its linker map
-     (build/main/SLES_525.41.elf/.map: `python tools/build.py --split main` first).
+     (build/elf/SLES_525.41.elf and its .xMAP: `make elf` first).
   2. References per function, in instruction order: calls (jal / tail j) and data/function-address references.
      GTA III's come from .relmain (LO16, GPREL16, LITERAL; R_MIPS_32 for pointers in data; section-relative
      ones resolved from the linked instruction), SA's from a lui/addiu/load/store and gp tracker over the code
@@ -44,6 +44,7 @@ import hashlib
 import random
 import re
 import struct
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -348,19 +349,16 @@ def load_gta3(path: Path) -> tuple[Side, Elf]:
 
 
 def map_files(path: Path):
-    """[(start, end, object path)] of the linker map's input sections"""
+    """the object path (link/objects.mk's) of an address of main, from the link map (mwldps2's xMAP)"""
     import bisect
-    out = []
+    sys.path.insert(0, str(ROOT / "tools"))
+    import linkmap
     if not path.exists():
         return lambda a: ""
-    pat = re.compile(r"^\s*(\S+)?\s+0x([0-9a-f]{8})\s+0x([0-9a-f]+)\s+(\S+\.o)$")
-    for line in path.read_text(errors="replace").splitlines():
-        mm = pat.match(line)
-        if mm:
-            a, n = int(mm.group(2), 16), int(mm.group(3), 16)
-            if a and n:
-                out.append((a, a + n, mm.group(4)))
-    out.sort()
+    full = {Path(o).name: o for objs in linkmap.object_lists().values() for o in objs}
+    lm = linkmap.read_xmap(path)
+    out = sorted((e.address, e.address + n, full.get(e.obj, e.obj))
+                 for e, n in linkmap.spans(lm.entries["main"], lm.extents["main"][1]) if n)
     starts = [o[0] for o in out]
 
     def find(a):
@@ -372,7 +370,9 @@ def map_files(path: Path):
 def load_sa(path: Path) -> tuple[Side, Elf]:
     elf = Elf(path)
     side = Side("sa")
-    find = map_files(path.with_suffix(".map"))
+    find = map_files(path.with_name(path.name + ".xMAP"))
+    if any(s["name"] == "main" for s in elf.sections):  # mwldps2's: one section for main, its .bss after it
+        elf.ranges.append((0x100000, 0x88D980))
     gp = 0
     for i, (name, v, sz, typ, bind, shn) in enumerate(elf.symbols):
         if name == "_gp":
@@ -382,7 +382,7 @@ def load_sa(path: Path) -> tuple[Side, Elf]:
         side.add(name, v, sz, "F" if typ == 2 else "O", bind == 0, find(v))
     side.index()
     side.gp = gp
-    text = next(s for s in elf.sections if s["name"] == ".text")
+    text = next(s for s in elf.sections if s["name"] in (".text", "main"))
     for f in side.syms:
         if f.kind != "F":
             continue
@@ -787,7 +787,7 @@ class Matcher:
 def invented_names() -> set:
     out = set()
     tok = re.compile(r"[A-Za-z_][A-Za-z0-9_:]*")
-    for p in list((ROOT / "config").glob("symbol_addrs*.txt")):
+    for p in list((ROOT / "docs/names").glob("*.txt")):
         for line in p.read_text(errors="replace").splitlines():
             if "nvent" in line and "=" in line:
                 out.add(line.split("=")[0].strip())
@@ -850,7 +850,7 @@ def main():
     gta3 = next((str(d / "build/gta3/SLES_503.30") for d in (ROOT, *ROOT.parents)
                  if (d / "build/gta3/SLES_503.30").exists()), str(ROOT / "build/gta3/SLES_503.30"))
     ap.add_argument("--gta3", default=gta3)
-    ap.add_argument("--sa", default=str(ROOT / "build/main/SLES_525.41.elf"))
+    ap.add_argument("--sa", default=str(ROOT / "build/elf/SLES_525.41.elf"))
     ap.add_argument("--out", default=str(ROOT / "build/nm/gta3-candidates.tsv"))
     ap.add_argument("--rounds", type=int, default=8)
     ap.add_argument("--null-test", action="store_true",
@@ -858,7 +858,7 @@ def main():
                          "measure how much the thresholds accept by chance")
     args = ap.parse_args()
     for what, path, hint in (("GTA III's executable", args.gta3, "copy SLES_503.30 from the GTA III PAL disc there"),
-                             ("SA's matched ELF", args.sa, "run python3 tools/build.py --split main first")):
+                             ("SA's matched ELF", args.sa, "run `make elf` first")):
         if not Path(path).exists():
             raise SystemExit(f"{path}: {what} is missing ({hint})")
 

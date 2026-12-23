@@ -1,5 +1,0 @@
-m_PrevExtraColour__12CCutsceneMgr = 0x66CCE0;
-m_PrevExtraColourOn__12CCutsceneMgr = 0x66CCE4;
-m_fPrevPedDensity__12CCutsceneMgr = 0x66CCE8;
-m_fPrevCarDensity__12CCutsceneMgr = 0x66CCEC;
-D_7FFFFFFF = 0x7FFFFFFF;

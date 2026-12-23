@@ -1,8 +1,0 @@
-src: src/Game/Control/script3.cpp
-flags: -O4,p -pragma 'cpp_extensions on'
-matched:
-- ProcessCommands500To599__14CRunningScriptFi
-- ProcessCommands600To699__14CRunningScriptFi
-- ProcessCommands700To799__14CRunningScriptFi
-constants:
-  ProcessCommands500To599__14CRunningScriptFi+0x3f4: 0x00667810

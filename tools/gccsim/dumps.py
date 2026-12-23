@@ -1,5 +1,5 @@
-"""Compiling an ee-gcc unit with the allocators' RTL dumps, through tools/build.py's units, flags and compiler
-command (the same compile `tools/build.py` does, plus `-dl -dg`)."""
+"""Compiling an ee-gcc unit with the allocators' RTL dumps, through the make build's sources, flags and compiler
+command (tools/makeinfo.py: the same compile `make` does, plus `-dl -dg`)."""
 import shlex
 import subprocess
 import sys
@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-import build  # noqa: E402
+import makeinfo as build  # noqa: E402
 
 from . import rtl  # noqa: E402
 
@@ -40,7 +40,7 @@ def find_unit(src):
     for u in ee_gcc_units():
         if u.src == src:
             return u
-    raise SystemExit(f"{src}: not an ee-gcc unit (config/units/*/...yaml with an ee-gcc compiler)")
+    raise SystemExit(f"{src}: not an ee-gcc unit (link/objects.mk, with an ee-gcc COMPILER. in link/flags.mk)")
 
 
 def absolute_includes(flags):

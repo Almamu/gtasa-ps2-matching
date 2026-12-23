@@ -1,4 +1,0 @@
-src: src/Game/Control/autopilot.cpp
-matched:
-- ModifySpeed__10CAutoPilotFf
-- RemoveOnePathNode__10CAutoPilotFv

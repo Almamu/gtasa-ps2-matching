@@ -34,8 +34,8 @@ Entry `_start` = `0x100008`. One `PT_LOAD` (file `0x180` → vram `0x100000`, `0
 Notes:
 
 - Switch jump tables are in `.rodata` (from `0x64B700`), with the read-only data; strings and initialised
-  variables are in `.data`. The whole `0x5A2280` region is typed `rodata` for splat only because spimdisasm resolves
-  jump tables in rodata sections; the type changes nothing in the bytes.
+  variables are in `.data`. (The disassembly that recovered this layout typed the whole `0x5A2280`
+  region `rodata` only so that its jump tables resolved; the bytes are as described.)
 - crt0 (`0x100008`): clears registers, clears `.sbss`/`.bss`, `SetupThread` (syscall `0x3C`) with `_gp`,
   `SetupHeap` (`0x3D`), then `main(argc, argv)` = `0x245710` (args at `0x66CEC0`), then `exit` = `0x54BAD0`.
 - `0x545600` is Sony's handwritten exception handler; `0x245F70` (an endless loop) is the idle thread.

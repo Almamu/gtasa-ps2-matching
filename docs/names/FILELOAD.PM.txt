@@ -1,0 +1,4 @@
+// The names given by hand to the original's addresses while splat disassembled it (config/symbol_addrs*.txt of the
+// per-symbol build), kept for the evidence in their comments. The build doesn't read them: the sources define the
+// names, and link/symbols.txt lists every name the link gives the original.
+// Known symbols of FILELOAD.PM

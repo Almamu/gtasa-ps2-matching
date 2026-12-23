@@ -1,5 +1,5 @@
 """Compiling a Metrowerks unit under gdb (gdb_dump.py) to read its register allocator's input and output, through
-tools/build.py's units, flags and compiler command (the same compile `tools/build.py` does)."""
+the make build's sources, flags and compiler command (tools/makeinfo.py: the same compile `make` does)."""
 import json
 import re
 import shlex
@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-import build  # noqa: E402
+import makeinfo as build  # noqa: E402
 
 GDB_SCRIPT = Path(__file__).resolve().parent / "gdb_dump.py"
 DEFAULT_DUMP_DIR = ROOT / "build/mwsim"
@@ -71,7 +71,7 @@ def find_unit(src, target=None):
     for u in mwcc_units(target):
         if u.src == src:
             return u
-    raise SystemExit(f"{src}: not a Metrowerks unit (config/units/<target>/...yaml without a compiler)")
+    raise SystemExit(f"{src}: not a Metrowerks unit (link/objects.mk, without a COMPILER. in link/flags.mk)")
 
 
 def source_name(name):

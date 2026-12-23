@@ -1,4 +1,0 @@
-src: src/Game/RwStuff/RasterGs.cpp
-matched:
-- GetRasterGsBufferInfo
-- GetZBufferGsBufferInfo

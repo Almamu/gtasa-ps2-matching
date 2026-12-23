@@ -7,10 +7,9 @@
 ; the program (PS2WaterProgram: flat or detailed, triangle or rectangle), PS2WaterBridgeCallBack (PS2WaterSetup.cpp)
 ; sends the wave constants and the GIF tag.
 ;
-; Hand-maintained: first disassembled from the game's bytes by tools/vu-disasm.py (don't rerun it over this file),
-; then named and commented; `python3 tools/vu-disasm.py --verify` checks that each chain still assembles to the
-; game's bytes. tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA packet whose VIF codes upload
-; the code that follows (DMA/MPG, .EndMPG, .EndDmaData). Names (symbols, labels, register roles) are ours.
+; Hand-maintained: first disassembled from the game's bytes, then named and commented; the Makefile assembles it with
+; Sony's ee-dvp-as (`make check`: each chain must still give the game's bytes). Each chain is a DMA packet whose VIF
+; codes upload the code that follows (DMA/MPG, .EndMPG, .EndDmaData). Names (symbols, labels, register roles) are ours.
 ;
 ; The input: PS2WaterInstance's clusters, 5 qwords a water primitive (the VIF offset, the second input buffer, is
 ; 60), ITOP primitives a batch:

@@ -7,7 +7,7 @@ Modules:
     rtl           parses the `.lreg`/`.greg` dumps (pseudo statistics, dispositions, the RTL by basic block)
     local_alloc   block_alloc: quantities, ties, suggested registers, priority order, fake lifetime
     global_alloc  global-alloc: allocno order, conflicts, preferences, find_reg's two passes, caller-save retry
-    dumps         compiles a unit (tools/build.py's units, flags and compiler command) with `-dl -dg`
+    dumps         compiles a unit (the make build's sources, flags and command: tools/makeinfo.py) with `-dl -dg`
     gamemap       maps the game's registers to the pseudos (our code aligned with the game's through `-dp` and an
                   assembler listing) and searches the --refs changes that give them
     sched         haifa-sched's ready list ranking (rank_for_schedule) re-sorted from the -fsched-verbose dumps,

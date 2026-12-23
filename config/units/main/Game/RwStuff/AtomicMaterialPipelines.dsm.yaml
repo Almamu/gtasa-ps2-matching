@@ -1,6 +1,0 @@
-src: src/Game/RwStuff/AtomicMaterialPipelines.dsm
-compiler: ee-dvp-as
-matched:
-- vu_005CB390
-- vu_005CB3C0
-- vu_005CB970

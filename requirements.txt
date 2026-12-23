@@ -1,3 +1,1 @@
-splat64[mips]>=0.33
-spimdisasm>=1.33
 rabbitizer>=1.12

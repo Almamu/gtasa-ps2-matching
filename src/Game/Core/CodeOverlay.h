@@ -9,4 +9,4 @@
 int LoadCodeOverlay(const char *pName, void *pAddress);
 void ForgetCodeOverlay();
 
-extern "C" char _overlay_load[];  // the linker script's (config/SLES_525.41.syms.ld)
+extern "C" char _overlay_load[];  // the LCF's (link/SLES_525.41.lcf): where the overlays load

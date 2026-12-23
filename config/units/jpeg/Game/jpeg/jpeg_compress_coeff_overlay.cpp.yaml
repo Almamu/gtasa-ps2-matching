@@ -1,7 +1,0 @@
-src: src/Game/jpeg/jpeg_compress_coeff_overlay.cpp
-matched:
-- compress_data
-- compress_first_pass
-- compress_output
-- jinit_c_coef_controller
-- start_pass_compress_coef

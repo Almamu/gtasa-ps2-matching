@@ -1,4 +1,0 @@
-src: src/Game/jpeg/jpeg_compress_scanlines_overlay.cpp
-matched:
-- jpeg_start_compress__FP20jpeg_compress_structUc
-- jpeg_write_scanlines__FP20jpeg_compress_structPPUcUi

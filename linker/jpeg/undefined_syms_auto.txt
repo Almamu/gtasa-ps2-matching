@@ -1,1 +1,0 @@
-_impure_ptr = 0x62AF88;

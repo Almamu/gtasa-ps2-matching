@@ -1,6 +1,0 @@
-src: src/Game/mpeg/movie_player_overlay.cpp
-matched:
-- gMoviePlaybackWork
-- gMovieDecodeCount
-constants:
-  allocateMoviePlayerWork+0x2c: 0x00668E8C

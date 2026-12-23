@@ -34,10 +34,6 @@ def listing(unit, source=None, compiler=None, extra=()):
                                      extra=[*extra, '-dp'])
     src = (dumps.ROOT / (source or unit.src)).resolve()
     asm = out_dir / (src.name + '.s')
-    import mwobj  # tools/ is on the path (dumps imports build from there)
-    text, small = mwobj.gcc_small_data_asm(asm.read_text(encoding='latin-1'))
-    if small is not None:
-        asm.write_text(text, encoding='latin-1')
     command = dumps.build.ee_gcc_command(compiler or unit.compiler, dumps.ROOT)
     lst = out_dir / (src.name + '.lst')
     # Six-word 64-bit constants exceed GNU as's default four continuation rows.
@@ -98,18 +94,14 @@ def parse_listing(text):
 
 def game_words(unit, name, n):
     t = dumps.build.TARGETS[unit.target]
-    syms = dumps.build.symbol_addresses(t)
+    syms = dumps.build.symbol_addresses(unit.target)
     addr = syms.get(name)
     if addr is None:  # a C++ function: its mangled name
         addr = next((a for k, a in syms.items() if k.startswith(name + '__')), None)
     if addr is None and re.fullmatch(r'func_[0-9A-Fa-f]{8}', name):
         addr = int(name[5:], 16)
     if addr is None:
-        asm = Path(t['asm']) / 'text' / (name + '.s')
-        m = re.search(r'/\* [0-9A-F]+ ([0-9A-F]{8}) ', asm.read_text()) if asm.exists() else None
-        if not m:
-            return None
-        addr = int(m.group(1), 16)
+        return None
     from elfinfo import load_image
     img = load_image(str(t['original']))
     off = addr - img.vram

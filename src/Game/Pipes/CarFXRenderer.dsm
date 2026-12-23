@@ -2,10 +2,9 @@
 ; CreateCarEnvMapMaterialPipeline): the skinned car program (vu_005DD5B0) and the empty program its table starts
 ; with (vu_005DD580).
 ;
-; Hand-maintained: first disassembled from the game's bytes by tools/vu-disasm.py (don't rerun it over this file),
-; then named and commented; `python3 tools/vu-disasm.py --verify` checks that each chain still assembles to the
-; game's bytes. tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA packet whose VIF codes upload
-; the code that follows (DMA/MPG, .EndMPG, .EndDmaData). Names (symbols, labels, register roles) are ours.
+; Hand-maintained: first disassembled from the game's bytes, then named and commented; the Makefile assembles it with
+; Sony's ee-dvp-as (`make check`: each chain must still give the game's bytes). Each chain is a DMA packet whose VIF
+; codes upload the code that follows (DMA/MPG, .EndMPG, .EndDmaData). Names (symbols, labels, register roles) are ours.
 
 	.text
 

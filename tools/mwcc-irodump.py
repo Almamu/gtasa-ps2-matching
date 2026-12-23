@@ -27,7 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-import build as B  # noqa: E402
+import makeinfo as B  # noqa: E402
 
 GDB_SCRIPT = r'''
 import gdb
@@ -63,7 +63,7 @@ def main():
     os.chdir(ROOT)
     unit = next((u for u in B.units(args.target) if u["src"] == args.src), None)
     if unit is None:
-        sys.exit(f"{args.src}: no such unit in {args.target}")
+        sys.exit(f"{args.src}: not a source {args.target} compiles (link/objects.mk)")
     flags = shlex.split(unit.get("flags") or B.default_unit_flags(unit))
     src = args.file or args.src
     cmd, env = B.mwcc_command(src, flags)

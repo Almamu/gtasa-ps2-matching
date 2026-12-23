@@ -1,5 +1,0 @@
-src: deps/codewarrior-ps2-r3.04/PS2_Support/gcc_wrapper.c
-flags: -O4,p -inline auto
-matched:
-- _d_utod
-- _f_ulltof

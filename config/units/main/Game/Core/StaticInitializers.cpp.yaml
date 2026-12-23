@@ -1,3 +1,0 @@
-src: src/Game/Core/StaticInitializers.cpp
-matched:
-- InitialiseGlobalObjects__Fv

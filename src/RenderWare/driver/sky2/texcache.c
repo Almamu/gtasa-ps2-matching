@@ -1672,7 +1672,7 @@ RwRaster *skyTexGetTex0(RwRaster *raster, RwUInt32 *high, RwUInt32 *low)
 // Handwritten: the filter mode is decoded by repeated `addi $at, ..., -2` (0x00369830, 0x00369844, 0x00369858),
 // an instruction on $at that ee-gcc never emits (spimdisasm flags the function as handwritten), so it stays assembly
 __asm__(
-    ".section .text.GetRasterTex1, \"ax\", @progbits\n"
+    ".text\n"
     ".align 3\n"
     ".globl GetRasterTex1\n"
     ".type GetRasterTex1, @function\n"

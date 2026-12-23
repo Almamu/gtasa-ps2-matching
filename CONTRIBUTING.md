@@ -1,101 +1,117 @@
 # Contributing
 
-Several people can work on the decompilation at once. Everything that is generated is stored so that independent
-work merges cleanly, and `tools/resync.py` regenerates whatever doesn't.
+Every file of the game is built from source and matches: `make -j check` compiles every source, takes the SDK
+libraries' objects from their archives and links them all with Metrowerks' linker in one run, as the original was
+built, and the nine files it writes are the shipped ones byte for byte. Work now is keeping it that way while the
+sources get better: replacing the workarounds marked `TODO(#N)` with the original's code, naming, commenting.
 
 ## Requirements
 
-- **Your own copy of the game**: the PAL disc of GTA San Andreas, `SLES-52541` (`SYSTEM.CNF` version 1.03). Its image
-  and the files extracted from it are never committed (`*.iso` and `iso/` are ignored): put the image at
-  `SLES-52541.iso` and extract it with `7zz x -oiso SLES-52541.iso`. The build checks every executable against it.
-- **The build tools**: the compilers (Metrowerks CodeWarrior for PS2 3.0b52, ee-gcc 2.95.3), the PS2 SDK parts (Sony's
-  VU assembler `ee-dvp-as` among them) and Metrowerks' Standard Library, packed in `gtasa-ps2-buildtools.zip`. Download the copy the pipeline uses and check
-  it against `tools/deps-zip.sha256`:
+- **Nix with [devenv](https://devenv.sh)**: `devenv shell` (or `direnv allow`) gives GNU make, GNU binutils for MIPS
+  (`mips64el-unknown-linux-gnuabi64-*`), `wibo`, which runs the Windows compilers, a 32-bit glibc (`$EE_GCC_GLIBC`)
+  for the SDK's 32-bit Linux executables (`ee-dvp-as`, the native ee-gcc builds), gdb, and Python for the tools. Run
+  everything inside it: `devenv shell -- make -j check`.
+- **The build tools**: the compilers (Metrowerks CodeWarrior for PS2 3.0b52, ee-gcc 2.95.3), the PS2 SDK parts (the
+  headers, crt0.s, Sony's VU assembler `ee-dvp-as`, and Release 3.0's libraries the game links) and Metrowerks'
+  Standard Library and runtime, packed in `gtasa-ps2-buildtools.zip`. Download the copy CI uses and check it against
+  `tools/deps-zip.sha256`:
 
       mkdir -p build
       curl -fLo build/gtasa-ps2-buildtools.zip "https://gtasa.alma.mu/gtasa-ps2-buildtools.zip?v=$(cut -c1-16 tools/deps-zip.sha256)"
       echo "$(cat tools/deps-zip.sha256)  build/gtasa-ps2-buildtools.zip" | sha256sum --check && unzip -o build/gtasa-ps2-buildtools.zip
 
-  (`python tools/package-deps.py` makes the zip from a local `deps/` and `tools/compilers/`; it's reproducible.)
-- **Nix with [devenv](https://devenv.sh)**: `devenv shell` (or `direnv allow`) gives Python with splat and spimdisasm,
-  GNU binutils for MIPS, `wibo`, which runs the Windows compilers, and a 32-bit glibc (`$EE_GCC_GLIBC`) for the SDK's
-  32-bit Linux executables (`ee-dvp-as`). Run every tool inside it: `devenv shell -- python tools/build.py`.
+  The MPEG overlay's two older ee-gccs come from decomp.me: `python tools/fetch-compilers.py ee-gcc2.9-991111
+  ee-gcc2.9-991111-01-dtls13010`. (`python tools/package-deps.py` makes the zip from a local `deps/` and
+  `tools/compilers/`; it's reproducible.)
+- **Your own copy of the game**, for the tools that compare with it (`tools/elfdiff.py`'s bytes, the research tools):
+  the PAL disc of GTA San Andreas, `SLES-52541` (`SYSTEM.CNF` version 1.03), extracted into `iso/` (`7zz x -oiso
+  SLES-52541.iso`). It's never committed (`*.iso` and `iso/` are ignored), and `make` doesn't need it: the checksums
+  of the shipped files are in `link/SLES_525.41.sha1`.
 
-## Setup
+## Building and checking
 
-    devenv shell
-    python tools/build.py --split     # splat every target, then build and compare them (all 9 end in OK)
+    make -j            # build/SLES_525.41 and build/*.PM
+    make -j check      # ... and compare them with the shipped files' sha1s (link/SLES_525.41.sha1): all nine OK
+    make -j elf        # build/elf/SLES_525.41.elf: the same link with its symbols, and its map (.xMAP)
+    make clean
 
-A fresh clone needs `--split` once. `build/` holds everything built and is never committed.
+`V=1` prints the commands. Header changes rebuild only what includes them (the compilers' dependency lists).
+Every commit must pass `make -j check`.
 
-## The day-to-day loop
+`python tools/progress.py` (after `make elf`) counts the code and data the game's sources build, leaving out the
+libraries linked as shipped; `--decompilationl FILE` writes it in decompilati.onl's format (CI posts it for `main`).
 
-1. **Pick a source file** (`src/Game/...`) from an issue you've claimed (see *Claiming work*): `python tools/near-misses.py` lists functions whose address is known but
-   whose code doesn't match yet, closest first; `python tools/auto-match.py -v <file>` says why each of a file's
-   functions isn't matched.
-2. **Edit the source** for the PS2 (see the conventions below). On a draft that doesn't match, run
-   `python tools/semantic-audit.py <file> <function>` first (`--target <overlay>`; `--all` for every unmatched
-   function). It compares the draft's operations with the game's with the registers left out (every constant, stack
-   and member offset, shift kind, symbol and call target) and lists the ones only one side has. Each is a candidate
-   slip in the source: a wrong constant or member, an extra copy, a variable reused or not (GenerateOneRandomCar went
-   from 490 differing instructions to 6 on what it listed). Check those before chasing scheduling or register
-   numbering, which is all that's left once it says "no differences".
-3. **Match it**: `python tools/auto-match.py <file>` (`--target <overlay> <file>` for an overlay's code). It
-   compiles only that file and rewrites only that file's unit config, `config/units/<target>/<path under src/>.yaml`,
-   and the names its matches give (added to `config/symbol_addrs*.auto.txt`).
-4. **Build everything**: `python tools/build.py --split`. Every target must still end in `OK`; the split deletes the
-   asm of what's now matched and rewrites the linker scripts.
-5. **Commit** the source, that unit's config, the name files, and the regenerated `asm/` and `linker/`
-   (`git add src config asm linker`; `git status` shows exactly what changed).
+## Adding or changing a source
 
-A header edit is fine: the unit configs name Metrowerks' numbered constants (`@1234`, `speed$22320`) by a relocation
-that refers to them (`Update__6CClockFv+0x34`), not by their number, so other units keep building. Units whose
-functions' code a header edit really changes need `tools/auto-match.py` again (the build says which).
+The build's inputs are under `link/`, edited by hand:
 
-## Claiming work
+- `objects.mk`: each link's objects in link order, the original's file order (`MAIN_OBJECTS`, then each overlay's,
+  `MPEG_OBJECTS` ...), which is the order mwldps2 lays every section out in. `obj/<source>.o` is a source
+  (`obj/src/Game/Core/Clock.cpp.o`), `lib/<archive>/<member>` an SDK archive's member as it is (the Makefile's
+  `ARCHIVE.<archive>`), `link/<name>.o` a `link/<name>.s`. A new source goes in its link's list where its code is in
+  the original (by its functions' addresses); one that's in no list isn't built. A source an overlay and main both
+  have code from was two files in the original: the overlay's part is an `_overlay` file of its own
+  (`VehiclePipelinePS2_overlay.cpp`) in the overlay's list.
+- `flags.mk`: per source, `COMPILER.<source>` when it isn't Metrowerks' (the EE GCCs: `ee-gcc2.95.3-136` for
+  RenderWare, the drivers and the game's PS2 pipeline code, the 2.9 ones for two MPEG files) and `FLAGS.<source>`
+  when they aren't the compiler's default (`-O4,p` for Metrowerks, `-O2` for ee-gcc). A `.dsm` is always ee-dvp-as's.
+  The flags common to every source are the Makefile's (`MWCC_COMMON_FLAGS`, `EE_GCC_COMMON_FLAGS`).
+- `absolute.s`: the names the link needs that no object defines, as absolute symbols: at 0, those only code the link
+  strips refers to (PC code in the game's functions, a constructor the PS2 has no copy of), and `gPDSPipelineRegistry`
+  at its address (a name inside PS2PDSRegistry.cpp's `gPDSPluginGlobals` that its code reaches as a symbol of its
+  own). Prefer a source defining a name over adding one here.
+- `SLES_525.41.lcf`: the linker command file, CodeWarrior's stock PS2 one with the overlay group, and FORCE_ACTIVE:
+  the entry points (crt0's `_start`, `main`, each overlay's first function, which main jumps to by address).
 
-Work is tracked as GitHub issues labelled `work-item`, one per piece of work, kept up to date by
-`tools/sync-issues.py` (CI runs it on every push to main once the maintainers turn it on):
+Dead stripping is on, as in the original: a function nothing reaches from the entry points isn't linked. An EE GCC
+object is stripped by section, not by function (ee-gcc writes one `.text` per file), so its unreferenced functions
+stay with their file's code.
 
-- **one per source file** with functions left to match (`area:<directory>` labels, `target:<overlay>` for overlay
-  code): the functions it defines that aren't matched yet, largest first;
-- **one per PS2-only cluster** listed in `config/work-items.yaml` (code with no source file yet), and one each for
-  RenderWare (gcc-built, waiting on a toolchain) and the static initialisers;
-- **"Unassigned code"** windows: functions no source file defines yet. Working out which file one belongs to (its
-  name, its callers, the files around it) is useful work too.
+## When `make check` fails
 
-To take one:
+    make -j elf && python tools/elfdiff.py        # needs iso/
 
-1. **Assign yourself** to the issue before you start, and check nobody else is. Don't take more than you'll work on
-   in the next couple of weeks.
-2. **Commit and push your first code changes before opening a draft PR.** Include `Works on #<issue>` in the description.
-3. **A claim lapses after 14 days without activity** (no commits pushed, no comment): anyone may then take it over,
-   after leaving a comment.
-4. The issue closes by itself once everything in it matches; numbers in it update on every push to main.
+compares the link with the original per symbol, by the names in `link/symbols.txt` (every name the matching link
+gives the original: target, address, size, section, object). It lists, per target, the symbols whose size or bytes
+changed (first: usually the cause), those gone from the link, those that moved (everything after a change in its
+section moves with it), those that only refer to something that moved, and new names; with nothing moved, also the
+bytes no name covers that differ (string literals, the literal pool), with the object they're in. An overlay loads
+right after main (`AFTER(main)`), so when main's size changes its addresses shift, which it says, and its symbols
+are compared from its load address. `--target <name>`, `--all`; `--no-bytes` compares addresses and sizes only.
 
-**Headers are shared.** A change to a header others include goes in its own small PR (label it `header`), merged
-quickly, so other branches can take it early; `tools/resync.py` handles the rest after you merge main in.
+`objdump -dz -M no-aliases,gpr-names=o32` on the source's object (`build/obj/<source>.o`) and on the original's
+bytes (`python tools/disasm-range.py iso/SLES_525.41 <start> <end>`) shows the instructions.
 
-Anything that isn't a work item (a tool problem, an idea) gets a normal issue.
+## Names
+
+The sources define the names; `link/symbols.txt` records them for `tools/elfdiff.py`. After renaming symbols in a
+build that still matches, refresh it and commit it with the rename:
+
+    make -j check elf && python tools/elfdiff.py --write-map
+
+(it refuses unless the build is the shipped files). CI checks that the map still names the build. `docs/names/`
+keeps the names given by hand while the game was disassembled, with their evidence in comments; the build doesn't read
+them. `python tools/gta3-names.py` proposes names from GTA III PS2's unstripped executable (its SLES_503.30, not in
+the repository) for symbols the two share.
 
 ## PS2 conventions
 
 - The sources are the PS2's: make PS2 differences in place, never behind `#ifdef GTA_PS2`, and remove PC-only code.
 - Comment what the game shows that a reader couldn't guess, citing the game's address where it shows
   (`// the flag itself, no bool (0x10a9a8)`, `// (RpAnimBlendClumpGetAssociation at 0x102460 uses ...)`).
-- Names you invent (no symbol, no PC equivalent) are marked as such (`// 0x032: name invented`, `(invented name)`
-  in `config/symbol_addrs.txt`), so they can be replaced when the real one turns up.
+- Names you invent (no symbol, no PC equivalent) are marked as such (`// 0x032: name invented`, `(name invented)`),
+  so they can be replaced when the real one turns up.
 - Do not use inline assembly blocks in C or C++. Use C/C++ or compiler intrinsics. If an assembly block is required to
   reproduce the original output, open a GitHub issue to replace it and mark the block with `TODO(#<issue>)`.
   Exceptions:
   - The SDK's and RenderWare's own asm macros (`DI()`/`EI()` from `eekernel.h`, `MAKE128`) are used as they are.
   - A function the original wrote in assembly may stay assembly, as inline asm or in a separate `.s` file, when
-    there's solid evidence for it: instructions gcc and Metrowerks never emit (`addi` on `$at`), or spimdisasm
+    there's solid evidence for it: instructions gcc and Metrowerks never emit (`addi` on `$at`), or the disassembler
     flagging it as handwritten. A comment states the evidence; no issue is needed.
 - Write matching code in the style a developer of the original game would plausibly use. Avoid artificial code
   patterns that only steer the compiler. If a workaround is required to reproduce the original output, explain the
   compiler behavior it addresses, open a GitHub issue to replace it, and mark the workaround with `TODO(#<issue>)`.
-- After a header edit, build: units whose matched code it changed say so (rerun `tools/auto-match.py` on them).
+- After a header edit, `make check`: make rebuilds every source that includes it.
 - Metrowerks compiles a function only when the next top-level function starts, so `#pragma inline_depth(...)` is
   read at that point: a `#pragma pop` placed right after a function applies before that function is compiled, and
   its `inline_depth` silently does nothing — put the pop after the *following* function (carctrl.cpp's
@@ -682,11 +698,11 @@ have it off (2026-12-17): CWeaponEffects::Render, CAutomobile::UpdateWheelMatrix
 HydraulicControl, CCollision's TestLineOfSight, ProcessLineOfSight, ProcessVerticalLine and ProcessColModels,
 CShadows::RenderStoredShadows, COccluder::ProcessOneOccluder, CPopulation::AddPed, DisplayGs.cpp's
 InitialiseDisplayBuffers, CCarCtrl::GenerateOneRandomCar, CTimeCycle::CalcColoursForPoint and CClouds::Render.
-Compile the unit with each (`tools/build.py`'s `MWCC` pointed at the copy) and compare with the game: the right
+Compile the unit with each (`make MWCC=<the copy>`) and compare with the game: the right
 state is the one far closer (flipping it typically changes a few hundred instructions of a large function). Swept
-this way (2026-12-17), every unmatched Metrowerks function with a known address (main, MC.PM, INIT.PM) already has the
-game's state, and `tools/auto-match.py` run over every unit and overlay with either copy matches no function that the
-normal compiler doesn't; it loses 942 of main's matches with the optimiser forced on (functions with an inlined
+this way (2026-12-17), every unmatched Metrowerks function with a known address (main, MC.PM, INIT.PM) already had the
+game's state, and matching every unit and overlay with either copy matched no function that the
+normal compiler didn't; it loses 942 of main's matches with the optimiser forced on (functions with an inlined
 `asm volatile`, rightly off) and 3431 with it forced off. So a near miss whose loops or reloads look "unoptimised" is,
 for now, the rotation conditions or something local, not a missing or extra `CMaths` helper (Shop_FurnishAisles: the
 game's `i % 4` is computed once and its inner loops rotated, so the optimiser ran and only the outer loop failed
@@ -805,7 +821,7 @@ RenderWare, the SDK-style drivers and the MPEG overlay are ee-gcc 2.95.3 (`compi
 are GCC 2.95's (local-alloc.c, global.c, reload1.c, haifa-sched.c, loop.c, jump.c, cse.c), and the compiler's own RTL
 dumps show what each did, so work out a difference instead of permuting source. Compile the unit with its flags (through
 `wibo tools/compilers/ee-gcc2.95.3-136/bin/ee-gcc.exe -B tools/compilers/ee-gcc2.95.3-136/lib/gcc-lib/ee/2.95.3/`
-and `tools/build.py`'s `EE_GCC_FLAGS`) plus `-dc -dS -dl -dg -dR -dj -dL -fsched-verbose-4`: the dumps (`<file>.combine`,
+and the Makefile's `EE_GCC_COMMON_FLAGS`) plus `-dc -dS -dl -dg -dR -dj -dL -fsched-verbose-4`: the dumps (`<file>.combine`,
 `.sched`, `.lreg`, `.greg`, `.sched2`, `.jump`, `.loop`; `.cc.*` for C++) land in the working directory.
 
 The pass order matters: cse, loop, cse2, flow, combine, **sched1** (before register allocation, on pseudos),
@@ -1221,13 +1237,13 @@ the 8-bit arm's palette, that loop's hoisted skyCurRas, the 4-bit arm's palette,
   statements found the macro's boundaries.
 - ee-as pads a short loop (the EE's short-loop erratum) with nops, counting words, not instructions.
 
+
 ## VU microcode
 
-The VU microcode in main's data (77 DMA chains, `vu_XXXXXXXX` in `config/symbol_addrs.vu.txt`) is built from source
-like the C and C++, with the original tool: Sony's VU assembler from the SDK, `ee-dvp-as` (GNU as 2.12 for the `dvp`
-target). The sources are `.dsm` files next to the code that uploads them (`src/Game/Pipes/VehiclePipelinePS2.dsm`,
-`src/RenderWare/driver/sky2/skyinst.dsm`), and each has a unit (`config/units/main/<path>.dsm.yaml`,
-`compiler: ee-dvp-as`, `matched`: its chains).
+The VU microcode in main's data (77 DMA chains, named `vu_XXXXXXXX` by their address) is built from source like the C
+and C++, with the original tool: Sony's VU assembler from the SDK, `ee-dvp-as` (GNU as 2.12 for the `dvp` target).
+The sources are `.dsm` files next to the code that uploads them (`src/Game/Pipes/VehiclePipelinePS2.dsm`,
+`src/RenderWare/driver/sky2/skyinst.dsm`), in `link/objects.mk` like any source.
 
 - A chain is written as ee-dvp-as takes it: a global label, `DMAret *` (`DMAcnt *` ... `DMAend` for VU0's),
   `MPG 0, *`, the instruction pairs (`upper  lower`, `[e]`/`[i]` bits on the upper one), `.EndMPG`, `.EndDmaData`.
@@ -1236,20 +1252,10 @@ target). The sources are `.dsm` files next to the code that uploads them (`src/G
   places right after the code (the chains at `0x5A2280-0x5EECE0`, so the sources start with `.text`), and its `.data`
   in `.vudata`, which the LCF places after `.data`, 128-aligned (`basky.dsm`'s `skyStartVif1Chain` at `0x64B600`, the
   only one). `.section .data` is plain `.data`, in file order (`PS2PDSRegistry.dsm`'s chains at `0x604D70`).
-- `tools/build.py` runs `ee-dvp-as` through the 32-bit glibc's loader (`$EE_GCC_GLIBC/ld-linux.so.2`; it needs no
-  execute bit), takes the code out of the section it writes (`.vutext`, `.vudata` or `.data`), and puts each chain (a
-  global label in it, up to the next one) in a section of its own (`.rodata.<name>`), placed at its address like any
-  matched variable.
-- The sources were first written by `tools/vu-disasm.py` from the game's bytes, with objdump built for ps2dev's `dvp`
-  target (ps2dev/ps2toolchain-dvp; `--objdump`), not needed by the build. They're hand-maintained since: named and
-  commented, the bytes unchanged. Don't rerun it to write them (it would lose the names; it asks for `--overwrite`);
-  check them with
-
-      python3 tools/vu-disasm.py --verify [--only src/Game/Pipes/CarFXRenderer.dsm ...]
-
-  which assembles each source as it stands with ee-dvp-as, as the build does, and compares each chain with the game's
-  bytes (and fails on a global symbol that isn't a chain: the build would cut the chain there). Run it after every
-  edit; `tools/build.py` then places the chains.
+- The Makefile runs `ee-dvp-as` through the 32-bit glibc's loader (`$EE_GCC_GLIBC/ld-linux.so.2`; it needs no
+  execute bit), with the source's folder as `-I`.
+- The sources were first disassembled from the game's bytes (with objdump built for ps2dev's `dvp` target) and are
+  hand-maintained since: named and commented, the bytes unchanged, which `make check` checks.
 - ee-dvp-as warns about some of the original code (`cannot be placed in E bit delay slot`); the build ignores warnings.
   `.word` is only used for pairs that aren't instructions (the zero pair some programs end with), with their comment.
 - What ee-dvp-as takes (and what it doesn't), all assembling to the same bytes:
@@ -1260,8 +1266,7 @@ target). The sources are `.dsm` files next to the code that uploads them (`src/G
   - Labels anywhere, as plain names, local to the file (one namespace for a file's chains). Numeric labels (`1:`,
     `1b`) and `.L` ones aren't: a branch to them is a relocation ee-dvp-as can't put in MPG-loaded code.
   - No register aliases (no `.equr`; a register is always `vf05`, `vi10`): the roles go in each program's comment.
-  - `.include "file"` works (the build passes the source's directory as `-I`), but each source has its own `.equ`s,
-    the ones it uses, so that it reads on its own.
+  - `.include "file"` works, but each source has its own `.equ`s, the ones it uses, so that it reads on its own.
 - Conventions (names are ours, and each file says so):
   - A file starts with what it holds and who uploads it; then `.data` and the `.equ`s: RenderWare's VU1 memory with
     the same names everywhere (`VU1_MATRIX` 1008-1011, `VU1_FOG` 1014, `VU1_SCREEN_SCALE`/`_SHIFT`/`_OFFSET`
@@ -1277,172 +1282,54 @@ target). The sources are `.dsm` files next to the code that uploads them (`src/G
 
 ## Libraries linked as shipped
 
-The game links Sony's SDK libraries (Release 3.0, `deps/sdk-3.0/`), newlib's libc and libm and libgcc from their
-`.a` files, and MPEG.PM libipu, libmpeg and libsdr, so the build links the same objects from the same archives. `config/libraries/<target>/<archive>.yaml`
-says which: each member the game has, and where each of its sections is, in link order:
+The game links Sony's SDK libraries (Release 3.0, `deps/sdk-3.0/`: libcdvd, libdma, libgraph, libkernl, libmc,
+libpad, libscf; MPEG.PM's libipu, libmpeg and libsdr), newlib's libc and libm and libgcc as they shipped, and so does
+the build: `link/objects.mk` lists the members it takes from each archive (`lib/libcdvd/cdvd000.o`), in the
+original's order, and the Makefile extracts them with `ar x`. The SDK 3.0.3 copy (July 2005, `deps/sdk-3.0.3/rtlibs/`)
+gives the headers, crt0.s and `ee-dvp-as`; its libraries are newer than the game's (libpad 3020, libmc 3030) and
+aren't linked.
 
-    archive: deps/sdk-3.0/ee/lib/libcdvd.a
-    members:
-      cdvd000.o:
-        .text: 0x0051C458
-        .data: 0x00627780
-        .bss: 0x0086A940
+- crt0 is the SDK's `crt0.s` built as CodeWarrior's stationery does: preprocessed without `__GNUC__` (the game's crt0
+  has no `_init`/`_fini` calls) and assembled by Metrowerks' assembler (`move` as `or`). Metrowerks' assembler writes
+  no `.reginfo`, which the LCF takes from crt0, so ee-gcc's assembler gives one, as an object of that section alone.
+- Metrowerks' runtime pieces the game has (`gcc_wrapper.c`, `arraycondes.cpp`, `StaticInitializers.cp`, `__ptmf.c`)
+  are compiled from CodeWarrior R3.04's sources under `deps/codewarrior-ps2-r3.04/PS2_Support`.
+- A library object's section the game doesn't have is one the link dropped (nothing refers to it): libsdr's
+  `sdr_cb.o` has only its `.data` in the game, so that data is a source (`src/Game/mpeg/sound_transfer.c`) and the
+  member isn't linked.
+- `tools/progress.py` leaves all of these out of the counts.
 
-- `python tools/match-libraries.py` writes them: an object is taken when its whole `.text` is in the game
-  (relocated fields masked), its other sections are where its relocations into them say (unreferenced ones where
-  their bytes are, between their neighbours'; the link dropped some, which are then left out) with the same bytes,
-  and the sections take the place of whole asm files. `-v` says why each object found isn't taken.
-- `tools/build.py` extracts each member to `build/<target>/libraries/` and puts each run of sections back to back
-  in the linker script in place of the asm files it covers (a file can straddle two objects: a library's
-  `__ps2_libinfo__` after the one before's data); `--split` deletes those asm files. Each section is aligned as its
-  address is, and gets a global for each covered file's name that it doesn't define (statics the asm refers to).
-- The objects' own names are authoritative: `config/symbol_addrs.libraries.txt` (generated by the same tool) names
-  main's objects' globals and what they refer to where the other symbol files don't (an overlay's need none). A section that starts or ends inside an
-  asm file needs a split there (a `D_XXXXXXXX` in `config/symbol_addrs.txt` and its entry in the per-symbol config),
-  only where the file's other part is library data too (`config/library_data.txt`).
-- Run `tools/match-sdk.py`, then `tools/match-libraries.py`, then `tools/gen-library-data.py`, then
-  `tools/build.py --split`. What stays asm: crt0, Metrowerks' runtime pieces, and the objects the tool reports.
-- `tools/progress.py` leaves the objects' code out of the counts (from each one's `.text` address over the functions
-  whose asm the build deleted for it), as it does crt0's and Metrowerks' runtime's (`LIBRARIES`), and their data
-  (`config/library_data.txt`).
-
-## The plain link
-
-`tools/build.py` matches by placing every function and variable at its original address with GNU ld. The original
-wasn't built that way: it was one Metrowerks link (mwldps2) of whole objects, main and the eight overlays together,
-with the stock CodeWarrior PS2 linker command file (one main segment, one overlay group of MWo3 overlays at
-`0x88D980`). The end state is that build: a Makefile and a committed LCF, with none of build.py's per-symbol
-machinery (the per-symbol linker script, `constants`/`shared`/`copies`/`borrows`, object surgery).
-
-`python tools/plain-link.py` measures how far that is. It compiles every unit as it is (EE GCC units as whole
-files, VU sources with ee-dvp-as's own sections), takes the library objects from their archives, links them all with
-mwldps2 in the original's file order with dead stripping on, and writes `build/plain-link/report.txt`: per section
-and per overlay, where the link puts it against the original, how many symbols are at their original address and
-have the original's bytes, and the literal pool (mwld's `LITERAL`) against the original's. crt0 is the SDK's crt0.s
-(preprocessed without `__GNUC__`, assembled by Metrowerks' assembler, its `.reginfo` from ee-gcc's). Nothing in it
-is the original's bytes. A second link without the
-link's local symbols (`-keep off`) writes `build/plain-link/SLES_525.41` and the `.PM` files, which the report
-compares with `iso/`: all nine are byte-identical. It doesn't change anything build.py produces.
-
-What the plain link has shown about mwld:
+## What the whole-object link shows about mwld
 
 - Its dead-strip walk is depth-first, in each section's relocation order, from the FORCE_ACTIVE symbols (last
   first) and then the entry; the first time it reaches an object it takes the object's `.ctor`/`.init` first.
   Metrowerks writes a vtable's relocations in reverse declaration order, so a class's declaration order of its
   virtuals decides where their callees' literals land (Vehicle.h, Ped.h).
-- `LITERAL` is built during that walk: each `R_MIPS_LITERAL` looks its value up in a 256-entry direct-mapped table
-  (the value's byte sum), sharing the entry it finds if the value is the same and appending otherwise; the pool's
-  first entry is never shared.
-
-It also writes `config/linked.yaml`: per target, the units the plain link reproduces. A unit counts when every
-function it places (its `matched` code and the code its constants place) is in the link at its original address (an
-overlay's at its offset in the overlay), with the original's instructions but for the fields relocations fill in,
-from a compiled unit (for an inline copy, the identical copy of whichever unit the linker kept). It's code only:
-`tools/progress.py --decompilationl` reports those units' code as decompilati.onl's `code.linked` (objdiff's
-`complete_code`), which the progress workflow can't work out itself (it has no compilers or game files). Rerun
-`tools/plain-link.py` and commit the file when a change moves code in the plain link; without the file, the report
-has no `linked`.
-
-What it has shown so far:
-
-- mwld builds the literal pool itself, duplicates and sharing included (2π ×48, −π ×46): the plain link has the
-  original's pool to within a few entries. Its order is the order the linker's walk from the entry reaches each
-  function's literals, so it follows the code, not the link order.
-- Nothing folded identical functions: the names in `config/symbol_aliases*.auto.txt` are identical copies the
-  original's dead stripping removed, or another name for the same function. A call through such a name is a
-  call the plain link can't resolve, so the source has to call the function by the name its definition has
-  (C linkage included).
-- A source both main and an overlay build from (a unit in each target) was two files: the overlay's part goes in
-  an `_overlay` file (`VehiclePipelinePS2_overlay.cpp`). Overlays' small data stays in main, so an overlay file can
-  have a main unit for its `.sdata`/`.sbss` constants.
-
-## Building with make
-
-The plain link as a build: `make -j check` (in the devenv shell) compiles every source, extracts the SDK libraries'
-objects with `ar x`, builds crt0 and links main and the overlays with one `mwldps2 -keep off` run, writing
-`build/SLES_525.41` and `build/*.PM`, then checks them against `link/SLES_525.41.sha1`. `make elf` writes the same
-link with its symbols and map (`build/elf/SLES_525.41.elf`). It needs no Python, splat, `asm/` or `linker/`, and
-header changes rebuild only what includes them. Its inputs are committed under `link/`:
-
-- `SLES_525.41.lcf`: the linker command file, CodeWarrior's stock PS2 one with the overlay group, and FORCE_ACTIVE:
-  the entry points (crt0's `_start`, `main`, each overlay's first function).
-- `objects.mk`: each link's objects in link order, the original's file order (`MAIN_OBJECTS`, `MPEG_OBJECTS`, ...).
-  `obj/<source>.o` is a source, `lib/<archive>/<member>` an archive member (the Makefile's `ARCHIVE.<archive>`).
-- `flags.mk`: `COMPILER.<source>` for an EE GCC source (Metrowerks' is the default, ee-dvp-as a `.dsm`'s) and
-  `FLAGS.<source>` where they aren't the compiler's default (`-O4,p`, `-O2`).
-- `absolute.s`: the names the link needs that no object defines, as absolute symbols: those only code the link
-  strips refers to (PC code in the game's functions, a constructor the PS2 has no copy of) at 0, and
-  `gPDSPipelineRegistry`, a name inside PS2PDSRegistry.cpp's `gPDSPluginGlobals` that its code reaches as a symbol of
-  its own, at its address.
-
-`make` uses nothing from `iso/`.
-
-For now `config/units/` is the source of truth and `link/` is generated from it: after adding a source, changing a
-unit's flags or anything that moves the plain link, run `tools/plain-link.py` then `tools/gen-make-inputs.py`, and
-commit `link/` with the change. Once the per-symbol build is retired, `link/` is edited by hand: a new source goes in
-its link's object list where its code is in the original, its flags in `flags.mk`.
-
-## Hand-written config
-
-- `config/symbol_addrs.txt` (and `symbol_addrs.<overlay>.txt`): hand-given names, mangled
-  (`NormaliseGameClock__6CClockFv = 0x...; // type:func`). Then `tools/build.py --split` so the asm uses them;
-  overlays take main's names from its last build, so split every target after renaming in main.
-- Splitting a variable or function the analysis merged needs both the symbol (in a `symbol_addrs` file) and a
-  segment entry in the per-symbol config `config/<target>.yaml` (`- [0x..., data, ...]`): the split only makes asm
-  files for the config's entries.
-- The `*.auto.txt` name files, `config/units/`, `config/libraries/`, `symbol_addrs.libraries.txt`,
-  `symbol_addrs.sdk.txt`, `config/linked.yaml`, `asm/` and `linker/` are generated: don't edit them by hand (a unit's
-  `matched` may list variables by hand; auto-match keeps those, and warns about one the file doesn't define or whose
-  bytes, size or section don't fit the asm file at its address: the build would fail on it).
-- A variable is listed in `matched` by the name the source defines it under, once it's defined in the file that has
-  it in the game (its neighbours' units say which: a file's data is in one piece). Uninitialised globals of the
-  RenderWare (gcc) units need `-fno-common` in the unit's `flags` (without it they're common symbols, which can't be
-  placed); each of a gcc unit's `.bss`/`.sbss` variables gets a section of its own, so each is listed.
-- A file's id string, which no code refers to, is placed by tools/auto-match.py where the game has its bytes (once,
-  fitting the asm file there): RenderWare's `static const char rcsid[] = "@@(#)$Id: ...";` and the PS2 SDK
-  libraries' `static char __ps2_libinfo__[16] = "PsIIlibsdr  3000";` (no NUL), in a gcc-built C file (g++ drops an
-  unused static).
+- `LITERAL` (the literal pool) is built during that walk: each `R_MIPS_LITERAL` looks its value up in a 256-entry
+  direct-mapped table (the value's byte sum), sharing the entry it finds if the value is the same and appending
+  otherwise; the pool's first entry is never shared. Duplicates and sharing come out of the link (2π ×48, −π ×46),
+  and its order is the order the walk reaches each function's literals: it follows the code, not the link order.
+- Nothing folds identical functions: an identical copy the original doesn't have was removed by dead stripping, or
+  is another name for the same function. A call through such a name doesn't resolve, so the source calls the
+  function by the name its definition has (C linkage included).
+- An EE GCC object is stripped by section (the manual says mwld never strips a non-CodeWarrior object; this mwldps2
+  drops the sections nothing refers to and keeps the rest whole). A function the link drops from a GCC source is in
+  a section the original's file didn't have, which is the source's to fix.
+- Overlays share main's `$gp`, and the original's link put their files' small data (short strings, floats, small
+  variables: OctTree.cpp's `ms_level`, the credits' names) in main's `.sdata`/`.sbss`: an overlay's source can have
+  data in main.
 - A header an ee-gcc C file includes needs `#ifndef` guards, not `#pragma once`: cpp hands cc1 CRLF lines, and SN's
-  cc1 silently drops everything after a `#pragma once\r`, so the unit compiles to an empty object with no error
+  cc1 silently drops everything after a `#pragma once\r`, so the file compiles to an empty object with no error
   (PS2DefaultPipelines.c's headers, PS2AtomicPipeline.h and the like).
-- An overlay's file can have data in main: the overlays share main's `$gp`, and the game's link put their files'
-  small data (short strings, floats, small variables: OctTree.cpp's `ms_level`, the credits' names) in main's
-  `.sdata`/`.sbss`. Main's unit of the same source file (`config/units/main/<path>.yaml`, compiled for main too; its
-  code is weak there and never placed) places it: `tools/auto-match.py --target <overlay> <file>` writes that unit's
-  `constants` (the literals and statics the overlay's unit takes from main, its `shared`) and adds the file's
-  variables there to its `matched`, each once it fits main's asm file at its address. Main's own run of the file keeps
-  them. Its data's pointers to what the overlay's unit places go to the overlay's copy, in main's link too
-  (`tools/build.py` `overlay_places`): CCutsceneObject's vtable slot to the cutscene overlay's own
-  `CEntity::FlagToDestroyWhenNextProcessed`, ClothesBuilder.cpp's `torsoTxdName` to its string in CLOTHES.PM.
-
-## Conflicts
-
-Unit configs are one file per source file, with sorted contents; the name files merge line by line (`merge=union`
-in `.gitattributes`). So two people working on different files don't conflict. When something generated does
-conflict (the linker scripts, the same unit), don't resolve it by hand: resolve the source conflicts, then
-
-    python tools/resync.py
-
-It takes either side of each generated file, reruns auto-match on the files whose source or unit changed since
-the merge base, dedupes and sorts the name files, re-splits, builds every target, and compares the matched
-symbols with both sides'. It reports any match lost and any name contradiction (one address with two names, one
-name at two addresses), which need a look, and stages the regenerated files. Then review and commit. It also works
-right after a merge commit (it compares with the merge's two parents) and after a rebase (`ORIG_HEAD`, or
-`--base <upstream>`). A lost match means a source change on one side broke the other side's match: fix the source,
-don't drop the match. A contradiction (two people naming one function differently) is fixed in the hand-written
-`config/symbol_addrs*.txt`, then `tools/resync.py` again.
-
-In practice most merges have no conflicts at all: different units are different files, the name files merge line
-by line, and asm files only conflict when both sides change the same lines (two names for the same function).
 
 ## What CI checks
 
-`.github/workflows/build.yml` builds every target from the committed `asm/`, `linker/` and unit configs with the
-build tools' zip, without the game, and checks each executable's sha1 against its config. A push to `main` also
-posts progress (`tools/progress.py`) to decompilati.onl.
+`.github/workflows/build.yml`, with the build tools' zip and without the game: `make -j check`, then `make elf` and
+`tools/elfdiff.py --no-bytes` (`link/symbols.txt` still names the build), and the progress report, which
+`.github/workflows/progress.yml` posts to decompilati.onl after a successful build of `main`.
 
 ## Rules
 
 - Never commit `iso/` or any game file, `deps/`, `tools/compilers/` or `build/`.
-- Every commit builds: all 9 targets `OK`.
-- Commit the regenerated `asm/` and `linker/` with the config change that made them.
+- Every commit passes `make -j check`.
+- Commit `link/symbols.txt` refreshed (`tools/elfdiff.py --write-map`) with a change that renames symbols.

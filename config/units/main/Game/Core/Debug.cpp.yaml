@@ -1,7 +1,0 @@
-src: src/Game/Core/Debug.cpp
-matched:
-- DebugDisplayTextBuffer__6CDebugFv
-- DebugInitTextBuffer__6CDebugFv
-- gString
-- gString2
-- ms_nCurrentTextLine__6CDebug

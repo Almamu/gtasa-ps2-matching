@@ -1,5 +1,0 @@
-src: src/Game/Pipes/BuildingEnvMapPipelinePS2.dsm
-compiler: ee-dvp-as
-matched:
-- vu_005E0710
-- vu_005E1FD0

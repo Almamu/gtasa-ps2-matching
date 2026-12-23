@@ -1,8 +1,0 @@
-src: src/Game/Renderer/windmodifiers.cpp
-matched:
-- Array__14CWindModifiers
-- FindWindModifier__14CWindModifiersF7CVectorPfPf
-- Number__14CWindModifiers
-- RegisterOne__14CWindModifiersF7CVectorif
-- __ct__13CWindModifierFv
-- __sinit_windmodifiers.cpp

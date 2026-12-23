@@ -9,7 +9,7 @@
 #
 # Run it from the devenv shell (wibo, the MIPS binutils, $EE_GCC_GLIBC), with the compilers and SDKs in place
 # (tools/fetch-compilers.py, deps/). The committed inputs are under link/: the LCF, the link order (objects.mk) and
-# the sources' compilers and flags (flags.mk). CONTRIBUTING.md's "Building with make" says how to maintain them.
+# the sources' compilers and flags (flags.mk). CONTRIBUTING.md's "Adding or changing a source" says how to edit them.
 
 O := build
 
@@ -58,14 +58,10 @@ include link/objects.mk
 # ---------------------------------------------------------------- objects
 
 # how each source compiles: by its suffix (.dsm) or COMPILER.<source> (link/flags.mk), else Metrowerks'
-kind = $(if $(filter %.dsm,$<),dvp,$(if $(COMPILER.$<),$(if $(filter $<,$(TOP_LEVEL_ASM_SOURCES)),gcc_asm,gcc),mwcc))
+kind = $(if $(filter %.dsm,$<),dvp,$(if $(COMPILER.$<),gcc,mwcc))
 # (-MM: its dependencies; the sed skips any message before them)
 COMPILE.mwcc = $(MWCC_CMD) -o $@ $< && $(MWCC_CMD) -MM -w off $< | sed -n '/^[^ \t][^ ]*\.o: /,$$p' > $@.d.tmp && $(fix_deps)
 COMPILE.gcc = $(EE_GCC_CMD) -Wp,-MD,$@.d.tmp -c $< -o $@ && $(fix_deps)
-# (TODO, link/flags.mk's TOP_LEVEL_ASM_SOURCES: their `.text.<name>` made `.text`)
-COMPILE.gcc_asm = $(EE_GCC_CMD) -Wp,-MD,$@.d.tmp -S $< -o $@.s && \
-	sed -i -E 's/\.section \.text\.[A-Za-z0-9_.$$]+, \\?"ax\\?", @progbits/.text/' $@.s && \
-	$(EE_GCC_CMD) -c $@.s -o $@ && $(fix_deps)
 COMPILE.dvp = $(DVP_AS) -I $(patsubst %/,%,$(dir $<)) -o $@ $<
 # a compiler's dependency list (mwccps2's has Windows paths) as make's, the object's, with a rule for each header so
 # that a deleted one doesn't stop the build
@@ -149,7 +145,11 @@ $(O)/elf/SLES_525.41.elf: $(addprefix $(O)/,$(ALL_OBJECTS)) $(LCF)
 Q := $(if $(V),,@)
 
 .DEFAULT_GOAL := all
-.PHONY: all check elf clean
+.PHONY: all check elf clean print
+# `make -s print VARS="A B"`: the variables' values, a line each (tools/makeinfo.py asks for the compilers' commands
+# and the sources' flags)
+print:
+	$(foreach v,$(VARS),$(info $($(v))))@:
 all: $(addprefix $(O)/,$(TARGETS))
 elf: $(O)/elf/SLES_525.41.elf
 check: all

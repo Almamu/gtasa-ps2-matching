@@ -1,7 +1,7 @@
 """The game's register for each of our values, and what holds it in ours.
 
-Our object's code and the game's (read from the original executable at the function's address, up to the next asm
-file) are disassembled and aligned with their registers masked. Each aligned pair of instructions of the same shape
+Our object's code and the game's (read from the original executable at the function's address, up to the next
+function's) are disassembled and aligned with their registers masked. Each aligned pair of instructions of the same shape
 votes, register by register: the value our instruction has in that place gets the game's register. A value's game
 register is its most voted one.
 
@@ -63,17 +63,18 @@ def object_function(obj, name):
 
 
 def game_function(target, name, addr=None):
-    """(address, instructions) of the game's function: its symbol's address (or `addr`), to the next asm file. The
-    unit's target first; an overlay's source can be a unit of main too, its code in the overlay."""
+    """(address, instructions) of the game's function: its symbol's address (or `addr`), to the next function
+    (link/symbols.txt). The unit's target first, then the others."""
     from elfinfo import load_image
-    for t in [build.TARGETS[target], *(v for k, v in build.TARGETS.items() if k != target)]:
-        a = addr if addr is not None else build.symbol_addresses(t).get(name)
+    for g in [target, *(k for k in build.TARGETS if k != target)]:
+        t = build.TARGETS[g]
+        a = addr if addr is not None else build.symbol_addresses(g).get(name)
         if a is None:
             continue
         img = load_image(str(t['original']))
         if not img.vram <= a < img.vram + len(img.data):
             continue
-        starts = sorted(x for x, (_, sec) in build.asm_objects(t).items() if sec == '.text')
+        starts = build.function_starts(g)
         end = min(next((x for x in starts if x > a), a + 0x4000), img.vram + len(img.data))
         words = [struct.unpack_from('<I', img.data, a - img.vram + 4 * i)[0] for i in range((end - a) // 4)]
         while words and words[-1] == 0:

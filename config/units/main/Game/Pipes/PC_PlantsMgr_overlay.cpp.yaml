@@ -1,6 +1,0 @@
-src: src/Game/Pipes/PC_PlantsMgr_overlay.cpp
-constants:
-  LoadPlantsDat__17CPlantSurfPropMgrFPCc+0x2c: 0x0066A5D8
-  LoadPlantsDat__17CPlantSurfPropMgrFPCc+0x38: 0x0066A5E0
-  LoadPlantsDat__17CPlantSurfPropMgrFPCc+0x44: 0x0066A5E4
-  LoadPlantsDat__17CPlantSurfPropMgrFPCc+0x8c: 0x0066A5D0

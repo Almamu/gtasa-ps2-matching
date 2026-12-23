@@ -1,8 +1,7 @@
-# Builds every executable from the committed disassembly and decompiled units, and checks each one matches: without
-# the game, against the sha1 in its config (tools/build.py).
-# The toolchain and SDK come from gtasa-ps2-buildtools.zip (tools/package-deps.py), checked against
-# tools/deps-zip.sha256. The Nix store (devenv's toolchain), devenv's Python and the assembled objects are cached:
-# objects are rebuilt only when their asm's content changes (build/asm-objects.json).
+# Builds the game as the original was built (the Makefile: every source compiled, one whole-object mwldps2 link) and
+# checks every file against the shipped ones' sha1s (link/SLES_525.41.sha1), without the game. The toolchain and SDK
+# come from gtasa-ps2-buildtools.zip (tools/package-deps.py), checked against tools/deps-zip.sha256; the Nix store
+# (devenv's toolchain) and devenv's Python are cached.
 name: build
 
 on:
@@ -18,7 +17,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      issues: write  # the work-item sync step at the end
     steps:
       - uses: actions/checkout@v4
 
@@ -27,27 +25,6 @@ jobs:
         run: |
           dupes=$(git ls-files | sort -f | uniq -Di)
           if [ -n "$dupes" ]; then echo "::error::paths that differ only in case:"; echo "$dupes"; exit 1; fi
-
-      - name: no duplicate symbol names within a symbol table
-        run: |
-          python3 - <<'PYTHON'
-          from pathlib import Path
-          import re
-
-          duplicate = False
-          for table in sorted(Path("config").glob("symbol_addrs*.txt")):
-              names = set()
-              for number, line in enumerate(table.read_text().splitlines(), 1):
-                  match = re.match(r"\s*(\S+)\s*=\s*0x[0-9A-Fa-f]+\s*;", line)
-                  if match is None:
-                      continue
-                  name = match[1]
-                  if name in names:
-                      print(f"::error file={table},line={number}::{name} is already defined in this symbol table")
-                      duplicate = True
-                  names.add(name)
-          raise SystemExit(duplicate)
-          PYTHON
 
       - uses: cachix/install-nix-action@v31
       - name: cache the Nix store
@@ -87,21 +64,7 @@ jobs:
       - name: fetch the SDK-era MPEG compilers
         run: devenv shell -- python tools/fetch-compilers.py ee-gcc2.9-991111 ee-gcc2.9-991111-01-dtls13010
 
-      # the objects of the latest build: only asm that changed since is assembled again
-      - name: cache the assembled objects
-        uses: actions/cache@v4
-        with:
-          path: |
-            build/asm
-            build/asm-objects.json
-          key: objects-${{ github.sha }}
-          restore-keys: objects-
-
-      - name: matching build
-        run: devenv shell -- python tools/build.py
-
-      # the game built as the original was: every source compiled and one whole-object mwldps2 link (Makefile),
-      # checked against the shipped files' sha1s (link/SLES_525.41.sha1)
+      # every source compiled and one whole-object mwldps2 link (Makefile), checked against the shipped files' sha1s
       - name: make build
         run: devenv shell -- make -j"$(nproc)" check
 
@@ -121,11 +84,3 @@ jobs:
           name: progress
           path: report.json
           retention-days: 7
-
-      # one issue per piece of work (tools/sync-issues.py): only on main, only once the maintainers set the repository
-      # variable SYNC_ISSUES to true (it creates and closes issues)
-      - name: sync the work-item issues
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.SYNC_ISSUES == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: devenv shell -- python tools/sync-issues.py --apply --only-current-main

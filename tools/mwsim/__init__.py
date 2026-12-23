@@ -7,7 +7,7 @@ Modules:
     gdb_dump  the gdb script: stops mwccps2.exe (under wibo) at the allocator's entry points and writes the
               interference graph, the push order, the spill costs, the colours and the code as JSON lines (its
               docstring has the breakpoints and the compiler's data layout)
-    dump      compiles a unit (tools/build.py's units, flags and mwcc_command) under gdb and loads the dump
+    dump      compiles a unit (the make build's sources, flags and command: tools/makeinfo.py) under gdb and loads the dump
     colour    replays simplify and select on a round, checks the push order and colours against the compiler's,
               names values (a local's name, or the instruction that defines it) and explains each colour
     gamemap   aligns our code with the game's and gives each value the game's register

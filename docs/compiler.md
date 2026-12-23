@@ -18,7 +18,7 @@ and RenderWare (to be determined).
 
 ## Code generation fingerprint (game code)
 
-From `asm/main/text` (all functions, so the libraries are mixed in):
+From the disassembly of main's code (all functions, so the libraries are mixed in):
 
 | | count | |
 |---|---|---|
@@ -68,9 +68,9 @@ Flags differ per file: some functions only match `-O4,p` (optimise for speed: br
 others only `-O4`. Expect a per-translation-unit flag, as in other Metrowerks PS2 games.
 
 Inline depth 8, `-inline level=8` (the IDE's "Inline Depth" popup set to 8 rather than "Smart"), for every unit:
-tools/build.py passes it ahead of a unit's flags, so a unit's own `-inline level=N` still wins (the last one counts:
+the Makefile passes it ahead of a source's flags, so a source's own `-inline level=N` still wins (the last one counts:
 PlayerPed.cpp's level=5, TaskCarUtils.cpp's level=4), as does a `#pragma inline_depth` in the source. Found from the
-plain link (tools/plain-link.py), 2026-12-23: with every unit compiled at "Smart" and at level=8 and compared
+whole-object link, 2026-12-23: with every unit compiled at "Smart" and at level=8 and compared
 function by function, no function the original has changes, but a set depth also makes Metrowerks write out a copy
 of an inline it expanded at the limit, right after the function that expanded it. That gives the original's
 CModelInfo::GetModelInfo after CBaseModelInfo::SetColModel (which inlines itself once, Android's
@@ -116,18 +116,11 @@ The native Linux builds (2.9-990721, 2.9-991111 variants, 2.96, 3.2-030926, 3.2-
 the 2.9s only the trivial `0x338D10`, 2.96 and 3.2 none. 3.2-030210 can't run (it needs Cygwin internals `wibo`
 doesn't provide).
 
-### GCC units in the matching build
+### GCC sources in the build
 
-Add `compiler: ee-gcc2.95.3-136` to the unit YAML alongside its `src` entry. GCC uses `-O2` by default. Use the
-unit's `flags` entry when the retail code needs different options. The build passes `-ffunction-sections` and
-`-fdata-sections` so it can place each matched symbol independently. GCC can still pool anonymous literals. The
-matcher needs a separate symbol before it can place one of those literals.
-A read-only section filled by one function’s jump-table entries receives a local object symbol. The matcher checks
-the relocated table bytes and records its placement by the reference from that function.
-A sized local object covering a complete small-BSS section retains its local linkage. The matcher accounts for the
-EE object’s initial GP when resolving the references to that object.
-
-Run `tools/auto-match.py <source>` and then `tools/build.py --split` as for CodeWarrior units.
+A source is built with ee-gcc 2.95.3 when `link/flags.mk` gives it `COMPILER.<source> := ee-gcc2.95.3-136`; `-O2` is
+the default, and `FLAGS.<source>` gives a file's own options when the retail code needs different ones. ee-gcc writes
+one `.text` per file and the link takes the file whole.
 
 ## Sony's libraries (SDK 3.0)
 

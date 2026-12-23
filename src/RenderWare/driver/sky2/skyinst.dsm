@@ -1,10 +1,9 @@
 ; RenderWare's 2D immediate mode VU1 code: the line and triangle programs of dispatchModel2DFog and
 ; dispatchModel2DNoFog (skyinst.c), which RwIm2D's render functions (SkyIm2DRender*) pick by the fog flag.
 ;
-; Hand-maintained: first disassembled from the game's bytes by tools/vu-disasm.py (don't rerun it over this file),
-; then named and commented; `python3 tools/vu-disasm.py --verify` checks that each chain still assembles to the
-; game's bytes. tools/build.py assembles it with Sony's ee-dvp-as. Each chain is a DMA packet whose VIF codes upload
-; the code that follows (DMA/MPG, .EndMPG, .EndDmaData). Names (symbols, labels, register roles) are ours.
+; Hand-maintained: first disassembled from the game's bytes, then named and commented; the Makefile assembles it with
+; Sony's ee-dvp-as (`make check`: each chain must still give the game's bytes). Each chain is a DMA packet whose VIF
+; codes upload the code that follows (DMA/MPG, .EndMPG, .EndDmaData). Names (symbols, labels, register roles) are ours.
 ;
 ; A batch (skyinst.c's openVU1Batch2D opens it, addCopyVU1Line/addCopyVU1Triangle and the primitive copiers fill it):
 ;   VU1_SCREEN_OFFSET..VU1_COLOUR_SCALE (1017-1019), sent with every batch: the raster's offset, the GIF tag (PRIM

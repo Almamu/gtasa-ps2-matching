@@ -1,3 +1,0 @@
-src: src/Game/mpeg/stream_file_overlay.cpp
-matched:
-- gMovieStreamSectorOffset
