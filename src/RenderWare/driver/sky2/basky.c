@@ -943,7 +943,9 @@ SkyFogPacket skyFogTableLinear; /* linear */
 SkyFogPacket skyFogTableExp; /* exponential */
 SkyFogPacket skyFogTableExp2; /* exponential squared */
 SkyFogPacket skyFogTableNone; /* no fog */
-sceGsStoreImage skyStoreImage; /* the read back's GS store image packet */
+/* the read back's GS store image packet, 64-aligned (0x0082A800, zeros before it; it makes basky's .bss start on 64 too, at
+ * skyDisplayChain0, 0x00829DC0). GTA III's sky2 has it (skySis) on a 128-byte boundary after its fog packets */
+sceGsStoreImage skyStoreImage __attribute__((aligned(64)));
 RwVideoMode skyVideoModes[SKYNUMVIDEOMODES] = {
     {256, 256, 16, rwVIDEOMODEEXCLUSIVE, 50, rwRASTERFORMAT1555},
     {320, 256, 16, rwVIDEOMODEEXCLUSIVE, 50, rwRASTERFORMAT1555},

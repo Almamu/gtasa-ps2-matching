@@ -6,12 +6,13 @@
 #include "../src/plcore/batkreg.h"
 
 
-RwUInt32 lastSeenWorldRightsPluginId;
-RwUInt32 lastSeenWorldExtraData;
-RwUInt32 lastSeenSectRightsPluginId;
-RwUInt32 lastSeenSectExtraData;
-
+/* the module ahead of the rights statics, as the original's .sbss has them (and Android's babinwor.cpp declares them) */
 static RwModuleInfo binWorldModule;
+
+static RwUInt32 lastSeenWorldRightsPluginId;
+static RwUInt32 lastSeenWorldExtraData;
+static RwUInt32 lastSeenSectRightsPluginId;
+static RwUInt32 lastSeenSectExtraData;
 
 void *_rpBinaryWorldOpen(void *instance, RwInt32 offset, RwInt32 size)
 {

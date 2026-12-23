@@ -27,3 +27,7 @@ constants:
   WorldSectorStreamRead: 0x00375788
   WorldSectorStreamWrite: 0x003754A0
   binWorldModule: 0x0066C378
+  lastSeenSectExtraData: 0x0066C38C
+  lastSeenSectRightsPluginId: 0x0066C388
+  lastSeenWorldExtraData: 0x0066C384
+  lastSeenWorldRightsPluginId: 0x0066C380

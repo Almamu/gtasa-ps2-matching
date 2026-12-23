@@ -95,3 +95,5 @@ constants:
   DestroyClumpLight: 0x0037A108
   GeometryListStreamRead: 0x00377148
   clumpModule: 0x0066C390
+  lastSeenExtraData: 0x0066C39C
+  lastSeenRightsPluginId: 0x0066C398

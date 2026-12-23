@@ -123,8 +123,7 @@ extern RwTexture *RwTextureStreamRead(RwStream *stream);
 extern RwError *RwErrorSet(RwError *error);
 
 enum { rwCHUNKHEADERSIZE = 12 };
-const RwInt32 E_RW_NOERROR = 0x80000000;
-const RwInt32 E_RW_READTEXMASK = 0x16;
+enum { E_RW_NOERROR = (int)0x80000000, E_RW_READTEXMASK = 0x16 };
 
 extern RwStream *RwStreamWriteReal(RwStream *stream, const RwReal *data, RwUInt32 numBytes);
 

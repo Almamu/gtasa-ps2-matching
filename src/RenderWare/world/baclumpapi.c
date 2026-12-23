@@ -27,11 +27,11 @@ extern RpGeometry *RpGeometryCreateSpace(RwReal radius);
 extern const RpLight *RpLightStreamWrite(const RpLight *light, RwStream *stream);
 extern const RwCamera *RwCameraStreamWrite(const RwCamera *camera, RwStream *stream);
 extern RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 type, RwUInt32 length, RwUInt32 version, RwUInt32 build);
-RwUInt32 lastSeenRightsPluginId;
-RwUInt32 lastSeenExtraData;
-
 extern RxPipeline *RxPipelineExecute(RxPipeline *pipeline, void *data, RwBool heapReset);
+/* the module ahead of the rights statics, as the original's .sbss has them (and Android's baclump.cpp declares them) */
 static RwModuleInfo clumpModule;
+static RwUInt32 lastSeenRightsPluginId;
+static RwUInt32 lastSeenExtraData;
 extern RpWorld *RpAtomicGetWorld(const RpAtomic *atomic);
 extern const RwPluginRegistry *_rwPluginRegistryDeInitObject(const RwPluginRegistry *registry, void *object);
 RwFreeList _rpAtomicFreeList, _rpClumpFreeList;
