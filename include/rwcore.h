@@ -875,20 +875,29 @@ extern RwBool RwIm3DRenderIndexedPrimitive(RwPrimitiveType primType, RwImVertexI
                                            RwInt32 numIndices);
 extern RwBool RwIm3DRenderPrimitive(RwPrimitiveType primType);
 
+extern RwBool RwEngineOpen(RwEngineOpenParams *initParams);
+extern RwInt32 RwEngineGetNumSubSystems(void);
+extern RwInt32 RwEngineGetCurrentSubSystem(void);
+extern RwInt32 RwEngineGetNumVideoModes(void);
+extern RwInt32 RwEngineGetCurrentVideoMode(void);
+extern RwBool RwEngineSetVideoMode(RwInt32 modeIndex);
+extern RwInt32 RwEngineGetTextureMemorySize(void);
+extern RwInt32 RwEngineGetMaxTextureSize(void);
+extern RwBool RwEngineSetFocus(RwBool enable);
+extern RwBool RwEngineStop(void);
+extern RwBool RwEngineStart(void);
+extern RwBool RwEngineClose(void);
+extern RwUInt32 RwEngineGetVersion(void);
 /* engine */
 extern RwBool RwEngineInit(const RwMemoryFunctions *memFuncs, RwUInt32 initFlags, RwUInt32 resArenaSize);
 extern RwInt32 RwEngineRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor initCB,
                                       RwPluginObjectDestructor termCB);
 extern RwInt32 RwEngineGetPluginOffset(RwUInt32 pluginID);
-extern RwBool RwEngineOpen(RwEngineOpenParams *initParams);
-extern RwBool RwEngineStart(void);
-extern RwBool RwEngineStop(void);
-extern RwBool RwEngineClose(void);
 extern RwBool RwEngineTerm(void);
-extern RwInt32 RwEngineGetNumVideoModes(void);
+extern RwSubSystemInfo *RwEngineGetSubSystemInfo(RwSubSystemInfo *subSystemInfo, RwInt32 subSystemIndex);
+extern RwBool RwEngineSetSubSystem(RwInt32 subSystemIndex);
 extern RwVideoMode *RwEngineGetVideoModeInfo(RwVideoMode *modeinfo, RwInt32 modeIndex);
-extern RwInt32 RwEngineGetCurrentVideoMode(void);
-extern RwBool RwEngineSetVideoMode(RwInt32 modeIndex);
+extern RwMetrics *RwEngineGetMetrics(void);
 extern RwBool RwResourcesSetArenaSize(RwUInt32 size);
 extern RwBool RwResourcesEmptyArena(void);
 #ifdef __cplusplus

@@ -490,12 +490,32 @@ extern RpLight *RpLightSetRadius(RpLight *light, RwReal radius);
 extern RpLight *RpLightSetColor(RpLight *light, const RwRGBAReal *color);
 /* a macro, as RwCameraSetFrame: the game calls _rwObjectHasFrameSetFrame (0x346B88; INIT.PM's LightsCreate) */
 #define RpLightSetFrame(l, f) (_rwObjectHasFrameSetFrame((l), (f)), (l))
-extern RpWorld *RpWorldAddCamera(RpWorld *world, RwCamera *camera);
+extern void RpTieSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc);
+extern void RpLightTieSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc);
 extern RpWorld *RpWorldRemoveCamera(RpWorld *world, RwCamera *camera);
-extern RpWorld *RpWorldAddLight(RpWorld *world, RpLight *light);
-extern RpWorld *RpWorldRemoveLight(RpWorld *world, RpLight *light);
+extern RpWorld *RpWorldAddCamera(RpWorld *world, RwCamera *camera);
+extern RpWorld *RwCameraGetWorld(const RwCamera *camera);
+extern RpWorld *RpWorldRemoveAtomic(RpWorld *world, RpAtomic *atomic);
+extern RpWorld *RpWorldAddAtomic(RpWorld *world, RpAtomic *atomic);
+extern RpWorld *RpAtomicGetWorld(const RpAtomic *atomic);
 extern RpWorld *RpWorldAddClump(RpWorld *world, RpClump *clump);
 extern RpWorld *RpWorldRemoveClump(RpWorld *world, RpClump *clump);
+extern RpWorld *RpClumpGetWorld(const RpClump *clump);
+extern RpWorld *RpWorldAddLight(RpWorld *world, RpLight *light);
+extern RpWorld *RpWorldRemoveLight(RpWorld *world, RpLight *light);
+extern RpWorld *RpLightGetWorld(const RpLight *light);
+extern RwCamera *RwCameraForAllAtomicsInFrustum(RwCamera *camera, RpAtomicCallBack callback, void *data);
+extern RwCamera *RwCameraForAllSectorsInFrustum(RwCamera *camera, RpWorldSectorCallBack callback, void *data);
+extern RpLight *RpLightForAllWorldSectors(RpLight *light, RpWorldSectorCallBack callback, void *data);
+extern RpAtomic *RpAtomicForAllWorldSectors(RpAtomic *atomic, RpWorldSectorCallBack callback, void *data);
+extern RpWorldSector *RpWorldSectorForAllAtomics(RpWorldSector *sector, RpAtomicCallBack callback, void *data);
+extern RpWorldSector *RpWorldSectorForAllCollisionAtomics(RpWorldSector *sector, RpAtomicCallBack callback, void *data);
+extern RpWorldSector *RpWorldSectorForAllLights(RpWorldSector *sector, RpLightCallBack callback, void *data);
+/* (the ties' types are the world files' own) */
+struct RpTie;
+struct RpLightTie;
+extern RwBool _rpTieDestroy(struct RpTie *tie);
+extern RwBool _rpLightTieDestroy(struct RpLightTie *tie);
 #ifdef __cplusplus
 }
 #endif

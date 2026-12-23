@@ -192,15 +192,24 @@ typedef struct RwModuleInfo
     RwInt32 numInstances;
 } RwModuleInfo;
 
+typedef void (*RwFreeListCallBack)(void *entry, void *data);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern RwMemoryFunctions *RwOsGetMemoryInterface(void);
 extern RwFreeList *RwFreeListCreate(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment, RwUInt32 hint);
 extern RwFreeList *RwFreeListCreateAndPreallocateSpace(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
                                                        RwInt32 numBlocksToPreallocate,
                                                        RwFreeList *inPlaceSpaceForFreeListStruct, RwUInt32 hint);
+extern void *_rwFreeListAllocReal(RwFreeList *freeList, RwUInt32 hint);
+extern RwInt32 RwFreeListPurgeAllFreeLists(void);
+extern RwMemoryFunctions *RwOsGetMemoryInterface(void);
 extern RwBool RwFreeListDestroy(RwFreeList *freelist);
+extern void RwFreeListSetFlags(RwFreeList *freeList, RwUInt32 flags);
+extern RwUInt32 RwFreeListGetFlags(RwFreeList *freeList);
+extern RwFreeList *_rwFreeListFreeReal(RwFreeList *freeList, void *entry);
+extern RwInt32 RwFreeListPurge(RwFreeList *freeList);
+extern RwFreeList *RwFreeListForAllUsed(RwFreeList *freeList, RwFreeListCallBack fpCallBack, void *pData);
 extern void *RwFreeListAlloc(RwFreeList *freelist, RwUInt32 hint);
 extern RwFreeList *RwFreeListFree(RwFreeList *freelist, void *pMem);
 #ifdef __cplusplus
@@ -300,6 +309,7 @@ typedef struct RwDevice
     void *fpIm3DRenderIndexedPrimitive;
 } RwDevice;
 typedef struct RwMetrics RwMetrics;
+typedef struct RwSubSystemInfo RwSubSystemInfo;
 
 typedef enum RwEngineStatus
 {

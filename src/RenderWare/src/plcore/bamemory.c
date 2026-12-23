@@ -11,7 +11,6 @@ enum
     rwMEMHINTDUR_GLOBAL = 0x40000
 };
 
-typedef void (*RwFreeListCallBack)(void *entry, void *data);
 
 #define RwMemoryHintGetDuration(hint) ((hint) & 0xFF0000)
 
@@ -21,6 +20,9 @@ RwLinkList _freeListList;
 RwFreeList _masterFreeList;
 RwBool _freeListModuleOpen = FALSE;
 RwFreeList *_masterFreeListPtr = NULL;
+
+/* defined after FreeListCreate, which calls it rather than inlining it (0x335a64) */
+void _RwFreeListFree(RwFreeList *freeList);
 
 /* defined below _rwMemoryOpen, which calls it out of line (0x336c04): gcc only inlines what is defined before the
    call, and emits the referenced static copy last (0x336d90) */
@@ -104,9 +106,6 @@ void _rwMemoryClose(void)
     _masterFreeListPtr = NULL;
     _freeListModuleOpen = FALSE;
 }
-
-/* defined after FreeListCreate, which calls it rather than inlining it (0x335a64) */
-void _RwFreeListFree(RwFreeList *freeList);
 
 /* inlined into RwFreeListCreate and RwFreeListCreateAndPreallocateSpace; _rwMemoryOpen, defined above, calls the
    out-of-line copy at 0x336d90 (invented name) */
@@ -210,6 +209,9 @@ RwFreeList *RwFreeListCreate(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32
     return FreeListCreate(entrySize, entriesPerBlock, alignment, 1, NULL, hint);
 }
 
+/* The original has this right after RwFreeListCreate (0x335D38), written where it's defined: with FreeListCreate
+   expanded in it, its source was presumably just too big for ee-gcc to hold back for inlining. This one is under the
+   limit, so it comes out first of the held-back functions, after RwFreeListPurgeAllFreeLists. */
 RwFreeList *RwFreeListCreateAndPreallocateSpace(RwInt32 entrySize, RwInt32 entriesPerBlock, RwInt32 alignment,
                                                 RwInt32 numBlocksToPreallocate,
                                                 RwFreeList *inPlaceSpaceForFreeListStruct, RwUInt32 hint)
