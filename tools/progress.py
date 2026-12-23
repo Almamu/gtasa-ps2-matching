@@ -175,10 +175,12 @@ def main() -> None:
 
 
 def decompilationl(reports: dict, total: dict, commit: str | None = None, message: str | None = None) -> dict:
-    """https://decompilati.onl/docs/report-format: bytes of code and data, functions, an area per executable"""
+    """https://decompilati.onl/docs/report-format: bytes of code and data, functions, an area per executable.
+    Matched code is linked as well: the build takes every matched function from its compiled unit, and the code
+    still taken from the original binary (crt0, the libraries' leftovers) isn't counted (LIBRARIES)."""
     def numbers(r: dict) -> dict:
         return {
-            "code": {"total": r["code"], "matching": r["code_matched"], "non_matching": 0},
+            "code": {"total": r["code"], "matching": r["code_matched"], "non_matching": 0, "linked": r["code_matched"]},
             "data": {"total": r["data"], "done": r["data_matched"]},
         }
     names = {name: build.TARGETS[name]["out"] for name in reports}
