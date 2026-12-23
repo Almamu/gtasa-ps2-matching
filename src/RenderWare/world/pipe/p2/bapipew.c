@@ -51,6 +51,14 @@ typedef void (*RpGeometrySortByMaterialCallBack)(const RpGeometry *oldGeom, RpGe
 extern RwInt32 RpGeometryAddMorphTarget(RpGeometry *geometry);
 extern RpMaterialList *_rpMaterialListCopy(RpMaterialList *matListOut, const RpMaterialList *matListIn);
 
+/* the world pipeline module's functions, in the original's order: ee-gcc writes the small ones at the end of the
+   file in the order of these first declarations */
+RwBool _rpWorldPipeAttach(void);
+void _rpWorldPipelineClose(void);
+RxPipeline *RpWorldSetDefaultSectorPipeline(RxPipeline *pipeline);
+RxPipeline *RpAtomicSetDefaultPipeline(RxPipeline *pipeline);
+RxPipeline *RpMaterialSetDefaultPipeline(RxPipeline *pipeline);
+
 /* SortVertsByMaterialCB: inlined into RpGeometrySortByMaterial's loops, and kept out of line (0x38db78) for qsort (Android's
  * name). */
 static int SortVertsByMaterialCB(const void *data1, const void *data2)

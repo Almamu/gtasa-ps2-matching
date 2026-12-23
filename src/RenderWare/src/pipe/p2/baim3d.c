@@ -1,6 +1,8 @@
 #include "baim3d.h"
 #include "../../plcore/batkreg.h"
 
+#include <string.h>
+
 typedef struct RxHeap RxHeap;
 extern RxHeap *RxHeapGetGlobalHeap(void);
 extern void *RxHeapAlloc(RxHeap *heap, RwUInt32 size);
@@ -11,7 +13,9 @@ enum
 {
     rwID_COREPLUGIN = 1,
     E_RX_IM3DNOTACTIVE = 0x23,
-    E_RX_INVALIDPRIMTYPE = 0x25
+    E_RX_INVALIDPRIMTYPE = 0x25,
+    E_RX_TOOMANYVERTS = 0x32,
+    rwIM3DMAXVERTICES = 65536
 };
 
 #define SetIm3DError(args) \
@@ -154,81 +158,6 @@ RwBool RwIm3DRenderPrimitive(RwPrimitiveType primType)
     return FALSE;
 }
 
-RwBool RwIm3DRenderTriangle(RwInt32 vert1, RwInt32 vert2, RwInt32 vert3)
-{
-    RwBool im3dactive = (RWIM3DGLOBAL(curPool).elements != NULL);
-    RxHeap *heap = RxHeapGetGlobalHeap();
-
-    if (im3dactive)
-    {
-        PS2Im3DStash *stash = &RWIM3DGLOBAL(curPool).stash;
-
-        stash->pipeline = RWIM3DGLOBAL(im3DRenderPipelines).triList;
-        stash->primType = rwPRIMTYPETRILIST;
-        stash->indices = NULL;
-        stash->numIndices = 3; /* one triangle */
-
-        stash->indices = (RwImVertexIndex *)RxHeapAlloc(heap, 3 * sizeof(RwImVertexIndex));
-
-        stash->indices[0] = (RwImVertexIndex)vert1;
-        stash->indices[1] = (RwImVertexIndex)vert2;
-        stash->indices[2] = (RwImVertexIndex)vert3;
-
-        if (RxPipelineExecute(stash->pipeline, (void *)stash, FALSE))
-        {
-            RxHeapFree(heap, stash->indices);
-            return TRUE;
-        }
-
-        RxHeapFree(heap, stash->indices);
-    }
-    else
-    {
-        SetIm3DError((E_RX_IM3DNOTACTIVE));
-    }
-
-    return FALSE;
-}
-
-RwBool RwIm3DRenderLine(RwInt32 vert1, RwInt32 vert2)
-{
-    RwBool im3dactive;
-    RxHeap *heap;
-
-    heap = RxHeapGetGlobalHeap();
-
-    im3dactive = (RWIM3DGLOBAL(curPool).elements != NULL);
-
-    if (im3dactive)
-    {
-        PS2Im3DStash *stash = &RWIM3DGLOBAL(curPool).stash;
-
-        stash->pipeline = RWIM3DGLOBAL(im3DRenderPipelines).lineList;
-        stash->primType = rwPRIMTYPELINELIST;
-        stash->indices = NULL;
-        stash->numIndices = 2;
-
-        stash->indices = (RwImVertexIndex *)RxHeapAlloc(heap, 2 * sizeof(RwImVertexIndex));
-
-        stash->indices[0] = (RwImVertexIndex)vert1;
-        stash->indices[1] = (RwImVertexIndex)vert2;
-
-        if (RxPipelineExecute(stash->pipeline, (void *)stash, FALSE))
-        {
-            RxHeapFree(heap, stash->indices);
-            return TRUE;
-        }
-
-        RxHeapFree(heap, stash->indices);
-    }
-    else
-    {
-        SetIm3DError((E_RX_IM3DNOTACTIVE));
-    }
-
-    return FALSE;
-}
-
 RxPipeline *RwIm3DSetRenderPipeline(RxPipeline *pipeline, RwPrimitiveType primType)
 {
     if (pipeline != NULL)
@@ -355,4 +284,239 @@ RxPipeline *RwIm3DSetRenderPipeline(RxPipeline *pipeline, RwPrimitiveType primTy
     }
 
     return pipeline;
+}
+
+extern RwBool _rwIm3DCreatePlatformTransformPipeline(RxPipeline **pipeline);
+extern RwBool _rwIm3DCreatePlatformRenderPipelines(rwIm3DRenderPipelines *pipelines);
+extern void _rwIm3DDestroyPlatformTransformPipeline(RxPipeline **pipeline);
+extern void _rwIm3DDestroyPlatformRenderPipelines(rwIm3DRenderPipelines *pipelines);
+
+void *_rwIm3DOpen(void *instance, RwInt32 offset, RwInt32 size)
+{
+    _rwIm3DModule.globalsOffset = offset;
+
+    _rwIm3DGlobals = RWPLUGINOFFSET(rwImmediGlobals, RwEngineInstance, offset);
+
+    _rwIm3DModule.numInstances++;
+
+    memset(_rwIm3DGlobals, 0, sizeof(rwImmediGlobals));
+
+    if (!_rwIm3DCreatePlatformTransformPipeline(&RWIM3DGLOBAL(platformIm3DTransformPipeline)) ||
+        !_rwIm3DCreatePlatformRenderPipelines(&RWIM3DGLOBAL(platformIm3DRenderPipelines)))
+    {
+        _rwIm3DDestroyPlatformRenderPipelines(&RWIM3DGLOBAL(platformIm3DRenderPipelines));
+        _rwIm3DDestroyPlatformTransformPipeline(&RWIM3DGLOBAL(platformIm3DTransformPipeline));
+        _rwIm3DModule.numInstances--;
+        return NULL;
+    }
+
+    return instance;
+}
+
+void *_rwIm3DClose(void *instance, RwInt32 offset, RwInt32 size)
+{
+    _rwIm3DDestroyPlatformRenderPipelines(&RWIM3DGLOBAL(platformIm3DRenderPipelines));
+    _rwIm3DDestroyPlatformTransformPipeline(&RWIM3DGLOBAL(platformIm3DTransformPipeline));
+
+    _rwIm3DModule.numInstances--;
+
+    return instance;
+}
+
+PS2Im3DPool *_rwIm3DGetPool(void)
+{
+    PS2Im3DPool *pool = &RWIM3DGLOBAL(curPool);
+
+    return pool;
+}
+
+/* The original has the module's open, close and pool getter before these two (0x36A238-0x36A370), so there
+   RwIm3DTransform and RwIm3DEnd were small enough for ee-gcc to hold back with them. Ours are written where they're
+   defined, ahead of the held-back functions. */
+void *RwIm3DTransform(RwIm3DVertex *pVerts, RwUInt32 numVerts, RwMatrix *ltm, RwUInt32 flags)
+{
+    if (numVerts > rwIM3DMAXVERTICES)
+    {
+        RegistryError error;
+        error.pluginID = rwID_COREPLUGIN;
+        error.errorCode = _rwerror(E_RX_TOOMANYVERTS);
+        RwErrorSet(&error);
+    }
+    else
+    {
+        RWIM3DGLOBAL(curPool).numElements = (RwUInt16)numVerts;
+        RWIM3DGLOBAL(curPool).elements = (void *)pVerts;
+        RWIM3DGLOBAL(curPool).stride = sizeof(RwIm3DVertex);
+
+        RWIM3DGLOBAL(curPool).stash.ltm = ltm;
+        RWIM3DGLOBAL(curPool).stash.flags = flags | rwIM3D_VERTEXXYZ | rwIM3D_VERTEXRGBA;
+
+        if (RxPipelineExecute(RWIM3DGLOBAL(im3DTransformPipeline), (void *)&RWIM3DGLOBAL(curPool), TRUE))
+        {
+            return pVerts;
+        }
+    }
+
+    return NULL;
+}
+
+RwBool RwIm3DEnd(void)
+{
+    RwBool im3dactive = (RWIM3DGLOBAL(curPool).elements != NULL);
+
+    if (!im3dactive)
+    {
+        return FALSE;
+    }
+
+    memset(&RWIM3DGLOBAL(curPool), 0, sizeof(PS2Im3DPool));
+
+    return TRUE;
+}
+
+RwBool RwIm3DRenderTriangle(RwInt32 vert1, RwInt32 vert2, RwInt32 vert3)
+{
+    RwBool im3dactive = (RWIM3DGLOBAL(curPool).elements != NULL);
+    RxHeap *heap = RxHeapGetGlobalHeap();
+
+    if (im3dactive)
+    {
+        PS2Im3DStash *stash = &RWIM3DGLOBAL(curPool).stash;
+
+        stash->pipeline = RWIM3DGLOBAL(im3DRenderPipelines).triList;
+        stash->primType = rwPRIMTYPETRILIST;
+        stash->indices = NULL;
+        stash->numIndices = 3; /* one triangle */
+
+        stash->indices = (RwImVertexIndex *)RxHeapAlloc(heap, 3 * sizeof(RwImVertexIndex));
+
+        stash->indices[0] = (RwImVertexIndex)vert1;
+        stash->indices[1] = (RwImVertexIndex)vert2;
+        stash->indices[2] = (RwImVertexIndex)vert3;
+
+        if (RxPipelineExecute(stash->pipeline, (void *)stash, FALSE))
+        {
+            RxHeapFree(heap, stash->indices);
+            return TRUE;
+        }
+
+        RxHeapFree(heap, stash->indices);
+    }
+    else
+    {
+        SetIm3DError((E_RX_IM3DNOTACTIVE));
+    }
+
+    return FALSE;
+}
+
+RwBool RwIm3DRenderLine(RwInt32 vert1, RwInt32 vert2)
+{
+    RwBool im3dactive;
+    RxHeap *heap;
+
+    heap = RxHeapGetGlobalHeap();
+
+    im3dactive = (RWIM3DGLOBAL(curPool).elements != NULL);
+
+    if (im3dactive)
+    {
+        PS2Im3DStash *stash = &RWIM3DGLOBAL(curPool).stash;
+
+        stash->pipeline = RWIM3DGLOBAL(im3DRenderPipelines).lineList;
+        stash->primType = rwPRIMTYPELINELIST;
+        stash->indices = NULL;
+        stash->numIndices = 2;
+
+        stash->indices = (RwImVertexIndex *)RxHeapAlloc(heap, 2 * sizeof(RwImVertexIndex));
+
+        stash->indices[0] = (RwImVertexIndex)vert1;
+        stash->indices[1] = (RwImVertexIndex)vert2;
+
+        if (RxPipelineExecute(stash->pipeline, (void *)stash, FALSE))
+        {
+            RxHeapFree(heap, stash->indices);
+            return TRUE;
+        }
+
+        RxHeapFree(heap, stash->indices);
+    }
+    else
+    {
+        SetIm3DError((E_RX_IM3DNOTACTIVE));
+    }
+
+    return FALSE;
+}
+
+RxPipeline *RwIm3DGetTransformPipeline(void)
+{
+    return RWIM3DGLOBAL(im3DTransformPipeline);
+}
+
+RxPipeline *RwIm3DGetRenderPipeline(RwPrimitiveType primType)
+{
+    RxPipeline *result = NULL;
+
+    switch (primType)
+    {
+    case rwPRIMTYPETRILIST:
+    {
+        result = RWIM3DGLOBAL(im3DRenderPipelines).triList;
+        break;
+    }
+    case rwPRIMTYPETRIFAN:
+    {
+        result = RWIM3DGLOBAL(im3DRenderPipelines).triFan;
+        break;
+    }
+    case rwPRIMTYPETRISTRIP:
+    {
+        result = RWIM3DGLOBAL(im3DRenderPipelines).triStrip;
+        break;
+    }
+    case rwPRIMTYPELINELIST:
+    {
+        result = RWIM3DGLOBAL(im3DRenderPipelines).lineList;
+        break;
+    }
+    case rwPRIMTYPEPOLYLINE:
+    {
+        result = RWIM3DGLOBAL(im3DRenderPipelines).polyLine;
+        break;
+    }
+    case rwPRIMTYPEPOINTLIST:
+    {
+        result = RWIM3DGLOBAL(im3DRenderPipelines).pointList;
+        break;
+    }
+    default:
+    {
+        RegistryError error;
+        error.pluginID = rwID_COREPLUGIN;
+        error.errorCode = _rwerror(E_RX_INVALIDPRIMTYPE, primType);
+        RwErrorSet(&error);
+        break;
+    }
+    }
+
+    return result;
+}
+
+RxPipeline *RwIm3DSetTransformPipeline(RxPipeline *pipeline)
+{
+    if (pipeline != NULL)
+    {
+        RWIM3DGLOBAL(im3DTransformPipeline) = pipeline;
+    }
+    else if (RWIM3DGLOBAL(platformIm3DTransformPipeline) != NULL)
+    {
+        RWIM3DGLOBAL(im3DTransformPipeline) = RWIM3DGLOBAL(platformIm3DTransformPipeline);
+    }
+    else
+    {
+        RWIM3DGLOBAL(im3DTransformPipeline) = NULL;
+    }
+
+    return RWIM3DGLOBAL(im3DTransformPipeline);
 }

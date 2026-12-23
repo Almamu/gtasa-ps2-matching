@@ -347,6 +347,8 @@ struct RwGlobals
 #ifdef __cplusplus
 extern "C" {
 #endif
+extern RwBool _rwFileSystemOpen(void);
+extern void _rwFileSystemClose(void);
 extern RwFileFunctions *RwOsGetFileInterface(void);
 #ifdef __cplusplus
 }
@@ -494,11 +496,12 @@ enum RwCorePluginID
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern RwStream *RwStreamOpen(RwStreamType type, RwStreamAccessType accessType, const void *pData);
-extern RwBool RwStreamClose(RwStream *stream, void *pData);
 extern RwUInt32 RwStreamRead(RwStream *stream, void *buffer, RwUInt32 length);
 extern RwStream *RwStreamWrite(RwStream *stream, const void *buffer, RwUInt32 length);
 extern RwStream *RwStreamSkip(RwStream *stream, RwUInt32 offset);
+extern void RwStreamSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc);
+extern RwStream *RwStreamOpen(RwStreamType type, RwStreamAccessType accessType, const void *pData);
+extern RwBool RwStreamClose(RwStream *stream, void *pData);
 extern RwBool RwStreamFindChunk(RwStream *stream, RwUInt32 type, RwUInt32 *lengthOut, RwUInt32 *versionOut);
 extern RwBool _rwStreamReadChunkHeader(RwStream *stream, RwUInt32 *type, RwUInt32 *length, RwUInt32 *version,
                                        RwUInt32 *buildNum);
@@ -511,6 +514,8 @@ extern RwStream *RwStreamWriteInt32(RwStream *stream, const RwInt32 *ints, RwUIn
 
 /* errors */
 typedef struct RwError { RwInt32 pluginID; RwInt32 errorCode; } RwError;
+extern void *_rwErrorOpen(void *instance, RwInt32 offset, RwInt32 size);
+extern void *_rwErrorClose(void *instance, RwInt32 offset, RwInt32 size);
 extern RwError *RwErrorGet(RwError *code);
 extern RwError *RwErrorSet(RwError *code);
 
@@ -546,12 +551,13 @@ extern RwReal RwV3dNormalize(RwV3d *out, const RwV3d *in);
 extern RwReal RwV3dLength(const RwV3d *in);
 extern RwReal RwV2dLength(const RwV2d *in);
 extern RwReal RwV2dNormalize(RwV2d *out, const RwV2d *in);
+extern RwV3d *RwV3dTransformPoint(RwV3d *pointOut, const RwV3d *pointIn, const RwMatrix *matrix);
 extern RwV3d *RwV3dTransformPoints(RwV3d *pointsOut, const RwV3d *pointsIn, RwInt32 numPoints,
                                    const RwMatrix *matrix);
+extern RwV3d *RwV3dTransformVector(RwV3d *vectorOut, const RwV3d *vectorIn, const RwMatrix *matrix);
 extern RwV3d *RwV3dTransformVectors(RwV3d *vectorsOut, const RwV3d *vectorsIn, RwInt32 numPoints,
                                     const RwMatrix *matrix);
-extern RwV3d *RwV3dTransformPoint(RwV3d *pointOut, const RwV3d *pointIn, const RwMatrix *matrix);
-extern RwV3d *RwV3dTransformVector(RwV3d *vectorOut, const RwV3d *vectorIn, const RwMatrix *matrix);
+extern RwReal _rwV3dNormalize(RwV3d *out, const RwV3d *in);
 #ifdef __cplusplus
 }
 #endif

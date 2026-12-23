@@ -64,6 +64,20 @@ struct _rwStreamTexture
     RwUInt32 filterAndAddress;
 };
 
+/* the module's functions, in the original's order: ee-gcc writes the small ones at the end of the file in the order
+   of these first declarations, these before the callbacks */
+RwInt32 RwTextureRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
+                                      RwPluginDataChunkWriteCallBack writeCB,
+                                      RwPluginDataChunkGetSizeCallBack getSizeCB);
+RwInt32 RwTextureSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack alwaysCB);
+RwUInt32 RwTextureStreamGetSize(const RwTexture *texture);
+RwInt32 RwTexDictionaryRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
+                                            RwPluginDataChunkWriteCallBack writeCB,
+                                            RwPluginDataChunkGetSizeCallBack getSizeCB);
+RwInt32 RwTexDictionarySetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack alwaysCB);
+RwUInt32 RwTexDictionaryStreamGetSize(const RwTexDictionary *texDict);
+RwTextureChunkInfo *_rwTextureChunkInfoRead(RwStream *stream, RwTextureChunkInfo *textureChunkInfo, RwInt32 *bytesRead);
+
 /* All four are static, as in Android and the SDK's babintex.obj */
 static RwTexture *addNativeTextureSize(RwTexture *texture, void *data);
 static RwTexture *countTexturesInDictionary(RwTexture *texture, void *data);

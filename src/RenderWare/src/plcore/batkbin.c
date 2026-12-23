@@ -72,11 +72,6 @@ static inline RwInt32 GetPluginDataSize(const RwPluginRegistry *registry, const 
     return total;
 }
 
-RwInt32 _rwPluginRegistryGetSize(const RwPluginRegistry *registry, const void *object)
-{
-    return GetPluginDataSize(registry, object);
-}
-
 const RwPluginRegistry *_rwPluginRegistryWriteDataChunks(const RwPluginRegistry *registry, RwStream *stream, const void *object)
 {
     RwInt32 total = GetPluginDataSize(registry, object);
@@ -117,6 +112,11 @@ const RwPluginRegistry *_rwPluginRegistrySkipDataChunks(const RwPluginRegistry *
         remaining -= rwPLUGINCHUNKHEADERSIZE + length;
     }
     return registry;
+}
+
+RwInt32 _rwPluginRegistryGetSize(const RwPluginRegistry *registry, const void *object)
+{
+    return GetPluginDataSize(registry, object);
 }
 
 const RwPluginRegistry *_rwPluginRegistryInvokeRights(const RwPluginRegistry *registry, RwUInt32 pluginID,

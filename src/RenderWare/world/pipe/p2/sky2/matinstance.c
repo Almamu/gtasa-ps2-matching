@@ -1,6 +1,7 @@
 #include <rpworld.h>
 #include <eetypes.h>
 #include <eekernel.h>
+#include <string.h>
 
 /* The file's RCS id, which the exe holds with these bytes */
 static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/world/pipe/p2/sky2/matinstance.c#1 $";
@@ -1246,4 +1247,59 @@ void SkyMeshEntryDestroyNotify(RwResEntry *entry)
         _rwDMAForceBufferSwap();
         _rwDMAForceBufferSwap();
     }
+}
+
+enum { rwMEMHINTDUR_EVENT = 0x30000, rwID_WORLDPIPEMODULE = 0x50D };
+
+/* in baresour.c */
+extern RwBool RwResourcesFreeResEntry(RwResEntry *entry);
+
+/* Frees a mesh cache and the entries it holds, last to first: an entry still in the resource arena only loses its owner
+   (the arena frees it later), any other is freed here (0x38feb8; name invented). The unit's
+   -funroll-loops -freduce-all-givs give the count its own register, copied into the loop's (0x38fee4). Inline:
+   _rwMeshCacheReset expands it, and at -O2 gcc holds back only inline functions, so it comes out after the reset, as
+   in the original */
+inline void _rwMeshCacheDestroy(RwMeshCache *meshCache)
+{
+    RwInt32 n = meshCache->lengthOfMeshesArray;
+
+    while (n--)
+    {
+        RwResEntry *entry = meshCache->meshes[n];
+
+        if (entry != NULL)
+        {
+            if (entry->link.next == NULL && entry->link.prev == NULL)
+            {
+                SkyMeshEntryDestroyNotify(entry);
+                RwResourcesFreeResEntry(entry);
+            }
+            else
+            {
+                entry->ownerRef = NULL;
+            }
+        }
+    }
+
+    RwFree(meshCache);
+}
+
+/* Gives an object a new, empty mesh cache for this many meshes, freeing the one it had (0x38fd98; name invented) */
+RwMeshCache **_rwMeshCacheReset(RwMeshCache **meshCacheRef, RwUInt32 numMeshes)
+{
+    if (*meshCacheRef != NULL)
+    {
+        _rwMeshCacheDestroy(*meshCacheRef);
+        *meshCacheRef = NULL;
+    }
+
+    *meshCacheRef = (RwMeshCache *)RwMalloc(sizeof(RwMeshCache) + (numMeshes - 1) * sizeof(RwResEntry *),
+                                            rwMEMHINTDUR_EVENT | rwID_WORLDPIPEMODULE);
+    if (*meshCacheRef != NULL)
+    {
+        (*meshCacheRef)->lengthOfMeshesArray = numMeshes;
+        memset((*meshCacheRef)->meshes, 0, numMeshes * sizeof(RwResEntry *));
+    }
+
+    return meshCacheRef;
 }

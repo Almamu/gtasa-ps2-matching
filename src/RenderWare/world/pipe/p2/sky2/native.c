@@ -18,36 +18,6 @@ enum
 /* in baresour.c */
 extern RwBool RwResourcesFreeResEntry(RwResEntry *entry);
 
-/* in ps2meshcache.c */
-extern void SkyMeshEntryDestroyNotify(RwResEntry *entry);
-
-/* Frees a mesh cache and the entries it holds, last to first: an entry still in the resource arena only loses its owner
-   (the arena frees it later), any other is freed here (0x38feb8; name invented). The unit's
-   -funroll-loops -freduce-all-givs give the count its own register, copied into the loop's (0x38fee4) */
-void _rwMeshCacheDestroy(RwMeshCache *meshCache)
-{
-    RwInt32 n = meshCache->lengthOfMeshesArray;
-
-    while (n--)
-    {
-        RwResEntry *entry = meshCache->meshes[n];
-
-        if (entry != NULL)
-        {
-            if (entry->link.next == NULL && entry->link.prev == NULL)
-            {
-                SkyMeshEntryDestroyNotify(entry);
-                RwResourcesFreeResEntry(entry);
-            }
-            else
-            {
-                entry->ownerRef = NULL;
-            }
-        }
-    }
-
-    RwFree(meshCache);
-}
 
 /* The mesh cache plugin's offsets in a geometry and a world sector */
 extern RwInt32 meshCacheGeometryOffset;
@@ -55,8 +25,9 @@ extern RwInt32 meshCacheWorldSectorOffset;
 
 extern RpWorld *RpWorldSectorGetWorld(const RpWorldSector *sector);
 
-/* Defined last: the game calls it rather than inlining it (0x390e44) */
-RwMeshCache **_rwMeshCacheReset(RwMeshCache **meshCacheRef, RwUInt32 numMeshes);
+/* in matinstance.c, with the mesh cache's destroy */
+extern void SkyMeshEntryDestroyNotify(RwResEntry *entry);
+extern RwMeshCache **_rwMeshCacheReset(RwMeshCache **meshCacheRef, RwUInt32 numMeshes);
 
 /* An object's mesh cache, sized for its mesh header's meshes (as ps2meshcache.c's) */
 #define SkyMeshCacheGet(_cacheRef, _mesh)                                                                              \
@@ -147,120 +118,6 @@ RwStream *_rpGeometryNativeWrite(RwStream *stream, const RpGeometry *geometry)
             return NULL;
         }
         if (!RwStreamWrite(stream, &geometryNativePlatformID, sizeof(geometryNativePlatformID)))
-        {
-            return NULL;
-        }
-
-        for (i = 0; i < meshCache->lengthOfMeshesArray; i++)
-        {
-            RwResEntry *entry = *rwMeshCacheGetEntryRefMacro(meshCache, i);
-            rwPS2AllResEntryHeader *header = (rwPS2AllResEntryHeader *)(entry + 1);
-            RwUInt32 dataSize;
-            RwUInt32 alignedOut;
-            RwBool aligned;
-            RwUInt32 *tag;
-            RwBool done;
-
-            dataSize = entry->size - ((RwUInt8 *)header->data - (RwUInt8 *)entry);
-            if (!RwStreamWrite(stream, &dataSize, sizeof(dataSize)))
-            {
-                return NULL;
-            }
-
-            done = FALSE;
-            aligned = TRUE;
-            tag = (RwUInt32 *)header->data;
-            while (!done)
-            {
-                RwUInt32 qwc = tag[0] & 0xFFFF;
-
-                switch ((tag[0] >> 28) & 7)
-                {
-                case skyDMAIdCnt:
-                    tag += 4 * (qwc + 1);
-                    break;
-                case skyDMAIdRef:
-                    tag++;
-                    *tag = (RwInt32)(*tag - (RwUInt32)header->data) >> 4;
-                    aligned = FALSE;
-                    tag += 3;
-                    break;
-                case skyDMAIdRefe:
-                case skyDMAIdRet:
-                case skyDMAIdEnd:
-                    done = TRUE;
-                    break;
-                }
-            }
-
-            alignedOut = aligned;
-            if (!RwStreamWrite(stream, &alignedOut, sizeof(alignedOut)))
-            {
-                return NULL;
-            }
-            if (!RwStreamWrite(stream, header->data, dataSize))
-            {
-                return NULL;
-            }
-
-            {
-                RwUInt32 *fixTag = (RwUInt32 *)header->data;
-                RwBool fixDone = FALSE;
-
-                while (!fixDone)
-                {
-                    RwUInt32 qwc = fixTag[0] & 0xFFFF;
-
-                    switch ((fixTag[0] >> 28) & 7)
-                    {
-                    case skyDMAIdCnt:
-                        fixTag += 4 * (qwc + 1);
-                        break;
-                    case skyDMAIdRef:
-                        fixTag++;
-                        *fixTag = (RwUInt32)header->data + (*fixTag << 4);
-                        fixTag += 3;
-                        break;
-                    case skyDMAIdRefe:
-                    case skyDMAIdRet:
-                    case skyDMAIdEnd:
-                        fixDone = TRUE;
-                        break;
-                    }
-                }
-            }
-
-            SyncDCache(entry, (RwUInt8 *)entry + entry->size + sizeof(RwResEntry));
-        }
-    }
-
-    return stream;
-}
-
-/* _rpWorldSectorNativeWrite: as the geometry's, for a sector of a native world, with a platform word of its own
-   (0x390600) */
-RwStream *_rpWorldSectorNativeWrite(RwStream *stream, const RpWorldSector *sector)
-{
-    if (RpWorldSectorGetWorld(sector)->flags & rpGEOMETRYNATIVE)
-    {
-        RwMeshCache *meshCache = *RWPLUGINOFFSET(RwMeshCache *, sector, meshCacheWorldSectorOffset);
-        RwUInt32 numMeshes = meshCache->lengthOfMeshesArray;
-        RwUInt32 size = sizeof(RwUInt32);
-        RwUInt32 i;
-
-        for (i = 0; i < numMeshes; i++)
-        {
-            RwResEntry *entry = meshCache->meshes[i];
-
-            SkyMeshEntryDestroyNotify(entry);
-            size += sizeof(RwUInt32) * 3 + rwPS2ALLRESENTRYHEADERSIZE + SkyResEntryDataSize(entry);
-        }
-
-        if (!_rwStreamWriteVersionedChunkHeader(stream, rwID_STRUCT, size, rwLIBRARYCURRENTVERSION, 0xFFFF))
-        {
-            return NULL;
-        }
-        if (!RwStreamWrite(stream, &worldSectorNativePlatformID, sizeof(worldSectorNativePlatformID)))
         {
             return NULL;
         }
@@ -467,6 +324,120 @@ RpGeometry *_rpGeometryNativeRead(RwStream *stream, RpGeometry *geometry)
     return geometry;
 }
 
+/* _rpWorldSectorNativeWrite: as the geometry's, for a sector of a native world, with a platform word of its own
+   (0x390600) */
+RwStream *_rpWorldSectorNativeWrite(RwStream *stream, const RpWorldSector *sector)
+{
+    if (RpWorldSectorGetWorld(sector)->flags & rpGEOMETRYNATIVE)
+    {
+        RwMeshCache *meshCache = *RWPLUGINOFFSET(RwMeshCache *, sector, meshCacheWorldSectorOffset);
+        RwUInt32 numMeshes = meshCache->lengthOfMeshesArray;
+        RwUInt32 size = sizeof(RwUInt32);
+        RwUInt32 i;
+
+        for (i = 0; i < numMeshes; i++)
+        {
+            RwResEntry *entry = meshCache->meshes[i];
+
+            SkyMeshEntryDestroyNotify(entry);
+            size += sizeof(RwUInt32) * 3 + rwPS2ALLRESENTRYHEADERSIZE + SkyResEntryDataSize(entry);
+        }
+
+        if (!_rwStreamWriteVersionedChunkHeader(stream, rwID_STRUCT, size, rwLIBRARYCURRENTVERSION, 0xFFFF))
+        {
+            return NULL;
+        }
+        if (!RwStreamWrite(stream, &worldSectorNativePlatformID, sizeof(worldSectorNativePlatformID)))
+        {
+            return NULL;
+        }
+
+        for (i = 0; i < meshCache->lengthOfMeshesArray; i++)
+        {
+            RwResEntry *entry = *rwMeshCacheGetEntryRefMacro(meshCache, i);
+            rwPS2AllResEntryHeader *header = (rwPS2AllResEntryHeader *)(entry + 1);
+            RwUInt32 dataSize;
+            RwUInt32 alignedOut;
+            RwBool aligned;
+            RwUInt32 *tag;
+            RwBool done;
+
+            dataSize = entry->size - ((RwUInt8 *)header->data - (RwUInt8 *)entry);
+            if (!RwStreamWrite(stream, &dataSize, sizeof(dataSize)))
+            {
+                return NULL;
+            }
+
+            done = FALSE;
+            aligned = TRUE;
+            tag = (RwUInt32 *)header->data;
+            while (!done)
+            {
+                RwUInt32 qwc = tag[0] & 0xFFFF;
+
+                switch ((tag[0] >> 28) & 7)
+                {
+                case skyDMAIdCnt:
+                    tag += 4 * (qwc + 1);
+                    break;
+                case skyDMAIdRef:
+                    tag++;
+                    *tag = (RwInt32)(*tag - (RwUInt32)header->data) >> 4;
+                    aligned = FALSE;
+                    tag += 3;
+                    break;
+                case skyDMAIdRefe:
+                case skyDMAIdRet:
+                case skyDMAIdEnd:
+                    done = TRUE;
+                    break;
+                }
+            }
+
+            alignedOut = aligned;
+            if (!RwStreamWrite(stream, &alignedOut, sizeof(alignedOut)))
+            {
+                return NULL;
+            }
+            if (!RwStreamWrite(stream, header->data, dataSize))
+            {
+                return NULL;
+            }
+
+            {
+                RwUInt32 *fixTag = (RwUInt32 *)header->data;
+                RwBool fixDone = FALSE;
+
+                while (!fixDone)
+                {
+                    RwUInt32 qwc = fixTag[0] & 0xFFFF;
+
+                    switch ((fixTag[0] >> 28) & 7)
+                    {
+                    case skyDMAIdCnt:
+                        fixTag += 4 * (qwc + 1);
+                        break;
+                    case skyDMAIdRef:
+                        fixTag++;
+                        *fixTag = (RwUInt32)header->data + (*fixTag << 4);
+                        fixTag += 3;
+                        break;
+                    case skyDMAIdRefe:
+                    case skyDMAIdRet:
+                    case skyDMAIdEnd:
+                        fixDone = TRUE;
+                        break;
+                    }
+                }
+            }
+
+            SyncDCache(entry, (RwUInt8 *)entry + entry->size + sizeof(RwResEntry));
+        }
+    }
+
+    return stream;
+}
+
 /* _rpWorldSectorNativeRead: as the geometry's, for a world sector (0x3909c0). It looks up the sector's world first
    and doesn't use it */
 RpWorldSector *_rpWorldSectorNativeRead(RwStream *stream, RpWorldSector *sector)
@@ -668,25 +639,4 @@ RwBool _rpWorldSectorFreeInstanceData(RpWorldSector *sector)
     }
 
     return TRUE;
-}
-
-/* Gives an object a new, empty mesh cache for this many meshes, freeing the one it had (0x38fd98; name invented).
-   Its callers in this file call it (0x390e44), so it's defined after them */
-RwMeshCache **_rwMeshCacheReset(RwMeshCache **meshCacheRef, RwUInt32 numMeshes)
-{
-    if (*meshCacheRef != NULL)
-    {
-        _rwMeshCacheDestroy(*meshCacheRef);
-        *meshCacheRef = NULL;
-    }
-
-    *meshCacheRef = (RwMeshCache *)RwMalloc(sizeof(RwMeshCache) + (numMeshes - 1) * sizeof(RwResEntry *),
-                                            rwMEMHINTDUR_EVENT | rwID_WORLDPIPEMODULE);
-    if (*meshCacheRef != NULL)
-    {
-        (*meshCacheRef)->lengthOfMeshesArray = numMeshes;
-        memset((*meshCacheRef)->meshes, 0, numMeshes * sizeof(RwResEntry *));
-    }
-
-    return meshCacheRef;
 }

@@ -28,8 +28,8 @@ extern "C" {
 #endif
 
 void *_rwResourcesOpen(void *instance, RwInt32 offset, RwInt32 size);
+void _rwResourcesPurge(void);
 void *_rwResourcesClose(void *instance, RwInt32 offset, RwInt32 size);
-RwBool RwResourcesFreeResEntry(RwResEntry *entry);
 RwResEntry *RwResourcesAllocateResEntry(void *owner, RwResEntry **ownerRef, RwInt32 size,
                                        RwResEntryDestroyNotify destroyNotify);
 

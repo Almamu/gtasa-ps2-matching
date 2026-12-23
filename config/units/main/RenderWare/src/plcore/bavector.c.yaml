@@ -1,6 +1,6 @@
 src: src/RenderWare/src/plcore/bavector.c
 compiler: ee-gcc2.95.3-136
-flags: -O3 -ffast-math -fno-common
+flags: -O3 -ffast-math -fstrict-aliasing -fno-common
 matched:
 - RwV2dLength
 - RwV2dNormalize
@@ -11,5 +11,7 @@ matched:
 - RwV3dTransformVector
 - RwV3dTransformVectors
 - _rwV3dNormalize
+- _rwVectorClose
+- _rwVectorOpen
 - _rwVectorSetMultFn
 - vectorModule

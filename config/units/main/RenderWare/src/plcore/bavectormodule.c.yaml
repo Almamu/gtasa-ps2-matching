@@ -1,6 +1,0 @@
-src: src/RenderWare/src/plcore/bavectormodule.c
-compiler: ee-gcc2.95.3-136
-flags: -O3 -ffast-math -fstrict-aliasing
-matched:
-- _rwVectorClose
-- _rwVectorOpen

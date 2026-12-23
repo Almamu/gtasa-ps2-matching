@@ -23,7 +23,20 @@ extern RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 t
 extern RwChar *_rwStringStreamFindAndRead(RwChar *string, RwStream *stream);
 extern RwUInt32 _rwStringStreamGetSize(const RwChar *string);
 extern const RwChar *_rwStringStreamWrite(const RwChar *string, RwStream *stream);
-extern RwUInt32 RwChunkGroupStreamGetSize(const RwChunkGroup *grp);
+/* the chunk group functions, in the original's order: ee-gcc writes the small ones at the end of the file in the
+   order of these first declarations */
+void *_rwChunkGroupOpen(void *instance, RwInt32 offset, RwInt32 size);
+void *_rwChunkGroupClose(void *instance, RwInt32 offset, RwInt32 size);
+void RwChunkGroupSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc);
+RwChunkGroup *RwChunkGroupCreate(void);
+RwBool RwChunkGroupDestroy(RwChunkGroup *grp);
+RwChunkGroup *RwChunkGroupBeginStreamRead(RwStream *stream);
+RwChunkGroup *RwChunkGroupEndStreamRead(RwChunkGroup *grp, RwStream *stream);
+const RwChunkGroup *RwChunkGroupBeginStreamWrite(const RwChunkGroup *grp, RwStream *stream);
+const RwChunkGroup *RwChunkGroupEndStreamWrite(const RwChunkGroup *grp, RwStream *stream);
+RwUInt32 RwChunkGroupStreamGetSize(const RwChunkGroup *grp);
+RwChunkGroup *RwChunkGroupSetName(RwChunkGroup *grp, const RwChar *name);
+
 
 #define RwStreamWriteChunkHeader(stream, type, size) \
     _rwStreamWriteVersionedChunkHeader(stream, type, size, rwLIBRARYCURRENTVERSION, rwLIBRARYBUILD)

@@ -195,3 +195,24 @@ RwReal _rwV3dNormalize(RwV3d *out, const RwV3d *in)
 
     return recip;
 }
+
+/* The module's open and close: between _rwV3dNormalize and _rwVectorSetMultFn in the
+   original (0x339250), and compiled with the rest of the file's flags (-fstrict-aliasing included) */
+void *_rwVectorOpen(void *instance, RwInt32 offset, RwInt32 size)
+{
+    rwVectorGlobals *globals = RWPLUGINOFFSET(rwVectorGlobals, RwEngineInstance, offset);
+
+    globals->multPoint = VectorMultPoint;
+    globals->multPoints = VectorMultPoints;
+    globals->multVector = VectorMultVector;
+    globals->multVectors = VectorMultVectors;
+    vectorModule.numInstances++;
+    vectorModule.globalsOffset = offset;
+    return instance;
+}
+
+void *_rwVectorClose(void *instance, RwInt32 offset, RwInt32 size)
+{
+    vectorModule.numInstances--;
+    return instance;
+}

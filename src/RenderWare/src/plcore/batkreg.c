@@ -1,6 +1,15 @@
 #include "batkreg.h"
 #include "bamemory.h"
 
+/* the registry functions, in the original's order: ee-gcc writes the small ones at the end of the file in the order
+   of these first declarations */
+void RwPluginRegistrySetFreeListCreateParams(RwInt32 entriesPerBlock, RwInt32 numBlocks);
+RwBool _rwPluginRegistrySetStaticPluginsSize(RwPluginRegistry *registry, RwInt32 size);
+RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID);
+const RwPluginRegistry *_rwPluginRegistryInitObject(const RwPluginRegistry *registry, void *object);
+const RwPluginRegistry *_rwPluginRegistryDeInitObject(const RwPluginRegistry *registry, void *object);
+const RwPluginRegistry *_rwPluginRegistryCopyObject(const RwPluginRegistry *registry, void *destination, const void *source);
+
 RwInt32 _rwPluginRegistryGetPluginOffset(const RwPluginRegistry *registry, RwUInt32 pluginID)
 {
     const RwPluginRegEntry *entry = registry->firstRegEntry;
@@ -56,9 +65,10 @@ const RwPluginRegistry *_rwPluginRegistryCopyObject(const RwPluginRegistry *regi
     return registry;
 }
 
+RwPluginRegistry **toolkitNonFLRegList = NULL;
+RwUInt32 numRegToolkits = 0;
 RwInt32 _rwPluginRegFreeListBlockSize = 64;
 RwInt32 _rwPluginRegListPreallocBlocks = 1;
-RwUInt32 numRegToolkits = 0;
 /* (0x825038) */
 RwFreeList toolkitRegEntriesSpace;
 RwFreeList *toolkitRegEntries;
@@ -83,7 +93,6 @@ RwBool _rwPluginRegistryOpen(void)
 typedef void (*RegistryEntryCallBack)(void *entry, void *data);
 extern RwFreeList *RwFreeListForAllUsed(RwFreeList *freeList, RegistryEntryCallBack callback, void *data);
 extern void *_rwFreeListAllocReal(RwFreeList *freeList, RwUInt32 hint);
-RwPluginRegistry **toolkitNonFLRegList = NULL;
 
 static void rwDestroyEntry(void *object, void *freeList)
 {

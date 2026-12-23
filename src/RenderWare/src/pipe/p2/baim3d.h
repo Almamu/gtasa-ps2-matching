@@ -64,12 +64,12 @@ extern rwImmediGlobals *_rwIm3DGlobals;
 extern "C" {
 #endif
 
+void *_rwIm3DOpen(void *instance, RwInt32 offset, RwInt32 size);
+void *_rwIm3DClose(void *instance, RwInt32 offset, RwInt32 size);
 PS2Im3DPool *_rwIm3DGetPool(void);
 RxPipeline *RwIm3DGetTransformPipeline(void);
-RxPipeline *RwIm3DSetTransformPipeline(RxPipeline *pipeline);
 RxPipeline *RwIm3DGetRenderPipeline(RwPrimitiveType primType);
-void *_rwIm3DClose(void *instance, RwInt32 offset, RwInt32 size);
-void *_rwIm3DOpen(void *instance, RwInt32 offset, RwInt32 size);
+RxPipeline *RwIm3DSetTransformPipeline(RxPipeline *pipeline);
 
 #ifdef __cplusplus
 }

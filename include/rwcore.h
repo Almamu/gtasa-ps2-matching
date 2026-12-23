@@ -203,8 +203,6 @@ typedef RwBool (*RwTextureCallBackMipmapName)(RwChar *name, RwChar *maskName, Rw
 extern "C" {
 #endif
 extern RwImage *RwImageSetPixels(RwImage *image, RwUInt8 *pixels);
-extern RwImage *RwImageFindRasterFormat(RwImage *ipImage, RwInt32 nRasterType, RwInt32 *npWidth, RwInt32 *npHeight,
-                                        RwInt32 *npDepth, RwInt32 *npFormat);
 #ifdef __cplusplus
 }
 #endif
@@ -670,8 +668,15 @@ extern RwBool _rxPipelineClose(void);
 extern RxPipeline *RxPipelineCreate(void);
 extern void RxPipelineDestroy(RxPipeline *pipeline);
 extern rwFrameList *_rwFrameListStreamRead(RwStream *stream, rwFrameList *frameList);
+extern void RwFrameListSetAutoUpdate(RwBool flag);
+extern RwInt32 RwFrameRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
+                                           RwPluginDataChunkWriteCallBack writeCB,
+                                           RwPluginDataChunkGetSizeCallBack getSizeCB);
+extern RwInt32 RwFrameSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack alwaysCB);
+extern rwFrameList *_rwFrameListInitialize(rwFrameList *frameList, RwFrame *frame);
 extern RwBool _rwFrameListFindFrame(const rwFrameList *frameList, const RwFrame *frame, RwInt32 *index);
 extern rwFrameList *_rwFrameListDeinitialize(rwFrameList *frameList);
+extern RwUInt32 _rwFrameListStreamGetSize(const rwFrameList *frameList);
 extern void RwRasterSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc);
 /* rasters, images, textures */
 extern RwRaster *RwRasterCreate(RwInt32 width, RwInt32 height, RwInt32 depth, RwInt32 flags);
@@ -696,7 +701,6 @@ extern RwInt32 RwRasterRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginO
                                       RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
 extern RwInt32 RwRasterGetPluginOffset(RwUInt32 pluginID);
 extern RwBool RwRasterValidatePlugins(const RwRaster *raster);
-extern RwRaster *RwRasterSetFromImage(RwRaster *raster, RwImage *image);
 extern RwImage *RwImageMakeMask(RwImage *image);
 extern RwImage *RwImageApplyMask(RwImage *image, const RwImage *mask);
 extern RwImage *RwImageRead(const RwChar *imageName);
@@ -726,6 +730,11 @@ extern const RwChar *RwImageFindFileType(const RwChar *imageName);
 extern RwInt32 RwImageStreamGetSize(const RwImage *image);
 extern const RwImage *RwImageStreamWrite(const RwImage *image, RwStream *stream);
 extern RwImage *RwImageSetFromRaster(RwImage *image, RwRaster *raster);
+extern RwRaster *RwRasterSetFromImage(RwRaster *raster, RwImage *image);
+extern RwRGBA *RwRGBAGetRasterPixel(RwRGBA *rgbOut, RwRaster *raster, RwInt32 x, RwInt32 y);
+extern RwRaster *RwRasterReadMaskedRaster(const RwChar *filename, const RwChar *maskname);
+extern RwImage *RwImageFindRasterFormat(RwImage *ipImage, RwInt32 nRasterType, RwInt32 *npWidth, RwInt32 *npHeight,
+                                        RwInt32 *npDepth, RwInt32 *npFormat);
 extern RwImage *RwImageResample(RwImage *destImage, const RwImage *sourceImage);
 extern RwImage *RwImageCreateResample(const RwImage *srcImage, RwInt32 width, RwInt32 height);
 extern RwTexture *RwTextureRead(const RwChar *name, const RwChar *maskName);
@@ -806,9 +815,6 @@ extern RwInt32 RwFrameGetPluginOffset(RwUInt32 pluginID);
 extern RwBool RwFrameValidatePlugins(const RwFrame *frame);
 extern RwFrame *_rwFrameCloneAndLinkClones(RwFrame *root);
 extern RwFrame *_rwFramePurgeClone(RwFrame *root);
-extern RwInt32 RwFrameRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
-                                           RwPluginDataChunkWriteCallBack writeCB,
-                                           RwPluginDataChunkGetSizeCallBack getSizeCB);
 
 /* cameras */
 extern RwCamera *RwCameraCreate(void);
@@ -900,6 +906,9 @@ extern RwVideoMode *RwEngineGetVideoModeInfo(RwVideoMode *modeinfo, RwInt32 mode
 extern RwMetrics *RwEngineGetMetrics(void);
 extern RwBool RwResourcesSetArenaSize(RwUInt32 size);
 extern RwBool RwResourcesEmptyArena(void);
+extern RwInt32 RwResourcesGetArenaSize(void);
+extern RwInt32 RwResourcesGetArenaUsage(void);
+extern RwBool RwResourcesFreeResEntry(RwResEntry *entry);
 #ifdef __cplusplus
 }
 #endif

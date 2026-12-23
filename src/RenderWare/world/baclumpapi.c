@@ -141,8 +141,6 @@ enum
     E_RW_NOMEM = 0x80000013
 };
 
-extern RwBool _rwFrameListInitialize(rwFrameList *frameList, RwFrame *frame);
-extern RwUInt32 _rwFrameListStreamGetSize(const rwFrameList *frameList);
 extern rwFrameList *_rwFrameListStreamWrite(const rwFrameList *frameList, RwStream *stream);
 extern const RpGeometry *RpGeometryStreamWrite(const RpGeometry *geometry, RwStream *stream);
 extern RwInt32 _rwerror(RwInt32 code, ...);

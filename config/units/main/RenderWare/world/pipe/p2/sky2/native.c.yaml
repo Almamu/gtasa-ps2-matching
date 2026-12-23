@@ -2,23 +2,21 @@ src: src/RenderWare/world/pipe/p2/sky2/native.c
 compiler: ee-gcc2.95.3-136
 flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs
 matched:
-- _rwMeshCacheReset
-- _rwMeshCacheDestroy
-- _rpGeometryNativeWrite
-- _rpGeometryNativeRead
-- _rpWorldSectorNativeWrite
-- _rpWorldSectorNativeRead
-- _rpGeometryNativeSize
 - _rpGeometryFreeInstanceData
-- _rpWorldSectorNativeSize
+- _rpGeometryNativeRead
+- _rpGeometryNativeSize
+- _rpGeometryNativeWrite
 - _rpWorldSectorFreeInstanceData
+- _rpWorldSectorNativeRead
+- _rpWorldSectorNativeSize
+- _rpWorldSectorNativeWrite
 constants:
-  geometryNativePlatformID: 0x00667BC8
-  worldSectorNativePlatformID: 0x00667BCC
+  _rpGeometryNativeRead+0x21c: 0x0064F8C0
   _rpGeometryNativeWrite+0x25c: 0x0064F880
   _rpGeometryNativeWrite+0x304: 0x0064F8A0
-  _rpGeometryNativeRead+0x21c: 0x0064F8C0
+  _rpWorldSectorNativeRead+0x224: 0x0064F920
   _rpWorldSectorNativeWrite+0x264: 0x0064F8E0
   _rpWorldSectorNativeWrite+0x30c: 0x0064F900
-  _rpWorldSectorNativeRead+0x224: 0x0064F920
+  geometryNativePlatformID: 0x00667BC8
   rcsid: 0x0064F830
+  worldSectorNativePlatformID: 0x00667BCC

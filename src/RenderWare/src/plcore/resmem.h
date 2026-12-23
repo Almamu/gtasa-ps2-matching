@@ -8,11 +8,11 @@ RwBool _rwResHeapInit(void *resHeap, RwUInt32 size);
 
 RwBool _rwResHeapClose(void *resHeap);
 
-void _rwResHeapFree(void *memory);
+void *_rwResHeapCalloc(void *resHeap, RwUInt32 num, RwUInt32 size);
 
 void *_rwResHeapAlloc(void *resHeap, RwUInt32 size);
 
-void *_rwResHeapCalloc(void *resHeap, RwUInt32 num, RwUInt32 size);
+void _rwResHeapFree(void *memory);
 
 void *_rwResHeapRealloc(void *memory, RwUInt32 size);
 

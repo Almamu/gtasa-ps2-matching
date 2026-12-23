@@ -24,6 +24,7 @@ enum
     rwFRAMEPRIVATESTATIC = 16
 };
 
+RwBool _rwFrameSyncDirty(void);
 void _rwFrameSyncHierarchyLTM(RwFrame *frame);
 
 /* RenderWare's (macros) */

@@ -400,10 +400,14 @@ extern RwInt32 RpGeometryRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChu
 extern RwInt32 RpGeometrySetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack alwaysCB);
 extern RwInt32 RpGeometryGetPluginOffset(RwUInt32 pluginID);
 extern RwBool RpGeometryValidatePlugins(const RpGeometry *geometry);
-extern RwInt32 _rpMaterialListFindMaterialIndex(const RpMaterialList *matList, const RpMaterial *material);
 extern RwInt32 _rpMaterialListAppendMaterial(RpMaterialList *matList, RpMaterial *material);
 extern RpMaterialList *_rpMaterialListInitialize(RpMaterialList *matList);
 extern RpMaterialList *_rpMaterialListDeinitialize(RpMaterialList *matList);
+extern RpMaterial **_rpMaterialListAlloc(RwUInt32 count);
+extern RpMaterial *_rpMaterialListGetMaterial(const RpMaterialList *matList, RwInt32 matIndex);
+extern RpMaterialList *_rpMaterialListSetSize(RpMaterialList *matList, RwInt32 size);
+extern RwInt32 _rpMaterialListFindMaterialIndex(const RpMaterialList *matList, const RpMaterial *material);
+extern RwUInt32 _rpMaterialListStreamGetSize(const RpMaterialList *matList);
 extern const RwSphere *RpAtomicGetWorldBoundingSphere(RpAtomic *atomic);
 extern RpAtomic *RpAtomicCreate(void);
 extern RwBool RpClumpDestroy(RpClump *clump);

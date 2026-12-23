@@ -143,28 +143,6 @@ static inline RwBool ReadChunkHeader(RwStream *stream, RwUInt32 *type, RwUInt32 
     return TRUE;
 }
 
-/* _rwStreamReadChunkHeader (rwplcore.h) */
-RwBool _rwStreamReadChunkHeader(RwStream *stream, RwUInt32 *type, RwUInt32 *length, RwUInt32 *version,
-                                RwUInt32 *buildNum)
-{
-    return ReadChunkHeader(stream, type, length, version, buildNum);
-}
-
-/* _rwStreamWriteVersionedChunkHeader (RenderWare's name; RwStreamWriteChunkHeader calls it) */
-RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 type, RwUInt32 size, RwUInt32 version, RwUInt32 buildNum)
-{
-    _rwMark mark;
-    RwStream *streamRet;
-
-    mark.type = type;
-    mark.length = size;
-    mark.libraryID = RWLIBRARYIDPACK(version, buildNum);
-
-    streamRet = RwStreamWrite(stream, &mark, sizeof(mark));
-
-    return streamRet;
-}
-
 RwBool RwStreamFindChunk(RwStream *stream, RwUInt32 type, RwUInt32 *lengthOut, RwUInt32 *versionOut)
 {
     RwUInt32 readType;
@@ -206,6 +184,39 @@ RwBool RwStreamFindChunk(RwStream *stream, RwUInt32 type, RwUInt32 *lengthOut, R
     }
 
     return FALSE;
+}
+
+RwStream *RwStreamReadChunkHeaderInfo(RwStream *stream, RwChunkHeaderInfo *chunkHeaderInfo)
+{
+    RwUInt32 readType, readLength, readVersion, readBuildNum;
+
+    if (!ReadChunkHeader(stream, &readType, &readLength, &readVersion, &readBuildNum))
+    {
+        return NULL;
+    }
+
+    chunkHeaderInfo->type = readType;
+    chunkHeaderInfo->length = readLength;
+    chunkHeaderInfo->version = readVersion;
+    chunkHeaderInfo->buildNum = readBuildNum;
+    chunkHeaderInfo->isComplex = ChunkIsComplex(chunkHeaderInfo);
+
+    return stream;
+}
+
+/* _rwStreamWriteVersionedChunkHeader (RenderWare's name; RwStreamWriteChunkHeader calls it) */
+RwStream *_rwStreamWriteVersionedChunkHeader(RwStream *stream, RwUInt32 type, RwUInt32 size, RwUInt32 version, RwUInt32 buildNum)
+{
+    _rwMark mark;
+    RwStream *streamRet;
+
+    mark.type = type;
+    mark.length = size;
+    mark.libraryID = RWLIBRARYIDPACK(version, buildNum);
+
+    streamRet = RwStreamWrite(stream, &mark, sizeof(mark));
+
+    return streamRet;
 }
 
 RwStream *RwStreamWriteReal(RwStream *stream, const RwReal *reals, RwUInt32 numBytes)
@@ -278,20 +289,9 @@ RwStream *RwStreamReadInt16(RwStream *stream, RwInt16 *ints, RwUInt32 numBytes)
     return stream;
 }
 
-RwStream *RwStreamReadChunkHeaderInfo(RwStream *stream, RwChunkHeaderInfo *chunkHeaderInfo)
+/* _rwStreamReadChunkHeader (rwplcore.h) */
+RwBool _rwStreamReadChunkHeader(RwStream *stream, RwUInt32 *type, RwUInt32 *length, RwUInt32 *version,
+                                RwUInt32 *buildNum)
 {
-    RwUInt32 readType, readLength, readVersion, readBuildNum;
-
-    if (!ReadChunkHeader(stream, &readType, &readLength, &readVersion, &readBuildNum))
-    {
-        return NULL;
-    }
-
-    chunkHeaderInfo->type = readType;
-    chunkHeaderInfo->length = readLength;
-    chunkHeaderInfo->version = readVersion;
-    chunkHeaderInfo->buildNum = readBuildNum;
-    chunkHeaderInfo->isComplex = ChunkIsComplex(chunkHeaderInfo);
-
-    return stream;
+    return ReadChunkHeader(stream, type, length, version, buildNum);
 }

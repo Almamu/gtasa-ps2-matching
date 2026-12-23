@@ -21,6 +21,8 @@ matched:
 - _rpMeshPS2AllMatColourUpload
 - _rpMeshPS2AllSurfacePropertiesUpload
 - _rpMeshPS2AllTex1FilterSetup
+- _rwMeshCacheDestroy
+- _rwMeshCacheReset
 - _rxPS2AllMatSetupVULayout
 constants:
   RpMeshPS2AllMatColUpload+0x48: 0x006632FC

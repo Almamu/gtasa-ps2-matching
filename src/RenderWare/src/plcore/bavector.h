@@ -16,12 +16,12 @@ typedef struct rwVectorGlobals
     rwVectorsMultFn multVectors;
 } rwVectorGlobals;
 
-/* Vector module functions. */
-RwBool _rwVectorSetMultFn(rwVectorMultFn multPoint, rwVectorsMultFn multPoints, rwVectorMultFn multVector,
-                          rwVectorsMultFn multVectors);
+void *_rwVectorOpen(void *instance, RwInt32 offset, RwInt32 size);
 
 void *_rwVectorClose(void *instance, RwInt32 offset, RwInt32 size);
 
-void *_rwVectorOpen(void *instance, RwInt32 offset, RwInt32 size);
+/* Vector module functions. */
+RwBool _rwVectorSetMultFn(rwVectorMultFn multPoint, rwVectorsMultFn multPoints, rwVectorMultFn multVector,
+                          rwVectorsMultFn multVectors);
 
 #endif /* RW_BAVECTOR_H */
