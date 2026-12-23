@@ -51,6 +51,38 @@ struct binMesh
     RwInt32 matIndex;
 };
 
+typedef struct RpBuildMeshTriangle
+{
+    RwUInt16 vertIndex[3];
+    RpMaterial *material;
+    RwUInt16 matIndex;
+    RwUInt16 textureIndex;
+    RwUInt16 rasterIndex;
+    RwUInt16 pipelineIndex;
+} RpBuildMeshTriangle;
+
+typedef struct RpBuildMesh
+{
+    RwUInt32 triangleBufferSize;
+    RwUInt32 numTriangles;
+    RpBuildMeshTriangle *meshTriangles;
+} RpBuildMesh;
+
+/* the mesh module's functions, in the original's order: ee-gcc writes the small ones at the end of the file in the
+   order of these first declarations */
+void *_rpMeshClose(void *instance, RwInt32 offset, RwInt32 size);
+RwInt16 _rpMeshGetNextSerialNumber(void);
+RpBuildMesh *_rpBuildMeshCreate(RwUInt32 bufferSize);
+RwBool _rpBuildMeshDestroy(RpBuildMesh *mesh);
+RwBool _rpMeshDestroy(RpMeshHeader *mesh);
+RpBuildMesh *_rpBuildMeshAddTriangle(RpBuildMesh *mesh, RpMaterial *material, RwInt32 vert1, RwInt32 vert2,
+                                     RwInt32 vert3, RwUInt16 matIndex, RwUInt16 textureIndex, RwUInt16 rasterIndex,
+                                     RwUInt16 pipelineIndex);
+RpMeshHeader *_rpMeshHeaderForAllMeshes(RpMeshHeader *meshHeader, RpMeshCallBack fpCallBack, void *pData);
+RwInt32 _rpMeshSize(const RpMeshHeader *meshHeader, const void *object);
+void _rpMeshHeaderDestroy(RpMeshHeader *meshHeader);
+RpMeshHeader *_rpMeshHeaderCreate(RwUInt32 size);
+
 void _rpMeshHeaderDestroy(RpMeshHeader *meshHeader)
 {
     RwFree(meshHeader);
@@ -81,23 +113,6 @@ RwInt16 _rpMeshGetNextSerialNumber(void)
 
     return serialNum;
 }
-
-typedef struct RpBuildMeshTriangle
-{
-    RwUInt16 vertIndex[3];
-    RpMaterial *material;
-    RwUInt16 matIndex;
-    RwUInt16 textureIndex;
-    RwUInt16 rasterIndex;
-    RwUInt16 pipelineIndex;
-} RpBuildMeshTriangle;
-
-typedef struct RpBuildMesh
-{
-    RwUInt32 triangleBufferSize;
-    RwUInt32 numTriangles;
-    RpBuildMeshTriangle *meshTriangles;
-} RpBuildMesh;
 
 /* The build-mesh free list is managed by the mesh module. */
 RwFreeList *buildMeshFreeList = NULL;

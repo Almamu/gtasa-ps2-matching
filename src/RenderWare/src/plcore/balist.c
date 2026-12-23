@@ -29,6 +29,25 @@ extern RwError *RwErrorSet(RwError *error);
         RwErrorSet(&error); \
     } while (0)
 
+/* the list functions, in the original's order (alphabetical, as a header would list them): ee-gcc writes the small
+   ones at the end of the file in
+   order of these first declarations */
+RwSList *_rwSListCreate(RwInt32 size, RwUInt32 hint);
+RwBool _rwSListDestroy(RwSList *sList);
+RwBool _rwSListDestroyArray(RwUInt8 *array);
+void _rwSListDestroyEndEntries(RwSList *sList, RwInt32 amount);
+RwBool _rwSListDestroyEntry(RwSList *sList, RwInt32 entry);
+void _rwSListEmpty(RwSList *sList);
+void *_rwSListGetArray(RwSList *sList);
+void *_rwSListGetEntry(RwSList *sList, RwInt32 entry);
+void *_rwSListGetNewEntry(RwSList *sList, RwUInt32 hint);
+void *_rwSListGetNewEntries(RwSList *sList, RwInt32 count, RwUInt32 hint);
+RwInt32 _rwSListGetNumEntries(const RwSList *sList);
+RwBool _rwSListReleaseArray(RwSList *sList);
+void *_rwSListToArray(RwSList *sList);
+void *_rwSListGetBegin(RwSList *sList);
+void *_rwSListGetEnd(RwSList *sList);
+
 /* a new list's room, in entries, and its growth when full: by its size over this */
 #define rwSLISTINITIALSIZE 20  /* real name unknown */
 #define rwSLISTGROWTHDIVISOR 4  /* real name unknown */

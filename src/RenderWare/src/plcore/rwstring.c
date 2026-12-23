@@ -43,6 +43,20 @@ typedef union RwPtrChar
     const RwChar *constptrChar;
 } RwPtrChar;
 
+/* the string module's functions, in the original's order: ee-gcc writes the small ones at the end of the file in the
+   order of these first declarations */
+void _rwStringClose(void);
+RwBool _rwStringDestroy(RwChar *string);
+RwUInt32 _rwStringStreamGetSize(const RwChar *string);
+const RwChar *_rwStringStreamWrite(const RwChar *string, RwStream *stream);
+static int StrICmp(const RwChar *s1, const RwChar *s2);
+static RwChar *StrUpr(RwChar *s);
+static RwChar *StrLwr(RwChar *s);
+RwChar *StrChr(const RwChar *s, int c);
+RwChar *StrRChr(const RwChar *s, int c);
+RwBool _rwpathisabsolute(const RwChar *path);
+RwBool _rwStringOSStub(void);
+
 RwChar *StrChr(const RwChar *s, int c)
 {
     RwPtrChar result;

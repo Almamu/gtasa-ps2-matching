@@ -484,10 +484,25 @@ extern void _rpAtomicResyncInterpolatedSphere(RpAtomic *atomic);
                                                                    : 0),                                           \
      &((_atomic)->boundingSphere))
 #define RpAtomicGetBoundingSphere(_atomic) RpAtomicGetBoundingSphereMacro(_atomic)
+extern void RpLightSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc);
 extern RpLight *RpLightCreate(RwInt32 type);
 extern RwBool RpLightDestroy(RpLight *light);
 extern RpLight *RpLightSetRadius(RpLight *light, RwReal radius);
 extern RpLight *RpLightSetColor(RpLight *light, const RwRGBAReal *color);
+extern RpLight *RpLightSetConeAngle(RpLight *light, RwReal angle);
+extern RwUInt32 RpLightStreamGetSize(const RpLight *light);
+extern const RpLight *RpLightStreamWrite(const RpLight *light, RwStream *stream);
+/* (the chunk's type is balight.c's) */
+struct RpLightChunkInfo;
+extern struct RpLightChunkInfo *_rpLightChunkInfoRead(RwStream *stream, struct RpLightChunkInfo *lightChunkInfo,
+                                                     RwInt32 *bytesRead);
+extern RwInt32 RpLightRegisterPlugin(RwInt32 size, RwUInt32 pluginID, RwPluginObjectConstructor constructCB,
+                                     RwPluginObjectDestructor destructCB, RwPluginObjectCopy copyCB);
+extern RwInt32 RpLightRegisterPluginStream(RwUInt32 pluginID, RwPluginDataChunkReadCallBack readCB,
+                                           RwPluginDataChunkWriteCallBack writeCB, RwPluginDataChunkGetSizeCallBack getSizeCB);
+extern RwInt32 RpLightSetStreamAlwaysCallBack(RwUInt32 pluginID, RwPluginDataChunkAlwaysCallBack alwaysCB);
+extern RwInt32 RpLightGetPluginOffset(RwUInt32 pluginID);
+extern RwBool RpLightValidatePlugins(const RpLight *light);
 /* a macro, as RwCameraSetFrame: the game calls _rwObjectHasFrameSetFrame (0x346B88; INIT.PM's LightsCreate) */
 #define RpLightSetFrame(l, f) (_rwObjectHasFrameSetFrame((l), (f)), (l))
 extern void RpTieSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPrealloc);

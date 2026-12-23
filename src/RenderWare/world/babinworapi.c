@@ -13,16 +13,16 @@ RwUInt32 lastSeenSectExtraData;
 
 static RwModuleInfo binWorldModule;
 
-void *_rpBinaryWorldClose(void *instance, RwInt32 offset, RwInt32 size)
+void *_rpBinaryWorldOpen(void *instance, RwInt32 offset, RwInt32 size)
 {
-    binWorldModule.numInstances--;
+    binWorldModule.numInstances++;
 
     return instance;
 }
 
-void *_rpBinaryWorldOpen(void *instance, RwInt32 offset, RwInt32 size)
+void *_rpBinaryWorldClose(void *instance, RwInt32 offset, RwInt32 size)
 {
-    binWorldModule.numInstances++;
+    binWorldModule.numInstances--;
 
     return instance;
 }
@@ -232,57 +232,6 @@ _rpPlaneSector *_rpPlaneSectorChunkInfoRead(RwStream *stream, _rpPlaneSector *pl
     return planeSectorChunkInfo;
 }
 
-_rpWorld *_rpWorldChunkInfoRead(RwStream *stream, _rpWorld *worldChunkInfo, RwInt32 *bytesRead)
-{
-    RwUInt32 size;
-    RwUInt32 version;
-
-    if (!RwStreamFindChunk(stream, rwID_STRUCT, &size, &version))
-    {
-        return NULL;
-    }
-
-    if ((version < rwLIBRARYBASEVERSION) || (version > rwLIBRARYCURRENTVERSION))
-    {
-        SetWorldError(E_RW_BADVERSION);
-        return NULL;
-    }
-
-    memset(worldChunkInfo, 0, sizeof(_rpWorld));
-
-    if (version < rwLIBRARYVERSION34001)
-    {
-        rpWorldChunkInfo34000 old;
-
-        memset(&old, 0, sizeof(old));
-
-        if (RwStreamRead(stream, &old, size) != size)
-        {
-            return NULL;
-        }
-
-        worldChunkInfo->rootIsWorldSector = old.rootIsWorldSector;
-        worldChunkInfo->invWorldOrigin = old.invWorldOrigin;
-        worldChunkInfo->numTriangles = old.numTriangles;
-        worldChunkInfo->numVertices = old.numVertices;
-        worldChunkInfo->numPlaneSectors = old.numPlaneSectors;
-        worldChunkInfo->numWorldSectors = old.numWorldSectors;
-        worldChunkInfo->colSectorSize = old.colSectorSize;
-        worldChunkInfo->format = old.format;
-    }
-    else
-    {
-        if (RwStreamRead(stream, worldChunkInfo, size) != size)
-        {
-            return NULL;
-        }
-    }
-
-    *bytesRead = size + rwCHUNKHEADERSIZE;
-
-    return worldChunkInfo;
-}
-
 /* The BSP tree: a sector is a world sector (type < 0) or a plane sector splitting space in two (baworldapi.c has the
    same) */
 #define rpWORLDMAXBSPDEPTH 64
@@ -366,161 +315,12 @@ static RwUInt32 WorldSectorStreamGetSize(const RpWorldSector *worldSector, const
     return size;
 }
 
-static RwUInt32 PlaneSectorStreamGetSize(const RpPlaneSector *planeSector, const RpWorld *world, RwUInt32 flags)
-{
-    RwUInt32 size;
-
-    size = sizeof(_rpPlaneSector) + rwCHUNKHEADERSIZE;
-
-    if (planeSector->leftSubTree->type < 0)
-    {
-        size += rwCHUNKHEADERSIZE + WorldSectorStreamGetSize((RpWorldSector *)planeSector->leftSubTree, world, flags);
-    }
-    else
-    {
-        size += rwCHUNKHEADERSIZE + PlaneSectorStreamGetSize((RpPlaneSector *)planeSector->leftSubTree, world, flags);
-    }
-
-    if (planeSector->rightSubTree->type < 0)
-    {
-        size += rwCHUNKHEADERSIZE + WorldSectorStreamGetSize((RpWorldSector *)planeSector->rightSubTree, world, flags);
-    }
-    else
-    {
-        size += rwCHUNKHEADERSIZE + PlaneSectorStreamGetSize((RpPlaneSector *)planeSector->rightSubTree, world, flags);
-    }
-
-    return size;
-}
-
-RwUInt32 RpWorldStreamGetSize(const RpWorld *world)
-{
-    RwUInt32 size;
-    RwUInt32 flags = RpWorldGetFlags(world);
-
-    size = sizeof(_rpWorld) + rwCHUNKHEADERSIZE;
-    size += _rpMaterialListStreamGetSize(&world->matList) + rwCHUNKHEADERSIZE;
-
-    if (world->rootSector->type < 0)
-    {
-        size += rwCHUNKHEADERSIZE + WorldSectorStreamGetSize((RpWorldSector *)world->rootSector, world, flags);
-    }
-    else
-    {
-        size += rwCHUNKHEADERSIZE + PlaneSectorStreamGetSize((RpPlaneSector *)world->rootSector, world, flags);
-    }
-
-    size += rwCHUNKHEADERSIZE + _rwPluginRegistryGetSize(&worldTKList, world);
-
-    return size;
-}
-
 extern RwStream *RwStreamWriteInt16(RwStream *stream, const RwInt16 *ints, RwUInt32 numBytes);
 
 static const RpWorldSector *WorldSectorStreamWrite(const RpWorldSector *worldSector, RwStream *stream, const RpWorld *world,
                                                    RwUInt32 flags);
 static const RpPlaneSector *PlaneSectorStreamWrite(const RpPlaneSector *planeSector, RwStream *stream, const RpWorld *world,
                                                    RwUInt32 flags);
-
-static void WorldFindSize(const RpWorld *world, RwInt32 *numTriangles, RwInt32 *numVertices, RwInt32 *numPlaneSectors,
-                          RwInt32 *numWorldSectors)
-{
-    RwInt32 nStack = 0;
-    RpSector *spaStack[rpWORLDMAXBSPDEPTH];
-    RpSector *spSect = world->rootSector;
-
-    *numTriangles = 0;
-    *numVertices = 0;
-    *numPlaneSectors = 0;
-    *numWorldSectors = 0;
-
-    do
-    {
-        if (spSect->type < 0)
-        {
-            RpWorldSector *worldSector = (RpWorldSector *)spSect;
-
-            (*numWorldSectors)++;
-            (*numTriangles) += worldSector->numTriangles;
-            (*numVertices) += worldSector->numVertices;
-
-            spSect = spaStack[nStack--];
-        }
-        else
-        {
-            RpPlaneSector *pspPlane = (RpPlaneSector *)spSect;
-
-            (*numPlaneSectors)++;
-
-            spSect = pspPlane->leftSubTree;
-            spaStack[++nStack] = pspPlane->rightSubTree;
-        }
-    } while (nStack >= 0);
-}
-
-const RpWorld *RpWorldStreamWrite(const RpWorld *world, RwStream *stream)
-{
-    _rpWorld w;
-    RwInt32 numTriangles, numVertices;
-    RwInt32 numPlaneSectors, numWorldSectors;
-    RwUInt32 flags;
-
-    flags = RpWorldGetFlags(world);
-
-    if (!RwStreamWriteChunkHeader(stream, rwID_WORLD, RpWorldStreamGetSize(world)))
-    {
-        return NULL;
-    }
-
-    if (!RwStreamWriteChunkHeader(stream, rwID_STRUCT, sizeof(w)))
-    {
-        return NULL;
-    }
-
-    WorldFindSize(world, &numTriangles, &numVertices, &numPlaneSectors, &numWorldSectors);
-
-    w.format = flags | rpWORLDTEXCOORDSETS(world->numTexCoordSets) | rpWORLDSECTORSOVERLAP;
-    w.rootIsWorldSector = (world->rootSector->type < 0);
-    RwV3dScale(&w.invWorldOrigin, &world->worldOrigin, -1.0f);
-    w.numVertices = numVertices;
-    w.numTriangles = numTriangles;
-    w.numPlaneSectors = numPlaneSectors;
-    w.numWorldSectors = numWorldSectors;
-    w.colSectorSize = 0;
-    w.boundingBox = world->boundingBox;
-
-    if (!RwStreamWrite(stream, &w, sizeof(w)))
-    {
-        return NULL;
-    }
-
-    if (!_rpMaterialListStreamWrite(&world->matList, stream))
-    {
-        return NULL;
-    }
-
-    if (world->rootSector->type < 0)
-    {
-        if (!WorldSectorStreamWrite((const RpWorldSector *)world->rootSector, stream, world, flags))
-        {
-            return NULL;
-        }
-    }
-    else
-    {
-        if (!PlaneSectorStreamWrite((const RpPlaneSector *)world->rootSector, stream, world, flags))
-        {
-            return NULL;
-        }
-    }
-
-    if (!_rwPluginRegistryWriteDataChunks(&worldTKList, stream, world))
-    {
-        return NULL;
-    }
-
-    return world;
-}
 
 static const RpWorldSector *WorldSectorStreamWrite(const RpWorldSector *worldSector, RwStream *stream,
                                                    const RpWorld *world, RwUInt32 flags)
@@ -614,68 +414,6 @@ static const RpWorldSector *WorldSectorStreamWrite(const RpWorldSector *worldSec
     return worldSector;
 }
 
-static const RpPlaneSector *PlaneSectorStreamWrite(const RpPlaneSector *planeSector, RwStream *stream, const RpWorld *world,
-                                                   RwUInt32 flags)
-{
-    _rpPlaneSector ps;
-    const RpSector *sector;
-
-    if (!RwStreamWriteChunkHeader(stream, rwID_PLANESECT, PlaneSectorStreamGetSize(planeSector, world, flags)))
-    {
-        return NULL;
-    }
-
-    if (!RwStreamWriteChunkHeader(stream, rwID_STRUCT, sizeof(ps)))
-    {
-        return NULL;
-    }
-
-    ps.type = planeSector->type;
-    ps.value = planeSector->value;
-    ps.leftIsWorldSector = (planeSector->leftSubTree->type < 0);
-    ps.rightIsWorldSector = (planeSector->rightSubTree->type < 0);
-    ps.leftValue = planeSector->leftValue;
-    ps.rightValue = planeSector->rightValue;
-
-    if (!RwStreamWrite(stream, &ps, sizeof(ps)))
-    {
-        return NULL;
-    }
-
-    sector = planeSector->leftSubTree;
-    if (sector->type < 0)
-    {
-        if (!WorldSectorStreamWrite((const RpWorldSector *)sector, stream, world, flags))
-        {
-            return NULL;
-        }
-    }
-    else
-    {
-        if (!PlaneSectorStreamWrite((const RpPlaneSector *)sector, stream, world, flags))
-        {
-            return NULL;
-        }
-    }
-
-    sector = planeSector->rightSubTree;
-    if (sector->type < 0)
-    {
-        if (!WorldSectorStreamWrite((const RpWorldSector *)sector, stream, world, flags))
-        {
-            return NULL;
-        }
-    }
-    else
-    {
-        if (!PlaneSectorStreamWrite((const RpPlaneSector *)sector, stream, world, flags))
-        {
-            return NULL;
-        }
-    }
-
-    return planeSector;
-}
 
 enum
 {
@@ -921,6 +659,96 @@ static RpWorldSector *WorldSectorStreamRead(RwStream *stream, RwUInt8 **memory, 
     return worldSector;
 }
 
+static RwUInt32 PlaneSectorStreamGetSize(const RpPlaneSector *planeSector, const RpWorld *world, RwUInt32 flags)
+{
+    RwUInt32 size;
+
+    size = sizeof(_rpPlaneSector) + rwCHUNKHEADERSIZE;
+
+    if (planeSector->leftSubTree->type < 0)
+    {
+        size += rwCHUNKHEADERSIZE + WorldSectorStreamGetSize((RpWorldSector *)planeSector->leftSubTree, world, flags);
+    }
+    else
+    {
+        size += rwCHUNKHEADERSIZE + PlaneSectorStreamGetSize((RpPlaneSector *)planeSector->leftSubTree, world, flags);
+    }
+
+    if (planeSector->rightSubTree->type < 0)
+    {
+        size += rwCHUNKHEADERSIZE + WorldSectorStreamGetSize((RpWorldSector *)planeSector->rightSubTree, world, flags);
+    }
+    else
+    {
+        size += rwCHUNKHEADERSIZE + PlaneSectorStreamGetSize((RpPlaneSector *)planeSector->rightSubTree, world, flags);
+    }
+
+    return size;
+}
+
+static const RpPlaneSector *PlaneSectorStreamWrite(const RpPlaneSector *planeSector, RwStream *stream, const RpWorld *world,
+                                                   RwUInt32 flags)
+{
+    _rpPlaneSector ps;
+    const RpSector *sector;
+
+    if (!RwStreamWriteChunkHeader(stream, rwID_PLANESECT, PlaneSectorStreamGetSize(planeSector, world, flags)))
+    {
+        return NULL;
+    }
+
+    if (!RwStreamWriteChunkHeader(stream, rwID_STRUCT, sizeof(ps)))
+    {
+        return NULL;
+    }
+
+    ps.type = planeSector->type;
+    ps.value = planeSector->value;
+    ps.leftIsWorldSector = (planeSector->leftSubTree->type < 0);
+    ps.rightIsWorldSector = (planeSector->rightSubTree->type < 0);
+    ps.leftValue = planeSector->leftValue;
+    ps.rightValue = planeSector->rightValue;
+
+    if (!RwStreamWrite(stream, &ps, sizeof(ps)))
+    {
+        return NULL;
+    }
+
+    sector = planeSector->leftSubTree;
+    if (sector->type < 0)
+    {
+        if (!WorldSectorStreamWrite((const RpWorldSector *)sector, stream, world, flags))
+        {
+            return NULL;
+        }
+    }
+    else
+    {
+        if (!PlaneSectorStreamWrite((const RpPlaneSector *)sector, stream, world, flags))
+        {
+            return NULL;
+        }
+    }
+
+    sector = planeSector->rightSubTree;
+    if (sector->type < 0)
+    {
+        if (!WorldSectorStreamWrite((const RpWorldSector *)sector, stream, world, flags))
+        {
+            return NULL;
+        }
+    }
+    else
+    {
+        if (!PlaneSectorStreamWrite((const RpPlaneSector *)sector, stream, world, flags))
+        {
+            return NULL;
+        }
+    }
+
+    return planeSector;
+}
+
 static RpPlaneSector *PlaneSectorStreamRead(RwStream *stream, RwUInt8 **memory, RpWorld *world, RwUInt32 flags)
 {
     RwUInt32 size;
@@ -1081,6 +909,128 @@ static RpPlaneSector *PlaneSectorStreamRead(RwStream *stream, RwUInt8 **memory, 
     }
 
     return planeSector;
+}
+
+RwUInt32 RpWorldStreamGetSize(const RpWorld *world)
+{
+    RwUInt32 size;
+    RwUInt32 flags = RpWorldGetFlags(world);
+
+    size = sizeof(_rpWorld) + rwCHUNKHEADERSIZE;
+    size += _rpMaterialListStreamGetSize(&world->matList) + rwCHUNKHEADERSIZE;
+
+    if (world->rootSector->type < 0)
+    {
+        size += rwCHUNKHEADERSIZE + WorldSectorStreamGetSize((RpWorldSector *)world->rootSector, world, flags);
+    }
+    else
+    {
+        size += rwCHUNKHEADERSIZE + PlaneSectorStreamGetSize((RpPlaneSector *)world->rootSector, world, flags);
+    }
+
+    size += rwCHUNKHEADERSIZE + _rwPluginRegistryGetSize(&worldTKList, world);
+
+    return size;
+}
+
+static void WorldFindSize(const RpWorld *world, RwInt32 *numTriangles, RwInt32 *numVertices, RwInt32 *numPlaneSectors,
+                          RwInt32 *numWorldSectors)
+{
+    RwInt32 nStack = 0;
+    RpSector *spaStack[rpWORLDMAXBSPDEPTH];
+    RpSector *spSect = world->rootSector;
+
+    *numTriangles = 0;
+    *numVertices = 0;
+    *numPlaneSectors = 0;
+    *numWorldSectors = 0;
+
+    do
+    {
+        if (spSect->type < 0)
+        {
+            RpWorldSector *worldSector = (RpWorldSector *)spSect;
+
+            (*numWorldSectors)++;
+            (*numTriangles) += worldSector->numTriangles;
+            (*numVertices) += worldSector->numVertices;
+
+            spSect = spaStack[nStack--];
+        }
+        else
+        {
+            RpPlaneSector *pspPlane = (RpPlaneSector *)spSect;
+
+            (*numPlaneSectors)++;
+
+            spSect = pspPlane->leftSubTree;
+            spaStack[++nStack] = pspPlane->rightSubTree;
+        }
+    } while (nStack >= 0);
+}
+
+const RpWorld *RpWorldStreamWrite(const RpWorld *world, RwStream *stream)
+{
+    _rpWorld w;
+    RwInt32 numTriangles, numVertices;
+    RwInt32 numPlaneSectors, numWorldSectors;
+    RwUInt32 flags;
+
+    flags = RpWorldGetFlags(world);
+
+    if (!RwStreamWriteChunkHeader(stream, rwID_WORLD, RpWorldStreamGetSize(world)))
+    {
+        return NULL;
+    }
+
+    if (!RwStreamWriteChunkHeader(stream, rwID_STRUCT, sizeof(w)))
+    {
+        return NULL;
+    }
+
+    WorldFindSize(world, &numTriangles, &numVertices, &numPlaneSectors, &numWorldSectors);
+
+    w.format = flags | rpWORLDTEXCOORDSETS(world->numTexCoordSets) | rpWORLDSECTORSOVERLAP;
+    w.rootIsWorldSector = (world->rootSector->type < 0);
+    RwV3dScale(&w.invWorldOrigin, &world->worldOrigin, -1.0f);
+    w.numVertices = numVertices;
+    w.numTriangles = numTriangles;
+    w.numPlaneSectors = numPlaneSectors;
+    w.numWorldSectors = numWorldSectors;
+    w.colSectorSize = 0;
+    w.boundingBox = world->boundingBox;
+
+    if (!RwStreamWrite(stream, &w, sizeof(w)))
+    {
+        return NULL;
+    }
+
+    if (!_rpMaterialListStreamWrite(&world->matList, stream))
+    {
+        return NULL;
+    }
+
+    if (world->rootSector->type < 0)
+    {
+        if (!WorldSectorStreamWrite((const RpWorldSector *)world->rootSector, stream, world, flags))
+        {
+            return NULL;
+        }
+    }
+    else
+    {
+        if (!PlaneSectorStreamWrite((const RpPlaneSector *)world->rootSector, stream, world, flags))
+        {
+            return NULL;
+        }
+    }
+
+    if (!_rwPluginRegistryWriteDataChunks(&worldTKList, stream, world))
+    {
+        return NULL;
+    }
+
+    return world;
 }
 
 RpWorld *RpWorldStreamRead(RwStream *stream)
@@ -1320,4 +1270,55 @@ RpWorld *RpWorldStreamRead(RwStream *stream)
     }
 
     return world;
+}
+
+_rpWorld *_rpWorldChunkInfoRead(RwStream *stream, _rpWorld *worldChunkInfo, RwInt32 *bytesRead)
+{
+    RwUInt32 size;
+    RwUInt32 version;
+
+    if (!RwStreamFindChunk(stream, rwID_STRUCT, &size, &version))
+    {
+        return NULL;
+    }
+
+    if ((version < rwLIBRARYBASEVERSION) || (version > rwLIBRARYCURRENTVERSION))
+    {
+        SetWorldError(E_RW_BADVERSION);
+        return NULL;
+    }
+
+    memset(worldChunkInfo, 0, sizeof(_rpWorld));
+
+    if (version < rwLIBRARYVERSION34001)
+    {
+        rpWorldChunkInfo34000 old;
+
+        memset(&old, 0, sizeof(old));
+
+        if (RwStreamRead(stream, &old, size) != size)
+        {
+            return NULL;
+        }
+
+        worldChunkInfo->rootIsWorldSector = old.rootIsWorldSector;
+        worldChunkInfo->invWorldOrigin = old.invWorldOrigin;
+        worldChunkInfo->numTriangles = old.numTriangles;
+        worldChunkInfo->numVertices = old.numVertices;
+        worldChunkInfo->numPlaneSectors = old.numPlaneSectors;
+        worldChunkInfo->numWorldSectors = old.numWorldSectors;
+        worldChunkInfo->colSectorSize = old.colSectorSize;
+        worldChunkInfo->format = old.format;
+    }
+    else
+    {
+        if (RwStreamRead(stream, worldChunkInfo, size) != size)
+        {
+            return NULL;
+        }
+    }
+
+    *bytesRead = size + rwCHUNKHEADERSIZE;
+
+    return worldChunkInfo;
 }

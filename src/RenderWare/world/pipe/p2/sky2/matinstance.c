@@ -149,12 +149,6 @@ void _rpMeshPS2AllTex1FilterSetup(RwTextureFilterMode filtering);
 void _rpMeshPS2AllMatColourUpload(const RwRGBA *colour, RwReal scale);
 void _rpMeshPS2AllSurfacePropertiesUpload(const RwSurfaceProperties *surfProps, RwReal extra);
 
-/* The texture filter mode's TEX1_1 bits, the bridges' function (name invented) */
-void _rpMeshPS2AllTex1FilterSetup(RwTextureFilterMode filtering)
-{
-    SkyTex1FilterSetup(filtering);
-}
-
 /* RpMeshPS2AllSyncTextureUpload. Name from the macro the game's bridges use. */
 void RpMeshPS2AllSyncTextureUpload(RxPS2AllPipeData *ps2AllPipeData)
 {
@@ -203,18 +197,6 @@ void RpMeshPS2AllSurfPropsUpload(RxPS2AllPipeData *ps2AllPipeData)
     RpMeshPS2AllSurfPropsUploadMacro(ps2AllPipeData);
 }
 
-/* The material colour upload (RenderWare's own function for the bridges, the game's call it; name invented) */
-void _rpMeshPS2AllMatColourUpload(const RwRGBA *colour, RwReal scale)
-{
-    SkyUploadMatColour(colour, scale);
-}
-
-/* The surface properties upload (name invented) */
-void _rpMeshPS2AllSurfacePropertiesUpload(const RwSurfaceProperties *surfProps, RwReal extra)
-{
-    SkyUploadSurfaceProperties(surfProps, extra);
-}
-
 /* RpMeshPS2AllVU1CodeIndexSetup */
 void RpMeshPS2AllVU1CodeIndexSetup(RxPS2AllPipeData *ps2AllPipeData)
 {
@@ -231,6 +213,24 @@ void RpMeshPS2AllVU1CodeUpload(RxPS2AllPipeData *ps2AllPipeData)
 void RpMeshPS2AllEndVIFUploads(RxPS2AllPipeData *ps2AllPipeData)
 {
     RpMeshPS2AllEndVIFUploadsMacro(ps2AllPipeData);
+}
+
+/* The texture filter mode's TEX1_1 bits, the bridges' function (name invented) */
+void _rpMeshPS2AllTex1FilterSetup(RwTextureFilterMode filtering)
+{
+    SkyTex1FilterSetup(filtering);
+}
+
+/* The material colour upload (RenderWare's own function for the bridges, the game's call it; name invented) */
+void _rpMeshPS2AllMatColourUpload(const RwRGBA *colour, RwReal scale)
+{
+    SkyUploadMatColour(colour, scale);
+}
+
+/* The surface properties upload (name invented) */
+void _rpMeshPS2AllSurfacePropertiesUpload(const RwSurfaceProperties *surfProps, RwReal extra)
+{
+    SkyUploadSurfaceProperties(surfProps, extra);
 }
 
 /* The VU layout of the node's clusters (name invented), from the clusters and buffer sizes the node was set up with
@@ -1232,4 +1232,18 @@ void RpMeshPS2AllTestMeshID(RxPS2AllPipeData *ps2AllPipeData)
             ps2AllPipeData->meshInstance |= rxINSTANCEINPUTDATACHANGE;
     }
     MACRO_STOP;
+}
+
+extern void _rwDMAForceBufferSwap(void);
+
+/* The mesh cache entries' destroy notification, which the native mesh reader installs (0x003904B4): an entry still in
+   use by a DMA packet waits out both buffers. Name inferred; GTA III's copy, reDestroyCallback, ends this file too */
+void SkyMeshEntryDestroyNotify(RwResEntry *entry)
+{
+    const rwPS2AllResEntryHeader *header = (const rwPS2AllResEntryHeader *)(entry + 1);
+    if (header->refCnt)
+    {
+        _rwDMAForceBufferSwap();
+        _rwDMAForceBufferSwap();
+    }
 }

@@ -1,14 +1,9 @@
-#include <rpworld.h>
+#include "balight.h"
 #include "RenderWare/src/plcore/bamemory.h"
 #include <math.h>
 #include <string.h>
 
 #include "../src/plcore/batkreg.h"
-
-typedef struct rpLightGlobals
-{
-    RwFreeList *lightFreeList;
-} rpLightGlobals;
 
 typedef struct RpLightChunkInfo
 {
