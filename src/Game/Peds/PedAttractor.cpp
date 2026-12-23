@@ -560,101 +560,6 @@ bool CPedShelterAttractor::BroadcastDeparture(CPed *pLeavingPed)
 }
 
 
-const int CPedAtmAttractor::ms_iMaxSlots = 5;
-const float CPedAtmAttractor::ms_fSpacing = 1.0f;
-const float CPedAtmAttractor::ms_fAchieveQueueTime = 30000.0f;
-const float CPedAtmAttractor::ms_fAchieveQueueShuffleTime = 3000.0f;
-const float CPedAtmAttractor::ms_fArriveRange = 0.2f;
-const float CPedAtmAttractor::ms_fHeadingRange = 0.15f;
-const float CPedAtmAttractor::ms_fDeltaPos = 0.1f;
-const float CPedAtmAttractor::ms_fDeltaHeading = 0.1f;
-
-const int CPedSeatAttractor::ms_iMaxSlots = 1;
-const float CPedSeatAttractor::ms_fSpacing = 1.0f;
-const float CPedSeatAttractor::ms_fAchieveQueueTime = 30000.0f;
-const float CPedSeatAttractor::ms_fAchieveQueueShuffleTime = 3000.0f;
-const float CPedSeatAttractor::ms_fArriveRange = 0.125f;
-const float CPedSeatAttractor::ms_fHeadingRange = 0.1f;
-const float CPedSeatAttractor::ms_fDeltaPos = 0.1f;
-const float CPedSeatAttractor::ms_fDeltaHeading = 0.1f;
-
-const int CPedStopAttractor::ms_iMaxSlots = 5;
-const float CPedStopAttractor::ms_fSpacing = 1.0f;
-const float CPedStopAttractor::ms_fAchieveQueueTime = 30000.0f;
-const float CPedStopAttractor::ms_fAchieveQueueShuffleTime = 3000.0f;
-const float CPedStopAttractor::ms_fArriveRange = 0.2f;
-const float CPedStopAttractor::ms_fHeadingRange = 0.1f;
-const float CPedStopAttractor::ms_fDeltaPos = 0.1f;
-const float CPedStopAttractor::ms_fDeltaHeading = 0.1f;
-
-const int CPedPizzaAttractor::ms_iMaxSlots = 5;
-const float CPedPizzaAttractor::ms_fSpacing = 1.0f;
-const float CPedPizzaAttractor::ms_fAchieveQueueTime = 30000.0f;
-const float CPedPizzaAttractor::ms_fAchieveQueueShuffleTime = 3000.0f;
-const float CPedPizzaAttractor::ms_fArriveRange = 0.2f;
-const float CPedPizzaAttractor::ms_fHeadingRange = 0.1f;
-const float CPedPizzaAttractor::ms_fDeltaPos = 0.1f;
-const float CPedPizzaAttractor::ms_fDeltaHeading = 0.1f;
-const float CPedPizzaAttractor::ms_fPizzaOrderTime = 2000.0f;
-
-// with the shelter's floats, where the original's .rdata has it
-const int CPedShelterAttractor::ms_iMaxSlots = 5;
-const float CPedShelterAttractor::ms_fSpacing = 1.0f;
-const float CPedShelterAttractor::ms_fAchieveQueueTime = 30000.0f;
-const float CPedShelterAttractor::ms_fAchieveQueueShuffleTime = 3000.0f;
-const float CPedShelterAttractor::ms_fArriveRange = 0.5f;
-const float CPedShelterAttractor::ms_fHeadingRange = 6.28f;
-const float CPedShelterAttractor::ms_fDeltaPos = 0.1f;
-const float CPedShelterAttractor::ms_fDeltaHeading = 0.1f;
-
-const int CPedTriggerScriptAttractor::ms_iMaxSlots = 1;
-const float CPedTriggerScriptAttractor::ms_fSpacing = 1.0f;
-const float CPedTriggerScriptAttractor::ms_fAchieveQueueTime = 30000.0f;
-const float CPedTriggerScriptAttractor::ms_fAchieveQueueShuffleTime = 3000.0f;
-const float CPedTriggerScriptAttractor::ms_fArriveRange = 0.125f;
-const float CPedTriggerScriptAttractor::ms_fHeadingRange = 0.1f;
-const float CPedTriggerScriptAttractor::ms_fDeltaPos = 0.1f;
-const float CPedTriggerScriptAttractor::ms_fDeltaHeading = 0.1f;
-
-const int CPedLookAtAttractor::ms_iMaxSlots = 1;
-const float CPedLookAtAttractor::ms_fSpacing = 1.0f;
-const float CPedLookAtAttractor::ms_fAchieveQueueTime = 30000.0f;
-const float CPedLookAtAttractor::ms_fAchieveQueueShuffleTime = 3000.0f;
-const float CPedLookAtAttractor::ms_fArriveRange = 0.125f;
-const float CPedLookAtAttractor::ms_fHeadingRange = 0.1f;
-const float CPedLookAtAttractor::ms_fDeltaPos = 0.1f;
-const float CPedLookAtAttractor::ms_fDeltaHeading = 0.1f;
-
-const int CPedScriptedAttractor::ms_iMaxSlots = 1;
-const float CPedScriptedAttractor::ms_fSpacing = 1.0f;
-const float CPedScriptedAttractor::ms_fAchieveQueueTime = 30000.0f;
-const float CPedScriptedAttractor::ms_fAchieveQueueShuffleTime = 3000.0f;
-const float CPedScriptedAttractor::ms_fArriveRange = 0.125f;
-const float CPedScriptedAttractor::ms_fHeadingRange = 0.1f;
-const float CPedScriptedAttractor::ms_fDeltaPos = 0.1f;
-const float CPedScriptedAttractor::ms_fDeltaHeading = 0.1f;
-
-const int CPedParkAttractor::ms_iMaxSlots = 1;
-const float CPedParkAttractor::ms_fSpacing = 1.0f;
-const float CPedParkAttractor::ms_fAchieveQueueTime = 30000.0f;
-const float CPedParkAttractor::ms_fAchieveQueueShuffleTime = 3000.0f;
-const float CPedParkAttractor::ms_fArriveRange = 0.125f;
-const float CPedParkAttractor::ms_fHeadingRange = 0.1f;
-const float CPedParkAttractor::ms_fDeltaPos = 0.1f;
-const float CPedParkAttractor::ms_fDeltaHeading = 0.1f;
-
-const int CPedStepAttractor::ms_iMaxSlots = 1;
-const float CPedStepAttractor::ms_fSpacing = 1.0f;
-const float CPedStepAttractor::ms_fAchieveQueueTime = 30000.0f;
-const float CPedStepAttractor::ms_fAchieveQueueShuffleTime = 3000.0f;
-const float CPedStepAttractor::ms_fArriveRange = 0.125f;
-const float CPedStepAttractor::ms_fHeadingRange = 0.1f;
-const float CPedStepAttractor::ms_fDeltaPos = 0.1f;
-const float CPedStepAttractor::ms_fDeltaHeading = 0.1f;
-
-const float CPedAttractorManager::ms_fSearchDistance = 15.0f;
-const float CPedAttractorManager::ms_fInfluenceDistance = 10.0f;
-
 // PS2: the manager made in memory id 22, the vectors' allocator constructor left out of line (3a2050)
 #pragma push
 #pragma inline_depth(6)
@@ -1467,6 +1372,103 @@ bool CPedAttractorManager::IsApproachable(C2dEffect *pEffect, const CMatrix &mat
     }
     return false;
 }
+
+// the attractors' and the manager's constants, defined after GetPedUsingEffect: the original's .rodata has them
+// after the manager's switch tables
+const int CPedAtmAttractor::ms_iMaxSlots = 5;
+const float CPedAtmAttractor::ms_fSpacing = 1.0f;
+const float CPedAtmAttractor::ms_fAchieveQueueTime = 30000.0f;
+const float CPedAtmAttractor::ms_fAchieveQueueShuffleTime = 3000.0f;
+const float CPedAtmAttractor::ms_fArriveRange = 0.2f;
+const float CPedAtmAttractor::ms_fHeadingRange = 0.15f;
+const float CPedAtmAttractor::ms_fDeltaPos = 0.1f;
+const float CPedAtmAttractor::ms_fDeltaHeading = 0.1f;
+
+const int CPedSeatAttractor::ms_iMaxSlots = 1;
+const float CPedSeatAttractor::ms_fSpacing = 1.0f;
+const float CPedSeatAttractor::ms_fAchieveQueueTime = 30000.0f;
+const float CPedSeatAttractor::ms_fAchieveQueueShuffleTime = 3000.0f;
+const float CPedSeatAttractor::ms_fArriveRange = 0.125f;
+const float CPedSeatAttractor::ms_fHeadingRange = 0.1f;
+const float CPedSeatAttractor::ms_fDeltaPos = 0.1f;
+const float CPedSeatAttractor::ms_fDeltaHeading = 0.1f;
+
+const int CPedStopAttractor::ms_iMaxSlots = 5;
+const float CPedStopAttractor::ms_fSpacing = 1.0f;
+const float CPedStopAttractor::ms_fAchieveQueueTime = 30000.0f;
+const float CPedStopAttractor::ms_fAchieveQueueShuffleTime = 3000.0f;
+const float CPedStopAttractor::ms_fArriveRange = 0.2f;
+const float CPedStopAttractor::ms_fHeadingRange = 0.1f;
+const float CPedStopAttractor::ms_fDeltaPos = 0.1f;
+const float CPedStopAttractor::ms_fDeltaHeading = 0.1f;
+
+const int CPedPizzaAttractor::ms_iMaxSlots = 5;
+const float CPedPizzaAttractor::ms_fSpacing = 1.0f;
+const float CPedPizzaAttractor::ms_fAchieveQueueTime = 30000.0f;
+const float CPedPizzaAttractor::ms_fAchieveQueueShuffleTime = 3000.0f;
+const float CPedPizzaAttractor::ms_fArriveRange = 0.2f;
+const float CPedPizzaAttractor::ms_fHeadingRange = 0.1f;
+const float CPedPizzaAttractor::ms_fDeltaPos = 0.1f;
+const float CPedPizzaAttractor::ms_fDeltaHeading = 0.1f;
+const float CPedPizzaAttractor::ms_fPizzaOrderTime = 2000.0f;
+
+// with the shelter's floats, where the original's .rdata has it
+const int CPedShelterAttractor::ms_iMaxSlots = 5;
+const float CPedShelterAttractor::ms_fSpacing = 1.0f;
+const float CPedShelterAttractor::ms_fAchieveQueueTime = 30000.0f;
+const float CPedShelterAttractor::ms_fAchieveQueueShuffleTime = 3000.0f;
+const float CPedShelterAttractor::ms_fArriveRange = 0.5f;
+const float CPedShelterAttractor::ms_fHeadingRange = 6.28f;
+const float CPedShelterAttractor::ms_fDeltaPos = 0.1f;
+const float CPedShelterAttractor::ms_fDeltaHeading = 0.1f;
+
+const int CPedTriggerScriptAttractor::ms_iMaxSlots = 1;
+const float CPedTriggerScriptAttractor::ms_fSpacing = 1.0f;
+const float CPedTriggerScriptAttractor::ms_fAchieveQueueTime = 30000.0f;
+const float CPedTriggerScriptAttractor::ms_fAchieveQueueShuffleTime = 3000.0f;
+const float CPedTriggerScriptAttractor::ms_fArriveRange = 0.125f;
+const float CPedTriggerScriptAttractor::ms_fHeadingRange = 0.1f;
+const float CPedTriggerScriptAttractor::ms_fDeltaPos = 0.1f;
+const float CPedTriggerScriptAttractor::ms_fDeltaHeading = 0.1f;
+
+const int CPedLookAtAttractor::ms_iMaxSlots = 1;
+const float CPedLookAtAttractor::ms_fSpacing = 1.0f;
+const float CPedLookAtAttractor::ms_fAchieveQueueTime = 30000.0f;
+const float CPedLookAtAttractor::ms_fAchieveQueueShuffleTime = 3000.0f;
+const float CPedLookAtAttractor::ms_fArriveRange = 0.125f;
+const float CPedLookAtAttractor::ms_fHeadingRange = 0.1f;
+const float CPedLookAtAttractor::ms_fDeltaPos = 0.1f;
+const float CPedLookAtAttractor::ms_fDeltaHeading = 0.1f;
+
+const int CPedScriptedAttractor::ms_iMaxSlots = 1;
+const float CPedScriptedAttractor::ms_fSpacing = 1.0f;
+const float CPedScriptedAttractor::ms_fAchieveQueueTime = 30000.0f;
+const float CPedScriptedAttractor::ms_fAchieveQueueShuffleTime = 3000.0f;
+const float CPedScriptedAttractor::ms_fArriveRange = 0.125f;
+const float CPedScriptedAttractor::ms_fHeadingRange = 0.1f;
+const float CPedScriptedAttractor::ms_fDeltaPos = 0.1f;
+const float CPedScriptedAttractor::ms_fDeltaHeading = 0.1f;
+
+const int CPedParkAttractor::ms_iMaxSlots = 1;
+const float CPedParkAttractor::ms_fSpacing = 1.0f;
+const float CPedParkAttractor::ms_fAchieveQueueTime = 30000.0f;
+const float CPedParkAttractor::ms_fAchieveQueueShuffleTime = 3000.0f;
+const float CPedParkAttractor::ms_fArriveRange = 0.125f;
+const float CPedParkAttractor::ms_fHeadingRange = 0.1f;
+const float CPedParkAttractor::ms_fDeltaPos = 0.1f;
+const float CPedParkAttractor::ms_fDeltaHeading = 0.1f;
+
+const int CPedStepAttractor::ms_iMaxSlots = 1;
+const float CPedStepAttractor::ms_fSpacing = 1.0f;
+const float CPedStepAttractor::ms_fAchieveQueueTime = 30000.0f;
+const float CPedStepAttractor::ms_fAchieveQueueShuffleTime = 3000.0f;
+const float CPedStepAttractor::ms_fArriveRange = 0.125f;
+const float CPedStepAttractor::ms_fHeadingRange = 0.1f;
+const float CPedStepAttractor::ms_fDeltaPos = 0.1f;
+const float CPedStepAttractor::ms_fDeltaHeading = 0.1f;
+
+const float CPedAttractorManager::ms_fSearchDistance = 15.0f;
+const float CPedAttractorManager::ms_fInfluenceDistance = 10.0f;
 
 // Android has it second, after ms_fInfluenceDistance (86c534); defined after IsApproachable, which reads it from
 // memory (D_006504C8)

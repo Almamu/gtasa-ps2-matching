@@ -181,10 +181,6 @@ CVector DOZER_COL_PIVOT(0.0f, 1.0f, -0.5f);
 
 CColPoint aAutomobileColPoints[RHINO_NUM_SUSPENSION_LINES];
 
-static const CVector vecTURRET_CENTRE(0.0f, -1.394f, 2.296f);
-static const CVector vecBARREL_END(0.0f, 2.95f, 2.97f);
-static const CVector vecTURBAR = vecBARREL_END - vecTURRET_CENTRE;
-
 // in the original's DWARF (Android's handlingMgr.h)
 static const uint8 nNumWheels = 4;
 
@@ -7043,6 +7039,11 @@ void CAutomobile::ProcessAutoBusDoors()
         }
     }
 }
+
+// the tank turret's geometry, defined here as Android has it: the original's .rodata has it after the file's switch tables
+static const CVector vecTURRET_CENTRE(0.0f, -1.394f, 2.296f);
+static const CVector vecBARREL_END(0.0f, 2.95f, 2.97f);
+static const CVector vecTURBAR = vecBARREL_END - vecTURRET_CENTRE;
 
 // here, after RcbanditCheck1CarWheels's static, as the original's .bss has it (68ab50)
 CVector TIGER_GUN_POS(0.0f, 0.5f, 0.2f);

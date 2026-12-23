@@ -1119,20 +1119,6 @@ RwDevice dGSkyDevice = {
 
 /* The file's RCS id, which the exe holds with these bytes */
 static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/driver/sky2/basky.c#2 $";
-/* a GS page's width and height in pixels, by depth less one (names invented) */
-const RwUInt32 skyPageWidths[32] = {128, 128, 128, 128, 128, 128, 128, 128, 64, 64, 64, 64, 64, 64, 64, 64,
-                                    64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64};
-const RwUInt32 skyPageHeights[32] = {128, 128, 128, 128, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64,
-                                     32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32};
-
-/* The GS's block numbers within a page, by 256-word step, for each upload format (the PSMCT32/24, PSMCT16, PSMCT16S,
- * PSMT8 and PSMT4 arrangements) and the page size for each raster depth. Names invented */
-/* the block offsets of a mipmap level in its page, by the block it starts in (names invented) */
-const RwUInt32 skyBlockOffsetsPSMCT32[8] = {0, 2, 2, 8, 8, 10, 10, 32};
-const RwUInt32 skyBlockOffsetsPSMCT16[8] = {0, 1, 4, 5, 16, 17, 20, 21};
-const RwUInt32 skyBlockOffsetsPSMCT16S[8] = {0, 1, 8, 9, 4, 5, 12, 13};
-const RwUInt32 skyBlockOffsetsPSMT8[8] = {0, 2, 2, 8, 8, 10, 10, 32};
-const RwUInt32 skyBlockOffsetsPSMT4[8] = {0, 1, 4, 5, 16, 17, 20, 21};
 void *skyMemoryFunctions; /* the memory functions the device was registered with */
 
 RwInt32 skyRasterExt;
@@ -2786,6 +2772,23 @@ void calcOffsets(RwUInt32 width, RwUInt32 height, RwUInt32 psm, u_long *tbp, u_l
     *size = (levelBase[numLevels - 1] + (tbw[numLevels - 1] << 6) / blockWidth *
                                             ((pageRows[numLevels - 1] * pageHeight) / blockHeight)) * 64;
 }
+
+/* defined ahead of SkyRasterCreate, after calcOffsets: the original's .rodata has them between the two functions' switch
+ * tables */
+/* a GS page's width and height in pixels, by depth less one (names invented) */
+const RwUInt32 skyPageWidths[32] = {128, 128, 128, 128, 128, 128, 128, 128, 64, 64, 64, 64, 64, 64, 64, 64,
+                                    64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64};
+const RwUInt32 skyPageHeights[32] = {128, 128, 128, 128, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64,
+                                     32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32};
+
+/* The GS's block numbers within a page, by 256-word step, for each upload format (the PSMCT32/24, PSMCT16, PSMCT16S,
+ * PSMT8 and PSMT4 arrangements) and the page size for each raster depth. Names invented */
+/* the block offsets of a mipmap level in its page, by the block it starts in (names invented) */
+const RwUInt32 skyBlockOffsetsPSMCT32[8] = {0, 2, 2, 8, 8, 10, 10, 32};
+const RwUInt32 skyBlockOffsetsPSMCT16[8] = {0, 1, 4, 5, 16, 17, 20, 21};
+const RwUInt32 skyBlockOffsetsPSMCT16S[8] = {0, 1, 8, 9, 4, 5, 12, 13};
+const RwUInt32 skyBlockOffsetsPSMT8[8] = {0, 2, 2, 8, 8, 10, 10, 32};
+const RwUInt32 skyBlockOffsetsPSMT4[8] = {0, 1, 4, 5, 16, 17, 20, 21};
 
 /* rwSTANDARDRASTERCREATE (name inferred): lays a texture out in GS memory (TEX0, MIPTBP1/2, the palette's block) and
  * builds its upload's DMA packets in front of the pixels (or allocates plain memory for a version 0/1 stream's or a
