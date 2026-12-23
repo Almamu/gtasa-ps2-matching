@@ -50,10 +50,10 @@ void EmptyTagFunction() // real name unknown: an empty function nothing calls (w
 
 // libGTASA's DWARF has it as the file's static (tag.cpp:28, `_ZL17gpTagMaterialPipe`, the file's only RxPipeline *, with
 // no location: nothing sets it, so clang folded it to the NULL Android's SetupAtomic stores). Only SetupAtomic reads it
-// here too (was CTagManager::ms_pPipeline_a9ad78)
-static RxPipeline *gpTagMaterialPipe;
+// here too (was CTagManager::ms_pPipeline_a9ad78). After the tag counts, as the PS2 original's .sbss has it
 uint32 CTagManager::ms_numTags;
 uint32 CTagManager::ms_numTagged;
+static RxPipeline *gpTagMaterialPipe;
 CTagManager::TagDesc CTagManager::ms_tagDesc[MAX_NUM_TAGS];
 
 void CTagManager::Init()

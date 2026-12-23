@@ -17,7 +17,6 @@
 // the original's file works out Camera.h and handlingMgr.h's constants at startup (84c020-84c0c0, PC #383)
 #include "../Vehicles/handlingMgr.h"
 
-static bool bEverythingRemoved;
 int32 CCutsceneMgr::ms_cutsceneLoadStatus;
 
 bool CCutsceneMgr::ms_animLoaded;
@@ -43,6 +42,8 @@ char CCutsceneMgr::ms_cAppendAnimName[MAX_CUTSCENE_OBJECTS][CUTSCENE_ITEM_NAME_L
 // the player's weapons and ammo, one per weapon slot, kept while a cutscene runs
 static eWeaponType gPlayerWeapons[NUM_WEAPON_SLOTS];
 static int32 gPlayerAmmo[NUM_WEAPON_SLOTS];
+// after CCutsceneMgr's globals, as the original's .sbss has it
+static bool bEverythingRemoved;
 static int32 gNumPlayerWeapons;
 
 void CCutsceneMgr::Initialise()

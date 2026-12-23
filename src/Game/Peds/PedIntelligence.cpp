@@ -77,7 +77,6 @@ CDecisionMakerTypes *CDecisionMakerTypes::m_pPedDecisionTypes;
 // Android defines the two with no initialiser: class K, a zero initialiser the original's .bss layout requires
 // (maintainer, 2026-11-20 on PC #3296)
 float CPedAcquaintanceScanner::ms_fThresholdDotProduct = 0.0f;
-uint32 CEventScanner::m_sDeadPedWalkingTimer = 0;
 
 // Android's strcasecmp calls, by the CRT's own name: General.h's strcasecmp is the old name, which only the
 // original's files before AnimManager.cpp, its first direct reference, call (PC #3752)
@@ -2576,6 +2575,9 @@ void CCollisionEventScanner::ScanForCollisionEvents(CPed &ped, CEventGroup *pEve
 
     m_bAlreadyHitByCar = false;
 }
+
+// after ScanForCollisionEvents' statics, where the original's .sbss has it
+uint32 CEventScanner::m_sDeadPedWalkingTimer = 0;
 
 // after ScanForCollisionEvents' statics, where the original's .sdata has them (in Android's order)
 int CPedIntelligence::ms_iDesiredMoveState = PEDMOVE_RUN;

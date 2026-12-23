@@ -5014,11 +5014,12 @@ void CCam::Process_M16_1stPerson(const CVector &ThisCamsTarget, float TargetOrie
         float HeightToNose = 0.1f;
         float DistBack = 0.3f;
 
-        static float TargetFOV;
-        // TODO(#678): Identify the two reset-only statics at 0x0066B794 and 0x0066B790.
-        static float fUnusedM16_1;
-        static float fUnusedM16_2;
+        // in the original's .sbss order, the last of them first
         static bool FailedTestTwelveFramesAgo;
+        // TODO(#678): Identify the two reset-only statics at 0x0066B794 and 0x0066B790.
+        static float fUnusedM16_2;
+        static float fUnusedM16_1;
+        static float TargetFOV;
 
         bool bAttachedToEntity = false;
 
@@ -5436,14 +5437,14 @@ void CCam::Process_Rocket(const CVector &ThisCamsTarget, float TargetOrientation
     {
         FOV = DEFAULT_FOV;
         // PC-only: cleared with the other statics and not read here
-        // real name unknown: PC only, cleared with the other statics of CCam::Process_Rocket and never read (was unk_b6fff8)
-        static float fUnusedRocket1;
-        // real name unknown: PC only, cleared with the other statics of CCam::Process_Rocket and never read (was unk_b6fffc)
-        static float fUnusedRocket2;
         // libGTASA's static bool FailedTestTwelveFramesAgo of this function (Camera.cpp:6495, its DIE ahead of `this`;
         // Android declares it here too), cleared with the two floats as Process_M16_1stPerson clears its own; nothing
-        // here reads it (was bUnusedRocket)
+        // here reads it (was bUnusedRocket). In the original's .sbss order: it, then the two floats, last first
         static bool FailedTestTwelveFramesAgo;
+        // real name unknown: PC only, cleared with the other statics of CCam::Process_Rocket and never read (was unk_b6fffc)
+        static float fUnusedRocket2;
+        // real name unknown: PC only, cleared with the other statics of CCam::Process_Rocket and never read (was unk_b6fff8)
+        static float fUnusedRocket1;
 
         if (ResetStatics)
         {

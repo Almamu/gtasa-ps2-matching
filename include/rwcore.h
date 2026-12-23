@@ -246,7 +246,8 @@ extern RwStream *_rwStreamInitialize(RwStream *stream, RwBool rwOwned, RwStreamT
      ((((RwUInt32)(a)) << 12) & rwTEXTUREADDRESSINGVMASK), (t))
 
 /* frames */
-typedef struct RwFrame RwFrame;
+/* RenderWare's RWALIGN(RwFrame, rwFRAMEALIGNMENT): 16 on the PS2, the matrices' alignment */
+typedef struct RwFrame RwFrame __attribute__((aligned(16)));
 struct RwFrame
 {
     RwObject object;
@@ -312,7 +313,8 @@ typedef enum RwFrustumTestResult
     rwSPHEREINSIDE = 2,
     rwFRUSTUMTESTRESULTFORCEENUMSIZEINT = RWFORCEENUMSIZEINT
 } RwFrustumTestResult;
-typedef struct RwCamera RwCamera;
+/* RenderWare's RWALIGN(RwCamera, rwCAMERAALIGNMENT): 16 on the PS2 */
+typedef struct RwCamera RwCamera __attribute__((aligned(16)));
 typedef RwCamera *(*RwCameraBeginUpdateFunc)(RwCamera *camera);
 typedef RwCamera *(*RwCameraEndUpdateFunc)(RwCamera *camera);
 struct RwCamera

@@ -42,10 +42,6 @@ struct CarFxVertex
 
 extern "C" RwBool RpMeshPS2AllMeshInstanceTestCallBack(RxPS2AllPipeData *pData);
 
-// the materials' PDS pipeline (0x66C7F4), which CreatePipe builds ahead of ObjPipeline (0x66C7F8), the atomics'. Names
-// invented
-RxPipeline *CCustomCarEnvMapPipeline::MatPipeline;
-RxPipeline *CCustomCarEnvMapPipeline::ObjPipeline;
 
 PS2MaterialCluster gCarEnvMapPositionCluster;
 PS2MaterialCluster gCarEnvMapTexCoordCluster;
@@ -173,6 +169,12 @@ static inline RxPipeline *CreateCarEnvMapAtomicPipeline(RxPipeline *materialPipe
     RegisterPS2Pipeline(&registration);
     return GetPS2Pipeline(CAR_ENVMAP_PDS_PIPELINE_ID);
 }
+
+// after CreateCarEnvMapAtomicPipeline's static definition's guard, where the original's .sbss has them
+// the materials' PDS pipeline (0x66C7F4), which CreatePipe builds ahead of ObjPipeline (0x66C7F8), the atomics'. Names
+// invented
+RxPipeline *CCustomCarEnvMapPipeline::MatPipeline;
+RxPipeline *CCustomCarEnvMapPipeline::ObjPipeline;
 
 RwBool CCarFXRenderer::Initialise()
 {

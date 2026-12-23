@@ -94,8 +94,8 @@ void CAEGlobalWeaponAudioEntity::ProjectileFire(eWeaponType WeaponType, CPhysica
 // physical for the shots (its guard at 0x1a00($gp), 0x598490) in place of PC's m_pGunFirePhysical
 void CAEGlobalWeaponAudioEntity::ServiceAmbientGunFire()
 {
-    static CPhysical GunFirePhysical;
     static Int32 State = 0;
+    static CPhysical GunFirePhysical;
     static Int32 GunShots;
     static eWeaponType Weapon;
     static Int32 Delay;

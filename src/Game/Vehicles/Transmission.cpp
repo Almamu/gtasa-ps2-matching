@@ -100,8 +100,8 @@ float cTransmission::CalculateDriveAcceleration(const float &fThrottleSetting, u
                                                 float *pEngineForce, uint8 nDriveWheelsOnGround, uint8 nFasterCheat)
 {
     static float fAcceleration = 0.0f;
-    static float fCheat = 0.0f;
     static float fVelocity = 0.0f;
+    static float fCheat = 0.0f;
 
     fVelocity = v;
 

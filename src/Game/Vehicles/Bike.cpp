@@ -124,9 +124,6 @@ static const float BIKE_MOUSE_STEER_RETURN_LIMIT = 0.35f;
 // real name unknown: named from its use in the mouse steering of ProcessControlInputs (was flt_87130c)
 static const float BIKE_MOUSE_STEER_RETURN_RATE = 0.98f;
 
-// the steering's square, kept with its sign: only this function uses it (fBikeSteerSquared, in this file's .bss after
-// ProcessEntityCollision's static), and nothing says what it was called
-static float fBikeSteerSquared; // real name unknown: named from its use in CBike::ProcessControlInputs (was unk_c1c804)
 
 
 static const float BIKE_RATIO_BURST_MULT = 0.2f;
@@ -2651,6 +2648,10 @@ int32 CBike::ProcessEntityCollision(CEntity *pEntity, CColPoint *aColPoints)
 // PC's: Android's stoppie and drowning knock-offs aren't here, and the mouse can steer and lean the bike. The mouse is
 // read through CPad::GetAmountMouseMoved(), as CAutomobile::ProcessControlInputs does (PC #1207): reading
 // NewMouseControllerState.m_AmountMoved directly loads the products' operands the other way round
+// the steering's square, kept with its sign: only this function uses it (fBikeSteerSquared, in this file's .bss after
+// ProcessEntityCollision's static), and nothing says what it was called
+static float fBikeSteerSquared; // real name unknown: named from its use in CBike::ProcessControlInputs (was unk_c1c804)
+
 void CBike::ProcessControlInputs(uint8 CtrlNum)
 {
     // RV: libGTASA declares two CEventKnockOffBike event locals at the top of this function (DWARF lines 4608 and 4620,

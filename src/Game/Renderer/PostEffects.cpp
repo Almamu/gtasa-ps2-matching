@@ -239,12 +239,6 @@ static Int32 hpX[NUM_HEAT_HAZE_PARTICLES];
 static Int32 hpY[NUM_HEAT_HAZE_PARTICLES];
 static Int32 hpS[NUM_HEAT_HAZE_PARTICLES];
 
-// with an initialiser, after pRasterFrontBuffer (see the file's .bss above): the original has gfFogAngle first
-static float gfFogAngle = 0.0f;
-// real name unknown: an unread dword between the two (c402e0); only an external definition keeps it in the object
-int32 postEffectsUnreferencedWord = 0;
-static float gfFogRadius = 0.0f;
-static float fDayNightBalanceParamOld;
 
 // Maths.h's DEGTORAD: libGTASA's row 5839:28 puts the multiply and the divide in one column (and 5854:28 the divide of
 // Fog's negated angle) (was written out, `(...) * 3.1415927f / 180.0f`)
@@ -1172,6 +1166,14 @@ void CPostEffects::Render()
 
     RsCameraBeginUpdate(Scene.camera);
 }
+
+// after the photo-saving function's statics, where the PS2 original's .sbss has them
+// with an initialiser, after pRasterFrontBuffer (see the file's .bss above): the original has gfFogAngle first
+static float gfFogAngle = 0.0f;
+// real name unknown: an unread dword between the two (c402e0); only an external definition keeps it in the object
+int32 postEffectsUnreferencedWord = 0;
+static float gfFogRadius = 0.0f;
+static float fDayNightBalanceParamOld;
 
 extern "C" RwBool _rwDMAOpenVIFPkt(RwUInt32 flags, RwInt32 count);
 extern "C" RwInt32 GetRasterGsBufferInfo(RwRaster *pRaster, RwInt32 *pBufferWidth, RwInt32 *pPixelFormat);

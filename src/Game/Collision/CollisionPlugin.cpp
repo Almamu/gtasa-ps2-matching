@@ -15,9 +15,9 @@
 #define rwID_COLLISIONPLUGIN 0x253F2FA
 
 // what RpClumpRegisterPlugin returns, which Android doesn't keep
-// in the reverse of the original's .bss order, as the precompiled header lays out the last defined first
-static CClumpModelInfo *gpCollisionModelInfo;
+// in the PS2 original's .sbss order (PC's .bss has them the other way round)
 static int32 gPluginOffset;
+static CClumpModelInfo *gpCollisionModelInfo;
 
 void *ClumpCollisionConstructor(void *pClump, RwInt32 offset, RwInt32 size)
 {
