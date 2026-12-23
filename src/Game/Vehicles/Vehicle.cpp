@@ -140,6 +140,8 @@ static const float HEADLIGHT_ZR350_ANGLE = 40.0f * PI / 180.0f;
 static const float HEADLIGHT_ZR350_RATE = 0.01f;
 
 CColModel CVehicle::m_aSpecialColModel[NUM_SPECIAL_COL_MODELS];
+CVehicle *CVehicle::m_aSpecialColVehicle[NUM_SPECIAL_COL_MODELS];
+tHydraulicData CVehicle::m_aSpecialHydraulicData[NUM_SPECIAL_COL_MODELS];
 static CColModel TestBladeCol;
 static CCollisionData TestBladeColData;
 static CColSphere TestBladeColSphere;
@@ -167,8 +169,6 @@ static const CVector s_RCBaronOrdnancePos(0.0f, 0.0f, 0.0f);
 // real name unknown: nothing in the original refers to c1cc20-c1cc2b, between ROTOR_LAST_COL_TIME and s_TornadoGunPos
 // (was the end of unk_c1cc1c)
 int32 vehicleUnreferencedWords[3];
-static uint32 ROTOR_LAST_COL_TIME;
-CVehicle *CVehicle::m_aSpecialColVehicle[NUM_SPECIAL_COL_MODELS];
 int CVehicle::m_nLastControlInput;
 bool CVehicle::m_bEnableMouseFlying;
 bool CVehicle::m_bEnableMouseSteering;
@@ -179,11 +179,9 @@ bool CVehicle::bDisableRemoteDetonationOnContact;
 bool8 CVehicle::ms_forceVehicleLightsOff;
 
 bool CVehicle::s_bPlaneGunsEjectShellCasings;
-tHydraulicData CVehicle::m_aSpecialHydraulicData[NUM_SPECIAL_COL_MODELS];
 // real name unknown: nothing in the original refers to c1cb5c-c1cb5f, between gpClumpToAddTo and
 // m_aSpecialHydraulicData (was the end of unk_c1cb58)
 int32 vehicleUnreferencedWord;
-static RpClump *gpClumpToAddTo;
 
 // The file's .data (8d3498-8d3670) is in Android's line order (libGTASA's DWARF): CVehicle's tweak values, the wheels'
 // burst and spin values, the bike's, the autogyro's and the rotor's, the damage speeds, the driving animations and the
@@ -3045,6 +3043,9 @@ bool CVehicle::DoBladeCollision(CVector vecPos, CMatrix &mat, int16 nAxisDirn, f
 
 // PC differs from Android in: bPlayCollisionSound is set as soon as a collision passes the offset test; the wheel's
 // angular velocity is negated with *= -1.0f.
+// here, after ProcessBikeWheel and its statics, as the PS2 original's .sbss has it (66b434)
+static uint32 ROTOR_LAST_COL_TIME;
+
 bool CVehicle::BladeColSectorList(CPtrList &list, CColModel &TestColModel, CMatrix &mat, int16 nAxis, float fImpactMult)
 {
     CPtrNode *pNode = list.GetHeadPtr();
@@ -5108,6 +5109,9 @@ RwFrame *RemoveObjectsCB(RwFrame *pFrame, void *pData)
     RwFrameForAllChildren(pFrame, RemoveObjectsCB, pData);
     return pFrame;
 }
+
+// here, after AddExhaustParticles and its statics, as the PS2 original's .sbss has it (66b440)
+static RpClump *gpClumpToAddTo;
 
 RwObject *CopyObjectsCB(RwObject *pObject, void *pData)
 {

@@ -122,7 +122,6 @@ float gHorZ;
 CRGBA gColourTop;
 CRGBA gColourBottom;
 uint16 version_number;
-char version_name[64];
 // real name unknown: two bytes of 1 nothing reads, with no Android or libGTASA counterpart; named from their place,
 // first in Main.cpp's .data, ahead of NewTileRendererCB's statics (was 8cd4d0). They follow LoadMonitor.cpp's copy of
 // the movie tool's table, so they're Main.cpp's or LoadMonitor.cpp's; nothing says which
@@ -396,6 +395,9 @@ void CreateIdleThread()
     param.gpReg = &_gp;
     StartThread(CreateThread(&param), NULL);
 }
+
+// after the idle thread's stack, as the original's .bss has it (7009f0)
+char version_name[64];
 
 RwBool RwGrabScreen(RwCamera *camera, RwChar *filename)
 {

@@ -205,9 +205,10 @@ def libraries() -> list[tuple[Path, dict[str, tuple[int, int]]]]:
 
 # ---------------------------------------------------------------- the original's bytes, for what nothing builds
 
-def blob_runs(addrs: dict[str, int], covered: list[tuple[int, int]]) -> list[list]:
+def blob_runs(addrs: dict[str, int], covered: list[tuple[int, int]], provided: set[str]) -> list[list]:
     """runs of the main executable no unit or library object provides: [region, start, end, [(addr, name)]].
-    Unnamed scraps outside the libraries are padding and literals the objects bring themselves."""
+    Unnamed scraps outside the libraries are padding and literals the objects bring themselves; an address one of
+    the objects defines under another of its names (an alias: _fbss is m_memUsed) is theirs too."""
     t = B.TARGETS["main"]
     matched = P.matched_addresses("main", addrs)
     objects = B.asm_objects(t)
@@ -219,7 +220,7 @@ def blob_runs(addrs: dict[str, int], covered: list[tuple[int, int]]) -> list[lis
     starts = [c[0] for c in covered]
     runs, prev = [], False
     for vram, size, kind in P.symbol_sizes(t):
-        hit = vram in matched
+        hit = vram in matched or any(n in provided for n in names.get(vram, []))
         # a placed variable covers the asm files after it that it absorbed (tools/progress.py)
         if not hit and prev and kind in P.DATA | P.BSS and vram in objects and not (ROOT / objects[vram][0]).exists():
             hit = True
@@ -321,16 +322,16 @@ def first_addresses(syms: list[tuple], addrs: dict[str, int]) -> dict[str, int]:
 
 
 def link_order(items: dict[str, dict[str, int]]) -> list[str]:
-    """the files by where their code was; files without code after the one whose data is before theirs"""
+    """the files by where their code was; files without code after the last one whose data is before theirs in any of
+    their sections (a file's first section alone can miss a neighbour with nothing named there)"""
     order = sorted((f for f in items if ".text" in items[f]), key=lambda f: items[f][".text"])
     for f in sorted((f for f in items if ".text" not in items[f]), key=lambda f: min(items[f].values(), default=0)):
         if not items[f]:
             order.append(f)
             continue
-        sec, a = min(items[f].items(), key=lambda kv: kv[1])
         j = 0
         for i, o in enumerate(order):
-            if items[o].get(sec, 1 << 40) < a:
+            if any(items[o].get(sec, 1 << 40) < a for sec, a in items[f].items()):
                 j = i + 1
         order.insert(j, f)
     return order
@@ -714,7 +715,7 @@ def main() -> None:
     for n in undef:
         raw.setdefault(mwobj.linker_name(n), n)
     roots = set()
-    blobs = blob_runs(addrs["main"], covered)
+    blobs = blob_runs(addrs["main"], covered, {mwobj.linker_name(n) for n in defined})
     for blob in blobs:
         obj, first = write_blob(blob, defined, raw)
         key = str(obj.relative_to(OUT))

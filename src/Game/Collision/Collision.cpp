@@ -65,7 +65,6 @@ static CLoopTimer loopTimer;
 // last defined first; after loopTimer, whose constructor makes it one of the dynamically initialised ones, which come
 // in the order they're met, and the original has it ahead of ms_colModelCache (965600)
 CLinkList<CCollisionData *> CCollision::ms_colModelCache;
-static bool gbTryDoubleSidedCollision;
 // real name unknown: nothing in the original refers to 9655e0-9655e3, between gNumEntitiesSetInvisible and
 // gbTryDoubleSidedCollision (was the end of unk_9655dc)
 int32 collisionUnreferencedWord;
@@ -83,10 +82,6 @@ int32 gnBottom;
 int32 gnRight;
 int32 gnTop;
 
-// libGTASA's (Collision.cpp:7620; Android's :2851), which Camera.cpp's CCam::Process_FollowCar_SA sets. Its zero
-// initialiser puts it after the plain globals and gbTryDoubleSidedCollision, at 9655e5, where the original's .bss has
-// it (class K, PC #3296)
-bool gTopSphereCastTest = false;
 
 // libGTASA's (Collision.cpp:368-370; Android's :68-70): nothing on PC reads them, and the original's .data has them
 // ahead of gLimitPrecisionOfBinarySearch (8a5b0c)
@@ -3447,6 +3442,11 @@ bool CCollision::CheckCameraCollisionPeds(int32 X, int32 Y, CVector *pPos, CVect
     }
     return bCollided;
 }
+
+static bool gbTryDoubleSidedCollision;
+// libGTASA's (Collision.cpp:7620; Android's :2851), which Camera.cpp's CCam::Process_FollowCar_SA sets. Defined here,
+// after CheckCameraCollisionVehicles and its statics, as the original's .sbss has it (66b390)
+bool gTopSphereCastTest = false;
 
 bool CCollision::BuildCacheOfCameraCollision(CColSphere *pA, CColSphere *pB)
 {

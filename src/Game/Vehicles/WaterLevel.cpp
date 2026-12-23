@@ -199,17 +199,6 @@ extern "C"
     float TEXTURE_ADDWAKEU;
     float TEXTURE_ADDWAKEV;
 }
-// PC's debug flag that colours each quad by its index. libGTASA's DWARF has a file-static bool bViewPolys
-// (WaterLevel.cpp:1752, no storage there, as nothing on Android reads it); the name rests on position and type only:
-// it is the one bool the DWARF declares between TEXTURE_ADDWAKEU/V (c228d4/d8) and gWaterFogIndex (c228e4) not
-// placed elsewhere (was bColourQuadsByIndex, unk_c228dc)
-static bool bViewPolys;
-// real name unknown: nothing in the original refers to c228e0-c228e3, between bViewPolys and gWaterFogIndex
-int32 waterLevelUnreferencedWord;
-static Int32 gWaterFogIndex;
-static bool gbPlayerIsInsideWaterFog;
-static float fWaterFogInsideFader;
-static float fWaterFogVolumeLeaveFadeWaitTimer;
 CWaterLevel::waterFog CWaterLevel::ms_WaterFog;
 extern "C"
 {
@@ -221,6 +210,14 @@ extern "C"
     float TextureShiftHighLightV;
     RwRGBA WaterColor;
     RwRGBA WaterColorDebug;
+}
+// PC's debug flag that colours each quad by its index. libGTASA's DWARF has a file-static bool bViewPolys
+// (WaterLevel.cpp:1752, no storage there, as nothing on Android reads it); the name rests on position and type only:
+// it is the one bool the DWARF declares between TEXTURE_ADDWAKEU/V (c228d4/d8) and gWaterFogIndex (c228e4) not
+// placed elsewhere (was bColourQuadsByIndex, unk_c228dc). The PS2 original's .sbss has it after WaterColorDebug (66b4c0)
+static bool bViewPolys;
+extern "C"
+{
     UInt8 TempColourBufferR[TEMPBUFFERVERTSIZE];
     UInt8 TempColourBufferG[TEMPBUFFERVERTSIZE];
     UInt8 TempColourBufferB[TEMPBUFFERVERTSIZE];
@@ -230,6 +227,12 @@ extern "C"
     Int32 CameraRangeMinY;
     Int32 CameraRangeMaxY;
 }
+// real name unknown: nothing in the original refers to c228e0-c228e3, between bViewPolys and gWaterFogIndex
+int32 waterLevelUnreferencedWord;
+static Int32 gWaterFogIndex;
+static bool gbPlayerIsInsideWaterFog;
+static float fWaterFogInsideFader;
+static float fWaterFogVolumeLeaveFadeWaitTimer;
 
 const float BigWavesMult = 2.0f;
 const float SmallWavesMult1 = 1.0f;

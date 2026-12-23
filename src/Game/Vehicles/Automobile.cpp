@@ -175,12 +175,12 @@ float fBurstForceMult = 0.03f;
 uint32 TIGER_GUNFIRE_RATE = 60;
 float ROLL_ONTO_WHEELS_FORCE = 0.0025f;
 
-// The file's plain .bss, defined last to first as the original has it (c1bfd0-c1bfdc). Android's fTestRotateAngle has
-// no reader on PC or Android; the original has an unread dword between the other two, which fits it. Android's
-// bHeliControl, a bool, has no reader either, so whether PC has it in the padding there isn't known.
-static RwTexture *pOldMatTexture;
-float fTestRotateAngle;
+// The file's plain .bss, in the PS2 original's order (.sbss 66b3c8-66b3cf). Android's fTestRotateAngle has no reader
+// on PC or Android (PC has an unread dword between the other two, which fits it). Android's bHeliControl, a bool, has
+// no reader either, so whether PC has it in the padding there isn't known.
 Bool8 CAutomobile::m_sAllTaxiLights;
+float fTestRotateAngle;
+static RwTexture *pOldMatTexture;
 
 CVector PACKER_COL_PIVOT(0.0f, 0.0f, 2.0f);
 // Android's, after PACKER_COL_PIVOT (8d3180): nothing on PC reads it

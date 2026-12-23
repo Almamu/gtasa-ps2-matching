@@ -61,17 +61,12 @@
 #include "ModelIds.h"
 
 
-static CVector NullVec(0.0f, 0.0f, 0.0f);
+// PC's file has a static NullVec (a zero CVector nothing reads) here; the PS2's has none: no static initialiser for
+// this file and no room for it in the .bss
 
 // How high above the ground a flying vehicle must be for the player to need a parachute: Android's TweakFloat, a
 // constant in this file's .rdata here
 static const float PLAYER_GET_PARACHUTE_HEIGHT = 50.0f;
-
-// Android's statics (its player.cpp:1502-1504); the precompiled header lays the file's zero statics out last defined
-// first, so OldTime (b9b8f8), OldTargetY (b9b920), OldTargetX (b9b948), then NullVec
-static float OldTargetX[2][5];
-static float OldTargetY[2][5];
-static UInt32 OldTime[2][5];
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's player.cpp has 61 of their 64 values as literals too, and no name is
@@ -1415,6 +1410,12 @@ void CPlayerInfo::GivePlayerParachute()
 // The PS2 leaves one nested vector constructor out of line (0x00265678).
 #pragma push
 #pragma inline_depth(6)
+// Android's statics (its player.cpp:1502-1504), here with the cross hair: the original's .bss has them after
+// CPlayerInfo::Process's OldCoors (701bb0)
+static float OldTargetX[2][5];
+static float OldTargetY[2][5];
+static UInt32 OldTime[2][5];
+
 void CPlayerCrossHair::Update(Int32 PlayerIndex, CPad *pPad)
 {
     if (!bActivated)
