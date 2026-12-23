@@ -25,8 +25,9 @@ LITERAL, which it builds itself: its entries, duplicates and sharing come out of
   function (the manual says mwld never strips a non-CodeWarrior object; this mwldps2 drops its sections nothing
   refers to, and keeps the rest whole): ee-gcc writes one .text per file, so an unreferenced function the original
   has (GetRasterTex1) is kept as part of its file's .text, and a function the link drops from a GCC unit is in a
-  section the original's file didn't have (a file of its own, an asm `.text.<name>`), which is the source's to fix,
-  not a root's.
+  section the original's file didn't have (a file of its own), which is the source's to fix, not a root's. A
+  handwritten function's top-level asm names a `.text.<name>` for tools/build.py's per-symbol link; here the unit
+  is compiled to assembly and that directive made `.text`, so the asm stays in its file's .text where it stands.
 - A source both main and an overlay build from (a unit in each) is linked once, where most of its code is: the
   original had a file for each.
 """
@@ -119,6 +120,9 @@ def obj_path(u: dict) -> Path:
     return OUT / "obj" / (u["src"] + ".o")
 
 
+TOP_LEVEL_SECTION = re.compile(r'\.section \.text\.[\w.$]+, \\?"ax\\?", @progbits')
+
+
 def compile_one(u: dict) -> tuple[str, str | None]:
     src, obj = u["src"], obj_path(u)
     if obj.exists() and obj.stat().st_mtime > (ROOT / src).stat().st_mtime:
@@ -132,7 +136,18 @@ def compile_one(u: dict) -> tuple[str, str | None]:
             run([*B.dvp_as_command(), "-I", str((ROOT / src).parent), "-o", rel, src], cwd=ROOT)
         elif compiler in B.EE_GCC_COMPILERS:
             gflags = [f for f in B.EE_GCC_FLAGS if f not in ("-ffunction-sections", "-fdata-sections")]
-            run([*B.ee_gcc_command(compiler), "-c", *flags, *gflags, src, "-o", rel], cwd=ROOT)
+            if TOP_LEVEL_SECTION.search((ROOT / src).read_text(errors="replace")):
+                # a handwritten function's top-level asm names its section, `.text.<name>`, as -ffunction-sections
+                # would, for tools/build.py's per-symbol link; a whole object has it in .text where the asm stands
+                # (between the functions ee-gcc writes before and after it), as the original's source had it
+                asm = obj.with_suffix(".s")
+                run([*B.ee_gcc_command(compiler), "-S", *flags, *gflags, src, "-o", str(asm.relative_to(ROOT))],
+                    cwd=ROOT)
+                asm.write_text(TOP_LEVEL_SECTION.sub(".text", asm.read_text(errors="replace")))
+                run([*B.ee_gcc_command(compiler), "-c", *flags, *gflags, str(asm.relative_to(ROOT)), "-o", rel],
+                    cwd=ROOT)
+            else:
+                run([*B.ee_gcc_command(compiler), "-c", *flags, *gflags, src, "-o", rel], cwd=ROOT)
         else:
             cmd, env = B.mwcc_command(src, flags)
             run([*cmd, "-o", rel, src], env=env, cwd=ROOT)

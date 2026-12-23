@@ -1,0 +1,8 @@
+src: src/RenderWare/driver/sky2/skymatvec.c
+compiler: ee-gcc2.95.3-136
+matched:
+- _rwSkyV3dTransformPoint
+- _rwSkyV3dTransformPoints
+- _rwSkyV3dTransformVector
+- _rwSkyV3dTransformVectors
+- matrixASMMult

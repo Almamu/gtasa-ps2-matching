@@ -1,9 +1,26 @@
 #ifndef RW_BAIM3D_H
 #define RW_BAIM3D_H
 
-#include <rwcore.h>
+#include <rwplcore.h>
 
 typedef struct PS2Im3DPool PS2Im3DPool;
+
+/* Declared ahead of rwcore.h's Im3D API: ee-gcc writes the file's inlinable functions in their first declaration's
+ * order, and the original has the module functions first (0x0036A238) */
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void *_rwIm3DOpen(void *instance, RwInt32 offset, RwInt32 size);
+void *_rwIm3DClose(void *instance, RwInt32 offset, RwInt32 size);
+PS2Im3DPool *_rwIm3DGetPool(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+#include <rwcore.h>
+
 typedef struct PS2Im3DStash PS2Im3DStash;
 typedef struct RxCamSpace3DVertex RxCamSpace3DVertex;
 typedef struct RxScrSpace2DVertex RxScrSpace2DVertex;
@@ -64,9 +81,6 @@ extern rwImmediGlobals *_rwIm3DGlobals;
 extern "C" {
 #endif
 
-void *_rwIm3DOpen(void *instance, RwInt32 offset, RwInt32 size);
-void *_rwIm3DClose(void *instance, RwInt32 offset, RwInt32 size);
-PS2Im3DPool *_rwIm3DGetPool(void);
 RxPipeline *RwIm3DGetTransformPipeline(void);
 RxPipeline *RwIm3DGetRenderPipeline(RwPrimitiveType primType);
 RxPipeline *RwIm3DSetTransformPipeline(RxPipeline *pipeline);

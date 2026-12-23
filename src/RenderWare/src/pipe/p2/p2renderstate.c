@@ -25,7 +25,10 @@ enum
 #define E_RW_PLUGINNOTINIT 0x80000018u
 extern RwInt32 _rwerror(RwInt32 error, ...);
 extern RwError *RwErrorSet(RwError *error);
+extern RxRenderStateVector *RxRenderStateVectorSetDefaultRenderStateVector(RxRenderStateVector *rsvp);
 extern RxRenderStateVector *RxRenderStateVectorLoadDriverState(RxRenderStateVector *rsvp);
+extern const RxRenderStateVector *RxRenderStateVectorGetDefaultRenderStateVector(void);
+extern RxRenderStateVector *RxRenderStateVectorCreate(RwBool current);
 extern void RxRenderStateVectorDestroy(RxRenderStateVector *rsvp);
 
 /* The file's RCS id, which the exe holds with these bytes */
@@ -33,7 +36,8 @@ static const char rcsid[] = "@@(#)$Id: //RenderWare/RW36Active/rwsdk/src/pipe/p2
 
 /* The pipelines' render state vectors (the SDK's src/pipe/p2/p2renderstate.c, rwcore.lib's p2renderstate.obj, which has
    the game's bytes). Android's p2renderstate.cpp has all five functions; PC's RxRenderStateVectorLoadDriverState reads
-   the two address modes on their own when rwRENDERSTATETEXTUREADDRESS fails */
+   the two address modes on their own when rwRENDERSTATETEXTUREADDRESS fails. ee-gcc writes the ones it could inline
+   at the end, in the order declared above (the original's, 0x00372640-0x003729C8) */
 
 RxRenderStateVector *RxRenderStateVectorSetDefaultRenderStateVector(RxRenderStateVector *rsvp)
 {
@@ -75,8 +79,6 @@ RxRenderStateVector *RxRenderStateVectorSetDefaultRenderStateVector(RxRenderStat
 
     return rsvp;
 }
-
-extern void RxRenderStateVectorDestroy(RxRenderStateVector *rsvp);
 
 RxRenderStateVector *RxRenderStateVectorCreate(RwBool current)
 {
@@ -163,4 +165,27 @@ RxRenderStateVector *RxRenderStateVectorLoadDriverState(RxRenderStateVector *rsv
     }
 
     return rsvp;
+}
+
+const RxRenderStateVector *RxRenderStateVectorGetDefaultRenderStateVector(void)
+{
+    if (RWSRCGLOBAL(engineStatus) == rwENGINESTATUSSTARTED)
+    {
+        return &RXPIPELINEGLOBAL(defaultRenderState);
+    }
+
+    RWERRORCORE((E_RW_PLUGINNOTINIT));
+    return NULL;
+}
+
+void RxRenderStateVectorDestroy(RxRenderStateVector *rsvp)
+{
+    if (rsvp != NULL)
+    {
+        RwFree(rsvp);
+    }
+    else
+    {
+        RWERRORCORE((E_RW_NULLP));
+    }
 }

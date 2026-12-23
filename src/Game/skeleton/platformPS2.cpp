@@ -34,3 +34,11 @@ RwMemoryFunctions *psGetMemoryFunctions()
 {
     return &memoryFunctions;
 }
+
+extern RwBool SkyInstallFileSystem();
+
+// The PS2's file system is skyfs.cpp's RenderWare plugin (0x0039B3D8).
+RwBool psInstallFileSystem()
+{
+    return SkyInstallFileSystem() != FALSE;
+}

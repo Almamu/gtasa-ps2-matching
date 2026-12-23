@@ -4,6 +4,7 @@ matched:
 - psCameraShowRaster__FP8RwCamera
 - psGetMemoryFunctions__Fv
 - psInitialize__Fv
+- psInstallFileSystem__Fv
 - psTerminate__Fv
 constants:
   memoryFunctions: 0x00601620
