@@ -68,6 +68,7 @@
 #include "../RwStuff/handy.h"
 #include <rphanim.h>
 
+CDecisionMakerTypes *CDecisionMakerTypes::m_pPedDecisionTypes;
 // The original's .bss (c0afe0-c0b03c): CDecisionMakerTypes' m_types, ScriptReferenceIndex and m_bIsActive (defined
 // below, at Android's PedIntelligence.cpp:1690-1692), then m_pPedDecisionTypes, then the two with a zero initialiser in
 // definition order, Android's (its PedIntelligence.cpp:1013 and 2398). Under /Yu the plain ones come out in the reverse
@@ -77,7 +78,6 @@
 // (maintainer, 2026-11-20 on PC #3296)
 float CPedAcquaintanceScanner::ms_fThresholdDotProduct = 0.0f;
 uint32 CEventScanner::m_sDeadPedWalkingTimer = 0;
-CDecisionMakerTypes *CDecisionMakerTypes::m_pPedDecisionTypes;
 
 // Android's strcasecmp calls, by the CRT's own name: General.h's strcasecmp is the old name, which only the
 // original's files before AnimManager.cpp, its first direct reference, call (PC #3752)
@@ -2069,44 +2069,10 @@ inline CEventScanner::CEventScanner() : m_acquaintanceScanner(true, false, false
     m_startTime = CTimer::GetTimeInMilliseconds() + CGeneral::GetRandomNumberInRange(0, 3000);
 }
 
-// The PS2 constructor inlines both scanner initializers before setting the gang ped ranges (0x480AE0–0x480C20).
-CPedIntelligence::CPedIntelligence(CPed *pPed)
-    : m_pPed(pPed),
-      m_taskManager(pPed),
-      m_eventHandler(pPed),
-      m_eventGroup(pPed),
-      m_iDecisionMakerType(CDecisionMakerTypes::DEFAULT_DECISION_MAKER),
-      m_iDecisionMakerTypeInGroup(CDecisionMakerTypes::DEFAULT_DECISION_MAKER),
-      m_fHearingRange(ms_fSenseRange),
-      m_fSeeingRange(ms_fSenseRange),
-      m_iMaxNumFriendsToInform(3),
-      m_fMaxInformFriendDistance(15.0f),
-      m_fFollowNodeThresholdDistance(ms_fFollowNodeThresholdDistance),
-      m_iNextEventResponseSequence(-1),
-      m_iHighestPriorityEventType(CEventTypes::EVENT_NONE),
-      m_iHighestPriorityEventPriority(0),
-      m_iStaticCounter(0),
-      m_iNumFramesWithoutCollision(0)
-{
-    if (pPed->GetPedType() >= PEDTYPE_GANG1 && pPed->GetPedType() <= PEDTYPE_GANG10)
-    {
-        m_fSeeingRange = ms_fSenseRangeOfGangPeds;
-        m_fHearingRange = ms_fSenseRangeOfGangPeds;
-    }
-
-    for (int32 i = 0; i < NUM_INTERESTING_ENTITIES; i++)
-        m_pInterestingEntities[i] = NULL;
-}
-
 // nullsub_406 (Android's file has it just before CEventScanner::Clear): defined ahead of CPedIntelligence's
 // destructor, which inlines it on the PS2 (no call at 0x480C8C)
 CEventScanner::~CEventScanner()
 {
-}
-
-CPedIntelligence::~CPedIntelligence()
-{
-    GetPlayerRelationshipRecorder()->ClearRelationshipWithPlayer(m_pPed);
 }
 
 void CDecisionMakerTypes::FlushDecisionMakerEventResponse(const int iDecisionMakerIndex, const int iEventType)
@@ -2747,6 +2713,40 @@ void CEventScanner::ScanForEvents(CPed &ped)
             }
         }
     }
+}
+
+// The PS2 constructor inlines both scanner initializers before setting the gang ped ranges (0x480AE0–0x480C20).
+CPedIntelligence::CPedIntelligence(CPed *pPed)
+    : m_pPed(pPed),
+      m_taskManager(pPed),
+      m_eventHandler(pPed),
+      m_eventGroup(pPed),
+      m_iDecisionMakerType(CDecisionMakerTypes::DEFAULT_DECISION_MAKER),
+      m_iDecisionMakerTypeInGroup(CDecisionMakerTypes::DEFAULT_DECISION_MAKER),
+      m_fHearingRange(ms_fSenseRange),
+      m_fSeeingRange(ms_fSenseRange),
+      m_iMaxNumFriendsToInform(3),
+      m_fMaxInformFriendDistance(15.0f),
+      m_fFollowNodeThresholdDistance(ms_fFollowNodeThresholdDistance),
+      m_iNextEventResponseSequence(-1),
+      m_iHighestPriorityEventType(CEventTypes::EVENT_NONE),
+      m_iHighestPriorityEventPriority(0),
+      m_iStaticCounter(0),
+      m_iNumFramesWithoutCollision(0)
+{
+    if (pPed->GetPedType() >= PEDTYPE_GANG1 && pPed->GetPedType() <= PEDTYPE_GANG10)
+    {
+        m_fSeeingRange = ms_fSenseRangeOfGangPeds;
+        m_fHearingRange = ms_fSenseRangeOfGangPeds;
+    }
+
+    for (int32 i = 0; i < NUM_INTERESTING_ENTITIES; i++)
+        m_pInterestingEntities[i] = NULL;
+}
+
+CPedIntelligence::~CPedIntelligence()
+{
+    GetPlayerRelationshipRecorder()->ClearRelationshipWithPlayer(m_pPed);
 }
 
 void CEventScanner::Clear()

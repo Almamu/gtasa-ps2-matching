@@ -38,6 +38,52 @@ extern "C" void viBufEndPut(VideoInputBuffer *, int);
 extern "C" int viBufDelete(VideoInputBuffer *);
 extern "C" int sceMpegDelete(MpegDecoder *);
 
+// defined in movie_player_overlay.cpp, where the original has it (0x0089A460)
+extern "C" void switchThread();
+
+extern "C" int sceMpegCreate(MpegDecoder *, unsigned char *, int);
+
+enum MpegCallbackType
+{
+    MPEG_CALLBACK_ERROR = 0,
+    MPEG_CALLBACK_NO_DATA = 1,
+    MPEG_CALLBACK_STOP_DMA = 2,
+    MPEG_CALLBACK_RESTART_DMA = 3,
+    MPEG_CALLBACK_TIMESTAMP = 5
+};
+
+extern "C" int viBufCreate(VideoInputBuffer *, void *, void *, int, VideoTimestamp *, int);
+
+extern "C" int mpegError(MpegDecoder *, void *, void *);
+
+extern "C" int mpegNodata(MpegDecoder *, void *, void *);
+
+extern "C" int mpegStopDMA(MpegDecoder *, void *, void *);
+
+extern "C" int mpegRestartDMA(MpegDecoder *, void *, void *);
+
+extern "C" int mpegTS(MpegDecoder *, void *, void *);
+
+extern "C" MpegCallback sceMpegAddCallback(MpegDecoder *, int, MpegCallback, void *);
+
+extern "C" void videoDecReset(VideoDecoder *decoder);
+
+extern "C" int videoDecCreate(VideoDecoder *decoder, unsigned char *work, int workSize, void *input,
+                              void *dmaTags, int tagCount, VideoTimestamp *timestamps, int timestampCount)
+{
+    sceMpegCreate(&decoder->mpeg, work, workSize);
+
+    sceMpegAddCallback(&decoder->mpeg, MPEG_CALLBACK_ERROR, mpegError, 0);
+    sceMpegAddCallback(&decoder->mpeg, MPEG_CALLBACK_NO_DATA, mpegNodata, 0);
+    sceMpegAddCallback(&decoder->mpeg, MPEG_CALLBACK_STOP_DMA, mpegStopDMA, 0);
+    sceMpegAddCallback(&decoder->mpeg, MPEG_CALLBACK_RESTART_DMA, mpegRestartDMA, 0);
+    sceMpegAddCallback(&decoder->mpeg, MPEG_CALLBACK_TIMESTAMP, mpegTS, 0);
+
+    videoDecReset(decoder);
+    viBufCreate(&decoder->input, input, dmaTags, tagCount, timestamps, timestampCount);
+    return 1;
+}
+
 extern "C" int videoDecSetStream(VideoDecoder *decoder, int type, int channel, MpegCallback callback, void *data)
 {
     sceMpegAddStrCallback(&decoder->mpeg, type, channel, callback, data);
@@ -133,105 +179,8 @@ extern "C" int videoDecFlush(VideoDecoder *decoder)
     return 1;
 }
 
-extern "C" int sceMpegCreate(MpegDecoder *, unsigned char *, int);
-extern "C" MpegCallback sceMpegAddCallback(MpegDecoder *, int, MpegCallback, void *);
-extern "C" int mpegError(MpegDecoder *, void *, void *);
-extern "C" int mpegNodata(MpegDecoder *, void *, void *);
-extern "C" int mpegStopDMA(MpegDecoder *, void *, void *);
-extern "C" int mpegRestartDMA(MpegDecoder *, void *, void *);
-extern "C" int mpegTS(MpegDecoder *, void *, void *);
-extern "C" int viBufCreate(VideoInputBuffer *, void *, void *, int, VideoTimestamp *, int);
-
-enum MpegCallbackType
-{
-    MPEG_CALLBACK_ERROR = 0,
-    MPEG_CALLBACK_NO_DATA = 1,
-    MPEG_CALLBACK_STOP_DMA = 2,
-    MPEG_CALLBACK_RESTART_DMA = 3,
-    MPEG_CALLBACK_TIMESTAMP = 5
-};
-
-extern "C" int videoDecCreate(VideoDecoder *decoder, unsigned char *work, int workSize, void *input,
-                              void *dmaTags, int tagCount, VideoTimestamp *timestamps, int timestampCount)
-{
-    sceMpegCreate(&decoder->mpeg, work, workSize);
-
-    sceMpegAddCallback(&decoder->mpeg, MPEG_CALLBACK_ERROR, mpegError, 0);
-    sceMpegAddCallback(&decoder->mpeg, MPEG_CALLBACK_NO_DATA, mpegNodata, 0);
-    sceMpegAddCallback(&decoder->mpeg, MPEG_CALLBACK_STOP_DMA, mpegStopDMA, 0);
-    sceMpegAddCallback(&decoder->mpeg, MPEG_CALLBACK_RESTART_DMA, mpegRestartDMA, 0);
-    sceMpegAddCallback(&decoder->mpeg, MPEG_CALLBACK_TIMESTAMP, mpegTS, 0);
-
-    videoDecReset(decoder);
-    viBufCreate(&decoder->input, input, dmaTags, tagCount, timestamps, timestampCount);
-    return 1;
-}
-
-struct MpegErrorCallbackData
-{
-    int type;
-    const char *message;
-};
-
-struct MpegTimestampCallbackData
-{
-    int type;
-    long long pts;
-    long long dts;
-};
-
-extern "C" int printf(const char *, ...);
-extern "C" void switchThread();
-extern "C" int viBufAddDMA(VideoInputBuffer *);
-extern "C" int viBufStopDMA(VideoInputBuffer *);
-extern "C" int viBufRestartDMA(VideoInputBuffer *);
-extern "C" int viBufGetTs(VideoInputBuffer *, VideoTimestamp *);
-
-extern "C" int mpegError(MpegDecoder *, void *data, void *)
-{
-    MpegErrorCallbackData *error = static_cast<MpegErrorCallbackData *>(data);
-    printf("%s\n", error->message);
-    return 1;
-}
-
-extern "C" int mpegNodata(MpegDecoder *, void *, void *)
-{
-    switchThread();
-    viBufAddDMA(&gMoviePlaybackWork->decoder.input);
-    return 1;
-}
-
-extern "C" int mpegStopDMA(MpegDecoder *, void *, void *)
-{
-    viBufStopDMA(&gMoviePlaybackWork->decoder.input);
-    return 1;
-}
-
-extern "C" int mpegRestartDMA(MpegDecoder *, void *, void *)
-{
-    viBufRestartDMA(&gMoviePlaybackWork->decoder.input);
-    return 1;
-}
-
-extern "C" int mpegTS(MpegDecoder *, void *data, void *)
-{
-    MpegTimestampCallbackData *callback = static_cast<MpegTimestampCallbackData *>(data);
-    VideoTimestamp timestamp;
-    viBufGetTs(&gMoviePlaybackWork->decoder.input, &timestamp);
-    callback->pts = timestamp.pts;
-    callback->dts = timestamp.dts;
-    return 1;
-}
-
-extern "C" int RotateThreadReadyQueue(int priority);
-
-extern "C" void switchThread()
-{
-    const int defaultThreadPriority = 2;
-    RotateThreadReadyQueue(defaultThreadPriority);
-}
-
 extern "C" int viBufCount(VideoInputBuffer *);
+
 extern "C" int sceMpegIsRefBuffEmpty(MpegDecoder *);
 
 static inline int videoDecInputCount(VideoDecoder *decoder)
@@ -245,6 +194,7 @@ extern "C" int videoDecIsFlushed(VideoDecoder *decoder)
 }
 
 extern "C" int viBufReset(VideoInputBuffer *);
+
 extern "C" int decBs0(VideoDecoder *);
 
 extern "C" void videoDecMain(void *data)
@@ -262,10 +212,16 @@ extern "C" void videoDecMain(void *data)
     decoder->state = VIDEO_DECODER_END;
 }
 
+extern "C" int printf(const char *, ...);
+
 extern "C" int sceMpegIsEnd(MpegDecoder *);
+
 extern "C" int sceMpegGetPicture(MpegDecoder *, void *, int);
+
 extern "C" int sceMpegReset(MpegDecoder *);
+
 extern "C" void ErrMessage(const char *);
+
 extern "C" void setImageTag(unsigned int *, unsigned char *, int, int, int);
 
 extern "C" int decBs0(VideoDecoder *decoder)
@@ -310,6 +266,60 @@ extern "C" int decBs0(VideoDecoder *decoder)
 
     sceMpegReset(mpeg);
     return status;
+}
+
+struct MpegErrorCallbackData
+{
+    int type;
+    const char *message;
+};
+
+struct MpegTimestampCallbackData
+{
+    int type;
+    long long pts;
+    long long dts;
+};
+extern "C" void switchThread();
+extern "C" int viBufAddDMA(VideoInputBuffer *);
+extern "C" int viBufStopDMA(VideoInputBuffer *);
+extern "C" int viBufRestartDMA(VideoInputBuffer *);
+extern "C" int viBufGetTs(VideoInputBuffer *, VideoTimestamp *);
+
+extern "C" int mpegError(MpegDecoder *, void *data, void *)
+{
+    MpegErrorCallbackData *error = static_cast<MpegErrorCallbackData *>(data);
+    printf("%s\n", error->message);
+    return 1;
+}
+
+extern "C" int mpegNodata(MpegDecoder *, void *, void *)
+{
+    switchThread();
+    viBufAddDMA(&gMoviePlaybackWork->decoder.input);
+    return 1;
+}
+
+extern "C" int mpegStopDMA(MpegDecoder *, void *, void *)
+{
+    viBufStopDMA(&gMoviePlaybackWork->decoder.input);
+    return 1;
+}
+
+extern "C" int mpegRestartDMA(MpegDecoder *, void *, void *)
+{
+    viBufRestartDMA(&gMoviePlaybackWork->decoder.input);
+    return 1;
+}
+
+extern "C" int mpegTS(MpegDecoder *, void *data, void *)
+{
+    MpegTimestampCallbackData *callback = static_cast<MpegTimestampCallbackData *>(data);
+    VideoTimestamp timestamp;
+    viBufGetTs(&gMoviePlaybackWork->decoder.input, &timestamp);
+    callback->pts = timestamp.pts;
+    callback->dts = timestamp.dts;
+    return 1;
 }
 
 extern "C" void *memcpy(void *, const void *, unsigned int);

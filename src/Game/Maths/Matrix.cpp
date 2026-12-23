@@ -68,8 +68,12 @@ void CMatrix::Detach()
     m_pRwMat = NULL;
 }
 
-// called, not inlined, by Update (10ece0)
-#pragma auto_inline off
+// Update, UpdateRW and operator= follow Detach, as the original's addresses have them (0x10ECD0-0x10EDF0)
+void CMatrix::Update()
+{
+    UpdateMatrix(m_pRwMat);
+}
+
 void CMatrix::UpdateMatrix(RwMatrix *pMatrix)
 {
     xx = pMatrix->right.x;
@@ -85,12 +89,64 @@ void CMatrix::UpdateMatrix(RwMatrix *pMatrix)
     ty = pMatrix->pos.y;
     tz = pMatrix->pos.z;
 }
-#pragma auto_inline on
+
+void CMatrix::UpdateRW() const
+{
+    if (m_pRwMat)
+        UpdateRwMatrix(m_pRwMat);
+}
+
+// After UpdateRW, which calls it (0x10ed50), and ahead of operator=, which inlines it (0x10edf0): the PS2's order
+void CMatrix::UpdateRwMatrix(RwMatrix *pRwMatrix) const
+{
+    pRwMatrix->right.x = xx;
+    pRwMatrix->right.y = yx;
+    pRwMatrix->right.z = zx;
+    pRwMatrix->up.x = xy;
+    pRwMatrix->up.y = yy;
+    pRwMatrix->up.z = zy;
+    pRwMatrix->at.x = xz;
+    pRwMatrix->at.y = yz;
+    pRwMatrix->at.z = zz;
+    pRwMatrix->pos.x = tx;
+    pRwMatrix->pos.y = ty;
+    pRwMatrix->pos.z = tz;
+    RwMatrixUpdate(pRwMatrix);
+}
+
+#pragma push
+#pragma inline_depth(8)
+// Hand-written copy on the PS2 (10edf0), as the copy constructor's: the 64 bytes in quadwords with this matrix's own
+// RwMatrix pointer and owner flag read first and put back, then UpdateRW, its pointer tested twice
+CMatrix &CMatrix::operator=(const CMatrix &m)
+{
+    asm
+    {
+        lq t0, 0(a1)
+        lq t1, 16(a1)
+        lq t2, 32(a1)
+        lq t3, 48(a1)
+        lw t4, 12(a0)
+        lw t5, 28(a0)
+        sq t0, 0(a0)
+        sq t1, 16(a0)
+        sq t2, 32(a0)
+        sq t3, 48(a0)
+        sw t4, 12(a0)
+        sw t5, 28(a0)
+    }
+    if (m_pRwMat)
+        UpdateRW();
+    return *this;
+}
 
 void CMatrix::CopyOnlyMatrix(const CMatrix &m)
 {
     memcpy(this, &m, sizeof(RwMatrix));
 }
+
+// after CopyOnlyMatrix: Metrowerks compiles operator= when the next function starts
+#pragma pop
 
 CMatrix &CMatrix::operator+=(const CMatrix &m)
 {
@@ -289,6 +345,53 @@ void CMatrix::SetRotate(float ax, float ay, float az)
     tx = 0.0f;
     ty = 0.0f;
     tz = 0.0f;
+}
+
+// Hand-written on the PS2 (10f310): the quaternion's products in the FPU's multiply-accumulate, a column at a time
+asm void CMatrix::SetRotate(const CQuaternion &q)
+{
+    .set noreorder
+    lwc1       f1, 0x0(a1)
+    lwc1       f2, 0x4(a1)
+    lwc1       f3, 0x8(a1)
+    lwc1       f4, 0xC(a1)
+    add.s      f5, f1, f1
+    add.s      f6, f2, f2
+    add.s      f7, f3, f3
+    lui        t0, 0x3f80
+    mtc1       t0, f8
+    nop
+    mula.s     f8, f8
+    msuba.s    f2, f6
+    msub.s     f9, f3, f7
+    mula.s     f1, f6
+    msub.s     f10, f4, f7
+    mula.s     f1, f7
+    madd.s     f11, f4, f6
+    swc1       f9, 0x0(a0)
+    swc1       f10, 0x10(a0)
+    swc1       f11, 0x20(a0)
+    mula.s     f1, f6
+    madd.s     f9, f4, f7
+    mula.s     f8, f8
+    msuba.s    f1, f5
+    msub.s     f10, f3, f7
+    mula.s     f2, f7
+    msub.s     f11, f4, f5
+    swc1       f9, 0x4(a0)
+    swc1       f10, 0x14(a0)
+    swc1       f11, 0x24(a0)
+    mula.s     f1, f7
+    msub.s     f9, f4, f6
+    mula.s     f2, f7
+    madd.s     f10, f4, f5
+    mula.s     f8, f8
+    msuba.s    f1, f5
+    msub.s     f11, f2, f6
+    swc1       f9, 0x8(a0)
+    swc1       f10, 0x18(a0)
+    jr         ra
+    swc1      f11, 0x28(a0)
 }
 
 void CMatrix::RotateX(float a)
@@ -677,110 +780,4 @@ void CCompressedMatrixNotAligned::CompressFromFullMatrix(CMatrix &Matrix)
     CoorX = Matrix.tx;
     CoorY = Matrix.ty;
     CoorZ = Matrix.tz;
-}
-
-// Update, UpdateRW, operator= and SetRotate(const CQuaternion &) are defined here, after the functions they call, as
-// the original's addresses have them (59bb60 to 59bbf0, after CompressFromFullMatrix and ahead of the constructors).
-// Android and libGTASA define them higher up (Matrix.cpp 118, 146, 175 and 344), where cl holds the first three to the
-// unit's end on the callees below them; without the precompiled header (PC #3750) nothing holds SetRotate there, and it
-// came out ahead of its place
-void CMatrix::Update()
-{
-    UpdateMatrix(m_pRwMat);
-}
-
-void CMatrix::UpdateRW() const
-{
-    if (m_pRwMat)
-        UpdateRwMatrix(m_pRwMat);
-}
-
-// After UpdateRW, which calls it (0x10ed50), and ahead of operator=, which inlines it (0x10edf0): the PS2's order
-void CMatrix::UpdateRwMatrix(RwMatrix *pRwMatrix) const
-{
-    pRwMatrix->right.x = xx;
-    pRwMatrix->right.y = yx;
-    pRwMatrix->right.z = zx;
-    pRwMatrix->up.x = xy;
-    pRwMatrix->up.y = yy;
-    pRwMatrix->up.z = zy;
-    pRwMatrix->at.x = xz;
-    pRwMatrix->at.y = yz;
-    pRwMatrix->at.z = zz;
-    pRwMatrix->pos.x = tx;
-    pRwMatrix->pos.y = ty;
-    pRwMatrix->pos.z = tz;
-    RwMatrixUpdate(pRwMatrix);
-}
-
-#pragma inline_depth(8)
-// Hand-written copy on the PS2 (10edf0), as the copy constructor's: the 64 bytes in quadwords with this matrix's own
-// RwMatrix pointer and owner flag read first and put back, then UpdateRW, its pointer tested twice
-CMatrix &CMatrix::operator=(const CMatrix &m)
-{
-    asm
-    {
-        lq t0, 0(a1)
-        lq t1, 16(a1)
-        lq t2, 32(a1)
-        lq t3, 48(a1)
-        lw t4, 12(a0)
-        lw t5, 28(a0)
-        sq t0, 0(a0)
-        sq t1, 16(a0)
-        sq t2, 32(a0)
-        sq t3, 48(a0)
-        sw t4, 12(a0)
-        sw t5, 28(a0)
-    }
-    if (m_pRwMat)
-        UpdateRW();
-    return *this;
-}
-
-// Hand-written on the PS2 (10f310): the quaternion's products in the FPU's multiply-accumulate, a column at a time
-asm void CMatrix::SetRotate(const CQuaternion &q)
-{
-    .set noreorder
-    lwc1       f1, 0x0(a1)
-    lwc1       f2, 0x4(a1)
-    lwc1       f3, 0x8(a1)
-    lwc1       f4, 0xC(a1)
-    add.s      f5, f1, f1
-    add.s      f6, f2, f2
-    add.s      f7, f3, f3
-    lui        t0, 0x3f80
-    mtc1       t0, f8
-    nop
-    mula.s     f8, f8
-    msuba.s    f2, f6
-    msub.s     f9, f3, f7
-    mula.s     f1, f6
-    msub.s     f10, f4, f7
-    mula.s     f1, f7
-    madd.s     f11, f4, f6
-    swc1       f9, 0x0(a0)
-    swc1       f10, 0x10(a0)
-    swc1       f11, 0x20(a0)
-    mula.s     f1, f6
-    madd.s     f9, f4, f7
-    mula.s     f8, f8
-    msuba.s    f1, f5
-    msub.s     f10, f3, f7
-    mula.s     f2, f7
-    msub.s     f11, f4, f5
-    swc1       f9, 0x4(a0)
-    swc1       f10, 0x14(a0)
-    swc1       f11, 0x24(a0)
-    mula.s     f1, f7
-    msub.s     f9, f4, f6
-    mula.s     f2, f7
-    madd.s     f10, f4, f5
-    mula.s     f8, f8
-    msuba.s    f1, f5
-    msub.s     f11, f2, f6
-    swc1       f9, 0x8(a0)
-    swc1       f10, 0x18(a0)
-    jr         ra
-    swc1      f11, 0x28(a0)
 }

@@ -25,21 +25,25 @@ float gfRocketFrequencyVariations[3] = {1.08f, 1.0f, 0.92f};
 // No UpdateParameters of its own on the PS2, nor PC's fog horn and waterfall sounds it forgets: the class's vtable
 // (663040) has CAEWeaponAudioEntity's
 
-// The PS2's (0x5987d0) picks with CGeneral's random numbers, and each weapon's delay is fixed
-void CAEGlobalWeaponAudioEntity::PickAmbientGunFire(Int32 &GunShots, eWeaponType &Weapon, Int32 &Delay)
+void CAEGlobalWeaponAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, eWeaponType WeaponType,
+                                               CPhysical *pParentPhysical)
 {
-    switch (CGeneral::GetRandomNumberInRange(0, 2))
+    if (pParentPhysical)
     {
-    case 0:
-        GunShots = CGeneral::GetRandomNumberInRange(4, 15);
-        Weapon = WEAPONTYPE_AK47;
-        Delay = 250;
-        break;
-    case 1:
-        GunShots = CGeneral::GetRandomNumberInRange(2, 5);
-        Weapon = WEAPONTYPE_PISTOL;
-        Delay = 800;
-        break;
+        switch (AudioEvent)
+        {
+        case AUDIO_EVENT_WEAPON_FIRE:
+        case AUDIO_EVENT_WEAPON_FIRE_PLANE:
+            WeaponFire(WeaponType, pParentPhysical, AudioEvent);
+            break;
+        case AUDIO_EVENT_WEAPON_RELOAD_A:
+        case AUDIO_EVENT_WEAPON_RELOAD_B:
+            WeaponReload(WeaponType, pParentPhysical, AudioEvent);
+            break;
+        case AUDIO_EVENT_PROJECTILE_FIRE:
+            ProjectileFire(WeaponType, pParentPhysical, AudioEvent);
+            break;
+        }
     }
 }
 
@@ -135,25 +139,21 @@ void CAEGlobalWeaponAudioEntity::ServiceAmbientGunFire()
     }
 }
 
-void CAEGlobalWeaponAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, eWeaponType WeaponType,
-                                               CPhysical *pParentPhysical)
+// The PS2's (0x5987d0) picks with CGeneral's random numbers, and each weapon's delay is fixed
+void CAEGlobalWeaponAudioEntity::PickAmbientGunFire(Int32 &GunShots, eWeaponType &Weapon, Int32 &Delay)
 {
-    if (pParentPhysical)
+    switch (CGeneral::GetRandomNumberInRange(0, 2))
     {
-        switch (AudioEvent)
-        {
-        case AUDIO_EVENT_WEAPON_FIRE:
-        case AUDIO_EVENT_WEAPON_FIRE_PLANE:
-            WeaponFire(WeaponType, pParentPhysical, AudioEvent);
-            break;
-        case AUDIO_EVENT_WEAPON_RELOAD_A:
-        case AUDIO_EVENT_WEAPON_RELOAD_B:
-            WeaponReload(WeaponType, pParentPhysical, AudioEvent);
-            break;
-        case AUDIO_EVENT_PROJECTILE_FIRE:
-            ProjectileFire(WeaponType, pParentPhysical, AudioEvent);
-            break;
-        }
+    case 0:
+        GunShots = CGeneral::GetRandomNumberInRange(4, 15);
+        Weapon = WEAPONTYPE_AK47;
+        Delay = 250;
+        break;
+    case 1:
+        GunShots = CGeneral::GetRandomNumberInRange(2, 5);
+        Weapon = WEAPONTYPE_PISTOL;
+        Delay = 800;
+        break;
     }
 }
 

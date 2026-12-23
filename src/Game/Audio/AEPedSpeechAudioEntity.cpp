@@ -51,7 +51,6 @@
 // 60 m (3600.0f squared), volume and roll-off. Positional subscripts follow s_Conversation's rows and
 // the context volume offsets, listed at their definitions
 
-
 UInt32 gGlobalSpeechContextNextPlayTime[CONTEXT_GLOBAL_END];
 
 Int16 CAEPedSpeechAudioEntity::s_PhraseMemory[PED_SPEECH_PHRASE_MEMORY_SIZE][2];
@@ -2085,7 +2084,6 @@ float CAEPedSpeechAudioEntity::GetSpeechContextVolumeOffset(Int16 GlobalSpeechCo
 #pragma auto_inline off
 #pragma auto_inline on
 
-
 // TODO(#414): Recover the original helper declarations for the out-of-line PS2 calls.
 #pragma push
 #pragma dont_inline on
@@ -2111,7 +2109,6 @@ inline void CAEPedSpeechAudioEntity::LoadAndPlaySpeech(UInt32 StartTimeDelay)
     }
 }
 #pragma auto_inline on
-
 
 CAEPedlessSpeechAudioEntity::CAEPedlessSpeechAudioEntity()
 {

@@ -54,6 +54,74 @@ extern "C" int viBufCreate(VideoInputBuffer *buffer, unsigned char *data, void *
     return 1;
 }
 
+extern "C" int DIntr();
+extern "C" int EIntr();
+extern "C" int DeleteSema(int);
+
+static inline volatile unsigned int &register32(unsigned int address)
+{
+    return *reinterpret_cast<volatile unsigned int *>(address);
+}
+
+static inline void setDmaControl(unsigned int channel, unsigned int value)
+{
+    const unsigned int dmaPauseMask = 0x10000;
+    DIntr();
+    register32(DMA_ENABLE_WRITE) = register32(DMA_ENABLE_READ) | dmaPauseMask;
+    register32(channel) = value;
+    register32(DMA_ENABLE_WRITE) = register32(DMA_ENABLE_READ) & ~dmaPauseMask;
+    EIntr();
+}
+
+struct VideoDmaTag
+{
+    unsigned long long addressAndControl;
+    unsigned long long transferData;
+};
+
+static inline unsigned int dmaAddress(const void *address)
+{
+    return reinterpret_cast<unsigned int>(address) & 0x0FFFFFFF;
+}
+
+static inline void setVideoDmaTag(VideoDmaTag *tag, unsigned int address, unsigned int id, unsigned int qwords)
+{
+    tag->addressAndControl = (static_cast<unsigned long long>(address) << 32)
+        | (static_cast<unsigned long long>(id) << 28) | qwords;
+}
+
+extern "C" int viBufReset(VideoInputBuffer *buffer)
+{
+    int i;
+    buffer->dmaStart = 0;
+    buffer->dmaCount = 0;
+    buffer->readBytes = 0;
+    buffer->active = 1;
+    buffer->timestampCount = 0;
+    buffer->timestampWrite = 0;
+
+    for (i = 0; i < buffer->timestampCapacity; ++i)
+    {
+        buffer->timestamps[i].pts = -1;
+        buffer->timestamps[i].dts = -1;
+        buffer->timestamps[i].position = 0;
+        buffer->timestamps[i].length = 0;
+    }
+
+    for (i = 0; i < buffer->tagCount; ++i)
+    {
+        setVideoDmaTag(static_cast<VideoDmaTag *>(buffer->dmaTags) + i,
+            dmaAddress(buffer->data + VIDEO_INPUT_BLOCK_SIZE * i), DMA_TAG_REFERENCE, VIDEO_INPUT_BLOCK_SIZE / 16);
+    }
+    setVideoDmaTag(static_cast<VideoDmaTag *>(buffer->dmaTags) + i, dmaAddress(buffer->dmaTags), DMA_TAG_NEXT, 0);
+
+    register32(DMA_INPUT_QUADWORDS) = 0;
+    register32(DMA_INPUT_MEMORY_ADDRESS) = dmaAddress(buffer->data);
+    register32(DMA_INPUT_TAG_ADDRESS) = dmaAddress(buffer->dmaTags);
+    setDmaControl(DMA_INPUT_CONTROL, DMA_INPUT_CHAIN);
+    return 1;
+}
+
 extern "C" void viBufBeginPut(VideoInputBuffer *buffer, unsigned char **first, int *firstLength,
                               unsigned char **second, int *secondLength)
 {
@@ -87,6 +155,210 @@ extern "C" void viBufEndPut(VideoInputBuffer *buffer, int count)
     buffer->readBytes += count;
     buffer->bytesSent += count;
     SignalSema(buffer->semaphore);
+}
+
+extern "C" void ErrMessage(const char *);
+
+extern "C" int viBufAddDMA(VideoInputBuffer *buffer)
+{
+    const unsigned int dmaStartBit = 0x100;
+    unsigned int control;
+    unsigned int address;
+    int index;
+    int consumed;
+    int tagCount;
+    int updatedChain = 0;
+    WaitSema(buffer->semaphore);
+    if (!buffer->active)
+    {
+        ErrMessage("DMA ADD not active\n");
+        return 0;
+    }
+
+    setDmaControl(DMA_INPUT_CONTROL, DMA_INPUT_CHAIN);
+    control = register32(DMA_INPUT_CONTROL);
+    tagCount = buffer->tagCount;
+    unsigned int endTag = dmaAddress(static_cast<VideoDmaTag *>(buffer->dmaTags) + (tagCount + 1));
+    address = register32(DMA_INPUT_MEMORY_ADDRESS);
+    index = address == endTag
+        ? 0 : (address - reinterpret_cast<unsigned int>(buffer->data)) / VIDEO_INPUT_BLOCK_SIZE;
+    consumed = (index + tagCount - buffer->dmaStart) % tagCount;
+    buffer->dmaStart = (buffer->dmaStart + consumed) % tagCount;
+    buffer->dmaCount -= consumed;
+
+    int firstBlock = (buffer->dmaStart + buffer->dmaCount) % buffer->tagCount;
+    int newBlocks = buffer->readBytes / VIDEO_INPUT_BLOCK_SIZE;
+    buffer->readBytes %= VIDEO_INPUT_BLOCK_SIZE;
+    if (newBlocks > 0)
+    {
+        int last = (buffer->dmaStart + buffer->dmaCount - 1 + buffer->tagCount) % buffer->tagCount;
+        setVideoDmaTag(static_cast<VideoDmaTag *>(buffer->dmaTags) + last,
+            reinterpret_cast<unsigned int>(buffer->data + VIDEO_INPUT_BLOCK_SIZE * last), DMA_TAG_REFERENCE, VIDEO_INPUT_BLOCK_SIZE / 16);
+        updatedChain = 1;
+    }
+
+    index = firstBlock;
+    for (int i = 0; i < newBlocks; ++i)
+    {
+        unsigned long long dataAddress =
+            static_cast<unsigned long long>(reinterpret_cast<unsigned int>(buffer->data + VIDEO_INPUT_BLOCK_SIZE * index)) << 32;
+        unsigned int id = i == newBlocks - 1 ? 0 : DMA_TAG_REFERENCE;
+        VideoDmaTag *tag = static_cast<VideoDmaTag *>(buffer->dmaTags) + index;
+        tag->addressAndControl = dataAddress | (static_cast<unsigned long long>(id) << 28) | VIDEO_INPUT_BLOCK_SIZE / 16;
+        index = (index + 1) % buffer->tagCount;
+    }
+
+    buffer->dmaCount += newBlocks;
+    if (buffer->dmaCount)
+    {
+        if (updatedChain)
+            control = (control & 0x0FFFFFFF) | (DMA_TAG_REFERENCE << 28);
+        setDmaControl(DMA_INPUT_CONTROL, control | dmaStartBit);
+    }
+    SignalSema(buffer->semaphore);
+    return 1;
+}
+
+extern "C" int viBufStopDMA(VideoInputBuffer *buffer)
+{
+    WaitSema(buffer->semaphore);
+    buffer->active = 0;
+    setDmaControl(DMA_INPUT_CONTROL, DMA_INPUT_CHAIN);
+
+    buffer->dmaEnvironment[0] = register32(DMA_INPUT_MEMORY_ADDRESS);
+    buffer->dmaEnvironment[1] = register32(DMA_INPUT_TAG_ADDRESS);
+    buffer->dmaEnvironment[2] = register32(DMA_INPUT_QUADWORDS);
+    buffer->dmaEnvironment[3] = register32(DMA_INPUT_CONTROL);
+
+    // The IPU output FIFO drains before the output DMA channel stops (0x0089B714).
+    while (register32(IPU_CONTROL) & 0xF0)
+    {
+    }
+
+    setDmaControl(DMA_OUTPUT_CONTROL, 0);
+    buffer->dmaEnvironment[4] = register32(DMA_OUTPUT_MEMORY_ADDRESS);
+    buffer->dmaEnvironment[5] = register32(DMA_OUTPUT_QUADWORDS);
+    buffer->dmaEnvironment[6] = register32(DMA_OUTPUT_CONTROL);
+    buffer->dmaEnvironment[7] = register32(IPU_BIT_POSITION);
+    buffer->dmaEnvironment[8] = register32(IPU_CONTROL);
+    SignalSema(buffer->semaphore);
+    return 1;
+}
+
+#define VIDEO_DMA_DATA_ADDRESS(buffer, index) \
+    (reinterpret_cast<unsigned int>(buffer->data) + VIDEO_INPUT_BLOCK_SIZE * (index))
+#define VIDEO_DMA_WRAP_ADDRESS(buffer, address) \
+    (VIDEO_DMA_DATA_ADDRESS(buffer, 0) + (((address) - VIDEO_DMA_DATA_ADDRESS(buffer, 0)) % (VIDEO_INPUT_BLOCK_SIZE * buffer->tagCount)))
+#define VIDEO_DMA_INDEX_IN_REGION(index, start, count, size) \
+    (0 <= (((index) + (size) - (start)) % (size)) && (((index) + (size) - (start)) % (size)) < (count))
+
+static inline unsigned int videoDmaTagAddress(VideoInputBuffer *buffer, int index)
+{
+    return dmaAddress(static_cast<VideoDmaTag *>(buffer->dmaTags) + index);
+}
+
+static inline int dmaBufferIndex(VideoInputBuffer *buffer, void *address)
+{
+    if (reinterpret_cast<unsigned int>(address) == videoDmaTagAddress(buffer, buffer->tagCount + 1))
+        return 0;
+    return (reinterpret_cast<unsigned int>(address) - VIDEO_DMA_DATA_ADDRESS(buffer, 0)) / VIDEO_INPUT_BLOCK_SIZE;
+}
+
+extern "C" int viBufRestartDMA(VideoInputBuffer *buffer)
+{
+    const unsigned int dmaStartBit = 0x100;
+    const unsigned int ipuCommand = 0x10002000;
+    const int referenceEndTag = 0;
+    int bitPosition = buffer->dmaEnvironment[7] & 0x7F;
+    int fifoPosition = (buffer->dmaEnvironment[7] >> 16) & 3;
+    int fifoCount = (buffer->dmaEnvironment[7] >> 8) & 15;
+    unsigned int memoryAddress = buffer->dmaEnvironment[0] - ((fifoPosition + fifoCount) << 4);
+    unsigned int qwordCount = buffer->dmaEnvironment[2] + (fifoPosition + fifoCount);
+    unsigned int tagAddress = buffer->dmaEnvironment[1];
+    unsigned int inputControl = buffer->dmaEnvironment[3] | dmaStartBit;
+    int index;
+    int nextIndex;
+    int tagId;
+
+    WaitSema(buffer->semaphore);
+
+    // Recover the previous DMA tag when the IPU read past a block boundary.
+    if (memoryAddress < reinterpret_cast<unsigned int>(buffer->data))
+    {
+        qwordCount = (VIDEO_DMA_DATA_ADDRESS(buffer, 0) - memoryAddress) >> 4;
+        memoryAddress += static_cast<unsigned int>(buffer->tagCount * VIDEO_INPUT_BLOCK_SIZE);
+        tagAddress = videoDmaTagAddress(buffer, 0);
+        const bool startsAtRingBoundary = buffer->dmaEnvironment[0] == VIDEO_DMA_DATA_ADDRESS(buffer, 0)
+            || buffer->dmaEnvironment[0] == VIDEO_DMA_DATA_ADDRESS(buffer, buffer->tagCount);
+        tagId = startsAtRingBoundary ? referenceEndTag : DMA_TAG_REFERENCE;
+        inputControl = (buffer->dmaEnvironment[3] & 0x0FFFFFFF) | (tagId << 28) | dmaStartBit;
+
+        if (!VIDEO_DMA_INDEX_IN_REGION(0, buffer->dmaStart, buffer->dmaCount, buffer->tagCount))
+        {
+            buffer->dmaStart = buffer->tagCount - 1;
+            ++buffer->dmaCount;
+        }
+    }
+    else if ((index = dmaBufferIndex(buffer, reinterpret_cast<void *>(buffer->dmaEnvironment[0])))
+        != (nextIndex = dmaBufferIndex(buffer, reinterpret_cast<void *>(memoryAddress))))
+    {
+        tagAddress = videoDmaTagAddress(buffer, index);
+        qwordCount = (VIDEO_DMA_DATA_ADDRESS(buffer, index) - memoryAddress) >> 4;
+        tagId = VIDEO_DMA_WRAP_ADDRESS(buffer, buffer->dmaEnvironment[0])
+            == VIDEO_DMA_DATA_ADDRESS(buffer, (buffer->dmaStart + buffer->dmaCount) % buffer->tagCount)
+            ? referenceEndTag : DMA_TAG_REFERENCE;
+        inputControl = (buffer->dmaEnvironment[3] & 0x0FFFFFFF) | (tagId << 28) | dmaStartBit;
+
+        if (!VIDEO_DMA_INDEX_IN_REGION(nextIndex, buffer->dmaStart, buffer->dmaCount, buffer->tagCount))
+        {
+            buffer->dmaStart = nextIndex;
+            ++buffer->dmaCount;
+        }
+    }
+
+    if (buffer->dmaEnvironment[4] && buffer->dmaEnvironment[5])
+    {
+        register32(DMA_OUTPUT_MEMORY_ADDRESS) = buffer->dmaEnvironment[4];
+        register32(DMA_OUTPUT_QUADWORDS) = buffer->dmaEnvironment[5];
+        setDmaControl(DMA_OUTPUT_CONTROL, buffer->dmaEnvironment[6] | dmaStartBit);
+    }
+
+    if (buffer->dmaCount)
+    {
+        while (static_cast<int>(register32(IPU_CONTROL)) < 0)
+        {
+        }
+        // Clear the IPU bitstream at its saved bit position.
+        register32(ipuCommand) = bitPosition;
+        while (static_cast<int>(register32(IPU_CONTROL)) < 0)
+        {
+        }
+    }
+
+    register32(DMA_INPUT_MEMORY_ADDRESS) = memoryAddress;
+    register32(DMA_INPUT_TAG_ADDRESS) = tagAddress;
+    register32(DMA_INPUT_QUADWORDS) = qwordCount;
+    if (buffer->dmaCount)
+        setDmaControl(DMA_INPUT_CONTROL, inputControl);
+
+    register32(IPU_CONTROL) = buffer->dmaEnvironment[8];
+    buffer->active = 1;
+    SignalSema(buffer->semaphore);
+    return 1;
+}
+
+#undef VIDEO_DMA_DATA_ADDRESS
+#undef VIDEO_DMA_WRAP_ADDRESS
+#undef VIDEO_DMA_INDEX_IN_REGION
+
+extern "C" int viBufDelete(VideoInputBuffer *buffer)
+{
+    setDmaControl(DMA_INPUT_CONTROL, DMA_INPUT_CHAIN);
+    register32(DMA_INPUT_QUADWORDS) = 0;
+    register32(DMA_INPUT_MEMORY_ADDRESS) = 0;
+    register32(DMA_INPUT_TAG_ADDRESS) = 0;
+    DeleteSema(buffer->semaphore);
+    return 1;
 }
 
 extern "C" int viBufCount(VideoInputBuffer *buffer)
@@ -216,274 +488,3 @@ extern "C" int viBufGetTs(VideoInputBuffer *buffer, VideoTimestamp *timestamp)
     SignalSema(buffer->semaphore);
     return 1;
 }
-
-extern "C" int DIntr();
-extern "C" int EIntr();
-extern "C" int DeleteSema(int);
-
-static inline volatile unsigned int &register32(unsigned int address)
-{
-    return *reinterpret_cast<volatile unsigned int *>(address);
-}
-
-static inline void setDmaControl(unsigned int channel, unsigned int value)
-{
-    const unsigned int dmaPauseMask = 0x10000;
-    DIntr();
-    register32(DMA_ENABLE_WRITE) = register32(DMA_ENABLE_READ) | dmaPauseMask;
-    register32(channel) = value;
-    register32(DMA_ENABLE_WRITE) = register32(DMA_ENABLE_READ) & ~dmaPauseMask;
-    EIntr();
-}
-
-extern "C" int viBufDelete(VideoInputBuffer *buffer)
-{
-    setDmaControl(DMA_INPUT_CONTROL, DMA_INPUT_CHAIN);
-    register32(DMA_INPUT_QUADWORDS) = 0;
-    register32(DMA_INPUT_MEMORY_ADDRESS) = 0;
-    register32(DMA_INPUT_TAG_ADDRESS) = 0;
-    DeleteSema(buffer->semaphore);
-    return 1;
-}
-
-struct VideoDmaTag
-{
-    unsigned long long addressAndControl;
-    unsigned long long transferData;
-};
-
-static inline unsigned int dmaAddress(const void *address)
-{
-    return reinterpret_cast<unsigned int>(address) & 0x0FFFFFFF;
-}
-
-static inline void setVideoDmaTag(VideoDmaTag *tag, unsigned int address, unsigned int id, unsigned int qwords)
-{
-    tag->addressAndControl = (static_cast<unsigned long long>(address) << 32)
-        | (static_cast<unsigned long long>(id) << 28) | qwords;
-}
-
-extern "C" int viBufReset(VideoInputBuffer *buffer)
-{
-    int i;
-    buffer->dmaStart = 0;
-    buffer->dmaCount = 0;
-    buffer->readBytes = 0;
-    buffer->active = 1;
-    buffer->timestampCount = 0;
-    buffer->timestampWrite = 0;
-
-    for (i = 0; i < buffer->timestampCapacity; ++i)
-    {
-        buffer->timestamps[i].pts = -1;
-        buffer->timestamps[i].dts = -1;
-        buffer->timestamps[i].position = 0;
-        buffer->timestamps[i].length = 0;
-    }
-
-    for (i = 0; i < buffer->tagCount; ++i)
-    {
-        setVideoDmaTag(static_cast<VideoDmaTag *>(buffer->dmaTags) + i,
-            dmaAddress(buffer->data + VIDEO_INPUT_BLOCK_SIZE * i), DMA_TAG_REFERENCE, VIDEO_INPUT_BLOCK_SIZE / 16);
-    }
-    setVideoDmaTag(static_cast<VideoDmaTag *>(buffer->dmaTags) + i, dmaAddress(buffer->dmaTags), DMA_TAG_NEXT, 0);
-
-    register32(DMA_INPUT_QUADWORDS) = 0;
-    register32(DMA_INPUT_MEMORY_ADDRESS) = dmaAddress(buffer->data);
-    register32(DMA_INPUT_TAG_ADDRESS) = dmaAddress(buffer->dmaTags);
-    setDmaControl(DMA_INPUT_CONTROL, DMA_INPUT_CHAIN);
-    return 1;
-}
-
-extern "C" int viBufStopDMA(VideoInputBuffer *buffer)
-{
-    WaitSema(buffer->semaphore);
-    buffer->active = 0;
-    setDmaControl(DMA_INPUT_CONTROL, DMA_INPUT_CHAIN);
-
-    buffer->dmaEnvironment[0] = register32(DMA_INPUT_MEMORY_ADDRESS);
-    buffer->dmaEnvironment[1] = register32(DMA_INPUT_TAG_ADDRESS);
-    buffer->dmaEnvironment[2] = register32(DMA_INPUT_QUADWORDS);
-    buffer->dmaEnvironment[3] = register32(DMA_INPUT_CONTROL);
-
-    // The IPU output FIFO drains before the output DMA channel stops (0x0089B714).
-    while (register32(IPU_CONTROL) & 0xF0)
-    {
-    }
-
-    setDmaControl(DMA_OUTPUT_CONTROL, 0);
-    buffer->dmaEnvironment[4] = register32(DMA_OUTPUT_MEMORY_ADDRESS);
-    buffer->dmaEnvironment[5] = register32(DMA_OUTPUT_QUADWORDS);
-    buffer->dmaEnvironment[6] = register32(DMA_OUTPUT_CONTROL);
-    buffer->dmaEnvironment[7] = register32(IPU_BIT_POSITION);
-    buffer->dmaEnvironment[8] = register32(IPU_CONTROL);
-    SignalSema(buffer->semaphore);
-    return 1;
-}
-extern "C" void ErrMessage(const char *);
-
-extern "C" int viBufAddDMA(VideoInputBuffer *buffer)
-{
-    const unsigned int dmaStartBit = 0x100;
-    unsigned int control;
-    unsigned int address;
-    int index;
-    int consumed;
-    int tagCount;
-    int updatedChain = 0;
-    WaitSema(buffer->semaphore);
-    if (!buffer->active)
-    {
-        ErrMessage("DMA ADD not active\n");
-        return 0;
-    }
-
-    setDmaControl(DMA_INPUT_CONTROL, DMA_INPUT_CHAIN);
-    control = register32(DMA_INPUT_CONTROL);
-    tagCount = buffer->tagCount;
-    unsigned int endTag = dmaAddress(static_cast<VideoDmaTag *>(buffer->dmaTags) + (tagCount + 1));
-    address = register32(DMA_INPUT_MEMORY_ADDRESS);
-    index = address == endTag
-        ? 0 : (address - reinterpret_cast<unsigned int>(buffer->data)) / VIDEO_INPUT_BLOCK_SIZE;
-    consumed = (index + tagCount - buffer->dmaStart) % tagCount;
-    buffer->dmaStart = (buffer->dmaStart + consumed) % tagCount;
-    buffer->dmaCount -= consumed;
-
-    int firstBlock = (buffer->dmaStart + buffer->dmaCount) % buffer->tagCount;
-    int newBlocks = buffer->readBytes / VIDEO_INPUT_BLOCK_SIZE;
-    buffer->readBytes %= VIDEO_INPUT_BLOCK_SIZE;
-    if (newBlocks > 0)
-    {
-        int last = (buffer->dmaStart + buffer->dmaCount - 1 + buffer->tagCount) % buffer->tagCount;
-        setVideoDmaTag(static_cast<VideoDmaTag *>(buffer->dmaTags) + last,
-            reinterpret_cast<unsigned int>(buffer->data + VIDEO_INPUT_BLOCK_SIZE * last), DMA_TAG_REFERENCE, VIDEO_INPUT_BLOCK_SIZE / 16);
-        updatedChain = 1;
-    }
-
-    index = firstBlock;
-    for (int i = 0; i < newBlocks; ++i)
-    {
-        unsigned long long dataAddress =
-            static_cast<unsigned long long>(reinterpret_cast<unsigned int>(buffer->data + VIDEO_INPUT_BLOCK_SIZE * index)) << 32;
-        unsigned int id = i == newBlocks - 1 ? 0 : DMA_TAG_REFERENCE;
-        VideoDmaTag *tag = static_cast<VideoDmaTag *>(buffer->dmaTags) + index;
-        tag->addressAndControl = dataAddress | (static_cast<unsigned long long>(id) << 28) | VIDEO_INPUT_BLOCK_SIZE / 16;
-        index = (index + 1) % buffer->tagCount;
-    }
-
-    buffer->dmaCount += newBlocks;
-    if (buffer->dmaCount)
-    {
-        if (updatedChain)
-            control = (control & 0x0FFFFFFF) | (DMA_TAG_REFERENCE << 28);
-        setDmaControl(DMA_INPUT_CONTROL, control | dmaStartBit);
-    }
-    SignalSema(buffer->semaphore);
-    return 1;
-}
-
-#define VIDEO_DMA_DATA_ADDRESS(buffer, index) \
-    (reinterpret_cast<unsigned int>(buffer->data) + VIDEO_INPUT_BLOCK_SIZE * (index))
-#define VIDEO_DMA_WRAP_ADDRESS(buffer, address) \
-    (VIDEO_DMA_DATA_ADDRESS(buffer, 0) + (((address) - VIDEO_DMA_DATA_ADDRESS(buffer, 0)) % (VIDEO_INPUT_BLOCK_SIZE * buffer->tagCount)))
-#define VIDEO_DMA_INDEX_IN_REGION(index, start, count, size) \
-    (0 <= (((index) + (size) - (start)) % (size)) && (((index) + (size) - (start)) % (size)) < (count))
-
-static inline unsigned int videoDmaTagAddress(VideoInputBuffer *buffer, int index)
-{
-    return dmaAddress(static_cast<VideoDmaTag *>(buffer->dmaTags) + index);
-}
-
-static inline int dmaBufferIndex(VideoInputBuffer *buffer, void *address)
-{
-    if (reinterpret_cast<unsigned int>(address) == videoDmaTagAddress(buffer, buffer->tagCount + 1))
-        return 0;
-    return (reinterpret_cast<unsigned int>(address) - VIDEO_DMA_DATA_ADDRESS(buffer, 0)) / VIDEO_INPUT_BLOCK_SIZE;
-}
-
-extern "C" int viBufRestartDMA(VideoInputBuffer *buffer)
-{
-    const unsigned int dmaStartBit = 0x100;
-    const unsigned int ipuCommand = 0x10002000;
-    const int referenceEndTag = 0;
-    int bitPosition = buffer->dmaEnvironment[7] & 0x7F;
-    int fifoPosition = (buffer->dmaEnvironment[7] >> 16) & 3;
-    int fifoCount = (buffer->dmaEnvironment[7] >> 8) & 15;
-    unsigned int memoryAddress = buffer->dmaEnvironment[0] - ((fifoPosition + fifoCount) << 4);
-    unsigned int qwordCount = buffer->dmaEnvironment[2] + (fifoPosition + fifoCount);
-    unsigned int tagAddress = buffer->dmaEnvironment[1];
-    unsigned int inputControl = buffer->dmaEnvironment[3] | dmaStartBit;
-    int index;
-    int nextIndex;
-    int tagId;
-
-    WaitSema(buffer->semaphore);
-
-    // Recover the previous DMA tag when the IPU read past a block boundary.
-    if (memoryAddress < reinterpret_cast<unsigned int>(buffer->data))
-    {
-        qwordCount = (VIDEO_DMA_DATA_ADDRESS(buffer, 0) - memoryAddress) >> 4;
-        memoryAddress += static_cast<unsigned int>(buffer->tagCount * VIDEO_INPUT_BLOCK_SIZE);
-        tagAddress = videoDmaTagAddress(buffer, 0);
-        const bool startsAtRingBoundary = buffer->dmaEnvironment[0] == VIDEO_DMA_DATA_ADDRESS(buffer, 0)
-            || buffer->dmaEnvironment[0] == VIDEO_DMA_DATA_ADDRESS(buffer, buffer->tagCount);
-        tagId = startsAtRingBoundary ? referenceEndTag : DMA_TAG_REFERENCE;
-        inputControl = (buffer->dmaEnvironment[3] & 0x0FFFFFFF) | (tagId << 28) | dmaStartBit;
-
-        if (!VIDEO_DMA_INDEX_IN_REGION(0, buffer->dmaStart, buffer->dmaCount, buffer->tagCount))
-        {
-            buffer->dmaStart = buffer->tagCount - 1;
-            ++buffer->dmaCount;
-        }
-    }
-    else if ((index = dmaBufferIndex(buffer, reinterpret_cast<void *>(buffer->dmaEnvironment[0])))
-        != (nextIndex = dmaBufferIndex(buffer, reinterpret_cast<void *>(memoryAddress))))
-    {
-        tagAddress = videoDmaTagAddress(buffer, index);
-        qwordCount = (VIDEO_DMA_DATA_ADDRESS(buffer, index) - memoryAddress) >> 4;
-        tagId = VIDEO_DMA_WRAP_ADDRESS(buffer, buffer->dmaEnvironment[0])
-            == VIDEO_DMA_DATA_ADDRESS(buffer, (buffer->dmaStart + buffer->dmaCount) % buffer->tagCount)
-            ? referenceEndTag : DMA_TAG_REFERENCE;
-        inputControl = (buffer->dmaEnvironment[3] & 0x0FFFFFFF) | (tagId << 28) | dmaStartBit;
-
-        if (!VIDEO_DMA_INDEX_IN_REGION(nextIndex, buffer->dmaStart, buffer->dmaCount, buffer->tagCount))
-        {
-            buffer->dmaStart = nextIndex;
-            ++buffer->dmaCount;
-        }
-    }
-
-    if (buffer->dmaEnvironment[4] && buffer->dmaEnvironment[5])
-    {
-        register32(DMA_OUTPUT_MEMORY_ADDRESS) = buffer->dmaEnvironment[4];
-        register32(DMA_OUTPUT_QUADWORDS) = buffer->dmaEnvironment[5];
-        setDmaControl(DMA_OUTPUT_CONTROL, buffer->dmaEnvironment[6] | dmaStartBit);
-    }
-
-    if (buffer->dmaCount)
-    {
-        while (static_cast<int>(register32(IPU_CONTROL)) < 0)
-        {
-        }
-        // Clear the IPU bitstream at its saved bit position.
-        register32(ipuCommand) = bitPosition;
-        while (static_cast<int>(register32(IPU_CONTROL)) < 0)
-        {
-        }
-    }
-
-    register32(DMA_INPUT_MEMORY_ADDRESS) = memoryAddress;
-    register32(DMA_INPUT_TAG_ADDRESS) = tagAddress;
-    register32(DMA_INPUT_QUADWORDS) = qwordCount;
-    if (buffer->dmaCount)
-        setDmaControl(DMA_INPUT_CONTROL, inputControl);
-
-    register32(IPU_CONTROL) = buffer->dmaEnvironment[8];
-    buffer->active = 1;
-    SignalSema(buffer->semaphore);
-    return 1;
-}
-
-#undef VIDEO_DMA_DATA_ADDRESS
-#undef VIDEO_DMA_WRAP_ADDRESS
-#undef VIDEO_DMA_INDEX_IN_REGION

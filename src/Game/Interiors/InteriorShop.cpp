@@ -11,6 +11,29 @@
 // GetRandomNumberInRange(0, 100) for the unit types and the shelves' info, and the layout in tiles (the margins from
 // the walls, a 4-tile aisle, units 2 to 4 tiles long, the 6 tiles beside the door the counter needs)
 
+void Interior_c::FurnishShop(int32 subType)
+{
+    m_shopSubType = subType;
+
+    int32 wallSize1 = m_box->m_door - 1;
+    int32 wallSize2 = m_box->m_width - m_box->m_door;
+
+    if (wallSize1 < 6 && wallSize2 < 6)
+    {
+        return;
+    }
+
+    SetTilesStatus(0, 0, 1, 1, TILE_RESERVED, false);
+    SetTilesStatus(0, m_box->m_depth - 1, 1, 1, TILE_RESERVED, false);
+    SetTilesStatus(m_box->m_width - 1, 0, 1, 1, TILE_RESERVED, false);
+    SetTilesStatus(m_box->m_width - 1, m_box->m_depth - 1, 1, 1, TILE_RESERVED, false);
+
+    Shop_PlaceFixedUnits();
+    Shop_FurnishEdges();
+    Shop_FurnishAisles();
+    Shop_FurnishCeiling();
+}
+
 bool8 Interior_c::Shop_Place3PieceUnit(int32 type, int32 x, int32 y, int32 dir, int32 len)
 {
     int32 w, d;
@@ -191,34 +214,6 @@ int32 Interior_c::Shop_GetRandomUnitType()
 }
 
 #pragma auto_inline off
-void Interior_c::Shop_FurnishCeiling()
-{
-    // the original's body left no code, only these locals in the DWARF
-    Furniture_c *pFurn;
-
-    int32 left = 0;  // unused (libGTASA's DWARF: const 0)
-    int32 right;
-
-    int32 bottom = 0;  // unused
-    int32 top;
-}
-
-// called, not inlined, by Shop_FurnishAisles (4a9e88)
-void Interior_c::Shop_AddShelfInfo(int32 tileX, int32 tileY, int32 dir)
-{
-    static int32 lastPlacement = 2;
-
-    if (lastPlacement > 1)
-    {
-        if (CGeneral::GetRandomNumberInRange(0, 100) > 60)
-        {
-            AddInteriorInfo(INTINFO_SHOP_SHELF, tileX, tileY, dir, NULL);
-            lastPlacement = 0;
-        }
-    }
-
-    lastPlacement++;
-}
 #pragma auto_inline on
 
 void Interior_c::Shop_FurnishEdges()
@@ -380,25 +375,31 @@ void Interior_c::Shop_FurnishAisles()
     AddGotoPt(left + i, top + 1, 0.5f, 0.5f);
 }
 
-void Interior_c::FurnishShop(int32 subType)
+void Interior_c::Shop_FurnishCeiling()
 {
-    m_shopSubType = subType;
+    // the original's body left no code, only these locals in the DWARF
+    Furniture_c *pFurn;
 
-    int32 wallSize1 = m_box->m_door - 1;
-    int32 wallSize2 = m_box->m_width - m_box->m_door;
+    int32 left = 0;  // unused (libGTASA's DWARF: const 0)
+    int32 right;
 
-    if (wallSize1 < 6 && wallSize2 < 6)
+    int32 bottom = 0;  // unused
+    int32 top;
+}
+
+// called, not inlined, by Shop_FurnishAisles (4a9e88)
+void Interior_c::Shop_AddShelfInfo(int32 tileX, int32 tileY, int32 dir)
+{
+    static int32 lastPlacement = 2;
+
+    if (lastPlacement > 1)
     {
-        return;
+        if (CGeneral::GetRandomNumberInRange(0, 100) > 60)
+        {
+            AddInteriorInfo(INTINFO_SHOP_SHELF, tileX, tileY, dir, NULL);
+            lastPlacement = 0;
+        }
     }
 
-    SetTilesStatus(0, 0, 1, 1, TILE_RESERVED, false);
-    SetTilesStatus(0, m_box->m_depth - 1, 1, 1, TILE_RESERVED, false);
-    SetTilesStatus(m_box->m_width - 1, 0, 1, 1, TILE_RESERVED, false);
-    SetTilesStatus(m_box->m_width - 1, m_box->m_depth - 1, 1, 1, TILE_RESERVED, false);
-
-    Shop_PlaceFixedUnits();
-    Shop_FurnishEdges();
-    Shop_FurnishAisles();
-    Shop_FurnishCeiling();
+    lastPlacement++;
 }

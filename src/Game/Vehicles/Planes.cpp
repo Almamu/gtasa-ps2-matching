@@ -59,11 +59,11 @@ float CPlane::PLANE_MIN_PROP_SPEED = 0.05f;
 float CPlane::PLANE_STD_PROP_SPEED = 0.18f;
 float CPlane::PLANE_MAX_PROP_SPEED = 0.34f;
 float CPlane::PLANE_ROC_PROP_SPEED = 0.01f;
+Int32 CPlane::GenPlane_Status;
+Int32 CPlane::GenPlane_ModelIndex;
 
 // the other way round from the original's .bss (c1cad8-c1cae4): the precompiled header lays out the last defined first
 UInt32 CPlane::GenPlane_LastTimeGenerated;
-Int32 CPlane::GenPlane_Status;
-Int32 CPlane::GenPlane_ModelIndex;
 
 // this file's constants, in .rdata in the order they're read: literals in Android, and cl doesn't fold these
 static const float PLANE_RETRACT_GEAR_RATE = 0.02f;  // m_fLGearAngle's change per time step
@@ -711,180 +711,6 @@ float PLANE_DAMAGE_SCALE_MASS = 10000.0f;
 float PLANE_DAMAGE_DESTROY_THRESHHOLD = 5000.0f;
 
 #pragma pop
-void CPlane::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDamageEntity, CVector *pVecDamagePos,
-                           CVector *pVecDamageNormal, eWeaponType weaponType)
-{
-    bool bDamageDone = false;
-    bool bExplosion = false;
-    float fAffectHealthMult = 0.333f;
-    float fDamageThreshhold = PLANE_DAMAGE_THRESHHOLD;
-    float fDestroyThreshhold = PLANE_DAMAGE_DESTROY_THRESHHOLD;
-
-    if (GetModelIndex() == MODEL_VORTEX)
-    {
-        CAutomobile::VehicleDamage(fImpulse, nPieceType, pDamageEntity, pVecDamagePos, pVecDamageNormal, weaponType);
-        return;
-    }
-
-    if (!m_nVehicleFlags.bCanBeDamaged)
-        return;
-
-    if (GetStatus() != STATUS_PLAYER && m_nPhysicalFlags.bOnlyDamagedByPlayer &&
-        GetDamageEntity() != FindPlayerPed() && GetDamageEntity() != FindPlayerVehicle())
-        return;
-
-    if (!fImpulse)
-    {
-        fImpulse = GetDamageImpulseMagnitude();
-        fAffectHealthMult = 1.0f;
-        // TODO(#351): CMaths::Max uses shared assembly for the retail max.s instruction.
-        fDamageThreshhold *= CMaths::Max(1.0f, m_fMass / PLANE_DAMAGE_SCALE_MASS);
-        fDestroyThreshhold *= m_fMass / PLANE_DAMAGE_SCALE_MASS;
-
-        // The original's DWARF has one GetDamageEntity here, on its own line ahead of pVecDamagePos's (Planes.cpp:1598),
-        // no local for it and one GetIsTypePed at the ped test: the parameter takes it
-        pDamageEntity = GetDamageEntity();
-        pVecDamageNormal = &m_vecDamageNormal;
-        pVecDamagePos = &m_vecDamagePos;
-
-        if (fImpulse <= 0.0f)
-            return;
-
-        if (m_nPhysicalFlags.bNotDamagedByCollisions)
-            return;
-
-        if (pDamageEntity && pDamageEntity->GetIsTypePed())
-            return;
-    }
-    else
-    {
-        bool8 bIgnore = false;
-        const Bool8 canBeDamaged = CanVehicleBeDamaged(pDamageEntity, weaponType, &bIgnore);
-        if (!canBeDamaged)
-            return;
-
-        if (weaponType != WEAPONTYPE_ROCKET && weaponType != WEAPONTYPE_ROCKET_HS &&
-            weaponType != WEAPONTYPE_FREEFALL_BOMB && weaponType != WEAPONTYPE_EXPLOSION)
-            return;
-
-        bExplosion = true;
-        fImpulse = 0.0f;
-    }
-
-    float fOldHealth = m_nHealth;
-    float fHealthImpulse = fImpulse * pHandling->fCollisionDamageMultiplier;
-
-    if (this == FindPlayerVehicle())
-    {
-        if (!m_nVehicleFlags.bTakeLessDamage)
-            m_nHealth -= fHealthImpulse / 2.0f;
-        else
-            m_nHealth -= fHealthImpulse / 6.0f;
-    }
-    else if (!m_nVehicleFlags.bTakeLessDamage)
-    {
-        if (GetDamageEntity() && GetDamageEntity() == FindPlayerVehicle())
-            m_nHealth -= fHealthImpulse / 1.5f;
-        else
-            m_nHealth -= fHealthImpulse / 4.0f;
-    }
-    else
-    {
-        m_nHealth -= fHealthImpulse / 12.0f;
-    }
-
-    if (m_nHealth <= 0.0f && fOldHealth > 0.0f)
-        m_nHealth = 1.0f;
-
-    if (fImpulse > fDestroyThreshhold || (m_nHealth <= 1.0f && fOldHealth > 0.0f))
-    {
-        BlowUpCar(this, false);
-        return;
-    }
-
-    if ((fImpulse > fDamageThreshhold || bExplosion) && GetStatus() != STATUS_WRECKED && m_fMass > 1000.0f)
-    {
-        CVector vecDamageLocal = *pVecDamagePos - GetPosition();
-        vecDamageLocal = Multiply3x3(vecDamageLocal, GetMatrix());
-        CVector vecComponentPos;
-        float fComponentDist;
-        float fClosestDist = 1000.0f;
-        int nClosestComponent = -1;
-        for (int i = PLANE_STATIC_PROP; i < MAX_PLANE_NODES; i++)
-        {
-            if (m_aCarNodes[i])
-            {
-                vecComponentPos = CVector(RwFrameGetMatrix(m_aCarNodes[i])->pos);
-                // TODO(#325): MagnitudeSqr and Sqrt use shared assembly for the retail accumulator and square root.
-                fComponentDist = (vecComponentPos - vecDamageLocal).MagnitudeSqr();
-                if (fComponentDist < fClosestDist * fClosestDist)
-                {
-                    fClosestDist = CMaths::Sqrt(fComponentDist);
-                    nClosestComponent = i;
-                }
-            }
-        }
-
-        if (nClosestComponent > -1)
-        {
-            if (nClosestComponent == PLANE_RUDDER && CGeneral::GetRandomNumber() & 1)
-            {
-                if (m_aCarNodes[PLANE_ELEVATOR_L] && CGeneral::GetRandomNumber() & 1)
-                    nClosestComponent = PLANE_ELEVATOR_L;
-                else if (m_aCarNodes[PLANE_ELEVATOR_R])
-                    nClosestComponent = PLANE_ELEVATOR_R;
-            }
-
-            if (Damage.ProgressAeroplaneDamage(nClosestComponent))
-            {
-                if (Damage.GetAeroplaneCompStatus(nClosestComponent) == DT_PLANE_BASHED && nClosestComponent >= PLANE_RUDDER &&
-                    nClosestComponent <= PLANE_GEAR_R)
-                {
-                    // the original walks four panels: the fourth reads past BouncingPanels into ChassisDoor
-                    for (int i = 0; i <= 3; i++)
-                    {
-                        if (BouncingPanels[i].GetCompIndex() == -1)
-                        {
-                            BouncingPanels[i].SetPanel(nClosestComponent, 0, -0.02f);
-                            break;
-                        }
-                        else if (BouncingPanels[i].GetCompIndex() == nClosestComponent)
-                        {
-                            break;
-                        }
-                    }
-                }
-                else if (Damage.GetAeroplaneCompStatus(nClosestComponent) == DT_PLANE_MISSING)
-                {
-                    SetComponentVisibility(m_aCarNodes[nClosestComponent], VEHICLE_ATOMIC_DAMAGED);
-                }
-            }
-
-            dmgDrawCarCollidingParticles(*pVecDamagePos, fImpulse * fAffectHealthMult, weaponType);
-
-            vecComponentPos = CVector(RwFrameGetMatrix(m_aCarNodes[nClosestComponent])->pos);
-
-            if (m_fxSysFire)
-            {
-                m_fxSysFire->Kill();
-                m_fxSysFire = NULL;
-            }
-
-            RwMatrix *pParentMat = GetRwMatrix();
-            m_fxSysFire = g_fxMan.CreateFxSystem("fire_med", &vecComponentPos, pParentMat, false);
-
-            if (m_fxSysFire)
-            {
-                m_fxSysFire->Play();
-                RwV3d velAdd = -m_vecMoveSpeed * 5.0f;
-                m_fxSysFire->SetVelAdd(&velAdd);
-                m_fxSysFire->SetLocalParticles(true);
-                m_fireTime = CGeneral::GetRandomNumberInRange(PLANE_FIRE_MIN_TIME, PLANE_FIRE_MAX_TIME);
-            }
-        }
-    }
-}
-
 
 // (tvapply, 2026-11-15) The original's text per libGTASA's rows (fAngle on a line of its own at the three quat.Set
 // sites, the propeller as `fRotationDirn * 2.0f * m_fPropellerAngle`) is 2285 bytes off with any count of 0-20 unused
@@ -1532,6 +1358,180 @@ void CPlane::Fix()
 void CPlane::SetupDamageAfterLoad()
 {
     m_nVehicleFlags.bIsDamaged = false;
+}
+
+void CPlane::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDamageEntity, CVector *pVecDamagePos,
+                           CVector *pVecDamageNormal, eWeaponType weaponType)
+{
+    bool bDamageDone = false;
+    bool bExplosion = false;
+    float fAffectHealthMult = 0.333f;
+    float fDamageThreshhold = PLANE_DAMAGE_THRESHHOLD;
+    float fDestroyThreshhold = PLANE_DAMAGE_DESTROY_THRESHHOLD;
+
+    if (GetModelIndex() == MODEL_VORTEX)
+    {
+        CAutomobile::VehicleDamage(fImpulse, nPieceType, pDamageEntity, pVecDamagePos, pVecDamageNormal, weaponType);
+        return;
+    }
+
+    if (!m_nVehicleFlags.bCanBeDamaged)
+        return;
+
+    if (GetStatus() != STATUS_PLAYER && m_nPhysicalFlags.bOnlyDamagedByPlayer &&
+        GetDamageEntity() != FindPlayerPed() && GetDamageEntity() != FindPlayerVehicle())
+        return;
+
+    if (!fImpulse)
+    {
+        fImpulse = GetDamageImpulseMagnitude();
+        fAffectHealthMult = 1.0f;
+        // TODO(#351): CMaths::Max uses shared assembly for the retail max.s instruction.
+        fDamageThreshhold *= CMaths::Max(1.0f, m_fMass / PLANE_DAMAGE_SCALE_MASS);
+        fDestroyThreshhold *= m_fMass / PLANE_DAMAGE_SCALE_MASS;
+
+        // The original's DWARF has one GetDamageEntity here, on its own line ahead of pVecDamagePos's (Planes.cpp:1598),
+        // no local for it and one GetIsTypePed at the ped test: the parameter takes it
+        pDamageEntity = GetDamageEntity();
+        pVecDamageNormal = &m_vecDamageNormal;
+        pVecDamagePos = &m_vecDamagePos;
+
+        if (fImpulse <= 0.0f)
+            return;
+
+        if (m_nPhysicalFlags.bNotDamagedByCollisions)
+            return;
+
+        if (pDamageEntity && pDamageEntity->GetIsTypePed())
+            return;
+    }
+    else
+    {
+        bool8 bIgnore = false;
+        const Bool8 canBeDamaged = CanVehicleBeDamaged(pDamageEntity, weaponType, &bIgnore);
+        if (!canBeDamaged)
+            return;
+
+        if (weaponType != WEAPONTYPE_ROCKET && weaponType != WEAPONTYPE_ROCKET_HS &&
+            weaponType != WEAPONTYPE_FREEFALL_BOMB && weaponType != WEAPONTYPE_EXPLOSION)
+            return;
+
+        bExplosion = true;
+        fImpulse = 0.0f;
+    }
+
+    float fOldHealth = m_nHealth;
+    float fHealthImpulse = fImpulse * pHandling->fCollisionDamageMultiplier;
+
+    if (this == FindPlayerVehicle())
+    {
+        if (!m_nVehicleFlags.bTakeLessDamage)
+            m_nHealth -= fHealthImpulse / 2.0f;
+        else
+            m_nHealth -= fHealthImpulse / 6.0f;
+    }
+    else if (!m_nVehicleFlags.bTakeLessDamage)
+    {
+        if (GetDamageEntity() && GetDamageEntity() == FindPlayerVehicle())
+            m_nHealth -= fHealthImpulse / 1.5f;
+        else
+            m_nHealth -= fHealthImpulse / 4.0f;
+    }
+    else
+    {
+        m_nHealth -= fHealthImpulse / 12.0f;
+    }
+
+    if (m_nHealth <= 0.0f && fOldHealth > 0.0f)
+        m_nHealth = 1.0f;
+
+    if (fImpulse > fDestroyThreshhold || (m_nHealth <= 1.0f && fOldHealth > 0.0f))
+    {
+        BlowUpCar(this, false);
+        return;
+    }
+
+    if ((fImpulse > fDamageThreshhold || bExplosion) && GetStatus() != STATUS_WRECKED && m_fMass > 1000.0f)
+    {
+        CVector vecDamageLocal = *pVecDamagePos - GetPosition();
+        vecDamageLocal = Multiply3x3(vecDamageLocal, GetMatrix());
+        CVector vecComponentPos;
+        float fComponentDist;
+        float fClosestDist = 1000.0f;
+        int nClosestComponent = -1;
+        for (int i = PLANE_STATIC_PROP; i < MAX_PLANE_NODES; i++)
+        {
+            if (m_aCarNodes[i])
+            {
+                vecComponentPos = CVector(RwFrameGetMatrix(m_aCarNodes[i])->pos);
+                // TODO(#325): MagnitudeSqr and Sqrt use shared assembly for the retail accumulator and square root.
+                fComponentDist = (vecComponentPos - vecDamageLocal).MagnitudeSqr();
+                if (fComponentDist < fClosestDist * fClosestDist)
+                {
+                    fClosestDist = CMaths::Sqrt(fComponentDist);
+                    nClosestComponent = i;
+                }
+            }
+        }
+
+        if (nClosestComponent > -1)
+        {
+            if (nClosestComponent == PLANE_RUDDER && CGeneral::GetRandomNumber() & 1)
+            {
+                if (m_aCarNodes[PLANE_ELEVATOR_L] && CGeneral::GetRandomNumber() & 1)
+                    nClosestComponent = PLANE_ELEVATOR_L;
+                else if (m_aCarNodes[PLANE_ELEVATOR_R])
+                    nClosestComponent = PLANE_ELEVATOR_R;
+            }
+
+            if (Damage.ProgressAeroplaneDamage(nClosestComponent))
+            {
+                if (Damage.GetAeroplaneCompStatus(nClosestComponent) == DT_PLANE_BASHED && nClosestComponent >= PLANE_RUDDER &&
+                    nClosestComponent <= PLANE_GEAR_R)
+                {
+                    // the original walks four panels: the fourth reads past BouncingPanels into ChassisDoor
+                    for (int i = 0; i <= 3; i++)
+                    {
+                        if (BouncingPanels[i].GetCompIndex() == -1)
+                        {
+                            BouncingPanels[i].SetPanel(nClosestComponent, 0, -0.02f);
+                            break;
+                        }
+                        else if (BouncingPanels[i].GetCompIndex() == nClosestComponent)
+                        {
+                            break;
+                        }
+                    }
+                }
+                else if (Damage.GetAeroplaneCompStatus(nClosestComponent) == DT_PLANE_MISSING)
+                {
+                    SetComponentVisibility(m_aCarNodes[nClosestComponent], VEHICLE_ATOMIC_DAMAGED);
+                }
+            }
+
+            dmgDrawCarCollidingParticles(*pVecDamagePos, fImpulse * fAffectHealthMult, weaponType);
+
+            vecComponentPos = CVector(RwFrameGetMatrix(m_aCarNodes[nClosestComponent])->pos);
+
+            if (m_fxSysFire)
+            {
+                m_fxSysFire->Kill();
+                m_fxSysFire = NULL;
+            }
+
+            RwMatrix *pParentMat = GetRwMatrix();
+            m_fxSysFire = g_fxMan.CreateFxSystem("fire_med", &vecComponentPos, pParentMat, false);
+
+            if (m_fxSysFire)
+            {
+                m_fxSysFire->Play();
+                RwV3d velAdd = -m_vecMoveSpeed * 5.0f;
+                m_fxSysFire->SetVelAdd(&velAdd);
+                m_fxSysFire->SetLocalParticles(true);
+                m_fireTime = CGeneral::GetRandomNumberInRange(PLANE_FIRE_MIN_TIME, PLANE_FIRE_MAX_TIME);
+            }
+        }
+    }
 }
 
 void CPlane::SetGearUp()

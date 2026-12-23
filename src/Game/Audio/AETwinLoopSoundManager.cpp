@@ -9,8 +9,6 @@
 
 // The numbers left bare in this file (PC #4452), Android's literals too: the sounds' random start percentages (0 to 99)
 
-
-
 void CAETwinLoopSoundEntity::StopSound()
 {
     if (m_pFirstSoundPtr)

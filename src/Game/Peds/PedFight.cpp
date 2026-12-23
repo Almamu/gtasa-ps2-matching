@@ -141,28 +141,6 @@ uint8 CPed::DoesLOSBulletHitPed(CColPoint &colPoint)
     return 1;
 }
 
-void CPed::RemoveWeaponAnims(int32 nWeaponType, float fBlendDelta)
-{
-    CAnimBlendAssociation *pAnim;
-    bool bFoundNonPartial = false;
-
-    for (int32 i = 0; i < 34; i++)
-    {
-        pAnim = RpAnimBlendClumpGetAssociation((RpClump *)m_pRwObject, ANIM_WEAPON_ATTACK);
-        if (pAnim)
-        {
-            pAnim->SetFlag(ABA_FLAG_ISBLENDAUTOREMOVE);
-            if (pAnim->IsFlagSet(ABA_FLAG_ISPARTIAL))
-                pAnim->SetBlendDelta(fBlendDelta);
-            else
-                bFoundNonPartial = true;
-        }
-    }
-
-    if (bFoundNonPartial)
-        CAnimManager::BlendAnimation((RpClump *)m_pRwObject, m_motionAnimGroup, ANIM_STD_IDLE, -fBlendDelta);
-}
-
 uint8 CPed::IsPedHeadAbovePos(float fTestHeight)
 {
     CVector vec(0.0f, 0.0f, 0.0f);
@@ -537,4 +515,26 @@ void CPed::KillPedWithCar(CVehicle *pVehicle, float fImpulse, bool bAddAnims)
                                  CMaths::Min(1.0f, pVehicle->m_fMass / fScaleMass) * vecImpact,
                              vecDelta * fScaleOffset, true);
     }
+}
+
+void CPed::RemoveWeaponAnims(int32 nWeaponType, float fBlendDelta)
+{
+    CAnimBlendAssociation *pAnim;
+    bool bFoundNonPartial = false;
+
+    for (int32 i = 0; i < 34; i++)
+    {
+        pAnim = RpAnimBlendClumpGetAssociation((RpClump *)m_pRwObject, ANIM_WEAPON_ATTACK);
+        if (pAnim)
+        {
+            pAnim->SetFlag(ABA_FLAG_ISBLENDAUTOREMOVE);
+            if (pAnim->IsFlagSet(ABA_FLAG_ISPARTIAL))
+                pAnim->SetBlendDelta(fBlendDelta);
+            else
+                bFoundNonPartial = true;
+        }
+    }
+
+    if (bFoundNonPartial)
+        CAnimManager::BlendAnimation((RpClump *)m_pRwObject, m_motionAnimGroup, ANIM_STD_IDLE, -fBlendDelta);
 }

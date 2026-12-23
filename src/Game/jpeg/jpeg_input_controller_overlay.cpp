@@ -33,84 +33,84 @@ extern "C" inline void jpeg_input_start_pass(j_decompress_ptr cinfo)
     cinfo->inputctl->consume_input = cinfo->coef->consume_data;
 }
 
-extern "C" void jpeg_input_finish_pass(j_decompress_ptr cinfo)
-{
-    cinfo->inputctl->consume_input = consume_markers;
-}
-
-extern "C" int consume_markers(j_decompress_ptr cinfo)
-{
-    jpeg_decoder_input_controller *input = reinterpret_cast<jpeg_decoder_input_controller *>(cinfo->inputctl);
-    if (input->pub.eoi_reached)
-        return JPEG_REACHED_EOI;
-
-    int result = cinfo->marker->read_markers(cinfo);
-    switch (result)
-    {
-    case JPEG_REACHED_SOS:
-        if (input->inheaders)
-        {
-            jpeg_input_initial_setup(cinfo);
-            input->inheaders = FALSE;
-        }
-        else
-        {
-            if (!input->pub.has_multiple_scans)
-            {
-                cinfo->err->msg_code = JERR_EOI_EXPECTED;
-                cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
-            }
-            jpeg_input_start_pass(cinfo);
-        }
-        break;
-
-    case JPEG_REACHED_EOI:
-        input->pub.eoi_reached = TRUE;
-        if (input->inheaders)
-        {
-            if (cinfo->marker->saw_SOF)
-            {
-                cinfo->err->msg_code = JERR_SOF_NO_SOS;
-                cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
-            }
-        }
-        else if (cinfo->output_scan_number > cinfo->input_scan_number)
-            cinfo->output_scan_number = cinfo->input_scan_number;
-        break;
-
-    case JPEG_SUSPENDED:
-        break;
-    }
-    return result;
-}
-
-extern "C" void reset_input_controller(j_decompress_ptr cinfo)
-{
-    jpeg_decoder_input_controller *input = reinterpret_cast<jpeg_decoder_input_controller *>(cinfo->inputctl);
-    input->pub.consume_input = consume_markers;
-    input->pub.has_multiple_scans = FALSE;
-    input->pub.eoi_reached = FALSE;
-    input->inheaders = TRUE;
-    cinfo->err->reset_error_mgr(reinterpret_cast<j_common_ptr>(cinfo));
-    cinfo->marker->reset_marker_reader(cinfo);
-    cinfo->coef_bits = NULL;
-}
-
-extern "C" void jinit_input_controller(j_decompress_ptr cinfo)
-{
-    jpeg_decoder_input_controller *input = static_cast<jpeg_decoder_input_controller *>(
-        cinfo->mem->alloc_small(reinterpret_cast<j_common_ptr>(cinfo), JPOOL_PERMANENT, sizeof(jpeg_decoder_input_controller)));
-    cinfo->inputctl = &input->pub;
-    input->pub.consume_input = consume_markers;
-    input->pub.reset_input_controller = reset_input_controller;
-    input->pub.start_input_pass = jpeg_input_start_pass;
-    input->pub.finish_input_pass = jpeg_input_finish_pass;
-    input->pub.has_multiple_scans = FALSE;
-    input->pub.eoi_reached = FALSE;
-    input->inheaders = TRUE;
-}
-
 extern "C" long jdiv_round_up(long, long);
+
+extern "C" void jpeg_input_initial_setup(j_decompress_ptr cinfo)
+{
+    enum
+    {
+        JPEG_MAX_DIMENSION = 65500,
+        BITS_IN_JSAMPLE = 8,
+        MAX_COMPONENTS = 4,
+        MAX_SAMP_FACTOR = 4,
+        DCTSIZE = 8,
+        JERR_IMAGE_TOO_BIG = 41,
+        JERR_BAD_PRECISION = 15,
+        JERR_COMPONENT_COUNT = 26,
+        JERR_BAD_SAMPLING = 18,
+    };
+    int ci;
+    jpeg_component_info *component;
+
+    if ((long)cinfo->image_height > (long)JPEG_MAX_DIMENSION ||
+        (long)cinfo->image_width > (long)JPEG_MAX_DIMENSION)
+    {
+        cinfo->err->msg_code = JERR_IMAGE_TOO_BIG;
+        cinfo->err->msg_parm.i[0] = JPEG_MAX_DIMENSION;
+        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
+    }
+    if (cinfo->data_precision != BITS_IN_JSAMPLE)
+    {
+        cinfo->err->msg_code = JERR_BAD_PRECISION;
+        cinfo->err->msg_parm.i[0] = cinfo->data_precision;
+        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
+    }
+    if (cinfo->num_components > MAX_COMPONENTS)
+    {
+        cinfo->err->msg_code = JERR_COMPONENT_COUNT;
+        cinfo->err->msg_parm.i[0] = cinfo->num_components;
+        cinfo->err->msg_parm.i[1] = MAX_COMPONENTS;
+        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
+    }
+
+    cinfo->max_h_samp_factor = 1;
+    cinfo->max_v_samp_factor = 1;
+    for (ci = 0, component = cinfo->comp_info; ci < cinfo->num_components; ++ci, ++component)
+    {
+        if (component->h_samp_factor <= 0 || component->h_samp_factor > MAX_SAMP_FACTOR ||
+            component->v_samp_factor <= 0 || component->v_samp_factor > MAX_SAMP_FACTOR)
+        {
+            cinfo->err->msg_code = JERR_BAD_SAMPLING;
+            cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
+        }
+        cinfo->max_h_samp_factor = cinfo->max_h_samp_factor > component->h_samp_factor ?
+                                  cinfo->max_h_samp_factor : component->h_samp_factor;
+        cinfo->max_v_samp_factor = cinfo->max_v_samp_factor > component->v_samp_factor ?
+                                  cinfo->max_v_samp_factor : component->v_samp_factor;
+    }
+
+    cinfo->min_DCT_scaled_size = DCTSIZE;
+    for (ci = 0, component = cinfo->comp_info; ci < cinfo->num_components; ++ci, ++component)
+    {
+        component->DCT_scaled_size = DCTSIZE;
+        component->width_in_blocks = (JDIMENSION)jdiv_round_up((long)cinfo->image_width * component->h_samp_factor,
+                                                             cinfo->max_h_samp_factor * DCTSIZE);
+        component->height_in_blocks = (JDIMENSION)jdiv_round_up((long)cinfo->image_height * component->v_samp_factor,
+                                                              cinfo->max_v_samp_factor * DCTSIZE);
+        component->downsampled_width = (JDIMENSION)jdiv_round_up((long)cinfo->image_width * component->h_samp_factor,
+                                                               cinfo->max_h_samp_factor);
+        component->downsampled_height = (JDIMENSION)jdiv_round_up((long)cinfo->image_height * component->v_samp_factor,
+                                                                cinfo->max_v_samp_factor);
+        component->component_needed = TRUE;
+        component->quant_table = NULL;
+    }
+
+    cinfo->total_iMCU_rows = (JDIMENSION)jdiv_round_up((long)cinfo->image_height, cinfo->max_v_samp_factor * DCTSIZE);
+    if (cinfo->comps_in_scan < cinfo->num_components || cinfo->progressive_mode)
+        cinfo->inputctl->has_multiple_scans = TRUE;
+    else
+        cinfo->inputctl->has_multiple_scans = FALSE;
+}
 
 extern "C" void jpeg_input_per_scan_setup(j_decompress_ptr cinfo)
 {
@@ -206,79 +206,79 @@ extern "C" void latch_quant_tables(j_decompress_ptr cinfo)
     }
 }
 
-extern "C" void jpeg_input_initial_setup(j_decompress_ptr cinfo)
+extern "C" void jpeg_input_finish_pass(j_decompress_ptr cinfo)
 {
-    enum
-    {
-        JPEG_MAX_DIMENSION = 65500,
-        BITS_IN_JSAMPLE = 8,
-        MAX_COMPONENTS = 4,
-        MAX_SAMP_FACTOR = 4,
-        DCTSIZE = 8,
-        JERR_IMAGE_TOO_BIG = 41,
-        JERR_BAD_PRECISION = 15,
-        JERR_COMPONENT_COUNT = 26,
-        JERR_BAD_SAMPLING = 18,
-    };
-    int ci;
-    jpeg_component_info *component;
+    cinfo->inputctl->consume_input = consume_markers;
+}
 
-    if ((long)cinfo->image_height > (long)JPEG_MAX_DIMENSION ||
-        (long)cinfo->image_width > (long)JPEG_MAX_DIMENSION)
-    {
-        cinfo->err->msg_code = JERR_IMAGE_TOO_BIG;
-        cinfo->err->msg_parm.i[0] = JPEG_MAX_DIMENSION;
-        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
-    }
-    if (cinfo->data_precision != BITS_IN_JSAMPLE)
-    {
-        cinfo->err->msg_code = JERR_BAD_PRECISION;
-        cinfo->err->msg_parm.i[0] = cinfo->data_precision;
-        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
-    }
-    if (cinfo->num_components > MAX_COMPONENTS)
-    {
-        cinfo->err->msg_code = JERR_COMPONENT_COUNT;
-        cinfo->err->msg_parm.i[0] = cinfo->num_components;
-        cinfo->err->msg_parm.i[1] = MAX_COMPONENTS;
-        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
-    }
+extern "C" int consume_markers(j_decompress_ptr cinfo)
+{
+    jpeg_decoder_input_controller *input = reinterpret_cast<jpeg_decoder_input_controller *>(cinfo->inputctl);
+    if (input->pub.eoi_reached)
+        return JPEG_REACHED_EOI;
 
-    cinfo->max_h_samp_factor = 1;
-    cinfo->max_v_samp_factor = 1;
-    for (ci = 0, component = cinfo->comp_info; ci < cinfo->num_components; ++ci, ++component)
+    int result = cinfo->marker->read_markers(cinfo);
+    switch (result)
     {
-        if (component->h_samp_factor <= 0 || component->h_samp_factor > MAX_SAMP_FACTOR ||
-            component->v_samp_factor <= 0 || component->v_samp_factor > MAX_SAMP_FACTOR)
+    case JPEG_REACHED_SOS:
+        if (input->inheaders)
         {
-            cinfo->err->msg_code = JERR_BAD_SAMPLING;
-            cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
+            jpeg_input_initial_setup(cinfo);
+            input->inheaders = FALSE;
         }
-        cinfo->max_h_samp_factor = cinfo->max_h_samp_factor > component->h_samp_factor ?
-                                  cinfo->max_h_samp_factor : component->h_samp_factor;
-        cinfo->max_v_samp_factor = cinfo->max_v_samp_factor > component->v_samp_factor ?
-                                  cinfo->max_v_samp_factor : component->v_samp_factor;
-    }
+        else
+        {
+            if (!input->pub.has_multiple_scans)
+            {
+                cinfo->err->msg_code = JERR_EOI_EXPECTED;
+                cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
+            }
+            jpeg_input_start_pass(cinfo);
+        }
+        break;
 
-    cinfo->min_DCT_scaled_size = DCTSIZE;
-    for (ci = 0, component = cinfo->comp_info; ci < cinfo->num_components; ++ci, ++component)
-    {
-        component->DCT_scaled_size = DCTSIZE;
-        component->width_in_blocks = (JDIMENSION)jdiv_round_up((long)cinfo->image_width * component->h_samp_factor,
-                                                             cinfo->max_h_samp_factor * DCTSIZE);
-        component->height_in_blocks = (JDIMENSION)jdiv_round_up((long)cinfo->image_height * component->v_samp_factor,
-                                                              cinfo->max_v_samp_factor * DCTSIZE);
-        component->downsampled_width = (JDIMENSION)jdiv_round_up((long)cinfo->image_width * component->h_samp_factor,
-                                                               cinfo->max_h_samp_factor);
-        component->downsampled_height = (JDIMENSION)jdiv_round_up((long)cinfo->image_height * component->v_samp_factor,
-                                                                cinfo->max_v_samp_factor);
-        component->component_needed = TRUE;
-        component->quant_table = NULL;
-    }
+    case JPEG_REACHED_EOI:
+        input->pub.eoi_reached = TRUE;
+        if (input->inheaders)
+        {
+            if (cinfo->marker->saw_SOF)
+            {
+                cinfo->err->msg_code = JERR_SOF_NO_SOS;
+                cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
+            }
+        }
+        else if (cinfo->output_scan_number > cinfo->input_scan_number)
+            cinfo->output_scan_number = cinfo->input_scan_number;
+        break;
 
-    cinfo->total_iMCU_rows = (JDIMENSION)jdiv_round_up((long)cinfo->image_height, cinfo->max_v_samp_factor * DCTSIZE);
-    if (cinfo->comps_in_scan < cinfo->num_components || cinfo->progressive_mode)
-        cinfo->inputctl->has_multiple_scans = TRUE;
-    else
-        cinfo->inputctl->has_multiple_scans = FALSE;
+    case JPEG_SUSPENDED:
+        break;
+    }
+    return result;
+}
+
+extern "C" void reset_input_controller(j_decompress_ptr cinfo)
+{
+    jpeg_decoder_input_controller *input = reinterpret_cast<jpeg_decoder_input_controller *>(cinfo->inputctl);
+    input->pub.consume_input = consume_markers;
+    input->pub.has_multiple_scans = FALSE;
+    input->pub.eoi_reached = FALSE;
+    input->inheaders = TRUE;
+    cinfo->err->reset_error_mgr(reinterpret_cast<j_common_ptr>(cinfo));
+    cinfo->marker->reset_marker_reader(cinfo);
+    cinfo->coef_bits = NULL;
+}
+
+extern "C" void jinit_input_controller(j_decompress_ptr cinfo)
+{
+    jpeg_decoder_input_controller *input = static_cast<jpeg_decoder_input_controller *>(
+        cinfo->mem->alloc_small(reinterpret_cast<j_common_ptr>(cinfo), JPOOL_PERMANENT, sizeof(jpeg_decoder_input_controller)));
+    cinfo->inputctl = &input->pub;
+    input->pub.consume_input = consume_markers;
+    input->pub.reset_input_controller = reset_input_controller;
+    input->pub.start_input_pass = jpeg_input_start_pass;
+    input->pub.finish_input_pass = jpeg_input_finish_pass;
+    input->pub.has_multiple_scans = FALSE;
+    input->pub.eoi_reached = FALSE;
+    input->inheaders = TRUE;
 }

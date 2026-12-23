@@ -160,7 +160,6 @@ int32 GetClothesModelFromName(const char *pName)
 #pragma auto_inline off
 #pragma auto_inline on
 
-
 #pragma auto_inline off
 #pragma auto_inline on
 
@@ -168,7 +167,6 @@ int32 GetClothesModelFromName(const char *pName)
 #pragma push
 #pragma inline_depth(0)
 #pragma pop
-
 
 void CClothes::Init()
 {
@@ -289,7 +287,6 @@ void CClothes::LoadClothesFile()
 // any switch on the two groups is `sub eax, 0x37; je; dec eax; je` under cl 13 (docs/symptoms 2026-11-21-0448)
 #pragma auto_inline off
 #pragma auto_inline on
-
 
 // called, not inlined, by the PS2's rebuilds (0x4C0F5C, 0x4C1058)
 #pragma auto_inline off

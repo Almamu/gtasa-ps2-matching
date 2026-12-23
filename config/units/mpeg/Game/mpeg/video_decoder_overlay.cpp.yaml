@@ -6,7 +6,6 @@ matched:
 - mpegRestartDMA
 - mpegStopDMA
 - mpegTS
-- switchThread
 - videoDecBeginPut
 - videoDecCreate
 - videoDecDelete

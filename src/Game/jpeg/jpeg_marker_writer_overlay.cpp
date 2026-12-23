@@ -43,135 +43,6 @@ extern "C" void emit_sof(j_compress_ptr, int);
 extern "C" void emit_sos(j_compress_ptr);
 extern "C" void write_file_header(j_compress_ptr);
 
-extern "C" void write_marker_header(j_compress_ptr cinfo, int marker, unsigned int datalen)
-{
-    if (datalen > 65533)
-    {
-        cinfo->err->msg_code = JERR_BAD_LENGTH;
-        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
-    }
-    emit_marker(cinfo, marker);
-    emit_word(cinfo, static_cast<int>(datalen + 2));
-}
-
-extern "C" void write_marker_byte(j_compress_ptr cinfo, int value)
-{
-    emit_byte(cinfo, value);
-}
-
-extern "C" void write_frame_header(j_compress_ptr cinfo)
-{
-    int ci, prec;
-    boolean baseline;
-    jpeg_component_info *component;
-
-    prec = 0;
-    for (ci = 0, component = cinfo->comp_info; ci < cinfo->num_components; ++ci, ++component)
-        prec += emit_dqt(cinfo, component->quant_tbl_no);
-    if (cinfo->arith_code || cinfo->progressive_mode || cinfo->data_precision != 8)
-        baseline = FALSE;
-    else
-    {
-        baseline = TRUE;
-        for (ci = 0, component = cinfo->comp_info; ci < cinfo->num_components; ++ci, ++component)
-            if (component->dc_tbl_no > 1 || component->ac_tbl_no > 1)
-                baseline = FALSE;
-        if (prec && baseline)
-        {
-            baseline = FALSE;
-            cinfo->err->msg_code = JTRC_16BIT_TABLES;
-            cinfo->err->emit_message(reinterpret_cast<j_common_ptr>(cinfo), 0);
-        }
-    }
-
-    if (cinfo->arith_code)
-        emit_sof(cinfo, M_SOF9);
-    else if (cinfo->progressive_mode)
-        emit_sof(cinfo, M_SOF2);
-    else if (baseline)
-        emit_sof(cinfo, M_SOF0);
-    else
-        emit_sof(cinfo, M_SOF1);
-}
-
-extern "C" void write_scan_header(j_compress_ptr cinfo)
-{
-    jpeg_marker_writer_impl *marker = reinterpret_cast<jpeg_marker_writer_impl *>(cinfo->marker);
-    int ci;
-    jpeg_component_info *component;
-
-    if (!cinfo->arith_code)
-    {
-        for (ci = 0; ci < cinfo->comps_in_scan; ++ci)
-        {
-            component = cinfo->cur_comp_info[ci];
-            if (cinfo->progressive_mode)
-            {
-                if (cinfo->Ss == 0)
-                {
-                    if (cinfo->Ah == 0)
-                        emit_dht(cinfo, component->dc_tbl_no, FALSE);
-                }
-                else
-                    emit_dht(cinfo, component->ac_tbl_no, TRUE);
-            }
-            else
-            {
-                emit_dht(cinfo, component->dc_tbl_no, FALSE);
-                emit_dht(cinfo, component->ac_tbl_no, TRUE);
-            }
-        }
-    }
-    if (cinfo->restart_interval != marker->last_restart_interval)
-    {
-        emit_marker(cinfo, M_DRI);
-        emit_word(cinfo, 4);
-        emit_word(cinfo, cinfo->restart_interval);
-        marker->last_restart_interval = cinfo->restart_interval;
-    }
-    emit_sos(cinfo);
-}
-
-extern "C" void write_file_trailer(j_compress_ptr cinfo)
-{
-    emit_marker(cinfo, M_EOI);
-}
-
-extern "C" void write_tables_only(j_compress_ptr cinfo)
-{
-    int i;
-    emit_marker(cinfo, M_SOI);
-    for (i = 0; i < NUM_QUANT_TBLS; ++i)
-        if (cinfo->quant_tbl_ptrs[i] != NULL)
-            emit_dqt(cinfo, i);
-    if (!cinfo->arith_code)
-    {
-        for (i = 0; i < NUM_HUFF_TBLS; ++i)
-        {
-            if (cinfo->dc_huff_tbl_ptrs[i] != NULL)
-                emit_dht(cinfo, i, FALSE);
-            if (cinfo->ac_huff_tbl_ptrs[i] != NULL)
-                emit_dht(cinfo, i, TRUE);
-        }
-    }
-    emit_marker(cinfo, M_EOI);
-}
-
-extern "C" void jinit_marker_writer(j_compress_ptr cinfo)
-{
-    jpeg_marker_writer_impl *marker = static_cast<jpeg_marker_writer_impl *>(cinfo->mem->alloc_small(
-        reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, sizeof(jpeg_marker_writer_impl)));
-    cinfo->marker = &marker->pub;
-    marker->pub.write_file_header = write_file_header;
-    marker->pub.write_frame_header = write_frame_header;
-    marker->pub.write_scan_header = write_scan_header;
-    marker->pub.write_file_trailer = write_file_trailer;
-    marker->write_tables_only = write_tables_only;
-    marker->write_marker_header = write_marker_header;
-    marker->write_marker_byte = write_marker_byte;
-    marker->last_restart_interval = 0;
-}
-
 extern "C" const int jpeg_natural_order[80];
 
 extern "C" int emit_dqt(j_compress_ptr cinfo, int table_index)
@@ -326,6 +197,22 @@ extern "C" void emit_adobe_app14(j_compress_ptr cinfo)
     }
 }
 
+extern "C" void write_marker_header(j_compress_ptr cinfo, int marker, unsigned int datalen)
+{
+    if (datalen > 65533)
+    {
+        cinfo->err->msg_code = JERR_BAD_LENGTH;
+        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
+    }
+    emit_marker(cinfo, marker);
+    emit_word(cinfo, static_cast<int>(datalen + 2));
+}
+
+extern "C" void write_marker_byte(j_compress_ptr cinfo, int value)
+{
+    emit_byte(cinfo, value);
+}
+
 extern "C" void write_file_header(j_compress_ptr cinfo)
 {
     jpeg_marker_writer_impl *marker = reinterpret_cast<jpeg_marker_writer_impl *>(cinfo->marker);
@@ -351,4 +238,117 @@ extern "C" void write_file_header(j_compress_ptr cinfo)
     }
     if (cinfo->write_Adobe_marker)
         emit_adobe_app14(cinfo);
+}
+
+extern "C" void write_frame_header(j_compress_ptr cinfo)
+{
+    int ci, prec;
+    boolean baseline;
+    jpeg_component_info *component;
+
+    prec = 0;
+    for (ci = 0, component = cinfo->comp_info; ci < cinfo->num_components; ++ci, ++component)
+        prec += emit_dqt(cinfo, component->quant_tbl_no);
+    if (cinfo->arith_code || cinfo->progressive_mode || cinfo->data_precision != 8)
+        baseline = FALSE;
+    else
+    {
+        baseline = TRUE;
+        for (ci = 0, component = cinfo->comp_info; ci < cinfo->num_components; ++ci, ++component)
+            if (component->dc_tbl_no > 1 || component->ac_tbl_no > 1)
+                baseline = FALSE;
+        if (prec && baseline)
+        {
+            baseline = FALSE;
+            cinfo->err->msg_code = JTRC_16BIT_TABLES;
+            cinfo->err->emit_message(reinterpret_cast<j_common_ptr>(cinfo), 0);
+        }
+    }
+
+    if (cinfo->arith_code)
+        emit_sof(cinfo, M_SOF9);
+    else if (cinfo->progressive_mode)
+        emit_sof(cinfo, M_SOF2);
+    else if (baseline)
+        emit_sof(cinfo, M_SOF0);
+    else
+        emit_sof(cinfo, M_SOF1);
+}
+
+extern "C" void write_scan_header(j_compress_ptr cinfo)
+{
+    jpeg_marker_writer_impl *marker = reinterpret_cast<jpeg_marker_writer_impl *>(cinfo->marker);
+    int ci;
+    jpeg_component_info *component;
+
+    if (!cinfo->arith_code)
+    {
+        for (ci = 0; ci < cinfo->comps_in_scan; ++ci)
+        {
+            component = cinfo->cur_comp_info[ci];
+            if (cinfo->progressive_mode)
+            {
+                if (cinfo->Ss == 0)
+                {
+                    if (cinfo->Ah == 0)
+                        emit_dht(cinfo, component->dc_tbl_no, FALSE);
+                }
+                else
+                    emit_dht(cinfo, component->ac_tbl_no, TRUE);
+            }
+            else
+            {
+                emit_dht(cinfo, component->dc_tbl_no, FALSE);
+                emit_dht(cinfo, component->ac_tbl_no, TRUE);
+            }
+        }
+    }
+    if (cinfo->restart_interval != marker->last_restart_interval)
+    {
+        emit_marker(cinfo, M_DRI);
+        emit_word(cinfo, 4);
+        emit_word(cinfo, cinfo->restart_interval);
+        marker->last_restart_interval = cinfo->restart_interval;
+    }
+    emit_sos(cinfo);
+}
+
+extern "C" void write_file_trailer(j_compress_ptr cinfo)
+{
+    emit_marker(cinfo, M_EOI);
+}
+
+extern "C" void write_tables_only(j_compress_ptr cinfo)
+{
+    int i;
+    emit_marker(cinfo, M_SOI);
+    for (i = 0; i < NUM_QUANT_TBLS; ++i)
+        if (cinfo->quant_tbl_ptrs[i] != NULL)
+            emit_dqt(cinfo, i);
+    if (!cinfo->arith_code)
+    {
+        for (i = 0; i < NUM_HUFF_TBLS; ++i)
+        {
+            if (cinfo->dc_huff_tbl_ptrs[i] != NULL)
+                emit_dht(cinfo, i, FALSE);
+            if (cinfo->ac_huff_tbl_ptrs[i] != NULL)
+                emit_dht(cinfo, i, TRUE);
+        }
+    }
+    emit_marker(cinfo, M_EOI);
+}
+
+extern "C" void jinit_marker_writer(j_compress_ptr cinfo)
+{
+    jpeg_marker_writer_impl *marker = static_cast<jpeg_marker_writer_impl *>(cinfo->mem->alloc_small(
+        reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, sizeof(jpeg_marker_writer_impl)));
+    cinfo->marker = &marker->pub;
+    marker->pub.write_file_header = write_file_header;
+    marker->pub.write_frame_header = write_frame_header;
+    marker->pub.write_scan_header = write_scan_header;
+    marker->pub.write_file_trailer = write_file_trailer;
+    marker->write_tables_only = write_tables_only;
+    marker->write_marker_header = write_marker_header;
+    marker->write_marker_byte = write_marker_byte;
+    marker->last_restart_interval = 0;
 }

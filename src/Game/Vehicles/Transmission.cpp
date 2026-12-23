@@ -71,16 +71,6 @@ void cTransmission::InitGearRatios()
     m_GearRatio[1].fChangeDownVelocity = -0.01f;
 }
 
-void cTransmission::CalculateGearForSimpleCar(float CurrentVel, uint8 &nCurrentGear)
-{
-    m_fVelocity = CurrentVel;
-
-    if (CurrentVel > m_GearRatio[nCurrentGear].fChangeUpVelocity)
-        nCurrentGear = MIN(m_nNumberOfGears, nCurrentGear + 1);
-    else if (CurrentVel < m_GearRatio[nCurrentGear].fChangeDownVelocity)
-        nCurrentGear = MAX(0, nCurrentGear - 1);
-}
-
 void cTransmission::DisplayGearRatios()
 {
     for (int i = 0; i < NUM_GEAR_RATIOS; i++)
@@ -231,4 +221,14 @@ float cTransmission::CalculateDriveAcceleration(const float &fThrottleSetting, u
             1.0f - MIN(1.0f, (fVelocity - fCheat * m_GearRatio[nCurrentGear].fMaxVelocity) / MAX_SPEED_LIMIT_RANGE);
 
     return fAcceleration;
+}
+
+void cTransmission::CalculateGearForSimpleCar(float CurrentVel, uint8 &nCurrentGear)
+{
+    m_fVelocity = CurrentVel;
+
+    if (CurrentVel > m_GearRatio[nCurrentGear].fChangeUpVelocity)
+        nCurrentGear = MIN(m_nNumberOfGears, nCurrentGear + 1);
+    else if (CurrentVel < m_GearRatio[nCurrentGear].fChangeDownVelocity)
+        nCurrentGear = MAX(0, nCurrentGear - 1);
 }

@@ -358,7 +358,8 @@ bool8 FxSystem_c::IsVisible()
     return true;
 }
 
-// defined ahead of Update, which inlines it (0x3D5F50)
+// defined ahead of Update, which inlines it (0x3D5F50); the original has it after CopyParentMatrix (0x3D67F0), which
+// Metrowerks only gives a later function's inlining with defer_codegen (that also reverses the file's emission order)
 void FxSystem_c::GetCompositeMatrix(RwMatrix *compMat)
 {
 

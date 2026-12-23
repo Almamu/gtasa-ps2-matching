@@ -68,7 +68,6 @@ enum
     MAX_WATER_RENDER_ENTRIES = 40,
 };
 
-
 bool CWaterLevel::m_bWaterFog = true;
 bool CWaterLevel::m_bWaterFogScript = true;
 Int32 CWaterLevel::m_WaterFogHourOfDayStart = 4;
@@ -156,7 +155,6 @@ bool IsOnScreen(const CVector &In, float Radius, bool ClipFarPlane);
 #include "../RwStuff/handy.h"
 // LittleTest
 #include "../Core/Pad.h"
-
 
 // The file's .bss, in the original's order (PC's c1f950-c228f3). The extern "C" names are PC's own.
 Int32 CWaterLevel::m_nNumOfWaterTriangles;

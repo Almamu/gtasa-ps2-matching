@@ -48,6 +48,39 @@ static inline void expand_right_edge(JSAMPARRAY image, int rows, JDIMENSION inpu
     }
 }
 
+extern "C" void int_downsample(j_compress_ptr cinfo, jpeg_component_info *component,
+                              JSAMPARRAY input, JSAMPARRAY output)
+{
+    int inputRow, row, horizontal, vertical, area, rounding, x, y;
+    JDIMENSION column, inputColumn;
+    JDIMENSION columns = component->width_in_blocks * 8;
+    JSAMPROW src, dest;
+    int sum;
+    horizontal = cinfo->max_h_samp_factor / component->h_samp_factor;
+    vertical = cinfo->max_v_samp_factor / component->v_samp_factor;
+    area = horizontal * vertical;
+    rounding = area / 2;
+
+    expand_right_edge(input, cinfo->max_v_samp_factor, cinfo->image_width, columns * horizontal);
+    inputRow = 0;
+    for (row = 0; row < component->v_samp_factor; ++row)
+    {
+        dest = output[row];
+        for (column = 0, inputColumn = 0; column < columns; ++column, inputColumn += horizontal)
+        {
+            sum = 0;
+            for (y = 0; y < vertical; ++y)
+            {
+                src = input[inputRow + y] + inputColumn;
+                for (x = 0; x < horizontal; ++x)
+                    sum += *src++;
+            }
+            *dest++ = (sum + rounding) / area;
+        }
+        inputRow += vertical;
+    }
+}
+
 extern "C" void fullsize_downsample(j_compress_ptr cinfo, jpeg_component_info *component,
                                     JSAMPARRAY input, JSAMPARRAY output)
 {
@@ -102,39 +135,6 @@ extern "C" void h2v2_downsample(j_compress_ptr cinfo, jpeg_component_info *compo
             bottom += 2;
         }
         inputRow += 2;
-    }
-}
-
-extern "C" void int_downsample(j_compress_ptr cinfo, jpeg_component_info *component,
-                              JSAMPARRAY input, JSAMPARRAY output)
-{
-    int inputRow, row, horizontal, vertical, area, rounding, x, y;
-    JDIMENSION column, inputColumn;
-    JDIMENSION columns = component->width_in_blocks * 8;
-    JSAMPROW src, dest;
-    int sum;
-    horizontal = cinfo->max_h_samp_factor / component->h_samp_factor;
-    vertical = cinfo->max_v_samp_factor / component->v_samp_factor;
-    area = horizontal * vertical;
-    rounding = area / 2;
-
-    expand_right_edge(input, cinfo->max_v_samp_factor, cinfo->image_width, columns * horizontal);
-    inputRow = 0;
-    for (row = 0; row < component->v_samp_factor; ++row)
-    {
-        dest = output[row];
-        for (column = 0, inputColumn = 0; column < columns; ++column, inputColumn += horizontal)
-        {
-            sum = 0;
-            for (y = 0; y < vertical; ++y)
-            {
-                src = input[inputRow + y] + inputColumn;
-                for (x = 0; x < horizontal; ++x)
-                    sum += *src++;
-            }
-            *dest++ = (sum + rounding) / area;
-        }
-        inputRow += vertical;
     }
 }
 

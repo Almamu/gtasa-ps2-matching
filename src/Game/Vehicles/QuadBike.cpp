@@ -136,49 +136,8 @@ void CQuadBike::ProcessControl()
 
 // Air steering tuning in PS2 .sdata at 0x00667EB4 and 0x00667EB8.
 static float QUAD_INAIR_ROTF = 0.0015f;
+
 static float QUAD_INAIR_ROTLIM = 0.03f;
-
-// PC's mouse steering: these sit just before CQuadBike's vtable, and nothing says what they were called
-// real name unknown: named from its use in the mouse steering of ProcessControlInputs (was flt_871ad8)
-static const float QUAD_MOUSE_STEER_MULT = -0.0035f;
-// real name unknown: named from its use in the mouse steering of ProcessControlInputs (was flt_871adc)
-static const float QUAD_MOUSE_STEER_RETURN_LIMIT = 0.35f;
-// real name unknown: named from its use in the mouse steering of ProcessControlInputs (was flt_871ae0)
-static const float QUAD_MOUSE_STEER_RETURN_RATE = 0.98f;
-
-// the mouse is read through CPad::GetAmountMouseMoved(), as in CBike's (PC #1207): reading NewMouseControllerState
-// directly loads the lean's product the other way round
-void CQuadBike::ProcessControlInputs(uint8 CtrlNum)
-{
-    CAutomobile::ProcessControlInputs(CtrlNum);
-
-    // no mouse steering on the PS2 (CCamera::m_bUseMouse3rdPerson is read by three functions there, none a vehicle's); it divides by 128 (div.s at 0x3d89d4)
-    RideAnimData.m_fLeanFwd +=
-        (-CPad::GetPad(CtrlNum)->GetSteeringUpDown() / PAD_STICK_RANGE - RideAnimData.m_fLeanFwd) * 0.2f *
-        CTimer::GetTimeStep();
-
-
-    RideAnimData.m_fLeanFwd = MIN(MAX(RideAnimData.m_fLeanFwd, -1.0f), 1.0f);
-
-    if (CPad::GetPad(CtrlNum)->DisablePlayerControls)
-    {
-        RideAnimData.m_fLeanFwd = 0.0f;
-    }
-}
-
-#pragma pop
-void CQuadBike::ProcessSuspension()
-{
-    CAutomobile::ProcessSuspension();
-}
-
-void CQuadBike::ProcessDrivingAnims(CPed *pPed, bool8 playRadioAnim)
-{
-    if (!m_nFlags.bOffscreen)
-    {
-        CBike::ProcessRiderAnims(pPed, this, &RideAnimData, pBikeHandling, 0);
-    }
-}
 
 // PC's: the mouse turns the quad in the air when it's on for the camera (Android tests for a keyboard), each dot product
 // is taken once, and the lean angle subtracts the steering's share where Android divides by the negated lock. The lean
@@ -306,6 +265,48 @@ bool CQuadBike::ProcessAI(uint32 &nProcContFlags)
     }
 
     return false;
+}
+
+// PC's mouse steering: these sit just before CQuadBike's vtable, and nothing says what they were called
+// real name unknown: named from its use in the mouse steering of ProcessControlInputs (was flt_871ad8)
+static const float QUAD_MOUSE_STEER_MULT = -0.0035f;
+// real name unknown: named from its use in the mouse steering of ProcessControlInputs (was flt_871adc)
+static const float QUAD_MOUSE_STEER_RETURN_LIMIT = 0.35f;
+// real name unknown: named from its use in the mouse steering of ProcessControlInputs (was flt_871ae0)
+static const float QUAD_MOUSE_STEER_RETURN_RATE = 0.98f;
+
+// the mouse is read through CPad::GetAmountMouseMoved(), as in CBike's (PC #1207): reading NewMouseControllerState
+// directly loads the lean's product the other way round
+void CQuadBike::ProcessControlInputs(uint8 CtrlNum)
+{
+    CAutomobile::ProcessControlInputs(CtrlNum);
+
+    // no mouse steering on the PS2 (CCamera::m_bUseMouse3rdPerson is read by three functions there, none a vehicle's); it divides by 128 (div.s at 0x3d89d4)
+    RideAnimData.m_fLeanFwd +=
+        (-CPad::GetPad(CtrlNum)->GetSteeringUpDown() / PAD_STICK_RANGE - RideAnimData.m_fLeanFwd) * 0.2f *
+        CTimer::GetTimeStep();
+
+
+    RideAnimData.m_fLeanFwd = MIN(MAX(RideAnimData.m_fLeanFwd, -1.0f), 1.0f);
+
+    if (CPad::GetPad(CtrlNum)->DisablePlayerControls)
+    {
+        RideAnimData.m_fLeanFwd = 0.0f;
+    }
+}
+
+#pragma pop
+void CQuadBike::ProcessSuspension()
+{
+    CAutomobile::ProcessSuspension();
+}
+
+void CQuadBike::ProcessDrivingAnims(CPed *pPed, bool8 playRadioAnim)
+{
+    if (!m_nFlags.bOffscreen)
+    {
+        CBike::ProcessRiderAnims(pPed, this, &RideAnimData, pBikeHandling, 0);
+    }
 }
 
 float QUAD_HBSTEER_ANIM_MULT = -0.4f;

@@ -169,26 +169,6 @@ CTaskSimpleGoToPoint::~CTaskSimpleGoToPoint()
 {
 }
 
-CTask *CTaskComplexWanderCop::ControlSubTask(CPed *pPed)
-{
-    CTask *pReturnTask = m_pSubTask;
-    if (pPed->GetPedType() != PEDTYPE_COP)
-        pReturnTask = CTaskComplexWander::ControlSubTask(pPed);
-    else if (ShouldPursuePlayer(pPed))
-    {
-        if (!m_pursuitWaitTimer.IsSet() || m_pursuitWaitTimer.IsOutOfTime())
-        {
-            if (m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_URGENT, NULL))
-                pReturnTask = new CTaskComplexPolicePursuit;
-        }
-    }
-    else if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_COMPLEX_POLICE_PURSUIT)
-        pReturnTask = m_pSubTask;
-    else if (0 == m_pTaskToPerform)
-        pReturnTask = CTaskComplexWander::ControlSubTask(pPed);
-    return pReturnTask;
-}
-
 bool CTaskSimpleGoToPoint::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
 {
     QuitIK(pPed);
@@ -898,28 +878,6 @@ CTaskComplexFollowPointRoute::~CTaskComplexFollowPointRoute()
 // The PS2 inlines the route's operator== and the points' copies (452200)
 #pragma push
 #pragma inline_depth(6)
-void CTaskComplexFollowPointRoute::SetRoute(const CPointRoute &route, const float fTargetRadius,
-                                            const float fSlowDownDistance, const bool bForce)
-{
-    if (bForce || *m_pRoute != route || m_fTargetRadius != fTargetRadius || m_fSlowDownDistance != fSlowDownDistance)
-    {
-        *m_pRoute = route;
-        m_fTargetRadius = fTargetRadius;
-        m_fSlowDownDistance = fSlowDownDistance;
-        m_iProgress = 0;
-        m_iRouteTraversals = 0;
-        m_bNewRoute = true;
-        if (m_bUseBlending)
-        {
-            m_SpeedDecreaseDistance = 0.0f;
-            m_SpeedIncreaseDistance = 0.0f;
-            m_SpeedDecreaseAmt = 0.0f;
-            m_SpeedIncreaseAmt = 0.0f;
-            m_bSlowingDown = false;
-            m_bSpeedingUp = true;
-        }
-    }
-}
 #pragma pop
 
 bool CTaskComplexFollowPointRoute::MakeAbortable(CPed *pPed, const int iPriority, const CEvent *pEvent)
@@ -961,6 +919,29 @@ bool CTaskComplexFollowPointRoute::MakeAbortable(CPed *pPed, const int iPriority
     if (iPriority == ABORT_PRIORITY_LEISURE)
         m_pRoute->Clear();
     return m_pSubTask->MakeAbortable(pPed, iPriority, pEvent);
+}
+
+void CTaskComplexFollowPointRoute::SetRoute(const CPointRoute &route, const float fTargetRadius,
+                                            const float fSlowDownDistance, const bool bForce)
+{
+    if (bForce || *m_pRoute != route || m_fTargetRadius != fTargetRadius || m_fSlowDownDistance != fSlowDownDistance)
+    {
+        *m_pRoute = route;
+        m_fTargetRadius = fTargetRadius;
+        m_fSlowDownDistance = fSlowDownDistance;
+        m_iProgress = 0;
+        m_iRouteTraversals = 0;
+        m_bNewRoute = true;
+        if (m_bUseBlending)
+        {
+            m_SpeedDecreaseDistance = 0.0f;
+            m_SpeedIncreaseDistance = 0.0f;
+            m_SpeedDecreaseAmt = 0.0f;
+            m_SpeedIncreaseAmt = 0.0f;
+            m_bSlowingDown = false;
+            m_bSpeedingUp = true;
+        }
+    }
 }
 
 int CTaskComplexFollowPointRoute::GetSubTaskType()
@@ -1977,46 +1958,6 @@ void CTaskComplexFollowNodeRoute::ComputeRoute()
     m_bLastRoutePointIsTarget = m_pPointRoute->Add(m_vTarget);
 }
 
-CTask *CTaskComplexWander::ControlSubTask(CPed *pPed)
-{
-    if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_COMPLEX_LEAVE_CAR ||
-        m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_CAR_DRIVE_TIMED)
-        return m_pSubTask;
-    CTask *pReturnTask = m_pSubTask;
-    if (m_bNewDir && pReturnTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_GO_TO_POINT)
-    {
-        m_bNewDir = false;
-        m_NextNode.SetEmpty();
-        m_LastNode.SetEmpty();
-        return CreateFirstSubTask(pPed);
-    }
-    if (m_bNewNodes && m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_GO_TO_POINT)
-    {
-        m_bNewNodes = false;
-        CVector vTargetPos;
-        ComputeTargetPos(pPed, vTargetPos, m_NextNode);
-        CTaskSimpleGoToPoint *pTaskSimpleGoToPoint = (CTaskSimpleGoToPoint *)m_pSubTask;
-        pTaskSimpleGoToPoint->SetTarget(vTargetPos, CTaskSimpleGoTo::ms_fTargetRadius, false);
-        pReturnTask = m_pSubTask;
-    }
-    else
-    {
-        ScanForBlockedNodes(pPed);
-        ScanForStuff(pPed);
-    }
-    if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_GO_TO_POINT)
-    {
-        CTaskSimpleGoToPoint *pTaskSimpleGoToPoint = (CTaskSimpleGoToPoint *)m_pSubTask;
-        pTaskSimpleGoToPoint->SetMoveState(m_iMoveState);
-        if (m_iMoveState <= PEDMOVE_WALK)
-            pPed->Say(CONTEXT_GLOBAL_CHAT, 0, WANDER_CHAT_SAY_PROBABILITY, false, false, false);
-    }
-    if (pPed->GetPedIntelligence()->GetStaticCounter() > CPedIntelligence::ms_iStaticCounterStuckCount &&
-        m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_URGENT, NULL))
-        pReturnTask = CreateSubTask(pPed, CTaskTypes::TASK_SIMPLE_SCRATCH_HEAD);
-    return pReturnTask;
-}
-
 CTaskComplexWander *CTaskComplexWander::GetWanderTaskByPedType(const CPed &ped)
 {
     CTaskComplexWander *pTaskWander;
@@ -2228,6 +2169,46 @@ CTask *CTaskComplexWander::CreateSubTask(const CPed *pPed, const int iSubTaskTyp
         break;
     }
     return pSubTask;
+}
+
+CTask *CTaskComplexWander::ControlSubTask(CPed *pPed)
+{
+    if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_COMPLEX_LEAVE_CAR ||
+        m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_CAR_DRIVE_TIMED)
+        return m_pSubTask;
+    CTask *pReturnTask = m_pSubTask;
+    if (m_bNewDir && pReturnTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_GO_TO_POINT)
+    {
+        m_bNewDir = false;
+        m_NextNode.SetEmpty();
+        m_LastNode.SetEmpty();
+        return CreateFirstSubTask(pPed);
+    }
+    if (m_bNewNodes && m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_GO_TO_POINT)
+    {
+        m_bNewNodes = false;
+        CVector vTargetPos;
+        ComputeTargetPos(pPed, vTargetPos, m_NextNode);
+        CTaskSimpleGoToPoint *pTaskSimpleGoToPoint = (CTaskSimpleGoToPoint *)m_pSubTask;
+        pTaskSimpleGoToPoint->SetTarget(vTargetPos, CTaskSimpleGoTo::ms_fTargetRadius, false);
+        pReturnTask = m_pSubTask;
+    }
+    else
+    {
+        ScanForBlockedNodes(pPed);
+        ScanForStuff(pPed);
+    }
+    if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_SIMPLE_GO_TO_POINT)
+    {
+        CTaskSimpleGoToPoint *pTaskSimpleGoToPoint = (CTaskSimpleGoToPoint *)m_pSubTask;
+        pTaskSimpleGoToPoint->SetMoveState(m_iMoveState);
+        if (m_iMoveState <= PEDMOVE_WALK)
+            pPed->Say(CONTEXT_GLOBAL_CHAT, 0, WANDER_CHAT_SAY_PROBABILITY, false, false, false);
+    }
+    if (pPed->GetPedIntelligence()->GetStaticCounter() > CPedIntelligence::ms_iStaticCounterStuckCount &&
+        m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_URGENT, NULL))
+        pReturnTask = CreateSubTask(pPed, CTaskTypes::TASK_SIMPLE_SCRATCH_HEAD);
+    return pReturnTask;
 }
 
 // PC passes the local iDir by value where Android passes m_iDir: the original pushes the dword at iDir's stack slot
@@ -3138,6 +3119,26 @@ CTask *CTaskComplexWanderCop::CreateNextSubTask(CPed *pPed)
     return CTaskComplexWander::CreateNextSubTask(pPed);
 }
 
+CTask *CTaskComplexWanderCop::ControlSubTask(CPed *pPed)
+{
+    CTask *pReturnTask = m_pSubTask;
+    if (pPed->GetPedType() != PEDTYPE_COP)
+        pReturnTask = CTaskComplexWander::ControlSubTask(pPed);
+    else if (ShouldPursuePlayer(pPed))
+    {
+        if (!m_pursuitWaitTimer.IsSet() || m_pursuitWaitTimer.IsOutOfTime())
+        {
+            if (m_pSubTask->MakeAbortable(pPed, ABORT_PRIORITY_URGENT, NULL))
+                pReturnTask = new CTaskComplexPolicePursuit;
+        }
+    }
+    else if (m_pSubTask->GetTaskType() == CTaskTypes::TASK_COMPLEX_POLICE_PURSUIT)
+        pReturnTask = m_pSubTask;
+    else if (0 == m_pTaskToPerform)
+        pReturnTask = CTaskComplexWander::ControlSubTask(pPed);
+    return pReturnTask;
+}
+
 void CTaskComplexWanderCop::ScanForStuff(CPed *pPed)
 {
     if (!m_timer.IsSet())
@@ -3365,11 +3366,6 @@ CTask *CTaskComplexGoToAttractor::CreateNextSubTask(CPed *pPed)
     return NULL;
 }
 
-CTask *CTaskComplexGoToAttractor::ControlSubTask(CPed *pPed)
-{
-    return m_pSubTask;
-}
-
 CTask *CTaskComplexGoToAttractor::CreateFirstSubTask(CPed *pPed)
 {
     // peds run to a shelter (it's raining)
@@ -3390,6 +3386,11 @@ CTask *CTaskComplexGoToAttractor::CreateFirstSubTask(CPed *pPed)
         CTaskComplexGoToPointAndStandStill::ms_fSlowDownDistance, false, false));
     pSeq->AddTask(new CTaskSimpleSlideToCoord(m_vAttractPos, m_fAttractHeading, 0.5f));
     return pSeq;
+}
+
+CTask *CTaskComplexGoToAttractor::ControlSubTask(CPed *pPed)
+{
+    return m_pSubTask;
 }
 
 CTaskComplexGoToPointAnyMeans::CTaskComplexGoToPointAnyMeans(const int iMoveState, const CVector &vTarget,

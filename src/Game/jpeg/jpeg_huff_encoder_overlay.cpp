@@ -101,6 +101,79 @@ extern "C" void start_pass_huff_encoder(j_compress_ptr cinfo, boolean gather)
     entropy->next_restart_num = 0;
 }
 
+extern "C" void jpeg_make_c_derived_tbl(j_compress_ptr cinfo, boolean is_dc, int table_index, HuffmanCodes **derived)
+{
+    JHUFF_TBL *source;
+    HuffmanCodes *dest;
+    int p, i, length, count, size, max_symbol;
+    char sizes[HUFF_COUNT];
+    unsigned int codes[HUFF_COUNT];
+    unsigned int code;
+
+    if (table_index < 0 || table_index >= NUM_HUFF_TBLS)
+    {
+        cinfo->err->msg_code = JERR_NO_HUFF_TABLE;
+        cinfo->err->msg_parm.i[0] = table_index;
+        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
+    }
+    source = is_dc ? cinfo->dc_huff_tbl_ptrs[table_index] : cinfo->ac_huff_tbl_ptrs[table_index];
+    if (source == NULL)
+    {
+        cinfo->err->msg_code = JERR_NO_HUFF_TABLE;
+        cinfo->err->msg_parm.i[0] = table_index;
+        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
+    }
+    if (*derived == NULL)
+        *derived = static_cast<HuffmanCodes *>(cinfo->mem->alloc_small(
+            reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, sizeof(HuffmanCodes)));
+    dest = *derived;
+
+    p = 0;
+    for (length = 1; length <= 16; ++length)
+    {
+        i = source->bits[length];
+        if (i < 0 || p + i > 256)
+        {
+            cinfo->err->msg_code = JERR_BAD_HUFF_TABLE;
+            cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
+        }
+        while (i--)
+            sizes[p++] = static_cast<char>(length);
+    }
+    sizes[p] = 0;
+    count = p;
+
+    code = 0;
+    size = sizes[0];
+    p = 0;
+    while (sizes[p])
+    {
+        while (sizes[p] == size)
+            codes[p++] = code++;
+        if (static_cast<int>(code) >= (1 << size))
+        {
+            cinfo->err->msg_code = JERR_BAD_HUFF_TABLE;
+            cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
+        }
+        code <<= 1;
+        ++size;
+    }
+
+    memset(dest->size, 0, sizeof(dest->size));
+    max_symbol = is_dc ? 15 : 255;
+    for (p = 0; p < count; ++p)
+    {
+        i = source->huffval[p];
+        if (i < 0 || i > max_symbol || dest->size[i])
+        {
+            cinfo->err->msg_code = JERR_BAD_HUFF_TABLE;
+            cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
+        }
+        dest->code[i] = codes[p];
+        dest->size[i] = sizes[p];
+    }
+}
+
 inline boolean dump_buffer(HuffmanWork *state)
 {
     jpeg_destination_mgr *dest = state->cinfo->dest;
@@ -143,6 +216,79 @@ extern "C" boolean emit_bits(HuffmanWork *state, unsigned int code, int size)
     }
     state->cur.put_buffer = buffer;
     state->cur.put_bits = bits;
+    return TRUE;
+}
+
+extern "C" const int jpeg_natural_order[80];
+
+extern "C" boolean encode_one_block(HuffmanWork *state, const short *block, int last_dc,
+                                  HuffmanCodes *dc, HuffmanCodes *ac)
+{
+    enum { JERR_BAD_DCT_COEF = 6, MAX_COEF_BITS = 10, DCTSIZE2 = 64 };
+    int value, amplitude, nbits;
+    int k, run;
+
+    value = amplitude = block[0] - last_dc;
+    if (value < 0)
+    {
+        value = -value;
+        --amplitude;
+    }
+    nbits = 0;
+    while (value)
+    {
+        ++nbits;
+        value >>= 1;
+    }
+    if (nbits > MAX_COEF_BITS + 1)
+    {
+        state->cinfo->err->msg_code = JERR_BAD_DCT_COEF;
+        state->cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(state->cinfo));
+    }
+    if (!emit_bits(state, dc->code[nbits], dc->size[nbits]))
+        return FALSE;
+    if (nbits)
+        if (!emit_bits(state, amplitude, nbits))
+            return FALSE;
+
+    run = 0;
+    for (k = 1; k < DCTSIZE2; ++k)
+    {
+        if ((value = block[jpeg_natural_order[k]]) == 0)
+            ++run;
+        else
+        {
+            while (run > 15)
+            {
+                if (!emit_bits(state, ac->code[0xF0], ac->size[0xF0]))
+                    return FALSE;
+                run -= 16;
+            }
+            amplitude = value;
+            if (value < 0)
+            {
+                value = -value;
+                --amplitude;
+            }
+            nbits = 1;
+            while ((value >>= 1))
+                ++nbits;
+            if (nbits > MAX_COEF_BITS)
+            {
+                state->cinfo->err->msg_code = JERR_BAD_DCT_COEF;
+                state->cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(state->cinfo));
+            }
+            int symbol = (run << 4) + nbits;
+            if (!emit_bits(state, ac->code[symbol], ac->size[symbol]))
+                return FALSE;
+            if (!emit_bits(state, amplitude, nbits))
+                return FALSE;
+            run = 0;
+        }
+    }
+    if (run > 0)
+        if (!emit_bits(state, ac->code[0], ac->size[0]))
+            return FALSE;
     return TRUE;
 }
 
@@ -223,92 +369,6 @@ extern "C" void finish_pass_huff(j_compress_ptr cinfo)
     cinfo->dest->next_output_byte = state.next_output;
     cinfo->dest->free_in_buffer = state.free_in_buffer;
     entropy->saved = state.cur;
-}
-
-extern "C" void jinit_huff_encoder(j_compress_ptr cinfo)
-{
-    HuffmanEncoder *entropy = static_cast<HuffmanEncoder *>(cinfo->mem->alloc_small(
-        reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, sizeof(HuffmanEncoder)));
-    cinfo->entropy = &entropy->pub;
-    entropy->pub.start_pass = start_pass_huff_encoder;
-    for (int i = 0; i < NUM_HUFF_TBLS; ++i)
-    {
-        entropy->dc_derived[i] = entropy->ac_derived[i] = NULL;
-        entropy->dc_count[i] = entropy->ac_count[i] = NULL;
-    }
-}
-
-extern "C" const int jpeg_natural_order[80];
-
-extern "C" boolean encode_one_block(HuffmanWork *state, const short *block, int last_dc,
-                                  HuffmanCodes *dc, HuffmanCodes *ac)
-{
-    enum { JERR_BAD_DCT_COEF = 6, MAX_COEF_BITS = 10, DCTSIZE2 = 64 };
-    int value, amplitude, nbits;
-    int k, run;
-
-    value = amplitude = block[0] - last_dc;
-    if (value < 0)
-    {
-        value = -value;
-        --amplitude;
-    }
-    nbits = 0;
-    while (value)
-    {
-        ++nbits;
-        value >>= 1;
-    }
-    if (nbits > MAX_COEF_BITS + 1)
-    {
-        state->cinfo->err->msg_code = JERR_BAD_DCT_COEF;
-        state->cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(state->cinfo));
-    }
-    if (!emit_bits(state, dc->code[nbits], dc->size[nbits]))
-        return FALSE;
-    if (nbits)
-        if (!emit_bits(state, amplitude, nbits))
-            return FALSE;
-
-    run = 0;
-    for (k = 1; k < DCTSIZE2; ++k)
-    {
-        if ((value = block[jpeg_natural_order[k]]) == 0)
-            ++run;
-        else
-        {
-            while (run > 15)
-            {
-                if (!emit_bits(state, ac->code[0xF0], ac->size[0xF0]))
-                    return FALSE;
-                run -= 16;
-            }
-            amplitude = value;
-            if (value < 0)
-            {
-                value = -value;
-                --amplitude;
-            }
-            nbits = 1;
-            while ((value >>= 1))
-                ++nbits;
-            if (nbits > MAX_COEF_BITS)
-            {
-                state->cinfo->err->msg_code = JERR_BAD_DCT_COEF;
-                state->cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(state->cinfo));
-            }
-            int symbol = (run << 4) + nbits;
-            if (!emit_bits(state, ac->code[symbol], ac->size[symbol]))
-                return FALSE;
-            if (!emit_bits(state, amplitude, nbits))
-                return FALSE;
-            run = 0;
-        }
-    }
-    if (run > 0)
-        if (!emit_bits(state, ac->code[0], ac->size[0]))
-            return FALSE;
-    return TRUE;
 }
 
 extern "C" void count_one_block(j_compress_ptr cinfo, const short *block, int last_dc, long *dc, long *ac)
@@ -533,76 +593,16 @@ extern "C" void finish_pass_gather(j_compress_ptr cinfo)
     }
 }
 
-extern "C" void jpeg_make_c_derived_tbl(j_compress_ptr cinfo, boolean is_dc, int table_index, HuffmanCodes **derived)
+extern "C" void jinit_huff_encoder(j_compress_ptr cinfo)
 {
-    JHUFF_TBL *source;
-    HuffmanCodes *dest;
-    int p, i, length, count, size, max_symbol;
-    char sizes[HUFF_COUNT];
-    unsigned int codes[HUFF_COUNT];
-    unsigned int code;
-
-    if (table_index < 0 || table_index >= NUM_HUFF_TBLS)
+    HuffmanEncoder *entropy = static_cast<HuffmanEncoder *>(cinfo->mem->alloc_small(
+        reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, sizeof(HuffmanEncoder)));
+    cinfo->entropy = &entropy->pub;
+    entropy->pub.start_pass = start_pass_huff_encoder;
+    for (int i = 0; i < NUM_HUFF_TBLS; ++i)
     {
-        cinfo->err->msg_code = JERR_NO_HUFF_TABLE;
-        cinfo->err->msg_parm.i[0] = table_index;
-        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
-    }
-    source = is_dc ? cinfo->dc_huff_tbl_ptrs[table_index] : cinfo->ac_huff_tbl_ptrs[table_index];
-    if (source == NULL)
-    {
-        cinfo->err->msg_code = JERR_NO_HUFF_TABLE;
-        cinfo->err->msg_parm.i[0] = table_index;
-        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
-    }
-    if (*derived == NULL)
-        *derived = static_cast<HuffmanCodes *>(cinfo->mem->alloc_small(
-            reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, sizeof(HuffmanCodes)));
-    dest = *derived;
-
-    p = 0;
-    for (length = 1; length <= 16; ++length)
-    {
-        i = source->bits[length];
-        if (i < 0 || p + i > 256)
-        {
-            cinfo->err->msg_code = JERR_BAD_HUFF_TABLE;
-            cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
-        }
-        while (i--)
-            sizes[p++] = static_cast<char>(length);
-    }
-    sizes[p] = 0;
-    count = p;
-
-    code = 0;
-    size = sizes[0];
-    p = 0;
-    while (sizes[p])
-    {
-        while (sizes[p] == size)
-            codes[p++] = code++;
-        if (static_cast<int>(code) >= (1 << size))
-        {
-            cinfo->err->msg_code = JERR_BAD_HUFF_TABLE;
-            cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
-        }
-        code <<= 1;
-        ++size;
-    }
-
-    memset(dest->size, 0, sizeof(dest->size));
-    max_symbol = is_dc ? 15 : 255;
-    for (p = 0; p < count; ++p)
-    {
-        i = source->huffval[p];
-        if (i < 0 || i > max_symbol || dest->size[i])
-        {
-            cinfo->err->msg_code = JERR_BAD_HUFF_TABLE;
-            cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
-        }
-        dest->code[i] = codes[p];
-        dest->size[i] = sizes[p];
+        entropy->dc_derived[i] = entropy->ac_derived[i] = NULL;
+        entropy->dc_count[i] = entropy->ac_count[i] = NULL;
     }
 }
 

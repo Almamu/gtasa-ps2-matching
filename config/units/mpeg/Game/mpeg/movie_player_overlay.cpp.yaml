@@ -8,6 +8,7 @@ matched:
 - playMovie
 - readMpeg
 - shutdownMoviePlayer
+- switchThread
 - termAll
 constants:
   initAll+0x2a0: 0x0089D1C0

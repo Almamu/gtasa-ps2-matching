@@ -134,7 +134,6 @@ UInt32 CPopulation::m_TranslationArray[NUM_POP_PED_GROUPS][POP_WORLD_ZONES] = {
 // keep, retry counts, usage limits, cop counts by wanted level and delayed weapons' times, each used once and written
 // as literals by Android too.
 
-
 void CPopulation::Shutdown()
 {
 }

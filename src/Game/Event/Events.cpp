@@ -747,6 +747,11 @@ CEventVehicleCollision::~CEventVehicleCollision()
         m_pVehicle->CleanUpOldReference((CEntity **)&m_pVehicle);
 }
 
+bool CEventVehicleCollision::TakesPriorityOver(const CEvent &otherEvent) const
+{
+    return true;
+}
+
 bool CEventVehicleCollision::AffectsPed(CPed *pPed) const
 {
     if (!pPed->IsAlive())
@@ -818,11 +823,6 @@ bool CEventVehicleCollision::AffectsPed(CPed *pPed) const
         if (pTaskComplexHitPedWithCar->GetVehicle() == m_pVehicle)
             return false;
     }
-    return true;
-}
-
-bool CEventVehicleCollision::TakesPriorityOver(const CEvent &otherEvent) const
-{
     return true;
 }
 
@@ -3374,15 +3374,15 @@ bool CEventKnockOffBike::SetPedSafePosition(CPed *pPed)
     return bFoundSafePos;
 }
 
+bool CEventKnockOffBike::IsCriminalEvent() const
+{
+    return true;
+}
+
 void CEventKnockOffBike::ReportCriminalEvent(CPed *pPed) const
 {
     if (IsCriminalEvent() && pPed->GetPedType() == PEDTYPE_COP && m_pDraggingPed && m_pDraggingPed->IsPlayer())
         FindPlayerWanted()->RegisterCrime(CRIME_SHOOT_COP, pPed->GetPosition(), (u_native)pPed, false);
-}
-
-bool CEventKnockOffBike::IsCriminalEvent() const
-{
-    return true;
 }
 
 CEventGunAimedAt::CEventGunAimedAt(CPed *pAggressorPed)

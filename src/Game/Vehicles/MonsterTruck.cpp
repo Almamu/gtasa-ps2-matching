@@ -40,17 +40,6 @@ CMonsterTruck::~CMonsterTruck()
 {
 }
 
-void CMonsterTruck::ResetSuspension()
-{
-    CAutomobile::ResetSuspension();
-
-    for (int32 i = 0; i < MAX_WHEELS; i++)
-    {
-        m_aWheelSuspensionHeights[i] = m_fLineLength[i];
-        m_aBigTyreCompression[i] = 1.0f;
-    }
-}
-
 void CMonsterTruck::SetupSuspensionLines()
 {
     CVehicleModelInfo *pModelInfo = (CVehicleModelInfo *)CModelInfo::GetModelInfo(m_nModelIndex);
@@ -131,6 +120,17 @@ void CMonsterTruck::SetupSuspensionLines()
         colModel.GetBoundSphere().m_fRadius = fLength;
 }
 
+void CMonsterTruck::ResetSuspension()
+{
+    CAutomobile::ResetSuspension();
+
+    for (int32 i = 0; i < MAX_WHEELS; i++)
+    {
+        m_aWheelSuspensionHeights[i] = m_fLineLength[i];
+        m_aBigTyreCompression[i] = 1.0f;
+    }
+}
+
 void CMonsterTruck::ProcessControl()
 {
     int32 i;
@@ -196,36 +196,6 @@ void CMonsterTruck::ExtendSuspension()
             m_aWheelSuspensionHeights[i] = m_fSuspensionLength[i];
 
         m_aWheelRatios[i] = 1.0f;
-    }
-}
-
-void CMonsterTruck::PreRender()
-{
-    for (int i = 0; i < MAX_WHEELS; i++)
-    {
-        if (m_aWheelSuspensionHeights[i] > m_fSuspensionLength[i])
-            m_aWheelSuspensionHeights[i] = m_fSuspensionLength[i];
-    }
-
-    CAutomobile::PreRender();
-
-    CVehicleModelInfo *pModelInfo = (CVehicleModelInfo *)CModelInfo::GetModelInfo(m_nModelIndex);
-
-    CMatrix matrix;
-    CVector wheelPosn, posn;
-
-    pModelInfo->GetWheelPosn(0, wheelPosn, false);
-    SetTransmissionRotation(m_aCarNodes[TRUCK_TRANSMISSION_F], m_aWheelSuspensionHeights[FRONT_LEFT_WHEEL],
-                            m_aWheelSuspensionHeights[FRONT_RIGHT_WHEEL], wheelPosn, true);
-
-    pModelInfo->GetWheelPosn(1, wheelPosn, false);
-    SetTransmissionRotation(m_aCarNodes[TRUCK_TRANSMISSION_R], m_aWheelSuspensionHeights[REAR_LEFT_WHEEL],
-                            m_aWheelSuspensionHeights[REAR_RIGHT_WHEEL], wheelPosn, false);
-
-    if (GetModelIndex() == MODEL_DUMPER && m_aCarNodes[TRUCK_MISC_A])
-    {
-        SetComponentRotation(m_aCarNodes[TRUCK_MISC_A], ROT_AXIS_X, DUMPER_COL_ANGLEMULT * m_nSuspensionHydraulics,
-                             true);
     }
 }
 
@@ -323,6 +293,36 @@ void CMonsterTruck::ProcessSuspension()
         }
 
         m_aGroundPhysicalPtrs[i] = NULL;
+    }
+}
+
+void CMonsterTruck::PreRender()
+{
+    for (int i = 0; i < MAX_WHEELS; i++)
+    {
+        if (m_aWheelSuspensionHeights[i] > m_fSuspensionLength[i])
+            m_aWheelSuspensionHeights[i] = m_fSuspensionLength[i];
+    }
+
+    CAutomobile::PreRender();
+
+    CVehicleModelInfo *pModelInfo = (CVehicleModelInfo *)CModelInfo::GetModelInfo(m_nModelIndex);
+
+    CMatrix matrix;
+    CVector wheelPosn, posn;
+
+    pModelInfo->GetWheelPosn(0, wheelPosn, false);
+    SetTransmissionRotation(m_aCarNodes[TRUCK_TRANSMISSION_F], m_aWheelSuspensionHeights[FRONT_LEFT_WHEEL],
+                            m_aWheelSuspensionHeights[FRONT_RIGHT_WHEEL], wheelPosn, true);
+
+    pModelInfo->GetWheelPosn(1, wheelPosn, false);
+    SetTransmissionRotation(m_aCarNodes[TRUCK_TRANSMISSION_R], m_aWheelSuspensionHeights[REAR_LEFT_WHEEL],
+                            m_aWheelSuspensionHeights[REAR_RIGHT_WHEEL], wheelPosn, false);
+
+    if (GetModelIndex() == MODEL_DUMPER && m_aCarNodes[TRUCK_MISC_A])
+    {
+        SetComponentRotation(m_aCarNodes[TRUCK_MISC_A], ROT_AXIS_X, DUMPER_COL_ANGLEMULT * m_nSuspensionHydraulics,
+                             true);
     }
 }
 

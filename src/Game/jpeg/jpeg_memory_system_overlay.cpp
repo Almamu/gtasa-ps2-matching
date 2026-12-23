@@ -27,47 +27,17 @@ enum
     JERR_WIDTH_OVERFLOW = 70,
 };
 
+// the system-dependent memory routines (jmemsys.h), defined at the end as the original has them
 extern "C"
 {
-void *jpeg_get_small(j_common_ptr, size_t size)
-{
-    return CMemoryMgr::Malloc(size, 0);
-}
-
-void jpeg_free_small(j_common_ptr, void *memory, size_t)
-{
-    CMemoryMgr::Free(memory);
-}
-
-void *jpeg_get_large(j_common_ptr, size_t size)
-{
-    return CMemoryMgr::Malloc(size, 0);
-}
-
-void jpeg_free_large(j_common_ptr, void *memory, size_t)
-{
-    CMemoryMgr::Free(memory);
-}
-
-long jpeg_mem_available(j_common_ptr, long, long maximum, long)
-{
-    return maximum;
-}
-
-void jpeg_open_backing_store(j_common_ptr cinfo, backing_store_struct *, long)
-{
-    cinfo->err->msg_code = JERR_NO_BACKING_STORE;
-    cinfo->err->error_exit(cinfo);
-}
-
-long jpeg_mem_init(j_common_ptr)
-{
-    return 0;
-}
-
-void jpeg_mem_term(j_common_ptr)
-{
-}
+void *jpeg_get_small(j_common_ptr, size_t size);
+void jpeg_free_small(j_common_ptr, void *memory, size_t);
+void *jpeg_get_large(j_common_ptr, size_t size);
+void jpeg_free_large(j_common_ptr, void *memory, size_t);
+long jpeg_mem_available(j_common_ptr, long, long maximum, long);
+void jpeg_open_backing_store(j_common_ptr cinfo, backing_store_struct *, long);
+long jpeg_mem_init(j_common_ptr);
+void jpeg_mem_term(j_common_ptr);
 }
 
 struct jpeg_pool_header;
@@ -859,4 +829,47 @@ extern "C" void jinit_memory_mgr(j_common_ptr cinfo)
             mem->pub.max_memory_to_use = memoryLimit * 1000;
         }
     }
+}
+
+extern "C"
+{
+void *jpeg_get_small(j_common_ptr, size_t size)
+{
+    return CMemoryMgr::Malloc(size, 0);
+}
+
+void jpeg_free_small(j_common_ptr, void *memory, size_t)
+{
+    CMemoryMgr::Free(memory);
+}
+
+void *jpeg_get_large(j_common_ptr, size_t size)
+{
+    return CMemoryMgr::Malloc(size, 0);
+}
+
+void jpeg_free_large(j_common_ptr, void *memory, size_t)
+{
+    CMemoryMgr::Free(memory);
+}
+
+long jpeg_mem_available(j_common_ptr, long, long maximum, long)
+{
+    return maximum;
+}
+
+void jpeg_open_backing_store(j_common_ptr cinfo, backing_store_struct *, long)
+{
+    cinfo->err->msg_code = JERR_NO_BACKING_STORE;
+    cinfo->err->error_exit(cinfo);
+}
+
+long jpeg_mem_init(j_common_ptr)
+{
+    return 0;
+}
+
+void jpeg_mem_term(j_common_ptr)
+{
+}
 }

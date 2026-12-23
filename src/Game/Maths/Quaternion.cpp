@@ -4,7 +4,6 @@
 #include "../../Game/Audio/AEUserRadioTrackManager.h"
 #include "Quaternion.h"
 
-
 void CQuaternion::Get(float *pax, float *pay, float *paz) const
 {
     RwMatrix mat;

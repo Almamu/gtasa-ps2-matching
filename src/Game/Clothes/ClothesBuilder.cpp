@@ -111,7 +111,6 @@ int32 CClothesBuilder::RequestTexture(uint32 key)
 
 #pragma pop
 
-
 void WriteRaster(RwRaster *pRaster, const char *pFilename)
 {
     RwImage *pImage = RwImageCreate(RwRasterGetWidth(pRaster), RwRasterGetHeight(pRaster), pRaster->depth);

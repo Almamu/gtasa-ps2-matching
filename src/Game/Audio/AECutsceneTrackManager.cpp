@@ -44,98 +44,6 @@ Int16 gBeatTrackLookup[14] = {
 
 CAECutsceneTrackManager AECutsceneTrackManager;
 
-void CAECutsceneTrackManager::PlayPreloadedCutsceneTrack()
-{
-    m_bStartCutscenePlayback = true;
-    m_bManuallyPauseTrack = false;
-}
-
-void CAECutsceneTrackManager::StopCutsceneTrack()
-{
-    // An if chain, where Android has a switch: the original compares each status for equality in turn, and cl turns
-    // any switch over these four (labels in any order, with or without a default) into a range check
-    if (m_nCutsceneStatus == CUTSCENE_STARTING || m_nCutsceneStatus == CUTSCENE_WAITING_TO_PLAY ||
-        m_nCutsceneStatus == CUTSCENE_READY_TO_PLAY || m_nCutsceneStatus == CUTSCENE_PLAYING)
-        m_nCutsceneStatus = CUTSCENE_STOPPING;
-
-    m_bStartCutscenePlayback = false;
-    m_bManuallyPauseTrack = false;
-}
-
-Bool8 CAECutsceneTrackManager::IsCutsceneTrackActive()
-{
-    return m_nCutsceneStatus != CUTSCENE_STOPPED;
-}
-
-Int8 CAECutsceneTrackManager::GetCutsceneTrackStatus()
-{
-    Int8 TrackStatus;
-
-    switch (m_nCutsceneStatus)
-    {
-    case CUTSCENE_STARTING:
-    case CUTSCENE_WAITING_TO_PLAY:
-        TrackStatus = CUTSCENE_TRACK_LOADING;
-        break;
-    case CUTSCENE_READY_TO_PLAY:
-        TrackStatus = CUTSCENE_TRACK_LOADED;
-        break;
-    case CUTSCENE_PLAYING:
-        TrackStatus = CUTSCENE_TRACK_PLAYING;
-        break;
-    case CUTSCENE_STOPPING:
-    case CUTSCENE_STOPPING_SILENCED:
-    case CUTSCENE_STOPPING_CHANNELS_STOPPED:
-    case CUTSCENE_WAITING_TO_STOP:
-        TrackStatus = CUTSCENE_TRACK_STOPPING;
-        break;
-    default:
-        TrackStatus = CUTSCENE_TRACK_STOPPED;
-        break;
-    }
-
-    return TrackStatus;
-}
-
-void CAECutsceneTrackManager::PauseTrack(Bool8 On)
-{
-    m_bManuallyPauseTrack = On;
-}
-
-// The PS2 plays the track's two channels as sounds 0 and 1, panned left and right (0x559C50); Service calls it
-#pragma auto_inline off
-void CAECutsceneTrackManager::StartTrackPlayback()
-{
-    CVector vLeft(-1.0f, 0.0f, 0.0f);
-    CVector vRight(1.0f, 0.0f, 0.0f);
-
-    AEAudioHardware.SetChannelVolume(m_nHardwareClientHandle, CUTSCENE_STREAM, -3.0f, false);
-    AEAudioHardware.SetChannelPosition(m_nHardwareClientHandle, CUTSCENE_STREAM, &vLeft, true);
-    AEAudioHardware.PlaySound(m_nHardwareClientHandle, CUTSCENE_STREAM, 0, 0, 0,
-                              AE_CHANNEL_FRONT_END | AE_CHANNEL_UNCOMPRESSABLE | AE_CHANNEL_UNDUCKABLE |
-                                  AE_CHANNEL_STREAM);
-    AEAudioHardware.SetChannelVolume(m_nHardwareClientHandle, CUTSCENE_STREAM_PS2_RIGHT, -3.0f, false);
-    AEAudioHardware.SetChannelPosition(m_nHardwareClientHandle, CUTSCENE_STREAM_PS2_RIGHT, &vRight, true);
-    AEAudioHardware.PlaySound(m_nHardwareClientHandle, CUTSCENE_STREAM_PS2_RIGHT, 1, 0, 0,
-                              AE_CHANNEL_FRONT_END | AE_CHANNEL_UNCOMPRESSABLE | AE_CHANNEL_UNDUCKABLE |
-                                  AE_CHANNEL_STREAM);
-}
-
-void CAECutsceneTrackManager::CheckForPause()
-{
-    float fFrequencyScalingFactor;
-
-    if (TIMER_PAUSED || m_bManuallyPauseTrack)
-        fFrequencyScalingFactor = 0.0f;
-    else
-        fFrequencyScalingFactor = 1.0f;
-
-    AEAudioHardware.SetChannelFrequencyScalingFactor(m_nHardwareClientHandle, CUTSCENE_STREAM, fFrequencyScalingFactor);
-    AEAudioHardware.SetChannelFrequencyScalingFactor(m_nHardwareClientHandle, CUTSCENE_STREAM_PS2_RIGHT,
-                                                     fFrequencyScalingFactor);
-}
-#pragma auto_inline on
-
 void CAECutsceneTrackManager::Service(int TrackPlayTime)
 {
     int StreamIndex = 0;  // unused: libGTASA's DWARF (66, const 0)
@@ -208,7 +116,99 @@ void CAECutsceneTrackManager::PreloadCutsceneTrack(Int16 TrackID, Bool8 bWaitFor
     }
 }
 
+void CAECutsceneTrackManager::PlayPreloadedCutsceneTrack()
+{
+    m_bStartCutscenePlayback = true;
+    m_bManuallyPauseTrack = false;
+}
+
+void CAECutsceneTrackManager::StopCutsceneTrack()
+{
+    // An if chain, where Android has a switch: the original compares each status for equality in turn, and cl turns
+    // any switch over these four (labels in any order, with or without a default) into a range check
+    if (m_nCutsceneStatus == CUTSCENE_STARTING || m_nCutsceneStatus == CUTSCENE_WAITING_TO_PLAY ||
+        m_nCutsceneStatus == CUTSCENE_READY_TO_PLAY || m_nCutsceneStatus == CUTSCENE_PLAYING)
+        m_nCutsceneStatus = CUTSCENE_STOPPING;
+
+    m_bStartCutscenePlayback = false;
+    m_bManuallyPauseTrack = false;
+}
+
+Bool8 CAECutsceneTrackManager::IsCutsceneTrackActive()
+{
+    return m_nCutsceneStatus != CUTSCENE_STOPPED;
+}
+
 void CAECutsceneTrackManager::PreloadBeatTrack(Int16 TrackID, Bool8 bWaitForPreload)
 {
     PreloadCutsceneTrack(gBeatTrackLookup[TrackID], bWaitForPreload);
 }
+
+Int8 CAECutsceneTrackManager::GetCutsceneTrackStatus()
+{
+    Int8 TrackStatus;
+
+    switch (m_nCutsceneStatus)
+    {
+    case CUTSCENE_STARTING:
+    case CUTSCENE_WAITING_TO_PLAY:
+        TrackStatus = CUTSCENE_TRACK_LOADING;
+        break;
+    case CUTSCENE_READY_TO_PLAY:
+        TrackStatus = CUTSCENE_TRACK_LOADED;
+        break;
+    case CUTSCENE_PLAYING:
+        TrackStatus = CUTSCENE_TRACK_PLAYING;
+        break;
+    case CUTSCENE_STOPPING:
+    case CUTSCENE_STOPPING_SILENCED:
+    case CUTSCENE_STOPPING_CHANNELS_STOPPED:
+    case CUTSCENE_WAITING_TO_STOP:
+        TrackStatus = CUTSCENE_TRACK_STOPPING;
+        break;
+    default:
+        TrackStatus = CUTSCENE_TRACK_STOPPED;
+        break;
+    }
+
+    return TrackStatus;
+}
+
+void CAECutsceneTrackManager::PauseTrack(Bool8 On)
+{
+    m_bManuallyPauseTrack = On;
+}
+
+// The PS2 plays the track's two channels as sounds 0 and 1, panned left and right (0x559C50); Service calls it
+#pragma auto_inline off
+void CAECutsceneTrackManager::StartTrackPlayback()
+{
+    CVector vLeft(-1.0f, 0.0f, 0.0f);
+    CVector vRight(1.0f, 0.0f, 0.0f);
+
+    AEAudioHardware.SetChannelVolume(m_nHardwareClientHandle, CUTSCENE_STREAM, -3.0f, false);
+    AEAudioHardware.SetChannelPosition(m_nHardwareClientHandle, CUTSCENE_STREAM, &vLeft, true);
+    AEAudioHardware.PlaySound(m_nHardwareClientHandle, CUTSCENE_STREAM, 0, 0, 0,
+                              AE_CHANNEL_FRONT_END | AE_CHANNEL_UNCOMPRESSABLE | AE_CHANNEL_UNDUCKABLE |
+                                  AE_CHANNEL_STREAM);
+    AEAudioHardware.SetChannelVolume(m_nHardwareClientHandle, CUTSCENE_STREAM_PS2_RIGHT, -3.0f, false);
+    AEAudioHardware.SetChannelPosition(m_nHardwareClientHandle, CUTSCENE_STREAM_PS2_RIGHT, &vRight, true);
+    AEAudioHardware.PlaySound(m_nHardwareClientHandle, CUTSCENE_STREAM_PS2_RIGHT, 1, 0, 0,
+                              AE_CHANNEL_FRONT_END | AE_CHANNEL_UNCOMPRESSABLE | AE_CHANNEL_UNDUCKABLE |
+                                  AE_CHANNEL_STREAM);
+}
+
+void CAECutsceneTrackManager::CheckForPause()
+{
+    float fFrequencyScalingFactor;
+
+    if (TIMER_PAUSED || m_bManuallyPauseTrack)
+        fFrequencyScalingFactor = 0.0f;
+    else
+        fFrequencyScalingFactor = 1.0f;
+
+    AEAudioHardware.SetChannelFrequencyScalingFactor(m_nHardwareClientHandle, CUTSCENE_STREAM, fFrequencyScalingFactor);
+    AEAudioHardware.SetChannelFrequencyScalingFactor(m_nHardwareClientHandle, CUTSCENE_STREAM_PS2_RIGHT,
+                                                     fFrequencyScalingFactor);
+}
+#pragma auto_inline on

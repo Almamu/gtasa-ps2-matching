@@ -62,7 +62,6 @@ enum eChainsawState
 
 #define AE_WEAPON_SOUND_STEP(step) (step)
 
-
 // PS2 only (0x595B90)
 void CAEWeaponAudioEntity::VirtualChannelSoundAllocated(Int16 VirtualChannel, CAESound *pSound)
 {

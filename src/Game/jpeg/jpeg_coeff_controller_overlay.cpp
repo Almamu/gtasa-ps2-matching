@@ -43,37 +43,7 @@ extern "C" void jpeg_coef_start_output_pass(j_decompress_ptr cinfo)
     cinfo->output_iMCU_row = 0;
 }
 
-extern "C" int dummy_consume_data(j_decompress_ptr)
-{
-    return JPEG_SUSPENDED;
-}
-
-extern "C" int decompress_onepass(j_decompress_ptr cinfo, JSAMPIMAGE output);
 extern "C" void jzero_far(void *, size_t);
-
-extern "C" void jinit_d_coef_controller(j_decompress_ptr cinfo, boolean needFullBuffer)
-{
-    jpeg_coef_controller *coef = static_cast<jpeg_coef_controller *>(
-        cinfo->mem->alloc_small(reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, sizeof(jpeg_coef_controller)));
-    cinfo->coef = &coef->pub;
-    coef->pub.start_input_pass = jpeg_coef_start_input_pass;
-    coef->pub.start_output_pass = jpeg_coef_start_output_pass;
-    if (needFullBuffer)
-    {
-        cinfo->err->msg_code = JERR_NOT_COMPILED;
-        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
-    }
-    else
-    {
-        JBLOCK *buffer = static_cast<JBLOCK *>(
-            cinfo->mem->alloc_large(reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, D_MAX_BLOCKS_IN_MCU * sizeof(JBLOCK)));
-        for (int i = 0; i < D_MAX_BLOCKS_IN_MCU; ++i)
-            coef->MCU_buffer[i] = buffer + i;
-        coef->pub.consume_data = dummy_consume_data;
-        coef->pub.decompress_data = decompress_onepass;
-        coef->pub.coef_arrays = NULL;
-    }
-}
 
 extern "C" int decompress_onepass(j_decompress_ptr cinfo, JSAMPIMAGE output)
 {
@@ -139,4 +109,35 @@ extern "C" int decompress_onepass(j_decompress_ptr cinfo, JSAMPIMAGE output)
     }
     cinfo->inputctl->finish_input_pass(cinfo);
     return JPEG_SCAN_COMPLETED;
+}
+
+extern "C" int dummy_consume_data(j_decompress_ptr)
+{
+    return JPEG_SUSPENDED;
+}
+
+extern "C" int decompress_onepass(j_decompress_ptr cinfo, JSAMPIMAGE output);
+
+extern "C" void jinit_d_coef_controller(j_decompress_ptr cinfo, boolean needFullBuffer)
+{
+    jpeg_coef_controller *coef = static_cast<jpeg_coef_controller *>(
+        cinfo->mem->alloc_small(reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, sizeof(jpeg_coef_controller)));
+    cinfo->coef = &coef->pub;
+    coef->pub.start_input_pass = jpeg_coef_start_input_pass;
+    coef->pub.start_output_pass = jpeg_coef_start_output_pass;
+    if (needFullBuffer)
+    {
+        cinfo->err->msg_code = JERR_NOT_COMPILED;
+        cinfo->err->error_exit(reinterpret_cast<j_common_ptr>(cinfo));
+    }
+    else
+    {
+        JBLOCK *buffer = static_cast<JBLOCK *>(
+            cinfo->mem->alloc_large(reinterpret_cast<j_common_ptr>(cinfo), JPOOL_IMAGE, D_MAX_BLOCKS_IN_MCU * sizeof(JBLOCK)));
+        for (int i = 0; i < D_MAX_BLOCKS_IN_MCU; ++i)
+            coef->MCU_buffer[i] = buffer + i;
+        coef->pub.consume_data = dummy_consume_data;
+        coef->pub.decompress_data = decompress_onepass;
+        coef->pub.coef_arrays = NULL;
+    }
 }

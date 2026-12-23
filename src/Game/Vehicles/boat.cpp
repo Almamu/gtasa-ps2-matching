@@ -196,6 +196,11 @@ void CBoat::GetComponentWorldPosition(int32 component, CVector &posn)
     posn = pMatrix->pos;
 }
 
+bool CBoat::IsComponentPresent(int32 component) const
+{
+    return true;
+}
+
 void CBoat::PreRender()
 {
     CVehicle::PreRender();
@@ -343,11 +348,6 @@ void CBoat::PreRender()
     }
 
     DoBoatSplashes(m_fxBuoyancyForce.Magnitude());
-}
-
-bool CBoat::IsComponentPresent(int32 component) const
-{
-    return true;
 }
 
 

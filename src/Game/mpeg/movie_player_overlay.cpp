@@ -124,50 +124,6 @@ extern "C" void playMovie(const char *filename, bool canSkip, int skipAfterBytes
 struct AudioDecoder;
 struct VideoOutputBuffer;
 
-extern "C" int audioDecIsPreset(AudioDecoder *);
-extern "C" void readBufDelete(MovieReadRing *);
-extern "C" void voBufDelete(VideoOutputBuffer *);
-extern "C" int TerminateThread(int thread);
-extern "C" int DeleteThread(int thread);
-extern "C" int DisableDmac(int channel);
-extern "C" int RemoveDmacHandler(int channel, int handler);
-extern "C" int DisableIntc(int interrupt);
-extern "C" int RemoveIntcHandler(int interrupt, int handler);
-extern "C" int videoDecDelete(VideoDecoder *);
-extern "C" int audioDecDelete(AudioDecoder *);
-extern "C" int strFileClose(MovieStreamFile *);
-
-extern "C" int isAudioOK()
-{
-    if (moviePlayerMemory()->useAudio)
-    {
-        const unsigned int audioDecoderOffset = 0x673038;
-        return audioDecIsPreset(reinterpret_cast<AudioDecoder *>(
-            reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + audioDecoderOffset));
-    }
-    return 1;
-}
-
-extern "C" void termAll()
-{
-    const int gifDmaChannel = 2;
-    const int vblankInterrupt = 2;
-    readBufDelete(reinterpret_cast<MovieReadRing *>(reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + 0x58FF00));
-    voBufDelete(reinterpret_cast<VideoOutputBuffer *>(reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + 0x673094));
-    TerminateThread(moviePlayerMemory()->videoThread);
-    DeleteThread(moviePlayerMemory()->videoThread);
-    TerminateThread(moviePlayerMemory()->defaultThread);
-    DeleteThread(moviePlayerMemory()->defaultThread);
-    DisableDmac(gifDmaChannel);
-    RemoveDmacHandler(gifDmaChannel, moviePlayerMemory()->endImageHandler);
-    DisableIntc(vblankInterrupt);
-    RemoveIntcHandler(vblankInterrupt, moviePlayerMemory()->vblankHandler);
-
-    videoDecDelete(reinterpret_cast<VideoDecoder *>(reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + 0x672F80));
-    audioDecDelete(reinterpret_cast<AudioDecoder *>(reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + 0x673038));
-    strFileClose(reinterpret_cast<MovieStreamFile *>(reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + 0x672F48));
-}
-
 struct MovieReadRing
 {
     unsigned char data[0x50000];
@@ -213,6 +169,7 @@ extern "C" void changeInputVolume(unsigned int);
 extern "C" void startDisplay(int);
 extern "C" void endDisplay();
 
+extern "C" int isAudioOK();
 extern "C" int readMpeg(VideoDecoder *video, MovieReadRing *ring, MovieStreamFile *file,
     bool canSkip, int skipAfterBytes)
 {
@@ -277,6 +234,49 @@ extern "C" int readMpeg(VideoDecoder *video, MovieReadRing *ring, MovieStreamFil
     endDisplay();
     if (moviePlayerMemory()->useAudio)
         audioDecReset(reinterpret_cast<AudioDecoder *>(reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + 0x673038));
+    return 1;
+}
+
+extern "C" int audioDecIsPreset(AudioDecoder *);
+
+extern "C" void readBufDelete(MovieReadRing *);
+
+extern "C" void voBufDelete(VideoOutputBuffer *);
+
+extern "C" int TerminateThread(int thread);
+
+extern "C" int DeleteThread(int thread);
+
+extern "C" int DisableDmac(int channel);
+
+extern "C" int RemoveDmacHandler(int channel, int handler);
+
+extern "C" int DisableIntc(int interrupt);
+
+extern "C" int RemoveIntcHandler(int interrupt, int handler);
+
+extern "C" int videoDecDelete(VideoDecoder *);
+
+extern "C" int audioDecDelete(AudioDecoder *);
+
+extern "C" int strFileClose(MovieStreamFile *);
+
+extern "C" int RotateThreadReadyQueue(int priority);
+
+extern "C" void switchThread()
+{
+    const int defaultThreadPriority = 2;
+    RotateThreadReadyQueue(defaultThreadPriority);
+}
+
+extern "C" int isAudioOK()
+{
+    if (moviePlayerMemory()->useAudio)
+    {
+        const unsigned int audioDecoderOffset = 0x673038;
+        return audioDecIsPreset(reinterpret_cast<AudioDecoder *>(
+            reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + audioDecoderOffset));
+    }
     return 1;
 }
 
@@ -390,4 +390,24 @@ extern "C" void initAll(const char *filename)
     int endImageHandler = AddDmacHandler(gifChannel, onMovieImageComplete, 0);
     moviePlayerMemory()->endImageHandler = endImageHandler;
     EnableDmac(gifChannel);
+}
+
+extern "C" void termAll()
+{
+    const int gifDmaChannel = 2;
+    const int vblankInterrupt = 2;
+    readBufDelete(reinterpret_cast<MovieReadRing *>(reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + 0x58FF00));
+    voBufDelete(reinterpret_cast<VideoOutputBuffer *>(reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + 0x673094));
+    TerminateThread(moviePlayerMemory()->videoThread);
+    DeleteThread(moviePlayerMemory()->videoThread);
+    TerminateThread(moviePlayerMemory()->defaultThread);
+    DeleteThread(moviePlayerMemory()->defaultThread);
+    DisableDmac(gifDmaChannel);
+    RemoveDmacHandler(gifDmaChannel, moviePlayerMemory()->endImageHandler);
+    DisableIntc(vblankInterrupt);
+    RemoveIntcHandler(vblankInterrupt, moviePlayerMemory()->vblankHandler);
+
+    videoDecDelete(reinterpret_cast<VideoDecoder *>(reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + 0x672F80));
+    audioDecDelete(reinterpret_cast<AudioDecoder *>(reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + 0x673038));
+    strFileClose(reinterpret_cast<MovieStreamFile *>(reinterpret_cast<unsigned char *>(gMoviePlaybackWork) + 0x672F48));
 }

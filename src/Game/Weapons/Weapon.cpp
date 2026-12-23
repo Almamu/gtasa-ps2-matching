@@ -2667,13 +2667,6 @@ bool CWeapon::CanBeUsedFor2Player(eWeaponType WeaponType)
     }
 }
 
-// An empty stub (PC's nullsub_478, which nothing calls there). The PS2's FireInstantHitFromCar2 calls it with the
-// vehicle and the shot's two ends (0x13B694); named after Vice City's CWeapon::MakePedsJumpAtShot, which takes those
-// (real name unknown)
-void CWeapon::MakePedsJumpAtShot(CEntity *pShooter, CVector *pShotOrigin, CVector *pShotTarget)
-{
-}
-
 // nAnimIds' slots: the left, right and forward drive-by animations
 enum
 {
@@ -2880,6 +2873,13 @@ void CVehicle::FireFixedMachineGuns()
             TimeOfLastShotFired = CTimer::GetTimeInMilliseconds() + FIXED_MACHINE_GUN_RELOAD_TIME;
         }
     }
+}
+
+// An empty stub (PC's nullsub_478, which nothing calls there). The PS2's FireInstantHitFromCar2 calls it with the
+// vehicle and the shot's two ends (0x13B694); named after Vice City's CWeapon::MakePedsJumpAtShot, which takes those
+// (real name unknown)
+void CWeapon::MakePedsJumpAtShot(CEntity *pShooter, CVector *pShotOrigin, CVector *pShotTarget)
+{
 }
 
 bool CWeapon::HasWeaponAmmoToBeUsed()

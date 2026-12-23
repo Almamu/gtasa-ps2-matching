@@ -17,17 +17,105 @@ struct GifPacket
     GifQuadword *dmaTag;
     unsigned long long *gifTag;
 };
-
-extern "C" void sceGifPkInit(GifPacket *, GifQuadword *);
-extern "C" void sceGifPkReset(GifPacket *);
-extern "C" GifQuadword *sceGifPkTerminate(GifPacket *);
 extern "C" void sceGifPkCnt(GifPacket *, unsigned int, unsigned int, unsigned int);
-extern "C" void sceGifPkEnd(GifPacket *, unsigned int, unsigned int, unsigned int);
 extern "C" void sceGifPkRef(GifPacket *, GifQuadword *, unsigned int, unsigned int, unsigned int, unsigned int);
 extern "C" unsigned int *sceGifPkReserve(GifPacket *, unsigned int);
+
+struct MoviePlaybackWork;
+
+struct MovieDrawEnvironment
+{
+    unsigned long long frame[2];
+    unsigned long long depth[2];
+    unsigned long long xyOffset;
+};
+
+struct MovieDoubleBuffer
+{
+    unsigned char display[0x50];
+    sceGifTag gifTag;
+    MovieDrawEnvironment draw0;
+    unsigned char nextDraw[0xF0 - sizeof(MovieDrawEnvironment)];
+    MovieDrawEnvironment draw1;
+};
+
+struct MovieDisplayWork
+{
+    unsigned char displayBuffers[0x800];
+    int countVblanks;
+    int vblankCount;
+    int imageTransferPending;
+    int displayField;
+    int pathStatus;
+    unsigned char playbackBuffers[0x673094 - 0x814];
+    VideoOutputBuffer output;
+    int droppedFrames;
+    unsigned char displayState[0x6730C0 - 0x6730AC];
+    MovieDoubleBuffer buffers;
+};
+
+extern MoviePlaybackWork *gMoviePlaybackWork;
+
+struct sceDmaChan;
+extern "C" sceDmaChan *sceDmaGetChan(int);
+extern "C" int sceDmaSend(sceDmaChan *, GifQuadword *);
+extern "C" int sceGsSetDefDrawEnv(MovieDrawEnvironment *, short, short, short, short, short);
+extern "C" int sceGsPutDrawEnv(sceGifTag *);
+extern "C" int sceGsSyncPath(int, int);
+extern "C" void FlushCache(int);
+
+#define MOVIE_DISPLAY_WORK (reinterpret_cast<MovieDisplayWork *>(gMoviePlaybackWork))
+
+extern "C" void sceGifPkInit(GifPacket *, GifQuadword *);
+
+extern "C" void sceGifPkReset(GifPacket *);
+
+extern "C" void sceGifPkEnd(GifPacket *, unsigned int, unsigned int, unsigned int);
+
 extern "C" void sceGifPkOpenGifTag(GifPacket *, GifQuadword);
-extern "C" void sceGifPkCloseGifTag(GifPacket *);
+
 extern "C" void sceGifPkAddGsAD(GifPacket *, unsigned int, unsigned long long);
+
+extern "C" void sceGifPkCloseGifTag(GifPacket *);
+
+extern "C" GifQuadword *sceGifPkTerminate(GifPacket *);
+extern "C" void clearGsMem(int red, int green, int blue, int width, int height)
+{
+    const unsigned long long clearGifTag[2] = {SCE_GIF_SET_TAG(0, 1, 0, 0, 0, 1), 0xE};
+    GifPacket packet;
+    GifQuadword *packetBase = static_cast<GifQuadword *>(CMemoryMgr::Malloc(sizeof(GifQuadword) * 6, 0));
+
+    sceDmaChan *dmaGif = sceDmaGetChan(2);
+    SCE_GIF_CLEAR_TAG(&MOVIE_DISPLAY_WORK->buffers.gifTag);
+    MOVIE_DISPLAY_WORK->buffers.gifTag.NLOOP = 8;
+    MOVIE_DISPLAY_WORK->buffers.gifTag.EOP = 1;
+    MOVIE_DISPLAY_WORK->buffers.gifTag.NREG = 1;
+    MOVIE_DISPLAY_WORK->buffers.gifTag.REGS0 = 0xE;
+
+    int heightPages = (height / 2 + 31) / 32 + (height + 31) / 32;
+    sceGsSetDefDrawEnv(&MOVIE_DISPLAY_WORK->buffers.draw0, 0, width, heightPages * 64, 0, 0);
+    MOVIE_DISPLAY_WORK->buffers.draw0.xyOffset = SCE_GS_SET_XYOFFSET_1(0, 0);
+    FlushCache(0);
+    sceGsSyncPath(0, 0);
+    sceGsPutDrawEnv(&MOVIE_DISPLAY_WORK->buffers.gifTag);
+
+    sceGifPkInit(&packet, packetBase);
+    sceGifPkReset(&packet);
+    sceGifPkEnd(&packet, 0, 0, 0);
+    sceGifPkOpenGifTag(&packet, *reinterpret_cast<const GifQuadword *>(clearGifTag));
+    sceGifPkAddGsAD(&packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 0, 0, 0, 0, 0, 0, 0));
+    sceGifPkAddGsAD(&packet, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(red, green, blue, 0, 0));
+    sceGifPkAddGsAD(&packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ2(0, 0, 0));
+    sceGifPkAddGsAD(&packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ2(720 << 4, (576 * 5) << 4, 0));
+    sceGifPkCloseGifTag(&packet);
+    sceGifPkTerminate(&packet);
+
+    FlushCache(0);
+    sceGsSyncPath(0, 0);
+    sceDmaSend(dmaGif, packet.base);
+    sceGsSyncPath(0, 0);
+    CMemoryMgr::Free(packetBase);
+}
 
 extern "C" void setImageTag(unsigned int *tags, void *image, int field, int width, int height)
 {
@@ -104,108 +192,6 @@ extern "C" void setImageTag(unsigned int *tags, void *image, int field, int widt
     sceGifPkTerminate(&packet);
 }
 
-struct MoviePlaybackWork;
-
-struct MovieDrawEnvironment
-{
-    unsigned long long frame[2];
-    unsigned long long depth[2];
-    unsigned long long xyOffset;
-};
-
-struct MovieDoubleBuffer
-{
-    unsigned char display[0x50];
-    sceGifTag gifTag;
-    MovieDrawEnvironment draw0;
-    unsigned char nextDraw[0xF0 - sizeof(MovieDrawEnvironment)];
-    MovieDrawEnvironment draw1;
-};
-
-struct MovieDisplayWork
-{
-    unsigned char displayBuffers[0x800];
-    int countVblanks;
-    int vblankCount;
-    int imageTransferPending;
-    int displayField;
-    int pathStatus;
-    unsigned char playbackBuffers[0x673094 - 0x814];
-    VideoOutputBuffer output;
-    int droppedFrames;
-    unsigned char displayState[0x6730C0 - 0x6730AC];
-    MovieDoubleBuffer buffers;
-};
-
-extern MoviePlaybackWork *gMoviePlaybackWork;
-
-struct sceDmaChan;
-extern "C" sceDmaChan *sceDmaGetChan(int);
-extern "C" int sceDmaSend(sceDmaChan *, GifQuadword *);
-extern "C" int sceGsSetDefDrawEnv(MovieDrawEnvironment *, short, short, short, short, short);
-extern "C" int sceGsPutDrawEnv(sceGifTag *);
-extern "C" int sceGsSyncPath(int, int);
-extern "C" void FlushCache(int);
-
-#define MOVIE_DISPLAY_WORK (reinterpret_cast<MovieDisplayWork *>(gMoviePlaybackWork))
-
-extern "C" void clearGsMem(int red, int green, int blue, int width, int height)
-{
-    const unsigned long long clearGifTag[2] = {SCE_GIF_SET_TAG(0, 1, 0, 0, 0, 1), 0xE};
-    GifPacket packet;
-    GifQuadword *packetBase = static_cast<GifQuadword *>(CMemoryMgr::Malloc(sizeof(GifQuadword) * 6, 0));
-
-    sceDmaChan *dmaGif = sceDmaGetChan(2);
-    SCE_GIF_CLEAR_TAG(&MOVIE_DISPLAY_WORK->buffers.gifTag);
-    MOVIE_DISPLAY_WORK->buffers.gifTag.NLOOP = 8;
-    MOVIE_DISPLAY_WORK->buffers.gifTag.EOP = 1;
-    MOVIE_DISPLAY_WORK->buffers.gifTag.NREG = 1;
-    MOVIE_DISPLAY_WORK->buffers.gifTag.REGS0 = 0xE;
-
-    int heightPages = (height / 2 + 31) / 32 + (height + 31) / 32;
-    sceGsSetDefDrawEnv(&MOVIE_DISPLAY_WORK->buffers.draw0, 0, width, heightPages * 64, 0, 0);
-    MOVIE_DISPLAY_WORK->buffers.draw0.xyOffset = SCE_GS_SET_XYOFFSET_1(0, 0);
-    FlushCache(0);
-    sceGsSyncPath(0, 0);
-    sceGsPutDrawEnv(&MOVIE_DISPLAY_WORK->buffers.gifTag);
-
-    sceGifPkInit(&packet, packetBase);
-    sceGifPkReset(&packet);
-    sceGifPkEnd(&packet, 0, 0, 0);
-    sceGifPkOpenGifTag(&packet, *reinterpret_cast<const GifQuadword *>(clearGifTag));
-    sceGifPkAddGsAD(&packet, SCE_GS_PRIM, SCE_GS_SET_PRIM(6, 0, 0, 0, 0, 0, 0, 0, 0));
-    sceGifPkAddGsAD(&packet, SCE_GS_RGBAQ, SCE_GS_SET_RGBAQ(red, green, blue, 0, 0));
-    sceGifPkAddGsAD(&packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ2(0, 0, 0));
-    sceGifPkAddGsAD(&packet, SCE_GS_XYZ2, SCE_GS_SET_XYZ2(720 << 4, (576 * 5) << 4, 0));
-    sceGifPkCloseGifTag(&packet);
-    sceGifPkTerminate(&packet);
-
-    FlushCache(0);
-    sceGsSyncPath(0, 0);
-    sceDmaSend(dmaGif, packet.base);
-    sceGsSyncPath(0, 0);
-    CMemoryMgr::Free(packetBase);
-}
-
-extern "C" int sceGsSyncV(int mode);
-
-extern "C" void startDisplay(int waitEven)
-{
-    while (sceGsSyncV(0) == waitEven)
-    {
-    }
-
-    MOVIE_DISPLAY_WORK->droppedFrames = 0;
-    MOVIE_DISPLAY_WORK->countVblanks = 1;
-    MOVIE_DISPLAY_WORK->vblankCount = 0;
-}
-
-extern "C" void endDisplay()
-{
-    MOVIE_DISPLAY_WORK->countVblanks = 0;
-    MOVIE_DISPLAY_WORK->droppedFrames = 0;
-}
-
 extern "C" VideoOutputTag *voBufGetTag(VideoOutputBuffer *);
 extern "C" int sceGsSwapDBuff(MovieDoubleBuffer *, int);
 extern "C" void sceGsSetHalfOffset(MovieDrawEnvironment *, short, short, short);
@@ -278,4 +264,23 @@ extern "C" int onMovieImageComplete(int)
     }
     ExitHandler();
     return 0;
+}
+
+extern "C" int sceGsSyncV(int mode);
+
+extern "C" void startDisplay(int waitEven)
+{
+    while (sceGsSyncV(0) == waitEven)
+    {
+    }
+
+    MOVIE_DISPLAY_WORK->droppedFrames = 0;
+    MOVIE_DISPLAY_WORK->countVblanks = 1;
+    MOVIE_DISPLAY_WORK->vblankCount = 0;
+}
+
+extern "C" void endDisplay()
+{
+    MOVIE_DISPLAY_WORK->countVblanks = 0;
+    MOVIE_DISPLAY_WORK->droppedFrames = 0;
 }
