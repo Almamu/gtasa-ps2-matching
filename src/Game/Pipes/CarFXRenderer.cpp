@@ -79,7 +79,7 @@ RwBool CarFxBridgeCallBack(RxPS2AllPipeData *pData);
 RwBool CarFxPostMesh(RxPS2AllPipeData *);
 // the car environment-map material pipeline (0x00627510), which CreateCarEnvMapMaterialPipeline registers. Name
 // invented
-static const PS2DefaultMaterialPipelineDefinition carEnvMapMaterialDefinition = {
+static PS2DefaultMaterialPipelineDefinition carEnvMapMaterialDefinition = {
     rwID_PDSPLUGIN, 0x53F20089,
     {{&gCarEnvMapPositionCluster, 6}, {&gCarEnvMapTexCoordCluster, 7}, {&gCarEnvMapNormalCluster, 8},
      {&gCarEnvMapWeightCluster, 9}, {NULL, 10}, {NULL, 10}, {NULL, 10},

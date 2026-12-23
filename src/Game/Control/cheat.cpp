@@ -66,9 +66,9 @@ bool8 CCheat::m_bHasPlayerCheated = false;
 int CCheat::m_nLastScriptBypasstime = 0;
 char CCheat::m_CheatString[CHEAT_STRING_LEN];
 
-// the PS2's: 90 entries (the last two are 0), const, in .rodata (64a5e0). Not wanted has no function here (its slot
+// the PS2's: 90 entries (the last two are 0), in .data (64a5e0), as libGTASA's aren't const either. Not wanted has no function here (its slot
 // is a flag), and the countryside invasion is slot 77
-const CheatFunction CCheat::m_aCheatFunctions[NUM_CHEATS] = {
+CheatFunction CCheat::m_aCheatFunctions[NUM_CHEATS] = {
     CCheat::WeaponCheat1,
     CCheat::WeaponCheat2,
     CCheat::WeaponCheat3,
@@ -161,8 +161,8 @@ const CheatFunction CCheat::m_aCheatFunctions[NUM_CHEATS] = {
     CCheat::MonsterTruckCheat,
 };
 
-// the PS2's keys (CheatKeys.h): 90 of them, the last two slots 0, const, in .rodata (64a750)
-const uint32 CCheat::m_aCheatHashKeys[NUM_CHEATS] = {
+// the PS2's keys (CheatKeys.h): 90 of them, the last two slots 0, in .data (64a750)
+uint32 CCheat::m_aCheatHashKeys[NUM_CHEATS] = {
     CHEAT_KEY_WEAPON1,
     CHEAT_KEY_WEAPON2,
     CHEAT_KEY_WEAPON3,

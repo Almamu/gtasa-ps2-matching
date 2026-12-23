@@ -64,8 +64,8 @@ protected:
     // PC #4452: the 92 is NUM_CHEATS, whose enum this class declares after them
     static bool8 m_aCheatsActive[92];
     static char m_CheatString[CHEAT_STRING_LEN];
-    static const uint32 m_aCheatHashKeys[92];
-    static const CheatFunction m_aCheatFunctions[92];
+    static uint32 m_aCheatHashKeys[92];
+    static CheatFunction m_aCheatFunctions[92];
 
 public:
     static bool8 IsCheatActive(uint32 ch) { return m_aCheatsActive[ch]; }

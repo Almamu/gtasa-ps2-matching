@@ -175,7 +175,7 @@ void CAEWeatherAudioEntity::Service()
 }
 
 // The PS2 reads this pitch cycle from 0x64A5B0.
-static const float gfThunderFrequencyVariations[3] = {1.15f, 1.0f, 0.85f};
+static float gfThunderFrequencyVariations[3] = {1.15f, 1.0f, 0.85f};
 
 float CAEWeatherAudioEntity::m_sfRainVolume = AE_VOLUME_SILENT;
 Int16 CAEWeatherAudioEntity::m_snLastRainDropSoundID = SND_GENRL_RAIN_DROP01;

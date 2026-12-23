@@ -103,24 +103,6 @@ bool bFudgeNow;
 
 C3dMarkers::user3dMarkers C3dMarkers::ms_user3dMarkers[MAX_NUM_USER_3DMARKERS];
 
-// a big traffic light's hexagon, six corners and four triangles, and a small one's fan, eight points round its centre
-// and six triangles. Real names unknown: Android has the literals
-#define TRAFFICLIGHT_NUM_VERTICES 6  // real name unknown
-#define TRAFFICLIGHT_NUM_INDICES 12  // real name unknown
-#define TRAFFICLIGHT_SMALL_NUM_VERTICES 8  // real name unknown
-#define TRAFFICLIGHT_SMALL_NUM_TRIANGLES 6  // real name unknown
-float TrafficLightsSide[TRAFFICLIGHT_NUM_VERTICES] = {-0.09f, 0.09f, 0.162f, 0.09f, -0.09f, -0.162f};
-float TrafficLightsUp[TRAFFICLIGHT_NUM_VERTICES] = {0.162f, 0.162f, 0.0f, -0.162f, -0.162f, 0.0f};
-UInt16 TrafficLightIndices[TRAFFICLIGHT_NUM_INDICES] = {0, 1, 5, 1, 2, 3, 1, 3, 4, 1, 4, 5};
-
-// after TrafficLights*, as Android defines it (its specialfx.cpp:2286) and the exe has it
-CScreenDefinition Screens8Track[2] = {{-1333.453f, -221.898f, 1079.141f, -1333.453f, -189.898f, 1079.141f, -1333.453f,
-                                       -189.898f, 1067.141f, -1333.453f, -221.898f, 1067.141f},
-                                      {-1477.845f, -189.969f, 1079.141f, -1477.845f, -221.969f, 1079.141f, -1477.845f,
-                                       -221.969f, 1067.141f, -1477.845f, -189.969f, 1067.141f}};
-
-static RwImVertexIndex MirrorIndex[MIRROR_NUM_INDICES] = {0, 1, 2, 0, 2, 3};
-
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's specialfx.cpp has 125 of their 126 values as literals too, and no name
 // is known for them, so they stay numbers (PC #4452).
@@ -1084,6 +1066,17 @@ void CRegisteredMotionBlurStreak::Render()
         }
     }
 }
+
+// a big traffic light's hexagon, six corners and four triangles, and a small one's fan, eight points round its centre
+// and six triangles. Real names unknown: Android has the literals. The PS2's .data has them after CBulletTraces::Render's
+// string (5fff90)
+#define TRAFFICLIGHT_NUM_VERTICES 6  // real name unknown
+#define TRAFFICLIGHT_NUM_INDICES 12  // real name unknown
+#define TRAFFICLIGHT_SMALL_NUM_VERTICES 8  // real name unknown
+#define TRAFFICLIGHT_SMALL_NUM_TRIANGLES 6  // real name unknown
+float TrafficLightsSide[TRAFFICLIGHT_NUM_VERTICES] = {-0.09f, 0.09f, 0.162f, 0.09f, -0.09f, -0.162f};
+float TrafficLightsUp[TRAFFICLIGHT_NUM_VERTICES] = {0.162f, 0.162f, 0.0f, -0.162f, -0.162f, 0.0f};
+UInt16 TrafficLightIndices[TRAFFICLIGHT_NUM_INDICES] = {0, 1, 5, 1, 2, 3, 1, 3, 4, 1, 4, 5};
 
 void CBrightLights::Init()
 {
@@ -2512,6 +2505,14 @@ void CMirrors::Init()
 {
     ShutDown();
 }
+
+// after TrafficLights* and C3dMarkers::Init's strings, as Android defines it (its specialfx.cpp:2286) and the exe has it
+CScreenDefinition Screens8Track[2] = {{-1333.453f, -221.898f, 1079.141f, -1333.453f, -189.898f, 1079.141f, -1333.453f,
+                                       -189.898f, 1067.141f, -1333.453f, -221.898f, 1067.141f},
+                                      {-1477.845f, -189.969f, 1079.141f, -1477.845f, -221.969f, 1079.141f, -1477.845f,
+                                       -221.969f, 1067.141f, -1477.845f, -189.969f, 1067.141f}};
+
+static RwImVertexIndex MirrorIndex[MIRROR_NUM_INDICES] = {0, 1, 2, 0, 2, 3};
 
 void CMirrors::BeforeConstructRenderList()
 {

@@ -59,8 +59,10 @@ OVERLAYS = ["mpeg", "credits", "init", "clothes", "jpeg", "fileload", "mc", "cut
 SLOT = B.OVERLAY_SLOT[0]
 IMAGE = 0x56B280  # the main PT_LOAD's file size, at file offset 0x180 for vram 0x100000
 FILEOFF = 0x180 - 0x100000
-# the original's sections (docs/layout.md): the stock LCF's order, the VU chains first in the data
-REGIONS = [(0x100000, ".text"), (0x5A2280, ".vudata"), (0x5EECE0, ".data"), (0x64A5E0, ".rodata"),
+# the original's sections (docs/layout.md): the stock LCF's order, the VU chains first in the data. .data ends with
+# writable tables (cheat.cpp's, TexturedTrianglesAlternatePipelinePS2.cpp's VU1 programs that its code fills in) and
+# basky.c's 128-aligned skyStartVif1Chain; .rodata starts with AnimManagerData.cpp's jump table at 0x64B700
+REGIONS = [(0x100000, ".text"), (0x5A2280, ".vudata"), (0x5EECE0, ".data"), (0x64B700, ".rodata"),
            (0x657F00, ".init"), (0x65B500, ".ctor"), (0x65B6E8, ".vtables"), (0x663180, ".exception"),
            (0x663200, "LITERAL"), (0x663DB8, ".sdata"), (0x66B280, ".sbss"), (0x66CD80, ".bss"), (SLOT, None)]
 POOL = (0x663200, 0x663DB8)

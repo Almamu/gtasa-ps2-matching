@@ -2275,7 +2275,9 @@ void CTaskSimpleSwim::ApplyRollAndPitch(CPed *pPed)
 
 #pragma pop
 
-inline void CTaskSimpleSwim::CreateFxSystem(CPed *pPed, RwMatrix *pMat)
+// not declared inline, but inlined: its string is in .data (625660), as an ordinary function's are
+#pragma auto_inline on
+void CTaskSimpleSwim::CreateFxSystem(CPed *pPed, RwMatrix *pMat)
 {
     CVector offset(0.0f, 0.0f, 0.0f);
     m_pFxSys = g_fxMan.CreateFxSystem("water_ripples", &offset, pMat, false);
@@ -2285,6 +2287,7 @@ inline void CTaskSimpleSwim::CreateFxSystem(CPed *pPed, RwMatrix *pMat)
         m_pFxSys->Play();
     }
 }
+#pragma auto_inline reset
 
 inline void CTaskSimpleSwim::DestroyFxSystem()
 {

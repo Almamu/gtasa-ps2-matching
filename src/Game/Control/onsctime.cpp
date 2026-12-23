@@ -1,3 +1,6 @@
+// ProcessForDisplayClock isn't declared inline: the file inlines it, and its string is in .data (5fe248) as an
+// ordinary function's are, where an inline function's would be read-only
+#pragma auto_inline on
 #include "onsctime.h"
 
 #include <stdio.h>
@@ -21,7 +24,7 @@
 // file has no Clock.h), the clock's two digits of minutes (% 100), and SetClockBeepCountdownSecs' 4 (its comment says
 // why)
 
-inline void COnscreenTimerEntry::ProcessForDisplayClock()
+void COnscreenTimerEntry::ProcessForDisplayClock()
 {
     Int32 TotalSeconds, Minutes, Seconds;
     TotalSeconds = *(Int32 *)&CTheScripts::ScriptSpace[ClockIndex] / 1000;

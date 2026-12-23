@@ -587,8 +587,8 @@ int CAEAudioHardware::GetPositionAngle(CVector *pPosition)
 }
 
 // Names invented (0x62C800, 0x62CAD0): the surround angles' remapping (the front quarter's spread over more of the
-// pan), and the left and right volumes at each angle from right to left
-static const UInt16 aSurroundAngles[360] = {
+// pan), and the left and right volumes at each angle from right to left. In .data, so not const
+static UInt16 aSurroundAngles[360] = {
     0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42,
     45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81, 84, 87,
     90, 91, 91, 92, 93, 94, 94, 95, 96, 97, 97, 98, 99, 99, 100,
@@ -614,7 +614,7 @@ static const UInt16 aSurroundAngles[360] = {
     270, 273, 276, 279, 282, 285, 288, 291, 294, 297, 300, 303, 306, 309, 312,
     315, 318, 321, 324, 327, 330, 333, 336, 339, 342, 345, 348, 351, 354, 357,
 };
-static const float aPanVolumes[181][2] = {
+static float aPanVolumes[181][2] = {
     { 1.0f, 0.0f },
     { 0.9999619f, 0.008726535f },
     { 0.9998477f, 0.017452406f },

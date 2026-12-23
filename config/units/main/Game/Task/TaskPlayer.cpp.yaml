@@ -32,7 +32,6 @@ matched:
 - __vt__15CTaskSimpleSwim
 - __vt__23CTaskSimplePlayerOnFoot
 constants:
-  '@STRING@CreateFxSystem__15CTaskSimpleSwimFP4CPedP11RwMatrixTag': 0x00625660
   Clone__23CTaskSimplePlayerOnFootCFv+0x28: 0x006256B0
   PlayIdleAnimations__23CTaskSimplePlayerOnFootFP10CPlayerPed+0xe8: 0x00625640
   PlayIdleAnimations__23CTaskSimplePlayerOnFootFP10CPlayerPed+0x1ec: 0x0066C4FC
@@ -49,6 +48,7 @@ constants:
   ProcessControlInput__15CTaskSimpleSwimFP10CPlayerPed+0x704: 0x006638C0
   ProcessControlInput__15CTaskSimpleSwimFP10CPlayerPed+0x948: 0x006638C8
   ProcessControlInput__15CTaskSimpleSwimFP10CPlayerPed+0x9f0: 0x006638CC
+  ProcessEffects__15CTaskSimpleSwimFP4CPed+0x150: 0x00625660
   ProcessEffects__15CTaskSimpleSwimFP4CPed+0x3c8: 0x00625670
   ProcessEffects__15CTaskSimpleSwimFP4CPed+0x43c: 0x00625680
   ProcessEffects__15CTaskSimpleSwimFP4CPed+0x4b0: 0x00625690

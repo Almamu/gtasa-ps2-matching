@@ -87,7 +87,7 @@ static inline u_long MatFXGetEnvMapAlpha(RwBool useFrameBufferAlpha)
 }
 
 /* GS ALPHA A/B/C/D selectors for each dual pass blend mode pair, [dstBlendMode][srcBlendMode] (0x006015E0). */
-static const RwUInt8 dualBlendModes[6][6] =
+static RwUInt8 dualBlendModes[6][6] =
 {
     { 0x8A, 0x0A, 0x88, 0x02, 0x98, 0x12 },
     { 0x4A, 0x68, 0x48, 0xAA, 0x58, 0xAA },
@@ -281,7 +281,7 @@ extern RwBool _rpMatFXMaterialGetGSRegister(RpMaterial *material, RpMatFXMateria
 }
 
 /* The Sky pipeline slots are one-based (0x0039B0C4). The lookup table is at 0x00601608. */
-static const RwUInt32 matFXPipelineIds[] =
+static RwUInt32 matFXPipelineIds[] =
 {
     MATFX_ATOMIC_PIPELINE,
     MATFX_ATOMIC_UV2_PIPELINE,
