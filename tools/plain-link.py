@@ -40,6 +40,7 @@ import bisect
 import collections
 import difflib
 import importlib.util
+import json
 import os
 import re
 import shlex
@@ -964,6 +965,8 @@ def main() -> None:
     for o in OVERLAYS:
         files = sorted(link_order({k: v for k, v in items.items() if group[k] == o}, anon), key=lambda k: k in tail)
         cmd += ["-ol", f"{o}.pm", *[str(objects[k]) for k in files]]
+    # the link's command line, for tools/gen-make-inputs.py (the Makefile's object lists)
+    (OUT / "link.json").write_text(json.dumps(cmd, indent=0) + "\n")
     r = subprocess.run(cmd, capture_output=True, text=True, errors="replace", cwd=OUT)
     (OUT / "link.log").write_text(r.stdout + r.stderr)
     if r.returncode:

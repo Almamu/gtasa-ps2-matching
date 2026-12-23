@@ -1356,6 +1356,28 @@ What it has shown so far:
   an `_overlay` file (`VehiclePipelinePS2_overlay.cpp`). Overlays' small data stays in main, so an overlay file can
   have a main unit for its `.sdata`/`.sbss` constants.
 
+## Building with make
+
+The plain link as a build: `make -j check` (in the devenv shell) compiles every source, extracts the SDK libraries'
+objects with `ar x`, builds crt0 and links main and the overlays with one `mwldps2 -keep off` run, writing
+`build/SLES_525.41` and `build/*.PM`, then checks them against `link/SLES_525.41.sha1`. `make elf` writes the same
+link with its symbols and map (`build/elf/SLES_525.41.elf`). It needs no Python, splat, `asm/` or `linker/`, and
+header changes rebuild only what includes them. Its inputs are committed under `link/`:
+
+- `SLES_525.41.lcf`: the linker command file, CodeWarrior's stock PS2 one with the overlay group, and FORCE_ACTIVE:
+  the entry points (crt0's `_start`, `main`, each overlay's first function).
+- `objects.mk`: each link's objects in link order, the original's file order (`MAIN_OBJECTS`, `MPEG_OBJECTS`, ...).
+  `obj/<source>.o` is a source, `lib/<archive>/<member>` an archive member (the Makefile's `ARCHIVE.<archive>`).
+- `flags.mk`: `COMPILER.<source>` for an EE GCC source (Metrowerks' is the default, ee-dvp-as a `.dsm`'s) and
+  `FLAGS.<source>` where they aren't the compiler's default (`-O4,p`, `-O2`).
+- `temporary/`: TEMPORARY. The library data nothing builds yet, as the original's bytes (`.incbin iso/SLES_525.41`,
+  so `make` needs the game until it's gone), and the names the link needs that nothing defines.
+
+For now `config/units/` is the source of truth and `link/` is generated from it: after adding a source, changing a
+unit's flags or anything that moves the plain link, run `tools/plain-link.py` then `tools/gen-make-inputs.py`, and
+commit `link/` with the change. Once the per-symbol build is retired, `link/` is edited by hand: a new source goes in
+its link's object list where its code is in the original, its flags in `flags.mk`.
+
 ## Hand-written config
 
 - `config/symbol_addrs.txt` (and `symbol_addrs.<overlay>.txt`): hand-given names, mangled
