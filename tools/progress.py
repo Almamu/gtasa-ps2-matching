@@ -119,11 +119,35 @@ def matched_addresses(target: str, addrs: dict[str, int]) -> set[int]:
     return matched
 
 
+def linked_units() -> dict[str, set[str]] | None:
+    """config/linked.yaml (tools/plain-link.py): the units the plain whole-object link reproduces, per target; None
+    without the file"""
+    import yaml
+    path = ROOT / "config/linked.yaml"
+    if not path.exists():
+        return None
+    return {k: set(v or []) for k, v in (yaml.safe_load(path.read_text()) or {}).items()}
+
+
+def linked_addresses(target: str, addrs: dict[str, int]) -> set[int]:
+    """the addresses the linked units place (their code is what code_linked counts)"""
+    srcs = (linked_units() or {}).get(target, set())
+    out = set()
+    for unit in build.units(target):
+        if unit["src"] in srcs:
+            out.update(addrs[s] for s in unit.get("matched") or [] if s in addrs)
+            out.update(build.unit_constants(unit).values())
+    return out
+
+
 def report(target: str) -> dict:
     t = build.TARGETS[target]
-    matched = matched_addresses(target, build.symbol_addresses(t))
+    addrs = build.symbol_addresses(t)
+    matched = matched_addresses(target, addrs)
+    linked = linked_addresses(target, addrs)
     lib_data = library_data().get(target, set())
-    r = {k: 0 for k in ("code", "code_matched", "functions", "functions_matched", "data", "data_matched")}
+    r = {k: 0 for k in ("code", "code_matched", "code_linked", "functions", "functions_matched", "data",
+                        "data_matched")}
     # a placed variable can cover the asm files after its own (the analysis split it at members code reaches):
     # tools/build.py deletes those with the placed one's, so a missing asm file right after a placed one is part of it
     objects = build.asm_objects(t)
@@ -141,6 +165,8 @@ def report(target: str) -> dict:
             if vram in matched:
                 r["code_matched"] += size
                 r["functions_matched"] += 1
+            if vram in linked:
+                r["code_linked"] += size
         elif kind in DATA | BSS:
             if vram in lib_data:
                 continue
@@ -176,9 +202,13 @@ def main() -> None:
 
 def decompilationl(reports: dict, total: dict, commit: str | None = None, message: str | None = None) -> dict:
     """https://decompilati.onl/docs/report-format: bytes of code and data, functions, an area per executable"""
+    # code.linked: the code of the units the plain whole-object link reproduces (config/linked.yaml)
+    with_linked = linked_units() is not None
+
     def numbers(r: dict) -> dict:
         return {
-            "code": {"total": r["code"], "matching": r["code_matched"], "non_matching": 0},
+            "code": {"total": r["code"], "matching": r["code_matched"], "non_matching": 0,
+                     **({"linked": r["code_linked"]} if with_linked else {})},
             "data": {"total": r["data"], "done": r["data_matched"]},
         }
     names = {name: build.TARGETS[name]["out"] for name in reports}

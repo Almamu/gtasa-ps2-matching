@@ -1322,6 +1322,15 @@ have the original's bytes, and the literal pool (mwld's `LITERAL`) against the o
 (crt0, a few Metrowerks runtime and library pieces) goes in as the original's bytes. It doesn't change anything
 build.py produces.
 
+It also writes `config/linked.yaml`: per target, the units the plain link reproduces. A unit counts when every
+function it places (its `matched` code and the code its constants place) is in the link at its original address (an
+overlay's at its offset in the overlay), with the original's instructions but for the fields relocations fill in,
+from a compiled unit (for an inline copy, the identical copy of whichever unit the linker kept). It's code only:
+`tools/progress.py --decompilationl` reports those units' code as decompilati.onl's `code.linked` (objdiff's
+`complete_code`), which the progress workflow can't work out itself (it has no compilers or game files). Rerun
+`tools/plain-link.py` and commit the file when a change moves code in the plain link; without the file, the report
+has no `linked`.
+
 What it has shown so far:
 
 - mwld builds the literal pool itself, duplicates and sharing included (2π ×48, −π ×46): the plain link has the
@@ -1344,7 +1353,7 @@ What it has shown so far:
   segment entry in the per-symbol config `config/<target>.yaml` (`- [0x..., data, ...]`): the split only makes asm
   files for the config's entries.
 - The `*.auto.txt` name files, `config/units/`, `config/libraries/`, `symbol_addrs.libraries.txt`,
-  `symbol_addrs.sdk.txt`, `asm/` and `linker/` are generated: don't edit them by hand (a unit's
+  `symbol_addrs.sdk.txt`, `config/linked.yaml`, `asm/` and `linker/` are generated: don't edit them by hand (a unit's
   `matched` may list variables by hand; auto-match keeps those, and warns about one the file doesn't define or whose
   bytes, size or section don't fit the asm file at its address: the build would fail on it).
 - A variable is listed in `matched` by the name the source defines it under, once it's defined in the file that has
