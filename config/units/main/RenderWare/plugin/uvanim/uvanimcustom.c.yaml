@@ -1,9 +1,0 @@
-src: src/RenderWare/plugin/uvanim/uvanimcustom.c
-compiler: ee-gcc2.95.3-136
-flags: -O3
-matched:
-- RpUVAnimDestroy
-- RpUVAnimSetFreeListCreateParams
-- _rpUVAnimCustomDataStreamGetSize
-- _rpUVAnimCustomDataStreamRead
-- _rpUVAnimCustomDataStreamWrite

@@ -4,9 +4,6 @@
 #include <rpworld.h>
 #include <rtanim.h>
 
-typedef RtAnimAnimation RpUVAnim;
-typedef RtAnimInterpolator RpUVAnimInterpolator;
-
 enum
 {
     rwID_UVANIMPLUGIN = 0x135,
@@ -18,7 +15,7 @@ enum
 typedef struct RpUVAnimMaterialExtension
 {
     RwMatrix *uv[RP_UVANIM_APPLIEDCHANNELS];
-    RpUVAnimInterpolator *interp[RP_UVANIM_MAXSLOTS];
+    RtAnimInterpolator *interp[RP_UVANIM_MAXSLOTS];
 } RpUVAnimMaterialExtension;
 
 typedef struct RpUVAnimMaterialGlobalVars
@@ -53,11 +50,6 @@ extern "C" {
 _rpUVAnimCustomData *_rpUVAnimCustomDataStreamRead(RwStream *stream);
 const _rpUVAnimCustomData *_rpUVAnimCustomDataStreamWrite(const _rpUVAnimCustomData *customData, RwStream *stream);
 RwUInt32 _rpUVAnimCustomDataStreamGetSize(const _rpUVAnimCustomData *customData);
-RwBool RpUVAnimDestroy(RpUVAnim *anim);
-RpUVAnim *RpUVAnimAddRef(RpUVAnim *anim);
-const RwChar *RpUVAnimGetName(const RpUVAnim *anim);
-RpUVAnimInterpolator *RpMaterialUVAnimGetInterpolator(RpMaterial *material, RwUInt32 slot);
-RpMaterial *RpMaterialUVAnimSetInterpolator(RpMaterial *material, RpUVAnimInterpolator *interp, RwUInt32 slot);
 
 #ifdef __cplusplus
 }
