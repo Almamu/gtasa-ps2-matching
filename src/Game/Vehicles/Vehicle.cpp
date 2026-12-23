@@ -146,25 +146,6 @@ static CColModel TestBladeCol;
 static CCollisionData TestBladeColData;
 static CColSphere TestBladeColSphere;
 
-// The PS2 initializer constructs these positions in storage order after the collision models (0x00658474).
-static const CVector s_HunterGunPos(0.0f, 4.41f, -1.27f);
-static const CVector s_MaverickGunPos(0.0f, 2.85f, -0.5f);
-static const CVector s_PoliceMaverickGunPos(0.0f, 2.85f, -0.5f);
-static const CVector s_SeaSparrowGunPos(-0.5f, 2.4f, -0.785f);
-static const CVector s_CargoBobGunPos(0.0f, 6.87f, -1.65f);
-static const CVector s_MustangGunPos1(2.19f, 1.5f, -0.58f);
-static const CVector s_MustangGunOffset(0.2f, 0.0f, 0.0f);
-static const CVector s_HarrierGunPos(1.48f, 0.44f, -0.52f);
-static const CVector s_TornadoGunPos(0.0f, 0.0f, 0.0f);
-static const CVector s_RCBaronGunPos(0.0f, 0.45f, 0.0f);
-static const CVector s_HunterOrdnancePos(2.17f, 1.0f, -0.8f);
-static const CVector s_SeaSparrowOrdnancePos(0.0f, 0.0f, 0.0f);
-static const CVector s_MustangOrdnancePos(2.19f, 1.5f, -0.58f);
-static const CVector s_HarrierOrdnancePos1(3.7f, 0.98f, -1.02f);
-static const CVector s_HarrierOrdnancePos2(3.92f, 0.98f, -1.02f);
-static const CVector s_TornadoOrdnancePos(0.0f, 0.0f, 0.0f);
-static const CVector s_RCBaronOrdnancePos(0.0f, 0.0f, 0.0f);
-
 // The file's plain .bss globals, defined last to first of the original's (c1cb58-c1cc5b).
 // real name unknown: nothing in the original refers to c1cc20-c1cc2b, between ROTOR_LAST_COL_TIME and s_TornadoGunPos
 // (was the end of unk_c1cc1c)
@@ -5854,6 +5835,20 @@ uint32 CVehicle::GetPlaneGunsRateOfFire()
     return iMillisecs;
 }
 
+// Here, ahead of the function that uses them, as the Android source defines them (and the ordnance positions ahead of
+// GetPlaneOrdnancePosition): the original's .rodata has the jump tables of the functions above ahead of them
+// (0x0064BBF0). The initializer constructs them after the collision models (0x00658474).
+static const CVector s_HunterGunPos(0.0f, 4.41f, -1.27f);
+static const CVector s_MaverickGunPos(0.0f, 2.85f, -0.5f);
+static const CVector s_PoliceMaverickGunPos(0.0f, 2.85f, -0.5f);
+static const CVector s_SeaSparrowGunPos(-0.5f, 2.4f, -0.785f);
+static const CVector s_CargoBobGunPos(0.0f, 6.87f, -1.65f);
+static const CVector s_MustangGunPos1(2.19f, 1.5f, -0.58f);
+static const CVector s_MustangGunOffset(0.2f, 0.0f, 0.0f);
+static const CVector s_HarrierGunPos(1.48f, 0.44f, -0.52f);
+static const CVector s_TornadoGunPos(0.0f, 0.0f, 0.0f);
+static const CVector s_RCBaronGunPos(0.0f, 0.45f, 0.0f);
+
 CVector CVehicle::GetPlaneGunsPosition(int num)
 {
     CVehicleModelInfo *mi = (CVehicleModelInfo *)CModelInfo::GetModelInfo(GetModelIndex());
@@ -5928,6 +5923,14 @@ uint32 CVehicle::GetPlaneOrdnanceRateOfFire(eOrdnanceType iType)
     }
     return (int32)(iMillisecs / fMultiplier);
 }
+
+static const CVector s_HunterOrdnancePos(2.17f, 1.0f, -0.8f);
+static const CVector s_SeaSparrowOrdnancePos(0.0f, 0.0f, 0.0f);
+static const CVector s_MustangOrdnancePos(2.19f, 1.5f, -0.58f);
+static const CVector s_HarrierOrdnancePos1(3.7f, 0.98f, -1.02f);
+static const CVector s_HarrierOrdnancePos2(3.92f, 0.98f, -1.02f);
+static const CVector s_TornadoOrdnancePos(0.0f, 0.0f, 0.0f);
+static const CVector s_RCBaronOrdnancePos(0.0f, 0.0f, 0.0f);
 
 CVector CVehicle::GetPlaneOrdnancePosition(eOrdnanceType iType)
 {

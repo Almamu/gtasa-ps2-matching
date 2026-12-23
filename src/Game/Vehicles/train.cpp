@@ -95,28 +95,6 @@ void TrainHitStuff(CPtrList &list, CEntity *pException);
 // The DWARF's file-scope constant (train.cpp:2053): peds farther than 25 m don't board
 const float fMaxBoardingDistanceSqr = 625.0f;
 
-// Each configuration's model indices, engine first, zero-terminated: the random trains on the main track take
-// configurations 0-7 in turn, San Fierro's tram tracks 8 or 9 (the tram); MODEL_STREAK is the passenger engine (with
-// MODEL_STREAKC's carriages), MODEL_FREIGHT the freight one (MODEL_FREIFLAT's).
-static Int32 TrainConfigs[NUM_TRAIN_CONFIGS][MAX_TRAIN_CARRIAGES] = {
-    {MODEL_FREIGHT, MODEL_FREIFLAT, MODEL_FREIFLAT, MODEL_FREIFLAT, MODEL_FREIFLAT},
-    {MODEL_STREAK, MODEL_STREAKC, MODEL_STREAKC},
-    {MODEL_STREAK, MODEL_STREAKC, MODEL_STREAKC},
-    {MODEL_FREIGHT, MODEL_FREIFLAT, MODEL_FREIFLAT, MODEL_FREIFLAT},
-    {MODEL_STREAK, MODEL_STREAKC, MODEL_STREAKC},
-    {MODEL_STREAK, MODEL_STREAKC, MODEL_STREAKC, MODEL_STREAKC},
-    {MODEL_FREIGHT, MODEL_FREIFLAT, MODEL_FREIFLAT},
-    {MODEL_STREAK, MODEL_STREAKC, MODEL_STREAKC},
-    {MODEL_TRAM, MODEL_TRAM},
-    {MODEL_TRAM},
-    {MODEL_FREIGHT, MODEL_FREIFLAT},
-    {MODEL_STREAK, MODEL_STREAKC, MODEL_STREAKC},
-    {MODEL_FREIGHT, MODEL_FREIFLAT, MODEL_FREIFLAT, MODEL_FREIFLAT, MODEL_FREIGHT},
-    {MODEL_FREIGHT, MODEL_FREIFLAT, MODEL_FREIFLAT, MODEL_FREIFLAT, MODEL_FREIFLAT, MODEL_FREIFLAT},
-    {MODEL_TRAM},
-    {MODEL_STREAK},
-};
-
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's train.cpp has 78 of their 78 values as literals too, and no name is
 // known for them, so they stay numbers (PC #4452).
@@ -1384,6 +1362,29 @@ void CTrain::DisableRandomTrains(bool bDisable)
 {
     bDisableRandomTrains = bDisable;
 }
+
+// Each configuration's model indices, engine first, zero-terminated: the random trains on the main track take
+// configurations 0-7 in turn, San Fierro's tram tracks 8 or 9 (the tram); MODEL_STREAK is the passenger engine (with
+// MODEL_STREAKC's carriages), MODEL_FREIGHT the freight one (MODEL_FREIFLAT's). Defined here, as the Android source
+// has it: the original's .data has the strings of the functions above ahead of it (0x005FEAC8-0x005FEB6F)
+static Int32 TrainConfigs[NUM_TRAIN_CONFIGS][MAX_TRAIN_CARRIAGES] = {
+    {MODEL_FREIGHT, MODEL_FREIFLAT, MODEL_FREIFLAT, MODEL_FREIFLAT, MODEL_FREIFLAT},
+    {MODEL_STREAK, MODEL_STREAKC, MODEL_STREAKC},
+    {MODEL_STREAK, MODEL_STREAKC, MODEL_STREAKC},
+    {MODEL_FREIGHT, MODEL_FREIFLAT, MODEL_FREIFLAT, MODEL_FREIFLAT},
+    {MODEL_STREAK, MODEL_STREAKC, MODEL_STREAKC},
+    {MODEL_STREAK, MODEL_STREAKC, MODEL_STREAKC, MODEL_STREAKC},
+    {MODEL_FREIGHT, MODEL_FREIFLAT, MODEL_FREIFLAT},
+    {MODEL_STREAK, MODEL_STREAKC, MODEL_STREAKC},
+    {MODEL_TRAM, MODEL_TRAM},
+    {MODEL_TRAM},
+    {MODEL_FREIGHT, MODEL_FREIFLAT},
+    {MODEL_STREAK, MODEL_STREAKC, MODEL_STREAKC},
+    {MODEL_FREIGHT, MODEL_FREIFLAT, MODEL_FREIFLAT, MODEL_FREIFLAT, MODEL_FREIGHT},
+    {MODEL_FREIGHT, MODEL_FREIFLAT, MODEL_FREIFLAT, MODEL_FREIFLAT, MODEL_FREIFLAT, MODEL_FREIFLAT},
+    {MODEL_TRAM},
+    {MODEL_STREAK},
+};
 
 void CTrain::CreateMissionTrain(CVector StartCoors, bool bDirection, UInt32 TrainConfig, CTrain **ppEngine,
                                 CTrain **ppLastCarriage, Int32 Node, Int32 TrackType, bool bIsMissionTrain)

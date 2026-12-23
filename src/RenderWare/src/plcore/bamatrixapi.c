@@ -557,6 +557,36 @@ static const RwMatrix *MatrixQueryRotate(const RwMatrix *matrix, RwV3d *unitAxis
     return matrix;
 }
 
+/* ahead of RwMatrixOptimize, as the Android source has it (plcore/bamatrix.cpp): its tolerance is ahead of the error
+ * strings in the original's .rodata (0x0064E1F0); ee-gcc writes the function's code with the deferred ones anyway */
+void *_rwMatrixOpen(void *instance, RwInt32 offset, RwInt32 size)
+{
+
+    matrixModule.globalsOffset = offset;
+
+    RWMATRIXGLOBAL(matrixFreeList) =
+        RwFreeListCreateAndPreallocateSpace(sizeof(RwMatrix), _rwMatrixFreeListBlockSize, rwMATRIXALIGNMENT,
+                                            _rwMatrixFreeListPreallocBlocks, &matrixFreeList,
+                                            rwMEMHINTDUR_GLOBAL | rwID_MATRIX);
+    if (!RWMATRIXGLOBAL(matrixFreeList))
+    {
+        instance = NULL;
+    }
+    else
+    {
+        static const RwMatrixTolerance defaultTolerance = {
+            rwMATRIXDEFAULTTOLERANCE, rwMATRIXDEFAULTTOLERANCE, rwMATRIXDEFAULTTOLERANCE
+        };
+        RwMatrixTolerance tolerance = defaultTolerance;
+        RWMATRIXGLOBAL(matrixOptimizations) = rwMATRIXOPTIMIZE_IDENTITY;
+        RWMATRIXGLOBAL(multMatrix) = MatrixMultiply;
+        RwEngineSetMatrixTolerances(&tolerance);
+        matrixModule.numInstances++;
+    }
+
+    return instance;
+}
+
 RwMatrix *RwMatrixOptimize(RwMatrix *matrix, const RwMatrixTolerance *tolerance)
 {
     RwBool normal, orthogonal, identity;
@@ -786,34 +816,6 @@ void RwMatrixSetFreeListCreateParams(RwInt32 blockSize, RwInt32 numBlocksToPreal
 {
     _rwMatrixFreeListBlockSize = blockSize;
     _rwMatrixFreeListPreallocBlocks = numBlocksToPrealloc;
-}
-
-void *_rwMatrixOpen(void *instance, RwInt32 offset, RwInt32 size)
-{
-
-    matrixModule.globalsOffset = offset;
-
-    RWMATRIXGLOBAL(matrixFreeList) =
-        RwFreeListCreateAndPreallocateSpace(sizeof(RwMatrix), _rwMatrixFreeListBlockSize, rwMATRIXALIGNMENT,
-                                            _rwMatrixFreeListPreallocBlocks, &matrixFreeList,
-                                            rwMEMHINTDUR_GLOBAL | rwID_MATRIX);
-    if (!RWMATRIXGLOBAL(matrixFreeList))
-    {
-        instance = NULL;
-    }
-    else
-    {
-        static const RwMatrixTolerance defaultTolerance = {
-            rwMATRIXDEFAULTTOLERANCE, rwMATRIXDEFAULTTOLERANCE, rwMATRIXDEFAULTTOLERANCE
-        };
-        RwMatrixTolerance tolerance = defaultTolerance;
-        RWMATRIXGLOBAL(matrixOptimizations) = rwMATRIXOPTIMIZE_IDENTITY;
-        RWMATRIXGLOBAL(multMatrix) = MatrixMultiply;
-        RwEngineSetMatrixTolerances(&tolerance);
-        matrixModule.numInstances++;
-    }
-
-    return instance;
 }
 
 RwBool RwEngineGetMatrixTolerances(RwMatrixTolerance *const tolerance)

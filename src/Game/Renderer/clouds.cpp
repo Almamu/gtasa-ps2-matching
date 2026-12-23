@@ -631,14 +631,15 @@ void CClouds::RenderBottomFromHeight()
 
     if (Alpha2 > 0)
     {
-        static float FluffyCloudsY[NUM_FLUFFY_CLOUDS] = {54.0f,  105.0f, 203.0f, 65.0f,  213.0f, 154.0f, 169.0f, 54.0f,
-                                          76.0f,  10.0f,  119.0f, 204.0f, 176.0f, 154.0f, 132.0f, 190.0f,
-                                          200.0f, 37.0f,  193.0f, 154.0f, 71.0f,  111.0f, 234.0f, 12.0f,
-                                          195.0f, 165.0f, 104.0f, 94.0f,  23.0f,  222.0f};
+        // X ahead of Y, as the Android source declares them and the original's .data has them (0x005FFE50)
         static float FluffyCloudsX[NUM_FLUFFY_CLOUDS] = {100.0f, 50.0f,  156.0f, 123.0f, 232.0f, 12.0f,  76.0f,  203.0f,
                                           164.0f, 120.0f, 64.0f,  164.0f, 94.0f,  195.0f, 125.0f, 71.0f,
                                           243.0f, 123.0f, 176.0f, 65.0f,  132.0f, 54.0f,  94.0f,  12.0f,
                                           234.0f, 167.0f, 165.0f, 200.0f, 100.0f, 40.0f};
+        static float FluffyCloudsY[NUM_FLUFFY_CLOUDS] = {54.0f,  105.0f, 203.0f, 65.0f,  213.0f, 154.0f, 169.0f, 54.0f,
+                                          76.0f,  10.0f,  119.0f, 204.0f, 176.0f, 154.0f, 132.0f, 190.0f,
+                                          200.0f, 37.0f,  193.0f, 154.0f, 71.0f,  111.0f, 234.0f, 12.0f,
+                                          195.0f, 165.0f, 104.0f, 94.0f,  23.0f,  222.0f};
 
         for (Int32 C = 0; C < NUM_FLUFFY_CLOUDS; C++)
         {

@@ -38,7 +38,7 @@ constants:
   MatrixQueryRotateDegenerateUnitAxis: 0x003342B0
   RwMatrixRotate+0x4: 0x00663224
   RwMatrixRotateOneMinusCosineSine+0x104: 0x0064E200
-  defaultTolerance.60: 0x0064E1F0
+  defaultTolerance.36: 0x0064E1F0
   rcsid: 0x0064E1A8
 shared:
   MatrixQueryRotate+0xf0: 0x0066321C

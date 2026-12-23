@@ -62,8 +62,10 @@ struct sceGsStoreImage
 extern "C" int sceGsSetDefStoreImage(sceGsStoreImage *, short, short, short, short, short, short, short);
 extern "C" int sceGsExecStoreImage(sceGsStoreImage *, RwUInt128 *);
 #include <sky2.h>
-static sceGsStoreImage gJpegStoreImage;  // 0x008A3980, invented name
-static sceGsLoadImage gJpegLoadImage;  // 0x008A3A00, invented name
+// the GS transfer packets, on cache lines as the original's are (gJpegLoadImage 0x10 past gJpegStoreImage's end):
+// they go to the GS by DMA, as basky.c's skyStoreImage does
+static sceGsStoreImage gJpegStoreImage __attribute__((aligned(64)));  // 0x008A3980, invented name
+static sceGsLoadImage gJpegLoadImage __attribute__((aligned(64)));  // 0x008A3A00, invented name
 
 uint32 *pDst;
 

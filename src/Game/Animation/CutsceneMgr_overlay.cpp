@@ -104,11 +104,12 @@ float CCutsceneMgr::m_fPrevCarDensity;
 // PC's unit has its own copies of bEverythingRemoved and the player's weapons (CutsceneMgr.cpp has the ones its
 // functions use): DeleteCutsceneData_overlay restores the player's weapons from these, and nothing here sets them
 static bool bEverythingRemoved = false;
+// bCameraAvailable after bEverythingRemoved, as the original's small data has them (0x0066CCF0, 0x0066CCF4)
+static bool bCameraAvailable = false;
 static eWeaponType gPlayerWeapons[NUM_WEAPON_SLOTS];
 static int32 gPlayerAmmo[NUM_WEAPON_SLOTS];
 static int32 gNumPlayerWeapons;
 static bool g_bCutSceneFinishing;
-static bool bCameraAvailable = false;
 
 // how long before the cutscene camera's spline ends Update_overlay starts the fade out (ms)
 const int32 g_iPreFadeOutTime = 1000;

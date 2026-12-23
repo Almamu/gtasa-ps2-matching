@@ -210,13 +210,6 @@ static bool bLoadVehiclesWhenLoadingScene = true;
 // the emergency services' models, by level (eLevelName), and the cop lists' bike cop after the levels. Real name
 // unknown: Android has the literal
 #define COP_LIST_BIKE MAX_LEVELS  // real name unknown
-static int32 gCopCarList[COP_LIST_BIKE + 1] = {599, 596, 597, 598, 523};
-static int32 gCopList[COP_LIST_BIKE + 1] = {283, 280, 281, 282, 284};
-static int32 gAmbulanceList[MAX_LEVELS] = {-1, 416, 416, 416};
-static int32 gMedicList[MAX_LEVELS] = {-1, 274, 276, 275};
-static int32 gFireEngineList[MAX_LEVELS] = {-1, 407, 407, 407};
-static int32 gFiremanList[MAX_LEVELS] = {-1, 277, 279, 278};
-static int32 gCabDriverList[6] = {262, 261, 220, 234, 182, 206};
 
 void CStreamingInfo::Init()
 {
@@ -2976,6 +2969,16 @@ void CStreaming::LoadInitialWeapons()
     RequestModel(MODEL_NITESTICK, STRFLAG_DONTDELETE);
     RequestModel(MODEL_MISSILE, STRFLAG_DONTDELETE);
 }
+
+// the emergency services' and cabbies' models (see COP_LIST_BIKE), defined where they're first used: the original's
+// .data has Init's image names ahead of them (0x005FF190-0x005FF1BF)
+static int32 gCopCarList[COP_LIST_BIKE + 1] = {599, 596, 597, 598, 523};
+static int32 gCopList[COP_LIST_BIKE + 1] = {283, 280, 281, 282, 284};
+static int32 gAmbulanceList[MAX_LEVELS] = {-1, 416, 416, 416};
+static int32 gMedicList[MAX_LEVELS] = {-1, 274, 276, 275};
+static int32 gFireEngineList[MAX_LEVELS] = {-1, 407, 407, 407};
+static int32 gFiremanList[MAX_LEVELS] = {-1, 277, 279, 278};
+static int32 gCabDriverList[6] = {262, 261, 220, 234, 182, 206};
 
 // Equivalent: only an encoding differs: cmp bl, dl is 38 d3 in the original, where cl writes 3a da
 // The cracked exe jumps into .HOODLUM at this function's start, so the protection rewrote these bytes

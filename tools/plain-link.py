@@ -15,8 +15,12 @@ LITERAL, which it builds itself: its entries, duplicates and sharing come out of
 
 - Metrowerks units compile as they are; EE GCC units as whole files (no -ffunction-sections/-fdata-sections, no
   small-data surgery); VU sources with ee-dvp-as's own sections (.vutext/.vudata/.vubss).
-- Library objects come from their archives untouched (config/libraries/<target>/). What neither provides (crt0, bits of
-  Metrowerks' runtime, library data not yet matched) is the original's bytes, with its names, where it was.
+- Library objects come from their archives untouched (config/libraries/<target>/). crt0 is the SDK's crt0.s, built as
+  the stationery does (crt0_object). What neither provides (library data not yet matched: libc's environ, impure
+  data, ctype table, the soft-float constants, and a few small-data words) is the original's bytes, with its names,
+  where it was.
+- The link writes SLES_525.41.elf (with the link's symbols, which the report reads) and, without them (-keep off),
+  SLES_525.41 and the eight .PM files: the shipped files, compared with iso/ at the report's end.
 - The link order is the original's: the files by where their code (else their first data) was.
 - Dead stripping is on, as in the original (the original has no unreferenced Metrowerks function; the folded
   names, config/symbol_aliases*.auto.txt, are the identical copies it stripped). The original's bytes carry no
@@ -208,6 +212,32 @@ def libraries() -> list[tuple[str, Path, dict[str, tuple[int, int]]]]:
     return out
 
 
+CRT0 = "deps/sdk-3.0.3/rtlibs/ee/lib/crt0.s"
+ASM = "tools/compilers/mwcps2-3.0b52-030722/asm_r5900_elf.exe"
+REGINFO = OUT / "obj/crt0_reginfo.o"
+
+
+def crt0_object() -> tuple[Path, dict[str, int]]:
+    """the SDK's crt0.s, as CodeWarrior's stationery builds it (the LCF's `crt0.s (.text)`): preprocessed without
+    __GNUC__ (the game's crt0 has no _init/_fini calls) and assembled by Metrowerks' assembler (`move` as `or`, as
+    the game has it); its .text at 0x100000 and _args (.bss) where the original's are"""
+    pre, obj = OUT / "obj/crt0.s", OUT / "obj/crt0.o"
+    pre.parent.mkdir(parents=True, exist_ok=True)
+    run([*B.ee_gcc_command(B.EE_GCC), "-E", "-P", "-x", "assembler-with-cpp", "-U__GNUC__", CRT0, "-o",
+         str(pre.relative_to(ROOT))], cwd=ROOT)
+    run(["wibo", str(ROOT / ASM), "-o", obj.name, pre.name], cwd=pre.parent)
+    # Metrowerks' assembler writes no .reginfo, which the stationery's LCF takes from crt0 (`crt0.s (.reginfo)`) and
+    # the linker ORs into the executable's: the original's has every FPR (crt0 is the only code that clears
+    # $f26-$f31) and crt0's GPRs. ee-gcc's assembler gives crt0's (-mips2: R5900 code that `move` doesn't widen),
+    # as an object of that section alone (the code stays the Metrowerks one)
+    gnu = OUT / "obj/crt0_gnu.o"
+    run([*B.ee_gcc_command(B.EE_GCC), "-c", "-Wa,-mips2", "-x", "assembler", str(pre.relative_to(ROOT)), "-o",
+         str(gnu.relative_to(ROOT))], cwd=ROOT)
+    run([B.PREFIX + "objcopy", *[a for s in (".text", ".rel.text", ".data", ".bss", ".mdebug") for a in ("-R", s)],
+         str(gnu), str(REGINFO)])
+    return obj, {".bss": B.symbol_addresses(B.TARGETS["main"])["_args"]}
+
+
 # ---------------------------------------------------------------- the original's bytes, for what nothing builds
 
 def blob_runs(addrs: dict[str, int], covered: list[tuple[int, int]], provided: set[str]) -> list[list]:
@@ -252,7 +282,14 @@ def blob_runs(addrs: dict[str, int], covered: list[tuple[int, int]], provided: s
         if runs and runs[-1][0] == reg and runs[-1][2] == vram:
             runs[-1][2] += size
         else:
-            runs.append([reg, vram, vram + size, []])
+            # the LCF aligns every section of these groups to 8 (ALIGNALL(0x8)): a run that starts off it starts
+            # with the object's bytes before it (environ.o's initial environment at 0x0062AC88, ahead of environ),
+            # unless another object has them
+            lo = vram
+            if reg in (".data", ".rodata", ".vudata") and lo % 8 and not (i >= 0 and covered[i][1] > lo - lo % 8) \
+                    and not (runs and runs[-1][2] > lo - lo % 8):
+                lo -= lo % 8
+            runs.append([reg, lo, vram + size, []])
         runs[-1][3] += [(vram, n) for n in names.get(vram, [])]
     return runs
 
@@ -272,7 +309,8 @@ def write_blob(blob: list, defined: set[str], raw: dict[str, str]) -> tuple[Path
 
     def fill(a, b):
         return f".space {b - a}" if nobits else f'.incbin "{image}", {a + FILEOFF}, {b - a}'
-    lines = [SECTION_DIRECTIVE[reg], f".balign {16 if lo % 16 == 0 else 8 if lo % 8 == 0 else 4}"]
+    align = 16 if lo % 16 == 0 else 8 if lo % 8 == 0 else 4
+    lines = [SECTION_DIRECTIVE[reg], f".balign {align}"]
     pos, first, written = lo, None, []
     for a, n in sorted(set(syms)):
         n = raw.get(n, n)
@@ -296,7 +334,10 @@ def write_blob(blob: list, defined: set[str], raw: dict[str, str]) -> tuple[Path
     src = OUT / "blobs" / f"blob_{lo:08X}.s"
     src.parent.mkdir(parents=True, exist_ok=True)
     src.write_text("\n".join(lines) + "\n")
-    return assemble(src), first
+    obj = assemble(src)
+    # gas gives a MIPS section at least 16-byte alignment: the blob's is its start's, as its object's was
+    run([B.PREFIX + "objcopy", "--set-section-alignment", f"{reg}={align}", str(obj)])
+    return obj, first
 
 
 def blob_references(blobs: list[list], addrs: dict[str, dict[str, int]], defined: set[str],
@@ -425,14 +466,14 @@ SECTIONS
 {{
 \t_heap_size\t= -1;
 \t_stack\t= -1;
-\t_stack_size\t= 0x00100000;
+\t_stack_size\t= 0x00004000;
 \t_align_segment\t= 0x80;
 
 \t.main\t:
 \t{{
-{group("ROOT", ".text")}\t\tWRITEW\t0x0;
+\t\t.\t= ALIGN(0x80);\n\t\tcrt0.o\t(.text)\n\t\t.\t= ALIGN(0x10);\n\t\tALIGNALL(0x8);\n\t\tGROUP(ROOT)\t(.text)\n\t\tWRITEW\t0x0;
 \t\tWRITEW\t0x0;
-{group("ROOT", ".vutext")}\t\t__data_start\t= .;
+{group("ROOT", ".vutext")}\t\tcrt0.o\t(.reginfo)\n\t\t__data_start\t= .;
 {group("ROOT", ".data .vudata .rodata .rdata")}\t\t.\t= ALIGN(0x10);
 \t\tALIGNALL(0x4);
 \t\tGROUP(ROOT)\t(.init)
@@ -441,8 +482,7 @@ SECTIONS
 \t\t__static_init\t= .;
 \t\tGROUP(ROOT)\t(.ctor)
 \t\t__static_init_end\t= .;
-\t\tWRITEW\t0x0;
-\t\t.\t= ALIGN(0x8);
+\t\t.\t= ALIGN(0x10);
 \t\tALIGNALL(0x4);
 \t\t*\t(.vtables)
 \t\t.\t= ALIGN(0x10);
@@ -457,6 +497,7 @@ SECTIONS
 \t\t.\t= ALIGN(0x10);
 \t\t_overlay_group_addresses\t= .;
 \t\tWRITEW ADDR(.main);
+\t\tWRITEW 0x{SLOT:X};\t# the overlay group (-og)
 \t\t__data_end\t= .;
 \t\t__data_size\t= __data_end - __data_start;
 \t\t_gp\t= ALIGN(128) + 0x7FF0;
@@ -723,6 +764,11 @@ def report(out: Path, addrs: dict[str, int]) -> str:
                      f"   {'same sizes' if ha[3:6] == hb[3:6] else 'sizes differ'}")
     lines += ["", "literal pool (LITERAL):"]
     lines += pool_report(original_pool(), our_pool(out, image, text_map)[0])
+    lines += ["", "the outputs against iso/ (whole files):"]
+    for fn in ["SLES_525.41", *(B.TARGETS[t]["out"] for t in OVERLAYS)]:
+        a, b = (ROOT / "iso" / fn).read_bytes(), (out / fn).read_bytes()
+        diff = sum(x != y for x, y in zip(a, b)) + abs(len(a) - len(b))
+        lines.append(f"  {fn:12} " + ("identical" if a == b else f"{diff} bytes differ (sizes {len(a):#x}, {len(b):#x})"))
     return "\n".join(lines) + "\n"
 
 
@@ -848,6 +894,13 @@ def main() -> None:
         group[str(obj.relative_to(OUT))] = t
         if t == "main":
             covered += [(a, a + n) for a, n in sections.values()]
+    obj, where = crt0_object()
+    ss, un = read_syms(obj)
+    take("crt0.s", obj, ss, un, where)
+    group["crt0.s"] = "main"
+    o = mwobj.Object(obj)
+    sizes = {o.section_name(i): o.sections[i][5] for i in range(1, o.shnum)}
+    covered += [(a, a + sizes[s]) for s, a in {**where, ".text": 0x100000}.items()]
     for n in undef:
         raw.setdefault(mwobj.linker_name(n), n)
     roots, tail = set(), []
@@ -904,12 +957,9 @@ def main() -> None:
 
     main_items = {k: v for k, v in items.items() if group[k] == "main"}
     order = link_order(main_items, anon)
-    crt0 = next(k for k in order if items[k].get(".text") == 0x100000)
-    order.remove(crt0)
-    order.insert(0, crt0)
     (OUT / "order_main.txt").write_text("\n".join(order) + "\n")
     cmd = ["wibo", str(ROOT / MWLD), "-nostdlib", "-m", "_start", "-map", "-keep", "on", "-dead",
-           "-o", "SLES_525.41.elf", "link.lcf", *[str(objects[k]) for k in order], *map(str, extra),
+           "-o", "SLES_525.41.elf", "link.lcf", *[str(objects[k]) for k in order], *map(str, extra), str(REGINFO),
            "-og", f"overlays,0x{SLOT:X}"]
     for o in OVERLAYS:
         files = sorted(link_order({k: v for k, v in items.items() if group[k] == o}, anon), key=lambda k: k in tail)
@@ -918,6 +968,12 @@ def main() -> None:
     (OUT / "link.log").write_text(r.stdout + r.stderr)
     if r.returncode:
         sys.exit(f"mwldps2 failed: {OUT / 'link.log'}\n{(r.stdout + r.stderr)[:3000]}")
+    # the shipped executable: the same link without the link's local symbols (-keep off), which leaves the ELF the
+    # original is, byte for byte: no symbols or relocations, unnamed segment sections, .comment and .reginfo
+    # (SLES_525.41.elf, with them, is the one the report reads)
+    keep = cmd.index("-keep")
+    run([*cmd[:keep + 1], "off", *cmd[keep + 2:cmd.index("-o") + 1], "SLES_525.41", *cmd[cmd.index("-o") + 2:]],
+        cwd=OUT)
     text = report(OUT, addrs["main"])
     (OUT / "report.txt").write_text(text)
     print(text, end="")

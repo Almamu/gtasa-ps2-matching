@@ -162,8 +162,10 @@ extern DmaChannelRegisters *const gDmaChannelRegisters[];
                  : "t1")
 
 // the DMA chain that loads the clump's frame data and nodes into the scratchpad (invented name): the most tags it
-// takes are the frame data's, MAX_BLENDED_ANIMATIONS - 1 node arrays' and the end tag, in 0x100 bytes (0x0066D040)
-static sceDmaTag aAnimDmaChain[16];
+// takes are the frame data's, MAX_BLENDED_ANIMATIONS - 1 node arrays' and the end tag, in 0x100 bytes (0x0066D040).
+// On a cache line, as the original's is (64 bytes after crt0's _args, 0x0066CEC0-0x0066D003): it's written through the
+// uncached accelerated segment and read by DMA
+static sceDmaTag aAnimDmaChain[16] __attribute__((aligned(64)));
 
 // The PS2's own: the frame data and the blended nodes are worked on in the scratchpad, brought there by DMA (toSPR) and
 // the nodes taken back (fromSPR), each transfer waited for with the inline assembly above.

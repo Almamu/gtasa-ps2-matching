@@ -1318,9 +1318,21 @@ machinery (the per-symbol linker script, `constants`/`shared`/`copies`/`borrows`
 files, VU sources with ee-dvp-as's own sections), takes the library objects from their archives, links them all with
 mwldps2 in the original's file order with dead stripping on, and writes `build/plain-link/report.txt`: per section
 and per overlay, where the link puts it against the original, how many symbols are at their original address and
-have the original's bytes, and the literal pool (mwld's `LITERAL`) against the original's. What nothing builds yet
-(crt0, a few Metrowerks runtime and library pieces) goes in as the original's bytes. It doesn't change anything
-build.py produces.
+have the original's bytes, and the literal pool (mwld's `LITERAL`) against the original's. crt0 is the SDK's crt0.s
+(preprocessed without `__GNUC__`, assembled by Metrowerks' assembler, its `.reginfo` from ee-gcc's). What nothing
+builds yet (a few libc and soft-float data pieces) goes in as the original's bytes. A second link without the
+link's local symbols (`-keep off`) writes `build/plain-link/SLES_525.41` and the `.PM` files, which the report
+compares with `iso/`: all nine are byte-identical. It doesn't change anything build.py produces.
+
+What the plain link has shown about mwld:
+
+- Its dead-strip walk is depth-first, in each section's relocation order, from the FORCE_ACTIVE symbols (last
+  first) and then the entry; the first time it reaches an object it takes the object's `.ctor`/`.init` first.
+  Metrowerks writes a vtable's relocations in reverse declaration order, so a class's declaration order of its
+  virtuals decides where their callees' literals land (Vehicle.h, Ped.h).
+- `LITERAL` is built during that walk: each `R_MIPS_LITERAL` looks its value up in a 256-entry direct-mapped table
+  (the value's byte sum), sharing the entry it finds if the value is the same and appending otherwise; the pool's
+  first entry is never shared.
 
 It also writes `config/linked.yaml`: per target, the units the plain link reproduces. A unit counts when every
 function it places (its `matched` code and the code its constants place) is in the link at its original address (an
