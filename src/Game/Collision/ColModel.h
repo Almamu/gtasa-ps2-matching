@@ -8,6 +8,10 @@
 #include "CompressedFloat.h"
 #include "../Core/dma.h"
 #include "../Maths/Vector.h"
+// LinkList.h, not a declaration of CLink, as Android has it here and in AnimBlendHierarchy.h and Entity.h: a template
+// declared ahead of CLinkList writes its copies earlier (the original's FileLoader_overlay.cpp has CLinkList<CEntity *>::
+// Init, then CPool<CVehicleStructure>'s constructor, then CLink<CEntity *>::Insert, FILELOAD 896010-8962f0)
+#include "../Templates/LinkList.h"
 
 class CColTriangle;
 class CColTrianglePlane;
@@ -22,9 +26,6 @@ class CColTrianglePlane;
 // unknown: Android has the literals
 #define COL_FILE_NAME_LENGTH 22  // real name unknown
 #define COL_FILE_HEADER_SIZE 24  // real name unknown: the name and the model index
-template <class T>
-class CLink;
-
 // 0x28 bytes: the box, then the sphere
 class CBoundingBox
 {

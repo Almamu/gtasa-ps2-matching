@@ -3,9 +3,7 @@
 
 #include "AnimBlendSequence.h"
 #include "../Core/dma.h"
-
-template <class T>
-class CLink;
+#include "../Templates/LinkList.h"
 
 class CAnimBlendHierarchy
 {

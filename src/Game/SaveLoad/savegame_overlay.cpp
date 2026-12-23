@@ -7,7 +7,6 @@
 #include "../Control/garages.h"
 #include "../Control/pathfind.h"
 #include "../Vehicles/Automobile.h"
-#include "../Control/stuntjump.h"
 #include "../Core/Pools.h"
 #include "../Core/Stats.h"
 #include "../Core/zones.h"
@@ -15,6 +14,10 @@
 #include "../Renderer/mblur.h"
 #include "../Buildings/IplStore.h"
 #include "../Control/entryexits.h"
+// after entryexits.h, as Android has them: the copies that wait a round at the unit's end come in the order their
+// types were first named, and the original has CPool<CEntryExit>::IsValidPtr ahead of CPool<CStuntJump>::New
+// (MC 898c70, 898ce0)
+#include "../Control/stuntjump.h"
 #include "../Control/pickups.h"
 #include "../Control/restart.h"
 #include "../Vehicles/cargen.h"

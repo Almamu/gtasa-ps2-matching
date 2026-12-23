@@ -46,11 +46,11 @@ matched:
 - SetupCommonData__17CVehicleModelInfoFv
 - __ct__88CPool_LT_Q217CVehicleModelInfo17CVehicleStructure_CM_Q217CVehicleModelInfo17CVehicleStructure_GT_FiPCc
 constants:
-  '@STRING@Init2__10CStreamingFv': 0x00897840
-  '@STRING@Init2__10CStreamingFv@0': 0x00897860
   AddBuildingInstancesToWorld__FUi: 0x00892840
   BlendDirtPalette__FPUiPCUiUiii: 0x00895720
   BrightenDirtPalette__FPUiPCUif: 0x00895A30
+  Init__10CStreamingFv+0x528: 0x00897840
+  Init__10CStreamingFv+0x544: 0x00897860
   InitialiseDirtTexture__14CCarFXRendererFv+0x58: 0x00897A90
   Initialise__11CObjectDataFPcb+0x6c8: 0x00896E60
   Load2dEffect__11CFileLoaderFPCc+0x4: 0x008969A8

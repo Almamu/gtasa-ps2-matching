@@ -11,6 +11,12 @@
 // original's order: Pools.obj has every pool's GetIsFree, SetIsFree and SetReference, then every Flush (54fa10-54ff10),
 // and entryexits.obj GetSize, GetIsFree, SetCanDealWithNoMemory, GetJustIndex, GetSlot, then GetReference, SetIsFree,
 // SetReference, Flush (43edc0-43eeb0) (PC #3750)
+// Metrowerks writes a unit's template copies at its end in rounds. The first goes through the class templates last
+// declared first (a forward declaration counts), each one's instances last named first, each instance's members in
+// declaration order, and writes every member used so far whose inlines are compiled; a copy that calls an inline not
+// yet compiled (GetIsFree, SetIsFree, SetReference: CPool's constructor, New, IsValidPtr) waits, and the next round
+// writes the waiting ones in the opposite order, then the members the first round's copies used. An inline member's
+// copy comes right after its first caller that doesn't inline it, ahead of the end
 // A slot's flag byte: the top bit says it's free, the low seven count its reuses, and a handle (GetIndex) is the slot's
 // index above that byte. Real names unknown: Android's Pool.h has the literals
 #define POOL_FLAG_IS_FREE 0x80  // real name unknown
@@ -296,8 +302,10 @@ bool CPool<T, S>::IsValidPtr(T *pPtr)
     int32 index = (int32)((StorageType *)pPtr - m_aStorage);
     if (index < 0 || index >= m_nSize)
         return false;
-    // the flag's mask on the PS2: CPool<CBuilding>'s (0x201930) and CPool<CObject>'s (0x1B60D0) are andi 0x80
-    if (m_aFlags[index] & POOL_FLAG_IS_FREE)
+    // the flag's mask on the PS2: CPool<CBuilding>'s (0x201930) and CPool<CObject>'s (0x1B60D0) are andi 0x80. Through
+    // GetIsFree, as Android has it: a copy that calls an inline not yet compiled waits a round at the unit's end, which
+    // puts savegame_overlay.cpp's CPool<CEntryExit> copy after the round's GetJustIndex_NoFreeAssert copies (MC 898c70)
+    if (GetIsFree(index))
         return false;
     return true;
 }

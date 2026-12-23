@@ -2365,7 +2365,12 @@ void MatchAllModelStrings()
     CModelInfo::GetModelInfoUInt16("imy_bbox", &miImyBbox);
 }
 
-inline void CStreaming::Init2()
+// not declared inline, but inlined into Init (its strings are in .data, 897840 and 897860, as an ordinary function's
+// are; an inline function's would be read-only). Its out-of-line copy goes unreferenced
+#pragma push
+#pragma auto_inline on
+#pragma inline_max_auto_size(100)
+void CStreaming::Init2()
 {
     int32 i;
 
@@ -2483,6 +2488,7 @@ void CStreaming::Init()
 {
     Init2();
 }
+#pragma pop
 
 void CStreaming::LoadCdDirectory()
 {

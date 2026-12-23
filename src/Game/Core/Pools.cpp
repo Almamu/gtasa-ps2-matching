@@ -82,6 +82,11 @@ void CPools::Initialise()
 void CPools::ShutDown()
 {
     int32 spaces = ms_pPtrNodeSingleLinkPool->GetNoOfUsedSpaces();
+    // inferred: the PS2 drops ShutDown, but its object still has the object pool's GetNoOfUsedSpaces (0x2665C0, which
+    // CEscalator::Update's GetNoOfFreeSpaces calls) between GetIsFree's copy and the constructors: a body that uses it,
+    // ahead of the end of the unit, where its GetIsFree is already compiled (libGTASA's ShutDown has lines 128-196
+    // between its count and its deletes, none of them compiled there)
+    spaces = ms_pObjectPool->GetNoOfUsedSpaces();
 
     printf("Shutdown pool started\n");
 
@@ -219,6 +224,3 @@ Int32 CPools::CheckBuildingAtomics()
 // The task and event pools' GetNoOfUsedSpaces (266fd0, 267170) are compiled for size: Metrowerks emits template
 // instances at the file's end, with the pragmas in force there
 #pragma optimize_for_size on
-
-// CEscalator::Update's free-space query calls this object-pool instantiation (0x2665C0).
-template class CPool<CObject, CCutsceneObject>;

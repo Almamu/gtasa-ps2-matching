@@ -19,6 +19,7 @@
 #include "../Collision/ColModel.h"
 #include "../ModelInfo/ModelInfo.h"
 #include "../ModelInfo/BaseModelInfo.h"
+#include "../Templates/LinkList.h"
 
 // Android's: constants the original could tune
 typedef const float TweakFloat;
@@ -28,8 +29,6 @@ class CColModel;
 class CPhysical;
 class CRect;
 class CReference;
-template <class T>
-class CLink;
 
 // statuses (m_info.nStatus), up to the last one used
 enum
