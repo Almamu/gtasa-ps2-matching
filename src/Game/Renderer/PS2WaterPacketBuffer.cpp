@@ -14,7 +14,8 @@ enum
 };
 
 // The water packet slots start at 0x10 and are 0x60 bytes each (0x003C5950).
-// The type, buffer, and function names are inferred from the PS2 callers.
+// The type, buffer, and function names are inferred from the PS2 callers. 16-aligned as its quadword slots are (the
+// header pads them to 0x10): the buffer is 0x920 bytes in the game, gWaterCameraPos after it at 0x0083D3B0.
 struct PS2WaterPacketBuffer
 {
     Int32 count;
@@ -28,7 +29,7 @@ struct PS2WaterPacketBuffer
     void *Reserve(Int32 requested);
     void Commit(Int32 expectedMode, Int32 written);
     void Flush();
-};
+} __attribute__((aligned(16)));
 
 struct PS2FlatWaterTrianglePacket
 {

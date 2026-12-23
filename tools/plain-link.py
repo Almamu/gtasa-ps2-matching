@@ -268,7 +268,7 @@ def write_blob(blob: list, defined: set[str], raw: dict[str, str]) -> tuple[Path
     def fill(a, b):
         return f".space {b - a}" if nobits else f'.incbin "{image}", {a + FILEOFF}, {b - a}'
     lines = [SECTION_DIRECTIVE[reg], f".balign {16 if lo % 16 == 0 else 8 if lo % 8 == 0 else 4}"]
-    pos, first = lo, None
+    pos, first, written = lo, None, []
     for a, n in sorted(set(syms)):
         n = raw.get(n, n)
         if n in defined:
@@ -278,9 +278,13 @@ def write_blob(blob: list, defined: set[str], raw: dict[str, str]) -> tuple[Path
             pos = a
         lines += [f'.globl "{n}"', f'.type "{n}", {"@function" if reg == ".text" else "@object"}', f'"{n}":']
         defined.add(n)
+        written.append((a, n))
         first = first or n
     if hi > pos:
         lines.append(fill(pos, hi))
+    if nobits:  # sized, so the report measures the section to its end
+        ends = sorted({a for a, _ in written} | {hi})
+        lines += [f'.size "{n}", {ends[ends.index(a) + 1] - a}' for a, n in written]
     if first is None:
         first = f"blob_{lo:08X}"
         lines.insert(2, f".globl {first}\n{first}:")
@@ -841,12 +845,19 @@ def main() -> None:
             covered += [(a, a + n) for a, n in sections.values()]
     for n in undef:
         raw.setdefault(mwobj.linker_name(n), n)
-    roots = set()
+    roots, tail = set(), []
     blobs = blob_runs(addrs["main"], covered, {mwobj.linker_name(n) for n in defined})
     for blob in blobs:
         obj, first = write_blob(blob, defined, raw)
         key = str(obj.relative_to(OUT))
-        items[key], objects[key], group[key] = {blob[0]: blob[1]}, obj, "main"
+        # small data after every overlay's (0x0066CD18's .sbss, past CUTSCENE's) came in with the last overlay: the
+        # link puts the overlays' small data after main's
+        last = max((a for k, v in items.items() if group.get(k) in OVERLAYS for s, a in v.items() if s == blob[0]),
+                   default=None) if blob[0] in (".sdata", ".sbss") else None
+        g = OVERLAYS[-1] if last is not None and last < blob[1] else "main"
+        if g != "main":
+            tail.append(key)
+        items[key], objects[key], group[key] = {blob[0]: blob[1]}, obj, g
         roots.add(first)
 
     # what's still undefined: at its original address; small data the code reaches by $gp has to be in this
@@ -896,7 +907,8 @@ def main() -> None:
            "-o", "SLES_525.41.elf", "link.lcf", *[str(objects[k]) for k in order], *map(str, extra),
            "-og", f"overlays,0x{SLOT:X}"]
     for o in OVERLAYS:
-        cmd += ["-ol", f"{o}.pm", *[str(objects[k]) for k in link_order({k: v for k, v in items.items() if group[k] == o}, anon)]]
+        files = sorted(link_order({k: v for k, v in items.items() if group[k] == o}, anon), key=lambda k: k in tail)
+        cmd += ["-ol", f"{o}.pm", *[str(objects[k]) for k in files]]
     r = subprocess.run(cmd, capture_output=True, text=True, errors="replace", cwd=OUT)
     (OUT / "link.log").write_text(r.stdout + r.stderr)
     if r.returncode:

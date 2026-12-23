@@ -40,8 +40,9 @@ struct SkyTextureCache
 };
 typedef struct SkyTextureCache SkyTextureCache;
 
-// The texture cache (name invented): off until the device starts it
-SkyTextureCache gTextureCache = {TRUE, 0, 0, 0, 0, NULL, -1, -1, NULL, NULL, FALSE, (RwUInt32)-1, (RwUInt32)-1, -1, NULL};
+// The texture cache (name invented): off until the device starts it. 64-aligned (0x00601180, 0x20 zeros after
+// skyinst.c's data that nothing refers to), as sky2's other 64-aligned data (skyDefaultVifPrograms, skyStoreImage)
+SkyTextureCache gTextureCache __attribute__((aligned(64))) = {TRUE, 0, 0, 0, 0, NULL, -1, -1, NULL, NULL, FALSE, (RwUInt32)-1, (RwUInt32)-1, -1, NULL};
 
 extern RwInt32 skyRasterExt;
 extern RwRaster *skyTextureRaster;
