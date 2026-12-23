@@ -102,16 +102,6 @@ float AE_FAT_MINUS_MUSCLE = 200.0f;
 const char *aAudioPedTypeNames[PED_TYPE_END] = {"PED_TYPE_GEN",  "PED_TYPE_EMG", "PED_TYPE_PLAYER",
                                                 "PED_TYPE_GANG", "PED_TYPE_GFD", "PED_TYPE_SPC"};
 
-// the volumes GetSpeechContextVolumeOffset reads where Android has constants: the CJ strains' quiet ends, then the
-// stomach rumble, drowning and breathing
-// five floats on the PS2, each in small data (0x668960-0x668970), as libGTASA's DWARF has PAIN_CJ_STRAIN_VOLUME_OFFSET_FIT
-// and the others (the last three's names unknown)
-float PAIN_CJ_STRAIN_VOLUME_OFFSET_FIT = -18.0f;
-float PAIN_CJ_STRAIN_EXHALE_VOLUME_OFFSET_FIT = -21.0f;
-float STOMACH_RUMBLE_VOLUME_OFFSET = -6.0f;  // real name unknown
-float PAIN_CJ_DROWNING_VOLUME_OFFSET = 3.0f;  // real name unknown
-float BREATHING_VOLUME_OFFSET = -12.0f;  // real name unknown
-
 CAEPedSpeechAudioEntity::CAEPedSpeechAudioEntity()
 {
     b_Initialised = false;
@@ -2078,6 +2068,17 @@ void CAEPedSpeechAudioEntity::SetNextPlayTime(Int16 GlobalSpeechContext)
     }
 }
 
+// the volumes GetSpeechContextVolumeOffset reads where Android has constants: the CJ strains' quiet ends, then the
+// stomach rumble, drowning and breathing
+// five floats on the PS2, each in small data (0x668960-0x668970), as libGTASA's DWARF has PAIN_CJ_STRAIN_VOLUME_OFFSET_FIT
+// and the others (the last three's names unknown), defined here, after IsCJDressedInForGangSpeech's strings in the
+// original's .sdata
+float PAIN_CJ_STRAIN_VOLUME_OFFSET_FIT = -18.0f;
+float PAIN_CJ_STRAIN_EXHALE_VOLUME_OFFSET_FIT = -21.0f;
+float STOMACH_RUMBLE_VOLUME_OFFSET = -6.0f;  // real name unknown
+float PAIN_CJ_DROWNING_VOLUME_OFFSET = 3.0f;  // real name unknown
+float BREATHING_VOLUME_OFFSET = -12.0f;  // real name unknown
+
 float CAEPedSpeechAudioEntity::GetSpeechContextVolumeOffset(Int16 GlobalSpeechContext)
 {
     float fRatio;
@@ -2306,8 +2307,8 @@ void CAEPedlessSpeechAudioEntity::Terminate()
 // as the original does (an extern global, even const, is loaded after it).
 void CAEPedlessSpeechAudioEntity::PlayLoadedSound()
 {
-    static float fVolume = 12.0f;
     static float fRollOffFactor = 3.5f;
+    static float fVolume = 12.0f;
     CVector vFront(0.0f, 1.0f, 0.0f);
     CVector Position(0.0f, 1.0f, 0.0f);  // initialised on the PS2 (0x5643CC)
 

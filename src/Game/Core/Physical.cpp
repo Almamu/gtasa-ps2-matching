@@ -45,26 +45,6 @@
 #include "General.h"
 #include "ModelIds.h"
 
-float HIGHSPEED_ELASTICITY_MULT_COPCAR = 2.0f;
-
-float PHYSICAL_SHIFT_SPEED_DAMP = 0.707f;
-
-float SOFTCOL_DEPTH_MIN = 0.5f;
-float SOFTCOL_DEPTH_MULT = 2.0f;
-float SOFTCOL_SPEED_MULT = 0.95f;
-float SOFTCOL_SPEED_MULT2 = 1.05f;
-float SOFTCOL_CARLINE_SPEED_MULT = 0.4f;
-
-float DAMPING_LIMIT_IN_FRAME = 0.25f;
-float DAMPING_LIMIT_OF_SPRING_FORCE = 0.999f;
-
-float PHYSICAL_CAR_FRICTION_MULT = 150.0f;
-float PHYSICAL_CARCAR_FRICTION_MULT = 1.0f;
-float PHYSICAL_CAR_FRICTION_SPEED_LIMSQR = 0.02f;
-float PHYSICAL_CAR_FRICTION_TURN_LIMSQR = 0.01f;
-
-float TEST_ADD_AMBIENT_LIGHT_FRAC = 0.5f;
-
 // Android's, nothing here reads them
 float TEST_AI_LIGHTING_DAY_MULT = 1.0f;
 float TEST_AI_LIGHTING_DAY_ADD = 0.1f;
@@ -730,9 +710,9 @@ void CPhysical::ApplyFriction()
 {
     // locals in Android's: here they're in .data, statics of this function, as the original has them among the
     // function statics after ApplySpeed's
-    static float TEST_BIKE_FRICTION_SPEED_MULT = 0.5f;
-    static float TEST_BIKE_FRICTION_TURN_LIMIT = 0.01f;
     static float TEST_BIKE_FRICTION_SPEED_LIMIT = 0.05f;
+    static float TEST_BIKE_FRICTION_TURN_LIMIT = 0.01f;
+    static float TEST_BIKE_FRICTION_SPEED_MULT = 0.5f;
 
     if (m_nPhysicalFlags.bPoolBallPhysics)
     {
@@ -758,6 +738,10 @@ void CPhysical::ApplyFriction()
         m_vecMoveSpeed *= CMaths::Pow(TEST_BIKE_FRICTION_SPEED_MULT, CTimer::GetTimeStep());
     }
 }
+
+// after ApplyFriction's statics, where the original's .sdata has them
+float HIGHSPEED_ELASTICITY_MULT_COPCAR = 2.0f;
+float PHYSICAL_SHIFT_SPEED_DAMP = 0.707f;
 
 void CPhysical::ApplyAirResistance()
 {
@@ -2222,6 +2206,15 @@ bool CPhysical::ApplyCollisionAlt(CEntity *pEntity, CColPoint &colPoint, float &
     }
 }
 
+// after ApplyCollision's statics, where the original's .sdata has them
+float SOFTCOL_DEPTH_MIN = 0.5f;
+float SOFTCOL_DEPTH_MULT = 2.0f;
+float SOFTCOL_SPEED_MULT = 0.95f;
+float SOFTCOL_SPEED_MULT2 = 1.05f;
+float SOFTCOL_CARLINE_SPEED_MULT = 0.4f;
+float DAMPING_LIMIT_IN_FRAME = 0.25f;
+float DAMPING_LIMIT_OF_SPRING_FORCE = 0.999f;
+
 // Android returns false in the non-wheel arm's `else`; here it only zeroes the impulse and the test below returns
 // false, which puts that arm after the `return true` as the original has it
 bool CPhysical::ApplySoftCollision(CEntity *pEntity, CColPoint &colPoint, float &fImpulseMagnitude)
@@ -3196,6 +3189,12 @@ bool CPhysical::ApplyFriction(CPhysical *pPhysical, float fAdhesiveLimit, CColPo
     return false;
 }
 
+// after ApplyFriction's statics, where the original's .sdata has them
+float PHYSICAL_CAR_FRICTION_MULT = 150.0f;
+float PHYSICAL_CARCAR_FRICTION_MULT = 1.0f;
+float PHYSICAL_CAR_FRICTION_SPEED_LIMSQR = 0.02f;
+float PHYSICAL_CAR_FRICTION_TURN_LIMSQR = 0.01f;
+
 // Android's, with ProcessShiftSectorList's pList (no default, a dead `pList++`) and PC's differences: piece A tested
 // twice in the last soft-collision test, nNoOfSoftCollisions zeroed before the `nNoOfCollisions > 0` test, the boat
 // test's SetDamagedPieceRecord written in both arms, `nDone > 0` and `this == FindPlayerPed(-1)`. The two bounding
@@ -3797,8 +3796,6 @@ bool CPhysical::ProcessCollisionSectorList(Int32 x, Int32 y)
 
 bool CPhysical::ProcessShiftSectorList(Int32 x, Int32 y)
 {
-    // first of this function's statics in .data (8cd7d0)
-    static float PHYSICAL_SHIFT_SPEED_DAMP = 1.5f;
     CColPoint aColPoints[MAX_COLLISION_POINTS];
     int32 count = 4;
     CVector vecShiftIncrement(0.0f, 0.0f, 0.0f);  // zeroed on the PS2 (25c000)
@@ -3947,7 +3944,9 @@ bool CPhysical::ProcessShiftSectorList(Int32 x, Int32 y)
         SetPosition(vec);
 
         // PC tests a tweak of its own (PHYSICAL_SHIFT_SPEED_DAMP, 1.5f, no name in Android) and multiplies by a literal, where
-        // Android multiplies by TEST_ADD_SPEED_IN_DIRN_SHIFT (0.008f)
+        // Android multiplies by TEST_ADD_SPEED_IN_DIRN_SHIFT (0.008f). The first of the function's statics in PC's .data
+        // (8cd7d0), and after SHIFT_DEPTH_MULT's in the PS2 original's .sdata
+        static float PHYSICAL_SHIFT_SPEED_DAMP = 1.5f;
         if (GetIsTypeVehicle() && PHYSICAL_SHIFT_SPEED_DAMP > 0.0f)
         {
             if (vecAveNormal.z < 0.0f)
@@ -4611,6 +4610,9 @@ void CPhysical::PositionAttachedEntity()
 
 // inlined into GetLightingTotal on the PS2 (25f770)
 #pragma auto_inline on
+// after PositionAttachedEntity's statics, where the original's .sdata has it
+float TEST_ADD_AMBIENT_LIGHT_FRAC = 0.5f;
+
 float CPhysical::GetLightingFromCol(bool bLightForRender) const
 {
     float fLight = m_lightingFromCollision;

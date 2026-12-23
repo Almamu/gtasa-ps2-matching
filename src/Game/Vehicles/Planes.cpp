@@ -66,7 +66,6 @@ Int32 CPlane::GenPlane_ModelIndex;
 UInt32 CPlane::GenPlane_LastTimeGenerated;
 
 // this file's constants, in .rdata in the order they're read: literals in Android, and cl doesn't fold these
-static const float PLANE_RETRACT_GEAR_RATE = 0.02f;  // m_fLGearAngle's change per time step
 // PC's mouse flying: Android has none of it, so no names
 // real name unknown: named from its use in the mouse flying of CPlane::ProcessControlInputs (was unk_871908)
 static const float PLANE_MOUSE_CONTROL_MULT = 0.0015f;
@@ -294,6 +293,9 @@ void CPlane::ProcessControl()
 
 
 
+// m_fLGearAngle's change per time step: Android's TweakFloat at this place, data on the PS2, where the original's .sdata
+// has it ahead of HARRIER_NOZZLE_ROTATERATE (667858)
+static float PLANE_RETRACT_GEAR_RATE = 0.02f;
 float HARRIER_NOZZLE_ROTATERATE = 25.0f;
 // Android's, after HARRIER_NOZZLE_ROTATERATE (its Planes.cpp:62); nothing here reads it. cl folds its constructor into a
 // value, and a file's folded objects come after its plain .data (8d33f0)
@@ -705,10 +707,6 @@ void CPlane::ProcessFlyingCarStuff()
         }
     }
 }
-
-float PLANE_DAMAGE_THRESHHOLD = 500.0f;
-float PLANE_DAMAGE_SCALE_MASS = 10000.0f;
-float PLANE_DAMAGE_DESTROY_THRESHHOLD = 5000.0f;
 
 #pragma pop
 
@@ -1359,6 +1357,11 @@ void CPlane::SetupDamageAfterLoad()
 {
     m_nVehicleFlags.bIsDamaged = false;
 }
+
+// after PreRender's statics, where the original's .sdata has them
+float PLANE_DAMAGE_THRESHHOLD = 500.0f;
+float PLANE_DAMAGE_SCALE_MASS = 10000.0f;
+float PLANE_DAMAGE_DESTROY_THRESHHOLD = 5000.0f;
 
 void CPlane::VehicleDamage(float fImpulse, uint16 nPieceType, CEntity *pDamageEntity, CVector *pVecDamagePos,
                            CVector *pVecDamageNormal, eWeaponType weaponType)

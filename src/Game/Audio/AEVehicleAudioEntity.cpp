@@ -529,213 +529,6 @@ static float AE_BIKE_ENGINE_FREQ_LEAN_FORWARD_INCREASE = 0.1f;
 static float AE_MIN_WAVE_STRENGTH = 450.0f;
 static float AE_MAX_WAVE_STRENGTH = 800.0f;
 static UInt32 AE_SPLASH_REPEAT_TIME = 1500;
-// GetVehicleDriveWheelSkidValue's factors, here as the original's .data has them, and a value nothing reads
-static bool bDriveSkidOn = true;
-static bool bNonDriveSkidOn = true;
-static float fSkiddingFactor = 1.0f;
-static float fSpinningFactor = 1.0f;
-static float fLockedFactor = 1.2f;
-// real name unknown: nothing reads it; named after its neighbours in the DWARF's declaration order (was unk_8cbd90)
-static float fUnusedSkidFactor = 1.0f;
-static Int16 AE_VEHICLE_RAIN_MAX_COUNT = 3;
-static float AE_AIRCRAFT_FRONT_TO_REAR_LEAKAGE = 0.67f;
-// unused: nothing reads it, and Android has nothing there
-// real name unknown: nothing reads it; named after its neighbours in the DWARF's declaration order (was unk_8cbd9c)
-static float AE_AIRCRAFT_UNUSED = -10.0f;
-static float AE_DUMMY_APACHE_VOLUME = 6.0f;
-static Int32 AE_MIN_STALL_SHORT_PLAYING_TIME = 25;
-static Int32 AE_MAX_STALL_SHORT_PLAYING_TIME = 75;
-static Int32 AE_MIN_STALL_LONG_PLAYING_TIME = 175;
-static Int32 AE_MAX_STALL_LONG_PLAYING_TIME = 250;
-static Int32 AE_MIN_STALL_SHORT_SILENT_TIME = 75;
-static Int32 AE_MAX_STALL_SHORT_SILENT_TIME = 175;
-static Int32 AE_MIN_STALL_LONG_SILENT_TIME = 400;
-static Int32 AE_MAX_STALL_LONG_SILENT_TIME = 410;
-static Int16 AE_MAX_STALL_COUNT = 15;
-static float AE_STALL_SHORT_ON_PROB = 0.85f;
-static float AE_STALL_SHORT_OFF_PROB = 0.95f;
-static float AE_STALLED_FREQ_FACTOR_STALLED = 0.8f;
-static float AE_STALLED_VOLUME_STALLED = -12.0f;
-static float AE_STALLED_FREQ_FACTOR_FIRE = 0.8f;
-static float AE_STALLED_VOLUME_FIRE = -18.0f;
-static float AE_STALLED_FREQ_FACTOR_PIPESBURST = 0.85f;
-static float AE_STALLED_VOLUME_PIPESBURST = -12.0f;
-static float AE_STALLED_FREQ_FACTOR_OVERHEAT = 0.9f;
-static float AE_STALLED_VOLUME_OVERHEAT = -9.0f;
-static float AE_STALLED_FREQ_FACTOR_RADBURST = 0.95f;
-static float AE_STALLED_VOLUME_RADBURST = -6.0f;
-static float AE_DAMAGED_HELI_FREQ = 0.75f;
-static float AE_DAMAGED_HELI_FREQ_VARIANCE = 0.1f;
-// The original's .bss (b6b9e4-b6b9f4) has AE_RAIN_ON_CAR_OFFSET between AE_CAR_ROAD_NOISE_GRASS_VOL_OFFSET and
-// AE_LEARJET_THRUST_MAX_VOL, the DWARF's order (5689), with a zero dword on each side that nothing reads. The `= 0.0f`
-// puts them among the file's zero-initialised statics, which come out in definition order (K)
-// real name unknown: nothing reads it; named from its place ahead of AE_RAIN_ON_CAR_OFFSET (was unk_b6b9e8)
-static float AE_RAIN_ON_CAR_UNUSED_1 = 0.0f;
-static float AE_RAIN_ON_CAR_OFFSET = -0.0f;  // the PS2's is -0 (.sdata, 0x668B60)
-// real name unknown: nothing reads it; named from its place after AE_RAIN_ON_CAR_OFFSET (was unk_b6b9f0)
-static float AE_RAIN_ON_CAR_UNUSED_2 = 0.0f;
-static float AE_LEARJET_FRONT_MAX_VOL = 8.0f;
-static float AE_LEARJET_REAR_MAX_VOL = 8.0f;
-static float AE_LEARJET_THRUST_MAX_VOL = 0.0f;
-static float AM_LEARJET_FAR_START_FADE_OUT_RADIUS = 128.0f;
-static float AM_LEARJET_FAR_FADED_OUT_RADIUS = 48.0f;
-static float AE_LEARJET_DISTANT_MAX_VOL = AE_VOLUME_SILENT;
-static float AE_HARRIER_FRONT_MAX_VOL = 8.0f;
-static float AE_HARRIER_REAR_MAX_VOL = 8.0f;
-static float AE_HARRIER_THRUST_MAX_VOL = 0.0f;
-static float AM_HARRIER_FAR_START_FADE_OUT_RADIUS = 128.0f;
-static float AM_HARRIER_FAR_FADED_OUT_RADIUS = 48.0f;
-static float AE_HARRIER_DISTANT_MAX_VOL = AE_VOLUME_SILENT;
-static float AE_JUMBO_FRONT_MAX_VOL = 20.0f;
-static float AE_JUMBO_REAR_MAX_VOL = 20.0f;
-static float AE_JUMBO_THRUST_MAX_VOL = 6.0f;
-static float AM_JUMBO_FAR_START_FADE_OUT_RADIUS = 250.0f;
-static float AM_JUMBO_FAR_FADED_OUT_RADIUS = 100.0f;
-static float AE_JUMBO_DISTANT_MAX_VOL = -8.0f;
-static float AE_ANDROM_FRONT_MAX_VOL = 8.0f;
-static float AE_ANDROM_REAR_MAX_VOL = 8.0f;
-static float AE_ANDROM_THRUST_MAX_VOL = 0.0f;
-static float AM_ANDROM_FAR_START_FADE_OUT_RADIUS = 128.0f;
-static float AM_ANDROM_FAR_FADED_OUT_RADIUS = 48.0f;
-static float AE_ANDROM_DISTANT_MAX_VOL = -12.0f;
-static float AE_RELATIVE_BIKE_TYRE_VOL = -8.0f;
-static float AE_RELATIVE_BIKE_SPROCKET_VOL = -15.0f;
-static float AE_HORN_DOPPLER = 0.17f;
-static float AE_SIREN_DOPPLER = 0.25f;
-static float AE_BIKE_BELL_VOLUME_DEC = 1.5f;
-static float AE_MAX_BOAT_FREQ_OUT_OF_WATER = 1.3f;
-static float AE_BOAT_FREQ_RANGE_OUT_OF_WATER = AE_MAX_BOAT_FREQ_OUT_OF_WATER - 0.6f;
-static float AE_BOAT_ANGLE_FREQ_FACTOR = 0.1f;
-static float AE_WATER_SKIM_VOLUME = 3.0f;
-static float AE_WATER_SKIM_VOLUME_SEAPLANE = 12.0f;
-static float AE_BOAT_ROLL_OFF = 3.5f;
-static float AE_BOAT_DISTANT_ROLL_OFF = 5.0f;
-static float AE_WATER_SKIM_ROLL_OFF = 2.5f;
-static float AE_UNDER_WATER_FREQ_SCALING = 0.185f;
-static float AE_UNDER_WATER_VOLUME_INCREASE = 6.0f;
-static float AE_TRAIN_DISTANT_ROLL_OFF = 4.5f;
-static float AE_TRAIN_BRAKE_ROLL_OFF = 3.5f;
-static float AE_TRAIN_ENGINE_ROLL_OFF = 4.5f;
-static float AE_TRAIN_TRACK_ROLL_OFF = 4.5f;
-static float AE_TRAIN_MAX_FREQ = 1.2f;
-static float AE_TRAIN_MIN_FREQ = 0.8f;
-static float AE_TRAIN_FREQ_RANGE = AE_TRAIN_MAX_FREQ - AE_TRAIN_MIN_FREQ;
-static float AE_TRAIN_ENGINE_MIN_VOLUME = 0.0f;
-// the DWARF's order (9190, 9651): the original's .bss has it after AE_TRAIN_ENGINE_MIN_VOLUME (b6ba04)
-static float AE_RC_AIRCRAFT_MAX_VOL = 0.0f;
-static float AE_TRAIN_ENGINE_MAX_VOLUME = 9.0f;
-static float AE_TRAIN_ENGINE_VOLUME_RANGE = AE_TRAIN_ENGINE_MAX_VOLUME - AE_TRAIN_ENGINE_MIN_VOLUME;
-static float AE_TRAIN_ENGINE_PLAYER_VOLUME_BOOST = 3.0f;
-static float AE_TRAIN_TRACK_VOLUME = 6.0f;
-static float AE_TRAM_ENGINE_ROLL_OFF = 4.0f;
-static float AE_TRAM_TRACK_ROLL_OFF = 5.0f;
-static float AE_TRAM_MAX_FREQ = 1.1f;
-static float AE_TRAM_MIN_FREQ = 0.9f;
-static float AE_TRAM_FREQ_RANGE = AE_TRAM_MAX_FREQ - AE_TRAM_MIN_FREQ;
-static float AE_TRAM_TRACK_MAX_FREQ = 1.2f;
-static float AE_TRAM_TRACK_MIN_FREQ = 0.8f;
-static float AE_TRAM_TRACK_FREQ_RANGE = AE_TRAM_TRACK_MAX_FREQ - AE_TRAM_TRACK_MIN_FREQ;
-static float AE_TRAM_ENGINE_VOLUME = 11.0f;
-// unused: nothing reads it, and Android has nothing there
-// real name unknown: a gap in libGTASA's DWARF declaration order at this place, named by the pattern of its neighbours (was unk_8cbf34)
-static float AE_TRAM_ENGINE_PLAYER_VOLUME_BOOST = 3.0f;
-static float AE_TRAM_TRACK_VOLUME = 10.0f;
-static float AE_TRAIN_BRAKE_MAX_VOLUME = 9.0f;
-// unused: nothing reads it, and Android has nothing there
-// real name unknown: nothing reads it; named after its neighbours in the DWARF's declaration order (was unk_8cbf40)
-static float AE_TRAIN_BRAKE_UNUSED = 0.6f;
-static float AE_TRAIN_BRAKE_MIN_FREQUENCY = 0.68f;
-static float AE_TRAIN_BRAKE_MAX_FREQUENCY = 1.0f;
-static float AE_TRAIN_BRAKE_FREQUENCY_RANGE = AE_TRAIN_BRAKE_MAX_FREQUENCY - AE_TRAIN_BRAKE_MIN_FREQUENCY;
-static float AE_TRAIN_PITCH_ON_HILL = -0.6f;
-static float AE_TRAM_PITCH_ON_HILL = -0.35f;
-static float AE_RC_HELI_MAX_VOL = -6.0f;
-static float AE_MAX_RC_ANGLE = 0.07f;
-// unused: nothing reads it, and Android has nothing there
-// real name unknown: nothing reads it; named after its neighbours in the DWARF's declaration order (was unk_8cbf70)
-static float AE_RC_UNUSED = -0.02f;
-static float AE_RC_CAR_MIN_VOL = -8.0f;
-static float AE_RC_CAR_MAX_VOL = -5.0f;
-// unused: nothing reads these, and Android has nothing there
-// real name unknown: nothing reads it; named after its neighbours in the DWARF's declaration order (was unk_8cbf7c)
-static float AE_RC_CAR_UNUSED_1 = 0.9f;
-// real name unknown: nothing reads it; named after its neighbours in the DWARF's declaration order (was unk_8cbf80)
-static float AE_RC_CAR_UNUSED_2 = 0.25f;
-// real name unknown: a gap in libGTASA's DWARF declaration order at this place, named by the pattern of its neighbours (was unk_b6ba8c)
-static float AE_RC_CAR_VOL_RANGE = AE_RC_CAR_MAX_VOL - AE_RC_CAR_MIN_VOL;
-static float AE_COMBINE_LOOP_VOL = -12.0f;
-static float AE_COMBINE_MAX_ROTATE_SPEED = 0.2f;
-static float AE_HOVERCRAFT_MIN_VOL = -12.0f;
-static float AE_HOVERCRAFT_MAX_VOL = -6.0f;
-static float AE_HOVERCRAFT_VOL_RANGE = AE_HOVERCRAFT_MAX_VOL - AE_HOVERCRAFT_MIN_VOL;
-static float AE_HOVERCRAFT_MIN_FREQ = 0.8f;
-static float AE_HOVERCRAFT_MAX_FREQ = 1.15f;
-static float AE_HOVERCRAFT_FREQ_RANGE = AE_HOVERCRAFT_MAX_FREQ - AE_HOVERCRAFT_MIN_FREQ;
-static float AE_HOVERCRAFT_ANGLE_FREQ_ADJUST = 0.15f;
-// unused: nothing reads these, and Android has nothing there
-// real name unknown: nothing reads it; named after its neighbours in the DWARF's declaration order (was unk_8cbfc0)
-static float AE_HOVERCRAFT_UNUSED_1 = 0.05f;
-// real name unknown: nothing reads it; named after its neighbours in the DWARF's declaration order (was unk_8cbfc4)
-static float AE_HOVERCRAFT_UNUSED_2 = -9.0f;
-// real name unknown: a gap in libGTASA's DWARF declaration order at this place, named by the pattern of its neighbours (was unk_8cbfc8)
-static float AE_GOLFCART_MIN_VOL = -9.0f;
-static float AE_GOLFCART_MAX_VOL = -3.0f;
-// real name unknown: a gap in libGTASA's DWARF declaration order at this place, named by the pattern of its neighbours (was unk_b6ba98)
-static float AE_GOLFCART_VOL_RANGE = AE_GOLFCART_MAX_VOL - AE_GOLFCART_MIN_VOL;
-static float AE_GOLFCART_MIN_FREQ = 0.85f;
-static float AE_GOLFCART_MAX_FREQ = 1.2f;
-static float AE_GOLFCART_FREQ_RANGE = AE_GOLFCART_MAX_FREQ - AE_GOLFCART_MIN_FREQ;
-static float AE_MIN_STEAM_VOL = -24.0f;
-static float AE_MAX_STEAM_VOL = -21.0f;
-static float AE_STEAM_VOL_RANGE = AE_MAX_STEAM_VOL - AE_MIN_STEAM_VOL;
-static float AE_MIN_STEAM_FREQ = 0.9f;
-static float AE_MAX_STEAM_FREQ = 1.1f;
-static float AE_STEAM_FREQ_RANGE = AE_MAX_STEAM_FREQ - AE_MIN_STEAM_FREQ;
-static float AE_STEAM_ROLL_OFF = 1.0f;
-static float AE_MIN_FUCKED_VOL = -24.0f;
-static float AE_MAX_FUCKED_VOL = -18.0f;
-static float AE_FUCKED_VOL_RANGE = AE_MAX_FUCKED_VOL - AE_MIN_FUCKED_VOL;
-static float AE_MIN_FUCKED_FREQ = 0.9f;
-static float AE_MAX_FUCKED_FREQ = 1.2f;
-static float AE_FUCKED_FREQ_RANGE = AE_MAX_FUCKED_FREQ - AE_MIN_FUCKED_FREQ;
-static float AE_FUCKED_ROLL_OFF = 2.5f;
-static float AE_NITRO_GAS_MIN_VOLUME = -6.0f;
-static float AE_NITRO_GAS_MAX_VOLUME = 2.0f;
-static float AE_NITRO_GAS_VOLUME_RANGE = AE_NITRO_GAS_MAX_VOLUME - AE_NITRO_GAS_MIN_VOLUME;
-static float AE_NITRO_GAS_MIN_FREQ = 0.75f;
-static float AE_NITRO_GAS_MAX_FREQ = 0.84f;
-static float AE_NITRO_GAS_FREQ_RANGE = AE_NITRO_GAS_MAX_FREQ - AE_NITRO_GAS_MIN_FREQ;
-static float AE_NITRO_THRUST_MIN_VOLUME = -36.0f;
-static float AE_NITRO_THRUST_MAX_VOLUME = -9.0f;
-static float AE_NITRO_THRUST_VOLUME_RANGE = AE_NITRO_THRUST_MAX_VOLUME - AE_NITRO_THRUST_MIN_VOLUME;
-static float AE_NITRO_THRUST_MIN_FREQ = 0.8f;
-static float AE_NITRO_THRUST_MAX_FREQ = 1.0f;
-static float AE_NITRO_THRUST_FREQ_RANGE = AE_NITRO_THRUST_MAX_FREQ - AE_NITRO_THRUST_MIN_FREQ;
-static float AE_NITRO_RATIO_MAX_INC = 0.075f;
-static float AE_NITRO_RATIO_MAX_DEC = 0.085f;
-static float AE_MOVING_PART_INC = 0.2f;
-static float AE_MOVING_PART_DEC = 0.2f;
-static float AE_MAX_MOVING_PART_SPEED = 30.0f;
-static float AE_MOVING_PART_FORKLIFT_UP_VOLUME = -6.0f;
-static float AE_MOVING_PART_FORKLIFT_DOWN_VOLUME = -18.0f;
-static float AE_MOVING_PART_FORKLIFT_UP_FREQ = 1.0f;
-static float AE_MOVING_PART_FORKLIFT_DOWN_FREQ = 0.8f;
-static float AE_MOVING_PART_PACKER_UP_VOLUME = 9.0f;
-static float AE_MOVING_PART_PACKER_DOWN_VOLUME = 3.0f;
-static float AE_MOVING_PART_PACKER_UP_FREQ = 1.0f;
-static float AE_MOVING_PART_PACKER_DOWN_FREQ = 0.8f;
-static float AE_MOVING_PART_DOZER_UP_VOLUME = 6.0f;
-static float AE_MOVING_PART_DOZER_DOWN_VOLUME = 2.0f;
-static float AE_MOVING_PART_DOZER_UP_FREQ = 1.1f;
-static float AE_MOVING_PART_DOZER_DOWN_FREQ = 0.9f;
-static float AE_MOVING_PART_DUMPER_UP_VOLUME = 20.0f;
-static float AE_MOVING_PART_DUMPER_DOWN_VOLUME = 14.0f;
-static float AE_MOVING_PART_DUMPER_UP_FREQ = 1.1f;
-static float AE_MOVING_PART_DUMPER_DOWN_FREQ = 0.9f;
-static float AE_MOVING_PART_ANDROM_UP_VOLUME = 24.0f;
-static float AE_MOVING_PART_ANDROM_DOWN_VOLUME = 21.0f;
-static float AE_MOVING_PART_ANDROM_UP_FREQ = 1.0f;
-static float AE_MOVING_PART_ANDROM_DOWN_FREQ = 0.8f;
 
 // Android's definitions (489-491) and PC's three, which come out last defined first (b6b98c-b6b9c8)
 tDummyEngineSlot CAEVehicleAudioEntity::s_DummyEngineSlots[NUM_DUMMY_ENGINE_SLOTS];
@@ -1170,6 +963,216 @@ void CAEVehicleAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, float fParam1)
         break;
     }
 }
+
+// GetVehicleDriveWheelSkidValue's factors, here as PC's .data has them, and a value nothing reads. These and the rest of
+// the file's tweak values come after AddAudioEvent's statics in the PS2 original's .sdata
+static bool bDriveSkidOn = true;
+static bool bNonDriveSkidOn = true;
+static float fSkiddingFactor = 1.0f;
+static float fSpinningFactor = 1.0f;
+static float fLockedFactor = 1.2f;
+// real name unknown: nothing reads it; named after its neighbours in the DWARF's declaration order (was unk_8cbd90)
+static float fUnusedSkidFactor = 1.0f;
+static Int16 AE_VEHICLE_RAIN_MAX_COUNT = 3;
+// PC's .bss (b6b9e4-b6b9f4) has AE_RAIN_ON_CAR_OFFSET between AE_CAR_ROAD_NOISE_GRASS_VOL_OFFSET and
+// AE_LEARJET_THRUST_MAX_VOL, the DWARF's order (5689), with a zero dword on each side that nothing reads. The `= 0.0f`
+// puts them among the file's zero-initialised statics, which come out in definition order (K). The PS2 original's
+// .sdata has AE_RAIN_ON_CAR_OFFSET right after AE_VEHICLE_RAIN_MAX_COUNT
+// real name unknown: nothing reads it; named from its place ahead of AE_RAIN_ON_CAR_OFFSET (was unk_b6b9e8)
+static float AE_RAIN_ON_CAR_UNUSED_1 = 0.0f;
+static float AE_RAIN_ON_CAR_OFFSET = -0.0f;  // the PS2's is -0 (.sdata, 0x668B60)
+// real name unknown: nothing reads it; named from its place after AE_RAIN_ON_CAR_OFFSET (was unk_b6b9f0)
+static float AE_RAIN_ON_CAR_UNUSED_2 = 0.0f;
+static float AE_AIRCRAFT_FRONT_TO_REAR_LEAKAGE = 0.67f;
+// unused: nothing reads it, and Android has nothing there
+// real name unknown: nothing reads it; named after its neighbours in the DWARF's declaration order (was unk_8cbd9c)
+static float AE_AIRCRAFT_UNUSED = -10.0f;
+static float AE_DUMMY_APACHE_VOLUME = 6.0f;
+static Int32 AE_MIN_STALL_SHORT_PLAYING_TIME = 25;
+static Int32 AE_MAX_STALL_SHORT_PLAYING_TIME = 75;
+static Int32 AE_MIN_STALL_LONG_PLAYING_TIME = 175;
+static Int32 AE_MAX_STALL_LONG_PLAYING_TIME = 250;
+static Int32 AE_MIN_STALL_SHORT_SILENT_TIME = 75;
+static Int32 AE_MAX_STALL_SHORT_SILENT_TIME = 175;
+static Int32 AE_MIN_STALL_LONG_SILENT_TIME = 400;
+static Int32 AE_MAX_STALL_LONG_SILENT_TIME = 410;
+static Int16 AE_MAX_STALL_COUNT = 15;
+static float AE_STALL_SHORT_ON_PROB = 0.85f;
+static float AE_STALL_SHORT_OFF_PROB = 0.95f;
+static float AE_STALLED_FREQ_FACTOR_STALLED = 0.8f;
+static float AE_STALLED_VOLUME_STALLED = -12.0f;
+static float AE_STALLED_FREQ_FACTOR_FIRE = 0.8f;
+static float AE_STALLED_VOLUME_FIRE = -18.0f;
+static float AE_STALLED_FREQ_FACTOR_PIPESBURST = 0.85f;
+static float AE_STALLED_VOLUME_PIPESBURST = -12.0f;
+static float AE_STALLED_FREQ_FACTOR_OVERHEAT = 0.9f;
+static float AE_STALLED_VOLUME_OVERHEAT = -9.0f;
+static float AE_STALLED_FREQ_FACTOR_RADBURST = 0.95f;
+static float AE_STALLED_VOLUME_RADBURST = -6.0f;
+static float AE_DAMAGED_HELI_FREQ = 0.75f;
+static float AE_DAMAGED_HELI_FREQ_VARIANCE = 0.1f;
+static float AE_LEARJET_FRONT_MAX_VOL = 8.0f;
+static float AE_LEARJET_REAR_MAX_VOL = 8.0f;
+static float AE_LEARJET_THRUST_MAX_VOL = 0.0f;
+static float AM_LEARJET_FAR_START_FADE_OUT_RADIUS = 128.0f;
+static float AM_LEARJET_FAR_FADED_OUT_RADIUS = 48.0f;
+static float AE_LEARJET_DISTANT_MAX_VOL = AE_VOLUME_SILENT;
+static float AE_HARRIER_FRONT_MAX_VOL = 8.0f;
+static float AE_HARRIER_REAR_MAX_VOL = 8.0f;
+static float AE_HARRIER_THRUST_MAX_VOL = 0.0f;
+static float AM_HARRIER_FAR_START_FADE_OUT_RADIUS = 128.0f;
+static float AM_HARRIER_FAR_FADED_OUT_RADIUS = 48.0f;
+static float AE_HARRIER_DISTANT_MAX_VOL = AE_VOLUME_SILENT;
+static float AE_JUMBO_FRONT_MAX_VOL = 20.0f;
+static float AE_JUMBO_REAR_MAX_VOL = 20.0f;
+static float AE_JUMBO_THRUST_MAX_VOL = 6.0f;
+static float AM_JUMBO_FAR_START_FADE_OUT_RADIUS = 250.0f;
+static float AM_JUMBO_FAR_FADED_OUT_RADIUS = 100.0f;
+static float AE_JUMBO_DISTANT_MAX_VOL = -8.0f;
+static float AE_ANDROM_FRONT_MAX_VOL = 8.0f;
+static float AE_ANDROM_REAR_MAX_VOL = 8.0f;
+static float AE_ANDROM_THRUST_MAX_VOL = 0.0f;
+static float AM_ANDROM_FAR_START_FADE_OUT_RADIUS = 128.0f;
+static float AM_ANDROM_FAR_FADED_OUT_RADIUS = 48.0f;
+static float AE_ANDROM_DISTANT_MAX_VOL = -12.0f;
+static float AE_RELATIVE_BIKE_TYRE_VOL = -8.0f;
+static float AE_RELATIVE_BIKE_SPROCKET_VOL = -15.0f;
+static float AE_HORN_DOPPLER = 0.17f;
+static float AE_SIREN_DOPPLER = 0.25f;
+static float AE_BIKE_BELL_VOLUME_DEC = 1.5f;
+static float AE_MAX_BOAT_FREQ_OUT_OF_WATER = 1.3f;
+static float AE_BOAT_FREQ_RANGE_OUT_OF_WATER = AE_MAX_BOAT_FREQ_OUT_OF_WATER - 0.6f;
+static float AE_BOAT_ANGLE_FREQ_FACTOR = 0.1f;
+static float AE_WATER_SKIM_VOLUME = 3.0f;
+static float AE_WATER_SKIM_VOLUME_SEAPLANE = 12.0f;
+static float AE_BOAT_ROLL_OFF = 3.5f;
+static float AE_BOAT_DISTANT_ROLL_OFF = 5.0f;
+static float AE_WATER_SKIM_ROLL_OFF = 2.5f;
+static float AE_UNDER_WATER_FREQ_SCALING = 0.185f;
+static float AE_UNDER_WATER_VOLUME_INCREASE = 6.0f;
+static float AE_TRAIN_DISTANT_ROLL_OFF = 4.5f;
+static float AE_TRAIN_BRAKE_ROLL_OFF = 3.5f;
+static float AE_TRAIN_ENGINE_ROLL_OFF = 4.5f;
+static float AE_TRAIN_TRACK_ROLL_OFF = 4.5f;
+static float AE_TRAIN_MAX_FREQ = 1.2f;
+static float AE_TRAIN_MIN_FREQ = 0.8f;
+static float AE_TRAIN_FREQ_RANGE = AE_TRAIN_MAX_FREQ - AE_TRAIN_MIN_FREQ;
+static float AE_TRAIN_ENGINE_MIN_VOLUME = 0.0f;
+// the DWARF's order (9190, 9651): the original's .bss has it after AE_TRAIN_ENGINE_MIN_VOLUME (b6ba04)
+static float AE_RC_AIRCRAFT_MAX_VOL = 0.0f;
+static float AE_TRAIN_ENGINE_MAX_VOLUME = 9.0f;
+static float AE_TRAIN_ENGINE_VOLUME_RANGE = AE_TRAIN_ENGINE_MAX_VOLUME - AE_TRAIN_ENGINE_MIN_VOLUME;
+static float AE_TRAIN_ENGINE_PLAYER_VOLUME_BOOST = 3.0f;
+static float AE_TRAIN_TRACK_VOLUME = 6.0f;
+static float AE_TRAM_ENGINE_ROLL_OFF = 4.0f;
+static float AE_TRAM_TRACK_ROLL_OFF = 5.0f;
+static float AE_TRAM_MAX_FREQ = 1.1f;
+static float AE_TRAM_MIN_FREQ = 0.9f;
+static float AE_TRAM_FREQ_RANGE = AE_TRAM_MAX_FREQ - AE_TRAM_MIN_FREQ;
+static float AE_TRAM_TRACK_MAX_FREQ = 1.2f;
+static float AE_TRAM_TRACK_MIN_FREQ = 0.8f;
+static float AE_TRAM_TRACK_FREQ_RANGE = AE_TRAM_TRACK_MAX_FREQ - AE_TRAM_TRACK_MIN_FREQ;
+static float AE_TRAM_ENGINE_VOLUME = 11.0f;
+// unused: nothing reads it, and Android has nothing there
+// real name unknown: a gap in libGTASA's DWARF declaration order at this place, named by the pattern of its neighbours (was unk_8cbf34)
+static float AE_TRAM_ENGINE_PLAYER_VOLUME_BOOST = 3.0f;
+static float AE_TRAM_TRACK_VOLUME = 10.0f;
+static float AE_TRAIN_BRAKE_MAX_VOLUME = 9.0f;
+// unused: nothing reads it, and Android has nothing there
+// real name unknown: nothing reads it; named after its neighbours in the DWARF's declaration order (was unk_8cbf40)
+static float AE_TRAIN_BRAKE_UNUSED = 0.6f;
+static float AE_TRAIN_BRAKE_MIN_FREQUENCY = 0.68f;
+static float AE_TRAIN_BRAKE_MAX_FREQUENCY = 1.0f;
+static float AE_TRAIN_BRAKE_FREQUENCY_RANGE = AE_TRAIN_BRAKE_MAX_FREQUENCY - AE_TRAIN_BRAKE_MIN_FREQUENCY;
+static float AE_TRAIN_PITCH_ON_HILL = -0.6f;
+static float AE_TRAM_PITCH_ON_HILL = -0.35f;
+static float AE_RC_HELI_MAX_VOL = -6.0f;
+static float AE_MAX_RC_ANGLE = 0.07f;
+// unused: nothing reads it, and Android has nothing there
+// real name unknown: nothing reads it; named after its neighbours in the DWARF's declaration order (was unk_8cbf70)
+static float AE_RC_UNUSED = -0.02f;
+static float AE_RC_CAR_MIN_VOL = -8.0f;
+static float AE_RC_CAR_MAX_VOL = -5.0f;
+// unused: nothing reads these, and Android has nothing there
+// real name unknown: nothing reads it; named after its neighbours in the DWARF's declaration order (was unk_8cbf7c)
+static float AE_RC_CAR_UNUSED_1 = 0.9f;
+// real name unknown: nothing reads it; named after its neighbours in the DWARF's declaration order (was unk_8cbf80)
+static float AE_RC_CAR_UNUSED_2 = 0.25f;
+// real name unknown: a gap in libGTASA's DWARF declaration order at this place, named by the pattern of its neighbours (was unk_b6ba8c)
+static float AE_RC_CAR_VOL_RANGE = AE_RC_CAR_MAX_VOL - AE_RC_CAR_MIN_VOL;
+static float AE_COMBINE_LOOP_VOL = -12.0f;
+static float AE_COMBINE_MAX_ROTATE_SPEED = 0.2f;
+static float AE_HOVERCRAFT_MIN_VOL = -12.0f;
+static float AE_HOVERCRAFT_MAX_VOL = -6.0f;
+static float AE_HOVERCRAFT_VOL_RANGE = AE_HOVERCRAFT_MAX_VOL - AE_HOVERCRAFT_MIN_VOL;
+static float AE_HOVERCRAFT_MIN_FREQ = 0.8f;
+static float AE_HOVERCRAFT_MAX_FREQ = 1.15f;
+static float AE_HOVERCRAFT_FREQ_RANGE = AE_HOVERCRAFT_MAX_FREQ - AE_HOVERCRAFT_MIN_FREQ;
+static float AE_HOVERCRAFT_ANGLE_FREQ_ADJUST = 0.15f;
+// unused: nothing reads these, and Android has nothing there
+// real name unknown: nothing reads it; named after its neighbours in the DWARF's declaration order (was unk_8cbfc0)
+static float AE_HOVERCRAFT_UNUSED_1 = 0.05f;
+// real name unknown: nothing reads it; named after its neighbours in the DWARF's declaration order (was unk_8cbfc4)
+static float AE_HOVERCRAFT_UNUSED_2 = -9.0f;
+// real name unknown: a gap in libGTASA's DWARF declaration order at this place, named by the pattern of its neighbours (was unk_8cbfc8)
+static float AE_GOLFCART_MIN_VOL = -9.0f;
+static float AE_GOLFCART_MAX_VOL = -3.0f;
+// real name unknown: a gap in libGTASA's DWARF declaration order at this place, named by the pattern of its neighbours (was unk_b6ba98)
+static float AE_GOLFCART_VOL_RANGE = AE_GOLFCART_MAX_VOL - AE_GOLFCART_MIN_VOL;
+static float AE_GOLFCART_MIN_FREQ = 0.85f;
+static float AE_GOLFCART_MAX_FREQ = 1.2f;
+static float AE_GOLFCART_FREQ_RANGE = AE_GOLFCART_MAX_FREQ - AE_GOLFCART_MIN_FREQ;
+static float AE_MIN_STEAM_VOL = -24.0f;
+static float AE_MAX_STEAM_VOL = -21.0f;
+static float AE_STEAM_VOL_RANGE = AE_MAX_STEAM_VOL - AE_MIN_STEAM_VOL;
+static float AE_MIN_STEAM_FREQ = 0.9f;
+static float AE_MAX_STEAM_FREQ = 1.1f;
+static float AE_STEAM_FREQ_RANGE = AE_MAX_STEAM_FREQ - AE_MIN_STEAM_FREQ;
+static float AE_STEAM_ROLL_OFF = 1.0f;
+static float AE_MIN_FUCKED_VOL = -24.0f;
+static float AE_MAX_FUCKED_VOL = -18.0f;
+static float AE_FUCKED_VOL_RANGE = AE_MAX_FUCKED_VOL - AE_MIN_FUCKED_VOL;
+static float AE_MIN_FUCKED_FREQ = 0.9f;
+static float AE_MAX_FUCKED_FREQ = 1.2f;
+static float AE_FUCKED_FREQ_RANGE = AE_MAX_FUCKED_FREQ - AE_MIN_FUCKED_FREQ;
+static float AE_FUCKED_ROLL_OFF = 2.5f;
+static float AE_NITRO_GAS_MIN_VOLUME = -6.0f;
+static float AE_NITRO_GAS_MAX_VOLUME = 2.0f;
+static float AE_NITRO_GAS_VOLUME_RANGE = AE_NITRO_GAS_MAX_VOLUME - AE_NITRO_GAS_MIN_VOLUME;
+static float AE_NITRO_GAS_MIN_FREQ = 0.75f;
+static float AE_NITRO_GAS_MAX_FREQ = 0.84f;
+static float AE_NITRO_GAS_FREQ_RANGE = AE_NITRO_GAS_MAX_FREQ - AE_NITRO_GAS_MIN_FREQ;
+static float AE_NITRO_THRUST_MIN_VOLUME = -36.0f;
+static float AE_NITRO_THRUST_MAX_VOLUME = -9.0f;
+static float AE_NITRO_THRUST_VOLUME_RANGE = AE_NITRO_THRUST_MAX_VOLUME - AE_NITRO_THRUST_MIN_VOLUME;
+static float AE_NITRO_THRUST_MIN_FREQ = 0.8f;
+static float AE_NITRO_THRUST_MAX_FREQ = 1.0f;
+static float AE_NITRO_THRUST_FREQ_RANGE = AE_NITRO_THRUST_MAX_FREQ - AE_NITRO_THRUST_MIN_FREQ;
+static float AE_NITRO_RATIO_MAX_INC = 0.075f;
+static float AE_NITRO_RATIO_MAX_DEC = 0.085f;
+static float AE_MOVING_PART_INC = 0.2f;
+static float AE_MOVING_PART_DEC = 0.2f;
+static float AE_MAX_MOVING_PART_SPEED = 30.0f;
+static float AE_MOVING_PART_FORKLIFT_UP_VOLUME = -6.0f;
+static float AE_MOVING_PART_FORKLIFT_DOWN_VOLUME = -18.0f;
+static float AE_MOVING_PART_FORKLIFT_UP_FREQ = 1.0f;
+static float AE_MOVING_PART_FORKLIFT_DOWN_FREQ = 0.8f;
+static float AE_MOVING_PART_PACKER_UP_VOLUME = 9.0f;
+static float AE_MOVING_PART_PACKER_DOWN_VOLUME = 3.0f;
+static float AE_MOVING_PART_PACKER_UP_FREQ = 1.0f;
+static float AE_MOVING_PART_PACKER_DOWN_FREQ = 0.8f;
+static float AE_MOVING_PART_DOZER_UP_VOLUME = 6.0f;
+static float AE_MOVING_PART_DOZER_DOWN_VOLUME = 2.0f;
+static float AE_MOVING_PART_DOZER_UP_FREQ = 1.1f;
+static float AE_MOVING_PART_DOZER_DOWN_FREQ = 0.9f;
+static float AE_MOVING_PART_DUMPER_UP_VOLUME = 20.0f;
+static float AE_MOVING_PART_DUMPER_DOWN_VOLUME = 14.0f;
+static float AE_MOVING_PART_DUMPER_UP_FREQ = 1.1f;
+static float AE_MOVING_PART_DUMPER_DOWN_FREQ = 0.9f;
+static float AE_MOVING_PART_ANDROM_UP_VOLUME = 24.0f;
+static float AE_MOVING_PART_ANDROM_DOWN_VOLUME = 21.0f;
+static float AE_MOVING_PART_ANDROM_UP_FREQ = 1.0f;
+static float AE_MOVING_PART_ANDROM_DOWN_FREQ = 0.8f;
 
 void CAEVehicleAudioEntity::AddAudioEvent(tAudioEvent AudioEvent, CEntity *pEntity)
 {

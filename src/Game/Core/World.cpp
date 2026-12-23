@@ -96,12 +96,6 @@ int FilledColPointIndex = 0;
 
 
 
-float WORLD_PLAYER_SHIFT_DAMPING = 0.707f;
-
-// What SprayPaintWorld adds to a tag's alpha each time (Android has the 8 inline): in .data just before SnookerTableMax.
-// The name is libGTASA's DWARF global of World.cpp:3870, the line before CWorld::SprayPaintWorld (a static there)
-int16 SPRAY_ALPHA_CHANGE = 8;
-
 CColPoint gaTempSphereColPoints[MAX_COLLISION_POINTS];
 
 static UInt32 MIs[NUM_VEHICLES];  // one per vehicle pool slot
@@ -1655,6 +1649,9 @@ void CWorld::ProcessForAnimViewer()
 extern "C" void FlushCache(int mode);
 static const int WRITEBACK_DCACHE = 0;
 
+// after TriggerExplosionSectorList's statics, where the original's .sdata has it
+float WORLD_PLAYER_SHIFT_DAMPING = 0.707f;
+
 void CWorld::Process()
 {
     CPtrNode *pNode = ms_listMovingEntityPtrs.GetHeadPtr();
@@ -2992,6 +2989,10 @@ void CWorld::SetWorldOnFire(float CenterX, float CenterY, float CenterZ, float R
         }
     }
 }
+
+// What SprayPaintWorld adds to a tag's alpha each time (Android has the 8 inline): in .data just before SnookerTableMax.
+// The name is libGTASA's DWARF global of World.cpp:3870, the line before CWorld::SprayPaintWorld (a static there)
+int16 SPRAY_ALPHA_CHANGE = 8;
 
 // Paints the tags in reach, handing back the last one's facing in vecHitNormal: 0 if there was none, 1 if one was
 // painted, 2 if one finished this frame.

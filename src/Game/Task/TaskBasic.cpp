@@ -86,8 +86,6 @@ CScriptedBrainTaskStoreEntry CScriptedBrainTaskStore::ms_entries[MAX_SCRIPTED_BR
 
 const int CTaskSimpleWaitForPizza::ms_iPizzaWaitTime = 2000;
 
-int CTaskSequences::ms_iActiveSequence = -1;
-
 // Android's: nothing on PC reads it, but the original's .rdata has it (86db34)
 const int CTaskComplexUsePairedAttractor::ms_iUseAttractorAloneTime = 10000;
 
@@ -1549,6 +1547,9 @@ CTaskComplexSunbathe::CTaskComplexSunbathe(CObject *pTowel, const bool bStartSta
     m_pSunbatheAnimBlock = CAnimManager::GetAnimationBlock("sunbathe");
     m_SunbatheAnimBlockIndex = CAnimManager::GetAnimationBlockIndex("sunbathe");
 }
+
+// after CTaskComplexSunbathe's constructor's strings, where the original's .sdata has it
+int CTaskSequences::ms_iActiveSequence = -1;
 
 CTaskComplexSunbathe::~CTaskComplexSunbathe()
 {

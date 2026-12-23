@@ -684,9 +684,9 @@ bool CEntryExit::TransitionStarted(CPed *pPed)
 
         vec.Normalise();
 
+        static float fBehind = 3.0f;
         static float fUp = 1.0f;
         static float fInfront = 1.0f;
-        static float fBehind = 3.0f;
         CVector Source;
         CVector LookAt;
 

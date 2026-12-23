@@ -26,7 +26,8 @@
 
 // The file's .data is in the DWARF's line order, as the original's is (8d5370-8d579c): the rainbow's colours (86-88),
 // the volumetric clouds' values, the low clouds (113-115), the stars (160-162), RandomArray (1056) and
-// fgMovingFogAlphaFader (2602), so they're all defined here
+// fgMovingFogAlphaFader (2602), so they're defined here, but for fgMovingFogAlphaFader, which the PS2 original's .sdata
+// has after Render's statics
 static UInt8 BowRed[NUM_RAINBOW_BANDS] = {30, 30, 30, 10, 0, 15};
 static UInt8 BowGreen[NUM_RAINBOW_BANDS] = {0, 15, 30, 30, 0, 0};
 static UInt8 BowBlue[NUM_RAINBOW_BANDS] = {0, 0, 0, 10, 30, 30};
@@ -79,8 +80,6 @@ float aUnusedCloudValues[113] = {
 static float StarCoorsX[NUM_STAR_POSITIONS] = {0.0f, 0.05f, 0.13f, 0.4f, 0.7f, 0.6f, 0.27f, 0.55f, 0.75f};
 static float StarCoorsY[NUM_STAR_POSITIONS] = {0.0f, 0.45f, 0.9f, 1.0f, 0.85f, 0.52f, 0.48f, 0.35f, 0.2f};
 static float StarSizes[NUM_STAR_POSITIONS] = {1.0f, 1.4f, 0.9f, 1.0f, 0.6f, 1.5f, 1.3f, 1.0f, 0.8f};
-
-static float fgMovingFogAlphaFader = 1.0f;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's clouds.cpp has 150 of their 150 values as literals too, and no name is
@@ -1314,6 +1313,9 @@ static inline void RenderMovingFogBatch(Int32 &numVertices, RwUInt32 transformFl
         numVertices = 0;
     }
 }
+
+// after Render's statics, where the original's .sdata has it (the DWARF's line 2602)
+static float fgMovingFogAlphaFader = 1.0f;
 
 void CClouds::MovingFogRender()
 {

@@ -128,10 +128,6 @@ static const float BIKE_MOUSE_STEER_RETURN_RATE = 0.98f;
 // ProcessEntityCollision's static), and nothing says what it was called
 static float fBikeSteerSquared; // real name unknown: named from its use in CBike::ProcessControlInputs (was unk_c1c804)
 
-float fBikeBurstForceMult = 0.02f;
-float fBikeBurstFallSpeed = 0.3f;
-float fBikeBurstFallSpeedPlayer = 0.55f;
-
 
 static const float BIKE_RATIO_BURST_MULT = 0.2f;
 static const float BIKE_RATIO_SINK_IN_SAND = 0.25f;
@@ -2858,6 +2854,11 @@ bool CBike::SetUpWheelColModel(CColModel *pColModel)
     pColData->m_nNoOfSpheres = 2;
     return true;
 }
+
+// after ProcessControl's statics, where the original's .sdata has them
+float fBikeBurstForceMult = 0.02f;
+float fBikeBurstFallSpeed = 0.3f;
+float fBikeBurstFallSpeedPlayer = 0.55f;
 
 void CBike::BurstTyre(uint8 nWheelPieceType, bool bApplyForce)
 {

@@ -116,18 +116,10 @@ const int CNearbyFireScanner::ms_iLatencyPeriod = 100;
 const float CNearbyFireScanner::ms_fNearbyFireRange = 20.0f;
 const float CNearbyFireScanner::ms_fPotentialWalkIntoFireRange = 4.0f;
 
-// The file's .data (8d2358-8d239c), Android's definitions in Android's order, which is the original's
+// The file's .data (8d2358-8d239c), Android's definitions in Android's order, which is PC's
 int CPedAcquaintanceScanner::ms_iAcquaintanceScanPeriod = 500;
 int CPedAcquaintanceScanner::ms_iAcquaintanceLatencyPeriodDefinite = 3000;
 int CPedAcquaintanceScanner::ms_iAcquaintanceLatencyPeriodMaybe = 200;
-int CPedIntelligence::ms_iDesiredMoveState = PEDMOVE_RUN;
-float LIGHT_AI_LEVEL_MAX = 0.3f;
-float LIGHT_AI_SCALE_RANGE = 30.0f;
-float LIGHT_AI_SCALE_RANGE2 = 50.0f;
-float LIGHT_AI_SCALE_MIN = 0.5f;
-float LIGHT_AI_SCALE_MIN_SEEN = 2.0f;
-float LIGHT_AI_SCALE_THRESHOLD_DIST = 1.0f;
-float STEALTH_KILL_RANGE = 2.5f;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's PedIntelligence.cpp has 54 of their 55 values as literals too, and no
@@ -2584,6 +2576,16 @@ void CCollisionEventScanner::ScanForCollisionEvents(CPed &ped, CEventGroup *pEve
 
     m_bAlreadyHitByCar = false;
 }
+
+// after ScanForCollisionEvents' statics, where the original's .sdata has them (in Android's order)
+int CPedIntelligence::ms_iDesiredMoveState = PEDMOVE_RUN;
+float LIGHT_AI_LEVEL_MAX = 0.3f;
+float LIGHT_AI_SCALE_RANGE = 30.0f;
+float LIGHT_AI_SCALE_RANGE2 = 50.0f;
+float LIGHT_AI_SCALE_MIN = 0.5f;
+float LIGHT_AI_SCALE_MIN_SEEN = 2.0f;
+float LIGHT_AI_SCALE_THRESHOLD_DIST = 1.0f;
+float STEALTH_KILL_RANGE = 2.5f;
 
 void CEventScanner::ScanForEventsNow(const CPed &ped, const int iScanType)
 {

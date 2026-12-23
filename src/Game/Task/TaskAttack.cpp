@@ -77,24 +77,6 @@ CColSphere CTaskSimpleFight::m_sStrikeSpheres[1];
 // In .data here (8d2e3c), so not const as in Android
 static uint32 AE_DOUBLE_HIT_DELAYS_MS[3] = {300, 400, 500};
 
-// libGTASA's DWARF declares it on line 1517, ahead of FIGHT_CONTROL_TIME_TO_IDLE (1972), and the original's .data has it
-// ahead of DEFAULT_FIGHT_ATTACK_PERIOD (8d2e48)
-int CHAIN_COUNT_LIMIT = 2;
-
-uint32 CTaskSimpleFightingControl::DEFAULT_FIGHT_ATTACK_PERIOD = 2000;
-
-float FIGHT_CONTROL_TIME_TO_IDLE = 60000.0f;
-float FIGHT_CONTROL_BLOCK_CHANCE = 2.0f;
-int FIGHT_CONTROL_BLOCK_MINTIME = 500;
-int FIGHT_CONTROL_BLOCK_MAXTIME = 2000;
-
-float FIGHTING_MAX_HEADING_DIFF = PI / 12.0f;
-
-float CTaskSimpleUseGun::WEAPON_RE_AIM_RATE = 0.96f;
-
-float USE_GUN_REQ_PISTOL_WHIP_RANGE = 1.0f;
-float USE_GUN_REQ_PISTOL_WHIP_ANGLE_TAN = 0.5773f;
-
 // the pistol aim limits ahead of FIRE_GUN_TWEAK_SHOTPOS_Z, as libGTASA's DWARF declares them (PISTOL_AIM_LEFT_LIMIT on
 // line 2302, FIRE_GUN_TWEAK_SHOTPOS_Z on 3296), which is the original's .rdata order (86d61c-86d628)
 static const float PISTOL_AIM_LEFT_LIMIT = DEGTORAD(115.0f);
@@ -103,15 +85,6 @@ static const float PISTOL_AIM_DEAD_TARGET = DEGTORAD(40.0f);
 
 // .rdata, among this file's vtables: Android's is a TweakFloat
 static const float FIRE_GUN_TWEAK_SHOTPOS_Z = 0.15f;
-
-float ARM_IK_AIM_RATE = 0.5f;
-int32 ARM_IK_AIM_BLEND_TIME = 250;
-
-uint32 CTaskSimpleGunControl::DEFAULT_GUN_ATTACK_PERIOD = 2000;
-
-float CTaskSimpleGangDriveBy::ANIM_LOOP_START = 0.2667f;
-float CTaskSimpleGangDriveBy::ANIM_LOOP_END = 0.4333f;
-float CTaskSimpleGangDriveBy::ANIM_LOOP_FIRE = 0.3f;
 
 static const uint32 GANG_DRIVEBY_LOS_CHECK_TIME = 2000;
 
@@ -1166,6 +1139,11 @@ void CTaskSimpleFight::FightSetUpCol(float fRadius)
     m_sStrikeColModel.SetBoundBoxMax(CVector(fRadius, fRadius, fRadius));
 }
 
+// after ProcessPed's static, where the original's .sdata has it
+// libGTASA's DWARF declares it on line 1517, ahead of FIGHT_CONTROL_TIME_TO_IDLE (1972), and the original's .data has it
+// ahead of DEFAULT_FIGHT_ATTACK_PERIOD (8d2e48)
+int CHAIN_COUNT_LIMIT = 2;
+
 int16 CTaskSimpleFight::ChooseAttackPlayer(CPed *pPed)
 {
     int16 nChosenMove = -1;
@@ -1461,6 +1439,17 @@ eMeleeCombo CTaskSimpleFight::GetComboType(char *pComboName)
     else
         return MCOMBO_UNARMED_1;
 }
+
+// after GetComboType's strings, where the original's .sdata has them
+uint32 CTaskSimpleFightingControl::DEFAULT_FIGHT_ATTACK_PERIOD = 2000;
+float FIGHT_CONTROL_TIME_TO_IDLE = 60000.0f;
+float FIGHT_CONTROL_BLOCK_CHANCE = 2.0f;
+int FIGHT_CONTROL_BLOCK_MINTIME = 500;
+int FIGHT_CONTROL_BLOCK_MAXTIME = 2000;
+float FIGHTING_MAX_HEADING_DIFF = PI / 12.0f;
+float CTaskSimpleUseGun::WEAPON_RE_AIM_RATE = 0.96f;
+float USE_GUN_REQ_PISTOL_WHIP_RANGE = 1.0f;
+float USE_GUN_REQ_PISTOL_WHIP_ANGLE_TAN = 0.5773f;
 
 CTaskSimpleFightingControl::CTaskSimpleFightingControl(CEntity *pTargetEntity, float fAngle, float fRange)
     : CTaskSimple()
@@ -2697,6 +2686,14 @@ void CTaskSimpleUseGun::FireGun(CPed *pPed, bool bLHand)
     static uint16 nDuration = 250;
     pPed->DoGunFlash(nDuration, bLHand);
 }
+
+// after FireGun's static, where the original's .sdata has them
+float ARM_IK_AIM_RATE = 0.5f;
+int32 ARM_IK_AIM_BLEND_TIME = 250;
+uint32 CTaskSimpleGunControl::DEFAULT_GUN_ATTACK_PERIOD = 2000;
+float CTaskSimpleGangDriveBy::ANIM_LOOP_START = 0.2667f;
+float CTaskSimpleGangDriveBy::ANIM_LOOP_END = 0.4333f;
+float CTaskSimpleGangDriveBy::ANIM_LOOP_FIRE = 0.3f;
 
 void CTaskSimpleUseGun::AimGun(CPed *pPed)
 {

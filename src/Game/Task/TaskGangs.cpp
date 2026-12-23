@@ -79,7 +79,6 @@ const float CTaskComplexGangFollower::ms_fTargetSlowDownDist = 5.0f;
 const float CTaskComplexGangFollower::ms_fTargetSlowDownDistSqr = 25.0f;
 const float CTaskComplexGangFollower::ms_fLeaderIsMovingDeltaDistSqr = 9.0f;
 const int CTaskComplexGangFollower::ms_iMaxStaticCounter = 8;
-uint32 CTaskComplexGangFollower::ms_nUseClimbing = 1;
 
 ///////////////////////////////////////////////////////////////////////////////
 // CTaskComplexProstituteSolicit
@@ -335,6 +334,9 @@ CTask *CTaskComplexGangLeader::ControlSubTask(CPed *pPed)
     }
     return m_pSubTask;
 }
+
+// after ControlSubTask's strings, where the original's .sdata has it
+uint32 CTaskComplexGangFollower::ms_nUseClimbing = 1;
 
 void CTaskComplexGangLeader::ScanForStuff(CPed *pPed)
 {

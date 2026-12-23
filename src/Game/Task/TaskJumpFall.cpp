@@ -179,19 +179,6 @@ static TweakFloat CLIMB_VAULT_DROP_STICK_X_RATE = -0.05f;
 static TweakFloat CLIMB_VAULT_DROP_STICK_X_CAP = -0.05f;
 static TweakFloat CLIMB_HOLD_IDLE_BETA_RATE = 0.02f;
 
-float CTaskSimpleJetPack::THRUST_NOMINAL = 0.8f;
-float CTaskSimpleJetPack::THRUST_FULL = 0.6f;
-float CTaskSimpleJetPack::THRUST_STRAFE = 0.3f;
-float CTaskSimpleJetPack::THRUST_STOP = 0.5f;
-float CTaskSimpleJetPack::THRUST_MAX_ANGLE = DEGTORAD(75.0f);
-float CTaskSimpleJetPack::THRUST_MOVE_DAMPING = 0.02f;
-float CTaskSimpleJetPack::JETPACK_TURN_RATE = -0.05f;
-float CTaskSimpleJetPack::JETPACK_ANGLE_RATE = 0.9f;
-float CTaskSimpleJetPack::LEG_SWING_MAX_ANGLE = DEGTORAD(45.0f);
-float CTaskSimpleJetPack::LEG_SWING_DELTA_V_MULT = -0.2f;
-float CTaskSimpleJetPack::LEG_SWING_GRAVITY_MULT = 0.01f;
-float CTaskSimpleJetPack::LEG_SWING_DAMP_FRAC = 0.98f;
-
 static TweakFloat JETPACK_HEIGHT_LIMIT_ABOVE_GROUND = 100.0f;
 static TweakFloat JETPACK_LIMIT_Z_VEC = 0.75f;
 
@@ -2963,6 +2950,20 @@ bool CTaskSimpleClimb::CreateColModel()
 // has them after the fall tasks' array literals
 RwV3d JETPACK_POS_OFFSET = {0.1f, 0.08f, 0.0f};
 RwV3d JETPACK_ROT_AXIS = {0.0f, 1.0f, 0.0f};
+
+// right before CTaskSimpleJetPack's constructor, as Android has them and the original's .sdata after the climb's statics
+float CTaskSimpleJetPack::THRUST_NOMINAL = 0.8f;
+float CTaskSimpleJetPack::THRUST_FULL = 0.6f;
+float CTaskSimpleJetPack::THRUST_STRAFE = 0.3f;
+float CTaskSimpleJetPack::THRUST_STOP = 0.5f;
+float CTaskSimpleJetPack::THRUST_MAX_ANGLE = DEGTORAD(75.0f);
+float CTaskSimpleJetPack::THRUST_MOVE_DAMPING = 0.02f;
+float CTaskSimpleJetPack::JETPACK_TURN_RATE = -0.05f;
+float CTaskSimpleJetPack::JETPACK_ANGLE_RATE = 0.9f;
+float CTaskSimpleJetPack::LEG_SWING_MAX_ANGLE = DEGTORAD(45.0f);
+float CTaskSimpleJetPack::LEG_SWING_DELTA_V_MULT = -0.2f;
+float CTaskSimpleJetPack::LEG_SWING_GRAVITY_MULT = 0.01f;
+float CTaskSimpleJetPack::LEG_SWING_DAMP_FRAC = 0.98f;
 
 CTaskSimpleJetPack::CTaskSimpleJetPack(const CVector *pVecTargetPos, float fCruiseHeight, int32 nHoverTime,
                                        CEntity *pTargetEnt)

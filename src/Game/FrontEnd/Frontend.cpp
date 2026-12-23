@@ -1035,8 +1035,8 @@ void CMenuManager::PrintRadioStationList()
 // the speed) and fade in and out at the edges, with the criminal rating above them
 void CMenuManager::PrintStats()
 {
-    static uint8 OldStatCategory = 15;
     static float StatScroll = STATS_SCROLL_START;
+    static uint8 OldStatCategory = 15;
     static UInt32 LastScrollTime;
 
     // the PS2's (0x235E60) goes back to the first category past the last

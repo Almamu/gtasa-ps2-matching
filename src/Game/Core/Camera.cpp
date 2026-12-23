@@ -331,27 +331,6 @@ int32 gbCineyCamProcessedOnFrame = 0;
 // the DWARF's Camera.cpp:470 (Android's 316), after gbCineyCamProcessedOnFrame (384) and ahead of vecPedPosEst (504)
 CIdleCam gIdleCam;
 
-// the DWARF's lines 1535-1826 (BOAT_1STPERSON_* to ACQUIRED_FREEAIM_STATIC_LIM_B), in its order, as PC's .data has them
-// (8cc494-8cc53c). The rest of the camera's initialised data follows them in the .data, in Android's order, ahead of
-// SetCamCollisionVarDataSet
-// real name unknown: two floats between gDWLastModeForCineyCam and BOAT_1STPERSON_LR_OFFSETZ that nothing on PC reads
-// (was unk_8cc48c)
-float fUnusedCamData1 = 30.0f;
-// real name unknown: as fUnusedCamData1 (was unk_8cc490)
-float fUnusedCamData2 = 0.001f;
-float BOAT_1STPERSON_LR_OFFSETZ = 0.2f;
-float BOAT_1STPERSON_L_OFFSETX = 0.7f;
-float BOAT_1STPERSON_R_OFFSETX = 0.3f;
-
-float AIMWEAPON_STICK_SENS = 0.007f;
-// PC's lock-on turn rate, where Android has a static of Process_AimWeapon with this name (0.033)
-float AIMWEAPON_TARGET_SENS = 0.1f;
-float AIMWEAPON_FREETARGET_SENS = 0.1f;
-float AIMWEAPON_DRIVE_SENS_MULT = 0.25f;
-float AIMWEAPON_DRIVE_CLOSE_ENOUGH = 0.17453294f;
-float AIMWEAPON_RIFLE1_ZOOM = 50.0f;
-float AIMWEAPON_RIFLE2_ZOOM = 35.0f;
-
 // AIMWEAPON_SETTINGS's columns, as Process_AimWeapon reads them (real names unknown; Android has the indexes). Its rows
 // are the AIMWEAPON_ONFOOT ... AIMWEAPON_MELEE enum below
 #define AIMWEAPON_SET_DIST 0  // the camera's distance from the ped (and the most it's taken as when aiming at a target)
@@ -362,10 +341,6 @@ float AIMWEAPON_RIFLE2_ZOOM = 35.0f;
 #define AIMWEAPON_SET_ALPHA_UP_MAX 5  // the most the camera pitches up
 #define AIMWEAPON_SET_ALPHA_DOWN_MAX 6  // the most it pitches down
 #define AIMWEAPON_NUM_SETTINGS 7
-
-static float ACQUIRED_FREEAIM_PEDHEADING = -1001.0f;
-int32 ACQUIRED_FREEAIM_STATIC_LIM_A = 5000;
-int32 ACQUIRED_FREEAIM_STATIC_LIM_B = 2000;
 
 static TweakFloat fTweakFOV = 1.1f;
 static TweakFloat fMouseAvoidGeomReturnRate = 0.92f;
@@ -414,12 +389,6 @@ enum
     FOLLOW_CAR_RCHELI,
 };
 
-// The PS2 reads the four first-person camera tunings from writable data at 0x00665408–0x00665414.
-static float M16_1STPERSON_SOFTLIMIT_ANG = 0.75f;
-static float M16_1STPERSON_SOFTLIMIT_MULT = 0.05f;
-static float M16_1STPERSON_ROTATETHEHELI_SPEED = 0.1f;
-static float fCameraNearClipMult = 0.15f;
-
 // the DWARF's Camera.cpp:7701-7703, ahead of CAM_2PLAYER_COLSWING_MULT and CAM_2PLAYER_COLSWING_CAP (7705-7706)
 static const uint32 gTimeBeforeEmergency2PlayerModeKicksIn = 500;
 static const uint32 CAM_2PLAYER_STOP_MOVEMENT_INPUT_TIME = 1000;
@@ -444,8 +413,6 @@ static TweakFloat TWOPLAYER_LOCKON_TRACKCAP = 0.01f;
 
 // Android has the arrest camera's two ahead of gTimeDWBustedCamStarted (its 5574-5594), and the .bss has them in that
 // order; here they stay ahead of the arrest cameras' enum, where they were when ProcessDWBustedCam1 came before it
-
-// the original defines M16_1STPERSON_SOFTLIMIT_ANG ... fCameraNearClipMult here: defined ahead of TWOPLAYER_ above
 
 // the arrest camera's shots (nUsingWhichCamera, aTryArrestCamList): the DWARF's enum (camera.cpp:6978)
 enum eArrestCam
@@ -535,14 +502,6 @@ extern float DWCineyCamLastNearClip;
 // the PS2 adds -2t, as libGTASA multiplies by -2 (22c17c: lui 0xc000, add.s)
 #define CAM_ONE_MINUS_TWICE(t) (1.0f + -2.0f * (t))
 
-// the camera's initialised data from fTestShiftHeliCamTarget on (the DWARF's lines 2463-16274), in the original's
-// order: PC's .data has it in Android's definition order (8cc53c-8ccb94), ahead of gDuckBugFixLo, a file static that
-// ResetDuckingSystem reads. The externs among these declarations were written for functions that came ahead of the
-// variables' definitions (Android has none); they're left as they were when the definitions were gathered here
-float fTestShiftHeliCamTarget = 0.6f;
-float CAR_FOV_START_SPEED = 0.4f;
-float CAR_FOV_FADE_MULT = 0.98f;
-
 // PEDCAM_SET's rows: the DWARF's anonymous enum (camera.cpp:2543)
 enum
 {
@@ -552,14 +511,6 @@ enum
     FOLLOW_PED_NUMSETTTINGS,
 };
 
-int BOAT_UNDERWATER_CAM_BLUR = 20;
-float BOAT_UNDERWATER_CAM_COLORMAG_LIMIT = 10.0f;
-int BOAT_UNDERWATER_CAM_ALPHA_LIMIT = 200;
-float BOAT_UNDERWATER_CAM_DEPTH_SCALE = 1.0f;
-float fBike1stPersonOffsetZ = 0.15f;
-float fDuckingRightOffset = 0.18f;
-float fDuckingBackOffset = 0.5f;
-
 float fBaseDist = 1.7f;
 float fAngleDist = 2.0f;
 float fFalloff = 3.0f;
@@ -567,36 +518,6 @@ float fStickSens = 0.01f;
 float fTranslateCamUp = 0.8f;
 uint16 nFadeControlThreshhold = 45;
 float fDefaultAlphaOrient = -0.22f;
-
-float fWheelCamCarXOffset = 0.33f;
-float fWheelCamBikeXOffset = 0.2f;
-
-float ARRESTCAM_ROTATION_SPEED = 0.1f;
-float ARRESTCAM_ROTATION_UP = 0.05f;
-float ARRESTCAM_S_ROTATION_UP = 0.1f;
-float ARRESTDIST_ALONG_GROUND = 5.0f;
-float ARRESTDIST_SIDE_GROUND = 10.0f;
-float ARRESTDIST_ABOVE_GROUND = 0.7f;
-float ARRESTCAM_LAMPPOST_ROTATEDIST = 10.0f;
-float ARRESTCAM_LAMPPOST_TRANSLATE = 0.1f;
-
-float DEADCAM_HEIGHT_START = 2.0f;
-float DEADCAM_HEIGHT_RATE = 0.04f;
-float DEADCAM_WAFT_AMPLITUDE = 2.0f;
-float DEADCAM_WAFT_RATE = 600.0f;
-float DEADCAM_WAFT_TILT_AMP = -0.35f;
-// real name unknown: a float between DEADCAM_WAFT_TILT_AMP and fAvoidProbTimerDamp that nothing on PC reads
-// (was unk_8cc818)
-float fUnusedCamData3 = 1.0f;
-
-float fAvoidProbTimerDamp = 0.9f;
-float fAvoidTweakFOV = 1.15f;
-
-// PC-only data CamControl reads, with no name in Android. A file static: only CamControl refers to it, and the original
-// reuses pTargetEntity's load across its store, as an extern's store wouldn't let cl do
-// real name unknown: named from its use in CCamera::CamControl (was unk_8cc824)
-// a byte on the PS2, 1 at the start, and CamControl stores 1 back where PC stores -1 (21510c, 21512c)
-static uint8 nCarCamStartMode = 1;  // a mode to start a car's camera in
 
 // the cinema camera's shot sequences, one per vehicle kind, cycled through by the ProcessObbeCinemaCamera* functions
 // below; the entry after the cycle is where they end up when no shot can start
@@ -610,22 +531,6 @@ static const int NUM_CAMS_PLANE = 6;
 
 static const int NUM_CAMS_BOAT = 3;
 
-float fHeliMinHeightAboveWater = 1.0f;
-float fSeaplaneMinHeightAboveWater = -2.0f;
-
-float ARRESTDIST_BEHIND_COP = 5.0f;
-float ARRESTDIST_RIGHTOF_COP = 3.0f;
-float ARRESTDIST_ABOVE_COP = 1.4f;
-float ARRESTDIST_MINFROM_PLAYER = 8.0f;
-float ARRESTCAM_LAMP_BEST_DIST = 17.0f;
-
-uint8 gCurCamColVars = CAM_COL_VARS_PLAYER_OUTSIDE_MED_RANGE;
-float gCurDistForCam = 1.0f;
-float gPedMaxHeight = 2.0f;  // nothing on PC reads these two
-float gPedCylinderWidth = 1.0f;
-
-float gRadiusScalarForLengthToVehicle = 0.2939f;
-
 extern SCamColVars *gpCamColVars;
 extern float gPedClipDist;
 
@@ -638,22 +543,12 @@ enum
     AIMWEAPON_MELEE,
 };
 
-// PC subtracts constants from two tweak values (both 0.3) where Android has the results folded (-0.7 and -0.2)
-static float gDuckBugFixLo = 0.3f;
-static float gDuckBugFixMed = 0.3f;
-
 // The PS2 constructs these offsets before the mirror matrix and collision settings.
 static CVector vecPedPosEst(0.0f, 0.0f, 10000.0f);
 static CVector vecPedPosTrend(0.0f, 0.0f, 0.0f);
 
 // Android's 9937 (the DWARF's 13337). The .bss's constructed run is in definition order: gHandShaker,
 // gTargetCoordsForLookingBehind, TheCamera and gIdleCam (at their Android places above, PC #3622), then this
-
-// Android's 12184 and 13063-13085 (the DWARF's 16230 and 17343-17357), after StoreMatrixForMirror as the .bss's
-// constructed run and the .data have them: gpCamColVars is set at startup (84d750)
-int32 gLastFrameProcessedDWCineyCam = -1;
-int32 gDWCineyCamStartTime = -1;
-int32 gDWCineyCamEndTime = -1;
 
 // The float literals left bare in this file are tuning (forces, speeds, distances, times, scales) and arithmetic, most
 // used once with no meaning beyond it. Android's Camera.cpp has 769 of their 789 values as literals too, and no name is
@@ -714,14 +609,6 @@ enum eCamCountPayment
 };
 
 
-// The statics of the PS2-only 20b940 (names invented): two counters and their limits, and a third with its limit
-static int32 gPS2CamLimit1 = 10;
-static int32 gPS2CamLimit2 = 10;
-static int32 gPS2CamLimit3 = 60;
-
-
-// how far above the camera the line to the roof ends (6653e4, name invented)
-static float gPS2CamRaise = 0.5f;
 
 
 // PC's input is Process_Rocket's: the mouse, or else the pad's look, squared and signed, read in one if/else and turned
@@ -1653,6 +1540,18 @@ bool CCam::LookBehind()
     return true;
 }
 
+// The camera's initialised globals are defined among the functions, each run after the statics and strings of the
+// function ahead of it, where the original's .sdata has them (PC's .data has them together, 8cc494-8ccb94, in the
+// DWARF's line order, 1535-16274). These come after LookBehind's statics
+// real name unknown: two floats between gDWLastModeForCineyCam and BOAT_1STPERSON_LR_OFFSETZ that nothing on PC reads
+// (was unk_8cc48c)
+float fUnusedCamData1 = 30.0f;
+// real name unknown: as fUnusedCamData1 (was unk_8cc490)
+float fUnusedCamData2 = 0.001f;
+float BOAT_1STPERSON_LR_OFFSETZ = 0.2f;
+float BOAT_1STPERSON_L_OFFSETX = 0.7f;
+float BOAT_1STPERSON_R_OFFSETX = 0.3f;
+
 bool CCam::LookRight(bool bIsRight)
 {
     bool bIsCar = (Mode == MODE_CAM_ON_A_STRING || Mode == MODE_BEHINDBOAT || Mode == MODE_BEHINDCAR) &&
@@ -1875,6 +1774,19 @@ float AIMWEAPON_SETTINGS[4][AIMWEAPON_NUM_SETTINGS] = {
     {6.0f, 0.7f, 1.0f, -0.16f, 0.4f, DEGTORAD(35.0f), DEGTORAD(70.0f)},
     {2.5f, 0.7f, 1.0f, -0.12f, 0.15f, 0.7853982f, 0.79412484f},
 };
+
+// after LookRight's static, where the original's .sdata has them
+float AIMWEAPON_STICK_SENS = 0.007f;
+// PC's lock-on turn rate, where Android has a static of Process_AimWeapon with this name (0.033)
+float AIMWEAPON_TARGET_SENS = 0.1f;
+float AIMWEAPON_FREETARGET_SENS = 0.1f;
+float AIMWEAPON_DRIVE_SENS_MULT = 0.25f;
+float AIMWEAPON_DRIVE_CLOSE_ENOUGH = 0.17453294f;
+float AIMWEAPON_RIFLE1_ZOOM = 50.0f;
+float AIMWEAPON_RIFLE2_ZOOM = 35.0f;
+static float ACQUIRED_FREEAIM_PEDHEADING = -1001.0f;
+int32 ACQUIRED_FREEAIM_STATIC_LIM_A = 5000;
+int32 ACQUIRED_FREEAIM_STATIC_LIM_B = 2000;
 
 void CCam::Process_AimWeapon(const CVector &ThisCamsTarget, float TargetOrientation, float SpeedVar,
                              float SpeedVarDesired)
@@ -2195,8 +2107,8 @@ void CCam::Process_AimWeapon(const CVector &ThisCamsTarget, float TargetOrientat
         fStickX = -CPad::GetPad(0)->AimWeaponLeftRight(pPed);
         fStickY = CPad::GetPad(0)->AimWeaponUpDown(pPed);
 
-        static float AIM_WEAPON_STICK_RATE_UP = 0.5f;
         static float AIM_WEAPON_STICK_RATE_DOWN = 0.8f;
+        static float AIM_WEAPON_STICK_RATE_UP = 0.5f;
 
         StickBetaOffset = ((5.0f / 70.0f) * (FOV / CAM_LOOK_RATE_FOV)) *
                           (fStickX * (AIMWEAPON_STICK_SENS * AIMWEAPON_STICK_SENS * CMaths::Abs(fStickX))) *
@@ -2916,6 +2828,11 @@ bool CIdleCam::IsItTimeForIdleCam()
     return false;
 }
 
+// after Process_AimWeapon's statics, where the original's .sdata has them
+float fTestShiftHeliCamTarget = 0.6f;
+float CAR_FOV_START_SPEED = 0.4f;
+float CAR_FOV_FADE_MULT = 0.98f;
+
 void CIdleCam::GetLookAtPositionOnTarget(CEntity *pTest, CVector *pVec)
 {
     *pVec = pTest->GetPosition();
@@ -3411,8 +3328,8 @@ void CCam::Process_FollowPed_SA(const CVector &ThisCamsTarget, float TargetOrien
     }
 
     static float gOldAlpha = -9999.0f;
-    static float gAlphaTol = 0.0001f;
     static float gOldBeta = -9999.0f;
+    static float gAlphaTol = 0.0001f;
     static float gBetaTol = 0.0001f;
 
     float dA = gOldAlpha - Alpha;
@@ -3864,8 +3781,8 @@ void CCam::Process_FollowCar_SA(const CVector &ThisCamsTarget, float TargetOrien
             float fBetaDiff = Beta - (pVehicle->GetHeading() - HALFPI);
             fBetaDiff = CMaths::ASin(CMaths::Abs(CMaths::Sin(fBetaDiff)));
 
-            static float STICK_DOWN_WIDTH_ADD = 1.2f;
             static float STICK_DOWN_LENGTH_ADD = 1.5f;
+            static float STICK_DOWN_WIDTH_ADD = 1.2f;
             static float STICK_DOWN_DIST_LIMIT_MULT = 1.2f;
 
             float fVehicleDist;
@@ -4053,8 +3970,8 @@ void CCam::Process_FollowCar_SA(const CVector &ThisCamsTarget, float TargetOrien
     }
 
     static float gOldAlpha = -9999.0f;
-    static float gAlphaTol = 0.0001f;
     static float gOldBeta = -9999.0f;
+    static float gAlphaTol = 0.0001f;
     static float gBetaTol = 0.0001f;
 
     float dA = gOldAlpha - Alpha;
@@ -4129,6 +4046,21 @@ void CCam::Process_FollowCar_SA(const CVector &ThisCamsTarget, float TargetOrien
 static int32 gPS2CamCounter1;
 static int32 gPS2CamCounter2;
 static int32 gPS2CamCounter3;
+
+// after the follow cameras' statics, where the original's .sdata has them
+// The statics of the PS2-only 20b940 (names invented): two counters and their limits, and a third with its limit
+static int32 gPS2CamLimit1 = 10;
+static int32 gPS2CamLimit2 = 10;
+static int32 gPS2CamLimit3 = 60;
+// how far above the camera the line to the roof ends (6653e4, name invented)
+static float gPS2CamRaise = 0.5f;
+int BOAT_UNDERWATER_CAM_BLUR = 20;
+float BOAT_UNDERWATER_CAM_COLORMAG_LIMIT = 10.0f;
+int BOAT_UNDERWATER_CAM_ALPHA_LIMIT = 200;
+float BOAT_UNDERWATER_CAM_DEPTH_SCALE = 1.0f;
+float fBike1stPersonOffsetZ = 0.15f;
+float fDuckingRightOffset = 0.18f;
+float fDuckingBackOffset = 0.5f;
 
 void CCam::ResetPS2Statics()
 {
@@ -5059,6 +4991,13 @@ void CCam::Process_Fixed(const CVector &ThisCamsTarget, float TargetOrientation,
     }
 }
 
+// after Process_1stPerson's statics, where the original's .sdata has them
+// The PS2 reads the four first-person camera tunings from writable data at 0x00665408–0x00665414.
+static float M16_1STPERSON_SOFTLIMIT_ANG = 0.75f;
+static float M16_1STPERSON_SOFTLIMIT_MULT = 0.05f;
+static float M16_1STPERSON_ROTATETHEHELI_SPEED = 0.1f;
+static float fCameraNearClipMult = 0.15f;
+
 void CCam::Process_M16_1stPerson(const CVector &ThisCamsTarget, float TargetOrientation, float SpeedVar,
                                  float SpeedVarDesired)
 {
@@ -5647,6 +5586,10 @@ void CCam::Process_Rocket(const CVector &ThisCamsTarget, float TargetOrientation
     RwCameraSetNearClipPlane(Scene.camera, rocketNearClip);
 }
 
+// after Process_Rocket's static, where the original's .sdata has them
+float fWheelCamCarXOffset = 0.33f;
+float fWheelCamBikeXOffset = 0.2f;
+
 bool CCam::Process_WheelCam(const CVector &ThisCamsTarget, float TargetOrientation, float SpeedVar,
                             float SpeedVarDesired)
 {
@@ -5870,6 +5813,16 @@ void CCam::Process_AttachedCam()
 int32 nUsingWhichCamera = 0;
 CPed *pStoredCopPed = NULL;
 static float gTimeDWBustedCamStarted = 0.0f;
+
+// after Process_WheelCam's statics, where the original's .sdata has them
+float ARRESTCAM_ROTATION_SPEED = 0.1f;
+float ARRESTCAM_ROTATION_UP = 0.05f;
+float ARRESTCAM_S_ROTATION_UP = 0.1f;
+float ARRESTDIST_ALONG_GROUND = 5.0f;
+float ARRESTDIST_SIDE_GROUND = 10.0f;
+float ARRESTDIST_ABOVE_GROUND = 0.7f;
+float ARRESTCAM_LAMPPOST_ROTATEDIST = 10.0f;
+float ARRESTCAM_LAMPPOST_TRANSLATE = 0.1f;
 
 bool CCam::ProcessDWBustedCam1(CPed *pHandyCopPointer, bool bIsFirstTime)
 {
@@ -6295,6 +6248,16 @@ bool CCam::ProcessArrestCamOne()
 
     return true;
 }
+
+// after ProcessArrestCamOne's "BUSTED", where the original's .sdata has them
+float DEADCAM_HEIGHT_START = 2.0f;
+float DEADCAM_HEIGHT_RATE = 0.04f;
+float DEADCAM_WAFT_AMPLITUDE = 2.0f;
+float DEADCAM_WAFT_RATE = 600.0f;
+float DEADCAM_WAFT_TILT_AMP = -0.35f;
+// real name unknown: a float between DEADCAM_WAFT_TILT_AMP and fAvoidProbTimerDamp that nothing on PC reads
+// (was unk_8cc818)
+float fUnusedCamData3 = 1.0f;
 
 // PC also starts startTimeDWDeadCam and clears cameraRot on the first frame, which Android doesn't
 void CCam::ProcessPedsDeadBaby()
@@ -7303,6 +7266,15 @@ CCamera::~CCamera()
 // after ProcessPedsDeadBaby's statics, as the original's .sbss has them (66b7cc)
 bool bForceOldWaft = false;
 bool bAvoidTest1 = false;
+
+// after the two-player cameras' statics, where the original's .sdata has them
+float fAvoidProbTimerDamp = 0.9f;
+float fAvoidTweakFOV = 1.15f;
+// PC-only data CamControl reads, with no name in Android. A file static: only CamControl refers to it, and the original
+// reuses pTargetEntity's load across its store, as an extern's store wouldn't let cl do
+// real name unknown: named from its use in CCamera::CamControl (was unk_8cc824)
+// a byte on the PS2, 1 at the start, and CamControl stores 1 back where PC stores -1 (21510c, 21512c)
+static uint8 nCarCamStartMode = 1;  // a mode to start a car's camera in
 
 void CCamera::AvoidTheGeometry(const CVector &TheCamPos, const CVector &TheTargetPos, CVector &ResultantCameraPos,
                                float fFOV)
@@ -11813,6 +11785,20 @@ void CCamera::UpdateTargetEntity()
     }
 }
 
+// after UpdateTargetEntity's static, where the original's .sdata has them
+float fHeliMinHeightAboveWater = 1.0f;
+float fSeaplaneMinHeightAboveWater = -2.0f;
+float ARRESTDIST_BEHIND_COP = 5.0f;
+float ARRESTDIST_RIGHTOF_COP = 3.0f;
+float ARRESTDIST_ABOVE_COP = 1.4f;
+float ARRESTDIST_MINFROM_PLAYER = 8.0f;
+float ARRESTCAM_LAMP_BEST_DIST = 17.0f;
+uint8 gCurCamColVars = CAM_COL_VARS_PLAYER_OUTSIDE_MED_RANGE;
+float gCurDistForCam = 1.0f;
+float gPedMaxHeight = 2.0f;  // nothing on PC reads these two
+float gPedCylinderWidth = 1.0f;
+float gRadiusScalarForLengthToVehicle = 0.2939f;
+
 void CCamera::TakeControl(CEntity *NewTarget, Int16 CamMode, Int16 CamSwitchStyle, int WhoIsTakingControl)
 {
     bool SafeToTakeControl = true;
@@ -13066,6 +13052,11 @@ bool CCamera::ConsiderPedAsDucking(CPed *pPed)
     return pTask && pPed->m_nPedFlags.bIsDucking && !pTask->GetIsAborting();
 }
 
+// after CameraVehicleModeSpecialCases' static, where the original's .sdata has them
+// PC subtracts constants from two tweak values (both 0.3) where Android has the results folded (-0.7 and -0.2)
+static float gDuckBugFixLo = 0.3f;
+static float gDuckBugFixMed = 0.3f;
+
 void CCamera::ResetDuckingSystem(CPed *pPed)
 {
     m_duckZMod = 0.0f;
@@ -13846,6 +13837,12 @@ void __stdcall nullsub_302(int, int)
 bool gbExitCam[NUM_DW_CINEY_CAMS] = {false};
 CHeliCamSettings gHCM[1];
 
+// after ImproveNearClip's statics, where the original's .sdata has them
+// Android's 12184 and 13063-13085 (the DWARF's 16230 and 17343-17357)
+int32 gLastFrameProcessedDWCineyCam = -1;
+int32 gDWCineyCamStartTime = -1;
+int32 gDWCineyCamEndTime = -1;
+
 // Android's text, with General.h's GetRandomTrueFalse as an if and else, which stores gbNoZoom and gZoomBackOut
 // through al (cam1, PC #2103). PC reads zoomFOVEnd afresh in the zoom-in ease, keeps gFramesBeenOutOfSight under its
 // default with an if, works t out with an integer divisor and passes heliClip as the near clip. Android's nearClip is
@@ -14308,8 +14305,8 @@ bool CCam::Process_DW_BirdyCam(bool bCheckValid)
         // (the scan positions) are live from its first call, so the first scan's temporaries share their slots.
         {
             static float range1 = 50.0f;
-            static float distToScanForLampPostsBirdy1 = 2.0f;
             static float range2 = 50.0f;
+            static float distToScanForLampPostsBirdy1 = 2.0f;
             static float distToScanForLampPostsBirdy2 = 1.0f;
 
             CEntity *ppResults1[NUM_BIRDY_CAM_SCAN_RESULTS];

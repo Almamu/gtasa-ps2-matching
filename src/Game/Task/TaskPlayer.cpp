@@ -55,21 +55,6 @@ float CTaskSimplePlayerOnFoot::SPRINT_RELEASESUB = 0.2f;
 float FIGHTER_STICK_BACKWARD_LIMIT = 0.75f;
 float FIGHTER_STICK_TURNONSPOT_LIMIT = 0.4f;
 
-// Android's, right before CTaskSimpleSwim's constructor (its TaskPlayer.cpp:1280-1291): they follow in the file's .data
-// (8d2fb8), in definition order
-float CTaskSimpleSwim::SWIM_BREAST_FORCE = 0.1f;
-float CTaskSimpleSwim::SWIM_CRAWL_FORCE = 0.3f;
-float CTaskSimpleSwim::SWIM_STOP_TIME = 15.0f;
-float CTaskSimpleSwim::SWIM_DIVE_UNDER_ANGLE = -35.0f;
-float CTaskSimpleSwim::SWIM_CRAWL_THRESHOLD = 5.0f;
-float CTaskSimpleSwim::SWIM_CRAWL_TAPADD = 4.0f;
-float CTaskSimpleSwim::SWIM_CRAWL_HOLDSUB = 0.7f;
-float CTaskSimpleSwim::SWIM_CRAWL_RELEASESUB = 0.2f;
-float CTaskSimpleSwim::SWIM_UWATER_THRESHOLD = 1.0f;
-float CTaskSimpleSwim::SWIM_UWATER_TAPADD = 4.0f;
-float CTaskSimpleSwim::SWIM_UWATER_HOLDSUB = 0.5f;
-float CTaskSimpleSwim::SWIM_UWATER_RELEASESUB = 0.5f;
-
 // .rdata, before the swim ranges
 const float FIGHTER_LOCKON_BREAKFIGHT_DISTSQR = 16.0f;
 // defined after PlayerControlFighter, which reads it from memory (466dd0: lwc1 from 6513b0)
@@ -1389,6 +1374,21 @@ bool CTaskSimplePlayerOnFoot::ProcessPed(CPed *pPed)
     m_nLastFrameProcessed = CTimer::m_FrameCounter;
     return false;
 }
+
+// Android's, right before CTaskSimpleSwim's constructor (its TaskPlayer.cpp:1280-1291), where the PS2 original's .sdata
+// has them, after PlayerControlDucked's static. They follow in PC's .data (8d2fb8), in definition order
+float CTaskSimpleSwim::SWIM_BREAST_FORCE = 0.1f;
+float CTaskSimpleSwim::SWIM_CRAWL_FORCE = 0.3f;
+float CTaskSimpleSwim::SWIM_STOP_TIME = 15.0f;
+float CTaskSimpleSwim::SWIM_DIVE_UNDER_ANGLE = -35.0f;
+float CTaskSimpleSwim::SWIM_CRAWL_THRESHOLD = 5.0f;
+float CTaskSimpleSwim::SWIM_CRAWL_TAPADD = 4.0f;
+float CTaskSimpleSwim::SWIM_CRAWL_HOLDSUB = 0.7f;
+float CTaskSimpleSwim::SWIM_CRAWL_RELEASESUB = 0.2f;
+float CTaskSimpleSwim::SWIM_UWATER_THRESHOLD = 1.0f;
+float CTaskSimpleSwim::SWIM_UWATER_TAPADD = 4.0f;
+float CTaskSimpleSwim::SWIM_UWATER_HOLDSUB = 0.5f;
+float CTaskSimpleSwim::SWIM_UWATER_RELEASESUB = 0.5f;
 
 CTaskSimpleSwim::CTaskSimpleSwim(const CVector *pTargetPos, CPed *pTargetPed)
     : CTaskSimple(),

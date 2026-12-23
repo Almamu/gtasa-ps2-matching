@@ -49,6 +49,7 @@ constants:
   DoPlaneGenerationAndRemoval__6CPlaneFv+0x5b8: 0x006634BC
   DoPlaneGenerationAndRemoval__6CPlaneFv+0x614: 0x00663CB4
   OpenDoor__6CPlaneFP4CPedi6eDoorsfb+0x34: 0x0066C1C8
+  PLANE_RETRACT_GEAR_RATE: 0x00667858
   PreRender__6CPlaneFv+0x35c: 0x006639BC
   PreRender__6CPlaneFv+0x480: 0x006639C0
   PreRender__6CPlaneFv+0x63c: 0x006639C4
@@ -73,7 +74,6 @@ constants:
   PreRender__6CPlaneFv+0x13a0: 0x006678B0
   PreRender__6CPlaneFv+0x13a4: 0x006678B4
   PreRender__6CPlaneFv+0x1720: 0x006639AC
-  ProcessControlInputs__6CPlaneFUc+0x4fc: 0x00667858
   ProcessControlInputs__6CPlaneFUc+0x8e4: 0x006639FC
   ProcessFlyingCarStuff__6CPlaneFv+0x290: 0x006637D4
   ProcessFlyingCarStuff__6CPlaneFv+0x3c0: 0x0064E040
