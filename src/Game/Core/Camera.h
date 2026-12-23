@@ -493,26 +493,9 @@ public:
     bool m_bCameraJustRestored;  // 0x1c
     bool m_bcutsceneFinished;  // 0x1d
     bool m_bCullZoneChecksOn;  // 0x1e: Init
-#ifdef NONMATCHING
-    // members only the CamControl draft uses: two more declarations here would move every file's numbers.
-    // PC-only, no Android counterparts: CamControl's first-person-on-foot flags (0x1f keeps the ped in MODE_1STPERSON
-    // until he moves or the input times out; 0x20 is set when he leaves it by targeting). TaskPlayer.cpp reads 0x20 as
-    // m_FirstPersonFlags[1], so the array stays as the other side of a union. Their names are the earlier games' (re3's
-    // CCamera; were field_1f, field_20)
-    union
-    {
-        uint8 m_FirstPersonFlags[0x21 - 0x1f];
-        struct
-        {
-            bool m_bFirstPersonBeingUsed;  // 0x1f
-            bool m_bJustJumpedOutOf1stPersonBecauseOfTarget;  // 0x20
-        };
-    };
-#else
-    // 0x1f, 0x20: m_bFirstPersonBeingUsed and m_bJustJumpedOutOf1stPersonBecauseOfTarget, as the NONMATCHING union
-    // above (was _pad1f)
+    // 0x1f, 0x20: m_bFirstPersonBeingUsed and m_bJustJumpedOutOf1stPersonBecauseOfTarget, the earlier games' names
+    // (re3's CCamera); TaskPlayer.cpp reads 0x20 as m_FirstPersonFlags[1] (was _pad1f)
     uint8 m_FirstPersonFlags[0x21 - 0x1f];
-#endif
     bool m_bIdleOn;  // 0x21
     bool m_bInATunnelAndABigVehicle;  // 0x22
     bool m_bInitialNodeFound;  // 0x23: Init

@@ -304,7 +304,7 @@ void CStreaming::InitImageList()
     gGtaIntImageIndex = AddImageToList("MODELS\\GTA_INT.IMG", true);
 }
 
-// Equivalent, and outside #ifdef NONMATCHING as InitImageList inlines it: its inlined strcpy addresses [eax + edx] in the original
+// Equivalent: its inlined strcpy addresses [eax + edx] in the original
 // and [edx + eax] here. The cracked exe jumps into .HOODLUM at this function's start, so the protection rewrote these bytes
 // libcdvd's (libcdvd.h), as FileMgr.cpp has it
 struct sceCdlFILE
@@ -1859,8 +1859,7 @@ void CStreaming::LoadScene(const CVector &posn)
         CPopulation::ManageAllPopulation();
 }
 
-// Equivalent: only the padding differs, as the original has a jmp over three nops, which no source gives. It stays out of
-// #ifdef NONMATCHING, as LoadScene inlines it
+// Equivalent: only the padding differs, as the original has a jmp over three nops, which no source gives.
 // The cracked exe jumps into .HOODLUM at this function's start, so the protection rewrote these bytes
 void CStreaming::ClearFlagForAll(uint32 flag)
 {

@@ -1259,8 +1259,7 @@ int CPedAcquaintanceScanner::ScanAcquaintanceTypes(const CPed &ped, const int iA
 // constructor, and a weight that only falls as a site gets hotter, PC #2258), cl's scoring can't inline this
 // constructor here, so the original's site was either written out by hand or the constructor skipped the scoring
 // (__forceinline; the experiment below leaves 18 bytes, the pushes' place). The 18 bytes are the next thing to read,
-// with it in place. Draft, but outside #ifdef NONMATCHING: the matching build has to compile it for
-// CEventAcquaintancePedLike's inline copies (5ff0d0-5ff170), which only it uses. Its own asm stays linked.
+// with it in place.
 // The original inlines CEventAcquaintancePedHateBadlyLit's constructor, which cl calls (the logging compiler gives it
 // early=50, weighted=385 against inlT=74). With it __forceinline'd as an experiment, all that's left is 18 bytes: cl
 // pushes esi and edi after the switch's range test, giving the out-of-range case an epilogue of its own, where the

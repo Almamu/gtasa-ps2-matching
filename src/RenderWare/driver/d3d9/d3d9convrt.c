@@ -12,11 +12,6 @@ static const char rcsid[] = "@@@@(#)$Id: //RenderWare/RW36Active/rwsdk/driver/d3
    build 9044, which has the game's bytes). Android's driver is OpenGL, so only RenderWare's names carry over: the names
    here are the SDK object's symbols, and the bodies come from the asm.
 
-   The drafts aren't in #ifdef NONMATCHING: the matching build only keeps a static that something compiled refers to,
-   so they stay compiled for the static D3D9SelectConvertFn and D3D9Image32GetFromD3D9Raster, which only they call, and
-   the draft converters, which those refer to. What's compiled but not accepted isn't linked: the asm's copy is still the
-   one that's used.
-
    The conversions' bare numbers are the pixel formats' own layouts, which each function's or case's name spells out
    (A1R5G5B5: alpha in bit 15, then 5 bits each of red, green and blue): a mask keeps a channel's top bits (0xf8 five,
    0xfc six, 0xf0 four, 0xe0 three, 0x1c green's three in 332, 0x80 alpha's one) and the shift moves them between the

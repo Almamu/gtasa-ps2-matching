@@ -689,7 +689,6 @@ void CBulletTraces::AddTrace(CVector *pStart, CVector *pEnd, Int32 WeaponType, C
 // pool of late temporaries ahead of the up and forward rows' overflow pool (rows 677 -> 837, the $T members unmoved);
 // the second block's 60 statements move the rows to 965 and the y/z members up a pool, and Point1's up and forward sums
 // come out x, z, y with Point2's z, y, x. The probe script swept them (in a loop body, at the top, at the end).
-// It was a draft outside #ifdef NONMATCHING, as the other AddTrace (sub_726af0) only matches with its body in the file.
 // (asm3, 2026-11-15) A pad of 50 to 350 `float fDummyN = 0.0f; fDummyN++;` locals ahead of the camera-space points
 // leaves 36-39 bytes: locals don't open the globals' overflow pool, as ch22's requirement needs.
 // (wl11, 2026-11-15) Not a late-temp (PC #2579/PC #2589) case: by PC #2513's pool rule none of the six dot products'

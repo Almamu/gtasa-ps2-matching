@@ -1171,8 +1171,7 @@ void CReplay::FindFirstFocusCoordinate(CVector *pCoors)
 // out differently (the original has the two mouse amounts at 0x28 and 0x18, the CColPoint at the top, three vectors
 // under it and a temporary at the bottom), and the camera offset's three products go through temporaries in another
 // order (the original multiplies the sine by CosPitch, then by the distance, and builds the line's start point between
-// them). Declaring the locals up front in either order didn't get there. Not moved in the cracked exe. Left outside
-// NONMATCHING so that cl emits CPad's three mouse inlines (45af70 to 45af90), which match.
+// them). Declaring the locals up front in either order didn't get there. Not moved in the cracked exe.
 // (u45, 2026-11-13) The fourth pass's U2 (two loads swapped at a region start) isn't what's left: besides ch12's 15.0
 // arm (also as `!(x < 15.0f)` first, nested if/else, an else-if chain or a ternary into f: no better), `CamPos +=
 // CVector(...)` adds y and z as `fxch; fadd [CamPos.y]` (the globals loaded first) where cl loads CamPos.y and adds

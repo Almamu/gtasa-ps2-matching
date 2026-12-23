@@ -1757,8 +1757,6 @@ Int8 CRunningScript::ProcessCommands1800To1899(Int32 CurrCommand)
 // 1958 stores once; 1960 sets the flag in an if/else; 1969 has no bBeatInfoPresent test and calls the CRT's abs
 // (0x54A428: the unit is compiled without intrinsics); 1987 and 1989 copy the quaternion as ints; 1988, 1990 and 1991
 // read their values through NewX, NewY, NewZ and NewW.
-// Compiled outside NONMATCHING as its new is what emits CTaskComplexSeekEntity<Standard>'s copies (as setpieces.cpp
-// does with CSetPiece::Update).
 Int8 CRunningScript::ProcessCommands1900To1999(Int32 CurrCommand)
 {
     Bool8 LatestCmpFlagResult;

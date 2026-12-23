@@ -999,7 +999,7 @@ void Interior_c::SetCornerTiles(int32 wallId, int32 size, int32 status, bool8 fo
     }
 }
 
-// Equivalent, and not in #ifdef NONMATCHING, as other functions here inline it. Right but for one byte: this has
+// Equivalent. Right but for one byte: this has
 // [eax + ecx + 0x68], and the original [ecx + eax + 0x68].
 int32 Interior_c::GetTileStatus(int32 x, int32 y)
 {

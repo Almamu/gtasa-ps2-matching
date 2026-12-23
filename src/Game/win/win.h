@@ -27,8 +27,6 @@ typedef struct
 #define IDC_DEVICE_LIST 1000  // real name unknown
 #define IDC_VIDEO_MODE_LIST 1001  // real name unknown
 #define IDC_EXIT 1002  // real name unknown
-#define IDC_RENDERER_LIST 1003  // real name unknown: the non-matching builds' only
-#define IDC_RENDERER_NOTE 1007  // real name unknown: the non-matching builds' only
 // the most subsystems (monitors) the dialog lists
 #define MAX_SUBSYSTEMS 16  // real name unknown
 // a video mode the game offers: at least 640 x 480, with a height to width ratio of 4:3, 5:4, 5:3 or 16:10, and
