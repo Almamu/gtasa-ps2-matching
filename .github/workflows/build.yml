@@ -100,6 +100,11 @@ jobs:
       - name: matching build
         run: devenv shell -- python tools/build.py
 
+      # the game built as the original was: every source compiled and one whole-object mwldps2 link (Makefile),
+      # checked against the shipped files' sha1s (link/SLES_525.41.sha1)
+      - name: make build
+        run: devenv shell -- make -j"$(nproc)" check
+
       # one issue per piece of work (tools/sync-issues.py): only on main, only once the maintainers set the repository
       # variable SYNC_ISSUES to true (it creates and closes issues)
       - name: sync the work-item issues
