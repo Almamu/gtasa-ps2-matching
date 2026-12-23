@@ -23,6 +23,7 @@ struct MatFXBumpMapData
     /* 1 / the generated texture's width (0x003990B8, 0x00399DA0) */
     RwReal invBumpWidth;
 };
+typedef struct MatFXBumpMapData MatFXBumpMapData;
 
 struct MatFXEnvMapData
 {
@@ -31,6 +32,7 @@ struct MatFXEnvMapData
     RwReal coef;
     RwBool useFrameBufferAlpha;
 };
+typedef struct MatFXEnvMapData MatFXEnvMapData;
 
 struct MatFXDualData
 {
@@ -38,13 +40,16 @@ struct MatFXDualData
     RwBlendFunction srcBlendMode;
     RwBlendFunction dstBlendMode;
 };
+typedef struct MatFXDualData MatFXDualData;
 
 struct MatFXUVAnimData
 {
     RwMatrix *baseTransform;
     RwMatrix *dualTransform;
 };
+typedef struct MatFXUVAnimData MatFXUVAnimData;
 
+typedef union MatFXEffectUnion MatFXEffectUnion;
 union MatFXEffectUnion
 {
     MatFXBumpMapData bumpMap;
@@ -62,8 +67,10 @@ struct MatFXEffectData
     /* GS register values at 0x28 (0x0039AFC8). */
     unsigned long gsState[3];
 };
+typedef struct MatFXEffectData MatFXEffectData;
 
 /* The PS2 allocates these from a 16-byte-aligned freelist (0x0039AB90). */
+typedef struct rpMatFXMaterialData rpMatFXMaterialData;
 struct __attribute__((aligned(16))) rpMatFXMaterialData
 {
     MatFXEffectData data[rpMAXPASS];
@@ -75,9 +82,10 @@ struct RwMatFXInfo
     RwModuleInfo Module;
     RwFreeList *MaterialData;
 };
+typedef struct RwMatFXInfo RwMatFXInfo;
 
 extern RwMatFXInfo MatFXInfo;
-extern "C" RwInt32 MatFXMaterialDataOffset;
+extern RwInt32 MatFXMaterialDataOffset;
 
 enum
 {

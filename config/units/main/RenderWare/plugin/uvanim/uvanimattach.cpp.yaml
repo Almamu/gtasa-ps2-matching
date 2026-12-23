@@ -2,7 +2,6 @@ src: src/RenderWare/plugin/uvanim/uvanimattach.cpp
 compiler: ee-gcc2.95.3-136
 flags: -O3 -fstrict-aliasing -funroll-loops -freduce-all-givs -fmove-all-movables -fno-common
 matched:
-- _rpUVAnimZAxis
 - RpMaterialSetUVAnim__FP10RpMaterialP15RtAnimAnimationUi
 - RpMaterialUVAnimAddAnimTime__FP10RpMaterialf
 - RpMaterialUVAnimApplyUpdate__FP10RpMaterial
@@ -19,6 +18,7 @@ matched:
 - _rpUVAnimDictSchema
 - _rpUVAnimLinearInterpolatorInfo
 - _rpUVAnimParamInterpolatorInfo
+- _rpUVAnimZAxis
 - _rwStreamReadSingleUVAnim__FP8RwStreamPP15RtAnimAnimation
 - rpUVAnimInvPivot
 - rpUVAnimModule

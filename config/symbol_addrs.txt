@@ -1600,11 +1600,11 @@ ADCGeometryGetFlags = 0x0048D6A0; // type:func
 ADCWorldSectorGetFlags = 0x0048D6C8; // type:func (invented name)
 
 // RenderWare MatFX effect setup.
-RpMatFXMaterialDataSetFreeListCreateParams__Fii = 0x00399FF8; // type:func
-RpMatFXAtomicEnableEffects__FP8RpAtomic = 0x0039A008; // type:func
-RpMatFXAtomicQueryEffects__FP8RpAtomic = 0x0039A068; // type:func
-RpMatFXWorldSectorEnableEffects__FP13RpWorldSector = 0x0039A078; // type:func
-RpMatFXWorldSectorQueryEffects__FP13RpWorldSector = 0x0039A0D8; // type:func
+RpMatFXMaterialDataSetFreeListCreateParams = 0x00399FF8; // type:func
+RpMatFXAtomicEnableEffects = 0x0039A008; // type:func
+RpMatFXAtomicQueryEffects = 0x0039A068; // type:func
+RpMatFXWorldSectorEnableEffects = 0x0039A078; // type:func
+RpMatFXWorldSectorQueryEffects = 0x0039A0D8; // type:func
 
 // Sky material callbacks identified by the PS2AllMat.csl and immediate-mode pipeline tables.
 SkyIm3DMaterialPostMesh = 0x00394ED8; // type:func (invented name)

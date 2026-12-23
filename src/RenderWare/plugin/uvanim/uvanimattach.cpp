@@ -40,8 +40,7 @@ extern void RpUVAnimParamKeyFrameApply(void *pMatrix, void *pVoidIFrame);
 extern RtDictEntryType RtDictFindNamedEntry(RtDict *dict, const RwChar *name);
 extern RpUVAnim *RpUVAnimCreate(const RwChar *name, RwUInt32 numNodes, RwUInt32 numFrames, RwReal duration,
                                 RwUInt32 *nodeIndexToUVChannelMap, RpUVAnimKeyFrameType keyframeType);
-extern RpMaterial *RpMatFXMaterialSetUVTransformMatrices(RpMaterial *material, RwMatrix *baseTransform,
-                                                         RwMatrix *dualTransform);
+#include <rpmatfx.h>
 
 extern "C" const RwV3d _rpUVAnimZAxis; /* the z axis the rotation is about (name invented; Android's rpuvanim.cpp has it as a local zAxis) */
 extern "C" const RwV3d rpUVAnimZAxis;
